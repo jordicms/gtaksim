@@ -1,5 +1,37 @@
 # Brisa · Benicàssim
 
+[Jugar](https://jordicms.github.io/gtaksim/) · [Mohino](https://jordicms.github.io/gtaksim/?vista=mohino) · [El Desert](https://jordicms.github.io/gtaksim/?vista=desert) · [Hora punta](https://jordicms.github.io/gtaksim/?vista=colegio)
+
+## Viajes rápidos
+
+Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve vistas. **B** retrocede y **N** avanza. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
+
+| Tecla | Vista | Llegada |
+|---|---|---|
+| 1 | Cruce de Mohino | En coche |
+| 2 | Desert de les Palmes | En coche |
+| 3 | Paseo de Heliòpolis | En coche |
+| 4 | Ferrandis Salvador | En coche |
+| 5 | Torre de Sant Vicent | A pie |
+| 6 | Sant Tomàs | A pie |
+| 7 | Villa Elisa | A pie |
+| 8 | El Bartolo | En coche |
+| 9 | Santa Àgueda | En coche, en hora punta |
+
+Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
+
+## Tráfico y costa
+
+Los contactos entre vehículos usan rectángulos orientados, masa estimada y velocidad relativa. En un alcance se transfiere parte de la velocidad al vehículo delantero. Los roces conservan el movimiento paralelo al contacto. La simulación limita el movimiento del tráfico al sentido de la vía. No modela deformación ni rotación libre por impacto.
+
+El tramo detallado de la CV-1502 alcanza 692 m y 12 pasos de peatones. La ampliación hacia la Ratlla incluye cinco pasos de la cartografía, el cruce de Mohino y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+## Publicación
+
+GitHub Pages sirve la raíz de `main`. Ejecuta `npm run pages` para compilar, pasar las pruebas y generar `index.html`, `detalle.ktx2`, `.nojekyll` y `zones/`. Incluye los cambios de estos archivos en el commit de publicación. La rama `gh-pages` contiene una copia únicamente del juego compilado. Para actualizar esa copia desde un worktree de esa rama ejecuta desde el repositorio de código `node scripts/pages.mjs RUTA_DEL_WORKTREE` después de compilar y revisa los cambios antes de subirlos.
+
+## Desarrollo local
+
 Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y después `npm run check`. El comando compila el juego y ejecuta las pruebas. Usa `npm start` para probar la carga progresiva por HTTP. Consulta [la hoja de ruta](ROADMAP.md) para retomar el trabajo.
 
 Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
@@ -177,7 +209,7 @@ Para reconstruir el GLB que usa el juego después de modificar el generador, eje
 
 ## El Levante GT
 
-El vehículo del jugador usa el modelo original de `assets/Levante-GT.glb`. La compilación lo comprime e integra en el HTML y la vista 3D lo carga una sola vez. Las cuatro ruedas giran según la distancia recorrida, el eje delantero responde a la dirección y los pilotos se iluminan al frenar. El balanceo es visual. Se conserva la física de conducción y colisión de la versión 0.2.
+El vehículo del jugador usa el modelo original de `assets/Levante-GT.glb`. La compilación lo comprime e integra en el HTML y la vista 3D lo carga una sola vez. Las cuatro ruedas giran según la distancia recorrida, el eje delantero responde a la dirección y los pilotos se iluminan al frenar. El balanceo es visual. Los contactos se resuelven en `src/contact.js`.
 
 Pulsa **V** para conducir desde el asiento. En esta vista se oculta el cristal para evitar reflejos sobre el parabrisas. El volante y las agujas son decorativos. Para ver la carrocería, detente en la vista inicial y arrastra el ratón hacia un lado. La cámara se acerca y vuelve a su sitio al arrancar. Con **K** puedes guardar una foto de la escena 3D sin los indicadores del juego.
 

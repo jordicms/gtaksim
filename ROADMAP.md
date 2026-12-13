@@ -7,7 +7,7 @@ El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el
 1. Comprueba `git status -sb` y los últimos commits. Respeta las modificaciones sin confirmar. Trabaja en una rama temática desde `main`.
 2. Elige un tramo o una mejora comprobable. Apunta las vistas de referencia, el encuadre, la hora y los límites de la reconstrucción. Distingue la posición cartográfica de las dimensiones inferidas.
 3. Ejecuta `npm run check` y `npm run measure`. Revisa la versión autónoma y el servidor local con `?fps`. Prueba Alta y Eco. Compara los mismos encuadres con la misma hora y revisa errores de WebGL.
-4. Registra aquí el resultado y lo que falte. Haz un commit por cambio independiente. Integra en `main` al completar las pruebas. Reserva las etiquetas para entregas. Conserva los cambios en local hasta que se decida el remoto.
+4. Registra aquí el resultado y lo que falte. Haz un commit por cambio independiente. Integra en `main` al completar las pruebas. Reserva las etiquetas para entregas. El remoto es jordicms/gtaksim. Para publicar en Pages, actualiza la raíz de main con npm run pages.
 
 ## Objetivos por área
 
@@ -26,7 +26,7 @@ El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. Persisten fachadas generadas, cotas aproximadas, mobiliario sin colisión y zonas sin contraste visual. En Heliòpolis se han trabajado unos 400 m. Las vistas de Sant Tomàs y las villas son reconstrucciones parciales. El historial y las fuentes se detallan en el README.
+La base municipal es cartográfica. Persisten fachadas generadas, cotas aproximadas, mobiliario sin colisión y zonas sin contraste visual. En Heliòpolis se han trabajado 692 m. Las vistas de Sant Tomàs y las villas son reconstrucciones parciales. El historial y las fuentes se detallan en el README.
 
 ## Registro
 
@@ -37,7 +37,10 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 - Carretera del Desert. Integrados 12,19 km de trazado en 13 tramos. Se han revisado ambos sentidos, el acceso lateral, la vista elevada, el perfil del coche, la noche y Eco. El HTML autónomo ha cargado 42 sectores sin fallos en el destino 21.
 - Pasan 54 pruebas. Las 4.064 secciones tienen cinco muestras de separación del terreno cada una. En los 4.062 puntos interiores recorridos en ambos sentidos, los apoyos teóricos de las ruedas quedan a menos de 5 mm de la superficie calculada. El resultado depende del perfil estimado y no valida la altimetría real.
 - La geometría del Desert ocupa 79,08 MiB en la ruta de medición, frente a los 78,18 MiB anteriores. Els Terrers se mantiene en 86,82 MiB al principio y al volver. Quedan por contrastar el peralte, los accesos, la pintura y las balizas con imágenes de calle.
+- Viajes. Nueve vistas con J, teclas 1 a 9, navegación B y N, 25 destinos y selección libre con GPS. Probada la reapertura del enlace de Carrer de Severo Ochoa.
+- Tráfico. Contacto inelástico con masas estimadas, sin inversión automática de marcha. Prueba de alcance durante 120 pasos con acelerador y un solo impacto en Mohino.
+- Heliòpolis. Ampliación hasta la coordenada local Z 3391,6. Referencia de Street View del cruce de Mohino de noviembre de 2024. Quedan por contrastar las fincas adyacentes. 62 pruebas superadas y 442 archivos de sectores verificados. En la ruta de medición se registran 82,76 MiB de geometría en Heliòpolis y 87,23 MiB en Els Terrers tanto al salir como al regresar.
 
 ## Siguiente tramo
 
-Ampliar la zona revisada de Heliòpolis desde el extremo del tramo actual de la CV-1502 hacia la Ratlla. Registrar posición, dirección y fecha de cada referencia de calle. Verificar pasos, anchura de aceras, carril bici, cerramientos y cambios de césped a tierra. Separar datos observados de aproximaciones. Probar a pie y en coche, en alta y Eco, y registrar los cambios de memoria en la ruta habitual.
+Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. Contrastar el acceso al paseo, la parada de autobús y los cerramientos con imágenes fechadas. Revisar el comportamiento de varios vehículos en cadena y maniobras de adelantamiento.

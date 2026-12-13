@@ -2,8 +2,8 @@
 import {createHash} from 'node:crypto'
 import {readFile,mkdir,writeFile,copyFile,readdir,unlink} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
-const out=resolve(process.argv[2]||'dist')
-if(out===process.cwd()||out===resolve('web'))throw Error('Usa un directorio de publicación separado')
+const out=resolve(process.argv[2]||'.')
+if(out===resolve('web'))throw Error('Usa un directorio de publicación separado')
 const html=await readFile('web/index.html','utf8')
 const manifest=JSON.parse(html.match(/window\.zones=(\{[^;]+\});/)[1])
 const hashes=new Set(Object.values(manifest))
