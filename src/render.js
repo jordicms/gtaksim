@@ -1,3 +1,4 @@
+import {effects} from './impactView.js'
 import {tyreContact} from './levante.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
@@ -19,7 +20,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=elevation(map),world=buildWorld(scene,map,height,models.props,options),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const height=elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const impacts=effects(scene,height)
  const placeCar=tyreContact(car.root)
  scene.add(car.root);contactShadow(car.root)
  const nightLights=lightsAtNight(scene,world.lights)
@@ -88,7 +90,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
    placeCar(s.car,s.foot?s.parkAngle:a,height)
-   actors(s,dt,range>300)
+   actors(s,dt,range>300);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
    if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])

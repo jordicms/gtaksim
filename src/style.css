@@ -54,3 +54,4 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #mapGrid{gap:9px}#places{max-height:22vh}
 }
 @media(max-width:420px){#day{display:none}#brand small{display:none}#brand{font-size:19px}}
+#damage{display:block;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}

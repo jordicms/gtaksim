@@ -1,3 +1,4 @@
+import {bodyDamage} from './impactView.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
@@ -18,8 +19,10 @@ export async function levante(bytes){
   const wheels=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Wheel_'+id))
   const steering=['FL','FR'].map(id=>root.getObjectByName('Steer_'+id))
   const radius=root.getObjectByName('Suspension_FL').position.y
+  const deform=bodyDamage(body)
   let previous=0
   function update(dt,s,day,inside){
+    deform(s)
     const speed=s.foot?0:s.speed,steer=s.foot?0:s.steer
     const braking=!s.foot&&s.braking
     const acceleration=dt?T.MathUtils.clamp((speed-previous)/dt,-20,20):0

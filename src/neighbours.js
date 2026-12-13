@@ -19,7 +19,7 @@ export function neighbours(s,move,sites=[]){
    if(dist(p,pos(0,side*7))>116)continue
    for(const k of [-1,1]){
     const q=pos((style===1?2:-2)+k*.65,side*6.59)
-    if(dist(q,s.car)>1.65)list.push({p:q,a:a+(k>0?Math.PI+side*.36:-side*.36),
+    list.push({p:q,a:a+(k>0?Math.PI+side*.36:-side*.36),
       seed:(k<0?.21:.73)+style*.062,v:0,type:'local'})
    }
   }
@@ -36,15 +36,20 @@ export function neighbours(s,move,sites=[]){
    for(let j=0;j<25;j++){
      const [u,v,seed]=extras[j+25]
      const q=move(stop.p,stop.yaw,(u-.5)*25,stop.e.r.w*.5+.65+v*2.35)
-     if(!s.blocked(...q,.23)&&dist(q,s.car)>1.65)list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
+     if(!s.blocked(...q,.23))list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
    }
   }
   for(const w of s.crossers||[])if(dist(p,w.p)<145)list.push(w)
-  s.extras=list
+  const previous=new Map(s.extras.filter(w=>w.home).map(w=>[w.home,w]))
+  s.extras=list.map(w=>{
+    if(w.mark)return w
+    w.home=w.type+':'+w.p.join(',')
+    return previous.get(w.home)||w
+  })
   s.speaker=null
   if(s.foot){
    let gap=5
-   for(const v of [...list,...s.people]){
+   for(const v of [...s.extras,...s.people]){
      const d=dist(p,v.p)
      if(d<gap){gap=d;s.speaker=v}
    }

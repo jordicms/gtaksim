@@ -1,5 +1,6 @@
 import {endPromenade} from './heliopolis.js'
-import {contacts} from './contact.js'
+import {react,furniture} from './interaction.js'
+import {contacts,glide,parkedAt,dent} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
@@ -119,17 +120,32 @@ export const jobs=[
 export function simulation(map,notify=()=>{},records={}){
  const street=map.street
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
- const rng=random(115),blocked=buildingIndex([...obstacles,...map.buildings,{p:rect(.2,8,12.5,13)}]),net=network(map,blocked)
+ const rng=random(115),solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,{p:rect(.2,8,12.5,13)}])
+ const parked=()=>street?.parked.map(v=>({...v}))||[]
+ let parking=parked()
+ const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
+ const net=network(map,blocked)
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
- const s={time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:street?.parked||[],people:[],records,blocked,net,stops,
+ const s={time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
- function safe(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!blocked(...p,r)}
+ function clear(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!solid(...p,r)}
+ function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
+ function repair(){
+  s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
+  s.braking=false
+ }
  function target(goal){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
  }
  function travel(i){
+  repair();s.furniture.reset();s.parked=parking=parked()
+  s.extras=[];s.trial=false
+  for(const w of s.crossers){
+   w.reaction=null;w.flinch=w.untilSafe=0
+   w.p=street.pos(w.mark.z,-6.19*w.dir);w.a=w.dir*PI/2
+  }
   const pt=i.p?i:stops[i]
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
@@ -138,6 +154,11 @@ export function simulation(map,notify=()=>{},records={}){
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
   refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
   if(s.guide)s.route=s.guide(p)
+ }
+ function impactTrial(){
+  s.trial=true
+  // Offset rear contact on a straight stretch. Keep the approach clear.
+  s.traffic.push({p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true})
  }
  function visit(i){
   const [,dest,,point,parking]=visits[i]
@@ -172,12 +193,12 @@ export function simulation(map,notify=()=>{},records={}){
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
    const p=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r)).find(a=>safe(a,.35))
    if(!p)return notify('Busca un sitio con más espacio')
-   s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
+   s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
   }
  }
  function rescue(){
   const a=net.snap(s.car,true,true)
-  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;notify('De vuelta a la calzada')
+  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.trial=false;s.traffic=[];s.near=a;repair();notify('Coche reparado · De vuelta a la calzada')
  }
  function finish(dt){
   if(!s.goal)return
@@ -208,16 +229,25 @@ export function simulation(map,notify=()=>{},records={}){
    if(safe(q,.32)&&dist(q,s.car)>1.24)s.foot=q
    return
   }
+  const sand=!onRoad&&edge(p[1])-p[0]<25
+  const soft=!onRoad&&!street?.pavement(p)
+  const grip=soft?(sand?.76:.87):1
   const brake=keys.brake||accel*s.speed<0;s.braking=brake
   if(!accel||keys.brake||brake){
-   s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-(brake?20:2.1+Math.abs(s.speed)*.11)*dt)
-  }else s.speed=clamp(s.speed+accel*dt*(accel>0?10:6),-10,42)
-  if(!onRoad&&Math.abs(s.speed)>8)s.speed*=1-dt*1.6
-  const a=s.angle+s.steer*dt*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
-  const q=move(p,a,s.speed*dt),front=move(q,a,Math.sign(s.speed)*1.13)
-  if(!safe(q,1.12)||!safe(front,1)||!safe(move(q,a,-Math.sign(s.speed)*1.13),1)){
+   s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-(brake?20*grip:2.1+Math.abs(s.speed)*.11+(1-grip)*7)*dt)
+  }else{
+   // Gradual drag above cruising speed, including on entry at full speed.
+   const cruise=soft?(sand?29:35):42
+   const thrust=accel>0?(soft?clamp((cruise-s.speed)*1.6,-4,10*grip):10): -6*grip
+   s.speed=clamp(s.speed+dt*thrust,-10,42)
+  }
+  const a=s.angle+dt*s.yawKick+s.steer*grip*dt*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
+  const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,Math.sign(s.speed)*1.13)
+  s.skid*=Math.exp(-dt*5*grip);s.yawKick*=Math.exp(-dt*4.5*grip)
+  if(!clear(q,1.12)||!clear(front,1)||!clear(move(q,a,-Math.sign(s.speed)*1.13),1)){
+   dent(s,Math.abs(s.speed),0,-Math.sign(s.speed))
    if(Math.abs(s.speed)>1.3)s.crash=Math.max(s.crash,Math.min(1,Math.abs(s.speed)/12))
-   s.speed=0
+   s.skid=s.yawKick=s.speed=0
   }else{s.car=q;s.angle=a}
  }
  function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
@@ -246,7 +276,8 @@ export function simulation(map,notify=()=>{},records={}){
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
-  s.traffic=s.traffic.filter(v=>dist(v.p,p)<225&&(!v.waiting||school))
+  s.traffic=s.traffic.filter(v=>dist(v.p,p)<225&&(!v.waiting||school||v.trial))
+  if(s.trial&&(!s.traffic[0]||dist(s.car,s.traffic[0].p)>65||s.traffic[0].damage))s.trial=false
   if(school&&s.traffic.length<38){
    for(const i of [4,5,8]){
     const stop=stops[i]
@@ -259,16 +290,16 @@ export function simulation(map,notify=()=>{},records={}){
    }
   }
   s.people=s.people.filter(v=>dist(v.p,p)<195)
-  for(let i=0;i<10;i++){
+  for(let i=0;!s.trial&&i<10;i++){
    if(s.traffic.length<(school?38:r.light<.4?7:17))spawn(list)
    if(s.people.length<(party?40:r.beach||school?25:10))spawn(list,true)
   }
   if(street){
     for(const w of s.crossers){
-      if(dist(p,w.p)>145)continue
+      if(dist(p,w.p)>145||react(w,s,dt,safe))continue
       const d=w.p[0]-w.mark.p[0]
       if(w.until>s.t){w.v=0;continue}
-      const q=[w.p[0]+w.dir*dt*1.35,w.mark.z]
+      const q=[w.p[0]+w.dir*dt*1.35,w.p[1]+clamp(w.mark.z-w.p[1],-dt,dt)]
       const entering=Math.abs(d)>5.85&&d*w.dir<0
       if(dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue
@@ -279,11 +310,19 @@ export function simulation(map,notify=()=>{},records={}){
       }
     }
   }
+  for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
+  for(const v of parking)if(v.slide)glide(v,dt,clear)
   const walkers=street?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
   for(const group of [s.traffic,s.people])for(const v of group){
-   if(v.waiting)continue
    const walk=group===s.people
+   if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
+   if(v.reroute){
+     v.reroute=false
+     const {e,yaw:a}=net.snap(v.p)
+     const flip=!e.r.one&&cos(v.a-a)<0
+     v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e)
+   }
    let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
    if(dist(v.p,aim)<.72){
     let choices=v.to.links.filter(l=>l.next!==v.from)
@@ -306,11 +345,13 @@ export function simulation(map,notify=()=>{},records={}){
    v.braking=!walk&&speed<v.v-1
    v.v+=(speed-v.v)*Math.min(1,dt*(speed?2:9))
    v.v=Math.min(v.v,remaining/Math.max(.00001,dt))
-   const q=move(v.p,a,dt*v.v)
+   const q=move(v.p,v.recover?v.a:a,dt*v.v)
+   if(v.recover)v.recover=Math.max(0,v.recover-dt)
    if(safe(q,walk?.25:.84)){
      v.travelled=(v.travelled||0)+dt*v.v
      v.p=q
    }
+   else if(v.recover){v.v=0}
    else if(v.e.r.one&&!walk)v.p=[9999,9999]
    else {const temp=v.to;v.to=v.from;v.from=temp}
   }
@@ -322,10 +363,10 @@ export function simulation(map,notify=()=>{},records={}){
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
-  drive(dt,keys);population(dt);contacts(s,safe);finish(dt)
+  drive(dt,keys);population(dt);contacts(s,clear);s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
- Object.assign(s,{player,safe,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{player,safe,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=(street?.marks||[]).map((mark,i)=>{
    const dir=i%2?1:-1
    return {mark,p:street.pos(mark.z,-6.19*dir),dir,v:0,a:dir*PI/2,travelled:0,seed:.127+i*.22,until:3+5*i}

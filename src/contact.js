@@ -8,14 +8,14 @@ const axes=a=>[[Math.sin(a),-Math.cos(a)],[Math.cos(a),Math.sin(a)]]
 function radius(n,axes,size){
  return Math.abs(dot(n,axes[0]))*size[0]+Math.abs(dot(n,axes[1]))*size[1]
 }
-export function overlap(p,a,v){
+export function overlap(p,a,v,first=gt){
  const delta=[v.p[0]-p[0],v.p[1]-p[1]]
- if(dot(delta,delta)>27)return
+ if(dot(delta,delta)>28)return
  const us=axes(a),them=axes(v.a),size=body(v)
  let depth=Infinity,normal
  for(const n of [...us,...them]){
    const gap=dot(n,delta)
-   const d=radius(n,us,gt)+radius(n,them,size)-Math.abs(gap)
+   const d=radius(n,us,first)+radius(n,them,size)-Math.abs(gap)
    if(d<=0)return
    if(d<depth){
      depth=d
@@ -25,39 +25,123 @@ export function overlap(p,a,v){
  return {depth,normal,us,them,size}
 }
 
-// Inelastic impulse along the contact normal, projected onto each vehicle's
-// permitted direction. Correct penetration separately from changes in speed.
-export function contacts(s,safe){
- const parked=!!s.foot
- const angle=parked?s.parkAngle:s.angle
- for(const group of [s.traffic,s.parked])for(const v of group){
-   if(Math.abs(s.car[0]-v.p[0])>5.2||Math.abs(s.car[1]-v.p[1])>5.2)continue
-   const c=overlap(s.car,angle,v)
-   if(!c)continue
-   const {normal:n,us,them,size}=c
-   const immobile=v.parked||v.waiting
-   const u=parked?0:dot(n,us[0]),w=immobile?0:dot(n,them[0])
-   const closing=(parked?0:s.speed)*u-(v.v||0)*w
-   if(closing>0){
-     const impulse=closing/Math.max(.18,u*u/gt[2]+w*w/size[2])
+const add=(p,n,d)=>[p[0]+n[0]*d,p[1]+n[1]*d]
+const limit=(v,m)=>Math.max(-m,Math.min(m,v))
+const velocity=(v,f)=>v.slide||[f[0]*v.v,f[1]*v.v]
+const stationary=v=>v.parked||v.waiting||v.damage>=1
+
+export function parkedAt(v,x,z,r){
+ const dx=x-v.p[0],dz=z-v.p[1]
+ if(Math.abs(dx)>3+r||Math.abs(dz)>3+r)return false
+ const [l,w]=body(v),c=Math.cos(v.a),s=Math.sin(v.a)
+ return Math.max(0,Math.abs(dx*c+dz*s)-w)**2+Math.max(0,Math.abs(dx*s-dz*c)-l)**2<=r*r
+}
+
+// Store the strongest crease in local coordinates. Damage accumulates even
+// when successive impacts land on different panels.
+export function dent(v,closing,x,z){
+ if(closing<=3)return
+ const loss=((closing-3)/23)**1.45
+ v.damage=Math.min(1,(v.damage||0)+loss)
+ if(loss>=(v.worst||0)){
+   v.worst=loss
+   v.dentX=limit(x,1);v.dentZ=limit(z,1)
+ }
+}
+
+function kick(v,frame,n,delta,dv,closing){
+ const [f,right]=frame
+ const side=dot(n,right),front=dot(n,f)
+ const offset=limit(dot(delta,right)*.5,.9)
+ const along=limit(dot(delta,f)*.5,2)
+ dent(v,closing,-side-offset*.6,front+along*.22)
+ const vel=add(velocity(v,f),n,dv)
+ // Lever arm about the centre, with a damped yaw response on tyre contact.
+ const yaw=limit((offset*front-along*side)*dv*.42,3.8)
+ v.v=Math.max(0,dot(vel,f))
+ if(v.slide||stationary(v)||Math.abs(yaw)>.14||Math.abs(dot(vel,right))>.45||dot(vel,f)<0){
+   v.slide=vel
+   v.spin=limit((v.spin||0)+yaw,4)
+   v.loose=Math.max(v.loose||0,Math.min(1.65,.32+Math.abs(dv)*.075))
+ }
+}
+
+// Integrate independent world velocity while a car spins. The navigator only
+// takes over again once the tyres regain grip.
+export function glide(v,dt,safe){
+ if(!v.slide)return stationary(v)
+ const vel=v.slide,speed=Math.hypot(...vel)
+ const q=add(v.p,vel,dt),a=v.a+v.spin*dt
+ const [f,right]=axes(a)
+ if(safe(q,.88)&&safe(add(q,f,1.18),.86)&&safe(add(q,f,-1.18),.86)){
+   v.p=q;v.a=a;v.travelled=(v.travelled||0)+speed*dt
+ }else{
+   dent(v,speed,0,dot(vel,f)>0?-1:1)
+   v.slide=null;v.v=v.spin=0
+   if(!stationary(v)){v.recover=1.6;v.reroute=true}
+   return true
+ }
+ v.loose-=dt;v.spin*=Math.exp(-2.15*dt)
+ const drag=stationary(v)?8.4:5.2
+ const factor=Math.max(0,1-drag*dt/Math.max(.001,speed))
+ // Tyre friction opposes lateral slip as the body turns. Cap the force
+ // so that a broadside skid cannot instantly follow the new heading.
+ const scrub=limit(dot(vel,right)*(1-Math.exp(-2.6*dt)),6*dt)
+ vel[0]=(vel[0]-scrub*right[0])*factor
+ vel[1]=(vel[1]-scrub*right[1])*factor
+ v.v=Math.max(0,dot(vel,f))
+ if(!factor||(!stationary(v)&&v.loose<=0)){
+   v.slide=null;v.spin=0
+   if(stationary(v))v.v=0
+   else {v.recover=1.6;v.reroute=true}
+ }
+ return true
+}
+
+function resolve(s,lead,v,safe){
+ const player=!lead,p=player?s.car:lead.p,first=player?gt:body(lead)
+ if(Math.abs(p[0]-v.p[0])>5.3||Math.abs(p[1]-v.p[1])>5.3)return
+ const c=overlap(p,player?(s.foot?s.parkAngle:s.angle):lead.a,v,first)
+ if(!c)return
+ const {normal:n,us,them,size}=c
+ const fixed=player&&!!s.foot,u=dot(n,us[0])
+ const closing=(player?(fixed?0:s.speed*u):dot(velocity(lead,us[0]),n))-dot(velocity(v,them[0]),n)
+ const locked=stationary(v)&&!v.slide&&closing<6
+ if(closing>0&&!fixed){
+   const impulse=closing/((player?Math.max(.18,u*u):1)/first[2]+(locked?0:1/size[2]))
+   const delta=[v.p[0]-p[0],v.p[1]-p[1]]
+   if(player){
      const forward=s.speed-impulse*u/gt[2]
-     // The traffic AI never reverses along a one-way edge. Stop both
-     // vehicles at a head-on impact instead of engaging reverse gear.
-     if(!parked){
-       s.speed=s.speed<0?Math.min(0,forward):Math.max(0,forward)
-       s.speed=Math.abs(s.speed)<.001?0:Math.max(-10,Math.min(42,s.speed))
-       if(closing>1.3)s.crash=Math.max(s.crash,Math.min(1,(closing-1.3)/15))
+     s.speed=s.speed<0?Math.min(0,forward):Math.max(0,forward)
+     if(Math.abs(s.speed)<.001)s.speed=0
+     if(closing>1.3)s.crash=Math.max(s.crash,Math.min(1,(closing-1.3)/15))
+     const side=dot(n,us[1]),offset=dot(delta,us[1])
+     if(closing>3){
+       // A short lateral kick and counter-yaw leave steering in player control.
+       s.skid=limit((s.skid||0)-side*impulse/gt[2],5)
+       s.yawKick=limit((s.yawKick||0)+(offset*u-dot(delta,us[0])*side)*impulse*.035,1.15)
      }
-     if(!immobile)v.v=Math.max(0,Math.min(42,v.v+impulse*w/size[2]))
-     if(u>.8&&w<-.8){s.speed=0;v.v=0}
-   }
-   const shift=(p,d)=>[p[0]+n[0]*d,p[1]+n[1]*d]
-   const depth=c.depth+.0005
-   // Keep the leading vehicle in its lane. Corrections can move either
-   // participant, but must never teleport a parked car or enter a wall.
-   const q=shift(s.car,-depth),r=shift(v.p,depth)
-   const canMove=!parked&&safe(q,1.12)
-   if(!immobile&&(!canMove||u*s.speed<0||Math.abs(u)<.45)&&safe(r,.84))v.p=r
-   else if(canMove)s.car=q
+     dent(s,closing,side+.28*offset,-u)
+     if(v.trial)s.trial=false
+   }else kick(lead,us,[-n[0],-n[1]],[-delta[0],-delta[1]],impulse/first[2],closing)
+   if(!locked)kick(v,them,n,delta,impulse/size[2],closing)
+ }else if(fixed&&closing>0){
+   v.v=0;v.slide=null
+ }
+ const depth=c.depth+.0005,q=add(p,n,-depth),r=add(v.p,n,depth)
+ const canMove=!fixed&&safe(q,player?1.12:.84)
+ if(!locked&&(!canMove||player&&(u*s.speed<0||Math.abs(u)<.45))&&safe(r,.84))v.p=r
+ else if(canMove){
+   if(player)s.car=q
+   else lead.p=q
+ }
+}
+
+export function contacts(s,safe){
+ const all=s.traffic.concat(s.parked)
+ for(const v of all)resolve(s,null,v,safe)
+ // Only displaced vehicles initiate secondary collisions.
+ for(let i=0;i<all.length;i++)if(all[i].slide){
+   for(let j=0;j<all.length;j++)if(i!==j&&(!all[j].slide||j>i))resolve(s,all[i],all[j],safe)
  }
 }

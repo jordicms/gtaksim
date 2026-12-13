@@ -29,8 +29,8 @@ export function survey(map){
  const angle=z=>Math.atan2(x(z-.25)-x(z+.25),.5)
  const pos=(z,d=0)=>[x(z)+d,z]
  const obstacles=[],runs=[],parked=[]
- function area(z,d,w,l){
-   obstacles.push({p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>pos(z+i*l/2,d+j*w/2))})
+ function area(z,d,w,l,parked=false){
+   obstacles.push({parked,p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>pos(z+i*l/2,d+j*w/2))})
  }
  for(const k of [-1,1]){
    const cuts=[lo,hi,...frontage[k].map(a=>a[0]),...line.map(p=>p[1])]
@@ -48,7 +48,7 @@ export function survey(map){
  for(const [i,z] of [438,446,452,469,482,493,505,512,535,558,567,590,597,612,619,635,643,670,688,712,749,755.5,768,775,782,807,814,820,855,862,884,890,897,904,911,930,936,995,1002,1018].entries()){
    const p=pos(z,-4.43)
    parked.push({p,a:angle(z)+Math.PI,v:0,parked:true,seed:((i*37+13)%101)/101})
-   area(z,-4.43,1.88,4.52)
+   area(z,-4.43,1.88,4.52,true)
  }
  for(const [z,k] of returns)area(z,k*11.41,8.14,.2)
  area(960,-7.07,.23,3.8)

@@ -47,9 +47,15 @@ export async function litoral(buffer,paseo){
 function surface(){
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55})
  mat.onBeforeCompile=shader=>{
-   shader.vertexShader='attribute float finish; attribute vec3 lamps; varying float intensity;\n'+shader.vertexShader.replace('#include <color_vertex>',`
+   shader.vertexShader='attribute float finish; attribute vec3 lamps; attribute vec3 dent; varying float intensity;\n'+shader.vertexShader.replace('#include <color_vertex>',`
      vColor = finish == 1.0 ? instanceColor : color;
+     float crush=dent.z*max(0.,1.-length(position.xz-dent.xy*vec2(.84,2.1))/1.85);
+     vColor *= 1.-crush*.76;
      intensity = finish == 2.0 ? lamps.x : finish == 3.0 ? lamps.y : finish == 4.0 ? lamps.z : 0.;
+   `)
+   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',T.ShaderChunk.begin_vertex+`
+     transformed.xz-=crush*dent.xy*vec2(.47,.88);
+     transformed.y+=crush*(.19+.13*sin(position.z*12.+position.x*9.));
    `)
    shader.fragmentShader='varying float intensity;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
      totalEmissiveRadiance += diffuseColor.rgb * intensity;
@@ -67,6 +73,8 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const {geometry,offset}=models.part(name)
    const lamp=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
    const mesh=new T.InstancedMesh(geometry.clone(),material,capacity)
+   const dent=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
+   mesh.geometry.setAttribute('dent',dent)
    mesh.geometry.setAttribute('lamps',lamp)
    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
    mesh.name=name;mesh.count=0;mesh.visible=false
@@ -82,15 +90,18 @@ export function crowd(scene,height,models,footHeight=()=>0){
      joint.matrixWorld.multiplyMatrices(base,joint.matrix)
      mesh.setMatrixAt(i,joint.matrixWorld)
      mesh.setColorAt(i,tint.set(color))
-     if(lights)lamp.setXYZ(i,lights.front,lights.rear,lights.flash)
+     if(lights){
+       lamp.setXYZ(i,lights.front,lights.rear,lights.flash)
+       dent.setXYZ(i,lights.v.dentX||0,lights.v.dentZ||0,lights.v.damage||0)
+     }
      return joint.matrixWorld
    }
  }
  const origin=new T.Object3D(),lights={},nearby=new WeakSet()
  const cars=vehicles.map(name=>{
-   const body=batch(name+'Chasis',48),far=batch(name+'Lejos',48)
+   const body=batch(name+'Chasis',112),far=batch(name+'Lejos',112)
    // Far assets are on a separate presentation layer and use the car origin.
-   const wheels=['IF','DF','IT','DT'].map(s=>batch(name+s,48))
+   const wheels=['IF','DF','IT','DT'].map(s=>batch(name+s,112))
    const radius=models.part(name+'IF').offset.y
    return {body,far,wheels,radius}
  })
@@ -111,9 +122,10 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const color=v.parked?['#c8d0d5','#e9e9de','#555c66','#7e8d98','#30333a','#c7473a','#f7f5eb'][Math.floor(v.seed*59)%7]:
      paint[Math.floor(v.seed*59)%paint.length]
    const matrix=base(v.p,v.a,.011)
-   lights.front=v.parked?0:.35+(1-s.rhythm.light)*2.5
+   lights.v=v
+   lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
-   lights.flash=v.waiting&&Math.sin(s.t*6)>0?4:0
+   lights.flash=(v.waiting||v.damage>.6)&&Math.sin(s.t*6)>0?4:0
    if(d>range+(nearby.has(v)?6:0)){
      nearby.delete(v)
      return model.far(matrix,color,0,0,lights)
@@ -125,6 +137,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
  function walker(w,s,player=false){
    const {p,a,seed,v}=w
    const actor=walkers[player||seed<.5?0:1]
+   const flinch=w.flinch||0
    const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
    const color=player?'#158f96':shirts[Math.floor(seed*43)%shirts.length]
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
@@ -136,7 +149,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)
    contacts.setMatrixAt(contacts.count++,footprint)
    const idle=1-stride,chat=w.type==='local',beat=s.t*2.7+seed*37
-   const torso=actor.torso(matrix,color,-.043*stride+.012*idle*Math.sin(beat),
+   const torso=actor.torso(matrix,color,-.46*flinch-.043*stride+.012*idle*Math.sin(beat),
       dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
    head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
@@ -146,7 +159,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
      const swing=k*Math.sin(phase)*stride
      const leg=thigh(torso,color,.43*swing+.105*stride)
      shin(leg,color,-stride*(.11+.54*Math.max(0,k*Math.cos(phase))))
-     const upper=arm(torso,color,dance?.62:-.33*swing-.13,dance?k*(1.9+.38*Math.sin(phase+s.t*6)):k*.04)
+     const upper=arm(torso,color,dance?.62:-.33*swing-.13,flinch?k*1.35*flinch:dance?k*(1.9+.38*Math.sin(phase+s.t*6)):k*.04)
      const gesture=chat&&j===(seed<.5?1:0)?.78+.42*Math.sin(beat):0
      hand(upper,color,dance?.64:.2+stride*.25+gesture)
    }
@@ -168,7 +181,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    for(const m of groups){
      m.visible=m.count>0
      if(!m.visible)continue
-     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=true
+     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=m.geometry.attributes.dent.needsUpdate=true
    }
  }
 }

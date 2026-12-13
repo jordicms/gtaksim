@@ -4,7 +4,7 @@
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve vistas. **B** retrocede y **N** avanza. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
+Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve vistas. La tecla **0** inicia o repite la prueba de impactos. **B** retrocede y **N** avanza. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
 
 | Tecla | Vista | Llegada |
 |---|---|---|
@@ -17,12 +17,19 @@ Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve
 | 7 | Villa Elisa | A pie |
 | 8 | El Bartolo | En coche |
 | 9 | Santa Àgueda | En coche, en hora punta |
+| 0 | [Prueba de impactos](https://jordicms.github.io/gtaksim/?vista=impactos) | En coche, en Mohino |
 
 Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
 
 ## Tráfico y costa
 
-Los contactos entre vehículos usan rectángulos orientados, masa estimada y velocidad relativa. En un alcance se transfiere parte de la velocidad al vehículo delantero. Los roces conservan el movimiento paralelo al contacto. La simulación limita el movimiento del tráfico al sentido de la vía. No modela deformación ni rotación libre por impacto.
+Para probar el choque descentrado en Mohino, pulsa **0** y mantén **W** unos tres segundos sin girar. Para comparar, repite con menos velocidad o cambia el punto de contacto. **R** repara tu coche y lo devuelve a la calzada. Los viajes rápidos restauran también el mobiliario y el tráfico.
+
+Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. El daño acumulado se muestra en la zona del golpe más fuerte. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
+
+Los bancos pueden volcar o romperse. Las papeleras, motos estacionadas y bolardos cartográficos pueden caer. Los peatones se apartan, pierden el equilibrio si hay contacto y vuelven a caminar. Los demás elementos del decorado aún tienen cobertura parcial. El mobiliario interactivo se registra al cargar los modelos 3D.
+
+Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
 El tramo detallado de la CV-1502 alcanza 692 m y 12 pasos de peatones. La ampliación hacia la Ratlla incluye cinco pasos de la cartografía, el cruce de Mohino y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
 
@@ -239,7 +246,7 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | M | Mapa, GPS y viaje rápido |
 | T o botón del reloj | Día, hora y escenas locales |
 | Esc o P | Pausa, misiones y ajustes |
-| R | Recolocar el coche en la calzada |
+| R | Reparar y recolocar el coche en la calzada |
 
 Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los cláxones de la hora punta y el bajo de la fiesta. En equipos modestos, elige Ajustes y cambia a calidad eco o vista cenital.
 

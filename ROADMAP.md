@@ -40,7 +40,9 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 - Viajes. Nueve vistas con J, teclas 1 a 9, navegación B y N, 25 destinos y selección libre con GPS. Probada la reapertura del enlace de Carrer de Severo Ochoa.
 - Tráfico. Contacto inelástico con masas estimadas, sin inversión automática de marcha. Prueba de alcance durante 120 pasos con acelerador y un solo impacto en Mohino.
 - Heliòpolis. Ampliación hasta la coordenada local Z 3391,6. Referencia de Street View del cruce de Mohino de noviembre de 2024. Quedan por contrastar las fincas adyacentes. 62 pruebas superadas y 442 archivos de sectores verificados. En la ruta de medición se registran 82,76 MiB de geometría en Heliòpolis y 87,23 MiB en Els Terrers tanto al salir como al regresar.
+- Impactos. Nueva prueba repetible en Mohino con la tecla 0. Se han comprobado el giro descentrado, los contactos en cadena, el desplazamiento del obstáculo de un vehículo aparcado en Ferrandis y la reparación. El daño de la carrocería representa la zona del golpe más fuerte. Falta modelar la rotura de piezas de los coches y las colisiones con más elementos fijos.
+- Mobiliario, peatones y conducción. Bancos rompibles, papeleras, motos y bolardos abatibles, esquiva y recuperación peatonal. Menor resistencia en terreno abierto y arena. 70 pruebas y 442 sectores verificados. Comprobados el viaje 0 en alta y Eco y el reinicio con R. En la medición de geometría, Els Terrers registra 87,27 MiB en ida y vuelta.
 
 ## Siguiente tramo
 
-Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. Contrastar el acceso al paseo, la parada de autobús y los cerramientos con imágenes fechadas. Revisar el comportamiento de varios vehículos en cadena y maniobras de adelantamiento.
+Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. Contrastar el acceso al paseo, la parada de autobús y los cerramientos con imágenes fechadas. Revisar adelantamientos, recuperaciones en curvas y daños de varios impactos en caras distintas.

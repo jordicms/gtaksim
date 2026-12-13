@@ -12,7 +12,7 @@ export function parking(street){
   const p=[x+5.73,z+3.49],a=1.97
   street.parked.push({p,a,v:0,parked:true,seed:((i*37+7)%97)/97})
   const point=(u,v)=>[p[0]+u*Math.cos(a)+v*Math.sin(a),p[1]+u*Math.sin(a)-v*Math.cos(a)]
-  street.obstacles.push({p:[point(-.94,-2.14),point(.94,-2.14),point(.94,2.14),point(-.94,2.14)]})
+  street.obstacles.push({parked:true,p:[point(-.94,-2.14),point(.94,-2.14),point(.94,2.14),point(-.94,2.14)]})
  }
 }
 export function coast(scene,map,height,props,tile,lights,trees){

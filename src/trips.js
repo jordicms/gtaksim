@@ -8,12 +8,14 @@ export const trips=[
  {id:'sant-tomas',name:'Sant Tomàs',detail:'Iglesia desde la calle Bayer',visit:5},
  {id:'villa-elisa',name:'Villa Elisa',detail:'Ruta de las villas',visit:3},
  {id:'bartolo',name:'El Bartolo',detail:'Vistas desde la cima',site:21,time:760},
- {id:'colegio',name:'Santa Àgueda',detail:'Hora punta y doble fila',site:4,time:515}
+ {id:'colegio',name:'Santa Àgueda',detail:'Hora punta y doble fila',site:4,time:515},
+ {id:'impactos',name:'Prueba de impactos',detail:'Mantén W · Pulsa 0 para repetir',point:[362.8,3270],time:655}
 ]
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}
  const pt=t.point?s.net.snap(t.point,true,true):t.site
  s.free();s.time=t.time;s.travel(pt)
+ if(t.id==='impactos')s.impactTrial()
 }
 export function tripIndex(search){
  const key=new URLSearchParams(search).get('vista')

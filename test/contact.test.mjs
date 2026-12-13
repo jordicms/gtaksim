@@ -25,12 +25,15 @@ test('El alcance suave no sacude la cámara ni invierte la marcha',()=>{
  assert.ok(car.v>8)
  assert.equal(hit({speed:4})[0].speed,4)
 })
-test('Contacto lateral, marcha atrás, frontal y vehículos inmóviles',()=>{
+test('Contacto lateral, marcha atrás, frontal y desplazamiento de coches detenidos',()=>{
  assert.equal(hit({p:[1.78,-1.7]})[0].speed,20)
  assert.equal(hit({p:[2.15,-3]})[0].speed,20)
  for(const flag of ['parked','waiting']){
    const [s,v]=hit({[flag]:true,v:0})
-   assert.equal(s.speed,0);assert.deepEqual(v.p,[0,-4.2])
+   assert.ok(s.speed>0&&s.speed<20)
+   assert.ok(v.slide[1]<-8&&v.damage>.5)
+   assert.ok(!overlap(s.car,s.angle,v))
+   assert.equal(hit({[flag]:true,v:0,speed:4})[0].speed,0)
    assert.ok(Math.abs(hit({[flag]:true,v:0,p:[0,4.2],speed:-5})[0].speed)<1e-8)
  }
  const [s,c]=hit({a:Math.PI,v:25})
@@ -41,13 +44,16 @@ test('A velocidad máxima ni atraviesa al coche delantero ni circula hacia atrá
  const s=simulation(map)
  s.free();s.travel(4);s.time=515;s.speed=42
  const car={p:move(s.car,s.angle,5),a:s.angle,seed:.2,v:0,waiting:true}
+ const origin=car.p.slice()
  // Place the same stopped car in a school queue to exercise the simulation loop.
  for(let i=0;i<80;i++){
    s.traffic=[car];s.tick(1/60,{up:true})
    assert.ok(s.speed>=0)
    assert.ok(!overlap(s.car,s.angle,car))
  }
- assert.ok(s.speed<.01)
+ assert.equal(car.damage,1)
+ assert.ok(Math.hypot(car.p[0]-origin[0],car.p[1]-origin[1])>5)
+ assert.ok(s.speed<30)
 })
 
 test('Alcance real en el carril de Mohino durante 120 pasos con acelerador',async()=>{

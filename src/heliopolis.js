@@ -101,8 +101,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   if(z>2880&&z<3100)spot(palm,z+5.25,15+rng()*4,5.1+rng()*3)
   if(rng()<.54){
     place(props.Banco,0xffffff,z+2,10.48,.13,1,1,1,Math.PI/2)
-    b('#63726d',z+3.45,10.64,.58,.47,.9,.51)
-    b(ink,z+3.45,10.64,.957,.49,.11,.54)
+    place(props.Papelera,0xffffff,z+3.45,10.64,.13,1,1,1)
   }
  }
  for(let z=2812;z<endPromenade-2;z+=25){

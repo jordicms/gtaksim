@@ -1,3 +1,4 @@
+import {bindProp} from './impactView.js'
 import * as T from 'three'
 import {random} from './geo.js'
 export const {sin,cos,PI}=Math
@@ -90,7 +91,9 @@ export class Batch {
     }
     for(const {shape,items} of this.list.values()){
       const mesh=new T.InstancedMesh(shape,shape.userData.finishMaterial||(shape.userData.sway?moving:shape.hasAttribute("color")?tinted:mat),items.length)
-      items.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,c)})
+      items.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,c)
+        if(shape.userData.furniture)bindProp(mesh,i,m,shape.userData.furniture)
+      })
       mesh.userData.detail=this.size<100;mesh.castShadow=mesh.receiveShadow=!shape.userData.contact;this.scene.add(mesh)
     }
     this.list.clear()

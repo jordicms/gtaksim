@@ -160,12 +160,9 @@ export function region(map,height,solid,edge,props,soil){
    if(manual(x,z)||solid(x,z,.12)||roadAt(x,z,-.57))continue
    const rod=(c,h,w)=>b.add(tube,c,x,y+h*.5,z,w,h,w)
    if(k==='tree')tree(x,z,6+rng()*2)
-   if(k==='bench'){
-    for(let i=0;i<4;i++)b.block('#996342',x,y+.45,z+i*.14,1.78,.082,.117)
-    for(const i of [-.68,.68])b.block('#40505a',x+i,y+.17,z+.2,.092,.52,.52)
-   }
-   if(k==='bollard')rod('#444d52',.83,.08)
-   if(k==='waste_basket')rod('#476953',.85,.29)
+   if(k==='bench')b.add(props.Banco,0xffffff,x,y,z,1,1,1)
+   if(k==='bollard')b.add(props.Bolardo,'#444d52',x,y,z,.08,.83,.08)
+   if(k==='waste_basket')b.add(props.Papelera,0xffffff,x,y,z,1,1,1)
    if(k==='drinking_water')rod('#637675',.94,.17)
    if(k==='bus_stop'||k==='traffic_signals'||k==='street_lamp'){
     const h=k==='street_lamp'?4.7:2.79

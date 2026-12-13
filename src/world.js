@@ -33,6 +33,9 @@ function leaf(){
 }
 
 export function buildWorld(scene,map,height,props,options={}){
+  props.Bolardo=tube.clone().translate(0,.5,0)
+  props.Bolardo.name='Bolardo'
+  for(const name of ['Banco','Papelera','Boreal','Bolardo'])props[name].userData.furniture=options.furniture
   const plants=vegetation()
   props.Pino=umbrella(plants.Seto)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]

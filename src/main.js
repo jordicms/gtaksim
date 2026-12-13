@@ -67,7 +67,7 @@ function controls(){
   if(code==='KeyM')return paused?resume():menu('map')
   if(code==='KeyJ')return paused&&!$('trips').hidden?resume():menu('trips')
   if(!paused||!$('trips').hidden){
-    if(/^(Digit|Numpad)[1-9]$/.test(code))return quick(Number(code.at(-1))-1)
+    if(/^(Digit|Numpad)[0-9]$/.test(code))return quick((Number(code.at(-1))||10)-1)
     if(code==='KeyN'||code==='KeyB')return cycleTrip(code==='KeyN'?1:-1)
   }
   if(paused)return
@@ -112,7 +112,7 @@ function controls(){
  $('nextTrip').onclick=()=>cycleTrip(1)
  trips.forEach((t,i)=>{
    const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null?'A pie':'Coche')
-   const n=document.createElement('i');n.textContent=i+1;el.prepend(n)
+   const n=document.createElement('i');n.textContent=(i+1)%10;el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);resume()}
  $('travel').onclick=mapTravel
@@ -195,6 +195,13 @@ function toggleAudio(){
 function audio(){
  if(!sound?.enabled)return
  const {ctx,motor,bass,horn}=sound,t=ctx.currentTime,v=Math.abs(s.speed)
+ if(s.crash>(sound.lastCrash||0)+.12){
+   const o=ctx.createOscillator(),gain=ctx.createGain()
+   o.type='triangle';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(32,t+.17)
+   gain.gain.setValueAtTime(.32*s.crash,t);gain.gain.exponentialRampToValueAtTime(.001,t+.26)
+   o.connect(gain).connect(ctx.destination);o.start(t);o.stop(t+.28)
+ }
+ sound.lastCrash=s.crash
  motor.o.frequency.setTargetAtTime(45+(v%10)*6+v,t,.065)
  motor.g.setTargetAtTime(s.foot?0:.038+v*.001,t,.06)
  bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
@@ -219,6 +226,7 @@ function hud(){
  text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
  text('tip',[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
+ text('damage',s.foot||s.damage<.01?'':'Daño '+Math.round(s.damage*100)+' % · R reparar')
  text('gear',s.foot?'A pie':s.speed<0?'Marcha atrás':v<.1?'Punto muerto':'Marcha 0'+(1+Math.floor(v/8)))
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+v*2.38+'%,#ffffff66 '+v*2.38+'%)'
  if(v>1||s.foot||s.t>15)$('help').style.opacity=0
