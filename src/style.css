@@ -55,3 +55,14 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 }
 @media(max-width:420px){#day{display:none}#brand small{display:none}#brand{font-size:19px}}
 #damage{display:block;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}
+#lab{position:absolute;left:var(--edge);top:calc(var(--edge) + 63px);background:var(--glass);padding:16px;border:1px solid #ffffff26;box-shadow:0 6px 25px #0e22332b;border-radius:16px;min-width:258px;font-variant-numeric:tabular-nums}
+#lab .over,.labActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#lab .over{margin-bottom:10px}#motor{color:#8edbc7}
+#measure{font-size:16px}#compare{display:block;color:#cad9df;font-size:12px;margin:5px 0 12px}
+.labActions button{font-size:12px;flex:1;padding:9px 10px;background:#ffffff1a;border-radius:8px}
+.labActions button:hover,.labActions [aria-pressed=true]{background:#22665d}
+#runTrial{background:var(--gold);color:var(--ink)}
+@media(max-width:620px),(max-height:530px){
+ #lab{top:60px;padding:9px;min-width:0}#lab .over{margin-bottom:4px}#measure{font-size:13px}
+ #compare{font-size:10px;margin:3px 0 7px}.labActions button{font-size:11px;padding:7px}
+}

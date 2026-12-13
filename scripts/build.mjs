@@ -5,6 +5,9 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 const read=p=>readFile(p,'utf8')
 const result=await build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
+const physics=await build({entryPoints:['src/rapier.js'],bundle:true,minify:true,write:false,format:'esm',target:'es2022',
+ banner:{js:'/*! Rapier · @dimforge/rapier3d-compat · Apache-2.0\n'+await read('node_modules/@dimforge/rapier3d-compat/LICENSE')+'\n*/'}})
+const rapier=gzipSync(physics.outputFiles[0].contents,{level:9})
 const data=gzipSync(await read('data/benicassim.json'),{level:9}).toString('base64')
 const model=gzipSync(await readFile('assets/Levante-GT.glb'),{level:9}).toString('base64')
 const coast=gzipSync(await readFile('assets/Litoral.glb'),{level:9}).toString('base64')
@@ -16,10 +19,11 @@ const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
 const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
+await writeFile('web/rapier.gz',rapier)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
 const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
 const page=extra=>template.replace('/*JS*/',()=>`window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
-await writeFile('Brisa.html',page('window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('Brisa.html',page('window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('web/index.html',page('window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})

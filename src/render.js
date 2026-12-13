@@ -61,6 +61,31 @@ export function createView(canvas,map,s,mobile,car,models,options){
    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=high;renderer.shadowMap.type=T.PCFShadowMap
  }
+ let lines
+ function drawColliders(lab){
+   if(lines)lines.visible=false
+   if(!lab?.debug||!lab.engine)return
+   const vertices=lab.engine.debug()
+   if(!lines){
+     lines=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({
+       color:0x19ffdd,depthTest:false,depthWrite:false,transparent:true,opacity:.84,toneMapped:false
+     }))
+     lines.renderOrder=100;lines.frustumCulled=false;scene.add(lines)
+   }
+   let pos=lines.geometry.getAttribute('position')
+   if(!pos||pos.array.length<vertices.length){
+     lines.geometry.dispose()
+     lines.geometry=new T.BufferGeometry()
+     pos=new T.BufferAttribute(new Float32Array(vertices.length*2),3).setUsage(T.DynamicDrawUsage)
+     lines.geometry.setAttribute('position',pos)
+   }
+   for(let i=0;i<vertices.length;i+=3){
+     const x=vertices[i]+lab.start[0],z=vertices[i+2]+lab.start[1]
+     pos.setXYZ(i/3,x,height(x,z)+vertices[i+1],z)
+   }
+   pos.needsUpdate=true
+   lines.geometry.setDrawRange(0,vertices.length/3);lines.visible=true
+ }
  function draw(dt,mode,orbit,lift){
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    world.stream.update(...p,range>300)
@@ -145,6 +170,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    }
    nightLights(camera,1-light,range>300)
    reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
+   drawColliders(s.lab)
    post.render(scene)
  }
  return {draw,resize,scene,camera,renderer,stream:world.stream}

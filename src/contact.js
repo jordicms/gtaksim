@@ -1,8 +1,8 @@
 // Plan-view body envelopes in metres, excluding wing mirrors. The traffic
 // seed selects the same model as litoral.js. Mass estimates are in tonnes.
-const gt=[2.27,.94,1.49]
+export const gt=[2.27,.94,1.49]
 const cars=[[2.056,.88,1.14],[2.326,.96,1.62],[2.446,.98,2.1]]
-const body=v=>cars[v.seed<.43?0:v.seed<.79?1:2]
+export const body=v=>cars[v.seed<.43?0:v.seed<.79?1:2]
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]
 const axes=a=>[[Math.sin(a),-Math.cos(a)],[Math.cos(a),Math.sin(a)]]
 function radius(n,axes,size){
@@ -111,6 +111,7 @@ function resolve(s,lead,v,safe){
    const impulse=closing/((player?Math.max(.18,u*u):1)/first[2]+(locked?0:1/size[2]))
    const delta=[v.p[0]-p[0],v.p[1]-p[1]]
    if(player){
+     if(v.trial&&s.lab)s.lab.impact??=Math.abs(s.speed)
      const forward=s.speed-impulse*u/gt[2]
      s.speed=s.speed<0?Math.min(0,forward):Math.max(0,forward)
      if(Math.abs(s.speed)<.001)s.speed=0
@@ -122,7 +123,6 @@ function resolve(s,lead,v,safe){
        s.yawKick=limit((s.yawKick||0)+(offset*u-dot(delta,us[0])*side)*impulse*.035,1.15)
      }
      dent(s,closing,side+.28*offset,-u)
-     if(v.trial)s.trial=false
    }else kick(lead,us,[-n[0],-n[1]],[-delta[0],-delta[1]],impulse/first[2],closing)
    if(!locked)kick(v,them,n,delta,impulse/size[2],closing)
  }else if(fixed&&closing>0){

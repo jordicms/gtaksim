@@ -1,4 +1,5 @@
 import {endPromenade} from './heliopolis.js'
+import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {contacts,glide,parkedAt,dent} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
@@ -141,7 +142,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  function travel(i){
   repair();s.furniture.reset();s.parked=parking=parked()
-  s.extras=[];s.trial=false
+  s.extras=[];endTrial()
   for(const w of s.crossers){
    w.reaction=null;w.flinch=w.untilSafe=0
    w.p=street.pos(w.mark.z,-6.19*w.dir);w.a=w.dir*PI/2
@@ -155,10 +156,17 @@ export function simulation(map,notify=()=>{},records={}){
   refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
   if(s.guide)s.route=s.guide(p)
  }
+ function endTrial(){
+  if(!s.lab)return
+  s.lab.engine?.dispose()
+  s.traffic=s.traffic.filter(v=>!v.trial)
+  s.lab=null
+ }
  function impactTrial(){
-  s.trial=true
-  // Offset rear contact on a straight stretch. Keep the approach clear.
-  s.traffic.push({p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true})
+  const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
+  s.traffic.push(target)
+  s.lab={target,start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
+    frame:0,remainder:0,engine:null,pending:false,debug:false,impact:null}
  }
  function visit(i){
   const [,dest,,point,parking]=visits[i]
@@ -183,6 +191,7 @@ export function simulation(map,notify=()=>{},records={}){
   travel(j.start);stage()
  }
  function free(id){
+  endTrial()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
@@ -198,7 +207,8 @@ export function simulation(map,notify=()=>{},records={}){
  }
  function rescue(){
   const a=net.snap(s.car,true,true)
-  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.trial=false;s.traffic=[];s.near=a;repair();notify('Coche reparado · De vuelta a la calzada')
+  endTrial()
+  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair();notify('Coche reparado · De vuelta a la calzada')
  }
  function finish(dt){
   if(!s.goal)return
@@ -241,7 +251,15 @@ export function simulation(map,notify=()=>{},records={}){
    const thrust=accel>0?(soft?clamp((cruise-s.speed)*1.6,-4,10*grip):10): -6*grip
    s.speed=clamp(s.speed+dt*thrust,-10,42)
   }
-  const a=s.angle+dt*s.yawKick+s.steer*grip*dt*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
+  const yawRate=s.steer*grip*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
+  if(s.lab?.engine){
+   try{return s.lab.engine.step(dt,yawRate,grip)}
+   catch(error){
+     console.warn(error)
+     endTrial();notify('Física clásica restaurada')
+   }
+  }
+  const a=s.angle+dt*(s.yawKick+yawRate)
   const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,Math.sign(s.speed)*1.13)
   s.skid*=Math.exp(-dt*5*grip);s.yawKick*=Math.exp(-dt*4.5*grip)
   if(!clear(q,1.12)||!clear(front,1)||!clear(move(q,a,-Math.sign(s.speed)*1.13),1)){
@@ -277,8 +295,7 @@ export function simulation(map,notify=()=>{},records={}){
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
   s.traffic=s.traffic.filter(v=>dist(v.p,p)<225&&(!v.waiting||school||v.trial))
-  if(s.trial&&(!s.traffic[0]||dist(s.car,s.traffic[0].p)>65||s.traffic[0].damage))s.trial=false
-  if(school&&s.traffic.length<38){
+  if(!s.lab&&school&&s.traffic.length<38){
    for(const i of [4,5,8]){
     const stop=stops[i]
     if(dist(stop.p,p)>145)continue
@@ -290,7 +307,7 @@ export function simulation(map,notify=()=>{},records={}){
    }
   }
   s.people=s.people.filter(v=>dist(v.p,p)<195)
-  for(let i=0;!s.trial&&i<10;i++){
+  for(let i=0;!s.lab&&i<10;i++){
    if(s.traffic.length<(school?38:r.light<.4?7:17))spawn(list)
    if(s.people.length<(party?40:r.beach||school?25:10))spawn(list,true)
   }
@@ -315,6 +332,7 @@ export function simulation(map,notify=()=>{},records={}){
   const walkers=street?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
   for(const group of [s.traffic,s.people])for(const v of group){
+   if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
    if(v.reroute){
@@ -357,13 +375,23 @@ export function simulation(map,notify=()=>{},records={}){
   }
  }
  let refresh=0
- function tick(dt,keys={}){
+ function tick(dt,keys={}){advance(s,dt,keys,simulate)}
+ function simulate(dt,keys){
+  if(s.lab){
+    const {start,angle}=s.lab
+    const across=(s.car[0]-start[0])*cos(angle)+(s.car[1]-start[1])*sin(angle)
+    if(s.foot||dist(s.car,start)>100||Math.abs(across)>12){
+      endTrial();notify('Fin de la prueba · Paseo libre')
+    }
+  }
   s.t+=dt;s.time=(s.time+dt*(s.job<0?1.6:s.job===1?.16:.32))%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   const update=(refresh-=dt)<=0
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
-  drive(dt,keys);population(dt);contacts(s,clear);s.furniture.tick(s,dt,clear);finish(dt)
+  drive(dt,keys);population(dt)
+  if(!s.lab?.engine)contacts(s,clear)
+  s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
  Object.assign(s,{player,safe,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})

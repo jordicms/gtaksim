@@ -43,6 +43,13 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 - Impactos. Nueva prueba repetible en Mohino con la tecla 0. Se han comprobado el giro descentrado, los contactos en cadena, el desplazamiento del obstáculo de un vehículo aparcado en Ferrandis y la reparación. El daño de la carrocería representa la zona del golpe más fuerte. Falta modelar la rotura de piezas de los coches y las colisiones con más elementos fijos.
 - Mobiliario, peatones y conducción. Bancos rompibles, papeleras, motos y bolardos abatibles, esquiva y recuperación peatonal. Menor resistencia en terreno abierto y arena. 70 pruebas y 442 sectores verificados. Comprobados el viaje 0 en alta y Eco y el reinicio con R. En la medición de geometría, Els Terrers registra 87,27 MiB en ida y vuelta.
 
+- Física, iteración 1. Rapier 3D 0.21.0 bajo demanda en el viaje 0. Se comparan dos coches y los cerramientos de Mohino con el motor clásico. Ensayo automático G, cambio X y depuración H. En el ensayo a 60 pasos por segundo se observaron 13,00 m y 106° con Rapier frente a 17,33 m y 136° con el clásico. Ambos resultados coinciden con la comprobación visual en navegador. Se ha probado la versión autónoma en Eco. Pasan 76 pruebas y se verifican 442 sectores.
+- Rendimiento. En la última tanda local de 24 rondas por motor, la mediana del coste por paso fue 0,272 ms con Rapier y 0,128 ms con el clásico. El tiempo varía con la carga del equipo. No extrapolar a tráfico denso ni a móviles.
+
+## Siguiente iteración
+
+Validar la altura física de la calzada, los bordillos, la gravedad y la inclinación de las carrocerías en Mohino. Ampliar a varios vehículos y medir coste con tráfico denso antes de extender Rapier al mapa. Mantener la prueba clásica como referencia.
+
 ## Siguiente tramo
 
 Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. Contrastar el acceso al paseo, la parada de autobús y los cerramientos con imágenes fechadas. Revisar adelantamientos, recuperaciones en curvas y daños de varios impactos en caras distintas.

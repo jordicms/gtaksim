@@ -16,6 +16,7 @@ for(const hash of hashes){
  if(createHash('sha256').update(bytes).digest('hex')!==hash)throw Error('Sector dañado '+hash)
  await writeFile(join(zones,hash+'.gz'),bytes)
 }
+await copyFile('web/rapier.gz',join(out,'rapier.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))
 await writeFile(join(out,'.nojekyll'),'')
 await writeFile(join(out,'index.html'),html)

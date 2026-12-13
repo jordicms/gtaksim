@@ -29,7 +29,7 @@ export function promenadeGround(map,obstacles){
  const at=crossSection(map)
  for(const {a,b} of mohinoFrontage()){
    const p=[[a,-6.22],[a,-5.94],[b,-5.94],[b,-6.22]].map(([z,d])=>at(z,d).slice(0,2))
-   obstacles.push({p})
+   obstacles.push({p,mohino:true})
  }
  return ([x,z])=>{
    const [u,,angle]=at(z)

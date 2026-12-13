@@ -21,9 +21,21 @@ Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve
 
 Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
 
-## Tráfico y costa
+## Comparar las físicas en Mohino
 
-Para probar el choque descentrado en Mohino, pulsa **0** y mantén **W** unos tres segundos sin girar. Para comparar, repite con menos velocidad o cambia el punto de contacto. **R** repara tu coche y lo devuelve a la calzada. Los viajes rápidos restauran también el mobiliario y el tráfico.
+[Prueba con Rapier](https://jordicms.github.io/gtaksim/?vista=impactos) · [Prueba con el motor clásico](https://jordicms.github.io/gtaksim/?vista=impactos&motor=clasico)
+
+1. Pulsa **0** para empezar o repetir la prueba manual. Mantén **W** unos tres segundos sin girar o varía el punto de contacto.
+2. Pulsa **G** o **Ensayo** para reproducir una aceleración fija. El panel mide la velocidad del jugador al chocar, el desplazamiento del coche blanco desde su posición inicial y el ángulo que ha girado.
+3. Pulsa **X** o el nombre del otro motor. Si venías de un ensayo automático, se repite y puedes comparar los dos resultados en el panel. En modo manual vuelves al punto de partida.
+4. Con Rapier y la vista 3D, **H** o **Límites** muestra los volúmenes de colisión.
+5. Pulsa **R** para reparar el coche y salir de la prueba. También termina al alejarte más de 100 m de la salida, desviarte más de 12 m del eje de la avenida o bajarte del coche.
+
+La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva incorporado. Si la carga falla, el motor clásico sigue disponible. El ensayo usa dos vehículos y los cerramientos de Mohino. Rapier activa muros a menos de 40 m de cualquiera de los coches y los retira a partir de 48 m. La simulación se limita al plano de la carretera. El resto del mapa conserva su física habitual.
+
+Con `npm run impactos` se alternan los dos motores, con cuatro rondas de calentamiento y 24 medidas por motor. Cada ronda simula 320 pasos de 1/60 s con acelerador durante los 172 primeros. La mediana y el percentil 95 se calculan sobre el coste medio por paso de cada ronda. Esta prueba en Node excluye la carga y el renderizado.
+
+## Tráfico y costa
 
 Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. El daño acumulado se muestra en la zona del golpe más fuerte. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
 
