@@ -6,3 +6,7 @@
 *.blend binary
 *.zip binary
 *.ktx2 binary
+*.gz binary
+/index.html linguist-generated=true
+/zones/** linguist-generated=true
+/detalle.ktx2 linguist-generated=true
