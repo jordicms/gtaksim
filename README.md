@@ -28,7 +28,7 @@ El tramo detallado de la CV-1502 alcanza 692 m y 12 pasos de peatones. La amplia
 
 ## Publicación
 
-GitHub Pages sirve la raíz de `main`. Ejecuta `npm run pages` para compilar, pasar las pruebas y generar `index.html`, `detalle.ktx2`, `.nojekyll` y `zones/`. Incluye los cambios de estos archivos en el commit de publicación. La rama `gh-pages` contiene una copia únicamente del juego compilado. Para actualizar esa copia desde un worktree de esa rama ejecuta desde el repositorio de código `node scripts/pages.mjs RUTA_DEL_WORKTREE` después de compilar y revisa los cambios antes de subirlos.
+Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml` instala las dependencias, ejecuta las pruebas y publica solo la carpeta `dist/` en GitHub Pages. Se puede ejecutar a mano desde Actions. Para reproducir la entrega en local usa `npm ci` y `npm run pages`. Los 442 paquetes de zona se verifican antes de publicar. La rama `gh-pages` conserva la compilación inicial como respaldo y no interviene en las actualizaciones automáticas.
 
 ## Desarrollo local
 

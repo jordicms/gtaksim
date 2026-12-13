@@ -7,7 +7,7 @@ El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el
 1. Comprueba `git status -sb` y los últimos commits. Respeta las modificaciones sin confirmar. Trabaja en una rama temática desde `main`.
 2. Elige un tramo o una mejora comprobable. Apunta las vistas de referencia, el encuadre, la hora y los límites de la reconstrucción. Distingue la posición cartográfica de las dimensiones inferidas.
 3. Ejecuta `npm run check` y `npm run measure`. Revisa la versión autónoma y el servidor local con `?fps`. Prueba Alta y Eco. Compara los mismos encuadres con la misma hora y revisa errores de WebGL.
-4. Registra aquí el resultado y lo que falte. Haz un commit por cambio independiente. Integra en `main` al completar las pruebas. Reserva las etiquetas para entregas. El remoto es jordicms/gtaksim. Para publicar en Pages, actualiza la raíz de main con npm run pages.
+4. Registra aquí el resultado y lo que falte. Haz un commit por cambio independiente. Integra en `main` al completar las pruebas. Reserva las etiquetas para entregas. El remoto es jordicms/gtaksim. El flujo de Pages compila y publica tras integrar en main. Verifica el resultado en Actions.
 
 ## Objetivos por área
 
