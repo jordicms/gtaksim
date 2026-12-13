@@ -1,0 +1,175 @@
+import * as T from 'three'
+import {random} from './geo.js'
+import {texture} from './art.js'
+
+// One repeatable, tileable detail map. Channels encode render grain, long
+// streaks and a coarse weave for plaster, timber and awnings respectively.
+export function grainPixels(){
+   const rng=random(261),w=512,h=512,pixels=new Uint8ClampedArray(w*h*4)
+   const lattice=(a,b)=>{
+     const grid=Float32Array.from({length:a*b},()=>rng()-.5)
+     return (x,y)=>{
+       const u=x*a/w,v=y*b/h,i=Math.floor(u),j=Math.floor(v)
+       const f=u-i,g=v-j,k=(i+1)%a,l=(j+1)%b
+       return (grid[j*a+i]*(1-f)+grid[j*a+k]*f)*(1-g)+(grid[l*a+i]*(1-f)+grid[l*a+k]*f)*g
+     }
+   }
+   const big=lattice(8,8),fine=lattice(64,64),drip=lattice(124,5)
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const i=(y*w+x)*4
+     pixels[i]=128+big(x,y)*58+fine(x,y)*55+(rng()+rng()-1)*119
+     pixels[i+1]=130+drip(x,y)*188+big(x,y)*33
+     pixels[i+2]=128+Math.cos(x*Math.PI/2)*49+Math.sin(y*Math.PI/2)*37+54*(rng()-.5)
+     pixels[i+3]=255
+   }
+   return pixels
+}
+export function detailMap(){
+ return texture((c,w,h)=>{
+   const img=c.createImageData(w,h)
+   img.data.set(grainPixels())
+   c.putImageData(img,0,0)
+ },512)
+}
+
+const reflectionGLSL=`
+ uniform samplerCube streetCube;
+ uniform float streetStrength;
+ uniform float uLit;
+ vec3 streetReflection(vec3 V,vec3 N){
+    vec3 R=inverseTransformDirection(reflect(-V,N),viewMatrix);
+    vec3 ambient=mix(vec3(.076,.112,.128),vec3(.39,.61,.82),smoothstep(-.075,.45,R.y));
+    ambient*=1.-uLit*.92;
+    vec3 city=textureCube(streetCube,R).rgb;
+    float nearField=1.-smoothstep(42.,105.,length(vViewPosition));
+    return mix(ambient,city,streetStrength*nearField*.84);
+ }
+`
+function reflect(shader,env){
+ Object.assign(shader.uniforms,{streetCube:env.cube,streetStrength:env.strength,uLit:env.night})
+ shader.fragmentShader=shader.fragmentShader.replace('void main() {',reflectionGLSL+'\nvoid main() {')
+}
+
+export function finishes(props,compressed){
+ const grain=compressed||detailMap()
+ grain.colorSpace=T.NoColorSpace
+ const env={cube:{value:null},strength:{value:0},night:{value:0}}
+ function building(shader){
+   reflect(shader,env)
+   shader.uniforms.renderGrain={value:grain}
+   shader.vertexShader='varying vec3 worldBlock;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworldBlock=position;')
+   shader.fragmentShader='varying vec3 worldBlock; uniform sampler2D renderGrain;\n'+shader.fragmentShader
+   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+     #include <roughnessmap_fragment>
+     vec2 unit=fract(vMapUv*vec2(2.,1.));
+     float glazing=step(.16,unit.x)*step(unit.x,.8)*step(.22,unit.y)*step(unit.y,.84);
+     roughnessFactor=mix(.92,.29,glazing);
+   `).replace('#include <normal_fragment_maps>',`
+     #include <normal_fragment_maps>
+     vec2 plasterUV=vec2(worldBlock.x+.73*worldBlock.z,worldBlock.y)*.46;
+     vec2 relief=(texture2D(renderGrain,plasterUV).rg-.5);
+     normal=normalize(normal+vec3(relief.x,relief.y,relief.x*.63)*.17*(1.-glazing));
+   `).replace('#include <emissivemap_fragment>',`
+     #include <emissivemap_fragment>
+     vec2 cell=floor(vMapUv*vec2(2.,1.));
+     vec2 pane=fract(vMapUv*vec2(2.,1.));
+     vec3 facadeNormal=abs(inverseTransformDirection(normal,viewMatrix));
+     vec2 metres=vec2(dot(worldBlock.xz,facadeNormal.zx),worldBlock.y);
+     vec2 grain=texture2D(renderGrain,metres*.46).rg-.5;
+     float soot=texture2D(renderGrain,metres*vec2(.085,.126)).g;
+     diffuseColor.rgb*=.99+grain.r*.52+grain.g*.12-.29*soot*(1.-smoothstep(.0,.32,pane.y));
+     diffuseColor.rgb*=.77+.23*smoothstep(.03,.51,vMapUv.y);
+     float seed=fract(sin(dot(cell,vec2(12.9898,78.233))+vColor.g*134.)*43758.545);
+     float paneMask=step(.151,pane.x)*step(pane.x,.807)*step(.209,pane.y)*step(pane.y,.851)*step(.018,abs(pane.x-.477));
+     // A shallow recess with curtains behind the glass. Fade folds before they alias.
+     vec3 V=normalize(vViewPosition);
+     vec3 worldEye=inverseTransformDirection(V,viewMatrix);
+     float shift=dot(worldEye.xz,facadeNormal.zx)*.078;
+     float inside=pane.x+shift;
+     float edge=min(pane.x-.151,.807-pane.x);
+     float curtains=smoothstep(.15,.168,abs(inside-.477)+seed*.093);
+     float folds=.65+.23*cos(inside*125.+seed*15.)*(1.-smoothstep(.007,.03,fwidth(inside)));
+     vec3 linen=mix(vec3(.71,.55,.39),vec3(.69,.78,.72),seed);
+     diffuseColor.rgb=mix(diffuseColor.rgb,linen*folds,paneMask*curtains*.73);
+     diffuseColor.rgb*=1.-paneMask*.58*(1.-smoothstep(.0,.084,min(edge,.851-pane.y)));
+     float closed=step(.924-seed*.79,pane.y)*step(seed,.65);
+     float slat=fract(pane.y*40.);
+     float contrast=1.-smoothstep(.009,.051,fwidth(vMapUv.y));
+     float blind=.84+.16*contrast*smoothstep(.14,.41,slat);
+     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.61,.57,.49)*blind,closed*paneMask);
+     if(seed>.68)totalEmissiveRadiance+=vec3(1.,.51,.19)*uLit*(.11+.42*seed)*paneMask*smoothstep(.21,.56,pane.y);
+   `).replace('#include <opaque_fragment>',`
+     vec3 eye=normalize(vViewPosition);
+     float fres=pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+     vec3 exterior=streetReflection(eye,normal);
+     outgoingLight=mix(outgoingLight,exterior*vec3(.71,.86,.92),paneMask*(1.-closed)*(.30+.49*fres)*(1.-uLit*.7));
+     #include <opaque_fragment>
+   `)
+ }
+ function shop(shader){
+   reflect(shader,env)
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+     vec3 eye=normalize(vViewPosition);
+     float f=pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+     vec3 sky=streetReflection(eye,normal);
+     outgoingLight=mix(outgoingLight,sky*vec3(.82,.93,.97),(.29+.49*f)*(1.-.56*uLit));
+     #include <opaque_fragment>
+   `)
+ }
+ const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+ mat.userData.sharedBlock=true
+ mat.onBeforeCompile=shader=>{
+   reflect(shader,env)
+   shader.uniforms.detailMap={value:grain}
+   shader.vertexShader='attribute float finish; varying float coating; varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncoating=finish;localPos=position;')
+   shader.fragmentShader='varying float coating; varying vec3 localPos; uniform sampler2D detailMap;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+     #include <emissivemap_fragment>
+     vec2 UV=vec2(localPos.x+.71*localPos.z,localPos.y+.45*localPos.z);
+     vec3 micro=texture2D(detailMap,UV*.67).rgb-.5;
+     float fibre=texture2D(detailMap,UV*vec2(.41,.084)).g-.5;
+     diffuseColor.rgb*=1.+micro.r*.31+(coating==6.?fibre*.69:micro.b*.18);
+     diffuseColor.rgb*=.76+.24*smoothstep(.0,.29,localPos.y);
+   `).replace('#include <opaque_fragment>',`
+     if(coating==5.){
+       vec3 eye=normalize(vViewPosition);
+       float f=pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+       outgoingLight=mix(outgoingLight,streetReflection(eye,normal)*vec3(.76,.87,.94),.41+.36*f);
+     }
+     #include <opaque_fragment>
+   `)
+ }
+ for(const name of ['Balcon','Fachada','Banco','Coral','Marina','Agave','Olivo','Cipres','Papelera'])props[name].userData.finishMaterial=mat
+ function monument(shader){
+   reflect(shader,env)
+   shader.uniforms.finishNoise={value:grain}
+   shader.vertexShader='varying vec3 sitePos; varying vec3 siteN; attribute float finishId; varying float surfaceId;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+     #include <begin_vertex>
+     sitePos=position;siteN=normal;surfaceId=finishId;
+   `)
+   shader.fragmentShader='varying vec3 sitePos; varying vec3 siteN; varying float surfaceId; uniform sampler2D finishNoise;\n'+shader.fragmentShader
+     .replace('#include <color_fragment>',`
+       #include <color_fragment>
+       vec2 metres=abs(siteN.y)>.68?sitePos.xz:vec2(dot(sitePos.xz,normalize(vec2(-siteN.z,siteN.x))),sitePos.y);
+       vec3 grain=texture2D(finishNoise,metres*.49).rgb-.5;
+       float tileMask=1.-step(.4,abs(surfaceId-2.));
+       float glassMask=1.-step(.4,abs(surfaceId-1.));
+       float ceramic=1.-step(.4,abs(surfaceId-4.));
+       float timber=1.-step(.4,abs(surfaceId-3.));
+       vec2 rows=metres*vec2(6.8,3.54);
+       float tileDetail=.13*cos(rows.x*6.283)-.27*step(.91,fract(rows.y));
+       float grout=(1.-smoothstep(.01,.08,fract(metres.y*8.6)))*(1.-smoothstep(.035,.17,fwidth(metres.y)*8.6));
+       diffuseColor.rgb*=1.+grain.r*.56+grain.g*(.15+timber*.8)-.13*ceramic*grout+
+         tileMask*tileDetail*(1.-smoothstep(.09,.52,length(fwidth(rows))));
+       diffuseColor.rgb*=.71+.29*smoothstep(-.1,.84,sitePos.y);
+     `).replace('#include <roughnessmap_fragment>',`
+        #include <roughnessmap_fragment>
+        roughnessFactor=mix(clamp(.77+grain.r*.24-tileMask*.16,.4,1.),.17,glassMask);
+     `).replace('#include <opaque_fragment>',`
+        vec3 eye=normalize(vViewPosition);
+        float fres=pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+        outgoingLight=mix(outgoingLight,streetReflection(eye,normal)*vec3(.63,.81,.94),glassMask*(.39+.46*fres));
+        #include <opaque_fragment>
+     `)
+ }
+ return {env,building,shop,monument}
+}

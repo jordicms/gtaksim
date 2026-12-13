@@ -1,0 +1,153 @@
+// Local metric frame. +X seaward, -Z along the coast towards Voramar.
+export const bearing = 49*Math.PI/180
+export function project({lat,lon}){
+  const n=(lat-40.04734)*111036, e=(lon-.06961)*85335
+  return [e*Math.cos(bearing)-n*Math.sin(bearing),-n*Math.cos(bearing)-e*Math.sin(bearing)]
+}
+export const hotel=project({lat:40.05743,lon:.08472}), church=project({lat:40.05519,lon:.06456})
+export const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+export function random(seed=7){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
+export function rect(x,z,w,d){return [[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]]}
+export function lineX(points,z){
+  let i=0,end=points.length
+  while(i<end){
+    const mid=(i+end)>>1
+    if(points[mid][1]<z)i=mid+1
+    else end=mid
+  }
+  if(i===points.length)return points.at(-1)[0]
+  if(!i)return points[0][0]
+  const [x0,z0]=points[i-1],[x1,z1]=points[i]
+  return x0+(x1-x0)*(z-z0)/(z1-z0)
+}
+export function segment(x,z,[ax,az],[bx,bz]){
+  const dx=bx-ax,dz=bz-az
+  const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
+  const px=ax+dx*t,pz=az+dz*t
+  return {x:px,z:pz,d:Math.hypot(x-px,z-pz),yaw:Math.atan2(dx,-dz)}
+}
+export function nearRoad(roads,x,z,filter=()=>true){
+  let best={d:Infinity}
+  for(const r of roads)if(filter(r))for(let i=1;i<r.p.length;i++){
+    const s=segment(x,z,r.p[i-1],r.p[i])
+    if(s.d<best.d)best={...s,r}
+  }
+  return best
+}
+export function collides(p,x,z,r){
+  let inside=false
+  for(let i=0,j=p.length-1;i<p.length;j=i++){
+    const a=p[i],b=p[j]
+    if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside
+    if(r>0&&segment(x,z,a,b).d<r)return true
+  }
+  return inside
+}
+export function buildingIndex(buildings){
+  const grid=new Map()
+  for(const {p,holes} of buildings){
+    const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
+    for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)
+      for(let j=Math.floor(Math.min(...zs)/40);j<=Math.floor(Math.max(...zs)/40);j++){
+        const key=i+10000*j
+        if(!grid.has(key))grid.set(key,[])
+        grid.get(key).push({p,holes})
+      }
+  }
+  return (x,z,r=1.2)=>{
+    for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
+      for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++)
+        if(grid.get(i+10000*j)?.some(({p,holes})=>collides(p,x,z,r)&&!holes?.some(h=>collides(h,x,z,0)&&h.every((v,k)=>segment(x,z,v,h[(k+1)%h.length]).d>r))))return true
+    return false
+  }
+}
+export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+export const coast=[[-160,-2650],[-45,-1840],[25,-1690],[44,-1460],[46,-1160],[59,-780],[72,-645],[65,-310],[39,-115],[41,80],[62,245],[128,518],[180,810],[181,1080],[240,1460],[304,1820],[404,2110],[563,2560],[706,3010],[861,3440],[990,3920]]
+export const sites=[
+ ['Torre de Sant Vicent',[0,0]],['L’Almadrava',[41,-648]],['Hotel Voramar',hotel],
+ ['Sant Tomàs',church],['Santa Àgueda',[-1431,-180]],['E. I. Doloretes',[-675,-292]],
+ ['Estació',[-945,421]],['Aquarama',[-1244,806]],['El Palmerar',[-294,3197]],['Els Terrers',[137,1000]],['Heliòpolis',[633,2860]],['Les Vil·les',[5,-1260]],['Els Dolors',[-858,-138]]
+]
+export const limits=[-5880,1360,-3880,5250]
+export function inside([x,z],margin=0){
+  return x>limits[0]+margin&&x<limits[1]-margin&&z>limits[2]+margin&&z<limits[3]-margin
+}
+export function convert(city){
+ if(!city?.elements||city.remark)throw Error('Datos OSM incompletos')
+ const roads=[],buildings=[],water=[],parks=[],pools=[],places=structuredClone(sites)
+ const round=p=>project(p).map(v=>Math.round(v*10)/10)
+ for(const e of city.elements){
+   const t=e.tags||{},p=(e.geometry||e.members?.flatMap(m=>m.geometry||[])||(e.lat?[e]:[])).filter(Boolean).map(round)
+   if(!p.length||!p.some(a=>inside(a,-180)))continue
+   const c=p.reduce((a,b)=>a.map((v,k)=>v+b[k]/p.length),[0,0])
+   const label=(t.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   for(const [i,re] of [[4,/santa agueda/],[5,/doloretes|martinez tarrega/],[8,/palmerar/],[2,/voramar/]]){
+     if(re.test(label)&&(t.amenity==='school'||t.amenity==='kindergarten'||t.tourism==='hotel')&&dist(c,sites[i][1])<550)places[i][1]=c
+   }
+   if(e.type!=='way'||p.length<2)continue
+   if(t.natural==='coastline')water.push(...p)
+   if(t.highway&&/^(residential|living_street|unclassified|tertiary|secondary|primary|trunk|motorway|service|pedestrian|cycleway|footway|path)(_link)?$/.test(t.highway)){
+    const walk=/pedestrian|cycleway|footway|path/.test(t.highway)
+    if(t.oneway==='-1')p.reverse()
+    const privateWay=['private','no'].includes(t.access)||t.motor_vehicle==='no'||t.motorcar==='no'
+    roads.push({one:['-1','1','yes','true'].includes(t.oneway)||t.junction==='roundabout',kind:t.highway,name:t.name||t.ref||(walk?'Passeig':'Benicàssim'),walk:walk||privateWay,p,w:clamp(parseFloat(t.width)||Number(t.lanes)*3.3||(walk?3.6:t.highway==='service'?4.2:/trunk|primary|motorway/.test(t.highway)?10:7),walk?2:4.4,18)})
+   }
+   if(p.length<4||dist(p[0],p.at(-1))>.2)continue
+   p.pop()
+   if(t.leisure==='swimming_pool')pools.push(p)
+   else if(t.leisure==='park')parks.push(p)
+   else if(t.building&&t.building!=='no'&&!collides(p,0,0,5)){
+     const h=clamp(parseFloat(t.height)||Number(t['building:levels'])*3.1||({apartments:18,hotel:15,garage:3,church:15,house:6}[t.building]||7),2,100)
+     buildings.push({p,h,villa:c[0]>-55&&c[1]<-535,site:dist(c,church)<24?3:dist(c,hotel)<28?2:null})
+   }
+ }
+ if(roads.length<100||buildings.length<100||nearRoad(roads,0,0,r=>!r.walk).d>185)throw Error('Cobertura insuficiente')
+ const shore=[]
+ for(const pt of water.sort((a,b)=>a[1]-b[1]))if((!shore.length||pt[1]-shore.at(-1)[1]>6))shore.push(pt)
+ return {real:true,roads,buildings,parks,pools,sites:places,shore:shore.length>30?shore:coast,date:city.osm3s?.timestamp_osm_base}
+}
+export function terrain(tiles){
+ const cs=Math.cos(bearing),sn=Math.sin(bearing)
+ const index=new Map(tiles?.map(t=>[t.x+2048*t.y,t.heights]))
+ return (x,z)=>{
+  const lat=40.04734+(-z*cs-x*sn)/111036,lon=.06961+(x*cs-z*sn)/85335
+  const u=(lon+180)/360*524288-.5,v=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*262144-.5
+  const i=Math.floor(u),j=Math.floor(v)
+  const at=(a,b)=>index.get((a>>8)+2048*(b>>8))?.[(a&255)+(b&255)*256]||0
+  return ((1-u+i)*at(i,j)+(u-i)*at(i+1,j))*(1-v+j)+((1-u+i)*at(i,j+1)+(u-i)*at(i+1,j+1))*(v-j)
+ }
+}
+
+// Smoothed DEM on the coastal plain, blended into mean sea level across the beach.
+export function elevation(map){
+ const grid=map.grid
+ if(!grid)return ()=>0
+ // Exclude the sharp outline of breakwaters from the inland grade.
+ const profile=[]
+ for(let z=-2400;z<=4100;z+=10){
+   let total=0,weight=0
+   for(let k=-13;k<=13;k++){
+     const w=14-Math.abs(k)
+     total+=w*lineX(map.shore,z+10*k);weight+=w
+   }
+   profile.push([total/weight,z])
+ }
+ const smooth=grid.map((row,j)=>row.map((v,i)=>{
+   if(!j||!i||j===grid.length-1||i===row.length-1)return v/10
+   let sum=0
+   for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)sum+=grid[j+b][i+a]*(b?1:2)*(a?1:2)
+   return sum/160
+ }))
+ return (x,z)=>{
+   const u=clamp((x+9100)/50,0,225.999),v=clamp((z+7050)/50,0,272.999)
+   const i=Math.floor(u),j=Math.floor(v)
+   const row=k=>smooth[k][i]*(1-u+i)+smooth[k][i+1]*(u-i)
+   const h=row(j)*(1-v+j)+row(j+1)*(v-j)
+   const inland=Math.max(0,lineX(map.shore,z)-x-24)
+   // Keep the seafront grade modest despite rooftops in the coarse surface model.
+   const transition=clamp((inland-380)/510,0,1)
+   const beachBlend=clamp(inland/42,0,1)
+   const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
+   return grade+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+ }
+}

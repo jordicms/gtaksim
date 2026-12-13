@@ -1,0 +1,9 @@
+{
+  "name":"brisa-benicassim",
+  "private":true,
+  "version":"0.11.0",
+  "type":"module",
+  "scripts":{"build":"node scripts/monuments.mjs && node scripts/build.mjs","start":"npm run build && node scripts/serve.mjs","test":"node --test","map":"node scripts/map.mjs && npm run build"},
+  "dependencies":{"three":"0.182.0"},
+  "devDependencies":{"esbuild":"0.27.7"}
+}

@@ -1,0 +1,29 @@
+import {generateKTX} from './ktx.mjs'
+import {bake} from './zones.mjs'
+import {build} from 'esbuild'
+import {readFile,writeFile} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
+const read=p=>readFile(p,'utf8')
+const result=await build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
+const data=gzipSync(await read('data/benicassim.json'),{level:9}).toString('base64')
+const model=gzipSync(await readFile('assets/Levante-GT.glb'),{level:9}).toString('base64')
+const coast=gzipSync(await readFile('assets/Litoral.glb'),{level:9}).toString('base64')
+const paseo=gzipSync(await readFile('assets/Paseo.glb'),{level:9}).toString('base64')
+const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+const css=await read('src/style.css')
+const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
+const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
+const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
+const ktx=generateKTX()
+await writeFile('web/detalle.ktx2',ktx)
+const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
+const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
+const page=extra=>template.replace('/*JS*/',()=>`window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
+await writeFile('Brisa-0.11.html',page('window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('web/index.html',page('window.zones='+JSON.stringify(manifest)+';'))
+console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
+const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
+const viewer=(await read('src/estudio.html')).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)
+await writeFile('Litoral.html',viewer+'\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->')
+const other=viewer.replace('window.litoral="'+coast+'"','window.paseo="'+paseo+'"').replaceAll('Litoral','Paseo').replace('Colección litoral','Colección paseo')
+await writeFile('Paseo.html',other+'\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->')

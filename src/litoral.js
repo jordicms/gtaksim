@@ -1,0 +1,174 @@
+import {contactPatch} from './art.js'
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {dist} from './geo.js'
+
+export const vehicles=['Cala','Serra','Pinar']
+export const people=['Alex','Ona']
+const paint=['#be392b','#269688','#ffba41','#fbf3d9','#334356','#4482a2','#863849','#ededeb','#52774a','#69bbbd']
+const shirts=['#f4b52d','#1b9099','#f37357','#f5ede1','#38487c','#799749','#ab5588','#fa7450']
+const lamps={Faro:2,Freno:3,Intermitente:4}
+
+// Merge primitives of one rigid piece only. The local joint stays in the source hierarchy.
+export const modules=['Coral','Marina','Agave','Cipres','Olivo','Semaforo','Fachada','Balcon']
+export async function litoral(buffer,paseo){
+ const sources=await Promise.all([buffer,paseo].filter(Boolean).map(b=>new GLTFLoader().parseAsync(b,'')))
+ const scenes=sources.flatMap(g=>g.scenes)
+ const parts=new Map()
+ function part(name){
+   if(parts.has(name))return parts.get(name)
+   const obj=scenes.map(s=>s.getObjectByName(name)).find(Boolean)
+   if(!obj)throw new Error('Falta el modelo '+name)
+   const primitives=obj.isMesh?[obj]:obj.children.filter(o=>o.isMesh&&o.name.startsWith(name+'Mesh'))
+   if(!primitives.length)throw new Error('Malla vacía '+name)
+   const merged=mergeGeometries(primitives.map(({geometry:g,material:m})=>{
+     const h=new T.BufferGeometry(),n=g.attributes.position.count
+     h.setAttribute('position',g.attributes.position)
+     h.setAttribute('normal',g.attributes.normal)
+     h.setIndex(g.index)
+     const colors=new Float32Array(3*n)
+     for(let i=0;i<n;i++)m.color.toArray(colors,3*i)
+     h.setAttribute('color',new T.BufferAttribute(colors,3))
+     const kind=/^(Tela|Laca)/.test(m.name)?1:['284850','558181','345869'].includes(m.name)?5:
+       ['85482b','d69554','735741','76583f','664b35'].includes(m.name)?6:lamps[m.name]||0
+     h.setAttribute('finish',new T.BufferAttribute(new Float32Array(n).fill(kind),1))
+     return h
+   }))
+   merged.name=name
+   const result={geometry:merged,offset:obj.position.clone()}
+   parts.set(name,result)
+   return result
+ }
+ const props=Object.fromEntries(['Banco','Papelera','Boreal',...(paseo?modules:[])].map(k=>[k,part(k).geometry]))
+ return {props,part}
+}
+
+function surface(){
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55})
+ mat.onBeforeCompile=shader=>{
+   shader.vertexShader='attribute float finish; attribute vec3 lamps; varying float intensity;\n'+shader.vertexShader.replace('#include <color_vertex>',`
+     vColor = finish == 1.0 ? instanceColor : color;
+     intensity = finish == 2.0 ? lamps.x : finish == 3.0 ? lamps.y : finish == 4.0 ? lamps.z : 0.;
+   `)
+   shader.fragmentShader='varying float intensity;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+     totalEmissiveRadiance += diffuseColor.rgb * intensity;
+   `)
+ }
+ return mat
+}
+
+export function crowd(scene,height,models,footHeight=()=>0){
+ const patch=contactPatch(),contacts=new T.InstancedMesh(patch,patch.userData.finishMaterial,320)
+ contacts.frustumCulled=false;contacts.name='Contacto';scene.add(contacts)
+ const footprint=new T.Matrix4()
+ const groups=[],material=surface(),tint=new T.Color()
+ function batch(name,capacity){
+   const {geometry,offset}=models.part(name)
+   const lamp=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
+   const mesh=new T.InstancedMesh(geometry.clone(),material,capacity)
+   mesh.geometry.setAttribute('lamps',lamp)
+   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+   mesh.name=name;mesh.count=0;mesh.visible=false
+   mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true
+   scene.add(mesh);groups.push(mesh)
+   const joint=new T.Object3D()
+   if(!name.endsWith('Lejos')||name.endsWith('CabezaLejos'))joint.position.copy(offset)
+   return (base,color,rx=0,rz=0,lights=null,ry=0)=>{
+     const i=mesh.count++
+     if(i>=capacity)throw new RangeError(name)
+     joint.rotation.set(rx,ry,rz,'ZXY')
+     joint.updateMatrix()
+     joint.matrixWorld.multiplyMatrices(base,joint.matrix)
+     mesh.setMatrixAt(i,joint.matrixWorld)
+     mesh.setColorAt(i,tint.set(color))
+     if(lights)lamp.setXYZ(i,lights.front,lights.rear,lights.flash)
+     return joint.matrixWorld
+   }
+ }
+ const origin=new T.Object3D(),lights={},nearby=new WeakSet()
+ const cars=vehicles.map(name=>{
+   const body=batch(name+'Chasis',48),far=batch(name+'Lejos',48)
+   // Far assets are on a separate presentation layer and use the car origin.
+   const wheels=['IF','DF','IT','DT'].map(s=>batch(name+s,48))
+   const radius=models.part(name+'IF').offset.y
+   return {body,far,wheels,radius}
+ })
+ const walkers=people.map(name=>({
+   head:batch(name+'Cabeza',160),far:batch(name+'CabezaLejos',160),
+   torso:batch(name+'Torso',160),
+   sides:['I','D'].map(side=>['Muslo','Pierna','Brazo','Mano'].map(j=>batch(name+j+side,160)))
+ }))
+ function base([x,z],a,y,scale=1){
+   origin.position.set(x,height(x,z)+y,z)
+   origin.rotation.set(0,-a,0)
+   origin.scale.setScalar(scale)
+   origin.updateMatrix()
+   return origin.matrix
+ }
+ function vehicle(v,s,p,range){
+   const d=dist(p,v.p),model=cars[v.seed<.43?0:v.seed<.79?1:2]
+   const color=v.parked?['#c8d0d5','#e9e9de','#555c66','#7e8d98','#30333a','#c7473a','#f7f5eb'][Math.floor(v.seed*59)%7]:
+     paint[Math.floor(v.seed*59)%paint.length]
+   const matrix=base(v.p,v.a,.011)
+   lights.front=v.parked?0:.35+(1-s.rhythm.light)*2.5
+   lights.rear=v.parked?0:v.v<1||v.braking?3:.27
+   lights.flash=v.waiting&&Math.sin(s.t*6)>0?4:0
+   if(d>range+(nearby.has(v)?6:0)){
+     nearby.delete(v)
+     return model.far(matrix,color,0,0,lights)
+   }
+   nearby.add(v)
+   model.body(matrix,color,0,0,lights)
+   for(const wheel of model.wheels)wheel(matrix,color,-(v.travelled||0)/model.radius)
+ }
+ function walker(w,s,player=false){
+   const {p,a,seed,v}=w
+   const actor=walkers[player||seed<.5?0:1]
+   const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
+   const color=player?'#158f96':shirts[Math.floor(seed*43)%shirts.length]
+   const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
+   const scale=player?1:.9+.13*(seed*17%1)
+   const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2
+   const pavement=w.type==='beach'?0:footHeight(w.p)
+   const matrix=base(p,a,pavement+bounce,scale)
+   footprint.makeScale(.82,1,.62)
+   footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)
+   contacts.setMatrixAt(contacts.count++,footprint)
+   const idle=1-stride,chat=w.type==='local',beat=s.t*2.7+seed*37
+   const torso=actor.torso(matrix,color,-.043*stride+.012*idle*Math.sin(beat),
+      dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
+   const head=player||dist(p,s.player())<24?actor.head:actor.far
+   head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
+        idle*(chat?.17:.32)*Math.sin(beat*.52)-.06*stride*Math.sin(phase))
+   for(let j=0;j<2;j++){
+     const [thigh,shin,arm,hand]=actor.sides[j],k=j?1:-1
+     const swing=k*Math.sin(phase)*stride
+     const leg=thigh(torso,color,.43*swing+.105*stride)
+     shin(leg,color,-stride*(.11+.54*Math.max(0,k*Math.cos(phase))))
+     const upper=arm(torso,color,dance?.62:-.33*swing-.13,dance?k*(1.9+.38*Math.sin(phase+s.t*6)):k*.04)
+     const gesture=chat&&j===(seed<.5?1:0)?.78+.42*Math.sin(beat):0
+     hand(upper,color,dance?.64:.2+stride*.25+gesture)
+   }
+ }
+ const avatar={seed:0,travelled:0}
+ return (s,dt,high)=>{
+   contacts.count=0
+   for(const m of groups)m.count=0
+   const p=s.player()
+   for(const v of s.parked||[])if(dist(p,v.p)<(high?155:89))vehicle(v,s,p,high?38:25)
+   for(const v of s.traffic)vehicle(v,s,p,high?55:33)
+   for(const list of [s.people,s.extras])for(const w of list)if(dist(p,w.p)<(high?115:72))walker(w,s)
+   if(s.foot){
+     avatar.p=p;avatar.a=s.angle;avatar.v=s.speed
+     avatar.travelled+=dt*s.speed*(Math.abs(s.speed)>5?.45:.64)
+     walker(avatar,s,true)
+   }
+   contacts.instanceMatrix.needsUpdate=true
+   for(const m of groups){
+     m.visible=m.count>0
+     if(!m.visible)continue
+     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=true
+   }
+ }
+}

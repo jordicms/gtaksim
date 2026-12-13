@@ -1,0 +1,237 @@
+# Brisa 0.11 · Benicàssim
+
+Abre **Brisa-0.11.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
+
+## Recorrido recomendado
+
+1. Pulsa **T** y elige Villa Elisa. Camina por Pilar Coloma con las flechas o WASD. Mantén Mayús para correr y arrastra el ratón para mirar hacia las villas o el mar.
+2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
+3. Pulsa **M** para elegir entre 25 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
+4. Abre **Brisa-Comparativa-0.11.html** para comparar la 0.10 y la 0.11. Las ocho parejas se capturaron en el motor con la misma posición y hora por pareja. Los enlaces a Street View requieren conexión y Google puede mostrar imágenes de otra fecha.
+
+## Cambios de la 0.11
+
+- En **M → 11 · Heliòpolis → Viaje rápido** el coche arranca centrado en el carril. Se ha trabajado sobre unos 400 metros de la CV-1502. La sección incluye siete pasos de peatones de la cartografía que continúan sobre el carril bici, aceras, bandas de estacionamiento, bancos, farolas, pinos, palmeras y una parada. Las proporciones y la repetición del mobiliario son interpretaciones. Los cerramientos de este tramo son decorativos.
+- En **T → Sant Tomàs de Villanueva** se observa desde Bayer la cara posterior del templo. Se han corregido la implantación y el campanario, con una nueva cúpula, molduras, plaza enlosada, jardineras y pérgola. Las dimensiones verticales son estimadas.
+- La referencia de calle para ambos puntos es de noviembre de 2024. Se revisaron [el paseo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0284304,0.0446136&heading=17), [los cerramientos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02819,0.04451&heading=287), [el entorno de la parada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02737,0.044208&heading=197), [Carrer Bayer](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0551282,0.0649078&heading=283) y [el frente del templo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.05535,0.064416&heading=126).
+- Los polígonos de usos y jardines se dibujan en una textura por sector con margen para mantener la continuidad. Se libera al salir del radio de carga. El modo alto añade sombras de contacto en pantalla si el dispositivo admite color de coma flotante. En Eco se omite ese paso. En las visitas a pie el mapa de reflejos sigue al peatón.
+- Queda pendiente revisar manzana por manzana, ajustar los accesos, completar las colisiones del mobiliario y sustituir árboles lejanos y fachadas genéricas. La comparación es visual y no mide la velocidad de renderizado.
+
+## Cobertura y grado de detalle
+
+El área de juego abarca la envolvente del término de Benicàssim. El contorno de OpenStreetMap tiene unos 36,4 km² en el sistema local. Existe un margen de continuidad en los bordes. Sólo se emplean zonas de terreno próximas al jugador para las mallas de detalle. La simulación no comprueba físicamente cada trayecto ni garantiza que cada camino sea transitable.
+
+| Capa | Datos y límites |
+|---|---|
+| Calles | 3.650 elementos de vía con un margen de 85 m alrededor del municipio. 1.675 admiten tráfico en el grafo y 1.975 se dibujan como vías peatonales, caminos o accesos restringidos. Un elemento puede ser sólo parte de una calle. |
+| Edificación | 4.082 referencias del Catastro con 22.760 volúmenes jugables y 2.494 piscinas. Un edificio puede tener varios volúmenes. Se excluye un volumen en la torre. Los seis modelos singulares sustituyen además 19 volúmenes gráficos, cuyas colisiones se conservan. |
+| Parcelas | 6.488 contornos de la capa CP. La selección de 2.869 patios o jardines se basa en tamaño, edificación y presencia de piscinas. Las 13.368 secciones de borde estimadas son segmentos cortos de decoración. La parcela determina la alineación. Las entradas, la altura, la vegetación y el tipo de cerramiento son supuestos artísticos. |
+| Espacio público | 648 polígonos de usos y superficies, 778 líneas de barrera y 398 puntos de mobiliario, árboles y señalización. Se filtran solapamientos, se omiten elementos de las zonas manuales y se simplifican las formas. |
+| Pasos | De 687 nodos OSM etiquetados como cruce se seleccionan 563 para marcas generales sobre calzada. Se pintan aparte seis cruces de Ferrandis Salvador con lógica peatonal. Un nodo no acredita por sí solo el tipo de pintura. |
+| Litoral | Sección residencial de unos 648 m, conexión con la curva de la Corte, aparcamiento en diagonal y plaza. El paseo entre la rotonda y el entorno del Voramar suma 1.833 m por el eje peatonal. |
+| Interior | Relieve de Mapzen, bosque generado, muros, cultivos y caminos. Zonas sin clasificación usan una distribución reproducible basada en altura y posición. La montaña y las urbanizaciones requieren más revisión a pie de calle. |
+
+**Grado de fidelidad.** La cobertura municipal es cartográfica. Las fachadas, las texturas y la vegetación son interpretaciones estilizadas. Los acabados y accesos no se han contrastado finca por finca. Los jardines, las barandillas y los muebles pueden atravesarse fuera del tramo con colisiones específicas. Los túneles, puentes y cruces a distinto nivel se simplifican a una única superficie. Hay pendientes, uniones, vegetación y puntos de contacto entre edificios y suelo que aún requieren ajuste. Los interiores de los edificios quedan fuera de esta edición.
+
+### Referencias locales
+
+Las vistas de calle consultadas entre la 0.9 y esta edición tienen fechas de captura entre 2015 y 2024. Las fotos no se distribuyen en el juego. Se pueden consultar, entre otras, las referencias de [Ferrandis Salvador](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0452533,0.063338&heading=39), [curva de la Corte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0464781,0.0648424&heading=68), [Torreón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0474141,0.0692781&heading=143), [El Barco](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0498297,0.0725864&heading=321), [Pilar Coloma](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0564393,0.0825438&heading=50), [Villa Elisa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0569575,0.0833968&heading=317) y [Voramar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0573572,0.0842786&heading=55). Para Sant Tomàs se ha utilizado la [descripción de Turismo de Benicàssim](https://turismo.benicassim.es/lugar/iglesia-parroquial-santo-tomas-de-villanueva/).
+
+### Modelos, datos y edición
+
+- **assets/Monumentos.glb** contiene seis objetos editables con colores por vértice, separados por edificio y alineados para inspección en Blender. Incluye la iglesia de la 0.11. Para obtener el archivo nativo se incluye el generador de Blender. La exportación nativa quedó pendiente por un fallo al detectar Metal en el equipo de compilación.
+- El motor construye esas mismas mallas con `src/landmarks.js`. Las posiciones y giros están en `src/visits.js`. La compilación regenera el GLB con `scripts/monuments.mjs`. Los cambios manuales en el .blend deben incorporarse expresamente al motor. Conserva tus ediciones en otra copia antes de ejecutar `blender -b --factory-startup --python scripts/monumentos.py`.
+- **data/region.json** conserva la extracción local de la [Comunitat Valenciana de Geofabrik](https://download.geofabrik.de/europe/spain/valencia.html), relación OSM 344591. Para sustituirla, instala osmium y shapely 2 y usa `python3 scripts/region.py ruta/valencia-latest.osm.pbf`. La red se extrae de esa base. El fichero histórico `data/atlas.json` aporta el relieve y la base de puntos y costa. Cartografia.html corresponde a ese flujo anterior.
+- `npm run map` regenera el mapa y ambas versiones del juego a partir de los datos incluidos. El importador admite los archivos [BU](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.BU.12028.zip) y [CP](https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.CP.12028.zip) de 21 de agosto de 2026. Si cambian las huellas o los ejes, revisa las excepciones de los monumentos, la sección manual y las pruebas antes de publicar.
+
+## Historial de Ferrandis Salvador en la 0.9
+
+La partida arranca en Els Terrers. Sigue recto hacia el Torreón. Verás la parada, el jardín, Vila-real y el paso de fondo rojo antes de Cervantes. En **Esc → Ajustes** puedes cambiar a la variante con terrazas ficticias. El cambio reinicia la partida y conserva las marcas guardadas. En ambas variantes se han mejorado el asfalto, las baldosas, el estuco de los edificios y la luz ambiental.
+
+### Alcance y fuentes
+
+Se revisaron diez puntos de Google Street View con fecha de imagen de noviembre de 2024. Las fotos se usaron como referencia visual. Las texturas se generan en el motor y no se distribuyen imágenes de Google. Las coordenadas de la calzada y los pasos se basan en OpenStreetMap. Los edificios y piscinas siguen el Catastro. La franja revisada comprende unos 390 m, entre el entorno de Castell de Miravet y el paso de Frares. La 0.11 amplía esa cobertura.
+
+| Referencia aproximada | Elementos observados |
+|---|---|
+| [Frares](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0421409,0.0593935&heading=49) y [vista inversa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0422777,0.0596896&heading=227) | Cruce abierto, cerramiento blanco, seto y cebra |
+| [Parada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.04246,0.0599668&heading=50) y [sentido sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.04265,0.0602316&heading=228) | Marquesina azul, valla oscura sobre muro salmón, carril bici |
+| [Jardines](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0427898,0.0604181&heading=49) | Césped discontinuo y suelo seco, acera, aparcamiento y bancos |
+| [Vila-real](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0430891,0.0608188&heading=49) y [paso rojo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0432807,0.06107&heading=49) | Pasos, señales, acceso peatonal, barandilla y setos |
+| [Viviendas bajas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435985,0.0614922&heading=49) y [Cervantes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0439238,0.0619155&heading=49) | Muros de piedra, rejas, puertas, villas y paso de peatones |
+| [Tramo norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0443391,0.0623887&heading=49) | Listones, muros, setos y palmeras |
+
+Los anchos, los límites del césped y la tierra, las entradas, los árboles, las cubiertas, los vehículos estacionados y los materiales son aproximaciones artísticas. No se han medido sobre el terreno ni se ha comprobado el interior de las parcelas. Las fachadas individuales no son réplicas. Las referencias públicas pueden haber cambiado desde la captura.
+
+### Cómo ampliar la zona
+
+- En `src/survey.js` se agrupan el eje de referencia, tramos de valla por lado, aberturas, obstáculos, estacionamiento y pasos. El eje Z disminuye hacia el Torreón. La vía principal de OSM es 23995838 y el carril bici corresponde a 95948733. La anchura se estima a partir de la sección visible.
+- Las vías de paso 586081048, 586081049, 586081050 y 586081051 se contrastan con `data/atlas.json` en los tests. En el recorrido residencial funcionan con prioridad peatonal. En la variante de terrazas se usan semáforos ficticios.
+- `src/residential.js` añade la geometría local. `src/pbr.js` genera normales y modifica la rugosidad de las superficies. El alumbrado varía con la hora.
+- Para reproducir las comprobaciones ejecuta `npm run build`, `npm test` y `node scripts/medir.mjs`. Las pruebas de proximidad usan la geometría de colisión, que simplifica el mobiliario y la vegetación.
+
+## Variante con terrazas de la 0.8
+
+Para ver los cambios al jugar, sal desde Els Terrers por Ferrandis Salvador. Pulsa **T** para poner una hora entre las 08:00 y las 23:00, aparca junto a La Sal, Marina o El Pati y pulsa **E**. Con **Q** puedes hablar con los vecinos. El paso peatonal queda libre delante de las mesas.
+
+- Olivos, cipreses, setos y flores comparten geometría por especie. El generador de Paseo produce las ramas y guarda sus puntos de inserción en `assets/shoots.json`. El juego y el visor **Paseo.html** añaden las hojas y flores mediante texturas de recorte. El GLB conserva la estructura y los volúmenes interiores. El viento se anima en el juego.
+- Álex y Ona tienen una articulación cervical y dos niveles de detalle de la cabeza. A partir de 24 m se usa la versión simplificada para los peatones. El jugador conserva siempre la versión detallada. Los gestos se calculan durante la partida.
+- Las ventanas varían con el punto de vista. Los edificios cercanos incorporan petos, jardineras, pérgolas y equipos exteriores en función del tipo de fachada. Los nombres de los tres locales y su decoración son ficticios.
+
+## Dos modos de ejecución
+
+**Partida directa**. Abre `Brisa-0.11.html`. El mapa, el coche, las colecciones y el código del worker van incluidos. El juego genera los detalles por proximidad sin solicitar archivos de sector. Tampoco necesita servidor.
+
+**Versión web**. El ZIP contiene la compilación lista para servir. Desde la carpeta del proyecto ejecuta `node scripts/serve.mjs` y abre http://127.0.0.1:5198/. Para alojarla en otro servidor estático, sirve `web/` bajo HTTPS conservando las subcarpetas. Envía los archivos `.gz` como `application/gzip` sin descomprimirlos ni añadir la cabecera Content-Encoding. La aplicación comprueba el SHA-256 de los bytes comprimidos. La versión web sigue incluyendo el mapa para navegación y colisiones y los tres GLB compartidos y las definiciones de los seis edificios.
+
+### Cómo se distribuye el trabajo
+
+- Se mantiene una cuadrícula de 180 m. El hilo principal crea el terreno por sectores y conserva la prioridad de las fachadas a menos de 105 m para cubrir la llegada tras un viaje. Un Web Worker prepara el resto de edificios y envía los buffers al hilo gráfico. Si el navegador bloquea el worker, se emplea el mismo generador local.
+- LOD 0 incorpora adornos instanciados en los sectores próximos. LOD 1 conserva las fachadas texturizadas y las cubiertas. LOD 2 combina los muros y los cimientos en una malla sin textura, sin duplicar la geometría y conservando el contorno y los patios. Se cambia al nivel lejano al superar el 65 % del radio de dibujo más 32 m de margen y se recupera la fachada al volver por debajo del 65 %.
+- En la web se preparan los detalles 42 m antes del radio de detalle y se retiran 94 m después de ese radio. El navegador guarda hasta 64 paquetes verificados si Cache Storage está disponible. Si cambia un paquete cambia su URL. Ante un fallo de descarga o de integridad, el worker regenera los adornos. Al salir del sector se cancelan las solicitudes pendientes y se descartan respuestas tardías.
+- La textura de grano de estuco, madera y tejido utiliza KTX2 con BC1 y diez niveles de resolución. Cuando no se admite S3TC o falla la lectura, se usa la textura procedural original. El resto de texturas conserva su formato.
+
+### Comprobación
+
+Abre http://127.0.0.1:5198/?fps para ver la cola, los sectores por nivel, el worker, la textura, las descargas, los aciertos de caché y los fallos de lectura. El panel de diagnóstico es opcional. Para probar la edición autónoma con las mismas métricas abre http://127.0.0.1:5198/autonomo?fps.
+
+El mapa de la 0.11 dispone de 442 sectores con paquetes de detalles de fachada. Las coordenadas, la red y las colisiones están disponibles al inicio. Las mallas del terreno, la decoración de parcela y los seis modelos se crean y retiran según la posición. Asfalto, marcas, parte de la vegetación y elementos del paseo usan geometría preparada al inicio y descarte por distancia.
+
+| Distancia en metros | Alta | Eco |
+|---|---:|---:|
+| Detalles de fachada | 165 | 95 |
+| Dibujo del sector | 450 | 260 |
+| Precarga | 545 | 335 |
+| Liberación | 645 | 415 |
+
+Los radios se miden desde el borde de la zona. La posición se revisa cada 24 m y al cambiar la calidad. El margen evita reconstrucciones al maniobrar. Las fachadas conservan las mismas variaciones al volver. El coche y los cristales cercanos comparten un mapa de reflejos en calidad alta. El modo eco usa un reflejo aproximado del cielo. Se han añadido texturas procedurales de estuco, madera y tejido y ajustado la luz a distintas horas.
+
+La medición de `node scripts/medir.mjs` registra 72,73 MiB al inicio, 87,18 MiB en Els Terrers con el entorno cargado, 103,39 MiB en Sant Tomàs, 115,49 MiB en el Bartolo y 87,18 MiB al volver a Els Terrers. En Eco baja a 79,31 MiB en esta última posición. Sólo mide buffers de geometría del mundo, con el lienzo simulado en Node. Quedan fuera las texturas, el navegador, el programa, los personajes y la memoria total de la GPU. Las 48 pruebas automáticas incluyen rutas, geometría, accesos, edificios, modelos, carga y liberación de sectores.
+
+## Novedades de la versión 0.5
+
+Abre **Paseo.html** para girar los ocho modelos nuevos, ver sus triángulos y ampliar las piezas. Usa las flechas o selecciona un nombre. El visor y el juego son independientes y funcionan sin conexión.
+
+En la variante con terrazas, durante la primera misión, avanza unos 15 m desde la salida y mira a la izquierda para ver La Sal. Sigue hacia el Torreón. Encontrarás Marina a la derecha tras el primer paso regulado y El Pati a la izquierda más adelante. Pulsa **E** con el coche parado para explorar a pie. El tramo detallado conserva los datos de las vías y los bloques ya presentes en Brisa. Los tres locales, el mobiliario y la posición de los semáforos son ficticios. Los locales se han diseñado para verlos desde fuera.
+
+En esta variante los seis semáforos regulan tres pasos, con ciclos desfasados de 26 segundos. Ambos sentidos de cada paso comparten fase. Los coches simulados ajustan su velocidad ante el ámbar y paran en rojo antes de la línea. El jugador mantiene el control del freno. Los peatones siguen circulando por las aceras.
+
+**Paseo.glb** contiene dos juegos de mesas, sillas y sombrillas, un olivo, un ciprés, un agave, un semáforo, un módulo comercial y un balcón con contraventanas. Los rótulos, los reflejos simulados en el vidrio, las luces y la pérgola de Marina se añaden al montar la escena en Three.js. Los escaparates se iluminan al anochecer. Las piezas comparten geometría entre copias. Las distancias de dibujo cambian al seleccionar calidad eco.
+
+### Archivos de Paseo
+
+Importa `assets/Paseo.glb` desde el menú glTF 2.0 de Blender. La geometría parte de `scripts/paseo.py` y de las funciones comunes de `scripts/modelos.py`. El GLB se ha generado con el exportador de Python y comprobado en Three.js. El arranque de Blender en este entorno falló durante la inicialización de Metal. Para generar la escena nativa desde la raíz del proyecto en un Mac con Blender y Metal disponibles, usa este comando
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/modelos.py -- --paseo
+```
+
+El destino es `blender/Paseo.blend`. Para reconstruir el GLB desde el generador, usa Python sin bpy y ejecuta `python3 -B scripts/modelos.py --paseo`. Después compila con `npm run build` y comprueba el resultado con `npm test`. La exportación reemplaza el GLB. Guarda cualquier edición manual aparte.
+
+## Colección Litoral
+
+Abre **Litoral.html** para ver los ocho modelos por separado. Haz clic en un nombre o usa las flechas izquierda y derecha. Arrastra para girar y usa la rueda para acercarte. **Lejos** permite comparar las dos mallas de cada coche de tráfico.
+
+En la avenida de Ferrandis Salvador, busca los bancos, las papeleras y el escúter Boreal junto a las palmeras. El escúter es decorativo. Los tres vehículos de tráfico tienen ruedas independientes de cerca y pilotos que reaccionan al frenar. El Levante GT sigue siendo el coche que puedes conducir. Detente y pulsa E para caminar con Álex. Ona aparece entre los peatones. Las articulaciones se animan en el juego. El archivo GLB contiene las piezas y sus pivotes en reposo.
+
+| Vehículo | Triángulos de cerca | Triángulos de lejos |
+|---|---:|---:|
+| Cala | 5.548 | 616 |
+| Serra | 5.356 | 680 |
+| Pinar | 5.384 | 672 |
+
+Al acercarse, el detalle aumenta a 55 m en calidad alta y a 33 m en eco. Al alejarse se mantiene seis metros más para evitar que el modelo cambie continuamente junto al límite. Los colores y las luces varían entre instancias.
+
+### Abrir y editar en Blender
+
+Importa `assets/Litoral.glb` con **Archivo → Importar → glTF 2.0**. La escena Litoral contiene los ocho modelos y Distancia agrupa los tres vehículos ligeros. Las medidas están en metros. Todos son diseños originales modelados sin fotografías.
+
+La colección Litoral incluye el GLB y el generador de su escena nativa. Para crear `blender/Litoral.blend`, ejecuta desde la carpeta del proyecto en un Mac con Blender instalado y Metal disponible
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/modelos.py
+```
+
+El generador protege el archivo existente. Las piezas terminadas en Lejos se ocultan en la escena nativa para evitar solapamientos. La colección de cada vehículo agrupa el chasis y las cuatro ruedas. Los ejes de giro de los personajes corresponden a hombros, codos, caderas y rodillas.
+
+Para reconstruir el GLB que usa el juego después de modificar el generador, ejecuta `python3 -B scripts/modelos.py` con Python sin bpy y después `npm run build`. Esta ruta usa el exportador incluido en `scripts/glb_portable.py`. Las ediciones manuales del .blend no se transfieren automáticamente al GLB. Guarda aparte cualquier edición del GLB antes de regenerarlo.
+
+## El Levante GT
+
+El vehículo del jugador usa el modelo original de `assets/Levante-GT.glb`. La compilación lo comprime e integra en el HTML y la vista 3D lo carga una sola vez. Las cuatro ruedas giran según la distancia recorrida, el eje delantero responde a la dirección y los pilotos se iluminan al frenar. El balanceo es visual. Se conserva la física de conducción y colisión de la versión 0.2.
+
+Pulsa **V** para conducir desde el asiento. En esta vista se oculta el cristal para evitar reflejos sobre el parabrisas. El volante y las agujas son decorativos. Para ver la carrocería, detente en la vista inicial y arrastra el ratón hacia un lado. La cámara se acerca y vuelve a su sitio al arrancar. Con **K** puedes guardar una foto de la escena 3D sin los indicadores del juego.
+
+## Entorno y calidad gráfica
+
+En la variante de terrazas, el tramo de Ferrandis Salvador en Els Terrers se extiende unos 387 m alrededor de la salida de La maleta perdida. Para recorrerlo, arranca en la primera misión y conduce hacia el Torreón. Verás bordillos, rejillas, aceras de losas, portales, balcones con toldos, jardines y palmeras animadas. Las fachadas y el mobiliario son interpretaciones del entorno. Las otras calles conservan la decoración básica.
+
+Todo el mapa utiliza el nuevo asfalto, iluminación según la hora, alumbrado nocturno de proximidad, agua con reflejos aproximados y una cámara de seguimiento más baja. El coche proyecta una sombra de contacto y las ruedas giran y se orientan al conducir. En calidad alta se actualizan los reflejos de la carrocería y el cristal mediante una cámara cúbica. La calidad eco reduce resolución y distancia de dibujo y desactiva los reflejos dinámicos y las sombras de sol.
+
+La franja litoral usa una pendiente sintética suavizada para que los espigones del perfil de costa y las azoteas del modelo de elevaciones no se transformen en cuestas en la avenida. La transición al relieve del interior es progresiva. Los peatones y el tráfico siguen siendo modelos estilizados generados por código. El sombreado de las hojas usa su posición de reposo. La simulación y las cinco misiones siguen disponibles sin conexión.
+
+## Primera partida
+
+Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la línea amarilla del GPS y frena en los controles de recogida. En la contrarreloj basta con pasar por los controles. Cada misión cambia la hora y te lleva a su punto de salida. Si haces viaje rápido, marcas una ruta desde el mapa o cambias el reloj, pasas a paseo libre. Las mejores marcas se guardan en el navegador cuando este permite almacenamiento local. Cada misión paga una sola vez. Las recompensas son puntos de juego, sin compras.
+
+| Control | Acción |
+|---|---|
+| WASD o flechas | Conducir o caminar |
+| Espacio | Frenar |
+| E o F | Bajar con el coche detenido o subir a menos de cinco metros |
+| Mayús | Correr |
+| Q | Hablar a pie cerca de un personaje |
+| C y arrastrar | Alternar cuatro cámaras en coche o tres a pie y mirar alrededor |
+| V | Alternar entre la vista del conductor y la cámara de seguimiento |
+| I | Examinar el coche en parado o volver a la cámara de seguimiento |
+| K | Guardar una captura PNG de la escena 3D |
+| M | Mapa, GPS y viaje rápido |
+| T o botón del reloj | Día, hora y escenas locales |
+| Esc o P | Pausa, misiones y ajustes |
+| R | Recolocar el coche en la calzada |
+
+Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los cláxones de la hora punta y el bajo de la fiesta. En equipos modestos, elige Ajustes y cambia a calidad eco o vista cenital.
+
+## Misiones y vida local
+
+- **La maleta perdida**. Pasa por el Torreón, recoge la maleta en L’Almadrava y entrégala en el Voramar.
+- **El timbre de las nueve**. Lleva dos mochilas desde la estación a Doloretes y Santa Àgueda en cuatro minutos.
+- **Último pase**. Recoge al DJ del viernes y reparte su equipo entre dos locales ficticios.
+- **De punta a punta**. Tres controles en 340 segundos de Heliòpolis al Voramar.
+- **Postales de la torre**. Deja el coche en la zona de la rotonda y visita dos puntos a pie. El juego reconoce la posición y no toma fotos.
+
+De lunes a viernes de 07:45 a 09:30 se acumulan coches cerca de los colegios. Viernes y sábados desde las 20:00 hasta las 04:00 del día siguiente hay fiesta. Entre las 09:00 y las 20:30 aparecen turistas en la playa. Las escenas son ficticias, con horario de verano fijo y sin calendario de festivos. En paseo libre un segundo equivale a 1,6 minutos. En misión el reloj va más despacio.
+
+Busca las tres historias de la calle en una misma sesión. Habla con alguien del grupo de la puerta del cole, con un turista en la arena y con alguien que esté de fiesta.
+
+## Métodos y límites
+
+- Las alturas de los volúmenes del Catastro se estiman con 3,1 metros por planta sobre rasante más una pequeña corrección de cubierta. Los patios se respetan donde la geometría original los incluye.
+- **Terreno**. Diez teselas Terrarium de Mapzen en nivel 11, remuestreadas a 50 m, suavizadas y ajustadas junto al mar. El tamaño de malla no indica precisión topográfica. El juego aproxima la costa mediante un perfil y recrea arena y espigones. Para afinar pendientes y cotas interesa sustituir la malla por el MDT05 del IGN, disponible en https://pnoa.ign.es/pnoa-lidar/productos-a-descarga.
+- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. El mobiliario y los peatones son decorativos a efectos de colisión. Pueden aparecer solapes entre elementos y pendientes exageradas. No hay interiores, simulación de tráfico reglamentaria ni reproducción fotográfica de las calles.
+
+## Desarrollo
+
+Se aprovecha la base del prototipo Costa del proyecto, con Three.js y JavaScript. No hace falta instalar un servidor MCP. Los datos se pueden extraer del juego en Ciudad o leer directamente en data/benicassim.json para reutilizarlos en otro motor.
+
+Desde la carpeta Brisa, con Node.js 22 o superior y Python 3.9 o superior para regenerar cartografía.
+
+```sh
+npm install
+npm run build
+npm test
+npm start
+```
+
+El servidor de desarrollo se limita a http://127.0.0.1:5198. Para mostrar los FPS y las llamadas de dibujo, abre http://127.0.0.1:5198/?fps y espera a que se estabilicen después de cargar o reanudar. Las cifras dependen del equipo y de la escena. El módulo src/avenue.js genera el tramo detallado, src/materials.js define los materiales y la vegetación y src/lighting.js gestiona los reflejos y las farolas. Para reconstruir el mundo con los datos incluidos, ejecuta `npm run map`. Para actualizarlos, abre Cartografia.html y descarga ciudad y relieve. Espera a que terminen las dos tareas antes de guardar data/atlas.json. Guarda el ZIP municipal en data/A.ES.SDGC.BU.12028.zip y ejecuta de nuevo `npm run map` y `npm test`. La actualización depende de los servicios externos. La compilación normal y el juego funcionan con la instantánea incluida.
+
+El plano usa metros desde 40.04734 N, 0.06961 E, con giro de 49 grados. X positivo apunta al mar y Z negativo hacia el Voramar. En src/geo.js se definen la proyección, la interpolación del relieve y el índice de colisiones. src/sim.js contiene el grafo dirigido, el GPS, los horarios y las misiones. src/neighbours.js genera encuentros. src/world.js y src/render.js crean y dibujan la escena por sectores. src/main.js conecta el juego, la interfaz y el audio.
+
+Las pruebas de objetivos muestrean los recorridos y colocan al personaje en los controles para verificar el avance de las misiones. No simulan un conductor completando todo el recorrido con tráfico. La prueba de movimiento es independiente.
+
+## Créditos
+
+- Datos de vías, puntos y costa © OpenStreetMap contributors, disponibles con ODbL 1.0, https://www.openstreetmap.org/copyright y https://opendatacommons.org/licenses/odbl/1-0/. La base adaptada de OpenStreetMap está incluida en data/benicassim.json y disponible en el menú Ciudad.
+- Datos de edificación y piscinas © Dirección General del Catastro, Ministerio de Hacienda, autora y titular de la información. https://www.catastro.hacienda.gob.es/webinspire/ y https://www.catastro.hacienda.gob.es/INSPIRE/buildings/12/ES.SDGC.BU.atom_12.xml
+- Mapzen Terrain Tiles, https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+- Three.js se distribuye con su licencia MIT incluida en el archivo HTML.

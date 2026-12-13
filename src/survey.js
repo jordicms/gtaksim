@@ -1,0 +1,76 @@
+import {lineX} from './geo.js'
+
+// Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
+// OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
+export const crossings=[
+ [586081048,1039.3],[586081049,871.3],[586081050,833.1],[586081051,723.1],[586081052,548.3],[586081053,415.9]
+]
+export const junctions=[1030.7,866.4,732.7,653.4,577.2,521.6,427.7]
+export const returns=[[862.94,-1],[839.4,1],[835.65,1],[788.61,1],[785.22,1],[727.2,1],[723.46,1],[1027,-1],[1034.3,-1]]
+export const gaps=[1030.7,837.5,787,725.3]
+export const lo=396.6,hi=1045
+export const isSection=(r,a,b)=>!r.walk&&r.name.includes('Ferrandis')&&
+ Math.max(a[1],b[1])>=lo&&Math.min(a[1],b[1])<=hi&&Math.abs(a[0]+145)<60
+
+// Observed frontage types, not surveyed property boundaries. Side -1 is inland.
+export const frontage={
+ '-1':[[432,'stone'],[476,'iron'],[525,'white'],[578,'garden'],[616,'timber'],[654,'white'],[706,'timber'],[738,'garden'],[813,'clay'],[840,'shops'],[865,'hedge'],[922,'park'],[940,'garden'],[1001,'white'],[1031,'garden'],[1046,'stone']],
+ '1':[[428,'iron'],[472,'stone'],[552,'white'],[595,'slats'],[638,'hedge'],[680,'white'],[722,'slats'],[772,'scallop'],[799,'stone'],[834,'iron'],[872,'white'],[901,'slats'],[934,'picket'],[991,'peach'],[1046,'white']]
+}
+export const access=(z,k)=>k<0?junctions.some(j=>Math.abs(z-j)<3.35):gaps.some(j=>Math.abs(z-j)<1.55)
+export const gate=(z,k)=>(k<0?[458,481,544,571,603,632,681,719,757,811,844.8,943.8,984,1010]:[408,450,503,547,610,673,701,740,791,821,875,904,954,980,1015]).some(j=>Math.abs(z-j)<1.88)
+export const dropped=z=>crossings.some(([,c])=>Math.abs(z-c)<2.05)
+export function survey(map){
+ const center=map.roads.find(r=>!r.walk&&r.name.includes('Ferrandis')&&r.p.some(p=>p[1]===871.3))
+ const road={...center,p:[...center.p, ...map.roads.find(r=>r.p.some(([x,z])=>z===415.9&&x===-197.2)&&!r.walk).p.slice(1)]}
+ const line=road.p.slice().sort((a,b)=>a[1]-b[1])
+ const x=z=>lineX(line,z)
+ const angle=z=>Math.atan2(x(z-.25)-x(z+.25),.5)
+ const pos=(z,d=0)=>[x(z)+d,z]
+ const obstacles=[],runs=[],parked=[]
+ function area(z,d,w,l){
+   obstacles.push({p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>pos(z+i*l/2,d+j*w/2))})
+ }
+ for(const k of [-1,1]){
+   const cuts=[lo,hi,...frontage[k].map(a=>a[0]),...line.map(p=>p[1])]
+   for(const c of (k<0?junctions:gaps))for(const j of [-1,1])cuts.push(c+j*(k<0?3.35:1.55))
+   for(let z=lo;z<hi;z+=.25)if(gate(z,k)!==gate(z-.25,k))cuts.push(z-.125)
+   const sorted=[...new Set(cuts.filter(c=>c>=lo&&c<=hi))].sort((a,b)=>a-b)
+   for(let i=1;i<sorted.length;i++){
+     const a=sorted[i-1],b=sorted[i],z=(a+b)/2
+     if(access(z,k))continue
+     const style=gate(z,k)?'gate':frontage[k].find(([end])=>z<end)[1]
+     runs.push({a,b,k,style})
+     if(!['park','shops'].includes(style))area(z,k*7.42,.23,b-a)
+   }
+ }
+ for(const [i,z] of [438,446,452,469,482,493,505,512,535,558,567,590,597,612,619,635,643,670,688,712,749,755.5,768,775,782,807,814,820,855,862,884,890,897,904,911,930,936,995,1002,1018].entries()){
+   const p=pos(z,-4.43)
+   parked.push({p,a:angle(z)+Math.PI,v:0,parked:true,seed:((i*37+13)%101)/101})
+   area(z,-4.43,1.88,4.52)
+ }
+ for(const [z,k] of returns)area(z,k*11.41,8.14,.2)
+ area(960,-7.07,.23,3.8)
+ area(962.98,-6.14,.28,1.33)
+ for(const z of [923,849,690])area(z+.75,-4.66,.99,2.9)
+ for(const z of [783,840.75,1027.9])area(z,5.73,.062,2.59)
+ const marks=crossings.map(([id,z])=>({id,z,p:pos(z),a:angle(z)}))
+ function pavement([px,z]){
+   if(z<lo||z>hi||px< -216||px> -98)return 0
+   const d=px-x(z),w=Math.abs(d)
+   if(d<0&&z>813&&z<840&&w>7.44&&w<10.6)return .105
+   if(w<5.55||w>7.44||(d<0&&access(z,-1)))return 0
+   return dropped(z)&&w<6.56?.035:.115
+ }
+ function yieldDistance(v,pedestrians){
+   let gap=Infinity
+   for(const mark of marks){
+     const dir=Math.cos(v.a-mark.a),ahead=(v.p[1]-mark.z)*Math.sign(dir)
+     if(Math.abs(dir)<.85||ahead<4.4||ahead>32||Math.abs(v.p[0]-x(v.p[1]))>3.4)continue
+     if(pedestrians.some(([px,z])=>Math.abs(z-mark.z)<2.2&&Math.abs(px-x(z))<5.82))
+       gap=Math.min(gap,Math.max(0,ahead-4.55))
+   }
+   return gap
+ }
+ return {road,x,pos,angle,runs,obstacles,parked,marks,pavement,yieldDistance}
+}

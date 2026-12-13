@@ -1,0 +1,148 @@
+import {optics} from './optics.js'
+import {reflections,lightsAtNight} from './lighting.js'
+import {footHeight} from './paseo.js'
+import {crowd} from './litoral.js'
+import * as T from 'three'
+import {buildWorld} from './world.js'
+import {contactShadow} from './actors.js'
+import {diff,move,sin,cos,PI} from './sim.js'
+import {clamp,dist,elevation} from './geo.js'
+
+export function createView(canvas,map,s,mobile,car,models,options){
+ const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})
+ const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
+ renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
+ const sun=new T.DirectionalLight('#fff0cc',2.24),fill=new T.HemisphereLight('#fffaff','#e9c3aa',1.72)
+ scene.add(sun,sun.target,fill);sun.layers.enable(1);fill.layers.enable(1)
+ scene.fog=new T.FogExp2(0xffefd7,.0025)
+ sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
+ Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
+ sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
+ const height=elevation(map),world=buildWorld(scene,map,height,models.props,options),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ scene.add(car.root);contactShadow(car.root)
+ const nightLights=lightsAtNight(scene,world.lights)
+ const head=new T.SpotLight('#fff4c9',0,62,.54,.56,1.14)
+ head.position.set(0,1,-1.7);head.target.position.set(0,0,-13);car.root.add(head,head.target)
+ const goal=new T.Group();scene.add(goal)
+ const mat=new T.MeshBasicMaterial({color:'#fff16f',side:T.DoubleSide,transparent:true,opacity:.83})
+ const ring=new T.Mesh(new T.RingGeometry(5.5,6.2,64),mat);ring.rotation.x=-PI/2;ring.position.y=.12;goal.add(ring)
+ const gem=new T.Mesh(new T.OctahedronGeometry(1.35),mat);goal.add(gem)
+ const beam=new T.Mesh(new T.CylinderGeometry(6.2,6.2,2.4,48,1,true),new T.MeshBasicMaterial({color:'#ffdc52',transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));beam.position.y=1.2;goal.add(beam)
+ const parcel=new T.Group();scene.add(parcel)
+ function luggage(parent,x,y,z){
+   const b=new T.Mesh(new T.BoxGeometry(.8,.58,.34),new T.MeshStandardMaterial({color:'#3fc0c1'}))
+   b.position.set(x,y,z);parent.add(b)
+   for(const k of [-1,1]){
+     const strap=new T.Mesh(new T.BoxGeometry(.055,.60,.37),new T.MeshLambertMaterial({color:'#162535'}))
+     strap.position.set(x+k*.25,y,z);parent.add(strap)
+   }
+ }
+ luggage(parcel,0,.4,0)
+ const rack=new T.Group();car.body.add(rack);luggage(rack,0,1.68,.34)
+ const path=new T.InstancedMesh(new T.CylinderGeometry(.13,.14,.026,10),new T.MeshBasicMaterial({color:'#ffe777',transparent:true,opacity:.88}),65)
+ path.frustumCulled=false;scene.add(path)
+ const obj=new T.Object3D()
+ let heading=s.angle,range=450
+ const culled=[...world.buildings]
+ for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
+   m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
+ }
+ const reflectionsAt=reflections(scene,renderer,car,world)
+ const haze=new T.Color('#e6eef1'),dark=new T.Color('#1a2039'),dusk=new T.Color('#ffd6b0')
+ const post=optics(renderer,camera),walker=new T.Vector3()
+ function resize(high){
+   range=high?450:260
+   renderer.setPixelRatio(Math.min(devicePixelRatio,high?1.35:.85));renderer.setSize(innerWidth,innerHeight,false)
+   post.resize(high)
+   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+   renderer.shadowMap.enabled=high;renderer.shadowMap.type=T.PCFShadowMap
+ }
+ function draw(dt,mode,orbit,lift){
+   const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
+   world.stream.update(...p,range>300)
+   const ground=height(...p)
+   const warm=clamp(1-Math.min(Math.abs(h-7.3),Math.abs(h-19.8))/2.8,0,1)
+   const {dome,ocean,clubs}=world
+   if(world.mountains)world.mountains.material.color.setScalar(.52+light*.48)
+   dome.material.uniforms.day.value=light;dome.material.uniforms.gold.value=warm
+   ocean.material.uniforms.time.value=s.t;ocean.material.uniforms.day.value=light
+   scene.fog.density=range<300?.0056:.00345
+   scene.fog.color.copy(dark).lerp(haze,light).lerp(dusk,warm*light*.63)
+   const solar=clamp((h-6)/15.5,0,1)*PI
+   const dir=dome.material.uniforms.sunDir.value
+   dir.set(cos(solar),.16+sin(solar)*.99,.31-.12*sin(solar)).normalize()
+   sun.position.copy(dir).multiplyScalar(98).add(sun.target.position.set(p[0],ground,p[1]))
+   sun.intensity=.14+light*(2.56+warm*.20)
+   sun.color.setRGB(1,.903-.28*warm,.743-.418*warm)
+   fill.intensity=.42+light*1.39
+   fill.color.setRGB(.25+.44*light+.10*warm*light,.37+.45*light,1.-.19*warm*light)
+   fill.groundColor.setRGB(.20+.49*light,.19+.39*light,.31+.16*light)
+   head.intensity=s.foot?0:(1-light)*192
+   const inside=mode===3&&!s.foot
+   car.update(dt,s,light,inside)
+   world.windows.value=1-light
+   world.signals(s.t,light)
+   world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')
+   clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
+   car.root.position.set(s.car[0],height(...s.car)+.012,s.car[1]);car.root.rotation.y=s.foot?-s.parkAngle:-a
+   const carA=s.foot?s.parkAngle:a
+   car.root.rotation.order='YXZ'
+   car.root.rotation.x=Math.atan((height(...move(s.car,carA,1.4))-height(...move(s.car,carA,-1.4)))/2.8)
+   car.root.rotation.z=Math.atan((height(...move(s.car,carA,0,1.1))-height(...move(s.car,carA,0,-1.1)))/2.2)
+   actors(s,dt,range>300)
+   parcel.visible=s.job===0&&s.step===1
+   rack.visible=s.job===0&&s.step===2
+   if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])
+   goal.visible=!!s.goal&&dist(p,s.goal.p)<260
+   if(s.goal){
+     goal.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
+     goal.scale.setScalar(s.job===4?.54:1)
+   }
+   path.count=0
+   let carry=0
+   for(let i=1;i<s.route.length&&path.count<65;i++){
+     const u=s.route[i-1],v=s.route[i],l=dist(u,v)
+     for(;carry<l&&path.count<65;carry+=3.8){
+       const x=u[0]+(v[0]-u[0])*carry/l,z=u[1]+(v[1]-u[1])*carry/l
+       if(dist(p,[x,z])<5)continue
+       obj.position.set(x,height(x,z)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
+     }
+     carry-=l
+   }
+   path.instanceMatrix.needsUpdate=true
+   if(!dt)heading=a
+   heading+=diff(a,heading)*Math.min(1,dt*6.8)
+   // While parked, dragging the chase camera brings the car into close-up.
+   const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
+   const fov=inside?76:59-17*inspect
+   if(camera.fov!==fov){
+     camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
+   }
+   if(inside)car.cockpit(camera,orbit,lift)
+   else{
+     const ang=heading+orbit
+     let back=mode===1?14:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
+     let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74)+lift
+     back=T.MathUtils.lerp(back,5.25,inspect)
+     y-=.97*inspect
+     if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
+     for(let d=1.5;d<back;d+=.6)if(s.blocked(...move(p,ang,-d),.4)){back=d-.55;y+=2.6;break}
+     const [x,z]=move(p,ang,-back)
+     camera.position.set(x,ground+Math.max(1.2,y)+s.crash*sin(s.t*70)*.12,z)
+     const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
+     camera.lookAt(tx,ground+(mode===2?1.1:mode===1?0:s.foot?(dist(p,[-915.9,-264.5])<6?3.92:2.53):.92),tz)
+   }
+   const {x,z}=camera.position
+   dome.position.copy(camera.position)
+   for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
+   for(const m of culled){
+     const q=m.boundingSphere||m.geometry.boundingSphere
+     m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range)
+     if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
+   }
+   nightLights(camera,1-light,range>300)
+   reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
+   post.render(scene)
+ }
+ return {draw,resize,scene,camera,renderer,stream:world.stream}
+}

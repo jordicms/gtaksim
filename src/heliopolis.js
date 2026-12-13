@@ -1,0 +1,126 @@
+import {Batch,box,tube,ball,contactPatch,label} from './art.js'
+import {lineX,random} from './geo.js'
+
+// Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
+export const inPromenade=(x,z)=>z>=2805.5&&z<=3142&&Math.abs(x-185.2-.627*(z-2987.34))<16
+export const isPromenade=(id,a,b)=>id===55378185&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=3142
+export function crossSection(map){
+ const axis=map.roads.find(r=>r.id===55378185).p.slice().sort((a,b)=>a[1]-b[1])
+ const x=z=>lineX(axis,z)
+ return (z,d=0)=>{
+  const a=-Math.atan2(x(z+2)-x(z-2),4)
+  return [x(z)+Math.cos(a)*d,z+Math.sin(a)*d,-a]
+ }
+}
+export function heliopolis({scene,map,height,lights,palm,pine,plants,props,paving,asphalt,strip,paint,elevated}){
+ const at=crossSection(map),rng=random(4311),batch=new Batch(scene,112),shadow=contactPatch()
+ const ink='#29393d',stone='#d1b695',white='#ebe9dc',blue='#116495'
+ const crosses=map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2).map(p=>p[1])
+ const access=z=>[2846.7,2964.6,3077.5].some(t=>Math.abs(t-z)<4.4)
+ function place(shape,c,z,d,y,w,h,l,rot=0,rx=0,rz=0){
+  const [x,v,a]=at(z,d)
+  batch.add(shape,c,x,height(x,v)+y,v,w,h,l,a+rot,rx,rz)
+ }
+ const b=(...args)=>place(box,...args)
+ const pole=(z,d,h,r=.05,c=ink)=>place(tube,c,z,d,h/2,r,h,r)
+ const spot=(f,z,d,h)=>{const [x,v]=at(z,d);f(x,v,h)}
+ for(let t=2805.5;t<3142;t+=1.5){
+  const end=Math.min(t+1.5,3142),z=(t+end)*.5
+  const path=(surface,d,w,y,c)=>strip(surface,at(t,d),at(end,d),w,0,y,c,.016)
+  path(asphalt,-2.69,2.38,.001,'#ffffff')
+  path(paving,3.55,2.55,.105,'#999591')
+  path(elevated,8.52,7.44,.125,'#ffffff')
+  const near=crosses.some(v=>Math.abs(v-z)<1.9)
+  if(!access(z)){
+   path(paving,-4.98,2.2,.11,'#e1cfc3')
+   b('#d5cabe',z,-3.91,.016,.18,.196,1.8)
+   if(!near&&Math.round(t/1.5)%2)b(white,z,-1.92,.025,.11,.015,1.22)
+  }
+  for(const d of [2.28,4.81])b('#bb866e',z,d,.015,.19,.207,1.8)
+  if(!near){
+   for(const d of [1.71,2.03])path(paint,d,.092,.019,white)
+   b(stone,z,12.06,.22,.38,.73,1.82)
+   b('#e5d4b8',z,12.06,.596,.48,.082,1.81)
+  }
+  if(Math.round(t/1.5)%7===0){
+   b(ink,z,1.85,.034,.36,.027,.69)
+   for(let i=-3;i<=3;i++)b('#84908e',z+i*.071,1.85,.052,.34,.015,.039)
+  }
+ }
+ for(const z of crosses){
+  for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
+  pole(z+1.9,4.95,2.91)
+  b(blue,z+1.9,4.95,2.62,.76,.76,.07)
+  for(let i=0;i<10;i++)b(white,z+1.94,4.95,2.36+i*.055,.64-i*.061,.058,.02)
+  place(ball,ink,z+1.96,4.95,2.66,.047,.048,.025)
+  for(const s of [-1,1]){
+   b(ink,z+1.97,4.95+.059*s,2.46,.036,.16,.026,0,0,s*.65)
+   b(ink,z+1.97,4.95+.055*s,2.57,.034,.14,.026,0,0,s*1.03)
+  }
+  b(ink,z+1.97,4.95,2.57,.064,.149,.025)
+ }
+ for(let z=2811;z<3140;z+=13.35){
+  if(crosses.some(v=>Math.abs(v-z)<2.4)||Math.abs(z-3102)<4)continue
+  for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
+  b(ink,z,2.32,.56,.07,.07,.72)
+  const d=10.72
+  place(shadow,0xffffff,z,d,.153,4,1,4)
+  b('#967c59',z,d,.129,1.49,.045,1.49)
+  if(z<2988&&z>2895||rng()<.28)spot(pine,z,d,6.6+rng()*1.7)
+  else spot(palm,z,d,6+rng()*3)
+  if(z>2880&&z<3100)spot(palm,z+5.25,15+rng()*4,5.1+rng()*3)
+  if(rng()<.54){
+    place(props.Banco,0xffffff,z+2,10.48,.13,1,1,1,Math.PI/2)
+    b('#63726d',z+3.45,10.64,.58,.47,.9,.51)
+    b(ink,z+3.45,10.64,.957,.49,.11,.54)
+  }
+ }
+ for(let z=2812;z<3140;z+=25){
+  const d=5.28
+  pole(z,d,4.56,.061);pole(z,d,.63,.123)
+  for(let j=0;j<10;j++){
+   const a=(j+.5)*Math.PI/10
+   b(ink,z,d+.58*(1-Math.cos(a)),4.56+.58*Math.sin(a),.204,.083,.086,0,0,Math.PI/2-a)
+  }
+  place(ball,'#fff6d5',z,d+1.16,4.34,.173,.241,.173)
+  place(tube,ink,z,d+1.16,4.53,.32,.11,.32)
+  const [x,v]=at(z,d+1.16);lights.push([x,height(x,v)+4.34,v])
+ }
+ // Distinct enclosures on the inland side. Keep the two side street mouths open.
+ for(let z=2884;z<3137;z+=1){
+  if(access(z)||Math.abs(z-3006)<1.75||Math.abs(z-3042)<1.9)continue
+  const d=-6.08
+  if(z<2964){
+   b('#e5e2d9',z,d,.95,.12,2.2,1.2)
+   for(let i=0;i<6;i++)b('#c8c8c3',z+i/6-.42,d+.071,.96,.04,2.17,.029)
+   b('#b5b6b1',z,d,2.08,.18,.094,1.22)
+   continue
+  }
+  const lattice=z>=3000&&z<3039||z>3077,metal=z>=3039&&z<3077
+  b(z>3077?'#ae6346':lattice?'#ebe4d7':stone,z,d,.404,.31,1,1.22)
+  b('#e6d3bd',z,d,.959,.36,.113,1.2)
+  if(z%3===0)b(white,z,d,1,.36,2.1,.29)
+  if(lattice){
+   const c=z>3077?white:'#bd7757'
+   for(let i=0;i<5;i++)b(c,z,d,1.01+i*.209,.14,.065,1.22)
+   for(let i=0;i<5;i++)b(c,z+i*.2-.4,d,1.44,.14,.82,.057)
+   place(plants.Seto,'#91a36c',z,d-.64,1.74,1.08,1.03,1.17)
+  }else if(metal){
+   for(let i=0;i<9;i++)b(ink,z+i/9-.44,d,1.45,.12,1.55,.097)
+  }else{
+   for(let i=0;i<7;i++)b(i%2?'#914933':'#a45636',z,d,1.08+i*.143,.12,.124,1.2)
+   b('#a75634',z,d,2.08,.48,.14,1.21)
+  }
+  if(z%9===1)spot(pine,z,-8.25,6+rng()*3)
+ }
+ const z=3102.9
+ for(const s of [-1,1])pole(z+1.62*s,6.97,2.48,.083,blue)
+ for(let j=-4;j<=4;j++)b(white,z,6.53+j*.185,2.67-j*j*.016,.21,.091,4.58,0,0,-.17*j)
+ b(blue,z,7.01,1.37,.13,1.26,3.94)
+ b(white,z,6.51,.59,.56,.121,3.34)
+ for(let j=0;j<10;j++)b(j%2?white:blue,3092+j*.197,9.3,1.23,1.8,2.45,.24)
+ b(white,3092.9,9.3,2.56,2.21,.19,2.62)
+ const [x,v,a]=at(3092.9,8.38)
+ label(scene,'Benicàssim  ·  Platges',x,height(x,v)+2.12,v,a-Math.PI/2,2.2,.39,blue)
+ batch.flush()
+}

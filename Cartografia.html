@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Brisa · Cartografía de Benicàssim</title>
+<style>body{background:#12292e;color:white;font:18px system-ui;max-width:760px;margin:10vh auto;padding:24px}button{background:#dfff87;color:#143037;border:0;border-radius:8px;font:bold 16px system-ui;padding:15px;cursor:pointer;margin:8px}button:disabled{opacity:.3}pre{white-space:pre-wrap;color:#91e4df}</style>
+<h1>Benicàssim · Datos del mundo</h1>
+<p>Descarga las calles, los edificios, los puntos de interés y el relieve del litoral. Guarda el archivo en la carpeta data del proyecto y ejecuta npm run map para actualizar el juego.</p>
+<button id="osm">Descargar ciudad</button><button id="alt">Descargar relieve</button><button id="save" disabled>Guardar atlas</button>
+<p><a style="color:#ffda64" href="https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.BU.12028.zip">Descargar edificios del Catastro de Benicàssim (ZIP)</a> · Dirección General del Catastro, INSPIRE 12028. Guarda el ZIP en data junto a atlas.json.</p>
+<pre id="info"></pre>
+<p>© OpenStreetMap contributors · ODbL 1.0 / Mapzen Terrain Tiles</p>
+<script>
+const data={},info=document.querySelector('#info'), save=document.querySelector('#save')
+const say=t=>info.textContent+=t+'\n'
+function task(id,run){const el=document.querySelector('#'+id);el.onclick=async()=>{el.disabled=true;try{await run();save.disabled=false}catch(e){say(e.message);el.disabled=false}}}
+task('osm',async()=>{
+const b='(40.018,0.012,40.076,0.100)'
+const query='[out:json][timeout:80];('+['way[highway][area!=yes]','way[building]','way[natural=coastline]','way[natural=beach]','way[leisure=park]','way[leisure=swimming_pool]','nwr[amenity~"^(school|kindergarten|bar|pub|nightclub)$"]','nwr[tourism=hotel]','nwr[historic]'].map(t=>t+b+';').join('')+');out tags geom;'
+for(const host of ['overpass-api.de','overpass.kumi.systems','overpass.private.coffee']){
+try{say('Consultando '+host+'…')
+let r=await fetch('https://'+host+'/api/interpreter?data='+encodeURIComponent(query),{signal:AbortSignal.timeout(105000)})
+if(!r.ok)throw Error(r.status)
+let city=await r.json()
+if(!city.elements?.length||city.remark)throw Error(city.remark||'Sin datos')
+data.city=city;say(city.elements.length+' elementos descargados');return
+}catch(e){say(e.message)}}
+throw Error('No se pudo descargar la ciudad.')
+})
+task('alt',async()=>{
+const c=document.createElement('canvas'), a=c.getContext('2d',{willReadFrequently:true});c.width=c.height=256
+let tiles=[]
+for(let y=772;y<=776;y++)for(let x=1023;x<=1024;x++){
+const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/'+x+'/'+y+'.png'
+let r=await fetch(url);if(!r.ok)throw Error(r.status)
+a.drawImage(await createImageBitmap(await r.blob()),0,0)
+const rgba=a.getImageData(0,0,256,256).data,heights=[]
+for(let i=0;i<rgba.length;i+=4)heights.push(Math.round(rgba[i]*256+rgba[i+1]+rgba[i+2]/256-32768))
+tiles.push({x,y,heights});say('Relieve '+x+' / '+y)
+}
+data.tiles=tiles
+})
+save.onclick=async()=>{
+try{
+const blob=new Blob([JSON.stringify(data)],{type:'application/json'})
+if(window.showSaveFilePicker){
+const handle=await showSaveFilePicker({suggestedName:'atlas.json'}),dest=await handle.createWritable()
+await dest.write(blob);await dest.close();say('Guardado · '+blob.size+' bytes')
+}else{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='atlas.json';a.click()}
+}catch(e){say(e.message)}}
+</script>

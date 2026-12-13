@@ -1,0 +1,272 @@
+import {survey} from './survey.js'
+import {surfaceMap} from './texture.js'
+import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
+import {dist,clamp} from './geo.js'
+import {litoral} from './litoral.js'
+import {levante} from './levante.js'
+import {createView} from './render.js'
+import {radar} from './radar.js'
+
+const $=id=>document.getElementById(id)
+const text=(id,t)=>{if($(id).textContent!==String(t))$(id).textContent=t}
+const events=[
+ ['La doble fila','Lunes · 08:35 · CEIP Santa Àgueda',4,515],
+ ['Una mochila olvidada','Miércoles · 08:50 · Doloretes',5,3410],
+ ['¿Dónde cabe la sombrilla?','Sábado · 12:15 · Els Terrers',9,7935],
+ ['La última y nos vamos','Viernes · 23:35 · Carrer dels Dolors',12,7175],
+ ['Amanecer en el Voramar','Domingo · 06:55 · Junto al hotel',2,9055]
+]
+const recordsKey='brisa-1'
+const coarse=matchMedia('(pointer:coarse)').matches
+import {visits} from './visits.js'
+import {parking} from './coastal.js'
+let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
+try{records=JSON.parse(localStorage.getItem(recordsKey))||{}}catch{}
+function notice(t,save=false){
+ if(save)try{localStorage.setItem(recordsKey,JSON.stringify(records))}catch{}
+ text('toast',t);$('toast').hidden=false
+ clearTimeout(timeout);timeout=setTimeout(()=>$('toast').hidden=true,save?4800:2400)
+}
+function button(parent,label,fn,detail='',badge=''){
+ const el=document.createElement('button'),span=document.createElement('span')
+ span.textContent=label;el.append(span)
+ if(detail){const small=document.createElement('small');small.textContent=detail;span.append(small)}
+ if(badge){const b=document.createElement('b');b.textContent=badge;el.append(b)}
+ el.onclick=fn;$(parent).append(el);return el
+}
+function resetCamera(){cam=orbit=lift=0;frameTime=0}
+function controls(){
+ const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
+ function command(code){
+  if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
+  if(code==='KeyM')return paused?resume():menu('map')
+  if(paused)return
+  if(code==='KeyE'||code==='KeyF'){s.toggle();resetCamera()}
+  if(code==='KeyC'){cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
+  if(code==='KeyV'&&!flat&&!s.foot){cam=cam===3?0:3;orbit=lift=0}
+  if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
+    const show=cam!==0||Math.abs(orbit)<.01
+    resetCamera()
+    if(show){orbit=.78;lift=-.32}
+  }
+  if(code==='KeyK'&&!flat)photoPending=true
+  if(code==='KeyR'){s.rescue();resetCamera()}
+  if(code==='KeyQ')notice(s.talk())
+  if(code==='KeyT')menu('world')
+ }
+ addEventListener('keydown',e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||paused&&e.target.matches('input,select')&&e.code!=='Escape')return
+   if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true}
+   if(!e.repeat)command(e.code)
+ })
+ addEventListener('keyup',e=>{if(controls[e.code])keys[controls[e.code]]=false})
+ addEventListener('blur',()=>{keys={};drag=null;if(!paused&&s.t>2)menu('jobs')})
+ for(const el of document.querySelectorAll('[data-key]')){
+   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')}
+   el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>{keys[el.dataset.key]=false;el.classList.remove('on')}
+ }
+ $('view').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)}
+ $('view').onpointermove=e=>{
+   if(!drag)return
+   orbit-=(e.clientX-drag[0])*.008
+   lift=clamp(lift+(e.clientY-drag[1])*.016,-1.4,6);drag=[e.clientX,e.clientY]
+ }
+ $('view').onlostpointercapture=()=>drag=null
+ $('speak').onclick=()=>command('KeyQ')
+ $('exit').onclick=()=>command('KeyE');$('cam').onclick=()=>command('KeyC')
+ $('pause').onclick=$('objective').onclick=()=>menu('jobs')
+ $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
+ $('close').onclick=$('resume').onclick=resume
+ $('free').onclick=()=>{s.free();resume()}
+ $('go').onclick=()=>{s.free(selected);resume()}
+ $('travel').onclick=()=>{s.free();s.travel(selected);resetCamera();resume();notice(map.sites[selected][0])}
+ $('full').onclick=e=>{
+   const r=e.currentTarget.getBoundingClientRect()
+   selected=atlas.select((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);places();$('places').children[selected].scrollIntoView({block:'nearest'})
+ }
+ $('apply').onclick=()=>{
+   const value=$('hour').valueAsNumber
+   if(!Number.isFinite(value))return
+   s.free();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];resume()
+ }
+ $('export').onclick=()=>{
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
+ for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);resetCamera();resume();notice(title)},detail,'Ir ▸')
+ days.forEach((v,i)=>$('choose').add(new Option(v,i)))
+ for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+   const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
+ }
+ $('quality').onclick=()=>{high=!high;resize()}
+ $('reset').onclick=()=>{s.rescue();resetCamera();resume()}
+ $('flat').onclick=()=>{flat=!flat;resize();resume()}
+ $('audio').onclick=toggleAudio
+ addEventListener('resize',resize)
+}
+function resize(){
+ $('view').hidden=flat;$('aerial').hidden=!flat
+ $('aerial').width=innerWidth;$('aerial').height=innerHeight
+ view?.resize(high)
+ text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
+ $('quality').disabled=$('flat').disabled=!view
+}
+function places(){
+ $('places').replaceChildren()
+ map.sites.forEach(([name],i)=>button('places',(i+1)+' · '+name,()=>{selected=i;places();$('places').children[i].scrollIntoView({block:'nearest'})}).classList.toggle('active',i===selected))
+ atlas.draw($('full'),true,selected)
+}
+function menu(id){
+ paused=true;keys={};drag=null
+ $('menu').hidden=false;$('hud').hidden=true
+ document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))
+ document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===id);$(el.dataset.tab).hidden=el.dataset.tab!==id})
+ $('pages').scrollTop=0
+ if(sound)sound.ctx.suspend()
+ if(id==='map')places()
+ if(id==='world'){$('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)}
+ if(id==='jobs'){
+   $('list').replaceChildren()
+   let total=0,done=0
+   jobs.forEach((j,i)=>{
+    if(records[i]){total+=j.cash;done++}
+    const line=button('list',(i===s.job?'↻  ':'')+j.title,()=>{s.start(i);resetCamera();resume();notice(j.title)},j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
+    line.classList.toggle('selected',s.job===i)
+   })
+   text('count',done+' / '+jobs.length+' completadas');text('cash',total+' €')
+ }
+}
+function resume(){
+ $('menu').hidden=true;$('hud').hidden=false;paused=false;previous=performance.now();frameTime=0
+ if(sound?.enabled)sound.ctx.resume()
+ document.activeElement?.blur()
+}
+function toggleAudio(){
+ if(!sound){
+  const ctx=new AudioContext()
+  function tone(type,freq){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=0;o.connect(g).connect(ctx.destination);o.start();return {o,g:g.gain}
+  }
+  sound={ctx,motor:tone('triangle',48),bass:tone('sine',82),horn:tone('sine',368)}
+ }
+ sound.enabled=!sound.enabled
+ if(sound.enabled)sound.ctx.resume();else sound.ctx.suspend()
+ $('speaker').setAttribute('d',sound.enabled?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'m16 10 5 5m0-5-5 5')
+}
+function audio(){
+ if(!sound?.enabled)return
+ const {ctx,motor,bass,horn}=sound,t=ctx.currentTime,v=Math.abs(s.speed)
+ motor.o.frequency.setTargetAtTime(45+(v%10)*6+v,t,.065)
+ motor.g.setTargetAtTime(s.foot?0:.038+v*.001,t,.06)
+ bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
+ horn.g.setTargetAtTime(s.event.startsWith('Hora')&&s.t%6<.27?.03:0,t,.01)
+}
+function hud(){
+ const p=s.player(),z=p[1],j=jobs[s.job],v=Math.abs(s.speed),rh=s.rhythm
+ atlas.draw($('mini'))
+ text('day',days[rh.day]);text('time',hhmm(s.time));text('sun',rh.light>.45?'☀':'☾')
+ text('jobNo',j?'Misión 0'+(s.job+1)+'  ·  '+(s.step+1)+'/'+j.steps.length:'Paseo libre')
+ let d=0
+ for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
+ text('meters',s.goal?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
+ text('jobName',j?j.title:s.goal?map.sites[s.custom][0]:'Benicàssim')
+ text('task',j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión')
+ $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
+ $('speak').hidden=!s.foot||!s.speaker
+ text('exit',s.foot?'Subir':'A pie')
+ const here=s.foot&&visits.find(v=>dist(v[3],p)<12)
+ text('street',here?here[0]:s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71?p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent':s.near.e.r.name)
+ const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
+ text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
+ text('tip',[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
+ text('km',String(Math.round(v*3.6)).padStart(3,'0'))
+ text('gear',s.foot?'A pie':s.speed<0?'Marcha atrás':v<.1?'Punto muerto':'Marcha 0'+(1+Math.floor(v/8)))
+ $('gauge').style.background='linear-gradient(90deg,#ffda56 '+v*2.38+'%,#ffffff66 '+v*2.38+'%)'
+ if(v>1||s.foot||s.t>15)$('help').style.opacity=0
+}
+let photoPending=false
+function savePhoto(blob){
+ if(!blob)return
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='Brisa-Levante-GT.png'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function loop(ms){
+ const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
+ if(!paused){
+   for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
+   if(!drag&&Math.abs(s.speed)>.3){orbit*=Math.exp(-dt*3);lift*=Math.exp(-dt*3)}
+   if(flat)atlas.draw($('aerial'),false,-1,true)
+   else{
+     view.draw(frameTime?dt:0,cam,orbit,lift)
+     if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
+   }
+   if(!frameTime||ms-frameTime>100){hud();frameTime=ms}
+   audio()
+ }
+ requestAnimationFrame(loop)
+}
+function unpack(key){
+ const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
+ window[key]=null
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
+}
+async function boot(){
+ map=await unpack('pack').json()
+ const classic=location.hash==='#terrazas'
+ if(!classic){map.street=survey(map);parking(map.street)}
+ text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
+ $('edition').onclick=()=>{
+   location.replace(classic?'#residencial':'#terrazas')
+   location.reload()
+ }
+ s=simulation(map,notice,records)
+ text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
+ text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Ferrandis Salvador · tramo residencial y paseo con referencias de 2015 a 2024. Se han revisado también el tramo central de Heliòpolis y la iglesia de Sant Tomàs con vistas de noviembre de 2024. El resto del término se genera a partir de cartografía. Los accesos en coche se ajustan a la carretera conectada más cercana. Los cerramientos y jardines inferidos a partir de parcelas son aproximados, al igual que las alturas y los acabados.')
+ $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+ atlas=radar(map,s)
+ const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})
+ if(gl){
+   const [car,models,source,grain]=await Promise.all([
+     unpack('levante').arrayBuffer().then(levante),
+     Promise.all(['litoral','paseo'].map(k=>unpack(k).arrayBuffer())).then(args=>litoral(...args)),
+     unpack('workerCode').text(),
+     surfaceMap(gl,async()=>{
+       if(window.zones){
+         const data=await fetch('./detalle.ktx2')
+         if(!data.ok)throw Error('KTX2')
+         return new Uint8Array(await data.arrayBuffer())
+       }
+       return new Uint8Array(await unpack('ktx').arrayBuffer())
+     })
+   ])
+   window.ktx=null
+   view=createView($('view'),map,s,coarse,car,models,{source,grain,manifest:window.zones,base:document.baseURI})
+   view.format=grain?'KTX2':'procedural'
+ }
+ else flat=true
+ controls();resize();s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
+}
+boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
+
+// Optional performance check for the current browser and display.
+if(new URLSearchParams(location.search).has('fps')){
+ const perf=document.createElement('output')
+ perf.style='pointer-events:none;max-width:85vw;position:fixed;left:1em;top:32%;width:255px;font:12px/1.5 monospace;background:#0b1722da;color:white;border-radius:8px;padding:10px'
+ document.body.append(perf)
+ let before=performance.now(),count=0
+ function meter(now){
+   if(!paused&&view&&!flat)count++
+   if(now-before>1500){
+     const stats=view?.stream.stats()
+     perf.textContent=Math.round(count*1000/(now-before))+' FPS · '+(view?.renderer.info.render.calls||0)+' llamadas'+(stats?' · '+stats.blocks+' sectores · '+stats.resident+' edificios · '+(stats.queued+stats.pending+stats.waiting)+' pendientes · LOD '+stats.lod.join('/')+' · '+(stats.worker?'Worker':'Local')+' · '+view.format+' · '+(stats.downloads??0)+' descargas · '+(stats.hits??0)+' caché · '+(stats.misses??0)+' fallos':'')
+     count=0;before=now
+   }
+   requestAnimationFrame(meter)
+ }
+ requestAnimationFrame(meter)
+}

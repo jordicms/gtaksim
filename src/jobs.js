@@ -1,0 +1,54 @@
+import {shell,details,skyline} from './blocks.js'
+
+// Queue on this side of the channel so travel can cancel stale work before cloning any data.
+export function jobs(source,makeWorker=url=>new Worker(url)){
+ let worker,url,serial=0,current=null
+ const queue=[]
+ const counters={worker:0,generated:0,cancelled:0,fallback:0}
+ function stop(){
+   worker?.terminate();worker=null
+   if(url)URL.revokeObjectURL(url)
+   url=null;counters.worker=0
+ }
+ function finish(msg){
+   const j=current
+   if(!j||msg.id!==j.id)return
+   current=null
+   if(j.signal.aborted)counters.cancelled++
+   else if(msg.error)sync(j)
+   else {counters.generated++;j.ready(msg.value)}
+   pump()
+ }
+ function fail(){
+   stop()
+   if(current)finish({id:current.id,error:true})
+ }
+ function sync(j){
+   counters.fallback++
+   j.ready(({shell,details,skyline})[j.op](j.recipe))
+ }
+ function pump(){
+   while(!current&&queue.length){
+     const j=queue.shift()
+     if(j.signal.aborted){counters.cancelled++;continue}
+     if(!worker){sync(j);continue}
+     current=j
+     try{worker.postMessage({id:j.id,op:j.op,recipe:j.recipe})}catch{fail()}
+   }
+ }
+ if(source)try{
+   url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+   worker=makeWorker(url)
+   worker.onmessage=e=>finish(e.data)
+   worker.onerror=fail
+   worker.onmessageerror=fail
+   counters.worker=1
+ }catch{stop()}
+ function run(op,recipe,signal,ready,urgent=false){
+   const j={id:++serial,op,recipe,signal,ready}
+   if(urgent&&op==='shell')sync(j)
+   else{if(urgent)queue.unshift(j);else queue.push(j);pump()}
+ }
+ function dispose(){stop();queue.length=0;current=null}
+ return {run,counters,dispose,pending:()=>queue.length+Number(!!current)}
+}
