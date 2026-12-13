@@ -49,3 +49,25 @@ test('A velocidad máxima ni atraviesa al coche delantero ni circula hacia atrá
  }
  assert.ok(s.speed<.01)
 })
+
+test('Alcance real en el carril de Mohino durante 120 pasos con acelerador',async()=>{
+ const {jump,trips}=await import('../src/trips.js')
+ const {survey}=await import('../src/survey.js')
+ const map=JSON.parse(readFileSync('data/benicassim.json'))
+ map.street=survey(map)
+ const s=simulation(map)
+ jump(s,trips.find(t=>t.id==='mohino'))
+ s.speed=30
+ const p=move(s.car,s.angle,10),{e}=s.net.snap(p)
+ const car={p,a:s.angle,from:e.from,to:e.to,e,seed:.3,v:8,pace:8,offset:0}
+ let impacts=0,last=0
+ for(let i=0;i<120;i++){
+   s.traffic=[car];s.tick(1/60,{up:true})
+   if(s.crash>last+.05)impacts++
+   last=s.crash
+   assert.ok(s.speed>0&&!overlap(s.car,s.angle,car))
+ }
+ assert.equal(impacts,1)
+ assert.ok(car.v>8&&s.speed<30)
+ assert.ok(Math.abs(car.v-s.speed)<.2)
+})
