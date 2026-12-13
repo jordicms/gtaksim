@@ -1,4 +1,4 @@
-import {endPromenade,roadMesh} from './heliopolis.js'
+import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
 import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {contacts,glide,parkedAt,dent} from './contact.js'
@@ -168,7 +168,7 @@ export function simulation(map,notify=()=>{},records={}){
   road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
   s.traffic.push(target)
-  s.lab={target,road,pavement:street?.pavement,height:labHeight,mode:'alcance',start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
+  s.lab={target,road,axis:crossSection(map),pavement:street?.pavement,height:labHeight,mode:'alcance',start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
     frame:0,remainder:0,engine:null,pending:false,debug:false,impact:null}
  }
  function visit(i){
@@ -205,7 +205,7 @@ export function simulation(map,notify=()=>{},records={}){
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
    const p=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r)).find(a=>safe(a,.35))
    if(!p)return notify('Busca un sitio con más espacio')
-   s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
+   endTrial();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
   }
  }
  function rescue(){

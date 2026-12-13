@@ -20,22 +20,25 @@ const load=()=>ready??=download().catch(error=>{ready=null;throw error})
 export function labControls(state,restart,notice){
  const el=id=>document.getElementById(id)
  let useRapier=new URLSearchParams(location.search).get('motor')!=='clasico',debug=false
- const modes=['alcance','cadena','vuelco','frenada','derrape']
+ const modes=['alcance','cadena','vuelco','frenada','derrape','trafico']
  const initial=new URLSearchParams(location.search).get('prueba')
  let mode=modes.includes(initial)?initial:'alcance'
  const results=Object.fromEntries(modes.map(m=>[m,{}]))
  const physical=()=>!['alcance','cadena'].includes(mode)
+ const variants=['leve','grave','libre']
+ const selected=new URLSearchParams(location.search).get('caso')
+ let variant=variants.includes(selected)?selected:'leve'
  let noHand=false
- const series=()=>mode==='derrape'?(noHand?'Sin bloqueo':'Con bloqueo'):motor()
+ const series=()=>mode==='trafico'?variant:mode==='derrape'?(noHand?'Sin bloqueo':'Con bloqueo'):motor()
  const decimal=n=>n.toFixed(1).replace('.',',')
  const motor=()=>useRapier?'Rapier':'Clásico'
  function show(r){
    if(mode==='frenada')return r.speed+' km/h · '+decimal(r.distance)+' m · '+decimal(r.time)+' s'
    if(mode==='derrape')return r.degrees+'° · '+decimal(r.distance)+' m de derrape'
-   if(mode==='derrape'){
-     if(state.lab?.result)results[mode][series()]=state.lab.result
-     noHand=!noHand
-     return restart(true)
+   if(mode==='trafico'){
+     if(r.status==='libre')return 'Sin contacto · '+decimal(r.offset)+' m'
+     const recovery=r.status==='averia'?'Avería':r.recovery==null?'En deriva':decimal(r.recovery)+' s'
+     return r.speed+' km/h · '+decimal(r.offset)+' m · '+recovery
    }
    if(physical())return decimal(r.lift)+' m · '+r.tilt+'°'+(r.rolled?' · Vuelco':'')
    if(mode==='cadena')return r.speed+' km/h · '+r.hits+'/4 · '+decimal(r.last)+' m'
@@ -46,6 +49,8 @@ export function labControls(state,restart,notice){
      const url=new URL(location.href)
      if(mode==='alcance')url.searchParams.delete('prueba')
      else url.searchParams.set('prueba',mode)
+     if(mode==='trafico')url.searchParams.set('caso',variant)
+     else url.searchParams.delete('caso')
      if(useRapier)url.searchParams.delete('motor')
      else url.searchParams.set('motor','clasico')
      window.history.replaceState(null,'',url)
@@ -54,14 +59,16 @@ export function labControls(state,restart,notice){
  function start(auto=false){
    const lab=state.lab
    if(physical())useRapier=true
-   scenario(state,mode)
+   const fallback={...lab.target}
+   scenario(state,mode,variant)
    lab.noHand=noHand
    lab.auto=auto;lab.debug=debug;link()
    if(useRapier)activate(state,load,error=>{
      console.warn(error)
      if(physical()){
        lab.ramp=null;lab.mode=mode='alcance'
-       state.traffic=[lab.target]
+       lab.target=fallback;lab.origin=fallback.p.slice()
+       state.traffic=[fallback]
      }
      useRapier=false;link()
      notice('Rapier no disponible · Se usa el motor clásico')
@@ -72,7 +79,14 @@ export function labControls(state,restart,notice){
    mode=next
    restart(false)
  }
+ function choose(next){
+   if(mode!=='trafico'||next===variant)return
+   variant=next
+   restart(!!state.lab?.auto)
+ }
+ for(const v of variants)el(v).onclick=()=>choose(v)
  function swap(){
+   if(mode==='trafico')return choose(variants[(variants.indexOf(variant)+1)%variants.length])
    if(mode==='derrape'){
      if(state.lab?.result)results[mode][series()]=state.lab.result
      noHand=!noHand
@@ -103,17 +117,20 @@ export function labControls(state,restart,notice){
    el('lab').hidden=!lab
    el('objective').hidden=!!lab
    if(!lab){el('hand').hidden=el('pedal').hidden=true;return}
-   const drift=mode==='derrape',braking=mode==='frenada'
+   const traffic=mode==='trafico',drift=mode==='derrape',braking=mode==='frenada'
    const other=drift?(noHand?'Con bloqueo':'Sin bloqueo'):useRapier?'Clásico':'Rapier'
    const progress=lab.auto&&!lab.result
    if(lab.result)results[mode][series()]=lab.result
    el('motor').textContent=lab.pending?'Cargando Rapier…':motor()+(progress?' · '+Math.floor(lab.frame*100/runs)+' %':'')
    for(const m of modes)el(m).setAttribute('aria-pressed',String(m===mode))
-   const started=drift?lab.peakSlip>1:braking?lab.stop:lab.ramp?lab.maxLift>.15:lab.impact!=null
+   el('cases').hidden=!traffic
+   if(traffic)for(const v of variants)el(v).setAttribute('aria-pressed',String(v===variant))
+   const started=traffic?lab.result||lab.impact!=null:drift?lab.peakSlip>1:braking?lab.stop:lab.ramp?lab.maxLift>.15:lab.impact!=null
    const touch=globalThis.matchMedia?.('(max-width:930px),(pointer:coarse)').matches
-   const prompt=drift?'Gira y pulsa '+(touch?'Mano':'Mayús'):braking?'Acelera y pulsa '+(touch?'Freno':'Espacio'):'Mantén W o pulsa Ensayo'
-   el('measure').textContent=started?show(lab.result||sample(lab)):progress?'Acelerando…':prompt
-   const hint=drift?'Deriva máxima · Recorrido sobre 8°':braking?'Velocidad inicial · Distancia · Tiempo':
+   const prompt=traffic?(lab.started?'En circulación':touch?'Pulsa Ensayo o acelera':'Pulsa G o acelera'):drift?'Gira y pulsa '+(touch?'Mano':'Mayús'):braking?'Acelera y pulsa '+(touch?'Freno':'Espacio'):'Mantén W o pulsa Ensayo'
+   el('measure').textContent=started?show(lab.result||sample(lab)):progress?(traffic?'En circulación…':'Acelerando…'):prompt
+   const hint=traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
+     lab.result?.status==='averia'?'Velocidad relativa · Desvío · Inmovilizado':'Velocidad relativa · Desvío · Recuperación'):drift?'Deriva máxima · Recorrido sobre 8°':braking?'Velocidad inicial · Distancia · Tiempo':
      mode==='vuelco'?'Altura e inclinación máximas':mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
    el('compare').textContent=results[mode][other]?other+'   '+show(results[mode][other]):hint
    el('swapMotor').hidden=physical()&&!drift

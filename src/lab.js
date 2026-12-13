@@ -1,7 +1,12 @@
+import {laneAt} from './mohinoTraffic.js'
 import {dist} from './geo.js'
 
 export const runs=320
 export function sample(lab){
+ if(lab.mode==='trafico'){
+   const status=lab.target.damage>=1?'averia':lab.recovery!=null?'recuperado':lab.impact==null?'libre':'desviado'
+   return {speed:Math.round((lab.impact||0)*3.6),offset:lab.maxOffset,recovery:lab.recovery,status}
+ }
  if(lab.mode==='frenada')return {...lab.stop}
  if(lab.mode==='derrape')return {degrees:Math.round(lab.peakSlip),distance:lab.slide}
  if(lab.ramp)return {lift:lab.maxLift||0,tilt:Math.round(lab.maxTilt||0),rolled:!!lab.rolled}
@@ -32,6 +37,10 @@ export async function activate(s,load,failed){
 // The comparison runs the exact same steering, throttle and foot brake.
 function inputs(l){
  const i=l.frame
+ if(l.mode==='trafico'){
+   const stop=l.variant==='libre'?i>=48:l.impact!=null
+   return {up:!stop,brake:stop}
+ }
  if(l.mode==='frenada')return {up:i<120,brake:i>=120}
  if(l.mode==='derrape')return {
    up:i<68,left:i>=64&&i<86,run:!l.noHand&&i>=74&&i<102,
@@ -41,6 +50,16 @@ function inputs(l){
 }
 
 function measure(l,keys,from,to,previous){
+ if(l.mode==='trafico'){
+   const v=l.target,{side,angle}=laneAt(l.axis,v.p,v.offset)
+   l.maxOffset=Math.max(l.maxOffset,Math.abs(side))
+   if(l.impact!=null&&l.recovery==null){
+     l.elapsed+=1/60
+     const aligned=Math.abs(side)<.18&&Math.cos(angle-v.a)>.997&&Math.abs(v.v-v.pace)<.6
+     l.steady=aligned&&!v.slide&&!v.waiting?l.steady+1:0
+     if(l.steady>=12)l.recovery=l.elapsed
+   }
+ }
  if(l.mode==='frenada'){
    if(l.stop?.done&&!keys.brake&&previous>2)l.stop=null
    if(!l.stop&&keys.brake&&previous>2){
@@ -64,6 +83,8 @@ export function advance(s,dt,keys,simulate){
  const l=s.lab
  if(!l)return simulate(dt,keys)
  if(l.pending)return
+ if(l.mode==='trafico'&&!l.started&&!l.auto&&!keys.up&&!keys.down)return
+ l.started=true
  l.remainder+=dt
  while(s.lab===l&&l.remainder>=1/60-1e-10){
    l.remainder-=1/60
@@ -80,11 +101,19 @@ export function advance(s,dt,keys,simulate){
 }
 
 // Scenario props belong exclusively to the test. The normal city is unchanged.
-export function scenario(s,mode){
+export function scenario(s,mode,variant='leve'){
  const lab=s.lab
  const {start:[x,z],angle:a,target,height}=lab
  const point=(d,r)=>[x+Math.sin(a)*d+Math.cos(a)*r,z-Math.cos(a)*d+Math.sin(a)*r]
  lab.mode=mode
+ if(mode==='trafico'){
+   lab.variant=variant
+   lab.maxOffset=lab.elapsed=lab.steady=0
+   lab.recovery=null
+   const severe=variant==='grave',pace=severe?3:7,offset=severe?-.22:-1.22
+   Object.assign(target,{p:point(severe?43:10,offset),v:pace,pace,offset,waiting:false})
+   lab.origin=target.p.slice()
+ }
  if(mode==='cadena'){
    target.p=point(43,.18)
    lab.origin=target.p.slice()

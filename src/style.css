@@ -75,7 +75,10 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #trials{margin:4px 0 6px}#trials button{font-size:11px;padding:6px 5px}
 }
 
-#trials button:nth-child(n+4){grid-column:span 3}
+#cases{display:flex;gap:4px;margin:0 0 10px}
+#cases button{flex:1;background:#ffffff10;color:#d9e6e9;font-size:12px;padding:7px 4px;border-radius:7px}
+#cases [aria-pressed=true]{background:#8edbc7;color:#10242e}
+#lab button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 #axles{margin:0 0 12px;color:#cad9df;font-size:11px}
 #axles div{display:flex;justify-content:space-between}
 #brakeType{color:var(--gold)}
@@ -92,6 +95,7 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 }
 @media(max-height:500px){
  #lab:not([hidden])~#mapKey{display:none}
- #trials{grid-template-columns:repeat(5,auto)}
- #trials button,#trials button:nth-child(n+4){grid-column:auto}
+ #trials{grid-template-columns:repeat(6,auto)}
+ #trials button{grid-column:auto}
+ #cases{margin-bottom:5px}#cases button{padding:5px 3px}
 }

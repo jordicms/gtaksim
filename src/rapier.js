@@ -1,3 +1,4 @@
+import {laneAt,guidance} from './mohinoTraffic.js'
 import {tyre} from './tyres.js'
 import R from '@dimforge/rapier3d-compat'
 import {gt,body,dent} from './contact.js'
@@ -44,7 +45,8 @@ function createTrial(s,lab){
    const [x,z]=local(p)
    const chassis=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x,lab.height(...p)+.008,z)
      .setRotation(rotation(a)).setAngularDamping(.42).setCcdEnabled(true))
-   const item={owner,chassis,main,wheels:[],touching:4,p,a,up:1}
+   const item={owner,chassis,main,wheels:[],touching:4,p,a,up:1,before:{x:0,y:0,z:0}}
+   if(!main&&owner.v)chassis.setLinvel(velocity(a,owner.v,0,0),true)
    function panel(w,h,l,y,weight){
      const shape=world.createCollider(R.ColliderDesc.cuboid(w,h,l).setTranslation(0,y,0)
        .setMass(mass*1000*weight).setContactSkin(.003)
@@ -151,12 +153,29 @@ function createTrial(s,lab){
    if(main||!touching||up<.48)return
    const side=lateral(v,a),along=forward(v,a)
    const speed=Math.hypot(v.x,v.z)
+   const car=item.owner
+   if(car.pace&&!car.waiting&&!(car.damage>=1)){
+     const {turn,pace}=guidance(s,car,laneAt(lab.axis,item.p,car.offset))
+     // After a hit the car coasts and scrubs sideways before the driver can steer.
+     item.loose=Math.max(0,(item.loose||0)-dt)
+     const active=!item.loose,grip=touching/4*(active?1:.32)
+     const thrust=active?clamp((pace-along)*3,-6,3):0
+     const scrub=clamp(side*(1-Math.exp(-5*dt)),-7*dt,7*dt)
+     const motion=velocity(a,along+thrust*dt*grip,side-scrub*grip,v.y)
+     const yaw=active?-clamp(turn*4,-1.05,1.05)*Math.min(1,speed/3):0
+     const rate=clamp(yaw-omega.y,-5*dt,5*dt)*grip
+     b.setLinvel(motion,true)
+     b.setAngvel({x:omega.x,y:omega.y+rate,z:omega.z},true)
+     item.before=motion
+     car.braking=thrust< -1
+     return
+   }
    // Parked vehicles sleep until a collision wakes them.
    if(touching===4&&speed<.01&&Math.abs(v.y)<.01&&Math.hypot(omega.x,omega.y,omega.z)<.01){
      item.idle=(item.idle||0)+dt
      if(item.idle>.35){b.sleep();item.idle=0;return}
    }else item.idle=0
-   const drag=Math.max(0,1-7.4*dt/Math.max(.001,speed))
+   const drag=Math.max(0,1-(car.pace?9.6:7.4)*dt/Math.max(.001,speed))
    const motion=velocity(a,along*drag,side*drag*Math.exp(-2*dt),v.y)
    b.setLinvel(motion,true)
    b.setAngvel({x:omega.x,y:omega.y*Math.exp(-1.14*dt),z:omega.z},true)
@@ -170,9 +189,14 @@ function createTrial(s,lab){
    const closing=change*(opponent?1+item.chassis.mass()/opponent.chassis.mass():1)
    if(item.main){
      s.crash=Math.max(s.crash,clamp((closing-1.3)/15,0,1))
-     if(opponent)lab.impact??=Math.abs(s.speed)
+     if(opponent)lab.impact??=lab.mode==='trafico'?
+       Math.hypot(v.x-opponent.before.x,v.z-opponent.before.z):Math.abs(s.speed)
    }
    dent(item.owner,closing,lateral(dv,item.a)/change,-forward(dv,item.a)/change)
+   if(item.owner.pace&&change>.5){
+     item.loose=clamp(.17+change*.024,.18,.68)
+     if(item.owner.damage>=1)item.owner.waiting=true
+   }
  }
  function update(item){
    const {chassis:b,owner,main}=item
@@ -201,7 +225,7 @@ function createTrial(s,lab){
      owner.pose=pose
      owner.travelled=(owner.travelled||0)+dist(p,item.p)
      owner.p=p;owner.a=a;owner.v=forward(v,a)
-     owner.slide=Math.hypot(v.x,v.z)>.1?[v.x,v.z]:null
+     owner.slide=(!owner.pace||item.loose||owner.waiting)&&Math.hypot(v.x,v.z)>.1?[v.x,v.z]:null
    }
    item.p=p;item.a=a
  }

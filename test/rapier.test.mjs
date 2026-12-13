@@ -231,3 +231,100 @@ test('El panel de conducción no tapa ni sustituye la pantalla de arranque',()=>
  assert.match(html,/<div id="load">[^<]*<span>/)
  for(const [,name] of read('src/labUI.js','utf8').matchAll(/\bel\('([^']+)'\)/g))assert.ok(ids.includes(name),name)
 })
+
+test('Tráfico libre en Mohino. El coche delantero circula sin dormir ni recibir un golpe',()=>{
+ const l=reset(false)
+ scenario(s,'trafico','libre')
+ const v=l.target,from=v.p.slice()
+ l.engine=create(s,l);l.auto=true
+ for(let i=0;i<runs;i++){
+   s.tick(1/60)
+   assert.ok(v.v>6.8&&v.v<7.2,'velocidad de crucero')
+   assert.ok(!v.waiting&&!v.slide&&!v.damage)
+   assert.equal(s.lab,l)
+ }
+ assert.ok(Math.hypot(v.p[0]-from[0],v.p[1]-from[1])>36)
+ assert.equal(l.impact,null)
+ assert.equal(l.result.status,'libre')
+})
+
+function trafficRun(variant,hz){
+ const l=reset(false),v=l.target
+ scenario(s,'trafico',variant)
+ l.engine=create(s,l);l.auto=true
+ let impacts=0,slide=false
+ for(let i=0;i<Math.ceil(runs*hz/60);i++){
+   const p=v.p,car=s.car,damage=v.damage
+   s.tick(1/hz)
+   const steps=Math.ceil(60/hz)
+   assert.ok(Math.hypot(v.p[0]-p[0],v.p[1]-p[1])<.37*steps)
+   assert.ok(Math.hypot(s.car[0]-car[0],s.car[1]-car[1])<.55*steps)
+   assert.ok(v.v>-.1&&s.speed>-.1)
+   if(v.slide)slide=true
+   if(v.damage!==damage)impacts++
+   assert.equal(s.lab,l)
+ }
+ assert.equal(impacts,variant==='libre'?0:1)
+ assert.equal(slide,variant!=='libre')
+ assert.equal(s.traffic.length,1)
+ assert.ok(!overlap(s.car,s.angle,v))
+ return l.result
+}
+for(const variant of ['libre','leve','grave'])test('Tráfico '+variant+' a 30, 60 y 144 Hz',()=>{
+ const r=trafficRun(variant,60)
+ for(const hz of [30,144])assert.deepEqual(trafficRun(variant,hz),r)
+ const v=s.lab.target
+ if(variant==='libre'){
+   assert.equal(r.speed,0);assert.ok(r.offset<.05&&!v.damage)
+ }else if(variant==='leve'){
+   assert.equal(r.status,'recuperado')
+   assert.ok(r.speed>40&&r.speed<50&&r.offset>.4&&r.recovery>1&&r.recovery<3)
+   assert.ok(v.damage>.1&&v.damage<.6&&!v.waiting&&!v.slide&&v.v>6.8)
+ }else{
+   assert.equal(r.status,'averia')
+   assert.ok(r.speed>95&&v.waiting&&v.damage===1&&!v.slide)
+   const p=v.p
+   for(let i=0;i<180;i++)s.tick(1/60)
+   assert.ok(Math.hypot(v.p[0]-p[0],v.p[1]-p[1])<.02)
+   assert.ok(Math.abs(v.v)<.02)
+   assert.ok(overlap(v.p,v.a,v))
+ }
+})
+
+test('Tráfico manual espera al acelerador y se desmonta incluso al bajar antes de salir',()=>{
+ for(const exit of [s.toggle,s.rescue,()=>jump(s,trips[0]),()=>jump(s,trial)]){
+   const l=reset(false)
+   scenario(s,'trafico')
+   l.engine=create(s,l)
+   const start=l.target.p.slice()
+   for(let i=0;i<60;i++)s.tick(1/60)
+   assert.deepEqual(l.target.p,start)
+   let disposed=0
+   const dispose=l.engine.dispose
+   l.engine.dispose=()=>{disposed++;dispose()}
+   exit()
+   assert.equal(disposed,1)
+   assert.ok(!s.traffic.includes(l.target))
+   if(!s.lab){s.tick(1/60);assert.ok(s.traffic.length>0)}
+ }
+})
+test('Si no se descarga Rapier, Tráfico vuelve al Alcance clásico con su coche detenido',async()=>{
+ const {labControls}=await import('../src/labUI.js')
+ const l=reset(false),point=l.target.p.slice()
+ const globals={document:{getElementById:()=>({})},location:{search:'?prueba=trafico&caso=grave'},window:{},fetch:async()=>({ok:false,status:503})}
+ const originals=Object.fromEntries(Object.keys(globals).map(k=>[k,globalThis[k]]))
+ Object.assign(globalThis,globals)
+ try{
+   let notice=''
+   labControls(s,assert.fail,t=>notice=t).start(true)
+   await new Promise(resolve=>setImmediate(resolve))
+   assert.match(notice,/clásico/)
+   assert.ok(!l.engine&&!l.pending&&l.target.waiting&&l.target.v===0)
+   assert.equal(l.mode,'alcance')
+   assert.deepEqual(l.target.p,point)
+   for(let i=0;i<runs;i++)s.tick(1/60)
+   assert.ok(l.result.yaw>45)
+ }finally{
+   for(const [k,v] of Object.entries(originals))if(v===undefined)delete globalThis[k];else globalThis[k]=v
+ }
+})
