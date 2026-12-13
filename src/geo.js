@@ -1,3 +1,4 @@
+import {desertProfile} from './desert.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
 export const bearing = 49*Math.PI/180
 export function project({lat,lon}){
@@ -138,7 +139,7 @@ export function elevation(map){
    for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)sum+=grid[j+b][i+a]*(b?1:2)*(a?1:2)
    return sum/160
  }))
- return (x,z)=>{
+ return desertProfile(map.roads||[],(x,z)=>{
    const u=clamp((x+9100)/50,0,225.999),v=clamp((z+7050)/50,0,272.999)
    const i=Math.floor(u),j=Math.floor(v)
    const row=k=>smooth[k][i]*(1-u+i)+smooth[k][i+1]*(u-i)
@@ -149,5 +150,5 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    return grade+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
- }
+ })
 }

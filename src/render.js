@@ -1,3 +1,4 @@
+import {tyreContact} from './levante.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
 import {footHeight} from './paseo.js'
@@ -19,6 +20,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const height=elevation(map),world=buildWorld(scene,map,height,models.props,options),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const placeCar=tyreContact(car.root)
  scene.add(car.root);contactShadow(car.root)
  const nightLights=lightsAtNight(scene,world.lights)
  const head=new T.SpotLight('#fff4c9',0,62,.54,.56,1.14)
@@ -85,11 +87,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    world.signals(s.t,light)
    world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
-   car.root.position.set(s.car[0],height(...s.car)+.012,s.car[1]);car.root.rotation.y=s.foot?-s.parkAngle:-a
-   const carA=s.foot?s.parkAngle:a
-   car.root.rotation.order='YXZ'
-   car.root.rotation.x=Math.atan((height(...move(s.car,carA,1.4))-height(...move(s.car,carA,-1.4)))/2.8)
-   car.root.rotation.z=Math.atan((height(...move(s.car,carA,0,1.1))-height(...move(s.car,carA,0,-1.1)))/2.2)
+   placeCar(s.car,s.foot?s.parkAngle:a,height)
    actors(s,dt,range>300)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
@@ -129,9 +127,11 @@ export function createView(canvas,map,s,mobile,car,models,options){
      if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
      for(let d=1.5;d<back;d+=.6)if(s.blocked(...move(p,ang,-d),.4)){back=d-.55;y+=2.6;break}
      const [x,z]=move(p,ang,-back)
-     camera.position.set(x,ground+Math.max(1.2,y)+s.crash*sin(s.t*70)*.12,z)
+     const grade=s.foot?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
+     const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
+     camera.position.set(x,eye+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
-     camera.lookAt(tx,ground+(mode===2?1.1:mode===1?0:s.foot?(dist(p,[-915.9,-264.5])<6?3.92:2.53):.92),tz)
+     camera.lookAt(tx,ground+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:s.foot?(dist(p,[-915.9,-264.5])<6?3.92:2.53):.92),tz)
    }
    const {x,z}=camera.position
    dome.position.copy(camera.position)

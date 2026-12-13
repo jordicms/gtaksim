@@ -72,7 +72,21 @@ export function region(map,height,solid,edge,props,soil){
     const u=x+3,v=z+3,alt=height(u,v),k=kindAt(u,v)||(alt>127&&u<-1760?(Math.sin(u*.023)+Math.cos(v*.024)+Math.sin((u+v)*.039)>-.49?'forest':'scrub'):null)
     let color=green[k]||(height(u,v)>105?'#869061':dry[Math.floor(rng()*4)])
     if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
-    ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
+    // Bisect shared edges by their midpoint, including at a sector boundary.
+    const corridor=height.desert
+    if(corridor&&corridor.distance(u,v)<14){
+      const center=pt(u,v)
+      const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
+      for(let j=0;j<4;j++){
+        const a=corners[j],c=corners[(j+1)%4]
+        const mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2
+        if(corridor.distance(mx,mz)<11){
+          const mid=pt(mx,mz)
+          ground.tri(center,pt(...a),mid,color)
+          ground.tri(center,mid,pt(...c),color)
+        }else ground.tri(center,pt(...a),pt(...c),color)
+      }
+    }else ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     if(manual(u,v)||u>edge(v)-27)continue
     if(!k){
      if(props&&ornaments<21&&rng()<.066&&(alt>19||u< -280||v>1750)&&!solid(u,v,1.9)&&!roadAt(u,v,3)&&solid(u,v,13)){
