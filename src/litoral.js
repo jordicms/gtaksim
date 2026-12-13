@@ -80,11 +80,12 @@ export function crowd(scene,height,models,footHeight=()=>0){
    mesh.name=name;mesh.count=0;mesh.visible=false
    mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true
    scene.add(mesh);groups.push(mesh)
-   const joint=new T.Object3D()
+   const joint=new T.Object3D(),wheel=/^(Cala|Serra|Pinar)[ID][FT]$/.test(name)
    if(!name.endsWith('Lejos')||name.endsWith('CabezaLejos'))joint.position.copy(offset)
-   return (base,color,rx=0,rz=0,lights=null,ry=0)=>{
+   return (base,color,rx=0,rz=0,lights=null,ry=0,lift=0)=>{
      const i=mesh.count++
      if(i>=capacity)throw new RangeError(name)
+     if(wheel)joint.position.y=offset.y+lift
      joint.rotation.set(rx,ry,rz,'ZXY')
      joint.updateMatrix()
      joint.matrixWorld.multiplyMatrices(base,joint.matrix)
@@ -122,6 +123,11 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const color=v.parked?['#c8d0d5','#e9e9de','#555c66','#7e8d98','#30333a','#c7473a','#f7f5eb'][Math.floor(v.seed*59)%7]:
      paint[Math.floor(v.seed*59)%paint.length]
    const matrix=base(v.p,v.a,.011)
+   if(v.pose){
+     origin.position.y=v.pose.y
+     origin.quaternion.copy(v.pose.q)
+     origin.updateMatrix()
+   }
    lights.v=v
    lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
@@ -132,7 +138,9 @@ export function crowd(scene,height,models,footHeight=()=>0){
    }
    nearby.add(v)
    model.body(matrix,color,0,0,lights)
-   for(const wheel of model.wheels)wheel(matrix,color,-(v.travelled||0)/model.radius)
+   for(let i=0;i<model.wheels.length;i++){
+     model.wheels[i](matrix,color,-(v.travelled||0)/model.radius,0,null,0,v.pose?.travel[i]||0)
+   }
  }
  function walker(w,s,player=false){
    const {p,a,seed,v}=w

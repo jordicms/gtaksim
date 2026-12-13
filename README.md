@@ -23,17 +23,22 @@ Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El ma
 
 ## Comparar las físicas en Mohino
 
-[Prueba con Rapier](https://jordicms.github.io/gtaksim/?vista=impactos) · [Prueba con el motor clásico](https://jordicms.github.io/gtaksim/?vista=impactos&motor=clasico)
+Pulsa **0** para entrar y **Z** para cambiar de ensayo. También puedes usar los botones del panel o abrir directamente uno de estos enlaces.
 
-1. Pulsa **0** para empezar o repetir la prueba manual. Mantén **W** unos tres segundos sin girar o varía el punto de contacto.
-2. Pulsa **G** o **Ensayo** para reproducir una aceleración fija. El panel mide la velocidad del jugador al chocar, el desplazamiento del coche blanco desde su posición inicial y el ángulo que ha girado.
-3. Pulsa **X** o el nombre del otro motor. Si venías de un ensayo automático, se repite y puedes comparar los dos resultados en el panel. En modo manual vuelves al punto de partida.
-4. Con Rapier y la vista 3D, **H** o **Límites** muestra los volúmenes de colisión.
-5. Pulsa **R** para reparar el coche y salir de la prueba. También termina al alejarte más de 100 m de la salida, desviarte más de 12 m del eje de la avenida o bajarte del coche.
+| Ensayo | Qué mide |
+|---|---|
+| [Alcance](https://jordicms.github.io/gtaksim/?vista=impactos) | Velocidad al chocar, desplazamiento y giro del coche blanco. |
+| [Cadena](https://jordicms.github.io/gtaksim/?vista=impactos&prueba=cadena) | Velocidad al chocar, coches dañados de los cuatro de la fila y desplazamiento del último. |
+| [Vuelco](https://jordicms.github.io/gtaksim/?vista=impactos&prueba=vuelco) | Altura máxima de la base del coche respecto al terreno e inclinación máxima. La rampa lateral solo aparece en este ensayo con Rapier. |
 
-La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva incorporado. Si la carga falla, el motor clásico sigue disponible. El ensayo usa dos vehículos y los cerramientos de Mohino. Rapier activa muros a menos de 40 m de cualquiera de los coches y los retira a partir de 48 m. La simulación se limita al plano de la carretera. El resto del mapa conserva su física habitual.
+- **G** o **Ensayo** reproduce una aceleración fija. Para conducir tú, pulsa **0** y mantén **W** unos tres segundos sin girar o varía el punto de contacto.
+- **X** alterna entre Rapier y el [motor clásico](https://jordicms.github.io/gtaksim/?vista=impactos&motor=clasico) en Alcance y Cadena. Si venías de un ensayo automático, se repite y puedes comparar los dos resultados. En modo manual vuelves al punto de partida.
+- **H** o **Límites** muestra los volúmenes de colisión de los coches, la rampa y los muros en la vista 3D con Rapier.
+- **R** repara el coche y sale de la prueba. También termina al alejarte más de 100 m de la salida, desviarte más de 12 m del eje de la avenida o bajarte del coche.
 
-Con `npm run impactos` se alternan los dos motores, con cuatro rondas de calentamiento y 24 medidas por motor. Cada ronda simula 320 pasos de 1/60 s con acelerador durante los 172 primeros. La mediana y el percentil 95 se calculan sobre el coste medio por paso de cada ronda. Esta prueba en Node excluye la carga y el renderizado.
+La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva incorporado. Si la carga falla, se utiliza el motor clásico y Vuelco vuelve a Alcance. Rapier activa muros a menos de 40 m de cualquiera de los coches y los retira a partir de 48 m. La malla de contacto sigue la elevación del juego y las cotas aproximadas de la acera y el carril bici. Cada rueda tiene un muelle y un amortiguador simulados mediante rayos. Se mantienen los controles simplificados de aceleración y dirección. El resto del mapa conserva su física habitual.
+
+Con `npm run impactos` se alternan los dos motores, con cuatro rondas de calentamiento y 24 medidas por motor. Cada ronda simula 320 pasos de 1/60 s con acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La primera tabla resume el coste medio por paso de cada ronda. La segunda recoge la mediana y el percentil 95 de los pasos individuales con 5 y 16 coches, tras dos rondas de calentamiento. Las filas comienzan en reposo. Esta prueba en Node excluye la carga, la navegación del tráfico y el renderizado.
 
 ## Tráfico y costa
 

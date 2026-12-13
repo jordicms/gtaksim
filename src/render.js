@@ -23,7 +23,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
  const height=elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
  const impacts=effects(scene,height)
  const placeCar=tyreContact(car.root)
- scene.add(car.root);contactShadow(car.root)
+ scene.add(car.root)
+ const shadow=contactShadow(car.root),showRamp=trialRamp(scene)
  const nightLights=lightsAtNight(scene,world.lights)
  const head=new T.SpotLight('#fff4c9',0,62,.54,.56,1.14)
  head.position.set(0,1,-1.7);head.target.position.set(0,0,-13);car.root.add(head,head.target)
@@ -81,7 +82,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    }
    for(let i=0;i<vertices.length;i+=3){
      const x=vertices[i]+lab.start[0],z=vertices[i+2]+lab.start[1]
-     pos.setXYZ(i/3,x,height(x,z)+vertices[i+1],z)
+     pos.setXYZ(i/3,x,vertices[i+1],z)
    }
    pos.needsUpdate=true
    lines.geometry.setDrawRange(0,vertices.length/3);lines.visible=true
@@ -114,7 +115,10 @@ export function createView(canvas,map,s,mobile,car,models,options){
    world.signals(s.t,light)
    world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
-   placeCar(s.car,s.foot?s.parkAngle:a,height)
+   const pose=s.lab?.pose
+   placeCar(s.car,s.foot?s.parkAngle:a,height,pose)
+   shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
+   showRamp(s.lab?.engine&&s.lab.ramp)
    actors(s,dt,range>300);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
@@ -146,9 +150,12 @@ export function createView(canvas,map,s,mobile,car,models,options){
    }
    if(inside)car.cockpit(camera,orbit,lift)
    else{
-     const ang=heading+orbit
+     const ramp=s.lab?.ramp
+     const jump=pose?Math.max(0,pose.y-ground):0
+     const ang=(ramp&&mode===0?s.lab.angle:heading)+orbit
      let back=mode===1?14:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
      let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74)+lift
+     if(ramp&&mode===0){back+=2.6;y+=.9}
      back=T.MathUtils.lerp(back,5.25,inspect)
      y-=.97*inspect
      if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
@@ -156,9 +163,9 @@ export function createView(canvas,map,s,mobile,car,models,options){
      const [x,z]=move(p,ang,-back)
      const grade=s.foot?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
-     camera.position.set(x,eye+s.crash*sin(s.t*70)*.12,z)
+     camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
-     camera.lookAt(tx,ground+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:s.foot?(dist(p,[-915.9,-264.5])<6?3.92:2.53):.92),tz)
+     camera.lookAt(tx,ground+jump*.85+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:s.foot?(dist(p,[-915.9,-264.5])<6?3.92:2.53):.92),tz)
    }
    const {x,z}=camera.position
    dome.position.copy(camera.position)
@@ -174,4 +181,41 @@ export function createView(canvas,map,s,mobile,car,models,options){
    post.render(scene)
  }
  return {draw,resize,scene,camera,renderer,stream:world.stream}
+}
+
+// A removable, one-sided wedge. Its local dimensions match the convex hull.
+function trialRamp(scene){
+ let group
+ return ramp=>{
+   if(group)group.visible=!!ramp
+   if(!ramp)return
+   if(!group){
+     group=new T.Group()
+     scene.add(group)
+     const {length,width,rise}=ramp
+     const w=width/2,l=length/2
+     const geometry=new T.BufferGeometry()
+     geometry.setAttribute('position',new T.Float32BufferAttribute([
+       -w,0,l,w,0,l,-w,0,-l,w,0,-l,-w,rise,-l,w,rise,-l
+     ],3))
+     geometry.setIndex([0,1,5,0,5,4,0,4,2,1,3,5,2,4,5,2,5,3])
+     geometry.computeVertexNormals()
+     const steel=new T.Mesh(geometry,new T.MeshStandardMaterial({color:0x344354,flatShading:true,side:T.DoubleSide}))
+     steel.castShadow=steel.receiveShadow=true
+     group.add(steel)
+     const stripes=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({color:0xffbd29}),14)
+     const bar=new T.Object3D()
+     bar.rotation.x=Math.atan2(rise,length)
+     const slope=Math.hypot(length,rise)
+     for(let i=0;i<14;i++){
+       const t=i<2?.5:(i-1)/13
+       bar.position.set(i<2?(i?1:-1)*(w-.055):0,t*rise+.012,l-t*length)
+       bar.scale.set(i<2?.085:width-.26,.022,i<2?slope:.135)
+       bar.updateMatrix();stripes.setMatrixAt(i,bar.matrix)
+     }
+     group.add(stripes)
+   }
+   group.position.set(ramp.p[0],ramp.base,ramp.p[1])
+   group.rotation.y=-ramp.a
+ }
 }

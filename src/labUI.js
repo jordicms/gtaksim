@@ -1,4 +1,4 @@
-import {activate,sample,runs} from './lab.js'
+import {activate,sample,runs,scenario} from './lab.js'
 
 let ready
 async function download(){
@@ -20,12 +20,22 @@ const load=()=>ready??=download().catch(error=>{ready=null;throw error})
 export function labControls(state,restart,notice){
  const el=id=>document.getElementById(id)
  let useRapier=new URLSearchParams(location.search).get('motor')!=='clasico',debug=false
- const results={}
+ const modes=['alcance','cadena','vuelco']
+ const initial=new URLSearchParams(location.search).get('prueba')
+ let mode=modes.includes(initial)?initial:'alcance'
+ const results={alcance:{},cadena:{},vuelco:{}}
+ const decimal=n=>n.toFixed(1).replace('.',',')
  const motor=()=>useRapier?'Rapier':'Clásico'
- const show=r=>r.speed+' km/h  ·  '+r.distance.toFixed(1).replace('.',',')+' m  ·  '+r.yaw+'°'
+ function show(r){
+   if(mode==='vuelco')return decimal(r.lift)+' m · '+r.tilt+'°'+(r.rolled?' · Vuelco':'')
+   if(mode==='cadena')return r.speed+' km/h · '+r.hits+'/4 · '+decimal(r.last)+' m'
+   return r.speed+' km/h · '+decimal(r.distance)+' m · '+r.yaw+'°'
+ }
  function link(){
    try{
      const url=new URL(location.href)
+     if(mode==='alcance')url.searchParams.delete('prueba')
+     else url.searchParams.set('prueba',mode)
      if(useRapier)url.searchParams.delete('motor')
      else url.searchParams.set('motor','clasico')
      window.history.replaceState(null,'',url)
@@ -33,27 +43,41 @@ export function labControls(state,restart,notice){
  }
  function start(auto=false){
    const lab=state.lab
-   lab.auto=auto;lab.debug=debug
+   if(mode==='vuelco')useRapier=true
+   scenario(state,mode)
+   lab.auto=auto;lab.debug=debug;link()
    if(useRapier)activate(state,load,error=>{
      console.warn(error)
+     if(lab.ramp){
+       lab.ramp=null;lab.mode=mode='alcance'
+       state.traffic=[lab.target]
+     }
      useRapier=false;link()
      notice('Rapier no disponible · Se usa el motor clásico')
    })
  }
+ function select(next){
+   if(mode===next)return
+   mode=next
+   restart(false)
+ }
  function swap(){
+   if(mode==='vuelco')return
    const auto=state.lab?.auto
-   if(state.lab?.result)results[motor()]=state.lab.result
+   if(state.lab?.result)results[mode][motor()]=state.lab.result
    useRapier=!useRapier;link();restart(auto)
  }
  function toggle(){
    if(!state.lab?.engine)return
    debug=!debug;state.lab.debug=debug
  }
+ for(const m of modes)el(m).onclick=()=>select(m)
  el('swapMotor').onclick=swap
  el('runTrial').onclick=()=>restart(true)
  el('wire').onclick=toggle
  function key(code){
    if(!state.lab)return
+   if(code==='KeyZ')select(modes[(modes.indexOf(mode)+1)%modes.length])
    if(code==='KeyX')swap()
    if(code==='KeyH')toggle()
    if(code==='KeyG')restart(true)
@@ -65,10 +89,14 @@ export function labControls(state,restart,notice){
    if(!lab)return
    const other=useRapier?'Clásico':'Rapier'
    const progress=lab.auto&&!lab.result
-   if(lab.result)results[motor()]=lab.result
+   if(lab.result)results[mode][motor()]=lab.result
    el('motor').textContent=lab.pending?'Cargando Rapier…':motor()+(progress?' · '+Math.floor(lab.frame*100/runs)+' %':'')
-   el('measure').textContent=lab.impact!=null?show(lab.result||sample(lab)):progress?'Acelerando…':'Mantén W o pulsa Ensayo'
-   el('compare').textContent=results[other]?other+'   '+show(results[other]):'Impacto · Desplazamiento · Giro'
+   for(const m of modes)el(m).setAttribute('aria-pressed',String(m===mode))
+   const started=lab.ramp?lab.maxLift>.15:lab.impact!=null
+   el('measure').textContent=started?show(lab.result||sample(lab)):progress?'Acelerando…':'Mantén W o pulsa Ensayo'
+   const hint=mode==='vuelco'?'Altura e inclinación máximas':mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
+   el('compare').textContent=results[mode][other]?other+'   '+show(results[mode][other]):hint
+   el('swapMotor').hidden=mode==='vuelco'
    el('swapMotor').textContent=other
    el('wire').disabled=!lab.engine||flat
    el('wire').setAttribute('aria-pressed',String(!!lab.engine&&!flat&&lab.debug))

@@ -10,4 +10,5 @@ export function contactShadow(root){
   contact.rotation.x=-PI/2
   contact.position.y=.056
   root.add(contact)
+  return contact
 }

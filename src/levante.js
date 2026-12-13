@@ -19,9 +19,10 @@ export async function levante(bytes){
   const wheels=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Wheel_'+id))
   const steering=['FL','FR'].map(id=>root.getObjectByName('Steer_'+id))
   const radius=root.getObjectByName('Suspension_FL').position.y
-  const deform=bodyDamage(body)
+  const deform=bodyDamage(body),bottom=underbody(root)
   let previous=0
   function update(dt,s,day,inside){
+    bottom.visible=s.lab?.pose?.up<.75
     deform(s)
     const speed=s.foot?0:s.speed,steer=s.foot?0:s.steer
     const braking=!s.foot&&s.braking
@@ -52,7 +53,13 @@ export function tyreContact(root){
  const hubs=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Suspension_'+id).position)
  const radius=hubs[0].y,base=hubs[2].z-hubs[0].z,track=hubs[1].x-hubs[0].x
  const levels=new Float64Array(4)
- return ([x,z],a,height)=>{
+ return ([x,z],a,height,pose)=>{
+   if(pose){
+     root.position.set(x,pose.y,z)
+     root.quaternion.copy(pose.q)
+     for(let i=0;i<4;i++)hubs[i].y=radius+pose.travel[i]
+     return
+   }
    const c=Math.cos(a),s=Math.sin(a)
    for(let i=0;i<4;i++){
      const h=hubs[i]
@@ -66,4 +73,35 @@ export function tyreContact(root){
    const twist=T.MathUtils.clamp((fl+rr-fr-rl)*.25,-.11,.11)
    for(let i=0;i<4;i++)hubs[i].y=radius+(i===0||i===3?twist:-twist)
  }
+}
+
+// A single batch for the underside, normally hidden by the road.
+function underbody(root){
+ const parts=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.65,metalness:.25}),64)
+ const piece=new T.Object3D(),tint=new T.Color()
+ let count=0
+ function panel(x,z,w,d,y,h,color,angle=0){
+   piece.position.set(x,y,z);piece.scale.set(w,h,d);piece.rotation.y=angle
+   piece.updateMatrix()
+   parts.setMatrixAt(count,piece.matrix);parts.setColorAt(count++,tint.set(color))
+ }
+ panel(0,0,1.42,3.98,.166,.06,0x353c44)
+ for(const side of [-1,1]){
+   panel(side*.63,0,.12,3.7,.126,.056,0x565e66)
+   panel(side*.39,0,.38,1.84,.132,.025,0x71777a)
+   for(let j=-4;j<=4;j++)panel(side*.39,j*.18,.29,.035,.113,.02,0x454c55)
+   for(const z of [-1.34,1.34]){
+     panel(side*.42,z,.66,.14,.118,.055,0x515d68)
+     panel(side*.42,z+.13,.59,.085,.118,.046,0x717c83,side*.35)
+   }
+   panel(side*.105,.12,.064,2.52,.111,.065,0xb5a290)
+   panel(side*.259,1.56,.075,.53,.112,.067,0xb5a290,side*.65)
+   panel(side*.45,1.84,.36,.44,.126,.092,0x959698)
+   panel(side*.56,2.04,.086,.36,.134,.078,0x868987)
+ }
+ panel(0,-1.47,.85,.82,.125,.065,0x626971)
+ for(let i=-3;i<=3;i++)panel(i*.1,-1.47,.04,.68,.085,.031,0x8c9395)
+ parts.count=count;parts.name='Bajos';parts.visible=false
+ root.add(parts)
+ return parts
 }

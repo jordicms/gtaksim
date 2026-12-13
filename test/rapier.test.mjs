@@ -109,3 +109,60 @@ test('Cambiar el motor tras el ensayo conserva el resultado y repite la entrada'
    s.free()
  }
 })
+
+test('La suspensión sigue la pendiente y los cuatro apoyos quedan en contacto sin saltos',()=>{
+ const l=reset()
+ for(let i=0;i<165;i++){
+   s.tick(1/60,{up:true})
+   if(i>10){
+     assert.equal(l.pose.wheels,4)
+     assert.ok(Math.abs(l.pose.y-l.height(...s.car))<.025)
+   }
+ }
+ assert.ok(l.maxTilt>.2&&l.maxTilt<2)
+ assert.ok(l.maxLift<.02)
+})
+test('Las ruedas suben al paseo, comprimen la suspensión y recuperan el apoyo',()=>{
+ const l=reset()
+ let compression=0,raised=false
+ for(let i=0;i<190&&s.lab;i++){
+   s.tick(1/60,{up:i<90,right:i>40&&i<66,brake:i>=90})
+   compression=Math.max(compression,...l.pose.travel)
+   if(l.pose.y-l.height(...s.car)>.09)raised=true
+ }
+ assert.equal(s.lab,l)
+ assert.ok(raised&&compression>.025)
+ assert.ok(l.pose.wheels>=3)
+ assert.ok(Math.abs(l.pose.y-l.height(...s.car)-.105)<.02)
+})
+test('Vuelco físico, vuelo sin tracción y aterrizaje. La prueba no deja rampa al salir',async()=>{
+ const {scenario}=await import('../src/lab.js')
+ const l=reset(false)
+ scenario(s,'vuelco');l.engine=create(s,l);l.auto=true
+ let air=0
+ for(let i=0;i<runs;i++){
+   s.tick(1/60)
+   if(!l.pose.wheels)air++
+   assert.ok(Number.isFinite(l.pose.y)&&l.pose.y>-.1)
+ }
+ assert.ok(air>30&&l.result.rolled&&l.result.tilt>100)
+ assert.ok(l.result.lift>1.5&&l.result.lift<6)
+ assert.equal(l.pose.wheels,4)
+ assert.ok(l.pose.up>.98)
+ s.rescue();assert.ok(!s.lab&&!s.damage&&!s.speed)
+ assert.ok(!reset().ramp)
+})
+test('El impulso pasa por los cuatro vehículos del ensayo en cadena',async()=>{
+ const {scenario}=await import('../src/lab.js')
+ const l=reset(false)
+ scenario(s,'cadena');l.engine=create(s,l);l.auto=true
+ const hits=new Set()
+ for(let i=0;i<runs;i++){
+   s.tick(1/60)
+   for(const [index,v] of l.queue.entries())if(v.damage)hits.add(index)
+ }
+ assert.deepEqual([...hits],[0,1,2,3])
+ assert.equal(l.result.hits,4)
+ assert.ok(l.result.last>.25)
+ assert.ok(l.queue.every(v=>Number.isFinite(v.pose.y)&&v.pose.up>.9))
+})

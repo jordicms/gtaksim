@@ -1,10 +1,10 @@
-import {endPromenade} from './heliopolis.js'
+import {endPromenade,roadMesh} from './heliopolis.js'
 import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {contacts,glide,parkedAt,dent} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
-import {dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
+import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
 import {visits} from './visits.js'
 export const {sin,cos,PI}=Math
 export const diff=(a,b)=>Math.atan2(sin(a-b),cos(a-b))
@@ -162,10 +162,13 @@ export function simulation(map,notify=()=>{},records={}){
   s.traffic=s.traffic.filter(v=>!v.trial)
   s.lab=null
  }
+ let labHeight,road
  function impactTrial(){
+  labHeight??=elevation(map)
+  road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
   s.traffic.push(target)
-  s.lab={target,start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
+  s.lab={target,road,height:labHeight,mode:'alcance',start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
     frame:0,remainder:0,engine:null,pending:false,debug:false,impact:null}
  }
  function visit(i){

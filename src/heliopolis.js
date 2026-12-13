@@ -175,3 +175,24 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  label(scene,'Benicàssim  ·  Platges',x,height(x,v)+2.12,v,a-Math.PI/2,2.2,.39,blue)
  batch.flush()
 }
+
+// Upward-facing road mesh for the Mohino trials, in metres relative to the
+// start. Small bevels at the kerbs avoid cracks between adjacent surfaces.
+export function roadMesh(map,height,start){
+ const at=crossSection(map),points=[],indices=[]
+ const sections=[[-42,0],[-6.14,0],[-6.08,.11],[-3.88,.11],[-3.82,0],
+   [0,0],[2.22,0],[2.28,.105],[4.77,.105],[4.82,.125],[12.15,.125],[12.22,0],[42,0]]
+ const n=sections.length,rows=[]
+ for(let z=3130;z<=3410;z+=4)rows.push(z)
+ for(const edge of [3201.4-4.4,3201.4+4.4])rows.push(edge-.12,edge+.12)
+ for(const z of rows.sort((a,b)=>a-b)){
+   const row=points.length/3
+   for(const [d,dy] of sections){
+     const [x,t]=at(z,d)
+     const lift=d<0&&access(z)?0:dy
+     points.push(x-start[0],height(x,t)+lift,t-start[1])
+   }
+   if(row)for(let k=row;k<row+n-1;k++)indices.push(k-n,k,k+1,k-n,k+1,k+1-n)
+ }
+ return {vertices:new Float32Array(points),indices:new Uint32Array(indices)}
+}

@@ -42,6 +42,7 @@ function shareLocation(key,value){
  try{
    const url=new URL(location.href)
    for(const name of ['vista','punto','destino'])url.searchParams.delete(name)
+   if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor')}
    if(key)url.searchParams.set(key,value)
    history.replaceState(null,'',url)
  }catch{}
@@ -58,7 +59,11 @@ function quick(i,auto=false){
  jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
  if(paused)resume()
  shareLocation('vista',t.id)
- if(s.lab){$('toast').hidden=true;labUI.start(auto);return}
+ if(s.lab){
+   $('toast').hidden=true;labUI.start(auto)
+   if(s.lab.mode==='cadena')cam=1
+   return
+ }
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(i+1)+' / '+trips.length)
 }
 const cycleTrip=dir=>quick((lastTrip<0?(dir>0?0:trips.length-1):lastTrip+dir+trips.length)%trips.length)
@@ -135,7 +140,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Motor / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}

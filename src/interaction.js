@@ -88,7 +88,7 @@ export function furniture(){
    return hits
  }
  function tick(s,dt,safe){
-   if(!s.foot&&test(s.car,s.angle,s.speed)){
+   if(!s.foot&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed)){
      s.crash=Math.max(s.crash,Math.min(.55,Math.abs(s.speed)*.03))
      s.speed*=.93
    }

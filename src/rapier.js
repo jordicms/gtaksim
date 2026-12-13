@@ -7,101 +7,199 @@ export async function initialize(){
  return createTrial
 }
 
-const vector=(x,z)=>({x,y:0,z})
 const rotation=a=>({x:0,y:-Math.sin(a/2),z:0,w:Math.cos(a/2)})
-const heading=(b,previous)=>{
- const {y,w}=b.rotation()
- const delta=-2*Math.atan2(y,w)-previous
+const heading=({x,y,z,w},previous)=>{
+ const right=-2*(x*z+w*y),north=1-2*(x*x+y*y)
+ if(Math.hypot(right,north)<.15)return previous
+ const delta=Math.atan2(right,north)-previous
  return previous+Math.atan2(Math.sin(delta),Math.cos(delta))
 }
 const forward=(v,a)=>v.x*Math.sin(a)-v.z*Math.cos(a)
 const lateral=(v,a)=>v.x*Math.cos(a)+v.z*Math.sin(a)
-const velocity=(a,s,r)=>vector(Math.sin(a)*s+Math.cos(a)*r,-Math.cos(a)*s+Math.sin(a)*r)
+const velocity=(a,s,r,y)=>({x:Math.sin(a)*s+Math.cos(a)*r,y,z:-Math.cos(a)*s+Math.sin(a)*r})
+// Rotate a hub offset from the vehicle frame to world space.
+function rotate(q,x,y,z){
+ const u=2*(q.y*z-q.z*y),v=2*(q.z*x-q.x*z),w=2*(q.x*y-q.y*x)
+ return {x:x+q.w*u+q.y*w-q.z*v,y:y+q.w*v+q.z*u-q.x*w,z:z+q.w*w+q.x*v-q.y*u}
+}
 
-// Local coordinates retain centimetre precision. The road surface still sets
-// the rendered elevation, so constrain the trial to XZ and rotation about Y.
 function createTrial(s,lab){
- const origin=lab.start,target=lab.target
- const world=new R.World(vector(0,0)),events=new R.EventQueue(true)
- const walls=new Map()
+ const origin=lab.start
+ const world=new R.World({x:0,y:-9.81,z:0}),events=new R.EventQueue(true)
+ const walls=new Map(),parts=new Map()
  const toMap=({x,z})=>[x+origin[0],z+origin[1]]
  const local=([x,z])=>[x-origin[0],z-origin[1]]
- function vehicle(p,a,[length,width,mass]){
-   const [x,z]=local(p)
-   const chassis=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x,.72,z).setRotation(rotation(a))
-    .enabledTranslations(true,false,true).enabledRotations(false,true,false).setCcdEnabled(true))
-   const shape=world.createCollider(R.ColliderDesc.cuboid(width,.64,length).setMass(mass*1000).setContactSkin(.003)
-    .setFriction(.37).setRestitution(0).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS),chassis)
-   return {chassis,id:shape.handle}
+ const floor=world.createCollider(R.ColliderDesc.trimesh(lab.road.vertices,lab.road.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES)
+   .setFriction(.65))
+ const supports=[floor]
+ if(lab.ramp){
+   const {p,a,base,length,width,rise}=lab.ramp
+   const [x,z]=local(p),l=length/2,w=width/2
+   const shape=R.ColliderDesc.convexHull(new Float32Array([-w,0,l,w,0,l,-w,0,-l,w,0,-l,-w,rise,-l,w,rise,-l]))
+   supports.push(world.createCollider(shape.setTranslation(x,base,z).setRotation(rotation(a))))
  }
- const player=vehicle(s.car,s.angle,gt),other=vehicle(target.p,target.a,body(target))
- const car=player.chassis,npc=other.chassis
+ function vehicle(owner,[length,width,mass],track,axle,radius,roof){
+   const main=owner===s,p=main?s.car:owner.p,a=main?s.angle:owner.a
+   const [x,z]=local(p)
+   const chassis=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x,lab.height(...p)+.008,z)
+     .setRotation(rotation(a)).setAngularDamping(.42).setCcdEnabled(true))
+   const item={owner,chassis,main,wheels:[],touching:4,p,a,up:1}
+   function panel(w,h,l,y,weight){
+     const shape=world.createCollider(R.ColliderDesc.cuboid(w,h,l).setTranslation(0,y,0)
+       .setMass(mass*1000*weight).setContactSkin(.003)
+       .setFriction(.37).setRestitution(0).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS),chassis)
+     parts.set(shape.handle,item)
+   }
+   panel(width,.35,length,.535,.9)
+   panel(width*.82,(roof-.885)/2,length*.57,(roof+.885)/2,.1)
+   for(const j of [-1,1])for(const i of [-1,1]){
+     item.wheels.push({x:i*track,z:j*axle,rest:radius+.22})
+   }
+   return item
+ }
+ const player=vehicle(s,gt,.837,1.34,.351,1.32)
+ const cars=[player]
+ for(const v of s.traffic)if(v.trial){
+   // Half track, half wheelbase, rolling radius and roof height from the GLBs.
+   const dimensions=v.seed<.43?[.807,1.22,.321,1.49]:v.seed<.79?[.882,1.36,.364,1.726]:[.897,1.46,.356,2.045]
+   cars.push(vehicle(v,body(v),...dimensions))
+ }
  const nearby=lab.walls.filter(w=>dist(origin,w.p[0])<155)
  function refresh(){
    for(const w of nearby){
      const [a,b,c,d]=w.p
-     const gap=Math.min(dist(a,s.car),dist(a,target.p))
+     let gap=Infinity
+     for(const car of cars)gap=Math.min(gap,dist(a,car.p))
      if(gap>48&&walls.has(w)){
        world.removeRigidBody(walls.get(w));walls.delete(w)
      }
      if(gap>40||walls.has(w))continue
      const [x,z]=local([(a[0]+c[0])/2,(a[1]+c[1])/2])
      const angle=Math.atan2(d[0]-a[0],a[1]-d[1])
-     const wall=world.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(x,.85,z).setRotation(rotation(angle)))
-     world.createCollider(R.ColliderDesc.cuboid(dist(a,b)/2,.85,dist(a,d)/2).setFriction(.32),wall)
-     walls.set(w,wall)
+     const fixed=world.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(x,lab.height(...a)+.85,z).setRotation(rotation(angle)))
+     world.createCollider(R.ColliderDesc.cuboid(dist(a,b)/2,.85,dist(a,d)/2).setFriction(.32),fixed)
+     walls.set(w,fixed)
    }
  }
  refresh()
  let remaining=0
+ // Sample each tyre separately. The spring and damper act at the hub,
+ // transferring load between axles without catching on triangle seams.
+ function suspension(item,dt){
+   const b=item.chassis
+   if(b.isSleeping())return
+   const q=b.rotation(),p=b.translation(),dir=rotate(q,0,-1,0)
+   item.touching=0
+   for(const hub of item.wheels){
+     hub.travel=-.14
+     if(dir.y>-.22)continue
+     const offset=rotate(q,hub.x,hub.rest,hub.z)
+     const point={x:p.x+offset.x,y:p.y+offset.y,z:p.z+offset.z}
+     const ray=new R.Ray(point,dir)
+     let hit
+     for(const surface of supports){
+       const h=surface.castRayAndGetNormal(ray,hub.rest+.14,true)
+       if(h&&(!hit||h.timeOfImpact<hit.timeOfImpact))hit=h
+     }
+     if(!hit)continue
+     const n=hit.normal,v=b.velocityAtPoint(point)
+     const rate=v.x*n.x+v.y*n.y+v.z*n.z
+     hub.travel=clamp(hub.rest-hit.timeOfImpact,-.14,.16)
+     const load=clamp(9.81+245*hub.travel-21*rate,0,120)
+     const impulse=load*b.mass()*dt*.25
+     if(load>0){
+       item.touching++
+       b.applyImpulseAtPoint({x:n.x*impulse,y:n.y*impulse,z:n.z*impulse},point,true)
+     }
+   }
+ }
+ function traction(item,dt,turn,grip){
+   const {chassis:b,a,main,touching,up}=item
+   if(b.isSleeping()&&!main)return
+   const v=b.linvel(),omega=b.angvel()
+   item.before=v
+   if(!touching||up<.48)return
+   const contact=Math.min(1,touching*.5)
+   const side=lateral(v,a),along=forward(v,a)
+   const speed=Math.hypot(v.x,v.z)
+   // Parked vehicles should not consume suspension queries while at rest.
+   // Rapier wakes them on contact with a moving body.
+   if(!main&&touching===4&&speed<.01&&Math.abs(v.y)<.01&&Math.hypot(omega.x,omega.y,omega.z)<.01){
+     item.idle=(item.idle||0)+dt
+     if(item.idle>.35){b.sleep();item.idle=0;return}
+   }else item.idle=0
+   const drag=Math.max(0,1-7.4*dt/Math.max(.001,speed))
+   const slip=Math.abs(side)<.01&&speed<.1?0:side*Math.exp(-5*grip*contact*dt)
+   const motion=main?velocity(a,along+(s.speed-along)*contact,slip,v.y):
+     velocity(a,along*drag,side*drag*Math.exp(-2*dt),v.y)
+   const yaw=main?omega.y+(-turn-omega.y)*(1-Math.exp(-6*contact*dt)):omega.y*Math.exp(-1.14*dt)
+   b.setLinvel(motion,true)
+   b.setAngvel({x:omega.x,y:yaw,z:omega.z},true)
+   item.before=motion
+ }
+ function damage(item,opponent){
+   const v=item.before,after=item.chassis.linvel()
+   const dv={x:v.x-after.x,z:v.z-after.z}
+   const change=Math.hypot(dv.x,dv.z)
+   if(change<.01)return
+   const closing=change*(opponent?1+item.chassis.mass()/opponent.chassis.mass():1)
+   if(item.main){
+     s.crash=Math.max(s.crash,clamp((closing-1.3)/15,0,1))
+     if(opponent)lab.impact??=Math.abs(s.speed)
+   }
+   dent(item.owner,closing,lateral(dv,item.a)/change,-forward(dv,item.a)/change)
+ }
+ function update(item){
+   const {chassis:b,owner,main}=item
+   if(!main&&b.isSleeping()&&owner.pose)return
+   const t=b.translation(),q=b.rotation(),v=b.linvel()
+   const p=toMap(t),a=heading(q,item.a)
+   if(![...p,t.y,a,v.x,v.y,v.z].every(Number.isFinite))throw Error('Estado físico inválido')
+   item.up=1-2*(q.x*q.x+q.z*q.z)
+   const pose={q,y:t.y,up:item.up,wheels:item.touching,travel:item.wheels.map(w=>w.travel)}
+   if(main){
+     lab.pose=pose
+     lab.maxTilt=Math.max(lab.maxTilt||0,Math.acos(clamp(item.up,-1,1))*180/Math.PI)
+     lab.maxLift=Math.max(lab.maxLift||0,t.y-lab.height(...p))
+     if(item.up<0)lab.rolled=true
+     s.car=p;s.angle=a
+     const along=forward(v,a)
+     s.speed=s.speed>=0?clamp(along,0,42):clamp(along,-10,0)
+   }else{
+     owner.pose=pose
+     owner.travelled=(owner.travelled||0)+dist(p,item.p)
+     owner.p=p;owner.a=a;owner.v=forward(v,a)
+     owner.slide=Math.hypot(v.x,v.z)>.1?[v.x,v.z]:null
+   }
+   item.p=p;item.a=a
+ }
  function step(dt,turn,grip){
    if((remaining-=dt)<=0){refresh();remaining=.2}
-   world.timestep=dt
-   // Throttle and steering are shared with the classic controller. Retain
-   // lateral and angular momentum from the previous solver step.
-   const side=lateral(car.linvel(),s.angle)*Math.exp(-5*grip*dt)
-   const incoming=velocity(s.angle,s.speed,side)
-   car.setLinvel(incoming,true)
-   car.setAngvel({x:0,y:car.angvel().y*Math.exp(-6*dt)-turn*(1-Math.exp(-6*dt)),z:0},true)
-   const v=npc.linvel(),speed=Math.hypot(v.x,v.z)
-   if(speed>.001||Math.abs(npc.angvel().y)>.001){
-     const brake=Math.max(0,1-7.4*dt/Math.max(.001,speed))
-     npc.setLinvel(velocity(target.a,forward(v,target.a)*brake,lateral(v,target.a)*brake*Math.exp(-2*dt)),true)
-     npc.setAngvel({x:0,y:npc.angvel().y*Math.exp(-1.9*dt),z:0},true)
+   world.timestep=dt/2
+   for(const car of cars)traction(car,dt,turn,grip)
+   const touched=new Set()
+   for(let sub=0;sub<2;sub++){
+     for(const car of cars)suspension(car,dt/2)
+     world.step(events)
+     // Compound shapes can generate several events for a single impact.
+     events.drainCollisionEvents((a,b,started)=>{
+       if(!started)return
+       if(a===floor.handle||b===floor.handle){
+         const car=parts.get(a)??parts.get(b)
+         if(car&&car.before.y< -3){
+           dent(car.owner,-car.before.y*1.6,0,-1)
+           if(car.main)s.crash=Math.max(s.crash,Math.min(1,-car.before.y*.08))
+         }
+         return
+       }
+       if(lab.ramp&&(a===supports[1].handle||b===supports[1].handle))return
+       const first=parts.get(a),second=parts.get(b)
+       if(first&&!touched.has(first)){damage(first,second);touched.add(first)}
+       if(second&&!touched.has(second)){damage(second,first);touched.add(second)}
+     })
    }
-   world.step(events)
-   events.drainCollisionEvents((a,b,started)=>{
-     if(!started)return
-     const own=a===player.id||b===player.id,hit=a===other.id||b===other.id
-     const self=own?car:npc,vel=own?incoming:v,angle=own?s.angle:target.a
-     const after=self.linvel()
-     const dv=vector(vel.x-after.x,vel.z-after.z)
-     const change=Math.hypot(dv.x,dv.z)
-     if(change<.01)return
-     const closing=change*(own&&hit?1+gt[2]/body(target)[2]:1)
-     const side=lateral(dv,angle)/change,front=forward(dv,angle)/change
-     if(own){
-       s.crash=Math.max(s.crash,clamp((closing-1.3)/15,0,1))
-       dent(s,closing,side,-front)
-     }
-     if(own&&hit){
-       lab.impact??=Math.abs(s.speed)
-       dent(target,closing,-lateral(dv,target.a)/change,forward(dv,target.a)/change)
-     }else if(hit)dent(target,closing,side,-front)
-   })
-   const pos=toMap(car.translation()),q=toMap(npc.translation())
-   const a=heading(car,s.angle),next=car.linvel()
-   if(![...pos,...q,a,next.x,next.z].every(Number.isFinite))throw Error('Estado físico inválido')
-   s.car=pos;s.angle=a
-   // Absorb small solver rebounds without switching into reverse.
-   const along=forward(next,a)
-   s.speed=s.speed>=0?clamp(along,0,42):clamp(along,-10,0)
-   target.travelled=(target.travelled||0)+dist(q,target.p)
-   target.p=q;target.a=heading(npc,target.a)
-   const drift=npc.linvel()
-   target.v=forward(drift,target.a)
-   target.slide=Math.hypot(drift.x,drift.z)>.1?[drift.x,drift.z]:null
+   for(const car of cars)update(car)
  }
- return {step,debug:()=>world.debugRender().vertices,count:()=>walls.size+2,
-   dispose(){events.free();world.free()}}
+ return {step,debug:()=>world.debugRender(undefined,c=>c.handle!==floor.handle).vertices,
+   count:()=>walls.size+cars.length+supports.length,dispose(){events.free();world.free()}}
 }

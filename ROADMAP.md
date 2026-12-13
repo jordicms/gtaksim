@@ -46,9 +46,12 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 - Física, iteración 1. Rapier 3D 0.21.0 bajo demanda en el viaje 0. Se comparan dos coches y los cerramientos de Mohino con el motor clásico. Ensayo automático G, cambio X y depuración H. En el ensayo a 60 pasos por segundo se observaron 13,00 m y 106° con Rapier frente a 17,33 m y 136° con el clásico. Ambos resultados coinciden con la comprobación visual en navegador. Se ha probado la versión autónoma en Eco. Pasan 76 pruebas y se verifican 442 sectores.
 - Rendimiento. En la última tanda local de 24 rondas por motor, la mediana del coste por paso fue 0,272 ms con Rapier y 0,128 ms con el clásico. El tiempo varía con la carga del equipo. No extrapolar a tráfico denso ni a móviles.
 
+- Física, iteración 2. El viaje 0 permite elegir Alcance, Cadena y Vuelco. Se simulan gravedad, suspensión de cuatro apoyos, desniveles y giro de la carrocería. Los coches en reposo pueden dormir y despertar por impacto. En la cadena se dañaron los cuatro vehículos de la fila. La rampa temporal produjo 3,9 m de altura y 156° de inclinación máxima. Se comprobaron la versión web en alta y la autónoma en Eco. Pasan 80 pruebas y se verificaron 442 sectores.
+- Rendimiento de la iteración 2. En la tanda local de Rapier con 5 y 16 vehículos, las medianas fueron 0,44 y 1,03 ms por paso y los percentiles 95 fueron 1,37 y 2,78 ms. Las cifras corresponden a una fila inicialmente detenida. Falta medir vehículos en circulación y dispositivos móviles.
+
 ## Siguiente iteración
 
-Validar la altura física de la calzada, los bordillos, la gravedad y la inclinación de las carrocerías en Mohino. Ampliar a varios vehículos y medir coste con tráfico denso antes de extender Rapier al mapa. Mantener la prueba clásica como referencia.
+Ajustar la transferencia de peso bajo frenada y aceleración, el agarre por rueda y el freno de mano con pruebas de curva y frenada. Medir rutas con vehículos que siguen el tráfico antes de extender Rapier al mapa. Mantener el modo clásico para comparar.
 
 ## Siguiente tramo
 
