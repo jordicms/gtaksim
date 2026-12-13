@@ -4,6 +4,7 @@ import {dist} from './geo.js'
 export const runs=320
 export function sample(lab){
  if(lab.mode==='trafico'){
+   if(lab.proximity)return {...lab.proximity}
    const status=lab.target.damage>=1?'averia':lab.recovery!=null?'recuperado':lab.impact==null?'libre':'desviado'
    return {speed:Math.round((lab.impact||0)*3.6),offset:lab.maxOffset,recovery:lab.recovery,status}
  }
@@ -38,7 +39,7 @@ export async function activate(s,load,failed){
 function inputs(l){
  const i=l.frame
  if(l.mode==='trafico'){
-   const stop=l.variant==='libre'?i>=48:l.impact!=null
+   const stop=l.variant==='tramo'?i>=126:l.variant==='libre'?i>=48:l.impact!=null
    return {up:!stop,brake:stop}
  }
  if(l.mode==='frenada')return {up:i<120,brake:i>=120}
@@ -112,6 +113,12 @@ export function scenario(s,mode,variant='leve'){
    lab.recovery=null
    const severe=variant==='grave',pace=severe?3:7,offset=severe?-.22:-1.22
    Object.assign(target,{p:point(severe?43:10,offset),v:pace,pace,offset,waiting:false})
+   if(variant==='tramo'){
+     Object.assign(target,{p:point(24,0),offset:0,v:8.5,pace:8.5})
+     for(const [d,seed] of [[46,.6],[68,.86],[90,.38]]){
+       s.traffic.push({p:point(d,0),a,seed,offset:0,v:8.5,pace:8.5,trial:true})
+     }
+   }
    lab.origin=target.p.slice()
  }
  if(mode==='cadena'){

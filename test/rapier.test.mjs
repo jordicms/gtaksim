@@ -328,3 +328,66 @@ test('Si no se descarga Rapier, Tráfico vuelve al Alcance clásico con su coche
    for(const [k,v] of Object.entries(originals))if(v===undefined)delete globalThis[k];else globalThis[k]=v
  }
 })
+
+test('Tramo de Mohino a tres frecuencias. El conductor conserva el coche, el daño y la trayectoria',()=>{
+ for(const hz of [30,60,144]){
+   const l=reset(false),v=l.target
+   scenario(s,'trafico','tramo')
+   v.damage=.34
+   l.engine=create(s,l);l.auto=true
+   assert.equal(l.engine.vehicles(),1)
+   for(let i=0;i<Math.ceil(runs*hz/60);i++){
+     const {p,a,v:speed,travelled=0}=v
+     s.tick(1/hz)
+     assert.equal(new Set(s.traffic).size,4)
+     assert.equal(s.traffic[0],v)
+     assert.equal(v.damage,.34)
+     assert.equal(l.engine.vehicles(),1+l.proximity.active)
+     assert.equal(!!v.pose,l.proximity.active===1)
+     assert.ok(Math.abs(speed-v.v)<.01&&Math.abs(v.a-a)<.005)
+     const distance=Math.hypot(p[0]-v.p[0],p[1]-v.p[1])
+     assert.ok(Math.abs(distance-((v.travelled||0)-travelled))<.0001)
+     assert.ok(Math.abs((v.travelled||0)-8.5*Math.floor(60*(i+1)/hz+1e-8)/60)<.01)
+   }
+   assert.deepEqual(l.result,{entered:1,left:1,active:0})
+   assert.equal(l.engine.vehicles(),1)
+   assert.equal(l.impact,null)
+ }
+})
+test('Tramo. Treinta entradas y salidas del mismo vehículo no acumulan cuerpos ni colisionadores',()=>{
+ const l=reset(false),v=l.target
+ scenario(s,'trafico','tramo')
+ // The walls have independent activation radii. Isolate the moving bodies.
+ l.walls=[]
+ v.v=0;v.waiting=true;v.damage=1
+ s.traffic=[v]
+ l.engine=create(s,l)
+ const initial=l.engine.count(),vertices=l.engine.debug().length
+ const setDistance=d=>{v.p=l.start.map((x,i)=>x+d*(i?-Math.cos(l.angle):Math.sin(l.angle)))}
+ // Move the radius relative to a stationary test fixture between simulation steps.
+ for(let i=1;i<=30;i++){
+   setDistance(17)
+   s.tick(1/60,{brake:true,up:i===1})
+   assert.equal(l.engine.vehicles(),2)
+   assert.ok(v.pose&&v.waiting&&v.damage===1)
+   const position=s.car
+   s.car=l.start.map((x,k)=>x-9*(k?-Math.cos(l.angle):Math.sin(l.angle)))
+   s.tick(1/60)
+   assert.ok(!v.pose&&v.waiting&&v.damage===1)
+   assert.deepEqual(l.proximity,{entered:i,left:i,active:0})
+   assert.equal(l.engine.count(),initial)
+   assert.equal(l.engine.debug().length,vertices)
+   s.car=position
+ }
+})
+test('El conductor frena y espera si el carril de retorno está ocupado',async()=>{
+ const {guidance}=await import('../src/mohinoTraffic.js')
+ const v={p:[2.4,3200],a:0,v:6,pace:7}
+ const lane={angle:0,side:2.4}
+ const other={p:[0,3199]}
+ const state={traffic:[v,other],car:[0,3220]}
+ assert.deepEqual(guidance(state,v,lane),{blocked:true,pace:0,turn:0})
+ other.p=[0,3160]
+ const clear=guidance(state,v,lane)
+ assert.ok(!clear.blocked&&clear.pace===7&&clear.turn<0)
+})

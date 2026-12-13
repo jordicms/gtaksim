@@ -1,4 +1,4 @@
-import {laneAt,guidance} from './mohinoTraffic.js'
+import {laneAt,guidance,proximity} from './mohinoTraffic.js'
 import {tyre} from './tyres.js'
 import R from '@dimforge/rapier3d-compat'
 import {gt,body,dent} from './contact.js'
@@ -61,12 +61,23 @@ function createTrial(s,lab){
    return item
  }
  const player=vehicle(s,gt,.837,1.34,.351,1.32)
- const cars=[player]
- for(const v of s.traffic)if(v.trial){
+ const cars=new Set([player])
+ function attach(v){
    // Half track, half wheelbase, rolling radius and roof height from the GLBs.
    const dimensions=v.seed<.43?[.807,1.22,.321,1.49]:v.seed<.79?[.882,1.36,.364,1.726]:[.897,1.46,.356,2.045]
-   cars.push(vehicle(v,body(v),...dimensions))
+   const item=vehicle(v,body(v),...dimensions)
+   cars.add(item)
+   return item
  }
+ function detach(item){
+   const b=item.chassis
+   for(let i=0;i<b.numColliders();i++)parts.delete(b.collider(i).handle)
+   world.removeRigidBody(b)
+   cars.delete(item)
+ }
+ const zone=lab.variant==='tramo'?proximity(s,lab,attach,detach):null
+ if(zone)zone.sync()
+ else for(const v of s.traffic)if(v.trial)attach(v)
  const nearby=lab.walls.filter(w=>dist(origin,w.p[0])<155)
  function refresh(){
    for(const w of nearby){
@@ -230,6 +241,7 @@ function createTrial(s,lab){
    item.p=p;item.a=a
  }
  function step(dt,input){
+   zone?.step(dt)
    if((remaining-=dt)<=0){refresh();remaining=.2}
    world.timestep=dt/2
    for(const car of cars)traction(car,dt)
@@ -258,5 +270,5 @@ function createTrial(s,lab){
    for(const car of cars)update(car)
  }
  return {step,debug:()=>world.debugRender(undefined,c=>c.handle!==floor.handle).vertices,
-   count:()=>walls.size+cars.length+supports.length,dispose(){events.free();world.free()}}
+   count:()=>world.bodies.len()+supports.length,vehicles:()=>cars.size,dispose(){events.free();world.free()}}
 }

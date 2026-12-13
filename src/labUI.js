@@ -25,7 +25,7 @@ export function labControls(state,restart,notice){
  let mode=modes.includes(initial)?initial:'alcance'
  const results=Object.fromEntries(modes.map(m=>[m,{}]))
  const physical=()=>!['alcance','cadena'].includes(mode)
- const variants=['leve','grave','libre']
+ const variants=['leve','grave','libre','tramo']
  const selected=new URLSearchParams(location.search).get('caso')
  let variant=variants.includes(selected)?selected:'leve'
  let noHand=false
@@ -36,6 +36,7 @@ export function labControls(state,restart,notice){
    if(mode==='frenada')return r.speed+' km/h · '+decimal(r.distance)+' m · '+decimal(r.time)+' s'
    if(mode==='derrape')return r.degrees+'° · '+decimal(r.distance)+' m de derrape'
    if(mode==='trafico'){
+     if(r.active!=null)return r.active+' en física · '+r.entered+' altas · '+r.left+' bajas'
      if(r.status==='libre')return 'Sin contacto · '+decimal(r.offset)+' m'
      const recovery=r.status==='averia'?'Avería':r.recovery==null?'En deriva':decimal(r.recovery)+' s'
      return r.speed+' km/h · '+decimal(r.offset)+' m · '+recovery
@@ -125,11 +126,11 @@ export function labControls(state,restart,notice){
    for(const m of modes)el(m).setAttribute('aria-pressed',String(m===mode))
    el('cases').hidden=!traffic
    if(traffic)for(const v of variants)el(v).setAttribute('aria-pressed',String(v===variant))
-   const started=traffic?lab.result||lab.impact!=null:drift?lab.peakSlip>1:braking?lab.stop:lab.ramp?lab.maxLift>.15:lab.impact!=null
+   const started=traffic?lab.result||lab.impact!=null||lab.proximity&&lab.started:drift?lab.peakSlip>1:braking?lab.stop:lab.ramp?lab.maxLift>.15:lab.impact!=null
    const touch=globalThis.matchMedia?.('(max-width:930px),(pointer:coarse)').matches
    const prompt=traffic?(lab.started?'En circulación':touch?'Pulsa Ensayo o acelera':'Pulsa G o acelera'):drift?'Gira y pulsa '+(touch?'Mano':'Mayús'):braking?'Acelera y pulsa '+(touch?'Freno':'Espacio'):'Mantén W o pulsa Ensayo'
    el('measure').textContent=started?show(lab.result||sample(lab)):progress?(traffic?'En circulación…':'Acelerando…'):prompt
-   const hint=traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
+   const hint=lab.proximity?'Rapier a menos de 18 m · Ruta al superar 24 m':traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
      lab.result?.status==='averia'?'Velocidad relativa · Desvío · Inmovilizado':'Velocidad relativa · Desvío · Recuperación'):drift?'Deriva máxima · Recorrido sobre 8°':braking?'Velocidad inicial · Distancia · Tiempo':
      mode==='vuelco'?'Altura e inclinación máximas':mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
    el('compare').textContent=results[mode][other]?other+'   '+show(results[mode][other]):hint
