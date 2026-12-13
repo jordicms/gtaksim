@@ -1,3 +1,4 @@
+import {endPromenade} from './heliopolis.js'
 import {contacts} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
@@ -128,13 +129,14 @@ export function simulation(map,notify=()=>{},records={}){
  function target(goal){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
  }
- function travel(i,pt=stops[i]){
+ function travel(i){
+  const pt=i.p?i:stops[i]
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
   let p=move(pt.p,a,0,pt.e.r.id===55378185?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
-  refresh=0;s.steer=0;s.angle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
+  refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
   if(s.guide)s.route=s.guide(p)
  }
  function visit(i){
@@ -220,7 +222,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e){
-   if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<3143)return 7.94
+   if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)return 7.94
    const promenade=e.r.name.includes('Ferrandis')&&e.from.p[1]>396&&e.from.p[1]<1050
    if(street&&promenade){
      const z=e.from.p[1]

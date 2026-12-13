@@ -12,10 +12,19 @@ export const trips=[
 ]
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}
- const pt=t.point?s.net.snap(t.point,true,true):s.stops[t.site]
- s.free();s.time=t.time;s.travel(t.site,pt)
+ const pt=t.point?s.net.snap(t.point,true,true):t.site
+ s.free();s.time=t.time;s.travel(pt)
 }
 export function tripIndex(search){
  const key=new URLSearchParams(search).get('vista')
  return trips.findIndex(t=>t.id===key)
+}
+export function mapLink(params,s){
+ const value=params.get('punto')||''
+ if(/^-?\d{1,4}(?:\.\d{1,3})?,-?\d{1,4}(?:\.\d{1,3})?$/.test(value)){
+   const goal=s.net.snap(value.split(',').map(Number),true,true)
+   if(goal.d<=5)return {...goal,label:goal.e.r.name||'Punto del mapa'}
+ }
+ const id=params.get('destino')
+ if(/^\d{1,2}$/.test(id)&&s.stops[id-1])return Number(id)-1
 }

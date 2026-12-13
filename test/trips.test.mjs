@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {survey} from '../src/survey.js'
 import {parking} from '../src/coastal.js'
 import {simulation} from '../src/sim.js'
-import {trips,tripIndex,jump} from '../src/trips.js'
+import {trips,tripIndex,jump,mapLink} from '../src/trips.js'
 import {dist} from '../src/geo.js'
 import {radar} from '../src/radar.js'
 const map=JSON.parse(read('data/benicassim.json'))
@@ -39,8 +39,13 @@ test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>
  assert.ok(point.p&&point.e.from.main&&point.e.to.main)
  s.free(point)
  assert.deepEqual(s.route.at(-1),point.p)
- s.free();s.travel(point,point)
+ s.free();s.travel(point)
  assert.ok(s.safe(s.car)&&dist(s.car,point.p)<3)
+ const linked=mapLink(new URLSearchParams({punto:point.p.map(v=>v.toFixed(2)).join(',')}),s)
+ assert.ok(dist(point.p,linked.p)<.02)
+ assert.equal(mapLink(new URLSearchParams('destino=1'),s),0)
+ assert.equal(mapLink(new URLSearchParams('destino=26'),s),undefined)
+ assert.equal(mapLink(new URLSearchParams('punto=0,Infinity'),s),undefined)
  const [x,z]=map.sites[10][1]
  assert.equal(atlas.select(.5+(x+2270)/7540,.5+(z-680)*540/(7540*950)),10)
 })

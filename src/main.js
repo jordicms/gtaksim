@@ -1,4 +1,4 @@
-import {trips,jump,tripIndex} from './trips.js'
+import {trips,jump,tripIndex,mapLink} from './trips.js'
 import {survey} from './survey.js'
 import {surfaceMap} from './texture.js'
 import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
@@ -37,15 +37,26 @@ function button(parent,label,fn,detail='',badge=''){
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
 let lastTrip=-1
+function shareLocation(key,value){
+ try{
+   const url=new URL(location.href)
+   for(const name of ['vista','punto','destino'])url.searchParams.delete(name)
+   if(key)url.searchParams.set(key,value)
+   history.replaceState(null,'',url)
+ }catch{}
+}
+function mapTravel(){
+ s.free();s.travel(selected);resetCamera()
+ if(paused)resume()
+ if(selected.p)shareLocation('punto',selected.p.map(v=>v.toFixed(2)).join(','))
+ else shareLocation('destino',selected+1)
+ notice(selected.label||map.sites[selected][0])
+}
 function quick(i){
  const t=trips[i]
  jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
  if(paused)resume()
- try{
-   const url=new URL(location.href)
-   url.searchParams.set('vista',t.id)
-   history.replaceState(null,'',url)
- }catch{}
+ shareLocation('vista',t.id)
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(i+1)+' / '+trips.length)
 }
 const cycleTrip=dir=>quick((lastTrip<0?(dir>0?0:trips.length-1):lastTrip+dir+trips.length)%trips.length)
@@ -104,7 +115,7 @@ function controls(){
    const n=document.createElement('i');n.textContent=i+1;el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);resume()}
- $('travel').onclick=()=>{s.free();s.travel(selected,selected.p);resetCamera();resume();notice(selected.label||map.sites[selected][0])}
+ $('travel').onclick=mapTravel
  $('full').onclick=e=>{
    const r=e.currentTarget.getBoundingClientRect()
    selected=atlas.select((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);places();$('places').children[selected]?.scrollIntoView({block:'nearest'})
@@ -117,8 +128,8 @@ function controls(){
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
- for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);resetCamera();resume();notice(title)},detail,'Ir ▸')
+ visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
+ for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
  for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
@@ -158,7 +169,7 @@ function menu(id){
    let total=0,done=0
    jobs.forEach((j,i)=>{
     if(records[i]){total+=j.cash;done++}
-    const line=button('list',(i===s.job?'↻  ':'')+j.title,()=>{s.start(i);resetCamera();resume();notice(j.title)},j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
+    const line=button('list',(i===s.job?'↻  ':'')+j.title,()=>{s.start(i);shareLocation();resetCamera();resume();notice(j.title)},j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
     line.classList.toggle('selected',s.job===i)
    })
    text('count',done+' / '+jobs.length+' completadas');text('cash',total+' €')
@@ -276,7 +287,11 @@ async function boot(){
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true
- controls();resize();const initial=tripIndex(location.search);if(initial>=0)quick(initial);s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
+ controls();resize()
+ const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
+ if(initial>=0)quick(initial)
+ else if(pin!=null){selected=pin;mapTravel()}
+ s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
 }
 boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
 

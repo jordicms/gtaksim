@@ -2,8 +2,10 @@ import {Batch,box,tube,ball,contactPatch,label} from './art.js'
 import {lineX,random} from './geo.js'
 
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
-export const inPromenade=(x,z)=>z>=2805.5&&z<=3142&&Math.abs(x-185.2-.627*(z-2987.34))<16
-export const isPromenade=(id,a,b)=>id===55378185&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=3142
+export const endPromenade=3391.6
+const access=z=>[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
+export const inPromenade=(x,z)=>z>=2805.5&&z<=endPromenade&&Math.abs(x-185.2-.627*(z-2987.34))<16
+export const isPromenade=(id,a,b)=>id===55378185&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=endPromenade
 export function crossSection(map){
  const axis=map.roads.find(r=>r.id===55378185).p.slice().sort((a,b)=>a[1]-b[1])
  const x=z=>lineX(axis,z)
@@ -12,11 +14,35 @@ export function crossSection(map){
   return [x(z)+Math.cos(a)*d,z+Math.sin(a)*d,-a]
  }
 }
+// Street-level reference at Mohino, November 2024. The same spans drive
+// the meshes and collision shapes. Gates beyond the junction are estimates.
+export function mohinoFrontage(){
+ const runs=[]
+ for(let a=3142;a<endPromenade;a+=2.5){
+   const b=Math.min(a+2.5,endPromenade),z=(a+b)*.5
+   if(access(z)||[3163,3248,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
+   runs.push({a,b,z})
+ }
+ return runs
+}
+export function promenadeGround(map,obstacles){
+ const at=crossSection(map)
+ for(const {a,b} of mohinoFrontage()){
+   const p=[[a,-6.22],[a,-5.94],[b,-5.94],[b,-6.22]].map(([z,d])=>at(z,d).slice(0,2))
+   obstacles.push({p})
+ }
+ return ([x,z])=>{
+   const [u,,angle]=at(z)
+   const d=(x-u)*Math.cos(angle)
+   if(d< -3.88&&d> -6.1&&!access(z+d*Math.sin(angle)))return .11
+   if(d>2.27&&d<12.15)return d<4.8?.105:.125
+   return 0
+ }
+}
 export function heliopolis({scene,map,height,lights,palm,pine,plants,props,paving,asphalt,strip,paint,elevated}){
  const at=crossSection(map),rng=random(4311),batch=new Batch(scene,112),shadow=contactPatch()
  const ink='#29393d',stone='#d1b695',white='#ebe9dc',blue='#116495'
  const crosses=map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2).map(p=>p[1])
- const access=z=>[2846.7,2964.6,3077.5].some(t=>Math.abs(t-z)<4.4)
  function place(shape,c,z,d,y,w,h,l,rot=0,rx=0,rz=0){
   const [x,v,a]=at(z,d)
   batch.add(shape,c,x,height(x,v)+y,v,w,h,l,a+rot,rx,rz)
@@ -24,8 +50,8 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  const b=(...args)=>place(box,...args)
  const pole=(z,d,h,r=.05,c=ink)=>place(tube,c,z,d,h/2,r,h,r)
  const spot=(f,z,d,h)=>{const [x,v]=at(z,d);f(x,v,h)}
- for(let t=2805.5;t<3142;t+=1.5){
-  const end=Math.min(t+1.5,3142),z=(t+end)*.5
+ for(let t=2805.5;t<endPromenade;t+=1.5){
+  const end=Math.min(t+1.5,endPromenade),z=(t+end)*.5
   const path=(surface,d,w,y,c)=>strip(surface,at(t,d),at(end,d),w,0,y,c,.016)
   path(asphalt,-2.69,2.38,.001,'#ffffff')
   path(paving,3.55,2.55,.105,'#999591')
@@ -37,6 +63,10 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    if(!near&&Math.round(t/1.5)%2)b(white,z,-1.92,.025,.11,.015,1.22)
   }
   for(const d of [2.28,4.81])b('#bb866e',z,d,.015,.19,.207,1.8)
+  if(z>3142&&near){
+    b('#ba715d',z,-4.51,.121,.94,.021,1.8)
+    b('#c17c67',z,5.32,.132,.88,.021,1.8)
+  }
   if(!near){
    for(const d of [1.71,2.03])path(paint,d,.092,.019,white)
    b(stone,z,12.06,.22,.38,.73,1.82)
@@ -59,14 +89,14 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   }
   b(ink,z+1.97,4.95,2.57,.064,.149,.025)
  }
- for(let z=2811;z<3140;z+=13.35){
+ for(let z=2811;z<endPromenade-2;z+=13.35){
   if(crosses.some(v=>Math.abs(v-z)<2.4)||Math.abs(z-3102)<4)continue
   for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
   b(ink,z,2.32,.56,.07,.07,.72)
   const d=10.72
   place(shadow,0xffffff,z,d,.153,4,1,4)
   b('#967c59',z,d,.129,1.49,.045,1.49)
-  if(z<2988&&z>2895||rng()<.28)spot(pine,z,d,6.6+rng()*1.7)
+  if(z<2988&&z>2895||z>3142&&Math.round(z/13.35)%3===0||rng()<.28)spot(pine,z,d,6.6+rng()*1.7)
   else spot(palm,z,d,6+rng()*3)
   if(z>2880&&z<3100)spot(palm,z+5.25,15+rng()*4,5.1+rng()*3)
   if(rng()<.54){
@@ -75,7 +105,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
     b(ink,z+3.45,10.64,.957,.49,.11,.54)
   }
  }
- for(let z=2812;z<3140;z+=25){
+ for(let z=2812;z<endPromenade-2;z+=25){
   const d=5.28
   pole(z,d,4.56,.061);pole(z,d,.63,.123)
   for(let j=0;j<10;j++){
@@ -112,6 +142,28 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    b('#a75634',z,d,2.08,.48,.14,1.21)
   }
   if(z%9===1)spot(pine,z,-8.25,6+rng()*3)
+ }
+ // White slats, warm masonry, planting and a clear mouth at Avinguda de Mohino.
+ for(const {a,b:end,z} of mohinoFrontage()){
+   const d=-6.08,len=(end-a)*1.181
+   const c=z<3250?'#eadfcf':'#e0dbca'
+   b('#a58770',z,d,.14,.26,.61,len)
+   b('#cdb69e',z,d,.43,.31,.076,len)
+   b(c,z,d,.96,.095,1.05,len)
+   for(let j=0;j<9;j++)b('#faf6ed',z,d+.065,.5+j*.119,.071,.074,len)
+   b('#b5977b',a,d,.66,.29,1.68,.22)
+   b('#eee2ce',a,d,1.53,.34,.11,.31)
+   b('#7b934b',z,-9.41,-.162,6.49,.18,len)
+   if(z<3200||z>3250)place(plants.Seto,'#83984d',z,-6.89,1.1,1.06,1.13,2.1)
+   if(Math.floor(a-3142)%20===0)spot(palm,z,-10.51,7.8+1.4*Math.sin(z))
+ }
+ // Drinking fountain from the mapped feature next to the crossing.
+ const feature=map.features.find(([k,p])=>k==='drinking_water'&&Math.abs(p[0]-333.5)<.2&&Math.abs(p[1]-3209.2)<.2)
+ if(feature){
+   const [x,z]=feature[1],y=height(x,z)
+   batch.block(ink,x,y+.55,z,.31,.9,.29)
+   batch.add(tube,'#a4b6b7',x,y+1,z,.23,.09,.23)
+   batch.add(tube,'#68797e',x,y+1.08,z-.14,.027,.17,.027)
  }
  const z=3102.9
  for(const s of [-1,1])pole(z+1.62*s,6.97,2.48,.083,blue)
