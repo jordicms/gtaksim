@@ -1,0 +1,46 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync as read} from 'node:fs'
+import {survey} from '../src/survey.js'
+import {parking} from '../src/coastal.js'
+import {simulation} from '../src/sim.js'
+import {trips,tripIndex,jump} from '../src/trips.js'
+import {dist} from '../src/geo.js'
+import {radar} from '../src/radar.js'
+const map=JSON.parse(read('data/benicassim.json'))
+map.street=survey(map);parking(map.street)
+
+test('Nueve enlaces estables, seis llegadas en coche y tres a pie',()=>{
+ const s=simulation(map)
+ assert.equal(trips.length,9)
+ assert.equal(tripIndex('?vista=inventada'),-1)
+ assert.equal(trips.filter(t=>t.visit!=null).length,3)
+ for(const [i,t] of trips.entries()){
+   assert.equal(tripIndex('?fps&vista='+t.id),i)
+   s.start(1);s.crash=1;s.speed=30;s.steer=1
+   jump(s,t)
+   assert.equal(s.job,-1)
+   assert.equal(s.timer,null)
+   assert.ok(!s.goal&&!s.route.length&&!s.speed&&!s.crash&&!s.steer)
+   assert.equal(!!s.foot,t.visit!=null)
+   assert.ok(s.safe(s.car)&&!s.blocked(...s.player(),.25))
+   if(t.point)assert.ok(dist(t.point,s.car)<1)
+   s.tick(1/60)
+   assert.ok(Number.isFinite(s.angle))
+ }
+})
+test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>{
+ const s=simulation(map)
+ const ctx=new Proxy({},{get:()=>()=>{}})
+ globalThis.document={createElement:()=>({getContext:()=>ctx})}
+ const atlas=radar(map,s)
+ delete globalThis.document
+ const point=atlas.select(.38,.47)
+ assert.ok(point.p&&point.e.from.main&&point.e.to.main)
+ s.free(point)
+ assert.deepEqual(s.route.at(-1),point.p)
+ s.free();s.travel(point,point)
+ assert.ok(s.safe(s.car)&&dist(s.car,point.p)<3)
+ const [x,z]=map.sites[10][1]
+ assert.equal(atlas.select(.5+(x+2270)/7540,.5+(z-680)*540/(7540*950)),10)
+})

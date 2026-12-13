@@ -45,6 +45,9 @@ export function radar(map,s){
     dot(c,p,13/k,'#102b38');dot(c,p,11/k,chosen===i?'#ffda56':'#faf4df')
     c.fillStyle='#0c2431';c.font='bold '+13/k+'px Arial';c.textAlign='center';c.fillText(i+1,p[0],p[1]+4/k)
    }
+   if(chosen?.p){
+     dot(c,chosen.p,16/k,'#102b38');dot(c,chosen.p,12/k,'#ffda56');dot(c,chosen.p,4/k,'#102b38')
+   }
   }else{
    if(flat)for(const v of s.people)dot(c,v.p,.5,'#fff')
    for(const {p,a,seed} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,seed:1}]:[])]){
@@ -68,7 +71,10 @@ export function radar(map,s){
  }
  function select(u,v){
    const p=[left+w/2+(u-.5)*540/Math.min(540/w,950/h),top+h/2+(v-.5)*950/Math.min(540/w,950/h)]
-   return map.sites.reduce((best,[,q],i)=>dist(p,q)<dist(p,map.sites[best][1])?i:best,0)
+   const id=map.sites.reduce((best,[,q],i)=>dist(p,q)<dist(p,map.sites[best][1])?i:best,0)
+   if(dist(p,map.sites[id][1])*Math.min(540/w,950/h)<=13)return id
+   const goal=s.net.snap(p,true,true)
+   return {...goal,label:goal.e.r.name||'Punto del mapa'}
  }
  return {draw,select}
 }

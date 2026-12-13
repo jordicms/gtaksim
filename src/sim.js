@@ -160,7 +160,7 @@ export function simulation(map,notify=()=>{},records={}){
   travel(j.start);stage()
  }
  function free(id){
-  s.timer=null;s.job=-1;target(id==null?null:stops[id]);s.custom=id
+  s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
   if(s.foot){

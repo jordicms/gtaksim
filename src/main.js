@@ -1,3 +1,4 @@
+import {trips,jump,tripIndex} from './trips.js'
 import {survey} from './survey.js'
 import {surfaceMap} from './texture.js'
 import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
@@ -35,11 +36,29 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
+let lastTrip=-1
+function quick(i){
+ const t=trips[i]
+ jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
+ if(paused)resume()
+ try{
+   const url=new URL(location.href)
+   url.searchParams.set('vista',t.id)
+   history.replaceState(null,'',url)
+ }catch{}
+ notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(i+1)+' / '+trips.length)
+}
+const cycleTrip=dir=>quick((lastTrip<0?(dir>0?0:trips.length-1):lastTrip+dir+trips.length)%trips.length)
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code){
   if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
   if(code==='KeyM')return paused?resume():menu('map')
+  if(code==='KeyJ')return paused&&!$('trips').hidden?resume():menu('trips')
+  if(!paused||!$('trips').hidden){
+    if(/^(Digit|Numpad)[1-9]$/.test(code))return quick(Number(code.at(-1))-1)
+    if(code==='KeyN'||code==='KeyB')return cycleTrip(code==='KeyN'?1:-1)
+  }
   if(paused)return
   if(code==='KeyE'||code==='KeyF'){s.toggle();resetCamera()}
   if(code==='KeyC'){cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
@@ -78,11 +97,17 @@ function controls(){
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
  $('close').onclick=$('resume').onclick=resume
  $('free').onclick=()=>{s.free();resume()}
+ $('tripKey').onclick=()=>menu('trips')
+ $('nextTrip').onclick=()=>cycleTrip(1)
+ trips.forEach((t,i)=>{
+   const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null?'A pie':'Coche')
+   const n=document.createElement('i');n.textContent=i+1;el.prepend(n)
+ })
  $('go').onclick=()=>{s.free(selected);resume()}
- $('travel').onclick=()=>{s.free();s.travel(selected);resetCamera();resume();notice(map.sites[selected][0])}
+ $('travel').onclick=()=>{s.free();s.travel(selected,selected.p);resetCamera();resume();notice(selected.label||map.sites[selected][0])}
  $('full').onclick=e=>{
    const r=e.currentTarget.getBoundingClientRect()
-   selected=atlas.select((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);places();$('places').children[selected].scrollIntoView({block:'nearest'})
+   selected=atlas.select((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);places();$('places').children[selected]?.scrollIntoView({block:'nearest'})
  }
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
@@ -96,7 +121,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}
@@ -115,6 +140,7 @@ function resize(){
 function places(){
  $('places').replaceChildren()
  map.sites.forEach(([name],i)=>button('places',(i+1)+' · '+name,()=>{selected=i;places();$('places').children[i].scrollIntoView({block:'nearest'})}).classList.toggle('active',i===selected))
+ text('where',selected.p?selected.label+' · Vía accesible a '+Math.round(selected.d)+' m del punto pulsado':'Elige un destino o pulsa una calle en el mapa.')
  atlas.draw($('full'),true,selected)
 }
 function menu(id){
@@ -125,6 +151,7 @@ function menu(id){
  $('pages').scrollTop=0
  if(sound)sound.ctx.suspend()
  if(id==='map')places()
+ if(id==='trips')Array.from($('stops').children).forEach((el,i)=>el.classList.toggle('current',i===lastTrip))
  if(id==='world'){$('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)}
  if(id==='jobs'){
    $('list').replaceChildren()
@@ -170,7 +197,7 @@ function hud(){
  let d=0
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
  text('meters',s.goal?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- text('jobName',j?j.title:s.goal?map.sites[s.custom][0]:'Benicàssim')
+ text('jobName',j?j.title:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
  text('task',j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión')
  $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  $('speak').hidden=!s.foot||!s.speaker
@@ -249,7 +276,7 @@ async function boot(){
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true
- controls();resize();s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
+ controls();resize();const initial=tripIndex(location.search);if(initial>=0)quick(initial);s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
 }
 boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
 
