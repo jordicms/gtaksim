@@ -1,3 +1,4 @@
+import {contacts} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
@@ -127,12 +128,12 @@ export function simulation(map,notify=()=>{},records={}){
  function target(goal){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
  }
- function travel(i){
-  const pt=stops[i]
+ function travel(i,pt=stops[i]){
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
   let p=move(pt.p,a,0,pt.e.r.id===55378185?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
+  s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
   refresh=0;s.steer=0;s.angle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
   if(s.guide)s.route=s.guide(p)
  }
@@ -212,8 +213,9 @@ export function simulation(map,notify=()=>{},records={}){
   if(!onRoad&&Math.abs(s.speed)>8)s.speed*=1-dt*1.6
   const a=s.angle+s.steer*dt*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
   const q=move(p,a,s.speed*dt),front=move(q,a,Math.sign(s.speed)*1.13)
-  if(!safe(q,1.12)||!safe(front,1)||!safe(move(q,a,-Math.sign(s.speed)*1.13),1)||s.traffic.some(v=>dist(front,v.p)<2.35&&dist(front,v.p)<dist(move(p,s.angle,Math.sign(s.speed)*1.13),v.p))){
-   s.crash=Math.min(1,Math.abs(s.speed)/12);s.speed*=-.23;s.angle+=diff(a,s.angle)*.5
+  if(!safe(q,1.12)||!safe(front,1)||!safe(move(q,a,-Math.sign(s.speed)*1.13),1)){
+   if(Math.abs(s.speed)>1.3)s.crash=Math.max(s.crash,Math.min(1,Math.abs(s.speed)/12))
+   s.speed=0
   }else{s.car=q;s.angle=a}
  }
  function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
@@ -232,7 +234,7 @@ export function simulation(map,notify=()=>{},records={}){
   const flip=!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e):lane(e)
   const p=move(from.p,a,rng()*e.l,offset)
-  if(dist(p,player())<10||!safe(p,foot?.3:1))return
+  if(dist(p,player())<10||!foot&&dist(p,s.car)<6||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
   if(group.some(v=>dist(p,v.p)<(foot?2:8)))return
   group.push({p,a,from,to,e,offset,seed:rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
@@ -318,7 +320,7 @@ export function simulation(map,notify=()=>{},records={}){
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
-  drive(dt,keys);population(dt);finish(dt)
+  drive(dt,keys);population(dt);contacts(s,safe);finish(dt)
   if(update)s.neighbours()
  }
  Object.assign(s,{player,safe,start,visit,travel,free,toggle,rescue,tick,edge})
