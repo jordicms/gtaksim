@@ -66,8 +66,9 @@ export function createView(canvas,map,s,mobile,car,models,options){
    if(world.mountains)world.mountains.material.color.setScalar(.52+light*.48)
    dome.material.uniforms.day.value=light;dome.material.uniforms.gold.value=warm
    ocean.material.uniforms.time.value=s.t;ocean.material.uniforms.day.value=light
-   scene.fog.density=range<300?.0056:.00345
-   scene.fog.color.copy(dark).lerp(haze,light).lerp(dusk,warm*light*.63)
+   const mountains=T.MathUtils.smoothstep(ground,38,132)
+   scene.fog.density=(range<300?.0056:.00345)*(1.-.56*mountains)
+   scene.fog.color.copy(dark).lerp(haze,light).lerp(dusk,warm*light*.63).multiplyScalar(1.-.41*mountains)
    const solar=clamp((h-6)/15.5,0,1)*PI
    const dir=dome.material.uniforms.sunDir.value
    dir.set(cos(solar),.16+sin(solar)*.99,.31-.12*sin(solar)).normalize()

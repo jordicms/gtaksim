@@ -1,3 +1,4 @@
+import {landscape,soilMap} from './terrain.js'
 import {heliopolis,isPromenade,inPromenade} from './heliopolis.js'
 import {gardens} from './gardens.js'
 import {landmarks} from './landmarks.js'
@@ -259,7 +260,8 @@ export function buildWorld(scene,map,height,props,options={}){
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   const zones=residency({props,height,edge,wallMap,materials,...options})
-  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto})
+  const soil=soilMap()
+  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil)
   const stream=blockStream(scene,map.buildings,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)
@@ -285,12 +287,8 @@ export function buildWorld(scene,map,height,props,options={}){
       const a=point(x,z),b=point(x+50,z),c=point(x+50,z+50),d=point(x,z+50)
       landform.quad(a,d,c,b,a[1]>350?'#879387':'#588276')
     }
-    mountains=landform.flush(scene);mountains.material.onBeforeCompile=shader=>{
-      shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
-        float mist=.35+.65*(1.-exp(-vFogDepth*.00052));
-        gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor*vec3(.78,.89,.97),mist*.89);
-      `)
-    }
+    mountains=landform.flush(scene)
+    mountains.material.onBeforeCompile=shader=>landscape(shader,soil,true)
   }
   // The park's water slides and pools are a stylised landmark.
   const [ax,az]=map.sites[7][1]

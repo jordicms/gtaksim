@@ -1,3 +1,5 @@
+import {landscape} from './terrain.js'
+import {woodland} from './forest.js'
 import {inPromenade} from './heliopolis.js'
 import * as T from 'three'
 import {Batch,box,tube,ball,Surface} from './art.js'
@@ -9,11 +11,12 @@ const manual=(x,z)=>inPromenade(x,z)||x>-932&&x<-914&&z>-263&&z<-232||z>396&&z<1
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
    float haze=smoothstep(83.,445.,vFogDepth);
-   vec3 hillTint=fogColor*vec3(.69,.78,.79);
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze*.72);
+   vec3 hillTint=fogColor*vec3(.53,.69,.78);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze*.36);
  `)
 }
-export function region(map,height,solid,edge,props){
+export function region(map,height,solid,edge,props,soil){
+ const trees=woodland(terrainFog)
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
@@ -41,7 +44,8 @@ export function region(map,height,solid,edge,props){
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
-  const ground=new Surface(),forest=new Surface()
+  const ground=new Surface(),forest=trees(root)
+  const detail=new Batch({add(m){m.userData.vegetation='near';root.add(m)}},1e8)
   const foliage=new Batch(root,90)
   let ornaments=0
   function kindAt(x,z){
@@ -51,44 +55,23 @@ export function region(map,height,solid,edge,props){
   const pt=(x,z)=>{x=Math.min(x,edge(z)-21);return [x,height(x,z)-.23,z]}
   function tree(x,z,h,k){
    const y=height(x,z)-.25
-   const c=k==='orchard'?'#638043':rng()>.52?'#3f6939':'#436442'
-   const r=h*.38
-   if(props?.Pino&&k!=='orchard'&&k!=='scrub'&&ornaments<16&&rng()<.54){
-    b.add(props.Pino,0xffffff,x,y,z,h*.91,h,h*.91,rng()*6)
+   const dense=ornaments<32&&props&&k!=='scrub'
+   if(dense){
+    const usePine=k!=='orchard'&&props.Pino&&(ornaments<16&&rng()<.54||rng()>=.34)
+    const kind=usePine?'Pino':k==='orchard'||rng()>.48?'Olivo':'Cipres'
+    const size=h*(usePine?1:kind==='Olivo'?.28:.18)
+    // Each detailed tree has a lower-cost replacement in the same sector.
+    detail.add(props[kind],0xffffff,x,y,z,size*.94,size,size*.94,rng()*6)
     ornaments++
-    return
    }
-   if(ornaments<32&&props&&k!=='scrub'&&rng()<.34){
-    const t=k==='orchard'||rng()>.48?'Olivo':'Cipres'
-    const size=t==='Olivo'?h*.28:h*.18
-    foliage.add(props[t],0xffffff,x,y,z,size,size,size,rng()*6)
-    ornaments++
-    return
-   }
-   if(props?.Pino&&k!=='scrub'&&ornaments<32&&k!=='orchard'){
-    b.add(props.Pino,0xffffff,x,y,z,h*.93,h,h*.91,rng()*6)
-    ornaments++
-    return
-   }
-   for(let j=0;j<9;j++){
-    const polar=(j,w,H)=>{
-      const a=j*2*Math.PI/9
-      if(w>.16){w*=1+.27*Math.sin(a*4+z);H+=Math.sin(a*3+x)*h*.101}
-      return [x+w*Math.cos(a),y+H,z+w*Math.sin(a)]
-    }
-    forest.quad(polar(j,.135,0),polar(j,.12,h*.61),polar(j+1,.12,h*.61),polar(j+1,.135,0),'#725640')
-    const shade=j%3===0?'#4d693c':j%3===1?'#577344':'#44633a'
-    forest.tri([x,y+h*.39,z],polar(j,r,h*.68),polar(j+1,r,h*.68),'#344e2f')
-    forest.quad(polar(j,r,h*.68),polar(j,r*.77,h*.91),polar(j+1,r*.77,h*.91),polar(j+1,r,h*.68),shade)
-    forest.tri(polar(j,r*.77,h*.91),[x,y+h*1.074,z],polar(j+1,r*.77,h*.91),shade)
-   }
+   forest.add(x,y,z,h,k,dense)
   }
   for(let z=cz;z<cz+SIZE;z+=6){
    const right=Math.min(cx+SIZE,Math.max(edge(z),edge(z+6))-21)
    for(let x=cx;x<right;x+=6){
     const u=x+3,v=z+3,alt=height(u,v),k=kindAt(u,v)||(alt>127&&u<-1760?(Math.sin(u*.023)+Math.cos(v*.024)+Math.sin((u+v)*.039)>-.49?'forest':'scrub'):null)
     let color=green[k]||(height(u,v)>105?'#869061':dry[Math.floor(rng()*4)])
-    if(cell.zones.length)color=alt>105?'#869061':'#b8ac88'
+    if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
     ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     if(manual(u,v)||u>edge(v)-27)continue
     if(!k){
@@ -111,6 +94,11 @@ export function region(map,height,solid,edge,props){
       ornaments++
      }
      continue
+    }
+    if(k==='forest'||k==='wood'||k==='scrub'){
+     const angle=tx*2.15+tz*3.4
+     const ox=tx+Math.cos(angle)*2.1,oz=tz+Math.sin(angle)*2.1
+     if(!roadAt(ox,oz,.8)&&!solid(ox,oz,.75))forest.add(ox,height(ox,oz)-.18,oz,1.15+.56*Math.sin(ox*5),'scrub',false)
     }
     tree(tx,tz,k==='orchard'?3.76:k==='scrub'?1.5+rng():4.5+rng()*4.6,k)
    }
@@ -178,14 +166,11 @@ export function region(map,height,solid,edge,props){
     }
    }
   }
-  if(forest.p.length){
-   const f=forest.flush(root,null,true)
-   f.material.onBeforeCompile=terrainFog
-  }
+  forest.flush();detail.flush()
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
-   m.material.onBeforeCompile=terrainFog
+   m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
    if(!cell.zones.length)return
@@ -206,7 +191,7 @@ export function region(map,height,solid,edge,props){
    cover.colorSpace=T.SRGBColorSpace;cover.flipY=false
    m.material.userData.cover=cover
    m.material.onBeforeCompile=shader=>{
-     terrainFog(shader)
+     landscape(shader,soil)
      shader.uniforms.parcels={value:cover}
      shader.uniforms.origin={value:new T.Vector2(cx-2,cz-2)}
      shader.fragmentShader='uniform sampler2D parcels; uniform vec2 origin;\n'+shader.fragmentShader.replace('#include <color_fragment>',`

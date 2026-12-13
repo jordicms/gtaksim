@@ -90,6 +90,12 @@ export function blockStream(scene,buildings,build,zones){
      if(!c.root.visible)continue
      for(const m of c.root.children){
        if(!m.isInstancedMesh)continue
+       const flora=m.userData.vegetation
+       if(flora){
+         const near=d<r.detail
+         m.visible=flora==='all'||(flora==='near'?near:!near)
+         continue
+       }
        const q=m.boundingSphere
        m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+r.detail
      }
