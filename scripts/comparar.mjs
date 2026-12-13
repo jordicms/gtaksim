@@ -3,14 +3,14 @@ import {join} from 'node:path'
 const [folder,out='Brisa-Comparativa.html']=process.argv.slice(2)
 if(!folder)throw Error('Indica la carpeta con los pares Old0.jpg y New0.jpg hasta Old8.jpg.')
 const scenes=[
- ['Desert de les Palmes','10:25','Compara la línea de las crestas y la silueta de los pinos junto a la curva.'],
- ['El Bartolo','12:55','Fíjate en cómo se separan las laderas del fondo.'],
- ['Les Palmes','17:15','Observa el color de la vegetación con la luz de la tarde.'],
- ['Montornés','11:40','Compara la transición del suelo del valle a la montaña.'],
- ['Heliòpolis','10:59','Vista de control del paseo y la vegetación de costa.'],
- ['Sant Tomàs','10:55','Vista de control a pie desde la calle Bayer.'],
- ['El Refugi','19:10','Observa las copas contra el cielo al caer la tarde.'],
- ['Desert de noche','21:16','Comprueba el contraste entre la carretera y los árboles.'],
+ ['Desert de les Palmes','10:25','Fíjate en la inclinación del coche y en la unión entre el arcén y la ladera.'],
+ ['Bajada hacia el cruce','10:25','Compara los accesos laterales, la grava y las balizas.'],
+ ['En sentido contrario','10:25','El mismo tramo en el otro carril y en dirección opuesta.'],
+ ['Entrada en curva','10:25','Sigue las líneas blancas a lo largo de la curva.'],
+ ['Cambio de pendiente','10:25','Compara la altura del horizonte desde la cámara de seguimiento.'],
+ ['Vista elevada','10:25','La franja de grava sustituye a la acera en la curva.'],
+ ['Apoyo de las ruedas','10:25','Vista lateral del Levante GT sobre la calzada.'],
+ ['Desert de noche','21:16','Comprueba el contraste entre la pintura, el firme y los márgenes.'],
  ['Desert en modo Eco','10:25','El mismo punto de la primera vista con menor resolución.']
 ]
 const pairs=scenes.map((_,i)=>['Old','New'].map(key=>{
@@ -37,10 +37,10 @@ b{top:4%;padding:5px 10px;background:#0e2024db;font-size:13px;border-radius:6px;
 footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top:14px;color:#f6cb80}
 @media(max-width:670px){body{font-size:14px}button,select{padding:7px}b{font-size:11px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · Estudio del paisaje</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · Carretera del Desert</span></header>
 <section><h1 id="title"></h1><nav><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
-<figure><img id="current" alt=""><img id="old" alt=""><b>0.11</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
-<footer><nav><button data-pos="100">0.11</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador para comparar.</p></footer>
+<figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
+<footer><nav><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador para comparar.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
@@ -52,11 +52,11 @@ function show(i){
  const [name,time,note]=scenes[i]
  get('title').textContent=name
  get('note').textContent=note
- get('meta').textContent=time+' · Calidad '+(i===8?'Eco':'alta')+' · Capturas del juego con la misma cámara y hora'
+ get('meta').textContent=time+' · Calidad '+(i===8?'Eco':'alta')+' · Misma posición y hora · La cámara se adapta a la pendiente'
  get('current').src=pairs[i][1]
  get('old').src=pairs[i][0]
  get('current').alt=name+' actual'
- get('old').alt=name+' en 0.11'
+ get('old').alt=name+' en la entrega anterior'
 }
 function slide(n){
  bar.value=n

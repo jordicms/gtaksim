@@ -10,11 +10,19 @@ Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye e
 2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
 3. Pulsa **M** para elegir entre 25 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
 
+## Carretera del Desert
+
+Pulsa **M → 21 → Viaje rápido**. Prueba la cámara elevada con **C**, la interior con **V** y la vista de perfil arrastrando el ratón con el coche detenido.
+
+El recorrido reúne 13 segmentos cartográficos. En cada sección de unos tres metros se calcula una cota suavizada a partir del modelo de 50 m. El filtro limita la variación longitudinal por distancia cartográfica. Unos triángulos compartidos por el renderizado y la consulta de altura fijan la inclinación del coche. Los puntos de contacto se derivan de los anclajes del modelo GLB. La suspensión compensa diferencias pequeñas entre los cuatro apoyos.
+
+La anchura, los cambios de rasante, las marcas, los arcenes y la posición de las balizas son aproximaciones para el juego. La sección transversal es plana y aún falta reproducir el peralte real. Los ensayos de ruedas usan los puntos teóricos de contacto a lo largo de ambos carriles. No cubren cada posición posible ni simulan la deformación del neumático.
+
 ## Entorno del Desert
 
 En **M → 21 → Viaje rápido** se pueden ver la nueva vegetación y el relieve. El terreno comparte una textura de variación generada al arrancar. Los árboles lejanos se agrupan por especie y sector. La representación cercana y la lejana se alternan para mantener una sola copa por árbol.
 
-Con `npm run measure` puedes repetir la ruta de carga y descarga. El campo `mb` suma los MiB de los búferes de geometría únicos e instancias presentes en la escena. La prueba usa un lienzo simulado y se ejecuta en Node sin WebGL. Para generar una comparativa sin conexión usa `node scripts/comparar.mjs CARPETA` con las parejas JPEG Old0.jpg y New0.jpg hasta Old8.jpg. Los encuadres, en orden, son Desert, Bartolo, Les Palmes, Montornés, Heliòpolis, Sant Tomàs a pie, el Refugi, Desert nocturno y Desert en Eco. Ajusta las horas y los textos de la tabla de escenas del script al cambiar la ruta.
+Con `npm run measure` puedes repetir la ruta de carga y descarga. El campo `mb` suma los MiB de los búferes de geometría únicos e instancias presentes en la escena. La prueba usa un lienzo simulado y se ejecuta en Node sin WebGL. Para generar una comparativa sin conexión usa `node scripts/comparar.mjs CARPETA` con las parejas JPEG Old0.jpg y New0.jpg hasta Old8.jpg. Los nueve encuadres corresponden al Desert de día, en ambos sentidos, en curva, en pendiente, desde arriba, de perfil, de noche y en Eco. Ajusta las horas y los textos de la tabla de escenas del script al cambiar la ruta.
 
 ## Historial
 
