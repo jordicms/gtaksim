@@ -12,7 +12,7 @@ import {jobs} from '../src/jobs.js'
 import {residency} from '../src/residency.js'
 import {Group,BoxGeometry} from 'three'
 
-const html=read('web/index.html','utf8'),offline=read('Brisa-0.11.html','utf8')
+const html=read('web/index.html','utf8'),offline=read('Brisa.html','utf8')
 const zones=JSON.parse(html.match(/window\.zones=(\{[^}]+\})/)[1])
 const city=JSON.parse(read('data/benicassim.json','utf8')),height=elevation(city),edge=z=>lineX(city.shore,z)
 const {cells}=indexBlocks(city.buildings)

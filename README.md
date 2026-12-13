@@ -1,13 +1,14 @@
-# Brisa 0.11 · Benicàssim
+# Brisa · Benicàssim
 
-Abre **Brisa-0.11.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
+Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y después `npm run check`. El comando compila el juego y ejecuta las pruebas. Usa `npm start` para probar la carga progresiva por HTTP. Consulta [la hoja de ruta](ROADMAP.md) para retomar el trabajo.
+
+Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
 
 ## Recorrido recomendado
 
 1. Pulsa **T** y elige Villa Elisa. Camina por Pilar Coloma con las flechas o WASD. Mantén Mayús para correr y arrastra el ratón para mirar hacia las villas o el mar.
 2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
 3. Pulsa **M** para elegir entre 25 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
-4. Abre **Brisa-Comparativa-0.11.html** para comparar la 0.10 y la 0.11. Las ocho parejas se capturaron en el motor con la misma posición y hora por pareja. Los enlaces a Street View requieren conexión y Google puede mostrar imágenes de otra fecha.
 
 ## Cambios de la 0.11
 
@@ -80,7 +81,7 @@ Para ver los cambios al jugar, sal desde Els Terrers por Ferrandis Salvador. Pul
 
 ## Dos modos de ejecución
 
-**Partida directa**. Abre `Brisa-0.11.html`. El mapa, el coche, las colecciones y el código del worker van incluidos. El juego genera los detalles por proximidad sin solicitar archivos de sector. Tampoco necesita servidor.
+**Partida directa**. Abre `Brisa.html`. El mapa, el coche, las colecciones y el código del worker van incluidos. El juego genera los detalles por proximidad sin solicitar archivos de sector. Tampoco necesita servidor.
 
 **Versión web**. El ZIP contiene la compilación lista para servir. Desde la carpeta del proyecto ejecuta `node scripts/serve.mjs` y abre http://127.0.0.1:5198/. Para alojarla en otro servidor estático, sirve `web/` bajo HTTPS conservando las subcarpetas. Envía los archivos `.gz` como `application/gzip` sin descomprimirlos ni añadir la cabecera Content-Encoding. La aplicación comprueba el SHA-256 de los bytes comprimidos. La versión web sigue incluyendo el mapa para navegación y colisiones y los tres GLB compartidos y las definiciones de los seis edificios.
 
@@ -106,7 +107,7 @@ El mapa de la 0.11 dispone de 442 sectores con paquetes de detalles de fachada. 
 
 Los radios se miden desde el borde de la zona. La posición se revisa cada 24 m y al cambiar la calidad. El margen evita reconstrucciones al maniobrar. Las fachadas conservan las mismas variaciones al volver. El coche y los cristales cercanos comparten un mapa de reflejos en calidad alta. El modo eco usa un reflejo aproximado del cielo. Se han añadido texturas procedurales de estuco, madera y tejido y ajustado la luz a distintas horas.
 
-La medición de `node scripts/medir.mjs` registra 72,73 MiB al inicio, 87,18 MiB en Els Terrers con el entorno cargado, 103,39 MiB en Sant Tomàs, 115,49 MiB en el Bartolo y 87,18 MiB al volver a Els Terrers. En Eco baja a 79,31 MiB en esta última posición. Sólo mide buffers de geometría del mundo, con el lienzo simulado en Node. Quedan fuera las texturas, el navegador, el programa, los personajes y la memoria total de la GPU. Las 48 pruebas automáticas incluyen rutas, geometría, accesos, edificios, modelos, carga y liberación de sectores.
+La medición histórica de la 0.11 con `node scripts/medir.mjs` registró 72,73 MiB al inicio, 87,18 MiB en Els Terrers con el entorno cargado, 103,39 MiB en Sant Tomàs, 115,49 MiB en el Bartolo y 87,18 MiB al volver a Els Terrers. En Eco baja a 79,31 MiB en esta última posición. Sólo mide buffers de geometría del mundo, con el lienzo simulado en Node. Quedan fuera las texturas, el navegador, el programa, los personajes y la memoria total de la GPU. Las 48 pruebas automáticas incluyen rutas, geometría, accesos, edificios, modelos, carga y liberación de sectores.
 
 ## Novedades de la versión 0.5
 

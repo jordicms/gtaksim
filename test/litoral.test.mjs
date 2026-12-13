@@ -23,7 +23,7 @@ function fixture(){
 }
 
 test('Los dos HTML incluyen el GLB completo sin depender de un servidor',()=>{
- for(const file of ['Brisa-0.11.html','Litoral.html']){
+ for(const file of ['Brisa.html','Litoral.html']){
    const payload=readFileSync(file,'utf8').match(/window\.litoral="([^"]+)"/)[1]
    assert.ok(raw.equals(gunzipSync(Buffer.from(payload,'base64'))),file)
  }

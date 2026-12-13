@@ -19,7 +19,7 @@ await writeFile('web/detalle.ktx2',ktx)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
 const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
 const page=extra=>template.replace('/*JS*/',()=>`window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
-await writeFile('Brisa-0.11.html',page('window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('Brisa.html',page('window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('web/index.html',page('window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})

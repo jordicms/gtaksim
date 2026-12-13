@@ -10,7 +10,7 @@ import {buildingIndex,elevation,dist} from '../src/geo.js'
 const map=JSON.parse(read('data/benicassim.json','utf8')),raw=read('assets/Paseo.glb')
 const {lights,sites,obstacles}=paseo(map)
 test('Las ocho mallas de Paseo están completas en el juego y el visor',async()=>{
- for(const file of ['Brisa-0.11.html','Paseo.html']){
+ for(const file of ['Brisa.html','Paseo.html']){
    const payload=read(file,'utf8').match(/window\.paseo="([^"]+)"/)[1]
    assert.ok(gunzipSync(Buffer.from(payload,'base64')).equals(raw))
  }

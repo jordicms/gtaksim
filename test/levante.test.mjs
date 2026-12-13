@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import {PerspectiveCamera,Vector3} from 'three'
 import {levante} from '../src/levante.js'
 
-const html=readFileSync(new URL('../Brisa-0.11.html',import.meta.url),'utf8')
+const html=readFileSync(new URL('../Brisa.html',import.meta.url),'utf8')
 const model=gunzipSync(Buffer.from(html.match(/window.levante="([^"]+)"/)[1],'base64'))
 const create=()=>levante(new Uint8Array(model).buffer)
 test('El juego incorpora el GLB original y sus materiales',async()=>{

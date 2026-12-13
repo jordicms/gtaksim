@@ -8,7 +8,7 @@ const raw=readFileSync(new URL('../data/benicassim.json',import.meta.url),'utf8'
 const m=JSON.parse(raw)
 const tick=(s,seconds,keys={})=>{for(let i=0;i<60*seconds;i++)s.tick(1/60,keys)}
 test('El HTML autónomo contiene los datos comprobados',()=>{
- const html=readFileSync(new URL('../Brisa-0.11.html',import.meta.url),'utf8')
+ const html=readFileSync(new URL('../Brisa.html',import.meta.url),'utf8')
  assert.equal(gunzipSync(Buffer.from(html.match(/window.pack="([^"]+)"/)[1],'base64')).toString(),raw)
  assert(!html.includes('<script src='))
 })

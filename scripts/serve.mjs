@@ -5,7 +5,7 @@ const host='127.0.0.1'
 http.createServer(async(req,res)=>{
   const path=req.url.split('?')[0]
   if(req.method!=='GET'||!['/','/index.html','/autonomo','/detalle.ktx2'].includes(path)&&!/^\/zones\/[a-f0-9]{64}\.gz$/.test(path))return res.writeHead(404).end()
-  const file=path==='/autonomo'?'Brisa-0.11.html':'web'+(path==='/'?'/index.html':path)
+  const file=path==='/autonomo'?'Brisa.html':'web'+(path==='/'?'/index.html':path)
   const type=file.endsWith('.html')?'text/html; charset=UTF-8':file.endsWith('.ktx2')?'image/ktx2':'application/gzip'
   try{
     const body=await readFile(file)
