@@ -91,3 +91,44 @@ export function bodyDamage(body){
    }
  }
 }
+
+// A single, bounded strip buffer for both rear tyres. Points use the
+// physical road height, including kerbs. Never bridge gaps in contact.
+export function skidMarks(scene){
+ const capacity=384
+ let mesh,position,trial,count=0,previous=[]
+ function init(){
+   const geo=new T.BufferGeometry()
+   position=new T.BufferAttribute(new Float32Array(capacity*18),3).setUsage(T.DynamicDrawUsage)
+   geo.setAttribute('position',position)
+   mesh=new T.Mesh(geo,new T.MeshBasicMaterial({color:0x221f1c,transparent:true,opacity:.44,
+     depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:T.DoubleSide}))
+   mesh.frustumCulled=false
+   scene.add(mesh)
+ }
+ return lab=>{
+   if(lab!==trial){
+     trial=lab;count=0;previous=[]
+     if(mesh)mesh.visible=false
+   }
+   if(!lab?.pose)return
+   const sliding=lab.speed>2&&lab.pose.up>.9&&(lab.hand||Math.abs(lab.slip)>8)
+   for(let i=2;i<4;i++){
+     const p=lab.pose.patches[i],last=previous[i]
+     if(!sliding||!p){previous[i]=null;continue}
+     if(!last){previous[i]=p;continue}
+     const dx=p.x-last.x,dz=p.z-last.z,d=Math.hypot(dx,dz)
+     if(d<.065)continue
+     previous[i]=p
+     if(d>2||Math.abs(p.y-last.y)>.18)continue
+     if(!mesh)init()
+     let index=(count++%capacity)*6
+     const vertex=(q,k)=>position.setXYZ(index++,lab.start[0]+q.x+k*dz/d,q.y+.018,lab.start[1]+q.z-k*dx/d)
+     vertex(last,-.105);vertex(last,.105);vertex(p,.105)
+     vertex(p,.105);vertex(p,-.105);vertex(last,-.105)
+     position.needsUpdate=true
+     mesh.geometry.setDrawRange(0,Math.min(count,capacity)*6)
+     mesh.visible=true
+   }
+ }
+}

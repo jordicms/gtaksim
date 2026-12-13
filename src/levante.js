@@ -28,11 +28,14 @@ export async function levante(bytes){
     const braking=!s.foot&&s.braking
     const acceleration=dt?T.MathUtils.clamp((speed-previous)/dt,-20,20):0
     previous=speed
-    for(const hub of steering)hub.rotation.y=-steer*.36
-    for(const wheel of wheels)wheel.rotation.x=(wheel.rotation.x-speed*dt/radius)%(2*Math.PI)
+    const lab=s.lab?.pose?s.lab:null
+    for(const hub of steering)hub.rotation.y=-(lab?.steering??steer*.36)
+    for(const [index,wheel] of wheels.entries()){
+      if(index<2||!lab?.hand)wheel.rotation.x=(wheel.rotation.x-speed*dt/radius)%(2*Math.PI)
+    }
     const blend=dt?1-Math.exp(-dt*9):1
-    body.rotation.x=T.MathUtils.lerp(body.rotation.x,acceleration*.00085,blend)
-    body.rotation.z=T.MathUtils.lerp(body.rotation.z,steer*Math.min(Math.abs(speed)*.002,.03),blend)
+    body.rotation.x=lab?0:T.MathUtils.lerp(body.rotation.x,acceleration*.00085,blend)
+    body.rotation.z=lab?0:T.MathUtils.lerp(body.rotation.z,steer*Math.min(Math.abs(speed)*.002,.03),blend)
     rear.emissiveIntensity=braking?3.2:.26+(1-day)*.57
     drl.emissiveIntensity=s.foot?.06:1.15+(1-day)*2
     glass.visible=!inside

@@ -49,9 +49,12 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 - Física, iteración 2. El viaje 0 permite elegir Alcance, Cadena y Vuelco. Se simulan gravedad, suspensión de cuatro apoyos, desniveles y giro de la carrocería. Los coches en reposo pueden dormir y despertar por impacto. En la cadena se dañaron los cuatro vehículos de la fila. La rampa temporal produjo 3,9 m de altura y 156° de inclinación máxima. Se comprobaron la versión web en alta y la autónoma en Eco. Pasan 80 pruebas y se verificaron 442 sectores.
 - Rendimiento de la iteración 2. En la tanda local de Rapier con 5 y 16 vehículos, las medianas fueron 0,44 y 1,03 ms por paso y los percentiles 95 fueron 1,37 y 2,78 ms. Las cifras corresponden a una fila inicialmente detenida. Falta medir vehículos en circulación y dispositivos móviles.
 
+- Física, iteración 3. El Levante GT en Mohino aplica fuerzas en las cuatro huellas de contacto. Incorpora reparto de carga dinámico, freno de mano, marcas de derrape y dos ensayos sin tráfico. Desde 72 km/h se detiene en 16,3 m y 1,6 s. En el giro de prueba alcanza 26° y 3,3 m de derrape con bloqueo trasero, frente a 6° y 0 m sin bloqueo. Se reproducen las mismas mediciones a 30, 60 y 144 Hz. Revisados ambos ensayos en el navegador.
+- La tanda local de Rapier con 5 y 16 coches registra medianas de 0,15 y 0,38 ms por paso y percentiles 95 de 0,26 y 0,83 ms. La fila parte detenida y los resultados dependen del equipo. No incluyen renderizado ni carga de sectores.
+
 ## Siguiente iteración
 
-Ajustar la transferencia de peso bajo frenada y aceleración, el agarre por rueda y el freno de mano con pruebas de curva y frenada. Medir rutas con vehículos que siguen el tráfico antes de extender Rapier al mapa. Mantener el modo clásico para comparar.
+Probar Rapier con tráfico en movimiento en un tramo acotado. Medir tiempos de simulación, comprobar el retorno al carril tras un alcance y evitar saltos de posición al activar o retirar cuerpos cerca del jugador. Verificar los controles en un móvil físico antes de extender Rapier al mapa. Mantener el modo clásico para comparar.
 
 ## Siguiente tramo
 

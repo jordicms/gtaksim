@@ -168,7 +168,7 @@ export function simulation(map,notify=()=>{},records={}){
   road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
   s.traffic.push(target)
-  s.lab={target,road,height:labHeight,mode:'alcance',start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
+  s.lab={target,road,pavement:street?.pavement,height:labHeight,mode:'alcance',start:s.car.slice(),origin:target.p.slice(),angle:s.angle,walls:obstacles.filter(o=>o.mohino),
     frame:0,remainder:0,engine:null,pending:false,debug:false,impact:null}
  }
  function visit(i){
@@ -245,7 +245,15 @@ export function simulation(map,notify=()=>{},records={}){
   const sand=!onRoad&&edge(p[1])-p[0]<25
   const soft=!onRoad&&!street?.pavement(p)
   const grip=soft?(sand?.76:.87):1
-  const brake=keys.brake||accel*s.speed<0;s.braking=brake
+  const brake=!!keys.brake||accel*s.speed<(s.lab?.engine ? -.15 : 0)
+  s.braking=brake||!!(s.lab?.engine&&keys.run)
+  if(s.lab?.engine){
+   try{return s.lab.engine.step(dt,{accel,steer:s.steer,brake,hand:!!keys.run})}
+   catch(error){
+     console.warn(error)
+     endTrial();notify('Física clásica restaurada')
+   }
+  }
   if(!accel||keys.brake||brake){
    s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-(brake?20*grip:2.1+Math.abs(s.speed)*.11+(1-grip)*7)*dt)
   }else{
@@ -255,13 +263,6 @@ export function simulation(map,notify=()=>{},records={}){
    s.speed=clamp(s.speed+dt*thrust,-10,42)
   }
   const yawRate=s.steer*grip*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
-  if(s.lab?.engine){
-   try{return s.lab.engine.step(dt,yawRate,grip)}
-   catch(error){
-     console.warn(error)
-     endTrial();notify('Física clásica restaurada')
-   }
-  }
   const a=s.angle+dt*(s.yawKick+yawRate)
   const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,Math.sign(s.speed)*1.13)
   s.skid*=Math.exp(-dt*5*grip);s.yawKick*=Math.exp(-dt*4.5*grip)

@@ -1,4 +1,4 @@
-import {effects} from './impactView.js'
+import {effects,skidMarks} from './impactView.js'
 import {tyreContact} from './levante.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
@@ -21,7 +21,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const height=elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
- const impacts=effects(scene,height)
+ const impacts=effects(scene,height),tracks=skidMarks(scene)
  const placeCar=tyreContact(car.root)
  scene.add(car.root)
  const shadow=contactShadow(car.root),showRamp=trialRamp(scene)
@@ -152,7 +152,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    else{
      const ramp=s.lab?.ramp
      const jump=pose?Math.max(0,pose.y-ground):0
-     const ang=(ramp&&mode===0?s.lab.angle:heading)+orbit
+     const ang=(ramp&&mode===0||s.lab?.mode==='derrape'&&mode===1?s.lab.angle:heading)+orbit
      let back=mode===1?14:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
      let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74)+lift
      if(ramp&&mode===0){back+=2.6;y+=.9}
@@ -177,6 +177,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    }
    nightLights(camera,1-light,range>300)
    reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
+   tracks(s.lab)
    drawColliders(s.lab)
    post.render(scene)
  }

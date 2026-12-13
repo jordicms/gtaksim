@@ -2,6 +2,8 @@ import {dist} from './geo.js'
 
 export const runs=320
 export function sample(lab){
+ if(lab.mode==='frenada')return {...lab.stop}
+ if(lab.mode==='derrape')return {degrees:Math.round(lab.peakSlip),distance:lab.slide}
  if(lab.ramp)return {lift:lab.maxLift||0,tilt:Math.round(lab.maxTilt||0),rolled:!!lab.rolled}
  if(lab.mode==='cadena')return {
    speed:Math.round((lab.impact||0)*3.6),
@@ -27,6 +29,37 @@ export async function activate(s,load,failed){
  }finally{lab.pending=false}
 }
 
+// The comparison runs the exact same steering, throttle and foot brake.
+function inputs(l){
+ const i=l.frame
+ if(l.mode==='frenada')return {up:i<120,brake:i>=120}
+ if(l.mode==='derrape')return {
+   up:i<68,left:i>=64&&i<86,run:!l.noHand&&i>=74&&i<102,
+   right:i>=95&&i<112,brake:i>=100
+ }
+ return {up:i<172}
+}
+
+function measure(l,keys,from,to,previous){
+ if(l.mode==='frenada'){
+   if(l.stop?.done&&!keys.brake&&previous>2)l.stop=null
+   if(!l.stop&&keys.brake&&previous>2){
+     l.stop={speed:Math.round(previous*3.6),distance:0,time:0,done:false}
+   }
+   if(l.stop&&!l.stop.done){
+     if(!keys.brake){l.stop=null;return}
+     l.stop.distance+=dist(from,to)
+     l.stop.time+=1/60
+     l.stop.done=l.speed<.12
+   }
+ }
+ if(l.mode==='derrape'){
+   const slip=Math.abs(l.slip)
+   l.peakSlip=Math.max(l.peakSlip,slip)
+   if(slip>8)l.slide+=dist(from,to)
+ }
+}
+
 export function advance(s,dt,keys,simulate){
  const l=s.lab
  if(!l)return simulate(dt,keys)
@@ -36,7 +69,11 @@ export function advance(s,dt,keys,simulate){
    l.remainder-=1/60
    const auto=l.auto&&l.frame<runs
    const stop=l.result&&l.auto&&!keys.up&&!keys.down
-   simulate(1/60,auto?{up:l.frame<172}:stop?{...keys,brake:true}:keys)
+   const input=auto?inputs(l):stop?{...keys,brake:true}:keys
+   const from=s.car,previous=l.speed
+   simulate(1/60,input)
+   if(s.lab!==l)break
+   if(l.engine)measure(l,input,from,s.car,previous)
    if(l.result&&(keys.up||keys.down))l.auto=false
    if(auto&&++l.frame===runs)l.result=sample(l)
  }
@@ -55,6 +92,10 @@ export function scenario(s,mode){
      s.traffic.push({p:point(d,r),a,seed,v:0,waiting:true,trial:true})
    }
    lab.queue=s.traffic.slice();lab.tail=lab.queue.at(-1).p.slice()
+ }
+ if(mode==='frenada'||mode==='derrape'){
+   s.traffic=[]
+   lab.peakSlip=lab.slide=0
  }
  if(mode==='vuelco'){
    s.traffic=[]

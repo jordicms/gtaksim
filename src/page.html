@@ -12,8 +12,9 @@
  <button id="objective"><div class="over"><i></i><span id="jobNo"></span><span id="meters"></span></div><strong id="jobName"></strong><div id="task"></div><div class="track"><div id="progress"></div></div></button>
  <section id="lab" hidden aria-label="Prueba de impactos">
   <div class="over">Mohino <span id="motor"></span></div>
-  <div id="trials" role="group" aria-label="Tipo de ensayo · Z"><button id="alcance">Alcance</button><button id="cadena">Cadena</button><button id="vuelco">Vuelco</button></div>
+  <div id="trials" role="group" aria-label="Tipo de ensayo · Z"><button id="alcance">Alcance</button><button id="cadena">Cadena</button><button id="vuelco">Vuelco</button><button id="frenada">Frenada</button><button id="derrape">Derrape</button></div>
   <strong id="measure"></strong><small id="compare"></small>
+  <div id="axles" hidden><div><span id="loadText"></span><b id="brakeType"></b></div><progress id="axleLoad" aria-label="Carga delantera" max="100"></progress></div>
   <div class="labActions"><button id="runTrial" title="Ensayo automático · G">Ensayo</button><button id="swapMotor" title="Cambiar motor y repetir · X"></button><button id="wire" title="Límites físicos de Rapier · H" aria-pressed="false">Límites</button></div>
  </section>
  <div id="credit">© OpenStreetMap · D. G. del Catastro · Mapzen</div><button id="speak" hidden>Hablar · Q</button><div id="tip"></div><div id="toast" hidden></div>
@@ -21,7 +22,7 @@
  <div id="location"><strong id="street"></strong><small id="district"></small></div>
  <div id="speed"><div><em id="km"></em> <span id="unit">KM/H</span></div><div id="gauge"></div><small id="gear"></small><small id="damage"></small></div>
  <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
- <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
+ <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
 </main>
 <section id="menu" hidden>
  <div id="panel">

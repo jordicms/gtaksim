@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {generateKTX} from './ktx.mjs'
 import {bake} from './zones.mjs'
 import {build} from 'esbuild'
@@ -22,7 +23,7 @@ await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
 const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
-const page=extra=>template.replace('/*JS*/',()=>`window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
+const page=extra=>template.replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
 await writeFile('Brisa.html',page('window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('web/index.html',page('window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')

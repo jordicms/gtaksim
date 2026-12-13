@@ -5,7 +5,8 @@ import {simulation} from '../src/sim.js'
 import {jump,trips} from '../src/trips.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
-import {activate,runs} from '../src/lab.js'
+import {activate,runs,scenario} from '../src/lab.js'
+import {tyre} from '../src/tyres.js'
 import {overlap} from '../src/contact.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
@@ -123,20 +124,25 @@ test('La suspensión sigue la pendiente y los cuatro apoyos quedan en contacto s
  assert.ok(l.maxLift<.02)
 })
 test('Las ruedas suben al paseo, comprimen la suspensión y recuperan el apoyo',()=>{
- const l=reset()
- let compression=0,raised=false
- for(let i=0;i<190&&s.lab;i++){
-   s.tick(1/60,{up:i<90,right:i>40&&i<66,brake:i>=90})
-   compression=Math.max(compression,...l.pose.travel)
-   if(l.pose.y-l.height(...s.car)>.09)raised=true
+ // With the longer stopping distance, the full turn now reaches the
+ // pavement beyond the cycle lane. Check both landings against the map.
+ for(const [until,height] of [[53,.105],[66,.125]]){
+   const l=reset()
+   let compression=0,raised=false,split=false
+   for(let i=0;i<190&&s.lab;i++){
+     s.tick(1/60,{up:i<90,right:i>40&&i<until,brake:i>=90})
+     compression=Math.max(compression,...l.pose.travel)
+     if(l.pose.y-l.height(...s.car)>.09)raised=true
+     if(l.pose.grips.includes(1)&&l.pose.grips.some(g=>g>0&&g<1))split=true
+   }
+   assert.equal(s.lab,l)
+   assert.ok(raised&&compression>.025&&split)
+   assert.ok(l.pose.wheels>=3)
+   assert.equal(map.street.pavement(s.car),height)
+   assert.ok(Math.abs(l.pose.y-l.height(...s.car)-height)<.01)
  }
- assert.equal(s.lab,l)
- assert.ok(raised&&compression>.025)
- assert.ok(l.pose.wheels>=3)
- assert.ok(Math.abs(l.pose.y-l.height(...s.car)-.105)<.02)
 })
 test('Vuelco físico, vuelo sin tracción y aterrizaje. La prueba no deja rampa al salir',async()=>{
- const {scenario}=await import('../src/lab.js')
  const l=reset(false)
  scenario(s,'vuelco');l.engine=create(s,l);l.auto=true
  let air=0
@@ -153,7 +159,6 @@ test('Vuelco físico, vuelo sin tracción y aterrizaje. La prueba no deja rampa 
  assert.ok(!reset().ramp)
 })
 test('El impulso pasa por los cuatro vehículos del ensayo en cadena',async()=>{
- const {scenario}=await import('../src/lab.js')
  const l=reset(false)
  scenario(s,'cadena');l.engine=create(s,l);l.auto=true
  const hits=new Set()
@@ -165,4 +170,64 @@ test('El impulso pasa por los cuatro vehículos del ensayo en cadena',async()=>{
  assert.equal(l.result.hits,4)
  assert.ok(l.result.last>.25)
  assert.ok(l.queue.every(v=>Number.isFinite(v.pose.y)&&v.pose.up>.9))
+})
+
+function maneuver(mode,hz=60,noHand=false){
+ const l=reset(false)
+ scenario(s,mode)
+ l.engine=create(s,l);l.noHand=noHand;l.auto=true
+ for(let i=0;i<Math.ceil(runs*hz/60);i++)s.tick(1/hz)
+ assert.equal(l,s.lab)
+ assert.ok(l.result)
+ assert.ok(l.speed<.05)
+ assert.equal(s.damage,0)
+ return l.result
+}
+test('El GT transfiere carga al acelerar y al frenar. La parada se mide desde el pedal',()=>{
+ const l=reset(false)
+ scenario(s,'frenada');l.engine=create(s,l)
+ for(let i=0;i<120;i++)s.tick(1/60,{up:true})
+ assert.ok(l.front<.38&&l.front>.16)
+ assert.ok(!l.stop)
+ for(let i=0;i<28;i++)s.tick(1/60,{brake:true})
+ assert.ok(l.front>.64&&l.front<.9)
+ assert.ok(l.stop.distance>5&&!l.stop.done)
+ s.tick(1/60)
+ assert.ok(!l.stop)
+ const r=maneuver('frenada')
+ assert.equal(r.speed,72)
+ assert.ok(r.done&&r.distance>15&&r.distance<19&&r.time>1.5&&r.time<2)
+ for(const hz of [30,144])assert.deepEqual(maneuver('frenada',hz),r)
+})
+test('Con la misma curva, el bloqueo trasero produce deriva y el contravolante permite parar',()=>{
+ const normal=maneuver('derrape',60,true),locked=maneuver('derrape')
+ assert.ok(normal.degrees<8&&normal.distance===0)
+ assert.ok(locked.degrees>20&&locked.degrees<40&&locked.distance>3)
+ for(const hz of [30,144])assert.deepEqual(maneuver('derrape',hz),locked)
+})
+test('Cada rueda reparte el agarre entre frenada y giro y pierde tracción en vuelo',()=>{
+ const hub={front:true,load:7,grip:.8}
+ const controls={brake:true}
+ const combined=tyre(hub,14,4,controls,1/120)
+ const straight=tyre(hub,14,0,controls,1/120)
+ assert.ok(combined.drive<0&&combined.corner<0&&straight.drive<combined.drive)
+ assert.ok(Math.hypot(combined.drive,combined.corner)<=hub.load*hub.grip*1.36+1e-6)
+ assert.deepEqual(tyre({...hub,load:0},8,6,{accel:1},1/120),{drive:0,corner:0})
+})
+test('El pedal detiene la marcha atrás sin lanzar el coche hacia delante',()=>{
+ const l=reset()
+ for(let i=0;i<60;i++)s.tick(1/60,{down:true})
+ assert.ok(s.speed< -5)
+ for(let i=0;i<100;i++){
+   s.tick(1/60,{brake:true})
+   assert.ok(s.speed<=.05)
+ }
+ assert.ok(l.speed<.05)
+})
+test('El panel de conducción no tapa ni sustituye la pantalla de arranque',()=>{
+ const html=read('src/page.html','utf8')
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
+ assert.equal(ids.length,new Set(ids).size)
+ assert.match(html,/<div id="load">[^<]*<span>/)
+ for(const [,name] of read('src/labUI.js','utf8').matchAll(/\bel\('([^']+)'\)/g))assert.ok(ids.includes(name),name)
 })

@@ -1,3 +1,4 @@
+import {tyre} from './tyres.js'
 import R from '@dimforge/rapier3d-compat'
 import {gt,body,dent} from './contact.js'
 import {dist,clamp} from './geo.js'
@@ -53,7 +54,7 @@ function createTrial(s,lab){
    panel(width,.35,length,.535,.9)
    panel(width*.82,(roof-.885)/2,length*.57,(roof+.885)/2,.1)
    for(const j of [-1,1])for(const i of [-1,1]){
-     item.wheels.push({x:i*track,z:j*axle,rest:radius+.22})
+     item.wheels.push({front:j<0,x:i*track,z:j*axle,rest:radius+.22})
    }
    return item
  }
@@ -91,7 +92,7 @@ function createTrial(s,lab){
    const q=b.rotation(),p=b.translation(),dir=rotate(q,0,-1,0)
    item.touching=0
    for(const hub of item.wheels){
-     hub.travel=-.14
+     hub.travel=-.14;hub.load=0;hub.contact=null
      if(dir.y>-.22)continue
      const offset=rotate(q,hub.x,hub.rest,hub.z)
      const point={x:p.x+offset.x,y:p.y+offset.y,z:p.z+offset.z}
@@ -108,33 +109,57 @@ function createTrial(s,lab){
      const load=clamp(9.81+245*hub.travel-21*rate,0,120)
      const impulse=load*b.mass()*dt*.25
      if(load>0){
+       if(item.main){
+         const t=hit.timeOfImpact
+         hub.contact={x:point.x+dir.x*t,y:point.y+dir.y*t,z:point.z+dir.z*t}
+         hub.load=load
+         hub.grip=lab.pavement?.(toMap(hub.contact))?1.03/1.36:1
+       }
        item.touching++
-       b.applyImpulseAtPoint({x:n.x*impulse,y:n.y*impulse,z:n.z*impulse},point,true)
+       const force={x:n.x*impulse,y:n.y*impulse,z:n.z*impulse}
+       if(item.main){
+         hub.spring=force;hub.mount=point
+       }else b.applyImpulseAtPoint(force,point,true)
      }
    }
+   // Sample all four rates before any one spring can tip the GT.
+   if(item.main)for(const hub of item.wheels)if(hub.load)b.applyImpulseAtPoint(hub.spring,hub.mount,true)
  }
- function traction(item,dt,turn,grip){
+ // Apply the tyre forces at road level, below the centre of mass.
+ // The resulting pitch and roll redistribute load through the springs.
+ function drive(dt,input){
+   const {chassis:b,wheels}=player
+   const a=heading(b.rotation(),player.a),speed=forward(b.linvel(),a)
+   lab.steering=input.steer*.51/(1+(speed/19)**2)
+   lab.hand=input.hand
+   for(const hub of wheels){
+     hub.force=null
+     if(!hub.load||player.up<.48)continue
+     const angle=a+(hub.front?lab.steering:0)
+     const v=b.velocityAtPoint(hub.contact)
+     const {drive,corner}=tyre(hub,forward(v,angle),lateral(v,angle),input,dt)
+     const k=b.mass()*.25*dt
+     hub.force=velocity(angle,drive*k,corner*k,0)
+   }
+   for(const hub of wheels)if(hub.force)b.applyImpulseAtPoint(hub.force,hub.contact,true)
+ }
+ function traction(item,dt){
    const {chassis:b,a,main,touching,up}=item
    if(b.isSleeping()&&!main)return
    const v=b.linvel(),omega=b.angvel()
    item.before=v
-   if(!touching||up<.48)return
-   const contact=Math.min(1,touching*.5)
+   if(main||!touching||up<.48)return
    const side=lateral(v,a),along=forward(v,a)
    const speed=Math.hypot(v.x,v.z)
-   // Parked vehicles should not consume suspension queries while at rest.
-   // Rapier wakes them on contact with a moving body.
-   if(!main&&touching===4&&speed<.01&&Math.abs(v.y)<.01&&Math.hypot(omega.x,omega.y,omega.z)<.01){
+   // Parked vehicles sleep until a collision wakes them.
+   if(touching===4&&speed<.01&&Math.abs(v.y)<.01&&Math.hypot(omega.x,omega.y,omega.z)<.01){
      item.idle=(item.idle||0)+dt
      if(item.idle>.35){b.sleep();item.idle=0;return}
    }else item.idle=0
    const drag=Math.max(0,1-7.4*dt/Math.max(.001,speed))
-   const slip=Math.abs(side)<.01&&speed<.1?0:side*Math.exp(-5*grip*contact*dt)
-   const motion=main?velocity(a,along+(s.speed-along)*contact,slip,v.y):
-     velocity(a,along*drag,side*drag*Math.exp(-2*dt),v.y)
-   const yaw=main?omega.y+(-turn-omega.y)*(1-Math.exp(-6*contact*dt)):omega.y*Math.exp(-1.14*dt)
+   const motion=velocity(a,along*drag,side*drag*Math.exp(-2*dt),v.y)
    b.setLinvel(motion,true)
-   b.setAngvel({x:omega.x,y:yaw,z:omega.z},true)
+   b.setAngvel({x:omega.x,y:omega.y*Math.exp(-1.14*dt),z:omega.z},true)
    item.before=motion
  }
  function damage(item,opponent){
@@ -164,7 +189,14 @@ function createTrial(s,lab){
      if(item.up<0)lab.rolled=true
      s.car=p;s.angle=a
      const along=forward(v,a)
-     s.speed=s.speed>=0?clamp(along,0,42):clamp(along,-10,0)
+     s.speed=Math.abs(along)<.025?0:along
+     lab.speed=Math.hypot(v.x,v.z)
+     lab.slip=lab.speed>2&&item.touching>=2?Math.atan2(lateral(v,a),Math.abs(along))*180/Math.PI:0
+     pose.loads=item.wheels.map(w=>w.load)
+     pose.grips=item.wheels.map(w=>w.load?w.grip:0)
+     pose.patches=item.wheels.map(w=>w.contact)
+     const [fl,fr,rl,rr]=pose.loads,total=fl+fr+rl+rr
+     lab.front=total?(fl+fr)/total:null
    }else{
      owner.pose=pose
      owner.travelled=(owner.travelled||0)+dist(p,item.p)
@@ -173,13 +205,14 @@ function createTrial(s,lab){
    }
    item.p=p;item.a=a
  }
- function step(dt,turn,grip){
+ function step(dt,input){
    if((remaining-=dt)<=0){refresh();remaining=.2}
    world.timestep=dt/2
-   for(const car of cars)traction(car,dt,turn,grip)
+   for(const car of cars)traction(car,dt)
    const touched=new Set()
    for(let sub=0;sub<2;sub++){
      for(const car of cars)suspension(car,dt/2)
+     drive(dt/2,input)
      world.step(events)
      // Compound shapes can generate several events for a single impact.
      events.drainCollisionEvents((a,b,started)=>{

@@ -56,7 +56,8 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 @media(max-width:420px){#day{display:none}#brand small{display:none}#brand{font-size:19px}}
 #damage{display:block;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}
 #lab{position:absolute;left:var(--edge);top:calc(var(--edge) + 63px);background:var(--glass);padding:16px;border:1px solid #ffffff26;box-shadow:0 6px 25px #0e22332b;border-radius:16px;min-width:258px;font-variant-numeric:tabular-nums}
-#lab .over,.labActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.labActions{align-items:stretch}#lab .over{align-items:center}
+#lab .over,.labActions{display:flex;justify-content:space-between;gap:6px}
 #lab .over{margin-bottom:10px}#motor{color:#8edbc7}
 #measure{font-size:16px}#compare{display:block;color:#cad9df;font-size:12px;margin:5px 0 12px}
 .labActions button{font-size:12px;flex:1;padding:9px 10px;background:#ffffff1a;border-radius:8px}
@@ -66,10 +67,31 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #lab{top:60px;padding:9px;min-width:0}#lab .over{margin-bottom:4px}#measure{font-size:13px}
  #compare{font-size:10px;margin:3px 0 7px}.labActions button{font-size:11px;padding:7px}
 }
-#trials{display:flex;gap:3px;margin:6px 0 11px;background:#020b117a;border-radius:10px;padding:3px}
-#trials button{flex:1;background:transparent;border-radius:7px;padding:7px 10px;font-size:12px;color:#c0d0d5}
+#trials{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:6px 0 11px;background:#020b117a;border-radius:10px;padding:3px}
+#trials button{grid-column:span 2;background:transparent;border-radius:7px;padding:7px 10px;font-size:12px;color:#c0d0d5}
 #trials button[aria-pressed=true]{background:#26675d;color:#eefff9}
 #trials button:hover{background:#306568}
 @media(max-width:620px),(max-height:530px){
  #trials{margin:4px 0 6px}#trials button{font-size:11px;padding:6px 5px}
+}
+
+#trials button:nth-child(n+4){grid-column:span 3}
+#axles{margin:0 0 12px;color:#cad9df;font-size:11px}
+#axles div{display:flex;justify-content:space-between}
+#brakeType{color:var(--gold)}
+#axleLoad{display:block;width:100%;height:5px;border:none;border-radius:4px;overflow:hidden;margin-top:5px;background:var(--gold)}
+#axleLoad::-webkit-progress-bar{background:var(--gold)}
+#axleLoad::-webkit-progress-value{background:#74dfc9}
+#axleLoad::-moz-progress-bar{background:#74dfc9}
+#touch #hand,#touch #pedal{font-size:11px}
+@media(max-width:620px),(max-height:530px){
+ #trials{margin:3px 0 6px}
+ #trials button{font-size:11px;padding:5px}
+ #axles{margin-bottom:7px;font-size:10px}
+ #touch:has(#hand:not([hidden])) button{width:min(44px,11vw)}
+}
+@media(max-height:500px){
+ #lab:not([hidden])~#mapKey{display:none}
+ #trials{grid-template-columns:repeat(5,auto)}
+ #trials button,#trials button:nth-child(n+4){grid-column:auto}
 }

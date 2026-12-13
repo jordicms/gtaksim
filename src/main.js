@@ -61,7 +61,7 @@ function quick(i,auto=false){
  shareLocation('vista',t.id)
  if(s.lab){
    $('toast').hidden=true;labUI.start(auto)
-   if(s.lab.mode==='cadena')cam=1
+   if(s.lab.mode==='cadena'||s.lab.mode==='derrape')cam=1
    return
  }
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(i+1)+' / '+trips.length)
@@ -217,7 +217,7 @@ function audio(){
 }
 function hud(){
  labUI.hud(flat)
- const p=s.player(),z=p[1],j=jobs[s.job],v=Math.abs(s.speed),rh=s.rhythm
+ const p=s.player(),z=p[1],j=jobs[s.job],v=s.lab?.speed??Math.abs(s.speed),rh=s.rhythm
  atlas.draw($('mini'))
  text('day',days[rh.day]);text('time',hhmm(s.time));text('sun',rh.light>.45?'☀':'☾')
  text('jobNo',j?'Misión 0'+(s.job+1)+'  ·  '+(s.step+1)+'/'+j.steps.length:'Paseo libre')
