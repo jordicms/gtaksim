@@ -10,6 +10,16 @@ Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye e
 2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
 3. Pulsa **M** para elegir entre 25 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
 
+## Entorno del Desert
+
+En **M → 21 → Viaje rápido** se pueden ver la nueva vegetación y el relieve. El terreno comparte una textura de variación generada al arrancar. Los árboles lejanos se agrupan por especie y sector. La representación cercana y la lejana se alternan para mantener una sola copa por árbol.
+
+Con `npm run measure` puedes repetir la ruta de carga y descarga. El campo `mb` suma los MiB de los búferes de geometría únicos e instancias presentes en la escena. La prueba usa un lienzo simulado y se ejecuta en Node sin WebGL. Para generar una comparativa sin conexión usa `node scripts/comparar.mjs CARPETA` con las parejas JPEG Old0.jpg y New0.jpg hasta Old8.jpg. Los encuadres, en orden, son Desert, Bartolo, Les Palmes, Montornés, Heliòpolis, Sant Tomàs a pie, el Refugi, Desert nocturno y Desert en Eco. Ajusta las horas y los textos de la tabla de escenas del script al cambiar la ruta.
+
+## Historial
+
+Usa `main` para la versión integrada. La etiqueta `v0.11.0` conserva la entrega de partida. Para recuperar el proyecto en una carpeta nueva desde la copia de Git usa `git clone Brisa.bundle juego-recuperado`. Entra en esa carpeta y ejecuta `npm ci` y `npm run check`. El archivo de respaldo contiene el historial hasta el momento en que se generó.
+
 ## Cambios de la 0.11
 
 - En **M → 11 · Heliòpolis → Viaje rápido** el coche arranca centrado en el carril. Se ha trabajado sobre unos 400 metros de la CV-1502. La sección incluye siete pasos de peatones de la cartografía que continúan sobre el carril bici, aceras, bandas de estacionamiento, bancos, farolas, pinos, palmeras y una parada. Las proporciones y la repetición del mobiliario son interpretaciones. Los cerramientos de este tramo son decorativos.

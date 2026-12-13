@@ -31,3 +31,10 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 ## Registro
 
 - Base importada y comprobada. El HTML del primer commit coincide byte a byte con la entrega 0.11 y pasan 48 pruebas. Las versiones antiguas permanecen fuera del repositorio.
+- Entorno de montaña. Incorporados pinos, frutales y matorral con geometría compartida, detalle de laderas por pendiente y altura y bruma ajustada. Verificados nueve encuadres con cámara y hora fijas, el viaje de Els Terrers al Desert y la conducción tras el cambio. Pasan 51 pruebas.
+- En la ruta de `npm run measure`, los búferes de geometría del Desert pasan de 110,72 a 78,18 MiB y los del Bartolo de 115,49 a 78,28 MiB. En Els Terrers se obtienen 86,90 MiB tanto en la ida como en la vuelta. La medición excluye texturas y otros costes de GPU. Queda por medir el tiempo de fotograma en equipos distintos.
+- La vegetación es una aproximación procedural. Las siluetas de planos cruzados se distinguen a corta distancia y faltan transiciones entre algunos suelos. La carretera y las laderas requieren revisión de pendientes.
+
+## Siguiente tramo
+
+Revisar el encuentro entre calzada, arcén y terreno en la carretera del Desert. Partir de M → 21 a las 10:25 y recorrer las primeras curvas en los dos sentidos. Localizar y corregir huecos, cambios bruscos de pendiente y cortes rectos entre materiales. Comprobar la altura de las ruedas respecto a la superficie, capturar el antes y el después y repetir en Eco. Después, volver a la costa y ampliar el tramo revisado de Heliòpolis con referencias de calle. Documentar las zonas sin evidencia suficiente.
