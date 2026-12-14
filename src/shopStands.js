@@ -1,4 +1,23 @@
-import {move,yaw} from './geo.js'
+import {move,yaw,segment} from './geo.js'
+
+// On Els Dolors, Bayer and Sant Tomàs surveying can split a continuous, almost
+// straight shopfront into slivers. Join those runs for the shop layout and
+// rendering only. Keep the surveyed polygon intact for navigation.
+const runs=new Map([[19743,[1,6,11]],[20745,[11,16,16]],[21858,[9,18,24]]])
+export function facadeBuilding(b,index){
+ const span=runs.get(index)
+ if(!span||!b)return b
+ const [from,to,count]=span,{p}=b
+ if(p.length!==count)return b
+ const a=p[from],end=p[to%count]
+ for(let j=from+1;j<to;j++)if(segment(...p[j],a,end).d>.14)return b
+ return {...b,p:[...p.slice(0,from+1),...p.slice(to)]}
+}
+export function shopMap(map){
+ const buildings=map.buildings.slice()
+ for(const bi of runs.keys())if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
+ return {...map,buildings}
+}
 
 // Low freestanding premises missing from the building extract. The local
 // origin is the centre of the public counter. Sizes are artistic estimates.
@@ -28,7 +47,7 @@ export const seatingDepth=.805
 export const seatingWidth=1.69
 export function tablePoints(map,row,u){
  const [bi,i,side]=row.wall
- const {p}=map.buildings[bi]||stalls[bi-map.buildings.length]
+ const {p}=facadeBuilding(map.buildings[bi],bi)||stalls[bi-map.buildings.length]
  const a=p[i],end=p[(i+1)%p.length]
  const a0=yaw(a,end)
  const corner=(k,s)=>move(row.p,a0,side*(u+k*seatingWidth/2),side*(seatingDepth+s*.354))

@@ -9,9 +9,9 @@ import {civicBlock,suspended,underMirador} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
 import {localPoint} from '../src/ratlla.js'
 import {laneWidth,inTown} from '../src/streets.js'
-import {design,shoreShops} from '../src/shopStyle.js'
+import {design,shoreShops,townShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
-import {stalls,terraceSigns,tablePoints} from '../src/shopStands.js'
+import {stalls,terraceSigns,tablePoints,shopMap} from '../src/shopStands.js'
 import {simulation} from '../src/sim.js'
 import {guide} from './directorio.mjs'
 import {connections} from './accesos.mjs'
@@ -162,7 +162,7 @@ function assign(g,items){
 }
 function cuts(e,locations){
  const len=e.len
- const widths=locations.map(({item})=>item.id==='4-bis-bistro'?4.46:({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>({'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -306,7 +306,8 @@ function furnish(map,rows,g){
  for(const row of rows){
    if(!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
-   if(thing.elevation>=0&&!shoreShops.includes(row.id)||row.wall[5]<1.31)continue
+   if(row.wall[5]<1.31)continue
+   if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    const left=width/2-1.11,y=height(...row.p)
    if(left<1.88||count<1)continue
@@ -362,6 +363,7 @@ function porches(map,rows,g){
 }
 
 export function shopWalks(map,items){
+ map=shopMap(map)
  const g=ground(map)
  const {used,unplaced}=assign(g,items.filter(t=>!(t.id in terraceSigns)&&!stalls.some(b=>b.id===t.id)))
  for(const [j,b] of stalls.entries()){
@@ -385,13 +387,17 @@ export function shopWalks(map,items){
      const counter=item.id==='jimena'||item.id==='kiosco-pizarro-playa'
      const view=onFoot(p,[e.nx,e.nz],hi-lo,counter?1.32:.28,item.id)
      if(!view){unplaced.push(item);continue}
-     const {walk,look}=view
+     const {walk}=view
+     // The hotel reception occupies the far end of the long wall along
+     // La Pau. Aim at the entrance without moving the pedestrian into traffic.
+     const focus=item.id==='hotel-canada'?move(p,yaw(e.a,e.b),2.85*e.side):p
+     const look=+yaw(walk,focus).toFixed(5)
      const point=park(view)
      const side=e.side
      const wall=[e.bi,e.i,side,lo,hi,reach(way)]
-     const {id,name,trade,sign}=item
+     const {id,name,trade,sign,alias}=item
      const address=item.address||way?.r.road.name||'Benicàssim'
-     rows.push({id,name,sign,trade,address,wall,p,point,walk,look})
+     rows.push({id,name,sign,alias,trade,address,wall,p,point,walk,look})
      surveyed.push({id,score:round(view.score),margin:round(view.margin),d:round(dist(p,item.p)),width:round(hi-lo),street:way?.r.road.name,p,walk,point,old:!!e.old})
    }
  }

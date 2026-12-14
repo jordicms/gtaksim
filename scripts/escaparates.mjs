@@ -43,7 +43,7 @@ async function check(touch){
  async function arrive(id){
    const t=commerce.find(t=>t.id===id)
    await page.waitForFunction(({id,name})=>document.querySelector('#load').hidden&&document.querySelector('#menu').hidden&&
-     new URLSearchParams(location.search).get('vista')===id&&document.querySelector('#street').textContent===name,{id,name:t.alias||t.name})
+     new URLSearchParams(location.search).get('vista')===id&&document.querySelector('#street').textContent===name,{id,name:t.shop.sign||t.name})
    assert.equal(await page.textContent('#gear'),'A pie')
    assert.equal(await page.textContent('#quality'),'Calidad '+mode.toLowerCase())
    await page.evaluate(()=>new Promise(resolve=>{
@@ -95,17 +95,17 @@ async function check(touch){
    const destination=commerce.find(t=>t.id===hits.at(-1))
    assert.ok(hits.length>1)
    await click('[data-gps="'+destination.id+'"]')
-   await page.waitForFunction(label=>document.querySelector('#jobName').textContent===label,destination.alias||destination.name)
+   await page.waitForFunction(label=>document.querySelector('#jobName').textContent===label,destination.shop.sign||destination.name)
    assert.match(await page.textContent('#meters'),/m$/)
    assert.equal(new URL(page.url()).searchParams.has('vista'),false)
    await snap('gps',true)
-   for(const key of ['mamma-luisa','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
+   for(const key of ['mamma-luisa','red-burger','casal-jove','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
      const id='local-'+key,t=commerce.find(t=>t.id===id)
      await open()
      await filter(t.group)
      await click('[data-vista="'+id+'"]')
      await arrive(id);await snap(key)
-     if(key==='mamma-luisa'||key==='bora-bora'){
+     if(key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'){
        await click('#clock');await page.fill('#hour','22:20');await click('#apply')
        await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
        await snap(key+'-noche')

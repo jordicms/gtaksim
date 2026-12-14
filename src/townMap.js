@@ -39,7 +39,7 @@ export function townMap(labels=[]){
      fill(color,x-12,y-11,w+24,h+22)
      fill('#152431',x,y,w,h)
    }
-   for(let id=0;id<28;id++){
+   for(let id=0;id<30;id++){
      const n=id<12?id%4:(id-12)%8
      const [u,v,width,height]=wallTile(id)
      c.save();c.translate(u,v);c.scale(width/384,height/384)
@@ -47,7 +47,28 @@ export function townMap(labels=[]){
      fill('#fffdf7',0,0,384,384)
      if(id===2)bricks('#dbb99c',['#fae3c2','#f9d8b8','#ffe5c8'])
      if(id===11)bricks('#bb8e6e',['#bd7548','#b86e40','#ce8754','#c77c4a'],7)
-     if(id<4||id>=8&&id<11){
+     if(id===28||id===29){
+       // White rendered houses in Els Dolors. A full-height balcony door
+       // alternates with smaller two-leaf windows and a roller blind.
+       const door=id===29,x=door?93:108,w=384-2*x,y=door?53:76,h=door?310:182
+       fill('#dad5c9',0,20,384,13)
+       fill('#f1ece2',0,18,384,8)
+       jamb(x,y,w,h,'#d7c8b3')
+       glass(x+5,y+5,w-10,h-10,'#192d36','#638087')
+       for(let j=0;j<20;j++){
+         if(j>4&&j<15)continue
+         fill(j%3?'#f7f0dd68':'#faf2d898',x+6+j*(w-12)/20,y+4,w/20,h-8)
+       }
+       fill('#615753',190,y,7,h)
+       fill('#e9e2d1',186,y,5,h)
+       if(door){
+         fill('#dedad0',x,y+54,w,7)
+         fill('#b4aca0',188,y+167,24,5)
+       }
+       slats(x,y,w,door?18:66,'#eee8dc',6)
+       fill('#a1947c',x-11,y+h+9,w+24,7)
+       fill('#f4ebdc',x-18,y+h+8,w+36,6)
+     }else if(id<4||id>=8&&id<11){
        const house=id>=8,dark=n===0||n===2
        const width=[145,224,234,184][n],x=192-width/2,y=house?92:59
        const height=house?151:n<2?286:187

@@ -8,7 +8,7 @@ import {streetGlow} from './lighting.js'
 import {retailBlocks,catalog} from './shops.js'
 import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
-import {courtyards} from './courtyards.js'
+import {courtyards,footwayEdges} from './courtyards.js'
 import {storefrontView} from './shopPaths.js'
 import {storefrontAtlas} from './windowArt.js'
 import {streetType,pavedLane} from './streets.js'
@@ -305,6 +305,9 @@ export function buildWorld(scene,map,height,props,options={}){
       strip(paint,across(d-.23),across(d+.23),3,0,.041,'#f3eddb')
     }
   }
+  const mapIndex=buildingIndex(obstacles)
+  const {fronts,buildings:volumes,labels}=retailBlocks(map,mapIndex)
+  if(town)footwayEdges(fronts,paving,strip)
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
@@ -335,12 +338,11 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   paving.flush(scene,tile,pave)
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
-  const wallMap=residentialAtlas(options.small),mapIndex=buildingIndex(obstacles)
+  const wallMap=residentialAtlas(options.small)
   if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex,outcrop})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  const {fronts,buildings:volumes,labels}=retailBlocks(map,mapIndex)
   const shopMap=storefrontAtlas(catalog,options.small)
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)

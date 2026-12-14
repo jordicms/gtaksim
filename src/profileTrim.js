@@ -1,4 +1,5 @@
-import {shoreShops} from './shopStyle.js'
+import {townTrim} from './oldTownShops.js'
+import {shoreShops,townShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -6,7 +7,7 @@ import {shoreTrim} from './shoreShops.js'
 export function profileTrim(store,block,width,h){
  const {id}=store
  const [back,,,stone]=store.palette
- const blockAt=(c,u,y,z,w,t,d,roll=0)=>block(c,(u/512-.5)*width,(1-y/256)*h,z,w/512*width,t/256*h,d,0,roll)
+ const blockAt=(c,u,y,z,w,t,d,roll=0,tilt=0)=>block(c,(u/512-.5)*width,(1-y/256)*h,z,w/512*width,t/256*h,d,tilt,roll)
  const white='#f9f2df',iron='#3a3632',gold='#c6a066'
  const front=id==='veintiseis'?'#ca887a':id==='la-taverna'?'#f7f3e8':id==='carmelitano'?'#e5d7b4':stone
  block(front,0,h*.5,.014,width-.006,h,.055)
@@ -18,7 +19,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(shoreShops.includes(id)){
+ if(townShops.includes(id)){
+   townTrim(store,blockAt,depth,width,h)
+ }else if(shoreShops.includes(id)){
    shoreTrim(store,blockAt,depth,width,h)
  }else if(id==='restaurante-azahar'){
    for(const x of [287,449])post(x,103)

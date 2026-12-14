@@ -2,6 +2,19 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,trades} from '../src/shopRoutes.js'
 
 const notes={
+ casal:['Ayuntamiento','https://ayto.benicassim.es/casal-jove/'],
+ also:['Also','https://www.alsorestaurant.com/'],
+ alsoMapa:['Ubicación','https://www.google.com/maps/search/?api=1&query=ALSO+Restaurant+Benic%C3%A0ssim'],
+ tecno:['Maxitiendas','https://maxitiendas.es/tienda/tecno-shop-benicasim'],
+ drogueria:['Páginas Amarillas','https://www.paginasamarillas.es/f/benicasim-benicassim/coloner_017782921_000000001.html'],
+ montgarri:['La Montgarri','https://es.restaurantguru.com/La-Piccolina-Benicasim-Benicassim'],
+ fiestas26:['Sant Antoni 2026','https://turismo.benicassim.es/wp-content/uploads/2026/01/Programa-de-Festes-Sant-Antoni-%C2%B426_web.pdf#page=40'],
+ petshop:['Natural Petshop','https://naturalpetshop.es/sobre-nosotros'],
+ india:['Guía municipal','https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=53'],
+ benitravel:['Benitravel','https://www.busqueda-local.es/benicassim/viajes-benitravel-aXX5gd.html'],
+ villaJuana:['Villa Juana','https://villa-juana.com/contacto/'],
+ villaJuanaMapa:['Ubicación','https://www.google.com/maps/search/?api=1&query=Villa+Juana+Benic%C3%A0ssim'],
+ fuentes:['Electricidad Fuentes','https://electricidadfuentes.es/contacto/'],
  argentina:['Xarxa Jove','https://xarxajove.info/es/mapa-de-recursos/espacios/albergue-juvenil-argentina-benicassim/'],
  paco:['El Rincón de Paco','https://www.cylex.es/benicassim/el-rinc%C3%B3n-de-paco-14341754.html'],
  botavara:['Ubicación en la playa','https://www.google.com/maps/search/?api=1&query=Botavara+Escuela+de+Vela+Benic%C3%A0ssim'],
@@ -64,6 +77,8 @@ export function guide(items,rows){
   }).map(([id,note])=>'| '+method[id]+' | '+note+' | '+items.filter(r=>r.via===id).length+' |'),
   '',
   'La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).',
+  '',
+  'En Sant Tomàs, 110, **Natural Petshop** es la tienda en línea de [Flora i Fauna](https://naturalpetshop.es/sobre-nosotros). En el 124, dos fichas sitúan una panadería en la misma dirección. Se dibuja un único bajo con el nombre de **Amori e Sapori** y se conserva la búsqueda de La Dolçoreta. En la plaça de l’Estació se puede buscar tanto **La Montgarri** como La Piccolina. Los enlaces anteriores siguen funcionando.',
   '',
   '## Vistas de calle',
   '',

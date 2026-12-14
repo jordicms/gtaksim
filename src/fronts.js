@@ -55,6 +55,9 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
      // Avoid projecting awnings into the traffic lane, even on one-way streets.
      const reach=Math.min(1.37,Math.max(0,d-q.width*.5-.24))
      const front={kind:q.kind,way:q.id,style,seed,side,reach}
+     // Distance from the façade to the near edge of the road. Unlike
+     // reach, this includes the public pavement and the parking bay.
+     if(inTown(mx,mz))front.curb=d-q.width*.5
      edges[i]=front
      // Keep street plaques off the wider shop bands where awnings project.
      if(!school&&!(length>3.5&&commercial)){
@@ -75,10 +78,10 @@ function layout(front,length,h){
  const {seed,style,kind}=front
  const levels=front.levels??Math.max(1,Math.round(h/3.1))
  const width=kind==='bayer'||kind==='cross'?3.09:kind==='avenue'?3.88:3.47
- const bays=Math.max(1,Math.round(length/width))
+ const bays=front.house==='mint'?6:Math.max(1,Math.round(length/width))
  const home=style==='portal'||style==='garage'
  const entrance=seed%2?0:bays-1
- const detail={clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
+ const detail={mint:[1,'#faf9ef'],ruby:[1,'#ffe9d0'],terra:[1,'#f1bd9b'],clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
  const upper=detail?.[0]??(['agueda','comba','promenade'].includes(kind)?2+seed%2:kind==='cross'?seed%3:seed%4)
  const tint=detail?.[1]??plaster[seed%(kind==='agueda'?5:plaster.length)]
  return {levels,bays,home,entrance,upper,tint}
@@ -101,7 +104,7 @@ export function measureFront(face,a,b,levels,height){
 }
 export function platePosition(front,length){
  const {bays,entrance}=layout(front,length)
- const bay=bays===2?1-entrance:Math.floor(bays/2)
+ const bay=front.house==='mint'?1:bays===2?1-entrance:Math.floor(bays/2)
  return {bay,t:(bay+.5)/bays}
 }
 // A street plaque on a single-storey premises needs a visible mounting.
@@ -118,7 +121,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  const {levels,bays,entrance,upper,tint}=layout(front,length,top-bottom)
  const old=front.kind==='bayer'||front.kind==='cross'||front.kind==='tomas'
  const shade=front.house
- const variant=shade==='brick'?12:shade==='classic'?18:shade==='convent'?20:shade==='slate'?22:
+ const variant=shade==='mint'?28:shade==='ruby'||shade==='brick'||shade==='terra'?12:shade==='classic'?18:shade==='convent'?20:shade==='slate'?22:
    shade==='rose'?14:shade==='white'?16:shade==='stone'?22:
    old&&upper===0?seed%5===0?14:18:old&&upper===1?16:upper===2?12:upper===3&&seed%3===0?22:-1
  // Local X increases towards the viewer's right for lettering on both sides.
@@ -136,7 +139,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  for(let floor=0;floor<levels;floor++){
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
    for(let j=0;j<bays;j++){
-     let id=variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
+     let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
      if(!floor){
        if(style==='school')id=11
        else if(front.stores)id=8+seed%3
@@ -177,7 +180,9 @@ export function joinery(writer,front,a,b,base,h){
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
  const hotel=['clay','balear','dune'].includes(front.house)
- const iron=hotel||front.stores?.some(t=>t.id==='belgica')?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338',cap='#f8edd6'
+ const mint=front.house==='mint'
+ const rail=mint?'#242724':front.house==='ruby'?'#9a2c28':front.house==='terra'?'#eee4d3':front.stores?.some(t=>t.id==='estanco-1')?'#342f31':null
+ const iron=rail||(hotel||front.stores?.some(t=>t.id==='belgica')?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338'),cap='#f8edd6'
  const bay=length/bays,level=h/levels
  slab(cap,0,h-.06,.09,length,.14,.24)
  if(style==='school')return
@@ -212,7 +217,7 @@ export function joinery(writer,front,a,b,base,h){
      slab('#3d3228',0,level-.037,.094,length,.026,.043)
      slab('#514536',0,level+.017,.094,length,.016,.034)
    }
-   if((seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+   if(!mint&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
      const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
      slab('#d7d4be',u,v,.142,.715,.481,.328)
      slab('#716f65',u+.075,v,.314,.394,.364,.044)
@@ -234,9 +239,9 @@ export function joinery(writer,front,a,b,base,h){
    }
    // Single wrought-iron balconies for the older houses, continuous ones
    // on wider fronts. Leave stretches of blank wall between the small bays.
-   const count=historic&&upper===0?bays:1
-   const width=count>1?bay*.706:length-.42
-   const n=Math.max(4,Math.ceil(width/.31))
+   const count=mint?2:historic&&upper===0?bays:1
+   const width=mint?bay*1.72:count>1?bay*.706:length-.42
+   const n=Math.max(4,Math.ceil(width/(mint?.184:.31)))
    const depth=Math.min(reach,hotel?1.06:upper?.77:.52)
    for(let j=0;j<count;j++){
      const x=length*((j+.5)/count-.5)
@@ -253,7 +258,7 @@ export function joinery(writer,front,a,b,base,h){
          for(const dy of [.31,.84])slab(iron,x+k*.39,y+dy,depth,.063,.071,.067)
        }
      }
-     if((seed+floor+j)%4===0){
+     if(!mint&&(seed+floor+j)%4===0){
        slab('#a75b3e',x+.14,y+.86,depth+.066,.76,.19,.19)
        slab('#4e7338',x+.14,y+1.001,depth+.06,.84,.16,.22)
        for(let k=-1;k<=1;k++)slab('#ce4d56',x+.14+k*.26,y+1.096,depth+.096,.127,.106,.123)

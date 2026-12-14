@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [489 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [490 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,20 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La primera revisión del municipio se amplía con los locales de Els Terrers en la iteración 18. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
+1. **Fachadas y comercios.** Tras Els Terrers, la revisión del centro recorre Sant Tomàs, Bayer, La Pau, Els Dolors y la plaça de l’Estació. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 19 · Los escaparates del casco · 14 de diciembre de 2026
+
+[Visita Els Dolors](https://jordicms.github.io/gtaksim/index.html?vista=local-red-burger), [sube por Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=local-el-lipizano) o [entra en Bayer](https://jordicms.github.io/gtaksim/index.html?vista=local-casal-jove).
+
+- Treinta diseños nuevos suman 48 alzados propios. Se han añadido focos, paños de ladrillo, balconadas, zócalos y relieves de los marcos. La galería **Brisa-Centro.html** permite comparar 32 vistas con la versión anterior.
+- El directorio incluye 490 locales y servicios, con 55 vistas de calle y 18 posiciones estimadas por tramo. Cambia la ubicación de varias puertas. El buscador conserva los nombres anteriores cuando dos fichas remiten a un único escaparate.
+- Las aceras se prolongan hasta las fachadas en 1.408 tramos. En tres inmuebles se agrupan los pequeños segmentos de un frente continuo. El cálculo de la ruta a pie conserva el contorno original de las fincas del mapa.
+- Se han superado las 278 pruebas y la verificación de los 440 sectores. Chrome ha completado las nueve comprobaciones de juego y la revisión sin conexión de la guía y los 32 pares de imágenes del centro.
 
 ## Iteración 18 · La Escuela de Vela y Els Terrers · 14 de diciembre de 2026
 

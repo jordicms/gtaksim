@@ -27,8 +27,8 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,66)
  assert.equal(fronts.size,1194)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1560)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),289)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1559)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),290)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),136)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{
@@ -43,7 +43,7 @@ test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y
  for(const t of trips.filter(t=>t.street))assert.equal(matchingTrips(Calles,t.name)[0],t.id)
 })
 test('Las placas, los portales y los balcones no pisan otras celdas del atlas',()=>{
- const tiles=[...Array.from({length:28},(_,i)=>wallTile(i)),...Array.from({length:96},(_,i)=>plateTile(i))]
+ const tiles=[...Array.from({length:30},(_,i)=>wallTile(i)),...Array.from({length:96},(_,i)=>plateTile(i))]
  for(const [i,[x,y,w,h]] of tiles.entries()){
    assert.ok(x>=0&&y>=0&&x+w<=atlasWidth&&y+h<=atlasHeight)
    for(const [a,b,c,d] of tiles.slice(0,i))assert.ok(x+w<=a||a+c<=x||y+h<=b||b+d<=y)

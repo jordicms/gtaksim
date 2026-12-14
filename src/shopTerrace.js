@@ -16,7 +16,8 @@ export function terrace(store,block,{width,h,height}){
  const apron=Math.min(store.reach,1.56)
  if(apron>.77&&(tables.length||onBeach||['hotel','restaurante','camping'].includes(store.trade))){
    const col=onBeach?'#dfd2b6':timber?'#d8bea0':'#c8beac'
-   block(col,0,.033,apron/2,width-.02,.185,apron)
+   // Carry the tile edge down through the sloping infill below it.
+   block(col,0,-.165,apron/2,width-.02,.581,apron)
    const pieces=Math.ceil(width/.69)
    for(let i=1;i<pieces;i++)block('#978e7c',(i/pieces-.5)*width,.126,apron/2,.014,.006,apron)
    for(let j=.52;j<apron;j+=.52)block('#a79989',0,.126,j,width-.04,.006,.014)

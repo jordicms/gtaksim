@@ -3,14 +3,17 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
-import {move,yaw,dist,buildingIndex} from '../src/geo.js'
+import {move,yaw,dist,buildingIndex,segment} from '../src/geo.js'
 import {shopWalks} from '../scripts/comercios.mjs'
 import {guide,source} from '../scripts/directorio.mjs'
 import {catalog,retailBlocks} from '../src/shops.js'
-import {tables,terraceSigns} from '../src/shopStands.js'
+import {footwayEdges} from '../src/courtyards.js'
+import {tables,terraceSigns,shopMap,facadeBuilding} from '../src/shopStands.js'
 import {commerce,trades,shopPin} from '../src/shopRoutes.js'
-import {tripGroups,matchingTrips} from '../src/trips.js'
-import {panels,paneTile,display,signTile,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
+import {elevationArt} from '../src/elevationArt.js'
+import {townTrim} from '../src/oldTownShops.js'
+import {panels,paneTile,display,signTile,townShops,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -79,6 +82,96 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
  }
  assert.deepEqual(corners,['mamma-luisa','mamma-luisa'])
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
+})
+test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
+ for(const [old,id,label] of [
+   ['natural-petshop','flora-i-fauna','Natural Petshop'],
+   ['la-dolcoreta','amori-e-sapori','La Dolçoreta'],
+   ['la-montgarri','la-piccolina','La Montgarri']
+ ]){
+   assert.deepEqual(matchingTrips(tripGroups.Todos,label),['local-'+id])
+   assert.equal(tripIndex('?vista=local-'+old),tripIndex('?vista=local-'+id))
+   assert.ok(tripIndex('?vista=local-'+id)>=0)
+ }
+ assert.equal(catalog.find(t=>t.id==='amori-e-sapori').trade,'panaderia')
+ assert.equal(catalog.find(t=>t.id==='nacher').trade,'drogueria')
+ assert.ok(matchingTrips(tripGroups.Tiendas,'drogueria').includes('local-nacher'))
+ assert.ok(matchingTrips(tripGroups.Servicios,'bayer 68').includes('local-casal-jove'))
+ assert.equal(catalog.find(t=>t.id==='taste-of-india').address,'Sant Tomàs, 6')
+})
+test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs y Els Dolors',()=>{
+ const row=id=>catalog.find(t=>t.id===id)
+ const work=shopMap(map)
+ const refs=[['red-burger',20745,11,16],['casal-jove',21665,0,16],['villa-juana',21755,1,4],
+   ['paquita-baier-59',21858,9,4],['el-patio-de-la-masia',21858,9,4],['taste-of-india',19743,1,3.7]]
+ for(const [id,b,i,width] of refs){
+   const {wall,p,walk}=row(id)
+   assert.deepEqual(wall.slice(0,2),[b,i])
+   assert.ok(wall[4]-wall[3]>=width,id)
+   if(b===21858)assert.ok(walk[0]>p[0],id)
+   if(b===21755||b===21665)assert.ok(walk[0]<p[0],id)
+ }
+ assert.equal(map.buildings[20745].p.length,16)
+ assert.equal(map.buildings[19743].p.length,11)
+ assert.equal(map.buildings[21858].p.length,24)
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[19743,20745,21858].map(i=>work.buildings[i]))
+ for(const i of [19743,20745,21858]){
+   const b=work.buildings[i]
+   assert.equal(facadeBuilding(b,i),b)
+   for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
+ }
+ const changed=structuredClone(map.buildings[20745])
+ changed.p[14][0]+=1
+ assert.equal(facadeBuilding(changed,20745),changed)
+})
+test('La acera mantiene la continuidad entre las terrazas del casco y la calzada',()=>{
+ const {fronts}=retailBlocks(map,solid)
+ const strips=new Map()
+ footwayEdges(fronts,null,(_,a,b,width,offset,y,color,extend)=>{
+   assert.ok(width>0&&y<0&&y>-.2&&Math.abs(offset)<width)
+   if(extend)strips.set(a,{width,offset,b})
+ })
+ const volumes=new Set()
+ let count=0,length=0,local=0
+ const checked=[]
+ for(const [b,faces] of fronts)for(const [i,f] of Object.entries(faces)){
+   if(f.way==null)continue
+   volumes.add(b)
+   const a=b.p[i],end=b.p[(Number(i)+1)%b.p.length]
+   count++;length+=dist(a,end)
+   if(!f.stores)continue
+   local+=f.stores.filter(t=>!t.corner).length
+   if(f.curb<=.25)continue
+   const strip=strips.get(a)
+   assert.ok(strip,f.stores[0].id)
+   assert.equal(strip.b,end)
+   assert.ok(f.side*strip.offset>0)
+   assert.ok(strip.width>=Math.min(9.5,f.curb))
+   checked.push(...f.stores.map(t=>t.id))
+ }
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1196,1559,'10351.92',290])
+ for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
+})
+test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
+ assert.equal(elevations.length,new Set(elevations).size)
+ for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
+ const canvas={save(){},restore(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
+ for(const id of townShops){
+   const ref=refs.find(t=>t.id===id)
+   assert.ok(ref.sources.some(t=>/^sv\d+$/.test(t)),id)
+   let letters=0,glass=0,parts=0
+   const c={...canvas,fillText(){letters++},fillRect(){if(c.globalCompositeOperation==='destination-out')glass++}}
+   elevationArt(c,id)
+   assert.ok(letters>0,id)
+   assert.ok(glass||id==='nacher',id)
+   const {wall}=catalog.find(t=>t.id===id)
+   townTrim({id},(color,x,y,z,w,h,d,...angles)=>{
+     assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
+     assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)
+     parts++
+   },Math.min(wall[5],1.48),wall[4]-wall[3],3.1)
+   assert.ok(parts>0,id)
+ }
 })
 test('Las doce familias de vivienda aparecen en el mapa y las celdas del atlas comercial no se solapan',()=>{
  const styles=new Set(map.buildings.map(({p:[p],h})=>skinStyle(p,h,p[0]>s.edge(p[1])-250)))

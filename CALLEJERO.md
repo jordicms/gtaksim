@@ -8,12 +8,12 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 |---|---:|---:|---:|---:|
 | [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 52 | 354 | 33 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
-| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 79 | 435 | 23 | 4 |
+| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 80 | 444 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 11 | 79 | 1 | 1 |
 | [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 185 | 1 | 2 |
 | [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 23 | 242 | 4 | 2 |
 | [Carrer Ramón Muntaner](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-ramon-muntaner) | 9 | 44 | 0 | 3 |
-| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 125 | 676 | 72 | 7 |
+| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 126 | 680 | 72 | 7 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
 | [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 23 | 173 | 6 | 1 |
@@ -65,7 +65,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 60 | 2 | 1 |
 | [Carrer del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-raim) | 3 | 67 | 0 | 1 |
 | [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 38 | 249 | 10 | 2 |
-| [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 120 | 677 | 13 | 5 |
+| [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 117 | 678 | 13 | 5 |
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 41 | 214 | 7 | 4 |

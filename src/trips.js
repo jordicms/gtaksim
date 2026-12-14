@@ -156,9 +156,15 @@ export function jump(s,t){
  }
  if(t.id==='impactos')s.impactTrial()
 }
+// Aliases preserve bookmarks after merging duplicate directory listings.
+const renamed=new Map([
+ ['local-natural-petshop','local-flora-i-fauna'],
+ ['local-la-dolcoreta','local-amori-e-sapori'],
+ ['local-la-montgarri','local-la-piccolina']
+])
 export function tripIndex(search){
  const key=new URLSearchParams(search).get('vista')
- return indexes.get(key)??-1
+ return indexes.get(renamed.get(key)||key)??-1
 }
 export function mapLink(params,s){
  const value=params.get('punto')||''

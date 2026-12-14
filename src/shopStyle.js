@@ -6,18 +6,31 @@ export const panels=['entrada','persiana','restaurante','bar','vino','cafe','pan
  'prensa','souvenir','hotel','banco','camping','ocio','academia','lavanderia','cortina','bodega',
  'terraza','francesa','celosia','madera','arcada','piedra','persiana-alta','luneta',
  'mesa','cajero','pizarra','taller','barista','gimnasio','bicis','ceramica','dulces','zapatos','prensa-local','arroz']
-export const tile=256,signHeight=48,columns=12,rows=5
+export const tile=256,signHeight=48,columns=16,rows=Math.ceil(panels.length/columns)
 export const width=tile*columns
 export const atlasSize=count=>[width,signStart+Math.ceil(count/columns)*signHeight]
 export const paneTile=n=>[n%columns*tile,Math.floor(n/columns)*tile,tile,tile]
 export const signTile=n=>[n%columns*tile,signStart+Math.floor(n/columns)*signHeight,tile,signHeight]
 export const shoreShops=['el-rincon-de-paco','rogesmar-av-ferrandis-salva','itinerantur',
   'albergue-argentina','belgica','botavara']
+export const townShops=['red-burger','casal-jove','hotel-canada','la-manduca','amori-e-sapori',
+ 'montesol','farmacia-alfredo-garcia','estanco-2','flora-i-fauna','coinbe',
+ 'estanco-1','la-cullereta','asoko','floristeria-isabel','el-lipizano',
+ 'taste-of-india','mena','vin-up','symple','avi',
+ 'nacher','villa-juana','benitravel','la-piccolina','tecno-shop',
+ 'coloma','monasteri-de-aleix','florencia','vacachopo','asmcasas']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops]
-const perRow=columns/2
-export const signStart=(rows+Math.ceil(elevations.length/perRow))*tile
-export const elevationTile=i=>[i%perRow*tile*2,(rows+Math.floor(i/perRow))*tile,tile*2,tile]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops]
+// Preserve the wide elevations at full resolution, then pack the smaller
+// town premises more closely. One material covers all three kinds of tile.
+const large=24,perRow=columns/2,compact=192
+const smallStart=(rows+large/perRow)*tile,across=Math.floor(width/(compact*2))
+export const signStart=smallStart+Math.ceil((elevations.length-large)/across)*compact
+export function elevationTile(i){
+ if(i<large)return [i%perRow*tile*2,(rows+Math.floor(i/perRow))*tile,tile*2,tile]
+ const j=i-large
+ return [j%across*compact*2,smallStart+Math.floor(j/across)*compact,compact*2,compact]
+}
 const ivory='#fff3d4',white='#fffcf4',ink='#252b30'
 const colors={
  azulejo:['#204764',ivory,'#a2ced0','#e8e1cb'],botella:['#173c36',ivory,'#b49763','#e8dcc5'],
@@ -41,7 +54,7 @@ const bands={
  moda:['blanco','rosa','negro','hierro','beige'],mercado:['mercado','azul','carmin','amarillo'],
  cafe:['cafe','marfil','tinto','botella','coral'],helados:['coral','mar','rosa','arena'],vino:['granate','tinto','botella'],
  panaderia:['cafe','marfil','cobre','albero'],pizza:['carmin','botella','granate'],oficina:['azul','blanco','hierro','mar','cielo'],
- farmacia:['verde'],clinica:['cielo','blanco','mar','lila'],optica:['azul','mar','pizarra'],belleza:['rosa','blanco','lila'],
+ farmacia:['verde'],clinica:['cielo','blanco','mar','lila'],optica:['azul','mar','pizarra'],drogueria:['granate','blanco'],belleza:['rosa','blanco','lila'],
  plantas:['botella','aceituna','verde'],fruta:['aceituna','mercado','albero'],hotel:['azulejo','cobre','cielo','marfil','blanco'],
  ferreteria:['amarillo','azul','hierro','naranja'],deporte:['azul','pizarra','mar','carmin'],motor:['hierro','azul','pizarra']
 }
@@ -50,6 +63,24 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'red-burger':['blanco','none','caps','mint'],
+ 'casal-jove':['azul','none','sans','brick'],
+ 'amori-e-sapori':['cafe','none','script','brick'],
+ 'montesol':['negro','linen','serif','balear'],
+ 'coinbe':['pizarra','none','sans','ruby'],
+ 'farmacia-alfredo-garcia':['verde','none','sans','ruby'],
+ 'estanco-1':['granate','none','caps','classic'],
+ 'estanco-2':['granate','none','caps','sand'],
+ 'taste-of-india':['cafe','none','serif','brick'],
+ 'flora-i-fauna':['verde','none','sans','brick'],
+ 'benitravel':['azulejo','none','lower','stone'],
+ 'nacher':['granate','none','serif','classic'],
+ 'el-lipizano':['granate','linen','serif','terra'],
+ 'asmcasas':['carmin','none','sans','clay'],
+ 'mena':['blanco','linen','serif','brick'],
+ 'villa-juana':['blanco','none','serif','white'],
+ 'la-piccolina':['beige','linen','script','brick'],
+ 'floristeria-isabel':['botella','none','serif','terra'],
  'el-rincon-de-paco':['carmin','none','sans','white'],
  'rogesmar-av-ferrandis-salva':['cielo','none','caps','white'],
  'itinerantur':['verde','none','sans','white'],
@@ -100,8 +131,8 @@ const tailored={
  'burger-king':['carmin','none','caps','sand'],
  'telepizza':['carmin','none','lower'],
  'repsol':['naranja','none','caps'],
- 'symple':['beige','linen','lower','brick'],
- 'asoko':['negro','none','thin','brick'],
+ 'symple':['beige','linen','lower','terra'],
+ 'asoko':['negro','none','thin','terra'],
  'lagarto-lagarto':['blanco','none','serif','classic'],
  'mone-co':['marfil','linen','serif','classic'],
  'avi':['hierro','none','caps','brick'],
@@ -116,7 +147,7 @@ const tailored={
  'banco-sabadell':['azul','none','lower'],
  'la-vina':['carmin','none','script','stone'],
  'hotel-canada':['negro','none','serif','brick'],
- 'la-cullereta':['botella','stripe','script'],
+ 'la-cullereta':['marfil','linen','script','slate'],
  'madre-superiora':['marfil','none','thin'],
  '4-bis-bistro':['negro','none','serif','brick'],
  'veintiseis':['rosa','none','script','classic'],
@@ -152,6 +183,7 @@ const tailored={
 // The first pane on either side of the door shows the business activity.
 // Adjacent panes can show seating, a service counter or its reception.
 const displays={
+ drogueria:['belleza','tienda'],
  restaurante:['mesa','terraza','arcada','restaurante'],bar:['pizarra','bar','terraza'],pizza:['pizza','mesa','arcada'],
  cafe:['cafe','barista','terraza'],helados:['helados','barista','terraza'],panaderia:['panaderia','cafe','panaderia'],
  vino:['vino','bodega','mesa'],moda:['moda','zapatos','cortina'],oficina:['oficina','estudio'],clinica:['clinica','cortina'],

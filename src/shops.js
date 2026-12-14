@@ -1,7 +1,7 @@
 import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
 import {frontages} from './fronts.js'
-import {stalls} from './shopStands.js'
+import {stalls,shopMap} from './shopStands.js'
 import {design} from './shopStyle.js'
 export {catalog}
 
@@ -9,6 +9,7 @@ export {catalog}
 // the right as seen from the pavement. The recipe is shared by the worker,
 // the standalone build and the server-side detail baker.
 export function retailBlocks(map,solid,labels=[]){
+ map=shopMap(map)
  const fronts=frontages(map,solid,labels)
  const buildings=map.buildings.concat(stalls)
  function attach(wall,style,corner=false){

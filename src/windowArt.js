@@ -453,7 +453,10 @@ export function storefrontAtlas(catalog,small=false){
      c.restore()
    }
    panels.forEach((name,i)=>paint(paneTile(i),()=>windowDisplay(c,name,i)))
-   elevations.forEach((id,i)=>paint(elevationTile(i),()=>elevationArt(c,id)))
+   elevations.forEach((id,i)=>{
+     const rect=elevationTile(i)
+     paint(rect,()=>{c.scale(rect[2]/512,rect[3]/256);elevationArt(c,id)})
+   })
    catalog.forEach((item,i)=>paint(signTile(i),()=>typeSign(c,item,design(item,i,catalog.length))))
  },width*scale,height*scale)
 }

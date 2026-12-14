@@ -3,7 +3,7 @@ import catalog from '../data/locales.json' with {type:'json'}
 
 export const trades={
  restaurante:'Restaurante',bar:'Bar y tapas',helados:'Heladería',cafe:'Cafetería',panaderia:'Panadería',pizza:'Pizzería',vino:'Vinos',
- optica:'Óptica',farmacia:'Farmacia y parafarmacia',clinica:'Salud',tienda:'Alimentación',mercado:'Supermercado',fruta:'Frutería',moda:'Moda y calzado',belleza:'Estética',peluqueria:'Peluquería',joyeria:'Joyería',
+ drogueria:'Droguería y perfumería',optica:'Óptica',farmacia:'Farmacia y parafarmacia',clinica:'Salud',tienda:'Alimentación',mercado:'Supermercado',fruta:'Frutería',moda:'Moda y calzado',belleza:'Estética',peluqueria:'Peluquería',joyeria:'Joyería',
  plantas:'Flores y jardín',libreria:'Librería y papelería',hogar:'Hogar',mascotas:'Mascotas',estudio:'Estudio',oficina:'Oficina',tecnologia:'Tecnología',deporte:'Deporte y ocio',motor:'Motor',ferreteria:'Ferretería y reformas',
  servicio:'Servicios',prensa:'Prensa y estanco',souvenir:'Regalos y bazar',hotel:'Hotel y hostal',banco:'Banco',camping:'Camping',ocio:'Ocio',academia:'Formación',lavanderia:'Lavandería'
 }
@@ -13,7 +13,7 @@ export const shopGroup=trade=>dine.has(trade)?'Comer':services.has(trade)?'Servi
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
  return {id:'local-'+id,name,walk,point,look,time:672,shop:row,group:shopGroup(trade),
-    detail:trades[trade]+' · '+address,alias:sign}
+    detail:trades[trade]+' · '+address,alias:[sign,row.alias].filter(Boolean).join(' ')}
 }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id,'es'))
 
 // The last section is stored separately so cars stop at the public road.

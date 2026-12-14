@@ -3,12 +3,46 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||vela||comercio?(vela?[
+const scenes=ratlla||interior||terrers||torreon||norte||casco||vela||comercio?(casco?[
+  ["local-red-burger","Los cinco ventanales y las dos balconadas de Els Dolors comparten ahora una sola fachada verde."],
+  ["local-casal-jove","El frente azul de Bayer, 68 tiene un banco de colores, una puerta gris y un aparcabicis."],
+  ["local-villa-juana","Las molduras arena y las jardineras de Villa Juana pasan a la esquina siguiente."],
+  ["local-paquita-baier-59","Paquita y El Patio de la Masía comparten el número 59 de la acera de los impares."],
+  ["local-la-piccolina","En la plaça de l’Estació, La Montgarri tiene una carta junto a la entrada."],
+  ["local-taste-of-india","Una franja de platos y los postes blancos distinguen la entrada de Taste of India."],
+  ["local-estanco-2","El friso granate y dorado recorre el bajo entre el expositor y el cajero."],
+  ["local-asmcasas","El portal de madera queda junto a la oficina en la casa roja de Sant Tomàs, 13."],
+  ["local-el-lipizano","La terraza del 15 mantiene un paso central entre las mesas."],
+  ["local-la-cullereta","Una cuchara y letras cursivas sobre fondo claro presiden el escaparate."],
+  ["local-symple","La pizarra en la calle y la franja de madera enmarcan la entrada."],
+  ["local-hotel-canada","La fachada de La Pau combina placa vertical, rejas de rombos y esferas de luz."],
+  ["local-mena","La baldosa blanca y la forja negra continúan por el chaflán que da a Sant Tomàs."],
+  ["local-vin-up","El toldo de tono verdoso cubre las botellas y la pizarra de vinos."],
+  ["local-floristeria-isabel","Las macetas de flores salen del escaparate a la calle."],
+  ["local-asoko","Bajo el toldo claro hay un friso oscuro y faroles detrás del cristal."],
+  ["local-nacher","El bajo de la droguería tiene una persiana granate junto al estudio de fotografía."],
+  ["local-avi","Los retratos ocupan el escaparate con un marco gris y verde lima."],
+  ["local-tecno-shop","El rótulo azul y las pantallas ocupan el número 54."],
+  ["local-florencia","Letras blancas sobre coral y una vitrina con helados detrás de las mesas."],
+  ["local-coloma","El toldo marfil separa la vitrina de la franja roja de Coloma."],
+  ["local-vacachopo","En el bajo rojo del 66 se distingue la pizarra con el menú."],
+  ["local-monasteri-de-aleix","Los perfiles negros y el rótulo crema enmarcan las barras y las tazas de café."],
+  ["local-la-manduca","Tres arcos de madera, macetas y un toldo claro acompañan las mesas."],
+  ["local-estanco-1","El rótulo del estanco deja sitio al portal vecino de color miel."],
+  ["local-coinbe","La inmobiliaria tiene anuncios junto a la puerta y barandillas en rojo."],
+  ["local-farmacia-alfredo-garcia","La cruz, las bandas de luz diagonal y la franja verde se ven al llegar a la farmacia."],
+  ["local-flora-i-fauna","Natural Petshop y Flora i Fauna comparten un solo escaparate verde."],
+  ["local-montesol","Las ventanas de cuadrícula y las lonas claras llegan hasta la terraza."],
+  ["local-benitravel","La agencia de viajes muestra destinos alrededor de un globo azul."],
+  ["local-amori-e-sapori","El escaparate del 124 se dedica al pan y los dulces bajo un único cartel."],
+  ["local-red-burger","La misma esquina de Els Dolors en calidad Eco.",true]
+]:vela?[
   ["escuela-de-vela","El paseo de madera cruza la arena junto a los catamaranes y la flota de vela ligera."],
   ["local-botavara","La barra queda entre dos terrazas de madera con mesas, sillas y sombrillas. El paso central lleva al mostrador."],
   ["local-el-rincon-de-paco","Una marquesina blanca recorre los dos negocios del 60. El letrero del bar va en rojo."],
@@ -224,12 +258,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
