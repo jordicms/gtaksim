@@ -139,11 +139,22 @@ export function elevation(map){
    for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)sum+=grid[j+b][i+a]*(b?1:2)*(a?1:2)
    return sum/160
  }))
- return desertProfile(map.roads||[],(x,z)=>{
+ const surface=(x,z)=>{
    const u=clamp((x+9100)/50,0,225.999),v=clamp((z+7050)/50,0,272.999)
    const i=Math.floor(u),j=Math.floor(v)
    const row=k=>smooth[k][i]*(1-u+i)+smooth[k][i+1]*(u-i)
-   const h=row(j)*(1-v+j)+row(j+1)*(v-j)
+   return row(j)*(1-v+j)+row(j+1)*(v-j)
+ }
+ // Restore the surveyed summit lost to the smoothed elevation grid. Taper
+ // the correction to zero well before the lower switchbacks and the CV-147.
+ const peak=map.sites?.[21]?.[1]
+ const lift=peak&&map.sites[21][0]==='el Bartolo'?730-surface(...peak):0
+ return desertProfile(map.roads||[],(x,z)=>{
+   let h=surface(x,z)
+   if(lift&&x< -4880&&z<160){
+     const u=clamp(1-Math.hypot(x-peak[0],z-peak[1])/440,0,1)
+     h=Math.min(730,h+lift*u*u*(3-2*u))
+   }
    const inland=Math.max(0,lineX(map.shore,z)-x-24)
    // Keep the seafront grade modest despite rooftops in the coarse surface model.
    const transition=clamp((inland-380)/510,0,1)

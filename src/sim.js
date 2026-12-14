@@ -127,6 +127,7 @@ export function simulation(map,notify=()=>{},records={}){
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
  const net=network(map,blocked)
+ const climbs=street?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const s={time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
@@ -171,7 +172,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  let labHeight,road
  function impactTrial(){
-  labHeight??=elevation(map)
+  labHeight??=street?.height||elevation(map)
   road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
   s.traffic.push(target)
@@ -312,6 +313,10 @@ export function simulation(map,notify=()=>{},records={}){
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
+  // Narrow roads near the summit cannot absorb a town's rush-hour traffic.
+  const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
+  const trafficLimit=climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
+  const walkerLimit=climb?3:party?40:r.beach||school?25:10
   s.traffic=s.traffic.filter(v=>dist(v.p,p)<225&&(!v.waiting||school||v.trial))
   if(!s.lab&&school&&s.traffic.length<38){
    for(const i of [4,5,8]){
@@ -326,8 +331,8 @@ export function simulation(map,notify=()=>{},records={}){
   }
   s.people=s.people.filter(v=>dist(v.p,p)<195)
   for(let i=0;!s.lab&&i<10;i++){
-   if(s.traffic.length<(school?38:r.light<.4?7:17))spawn(list)
-   if(s.people.length<(party?40:r.beach||school?25:10))spawn(list,true)
+   if(s.traffic.length<trafficLimit)spawn(list)
+   if(s.people.length<walkerLimit)spawn(list,true)
   }
   if(street){
     for(const w of s.crossers){
@@ -374,6 +379,7 @@ export function simulation(map,notify=()=>{},records={}){
    let speed=v.pace,remaining=Infinity
    if(!walk){
     if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
+    if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
     remaining=street?street.yieldDistance(v,walkers):stopDistance(lights,v,s.t)
     speed=Math.min(speed,Math.sqrt(9*remaining))
     const check=move(v.p,a,3.8)

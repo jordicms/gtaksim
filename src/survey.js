@@ -1,5 +1,7 @@
 import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
-import {lineX} from './geo.js'
+import {lineX,elevation,rect} from './geo.js'
+import {cross,towers} from './visits.js'
+import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
@@ -88,6 +90,11 @@ export function survey(map){
    }
    return gap
  }
- const town=townPlan(map,obstacles,parked)
- return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance,town}
+ const town=townPlan(map,obstacles,parked),height=elevation(map)
+ obstacles.push(...roadsideColliders(height.corridor))
+ if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){
+   obstacles.push({p:rect(...cross,3.9,3.9)})
+   for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})
+ }
+ return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance,town,height}
 }

@@ -2,13 +2,14 @@ import {landscape} from './terrain.js'
 import {woodland} from './forest.js'
 import {inPromenade} from './heliopolis.js'
 import {core} from './town.js'
+import {onSummit,desertSigns} from './visits.js'
 import * as T from 'three'
 import {Batch,box,tube,ball,Surface} from './art.js'
 import {dist,random,collides,segment} from './geo.js'
 import {SIZE} from './stream.js'
 const green={lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
-const manual=(x,z)=>inPromenade(x,z)||core(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
+const manual=(x,z)=>inPromenade(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
    float haze=smoothstep(83.,445.,vFogDepth);
@@ -74,7 +75,7 @@ export function region(map,height,solid,edge,props,soil){
     let color=green[k]||(height(u,v)>105?'#869061':dry[Math.floor(rng()*4)])
     if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
     // Bisect shared edges by their midpoint, including at a sector boundary.
-    const corridor=height.desert
+    const corridor=height.corridor
     if(corridor&&corridor.distance(u,v)<14){
       const center=pt(u,v)
       const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
@@ -88,7 +89,7 @@ export function region(map,height,solid,edge,props,soil){
         }else ground.tri(center,pt(...a),pt(...c),color)
       }
     }else ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
-    if(manual(u,v)||u>edge(v)-27)continue
+    if(manual(u,v)||desertSigns(u,v)||u>edge(v)-27)continue
     if(!k){
      if(props&&ornaments<21&&rng()<.066&&(alt>19||u< -280||v>1750)&&!solid(u,v,1.9)&&!roadAt(u,v,3)&&solid(u,v,13)){
       const plant=rng()>.3?'Olivo':'Cipres',scale=.82+rng()*.52
@@ -100,7 +101,7 @@ export function region(map,height,solid,edge,props,soil){
     const density={lawn:.14,patio:.05,forest:.21,wood:.45,orchard:.56,garden:.11,park:.22,scrub:.13,grass:.023}[k]
     if(!density||rng()>density)continue
     const tx=u+(k==='orchard'?0:rng()*4-2),tz=v+(k==='orchard'?0:rng()*4-2)
-    if(solid(tx,tz,1.4)||roadAt(tx,tz,1.8))continue
+    if(solid(tx,tz,1.4)||roadAt(tx,tz,1.8)||desertSigns(tx,tz))continue
     if(k==='lawn'||k==='patio'){
      if(ornaments<26){
       const shape=rng()>.4?props.Cipres:props.Olivo

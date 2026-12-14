@@ -18,7 +18,15 @@ export const trips=[
  {id:'plaza',name:'Plaça de la Constitució',detail:'Fuente y fachada de la iglesia',site:3,walk:[-979.36,-258.62],look:1.9,time:1035},
  {id:'bayer',name:'Carrer Bayer',detail:'Adoquines, balcones y pérgola',site:3,walk:[-906.6,-233.5],look:-.067,time:763},
  {id:'santa-agueda',name:'Carrer de Santa Àgueda',detail:'Viviendas y accesos en cuesta',point:[-1040.36,-527.94],time:902},
- {id:'estacion',name:'Estació de Benicàssim',detail:'Arco de ladrillo y vestíbulo',site:6,walk:[-1545.9,-21.5],look:-1.3,time:595}
+ {id:'estacion',name:'Estació de Benicàssim',detail:'Arco de ladrillo y vestíbulo',site:6,walk:[-1545.9,-21.5],look:-1.3,time:595},
+ {id:'montornes',name:'Montornés',detail:'Carrer Ample entre los pinos',site:16,time:965},
+ {id:'parreta',name:'La Parreta',detail:'Carrer del Riu Tajo y los jardines',site:18,time:915},
+ {id:'refugi',name:'El Refugi',detail:'Curva y muretes de les Creuetes',site:17,time:935},
+ {id:'horquilla',name:'Horquilla del Desert',detail:'Peralte y barrera de la CV-147',point:[-4344.52,-529.36],time:700},
+ {id:'cruce-bartolo',name:'Desvío al Bartolo',detail:'Encuentro de la pista y la CV-147',point:[-4702.83,747.94],time:675},
+ {id:'pista-bartolo',name:'Pista del Bartolo',detail:'Rampa de hormigón en la subida',point:[-5185.85,955.6],time:934},
+ {id:'cima',name:'Ermita de Sant Miquel',detail:'La cima del Bartolo y sus antenas',site:21,walk:[-5331.8,-291.9],look:-1.145,time:645},
+ {id:'cruz',name:'Creu del Bartolo',detail:'Explanada junto a la pista',point:[-5456.96,-8.11],walk:[-5462,-2],look:-1.78,time:615}
 ]
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}

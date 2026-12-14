@@ -1,4 +1,4 @@
-import {special} from './visits.js'
+import {special,summitBlock} from './visits.js'
 import {cladding,joinery} from './fronts.js'
 import {ShapeUtils,Vector2,Color} from 'three'
 import {random,dist,buildingIndex} from './geo.js'
@@ -120,7 +120,7 @@ export function details({group,seed}){
  return new Float32Array(result)
 }
 export function recipe(group,cx,cz,height,edge,survey){
- const buildings=group.filter(b=>!special(b)).map(b=>{
+ const buildings=group.filter(b=>!special(b)&&!summitBlock(b)).map(b=>{
    const {p,h,holes}=b,base=height(...p[0])
    const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
    const fronts=survey?.get(b)

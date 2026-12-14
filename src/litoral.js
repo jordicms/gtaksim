@@ -1,4 +1,5 @@
 import {contactPatch} from './art.js'
+import {suspension} from './suspension.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -115,9 +116,9 @@ export function crowd(scene,height,models,footHeight=()=>0){
  const cars=vehicles.map(name=>{
    const body=batch(name+'Chasis',112),far=batch(name+'Lejos',112)
    // Far assets are on a separate presentation layer and use the car origin.
+   const positions=['IF','DF','IT','DT'].map(s=>models.part(name+s).offset)
    const wheels=['IF','DF','IT','DT'].map(s=>batch(name+s,112))
-   const radius=models.part(name+'IF').offset.y
-   return {body,far,wheels,radius}
+   return {body,far,wheels,radius:positions[0].y,fit:suspension(origin,positions)}
  })
  const walkers=people.map(name=>({
    head:batch(name+'Cabeza',160),far:batch(name+'CabezaLejos',160),
@@ -135,12 +136,10 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const d=dist(p,v.p),model=cars[v.seed<.43?0:v.seed<.79?1:2]
    const color=v.parked?['#c8d0d5','#e9e9de','#555c66','#7e8d98','#30333a','#c7473a','#f7f5eb'][Math.floor(v.seed*59)%7]:
      paint[Math.floor(v.seed*59)%paint.length]
-   const matrix=base(v.p,v.a,.011)
-   if(v.pose){
-     origin.position.y=v.pose.y
-     origin.quaternion.copy(v.pose.q)
-     origin.updateMatrix()
-   }
+   const lift=model.fit(v.p,v.a,height,v.pose)
+   origin.scale.setScalar(1)
+   origin.updateMatrix()
+   const matrix=origin.matrix
    lights.v=v
    lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
@@ -152,7 +151,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    nearby.add(v)
    model.body(matrix,color,0,0,lights)
    for(let i=0;i<model.wheels.length;i++){
-     model.wheels[i](matrix,color,-(v.travelled||0)/model.radius,0,null,0,v.pose?.travel[i]||0)
+     model.wheels[i](matrix,color,-(v.travelled||0)/model.radius,0,null,0,lift[i])
    }
  }
  function walker(w,s,player=false){

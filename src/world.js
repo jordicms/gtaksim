@@ -1,4 +1,5 @@
 import {mountainPass} from './pass.js'
+import {highlands} from './summit.js'
 import {frontages,streetType} from './fronts.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
@@ -151,10 +152,11 @@ export function buildWorld(scene,map,height,props,options={}){
     s.quad(p(-extend,offset-w/2),p(l+extend,offset-w/2),p(l+extend,offset+w/2),p(-extend,offset+w/2),color,l/6,1)
   }
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
+  const corridor=height.corridor
   for(const road of map.roads){
-    if(height.desert?.route.has(road))continue
+    if(corridor?.route.has(road))continue
     const {w,p,walk}=road,kind=town&&streetType(road)
-    const entrance=height.desert&&road.kind==='service'&&p.some(a=>height.desert.distance(...a)<22)
+    const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
       if(!l)continue
@@ -167,10 +169,10 @@ export function buildWorld(scene,map,height,props,options={}){
         continue
       }
       if(road.id===95948733&&inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2))continue
-      const rural=height.desert&&Math.min(a[0],b[0])<-2400&&
-        (height.desert.distance(...a)<22||height.desert.distance(...b)<22||
-         height.desert.distance((a[0]+b[0])*.5,(a[1]+b[1])*.5)<22)
-      if(entrance||rural&&(walk||road.kind==='service')){
+      const rural=corridor&&Math.min(a[0],b[0])<-2380&&
+        (corridor.distance(...a)<22||corridor.distance(...b)<22||
+         corridor.distance((a[0]+b[0])*.5,(a[1]+b[1])*.5)<22)
+      if(entrance||rural){
         // Finer access roads follow the cut in both directions. Keep their
         // ends just below the main carriageway and avoid urban paving.
         const nx=-dz/l,nz=dx/l,steps=Math.ceil(l/1.65),bands=Math.ceil(w/1.6)
@@ -188,7 +190,7 @@ export function buildWorld(scene,map,height,props,options={}){
           const u=i/steps,t=(j/bands-.5)*w
           const x=a[0]+dx*u+(start[0]*(1-u)+end[0]*u)*t
           const z=a[1]+dz*u+(start[1]*(1-u)+end[1]*u)*t
-          return atGround(x,z,walk?-.084:height.desert.distance(x,z)<3.65?-.045:.012)
+          return atGround(x,z,walk?-.084:corridor.distance(x,z)<3.65?-.045:.012)
         }
         for(let i=0;i<steps;i++)for(let j=0;j<bands;j++){
           const points=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)]
@@ -292,7 +294,7 @@ export function buildWorld(scene,map,height,props,options={}){
   heliopolis({scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated})
   const roadSurface=tarmac()
   asphalt.flush(scene,null,roadSurface)
-  if(height.desert)mountainPass(scene,buildings,height.desert,roadSurface,batch)
+  if(corridor)mountainPass(scene,buildings,height,roadSurface)
   paint.flush(scene,grain('#e5e1d7',58),m=>planar(m,3))
   const tile=slabs(),pave=streetFinish(tile,'pavers',3.3)
   elevated.flush(scene,tile,m=>{
@@ -306,6 +308,7 @@ export function buildWorld(scene,map,height,props,options={}){
   paving.flush(scene,tile,pave)
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
   const wallMap=facade(),mapIndex=buildingIndex(obstacles)
+  if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))

@@ -7,8 +7,8 @@ import {litoral,crowd,vehicles} from '../src/litoral.js'
 
 const raw=readFileSync('assets/Litoral.glb')
 const models=await litoral(Uint8Array.from(raw).buffer)
-function fixture(){
- const scene=new Scene(), render=crowd(scene,()=>0,models)
+function fixture(height=()=>0){
+ const scene=new Scene(), render=crowd(scene,height,models)
  const car={p:[0,-4],seed:.14,v:6,a:0,travelled:0}
  const state={player:()=>[0,0],traffic:[car],people:[],extras:[],rhythm:{light:1,party:false},event:'',t:0,foot:null}
  const mesh=k=>scene.getObjectByName(k)
@@ -97,5 +97,25 @@ test('Los dos niveles de cabeza conservan el pivote y los gestos se animan en re
    assert.equal(mesh(key).count,0)
    assert.ok(matrix(far).elements[13]>1.28)
    assert.equal(mesh('Contacto').count,1)
+ }
+})
+
+test('Los tres turismos siguen la rampa y el peralte con las cuatro ruedas, también al cambiar de detalle',()=>{
+ const height=(x,z)=>15+x*.053-z*.19
+ const {car,matrix,draw}=fixture(height)
+ for(const [name,seed] of [['Cala',.3],['Serra',.65],['Pinar',.85]]){
+   car.seed=seed;car.a=.35;car.p=[-7,5];draw()
+   const body=matrix(name+'Chasis')
+   const [e,f,g]=[body.elements[1],body.elements[5],body.elements[9]]
+   assert.ok(f<1&&Math.abs(g)>.1)
+   for(const w of ['IF','DF','IT','DT']){
+     const m=matrix(name+w).elements
+     const r=models.part(name+w).offset.y
+     const [x,y,z]=[12,13,14].map(i=>m[i]-r*m[i-8])
+     assert.ok(Math.abs(y-height(x,z))<.005)
+   }
+   car.p=[-75,5];draw()
+   const far=matrix(name+'Lejos').elements
+   assert.deepEqual([far[1],far[5],far[9]],[e,f,g])
  }
 })

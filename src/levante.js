@@ -1,4 +1,5 @@
 import {bodyDamage} from './impactView.js'
+import {suspension} from './suspension.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
@@ -50,31 +51,12 @@ export async function levante(bytes){
   return {root,body,paint,glass,update,cockpit,fragments}
 }
 
-// Fit a plane to the four actual contact patches. The remaining twist is
-// absorbed at each wheel instead of banking the whole chassis on one bump.
 export function tyreContact(root){
  const hubs=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Suspension_'+id).position)
- const radius=hubs[0].y,base=hubs[2].z-hubs[0].z,track=hubs[1].x-hubs[0].x
- const levels=new Float64Array(4)
- return ([x,z],a,height,pose)=>{
-   if(pose){
-     root.position.set(x,pose.y,z)
-     root.quaternion.copy(pose.q)
-     for(let i=0;i<4;i++)hubs[i].y=radius+pose.travel[i]
-     return
-   }
-   const c=Math.cos(a),s=Math.sin(a)
-   for(let i=0;i<4;i++){
-     const h=hubs[i]
-     levels[i]=height(x+c*h.x-s*h.z,z+s*h.x+c*h.z)
-   }
-   const [fl,fr,rl,rr]=levels
-   const rise=(fl+fr-rl-rr)/(2*base),bank=(fr+rr-fl-rl)/(2*track)
-   const pitch=Math.atan(rise),roll=Math.atan(bank*Math.cos(pitch))
-   root.rotation.set(pitch,-a,roll,'YXZ')
-   root.position.set(x,(fl+fr+rl+rr)*.25+rise*(hubs[0].z+hubs[2].z)*.5+.004,z)
-   const twist=T.MathUtils.clamp((fl+rr-fr-rl)*.25,-.11,.11)
-   for(let i=0;i<4;i++)hubs[i].y=radius+(i===0||i===3?twist:-twist)
+ const fit=suspension(root,hubs),radius=hubs[0].y
+ return (p,a,height,pose)=>{
+   const lift=fit(p,a,height,pose)
+   for(let i=0;i<4;i++)hubs[i].y=radius+lift[i]
  }
 }
 
