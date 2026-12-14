@@ -1,4 +1,5 @@
 import {bindProp} from './impactView.js'
+import {skyDome} from './sky.js'
 import * as T from 'three'
 import {random} from './geo.js'
 export const {sin,cos,PI}=Math
@@ -106,9 +107,9 @@ export class Surface{
     const col=new T.Color(shade)
     for(let i=0;i<3;i++){this.colors.push(col.r,col.g,col.b);this.uv.push(...uv[i])}
   }
-  quad(a,b,c,d,shade,w=1,h=1){
-    this.tri(a,b,c,shade,[[0,0],[w,0],[w,h]])
-    this.tri(a,c,d,shade,[[0,0],[w,h],[0,h]])
+  quad(a,b,c,d,shade,w=1,h=1,v=0){
+    this.tri(a,b,c,shade,[[0,v],[w,v],[w,v+h]])
+    this.tri(a,c,d,shade,[[0,v],[w,v+h],[0,v+h]])
   }
   geometry(){
     const g=new T.BufferGeometry()
@@ -130,28 +131,8 @@ export function label(scene,value,x,y,z,angle,w,h,bg='#15474a',fg='#ffffff'){
   const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,side:T.DoubleSide}))
   mesh.position.set(x,y,z);mesh.rotation.y=angle;scene.add(mesh)
 }
-export function sky(scene,rng,tiles){
-  const dome=new T.Mesh(new T.SphereGeometry(4800,48,32),new T.ShaderMaterial({
-    side:T.BackSide,depthWrite:false,uniforms:{day:{value:1},gold:{value:0},sunDir:{value:new T.Vector3()}},
-    vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec3 v;uniform float day;uniform float gold;uniform vec3 sunDir;
-    float hash(vec2 p){return fract(sin(dot(p,vec2(71.3,96.7)))*4375.5);}
-    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-    void main(){vec3 d=normalize(v);float h=max(d.y,0.);
-    vec3 col=mix(vec3(1.,.90,.73),vec3(.49,.705,.865),smoothstep(-.04,.22,h));
-    col=mix(col,vec3(.094,.32,.557),pow(h,.68));
-    vec2 p=d.xz/(.055+h)*vec2(1.7,2.4);
-    float n=noise(p)*.58+noise(p*2.6)*.27+noise(p*6.)*.11+noise(p*17.)*.04;
-    col=mix(col,vec3(1.,.98,.93),smoothstep(.49,.78,n)*.69*smoothstep(.02,.13,h));
-    col+=vec3(.57,.4,.19)*pow(max(0.,dot(d,sunDir)),10.);
-    col=mix(col,vec3(1.,.53,.34),gold*.91*exp(-h*7.));
-    float star=step(.998,hash(floor(d.xy*600.)))*smoothstep(.05,.4,h);
-    vec3 night=mix(vec3(.21,.17,.35),vec3(.035,.07,.17),smoothstep(.0,.32,h))+star;
-    gl_FragColor=vec4(mix(night,col,day),1.);
-    gl_FragColor=sRGBTransferEOTF(gl_FragColor);
-    #include <colorspace_fragment>
-    }`
-  }))
+export function sky(scene,rng,tiles,soil){
+  const dome=skyDome(soil)
   dome.renderOrder=-10;scene.add(dome)
   if(!tiles)for(let k=0;k<3;k++){
     const land=new Surface()

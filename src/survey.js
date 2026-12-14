@@ -90,11 +90,16 @@ export function survey(map){
    }
    return gap
  }
+ return {road,x,pos,angle,runs,marks,coastMarks,pavement,yieldDistance,...inlandPlan(map,obstacles,parked)}
+}
+
+// Switching the fictional promenade must not remove inland fixtures or barriers.
+export function inlandPlan(map,obstacles=[],parked=[]){
  const town=townPlan(map,obstacles,parked),height=elevation(map)
  obstacles.push(...roadsideColliders(height.corridor))
  if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){
    obstacles.push({p:rect(...cross,3.9,3.9)})
    for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})
  }
- return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance,town,height}
+ return {obstacles,parked,town,height}
 }

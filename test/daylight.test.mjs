@@ -1,0 +1,121 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync as read} from 'node:fs'
+import * as T from 'three'
+import {atmosphere,updateSky,sunlight,anchorShadow} from '../src/sky.js'
+import {reflections,streetGlow} from '../src/lighting.js'
+import {shoreGeometry,wavePixels} from '../src/water.js'
+import {lineX} from '../src/geo.js'
+import {rhythm} from '../src/sim.js'
+
+const {shore}=JSON.parse(read('data/benicassim.json'))
+const edge=z=>lineX(shore,z)
+test('Cielo, luz de relleno y dirección de las sombras durante las 24 horas',()=>{
+ const sky=atmosphere(),sun=new T.DirectionalLight(),fill=new T.HemisphereLight()
+ const previous=new T.Vector3()
+ for(let minute=0;minute<=1440;minute++){
+   const {h,light}=rhythm(minute)
+   updateSky(sky,h,light,minute)
+   sunlight(sky,sun,fill,-5330,728,-293)
+   assert.equal(sky.time.value,minute)
+   for(const v of [sky.sunDir.value,sky.moonDir.value])assert.ok(Math.abs(v.length()-1)<1e-6)
+   for(const c of [sun.color,fill.color,fill.groundColor,sky.skyEdge.value,sky.skyTop.value]){
+     assert.ok(c.toArray().every(n=>Number.isFinite(n)&&n>=0))
+   }
+   assert.ok(Number.isFinite(sun.intensity)&&sun.intensity>=0)
+   const source=sun.position.clone().sub(sun.target.position).normalize()
+   assert.ok(source.dot(sky.sunDir.value)>.99999||source.dot(sky.moonDir.value)>.99999)
+   if(minute===420)assert.ok(sky.gold.value>.8&&sky.sunDir.value.x>0)
+   if(minute===800)assert.ok(sky.gold.value<.05&&source.y>.8)
+   if(minute===1220)assert.ok(sky.gold.value>.7&&sky.sunDir.value.x<0)
+   if(minute>0)assert.ok(previous.distanceTo(sky.sunDir.value)<.009)
+   previous.copy(sky.sunDir.value)
+ }
+})
+test('Las traslaciones inferiores a un texel no arrastran las sombras',()=>{
+ const light=new T.DirectionalLight(),dir=new T.Vector3(.49,.73,-.46).normalize()
+ Object.assign(light.shadow.camera,{left:-36,right:36})
+ light.shadow.mapSize.set(2048,2048)
+ const east=new T.Vector3(dir.z,0,-dir.x).normalize()
+ const pitch=72/2048
+ anchorShadow(light,dir,-4668,430,778)
+ const here=light.target.position.clone()
+ const f=here.dot(east)/pitch
+ assert.ok(Math.abs(f-Math.round(f))<1e-8)
+ for(const [step,expected] of [[.45,0],[.52,1],[-1.11,-1]]){
+   const q=here.clone().addScaledVector(east,step*pitch)
+   anchorShadow(light,dir,...q.toArray())
+   assert.ok(Math.abs(light.target.position.clone().sub(here).dot(east)/pitch-expected)<1e-8)
+ }
+})
+test('El reflejo cambia al mover el coche, saltar de hora y volver de Eco, sin mezclar caras',()=>{
+ const scene=new T.Scene(),sky=atmosphere(),frames=[]
+ const dome=new T.Mesh(new T.SphereGeometry(),new T.ShaderMaterial({uniforms:sky}));scene.add(dome)
+ const environment={cube:{value:null},strength:{value:0},night:{value:0}}
+ const world={environment,dome,stream:{stats:()=>({revision:1}),reflections:()=>{}}}
+ const car={paint:new T.MeshStandardMaterial(),glass:new T.MeshStandardMaterial(),root:new T.Group()}
+ const original=new T.WebGLRenderTarget(1,1)
+ let target=original,face
+ const renderer={
+   coordinateSystem:T.WebGLCoordinateSystem,xr:{enabled:false},shadowMap:{autoUpdate:true},
+   getRenderTarget:()=>target,getActiveCubeFace:()=>0,getActiveMipmapLevel:()=>0,
+   setRenderTarget:(t,f)=>{target=t;face=f},
+   render:()=>{
+     assert.notEqual(environment.cube.value,target.texture)
+     assert.equal(renderer.shadowMap.autoUpdate,false)
+     assert.equal(!!renderer.shadowMap.needsUpdate,[0,12,18].includes(frames.length))
+     renderer.shadowMap.needsUpdate=false
+     frames.push(face)
+   }
+ }
+ const draw=reflections(scene,renderer,car,world)
+ updateSky(sky,10,1,0);draw(true,1,0)
+ const first=environment.cube.value
+ assert.deepEqual(frames,[0,1,2,3,4,5])
+ car.root.position.x=4
+ for(let i=1;i<=5;i++){
+   draw(true,1,i/10)
+   assert.equal(environment.cube.value,first)
+   assert.equal(target,original)
+ }
+ draw(true,1,.6)
+ assert.notEqual(environment.cube.value,first)
+ assert.equal(frames.length,12)
+ updateSky(sky,18,1,.61);draw(true,1,.61)
+ assert.equal(frames.length,18)
+ draw(false,1,.62);assert.equal(environment.strength.value,0)
+ draw(true,1,.63);assert.equal(environment.strength.value,1)
+ assert.equal(frames.length,24)
+ assert.equal(renderer.shadowMap.autoUpdate,true)
+ assert.equal(target,original)
+})
+test('Las luces lejanas se quedan en la calle al cambiar el origen y se apagan de día',()=>{
+ const {update,uniforms:{lampMap,lampOrigin,lampStrength}}=streetGlow([[-862,36,-169,'tomas']])
+ const sample=(x,z)=>lampMap.value.image.data[(x-lampOrigin.value.x)+256*(z-lampOrigin.value.y)]
+ update(-862,-169,1);const peak=sample(-862,-169)
+ assert.ok(peak>210&&sample(-862,-181)===0)
+ update(-832,-141,1);assert.equal(sample(-862,-169),peak)
+ update(-832,-141,0);assert.equal(lampStrength.value,0)
+ update(-5347,-301,1);assert.ok(lampMap.value.image.data.every(v=>v===0))
+})
+test('El mar y la arena comparten todos los quiebros del litoral, también en los espigones',()=>{
+ const {sea,beach}=shoreGeometry(edge,shore)
+ const points=new Map()
+ for(let i=0;i<sea.p.length;i+=18){
+   points.set(sea.p[i+2],sea.p[i]+3)
+   points.set(sea.p[i+17],sea.p[i+15]+3)
+ }
+ for(const [x,z] of shore)assert.ok(Math.abs(points.get(z)-x)<.001,'costa en '+z)
+ for(let i=0;i<beach.p.length;i+=36){
+   assert.ok(Math.abs(points.get(beach.p[i+2])-beach.p[i]-23)<.001)
+   assert.ok(Math.abs(points.get(beach.p[i+8])-beach.p[i+6]+.23)<.001)
+ }
+ assert.ok(sea.p.every(Number.isFinite)&&beach.p.every(Number.isFinite))
+ assert.ok(Math.max(...Array.from(points.keys()))>=11500)
+ const data=wavePixels()
+ assert.deepEqual(data,wavePixels())
+ for(let i=0;i<3;i++){
+   const channel=data.filter((_,k)=>k%4===i)
+   assert.ok(Math.max(...channel)-Math.min(...channel)>150)
+ }
+})

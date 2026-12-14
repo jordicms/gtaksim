@@ -16,7 +16,7 @@ export function relief(data,w,h,gain){
  }
  return bytes
 }
-export function stoneMaterial(map,kind){
+export function stoneMaterial(map,kind,glow){
  const {width:w,height:h}=map.image
  const image=map.image.getContext('2d').getImageData(0,0,w,h)
  const road=kind==='road'
@@ -27,9 +27,23 @@ export function stoneMaterial(map,kind){
  normals.needsUpdate=true
  const mat=new T.MeshStandardMaterial({map,normalMap:normals,roughness:.89,metalness:0,
    vertexColors:true,side:T.DoubleSide})
- mat.customProgramCacheKey=()=>kind
+ mat.customProgramCacheKey=()=>kind+(glow?'-lamps':'')
  mat.onBeforeCompile=shader=>{
    const header=road?'varying float lateral;':''
+   if(glow){
+     Object.assign(shader.uniforms,glow.uniforms)
+     shader.vertexShader='varying vec2 roadMetrical;\n'+shader.vertexShader.replace(
+       '#include <begin_vertex>','#include <begin_vertex>\n roadMetrical=position.xz;')
+     shader.fragmentShader='varying vec2 roadMetrical;uniform sampler2D lampMap;uniform vec2 lampOrigin;uniform float lampStrength;\n'+shader.fragmentShader
+       .replace('#include <emissivemap_fragment>',`
+         #include <emissivemap_fragment>
+         vec2 localUV=(roadMetrical-lampOrigin)/256.;
+         float d=length(vViewPosition);
+         float pool=texture2D(lampMap,localUV).r*lampStrength;
+         pool*=smoothstep(5.,19.,d)*(1.-smoothstep(78.,103.,d));
+         totalEmissiveRadiance+=diffuseColor.rgb*pool*vec3(.72,.415,.179);
+       `)
+   }
    if(road)shader.vertexShader='attribute float across; varying float lateral;\n'+shader.vertexShader.replace(
      '#include <begin_vertex>','#include <begin_vertex>\n lateral=across;')
    shader.fragmentShader=header+'\n'+shader.fragmentShader
@@ -53,8 +67,8 @@ export function stoneMaterial(map,kind){
  return mat
 }
 
-export function streetFinish(map,kind,scale){
- const mat=stoneMaterial(map,kind)
+export function streetFinish(map,kind,scale,glow){
+ const mat=stoneMaterial(map,kind,glow)
  return mesh=>{
    const {position,uv}=mesh.geometry.attributes
    const across=new Float32Array(uv.count)

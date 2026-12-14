@@ -2,12 +2,13 @@ import {effects,skidMarks} from './impactView.js'
 import {tyreContact} from './levante.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
+import {updateSky,sunlight} from './sky.js'
 import {footHeight} from './paseo.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
 import {buildWorld} from './world.js'
 import {contactShadow} from './actors.js'
-import {diff,move,sin,cos,PI} from './sim.js'
+import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
 export function createView(canvas,map,s,mobile,car,models,options){
@@ -20,7 +21,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=map.street?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const placeCar=tyreContact(car.root)
  scene.add(car.root)
@@ -53,7 +54,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
  const reflectionsAt=reflections(scene,renderer,car,world)
- const haze=new T.Color('#e6eef1'),dark=new T.Color('#1a2039'),dusk=new T.Color('#ffd6b0')
+ const atmosphere=world.dome.material.uniforms
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
    range=high?450:260
@@ -89,32 +90,23 @@ export function createView(canvas,map,s,mobile,car,models,options){
  }
  function draw(dt,mode,orbit,lift){
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
-   world.stream.update(...p,range>300)
+   world.stream.update(...p,range>300,s.time)
    const ground=height(...p)
-   const warm=clamp(1-Math.min(Math.abs(h-7.3),Math.abs(h-19.8))/2.8,0,1)
-   const {dome,ocean,clubs}=world
-   if(world.mountains)world.mountains.material.color.setScalar(.52+light*.48)
-   dome.material.uniforms.day.value=light;dome.material.uniforms.gold.value=warm
-   ocean.material.uniforms.time.value=s.t;ocean.material.uniforms.day.value=light
+   const {dome,clubs}=world
+   if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
+   updateSky(atmosphere,h,light,s.t)
+   sunlight(atmosphere,sun,fill,p[0],ground,p[1])
    const mountains=T.MathUtils.smoothstep(ground,38,132)
    scene.fog.density=(range<300?.0056:.00345)*(1.-.56*mountains)
-   scene.fog.color.copy(dark).lerp(haze,light).lerp(dusk,warm*light*.63).multiplyScalar(1.-.41*mountains)
-   const solar=clamp((h-6)/15.5,0,1)*PI
-   const dir=dome.material.uniforms.sunDir.value
-   dir.set(cos(solar),.16+sin(solar)*.99,.31-.12*sin(solar)).normalize()
-   sun.position.copy(dir).multiplyScalar(98).add(sun.target.position.set(p[0],ground,p[1]))
-   sun.intensity=.14+light*(2.56+warm*.20)
-   sun.color.setRGB(1,.903-.28*warm,.743-.418*warm)
-   fill.intensity=.42+light*1.39
-   fill.color.setRGB(.25+.44*light+.10*warm*light,.37+.45*light,1.-.19*warm*light)
-   fill.groundColor.setRGB(.20+.49*light,.19+.39*light,.31+.16*light)
+   scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
    head.intensity=s.foot?0:(1-light)*192
    const inside=mode===3&&!s.foot
    car.update(dt,s,light,inside)
    car.fragments(scene,s,height)
    world.windows.value=1-light
    world.signals(s.t,light)
-   world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')
+   const lamp=T.MathUtils.smoothstep(1-light,.12,.88)
+   world.lampMat.color.setRGB(.89+1.88*lamp,.82+1.02*lamp,.66+.31*lamp)
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
    const pose=s.lab?.pose
    placeCar(s.car,s.foot?s.parkAngle:a,height,pose)
@@ -177,6 +169,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
      m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range)
      if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
    }
+   for(const time of world.breezes)time.value=s.t
+   world.glow.update(x,z,1-light)
    nightLights(camera,1-light,range>300)
    reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)

@@ -58,7 +58,7 @@ export function blockStream(scene,buildings,build,zones){
    }
    queue.sort((a,b)=>a.d-b.d)
  }
- function update(x,z,high){
+ function update(x,z,high,time=0){
    const r=high?ranges.high:ranges.eco
    if(high!==quality||Math.hypot(x-lastX,z-lastZ)>24){
      schedule(x,z,r)
@@ -88,10 +88,13 @@ export function blockStream(scene,buildings,build,zones){
      c.work?.update(d,r)
      c.root.visible=d<=r.draw
      if(!c.root.visible)continue
+     c.root.userData.setMinute?.(time)
+     c.root.userData.updateTrees?.(x,z,r.detail,r.draw)
      for(const m of c.root.children){
        if(!m.isInstancedMesh)continue
        const flora=m.userData.vegetation
        if(flora){
+         if(flora==='managed'){m.visible=m.count>0;continue}
          const near=d<r.detail
          m.visible=flora==='all'||(flora==='near'?near:!near)
          continue

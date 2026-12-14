@@ -1,5 +1,5 @@
-import {landscape} from './terrain.js'
-import {woodland} from './forest.js'
+import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {woodland,species} from './forest.js'
 import {inPromenade} from './heliopolis.js'
 import {core} from './town.js'
 import {onSummit,desertSigns} from './visits.js'
@@ -12,17 +12,18 @@ const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 const manual=(x,z)=>inPromenade(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
-   float haze=smoothstep(83.,445.,vFogDepth);
-   vec3 hillTint=fogColor*vec3(.53,.69,.78);
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze*.36);
+   float haze=1.-exp(-.00065*max(vFogDepth-42.,0.));
+   vec3 hillTint=fogColor*vec3(.73,.84,.93);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
  `)
 }
 export function region(map,height,solid,edge,props,soil){
- const trees=woodland(terrainFog)
+ const trees=woodland(terrainFog,props)
+ const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -36,10 +37,16 @@ export function region(map,height,solid,edge,props,soil){
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)
  for(const r of map.roads)for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],w=r.w/2
-  cover([a,b],w+3,cell=>cell.roads.push([a,b,w]))
+  cover([a,b],w+9,cell=>cell.roads.push([a,b,w]))
  }
  for(const [k,p]of [...(map.walls||[]),...(map.tracks||[]),...(map.borders||[])])for(let i=1;i<p.length;i++){
   const a=p[i-1],b=p[i],n=Math.ceil(dist(a,b)/7)
+  if(k==='river'){
+    // A seasonal channel follows the actual facets, even where it crosses
+    // a steep hairpin. Include the same overlap as other terrain markings.
+    cover([a,b],5,cell=>cell.rivers.push([a,b]))
+    continue
+  }
   const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
@@ -47,26 +54,44 @@ export function region(map,height,solid,edge,props,soil){
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
   const ground=new Surface(),forest=trees(root)
-  const detail=new Batch({add(m){m.userData.vegetation='near';root.add(m)}},1e8)
+  const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
   function kindAt(x,z){
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
   const roadAt=(x,z,margin)=>cell.roads.some(([a,b,w])=>segment(x,z,a,b).d<w+margin)
-  const pt=(x,z)=>{x=Math.min(x,edge(z)-21);return [x,height(x,z)-.23,z]}
+  const grid=new Map()
+  const pt=(x,z)=>{
+    const key=x*100000+z
+    let p=grid.get(key)
+    if(!p){
+      x=Math.min(x,edge(z)-21)
+      p=[x,height(x,z)-.23,z]
+      grid.set(key,p)
+    }
+    return p
+  }
   function tree(x,z,h,k){
-   const y=height(x,z)-.25
-   const dense=ornaments<32&&props&&k!=='scrub'
-   if(dense){
-    const usePine=k!=='orchard'&&props.Pino&&(ornaments<16&&rng()<.54||rng()>=.34)
-    const kind=usePine?'Pino':k==='orchard'||rng()>.48?'Olivo':'Cipres'
-    const size=h*(usePine?1:kind==='Olivo'?.28:.18)
-    // Each detailed tree has a lower-cost replacement in the same sector.
-    detail.add(props[kind],0xffffff,x,y,z,size*.94,size,size*.94,rng()*6)
-    ornaments++
+   if(manual(x,z)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   const rural=k==='forest'||k==='wood'
+   const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
+    rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
+   const type=species[kind]
+   let width=.83+rng()*.18
+   // Keep the entire crown outside a facade. Low foliage also needs to
+   // clear the running surface. Narrow the canopy in a confined garden.
+   const clear=()=>{
+     const r=type.radius*width*h
+     return !solid(x,z,r+.12)&&!roadAt(x,z,Math.max(.34,r))&&
+       !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
+      (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   forest.add(x,y,z,h,k,dense)
+   if(!clear()){
+     width*=.71
+     if(!clear())return
+   }
+   forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width)
   }
   for(let z=cz;z<cz+SIZE;z+=6){
    const right=Math.min(cx+SIZE,Math.max(edge(z),edge(z+6))-21)
@@ -91,30 +116,32 @@ export function region(map,height,solid,edge,props,soil){
     }else ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     if(manual(u,v)||desertSigns(u,v)||u>edge(v)-27)continue
     if(!k){
-     if(props&&ornaments<21&&rng()<.066&&(alt>19||u< -280||v>1750)&&!solid(u,v,1.9)&&!roadAt(u,v,3)&&solid(u,v,13)){
-      const plant=rng()>.3?'Olivo':'Cipres',scale=.82+rng()*.52
-      foliage.add(props[plant],0xffffff,u,alt-.24,v,scale,scale,scale,rng()*6)
+     if(ornaments<21&&rng()<.066&&(alt>19||u< -280||v>1750)&&solid(u,v,13)){
+      tree(u,v,3.8+rng()*2.2,'garden')
       ornaments++
      }
      continue
     }
-    const density={lawn:.14,patio:.05,forest:.21,wood:.45,orchard:.56,garden:.11,park:.22,scrub:.13,grass:.023}[k]
+    const wild=k==='forest'||k==='wood'||k==='scrub'
+    const roadside=wild&&corridor&&corridor.distance(u,v)<21
+    if(roadside&&shrubs()<.71){
+      const size=.47+shrubs()*.85
+      for(let j=0;j<3;j++)tree(u+shrubs()*4-2,v+shrubs()*4-2,size*(.67+.55*shrubs()),'scrub')
+    }
+    const density={lawn:.14,patio:.05,forest:.28,wood:.45,orchard:.56,garden:.11,park:.22,scrub:.235,grass:.023}[k]
     if(!density||rng()>density)continue
     const tx=u+(k==='orchard'?0:rng()*4-2),tz=v+(k==='orchard'?0:rng()*4-2)
-    if(solid(tx,tz,1.4)||roadAt(tx,tz,1.8)||desertSigns(tx,tz))continue
     if(k==='lawn'||k==='patio'){
      if(ornaments<26){
-      const shape=rng()>.4?props.Cipres:props.Olivo
-      const scale=.97+rng()*.49
-      foliage.add(shape,0xffffff,tx,height(tx,tz)-.19,tz,scale,scale,scale,rng()*6)
+      tree(tx,tz,3.78+rng()*2.6,k)
       ornaments++
      }
      continue
     }
-    if(k==='forest'||k==='wood'||k==='scrub'){
+    if(wild){
      const angle=tx*2.15+tz*3.4
      const ox=tx+Math.cos(angle)*2.1,oz=tz+Math.sin(angle)*2.1
-     if(!roadAt(ox,oz,.8)&&!solid(ox,oz,.75))forest.add(ox,height(ox,oz)-.18,oz,1.15+.56*Math.sin(ox*5),'scrub',false)
+     tree(ox,oz,1.15+.56*Math.sin(ox*5),'scrub')
     }
     tree(tx,tz,k==='orchard'?3.76:k==='scrub'?1.5+rng():4.5+rng()*4.6,k)
    }
@@ -128,8 +155,7 @@ export function region(map,height,solid,edge,props,soil){
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
-   }else if(k==='river')bar('#a59478',-.131,.08,4.7)
-   else if(!manual(x,z)&&!roadAt(x,z,-.75)){
+   }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
@@ -179,14 +205,15 @@ export function region(map,height,solid,edge,props,soil){
     }
    }
   }
-  forest.flush();detail.flush()
+  forest.flush()
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
+   if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE)
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length)return
+   if(!cell.zones.length&&!cell.rivers.length)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -199,6 +226,13 @@ export function region(map,height,solid,edge,props,soil){
     ctx.fillStyle=green[k];ctx.beginPath()
     for(const [x,z] of p)ctx.lineTo(x,z)
     ctx.closePath();ctx.fill()
+   }
+   if(cell.rivers.length){
+     ctx.beginPath();ctx.lineCap='round'
+     for(const [a,b] of cell.rivers){ctx.moveTo(...a);ctx.lineTo(...b)}
+     for(const [width,color] of [[4.7,'#c7b58d'],[2.62,'#af987b'],[.93,'#96836a']]){
+       ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+     }
    }
    const cover=new T.CanvasTexture(canvas)
    cover.colorSpace=T.SRGBColorSpace;cover.flipY=false

@@ -7,7 +7,7 @@ import {sidePoint} from './desert.js'
 
 // The five cadastral solids are retained for collision. Their visual counterparts
 // are the chapel, utility sheds and the platform under the summit cross.
-export function highlands({scene,map,buildings,height,props,plants,solid}){
+export function highlands({scene,map,buildings,height,props,plants,solid,outcrop}){
  const {profiles}=height.corridor
  const desert=profiles[0],bartolo=profiles.find(p=>p.kind==='bartolo')
  if(!bartolo)return
@@ -167,18 +167,6 @@ export function highlands({scene,map,buildings,height,props,plants,solid}){
    if(!r.p.some(([u,v])=>Math.abs(u-x)<120&&Math.abs(v-z)<120))return true
    return nearRoad([r],x,z).d>r.w*.5+margin
  })
- const outcrop=new T.IcosahedronGeometry(1,1)
- const pos=outcrop.attributes.position
- const facets=[]
- for(let i=0;i<pos.count;i++){
-   const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
-   const size=1+.088*Math.cos(8*x+7*y+5*z)+.073*Math.sin(11*x-8*z)
-   pos.setXYZ(i,x*size+y*.21,(y>.35?.37+(y-.35)*.52:y)*size,z*size)
-   const t=.74+.13*y+.105*Math.cos(y*14+x*7+z*2)
-   facets.push(t,.91*t,.82*t)
- }
- outcrop.setAttribute('color',new T.Float32BufferAttribute(facets,3))
- outcrop.computeVertexNormals()
  const rock=(x,z,size)=>{
    const y=height(x,z)
    batch.add(outcrop,rng()<.5?'#d1b195':'#b09f89',x,y-.23,z,size,1.37*size,.9*size,rng()*6,rng()*.63,.32)

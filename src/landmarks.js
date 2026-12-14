@@ -3,7 +3,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {visits} from './visits.js'
 import {random} from './geo.js'
 const PI=Math.PI, cream='#f7e9ca',milk='#fff8e9',ochre='#d89961',tile='#b55335',iron='#293f43',glass='#244352',sky='#74969b',wood='#714334',stone='#c8ad87'
-export function model(id){
+const bellTower=[-6.06,18.96,8.93],handShape=new T.BoxGeometry()
+export function model(id,liveClock=false){
  const parts=[],rng=random(67+id),finishes=[]
  function put(g,c,x,y,z,ry=0,rx=0,rz=0){
   if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
@@ -208,7 +209,7 @@ export function model(id){
   for(const s of [-1,1])b(milk,4.32*s,15.56,12.8,9.46,.44,1.54,0,0,-s*.349)
   gate(0,12.81,3.35,5.32);arch(0,5.29,13.02,1.94,cream);windowAt(0,11.58,12.78,2.01,2.6)
   b(iron,0,18,12.64,.15,2.01,.16);b(iron,0,18.25,12.64,1,.15,.16)
-  const x=-6.06,z=8.93
+  const [x,,z]=bellTower
   b('#d99e6e',x,10.11,z,4.51,20.36,4.51)
   for(let y of [10.38,14.4,17.69,20.23,24.25,24.72])b(trim,x,y,z,5.06,.33,5.06)
   b(brick,x,22.17,z,4.38,4,4.38)
@@ -220,8 +221,10 @@ export function model(id){
    for(const k of [-1,1])face(trim,k*1.78,22.21,2.23,.37,3.87,.33)
    for(const [c,r,d] of [[iron,1.13,2.26],[milk,1.01,2.33]])cyl(c,x+u*d,18.96,z+v*d,r,.096,r,32,a,PI/2)
    for(let i=0;i<12;i++)face(iron,.85*Math.sin(i*PI/6),18.96+.85*Math.cos(i*PI/6),2.394,.082,.14,.034)
-   face(iron,0,19.29,2.43,.075,.68,.038)
-   face(iron,.23,18.96,2.43,.56,.09,.04)
+   if(!liveClock){
+     face(iron,0,19.29,2.43,.075,.68,.038)
+     face(iron,.23,18.96,2.43,.56,.09,.04)
+   }
   }
   cyl(brick,x,25.89,z,1.85,2.24,1.64,8)
   cyl(slate,x,28,z,2.12,2.31,.13,8)
@@ -238,10 +241,42 @@ export function model(id){
  m.name=visits[id][0];m.receiveShadow=m.castShadow=true
  return m
 }
+// One instanced draw for the eight hands. Only update when the HUD minute
+// changes, including when a jump loads the church with the day already set.
+export function clockHands(x,y,z,rotation){
+ const hands=new T.InstancedMesh(handShape,new T.MeshLambertMaterial({color:iron}),8)
+ hands.name='Rellotge de Sant Tomàs'
+ const origin=new T.Vector3(...bellTower).applyAxisAngle(new T.Vector3(0,1,0),rotation).add(new T.Vector3(x,y,z))
+ const pose=new T.Object3D()
+ let last=-1
+ function setMinute(time){
+   const minute=Math.floor(time)%720
+   if(last===minute)return
+   last=minute
+   for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+     const angle=2*PI*minute/(k?60:720)
+     pose.rotation.set(0,rotation+j*PI/2,-angle,'YXZ')
+     pose.position.copy(origin)
+     pose.translateZ(k?2.48:2.43)
+     pose.translateY(k?.337:.216)
+     pose.scale.set(k?.076:.098,k?.76:.53,.036)
+     pose.updateMatrix()
+     hands.setMatrixAt(j*2+k,pose.matrix)
+   }
+   hands.instanceMatrix.needsUpdate=true
+ }
+ setMinute(0)
+ return {hands,setMinute}
+}
+
 export function landmarks(root,cx,cz,size,height,materials){
  visits.forEach(([, [x,z],a],i)=>{
   if(x>=cx&&x<cx+size&&z>=cz&&z<cz+size){
-   const m=model(i)
+   const m=model(i,i===5)
+   if(i===5){
+     const {hands,setMinute}=clockHands(x,height(x,z),z,a)
+     root.add(hands);root.userData.setMinute=setMinute
+   }
    if(materials)m.material.onBeforeCompile=materials.monument
    m.geometry.rotateY(a).translate(x,height(x,z),z)
    root.add(m)

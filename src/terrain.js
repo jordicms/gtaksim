@@ -46,17 +46,75 @@ export function landscape(shader,soil,backdrop=false){
     float upland=smoothstep(43.,127.,locationM.y);
     vec3 grove=texture2D(soilDetail,field*.0023).rgb;
     vec3 clumps=texture2D(soilDetail,field*.0261).rgb;
-    float patchTone=grove.r*.56+grove.g*.21+clumps.r*.23;
-    float rock=smoothstep(.35,.68,incline+.52*(patchTone-.45)+.20*(clumps.g-.5));
-    vec3 green=mix(vec3(.054,.103,.057),vec3(.245,.263,.102),smoothstep(.26,.69,patchTone));
-    vec3 ridge=mix(green,vec3(.39,.306,.211),rock);
-    float detail=1.+.62*(clumps.g-.5)+.46*(clumps.b-.5);
-    diffuseColor.rgb=mix(diffuseColor.rgb,ridge*detail,upland*${backdrop?'1.':'.61'});
-    diffuseColor.rgb*=1.+(.16+.48*upland)*(clumps.r-.5);
+    vec2 stratum=field+locationM.y*vec2(.21,-.19);
+    vec3 chips=texture2D(soilDetail,stratum*.133).rgb;
+    vec3 fissure=texture2D(soilDetail,vec2(field.x*.76+field.y*.69,locationM.y)*.129).rgb;
+    chips=mix(chips,fissure,.67*smoothstep(.22,.62,incline));
+    float patchTone=grove.r*.54+grove.g*.20+clumps.r*.26;
+    float rock=smoothstep(.31,.67,incline+.54*(patchTone-.46)+.34*(clumps.g-.5)+.24*(chips.r-.5));
+    vec3 green=mix(vec3(.046,.089,.036),vec3(.26,.231,.086),smoothstep(.275,.68,patchTone));
+    float bed=sin(locationM.y*10.+chips.r*8.+clumps.g*11.+field.x*.76);
+    vec3 sandstone=mix(vec3(.194,.127,.075),vec3(.49,.397,.281),smoothstep(.2,.8,chips.r*.7+clumps.g*.3));
+    sandstone*=.94+.115*bed*(1.-smoothstep(20.,90.,vFogDepth))+.42*(chips.b-.5);
+    vec3 ridge=mix(green,sandstone,rock);
+    float detail=1.+.67*(clumps.g-.5)+.42*(clumps.b-.5)+.64*(chips.g-.5);
+    // Beyond the streamed trees, carry the darker canopy down the slope
+    // using the same metre-scale noise on both the near and far terrain.
+    vec3 stand=texture2D(soilDetail,field*.0057+grove.rg*.065).rgb;
+    float remote=smoothstep(155.,404.,vFogDepth);
+    float canopy=smoothstep(.32,.68,stand.g*.54+stand.r*.26+clumps.r*.2);
+    float forest=canopy*remote*(1.-rock*.79);
+    ridge=mix(ridge,vec3(.034,.083,.045)*(1.+.83*(stand.b-.5)),forest);
+    float shade=1.-.28*forest;
+    diffuseColor.rgb=mix(diffuseColor.rgb,ridge*detail*shade,upland*${backdrop?'1.':'.79'});
+    diffuseColor.rgb*=1.+(.17+.54*upland)*(clumps.r-.5)+.26*(chips.b-.5);
    `)
    .replace('#include <fog_fragment>',`
-    float mist=1.-exp(-.00058*max(vFogDepth-42.,0.));
-    vec3 scatter=fogColor*vec3(.68,.81,.94);
+    float mist=1.-exp(-.00053*max(vFogDepth-42.,0.));
+    vec3 scatter=fogColor*vec3(.78,.89,.98);
     gl_FragColor.rgb=mix(gl_FragColor.rgb,scatter,mist*.93);
    `)
+}
+
+// Sample the rendered facets, not the underlying height function. On steep
+// cuts the two can differ by a metre between grid vertices.
+export function terrainBed(x,z,point,corridor){
+ const u=Math.floor(x/6)*6,v=Math.floor(z/6)*6
+ const y=(a,b)=>point(a,b)[1]
+ if(!corridor||corridor.distance(u+3,v+3)>=14){
+   const f=(x-u)/6,g=(z-v)/6,a=y(u,v),b=y(u+6,v+6)
+   const c=f>g?y(u+6,v):y(u,v+6)
+   return a*(1-Math.max(f,g))+b*Math.min(f,g)+c*Math.abs(f-g)
+ }
+ const dx=x-u-3,dz=z-v-3,d=Math.max(Math.abs(dx),Math.abs(dz))
+ const center=y(u+3,v+3)
+ if(!d)return center
+ const vertical=Math.abs(dx)>Math.abs(dz)
+ const mx=vertical?u+3+Math.sign(dx)*3:u+3
+ const mz=vertical?v+3:v+3+Math.sign(dz)*3
+ const t=.5+.5*(vertical?dz:dx)/d
+ const end=k=>y(mx+(vertical?0:k),mz+(vertical?k:0))
+ let edge
+ if(corridor.distance(mx,mz)<11){
+   const w=Math.abs(t*2-1)
+   edge=end(0)*(1-w)+end(t<.5?-3:3)*w
+ }else edge=end(-3)*(1-t)+end(3)*t
+ return center+(edge-center)*d/3
+}
+
+// Smooth the normals shared by terrain triangles while keeping parcel colors
+// and UV seams independent. Only inland sectors have an appreciable grade.
+export function smoothSlope(g,x,z,size){
+ const {position,normal}=g.attributes,n=size/3+1
+ const sums=new Float32Array(n*n*3)
+ const index=i=>3*(Math.round((position.getX(i)-x)/3)+n*Math.round((position.getZ(i)-z)/3))
+ for(let i=0;i<position.count;i++){
+   const j=index(i)
+   sums[j]+=normal.getX(i);sums[j+1]+=normal.getY(i);sums[j+2]+=normal.getZ(i)
+ }
+ for(let i=0;i<position.count;i++){
+   const j=index(i),u=sums[j],v=sums[j+1],w=sums[j+2]
+   const l=Math.sqrt(u*u+v*v+w*w)||1
+   normal.setXYZ(i,u/l,v/l,w/l)
+ }
 }

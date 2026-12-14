@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
-import {bayWidth,station} from './town.js'
+import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
 // crossings flush and add the parking strip on the correct side only.
@@ -62,12 +62,11 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
      for(const y of [.22,.97,1.13,h-.39])add(tube,'#344140',x,z,y,.14,.103,.14)
      add(tube,iron,x,z,h-.28,.25,.075,.25)
      for(const u of [-1,1])for(const v of [-1,1])block(iron,x+u*.154,z+v*.154,h,.031,.54,.031)
-     block('#efd9ad',x,z,h,.28,.46,.28)
+     // The shared luminous insert sits between the four iron uprights.
      add(cone,iron,x,z,h+.37,.37,.31,.37)
      add(ball,iron,x,z,h+.55,.062,.1,.062)
-   }else if(round)add(ball,'#fff2dc',x,z,h,.225,.245,.225)
-   else block('#595b5e',x,z,h+.061,.65,.124,.36)
-   lights.push(pt(x,z,h-.04))
+   }else if(!round)block('#595b5e',x,z,h+.061,.65,.124,.36)
+   lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  function tree(x,z,kind){
    const scale=kind==='bayer'?.67:kind==='comba'?.83:1
@@ -99,29 +98,29 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
  square([-963,-236],[-960,-262.6],13.4,'#eadac0')
  square([-990.6,-259.5],[-975.4,-258.2],10,'#ecddc6')
  square([-915.1,-226],[-918.4,-257.4],16.8,'#dfd6c2')
- for(const [x,z] of [[-987.5,-257.6],[-987.1,-261],[-981.8,-257.1],[-981.4,-260.5]]){
+ for(const [x,z] of plaza.palms){
    palm(x,z,6.85+rng()*2.2)
    block('#a57460',x,z,-.042,1.38,.127,1.38,-.09)
    add(stamp,0xffffff,x,z,.04,3.8,1,3.8)
  }
- for(const [x,z,a] of [[-985,-255.72,PI-.09],[-984.6,-262.35,-.09],[-965,-244,PI/2],[-964.5,-255,PI/2],[-920,-256.4,-.23],[-912.2,-246,-PI/2]]){
+ for(const [x,z,a] of plaza.benches){
    add(props.Banco,0xffffff,x,z,.029,1,1,1,a)
  }
- for(const [x,z] of [[-981.4,-255.3],[-988.45,-262.7],[-965.75,-257],[-912.85,-237.9]])lamp(x,z,'tomas')
+ for(const [x,z] of plaza.lamps)lamp(x,z,'tomas')
  // Stone basin and curved tile back at the western fountain.
+ const [fx,fz]=plaza.fountain
  for(let i=-7;i<=7;i++){
-   const a=i*.14,x=-992.4+.98*Math.cos(a),z=-259.6+2.73*Math.sin(a)
+   const a=i*.14,x=fx-1.55+.98*Math.cos(a),z=fz+2.73*Math.sin(a)
    const y=1.38+.53*Math.cos(a*2)
    block('#c8c0ab',x,z,y/2,.27,y,.43,0)
    block('#647e88',x+.066,z,y-.19,.28,.11,.44,0)
    block(white,x,z,y+.025,.35,.08,.44,0)
  }
- block('#c4b8a0',-990.85,-259.6,.33,1.14,.72,4.14)
- block('#6a9c9b',-990.84,-259.6,.72,.92,.032,3.86)
- for(const z of [-260.6,-259.6,-258.6])add(tube,bronze,-991.15,z,1.15,.048,.42,.048,0,0,PI/2)
+ block('#c4b8a0',fx,fz,.33,1.14,.72,4.14)
+ block('#6a9c9b',fx+.01,fz,.72,.92,.032,3.86)
+ for(const z of [fz-1,fz,fz+1])add(tube,bronze,fx-.3,z,1.15,.048,.42,.048,0,0,PI/2)
  // School sign and iron gates aligned with the actual long school boundary.
- const gate=[-1413.84,-247.57],gateYaw=-PI+.0-Math.atan2(1.3,11)
- const [gx,gz]=gate,gy=height(gx,gz)
+ const [gx,gz,gateYaw]=schoolGate,gy=height(gx,gz)
  const local=(u,d)=>[gx+Math.cos(gateYaw)*u+Math.sin(gateYaw)*d,gz-Math.sin(gateYaw)*u+Math.cos(gateYaw)*d]
  for(const k of [-1,1])block('#f4ebde',...local(k*3.93,.23),1.69,.55,3.54,.56,gateYaw)
  for(let i=-17;i<=17;i++)block('#435056',...local(i*.209,.14),1.44,.062,2.92,.095,gateYaw)
@@ -129,8 +128,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
  letters('CEIP   SANTA  ÀGUEDA',gx-.06,gy+3.08,gz-.54,gateYaw,7.82,.74,'#246774',white)
  const schoolRoad=plan.streets.find(s=>s.r.id===23970425&&s.l>100)
  if(schoolRoad){
-   const {a,b,l}=schoolRoad
-   const point=(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
+   const point=localPoint(schoolRoad)
    for(let j=7;j<107;j+=2.5){
      const x=point(j,-7.95),q=point(j+2.5,-7.95)
      const slope=Math.atan2(height(...q)-height(...x),2.5)

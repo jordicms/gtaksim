@@ -1,38 +1,46 @@
 import * as T from 'three'
 import {texture} from './art.js'
 
-// The car and nearby glass share one reflection probe. Never sample its active render target.
+// Publish only complete cubes. While the next six faces are filled, glass
+// can still use the last complete view without reading its active target.
 export function reflections(scene,renderer,car,world){
- const target=new T.WebGLCubeRenderTarget(128,{type:T.UnsignedByteType,generateMipmaps:false})
- const probe=new T.CubeCamera(.28,5400,target)
+ const buffer=()=>new T.WebGLCubeRenderTarget(128,{type:T.UnsignedByteType,generateMipmaps:false})
+ let front=buffer(),back=buffer()
+ const probe=new T.CubeCamera(.28,5400,back)
  probe.layers.set(1)
- const {cube:environment,strength}=world.environment
- for(const [mat,amount] of [[car.paint,.19],[car.glass,.41]]){
+ const {cube:environment,strength,night}=world.environment
+ const sky=world.dome.material.uniforms
+ for(const [mat,amount] of [[car.paint,.26],[car.glass,.52]]){
   mat.customProgramCacheKey=()=> 'brisa-reflection-'+amount
   mat.onBeforeCompile=shader=>{
-   shader.uniforms.street=environment;shader.uniforms.sheen=strength
-   shader.fragmentShader='uniform samplerCube street; uniform float sheen;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   Object.assign(shader.uniforms,{street:environment,sheen:strength,night,skyTop:sky.skyTop,skyEdge:sky.skyEdge})
+   shader.fragmentShader='uniform samplerCube street; uniform float sheen,night; uniform vec3 skyTop,skyEdge;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
      vec3 V=normalize(vViewPosition);
      vec3 R=inverseTransformDirection(reflect(-V,normal),viewMatrix);
-     vec3 reflected=pow(textureCube(street,R).rgb,vec3(1.70));
+     vec3 sky=mix(skyEdge,skyTop,sqrt(clamp(R.y,0.,1.)));
+     vec3 ground=vec3(.11,.107,.099)*(1.-night*.88);
+     vec3 fallback=mix(ground,sky,smoothstep(-.04,.27,R.y));
+     vec3 reflected=mix(fallback,textureCube(street,R).rgb,sheen);
      float fres=pow(1.-clamp(dot(normal,V),0.,1.),3.);
-     outgoingLight=mix(outgoingLight,reflected,sheen*float(${amount})*(.18+1.12*fres));
+     outgoingLight=mix(outgoingLight,reflected,float(${amount})*(.21+1.12*fres)*(.57+.43*sheen));
      #include <opaque_fragment>
    `)
   }
  }
  const candidates=scene.children.filter(m=>m.isMesh&&(m.material.isMeshLambertMaterial||m.material.isMeshStandardMaterial)&&(m.boundingSphere||m.geometry.boundingSphere))
  world.dome.layers.enable(1)
- const last=new T.Vector3(1e6,0,0)
+ const last=new T.Vector3(1e6,0,0),lastSun=new T.Vector3()
  let face=6,lastDay=-1,lastTime=-1,lastRevision=-1
  return (high,day,time,walker)=>{
    if(!high){strength.value=0;lastDay=-1;return}
    const pos=walker||car.root.position,d=last.distanceTo(pos)
    const state=world.stream.stats()
    const settled=state.revision!==lastRevision&&!state.queued&&!state.waiting&&!state.pending
-   const reset=d>35||Math.abs(lastDay-day)>.22
-   if(reset||face>=6&&(settled||d>2.5||Math.abs(day-lastDay)>.04)){
-     last.copy(pos);lastDay=day;lastRevision=state.revision
+   const dir=day>.03?sky.sunDir.value:sky.moonDir.value
+   const alignment=lastSun.dot(dir)
+   const reset=d>35||Math.abs(lastDay-day)>.22||alignment<.984
+   if(reset||face>=6&&(settled||d>2.5||Math.abs(day-lastDay)>.04||alignment<.99992)){
+     last.copy(pos);lastSun.copy(dir);lastDay=day;lastRevision=state.revision
      probe.position.copy(pos);probe.position.y+=1.55
      world.stream.reflections(pos)
      for(const m of candidates){
@@ -40,26 +48,42 @@ export function reflections(scene,renderer,car,world){
        if(sphere.center.distanceTo(pos)<sphere.radius+65)m.layers.enable(1)
        else m.layers.disable(1)
      }
+     if(world.mountains){
+       if(pos.y>45)world.mountains.layers.enable(1)
+       else world.mountains.layers.disable(1)
+     }
      face=0
    }
-   if(face>=6||(!reset&&time-lastTime<.042))return
+   if(face>=6||(!reset&&time>lastTime&&time-lastTime<.042))return
    lastTime=time
-   const auto=renderer.shadowMap.autoUpdate
+   const auto=renderer.shadowMap.autoUpdate,target=renderer.getRenderTarget()
+   const activeFace=renderer.getActiveCubeFace(),level=renderer.getActiveMipmapLevel(),xr=renderer.xr.enabled
    renderer.shadowMap.autoUpdate=false
+   // The probe renders before the main camera. Its PCF sampler needs a
+   // comparison texture on the first frame and a fresh map after a jump.
    if(reset)renderer.shadowMap.needsUpdate=true
-   environment.value=null
+   const oldStrength=strength.value
    strength.value=0
-   if(reset){
-     probe.update(renderer,scene);face=6
-   }else{
-     probe.updateMatrixWorld()
-     renderer.setRenderTarget(target,face)
-     renderer.render(scene,probe.children[face++])
-     renderer.setRenderTarget(null)
+   try{
+     if(reset){
+       probe.renderTarget=back
+       probe.update(renderer,scene);face=6
+     }else{
+       probe.updateMatrixWorld()
+       renderer.setRenderTarget(back,face)
+       renderer.render(scene,probe.children[face])
+       face++
+     }
+   }finally{
+     renderer.xr.enabled=xr
+     renderer.setRenderTarget(target,activeFace,level)
+     renderer.shadowMap.autoUpdate=auto
+     strength.value=oldStrength
    }
-   environment.value=target.texture
-   renderer.shadowMap.autoUpdate=auto
-   strength.value=1
+   if(face===6){
+     const old=front;front=back;back=old
+     environment.value=front.texture;strength.value=1
+   }
  }
 }
 
@@ -71,24 +95,76 @@ export function lightsAtNight(scene,lights){
  },128)
  const mat=new T.SpriteMaterial({map:soft,color:0xffc973,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
  const halos=Array.from({length:28},()=>{
-   const s=new T.Sprite(mat);s.scale.setScalar(3.4);scene.add(s);return s
+   const s=new T.Sprite(mat);s.visible=false;scene.add(s);return s
  })
  const points=Array.from({length:4},()=>{
-   const light=new T.PointLight(0xffcb82,0,13,1.66);scene.add(light);return light
+   const light=new T.PointLight(0xffcb88,0,15,1.68);scene.add(light);return light
  })
- let check=new T.Vector3(1e6,0,0)
+ const check=new T.Vector3(1e6,0,0),toward=new T.Vector3()
+ const range=([x,y,z])=>(x-check.x)**2+(z-check.z)**2
+ let near=[]
  return (camera,night,high)=>{
-   mat.opacity=night*.79
-   for(const light of points)light.intensity=night*(high?40:19)
-   if(night<.01){for(const s of halos)s.visible=false;check.x=1e6;return}
-   if(camera.position.distanceTo(check)<3)return
-   check.copy(camera.position)
-   const range=([x,y,z])=>(x-check.x)**2+(z-check.z)**2
-   const near=lights.filter(p=>range(p)<180**2).sort((a,b)=>range(a)-range(b))
+   mat.opacity=night*.6
+   if(night<.01){
+     if(near.length){
+       for(const s of halos)s.visible=false
+       for(const lamp of points)lamp.intensity=0
+       check.x=1e6;near=[]
+     }
+     return
+   }
+   if(camera.position.distanceToSquared(check)>4){
+     check.copy(camera.position)
+     near=lights.filter(p=>range(p)<180**2).sort((a,b)=>range(a)-range(b))
+   }
    halos.forEach((s,i)=>{
      s.visible=!!near[i]
-     if(s.visible)s.position.set(...near[i])
+     if(s.visible){
+       s.position.set(...near[i])
+       toward.subVectors(camera.position,s.position).normalize()
+       s.position.addScaledVector(toward,.33)
+       s.scale.setScalar(2.46+.013*s.position.distanceTo(camera.position))
+     }
    })
-   points.forEach((s,i)=>{if(near[i]){s.position.set(...near[i]);s.position.y-=.53}else s.position.y=-1e4})
+   const cutoff=near[points.length]?Math.sqrt(range(near[points.length])):Infinity
+   points.forEach((s,i)=>{
+     if(!near[i]){s.intensity=0;return}
+     s.position.set(...near[i]);s.position.y-=.55
+     const d=Math.hypot(s.position.x-camera.position.x,s.position.z-camera.position.z)
+     const fade=cutoff<Infinity?1-T.MathUtils.smoothstep(d,Math.max(4,cutoff-5),Math.max(5,cutoff)):1
+     s.intensity=night*(high?39:24)*fade
+   })
  }
+}
+
+// A metre per texel. Keep a warm pool under distant lamps as they leave
+// the four real point lights, using one texture shared by paving and asphalt.
+export function streetGlow(lights){
+ const size=256,pixels=new Uint8Array(size*size)
+ const map=new T.DataTexture(pixels,size,size,T.RedFormat)
+ map.minFilter=map.magFilter=T.LinearFilter
+ map.needsUpdate=true
+ const origin=new T.Vector2(),strength={value:0}
+ const uniforms={lampMap:{value:map},lampOrigin:{value:origin},lampStrength:strength}
+ let ready=false
+ function update(x,z,night){
+   strength.value=T.MathUtils.smoothstep(night,.04,.89)
+   if(!strength.value)return
+   if(ready&&Math.abs(x-origin.x-128)<21&&Math.abs(z-origin.y-128)<21)return
+   origin.set(Math.floor(x)-128,Math.floor(z)-128)
+   pixels.fill(0)
+   for(const lamp of lights){
+     const u=lamp[0]-origin.x,v=lamp[2]-origin.y
+     const r=lamp[3]==='tomas'?8.1:10.7
+     if(u< -r||u>size+r||v< -r||v>size+r)continue
+     const x0=Math.max(0,Math.floor(u-r)),z0=Math.max(0,Math.floor(v-r))
+     for(let i=x0;i<=u+r&&i<size;i++)for(let j=z0;j<=v+r&&j<size;j++){
+       const q=Math.max(0,1-((u-i-.5)**2+(v-j-.5)**2)/(r*r))
+       const p=i+j*size
+       pixels[p]=Math.min(255,pixels[p]+230*q*q*q)
+     }
+   }
+   map.needsUpdate=true;ready=true
+ }
+ return {uniforms,update}
 }

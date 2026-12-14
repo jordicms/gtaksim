@@ -1,5 +1,7 @@
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
+import {coastline,sailboat} from './water.js'
+import {streetGlow} from './lighting.js'
 import {frontages,streetType} from './fronts.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
@@ -19,9 +21,9 @@ import {finishes} from './finishes.js'
 import {blockStream} from './stream.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
-import {tarmac,slabs,planar} from './materials.js'
+import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
-import {Batch,Surface,ball,box,tube,cone,facade,grain,masonry,label,sky,texture,tau,PI,sin,cos} from './art.js'
+import {Batch,Surface,ball,box,tube,cone,facade,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
 import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
 
 function leaf(){
@@ -41,8 +43,9 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Bolardo=tube.clone().translate(0,.5,0)
   props.Bolardo.name='Bolardo'
   for(const name of ['Banco','Papelera','Boreal','Bolardo'])props[name].userData.furniture=options.furniture
-  const plants=vegetation()
-  props.Pino=umbrella(plants.Seto)
+  const plants=vegetation(),soil=soilMap()
+  props.Pino=umbrella(plants.Pino,soil)
+  const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
   const materials=finishes(props,options.grain)
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
@@ -50,9 +53,9 @@ export function buildWorld(scene,map,height,props,options={}){
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
   const block=(...args)=>add(box,...args)
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
-  const dome=sky(scene,rng,map.grid),frond=leaf()
+  const dome=sky(scene,rng,map.grid,soil),frond=leaf()
   const obstacles=[...map.buildings,{p:rect(.2,8,12.5,13)}]
-  const town=map.street?.town
+  const town=(map.street||map.inland)?.town
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
@@ -89,38 +92,9 @@ export function buildWorld(scene,map,height,props,options={}){
       this.cells.clear()
     }
   }
-  // Shoreline profile and shallow-water shader.
-  const sea=new Surface(),beach=new Surface()
   const edge=z=>lineX(map.shore,z)
-  // The same elevation sample drives asphalt, actor grounding, scenery and the camera.
   const atGround=(x,z,dy=0)=>[x,height(x,z)+dy,z]
-  const top=(x,z)=>atGround(Math.min(x,edge(z)-21),z,-.24)
-  for(let z=-4260;z<5680;z+=10){
-    const x=edge(z),u=edge(z+10),w=22
-    beach.quad([x-w,-.25,z],[x,-.26,z],[u,-.26,z+10],[u-w,-.25,z+10],white,w/6,1.8)
-    sea.quad([x,-.25,z],[x+4200,-.25,z],[u+4200,-.25,z+10],[u,-.25,z+10],white,4200,10)
-  }
-  beach.flush(scene,grain('#f8dfaf',32))
-  const ocean=new T.Mesh(sea.geometry(),new T.ShaderMaterial({
-    uniforms:{time:{value:0},day:{value:1}},side:T.DoubleSide,
-    vertexShader:'varying vec3 p;varying float u;void main(){p=position;u=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec3 p;varying float u;uniform float time;uniform float day;
-    void main(){float t=time;
-    float w=sin(p.x*3.+t*1.7+sin(p.z*.88))+sin(p.z*2.+t*.88+p.x*4.)+sin(p.x*1.41+p.z*.23-t);
-    vec3 col=mix(vec3(.20,.84,.78),vec3(.01,.52,.73),smoothstep(0.,120.,u));
-    col=mix(col,vec3(.46,.71,.83),smoothstep(160.,1100.,distance(cameraPosition,p)));
-    vec3 dir=normalize(cameraPosition-p);
-    float ripples=sin(p.x*11.+sin(p.z*3.+t)+t*2.)*sin(p.z*7.-t+p.x*4.);
-    float fresnel=pow(1.-clamp(dir.y,0.,1.),4.);
-    col=mix(col,vec3(.6,.81,.91),.59*fresnel);
-    col+=.027*w+.033*ripples+.52*smoothstep(2.65,3.3,w+.66*ripples);
-    col+=vec3(.77,.85,.85)*smoothstep(.64,.99,sin(u*1.7-t*1.4+sin(p.z*.73)+ripples*.46))*exp(-u*.42);
-    if(u<1.+sin(t+p.z*.5)*.54)col=vec3(.91,.97,.94);
-    gl_FragColor=vec4(col*mix(vec3(.09,.18,.35),vec3(1.),day),1.);
-    gl_FragColor=sRGBTransferEOTF(gl_FragColor);
-    #include <colorspace_fragment>
-    }`
-  }));scene.add(ocean)
+  const ocean=coastline(scene,edge,map.shore,dome.material.uniforms)
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
@@ -130,13 +104,29 @@ export function buildWorld(scene,map,height,props,options={}){
       block(white,x+2,.16,a,.78,.18,1.78)
     }
   }
+  const hull=sailboat(dome.material.uniforms.time),wake=contactPatch()
+  const fleet=new Batch(scene,860),outcrop=weatheredStone(soil)
+  function boat(x,z,a,scale){
+    fleet.add(hull,0xffffff,x,-.071,z,scale,scale,scale,a)
+    fleet.add(wake,0xffffff,x,-.052,z,4.9*scale,1,11*scale,a)
+  }
   for(let i=0;i<50;i++){
     const z=rng()*5550-2100,x=edge(z)+80+rng()*280
-    add(ball,white,x,0,z,2,.95,5.2)
-    add(tube,white,x,5,z,.05,12,.05)
-    const sail=new Surface();sail.tri([x,1.3,z],[x,11,z],[x,1.3,z+4],white)
-    sail.tri([x,1.3,z-.4],[x,9,z-.4],[x,1.3,z-3.7],i%4?white:'#f46a48')
-    sail.flush(scene,null,false,true)
+    boat(x,z,2.38*i,.87+.19*sin(i))
+  }
+  boat(726,3479,.23,1.07)
+  boat(698,3326,.86,.92)
+  fleet.flush()
+  // The mapped spur at the Bassot was drawn as a finger of bare sand.
+  const spur=map.shore.filter(([,z])=>z>3423&&z<3453)
+  const stoneRng=random(907)
+  for(let i=1;i<spur.length;i++){
+    const a=spur[i-1],b=spur[i],len=dist(a,b)
+    for(let d=0;d<len;d+=1.03){
+      const size=.68+.69*stoneRng()
+      const x=a[0]+(b[0]-a[0])*d/len+.6*stoneRng(),z=a[1]+(b[1]-a[1])*d/len
+      batch.add(outcrop,'#9b9483',x,-.21+stoneRng()*.39,z,size,.91*size,1.42*size,stoneRng()*tau)
+    }
   }
   // Road widths, shoulder, centre lines and crossings.
   const elevated=new Sectors(),gravel=new Sectors(),asphalt=new Sectors(),paving=new Sectors(),paint=new Sectors()
@@ -195,7 +185,9 @@ export function buildWorld(scene,map,height,props,options={}){
         for(let i=0;i<steps;i++)for(let j=0;j<bands;j++){
           const points=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)]
           if(walk)gravel.quad(...points,'#beaa84')
-          else gravel.quad(...points,'#646362')
+          else if(road.surface==='asphalt'||road.surface==='paved'){
+            asphalt.quad(...points,'#f3eee6',1,1/bands,j/bands)
+          }else gravel.quad(...points,road.surface==='concrete'?'#c3b9a2':'#b09b7e')
         }
         continue
       }
@@ -292,11 +284,11 @@ export function buildWorld(scene,map,height,props,options={}){
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   heliopolis({scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated})
-  const roadSurface=tarmac()
+  const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)
   paint.flush(scene,grain('#e5e1d7',58),m=>planar(m,3))
-  const tile=slabs(),pave=streetFinish(tile,'pavers',3.3)
+  const tile=slabs(),pave=streetFinish(tile,'pavers',3.3,glow)
   elevated.flush(scene,tile,m=>{
     const {uv,color}=m.geometry.attributes
     for(let i=0;i<uv.count;i++){
@@ -308,12 +300,11 @@ export function buildWorld(scene,map,height,props,options={}){
   paving.flush(scene,tile,pave)
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
   const wallMap=facade(),mapIndex=buildingIndex(obstacles)
-  if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex})
+  if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex,outcrop})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
   const zones=residency({props,height,edge,wallMap,materials,fronts:frontages(map,mapIndex),townMap:townMap(),...options})
-  const soil=soilMap()
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil)
   const stream=blockStream(scene,map.buildings,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
@@ -399,7 +390,11 @@ export function buildWorld(scene,map,height,props,options={}){
     }
   }
   const bulbs=new T.InstancedMesh(ball,lampMat,lights.length)
-  lights.forEach((v,i)=>bulbs.setMatrixAt(i,new T.Matrix4().makeScale(.24,i<localLights?.051:.23,i<localLights?.147:.24).setPosition(...v)))
+  lights.forEach((v,i)=>{
+    const shape=v[3]==='tomas'?[.179,.26,.179]:v[3]==='bayer'?[.225,.245,.225]:
+      i<localLights?[.24,.051,.147]:[.24,.23,.24]
+    bulbs.setMatrixAt(i,new T.Matrix4().makeScale(...shape).setPosition(...v))
+  })
   scene.add(bulbs)
   // Breakwaters, wooden paths, deckchairs and striped beach parasols.
   for(let z=-1600;z<4250;z+=165){
@@ -422,5 +417,5 @@ export function buildWorld(scene,map,height,props,options={}){
   flat.flush(scene)
   promenade.flush();batch.flush()
   const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)
-  return {environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains}
+  return {environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

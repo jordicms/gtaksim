@@ -34,7 +34,7 @@ export function slabs(){
    noise(c,w,h,r,24)
  })
 }
-export function tarmac(){
+export function tarmac(glow){
  const r=random(638)
  const map=texture((c,w,h)=>{
    c.fillStyle='#585a60';c.fillRect(0,0,w,h)
@@ -55,7 +55,7 @@ export function tarmac(){
     c.fillStyle=r()<.5?'#161c2648':'#f9eacf54';c.fillRect(r()*w,r()*h,1.7,r()*2.2)
    }
  },1024)
- return streetFinish(map,'road',8.4)
+ return streetFinish(map,'road',8.4,glow)
 }
 // A folded spine and tapered leaflets give perforated shadows without alpha sorting.
 export function plume(){
@@ -96,4 +96,36 @@ export function foliage(){
    s.tri([x-l*cos(b),y,z-l*sin(b)],[x+l*cos(b),y+.04,z+l*sin(b)],[x+.12*cos(a),y+l,z+.12*sin(a)],shade)
  }
  return s.geometry()
+}
+
+// Irregular, stratified stone for the rock cuttings and coastal protection.
+export function weatheredStone(soil){
+ const outcrop=new T.IcosahedronGeometry(1,1)
+ const pos=outcrop.attributes.position
+ const facets=[]
+ for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
+   const size=1+.088*Math.cos(8*x+7*y+5*z)+.073*Math.sin(11*x-8*z)
+   pos.setXYZ(i,x*size+y*.21,(y>.35?.37+(y-.35)*.52:y)*size,z*size)
+   const t=.74+.13*y+.105*Math.cos(y*14+x*7+z*2)
+   facets.push(t,.91*t,.82*t)
+ }
+ outcrop.setAttribute('color',new T.Float32BufferAttribute(facets,3))
+ outcrop.computeVertexNormals()
+ const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+ mat.onBeforeCompile=shader=>{
+   shader.uniforms.strata={value:soil}
+   shader.vertexShader='varying vec3 crag;\n'+shader.vertexShader.replace(
+     '#include <begin_vertex>','#include <begin_vertex>\n crag=position;')
+   shader.fragmentShader='varying vec3 crag; uniform sampler2D strata;\n'+shader.fragmentShader
+     .replace('#include <color_fragment>',`
+       #include <color_fragment>
+       vec2 p=vec2(crag.x+.87*crag.z,crag.y-.18*crag.x);
+       vec3 grain=texture2D(strata,p*.18).rgb;
+       float layer=sin(crag.y*27.+.84*crag.z+3.*grain.r);
+       diffuseColor.rgb*=.57+.56*grain.g+.43*grain.b+.093*layer;
+     `)
+ }
+ outcrop.userData.finishMaterial=mat
+ return outcrop
 }

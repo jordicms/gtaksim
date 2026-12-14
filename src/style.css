@@ -39,16 +39,24 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 #tripKey{display:flex;gap:6px;color:var(--gold);font-size:13px}
 .tripHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tripHeader h2{margin:0}.tripHeader button{font-size:13px;color:var(--gold)}
+#tripFilters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#tripFilters button{display:flex;gap:6px;align-items:center;justify-content:center;flex:1;padding:10px 6px;font-size:13px}
+#tripFilters button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#tripFilters b{font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
 #stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#stops button[hidden]{display:none}
 #stops button{display:flex;gap:10px;align-items:center;text-align:left;padding:14px 11px;border:1px solid #ffffff0f}
 #stops i{font:bold 14px system-ui;display:grid;place-items:center;flex:none;width:30px;height:34px;background:#10232e;color:var(--gold);border-radius:8px}
 #stops span{flex:1;font-size:14px}#stops small{display:block;color:#c1d6dc;font-size:12px;font-weight:400;margin-top:4px}
 #stops b{color:#8edbc7;font-size:11px;white-space:nowrap}#stops .current{border-color:var(--gold)}
-#stops button:first-child{grid-column:1/-1;background:linear-gradient(110deg,#18515a,#184054);border-color:#76ead454}
-#stops button:first-child:hover{background:#206473}#stops button:first-child i{background:var(--gold);color:var(--ink)}
+#stops button[data-vista=mohino]{grid-column:1/-1;background:linear-gradient(110deg,#18515a,#184054)}
+#stops button.current{border-color:var(--gold)}
+#stops button[data-vista=mohino]:hover{background:#206473}#stops button[data-vista=mohino] i{background:var(--gold);color:var(--ink)}
 #tripHint{font-size:13px}#mapGrid #full{height:auto;max-height:none;aspect-ratio:540/950}
 @media(max-width:620px){
  #tripKey span{display:none}#tabs{padding:0 6px 9px;gap:1px}#tabs button{padding:10px 3px;font-size:11px}
+ #tripFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #tripFilters button{padding:10px 0;font-size:12px;gap:4px}
  #stops{grid-template-columns:1fr}#stops button{padding:9px}
  #mapGrid #full{max-width:min(100%,26vh);justify-self:center}
  #mapGrid{gap:9px}#places{max-height:22vh}

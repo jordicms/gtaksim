@@ -120,14 +120,15 @@ export const jobs=[
  {title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]}
 ]
 export function simulation(map,notify=()=>{},records={}){
- const street=map.street
+ const street=map.street,inland=street||map.inland
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
+ if(!street&&inland)obstacles.push(...inland.obstacles)
  const rng=random(115),solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,{p:rect(.2,8,12.5,13)}])
- const parked=()=>street?.parked.map(v=>({...v}))||[]
+ const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
  const net=network(map,blocked)
- const climbs=street?.height?.corridor?.profiles.filter(p=>p.rural)||[]
+ const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const s={time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
@@ -172,7 +173,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  let labHeight,road
  function impactTrial(){
-  labHeight??=street?.height||elevation(map)
+  labHeight??=inland?.height||elevation(map)
   road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
   s.traffic.push(target)
@@ -294,7 +295,7 @@ export function simulation(map,notify=()=>{},records={}){
      const z=e.from.p[1]
      return z>940&&z<981?6.65:6.31
    }
-   const bay=street?bayWidth(e.r,(e.from.p[1]+e.to.p[1])*.5,from===e.from?1:-1):0
+   const bay=inland?bayWidth(e.r,(e.from.p[1]+e.to.p[1])*.5,from===e.from?1:-1):0
    return e.r.w/2+bay+(promenade?1.69:.92)
  }
  function spawn(near,foot=false){

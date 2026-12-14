@@ -75,6 +75,8 @@ function surface(){
 export function crowd(scene,height,models,footHeight=()=>0){
  const patch=contactPatch(),contacts=new T.InstancedMesh(patch,patch.userData.finishMaterial,320)
  contacts.frustumCulled=false;contacts.name='Contacto';scene.add(contacts)
+ const carsOnRoad=new T.InstancedMesh(patch,patch.userData.finishMaterial,224)
+ carsOnRoad.frustumCulled=false;carsOnRoad.name='Contacto del tráfico';scene.add(carsOnRoad)
  const footprint=new T.Matrix4()
  const groups=[],material=surface(),tint=new T.Color()
  function batch(name,capacity){
@@ -140,6 +142,11 @@ export function crowd(scene,height,models,footHeight=()=>0){
    origin.scale.setScalar(1)
    origin.updateMatrix()
    const matrix=origin.matrix
+   if(d<range+12&&(!v.pose||v.pose.up>.94&&v.pose.y-height(...v.p)<.15)){
+     footprint.makeScale(3.21,1,6.1)
+     footprint.setPosition(0,.044,0).premultiply(matrix)
+     carsOnRoad.setMatrixAt(carsOnRoad.count++,footprint)
+   }
    lights.v=v
    lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
@@ -159,7 +166,8 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const actor=walkers[player||seed<.5?0:1]
    const flinch=w.flinch||0
    const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
-   const color=player?'#158f96':shirts[Math.floor(seed*43)%shirts.length]
+   const shirt=Math.floor(seed*43)%shirts.length
+   const color=player?'#158f96':shirts[w.type==='beach'&&shirt===1?2:shirt]
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
    const scale=player?1:.9+.13*(seed*17%1)
    const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2
@@ -186,7 +194,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
  }
  const avatar={seed:0,travelled:0}
  return (s,dt,high)=>{
-   contacts.count=0
+   contacts.count=carsOnRoad.count=0
    for(const m of groups)m.count=0
    const p=s.player()
    for(const v of s.parked||[])if(dist(p,v.p)<(high?155:89))vehicle(v,s,p,high?38:25)
@@ -197,7 +205,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
      avatar.travelled+=dt*s.speed*(Math.abs(s.speed)>5?.45:.64)
      walker(avatar,s,true)
    }
-   contacts.instanceMatrix.needsUpdate=true
+   contacts.instanceMatrix.needsUpdate=carsOnRoad.instanceMatrix.needsUpdate=true
    for(const m of groups){
      m.visible=m.count>0
      if(!m.visible)continue

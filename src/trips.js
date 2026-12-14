@@ -26,8 +26,30 @@ export const trips=[
  {id:'cruce-bartolo',name:'Desvío al Bartolo',detail:'Encuentro de la pista y la CV-147',point:[-4702.83,747.94],time:675},
  {id:'pista-bartolo',name:'Pista del Bartolo',detail:'Rampa de hormigón en la subida',point:[-5185.85,955.6],time:934},
  {id:'cima',name:'Ermita de Sant Miquel',detail:'La cima del Bartolo y sus antenas',site:21,walk:[-5331.8,-291.9],look:-1.145,time:645},
- {id:'cruz',name:'Creu del Bartolo',detail:'Explanada junto a la pista',point:[-5456.96,-8.11],walk:[-5462,-2],look:-1.78,time:615}
+ {id:'cruz',name:'Creu del Bartolo',detail:'Explanada junto a la pista',point:[-5456.96,-8.11],walk:[-5462,-2],look:-1.78,time:615},
+ {id:'amanecer',name:'Amanecer en el Bassot',detail:'Desde la orilla de Heliòpolis',point:[512.89,3513.43],walk:[618.9,3500],look:.953,time:413},
+ {id:'orilla',name:'Orilla de Heliòpolis',detail:'Espuma y arena húmeda',point:[512.89,3513.43],walk:[618.9,3500],look:.728,time:654},
+ {id:'atardecer',name:'Atardecer en el Desert',detail:'Curvas y sombras largas',point:[-4344.52,-529.36],time:1235},
+ {id:'centro-noche',name:'Sant Tomàs de noche',detail:'Escaparates, faroles y reflejos',point:[-977.53,-169.89],time:1340}
 ]
+// The first ten indices are keyboard shortcuts. A view can belong to two tours.
+export const tripGroups={
+ Todos:trips.map(t=>t.id),
+ Centro:['centro','plaza','sant-tomas','bayer','santa-agueda','colegio','estacion','centro-noche'],
+ Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
+ Costa:['mohino','heliopolis','parada','bassot','playa-bassot','tasio','ferrandis','torreon','villa-elisa','amanecer','orilla'],
+ Luz:['amanecer','orilla','atardecer','centro-noche'],
+ Impactos:['impactos']
+}
+export function nextTripIndex(current,dir,group='Todos'){
+ const ids=tripGroups[group],i=ids.indexOf(trips[current]?.id)
+ const id=ids[i<0?(dir<0?ids.length-1:0):(i+dir+ids.length)%ids.length]
+ return trips.findIndex(t=>t.id===id)
+}
+export function walkingPlace(p){
+ const t=trips.find(t=>t.walk&&t.id!=='playa-bassot'&&Math.hypot(p[0]-t.walk[0],p[1]-t.walk[1])<12)
+ return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
+}
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}
  const pt=t.point?s.net.snap(t.point,true,true):t.site

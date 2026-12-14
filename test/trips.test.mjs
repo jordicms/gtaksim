@@ -4,7 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {survey} from '../src/survey.js'
 import {parking} from '../src/coastal.js'
 import {simulation} from '../src/sim.js'
-import {trips,tripIndex,jump,mapLink} from '../src/trips.js'
+import {trips,tripIndex,jump,mapLink,tripGroups,nextTripIndex,walkingPlace} from '../src/trips.js'
 import {dist} from '../src/geo.js'
 import {radar} from '../src/radar.js'
 const map=JSON.parse(read('data/benicassim.json'))
@@ -12,7 +12,7 @@ map.street=survey(map);parking(map.street)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.length,27)
+ assert.equal(trips.length,31)
  assert.equal(trips[9].id,'impactos')
  assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)
  assert.equal(tripIndex('?vista=inventada'),-1)
@@ -30,6 +30,33 @@ test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
    s.tick(1/60)
    assert.ok(Number.isFinite(s.angle))
  }
+})
+test('Los filtros cubren todos los viajes y mantienen los diez atajos y el ciclo en ambos sentidos',()=>{
+ const {Todos,...groups}=tripGroups
+ assert.deepEqual(Todos.slice(0,10),['mohino','desert','heliopolis','ferrandis','torreon','sant-tomas','villa-elisa','bartolo','colegio','impactos'])
+ assert.deepEqual(new Set(Object.values(groups).flat()),new Set(Todos))
+ for(const [name,ids] of Object.entries(tripGroups)){
+   assert.equal(new Set(ids).size,ids.length)
+   for(const dir of [-1,1]){
+     let i=-1
+     for(const id of dir<0?[...ids].reverse():ids){
+       i=nextTripIndex(i,dir,name)
+       assert.equal(trips[i].id,id)
+       assert.equal(nextTripIndex(nextTripIndex(i,dir,name),-dir,name),i)
+     }
+     assert.equal(nextTripIndex(i,dir,name),nextTripIndex(-1,dir,name))
+   }
+ }
+ assert.equal(trips[nextTripIndex(0,1,'Luz')].id,'amanecer')
+ assert.equal(trips[nextTripIndex(0,-1,'Luz')].id,'centro-noche')
+})
+test('El rótulo a pie distingue la ermita, la estación y la arena de la carretera cercana',()=>{
+ const place=id=>walkingPlace(trips.find(t=>t.id===id).walk)
+ assert.equal(place('cima'),'Ermita de Sant Miquel')
+ assert.equal(place('estacion'),'Estació de Benicàssim')
+ assert.equal(place('amanecer'),'Platja d’Heliòpolis')
+ assert.equal(place('playa-bassot'),undefined)
+ assert.equal(walkingPlace([0,0]),undefined)
 })
 test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>{
  const s=simulation(map)

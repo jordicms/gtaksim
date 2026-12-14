@@ -27,16 +27,25 @@ export function neighbours(s,move,sites=[]){
    const sector=Math.floor(p[1]/100)
    for(let j=0;j<extras.length;j++){
     const [u,v,seed]=extras[j],z=(sector-1+j%3)*100+100*v,x=s.edge(z)-3-u*15
-    if(dist(p,[x,z])<160)list.push({p:[x,z],a:seed*6,v:0,seed,type:'beach'})
+    if(dist(p,[x,z])>=160||s.blocked(x,z,.35))continue
+    // Keep swimmers on the sand and off the narrow fingers of breakwaters.
+    if(Math.abs(s.edge(z-4)-s.edge(z+4))>15||[z-1,z+1].some(v=>x>s.edge(v)-2.4))continue
+    if(Math.min(s.edge(z-8),s.edge(z+8))<x-4)continue
+    list.push({p:[x,z],a:seed*6,v:0,seed,type:'beach'})
    }
   }
   for(const i of rh.school?[4,5,8]:rh.party?[3,12]:[]){
    const stop=s.stops[i]
    if(dist(p,stop.p)>180)continue
+   const comba=stop.e.r.id===23970425
    for(let j=0;j<25;j++){
      const [u,v,seed]=extras[j+25]
-     const q=move(stop.p,stop.yaw,(u-.5)*25,stop.e.r.w*.5+.65+v*2.35)
-     if(!s.blocked(...q,.23))list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
+     // Leave the through footpath open. The gate is 15 m along the block.
+     const along=comba?7+(u-.5)*31:(u-.5)*25
+     const offset=stop.e.r.w*.5+(comba?1.91+v*1.41:.65+v*2.35)
+     const q=move(stop.p,stop.yaw,along,offset)
+     if(s.blocked(...q,.32)||list.some(w=>dist(q,w.p)<.84))continue
+     list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
    }
   }
   for(const w of s.crossers||[])if(dist(p,w.p)<145)list.push(w)

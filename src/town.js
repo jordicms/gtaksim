@@ -8,6 +8,20 @@ export const station=[[-1560.18,6.72],[-1557.81,-15.06],[-1556.39,-14.92],[-1554
 export const core=(x,z)=>x> -1002&&x< -905&&z> -269&&z< -224||
   x> -1572&&x< -1547&&z> -49&&z<12||x> -1496&&x< -1370&&z> -271&&z< -244
 
+// Shared by the visual model and the pedestrian/vehicle collision index.
+export const plaza={
+ palms:[[-987.5,-257.6],[-987.1,-261],[-981.8,-257.1],[-981.4,-260.5]],
+ benches:[[-985,-255.72,Math.PI-.09],[-984.6,-262.35,-.09],[-965,-244,Math.PI/2],[-964.5,-255,Math.PI/2],[-920,-256.4,-.23],[-912.2,-246,-Math.PI/2]],
+ lamps:[[-981.4,-255.3],[-988.45,-262.7],[-965.75,-257],[-912.85,-237.9]],
+ fountain:[-990.85,-259.6]
+}
+export const schoolGate=[-1413.84,-247.57,-Math.PI-Math.atan2(1.3,11)]
+function rotated(x,z,yaw,w,d){
+ const c=Math.cos(yaw),s=Math.sin(yaw)
+ return rect(0,0,w,d).map(([u,v])=>[x+c*u+s*v,z-s*u+c*v])
+}
+export const localPoint=({a,b,l})=>(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
+
 // Additional bay width outside the mapped driving lane.
 export function bayWidth(r,z,side){
  if(r.id===23911143&&z> -230&&side<0)return 2.08
@@ -19,7 +33,12 @@ export function bayWidth(r,z,side){
 export function townPlan(map,obstacles,parked){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
- obstacles.push({p:station})
+ obstacles.push({p:station},{p:rotated(...schoolGate,8.35,.61)})
+ for(const [x,z] of plaza.palms)obstacles.push({p:rect(x,z,.51,.51)})
+ for(const [x,z] of plaza.lamps)obstacles.push({p:rect(x,z,.18,.18)})
+ for(const bench of plaza.benches)obstacles.push({p:rotated(...bench,1.87,.55)})
+ const [x,z]=plaza.fountain
+ obstacles.push({p:rect(x-.34,z,1.81,4.65)})
  const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<300).concat({p:station}))
  for(const r of map.roads){
    if(r.walk)continue
@@ -33,7 +52,8 @@ export function townPlan(map,obstacles,parked){
  }
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
-   const pos=(t,d)=>[a[0]+t*dx-d*dz,a[1]+t*dz+d*dx]
+   const pos=localPoint({a,b,l})
+   if(r.id===23970425&&l>100)obstacles.push({p:[pos(7,-8.1),pos(107,-8.1),pos(107,-7.8),pos(7,-7.8)]})
    const clear=([x,z],gap)=>!hit(x,z,gap)&&
      !map.crossings.some(p=>Math.hypot(p[0]-x,p[1]-z)<4.35+gap)&&
      !crossroads.some(q=>q.r!==r&&segment(x,z,q.a,q.b).d<q.r.w*.5+gap+.8)

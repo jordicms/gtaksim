@@ -1,17 +1,38 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {buildingIndex,dist,project,elevation} from '../src/geo.js'
-import {survey} from '../src/survey.js'
+import {buildingIndex,dist,project,elevation,segment} from '../src/geo.js'
+import {survey,inlandPlan} from '../src/survey.js'
+import {cross} from '../src/visits.js'
 import {frontages} from '../src/fronts.js'
 import {recipe,shell} from '../src/blocks.js'
-import {station} from '../src/town.js'
+import {station,schoolGate,plaza,localPoint} from '../src/town.js'
+import {trips,jump} from '../src/trips.js'
+import {clockHands} from '../src/landmarks.js'
+import {Vector3,Matrix4} from 'three'
 import {simulation} from '../src/sim.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=survey(map)
 const h=elevation(map),fronts=frontages(map),solid=buildingIndex(map.buildings)
 const {fixtures,streets}=map.street.town
+test('Las cuatro esferas de Sant Tomàs siguen los minutos, incluso al cambiar de día',()=>{
+ const yaw=-Math.PI/2-.25,{hands,setMinute}=clockHands(-941,26,-247,yaw)
+ const m=new Matrix4()
+ for(const time of [0,15,37,9*60,1035,1439,1440,9067,10080]){
+   setMinute(time)
+   const version=hands.instanceMatrix.version
+   setMinute(time+.98)
+   assert.equal(hands.instanceMatrix.version,version)
+   for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+     hands.getMatrixAt(j*2+k,m)
+     const a=yaw+j*Math.PI/2,expected=2*Math.PI*time/(k?60:720)
+     const axis=new Vector3().setFromMatrixColumn(m,1).normalize()
+     assert.ok(Math.abs(axis.y-Math.cos(expected))<1e-6)
+     assert.ok(Math.abs(axis.x*Math.cos(a)-axis.z*Math.sin(a)-Math.sin(expected))<1e-6)
+   }
+ }
+})
 test('La planta de la estación concuerda con OSM y deja libre el cruce ante el vestíbulo',()=>{
  const way=JSON.parse(read('data/atlas.json')).city.elements.find(e=>e.id===800511864)
  assert.equal(way.tags.building,'train_station')
@@ -21,6 +42,45 @@ test('La planta de la estación concuerda con OSM y deja libre el cruce ante el 
  assert.ok(s.blocked(-1560,-25,.26))
  for(const z of [-32.9,-26,-21.5,-17.26])assert.ok(s.safe([-1550,z],1.3))
  s.travel(6);assert.ok(s.safe(s.car,1.35))
+})
+test('La plaza deja un pasillo a pie hasta la fuente y el vallado del colegio detiene el paso',()=>{
+ const s=simulation(map)
+ for(const [x,z] of [...plaza.palms,...plaza.benches,...plaza.lamps,plaza.fountain,schoolGate])
+   assert.ok(s.blocked(x,z,.1))
+ jump(s,trips.find(t=>t.id==='plaza'))
+ const [x,z]=plaza.fountain
+ s.angle=Math.atan2(x-s.foot[0],s.foot[1]-z)
+ for(let i=0;i<220;i++)s.tick(1/60,{up:true})
+ assert.ok(dist(s.foot,plaza.fountain)>.83&&dist(s.foot,plaza.fountain)<1)
+ assert.ok(s.safe(s.foot,.32))
+ const wall=localPoint(streets.find(s=>s.r.id===23970425&&s.l>100))
+ for(let i=10;i<106;i+=5){
+   assert.ok(s.blocked(...wall(i,-7.95),.11))
+   assert.ok(s.safe(wall(i,0),1.35))
+ }
+})
+test('En la Comba hay sitio entre los grupos y paso junto a la doble fila',()=>{
+ const s=simulation(map)
+ jump(s,trips.find(t=>t.id==='colegio'));s.tick(.01)
+ const {a,b,r}=streets.find(s=>s.r.id===23970425&&s.l>100)
+ const group=s.extras.filter(w=>w.type==='school')
+ assert.ok(group.length>=12&&group.some(w=>dist(w.p,schoolGate)<3))
+ for(const w of group){
+   const offset=segment(...w.p,a,b).d-r.w*.5
+   assert.ok(offset>1.9&&offset<3.36&&s.safe(w.p,.32))
+   assert.ok(group.every(v=>v===w||dist(v.p,w.p)>=.84))
+ }
+})
+test('La variante con terrazas conserva la estación, la cruz, los aparcamientos y las barreras',()=>{
+ const inland=inlandPlan(map)
+ const s=simulation({...map,street:undefined,inland})
+ assert.ok(s.blocked(-1560,-25,.26)&&s.blocked(...cross,.26))
+ assert.deepEqual(inland.town.fixtures,fixtures)
+ assert.deepEqual(s.parked.map(v=>v.p),map.street.parked.filter(v=>v.p[0]<-800).map(v=>v.p))
+ assert.ok(inland.obstacles.filter(o=>o.p[0][0]<-2400).length>100)
+ s.travel(21)
+ for(let i=0;i<60;i++)s.tick(.016)
+ assert.ok(s.safe(s.car)&&s.traffic.length<=2)
 })
 test('Los frentes respetan los pisos, miran a la calle y no atraviesan la manzana',()=>{
  const totals={}

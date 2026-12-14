@@ -1,6 +1,6 @@
 import {labControls} from './labUI.js'
-import {trips,jump,tripIndex,mapLink} from './trips.js'
-import {survey} from './survey.js'
+import {trips,jump,tripIndex,mapLink,tripGroups,nextTripIndex,walkingPlace} from './trips.js'
+import {survey,inlandPlan} from './survey.js'
 import {surfaceMap} from './texture.js'
 import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
 import {dist,clamp} from './geo.js'
@@ -37,7 +37,23 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
-let lastTrip=-1,labUI
+let lastTrip=-1,tripGroup='Todos',labUI
+function filterTrips(group){
+ tripGroup=group
+ const ids=tripGroups[group]
+ for(const el of $('tripFilters').children)el.setAttribute('aria-pressed',el.dataset.group===group)
+ const stops=$('stops')
+ for(const el of stops.children){
+   el.hidden=!ids.includes(el.dataset.vista)
+   const current=el.dataset.vista===trips[lastTrip]?.id
+   el.classList.toggle('current',current)
+   if(current)el.setAttribute('aria-current','location')
+   else el.removeAttribute('aria-current')
+ }
+ // Keep tab order, swipe order and B/N in sync.
+ for(const id of ids)stops.append(stops.querySelector('[data-vista="'+id+'"]'))
+ $('pages').scrollTop=0
+}
 function shareLocation(key,value){
  try{
    const url=new URL(location.href)
@@ -56,6 +72,8 @@ function mapTravel(){
 }
 function quick(i,auto=false){
  const t=trips[i]
+ if(!tripGroups[tripGroup].includes(t.id))tripGroup='Todos'
+ const ids=tripGroups[tripGroup]
  jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
  if(paused)resume()
  shareLocation('vista',t.id)
@@ -64,9 +82,9 @@ function quick(i,auto=false){
    if(s.lab.mode==='cadena'||s.lab.mode==='derrape'||s.lab.mode==='trafico')cam=1
    return
  }
- notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(i+1)+' / '+trips.length)
+ notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
-const cycleTrip=dir=>quick((lastTrip<0?(dir>0?0:trips.length-1):lastTrip+dir+trips.length)%trips.length)
+const cycleTrip=dir=>quick(nextTripIndex(lastTrip,dir,tripGroup))
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code){
@@ -118,8 +136,13 @@ function controls(){
  $('free').onclick=()=>{s.free();resume()}
  $('tripKey').onclick=()=>menu('trips')
  $('nextTrip').onclick=()=>cycleTrip(1)
+ for(const [group,ids] of Object.entries(tripGroups)){
+   const el=button('tripFilters',group,()=>filterTrips(group),'',String(ids.length))
+   el.dataset.group=group
+ }
  trips.forEach((t,i)=>{
    const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null||t.walk?'A pie':'Coche')
+   el.dataset.vista=t.id
    const n=document.createElement('i');n.textContent=i<10?(i+1)%10:'↗';el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);resume()}
@@ -172,7 +195,7 @@ function menu(id){
  $('pages').scrollTop=0
  if(sound)sound.ctx.suspend()
  if(id==='map')places()
- if(id==='trips')Array.from($('stops').children).forEach((el,i)=>el.classList.toggle('current',i===lastTrip))
+ if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){$('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)}
  if(id==='jobs'){
    $('list').replaceChildren()
@@ -231,8 +254,11 @@ function hud(){
  $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  $('speak').hidden=!s.foot||!s.speaker
  text('exit',s.foot?'Subir':'A pie')
- const here=s.foot&&visits.find(v=>dist(v[3],p)<12)
- text('street',here?here[0]:s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71?p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent':s.near.e.r.name)
+ const here=s.foot&&(walkingPlace(p)||visits.find(v=>dist(v[3],p)<12)?.[0])
+ const nearSummit=dist(map.sites[21][1],p)<93
+ const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
+ const promenade=avenue&&(p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent')
+ text('street',here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
  text('tip',s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
@@ -274,7 +300,8 @@ function unpack(key){
 async function boot(){
  map=await unpack('pack').json()
  const classic=location.hash==='#terrazas'
- if(!classic){map.street=survey(map);parking(map.street)}
+ if(classic)map.inland=inlandPlan(map)
+ else{map.street=survey(map);parking(map.street)}
  text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
  $('edition').onclick=()=>{
    location.replace(classic?'#residencial':'#terrazas')
@@ -282,7 +309,7 @@ async function boot(){
  }
  s=simulation(map,notice,records)
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Ferrandis Salvador · tramo residencial y paseo con referencias de 2015 a 2024. Se han revisado también el tramo de Heliòpolis hasta Pintor Tasio y la iglesia de Sant Tomàs con vistas de noviembre de 2024. El resto del término se genera a partir de cartografía. Los accesos en coche se ajustan a la carretera conectada más cercana. Los cerramientos y jardines inferidos a partir de parcelas son aproximados, al igual que las alturas y los acabados.')
+ text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Hemos consultado vistas de 2015 a 2024 de Ferrandis Salvador, Heliòpolis, el centro, la estación, Montornés, la Parreta, el Refugi, el Desert y el Bartolo. Los edificios, jardines y cerramientos se aproximan a partir de la cartografía. Los comercios son ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)

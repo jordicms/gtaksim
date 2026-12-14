@@ -5,7 +5,7 @@ import shoots from '../assets/shoots.json' with {type:'json'}
 
 // Paint a cutout branch once per species. Only the twig tips move in the wind.
 function foliageMap(kind){
- const r=random(837),needle=kind==='Cipres',olive=kind==='Olivo'
+ const r=random(837),needle=kind==='Cipres',olive=kind==='Olivo',pine=kind==='Pino'
  const map=texture(c=>{
    const line=(x,y,u,v,size)=>{
      c.lineWidth=size;c.strokeStyle=olive?'#907857':'#536038'
@@ -20,8 +20,17 @@ function foliageMap(kind){
        const t=r(),a=Math.atan2(v-y,u-x)+(i%2?.72:-.72)+(r()-.5)*.8
        const l=12+r()*16
        const px=x+(u-x)*t+l*cos(a),py=y+(v-y)*t+l*sin(a)
-       c.fillStyle='hsl('+(olive?70+r()*26:85+r()*36)+' '+(olive?19:36)+'% '+(26+t*17+r()*20)+'%)'
-       c.beginPath();c.ellipse(px,py,l,l*(needle?.23:olive?.28:.64),a,0,PI*2);c.fill()
+       const hue=olive?70+r()*26:pine?79+r()*23:78+r()*32
+       const lum=(pine?21:24)+t*15+r()*19
+       c.fillStyle='hsl('+hue+' '+(olive?19:pine?35:32)+'% '+lum+'%)'
+       c.beginPath();c.ellipse(px,py,l,l*(needle?.23:olive?.28:pine?.38:.54),a,0,PI*2);c.fill()
+       if(pine){
+         c.strokeStyle='hsl('+(hue-5)+' 39% '+(lum+8)+'%)';c.lineWidth=1.6
+         for(let q=-2;q<=2;q++){
+           const th=a+.193*q
+           c.beginPath();c.moveTo(px,py);c.lineTo(px+cos(th)*l*1.63,py+sin(th)*l*1.63);c.stroke()
+         }
+       }
        if(kind==='Flor'&&i%7===1&&t>.39){
          c.fillStyle=['#da4567','#fe90a0','#b52b65'][j%3]
          for(let q=0;q<3;q++){
@@ -57,7 +66,7 @@ export function foliageGeometry(kind){
 
 export function vegetation(){
  const result={}
- for(const key of ['Olivo','Cipres','Seto','Flor']){
+ for(const key of ['Olivo','Cipres','Seto','Flor','Pino']){
    const g=foliageGeometry(key)
    const mat=new T.MeshLambertMaterial({map:foliageMap(key),side:T.DoubleSide,alphaTest:.32,vertexColors:true})
    mat.userData.sharedBlock=true
@@ -67,11 +76,13 @@ export function vegetation(){
      shader.vertexShader='uniform float windTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
        #include <begin_vertex>
        float offset=position.x*2.+position.z+position.y;
+       float wind=uv.y*uv.y;
        #ifdef USE_INSTANCING
          offset+=instanceMatrix[3].x*.31+instanceMatrix[3].z*.14;
+         wind/=max(.88,length(instanceMatrix[1].xyz)*.52);
        #endif
-       transformed.x+=.035*uv.y*sin(offset+windTime*1.6);
-       transformed.z+=.024*uv.y*cos(offset*.53+windTime*2.1);
+       transformed.x+=.037*wind*sin(offset+windTime*1.6);
+       transformed.z+=.025*wind*cos(offset*.53+windTime*2.1);
      `)
    }
    g.userData.finishMaterial=mat
@@ -82,7 +93,7 @@ export function vegetation(){
 
 // A spreading Mediterranean crown. The coarse branches and the alpha-tested
 // outer sprays share one placement, scale and orientation per tree.
-export function umbrella(sprig){
+export function umbrella(sprig,soil){
  const trunk=new Surface(),foliage=new Surface(),r=random(561)
  const p=(a,d,y)=>[cos(a)*d,y,sin(a)*d]
  function limb(a,b,r0,r1){
@@ -91,22 +102,61 @@ export function umbrella(sprig){
   const pt=(o,i,R)=>o.clone().addScaledVector(t,R*cos(i*PI/3)).addScaledVector(s,R*sin(i*PI/3)).toArray()
   for(let i=0;i<6;i++)trunk.quad(pt(u,i,r0),pt(u,i+1,r0),pt(v,i+1,r1),pt(v,i,r1),i%2?'#755848':'#604b3e')
  }
- const fork=[.042,.454,-.026]
- limb([0,-.045,0],fork,.033,.024)
- for(let j=0;j<10;j++){
-  const a=j*2.4,d=j===9?.045:.246+r()*.167,h=.989-d*.52+r()*.066
-  const centre=p(a,d,h),elbow=p(a,d*.61,h-.222)
-  limb(fork,elbow,.015,.009);limb(elbow,centre,.009,.004)
-  const crown=(i,k,y)=>centre.map((v,l)=>v+p(i*PI/4,k*(1+.11*sin(j+i*2.36)),y)[l])
-  for(let i=0;i<8;i++){
-   trunk.tri(crown(0,0,-.121),crown(i,.216,-.021),crown(i+1,.216,-.021),'#384c2a')
-   trunk.tri(crown(i,.216,-.021),crown(0,0,.126),crown(i+1,.216,-.021),i%2?'#496733':'#536e38')
-   const angle=i*PI/4+j,phase=r()*1.92+.19
-   const pt=(w,t)=>centre.map((v,l)=>v+[cos(angle)*(.048+t*.334*sin(phase))-sin(angle)*w,.326*t*cos(phase)-.045+w*.34,sin(angle)*(.048+t*.334*sin(phase))+cos(angle)*w][l])
-   foliage.quad(pt(-.203,0),pt(.203,0),pt(.203,1),pt(-.203,1),'#d0e7bb')
+ const fork=[.037,.42,-.029],bend=[.015,.227,-.038]
+ limb([0,-.071,0],bend,.031,.023);limb(bend,fork,.023,.019)
+ for(let j=0;j<9;j++){
+  const a=j*2.4,d=j===8?.047:.205+r()*.16,h=.99-d*.51+r()*.058
+  const head=p(a,d,h),elbow=p(a-.135,d*.54,h-.231)
+  limb(fork,elbow,.012,.008);limb(elbow,head,.009,.003)
+  for(let l=0;l<2;l++){
+   const angle=a+(l?.32:-.3),radius=d+(l?.042:-.054)
+   const centre=p(angle,radius,h+(l?-.014:.037))
+   const w=.128+r()*.064
+   const pt=i=>{
+     const angle=i*PI/3+1.6*j
+     return [centre[0]+cos(angle)*w,centre[1]+.027*sin(i*2.73+j),centre[2]+sin(angle)*w]
+   }
+   for(let i=0;i<6;i++){
+     const top=[centre[0],centre[1]+.102,centre[2]],base=[centre[0],centre[1]-.044,centre[2]]
+     trunk.tri(base,pt(i),pt((i+1)%6),i%2?'#475637':'#506239')
+     trunk.tri(pt(i),top,pt((i+1)%6),i%2?'#697943':'#5f753d')
+     const th=i*PI/3+j+l*.55,tilt=.67+1.65*r()
+     const scale=.17+.11*r(),shade=new T.Color().setScalar(.69+r()*.46)
+     const spray=(u,t)=>{
+       const ext=t*scale*Math.sin(tilt)+.026
+       return [centre[0]+cos(th)*ext-sin(th)*u,
+               centre[1]+scale*t*cos(tilt)+.36*u-.021,
+               centre[2]+sin(th)*ext+cos(th)*u]
+     }
+     foliage.quad(spray(-.139,0),spray(.139,0),spray(.139,1),spray(-.139,1),shade)
+   }
   }
  }
  const g=trunk.geometry(),tips=foliage.geometry()
+ if(soil){
+   const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+   mat.userData.sharedBlock=true
+   mat.onBeforeCompile=shader=>{
+     shader.uniforms.pineGrain={value:soil}
+     shader.vertexShader='varying vec3 woodPos; varying float needles;\n'+shader.vertexShader.replace(
+       '#include <begin_vertex>',`
+         #include <begin_vertex>
+         woodPos=position;
+         needles=step(color.r,color.g);
+       `)
+     shader.fragmentShader='varying vec3 woodPos; varying float needles;uniform sampler2D pineGrain;\n'+shader.fragmentShader
+       .replace('#include <color_fragment>',`
+         #include <color_fragment>
+         vec2 bark=vec2(woodPos.x+woodPos.z*.67,woodPos.y*.22);
+         vec2 tuft=woodPos.xz+woodPos.y*vec2(.64,-1.07);
+         vec3 grain=texture2D(pineGrain,mix(bark*4.2,tuft*.98,needles)).rgb;
+         if(needles>.5 && grain.g+grain.b*.6<.781)discard;
+         diffuseColor.rgb*=.46+.76*grain.g+.33*grain.b;
+         diffuseColor.rgb*=mix(vec3(.74+.53*grain.r),vec3(.99,1.04,.89),needles);
+       `)
+   }
+   g.userData.finishMaterial=mat
+ }
  tips.userData.finishMaterial=sprig.userData.finishMaterial
  g.userData.crown=tips
  return g
