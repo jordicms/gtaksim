@@ -186,12 +186,12 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 
 /* Historias y puertas abiertas */
 #program{margin:0 0 9px;color:#99e5cb}#jobs h3{margin:18px 0 10px;font-size:15px}
-#stories,#venues{display:grid;gap:8px;margin-bottom:12px}
-#stories button,#venues button{display:flex;align-items:center;text-align:left;gap:12px;background:linear-gradient(112deg,#244957,#1e3743);padding:13px;border:1px solid #ffffff0f}
-#stories button:hover,#venues button:hover{background:#2e5562}
-#stories .selected{border-color:var(--gold)}
-#stories small,#venues small{display:block;color:#dbebee;font-size:13px;font-weight:450;margin-top:5px;line-height:1.35}
-#stories b,#venues b{color:var(--gold);font-size:13px;margin-left:auto;white-space:nowrap}
+:is(#stories,#ascent),#venues{display:grid;gap:8px;margin-bottom:12px}
+:is(#stories,#ascent) button,#venues button{display:flex;align-items:center;text-align:left;gap:12px;background:linear-gradient(112deg,#244957,#1e3743);padding:13px;border:1px solid #ffffff0f}
+:is(#stories,#ascent) button:hover,#venues button:hover{background:#2e5562}
+:is(#stories,#ascent) .selected{border-color:var(--gold)}
+:is(#stories,#ascent) small,#venues small{display:block;color:#dbebee;font-size:13px;font-weight:450;margin-top:5px;line-height:1.35}
+:is(#stories,#ascent) b,#venues b{color:var(--gold);font-size:13px;margin-left:auto;white-space:nowrap}
 #dialog{position:absolute;bottom:max(18px,7vh);width:min(510px,94vw);left:50%;transform:translateX(-50%);background:var(--glass);box-shadow:0 15px 58px #041c2996;backdrop-filter:blur(16px);border:1px solid #ffffff39;border-radius:20px;padding:19px;z-index:5}
 #speakerTitle{display:flex;align-items:center;justify-content:space-between}
 #character{font-size:21px;color:var(--gold)}
@@ -213,9 +213,25 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #line{font-size:14px;margin:6px 0 12px}#character{font-size:17px}
 }
 @media(max-width:620px){
- #stories button,#venues button{padding:10px}#stories small,#venues small{font-size:12px}
+ :is(#stories,#ascent) button,#venues button{padding:10px}:is(#stories,#ascent) small,#venues small{font-size:12px}
  #answers kbd{display:none}#answers button{font-size:13px}
  #hud:is(.inside,.story) #tip{display:none}
  #dialog{padding:14px}#speak{font-size:13px}
 }
 @media(pointer:coarse){#answers kbd{display:none}}
+#podium{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:9px}
+#podium span{background:#ffffff0b;padding:10px 4px;border-radius:10px;text-align:center;font-size:12px}
+#podium .chosen{color:var(--gold);background:#ffd66719}
+#podium b{display:block;font-variant-numeric:tabular-nums;font-size:16px;margin-top:3px}
+#pace{display:flex;align-items:center;color:#8cead8;gap:8px;font-size:14px;cursor:pointer}
+#showGhost{margin:0;accent-color:#83eed0;width:17px;height:17px}
+.racing #jobName{font-variant-numeric:tabular-nums;font-size:28px;display:inline-block;letter-spacing:-.4px;margin-right:10px}
+.racing #lap{font-size:12px;color:#8debd9;white-space:nowrap;font-weight:650}
+.racing #task{display:block}
+.racing #help{display:none}
+.racing #touch #exit{font-size:10px}
+@media(max-width:620px),(max-height:530px){
+ .racing #jobName{font-size:18px;margin-right:7px}.racing #lap{font-size:10px}
+ #pace{font-size:12px}#podium b{font-size:13px}#podium span{font-size:11px}
+}
+@media(max-width:370px){.racing #touch #exit{font-size:8px}#podium span{font-size:10px}#podium b{font-size:12px}}

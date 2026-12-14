@@ -1,5 +1,6 @@
 import {venues,venue,stampsKey} from './venues.js'
-import {byId,faults,profileKey} from './vehicles.js'
+import {climbKey,loadBests,timeLabel} from './hill.js'
+import {fleet,byId,faults,profileKey} from './vehicles.js'
 import {garageUI} from './garageUI.js'
 import {labControls} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
@@ -133,8 +134,10 @@ function dialogue(){
  $('answers').firstElementChild.focus({preventScroll:true})
 }
 function respond(i){
+ const finish=s.dialog?.at==='finish'
  if(i===-1)s.dialog=null
- else s.culture.choose(i)
+ else s.choose(i)
+ if(finish){if(!s.race)shareLocation();resetCamera()}
  dialogue()
 }
 function controls(){
@@ -209,10 +212,14 @@ function controls(){
  $('leaveChat').onclick=()=>respond(-1)
  $('speak').onclick=()=>command('KeyQ')
  $('carKey').onclick=()=>menu('garage')
- $('exit').onclick=()=>command('KeyE');$('cam').onclick=()=>command('KeyC')
+ $('exit').onclick=()=>command(s.race?'KeyR':'KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=$('objective').onclick=()=>menu('jobs')
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
  $('close').onclick=$('resume').onclick=resume
+ $('showGhost').onchange=e=>{
+   s.showGhost=e.target.checked
+   try{localStorage.setItem('brisa-referencia-1',JSON.stringify(s.showGhost))}catch{}
+ }
  $('free').onclick=()=>{s.free();shareLocation();resume()}
  $('tripKey').onclick=()=>menu('trips')
  $('nextTrip').onclick=openResult
@@ -251,7 +258,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}
@@ -297,12 +304,21 @@ function menu(id){
    }
  }
  if(id==='jobs'){
-   $('list').replaceChildren();$('stories').replaceChildren()
+   $('list').replaceChildren();$('stories').replaceChildren();$('ascent').replaceChildren()
+   $('showGhost').checked=s.showGhost
+   $('podium').replaceChildren()
+   for(const v of fleet){
+     const ms=s.bests[v.id]?.splits.at(-1),node=document.createElement('span'),value=document.createElement('b')
+     node.classList.toggle('chosen',s.garage.id===v.id)
+     value.textContent=ms?timeLabel(ms):'—'
+     node.append(v.name,value);$('podium').append(node)
+   }
    text('collected',s.culture.pass.size+' / 3 sellos')
    let total=0,done=0
    jobs.forEach((j,i)=>{
     if(records[i]){total+=j.cash;done++}
-    const line=button(j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
+    const badge=records[i]?'✓ '+(j.hill?'Meta':records[i]+' s'):j.cash+' €'
+    const line=button(j.hill?'ascent':j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,badge)
     line.dataset.mission=j.id
     line.classList.toggle('selected',s.job===i)
    })
@@ -349,21 +365,25 @@ function hud(){
  }
  text('hand',s.foot?'Correr':'Mano')
  dialogue()
- const room=s.room,spot=s.culture.nearby(),focus=s.culture.focus()
+ const room=s.room,spot=s.culture.nearby(),focus=s.culture.focus(),race=s.race
  const p=s.player(),z=p[1],j=jobs[s.job],v=s.lab?.speed??Math.abs(s.speed),rh=s.rhythm
  atlas.draw($('mini'))
  text('day',days[rh.day]);text('time',hhmm(s.time));text('sun',rh.light>.45?'☀':'☾')
- text('jobNo',j?'Misión '+String(s.job+1).padStart(2,'0')+'  ·  '+(s.step+1)+'/'+j.steps.length:room?'Paseo · '+s.culture.pass.size+' / 3 sellos':'Paseo libre')
+ text('jobNo',race?'Control '+(s.step+1)+' / '+race.gates.length:j?'Misión '+String(s.job+1).padStart(2,'0')+'  ·  '+(s.step+1)+'/'+j.steps.length:room?'Paseo · '+s.culture.pass.size+' / 3 sellos':'Paseo libre')
  let d=0
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
  if(room&&focus)d=dist(focus[2],room.p)
  text('meters',s.goal||focus?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- text('jobName',j?j.title:room?room.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
- text('task',s.culture.instruction()||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
- $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
+ text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
+ $('lap').hidden=!race
+ if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
+ text('task',race?.instruction()||s.culture.instruction()||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  $('speak').hidden=!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
  text('speak',(spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
- text('exit',room?'Salir':s.foot?'Subir':'A pie')
+ text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
+ $('exit').title=race?'Volver al último control · +5 s':''
+ $('hud').classList.toggle('racing',!!race)
  $('speed').hidden=!!room
  $('hud').classList.toggle('inside',!!room)
  $('hud').classList.toggle('story',!!j?.venue)
@@ -432,6 +452,9 @@ async function boot(){
  const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
  if(selectedCar)garage={...garage,id:selectedCar.id}
  s=simulation(map,notice,records,garage)
+ try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}
+ try{s.showGhost=localStorage.getItem('brisa-referencia-1')!=='false'}catch{}
+ s.onBest=saved=>{try{localStorage.setItem(climbKey,JSON.stringify(saved))}catch{}}
  try{s.culture.load(JSON.parse(localStorage.getItem(stampsKey)))}catch{}
  s.onCue=i=>{
    if(!sound?.enabled)return

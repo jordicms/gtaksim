@@ -1,5 +1,6 @@
 import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
 import {markJunctions,priorities,following,exitLink} from './traffic.js'
+import {ascent,uphill,timeLabel,splitLabel} from './hill.js'
 import {bends} from './guidance.js'
 import {culture} from './culture.js'
 import {stages,venue} from './venues.js'
@@ -125,7 +126,7 @@ export const jobs=[
  {id:'ultimo-pase',title:'Último pase',intro:'El DJ llega en tren. Recógelo y reparte su equipo entre los dos bares.',cash:260,clock:4*1440+22*60+20,start:7,steps:[[6,'Recoge al DJ en la estación'],[12,'Deja los platos en Els Dolors'],[3,'Lleva al DJ a Sant Tomàs']]},
  {id:'punta',title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
  {id:'torre',title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
- ...stages
+ ...stages,uphill
 ]
 export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
@@ -139,7 +140,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const garageState=preferences(garage)
- const s={garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const s={race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
@@ -157,6 +158,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    const model=byId(id)
    if(!model)return 'Modelo desconocido'
    if(s.lab)return 'En Mohino se ensaya con el GT de serie'
+   if(s.race?.running)return 'Cambia de coche antes de iniciar la subida'
    if(s.room)return 'Sal a la calle para cambiar de coche'
    if(s.foot&&dist(s.car,s.foot)>5)return 'Acércate a tu coche para cambiarlo'
    if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return 'Detén el coche para usar el garaje'
@@ -248,18 +250,49 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   target(point)
  }
+ function finishAscent(ms,improved,delta,penalty){
+  const i=s.job,fresh=!records[i],time=timeLabel(ms)
+  const title=improved?(delta==null?'Primera subida':'Nueva mejor marca'):'Meta · El Bartolo'
+  const detail=[s.vehicle.name,time,delta==null?'':splitLabel(delta),penalty?'Rescates +'+penalty/1000+' s':'',fresh?'+'+jobs[i].cash+' €':''].filter(Boolean).join(' · ')
+  records[i]=Math.min(records[i]||Infinity,Math.ceil(ms/1000))
+  s.speed=0;s.skid=s.yawKick=s.steer=0
+  free();notify(title+' · '+detail,true)
+  s.dialog={at:'finish',role:'12 controles · 2,94 km',name:title,line:detail,options:['Repetir subida','Paseo libre'],
+    resolve:index=>{if(index===0)start(i)}}
+ }
+ function choose(i){
+   const d=s.dialog
+   if(!d||!d.options[i])return
+   s.dialog=null
+   d.resolve?.(i)
+ }
  function start(i){
-  const j=jobs[i];s.job=i;s.step=0;s.time=j.clock;s.timer=j.time||null;s.began=s.t
+  const j=jobs[i]
+  let profile
+  if(j.hill){
+    profile=(inland?.height||elevation(map)).corridor?.profiles.find(p=>p.kind==='bartolo')
+    if(!profile)return notify('La pista del Bartolo no está disponible')
+  }
+  s.race=null;target(null)
+  s.job=i;s.step=0;s.time=j.clock;s.timer=j.time||null;s.began=s.t
+  if(j.hill){
+    travel(20)
+    s.race=ascent(s,profile,repair,target,notify,finishAscent)
+    s.race.reset()
+    return
+  }
   if(j.venue)s.culture.visit(venue(j.venue))
   else travel(j.start)
   stage()
  }
  function free(id){
+  s.race=null
   endTrial()
   if(id!=null)s.culture.leave()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
+  if(s.race)return notify('Elige Paseo libre en Misiones para dejar la subida')
   if(s.room){s.culture.leave();return}
   if(s.foot){
    if(dist(s.car,s.foot)>5)return notify('Acércate al coche para subir')
@@ -280,6 +313,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(jobs[s.job]?.venue)stage()
  }
  function rescue(){
+  if(s.race)return s.race.reset()
   s.culture.leave()
   const a=net.snap(s.car,true,true)
   endTrial()
@@ -520,12 +554,14 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
-  drive(dt,keys);population(dt)
+  drive(dt,keys)
+  if(s.race)return s.race.tick(dt,keys)
+  population(dt)
   if(!s.lab?.engine)contacts(s,clear)
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
- Object.assign(s,{player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{choose,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)

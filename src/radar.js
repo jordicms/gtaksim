@@ -90,6 +90,10 @@ export function radar(map,s){
    const q=[x+(p[0]-x)*f,z+(p[1]-z)*f]
    dot(c,q,12/k,'#432d21');dot(c,q,9/k,'#ffdc56')
   }
+  if(s.showGhost&&s.race?.ghost){
+   dot(c,s.race.ghost.p,11/k,'#102b38')
+   dot(c,s.race.ghost.p,8/k,'#54ffdb')
+  }
   c.translate(x,z);c.rotate(s.angle);c.scale(1/k,1/k)
   const arrow=[[0,-23],[15,17],[0,10],[-15,17],[0,-23]]
   stroke(c,arrow,'#102533',7);fill(c,arrow,flat?'#ff883e':'#fff');c.restore()

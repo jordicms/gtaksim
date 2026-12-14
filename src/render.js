@@ -1,4 +1,5 @@
 import {effects,skidMarks} from './impactView.js'
+import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {showroom} from './showroom.js'
 import {playerCars} from './roadCars.js'
@@ -59,6 +60,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const reflectionsAt=reflections(scene,renderer,fleet,world)
  const atmosphere=world.dome.material.uniforms
  const interiors=insideView(models)
+ const race=raceView(scene,height,fleet.cars)
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
    range=high?450:260
@@ -123,15 +125,16 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    rack.visible=s.job===0&&s.step===2
    rack.position.y=s.vehicle.roof+.02
    if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])
-   goal.visible=!!s.goal&&dist(p,s.goal.p)<260
-   if(s.goal){
+   race(s)
+   goal.visible=!!s.goal&&!s.race&&dist(p,s.goal.p)<260
+   if(goal.visible){
      goal.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
      const walking=s.foot&&s.culture.active()
      goal.scale.setScalar(s.job===4?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
    }
    path.count=0
-   const spacing=s.foot?.8:3.8
+   const spacing=s.foot?.8:s.race?2.45:3.8
    obj.scale.setScalar(s.foot?.72:1)
    let carry=0
    for(let i=1;i<s.route.length&&path.count<65;i++){

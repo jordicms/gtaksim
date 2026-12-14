@@ -36,7 +36,7 @@ function play(map,car,traffic=false){
    assert.ok(s.culture.act())
    for(const i of answers){
      assert.ok(s.dialog)
-     s.culture.choose(i)
+     s.choose(i)
    }
    assert.ok(!s.dialog)
  }

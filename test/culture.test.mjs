@@ -17,7 +17,7 @@ function act(s,where,reply){
  s.room.p=where
  assert.ok(allowed(s.room.place,where))
  assert.ok(s.culture.act())
- if(reply!=null){assert.ok(s.dialog);s.culture.choose(reply)}
+ if(reply!=null){assert.ok(s.dialog);s.choose(reply)}
 }
 test('Todos los puestos, láminas y salidas se alcanzan sin atravesar muebles ni personajes',()=>{
  for(const v of venues){
@@ -73,8 +73,8 @@ test('La consigna exige hablar y acertar la pista. Los diálogos detienen la mar
  const {p}=s.room,t=s.t
  for(let j=0;j<120;j++)s.tick(1/60,{down:true})
  assert.equal(s.t,t);assert.equal(s.room.p,p)
- s.culture.choose(8);assert.ok(s.dialog)
- s.culture.choose(0);assert.equal(s.step,2)
+ s.choose(8);assert.ok(s.dialog)
+ s.choose(0);assert.equal(s.step,2)
  act(s,[4.49,-1.3],0);assert.equal(s.step,2)
  act(s,[4.49,-1.3],1);assert.equal(s.step,3)
  assert.equal(s.culture.focus()[0],'exit')
@@ -93,7 +93,7 @@ test('Los focos admiten un error, un reintento y una repetición sin duplicar la
    start(s,'telon');s.culture.act()
    act(s,[1,5],0);act(s,[-1.85,5.08],1)
    assert.equal(s.room.book.cue,0)
-   for(const button of [2,0,1,0])s.culture.choose(button)
+   for(const button of [2,0,1,0])s.choose(button)
    assert.ok(!s.dialog&&s.room.book.opened)
    assert.equal(s.job,-1)
    assert.equal(s.records[6],1)

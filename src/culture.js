@@ -113,12 +113,6 @@ export function culture(s,jobs,notify,advance,stage,yaw){
    s.steer=s.speed=0
    s.dialog={name,role,line,options,resolve,at:nearby()?.[0]}
  }
- function choose(i){
-   const d=s.dialog
-   if(!d||!d.options[i])return
-   s.dialog=null
-   d.resolve?.(i)
- }
  function count(id){
    const task=step()
    if(task?.[0]===id&&task[2]===s.room.place.id){advance();return true}
@@ -192,5 +186,5 @@ export function culture(s,jobs,notify,advance,stage,yaw){
  function load(values){
    if(Array.isArray(values))for(const id of values)if(venue(id))pass.add(id)
  }
- return {reset,visit,enter,leave,tick,nearby,focus,instruction,direct,act,choose,pass,load,active:step}
+ return {reset,visit,enter,leave,tick,nearby,focus,instruction,direct,act,pass,load,active:step}
 }
