@@ -27,7 +27,7 @@ if(!w.stream)report('original')
 else{
  const frame=(high=true)=>w.stream.update(...s.player(),high)
  frame();report('arranque')
- for(const i of [9,3,7,10,'mohino','bassot','tasio','balaguer','parada-curva','playa-senillar','piruli','centro','plaza','teatre','ajuntament','moll','calle-carrer-el-trinquet','la-pau','estacion',20,'horquilla','pista-bartolo','cima',21,17,'amanecer','centro-noche',9]){
+ for(const i of [9,3,7,'botavara','mirador','eurosol','palmeral','senia','fondo','anden',10,'mohino','bassot','tasio','balaguer','parada-curva','playa-senillar','piruli','centro','plaza','teatre','ajuntament','moll','calle-carrer-el-trinquet','la-pau','estacion',20,'horquilla','pista-bartolo','cima',21,17,'amanecer','centro-noche',9]){
   if(typeof i==='string')jump(s,trips.find(t=>t.id===i))
   else s.travel(i)
   for(let n=0;n<100;n++)frame()

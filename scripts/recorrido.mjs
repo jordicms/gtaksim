@@ -13,7 +13,7 @@ const executablePath=process.env.BRISA_CHROME
 const browser=await chromium.launch({channel:executablePath?undefined:'chrome',executablePath,headless:true,args:['--enable-gpu']})
 const errors=[]
 const coast=tripGroups.Costa
-const views=coast.slice(coast.indexOf('parada'),coast.indexOf('piruli')+1).map(id=>trips.find(t=>t.id===id))
+const views=coast.slice(coast.indexOf('botavara'),coast.indexOf('piruli')+1).map(id=>trips.find(t=>t.id===id))
 async function check(touch){
  const quality=touch?'Eco':'Alta'
  const page=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch})
@@ -29,7 +29,7 @@ async function check(touch){
  if(offline)await page.context().setOffline(true)
  await page.route('**/favicon.ico',route=>route.fulfill({status:204}))
  const url=offline?pathToFileURL('Brisa.html'):new URL('index.html',base)
- url.searchParams.set('vista','parada')
+ url.searchParams.set('vista',views[0].id)
  await page.goto(url.href)
  await page.locator('#load').waitFor({state:'hidden'})
  assert.ok(await page.locator('#quality').isEnabled())
@@ -56,9 +56,9 @@ async function check(touch){
  }
  await click('#tripKey')
  await click('[data-group="Costa"]')
- await click('[data-vista="parada"]')
+ await click('[data-vista="'+views[0].id+'"]')
  for(const trip of views){
-   if(trip.id!=='parada')await visit(trip)
+   if(trip!==views[0])await visit(trip)
    await page.waitForFunction(id=>new URLSearchParams(location.search).get('vista')===id,trip.id)
    await page.locator('#toast').waitFor({state:'hidden'})
    await capture(trip.id,true)

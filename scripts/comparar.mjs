@@ -3,10 +3,25 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla]')
+if(!folder||!['costa','desert','interior','ratlla','terrers'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers]')
 const coast=route==='costa',interior=route==='interior'
-const ratlla=route==='ratlla'
-const scenes=ratlla||interior?(ratlla?[
+const ratlla=route==='ratlla',terrers=route==='terrers'
+const scenes=ratlla||interior||terrers?(terrers?[
+ ['botavara','Tras las paradas de autobús, los bancos y la doble fila de palmeras acompañan la bajada hasta la pasarela.'],
+ ['eivissa','Las lamas sustituyen a los setos a la altura de Eivissa. El carril bici continúa junto a los pasos pintados.'],
+ ['mirador','La pérgola enmarca el comienzo de la rampa. La cubierta de los locales forma el paseo elevado.'],
+ ['bajada','Las dos hileras de palmeras bajan hacia el mar. Sigue las tablas hasta la bifurcación del paseo inferior.'],
+ ['barraques','La rampa gira hacia la playa tras el mirador. Los pasamanos siguen el desnivel del paseo.'],
+ ['eurosol','Una bajada en diagonal llega al espigón. El indicador de playas está junto al acceso.'],
+ ['palmeral','El carril bici se acerca a la calzada tras la isleta. A partir de aquí aparece el tráfico de frente.'],
+ ['senia','La esquina permite ver la galería del lado interior, el murete del paseo y las farolas curvas.'],
+ ['fondo','El trazado ciclista pasa por detrás del andén y vuelve a acercarse a la calzada tras la marquesina.'],
+ ['sigalero','Los bancos y los pasos se ajustan a la curva del paseo. Las vallas combinan ladrillo y celosía.'],
+ ['ribalta','El paseo se ensancha entre la alineación de palmeras y los bancos frente al mar.'],
+ ['anden','La vía ciclista cambia de dirección para dejar sitio a una marquesina de cubierta azul.'],
+ ['mirador','La misma vista de la pérgola con la configuración Eco.',true],
+ ['fondo','La dársena y el desvío del carril bici con la configuración Eco.',true]
+]:ratlla?[
  ['balaguer','La banda de aparcamiento se interrumpe junto al cruce. Las franjas blancas continúan sobre el carril bici.'],
  ['parada-curva','El carril bici se aparta de la calzada y vuelve a acercarse tras la marquesina azul.'],
  ['marquesina','Busca la cubierta de arco, el horario en el respaldo y la señal amarilla de la dársena.'],
@@ -134,12 +149,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

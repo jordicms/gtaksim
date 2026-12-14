@@ -69,7 +69,7 @@ npm run album -- "$fotos/vida" "$fotos/subida" "$fotos/cabinas" "$fotos/coches"
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **111 destinos**. En **Todos** aparecen los 45 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **123 destinos**. En **Todos** aparecen los 57 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -122,6 +122,18 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Palmeras del 312](https://jordicms.github.io/gtaksim/index.html?vista=palmeras) | En coche · Bancos y cierres de ladrillo |
 | ↗ | [Rotonda de la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=ratlla) | A pie · Isleta y salida hacia Castelló |
 | ↗ | [El Pirulí](https://jordicms.github.io/gtaksim/index.html?vista=piruli) | A pie · Monolito al final del paseo |
+| ↗ | [Espigón de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=botavara) | A pie · Acceso entre palmeras y faroles |
+| ↗ | [Carrer d’Eivissa](https://jordicms.github.io/gtaksim/index.html?vista=eivissa) | En coche · Villas, carril bici y cierres de lamas |
+| ↗ | [Mirador de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=mirador) | A pie · Pérgola de madera sobre la playa |
+| ↗ | [Bajada del mirador](https://jordicms.github.io/gtaksim/index.html?vista=bajada) | A pie · Pasarela de madera y paseo inferior |
+| ↗ | [Les Barraques](https://jordicms.github.io/gtaksim/index.html?vista=barraques) | A pie · Bandera y acceso al paseo inferior |
+| ↗ | [Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=eurosol) | A pie · Entre Els Terrers y Heliòpolis |
+| ↗ | [El Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=palmeral) | En coche · Cambio de sentido y galería comercial |
+| ↗ | [Sénia Sevilla](https://jordicms.github.io/gtaksim/index.html?vista=senia) | En coche · Comercios y barandilla azul |
+| ↗ | [Parada de Fondo](https://jordicms.github.io/gtaksim/index.html?vista=fondo) | En coche · Dársena amarilla junto a la playa |
+| ↗ | [Sigalero](https://jordicms.github.io/gtaksim/index.html?vista=sigalero) | En coche · Cerramientos y acceso al mar |
+| ↗ | [Ribalta](https://jordicms.github.io/gtaksim/index.html?vista=ribalta) | En coche · Última curva antes de Heliòpolis |
+| ↗ | [Andén de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=anden) | A pie · Marquesina y carril bici junto al mar |
 
 Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
@@ -168,10 +180,11 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red y el reintento. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las catorce vistas de Heliòpolis, desde la primera parada hasta el Pirulí, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 26 vistas de costa, desde el espigón de Els Terrers hasta el Pirulí, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
-- **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento. Se ejecuta también en Pages.
+- **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento.
+- **Avenida completa**. `npm run litoral` amplía el recorrido de la Ratlla hasta el extremo norte de Ferrandis Salvador. Sigue el carril derecho al entrar en el tramo de doble sentido y el centro de los de sentido único. La comparación de los dos motores a lo largo de 4,46 km se ejecuta en Pages.
 - **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
 - **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
 - **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
@@ -187,7 +200,46 @@ En los cruces se agrupan los nodos próximos y se da paso según la aproximació
 
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
-El tramo detallado de la CV-1502 alcanza unos **1.724 m y 27 pasos de peatones**. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+En Ferrandis Salvador se han detallado **4,19 km continuos y 53 pasos de peatones**. Hay seis pasos en el tramo residencial, veinte en el enlace de Els Terrers y veintisiete en los últimos 1.724 m hasta la Ratlla. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+### De Els Terrers a Heliòpolis
+
+En **J → Costa**, abre el [mirador de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=mirador). Atraviesa el hueco central de la pérgola y sigue las tablas entre palmeras. El cruce del paseo inferior está a unos 50 m. Para empezar directamente en la rampa, abre la [bajada](https://jordicms.github.io/gtaksim/index.html?vista=bajada). Desde [Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=eurosol), el camino que deja a la derecha la señal de las dos playas llega al espigón.
+
+Entre el cruce al sur de la zona residencial y la primera curva de Heliòpolis hay 1.820 m de eje. La reconstrucción parte de las vías 23995838, 499525338, 499525339, 586081225 y 55378185 de OpenStreetMap. El carril bici sigue los puntos de la vía 95948733. En las dársenas de Fondo y del enlace de Heliòpolis se separa de la calzada y pasa tras la marquesina. La prueba larga recorre en sentido norte los 4.460 m de avenida entre la Ratlla y la llegada al paseo peatonal.
+
+El [catálogo municipal de jardines, pág. 4](https://ayto.benicassim.es/wp-content/uploads/2021/12/catalogo_jardines_de_benicassim.pdf#page=4) sitúa el mirador frente al número 118 y describe su pérgola y las dos filas de palmeras datileras. [Turismo de Benicàssim](https://turismo.benicassim.es/playas/playa-elsterrers/) describe el paseo de madera junto a la playa. Las [páginas 13 y 14 del plan municipal de servicios de 2023](https://ayto.benicassim.es/wp-content/uploads/2023/05/20230512_actividades-temporada-de-playas.pdf#page=13) sitúan la rampa de Eurosol y la vigilancia de playa. El juego interpreta esa temporada con comercios y rótulos ficticios.
+
+La plataforma del mirador sustituye a tres volúmenes bajos de la cartografía. La altura de la plataforma, el perfil de las rampas y el mobiliario son aproximados. Las 34 vías peatonales tratadas suman unos 2,15 km, incluidos ramales con escaleras. Dos curvas se separan de las esquinas de edificios y dos extremos se acortan hasta la orilla jugable. La cámara acompaña la pendiente. Las pasarelas representan una selección de accesos.
+
+Las siguientes panorámicas de Street View sirvieron para contrastar el entorno. La fecha corresponde a la captura consultada. El servicio puede cambiar la imagen de destino.
+
+| Punto | Fecha | Detalles de referencia |
+|---|---|---|
+| [Tramo residencial](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0416988,0.0586468&heading=232) | noviembre de 2024 | Dos sentidos, carril bici rojo, aparcamiento en el lado interior, vallas de lamas y jardineras. |
+| [Acceso al espigón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0411820,0.0576943&heading=140) | noviembre de 2024 | Parada de vidrio y metal, baldosas, doble fila de palmeras, bancos y faroles de globo. |
+| [Entorno de El Cid](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0406328,0.0566696&heading=211) | noviembre de 2024 | Seto alto, pinos, doble banda junto al carril bici, coches y contenedores. |
+| [Hacia Eivissa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0400208,0.0555296&heading=126) | noviembre de 2024 | Villas de dos plantas, rejas, cierres claros y aproximación rojiza al paso. |
+| [Mirador de Els Terrers](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0394143,0.0543988&heading=129) | noviembre de 2024 | Rampa con barandilla tubular, cabina de vidrio, banco de hormigón, cartel con tejado y pérgola. |
+| [Bajada de les Barraques](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0391443,0.0538969&heading=135) | noviembre de 2024 | Bandera, rampa en esquina, franjas en el pavimento, bancos y paseo inferior con palmeras. |
+| [Parada antes de Eurosol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0385803,0.0528424&heading=233) | noviembre de 2024 | Marcas de parada, poste sin marquesina, banco, revestimiento de piedra y franja verde. |
+| [Acceso de Gimeno Tomás](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0378234,0.0514626&heading=158) | noviembre de 2024 | Jardín, celosía cerámica y escalera en esquina. |
+| [Eurosol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0377021,0.0512892&heading=115) | noviembre de 2024 | Bajada al espigón, pasamanos, fachada blanca, palmeras y señal entre las dos playas. El vallado de obra es temporal. |
+| [Carrer de la Punta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0371693,0.0507740&heading=212) | noviembre de 2024 | Galería baja de comercios, barandilla blanca, terrazas retranqueadas y aparcamiento en línea. |
+| [Palmeral](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0362609,0.0499692&heading=45) | noviembre de 2024 | Isleta triangular, flechas, locales azules y blancos, torres de viviendas. |
+| [Sénia Sevilla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0349666,0.0488246&heading=217) | noviembre de 2024 | Murete claro, farolas curvas, frente comercial elevado, barandilla azul y palmeras. |
+| [Parada cerca de Fondo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0331670,0.0472268&heading=35) | noviembre de 2024 | Marquesina con cubierta curva, dársena amarilla y desvío de la vía ciclista. |
+| [Sigalero](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0322376,0.0464303&heading=207) | noviembre de 2024 | Ladrillo, celosía blanca, paso lateral, acceso al mar y árboles de hoja ancha. |
+| [Ribalta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0313715,0.0458261&heading=190) | mayo de 2017 | Banco, banda peatonal de dos tonos, carril bici separado y palmeras. |
+| [Enlace de Heliòpolis](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0304649,0.0453921&heading=29) | julio de 2013 | Marquesina, fachada retranqueada, módulo blanco con ribete azul y aparcabicis. |
+
+Para comparar las doce llegadas con la edición `24a0d6c`, compila una copia de esa edición con los archivos `src/trips.js` y `src/streets.js` actuales. En la edición nueva, una vez hecho `npm run build`, indica la ruta de la copia anterior.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/terrers Brisa-Terrers.html terrers
+```
+
+El visor reúne doce parejas en Alta y dos en Eco. Las capturas usan la misma posición y hora. La inclinación de la cámara sigue el relieve de cada edición. El HTML se puede abrir sin red. Los enlaces al juego necesitan conexión.
 
 ### Referencias de Heliòpolis
 

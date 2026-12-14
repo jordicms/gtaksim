@@ -2,6 +2,17 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 9 · El enlace de Els Terrers · 14 de diciembre de 2026
+
+**J → Costa** suma doce llegadas. Ya se puede recorrer el [mirador](https://jordicms.github.io/gtaksim/index.html?vista=mirador), bajar por la [pasarela de madera](https://jordicms.github.io/gtaksim/index.html?vista=bajada) y cruzar el paseo inferior. [Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=eurosol), [El Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=palmeral) y [Fondo](https://jordicms.github.io/gtaksim/index.html?vista=fondo) enlazan con el tramo de la Ratlla. El selector suma 123 destinos y conserva los diez atajos numéricos. Consulta [las dieciséis panorámicas y la comparación con la edición anterior](README.md#de-els-terrers-a-heliòpolis).
+
+- El enlace abarca 1.820,41 m entre cruces, incluidos 5,73 m en el extremo de la sección residencial anterior. Se han detallado 4,19 km continuos de avenida entre el enlace del Torreón y la Ratlla. Hay 53 pasos de peatones. Los veinte del tramo nuevo incluyen ocho con cesión en ambos sentidos. Se han probado los cruces en la edición residencial y en la de terrazas.
+- El nuevo tramo incorpora siete paradas, cinco fuentes, 70 coches aparcados y dos desvíos del carril bici tras las marquesinas. Se han comprobado ambas aceras, los carriles de circulación y el ciclista cada 25 cm en el eje longitudinal. Se muestrearon además las 19 vías laterales con un radio libre de 1,26 m.
+- Las 34 vías peatonales suman 2.147,42 m. Las pruebas recorren 8.762 puntos con un radio libre de 78 cm y comprueban que se puede cruzar la pérgola y llegar al paseo inferior. La altura del mirador, las rampas y el equipamiento de temporada son aproximaciones para el juego. La prueba comprueba las colisiones del simulador y no evalúa la accesibilidad de la playa real.
+- `npm run litoral` sigue toda Ferrandis Salvador, incluido el acceso norte. El eje de los nueve tramos mide 4.460,43 m y la trayectoria prevista por el carril derecho, 4.459,93 m. Los cuatro coches llegaron sin daños ni contactos en ambos modos. La diferencia máxima respecto a la trayectoria prevista fue de 31,8 cm con la Pinar. Se conservó el estacionamiento y se retiró la circulación móvil. Los dos motores coincidieron en todas las muestras tomadas cada medio segundo.
+- Pasaron 191 pruebas y se verificaron los 440 paquetes de detalles. El comparador sin conexión reúne catorce parejas de imágenes. Se han probado los botones, las dimensiones y los enlaces a 320, 390, 844 y 1.440 píxeles de ancho.
+- En `npm run measure`, los búferes de geometría en Els Terrers pasan de 96,22 a 102,10 MiB. Se recupera el mismo valor tras el recorrido de ida y vuelta. El mirador ocupa 98,83 MiB y Eurosol, 100,21. Al cambiar a Eco tras volver al origen se obtienen 93,23 MiB. Se excluyen texturas, navegador y otros costes de la GPU.
+
 ## Iteración 8 · De Heliòpolis a la Ratlla · 14 de diciembre de 2026
 
 **J → Costa** suma diez llegadas. Ya se puede recorrer la avenida desde [la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=ratlla), entrar en la arena por el [Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) y ver [el Pirulí](https://jordicms.github.io/gtaksim/index.html?vista=piruli) a pie. El juego incluye 111 destinos, con los mismos diez atajos numéricos. Consulta [las referencias y el procedimiento para comparar las vistas](README.md#de-pintor-tasio-a-la-ratlla).
@@ -191,7 +202,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.724 m hasta la Ratlla. Queda revisar en detalle la conexión entre Els Terrers y el inicio de ese tramo. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
+La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. La parte detallada de Ferrandis abarca 4,19 km. Quedan por contrastar el acceso norte de la avenida y más puntos del paseo peatonal entre la torre de Sant Vicent y Voramar. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
 
 ## Registro
 
