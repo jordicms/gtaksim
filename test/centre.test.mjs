@@ -95,17 +95,14 @@ test('Los frentes respetan los pisos, miran a la calle y no atraviesan la manzan
  assert.ok(packet.uv.every(n=>n>0&&n<1))
  for(const b of spec.group){
    for(const [i,face] of Object.entries(b.fronts)){
-     const {kind,side,reach,style,levels,trade}=face
+     const {kind,side,reach,style,levels}=face
      const a=b.p[i],end=b.p[(+i+1)%b.p.length],len=dist(a,end)
      const nx=-side*(end[1]-a[1])/len,nz=side*(end[0]-a[0])/len
      const x=(a[0]+end[0])/2,z=(a[1]+end[1])/2
      assert.ok(!solid(x+.32*nx,z+.32*nz,.09))
      assert.equal(levels,Math.round(b.h/3.1))
      assert.ok(reach>=0&&reach<=1.37)
-     if(style==='shop'){
-       assert.ok(['tomas','bayer','cross','avenue','promenade'].includes(kind))
-       assert.ok(Number.isInteger(trade)&&trade>=0&&trade<8)
-     }
+     assert.ok(['portal','garage','school'].includes(style))
      totals[kind]=(totals[kind]||0)+1
    }
  }

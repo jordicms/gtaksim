@@ -97,7 +97,7 @@ async function check(touch){
    await openMenu()
    await page.locator('#perf').waitFor({state:'hidden'})
    await click('#tripFilters [data-group="'+group+'"]')
-   const ids=await page.locator('#stops button:visible').evaluateAll(list=>list.map(b=>b.dataset.vista))
+   const ids=await page.locator('#stops [data-vista]:visible').evaluateAll(list=>list.map(b=>b.dataset.vista))
    assert.deepEqual(ids,tripGroups[group])
    assert.equal(await page.locator('#tripFilters [aria-pressed=true]').getAttribute('data-group'),group)
    assert.ok(await page.locator('#pages').evaluate(el=>el.scrollWidth<=el.clientWidth+1))

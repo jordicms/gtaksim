@@ -3,10 +3,44 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
-const scenes=ratlla||interior||terrers||torreon||norte?(norte?[
+const comercio=route==='comercio'
+const scenes=ratlla||interior||terrers||torreon||norte||comercio?(comercio?[
+ ["local-veintiseis","Dos escaparates redondos enmarcan la entrada rosa del número 26 de Bayer. La puerta lleva el número de la calle y el balcón tiene barandilla de hierro."],
+ ["local-la-taverna","La arcada encalada, la reja y las hojas verde oliva miran a Josep Barberà i Ceprià."],
+ ["local-mamma-luisa","El zócalo negro recorre el chaflán. La vitrina del helado llega hasta la puerta y las mesas dejan paso en medio."],
+ ["local-coloma","En Sant Tomàs, la franja roja de Coloma y su toldo marfil se distinguen de las rayas de Florencia."],
+ ["local-la-manduca","Toldo de lona cruda, letras claras sobre madera y maceteros delante de la terraza."],
+ ["local-cajamar","La franja turquesa se apoya en una fachada clara con ventanas, acceso y cajero."],
+ ["local-4-bis-bistro","El marco turquesa, el vidrio y la persiana se adaptan al pequeño frente de Estatut."],
+ ["local-vin-up","Toldo azul verdoso y paños negros en La Pau. El alumbrado y los árboles quedan en la calle."],
+ ["local-la-vina","Letrero en granate, estantes de vino y un barril en la acera de la avenida de Castelló."],
+ ["local-antonio-mata","Marcos burdeos, letras rojas, ventanales y una pizarra de pie junto a la entrada."],
+ ["local-beni-blanc","El toldo claro y el frente negro identifican esta tienda de ropa al inicio de la avenida."],
+ ["local-carmelitano","Una portada de ladrillo, pilastras y hojas de madera dan acceso visual a la bodega."],
+ ["local-desierto-de-las-palmas","El borde de teja se proyecta sobre las ventanas. El frente se escalona con la pendiente del Desert."],
+ ["local-bruno","En la carretera de montaña, un alero bajo arroja sombra sobre los cristales."],
+ ["local-restaurante-azahar","Al norte de Voramar, el arco de entrada se abre entre faroles y un pequeño tramo de balaustrada blanca."],
+ ["local-kiosco-pizarro-playa","El quiosco con toldo de rayas se sitúa detrás del murete del paseo."],
+ ["local-hotel-albades","Lamas en la planta superior, revestimiento en tonos de madera y un vestíbulo de cristal."],
+ ["local-jota-s","El quiosco de la playa, sus mesas y la arena de L’Almadrava comparten el mismo encuadre."],
+ ["local-saona","El acceso, el toldo y el mobiliario de exterior se ven desde la explanada del Torreón."],
+ ["local-hotel-montreal","Las barandillas claras de Les Barraques marcan la altura de cada planta."],
+ ["local-intelier-bonaire","El conjunto de balcones blancos, revoco terracota y teja curva se reconoce desde la avenida."],
+ ["local-pizzeria-san-luis","En Eurosol, el rótulo oscuro y el porche blanco con travesaños dan sombra a las mesas."],
+ ["local-camping-florida","Los mástiles y las pizarras de la entrada de Sigalero sobresalen entre los paños blancos."],
+ ["local-servigroup-trinimar","La galería de la costa se interpreta con cubierta plana azul y barandilla verde."],
+ ["local-bora-bora","En Heliòpolis se aprecia el entramado blanco de la pérgola y las franjas de color aguamarina."],
+ ["local-mares-benicassim","En la Ratlla, las mesas y el toldo se abren al paseo que sigue la playa."],
+ ["mohino","Las fachadas altas de la playa alternan bandas de balcones, carpinterías y paños de color."],
+ ["curva","El recorrido junto al mar conserva las marcas de calzada y cambia la piel de los bloques del fondo."],
+ ["montornes","En la zona de chalés predominan el revoco de tierra, la piedra y las ventanas con contraventanas."],
+ ["centro-noche","Las luces de los escaparates conviven con las ventanas de las viviendas y el alumbrado de la calle."],
+ ["local-mamma-luisa","El modo Eco mantiene la esquina y los rótulos con texturas de menor resolución.",true],
+ ["local-bora-bora","El patio de la costa conserva el porche en Eco.",true]
+]:norte?[
  ['la-corte','Tras la bifurcación, las bandas rojas del carril bici siguen el borde del paseo.'],
  ['entrada-torreon','El cruce ciclista deja paso al tramo de aparcamiento. Hay cuatro contenedores en la acera de la izquierda.'],
  ['paso-torreon','El paso de peatones cruza el espacio entre las dos hileras de coches. Las marcas amarillas reservan la bajada a la arena.'],
@@ -177,12 +211,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

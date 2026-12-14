@@ -1,0 +1,128 @@
+import {terrace} from './shopTerrace.js'
+import {profileTrim} from './profileTrim.js'
+import {signTile,paneTile,atlasSize,display,elevationTile} from './shopStyle.js'
+import {clamp} from './geo.js'
+
+// Keep the glass plane behind the projecting piers and fascia. Assign
+// each piece its own UV rectangle including a gutter for the mip chain.
+function plane(surface,positions,rect,size){
+ const [x,y,w,h]=rect,[W,H]=size
+ const m=h<100?2.4:3.6,k=surface.uv.length
+ surface.quad(...positions,'#ffffff')
+ for(let j=k;j<surface.uv.length;j+=2){
+   surface.uv[j]=(x+m+(w-m*2)*surface.uv[j])/W
+   surface.uv[j+1]=1-(y+h-m-(h-m*2)*surface.uv[j+1])/H
+ }
+}
+function layout(front,store,length,base,level){
+ const {left,right,trade,seed}=store
+ const width=right-left
+ const x=(left+right)*.5
+ const bottom=store.ground??base,top=base+level,h=top-bottom
+ const cols=Math.max(2,Math.round((width-.25)/2.19))
+ const bay=(width-.24)/cols
+ const door=store.corner?-1:cols===2?seed%2:Math.floor(cols/2)
+ const bevel=front.plate!=null?.045:0
+ const height=clamp(.758*h,1.97,2.76)
+ const signLo=height+.075
+ const signHi=Math.min(h-.06,signLo+Math.min(.73,.225*h))
+ const signH=Math.max(.31,signHi-signLo-bevel)
+ const signW=Math.min(width-.19,signH*(width<4.2?6.2:8.6))
+ const shade=store.awning!=='none'&&store.reach>.54
+ const depth=Math.min(1.58,store.reach)
+ const valance=Math.max(1.98,height-.37*depth)
+ const bar=['cafe','bar','restaurante','pizza','vino','panaderia','helados'].includes(trade)
+ return {width,x,bottom,cols,bay,door,height,signLo,signH,signW,shade,depth,valance,bar,h}
+}
+export function storefront(surface,front,length,point,base,level){
+ for(const store of front.stores){
+   const v=layout(front,store,length,base,level)
+   const {width,x,bottom,cols,bay,door,height,signLo,signH,signW}=v
+   const size=atlasSize(store.count)
+   const draw=(u,y,w,h,depth,tile)=>{
+     const p=(a,b)=>point((u+a*w)/length,bottom+y+b*h,depth)
+     plane(surface,[p(-.5,0),p(.5,0),p(.5,1),p(-.5,1)],tile,size)
+   }
+   if(store.elevation>=0){
+     draw(x,0,width,v.h,.056,elevationTile(store.elevation))
+     continue
+   }
+   for(let j=0;j<cols;j++){
+     const sash=store.left+.12+bay*(j+.5)
+     const low=door===j?.04:v.bar?.21:.27
+     draw(sash,low,bay-.053,height-low,.054,paneTile(display(store,j,door)))
+   }
+   if(!store.corner||width>3.1)
+     draw(x,signLo,signW,signH,.224,signTile(store.number))
+   if(v.shade&&v.depth>.96&&width>4.6&&!store.corner&&['linen','teal'].includes(store.awning)){
+     draw(x,v.valance-.171,Math.min(width-.34,1.55),.199,v.depth+.057,signTile(store.number))
+   }
+ }
+}
+export function shopTrim(front,slab,length,base,level){
+ for(const store of front.stores){
+   const {seed,palette,trade}=store
+   const [back,ink,accent,stone]=palette
+   const {width,x,bottom,cols,bay,door,height,signLo,signH,shade,depth,valance,bar,h}=layout(front,store,length,base,level)
+   const block=(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>slab(c,x-length*.5+u,bottom-base+y,z,w,t,d,a,roll,turn)
+   if(store.elevation>=0){
+     profileTrim(store,block,width,h)
+     continue
+   }
+   const metal=seed%2?'#3a4244':'#c6c6bf',dark='#293035',cream='#f8edd6'
+   block(stone,0,h*.5,.014,width-.01,h,.056)
+   block(back,0,signLo+signH*.5,.125,width-.045,signH+.085,.17)
+   block(dark,0,signLo-.075,.149,width-.08,.066,.148)
+   block(accent,0,signLo+signH+.043,.156,width-.08,.033,.162)
+   for(let j=0;j<=cols;j++){
+     const edge=j===0||j===cols,u=(j-cols*.5)*bay
+     block(edge?stone:metal,u,height*.5,.112,edge?.221:.075,height,.164)
+     if(!edge)block(ink,u,height*.5,.201,.015,height,.013)
+   }
+   for(let j=0;j<cols;j++){
+     const u=(j+.5-cols*.5)*bay
+     if(j===door){
+       block(dark,u,.04,.109,bay-.057,.08,.173)
+       block(metal,u+bay*.29,1.105,.157,.04,.56,.056)
+       for(const y of [.91,1.31])block(metal,u+bay*.29,y,.115,.041,.046,.09)
+       if(bay>1.65)block(metal,u-bay*.082,height*.5,.099,.042,height,.066)
+     }else{
+       const y=bar?.215:.274
+       block(stone,u,y*.5,.089,bay-.034,y,.145)
+       block(accent,u,y,.14,bay-.035,.039,.169)
+       if(bay>1.42)block(metal,u,height*.85,.084,bay-.074,.042,.063)
+     }
+   }
+   if(shade){
+     const fabric=store.awning==='linen'?'#f0e2c6':store.awning==='teal'?'#4b8987':back
+     const w=width-.149
+     const rise=height-valance,span=Math.hypot(depth,rise),slope=Math.atan2(rise,depth)
+     const count=store.awning==='stripe'?Math.min(31,Math.ceil(w/.31)):1
+     for(let i=0;i<count;i++){
+       const u=(i+.5-count*.5)*w/count,c=i%2?cream:fabric
+       block(c,u,valance+rise*.5,depth*.5,w/count+.002,.058,span,slope)
+       block(c,u,valance-.071,depth,w/count+.002,.229,.064)
+     }
+     block(accent,0,valance-.193,depth,w+.025,.031,.083)
+     for(const k of [-1,1]){
+       block(metal,k*w*.49,valance+rise*.5-.059,depth*.5,.039,.037,span,slope)
+       block(metal,k*w*.49,height-.09,.147,.079,.26,.179)
+     }
+   }else if(!store.corner&&width>4){
+     for(const k of [-1,1]){
+       block(dark,k*width*.36,signLo+signH+.017,.273,.036,.047,.269)
+       block(dark,k*width*.36,signLo+signH-.012,.414,.139,.11,.14)
+       block('#ffe7ad',k*width*.36,signLo+signH-.071,.414,.11,.025,.11)
+     }
+   }
+   terrace(store,block,{width,h,height})
+   if(trade==='farmacia'&&store.reach>.87){
+     const u=width*.5-.24,y=height+.11
+     block(metal,u,y,.43,.062,.1,.76)
+     block('#128955',u,y,.65,.13,.62,.207)
+     block('#128955',u,y,.65,.13,.207,.62)
+     block('#5fedad',u,y,.65,.142,.54,.127)
+     block('#5fedad',u,y,.65,.142,.127,.54)
+   }
+ }
+}

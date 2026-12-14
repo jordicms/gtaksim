@@ -29,7 +29,7 @@ export function mohinoFrontage(){
  const runs=[]
  for(let a=3142;a<startBassot;a+=2.5){
    const b=Math.min(a+2.5,startBassot),z=(a+b)*.5
-   if(access(z)||[3163,3248,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
+   if(access(z)||[3163,3248,3291,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
    runs.push({a,b,z})
  }
  return runs
@@ -169,6 +169,8 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  for(let z=2884;z<3137;z+=1){
   if(access(z)||Math.abs(z-3006)<1.75||Math.abs(z-3042)<1.9)continue
   const d=-6.08
+  // The restaurant opens onto the pavement between the white screens.
+  if(Math.abs(z-2920)<4.8)continue
   if(z<2964){
    b('#e5e2d9',z,d,.95,.12,2.2,1.2)
    for(let i=0;i<6;i++)b('#c8c8c3',z+i/6-.42,d+.071,.96,.04,2.17,.029)

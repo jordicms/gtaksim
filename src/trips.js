@@ -1,4 +1,5 @@
 import directory from '../data/calles.json' with {type:'json'}
+import {commerce} from './shopRoutes.js'
 import {visits} from './visits.js'
 
 // Use the same normalisation in stable links and in the search field.
@@ -88,12 +89,17 @@ export const trips=[
  {id:'velas',name:'Veleros de Voramar',detail:'Tres catamaranes en la arena',site:2,walk:[-31.71,-1427.5],look:0.45,time:762},
  {id:'playa-voramar',name:'Playa de Voramar',detail:'Última pasarela y bajada a la arena',site:2,walk:[-22.9,-1651.3],look:1.41,time:553},
  {id:'voramar',name:'Hotel Voramar',detail:'Explanada y terraza del hotel',visit:4},
- ...streets
+ ...streets,
+ ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
-const searchTerms=trips.map(t=>({name:fold(t.name),detail:t.street?'':fold(t.detail)}))
+// Keep public links stable while accepting common spellings of street names.
+const queryText=s=>fold(s).replace(/\bbaier\b/g,'bayer').replace(/\bcastellon\b/g,'castello')
+ .replace(/\bsanto tomas\b/g,'sant tomas').replace(/\bbenicasim\b/g,'benicassim')
+ .replace(/\bjaime i\b/g,'jaume i').replace(/\bsecretario\b/g,'secretari')
+const searchTerms=trips.map(t=>({name:queryText(t.name),detail:t.street?'':queryText(t.detail+' '+(t.alias||''))}))
 export function matchingTrips(ids,query){
- const term=fold(query)
+ const term=queryText(query)
  if(!term)return ids
  const words=term.split(' '),results=[[],[],[],[]]
  // Enter follows the displayed order. A full name takes precedence over
@@ -112,6 +118,7 @@ export const tripGroups={
  Todos:trips.map(t=>t.id),
  Centro:['centro','plaza','sant-tomas','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
+ ...Object.fromEntries(['Comer','Tiendas','Servicios'].map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
  Costa:['mohino','heliopolis',
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
@@ -128,7 +135,7 @@ export function nextTripIndex(current,dir,group='Todos'){
  const id=ids[i<0?(dir<0?ids.length-1:0):(i+dir+ids.length)%ids.length]
  return indexes.get(id)
 }
-const landmarks=trips.filter(t=>t.walk&&!t.street&&t.id!=='playa-bassot')
+const landmarks=trips.filter(t=>t.walk&&!t.street&&!t.shop&&t.id!=='playa-bassot')
 const highViews=[visits[5][3],...['plaza','teatre','ajuntament','piruli','tarima'].map(id=>trips[indexes.get(id)].walk)]
 export function walkingAim(p){
  let distance=9
@@ -137,6 +144,7 @@ export function walkingAim(p){
  return 2.53+1.39*t*t*(3-2*t)
 }
 export function walkingPlace(p,current){
+ if(current?.shop&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<7)return current.name
  if(current?.street&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<8)return current.name
  let t,best=12
  for(const place of landmarks){

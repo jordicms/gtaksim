@@ -68,7 +68,7 @@ export function summer({local,letter,shadow,plants,plan},kind,p){
      rod(white,-1.69*side,8.35*k,.519,.41,.812)
      draw(plants.Seto,'#91aa6e',-1.69*side,8.35*k,1.21,.966,1.115,1.14)
    }
-   sign(side>0?'CANYÍS':'LA PINEDA',0,9.24,2.895,3.53,.563,0,side>0?teal:'#97472e')
+   sign(side>0?'TERRASSA':'VILLA SOFÍA',0,9.24,2.895,3.53,.563,0,side>0?teal:'#97472e')
    shade(7.21,21.46)
  }else if(kind==='post'){
    rod(white,0,0,1.265,.065,2.66)

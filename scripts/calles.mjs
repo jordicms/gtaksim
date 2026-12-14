@@ -1,10 +1,11 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {dist,segment,nearRoad,buildingIndex} from '../src/geo.js'
-import {frontages,platePosition} from '../src/fronts.js'
+import {platePosition} from '../src/fronts.js'
 import {simulation,yaw,move} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {lampSites} from '../src/town.js'
+import {retailBlocks} from '../src/shops.js'
 import {streetType} from '../src/streets.js'
 import {poolIndex} from '../src/pools.js'
 
@@ -74,16 +75,17 @@ function carPoint(s,{walk,look}){
  }
 }
 export function streetWalks(map){
- const s=simulation(map),names=[],fronts=frontages(map,undefined,names)
+ const s=simulation(map),names=[],{fronts}=retailBlocks(map,undefined,names)
  const byId=new Map(map.roads.map(r=>[r.id,r])),paths=footways(map)
  const rows=new Map(names.map(name=>[name,{name,faces:0,metres:0,shops:0,signs:[]}]))
  for(const [b,edges] of fronts)for(const [i,f] of Object.entries(edges)){
    const a=b.p[i],end=b.p[(+i+1)%b.p.length],len=dist(a,end)
+   if(f.way==null)continue
    const road=byId.get(f.way),name=road.name.replace('Carrer de Sant Tomàs','Carrer Sant Tomàs')
    const row=rows.get(name)
    if(!row)throw Error('Falta una placa en '+name)
    row.faces++;row.metres+=len
-   if(f.style==='shop')row.shops++
+   row.shops+=f.stores?.filter(t=>!t.corner).length||0
    if(f.plate==null)continue
    const {t}=platePosition(f,len),u=f.side>0?t:1-t
    const p=a.map((v,k)=>v+u*(end[k]-v))
@@ -112,7 +114,7 @@ export function streetGuide(rows,trips){
    '',
    'Abre una calle para llegar a pie. El GT queda en una vía cercana. Con **B** y **N** puedes retroceder o avanzar por esta lista. En **J → Calles** puedes buscar sin tildes.',
    '',
-   'La longitud suma los tramos de fachada recreados en cada calle y se redondea al metro. Una finca en esquina puede tener más de un frente. Los locales representan comercios ficticios. Consulta las [referencias de calle](README.md#referencias-del-centro-y-del-interior) y los [puntos de llegada](data/calles.json).',
+   'La longitud suma los tramos de fachada recreados en cada calle y se redondea al metro. Una finca en esquina puede tener más de un frente. La columna de locales cuenta las entradas situadas en estos frentes del centro. El [directorio de comercios](COMERCIOS.md) incluye también los demás barrios. Consulta las [referencias de calle](README.md#referencias-del-centro-y-del-interior) y los [puntos de llegada](data/calles.json).',
    '',
    '| Calle o plaza | Frentes | Longitud (m) | Locales | Placas |',
    '|---|---:|---:|---:|---:|'

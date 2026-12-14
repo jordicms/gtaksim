@@ -23,7 +23,7 @@ export const isSection=(r,a,b)=>!r.walk&&r.name.includes('Ferrandis')&&
 // Observed frontage types, not surveyed property boundaries. Side -1 is inland.
 export const frontage={
  '-1':[[432,'stone'],[476,'iron'],[525,'white'],[578,'garden'],[616,'timber'],[654,'white'],[706,'timber'],[738,'garden'],[813,'clay'],[840,'shops'],[865,'hedge'],[922,'park'],[940,'garden'],[1001,'white'],[1031,'garden'],[1046,'stone']],
- '1':[[428,'iron'],[472,'stone'],[552,'white'],[595,'slats'],[638,'hedge'],[680,'white'],[722,'slats'],[772,'scallop'],[799,'stone'],[834,'iron'],[872,'white'],[901,'slats'],[934,'picket'],[991,'peach'],[1046,'white']]
+ '1':[[428,'iron'],[472,'stone'],[550,'white'],[564,'shops'],[595,'slats'],[638,'hedge'],[680,'white'],[722,'slats'],[754,'scallop'],[763,'shops'],[772,'scallop'],[799,'stone'],[834,'iron'],[872,'white'],[901,'slats'],[934,'picket'],[991,'peach'],[1046,'white']]
 }
 export const access=(z,k)=>k<0?junctions.some(j=>Math.abs(z-j)<3.35):gaps.some(j=>Math.abs(z-j)<1.55)
 export const gate=(z,k)=>(k<0?[458,481,544,571,603,632,681,719,757,811,844.8,943.8,984,1010]:[408,450,503,547,610,673,701,740,791,821,875,904,954,980,1015]).some(j=>Math.abs(z-j)<1.88)

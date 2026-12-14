@@ -1,0 +1,413 @@
+// Fit public addresses to visible ground-floor edges once, off the render path.
+// Parcel entrances, postal numbers and shop doors need not coincide. Preserve
+// the source point in the catalogue and store the actual game frontage separately.
+import {readFileSync,writeFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {dist,segment,clamp,buildingIndex,yaw,move} from '../src/geo.js'
+import {special,summitBlock} from '../src/visits.js'
+import {civicBlock,suspended,underMirador} from '../src/civic.js'
+import {inTerrers,inlandWalk} from '../src/terrers.js'
+import {localPoint} from '../src/ratlla.js'
+import {laneWidth,inTown} from '../src/streets.js'
+import {design} from '../src/shopStyle.js'
+import {frontages} from '../src/fronts.js'
+import {stalls,terraceSigns,tablePoints} from '../src/shopStands.js'
+import {simulation} from '../src/sim.js'
+import {guide} from './directorio.mjs'
+import {connections} from './accesos.mjs'
+import {survey} from '../src/survey.js'
+
+const round=n=>+n.toFixed(2)
+const pair=p=>p.map(round)
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+function street(name){
+ const v=norm(name||'').replace(/\b(?:carrer|carre|avda|av|avenida|avinguda|passeig|paseig|paseo|calle|plaza|placa|del|dels|d|les|la|els|el|los|de|l|en|escriptor|i)\b/g,' ')
+   .replace(/santo\b/g,'sant').replace(/\bsan vicente\b/,'sant vicent').replace(/castellon/,'castello').replace(/dolores/,'dolors')
+   .replace(/il lustracio|ilustracion|ilustracio/g,'illustracio').replace(/baier/,'bayer').replace(/estacion/,'estacio')
+   .replace(/secretario/,'secretari').replace(/maestro/,'mestre').replace(/salinas/,'salines').replace(/cruces/,'creus').replace(/correos/,'correus')
+   .replace(/\bsta\b/,'santa').replace(/[\s\d]+/g,' ').trim()
+ return v
+}
+const alike=(a,b)=>a&&b&&(a===b||(' '+a+' ').includes(' '+b+' ')||(' '+b+' ').includes(' '+a+' '))
+const key=(x,z)=>Math.floor(x/50)+Math.floor(z/50)*10000
+function index(){
+ const grid=new Map()
+ function add([x,z],[u,v],item){
+   for(let i=Math.floor(Math.min(x,u)/50);i<=Math.floor(Math.max(x,u)/50);i++){
+     for(let j=Math.floor(Math.min(z,v)/50);j<=Math.floor(Math.max(z,v)/50);j++){
+       const k=i+j*10000
+       if(!grid.has(k))grid.set(k,[])
+       grid.get(k).push(item)
+     }
+   }
+ }
+ function at(p,r=1){
+   const items=new Set(),mid=key(...p)
+   for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){
+     const g=grid.get(mid+i+j*10000)
+     if(g)for(const e of g)items.add(e)
+   }
+   return [...items]
+ }
+ return {add,at}
+}
+function ground(map){
+ const roads=index(),walls=index()
+ const solid=buildingIndex([...map.buildings,...stalls])
+ const base=frontages(map,solid)
+ for(const road of map.roads){
+   const name=street(road.name),width=laneWidth(road)
+   for(let j=1;j<road.p.length;j++){
+     const a=road.p[j-1],b=road.p[j],l=dist(a,b)
+     if(l>.08)roads.add(a,b,{a,b,l,name,road,width})
+   }
+ }
+ for(const [bi,b] of map.buildings.entries()){
+   if(special(b)||summitBlock(b)||underMirador(b)||suspended(b)||civicBlock(b))continue
+   const edges=base.get(b)
+   for(const [i,a] of b.p.entries()){
+     const end=b.p[(i+1)%b.p.length],len=dist(a,end)
+     if(len<2.35||edges?.[i]?.style==='school')continue
+     walls.add(a,end,{a,b:end,bi,i,len,old:edges?.[i]})
+   }
+ }
+ return {roads,walls,solid}
+}
+function place(e,t,depth=0){
+ return [e.a[0]+(e.b[0]-e.a[0])*t+e.nx*depth,e.a[1]+(e.b[1]-e.a[1])*t+e.nz*depth]
+}
+function exposed(g,e){
+ if(e.open!=null)return e.open
+ const {a,b,len,old}=e
+ const ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len
+ const front=old?.side||(g.solid((a[0]+b[0])*.5-uz*.19,(a[1]+b[1])*.5+ux*.19,.01)?-1:1)
+ e.side=front;e.nx=-uz*front;e.nz=ux*front
+ e.open=false
+ if(g.solid(...place(e,.5,.32),.09))return false
+ // Party walls often have only a short gap or a drain between them.
+ for(const t of [.5,.17,.83])for(const v of [.27,.74,1.3,1.9]){
+   if(g.solid(...place(e,t,v),.07))return false
+ }
+ e.open=true
+ return true
+}
+function ways(g,e){
+ if(e.ways)return e.ways
+ const mid=place(e,.5)
+ const ways=[]
+ for(const r of g.roads.at(mid)){
+   const h=segment(...mid,r.a,r.b)
+   if(h.d>49||h.d<.2)continue
+   const front=(h.x-mid[0])*e.nx+(h.z-mid[1])*e.nz
+   if(front<h.d*.31)continue
+   const slope=Math.abs((r.a[0]-r.b[0])*e.nx+(r.a[1]-r.b[1])*e.nz)/r.l
+   const cost=4*slope+8*(1-front/h.d)+.19*h.d+(!r.name?1.7:0)
+   ways.push({r,h,cost,front})
+ }
+ e.ways=ways.sort((a,b)=>a.cost-b.cost)
+ return ways
+}
+function visible(g,e,road){
+ if(road.seen!=null)return road.seen
+ const m=place(e,.5),{h}=road
+ for(let d=1.98;d<h.d-.34;d+=.67){
+   if(g.solid(m[0]+(h.x-m[0])*d/h.d,m[1]+(h.z-m[1])*d/h.d,.095))return road.seen=false
+ }
+ return road.seen=true
+}
+function candidates(g,item){
+ const {p,marker,edge}=item,wanted=street(item.address.split(',')[0])
+ const list=[]
+ const search=edge?2:1
+ for(const e of g.walls.at(p,search)){
+   if(edge&&(e.bi!==edge[0]||e.i!==edge[1]))continue
+   const foot=segment(...p,e.a,e.b)
+   if(!edge&&foot.d>44||!exposed(g,e))continue
+   const dist2=marker?segment(...marker,e.a,e.b).d:foot.d
+   let best=Infinity,way
+   for(const w of ways(g,e)){
+     const match=alike(wanted,w.r.name)
+     const score=w.cost+(match?-6:wanted?2:0)+(e.old?.way===w.r.road.id?-1.4:0)
+     if(score<best&&visible(g,e,w)){best=score;way=w}
+   }
+   if(!way)best=12
+   const weighted=marker?foot.d*.62+dist2*.38:foot.d
+   const span=Math.min(8,e.len*.5)
+   const size=Math.max(0,4.2-e.len)*1.3-span*.11
+   const score=weighted+best+size+(e.old?.plate!=null?.6:0)
+   const anchor=marker?segment(...marker,e.a,e.b).t*.62+foot.t*.38:foot.t
+   list.push({e,item,score,anchor,way,d:foot.d})
+ }
+ return list.sort((a,b)=>a.score-b.score||a.e.bi-b.e.bi||a.e.i-b.e.i)
+}
+function assign(g,items){
+ const opts=items.map(x=>candidates(g,x))
+ const urgency=rows=>!rows.length?-Infinity:rows[0].item.edge?1e6:Math.min(200,(rows[1]?.score??300)-rows[0].score)
+ const used=new Map(),unplaced=[]
+ for(const rows of opts.slice().sort((a,b)=>urgency(b)-urgency(a))){
+   let best=Infinity,choice
+   for(const c of rows){
+     if(c.score>=best)break
+     const n=used.get(c.e)?.length||0,span=c.e.len/(1+n)
+     if(span<2.35)continue
+     const score=c.score+(n?Math.max(.5,6.65-span)*1.32:0)
+     if(score<best){best=score;choice=c}
+   }
+   if(!choice){unplaced.push(items[opts.indexOf(rows)]);continue}
+   const {e}=choice
+   if(!used.has(e))used.set(e,[])
+   used.get(e).push(choice)
+ }
+ return {used,opts,unplaced}
+}
+function cuts(e,locations){
+ const len=e.len
+ const widths=locations.map(({item})=>item.id==='4-bis-bistro'?4.46:({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const total=widths.reduce((x,y)=>x+y)
+ const fill=total*1.35>=len,left=total>len?len/locations.length:0
+ let start=0
+ const packed=[]
+ for(const [i,point] of locations.entries()){
+   const w=left||(fill?widths[i]*len/total:widths[i])
+   const last=len-widths.slice(i).reduce((x,y)=>x+y)
+   // Keep the west end of the service wing clear of the return wall.
+   const target=point.item.id==='desierto-de-las-palmas'?2.22:point.anchor*len-w*.5
+   const offset=fill?start:clamp(target,start,last)
+   start=offset+w
+   packed.push([round(offset),round(start)])
+ }
+ return packed
+}
+
+function line(test,p,q,r,step=.48){
+ const l=dist(p,q)
+ for(let t=0;t<l;t+=step){
+   if(test(p[0]+(q[0]-p[0])*t/l,p[1]+(q[1]-p[1])*t/l,r))return false
+ }
+ return true
+}
+function reach(way){
+ const max=way?.r.road.name==='Carrer de la Pau'?.77:1.63
+ return round(Math.min(max,Math.max(0,(way?.front??1.8)-(way?.r.width??0)*.5-.26)))
+}
+// A projecting canopy across a narrow street can be in the camera frustum
+// even when neither the pedestrian nor the storefront touches a building.
+function shades(used){
+ const awnings=[]
+ for(const [e,shops] of used){
+   shops.sort((a,b)=>a.anchor-b.anchor)
+   for(const [i,[lo,hi]] of cuts(e,shops).entries()){
+     const {item,way}=shops[i],v=reach(way)
+     if(v<.54||design(item).awning==='none'||design(item).elevation>=0)continue
+     const edge=(u,d)=>place(e,u/e.len,d)
+     awnings.push({p:[edge(lo,0),edge(hi,0),edge(hi,v),edge(lo,v)]})
+   }
+ }
+ return buildingIndex(awnings)
+}
+function approach(map,used){
+ const covered=shades(used)
+ const s=simulation({...map,storefronts:[]})
+ // A 75 cm bollard or a seat can block walking but cannot hide the sign.
+ const tall=map.street.obstacles.filter(b=>!b.parked&&b.p.some(a=>dist(a,b.p[0])>.8))
+ const occupied=buildingIndex([...map.buildings,...stalls,...tall])
+ const sticks=map.street.town.fixtures.filter(o=>o.type==='lamp'||o.type==='tree')
+ const posts=buildingIndex(sticks.map(o=>({p:[o.p]})))
+ const crowns=buildingIndex(sticks.filter(o=>o.type==='tree').map(o=>({p:[o.p]})))
+ const pools=buildingIndex(map.pools.map(p=>({p})))
+ const fences=buildingIndex([...map.borders,...map.walls].flatMap(([,points])=>points.slice(1).map((b,i)=>({p:[points[i],b]}))))
+ // First person arrivals try the same pavement and the pavement opposite.
+ // A long view is preferable to a road lane or a blocked line of sight.
+ function onFoot(p,n,width,offset=.28,id,fine=false){
+   // Observed obstructions in the game include trees opposite glazing,
+   // the uphill return of a wall and the nearest parked vehicles.
+   const viewpoint={
+     'hotel-canada':[5.82,-2.14],
+     'hotel-bosquemar':[3.08,-1.03],
+     'ruben-abargues':[5.62,2.54], 'elvetia':[6.13,-2.84], 'hotel-la-torre':[6.1,-1.7],
+     'lola':[5.97,0], 'ernesto':[5.85,.88]
+   }[id]
+   const links=s.net.nearby(p,1)
+   let best
+   const aim=Math.max(4.35,width*.65+1.64)
+   const origin=[p[0]+n[0]*offset,p[1]+n[1]*offset]
+   for(let d=1.68;d<23;d+=fine?.08:.3){
+     for(const ratio of [0,.16,-.16,.33,-.33,.53,-.53,.81,-.81,1.12,-1.12,...(fine?[1.59,-1.59,1.88,-1.88]:[])]){
+       let score=Math.abs(d-aim)*.63+Math.abs(ratio)*3.3+Math.max(0,aim-d)*.75
+       if(viewpoint)score+=Math.hypot(d-viewpoint[0],ratio*d-viewpoint[1])*5.6
+       if(best&&score>=best.score)continue
+       const q=pair([p[0]+n[0]*d-n[1]*ratio*d,p[1]+n[1]*d+n[0]*ratio*d])
+       if(occupied(...q,.41)||pools(...q,.42)||fences(...q,.41)||posts(...q,.82))continue
+       let margin=Infinity
+       for(const e of links){
+         if(Math.abs(e.from.p[0]-q[0])>27||Math.abs(e.from.p[1]-q[1])>27)continue
+         const h=segment(...q,e.from.p,e.to.p)
+         margin=Math.min(margin,h.d-laneWidth(e.r)*.5)
+       }
+       if(margin<.39)score+=50+Math.max(0,1-margin)*13
+       if(covered(...q,.29))score+=10
+       if(d>aim)score+=(Math.hypot(d,d*ratio)-d)*.89
+       if(d<3.49)score+=Math.pow(Math.max(0,3.49-d*Math.hypot(1,ratio)),2)*5
+       if(best&&score>=best.score||!line(occupied,origin,q,.095))continue
+       if(!line(posts,origin,q,.65))score+=7
+       if(!line(crowns,origin,q,1.18))score+=4
+       if(!line(pools,origin,q,.4))score+=8
+       // Keep both ends of the lettering visible around projecting corners.
+       for(const k of [-1,1]){
+         const x=k*Math.min(width*.35,2.25)
+         const side=[origin[0]-n[1]*x,origin[1]+n[0]*x]
+         if(!line(occupied,side,q,.118))score+=4
+       }
+       if(!line(fences,origin,q,.08))score+=4
+       if(best&&score>=best.score||!s.safe(q,.4))continue
+       if(!line(s.blocked,origin,q,.08))score+=1.35
+       if(!best||score<best.score)best={score,walk:q,look:+yaw(q,p).toFixed(5),margin}
+     }
+   }
+   if(!fine&&(!best||best.margin<.39||best.score>7||viewpoint))return onFoot(p,n,width,offset,id,true)
+   return best
+ }
+ function park({walk,look}){
+   const options=[]
+   for(const e of s.net.nearby(walk,2)){
+     if(!e.from.main||!e.to.main)continue
+     for(const t of [.5,.15,.85]){
+       const p=pair(e.from.p.map((v,i)=>v+(e.to.p[i]-v)*t))
+       const d=dist(walk,p)
+       if(d>=9)options.push({score:Math.abs(d-15)+12*Math.cos(yaw(walk,p)-look),p})
+     }
+   }
+   for(const {p} of options.sort((a,b)=>a.score-b.score)){
+     if(!s.safe(p,2))continue
+     const snap=s.net.snap(p,true,true)
+     if(snap.d<.015&&line(s.blocked,move(p,snap.yaw,-1.68),move(p,snap.yaw,1.68),1.04))return p
+   }
+   return pair(s.net.snap(walk,true,true).p)
+ }
+ return {onFoot,park}
+}
+
+// Test full chair footprints, not just the centre of the table. Reject
+// placements in doorways, across a walking arrival, in a pool or against
+// the travelling lane. Installation is independent of render distance.
+function furnish(map,rows,g){
+ const occupied=buildingIndex([...map.buildings,...stalls,...map.street.obstacles,
+   ...map.pools.map(p=>({p})),...rows.map(r=>({p:[r.walk]}))])
+ const height=map.street.height,used=[]
+ function open(q,y){
+   if(Math.abs(height(...q)-y)>.107||occupied(...q,.29))return false
+   if(inTerrers(...q)){
+     const [t,d]=localPoint(map.street.terrers.at,...q)
+     if(Math.min(Math.abs(d-inlandWalk(t)),Math.abs(d-map.street.terrers.footway(t)))<.96)return false
+   }
+   for(const e of g.roads.at(q))if(!e.road.walk&&segment(...q,e.a,e.b).d<e.width/2+.92)return false
+   return !used.some(other=>dist(other,q)<1.07)
+ }
+ for(const row of rows){
+   if(!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   const thing=design(row)
+   if(thing.elevation>=0||row.wall[5]<1.31)continue
+   const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
+   const left=width/2-1.11,y=height(...row.p)
+   if(left<1.88||count<1)continue
+   // Leave the central two metres for the entrance.
+   for(let u=left;u>=1.88;u-=2.02)for(const k of [-1,1]){
+     const t=round(u*k)
+     // Keep the outside of the tight turn from Les Oliveres into Bad
+     // Salzdetfurth clear for long vehicles, including the Serra.
+     if(row.id==='nou-cafe'&&t>3)continue
+     const [a,b,c,d]=tablePoints(map,row,t)
+     const mid=(p,q)=>pair([(p[0]+q[0])/2,(p[1]+q[1])/2])
+     const centre=mid(a,c)
+     if(![a,b,c,d,mid(a,b),mid(c,d),centre].every(q=>open(q,y)))continue
+     if(rows.some(r=>dist(r.walk,centre)<2.06||dist(r.point,centre)<3.15))continue
+     used.push(centre)
+     ;(row.tables??=[]).push(t)
+   }
+ }
+}
+
+// Recessed buildings need a paved way across the garden. Stop the
+// paving at the first public pavement, wall or pool. A second short,
+// wider rectangle carries the threshold even if the entry path bends.
+function porches(map,rows,g){
+ const pool=buildingIndex(map.pools.map(p=>({p})))
+ for(const row of rows){
+   const {p,wall,trade}=row
+   if(!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
+   const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
+   const roads=g.roads.at(p),w=hi-lo-.1
+   const room=(d,r)=>{
+     const q=move(p,a,d,r)
+     if(pool(...q,.38)||g.solid(...q,.08))return false
+     for(const e of roads)if(segment(...q,e.a,e.b).d<e.width*.5+(e.road.walk?.34:.95))return false
+     return true
+   }
+   const lodge=['hotel','camping','restaurante','clinica','mercado','motor'].includes(trade)
+   const pavement=(width,max)=>{
+     let d=.31
+     for(;d<max;d+=.29){
+       const n=Math.ceil(width/.89)
+       let open=true
+       for(let j=0;j<=n;j++)if(!room(d,width*(j/n-.5))){open=false;break}
+       if(!open)break
+     }
+     return round(d-.26)
+   }
+   const apron=pavement(w,lodge?3.74:2.2)
+   const path=pavement(Math.min(w,2.13),lodge?17:8.1)
+   if(Math.max(apron,path)>2.13)row.court=[apron,path]
+ }
+}
+
+export function shopWalks(map,items){
+ const g=ground(map)
+ const {used,unplaced}=assign(g,items.filter(t=>!(t.id in terraceSigns)&&!stalls.some(b=>b.id===t.id)))
+ for(const [j,b] of stalls.entries()){
+   const [a,end]=b.p,len=dist(a,end)
+   const e={a,b:end,len,bi:map.buildings.length+j,i:0,side:1,nx:(a[1]-end[1])/len,nz:(end[0]-a[0])/len}
+   used.set(e,[{item:items.find(t=>t.id===b.id),anchor:.5}])
+ }
+ const {onFoot,park}=approach(map,used)
+ const rows=[],surveyed=[]
+ for(const [id,{p,walk}] of Object.entries(terraceSigns)){
+   const {name,sign,trade,address}=items.find(t=>t.id===id)
+   const look=+yaw(walk,p).toFixed(5),point=park({walk,look})
+   rows.push({id,name,sign,trade,address,p,point,walk,look})
+ }
+ for(const [e,shops] of used){
+   const cut=cuts(e,shops)
+   for(const [i,shop] of shops.entries()){
+     const {item,way}=shop
+     const [lo,hi]=cut[i],p=pair(place(e,(lo+hi)/2/e.len))
+     // The low retaining walls of the promenade sit below eye level.
+     const counter=item.id==='jimena'||item.id==='kiosco-pizarro-playa'
+     const view=onFoot(p,[e.nx,e.nz],hi-lo,counter?1.32:.28,item.id)
+     if(!view){unplaced.push(item);continue}
+     const {walk,look}=view
+     const point=park(view)
+     const side=e.side
+     const wall=[e.bi,e.i,side,lo,hi,reach(way)]
+     const {id,name,trade,sign}=item
+     const address=item.address||way?.r.road.name||'Benicàssim'
+     rows.push({id,name,sign,trade,address,wall,p,point,walk,look})
+     surveyed.push({id,score:round(view.score),margin:round(view.margin),d:round(dist(p,item.p)),width:round(hi-lo),street:way?.r.road.name,p,walk,point,old:!!e.old})
+   }
+ }
+ furnish(map,rows,g)
+ porches(map,rows,g)
+ const missing=connections(map,rows,simulation({...map,storefronts:rows}).net)
+ if(missing.length)throw Error('Sin ruta desde la calle hasta '+missing.join(', '))
+ return {rows,unplaced,surveyed}
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const map=JSON.parse(readFileSync('data/benicassim.json'))
+ const items=JSON.parse(readFileSync('data/comercio.json'))
+ map.street=survey(map)
+ const {rows,unplaced,surveyed}=shopWalks(map,items)
+ if(unplaced.length)throw Error('Sin fachada o acceso seguro para '+unplaced.map(o=>o.id).join(', '))
+ writeFileSync('COMERCIOS.md',guide(items,rows))
+ writeFileSync('data/locales.json','[\n'+rows.map(v=>'  '+JSON.stringify(v)).join(',\n')+'\n]\n')
+ console.log(rows.length,'locales ·',surveyed.length,'escaparates ·',rows.flatMap(r=>r.tables||[]).length,'mesas')
+}

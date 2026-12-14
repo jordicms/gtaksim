@@ -166,6 +166,6 @@ export function coast(view){
  boundary.flush()
  furniture(frame)
  const [x,z]=[8.67,-1692.49]
- if(typeof document!=='undefined')frame.letter('VORAMAR',[x,z,.225],3.62,5.82,.79,0,'#14676e')
+ if(typeof document!=='undefined')frame.letter('TERRAZA VORAMAR',[x,z,.225],3.62,5.82,.79,0,'#14676e')
  batch.flush()
 }

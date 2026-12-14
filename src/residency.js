@@ -17,7 +17,7 @@ function drop(mesh){
  if(!mesh.material.userData.sharedBlock)mesh.material.dispose()
 }
 
-export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap}){
+export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap,shopMap}){
  const pool=jobs(source)
  const files=manifest?localFiles(manifest,base):null
  let waiting=0,revision=0
@@ -33,9 +33,10 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      for(const [name,data] of Object.entries(packet)){
        if(!data)continue
        const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
-         new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:wallMap,roughness:.88})
+         new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:name==='shops'?shopMap:wallMap,roughness:.88})
        if(name==='skin')mat.onBeforeCompile=materials.building
        if(name==='town')mat.onBeforeCompile=materials.town
+       if(name==='shops')mat.onBeforeCompile=materials.retail
        const m=new T.Mesh(attributes(data),mat)
        m.castShadow=!far;m.receiveShadow=!far
        parts.push(m);root.add(m)

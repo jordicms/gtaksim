@@ -1,3 +1,4 @@
+import {storefrontView} from './shopPaths.js'
 import {isPromenade} from './heliopolis.js'
 import {onAvenue} from './terrers.js'
 import {Batch,box,tube,PI,ball,contactPatch} from './art.js'
@@ -129,7 +130,7 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
     }
     for(let j=7;j<l-4;j+=16){
       const [x,z]=point(j,9.23)
-      if(solid(x,z,.87))continue
+      if(solid(x,z,.87)||storefrontView(x,z,.75))continue
       palm(x,z,6+rng()*3)
       if(j%3===1)put(props.Banco,0xffffff,...point(j+2.74,9),.012,1,1,1,rot+PI)
       if(j%3===0)plantsAt(...point(j+2,9.31))

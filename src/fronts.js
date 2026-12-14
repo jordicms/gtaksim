@@ -1,4 +1,5 @@
 import {buildingIndex,dist,segment} from './geo.js'
+import {shopTrim,storefront} from './shopPanes.js'
 import {special} from './visits.js'
 import {civicBlock,suspended} from './civic.js'
 import {atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlates} from './streets.js'
@@ -7,7 +8,7 @@ import {atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlate
 // party walls, courtyards and the next building behind a narrow townhouse.
 export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
  const nearby=streetIndex(map.roads)
- const result=new Map(),shops=[],sites=[]
+ const result=new Map(),sites=[]
  for(const b of map.buildings){
    const {p}=b,[x,z]=p[0]
    if(x< -1620||x> -600||z< -1160||z>350||special(b)||civicBlock(b)||suspended(b))continue
@@ -50,14 +51,13 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
        q.id===23957476?nz>0:q.id===43941624?false:
        q.id===23957721?nz>0&&seed%3!==0:q.kind==='cross'?seed%3!==0:
        q.kind==='avenue'||q.kind==='promenade'?seed%3===0:false
-     const shop=length>3.5&&commercial
-     const style=school?'school':shop?'shop':!historic&&length>5.6&&seed%3===0?'garage':'portal'
+     const style=school?'school':!historic&&length>5.6&&seed%3===0?'garage':'portal'
      // Avoid projecting awnings into the traffic lane, even on one-way streets.
      const reach=Math.min(1.37,Math.max(0,d-q.width*.5-.24))
      const front={kind:q.kind,way:q.id,style,seed,side,reach}
      edges[i]=front
-     if(shop)shops.push({p:[mx,mz],front})
-     else if(!school){
+     // Keep street plaques off the wider shop bands where awnings project.
+     if(!school&&!(length>3.5&&commercial)){
        const p=[mx,mz],score=Math.min(dist(p,q.a),dist(p,q.b))+(length<5?5:0)
        sites.push({q,p,score,front})
      }
@@ -65,28 +65,12 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
    if(Object.keys(edges).length)result.set(b,edges)
  }
  streetPlates(sites,labels)
- // Avoid adjacent duplicate signs, including across a sector boundary.
- shops.sort((a,b)=>a.p[1]-b.p[1])
- const last=[]
- for(const {p,front} of shops){
-   while(last.length&&last[0].p[1]<p[1]-12)last.shift()
-   let best=-1
-   for(let j=0;j<8;j++){
-     const trade=(front.seed+j)%8
-     let separation=12
-     for(const prev of last)if(prev.trade===trade)separation=Math.min(separation,dist(prev.p,p))
-     if(separation>best){best=separation;front.trade=trade}
-     if(best===12)break
-   }
-   last.push({p,trade:front.trade})
- }
  return result
 }
 
-// The first twelve tiles are upper floors, entrances, barred windows
-// and the school wall. Shops use a named pane and a separate continuation.
+// The structural facade is shared by houses and shops. Glass, lettering
+// and awnings are separate so multiple businesses can share one wall.
 const plaster=['#fff2d6','#f5e6ca','#ffe0ac','#ebb89e','#f2d293','#fffcf0','#c87458','#e8f0eb']
-const enamel=['#2d5650','#a13f30','#327184','#484a51','#a77a3a','#85414a','#56633f','#30476a']
 function layout(front,length,h){
  const {seed,style,kind}=front
  const levels=front.levels??Math.max(1,Math.round(h/3.1))
@@ -94,8 +78,9 @@ function layout(front,length,h){
  const bays=Math.max(1,Math.round(length/width))
  const home=style==='portal'||style==='garage'
  const entrance=seed%2?0:bays-1
- const upper=['agueda','comba','promenade'].includes(kind)?2+seed%2:kind==='cross'?seed%3:seed%4
- const tint=plaster[seed%(kind==='agueda'?5:plaster.length)]
+ const detail={clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
+ const upper=detail?.[0]??(['agueda','comba','promenade'].includes(kind)?2+seed%2:kind==='cross'?seed%3:seed%4)
+ const tint=detail?.[1]??plaster[seed%(kind==='agueda'?5:plaster.length)]
  return {levels,bays,home,entrance,upper,tint}
 }
 // Sample each ground-floor bay separately on a slope. The shop windows
@@ -103,7 +88,11 @@ function layout(front,length,h){
 export function measureFront(face,a,b,levels,height){
  const at=t=>height(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)-.08
  const bottom=at(.5),result={...face,bottom,levels}
- const {bays}=layout(result,dist(a,b))
+ const len=dist(a,b),{bays}=layout(result,len)
+ if(face.stores)result.stores=face.stores.map(s=>{
+   const t=(s.left+s.right)*.5/len
+   return {...s,ground:at(face.side>0?t:1-t)}
+ })
  if(bays>1&&face.style!=='school'){
    const sills=Array.from({length:bays},(_,j)=>at(face.side>0?(j+.5)/bays:1-(j+.5)/bays))
    if(sills.some(y=>Math.abs(y-bottom)>.04))result.sills=sills
@@ -115,9 +104,23 @@ export function platePosition(front,length){
  const bay=bays===2?1-entrance:Math.floor(bays/2)
  return {bay,t:(bay+.5)/bays}
 }
-export function cladding(surface,front,a,b,bottom,top,plinth){
+// A street plaque on a single-storey premises needs a visible mounting.
+// Above a projecting balcony it attaches to the railing, not behind it.
+function plateMount(front,length){
+ const {levels,upper}=layout(front,length)
+ const balcony=levels>1&&upper<2&&front.reach>=.25
+ const depth=balcony?Math.min(front.reach,upper?.77:.52):.055
+ const gap=depth+.082
+ return {gap,top:balcony?.86:.54}
+}
+export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  const length=dist(a,b),{side,style,seed}=front
- const {levels,bays,home,entrance,upper,tint}=layout(front,length,top-bottom)
+ const {levels,bays,entrance,upper,tint}=layout(front,length,top-bottom)
+ const old=front.kind==='bayer'||front.kind==='cross'||front.kind==='tomas'
+ const shade=front.house
+ const variant=shade==='brick'?12:shade==='classic'?18:shade==='convent'?20:shade==='slate'?22:
+   shade==='rose'?14:shade==='white'?16:shade==='stone'?22:
+   old&&upper===0?seed%5===0?14:18:old&&upper===1?16:upper===2?12:upper===3&&seed%3===0?22:-1
  // Local X increases towards the viewer's right for lettering on both sides.
  const point=(t,y,offset=0)=>{
    if(side<0)t=1-t
@@ -133,11 +136,12 @@ export function cladding(surface,front,a,b,bottom,top,plinth){
  for(let floor=0;floor<levels;floor++){
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
    for(let j=0;j<bays;j++){
-     let id=upper
+     let id=variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
      if(!floor){
        if(style==='school')id=11
-       else if(!home)id=(j===0?12:20)+front.trade
-       else if(j===entrance)id=style==='garage'?7:4+seed%3
+       else if(front.stores)id=8+seed%3
+       else if(j===entrance)id=style==='garage'?7:old&&seed%3?24+seed%2:4+seed%3
+       else if(old&&seed%3)id=26+(j+seed)%2
        else id=8+seed%3
      }
      const start=surface.uv.length
@@ -147,19 +151,22 @@ export function cladding(surface,front,a,b,bottom,top,plinth){
        plinth.quad(point(j/bays,low),point((j+1)/bays,low),point((j+1)/bays,startY),point(j/bays,startY),'#d0bfa3')
      }
      surface.quad(point(j/bays,startY),point((j+1)/bays,startY),point((j+1)/bays,h),point(j/bays,h),
-       id<4||id>=8&&id<11?tint:'#ffffff')
+       id<4||id>=8&&id<11||id>=12?tint:'#ffffff')
      // Inset the sample to avoid leaking type from neighbouring cells.
      uv(start,...wallTile(id),id<12?4.6:3.2)
    }
  }
+ if(front.stores)storefront(retail,front,length,point,bottom,(top-bottom)/levels)
  // Prefer a central window, avoiding the door on two-bay fronts.
  // Single portals omit the projecting lintel where the plaque sits.
  if(front.plate!=null){
    const start=surface.uv.length,{bay:j,t}=platePosition(front,length)
    const w=.647/length
    const first=bottom+(top-bottom)/levels,level=first-(front.sills?.[j]??bottom)
-   const lo=first-.174*level,hi=first-.041*level
-   surface.quad(point(t-w,lo,.042),point(t+w,lo,.042),point(t+w,hi,.042),point(t-w,hi,.042),'#ffffff')
+   const mount=plateMount(front,length)
+   const hi=front.stores?first+mount.top:first-.041*level,lo=hi-(front.stores?.425:.133*level)
+   const gap=front.stores?mount.gap:.042
+   surface.quad(point(t-w,lo,gap),point(t+w,lo,gap),point(t+w,hi,gap),point(t-w,hi,gap),'#ffffff')
    uv(start,...plateTile(front.plate),3)
  }
 }
@@ -168,37 +175,60 @@ export function joinery(writer,front,a,b,base,h){
  const {levels,bays,upper,home,entrance}=layout(front,length,h)
  const dx=(b[0]-a[0])/length*side,dz=(b[1]-a[1])/length*side
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
- const slab=(c,u,y,v,w,t,d,tilt=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot,tilt)
- const trim=enamel[seed%enamel.length],iron='#354047',cap='#f8edd6'
+ const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
+ const hotel=['clay','balear','dune'].includes(front.house)
+ const iron=hotel?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338',cap='#f8edd6'
  const bay=length/bays,level=h/levels
  slab(cap,0,h-.06,.09,length,.14,.24)
  if(style==='school')return
  slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
- if(home){
+ if(front.stores){
+   shopTrim(front,slab,length,base,level)
+   if(front.plate!=null){
+     const x=(platePosition(front,length).t-.5)*length
+     const {gap,top}=plateMount(front,length)
+     slab('#314452',x,level+top-.212,gap-.036,1.31,.45,.055)
+     if(levels===1)for(const u of [-.47,.47])slab(iron,x+u,level+.106,.079,.049,.35,.052)
+   }
+ }
+ else if(home){
    const x=(entrance+.5)*bay-length/2
    const step=(front.sills?.[entrance]??base)-base
    if(bays>1||front.plate==null)slab('#dfcfb7',x,level*.84+step*.16,.126,bay*.8,.12,.29)
    if(!front.sills&&(kind==='agueda'||kind==='comba'))slab('#b5a48d',0,.19,.04,length,.38,.115)
- }else if(reach>.44&&seed%5!==0){
-   const depth=reach*(seed%3===0?.73:.97)
-   const cover=seed%3?trim:'#e2d5b3'
-   const rise=.26*depth
-   slab(cover,0,level*.767+rise*.5,depth*.5,length-.1,.067,depth*1.04,.255)
-   slab(cover,0,level*.767-.093,depth-.012,length-.1,.206,.067)
-   if(seed%3===1){
-     const n=Math.max(4,Math.round(length/.56))
-     for(let j=0;j<n;j++){
-       const x=length*((j+.5)/n-.5)
-       slab('#fff1d2',x,level*.767+rise*.5+.039,depth*.5,.204,.016,depth*1.04,.255)
-       slab('#fff1d2',x,level*.767-.084,depth+.025,.204,.225,.022)
-     }
-   }
-   slab('#eadbb8',0,level*.767-.201,depth,length-.06,.027,.077)
  }
  const historic=kind==='bayer'||kind==='tomas'||kind==='cross'
+ if((historic||front.stores)&&length>3.32&&levels>1){
+   // The downpipe, brackets and conduit use the same local axis as the
+   // brickwork. Keep them within the face, including on clipped corners.
+   const x=(length*.5-.122)*(seed%2?1:-1)
+   if(seed%3===0||front.house==='classic'||front.house==='white'){
+     const zinc=seed%2?'#928677':'#b8b7ab'
+     const start=front.stores?level:.047
+     slab(zinc,x,(start+h)*.5,.068,.071,h-start,.079)
+     for(let y=start+.31;y<h;y+=2.21)slab(iron,x,y,.078,.099,.037,.106)
+   }
+   if(historic&&(seed%3!==2||front.stores)){
+     slab('#3d3228',0,level-.037,.094,length,.026,.043)
+     slab('#514536',0,level+.017,.094,length,.016,.034)
+   }
+   if((seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+     const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
+     slab('#d7d4be',u,v,.142,.715,.481,.328)
+     slab('#716f65',u+.075,v,.314,.394,.364,.044)
+     for(let i=0;i<6;i++)slab('#bcb7aa',u+.075,v-.14+i*.058,.338,.398,.018,.018)
+     for(const k of [-1,1])slab(iron,u+k*.269,v-.242,.14,.037,.043,.329)
+   }
+ }
  for(let floor=1;floor<levels;floor++){
    const y=floor*level
-   if(upper>1||reach<.25||floor>4){
+   if(front.house==='brise'){
+     const n=Math.floor(length/.22)
+     for(let i=0;i<n;i++)if(i%14<6){
+       slab(i%3?'#aea18e':'#c6b6a1',length*((i+.5)/n-.5),y+level*.5,.135,.091,level-.06,.235,0,0,.33)
+     }
+   }
+   if(upper>1||reach<.25||floor>(hotel?7:4)){
      slab('#eee4d0',0,y+.045,.051,length,.14,.163)
      continue
    }
@@ -207,7 +237,7 @@ export function joinery(writer,front,a,b,base,h){
    const count=historic&&upper===0?bays:1
    const width=count>1?bay*.706:length-.42
    const n=Math.max(4,Math.ceil(width/.31))
-   const depth=Math.min(reach,upper?.77:.52)
+   const depth=Math.min(reach,hotel?1.06:upper?.77:.52)
    for(let j=0;j<count;j++){
      const x=length*((j+.5)/count-.5)
      slab('#d3bc98',x,y+.035,depth*.5,width+.09,.142,depth+.075)
@@ -215,6 +245,14 @@ export function joinery(writer,front,a,b,base,h){
      for(const dy of [.22,.92,1.04])slab(iron,x,y+dy,depth,width+.04,.04,.043)
      for(let k=0;k<=n;k++)slab(iron,x+width*(k/n-.5),y+.592,depth,.028,.906,.03)
      for(const k of [-1,1])slab(iron,x+k*width/2,y+1.04,depth/2,.04,.04,depth)
+     if(historic&&upper===0&&width>1.16&&floor<=2){
+       // A diamond and two cast collars between the central uprights.
+       for(const k of [-1,1]){
+         for(const sign of [-1,1])
+           slab(iron,x+k*.117,y+.574+sign*.16,depth+.019,.026,.411,.036,0,k*sign*.617)
+         for(const dy of [.31,.84])slab(iron,x+k*.39,y+dy,depth,.063,.071,.067)
+       }
+     }
      if((seed+floor+j)%4===0){
        slab('#a75b3e',x+.14,y+.86,depth+.066,.76,.19,.19)
        slab('#4e7338',x+.14,y+1.001,depth+.06,.84,.16,.22)

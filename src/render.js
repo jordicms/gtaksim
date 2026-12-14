@@ -28,7 +28,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
  scene.add(fleet.root)
@@ -114,6 +114,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
    const car=fleet.select(s)
    head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
+   const first=mode===3&&!!s.foot&&!s.photos?.lens
    const inside=mode===3&&!s.foot
    car.update(dt,s,light,inside)
    car.fragments(scene,s,height)
@@ -126,17 +127,18 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    car.place(s.car,s.foot?s.parkAngle:a,height,pose)
    shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
    showRamp(s.lab?.engine&&s.lab.ramp)
-   actors(s,dt,range>300);impacts(s,inside)
+   actors(s,dt,range>300,first);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
    rack.position.y=s.vehicle.roof+.02
    if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])
    race(s)
    const lens=s.photos.lens,shot=lens&&opticsAngles(lens)
-   goal.visible=!!s.goal&&!lens&&!s.race&&dist(p,s.goal.p)<260
+   const marker=s.foot&&s.goal?.trail?s.goal.walk:s.goal?.p
+   goal.visible=!!marker&&!lens&&!s.race&&dist(p,marker)<260
    if(goal.visible){
-     goal.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
-     const walking=s.foot&&s.culture.active()
+     goal.position.set(marker[0],height(...marker),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
+     const walking=s.foot&&(s.culture.active()||s.goal.trail)
      goal.scale.setScalar(s.job===4||s.photos.active()?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
    }
@@ -158,7 +160,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    heading+=diff(a,heading)*Math.min(1,dt*6.8)
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
-   const fov=shot?shot.fov:inside?76:59-17*inspect
+   const fov=shot?shot.fov:first?(camera.aspect<1?88:69):inside?76:59-17*inspect
    if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
@@ -167,6 +169,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      camera.position.set(p[0],ground+1.79,p[1])
      camera.lookAt(look[0],height(...look)+h,look[1])
      camera.rotateY(shot.yaw);camera.rotateX(shot.tilt)
+   }else if(first){
+     const angle=heading+orbit,[x,z]=move(p,angle,5)
+     camera.position.set(p[0],ground+1.66,p[1])
+     camera.lookAt(x,ground+2.21+lift,z)
    }else if(inside)car.cockpit(camera,orbit,lift)
    else{
      const ramp=s.lab?.ramp

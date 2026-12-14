@@ -49,6 +49,12 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 #matches{color:#c1d6dc;font-size:12px;font-variant-numeric:tabular-nums}
 #matches:empty{display:none}
 #nextTrip:disabled{opacity:.52;cursor:default}
+.shopChoice{display:flex;gap:3px;min-width:0}
+#stops .shopChoice button[data-vista]{flex:1;min-width:0;border-radius:12px 4px 4px 12px}
+#stops .shopChoice i{display:none}
+#stops [data-gps]{display:grid;place-items:center;text-align:center;background:#215b59;color:#cdf8e8;min-width:48px;font-size:12px;border-radius:4px 12px 12px 4px}
+#stops [data-gps]:hover,#stops [data-gps]:focus-visible{background:#317b70}
+#stops span{overflow-wrap:anywhere;min-width:0}
 #stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #stops button{display:flex;gap:10px;align-items:center;text-align:left;padding:14px 11px;border:1px solid #ffffff0f}
 #stops i{font:bold 14px system-ui;display:grid;place-items:center;flex:none;width:30px;height:34px;background:#10232e;color:var(--gold);border-radius:8px}
@@ -63,10 +69,26 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #tripFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #tripFilters button{padding:10px 0;font-size:12px;gap:4px}
  #tripFilters button:first-child{grid-column:1/-1}
+ #trips .tripHelp{margin:8px 0;font-size:12px;line-height:1.35}
+ #trips .tripHelp span{display:none}
+ #trips{padding:10px 12px}
+ #tripFilters{margin:8px 0}
+ #tripFilters button{padding:8px 0}
+ #tripFinder{margin-bottom:8px}
+ #stops .shopChoice b{display:none}
  #stops span{min-width:0;overflow-wrap:anywhere}
  #stops{grid-template-columns:1fr}#stops button{padding:9px}
  #mapGrid #full{max-width:min(100%,26vh);justify-self:center}
  #mapGrid{gap:9px}#places{max-height:22vh}
+}
+@media(max-height:450px) and (min-width:460px){
+ #trips{padding:9px 14px}
+ #trips .tripHelp{margin:6px 0;font-size:12px}
+ #trips .tripHelp span,#tripFilters b{display:none}
+ #tripFilters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}
+ #tripFilters button:first-child{grid-column:auto}
+ #tripFilters button{padding:8px 0}
+ #tripFinder{margin-bottom:6px}
 }
 @media(max-width:420px){#day{display:none}#brand small{display:none}#brand{font-size:19px}}
 #damage{display:block;pointer-events:auto;background:var(--glass);padding:7px 10px;width:fit-content;margin-left:auto;border:1px solid #ffffff36;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}

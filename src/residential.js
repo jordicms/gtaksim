@@ -97,7 +97,8 @@ export function residential({scene,street,height,props,plants,pave,lights}){
        continue
      }
      if(style==='shops'){
-       quad(shops,z-length/2,z+length/2,-7.48,-10.6,.105,'#dfd5bf')
+       quad(shops,z-length/2,z+length/2,k*7.48,k*10.6,.105,'#dfd5bf')
+       if(k>0)continue
        block(iron,z,d,.53,.053,.91,.047)
        for(let j=0;j<3;j++)panel(white,.5+j*.23,.051,.056)
        continue

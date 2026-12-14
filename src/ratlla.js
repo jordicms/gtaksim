@@ -48,7 +48,7 @@ export function* blocks(crosses){
 export function* fences(){
  for(let a=endBassot;a<4272;a+=2.35){
    const b=Math.min(4272,a+2.35),z=between(a,b)
-   if(sideRoad(z)||gate(z)||z>3943&&z<3954)continue
+   if(sideRoad(z)||gate(z)||Math.abs(z-3752)<3.15||z>3943&&z<3954)continue
    const style=z<3748||z>4110&&z<4172?'white':z<3788||z>4180&&z<4245?'brick':
      z<3850||z>4014&&z<4100?'rail':'garden'
    yield {a,b,z,style}

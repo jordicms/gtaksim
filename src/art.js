@@ -27,34 +27,6 @@ export function grain(base,amount){
     }
   })
 }
-export function facade(){
-  return texture((c,w,h)=>{
-    const fill=(color,...r)=>{c.fillStyle=color;c.fillRect(...r)}
-    fill('#fffaf2',0,0,w,h)
-    for(let i=0;i<2;i++){
-      c.save();c.translate(i*256,0)
-      const overhang=c.createLinearGradient(0,0,0,103)
-      overhang.addColorStop(0,'#42362ba6');overhang.addColorStop(.24,'#59453845');overhang.addColorStop(1,'#755b4300')
-      fill(overhang,0,0,256,103)
-      fill('#a09483',35,35,186,184)
-      fill('#f9faf5',30,29,186,182)
-      const g=c.createLinearGradient(0,37,0,210)
-      g.addColorStop(0,'#1b3648');g.addColorStop(.65,'#527180');g.addColorStop(1,'#9cc7c9')
-      fill(g,38,38,170,165)
-      for(let j=0;j<17;j++)fill(j%3?'#1e2c352a':'#ffe6c723',38+j*10,38,4,162)
-      fill('#f7f8e727',38,99,170,6)
-      fill('#0d1d2b45',38,38,170,17)
-      fill('#e8e4d7',119,38,6,165)
-      fill('#1e353940',39,38,14,165)
-      if(i)for(let y=38;y<110;y+=6)fill('#e1e2d7',38,y,170,5)
-      fill('#b4c7bc80',13,144,230,63)
-      for(let x=14;x<245;x+=19)fill('#f5f4e7',x,142,3,68)
-      fill('#374d53',12,141,232,4);fill('#fefefe',0,208,256,17)
-      fill('#a79884',0,225,256,12);fill('#c2b7a3',0,237,256,19)
-      c.restore()
-    }
-  },512,256)
-}
 export function masonry(){
   return texture((c,w,h)=>{
     const rng=random(8)

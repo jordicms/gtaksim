@@ -2,7 +2,7 @@ import {random} from './geo.js'
 import {texture} from './art.js'
 import {atlasHeight,atlasWidth,plateTile,wallTile} from './streets.js'
 
-// All storefronts, shutters and signs use one texture in streamed blocks.
+// Portals, shutters and enamel street signs share the same texture.
 // Alpha holds the glazing mask for reflections, including the small panes.
 export function townMap(labels=[]){
  const rng=random(1159)
@@ -88,65 +88,107 @@ export function townMap(labels=[]){
          fill('#d7cebe',x+width+31,213,13,16)
        }
      }else if(id>=12){
-       const trim=['#893828','#216260','#2b4959','#455b34','#4f6436','#a6474e','#253645','#356485'][n]
-       fill(trim,0,0,384,384)
-       glass(18,97,348,246,'#172a32','#415954')
-       if(n===6){
-         for(const x of [71,169]){
-           c.beginPath();c.arc(x,273,39,0,Math.PI*2);c.strokeStyle='#b9cec9';c.lineWidth=7;c.stroke()
-           for(let j=0;j<12;j++){
-             c.beginPath();c.moveTo(x,273);c.lineTo(x+36*Math.cos(j*.524),273+36*Math.sin(j*.524))
-             c.lineWidth=1.5;c.stroke()
-           }
-         }
-         c.beginPath();c.moveTo(71,273)
-         for(const [x,y] of [[121,272],[92,204],[105,231],[155,223],[121,272],[71,273],[105,231],[155,223],[169,273],[149,205],[166,199]])c.lineTo(x,y)
-         c.strokeStyle='#f9b53c';c.lineWidth=6;c.stroke();fill('#e9dcc2',78,199,31,9)
-       }else for(let i=0;i<3;i++){
-         const y=188+55*i
-         fill('#463728',24,y,201,7)
-         for(let j=0;j<11;j++){
-           const x=27+j*17
-           if(n===0){
-             c.fillStyle=j%2?'#e1a151':'#f6c074'
-             c.beginPath();c.ellipse(x+7,y-14,6,14,-.38,0,Math.PI*2);c.fill()
-           }else if(n===1){
-             fill('#f4dec6',x,y-11,13,10);fill('#f8dfcf',x-1,y-2,16,2)
-           }else if(n===2){
-             const l=20+rng()*23
-             fill(['#c36545','#9a7958','#d6bd71','#8f9c96'][j%4],x,y-l,14,l)
-             fill('#e1dbc7',x,y-l+6,14,4)
-           }else if(n===4){
-             fill('#b68449',x,y-8,17,8)
-             c.fillStyle=['#eca42d','#b0c85e','#e56036'][(i+Math.floor(j/5))%3]
-             for(const k of [-1,1]){
-               c.beginPath();c.arc(x+8+k*3,y-18+k*6,7,0,Math.PI*2);c.fill()
-             }
-           }else if(n===5){
-             const red=(i+j)%3===0
-             c.fillStyle='#e7ae65'
-             c.beginPath();c.moveTo(x,y-26);c.lineTo(x+14,y-26);c.lineTo(x+7,y-2);c.fill()
-             c.fillStyle=red?'#f18c9e':i%2?'#b4d69f':'#fcdeab'
-             c.beginPath();c.arc(x+7,y-27,8,0,Math.PI*2);c.fill()
-           }else if(n===7){
-             if(j%2)continue
-             c.fillStyle=i%2?'#bbcbd3':'#d18b66';c.beginPath()
-             c.ellipse(x+7,y-13,12,14,0,0,Math.PI*2);c.fill()
-             fill('#eee3ce',x+1,y-32,12,10);fill('#23495f',x-4,y-15,22,4)
-           }else{
-             fill('#bf8962',x,y-12,13,12);fill('#57784c',x+3,y-30,7,18)
-             fill(j%2?'#cf5451':'#edc856',x+1,y-35,12,10)
-           }
+       const family=Math.floor((id-12)/2),open=id%2===1
+       const brick=family===0,bow=family===1||family===3||family===6||family===7
+       const glazed=family===2,tall=family===4,service=family===5
+       const door=family===6,bars=family===7,long=bow&&!bars||glazed
+       if(brick)bricks('#ccaf99',['#e8c1a8','#edb794','#f0c4ae','#ecc1ab'],8)
+       else if(service)bricks('#d1cbc3',['#e3dfd8','#dfd8c8','#f5ede6'],9)
+       else if(tall)fill('#f5edda',0,0,384,384)
+       if(door||bars){
+         fill('#b4a493',0,283,384,106)
+         for(let j=286;j<384;j+=25){
+           fill('#8e7c68',0,j,384,1.3)
+           for(let x=j%2?40:0;x<384;x+=80)fill('#927763',x,j,1.5,26)
          }
        }
-       for(const x of [18,218,350])fill(trim,x,89,13,295)
-       fill(trim,18,142,344,9);fill('#eee3bd',238,218,5,39)
-       fill('#e1c996',9,11,366,3);fill('#e1c996',9,79,366,3)
-       c.font=n===1?'italic bold 50px Georgia':'bold 39px Georgia'
-       c.textAlign='center';c.fillStyle='#ffedcd'
-       if(id<20)c.fillText(['F O R N','Cafè','LLIBRERIA','F L O R S','FRUITA','Gelats','B I C I S','CERÀMICA'][n],192,60,302)
-       else fill('#e4c997',82,43,220,3)
-       for(const x of [47,192,331])fill('#f6dc9c',x-11,105,22,6)
+       if(family===3||door||bars){
+         // A narrow ceramic border runs past the joint between two bays.
+         fill('#c9c4aa',0,8,384,21)
+         for(let k=0;k<16;k++){
+           const x=12+k*24
+           fill('#476155',x-11,9,22,18)
+           fill('#e5d7a8',x-9,11,18,14)
+           c.save();c.translate(x,18);c.rotate(Math.PI/4);fill('#576552',-4,-4,8,8);c.restore()
+         }
+       }
+       const w=tall?88:glazed?340:brick||service?223:door?173:bars?152:126
+       const h=tall?220:door?351:long?286:179
+       const x=192-w/2,y=tall?74:door?46:long?56:93
+       const timber=family===3||door
+       const frame=timber?(open?'#6c4830':'#433329'):glazed?'#e7e8e2':tall?'#6c5143':'#e6e1d6'
+       function arch(pad){
+         const u=x-pad,v=y-pad,s=w+2*pad
+         c.beginPath();c.moveTo(u,v+h+2*pad);c.lineTo(u,v+29)
+         c.bezierCurveTo(u+s*.13,v-9,u+s*.87,v-9,u+s,v+29)
+         c.lineTo(u+s,v+h+2*pad);c.closePath()
+       }
+       if(bow){
+         for(const [color,pad] of [['#8f715b',16],['#fffae8',13],['#6d5645',4]]){
+           arch(pad);c.fillStyle=color;c.fill()
+         }
+       }else jamb(x,y,w,h,tall?'#ffffea':'#e7e2d5')
+       c.save()
+       if(bow){arch(0);c.clip()}
+       fill(frame,x,y,w,h)
+       if(door){
+         glass(x+6,y+7,w-12,54)
+         for(let i=0;i<7;i++)fill(frame,x+i*w/7,y,5,62)
+         for(const k of [-1,1]){
+           const t=192+k*42-35
+           for(let j=0;j<3;j++){
+             const v=y+73+j*85
+             fill('#251f1b',t-3,v-3,76,80)
+             fill(frame,t,v,70,74);fill('#edb57b2f',t+5,v+6,56,4)
+             if(j===0&&open){
+               glass(t+7,v+5,57,63)
+               for(let i=0;i<3;i++)fill(frame,t+17+i*17,v+5,3,68)
+             }
+           }
+           fill('#cea763',192+k*7-2,187,6,36)
+           fill('#eed6a1',192+k*7-2,185,6,6)
+         }
+       }else{
+         glass(x+4,y+4,w-8,h-8,open?'#17232d':'#2e4556',glazed?'#9bcad7':'#6d9199')
+         for(let j=0;j<27;j++){
+           const sx=x+6+j*(w-12)/27
+           if((j>5&&j<21)&&open)continue
+           fill(j%3?'#fbf2df38':'#f6edd876',sx,y+7,w/27,h-14)
+         }
+         const panes=tall?1:glazed?5:brick?3:2
+         for(let j=1;j<panes;j++)fill(frame,x+w*j/panes-3,y,6,h)
+         if(bow||glazed||tall)fill(frame,x,y+(glazed?156:59),w,7)
+         if(brick||service||bars||glazed){
+           const down=open?27:brick?111:glazed?85:64
+           slats(x,y,w,down,service?'#dedcd7':'#ece9e1',6)
+         }
+       }
+       c.restore()
+       if(family===1||family===3){
+         const col=family===1?'#476f67':open?'#8f5140':'#5d3830'
+         for(const k of [-1,1]){
+           const u=192+k*(w/2+57)-28
+           slats(u,y+15,56,h-14,col,8)
+           for(const j of [y+20,y+h-14])fill('#2e2f2c',u+4,j,47,5)
+           fill('#36261a66',u+53,y+15,5,h-13)
+         }
+       }
+       if(!door){
+         fill('#71543d',x-23,y+h+13,w+46,5)
+         fill('#e9deca',x-23,y+h+6,w+46,9)
+       }
+       if(bars||tall){
+         for(let j=x+6;j<x+w-5;j+=15)fill('#2e302e',j,y+18,3.8,h-14)
+         for(const v of [y+23,y+h-33])fill('#464441',x-2,v,w+5,5)
+       }
+       if(door){
+         fill('#392b24',x+w+32,209,21,41);fill('#cec6b6',x+w+34,211,17,26)
+         fill('#433b2e',x+w+37,223,11,4)
+       }
+       if(service){
+         fill('#d0cfc8',0,309,384,47)
+         fill('#fefcf7',0,314,384,30)
+       }
      }
      fill(grad(0,72,'#30242150','#30242100'),0,0,384,72)
      c.restore()

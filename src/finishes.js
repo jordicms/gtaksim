@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {random} from './geo.js'
+import {signStart,atlasSize} from './shopStyle.js'
+import {skins,courses} from './housing.js'
 import {texture} from './art.js'
 
 // One repeatable, tileable detail map. Channels encode render grain, long
@@ -50,7 +52,8 @@ function reflect(shader,env){
  shader.fragmentShader=shader.fragmentShader.replace('void main() {',reflectionGLSL+'\nvoid main() {')
 }
 
-export function finishes(props,compressed){
+export function finishes(props,compressed,shops=0){
+ const signEnd=(1-signStart/atlasSize(shops)[1]).toFixed(7)
  const grain=compressed||detailMap()
  grain.colorSpace=T.NoColorSpace
  const env={cube:{value:null},strength:{value:0},night:{value:0}}
@@ -59,10 +62,18 @@ export function finishes(props,compressed){
    shader.uniforms.renderGrain={value:grain}
    shader.vertexShader='varying vec3 worldBlock;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworldBlock=position;')
    shader.fragmentShader='varying vec3 worldBlock; uniform sampler2D renderGrain;\n'+shader.fragmentShader
-   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+     // High V bits select the elevation. Keep continuous derivatives of
+     // the original coordinates when crossing a floor or sector boundary.
+     float storey=mod(vMapUv.y,${courses}.);
+     float band=floor(vMapUv.y/${courses}.);
+     vec2 uv=vec2(vMapUv.x,1.-(band+.984-.968*fract(storey))/${skins.length}.);
+     vec2 slope=vMapUv*vec2(1.,.968/${skins.length}.);
+     vec4 skin=textureGrad(map,uv,dFdx(slope),dFdy(slope));
+     diffuseColor.rgb*=skin.rgb;
+     float glazing=1.-smoothstep(.42,.93,skin.a);
+   `).replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
-     vec2 unit=fract(vMapUv*vec2(2.,1.));
-     float glazing=step(.16,unit.x)*step(unit.x,.8)*step(.22,unit.y)*step(unit.y,.84);
      roughnessFactor=mix(.92,.29,glazing);
    `).replace('#include <normal_fragment_maps>',`
      #include <normal_fragment_maps>
@@ -78,15 +89,15 @@ export function finishes(props,compressed){
      vec2 grain=texture2D(renderGrain,metres*.46).rg-.5;
      float soot=texture2D(renderGrain,metres*vec2(.085,.126)).g;
      diffuseColor.rgb*=.99+grain.r*.52+grain.g*.12-.29*soot*(1.-smoothstep(.0,.32,pane.y));
-     diffuseColor.rgb*=.77+.23*smoothstep(.03,.51,vMapUv.y);
+     diffuseColor.rgb*=.77+.23*smoothstep(.03,.51,storey);
      float seed=fract(sin(dot(cell,vec2(12.9898,78.233))+vColor.g*134.)*43758.545);
-     float paneMask=step(.151,pane.x)*step(pane.x,.807)*step(.209,pane.y)*step(pane.y,.851)*step(.018,abs(pane.x-.477));
+     float paneMask=glazing;
      // A shallow recess with curtains behind the glass. Fade folds before they alias.
      vec3 V=normalize(vViewPosition);
      vec3 worldEye=inverseTransformDirection(V,viewMatrix);
      float shift=dot(worldEye.xz,facadeNormal.zx)*.078;
      float inside=pane.x+shift;
-     float edge=min(pane.x-.151,.807-pane.x);
+     float edge=min(pane.x-.107,.893-pane.x);
      float curtains=smoothstep(.15,.168,abs(inside-.477)+seed*.093);
      float folds=.65+.23*cos(inside*125.+seed*15.)*(1.-smoothstep(.007,.03,fwidth(inside)));
      vec3 linen=mix(vec3(.71,.55,.39),vec3(.69,.78,.72),seed);
@@ -106,7 +117,7 @@ export function finishes(props,compressed){
      #include <opaque_fragment>
    `)
  }
- function town(shader){
+ function facadeGlass(shader,store){
    reflect(shader,env)
    shader.uniforms.renderGrain={value:grain}
    shader.vertexShader='varying vec3 streetPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetPos=position;')
@@ -118,8 +129,8 @@ export function finishes(props,compressed){
      vec2 local=vec2(streetPos.x+streetPos.z*.81,streetPos.y);
      float patina=texture2D(renderGrain,.44*local).r-.5;
      diffuseColor.rgb*=1.+patina*.27*(1.-glazed);
-     float plaque=step(.75,vMapUv.x);
-     float shopMask=(1.-plaque)*step(vMapUv.y,.4);
+     float plaque=${store?'0.':'step(.75,vMapUv.x)'};
+     float shopMask=${store?'mix(.24,1.,max(glazed,1.-step('+signEnd+',vMapUv.y)))':'0.'};
      float nightSeed=fract(sin(dot(floor(streetPos/3.2),vec3(13.71,7.99,51.57)))*8457.);
    `).replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
@@ -127,16 +138,18 @@ export function finishes(props,compressed){
    `).replace('#include <emissivemap_fragment>',`
      #include <emissivemap_fragment>
      float lightsOn=max(shopMask,step(.58,nightSeed));
-     totalEmissiveRadiance+=uLit*(vec3(.69,.38,.16)*glazed*lightsOn+
+     totalEmissiveRadiance+=uLit*(vec3(${store?'.14,.08,.04':'.69,.38,.16'})*glazed*lightsOn+
        diffuseColor.rgb*(shopMask*(.85+.53*glazed)+.22*plaque));
    `).replace('#include <opaque_fragment>',`
      vec3 V=normalize(vViewPosition);
      float fres=pow(1.-clamp(dot(V,normal),0.,1.),3.);
      outgoingLight=mix(outgoingLight,streetReflection(V,normal)*vec3(.78,.89,.97),
-       glazed*(.28+fres*.48)*(1.-.7*uLit));
+       glazed*(${store?'.11+fres*.47':'.28+fres*.48'})*(1.-.7*uLit));
      #include <opaque_fragment>
    `)
  }
+ function town(shader){facadeGlass(shader,false)}
+ function retail(shader){facadeGlass(shader,true)}
  function shop(shader){
    reflect(shader,env)
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -202,5 +215,5 @@ export function finishes(props,compressed){
         #include <opaque_fragment>
      `)
  }
- return {env,building,shop,monument,town}
+ return {env,building,shop,monument,town,retail}
 }

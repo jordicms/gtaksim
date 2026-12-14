@@ -7,7 +7,7 @@ import {localFiles,MAX_FILES} from '../src/files.js'
 import {compressedGrain,surfaceMap} from '../src/texture.js'
 import {details,recipe,shell,skyline,STRIDE} from '../src/blocks.js'
 import {indexBlocks,SIZE} from '../src/stream.js'
-import {frontages} from '../src/fronts.js'
+import {retailBlocks} from '../src/shops.js'
 import {elevation,lineX} from '../src/geo.js'
 import {jobs} from '../src/jobs.js'
 import {residency} from '../src/residency.js'
@@ -16,7 +16,7 @@ import {Group,BoxGeometry} from 'three'
 const html=read('web/index.html','utf8'),offline=read('Brisa.html','utf8')
 const zones=JSON.parse(html.match(/window\.zones=(\{[^}]+\})/)[1])
 const city=JSON.parse(read('data/benicassim.json','utf8')),height=elevation(city),edge=z=>lineX(city.shore,z)
-const {cells}=indexBlocks(city.buildings),fronts=frontages(city)
+const {fronts,buildings}=retailBlocks(city),{cells}=indexBlocks(buildings)
 const first='-1,5'
 const sample=recipe(cells.get(first),-180,900,height,edge)
 const file=id=>read('web/zones/'+zones[id]+'.gz')

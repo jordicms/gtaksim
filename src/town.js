@@ -95,7 +95,9 @@ export function townPlan(map,obstacles,parked){
        if(r.id!==43941624){
          for(let t=k>0?8:18;t<l-4;t+=25){
            add('lamp',t,.43,.28)
-           if(r.id!==23957476)add('tree',t+5.5,.87,1.02)
+           // The first planting pit on La Pau sits between the two shops.
+           const spacing=r.id===23957548&&a[0]===-898.7&&t===8?8.23:5.5
+           if(r.id!==23957476)add('tree',t+spacing,.87,1.02)
          }
        }
        continue

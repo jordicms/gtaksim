@@ -1,0 +1,93 @@
+import {seatingDepth} from './shopStands.js'
+
+// Project the tables inside their reserved footprint. They are part of
+// the same streamed instance packet as the frames and retractable shades.
+export function terrace(store,block,{width,h,height}){
+ const {id,corner,seed,tables=[],palette:[back,,accent]}=store
+ if(corner)return
+ const slate='#30373b',cream='#eee1cb',white='#fffcf0',metal='#727776',wood='#94623d'
+ const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
+ const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
+ const bistro=store.trade==='helados'||store.trade==='cafe'
+ const frame=timber?wood:onBeach?white:seed%2?metal:slate
+ const fabric=onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
+ // The ground of the procedural plots sits just below the pavement. A
+ // narrow strip finishes the threshold, leaving the street mesh intact.
+ const apron=Math.min(store.reach,1.56)
+ if(apron>.77&&(tables.length||onBeach||['hotel','restaurante','camping'].includes(store.trade))){
+   const col=onBeach?'#dfd2b6':timber?'#d8bea0':'#c8beac'
+   block(col,0,.033,apron/2,width-.02,.185,apron)
+   const pieces=Math.ceil(width/.69)
+   for(let i=1;i<pieces;i++)block('#978e7c',(i/pieces-.5)*width,.126,apron/2,.014,.006,apron)
+   for(let j=.52;j<apron;j+=.52)block('#a79989',0,.126,j,width-.04,.006,.014)
+   block('#a49482',0,.064,apron,width,.137,.03)
+ }
+ function plant(x,z,y,h){
+   block('#ae6c47',x,y+h*.17,z,h*.32,h*.34,h*.32)
+   block('#d99567',x,y+h*.32,z,h*.38,h*.077,h*.38)
+   for(let i=0;i<5;i++){
+     const a=i*1.257,k=i%2?1:.73
+     block(i%2?'#578144':'#415f3b',x+h*Math.sin(a)*.11,y+h*(.38+k*.26),z+h*Math.cos(a)*.11,h*.143,h*k*.59,h*.13,.43,0,a)
+   }
+ }
+ for(const [j,x] of tables.entries()){
+   const z=seatingDepth,chair=seed%2?1:-1
+   const leg=bistro?metal:slate,top=timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
+   block(leg,x,.154,z,.366,.054,.365)
+   block(leg,x,.508,z,.072,.69,.072)
+   block(leg,x,.821,z,.527,.054,.548)
+   block(top,x,.865,z,.633,.054,.631)
+   if(timber)for(let k=-1;k<=1;k++)block('#5a3b2b',x+.161*k,.895,z,.012,.008,.615)
+   if(j%2||bistro)plant(x,z,.895,.245)
+   else{
+     for(const k of [-1,1]){
+       block('#f9eee1',x+k*.184,.908,z,.171,.033,.15)
+       block('#b0c1bf',x+k*.138,.962,z+.18,.072,.157,.071)
+     }
+     block(accent,x,.984,z-.136,.126,.184,.076)
+   }
+   for(const k of [-1,1]){
+     const centre=x+k*.568
+     const turn=-k*chair*.091
+     const seat=(col,u,y,v,w,t,d,a=0)=>block(col,centre+u*k,y,z+v,w,t,d,0,a*k,turn)
+     seat(fabric,0,.578,0,.452,.091,.483)
+     for(const q of [-1,1]){
+       seat(frame,-.151,.35,q*.178,.041,.488,.041,-.122)
+       seat(frame,.157,.629,q*.178,.046,1,.04,.063)
+     }
+     for(const y of [.887,1.059])seat(fabric,.144,y,0,.054,.132,.468,.025)
+     if(!bistro)for(const q of [-1,1])seat(frame,.04,.765,q*.21,.362,.033,.043)
+   }
+ }
+ if(id==='bruno'||id==='desierto-de-las-palmas'||id==='el-refugio'){
+   const d=Math.min(1.48,store.reach)
+   if(d>.87){
+     const n=Math.ceil(width/.225),w=width/n
+     const y=Math.min(h-.25,2.77),slope=.22
+     for(let j=0;j<n;j++){
+       const x=width*((j+.5)/n-.5)
+       block(j%3?'#ab583d':'#bb7354',x,y-.128,.5*d,w+.008,.075,d*1.04,slope)
+       block('#d17b4c',x-w*.42,y-.084,.5*d,w*.42,.067,d*1.04,slope)
+     }
+     block('#6a4329',0,y-.346,d*.95,width-.1,.103,.112)
+     for(const k of [-1,1])block(wood,k*(width*.5-.24),y-.484,.375,.104,.128,.932,-.71)
+   }
+ }else if(id==='bora-bora'||id==='pizzeria-san-luis'||id==='villalmar'){
+   const w=width-.276,d=Math.min(store.reach,1.54)
+   const y=height-.11
+   block(white,0,y,d,w,.125,.12)
+   for(let i=0,n=Math.ceil(w/.399);i<=n;i++)block(white,w*(i/n-.5),y+.08,d/2,.061,.084,d+.081)
+   for(const k of [-1,1]){
+     const u=k*w/2
+     block(white,u,y/2,d,.102,y,.112)
+     block(white,u-k*.306,y-.36,d,.894,.061,.077,0,k*.81)
+     block(white,u,y+.09,d/2,.124,.152,d+.139)
+     if(id==='bora-bora'){
+       block(cream,u,.47,.59,.22,.93,1.19)
+       block('#93c7b9',u,.82,1.23,.153,.39,.085)
+     }
+   }
+ }else if(id==='la-manduca'||id==='saona'||id==='torreon'){
+   for(const k of [-1,1])plant(k*(width/2-.254),.54,.104,.95)
+ }
+}

@@ -1,6 +1,7 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,underMirador} from './civic.js'
+import {skinStyle,courses} from './housing.js'
 import {inTown} from './streets.js'
 import {ShapeUtils,Vector2,Color} from 'three'
 import {random,dist,buildingIndex} from './geo.js'
@@ -18,8 +19,9 @@ function pack(surface){
 
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
- const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface()
- for(const {p,h,base,holes=[],fronts,civic,foot,overhang} of group){
+ const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
+ for(const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal} of group){
+   const band=skinStyle(p[0],h,coastal)
    const tint=wall[Math.floor(r()*wall.length)],top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
@@ -27,10 +29,10 @@ export function shell({group,seed}){
      const at=(pt,y)=>[pt[0],y,pt[1]]
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
      if(front){
-       cladding(town,front,a,b,bottom,front.lintel,tops)
+       cladding(town,front,a,b,bottom,front.lintel,tops,shops)
        if(front.lintel<top)tops.quad(at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
      }
-     else if(!civic&&len>1.8)skin.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1))
+     else if(!civic&&len>1.8)skin.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
      else tops.quad(at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
      const low=front?bottom-3:foot??base-3
      if(!front?.sills&&!overhang)tops.quad(at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
@@ -43,7 +45,7 @@ export function shell({group,seed}){
      if(soffit)tops.tri(soffit[k],soffit[j],soffit[i],'#efe3cf')
    }
  }
- return {skin:pack(skin),tops:pack(tops),town:pack(town)}
+ return {skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
 }
 
 // Instance records: primitive, packed colour, centre, scale and three Euler angles.
@@ -138,7 +140,7 @@ export function recipe(group,cx,cz,height,edge,survey){
        if(f.style==='school')continue
        // A first vertex at the downhill end of a long parcel can put the
        // opposing door under the roof. Raise the datum for the whole volume.
-       const step=f.sills?Math.max(...f.sills)-f.bottom:0
+       const step=Math.max(0,...(f.sills||[]).map(y=>y-f.bottom),...(f.stores||[]).map(s=>s.ground-f.bottom))
        block.base=Math.max(block.base,f.bottom+(2.55+step)*b.levels-h)
      }
      if(block.base>base)block.foot=base-3

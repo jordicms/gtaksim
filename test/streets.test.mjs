@@ -28,7 +28,7 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(labels.length,66)
  assert.equal(fronts.size,1194)
  assert.equal(directory.reduce((n,r)=>n+r.faces,0),1560)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),186)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),289)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),136)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{
@@ -42,7 +42,7 @@ test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y
  assert.deepEqual(matchingTrips(Todos,'   '),Todos)
  for(const t of trips.filter(t=>t.street))assert.equal(matchingTrips(Calles,t.name)[0],t.id)
 })
-test('Los rótulos y los fondos de los ocho tipos de comercio no pisan otras celdas del atlas',()=>{
+test('Las placas, los portales y los balcones no pisan otras celdas del atlas',()=>{
  const tiles=[...Array.from({length:28},(_,i)=>wallTile(i)),...Array.from({length:96},(_,i)=>plateTile(i))]
  for(const [i,[x,y,w,h]] of tiles.entries()){
    assert.ok(x>=0&&y>=0&&x+w<=atlasWidth&&y+h<=atlasHeight)
@@ -51,12 +51,10 @@ test('Los rótulos y los fondos de los ocho tipos de comercio no pisan otras cel
 })
 test('Cada placa da a su calle y cada hueco escalonado conserva la altura de paso en cuesta',()=>{
  const spec=recipe([...fronts.keys()],-1080,-360,height,()=>40,fronts)
- const trades=new Set()
  let stepped=0,metres=0,signs=0
  for(const b of spec.group)for(const [i,f] of Object.entries(b.fronts)){
    const a=b.p[i],end=b.p[(+i+1)%b.p.length],len=dist(a,end)
    metres+=len
-   if(f.style==='shop')trades.add(f.trade)
    if(f.sills)stepped++
    if(f.style!=='school'){
      const first=f.bottom+(f.lintel-f.bottom)/f.levels
@@ -78,7 +76,6 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
  }
  assert.equal(signs,136)
  assert.equal(stepped,374)
- assert.equal(trades.size,8)
  assert.equal(metres.toFixed(2),'10337.81')
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{

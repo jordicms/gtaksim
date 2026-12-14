@@ -1,0 +1,128 @@
+// Compare every result with the catalogue, then visit a cross-section of
+// the town, the hills and the beach with the game's actual controls.
+import {chromium} from 'playwright-core'
+import {mkdir} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+import {commerce} from '../src/shopRoutes.js'
+import {tripGroups,matchingTrips} from '../src/trips.js'
+
+const base=process.env.BRISA_URL||'http://127.0.0.1:5198/'
+const shots=process.env.BRISA_CAPTURAS
+if(shots)await mkdir(shots,{recursive:true})
+const executablePath=process.env.BRISA_CHROME
+const browser=await chromium.launch({channel:executablePath?undefined:'chrome',executablePath,headless:true,args:['--enable-gpu']})
+async function check(touch){
+ const mode=touch?'Eco':'Alta',errors=[]
+ const client=touch&& !process.env.BRISA_TACTIL_WEB
+ const normal=touch?{width:844,height:390}:{width:1280,height:720}
+ const page=await browser.newPage({viewport:normal,hasTouch:touch,isMobile:touch,deviceScaleFactor:1})
+ page.setDefaultTimeout(45000)
+ page.on('pageerror',e=>errors.push(String(e)))
+ page.on('console',m=>{if(m.type()==='error'||/GL_INVALID|GL_OUT_OF_MEMORY|CONTEXT_LOST|GLSL.*ERROR/.test(m.text()))errors.push(m.text().slice(-300))})
+ page.on('request',r=>{if(client&&r.url().startsWith('http')||r.url().includes('rapier.gz'))errors.push(r.url())})
+ page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
+ if(client)await page.context().setOffline(true)
+ await page.route('**/favicon.ico',route=>route.fulfill({status:204}))
+ const url=client?pathToFileURL('Brisa.html'):new URL('index.html',base)
+ url.searchParams.set('vista','local-mamma-luisa');url.searchParams.set('fps','')
+ const click=selector=>touch?page.tap(selector):page.click(selector)
+ const open=()=>touch?click('#tripKey'):page.keyboard.press('j')
+ const search=page.locator('#tripSearch')
+ const filter=g=>click('#tripFilters [data-group="'+g+'"]')
+ const results=()=>page.locator('#stops [data-vista]').evaluateAll(nodes=>nodes.map(el=>el.dataset.vista))
+ const pins=()=>page.locator('#stops [data-gps]').evaluateAll(nodes=>nodes.map(el=>el.dataset.gps))
+ const resize=async(width,height)=>page.setViewportSize({width,height})
+ const snap=async (name,hud=false)=>{
+   if(shots)await page.screenshot({path:shots+'/'+mode+'-'+name+'.jpg',quality:90,style:hud?'':'#hud,#perf{visibility:hidden}'})
+ }
+ async function size(){
+   assert.ok(await page.locator('#pages').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+   assert.ok(await page.locator('#stops .shopChoice').evaluateAll(rows=>rows.every(r=>r.scrollWidth<=r.clientWidth+1)))
+ }
+ async function arrive(id){
+   const t=commerce.find(t=>t.id===id)
+   await page.waitForFunction(({id,name})=>document.querySelector('#load').hidden&&document.querySelector('#menu').hidden&&
+     new URLSearchParams(location.search).get('vista')===id&&document.querySelector('#street').textContent===name,{id,name:t.alias||t.name})
+   assert.equal(await page.textContent('#gear'),'A pie')
+   assert.equal(await page.textContent('#quality'),'Calidad '+mode.toLowerCase())
+   await page.evaluate(()=>new Promise(resolve=>{
+     const meter=document.querySelector('#perf')
+     const observer=new MutationObserver(()=>{
+       if(/\b0 pendientes/.test(meter.textContent)){
+         observer.disconnect();resolve()
+       }
+     })
+     observer.observe(meter,{childList:true})
+   }))
+   assert.match(await page.textContent('#perf'),/\b0 fallos$/)
+   assert.deepEqual(errors.slice(0,4),[])
+ }
+ try{
+   await page.goto(url.href)
+   await arrive('local-mamma-luisa')
+   await open()
+   await filter('Todos')
+   assert.equal((await results()).length,tripGroups.Todos.length)
+   assert.equal((await pins()).length,commerce.length)
+   for(const g of ['Comer','Servicios','Tiendas']){
+     await filter(g)
+     assert.deepEqual(await results(),tripGroups[g])
+     assert.deepEqual(await pins(),tripGroups[g])
+     await size()
+   }
+   for(const [w,h] of touch?[[320,568],[568,320],[390,844]]:[[1280,720]]){
+     await resize(w,h);await filter('Tiendas')
+     await search.fill('bayer 26')
+     await size()
+     assert.ok((await results()).includes('local-veintiseis'))
+     await page.locator('[data-vista="local-veintiseis"]').scrollIntoViewIfNeeded()
+     await snap('bayer-'+w,true)
+     await search.fill('sin resultados 876')
+     assert.equal((await pins()).length,0)
+     await search.fill('veintiseis')
+     assert.deepEqual(await results(),['local-veintiseis'])
+   }
+   if(touch)await click('#nextTrip')
+   else await search.press('Enter')
+   await arrive('local-veintiseis')
+   await page.setViewportSize(normal)
+   await open()
+   await filter('Comer')
+   await search.fill('heladeria')
+   const hits=matchingTrips(tripGroups.Comer,'heladeria')
+   assert.deepEqual(await pins(),hits)
+   const destination=commerce.find(t=>t.id===hits.at(-1))
+   assert.ok(hits.length>1)
+   await click('[data-gps="'+destination.id+'"]')
+   await page.waitForFunction(label=>document.querySelector('#jobName').textContent===label,destination.alias||destination.name)
+   assert.match(await page.textContent('#meters'),/m$/)
+   assert.equal(new URL(page.url()).searchParams.has('vista'),false)
+   await snap('gps',true)
+   for(const key of ['mamma-luisa','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
+     const id='local-'+key,t=commerce.find(t=>t.id===id)
+     await open()
+     await filter(t.group)
+     await click('[data-vista="'+id+'"]')
+     await arrive(id);await snap(key)
+     if(key==='mamma-luisa'||key==='bora-bora'){
+       await click('#clock');await page.fill('#hour','22:20');await click('#apply')
+       await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
+       await snap(key+'-noche')
+     }
+   }
+   await open()
+   await filter('Servicios');await search.fill('intelier bonaire')
+   await click('[data-vista="local-intelier-bonaire"]')
+   await arrive('local-intelier-bonaire')
+   await open();await filter('Servicios')
+   await click('[data-gps="local-intelier-bonaire"]')
+   await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('Has llegado a Intelier Bonaire'))
+   assert.deepEqual(errors.slice(0,4),[])
+   console.log(mode,client?'sin red':'web',commerce.length,'locales en el menú, filtros, búsqueda, GPS, llegadas y noche')
+ }finally{await page.close()}
+}
+try{
+ await check(false)
+ await check(true)
+}finally{await browser.close()}

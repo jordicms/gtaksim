@@ -200,14 +200,14 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
  }
  const avatar={seed:0,travelled:0}
- return (s,dt,high)=>{
+ return (s,dt,high,first=false)=>{
    contacts.count=carsOnRoad.count=0
    for(const m of groups)m.count=0
    const p=s.player()
    for(const v of s.parked||[])if(dist(p,v.p)<(high?155:89))vehicle(v,s,p,high?38:25)
    for(const v of s.traffic)vehicle(v,s,p,high?55:33)
    for(const list of [s.people,s.extras])for(const w of list)if(dist(p,w.p)<(high?115:72))walker(w,s)
-   if(s.foot&&!s.photos?.lens){
+   if(s.foot&&!s.photos?.lens&&!first){
      avatar.p=p;avatar.a=s.angle;avatar.v=s.speed
      avatar.travelled+=dt*s.speed*(Math.abs(s.speed)>5?.45:.64)
      walker(avatar,s,true)

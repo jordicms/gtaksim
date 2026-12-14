@@ -38,7 +38,7 @@ export const turnoffs=[[1167.7,4.7],[1219.8,4.34],[1266.7,4.46],[1314.6,4.25],[1
   [1449.2,4.35],[1517.6,4.4],[1588,5.3],[1849,18],[1944.5,5.64],[2053,23],
   [2239,5.68],[2419.9,5.9],[2474.1,4.73],[2603,5.22],[2674,16.9]]
 export const junction=(t,pad=0)=>turnoffs.some(([z,w])=>Math.abs(t-z)<w+pad)
-const openings=(t,side)=>side<0?junction(t,1.52)||t>1911&&t<1940||t>2214&&t<2263:
+const openings=(t,side)=>side<0?junction(t,1.52)||t>1911&&t<1940||t>2214&&t<2263||Math.abs(t-2566)<2.57:
   t>1517&&t<1619||t>1858||approaches.some(z=>Math.abs(z-t)<4.4)
 const nearest=(links,x,z,r)=>links.some(([a,b,w])=>Math.min(a[1],b[1])-r-w<z&&Math.max(a[1],b[1])+r+w>z&&segment(x,z,a,b).d<r+w)
 export function lineOfAvenue(map){

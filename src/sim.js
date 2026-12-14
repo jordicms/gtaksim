@@ -18,6 +18,9 @@ import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
+import {walkToShop} from './shopRoutes.js'
+import {stalls,tables} from './shopStands.js'
+import premises from '../data/locales.json' with {type:'json'}
 import {diff,yaw,move,elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
 import {bayWidth} from './town.js'
 import {centreLane} from './streets.js'
@@ -122,7 +125,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,{p:rect(.2,8,12.5,13)}])
+ const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
@@ -194,6 +197,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       return s.rhythm?.school&&!s.foot?schoolRoute(route,schools,s.vehicle,safe):route
     })
   }
+  if(goal?.trail)guide=walkToShop(s,goal,guide)
   s.guide=guide||null;s.route=goal?guide(player()):[]
  }
  function resetCrossing(w){
@@ -331,14 +335,15 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    const postcards=jobs[s.job]?.tower
    const positions=(postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
    const step=s.culture.active()
-   if(step){
-     const dest=venue(step[2]).door
+   if(step||s.goal?.trail){
+     const dest=step?venue(step[2]).door:s.goal.trail[1]
      positions.sort((p,q)=>dist(p,dest)-dist(q,dest))
    }
    const p=positions.find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.physics.clear();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
    if(step)s.angle=yaw(p,venue(step[2]).door)
+   else if(s.goal?.trail&&dist(p,s.goal.p)<12)s.angle=yaw(p,s.goal.trail[1])
    if(postcards){
      stage()
      const ahead=s.route.find(q=>dist(q,p)>2)
@@ -391,6 +396,14 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const gap=dist(player(),s.goal.p)
   if(s.entrance){
     s.hint=gap<12&&!s.foot?'Aparca y baja del coche · E':null
+    return
+  }
+  if(s.goal.trail){
+    s.hint=gap<12&&!s.foot?'Baja del coche · E':null
+    if(s.foot&&dist(s.foot,s.goal.walk)<1.86){
+      const label=s.goal.label
+      free();notify('Has llegado a '+label)
+    }
     return
   }
   if(s.job<0){if(gap<12){free();notify('Has llegado al destino')}return}

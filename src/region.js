@@ -1,4 +1,5 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {storefrontView} from './shopPaths.js'
 import {woodland,species} from './forest.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {inPromenade} from './heliopolis.js'
@@ -80,7 +81,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     return p
   }
   function tree(x,z,h,k){
-   if(manual(x,z)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   if(manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
@@ -164,6 +165,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     bar('#756e6b',-.05,.17,3.8)
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
+    if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
+       (storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
     if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)

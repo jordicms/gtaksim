@@ -94,7 +94,7 @@ export function radar(map,s){
     c.restore()
   }
   if(s.goal){
-   const p=s.goal.p,f=full||flat?1:Math.min(1,175/k/Math.max(.1,dist(p,[x,z])))
+   const p=s.foot&&s.goal.trail?s.goal.walk:s.goal.p,f=full||flat?1:Math.min(1,175/k/Math.max(.1,dist(p,[x,z])))
    const q=[x+(p[0]-x)*f,z+(p[1]-z)*f]
    dot(c,q,12/k,'#432d21');dot(c,q,9/k,'#ffdc56')
   }

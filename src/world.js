@@ -4,7 +4,12 @@ import {highlands} from './summit.js'
 import {coastline,sailboat} from './water.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
-import {frontages} from './fronts.js'
+import {retailBlocks,catalog} from './shops.js'
+import {stalls} from './shopStands.js'
+import {residentialAtlas} from './residentialAtlas.js'
+import {courtyards} from './courtyards.js'
+import {storefrontView} from './shopPaths.js'
+import {storefrontAtlas} from './windowArt.js'
 import {streetType,pavedLane} from './streets.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
@@ -34,7 +39,7 @@ import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
-import {Batch,Surface,ball,box,tube,cone,facade,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
+import {Batch,Surface,ball,box,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
 import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
 
 function leaf(){
@@ -58,14 +63,14 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Pino=umbrella(plants.Pino,soil)
   const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
-  const materials=finishes(props,options.grain)
+  const materials=finishes(props,options.grain,catalog.length)
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
   const batch=new Batch(scene),promenade=avenue(scene,height,{...props,Seto:plants.Seto,Flor:plants.Flor})
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
   const block=(...args)=>add(box,...args)
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
   const dome=sky(scene,rng,map.grid,soil),frond=leaf()
-  const obstacles=[...map.buildings,{p:rect(.2,8,12.5,13)}]
+  const obstacles=[...map.buildings,...stalls,{p:rect(.2,8,12.5,13)}]
   const town=(map.street||map.inland)?.town
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
@@ -82,6 +87,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   function pine(x,z,h){
     const scale=.87+.24*rng()
+    if(storefrontView(x,z,1.21)){rng();return}
     add(props.Pino,0xffffff,x,0,z,h*scale,h,h*scale,rng()*tau)
   }
   // Split static surfaces so Three can cull distant sectors even on phones.
@@ -294,6 +300,7 @@ export function buildWorld(scene,map,height,props,options={}){
       strip(paint,across(d-.23),across(d+.23),3,0,.041,'#f3eddb')
     }
   }
+  courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
@@ -317,16 +324,17 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   paving.flush(scene,tile,pave)
   // Block geometry follows the actual outlines in data mode. Texture scale is per storey.
-  const wallMap=facade(),mapIndex=buildingIndex(obstacles)
+  const wallMap=residentialAtlas(options.small),mapIndex=buildingIndex(obstacles)
   if(corridor)highlands({scene,map,buildings,height,props,plants,solid:mapIndex,outcrop})
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  const labels=[],fronts=frontages(map,mapIndex,labels)
-  const zones=residency({props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
+  const {fronts,buildings:volumes,labels}=retailBlocks(map,mapIndex)
+  const shopMap=storefrontAtlas(catalog,options.small)
+  const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt)
-  const stream=blockStream(scene,map.buildings,(root,group,cx,cz,size)=>{
+  const stream=blockStream(scene,volumes,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)
     if(land.p.length)land.paint(root,groundMap)
@@ -368,7 +376,7 @@ export function buildWorld(scene,map,height,props,options={}){
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
   if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights})
-  for(const [i,name] of [[3,'LA LLUNA'],[12,'EL TRAGINER'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
+  for(const [i,name] of [[3,'SANT TOMÀS'],[12,'ELS DOLORS'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
     if(town&&(i===4||i===6))continue
     const a=nearRoad(map.roads,...map.sites[i][1],r=>!r.walk)
     const x=a.x+cos(a.yaw)*(a.r.w/2+2),z=a.z+sin(a.yaw)*(a.r.w/2+2)
@@ -397,7 +405,7 @@ export function buildWorld(scene,map,height,props,options={}){
         lights.push([x,height(x,z)+5.41,z])
         if(rng()<.44&&!main.includes(r)){
           const tx=x+(b[0]-a[0])*2.4/l,tz=z+(b[1]-a[1])*2.4/l
-          if(!mapIndex(tx,tz,1)&&!poolAt(tx,tz,.56)){
+          if(!mapIndex(tx,tz,1)&&!poolAt(tx,tz,.56)&&!storefrontView(tx,tz,1.36)){
             if(tx< -595&&tx> -1440&&tz> -720&&tz<260)add(props.Olivo,0xffffff,tx,-.16,tz,1.18,1.42,1.18,rng()*6)
             else pine(tx,tz,5+rng()*3)
           }

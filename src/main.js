@@ -1,3 +1,4 @@
+import {shopPin} from './shopRoutes.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
@@ -56,6 +57,11 @@ function button(parent,label,fn,detail='',badge=''){
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
 let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours,pictures
 const tripButtons=new Map()
+function routeShop(t){
+ const pin=shopPin(s,t)
+ s.free(pin);shareLocation();resetCamera();lastTrip=-1;resume()
+ notice('GPS · '+pin.label+' · '+Math.round(pin.metres)+' m a pie desde la vía')
+}
 function searchTrips(){
  const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
  const results=matchingTrips(ids,query)
@@ -66,15 +72,15 @@ function searchTrips(){
 }
 function openResult(){
  if(!$('tripSearch').value.trim())return cycleTrip(1)
- $('stops').firstElementChild?.click()
+ $('stops').querySelector('[data-vista]')?.click()
 }
 function filterTrips(group){
  tripGroup=group
  for(const el of $('tripFilters').children)el.setAttribute('aria-pressed',el.dataset.group===group)
  $('tripSearch').value=''
- $('tripSearch').placeholder=group==='Todos'?'Buscar destino o calle':'Buscar en '+group
+ $('tripSearch').placeholder=group==='Todos'?'Buscar lugar, calle o comercio':'Buscar en '+group
  searchTrips()
- for(const el of $('stops').children){
+ for(const el of $('stops').querySelectorAll('[data-vista]')){
    const current=el.dataset.vista===trips[lastTrip]?.id
    el.classList.toggle('current',current)
    if(current)el.setAttribute('aria-current','location')
@@ -105,6 +111,7 @@ function quick(i,auto=false){
  if(!tripGroups[tripGroup].includes(t.id))tripGroup='Todos'
  const ids=tripGroups[tripGroup]
  jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
+ if(t.shop)cam=3
  if(paused)resume()
  shareLocation('vista',t.id)
  if(s.lab){
@@ -112,6 +119,7 @@ function quick(i,auto=false){
    if(s.lab.mode==='cadena'||s.lab.mode==='derrape'||s.lab.mode==='trafico')cam=1
    return
  }
+ if(t.shop)return notice((t.shop.sign||t.name)+' · '+t.shop.address)
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
 const cycleTrip=dir=>quick(nextTripIndex(lastTrip,dir,tripGroup))
@@ -213,8 +221,8 @@ function controls(){
     if(s.photos.active())shareLocation()
     s.toggle();resetCamera()
   }
-  if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
-  if(code==='KeyV'&&!flat&&!s.foot){cam=cam===3?0:3;orbit=lift=0}
+  if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.room?3:4);orbit=lift=0}
+  if(code==='KeyV'&&!flat&&!s.room){cam=cam===3?0:3;orbit=lift=0}
   if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
     const show=cam!==0||Math.abs(orbit)<.01
     resetCamera()
@@ -288,7 +296,11 @@ function controls(){
  $('free').onclick=()=>{s.free();shareLocation();resume()}
  $('tripKey').onclick=()=>menu('trips')
  $('nextTrip').onclick=openResult
- $('tripSearch').oninput=searchTrips
+ $('tripSearch').oninput=()=>{
+   searchTrips()
+   const finder=$('tripFinder'),box=$('pages').getBoundingClientRect()
+   if(box.bottom-finder.getBoundingClientRect().bottom<85)finder.scrollIntoView({block:'start'})
+ }
  $('tripSearch').onkeydown=e=>{
    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openResult()}
    if(e.key==='Escape'&&e.currentTarget.value){
@@ -302,7 +314,18 @@ function controls(){
  trips.forEach((t,i)=>{
    const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null||t.walk?'A pie':'Coche')
    el.dataset.vista=t.id
-   tripButtons.set(t.id,el)
+   if(t.shop){
+     const row=document.createElement('div')
+     row.className='shopChoice'
+     const pin=document.createElement('button')
+     pin.textContent='GPS'
+     pin.dataset.gps=t.id
+     pin.setAttribute('aria-label','Marcar ruta a '+t.name+' · '+t.shop.address)
+     pin.onclick=()=>routeShop(t)
+     el.setAttribute('aria-label','Viaje rápido a '+t.name+' · '+t.shop.address)
+     row.append(el,pin)
+     tripButtons.set(t.id,row)
+   }else tripButtons.set(t.id,el)
    const n=document.createElement('i');n.textContent=i<10?(i+1)%10:'↗';el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);shareLocation();resetCamera();resume()}
@@ -472,7 +495,7 @@ function hud(){
  }
  if(detour)text('lap',detour.blocked?'GPS · Calle bloqueada':'GPS · Desvío'+(detour.extra>0?' · +'+detour.extra+' m':''))
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
- text('task',s.readyToGo?'Acelera para empezar':race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ text('task',s.readyToGo?'Acelera para empezar':race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?.trail?(s.foot?'A pie hasta el escaparate':'Aparca y sigue a pie'):s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
@@ -489,7 +512,7 @@ function hud(){
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
  const promenade=avenue&&(p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent')
- text('street',room?.place.label||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
+ text('street',room?.place.label||(here&&trips[lastTrip]?.shop&&here===trips[lastTrip].name&&trips[lastTrip].shop.sign)||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',room?room.place.title:zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
  const cue=coarse&&s.hint==='Baja del coche · E'?'Toca «A pie»':s.hint
@@ -583,7 +606,7 @@ async function boot(){
  }
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Hemos consultado vistas de 2015 a 2024 de Ferrandis Salvador, Heliòpolis, el centro, la estación, Montornés, la Parreta, el Refugi, el Desert y el Bartolo. Los edificios, jardines y cerramientos se aproximan a partir de la cartografía. Los comercios son ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
+ text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los 488 locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)
@@ -635,6 +658,7 @@ async function boot(){
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'
+   if(trips[initial].shop)tripGroup=trips[initial].group
    quick(initial)
  }
  else if(pin!=null){selected=pin;mapTravel()}

@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, fachadas, tiendas y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [488 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,21 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** Revisar las calles por tramos, empezando por los ejes con más actividad. Contrastar las direcciones públicas y el Catastro con las vistas de calle y las fotos de los locales. Conservar la procedencia y distinguir una ubicación comprobada de una interpretación visual.
+1. **Fachadas y comercios.** Primera revisión disponible en la iteración 16. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
 2. **De la Ratlla al aeródromo del Pinar.** Continuar la costa en línea recta y mantener un único acceso desde Benicàssim por ese paseo. Llegar a pie o en coche, acercarse a una avioneta, despegar y volver a tierra.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 16 · Fachadas y comercio local · 14 de diciembre de 2026
+
+**J → Viajes → Comer, Tiendas o Servicios** abre el [directorio de 488 locales](COMERCIOS.md) con búsqueda por nombre, rótulo, actividad y dirección. Elige un nombre para ir a pie al escaparate o **GPS** para llegar desde donde estás. El último tramo se hace andando. [Cómo recorrer las fachadas](README.md#fachadas-y-comercios).
+
+- Se han cruzado los directorios locales de Comercio, Restauración y Alojamientos con el Catastro y OpenStreetMap. Hay 339 puntos de partida por número de calle y 30 ubicaciones estimadas por tramo. El directorio documenta también la posición por ficha, por mapa o por revisión manual, las fuentes y [31 vistas de calle](COMERCIOS.md#vistas-de-calle).
+- Los 488 destinos incluyen 164 de comida y bebida, 159 de compras y 165 de servicios. El callejero del centro reúne 289 de ellos en 35 calles y plazas. Las demás fachadas tienen portales, persianas, voladizos, rejas, balcones y detalles residenciales según la zona.
+- Los huecos, materiales, rótulos y toldos se dibujan para el juego. Hay 12 fachadas con diseños individuales, entre ellas [Veintiséis en Bayer](https://jordicms.github.io/gtaksim/index.html?vista=local-veintiseis), [La Taverna](https://jordicms.github.io/gtaksim/index.html?vista=local-la-taverna), [Bonaire](https://jordicms.github.io/gtaksim/index.html?vista=local-intelier-bonaire) y [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar). Hay seis quioscos o locales exentos y dos rótulos en modelos existentes.
+- Se han pavimentado 171 accesos y colocado 148 mesas con sillas en 63 terrazas. La mesa de la esquina de Les Oliveres con Bad Salzdetfurth deja sitio al giro del Serra. Se comprueba cada tramo a pie hasta el escaparate, incluidas las llegadas con giros.
+- La compilación de Pages pasó las 258 pruebas, los recorridos de conducción y la comprobación de los 440 sectores. En Chrome, `npm run escaparates` revisa los filtros, el GPS, las llegadas y la iluminación nocturna en Alta y Eco. `npm run callejero` recorre las 66 calles y plazas en cada calidad.
 
 ## Iteración 15 · Encargos, cruces y retos de oro · 14 de diciembre de 2026
 
@@ -303,7 +313,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. El tramo detallado de Ferrandis abarca 4,46 km y continúa a pie hasta Voramar. Las galerías, los accesos y el mobiliario de temporada del paseo de las villas se han aproximado a partir de los puntos documentados. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
+La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. El [directorio](COMERCIOS.md) reúne nombres procedentes de fuentes públicas y documenta las ubicaciones aproximadas. El aspecto de los locales es una recreación. La variante de terrazas incluye tres negocios ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. El tramo detallado de Ferrandis abarca 4,46 km y continúa a pie hasta Voramar. Las galerías, los accesos y el mobiliario de temporada del paseo de las villas se han aproximado a partir de los puntos documentados. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
 
 ## Registro
 
