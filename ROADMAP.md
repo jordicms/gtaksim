@@ -2,6 +2,18 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 7 · Tráfico y asistencia · 14 de diciembre de 2026
+
+Prueba la [avería de Ausiàs March](https://jordicms.github.io/gtaksim/index.html?suceso=averia) con el motor habitual o [con los contactos experimentales](https://jordicms.github.io/gtaksim/index.html?suceso=averia&fisica=rapier). Los [controles de asistencia](README.md#averías-y-asistencia) funcionan también en el resto del paseo libre.
+
+- Los conductores examinan la salida hasta el siguiente cruce, con un máximo de 16 enlaces y un horizonte de unos 68 m. En un tramo recto y ancho pueden señalizar, rodear un coche parado y recuperar el carril. Comprueban la anchura, los obstáculos, los peatones, el tráfico contrario y el espacio para regresar. En un paso estrecho pueden quedar esperando.
+- Las averías del tráfico se marcan en el mapa y se conservan al ir y volver. El jugador puede pedir al taller que retire un vehículo. La asistencia se resuelve al abandonar la zona y no envía datos fuera del juego.
+- En el ensayo opcional de circulación libre, Rapier resuelve contactos entre carrocerías cercanas. Mantiene el rumbo y la velocidad originales si no hay contacto. Los ejes vertical, de cabeceo y de balanceo se bloquean en este modo. Las ruedas y el terreno siguen el modelo de conducción habitual. El ensayo 3D de Mohino se conserva por separado.
+- La simulación de contacto avanza a 60 pasos por segundo con entre 2 y 16 subpasos según la velocidad relativa. El motor solo avanza si hay al menos una pareja a menos de 7,2 m. Los coches entran con un radio de 24 m y salen a 31 m. En 32 ciclos de aproximación y retirada se recuperó cada vez el número inicial de cuerpos.
+- Los cuatro coches transmitieron el impulso hasta el último de una fila de cuatro compactos. En esta prueba de 108 km/h el máximo solapamiento medido en el primer par fue de 1,1 cm. Es una prueba sintética con carrocerías orientadas y vía despejada. El alcance en Doctor Fleming produjo el mismo resultado simulando presentaciones a 30, 60 y 144 Hz. En Ausiàs March se compararon las posiciones cada medio segundo durante 14 segundos sin contacto y coincidieron con ambos motores.
+
+Se mantiene la física clásica por defecto. Falta medir la opción experimental en un móvil físico. La comprobación de la frecuencia de simulación no mide la velocidad de dibujo.
+
 ## Iteración 6 · Historias, garaje y cronoescalada · 14 de diciembre de 2026
 
 **Esc** abre las nueve misiones. Empieza por [La lata azul](https://jordicms.github.io/gtaksim/index.html?mision=lata), visita el [teatro](https://jordicms.github.io/gtaksim/index.html?mision=telon) o termina el tríptico del [Moll](https://jordicms.github.io/gtaksim/index.html?mision=tintas). **T → Ciudad** permite entrar directamente o llegar con GPS hasta cada puerta. En [la subida al Bartolo](https://jordicms.github.io/gtaksim/index.html?mision=bartolo&coche=serra), pulsa **L** antes de acelerar para cambiar de coche. Consulta los [controles y las reglas de la subida](README.md#qué-hacer-en-brisa).
@@ -168,7 +180,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla. Rapier continúa limitado al viaje 0 de Mohino.
+La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
 
 ## Registro
 

@@ -1,3 +1,4 @@
+import {freePhysics} from './freePhysics.js'
 import {incidents} from './incidents.js'
 import {bypass} from './bypass.js'
 import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
@@ -145,6 +146,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
  const s={incidents:incidents(),entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
+ s.physics=freePhysics(s,inland?.height,notify)
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
  function clear(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!solid(...p,r)}
@@ -180,6 +182,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!Number.isInteger(color)||!paints[color])return 'Color desconocido'
    const model=byId(id)
    if(s.vehicle!==model){
+     s.physics.clear()
      s.vehicle=model
      s.furniture.scraps.length=0
      if(!s.foot)s.speed=0
@@ -205,7 +208,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.until=s.t+w.delay
  }
  function travel(i){
-  s.culture.reset();repair();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
+  s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
@@ -319,7 +322,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    }
    const p=positions.find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
    if(!p)return notify('Busca un sitio con más espacio')
-   endTrial();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
+   endTrial();s.physics.clear();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
    if(step)s.angle=yaw(p,venue(step[2]).door)
   }
   if(s.culture.active())stage()
@@ -329,7 +332,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.culture.leave()
   const a=net.snap(s.car,true,true)
   endTrial()
-  s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
+  s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   for(const w of [...s.crossers,...s.people,...s.extras]){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
@@ -559,7 +562,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
  }
  let refresh=0
- function tick(dt,keys={}){if(!s.dialog)advance(s,dt,keys,simulate)}
+ function tick(dt,keys={}){
+  if(!s.dialog&&!s.physics.advance(dt,keys,simulate))advance(s,dt,keys,simulate)
+ }
  function simulate(dt,keys){
   if(s.lab){
     const {start,angle}=s.lab
@@ -574,10 +579,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
+  s.physics.before()
   drive(dt,keys)
   if(s.race)return s.race.tick(dt,keys)
   population(dt)
-  if(!s.lab?.engine)contacts(s,clear)
+  if(!s.lab?.engine)contacts(s,clear,s.physics.after(dt,clear))
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }

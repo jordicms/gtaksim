@@ -15,7 +15,7 @@ async function download(){
    return create
  }finally{URL.revokeObjectURL(url)}
 }
-const load=()=>ready??=download().catch(error=>{ready=null;throw error})
+export const loadPhysics=()=>ready??=download().catch(error=>{ready=null;throw error})
 
 export function labControls(state,restart,notice){
  const el=id=>document.getElementById(id)
@@ -67,7 +67,7 @@ export function labControls(state,restart,notice){
    if(params.has('flota'))fleet(state,Number(params.get('flota')),params.get('fila')!=='parada')
    lab.noHand=noHand
    lab.auto=auto;lab.debug=debug;link()
-   if(useRapier)activate(state,load,error=>{
+   if(useRapier)activate(state,loadPhysics,error=>{
      console.warn(error)
      if(physical()){
        lab.ramp=null;lab.mode=mode='alcance'

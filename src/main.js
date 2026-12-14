@@ -3,7 +3,7 @@ import {venues,venue,stampsKey} from './venues.js'
 import {climbKey,loadBests,timeLabel} from './hill.js'
 import {fleet,byId,faults,profileKey} from './vehicles.js'
 import {garageUI} from './garageUI.js'
-import {labControls} from './labUI.js'
+import {labControls,loadPhysics} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
@@ -147,6 +147,27 @@ function respond(i){
  if(finish){if(!s.race)shareLocation();resetCamera()}
  dialogue()
 }
+function physicsLabel(){
+ const {pending,selected,stats}=s.physics
+ const button=$('contacts')
+ button.disabled=pending
+ button.setAttribute('aria-pressed',String(selected))
+ text('contacts',pending?'Preparando Rapier…':selected?'Usar contactos clásicos':'Probar contactos Rapier')
+ text('solver',pending?'Cargando el motor de física':selected?
+   (stats?'Rapier · '+stats.active+' cerca · '+stats.hits+(stats.hits===1?' impacto':' impactos'):'Rapier · Listo para el paseo libre'):'Contactos clásicos')
+}
+async function setContacts(value){
+ const ready=s.physics.select(value?loadPhysics:null)
+ physicsLabel()
+ await ready
+ physicsLabel()
+ try{
+   const url=new URL(location.href)
+   if(s.physics.selected)url.searchParams.set('fisica','rapier')
+   else url.searchParams.delete('fisica')
+   history.replaceState(null,'',url)
+ }catch{}
+}
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code){
@@ -271,6 +292,7 @@ function controls(){
  for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
+ $('contacts').onclick=()=>setContacts(!s.physics.selected)
  $('quality').onclick=()=>{high=!high;resize()}
  function repair(){s.rescue();resetCamera()}
  $('damage').onclick=repair
@@ -303,6 +325,7 @@ function menu(id){
    text('garageCurrent','En uso · '+s.vehicle.name)
    garagePanel()
  }
+ if(id==='settings')physicsLabel()
  if(id==='map')places()
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){
@@ -384,17 +407,19 @@ function hud(){
  const p=s.player(),z=p[1],j=jobs[s.job],v=s.lab?.speed??Math.abs(s.speed),rh=s.rhythm
  atlas.draw($('mini'))
  text('day',days[rh.day]);text('time',hhmm(s.time));text('sun',rh.light>.45?'☀':'☾')
- text('jobNo',race?'Control '+(s.step+1)+' / '+race.gates.length:j?'Misión '+String(s.job+1).padStart(2,'0')+'  ·  '+(s.step+1)+'/'+j.steps.length:room?'Paseo · '+s.culture.pass.size+' / 3 sellos':'Paseo libre')
+ text('jobNo',race?'Control '+(s.step+1)+' / '+race.gates.length:j?'Misión '+String(s.job+1).padStart(2,'0')+'  ·  '+(s.step+1)+'/'+j.steps.length:room?'Paseo · '+s.culture.pass.size+' / 3 sellos':s.physics.selected&&s.physics.driving()?'Paseo · Rapier':'Paseo libre')
  let d=0
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
  if(room&&focus)d=dist(focus[2],room.p)
  text('meters',s.goal||focus?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
+ const warning=s.incidents.warning(s)
+ $('objective').classList.toggle('incident',!!warning)
+ text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):warning?'Aviso de tráfico':'Benicàssim')
  $('lap').hidden=!race
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
- text('task',race?.instruction()||s.culture.instruction()||s.incidents.warning(s)||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ text('task',race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
- const start=s.nearStart(),assist=!spot&&s.incidents.nearby()
+ const start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
  text('speak',(start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
  text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
@@ -527,6 +552,10 @@ async function boot(){
    quick(initial)
  }
  else if(pin!=null){selected=pin;mapTravel()}
+ if(params.get('fisica')==='rapier'){
+   if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
+   await setContacts(true)
+ }
  s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
 }
 boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
@@ -541,7 +570,8 @@ if(new URLSearchParams(location.search).has('fps')){
    const fps=count(now,running)
    if(!running){perf.hidden=true;return}
    if(fps===undefined)return
-   perf.textContent=meterLabel(fps,view);perf.hidden=false
+   const engine=s.physics.stats
+   perf.textContent=meterLabel(fps,view)+(engine?' · Rapier '+engine.active+'/'+engine.peak+' · '+engine.hits+(engine.hits===1?' impacto':' impactos'):'');perf.hidden=false
  }
  document.addEventListener('visibilitychange',()=>meter(0,false))
 }

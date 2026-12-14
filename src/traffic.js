@@ -113,7 +113,7 @@ export function following(v,heading,state,limit){
    limit=Math.min(limit,target)
  }
  adjust(state.car,playerAngle,state.foot?0:state.speed,state.vehicle.size)
- for(const other of state.traffic)if(other!==v&&other!==v.pass?.obstacle)adjust(other.p,other.a,other.v,body(other),other)
+ for(const other of state.traffic)if(other!==v&&(other!==v.pass?.obstacle||other.slide))adjust(other.p,other.a,other.v,body(other),other)
  if(state.foot){
    const x=state.foot[0]-v.p[0],z=state.foot[1]-v.p[1]
    const ahead=fx*x+fz*z

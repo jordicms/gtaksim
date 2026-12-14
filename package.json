@@ -13,6 +13,7 @@
     "impactos": "node scripts/impactos.mjs",
     "map": "node scripts/map.mjs && npm run calles && npm run build",
     "calles": "node scripts/calles.mjs",
+    "circulacion": "node scripts/circulacion.mjs",
     "navegador": "node scripts/navegador.mjs",
     "recorrido": "node scripts/recorrido.mjs",
     "interior": "node scripts/interior.mjs",

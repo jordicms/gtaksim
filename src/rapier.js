@@ -1,3 +1,4 @@
+import {streetContacts} from './streetContacts.js'
 import {laneAt,guidance,proximity} from './mohinoTraffic.js'
 import {tyre} from './tyres.js'
 import R from '@dimforge/rapier3d-compat'
@@ -6,7 +7,7 @@ import {dist,clamp} from './geo.js'
 
 export async function initialize(){
  await R.init()
- return createTrial
+ return Object.assign(createTrial,{street:(s,height)=>streetContacts(R,s,height)})
 }
 
 const rotation=a=>({x:0,y:-Math.sin(a/2),z:0,w:Math.cos(a/2)})

@@ -145,11 +145,11 @@ function resolve(s,lead,v,safe){
  }
 }
 
-export function contacts(s,safe){
+export function contacts(s,safe,handled){
  const all=s.traffic.concat(s.parked)
- for(const v of all)resolve(s,null,v,safe)
+ for(const v of all)if(!handled?.(null,v))resolve(s,null,v,safe)
  // Only displaced vehicles initiate secondary collisions.
  for(let i=0;i<all.length;i++)if(all[i].slide){
-   for(let j=0;j<all.length;j++)if(i!==j&&(!all[j].slide||j>i))resolve(s,all[i],all[j],safe)
+   for(let j=0;j<all.length;j++)if(i!==j&&(!all[j].slide||j>i)&&!handled?.(all[i],all[j]))resolve(s,all[i],all[j],safe)
  }
 }

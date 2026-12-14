@@ -61,6 +61,7 @@ function clearTraffic(path,v,s,walkers){
 // changes only lateral position and is removed when back in the lane.
 export function bypass(v,s,obstacles,walkers=[]){
  v.waitForGap=Infinity;v.blink=0
+ if(!v.pass&&(!obstacles.length||v.recover||v.e.r.w<5.55||!v.offset))return
  const a=heading(v.from.p,v.to.p)
  if(v.pass){
    const path=v.pass,d=along(path,v.p)
@@ -71,7 +72,7 @@ export function bypass(v,s,obstacles,walkers=[]){
    }
    v.pass=null
  }
- if(!obstacles.length||v.recover||v.e.r.w<5.55||Math.cos(v.a-a)<.97||!v.offset)return
+ if(!obstacles.length||Math.cos(v.a-a)<.97)return
  const path={p:v.p,x:Math.sin(a),z:-Math.cos(a),a}
  let distance=Infinity
  const [l,w]=body(v)

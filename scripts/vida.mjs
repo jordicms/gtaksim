@@ -58,10 +58,14 @@ async function run(touch,flat=false){
    }else await page.keyboard.down(key)
    const n=Math.ceil(ms/75)
    for(let i=0;i<n;i++)await page.clock.fastForward(Math.round(ms*(i+1)/n)-Math.round(ms*i/n))
+   // Read the gauge at the end of the controlled input, before releasing
+   // the pedal and returning the clock to the host's variable frame rate.
+   const km=Number(await page.textContent('#km'))
    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    else await page.keyboard.up(key)
    await page.clock.resume()
    await wait(340)
+   return km
  }
  const speak=async word=>{
    await visible('#speak',word)
@@ -102,7 +106,7 @@ async function run(touch,flat=false){
    await action('e','#exit');await visible('#task','Sube al coche')
    await action('e','#exit');await visible('#carKey','Levante')
    await visible('#task','Aparca junto al teatro')
-   await held('w','up',750);assert.ok(Number(await page.textContent('#km'))>6)
+   assert.ok(await held('w','up',750)>6,'Salida de la estación')
    await held('Space','brake',750);await visible('#km','000')
    await photo('rumbo')
    for(const car of fleet.slice(1).concat(fleet[0])){
@@ -113,8 +117,8 @@ async function run(touch,flat=false){
      await wait(250);await photo('garaje-'+car.id)
      await hit('#takeCar')
      await visible('#carKey',car.name)
-     await held('w','up',462)
-     assert.ok(Number(await page.textContent('#km'))>2)
+     const km=await held('w','up',462)
+     assert.ok(km>2,car.name+' · '+km+' km/h al acelerar')
      await held('Space','brake',460);await visible('#km','000')
      await photo('coche-'+car.id,true)
      if(!flat){
