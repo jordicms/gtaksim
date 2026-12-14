@@ -2,6 +2,14 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 14 · Prueba de tráfico en el dispositivo · 14 de diciembre de 2026
+
+**Esc → Ajustes → Medir este dispositivo** abre [el ensayo en la calle Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?medir=trafico&calidad=eco). Dura aproximadamente un minuto. El GT hace dos pasadas de 183,37 m de GPS con tráfico. La primera utiliza los contactos clásicos y la segunda los de Rapier. **Repetir** invierte el orden. [Cómo medir y descargar el informe](README.md#medir-este-dispositivo).
+
+- La simulación y el conductor son los mismos que en `npm run desvio`. La prueba arranca con la misma población y el mismo reloj. Calienta los sectores, mide los intervalos reales y compara 57 muestras en cada pasada, incluida la llegada. El recorrido dura 28,25 s de simulación y termina a menos de 12 m del objetivo. Para separar el coste de circulación del de los impactos, la prueba exige llegar sin choques.
+- El informe JSON conserva ambas pasadas, calidad, resolución, fotogramas, percentiles, pausas, sectores y actividad de Rapier. La memoria de JavaScript solo aparece cuando el navegador la proporciona. No se envían resultados ni se modifican las marcas. Cambiar de pestaña o girar la pantalla interrumpe la prueba y conserva el último informe completo en la página.
+- El ensayo permite medir un móvil físico abriendo el enlace en él. Las comprobaciones táctiles de esta entrega se realizan en Chrome de escritorio con emulación. La selección de Rapier en circulación libre sigue siendo voluntaria.
+
 ## Iteración 13 · Desvíos y asistencia en ruta · 14 de diciembre de 2026
 
 **T → Ciudad → Desvío en Santa Àgueda** abre [una calle de sentido único con una furgoneta averiada](https://jordicms.github.io/gtaksim/index.html?suceso=desvio&coche=gt). El compacto señaliza y gira por Santa Rita, recorre la Vinya y vuelve a Santa Àgueda. El GPS indica la primera calle del desvío y los 30 m que se añaden al viaje. [Qué hacer ante un corte](README.md#desvíos-y-calles-bloqueadas).

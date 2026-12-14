@@ -29,6 +29,38 @@
  <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>L</kbd> Garaje <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
  <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button id="tourRun" hidden>Correr</button><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
 </main>
+<section id="device" hidden aria-labelledby="deviceTitle">
+ <div id="testWindow">
+  <div id="testForm">
+   <div id="deviceBrand">BRISA <span> /  BENICÀSSIM</span></div>
+   <h1 id="deviceTitle">Prueba de tráfico</h1>
+   <div id="testSummary" hidden>
+    <div id="comparison"></div>
+    <p id="verdict"></p>
+    <details><summary>Cómo leer el resultado</summary>
+     <p>Los FPS indican cuántos fotogramas se dibujan por segundo. El 95 % de los intervalos dura como máximo el tiempo p95. Un valor bajo indica mayor fluidez. También contamos los intervalos de más de 50 ms.</p>
+     <p>La caché y otras aplicaciones pueden influir. Al repetir la prueba se invierte el orden. El informe queda en esta página hasta que la cierres o completes otra prueba.</p>
+    </details>
+   </div>
+   <p id="deviceIntro">El Levante GT rodeará una avería en Santa Àgueda dos veces, primero con los contactos clásicos y después con Rapier. La conducción es automática.</p>
+   <p id="deviceHelp">Dura un minuto. Deja esta pestaña a la vista y mantén la pantalla en la misma orientación. Los resultados se quedan en tu dispositivo.</p>
+   <p role="status" id="deviceMessage"></p>
+   <div class="testButtons">
+    <button id="testSave" class="action" hidden>Descargar informe</button>
+    <button id="testStart" class="action">Empezar</button>
+    <button id="testQuality"></button>
+    <button id="testExit">Volver a Brisa</button>
+   </div>
+  </div>
+  <div id="testProgress" hidden>
+   <div><small id="testIndex"></small><b id="testStatus" role="status"></b>
+    <progress id="testBar" aria-label="Progreso de las dos pasadas" max="2" value="0"></progress>
+   </div>
+   <button id="testStop">Cancelar</button>
+  </div>
+ </div>
+ <small id="testCredit">© OpenStreetMap · D. G. del Catastro · Mapzen</small>
+</section>
 <section id="finder" role="dialog" aria-modal="true" aria-labelledby="subject" aria-describedby="finderTip" hidden>
  <div id="frame" tabindex="0" aria-label="Encuadre. Arrastra la imagen o usa las flechas. Pulsa F para centrar.">
   <i id="aim"></i><div id="focusRing"></div>
@@ -91,7 +123,9 @@
     <dl id="specs"><div><dt>Velocidad máx.</dt><dd id="topSpeed"></dd></div><div><dt>Masa</dt><dd id="mass"></dd></div><div><dt>Radio de giro</dt><dd id="turnRadius"></dd></div></dl>
     <p id="garageHint" role="status"></p><button id="takeCar" class="action"></button>
    </article>
-   <article id="settings" hidden><h2>Controles</h2><div id="controls"></div>
+   <article id="settings" hidden>
+    <button id="toDevice">Medir este dispositivo ↗<small>Dos vueltas de tráfico · 1 min<br>Se reinicia la partida y se conservan las marcas.</small></button>
+    <h2>Controles</h2><div id="controls"></div>
     <div class="row"><button id="edition"></button><small>Reinicia la partida</small></div><div class="row"><button id="quality"></button><button id="flat">Vista cenital</button><button id="reset">Reparar y recolocar</button></div>
     <h3>Paseo libre · Física experimental</h3>
     <div class="row"><button id="contacts" aria-pressed="false">Probar contactos Rapier</button><small id="solver" role="status">Contactos clásicos</small></div>

@@ -30,6 +30,7 @@
     "guiado": "node scripts/guiado.mjs",
     "paseo": "node scripts/paseo.mjs",
     "postales": "node scripts/postales.mjs",
+    "dispositivo": "node scripts/dispositivo.mjs",
     "conduccion": "node scripts/conduccion.mjs"
   },
   "dependencies": {

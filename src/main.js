@@ -1,3 +1,4 @@
+import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
 import {tourControls} from './tourUI.js'
@@ -323,6 +324,7 @@ function controls(){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
+ $('toDevice').onclick=()=>openTrafficTest(high)
  $('quality').onclick=()=>{high=!high;resize()}
  function repair(){s.rescue();resetCamera()}
  $('damage').onclick=repair
@@ -543,7 +545,8 @@ async function boot(){
  try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
  const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
  if(selectedCar)garage={...garage,id:selectedCar.id}
- s=simulation(map,notice,records,garage)
+ const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
+ s=benchmarking?simulation(map):simulation(map,notice,records,garage)
  try{s.bests=loadBests(JSON.parse(localStorage.getItem(climbKey)))}catch{}
  try{s.showGhost=localStorage.getItem('brisa-referencia-1')!=='false'}catch{}
  s.onBest=saved=>{try{localStorage.setItem(climbKey,JSON.stringify(saved))}catch{}}
@@ -583,6 +586,7 @@ async function boot(){
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true
+ if(benchmarking)return deviceTest(s,view,atlas,coarse)
  labUI=labControls(s,auto=>quick(trips.findIndex(t=>t.id==='impactos'),auto),notice)
  garagePanel=garageUI(s,view,model=>{
    if(new URLSearchParams(location.search).has('coche'))try{

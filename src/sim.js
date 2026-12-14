@@ -104,7 +104,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
- const rng=random(115),solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,{p:rect(.2,8,12.5,13)}])
+ let rng=random(115)
+ const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,{p:rect(.2,8,12.5,13)}])
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
@@ -585,6 +586,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(update)s.neighbours()
   s.tour?.after()
  }
+ // Used only immediately before starting the traffic comparison.
+ // travel() resets the population and schedules the crossings at s.t.
+ s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
  Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
