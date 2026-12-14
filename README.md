@@ -1,10 +1,10 @@
 # Brisa · Benicàssim
 
-[Jugar](https://jordicms.github.io/gtaksim/) · [Mohino](https://jordicms.github.io/gtaksim/?vista=mohino) · [El Desert](https://jordicms.github.io/gtaksim/?vista=desert) · [Hora punta](https://jordicms.github.io/gtaksim/?vista=colegio)
+[Jugar](https://jordicms.github.io/gtaksim/) · [Tráfico en movimiento](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve) · [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) · [Mohino](https://jordicms.github.io/gtaksim/?vista=mohino) · [El Desert](https://jordicms.github.io/gtaksim/?vista=desert) · [Hora punta](https://jordicms.github.io/gtaksim/?vista=colegio)
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve vistas. La tecla **0** inicia o repite la prueba de impactos. **B** retrocede y **N** avanza. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
+Pulsa **J** o toca **Viajes** para elegir entre catorce vistas. Las teclas **1–9** abren las nueve primeras y **0** inicia o repite la prueba de impactos. Usa **B** y **N** para retroceder o avanzar por todas, incluidas las cuatro llegadas de Heliòpolis con la marca ↗. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
 
 | Tecla | Vista | Llegada |
 |---|---|---|
@@ -18,6 +18,10 @@ Pulsa **J** o toca **Viajes**. Las teclas **1–9** abren directamente las nueve
 | 8 | El Bartolo | En coche |
 | 9 | Santa Àgueda | En coche, en hora punta |
 | 0 | [Prueba de impactos](https://jordicms.github.io/gtaksim/?vista=impactos) | En coche, en Mohino |
+| ↗ | [Parada de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=parada) | En coche, antes de la dársena |
+| ↗ | [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) | En coche, ante el paso rojo |
+| ↗ | [Acceso del Bassot](https://jordicms.github.io/gtaksim/index.html?vista=playa-bassot) | A pie, mirando al mar |
+| ↗ | [Pintor Tasio](https://jordicms.github.io/gtaksim/index.html?vista=tasio) | En coche, antes de la bocacalle |
 
 Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
 
@@ -32,27 +36,67 @@ Pulsa **0** para entrar y **Z** para cambiar de ensayo. También puedes usar los
 | [Vuelco](https://jordicms.github.io/gtaksim/?vista=impactos&prueba=vuelco) | Altura máxima de la base del coche respecto al terreno e inclinación máxima. La rampa lateral solo aparece en este ensayo con Rapier. |
 | [Frenada](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=frenada) | Velocidad al pisar el pedal, recorrido desde ese instante y tiempo hasta bajar de 0,12 m/s. |
 | [Derrape](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=derrape) | Ángulo máximo entre el eje del coche y su movimiento y distancia recorrida con más de 8° de deriva. Se mide con al menos dos ruedas apoyadas y a más de 2 m/s. |
+| [Tráfico](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico) | Velocidad relativa en el primer contacto, desvío lateral máximo y tiempo de recuperación. |
 
 - **G** o **Ensayo** reproduce la maniobra seleccionada. Para conducir tú, pulsa **0** y mantén **W** unos tres segundos sin girar o varía el punto de contacto.
 - **X** alterna entre Rapier y el [motor clásico](https://jordicms.github.io/gtaksim/?vista=impactos&motor=clasico) en Alcance y Cadena. Si venías de un ensayo automático, se repite y puedes comparar los dos resultados. En modo manual vuelves al punto de partida.
 - En **Derrape**, pulsa **G** y espera al final. **X** repite el giro y el contravolante con el mismo acelerador y pedal, alternando el bloqueo del eje trasero. El panel conserva la medición anterior.
 - En Mohino con Rapier, **Espacio** acciona el freno de servicio y **Mayús** el de mano. En pantalla táctil usa **Freno** y **Mano**. En Frenada y Derrape la barra muestra el reparto de carga instantáneo entre el eje delantero y el trasero.
 - **H** o **Límites** muestra los volúmenes de colisión de los coches, la rampa y los muros en la vista 3D con Rapier.
-- **R** repara el coche y sale de la prueba. También termina al alejarte más de 100 m de la salida, desviarte más de 12 m del eje de la avenida o bajarte del coche.
+- **R** o el botón **Reparar** del indicador de daños recoloca el GT y termina la prueba. También termina al alejarte más de 100 m de la salida, desviarte más de 12 m del eje de la avenida o bajarte del coche.
+
+### Tráfico en movimiento
+
+Abre **0 → Tráfico**, elige una maniobra y pulsa **G** o **Ensayo**. **X** recorre las cinco variantes. Al cambiar de variante después de una ejecución automática comienza la siguiente. Para conducir tú, vuelve a pulsar **0** y acelera. El coche de delante espera a que inicies la maniobra.
+
+| Variante | Qué observar |
+|---|---|
+| [Leve](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve) | El GT alcanza al turismo de forma descentrada. El conductor recupera el carril cuando lo tiene libre. |
+| [Grave](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=grave) | El turismo pierde velocidad tras el impacto y queda averiado en la calzada. |
+| [Libre](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre) | El turismo circula a unos 25 km/h sin contacto. |
+| [Tramo](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=tramo) | Cuatro coches siguen la ruta. El panel cuenta los que entran y salen de Rapier. **H** permite ver cuándo aparece el cuerpo físico de cada coche. |
+| [Doble](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=doble) | El GT golpea al de delante y después recibe un golpe por detrás. El panel muestra los daños de ambas caras y las piezas perdidas. |
+
+En Tramo, Rapier asume el control del coche a menos de 18 m del GT. Después de superar 24 m vuelve a seguir la ruta si está apoyado en las cuatro ruedas, derecho y sin deslizar. Un coche averiado permanece detenido. Esta activación por proximidad se limita a este ensayo de Mohino. Queda pendiente validarla en un móvil físico antes de ampliarla a otros barrios.
 
 La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva incorporado. Si la carga falla, se utiliza el motor clásico y los ensayos exclusivos de Rapier vuelven a Alcance. Rapier activa muros a menos de 40 m de cualquiera de los coches y los retira a partir de 48 m. La malla de contacto sigue la elevación del juego y las cotas aproximadas de la acera y el carril bici. Cada rueda tiene un muelle y un amortiguador simulados mediante rayos. En el GT, la demanda de aceleración, frenada y giro comparte el agarre de cada rueda según su carga y superficie. Los impulsos en el contacto producen el cabeceo y el balanceo. Los coeficientes están ajustados para el juego. El bloqueo trasero aproxima el deslizamiento reduciendo el agarre lateral, sin simular la rotación física de cada neumático. El resto del mapa conserva su física habitual.
 
-Con `npm run impactos` se alternan los dos motores, con cuatro rondas de calentamiento y 24 medidas por motor. Cada ronda simula 320 pasos de 1/60 s con acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La primera tabla resume el coste medio por paso de cada ronda. La segunda recoge la mediana y el percentil 95 de los pasos individuales con 5 y 16 coches, tras dos rondas de calentamiento. Las filas comienzan en reposo. Esta prueba en Node excluye la carga, la navegación del tráfico y el renderizado.
+### Repetir las mediciones
+
+- **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
+- **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las cuatro vistas nuevas en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 
 ## Tráfico y costa
 
-Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. El daño acumulado se muestra en la zona del golpe más fuerte. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
+Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. Cada cara de la carrocería acumula sus propios impactos. El GT puede perder las dos ópticas, la matrícula trasera y los dos retrovisores. Los fragmentos desaparecen a los 24 segundos de simulación. Reparar o viajar restablece las piezas y el mobiliario y retira los restos. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
 
-Los bancos pueden volcar o romperse. Las papeleras, motos estacionadas y bolardos cartográficos pueden caer. Los peatones se apartan, pierden el equilibrio si hay contacto y vuelven a caminar. Los demás elementos del decorado aún tienen cobertura parcial. El mobiliario interactivo se registra al cargar los modelos 3D.
+Los bancos pueden volcar o romperse. Las papeleras, motos estacionadas y bolardos cartográficos pueden caer. Los peatones reaccionan tanto al GT como al resto del tráfico, pierden el equilibrio si hay contacto y vuelven a caminar. Los demás elementos del decorado aún tienen cobertura parcial. El mobiliario interactivo se registra al cargar los modelos 3D.
 
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
-El tramo detallado de la CV-1502 alcanza 692 m y 12 pasos de peatones. La ampliación hacia la Ratlla incluye cinco pasos de la cartografía, el cruce de Mohino y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+El tramo detallado de la CV-1502 alcanza unos **1.030 m y 17 pasos de peatones**. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+### Referencias de Heliòpolis
+
+La [playa de Heliòpolis](https://turismo.benicassim.es/playas/playa-heliopolis/) continúa hacia la Ratlla. Para revisar los últimos 338 m, abre las vistas de Viajes a las 10:55 y compáralas con estas panorámicas. Las imágenes consultadas en Street View estaban fechadas en **noviembre de 2024**. El servicio puede actualizar la panorámica que abre cada enlace.
+
+| Vista en el juego | Referencia y elementos contrastados |
+|---|---|
+| [Parada](https://jordicms.github.io/gtaksim/index.html?vista=parada) | [Hacia el sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0242128,0.0429285&heading=195) y [hacia el norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0239606,0.042835&heading=16). Marquesina azul con cubierta curva, banco, dársena con pintura amarilla, carril bici por detrás y lamas sobre muro claro. |
+| [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) | [Bocacalle](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0232732,0.042583&heading=250). Paso rojo, balaustrada blanca, seto y señal de entrada prohibida. |
+| [Acceso del Bassot](https://jordicms.github.io/gtaksim/index.html?vista=playa-bassot) | [Mirando al mar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0231681,0.0425419&heading=105). Abertura en el murete, pasarela, tres palmeras, cartel y aparcabicis. |
+| [Pintor Tasio](https://jordicms.github.io/gtaksim/index.html?vista=tasio) | [Entre cruces](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02266,0.04234&heading=11) y [bocacalle](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0220947,0.0421194&heading=245). Banda de aparcamiento, jardineras, farolas curvas, valla clara, bolardos y pavimento rojizo. |
+
+Las posiciones del eje, los cinco pasos nuevos y la parada proceden del extracto cartográfico. Se estiman anchos, alturas, especies, accesos privados, textos de las señales y detalles de fachadas. Las imágenes de referencia quedan fuera del juego. En los cinco pasos se ha añadido cruce de peatones con prioridad y se ha comprobado el paso libre por las dos bocacalles.
+
+Para comparar dos ediciones del juego sin conexión, compila ambas con las mismas llegadas de `src/trips.js`. En la referencia `2e09199` solo hace falta copiar ese archivo desde esta edición antes de compilar. Desde la raíz de la edición actual, ajusta la ruta al HTML anterior y ejecuta el comando con Node nativo y Chrome instalado.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/heliopolis Brisa-Heliopolis.html costa
+```
+
+Las ocho capturas se hacen a 1440 × 810 en calidad Alta, con el reloj de simulación detenido a las 10:55. Abre `Brisa-Heliopolis.html` y arrastra el separador. Para reutilizar las capturas, omite la variable `BRISA_ANTERIOR`.
 
 ## Publicación
 
@@ -211,7 +255,7 @@ El destino es `blender/Paseo.blend`. Para reconstruir el GLB desde el generador,
 
 Abre **Litoral.html** para ver los ocho modelos por separado. Haz clic en un nombre o usa las flechas izquierda y derecha. Arrastra para girar y usa la rueda para acercarte. **Lejos** permite comparar las dos mallas de cada coche de tráfico.
 
-En la avenida de Ferrandis Salvador, busca los bancos, las papeleras y el escúter Boreal junto a las palmeras. El escúter es decorativo. Los tres vehículos de tráfico tienen ruedas independientes de cerca y pilotos que reaccionan al frenar. El Levante GT sigue siendo el coche que puedes conducir. Detente y pulsa E para caminar con Álex. Ona aparece entre los peatones. Las articulaciones se animan en el juego. El archivo GLB contiene las piezas y sus pivotes en reposo.
+En la avenida de Ferrandis Salvador, busca los bancos, las papeleras y el escúter Boreal junto a las palmeras. El escúter estacionado puede caer tras un golpe. Los tres vehículos de tráfico tienen ruedas independientes de cerca y pilotos que reaccionan al frenar. El Levante GT sigue siendo el coche que puedes conducir. Detente y pulsa E para caminar con Álex. Ona aparece entre los peatones. Las articulaciones se animan en el juego. El archivo GLB contiene las piezas y sus pivotes en reposo.
 
 | Vehículo | Triángulos de cerca | Triángulos de lejos |
 |---|---:|---:|
@@ -258,7 +302,7 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | WASD o flechas | Conducir o caminar |
 | Espacio | Frenar |
 | E o F | Bajar con el coche detenido o subir a menos de cinco metros |
-| Mayús | Correr |
+| Mayús | Correr a pie o accionar el freno de mano con Rapier |
 | Q | Hablar a pie cerca de un personaje |
 | C y arrastrar | Alternar cuatro cámaras en coche o tres a pie y mirar alrededor |
 | V | Alternar entre la vista del conductor y la cámara de seguimiento |
@@ -267,6 +311,8 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | M | Mapa, GPS y viaje rápido |
 | T o botón del reloj | Día, hora y escenas locales |
 | Esc o P | Pausa, misiones y ajustes |
+| J, 1–9, B y N | Abrir Viajes, saltar a una vista, retroceder y avanzar |
+| 0, Z, X, G y H | Entrar en Mohino, elegir ensayo, cambiar motor o variante, ejecutar y ver límites |
 | R | Reparar y recolocar el coche en la calzada |
 
 Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los cláxones de la hora punta y el bajo de la fiesta. En equipos modestos, elige Ajustes y cambia a calidad eco o vista cenital.
@@ -287,7 +333,7 @@ Busca las tres historias de la calle en una misma sesión. Habla con alguien del
 
 - Las alturas de los volúmenes del Catastro se estiman con 3,1 metros por planta sobre rasante más una pequeña corrección de cubierta. Los patios se respetan donde la geometría original los incluye.
 - **Terreno**. Diez teselas Terrarium de Mapzen en nivel 11, remuestreadas a 50 m, suavizadas y ajustadas junto al mar. El tamaño de malla no indica precisión topográfica. El juego aproxima la costa mediante un perfil y recrea arena y espigones. Para afinar pendientes y cotas interesa sustituir la malla por el MDT05 del IGN, disponible en https://pnoa.ign.es/pnoa-lidar/productos-a-descarga.
-- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. El mobiliario y los peatones son decorativos a efectos de colisión. Pueden aparecer solapes entre elementos y pendientes exageradas. No hay interiores, simulación de tráfico reglamentaria ni reproducción fotográfica de las calles.
+- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. La respuesta al contacto con peatones y mobiliario es parcial. Pueden aparecer solapes entre elementos y pendientes exageradas. No hay interiores, simulación de tráfico reglamentaria ni reproducción fotográfica de las calles.
 
 ## Desarrollo
 

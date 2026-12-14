@@ -2,62 +2,84 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-## Relevo · 14 de diciembre de 2026
+## Iteración 4 · 14 de diciembre de 2026
 
-**Empieza por la iteración 4.** Reproduce en Mohino un alcance entre dos coches en movimiento. El GT debe poder desviar al otro coche. Tras un golpe leve, el conductor debe recuperar el carril si está libre. Tras un golpe grave, el coche averiado debe permanecer como obstáculo. Mantén el experimento en el viaje **0** hasta medirlo.
+Los cinco bloques del [relevo](https://github.com/jordicms/gtaksim/blob/2e09199/ROADMAP.md) tienen implementación y pruebas. **Rapier sigue limitado al viaje 0 de Mohino.** La validación en un móvil físico queda pendiente antes de ampliar su uso. El resto del juego conserva la física clásica.
 
-### Punto de partida verificado
+Abre [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve) y pulsa **G** o **Ensayo**. Cambia de variante con **X**, de prueba con **Z** y muestra los límites con **H**. **0** vuelve al inicio y **R** o **Reparar** restablece el GT. [Viajes y controles](README.md) incluye enlaces a las cuatro llegadas nuevas y las referencias de calle fechadas.
 
-- El código publicado es [`1ef931a`](https://github.com/jordicms/gtaksim/commit/1ef931a3dae49eee1e507fc28fb79b19147138ed) en [`main`](https://github.com/jordicms/gtaksim/tree/main). La [publicación en Pages](https://github.com/jordicms/gtaksim/actions/runs/49176789327) pasó 85 pruebas y verificó 442 sectores. Este relevo solo modifica el plan. Si hay cambios posteriores, revisa la diferencia con esa referencia antes de empezar.
-- En este espacio de trabajo el repositorio está en **`juego/`**. Desde un clon, usa la raíz que contiene `package.json`, `src/` y `test/`. Las copias HTML anteriores quedan fuera del flujo de desarrollo. Genera las dos ediciones desde el código fuente.
-- Rapier 0.21.0 se carga bajo demanda en el viaje **0**. El resto de Benicàssim usa la física clásica. En el laboratorio los vehículos de Alcance y Cadena parten parados. Vuelco, Frenada y Derrape se ejecutan sin tráfico. El ensayo de tráfico en movimiento aún no existe.
-- Abre [Alcance](https://jordicms.github.io/gtaksim/index.html?vista=impactos), [Frenada](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=frenada) o [Derrape](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=derrape). **G** ejecuta, **Z** cambia de ensayo, **H** muestra colisionadores, **0** reinicia y **R** sale y repara. **X** alterna el motor en Alcance y Cadena o el bloqueo trasero en Derrape. **Espacio** frena y **Mayús** acciona el freno de mano con Rapier.
-- Referencias de la iteración 3 en el juego. Frenada desde 72 km/h en 16,3 m y 1,6 s. Derrape con bloqueo de 26° y 3,3 m, frente a 6° y 0 m sin bloqueo. El umbral para contar distancia de derrape es de 8°. Los tiempos de simulación del registro se midieron con filas inicialmente detenidas.
+| Bloque | Verificación |
+|---|---|
+| 1 · Tráfico | Libre, Leve y Grave dan el mismo resultado a 30, 60 y 144 Hz. Pruebas de adelantamiento, recuperación en curva, obstáculos y salida del ensayo. Los cinco ensayos originales permanecen disponibles. |
+| 2 · Proximidad | En [Tramo](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=tramo) hay cuatro conductores. Uno entra en Rapier y regresa al seguimiento de ruta. En treinta ciclos de prueba se recupera el número de cuerpos inicial. Se conservan identidad, pose en planta, velocidad y daños. |
+| 3 · Rendimiento | Filas detenidas y en marcha de 5 y 16 coches, mediciones de simulación y navegador, y memoria en ida y vuelta. Comprobados teclado y entrada táctil emulada. |
+| 4 · Daños y entorno | [Doble](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=doble) registra daños en dos caras y tres piezas desprendidas. Se han probado la restauración de la malla, los restos, el mobiliario y la reacción de los peatones al tráfico. |
+| 5 · Costa | Heliòpolis alcanza 1.030 m y 17 pasos. En los últimos 338 m se han revisado la parada, los cerramientos, el Bassot, el acceso a la playa y Pintor Tasio con vistas de noviembre de 2024. [Referencias y límites](README.md#referencias-de-heliòpolis). |
 
-### Cinco bloques en orden de trabajo
+### Resultados del ensayo
 
-| Prioridad | Trabajo pendiente | Criterio de cierre |
-|---|---|---|
-| 1 · Tráfico en Mohino | Añadir el ensayo de la iteración 4 descrito abajo. | Reproducir circulación libre, alcance leve y avería a 30, 60 y 144 Hz. |
-| 2 · Activación por proximidad | Pasar vehículos entre el seguimiento de rutas y Rapier al acercarse y alejarse del GT. Empezar por un solo tramo. | Conservar posición, orientación, velocidad, daño e identidad sin duplicar coches. Repetir entradas y salidas y comprobar que el número de cuerpos vuelve al inicial. |
-| 3 · Rendimiento y móvil | Comparar 5 y 16 vehículos en movimiento con los ensayos de coches parados. Probar Alta y Eco, teclado y táctil. | Registrar equipo, mediana y p95 por paso, tiempos de fotograma y memoria en ida y vuelta. Documentar la prueba en móvil físico o marcarla pendiente antes de decidir la extensión a otras zonas. |
-| 4 · Daños y entorno | Acumular impactos en caras distintas, modelar piezas desprendibles y revisar la respuesta de mobiliario y peatones. | Dos impactos sucesivos dejan efectos distinguibles. Reparar y cambiar de zona limpia restos y colisiones residuales. |
-| 5 · Costa reconocible | Continuar desde Mohino hacia el Bassot y Pintor Tasio. | Comparar vistas repetibles con referencias fechadas. Documentar qué se ha contrastado y qué sigue siendo aproximado. |
+El reloj de la prueba avanza 320 pasos de 1/60 s. Rapier realiza dos subpasos de 1/120 s. Las frecuencias de presentación de 30, 60 y 144 Hz se reproducen por software. El piloto de prueba desacelera al producirse el primer alcance.
 
-### Iteración 4 · Guía de implementación
+| Variante | Velocidad relativa al contacto | Desvío lateral máximo | Resultado |
+|---|---:|---:|---|
+| Libre | Sin contacto | 0,014 m | El turismo mantiene 7 m/s. |
+| Leve | 45 km/h | 0,52 m | Recupera el carril en 1,92 s. |
+| Grave | 101 km/h | 0,82 m | El turismo se detiene y sigue siendo un obstáculo. |
+| Doble | Dos contactos | — | El frontal conserva un 58 % y la trasera registra un 80 %. Se desprenden dos ópticas y la matrícula. |
 
-1. **Empieza por una prueba que falle.** Añade en [test/rapier.test.mjs](test/rapier.test.mjs) un caso con un coche que circule delante del GT en el mismo sentido. Fija posición, velocidad, carril y mandos. Comprueba primero que avanza sin contacto y no se duerme. Usa el ensayo actual de Alcance como control.
-2. **Aísla el escenario.** En [src/lab.js](src/lab.js) incorpora `trafico` a `scenario`, `inputs` y `sample`. Conecta [src/labUI.js](src/labUI.js), [src/page.html](src/page.html) y [src/style.css](src/style.css). El enlace previsto es `?vista=impactos&prueba=trafico`. Conserva la carga diferida y la salida a Alcance clásico si Rapier falla.
-3. **Da el control del movimiento a un solo sistema.** En [src/sim.js](src/sim.js), `population` omite los coches de ensayo mientras existe `lab.engine` y `simulate` omite los contactos clásicos. En [src/rapier.js](src/rapier.js), `createTrial` crea los cuerpos una vez, `traction` frena los secundarios hasta dormirlos y `update` copia su estado al juego. Asignar solo `v.v` no pone en marcha el cuerpo. Inicializa su velocidad física y separa el control de los coches que circulan del de los estacionados.
-4. **Deja que el golpe cambie la trayectoria.** Usa la ruta para calcular dirección y velocidad deseadas. Limita la corrección durante el deslizamiento. Recupera el carril progresivamente cuando haya espacio y el estado del coche lo permita. Consulta [src/contact.js](src/contact.js) para conservar el significado de `waiting`, `damage` y `slide`. Mide la velocidad relativa al contacto, el desplazamiento lateral máximo y el tiempo de recuperación.
-5. **Comprueba el ciclo completo.** El laboratorio termina al bajar del GT, al superar 100 m desde la salida o al separarse más de 12 m del eje. Ajusta la maniobra para que termine dentro del tramo. Prueba reinicio, rescate, viaje rápido, fallo de carga y descarga tardía. Al salir deben desaparecer los cuerpos temporales y volver el tráfico habitual.
+La recuperación exige doce pasos consecutivos sin deslizamiento ni avería, a menos de 18 cm del carril de referencia, con el coseno del error de orientación por encima de 0,997 y la velocidad a menos de 0,6 m/s de la prevista. El daño total se limita al 100 %. Cada cara mantiene su propia deformación.
 
-**Entrega mínima del bloque 1.** Una prueba sin impacto, otra descentrada con recuperación y otra con inmovilización. Compara los resultados a las tres frecuencias de presentación manteniendo los 60 pasos de simulación por segundo. Comprueba que no hay teletransporte, inversión artificial de marcha ni doble aplicación de daño. Conserva los cinco ensayos actuales. Deja la activación general por proximidad para el bloque 2.
+En Tramo la entrada ocurre por debajo de 18 m. La salida requiere superar 24 m, estar derecho sobre las cuatro ruedas y haber dejado de deslizar. Los coches fuera de ese radio siguen una ruta local. La prueba no activa el tráfico municipal completo en Rapier.
 
-### Cómo ejecutar y entregar
+### Rendimiento reproducible
 
-Desde la raíz del repositorio, revisa primero el estado y conserva cualquier trabajo local. Con el árbol limpio, crea una rama temática desde `origin/main`. El flujo de Pages usa Node 22.
+Equipo de prueba con Apple M4 y macOS. Se repitió `scripts/impactos.mjs` en Node 24.22.3 arm64 y con `npm run impactos` en Node 23.10.0 x64. Todas las parejas de la tabla indican **mediana / p95 en milisegundos por paso**. Se descartan dos rondas y se miden 1.920 pasos por fila. El número incluye al GT, que permanece frenado en las dos filas comparables. Los demás vehículos comienzan a 0 o 5 m/s. Cadena conserva el impacto y la separación de la referencia anterior.
+
+| Vehículos | Ensayo | Node arm64 | Node x64 |
+|---:|---|---:|---:|
+| 5 | Cadena | 0,1741 / 0,2648 | 0,1546 / 0,2797 |
+| 5 | Parada | 0,1476 / 0,2059 | 0,1308 / 0,2086 |
+| 5 | En marcha | 0,1517 / 0,2009 | 0,1416 / 0,2335 |
+| 16 | Cadena | 0,3872 / 0,4917 | 0,3353 / 0,4903 |
+| 16 | Parada | 0,3115 / 0,3756 | 0,3465 / 0,5883 |
+| 16 | En marcha | 0,3807 / 0,4515 | 0,6570 / 1,1195 |
+
+En Alcance se midieron 100 km/h con los dos motores. El coche se desplazó 14,06 m y giró 82° con Rapier, frente a 17,33 m y 136° con la física clásica. La mediana de las 24 medias por ronda en Node arm64 fue 0,1479 ms por paso con Rapier y 0,0539 ms con el clásico. Los tiempos dependen de la carga del equipo. No se incluyen las descargas, el renderizado ni el cálculo de rutas en toda la ciudad.
+
+Chrome 158.0.8127.108 arm64 sin interfaz, con ANGLE Metal en el M4 y escala 1. **Mediana / p95 en ms entre fotogramas** durante una ejecución por caso, con entre 307 y 324 intervalos. La web y el autónomo se sirvieron por HTTP local. La prueba de controles adicional abre el autónomo sin conexión.
+
+| Escena | Alta · teclado · 1280 × 720 | Eco · táctil emulado · 844 × 390 |
+|---|---:|---:|
+| Leve | 16,7 / 16,8 | 16,7 / 16,7 |
+| 5 parados | 16,7 / 16,8 | 16,7 / 16,7 |
+| 5 en marcha | 16,7 / 16,7 | 16,7 / 16,8 |
+| 16 parados | 16,7 / 16,8 | 16,7 / 16,7 |
+| 16 en marcha | 16,7 / 16,8 | 16,7 / 16,8 |
+
+Se tomó una lectura con los sectores cargados y tras solicitar la recolección de basura. Se repitió Leve en el regreso. Cada par muestra **memoria usada por JavaScript / almacenamiento de búferes en MiB**, según Chrome DevTools. Una vuelta no basta para descartar fugas a largo plazo. Las lecturas tampoco incluyen la memoria gráfica completa.
+
+| Edición | Mohino | Desert | Vuelta a Mohino |
+|---|---:|---:|---:|
+| Web · Alta | 108,85 / 107,26 | 118,98 / 105,28 | 109,14 / 107,33 |
+| Autónoma · Eco | 100,70 / 102,01 | 107,48 / 101,78 | 101,14 / 102,04 |
+
+En `npm run measure`, la geometría única y las instancias de Els Terrers ocupan 87,77 MiB tanto antes como después de la ruta. Se midieron 82,71 MiB en Mohino, 80,60 en el Bassot, 80,58 en Pintor Tasio y 80,03 en el Desert. Estas cifras se obtienen en Node y excluyen las texturas.
+
+### Repetir y publicar
+
+Desde la raíz del repositorio que contiene `package.json`, usa Node 22 o superior. La carpeta se llama `juego/` en el espacio de trabajo original.
 
 ```sh
-git status -sb
-git fetch origin
-git log -5 --oneline origin/main
-git switch -c mejora/trafico-mohino origin/main
 npm ci
-node --test test/rapier.test.mjs test/contact.test.mjs test/impact.test.mjs
 npm run pages
 npm run impactos
 npm run measure
 node scripts/serve.mjs
 ```
 
-- En el relevo pasaron las 28 pruebas de la selección anterior. `npm run pages` compila, lanza la batería completa y prepara `dist/`. [scripts/impactos.mjs](scripts/impactos.mjs) mide simulación en Node. Añade la variante en movimiento conservando la referencia estática. `npm run measure` mide geometría y descarga de sectores. Para evaluar fluidez, mide también en navegador.
-- Abre [web local](http://127.0.0.1:5198/?vista=impactos&fps) y [autónomo local](http://127.0.0.1:5198/autonomo?vista=impactos&fps). Tras editar, recompila con `npm run build` y recarga. Verifica los modos Alta y Eco y revisa errores de WebGL.
-- Actualiza el registro con pruebas, resultados y límites. Sube el código fuente y los tests a `main` tras integrar la rama. El [flujo de Pages](.github/workflows/pages.yml) publica `dist/` automáticamente. Comprueba Actions y el ensayo en la URL pública. Reserva las etiquetas para entregas.
+En otra terminal, con Chrome instalado, ejecuta `npm run recorrido` y `npm run navegador`. La [web local](http://127.0.0.1:5198/?vista=impactos&prueba=trafico&fps) y el [autónomo](http://127.0.0.1:5198/autonomo?vista=impactos&prueba=trafico&fps) se regeneran con `npm run build`. En Apple Silicon usa Node arm64 para las pruebas de Chrome.
 
-## Próximo tramo de costa
-
-Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. Contrastar el acceso al paseo, la parada de autobús y los cerramientos con imágenes fechadas. Revisar adelantamientos, recuperaciones en curvas y daños de varios impactos en caras distintas.
+Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/main` y sube a `main` el código y las pruebas. [Pages](.github/workflows/pages.yml) comprueba el proyecto en Node 22 y despliega solo `dist/`. Comprueba la ejecución en [Actions](https://github.com/jordicms/gtaksim/actions) y el ensayo en la URL publicada. Reserva las etiquetas para entregas.
 
 ## Objetivos por área
 
@@ -76,7 +98,7 @@ Avanzar desde el final de la sección de Mohino hacia el Bassot y Pintor Tasio. 
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. Persisten fachadas generadas, cotas aproximadas, mobiliario sin colisión y zonas sin contraste visual. En Heliòpolis se han trabajado 692 m. Las vistas de Sant Tomàs y las villas son reconstrucciones parciales. El historial y las fuentes se detallan en el README.
+La base municipal es cartográfica. Persisten fachadas generadas, cotas aproximadas, mobiliario sin colisión y zonas sin contraste visual. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla y la revisión individual de fincas. Las vistas de Sant Tomàs y las villas son reconstrucciones parciales. El historial y las fuentes se detallan en el README.
 
 ## Registro
 
@@ -101,3 +123,5 @@ La base municipal es cartográfica. Persisten fachadas generadas, cotas aproxima
 
 - Física, iteración 3. El Levante GT en Mohino aplica fuerzas en las cuatro huellas de contacto. Incorpora reparto de carga dinámico, freno de mano, marcas de derrape y dos ensayos sin tráfico. Desde 72 km/h se detiene en 16,3 m y 1,6 s. En el giro de prueba alcanza 26° y 3,3 m de derrape con bloqueo trasero, frente a 6° y 0 m sin bloqueo. Se reproducen las mismas mediciones a 30, 60 y 144 Hz. Revisados ambos ensayos en el navegador.
 - La tanda local de Rapier con 5 y 16 coches registra medianas de 0,15 y 0,38 ms por paso y percentiles 95 de 0,26 y 0,83 ms. La fila parte detenida y los resultados dependen del equipo. No incluyen renderizado ni carga de sectores.
+
+- Física y costa, iteración 4. Comprobados los cinco bloques del relevo con 104 pruebas y 442 archivos de sectores. Chrome reprodujo las cuatro vistas nuevas en Alta y Eco, el doble alcance, el ciclo de proximidad y la reparación. En el HTML autónomo se comprobó también la vista táctil vertical a 320 × 640. La llegada a pie deja el GT en la banda de aparcamiento y la cebra libre. Las medidas y referencias de esta iteración figuran al principio del documento. Pendiente el móvil físico.
