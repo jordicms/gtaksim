@@ -25,15 +25,15 @@ export function react(w,s,dt,safe){
  }
  if(s.t<w.untilSafe)return false
  let nearest
- function approach(p,a,speed){
+ function approach(p,a,speed,[l,width]=[2.27,.94]){
    if(Math.abs(speed)<.5||Math.abs(w.p[0]-p[0])>21||Math.abs(w.p[1]-p[1])>21)return
    const [f,d]=local(w.p,p,a),ahead=f*Math.sign(speed)
-   const contact=Math.abs(f)<2.57&&Math.abs(d)<1.17
-   if(!contact&&(ahead<1.6||ahead>2.65+.42*Math.abs(speed)||Math.abs(d)>1.55))return
-   const time=contact?0:Math.max(0,ahead-2.57)/Math.abs(speed)
+   const contact=Math.abs(f)<l+.3&&Math.abs(d)<width+.23
+   if(!contact&&(ahead<1.6||ahead>l+.38+.42*Math.abs(speed)||Math.abs(d)>width+.61))return
+   const time=contact?0:Math.max(0,ahead-l-.3)/Math.abs(speed)
    if(!nearest||time<nearest.time)nearest={p,a,speed,d,contact,time}
  }
- if(!s.foot)approach(s.car,s.angle,s.speed)
+ if(!s.foot)approach(s.car,s.angle,s.speed,s.vehicle?.size)
  for(const v of s.traffic){
    if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
    else approach(v.p,v.a,v.v)
@@ -74,12 +74,12 @@ export function furniture(){
    if(item.hit)draw(item)
    return ()=>{if(item.draw===draw)item.draw=null}
  }
- function strike(o,car,a,speed){
+ function strike(o,car,a,speed,[length,width]=[2.27,.94]){
    const [f,d]=local(o.p,car,a)
    const bench=o.kind==='Banco',radius=bench?.32:o.kind==='Boreal'?.65:.24
    const w=bench?.76:0
-   if(Math.abs(f)>2.27+radius+w*Math.abs(Math.sin(a+o.a))||
-      Math.abs(d)>.94+radius+w*Math.abs(Math.cos(a+o.a)))return false
+   if(Math.abs(f)>length+radius+w*Math.abs(Math.sin(a+o.a))||
+      Math.abs(d)>width+radius+w*Math.abs(Math.cos(a+o.a)))return false
    o.hit=true;changed.add(o)
    o.dir=a+(speed<0?Math.PI:0)+d*.23
    o.speed=Math.min(12,Math.abs(speed)*(bench?.4:.64))
@@ -95,27 +95,27 @@ export function furniture(){
    o.draw?.(o)
    return true
  }
- function test(car,a,speed){
+ function test(car,a,speed,size){
    if(Math.abs(speed)<.8)return 0
    const k=key(...car)
    let hits=0
    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
      const cell=grid.get(k+i+10000*j)
-     if(cell)for(const o of cell)if(!o.hit&&o.draw&&strike(o,car,a,speed))hits++
+     if(cell)for(const o of cell)if(!o.hit&&o.draw&&strike(o,car,a,speed,size))hits++
    }
    return hits
  }
  function tick(s,dt,safe){
-   if(s.panels)for(const [face,part] of fittings.entries()){
+   if(s.panels)for(const [face,part] of (s.vehicle?.fittings||fittings).entries()){
      const panel=s.panels[face===4?0:face]
      if(!panel||panel.depth<brokenAt||s.detached&(1<<face))continue
      s.detached|=1<<face
      const {x,y,z}=part,a=s.angle,c=Math.cos(a),r=Math.sin(a)
      const forward=s.speed*.62-z*1.6,side=x*3+(panel.centre<0?-1:1)*1.8
-     scraps.push({face,x:s.car[0]+x*c-z*r,z:s.car[1]+x*r+z*c,y,
+     scraps.push({face,model:s.vehicle?.id,x:s.car[0]+x*c-z*r,z:s.car[1]+x*r+z*c,y,
        dx:forward*r+side*c,dz:-forward*c+side*r,vy:1.75,age:0,a:-a,spin:side*2.7,roll:0})
    }
-   if(!s.foot&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed)){
+   if(!s.foot&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed,s.vehicle?.size)){
      s.crash=Math.max(s.crash,Math.min(.55,Math.abs(s.speed)*.03))
      slow(s,.93)
    }

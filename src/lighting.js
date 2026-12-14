@@ -10,7 +10,7 @@ export function reflections(scene,renderer,car,world){
  probe.layers.set(1)
  const {cube:environment,strength,night}=world.environment
  const sky=world.dome.material.uniforms
- for(const [mat,amount] of [[car.paint,.26],[car.glass,.52]]){
+ for(const model of car.cars||[car])for(const [mat,amount] of [[model.paint,.26],[model.glass,.52]]){
   mat.customProgramCacheKey=()=> 'brisa-reflection-'+amount
   mat.onBeforeCompile=shader=>{
    Object.assign(shader.uniforms,{street:environment,sheen:strength,night,skyTop:sky.skyTop,skyEdge:sky.skyEdge})

@@ -1,5 +1,6 @@
 import {effects,skidMarks} from './impactView.js'
-import {tyreContact} from './levante.js'
+import {showroom} from './showroom.js'
+import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
 import {updateSky,sunlight} from './sky.js'
@@ -12,7 +13,7 @@ import {contactShadow} from './actors.js'
 import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
-export function createView(canvas,map,s,mobile,car,models,options){
+export function createView(canvas,map,s,mobile,gt,models,options){
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
@@ -24,12 +25,12 @@ export function createView(canvas,map,s,mobile,car,models,options){
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
  const impacts=effects(scene,height),tracks=skidMarks(scene)
- const placeCar=tyreContact(car.root)
- scene.add(car.root)
- const shadow=contactShadow(car.root),showRamp=trialRamp(scene)
+ const fleet=playerCars(gt,models)
+ scene.add(fleet.root)
+ const shadow=contactShadow(fleet.root),showRamp=trialRamp(scene)
  const nightLights=lightsAtNight(scene,world.lights)
  const head=new T.SpotLight('#fff4c9',0,62,.54,.56,1.14)
- head.position.set(0,1,-1.7);head.target.position.set(0,0,-13);car.root.add(head,head.target)
+ head.position.set(0,1,-1.7);head.target.position.set(0,0,-13);fleet.root.add(head,head.target)
  const goal=new T.Group();scene.add(goal)
  const mat=new T.MeshBasicMaterial({color:'#fff16f',side:T.DoubleSide,transparent:true,opacity:.83})
  const ring=new T.Mesh(new T.RingGeometry(5.5,6.2,64),mat);ring.rotation.x=-PI/2;ring.position.y=.12;goal.add(ring)
@@ -45,7 +46,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    }
  }
  luggage(parcel,0,.4,0)
- const rack=new T.Group();car.body.add(rack);luggage(rack,0,1.68,.34)
+ const rack=new T.Group();fleet.root.add(rack);luggage(rack,0,.313,.34)
  const path=new T.InstancedMesh(new T.CylinderGeometry(.13,.14,.026,10),new T.MeshBasicMaterial({color:'#ffe777',transparent:true,opacity:.88}),65)
  path.frustumCulled=false;scene.add(path)
  const obj=new T.Object3D()
@@ -54,7 +55,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
- const reflectionsAt=reflections(scene,renderer,car,world)
+ const reflectionsAt=reflections(scene,renderer,fleet,world)
  const atmosphere=world.dome.material.uniforms
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
@@ -100,7 +101,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
    const mountains=T.MathUtils.smoothstep(ground,38,132)
    scene.fog.density=(range<300?.0056:.00345)*(1.-.56*mountains)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
-   head.intensity=s.foot?0:(1-light)*192
+   const car=fleet.select(s)
+   head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
    const inside=mode===3&&!s.foot
    car.update(dt,s,light,inside)
    car.fragments(scene,s,height)
@@ -110,12 +112,13 @@ export function createView(canvas,map,s,mobile,car,models,options){
    world.lampMat.color.setRGB(.89+1.88*lamp,.82+1.02*lamp,.66+.31*lamp)
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
    const pose=s.lab?.pose
-   placeCar(s.car,s.foot?s.parkAngle:a,height,pose)
+   car.place(s.car,s.foot?s.parkAngle:a,height,pose)
    shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
    showRamp(s.lab?.engine&&s.lab.ramp)
    actors(s,dt,range>300);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
+   rack.position.y=s.vehicle.roof+.02
    if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])
    goal.visible=!!s.goal&&dist(p,s.goal.p)<260
    if(s.goal){
@@ -148,7 +151,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      const jump=pose?Math.max(0,pose.y-ground):0
      const ang=(ramp&&mode===0||s.lab?.mode==='derrape'&&mode===1?s.lab.angle:heading)+orbit
      let back=mode===1?14:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
-     let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74)+lift
+     let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74+s.vehicle.roof-1.35)+lift
      if(ramp&&mode===0){back+=2.6;y+=.9}
      back=T.MathUtils.lerp(back,5.25,inspect)
      y-=.97*inspect
@@ -159,7 +162,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
      camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
-     const eyeLevel=s.foot?walkingAim(p):.92
+     const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33
      camera.lookAt(tx,ground+jump*.85+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:eyeLevel),tz)
    }
    const {x,z}=camera.position
@@ -178,7 +181,10 @@ export function createView(canvas,map,s,mobile,car,models,options){
    drawColliders(s.lab)
    post.render(scene)
  }
- return {draw,resize,scene,camera,renderer,stream:world.stream}
+ let preview
+ return {draw,resize,scene,camera,renderer,stream:world.stream,
+   preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
+ }
 }
 
 // A removable, one-sided wedge. Its local dimensions match the convex hull.

@@ -21,14 +21,14 @@
  <div id="credit">© OpenStreetMap · D. G. del Catastro · Mapzen</div><button id="speak" hidden>Hablar · Q</button><div id="tip"></div><div id="toast" hidden></div>
  <button id="mapKey" aria-label="Abrir mapa y destinos"><canvas id="mini" width="420" height="420"></canvas><b>M</b></button>
  <div id="location"><strong id="street"></strong><small id="district"></small></div>
- <div id="speed"><div><em id="km"></em> <span id="unit">KM/H</span></div><div id="gauge"></div><small id="gear"></small><button id="damage" title="Reparar y recolocar el coche"></button></div>
- <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
+ <div id="speed"><button id="carKey" title="Garaje · L" aria-label="Abrir garaje"></button><div><em id="km"></em> <span id="unit">KM/H</span></div><div id="gauge"></div><small id="gear"></small><button id="damage" title="Reparar y recolocar el coche"></button></div>
+ <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>L</kbd> Garaje <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
  <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
 </main>
 <section id="menu" hidden>
  <div id="panel">
   <header><b>BRISA <span>/</span> BENICÀSSIM</b><button id="close" aria-label="Volver al juego">×</button></header>
-  <div id="tabs"><button data-tab="jobs">Misiones</button><button data-tab="trips">Viajes</button><button data-tab="map">Mapa</button><button data-tab="world">Ciudad</button><button data-tab="settings">Ajustes</button></div>
+  <div id="tabs"><button data-tab="jobs">Misiones</button><button data-tab="trips">Viajes</button><button data-tab="map">Mapa</button><button data-tab="world">Ciudad</button><button data-tab="garage">Garaje</button><button data-tab="settings">Ajustes</button></div>
   <div id="pages">
    <article id="jobs"><div class="sub"><span id="count"></span><span id="cash"></span></div><div id="list"></div><button id="free" class="action">Paseo libre</button></article>
    <article id="trips" hidden>
@@ -42,6 +42,16 @@
    <article id="world" hidden><h2>Benicàssim a pie</h2><p>Elige una parada. Pulsa R para regresar al coche.</p><div id="tour"></div><h3>Un día en Benicàssim</h3><p>Estas escenas inician un paseo libre. Baja del coche y busca las tres historias del pueblo en la playa, el colegio y la fiesta.</p><div id="times"></div>
    <div class="row"><label>Día<select id="choose"></select></label><label>Hora<input id="hour" type="time"></label><button id="apply">Aplicar</button></div>
    <h3>Cartografía</h3><p id="coverage"></p><button id="export" class="action">Guardar datos del mapa</button><p class="legal">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. · Edificación y piscinas © Dirección General del Catastro, Ministerio de Hacienda, autora y titular de los datos. Las alturas en metros, las fachadas, los comercios y los sucesos se recrean para el juego.</p></article>
+   <article id="garage" hidden>
+    <div class="garageBar"><h2>Garaje</h2><span id="garageCurrent"></span></div>
+    <div id="models" role="group" aria-label="Modelo"></div>
+    <figure id="studio"><canvas id="preview" width="800" height="400" tabindex="0" aria-label="Modelo en 3D. Arrastra o usa las flechas para girar"></canvas><figcaption>↔ Girar</figcaption></figure>
+    <div class="garageBar"><h3 id="modelName"></h3><span id="colorName"></span></div>
+    <p id="description"></p>
+    <div id="colors" role="group" aria-label="Pintura"></div>
+    <dl id="specs"><div><dt>Velocidad máx.</dt><dd id="topSpeed"></dd></div><div><dt>Masa</dt><dd id="mass"></dd></div><div><dt>Radio de giro</dt><dd id="turnRadius"></dd></div></dl>
+    <p id="garageHint" role="status"></p><button id="takeCar" class="action"></button>
+   </article>
    <article id="settings" hidden><h2>Controles</h2><div id="controls"></div>
     <div class="row"><button id="edition"></button><small>Reinicia la partida</small></div><div class="row"><button id="quality"></button><button id="flat">Vista cenital</button><button id="reset">Reparar y recolocar</button></div>
     <p>Arrastra sobre la imagen para mirar alrededor. Las misiones se guardan al completarlas en este navegador.</p></article>

@@ -132,3 +132,54 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #cases button{padding-inline:3px}
  #measure{font-size:12px}
 }
+
+/* Garage */
+#carKey{pointer-events:auto;font:700 12px system-ui;background:var(--glass);color:var(--gold);border:1px solid #ffffff36;padding:7px 12px}
+#carKey:hover{background:#324758}
+.garageBar,#models,#colors,#specs{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.garageBar h2,.garageBar h3{margin:0}.garageBar span{font-size:13px;font-weight:650;color:#9be0d5}
+#models{margin:12px 0;align-items:stretch}
+#models button{flex:1;padding:12px 3px;border:1px solid transparent}
+#models small{display:block;font-weight:450;font-size:12px;margin-top:3px;opacity:.85}
+#models [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#574e33aa}
+#studio{margin:0 0 12px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 70%,#1a3033 4%,transparent 55%),linear-gradient(163deg,#588a86 1%,#477074 40%,#28505c 64%,#183845)}
+#studio:before{content:'';position:absolute;inset:50% 17% 4%;background:radial-gradient(ellipse,#041721ed,transparent 68%)}
+#preview{width:100%;height:clamp(150px,27dvh,257px);object-fit:contain;display:block;position:relative;touch-action:none;cursor:grab}
+#preview:active{cursor:grabbing}#preview:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#studio figcaption{position:absolute;bottom:9px;right:13px;font-size:12px;color:#dcf6f1;pointer-events:none}
+#description{margin:4px 0 10px;font-size:13px}
+#colors{justify-content:start;gap:5px}
+#colors button{width:39px;min-width:0;aspect-ratio:1;border:2px solid transparent;padding:4px;border-radius:50%;background:var(--swatch) content-box}
+#colors button[aria-pressed=true]{border-color:white}
+#specs{margin:11px 0 14px;padding-top:10px;border-top:1px solid #ffffff24}
+#specs div{flex:1}#specs dt{font-size:12px;color:#bfccd5}
+#specs dd{margin:4px 0 0;font-weight:750;font-size:17px}
+#garageHint{margin:0 0 7px;color:var(--gold)}#garageHint:empty{display:none}
+#takeCar{width:100%}
+@media(max-width:620px),(max-height:530px){
+ #carKey{font-size:10px;padding:7px 9px}#tabs{padding-inline:3px}#tabs button{padding-inline:2px}
+ #models{gap:4px}#models button{font-size:11px;padding:9px 2px}
+ #models small{font-size:10px}#colors{gap:1px}#colors button{padding:3px}
+ #specs dt{font-size:11px}#specs dd{font-size:15px}
+}
+@media(max-width:380px){#tabs button{font-size:10px}#models small{display:none}}
+@media(max-height:460px) and (min-width:650px){
+ #garage{display:grid;grid-template-columns:48% 50%;column-gap:2%}
+ #garage>.garageBar:first-child{display:none}
+ #models{grid-area:1/1;align-self:start;margin:0 0 4px}#models small{display:none}
+ #studio{grid-area:2/1/8;align-self:start;margin:0}#preview{height:min(40vh,162px)}
+ #garage>.garageBar,#description,#colors,#specs,#garageHint,#takeCar{grid-column:2}
+ #specs{padding-top:6px;margin:6px 0 9px}#description{font-size:11px;margin:4px 0}
+}
+#garage{--preview-height:clamp(124px,calc(92dvh - 536px),226px)}
+@media(min-height:461px),(max-width:649px){
+ #garage{padding-block:12px}
+ #preview{height:var(--preview-height)}
+ #takeCar{position:sticky;bottom:0;box-shadow:0 12px 0 #10212c,0 5px 12px #10212c}
+ #models{margin:8px 0}#models button{padding-block:9px}
+ #studio{margin-bottom:7px}
+ #specs{margin:7px 0 9px;padding-top:7px}
+}
+@media(max-width:620px){
+ footer span{font-size:11px}footer{padding:7px 10px}#resume{white-space:nowrap;font-size:12px}
+}

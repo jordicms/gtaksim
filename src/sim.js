@@ -1,7 +1,8 @@
 import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
 import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
-import {contacts,glide,parkedAt,dent} from './contact.js'
+import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
+import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
@@ -120,7 +121,7 @@ export const jobs=[
  {title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
  {title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]}
 ]
-export function simulation(map,notify=()=>{},records={}){
+export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
@@ -131,7 +132,8 @@ export function simulation(map,notify=()=>{},records={}){
  const net=network(map,blocked)
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
- const s={time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const garageState=preferences(garage)
+ const s={garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
@@ -141,6 +143,36 @@ export function simulation(map,notify=()=>{},records={}){
   s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
   s.panels=null;s.dentVersion=0;s.detached=0
   s.braking=false
+ }
+ function garageReason(id){
+   const model=byId(id)
+   if(!model)return 'Modelo desconocido'
+   if(s.lab)return 'En Mohino se ensaya con el GT de serie'
+   if(s.room)return 'Sal a la calle para cambiar de coche'
+   if(s.foot&&dist(s.car,s.foot)>5)return 'Acércate a tu coche para cambiarlo'
+   if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return 'Detén el coche para usar el garaje'
+   if(model===s.vehicle)return ''
+   const a=s.foot?s.parkAngle:s.angle,[l,w]=model.size
+   for(const d of [w-l,0,l-w]){
+     const p=move(s.car,a,d)
+     if(!clear(p,w+.08)||s.foot&&dist(s.foot,p)<w+.32)return 'Busca más espacio para el cambio'
+   }
+   for(const v of [...s.traffic,...s.parked])if(overlap(s.car,a,v,model.size))return 'Hay otro vehículo demasiado cerca'
+   return ''
+ }
+ function equip(id,color=garageState.colors[id]){
+   const reason=garageReason(id)
+   if(reason)return reason
+   if(!Number.isInteger(color)||!paints[color])return 'Color desconocido'
+   const model=byId(id)
+   if(s.vehicle!==model){
+     s.vehicle=model
+     s.furniture.scraps.length=0
+     if(!s.foot)s.speed=0
+     repair()
+   }
+   garageState.id=id;garageState.colors[id]=color
+   return ''
  }
  function target(goal){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
@@ -155,7 +187,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  function travel(i){
   repair();s.furniture.reset();s.parked=parking=parked()
-  s.extras=[];endTrial()
+  s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
   let a=pt.yaw
@@ -174,6 +206,7 @@ export function simulation(map,notify=()=>{},records={}){
  }
  let labHeight,road
  function impactTrial(){
+  s.vehicle=fleet[0]
   labHeight??=inland?.height||elevation(map)
   road??=roadMesh(map,labHeight,s.car)
   const target={p:move(s.car,s.angle,43,.83),a:s.angle,seed:.3,v:0,waiting:true,trial:true}
@@ -213,7 +246,7 @@ export function simulation(map,notify=()=>{},records={}){
    s.foot=null;s.angle=s.parkAngle;s.speed=0;s.speaker=null
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
-   const p=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r)).find(a=>safe(a,.35))
+   const p=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r)).find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
   }
@@ -259,7 +292,8 @@ export function simulation(map,notify=()=>{},records={}){
   }
   const sand=!onRoad&&edge(p[1])-p[0]<25
   const soft=!onRoad&&!street?.pavement(p)
-  const grip=soft?(sand?.76:.87):1
+  const car=s.vehicle,{loss,pull}=faults(s)
+  const grip=soft?Math.min(1,(sand?.76:.87)*car.grip):1
   const brake=!!keys.brake||accel*s.speed<(s.lab?.engine ? -.15 : 0)
   s.braking=brake||!!(s.lab?.engine&&keys.run)
   if(s.lab?.engine){
@@ -269,19 +303,27 @@ export function simulation(map,notify=()=>{},records={}){
      endTrial();notify('Física clásica restaurada')
    }
   }
+  // Resolve the rolling component of gravity in the direction of travel.
+  // Limit it at kerbs and keep a stopped car held on steep roads.
+  const rise=!s.lab&&inland?.height&&p[0]< -1800?
+    clamp((inland.height(...move(p,s.angle,1.5))-inland.height(...move(p,s.angle,-1.5)))/3,-.2,.2):0
+  const gravity=rise*9.81
   if(!accel||keys.brake||brake){
-   s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-(brake?20*grip:2.1+Math.abs(s.speed)*.11+(1-grip)*7)*dt)
+   const drag=brake?car.stop*grip:2.1+Math.abs(s.speed)*.11+(1-grip)*7
+   s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-(drag+Math.sign(s.speed)*gravity)*dt)
   }else{
-   // Gradual drag above cruising speed, including on entry at full speed.
-   const cruise=soft?(sand?29:35):42
-   const thrust=accel>0?(soft?clamp((cruise-s.speed)*1.6,-4,10*grip):10): -6*grip
-   s.speed=clamp(s.speed+dt*thrust,-10,42)
+   // Keep enough torque to limp back uphill after a hard frontal impact.
+   const cruise=car.limit*(1-.76*loss)*(soft?Math.min(1,(sand?29:35)*car.grip/42):1)
+   const power=car.power*grip*(1-.58*loss)
+   const thrust=accel>0?(soft||loss?clamp((cruise-s.speed)*1.6,-4,power):power): -Math.min(6,car.power*.75)*grip
+   s.speed=clamp(s.speed+dt*(thrust-gravity),-car.reverse,car.limit)
   }
-  const yawRate=s.steer*grip*clamp(s.speed*.18,-1.7,1.7)*(keys.brake?1.4:1)
+  const yawRate=(s.steer+pull)*grip*clamp(s.speed*steeringGain(car,s.speed),-car.yaw,car.yaw)*(keys.brake?1.4:1)
   const a=s.angle+dt*(s.yawKick+yawRate)
-  const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,Math.sign(s.speed)*1.13)
+  const [length,width]=car.size,tip=Math.sign(s.speed||1)*(length-1.14),r=width+.06
+  const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,tip)
   s.skid*=Math.exp(-dt*5*grip);s.yawKick*=Math.exp(-dt*4.5*grip)
-  if(!clear(q,1.12)||!clear(front,1)||!clear(move(q,a,-Math.sign(s.speed)*1.13),1)){
+  if(!clear(q,width+.18)||!clear(front,r)||!clear(move(q,a,-tip),r)){
    dent(s,Math.abs(s.speed),0,-Math.sign(s.speed))
    if(Math.abs(s.speed)>1.3)s.crash=Math.max(s.crash,Math.min(1,Math.abs(s.speed)/12))
    s.skid=s.yawKick=s.speed=0
@@ -424,7 +466,7 @@ export function simulation(map,notify=()=>{},records={}){
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
- Object.assign(s,{player,safe,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{player,safe,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)

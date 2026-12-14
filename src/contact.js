@@ -1,8 +1,8 @@
 // Plan-view body envelopes in metres, excluding wing mirrors. The traffic
 // seed selects the same model as litoral.js. Mass estimates are in tonnes.
-export const gt=[2.27,.94,1.49]
-const cars=[[2.056,.88,1.14],[2.326,.96,1.62],[2.446,.98,2.1]]
-export const body=v=>cars[v.seed<.43?0:v.seed<.79?1:2]
+import {fleet,trafficModel} from './vehicles.js'
+export const gt=fleet[0].size
+export const body=v=>trafficModel(v.seed).size
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]
 const axes=a=>[[Math.sin(a),-Math.cos(a)],[Math.cos(a),Math.sin(a)]]
 function radius(n,axes,size){
@@ -39,13 +39,7 @@ export function parkedAt(v,x,z,r){
 
 // Four independent panels in model space, front, rear, left and right.
 // Keep a weighted contact centre per face, even after the total reaches 100%.
-export const fittings=[
- {name:'Óptica izquierda',x:-.59,y:.55,z:-2.24},
- {name:'Matrícula',x:0,y:.46,z:2.24},
- {name:'Retrovisor izquierdo',x:-1.04,y:.96,z:-.55},
- {name:'Retrovisor derecho',x:1.04,y:.96,z:-.55},
- {name:'Óptica derecha',x:.59,y:.55,z:-2.24}
-]
+export const fittings=fleet[0].fittings
 export const brokenAt=.53
 export function dent(v,closing,x,z){
  if(closing<=3)return
@@ -113,7 +107,7 @@ export function glide(v,dt,safe){
 }
 
 function resolve(s,lead,v,safe){
- const player=!lead,p=player?s.car:lead.p,first=player?gt:body(lead)
+ const player=!lead,p=player?s.car:lead.p,first=player?s.vehicle?.size||gt:body(lead)
  if(Math.abs(p[0]-v.p[0])>5.3||Math.abs(p[1]-v.p[1])>5.3)return
  const c=overlap(p,player?(s.foot?s.parkAngle:s.angle):lead.a,v,first)
  if(!c)return
@@ -126,14 +120,14 @@ function resolve(s,lead,v,safe){
    const delta=[v.p[0]-p[0],v.p[1]-p[1]]
    if(player){
      if(v.trial&&s.lab)s.lab.impact??=Math.abs(s.speed)
-     const forward=s.speed-impulse*u/gt[2]
+     const forward=s.speed-impulse*u/first[2]
      s.speed=s.speed<0?Math.min(0,forward):Math.max(0,forward)
      if(Math.abs(s.speed)<.001)s.speed=0
      if(closing>1.3)s.crash=Math.max(s.crash,Math.min(1,(closing-1.3)/15))
      const side=dot(n,us[1]),offset=dot(delta,us[1])
      if(closing>3){
        // A short lateral kick and counter-yaw leave steering in player control.
-       s.skid=limit((s.skid||0)-side*impulse/gt[2],5)
+       s.skid=limit((s.skid||0)-side*impulse/first[2],5)
        s.yawKick=limit((s.yawKick||0)+(offset*u-dot(delta,us[0])*side)*impulse*.035,1.15)
      }
      dent(s,closing,side+.28*offset,-u)

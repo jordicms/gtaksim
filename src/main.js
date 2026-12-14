@@ -1,3 +1,5 @@
+import {byId,faults,profileKey} from './vehicles.js'
+import {garageUI} from './garageUI.js'
 import {labControls} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
@@ -38,7 +40,7 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
-let lastTrip=-1,tripGroup='Todos',labUI
+let lastTrip=-1,tripGroup='Todos',labUI,garagePanel
 const tripButtons=new Map()
 function searchTrips(){
  const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
@@ -72,6 +74,7 @@ function shareLocation(key,value){
    for(const name of ['vista','punto','destino'])url.searchParams.delete(name)
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
+   if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
    history.replaceState(null,'',url)
  }catch{}
 }
@@ -101,6 +104,7 @@ function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code){
   if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
+  if(code==='KeyL')return paused&&!$('garage').hidden?resume():menu('garage')
   if(code==='KeyM')return paused?resume():menu('map')
   if(code==='KeyJ')return paused&&!$('trips').hidden?resume():menu('trips')
   if(!paused||!$('trips').hidden){
@@ -141,6 +145,7 @@ function controls(){
  }
  $('view').onlostpointercapture=()=>drag=null
  $('speak').onclick=()=>command('KeyQ')
+ $('carKey').onclick=()=>menu('garage')
  $('exit').onclick=()=>command('KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=$('objective').onclick=()=>menu('jobs')
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
@@ -183,7 +188,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}
@@ -214,6 +219,10 @@ function menu(id){
  document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===id);$(el.dataset.tab).hidden=el.dataset.tab!==id})
  $('pages').scrollTop=0
  if(sound)sound.ctx.suspend()
+ if(id==='garage'){
+   text('garageCurrent','En uso · '+s.vehicle.name)
+   garagePanel()
+ }
  if(id==='map')places()
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){$('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)}
@@ -255,7 +264,7 @@ function audio(){
    o.connect(gain).connect(ctx.destination);o.start(t);o.stop(t+.28)
  }
  sound.lastCrash=s.crash
- motor.o.frequency.setTargetAtTime(45+(v%10)*6+v,t,.065)
+ motor.o.frequency.setTargetAtTime(s.vehicle.tone+(v%8)*6+v,t,.065)
  motor.g.setTargetAtTime(s.foot?0:.038+v*.001,t,.06)
  bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
  horn.g.setTargetAtTime(s.event.startsWith('Hora')&&s.t%6<.27?.03:0,t,.01)
@@ -283,9 +292,13 @@ function hud(){
  text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
  text('tip',s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
- text('damage',s.foot||s.damage<.01?'':'Daño '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
+ $('carKey').hidden=!!(s.lab||s.foot)
+ text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
+ const {loss,pull}=faults(s)
+ text('damage',s.foot||s.damage<.01?'':(loss?'Motor':pull?'Dirección':'Daño')+' '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
  text('gear',s.foot?'A pie':v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
- $('gauge').style.background='linear-gradient(90deg,#ffda56 '+v*2.38+'%,#ffffff66 '+v*2.38+'%)'
+ const pct=Math.min(100,v*100/s.vehicle.limit)
+ $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
  if(v>1||s.foot||s.t>15)$('help').style.opacity=0
 }
 let photoPending=false
@@ -293,7 +306,7 @@ function savePhoto(blob){
  if(!blob)return
  const link=document.createElement('a')
  link.href=URL.createObjectURL(blob)
- link.download='Brisa-Levante-GT.png'
+ link.download='Brisa-'+s.vehicle.name.replaceAll(' ','-')+'.png'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
@@ -330,7 +343,11 @@ async function boot(){
    location.replace(classic?'#residencial':'#terrazas')
    location.reload()
  }
- s=simulation(map,notice,records)
+ let garage={}
+ try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
+ const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
+ if(selectedCar)garage={...garage,id:selectedCar.id}
+ s=simulation(map,notice,records,garage)
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
  text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Hemos consultado vistas de 2015 a 2024 de Ferrandis Salvador, Heliòpolis, el centro, la estación, Montornés, la Parreta, el Refugi, el Desert y el Bartolo. Los edificios, jardines y cerramientos se aproximan a partir de la cartografía. Los comercios son ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
@@ -357,6 +374,12 @@ async function boot(){
  }
  else flat=true
  labUI=labControls(s,auto=>quick(trips.findIndex(t=>t.id==='impactos'),auto),notice)
+ garagePanel=garageUI(s,view,model=>{
+   if(new URLSearchParams(location.search).has('coche'))try{
+     const url=new URL(location.href);url.searchParams.set('coche',model.id);history.replaceState(null,'',url)
+   }catch{}
+   resetCamera();resume();notice(model.name+' · '+model.kind)
+ })
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  if(initial>=0){

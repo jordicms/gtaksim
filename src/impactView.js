@@ -65,34 +65,43 @@ export function effects(scene,height){
  }
 }
 
-// Reuse triangles from the GT for detached optics, plate and mirrors.
+// Reuse triangles from the selected car for detached optics, plate and mirrors.
 // Their original indices and positions are retained for exact repair.
-function fitting(name,x,y,z){
+function fitting(name,x,y,z,spec){
+ if(spec){
+   const [length,width]=spec.size
+   if(z< -length+.21&&(name==='Front'||Math.abs(x)>.42&&y>spec.hood-.34&&y<spec.hood-.02&&z< -length+.085))return x<0?0:4
+   if(z>length-.068&&Math.abs(x)<.27&&y>.37&&y<.538)return 1
+   if(Math.abs(x)>width-.04&&y>spec.hood+.012&&Math.abs(z-spec.nose-.24)<.123)return x<0?2:3
+   return -1
+ }
  if(name==='DRL'||name==='Amber')return x<0?0:4
  if(name==='EU'||name==='Porcelain')return 1
  if(Math.abs(x)>.91&&y>.86&&z>-.72&&z<-.38)return x<0?2:3
  return -1
 }
 
-export function bodyDamage(body){
- const parts=[],loose=fittings.map(({name})=>Object.assign(new T.Group(),{name,visible:false}))
+export function bodyDamage(body,spec){
+ const fixtures=spec?.fittings||fittings
+ const parts=[],loose=fixtures.map(({name})=>Object.assign(new T.Group(),{name,visible:false}))
  body.traverse(m=>{
    if(!m.isMesh)return
    const geo=m.geometry,p=geo.attributes.position,source=p.clone()
    const index=geo.index,original=index.array.slice(),mask=new Uint8Array(index.count/3)
-   const faces=fittings.map(()=>[])
+   const faces=fixtures.map(()=>[])
    for(let i=0;i<original.length;i+=3){
      const u=original[i],v=original[i+1],w=original[i+2]
      const centre=k=>(p.getComponent(u,k)+p.getComponent(v,k)+p.getComponent(w,k))/3
-     const id=fitting(m.material.name,centre(0),centre(1),centre(2))
+     const id=fitting(m.material.name,centre(0),centre(1),centre(2),spec)
      if(id<0)continue
      mask[i/3]=1<<id
      faces[id].push(u,v,w)
    }
    for(const [id,indices] of faces.entries()){
      if(!indices.length)continue
-     const {x,y,z}=fittings[id],piece=new T.BufferGeometry()
-     for(const key of ['position','normal']){
+     const {x,y,z}=fixtures[id],piece=new T.BufferGeometry()
+     for(const key of ['position','normal','color']){
+       if(!geo.attributes[key])continue
        const attr=geo.attributes[key],values=new Float32Array(indices.length*3)
        for(let j=0;j<indices.length;j++)for(let k=0;k<3;k++)values[j*3+k]=attr.getComponent(indices[j],k)
        piece.setAttribute(key,new T.BufferAttribute(values,3))
@@ -124,7 +133,7 @@ export function bodyDamage(body){
        if(!damage){p.setXYZ(i,x,y,z);continue}
        let dx=0,dy=0,dz=0
        for(const panel of panels){
-         const d=Math.hypot(x-panel.x*.84,z-panel.z*2.12)
+         const d=Math.hypot(x-panel.x*(spec?spec.size[1]-.1:.84),z-panel.z*(spec?spec.size[0]-.15:2.12))
          const f=panel.depth*Math.max(0,1-d/1.76)
          dx-=f*panel.x*.35;dz-=f*panel.z*.7
          dy+=f*(.14+.09*Math.sin(z*12+x*9))
@@ -137,6 +146,7 @@ export function bodyDamage(body){
  function fragments(scene,s,height){
    for(const piece of loose)piece.visible=false
    for(const b of s.furniture.scraps){
+     if(b.model&&b.model!==(spec?.id||'gt'))continue
      const piece=loose[b.face]
      if(!piece.parent)scene.add(piece)
      piece.visible=true

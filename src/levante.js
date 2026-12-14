@@ -51,9 +51,9 @@ export async function levante(bytes){
   return {root,body,paint,glass,update,cockpit,fragments}
 }
 
-export function tyreContact(root){
+export function tyreContact(root,frame=root){
  const hubs=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Suspension_'+id).position)
- const fit=suspension(root,hubs),radius=hubs[0].y
+ const fit=suspension(frame,hubs),radius=hubs[0].y
  return (p,a,height,pose)=>{
    const lift=fit(p,a,height,pose)
    for(let i=0;i<4;i++)hubs[i].y=radius+lift[i]
