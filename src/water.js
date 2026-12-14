@@ -19,12 +19,13 @@ export function shoreGeometry(edge,shore=[]){
    }
    sea.quad([x-3,height,z],[x+16400,height,z],[u+16400,height,next],[u-3,height,next],0xffffff,16403,next-z)
  }
- const points=new Set(shore.map(p=>p[1]).filter(z=>z>-4260&&z<5680))
- for(let z=-4260;z<=5680;z+=10)points.add(z)
+ const end=Math.max(5680,Math.ceil((shore.at(-1)?.[1]||0)/10)*10)
+ const points=new Set(shore.map(p=>p[1]).filter(z=>z>-4260&&z<end))
+ for(let z=-4260;z<=end;z+=10)points.add(z)
  const stations=Array.from(points).sort((a,b)=>a-b)
  section(-18000,-4260,false)
  for(let i=1;i<stations.length;i++)section(stations[i-1],stations[i],true)
- section(5680,18000,false)
+ section(end,18000,false)
  return {sea,beach}
 }
 

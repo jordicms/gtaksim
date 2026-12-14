@@ -2,6 +2,9 @@ import {shopPin} from './shopRoutes.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
+import {atPlane,atParking,byGate,canWalkBack} from './flight.js'
+import {flightHud} from './flightUI.js'
+import {linkAirport} from './airfield.js'
 import {tourControls} from './tourUI.js'
 import {breakdown,detour} from './incidents.js'
 import {venues,venue,stampsKey} from './venues.js'
@@ -100,6 +103,16 @@ function shareLocation(key,value){
  }catch{}
 }
 function mapTravel(){
+ if(s.coastalStop(selected)){
+   s.free()
+   s.travel(selected)
+   s.free(map.airfield.index)
+   shareLocation('destino',map.airfield.index+1)
+   resetCamera()
+   if(paused)resume()
+   notice('Desde la Ratlla · Sigue recto por la costa hacia el aeródromo')
+   return
+ }
  s.free();s.travel(selected);resetCamera()
  if(paused)resume()
  if(selected.p)shareLocation('punto',selected.p.map(v=>v.toFixed(2)).join(','))
@@ -119,6 +132,7 @@ function quick(i,auto=false){
    if(s.lab.mode==='cadena'||s.lab.mode==='derrape'||s.lab.mode==='trafico')cam=1
    return
  }
+ if(t.airport)return notice('Aeroclub · Sigue la recta del litoral y aparca junto a la entrada')
  if(t.shop)return notice((t.shop.sign||t.name)+' · '+t.shop.address)
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
@@ -213,6 +227,13 @@ function controls(){
     if(code==='KeyN'||code==='KeyB')return cycleTrip(code==='KeyN'?1:-1)
   }
   if(paused)return
+  if(s.flight){
+    if(code==='KeyW'||code==='ArrowUp')return s.pilot.depart()
+    if(code==='KeyG'||code==='KeyQ')return s.pilot.tour()
+    if(['KeyR','KeyE','KeyF'].includes(code))return s.pilot.back()
+  }
+  if(code==='KeyQ'&&atParking(s))return tours.begin(true,true,true)
+  if(code==='KeyQ'&&atPlane(s)&&!s.tour)return canWalkBack(s)?tours.begin(true,true,'parking'):s.toggle()
   if(s.tour&&code==='KeyG')return tours.pause()
   if(s.tour?.walk&&code==='KeyX')return tours.pace()
   if(s.tour&&code==='KeyQ')return
@@ -269,7 +290,10 @@ function controls(){
  addEventListener('keyup',e=>{pictures.release(e.code);if(controls[e.code])keys[controls[e.code]]=false})
  addEventListener('blur',()=>{keys={};drag=null;if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
  for(const el of document.querySelectorAll('[data-key]')){
-   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')}
+   el.onpointerdown=e=>{
+     el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')
+     if(s.flight&&el.dataset.key==='up')s.pilot.depart()
+   }
    el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>{keys[el.dataset.key]=false;el.classList.remove('on')}
  }
  $('view').onpointerdown=e=>{if(s.room)s.room.show=false;drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)}
@@ -286,7 +310,7 @@ function controls(){
  $('carKey').onclick=()=>menu('garage')
  $('exit').onclick=()=>command(s.race?'KeyR':'KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=()=>menu('jobs')
- $('objective').onclick=()=>s.tour?tours.pause():menu('jobs')
+ $('objective').onclick=()=>s.flight?s.pilot.tour():s.tour?tours.pause():menu('jobs')
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
  $('close').onclick=$('resume').onclick=resume
  $('showGhost').onchange=e=>{
@@ -314,15 +338,22 @@ function controls(){
  trips.forEach((t,i)=>{
    const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null||t.walk?'A pie':'Coche')
    el.dataset.vista=t.id
-   if(t.shop){
+   if(t.shop||t.airport){
      const row=document.createElement('div')
      row.className='shopChoice'
      const pin=document.createElement('button')
      pin.textContent='GPS'
-     pin.dataset.gps=t.id
-     pin.setAttribute('aria-label','Marcar ruta a '+t.name+' · '+t.shop.address)
-     pin.onclick=()=>routeShop(t)
-     el.setAttribute('aria-label','Viaje rápido a '+t.name+' · '+t.shop.address)
+     if(t.airport){
+       pin.id='airportGPS'
+       pin.setAttribute('aria-label','Marcar ruta al aeródromo por la costa')
+       pin.onclick=()=>{s.free(s.airIndex);shareLocation();resetCamera();lastTrip=-1;resume();notice('GPS · Al aeroclub por la Ratlla')}
+       el.setAttribute('aria-label','Ir a la Ratlla para conducir hasta la avioneta')
+     }else{
+       pin.dataset.gps=t.id
+       pin.setAttribute('aria-label','Marcar ruta a '+t.name+' · '+t.shop.address)
+       pin.onclick=()=>routeShop(t)
+       el.setAttribute('aria-label','Viaje rápido a '+t.name+' · '+t.shop.address)
+     }
      row.append(el,pin)
      tripButtons.set(t.id,row)
    }else tripButtons.set(t.id,el)
@@ -348,7 +379,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor o de la cabina','V'],['Avioneta desde la Ratlla','T · Ciudad'],['Despegar / paseo guiado','W / G'],['Girar / subir o bajar en vuelo','A D / W S'],['Volver al aeródromo','R'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
@@ -372,7 +403,8 @@ function resize(){
 function places(){
  $('places').replaceChildren()
  map.sites.forEach(([name],i)=>button('places',(i+1)+' · '+name,()=>{selected=i;places();$('places').children[i].scrollIntoView({block:'nearest'})}).classList.toggle('active',i===selected))
- text('where',selected.p?selected.label+' · Vía accesible a '+Math.round(selected.d)+' m del punto pulsado':'Elige un destino o pulsa una calle en el mapa.')
+ text('where',s.coastalStop(selected)?'El GPS te lleva al aparcamiento. Viajar te sitúa al inicio de la recta, en la costa.':selected.p?selected.label+' · Vía accesible a '+Math.round(selected.d)+' m del punto pulsado':'Elige un destino o pulsa una calle en el mapa.')
+ text('travel',s.coastalStop(selected)?'Ir a la Ratlla':'Viaje rápido')
  atlas.draw($('full'),true,selected)
 }
 function menu(id){
@@ -460,13 +492,14 @@ function audio(){
    o.connect(gain).connect(ctx.destination);o.start(t);o.stop(t+.28)
  }
  sound.lastCrash=s.crash
- motor.o.frequency.setTargetAtTime(s.vehicle.tone+(v%8)*6+v,t,.065)
- motor.g.setTargetAtTime(s.foot?0:.038+v*.001,t,.06)
+ motor.o.frequency.setTargetAtTime(s.flight?53+s.flight.engine*77+Math.sin(s.flight.t*17)*.8:s.vehicle.tone+(v%8)*6+v,t,.065)
+ motor.g.setTargetAtTime(s.flight?.engine*.062||(s.foot?0:.038+v*.001),t,.06)
  bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
  horn.g.setTargetAtTime(s.event.startsWith('Hora')&&s.t%6<.27?.03:0,t,.01)
 }
 function hud(){
  labUI.hud(flat)
+ $('hud').classList.toggle('flying',!!s.flight)
  $('tourRun').hidden=!s.tour?.walk
  if(!s.lab){
    $('hand').hidden=!s.foot||!!s.tour
@@ -495,7 +528,7 @@ function hud(){
  }
  if(detour)text('lap',detour.blocked?'GPS · Calle bloqueada':'GPS · Desvío'+(detour.extra>0?' · +'+detour.extra+' m':''))
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
- text('task',s.readyToGo?'Acelera para empezar':race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?.trail?(s.foot?'A pie hasta el escaparate':'Aparca y sigue a pie'):s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ text('task',s.readyToGo?'Acelera para empezar':race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?.trail?(s.foot?s.goal.airfield?'Camina hasta el ala de la avioneta':'A pie hasta el escaparate':s.goal.airfield?'Sigue la costa hasta el aeroclub':'Aparca y sigue a pie'):s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
@@ -527,6 +560,7 @@ function hud(){
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
  $('hud').classList.toggle('guided',!!s.tour)
  tours.hud()
+ if(s.flight||!s.tour&&byGate(s))flightHud(s,$,text,coarse)
  if(v>1||s.foot||s.t>15)$('help').style.opacity=0
 }
 let photoPending=false
@@ -534,7 +568,7 @@ function savePhoto(blob){
  if(!blob)return
  const link=document.createElement('a')
  link.href=URL.createObjectURL(blob)
- link.download='Brisa-'+s.vehicle.name.replaceAll(' ','-')+'.png'
+ link.download='Brisa-'+(s.flight?'El-Pinar':s.vehicle.name.replaceAll(' ','-'))+'.png'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
@@ -548,7 +582,7 @@ function loop(ms){
  }else if(!paused){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
    if(!drag&&Math.abs(s.speed)>.3){
-     const scenic=cam===0&&s.tour?.walk&&!reduceMotion.matches
+     const scenic=!s.tour?.airport&&cam===0&&s.tour?.walk&&!reduceMotion.matches
      const target=scenic?scenicAngle(s.foot,s.angle):0
      const damping=Math.exp(-dt*(scenic?3.8:3))
      orbit=scenic?target+diff(orbit,target)*damping:orbit*damping
@@ -577,6 +611,7 @@ function unpack(key){
 }
 async function boot(){
  map=await unpack('pack').json()
+ linkAirport(map)
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
  else map.street=survey(map)
@@ -606,7 +641,7 @@ async function boot(){
  }
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los 488 locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
+ text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los 488 locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)
@@ -647,6 +682,7 @@ async function boot(){
    reset(){keys={};drag=null;resetCamera();photoPending=false;document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))}
  })
  document.addEventListener('visibilitychange',()=>tours.frame(0,false))
+ s.onFlight=()=>{keys={};drag=null;resetCamera();lastTrip=-1;shareLocation()}
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
@@ -655,6 +691,7 @@ async function boot(){
  else if(place)indoors(place)
  else if(params.get('suceso')==='averia')streetEvent()
  else if(params.get('suceso')==='desvio')diversionEvent()
+ else if(params.get('ruta')==='aeroclub')tours.begin(false,false,true)
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'

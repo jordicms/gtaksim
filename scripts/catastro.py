@@ -13,7 +13,7 @@ e1=(1-sqrt(1-e))/(1+sqrt(1-e))
 cs=cos(radians(49))
 sn=sin(radians(49))
 @lru_cache(maxsize=300000)
-def project(x,y):
+def project(x,y,zone=31):
     mu=y/k/(a*(1-e/4-3*e**2/64-5*e**3/256))
     p=mu+(3*e1/2-27*e1**3/32)*sin(2*mu)+(21*e1**2/16-55*e1**4/32)*sin(4*mu)+151*e1**3/96*sin(6*mu)+1097*e1**4/512*sin(8*mu)
     t=tan(p)**2
@@ -22,16 +22,16 @@ def project(x,y):
     r=a*(1-e)/(1-e*sin(p)**2)**1.5
     d=(x-500000)/n/k
     lat=degrees(p-n*tan(p)/r*(d*d/2-(5+3*t+10*c-4*c*c-9*ep)*d**4/24+(61+90*t+298*c+45*t*t-252*ep-3*c*c)*d**6/720))
-    lon=3+degrees((d-(1+2*t+c)*d**3/6+(5-2*c+28*t-3*c*c+8*ep+24*t*t)*d**5/120)/cos(p))
+    lon=(zone*6-183)+degrees((d-(1+2*t+c)*d**3/6+(5-2*c+28*t-3*c*c+8*ep+24*t*t)*d**5/120)/cos(p))
     north=(lat-40.04734)*111036
     east=(lon-.06961)*85335
     return (round(east*cs-north*sn,1),round(-north*cs-east*sn,1))
 
-def ring(el):
+def ring(el,zone=31):
     coords=iter(map(float,el.find('.//{*}posList').text.split()))
     pts=[]
     for x,y in zip(coords,coords):
-        pt=project(x,y)
+        pt=project(x,y,zone)
         if not pts or pt!=pts[-1]:pts.append(pt)
     if pts and pts[0]==pts[-1]:pts.pop()
     return pts
@@ -65,23 +65,24 @@ def load(z):
     print(len(refs),'referencias',len(buildings),'volúmenes',len(pools),'piscinas')
     return dict(buildings=buildings,pools=pools,refs=len(refs))
 
-with zipfile.ZipFile('data/A.ES.SDGC.BU.12028.zip') as archive:
-    data=load(archive)
-with open('data/volumes.json','w') as dest:json.dump(data,dest,separators=(',',':'))
-
 # Separate CP geometry. Never infer ownership, materials or property access from the land register.
-def parcels(archive):
+def parcels(archive,zone=31):
     for name in archive.namelist():
         if not name.endswith('cadastralparcel.gml'):continue
         for _,el in ET.iterparse(archive.open(name)):
             if not el.tag.endswith('}CadastralParcel'): continue
-            assert '25831' in el.find('.//*[@srsName]').get('srsName')
+            assert '258'+str(zone) in el.find('.//*[@srsName]').get('srsName')
             for poly in el.findall('.//{*}PolygonPatch'):
-                p=ring(poly.find('{*}exterior'))
+                p=ring(poly.find('{*}exterior'),zone)
                 if len(p)>2:yield p
             el.clear()
-with zipfile.ZipFile('data/A.ES.SDGC.CP.12028.zip') as archive:
-    plots=list(parcels(archive))
-assert len(plots)>3800
-with open('data/plots.json','w') as f:json.dump(plots,f,separators=(',',':'))
-print(len(plots),'contornos de parcela')
+
+if __name__=='__main__':
+    with zipfile.ZipFile('data/A.ES.SDGC.BU.12028.zip') as archive:
+        data=load(archive)
+    with open('data/volumes.json','w') as dest:json.dump(data,dest,separators=(',',':'))
+    with zipfile.ZipFile('data/A.ES.SDGC.CP.12028.zip') as archive:
+        plots=list(parcels(archive))
+    assert len(plots)>3800
+    with open('data/plots.json','w') as f:json.dump(plots,f,separators=(',',':'))
+    print(len(plots),'contornos de parcela')

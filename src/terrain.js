@@ -34,12 +34,14 @@ export function soilMap(){
 }
 export function landscape(shader,soil,backdrop=false){
  shader.uniforms.soilDetail={value:soil}
+ shader.uniforms.flightExtent=soil.userData.flightExtent||{value:new T.Vector2()}
+ shader.uniforms.chart=soil.userData.chart||{value:null}
  shader.vertexShader='varying vec3 locationM; varying float incline;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
    #include <begin_vertex>
    locationM=position;
    incline=length(normal.xz);
  `)
- shader.fragmentShader='uniform sampler2D soilDetail; varying vec3 locationM; varying float incline;\n'+shader.fragmentShader
+ shader.fragmentShader='uniform sampler2D soilDetail,chart; uniform vec2 flightExtent; varying vec3 locationM; varying float incline;\n'+shader.fragmentShader
    .replace('#include <color_fragment>',`
     #include <color_fragment>
     vec2 field=locationM.xz;
@@ -67,6 +69,15 @@ export function landscape(shader,soil,backdrop=false){
     ridge=mix(ridge,vec3(.034,.083,.045)*(1.+.83*(stand.b-.5)),forest);
     float shade=1.-.28*forest;
     diffuseColor.rgb=mix(diffuseColor.rgb,ridge*detail*shade,upland*${backdrop?'1.':'.79'});
+    if(flightExtent.y>.001){
+      float rangeFade=smoothstep(flightExtent.x*.53,flightExtent.x*.94,distance(field,cameraPosition.xz));
+      vec2 wideUV=(field+vec2(3664.,3992.))/vec2(6144.,12288.);
+      vec2 border=smoothstep(vec2(0.),vec2(.02),min(wideUV,vec2(1.)-wideUV));
+      vec3 farField=texture2D(chart,wideUV).rgb;
+      float crop=.78+.48*(grove.g-.5)+.6*(stand.r-.5)+.29*(stand.g-.5);
+      vec3 beyond=mix(vec3(.24,.31,.123),farField,border.x*border.y)*crop;
+      diffuseColor.rgb=mix(diffuseColor.rgb,beyond,rangeFade*flightExtent.y*(1.-upland));
+    }
     diffuseColor.rgb*=1.+(.17+.54*upland)*(clumps.r-.5)+.26*(chips.b-.5);
    `)
    .replace('#include <fog_fragment>',`

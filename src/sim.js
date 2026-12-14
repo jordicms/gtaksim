@@ -18,6 +18,8 @@ import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
+import {boarding} from './flight.js'
+import {airPin,gate,coastAngle,beachPoint,coastalCoordinates} from './airfield.js'
 import {walkToShop} from './shopRoutes.js'
 import {stalls,tables} from './shopStands.js'
 import premises from '../data/locales.json' with {type:'json'}
@@ -51,7 +53,7 @@ export function network(map,blocked){
    const steps=Math.ceil(l/18)
    for(let j=1;j<=steps;j++){
     const to=node(j===steps?b:a.map((x,k)=>x+(b[k]-x)*j/steps))
-    if(inside(from.p,2)&&inside(to.p,2)){
+    if(r.coastal||inside(from.p,2)&&inside(to.p,2)){
      const e={from,to,r,l:l/steps},key=cell(...from.p)
      if(!grid.has(key))grid.set(key,[])
      grid.get(key).push(e);edges.push(e)
@@ -125,7 +127,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
@@ -145,9 +147,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.physics=freePhysics(s,inland?.height,notify)
  s.diversions=diversions(s,lane)
- const player=()=>s.foot||s.car
+ const player=()=>s.flight?.p||s.foot||s.car
  const edge=z=>lineX(map.shore,z)
- function clear(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!solid(...p,r)}
+ function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&p[0]<edge(p[1])-1&&!solid(...p,r)}
  function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
  function walkable([x,z],r=.32){
    return safe([x,z],r)&&!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)
@@ -208,12 +210,16 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.reaction=null;w.v=w.flinch=w.untilSafe=0
   w.until=s.t+w.delay
  }
+ const coastalStop=i=>!!map.airfield&&(i===map.airfield.index||!!i?.e?.r.coastal)
  function travel(i){
+  s.airReturn=null
+  if(s.flight)s.pilot.leave(true)
   s.photos.close();s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
-  const pt=i.p?i:stops[i]
+  // A map pin can bring the player to La Ratlla but never beyond it.
+  const pt=coastalStop(i)?{...net.snap(beachPoint(2),true,true),yaw:coastAngle}:i.p?i:stops[i]
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
   let p=move(pt.p,a,0,centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
@@ -290,6 +296,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    d.resolve?.(i)
  }
  function start(i,challenge=false){
+  if(s.flight)s.pilot.leave(true)
   const j=jobs[i]
   let profile
   if(j.hill){
@@ -315,13 +322,18 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   stage()
  }
  function free(id){
+  s.airReturn=null
+  if(s.flight)s.pilot.leave(true)
   s.photos.close();s.tour=null;s.race=null;s.entrance=null
   endTrial()
   if(id!=null)s.culture.leave()
   s.goldRun=s.readyToGo=false
+  if(map.airfield&&id===map.airfield.index)id=airPin(s)
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
+  if(s.flight)return s.pilot.back()
+  if(!s.tour&&s.pilot?.board())return
   if(s.readyToGo)return notify('Acelera para iniciar el reto')
   if(s.tour)return s.tour.cancel()
   if(s.photos.active()){free();return rescue()}
@@ -343,7 +355,17 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.physics.clear();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
    if(step)s.angle=yaw(p,venue(step[2]).door)
-   else if(s.goal?.trail&&dist(p,s.goal.p)<12)s.angle=yaw(p,s.goal.trail[1])
+   else if(s.goal?.trail&&dist(p,s.goal.p)<12){
+     s.angle=yaw(p,s.goal.trail[1])
+     if(s.goal.airfield){
+       // If the wing is visible through the gate, line up the first step
+       // with it. Parked off-axis, follow the normal marked dog-leg.
+       const a=yaw(p,s.goal.walk),l=dist(p,s.goal.walk)
+       let open=true
+       for(let d=0;d<l;d+=.22)if(!walkable(move(p,a,d),.41)){open=false;break}
+       if(open)s.angle=a
+     }
+   }
    if(postcards){
      stage()
      const ahead=s.route.find(q=>dist(q,p)>2)
@@ -353,12 +375,16 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.culture.active())stage()
  }
  function rescue(){
+  if(s.flight)return s.pilot.back()
   s.tour?.cancel()
   if(s.photos.active())return s.photos.jump()
   if(jobs[s.job]?.tower){tower.park();stage();return}
   if(s.race)return s.race.reset()
   s.culture.leave()
-  const a=net.snap(s.car,true,true)
+  let a=net.snap(s.car,true,true)
+  if(a.e.r.coastal&&coastalCoordinates(s.car)[1]>7.72&&dist(s.car,gate)>17){
+    a={...net.snap(beachPoint(2),true,true),yaw:coastAngle}
+  }
   endTrial()
   s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
   for(const w of [...s.crossers,...s.people,...s.extras]){
@@ -400,9 +426,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   if(s.goal.trail){
     s.hint=gap<12&&!s.foot?'Baja del coche · E':null
-    if(s.foot&&dist(s.foot,s.goal.walk)<1.86){
-      const label=s.goal.label
-      free();notify('Has llegado a '+label)
+    if(s.foot&&!s.tour&&dist(s.foot,s.goal.walk)<1.86){
+      const {label,airfield}=s.goal
+      free();notify(airfield?'Sube a la avioneta · E':'Has llegado a '+label)
     }
     return
   }
@@ -499,6 +525,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
  }
  function sidewalk(e,from){
+   if(e.r.coastal)return from===e.from?4.95:12.45
    if(inland?.terrers&&onAvenue(e.r.id,e.from.p,e.to.p)){
      const z=(e.from.p[1]+e.to.p[1])*.5
      if(from!==e.from)return -inlandWalk(z)
@@ -519,15 +546,19 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function spawn(near,foot=false){
   const e=near[Math.floor(rng()*near.length)]
-  if(!e||!foot&&(e.turnout||onCircle(e.r.id)))return
-  const flip=!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
+  if(!e||!foot&&e.r.coastal&&dist(e.to.p,gate)<68||!foot&&(e.turnout||onCircle(e.r.id)))return
+  // A single public turning head serves the entire new road. When a GPS
+  // route is active, populate its returning lane and keep the last spaces
+  // available for the arriving driver instead of spawning a standing queue.
+  const inbound=!foot&&e.r.coastal&&s.goal?.airfield
+  const flip=inbound||!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e)
   let p=move(from.p,a,rng()*e.l,offset)
   if(!foot&&s.rhythm.school)p=schoolLine(p,schools,e.r)
   if(dist(p,player())<(foot?10:34)||!foot&&dist(p,s.car)<17+Math.abs(s.speed)*.93||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
   if(!foot&&(from.junction&&dist(p,from.p)<6.6||to.junction&&dist(p,to.p)<6.6))return
-  if(group.some(v=>dist(p,v.p)<(foot?2:8)))return
+  if(group.some(v=>dist(p,v.p)<(foot?2:e.r.coastal?31:8)))return
   group.push({p,a,from,to,e,offset,seed:rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
  function population(dt){
@@ -537,7 +568,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const list=net.nearby(p,3)
   // Narrow roads near the summit cannot absorb a town's rush-hour traffic.
   const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
-  const trafficLimit=climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
+  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
   const walkerLimit=climb?3:party?40:r.beach||school?25:10
   s.incidents.update(s,p,school)
   s.diversions.refresh()
@@ -673,6 +704,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  let refresh=0
  function tick(dt,keys={}){
+  if(s.flight){
+    if(s.dialog)return
+    s.t+=dt;s.time=(s.time+dt*.65)%10080;s.rhythm=rhythm(s.time)
+    return s.pilot.advance(dt,keys)
+  }
   if(s.readyToGo){
     if(!keys.up&&!keys.down)return
     s.readyToGo=false;s.began=s.t
@@ -707,12 +743,14 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // Used only immediately before starting the traffic comparison.
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
- Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}
  })
+ s.flight=s.airReturn=null;s.hasAirport=!!map.airfield;s.airIndex=map.airfield?.index
+ if(s.hasAirport)s.pilot=boarding(s,inland?.height||elevation(map),notify)
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  s.photos=photos(s,map,jobs,standAt,target,advanceJob,yaw)
  neighbours(s,move,sites)

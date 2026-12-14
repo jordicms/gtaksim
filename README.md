@@ -1,6 +1,6 @@
 # Brisa · Benicàssim
 
-[Jugar](https://jordicms.github.io/gtaksim/) · [Comercios](COMERCIOS.md) · [Callejero](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
+[Jugar](https://jordicms.github.io/gtaksim/) · [Ir a por la avioneta](https://jordicms.github.io/gtaksim/index.html?ruta=aeroclub) · [Comercios](COMERCIOS.md) · [Callejero](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
 
 ## Qué hacer en Brisa
 
@@ -126,6 +126,41 @@ Prueba la [ruta con contador y contactos Rapier](https://jordicms.github.io/gtak
 
 Al terminar cada tramo, **Ciudad → Guardar JSON** permite descargar la última medición del coche y la última del paseo a pie por separado. Se actualizan al repetir y se borran de la sesión al recargar la página. El juego no las envía a un servidor. El informe separa los lugares del recorrido, excluye los menús, las paradas y las pestañas ocultas y recoge la resolución de la ventana, la calidad, el motor, los sectores y los recursos de dibujo. En algunos navegadores incluye una estimación del montón de JavaScript. No representa toda la memoria del navegador o de la tarjeta gráfica.
 
+## De la Ratlla al aeródromo del Grau
+
+En Brisa, el único acceso por tierra al **Aeròdrom del Pinar** sale de la costa de Benicàssim. Sigue la recta de **1,71 km** desde la Ratlla hacia Castelló. Encontrarás el carril bici verde, las dunas del Serradal, las pasarelas de playa y el aparcamiento del aeroclub. El recorrido, la puerta y los vuelos están adaptados al juego.
+
+- [Conducir hasta el aeroclub](https://jordicms.github.io/gtaksim/index.html?vista=aeroclub). **J → Costa → Aeroclub del Grau** te deja en la Ratlla con el GPS activo. También puedes buscar `avioneta` o `aeropuerto` en **Todos**. Con **GPS** o **M → Aeròdrom del Pinar → Marcar ruta** empiezas donde estés y entras por la misma recta.
+- [Hacer el trayecto guiado](https://jordicms.github.io/gtaksim/index.html?ruta=aeroclub). Elige **T → Ciudad → La Ratlla → Aeroclub**. Se tarda alrededor de un minuto y medio en coche. Pulsa **G** para parar o toca el objetivo. Moverte por tu cuenta te devuelve el control.
+- Al aparcar, baja con **E** y cruza a pie bajo el arco, o elige **Caminar hasta la avioneta**. Son unos 75 m. Junto al ala pulsa **E** o elige **Subir a la avioneta**. En la ruta guiada también puedes pulsar **1** en cada una de las dos llegadas.
+
+### Pilotar la avioneta
+
+| Acción | Mandos |
+|---|---|
+| Rodar y despegar | **W** o **▲** inicia la salida asistida. Tras el despegue, la avioneta enfila la costa. |
+| Pilotar | **A/D** o **◀/▶** para girar, **W/S** o **▲/▼** para subir y bajar. **Mayús** o **Motor** para acelerar. **Espacio** reduce la velocidad. |
+| Ver la cabina y el paisaje | **V** abre o cierra la cabina. **C** o **Vista** cambia de cámara. En 3D, **K** guarda una captura. |
+| Recorrer la costa | **G** o **Paseo guiado**. Desde la plataforma son unos 19,5 km y ocho minutos de simulación. Se pasa por Heliòpolis, el Torreón, las Villas y Voramar. La vuelta cruza el casco urbano. Puedes tomar los mandos durante el vuelo. |
+| Regresar | **R**, **E** o **Volver** inicia el regreso asistido. También se activa al acabar el recorrido y al salir de la zona de vuelo. |
+| Bajar | Una vez aparcada, pulsa **E** o **Bajar**. **Q** o **Volver al coche** ofrece el paseo de regreso si hay paso libre y el coche sigue junto a la entrada. |
+
+El helicóptero y las otras avionetas forman parte del escenario. Se pilota la avioneta blanca de ala alta junto al camino. La altura mínima asistida tiene en cuenta el relieve. El recorrido y los mandos son de ficción.
+
+### Fuentes del tramo de Castelló
+
+La [ubicación del Aeroclub de Castellón](https://aeroclubcastellon.com/contacto/), el [plano del aeródromo](https://aeroclubcastellon.com/wp-content/uploads/2022/04/Coordinacion-LECN-actividades-UAS-categoria-ABIERTA-v2.1.pdf#page=12) y la [playa del Gurugú](https://www.comunitatvalenciana.com/es/castello-castellon/castello-de-la-plana/playas/playa-del-gurugu-1) sirven de referencia. Los perfiles de pista, calles de rodaje, plataformas, hangares y helipuerto de [pinar.json](data/pinar.json) proceden de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), extracto de [Geofabrik](https://download.geofabrik.de/europe/spain/valencia.html). La recta, los chalés de primera línea, el aparcamiento y el paso por el arco son una adaptación.
+
+| Vista de calle de noviembre de 2024 | Detalles usados para dibujar el entorno |
+|---|---|
+| [Ratlla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.013623,0.0359494&heading=219&pitch=-5&fov=106) | Mediana con palmeras, carril verde, losas de dos tonos, bancos y vallas blancas. |
+| [Serradal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0063284,0.0318717&heading=192&pitch=-5&fov=106) | Carril bici junto al paseo con luz baja y franja de dunas. Villas de muros claros hacia el interior. |
+| [Gurugú](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0002838,0.0293614&heading=286&pitch=-5&fov=106) | Malla, acera de baldosa y casetas claras al lado de la explanada. |
+| [Pista](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.9953806,0.0271128&heading=284&pitch=-5&fov=106) | Hierba seca, luces junto al asfalto y hangares al fondo. |
+| [Camí del Serradal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.9962113,0.0211579&heading=50&pitch=-5&fov=106) | Hangares de cubierta semicircular y chapa verde. |
+
+La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/12/12900-CASTELLO%20DE%20LA%20PLANA/A.ES.SDGC.BU.12900.zip) y [parcelas](https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/12/12900-CASTELLO%20DE%20LA%20PLANA/A.ES.SDGC.CP.12900.zip) del Catastro de Castelló de la Plana, cartografía INSPIRE del 21 de agosto de 2026. Se simplifican los contornos y se asignan materiales y cultivos de forma procedural. En la carpeta de los dos ZIP, nómbralos `BU.zip` y `CP.zip`. Con Python 3 y Shapely 2, desde la raíz del proyecto ejecuta `python3 scripts/marjaleria.py /ruta/a/la/carpeta` para regenerar [marjaleria.json](data/marjaleria.json). Se usa el huso 30N para Castelló y 31N para Benicàssim.
+
 ## Fachadas y comercios
 
 Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas** y **Servicios** tienen 164, 159 y 165 destinos. El [directorio de los 488 locales](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
@@ -150,7 +185,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **631 destinos**. En **Todos** aparecen las 77 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 488 [locales](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **632 destinos**. En **Todos** aparecen las 78 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 488 [locales](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -201,6 +236,7 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Playa del Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) | A pie · Pasarela, terraza y kayaks |
 | ↗ | [Torre de vigilancia](https://jordicms.github.io/gtaksim/index.html?vista=socorrismo) | A pie · Heliòpolis desde la arena |
 | ↗ | [Palmeras del 312](https://jordicms.github.io/gtaksim/index.html?vista=palmeras) | En coche · Bancos y cierres de ladrillo |
+| ↗ | [Aeroclub del Grau](https://jordicms.github.io/gtaksim/index.html?vista=aeroclub) | En coche · Desde la Ratlla por la costa hasta la avioneta |
 | ↗ | [Rotonda de la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=ratlla) | A pie · Isleta y salida hacia Castelló |
 | ↗ | [El Pirulí](https://jordicms.github.io/gtaksim/index.html?vista=piruli) | A pie · Monolito al final del paseo |
 | ↗ | [Espigón de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=botavara) | A pie · Acceso entre palmeras y faroles |
@@ -285,6 +321,7 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 49 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
+- **Aeroclub**. `npm run aeroclub` recorre el acceso con los cuatro modelos, llega a pie, vuela y regresa al coche. `npm run avioneta` prueba los controles en Chrome con el servidor local activo. Añade `-- --real` para medir la ruta completa en Alta con el reloj del navegador.
 - **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento.
 - **Avenida completa**. `npm run litoral` amplía el recorrido de la Ratlla hasta el extremo norte de Ferrandis Salvador. Sigue el carril derecho al entrar en el tramo de doble sentido y el centro de los de sentido único. La comparación de los dos motores a lo largo de 4,46 km se ejecuta en Pages.
 - `npm run guiado` recorre ambos tramos con cada coche y los dos motores, a frecuencias de 30, 60, 90 y 144 Hz. Prueba las paradas, el aparcamiento y la salida a pie.
@@ -444,7 +481,7 @@ Las siguientes vistas de calle se consultaron con fecha de captura de **noviembr
 
 El [Pirulí marca el extremo sur de la playa de Heliòpolis](https://www.castelloninformacion.com/wp-content/uploads/2022/09/Problemas-de-la-Playa-Heliopolis-de-Benicassim-_220825_151139.pdf#page=9). Su perfil, el remate, el emplazamiento exacto y los jardines de la rotonda son aproximados. La vegetación más allá del límite municipal ambienta el fondo.
 
-La escena del [Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) representa un verano ficticio. El [plan de servicios de playa de 2023, pág. 19](https://ayto.benicassim.es/wp-content/uploads/2023/05/20230512_actividades-temporada-de-playas.pdf#page=19) sitúa en esta zona una torre de vigilancia, un quiosco con terraza y alquiler náutico. El [Ayuntamiento describe las pasarelas desmontables de temporada](https://ayto.benicassim.es/playas/). La Sal, los rótulos, los colores y la distribución de las duchas y las ocho pasarelas son recreaciones.
+La escena del [Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) representa un verano ficticio. El [plan de servicios de playa de 2023, pág. 19](https://ayto.benicassim.es/wp-content/uploads/2023/05/20230512_actividades-temporada-de-playas.pdf#page=19) sitúa en esta zona una torre de vigilancia, un quiosco con terraza y alquiler náutico. El [Ayuntamiento describe las pasarelas desmontables de temporada](https://ayto.benicassim.es/playas/). El quiosco, los rótulos, los colores y la distribución de las duchas y las ocho pasarelas son recreaciones.
 
 Para comparar la entrega con `3c87fb7`, copia `src/trips.js` y `src/streets.js` de la nueva edición en una copia de la anterior antes de compilarla. Así se aplican las mismas posiciones, cámaras y horas en ambas versiones. En la edición actual, ejecuta el siguiente comando.
 
@@ -514,7 +551,7 @@ Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye l
 
 1. Pulsa **T** y elige Villa Elisa. Camina por Pilar Coloma con las flechas o WASD. Mantén Mayús para correr y arrastra el ratón para mirar hacia las villas o el mar.
 2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
-3. Pulsa **M** para elegir entre 25 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
+3. Pulsa **M** para elegir entre 26 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
 
 ## Carretera del Desert
 

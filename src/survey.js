@@ -66,6 +66,7 @@ export function survey(map){
  const promenade=promenadeGround(map,obstacles,parked),coastMarks=coastCrossings(map)
  const inland=inlandPlan(map,obstacles,parked),{terrers}=inland
  function pavement([px,z]){
+   if(z>4392&&map.airfield)return map.airfield.pavement([px,z])
    if(z<lo)return inland.northPavement(px,z)
    if(inPromenade(px,z))return promenade([px,z])
    if(inTerrers(px,z))return terrers.paved(px,z)
@@ -121,6 +122,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const torreon=torreonPlan(map,obstacles)
  const corte=cortePlan(map,obstacles,parked)
  const villas=villasPlan(map,obstacles)
+ if(map.airfield)parked.push(...map.airfield.parked)
  const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]

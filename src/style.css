@@ -52,8 +52,8 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 .shopChoice{display:flex;gap:3px;min-width:0}
 #stops .shopChoice button[data-vista]{flex:1;min-width:0;border-radius:12px 4px 4px 12px}
 #stops .shopChoice i{display:none}
-#stops [data-gps]{display:grid;place-items:center;text-align:center;background:#215b59;color:#cdf8e8;min-width:48px;font-size:12px;border-radius:4px 12px 12px 4px}
-#stops [data-gps]:hover,#stops [data-gps]:focus-visible{background:#317b70}
+#stops :is([data-gps],#airportGPS){display:grid;place-items:center;text-align:center;background:#215b59;color:#cdf8e8;min-width:48px;font-size:12px;border-radius:4px 12px 12px 4px}
+#stops :is([data-gps],#airportGPS):hover,#stops :is([data-gps],#airportGPS):focus-visible{background:#317b70}
 #stops span{overflow-wrap:anywhere;min-width:0}
 #stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #stops button{display:flex;gap:10px;align-items:center;text-align:left;padding:14px 11px;border:1px solid #ffffff0f}
@@ -457,4 +457,39 @@ body.shooting{--fh:min(calc(100dvh - 180px),calc((100vw - 32px)/1.5));--fw:calc(
  #testForm .testButtons{gap:6px;margin-top:8px}
  #testForm button{padding:9px 8px;font-size:13px}
  #testSave:not([hidden]){width:auto}
+}
+
+/* Flight uses the existing controls in the same positions. */
+.flying #objective{border-color:#88dacc6e;max-width:327px}
+.flying #task{display:block;color:#f2f6ec;max-width:100%}
+.flying #jobName{font-size:19px;line-height:1.13}
+.flying #lap{display:block;font-variant-numeric:tabular-nums;font-size:12px;color:#90e6d9;margin-bottom:5px}
+.flying #meters,.flying #gear{color:#90e6d9;font-variant-numeric:tabular-nums;letter-spacing:.07em}
+.flying #progress{background:#74dfcf}
+.flying #tip,.flying #help{display:none}
+.flying #touch #exit{font-size:11px}
+@media(min-width:931px) and (pointer:fine){.flying #speak{bottom:auto;left:auto;right:var(--edge);top:calc(var(--edge) + 71px);transform:none}body:has(#perf:not([hidden])) .flying #speak{top:calc(var(--edge) + 200px)}}
+@media(max-width:620px),(max-height:530px){
+ .flying #jobName{font-size:15px}.flying #task,.flying #lap{font-size:11px;line-height:1.18}
+ .flying #speak{font-size:12px;padding:9px 13px}
+}
+@media(max-height:460px){
+ .flying #objective{width:min(193px,34vw)}
+ .flying #lap{font-size:10px;margin-bottom:3px}
+ .flying #jobName{font-size:14px}
+ .flying #speak{bottom:76px}
+}
+@media(max-width:370px){.flying #touch #exit{font-size:9px}}
+
+#mapGrid #full{width:min(100%,43vh);height:auto;aspect-ratio:540/700;margin:0 auto}
+@media(max-width:930px) and (min-height:551px){
+ #mapGrid #full{width:min(100%,28vh)}
+}
+@media(max-height:550px) and (min-width:500px){
+ #map{padding:9px 14px}
+ #mapGrid{grid-template-columns:min(30vw,42vh) minmax(0,1fr);gap:10px}
+ #mapGrid #full{max-width:none;width:min(100%,42vh)}
+ #mapGrid #places{max-height:30vh;margin:5px 0}
+ #mapGrid #places button,#mapGrid button{font-size:12px;padding:8px 7px}
+ #mapGrid p{font-size:12px;line-height:1.26}
 }

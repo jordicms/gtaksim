@@ -34,6 +34,11 @@ import {residential} from './residential.js'
 import {vegetation,umbrella} from './botany.js'
 import {residency} from './residency.js'
 import {finishes} from './finishes.js'
+import {serradal} from './serradal.js'
+import {outerBlocks} from './horizon.js'
+import {longView} from './longView.js'
+import {marjaleria} from './marjaleria.js'
+import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
@@ -60,6 +65,7 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Bolardo.name='Bolardo'
   for(const name of ['Banco','Papelera','Boreal','Bolardo'])props[name].userData.furniture=options.furniture
   const plants=vegetation(),soil=soilMap()
+  const farView=longView(map,soil,options.small)
   props.Pino=umbrella(plants.Pino,soil)
   const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
@@ -144,6 +150,10 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   boat(726,3479,.23,1.07)
   boat(698,3326,.86,.92)
+  if(map.airfield)for(let i=0;i<11;i++){
+    const z=4360+i*217
+    boat(edge(z)+118+67*Math.sin(i*3.47),z,1.32*i,.93+.14*Math.cos(i))
+  }
   fleet.flush()
   // The mapped spur at the Bassot was drawn as a finger of bare sand.
   const stoneRng=random(907)
@@ -172,7 +182,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   const corridor=height.corridor
   for(const road of map.roads){
-    if(corridor?.route.has(road))continue
+    if(road.coastal||corridor?.route.has(road))continue
     const {w,p,walk}=road,kind=town&&(pavedLane(road)?'shared':streetType(road))
     const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
@@ -309,6 +319,11 @@ export function buildWorld(scene,map,height,props,options={}){
   corteView(shoreView)
   torreonView({...shoreView,gravel})
   coast({...shoreView,gravel})
+  if(map.airfield){
+    serradal({...shoreView,gravel})
+    pinar({...shoreView,gravel})
+    marjaleria(shoreView)
+  }
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)
@@ -338,7 +353,7 @@ export function buildWorld(scene,map,height,props,options={}){
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)
     if(land.p.length)land.paint(root,groundMap)
-  },zones)
+  },zones,!!map.airfield)
   for(let j=0;j<3;j++)pine(-8,-12-j*4,5+rng()*2)
   const flat=new Surface()
   for(const p of map.parks)for(const tri of T.ShapeUtils.triangulateShape(p.map(a=>new T.Vector2(...a)),[])){
@@ -350,12 +365,24 @@ export function buildWorld(scene,map,height,props,options={}){
   if(map.grid){
     const landform=new Surface()
     function point(x,z){
-      return [x,height(x,z)-7,z]
+      const h=height(x,z)
+      return [x,h-(map.airfield&&z>4610&&x>480&&h<4?1.17:7),z]
     }
-    for(let x=-9000;x<2000;x+=50)for(let z=-7000;z<6400;z+=50){
+    for(let x=-9000;x<(map.airfield?3100:2000);x+=50)for(let z=-7000;z<(map.airfield?8200:6400);z+=50){
       if(x>edge(z)-24)continue
       const a=point(x,z),b=point(x+50,z),c=point(x+50,z+50),d=point(x,z+50)
       landform.quad(a,d,c,b,a[1]>350?'#879387':'#588276')
+    }
+    if(map.airfield){
+      // Low-detail coast beyond the flying limits. This also covers the
+      // lower part of a portrait camera when turning over the marjal.
+      for(const [z,end] of [[8200,18200],[-7000,-18000]]){
+        const edgeX=Math.floor((edge(z)-24)/50)*50+50
+        for(let x=-9000;x<edgeX;x+=50){
+          const a=point(x,z),b=point(x+50,z)
+          landform.quad(a,b,[x+50,-3,end],[x,-3,end],'#588276')
+        }
+      }
     }
     mountains=landform.flush(scene)
     mountains.material.onBeforeCompile=shader=>landscape(shader,soil,true)
@@ -392,7 +419,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const lampMat=new T.MeshBasicMaterial({color:'#fff3ae'})
   const localLights=lights.length
-  for(const r of map.roads)if(!r.walk&&r.w>=6&&!(town&&streetType(r))){
+  for(const r of map.roads)if(!r.walk&&!r.coastal&&r.w>=6&&!(town&&streetType(r))){
     for(let i=1;i<r.p.length;i++){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
       if(map.street&&isSection(r,a,b))continue
@@ -442,5 +469,6 @@ export function buildWorld(scene,map,height,props,options={}){
   flat.flush(scene)
   promenade.flush();batch.flush()
   const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)
-  return {environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
+  const horizon=outerBlocks(scene,volumes,height,edge,stream)
+  return {horizon,farView,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

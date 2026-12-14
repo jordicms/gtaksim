@@ -12,22 +12,32 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 2 · Rendimiento | Recorridos largos, carga por sectores y [comparación de motores](README.md#medir-este-dispositivo) con informe local. | Medir en teléfonos físicos y contrastar el consumo durante varias vueltas. | 10 |
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
-| 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
+| 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
 | 6 · Casco urbano | Callejero de 66 calles y plazas, [488 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
-| 10 · Mundo abierto | [Garaje](README.md#garaje), interacción a pie, mobiliario, cambios de hora y averías. | Ampliar las interacciones del paseo libre y las reacciones de otros personajes. | 7, 8, 9 |
+| 10 · Mundo abierto | [Garaje](README.md#garaje), [avioneta](README.md#pilotar-la-avioneta), interacción a pie, mobiliario, cambios de hora y averías. | Ampliar las interacciones del paseo libre y las reacciones de otros personajes. | 7, 8, 9 |
 
 **Validación de cada entrega.** El área técnica 1, repositorio, se aplica a todas las prioridades. Consulta [cómo repetir las pruebas y publicar](#repetir-y-publicar), los [criterios técnicos](#objetivos-por-área) y los [límites de la recreación](#cobertura-pendiente).
 
 ### Orden actual de trabajo
 
 1. **Fachadas y comercios.** Primera revisión disponible en la iteración 16. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
-2. **De la Ratlla al aeródromo del Pinar.** Continuar la costa en línea recta y mantener un único acceso desde Benicàssim por ese paseo. Llegar a pie o en coche, acercarse a una avioneta, despegar y volver a tierra.
+2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 17 · Del Serradal al aeroclub · 14 de diciembre de 2026
+
+[Conducir](https://jordicms.github.io/gtaksim/index.html?vista=aeroclub) o [seguir la ruta guiada](https://jordicms.github.io/gtaksim/index.html?ruta=aeroclub) desde la Ratlla. Al llegar, elige **Caminar hasta la avioneta** y **Subir a la avioneta**. **W** inicia la salida asistida y **G** el vuelo guiado. [Mandos, regreso y referencias](README.md#de-la-ratlla-al-aeródromo-del-grau).
+
+- La recta del litoral añade 1,71 km y un único acceso desde Benicàssim. Tiene carril bici, mediana con palmeras, aceras, marquesinas, pasos de playa y un aparcamiento. El mapa incluye un destino nuevo y Viajes suma 632 entradas. Al seleccionar el aeroclub se conserva el recorrido por la costa.
+- El avión de ala alta tiene hélice, tren de aterrizaje, instrumentos y vista de cabina. El vuelo libre permite variar altura, velocidad y rumbo. La ruta guiada pasa por 16 puntos y vuelve por el casco urbano. El regreso asistido termina junto al camino de entrada. El helicóptero del helipuerto es decorativo.
+- Se han modelado los hangares, las plataformas y los caminos de rodaje. Para el paisaje aéreo se añaden 5.054 volúmenes de edificación, 1.135 piscinas y 3.841 contornos de parcela de la Marjaleria. El fondo se dibuja a menor resolución que el terreno cercano.
+- Las pruebas recorren la recta con los cuatro coches, comprueban las llegadas a pie, pilotan la avioneta y regresan al coche. Se comprueba la continuidad de los giros y el margen sobre el relieve en los regresos.
+- `npm run pages` pasó las 270 pruebas y verificó los 440 sectores. El trayecto al aeroclub se completó en Chrome de escritorio en Alta y en el HTML sin conexión con mandos táctiles emulados en Eco y Cenital. La prueba incluye vuelta al coche.
 
 ## Iteración 16 · Fachadas y comercio local · 14 de diciembre de 2026
 

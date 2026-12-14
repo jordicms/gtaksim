@@ -89,6 +89,7 @@ export const trips=[
  {id:'velas',name:'Veleros de Voramar',detail:'Tres catamaranes en la arena',site:2,walk:[-31.71,-1427.5],look:0.45,time:762},
  {id:'playa-voramar',name:'Playa de Voramar',detail:'Última pasarela y bajada a la arena',site:2,walk:[-22.9,-1651.3],look:1.41,time:553},
  {id:'voramar',name:'Hotel Voramar',detail:'Explanada y terraza del hotel',visit:4},
+ {id:'aeroclub',name:'Aeroclub del Grau',detail:'Desde la Ratlla · 1,71 km recto hasta la avioneta',airport:true,alias:'aeropuerto aeródromo El Pinar Grao de Castellón avión pilotar volar vuelo helicóptero Gurugú',time:635},
  ...streets,
  ...commerce
 ]
@@ -120,7 +121,7 @@ export const tripGroups={
  Calles:streets.map(t=>t.id),
  ...Object.fromEntries(['Comer','Tiendas','Servicios'].map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
- Costa:['mohino','heliopolis',
+ Costa:['mohino','heliopolis','aeroclub',
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
    'parada','bassot','playa-bassot','tasio',
    'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis',
@@ -154,6 +155,12 @@ export function walkingPlace(p,current){
  return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
 }
 export function jump(s,t){
+ if(t.airport){
+   s.free();s.time=t.time
+   s.travel(s.airIndex??s.net.snap([909.1,4393.4],true,true))
+   if(s.hasAirport)s.free(s.airIndex)
+   return
+ }
  if(t.visit!=null){s.visit(t.visit);return}
  const pt=t.point?s.net.snap(t.point,true,true):t.site
  s.free();s.time=t.time;s.travel(pt)

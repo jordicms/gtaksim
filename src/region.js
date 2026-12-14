@@ -12,7 +12,7 @@ import * as T from 'three'
 import {Batch,box,tube,ball,Surface} from './art.js'
 import {dist,random,collides,segment} from './geo.js'
 import {SIZE} from './stream.js'
-const green={lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
+export const green={airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 function terrainFog(shader){
@@ -25,7 +25,7 @@ function terrainFog(shader){
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
  const {villas,corte}=map.street||map.inland||{}
- const manual=(x,z)=>detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const manual=(x,z)=>map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -37,8 +37,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  function cover(p,padding,callback){
   const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
   const x1=Math.min(...xs),x2=Math.max(...xs),z1=Math.min(...zs),z2=Math.max(...zs)
-  for(let i=Math.max(-36,Math.floor((x1-padding)/SIZE));i<=Math.min(10,Math.floor((x2+padding)/SIZE));i++)
-  for(let j=Math.max(-24,Math.floor((z1-padding)/SIZE));j<=Math.min(32,Math.floor((z2+padding)/SIZE));j++)callback(get(i,j),x1,x2,z1,z2)
+  for(let i=Math.max(-36,Math.floor((x1-padding)/SIZE));i<=Math.min(17,Math.floor((x2+padding)/SIZE));i++)
+  for(let j=Math.max(-24,Math.floor((z1-padding)/SIZE));j<=Math.min(45,Math.floor((z2+padding)/SIZE));j++)callback(get(i,j),x1,x2,z1,z2)
  }
  for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[])])if(green[k])cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)

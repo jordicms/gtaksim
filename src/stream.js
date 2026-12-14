@@ -7,6 +7,7 @@ export const ranges={
  high:{draw:450,load:545,keep:645,detail:165},
  eco:{draw:260,load:335,keep:415,detail:95}
 }
+export const airborne={high:{draw:628,load:727,keep:790,detail:56},eco:{draw:425,load:519,keep:568,detail:37}}
 const key=(x,z)=>x+','+z
 export function indexBlocks(buildings){
  const cells=new Map()
@@ -19,7 +20,7 @@ export function indexBlocks(buildings){
  }
  return {cells,reach}
 }
-export function blockStream(scene,buildings,build,zones){
+export function blockStream(scene,buildings,build,zones,south=false){
  const {cells,reach}=indexBlocks(buildings)
  const live=new Map()
  let lastX=Infinity,lastZ=Infinity,quality,queue=[],created=0,released=0
@@ -47,7 +48,7 @@ export function blockStream(scene,buildings,build,zones){
        if(live.has(id))continue
        const group=cells.get(id)||[]
        const c={id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
-       if(!group.length&&(c.right<=-6210||c.left>1710||c.bottom<=-4230||c.top>=5670))continue
+       if(!group.length&&(c.right<=-6210||c.left>(south?3060:1710)||c.bottom<=-4230||c.top>=(south?8100:5670)))continue
        for(const b of group)for(const [u,v] of b.p){
          c.left=Math.min(c.left,u);c.top=Math.min(c.top,v)
          c.right=Math.max(c.right,u);c.bottom=Math.max(c.bottom,v)
@@ -58,11 +59,12 @@ export function blockStream(scene,buildings,build,zones){
    }
    queue.sort((a,b)=>a.d-b.d)
  }
- function update(x,z,high,time=0){
-   const r=high?ranges.high:ranges.eco
-   if(high!==quality||Math.hypot(x-lastX,z-lastZ)>24){
+ function update(x,z,high,time=0,inFlight=false){
+   const config=inFlight?airborne:ranges
+   const r=high?config.high:config.eco
+   if(r!==quality||Math.hypot(x-lastX,z-lastZ)>24){
      schedule(x,z,r)
-     lastX=x;lastZ=z;quality=high
+     lastX=x;lastZ=z;quality=r
    }
    // Spawn and fast travel need a complete foreground on the first frame.
    const deadline=performance.now()+2.1
@@ -117,5 +119,9 @@ export function blockStream(scene,buildings,build,zones){
    return {resident,blocks:live.size,queued:queue.length,created,released,...zones?.stats()}
  }
  function dispose(){for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
- return {update,stats,reflections,dispose}
+ const shown=id=>{
+   const cell=live.get(id)
+   return !!cell?.root.visible&&!!cell.work?.installed()
+ }
+ return {update,stats,reflections,dispose,shown}
 }

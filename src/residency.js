@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,box} from './art.js'
 import {recipe,STRIDE} from './blocks.js'
+import {distantFronts} from './horizon.js'
 import {jobs} from './jobs.js'
 import {localFiles} from './files.js'
 
@@ -34,6 +35,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
        if(!data)continue
        const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
          new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:name==='shops'?shopMap:wallMap,roughness:.88})
+       if(far)mat.onBeforeCompile=distantFronts
        if(name==='skin')mat.onBeforeCompile=materials.building
        if(name==='town')mat.onBeforeCompile=materials.town
        if(name==='shops')mat.onBeforeCompile=materials.retail
@@ -86,7 +88,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      detailJob?.abort()
      states.delete(state)
    }
-   return {update,retire}
+   return {update,retire,installed:()=>parts.length>0}
  }
  function stats(){
    const lod=[0,0,0]

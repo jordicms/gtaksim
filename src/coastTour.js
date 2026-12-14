@@ -1,3 +1,4 @@
+import {beachPoint,coastLength,gateWalk} from './airfield.js'
 import {visits} from './visits.js'
 import {dist,segment,diff,yaw,move} from './geo.js'
 import {itinerary} from './coastRoute.js'
@@ -56,13 +57,42 @@ export function scenicAngle(p,heading){
 
 const manual=keys=>keys.up||keys.down||keys.right||keys.left||keys.brake
 
-export function startTour(s,map,walk=false,continuing=false){
- const route=itinerary(map),path=walk?route.foot:route.car,landmarks=walk?promenade:places
+// The game has a single road into the airport. Even the guided tour
+// begins at its northern end, then uses the normal driving controls.
+const toGrau=[
+ [4393,'La Ratlla','Sigue la costa hacia el Grau de Castelló.'],
+ [4670,'El Serradal','Las dunas quedan al otro lado del carril bici.'],
+ [5290,'Camino del Grau','A la izquierda se abre la playa del Gurugú.'],
+ [5730,'El Pinar','Al final de la recta te espera la avioneta.']
+]
+const toPlane=[[5955,'Aeròdrom del Pinar','Cruza la verja y acércate al ala de la avioneta.']]
+export function startTour(s,map,walk=false,continuing=false,airport=false){
+ const parking=airport==='parking'
+ const walkBack=parking&&s.airReturn
+ if(parking){
+   s.airReturn=null
+   s.angle=yaw(s.foot,walkBack[1])
+ }else if(airport){
+   if(walk){
+     if(!s.goal?.airfield)s.free(map.airfield.index)
+     if(!s.foot)s.toggle()
+     if(!s.foot)return null
+     s.angle=yaw(s.foot,gateWalk[1])
+   }else{
+     s.time=635
+     s.free()
+     s.travel(map.airfield.index)
+   }
+   s.free(map.airfield.index)
+ }
+ const route=airport?null:itinerary(map)
+ const path=parking?walkBack:airport?(walk?[s.foot,...gateWalk.slice(1)]:[s.car,beachPoint(coastLength,1.584)]):walk?route.foot:route.car
+ const landmarks=parking?[[0,'Al aparcamiento','Vuelve al coche por el camino del aeroclub.']]:airport?(walk?toPlane:toGrau):walk?promenade:places
  const metres=[0]
  for(let i=1;i<path.length;i++)metres.push(metres[i-1]+dist(path[i-1],path[i]))
  const total=metres.at(-1)
- s.free()
- if(!continuing){
+ if(!airport)s.free()
+ if(!continuing&&!airport){
    s.time=walk?763:462
    if(walk){
      s.travel(s.net.snap(route.car.at(-1),true,true))
@@ -73,7 +103,7 @@ export function startTour(s,map,walk=false,continuing=false){
      s.travel({p:path[0],e,yaw:yaw(path[0],path[1])})
    }
  }
- if(walk){
+ if(walk&&!airport){
    s.physics.clear()
    s.parkAngle=s.angle
    s.foot=move(s.car,s.parkAngle,0,2.2)
@@ -83,11 +113,11 @@ export function startTour(s,map,walk=false,continuing=false){
  s.steer=s.skid=s.yawKick=s.speed=0
  let i=0,place=0,stuck=0
  const cruise={
-   walk,running:false,total,metres:0,elapsed:0,paused:false,error:0,
+   airport:!!airport,parking,walk,running:false,total,metres:0,elapsed:0,paused:false,error:0,
    get index(){return place},
    get label(){return landmarks[place][1]},
    get note(){return landmarks[place][2]},
-   get id(){return walk?'villas':'costa'},
+   get id(){return airport?'aeroclub':walk?'villas':'costa'},
    pause(){cruise.paused=!cruise.paused},
    cancel(){
      if(s.tour!==cruise)return
@@ -105,14 +135,14 @@ export function startTour(s,map,walk=false,continuing=false){
      stuck=travelled>cruise.metres+.001?0:stuck+dt
      cruise.metres=Math.max(travelled,cruise.metres)
      cruise.error=Math.max(q.d,cruise.error)
-     while(place<landmarks.length-1&&p[1]<=landmarks[place+1][0])place++
-     if(q.d>1.8||stuck>2.8||s.damage>0){
+     while(place<landmarks.length-1&&(airport?p[1]>=landmarks[place+1][0]:p[1]<=landmarks[place+1][0]))place++
+     if(q.d>1.8||stuck>2.8||(!walk&&s.damage>0)){
        cruise.cancel()
        return {brake:true}
      }
      const left=dist(p,path.at(-1))
      if(left<(walk?.5:.33))return {brake:true}
-     if(!walk)return steer(s,path,i,q,Math.min(12,Math.sqrt(Math.max(0,left-.21)*6.13)))
+     if(!walk)return steer(s,path,i,q,Math.min(airport?19:12,Math.sqrt(Math.max(0,left-.21)*6.13)))
      const aim=ahead(path,i,q,2.1)
      const error=diff(yaw(s.foot,aim),s.angle)-s.steer*.22
      return {up:true,right:error>.016,left:error<-.016,run:cruise.running||keys.run}

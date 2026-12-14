@@ -1,19 +1,31 @@
+import {airport,planeStand,standAngle,stripStart,stripEnd,gateWalk,runwayPoint} from './airfield.js'
 import {dist,lineX,bearing} from './geo.js'
 import {stopsIn,venues} from './venues.js'
 import {cos,sin,PI} from './sim.js'
 export function radar(map,s){
  const layer=document.createElement('canvas'),g=layer.getContext('2d')
- const left=-6040,top=-4050,w=7540,h=9460,ratio=.42
+ const left=-6040,top=-4050,w=map.airfield?9270:7540,h=map.airfield?11680:9460,ratio=map.airfield?.33:.42
  layer.width=Math.ceil(w*ratio);layer.height=Math.ceil(h*ratio);g.scale(ratio,ratio)
  const path=(g,p)=>{g.beginPath();for(const pt of p)g.lineTo(...pt)}
  const fill=(g,p,col)=>{path(g,p);g.fillStyle=col;g.fill()}
  const stroke=(g,p,col,width)=>{path(g,p);g.strokeStyle=col;g.lineWidth=width;g.stroke()}
  const dot=(g,p,r,c)=>{g.beginPath();g.arc(...p,r,0,2*PI);g.fillStyle=c;g.fill()}
  g.translate(-left,-top);g.fillStyle='#455a54';g.fillRect(left,top,w,h)
- for(const [offset,c] of [[-25,'#d7c592'],[0,'#1b8396']])fill(g,[[1400,top],...map.shore.map(([x,z])=>[x+offset,z]),[1600,top+h]],c)
+ for(const [offset,c] of [[-25,'#d7c592'],[0,'#1b8396']])fill(g,[[left+w+800,top],...map.shore.map(([x,z])=>[x+offset,z]),[left+w+800,top+h+600]],c)
+ const planeIcon=[[0,-23],[3,-17],[3,-6],[21,1],[21,5],[3,2],[2,14],[8,18],[8,20],[0,19],[-8,20],[-8,18],[-2,14],[-3,2],[-21,5],[-21,1],[-3,-6],[-3,-17],[0,-23]]
+ if(map.airfield){
+   fill(g,airport.aerodrome[0][1],'#809559')
+   for(const [,p] of airport.apron)fill(g,p,'#bab9af')
+   for(const [,p] of airport.taxiway)stroke(g,p,'#e1d8b7',7)
+   for(const [,p] of [...airport.hangar,...airport.cabins])fill(g,p,'#23343e')
+   stroke(g,[stripStart,stripEnd],'#313c43',28)
+   for(let j=40;j<851;j+=38)stroke(g,[runwayPoint(j),runwayPoint(j+18)],'#fffbda',2.2)
+   stroke(g,gateWalk,'#e6d3ac',5)
+ }
  if(map.boundary)stroke(g,map.boundary,'#f3c679',6)
  for(const [kind,p] of map.surfaces||[])if(/forest|wood|orchard|park|garden/.test(kind))fill(g,p,'#38674d')
  for(const p of map.parks)fill(g,p,'#759d60')
+ if(map.airfield)for(const {p} of map.airfield.rural)fill(g,p,'#314442')
  for(const {p} of map.buildings)fill(g,p,'#23343e')
  for(const p of map.pools)fill(g,p,'#488fa3')
  for(const {walk,p,w} of map.roads)stroke(g,p,walk?'#928e7d':'#e6e3d3',walk?2:Math.max(5,w))
@@ -56,13 +68,45 @@ export function radar(map,s){
  }
  function draw(canvas,full=false,chosen=-1,flat=false){
   const c=canvas.getContext('2d'),[x,z]=s.player(),a=full?0:s.angle
-  const W=canvas.width,H=canvas.height,k=full?Math.min(W/w,H/h):flat?Math.min(W,H)/126:1.86
+  const W=canvas.width,H=canvas.height
+  const flightScale=s.flight?1+Math.min(11,s.flight.h/11):1
+  const k=full?Math.min(W/w,H/h):(flat?Math.min(W,H)/126:1.86)/flightScale
   if(s.room&&!full)return plan(c,W,H,flat)
   c.save();c.fillStyle='#1b3842';c.fillRect(0,0,W,H)
   c.translate(W/2,H*(flat?.66:.5));c.rotate(-a);c.scale(k,k)
   c.translate(...(full?[-left-w/2,-top-h/2]:[-x,-z]))
   c.drawImage(layer,left,top,w,h)
   c.lineCap=c.lineJoin='round'
+  if(map.airfield&&flat&&z>4180){
+    // Redraw at player scale. A scaled copy of the overview would smear
+    // individual taxi markings and the last few metres of the walkway.
+    fill(c,airport.aerodrome[0][1],'#809559')
+    for(const [,p] of airport.apron)fill(c,p,'#bab9af')
+    for(const [,p] of airport.taxiway){
+      stroke(c,p,'#485359',6)
+      stroke(c,p,'#f9c550',.39)
+    }
+    for(const [,p] of [...airport.hangar,...airport.cabins])fill(c,p,'#293c42')
+    stroke(c,[stripStart,stripEnd],'#313c43',27)
+    for(let j=40;j<851;j+=38)stroke(c,[runwayPoint(j),runwayPoint(j+18)],'#fffbda',1.19)
+    for(const r of [-12.4,12.4])stroke(c,[runwayPoint(0,r),runwayPoint(885,r)],'#f5f0d7',.51)
+    stroke(c,map.airfield.road.p,'#525755',7.23)
+    dot(c,gateWalk[0],15.3,'#454e51')
+    stroke(c,gateWalk,'#e6d3ac',4.4)
+    for(const [,q] of airport.helipad)if(q.length>1){
+      fill(c,q,'#a9b5b1');stroke(c,[...q,q[0]],'#ffffff',.5)
+    }
+  }
+  if(map.airfield&&!s.flight&&!full&&dist([x,z],planeStand)<180){
+    c.save();c.translate(...planeStand);c.rotate(standAngle);c.scale(.7/k,.7/k)
+    stroke(c,planeIcon,'#092832',5);fill(c,planeIcon,'#fff6ca');c.restore()
+  }
+  if(s.flight&&['cruise','outgoing','home'].includes(s.flight.mode)){
+    const {path,progress}=s.flight,points=[]
+    for(let d=progress;d<path.length;d+=22)points.push(path.at(d).p)
+    points.push(path.at(path.length).p)
+    c.save();c.setLineDash([12/k,9/k]);stroke(c,points,'#ffec92',3/k);c.restore()
+  }
   if(s.route.length){
    stroke(c,s.route,'#604536',12/k);stroke(c,s.route,'#ffda56',7/k)
   }
@@ -103,7 +147,7 @@ export function radar(map,s){
    dot(c,s.race.ghost.p,8/k,'#54ffdb')
   }
   c.translate(x,z);c.rotate(s.angle);c.scale(1/k,1/k)
-  const arrow=[[0,-23],[15,17],[0,10],[-15,17],[0,-23]]
+  const arrow=s.flight?planeIcon:[[0,-23],[15,17],[0,10],[-15,17],[0,-23]]
   stroke(c,arrow,'#102533',7);fill(c,arrow,flat?'#ff883e':'#fff');c.restore()
   if(!flat){
    const t=-bearing-a
@@ -112,10 +156,11 @@ export function radar(map,s){
    if(full){c.save();c.translate(32,65);c.rotate(t);fill(c,[[0,-15],[8,9],[0,5],[-8,9]],'white');c.restore()}
   }
  }
+ const sheetHeight=map.airfield?700:950
  function select(u,v){
-   const p=[left+w/2+(u-.5)*540/Math.min(540/w,950/h),top+h/2+(v-.5)*950/Math.min(540/w,950/h)]
+   const p=[left+w/2+(u-.5)*540/Math.min(540/w,sheetHeight/h),top+h/2+(v-.5)*sheetHeight/Math.min(540/w,sheetHeight/h)]
    const id=map.sites.reduce((best,[,q],i)=>dist(p,q)<dist(p,map.sites[best][1])?i:best,0)
-   if(dist(p,map.sites[id][1])*Math.min(540/w,950/h)<=13)return id
+   if(dist(p,map.sites[id][1])*Math.min(540/w,sheetHeight/h)<=13)return id
    const goal=s.net.snap(p,true,true)
    return {...goal,label:goal.e.r.name||'Punto del mapa'}
  }

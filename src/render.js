@@ -1,3 +1,5 @@
+import {airborne} from './stream.js'
+import {aircraftView} from './aircraft.js'
 import {opticsAngles} from './photos.js'
 import {effects,skidMarks} from './impactView.js'
 import {rearView} from './mirrors.js'
@@ -29,6 +31,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
  const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const aircraft=map.airfield?aircraftView(scene,height):null
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
  scene.add(fleet.root)
@@ -103,14 +106,21 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function draw(dt,mode,orbit,lift){
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
-   world.stream.update(...p,range>300,s.time)
+   const flying=s.flight,highFlight=!!flying&&flying.h>26
+   world.stream.update(...p,range>300,s.time,highFlight)
    const ground=height(...p)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
    updateSky(atmosphere,h,light,s.t)
-   sunlight(atmosphere,sun,fill,p[0],ground,p[1])
+   sunlight(atmosphere,sun,fill,p[0],flying?flying.h:ground,p[1])
+   aircraft?.update(s,dt,mode)
    const mountains=T.MathUtils.smoothstep(ground,38,132)
-   scene.fog.density=(range<300?.0056:.00345)*(1.-.56*mountains)
+   const air=flying?T.MathUtils.smoothstep(flying.h,1,44):0
+   world.horizon(flying,range>300)
+   world.farView(flying,(range>300?airborne.high:airborne.eco).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
+   const coastHaze=map.airfield?T.MathUtils.smoothstep(p[1],5200,5950):0
+   const density=(range<300?.0056:.00345)*(1.-.56*mountains)*(1.-coastHaze*.34)
+   scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
    const car=fleet.select(s)
    head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
@@ -127,7 +137,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    car.place(s.car,s.foot?s.parkAngle:a,height,pose)
    shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
    showRamp(s.lab?.engine&&s.lab.ramp)
-   actors(s,dt,range>300,first);impacts(s,inside)
+   actors(s,dt,range>300,first||!!flying);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
    rack.position.y=s.vehicle.roof+.02
@@ -135,11 +145,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    race(s)
    const lens=s.photos.lens,shot=lens&&opticsAngles(lens)
    const marker=s.foot&&s.goal?.trail?s.goal.walk:s.goal?.p
-   goal.visible=!!marker&&!lens&&!s.race&&dist(p,marker)<260
+   goal.visible=!!marker&&!lens&&!s.race&&dist(p,marker)<260&&(!s.goal.airfield||!s.tour&&dist(p,marker)>(s.foot?5.9:14))
    if(goal.visible){
      goal.position.set(marker[0],height(...marker),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
      const walking=s.foot&&(s.culture.active()||s.goal.trail)
-     goal.scale.setScalar(s.job===4||s.photos.active()?.54:walking?.28:1)
+     goal.scale.setScalar(s.goal.airfield?(walking?.19:.54):s.job===4||s.photos.active()?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
    }
    path.count=0
@@ -160,11 +170,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    heading+=diff(a,heading)*Math.min(1,dt*6.8)
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
-   const fov=shot?shot.fov:first?(camera.aspect<1?88:69):inside?76:59-17*inspect
+   const fov=flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?76:59-17*inspect
    if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
-   if(lens){
+   if(flying)aircraft.frame(camera,flying,mode,orbit,lift,heading)
+   else if(lens){
      const {look,height:h}=lens.subject
      camera.position.set(p[0],ground+1.79,p[1])
      camera.lookAt(look[0],height(...look)+h,look[1])
@@ -201,7 +212,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
    for(const m of culled){
      const q=m.boundingSphere||m.geometry.boundingSphere
-     m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range)
+     m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
      if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
    }
    for(const time of world.breezes)time.value=s.t

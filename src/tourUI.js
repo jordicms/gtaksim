@@ -28,11 +28,14 @@ export function tourControls(s,map,view,ui){
    if(!s.tour){meter=null;return}
    meter.frame(now,active,quality(),snapshot)
  }
- function begin(walk=false,continuing=false){
-   const tour=startTour(s,map,walk,continuing)
+ function begin(walk=false,continuing=false,airport=false){
+   const tour=startTour(s,map,walk,continuing,airport)
+   if(!tour)return
    meter=tourMeter(tour,s.vehicle.name)
    reset()
    share('ruta',tour.id)
+   if(tour.parking)return notice('De vuelta al aparcamiento')
+   if(airport)return notice(walk?'Caminando hacia la avioneta':'Recto al aeródromo · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
    notice(walk?'Rumbo a Voramar · '+(coarse?'Toca Correr para ir más rápido':'X para cambiar de ritmo'):
      'Ruta de la costa · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
  }
@@ -44,13 +47,34 @@ export function tourControls(s,map,view,ui){
  function pause(){
    if(!s.tour)return
    s.tour.pause()
-   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.foot?'Voramar':'el Torreón'))
+   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
  }
  s.onTourEnd=(tour,finished)=>{
    const report=finished&&meter?.finish(snapshot)
    meter=null
    share()
    if(!finished){notice('Paseo libre · Tienes el control');return}
+   if(tour.parking){
+     s.dialog={at:'tour',role:'A pie · '+Math.round(tour.total)+' m',name:'Junto al coche',
+       line:'Tu '+s.vehicle.name+' sigue donde lo dejaste. Puedes volver a Benicàssim por la costa.',
+       options:['Subir al coche','Seguir a pie'],resolve(choice){if(choice===0)s.toggle()}}
+     return
+   }
+   if(tour.airport){
+     s.dialog={
+       at:'tour',role:mode(tour)+' · '+(tour.walk?Math.round(tour.total)+' m':km(tour.total)),
+       name:tour.walk?'Avioneta lista':'Aeròdrom del Pinar',
+       line:tour.walk?'Entra en la cabina. El rodaje, el despegue y la vuelta a pista tienen asistencia. Puedes pilotar o elegir la visita guiada.':
+         'La avioneta está junto al helipuerto. Deja aquí el coche y sigue a pie por la entrada del aeroclub.',
+       options:tour.walk?['Subir a la avioneta','Paseo libre']:['Caminar hasta la avioneta','Bajar del coche','Seguir en coche'],
+       resolve(choice){
+         if(tour.walk){if(choice===0)s.toggle()}
+         else if(choice===0)begin(true,true,true)
+         else if(choice===1)s.toggle()
+       }
+     }
+     return
+   }
    if(report)saveReport(report)
    const detail=report&&new URLSearchParams(location.search).has('fps')&&label(report)
    const description=tour.walk?'Has llegado a Voramar. Puedes seguir por la playa o volver al coche.':
@@ -82,6 +106,7 @@ export function tourControls(s,map,view,ui){
    text('exit','Salir')
    get('exit').title='Terminar la ruta y tomar el control'
  }
+ if(map.airfield)button('guided','La Ratlla → Aeroclub',()=>begin(false,false,true),'En coche · 1,71 km · pilota la avioneta','Empezar').id='airTour'
  button('guided','La Ratlla → Torreón',()=>begin(),'En coche · 4,46 km · unos 6 min','Empezar').id='driveTour'
  button('guided','Torreón → Voramar',()=>begin(true),'A pie · 1,87 km · unos 8 min','Empezar').id='walkTour'
  get('tourRun').onclick=pace

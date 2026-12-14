@@ -33,8 +33,8 @@ function seasonal({at,local,letter,shadow}){
    b(c,-2.962,z,2.558,1.49,.09,.338,0,0,.219)
    b(c,-3.67,z,2.293,.068,.25,.337)
  }
- letter('La Sal',offset(bar,-2.328,0),2.86,2.93,.519,-half,teal)
- letter('La Sal',offset(bar,0,-2.788),2.764,2.13,.377,Math.PI,teal)
+ letter('Quiosc',offset(bar,-2.328,0),2.86,2.93,.519,-half,teal)
+ letter('Quiosc',offset(bar,0,-2.788),2.764,2.13,.377,Math.PI,teal)
  for(let i=0;i<4;i++){
    const z=-1.85+1.23*i
    vertical(-2.87,z,.86,ink)

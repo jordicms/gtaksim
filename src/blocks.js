@@ -163,12 +163,11 @@ export function skyline({group,seed}){
    const tint=wall[Math.floor(r()*wall.length)],top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
-     far.quad([a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint)
+     const bays=Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
+     far.quad([a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,Math.max(1,Math.round((top-foot)/3.1)))
    }
    const shade=roof[Math.floor(r()*roof.length)],verts=rings.flat().map(([x,z])=>[x,top,z])
-   for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors)))far.tri(verts[i],verts[j],verts[k],shade)
+   for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors)))far.tri(verts[i],verts[j],verts[k],shade,[[0,0],[0,0],[0,0]])
  }
- const tops=pack(far)
- if(tops)delete tops.uv
- return {tops}
+ return {tops:pack(far)}
 }
