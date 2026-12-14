@@ -93,19 +93,21 @@ function dashboard(spec,body,paint){
  block(wheel,steel,0,-.022,.025,.115,.008,.008)
  block(wheel,paint,0,.004,.026,.046,.017,.007)
  for(let i=0;i<11;i++)block(dash,i%4?on:amber,-.084+.0165*i,-.309,-.439,.009,.025+.018*Math.sin(i*1.1),.002)
+ const mirrors=[]
  for(const side of [-1,1]){
    block(dash,rubber,.829*side,-.501,-.044,.129,.563,2)
    block(dash,paint,.757*side,-.294,-.082,.021,.047,1.76)
    block(dash,rubber,.766*side,0,.24,.085,.614,.1)
-   block(dash,rubber,.94*side,-.16,-.76,.194,.117,.072)
-   block(dash,steel,.94*side,-.16,-.72,.18,.097,.012)
+   mirrors.push([block(dash,rubber,.94*side,-.16,-.76,.194,.117,.072),
+     block(dash,steel,.94*side,-.16,-.72,.18,.097,.012)])
    const r=block(dash,rubber,side*.728,-.016,(nose-.421)*.5,.063,Math.hypot(nose+.421,.622),.055)
    r.rotation.x=Math.atan2(-.421-nose,.622)
  }
  dash.visible=false;body.add(dash)
- return (inside,steer,speed)=>{
+ return (inside,steer,speed,detached)=>{
    dash.visible=inside
    if(!inside)return
+   mirrors.forEach((pair,i)=>{for(const m of pair)m.visible=(detached&(1<<(i+2)))===0})
    wheel.rotation.z=-steer*1.78
    dials[0].rotation.z=2.24-4.4*Math.abs(speed)/spec.limit
    dials[1].rotation.z=1.84-3.38*(Math.abs(speed)%8)/8
@@ -147,7 +149,7 @@ export function roadCar(models,spec){
    rear.emissiveIntensity=!s.foot&&s.braking?3:.27+.5*(1-day)
    front.emissiveIntensity=s.foot?.06:.62+(1-day)*1.9
    for(const mesh of outer)mesh.visible=!inside
-   deform(s);instruments(inside,turn,speed)
+   deform(s);instruments(inside,turn,speed,s.detached)
  }
  const target=new T.Vector3()
  function cockpit(camera,orbit,lift){

@@ -129,7 +129,13 @@ async function run(eco){
      assert.equal((await text('line')).includes('480 €'),index===0)
      console.log(name,'meta',index+1,timeLabel(end),'·',length.toFixed(2)+' m',await memory())
      records.push(end)
-     await key('2');await wait(200)
+     if(index){
+       await key('1');await wait(200)
+       for(let n=0;n<6;n++)await drive({up:true})
+       for(let n=0;n<18;n++)await drive({brake:true})
+       await drive({})
+       await photo('referencia-delante',true)
+     }else{await key('2');await wait(200)}
      await key('Escape')
      assert.ok((await text('cash')).includes('480'))
      assert.ok((await text('podium')).includes(timeLabel(end)))

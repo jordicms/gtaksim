@@ -26,7 +26,7 @@ export function showroom(renderer,cars){
      if(o.parent?.name==='Body'&&o.isMesh)o.visible=true
      if(o.material===car.paint)o.material=paint
      if(o.material===car.glass)o.material=glass
-     if(o.name==='Cabina'||o.name==='Bajos')o.visible=false
+     if(o.name==='Cabina'||o.name==='Espejos'||o.name==='Bajos')o.visible=false
      if(o.name==='Body'||o.name.startsWith('Steer_'))o.rotation.set(0,0,0)
    })
    stage.add(model)

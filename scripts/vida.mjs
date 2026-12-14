@@ -18,6 +18,7 @@ async function run(touch,flat=false){
  const page=await browser.newPage({viewport,isMobile:touch,hasTouch:touch,deviceScaleFactor:touch?2:1,acceptDownloads:false})
  const cdp=await page.context().newCDPSession(page)
  page.setDefaultTimeout(28000)
+ await page.clock.install()
  if(flat)await page.addInitScript(()=>{
    const original=HTMLCanvasElement.prototype.getContext
    HTMLCanvasElement.prototype.getContext=function(type,...args){
@@ -47,15 +48,20 @@ async function run(touch,flat=false){
    if(shots)await page.screenshot({path:shots+'/'+name+'-'+id+'.jpg',quality:92,style:clean?'#hud,#perf{visibility:hidden}':''})
  }
  async function held(key,dir,ms){
+   // The same key duration must work even when a test host drops frames.
+   const now=await page.evaluate(()=>Date.now())
+   await page.clock.pauseAt(new Date(now+1500))
    if(touch){
      const {x,y,width,height}=await page.locator('[data-key='+dir+']').boundingBox()
      const finger={x:x+width/2,y:y+height/2,id:1}
      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger]})
    }else await page.keyboard.down(key)
-   await wait(ms)
+   const n=Math.ceil(ms/75)
+   for(let i=0;i<n;i++)await page.clock.fastForward(Math.round(ms*(i+1)/n)-Math.round(ms*i/n))
    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    else await page.keyboard.up(key)
-   await wait(315)
+   await page.clock.resume()
+   await wait(340)
  }
  const speak=async word=>{
    await visible('#speak',word)
@@ -130,14 +136,38 @@ async function run(touch,flat=false){
        await photo('garaje-'+width);await hit('#resume')
      }
    }
+   // Walk round the table using the same legs as the simulation replay.
+   let x=0,z=5.98-.786*2.72,a=0
+   async function walk(u,v){
+     const heading=Math.atan2(u-x,z-v)
+     const turn=Math.atan2(Math.sin(heading-a),Math.cos(heading-a))
+     if(Math.abs(turn)>.018)await held(turn<0?'a':'d',turn<0?'left':'right',Math.round(Math.abs(turn)*1000/2.7))
+     await held('w','up',Math.round(Math.hypot(u-x,v-z)*1000/2.72))
+     x=u;z=v;a=heading
+   }
+   for(const p of [[1.94,3.54],[2.13,-4.73],[0,-6.25]])await walk(...p)
+   await speak('Bartolo');await photo('cima')
+   await walk(-4.59,-.84);await speak('pueblo');await photo('pueblo')
+   for(const p of [[-2.27,1.04],[2.13,1.12],[4.63,-.52]])await walk(...p)
+   await speak('orilla');await visible('#jobNo','3 / 3');await wait(850)
+   await photo('triptico',true)
    await world();await hit('[data-place=estacion]')
    await wait(800);await photo('estacion')
    assert.equal(new URL(page.url()).searchParams.get('interior'),'estacion')
    await page.reload({waitUntil:'domcontentloaded',timeout:60000});await ready()
-   await visible('#jobNo','2 / 3')
+   await visible('#jobNo','3 / 3')
    await menu();await visible('#count','1 /');await visible('#cash','160')
+   await hit('#resume')
+   await action('e','#exit')
+   await world();await photo('ciudad');await hit('[data-door=teatre]')
+   await visible('#task','Entra en Teatre')
+   await action('e','#exit');await visible('#task','Aparca y baja')
+   await action('j','#tripKey');await hit('[data-vista=cruce-bartolo]')
+   await speak('Subida');await visible('#jobName','00:00')
+   await held('w','up',760);await action('r','#exit')
+   await visible('#toast','+5 s');await photo('rescate')
    assert.deepEqual(errors,[])
-   console.log(name,offline?'archivo sin red':base,'· sellos 2/3 · teatro, estación, galería y cuatro coches · sin errores')
+   console.log(name,offline?'archivo sin red':base,'· sellos 3/3 · teatro, estación, galería, GPS, cuatro coches y salida al Bartolo · sin errores')
  }catch(error){
    console.log(name,errors,await page.evaluate(()=>['jobNo','task','character','line','speak','toast','garageHint'].map(id=>document.getElementById(id)?.textContent)))
    await photo('fallo')

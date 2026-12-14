@@ -140,7 +140,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const garageState=preferences(garage)
- const s={race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
+ const s={entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
@@ -236,9 +237,18 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.foot=point.slice();s.angle=yaw(point,dest);s.near=net.snap(point)
   s.speaker=null;s.crash=0;refresh=0
  }
+ function toVenue(place){
+  s.culture.leave();free()
+  s.entrance={place,task:['enter','Entra en '+place.name,place.id]}
+  stage()
+ }
+ function nearStart(){
+  return !!bartolo&&!s.lab&&s.job===-1&&!s.goal&&!s.foot&&Math.abs(s.speed)<.5&&
+    Math.hypot(s.car[0]-bartolo.x,s.car[1]-bartolo.z)<26
+ }
  function stage(){
-  const job=jobs[s.job]
-  if(job.venue)return s.culture.direct(job.steps[s.step],target)
+  const job=jobs[s.job],task=s.culture.active()
+  if(task)return s.culture.direct(task,target)
   const [id,, ,walk]=job.steps[s.step]
   let point=stops[id]
   if(walk){
@@ -273,7 +283,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     profile=(inland?.height||elevation(map)).corridor?.profiles.find(p=>p.kind==='bartolo')
     if(!profile)return notify('La pista del Bartolo no está disponible')
   }
-  s.race=null;target(null)
+  s.race=null;s.entrance=null;target(null)
   s.job=i;s.step=0;s.time=j.clock;s.timer=j.time||null;s.began=s.t
   if(j.hill){
     travel(20)
@@ -286,7 +296,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   stage()
  }
  function free(id){
-  s.race=null
+  s.race=null;s.entrance=null
   endTrial()
   if(id!=null)s.culture.leave()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
@@ -300,7 +310,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
    const positions=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r))
-   const step=jobs[s.job]?.venue&&jobs[s.job].steps[s.step]
+   const step=s.culture.active()
    if(step){
      const dest=venue(step[2]).door
      positions.sort((p,q)=>dist(p,dest)-dist(q,dest))
@@ -310,7 +320,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    endTrial();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
    if(step)s.angle=yaw(p,venue(step[2]).door)
   }
-  if(jobs[s.job]?.venue)stage()
+  if(s.culture.active())stage()
  }
  function rescue(){
   if(s.race)return s.race.reset()
@@ -323,7 +333,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     w.reaction=null;w.flinch=w.untilSafe=0
   }
   s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair()
-  if(jobs[s.job]?.venue)stage()
+  if(s.culture.active())stage()
   notify('Coche reparado · De vuelta a la calzada')
  }
  function advanceJob(){
@@ -340,6 +350,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function finish(dt){
   if(!s.goal)return
   const gap=dist(player(),s.goal.p)
+  if(s.entrance){
+    s.hint=gap<12&&!s.foot?'Aparca y baja del coche · E':null
+    return
+  }
   if(s.job<0){if(gap<12){free();notify('Has llegado al destino')}return}
   const job=jobs[s.job],step=job.steps[s.step]
   if(job.venue){
@@ -561,7 +575,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
- Object.assign(s,{choose,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)

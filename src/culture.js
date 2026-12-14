@@ -8,7 +8,7 @@ const cues=['Mar','Sol','Pinar']
 const score=[2,0,1,0]
 export function culture(s,jobs,notify,advance,stage,yaw){
  let visits={}
- const step=()=>jobs[s.job]?.venue?jobs[s.job].steps[s.step]:null
+ const step=()=>jobs[s.job]?.venue?jobs[s.job].steps[s.step]:s.entrance?.task
  const pass=new Set()
  const addresses=new Map(venues.map(v=>[v.id,s.net.snap(v.door,true,true)]))
  function reset(){
@@ -21,6 +21,7 @@ export function culture(s,jobs,notify,advance,stage,yaw){
  }
  function enter(place){
    if(!s.foot||s.room||outdoorDoor(s.foot)!==place)return false
+   if(s.entrance?.place===place)s.free()
    const book=visits[place.id]??={met:false,stamps:0,cue:0,opened:false,done:false}
    s.room={place,book,p:place.spawn.slice(),travel:0,opened:book.opened?1:0}
    s.steer=s.angle=s.speed=0;s.speaker=null;s.hint=null

@@ -51,7 +51,7 @@ function reference(car){
  const glass=paint.clone(),tyre=paint.clone()
  glass.color.set('#2695a9');tyre.color.set('#143054')
  model.traverse(o=>{
-   if(o.name==='Cabina'||o.name==='Bajos'){o.visible=false;return}
+   if(o.name==='Cabina'||o.name==='Espejos'||o.name==='Bajos'){o.visible=false;return}
    if(o.name==='Body'||o.name.startsWith('Steer_'))o.rotation.set(0,0,0)
    if(!o.isMesh)return
    if(o.parent.name==='Body')o.visible=true
@@ -76,7 +76,13 @@ export function raceView(scene,height,cars){
  let arches
  return s=>{
    const r=s.race
-   group.visible=!!r
+   const finish=s.dialog?.at==='finish'
+   group.visible=!!r||finish
+   if(finish&&arches){
+     for(const m of models.values())m.model.visible=false
+     for(const obj of arches)obj.visible=obj===arches.at(-1)
+     return
+   }
    if(!r)return
    if(!arches)arches=r.gates.map((gate,i)=>{
      const obj=arch(gate,i+1,i===r.gates.length-1,height)

@@ -1,4 +1,5 @@
 import {effects,skidMarks} from './impactView.js'
+import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {showroom} from './showroom.js'
@@ -20,7 +21,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
  const sun=new T.DirectionalLight('#fff0cc',2.24),fill=new T.HemisphereLight('#fffaff','#e9c3aa',1.72)
- scene.add(sun,sun.target,fill);sun.layers.enable(1);fill.layers.enable(1)
+ scene.add(sun,sun.target,fill)
+ for(const lamp of [sun,fill]){lamp.layers.enable(1);lamp.layers.enable(2)}
  scene.fog=new T.FogExp2(0xffefd7,.0025)
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
@@ -61,6 +63,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const atmosphere=world.dome.material.uniforms
  const interiors=insideView(models)
  const race=raceView(scene,height,fleet.cars)
+ const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
    range=high?450:260
@@ -189,7 +192,14 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)
-   post.render(scene)
+   const rear=mirrors(s,car,inside,range>300)
+   // Stagger the extra rear pass and the 2048² sun map. Reuse a single
+   // recent shadow for one frame only, never on a camera cut or fast jump.
+   if(rear&&range>300&&dt>0&&dt<.04&&Math.abs(s.speed)*dt<.55&&sun.shadow.map){
+     const old=renderer.shadowMap.autoUpdate
+     renderer.shadowMap.autoUpdate=false
+     try{post.render(scene)}finally{renderer.shadowMap.autoUpdate=old}
+   }else post.render(scene)
  }
  let preview
  return {draw,resize,scene,camera,renderer,stream:world.stream,

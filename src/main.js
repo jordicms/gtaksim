@@ -165,6 +165,7 @@ function controls(){
   if(code==='KeyK'&&!flat)photoPending=true
   if(code==='KeyR')repair()
   if(code==='KeyQ'){
+    if(s.nearStart())return story(jobs.findIndex(j=>j.hill))
     const room=s.room
     if(!s.culture.act()){if(!s.room)notice(s.talk());else notice('Acércate al rombo amarillo')}
     if(room!==s.room)resetCamera()
@@ -301,6 +302,11 @@ function menu(id){
    for(const v of venues){
      const b=button('venues',v.label,()=>indoors(v),v.title+' · '+v.person,s.culture.pass.has(v.id)?'✓ Sello':'Entrar')
      b.dataset.place=v.id
+     const gps=button('venues','GPS',()=>{
+       s.toVenue(v);shareLocation();resetCamera();resume();notice('Ruta a '+v.label)
+     })
+     gps.dataset.door=v.id
+     gps.setAttribute('aria-label','Marcar ruta a '+v.label)
    }
  }
  if(id==='jobs'){
@@ -374,19 +380,21 @@ function hud(){
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
  if(room&&focus)d=dist(focus[2],room.p)
  text('meters',s.goal||focus?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
+ text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
  $('lap').hidden=!race
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
  text('task',race?.instruction()||s.culture.instruction()||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
- $('speak').hidden=!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
- text('speak',(spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
+ const start=s.nearStart()
+ $('speak').hidden=!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
+ text('speak',(start?'Subida al Bartolo':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
  text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
+ $('objective').hidden=!!s.lab||s.dialog?.at==='finish'
  $('speed').hidden=!!room
  $('hud').classList.toggle('inside',!!room)
- $('hud').classList.toggle('story',!!j?.venue)
+ $('hud').classList.toggle('story',!!(j?.venue||s.entrance))
  const here=s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71

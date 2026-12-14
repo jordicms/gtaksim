@@ -235,3 +235,7 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #pace{font-size:12px}#podium b{font-size:13px}#podium span{font-size:11px}
 }
 @media(max-width:370px){.racing #touch #exit{font-size:8px}#podium span{font-size:10px}#podium b{font-size:12px}}
+#venues{grid-template-columns:1fr auto}
+#venues [data-door]{justify-content:center;color:#8cead8;font-size:13px;border:1px solid #90e7d544}
+#venues [data-place]>span{min-width:0}
+@media(max-width:370px){#venues [data-place]{display:block}#venues b{display:block;margin-top:5px}}

@@ -19,6 +19,8 @@
     "callejero": "node scripts/callejero.mjs",
     "historias": "node scripts/historias.mjs && node scripts/historias.mjs --trafico",
     "vida": "node scripts/vida.mjs",
+    "album": "node scripts/album.mjs",
+    "retrovisores": "node scripts/retrovisores.mjs",
     "subida": "node scripts/subida.mjs",
     "bartolo": "node scripts/bartolo.mjs",
     "conduccion": "node scripts/conduccion.mjs"

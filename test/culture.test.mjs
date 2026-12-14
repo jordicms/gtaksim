@@ -131,3 +131,33 @@ test('La indicación del teatro rodea la jardinera y los giros respetan los obst
    assert.equal(arc[0],square[0]);assert.equal(arc.at(-1),square.at(-1))
  }
 })
+test('El GPS de paseo lleva desde cada vista de calle hasta la puerta y solo se completa al entrar',()=>{
+ const s=simulation(data)
+ for(const place of venues){
+   jump(s,trips.find(t=>t.id===place.id))
+   const parked=s.car,street=s.foot
+   s.toVenue(place)
+   assert.equal(s.job,-1)
+   assert.equal(s.foot,street)
+   assert.equal(s.goal.p,place.door)
+   assert.ok(dist(s.route.at(-1),place.door)<.49)
+   for(let i=1;i<s.route.length;i++)assert.ok(visible(s.route[i-1],s.route[i],p=>s.walkable(p,.37)))
+   s.foot=s.route.at(-1)
+   for(let i=0;i<60;i++)s.tick(1/60)
+   assert.equal(s.entrance.place,place)
+   assert.ok(s.culture.act())
+   assert.ok(s.room&&!s.entrance&&!s.goal)
+   assert.equal(s.room.place,place)
+   assert.equal(s.car,parked)
+   s.toggle()
+   s.toVenue(place);s.rescue()
+   assert.ok(!s.foot&&s.goal.e)
+   assert.equal(s.entrance.place,place)
+   s.toggle()
+   assert.ok(s.foot)
+   assert.equal(s.goal.p,place.door)
+   s.free()
+   assert.ok(!s.entrance&&!s.goal)
+ }
+ assert.deepEqual(s.records,{})
+})

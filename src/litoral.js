@@ -77,6 +77,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
  contacts.frustumCulled=false;contacts.name='Contacto';scene.add(contacts)
  const carsOnRoad=new T.InstancedMesh(patch,patch.userData.finishMaterial,224)
  carsOnRoad.frustumCulled=false;carsOnRoad.name='Contacto del tráfico';scene.add(carsOnRoad)
+ contacts.layers.enable(2);carsOnRoad.layers.enable(2)
  const footprint=new T.Matrix4()
  const groups=[],material=surface(),tint=new T.Color()
  function batch(name,capacity){
@@ -92,6 +93,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
    mesh.name=name;mesh.count=0;mesh.visible=false
    mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true
+   mesh.layers.enable(2)
    scene.add(mesh);groups.push(mesh)
    const joint=new T.Object3D(),wheel=/^(Cala|Serra|Pinar)[ID][FT]$/.test(name)
    if(!name.endsWith('Lejos')||name.endsWith('CabezaLejos'))joint.position.copy(offset)
