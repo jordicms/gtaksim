@@ -11,10 +11,12 @@
     "check": "npm run build && npm test",
     "measure": "node scripts/medir.mjs",
     "impactos": "node scripts/impactos.mjs",
-    "map": "node scripts/map.mjs && npm run build",
+    "map": "node scripts/map.mjs && npm run calles && npm run build",
+    "calles": "node scripts/calles.mjs",
     "navegador": "node scripts/navegador.mjs",
     "recorrido": "node scripts/recorrido.mjs",
     "interior": "node scripts/interior.mjs",
+    "callejero": "node scripts/callejero.mjs",
     "conduccion": "node scripts/conduccion.mjs"
   },
   "dependencies": {

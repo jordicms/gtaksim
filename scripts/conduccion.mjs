@@ -4,6 +4,7 @@
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
+import {centreLane} from '../src/streets.js'
 import {dist,segment} from '../src/geo.js'
 import {simulation,yaw,diff} from '../src/sim.js'
 import {parking} from '../src/coastal.js'
@@ -20,9 +21,9 @@ const wheels=['FL','FR','RL','RR'].map(k=>root.getObjectByName('Suspension_'+k))
 const radius=wheels[0].position.y,patch=new Vector3()
 const s=simulation(map)
 s.net.nearby=()=>[]
-const speed=8,lookAhead=3.6
+const lookAhead=3.6
 
-function steer(path,i,q){
+function steer(path,i,q,speed){
  // Pure pursuit with a fixed look-ahead in metres along the polyline.
  let left=lookAhead,aim=[q.x,q.z]
  for(let j=i+1;j<path.length;j++){
@@ -38,7 +39,7 @@ function steer(path,i,q){
  const error=curvature*Math.max(1/.18,s.speed/1.7)-s.steer
  return {up:s.speed<speed,right:error>.075,left:error<-.075}
 }
-function drive(profile,reverse){
+function drive(profile,reverse,speed=8){
  const path=profile.points.map(p=>[p.x,p.z])
  if(reverse)path.reverse()
  s.free();s.time=605;s.travel(20)
@@ -50,7 +51,7 @@ function drive(profile,reverse){
    while(i<path.length-2&&segment(...s.car,path[i],path[i+1]).d>=segment(...s.car,path[i+1],path[i+2]).d)i++
    const q=segment(...s.car,path[i],path[i+1])
    off=Math.max(off,q.d)
-   s.tick(1/60,steer(path,i,q))
+   s.tick(1/60,steer(path,i,q,speed))
    steps++;meters+=Math.abs(s.speed)/60
    assert.ok(!s.crash&&!s.damage&&!s.traffic.length,name+' · contacto en '+i)
    if(steps%6)continue
@@ -59,7 +60,8 @@ function drive(profile,reverse){
    for(const wheel of wheels){
      patch.set(0,-radius,0).applyMatrix4(wheel.matrixWorld)
      contact=Math.max(contact,Math.abs(patch.y-height(patch.x,patch.z)))
-     margin=Math.min(margin,profile.half-profile.distance(patch.x,patch.z))
+     const side=profile.margin?profile.margin(patch.x,patch.z):profile.half-profile.distance(patch.x,patch.z)
+     margin=Math.min(margin,side)
      checked++
    }
  }
@@ -70,7 +72,28 @@ function drive(profile,reverse){
 const runs=height.corridor.profiles.flatMap(p=>[drive(p,false),drive(p,true)])
 console.table(runs)
 assert.equal(runs.length,16)
-for(const row of runs){
+
+// The six narrow one-way streets are tested only in the permitted direction.
+const city=map.roads.filter(r=>centreLane(r)&&r.w<4).map(r=>{
+ let length=0
+ const points=r.p.map(([x,z],i)=>{
+   if(i)length+=dist(r.p[i-1],r.p[i])
+   return {x,z,s:length}
+ })
+ // With the GT centred on the start or finish node one axle is still
+ // on the cross street. Measure the paved width of both roads there.
+ const ends=[r.p[0],r.p.at(-1)]
+ const pavement=[]
+ for(const way of map.roads)if(!way.walk)for(let i=1;i<way.p.length;i++){
+   const a=way.p[i-1],b=way.p[i]
+   if(way===r||ends.some(p=>dist(p,a)<.01||dist(p,b)<.01))pavement.push([a,b,way.w/2])
+ }
+ const margin=(x,z)=>Math.max(...pavement.map(([a,b,w])=>w-segment(x,z,a,b).d))
+ return drive({points,margin,kind:r.name},false,5.5)
+})
+console.table(city)
+assert.equal(city.length,6)
+for(const row of [...runs,...city]){
  assert.ok(row.margenM>0,row.eje+' · rueda fuera de la vía')
  assert.ok(row.errorMm<5,row.eje+' · rueda sin apoyo')
 }

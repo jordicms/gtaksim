@@ -1,5 +1,6 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
 import {woodland,species} from './forest.js'
+import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {inPromenade} from './heliopolis.js'
 import {core} from './town.js'
 import {onSummit,desertSigns} from './visits.js'
@@ -17,13 +18,13 @@ function terrainFog(shader){
    gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
  `)
 }
-export function region(map,height,solid,edge,props,soil){
+export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -51,6 +52,7 @@ export function region(map,height,solid,edge,props,soil){
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
+ for(const p of map.pools||[])at(...p[0]).pools.push(p)
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
   const ground=new Surface(),forest=trees(root)
@@ -87,6 +89,7 @@ export function region(map,height,solid,edge,props,soil){
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
+   if(poolAt(x,z,.56))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -204,6 +207,11 @@ export function region(map,height,solid,edge,props,soil){
      for(const i of [-1,0,1])b.add(tube,['#578a54','#9b7444','#ad5247'][i+1],x,y+h+.265*i,z+.12,.097,.06,.097,0,Math.PI/2)
     }
    }
+  }
+  if(cell.pools.length){
+    const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor))
+    const mesh=basins.flush(root)
+    if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
   forest.flush()
   foliage.flush();b.flush()

@@ -118,7 +118,8 @@ export function finishes(props,compressed){
      vec2 local=vec2(streetPos.x+streetPos.z*.81,streetPos.y);
      float patina=texture2D(renderGrain,.44*local).r-.5;
      diffuseColor.rgb*=1.+patina*.27*(1.-glazed);
-     float shopMask=step(.4,vMapUv.y)*step(vMapUv.y,.6)+step(vMapUv.y,.2);
+     float plaque=step(.75,vMapUv.x);
+     float shopMask=(1.-plaque)*step(vMapUv.y,.4);
      float nightSeed=fract(sin(dot(floor(streetPos/3.2),vec3(13.71,7.99,51.57)))*8457.);
    `).replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
@@ -127,7 +128,7 @@ export function finishes(props,compressed){
      #include <emissivemap_fragment>
      float lightsOn=max(shopMask,step(.58,nightSeed));
      totalEmissiveRadiance+=uLit*(vec3(.69,.38,.16)*glazed*lightsOn+
-       diffuseColor.rgb*shopMask*(.85+.53*glazed));
+       diffuseColor.rgb*(shopMask*(.85+.53*glazed)+.22*plaque));
    `).replace('#include <opaque_fragment>',`
      vec3 V=normalize(vViewPosition);
      float fres=pow(1.-clamp(dot(V,normal),0.,1.),3.);

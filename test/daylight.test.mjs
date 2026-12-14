@@ -5,6 +5,7 @@ import * as T from 'three'
 import {atmosphere,updateSky,sunlight,anchorShadow} from '../src/sky.js'
 import {reflections,streetGlow} from '../src/lighting.js'
 import {shoreGeometry,wavePixels} from '../src/water.js'
+import {poolGeometry,poolIndex} from '../src/pools.js'
 import {lineX} from '../src/geo.js'
 import {rhythm} from '../src/sim.js'
 
@@ -118,4 +119,25 @@ test('El mar y la arena comparten todos los quiebros del litoral, también en lo
    const channel=data.filter((_,k)=>k%4===i)
    assert.ok(Math.max(...channel)-Math.min(...channel)>150)
  }
+})
+test('Las piscinas mantienen un plano horizontal y un borde seco incluso en una ladera',()=>{
+ const {pools}=JSON.parse(read('data/benicassim.json'))
+ const wet=poolIndex({pools})
+ const bed=(x,z)=>15+x*.13-z*.06
+ assert.equal(pools.length,2494)
+ for(const p of pools){
+   assert.ok(wet(...p[0],.1))
+   const mesh=poolGeometry([p],bed)
+   assert.ok(mesh.p.every(Number.isFinite))
+   const ys=[]
+   for(let j=0;j<mesh.p.length/3;j++)if(mesh.uv[2*j]<0)ys.push(mesh.p[3*j+1])
+   assert.ok(ys.length>=3&&ys.every(y=>y===ys[0]))
+   assert.ok(ys[0]>=Math.max(...p.map(v=>bed(...v))))
+   assert.ok(Math.max(...mesh.p.filter((_,i)=>i%3===1))>ys[0])
+ }
+ const rectangle=[[0,0],[4,0],[4,8],[0,8]]
+ const index=poolIndex({pools:[rectangle]})
+ assert.ok(index(1,1,0)&&index(4.4,2,.56)&&!index(4.65,2,.56))
+ const bound=p=>poolGeometry([p],bed).p.slice(1,2)
+ assert.deepEqual(bound(rectangle),bound(rectangle.toReversed()))
 })

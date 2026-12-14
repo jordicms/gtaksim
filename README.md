@@ -1,24 +1,26 @@
 # Brisa · Benicàssim
 
-[Jugar](https://jordicms.github.io/gtaksim/) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
+[Jugar](https://jordicms.github.io/gtaksim/) · [Callejero](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **31 destinos**. El filtro **Todos** sigue el orden de la tabla. Elige **Centro**, **Montaña**, **Costa**, **Luz** o **Impactos** para acortar el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **101 destinos**. En **Todos** aparecen los 35 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+
+En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el GT se queda en una vía conectada cercana.
 
 **B** retrocede y **N** o **Siguiente** avanza dentro del grupo. Los atajos **1–9** y **0** se mantienen siempre. Si el atajo lleva fuera del grupo, se vuelve a **Todos**. Al viajar dejas la misión en curso y empiezas un paseo libre. Se conservan las mejores marcas.
 
 | Tecla | Vista | Llegada |
 |---|---|---|
-| 1 | Cruce de Mohino | En coche |
-| 2 | Desert de les Palmes | En coche |
-| 3 | Paseo de Heliòpolis | En coche |
-| 4 | Ferrandis Salvador | En coche |
-| 5 | Torre de Sant Vicent | A pie |
-| 6 | Sant Tomàs | A pie |
-| 7 | Villa Elisa | A pie |
-| 8 | El Bartolo | En coche |
-| 9 | Santa Àgueda | En coche, en hora punta |
+| 1 | [Cruce de Mohino](https://jordicms.github.io/gtaksim/index.html?vista=mohino) | En coche |
+| 2 | [Desert de les Palmes](https://jordicms.github.io/gtaksim/index.html?vista=desert) | En coche |
+| 3 | [Paseo de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=heliopolis) | En coche |
+| 4 | [Ferrandis Salvador](https://jordicms.github.io/gtaksim/index.html?vista=ferrandis) | En coche |
+| 5 | [Torre de Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=torreon) | A pie |
+| 6 | [Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=sant-tomas) | A pie |
+| 7 | [Villa Elisa](https://jordicms.github.io/gtaksim/index.html?vista=villa-elisa) | A pie |
+| 8 | [El Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=bartolo) | En coche |
+| 9 | [Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=colegio) | En coche, en hora punta |
 | 0 | [Prueba de impactos](https://jordicms.github.io/gtaksim/?vista=impactos) | En coche, en Mohino |
 | ↗ | [Parada de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=parada) | En coche, antes de la dársena |
 | ↗ | [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) | En coche, ante el paso rojo |
@@ -41,6 +43,12 @@ Pulsa **J** o toca **Viajes** para elegir entre **31 destinos**. El filtro **Tod
 | ↗ | [Orilla de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=orilla) | A pie, a las 10:54 |
 | ↗ | [Atardecer en el Desert](https://jordicms.github.io/gtaksim/index.html?vista=atardecer) | En coche, a las 20:35 |
 | ↗ | [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) | En coche, a las 22:20 |
+| ↗ | [Teatre Municipal](https://jordicms.github.io/gtaksim/index.html?vista=teatre) | A pie, frente a la cartelera |
+| ↗ | [Ajuntament](https://jordicms.github.io/gtaksim/index.html?vista=ajuntament) | A pie, desde el carrer del Metge Segarra |
+| ↗ | [Moll del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=moll) | A pie, junto a la plaça de l’Estació |
+| ↗ | [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=la-pau) | En coche, entre Bayer y Sant Tomàs |
+
+Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
 Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
 
@@ -121,12 +129,18 @@ Las ocho capturas se hacen a 1440 × 810 en calidad Alta, con el reloj de simula
 
 ## Referencias del centro y del interior
 
-Los recorridos se han contrastado con vistas de calle de **noviembre de 2024**, salvo las fechas indicadas. Los enlaces permiten revisar la ubicación y la orientación. Google Maps puede actualizar la panorámica que abre en cada punto. Las fotografías se usaron como referencia visual y quedan fuera del juego.
+Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 2024**, salvo las fechas indicadas. Los enlaces permiten revisar la ubicación y la orientación. Google Maps puede actualizar la panorámica que abre en cada punto. Las fotografías se usaron como referencia visual y quedan fuera del juego.
 
 | Lugar | Referencias y detalles |
 |---|---|
 | Sant Tomàs | [Calle](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0550433,0.0637072&heading=55) y [plaza](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554294,0.0643540&heading=49). Toldos, faroles negros, aceras con franjas rojizas, arbolado podado, palmeras y fuente. El reloj de la iglesia sigue la hora del juego. |
 | Bayer | [Tramo junto a la plaza](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0549093,0.0647749&heading=44) y [continuación](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554864,0.0654886&heading=43). Pavimento gris, postes de piedra, bolardos negros y comercios. |
+| Teatre Municipal | La [ficha de Cultura](https://cultura.benicassim.es/espacio/teatre-municipal/) y la [fotografía municipal](https://cultura.benicassim.es/wp-content/uploads/2023/10/teatro_municipal_fachada.jpg) sirven de referencia para la torre blanca, el ventanal, las lamas y la cartelera. |
+| Ajuntament | [Desde el carrer del Metge Segarra](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0559580,0.0641477&heading=29). Galería de piedra clara, franjas de ventanas y palmeras. |
+| Moll del Raïm | [Fachada del almacén](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0535413,0.0643348&heading=125). Tejado de teja y cinco huecos de carga. |
+| La Pau y el Trinquet | [La Pau](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544760,0.0635726&heading=324) y [el Trinquet](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555185,0.0654367&heading=317) de julio de 2018. Pavimento continuo, comercios y bolardos. |
+| La Mar y Correus | [La Mar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0557565,0.0664718&heading=313) de abril de 2015 y [Correus](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0556051,0.0657270&heading=135). Voladizos, fachadas de revoco, postes y paso estrecho. |
+| Estatut y Desert | [Carrer de l’Estatut](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540086,0.0634802&heading=44) y [carrer del Desert](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0539175,0.0588784&heading=317). Alineación del arbolado, bolardos y espacio de circulación. |
 | Carrer de Santa Àgueda | [Viviendas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0575658,0.0663041&heading=37) de mayo de 2019. Ladrillo, tonos ocres, rejas bajas y aparcamiento en un lado. |
 | La Comba | [Colegio Santa Àgueda](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0585605,0.0608939&heading=165). Ladrillo, zócalo blanco, verja, aviso en la calzada y zona de espera. |
 | Estació | [Explanada y vestíbulo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0580289,0.0579235&heading=306). Fachada de ladrillo, marquesina y arco acristalado. La huella procede de la [vía 800511864 de OpenStreetMap](https://www.openstreetmap.org/way/800511864). |
@@ -135,7 +149,9 @@ Los recorridos se han contrastado con vistas de calle de **noviembre de 2024**, 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-En Sant Tomàs, Bayer, Santa Àgueda y la Comba se han diferenciado **280 frentes** de 266 volúmenes del Catastro, unos 1.675 m en total. Se respetan las huellas y se utilizan las plantas disponibles. Las fachadas, las alturas en metros, los accesos, los acabados y el mobiliario son interpretaciones. Los 93 frentes comerciales representan tipos de tienda y los nombres son ficticios.
+El callejero agrupa **1.560 frentes de 1.194 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,34 km de fachada. Se han colocado 136 placas con nombres de calle. Hay 1.202 portales, 164 garajes, 186 frentes de comercio y ocho del colegio. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+
+Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. Los nombres de los comercios son ficticios. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 
 ## Luz y paisaje
 
@@ -143,17 +159,17 @@ En **J → Luz** recorre la orilla al amanecer y por la mañana, la curva al ata
 
 El ciclo de verano coordina cielo, sombras, reflejos y brillo del mar. En Alta, el coche y los cristales usan una vista del entorno que se renueva al moverte, cambiar de luz o cargar edificios. Solo se muestra una captura cuando están listas sus seis caras. Los faroles cercanos iluminan las fachadas. La luz de los más alejados queda sobre el pavimento. El tratamiento de contraste y brillo requiere soporte de color en coma flotante. En Eco se simplifican los reflejos y se conservan sombras de contacto bajo vehículos y personas.
 
-La vegetación cambia de detalle árbol a árbol. Los pinos, cipreses, olivos y arbustos mantienen su posición y escala al aproximarte. La orilla sigue los quiebros cartográficos y usa oleaje, espuma y arena húmeda animados. La luz, la vegetación y los veleros son recreaciones.
+La vegetación cambia de detalle árbol a árbol. Los pinos, cipreses, olivos y arbustos mantienen su posición y escala al aproximarte. La orilla sigue los quiebros cartográficos y usa oleaje, espuma y arena húmeda animados. En los jardines, las piscinas mantienen el agua horizontal sobre el desnivel de la parcela. Las ondas y los reflejos usan el reloj del mar. La luz, la vegetación y los veleros son recreaciones.
 
 ### Comparación visual sin conexión
 
-Para reconstruir la comparativa, prepara una copia de [la versión de partida](https://github.com/jordicms/gtaksim/tree/9954583), copia en ella el `src/trips.js` actual para igualar los puntos de llegada y compila ambas versiones con `npm ci` y `npm run build`. Desde la versión actual, ejecuta con Node nativo y Chrome instalado
+Para reconstruir la comparativa, prepara una copia de [la versión de partida](https://github.com/jordicms/gtaksim/tree/9954583). Copia en ella `src/trips.js` y `data/calles.json` de la versión actual. Para encuadrar las mismas fachadas en la copia, importa `walkingAim` desde `./trips.js` en `src/render.js` y sustituye `(dist(p,[-915.9,-264.5])<6?3.92:2.53)` por `walkingAim(p)`. Compila ambas versiones con `npm ci` y `npm run build`. Desde la versión actual, ejecuta el siguiente comando con Node nativo y Chrome instalado.
 
 ```sh
 BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/centro-montana Brisa-Centro-Montana.html interior
 ```
 
-Abre `Brisa-Centro-Montana.html`. Hay 20 pares de capturas a 1440 × 810 con el reloj de simulación detenido, 18 en Alta y dos en Eco. Elige una escena y arrastra el separador. Las correcciones del relieve y los obstáculos pueden mover la cámara. El enlace de cada escena abre el destino en Pages.
+Abre `Brisa-Centro-Montana.html`. Hay 26 pares de capturas a 1440 × 810 con el reloj de simulación detenido, 24 en Alta y dos en Eco. Elige una escena y arrastra el separador. Las correcciones del relieve y los obstáculos pueden mover la cámara. El enlace de cada escena abre el destino en Pages.
 
 ## Publicación
 
@@ -162,6 +178,8 @@ Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml`
 ## Desarrollo local
 
 Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y después `npm run check`. El comando compila el juego y ejecuta las pruebas. Usa `npm start` para probar la carga progresiva por HTTP. Consulta [la hoja de ruta](ROADMAP.md) para retomar el trabajo.
+
+Tras cambiar las calles, las huellas o los puntos de observación, ejecuta `npm run calles` y vuelve a compilar. El comando `npm run map` incluye ese paso. Con el servidor local de `npm start` activo, ejecuta `npm run callejero` en otra terminal para recorrer las 66 calles con teclado en la web y con táctil emulado en el HTML sin conexión. `npm run interior` prueba los recorridos de Centro, Montaña y Luz. Ambos admiten `BRISA_URL` para indicar otra web y `BRISA_CAPTURAS` para guardar imágenes.
 
 Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
 

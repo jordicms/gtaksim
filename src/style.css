@@ -43,8 +43,13 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 #tripFilters button{display:flex;gap:6px;align-items:center;justify-content:center;flex:1;padding:10px 6px;font-size:13px}
 #tripFilters button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 #tripFilters b{font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
+#tripFinder{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#tripSearch{min-width:0;flex:1;cursor:text;font-weight:450;background:#102633;border:1px solid #ffffff30;padding:10px 12px;font-size:16px}
+#tripSearch::placeholder{color:#bacdd7}#tripSearch:focus-visible{outline:2px solid var(--gold)}
+#matches{color:#c1d6dc;font-size:12px;font-variant-numeric:tabular-nums}
+#matches:empty{display:none}
+#nextTrip:disabled{opacity:.52;cursor:default}
 #stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#stops button[hidden]{display:none}
 #stops button{display:flex;gap:10px;align-items:center;text-align:left;padding:14px 11px;border:1px solid #ffffff0f}
 #stops i{font:bold 14px system-ui;display:grid;place-items:center;flex:none;width:30px;height:34px;background:#10232e;color:var(--gold);border-radius:8px}
 #stops span{flex:1;font-size:14px}#stops small{display:block;color:#c1d6dc;font-size:12px;font-weight:400;margin-top:4px}
@@ -57,6 +62,8 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #tripKey span{display:none}#tabs{padding:0 6px 9px;gap:1px}#tabs button{padding:10px 3px;font-size:11px}
  #tripFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #tripFilters button{padding:10px 0;font-size:12px;gap:4px}
+ #tripFilters button:first-child{grid-column:1/-1}
+ #stops span{min-width:0;overflow-wrap:anywhere}
  #stops{grid-template-columns:1fr}#stops button{padding:9px}
  #mapGrid #full{max-width:min(100%,26vh);justify-self:center}
  #mapGrid{gap:9px}#places{max-height:22vh}

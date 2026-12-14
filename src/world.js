@@ -1,11 +1,13 @@
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {coastline,sailboat} from './water.js'
+import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
-import {frontages,streetType} from './fronts.js'
+import {frontages} from './fronts.js'
+import {streetType,pavedLane} from './streets.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
-import {station} from './town.js'
+import {station,lampSites} from './town.js'
 import {landscape,soilMap} from './terrain.js'
 import {heliopolis,isPromenade,inPromenade} from './heliopolis.js'
 import {gardens} from './gardens.js'
@@ -145,7 +147,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const corridor=height.corridor
   for(const road of map.roads){
     if(corridor?.route.has(road))continue
-    const {w,p,walk}=road,kind=town&&streetType(road)
+    const {w,p,walk}=road,kind=town&&(pavedLane(road)?'shared':streetType(road))
     const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
@@ -304,8 +306,10 @@ export function buildWorld(scene,map,height,props,options={}){
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  const zones=residency({props,height,edge,wallMap,materials,fronts:frontages(map,mapIndex),townMap:townMap(),...options})
-  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil)
+  const labels=[],fronts=frontages(map,mapIndex,labels)
+  const zones=residency({props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
+  const poolAt=poolIndex(map)
+  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt)
   const stream=blockStream(scene,map.buildings,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)
@@ -313,10 +317,8 @@ export function buildWorld(scene,map,height,props,options={}){
   },zones)
   for(let j=0;j<3;j++)pine(-8,-12-j*4,5+rng()*2)
   const flat=new Surface()
-  for(const [items,color,height] of [[map.parks,'#92b05c',-.18],[map.pools,'#37cada',-.08]]){
-    for(const p of items)for(const tri of T.ShapeUtils.triangulateShape(p.map(a=>new T.Vector2(...a)),[])){
-      flat.tri(...tri.map(i=>atGround(...p[i],height)),color)
-    }
+  for(const p of map.parks)for(const tri of T.ShapeUtils.triangulateShape(p.map(a=>new T.Vector2(...a)),[])){
+    flat.tri(...tri.map(i=>atGround(...p[i],-.18)),'#92b05c')
   }
 
   // Measured relief beyond the playable coastal plain.
@@ -370,9 +372,8 @@ export function buildWorld(scene,map,height,props,options={}){
   for(const r of map.roads)if(!r.walk&&r.w>=6&&!(town&&streetType(r))){
     for(let i=1;i<r.p.length;i++){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
-      if(l<8||a[0]<-2180||/trunk|motorway/.test(r.kind)||map.street&&isSection(r,a,b))continue
-      for(let j=7;j<l;j+=41){
-        const x=a[0]+(b[0]-a[0])*j/l+(a[1]-b[1])*(r.w/2+1)/l,z=a[1]+(b[1]-a[1])*j/l+(b[0]-a[0])*(r.w/2+1)/l
+      if(map.street&&isSection(r,a,b))continue
+      for(const [x,z] of lampSites(r,a,b,l)){
         if(inPromenade(x,z)||mapIndex(x,z,.15))continue
         add(tube,'#374857',x,2.62,z,.072,5.24,.072)
         add(tube,'#29363c',x,.46,z,.132,1.08,.132)
@@ -381,7 +382,7 @@ export function buildWorld(scene,map,height,props,options={}){
         lights.push([x,height(x,z)+5.41,z])
         if(rng()<.44&&!main.includes(r)){
           const tx=x+(b[0]-a[0])*2.4/l,tz=z+(b[1]-a[1])*2.4/l
-          if(!mapIndex(tx,tz,1)){
+          if(!mapIndex(tx,tz,1)&&!poolAt(tx,tz,.56)){
             if(tx< -595&&tx> -1440&&tz> -720&&tz<260)add(props.Olivo,0xffffff,tx,-.16,tz,1.18,1.42,1.18,rng()*6)
             else pine(tx,tz,5+rng()*3)
           }

@@ -1,11 +1,12 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType} from './fronts.js'
+import {streetType,laneWidth,pavedLane} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
 export const station=[[-1560.18,6.72],[-1557.81,-15.06],[-1556.39,-14.92],[-1554.39,-33.46],
  [-1553.88,-38.07],[-1557.5,-38.45],[-1557.2,-41.25],[-1562.09,-41.76],[-1564.57,-18.97],[-1567.27,5.98]]
-export const core=(x,z)=>x> -1002&&x< -905&&z> -269&&z< -224||
+export const core=(x,z)=>x> -1002&&x< -905&&z> -277&&z< -224||
+  x> -1047&&x< -1018&&z> -290&&z< -270||x> -815&&x< -797&&z> -134&&z< -101||
   x> -1572&&x< -1547&&z> -49&&z<12||x> -1496&&x< -1370&&z> -271&&z< -244
 
 // Shared by the visual model and the pedestrian/vehicle collision index.
@@ -16,11 +17,19 @@ export const plaza={
  fountain:[-990.85,-259.6]
 }
 export const schoolGate=[-1413.84,-247.57,-Math.PI-Math.atan2(1.3,11)]
+export const parterre=[[-1041.4,-276.4],[-1038.7,-279.2],[-1024.2,-275.7],[-1021.7,-274.1]]
+export const planters=[[-927.8,-265.9],[-922,-266.7],[-914.5,-269.1]]
 function rotated(x,z,yaw,w,d){
  const c=Math.cos(yaw),s=Math.sin(yaw)
  return rect(0,0,w,d).map(([u,v])=>[x+c*u+s*v,z-s*u+c*v])
 }
 export const localPoint=({a,b,l})=>(t,d)=>[a[0]+((b[0]-a[0])*t-(b[1]-a[1])*d)/l,a[1]+((b[1]-a[1])*t+(b[0]-a[0])*d)/l]
+// Shared by the renderer and the choice of a clear camera position.
+export function* lampSites(r,a,b,l){
+ if(r.walk||r.w<6||l<8||a[0]<-2180||/trunk|motorway/.test(r.kind))return
+ const point=localPoint({a,b,l})
+ for(let j=7;j<l;j+=41)yield point(j,r.w*.5+1)
+}
 
 // Additional bay width outside the mapped driving lane.
 export function bayWidth(r,z,side){
@@ -34,6 +43,8 @@ export function townPlan(map,obstacles,parked){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
  obstacles.push({p:station},{p:rotated(...schoolGate,8.35,.61)})
+ for(const [x,z] of parterre)obstacles.push({p:rect(x,z,.55,.55)})
+ for(const [x,z] of planters)obstacles.push({p:rect(x,z,.85,.85)})
  for(const [x,z] of plaza.palms)obstacles.push({p:rect(x,z,.51,.51)})
  for(const [x,z] of plaza.lamps)obstacles.push({p:rect(x,z,.18,.18)})
  for(const bench of plaza.benches)obstacles.push({p:rotated(...bench,1.87,.55)})
@@ -42,7 +53,8 @@ export function townPlan(map,obstacles,parked){
  const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<300).concat({p:station}))
  for(const r of map.roads){
    if(r.walk)continue
-   const kind=streetType(r)
+   if(r.w!==laneWidth(r))r.w=laneWidth(r)
+   const kind=pavedLane(r)?'shared':streetType(r)
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i],l=dist(a,b)
      if(!l)continue
@@ -75,6 +87,18 @@ export function townPlan(map,obstacles,parked){
        fixtures.push({type,p,kind,k,yaw,gap})
        const size=type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})
+     }
+     if(kind==='shared'){
+       if(r.id!==43941624&&r.id!==23957548){
+         for(let t=4.5;t<l-4;t+=3.54)add('post',t,.16,.17)
+       }
+       if(r.id!==43941624){
+         for(let t=k>0?8:18;t<l-4;t+=25){
+           add('lamp',t,.43,.28)
+           if(r.id!==23957476)add('tree',t+5.5,.87,1.02)
+         }
+       }
+       continue
      }
      for(let t=k>0?7:13;t<l-2;t+=28){
        add('lamp',t,kind==='bayer'?.36:.71,.34)

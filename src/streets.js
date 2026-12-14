@@ -1,0 +1,86 @@
+import {dist} from './geo.js'
+
+// Same rectangle as the original centre material. A road crossing the edge
+// of the district should not decorate a house several kilometres away.
+export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&z<265
+// The standard one-way width includes the two flush pavement strips here.
+// These are estimates of the running lane between posts, in metres.
+const singleFile=new Map([
+ [23957476,3.04],[23957721,3.06],[43941624,2.88],[23957548,3.14],
+ [105892229,3.08],[38620392,3.35]
+])
+export const laneWidth=r=>singleFile.get(r.id)??r.w
+export const centreLane=r=>r.id===55378185||singleFile.has(r.id)
+export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392
+export function streetType(r){
+ if(r.walk)return
+ if(r.name==='Carrer Sant Tomàs'||r.name==='Carrer de Sant Tomàs')return 'tomas'
+ if(r.id===23946323)return 'bayer'
+ if(r.name==='Carrer de Santa Àgueda')return 'agueda'
+ if(r.id===23970425)return 'comba'
+ if(r.id===24883037)return 'estacio'
+}
+function secondary(r){
+ const name=r.name||''
+ if(!/^(Carrer|Calle|Avinguda|Plaça|Passeig de|Strasse) /.test(name))return
+ if(r.walk&&r.kind!=='pedestrian'&&r.kind!=='steps')return
+ if(name.startsWith('Avinguda ')||name==="Carrer de l'Estatut")return 'avenue'
+ if(name==='Carrer de la Pau'||name==='Carrer de la Mar'||name==='Carrer de Correus'||
+    name==='Carrer de les Creus'||name==='Carrer el Trinquet'||name==='Plaça de la Constitució')return 'cross'
+ if(name==='Passeig de Pérez Bayer'||name==="Plaça de l'Estació")return 'promenade'
+ return 'lane'
+}
+
+// A short list per 40 m square. Expand each road segment once by the
+// maximum sight line instead of testing every edge against every street.
+const cell=x=>Math.floor(x/40)
+export function streetIndex(roads){
+ const grid=new Map()
+ for(const r of roads){
+   const main=streetType(r),kind=main||secondary(r)
+   if(!kind)continue
+   for(let i=1;i<r.p.length;i++){
+     const a=r.p[i-1],b=r.p[i]
+     const left=Math.min(a[0],b[0])-14.5,right=Math.max(a[0],b[0])+14.5
+     const top=Math.min(a[1],b[1])-14.5,bottom=Math.max(a[1],b[1])+14.5
+     if(!main&&(left> -685||right< -1430||top>265||bottom< -730))continue
+     const l=dist(a,b)
+     if(!l)continue
+     const q={a,b,l,kind,main,width:laneWidth(r),id:r.id,name:r.name==='Carrer de Sant Tomàs'?'Carrer Sant Tomàs':r.name}
+     for(let x=cell(left);x<=cell(right);x++)for(let z=cell(top);z<=cell(bottom);z++){
+       const key=x+z*10000
+       if(!grid.has(key))grid.set(key,[])
+       grid.get(key).push(q)
+     }
+   }
+ }
+ const empty=[]
+ return (x,z)=>grid.get(cell(x)+cell(z)*10000)||empty
+}
+
+// Plaster, glazing and enamel street names share the same draw call.
+// The right strip has three columns of 32 labels at 170 by 60 pixels.
+export const atlasWidth=2048,atlasHeight=1920
+// Three 384 px rows for homes, then three 256 px rows for eight shops,
+// each with two panes. The night shader uses this same division.
+export const wallTile=i=>i<12?[i%4*384,Math.floor(i/4)*384,384,384]:
+ [(i-12)%6*256,1152+Math.floor((i-12)/6)*256,256,256]
+export const plateTile=i=>[1536+i%3*170,Math.floor(i/3)*60,170,60]
+export function streetPlates(sites,labels){
+ const places=new Map()
+ // Prefer the visible returns at the ends of blocks. Keep a minimum
+ // separation between repeats even when OSM has split a road in two.
+ sites.sort((a,b)=>a.score-b.score)
+ for(const {q,p,front} of sites){
+   if(!q.name)continue
+   if(!places.has(q.name)){
+     if(labels.length>=96)continue
+     places.set(q.name,{id:labels.length,points:[]})
+     labels.push(q.name)
+   }
+   const {id,points}=places.get(q.name)
+   if(points.some(v=>dist(v,p)<68))continue
+   points.push(p)
+   front.plate=id
+ }
+}

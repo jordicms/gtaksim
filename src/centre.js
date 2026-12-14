@@ -1,16 +1,27 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {civicCentre} from './civicView.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
 // crossings flush and add the parking strip on the correct side only.
 export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  const w=road.w,z=(a[1]+b[1])*.5,l=dist(a,b)
- const tomas=kind==='tomas',bayer=kind==='bayer'
- const surface=bayer?paving:asphalt
+ const tomas=kind==='tomas',bayer=kind==='bayer',shared=kind==='shared'
+ const surface=bayer||shared?paving:asphalt
  const point=d=>[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]
- strip(surface,a,b,w,0,bayer?.014:0,bayer?'#9ca5a6':'#ffffff',.19)
+ strip(surface,a,b,w,0,bayer||shared?.014:0,bayer||shared?'#9ca5a6':'#ffffff',.19)
+ if(shared){
+   const warm=road.id===43941624||road.id===23957548
+   for(const k of [-1,1]){
+     strip(paving,a,b,1.94,k*(w*.5+.97),-.012,warm?'#debeaa':'#d7cabe',.14)
+     strip(paving,a,b,.124,k*(w*.5+.062),.016,'#f3e5d1',.04)
+     if(warm||road.id===23957721)for(let t=.34;t<l-.3;t+=1.02)
+       strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,'#b09889')
+   }
+   return
+ }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
    const walk=tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
@@ -54,7 +65,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    g.computeBoundingSphere();buildings.push(m);scene.add(m)
  }
  function lamp(x,z,kind){
-   const old=kind==='tomas',round=kind==='bayer',h=old?4.07:round?3.9:5.11
+   const old=kind==='tomas',round=kind==='bayer'||kind==='shared',h=old?4.07:round?3.9:5.11
    const color=old?iron:'#6b7779'
    add(tube,color,x,z,h*.5,.062,h+.16,.062)
    add(tube,color,x,z,.46,.115,1.08,.115)
@@ -69,7 +80,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  function tree(x,z,kind){
-   const scale=kind==='bayer'?.67:kind==='comba'?.83:1
+   const scale=kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
    const h=2.58+.47*rng()
    add(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
@@ -204,6 +215,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
  }
  for(const t of [5,11,17])lights.push(point(t,3.34,1.46))
  square([-1559.5,8],[-1554.63,-39.2],4.15,'#e5dbca')
+ civicCentre({batch,glass,letters,height,lights,palm,square,plants,roof})
  const masonry=brickwork.flush(scene,brick(),true),windows=glass.flush(scene,null,true)
  windows.material.onBeforeCompile=materials.shop
  for(const mesh of [masonry,windows,roof.flush(scene,null,true)]){mesh.geometry.computeBoundingSphere();buildings.push(mesh)}

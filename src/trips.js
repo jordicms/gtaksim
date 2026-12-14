@@ -1,3 +1,14 @@
+import directory from '../data/calles.json' with {type:'json'}
+import {visits} from './visits.js'
+
+// Use the same normalisation in stable links and in the search field.
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const streets=directory.map(({name,faces,metres,shops,walk,point,look})=>({
+ id:'calle-'+fold(name).replaceAll(' ','-'),name,walk,point,look,street:true,time:685,
+ detail:faces+' '+(faces===1?'fachada':'fachadas')+' · '+metres+' m'+
+   (shops?' · '+shops+(shops===1?' local':' locales'):'')
+}))
+
 // Stable URL keys, independent of the order in the menu.
 export const trips=[
  {id:'mohino',name:'Cruce de Mohino',detail:'Heliòpolis · Pasos y cerramientos',point:[362.8,3270],time:655},
@@ -8,7 +19,7 @@ export const trips=[
  {id:'sant-tomas',name:'Sant Tomàs',detail:'Iglesia desde la calle Bayer',visit:5},
  {id:'villa-elisa',name:'Villa Elisa',detail:'Ruta de las villas',visit:3},
  {id:'bartolo',name:'El Bartolo',detail:'Vistas desde la cima',site:21,time:760},
- {id:'colegio',name:'Santa Àgueda',detail:'Hora punta y doble fila',site:4,time:515},
+ {id:'colegio',name:'Santa Àgueda',detail:'Colegio de la Comba en hora punta',site:4,time:515},
  {id:'impactos',name:'Prueba de impactos',detail:'Mohino · Rapier y motor clásico',point:[362.8,3270],time:655},
  {id:'parada',name:'Parada de Heliòpolis',detail:'Marquesina y desvío del carril bici',point:[464.91,3434],time:655},
  {id:'bassot',name:'El Bassot',detail:'Paso rojo y balaustrada',point:[518.63,3517.5],time:655},
@@ -30,12 +41,35 @@ export const trips=[
  {id:'amanecer',name:'Amanecer en el Bassot',detail:'Desde la orilla de Heliòpolis',point:[512.89,3513.43],walk:[618.9,3500],look:.953,time:413},
  {id:'orilla',name:'Orilla de Heliòpolis',detail:'Espuma y arena húmeda',point:[512.89,3513.43],walk:[618.9,3500],look:.728,time:654},
  {id:'atardecer',name:'Atardecer en el Desert',detail:'Curvas y sombras largas',point:[-4344.52,-529.36],time:1235},
- {id:'centro-noche',name:'Sant Tomàs de noche',detail:'Escaparates, faroles y reflejos',point:[-977.53,-169.89],time:1340}
+ {id:'centro-noche',name:'Sant Tomàs de noche',detail:'Escaparates, faroles y reflejos',point:[-977.53,-169.89],time:1340},
+ {id:'teatre',name:'Teatre Municipal',detail:'Fachada y taquilla desde la plaza',site:3,walk:[-914.8,-252.1],look:-.32,time:664},
+ {id:'ajuntament',name:'Ajuntament de Benicàssim',detail:'Palmeras del carrer del Metge Segarra',point:[-1042.3,-268.48],walk:[-1031.89,-272.33],look:-.105,time:816},
+ {id:'moll',name:'Moll del Raïm',detail:'Antiguo almacén en la plaça de l’Estació',point:[-818.93,-126.44],walk:[-823.7,-110.33],look:1.19,time:987},
+ {id:'la-pau',name:'Carrer de la Pau',detail:'De Bayer a Sant Tomàs entre locales y viviendas',point:[-918.42,-129.69],time:690},
+ ...streets
 ]
+const indexes=new Map(trips.map((t,i)=>[t.id,i]))
+const searchTerms=trips.map(t=>({name:fold(t.name),detail:t.street?'':fold(t.detail)}))
+export function matchingTrips(ids,query){
+ const term=fold(query)
+ if(!term)return ids
+ const words=term.split(' '),results=[[],[],[],[]]
+ // Enter follows the displayed order. A full name takes precedence over
+ // a partial match such as «Mar» inside «Marinus», then come descriptions.
+ for(const id of ids){
+   const {name,detail}=searchTerms[indexes.get(id)]
+   if(name===term)results[0].push(id)
+   else if(words.every(w=>(' '+name+' ').includes(' '+w+' ')))results[1].push(id)
+   else if(words.every(w=>name.includes(w)))results[2].push(id)
+   else if(words.every(w=>name.includes(w)||detail.includes(w)))results[3].push(id)
+ }
+ return results.flat()
+}
 // The first ten indices are keyboard shortcuts. A view can belong to two tours.
 export const tripGroups={
  Todos:trips.map(t=>t.id),
- Centro:['centro','plaza','sant-tomas','bayer','santa-agueda','colegio','estacion','centro-noche'],
+ Centro:['centro','plaza','sant-tomas','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
+ Calles:streets.map(t=>t.id),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
  Costa:['mohino','heliopolis','parada','bassot','playa-bassot','tasio','ferrandis','torreon','villa-elisa','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],
@@ -44,10 +78,19 @@ export const tripGroups={
 export function nextTripIndex(current,dir,group='Todos'){
  const ids=tripGroups[group],i=ids.indexOf(trips[current]?.id)
  const id=ids[i<0?(dir<0?ids.length-1:0):(i+dir+ids.length)%ids.length]
- return trips.findIndex(t=>t.id===id)
+ return indexes.get(id)
 }
-export function walkingPlace(p){
- const t=trips.find(t=>t.walk&&t.id!=='playa-bassot'&&Math.hypot(p[0]-t.walk[0],p[1]-t.walk[1])<12)
+const landmarks=trips.filter(t=>t.walk&&!t.street&&t.id!=='playa-bassot')
+const highViews=[visits[5][3],...['plaza','teatre','ajuntament'].map(id=>trips[indexes.get(id)].walk)]
+export function walkingAim(p){
+ let distance=9
+ for(const [x,z] of highViews)distance=Math.min(distance,Math.hypot(x-p[0],z-p[1]))
+ const t=Math.min(1,(9-distance)/5)
+ return 2.53+1.39*t*t*(3-2*t)
+}
+export function walkingPlace(p,current){
+ if(current?.street&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<8)return current.name
+ const t=landmarks.find(t=>Math.hypot(p[0]-t.walk[0],p[1]-t.walk[1])<12)
  return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
 }
 export function jump(s,t){
@@ -63,7 +106,7 @@ export function jump(s,t){
 }
 export function tripIndex(search){
  const key=new URLSearchParams(search).get('vista')
- return trips.findIndex(t=>t.id===key)
+ return indexes.get(key)??-1
 }
 export function mapLink(params,s){
  const value=params.get('punto')||''

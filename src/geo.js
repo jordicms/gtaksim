@@ -1,4 +1,5 @@
 import {desertProfile} from './desert.js'
+import {suspended} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
 export const bearing = 49*Math.PI/180
 export function project({lat,lon}){
@@ -46,7 +47,9 @@ export function collides(p,x,z,r){
 }
 export function buildingIndex(buildings){
   const grid=new Map()
-  for(const {p,holes} of buildings){
+  for(const building of buildings){
+    if(suspended(building))continue
+    const {p,holes}=building
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
     for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)
       for(let j=Math.floor(Math.min(...zs)/40);j<=Math.floor(Math.max(...zs)/40);j++){

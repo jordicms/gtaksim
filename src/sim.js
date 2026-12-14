@@ -6,6 +6,7 @@ import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
 import {bayWidth} from './town.js'
+import {centreLane} from './streets.js'
 import {visits} from './visits.js'
 export const {sin,cos,PI}=Math
 export const diff=(a,b)=>Math.atan2(sin(a-b),cos(a-b))
@@ -159,7 +160,7 @@ export function simulation(map,notify=()=>{},records={}){
   const pt=i.p?i:stops[i]
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
-  let p=move(pt.p,a,0,pt.e.r.id===55378185?0:Math.min(2.4,pt.e.r.w*.22))
+  let p=move(pt.p,a,0,centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
   refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
@@ -286,7 +287,7 @@ export function simulation(map,notify=()=>{},records={}){
    s.skid=s.yawKick=s.speed=0
   }else{s.car=q;s.angle=a}
  }
- function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
+ function lane(e){return centreLane(e.r)?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e,from){
    if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)
      return e.from.p[1]>3391.6&&e.to.p[1]<3434?9.45:7.94

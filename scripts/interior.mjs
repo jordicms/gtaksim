@@ -117,7 +117,7 @@ async function check(touch){
      }else await page.keyboard.press('n')
      if(group!=='Centro'||i)await ready(id)
      else await frames(10)
-     if(['centro','plaza','horquilla','cima','amanecer','atardecer','centro-noche'].includes(id)){
+     if(['centro','plaza','teatre','ajuntament','moll','la-pau','horquilla','cima','amanecer','atardecer','centro-noche'].includes(id)){
        const onFoot=!!trips.find(t=>t.id===id).walk
        for(let j=1;j<=(onFoot?3:4);j++){
          if(touch)await click('#cam')

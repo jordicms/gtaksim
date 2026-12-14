@@ -1,0 +1,28 @@
+// The existing cadastral volumes still supply the roofs, side walls,
+// distant silhouettes and collision shapes for these public buildings.
+// Keys are first vertices in the municipal dataset, as for the villas.
+// The narrow parts along these lanes project from the upper storeys.
+// Their supporting ground floors belong to the adjoining volumes.
+const projections=new Set([
+ '-915.4,-401.1/-916,-401.1','-892.3,-408.5/-892.4,-409.4','-875.5,-415.1/-875.3,-413.4', // la Mar
+ '-1143.8,209.3/-1143.8,210.3','-1154.5,209.3/-1154.5,210.3', // carrer del Desert
+ '-901,-79.7/-901.6,-79.8','-900.4,-86.7/-901,-86.8', // Estatut
+ '-888.6,-356.3/-888.5,-355.6','-869.7,-358.2/-869.6,-357.5' // Correus
+])
+export function suspended(b){
+ if(!b.levels)return !!b.overhang
+ const [x,z]=b.p[0]
+ // Three volumes in Correus start at the same corner. Check the edge.
+ return x> -1155&&x< -869&&z> -416&&z<210&&projections.has(b.p[0]+'/'+b.p[1])
+}
+const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
+const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',
+ '-924.6,-272.1','-922,-271.5','-916.1,-271.5','-914.5,-289.6','-923.2,-266.3'])
+export function civicBlock(b){
+ const [x,z]=b.p[0]
+ if(x< -1043||x> -800||z< -310||z> -104)return
+ const id=x+','+z
+ if(hall.has(id))return '#decaab'
+ if(theatre.has(id))return '#f2eee8'
+ if(id==='-807.5,-104.4')return '#e6ab83'
+}

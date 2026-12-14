@@ -1,6 +1,6 @@
 import {labControls} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
-import {trips,jump,tripIndex,mapLink,tripGroups,nextTripIndex,walkingPlace} from './trips.js'
+import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {surfaceMap} from './texture.js'
 import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
@@ -39,20 +39,31 @@ function button(parent,label,fn,detail='',badge=''){
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
 let lastTrip=-1,tripGroup='Todos',labUI
+const tripButtons=new Map()
+function searchTrips(){
+ const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
+ const results=matchingTrips(ids,query)
+ $('stops').replaceChildren(...results.map(id=>tripButtons.get(id)))
+ text('matches',query?(results.length?results.length+' / '+ids.length:'Sin resultados'):'')
+ text('nextTrip',query?'Ir al primero':'Siguiente →')
+ $('nextTrip').disabled=!results.length
+}
+function openResult(){
+ if(!$('tripSearch').value.trim())return cycleTrip(1)
+ $('stops').firstElementChild?.click()
+}
 function filterTrips(group){
  tripGroup=group
- const ids=tripGroups[group]
  for(const el of $('tripFilters').children)el.setAttribute('aria-pressed',el.dataset.group===group)
- const stops=$('stops')
- for(const el of stops.children){
-   el.hidden=!ids.includes(el.dataset.vista)
+ $('tripSearch').value=''
+ $('tripSearch').placeholder=group==='Todos'?'Buscar destino o calle':'Buscar en '+group
+ searchTrips()
+ for(const el of $('stops').children){
    const current=el.dataset.vista===trips[lastTrip]?.id
    el.classList.toggle('current',current)
    if(current)el.setAttribute('aria-current','location')
    else el.removeAttribute('aria-current')
  }
- // Keep tab order, swipe order and B/N in sync.
- for(const id of ids)stops.append(stops.querySelector('[data-vista="'+id+'"]'))
  $('pages').scrollTop=0
 }
 function shareLocation(key,value){
@@ -136,7 +147,14 @@ function controls(){
  $('close').onclick=$('resume').onclick=resume
  $('free').onclick=()=>{s.free();resume()}
  $('tripKey').onclick=()=>menu('trips')
- $('nextTrip').onclick=()=>cycleTrip(1)
+ $('nextTrip').onclick=openResult
+ $('tripSearch').oninput=searchTrips
+ $('tripSearch').onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing){e.preventDefault();openResult()}
+   if(e.key==='Escape'&&e.currentTarget.value){
+     e.stopPropagation();e.preventDefault();e.currentTarget.value='';searchTrips()
+   }
+ }
  for(const [group,ids] of Object.entries(tripGroups)){
    const el=button('tripFilters',group,()=>filterTrips(group),'',String(ids.length))
    el.dataset.group=group
@@ -144,6 +162,7 @@ function controls(){
  trips.forEach((t,i)=>{
    const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null||t.walk?'A pie':'Coche')
    el.dataset.vista=t.id
+   tripButtons.set(t.id,el)
    const n=document.createElement('i');n.textContent=i<10?(i+1)%10:'↗';el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);resume()}
@@ -255,7 +274,7 @@ function hud(){
  $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  $('speak').hidden=!s.foot||!s.speaker
  text('exit',s.foot?'Subir':'A pie')
- const here=s.foot&&(walkingPlace(p)||visits.find(v=>dist(v[3],p)<12)?.[0])
+ const here=s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
  const promenade=avenue&&(p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent')
@@ -340,7 +359,10 @@ async function boot(){
  labUI=labControls(s,auto=>quick(trips.findIndex(t=>t.id==='impactos'),auto),notice)
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
- if(initial>=0)quick(initial)
+ if(initial>=0){
+   if(trips[initial].street)tripGroup='Calles'
+   quick(initial)
+ }
  else if(pin!=null){selected=pin;mapTravel()}
  s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
 }

@@ -4,6 +4,7 @@ import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
 import {updateSky,sunlight} from './sky.js'
 import {footHeight} from './paseo.js'
+import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
 import {buildWorld} from './world.js'
@@ -158,7 +159,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
      camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
-     const eyeLevel=s.foot?(dist(p,[-915.9,-264.5])<6||dist(p,[-979.36,-258.62])<6?3.92:2.53):.92
+     const eyeLevel=s.foot?walkingAim(p):.92
      camera.lookAt(tx,ground+jump*.85+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:eyeLevel),tz)
    }
    const {x,z}=camera.position
