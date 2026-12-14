@@ -3,6 +3,7 @@ import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
+import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
@@ -114,6 +115,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})
  }
  const terrers=terrersPlan(map,obstacles,parked)
+ const torreon=torreonPlan(map,obstacles)
  const yieldAtTerrers=(v,pedestrians)=>v.p[1]>1100&&v.p[1]<2840?coastalYield(terrers.marks,v,pedestrians):Infinity
- return {obstacles,parked,town,height,terrers,yieldAtTerrers}
+ return {obstacles,parked,town,height,terrers,torreon,yieldAtTerrers}
 }

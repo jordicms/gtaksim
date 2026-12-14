@@ -1,6 +1,7 @@
 import {isPromenade} from './heliopolis.js'
 import {onAvenue} from './terrers.js'
 import {Batch,box,tube,PI,ball,contactPatch} from './art.js'
+import {towerBeds} from './torreon.js'
 import {visits} from './visits.js'
 import {random,dist} from './geo.js'
 export function gardens(scene,props,plants,height,avenue,map,solid){
@@ -64,10 +65,10 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
    block('#41524c',x-4.5,z+s*(w+2.58)*.5,1.32,.066,.059,w-2.58)
   }
  }
- for(const [x,z]of [[-14,6],[-8,28],[11,28],[11,-8],[-15,-6]]){
+ for(const [x,z]of towerBeds){
    palm(x,z,7.8+rng()*1.7);bed(x,z,1.21)
  }
- for(const [x,z,a]of [[-12,9,PI/2],[-5,28,PI],[8,28,PI],[-13,-4,PI/2]])put(props.Banco,0xffffff,x,z,-.035,1,1,1,a)
+ for(const [x,z,a]of [[-12,9,PI/2],[-5,28,PI],[4.8,27,PI],[-13,-4,PI/2]])put(props.Banco,0xffffff,x,z,-.035,1,1,1,a)
  for(const [x,z]of [[-14,-1692],[-8,-1686],[12,-1681],[21,-1688],[24,-1702],[26,-1716]]){
    palm(x,z,8+rng()*2.6);bed(x,z,1.55)
  }

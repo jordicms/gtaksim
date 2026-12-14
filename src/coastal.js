@@ -2,10 +2,8 @@ import {dist,lineX,random} from './geo.js'
 import {Batch,Surface,box,tube,ball,label} from './art.js'
 import {streetFinish} from './pbr.js'
 
-export function walkLine(map){
- const points=map.roads.filter(r=>r.kind==='pedestrian'&&/Ferrandis|Bernat Artola|Pilar Coloma/.test(r.name)&&r.p[0][0]>-90&&r.p[0][1]<151&&r.p[0][1]>-1670&&!(r.p[0][1]===-816.3||r.p[0][1]===-771.6)).flatMap(r=>r.p)
- return [[-23.9,-1668.6],...points,[-55.5,-716.4],[-60,-730.2],[-67.6,148]].sort((a,b)=>a[1]-b[1]).filter((p,i,l)=>!i||p[1]!==l[i-1][1])
-}
+import {walkLine,plazaEnd} from './torreon.js'
+export {walkLine}
 export function parking(street){
  for(let i=0;i<27;i++){
   const z=185+i*5.31,x=-75.3-(z-161.5)*.61
@@ -23,14 +21,15 @@ export function coast(scene,map,height,props,tile,lights,trees){
  const pt=(x,z,h)=>[x,height(x,z)+h,z]
  const strip=(a,z,u,v,y,c)=>surface.quad(pt(road(a)+u,a,y),pt(road(z)+u,z,y),pt(road(z)+v,z,y),pt(road(a)+v,a,y),c)
  const clear=z=>[8,-364,-828,-1601,-1705,-49,-135,-716,-1050,124].every(k=>Math.abs(k-z)>12)
- for(let z=-1668.6;z<148;z+=2){
-  const end=Math.min(z+2,148)
+ const finish=(map.street||map.inland)?.torreon?plazaEnd:148
+ for(let z=-1668.6;z<finish;z+=2){
+  const end=Math.min(z+2,finish)
   strip(z,end,-4.43,4.43,-.018,'#e1c8a9')
   strip(z,end,-3.14,3.14,-.011,'#ede1c7')
   for(let s of [-1,1])strip(z,end,3.14*s,3.43*s,-.005,'#a4664b')
   strip(z,z+.12,-4.36,4.36,-.002,'#b79579')
  }
- for(let z=-1667,i=0;z<145;z+=8,i++){
+ for(let z=-1667,i=0;z<finish-3;z+=8,i++){
   const x=road(z),a=Math.atan2(road(z+2)-road(z-2),4)
   if(clear(z)&&z< -100&&z> -1650){
    const u=x-4.56

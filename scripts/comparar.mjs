@@ -3,10 +3,19 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon]')
 const coast=route==='costa',interior=route==='interior'
-const ratlla=route==='ratlla',terrers=route==='terrers'
-const scenes=ratlla||interior||terrers?(terrers?[
+const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon'
+const scenes=ratlla||interior||terrers||torreon?(torreon?[
+ ['farcha','La entrada al puente marca el fin de la calzada. Dos barandillas acompañan las bandas transversales hasta la primera fila de pinos.'],
+ ['barranc','Vista hacia el mar desde el puente. El cauce estacional de Farcha separa el parque de la última rotonda de la avenida.'],
+ ['parque-torreon','El sendero continúa entre los pinos. Los asientos blancos a la izquierda siguen la curva del paseo.'],
+ ['torreon','La plaza se abre a la arena y a los nuevos jardines. Busca la hilera de palmeras junto a la tarima.'],
+ ['tarima','Desde la pasarela de madera se ve la torre completa y la puerta del lado de la plaza.'],
+ ['jardin-torreon','Entre los árboles, los caminos se bifurcan hacia la torre, el paseo de las villas y la playa.'],
+ ['farcha','El puente con la configuración Eco y mandos táctiles emulados.',true],
+ ['parque-torreon','El sendero y los pinos en Eco. La geometría de los caminos es la misma que en Alta.',true]
+]:terrers?[
  ['botavara','Tras las paradas de autobús, los bancos y la doble fila de palmeras acompañan la bajada hasta la pasarela.'],
  ['eivissa','Las lamas sustituyen a los setos a la altura de Eivissa. El carril bici continúa junto a los pasos pintados.'],
  ['mirador','La pérgola enmarca el comienzo de la rampa. La cubierta de los locales forma el paseo elevado.'],
@@ -61,7 +70,7 @@ const scenes=ratlla||interior||terrers?(terrers?[
  ['centro','En Eco se conservan las fachadas y el mobiliario con menos detalle en la distancia.',true],
  ['horquilla','En Eco se mantiene el trazado de la curva y el apoyo del coche sobre el firme.',true]
 ]).map(([id,note,eco])=>{
- const {name,time}=trips.find(t=>t.id===id)
+ const {name,time=655}=trips.find(t=>t.id===id)
  const hour=[Math.floor(time/60)%24,time%60].map(n=>String(n).padStart(2,'0')).join(':')
  return [name+(eco?' · Eco':''),hour,note,id,!!eco]
 }):coast?[
@@ -149,12 +158,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

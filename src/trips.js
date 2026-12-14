@@ -68,6 +68,11 @@ export const trips=[
  {id:'sigalero',name:'Sigalero',detail:'Cerramientos y acceso al mar',point:[-27.8,2608.1],time:696},
  {id:'ribalta',name:'Ribalta',detail:'Última curva antes de Heliòpolis',point:[16.72,2714.2],time:1010},
  {id:'anden',name:'Andén de Heliòpolis',detail:'Marquesina y carril bici junto al mar',point:[61.31,2797.97],walk:[64.18,2778.51],look:-0.875,time:640},
+ {id:'farcha',name:'Puente de Farcha',detail:'Entrada peatonal al Torreón',point:[-73.01,168.76],walk:[-65.82,147.45],look:0.388,time:645},
+ {id:'barranc',name:'Barranco de Farcha',detail:'Barandillas y desembocadura',point:[-73.01,168.76],walk:[-58.79,135.03],look:1.415,time:710},
+ {id:'parque-torreon',name:'Parque del Torreón',detail:'Sendero entre la plaza y los pinos',point:[-73.01,168.76],walk:[-35.64,91.13],look:0.507,time:585},
+ {id:'tarima',name:'Tarima del Torreón',detail:'La torre desde las palmeras',point:[-73.01,168.76],walk:[15.2,21],look:-0.86,time:659},
+ {id:'jardin-torreon',name:'Jardín junto a la torre',detail:'Camino de la playa de la Torre',point:[-73.01,168.76],walk:[-1.42,-35.09],look:3,time:923},
  ...streets
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -96,7 +101,8 @@ export const tripGroups={
  Costa:['mohino','heliopolis',
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
    'parada','bassot','playa-bassot','tasio',
-   'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis','torreon','villa-elisa','amanecer','orilla'],
+   'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis',
+   'farcha','barranc','parque-torreon','tarima','torreon','jardin-torreon','villa-elisa','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],
  Impactos:['impactos']
 }
@@ -106,7 +112,7 @@ export function nextTripIndex(current,dir,group='Todos'){
  return indexes.get(id)
 }
 const landmarks=trips.filter(t=>t.walk&&!t.street&&t.id!=='playa-bassot')
-const highViews=[visits[5][3],...['plaza','teatre','ajuntament','piruli'].map(id=>trips[indexes.get(id)].walk)]
+const highViews=[visits[5][3],...['plaza','teatre','ajuntament','piruli','tarima'].map(id=>trips[indexes.get(id)].walk)]
 export function walkingAim(p){
  let distance=9
  for(const [x,z] of highViews)distance=Math.min(distance,Math.hypot(x-p[0],z-p[1]))

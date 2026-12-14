@@ -17,6 +17,7 @@ import {terrersBeach} from './boardwalks.js'
 import {gardens} from './gardens.js'
 import {landmarks} from './landmarks.js'
 import {coast} from './coastal.js'
+import {towerBeach,torreonView} from './torreonView.js'
 import {region} from './region.js'
 import {streetFinish} from './pbr.js'
 import {isSection} from './survey.js'
@@ -103,6 +104,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const ocean=coastline(scene,edge,map.shore,dome.material.uniforms,sand=>{
     dryBeach(sand,crossSection(map),map,height)
     terrersBeach(sand,map,height)
+    towerBeach(sand,map,height)
   })
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
@@ -286,6 +288,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   heliopolis(shoreView)
   terrersView(shoreView)
+  torreonView({...shoreView,gravel})
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)

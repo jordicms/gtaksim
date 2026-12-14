@@ -13,7 +13,7 @@ const executablePath=process.env.BRISA_CHROME
 const browser=await chromium.launch({channel:executablePath?undefined:'chrome',executablePath,headless:true,args:['--enable-gpu']})
 const errors=[]
 const coast=tripGroups.Costa
-const views=coast.slice(coast.indexOf('botavara'),coast.indexOf('piruli')+1).map(id=>trips.find(t=>t.id===id))
+const views=coast.slice(coast.indexOf('botavara'),coast.indexOf('jardin-torreon')+1).map(id=>trips.find(t=>t.id===id))
 async function check(touch){
  const quality=touch?'Eco':'Alta'
  const page=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch})
@@ -63,7 +63,8 @@ async function check(touch){
    await page.locator('#toast').waitFor({state:'hidden'})
    await capture(trip.id,true)
    const street=await page.locator('#street').textContent()
-   assert.equal(street,trip.walk&&trip.id!=='playa-bassot'?trip.name:'Avinguda de Ferrandis Salvador')
+   const named=trip.visit!=null||trip.walk&&trip.id!=='playa-bassot'
+   assert.equal(street,named?trip.name:'Avinguda de Ferrandis Salvador')
    await checkControls()
    console.log(quality,trip.id,street)
  }
