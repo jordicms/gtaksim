@@ -4,7 +4,7 @@
 
 ## Qué hacer en Brisa
 
-**Esc** o el botón de pausa abre las nueve misiones. En móvil también puedes tocar el objetivo. Para explorar sin un encargo elige **Paseo libre**. El progreso se guarda en el navegador al completar cada misión. La recompensa solo se suma la primera vez. Las marcas de las cinco misiones originales se conservan.
+**Esc** o el botón de pausa abre las nueve misiones. En móvil también puedes tocar el objetivo fuera de la ruta guiada. Para explorar sin un encargo elige **Paseo libre**. El progreso se guarda en el navegador al completar cada misión. La recompensa solo se suma la primera vez. Las marcas de las cinco misiones originales se conservan.
 
 | Historia | Cómo jugar |
 |---|---|
@@ -67,9 +67,26 @@ BRISA_CAPTURAS="$fotos/cabinas" npm run retrovisores
 npm run album -- "$fotos/vida" "$fotos/subida" "$fotos/cabinas" "$fotos/coches"
 ```
 
+## De la Ratlla a Voramar
+
+Abre **Ciudad** con **T** o toca el reloj. En **De la Ratlla a Voramar** puedes elegir cualquiera de los dos tramos.
+
+- [En coche desde la Ratlla](https://jordicms.github.io/gtaksim/index.html?ruta=costa&coche=serra). El coche recorre 4,46 km en unos seis minutos. Sigue el carril, reduce la velocidad en las curvas y aparca junto al paseo. Puedes elegir otro modelo con **L** antes de empezar.
+- [A pie desde el Torreón](https://jordicms.github.io/gtaksim/index.html?ruta=villas). Son 1,87 km hasta el hotel Voramar, unos ocho minutos a pie o cuatro y medio corriendo. Elige **Seguir a pie** al terminar la avenida para bajar junto a tu coche. Pulsa **X** o toca **Correr** para cambiar de ritmo. También puedes mantener pulsada **Mayús** para acelerar.
+
+Pulsa **G** o toca el objetivo para detenerte. Arrastra para mirar alrededor y pulsa **K** en 3D para guardar una foto. Vuelve a pulsar **G** o toca **Continuar** para reanudar el recorrido. **C** cambia de cámara. En la primera cámara a pie verás cómo la vista se orienta hacia la torre, las villas y el hotel. Este giro se omite si tienes activada la opción de reducir el movimiento en el dispositivo.
+
+Para salir de la ruta, muévete, frena, toca **Salir** o pulsa **E**. La circulación móvil vuelve al recuperar el control. Durante la guía se conservan los coches aparcados y las colisiones. El coche usa los controles de la simulación y el personaje camina por los senderos del mapa.
+
+### Medir un recorrido en tu dispositivo
+
+Prueba la [ruta con contador y contactos Rapier](https://jordicms.github.io/gtaksim/index.html?ruta=costa&coche=serra&fisica=rapier&fps). Al llegar verás la media de fotogramas por segundo y el percentil 95, el tiempo en milisegundos que no supera el 95 % de los intervalos entre fotogramas. Un tiempo menor indica mayor fluidez.
+
+Al terminar cada tramo, **Ciudad → Guardar JSON** permite descargar la última medición del coche y la última del paseo a pie por separado. Se actualizan al repetir y se borran de la sesión al recargar la página. El juego no las envía a un servidor. El informe separa los lugares del recorrido, excluye los menús, las paradas y las pestañas ocultas y recoge la resolución de la ventana, la calidad, el motor, los sectores y los recursos de dibujo. En algunos navegadores incluye una estimación del montón de JavaScript. No representa toda la memoria del navegador o de la tarjeta gráfica.
+
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **123 destinos**. En **Todos** aparecen los 57 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **128 destinos**. En **Todos** aparecen los 62 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -134,6 +151,11 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Sigalero](https://jordicms.github.io/gtaksim/index.html?vista=sigalero) | En coche · Cerramientos y acceso al mar |
 | ↗ | [Ribalta](https://jordicms.github.io/gtaksim/index.html?vista=ribalta) | En coche · Última curva antes de Heliòpolis |
 | ↗ | [Andén de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=anden) | A pie · Marquesina y carril bici junto al mar |
+| ↗ | [Puente de Farcha](https://jordicms.github.io/gtaksim/index.html?vista=farcha) | A pie · Entrada peatonal al Torreón |
+| ↗ | [Barranco de Farcha](https://jordicms.github.io/gtaksim/index.html?vista=barranc) | A pie · Barandillas y desembocadura |
+| ↗ | [Parque del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=parque-torreon) | A pie · Sendero entre la plaza y los pinos |
+| ↗ | [Tarima del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=tarima) | A pie · La torre desde las palmeras |
+| ↗ | [Jardín junto a la torre](https://jordicms.github.io/gtaksim/index.html?vista=jardin-torreon) | A pie · Camino de la playa de la Torre |
 
 Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
@@ -180,11 +202,13 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red y el reintento. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 26 vistas de costa, desde el espigón de Els Terrers hasta el Pirulí, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 33 vistas de costa, desde el espigón de Els Terrers hasta el Pirulí y el parque del Torreón, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
 - **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento.
 - **Avenida completa**. `npm run litoral` amplía el recorrido de la Ratlla hasta el extremo norte de Ferrandis Salvador. Sigue el carril derecho al entrar en el tramo de doble sentido y el centro de los de sentido único. La comparación de los dos motores a lo largo de 4,46 km se ejecuta en Pages.
+- `npm run guiado` recorre ambos tramos con cada coche y los dos motores, a frecuencias de 30, 60, 90 y 144 Hz. Prueba las paradas, el aparcamiento y la salida a pie.
+- `npm run paseo` comprueba en Chrome los mandos de la ruta guiada y el regreso al paseo libre. Incluye la vista cenital y el HTML sin red. Con `npm run paseo -- --completo --rondas=2` recorre dos veces la ruta en Alta y Eco, con Rapier en el coche y corriendo a pie. El ensayo dura unos 43 minutos a velocidad real. Puedes elegir un solo modo con `--alta` o `--eco` o hacer el tramo a pie caminando con `--andar`. Si defines `BRISA_CAPTURAS`, guarda las capturas, los informes y la memoria medida por Chrome entre tramos.
 - **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
 - **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
 - **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
@@ -201,6 +225,25 @@ En los cruces se agrupan los nodos próximos y se da paso según la aproximació
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
 En Ferrandis Salvador se han detallado **4,19 km continuos y 53 pasos de peatones**. Hay seis pasos en el tramo residencial, veinte en el enlace de Els Terrers y veintisiete en los últimos 1.724 m hasta la Ratlla. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+### El puente de Farcha y el parque del Torreón
+
+Para situar el paso peatonal se han usado las vías de OpenStreetMap y el [proyecto de ordenación de la playa de la Torre de San Vicente](https://www.miteco.gob.es/va/costas/temas/proteccion-costa/actuaciones-proteccion-costa/castellon/120213-ordenacion-playa-torre-san-vicente.html) del Ministerio para la Transición Ecológica, con su plano y su [fotografía de la tarima](https://www.miteco.gob.es/content/dam/miteco/es/costas/temas/proteccion-costa/VISTA%20GENERAL%202_1_tcm30-268547.JPG). Estas vistas sirven de referencia para modelar las piezas en 3D. Las anchuras, la vegetación, la escultura de mosaico, el lecho estacional y el mobiliario son interpretaciones del juego.
+
+| Punto | Fecha | Observación |
+|---|---|---|
+| [Final de Ferrandis Salvador](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0469519,0.0677139&heading=80&pitch=-7&fov=90) | Noviembre de 2024 | Fin del tráfico, barandilla tubular y losas transversales. |
+| [Puente de Farcha](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0470009,0.0680628&heading=65&pitch=-7&fov=90) | Agosto de 2018 | Bandas grises, bancos blancos, escultura y comienzo de la arboleda. |
+| [Acceso al parque](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0470805,0.0684022&heading=60&pitch=-7&fov=90) | Agosto de 2018 | Pinos, farolas en ángulo, bajos con toldos y murete claro. |
+| [Entorno de la torre](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0472614,0.0695281&heading=244&pitch=-7&fov=90) | Octubre de 2018 | Tarima, bancos curvos y jardineras de palmeras junto a la arena. |
+
+Para comparar las cinco llegadas nuevas y la vista de la torre, usa una copia de la edición `92b51a3` con los archivos actuales `src/trips.js` y `src/streets.js`. Compila ambas copias. Desde la nueva, con Chrome instalado, ejecuta lo siguiente.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/torreon Brisa-Torreon.html torreon
+```
+
+Abre `Brisa-Torreon.html` para ver los seis pares en Alta y dos más en Eco. El reloj está detenido y la posición y la orientación son las mismas en ambas ediciones. El enlace de cada vista abre la partida en la web.
 
 ### De Els Terrers a Heliòpolis
 

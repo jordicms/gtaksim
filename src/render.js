@@ -169,6 +169,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      back=T.MathUtils.lerp(back,5.25,inspect)
      y-=.97*inspect
      if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
+     // Stay inside the esplanade while turning towards the tower.
+     if(s.tour?.walk&&mode===0)back=T.MathUtils.lerp(3.47,back,T.MathUtils.smoothstep(Math.abs(p[1]-13),16,37))
      for(let d=1.5;d<back;d+=.6)if(s.blocked(...move(p,ang,-d),.4)){back=d-.55;y+=2.6;break}
      const [x,z]=move(p,ang,-back)
      const onRamp=s.foot&&p[1]>1400&&p[1]<1742&&p[0]>-216&&p[0]<-119

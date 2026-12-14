@@ -1,3 +1,5 @@
+import {scenicAngle} from './coastTour.js'
+import {tourControls} from './tourUI.js'
 import {breakdown} from './incidents.js'
 import {venues,venue,stampsKey} from './venues.js'
 import {climbKey,loadBests,timeLabel} from './hill.js'
@@ -8,7 +10,7 @@ import {frameCounter,meterLabel} from './meter.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {surfaceMap} from './texture.js'
-import {simulation,jobs,rhythm,hhmm,days} from './sim.js'
+import {simulation,jobs,rhythm,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
 import {litoral} from './litoral.js'
 import {levante} from './levante.js'
@@ -26,6 +28,7 @@ const events=[
 ]
 const recordsKey='brisa-1'
 const coarse=matchMedia('(pointer:coarse)').matches
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 import {visits} from './visits.js'
 import {parking} from './coastal.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
@@ -46,7 +49,7 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
-let lastTrip=-1,tripGroup='Todos',labUI,garagePanel
+let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours
 const tripButtons=new Map()
 function searchTrips(){
  const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
@@ -77,7 +80,7 @@ function filterTrips(group){
 function shareLocation(key,value){
  try{
    const url=new URL(location.href)
-   for(const name of ['vista','punto','destino','mision','interior','suceso'])url.searchParams.delete(name)
+   for(const name of ['vista','punto','destino','mision','interior','suceso','ruta'])url.searchParams.delete(name)
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
    if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
@@ -181,6 +184,9 @@ function controls(){
     if(code==='KeyN'||code==='KeyB')return cycleTrip(code==='KeyN'?1:-1)
   }
   if(paused)return
+  if(s.tour&&code==='KeyG')return tours.pause()
+  if(s.tour?.walk&&code==='KeyX')return tours.pace()
+  if(s.tour&&code==='KeyQ')return
   labUI.key(code)
   if(code==='KeyE'||code==='KeyF'){s.toggle();resetCamera()}
   if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
@@ -243,7 +249,8 @@ function controls(){
  $('speak').onclick=()=>command('KeyQ')
  $('carKey').onclick=()=>menu('garage')
  $('exit').onclick=()=>command(s.race?'KeyR':'KeyE');$('cam').onclick=()=>command('KeyC')
- $('pause').onclick=$('objective').onclick=()=>menu('jobs')
+ $('pause').onclick=()=>menu('jobs')
+ $('objective').onclick=()=>s.tour?tours.pause():menu('jobs')
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
  $('close').onclick=$('resume').onclick=resume
  $('showGhost').onchange=e=>{
@@ -397,8 +404,9 @@ function audio(){
 }
 function hud(){
  labUI.hud(flat)
+ $('tourRun').hidden=!s.tour?.walk
  if(!s.lab){
-   $('hand').hidden=!s.foot
+   $('hand').hidden=!s.foot||!!s.tour
    $('pedal').hidden=!!s.foot
  }
  text('hand',s.foot?'Correr':'Mano')
@@ -425,7 +433,7 @@ function hud(){
  text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
- $('objective').hidden=!!s.lab||s.dialog?.at==='finish'
+ $('objective').hidden=!!s.lab||s.dialog?.at==='finish'||s.dialog?.at==='tour'
  $('speed').hidden=!!room
  $('hud').classList.toggle('inside',!!room)
  $('hud').classList.toggle('story',!!(j?.venue||s.entrance))
@@ -445,6 +453,8 @@ function hud(){
  text('gear',s.foot?'A pie':v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
  const pct=Math.min(100,v*100/s.vehicle.limit)
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
+ $('hud').classList.toggle('guided',!!s.tour)
+ tours.hud()
  if(v>1||s.foot||s.t>15)$('help').style.opacity=0
 }
 let photoPending=false
@@ -460,7 +470,13 @@ function loop(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
  if(!paused){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
-   if(!drag&&Math.abs(s.speed)>.3){orbit*=Math.exp(-dt*3);lift*=Math.exp(-dt*3)}
+   if(!drag&&Math.abs(s.speed)>.3){
+     const scenic=cam===0&&s.tour?.walk&&!reduceMotion.matches
+     const target=scenic?scenicAngle(s.foot,s.angle):0
+     const damping=Math.exp(-dt*(scenic?3.8:3))
+     orbit=scenic?target+diff(orbit,target)*damping:orbit*damping
+     lift*=damping
+   }
    if(flat)atlas.draw($('aerial'),false,-1,true)
    else{
      view.draw(frameTime?dt:0,cam,orbit,lift)
@@ -471,7 +487,10 @@ function loop(ms){
  }
  // The first RAF timestamp can predate world construction. Measure when
  // the completed frame is submitted, on the same clock for every sample.
- if(meter)meter(performance.now(),!paused&&!flat&&!document.hidden)
+ const active=!paused&&!document.hidden
+ const now=performance.now()
+ tours.frame(now,active)
+ if(meter)meter(now,active&&!flat)
  requestAnimationFrame(loop)
 }
 function unpack(key){
@@ -540,6 +559,11 @@ async function boot(){
    }catch{}
    resetCamera();resume();notice(model.name+' · '+model.kind)
  })
+ tours=tourControls(s,map,view,{
+   get:$,text,button,notice,coarse,share:shareLocation,quality:()=>flat?'Cenital':high?'Alta':'Eco',
+   reset(){lastTrip=-1;keys={};drag=null;resetCamera();if(paused)resume()}
+ })
+ document.addEventListener('visibilitychange',()=>tours.frame(0,false))
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
@@ -547,6 +571,7 @@ async function boot(){
  if(mission>=0)story(mission)
  else if(place)indoors(place)
  else if(params.get('suceso')==='averia')streetEvent()
+ else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'
    quick(initial)

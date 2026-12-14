@@ -145,7 +145,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
- const s={incidents:incidents(),entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.physics=freePhysics(s,inland?.height,notify)
  const player=()=>s.foot||s.car
@@ -209,6 +209,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.until=s.t+w.delay
  }
  function travel(i){
+  s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
@@ -302,12 +303,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   stage()
  }
  function free(id){
-  s.race=null;s.entrance=null
+  s.tour=null;s.race=null;s.entrance=null
   endTrial()
   if(id!=null)s.culture.leave()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
+  if(s.tour)return s.tour.cancel()
   if(s.race)return notify('Elige Paseo libre en Misiones para dejar la subida')
   if(s.room){s.culture.leave();return}
   if(s.foot){
@@ -329,6 +331,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.culture.active())stage()
  }
  function rescue(){
+  s.tour?.cancel()
   if(s.race)return s.race.reset()
   s.culture.leave()
   const a=net.snap(s.car,true,true)
@@ -582,7 +585,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       endTrial();notify('Fin de la prueba · Paseo libre')
     }
   }
-  s.t+=dt;s.time=(s.time+dt*(s.job<0?1.6:s.job===1?.16:.32))%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
+  if(s.tour)keys=s.tour.input(dt,keys)
+  s.t+=dt;s.time=(s.time+dt*(s.tour?s.tour.paused?0:.8:s.job<0?1.6:s.job===1?.16:.32))%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0
   if(update){
@@ -591,10 +595,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.physics.before()
   drive(dt,keys)
   if(s.race)return s.race.tick(dt,keys)
-  population(dt)
+  if(!s.tour)population(dt)
   if(!s.lab?.engine)contacts(s,clear,s.physics.after(dt,clear))
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
+  s.tour?.after()
  }
  Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[])].map((mark,i)=>{

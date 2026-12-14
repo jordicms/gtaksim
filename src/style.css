@@ -33,7 +33,7 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 #toast{max-width:min(360px,92vw);line-height:1.4;top:15%}
 @media(max-width:930px){#tip{top:calc(var(--edge) + 56px);right:var(--edge);left:auto;max-width:36vw;transform:none;padding:8px;font-size:11px}#toast{top:38%}#speak{bottom:25%}}
 @media(max-width:500px){#tip{top:56px}#speak{bottom:31%}#toast{top:35%}#clock{padding:0 6px}}
-@media(max-width:370px){#touch #hand:not([hidden]){font-size:9px}#day{display:none}#touch button{width:39px}}
+@media(max-width:370px){#touch :is(#hand,#tourRun):not([hidden]){font-size:9px}#day{display:none}#touch button{width:39px}}
 #tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:7px;margin:12px 0 22px}#tour button{display:flex;justify-content:space-between;text-align:left;background:#214344;color:#fcf9e9;padding:12px 15px;border:1px solid #47746a}#tour button:hover,#tour button:focus{background:#356158}#tour b{color:#ffdc81}
 #places{max-height:min(398px,48vh);overflow-y:auto;scrollbar-color:#80b8ae transparent;scrollbar-width:thin}#mapGrid #full{align-self:start}#places button{min-height:36px}
 #tripKey{display:flex;gap:6px;color:var(--gold);font-size:13px}
@@ -103,12 +103,12 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 #axleLoad::-webkit-progress-bar{background:var(--gold)}
 #axleLoad::-webkit-progress-value{background:#74dfc9}
 #axleLoad::-moz-progress-bar{background:#74dfc9}
-#touch #hand,#touch #pedal{font-size:11px}
+#touch #hand,#touch #tourRun,#touch #pedal{font-size:11px}
 @media(max-width:620px),(max-height:530px){
  #trials{margin:3px 0 6px}
  #trials button{font-size:11px;padding:5px}
  #axles{margin-bottom:7px;font-size:10px}
- #touch:has(#hand:not([hidden])) button{width:min(44px,11vw)}
+ #touch:has(:is(#hand,#tourRun):not([hidden])) button{width:min(44px,11vw)}
 }
 @media(max-height:500px){
  #lab:not([hidden])~#mapKey{display:none}
@@ -125,7 +125,7 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 }
 @media(pointer:coarse){
  #cases button,#trials button,.labActions button{min-height:31px}
- #touch:has(#hand:not([hidden])) button{width:min(48px,10.65vw)}
+ #touch:has(:is(#hand,#tourRun):not([hidden])) button{width:min(48px,10.65vw)}
 }
 @media(max-width:370px){
  #lab{max-width:calc(100vw - 24px)}
@@ -237,6 +237,27 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #pace{font-size:12px}#podium b{font-size:13px}#podium span{font-size:11px}
 }
 @media(max-width:370px){.racing #touch #exit{font-size:8px}#podium span{font-size:10px}#podium b{font-size:12px}}
+:is(#guided,#reports){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:10px;margin-bottom:12px}
+:is(#guided,#reports) button{display:flex;align-items:center;text-align:left;padding:14px;gap:12px;background:#224347;border:1px solid #47746a;border-radius:12px}
+:is(#guided,#reports) button:focus-visible,:is(#guided,#reports) button:hover{background:#356158}
+:is(#guided,#reports) span{flex:1}
+:is(#guided,#reports) b,.guided #lap{font-size:12px;color:#ffdc81;white-space:nowrap;letter-spacing:.02em}
+:is(#guided,#reports) small{display:block;color:#ceeddf;font-size:12px;font-weight:450;margin-top:5px}
+#reports button{background:#1b3242;border-color:#3a5261}
+#reports small{line-height:1.55}
+#reports b{white-space:normal;width:62px;text-align:right}
+.guided #tip{display:none}
+.guided #jobName{font-size:18px}
+.guided #lap{display:inline-block;margin-top:4px}
+.guided #help{display:none}
+.guided #task{display:block;max-width:100%;margin-top:4px}
+@media(max-width:620px),(max-height:530px){.guided #jobName{font-size:15px}.guided #lap{font-size:11px}.guided #task{font-size:11px;line-height:1.24}}
+@media(max-height:350px){.guided #task{display:none}}
+@media(max-width:620px) and (min-height:531px){
+ #hud.guided:has(#toast:not([hidden]))~#perf{visibility:hidden}
+ #hud.guided~#perf{top:190px;bottom:auto;left:var(--edge);width:calc(100% - var(--edge)*2)}
+}
+#hud:has(#dialog:not([hidden]))~#perf{display:none}
 #venues{grid-template-columns:1fr auto}
 #venues [data-door]{justify-content:center;color:#8cead8;font-size:13px;border:1px solid #90e7d544}
 #venues [data-place]>span{min-width:0}

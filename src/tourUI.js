@@ -1,0 +1,108 @@
+import {startTour} from './coastTour.js'
+import {tourMeter} from './tourMeter.js'
+
+const number=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})
+const km=m=>number(m/1000)+' km'
+const mode=tour=>tour.walk?'A pie':'En coche'
+const label=report=>report.fps==null?'':number(report.fps)+' FPS · p95 '+number(report.p95Ms)+' ms'
+
+export function tourControls(s,map,view,ui){
+ const {get,text,button,notice,reset,quality,share,coarse}=ui
+ const reports=new Map()
+ let meter
+ function snapshot(){
+   const active=quality()==='Cenital'?null:view
+   const stats=active?.stream.stats(),render=active?.renderer.info
+   const heap=performance.memory?.usedJSHeapSize
+   return {
+     quality:quality(),width:innerWidth,height:innerHeight,
+     engine:s.foot?'A pie':s.physics.stats?'Rapier':'Clásico',
+     jsHeapMiB:heap?+(heap/1048576).toFixed(2):null,
+     sectors:stats?.blocks,buildings:stats?.resident,
+     queue:stats&&stats.pending+stats.waiting+stats.queued,
+     misses:stats?(stats.misses??0):undefined,geometryCount:render?.memory.geometries,textureCount:render?.memory.textures
+   }
+ }
+ function frame(now,active){
+   if(!meter)return
+   if(!s.tour){meter=null;return}
+   meter.frame(now,active,quality(),snapshot)
+ }
+ function begin(walk=false,continuing=false){
+   const tour=startTour(s,map,walk,continuing)
+   meter=tourMeter(tour,s.vehicle.name)
+   reset()
+   share('ruta',tour.id)
+   notice(walk?'Rumbo a Voramar · '+(coarse?'Toca Correr para ir más rápido':'X para cambiar de ritmo'):
+     'Ruta de la costa · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
+ }
+ function pace(){
+   if(!s.tour?.walk)return
+   s.tour.running=!s.tour.running
+   notice(s.tour.running?'A la carrera':'Paso normal')
+ }
+ function pause(){
+   if(!s.tour)return
+   s.tour.pause()
+   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.foot?'Voramar':'el Torreón'))
+ }
+ s.onTourEnd=(tour,finished)=>{
+   const report=finished&&meter?.finish(snapshot)
+   meter=null
+   share()
+   if(!finished){notice('Paseo libre · Tienes el control');return}
+   if(report)saveReport(report)
+   const detail=report&&new URLSearchParams(location.search).has('fps')&&label(report)
+   const description=tour.walk?'Has llegado a Voramar. Puedes seguir por la playa o volver al coche.':
+     'El coche queda aparcado junto al paseo. Puedes seguir a pie hasta Voramar.'
+   s.dialog={
+     at:'tour',role:mode(tour)+' · '+km(tour.total),name:tour.walk?'Llegada a Voramar':'Fin de la avenida',
+     line:description+(detail?' '+detail+'.':''),
+     options:tour.walk?['Paseo libre','Volver al coche','Repetir a pie']:['Seguir a pie','Paseo libre','Repetir en coche'],
+     resolve(choice){
+       if(!tour.walk&&choice===0)begin(true,true)
+       else if(tour.walk&&choice===1){s.rescue();reset()}
+       else if(choice===2)begin(tour.walk)
+     }
+   }
+ }
+ function hud(){
+   const t=s.tour
+   if(!t)return
+   const left=Math.round(t.total-t.metres)
+   text('jobNo',t.paused?'Parada libre':'Ruta guiada')
+   text('meters',left>=1000?km(left):left+' m')
+   text('jobName',t.label)
+   text('task',t.paused?'Muévete para tomar el control':t.note)
+   text('lap',(t.paused?'Continuar':'Parar aquí')+(coarse?'':'  ·  G'))
+   if(t.walk)text('tourRun',t.running?'Andar':'Correr')
+   get('lap').hidden=false
+   get('progress').style.width=100*t.metres/t.total+'%'
+   get('speak').hidden=true
+   text('exit','Salir')
+   get('exit').title='Terminar la ruta y tomar el control'
+ }
+ button('guided','La Ratlla → Torreón',()=>begin(),'En coche · 4,46 km · unos 6 min','Empezar').id='driveTour'
+ button('guided','Torreón → Voramar',()=>begin(true),'A pie · 1,87 km · unos 8 min','Empezar').id='walkTour'
+ get('tourRun').onclick=pace
+ function saveReport(report){
+   reports.set(report.route,report)
+   get('tourReports').hidden=false
+   get('reports').replaceChildren()
+   for(const [id,title] of [['costa','En coche'],['villas','A pie']]){
+     const entry=reports.get(id)
+     if(!entry)continue
+     const detail=[km(entry.distance),label(entry)].filter(Boolean).join(' · ')
+     button('reports',title,()=>download(entry),detail,'Guardar JSON').id=id+'Download'
+   }
+ }
+ function download(report){
+   const file=new Blob([JSON.stringify(report,null,2)],{type:'application/json'})
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(file)
+   a.download='Brisa-'+report.route+'.json'
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ return {begin,frame,hud,pause,pace}
+}

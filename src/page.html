@@ -27,7 +27,7 @@
  <div id="location"><strong id="street"></strong><small id="district"></small></div>
  <div id="speed"><button id="carKey" title="Garaje · L" aria-label="Abrir garaje"></button><div><em id="km"></em> <span id="unit">KM/H</span></div><div id="gauge"></div><small id="gear"></small><button id="damage" title="Reparar y recolocar el coche"></button></div>
  <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>L</kbd> Garaje <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
- <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
+ <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button id="tourRun" hidden>Correr</button><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
 </main>
 <section id="menu" hidden>
  <div id="panel">
@@ -49,7 +49,15 @@
     <div id="stops"></div><p id="tripHint">Para elegir otro punto, pulsa en el mapa.</p>
    </article>
    <article id="map" hidden><div id="mapGrid"><canvas id="full" width="540" height="950"></canvas><div><p id="where">Elige un destino o pulsa una calle en el mapa.</p><div id="places"></div><button id="go" class="action">Marcar ruta</button> <button id="travel">Viaje rápido</button></div></div></article>
-   <article id="world" hidden><h2>Puertas abiertas</h2><p>Toca una sala para entrar o elige GPS para llegar desde donde estás. Sigue el rombo amarillo y consigue los tres sellos.</p><div id="venues"></div><h3>Benicàssim a pie</h3><p>Elige una parada. Pulsa R para regresar al coche.</p><div id="tour"></div><h3>Un día en Benicàssim</h3><p>Estas escenas inician un paseo libre. Baja del coche y busca las tres historias del pueblo en la playa, el colegio y la fiesta.</p><div id="times"></div>
+   <article id="world" hidden><h2>Puertas abiertas</h2><p>Toca una sala para entrar o elige GPS para llegar desde donde estás. Sigue el rombo amarillo y consigue los tres sellos.</p><div id="venues"></div>
+   <h3>De la Ratlla a Voramar</h3>
+   <p>Recorre la costa sin tráfico en movimiento. Pulsa G o toca el objetivo para parar y continuar. Usa la dirección o el freno para tomar el control. A pie, pulsa X o toca Correr para cambiar de ritmo.</p>
+   <div id="guided"></div>
+   <div id="tourReports" hidden>
+    <p>Guarda la última medición de cada recorrido. Los datos se quedan en este dispositivo hasta que cierres o recargues el juego.</p>
+    <div id="reports" aria-live="polite"></div>
+   </div>
+   <h3>Benicàssim a pie</h3><p>Elige una parada. Pulsa R para regresar al coche.</p><div id="tour"></div><h3>Un día en Benicàssim</h3><p>Estas escenas inician un paseo libre. Baja del coche y busca las tres historias del pueblo en la playa, el colegio y la fiesta.</p><div id="times"></div>
    <div class="row"><label>Día<select id="choose"></select></label><label>Hora<input id="hour" type="time"></label><button id="apply">Aplicar</button></div>
    <h3>Cartografía</h3><p id="coverage"></p><button id="export" class="action">Guardar datos del mapa</button><p class="legal">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. · Edificación y piscinas © Dirección General del Catastro, Ministerio de Hacienda, autora y titular de los datos. Las alturas en metros, las fachadas, los comercios y los sucesos se recrean para el juego.</p></article>
    <article id="garage" hidden>
