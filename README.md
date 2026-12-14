@@ -97,6 +97,21 @@ En **Esc → Ruta fotográfica** elige [Álbum de las villas](https://jordicms.g
 
 El álbum contiene la última toma de cada lugar. El juego no solicita acceso a la cámara del dispositivo ni envía imágenes. La copia web y el archivo autónomo guardan colecciones separadas. Si falla el almacenamiento local, descarga las imágenes antes de cerrar o recargar el juego. La colección se conserva al salir de la misión. Para completar el encargo debes hacer las cuatro fotos en la misma partida.
 
+### Guía local y galería del aeroclub
+
+Abre **Brisa-Guia.html** junto a **Brisa.html**. La guía permite elegir coche, iniciar cualquiera de las diez misiones, buscar comercios y escoger una llegada. El apartado **De la costa al cielo** enlaza el viaje guiado y la salida con GPS. La sección de álbumes solo muestra los archivos que estén en la carpeta al construir la guía. Pulsa las flechas de la galería del vuelo para recorrer las 32 capturas. **Esc** vuelve al índice.
+
+Para regenerar las capturas usa Chrome con el [servidor local](#repetir-las-mediciones) en marcha. Los archivos se generan en tu equipo.
+
+```sh
+fotos=$(mktemp -d)
+BRISA_CAPTURAS="$fotos/vuelo" BRISA_PORTADA=Brisa-Vuelo.png npm run avioneta
+npm run vuelo -- "$fotos/vuelo"
+npm run guia
+```
+
+Si ya tienes las cuatro imágenes de los coches usadas por el álbum de historias, puedes reutilizarlas con `npm run guia -- --retratos="$fotos/coches"`.
+
 ### Galería de historias y vehículos
 
 Para generar `Brisa-Historias.html` junto a `Brisa.html`, ejecuta estos comandos con Chrome y el servidor local de `node scripts/serve.mjs` en marcha. El álbum muestra 27 capturas de la partida. Puedes recorrerlas con las flechas, pulsar los controles o deslizar la imagen en una pantalla táctil. Cada capítulo incluye un acceso al juego local y otro a la web.
@@ -163,7 +178,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas** y **Servicios** tienen 164, 159 y 165 destinos. El [directorio de los 488 locales](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas** y **Servicios** tienen 165, 159 y 165 destinos. El [directorio de los 489 locales](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -177,15 +192,16 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Desert y norte | [Bruno](https://jordicms.github.io/gtaksim/index.html?vista=local-bruno), [Desierto de las Palmas](https://jordicms.github.io/gtaksim/index.html?vista=local-desierto-de-las-palmas), [Azahar](https://jordicms.github.io/gtaksim/index.html?vista=local-restaurante-azahar) |
 | Voramar y L’Almadrava | [Terraza Voramar](https://jordicms.github.io/gtaksim/index.html?vista=local-terraza-voramar), [Quiosco Pizarro](https://jordicms.github.io/gtaksim/index.html?vista=local-kiosco-pizarro-playa), [Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-sofia) |
 | Torreón y Els Terrers | [Saona](https://jordicms.github.io/gtaksim/index.html?vista=local-saona), [Bonaire](https://jordicms.github.io/gtaksim/index.html?vista=local-intelier-bonaire), [San Luis](https://jordicms.github.io/gtaksim/index.html?vista=local-pizzeria-san-luis) |
+| Escuela de Vela y Ferrandis Salvador | [Botavara](https://jordicms.github.io/gtaksim/index.html?vista=local-botavara), [Argentina](https://jordicms.github.io/gtaksim/index.html?vista=local-albergue-argentina), [El Rincón de Paco](https://jordicms.github.io/gtaksim/index.html?vista=local-el-rincon-de-paco), [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-av-ferrandis-salva), [Bélgica](https://jordicms.github.io/gtaksim/index.html?vista=local-belgica) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado doce alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 18 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **632 destinos**. En **Todos** aparecen las 78 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 488 [locales](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **635 destinos**. En **Todos** aparecen las 80 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 489 [locales](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -256,6 +272,8 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Parque del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=parque-torreon) | A pie · Sendero entre la plaza y los pinos |
 | ↗ | [Tarima del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=tarima) | A pie · La torre desde las palmeras |
 | ↗ | [Jardín junto a la torre](https://jordicms.github.io/gtaksim/index.html?vista=jardin-torreon) | A pie · Camino de la playa de la Torre |
+| ↗ | [Pasarela de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=pasarela-terrers) | A pie · Curva de madera entre los espigones de la playa |
+| ↗ | [Escuela de Vela](https://jordicms.github.io/gtaksim/index.html?vista=escuela-de-vela) | A pie · Catamaranes, arena y bañistas junto a Botavara |
 | ↗ | [La Corte](https://jordicms.github.io/gtaksim/index.html?vista=la-corte) | En coche · Bifurcación y carril bici |
 | ↗ | [Hacia el Torreón](https://jordicms.github.io/gtaksim/index.html?vista=entrada-torreon) | En coche · Cruce ciclista y contenedores |
 | ↗ | [Paso del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon) | En coche · Cebra y plazas en batería |
@@ -346,6 +364,20 @@ En los cruces se agrupan los nodos próximos y se da paso según la aproximació
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
 En Ferrandis Salvador se han detallado **4,46 km continuos y 54 pasos de peatones**. Hay un paso en el acceso al Torreón, seis en el tramo residencial, veinte en el enlace de Els Terrers y veintisiete en los últimos 1.724 m hasta la Ratlla. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+### La Escuela de Vela y los espigones
+
+Camina desde la [pasarela de Els Terrers](https://jordicms.github.io/gtaksim/index.html?vista=pasarela-terrers) hacia la [Escuela de Vela](https://jordicms.github.io/gtaksim/index.html?vista=escuela-de-vela). La curva que bordea las casas conecta el paseo de madera de Els Terrers con La Corte. Hay 14 caminos y ramales que suman 894 m. El tramo más estrecho salva dos jardines. En la arena se han colocado 22 embarcaciones. La terraza de [Botavara](https://turismo.benicassim.es/lugar/botavara-escuela-de-vela/) tiene un pasillo central y cuatro sombrillas.
+
+El acceso de la escuela tiene una reja y un cartel oscuro frente al [albergue Argentina](https://xarxajove.info/es/mapa-de-recursos/espacios/albergue-juvenil-argentina-benicassim/). En el número 60, el porche une [Rogesmar](https://rogesmar.com/donde-estamos/) y El Rincón de Paco. En el 62 se ve la galería del [restaurante Bélgica](https://turismo.benicassim.es/lugar/restaurante-belgica/). Las [vistas 32 a 36 del directorio](COMERCIOS.md#vistas-de-calle) documentan los materiales y las proporciones. La [ficha municipal de la playa](https://turismo.benicassim.es/playas/playa-elsterrers/) ayuda a situar la zona de vela. La distribución del mobiliario es aproximada.
+
+Los [20 trazados de escollera](data/espigones.json) proceden de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), extracto de [Geofabrik](https://download.geofabrik.de/europe/spain/valencia.html). Tres tramos enlazados forman un mismo brazo. En el juego se ven 18 espigones. El fondo de poca profundidad y la espuma se dibujan en función de la distancia a la costa y a las piedras.
+
+Para comparar con `e4583ad`, conserva los edificios y locales originales en la copia de referencia. Lleva a esa copia `trips.js` y `tripSearch.js` actuales y haz que solo `shopRoutes.js` lea una copia del nuevo `locales.json` para igualar las cámaras. Compila las dos ediciones. El comparador genera nueve parejas en Alta y dos en Eco.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/vela Brisa-Vela.html vela
+```
 
 ### De La Corte a Voramar
 
@@ -513,7 +545,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.560 frentes de 1.194 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,34 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 289 de los 488 locales del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.560 frentes de 1.194 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,34 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 289 de los 489 locales del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 

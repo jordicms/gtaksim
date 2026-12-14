@@ -8,7 +8,7 @@ import {watchtower} from './senillar.js'
 // existing coast. Buildings and garden plots behind the walk stay inland.
 export function terrersBeach(surface,map,height){
  const at=(map.street||map.inland)?.terrers?.at||lineOfAvenue(map)
- const outside=[[57,1045],[56,1164],[62,1217],[54,1390],[49,1500],[43,1518],[44,1534],[42,1572],
+ const outside=[[40.44,1045],[51,1100],[56,1164],[62,1217],[54,1390],[49,1500],[43,1518],[44,1534],[42,1572],
   [41,1622],[36,1695],[43,1778],[55,1858],[36,1880],[33,1901],[29,1958],[23,2029],
   [20,2079],[12,2138],[12,2805.5]]
  const outline=[]
@@ -20,7 +20,7 @@ export function terrersBeach(surface,map,height){
  beachStrip(surface,outline,map,height)
 }
 
-function deckTexture(){
+export function deckTexture(){
  const rng=random(273)
  return texture((c,w,h)=>{
    c.fillStyle='#72503c'

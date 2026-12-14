@@ -99,8 +99,8 @@ export function foliage(){
 }
 
 // Irregular, stratified stone for the rock cuttings and coastal protection.
-export function weatheredStone(soil){
- const outcrop=new T.IcosahedronGeometry(1,1)
+export function weatheredStone(soil,detail=1){
+ const outcrop=new T.IcosahedronGeometry(1,detail)
  const pos=outcrop.attributes.position
  const facets=[]
  for(let i=0;i<pos.count;i++){

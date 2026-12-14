@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [488 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [489 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,20 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** Primera revisión disponible en la iteración 16. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
+1. **Fachadas y comercios.** La primera revisión del municipio se amplía con los locales de Els Terrers en la iteración 18. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 18 · La Escuela de Vela y Els Terrers · 14 de diciembre de 2026
+
+[Sal a la arena](https://jordicms.github.io/gtaksim/index.html?vista=escuela-de-vela) o [visita el porche del número 60](https://jordicms.github.io/gtaksim/index.html?vista=local-el-rincon-de-paco). Consulta [el recorrido y sus referencias](README.md#la-escuela-de-vela-y-los-espigones) y [la guía local](README.md#guía-local-y-galería-del-aeroclub).
+
+- El paseo de madera se une a La Corte. Se han añadido 894 m de caminos y ramales, la puerta de la escuela, 22 embarcaciones y la terraza de Botavara. El agua rodea los 18 espigones con espuma y tonos de poca profundidad.
+- Seis fachadas nuevas llevan el total a 18 diseños individuales. Se ha corregido el lado de la avenida del albergue Argentina y el número de Rogesmar. El directorio reúne 489 destinos, 36 vistas de referencia y 29 ubicaciones aproximadas por tramo. Los accesos a pie se han calculado de nuevo con las mesas y sombrillas.
+- **Brisa-Guia.html** permite elegir entre cuatro coches, diez misiones y 635 destinos sin conexión. **Brisa-Aeroclub.html** recorre la ida y vuelta en 32 imágenes del juego. **Brisa-Vela.html** compara once vistas del entorno.
+- Pasan las 274 pruebas y la verificación de los 440 sectores. En Chrome se han recorrido las 66 calles y se han probado el vuelo, los escaparates, el paseo, las postales, las misiones y la circulación. La prueba táctil usa emulación.
 
 ## Iteración 17 · Del Serradal al aeroclub · 14 de diciembre de 2026
 

@@ -2,6 +2,9 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,trades} from '../src/shopRoutes.js'
 
 const notes={
+ argentina:['Xarxa Jove','https://xarxajove.info/es/mapa-de-recursos/espacios/albergue-juvenil-argentina-benicassim/'],
+ paco:['El Rincón de Paco','https://www.cylex.es/benicassim/el-rinc%C3%B3n-de-paco-14341754.html'],
+ botavara:['Ubicación en la playa','https://www.google.com/maps/search/?api=1&query=Botavara+Escuela+de+Vela+Benic%C3%A0ssim'],
  guia:['Guía municipal','https://turismo.benicassim.es/wp-content/uploads/2026/04/GUIA_Benicassim_2025_ES_web.pdf#page=18'],
  bancos:['Turismo','https://turismo.benicassim.es/servicios/servicios-esenciales/bancos/'],
  servicios:['Servicios','https://turismo.benicassim.es/wp-content/uploads/2024/05/SERVICIOS.pdf#page=52'],

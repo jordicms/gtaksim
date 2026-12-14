@@ -1,6 +1,7 @@
 import {packSurface} from './packSurface.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
+import {nearStone,riprap} from './groynes.js'
 import {coastline,sailboat} from './water.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
@@ -25,6 +26,8 @@ import {landmarks} from './landmarks.js'
 import {coast,villasBeach} from './coastal.js'
 import {isVillasLink} from './villas.js'
 import {onCorte,cortePath,atCorteZebra,inCorte} from './corte.js'
+import {schoolBeach,schoolView} from './sailingView.js'
+import {schoolPath} from './sailing.js'
 import {corteView,corteBeach} from './corteView.js'
 import {towerBeach,torreonView} from './torreonView.js'
 import {region} from './region.js'
@@ -124,15 +127,16 @@ export function buildWorld(scene,map,height,props,options={}){
     towerBeach(sand,map,height)
     villasBeach(sand,map,height)
     corteBeach(sand,map,height)
+    schoolBeach(sand,map,height)
   })
-  const {villas,corte}=map.street||map.inland||{}
-  const beachLink=(x,z)=>z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)
+  const {villas,corte,school}=map.street||map.inland||{}
+  const beachLink=(x,z)=>z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)||z>=405&&z<=903&&school?.near([x,z],2.08)
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
       const x=edge(z)-7-rng()*8,a=z+j*5
       const fabric=pick(['#ef8259','#f4bd43','#eee6d0','#58bfc2'])
-      if(beachLink(x,a)||beachLink(x+2,a))continue
+      if(nearStone(x,a,5)||beachLink(x,a)||beachLink(x+2,a))continue
       add(tube,'#9b7955',x,.92,a,.044,2.27,.044)
       add(cone,fabric,x,2.13,a,1.46,.75,1.46)
       block(white,x+2,.16,a,.78,.18,1.78)
@@ -141,6 +145,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const hull=sailboat(dome.material.uniforms.time),wake=contactPatch()
   const fleet=new Batch(scene,860),outcrop=weatheredStone(soil)
   function boat(x,z,a,scale){
+    if(nearStone(x,z,11))x+=38
     fleet.add(hull,0xffffff,x,-.071,z,scale,scale,scale,a)
     fleet.add(wake,0xffffff,x,-.052,z,4.9*scale,1,11*scale,a)
   }
@@ -155,17 +160,7 @@ export function buildWorld(scene,map,height,props,options={}){
     boat(edge(z)+118+67*Math.sin(i*3.47),z,1.32*i,.93+.14*Math.cos(i))
   }
   fleet.flush()
-  // The mapped spur at the Bassot was drawn as a finger of bare sand.
-  const stoneRng=random(907)
-  const spurs=[map.shore.filter(([,z])=>z>3423&&z<3453),map.shore.filter(([,z])=>z>=1207.6&&z<=1254.5)]
-  for(const spur of spurs)for(let i=1;i<spur.length;i++){
-    const a=spur[i-1],b=spur[i],len=dist(a,b)
-    for(let d=0;d<len;d+=1.03){
-      const size=.68+.69*stoneRng()
-      const x=a[0]+(b[0]-a[0])*d/len+.6*stoneRng(),z=a[1]+(b[1]-a[1])*d/len
-      batch.add(outcrop,'#9b9483',x,-.21+stoneRng()*.39,z,size,.91*size,1.42*size,stoneRng()*tau)
-    }
-  }
+  riprap(scene,edge,weatheredStone(soil,0))
   // Road widths, shoulder, centre lines and crossings.
   const elevated=new Sectors(),gravel=new Sectors(),asphalt=new Sectors(),paving=new Sectors(),paint=new Sectors()
   function strip(s,a,b,w,offset,y,color,extend=0){
@@ -196,7 +191,7 @@ export function buildWorld(scene,map,height,props,options={}){
         strip(asphalt,a,b,w,0,0,'#ffffff',.12)
         continue
       }
-      if(walkway(road)||cortePath(road.id,a,b)||isVillasLink(road.id))continue
+      if(walkway(road)||schoolPath(road.id,a,b)||cortePath(road.id,a,b)||isVillasLink(road.id))continue
       if(road.id===95948733&&(inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2)||inTerrers((a[0]+b[0])/2,(a[1]+b[1])/2)))continue
       if(road.id===198731661&&Math.max(a[1],b[1])<=4315.9)continue
       const rural=corridor&&Math.min(a[0],b[0])<-2380&&
@@ -317,6 +312,7 @@ export function buildWorld(scene,map,height,props,options={}){
   heliopolis(shoreView)
   terrersView(shoreView)
   corteView(shoreView)
+  schoolView(shoreView)
   torreonView({...shoreView,gravel})
   coast({...shoreView,gravel})
   if(map.airfield){
@@ -447,9 +443,9 @@ export function buildWorld(scene,map,height,props,options={}){
     bulbs.setMatrixAt(i,new T.Matrix4().makeScale(...shape).setPosition(...v))
   })
   scene.add(bulbs)
-  // Breakwaters, wooden paths, deckchairs and striped beach parasols.
+  // Seasonal deckchairs and striped beach parasols.
   for(let z=-1600;z<3677;z+=165){
-    if(z<411||z>1045&&z<2805.5)continue
+    if(z<2805.5)continue
     const x=edge(z)
     for(let k=0;k<22;k++)block('#c39765',x-24+k*.9,-.03,z,.87,.09,1.65)
     const tx=x-15
@@ -461,10 +457,6 @@ export function buildWorld(scene,map,height,props,options={}){
       flat.uv.push(...fabric.uv);flat.colors.push(...fabric.colors)
     }
     add(tube,stone,tx,1.27,z+4,.055,2.9,.055)
-  }
-  for(const z of [-574,247,550,902,1551,2225,2570,3005])for(let i=0;i<115;i++){
-    const x=edge(z)+rng()*26-15
-    add(ball,pick(['#918379','#a09b91','#747778']),x,rng()*.51-.17,z+rng()*5,1.5,1.1,1.45)
   }
   flat.flush(scene)
   promenade.flush();batch.flush()

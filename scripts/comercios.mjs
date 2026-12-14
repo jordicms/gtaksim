@@ -9,7 +9,7 @@ import {civicBlock,suspended,underMirador} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
 import {localPoint} from '../src/ratlla.js'
 import {laneWidth,inTown} from '../src/streets.js'
-import {design} from '../src/shopStyle.js'
+import {design,shoreShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
 import {stalls,terraceSigns,tablePoints} from '../src/shopStands.js'
 import {simulation} from '../src/sim.js'
@@ -306,7 +306,7 @@ function furnish(map,rows,g){
  for(const row of rows){
    if(!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
-   if(thing.elevation>=0||row.wall[5]<1.31)continue
+   if(thing.elevation>=0&&!shoreShops.includes(row.id)||row.wall[5]<1.31)continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    const left=width/2-1.11,y=height(...row.p)
    if(left<1.88||count<1)continue

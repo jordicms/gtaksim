@@ -4,6 +4,7 @@ import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
 import {villasPlan} from './villas.js'
+import {schoolPlan} from './sailing.js'
 import {cortePlan} from './corte.js'
 import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
@@ -15,7 +16,7 @@ export const crossings=[
 ]
 export const junctions=[1030.7,866.4,732.7,653.4,577.2,521.6,427.7]
 export const returns=[[862.94,-1],[839.4,1],[835.65,1],[788.61,1],[785.22,1],[727.2,1],[723.46,1],[1027,-1],[1034.3,-1]]
-export const gaps=[1030.7,837.5,787,725.3]
+export const gaps=[1030.7,837.5,787,725.3,528.15]
 export const lo=396.6,hi=1045
 export const isSection=(r,a,b)=>!r.walk&&r.name.includes('Ferrandis')&&
  Math.max(a[1],b[1])>=lo&&Math.min(a[1],b[1])<=hi&&Math.abs(a[0]+145)<60
@@ -69,6 +70,8 @@ export function survey(map){
    if(z>4392&&map.airfield)return map.airfield.pavement([px,z])
    if(z<lo)return inland.northPavement(px,z)
    if(inPromenade(px,z))return promenade([px,z])
+   const deck=inland.school?.pavement(px,z)
+   if(deck)return deck
    if(inTerrers(px,z))return terrers.paved(px,z)
    if(z>890&&z<2120&&px>-220&&px<0&&(z>hi||px>-98))return terrers.deck(px,z)
    if(z<lo||z>hi||px< -216||px> -98)return 0
@@ -120,6 +123,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  }
  const terrers=terrersPlan(map,obstacles,parked)
  const torreon=torreonPlan(map,obstacles)
+ const school=schoolPlan(map,obstacles)
  const corte=cortePlan(map,obstacles,parked)
  const villas=villasPlan(map,obstacles)
  if(map.airfield)parked.push(...map.airfield.parked)
@@ -130,5 +134,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,villas,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,northPavement,yieldDistance}
 }

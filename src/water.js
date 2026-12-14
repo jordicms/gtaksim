@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Surface,grain} from './art.js'
 import {airGLSL} from './sky.js'
+import {shelfTexture,shelf} from './groynes.js'
 import {random} from './geo.js'
 
 // Add the original bends to the regular stations. This keeps the wet edge
@@ -86,7 +87,7 @@ export function coastline(scene,edge,shore,sky,extendBeach){
      `)
  }
  const ocean=new T.Mesh(sea.geometry(),new T.ShaderMaterial({
-   uniforms:{...sky,waves:{value:waveTexture()}},side:T.DoubleSide,
+   uniforms:{...sky,waves:{value:waveTexture()},bottomMap:{value:shelfTexture(shore)},extent:{value:new T.Vector4(...shelf)}},side:T.DoubleSide,
    vertexShader:`varying vec3 p;varying float u;
      void main(){
        p=position;u=uv.x-3.;
@@ -94,7 +95,8 @@ export function coastline(scene,edge,shore,sky,extendBeach){
      }`,
    fragmentShader:airGLSL+`
     varying vec3 p; varying float u;
-    uniform sampler2D waves;
+    uniform sampler2D waves,bottomMap;
+    uniform vec4 extent;
     void main(){
       vec3 toEye=cameraPosition-p;
       float distanceM=length(toEye);
@@ -110,11 +112,17 @@ export function coastline(scene,edge,shore,sky,extendBeach){
       vec2 w=xy+parallax;
       vec3 wave=texture2D(waves,w*.055+vec2(.043,.008)*t).rgb-.5;
       vec3 ripple=texture2D(waves,mat2(.174,.089,-.089,.174)*w+vec2(.068,-.024)*t).rgb-.5;
-      float phase=u*.98+.46*sin(xy.y*.39)+swell.r*3.2+t*1.04+wave.z*.66;
+      vec2 uvShelf=(xy-extent.xy)/extent.zw;
+      vec2 limit=min(uvShelf,1.-uvShelf)*extent.zw;
+      float inside=smoothstep(0.,14.,min(limit.x,limit.y));
+      vec2 nearShore=texture2D(bottomMap,uvShelf).rg*170.;
+      float rock=mix(180.,nearShore.y,inside);
+      float beach=mix(u,min(u,nearShore.x),inside*smoothstep(2.,11.,u));
+      float phase=beach*.98+.46*sin(xy.y*.39)+swell.r*3.2+t*1.04+wave.z*.66;
       float crest=sin(phase);
       float runUp=1.02+.54*sin(t*.83+xy.y*.21)+.53*swell.r+.48*(flow.x-.5)
         +.108*sin(xy.y*1.3+t*.52)+wave.z*.19+ripple.z*.066;
-      float tide=u+runUp;
+      float tide=beach+runUp;
       if(tide<0.)discard;
       // The shortest waves disappear first as the projected footprint grows.
       vec2 slope=(swell.rg-.5)*.22+(flow-.5)*.31*detail+(chop-.5)*.25*nearM;
@@ -123,8 +131,9 @@ export function coastline(scene,edge,shore,sky,extendBeach){
       vec3 normal=normalize(vec3(slope.x,1.,slope.y));
       vec3 reflected=reflect(-eye,normal);
       float fresnel=.026+.69*pow(1.-clamp(dot(normal,eye),0.,1.),4.6);
-      float depth=smoothstep(-6.,126.,u+18.*(swell.r-.5));
+      float depth=smoothstep(-6.,128.,min(beach,rock*1.64+28.)+18.*(swell.r-.5));
       vec3 bottom=mix(vec3(.028,.35,.358),vec3(.008,.105,.204),depth);
+      bottom*=.64+.36*smoothstep(2.,6.,rock+chop.r*.77);
       bottom*=.79+.27*swell.g+.15*flow.y+.22*wave.z+.08*ripple.z;
       bottom*=mix(vec3(.061,.084,.144),vec3(.77,.94,1.),day)*mix(vec3(1.),sunTint,gold*.62);
       vec3 col=mix(bottom,air(vec3(reflected.x,abs(reflected.y),reflected.z)),fresnel);
@@ -136,6 +145,9 @@ export function coastline(scene,edge,shore,sky,extendBeach){
       // Broken bands of foam arrive at the same moving waterline as the wet sand.
       float lace=smoothstep(.79,1.22,crest+.98*(chop.g-.5)+.57*(flow.r-.5)+.41*ripple.z+.38*wave.z);
       float foam=max((1.-smoothstep(.03,.38+.39*chop.r,tide)),lace*exp(-.123*tide));
+      float surge=.48+.43*sin(rock*1.74-time*1.69+swell.r*5.+flow.y*1.7);
+      float wash=1.-smoothstep(2.17,4.91+2.35*surge,rock+chop.g-.65);
+      foam=max(foam,wash*(.32+.67*surge));
       vec3 bubbles=mix(vec3(.043,.068,.11),vec3(.84,.927,.94),day);
       col=mix(col,bubbles,foam*clamp(.53+.81*chop.g+.67*ripple.z,0.,1.));
       vec3 line=air(normalize(vec3(-eye.x,.001,-eye.z)));

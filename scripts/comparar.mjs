@@ -3,11 +3,24 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||comercio?(comercio?[
+const scenes=ratlla||interior||terrers||torreon||norte||vela||comercio?(vela?[
+  ["escuela-de-vela","El paseo de madera cruza la arena junto a los catamaranes y la flota de vela ligera."],
+  ["local-botavara","La barra queda entre dos terrazas de madera con mesas, sillas y sombrillas. El paso central lleva al mostrador."],
+  ["local-el-rincon-de-paco","Una marquesina blanca recorre los dos negocios del 60. El letrero del bar va en rojo."],
+  ["local-rogesmar-av-ferrandis-salva","La inmobiliaria comparte el porche con el bar. Los anuncios ocupan ambos lados de la entrada."],
+  ["local-itinerantur","Al doblar la esquina se ven los mapas de rutas y la carpintería verde."],
+  ["local-belgica","En el número 62 hay un comedor con rejas blancas, una pequeña terraza y un balcón corrido."],
+  ["local-albergue-argentina","Los tres arcos y la carpintería verde del albergue se abren al patio al otro lado de la avenida."],
+  ["pasarela-terrers","La curva sigue el límite de las parcelas. El camino enlaza con la pasarela del sur."],
+  ["velas","Detrás de los veleros de Voramar se distinguen los espigones de la bahía."],
+  ["local-botavara","La terraza y la barra de Botavara en calidad Eco.",true],
+  ["local-el-rincon-de-paco","El juego conserva en Eco los dos letreros y las mesas del número 60.",true]
+]:comercio?[
  ["local-veintiseis","Dos escaparates redondos enmarcan la entrada rosa del número 26 de Bayer. La puerta lleva el número de la calle y el balcón tiene barandilla de hierro."],
  ["local-la-taverna","La arcada encalada, la reja y las hojas verde oliva miran a Josep Barberà i Ceprià."],
  ["local-mamma-luisa","El zócalo negro recorre el chaflán. La vitrina del helado llega hasta la puerta y las mesas dejan paso en medio."],
@@ -211,12 +224,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

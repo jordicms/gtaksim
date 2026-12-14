@@ -184,6 +184,7 @@ async function check(mode){
        await steps(71)
        await photo('costa-'+String(i+1).padStart(2,'0'))
        if(i===4)await photo('heliopolis',true)
+       if(i===4&&process.env.BRISA_PORTADA&&!real)await page.screenshot({path:process.env.BRISA_PORTADA,style:'#hud,#perf{display:none!important}'})
        if(i===10)assert.match(await content('gear'),/Alt\. 1[3-4]\d m/)
      }
      await until('jobName',/Regreso/,45)

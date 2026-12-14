@@ -8,7 +8,8 @@ export const counters={
  'kiosco-pizarro-playa':[-53.8,-956.4,1.67,4.4,3.8],
  'mares-benicassim':[874.2,4335.4,1.51,10,5],
  'gorilla-box-benicassim':[-604.2,1086.6,0,9,5.3],
- 'columbretes':[130,2851,-1.2,7,5.2]
+ 'columbretes':[130,2851,-1.2,7,5.2],
+ 'botavara':[-94.9,508.7,1.31,9.85,4.87]
 }
 export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
  id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:3.47,levels:1

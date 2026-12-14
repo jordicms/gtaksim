@@ -2,8 +2,7 @@ import directory from '../data/calles.json' with {type:'json'}
 import {commerce} from './shopRoutes.js'
 import {visits} from './visits.js'
 
-// Use the same normalisation in stable links and in the search field.
-const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+import {fold,tripSearch} from './tripSearch.js'
 const streets=directory.map(({name,faces,metres,shops,walk,point,look})=>({
  id:'calle-'+fold(name).replaceAll(' ','-'),name,walk,point,look,street:true,time:685,
  detail:faces+' '+(faces===1?'fachada':'fachadas')+' · '+metres+' m'+
@@ -74,6 +73,8 @@ export const trips=[
  {id:'parque-torreon',name:'Parque del Torreón',detail:'Sendero entre la plaza y los pinos',point:[-73.01,168.76],walk:[-35.64,91.13],look:0.507,time:585},
  {id:'tarima',name:'Tarima del Torreón',detail:'La torre desde las palmeras',point:[-73.01,168.76],walk:[15.2,21],look:-0.86,time:659},
  {id:'jardin-torreon',name:'Jardín junto a la torre',detail:'Camino de la playa de la Torre',point:[-73.01,168.76],walk:[-1.42,-35.09],look:3,time:923},
+ {id:'pasarela-terrers',name:'Pasarela de Els Terrers',detail:'Curva de madera entre los espigones de la playa',point:[-138.4,850.2],walk:[-83,889.6],look:-.25,time:639},
+ {id:'escuela-de-vela',name:'Escuela de Vela',detail:'Catamaranes, arena y bañistas junto a Botavara',point:[-180.48,519.25],walk:[-104.8,557],look:1.817,time:623},
  {id:'la-corte',name:'La Corte',detail:'Bifurcación y carril bici',point:[-198.17,389.97],time:622},
  {id:'entrada-torreon',name:'Hacia el Torreón',detail:'Cruce ciclista y contenedores',point:[-186.34,345],time:736},
  {id:'paso-torreon',name:'Paso del Torreón',detail:'Cebra y plazas en batería',point:[-153.87,293.29],time:680},
@@ -94,26 +95,7 @@ export const trips=[
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
-// Keep public links stable while accepting common spellings of street names.
-const queryText=s=>fold(s).replace(/\bbaier\b/g,'bayer').replace(/\bcastellon\b/g,'castello')
- .replace(/\bsanto tomas\b/g,'sant tomas').replace(/\bbenicasim\b/g,'benicassim')
- .replace(/\bjaime i\b/g,'jaume i').replace(/\bsecretario\b/g,'secretari')
-const searchTerms=trips.map(t=>({name:queryText(t.name),detail:t.street?'':queryText(t.detail+' '+(t.alias||''))}))
-export function matchingTrips(ids,query){
- const term=queryText(query)
- if(!term)return ids
- const words=term.split(' '),results=[[],[],[],[]]
- // Enter follows the displayed order. A full name takes precedence over
- // a partial match such as «Mar» inside «Marinus», then come descriptions.
- for(const id of ids){
-   const {name,detail}=searchTerms[indexes.get(id)]
-   if(name===term)results[0].push(id)
-   else if(words.every(w=>(' '+name+' ').includes(' '+w+' ')))results[1].push(id)
-   else if(words.every(w=>name.includes(w)))results[2].push(id)
-   else if(words.every(w=>name.includes(w)||detail.includes(w)))results[3].push(id)
- }
- return results.flat()
-}
+export const matchingTrips=tripSearch(trips)
 // The first ten indices are keyboard shortcuts. A view can belong to two tours.
 export const tripGroups={
  Todos:trips.map(t=>t.id),
@@ -125,7 +107,7 @@ export const tripGroups={
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
    'parada','bassot','playa-bassot','tasio',
    'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis',
-   'la-corte','entrada-torreon','paso-torreon','acceso-torreon','fin-avenida',
+   'pasarela-terrers','escuela-de-vela','la-corte','entrada-torreon','paso-torreon','acceso-torreon','fin-avenida',
    'farcha','barranc','parque-torreon','tarima','torreon','jardin-torreon',
    'bernat-artola','villa-barco','canyis','villa-ana','almadrava','faroles','pilar-coloma','velas','villa-elisa','playa-voramar','voramar','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],

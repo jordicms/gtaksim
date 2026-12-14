@@ -177,7 +177,7 @@ export function joinery(writer,front,a,b,base,h){
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
  const hotel=['clay','balear','dune'].includes(front.house)
- const iron=hotel?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338',cap='#f8edd6'
+ const iron=hotel||front.stores?.some(t=>t.id==='belgica')?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338',cap='#f8edd6'
  const bay=length/bays,level=h/levels
  slab(cap,0,h-.06,.09,length,.14,.24)
  if(style==='school')return

@@ -1,3 +1,6 @@
+import {shoreShops} from './shopStyle.js'
+import {shoreTrim} from './shoreShops.js'
+
 // Convert the scaled artwork into projecting frames and hardware. At
 // greater distances the painted leaf, arch and jambs remain in the shell.
 export function profileTrim(store,block,width,h){
@@ -15,7 +18,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(id==='restaurante-azahar'){
+ if(shoreShops.includes(id)){
+   shoreTrim(store,blockAt,depth,width,h)
+ }else if(id==='restaurante-azahar'){
    for(const x of [287,449])post(x,103)
    for(const x of [17,107,197])blockAt(white,x+40,208,.117,86,6,.173)
    for(let j=0;j<20;j++){

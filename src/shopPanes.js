@@ -67,6 +67,7 @@ export function shopTrim(front,slab,length,base,level){
    const block=(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>slab(c,x-length*.5+u,bottom-base+y,z,w,t,d,a,roll,turn)
    if(store.elevation>=0){
      profileTrim(store,block,width,h)
+     if(store.tables?.length)terrace(store,block,{width,h,height})
      continue
    }
    const metal=seed%2?'#3a4244':'#c6c6bf',dark='#293035',cream='#f8edd6'

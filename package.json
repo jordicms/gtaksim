@@ -24,6 +24,8 @@
     "historias": "node scripts/historias.mjs && node scripts/historias.mjs --trafico",
     "vida": "node scripts/vida.mjs",
     "album": "node scripts/album.mjs",
+    "guia": "node scripts/guia.mjs",
+    "vuelo": "node scripts/vuelo.mjs",
     "retrovisores": "node scripts/retrovisores.mjs",
     "subida": "node scripts/subida.mjs",
     "bartolo": "node scripts/bartolo.mjs",

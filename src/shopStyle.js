@@ -11,8 +11,10 @@ export const width=tile*columns
 export const atlasSize=count=>[width,signStart+Math.ceil(count/columns)*signHeight]
 export const paneTile=n=>[n%columns*tile,Math.floor(n/columns)*tile,tile,tile]
 export const signTile=n=>[n%columns*tile,signStart+Math.floor(n/columns)*signHeight,tile,signHeight]
+export const shoreShops=['el-rincon-de-paco','rogesmar-av-ferrandis-salva','itinerantur',
+  'albergue-argentina','belgica','botavara']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna']
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops]
 const perRow=columns/2
 export const signStart=(rows+Math.ceil(elevations.length/perRow))*tile
 export const elevationTile=i=>[i%perRow*tile*2,(rows+Math.floor(i/perRow))*tile,tile*2,tile]
@@ -48,6 +50,10 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'el-rincon-de-paco':['carmin','none','sans','white'],
+ 'rogesmar-av-ferrandis-salva':['cielo','none','caps','white'],
+ 'itinerantur':['verde','none','sans','white'],
+ 'belgica':['carmin','none','serif','sand'],
  'mamma-luisa':['mamma','none','duo','brick'],
  'la-manduca':['manduca','linen','serif','rose'],
  'ta-casa':['hierro','none','thin','classic'],

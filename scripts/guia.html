@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa · Guía de Benicàssim</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e36;--deep:#09262f;--sea:#07675f;--mint:#9be0ca;--paper:#f5f2e7;--line:#c8d1c6;--gold:#ffce59;--edge:clamp(16px,5.4vw,86px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+html{scroll-padding-top:14px}
+main,.top,footer{margin:auto;max-width:1540px;padding-inline:var(--edge)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,select{cursor:pointer}button{background:none;border:none}
+:focus-visible{outline:3px solid #168fba;outline-offset:3px}input:focus{outline-offset:2px}
+h1,h2,h3,p,figure,fieldset{margin:0}fieldset{border:0;padding:0;min-width:0}h1,h2,h3{line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}strong,b{font-weight:770}
+.top,.brand,nav,.actions,.meta,.lead,.filters,.line,.thumbs,footer{display:flex;align-items:center}
+.top,footer,.lead,.line{justify-content:space-between;gap:14px}
+header{background:var(--deep);color:var(--paper)}
+.top{min-height:84px}
+.brand{font-size:30px;font-weight:950;letter-spacing:-1.6px;font-style:italic;line-height:.98;gap:10px}
+.brand svg{height:45px;width:45px}
+.brand span{display:block;font:800 9px/1.4 system-ui;letter-spacing:2.1px;padding-top:3px}
+nav{gap:clamp(15px,2.1vw,36px);font-size:14px;font-weight:630}nav a{white-space:nowrap;padding-block:12px}
+.online{border:1px solid #89b3b0;border-radius:30px;padding:10px 17px;color:var(--mint)}
+.hero{display:grid;grid-template-columns:37% 63%;border-radius:24px;overflow:hidden;background:var(--ink);color:var(--paper);margin:clamp(18px,3vw,44px) 0}
+.intro{padding:clamp(24px,3.3vw,54px);align-self:center}
+.over{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;line-height:1.35;color:var(--sea)}
+.intro .over{color:var(--mint)}
+h1{font-size:clamp(40px,4.4vw,75px);margin:14px 0 17px;letter-spacing:-.055em;font-weight:825;line-height:1}
+.intro p{font-size:clamp(15px,1.15vw,19px);color:#e0e9df;max-width:32ch}
+.actions{gap:15px;flex-wrap:wrap;margin-top:27px}
+.play,.gold,.launch{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:12px;font-weight:760;line-height:1.2}
+.play{padding:16px 21px;background:var(--gold);color:var(--deep);font-size:17px}
+.play:hover,.gold:hover{background:#ffdf86;text-decoration:none}
+.actions a:last-child{font-size:14px;color:#dcf4ea;padding-block:10px}
+figure{position:relative;min-width:0;min-height:100%;isolation:isolate}
+figure img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%;z-index:-1}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px clamp(19px,2.4vw,41px) clamp(20px,2.4vw,36px);background:linear-gradient(transparent,rgba(6,23,29,.92));text-shadow:0 2px 6px #0005}
+.meta{gap:12px;flex-wrap:wrap;color:white;font-size:15px}
+.meta strong{font-size:clamp(24px,2.4vw,38px);letter-spacing:-1px;line-height:1.12}
+.meta span{border-left:1px solid #ffffff8a;padding-left:13px;font-weight:650;font-size:14px}
+#note{margin-top:5px;font-size:14px;color:#e5eee8}
+.thumbs{grid-column:1/-1;border-top:1px solid #507078;display:grid;grid-template-columns:repeat(4,1fr)}
+.thumbs button{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:740;font-size:16px;padding:19px 8px;line-height:1.15}
+.thumbs button+button{border-left:1px solid #507078}
+.thumbs button[aria-pressed=true]{background:var(--mint);color:var(--deep)}
+.thumbs button[aria-pressed=false]:hover{background:#22434c}
+.thumbs button:focus-visible{outline-offset:-5px}
+.thumbs b{font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;opacity:.76}
+.section{margin:50px 0 60px}
+.lead{margin-bottom:20px;align-items:end;flex-wrap:wrap}h2{font-size:clamp(32px,3.1vw,51px);font-weight:820;margin-top:6px}
+.lead p{max-width:41ch;font-size:15px;color:#415c5f}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,70px)}
+.row{border-top:1px solid var(--line);padding:19px 0 22px;display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;column-gap:12px}
+.index{font-size:14px;font-weight:730;color:var(--sea);padding-top:2px;font-variant-numeric:tabular-nums}
+.line{align-items:baseline}
+.line a{font-size:clamp(19px,1.7vw,24px);font-weight:760;letter-spacing:-.04em;line-height:1.21}
+.line a:after,.go:after{content:" ↗";color:var(--sea);font-size:.84em}
+.price{flex:none;color:var(--sea);font-weight:760;font-size:14px}
+.row p{margin:7px 0 0;color:#41585a;font-size:15px;line-height:1.43;max-width:55ch}
+.gold{margin-top:11px;background:#ffe5a0;padding:10px 13px;color:#4e3605;font-size:14px}
+.travel{background:var(--deep);padding:clamp(20px,3vw,45px);border-radius:20px;color:var(--paper)}
+.travel .over,.travel .lead p{color:var(--mint)}
+.filters{gap:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(146px,26%);margin-bottom:19px}
+input,select{min-width:0;width:100%;background:#20424c;border:1px solid #58767b;color:white;padding:13px 15px;border-radius:11px}
+input::placeholder{color:#c3d6d7}option{color:var(--ink);background:#fff}
+#stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow-y:auto;max-height:300px;overscroll-behavior:contain;scrollbar-color:#648886 transparent}
+#stops a{display:flex;flex-direction:column;justify-content:center;padding:13px 16px;min-height:82px;background:#193941;border-radius:9px}
+#stops a:hover{background:#28515d;text-decoration:none}
+#stops a:focus-visible{outline-offset:-4px}
+#stops small{font-size:13px;color:#c5d5d3;margin-top:3px}#stops b{font-size:16px;color:#fff4d0}#stops .go:after{color:var(--mint)}
+#zero{margin-top:8px;color:#ffdd93}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);margin-bottom:38px}
+.tools h3{font-size:24px;margin:6px 0 18px;font-weight:760}
+.links a{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);font-size:15px;font-weight:660}
+.links a span{color:var(--sea);margin-left:18px;font-size:13px;white-space:nowrap}
+details{border-block:1px solid var(--line);margin:25px 0 32px;padding:15px 0}summary{cursor:pointer;font-weight:720;font-size:17px}
+details div{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}kbd{font:700 13px system-ui;display:inline-block;background:var(--ink);color:#fffce6;border-radius:5px;min-width:28px;padding:4px 7px;margin:0 3px 4px 0;text-align:center}details p{font-size:15px}
+footer{padding-bottom:32px;color:#486468;font-size:13px;flex-wrap:wrap}footer a{color:var(--sea);font-weight:720}
+@media(max-width:1050px){.hero{grid-template-columns:40% 60%}.intro{padding:26px 23px}.actions{gap:8px 15px;margin-top:17px}.play{font-size:15px;padding:14px 15px}.meta{gap:6px}.meta span{font-size:13px;padding-left:8px}#note{font-size:13px}.row{grid-template-columns:24px 1fr}.grid{column-gap:25px}.line{gap:7px}#stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){
+ .top{min-height:70px}.brand{font-size:25px}.brand svg{width:37px;height:37px}.brand span{font-size:8px;letter-spacing:1.6px}
+ .online{display:none}.hero{grid-template-columns:minmax(0,1fr);border-radius:17px}
+ .intro{padding:22px}.intro p{max-width:50ch}.intro .over{font-size:10px}h1{font-size:clamp(34px,6.6vw,48px);margin:10px 0}
+ .actions{margin-top:15px;gap:7px 20px}.actions a:last-child{font-size:14px}
+ figure{aspect-ratio:16/9;min-height:0}figcaption{padding:39px 18px 14px}.meta strong{font-size:24px}
+ .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.thumbs button{justify-content:flex-start;padding:15px 17px;gap:8px;font-size:15px}
+ .thumbs button:nth-child(odd){border-left:0}.thumbs button:nth-child(n+3){border-top:1px solid #507078}
+ .section{margin:34px 0}.grid,.tools{grid-template-columns:1fr}.lead{gap:10px}.lead p{max-width:none}.row{padding:16px 0}.row p{font-size:14px}.tools{gap:24px}.price{font-size:13px}
+}
+@media(max-width:560px){
+ :root{--edge:15px}nav{gap:14px;font-size:13px}nav a:nth-child(3){display:none}.brand{gap:6px}
+ .filters,#stops,details div{grid-template-columns:1fr}#stops a{min-height:76px}#stops{max-height:340px}
+ #note{display:none}figcaption{padding:45px 14px 14px}.meta{gap:8px}.meta strong{font-size:22px}
+ .intro{padding:19px}.thumbs button{font-size:14px;gap:7px;padding:15px 12px}.thumbs b{font-size:11px}
+ .line a{font-size:19px}.tools h3{font-size:22px}
+}
+@media(max-width:370px){.meta span{font-size:11px}.actions{gap:4px 14px}.play{font-size:14px}.actions a:last-child{font-size:13px}.intro p{font-size:14px}.thumbs button{padding-inline:10px}.brand svg{width:30px;height:30px}.brand{font-size:22px}nav{gap:11px}.row{column-gap:4px}.travel{padding:17px}}
+
+#stops a,.line a,.links a{overflow-wrap:anywhere;min-width:0}
+.tools:has(#albumSection[hidden]){grid-template-columns:1fr}
+#hero{background:#21444a}
+@media(min-width:781px){.hero{grid-template-rows:minmax(min(31vw,495px),auto) auto}}
+@media(max-width:780px){figure{width:100%}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="top">
+  <a class="brand" href="#top" aria-label="Brisa Benicàssim"><!--BRAND--><div>BRISA<span>BENICÀSSIM</span></div></a>
+  <nav aria-label="Guía">
+   <a href="#viajes">Viajes</a><a href="#misiones">Misiones</a><a href="#rutas">Rutas</a>
+   <a href="https://jordicms.github.io/gtaksim/" class="online">Jugar en la web ↗</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-label="Garaje">
+  <div class="intro">
+   <div class="over">La Ratlla · El Grau</div>
+   <h1>De la costa al cielo</h1>
+   <p>Elige tu coche y sigue la recta junto al mar. En el aeroclub puedes cruzar a pie hasta la avioneta y pilotarla.</p>
+   <div class="actions">
+    <a class="play" data-query="ruta=aeroclub" href="Brisa.html?ruta=aeroclub">Ruta guiada <span aria-hidden="true">→</span></a>
+    <a data-query="vista=aeroclub" href="Brisa.html?vista=aeroclub">Conducir con GPS ↗</a>
+   </div>
+  </div>
+  <figure>
+   <img id="hero" alt="">
+   <figcaption aria-live="polite">
+    <div class="meta"><strong id="model"></strong><span id="stats"></span></div>
+    <p id="note"></p>
+   </figcaption>
+  </figure>
+  <div class="thumbs" id="cars" role="group" aria-label="Coche para las rutas, visitas y misiones"></div>
+ </section>
+ <details>
+  <summary>Cómo llegar, subir a la avioneta y volver al coche</summary>
+  <div>
+   <p><kbd>1</kbd> Al terminar la ruta en coche, elige caminar. Repite al llegar al ala para subir. En la ruta con GPS, aparca, baja con <kbd>E</kbd>, cruza el arco a pie y pulsa <kbd>E</kbd> junto al ala.</p>
+   <p><kbd>W</kbd> Salida asistida. Ya en el aire, gira con <kbd>A</kbd><kbd>D</kbd> y cambia de altura con <kbd>W</kbd><kbd>S</kbd>. <kbd>Mayús</kbd> acelera y <kbd>Espacio</kbd> reduce la velocidad.</p>
+   <p><kbd>G</kbd> Paseo guiado hasta Voramar con regreso por el pueblo. <kbd>V</kbd> Cabina. <kbd>C</kbd> Cámara. <kbd>K</kbd> Guarda una foto en 3D.</p>
+   <p><kbd>R</kbd> Regreso asistido. Cuando estés en la plataforma, baja con <kbd>E</kbd> y vuelve al coche con <kbd>Q</kbd>.</p>
+  </div>
+ </details>
+ <section class="section travel" id="viajes" aria-labelledby="trips">
+  <div class="lead">
+   <div><div class="over" id="count" aria-live="polite"></div><h2 id="trips">Explora Benicàssim</h2></div>
+   <p>Elige una fachada para verla desde la acera. Dentro del juego, abre Viajes con J y pulsa GPS para llegar desde donde estás.</p>
+  </div>
+  <div class="filters">
+   <input type="search" id="search" placeholder="Busca un comercio, una calle o un lugar" aria-label="Buscar destino" aria-controls="stops" spellcheck="false">
+   <select id="group" aria-label="Tipo de destino" aria-controls="stops"></select>
+  </div>
+  <div id="stops" aria-label="Destinos" role="region"></div>
+  <p id="zero" hidden>Sin resultados. Prueba otra palabra o elige Todos.</p>
+ </section>
+ <section class="section" id="misiones" aria-labelledby="jobs">
+  <div class="lead">
+   <div><div class="over">Historias y desafíos</div><h2 id="jobs">Las diez misiones</h2></div>
+   <p>Elige un título para empezar. Las recompensas se cobran una vez. Los retos de oro salen sin tráfico en movimiento.</p>
+  </div>
+  <div class="grid" id="missions"></div>
+ </section>
+ <section class="tools" id="rutas" aria-label="Rutas y álbumes">
+  <div>
+   <div class="over">Paseo libre</div>
+   <h3>Rutas y pruebas</h3>
+   <div class="links">
+    <a data-query="vista=ferrandis" href="Brisa.html?vista=ferrandis">Avenida de Ferrandis Salvador <span>Conducir ↗</span></a>
+    <a data-query="ruta=costa" href="Brisa.html?ruta=costa">De la Ratlla al Torreón <span>4,46 km ↗</span></a>
+    <a data-query="ruta=villas" href="Brisa.html?ruta=villas">Del Torreón al Voramar <span>1,87 km ↗</span></a>
+    <a data-query="vista=local-veintiseis" href="Brisa.html?vista=local-veintiseis">Veintiséis en Bayer <span>A pie ↗</span></a>
+    <a data-query="vista=local-servigroup-trinimar" href="Brisa.html?vista=local-servigroup-trinimar">Trinimar en Heliòpolis <span>A pie ↗</span></a>
+    <a data-query="vista=horquilla" href="Brisa.html?vista=horquilla">Curvas del Desert <span>Conducir ↗</span></a>
+    <a data-query="suceso=averia" href="Brisa.html?suceso=averia">Avería en Ausiàs March <span>Asistencia ↗</span></a>
+    <a data-query="suceso=desvio" href="Brisa.html?suceso=desvio">Desvío en Santa Àgueda <span>Tráfico ↗</span></a>
+    <a data-query="medir=trafico&amp;calidad=eco" href="Brisa.html?medir=trafico&amp;calidad=eco">Medir este dispositivo <span>1 min ↗</span></a>
+   </div>
+  </div>
+  <div id="albumSection">
+   <div class="over">Capturas del juego</div>
+   <h3>Álbumes y comparativas</h3>
+   <div class="links" id="albums"></div>
+  </div>
+ </section>
+ <details>
+  <summary>Mandos y uso sin conexión</summary>
+  <div>
+   <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para moverte. <kbd>Espacio</kbd> frena. <kbd>Mayús</kbd> corre. Arrastra para mirar alrededor.</p>
+   <p><kbd>E</kbd> Entrar y salir del coche. <kbd>L</kbd> Garaje. <kbd>Q</kbd> Hablar y abrir puertas. <kbd>R</kbd> Recuperar el coche.</p>
+   <p><kbd>J</kbd> Viajes. <kbd>M</kbd> Mapa. <kbd>T</kbd> Ciudad. <kbd>Esc</kbd> Pausa, misiones y ajustes. En pantallas táctiles usa los botones del juego.</p>
+   <p>Guarda esta guía junto a <b>Brisa.html</b> y sus álbumes. La partida se guarda en el navegador. El botón de volver del navegador te trae de nuevo a esta guía.</p>
+  </div>
+ </details>
+ <noscript>Activa JavaScript para consultar las misiones y buscar destinos.</noscript>
+</main>
+<footer><span>Brisa · Guía local · © OpenStreetMap · D. G. del Catastro · Mapzen</span><a href="#top">Volver arriba ↑</a></footer>
+<script id="library" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

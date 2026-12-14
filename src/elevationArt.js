@@ -1,3 +1,6 @@
+import {shoreShops} from './shopStyle.js'
+import {shoreElevation} from './shoreShops.js'
+
 // A handful of characteristic elevations do not fit a strip of shop windows.
 // Draw them in their own 512 × 256 cells. Positions here and in the projecting
 // fittings below use the same local coordinates, viewed from the pavement.
@@ -46,7 +49,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(id==='restaurante-azahar'){
+ if(shoreShops.includes(id)){
+   shoreElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(id==='restaurante-azahar'){
    paint('#f4f4ed',0,0,512,256)
    for(let j=0;j<3;j++){
      const x=17+j*90
