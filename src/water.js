@@ -62,8 +62,9 @@ function waveTexture(){
  return tex
 }
 
-export function coastline(scene,edge,shore,sky){
+export function coastline(scene,edge,shore,sky,extendBeach){
  const {sea,beach}=shoreGeometry(edge,shore)
+ extendBeach?.(beach)
  const sand=beach.flush(scene,grain('#efd6a4',43))
  sand.material.onBeforeCompile=shader=>{
    shader.uniforms.seaTime=sky.time;shader.uniforms.sandNoise=sky.vapour

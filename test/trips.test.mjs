@@ -12,7 +12,7 @@ map.street=survey(map);parking(map.street)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.length,101)
+ assert.equal(trips.length,111)
  assert.equal(tripGroups.Calles.length,66)
  assert.equal(trips[9].id,'impactos')
  assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)
@@ -57,6 +57,8 @@ test('El rótulo a pie distingue la ermita, la estación y la arena de la carret
  assert.equal(place('estacion'),'Estació de Benicàssim')
  assert.equal(place('amanecer'),'Platja d’Heliòpolis')
  assert.equal(place('playa-bassot'),undefined)
+ for(const id of ['marquesina','playa-senillar','socorrismo','ratlla','piruli'])
+   assert.equal(place(id),trips.find(t=>t.id===id).name)
  assert.equal(walkingPlace([0,0]),undefined)
 })
 test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>{

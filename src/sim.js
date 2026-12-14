@@ -1,7 +1,7 @@
 import {freePhysics} from './freePhysics.js'
 import {incidents} from './incidents.js'
 import {bypass} from './bypass.js'
-import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
+import {crossSection,isPromenade,roadMesh} from './heliopolis.js'
 import {markJunctions,priorities,following,exitLink} from './traffic.js'
 import {ascent,uphill,timeLabel,splitLabel} from './hill.js'
 import {bends} from './guidance.js'
@@ -202,7 +202,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function resetCrossing(w){
   w.dir=w.initialDir
   const {mark,dir}=w
-  const start=mark.coast?(dir>0?-4.95:6.65):-6.19*dir
+  const start=mark.coast?(dir>0?-4.95:mark.far):-6.19*dir
   w.p=move(mark.p,w.axis,0,start);w.a=w.axis+dir*PI/2
   w.reaction=null;w.v=w.flinch=w.untilSafe=0
   w.until=s.t+w.delay
@@ -434,8 +434,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function lane(e){return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e,from){
-   if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)
-     return e.from.p[1]>3391.6&&e.to.p[1]<3434?9.45:7.94
+   if(isPromenade(e.r.id,e.from.p,e.to.p)){
+     const z=e.from.p[1]
+     if(z>3931&&e.to.p[1]<3980)return 10.66
+     return z>3391.6&&e.to.p[1]<3434?9.45:7.94
+   }
    const promenade=e.r.name.includes('Ferrandis')&&e.from.p[1]>396&&e.from.p[1]<1050
    if(street&&promenade){
      const z=e.from.p[1]
@@ -494,7 +497,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
         w.v=0;continue
       }
       w.v=1.35;w.travelled+=dt*w.v;w.p=q
-      if(dir*d>(mark.coast?(dir>0?6.65:4.95):6.26)){
+      if(dir*d>(mark.coast?(dir>0?mark.far:4.95):6.26)){
         w.v=0;w.dir*=-1;w.a=axis+w.dir*PI/2;w.until=s.t+18+w.seed*22
       }
     }
@@ -591,7 +594,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
-   return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:.127+index*.22,delay:3+index*(mark.coast?2:5)}
+   return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+index*(mark.coast?2:5)}
  })
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  neighbours(s,move,sites)

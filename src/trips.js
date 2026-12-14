@@ -46,6 +46,16 @@ export const trips=[
  {id:'ajuntament',name:'Ajuntament de Benicàssim',detail:'Palmeras del carrer del Metge Segarra',point:[-1042.3,-268.48],walk:[-1031.89,-272.33],look:-.105,time:816},
  {id:'moll',name:'Moll del Raïm',detail:'Antiguo almacén en la plaça de l’Estació',point:[-818.93,-126.44],walk:[-823.7,-110.33],look:1.19,time:987},
  {id:'la-pau',name:'Carrer de la Pau',detail:'De Bayer a Sant Tomàs entre locales y viviendas',point:[-918.42,-129.69],time:690},
+ {id:'balaguer',name:'Rafael Balaguer',detail:'Paso rojo y salida a la avenida',point:[705.24,3814],time:699},
+ {id:'parada-curva',name:'Parada del 292',detail:'Dársena de la Curva y carril bici',point:[800.1,3968.5],time:690},
+ {id:'marquesina',name:'Marquesina de la Curva',detail:'Andén, banco y panel de horarios',point:[812.79,3986],walk:[799.85,3959.34],look:-.25,time:680},
+ {id:'curva',name:'Carrer de la Curva',detail:'Bocacalle, vallas y baldosas',point:[844.67,4037],time:721},
+ {id:'senillar',name:'Carrer del Senillar',detail:'Terrazas y pasos hacia la playa',point:[878.25,4130],time:740},
+ {id:'playa-senillar',name:'Playa del Senillar',detail:'Pasarela, terraza y kayaks',point:[878.25,4130],walk:[887.13,4084.14],look:2.41,time:686},
+ {id:'socorrismo',name:'Torre de vigilancia',detail:'Heliòpolis desde la arena',point:[878.25,4130],walk:[888.82,4077.69],look:1.045,time:951},
+ {id:'palmeras',name:'Palmeras del 312',detail:'Bancos y cierres de ladrillo',point:[889.54,4230],time:1058},
+ {id:'ratlla',name:'Rotonda de la Ratlla',detail:'Isleta y salida hacia Castelló',point:[896.92,4293],walk:[912.2,4300.12],look:-2.14,time:830},
+ {id:'piruli',name:'El Pirulí',detail:'Monolito al final del paseo',point:[892.6,4260],walk:[910.94,4295.7],look:2.7,time:687},
  ...streets
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -71,7 +81,8 @@ export const tripGroups={
  Centro:['centro','plaza','sant-tomas','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
- Costa:['mohino','heliopolis','parada','bassot','playa-bassot','tasio','ferrandis','torreon','villa-elisa','amanecer','orilla'],
+ Costa:['mohino','heliopolis','parada','bassot','playa-bassot','tasio',
+   'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis','torreon','villa-elisa','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],
  Impactos:['impactos']
 }
@@ -81,7 +92,7 @@ export function nextTripIndex(current,dir,group='Todos'){
  return indexes.get(id)
 }
 const landmarks=trips.filter(t=>t.walk&&!t.street&&t.id!=='playa-bassot')
-const highViews=[visits[5][3],...['plaza','teatre','ajuntament'].map(id=>trips[indexes.get(id)].walk)]
+const highViews=[visits[5][3],...['plaza','teatre','ajuntament','piruli'].map(id=>trips[indexes.get(id)].walk)]
 export function walkingAim(p){
  let distance=9
  for(const [x,z] of highViews)distance=Math.min(distance,Math.hypot(x-p[0],z-p[1]))
@@ -90,7 +101,11 @@ export function walkingAim(p){
 }
 export function walkingPlace(p,current){
  if(current?.street&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<8)return current.name
- const t=landmarks.find(t=>Math.hypot(p[0]-t.walk[0],p[1]-t.walk[1])<12)
+ let t,best=12
+ for(const place of landmarks){
+   const d=Math.hypot(p[0]-place.walk[0],p[1]-place.walk[1])
+   if(d<best){best=d;t=place}
+ }
  return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
 }
 export function jump(s,t){

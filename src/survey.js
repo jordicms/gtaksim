@@ -59,7 +59,7 @@ export function survey(map){
  for(const z of [923,849,690])area(z+.75,-4.66,.99,2.9)
  for(const z of [783,840.75,1027.9])area(z,5.73,.062,2.59)
  const marks=crossings.map(([id,z])=>({id,z,p:pos(z),a:angle(z)}))
- const promenade=promenadeGround(map,obstacles),coastMarks=coastCrossings(map)
+ const promenade=promenadeGround(map,obstacles,parked),coastMarks=coastCrossings(map)
  function pavement([px,z]){
    if(inPromenade(px,z))return promenade([px,z])
    if(z<lo||z>hi||px< -216||px> -98)return 0

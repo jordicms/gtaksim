@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene} from 'three'
 import {box,Surface} from '../src/art.js'
-import {crossSection,inPromenade,isPromenade,heliopolis} from '../src/heliopolis.js'
+import {crossSection,isCoastCrossing,isPromenade,heliopolis} from '../src/heliopolis.js'
 import {model} from '../src/landmarks.js'
 import {visits} from '../src/visits.js'
 import {simulation} from '../src/sim.js'
@@ -23,18 +23,19 @@ test('La escena de Heliòpolis monta los accesos, rótulos y mobiliario con coor
  }
  assert.ok(road.p.length&&road.p.every(Number.isFinite))
  assert.ok(scene.children.some(m=>m.isInstancedMesh))
+ assert.ok(!box.userData.finishMaterial,'El cristal no debe cambiar la opacidad del mobiliario')
  for(const mesh of scene.children)if(mesh.isInstancedMesh)assert.ok(mesh.instanceMatrix.array.every(Number.isFinite))
 })
 test('Heliòpolis · eje del carril y recorrido continuo',()=>{
- const at=crossSection(map),road=map.roads.find(r=>r.id===55378185)
+ const at=crossSection(map)
  let len=0
- for(let i=1;i<road.p.length;i++){
+ for(const road of map.roads)for(let i=1;i<road.p.length;i++){
   const a=road.p[i-1],b=road.p[i]
   if(isPromenade(road.id,a,b))len+=Math.hypot(a[0]-b[0],a[1]-b[1])
  }
- assert.ok(len>1029&&len<1031)
- const points=map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2)
- assert.equal(points.length,17)
+ assert.ok(Math.abs(len-1724.236)<.01)
+ const points=map.crossings.filter(p=>isCoastCrossing(...p))
+ assert.equal(points.length,27)
  for(const [x,z] of points){
   assert.ok(Math.abs(at(z)[0]-x)<.05)
   const [u,v]=at(z,3.55)
@@ -101,16 +102,16 @@ test('La parada de la cartografía queda al lado de la dársena y el carril bici
  assert.ok(!blocked(...at(stopZ,7.53).slice(0,2),.85))
 })
 
-test('Los cinco pasos nuevos admiten peatones, con prioridad solo al cruzar la vía',async()=>{
+test('Quince pasos desde el Bassot hasta la Ratlla admiten peatones, con prioridad solo al cruzar la vía',async()=>{
  const {survey}=await import('../src/survey.js')
  const {move}=await import('../src/sim.js')
  const street=survey(map),s=simulation({...map,street})
- assert.equal(street.coastMarks.length,5)
+ assert.equal(street.coastMarks.length,15)
  for(const mark of street.coastMarks){
    const {p,a}=mark
    const car={p:move(p,a,-16),a}
    const behind={p:move(p,a,8),a}
-   for(let d=-4.95;d<7;d+=.25)assert.ok(s.safe(move(p,a,0,d),.3))
+   for(let d=-4.95;d<mark.far+.25;d+=.25)assert.ok(s.safe(move(p,a,0,d),.3))
    for(const d of [-3.6,0,2.4]){
      const walker=move(p,a,0,d)
      assert.ok(Math.abs(street.yieldDistance(car,[walker])-11.45)<1e-6)
@@ -122,7 +123,7 @@ test('Los cinco pasos nuevos admiten peatones, con prioridad solo al cruzar la v
    s.car=move(p,a,-15);s.people=[];s.traffic=[]
    w.until=0
    const dir=w.dir
-   for(let i=0;i<580&&w.dir===dir;i++){
+   for(let i=0;i<640&&w.dir===dir;i++){
      s.people=[];s.traffic=[];s.tick(1/60)
      const [x,z]=w.p
      assert.ok(Math.abs((x-p[0])*Math.sin(a)-(z-p[1])*Math.cos(a))<.05)

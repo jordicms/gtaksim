@@ -9,7 +9,8 @@ import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
 import {landscape,soilMap} from './terrain.js'
-import {heliopolis,isPromenade,inPromenade} from './heliopolis.js'
+import {heliopolis,isPromenade,inPromenade,isCoastCrossing,crossSection} from './heliopolis.js'
+import {dryBeach} from './ratlla.js'
 import {gardens} from './gardens.js'
 import {landmarks} from './landmarks.js'
 import {coast} from './coastal.js'
@@ -96,7 +97,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const edge=z=>lineX(map.shore,z)
   const atGround=(x,z,dy=0)=>[x,height(x,z)+dy,z]
-  const ocean=coastline(scene,edge,map.shore,dome.material.uniforms)
+  const ocean=coastline(scene,edge,map.shore,dome.material.uniforms,sand=>dryBeach(sand,crossSection(map),map,height))
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
@@ -161,6 +162,7 @@ export function buildWorld(scene,map,height,props,options={}){
         continue
       }
       if(road.id===95948733&&inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2))continue
+      if(road.id===198731661&&Math.max(a[1],b[1])<=4315.9)continue
       const rural=corridor&&Math.min(a[0],b[0])<-2380&&
         (corridor.distance(...a)<22||corridor.distance(...b)<22||
          corridor.distance((a[0]+b[0])*.5,(a[1]+b[1])*.5)<22)
@@ -275,7 +277,7 @@ export function buildWorld(scene,map,height,props,options={}){
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
   for(const [x,z,a,w]of map.crossings||[]){
-    if(inPromenade(x,z)&&Math.abs(a+.56)<.2)continue
+    if(isCoastCrossing(x,z,a))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
     for(let i=0;i<n;i++){
@@ -398,7 +400,7 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   scene.add(bulbs)
   // Breakwaters, wooden paths, deckchairs and striped beach parasols.
-  for(let z=-1600;z<4250;z+=165){
+  for(let z=-1600;z<3677;z+=165){
     const x=edge(z)
     for(let k=0;k<22;k++)block('#c39765',x-24+k*.9,-.03,z,.87,.09,1.65)
     const tx=x-15

@@ -1,18 +1,25 @@
 import {Batch,box,tube,ball,contactPatch,label} from './art.js'
 import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './bassot.js'
 import {lineX,random} from './geo.js'
+import {endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.js'
+import {ratlla} from './ratllaView.js'
 
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
-export const endPromenade=endBassot
+export const endPromenade=endRatlla
 const access=z=>junction(z)||[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
-export const inPromenade=(x,z)=>z>=2805.5&&z<=endPromenade&&Math.abs(x-185.2-.627*(z-2987.34))<16
-export const isPromenade=(id,a,b)=>id===55378185&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=endPromenade
+export const inPromenade=(x,z)=>z<=endBassot?z>=2805.5&&Math.abs(x-185.2-.627*(z-2987.34))<16:inRatlla(x,z)
+const avenue=id=>id===55378185||id===664892697
+export const isPromenade=(id,a,b)=>avenue(id)&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=endPromenade
+export const isCoastCrossing=(x,z,a)=>inPromenade(x,z)&&z<=endPromenade&&
+ (z<=endBassot?Math.abs(a+.56)<.2:a<0&&a>-.84)
 export function crossSection(map){
- const axis=map.roads.find(r=>r.id===55378185).p.slice().sort((a,b)=>a[1]-b[1])
+ const axis=map.roads.filter(r=>avenue(r.id)).flatMap(r=>r.p).sort((a,b)=>a[1]-b[1])
  const x=z=>lineX(axis,z)
  return (z,d=0)=>{
-  const a=-Math.atan2(x(z+2)-x(z-2),4)
-  return [x(z)+Math.cos(a)*d,z+Math.sin(a)*d,-a]
+  const span=z<=endBassot?2:7.5
+  const lo=z-span,hi=Math.min(endPromenade,z+span)
+  const a=Math.atan2(x(hi)-x(lo),hi-lo)
+  return [x(z)+Math.cos(a)*d,z-Math.sin(a)*d,a]
  }
 }
 // Street-level reference at Mohino, November 2024. The same spans drive
@@ -26,31 +33,36 @@ export function mohinoFrontage(){
  }
  return runs
 }
-const crossings=map=>map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2).map(p=>p[1])
+const crossings=map=>map.crossings.filter(p=>isCoastCrossing(...p)).map(p=>p[1])
 export function coastCrossings(map){
  const at=crossSection(map)
  return crossings(map).filter(z=>z>=startBassot).sort((a,b)=>a-b).map(z=>{
    const [x,,rot]=at(z)
-   return {z,p:[x,z],a:-rot,coast:true}
+   return {z,p:[x,z],a:-rot,coast:true,far:z>endBassot?cycleAt(z)+2.3:6.65}
  })
 }
 function* sections(crosses){
- for(let t=2805.5;t<endPromenade;t+=1.5){
-  const end=Math.min(t+1.5,endPromenade),z=(t+end)*.5
+ for(let t=2805.5;t<endBassot;t+=1.5){
+  const end=Math.min(t+1.5,endBassot),z=(t+end)*.5
   yield {t,end,z,near:crosses.some(v=>Math.abs(v-z)<1.9)}
  }
 }
-export function promenadeGround(map,obstacles){
+export function promenadeGround(map,obstacles,parked=[]){
  const at=crossSection(map)
  for(const {a,b} of mohinoFrontage()){
    const p=[[a,-6.22],[a,-5.94],[b,-5.94],[b,-6.22]].map(([z,d])=>at(z,d).slice(0,2))
    obstacles.push({p,mohino:true})
  }
- solids(at,obstacles,sections(crossings(map)))
+ const crosses=crossings(map)
+ solids(at,obstacles,sections(crosses))
+ ratllaSolids(at,obstacles,parked,crosses)
+ const rows=square(at),plaza=[...rows.map(r=>r[0]),...rows.reverse().map(r=>r[3])]
  return ([x,z])=>{
+   if(z>endBassot+8)return pavement(at,plaza,crosses,x,z)
    const [u,,angle]=at(z)
    const d=(x-u)*Math.cos(angle)
    const t=z+d*Math.sin(angle),shift=bay(t)
+   if(t>endBassot)return pavement(at,plaza,crosses,x,z)
    if(d< -3.88&&d> -6.1&&!access(t))return .11
    if(d>2.27+1.86*shift&&d<12.15)return d<4.8+3.99*shift?.105:.125
    return 0
@@ -112,24 +124,31 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    for(let i=-3;i<=3;i++)b('#84908e',z+i*.071,1.85,.052,.34,.015,.039)
   }
  }
+ function crossingSign(z,off){
+  pole(z+1.9,off,2.91)
+  b(blue,z+1.9,off,2.62,.76,.76,.07)
+  for(let i=0;i<10;i++)b(white,z+1.94,off,2.36+i*.055,.64-i*.061,.058,.02)
+  place(ball,ink,z+1.96,off,2.66,.047,.048,.025)
+  for(const s of [-1,1]){
+   b(ink,z+1.97,off+.059*s,2.46,.036,.16,.026,0,0,s*.65)
+   b(ink,z+1.97,off+.055*s,2.57,.034,.14,.026,0,0,s*1.03)
+  }
+  b(ink,z+1.97,off,2.57,.064,.149,.025)
+ }
  for(const z of crosses){
+  if(z>endBassot){
+    crossingSign(z,cycleAt(z+1.9)+1.4)
+    continue
+  }
   if(z>=startBassot){
     b('#bb705d',z,-4.51,.121,.94,.021,3.55)
     b('#c17c67',z,5.32,.132,.88,.021,3.55)
   }
   if(Math.abs(z-beachZ)<.1)b('#a15a4e',z,-.8,.028,5.98,.016,3.78)
   for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
-  pole(z+1.9,4.95,2.91)
-  b(blue,z+1.9,4.95,2.62,.76,.76,.07)
-  for(let i=0;i<10;i++)b(white,z+1.94,4.95,2.36+i*.055,.64-i*.061,.058,.02)
-  place(ball,ink,z+1.96,4.95,2.66,.047,.048,.025)
-  for(const s of [-1,1]){
-   b(ink,z+1.97,4.95+.059*s,2.46,.036,.16,.026,0,0,s*.65)
-   b(ink,z+1.97,4.95+.055*s,2.57,.034,.14,.026,0,0,s*1.03)
-  }
-  b(ink,z+1.97,4.95,2.57,.064,.149,.025)
+  crossingSign(z,4.95)
  }
- for(let z=2811;z<endPromenade-2;z+=13.35){
+ for(let z=2811;z<endBassot-2;z+=13.35){
   if(crosses.some(v=>Math.abs(v-z)<(z>startBassot?4.6:2.4))||Math.abs(z-3102)<4||Math.abs(z-stopZ)<11||Math.abs(z-beachZ)<8)continue
   for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
   b(ink,z,2.32,.56,.07,.07,.72)
@@ -144,7 +163,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
     place(props.Papelera,0xffffff,z+3.45,10.64,.13,1,1,1)
   }
  }
- for(let z=2812;z<endPromenade-2;z+=25){
+ for(let z=2812;z<endBassot-2;z+=25){
   if(Math.abs(z-stopZ)<14||crosses.some(v=>z>startBassot&&Math.abs(v-z)<3.15))continue
   const d=5.28
   pole(z,d,4.56,.061);pole(z,d,.63,.123)
@@ -214,7 +233,9 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  b(white,3092.9,9.3,2.56,2.21,.19,2.62)
  const [x,v,a]=at(3092.9,8.38)
  label(scene,'Benicàssim  ·  Platges',x,height(x,v)+2.12,v,a-Math.PI/2,2.2,.39,blue)
- bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,lights})
+ const view={scene,at,height,place,pole,spot,palm,pine,plants,props,lights}
+ bassot(view)
+ ratlla({...view,batch,shadow,asphalt,paving,elevated,paint,map,crosses})
  batch.flush()
 }
 
