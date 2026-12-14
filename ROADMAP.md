@@ -2,6 +2,17 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 8 · De Heliòpolis a la Ratlla · 14 de diciembre de 2026
+
+**J → Costa** suma diez llegadas. Ya se puede recorrer la avenida desde [la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=ratlla), entrar en la arena por el [Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) y ver [el Pirulí](https://jordicms.github.io/gtaksim/index.html?vista=piruli) a pie. El juego incluye 111 destinos, con los mismos diez atajos numéricos. Consulta [las referencias y el procedimiento para comparar las vistas](README.md#de-pintor-tasio-a-la-ratlla).
+
+- La prolongación añade 694,44 m a los 1.029,80 m existentes. Diez pasos de cebra se suman a los diecisiete de la primera parte. Se ha comprobado el cruce de peatones y la prioridad en los quince pasos entre el Bassot y la Ratlla.
+- El carril bici pasa tras la marquesina y rodea la rotonda por el lado del mar. Frente a la parada se aprovecha el espacio sin coches aparcados para que la acera rodee un edificio. Se han muestreado las aceras, el carril bici y la calzada a intervalos de 25 cm en el eje longitudinal del mapa.
+- En `npm run ratlla` los cuatro modelos completaron los 1.724,24 m de avenida en sentido norte, sin daños y sin contactos. Se compararon los dos motores cada medio segundo. La desviación máxima respecto al eje fue de 14,5 cm. La prueba mantiene 30 vehículos aparcados, desactiva los peatones y el tráfico móvil y conduce con el acelerador, el freno y la dirección del juego.
+- Pasaron 185 pruebas. Chrome completó catorce vistas de costa con teclado en la web local y con controles táctiles emulados en el HTML autónomo sin red. Se verificaron los once pares del comparador a 320, 390, 844 y 1.440 píxeles de ancho.
+- En `npm run measure`, los búferes de geometría en Els Terrers pasan de 93,48 a 96,22 MiB y vuelven a 96,22 MiB tras visitar el resto de destinos del ensayo. La parada del 292 ocupa 83,93 MiB, el Senillar 82,33 y el Pirulí 81,95. La prueba en Node excluye texturas y memoria del navegador.
+- Las pasarelas, la zona de vigilancia y el quiosco son una interpretación estival. Las vistas de calle consultadas corresponden a noviembre de 2024.
+
 ## Iteración 7 · Tráfico y asistencia · 14 de diciembre de 2026
 
 Prueba la [avería de Ausiàs March](https://jordicms.github.io/gtaksim/index.html?suceso=averia) con el motor habitual o [con los contactos experimentales](https://jordicms.github.io/gtaksim/index.html?suceso=averia&fisica=rapier). Los [controles de asistencia](README.md#averías-y-asistencia) funcionan también en el resto del paseo libre.
@@ -180,7 +191,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
+La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.724 m hasta la Ratlla. Queda revisar en detalle la conexión entre Els Terrers y el inicio de ese tramo. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
 
 ## Registro
 

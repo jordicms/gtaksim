@@ -69,7 +69,7 @@ npm run album -- "$fotos/vida" "$fotos/subida" "$fotos/cabinas" "$fotos/coches"
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **101 destinos**. En **Todos** aparecen los 35 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **111 destinos**. En **Todos** aparecen los 45 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -112,6 +112,16 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Ajuntament](https://jordicms.github.io/gtaksim/index.html?vista=ajuntament) | A pie, desde el carrer del Metge Segarra |
 | ↗ | [Moll del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=moll) | A pie, junto a la plaça de l’Estació |
 | ↗ | [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=la-pau) | En coche, entre Bayer y Sant Tomàs |
+| ↗ | [Rafael Balaguer](https://jordicms.github.io/gtaksim/index.html?vista=balaguer) | En coche · Paso rojo y salida a la avenida |
+| ↗ | [Parada del 292](https://jordicms.github.io/gtaksim/index.html?vista=parada-curva) | En coche · Dársena de la Curva y carril bici |
+| ↗ | [Marquesina de la Curva](https://jordicms.github.io/gtaksim/index.html?vista=marquesina) | A pie · Andén, banco y panel de horarios |
+| ↗ | [Carrer de la Curva](https://jordicms.github.io/gtaksim/index.html?vista=curva) | En coche · Bocacalle, vallas y baldosas |
+| ↗ | [Carrer del Senillar](https://jordicms.github.io/gtaksim/index.html?vista=senillar) | En coche · Terrazas y pasos hacia la playa |
+| ↗ | [Playa del Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) | A pie · Pasarela, terraza y kayaks |
+| ↗ | [Torre de vigilancia](https://jordicms.github.io/gtaksim/index.html?vista=socorrismo) | A pie · Heliòpolis desde la arena |
+| ↗ | [Palmeras del 312](https://jordicms.github.io/gtaksim/index.html?vista=palmeras) | En coche · Bancos y cierres de ladrillo |
+| ↗ | [Rotonda de la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=ratlla) | A pie · Isleta y salida hacia Castelló |
+| ↗ | [El Pirulí](https://jordicms.github.io/gtaksim/index.html?vista=piruli) | A pie · Monolito al final del paseo |
 
 Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
@@ -158,9 +168,10 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red y el reintento. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las cuatro vistas de Heliòpolis en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las catorce vistas de Heliòpolis, desde la primera parada hasta el Pirulí, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
+- **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento. Se ejecuta también en Pages.
 - **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
 - **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
 - **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
@@ -176,11 +187,11 @@ En los cruces se agrupan los nodos próximos y se da paso según la aproximació
 
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
-El tramo detallado de la CV-1502 alcanza unos **1.030 m y 17 pasos de peatones**. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+El tramo detallado de la CV-1502 alcanza unos **1.724 m y 27 pasos de peatones**. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
 
 ### Referencias de Heliòpolis
 
-La [playa de Heliòpolis](https://turismo.benicassim.es/playas/playa-heliopolis/) continúa hacia la Ratlla. Para revisar los últimos 338 m, abre las vistas de Viajes a las 10:55 y compáralas con estas panorámicas. Las imágenes consultadas en Street View estaban fechadas en **noviembre de 2024**. El servicio puede actualizar la panorámica que abre cada enlace.
+La [playa de Heliòpolis](https://turismo.benicassim.es/playas/playa-heliopolis/) continúa hacia la Ratlla. Para revisar los 338 m que terminan en Pintor Tasio, abre las vistas de Viajes a las 10:55 y compáralas con estas panorámicas. Las imágenes consultadas en Street View estaban fechadas en **noviembre de 2024**. El servicio puede actualizar la panorámica que abre cada enlace.
 
 | Vista en el juego | Referencia y elementos contrastados |
 |---|---|
@@ -198,6 +209,37 @@ BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/heliopolis 
 ```
 
 Las ocho capturas se hacen a 1440 × 810 en calidad Alta, con el reloj de simulación detenido a las 10:55. Abre `Brisa-Heliopolis.html` y arrastra el separador. Para reutilizar las capturas, omite la variable `BRISA_ANTERIOR`.
+
+### De Pintor Tasio a la Ratlla
+
+En **J → Costa**, elige [Rafael Balaguer](https://jordicms.github.io/gtaksim/index.html?vista=balaguer) y recorre el grupo con **N** y **B**. La prolongación ocupa 694,44 m de los ejes 55378185 y 664892697 de OpenStreetMap. Los diez pasos, los accesos laterales, la posición de las fuentes y la parada proceden de la cartografía. La vía ciclista sigue la 95948733 y, al sur del último paso, la 198731661. Se permite circular en sentido norte.
+
+Las siguientes vistas de calle se consultaron con fecha de captura de **noviembre de 2024**. Los enlaces pueden abrir imágenes más recientes. Las formas, colores y medidas se han interpretado para el juego. No se distribuye ninguna panorámica.
+
+| Vista de referencia | Elementos observados |
+|---|---|
+| [Rafael Balaguer](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0202779,0.0414059&heading=208) | Paso elevado de color en la bocacalle, aparcamientos en línea, salida de garaje, módulo azul y blanco y andén de palmeras. |
+| [Avenida hacia el norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0196440,0.0411572&heading=32) | Paso de cebra hasta el carril bici, jardineras, separación de bordillo, farolas curvas y palmeras. |
+| [Parada del 292](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0186543,0.0407457&heading=140) | Dársena amarilla junto a la marquesina azul de techo curvo. El carril bici pasa por detrás. |
+| [Carrer de la Curva](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0179769,0.0404963&heading=200) | Bocacalle, baldosas rojizas, jardinera baja, farolas, palmeras, murete claro y valla metálica. |
+| [Senillar hacia el mar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0172014,0.0400428&heading=148) | Aberturas hacia el espigón, cartel en la arena, farolas y árboles de copa ancha. |
+| [Senillar hacia las fincas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0170939,0.0399533&heading=337) | Acceso de esquina, terrazas bajas, palmera, valla clara y franja táctil en el paso de peatones. |
+| [Avenida junto al 312](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0166862,0.0395092&heading=213) | Alineación de palmeras, bancos, papeleras, banda de estacionamiento, balaustrada y cierres de ladrillo. |
+| [Último paso y el Pirulí](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0159793,0.0386458&heading=188) | Cartel de madera a dos aguas, aviso de playa, curva del carril bici y perfil del monolito. |
+| [Rotonda de la Ratlla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0158374,0.0384942&heading=227) | Bordillo claro y oscuro, isleta ajardinada, focos y salida hacia Castelló. |
+| [Base del monolito](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0158656,0.0385452&heading=190) | Zócalo de hormigón, columna que se ensancha en el pie y remate metálico. |
+
+El [Pirulí marca el extremo sur de la playa de Heliòpolis](https://www.castelloninformacion.com/wp-content/uploads/2022/09/Problemas-de-la-Playa-Heliopolis-de-Benicassim-_220825_151139.pdf#page=9). Su perfil, el remate, el emplazamiento exacto y los jardines de la rotonda son aproximados. La vegetación más allá del límite municipal ambienta el fondo.
+
+La escena del [Senillar](https://jordicms.github.io/gtaksim/index.html?vista=playa-senillar) representa un verano ficticio. El [plan de servicios de playa de 2023, pág. 19](https://ayto.benicassim.es/wp-content/uploads/2023/05/20230512_actividades-temporada-de-playas.pdf#page=19) sitúa en esta zona una torre de vigilancia, un quiosco con terraza y alquiler náutico. El [Ayuntamiento describe las pasarelas desmontables de temporada](https://ayto.benicassim.es/playas/). La Sal, los rótulos, los colores y la distribución de las duchas y las ocho pasarelas son recreaciones.
+
+Para comparar la entrega con `3c87fb7`, copia `src/trips.js` y `src/streets.js` de la nueva edición en una copia de la anterior antes de compilarla. Así se aplican las mismas posiciones, cámaras y horas en ambas versiones. En la edición actual, ejecuta el siguiente comando.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/ratlla Brisa-Ratlla.html ratlla
+```
+
+El visor reúne diez parejas de imágenes en Alta y una en Eco. El separador admite arrastre y flechas. Cada vista tiene un enlace al juego en línea.
 
 ## Referencias del centro y del interior
 

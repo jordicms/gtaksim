@@ -3,9 +3,22 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior]')
+if(!folder||!['costa','desert','interior','ratlla'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla]')
 const coast=route==='costa',interior=route==='interior'
-const scenes=interior?[
+const ratlla=route==='ratlla'
+const scenes=ratlla||interior?(ratlla?[
+ ['balaguer','La banda de aparcamiento se interrumpe junto al cruce. Las franjas blancas continúan sobre el carril bici.'],
+ ['parada-curva','El carril bici se aparta de la calzada y vuelve a acercarse tras la marquesina azul.'],
+ ['marquesina','Busca la cubierta de arco, el horario en el respaldo y la señal amarilla de la dársena.'],
+ ['curva','Compara la esquina, los cerramientos, la franja táctil y la alineación de las farolas.'],
+ ['senillar','La avenida gira hacia el norte junto a los dos accesos a la arena.'],
+ ['playa-senillar','La pasarela atraviesa el paseo y llega al quiosco de verano. Las embarcaciones descansan junto al segundo acceso.'],
+ ['socorrismo','Fíjate en la escalera de la torre de vigilancia y en la fila de sombrillas orientadas al mar.'],
+ ['palmeras','La sombra de las palmeras se alarga por el paseo y los bancos miran a la playa.'],
+ ['ratlla','Desde la plaza, compara la vegetación de la isleta y el bordillo a dos colores.'],
+ ['piruli','El carril bici cambia de dirección y rodea la rotonda por el lado del mar. El monolito señala el final de la avenida.'],
+ ['playa-senillar','La misma pasarela en modo Eco, con el móvil en horizontal.',true]
+]:[
  ['centro','Mira los toldos de las tiendas, los balcones y el arbolado junto al aparcamiento.'],
  ['plaza','Las palmeras enmarcan Sant Tomàs. El reloj marca las 17:15. En el juego, gira para ver la fuente.'],
  ['bayer','Sigue las hileras de bolardos y los adoquines hasta la pérgola.'],
@@ -32,7 +45,7 @@ const scenes=interior?[
  ['centro-noche','Observa la luz de los faroles en la acera, los escaparates encendidos y los reflejos en el GT.'],
  ['centro','En Eco se conservan las fachadas y el mobiliario con menos detalle en la distancia.',true],
  ['horquilla','En Eco se mantiene el trazado de la curva y el apoyo del coche sobre el firme.',true]
-].map(([id,note,eco])=>{
+]).map(([id,note,eco])=>{
  const {name,time}=trips.find(t=>t.id===id)
  const hour=[Math.floor(time/60)%24,time%60].map(n=>String(n).padStart(2,'0')).join(':')
  return [name+(eco?' · Eco':''),hour,note,id,!!eco]
@@ -121,12 +134,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

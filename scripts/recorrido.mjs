@@ -1,10 +1,10 @@
 // WebGL smoke test for the published game and the offline HTML.
-// BRISA_CAPTURAS saves the four repeatable coastal views for visual review.
+// BRISA_CAPTURAS saves the repeatable coastal views for visual review.
 import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {trips} from '../src/trips.js'
+import {trips,tripGroups} from '../src/trips.js'
 
 const base=process.env.BRISA_URL||'http://127.0.0.1:5198/'
 const shots=process.env.BRISA_CAPTURAS
@@ -12,6 +12,8 @@ if(shots)await mkdir(shots,{recursive:true})
 const executablePath=process.env.BRISA_CHROME
 const browser=await chromium.launch({channel:executablePath?undefined:'chrome',executablePath,headless:true,args:['--enable-gpu']})
 const errors=[]
+const coast=tripGroups.Costa
+const views=coast.slice(coast.indexOf('parada'),coast.indexOf('piruli')+1).map(id=>trips.find(t=>t.id===id))
 async function check(touch){
  const quality=touch?'Eco':'Alta'
  const page=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch})
@@ -23,9 +25,10 @@ async function check(touch){
  })
  let requests=0
  page.on('request',r=>{if(r.url().includes('rapier.gz'))requests++})
- if(touch)await page.context().setOffline(true)
+ const offline=touch&&!process.env.BRISA_TACTIL_WEB
+ if(offline)await page.context().setOffline(true)
  await page.route('**/favicon.ico',route=>route.fulfill({status:204}))
- const url=touch?pathToFileURL('Brisa.html'):new URL('index.html',base)
+ const url=offline?pathToFileURL('Brisa.html'):new URL('index.html',base)
  url.searchParams.set('vista','parada')
  await page.goto(url.href)
  await page.locator('#load').waitFor({state:'hidden'})
@@ -39,7 +42,8 @@ async function check(touch){
  async function visit(trip){
    if(!touch)return page.keyboard.press(trip.id==='impactos'?'0':'n')
    await click('#tripKey')
-   await page.locator('#stops button').filter({hasText:trip.detail}).tap()
+   if(trip.id==='impactos')await click('[data-group="Impactos"]')
+   await click('[data-vista="'+trip.id+'"]')
  }
  async function checkControls(){
    const hidden=await page.locator('#lab button:visible,#touch button:visible,#damage:visible').evaluateAll(buttons=>
@@ -50,12 +54,18 @@ async function check(touch){
      }).map(b=>b.textContent))
    assert.deepEqual(hidden,[],'Controles fuera de pantalla o tapados')
  }
- for(const trip of trips.slice(10,14)){
+ await click('#tripKey')
+ await click('[data-group="Costa"]')
+ await click('[data-vista="parada"]')
+ for(const trip of views){
    if(trip.id!=='parada')await visit(trip)
    await page.waitForFunction(id=>new URLSearchParams(location.search).get('vista')===id,trip.id)
    await page.locator('#toast').waitFor({state:'hidden'})
    await capture(trip.id,true)
-   console.log(quality,trip.id,await page.locator('#street').textContent())
+   const street=await page.locator('#street').textContent()
+   assert.equal(street,trip.walk&&trip.id!=='playa-bassot'?trip.name:'Avinguda de Ferrandis Salvador')
+   await checkControls()
+   console.log(quality,trip.id,street)
  }
  assert.equal(requests,0)
  await visit(trips[9])
@@ -66,7 +76,7 @@ async function check(touch){
    document.querySelector('#motor').textContent==='Rapier')
  assert.ok(await page.locator('#cases').isVisible())
  assert.ok(await page.locator('#swapMotor').isHidden())
- assert.equal(requests,touch?0:1)
+ assert.equal(requests,offline?0:1)
  await checkControls()
  if(touch){
    const {x,y,width,height}=await page.locator('[data-key="up"]').boundingBox()
