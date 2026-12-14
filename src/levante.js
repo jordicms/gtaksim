@@ -19,7 +19,7 @@ export async function levante(bytes){
   const wheels=['FL','FR','RL','RR'].map(id=>root.getObjectByName('Wheel_'+id))
   const steering=['FL','FR'].map(id=>root.getObjectByName('Steer_'+id))
   const radius=root.getObjectByName('Suspension_FL').position.y
-  const deform=bodyDamage(body),bottom=underbody(root)
+  const {deform,fragments}=bodyDamage(body),bottom=underbody(root)
   let previous=0
   function update(dt,s,day,inside){
     bottom.visible=s.lab?.pose?.up<.75
@@ -47,7 +47,7 @@ export async function levante(bytes){
     target.set(Math.sin(orbit)-.38,1.14-Math.tan(pitch),.287-Math.cos(orbit))
     camera.lookAt(body.localToWorld(target))
   }
-  return {root,body,paint,glass,update,cockpit}
+  return {root,body,paint,glass,update,cockpit,fragments}
 }
 
 // Fit a plane to the four actual contact patches. The remaining twist is

@@ -116,3 +116,48 @@ test('En Ferrandis el obstáculo se desplaza con el coche aparcado y el hueco qu
  assert.deepEqual(s.parked[3].p,origin)
  assert.ok(s.blocked(...origin,.2))
 })
+
+test('Las cuatro caras del GT se deforman por separado y las cinco piezas recuperan sus triángulos',async()=>{
+ const {dent}=await import('../src/contact.js')
+ const car=await levante(Uint8Array.from(read('assets/Levante-GT.glb')).buffer)
+ const s=simulation(map),scene=new T.Scene()
+ const meshes=[]
+ car.body.traverse(m=>{if(m.isMesh)meshes.push(m)})
+ const snapshot=()=>meshes.map(m=>[m.geometry.index.array.slice(),m.geometry.attributes.position.array.slice()])
+ const before=snapshot()
+ const counts=()=>meshes.reduce((sum,m)=>sum+Math.min(m.geometry.index.count,m.geometry.drawRange.count),0)
+ const original=counts()
+ for(const [x,z] of [[0,-1],[0,1],[-1,0],[1,0]]){
+   const prior=counts()
+   dent(s,27,x,z)
+   s.furniture.tick(s,dt,clear)
+   car.update(dt,s,1,false);car.fragments(scene,s,()=>0)
+   assert.ok(counts()<prior)
+ }
+ assert.equal(s.damage,1)
+ assert.equal(scene.children.length,5)
+ assert.ok(scene.children.every(part=>part.visible&&part.children.length))
+ const lost=scene.children.flatMap(part=>part.children).reduce((sum,m)=>sum+m.geometry.attributes.position.count,0)
+ assert.equal(original-counts(),lost)
+ for(let i=0;i<1600;i++)s.furniture.tick(s,dt,clear)
+ car.fragments(scene,s,()=>0)
+ assert.ok(!scene.children.some(m=>m.visible))
+ assert.equal(s.furniture.scraps.length,0)
+ s.rescue();car.update(dt,s,1,false)
+ assert.equal(counts(),original)
+ assert.deepEqual(snapshot(),before)
+})
+test('El tráfico puede provocar una esquiva o tirar un bolardo y la reparación lo repone',()=>{
+ const s=simulation(map),w={p:[.3,-4],a:0,v:1}
+ s.car=[30,30];s.traffic=[{p:[0,0],a:0,v:11,seed:.3}]
+ assert.ok(react(w,s,dt,clear))
+ assert.ok(!w.reaction.contact)
+ const start=s.furniture
+ let tilted
+ start.register('Bolardo',.3,-2,0,o=>tilted=o.tilt)
+ start.tick(s,dt,clear)
+ assert.ok(tilted>0)
+ s.rescue()
+ assert.equal(tilted,0)
+ assert.ok(!s.traffic.length)
+})

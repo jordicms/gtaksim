@@ -111,6 +111,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    head.intensity=s.foot?0:(1-light)*192
    const inside=mode===3&&!s.foot
    car.update(dt,s,light,inside)
+   car.fragments(scene,s,height)
    world.windows.value=1-light
    world.signals(s.t,light)
    world.lampMat.color.set(light<.4?'#fff5b9':'#d9dfd9')

@@ -1,4 +1,4 @@
-import {dist} from './geo.js'
+import {fittings,brokenAt} from './contact.js'
 
 function local(p,car,a){
  const x=p[0]-car[0],z=p[1]-car[1],c=Math.cos(a),s=Math.sin(a)
@@ -23,18 +23,36 @@ export function react(w,s,dt,safe){
    }
    return true
  }
- if(s.foot||Math.abs(s.speed)<.5||s.t<w.untilSafe||dist(w.p,s.car)>21)return false
- const [f,d]=local(w.p,s.car,s.angle),ahead=f*Math.sign(s.speed)
- const contact=Math.abs(f)<2.57&&Math.abs(d)<1.17
- if(!contact&&(ahead<1.6||ahead>2.65+.42*Math.abs(s.speed)||Math.abs(d)>1.55))return false
+ if(s.t<w.untilSafe)return false
+ let nearest
+ function approach(p,a,speed){
+   if(Math.abs(speed)<.5||Math.abs(w.p[0]-p[0])>21||Math.abs(w.p[1]-p[1])>21)return
+   const [f,d]=local(w.p,p,a),ahead=f*Math.sign(speed)
+   const contact=Math.abs(f)<2.57&&Math.abs(d)<1.17
+   if(!contact&&(ahead<1.6||ahead>2.65+.42*Math.abs(speed)||Math.abs(d)>1.55))return
+   const time=contact?0:Math.max(0,ahead-2.57)/Math.abs(speed)
+   if(!nearest||time<nearest.time)nearest={p,a,speed,d,contact,time}
+ }
+ if(!s.foot)approach(s.car,s.angle,s.speed)
+ for(const v of s.traffic){
+   if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
+   else approach(v.p,v.a,v.v)
+ }
+ if(!nearest)return false
+ const {p,a:angle,speed,d,contact}=nearest
  const side=d<0?-1:1
- let a=s.angle+side*Math.PI/2
+ let a=angle+side*Math.PI/2
  // Prefer the kerb, but never step through a wall.
- if(!safe([w.p[0]+Math.sin(a)*.6,w.p[1]-Math.cos(a)*.6],.23))a=s.angle+(s.speed<0?Math.PI:0)
+ if(!safe([w.p[0]+Math.sin(a)*.6,w.p[1]-Math.cos(a)*.6],.23))a=angle+(speed<0?Math.PI:0)
  w.reaction={left:contact?1.55:.88,distance:(contact?2.85:2.28)-Math.abs(d),contact,a:w.a,v:w.v}
  w.a=a;w.flinch=contact?1:.48
- if(contact){s.speed*=.96;s.crash=Math.max(s.crash,.16)}
+ if(contact&&p===s.car){slow(s,.96);s.crash=Math.max(s.crash,.16)}
  return true
+}
+
+function slow(s,factor){
+ if(s.lab?.engine)s.lab.engine.slow(factor)
+ s.speed*=factor
 }
 
 // Mesh instances register on sector load. Only struck items need updates.
@@ -42,7 +60,7 @@ export function react(w,s,dt,safe){
 export function furniture(){
  const grid=new Map(),moving=new Set(),changed=new Set()
  const key=(x,z)=>Math.floor(x/12)+10000*Math.floor(z/12)
- const pieces=[]
+ const pieces=[],scraps=[]
  function register(kind,x,z,a,draw){
    const k=key(x,z)
    if(!grid.has(k))grid.set(k,[])
@@ -88,11 +106,23 @@ export function furniture(){
    return hits
  }
  function tick(s,dt,safe){
+   if(s.panels)for(const [face,part] of fittings.entries()){
+     const panel=s.panels[face===4?0:face]
+     if(!panel||panel.depth<brokenAt||s.detached&(1<<face))continue
+     s.detached|=1<<face
+     const {x,y,z}=part,a=s.angle,c=Math.cos(a),r=Math.sin(a)
+     const forward=s.speed*.62-z*1.6,side=x*3+(panel.centre<0?-1:1)*1.8
+     scraps.push({face,x:s.car[0]+x*c-z*r,z:s.car[1]+x*r+z*c,y,
+       dx:forward*r+side*c,dz:-forward*c+side*r,vy:1.75,age:0,a:-a,spin:side*2.7,roll:0})
+   }
    if(!s.foot&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed)){
      s.crash=Math.max(s.crash,Math.min(.55,Math.abs(s.speed)*.03))
-     s.speed*=.93
+     slow(s,.93)
    }
-   for(const v of [...s.traffic,...s.parked])if(v.slide)test(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
+   for(const group of [s.traffic,s.parked])for(const v of group){
+     if(v.slide)test(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
+     else if(v.v)test(v.p,v.a,v.v)
+   }
    for(const o of moving){
      const q=[o.p[0]+Math.sin(o.dir)*o.speed*dt,o.p[1]-Math.cos(o.dir)*o.speed*dt]
      if(safe(q,.25))o.p=q
@@ -102,12 +132,14 @@ export function furniture(){
      o.draw?.(o)
      if(!o.speed&&o.tilt>=Math.PI*.5)moving.delete(o)
    }
-   for(let i=pieces.length-1;i>=0;i--){
-     const b=pieces[i]
-     if((b.age+=dt)>24){pieces.splice(i,1);continue}
+   for(const group of [pieces,scraps])for(let i=group.length-1;i>=0;i--){
+     const b=group[i]
+     if((b.age+=dt)>24){group.splice(i,1);continue}
      if(!b.y)continue
      b.vy-=12*dt;b.y+=b.vy*dt;b.roll+=b.spin*dt
-     b.x+=b.dx*dt;b.z+=b.dz*dt
+     const q=[b.x+b.dx*dt,b.z+b.dz*dt]
+     if(safe(q,.09)){b.x=q[0];b.z=q[1]}
+     else {b.dx*=-.2;b.dz*=-.2}
      if(b.y<0){
        b.y=.005;b.vy*=-.32;b.dx*=.54;b.dz*=.54
        if(b.vy<.65)b.y=b.roll=0
@@ -118,7 +150,7 @@ export function furniture(){
    for(const o of changed){
      o.hit=o.broken=false;o.p=[o.x,o.z];o.tilt=0;o.draw?.(o)
    }
-   moving.clear();changed.clear();pieces.length=0
+   moving.clear();changed.clear();pieces.length=scraps.length=0
  }
- return {register,tick,reset,pieces}
+ return {register,tick,reset,pieces,scraps}
 }

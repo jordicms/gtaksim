@@ -47,14 +47,21 @@ export async function litoral(buffer,paseo){
 function surface(){
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55})
  mat.onBeforeCompile=shader=>{
-   shader.vertexShader='attribute float finish; attribute vec3 lamps; attribute vec3 dent; varying float intensity;\n'+shader.vertexShader.replace('#include <color_vertex>',`
+   shader.vertexShader='attribute float finish; attribute vec3 lamps; attribute vec4 dent; attribute vec4 centre; varying float intensity;\n'+shader.vertexShader.replace('#include <color_vertex>',`
      vColor = finish == 1.0 ? instanceColor : color;
-     float crush=dent.z*max(0.,1.-length(position.xz-dent.xy*vec2(.84,2.1))/1.85);
+     vec2 front=vec2(centre.x,-1.),rear=vec2(centre.y,1.);
+     vec2 leftPanel=vec2(-1.,centre.z),rightPanel=vec2(1.,centre.w);
+     vec2 dims=vec2(.84,2.1);
+     vec4 depth=dent*max(vec4(0.),1.-vec4(
+       length(position.xz-front*dims),length(position.xz-rear*dims),
+       length(position.xz-leftPanel*dims),length(position.xz-rightPanel*dims))/1.85);
+     vec2 compression=front*depth.x+rear*depth.y+leftPanel*depth.z+rightPanel*depth.w;
+     float crush=min(1.,dot(depth,vec4(1.)));
      vColor *= 1.-crush*.76;
      intensity = finish == 2.0 ? lamps.x : finish == 3.0 ? lamps.y : finish == 4.0 ? lamps.z : 0.;
    `)
    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',T.ShaderChunk.begin_vertex+`
-     transformed.xz-=crush*dent.xy*vec2(.47,.88);
+     transformed.xz-=compression*vec2(.47,.88);
      transformed.y+=crush*(.19+.13*sin(position.z*12.+position.x*9.));
    `)
    shader.fragmentShader='varying float intensity;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
@@ -73,7 +80,9 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const {geometry,offset}=models.part(name)
    const lamp=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
    const mesh=new T.InstancedMesh(geometry.clone(),material,capacity)
-   const dent=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
+   const dent=new T.InstancedBufferAttribute(new Float32Array(capacity*4),4)
+   const centre=new T.InstancedBufferAttribute(new Float32Array(capacity*4),4)
+   mesh.geometry.setAttribute('centre',centre)
    mesh.geometry.setAttribute('dent',dent)
    mesh.geometry.setAttribute('lamps',lamp)
    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
@@ -93,7 +102,11 @@ export function crowd(scene,height,models,footHeight=()=>0){
      mesh.setColorAt(i,tint.set(color))
      if(lights){
        lamp.setXYZ(i,lights.front,lights.rear,lights.flash)
-       dent.setXYZ(i,lights.v.dentX||0,lights.v.dentZ||0,lights.v.damage||0)
+       for(let j=0;j<4;j++){
+         const panel=lights.v.panels?.[j]
+         dent.array[i*4+j]=panel?.depth||0
+         centre.array[i*4+j]=panel?.centre||0
+       }
      }
      return joint.matrixWorld
    }
@@ -189,7 +202,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    for(const m of groups){
      m.visible=m.count>0
      if(!m.visible)continue
-     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=m.geometry.attributes.dent.needsUpdate=true
+     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=m.geometry.attributes.dent.needsUpdate=m.geometry.attributes.centre.needsUpdate=true
    }
  }
 }

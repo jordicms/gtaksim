@@ -269,6 +269,11 @@ function createTrial(s,lab){
    }
    for(const car of cars)update(car)
  }
- return {step,debug:()=>world.debugRender(undefined,c=>c.handle!==floor.handle).vertices,
+ function slow(factor){
+   const {x,y,z}=player.chassis.linvel()
+   player.chassis.setLinvel({x:x*factor,y,z:z*factor},true)
+   lab.speed*=factor
+ }
+ return {step,slow,debug:()=>world.debugRender(undefined,c=>c.handle!==floor.handle).vertices,
    count:()=>world.bodies.len()+supports.length,vehicles:()=>cars.size,dispose(){events.free();world.free()}}
 }

@@ -233,7 +233,7 @@ function hud(){
  text('street',here?here[0]:s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71?p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent':s.near.e.r.name)
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
- text('tip',[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
+ text('tip',s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  text('damage',s.foot||s.damage<.01?'':'Daño '+Math.round(s.damage*100)+' % · R reparar')
  text('gear',s.foot?'A pie':s.speed<0?'Marcha atrás':v<.1?'Punto muerto':'Marcha 0'+(1+Math.floor(v/8)))

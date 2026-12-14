@@ -135,6 +135,7 @@ export function simulation(map,notify=()=>{},records={}){
  function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
  function repair(){
   s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
+  s.panels=null;s.dentVersion=0;s.detached=0
   s.braking=false
  }
  function target(goal){
@@ -211,6 +212,11 @@ export function simulation(map,notify=()=>{},records={}){
  function rescue(){
   const a=net.snap(s.car,true,true)
   endTrial()
+  s.furniture.reset();s.parked=parking=parked()
+  for(const w of [...s.crossers,...s.people,...s.extras]){
+    if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
+    w.reaction=null;w.flinch=w.untilSafe=0
+  }
   s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair();notify('Coche reparado · De vuelta a la calzada')
  }
  function finish(dt){

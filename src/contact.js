@@ -37,12 +37,26 @@ export function parkedAt(v,x,z,r){
  return Math.max(0,Math.abs(dx*c+dz*s)-w)**2+Math.max(0,Math.abs(dx*s-dz*c)-l)**2<=r*r
 }
 
-// Store the strongest crease in local coordinates. Damage accumulates even
-// when successive impacts land on different panels.
+// Four independent panels in model space, front, rear, left and right.
+// Keep a weighted contact centre per face, even after the total reaches 100%.
+export const fittings=[
+ {name:'Óptica izquierda',x:-.59,y:.55,z:-2.24},
+ {name:'Matrícula',x:0,y:.46,z:2.24},
+ {name:'Retrovisor izquierdo',x:-1.04,y:.96,z:-.55},
+ {name:'Retrovisor derecho',x:1.04,y:.96,z:-.55},
+ {name:'Óptica derecha',x:.59,y:.55,z:-2.24}
+]
+export const brokenAt=.53
 export function dent(v,closing,x,z){
  if(closing<=3)return
  const loss=((closing-3)/23)**1.45
  v.damage=Math.min(1,(v.damage||0)+loss)
+ const front=Math.abs(z)>=Math.abs(x),face=front?(z<0?0:1):(x<0?2:3)
+ const panels=v.panels??=Array(4).fill(null),prior=panels[face]
+ const depth=prior?.depth||0,weight=loss/(loss+depth)
+ const centre=(prior?.centre||0)*(1-weight)+limit(front?x:z,1)*weight
+ panels[face]={depth:Math.min(1,depth+loss),centre,x:front?centre:Math.sign(x),z:front?Math.sign(z):centre}
+ v.dentVersion=(v.dentVersion||0)+1
  if(loss>=(v.worst||0)){
    v.worst=loss
    v.dentX=limit(x,1);v.dentZ=limit(z,1)

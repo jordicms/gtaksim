@@ -411,3 +411,28 @@ test('Las filas de carga arrancan en las mismas posiciones, sin impactos ni sali
    }
  }
 })
+
+test('Doble alcance. El golpe trasero conserva el frontal y solo desprende las piezas correspondientes',()=>{
+ for(const hz of [30,60,144]){
+   const l=reset(false)
+   scenario(s,'trafico','doble')
+   l.engine=create(s,l);l.auto=true
+   let front
+   for(let i=0;i<Math.ceil(runs*hz/60);i++){
+     s.tick(1/hz)
+     if(!front&&s.panels?.[0]){
+       front={...s.panels[0]}
+       assert.ok(!s.panels[1])
+       assert.deepEqual(s.furniture.scraps.map(b=>b.face),[0,4])
+     }
+   }
+   assert.deepEqual(s.panels[0],front)
+   assert.ok(l.result.front>53&&l.result.rear>60)
+   assert.equal(l.result.parts,3)
+   assert.equal(s.dentVersion,2)
+   assert.equal(s.damage,1)
+   assert.ok(s.furniture.scraps.every(b=>b.y>=0&&Number.isFinite(b.x+b.z)))
+   s.rescue()
+   assert.ok(!s.panels&&!s.detached&&!s.furniture.scraps.length&&!s.lab)
+ }
+})

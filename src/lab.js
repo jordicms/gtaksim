@@ -4,6 +4,7 @@ import {dist} from './geo.js'
 export const runs=320
 export function sample(lab){
  if(lab.mode==='trafico'){
+   if(lab.variant==='doble')return {front:lab.frontDamage,rear:lab.rearDamage,parts:lab.lost}
    if(lab.proximity)return {...lab.proximity}
    const status=lab.target.damage>=1?'averia':lab.recovery!=null?'recuperado':lab.impact==null?'libre':'desviado'
    return {speed:Math.round((lab.impact||0)*3.6),offset:lab.maxOffset,recovery:lab.recovery,status}
@@ -51,8 +52,13 @@ function inputs(l){
  return {up:i<172}
 }
 
-function measure(l,keys,from,to,previous){
+function measure(s,l,keys,from,to,previous){
  if(l.mode==='trafico'){
+   if(l.variant==='doble'){
+     l.frontDamage=Math.round((s.panels?.[0]?.depth||0)*100)
+     l.rearDamage=Math.round((s.panels?.[1]?.depth||0)*100)
+     l.lost=s.furniture.scraps.length
+   }
    const v=l.target,{side,angle}=laneAt(l.axis,v.p,v.offset)
    l.maxOffset=Math.max(l.maxOffset,Math.abs(side))
    if(l.impact!=null&&l.recovery==null){
@@ -96,7 +102,7 @@ export function advance(s,dt,keys,simulate){
    const from=s.car,previous=l.speed
    simulate(1/60,input)
    if(s.lab!==l)break
-   if(l.engine)measure(l,input,from,s.car,previous)
+   if(l.engine)measure(s,l,input,from,s.car,previous)
    if(l.result&&(keys.up||keys.down))l.auto=false
    if(auto&&++l.frame===runs)l.result=sample(l)
  }
@@ -114,6 +120,10 @@ export function scenario(s,mode,variant='leve'){
    lab.recovery=null
    const severe=variant==='grave',pace=severe?3:7,offset=severe?-.22:-1.22
    Object.assign(target,{p:point(severe?43:10,offset),v:pace,pace,offset,waiting:false})
+   if(variant==='doble'){
+     Object.assign(target,{p:point(20,-.26),offset:-.26,v:3,pace:3})
+     s.traffic.push({p:point(-75,0),a,seed:.61,offset:0,v:27,pace:27,trial:true})
+   }
    if(variant==='tramo'){
      Object.assign(target,{p:point(24,0),offset:0,v:8.5,pace:8.5})
      for(const [d,seed] of [[46,.6],[68,.86],[90,.38]]){

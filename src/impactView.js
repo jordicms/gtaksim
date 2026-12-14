@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fittings} from './contact.js'
 
 // Keep the original static batch. Move just the affected instance on impact.
 export function bindProp(mesh,i,matrix,registry){
@@ -64,32 +65,86 @@ export function effects(scene,height){
  }
 }
 
-// The player's body has its own geometry. Recompute only on damage or repair
-// and always start from the original vertices to avoid cumulative distortion.
+// Reuse triangles from the GT for detached optics, plate and mirrors.
+// Their original indices and positions are retained for exact repair.
+function fitting(name,x,y,z){
+ if(name==='DRL'||name==='Amber')return x<0?0:4
+ if(name==='EU'||name==='Porcelain')return 1
+ if(Math.abs(x)>.91&&y>.86&&z>-.72&&z<-.38)return x<0?2:3
+ return -1
+}
+
 export function bodyDamage(body){
- const parts=new Map()
+ const parts=[],loose=fittings.map(({name})=>Object.assign(new T.Group(),{name,visible:false}))
  body.traverse(m=>{
-   if(m.isMesh){
-     const attr=m.geometry.attributes.position
-     parts.set(attr,attr.clone())
+   if(!m.isMesh)return
+   const geo=m.geometry,p=geo.attributes.position,source=p.clone()
+   const index=geo.index,original=index.array.slice(),mask=new Uint8Array(index.count/3)
+   const faces=fittings.map(()=>[])
+   for(let i=0;i<original.length;i+=3){
+     const u=original[i],v=original[i+1],w=original[i+2]
+     const centre=k=>(p.getComponent(u,k)+p.getComponent(v,k)+p.getComponent(w,k))/3
+     const id=fitting(m.material.name,centre(0),centre(1),centre(2))
+     if(id<0)continue
+     mask[i/3]=1<<id
+     faces[id].push(u,v,w)
    }
+   for(const [id,indices] of faces.entries()){
+     if(!indices.length)continue
+     const {x,y,z}=fittings[id],piece=new T.BufferGeometry()
+     for(const key of ['position','normal']){
+       const attr=geo.attributes[key],values=new Float32Array(indices.length*3)
+       for(let j=0;j<indices.length;j++)for(let k=0;k<3;k++)values[j*3+k]=attr.getComponent(indices[j],k)
+       piece.setAttribute(key,new T.BufferAttribute(values,3))
+     }
+     piece.translate(-x,-y,-z)
+     const mesh=new T.Mesh(piece,m.material)
+     mesh.castShadow=true
+     loose[id].add(mesh)
+   }
+   parts.push({geo,index,original,mask,p,source})
  })
- let last=0
- return s=>{
-   const damage=s.damage||0
-   if(damage===last)return
-   last=damage
-   for(const [p,source] of parts){
+ let lastDamage=0,lastVersion=0,detached=0
+ function deform(s){
+   const damage=s.damage||0,version=s.dentVersion||0
+   if(damage===lastDamage&&version===lastVersion&&detached===(s.detached||0))return
+   lastDamage=damage;lastVersion=version;detached=s.detached||0
+   const panels=s.panels?.filter(Boolean)||[{depth:damage,x:s.dentX,z:s.dentZ}]
+   for(const {geo,index,original,mask,p,source} of parts){
+     let count=0
+     for(let i=0;i<original.length;i+=3)if(!(mask[i/3]&detached)){
+       index.array[count++]=original[i]
+       index.array[count++]=original[i+1]
+       index.array[count++]=original[i+2]
+     }
+     index.needsUpdate=true
+     geo.setDrawRange(0,count)
      for(let i=0;i<p.count;i++){
        const x=source.getX(i),y=source.getY(i),z=source.getZ(i)
        if(!damage){p.setXYZ(i,x,y,z);continue}
-       const d=Math.hypot(x-s.dentX*.84,z-s.dentZ*2.12)
-       const f=damage*Math.max(0,1-d/1.76)
-       p.setXYZ(i,x-f*s.dentX*.35,y+f*(.14+.09*Math.sin(z*12+x*9)),z-f*s.dentZ*.7)
+       let dx=0,dy=0,dz=0
+       for(const panel of panels){
+         const d=Math.hypot(x-panel.x*.84,z-panel.z*2.12)
+         const f=panel.depth*Math.max(0,1-d/1.76)
+         dx-=f*panel.x*.35;dz-=f*panel.z*.7
+         dy+=f*(.14+.09*Math.sin(z*12+x*9))
+       }
+       p.setXYZ(i,x+dx,y+dy,z+dz)
      }
      p.needsUpdate=true
    }
  }
+ function fragments(scene,s,height){
+   for(const piece of loose)piece.visible=false
+   for(const b of s.furniture.scraps){
+     const piece=loose[b.face]
+     if(!piece.parent)scene.add(piece)
+     piece.visible=true
+     piece.position.set(b.x,height(b.x,b.z)+b.y+.075,b.z)
+     piece.rotation.set(b.y?b.roll:Math.PI/2,b.a,b.roll*.48,'YXZ')
+   }
+ }
+ return {deform,fragments}
 }
 
 // A single, bounded strip buffer for both rear tyres. Points use the
