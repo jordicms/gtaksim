@@ -12,7 +12,7 @@ export const trips=[
  {id:'impactos',name:'Prueba de impactos',detail:'Mohino · Rapier y motor clásico',point:[362.8,3270],time:655},
  {id:'parada',name:'Parada de Heliòpolis',detail:'Marquesina y desvío del carril bici',point:[464.91,3434],time:655},
  {id:'bassot',name:'El Bassot',detail:'Paso rojo y balaustrada',point:[518.63,3517.5],time:655},
- {id:'playa-bassot',name:'Acceso del Bassot',detail:'Pasarela hacia la arena',point:[510.2,3504.1],walk:[516.8,3499.94],time:655},
+ {id:'playa-bassot',name:'Acceso del Bassot',detail:'Pasarela hacia la arena',point:[512.89,3513.43],walk:[516.8,3499.94],time:655},
  {id:'tasio',name:'Pintor Tasio',detail:'Cruce y acera con bolardos',point:[590.13,3631],time:655}
 ]
 export function jump(s,t){
@@ -20,6 +20,7 @@ export function jump(s,t){
  const pt=t.point?s.net.snap(t.point,true,true):t.site
  s.free();s.time=t.time;s.travel(pt)
  if(t.walk){
+   if(s.safe(t.point,1.35))s.car=t.point.slice()
    s.foot=t.walk.slice();s.parkAngle=s.angle;s.angle+=Math.PI/2
    s.near=s.net.snap(s.foot)
  }

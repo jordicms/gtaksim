@@ -51,3 +51,24 @@ test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>
  const [x,z]=map.sites[10][1]
  assert.equal(atlas.select(.5+(x+2270)/7540,.5+(z-680)*540/(7540*950)),10)
 })
+test('Llegar a pie al Bassot deja libres la vista, el paso de cebra y el carril junto al GT',()=>{
+ const s=simulation(map),trip=trips.find(t=>t.id==='playa-bassot')
+ const mark=map.street.coastMarks.find(m=>m.z===3504.1)
+ const w=s.crossers.find(w=>w.mark===mark)
+ for(const dir of [-1,1]){
+   w.dir=dir
+   jump(s,trip)
+   assert.ok(dist(s.foot,w.p)>6&&dist(mark.p,s.car)>8)
+   assert.ok(s.safe(s.car,1.3)&&s.safe(s.foot,.32))
+   const nearest=s.net.snap(s.car)
+   assert.ok(nearest.d>2.6&&nearest.d<2.8)
+   const {e}=nearest
+   const car={p:[...e.from.p],a:s.parkAngle,from:e.from,to:e.to,e,seed:.3,v:8,pace:8,offset:0}
+   const start=dist(car.p,mark.p)
+   for(let i=0;i<150;i++){
+     s.people=[];s.traffic=[car];s.tick(1/60)
+     assert.ok(car.v>7.9&&!car.damage&&!s.damage)
+   }
+   assert.ok(dist(car.p,mark.p)<start&&car.p[1]<s.car[1])
+ }
+})

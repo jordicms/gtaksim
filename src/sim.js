@@ -142,6 +142,7 @@ export function simulation(map,notify=()=>{},records={}){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
  }
  function resetCrossing(w){
+  w.dir=w.initialDir
   const {mark,dir}=w
   const start=mark.coast?(dir>0?-4.95:6.65):-6.19*dir
   w.p=move(mark.p,w.axis,0,start);w.a=w.axis+dir*PI/2
@@ -374,7 +375,10 @@ export function simulation(map,notify=()=>{},records={}){
     remaining=street?street.yieldDistance(v,walkers):stopDistance(lights,v,s.t)
     speed=Math.min(speed,Math.sqrt(9*remaining))
     const check=move(v.p,a,3.8)
-    if(dist(check,s.car)<3.3||dist(check,p)<2||group.some(u=>u!==v&&dist(check,u.p)<2.85))speed=0
+    // A parked GT in the side bay must not stop traffic in the adjacent lane.
+    const across=(check[0]-s.car[0])*cos(s.parkAngle)+(check[1]-s.car[1])*sin(s.parkAngle)
+    const blockedByGT=dist(check,s.car)<3.3&&(!s.foot||Math.abs(across)<2.1)
+    if(blockedByGT||dist(check,p)<2||group.some(u=>u!==v&&dist(check,u.p)<2.85))speed=0
    }
    v.braking=!walk&&speed<v.v-1
    v.v+=(speed-v.v)*Math.min(1,dt*(speed?2:9))
@@ -411,10 +415,10 @@ export function simulation(map,notify=()=>{},records={}){
   if(update)s.neighbours()
  }
  Object.assign(s,{player,safe,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=[...street?.marks||[],...street?.coastMarks||[]].map((mark,i)=>{
-   const dir=i%2?1:-1
+ s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
-   return {mark,axis:mark.coast?mark.a:0,dir,travelled:0,seed:.127+index*.22,delay:3+index*(mark.coast?2:5)}
+   const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
+   return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:.127+index*.22,delay:3+index*(mark.coast?2:5)}
  })
  neighbours(s,move,sites)
  start(0);s.rhythm=rhythm(s.time)
