@@ -1,10 +1,36 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
+import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa]')
-const coast=route==='costa'
-const scenes=coast?[
+if(!folder||!['costa','desert','interior'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior]')
+const coast=route==='costa',interior=route==='interior'
+const scenes=interior?[
+ ['centro','Mira los toldos de las tiendas, los balcones y el arbolado junto al aparcamiento.'],
+ ['plaza','Las palmeras enmarcan Sant Tomàs. El reloj marca las 17:15. En el juego, gira para ver la fuente.'],
+ ['bayer','Sigue las hileras de bolardos y los adoquines hasta la pérgola.'],
+ ['santa-agueda','Compara las rejas en planta baja, el color del ladrillo y el aparcamiento en cuesta.'],
+ ['colegio','Fíjate en el zócalo blanco, las ventanas y la entrada del colegio en la Comba.'],
+ ['estacion','El vestíbulo de ladrillo, la marquesina y el arco acristalado se levantan frente a la explanada.'],
+ ['montornes','En el carrer Ample, compara el firme y la sombra que proyectan los pinos.'],
+ ['parreta','Busca los muretes, los jardines y el borde de la calzada del Riu Tajo.'],
+ ['refugi','Fíjate en el encuentro del asfalto con la ladera y en la vegetación del margen.'],
+ ['horquilla','Sigue la línea central y observa el peralte, el talud y las protecciones de la curva.'],
+ ['cruce-bartolo','Busca las indicaciones hacia el Bartolo y el aparcamiento de grava junto al desvío.'],
+ ['pista-bartolo','Compara el hormigón de la pista, el cambio de pendiente y el apoyo del coche.'],
+ ['cima','Junto a las antenas aparecen la ermita de piedra y los edificios de servicio.'],
+ ['cruz','La cruz se distingue desde la explanada que bordea la pista.'],
+ ['amanecer','La franja cálida del cielo se refleja sobre el agua y perfila los veleros.'],
+ ['orilla','Busca la espuma en la orilla, la arena mojada y las rocas del espigón.'],
+ ['atardecer','Compara la incidencia rasante del sol sobre la curva con la vista de mediodía.'],
+ ['centro-noche','Observa la luz de los faroles en la acera, los escaparates encendidos y los reflejos en el GT.'],
+ ['centro','En Eco se conservan las fachadas y el mobiliario con menos detalle en la distancia.',true],
+ ['horquilla','En Eco se mantiene el trazado de la curva y el apoyo del coche sobre el firme.',true]
+].map(([id,note,eco])=>{
+ const {name,time}=trips.find(t=>t.id===id)
+ const hour=[Math.floor(time/60)%24,time%60].map(n=>String(n).padStart(2,'0')).join(':')
+ return [name+(eco?' · Eco':''),hour,note,id,!!eco]
+}):coast?[
  ['Parada de Heliòpolis','10:55','El carril bici se aparta de la calzada para pasar por detrás de la marquesina azul.','parada'],
  ['El Bassot','10:55','El paso rojo cruza la avenida. A la izquierda aparecen la balaustrada, los setos y la entrada a la calle.','bassot'],
  ['Acceso del Bassot','10:55','La pasarela atraviesa la abertura del murete. Busca el aparcabicis, el cartel y las tres palmeras.','playa-bassot'],
@@ -20,7 +46,7 @@ const scenes=coast?[
  ['Desert de noche','21:16','Comprueba el contraste entre la pintura, el firme y los márgenes.'],
  ['Desert en modo Eco','10:25','El mismo punto de la primera vista con menor resolución.']
 ]
-// Use the same four trip definitions in both builds. Freeze simulation time
+// Use the same trip definitions in both builds. Freeze simulation time
 // while the worker populates the surrounding buildings and the scene settles.
 async function capture(previous){
  const {chromium}=await import('playwright-core')
@@ -28,30 +54,41 @@ async function capture(previous){
  const browser=await chromium.launch({channel:executablePath?undefined:'chrome',executablePath,headless:true,args:['--enable-gpu']})
  mkdirSync(folder,{recursive:true})
  try{
-   const page=await browser.newPage({viewport:{width:1440,height:810}})
-   await page.context().setOffline(true)
-   await page.addInitScript(()=>{
-     const frame=window.requestAnimationFrame.bind(window)
-     window.requestAnimationFrame=callback=>frame(()=>callback(100))
-   })
-   for(const [key,file] of [['Old',previous],['New','Brisa.html']])for(const [i,[name,time,,id]] of scenes.entries()){
+   let page,touch
+   const errors=[]
+   for(const [key,file] of [['Old',previous],['New','Brisa.html']])for(const [i,[name,time,,id,eco=false]] of scenes.entries()){
+     if(!page||touch!==eco){
+       await page?.close();touch=eco
+       page=await browser.newPage({viewport:{width:1440,height:810},hasTouch:touch})
+       await page.context().setOffline(true)
+       page.on('pageerror',e=>errors.push(String(e)))
+       page.on('console',m=>{
+         if(m.type()==='error'||/CONTEXT_LOST|GL_INVALID|GL_OUT_OF_MEMORY/.test(m.text()))errors.push(m.text().slice(0,350))
+       })
+       await page.addInitScript(()=>{
+         const frame=window.requestAnimationFrame.bind(window)
+         window.requestAnimationFrame=callback=>frame(()=>callback(100))
+       })
+     }
      const url=pathToFileURL(file)
      url.searchParams.set('vista',id)
      await page.goto(url.href)
      await page.locator('#load').waitFor({state:'hidden',timeout:60000})
      if(!await page.locator('#quality').isEnabled()||await page.locator('#time').textContent()!==time||
-       !(await page.locator('#street').textContent()).includes('Ferrandis'))throw Error('Revisa la vista '+id+' en '+file)
+       (await page.locator('#quality').textContent())!=='Calidad '+(eco?'eco':'alta')||
+       coast&&!(await page.locator('#street').textContent()).includes('Ferrandis'))throw Error('Revisa la vista '+id+' en '+file)
      await page.evaluate(()=>new Promise(resolve=>{
        let count=0
        const draw=()=>++count<120?requestAnimationFrame(draw):resolve()
        requestAnimationFrame(draw)
      }))
      await page.screenshot({path:join(folder,key+i+'.jpg'),quality:94,style:'#hud { visibility:hidden }'})
+     if(errors.length)throw Error(errors.join('\n'))
      console.log(key,name)
    }
  }finally{await browser.close()}
 }
-if(coast&&process.env.BRISA_ANTERIOR)await capture(process.env.BRISA_ANTERIOR)
+if(route!=='desert'&&process.env.BRISA_ANTERIOR)await capture(process.env.BRISA_ANTERIOR)
 const pairs=scenes.map((_,i)=>['Old','New'].map(key=>{
  const data=readFileSync(join(folder,key+i+'.jpg'))
  if(data.readUInt16BE()!==0xffd8)throw Error('JPEG inválido '+key+i)
@@ -74,14 +111,16 @@ input{cursor:ew-resize;opacity:0;touch-action:pan-y}i{left:var(--p);width:2px;ba
 i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;color:#102024;padding:5px 9px;border-radius:50%;font:24px system-ui}
 b{top:4%;padding:5px 10px;background:#0e2024db;font-size:13px;border-radius:6px;left:2%}b+b{left:auto;right:2%}
 footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top:14px;color:#f6cb80}
-@media(max-width:670px){body{font-size:14px}button,select{padding:7px}b{font-size:11px}}
+@media(max-width:670px){body{font-size:14px}button,select{padding:7px}b{font-size:11px}
+section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
+section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${coast?'Heliòpolis':'Carretera del Desert'}</span></header>
-<section><h1 id="title"></h1><nav><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
+<header><strong>Brisa</strong><span>Benicàssim · ${interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
-<footer><nav><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador para comparar.</p></footer>
+<footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
@@ -89,10 +128,10 @@ scenes.forEach(([name],i)=>selector.add(new Option((i+1)+' · '+name,i)))
 function show(i){
  i=(i+scenes.length)%scenes.length
  selector.value=i
- const [name,time,note,view]=scenes[i]
+ const [name,time,note,view,eco]=scenes[i]
  get('title').textContent=name
  get('note').textContent=note
- get('meta').textContent=time+' · Calidad '+(i===8?'Eco':'alta')+' · Misma posición y hora'+(view?' · Capturas del juego':' · La cámara se adapta a la pendiente')
+ get('meta').textContent=time+' · Calidad '+(eco||!view&&i===8?'Eco':'alta')+' · Mismo destino y hora · La cámara se adapta al relieve'
  if(view)get('open').href='https://jordicms.github.io/gtaksim/index.html?vista='+view
  get('current').src=pairs[i][1]
  get('old').src=pairs[i][0]
@@ -110,6 +149,13 @@ get('prev').onclick=()=>show(+selector.value-1)
 get('next').onclick=()=>show(+selector.value+1)
 selector.onchange=()=>show(+selector.value)
 bar.oninput=()=>slide(bar.value)
+document.addEventListener('keydown',e=>{
+ if(e.target===selector||e.target===bar||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   slide(Math.max(0,Math.min(100,+bar.value+(e.key==='ArrowLeft'?-5:5))))
+ }
+})
 document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>slide(+b.dataset.pos))
 show(0);slide(44)
 </script></html>`

@@ -1,10 +1,12 @@
 # Brisa · Benicàssim
 
-[Jugar](https://jordicms.github.io/gtaksim/) · [Tráfico en movimiento](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve) · [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) · [Mohino](https://jordicms.github.io/gtaksim/?vista=mohino) · [El Desert](https://jordicms.github.io/gtaksim/?vista=desert) · [Hora punta](https://jordicms.github.io/gtaksim/?vista=colegio)
+[Jugar](https://jordicms.github.io/gtaksim/) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre catorce vistas. Las teclas **1–9** abren las nueve primeras y **0** inicia o repite la prueba de impactos. Usa **B** y **N** para retroceder o avanzar por todas, incluidas las cuatro llegadas de Heliòpolis con la marca ↗. Al saltar se abandona la misión en curso y comienza el paseo libre. Se conservan las mejores marcas.
+Pulsa **J** o toca **Viajes** para elegir entre **31 destinos**. El filtro **Todos** sigue el orden de la tabla. Elige **Centro**, **Montaña**, **Costa**, **Luz** o **Impactos** para acortar el recorrido. Algunas vistas pertenecen a dos grupos.
+
+**B** retrocede y **N** o **Siguiente** avanza dentro del grupo. Los atajos **1–9** y **0** se mantienen siempre. Si el atajo lleva fuera del grupo, se vuelve a **Todos**. Al viajar dejas la misión en curso y empiezas un paseo libre. Se conservan las mejores marcas.
 
 | Tecla | Vista | Llegada |
 |---|---|---|
@@ -22,6 +24,23 @@ Pulsa **J** o toca **Viajes** para elegir entre catorce vistas. Las teclas **1�
 | ↗ | [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) | En coche, ante el paso rojo |
 | ↗ | [Acceso del Bassot](https://jordicms.github.io/gtaksim/index.html?vista=playa-bassot) | A pie, mirando al mar |
 | ↗ | [Pintor Tasio](https://jordicms.github.io/gtaksim/index.html?vista=tasio) | En coche, antes de la bocacalle |
+| ↗ | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=centro) | En coche, junto al comercio local |
+| ↗ | [Plaça de la Constitució](https://jordicms.github.io/gtaksim/index.html?vista=plaza) | A pie, entre las palmeras frente a la iglesia |
+| ↗ | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=bayer) | A pie, junto a la pérgola |
+| ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
+| ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
+| ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
+| ↗ | [La Parreta](https://jordicms.github.io/gtaksim/index.html?vista=parreta) | En coche, por el Riu Tajo |
+| ↗ | [El Refugi](https://jordicms.github.io/gtaksim/index.html?vista=refugi) | En coche, en les Creuetes |
+| ↗ | [Horquilla del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) | En coche, a la entrada de la curva |
+| ↗ | [Desvío al Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cruce-bartolo) | En coche, junto al aparcamiento |
+| ↗ | [Pista del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=pista-bartolo) | En coche, en la rampa de hormigón |
+| ↗ | [Ermita de Sant Miquel](https://jordicms.github.io/gtaksim/index.html?vista=cima) | A pie, en la cima |
+| ↗ | [Creu del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cruz) | A pie, en la explanada |
+| ↗ | [Amanecer en el Bassot](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) | A pie, a las 06:53 |
+| ↗ | [Orilla de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=orilla) | A pie, a las 10:54 |
+| ↗ | [Atardecer en el Desert](https://jordicms.github.io/gtaksim/index.html?vista=atardecer) | En coche, a las 20:35 |
+| ↗ | [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) | En coche, a las 22:20 |
 
 Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
 
@@ -65,7 +84,9 @@ La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva inc
 
 - **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las cuatro vistas nuevas en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las cuatro vistas de Heliòpolis en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
+- **Carretera despejada**. `npm run conduccion` maneja el GT por los ocho ejes en ambos sentidos con acelerador y dirección, sin teletransportes entre el inicio y la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. La prueba se incluye en `npm run pages`.
 
 ## Tráfico y costa
 
@@ -98,9 +119,45 @@ BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/heliopolis 
 
 Las ocho capturas se hacen a 1440 × 810 en calidad Alta, con el reloj de simulación detenido a las 10:55. Abre `Brisa-Heliopolis.html` y arrastra el separador. Para reutilizar las capturas, omite la variable `BRISA_ANTERIOR`.
 
+## Referencias del centro y del interior
+
+Los recorridos se han contrastado con vistas de calle de **noviembre de 2024**, salvo las fechas indicadas. Los enlaces permiten revisar la ubicación y la orientación. Google Maps puede actualizar la panorámica que abre en cada punto. Las fotografías se usaron como referencia visual y quedan fuera del juego.
+
+| Lugar | Referencias y detalles |
+|---|---|
+| Sant Tomàs | [Calle](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0550433,0.0637072&heading=55) y [plaza](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554294,0.0643540&heading=49). Toldos, faroles negros, aceras con franjas rojizas, arbolado podado, palmeras y fuente. El reloj de la iglesia sigue la hora del juego. |
+| Bayer | [Tramo junto a la plaza](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0549093,0.0647749&heading=44) y [continuación](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554864,0.0654886&heading=43). Pavimento gris, postes de piedra, bolardos negros y comercios. |
+| Carrer de Santa Àgueda | [Viviendas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0575658,0.0663041&heading=37) de mayo de 2019. Ladrillo, tonos ocres, rejas bajas y aparcamiento en un lado. |
+| La Comba | [Colegio Santa Àgueda](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0585605,0.0608939&heading=165). Ladrillo, zócalo blanco, verja, aviso en la calzada y zona de espera. |
+| Estació | [Explanada y vestíbulo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0580289,0.0579235&heading=306). Fachada de ladrillo, marquesina y arco acristalado. La huella procede de la [vía 800511864 de OpenStreetMap](https://www.openstreetmap.org/way/800511864). |
+| Montornés y la Parreta | [Carrer Ample](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507866,0.0168583&heading=75) y [Riu Tajo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478261,0.0198060&heading=260). Pinos, bancos, aceras y cerramientos sobre muretes. |
+| El Refugi | [Les Creuetes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0635859,0.0144195&heading=152). Márgenes irregulares, pinos y piedra. |
+| Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
+| Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
+
+En Sant Tomàs, Bayer, Santa Àgueda y la Comba se han diferenciado **280 frentes** de 266 volúmenes del Catastro, unos 1.675 m en total. Se respetan las huellas y se utilizan las plantas disponibles. Las fachadas, las alturas en metros, los accesos, los acabados y el mobiliario son interpretaciones. Los 93 frentes comerciales representan tipos de tienda y los nombres son ficticios.
+
+## Luz y paisaje
+
+En **J → Luz** recorre la orilla al amanecer y por la mañana, la curva al atardecer y el centro de noche. Pulsa **C** para cambiar de cámara y **V** para entrar en el GT. Toca el reloj para repetir una escena a otra hora.
+
+El ciclo de verano coordina cielo, sombras, reflejos y brillo del mar. En Alta, el coche y los cristales usan una vista del entorno que se renueva al moverte, cambiar de luz o cargar edificios. Solo se muestra una captura cuando están listas sus seis caras. Los faroles cercanos iluminan las fachadas. La luz de los más alejados queda sobre el pavimento. El tratamiento de contraste y brillo requiere soporte de color en coma flotante. En Eco se simplifican los reflejos y se conservan sombras de contacto bajo vehículos y personas.
+
+La vegetación cambia de detalle árbol a árbol. Los pinos, cipreses, olivos y arbustos mantienen su posición y escala al aproximarte. La orilla sigue los quiebros cartográficos y usa oleaje, espuma y arena húmeda animados. La luz, la vegetación y los veleros son recreaciones.
+
+### Comparación visual sin conexión
+
+Para reconstruir la comparativa, prepara una copia de [la versión de partida](https://github.com/jordicms/gtaksim/tree/9954583), copia en ella el `src/trips.js` actual para igualar los puntos de llegada y compila ambas versiones con `npm ci` y `npm run build`. Desde la versión actual, ejecuta con Node nativo y Chrome instalado
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/centro-montana Brisa-Centro-Montana.html interior
+```
+
+Abre `Brisa-Centro-Montana.html`. Hay 20 pares de capturas a 1440 × 810 con el reloj de simulación detenido, 18 en Alta y dos en Eco. Elige una escena y arrastra el separador. Las correcciones del relieve y los obstáculos pueden mover la cámara. El enlace de cada escena abre el destino en Pages.
+
 ## Publicación
 
-Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml` instala las dependencias, ejecuta las pruebas y publica solo la carpeta `dist/` en GitHub Pages. Se puede ejecutar a mano desde Actions. Para reproducir la entrega en local usa `npm ci` y `npm run pages`. Los 442 paquetes de zona se verifican antes de publicar. La rama `gh-pages` conserva la compilación inicial como respaldo y no interviene en las actualizaciones automáticas.
+Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml` instala las dependencias, ejecuta las pruebas y publica solo la carpeta `dist/` en GitHub Pages. Se puede ejecutar a mano desde Actions. Para reproducir la entrega en local usa `npm ci` y `npm run pages`. Los 440 paquetes de zona se verifican antes de publicar. La rama `gh-pages` conserva la compilación inicial como respaldo y no interviene en las actualizaciones automáticas.
 
 ## Desarrollo local
 
@@ -118,9 +175,9 @@ Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye e
 
 Pulsa **M → 21 → Viaje rápido**. Prueba la cámara elevada con **C**, la interior con **V** y la vista de perfil arrastrando el ratón con el coche detenido.
 
-El recorrido reúne 13 segmentos cartográficos. En cada sección de unos tres metros se calcula una cota suavizada a partir del modelo de 50 m. El filtro limita la variación longitudinal por distancia cartográfica. Unos triángulos compartidos por el renderizado y la consulta de altura fijan la inclinación del coche. Los puntos de contacto se derivan de los anclajes del modelo GLB. La suspensión compensa diferencias pequeñas entre los cuatro apoyos.
+La CV-147 reúne 13 segmentos cartográficos y unos 12,19 km. La pista del Bartolo añade ocho tramos y unos 2,94 km. Junto al Refugi, Montornés y la Parreta, el ajuste abarca 29 tramos de ocho ejes y 17,85 km. El perfil suaviza las cotas del modelo de 50 m. La pendiente longitudinal se limita al 12 % en la CV-147, al 19 % en la pista, al 17 % en el Refugi y al 10 % en los demás ejes.
 
-La anchura, los cambios de rasante, las marcas, los arcenes y la posición de las balizas son aproximaciones para el juego. La sección transversal es plana y aún falta reproducir el peralte real. Los ensayos de ruedas usan los puntos teóricos de contacto a lo largo de ambos carriles. No cubren cada posición posible ni simulan la deformación del neumático.
+El peralte cambia con la curvatura y se reduce en los enlaces. Los máximos de diseño respectivos son del 5,5 %, 3,8 %, 3,5 % y 1,3 %. Las pendientes, anchuras, rasantes, barreras, señales y peraltes se han estimado para el juego. La malla de la calzada y el apoyo de las ruedas usan el mismo perfil. Las pruebas muestrean los cuatro anclajes del GT en ambos sentidos, sin modelar la deformación del neumático.
 
 ## Entorno del Desert
 

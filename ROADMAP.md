@@ -2,6 +2,37 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 5 · Centro, montaña y gráficos · 14 de diciembre de 2026
+
+Los puntos 6, 7 y 8 de la lista de prioridades se pueden recorrer con **J → Centro**, **J → Montaña** y **J → Luz**. Hay 31 destinos, con los diez atajos numéricos originales. **B** y **N** recorren el grupo elegido. Consulta los [viajes y controles](README.md#viajes-rápidos) y las [referencias de calle](README.md#referencias-del-centro-y-del-interior).
+
+| Punto | Cambios y comprobaciones |
+|---|---|
+| 6 · Casco urbano | En [Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=centro), Bayer, Santa Àgueda y la Comba se han trabajado 125, 81, 47 y 27 frentes respectivamente. Se comprueban las alturas por plantas, la orientación hacia la calle y los pasos libres. La plaza incorpora fuente, palmeras y bancos. Las cuatro esferas del campanario marcan la hora de juego. El colegio deja espacio para caminar en hora punta. La [estación](https://jordicms.github.io/gtaksim/index.html?vista=estacion) se ajusta al contorno de OpenStreetMap. |
+| 7 · Montaña | 17,85 km en ocho ejes, incluidos los 12,19 km del Desert y los 2,94 km de la pista del Bartolo. Se comparten perfil, peralte y apoyos. Los ensayos comprueban empalmes, giro de los triángulos, márgenes y barreras. Se han modelado el [desvío](https://jordicms.github.io/gtaksim/index.html?vista=cruce-bartolo), la [cruz](https://jordicms.github.io/gtaksim/index.html?vista=cruz) y la [ermita junto a las antenas](https://jordicms.github.io/gtaksim/index.html?vista=cima). |
+| 8 · Gráficos | Ciclo diario de luz y sombras, reflejos que se actualizan por caras, faroles y pavimento iluminado, piedra y vegetación por especie. Los cauces siguen el terreno. El oleaje, la espuma y la arena húmeda comparten el perfil de costa. Comprobados el [amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer), el [atardecer](https://jordicms.github.io/gtaksim/index.html?vista=atardecer) y el [centro de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) en varias cámaras. |
+
+### Pruebas y alcance
+
+- `npm run pages` compila el HTML y la web, ejecuta 127 pruebas, recorre los ocho ejes y verifica 440 paquetes de detalles por hash. Dos sectores de la cima ya no necesitan paquetes de fachada al sustituir cinco volúmenes genéricos por modelos propios. Las dos variantes de Ferrandis comparten edificios y obstáculos del interior.
+- `npm run conduccion` usa el GT de la partida libre con las carreteras despejadas. Recorre cada eje en ambos sentidos a unos 8 m/s con pasos de 1/60 s. En los 16 recorridos se sumaron 35,64 km sin daños. Se comprobaron 177.144 posiciones de rueda, con un error vertical máximo de 1,442 mm respecto al suelo simulado. El menor margen estimado al borde fue de 16,4 cm en el Refugi. Las posiciones se miden en el centro de contacto de cada rueda. La prueba sigue el eje y no evalúa los cruces con otros vehículos.
+- `npm run interior` requiere Chrome y el servidor de `node scripts/serve.mjs`. Recorre los filtros con teclado y táctil emulado, comprueba los rótulos, el ciclo de cámaras y los cambios de hora y calidad. Incluye la vista a 320 × 640 y la variante de terrazas. `npm run recorrido` y `npm run navegador` mantienen los recorridos de costa y las pruebas de tráfico. [Instrucciones para comparar 20 vistas](README.md#comparación-visual-sin-conexión).
+
+### Medición local
+
+Chrome 158.0.8127.108 en un Mac con Apple M4, Node 24.22.3 arm64, escala de pantalla 1. Cada fila usa 120 intervalos de `requestAnimationFrame` tras recibir una lectura nueva con la cola de sectores vacía. La vista está detenida y el reloj del juego sigue corriendo. Las cifras son **mediana / p95 en milisegundos**.
+
+| Vista | Alta web a 1280 × 720 | Eco sin red a 844 × 390 |
+|---|---:|---:|
+| Sant Tomàs de día | 16,7 / 16,7 | 16,7 / 16,8 |
+| Sant Tomàs de noche | 16,7 / 16,8 | 16,7 / 16,8 |
+| Horquilla del Desert | 16,7 / 16,8 | 16,7 / 16,8 |
+| Amanecer en el Bassot | 16,7 / 16,7 | 16,7 / 16,8 |
+
+Los intervalos están condicionados por el refresco del navegador. Se excluyen el arranque y el salto entre destinos. Tras recoger la basura, los búferes de Chrome en Sant Tomàs pasaron de 127,41 a 127,49 MiB en Alta y de 115,56 a 115,64 MiB en Eco al volver. Durante la vuelta web se pidieron 60 paquetes. La edición autónoma funcionó sin red. La emulación táctil comparte la GPU del Mac. **Falta validar en un teléfono físico**.
+
+En la medición independiente de geometría con `npm run measure`, los búferes de Els Terrers ocuparon 93,01 MiB tanto a la ida como a la vuelta. La plaza alcanzó 109,23 MiB, la horquilla 86,36 MiB y la cima 86,40 MiB. Se cuentan los búferes compartidos una sola vez. Esta medición de Node excluye texturas y memoria del controlador gráfico.
+
 ## Iteración 4 · 14 de diciembre de 2026
 
 Los cinco bloques del [relevo](https://github.com/jordicms/gtaksim/blob/2e09199/ROADMAP.md) tienen implementación y pruebas. **Rapier sigue limitado al viaje 0 de Mohino.** La validación en un móvil físico queda pendiente antes de ampliar su uso. El resto del juego conserva la física clásica.
@@ -98,7 +129,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. Persisten fachadas generadas, cotas aproximadas, mobiliario sin colisión y zonas sin contraste visual. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla y la revisión individual de fincas. Las vistas de Sant Tomàs y las villas son reconstrucciones parciales. El historial y las fuentes se detallan en el README.
+La base municipal es cartográfica. En el centro se han revisado los ejes anteriores y sus plazas. Queda extender la revisión a las calles secundarias y a cada finca. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. En Heliòpolis se han trabajado unos 1.030 m hasta Pintor Tasio. Siguen pendientes los tramos restantes hacia la Ratlla. Rapier continúa limitado al viaje 0 de Mohino.
 
 ## Registro
 

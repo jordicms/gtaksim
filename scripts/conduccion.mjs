@@ -1,0 +1,76 @@
+// Closed road run. After placing the GT once at each starting line, drive it
+// entirely with the usual accelerator and steering keys. Keep the barriers,
+// buildings and parked vehicles, but omit random traffic and pedestrians.
+import {readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {Vector3} from 'three'
+import {dist,segment} from '../src/geo.js'
+import {simulation,yaw,diff} from '../src/sim.js'
+import {parking} from '../src/coastal.js'
+import {survey} from '../src/survey.js'
+import {levante,tyreContact} from '../src/levante.js'
+
+const map=JSON.parse(await readFile('data/benicassim.json','utf8'))
+map.street=survey(map)
+parking(map.street)
+const {height}=map.street
+const {root}=await levante(new Uint8Array(await readFile('assets/Levante-GT.glb')).buffer)
+const place=tyreContact(root)
+const wheels=['FL','FR','RL','RR'].map(k=>root.getObjectByName('Suspension_'+k))
+const radius=wheels[0].position.y,patch=new Vector3()
+const s=simulation(map)
+s.net.nearby=()=>[]
+const speed=8,lookAhead=3.6
+
+function steer(path,i,q){
+ // Pure pursuit with a fixed look-ahead in metres along the polyline.
+ let left=lookAhead,aim=[q.x,q.z]
+ for(let j=i+1;j<path.length;j++){
+   const d=dist(aim,path[j])
+   if(d>left){
+     aim=aim.map((v,k)=>v+(path[j][k]-v)*left/d)
+     break
+   }
+   left-=d;aim=path[j]
+ }
+ const angle=diff(yaw(s.car,aim),s.angle)
+ const curvature=2*Math.sin(angle)/Math.max(.7,dist(s.car,aim))
+ const error=curvature*Math.max(1/.18,s.speed/1.7)-s.steer
+ return {up:s.speed<speed,right:error>.075,left:error<-.075}
+}
+function drive(profile,reverse){
+ const path=profile.points.map(p=>[p.x,p.z])
+ if(reverse)path.reverse()
+ s.free();s.time=605;s.travel(20)
+ s.car=path[0].slice();s.angle=yaw(path[0],path[1]);s.near=s.net.snap(s.car)
+ const limit=60*(profile.points.at(-1).s/speed*1.35+6)
+ let i=0,steps=0,off=0,meters=0,contact=0,margin=Infinity,checked=0
+ const name=profile.kind+(reverse?' vuelta':' ida')
+ while(steps<limit&&dist(s.car,path.at(-1))>.32){
+   while(i<path.length-2&&segment(...s.car,path[i],path[i+1]).d>=segment(...s.car,path[i+1],path[i+2]).d)i++
+   const q=segment(...s.car,path[i],path[i+1])
+   off=Math.max(off,q.d)
+   s.tick(1/60,steer(path,i,q))
+   steps++;meters+=Math.abs(s.speed)/60
+   assert.ok(!s.crash&&!s.damage&&!s.traffic.length,name+' · contacto en '+i)
+   if(steps%6)continue
+   place(s.car,s.angle,height)
+   root.updateMatrixWorld()
+   for(const wheel of wheels){
+     patch.set(0,-radius,0).applyMatrix4(wheel.matrixWorld)
+     contact=Math.max(contact,Math.abs(patch.y-height(patch.x,patch.z)))
+     margin=Math.min(margin,profile.half-profile.distance(patch.x,patch.z))
+     checked++
+   }
+ }
+ assert.ok(steps<limit&&i>=path.length-3,name+' · llegada')
+ return {eje:name,metros:+meters.toFixed(2),pasos:steps,apoyos:checked,desvioM:+off.toFixed(3),
+   margenM:+margin.toFixed(3),errorMm:+(contact*1000).toFixed(3)}
+}
+const runs=height.corridor.profiles.flatMap(p=>[drive(p,false),drive(p,true)])
+console.table(runs)
+assert.equal(runs.length,16)
+for(const row of runs){
+ assert.ok(row.margenM>0,row.eje+' · rueda fuera de la vía')
+ assert.ok(row.errorMm<5,row.eje+' · rueda sin apoyo')
+}

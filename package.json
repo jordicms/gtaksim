@@ -4,7 +4,7 @@
   "version": "0.11.0",
   "type": "module",
   "scripts": {
-    "pages": "npm run check && node scripts/pages.mjs",
+    "pages": "npm run check && npm run conduccion && node scripts/pages.mjs",
     "build": "node scripts/monuments.mjs && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "node --test",
@@ -13,7 +13,9 @@
     "impactos": "node scripts/impactos.mjs",
     "map": "node scripts/map.mjs && npm run build",
     "navegador": "node scripts/navegador.mjs",
-    "recorrido": "node scripts/recorrido.mjs"
+    "recorrido": "node scripts/recorrido.mjs",
+    "interior": "node scripts/interior.mjs",
+    "conduccion": "node scripts/conduccion.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
