@@ -17,13 +17,13 @@ function drop(mesh){
  if(!mesh.material.userData.sharedBlock)mesh.material.dispose()
 }
 
-export function residency({props,height,edge,wallMap,materials,source,manifest,base}){
+export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap}){
  const pool=jobs(source)
  const files=manifest?localFiles(manifest,base):null
  let waiting=0,revision=0
  const states=new Set()
  function sector(root,group,x,z,id){
-   const spec=recipe(group,x,z,height,edge)
+   const spec=recipe(group,x,z,height,edge,fronts)
    const state={lod:-1}
    states.add(state)
    let shellJob,detailJob,level,parts=[],extra=[],hasDetail=false
@@ -32,9 +32,10 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      parts=[]
      for(const [name,data] of Object.entries(packet)){
        if(!data)continue
-       const mat=name==='skin'?new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:wallMap,roughness:.88}):
-         new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+       const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
+         new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:wallMap,roughness:.88})
        if(name==='skin')mat.onBeforeCompile=materials.building
+       if(name==='town')mat.onBeforeCompile=materials.town
        const m=new T.Mesh(attributes(data),mat)
        m.castShadow=!far;m.receiveShadow=!far
        parts.push(m);root.add(m)

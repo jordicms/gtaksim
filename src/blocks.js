@@ -1,4 +1,5 @@
 import {special} from './visits.js'
+import {cladding,joinery} from './fronts.js'
 import {ShapeUtils,Vector2,Color} from 'three'
 import {random,dist,buildingIndex} from './geo.js'
 import {Surface,box} from './art.js'
@@ -15,22 +16,24 @@ function pack(surface){
 
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
- const r=random(seed),skin=new Surface(),tops=new Surface()
- for(const {p,h,base,holes=[]} of group){
+ const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface()
+ for(const {p,h,base,holes=[],fronts} of group){
    const tint=wall[Math.floor(r()*wall.length)],top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
      if(len<.02)continue
      const at=(pt,y)=>[pt[0],y,pt[1]]
-     if(len>1.8)skin.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1))
+     const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
+     if(front)cladding(town,front,a,b,bottom,front.lintel??top)
+     else if(len>1.8)skin.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1))
      else tops.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint)
-     tops.quad(at(a,base-3),at(b,base-3),at(b,base+.02),at(a,base+.02),tint)
+     tops.quad(at(a,base-3),at(b,base-3),at(b,bottom),at(a,bottom),tint)
    }
    const shade=roof[Math.floor(r()*roof.length)]
    const verts=rings.flat().map(([x,z])=>[x,top,z])
    for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors)))tops.tri(verts[i],verts[j],verts[k],shade)
  }
- return {skin:pack(skin),tops:pack(tops)}
+ return {skin:pack(skin),tops:pack(tops),town:pack(town)}
 }
 
 // Instance records: primitive, packed colour, centre, scale and three Euler angles.
@@ -45,10 +48,15 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal} of group){
+ for(const {p,h,base,coastal,fronts} of group){
    let cornice=0
    for(let i=0;i<p.length;i++){
      const a=p[i],b=p[(i+1)%p.length],len=dist(a,b)
+     const face=fronts?.[i]
+     if(face){
+       joinery(writer,face,a,b,face.bottom,(face.lintel??base+h)-face.bottom)
+       continue
+     }
      if(a[1]>398&&a[1]<1060&&Math.abs(a[0]+156)<66){
        front.facade(a,b,len,base,h,hit)
        continue
@@ -111,10 +119,25 @@ export function details({group,seed}){
  }
  return new Float32Array(result)
 }
-export function recipe(group,cx,cz,height,edge){
- return {seed:(cx*13841+cz*9427+517)>>>0,group:group.filter(b=>!special(b)).map(({p,h,holes})=>({
-   p,h,holes,base:height(...p[0]),coastal:p[0][0]>edge(p[0][1])-250
- }))}
+export function recipe(group,cx,cz,height,edge,survey){
+ const buildings=group.filter(b=>!special(b)).map(b=>{
+   const {p,h,holes}=b,base=height(...p[0])
+   const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
+   const fronts=survey?.get(b)
+   if(fronts){
+     block.fronts={}
+     for(const [i,face] of Object.entries(fronts)){
+       const a=p[i],end=p[(Number(i)+1)%p.length]
+       const floor=height((a[0]+end[0])*.5,(a[1]+end[1])*.5)-.08
+       const school=face.style==='school'
+       const bottom=school?floor:Math.min(floor,base+h-2.7)
+       const lintel=school?Math.max(base+h,bottom+(a[0]===-1443.5?6.35:3.3)):undefined
+       block.fronts[i]={...face,bottom,lintel,levels:b.levels}
+     }
+   }
+   return block
+ })
+ return {seed:(cx*13841+cz*9427+517)>>>0,group:buildings}
 }
 
 // A single, untextured mesh for the skyline. Keep the true plan and courtyards.

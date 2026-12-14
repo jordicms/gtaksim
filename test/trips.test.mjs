@@ -10,11 +10,11 @@ import {radar} from '../src/radar.js'
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=survey(map);parking(map.street)
 
-test('Catorce enlaces estables, diez llegadas en coche y cuatro a pie',()=>{
+test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.length,14)
+ assert.equal(trips.length,19)
  assert.equal(trips[9].id,'impactos')
- assert.equal(new Set(trips.map(t=>t.id)).size,14)
+ assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)
  assert.equal(tripIndex('?vista=inventada'),-1)
  assert.equal(trips.filter(t=>t.visit!=null).length,3)
  for(const [i,t] of trips.entries()){

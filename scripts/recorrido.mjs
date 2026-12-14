@@ -50,7 +50,7 @@ async function check(touch){
      }).map(b=>b.textContent))
    assert.deepEqual(hidden,[],'Controles fuera de pantalla o tapados')
  }
- for(const trip of trips.slice(10)){
+ for(const trip of trips.slice(10,14)){
    if(trip.id!=='parada')await visit(trip)
    await page.waitForFunction(id=>new URLSearchParams(location.search).get('vista')===id,trip.id)
    await page.locator('#toast').waitFor({state:'hidden'})

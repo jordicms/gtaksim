@@ -1,4 +1,8 @@
 import {mountainPass} from './pass.js'
+import {frontages,streetType} from './fronts.js'
+import {centre,centreRoad} from './centre.js'
+import {townMap} from './townMap.js'
+import {station} from './town.js'
 import {landscape,soilMap} from './terrain.js'
 import {heliopolis,isPromenade,inPromenade} from './heliopolis.js'
 import {gardens} from './gardens.js'
@@ -47,6 +51,8 @@ export function buildWorld(scene,map,height,props,options={}){
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
   const dome=sky(scene,rng,map.grid),frond=leaf()
   const obstacles=[...map.buildings,{p:rect(.2,8,12.5,13)}]
+  const town=map.street?.town
+  if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
     const lean=rng()*.095-.042
@@ -147,11 +153,15 @@ export function buildWorld(scene,map,height,props,options={}){
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   for(const road of map.roads){
     if(height.desert?.route.has(road))continue
-    const {w,p,walk}=road
+    const {w,p,walk}=road,kind=town&&streetType(road)
     const entrance=height.desert&&road.kind==='service'&&p.some(a=>height.desert.distance(...a)<22)
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
       if(!l)continue
+      if(kind){
+        centreRoad(road,kind,a,b,{asphalt,paving,strip,paint})
+        continue
+      }
       if(isPromenade(road.id,a,b)){
         strip(asphalt,a,b,w,0,0,'#ffffff',.12)
         continue
@@ -278,6 +288,7 @@ export function buildWorld(scene,map,height,props,options={}){
     }
   }
   const lights=[],clubs=[]
+  if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   heliopolis({scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated})
   const roadSurface=tarmac()
   asphalt.flush(scene,null,roadSurface)
@@ -298,7 +309,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
-  const zones=residency({props,height,edge,wallMap,materials,...options})
+  const zones=residency({props,height,edge,wallMap,materials,fronts:frontages(map,mapIndex),townMap:townMap(),...options})
   const soil=soilMap()
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil)
   const stream=blockStream(scene,map.buildings,(root,group,cx,cz,size)=>{
@@ -347,11 +358,14 @@ export function buildWorld(scene,map,height,props,options={}){
   coast(scene,map,height,props,tile,lights,{palm,pine})
   if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights})
   for(const [i,name] of [[3,'LA LLUNA'],[12,'EL TRAGINER'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
+    if(town&&(i===4||i===6))continue
     const a=nearRoad(map.roads,...map.sites[i][1],r=>!r.walk)
     const x=a.x+cos(a.yaw)*(a.r.w/2+2),z=a.z+sin(a.yaw)*(a.r.w/2+2)
     const party=i===3||i===12
-    block(dark,x,1.5,z,.14,3,.14)
-    sign(scene,name,x,3.6,z,-a.yaw-PI/2,5,1.15,party?'#7c255d':'#155558')
+    if(!town||i!==3){
+      block(dark,x,1.5,z,.14,3,.14)
+      sign(scene,name,x,3.6,z,-a.yaw-PI/2,5,1.15,party?'#7c255d':'#155558')
+    }
     if(party){
       const light=new T.PointLight(i===3?0xff3ea8:0x42dbff,0,23)
       light.position.set(x,height(x,z)+3,z);scene.add(light);clubs.push(light)
@@ -359,7 +373,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const lampMat=new T.MeshBasicMaterial({color:'#fff3ae'})
   const localLights=lights.length
-  for(const r of map.roads)if(!r.walk&&r.w>=6){
+  for(const r of map.roads)if(!r.walk&&r.w>=6&&!(town&&streetType(r))){
     for(let i=1;i<r.p.length;i++){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
       if(l<8||a[0]<-2180||/trunk|motorway/.test(r.kind)||map.street&&isSection(r,a,b))continue

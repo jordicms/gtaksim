@@ -1,5 +1,6 @@
 import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX} from './geo.js'
+import {townPlan} from './town.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
 // OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
@@ -87,5 +88,6 @@ export function survey(map){
    }
    return gap
  }
- return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance}
+ const town=townPlan(map,obstacles,parked)
+ return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance,town}
 }

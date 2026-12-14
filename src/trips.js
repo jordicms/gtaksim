@@ -13,15 +13,20 @@ export const trips=[
  {id:'parada',name:'Parada de Heliòpolis',detail:'Marquesina y desvío del carril bici',point:[464.91,3434],time:655},
  {id:'bassot',name:'El Bassot',detail:'Paso rojo y balaustrada',point:[518.63,3517.5],time:655},
  {id:'playa-bassot',name:'Acceso del Bassot',detail:'Pasarela hacia la arena',point:[512.89,3513.43],walk:[516.8,3499.94],time:655},
- {id:'tasio',name:'Pintor Tasio',detail:'Cruce y acera con bolardos',point:[590.13,3631],time:655}
+ {id:'tasio',name:'Pintor Tasio',detail:'Cruce y acera con bolardos',point:[590.13,3631],time:655},
+ {id:'centro',name:'Carrer Sant Tomàs',detail:'Tiendas, balcones y faroles',point:[-977.53,-169.89],time:690},
+ {id:'plaza',name:'Plaça de la Constitució',detail:'Fuente y fachada de la iglesia',site:3,walk:[-979.36,-258.62],look:1.9,time:1035},
+ {id:'bayer',name:'Carrer Bayer',detail:'Adoquines, balcones y pérgola',site:3,walk:[-906.6,-233.5],look:-.067,time:763},
+ {id:'santa-agueda',name:'Carrer de Santa Àgueda',detail:'Viviendas y accesos en cuesta',point:[-1040.36,-527.94],time:902},
+ {id:'estacion',name:'Estació de Benicàssim',detail:'Arco de ladrillo y vestíbulo',site:6,walk:[-1545.9,-21.5],look:-1.3,time:595}
 ]
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}
  const pt=t.point?s.net.snap(t.point,true,true):t.site
  s.free();s.time=t.time;s.travel(pt)
  if(t.walk){
-   if(s.safe(t.point,1.35))s.car=t.point.slice()
-   s.foot=t.walk.slice();s.parkAngle=s.angle;s.angle+=Math.PI/2
+   if(t.point&&s.safe(t.point,1.35))s.car=t.point.slice()
+   s.foot=t.walk.slice();s.parkAngle=s.angle;s.angle=t.look??s.angle+Math.PI/2
    s.near=s.net.snap(s.foot)
  }
  if(t.id==='impactos')s.impactTrial()

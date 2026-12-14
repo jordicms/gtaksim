@@ -1,0 +1,68 @@
+import {buildingIndex,dist,segment,rect} from './geo.js'
+import {streetType} from './fronts.js'
+
+// Projected outline of OSM way 800511864, missing from the cadastral solids.
+// Its east wall follows the station forecourt. The same polygon stops the GT.
+export const station=[[-1560.18,6.72],[-1557.81,-15.06],[-1556.39,-14.92],[-1554.39,-33.46],
+ [-1553.88,-38.07],[-1557.5,-38.45],[-1557.2,-41.25],[-1562.09,-41.76],[-1564.57,-18.97],[-1567.27,5.98]]
+export const core=(x,z)=>x> -1002&&x< -905&&z> -269&&z< -224||
+  x> -1572&&x< -1547&&z> -49&&z<12||x> -1496&&x< -1370&&z> -271&&z< -244
+
+// Additional bay width outside the mapped driving lane.
+export function bayWidth(r,z,side){
+ if(r.id===23911143&&z> -230&&side<0)return 2.08
+ if(r.id===23970425&&side<0&&z< -242)return 2.06
+ if(r.id===46581987&&side<0&&z> -615)return 1.99
+ return 0
+}
+
+export function townPlan(map,obstacles,parked){
+ const fixtures=[],streets=[],crossroads=[]
+ if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
+ obstacles.push({p:station})
+ const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<300).concat({p:station}))
+ for(const r of map.roads){
+   if(r.walk)continue
+   const kind=streetType(r)
+   for(let i=1;i<r.p.length;i++){
+     const a=r.p[i-1],b=r.p[i],l=dist(a,b)
+     if(!l)continue
+     if(a[0]< -792&&a[0]> -1620&&a[1]> -1190&&a[1]<270)crossroads.push({a,b,r})
+     if(kind)streets.push({r,a,b,l,kind})
+   }
+ }
+ for(const {r,a,b,l,kind} of streets){
+   const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
+   const pos=(t,d)=>[a[0]+t*dx-d*dz,a[1]+t*dz+d*dx]
+   const clear=([x,z],gap)=>!hit(x,z,gap)&&
+     !map.crossings.some(p=>Math.hypot(p[0]-x,p[1]-z)<4.35+gap)&&
+     !crossroads.some(q=>q.r!==r&&segment(x,z,q.a,q.b).d<q.r.w*.5+gap+.8)
+   const yaw=Math.atan2(dx,-dz)
+   const offset=side=>r.w*.5+bayWidth(r,(a[1]+b[1])*.5,side)
+   for(const k of [-1,1]){
+     const edge=offset(k),bay=bayWidth(r,(a[1]+b[1])*.5,k)
+     if(bay)for(let t=6;t<=l-5;t+=6.3){
+       if(Math.floor(t/6.3)%6===3||Math.floor(t/6.3)%11===1)continue
+       const d=k*(edge-bay*.5),p=pos(t,d)
+       if(![t-2,t,t+2].every(u=>clear(pos(u,d),1.08))||parked.some(v=>dist(v.p,p)<5.4))continue
+       parked.push({p,a:yaw+Math.PI,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
+       obstacles.push({parked:true,p:[pos(t-2.14,d-.94),pos(t+2.14,d-.94),pos(t+2.14,d+.94),pos(t-2.14,d+.94)]})
+     }
+     function add(type,t,margin,gap){
+       const p=pos(t,k*(edge+margin))
+       if(!clear(p,gap)||fixtures.some(o=>dist(o.p,p)<Math.max(.94,gap+o.gap)))return
+       if(kind==='estacio'&&k<0&&p[1]> -42&&p[1]<11)return
+       fixtures.push({type,p,kind,k,yaw,gap})
+       const size=type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
+       obstacles.push({p:rect(...p,size,size)})
+     }
+     for(let t=k>0?7:13;t<l-2;t+=28){
+       add('lamp',t,kind==='bayer'?.36:.71,.34)
+       if(kind!=='agueda'||k===1)add('tree',t+5.1,.94,kind==='bayer'?1.09:1.55)
+       if(kind==='tomas')add('bench',t+8.8,.99,1.05)
+     }
+     if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
+   }
+ }
+ return {fixtures,streets}
+}

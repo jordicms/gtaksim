@@ -106,6 +106,36 @@ export function finishes(props,compressed){
      #include <opaque_fragment>
    `)
  }
+ function town(shader){
+   reflect(shader,env)
+   shader.uniforms.renderGrain={value:grain}
+   shader.vertexShader='varying vec3 streetPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetPos=position;')
+   shader.fragmentShader='varying vec3 streetPos; uniform sampler2D renderGrain;\n'+shader.fragmentShader
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+     #include <map_fragment>
+     float glazed=1.-smoothstep(.41,.94,diffuseColor.a);
+     diffuseColor.a=1.;
+     vec2 local=vec2(streetPos.x+streetPos.z*.81,streetPos.y);
+     float patina=texture2D(renderGrain,.44*local).r-.5;
+     diffuseColor.rgb*=1.+patina*.27*(1.-glazed);
+     float shopMask=step(.4,vMapUv.y)*step(vMapUv.y,.6)+step(vMapUv.y,.2);
+     float nightSeed=fract(sin(dot(floor(streetPos/3.2),vec3(13.71,7.99,51.57)))*8457.);
+   `).replace('#include <roughnessmap_fragment>',`
+     #include <roughnessmap_fragment>
+     roughnessFactor=mix(.89,.22,glazed);
+   `).replace('#include <emissivemap_fragment>',`
+     #include <emissivemap_fragment>
+     float lightsOn=max(shopMask,step(.58,nightSeed));
+     totalEmissiveRadiance+=uLit*(vec3(.69,.38,.16)*glazed*lightsOn+
+       diffuseColor.rgb*shopMask*(.85+.53*glazed));
+   `).replace('#include <opaque_fragment>',`
+     vec3 V=normalize(vViewPosition);
+     float fres=pow(1.-clamp(dot(V,normal),0.,1.),3.);
+     outgoingLight=mix(outgoingLight,streetReflection(V,normal)*vec3(.78,.89,.97),
+       glazed*(.28+fres*.48)*(1.-.7*uLit));
+     #include <opaque_fragment>
+   `)
+ }
  function shop(shader){
    reflect(shader,env)
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -171,5 +201,5 @@ export function finishes(props,compressed){
         #include <opaque_fragment>
      `)
  }
- return {env,building,shop,monument}
+ return {env,building,shop,monument,town}
 }

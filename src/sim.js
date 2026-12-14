@@ -5,6 +5,7 @@ import {contacts,glide,parkedAt,dent} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
+import {bayWidth} from './town.js'
 import {visits} from './visits.js'
 export const {sin,cos,PI}=Math
 export const diff=(a,b)=>Math.atan2(sin(a-b),cos(a-b))
@@ -284,7 +285,7 @@ export function simulation(map,notify=()=>{},records={}){
   }else{s.car=q;s.angle=a}
  }
  function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
- function sidewalk(e){
+ function sidewalk(e,from){
    if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)
      return e.from.p[1]>3391.6&&e.to.p[1]<3434?9.45:7.94
    const promenade=e.r.name.includes('Ferrandis')&&e.from.p[1]>396&&e.from.p[1]<1050
@@ -292,13 +293,14 @@ export function simulation(map,notify=()=>{},records={}){
      const z=e.from.p[1]
      return z>940&&z<981?6.65:6.31
    }
-   return e.r.w/2+(promenade?1.69:.92)
+   const bay=street?bayWidth(e.r,(e.from.p[1]+e.to.p[1])*.5,from===e.from?1:-1):0
+   return e.r.w/2+bay+(promenade?1.69:.92)
  }
  function spawn(near,foot=false){
   const e=near[Math.floor(rng()*near.length)]
   if(!e)return
   const flip=!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
-  const a=yaw(from.p,to.p),offset=foot?sidewalk(e):lane(e)
+  const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e)
   const p=move(from.p,a,rng()*e.l,offset)
   if(dist(p,player())<10||!foot&&dist(p,s.car)<6||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
@@ -364,7 +366,7 @@ export function simulation(map,notify=()=>{},records={}){
     if(!choices.length)choices=v.to.links
     if(!choices.length){v.p=[9999,9999];continue}
     const l=choices[Math.floor(rng()*choices.length)]
-    v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e):lane(v.e)
+    v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
    }
    const a=yaw(v.p,aim)
