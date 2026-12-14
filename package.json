@@ -4,7 +4,7 @@
   "version": "0.11.0",
   "type": "module",
   "scripts": {
-    "pages": "npm run check && npm run conduccion && npm run historias && npm run bartolo && npm run litoral && npm run guiado && npm run desvio && node scripts/pages.mjs",
+    "pages": "npm run check && npm run conduccion && npm run historias && npm run bartolo && npm run litoral && npm run guiado && npm run desvio && npm run recados && node scripts/pages.mjs",
     "build": "node scripts/monuments.mjs && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "node --test",
@@ -30,6 +30,8 @@
     "guiado": "node scripts/guiado.mjs",
     "paseo": "node scripts/paseo.mjs",
     "postales": "node scripts/postales.mjs",
+    "recados": "node scripts/recados.mjs",
+    "encargos": "node scripts/encargos.mjs",
     "dispositivo": "node scripts/dispositivo.mjs",
     "conduccion": "node scripts/conduccion.mjs"
   },

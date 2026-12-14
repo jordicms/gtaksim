@@ -2,7 +2,8 @@
 // the player's coordinates, orientation, progress, records or velocity.
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {simulation,yaw,diff,jobs,move} from '../src/sim.js'
+import {keepRight} from './carril.mjs'
+import {simulation,yaw,diff,jobs} from '../src/sim.js'
 import {survey,inlandPlan} from '../src/survey.js'
 import {segment,dist,clamp} from '../src/geo.js'
 import {steeringGain} from '../src/vehicles.js'
@@ -46,18 +47,7 @@ function play(map,car,traffic=false){
  }
  function drive(){
    const path=s.route.filter((v,j,arr)=>!j||dist(v,arr[j-1])>.05)
-   if(traffic){
-     // Drive in the right lane on roads carrying traffic in both directions.
-     const original=path.slice()
-     for(let i=2;i<path.length-1;i++){
-       const {e,d}=s.net.snap(path[i])
-       if(e.r.one||e.r.w<5.4||d>.86)continue
-       if(dist(original[i],original[i+1])<2||dist(original[i],original[i-1])<2)continue
-       const a=yaw(original[i-1],original[i+1])
-       const p=move(path[i],a,0,Math.min(e.r.w*.219,1.66))
-       if(s.safe(p,1.14))path[i]=p
-     }
-   }
+   if(traffic)keepRight(s,path)
    const start=s.step,end=path.at(-1),v=s.vehicle
    let i=0
    assert.ok(!s.foot&&path.length>2)

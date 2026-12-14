@@ -2,6 +2,43 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Prioridades de desarrollo
+
+La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 7 y 8 corresponden al casco urbano, la montaña y los gráficos.** Se trabajaron juntos en la [iteración 5](#iteración-5--centro-montaña-y-gráficos--14-de-diciembre-de-2026). Las iteraciones identifican entregas sucesivas. Una entrega puede avanzar varias prioridades.
+
+| Prioridad | Disponible en el juego | Trabajo pendiente | [Áreas técnicas](#objetivos-por-área) |
+|---|---|---|---|
+| 1 · Físicas | Simulación 3D en Mohino y [contactos opcionales](README.md#contactos-experimentales-en-paseo-libre) entre coches en paseo libre. | Validar la activación general de Rapier y ampliar la simulación del vehículo fuera de Mohino. | 7, 8, 10 |
+| 2 · Rendimiento | Recorridos largos, carga por sectores y [comparación de motores](README.md#medir-este-dispositivo) con informe local. | Medir en teléfonos físicos y contrastar el consumo durante varias vueltas. | 10 |
+| 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
+| 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
+| 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, fachadas, tiendas y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
+| 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
+| 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
+| 10 · Mundo abierto | [Garaje](README.md#garaje), interacción a pie, mobiliario, cambios de hora y averías. | Ampliar las interacciones del paseo libre y las reacciones de otros personajes. | 7, 8, 9 |
+
+**Validación de cada entrega.** El área técnica 1, repositorio, se aplica a todas las prioridades. Consulta [cómo repetir las pruebas y publicar](#repetir-y-publicar), los [criterios técnicos](#objetivos-por-área) y los [límites de la recreación](#cobertura-pendiente).
+
+### Orden actual de trabajo
+
+1. **Fachadas y comercios.** Revisar las calles por tramos, empezando por los ejes con más actividad. Contrastar las direcciones públicas y el Catastro con las vistas de calle y las fotos de los locales. Conservar la procedencia y distinguir una ubicación comprobada de una interpretación visual.
+2. **De la Ratlla al aeródromo del Pinar.** Continuar la costa en línea recta y mantener un único acceso desde Benicàssim por ese paseo. Llegar a pie o en coche, acercarse a una avioneta, despegar y volver a tierra.
+3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
+
+Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 15 · Encargos, cruces y retos de oro · 14 de diciembre de 2026
+
+**Esc → Misiones → Retos de oro** permite repetir [El timbre de las nueve](https://jordicms.github.io/gtaksim/index.html?mision=timbre&reto=oro) y [De punta a punta](https://jordicms.github.io/gtaksim/index.html?mision=punta&reto=oro). [Tiempos, reglas, marcas y controles](README.md#retos-de-oro).
+
+- El GPS deja espacio al pasar junto a la doble fila, curva el acceso al puente de Farcha y separa el último aparcamiento de la pasarela del Torreón. En **Postales de la torre**, salir del coche orienta al jugador hacia el siguiente paso. Un rescate devuelve el coche a la plaza y conserva el progreso a pie.
+- El tráfico cede el paso en los tramos estrechos y entra por turnos en Farcha. Antes de retroceder o girar comprueba el espacio de la maniobra. Las pruebas incluyen cruces, vehículos aparcados y peatones. Sigue siendo posible encontrar retenciones en otras combinaciones de tráfico y ritmo.
+- Con los cuatro modelos se completaron los veinte recorridos de los cinco primeros encargos sin tráfico en movimiento y los ocho retos de oro. La Pinar llegó a los dos oros en 235,67 y 252,68 s. El conductor de prueba utiliza los mandos de juego, sin trasladar el coche ni repararlo.
+- En `npm run recados -- --trafico`, el Levante GT terminó los cinco encargos con la población de prueba sin daños. El recorrido escolar duró 422,48 s y el de la costa 573,67 s. Son tiempos de simulación para esa partida. En Chrome se comprobaron también ambos retos, la lectura de marcas previas, el recorrido de la torre y su rescate, en Alta, Eco y vista cenital.
+- La compilación de Pages pasó las 251 pruebas y verificó los 440 sectores.
+
 ## Iteración 14 · Prueba de tráfico en el dispositivo · 14 de diciembre de 2026
 
 **Esc → Ajustes → Medir este dispositivo** abre [el ensayo en la calle Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?medir=trafico&calidad=eco). Dura aproximadamente un minuto. El GT hace dos pasadas de 183,37 m de GPS con tráfico. La primera utiliza los contactos clásicos y la segunda los de Rapier. **Repetir** invierte el orden. [Cómo medir y descargar el informe](README.md#medir-este-dispositivo).

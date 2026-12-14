@@ -42,6 +42,10 @@ function notice(t,save=false){
  text('toast',t);$('toast').hidden=false
  clearTimeout(timeout);timeout=setTimeout(()=>$('toast').hidden=true,save?4800:2400)
 }
+function duration(seconds){
+ const t=Math.max(0,Math.ceil(seconds))
+ return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+}
 function button(parent,label,fn,detail='',badge=''){
  const el=document.createElement('button'),span=document.createElement('span')
  span.textContent=label;el.append(span)
@@ -81,9 +85,10 @@ function filterTrips(group){
 function shareLocation(key,value){
  try{
    const url=new URL(location.href)
-   for(const name of ['vista','punto','destino','mision','interior','suceso','ruta'])url.searchParams.delete(name)
+   for(const name of ['vista','punto','destino','mision','interior','suceso','ruta','reto'])url.searchParams.delete(name)
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
+   if(key==='mision'&&s.goldRun)url.searchParams.set('reto','oro')
    if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
    history.replaceState(null,'',url)
  }catch{}
@@ -122,10 +127,10 @@ function diversionEvent(){
  if(paused)resume()
  notice('Santa Àgueda · Sigue al coche por Santa Rita')
 }
-function story(i){
- s.start(i);lastTrip=-1;shareLocation('mision',jobs[i].id);resetCamera()
+function story(i,challenge=false){
+ s.start(i,challenge);lastTrip=-1;shareLocation('mision',jobs[i].id);resetCamera()
  if(paused)resume()
- notice(jobs[i].title)
+ notice((s.goldRun?'Reto de oro · ':'')+jobs[i].title)
 }
 function indoors(v){
  s.free();s.time=659;s.culture.visit(v);s.culture.enter(v);lastTrip=-1
@@ -152,11 +157,11 @@ function dialogue(){
  $('answers').firstElementChild.focus({preventScroll:true})
 }
 function respond(i){
- const finish=s.dialog?.at==='finish'
+ const finish=s.dialog?.at==='finish'||s.dialog?.at==='sprint'
  const album=s.dialog?.at==='picture'&&!s.photos.active()&&i===0
  if(i===-1)s.dialog=null
  else s.choose(i)
- if(finish){if(!s.race)shareLocation();resetCamera()}
+ if(finish){if(!s.race&&!s.goldRun)shareLocation();resetCamera()}
  if(s.dialog==null&&s.photos.active())resetCamera()
  dialogue()
  if(album)openAlbum()
@@ -376,7 +381,7 @@ function menu(id){
    }
  }
  if(id==='jobs'){
-   $('list').replaceChildren();$('journey').replaceChildren();$('stories').replaceChildren();$('ascent').replaceChildren()
+   $('sprints').replaceChildren();$('list').replaceChildren();$('journey').replaceChildren();$('stories').replaceChildren();$('ascent').replaceChildren()
    $('showGhost').checked=s.showGhost
    $('podium').replaceChildren()
    for(const v of fleet){
@@ -389,8 +394,16 @@ function menu(id){
    let total=0,done=0
    jobs.forEach((j,i)=>{
     if(records[i]){total+=j.cash;done++}
-    const badge=records[i]?'✓ '+(j.hill?'Meta':j.photos?'Álbum':records[i]+' s'):j.cash+' €'
-    const line=button(j.hill?'ascent':j.photos?'journey':j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,badge)
+    if(j.gold){
+      const option=button('sprints',j.title,()=>story(i,true),'',duration(j.gold))
+      option.dataset.gold=j.id
+      option.classList.toggle('won',records[i]<=j.gold)
+      if(records[i]<=j.gold)option.querySelector('b').textContent='✓ '+duration(records[i])
+    }
+    const mark=j.gold&&records[i]?(records[i]<=j.gold?'Oro · ':'')+duration(records[i]):records[i]+' s'
+    const badge=records[i]?'✓ '+(j.hill?'Meta':j.photos?'Álbum':mark):j.cash+' €'
+    const summary=j.time?j.intro+' Límite '+duration(j.time)+' · Oro '+duration(j.gold)+'.':j.intro
+    const line=button(j.hill?'ascent':j.photos?'journey':j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),summary,badge)
     line.dataset.mission=j.id
     line.classList.toggle('selected',s.job===i)
    })
@@ -450,18 +463,25 @@ function hud(){
  const warning=s.incidents.warning(s),detour=!j&&warning&&s.diversions.detour
  $('objective').classList.toggle('incident',!!warning)
  text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):warning?'Aviso de tráfico':'Benicàssim')
- $('lap').hidden=!race&&!detour
+ $('objective').classList.toggle('mission',!!j)
+ $('objective').classList.toggle('timed',!!j?.time)
+ $('lap').hidden=!race&&!detour&&!j?.time
+ if(j?.time){
+   const gold=j.gold-(s.t-s.began)
+   text('lap',s.goldRun?'Reto de oro · '+duration(s.timer):'Quedan '+duration(s.timer)+(gold>0?' · Oro '+duration(gold):''))
+ }
  if(detour)text('lap',detour.blocked?'GPS · Calle bloqueada':'GPS · Desvío'+(detour.extra>0?' · +'+detour.extra+' m':''))
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
- text('task',race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ text('task',s.readyToGo?'Acelera para empezar':race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
  const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
  text('speak',(taking?s.photos.near()?'Abrir cámara':'Ir al encuadre':start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
+ $('exit').hidden=!!s.readyToGo
  text('exit',taking?'Dejar':race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=taking?'Dejar el álbum y volver al coche':race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
- $('objective').hidden=!!s.lab||s.dialog?.at==='finish'||s.dialog?.at==='tour'||s.dialog?.at==='picture'
+ $('objective').hidden=!!s.lab||s.dialog?.at==='finish'||s.dialog?.at==='sprint'||s.dialog?.at==='tour'||s.dialog?.at==='picture'
  $('speed').hidden=!!room||!!taking
  $('hud').classList.toggle('inside',!!room)
  $('hud').classList.toggle('story',!!(j?.venue||s.entrance||taking))
@@ -472,7 +492,8 @@ function hud(){
  text('street',room?.place.label||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',room?room.place.title:zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
- text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
+ const cue=coarse&&s.hint==='Baja del coche · E'?'Toca «A pie»':s.hint
+ text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':cue||(s.hold?'Espera…':s.event))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  $('carKey').hidden=!!(s.lab||s.foot)
  text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
@@ -607,7 +628,7 @@ async function boot(){
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
- if(mission>=0)story(mission)
+ if(mission>=0)story(mission,params.get('reto')==='oro')
  else if(place)indoors(place)
  else if(params.get('suceso')==='averia')streetEvent()
  else if(params.get('suceso')==='desvio')diversionEvent()

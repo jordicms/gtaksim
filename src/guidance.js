@@ -1,28 +1,112 @@
-import {dist} from './geo.js'
+import {dist,move,diff,yaw as angle,clamp,segment} from './geo.js'
 
-const angle=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])
-const move=(p,a,d,r=0)=>[p[0]+Math.sin(a)*d+Math.cos(a)*r,p[1]-Math.cos(a)*d+Math.sin(a)*r]
+// Use the turning circle at the end of Ferrandis Salvador. The centre
+// line of the mapped octagon is too tight for the van. Bias the arc
+// slightly inland to clear the handrail and join both arms tangentially.
+const island=[-69.5,152.24],fork=[-75.3,161.5],radius=4.75
+const bearing=angle(island,fork),tangent=Math.acos(radius/dist(island,fork))
+const returning=move(fork,angle(fork,[-80.1,169.35]),0,1.51)
+const entry=bearing-tangent
+const exit=angle(island,returning)+Math.acos(radius/dist(island,returning))
+const span=2*Math.PI+entry-exit
+const circle=Array.from({length:35},(_,i)=>move(island,entry-span*i/34,radius))
+
+export function farcha(points){
+ const end=points.findIndex((p,i)=>i>1&&p[0]===fork[0]&&p[1]===fork[1]&&
+   points[i-1][0]===-72.3&&points[i-1][1]===153.5)
+ if(end<0)return points
+ let k=end-1
+ while(k>1&&dist(points[k-1],island)<6)k--
+ if(k>1&&points[k][0]!==-70.2)return points
+ // Past the tangent, drop the part of the arc already behind the car.
+ let start=0
+ if(k===1){
+   const swept=entry-angle(island,points[0])
+   const remaining=(swept+2*Math.PI)%(2*Math.PI)
+   if(remaining<=span+.35)start=Math.floor(remaining*34/span)+1
+ }
+ return [...points.slice(0,k),...circle.slice(start),returning,...points.slice(end+1)]
+}
+
+// Double-parked cars occupy the right side of the school approaches.
+// Ease left only on their own one-way street, never across an oncoming lane.
+export function schoolLine(q,schools,road){
+ for(const {p,yaw:a,e} of schools){
+   if(!e.r.one||road&&road!==e.r)continue
+   const x=q[0]-p[0],z=q[1]-p[1]
+   if(Math.abs(x)>39||Math.abs(z)>39)continue
+   const d=x*Math.cos(a)+z*Math.sin(a)
+   const k=clamp((39-dist(p,q))/13,0,1)
+   if(!k||Math.abs(d)>=1.17)continue
+   return move(q,a,0,(-1.04-d)*k)
+ }
+ return q
+}
+export function schoolRoute(points,schools,car,clear){
+ return points.map((q,i)=>{
+   const p=i?schoolLine(q,schools):q
+   return p!==q&&clear(p,car.size[1]+.16)?p:q
+ })
+}
+
+// Some junctions have a 3–5 m link along an otherwise straight approach.
+// Reserve enough space for the arc on both sides of sharp turns.
+function approaches(path,wanted,clear,r){
+ for(let i=1;i<path.length-1;i++){
+   const p=path[i],a=angle(path[i-1],p),b=angle(p,path[i+1])
+   const turn=Math.abs(diff(a,b))
+   if(turn<1.75||turn>2.32)continue
+   const need=wanted*Math.tan(turn/2)/.88
+   for(const side of [-1,1]){
+     while(i+2*side>=0&&i+2*side<path.length&&dist(p,path[i+side])<need){
+       const q=path[i+side*2],v=path[i+side]
+       if(segment(...v,p,q).d>.38||!visible(p,q,x=>clear(x,r)))break
+       path.splice(i+side,1)
+       if(side===-1)i--
+     }
+   }
+ }
+}
 
 // Smooth the square corners of a street graph without cutting across a
 // building or an occupied bay. The line remains a guide, not an autopilot.
 export function bends(points,car,clear){
  const path=points.filter((p,i)=>!i||dist(p,points[i-1])>.05)
  if(path.length<3)return points
- const out=[path[0]]
- for(let i=1;i<path.length-1;i++){
-   const u=path[i-1],p=path[i],q=path[i+1]
-   const a=angle(u,p),delta=angle(p,q)-a
+ const out=[path[0]],wanted=1/car.lock+.32
+ approaches(path,wanted,clear,car.size[1]+.16)
+ // A short link may belong to two bends. Allocate the tangent lengths
+ // together so the second arc cannot start behind the end of the first.
+ const turns=path.map((p,i)=>{
+   if(!i||i===path.length-1)return null
+   const u=path[i-1],q=path[i+1],a=angle(u,p),delta=angle(p,q)-a
    const turn=Math.atan2(Math.sin(delta),Math.cos(delta))
-   const radius=1/car.lock+.32,offset=radius*Math.tan(Math.abs(turn)/2)
-   if(Math.abs(turn)<.37||offset>Math.min(dist(u,p),dist(p,q))*.68){
-     out.push(p);continue
+   const offset=wanted*Math.tan(Math.abs(turn)/2)
+   if(Math.abs(turn)<.37||offset>Math.min(dist(u,p),dist(p,q))*(Math.abs(turn)>1.75?.88:.68))return null
+   return {a,turn,offset}
+ })
+ for(let i=1;i<path.length-1;i++){
+   const p=path[i]
+   if(!turns[i]){out.push(p);continue}
+   const {a,turn,offset}=turns[i]
+   const share=j=>turns[j]?dist(p,path[j])*.97/(offset+turns[j].offset):1
+   const scale=Math.min(1,share(i-1),share(i+1))
+   const side=Math.sign(turn),radius=wanted*scale
+   const margin=car.size[1]+.37
+   function arcAt(r){
+     const c=move(p,a,-offset*r/wanted,r*side)
+     const n=Math.ceil(Math.abs(turn)*r/.58)
+     return Array.from({length:n+1},(_,j)=>move(c,a+j/n*turn,0,-r*side))
    }
-   const side=Math.sign(turn)
-   const c=move(p,a,-offset,radius*side)
-   const n=Math.ceil(Math.abs(turn)*radius/.58)
-   const arc=Array.from({length:n+1},(_,j)=>move(c,a+j/n*turn,0,-radius*side))
-   if(arc.every(p=>clear(p,car.size[1]+.16)))out.push(...arc)
-   else out.push(p)
+   let arc=arcAt(radius)
+   // At a tight corner a comfortable radius cuts too close to the
+   // inside kerb. Try full lock before giving up on rounding the turn.
+   if(!arc.every(q=>clear(q,margin))){
+     const narrow=arcAt(Math.min(radius,1/car.lock))
+     if(narrow.every(q=>clear(q,car.size[1]+.26)))arc=narrow
+     else if(!arc.every(q=>clear(q,car.size[1]+.16))){out.push(p);continue}
+   }
+   out.push(...arc)
  }
  out.push(path.at(-1))
  return out

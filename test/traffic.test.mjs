@@ -11,6 +11,18 @@ const data=JSON.parse(read('data/benicassim.json'))
 data.street=survey(data)
 const link=(v,p,a,w=4.4)=>({seed:.1,p,v:6,a,e:{r:{w}},from:{p},to:v})
 
+test('El segundo coche no se salta la cola en un cruce por llegar más rápido ni tras agotar el primer turno',()=>{
+ const node={p:[0,0],junction:true},from={p:[0,15]}
+ const lead={...link(node,[0,6.6],0),v:0,from}
+ const next={...link(node,[0,12.4],0),v:12,from}
+ const queue=[next,lead]
+ priorities(queue,0)
+ assert.ok(lead.claim.granted&&!next.claim.granted)
+ priorities(queue,8)
+ assert.ok(!lead.claim.granted&&!next.claim.granted)
+ priorities(queue,10)
+ assert.ok(lead.claim.granted&&!next.claim.granted)
+})
 test('Dos nodos de la Comba comparten el turno hasta que sale la trasera',()=>{
  const s=simulation(data)
  const find=(x,z)=>s.net.main.find(n=>n.p[0]===x&&n.p[1]===z)

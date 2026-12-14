@@ -153,7 +153,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    lights.v=v
    lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
-   lights.flash=Math.sin(s.t*6)>0?(v.waiting||v.damage>.6?4:(v.blink||0)*3.4):0
+   lights.flash=Math.sin(s.t*6)>0?(v.waiting||s.t<v.schoolUntil||v.damage>.6?4:(v.blink||0)*3.4):0
    if(d>range+(nearby.has(v)?6:0)){
      nearby.delete(v)
      return model.far(matrix,color,0,0,lights)

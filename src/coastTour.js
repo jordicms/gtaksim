@@ -1,8 +1,7 @@
 import {visits} from './visits.js'
-import {dist,segment} from './geo.js'
-import {diff,yaw,move} from './sim.js'
-import {walkLine,arrivalPath} from './torreon.js'
-import {coastalRoute} from './coastRoute.js'
+import {dist,segment,diff,yaw,move} from './geo.js'
+import {itinerary} from './coastRoute.js'
+export {itinerary} from './coastRoute.js'
 import {ahead,steer} from './pursuit.js'
 
 // Labels are picked along the same northbound path used for steering.
@@ -55,17 +54,6 @@ export function scenicAngle(p,heading){
  return 0
 }
 
-export function itinerary(map){
- const road=coastalRoute(map).path
- const a=yaw(road.at(-2),road.at(-1)),end=road.at(-1)
- // Pull into the space beyond the last angled parking bay. The walk
- // skirts the roundabout and joins the promenade on the seaward side.
- const p=(d,x=0)=>move(end,a,d,x)
- const car=[...road.slice(0,-6),p(-24),p(-20,.54),p(-16,1.9),p(-12,3.54),p(-9,4.14),p(-5,4.23)]
- const foot=[p(-5,6.41),...arrivalPath,
-   ...walkLine(map).reverse().slice(1),[-21.74,-1671.8],[-14,-1671.7]]
- return {car,foot}
-}
 const manual=keys=>keys.up||keys.down||keys.right||keys.left||keys.brake
 
 export function startTour(s,map,walk=false,continuing=false){

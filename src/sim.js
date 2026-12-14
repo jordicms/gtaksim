@@ -1,12 +1,14 @@
 import {navigator as roadNavigator} from './navigation.js'
 import {diversions} from './diversions.js'
+import {towerWalk} from './towerWalk.js'
 import {freePhysics} from './freePhysics.js'
 import {incidents} from './incidents.js'
 import {bypass} from './bypass.js'
+import {giveWay} from './giveWay.js'
 import {crossSection,isPromenade,roadMesh} from './heliopolis.js'
-import {markJunctions,priorities,following,exitLink} from './traffic.js'
+import {markJunctions,priorities,following,sweptClear,exitLink,onCircle} from './traffic.js'
 import {ascent,uphill,timeLabel,splitLabel} from './hill.js'
-import {bends} from './guidance.js'
+import {bends,farcha,schoolLine,schoolRoute} from './guidance.js'
 import {album,photos} from './photos.js'
 import {culture} from './culture.js'
 import {stages,venue} from './venues.js'
@@ -16,15 +18,13 @@ import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
-import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
+import {diff,yaw,move,elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
 import {bayWidth} from './town.js'
 import {centreLane} from './streets.js'
 import {onAvenue,inlandWalk} from './terrers.js'
 import {visits} from './visits.js'
 export const {sin,cos,PI}=Math
-export const diff=(a,b)=>Math.atan2(sin(a-b),cos(a-b))
-export const yaw=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])
-export const move=(p,a,d,r=0)=>[p[0]+sin(a)*d+cos(a)*r,p[1]-cos(a)*d+sin(a)*r]
+export {diff,yaw,move}
 export const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
 export const hhmm=m=>[Math.floor(m/60)%24,Math.floor(m%60)].map(n=>String(n).padStart(2,'0')).join(':')
 export function rhythm(m){
@@ -60,6 +60,23 @@ export function network(map,blocked){
   }
  }
  markJunctions(vertices.values())
+ // Terminal service accesses are often split into several graph links.
+ // Keep through traffic out of short dead ends and entrances whose end
+ // lies inside a solid building. Longer open approaches remain usable.
+ for(const e of edges){
+   if(e.r.one||e.r.kind!=='service'||e.r.w>4.6)continue
+   const dead=e.from.links.length===1?e.from:e.to.links.length===1?e.to:null
+   if(!dead)continue
+   e.turnout=true
+   let length=e.l,prev=e,node=dead===e.from?e.to:e.from
+   const spur=[]
+   while(!node.junction&&node.links.length===2){
+     const link=node.links.find(l=>l.e!==prev)
+     if(!link||link.e.r!==e.r)break
+     prev=link.e;node=link.next;spur.push(prev);length+=prev.l
+   }
+   if(spur.length&&(length<=32||blocked(...dead.p,.9)))for(const part of spur)part.turnout=true
+ }
  // Only offer routes in the mutually reachable network. One-way dead ends
  // are still drawn, but never used for mandatory deliveries.
  const root=edges.reduce((a,b)=>dist(a.from.p,[-970,-245])<dist(b.from.p,[-970,-245])?a:b).from
@@ -94,10 +111,10 @@ export function network(map,blocked){
 }
 export const jobs=[
  {id:'maleta',title:'La maleta perdida',intro:'Una turista ha perdido su maleta. Pregunta en la rotonda del Torreón y llévasela al Voramar.',cash:120,clock:5*1440+18*60+32,start:9,steps:[[13,'Para en la rotonda del Torreón'],[1,'Recoge la maleta en L’Almadrava'],[2,'Entrega la maleta en el Voramar']]},
- {id:'timbre',title:'El timbre de las nueve',intro:'Dos mochilas, dos centros y media ciudad en doble fila. Para en las dos entradas.',cash:240,clock:8*60+20,start:6,time:240,steps:[[5,'Para en la guardería Doloretes'],[4,'Para en el CEIP Santa Àgueda']]},
+ {id:'timbre',title:'El timbre de las nueve',intro:'Dos mochilas, dos centros y media ciudad en doble fila. Para en las dos entradas.',cash:240,clock:8*60+20,start:6,time:480,gold:240,steps:[[5,'Para en la guardería Doloretes'],[4,'Para en el CEIP Santa Àgueda']]},
  {id:'ultimo-pase',title:'Último pase',intro:'El DJ llega en tren. Recógelo y reparte su equipo entre los dos bares.',cash:260,clock:4*1440+22*60+20,start:7,steps:[[6,'Recoge al DJ en la estación'],[12,'Deja los platos en Els Dolors'],[3,'Lleva al DJ a Sant Tomàs']]},
- {id:'punta',title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
- {id:'torre',title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
+ {id:'punta',title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:720,gold:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
+ {id:'torre',tower:true,title:'Postales de la torre',intro:'Baja del coche en Farcha y cruza el puente. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Cruza el puente de Farcha y ve al parque',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
  ...stages,uphill,album
 ]
 export function simulation(map,notify=()=>{},records={},garage={}){
@@ -112,6 +129,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const net=network(map,blocked)
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
+ const schools=[4,5,8].map(i=>stops[i])
+ const schoolBays=new Map(schools.map(stop=>{
+   // Keep the side street into Doloretes open to turning traffic.
+   const before=move(stop.p,stop.yaw,-14)
+   const junction=net.nearby(before).some(e=>e.from.junction&&dist(e.from.p,before)<6.6)
+   return [stop,junction?[-1,1,2,3]:[-2,-1,1,2]]
+ }))
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
  const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
@@ -165,7 +189,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function target(goal,guide){
   s.hint=null;s.goal=goal;s.hold=0;s.diversions.detour=null
   if(goal&&!guide){
-    guide=net.gps(goal,s.diversions,path=>bends(path,s.vehicle,safe))
+    guide=net.gps(goal,s.diversions,path=>{
+      const route=bends(farcha(path),s.vehicle,safe)
+      return s.rhythm?.school&&!s.foot?schoolRoute(route,schools,s.vehicle,safe):route
+    })
   }
   s.guide=guide||null;s.route=goal?guide(player()):[]
  }
@@ -228,6 +255,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   return !!bartolo&&!s.lab&&s.job===-1&&!s.goal&&!s.foot&&Math.abs(s.speed)<.5&&
     Math.hypot(s.car[0]-bartolo.x,s.car[1]-bartolo.z)<26
  }
+ let tower
  function stage(){
   const job=jobs[s.job],task=s.culture.active()
   if(task)return s.culture.direct(task,target)
@@ -236,9 +264,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   let point=stops[id]
   if(walk){
    point={...point,p:walk}
-   target(point)
-   s.guide=p=>p[1]<16&&p[0]<7?[p,[-11,-2],[-10,18],walk]:[p,walk]
-   s.route=s.guide(player())
+   target(point,tower.route(walk))
    return
   }
   target(point)
@@ -259,7 +285,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.dialog=null
    d.resolve?.(i)
  }
- function start(i){
+ function start(i,challenge=false){
   const j=jobs[i]
   let profile
   if(j.hill){
@@ -267,12 +293,17 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(!profile)return notify('La pista del Bartolo no está disponible')
   }
   s.race=null;s.entrance=null;target(null)
-  s.job=i;s.step=0;s.time=j.clock;s.timer=j.time||null;s.began=s.t
+  s.goldRun=!!j.gold&&challenge===true;s.readyToGo=s.goldRun
+  s.job=i;s.step=0;s.time=j.clock;s.timer=s.goldRun?j.gold:j.time||null;s.began=s.t
   if(j.hill){
     travel(20)
     s.race=ascent(s,profile,repair,target,notify,finishAscent)
     s.race.reset()
     return
+  }
+  if(j.tower){
+    tower??=towerWalk(map,s,j.steps[0][3])
+    tower.park();stage();return
   }
   if(j.photos)return s.photos.jump()
   if(j.venue)s.culture.visit(venue(j.venue))
@@ -283,9 +314,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.photos.close();s.tour=null;s.race=null;s.entrance=null
   endTrial()
   if(id!=null)s.culture.leave()
+  s.goldRun=s.readyToGo=false
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
+  if(s.readyToGo)return notify('Acelera para iniciar el reto')
   if(s.tour)return s.tour.cancel()
   if(s.photos.active()){free();return rescue()}
   if(s.race)return notify('Elige Paseo libre en Misiones para dejar la subida')
@@ -295,7 +328,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.foot=null;s.angle=s.parkAngle;s.speed=0;s.speaker=null
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
-   const positions=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r))
+   const postcards=jobs[s.job]?.tower
+   const positions=(postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
    const step=s.culture.active()
    if(step){
      const dest=venue(step[2]).door
@@ -305,12 +339,18 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.physics.clear();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
    if(step)s.angle=yaw(p,venue(step[2]).door)
+   if(postcards){
+     stage()
+     const ahead=s.route.find(q=>dist(q,p)>2)
+     if(ahead)s.angle=yaw(p,ahead)
+   }
   }
   if(s.culture.active())stage()
  }
  function rescue(){
   s.tour?.cancel()
   if(s.photos.active())return s.photos.jump()
+  if(jobs[s.job]?.tower){tower.park();stage();return}
   if(s.race)return s.race.reset()
   s.culture.leave()
   const a=net.snap(s.car,true,true)
@@ -324,15 +364,26 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.culture.active())stage()
   notify('Coche reparado · De vuelta a la calzada')
  }
+ function sprintEnd(i,time,prize){
+  const j=jobs[i]
+  s.speed=s.skid=s.yawKick=s.steer=0
+  s.dialog={at:'sprint',role:j.title+' · '+s.vehicle.name,name:time?'Medalla de oro':'Tiempo agotado',
+    line:(time?'Tu tiempo · '+time+' s'+(prize?' · +'+j.cash+' €':''):'Objetivo · '+j.gold+' s')+
+      (s.records[i]?' · Mejor marca '+s.records[i]+' s':''),
+    options:['Repetir reto','Paseo libre'],resolve:n=>{if(n===0)start(i,true)}}
+ }
  function advanceJob(){
   const job=jobs[s.job]
   if(++s.step<job.steps.length){
     stage()
     notify(s.culture.instruction()||job.steps[s.step][1])
   }else{
-    const time=Math.max(1,Math.ceil(s.t-s.began)),fresh=!records[s.job]
+    const time=Math.max(1,Math.ceil(s.t-s.began-1e-8)),fresh=!records[s.job]
     records[s.job]=Math.min(records[s.job]||Infinity,time)
-    free();notify((fresh?'+'+job.cash+' €  ·  ':'')+job.title+'  ✓  '+time+' s',true)
+    const medal=time<=job.gold?' · Oro':''
+    const challenge=s.goldRun,i=s.job
+    free();notify((fresh?'+'+job.cash+' €  ·  ':'')+job.title+'  ✓  '+time+' s'+medal,true)
+    if(challenge)sprintEnd(i,time,fresh)
   }
  }
  function finish(dt){
@@ -345,6 +396,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.job<0){if(gap<12){free();notify('Has llegado al destino')}return}
   const job=jobs[s.job],step=job.steps[s.step]
   if(job.photos)return
+  if(s.timer!=null&&(s.timer-=dt)<-1e-8){
+    const i=s.job,challenge=s.goldRun
+    free()
+    if(challenge)sprintEnd(i)
+    else notify('Tiempo agotado · Reintenta desde Misiones')
+    return
+  }
   if(job.venue){
    const drive=step[0]==='drive'
    if(s.foot||!drive){
@@ -356,12 +414,16 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(s.hold>.65)advanceJob()
    return
   }
-  const close=gap<(step[3]?4:step[2]?18:9)
+  // Finish the approach on the northbound arm before the GPS looks
+  // for the next checkpoint. Farther away it can snap to the return lane.
+  const close=gap<(step[3]?4:step[2]?step[0]===13?4:18:9)
   s.hint=close?(step[3]&&!s.foot?'Baja del coche · E':!step[3]&&s.foot?'Sube al coche · E':!step[2]&&Math.abs(s.speed)>2?'Frena dentro del círculo':''):null
+  if(job.tower&&!s.foot)s.hint='Baja del coche · E'
+  if(job.id==='maleta'&&s.step===2&&!s.foot&&dist(s.car,stops[1].p)<14&&cos(s.angle-stops[1].yaw)>0)
+    s.hint='Da la vuelta en la explanada'
   if(close&&!s.hint)s.hold+=dt
   else s.hold=0
   if(s.hold>(step[2]?0:.65))advanceJob()
-  else if(s.timer!=null&&(s.timer-=dt)<=0){free();notify('Tiempo agotado · Reintenta desde Misiones')}
  }
  function drive(dt,keys){
   const accel=Number(!!keys.up)-Number(!!keys.down),turn=Number(!!keys.right)-Number(!!keys.left)
@@ -416,7 +478,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.skid=s.yawKick=s.speed=0
   }else{s.car=q;s.angle=a}
  }
- function lane(e){return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)}
+ function lane(e){
+   // The southbound arm at Farcha joins the right lane of the avenue.
+   // Aiming at the middle of the fork traps both streams nose to nose.
+   if(e.r.id===378023310)return 1.16
+   if(e.r.id===24842277)return .76
+   return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
+ }
  function sidewalk(e,from){
    if(inland?.terrers&&onAvenue(e.r.id,e.from.p,e.to.p)){
      const z=(e.from.p[1]+e.to.p[1])*.5
@@ -438,10 +506,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function spawn(near,foot=false){
   const e=near[Math.floor(rng()*near.length)]
-  if(!e)return
+  if(!e||!foot&&(e.turnout||onCircle(e.r.id)))return
   const flip=!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e)
-  const p=move(from.p,a,rng()*e.l,offset)
+  let p=move(from.p,a,rng()*e.l,offset)
+  if(!foot&&s.rhythm.school)p=schoolLine(p,schools,e.r)
   if(dist(p,player())<(foot?10:34)||!foot&&dist(p,s.car)<17+Math.abs(s.speed)*.93||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
   if(!foot&&(from.junction&&dist(p,from.p)<6.6||to.junction&&dist(p,to.p)<6.6))return
@@ -449,7 +518,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   group.push({p,a,from,to,e,offset,seed:rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
  function population(dt){
-  const p=player(),r=s.rhythm,school=r.school&&[4,5,8].some(i=>dist(stops[i].p,p)<170)
+  const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
@@ -460,10 +529,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.incidents.update(s,p,school)
   s.diversions.refresh()
   if(!s.lab&&school&&s.traffic.length<38){
-   for(const i of [4,5,8]){
-    const stop=stops[i]
+   for(const stop of schools){
     if(dist(stop.p,p)>145)continue
-    for(const slot of [-2,-1,1,2]){
+    for(const slot of schoolBays.get(stop)){
      const q=move(stop.p,stop.yaw,slot*7,stop.e.r.w/2-.65)
      if(!safe(q,1)||dist(q,s.car)<5||s.traffic.some(v=>dist(v.p,q)<5))continue
      s.traffic.push({p:q,a:stop.yaw,seed:rng(),waiting:true,v:0})
@@ -472,7 +540,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   s.people=s.people.filter(v=>dist(v.p,p)<195)
   for(let i=0;!s.lab&&i<10;i++){
-   if(s.traffic.length<trafficLimit)spawn(list)
+   if(!s.goldRun&&s.traffic.length<trafficLimit)spawn(list)
    if(s.people.length<walkerLimit)spawn(list,true)
   }
   if(s.crossers.length){
@@ -502,16 +570,28 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
+   if(!walk&&v.backing&&(v.slide||v.damage>=1||v.reroute))v.backing=null
    if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
+   if(!walk&&!s.lab&&giveWay(v,s,dt,walkers))continue
    if(v.reroute){
      v.reroute=false;v.pass=v.diversion=null;v.blink=0
      const {e,yaw:a}=net.snap(v.p)
      const flip=!e.r.one&&cos(v.a-a)<0
      v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e)
    }
+   const schoolLane=!walk&&r.school
    let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
+   if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    if(dist(v.p,aim)<.72||v.pass&&segment(...v.p,v.from.p,v.to.p).t>=.995){
     let choices=v.to.links.filter(l=>l.next!==v.from)
+    if(!walk&&choices.length>1){
+      if(choices.some(l=>l.e.turnout)&&choices.some(l=>!l.e.turnout))choices=choices.filter(l=>!l.e.turnout)
+      // A turning circle has no through road. Leave on the first pass
+      // and continue south, instead of randomly taking another lap.
+      const id=v.e.r.id===169409378?378023310:v.e.r.id===378023310?24842276:null
+      const exit=id&&choices.find(l=>l.e.r.id===id)
+      if(exit)choices=[exit]
+    }
     if(!choices.length)choices=v.to.links
     if(!choices.length){v.p=[9999,9999];continue}
     const choose=(list,rand)=>exitLink(v,list,s.traffic,rand,obstacles)
@@ -519,25 +599,42 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(v.claim?.node===v.to)v.claim.passed=true
     v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
+    if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    }
    if(!walk&&v.from.junction&&dist(v.p,v.from.p)<4.5&&v.e.l>6.1){
      // Settle on the outgoing lane before aiming at the far end of the edge.
      const along=segment(...v.p,v.from.p,v.to.p).t*v.e.l
      aim=move(v.from.p,yaw(v.from.p,v.to.p),Math.min(v.e.l,along+3.45),v.offset)
+     if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    }
    if(!walk&&!s.lab){
      aim=bypass(v,s,obstacles,walkers)||aim
      if(v.diversion||v.destination)s.diversions.signal(v)
    }
-   const a=yaw(v.p,aim)
+   const a=yaw(v.p,aim),before=v.a
    v.a+=diff(a,v.a)*Math.min(1,dt*6)
    let speed=v.pace,remaining=Infinity
    if(!walk){
-    if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
+    if(r.school){
+      // A single short stop at the entrance. Drivers on a parallel
+      // street slow down in the school zone without stopping at random.
+      let nearest=Infinity,gate
+      for(const stop of schools){
+        const d=dist(v.p,stop.p)
+        if(d<nearest){nearest=d;gate=stop}
+      }
+      if(nearest<110){
+        if(nearest<6&&v.e?.r===gate.e.r&&v.seed<.23&&v.schoolStop!==gate){
+          v.schoolStop=gate;v.schoolUntil=s.t+3+v.seed*8
+        }
+        speed=s.t<v.schoolUntil?0:2.35+(v.pace-2.35)*clamp((nearest-26)/84,0,1)
+      }else v.schoolStop=null
+    }
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
     remaining=street?street.yieldDistance(v,walkers):Math.min(stopDistance(lights,v,s.t),inland?.yieldDistance?.(v,walkers)??Infinity)
     remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity)
     if(v.pass)speed=Math.min(speed,5.6)
+    if(v.e?.r.id===169409378)speed=Math.min(speed,4.4)
     speed=Math.min(speed,Math.sqrt(9*remaining))
     if(v.claim?.distance<8&&v.claim.node.links.length>1)speed=Math.min(speed,8.5)
     speed=following(v,a,s,speed)
@@ -549,6 +646,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(v.v<.002&&!speed)v.v=0
    const q=move(v.p,v.recover?v.a:a,dt*v.v)
    if(v.recover)v.recover=Math.max(0,v.recover-dt)
+   if(!walk&&!s.lab&&(v.v>.001||Math.abs(v.a-before)>.0001)){
+     if(!sweptClear(v,before,q,s.traffic)){v.a=before;v.v=0;v.braking=true;continue}
+   }
    if(safe(q,walk?.25:.84)){
      v.travelled=(v.travelled||0)+dt*v.v
      v.p=q
@@ -560,6 +660,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  let refresh=0
  function tick(dt,keys={}){
+  if(s.readyToGo){
+    if(!keys.up&&!keys.down)return
+    s.readyToGo=false;s.began=s.t
+  }
   if(!s.dialog&&!s.photos.lens&&!s.physics.advance(dt,keys,simulate))advance(s,dt,keys,simulate)
  }
  function simulate(dt,keys){
@@ -571,7 +675,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   if(s.tour)keys=s.tour.input(dt,keys)
-  s.t+=dt;s.time=(s.time+dt*(s.tour?s.tour.paused?0:.8:s.job<0?1.6:s.job===1?.16:.32))%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
+  const clock=s.tour?s.tour.paused?0:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
+  s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0
   if(update){

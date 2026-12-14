@@ -1,6 +1,9 @@
 import {desertProfile} from './desert.js'
 import {suspended,underMirador} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
+export const diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b))
+export const yaw=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])
+export const move=(p,a,d,r=0)=>[p[0]+Math.sin(a)*d+Math.cos(a)*r,p[1]-Math.cos(a)*d+Math.sin(a)*r]
 export const bearing = 49*Math.PI/180
 export function project({lat,lon}){
   const n=(lat-40.04734)*111036, e=(lon-.06961)*85335

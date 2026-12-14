@@ -1,5 +1,5 @@
 import {dist,segment} from './geo.js'
-import {body} from './contact.js'
+import {body,overlap} from './contact.js'
 
 // Nodes are split every 18 m for the navigator. An intermediate waypoint
 // on a curve or a straight is not an intersection.
@@ -26,7 +26,7 @@ export function markJunctions(nodes){
 function nextIntersection(v){
  let from=v.from,node=v.to,d=dist(v.p,node.p)
  for(let i=0;i<8&&d<21;i++){
-   if(node.junction)return {node,d}
+   if(node.junction)return {node,d,approach:from}
    const edge=node.links.find(link=>link.next!==from)
    if(!edge)break
    from=node;node=edge.next;d+=edge.e.l
@@ -48,7 +48,7 @@ export function priorities(group,now,state){
  const requests=new Map(),busy=new Set()
  for(const v of group){
    v.stopAt=Infinity
-   if(!v.to||v.trial||v.waiting||v.slide||v.damage>=1){v.claim=null;continue}
+   if(!v.to||v.trial||v.waiting||v.slide||v.backing||v.damage>=1){v.claim=null;continue}
    const prev=v.claim
    if(prev?.granted&&prev.passed){
      const area=prev.node.conflict
@@ -62,7 +62,7 @@ export function priorities(group,now,state){
    if(!next){v.claim=null;continue}
    const {node,d}=next
    const c=v.claim=v.claim?.node===node?v.claim:{node,since:now,granted:false}
-   c.distance=d
+   c.distance=d;c.approach=next.approach
    c.player=approachesPlayer(v,node,d,state)
    if(c.player)c.granted=false
    if(c.granted&&now-c.grantedAt>7&&v.v<.33){
@@ -79,6 +79,9 @@ export function priorities(group,now,state){
      for(const v of cars){
        const c=v.claim
        if(c.player||c.distance>12.5||c.defer>now)continue
+       // The next car in a queue may have more speed or a longer wait.
+       // Give the crossing to the head of its lane, even after a timeout.
+       if(cars.some(u=>u.claim.node===c.node&&u.claim.approach===c.approach&&u.claim.distance<c.distance))continue
        const priority=(v.e.r.w>=6.2?.48:0)+(v.e.r.kind==='primary'?.58:0)
        const cost=c.distance/Math.max(3.1,v.v)-priority-Math.min(6,(now-c.since)*.61)
        if(cost<score){score=cost;first=v}
@@ -87,6 +90,24 @@ export function priorities(group,now,state){
    }
    for(const v of cars)if(!v.claim.granted)v.stopAt=Math.max(0,v.claim.distance-6.5)
  }
+ turningCircle(group,state)
+}
+
+// Farcha ends at a very small one-way turning circle. Its approach,
+// ring and exit are a single manoeuvre. Queue upstream of the fork
+// until the previous driver has joined the southbound lane.
+export const onCircle=id=>id===441637358||id===169409378||id===378023310
+function turningCircle(group,state){
+ const incoming=v=>v.e?.r.id===24842276&&v.to?.p[1]===161.5
+ if(!group.some(v=>onCircle(v.e?.r.id)||incoming(v)))return
+ let busy=state?.car&&dist(state.car,[-68.93,151.88])<11.5
+ for(const v of group){
+   if(onCircle(v.e?.r.id)){
+     busy=true
+     v.stopAt=Infinity
+   }else if(v.e?.r.id===24842276&&v.from?.p[1]===161.5&&dist(v.p,v.from.p)<5.4)busy=true
+ }
+ if(busy)for(const v of group)if(incoming(v))v.stopAt=Math.min(v.stopAt,Math.max(0,dist(v.p,v.to.p)-7.2))
 }
 
 // Use the orientation and the beam of both cars. Two opposite lanes
@@ -122,6 +143,23 @@ export function following(v,heading,state,limit){
  return limit
 }
 
+// Traffic drivers normally brake before contact. On a tight bend the
+// nose can sweep an adjacent lane even at a standstill. Check rotation
+// and translation together, allowing any existing overlap to decrease.
+export function sweptClear(v,before,q,group){
+ const shape=body(v)
+ for(const u of group){
+   if(u===v||u.slide)continue
+   const x=u.p[0]-q[0],z=u.p[1]-q[1]
+   if(x*x+z*z>28)continue
+   const candidate=overlap(q,v.a,u,shape)
+   if(!candidate)continue
+   const previous=overlap(v.p,before,u,shape)
+   if(!previous||candidate.depth>=previous.depth)return false
+ }
+ return true
+}
+
 // Trace an exit up to the following junction instead of treating each
 // 18 m waypoint as a separate street. Check the actual side of the road.
 function openExit(v,choice,obstacles){
@@ -149,6 +187,28 @@ export function exitLink(v,choices,group,rng,blocked=[]){
  const obstacles=new Set(blocked)
  for(const u of group)if(u.waiting||u.damage>=1||u.held>3||u.slide)obstacles.add(u)
  const options=obstacles.size?choices.filter(link=>openExit(v,link,obstacles)):choices
- const list=options.length?options:choices
+ // At an acute fork, a turn of more than 135° swings the car back
+ // across its own queue. Keep a through route when one is open.
+ let list=options.length?options:choices
+ // A turn into a narrow street occupies both lanes until the car
+ // straightens. If there is a queue at the mouth, prefer another exit.
+ if(list.length>1){
+   const open=list.filter(({e,next})=>{
+     if(!e||e.r.one||e.r.w>=5.4)return true
+     const [x,z]=v.to.p,dx=next.p[0]-x,dz=next.p[1]-z
+     return !group.some(u=>u!==v&&u.e?.r===e.r&&dist(u.p,v.to.p)<10&&
+       dx*Math.sin(u.a)-dz*Math.cos(u.a)<-.65*e.l)
+   })
+   if(open.length)list=open
+ }
+ if(v.from&&list.length>1){
+   const [x,z]=v.to.p,dx=x-v.from.p[0],dz=z-v.from.p[1]
+   const limit=-Math.SQRT1_2*Math.hypot(dx,dz)
+   const forward=list.filter(({next:{p}})=>{
+     const u=p[0]-x,w=p[1]-z
+     return dx*u+dz*w>=limit*Math.hypot(u,w)
+   })
+   if(forward.length)return forward[Math.floor(rng()*forward.length)]
+ }
  return list[Math.floor(rng()*list.length)]
 }

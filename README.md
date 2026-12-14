@@ -19,6 +19,19 @@
 - **T → Ciudad** abre la [estación](https://jordicms.github.io/gtaksim/index.html?interior=estacion), el [teatro](https://jordicms.github.io/gtaksim/index.html?interior=teatre) y el [Moll](https://jordicms.github.io/gtaksim/index.html?interior=moll). Toca el nombre para entrar directamente o **GPS** para ir desde tu posición. La ruta sigue la calzada al volante y termina en la puerta cuando te bajas. Cada actividad da un sello también en paseo libre. Las salas, los personajes y los encargos son ficticios.
 - **C** cambia de cámara y **V** abre o cierra la vista del conductor. Arrastra para mirar alrededor. **I** acerca la cámara al coche parado y **K** guarda una captura de la escena 3D.
 
+### Retos de oro
+
+Los encargos **El timbre de las nueve** y **De punta a punta** tienen dos formas de jugar. En la misión normal hay tráfico y el reloj arranca al entrar. El panel indica cuánto queda para terminar y, mientras aún sea posible, cuánto queda para conseguir el oro.
+
+| Encargo | Misión con tráfico | Reto de oro |
+|---|---|---|
+| El timbre de las nueve | [8 min](https://jordicms.github.io/gtaksim/index.html?mision=timbre) | [4 min](https://jordicms.github.io/gtaksim/index.html?mision=timbre&reto=oro) |
+| De punta a punta | [12 min](https://jordicms.github.io/gtaksim/index.html?mision=punta) | [5 min 40 s](https://jordicms.github.io/gtaksim/index.html?mision=punta&reto=oro) |
+
+En **Esc → Misiones → Retos de oro** puedes elegir coche con **L** antes de arrancar. La cuenta atrás empieza cuando aceleras hacia delante o hacia atrás. Se retiran los coches en circulación y se mantienen las plazas ocupadas, los peatones y la doble fila de los colegios. La meta y el final del tiempo permiten repetir el intento o volver al paseo libre. Se conserva la mejor marca de las dos modalidades y el premio se cobra una sola vez. Las marcas anteriores que ya alcanzaban el tiempo de oro reciben la medalla.
+
+En [La maleta perdida](https://jordicms.github.io/gtaksim/index.html?mision=maleta) tendrás que dar la vuelta en la explanada de L’Almadrava. En [Último pase](https://jordicms.github.io/gtaksim/index.html?mision=ultimo-pase) detente al recoger al DJ y en los locales. [Postales de la torre](https://jordicms.github.io/gtaksim/index.html?mision=torre) empieza con el coche aparcado al sur del barranco de Farcha. Pulsa **E** o toca **A pie** para cruzar por la pasarela. Si necesitas volver al coche, **R** conserva el objetivo pendiente.
+
 ### Garaje
 
 Detén el coche y pulsa **L** o toca el nombre sobre el velocímetro. También puedes cambiarlo a pie junto al vehículo, si hay espacio suficiente. Arrastra la maqueta para girarla y elige una de las ocho pinturas. El navegador recuerda el modelo y el color de cada coche. El parámetro `coche` de un enlace permite probar otro modelo. La prueba de impactos de Mohino conserva el GT de serie.
@@ -256,6 +269,8 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - `npm run paseo` comprueba en Chrome los mandos de la ruta guiada y el regreso al paseo libre. Incluye la vista cenital y el HTML sin red. Con `npm run paseo -- --completo --rondas=2` recorre dos veces la ruta en Alta y Eco, con Rapier en el coche y corriendo a pie. El ensayo dura unos 43 minutos a velocidad real. Puedes elegir un solo modo con `--alta` o `--eco` o hacer el tramo a pie caminando con `--andar`. Si defines `BRISA_CAPTURAS`, guarda las capturas, los informes y la memoria medida por Chrome entre tramos.
 - **Conducción con desvío**. `npm run desvio` sigue la línea del GPS con los cuatro coches en los dos motores. Usa los mandos de conducción del juego y comprueba la distancia a la furgoneta, el regreso a Santa Àgueda, los daños y la coincidencia de las trayectorias cada medio segundo. Se ejecuta también en Pages.
 - **Ruta fotográfica**. `npm run postales` prueba la cámara y el álbum en Chrome, con la web y con `Brisa.html` sin red. Incluye la vista cenital sin WebGL 2, el giro de pantalla, el arrastre, la descarga de JPEG y PNG y la reapertura del álbum. `--alta`, `--eco` y `--cenital` eligen ediciones concretas.
+- **Encargos originales**. `npm run recados` sigue las cinco misiones con el GT por el mapa residencial. Se ejecuta en Pages sin tráfico aleatorio. Conserva los obstáculos, las plazas, la doble fila y los pasos señalizados. `npm run recados -- --trafico` añade el tráfico y los peatones habituales. `npm run recados -- --todos` recorre las cinco con los cuatro coches sin tráfico aleatorio. `npm run recados -- --todos --oro` juega los ocho retos con el tráfico propio de esa modalidad. La conducción, la maniobra en tres tiempos y la carrera a pie usan los controles de la simulación.
+- **Controles de los encargos**. `npm run encargos` utiliza Chrome para comprobar la marca guardada, los dos retos de oro, la espera antes de la salida, el regreso al modo normal y el recorrido a pie de Farcha. Prueba teclado y táctil emulado, incluso con WebGL 2 deshabilitado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
 - **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
 - **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
 - **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
@@ -688,10 +703,10 @@ Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los 
 ## Misiones y vida local
 
 - **La maleta perdida**. Pasa por el Torreón, recoge la maleta en L’Almadrava y entrégala en el Voramar.
-- **El timbre de las nueve**. Lleva dos mochilas desde la estación a Doloretes y Santa Àgueda en cuatro minutos.
+- **El timbre de las nueve**. Sal de la estación a las 08:20 y entrega dos mochilas en Doloretes y Santa Àgueda antes de las nueve. Dispones de ocho minutos con tráfico y de cuatro en el reto de oro.
 - **Último pase**. Recoge al DJ del viernes y reparte su equipo entre dos locales ficticios.
-- **De punta a punta**. Tres controles en 340 segundos de Heliòpolis al Voramar.
-- **Postales de la torre**. Deja el coche en la zona de la rotonda y visita dos puntos a pie. Aquí basta con llegar a los dos puntos.
+- **De punta a punta**. Cruza los tres controles desde Heliòpolis hasta el Voramar en doce minutos. El reto de oro te da cinco minutos y cuarenta segundos.
+- **Postales de la torre**. Baja del coche en Farcha, atraviesa el parque y alcanza los dos puntos a pie. Para hacer fotos, elige Álbum de las villas.
 - **La lata azul**. Habla con Mar, abre la consigna y lleva la película al teatro.
 - **A telón abierto**. Entra en la sala y reproduce la secuencia de luces.
 - **Tres tintas**. Resuelve la combinación de láminas del Moll del Raïm.
@@ -725,7 +740,7 @@ El servidor de desarrollo se limita a http://127.0.0.1:5198. Para mostrar los FP
 
 El plano usa metros desde 40.04734 N, 0.06961 E, con giro de 49 grados. X positivo apunta al mar y Z negativo hacia el Voramar. En src/geo.js se definen la proyección, la interpolación del relieve y el índice de colisiones. src/sim.js contiene el grafo dirigido, el GPS, los horarios y las misiones. src/neighbours.js genera encuentros. src/world.js y src/render.js crean y dibujan la escena por sectores. src/main.js conecta el juego, la interfaz y el audio.
 
-Las pruebas de objetivos muestrean los recorridos y colocan al personaje en los controles para verificar el avance de las misiones. No simulan un conductor completando todo el recorrido con tráfico. La prueba de movimiento es independiente.
+Las pruebas unitarias de objetivos colocan al personaje en los controles para verificar el avance de cada etapa. Además, `npm run recados`, `npm run historias`, `npm run bartolo` y las pruebas del álbum recorren las misiones con los controles de la simulación. Para repetir los cinco encargos originales con tráfico usa `npm run recados -- --trafico`.
 
 ## Créditos
 

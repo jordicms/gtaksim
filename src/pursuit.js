@@ -1,5 +1,4 @@
-import {dist} from './geo.js'
-import {diff,yaw} from './sim.js'
+import {dist,diff,yaw} from './geo.js'
 import {steeringGain} from './vehicles.js'
 
 // Look ahead in metres, including across short links of the polyline.

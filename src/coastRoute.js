@@ -1,4 +1,5 @@
-import {clamp,dist} from './geo.js'
+import {clamp,dist,move,yaw} from './geo.js'
+import {walkLine,arrivalPath} from './torreon.js'
 
 export const distance=points=>points.slice(1).reduce((sum,p,i)=>sum+dist(points[i],p),0)
 export function coastalRoute(map){
@@ -23,4 +24,16 @@ export function coastalRoute(map){
  const [x,z]=axis.at(-1),[u,v]=axis.at(-2),a=Math.atan2(u-x,v-z)
  path.push([x+shift(z)*Math.cos(a),z-shift(z)*Math.sin(a)])
  return {path,axis,streets}
+}
+
+export function itinerary(map){
+ const road=coastalRoute(map).path
+ const a=yaw(road.at(-2),road.at(-1)),end=road.at(-1)
+ // Pull into the space beyond the last angled parking bay. The walk
+ // skirts the roundabout and joins the promenade on the seaward side.
+ const p=(d,x=0)=>move(end,a,d,x)
+ const car=[...road.slice(0,-6),p(-24),p(-20,.54),p(-16,1.9),p(-12,3.54),p(-9,4.14),p(-5,4.23)]
+ const foot=[p(-5,6.41),...arrivalPath,
+   ...walkLine(map).reverse().slice(1),[-21.74,-1671.8],[-14,-1671.7]]
+ return {car,foot}
 }
