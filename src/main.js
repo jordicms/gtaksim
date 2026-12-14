@@ -1,4 +1,5 @@
 import {labControls} from './labUI.js'
+import {frameCounter,meterLabel} from './meter.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {surfaceMap} from './texture.js'
@@ -290,6 +291,9 @@ function loop(ms){
    if(!frameTime||ms-frameTime>100){hud();frameTime=ms}
    audio()
  }
+ // The first RAF timestamp can predate world construction. Measure when
+ // the completed frame is submitted, on the same clock for every sample.
+ if(meter)meter(performance.now(),!paused&&!flat&&!document.hidden)
  requestAnimationFrame(loop)
 }
 function unpack(key){
@@ -343,19 +347,16 @@ async function boot(){
 boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
 
 // Optional performance check for the current browser and display.
+let meter
 if(new URLSearchParams(location.search).has('fps')){
- const perf=document.createElement('output')
- perf.id='perf'
+ const perf=document.createElement('output'),count=frameCounter()
+ perf.id='perf';perf.hidden=true
  document.body.append(perf)
- let before=performance.now(),count=0
- function meter(now){
-   if(!paused&&view&&!flat)count++
-   if(now-before>1500){
-     const stats=view?.stream.stats()
-     perf.textContent=Math.round(count*1000/(now-before))+' FPS · '+(view?.renderer.info.render.calls||0)+' llamadas'+(stats?' · '+stats.blocks+' sectores · '+stats.resident+' edificios · '+(stats.queued+stats.pending+stats.waiting)+' pendientes · LOD '+stats.lod.join('/')+' · '+(stats.worker?'Worker':'Local')+' · '+view.format+' · '+(stats.downloads??0)+' descargas · '+(stats.hits??0)+' caché · '+(stats.misses??0)+' fallos':'')
-     count=0;before=now
-   }
-   requestAnimationFrame(meter)
+ meter=(now,running)=>{
+   const fps=count(now,running)
+   if(!running){perf.hidden=true;return}
+   if(fps===undefined)return
+   perf.textContent=meterLabel(fps,view);perf.hidden=false
  }
- requestAnimationFrame(meter)
+ document.addEventListener('visibilitychange',()=>meter(0,false))
 }

@@ -14,11 +14,13 @@ Los puntos 6, 7 y 8 de la lista de prioridades se pueden recorrer con **J → Ce
 
 ### Pruebas y alcance
 
-- `npm run pages` compila el HTML y la web, ejecuta 127 pruebas, recorre los ocho ejes y verifica 440 paquetes de detalles por hash. Dos sectores de la cima ya no necesitan paquetes de fachada al sustituir cinco volúmenes genéricos por modelos propios. Las dos variantes de Ferrandis comparten edificios y obstáculos del interior.
+- `npm run pages` compila el HTML y la web, ejecuta 129 pruebas, recorre los ocho ejes y verifica 440 paquetes de detalles por hash. Dos sectores de la cima ya no necesitan paquetes de fachada al sustituir cinco volúmenes genéricos por modelos propios. Las dos variantes de Ferrandis comparten edificios y obstáculos del interior.
 - `npm run conduccion` usa el GT de la partida libre con las carreteras despejadas. Recorre cada eje en ambos sentidos a unos 8 m/s con pasos de 1/60 s. En los 16 recorridos se sumaron 35,64 km sin daños. Se comprobaron 177.144 posiciones de rueda, con un error vertical máximo de 1,442 mm respecto al suelo simulado. El menor margen estimado al borde fue de 16,4 cm en el Refugi. Las posiciones se miden en el centro de contacto de cada rueda. La prueba sigue el eje y no evalúa los cruces con otros vehículos.
 - `npm run interior` requiere Chrome y el servidor de `node scripts/serve.mjs`. Recorre los filtros con teclado y táctil emulado, comprueba los rótulos, el ciclo de cámaras y los cambios de hora y calidad. Incluye la vista a 320 × 640 y la variante de terrazas. `npm run recorrido` y `npm run navegador` mantienen los recorridos de costa y las pruebas de tráfico. [Instrucciones para comparar 20 vistas](README.md#comparación-visual-sin-conexión).
 
 ### Medición local
+
+Al añadir `&fps` a una vista, el contador mide intervalos completos de juego en 3D desde el primer fotograma enviado al navegador. La compilación inicial, los menús, una pestaña oculta y la vista cenital quedan fuera. Al regresar se inicia una muestra nueva de al menos 1,5 s.
 
 Chrome 158.0.8127.108 en un Mac con Apple M4, Node 24.22.3 arm64, escala de pantalla 1. Cada fila usa 120 intervalos de `requestAnimationFrame` tras recibir una lectura nueva con la cola de sectores vacía. La vista está detenida y el reloj del juego sigue corriendo. Las cifras son **mediana / p95 en milisegundos**.
 

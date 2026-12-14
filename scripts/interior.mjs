@@ -72,6 +72,7 @@ async function check(touch){
      observer.observe(meter,{childList:true})
    })
    await page.waitForFunction(()=>window.settled)
+   assert.ok(await page.locator('#perf').isVisible())
    const status=await page.locator('#perf').textContent()
    assert.match(status,/Worker · KTX2/)
    assert.match(status,/\b0 fallos$/)
@@ -94,6 +95,7 @@ async function check(touch){
  }
  async function filter(group){
    await openMenu()
+   await page.locator('#perf').waitFor({state:'hidden'})
    await click('#tripFilters [data-group="'+group+'"]')
    const ids=await page.locator('#stops button:visible').evaluateAll(list=>list.map(b=>b.dataset.vista))
    assert.deepEqual(ids,tripGroups[group])
