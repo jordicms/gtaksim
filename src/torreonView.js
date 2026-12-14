@@ -1,5 +1,6 @@
 import {Batch,box,ball,tube,label,contactPatch} from './art.js'
 import {dist,random,lineX} from './geo.js'
+import {ribbon} from './ribbon.js'
 import {plazaEnd} from './torreon.js'
 import {beachStrip} from './ratlla.js'
 
@@ -7,32 +8,15 @@ const white='#fbfaf0',steel='#9da6a6',warm='#e6e1d3'
 const around=([x,z],a,u,v)=>[x+Math.cos(a)*u+Math.sin(a)*v,z-Math.sin(a)*u+Math.cos(a)*v]
 
 export function towerBeach(surface,map,height){
- const back=[[8,-85],[12,-50],[27,-26],[26,5],[29,19],[15,39],[9,60],[11,85],[8,109],[7,135],[1,145]]
+ const plan=(map.street||map.inland)?.villas
+ const start=plan?[[plan.road(-85)+4.45,-85],[plan.road(-72)+4.45,-72]]:[[8,-85]]
+ const back=[...start,[12,-50],[27,-26],[26,5],[29,19],[15,39],[9,60],[11,85],[8,109],[7,135],[1,145]]
  const row=[]
  for(let z=-85;z<=145;z+=2)row.push([lineX(back,z),z])
  beachStrip(surface,row,map,height)
 }
 
-// Join consecutive ribbons on a bisector so the planks stay edge to
-// edge, even where the promenade turns away from the sand.
-function ribbon(points,width,step,emit){
- const normals=points.slice(1).map(([x,z],i)=>{
-   const a=points[i],d=dist(a,[x,z])
-   return [(a[1]-z)/d,(x-a[0])/d]
- })
- const joins=points.map((_,i)=>{
-   const a=normals[i-1]||normals[0],b=normals[i]||normals.at(-1)
-   const m=1+a[0]*b[0]+a[1]*b[1]
-   return a.map((v,k)=>(v+b[k])*width/(2*Math.max(1.13,m)))
- })
- let index=0
- for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i],u=joins[i-1],v=joins[i]
-   const n=Math.ceil(dist(a,b)/step)
-   const p=(j,s)=>a.map((x,k)=>x+u[k]*s+(b[k]-x+(v[k]-u[k])*s)*j/n)
-   for(let j=0;j<n;j++)emit((t,s)=>p(j+t,s),index++)
- }
-}
+
 function ground({plan,height,paving,gravel,batch,plants}){
  const {at,paths,bank}=plan
  const rng=random(537),pt=([x,z],y)=>[x,height(x,z)+y,z]

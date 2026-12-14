@@ -3,10 +3,29 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte]')
 const coast=route==='costa',interior=route==='interior'
-const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon'
-const scenes=ratlla||interior||terrers||torreon?(torreon?[
+const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const scenes=ratlla||interior||terrers||torreon||norte?(norte?[
+ ['la-corte','Tras la bifurcación, las bandas rojas del carril bici siguen el borde del paseo.'],
+ ['entrada-torreon','El cruce ciclista deja paso al tramo de aparcamiento. Hay cuatro contenedores en la acera de la izquierda.'],
+ ['paso-torreon','El paso de peatones cruza el espacio entre las dos hileras de coches. Las marcas amarillas reservan la bajada a la arena.'],
+ ['acceso-torreon','Sigue el camino de madera desde el cruce hasta la pasarela longitudinal.'],
+ ['fin-avenida','Los coches en batería dejan libre la entrada a la rotonda de Farcha.'],
+ ['bernat-artola','Un quiosco a rayas anuncia el comienzo de Bernat Artola. La pista de vóley queda en la arena.'],
+ ['villa-barco','La fachada curva se abre al paseo. Los muretes dejan libre la entrada al jardín.'],
+ ['canyis','El camino se estrecha entre las dos terrazas bajo los toldos de verano.'],
+ ['villa-ana','Los senderos y la franja de césped se interrumpen ante el pórtico de Villa Ana.'],
+ ['almadrava','Busca la caseta a rayas y la abertura del murete bajo junto a la arena.'],
+ ['faroles','Las farolas de varios brazos flanquean el ensanche de la explanada junto a la playa.'],
+ ['pilar-coloma','Los bancos de piedra, los faroles y los jardines siguen la curva del paseo de Pilar Coloma.'],
+ ['velas','Tres catamaranes de colores esperan junto al acceso de la playa.'],
+ ['villa-elisa','El paseo deja una franja libre para ver la galería de arcos y las dos torres de Villa Elisa.'],
+ ['playa-voramar','La última pasarela de madera sale de la explanada hacia la arena.'],
+ ['voramar','En la entrada del hotel terminan los muretes. Busca las vigas de la terraza.'],
+ ['paso-torreon','En Eco se conservan el paso de peatones y la separación de las dos hileras de coches.',true],
+ ['canyis','La vista de las terrazas en Eco conserva la anchura del paso peatonal.',true]
+]:torreon?[
  ['farcha','La entrada al puente marca el fin de la calzada. Dos barandillas acompañan las bandas transversales hasta la primera fila de pinos.'],
  ['barranc','Vista hacia el mar desde el puente. El cauce estacional de Farcha separa el parque de la última rotonda de la avenida.'],
  ['parque-torreon','El sendero continúa entre los pinos. Los asientos blancos a la izquierda siguen la curva del paseo.'],
@@ -158,12 +177,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

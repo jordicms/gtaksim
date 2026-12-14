@@ -71,9 +71,9 @@ export function streetFinish(map,kind,scale,glow){
  const mat=stoneMaterial(map,kind,glow)
  return mesh=>{
    const {position,uv}=mesh.geometry.attributes
-   const across=new Float32Array(uv.count)
+   const across=kind==='road'?new Float32Array(uv.count):null
    for(let i=0;i<uv.count;i++){
-     across[i]=uv.getY(i)
+     if(across)across[i]=uv.getY(i)
      uv.setXY(i,position.getX(i)/scale,position.getZ(i)/scale)
    }
    if(kind==='road')mesh.geometry.setAttribute('across',new T.BufferAttribute(across,1))

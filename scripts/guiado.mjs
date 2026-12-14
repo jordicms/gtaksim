@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {survey,inlandPlan} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {fleet} from '../src/vehicles.js'
 import {simulation} from '../src/sim.js'
 import {dist} from '../src/geo.js'
@@ -10,7 +9,6 @@ import {itinerary,startTour} from '../src/coastTour.js'
 
 const data=JSON.parse(await readFile('data/benicassim.json','utf8'))
 data.street=survey(data)
-parking(data.street)
 const alt={...data,street:null,inland:inlandPlan(data)}
 const {car,foot}=itinerary(data)
 const impl=await initialize()

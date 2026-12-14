@@ -4,13 +4,12 @@ import {readFileSync as read} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {walkLine,parking} from '../src/coastal.js'
+import {walkLine} from '../src/torreon.js'
 import {visits,special} from '../src/visits.js'
 import {dist,lineX,elevation,inside} from '../src/geo.js'
 import {model} from '../src/landmarks.js'
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=survey(map)
-parking(map.street)
 const s=simulation(map)
 test('El mapa abarca el límite del término y las plantas completas de Catastro',()=>{
  assert.ok(map.boundary.every(p=>inside(p)))

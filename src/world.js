@@ -1,3 +1,4 @@
+import {packSurface} from './packSurface.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {coastline,sailboat} from './water.js'
@@ -16,7 +17,10 @@ import {terrersView} from './terrersView.js'
 import {terrersBeach} from './boardwalks.js'
 import {gardens} from './gardens.js'
 import {landmarks} from './landmarks.js'
-import {coast} from './coastal.js'
+import {coast,villasBeach} from './coastal.js'
+import {isVillasLink} from './villas.js'
+import {onCorte,cortePath,atCorteZebra,inCorte} from './corte.js'
+import {corteView,corteBeach} from './corteView.js'
 import {towerBeach,torreonView} from './torreonView.js'
 import {region} from './region.js'
 import {streetFinish} from './pbr.js'
@@ -93,6 +97,7 @@ export function buildWorld(scene,map,height,props,options={}){
       for(const cell of this.cells.values()){
         const m=cell.flush(scene,tex)
         prepare?.(m)
+        packSurface(m.geometry)
         m.geometry.computeBoundingSphere()
         buildings.push(m)
       }
@@ -105,13 +110,19 @@ export function buildWorld(scene,map,height,props,options={}){
     dryBeach(sand,crossSection(map),map,height)
     terrersBeach(sand,map,height)
     towerBeach(sand,map,height)
+    villasBeach(sand,map,height)
+    corteBeach(sand,map,height)
   })
+  const {villas,corte}=map.street||map.inland||{}
+  const beachLink=(x,z)=>z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
       const x=edge(z)-7-rng()*8,a=z+j*5
+      const fabric=pick(['#ef8259','#f4bd43','#eee6d0','#58bfc2'])
+      if(beachLink(x,a)||beachLink(x+2,a))continue
       add(tube,'#9b7955',x,.92,a,.044,2.27,.044)
-      add(cone,pick(['#ef8259','#f4bd43','#eee6d0','#58bfc2']),x,2.13,a,1.46,.75,1.46)
+      add(cone,fabric,x,2.13,a,1.46,.75,1.46)
       block(white,x+2,.16,a,.78,.18,1.78)
     }
   }
@@ -165,11 +176,11 @@ export function buildWorld(scene,map,height,props,options={}){
         centreRoad(road,kind,a,b,{asphalt,paving,strip,paint})
         continue
       }
-      if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)){
+      if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)||onCorte(road.id,a,b)){
         strip(asphalt,a,b,w,0,0,'#ffffff',.12)
         continue
       }
-      if(walkway(road))continue
+      if(walkway(road)||cortePath(road.id,a,b)||isVillasLink(road.id))continue
       if(road.id===95948733&&(inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2)||inTerrers((a[0]+b[0])/2,(a[1]+b[1])/2)))continue
       if(road.id===198731661&&Math.max(a[1],b[1])<=4315.9)continue
       const rural=corridor&&Math.min(a[0],b[0])<-2380&&
@@ -268,14 +279,14 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   for(let z=-1680;z<4250;z+=19){
     const x=edge(z)-24
-    if(Math.abs(edge(z-4)-edge(z+4))<5&&rng()>.32)palm(x,z,6+rng()*4)
+    if(Math.abs(edge(z-4)-edge(z+4))<5&&rng()>.32&&!beachLink(x,z))palm(x,z,6+rng()*4)
   }
   for(const z of map.street?[]:[905,1020,1085]){
     const a=nearRoad(main,-132,z,r=>!r.walk)
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
   for(const [x,z,a,w]of map.crossings||[]){
-    if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a))continue
+    if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
     for(let i=0;i<n;i++){
@@ -288,7 +299,9 @@ export function buildWorld(scene,map,height,props,options={}){
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   heliopolis(shoreView)
   terrersView(shoreView)
+  corteView(shoreView)
   torreonView({...shoreView,gravel})
+  coast({...shoreView,gravel})
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)
@@ -354,7 +367,6 @@ export function buildWorld(scene,map,height,props,options={}){
   block('#34c8d6',ax,.01,az,38,.04,39)
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
-  coast(scene,map,height,props,tile,lights,{palm,pine})
   if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights})
   for(const [i,name] of [[3,'LA LLUNA'],[12,'EL TRAGINER'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
     if(town&&(i===4||i===6))continue
@@ -377,7 +389,7 @@ export function buildWorld(scene,map,height,props,options={}){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
-        if(inPromenade(x,z)||inTerrers(x,z)||mapIndex(x,z,.15))continue
+        if(inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||mapIndex(x,z,.15))continue
         add(tube,'#374857',x,2.62,z,.072,5.24,.072)
         add(tube,'#29363c',x,.46,z,.132,1.08,.132)
         add(tube,'#434947',x,5.18,z,.27,.11,.27)
@@ -402,7 +414,7 @@ export function buildWorld(scene,map,height,props,options={}){
   scene.add(bulbs)
   // Breakwaters, wooden paths, deckchairs and striped beach parasols.
   for(let z=-1600;z<3677;z+=165){
-    if(z>1045&&z<2805.5)continue
+    if(z<411||z>1045&&z<2805.5)continue
     const x=edge(z)
     for(let k=0;k<22;k++)block('#c39765',x-24+k*.9,-.03,z,.87,.09,1.65)
     const tx=x-15

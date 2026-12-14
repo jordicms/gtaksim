@@ -30,7 +30,6 @@ const recordsKey='brisa-1'
 const coarse=matchMedia('(pointer:coarse)').matches
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 import {visits} from './visits.js'
-import {parking} from './coastal.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
 try{
  const saved=JSON.parse(localStorage.getItem(recordsKey))
@@ -502,7 +501,7 @@ async function boot(){
  map=await unpack('pack').json()
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
- else{map.street=survey(map);parking(map.street)}
+ else map.street=survey(map)
  text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
  $('edition').onclick=()=>{
    location.replace(classic?'#residencial':'#terrazas')

@@ -550,7 +550,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!walk){
     if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
-    remaining=street?street.yieldDistance(v,walkers):Math.min(stopDistance(lights,v,s.t),inland?.yieldAtTerrers?.(v,walkers)??Infinity)
+    remaining=street?street.yieldDistance(v,walkers):Math.min(stopDistance(lights,v,s.t),inland?.yieldDistance?.(v,walkers)??Infinity)
     remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity)
     if(v.pass)speed=Math.min(speed,5.6)
     speed=Math.min(speed,Math.sqrt(9*remaining))
@@ -602,7 +602,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.tour?.after()
  }
  Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[])].map((mark,i)=>{
+ s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}

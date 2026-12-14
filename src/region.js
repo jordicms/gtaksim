@@ -2,6 +2,7 @@ import {landscape,terrainBed,smoothSlope} from './terrain.js'
 import {woodland,species} from './forest.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {inPromenade} from './heliopolis.js'
+import {inCorte} from './corte.js'
 import {inTorreon} from './torreon.js'
 import {inTerrers} from './terrers.js'
 import {core} from './town.js'
@@ -12,7 +13,7 @@ import {dist,random,collides,segment} from './geo.js'
 import {SIZE} from './stream.js'
 const green={lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
-const manual=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
+const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
    float haze=1.-exp(-.00065*max(vFogDepth-42.,0.));
@@ -22,6 +23,8 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
+ const {villas,corte}=map.street||map.inland||{}
+ const manual=(x,z)=>detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){

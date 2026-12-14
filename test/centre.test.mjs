@@ -4,6 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {buildingIndex,dist,project,elevation,segment} from '../src/geo.js'
 import {survey,inlandPlan} from '../src/survey.js'
 import {cross} from '../src/visits.js'
+import {inCorte} from '../src/corte.js'
 import {inTerrers} from '../src/terrers.js'
 import {frontages} from '../src/fronts.js'
 import {recipe,shell} from '../src/blocks.js'
@@ -77,8 +78,9 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  const s=simulation({...map,street:undefined,inland})
  assert.ok(s.blocked(-1560,-25,.26)&&s.blocked(...cross,.26))
  assert.deepEqual(inland.town.fixtures,fixtures)
- const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p))
+ const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p))
  assert.equal(common.filter(v=>inTerrers(...v.p)).length,70)
+ assert.equal(common.filter(v=>inCorte(...v.p)).length,41)
  assert.deepEqual(s.parked.map(v=>v.p),common.map(v=>v.p))
  assert.ok(inland.obstacles.filter(o=>o.p[0][0]<-2400).length>100)
  s.travel(21)

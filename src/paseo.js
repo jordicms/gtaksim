@@ -71,6 +71,7 @@ export function footHeight(map,height){
    }
  }
  return ([x,z])=>{
+   if(map.inland?.northPavement&&z<396.6)return map.inland.northPavement(x,z)
    if(map.inland?.terrers&&z>1040&&z<2807&&x>-238&&x<94){
      const t=map.inland.terrers
      return t.paved(x,z)||t.deck(x,z)

@@ -4,7 +4,6 @@ import {readFileSync} from 'node:fs'
 import {steer} from '../scripts/volante.mjs'
 import {simulation,move} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {dist,segment} from '../src/geo.js'
 import {incidents,breakdown} from '../src/incidents.js'
 import {bypass} from '../src/bypass.js'
@@ -108,7 +107,6 @@ test('Un tramo ancho y libre permite rodear y recuperar el carril sin atravesar 
 test('En Ausiàs March el compacto espera al tráfico contrario, señaliza ambas maniobras y vuelve sin roces',()=>{
  const map=JSON.parse(readFileSync('data/benicassim.json'))
  map.street=survey(map)
- parking(map.street)
  const s=simulation(map)
  const {passing,wreck,other}=breakdown(s)
  const start=s.car,angle=s.angle

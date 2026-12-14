@@ -4,11 +4,10 @@ import {readFileSync as read} from 'node:fs'
 import {simulation,jobs,yaw,diff} from '../src/sim.js'
 import {course,loadBests,playback,timeLabel,splitLabel} from '../src/hill.js'
 import {survey,inlandPlan} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {dist} from '../src/geo.js'
 import {jump,trips} from '../src/trips.js'
 const data=JSON.parse(read('data/benicassim.json'))
-data.street=survey(data);parking(data.street)
+data.street=survey(data)
 const track=course(data.street.height.corridor.profiles.find(p=>p.kind==='bartolo'))
 const id=jobs.findIndex(j=>j.id==='bartolo')
 const launch=(map=data)=>{

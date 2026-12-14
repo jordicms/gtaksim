@@ -9,14 +9,12 @@ import {arch,cpus} from 'node:os'
 import assert from 'node:assert/strict'
 import {simulation,jobs} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {dist,segment} from '../src/geo.js'
 import {steer} from './volante.mjs'
 import {course,timeLabel,climbKey} from '../src/hill.js'
 
 const data=JSON.parse(await readFile('data/benicassim.json','utf8'))
 data.street=survey(data)
-parking(data.street)
 const profile=data.street.height.corridor.profiles.find(p=>p.kind==='bartolo')
 const {path,length}=course(profile)
 const id=jobs.findIndex(j=>j.hill)

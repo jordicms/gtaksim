@@ -5,7 +5,6 @@ import {initialize} from '../src/rapier.js'
 import {freePhysics} from '../src/freePhysics.js'
 import {simulation,move,yaw} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {contacts,glide,overlap} from '../src/contact.js'
 import {dist} from '../src/geo.js'
 import {fleet} from '../src/vehicles.js'
@@ -141,7 +140,6 @@ function game(){
  if(!data){
    data=JSON.parse(readFileSync('data/benicassim.json'))
    data.street=survey(data)
-   parking(data.street)
  }
  return simulation(data)
 }

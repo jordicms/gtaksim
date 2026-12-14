@@ -7,7 +7,6 @@ import {Vector3} from 'three'
 import {centreLane} from '../src/streets.js'
 import {dist,segment} from '../src/geo.js'
 import {simulation,yaw} from '../src/sim.js'
-import {parking} from '../src/coastal.js'
 import {survey} from '../src/survey.js'
 import {levante,tyreContact} from '../src/levante.js'
 import {steer} from './volante.mjs'
@@ -17,7 +16,6 @@ import {roadCar} from '../src/roadCars.js'
 
 const map=JSON.parse(await readFile('data/benicassim.json','utf8'))
 map.street=survey(map)
-parking(map.street)
 const {height}=map.street
 const bytes=async name=>new Uint8Array(await readFile('assets/'+name+'.glb')).buffer
 const gt=await levante(await bytes('Levante-GT'))

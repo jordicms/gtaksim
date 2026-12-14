@@ -9,11 +9,9 @@ import {simulation,move} from '../src/sim.js'
 import {towerBeds} from '../src/torreon.js'
 import {towerBeach,torreonView} from '../src/torreonView.js'
 import {trips,tripGroups,jump} from '../src/trips.js'
-import {parking} from '../src/coastal.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
-parking(map.street)
 const alt={...map,street:null,inland:inlandPlan(map)}
 const {paths,props,barriers}=map.street.torreon
 

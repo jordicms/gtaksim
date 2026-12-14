@@ -68,11 +68,26 @@ export const trips=[
  {id:'sigalero',name:'Sigalero',detail:'Cerramientos y acceso al mar',point:[-27.8,2608.1],time:696},
  {id:'ribalta',name:'Ribalta',detail:'Última curva antes de Heliòpolis',point:[16.72,2714.2],time:1010},
  {id:'anden',name:'Andén de Heliòpolis',detail:'Marquesina y carril bici junto al mar',point:[61.31,2797.97],walk:[64.18,2778.51],look:-0.875,time:640},
- {id:'farcha',name:'Puente de Farcha',detail:'Entrada peatonal al Torreón',point:[-73.01,168.76],walk:[-65.82,147.45],look:0.388,time:645},
+ {id:'farcha',name:'Puente de Farcha',detail:'Entrada peatonal al Torreón',point:[-73.01,168.76],walk:[-65.14,145.78],look:0.388,time:645},
  {id:'barranc',name:'Barranco de Farcha',detail:'Barandillas y desembocadura',point:[-73.01,168.76],walk:[-58.79,135.03],look:1.415,time:710},
  {id:'parque-torreon',name:'Parque del Torreón',detail:'Sendero entre la plaza y los pinos',point:[-73.01,168.76],walk:[-35.64,91.13],look:0.507,time:585},
  {id:'tarima',name:'Tarima del Torreón',detail:'La torre desde las palmeras',point:[-73.01,168.76],walk:[15.2,21],look:-0.86,time:659},
  {id:'jardin-torreon',name:'Jardín junto a la torre',detail:'Camino de la playa de la Torre',point:[-73.01,168.76],walk:[-1.42,-35.09],look:3,time:923},
+ {id:'la-corte',name:'La Corte',detail:'Bifurcación y carril bici',point:[-198.17,389.97],time:622},
+ {id:'entrada-torreon',name:'Hacia el Torreón',detail:'Cruce ciclista y contenedores',point:[-186.34,345],time:736},
+ {id:'paso-torreon',name:'Paso del Torreón',detail:'Cebra y plazas en batería',point:[-153.87,293.29],time:680},
+ {id:'acceso-torreon',name:'Pasarela de Ferrandis',detail:'Camino del mar desde el paso de cebra',point:[-147.41,271.52],walk:[-137.9,284.3],look:1.702,time:716},
+ {id:'fin-avenida',name:'Fin de la avenida',detail:'Último tramo y rotonda de Farcha',point:[-96.02,198.29],time:938},
+ {id:'bernat-artola',name:'Bernat Artola',detail:'Del Torreón al quiosco de helados',site:0,walk:[-19.83,-135.2],look:-0.133,time:666},
+ {id:'villa-barco',name:'Villa El Barco',detail:'La entrada entre palmeras',visit:1},
+ {id:'canyis',name:'Terrazas del paseo',detail:'El pasillo de los toldos de verano',site:1,walk:[-50.7,-510.4],look:-0.026,time:693},
+ {id:'villa-ana',name:'Villa Ana',detail:'La Biblioteca de la Mar',visit:2},
+ {id:'almadrava',name:'L’Almadrava',detail:'Caseta de rayas en la arena',site:1,walk:[-50.3,-933],look:0.32,time:573},
+ {id:'faroles',name:'Plaza de los faroles',detail:'Ensanche del paseo junto al mar',site:1,walk:[-26.1,-1143.6],look:0.174,time:1083},
+ {id:'pilar-coloma',name:'Pilar Coloma',detail:'Bancos y jardines frente al mar',site:2,walk:[-37.1,-1307],look:-0.076,time:637},
+ {id:'velas',name:'Veleros de Voramar',detail:'Tres catamaranes en la arena',site:2,walk:[-31.71,-1427.5],look:0.45,time:762},
+ {id:'playa-voramar',name:'Playa de Voramar',detail:'Última pasarela y bajada a la arena',site:2,walk:[-22.9,-1651.3],look:1.41,time:553},
+ {id:'voramar',name:'Hotel Voramar',detail:'Explanada y terraza del hotel',visit:4},
  ...streets
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -102,7 +117,9 @@ export const tripGroups={
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
    'parada','bassot','playa-bassot','tasio',
    'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis',
-   'farcha','barranc','parque-torreon','tarima','torreon','jardin-torreon','villa-elisa','amanecer','orilla'],
+   'la-corte','entrada-torreon','paso-torreon','acceso-torreon','fin-avenida',
+   'farcha','barranc','parque-torreon','tarima','torreon','jardin-torreon',
+   'bernat-artola','villa-barco','canyis','villa-ana','almadrava','faroles','pilar-coloma','velas','villa-elisa','playa-voramar','voramar','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],
  Impactos:['impactos']
 }

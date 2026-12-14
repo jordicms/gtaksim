@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {simulation} from '../src/sim.js'
 import {survey,inlandPlan} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {distance} from '../src/coastRoute.js'
 import {dist} from '../src/geo.js'
 import {trips,jump} from '../src/trips.js'
@@ -13,7 +12,6 @@ import {timings,tourMeter} from '../src/tourMeter.js'
 
 const data=JSON.parse(readFileSync('data/benicassim.json'))
 data.street=survey(data)
-parking(data.street)
 const alt={...data,street:null,inland:inlandPlan(data)}
 const advance=(s,n,keys)=>{for(let i=0;i<n;i++)s.tick(1/60,keys)}
 

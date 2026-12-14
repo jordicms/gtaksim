@@ -86,7 +86,7 @@ Al terminar cada tramo, **Ciudad → Guardar JSON** permite descargar la última
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **128 destinos**. En **Todos** aparecen los 62 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **143 destinos**. En **Todos** aparecen los 77 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -156,6 +156,21 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Parque del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=parque-torreon) | A pie · Sendero entre la plaza y los pinos |
 | ↗ | [Tarima del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=tarima) | A pie · La torre desde las palmeras |
 | ↗ | [Jardín junto a la torre](https://jordicms.github.io/gtaksim/index.html?vista=jardin-torreon) | A pie · Camino de la playa de la Torre |
+| ↗ | [La Corte](https://jordicms.github.io/gtaksim/index.html?vista=la-corte) | En coche · Bifurcación y carril bici |
+| ↗ | [Hacia el Torreón](https://jordicms.github.io/gtaksim/index.html?vista=entrada-torreon) | En coche · Cruce ciclista y contenedores |
+| ↗ | [Paso del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon) | En coche · Cebra y plazas en batería |
+| ↗ | [Pasarela de Ferrandis](https://jordicms.github.io/gtaksim/index.html?vista=acceso-torreon) | A pie · Camino del mar desde el paso de cebra |
+| ↗ | [Fin de la avenida](https://jordicms.github.io/gtaksim/index.html?vista=fin-avenida) | En coche · Último tramo y rotonda de Farcha |
+| ↗ | [Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=bernat-artola) | A pie · Del Torreón al quiosco de helados |
+| ↗ | [Villa El Barco](https://jordicms.github.io/gtaksim/index.html?vista=villa-barco) | A pie · La entrada entre palmeras |
+| ↗ | [Terrazas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=canyis) | A pie · El pasillo de los toldos de verano |
+| ↗ | [Villa Ana](https://jordicms.github.io/gtaksim/index.html?vista=villa-ana) | A pie · La Biblioteca de la Mar |
+| ↗ | [L’Almadrava](https://jordicms.github.io/gtaksim/index.html?vista=almadrava) | A pie · Caseta de rayas en la arena |
+| ↗ | [Plaza de los faroles](https://jordicms.github.io/gtaksim/index.html?vista=faroles) | A pie · Ensanche del paseo junto al mar |
+| ↗ | [Pilar Coloma](https://jordicms.github.io/gtaksim/index.html?vista=pilar-coloma) | A pie · Bancos y jardines frente al mar |
+| ↗ | [Veleros de Voramar](https://jordicms.github.io/gtaksim/index.html?vista=velas) | A pie · Tres catamaranes en la arena |
+| ↗ | [Playa de Voramar](https://jordicms.github.io/gtaksim/index.html?vista=playa-voramar) | A pie · Última pasarela y bajada a la arena |
+| ↗ | [Hotel Voramar](https://jordicms.github.io/gtaksim/index.html?vista=voramar) | A pie · Explanada y terraza del hotel |
 
 Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
@@ -202,7 +217,7 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Simulación**. `npm run impactos` alterna los dos motores en Alcance. Tras cuatro rondas de calentamiento registra 24 por motor, con 320 pasos de 1/60 s y acelerador durante los 172 primeros. Rapier calcula dos subpasos de 1/120 s. La segunda tabla mide pasos individuales con 5 y 16 coches, incluido el GT. Conserva Cadena y compara dos filas con la misma disposición inicial, una detenida y otra en marcha. Son dos rondas de calentamiento y seis medidas por caso. Se excluyen carga y dibujo.
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red y el reintento. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 33 vistas de costa, desde el espigón de Els Terrers hasta el Pirulí y el parque del Torreón, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 49 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
 - **Recorrido de la Ratlla**. `npm run ratlla` recorre el sentido permitido de los 1.724 m de avenida con los cuatro coches. Compara los dos motores cada medio segundo con 30 vehículos aparcados y sin tráfico en movimiento.
@@ -224,7 +239,41 @@ En los cruces se agrupan los nodos próximos y se da paso según la aproximació
 
 Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
-En Ferrandis Salvador se han detallado **4,19 km continuos y 53 pasos de peatones**. Hay seis pasos en el tramo residencial, veinte en el enlace de Els Terrers y veintisiete en los últimos 1.724 m hasta la Ratlla. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+En Ferrandis Salvador se han detallado **4,46 km continuos y 54 pasos de peatones**. Hay un paso en el acceso al Torreón, seis en el tramo residencial, veinte en el enlace de Els Terrers y veintisiete en los últimos 1.724 m hasta la Ratlla. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
+
+### De La Corte a Voramar
+
+En [La Corte](https://jordicms.github.io/gtaksim/index.html?vista=la-corte) la avenida se divide en dos. El carril bici cruza hacia la playa y deja sitio a dos bandas de estacionamiento. La recreación incluye 41 vehículos, cuatro contenedores y un [paso de peatones](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon) que conecta con la [pasarela de la playa](https://jordicms.github.io/gtaksim/index.html?vista=acceso-torreon). Se han reservado los dos accesos laterales y la llegada de la ruta guiada junto a Farcha.
+
+Al norte de la torre, el paseo sigue Bernat Artola y Pilar Coloma. Para ordenar los hitos se consultaron la [ruta municipal de las villas](https://turismo.benicassim.es/lugar/ruta-de-las-villas/) y su [plano de 2025](https://turismo.benicassim.es/wp-content/uploads/2026/03/Folleto_Villas_2025_ES_web.pdf#page=2), que sitúa Villa El Barco, la biblioteca de Vil·la Ana, el palacete de Villa Elisa y el hotel Voramar. El [plano de playas](https://turismo.benicassim.es/wp-content/uploads/2026/04/Folleto_Playas_2025_ES_web.pdf#page=2) sirve de referencia para separar Torre de Sant Vicent, L’Almadrava y Voramar.
+
+El modelo del paseo tiene diez enlaces laterales de OpenStreetMap. Dos se han curvado para rodear edificios sin mover los extremos. Se añaden quince pasarelas de temporada y diez aberturas de acceso a la arena. Las barandillas, el pavimento, la arboleda, el número de plazas, las instalaciones y los colores son aproximaciones para el juego. Canyís y La Pineda son terrazas ficticias. La plaza de los faroles es un nombre de orientación del juego.
+
+Las siguientes panorámicas se usaron como referencia visual. Los enlaces señalan el lugar y la dirección de la mirada. La fecha corresponde a la vista consultada y puede variar al abrir el enlace. El juego genera los modelos y materiales localmente.
+
+| Punto | Fecha | Observación |
+|---|---|---|
+| [Bifurcación de la Corte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0463899,0.0646474&heading=62&pitch=-7&fov=90) | Noviembre de 2024 | Separador, flechas, carril rojo, fondo de saco. |
+| [Comienzo del aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.046595,0.0653316&heading=90&pitch=-7&fov=90) | Noviembre de 2024 | Contenedores de vidrio, franjas rojo y crema y batería. |
+| [Paso de Ferrandis Salvador](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0466658,0.0658274&heading=98&pitch=-7&fov=90) | Noviembre de 2024 | Plazas amarillas, cebra hasta las dos aceras. |
+| [Extremo norte de la avenida](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468166,0.0670095&heading=80&pitch=-7&fov=90) | Noviembre de 2024 | Coches en línea y batería, pinar. |
+| [Vista de vuelta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.046921,0.0675817&heading=263&pitch=-7&fov=90) | Noviembre de 2024 | Marcas del último vado, muro blanco, cable de servicio. |
+| [Entrada de Bernat Artola](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048198,0.0706051&heading=48&pitch=-7&fov=90) | Agosto de 2024 | Quiosco a rayas, vóley y bancos blancos. |
+| [Primeros jardines](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0497982,0.0724606&heading=320&pitch=-7&fov=90) | Agosto de 2024 | Jardines, adelfas, farola negra. |
+| [Terrazas del paseo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0508149,0.0738808&heading=48&pitch=-7&fov=90) | Agosto de 2024 | Dos terrazas, cañas, greca de losas. |
+| [Acceso de Villa Ana](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0525712,0.0763589&heading=320&pitch=-7&fov=90) | Agosto de 2024 | Palmeras, césped, laterales. |
+| [L’Almadrava](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0532408,0.0776275&heading=48&pitch=-7&fov=90) | Septiembre de 2018 | Casetas, banco, muro bajo, farol negro. |
+| [En torno a Conde de Bau](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554103,0.0809381&heading=48&pitch=-7&fov=90) | Agosto de 2024 | Patrón crema y gris, veleros, bancos. |
+| [Villa Elisa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0570469,0.0835776&heading=320&pitch=-7&fov=90) | Septiembre de 2018 | Arcos y torre, obras. |
+| [Voramar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0573143,0.0841239&heading=75&pitch=-7&fov=90) | Septiembre de 2018 | Panel, bicicletas, jardineras, banco y vigas de madera. |
+
+Para comparar las dos ediciones, compila una copia de `ff95aef` con el archivo actual `src/trips.js` y la edición nueva con `npm run build`. En esta última ejecuta lo siguiente con Chrome instalado.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/norte Brisa-Norte.html norte
+```
+
+El visor local `Brisa-Norte.html` ofrece dieciséis parejas en Alta y dos en Eco, todas a 1.440 × 810. El reloj se detiene durante la comparación. El personaje y la dirección de la mirada parten del mismo punto. La cámara puede acercarse al personaje si hay un obstáculo detrás de él. Los enlaces de cada vista abren la partida publicada.
 
 ### El puente de Farcha y el parque del Torreón
 
@@ -438,7 +487,7 @@ El área de juego abarca la envolvente del término de Benicàssim. El contorno 
 | Litoral | Sección residencial de unos 648 m, conexión con la curva de la Corte, aparcamiento en diagonal y plaza. El paseo entre la rotonda y el entorno del Voramar suma 1.833 m por el eje peatonal. |
 | Interior | Relieve de Mapzen, bosque generado, muros, cultivos y caminos. Zonas sin clasificación usan una distribución reproducible basada en altura y posición. La montaña y las urbanizaciones requieren más revisión a pie de calle. |
 
-**Grado de fidelidad.** La cobertura municipal es cartográfica. Las fachadas, las texturas y la vegetación son interpretaciones estilizadas. Los acabados y accesos no se han contrastado finca por finca. Los jardines, las barandillas y los muebles pueden atravesarse fuera del tramo con colisiones específicas. Los túneles, puentes y cruces a distinto nivel se simplifican a una única superficie. Hay pendientes, uniones, vegetación y puntos de contacto entre edificios y suelo que aún requieren ajuste. Los interiores de los edificios quedan fuera de esta edición.
+**Grado de fidelidad.** La cobertura municipal es cartográfica. Las fachadas, las texturas y la vegetación son interpretaciones estilizadas. Los acabados y accesos no se han contrastado finca por finca. Los jardines, las barandillas y los muebles pueden atravesarse fuera del tramo con colisiones específicas. Los túneles, puentes y cruces a distinto nivel se simplifican a una única superficie. Hay pendientes, uniones, vegetación y puntos de contacto entre edificios y suelo que aún requieren ajuste. La estación, el Teatre y el Moll del Raïm tienen interiores ficticios que se pueden recorrer a pie. El resto de los edificios solo muestra el exterior.
 
 ### Referencias locales
 
@@ -575,7 +624,7 @@ En la variante de terrazas, el tramo de Ferrandis Salvador en Els Terrers se ext
 
 Todo el mapa utiliza el nuevo asfalto, iluminación según la hora, alumbrado nocturno de proximidad, agua con reflejos aproximados y una cámara de seguimiento más baja. El coche proyecta una sombra de contacto y las ruedas giran y se orientan al conducir. En calidad alta se actualizan los reflejos de la carrocería y el cristal mediante una cámara cúbica. La calidad eco reduce resolución y distancia de dibujo y desactiva los reflejos dinámicos y las sombras de sol.
 
-La franja litoral usa una pendiente sintética suavizada para que los espigones del perfil de costa y las azoteas del modelo de elevaciones no se transformen en cuestas en la avenida. La transición al relieve del interior es progresiva. Los peatones y el tráfico siguen siendo modelos estilizados generados por código. El sombreado de las hojas usa su posición de reposo. La simulación y las cinco misiones siguen disponibles sin conexión.
+La franja litoral usa una pendiente sintética suavizada para que los espigones del perfil de costa y las azoteas del modelo de elevaciones no se transformen en cuestas en la avenida. La transición al relieve del interior es progresiva. Los peatones y el tráfico siguen siendo modelos estilizados generados por código. El sombreado de las hojas usa su posición de reposo. La simulación y todas las misiones se pueden jugar sin conexión en `Brisa.html`.
 
 ## Primera partida
 
@@ -617,7 +666,7 @@ Busca las tres historias de la calle en una misma sesión. Habla con alguien del
 
 - Las alturas de los volúmenes del Catastro se estiman con 3,1 metros por planta sobre rasante más una pequeña corrección de cubierta. Los patios se respetan donde la geometría original los incluye.
 - **Terreno**. Diez teselas Terrarium de Mapzen en nivel 11, remuestreadas a 50 m, suavizadas y ajustadas junto al mar. El tamaño de malla no indica precisión topográfica. El juego aproxima la costa mediante un perfil y recrea arena y espigones. Para afinar pendientes y cotas interesa sustituir la malla por el MDT05 del IGN, disponible en https://pnoa.ign.es/pnoa-lidar/productos-a-descarga.
-- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. La respuesta al contacto con peatones y mobiliario es parcial. Pueden aparecer solapes entre elementos y pendientes exageradas. No hay interiores, simulación de tráfico reglamentaria ni reproducción fotográfica de las calles.
+- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. La respuesta al contacto con peatones y mobiliario es parcial. Pueden aparecer solapes entre elementos y pendientes exageradas. El tráfico es una simulación simplificada. Las calles y las tres salas visitables están recreadas para el juego.
 
 ## Desarrollo
 

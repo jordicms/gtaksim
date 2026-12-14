@@ -5,12 +5,11 @@ import {venues,stopsIn,allowed,interaction,walkRoom,venue} from '../src/venues.j
 import {visible,walkingRoute,bends} from '../src/guidance.js'
 import {survey,inlandPlan} from '../src/survey.js'
 import {simulation,jobs} from '../src/sim.js'
-import {parking} from '../src/coastal.js'
 import {jump,trips} from '../src/trips.js'
 import {dist} from '../src/geo.js'
 import {fleet} from '../src/vehicles.js'
 const data=JSON.parse(read('data/benicassim.json'))
-data.street=survey(data);parking(data.street)
+data.street=survey(data)
 const terraces={...data,street:null,inland:inlandPlan(data)}
 const start=(s,id)=>s.start(jobs.findIndex(j=>j.id===id))
 function act(s,where,reply){

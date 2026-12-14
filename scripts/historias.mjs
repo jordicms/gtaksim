@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {simulation,yaw,diff,jobs,move} from '../src/sim.js'
 import {survey,inlandPlan} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {segment,dist,clamp} from '../src/geo.js'
 import {steeringGain} from '../src/vehicles.js'
 
@@ -130,7 +129,7 @@ function play(map,car,traffic=false){
  return {coche:car,entorno:map.street?'Residencial':'Terrazas',tráfico:traffic,aPie:+onFoot.toFixed(2),alVolante:+driven.toFixed(2),
   sellos:stamps.size,...Object.fromEntries(Object.entries(records).map(([k,v])=>[jobs[k].title,v]))}
 }
-data.street=survey(data);parking(data.street)
+data.street=survey(data)
 const cars=['gt','cala','serra','pinar']
 const trafficOnly=process.argv.includes('--trafico')
 const results=cars.map(v=>play(data,v,trafficOnly))

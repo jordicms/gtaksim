@@ -2,22 +2,21 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {simulation} from '../src/sim.js'
 import {trips,tripIndex,jump,mapLink,tripGroups,nextTripIndex,walkingPlace} from '../src/trips.js'
 import {dist} from '../src/geo.js'
 import {radar} from '../src/radar.js'
 const map=JSON.parse(read('data/benicassim.json'))
-map.street=survey(map);parking(map.street)
+map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.length,128)
+ assert.equal(trips.length,143)
  assert.equal(tripGroups.Calles.length,66)
  assert.equal(trips[9].id,'impactos')
  assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)
  assert.equal(tripIndex('?vista=inventada'),-1)
- assert.equal(trips.filter(t=>t.visit!=null).length,3)
+ assert.equal(trips.filter(t=>t.visit!=null).length,6)
  for(const [i,t] of trips.entries()){
    assert.equal(tripIndex('?fps&vista='+t.id),i)
    s.start(1);s.crash=1;s.speed=30;s.steer=1

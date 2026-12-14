@@ -5,7 +5,6 @@ import assert from 'node:assert/strict'
 import {simulation,yaw} from '../src/sim.js'
 import {initialize} from '../src/rapier.js'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {dist,segment} from '../src/geo.js'
 import {steer} from './volante.mjs'
 import {fleet} from '../src/vehicles.js'
@@ -13,7 +12,6 @@ import {coastalRoute,distance} from '../src/coastRoute.js'
 
 const data=JSON.parse(await readFile('data/benicassim.json','utf8'))
 data.street=survey(data)
-parking(data.street)
 const [south,north]=[664892697,55378185].map(id=>data.roads.find(r=>r.id===id))
 assert.ok(south.one&&north.one)
 assert.deepEqual(south.p.at(-1),north.p[0])

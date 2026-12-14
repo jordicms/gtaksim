@@ -1,0 +1,56 @@
+import {BufferAttribute} from 'three'
+
+// Static terrain only. Leave metre coordinates, texture coordinates,
+// and road data at full precision. WebGL expands the normalised short
+// attributes as floats before the vertex shader sees them.
+function shorts(attribute,signed){
+ if(attribute.normalized||!(attribute.array instanceof Float32Array))return attribute
+ const values=attribute.array,output=signed?new Int16Array(values.length):new Uint16Array(values.length)
+ const low=signed?-1:0,max=signed?32767:65535
+ for(let i=0;i<values.length;i++){
+   const x=values[i]
+   if(!(x>=low&&x<=1))return attribute
+   output[i]=Math.round(x*max)
+ }
+ return new BufferAttribute(output,attribute.itemSize,true)
+}
+
+// A Surface quad is emitted as ABC ACD. Share the diagonal only where
+// every component agrees. Creases, colour changes and texture seams
+// can require two different vertices at the very same position.
+export function packSurface(geometry){
+ const attrs=geometry.attributes
+ if(attrs.normal)geometry.setAttribute('normal',shorts(attrs.normal,true))
+ if(attrs.color)geometry.setAttribute('color',shorts(attrs.color,false))
+ const n=attrs.position.count
+ if(geometry.index||n<6)return
+ const fields=Object.entries(attrs)
+ const same=(a,b)=>{
+   for(let j=0;j<fields.length;j++){
+     const {array,itemSize:w}=fields[j][1]
+     for(let k=0;k<w;k++)if(array[w*a+k]!==array[w*b+k])return false
+   }
+   return true
+ }
+ const index=n<=65535?new Uint16Array(n):new Uint32Array(n)
+ let size=0
+ for(let i=0;i<n;i++){
+   const k=i%6
+   if(k===3&&same(i,i-3))index[i]=index[i-3]
+   else if(k===4&&same(i,i-2))index[i]=index[i-2]
+   else index[i]=size++
+ }
+ const stride=fields.reduce((s,[,attr])=>s+attr.itemSize*attr.array.BYTES_PER_ELEMENT,0)
+ if((n-size)*stride<=index.byteLength)return
+ for(const [name,{array,itemSize:w,normalized}] of fields){
+   const next=new array.constructor(w*size)
+   let j=0
+   for(let i=0;i<n;i++){
+     if(index[i]!==j)continue
+     for(let k=0;k<w;k++)next[j*w+k]=array[i*w+k]
+     j++
+   }
+   geometry.setAttribute(name,new BufferAttribute(next,w,normalized))
+ }
+ geometry.setIndex(new BufferAttribute(index,1))
+}

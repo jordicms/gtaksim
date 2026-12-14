@@ -4,7 +4,6 @@ import {readFileSync as read} from 'node:fs'
 import {Scene,PerspectiveCamera,Vector3} from 'three'
 import {simulation,move} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {parking} from '../src/coastal.js'
 import {byId,fleet,preferences,paints,faults} from '../src/vehicles.js'
 import {contacts,dent,overlap} from '../src/contact.js'
 import {jump,trips} from '../src/trips.js'
@@ -12,7 +11,7 @@ import {levante} from '../src/levante.js'
 import {litoral} from '../src/litoral.js'
 import {playerCars} from '../src/roadCars.js'
 const map=JSON.parse(read('data/benicassim.json'))
-map.street=survey(map);parking(map.street)
+map.street=survey(map)
 const trip=(s,id)=>jump(s,trips.find(t=>t.id===id))
 const advance=(s,t,k)=>{for(let i=0;i<t;i++)s.tick(1/60,k)}
 test('El garaje recuerda una pintura por modelo y no altera los récords ni la misión',()=>{

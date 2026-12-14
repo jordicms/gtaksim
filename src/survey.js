@@ -3,6 +3,8 @@ import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
+import {villasPlan} from './villas.js'
+import {cortePlan} from './corte.js'
 import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
 
@@ -64,6 +66,7 @@ export function survey(map){
  const promenade=promenadeGround(map,obstacles,parked),coastMarks=coastCrossings(map)
  const inland=inlandPlan(map,obstacles,parked),{terrers}=inland
  function pavement([px,z]){
+   if(z<lo)return inland.northPavement(px,z)
    if(inPromenade(px,z))return promenade([px,z])
    if(inTerrers(px,z))return terrers.paved(px,z)
    if(z>890&&z<2120&&px>-220&&px<0&&(z>hi||px>-98))return terrers.deck(px,z)
@@ -74,7 +77,7 @@ export function survey(map){
    return dropped(z)&&w<6.56?.035:.115
  }
  function yieldDistance(v,pedestrians){
-   let gap=v.p[1]>3350?coastalYield(coastMarks,v,pedestrians):inland.yieldAtTerrers(v,pedestrians)
+   let gap=v.p[1]>3350?coastalYield(coastMarks,v,pedestrians):inland.yieldDistance(v,pedestrians)
    if(v.p[1]>hi+32||v.p[1]<lo-32)return gap
    for(const mark of marks){
      const dir=Math.cos(v.a-mark.a),ahead=(v.p[1]-mark.z)*Math.sign(dir)
@@ -84,7 +87,7 @@ export function survey(map){
    }
    return gap
  }
- return {road,x,pos,angle,runs,marks,coastMarks,pavement,yieldDistance,...inland}
+ return {road,x,pos,angle,runs,marks,coastMarks,pavement,...inland,yieldDistance}
 }
 
 function coastalYield(crossings,v,pedestrians){
@@ -116,6 +119,14 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  }
  const terrers=terrersPlan(map,obstacles,parked)
  const torreon=torreonPlan(map,obstacles)
- const yieldAtTerrers=(v,pedestrians)=>v.p[1]>1100&&v.p[1]<2840?coastalYield(terrers.marks,v,pedestrians):Infinity
- return {obstacles,parked,town,height,terrers,torreon,yieldAtTerrers}
+ const corte=cortePlan(map,obstacles,parked)
+ const villas=villasPlan(map,obstacles)
+ const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||villas?.pavement(x,z)||0
+ function yieldDistance(v,pedestrians){
+   const z=v.p[1]
+   if(z>1100&&z<2840)return coastalYield(terrers.marks,v,pedestrians)
+   if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
+   return Infinity
+ }
+ return {obstacles,parked,town,height,terrers,torreon,corte,villas,northPavement,yieldDistance}
 }

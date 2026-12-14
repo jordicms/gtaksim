@@ -13,11 +13,9 @@ import {terrersView} from '../src/terrersView.js'
 import {coastalRoute,distance} from '../src/coastRoute.js'
 import {localPoint} from '../src/ratlla.js'
 import {trips,tripGroups,jump} from '../src/trips.js'
-import {parking} from '../src/coastal.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 const street=map.street=survey(map)
-parking(street)
 const alt={...map,street:null,inland:inlandPlan(map)}
 const plan=street.terrers,{at,marks,features,paths,cycle}=plan
 const point=(z,d=0)=>at(z,d).slice(0,2)
@@ -113,7 +111,7 @@ test('El tráfico cede el paso desde los dos sentidos y los peatones completan e
  for(const data of [map,alt]){
    const s=simulation(data),layout=data.street||data.inland
    s.net.nearby=()=>[]
-   const yieldDistance=layout.yieldDistance||layout.yieldAtTerrers
+   const {yieldDistance}=layout
    for(const mark of layout.terrers.marks){
      const {p,a,dual,far,from}=mark
      for(const dir of [1,-1]){

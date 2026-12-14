@@ -46,6 +46,16 @@ export function torreonPlan(map,obstacles=[]){
  function nearPath([x,z],r=.5){
    return paths.some(({p,w})=>p.some((b,i)=>i>0&&segment(x,z,p[i-1],b).d<w/2+r))
  }
+ const raised=paths.filter(v=>['tarima','cala','arena','enlace'].includes(v.id))
+ function pavement(x,z){
+   if(z<plazaEnd||z>182||x< -82||x>63)return 0
+   if(z<=148&&Math.abs(x-road(z))*Math.cos(angle(z))<=5.22)return .035
+   for(const {p,w,id} of raised){
+     if(p.some((b,i)=>i>0&&z>=Math.min(p[i-1][1],b[1])-w/2&&z<=Math.max(p[i-1][1],b[1])+w/2&&
+       segment(x,z,p[i-1],b).d<w/2))return id==='enlace'?.018:.006
+   }
+   return 0
+ }
  const props=[],barriers=[]
  for(const p of towerBeds)obstacles.push({p:rect(...p,2.24,2.24)})
  function prop(kind,p,a=0,w=.25,size=1){
@@ -100,5 +110,5 @@ export function torreonPlan(map,obstacles=[]){
    wall('bench',step(-1.1),step(1.1),.59,.68)
  }
  const bank=map.surfaces?.find(([k,p])=>k==='water'&&p.some(([x,z])=>x===-69.6&&z===124.1))?.[1]
- return {at,road,angle,paths,props,barriers,nearPath,bank}
+ return {at,road,angle,paths,props,barriers,nearPath,bank,pavement}
 }

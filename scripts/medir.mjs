@@ -2,13 +2,11 @@
 import {readFileSync as read} from 'node:fs'
 import {Scene} from 'three'
 import {trips,jump} from '../src/trips.js'
-import {parking} from '../src/coastal.js'
 let ctx=new Proxy({createImageData:(x,y)=>({data:new Uint8ClampedArray(x*y*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>ctx,createRadialGradient:()=>ctx},{get:(o,k)=>o[k]||(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>ctx})}
 const [models,game,world]=await Promise.all(['litoral','sim','world'].map(k=>import(process.cwd()+'/src/'+k+'.js')))
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=(await import('../src/survey.js')).survey(map)
-parking(map.street)
 const {props}=await models.litoral(...['Litoral','Paseo'].map(name=>Uint8Array.from(read('assets/'+name+'.glb')).buffer))
 const scene=new Scene(),s=game.simulation(map)
 const t0=performance.now(),w=world.buildWorld(scene,map,map.street.height,props)
@@ -27,7 +25,7 @@ if(!w.stream)report('original')
 else{
  const frame=(high=true)=>w.stream.update(...s.player(),high)
  frame();report('arranque')
- for(const i of [9,3,7,'botavara','mirador','eurosol','palmeral','senia','fondo','anden',10,'mohino','bassot','tasio','balaguer','parada-curva','playa-senillar','piruli','farcha','tarima','villa-elisa','centro','plaza','teatre','ajuntament','moll','calle-carrer-el-trinquet','la-pau','estacion',20,'horquilla','pista-bartolo','cima',21,17,'amanecer','centro-noche',9]){
+ for(const i of [9,3,7,'botavara','mirador','eurosol','palmeral','senia','fondo','anden',10,'mohino','bassot','tasio','balaguer','parada-curva','playa-senillar','piruli','la-corte','paso-torreon','farcha','tarima','bernat-artola','canyis','villa-ana','faroles','villa-elisa','voramar','centro','plaza','teatre','ajuntament','moll','calle-carrer-el-trinquet','la-pau','estacion',20,'horquilla','pista-bartolo','cima',21,17,'amanecer','centro-noche',9]){
   if(typeof i==='string')jump(s,trips.find(t=>t.id===i))
   else s.travel(i)
   for(let n=0;n<100;n++)frame()
