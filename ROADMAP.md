@@ -2,6 +2,33 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 10 · De la Ratlla a Voramar · 14 de diciembre de 2026
+
+**T → Ciudad** permite recorrer la costa en dos etapas. La [primera](https://jordicms.github.io/gtaksim/index.html?ruta=costa&coche=serra) cubre los 4.455,57 m desde la Ratlla hasta la última plaza, junto a Farcha. La [segunda](https://jordicms.github.io/gtaksim/index.html?ruta=villas) sale de ese mismo aparcamiento y recorre 1.868,99 m a pie hasta el hotel Voramar. La guía usa los controles, conserva los coches aparcados y retira el tráfico móvil. Pulsa **G** para detenerte o seguir, **X** para correr y **E** para volver al paseo libre. [Controles e informes por tramo](README.md#de-la-ratlla-a-voramar).
+
+- Se han añadido cinco llegadas al selector, que alcanza 128 destinos. Cruza el [puente de Farcha](https://jordicms.github.io/gtaksim/index.html?vista=farcha), entra en el parque y vuelve al Torreón por la [tarima](https://jordicms.github.io/gtaksim/index.html?vista=tarima). Las 24 vías peatonales suman 1.135,37 m. Se comprobaron 4.663 puntos con un metro libre de radio. El parque incluye 21 pinos, 23 palmeras y once farolas. [Referencias y comparación con la edición anterior](README.md#el-puente-de-farcha-y-el-parque-del-torreón).
+- En `npm run guiado`, los cuatro modelos siguieron la trayectoria con los dos motores sin daños. Se asignaron 30, 60, 90 y 144 Hz al GT, al Cala, al Serra y a la Pinar, respectivamente. La separación máxima respecto a la línea prevista se mantuvo por debajo de 32 cm en coche y 53 cm a pie, incluidas las paradas. El ensayo usa entradas de simulación. La medición de fotogramas se hace aparte.
+- Pasaron 201 pruebas y se verificaron los 440 paquetes de detalles de la web. El comparador del Torreón se comprobó a 320, 390, 844 y 1.440 píxeles. En `npm run measure`, los búferes de geometría en Node ocuparon 103,15 MiB al salir de Els Terrers y al regresar. Se midieron 103,95 MiB en Farcha, 104,41 en la tarima, 93,50 en Villa Elisa y 94,28 en Els Terrers al cambiar a Eco.
+
+### Cuatro recorridos con el reloj real
+
+`npm run paseo -- --completo --rondas=2` con Chrome 158.0.8127.108 sin interfaz, GPU del Apple M4 y Node 24.22.3 arm64. Dos vueltas consecutivas por modo sin recargar la partida. Alta usa la web local a 1.280 × 720 y escala 1 con teclado. Eco abre el archivo autónomo sin red a 844 × 390 y escala 2 con controles táctiles emulados. En cada vuelta se conduce el Serra con los contactos de Rapier y se corre tras bajar del coche. Los diecisiete tramos en coche y los nueve del paseo se miden por separado.
+
+| Modo | Vuelta | Tramo | FPS | p95 ms | p99 ms | > 50 ms | Máx. ms | JS MiB | Búferes MiB |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Alta | 1 | Coche | 60 | 19 | 20,5 | 2 | 57 | 124,42 | 135,93 |
+| Alta | 1 | A pie | 60 | 19,75 | 21,75 | 1 | 59,7 | 127,32 | 121,51 |
+| Alta | 2 | Coche | 60 | 19 | 20 | 1 | 90,2 | 125,31 | 135,94 |
+| Alta | 2 | A pie | 60 | 19,25 | 21,75 | 0 | 45,3 | 127,52 | 121,51 |
+| Eco | 1 | Coche | 59,9 | 18,75 | 20 | 4 | 339,3 | 114,42 | 123,14 |
+| Eco | 1 | A pie | 60 | 19,5 | 21,75 | 0 | 33,9 | 116,12 | 117,87 |
+| Eco | 2 | Coche | 60 | 18,5 | 19,5 | 2 | 109,7 | 115,68 | 123,14 |
+| Eco | 2 | A pie | 60 | 19 | 21,25 | 0 | 42,5 | 116,52 | 117,87 |
+
+El p95 y el p99 son los tiempos de fotograma que no superan el 95 % y el 99 % de los intervalos. La columna «> 50 ms» cuenta los intervalos largos. JS y búferes son `usedSize` y `backingStorageSize` de Chrome DevTools tras pedir una recolección de basura, solo en la pantalla de llegada. Los valores excluyen parte de la memoria gráfica. Las cuatro pasadas suman unos 25,30 km. Está pendiente la prueba en un teléfono físico.
+
+De 153.694 intervalos registrados, 10 duraron más de 50 ms. El pico de 339,3 ms de la primera pasada en Eco se produjo en el mirador de Els Terrers. En la segunda, el máximo en ese mismo punto fue de 29,2 ms. Las medias redondeadas pueden ocultar pausas breves. En los ocho informes no se detectaron fallos de lectura de sectores.
+
 ## Iteración 9 · El enlace de Els Terrers · 14 de diciembre de 2026
 
 **J → Costa** suma doce llegadas. Ya se puede recorrer el [mirador](https://jordicms.github.io/gtaksim/index.html?vista=mirador), bajar por la [pasarela de madera](https://jordicms.github.io/gtaksim/index.html?vista=bajada) y cruzar el paseo inferior. [Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=eurosol), [El Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=palmeral) y [Fondo](https://jordicms.github.io/gtaksim/index.html?vista=fondo) enlazan con el tramo de la Ratlla. El selector suma 123 destinos y conserva los diez atajos numéricos. Consulta [las dieciséis panorámicas y la comparación con la edición anterior](README.md#de-els-terrers-a-heliòpolis).
