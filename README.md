@@ -2,11 +2,58 @@
 
 [Jugar](https://jordicms.github.io/gtaksim/) · [Callejero](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) · [Centro](https://jordicms.github.io/gtaksim/index.html?vista=centro) · [Curva del Desert](https://jordicms.github.io/gtaksim/index.html?vista=horquilla) · [Cima del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cima) · [Amanecer](https://jordicms.github.io/gtaksim/index.html?vista=amanecer) · [Sant Tomàs de noche](https://jordicms.github.io/gtaksim/index.html?vista=centro-noche) · [Tráfico en Mohino](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=leve)
 
+## Qué hacer en Brisa
+
+**Esc** o el botón de pausa abre las nueve misiones. En móvil también puedes tocar el objetivo. Para explorar sin un encargo elige **Paseo libre**. El progreso se guarda en el navegador al completar cada misión. La recompensa solo se suma la primera vez. Las marcas de las cinco misiones originales se conservan.
+
+| Historia | Cómo jugar |
+|---|---|
+| [La lata azul](https://jordicms.github.io/gtaksim/index.html?mision=lata) | Entra en la estación, escucha a Mar y abre la consigna. Sal al coche, aparca en Bayer y lleva la película a Júlia a pie. |
+| [A telón abierto](https://jordicms.github.io/gtaksim/index.html?mision=telon) | Habla con Júlia y utiliza la mesa de luces. Puedes repetir la función. Activa el sonido para oír las notas. |
+| [Tres tintas](https://jordicms.github.io/gtaksim/index.html?mision=tintas) | Busca a Vicent en la recepción del Moll. Recorre las tres láminas en el orden que te indica. El tríptico queda sobre la mesa. |
+| [Subida al Bartolo](https://jordicms.github.io/gtaksim/index.html?mision=bartolo&coche=serra) | Pista cerrada al tráfico en el juego. Elige un coche antes de acelerar y pasa por los doce arcos. Cada modelo conserva su marca. |
+
+- **WASD** o flechas para moverte. En el coche, **Espacio** frena. A pie, **Mayús** permite correr. En pantalla táctil usa **Freno** o **Correr**.
+- **E** baja del coche, vuelve a subir si estás a menos de cinco metros o sale de una sala. **Q** entra por la puerta, conversa o utiliza el puesto cercano. En una conversación pulsa **1**, **2**, **3** o la respuesta. **Esc** la cierra. Mientras respondes, el reloj de la misión queda detenido.
+- **T → Ciudad** abre la [estación](https://jordicms.github.io/gtaksim/index.html?interior=estacion), el [teatro](https://jordicms.github.io/gtaksim/index.html?interior=teatre) y el [Moll](https://jordicms.github.io/gtaksim/index.html?interior=moll). Toca el nombre para entrar directamente o **GPS** para ir desde tu posición. La ruta sigue la calzada al volante y termina en la puerta cuando te bajas. Cada actividad da un sello también en paseo libre. Las salas, los personajes y los encargos son ficticios.
+- **C** cambia de cámara y **V** abre o cierra la vista del conductor. Arrastra para mirar alrededor. **I** acerca la cámara al coche parado y **K** guarda una captura de la escena 3D.
+
+### Garaje
+
+Detén el coche y pulsa **L** o toca el nombre sobre el velocímetro. También puedes cambiarlo a pie junto al vehículo, si hay espacio suficiente. Arrastra la maqueta para girarla y elige una de las ocho pinturas. El navegador recuerda el modelo y el color de cada coche. El parámetro `coche` de un enlace permite probar otro modelo. La prueba de impactos de Mohino conserva el GT de serie.
+
+| Coche | Conducción | Masa simulada | Velocidad máxima en llano |
+|---|---|---:|---:|
+| [Levante GT](https://jordicms.github.io/gtaksim/index.html?vista=ferrandis&coche=gt) | Deportivo | 1.490 kg | 151 km/h |
+| [Cala](https://jordicms.github.io/gtaksim/index.html?vista=centro&coche=cala) | Compacto de giro corto | 1.140 kg | 122 km/h |
+| [Serra](https://jordicms.github.io/gtaksim/index.html?vista=desert&coche=serra) | Todocamino con más agarre en tierra | 1.620 kg | 133 km/h |
+| [Pinar](https://jordicms.github.io/gtaksim/index.html?vista=estacion&coche=pinar) | Furgoneta de batalla larga y cabina elevada | 2.100 kg | 108 km/h |
+
+Las cuatro cabinas tienen retrovisores. Una cámara trasera alimenta los tres cristales con encuadres solapados. La imagen se actualiza con menos frecuencia que la vista principal. Los espejos laterales dejan de funcionar si se desprenden. El daño frontal puede reducir potencia y velocidad máxima. Un golpe lateral fuerte puede desviar la dirección. Pulsa **R** o toca el indicador de daños para reparar y recolocar el coche.
+
+### Cronoescalada
+
+También puedes detenerte en el [desvío del Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=cruce-bartolo) en paseo libre y pulsar **Q**. El reloj comienza al acelerar. El recorrido mide 2.936 m, desde el cruce con la CV-147 hasta la cima. Los avisos de curva siguen el eje de la pista. **R** o **Rescate** devuelve el coche al último control y añade cinco segundos. Lo mismo sucede al permanecer dos segundos fuera de pista.
+
+Al superar tu marca se guardan los doce parciales y el recorrido de ese modelo. En el siguiente intento se ve la diferencia en cada arco. Un coche turquesa y un punto en el minimapa reproducen tu mejor subida. La referencia se desvanece al coincidir con tu coche y carece de colisión. Desactívala en **Esc → Cronoescalada**. Las subidas de más de media hora conservan los parciales sin guardar el recorrido. Los datos se guardan en local. Al abrir el HTML sin conexión y al jugar en la web se usan ubicaciones de almacenamiento distintas.
+
+### Álbum local
+
+Para generar `Brisa-Historias.html` junto a `Brisa.html`, ejecuta estos comandos con Chrome y el servidor local de `node scripts/serve.mjs` en marcha. El álbum muestra 27 capturas de la partida. Puedes recorrerlas con las flechas, pulsar los controles o deslizar la imagen en una pantalla táctil. Cada capítulo incluye un acceso al juego local y otro a la web.
+
+```sh
+fotos=$(mktemp -d)
+BRISA_CAPTURAS="$fotos/vida" npm run vida
+BRISA_CAPTURAS="$fotos/subida" npm run subida
+BRISA_CAPTURAS="$fotos/cabinas" npm run retrovisores
+npm run album -- "$fotos/vida" "$fotos/subida" "$fotos/cabinas" "$fotos/coches"
+```
+
 ## Viajes rápidos
 
 Pulsa **J** o toca **Viajes** para elegir entre **101 destinos**. En **Todos** aparecen los 35 destinos de la tabla y, a continuación, las 66 llegadas del [callejero](CALLEJERO.md). Los filtros **Centro**, **Calles**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
-En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el GT se queda en una vía conectada cercana.
+En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
 **B** retrocede y **N** o **Siguiente** avanza dentro del grupo. Los atajos **1–9** y **0** se mantienen siempre. Si el atajo lleva fuera del grupo, se vuelve a **Todos**. Al viajar dejas la misión en curso y empiezas un paseo libre. Se conservan las mejores marcas.
 
@@ -50,7 +97,7 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 
 Para empezar a pie, abre [Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer), [el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet), [Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) o [la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar). Los enlaces directos de calle abren el grupo **Calles** para continuar con **B** y **N**.
 
-Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada, no la posición del vehículo después de conducir.
+Con **M** selecciona un destino o pulsa una calle fuera de los marcadores. El mapa muestra la vía conectada más próxima y su distancia al punto señalado. Elige **Marcar ruta** para conducir hasta allí o **Viaje rápido** para aparecer en la calzada. Puedes guardar la URL tras cada salto. Los enlaces identifican el destino de llegada. La posición cambia al conducir.
 
 ## Comparar las físicas en Mohino
 
@@ -94,15 +141,21 @@ La web descarga `rapier.gz` al abrir esta prueba. El HTML autónomo lo lleva inc
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre las cuatro vistas de Heliòpolis en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
-- **Carretera despejada**. `npm run conduccion` maneja el GT por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 22 recorridos se incluyen en `npm run pages`.
+- **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
+- **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
+- **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
+- **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
+- **Cabina**. `npm run retrovisores` mide 150 intervalos reales por coche detenido y otros 150 en marcha en Mohino. Define `BRISA_ANTERIOR` con la ruta a otra copia del juego para comparar. Todos estos recorridos admiten `BRISA_CAPTURAS` para guardar imágenes.
 
 ## Tráfico y costa
 
-Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. Cada cara de la carrocería acumula sus propios impactos. El GT puede perder las dos ópticas, la matrícula trasera y los dos retrovisores. Los fragmentos desaparecen a los 24 segundos de simulación. Reparar o viajar restablece las piezas y el mobiliario y retira los restos. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
+Los contactos usan rectángulos orientados, masa estimada y velocidad relativa. Los coches pueden derrapar, girar, desplazar a otro vehículo y volver al carril si aún funcionan. Un golpe fuerte puede mover un coche aparcado. Cada cara de la carrocería acumula sus propios impactos. Los cuatro coches pueden perder las dos ópticas, la matrícula trasera y los dos retrovisores. Los fragmentos desaparecen a los 24 segundos de simulación. Reparar o viajar restablece las piezas y el mobiliario y retira los restos. Los vehículos del tráfico con daño máximo quedan averiados. El coche del jugador conserva la movilidad incluso con la carrocería al 100 % de daño.
 
-Los bancos pueden volcar o romperse. Las papeleras, motos estacionadas y bolardos cartográficos pueden caer. Los peatones reaccionan tanto al GT como al resto del tráfico, pierden el equilibrio si hay contacto y vuelven a caminar. Los demás elementos del decorado aún tienen cobertura parcial. El mobiliario interactivo se registra al cargar los modelos 3D.
+Los bancos pueden volcar o romperse. Las papeleras, motos estacionadas y bolardos cartográficos pueden caer. Los peatones reaccionan al coche del jugador y al resto del tráfico, pierden el equilibrio si hay contacto y vuelven a caminar. Los demás elementos del decorado aún tienen cobertura parcial. El mobiliario interactivo se registra al cargar los modelos 3D.
 
-Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
+En los cruces se agrupan los nodos próximos y se da paso según la aproximación, la vía y la espera. Se considera la posición del jugador. Los conductores intentan evitar salidas bloqueadas y frenan según la orientación y las dimensiones del vehículo que tienen delante. Todavía pueden formarse colas en los pasos estrechos.
+
+Fuera de la calzada, el coche pierde agarre y conserva la inercia. En llano a fondo el GT se estabiliza cerca de 126 km/h en terreno abierto y 104 km/h en arena. La arena se estima por proximidad a la orilla.
 
 El tramo detallado de la CV-1502 alcanza unos **1.030 m y 17 pasos de peatones**. En Mohino se han modelado el cruce y una fuente. La [referencia de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.02625145,0.04375443&heading=198) muestra paneles horizontales blancos, pilares, jardín, palmeras, farolas curvas y la continuidad del paso sobre el carril bici. Las entradas a fincas, la repetición de los paneles y la distribución de los árboles se han estimado fuera del encuadre.
 
@@ -155,7 +208,7 @@ Las plantas y las huellas proceden de la cartografía. La asignación de cada fa
 
 ## Luz y paisaje
 
-En **J → Luz** recorre la orilla al amanecer y por la mañana, la curva al atardecer y el centro de noche. Pulsa **C** para cambiar de cámara y **V** para entrar en el GT. Toca el reloj para repetir una escena a otra hora.
+En **J → Luz** recorre la orilla al amanecer y por la mañana, la curva al atardecer y el centro de noche. Pulsa **C** para cambiar de cámara y **V** para ver la cabina. Toca el reloj para repetir una escena a otra hora.
 
 El ciclo de verano coordina cielo, sombras, reflejos y brillo del mar. En Alta, el coche y los cristales usan una vista del entorno que se renueva al moverte, cambiar de luz o cargar edificios. Solo se muestra una captura cuando están listas sus seis caras. Los faroles cercanos iluminan las fachadas. La luz de los más alejados queda sobre el pavimento. El tratamiento de contraste y brillo requiere soporte de color en coma flotante. En Eco se simplifican los reflejos y se conservan sombras de contacto bajo vehículos y personas.
 
@@ -181,7 +234,7 @@ Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y des
 
 Tras cambiar las calles, las huellas o los puntos de observación, ejecuta `npm run calles` y vuelve a compilar. El comando `npm run map` incluye ese paso. Con el servidor local de `npm start` activo, ejecuta `npm run callejero` en otra terminal para recorrer las 66 calles con teclado en la web y con táctil emulado en el HTML sin conexión. `npm run interior` prueba los recorridos de Centro, Montaña y Luz. Ambos admiten `BRISA_URL` para indicar otra web y `BRISA_CAPTURAS` para guardar imágenes.
 
-Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye el coche, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
+Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye los cuatro coches, las salas, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
 
 ## Recorrido recomendado
 

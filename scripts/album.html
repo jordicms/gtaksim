@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · Historias y garaje</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#faefd7;background:#0b252e;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1360px,94vw);margin:auto}header,section,.row,.frames,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:83px;border-bottom:1px solid #ffffff30}header strong{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:950;letter-spacing:-1.6px;font-style:italic}
+header b,small{font-size:11px;letter-spacing:2px;text-transform:uppercase}header b{font-style:normal;padding-left:14px;border-left:1px solid #fcf4da66}
+small{font-weight:750;color:#8edaca}button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #fb9339;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:20px 0}
+nav button{background:#14343e;border-radius:6px;padding:11px 2px;font-size:14px;font-weight:720}
+button:hover,a:hover{color:white;background:#23505a}button[aria-pressed=true]{color:#102d36;background:#ffca53}
+article{display:grid;grid-template-columns:minmax(0,3fr) minmax(258px,1fr);overflow:hidden;background:#12353e;border-radius:16px}
+figure{margin:0;position:relative;background:#173540;touch-action:pan-y}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+section{padding:clamp(20px,2.4vw,36px);align-items:flex-start;flex-direction:column;gap:22px}
+h1{font-size:clamp(29px,3.8vw,60px);line-height:1.04;letter-spacing:-.043em;margin:16px 0;color:#fff4db}
+p{font-size:clamp(14px,1.22vw,17px);color:#e1ece9;line-height:1.55;margin:10px 0}
+.actions{display:grid;gap:8px;width:100%}.actions a{padding:11px 18px;font-size:14px;font-weight:750;text-align:center;border-radius:9px}
+#web{background:#ffca53;color:#0c2932}#web:hover{background:#ffc080}#file{border:1px solid #f3ead06b}
+.row{margin-top:16px}.frames{justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.frames button{padding:9px 13px;border:1px solid #ffffff30;border-radius:8px;font-size:14px}
+.frames button[aria-pressed=true]{color:#132d36;background:#9ddfce}
+#back,#next{font-size:24px;color:#ffca53;border-radius:50%;border:1px solid #ffca5380;width:44px;height:44px;flex-shrink:0}
+#position{font-size:13px;font-weight:750;color:#98dcca;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #ffffff21;margin:26px 0 16px;padding:16px 0 10px;color:#a6bec2;font-size:12px;flex-wrap:wrap}
+@media(min-width:1000px){main{max-width:max(960px,min(1360px,calc((100vh - 255px)*2.37)))}}
+@media(max-width:870px){
+ header{height:61px}header b{padding-left:0;border:0}header strong{font-size:23px;gap:8px}header svg{width:32px}
+ header small{display:none}nav{grid-template-columns:repeat(4,1fr);padding:12px 0}nav button{font-size:12px;padding:10px 0}
+ article{grid-template-columns:1fr}section{gap:6px;padding:15px 18px}.actions{grid-template-columns:1fr 1fr}
+ .actions a{padding:10px 1px;font-size:13px}h1{margin:6px 0}p{margin:6px 0 10px}
+ .frames{gap:5px;width:100%;justify-content:center;order:2}.frames button{font-size:12px;padding:9px}
+ .row{flex-wrap:wrap;gap:8px;margin-top:11px;justify-content:center}#position{min-width:110px;text-align:center}
+ #back,#next{width:40px;height:40px}footer{margin-top:12px;gap:6px}footer span:first-child{display:none}
+}
+</style></head>
+<body><main>
+<header><strong><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><clipPath id="disc"><circle cx="22" cy="22" r="21"/></clipPath><g clip-path="url(#disc)"><rect width="44" height="44" fill="#ffb63c"/><path d="M0 21Q8 17 20 21T45 21V45H0" fill="#184654"/><path d="M0 24Q8 19 20 24T45 24M0 30Q8 25 20 30T45 30M0 36Q8 31 20 36T45 36" stroke="#fff4db" stroke-width="2.7" fill="none"/></g></svg>BRISA<b>Benicàssim</b></strong><small>Historias y garaje</small></header>
+<nav id="chapters" aria-label="Historias y coches"></nav>
+<article>
+<figure><img id="image" alt=""></figure>
+<section aria-live="polite">
+<div><small id="topic"></small><h1 id="title"></h1><p id="note"></p></div>
+<div class="actions"><a id="web" target="_blank" rel="noopener">Jugar en la web ↗</a><a id="file">Abrir sin conexión</a></div>
+</section>
+</article>
+<div class="row"><div id="frames" class="frames" role="group" aria-label="Vistas"></div><button id="back" aria-label="Vista anterior">←</button><span id="position"></span><button id="next" aria-label="Vista siguiente">→</button></div>
+<footer><span>Usa las flechas del teclado para recorrer las imágenes.</span><span>Capturas del juego · © OpenStreetMap · D. G. del Catastro · Mapzen</span></footer>
+</main><script>
+const data=/*CHAPTERS*/
+const get=id=>document.getElementById(id)
+let current=-1,frame=0
+function choice(parent,text,fn){
+ const b=document.createElement('button')
+ b.textContent=text;b.onclick=fn;get(parent).append(b)
+}
+function select(id,n){
+ for(const [i,b] of [...get(id).children].entries())b.setAttribute('aria-pressed',String(i===n))
+}
+function show(index,n=0){
+ const [,name,detail,url,views]=data[index]
+ if(current!==index){
+   current=index;select('chapters',index)
+   get('frames').replaceChildren()
+   views.forEach(([text],i)=>choice('frames',text,()=>show(current,i)))
+   get('topic').textContent=index<4?'Misión · '+(index+1)+' de 4':'Garaje · '+(index-3)+' de 4'
+   get('title').textContent=name;get('note').textContent=detail
+   get('web').href='https://jordicms.github.io/gtaksim/index.html?'+url;get('file').href='Brisa.html?'+url
+ }
+ frame=n;select('frames',n)
+ get('position').textContent=(n+1)+' / '+views.length
+ get('image').src=views[n][1];get('image').alt=name+' · '+views[n][0]
+ history.replaceState(null,'','#'+(index+1)+'-'+(n+1))
+}
+function advance(d){
+ let i=current,f=frame+d
+ if(f<0){i=(i+data.length-1)%data.length;f=data[i][4].length-1}
+ else if(f>=data[i][4].length){i=(i+1)%data.length;f=0}
+ show(i,f)
+}
+data.forEach(([name],i)=>choice('chapters',name,()=>show(i)))
+get('next').onclick=()=>advance(1);get('back').onclick=()=>advance(-1)
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)})
+let first
+get('image').ontouchstart=e=>first=e.touches[0].clientX
+get('image').ontouchend=e=>{const dx=e.changedTouches[0].clientX-first;if(Math.abs(dx)>64)advance(dx>0?-1:1)}
+const [i,f]=location.hash.slice(1).split('-').map(x=>Number(x)-1)
+if(data[i]?.[4][f])show(i,f)
+else show(0)
+</script></body></html>

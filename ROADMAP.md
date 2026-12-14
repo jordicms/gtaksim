@@ -2,6 +2,39 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 6 · Historias, garaje y cronoescalada · 14 de diciembre de 2026
+
+**Esc** abre las nueve misiones. Empieza por [La lata azul](https://jordicms.github.io/gtaksim/index.html?mision=lata), visita el [teatro](https://jordicms.github.io/gtaksim/index.html?mision=telon) o termina el tríptico del [Moll](https://jordicms.github.io/gtaksim/index.html?mision=tintas). **T → Ciudad** permite entrar directamente o llegar con GPS hasta cada puerta. En [la subida al Bartolo](https://jordicms.github.io/gtaksim/index.html?mision=bartolo&coche=serra), pulsa **L** antes de acelerar para cambiar de coche. Consulta los [controles y las reglas de la subida](README.md#qué-hacer-en-brisa).
+
+| Área | Cambios |
+|---|---|
+| Jugabilidad | Tres salas con objetos, diálogos y colisiones, tres personajes y tres sellos persistentes. Se conserva el progreso de las cinco misiones originales. Los interiores son escenarios ficticios. El jugador regresa a la misma puerta y conserva el coche aparcado. |
+| Vehículos | Levante GT, Cala, Serra y Pinar con dimensiones y masas propias. Ocho pinturas, volante y agujas móviles, retrovisores, cuatro apoyos y cinco piezas desprendibles. La pendiente, las averías de motor y los daños en la dirección influyen en la conducción. |
+| Navegación y tráfico | Giros de GPS según el radio de cada modelo y desvíos a pie para esquivar obstáculos próximos. Los coches solicitan paso en grupos de cruces y evitan alimentar algunas colas. La prioridad considera distancia, vía, espera y aproximación del jugador. No hay un planificador global de desvíos. |
+| Actividad de montaña | 2.936,33 m a pista cerrada, doce arcos y avisos de curva. El reloj comienza al acelerar. Al salirse de la pista durante dos segundos o pedir un rescate se suman cinco segundos y se vuelve al último control. Para cada modelo se guardan los parciales y una trayectoria de referencia, muestreada a 5 Hz con un máximo de treinta minutos. |
+
+### Pruebas de conducción
+
+- `npm run conduccion` recorrió 144.967,64 m sumando los 88 trayectos de los cuatro coches por carreteras despejadas. Se comprobaron 731.852 posiciones de rueda. El menor margen estimado al borde fue de 41,4 cm con la Pinar. La máxima diferencia vertical entre apoyo y suelo simulado fue de 1,644 mm.
+- `npm run historias` completa las tres historias con las entradas del jugador. La entrega recorre 1,195 km entre la estación y Bayer. Se repitió con cada coche, con tráfico y sin él, sin daños. También se completaron las tres historias con el GT en la edición de terrazas despejada. La prueba con tráfico usa una semilla fija.
+- `npm run bartolo` realiza dos intentos con cada coche. Los ocho alcanzaron los doce controles sin daños ni rescates. La prueba verifica el pago único por partida, la conservación de las cuatro marcas y la lectura de la trayectoria anterior.
+- `npm run vida` comprueba el uso real de los controles, el error y reintento en los puzles, los tres sellos, la navegación y el garaje. Combina la web con teclado, la edición autónoma con táctil emulado y la vista cenital sin WebGL 2. Las comprobaciones de Chrome son independientes de las de Pages.
+
+### Rendimiento y límites
+
+Chrome 158.0.8127.108 en un Mac con Apple M4, Node 24.22.3 arm64. Alta a 1280 × 720 y Eco a 844 × 390, escala 1. En `npm run subida` el reloj de prueba avanza 80 ms por entrada de teclado. Se verifican los parciales frente a la simulación y se recarga el juego antes del segundo intento. Los tiempos son de juego. Para medir fotogramas se usa el reloj real en una prueba independiente.
+
+| Dos ascensos por edición | Primero | Segundo | Búferes de Chrome en meta, primero / segundo |
+|---|---:|---:|---:|
+| Web · Alta · Serra | 03:49,84 | 03:16,07 | 107,37 / 107,51 MiB |
+| HTML sin red · Eco · Pinar | 03:50,75 | 03:17,87 | 102,42 / 102,57 MiB |
+
+La memoria se leyó con Chrome DevTools después de solicitar la recolección de basura. Se excluye parte de la memoria gráfica. Las cuatro pasadas suman 11,75 km. El segundo arranque comprueba la persistencia de marcas. Las cifras de memoria corresponden a sesiones recargadas entre intentos.
+
+Para comparar la cabina se usó `npm run retrovisores` con el autónomo de la revisión `604bf77` y la edición con retrovisores activos. Se midieron 150 intervalos de refresco por coche parado y otros 150 en marcha con la Pinar en Mohino. La mediana fue de 16,7 ms en todas las series. En Alta, el p95 osciló entre 33,3 y 33,4 ms con ambas versiones. En Eco fue de 16,7 a 16,8 ms. En la pasada en movimiento de Alta, 45 de 150 intervalos superaron 25 ms con los espejos activos y 58 en la referencia. La carga del equipo varió entre pasadas. Estos resultados no garantizan 60 FPS sostenidos. El retrovisor usa una sola toma para los tres cristales y limita la frecuencia cuando el coche se detiene.
+
+**Falta la prueba con un móvil físico.** La emulación usa la GPU del Mac. La física habitual de la ciudad y la subida es la clásica. Rapier sigue disponible en los ensayos de Mohino. Las mediciones de las iteraciones anteriores corresponden a sus versiones respectivas.
+
 ## Iteración 5 · Centro, montaña y gráficos · 14 de diciembre de 2026
 
 Los puntos 6, 7 y 8 de la lista de prioridades se pueden recorrer con **J → Centro**, **J → Calles**, **J → Montaña** y **J → Luz**. Hay 101 destinos, incluidos 66 de calle. El buscador prioriza los nombres completos y admite consultas sin tildes. Se mantienen los diez atajos numéricos originales. **B** y **N** recorren el grupo elegido. Consulta los [viajes y controles](README.md#viajes-rápidos) y las [referencias de calle](README.md#referencias-del-centro-y-del-interior).
@@ -101,6 +134,8 @@ Se tomó una lectura con los sectores cargados y tras solicitar la recolección 
 En `npm run measure`, la geometría única y las instancias de Els Terrers ocupan 87,77 MiB tanto antes como después de la ruta. Se midieron 82,71 MiB en Mohino, 80,60 en el Bassot, 80,58 en Pintor Tasio y 80,03 en el Desert. Estas cifras se obtienen en Node y excluyen las texturas.
 
 ### Repetir y publicar
+
+Para reproducir la versión actual, consulta también [las pruebas de navegador y conducción](README.md#repetir-las-mediciones) y [cómo generar el álbum local](README.md#álbum-local).
 
 Desde la raíz del repositorio que contiene `package.json`, usa Node 22 o superior. La carpeta se llama `juego/` en el espacio de trabajo original.
 
