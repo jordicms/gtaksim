@@ -1,13 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
-import {simulation} from '../src/sim.js'
+import {simulation,move} from '../src/sim.js'
 import {jump,trips} from '../src/trips.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
 import {activate,runs,scenario,fleet} from '../src/lab.js'
 import {tyre} from '../src/tyres.js'
-import {overlap} from '../src/contact.js'
+import {body,overlap} from '../src/contact.js'
+import {laneAt} from '../src/mohinoTraffic.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=survey(map)
@@ -308,8 +309,9 @@ test('Tráfico manual espera al acelerador y se desmonta incluso al bajar antes 
    if(!s.lab){s.tick(1/60);assert.ok(s.traffic.length>0)}
  }
 })
-test('Si no se descarga Rapier, Tráfico vuelve al Alcance clásico con su coche detenido',async()=>{
+test('Si no se descarga Rapier, Tráfico vuelve al Alcance clásico con su coche detenido',async t=>{
  const {labControls}=await import('../src/labUI.js')
+ const warning=t.mock.method(console,'warn',()=>{})
  const l=reset(false),point=l.target.p.slice()
  const globals={document:{getElementById:()=>({})},location:{search:'?prueba=trafico&caso=grave'},window:{},fetch:async()=>({ok:false,status:503})}
  const originals=Object.fromEntries(Object.keys(globals).map(k=>[k,globalThis[k]]))
@@ -318,6 +320,8 @@ test('Si no se descarga Rapier, Tráfico vuelve al Alcance clásico con su coche
    let notice=''
    labControls(s,assert.fail,t=>notice=t).start(true)
    await new Promise(resolve=>setImmediate(resolve))
+   assert.equal(warning.mock.callCount(),1)
+   assert.match(warning.mock.calls[0].arguments[0].message,/Rapier 503/)
    assert.match(notice,/clásico/)
    assert.ok(!l.engine&&!l.pending&&l.target.waiting&&l.target.v===0)
    assert.equal(l.mode,'alcance')
@@ -392,6 +396,32 @@ test('El conductor frena y espera si el carril de retorno está ocupado',async()
  assert.ok(!clear.blocked&&clear.pace===7&&clear.turn<0)
 })
 
+test('Un coche desplazado espera a que pase otro y se reincorpora en la curva de Mohino',()=>{
+ for(const hz of [30,60,144]){
+   const l=reset(false),v=l.target
+   scenario(s,'trafico','libre')
+   const z=3395,a=-l.axis(z)[2]
+   Object.assign(v,{p:l.axis(z,-2.36).slice(0,2),a,offset:0,damage:.22})
+   const pass={trial:true,a,pace:12,v:12,offset:0,p:move(l.axis(z),a,-3),seed:.6}
+   s.traffic.push(pass)
+   l.engine=create(s,l);l.started=true
+   for(let i=0;i<6*hz;i++){
+     s.tick(1/hz,{brake:true})
+     assert.ok(!overlap(v.p,v.a,pass,body(v)))
+     assert.equal(v.damage,.22)
+     assert.ok(!pass.damage&&v.v>0)
+     if(i===hz-1){
+       assert.ok(v.v<2&&v.braking)
+       assert.ok(laneAt(l.axis,v.p).side< -2)
+     }
+   }
+   const lane=laneAt(l.axis,v.p)
+   assert.ok(Math.abs(a-lane.angle)>.1)
+   assert.ok(Math.abs(lane.side)<.1&&Math.abs(v.a-lane.angle)<.05)
+   assert.ok(Math.abs(v.v-7)<.1&&pass.p[1]<v.p[1]-20)
+ }
+})
+
 test('Las filas de carga arrancan en las mismas posiciones, sin impactos ni salidas de la carretera',()=>{
  for(const n of [5,16]){
    let positions
@@ -432,7 +462,11 @@ test('Doble alcance. El golpe trasero conserva el frontal y solo desprende las p
    assert.equal(s.dentVersion,2)
    assert.equal(s.damage,1)
    assert.ok(s.furniture.scraps.every(b=>b.y>=0&&Number.isFinite(b.x+b.z)))
-   s.rescue()
+   if(hz===60)jump(s,trips.find(t=>t.id==='desert'))
+   else s.rescue()
    assert.ok(!s.panels&&!s.detached&&!s.furniture.scraps.length&&!s.lab)
+   assert.ok(!s.traffic.some(v=>v.trial))
+   s.tick(1/60)
+   assert.ok(!s.damage&&!s.furniture.scraps.length)
  }
 })

@@ -36,8 +36,8 @@ export function labControls(state,restart,notice){
    if(mode==='frenada')return r.speed+' km/h · '+decimal(r.distance)+' m · '+decimal(r.time)+' s'
    if(mode==='derrape')return r.degrees+'° · '+decimal(r.distance)+' m de derrape'
    if(mode==='trafico'){
-     if(r.front!=null)return 'Frente '+r.front+' % · Detrás '+r.rear+' %'
-     if(r.active!=null)return r.active+' en física · '+r.entered+' altas · '+r.left+' bajas'
+     if(r.front!=null)return 'Frontal '+r.front+' % · Trasera '+r.rear+' %'
+     if(r.active!=null)return 'Activos '+r.active+' · Entradas '+r.entered+' · Salidas '+r.left
      if(r.status==='libre')return 'Sin contacto · '+decimal(r.offset)+' m'
      const recovery=r.status==='averia'?'Avería':r.recovery==null?'En deriva':decimal(r.recovery)+' s'
      return r.speed+' km/h · '+decimal(r.offset)+' m · '+recovery
@@ -116,6 +116,14 @@ export function labControls(state,restart,notice){
    if(code==='KeyH')toggle()
    if(code==='KeyG')restart(true)
  }
+ function trafficHint(lab){
+   if(variant==='doble')return 'Daños por cara · '+(lab.result?.parts??lab.lost??0)+' piezas desprendidas'
+   if(lab.fleet)return lab.fleet.count+' coches · '+(lab.fleet.moving?'En circulación':'Fila detenida')
+   if(variant==='tramo')return 'Rapier a menos de 18 m · Ruta al superar 24 m'
+   if(variant==='libre')return 'Desvío máximo respecto al carril'
+   if(lab.result?.status==='averia')return 'Velocidad relativa · Desvío · Inmovilizado'
+   return 'Velocidad relativa · Desvío · Recuperación'
+ }
  function hud(flat){
    const lab=state.lab
    el('lab').hidden=!lab
@@ -133,9 +141,9 @@ export function labControls(state,restart,notice){
    const touch=globalThis.matchMedia?.('(max-width:930px),(pointer:coarse)').matches
    const prompt=traffic?(lab.started?'En circulación':touch?'Pulsa Ensayo o acelera':'Pulsa G o acelera'):drift?'Gira y pulsa '+(touch?'Mano':'Mayús'):braking?'Acelera y pulsa '+(touch?'Freno':'Espacio'):'Mantén W o pulsa Ensayo'
    el('measure').textContent=started?show(lab.result||sample(lab)):progress?(traffic?'En circulación…':'Acelerando…'):prompt
-   const hint=traffic&&variant==='doble'?'Daños por cara · '+(lab.lost||0)+' piezas sueltas':lab.fleet?lab.fleet.count+' coches · '+(lab.fleet.moving?'En circulación':'Fila detenida'):lab.proximity?'Rapier a menos de 18 m · Ruta al superar 24 m':traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
-     lab.result?.status==='averia'?'Velocidad relativa · Desvío · Inmovilizado':'Velocidad relativa · Desvío · Recuperación'):drift?'Deriva máxima · Recorrido sobre 8°':braking?'Velocidad inicial · Distancia · Tiempo':
-     mode==='vuelco'?'Altura e inclinación máximas':mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
+   const hint=traffic?trafficHint(lab):drift?'Deriva máxima · Recorrido sobre 8°':
+     braking?'Velocidad inicial · Distancia · Tiempo':mode==='vuelco'?'Altura e inclinación máximas':
+     mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
    el('compare').textContent=results[mode][other]?other+'   '+show(results[mode][other]):hint
    el('swapMotor').hidden=physical()&&!drift
    el('axles').hidden=!(braking||drift)

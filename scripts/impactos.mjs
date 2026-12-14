@@ -32,8 +32,8 @@ console.table(stats.map((samples,i)=>{
   'mediana ms/paso':samples[12].toFixed(4),'p95 ms/paso':samples[22].toFixed(4)}
 }))
 
-// Additional load test with a line of vehicles in the same lane. These are
-// stationary at the start. This is not a benchmark of traffic pathfinding.
+// Keep the original chain impact alongside matched parked and moving lines.
+// All three share the lane, with no route search or GPU work.
 const loads=[]
 for(const n of [5,16])for(const mode of ['Cadena','Parada','En marcha']){
  const samples=[]

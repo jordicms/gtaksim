@@ -88,7 +88,7 @@ function controls(){
     if(show){orbit=.78;lift=-.32}
   }
   if(code==='KeyK'&&!flat)photoPending=true
-  if(code==='KeyR'){s.rescue();resetCamera()}
+  if(code==='KeyR')repair()
   if(code==='KeyQ')notice(s.talk())
   if(code==='KeyT')menu('world')
  }
@@ -119,8 +119,8 @@ function controls(){
  $('tripKey').onclick=()=>menu('trips')
  $('nextTrip').onclick=()=>cycleTrip(1)
  trips.forEach((t,i)=>{
-   const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null?'A pie':'Coche')
-   const n=document.createElement('i');n.textContent=(i+1)%10;el.prepend(n)
+   const el=button('stops',t.name,()=>quick(i),t.detail,t.visit!=null||t.walk?'A pie':'Coche')
+   const n=document.createElement('i');n.textContent=i<10?(i+1)%10:'↗';el.prepend(n)
  })
  $('go').onclick=()=>{s.free(selected);resume()}
  $('travel').onclick=mapTravel
@@ -144,7 +144,9 @@ function controls(){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}
- $('reset').onclick=()=>{s.rescue();resetCamera();resume()}
+ function repair(){s.rescue();resetCamera()}
+ $('damage').onclick=repair
+ $('reset').onclick=()=>{repair();resume()}
  $('flat').onclick=()=>{flat=!flat;resize();resume()}
  $('audio').onclick=toggleAudio
  addEventListener('resize',resize)
@@ -235,8 +237,8 @@ function hud(){
  text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
  text('tip',s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
- text('damage',s.foot||s.damage<.01?'':'Daño '+Math.round(s.damage*100)+' % · R reparar')
- text('gear',s.foot?'A pie':s.speed<0?'Marcha atrás':v<.1?'Punto muerto':'Marcha 0'+(1+Math.floor(v/8)))
+ text('damage',s.foot||s.damage<.01?'':'Daño '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
+ text('gear',s.foot?'A pie':v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+v*2.38+'%,#ffffff66 '+v*2.38+'%)'
  if(v>1||s.foot||s.t>15)$('help').style.opacity=0
 }
@@ -280,7 +282,7 @@ async function boot(){
  }
  s=simulation(map,notice,records)
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Ferrandis Salvador · tramo residencial y paseo con referencias de 2015 a 2024. Se han revisado también el tramo central de Heliòpolis y la iglesia de Sant Tomàs con vistas de noviembre de 2024. El resto del término se genera a partir de cartografía. Los accesos en coche se ajustan a la carretera conectada más cercana. Los cerramientos y jardines inferidos a partir de parcelas son aproximados, al igual que las alturas y los acabados.')
+ text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Ferrandis Salvador · tramo residencial y paseo con referencias de 2015 a 2024. Se han revisado también el tramo de Heliòpolis hasta Pintor Tasio y la iglesia de Sant Tomàs con vistas de noviembre de 2024. El resto del término se genera a partir de cartografía. Los accesos en coche se ajustan a la carretera conectada más cercana. Los cerramientos y jardines inferidos a partir de parcelas son aproximados, al igual que las alturas y los acabados.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)

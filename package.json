@@ -12,7 +12,8 @@
     "measure": "node scripts/medir.mjs",
     "impactos": "node scripts/impactos.mjs",
     "map": "node scripts/map.mjs && npm run build",
-    "navegador": "node scripts/navegador.mjs"
+    "navegador": "node scripts/navegador.mjs",
+    "recorrido": "node scripts/recorrido.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

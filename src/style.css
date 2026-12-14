@@ -54,7 +54,9 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #mapGrid{gap:9px}#places{max-height:22vh}
 }
 @media(max-width:420px){#day{display:none}#brand small{display:none}#brand{font-size:19px}}
-#damage{display:block;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}
+#damage{display:block;pointer-events:auto;background:var(--glass);padding:7px 10px;width:fit-content;margin-left:auto;border:1px solid #ffffff36;color:#ffcc91;font:bold 11px system-ui;letter-spacing:.03em;margin-top:3px}#damage:empty{display:none}
+#damage:hover{background:#324758}
+@media(pointer:coarse){#damage{min-height:34px}}
 #lab{position:absolute;left:var(--edge);top:calc(var(--edge) + 63px);background:var(--glass);padding:16px;border:1px solid #ffffff26;box-shadow:0 6px 25px #0e22332b;border-radius:16px;min-width:258px;font-variant-numeric:tabular-nums}
 .labActions{align-items:stretch}#lab .over{align-items:center}
 #lab .over,.labActions{display:flex;justify-content:space-between;gap:6px}
@@ -105,4 +107,13 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 }
 @media(max-width:620px) and (min-height:531px){
  #perf{top:auto;bottom:calc(190px + env(safe-area-inset-bottom));width:min(205px,55vw)}
+}
+@media(pointer:coarse){
+ #cases button,#trials button,.labActions button{min-height:31px}
+ #touch:has(#hand:not([hidden])) button{width:min(48px,10.65vw)}
+}
+@media(max-width:370px){
+ #lab{max-width:calc(100vw - 24px)}
+ #cases button{padding-inline:3px}
+ #measure{font-size:12px}
 }
