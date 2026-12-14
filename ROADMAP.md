@@ -2,6 +2,16 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 11 · La Corte y el paseo de las villas · 14 de diciembre de 2026
+
+**J → Costa** da acceso a [La Corte](https://jordicms.github.io/gtaksim/index.html?vista=la-corte), al [paso del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon), a [Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=bernat-artola) y a la [playa de Voramar](https://jordicms.github.io/gtaksim/index.html?vista=playa-voramar). Hay quince destinos nuevos y 143 en total. [Las trece panorámicas y los planos municipales](README.md#de-la-corte-a-voramar) documentan la zona y las aproximaciones del juego.
+
+- Los últimos 268 m de Ferrandis Salvador completan 4.460,43 m de avenida y 54 pasos peatonales. En la bifurcación, el carril bici cruza hacia la playa. Las 27 plazas ocupadas en batería y las 14 en línea dejan libres el paso de peatones, las calles laterales y el final de la guía. Se comprobó la cesión ante los peatones que cruzan desde ambos lados en las dos ediciones del paseo.
+- Los 36 caminos frente a las villas suman 3.416,54 m. Incluyen diez conexiones laterales cartografiadas, quince pasarelas de temporada y diez salidas a la arena. Se han comprobado 13.810 puntos en cada edición, con un radio libre de 2 m en el eje y de 1,04 m en los ramales. Para que los pies y las sombras sigan la superficie se usan las alturas de las losas y los tablones.
+- El paseo tiene 101 palmeras, 60 bancos, dos fuentes y 70 puntos de luz. Los muretes, las vallas y las barandillas de las villas se dividen en 815 tramos con colisión. Hay tres casetas de rayas, dos terrazas ficticias y tres catamaranes.
+- Para reducir los búferes del suelo se almacenan las normales y los colores como enteros normalizados de 16 bits. Las posiciones y las coordenadas de textura conservan su precisión. Solo se comparten vértices si coinciden todos sus atributos. En `npm run measure`, los búferes de geometría en Node bajaron de 103,15 a 91,99 MiB al empezar en Els Terrers y al regresar. Se midieron 97,99 MiB en Farcha, 93,18 en la tarima, 83,58 frente a Villa Elisa y 83,13 en Els Terrers al cambiar a Eco. Las cifras excluyen las texturas y el resto de la memoria gráfica.
+- Pasaron 216 pruebas y la verificación de los 440 paquetes de detalles. Los cuatro modelos terminaron la avenida con ambos motores y completaron las dos etapas de la guía sin daños. El ensayo de Chrome pasó por 49 vistas con teclado en la web local y otras tantas con controles táctiles emulados en el archivo sin conexión. El comparador reúne dieciséis parejas de imágenes en Alta y dos en Eco. Se comprobaron imágenes y controles a 320, 390, 844 y 1.440 píxeles de ancho.
+
 ## Iteración 10 · De la Ratlla a Voramar · 14 de diciembre de 2026
 
 **T → Ciudad** permite recorrer la costa en dos etapas. La [primera](https://jordicms.github.io/gtaksim/index.html?ruta=costa&coche=serra) cubre los 4.455,57 m desde la Ratlla hasta la última plaza, junto a Farcha. La [segunda](https://jordicms.github.io/gtaksim/index.html?ruta=villas) sale de ese mismo aparcamiento y recorre 1.868,99 m a pie hasta el hotel Voramar. La guía usa los controles, conserva los coches aparcados y retira el tráfico móvil. Pulsa **G** para detenerte o seguir, **X** para correr y **E** para volver al paseo libre. [Controles e informes por tramo](README.md#de-la-ratlla-a-voramar).
@@ -229,7 +239,7 @@ Para integrar, conserva los cambios locales, trabaja en una rama desde `origin/m
 
 ## Cobertura pendiente
 
-La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. La parte detallada de Ferrandis abarca 4,19 km. Quedan por contrastar el acceso norte de la avenida y más puntos del paseo peatonal entre la torre de Sant Vicent y Voramar. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
+La base municipal es cartográfica. En el centro se han recorrido en el juego las 66 calles y plazas con placa. La revisión fotográfica se limita a los puntos documentados. Queda contrastar las demás fincas y las calles de fuera del área. Los negocios y sus rótulos son ficticios. El relieve, los peraltes, la vegetación y el mobiliario son aproximados y parte de la decoración carece de colisión. El tramo detallado de Ferrandis abarca 4,46 km y continúa a pie hasta Voramar. Las galerías, los accesos y el mobiliario de temporada del paseo de las villas se han aproximado a partir de los puntos documentados. La simulación 3D de Rapier está en Mohino y hay contactos experimentales opcionales durante el paseo libre.
 
 ## Registro
 
