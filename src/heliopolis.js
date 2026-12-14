@@ -1,9 +1,10 @@
 import {Batch,box,tube,ball,contactPatch,label} from './art.js'
+import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './bassot.js'
 import {lineX,random} from './geo.js'
 
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
-export const endPromenade=3391.6
-const access=z=>[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
+export const endPromenade=endBassot
+const access=z=>junction(z)||[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
 export const inPromenade=(x,z)=>z>=2805.5&&z<=endPromenade&&Math.abs(x-185.2-.627*(z-2987.34))<16
 export const isPromenade=(id,a,b)=>id===55378185&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=endPromenade
 export function crossSection(map){
@@ -18,12 +19,26 @@ export function crossSection(map){
 // the meshes and collision shapes. Gates beyond the junction are estimates.
 export function mohinoFrontage(){
  const runs=[]
- for(let a=3142;a<endPromenade;a+=2.5){
-   const b=Math.min(a+2.5,endPromenade),z=(a+b)*.5
+ for(let a=3142;a<startBassot;a+=2.5){
+   const b=Math.min(a+2.5,startBassot),z=(a+b)*.5
    if(access(z)||[3163,3248,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
    runs.push({a,b,z})
  }
  return runs
+}
+const crossings=map=>map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2).map(p=>p[1])
+export function coastCrossings(map){
+ const at=crossSection(map)
+ return crossings(map).filter(z=>z>=startBassot).sort((a,b)=>a-b).map(z=>{
+   const [x,,rot]=at(z)
+   return {z,p:[x,z],a:-rot,coast:true}
+ })
+}
+function* sections(crosses){
+ for(let t=2805.5;t<endPromenade;t+=1.5){
+  const end=Math.min(t+1.5,endPromenade),z=(t+end)*.5
+  yield {t,end,z,near:crosses.some(v=>Math.abs(v-z)<1.9)}
+ }
 }
 export function promenadeGround(map,obstacles){
  const at=crossSection(map)
@@ -31,18 +46,20 @@ export function promenadeGround(map,obstacles){
    const p=[[a,-6.22],[a,-5.94],[b,-5.94],[b,-6.22]].map(([z,d])=>at(z,d).slice(0,2))
    obstacles.push({p,mohino:true})
  }
+ solids(at,obstacles,sections(crossings(map)))
  return ([x,z])=>{
    const [u,,angle]=at(z)
    const d=(x-u)*Math.cos(angle)
-   if(d< -3.88&&d> -6.1&&!access(z+d*Math.sin(angle)))return .11
-   if(d>2.27&&d<12.15)return d<4.8?.105:.125
+   const t=z+d*Math.sin(angle),shift=bay(t)
+   if(d< -3.88&&d> -6.1&&!access(t))return .11
+   if(d>2.27+1.86*shift&&d<12.15)return d<4.8+3.99*shift?.105:.125
    return 0
  }
 }
 export function heliopolis({scene,map,height,lights,palm,pine,plants,props,paving,asphalt,strip,paint,elevated}){
  const at=crossSection(map),rng=random(4311),batch=new Batch(scene,112),shadow=contactPatch()
  const ink='#29393d',stone='#d1b695',white='#ebe9dc',blue='#116495'
- const crosses=map.crossings.filter(([x,z,a])=>inPromenade(x,z)&&Math.abs(a+.56)<.2).map(p=>p[1])
+ const crosses=crossings(map)
  function place(shape,c,z,d,y,w,h,l,rot=0,rx=0,rz=0){
   const [x,v,a]=at(z,d)
   batch.add(shape,c,x,height(x,v)+y,v,w,h,l,a+rot,rx,rz)
@@ -50,34 +67,57 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  const b=(...args)=>place(box,...args)
  const pole=(z,d,h,r=.05,c=ink)=>place(tube,c,z,d,h/2,r,h,r)
  const spot=(f,z,d,h)=>{const [x,v]=at(z,d);f(x,v,h)}
- for(let t=2805.5;t<endPromenade;t+=1.5){
-  const end=Math.min(t+1.5,endPromenade),z=(t+end)*.5
+ for(const {t,end,z,near} of sections(crosses)){
   const path=(surface,d,w,y,c)=>strip(surface,at(t,d),at(end,d),w,0,y,c,.016)
   path(asphalt,-2.69,2.38,.001,'#ffffff')
-  path(paving,3.55,2.55,.105,'#999591')
-  path(elevated,8.52,7.44,.125,'#ffffff')
-  const near=crosses.some(v=>Math.abs(v-z)<1.9)
+  // Shared cross-sections keep the cycle track continuous around the bus bay.
+  function band(surface,left,right,y,c){
+    const vertex=(t,d)=>{
+      const [x,v]=at(t,d(bay(t)))
+      return [x,height(x,v)+y,v]
+    }
+    surface.quad(vertex(t,left),vertex(end,left),vertex(end,right),vertex(t,right),c,(end-t)/6,1)
+  }
+  const curb=k=>2.28+1.86*k,cycle=k=>2.28+3.99*k,walk=k=>4.8+3.99*k
+  if(z>=startBassot-1){
+    if(bay(t)||bay(end)){
+      band(asphalt,()=>2.12,curb,.003,'#ffffff')
+      band(elevated,curb,cycle,.105,'#e3cfb6')
+    }
+    band(paving,cycle,walk,.105,'#b7b9b1')
+    band(elevated,walk,()=>12.22,.125,'#ffffff')
+  }else{
+    path(paving,3.55,2.55,.105,'#999591')
+    path(elevated,8.52,7.44,.125,'#ffffff')
+  }
   if(!access(z)){
    path(paving,-4.98,2.2,.11,'#e1cfc3')
    b('#d5cabe',z,-3.91,.016,.18,.196,1.8)
    if(!near&&Math.round(t/1.5)%2)b(white,z,-1.92,.025,.11,.015,1.22)
   }
-  for(const d of [2.28,4.81])b('#bb866e',z,d,.015,.19,.207,1.8)
-  if(z>3142&&near){
+  if(z>startBassot){
+    for(const edge of [curb,walk])band(paving,k=>edge(k)-.089,k=>edge(k)+.089,.134,'#c69674')
+  }else for(const d of [2.28,4.81])b('#bb866e',z,d,.015,.19,.207,1.8)
+  if(z>3142&&near&&z<startBassot){
     b('#ba715d',z,-4.51,.121,.94,.021,1.8)
     b('#c17c67',z,5.32,.132,.88,.021,1.8)
   }
   if(!near){
-   for(const d of [1.71,2.03])path(paint,d,.092,.019,white)
+   if(!bay(z))for(const d of [1.71,2.03])path(paint,d,.092,.019,white)
    b(stone,z,12.06,.22,.38,.73,1.82)
    b('#e5d4b8',z,12.06,.596,.48,.082,1.81)
   }
-  if(Math.round(t/1.5)%7===0){
+  if(!bay(z)&&Math.round(t/1.5)%7===0){
    b(ink,z,1.85,.034,.36,.027,.69)
    for(let i=-3;i<=3;i++)b('#84908e',z+i*.071,1.85,.052,.34,.015,.039)
   }
  }
  for(const z of crosses){
+  if(z>=startBassot){
+    b('#bb705d',z,-4.51,.121,.94,.021,3.55)
+    b('#c17c67',z,5.32,.132,.88,.021,3.55)
+  }
+  if(Math.abs(z-beachZ)<.1)b('#a15a4e',z,-.8,.028,5.98,.016,3.78)
   for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
   pole(z+1.9,4.95,2.91)
   b(blue,z+1.9,4.95,2.62,.76,.76,.07)
@@ -90,7 +130,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   b(ink,z+1.97,4.95,2.57,.064,.149,.025)
  }
  for(let z=2811;z<endPromenade-2;z+=13.35){
-  if(crosses.some(v=>Math.abs(v-z)<2.4)||Math.abs(z-3102)<4)continue
+  if(crosses.some(v=>Math.abs(v-z)<(z>startBassot?4.6:2.4))||Math.abs(z-3102)<4||Math.abs(z-stopZ)<11||Math.abs(z-beachZ)<8)continue
   for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
   b(ink,z,2.32,.56,.07,.07,.72)
   const d=10.72
@@ -105,6 +145,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   }
  }
  for(let z=2812;z<endPromenade-2;z+=25){
+  if(Math.abs(z-stopZ)<14||crosses.some(v=>z>startBassot&&Math.abs(v-z)<3.15))continue
   const d=5.28
   pole(z,d,4.56,.061);pole(z,d,.63,.123)
   for(let j=0;j<10;j++){
@@ -173,6 +214,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  b(white,3092.9,9.3,2.56,2.21,.19,2.62)
  const [x,v,a]=at(3092.9,8.38)
  label(scene,'Benicàssim  ·  Platges',x,height(x,v)+2.12,v,a-Math.PI/2,2.2,.39,blue)
+ bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,lights})
  batch.flush()
 }
 

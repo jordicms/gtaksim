@@ -1,6 +1,7 @@
 // Geometry-only measurement. Canvas drawing is stubbed for Node.
 import {readFileSync as read} from 'node:fs'
 import {Scene} from 'three'
+import {trips,jump} from '../src/trips.js'
 let ctx=new Proxy({createImageData:(x,y)=>({data:new Uint8ClampedArray(x*y*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>ctx,createRadialGradient:()=>ctx},{get:(o,k)=>o[k]||(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>ctx})}
 const [geo,models,game,world]=await Promise.all(['geo','litoral','sim','world'].map(k=>import(process.cwd()+'/src/'+k+'.js')))
@@ -24,8 +25,10 @@ if(!w.stream)report('original')
 else{
  const frame=(high=true)=>w.stream.update(...s.car,high)
  frame();report('arranque')
- for(let i of [9,3,7,10,20,21,17,9]){
-  s.travel(i);for(let n=0;n<100;n++)frame()
+ for(let i of [9,3,7,10,'mohino','bassot','tasio',20,21,17,9]){
+  if(typeof i==='string')jump(s,trips.find(t=>t.id===i))
+  else s.travel(i)
+  for(let n=0;n<100;n++)frame()
   report('viaje '+i)
  }
  for(let n=0;n<100;n++)frame(false)

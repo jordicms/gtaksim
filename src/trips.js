@@ -9,12 +9,20 @@ export const trips=[
  {id:'villa-elisa',name:'Villa Elisa',detail:'Ruta de las villas',visit:3},
  {id:'bartolo',name:'El Bartolo',detail:'Vistas desde la cima',site:21,time:760},
  {id:'colegio',name:'Santa Àgueda',detail:'Hora punta y doble fila',site:4,time:515},
- {id:'impactos',name:'Prueba de impactos',detail:'Mohino · Rapier y motor clásico',point:[362.8,3270],time:655}
+ {id:'impactos',name:'Prueba de impactos',detail:'Mohino · Rapier y motor clásico',point:[362.8,3270],time:655},
+ {id:'parada',name:'Parada de Heliòpolis',detail:'Marquesina y desvío del carril bici',point:[464.91,3434],time:655},
+ {id:'bassot',name:'El Bassot',detail:'Paso rojo y balaustrada',point:[518.63,3517.5],time:655},
+ {id:'playa-bassot',name:'Acceso del Bassot',detail:'Pasarela hacia la arena',point:[510.2,3504.1],walk:[516.8,3499.94],time:655},
+ {id:'tasio',name:'Pintor Tasio',detail:'Cruce y acera con bolardos',point:[590.13,3631],time:655}
 ]
 export function jump(s,t){
  if(t.visit!=null){s.visit(t.visit);return}
  const pt=t.point?s.net.snap(t.point,true,true):t.site
  s.free();s.time=t.time;s.travel(pt)
+ if(t.walk){
+   s.foot=t.walk.slice();s.parkAngle=s.angle;s.angle+=Math.PI/2
+   s.near=s.net.snap(s.foot)
+ }
  if(t.id==='impactos')s.impactTrial()
 }
 export function tripIndex(search){

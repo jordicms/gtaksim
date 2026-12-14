@@ -141,13 +141,17 @@ export function simulation(map,notify=()=>{},records={}){
  function target(goal){
   s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
  }
+ function resetCrossing(w){
+  const {mark,dir}=w
+  const start=mark.coast?(dir>0?-4.95:6.65):-6.19*dir
+  w.p=move(mark.p,w.axis,0,start);w.a=w.axis+dir*PI/2
+  w.reaction=null;w.v=w.flinch=w.untilSafe=0
+  w.until=s.t+w.delay
+ }
  function travel(i){
   repair();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial()
-  for(const w of s.crossers){
-   w.reaction=null;w.flinch=w.untilSafe=0
-   w.p=street.pos(w.mark.z,-6.19*w.dir);w.a=w.dir*PI/2
-  }
+  for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
   let a=pt.yaw
   if(i===9&&cos(a)<0)a+=PI
@@ -280,7 +284,8 @@ export function simulation(map,notify=()=>{},records={}){
  }
  function lane(e){return e.r.id===55378185?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e){
-   if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)return 7.94
+   if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)
+     return e.from.p[1]>3391.6&&e.to.p[1]<3434?9.45:7.94
    const promenade=e.r.name.includes('Ferrandis')&&e.from.p[1]>396&&e.from.p[1]<1050
    if(street&&promenade){
      const z=e.from.p[1]
@@ -324,16 +329,17 @@ export function simulation(map,notify=()=>{},records={}){
   if(street){
     for(const w of s.crossers){
       if(dist(p,w.p)>145||react(w,s,dt,safe))continue
-      const d=w.p[0]-w.mark.p[0]
       if(w.until>s.t){w.v=0;continue}
-      const q=[w.p[0]+w.dir*dt*1.35,w.p[1]+clamp(w.mark.z-w.p[1],-dt,dt)]
-      const entering=Math.abs(d)>5.85&&d*w.dir<0
+      const {mark,axis,dir}=w,dx=w.p[0]-mark.p[0],dz=w.p[1]-mark.z
+      const d=dx*cos(axis)+dz*sin(axis),error=dz*cos(axis)-dx*sin(axis)
+      const q=move(w.p,axis,clamp(error,-dt,dt),dir*dt*1.35)
+      const entering=mark.coast?dir>0?d< -4.45:d>4.8:Math.abs(d)>5.85&&d*dir<0
       if(dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue
       }
       w.v=1.35;w.travelled+=dt*w.v;w.p=q
-      if(Math.abs(d)>6.26&&w.dir*d>0){
-        w.v=0;w.dir*=-1;w.a=w.dir*PI/2;w.until=s.t+18+w.seed*22
+      if(dir*d>(mark.coast?(dir>0?6.65:4.95):6.26)){
+        w.v=0;w.dir*=-1;w.a=axis+w.dir*PI/2;w.until=s.t+18+w.seed*22
       }
     }
   }
@@ -405,9 +411,10 @@ export function simulation(map,notify=()=>{},records={}){
   if(update)s.neighbours()
  }
  Object.assign(s,{player,safe,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=(street?.marks||[]).map((mark,i)=>{
+ s.crossers=[...street?.marks||[],...street?.coastMarks||[]].map((mark,i)=>{
    const dir=i%2?1:-1
-   return {mark,p:street.pos(mark.z,-6.19*dir),dir,v:0,a:dir*PI/2,travelled:0,seed:.127+i*.22,until:3+5*i}
+   const index=mark.coast?i-street.marks.length:i
+   return {mark,axis:mark.coast?mark.a:0,dir,travelled:0,seed:.127+index*.22,delay:3+index*(mark.coast?2:5)}
  })
  neighbours(s,move,sites)
  start(0);s.rhythm=rhythm(s.time)

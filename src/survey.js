@@ -1,4 +1,4 @@
-import {promenadeGround,inPromenade} from './heliopolis.js'
+import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX} from './geo.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
@@ -56,7 +56,7 @@ export function survey(map){
  for(const z of [923,849,690])area(z+.75,-4.66,.99,2.9)
  for(const z of [783,840.75,1027.9])area(z,5.73,.062,2.59)
  const marks=crossings.map(([id,z])=>({id,z,p:pos(z),a:angle(z)}))
- const promenade=promenadeGround(map,obstacles)
+ const promenade=promenadeGround(map,obstacles),coastMarks=coastCrossings(map)
  function pavement([px,z]){
    if(inPromenade(px,z))return promenade([px,z])
    if(z<lo||z>hi||px< -216||px> -98)return 0
@@ -67,6 +67,18 @@ export function survey(map){
  }
  function yieldDistance(v,pedestrians){
    let gap=Infinity
+   // The one-way road here runs diagonally. Use the same normal as the stripes.
+   if(v.p[1]>3380)for(const {p,a,z} of coastMarks){
+     if(Math.abs(v.p[1]-z)>33||Math.cos(v.a-a)<.85)continue
+     const c=Math.cos(a),r=Math.sin(a)
+     const along=q=>(q[1]-z)*c-(q[0]-p[0])*r
+     const lateral=q=>(q[0]-p[0])*c+(q[1]-z)*r
+     const ahead=along(v.p)
+     if(ahead<4.4||ahead>32||Math.abs(lateral(v.p))>3.4)continue
+     if(pedestrians.some(q=>Math.abs(along(q))<2.2&&lateral(q)>-4.45&&lateral(q)<4.8))
+       gap=Math.min(gap,Math.max(0,ahead-4.55))
+   }
+   if(v.p[1]>hi+32||v.p[1]<lo-32)return gap
    for(const mark of marks){
      const dir=Math.cos(v.a-mark.a),ahead=(v.p[1]-mark.z)*Math.sign(dir)
      if(Math.abs(dir)<.85||ahead<4.4||ahead>32||Math.abs(v.p[0]-x(v.p[1]))>3.4)continue
@@ -75,5 +87,5 @@ export function survey(map){
    }
    return gap
  }
- return {road,x,pos,angle,runs,obstacles,parked,marks,pavement,yieldDistance}
+ return {road,x,pos,angle,runs,obstacles,parked,marks,coastMarks,pavement,yieldDistance}
 }
