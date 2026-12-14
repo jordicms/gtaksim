@@ -1,7 +1,7 @@
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
 import {tourControls} from './tourUI.js'
-import {breakdown} from './incidents.js'
+import {breakdown,detour} from './incidents.js'
 import {venues,venue,stampsKey} from './venues.js'
 import {climbKey,loadBests,timeLabel} from './hill.js'
 import {fleet,byId,faults,profileKey} from './vehicles.js'
@@ -114,6 +114,12 @@ function streetEvent(){
  lastTrip=-1;keys={};resetCamera();shareLocation('suceso','averia')
  if(paused)resume()
  notice('Avería en Ausiàs March · Espera a que pase la furgoneta')
+}
+function diversionEvent(){
+ detour(s)
+ lastTrip=-1;keys={};resetCamera();shareLocation('suceso','desvio')
+ if(paused)resume()
+ notice('Santa Àgueda · Sigue al coche por Santa Rita')
 }
 function story(i){
  s.start(i);lastTrip=-1;shareLocation('mision',jobs[i].id);resetCamera()
@@ -302,13 +308,14 @@ function controls(){
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
    if(!Number.isFinite(value))return
-   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();resume()
+   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
  }
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
  button('times','Una avería en Ausiàs March',streetEvent,'Lunes · 17:17 · Observa el desvío y avisa al taller','Ir ▸').id='breakdown'
+ button('times','Desvío en Santa Àgueda',diversionEvent,'Lunes · 17:17 · Sigue al compacto por Santa Rita y la Vinya','Ir ▸').id='diversion'
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
@@ -438,10 +445,11 @@ function hud(){
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
  if(room&&focus)d=dist(focus[2],room.p)
  text('meters',s.goal||focus?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- const warning=s.incidents.warning(s)
+ const warning=s.incidents.warning(s),detour=!j&&warning&&s.diversions.detour
  $('objective').classList.toggle('incident',!!warning)
  text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):warning?'Aviso de tráfico':'Benicàssim')
- $('lap').hidden=!race
+ $('lap').hidden=!race&&!detour
+ if(detour)text('lap',detour.blocked?'GPS · Calle bloqueada':'GPS · Desvío'+(detour.extra>0?' · +'+detour.extra+' m':''))
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
  text('task',race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
@@ -598,6 +606,7 @@ async function boot(){
  if(mission>=0)story(mission)
  else if(place)indoors(place)
  else if(params.get('suceso')==='averia')streetEvent()
+ else if(params.get('suceso')==='desvio')diversionEvent()
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'

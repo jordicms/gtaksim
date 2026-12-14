@@ -2,6 +2,15 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 13 · Desvíos y asistencia en ruta · 14 de diciembre de 2026
+
+**T → Ciudad → Desvío en Santa Àgueda** abre [una calle de sentido único con una furgoneta averiada](https://jordicms.github.io/gtaksim/index.html?suceso=desvio&coche=gt). El compacto señaliza y gira por Santa Rita, recorre la Vinya y vuelve a Santa Àgueda. El GPS indica la primera calle del desvío y los 30 m que se añaden al viaje. [Qué hacer ante un corte](README.md#desvíos-y-calles-bloqueadas).
+
+- El GPS distingue el sentido afectado y la parte bloqueada de cada calle. Mantiene el acceso a un destino anterior a la avería. Cuando no existe una salida legal, avisa y detiene la línea antes del corte. Los conductores que iban a entrar en una calle bloqueada buscan otro camino al siguiente cruce.
+- La asistencia admite un destino activo y también retira coches que un golpe ha sacado de su plaza hasta invadir el carril. El triángulo pasa a verde al pulsar **Q** junto al vehículo. Al alejarte más de 65 m se despeja la vía y el GPS vuelve a calcular el camino.
+- En los ocho recorridos de `npm run desvio`, los cuatro modelos siguieron entre 183,12 y 183,78 m de GPS con tráfico. El desvío máximo respecto a la línea fue de 89 cm. La distancia mínima entre centros fue de 16,62 m al compacto y 25,36 m a la furgoneta. No hubo daños. Las posiciones y rumbos muestreados cada medio segundo coincidieron con los dos motores.
+- Se superaron 230 pruebas y se verificaron los 440 paquetes de detalles. En Chrome se comprobó el desvío, la retirada y el recálculo con teclado en la web y con controles táctiles emulados en el HTML sin conexión. También se ensayó la recuperación tras fallar la descarga de Rapier y se repitieron la ruta fotográfica y los controles de la guía.
+
 ## Iteración 12 · Álbum de las villas · 14 de diciembre de 2026
 
 La [décima misión](https://jordicms.github.io/gtaksim/index.html?mision=album) empieza en Villa El Barco. Sigue el paseo a pie o salta a Villa Ana, Villa Elisa y el hotel Voramar. Son 1.326 m entre las cuatro paradas. **Q** abre la cámara y dispara cuando la fachada está enfocada. Arrastra para encuadrar, usa **F** para centrar, **Z** para acercarte y **V** para cambiar a una ilustración. En la vista cenital se dibujan las cuatro ilustraciones sin WebGL 2.

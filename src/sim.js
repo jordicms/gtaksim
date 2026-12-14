@@ -1,3 +1,5 @@
+import {navigator as roadNavigator} from './navigation.js'
+import {diversions} from './diversions.js'
 import {freePhysics} from './freePhysics.js'
 import {incidents} from './incidents.js'
 import {bypass} from './bypass.js'
@@ -87,42 +89,7 @@ export function network(map,blocked){
    if(!best.p)throw Error('Sin acceso por carretera')
    return best
  }
- // A shortest-path tree is computed once per destination, shared by every GPS update.
- function gps(goal){
-   const links=new Map(),cost=new Map(),heap=[]
-   function push(n,d,via){
-     if(d>=(cost.get(n)??Infinity))return
-     cost.set(n,d);links.set(n,via)
-     let i=heap.length
-     while(i>0&&heap[(i-1)>>1][1]>d){heap[i]=heap[(i-1)>>1];i=(i-1)>>1}
-     heap[i]=[n,d]
-   }
-   for(const n of (goal.e.r.one?[goal.e.from]:[goal.e.from,goal.e.to]))push(n,dist(n.p,goal.p),null)
-   while(heap.length){
-    const [n,d]=heap[0],tail=heap.pop()
-    if(heap.length){
-      let i=0
-      while(i*2+1<heap.length){
-       let j=i*2+1
-       if(j+1<heap.length&&heap[j+1][1]<heap[j][1])j++
-       if(heap[j][1]>=tail[1])break
-       heap[i]=heap[j];i=j
-      }
-      heap[i]=tail
-    }
-    if(d===cost.get(n))for(const {next,e} of n.incoming)push(next,d+e.l*(e.r.w<5?1.3:1),n)
-   }
-   return p=>{
-    const a=snap(p,true),path=[p,a.p]
-    if(a.e!==goal.e||a.e.r.one&&dist(a.p,a.e.from.p)>dist(goal.p,a.e.from.p)){
-      const score=n=>dist(n.p,a.p)+cost.get(n)
-      let n=!a.e.r.one&&score(a.e.from)<score(a.e.to)?a.e.from:a.e.to
-      while(n){path.push(n.p);n=links.get(n)}
-    }
-    path.push(goal.p)
-    return path
-   }
- }
+ const gps=(goal,closures,shape)=>roadNavigator(snap,goal,closures,shape)
  return {snap,nearby,gps,edges,main}
 }
 export const jobs=[
@@ -149,6 +116,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.physics=freePhysics(s,inland?.height,notify)
+ s.diversions=diversions(s,lane)
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
  function clear(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!solid(...p,r)}
@@ -194,10 +162,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return ''
  }
  function target(goal,guide){
-  s.hint=null;s.goal=goal;s.hold=0
+  s.hint=null;s.goal=goal;s.hold=0;s.diversions.detour=null
   if(goal&&!guide){
-    const road=net.gps(goal)
-    guide=p=>bends(road(p),s.vehicle,safe)
+    guide=net.gps(goal,s.diversions,path=>bends(path,s.vehicle,safe))
   }
   s.guide=guide||null;s.route=goal?guide(player()):[]
  }
@@ -211,7 +178,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function travel(i){
   s.photos.close();s.tour=null
-  s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
+  s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
@@ -347,7 +314,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.culture.leave()
   const a=net.snap(s.car,true,true)
   endTrial()
-  s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
+  s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
   for(const w of [...s.crossers,...s.people,...s.extras]){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
@@ -490,6 +457,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const trafficLimit=climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
   const walkerLimit=climb?3:party?40:r.beach||school?25:10
   s.incidents.update(s,p,school)
+  s.diversions.refresh()
   if(!s.lab&&school&&s.traffic.length<38){
    for(const i of [4,5,8]){
     const stop=stops[i]
@@ -535,7 +503,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    const walk=group===s.people
    if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
    if(v.reroute){
-     v.reroute=false;v.pass=null;v.blink=0
+     v.reroute=false;v.pass=v.diversion=null;v.blink=0
      const {e,yaw:a}=net.snap(v.p)
      const flip=!e.r.one&&cos(v.a-a)<0
      v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e)
@@ -545,7 +513,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     let choices=v.to.links.filter(l=>l.next!==v.from)
     if(!choices.length)choices=v.to.links
     if(!choices.length){v.p=[9999,9999];continue}
-    const l=walk?choices[Math.floor(rng()*choices.length)]:exitLink(v,choices,s.traffic,rng,obstacles)
+    const choose=(list,rand)=>exitLink(v,list,s.traffic,rand,obstacles)
+    const l=walk?choices[Math.floor(rng()*choices.length)]:s.diversions.choice(v,choices,rng,choose)
     if(v.claim?.node===v.to)v.claim.passed=true
     v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
@@ -555,7 +524,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      const along=segment(...v.p,v.from.p,v.to.p).t*v.e.l
      aim=move(v.from.p,yaw(v.from.p,v.to.p),Math.min(v.e.l,along+3.45),v.offset)
    }
-   if(!walk&&!s.lab)aim=bypass(v,s,obstacles,walkers)||aim
+   if(!walk&&!s.lab){
+     aim=bypass(v,s,obstacles,walkers)||aim
+     if(v.diversion||v.destination)s.diversions.signal(v)
+   }
    const a=yaw(v.p,aim)
    v.a+=diff(a,v.a)*Math.min(1,dt*6)
    let speed=v.pace,remaining=Infinity

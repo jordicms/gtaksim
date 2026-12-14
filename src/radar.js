@@ -85,8 +85,8 @@ export function radar(map,s){
     c.save();c.translate(...p);c.rotate(a);c.fillStyle=seed===1?'#ff7538':'#152532';c.fillRect(-1.1,-2.2,2.2,4.4);c.restore()
    }
   }
-  for(const v of full?[...s.traffic,...s.incidents.away.keys()]:s.traffic){
-    if(!(v.damage>=1)||v.slide||!full&&dist(v.p,[x,z])>100)continue
+  for(const v of s.incidents.hazards(s,full)){
+    if(!full&&dist(v.p,[x,z])>100)continue
     c.save();c.translate(...v.p);c.rotate(a);c.scale(1/k,1/k)
     const tri=[[0,-13],[12,9],[-12,9],[0,-13]]
     stroke(c,tri,'#122033',5);fill(c,tri,v.assistance?'#77e4cc':'#ffd45c')

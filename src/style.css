@@ -194,6 +194,7 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
 :is(#stories,#ascent,#journey) b,#venues b{color:var(--gold);font-size:13px;margin-left:auto;white-space:nowrap}
 #dialog{position:absolute;bottom:max(18px,7vh);width:min(510px,94vw);left:50%;transform:translateX(-50%);background:var(--glass);box-shadow:0 15px 58px #041c2996;backdrop-filter:blur(16px);border:1px solid #ffffff39;border-radius:20px;padding:19px;z-index:5}
 #objective.incident #task{display:block;color:#ffe299}
+#objective.incident #lap{display:block;color:#8cebd6;font-size:12px;margin:6px 0 3px}
 @media(max-height:420px){#objective.incident #task{font-size:11px;line-height:1.2;margin-top:3px}}
 #speakerTitle{display:flex;align-items:center;justify-content:space-between}
 #character{font-size:21px;color:var(--gold)}
