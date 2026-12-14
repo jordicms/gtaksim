@@ -39,6 +39,7 @@ export async function activate(s,load,failed){
 function inputs(l){
  const i=l.frame
  if(l.mode==='trafico'){
+   if(l.fleet)return {brake:true}
    const stop=l.variant==='tramo'?i>=126:l.variant==='libre'?i>=48:l.impact!=null
    return {up:!stop,brake:stop}
  }
@@ -138,4 +139,21 @@ export function scenario(s,mode,variant='leve'){
    const p=point(32.5,.98)
    lab.ramp={p,a,base:height(...p),length:5,width:1.16,rise:1.65}
  }
+}
+
+// Matched load test. One GT at rest, identical models, positions and inputs.
+// Keep the original chain test separate, since it includes a high-speed impact.
+export function fleet(s,count,moving){
+ const lab=s.lab
+ const {start:[x,z],angle:a,target}=lab
+ if(lab.mode!=='trafico'||lab.variant!=='libre'||![5,16].includes(count))return
+ lab.fleet={count,moving}
+ s.traffic=[]
+ for(let i=0;i<count-1;i++){
+   const d=9+i*8.15,pace=moving?5:0
+   const p=[x+Math.sin(a)*d,z-Math.cos(a)*d]
+   s.traffic.push(Object.assign(i?{}:target,{p,a,seed:[.3,.61,.89][i%3],trial:true,
+     offset:0,v:pace,pace,waiting:!moving}))
+ }
+ lab.origin=target.p.slice()
 }

@@ -4,8 +4,10 @@ import {simulation,move} from '../src/sim.js'
 import {jump,trips} from '../src/trips.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
-import {runs,scenario} from '../src/lab.js'
+import {runs,scenario,fleet} from '../src/lab.js'
 
+import {cpus,arch,platform} from 'node:os'
+console.log(platform(),arch(),cpus()[0]?.model,process.version)
 const create=await initialize()
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
@@ -33,15 +35,20 @@ console.table(stats.map((samples,i)=>{
 // Additional load test with a line of vehicles in the same lane. These are
 // stationary at the start. This is not a benchmark of traffic pathfinding.
 const loads=[]
-for(const n of [5,16]){
+for(const n of [5,16])for(const mode of ['Cadena','Parada','En marcha']){
  const samples=[]
  let damaged=0
  for(let run=0;run<8;run++){
    jump(s,trial)
    const lab=s.lab
-   scenario(s,'cadena')
-   for(let j=4;j<n-1;j++){
-     s.traffic.push({p:move(s.car,s.angle,58.3+(j-3)*5.35,.2),a:s.angle,seed:.3,v:0,waiting:true,trial:true})
+   if(mode==='Cadena'){
+     scenario(s,'cadena')
+     for(let j=4;j<n-1;j++){
+       s.traffic.push({p:move(s.car,s.angle,58.3+(j-3)*5.35,.2),a:s.angle,seed:.3,v:0,waiting:true,trial:true})
+     }
+   }else{
+     scenario(s,'trafico','libre')
+     fleet(s,n,mode==='En marcha')
    }
    lab.engine=create(s,lab);lab.auto=true
    for(let frame=0;frame<runs;frame++){
@@ -51,10 +58,11 @@ for(const n of [5,16]){
    }
    if(s.lab!==lab||s.traffic.length!==n-1)throw Error('Ensayo interrumpido')
    damaged=s.traffic.filter(v=>v.damage).length
+   if(mode==='En marcha'&&s.traffic.some(v=>!v.travelled||v.travelled<20||v.damage))throw Error('Fila interrumpida')
    s.free()
  }
  samples.sort((a,b)=>a-b)
  const q=p=>samples[Math.floor(samples.length*p)].toFixed(4)
- loads.push({coches:n,'otros con daños':damaged,'mediana ms/paso':q(.5),'p95 ms/paso':q(.95)})
+ loads.push({coches:n,ensayo:mode,'otros con daños':damaged,'mediana ms/paso':q(.5),'p95 ms/paso':q(.95)})
 }
 console.table(loads)

@@ -1,4 +1,4 @@
-import {activate,sample,runs,scenario} from './lab.js'
+import {activate,sample,runs,scenario,fleet} from './lab.js'
 
 let ready
 async function download(){
@@ -62,6 +62,8 @@ export function labControls(state,restart,notice){
    if(physical())useRapier=true
    const fallback={...lab.target}
    scenario(state,mode,variant)
+   const params=new URLSearchParams(location.search)
+   if(params.has('flota'))fleet(state,Number(params.get('flota')),params.get('fila')!=='parada')
    lab.noHand=noHand
    lab.auto=auto;lab.debug=debug;link()
    if(useRapier)activate(state,load,error=>{
@@ -130,7 +132,7 @@ export function labControls(state,restart,notice){
    const touch=globalThis.matchMedia?.('(max-width:930px),(pointer:coarse)').matches
    const prompt=traffic?(lab.started?'En circulación':touch?'Pulsa Ensayo o acelera':'Pulsa G o acelera'):drift?'Gira y pulsa '+(touch?'Mano':'Mayús'):braking?'Acelera y pulsa '+(touch?'Freno':'Espacio'):'Mantén W o pulsa Ensayo'
    el('measure').textContent=started?show(lab.result||sample(lab)):progress?(traffic?'En circulación…':'Acelerando…'):prompt
-   const hint=lab.proximity?'Rapier a menos de 18 m · Ruta al superar 24 m':traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
+   const hint=lab.fleet?lab.fleet.count+' coches · '+(lab.fleet.moving?'En circulación':'Fila detenida'):lab.proximity?'Rapier a menos de 18 m · Ruta al superar 24 m':traffic?(lab.result?.status==='libre'?'Desvío máximo respecto al carril':
      lab.result?.status==='averia'?'Velocidad relativa · Desvío · Inmovilizado':'Velocidad relativa · Desvío · Recuperación'):drift?'Deriva máxima · Recorrido sobre 8°':braking?'Velocidad inicial · Distancia · Tiempo':
      mode==='vuelco'?'Altura e inclinación máximas':mode==='cadena'?'Impacto · Dañados · Último coche':'Impacto · Desplazamiento · Giro'
    el('compare').textContent=results[mode][other]?other+'   '+show(results[mode][other]):hint

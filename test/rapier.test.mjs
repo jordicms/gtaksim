@@ -5,7 +5,7 @@ import {simulation} from '../src/sim.js'
 import {jump,trips} from '../src/trips.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
-import {activate,runs,scenario} from '../src/lab.js'
+import {activate,runs,scenario,fleet} from '../src/lab.js'
 import {tyre} from '../src/tyres.js'
 import {overlap} from '../src/contact.js'
 
@@ -390,4 +390,24 @@ test('El conductor frena y espera si el carril de retorno está ocupado',async()
  other.p=[0,3160]
  const clear=guidance(state,v,lane)
  assert.ok(!clear.blocked&&clear.pace===7&&clear.turn<0)
+})
+
+test('Las filas de carga arrancan en las mismas posiciones, sin impactos ni salidas de la carretera',()=>{
+ for(const n of [5,16]){
+   let positions
+   for(const moving of [false,true]){
+     const l=reset(false)
+     scenario(s,'trafico','libre')
+     fleet(s,n,moving)
+     const grid=s.traffic.map(v=>[...v.p,v.a,v.seed])
+     if(!positions)positions=grid
+     else assert.deepEqual(grid,positions)
+     l.engine=create(s,l);l.auto=true
+     assert.equal(l.engine.vehicles(),n)
+     for(let i=0;i<runs;i++)s.tick(1/60)
+     assert.equal(l.result.status,'libre')
+     assert.ok(s.traffic.every(v=>v.pose.up>.98&&!v.damage&&v.p[1]>3135))
+     for(const v of s.traffic)assert.ok(moving?v.travelled>20:v.travelled<.08)
+   }
+ }
 })

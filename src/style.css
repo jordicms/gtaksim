@@ -99,3 +99,10 @@ header,#tabs,footer,.row,.sub{display:flex;align-items:center;justify-content:sp
  #trials button{grid-column:auto}
  #cases{margin-bottom:5px}#cases button{padding:5px 3px}
 }
+#perf{position:fixed;right:var(--edge);top:calc(var(--edge) + 65px);width:min(255px,36vw);padding:10px;pointer-events:none;background:#0b1722da;color:white;font:12px/1.5 monospace;border-radius:8px}
+@media(max-height:530px),(max-width:620px){
+ #perf{font-size:10px;line-height:1.35;padding:6px;top:56px;width:min(192px,32vw)}
+}
+@media(max-width:620px) and (min-height:531px){
+ #perf{top:auto;bottom:calc(190px + env(safe-area-inset-bottom));width:min(205px,55vw)}
+}

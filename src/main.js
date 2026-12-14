@@ -316,7 +316,7 @@ boot().catch(err=>{console.error(err);$('load').querySelector('span').textConten
 // Optional performance check for the current browser and display.
 if(new URLSearchParams(location.search).has('fps')){
  const perf=document.createElement('output')
- perf.style='pointer-events:none;max-width:85vw;position:fixed;left:1em;top:32%;width:255px;font:12px/1.5 monospace;background:#0b1722da;color:white;border-radius:8px;padding:10px'
+ perf.id='perf'
  document.body.append(perf)
  let before=performance.now(),count=0
  function meter(now){
