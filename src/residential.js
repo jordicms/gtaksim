@@ -273,6 +273,6 @@ export function residential({scene,street,height,props,plants,pave,lights}){
  block('#284e76',962.32,-6.86,1.34,.068,2.6,.066)
  const [sx,sy,sz]=point(962.32,-6.817,2.56)
  label(scene,'BUS',sx,sy,sz,-angle(962.32)+PI/2,.74,.38,'#215489')
- for(const car of street.parked)if(car.p[1]>=lo)place(shade,0xffffff,car.p[1],-4.43,.026,2.74,1,5.59)
+ for(const car of street.parked)if(car.p[1]>=lo&&car.p[1]<=hi)place(shade,0xffffff,car.p[1],-4.43,.026,2.74,1,5.59)
  b.flush()
 }

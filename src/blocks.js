@@ -1,6 +1,6 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
-import {civicBlock,suspended} from './civic.js'
+import {civicBlock,suspended,underMirador} from './civic.js'
 import {inTown} from './streets.js'
 import {ShapeUtils,Vector2,Color} from 'three'
 import {random,dist,buildingIndex} from './geo.js'
@@ -117,7 +117,7 @@ export function details({group,seed}){
  return new Float32Array(result)
 }
 export function recipe(group,cx,cz,height,edge,survey){
- const buildings=group.filter(b=>!special(b)&&!summitBlock(b)).map(b=>{
+ const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!underMirador(b)).map(b=>{
    const {p,h,holes}=b,base=height(...p[0])
    const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
    if(suspended(b)){

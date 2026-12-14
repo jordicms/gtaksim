@@ -171,7 +171,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
      for(let d=1.5;d<back;d+=.6)if(s.blocked(...move(p,ang,-d),.4)){back=d-.55;y+=2.6;break}
      const [x,z]=move(p,ang,-back)
-     const grade=s.foot?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
+     const onRamp=s.foot&&p[1]>1400&&p[1]<1742&&p[0]>-216&&p[0]<-119
+     const grade=s.foot&&!onRamp?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
      camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))

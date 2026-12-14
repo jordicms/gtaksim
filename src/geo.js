@@ -1,5 +1,5 @@
 import {desertProfile} from './desert.js'
-import {suspended} from './civic.js'
+import {suspended,underMirador} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
 export const bearing = 49*Math.PI/180
 export function project({lat,lon}){
@@ -48,7 +48,7 @@ export function collides(p,x,z,r){
 export function buildingIndex(buildings){
   const grid=new Map()
   for(const building of buildings){
-    if(suspended(building))continue
+    if(suspended(building)||underMirador(building))continue
     const {p,holes}=building
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
     for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)
@@ -122,6 +122,16 @@ export function terrain(tiles){
  }
 }
 
+// Restore the upper walk and the lower boardwalk lost when smoothing the
+// shoreline. Approximate relative heights, not a surveyed elevation profile.
+export function terrersRise(x,z){
+ if(z<=1400||z>=1742||x< -337||x> -130)return 0
+ const ease=n=>n<=0?0:n>=1?1:n*n*(3-2*n)
+ const d=x+185.6+.106*(z-1540)
+ const along=ease((z-1400)/116)*ease((1742-z)/130)
+ const toBeach=ease((46-d)/27.5)
+ return 2.77*along*toBeach*ease((d+126)/96)
+}
 // Smoothed DEM on the coastal plain, blended into mean sea level across the beach.
 export function elevation(map){
  const grid=map.grid
@@ -163,6 +173,6 @@ export function elevation(map){
    const transition=clamp((inland-380)/510,0,1)
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
-   return grade+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   return grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
  })
 }

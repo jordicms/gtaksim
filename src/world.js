@@ -11,6 +11,9 @@ import {station,lampSites} from './town.js'
 import {landscape,soilMap} from './terrain.js'
 import {heliopolis,isPromenade,inPromenade,isCoastCrossing,crossSection} from './heliopolis.js'
 import {dryBeach} from './ratlla.js'
+import {inTerrers,acrossAvenue,onAvenue,walkway} from './terrers.js'
+import {terrersView} from './terrersView.js'
+import {terrersBeach} from './boardwalks.js'
 import {gardens} from './gardens.js'
 import {landmarks} from './landmarks.js'
 import {coast} from './coastal.js'
@@ -97,7 +100,10 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const edge=z=>lineX(map.shore,z)
   const atGround=(x,z,dy=0)=>[x,height(x,z)+dy,z]
-  const ocean=coastline(scene,edge,map.shore,dome.material.uniforms,sand=>dryBeach(sand,crossSection(map),map,height))
+  const ocean=coastline(scene,edge,map.shore,dome.material.uniforms,sand=>{
+    dryBeach(sand,crossSection(map),map,height)
+    terrersBeach(sand,map,height)
+  })
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
@@ -121,9 +127,9 @@ export function buildWorld(scene,map,height,props,options={}){
   boat(698,3326,.86,.92)
   fleet.flush()
   // The mapped spur at the Bassot was drawn as a finger of bare sand.
-  const spur=map.shore.filter(([,z])=>z>3423&&z<3453)
   const stoneRng=random(907)
-  for(let i=1;i<spur.length;i++){
+  const spurs=[map.shore.filter(([,z])=>z>3423&&z<3453),map.shore.filter(([,z])=>z>=1207.6&&z<=1254.5)]
+  for(const spur of spurs)for(let i=1;i<spur.length;i++){
     const a=spur[i-1],b=spur[i],len=dist(a,b)
     for(let d=0;d<len;d+=1.03){
       const size=.68+.69*stoneRng()
@@ -157,11 +163,12 @@ export function buildWorld(scene,map,height,props,options={}){
         centreRoad(road,kind,a,b,{asphalt,paving,strip,paint})
         continue
       }
-      if(isPromenade(road.id,a,b)){
+      if(isPromenade(road.id,a,b)||onAvenue(road.id,a,b)){
         strip(asphalt,a,b,w,0,0,'#ffffff',.12)
         continue
       }
-      if(road.id===95948733&&inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2))continue
+      if(walkway(road))continue
+      if(road.id===95948733&&(inPromenade((a[0]+b[0])/2,(a[1]+b[1])/2)||inTerrers((a[0]+b[0])/2,(a[1]+b[1])/2)))continue
       if(road.id===198731661&&Math.max(a[1],b[1])<=4315.9)continue
       const rural=corridor&&Math.min(a[0],b[0])<-2380&&
         (corridor.distance(...a)<22||corridor.distance(...b)<22||
@@ -204,17 +211,6 @@ export function buildWorld(scene,map,height,props,options={}){
         strip(paving,a,b,w+3.1,0,-.085,'#dbd2bd',.65)
       if(walk)continue
       const detailed=road.name.includes('Ferrandis')&&Math.min(a[1],b[1])>=650&&Math.max(a[1],b[1])<=1040&&Math.abs(a[0]+145)<60
-      if(map.street&&isSection(road,a,b)&&Math.min(a[1],b[1])===1039.3){
-        const t=(1045-a[1])/dz
-        const join=[a[0]+dx*t,1045]
-        const far=a[1]>1045?a:b
-        strip(asphalt,a,b,w,0,0,'#ffffff',.095)
-        for(const k of [-1,1])strip(paint,join,far,.115,(w/2-.45)*k,.019,'#f9f3dd')
-        const span=dist(join,far)
-        const at=u=>join.map((x,i)=>x+(far[i]-x)*u/span)
-        for(let d=0;d<span-1;d+=8)strip(paint,at(d),at(Math.min(span,d+3.75)),.145,0,.022,white)
-        continue
-      }
       if(map.street&&(detailed||isSection(road,a,b)&&Math.min(a[1],b[1])>=396.6&&Math.max(a[1],b[1])<=1045)){
         strip(asphalt,a,b,w,0,0,'#ffffff',.095)
         continue
@@ -277,7 +273,7 @@ export function buildWorld(scene,map,height,props,options={}){
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
   for(const [x,z,a,w]of map.crossings||[]){
-    if(isCoastCrossing(x,z,a))continue
+    if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
     for(let i=0;i<n;i++){
@@ -287,7 +283,9 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
-  heliopolis({scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated})
+  const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
+  heliopolis(shoreView)
+  terrersView(shoreView)
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)
@@ -376,7 +374,7 @@ export function buildWorld(scene,map,height,props,options={}){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
-        if(inPromenade(x,z)||mapIndex(x,z,.15))continue
+        if(inPromenade(x,z)||inTerrers(x,z)||mapIndex(x,z,.15))continue
         add(tube,'#374857',x,2.62,z,.072,5.24,.072)
         add(tube,'#29363c',x,.46,z,.132,1.08,.132)
         add(tube,'#434947',x,5.18,z,.27,.11,.27)
@@ -401,6 +399,7 @@ export function buildWorld(scene,map,height,props,options={}){
   scene.add(bulbs)
   // Breakwaters, wooden paths, deckchairs and striped beach parasols.
   for(let z=-1600;z<3677;z+=165){
+    if(z>1045&&z<2805.5)continue
     const x=edge(z)
     for(let k=0;k<22;k++)block('#c39765',x-24+k*.9,-.03,z,.87,.09,1.65)
     const tx=x-15
@@ -413,7 +412,7 @@ export function buildWorld(scene,map,height,props,options={}){
     }
     add(tube,stone,tx,1.27,z+4,.055,2.9,.055)
   }
-  for(const z of [-574,247,550,902,1218,1551,2225,2570,3005])for(let i=0;i<115;i++){
+  for(const z of [-574,247,550,902,1551,2225,2570,3005])for(let i=0;i<115;i++){
     const x=edge(z)+rng()*26-15
     add(ball,pick(['#918379','#a09b91','#747778']),x,rng()*.51-.17,z+rng()*5,1.5,1.1,1.45)
   }

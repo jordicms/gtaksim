@@ -3,6 +3,7 @@ import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
+import {terrersPlan,inTerrers} from './terrers.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
 // OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
@@ -60,8 +61,11 @@ export function survey(map){
  for(const z of [783,840.75,1027.9])area(z,5.73,.062,2.59)
  const marks=crossings.map(([id,z])=>({id,z,p:pos(z),a:angle(z)}))
  const promenade=promenadeGround(map,obstacles,parked),coastMarks=coastCrossings(map)
+ const inland=inlandPlan(map,obstacles,parked),{terrers}=inland
  function pavement([px,z]){
    if(inPromenade(px,z))return promenade([px,z])
+   if(inTerrers(px,z))return terrers.paved(px,z)
+   if(z>890&&z<2120&&px>-220&&px<0&&(z>hi||px>-98))return terrers.deck(px,z)
    if(z<lo||z>hi||px< -216||px> -98)return 0
    const d=px-x(z),w=Math.abs(d)
    if(d<0&&z>813&&z<840&&w>7.44&&w<10.6)return .105
@@ -69,18 +73,7 @@ export function survey(map){
    return dropped(z)&&w<6.56?.035:.115
  }
  function yieldDistance(v,pedestrians){
-   let gap=Infinity
-   // The one-way road here runs diagonally. Use the same normal as the stripes.
-   if(v.p[1]>3380)for(const {p,a,z} of coastMarks){
-     if(Math.abs(v.p[1]-z)>33||Math.cos(v.a-a)<.85)continue
-     const c=Math.cos(a),r=Math.sin(a)
-     const along=q=>(q[1]-z)*c-(q[0]-p[0])*r
-     const lateral=q=>(q[0]-p[0])*c+(q[1]-z)*r
-     const ahead=along(v.p)
-     if(ahead<4.4||ahead>32||Math.abs(lateral(v.p))>3.4)continue
-     if(pedestrians.some(q=>Math.abs(along(q))<2.2&&lateral(q)>-4.45&&lateral(q)<4.8))
-       gap=Math.min(gap,Math.max(0,ahead-4.55))
-   }
+   let gap=v.p[1]>3350?coastalYield(coastMarks,v,pedestrians):inland.yieldAtTerrers(v,pedestrians)
    if(v.p[1]>hi+32||v.p[1]<lo-32)return gap
    for(const mark of marks){
      const dir=Math.cos(v.a-mark.a),ahead=(v.p[1]-mark.z)*Math.sign(dir)
@@ -90,7 +83,26 @@ export function survey(map){
    }
    return gap
  }
- return {road,x,pos,angle,runs,marks,coastMarks,pavement,yieldDistance,...inlandPlan(map,obstacles,parked)}
+ return {road,x,pos,angle,runs,marks,coastMarks,pavement,yieldDistance,...inland}
+}
+
+function coastalYield(crossings,v,pedestrians){
+ let gap=Infinity
+ // In the two-way section a vehicle can approach from either side.
+ // Test the same normal and tangent as the stripes, including on bends.
+ for(const {p,a,z,dual,enter=-4.45,leave=4.8} of crossings){
+   if(Math.abs(v.p[1]-z)>33)continue
+   const direction=Math.cos(v.a-a)
+   if((dual?Math.abs(direction):direction)<.85)continue
+   const c=Math.cos(a),r=Math.sin(a)
+   const along=q=>(q[1]-z)*c-(q[0]-p[0])*r
+   const lateral=q=>(q[0]-p[0])*c+(q[1]-z)*r
+   const ahead=along(v.p)*Math.sign(direction)
+   if(ahead<4.4||ahead>32||Math.abs(lateral(v.p))>3.4)continue
+   if(pedestrians.some(q=>Math.abs(along(q))<2.2&&lateral(q)>enter&&lateral(q)<leave))
+     gap=Math.min(gap,Math.max(0,ahead-4.55))
+ }
+ return gap
 }
 
 // Switching the fictional promenade must not remove inland fixtures or barriers.
@@ -101,5 +113,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    obstacles.push({p:rect(...cross,3.9,3.9)})
    for(const [x,z,,w] of towers)obstacles.push({p:rect(x,z,w,w)})
  }
- return {obstacles,parked,town,height}
+ const terrers=terrersPlan(map,obstacles,parked)
+ const yieldAtTerrers=(v,pedestrians)=>v.p[1]>1100&&v.p[1]<2840?coastalYield(terrers.marks,v,pedestrians):Infinity
+ return {obstacles,parked,town,height,terrers,yieldAtTerrers}
 }

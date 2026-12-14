@@ -9,6 +9,13 @@ const projections=new Set([
  '-901,-79.7/-901.6,-79.8','-900.4,-86.7/-901,-86.8', // Estatut
  '-888.6,-356.3/-888.5,-355.6','-869.7,-358.2/-869.6,-357.5' // Correus
 ])
+// The roof of the low seafront premises forms the public viewpoint.
+// The walkable platform and lower storey are modelled together.
+export function underMirador(b){
+ if(b.levels!==1)return false
+ const [[x,z],[u]]=b.p
+ return x===-171.7&&z===1557.1&&(u===-172.2||u===-179)||x===-170&&z===1540.6&&u===-167
+}
 export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]

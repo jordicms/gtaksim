@@ -3,6 +3,7 @@ import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './b
 import {lineX,random} from './geo.js'
 import {endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.js'
 import {ratlla} from './ratllaView.js'
+import {crossingSign} from './coastProps.js'
 
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
 export const endPromenade=endRatlla
@@ -124,20 +125,9 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
    for(let i=-3;i<=3;i++)b('#84908e',z+i*.071,1.85,.052,.34,.015,.039)
   }
  }
- function crossingSign(z,off){
-  pole(z+1.9,off,2.91)
-  b(blue,z+1.9,off,2.62,.76,.76,.07)
-  for(let i=0;i<10;i++)b(white,z+1.94,off,2.36+i*.055,.64-i*.061,.058,.02)
-  place(ball,ink,z+1.96,off,2.66,.047,.048,.025)
-  for(const s of [-1,1]){
-   b(ink,z+1.97,off+.059*s,2.46,.036,.16,.026,0,0,s*.65)
-   b(ink,z+1.97,off+.055*s,2.57,.034,.14,.026,0,0,s*1.03)
-  }
-  b(ink,z+1.97,off,2.57,.064,.149,.025)
- }
  for(const z of crosses){
   if(z>endBassot){
-    crossingSign(z,cycleAt(z+1.9)+1.4)
+    crossingSign({place,pole},z,cycleAt(z+1.9)+1.4)
     continue
   }
   if(z>=startBassot){
@@ -146,7 +136,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   }
   if(Math.abs(z-beachZ)<.1)b('#a15a4e',z,-.8,.028,5.98,.016,3.78)
   for(let i=0;i<11;i++)b(white,z,-3.31+i*.756,i<8?.043:.134,.405,.016,3.2)
-  crossingSign(z,4.95)
+  crossingSign({place,pole},z,4.95)
  }
  for(let z=2811;z<endBassot-2;z+=13.35){
   if(crosses.some(v=>Math.abs(v-z)<(z>startBassot?4.6:2.4))||Math.abs(z-3102)<4||Math.abs(z-stopZ)<11||Math.abs(z-beachZ)<8)continue

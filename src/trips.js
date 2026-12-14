@@ -56,6 +56,18 @@ export const trips=[
  {id:'palmeras',name:'Palmeras del 312',detail:'Bancos y cierres de ladrillo',point:[889.54,4230],time:1058},
  {id:'ratlla',name:'Rotonda de la Ratlla',detail:'Isleta y salida hacia Castelló',point:[896.92,4293],walk:[912.2,4300.12],look:-2.14,time:830},
  {id:'piruli',name:'El Pirulí',detail:'Monolito al final del paseo',point:[892.6,4260],walk:[910.94,4295.7],look:2.7,time:687},
+ {id:'botavara',name:'Espigón de Els Terrers',detail:'Acceso entre palmeras y faroles',point:[-158.17,1240.32],walk:[-144.5,1219.96],look:1.574,time:708},
+ {id:'eivissa',name:'Carrer d’Eivissa',detail:'Villas, carril bici y cierres de lamas',point:[-175.4,1458.15],time:753},
+ {id:'mirador',name:'Mirador de Els Terrers',detail:'Pérgola de madera sobre la playa',point:[-190.06,1539.77],walk:[-178.82,1539.39],look:0.998,time:675},
+ {id:'bajada',name:'Bajada del mirador',detail:'Pasarela de madera y paseo inferior',point:[-190.06,1539.77],walk:[-165.09,1535.52],look:1.675,time:718},
+ {id:'barraques',name:'Les Barraques',detail:'Bandera y acceso al paseo inferior',point:[-198.34,1617.89],walk:[-186.36,1615.77],look:1.72,time:971},
+ {id:'eurosol',name:'Eurosol',detail:'Entre Els Terrers y Heliòpolis',point:[-215.39,1918.88],walk:[-210.39,1878.01],look:2.036,time:729},
+ {id:'palmeral',name:'El Palmeral',detail:'Cambio de sentido y galería comercial',point:[-165.52,2094],time:828},
+ {id:'senia',name:'Sénia Sevilla',detail:'Comercios y barandilla azul',point:[-120.81,2262],time:671},
+ {id:'fondo',name:'Parada de Fondo',detail:'Dársena amarilla junto a la playa',point:[-66.09,2471.6],time:744},
+ {id:'sigalero',name:'Sigalero',detail:'Cerramientos y acceso al mar',point:[-27.8,2608.1],time:696},
+ {id:'ribalta',name:'Ribalta',detail:'Última curva antes de Heliòpolis',point:[16.72,2714.2],time:1010},
+ {id:'anden',name:'Andén de Heliòpolis',detail:'Marquesina y carril bici junto al mar',point:[61.31,2797.97],walk:[64.18,2778.51],look:-0.875,time:640},
  ...streets
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -81,7 +93,9 @@ export const tripGroups={
  Centro:['centro','plaza','sant-tomas','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
- Costa:['mohino','heliopolis','parada','bassot','playa-bassot','tasio',
+ Costa:['mohino','heliopolis',
+   'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
+   'parada','bassot','playa-bassot','tasio',
    'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis','torreon','villa-elisa','amanecer','orilla'],
  Luz:['amanecer','orilla','atardecer','centro-noche'],
  Impactos:['impactos']
@@ -115,6 +129,9 @@ export function jump(s,t){
  if(t.walk){
    if(t.point&&s.safe(t.point,1.35))s.car=t.point.slice()
    s.foot=t.walk.slice();s.parkAngle=s.angle;s.angle=t.look??s.angle+Math.PI/2
+   // The inland parking bays on a two-way road face the other direction.
+   if(t.point&&!pt.e.r.one&&pt.d>3&&(t.point[0]-pt.p[0])*Math.cos(pt.yaw)+(t.point[1]-pt.p[1])*Math.sin(pt.yaw)<-3&&
+     pt.e.r.name.includes('Ferrandis'))s.parkAngle+=Math.PI
    s.near=s.net.snap(s.foot)
  }
  if(t.id==='impactos')s.impactTrial()

@@ -10,7 +10,7 @@ const singleFile=new Map([
  [105892229,3.08],[38620392,3.35]
 ])
 export const laneWidth=r=>singleFile.get(r.id)??r.w
-export const centreLane=r=>r.id===55378185||r.id===664892697||singleFile.has(r.id)
+export const centreLane=r=>r.id===55378185||r.id===664892697||r.id===586081225||singleFile.has(r.id)
 export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392
 export function streetType(r){
  if(r.walk)return

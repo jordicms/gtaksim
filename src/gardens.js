@@ -1,4 +1,5 @@
 import {isPromenade} from './heliopolis.js'
+import {onAvenue} from './terrers.js'
 import {Batch,box,tube,PI,ball,contactPatch} from './art.js'
 import {visits} from './visits.js'
 import {random,dist} from './geo.js'
@@ -115,7 +116,7 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
  for(const r of map.roads)if(r.id===55378185||r.id===23995838||r.id===24050757){
    for(let i=1;i<r.p.length;i++){
     const a=r.p[i-1],d=r.p[i],l=dist(a,d)
-    if(isPromenade(r.id,a,d)||Math.min(a[1],d[1])<1050)continue
+    if(isPromenade(r.id,a,d)||onAvenue(r.id,a,d)||Math.min(a[1],d[1])<1050)continue
     const u=(d[0]-a[0])/l,v=(d[1]-a[1])/l,rot=-Math.atan2(v,u)
     const point=(t,k)=>[a[0]+u*t-v*k,a[1]+v*t+u*k]
     const n=Math.ceil(l/3.5)

@@ -65,6 +65,19 @@ function seasonal({at,local,letter,shadow}){
  }
  parasol(-6.48,-2.55,teal)
  parasol(-6.48,1.698,canvas)
+ watchtower({local,letter},booth)
+ // A timber stand with three long hulls and recessed cockpits.
+ for(const x of [-.63,.63])for(const z of [-1.42,1.42])local(boats,box,wood,x,z,.93,.131,1.92,.133)
+ for(let i=0;i<3;i++){
+   const y=.32+.598*i
+   for(const z of [-1.4,1.4])local(boats,box,wood,0,z,y,1.65,.134,.116)
+   local(boats,ball,[canvas,'#ffc136',teal][i],0,0,y+.183,.472,.194,2.178)
+   local(boats,ball,ink,0,.123,y+.34,.273,.069,.535)
+ }
+ letter('Caiacs',offset(boats,-.81,0),1.983,1.78,.417,-half,teal)
+}
+
+export function watchtower({local,letter},booth){
  // Raised yellow observation cabin with a shaded lookout and inclined stair.
  const t=(...args)=>local(booth,box,...args)
  const gold='#f5b52b'
@@ -87,15 +100,6 @@ function seasonal({at,local,letter,shadow}){
  local(booth,tube,white,1.11,1.02,6.11,.037,3.56,.037)
  t('#6ba04b',1.11,1.682,7.383,.036,.755,1.34,.056)
  letter('Vigilància',offset(booth,-1.29,0),3.7,1.744,.445,-half,teal)
- // A timber stand with three long hulls and recessed cockpits.
- for(const x of [-.63,.63])for(const z of [-1.42,1.42])local(boats,box,wood,x,z,.93,.131,1.92,.133)
- for(let i=0;i<3;i++){
-   const y=.32+.598*i
-   for(const z of [-1.4,1.4])local(boats,box,wood,0,z,y,1.65,.134,.116)
-   local(boats,ball,[canvas,'#ffc136',teal][i],0,0,y+.183,.472,.194,2.178)
-   local(boats,ball,ink,0,.123,y+.34,.273,.069,.535)
- }
- letter('Caiacs',offset(boats,-.81,0),1.983,1.78,.417,-half,teal)
 }
 
 export function beach(view){

@@ -16,6 +16,7 @@ import {neighbours} from './neighbours.js'
 import {elevation,dist,inside,clamp,segment,random,lineX,rect,buildingIndex} from './geo.js'
 import {bayWidth} from './town.js'
 import {centreLane} from './streets.js'
+import {onAvenue,inlandWalk} from './terrers.js'
 import {visits} from './visits.js'
 export const {sin,cos,PI}=Math
 export const diff=(a,b)=>Math.atan2(sin(a-b),cos(a-b))
@@ -202,7 +203,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function resetCrossing(w){
   w.dir=w.initialDir
   const {mark,dir}=w
-  const start=mark.coast?(dir>0?-4.95:mark.far):-6.19*dir
+  const start=mark.coast?(dir>0?-(mark.from??4.95):mark.far):-6.19*dir
   w.p=move(mark.p,w.axis,0,start);w.a=w.axis+dir*PI/2
   w.reaction=null;w.v=w.flinch=w.untilSafe=0
   w.until=s.t+w.delay
@@ -434,6 +435,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function lane(e){return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e,from){
+   if(inland?.terrers&&onAvenue(e.r.id,e.from.p,e.to.p)){
+     const z=(e.from.p[1]+e.to.p[1])*.5
+     if(from!==e.from)return -inlandWalk(z)
+     return inland.terrers.footway(z)
+   }
    if(isPromenade(e.r.id,e.from.p,e.to.p)){
      const z=e.from.p[1]
      if(z>3931&&e.to.p[1]<3980)return 10.66
@@ -485,26 +491,26 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(s.traffic.length<trafficLimit)spawn(list)
    if(s.people.length<walkerLimit)spawn(list,true)
   }
-  if(street){
+  if(s.crossers.length){
     for(const w of s.crossers){
       if(dist(p,w.p)>145||react(w,s,dt,safe))continue
       if(w.until>s.t){w.v=0;continue}
       const {mark,axis,dir}=w,dx=w.p[0]-mark.p[0],dz=w.p[1]-mark.z
       const d=dx*cos(axis)+dz*sin(axis),error=dz*cos(axis)-dx*sin(axis)
       const q=move(w.p,axis,clamp(error,-dt,dt),dir*dt*1.35)
-      const entering=mark.coast?dir>0?d< -4.45:d>4.8:Math.abs(d)>5.85&&d*dir<0
+      const entering=mark.coast?dir>0?d<(mark.enter??-4.45):d>(mark.leave??4.8):Math.abs(d)>5.85&&d*dir<0
       if(dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue
       }
       w.v=1.35;w.travelled+=dt*w.v;w.p=q
-      if(dir*d>(mark.coast?(dir>0?mark.far:4.95):6.26)){
+      if(dir*d>(mark.coast?(dir>0?mark.far:mark.from??4.95):6.26)){
         w.v=0;w.dir*=-1;w.a=axis+w.dir*PI/2;w.until=s.t+18+w.seed*22
       }
     }
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
   for(const v of parking)if(v.slide)glide(v,dt,clear)
-  const walkers=street?[...s.people,...s.crossers].map(w=>w.p):[]
+  const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   for(const v of parking)if(v.damage>0)obstacles.push(v)
@@ -541,7 +547,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!walk){
     if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
-    remaining=street?street.yieldDistance(v,walkers):stopDistance(lights,v,s.t)
+    remaining=street?street.yieldDistance(v,walkers):Math.min(stopDistance(lights,v,s.t),inland?.yieldAtTerrers?.(v,walkers)??Infinity)
     remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity)
     if(v.pass)speed=Math.min(speed,5.6)
     speed=Math.min(speed,Math.sqrt(9*remaining))
@@ -591,10 +597,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(update)s.neighbours()
  }
  Object.assign(s,{choose,toVenue,nearStart,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
-   const index=mark.coast?i-street.marks.length:i
+ s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[])].map((mark,i)=>{
+   const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
-   return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+index*(mark.coast?2:5)}
+   return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}
  })
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  neighbours(s,move,sites)

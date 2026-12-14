@@ -78,13 +78,16 @@ export function dryBeach(surface,at,map,height){
  const outline=[]
  for(let z=endBassot;z<plazaStart;z+=2)outline.push(at(z,12.12))
  for(const row of square(at))outline.push(row[3])
+ beachStrip(surface,outline,map,height)
+}
+export function beachStrip(surface,outline,map,height){
  const first=outline[0][1],last=outline.at(-1)[1]
  const stations=new Set(outline.map(p=>p[1]))
  for(const [,z] of map.shore)if(z>first&&z<last)stations.add(z)
  for(let z=Math.ceil(first/10)*10;z<last;z+=10)stations.add(z)
  let previous
  for(const z of [...stations].sort((a,b)=>a-b)){
-   const x=lineX(outline,z),end=lineX(map.shore,z)-23
+   const end=lineX(map.shore,z)-23,x=Math.min(lineX(outline,z),end-.1)
    const row=Array.from({length:7},(_,i)=>{
      const u=x+(end-x)*i/6
      return [u,i===6?-.098:height(u,z)-.057,z]

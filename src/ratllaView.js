@@ -1,8 +1,8 @@
-import {MeshPhongMaterial} from 'three'
-import {box,tube,ball,label} from './art.js'
+import {box,tube,ball} from './art.js'
+import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
 import {dist,random} from './geo.js'
 import {endBassot} from './bassot.js'
-import {blocks,cycleAt,curbAt,stopBay,inlandCurb,bays,fences,streets,sideRoad,parada,offset,fountains,square} from './ratlla.js'
+import {blocks,cycleAt,curbAt,stopBay,inlandCurb,bays,fences,streets,sideRoad,parada,fountains,square} from './ratlla.js'
 import {beach,roundabout} from './senillar.js'
 
 const white='#fbf5e5',iron='#2c3f41',blue='#18558e',sand='#d6b898',yellow='#ffd24e'
@@ -77,7 +77,8 @@ function ground({at,height,crosses,asphalt,paving,elevated,paint,batch,place}){
    }
  }
 }
-function furnishings({at,height,place,spot,pine,palm,pole,plants,props,lights,shadow,crosses,sign}){
+function furnishings(view){
+ const {at,height,place,spot,pine,palm,pole,plants,props,lights,shadow,crosses,sign}=view
  const rng=random(292),b=(...args)=>place(box,...args)
  for(const {a,b:end,z,style} of fences()){
    const len=dist(at(a,-6.29),at(end,-6.29))+.035,d=-6.29
@@ -122,82 +123,26 @@ function furnishings({at,height,place,spot,pine,palm,pole,plants,props,lights,sh
  for(let z=3688;z<4272;z+=22.36){
    if(crosses.some(t=>Math.abs(t-z)<3.15)||Math.abs(z-parada)<16)continue
    const d=cycleRight(z)+.27
-   pole(z,d,4.52,.059);pole(z,d,.73,.121)
-   for(let j=0;j<10;j++){
-     const a=(j+.5)*Math.PI/10
-     b(iron,z,d+.59*(1-Math.cos(a)),4.52+.59*Math.sin(a),.209,.083,.086,0,0,Math.PI/2-a)
-   }
-   place(ball,'#fffada',z,d+1.18,4.3,.185,.224,.185)
-   place(tube,iron,z,d+1.18,4.51,.3,.11,.3)
-   const light=([x,t],h)=>lights.push([x,height(x,t)+h,t])
-   light(at(z,d+1.18),4.3)
+   curvedLight(view,z,d)
    if(sideRoad(z+5)||Math.abs(z+5-3949)<13)continue
    pole(z+5,-4.51,6.63,.068,'#a2a9a7')
    b(iron,z+5,-4.13,6.58,.88,.14,.365)
-   light(at(z+5,-3.93),6.5)
+   const [x,t]=at(z+5,-3.93)
+   lights.push([x,height(x,t)+6.5,t])
  }
- for(const [z,d] of fountains){
-   b('#416361',z,d,.66,.29,1.07,.31)
-   place(tube,'#bac5bf',z,d,1.19,.239,.095,.239)
-   place(tube,iron,z,d-.159,1.293,.025,.165,.025)
-   b('#9ba8a4',z,d-.105,1.356,.142,.037,.039)
-   b('#85a8ae',z,d+.15,.67,.085,.29,.12)
- }
+ for(const [z,d] of fountains)waterTap(view,z,d)
 }
 
-function shelter({at,local,place,props,letter}){
- const base=at(parada,5.43)
- const b=(...args)=>local(base,box,...args)
- const glass=box.clone()
- glass.userData={finishMaterial:new MeshPhongMaterial({transparent:true,opacity:.32,depthWrite:false,shininess:54})}
- for(const k of [-1,1]){
-   for(const x of [-.76,.76])local(base,tube,blue,x,k*1.94,1.34,.052,2.52,.052)
-   local(base,glass,'#70bacb',0,k*1.93,1.434,1.39,1.95,.016)
-   for(const y of [.435,1.28,2.43])b(blue,0,k*1.94,y,1.58,.075,.05)
-   for(let j=-6;j<=6;j++){
-     b(blue,j*.139,k*2.08,2.959-.0099*j*j,.166,.128,.071,0,0,-.139*j)
-   }
- }
- for(let j=-6;j<=6;j++)b(j%3?'#d8e6e3':'#94bdd2',j*.139,0,2.947-.0099*j*j,.16,.064,4.23,0,0,-.139*j)
- for(const x of [-.89,.89])b(blue,x,0,2.566,.098,.134,4.34)
- for(const y of [.435,1.28,2.43])b(blue,.76,0,y,.07,.07,4.18)
- local(base,glass,'#75a8be',.76,0,1.43,.017,1.95,3.8)
- for(const k of [-1,0,1]){
-   b(iron,.429,k*1.4,.375,.31,.527,.089)
-   b('#83979c',.455,k*1.4,.757,.45,.048,.045)
-   b('#83979c',.246,k*1.4,.69,.045,.18,.045)
- }
- for(let i=0;i<4;i++)b('#bf9a66',.234+.128*i,0,.626,.12,.08,3.46)
- for(let i=0;i<3;i++)b('#a97e4a',.656,0,.863+i*.129,.062,.112,3.46)
- b(white,.683,.62,1.826,.058,1.06,1.1)
- letter('BUS',offset(base,.643,.62),2.164,.93,.266,-Math.PI/2)
- for(let i=0;i<6;i++)b(i%2?blue:'#7b9899',.647,.62,1.919-i*.095,.018,.036,.774)
- b(blue,0,2.088,2.409,1.78,.339,.082)
- letter('La Curva',offset(base,0,2.14),2.41,1.72,.319)
- local(base,tube,'#c7c6ba',-.81,3.53,1.72,.042,3.44,.042)
- b(blue,-.81,3.53,3.2,.69,.77,.086)
- letter('BUS',offset(base,-.81,3.58),3.201,.659,.413)
- local(base,props.Papelera,0xffffff,.75,-3.84,.12,1,1,1)
+function shelter(view){
+ const {place,at}=view
+ archedShelter(view,at(parada,5.43),'La Curva')
  for(let j=0;j<7;j++)for(const k of [-1,1]){
    place(box,yellow,3952+j*2.14+k*.535,2.855,.032,.096,.018,2.18,-k*.96)
  }
- // Painted letters are horizontal and face northbound drivers.
- const letters=['111101110101111','101101101101111','111100111001111']
- for(const [j,glyph] of letters.entries())for(let i=0;i<15;i++)if(glyph[i]==='1'){
-   place(box,yellow,3965.9+Math.floor(i/3)*.255,.03+j*.61+i%3*.15,.038,.153,.02,.322)
- }
+ busPaint(view,3965.9)
 }
 export function ratlla(view){
- const {at,height,batch,scene}=view
- // Use a single local frame per object. Placing the two ends of a
- // shelter independently on the road spline would skew its roof.
- const local=(origin,shape,c,dx,dz,y,w,h,l,rot=0,rx=0,rz=0)=>{
-   const [x,t,a]=offset(origin,dx,dz)
-   batch.add(shape,c,x,height(origin[0],origin[1])+y,t,w,h,l,a+rot,rx,rz)
- }
- const letter=(text,[x,t,a=0],y,w,h,rot=0,bg=blue,fg=white)=>label(scene,text,x,height(x,t)+y,t,a+rot,w,h,bg,fg)
- const sign=(text,z,d,...args)=>letter(text,at(z,d),...args)
- const frame={...view,local,letter,sign}
+ const frame=streetFrame(view)
  ground(frame)
  furnishings(frame)
  shelter(frame)
