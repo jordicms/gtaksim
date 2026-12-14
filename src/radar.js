@@ -1,4 +1,5 @@
 import {dist,lineX,bearing} from './geo.js'
+import {stopsIn,venues} from './venues.js'
 import {cos,sin,PI} from './sim.js'
 export function radar(map,s){
  const layer=document.createElement('canvas'),g=layer.getContext('2d')
@@ -27,9 +28,36 @@ export function radar(map,s){
    }
    for(const {z} of marks)stroke(g,[pos(z,-5.55),pos(z,5.55)],'#ffffff',2.4)
  }
+ function plan(c,width,height,flat){
+   const {place:v,p:[x,z]}=s.room,[w,d]=v.half
+   const aim=s.culture.focus()
+   const k=Math.min(width,height)/(flat?2*d+2:Math.hypot(w,d)*2.34)
+   c.save();c.fillStyle='#10232f';c.fillRect(0,0,width,height)
+   c.translate(width/2,height/2);c.scale(k,k)
+   c.fillStyle='#456161';c.fillRect(-w,-d,w*2,d*2)
+   c.strokeStyle='#eeddba';c.lineWidth=.14;c.strokeRect(-w,-d,w*2,d*2)
+   c.fillStyle='#213038'
+   for(const [,a,b,l,m] of v.solids)c.fillRect(a-l/2,b-m/2,l,m)
+   for(const [id,,p] of stopsIn(v)){
+     const active=id===aim?.[0]
+     const color=active?'#ffda56':id==='exit'?'#61edd2':'#efe7cb'
+     const r=active?.48:.31
+     dot(c,p,r+.11,'#172334');dot(c,p,r,color)
+     if(flat){
+       c.fillStyle='#fff5df';c.font='bold .38px Arial';c.textAlign='center'
+       c.fillText(id==='talk'?v.person:id==='exit'?'Salir':id==='locker'?'Consigna':id==='lights'?'Luces':id,
+         Math.max(-w+.87,Math.min(w-.87,p[0])),p[1]+(p[1]<-d+.95?1:-.79))
+     }
+   }
+   c.translate(x,z);c.rotate(s.angle)
+   const marker=[[0,-.8],[.54,.56],[0,.32],[-.54,.56],[0,-.8]]
+   stroke(c,marker,'#142839',.21);fill(c,marker,'#fff')
+   c.restore()
+ }
  function draw(canvas,full=false,chosen=-1,flat=false){
   const c=canvas.getContext('2d'),[x,z]=s.player(),a=full?0:s.angle
   const W=canvas.width,H=canvas.height,k=full?Math.min(W/w,H/h):flat?Math.min(W,H)/126:1.86
+  if(s.room&&!full)return plan(c,W,H,flat)
   c.save();c.fillStyle='#1b3842';c.fillRect(0,0,W,H)
   c.translate(W/2,H*(flat?.66:.5));c.rotate(-a);c.scale(k,k)
   c.translate(...(full?[-left-w/2,-top-h/2]:[-x,-z]))
@@ -49,6 +77,9 @@ export function radar(map,s){
      dot(c,chosen.p,16/k,'#102b38');dot(c,chosen.p,12/k,'#ffda56');dot(c,chosen.p,4/k,'#102b38')
    }
   }else{
+   for(const {door} of venues)if(dist(door,[x,z])<99){
+     dot(c,door,9/k,'#0d2931');dot(c,door,6/k,'#79f8cf')
+   }
    if(flat)for(const v of s.people)dot(c,v.p,.5,'#fff')
    for(const {p,a,seed} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,seed:1}]:[])]){
     c.save();c.translate(...p);c.rotate(a);c.fillStyle=seed===1?'#ff7538':'#152532';c.fillRect(-1.1,-2.2,2.2,4.4);c.restore()

@@ -72,7 +72,7 @@ function surface(){
  return mat
 }
 
-export function crowd(scene,height,models,footHeight=()=>0){
+export function crowd(scene,height,models,footHeight=()=>0,interior=false){
  const patch=contactPatch(),contacts=new T.InstancedMesh(patch,patch.userData.finishMaterial,320)
  contacts.frustumCulled=false;contacts.name='Contacto';scene.add(contacts)
  const carsOnRoad=new T.InstancedMesh(patch,patch.userData.finishMaterial,224)
@@ -80,6 +80,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
  const footprint=new T.Matrix4()
  const groups=[],material=surface(),tint=new T.Color()
  function batch(name,capacity){
+   if(interior)capacity=3
    const {geometry,offset}=models.part(name)
    const lamp=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3)
    const mesh=new T.InstancedMesh(geometry.clone(),material,capacity)
@@ -115,7 +116,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    }
  }
  const origin=new T.Object3D(),lights={},nearby=new WeakSet()
- const cars=vehicles.map(name=>{
+ const cars=interior?[]:vehicles.map(name=>{
    const body=batch(name+'Chasis',112),far=batch(name+'Lejos',112)
    // Far assets are on a separate presentation layer and use the car origin.
    const positions=['IF','DF','IT','DT'].map(s=>models.part(name+s).offset)
@@ -167,7 +168,7 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const flinch=w.flinch||0
    const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
    const shirt=Math.floor(seed*43)%shirts.length
-   const color=player?'#158f96':shirts[w.type==='beach'&&shirt===1?2:shirt]
+   const color=player?'#158f96':w.shirt||shirts[w.type==='beach'&&shirt===1?2:shirt]
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
    const scale=player?1:.9+.13*(seed*17%1)
    const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2
@@ -180,8 +181,12 @@ export function crowd(scene,height,models,footHeight=()=>0){
    const torso=actor.torso(matrix,color,-.46*flinch-.043*stride+.012*idle*Math.sin(beat),
       dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
-   head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
+   const headPose=head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
         idle*(chat?.17:.32)*Math.sin(beat*.52)-.06*stride*Math.sin(phase))
+   if(w.hat){
+     w.hat.matrix.copy(headPose);w.hat.matrixWorldNeedsUpdate=true
+     w.uniform.matrix.copy(torso);w.uniform.matrixWorldNeedsUpdate=true
+   }
    for(let j=0;j<2;j++){
      const [thigh,shin,arm,hand]=actor.sides[j],k=j?1:-1
      const swing=k*Math.sin(phase)*stride

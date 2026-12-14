@@ -30,10 +30,10 @@ const limit=(v,m)=>Math.max(-m,Math.min(m,v))
 const velocity=(v,f)=>v.slide||[f[0]*v.v,f[1]*v.v]
 const stationary=v=>v.parked||v.waiting||v.damage>=1
 
-export function parkedAt(v,x,z,r){
+export function parkedAt(v,x,z,r,size){
  const dx=x-v.p[0],dz=z-v.p[1]
  if(Math.abs(dx)>3+r||Math.abs(dz)>3+r)return false
- const [l,w]=body(v),c=Math.cos(v.a),s=Math.sin(v.a)
+ const [l,w]=size||body(v),c=Math.cos(v.a),s=Math.sin(v.a)
  return Math.max(0,Math.abs(dx*c+dz*s)-w)**2+Math.max(0,Math.abs(dx*s-dz*c)-l)**2<=r*r
 }
 

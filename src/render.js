@@ -1,4 +1,5 @@
 import {effects,skidMarks} from './impactView.js'
+import {insideView} from './venues3d.js'
 import {showroom} from './showroom.js'
 import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
@@ -57,6 +58,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  }
  const reflectionsAt=reflections(scene,renderer,fleet,world)
  const atmosphere=world.dome.material.uniforms
+ const interiors=insideView(models)
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
    range=high?450:260
@@ -91,6 +93,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    lines.geometry.setDrawRange(0,vertices.length/3);lines.visible=true
  }
  function draw(dt,mode,orbit,lift){
+   if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    world.stream.update(...p,range>300,s.time)
    const ground=height(...p)
@@ -123,15 +126,19 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    goal.visible=!!s.goal&&dist(p,s.goal.p)<260
    if(s.goal){
      goal.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
-     goal.scale.setScalar(s.job===4?.54:1)
+     const walking=s.foot&&s.culture.active()
+     goal.scale.setScalar(s.job===4?.54:walking?.28:1)
+     if(walking)gem.position.y+=4.4
    }
    path.count=0
+   const spacing=s.foot?.8:3.8
+   obj.scale.setScalar(s.foot?.72:1)
    let carry=0
    for(let i=1;i<s.route.length&&path.count<65;i++){
      const u=s.route[i-1],v=s.route[i],l=dist(u,v)
-     for(;carry<l&&path.count<65;carry+=3.8){
+     for(;carry<l&&path.count<65;carry+=spacing){
        const x=u[0]+(v[0]-u[0])*carry/l,z=u[1]+(v[1]-u[1])*carry/l
-       if(dist(p,[x,z])<5)continue
+       if(dist(p,[x,z])<spacing*1.35)continue
        obj.position.set(x,height(x,z)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
      }
      carry-=l
@@ -142,7 +149,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
    const fov=inside?76:59-17*inspect
-   if(camera.fov!==fov){
+   if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
    if(inside)car.cockpit(camera,orbit,lift)

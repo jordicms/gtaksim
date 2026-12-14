@@ -4,7 +4,7 @@
   "version": "0.11.0",
   "type": "module",
   "scripts": {
-    "pages": "npm run check && npm run conduccion && node scripts/pages.mjs",
+    "pages": "npm run check && npm run conduccion && npm run historias && node scripts/pages.mjs",
     "build": "node scripts/monuments.mjs && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "node --test",
@@ -17,6 +17,8 @@
     "recorrido": "node scripts/recorrido.mjs",
     "interior": "node scripts/interior.mjs",
     "callejero": "node scripts/callejero.mjs",
+    "historias": "node scripts/historias.mjs && node scripts/historias.mjs --trafico",
+    "vida": "node scripts/vida.mjs",
     "conduccion": "node scripts/conduccion.mjs"
   },
   "dependencies": {

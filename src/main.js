@@ -1,3 +1,4 @@
+import {venues,venue,stampsKey} from './venues.js'
 import {byId,faults,profileKey} from './vehicles.js'
 import {garageUI} from './garageUI.js'
 import {labControls} from './labUI.js'
@@ -26,7 +27,10 @@ const coarse=matchMedia('(pointer:coarse)').matches
 import {visits} from './visits.js'
 import {parking} from './coastal.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
-try{records=JSON.parse(localStorage.getItem(recordsKey))||{}}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem(recordsKey))
+ for(const i of jobs.keys())if(Number.isSafeInteger(saved?.[i])&&saved[i]>0)records[i]=saved[i]
+}catch{}
 function notice(t,save=false){
  if(save)try{localStorage.setItem(recordsKey,JSON.stringify(records))}catch{}
  text('toast',t);$('toast').hidden=false
@@ -71,7 +75,7 @@ function filterTrips(group){
 function shareLocation(key,value){
  try{
    const url=new URL(location.href)
-   for(const name of ['vista','punto','destino'])url.searchParams.delete(name)
+   for(const name of ['vista','punto','destino','mision','interior'])url.searchParams.delete(name)
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
    if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
@@ -100,9 +104,43 @@ function quick(i,auto=false){
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
 const cycleTrip=dir=>quick(nextTripIndex(lastTrip,dir,tripGroup))
+function story(i){
+ s.start(i);lastTrip=-1;shareLocation('mision',jobs[i].id);resetCamera()
+ if(paused)resume()
+ notice(jobs[i].title)
+}
+function indoors(v){
+ s.free();s.time=659;s.culture.visit(v);s.culture.enter(v);lastTrip=-1
+ shareLocation('interior',v.id);resetCamera()
+ if(paused)resume()
+ notice(v.label+' · '+v.title)
+}
+let shown
+function dialogue(){
+ if(s.dialog===shown)return
+ shown=s.dialog
+ $('dialog').hidden=!shown
+ for(const el of $('hud').children)if(el!==$('dialog'))el.inert=!!shown
+ keys={};drag=null
+ if(!shown){document.activeElement?.blur();return}
+ $('toast').hidden=true
+ text('character',shown.name);text('role',shown.role);text('line',shown.line)
+ $('answers').replaceChildren()
+ shown.options.forEach((value,i)=>{
+   const answer=button('answers',value,()=>respond(i))
+   const n=document.createElement('kbd');n.textContent=i+1;answer.prepend(n)
+ })
+ $('answers').firstElementChild.focus({preventScroll:true})
+}
+function respond(i){
+ if(i===-1)s.dialog=null
+ else s.culture.choose(i)
+ dialogue()
+}
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
  function command(code){
+  if(s.dialog)return
   if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
   if(code==='KeyL')return paused&&!$('garage').hidden?resume():menu('garage')
   if(code==='KeyM')return paused?resume():menu('map')
@@ -114,7 +152,7 @@ function controls(){
   if(paused)return
   labUI.key(code)
   if(code==='KeyE'||code==='KeyF'){s.toggle();resetCamera()}
-  if(code==='KeyC'){cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
+  if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
   if(code==='KeyV'&&!flat&&!s.foot){cam=cam===3?0:3;orbit=lift=0}
   if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
     const show=cam!==0||Math.abs(orbit)<.01
@@ -123,34 +161,59 @@ function controls(){
   }
   if(code==='KeyK'&&!flat)photoPending=true
   if(code==='KeyR')repair()
-  if(code==='KeyQ')notice(s.talk())
+  if(code==='KeyQ'){
+    const room=s.room
+    if(!s.culture.act()){if(!s.room)notice(s.talk());else notice('Acércate al rombo amarillo')}
+    if(room!==s.room)resetCamera()
+    dialogue()
+  }
   if(code==='KeyT')menu('world')
  }
  addEventListener('keydown',e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||paused&&e.target.matches('input,select')&&e.code!=='Escape')return
+   if(s.dialog){
+     if(e.code==='Tab'){
+       const list=Array.from($('dialog').querySelectorAll('button'))
+       const step=e.shiftKey?-1:1
+       list[(list.indexOf(document.activeElement)+list.length+step)%list.length].focus()
+       e.preventDefault();return
+     }
+     e.preventDefault()
+     if(e.repeat)return
+     if(e.code==='Escape')respond(-1)
+     else if(/^(Digit|Numpad)[1-9]$/.test(e.code))respond(Number(e.code.at(-1))-1)
+     else if((e.code==='Enter'||e.code==='Space')&&$('dialog').contains(document.activeElement))document.activeElement.click()
+     else if(e.code==='KeyQ'&&s.dialog.options.length===1)respond(0)
+     else if(['ArrowLeft','ArrowRight'].includes(e.code)){
+       const list=[...$('answers').children],i=list.indexOf(document.activeElement)
+       list[(i+list.length+(e.code==='ArrowRight'?1:-1))%list.length].focus()
+     }
+     return
+   }
    if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true}
    if(!e.repeat)command(e.code)
  })
  addEventListener('keyup',e=>{if(controls[e.code])keys[controls[e.code]]=false})
- addEventListener('blur',()=>{keys={};drag=null;if(!paused&&s.t>2)menu('jobs')})
+ addEventListener('blur',()=>{keys={};drag=null;if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
  for(const el of document.querySelectorAll('[data-key]')){
    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')}
    el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>{keys[el.dataset.key]=false;el.classList.remove('on')}
  }
- $('view').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)}
+ $('view').onpointerdown=e=>{if(s.room)s.room.show=false;drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)}
  $('view').onpointermove=e=>{
    if(!drag)return
    orbit-=(e.clientX-drag[0])*.008
    lift=clamp(lift+(e.clientY-drag[1])*.016,-1.4,6);drag=[e.clientX,e.clientY]
  }
  $('view').onlostpointercapture=()=>drag=null
+ $('leaveChat').onclick=()=>respond(-1)
  $('speak').onclick=()=>command('KeyQ')
  $('carKey').onclick=()=>menu('garage')
  $('exit').onclick=()=>command('KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=$('objective').onclick=()=>menu('jobs')
  $('mapKey').onclick=()=>menu('map');$('clock').onclick=()=>menu('world')
  $('close').onclick=$('resume').onclick=resume
- $('free').onclick=()=>{s.free();resume()}
+ $('free').onclick=()=>{s.free();shareLocation();resume()}
  $('tripKey').onclick=()=>menu('trips')
  $('nextTrip').onclick=openResult
  $('tripSearch').oninput=searchTrips
@@ -170,7 +233,7 @@ function controls(){
    tripButtons.set(t.id,el)
    const n=document.createElement('i');n.textContent=i<10?(i+1)%10:'↗';el.prepend(n)
  })
- $('go').onclick=()=>{s.free(selected);resume()}
+ $('go').onclick=()=>{s.free(selected);shareLocation();resetCamera();resume()}
  $('travel').onclick=mapTravel
  $('full').onclick=e=>{
    const r=e.currentTarget.getBoundingClientRect()
@@ -179,7 +242,7 @@ function controls(){
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
    if(!Number.isFinite(value))return
-   s.free();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];resume()
+   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];resume()
  }
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -188,7 +251,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar con alguien a pie','Q'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('quality').onclick=()=>{high=!high;resize()}
@@ -225,13 +288,22 @@ function menu(id){
  }
  if(id==='map')places()
  if(id==='trips')filterTrips(tripGroup)
- if(id==='world'){$('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)}
+ if(id==='world'){
+   $('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)
+   $('venues').replaceChildren()
+   for(const v of venues){
+     const b=button('venues',v.label,()=>indoors(v),v.title+' · '+v.person,s.culture.pass.has(v.id)?'✓ Sello':'Entrar')
+     b.dataset.place=v.id
+   }
+ }
  if(id==='jobs'){
-   $('list').replaceChildren()
+   $('list').replaceChildren();$('stories').replaceChildren()
+   text('collected',s.culture.pass.size+' / 3 sellos')
    let total=0,done=0
    jobs.forEach((j,i)=>{
     if(records[i]){total+=j.cash;done++}
-    const line=button('list',(i===s.job?'↻  ':'')+j.title,()=>{s.start(i);shareLocation();resetCamera();resume();notice(j.title)},j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
+    const line=button(j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,records[i]?'✓ '+records[i]+' s':j.cash+' €')
+    line.dataset.mission=j.id
     line.classList.toggle('selected',s.job===i)
    })
    text('count',done+' / '+jobs.length+' completadas');text('cash',total+' €')
@@ -271,26 +343,38 @@ function audio(){
 }
 function hud(){
  labUI.hud(flat)
+ if(!s.lab){
+   $('hand').hidden=!s.foot
+   $('pedal').hidden=!!s.foot
+ }
+ text('hand',s.foot?'Correr':'Mano')
+ dialogue()
+ const room=s.room,spot=s.culture.nearby(),focus=s.culture.focus()
  const p=s.player(),z=p[1],j=jobs[s.job],v=s.lab?.speed??Math.abs(s.speed),rh=s.rhythm
  atlas.draw($('mini'))
  text('day',days[rh.day]);text('time',hhmm(s.time));text('sun',rh.light>.45?'☀':'☾')
- text('jobNo',j?'Misión 0'+(s.job+1)+'  ·  '+(s.step+1)+'/'+j.steps.length:'Paseo libre')
+ text('jobNo',j?'Misión '+String(s.job+1).padStart(2,'0')+'  ·  '+(s.step+1)+'/'+j.steps.length:room?'Paseo · '+s.culture.pass.size+' / 3 sellos':'Paseo libre')
  let d=0
  for(let i=1;i<s.route.length;i++)d+=dist(s.route[i-1],s.route[i])
- text('meters',s.goal?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
- text('jobName',j?j.title:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
- text('task',j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión')
+ if(room&&focus)d=dist(focus[2],room.p)
+ text('meters',s.goal||focus?(d>999?(d/1000).toFixed(1)+' km':Math.round(d)+' m'):'')
+ text('jobName',j?j.title:room?room.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
+ text('task',s.culture.instruction()||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
- $('speak').hidden=!s.foot||!s.speaker
- text('exit',s.foot?'Subir':'A pie')
+ $('speak').hidden=!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
+ text('speak',(spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
+ text('exit',room?'Salir':s.foot?'Subir':'A pie')
+ $('speed').hidden=!!room
+ $('hud').classList.toggle('inside',!!room)
+ $('hud').classList.toggle('story',!!j?.venue)
  const here=s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
  const promenade=avenue&&(p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent')
- text('street',here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
+ text('street',room?.place.label||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
- text('district',zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
- text('tip',s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
+ text('district',room?room.place.title:zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
+ text('tip',room?(coarse?'':'E · Salir'):s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  $('carKey').hidden=!!(s.lab||s.foot)
  text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
@@ -348,6 +432,17 @@ async function boot(){
  const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
  if(selectedCar)garage={...garage,id:selectedCar.id}
  s=simulation(map,notice,records,garage)
+ try{s.culture.load(JSON.parse(localStorage.getItem(stampsKey)))}catch{}
+ s.onCue=i=>{
+   if(!sound?.enabled)return
+   const {ctx}=sound,t=ctx.currentTime
+   const note=ctx.createOscillator(),gain=ctx.createGain()
+   note.type='sine';note.frequency.value=[392,523.25,329.63][i]
+   gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.12,t+.017)
+   gain.gain.exponentialRampToValueAtTime(.001,t+.7)
+   note.connect(gain).connect(ctx.destination);note.start();note.stop(t+.75)
+ }
+ s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
  text('coverage',map.roads.length+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Hemos consultado vistas de 2015 a 2024 de Ferrandis Salvador, Heliòpolis, el centro, la estación, Montornés, la Parreta, el Refugi, el Desert y el Bartolo. Los edificios, jardines y cerramientos se aproximan a partir de la cartografía. Los comercios son ficticios. Las pendientes y los peraltes se han ajustado para conducir. El viaje en coche termina en la vía conectada más cercana.')
  $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
@@ -382,7 +477,11 @@ async function boot(){
  })
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
- if(initial>=0){
+ const params=new URLSearchParams(location.search)
+ const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
+ if(mission>=0)story(mission)
+ else if(place)indoors(place)
+ else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'
    quick(initial)
  }

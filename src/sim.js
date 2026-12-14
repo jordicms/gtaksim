@@ -1,4 +1,8 @@
 import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
+import {markJunctions,priorities,following,exitLink} from './traffic.js'
+import {bends} from './guidance.js'
+import {culture} from './culture.js'
+import {stages,venue} from './venues.js'
 import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
@@ -47,6 +51,7 @@ export function network(map,blocked){
    }
   }
  }
+ markJunctions(vertices.values())
  // Only offer routes in the mutually reachable network. One-way dead ends
  // are still drawn, but never used for mandatory deliveries.
  const root=edges.reduce((a,b)=>dist(a.from.p,[-970,-245])<dist(b.from.p,[-970,-245])?a:b).from
@@ -115,11 +120,12 @@ export function network(map,blocked){
  return {snap,nearby,gps,edges,main}
 }
 export const jobs=[
- {title:'La maleta perdida',intro:'Una turista ha perdido su maleta. Pregunta en la rotonda del Torreón y llévasela al Voramar.',cash:120,clock:5*1440+18*60+32,start:9,steps:[[13,'Para en la rotonda del Torreón'],[1,'Recoge la maleta en L’Almadrava'],[2,'Entrega la maleta en el Voramar']]},
- {title:'El timbre de las nueve',intro:'Dos mochilas, dos centros y media ciudad en doble fila. Para en las dos entradas.',cash:240,clock:8*60+20,start:6,time:240,steps:[[5,'Para en la guardería Doloretes'],[4,'Para en el CEIP Santa Àgueda']]},
- {title:'Último pase',intro:'El DJ llega en tren. Recógelo y reparte su equipo entre los dos bares.',cash:260,clock:4*1440+22*60+20,start:7,steps:[[6,'Recoge al DJ en la estación'],[12,'Deja los platos en Els Dolors'],[3,'Lleva al DJ a Sant Tomàs']]},
- {title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
- {title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]}
+ {id:'maleta',title:'La maleta perdida',intro:'Una turista ha perdido su maleta. Pregunta en la rotonda del Torreón y llévasela al Voramar.',cash:120,clock:5*1440+18*60+32,start:9,steps:[[13,'Para en la rotonda del Torreón'],[1,'Recoge la maleta en L’Almadrava'],[2,'Entrega la maleta en el Voramar']]},
+ {id:'timbre',title:'El timbre de las nueve',intro:'Dos mochilas, dos centros y media ciudad en doble fila. Para en las dos entradas.',cash:240,clock:8*60+20,start:6,time:240,steps:[[5,'Para en la guardería Doloretes'],[4,'Para en el CEIP Santa Àgueda']]},
+ {id:'ultimo-pase',title:'Último pase',intro:'El DJ llega en tren. Recógelo y reparte su equipo entre los dos bares.',cash:260,clock:4*1440+22*60+20,start:7,steps:[[6,'Recoge al DJ en la estación'],[12,'Deja los platos en Els Dolors'],[3,'Lleva al DJ a Sant Tomàs']]},
+ {id:'punta',title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
+ {id:'torre',title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
+ ...stages
 ]
 export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
@@ -139,6 +145,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const edge=z=>lineX(map.shore,z)
  function clear(p,r=1.2){return inside(p,1)&&p[0]<edge(p[1])-1&&!solid(...p,r)}
  function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
+ function walkable([x,z],r=.32){
+   return safe([x,z],r)&&!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)
+ }
  function repair(){
   s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
   s.panels=null;s.dentVersion=0;s.detached=0
@@ -174,8 +183,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    garageState.id=id;garageState.colors[id]=color
    return ''
  }
- function target(goal){
-  s.hint=null;s.goal=goal;s.guide=goal?net.gps(goal):null;s.route=goal?s.guide(player()):[];s.hold=0
+ function target(goal,guide){
+  s.hint=null;s.goal=goal;s.hold=0
+  if(goal&&!guide){
+    const road=net.gps(goal)
+    guide=p=>bends(road(p),s.vehicle,safe)
+  }
+  s.guide=guide||null;s.route=goal?guide(player()):[]
  }
  function resetCrossing(w){
   w.dir=w.initialDir
@@ -186,7 +200,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.until=s.t+w.delay
  }
  function travel(i){
-  repair();s.furniture.reset();s.parked=parking=parked()
+  s.culture.reset();repair();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
@@ -221,7 +235,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.speaker=null;s.crash=0;refresh=0
  }
  function stage(){
-  const [id,, ,walk]=jobs[s.job].steps[s.step]
+  const job=jobs[s.job]
+  if(job.venue)return s.culture.direct(job.steps[s.step],target)
+  const [id,, ,walk]=job.steps[s.step]
   let point=stops[id]
   if(walk){
    point={...point,p:walk}
@@ -234,24 +250,37 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function start(i){
   const j=jobs[i];s.job=i;s.step=0;s.time=j.clock;s.timer=j.time||null;s.began=s.t
-  travel(j.start);stage()
+  if(j.venue)s.culture.visit(venue(j.venue))
+  else travel(j.start)
+  stage()
  }
  function free(id){
   endTrial()
+  if(id!=null)s.culture.leave()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
+  if(s.room){s.culture.leave();return}
   if(s.foot){
    if(dist(s.car,s.foot)>5)return notify('Acércate al coche para subir')
    s.foot=null;s.angle=s.parkAngle;s.speed=0;s.speaker=null
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
-   const p=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r)).find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
+   const positions=[-2,2,-3,3].map(r=>move(s.car,s.angle,0,r))
+   const step=jobs[s.job]?.venue&&jobs[s.job].steps[s.step]
+   if(step){
+     const dest=venue(step[2]).door
+     positions.sort((p,q)=>dist(p,dest)-dist(q,dest))
+   }
+   const p=positions.find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
+   if(step)s.angle=yaw(p,venue(step[2]).door)
   }
+  if(jobs[s.job]?.venue)stage()
  }
  function rescue(){
+  s.culture.leave()
   const a=net.snap(s.car,true,true)
   endTrial()
   s.furniture.reset();s.parked=parking=parked()
@@ -259,25 +288,43 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
   }
-  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair();notify('Coche reparado · De vuelta a la calzada')
+  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair()
+  if(jobs[s.job]?.venue)stage()
+  notify('Coche reparado · De vuelta a la calzada')
+ }
+ function advanceJob(){
+  const job=jobs[s.job]
+  if(++s.step<job.steps.length){
+    stage()
+    notify(s.culture.instruction()||job.steps[s.step][1])
+  }else{
+    const time=Math.max(1,Math.ceil(s.t-s.began)),fresh=!records[s.job]
+    records[s.job]=Math.min(records[s.job]||Infinity,time)
+    free();notify((fresh?'+'+job.cash+' €  ·  ':'')+job.title+'  ✓  '+time+' s',true)
+  }
  }
  function finish(dt){
   if(!s.goal)return
   const gap=dist(player(),s.goal.p)
   if(s.job<0){if(gap<12){free();notify('Has llegado al destino')}return}
   const job=jobs[s.job],step=job.steps[s.step]
+  if(job.venue){
+   const drive=step[0]==='drive'
+   if(s.foot||!drive){
+     s.hint=!s.foot&&gap<13?'Baja del coche · E':s.foot&&drive&&gap<5?'Sube al coche · E':null
+     return
+   }
+   s.hint=gap<9&&Math.abs(s.speed)>1?'Frena dentro del círculo':null
+   s.hold=gap<9&&!s.hint?s.hold+dt:0
+   if(s.hold>.65)advanceJob()
+   return
+  }
   const close=gap<(step[3]?4:step[2]?18:9)
   s.hint=close?(step[3]&&!s.foot?'Baja del coche · E':!step[3]&&s.foot?'Sube al coche · E':!step[2]&&Math.abs(s.speed)>2?'Frena dentro del círculo':''):null
   if(close&&!s.hint)s.hold+=dt
   else s.hold=0
-  if(s.hold>(step[2]?0:.65)){
-    if(++s.step<job.steps.length){stage();notify(job.steps[s.step][1])}
-    else{
-     const time=Math.ceil(s.t-s.began),fresh=!records[s.job]
-     records[s.job]=Math.min(records[s.job]||Infinity,time)
-     free();notify((fresh?'+'+job.cash+' €  ·  ':'')+job.title+'  ✓  '+time+' s',true)
-    }
-  }else if(s.timer!=null&&(s.timer-=dt)<=0){free();notify('Tiempo agotado · Reintenta desde Misiones')}
+  if(s.hold>(step[2]?0:.65))advanceJob()
+  else if(s.timer!=null&&(s.timer-=dt)<=0){free();notify('Tiempo agotado · Reintenta desde Misiones')}
  }
  function drive(dt,keys){
   const accel=Number(!!keys.up)-Number(!!keys.down),turn=Number(!!keys.right)-Number(!!keys.left)
@@ -287,7 +334,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.angle+=s.steer*dt*2.7
    s.speed=accel*(keys.run?7:4)
    const q=move(p,s.angle,s.speed*dt)
-   if(safe(q,.32)&&dist(q,s.car)>1.24)s.foot=q
+   if(walkable(q))s.foot=q
+   else if(walkable([p[0],q[1]]))s.foot=[p[0],q[1]]
+   else if(walkable([q[0],p[1]]))s.foot=[q[0],p[1]]
+   else s.speed=0
    return
   }
   const sand=!onRoad&&edge(p[1])-p[0]<25
@@ -329,7 +379,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.skid=s.yawKick=s.speed=0
   }else{s.car=q;s.angle=a}
  }
- function lane(e){return centreLane(e.r)?0:Math.min(2.2,e.r.w*.235)}
+ function lane(e){return centreLane(e.r)||e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)}
  function sidewalk(e,from){
    if(e.r.id===55378185&&e.from.p[1]>2805&&e.from.p[1]<=endPromenade)
      return e.from.p[1]>3391.6&&e.to.p[1]<3434?9.45:7.94
@@ -347,8 +397,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const flip=!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e)
   const p=move(from.p,a,rng()*e.l,offset)
-  if(dist(p,player())<10||!foot&&dist(p,s.car)<6||!safe(p,foot?.3:1))return
+  if(dist(p,player())<(foot?10:34)||!foot&&dist(p,s.car)<17+Math.abs(s.speed)*.93||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
+  if(!foot&&(from.junction&&dist(p,from.p)<6.6||to.junction&&dist(p,to.p)<6.6))return
   if(group.some(v=>dist(p,v.p)<(foot?2:8)))return
   group.push({p,a,from,to,e,offset,seed:rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
@@ -399,6 +450,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   for(const v of parking)if(v.slide)glide(v,dt,clear)
   const walkers=street?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
+  if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
@@ -414,9 +466,15 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     let choices=v.to.links.filter(l=>l.next!==v.from)
     if(!choices.length)choices=v.to.links
     if(!choices.length){v.p=[9999,9999];continue}
-    const l=choices[Math.floor(rng()*choices.length)]
+    const l=walk?choices[Math.floor(rng()*choices.length)]:exitLink(v,choices,s.traffic,rng)
+    if(v.claim?.node===v.to)v.claim.passed=true
     v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
+   }
+   if(!walk&&v.from.junction&&dist(v.p,v.from.p)<4.5&&v.e.l>6.1){
+     // Settle on the outgoing lane before aiming at the far end of the edge.
+     const along=segment(...v.p,v.from.p,v.to.p).t*v.e.l
+     aim=move(v.from.p,yaw(v.from.p,v.to.p),Math.min(v.e.l,along+3.45),v.offset)
    }
    const a=yaw(v.p,aim)
    v.a+=diff(a,v.a)*Math.min(1,dt*6)
@@ -425,16 +483,16 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
     remaining=street?street.yieldDistance(v,walkers):stopDistance(lights,v,s.t)
+    remaining=Math.min(remaining,v.stopAt??Infinity)
     speed=Math.min(speed,Math.sqrt(9*remaining))
-    const check=move(v.p,a,3.8)
-    // A parked GT in the side bay must not stop traffic in the adjacent lane.
-    const across=(check[0]-s.car[0])*cos(s.parkAngle)+(check[1]-s.car[1])*sin(s.parkAngle)
-    const blockedByGT=dist(check,s.car)<3.3&&(!s.foot||Math.abs(across)<2.1)
-    if(blockedByGT||dist(check,p)<2||group.some(u=>u!==v&&dist(check,u.p)<2.85))speed=0
+    if(v.claim?.distance<8&&v.claim.node.links.length>1)speed=Math.min(speed,8.5)
+    speed=following(v,a,s,speed)
+    v.held=v.v<.15?(v.held||0)+dt:0
    }
    v.braking=!walk&&speed<v.v-1
    v.v+=(speed-v.v)*Math.min(1,dt*(speed?2:9))
    v.v=Math.min(v.v,remaining/Math.max(.00001,dt))
+   if(v.v<.002&&!speed)v.v=0
    const q=move(v.p,v.recover?v.a:a,dt*v.v)
    if(v.recover)v.recover=Math.max(0,v.recover-dt)
    if(safe(q,walk?.25:.84)){
@@ -447,7 +505,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
  }
  let refresh=0
- function tick(dt,keys={}){advance(s,dt,keys,simulate)}
+ function tick(dt,keys={}){if(!s.dialog)advance(s,dt,keys,simulate)}
  function simulate(dt,keys){
   if(s.lab){
     const {start,angle}=s.lab
@@ -457,6 +515,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   s.t+=dt;s.time=(s.time+dt*(s.job<0?1.6:s.job===1?.16:.32))%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
+  if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
@@ -466,12 +525,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
  }
- Object.assign(s,{player,safe,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[])].map((mark,i)=>{
    const index=mark.coast?i-street.marks.length:i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:.127+index*.22,delay:3+index*(mark.coast?2:5)}
  })
+ s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
  neighbours(s,move,sites)
  start(0);s.rhythm=rhythm(s.time)
  return s

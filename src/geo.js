@@ -26,7 +26,7 @@ export function segment(x,z,[ax,az],[bx,bz]){
   const dx=bx-ax,dz=bz-az
   const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
   const px=ax+dx*t,pz=az+dz*t
-  return {x:px,z:pz,d:Math.hypot(x-px,z-pz),yaw:Math.atan2(dx,-dz)}
+  return {x:px,z:pz,t,d:Math.hypot(x-px,z-pz),yaw:Math.atan2(dx,-dz)}
 }
 export function nearRoad(roads,x,z,filter=()=>true){
   let best={d:Infinity}

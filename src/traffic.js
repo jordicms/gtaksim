@@ -1,0 +1,139 @@
+import {dist,segment} from './geo.js'
+import {body} from './contact.js'
+
+// Nodes are split every 18 m for the navigator. An intermediate waypoint
+// on a curve or a straight is not an intersection.
+export function markJunctions(nodes){
+ const crossings=[]
+ for(const n of nodes){
+   const incident=new Set()
+   for(const list of [n.links,n.incoming])for(const {next} of list)incident.add(next)
+   n.junction=incident.size>=3
+   if(n.junction)crossings.push(n)
+ }
+ // The map often splits the two sides of the same intersection into
+ // different nodes. A short connector cannot store a waiting vehicle.
+ for(const node of crossings)if(!node.conflict){
+   const area=new Set([node])
+   node.conflict=area
+   for(const v of area)for(const list of [v.incoming,v.links]){
+     for(const {next,e} of list)if(e.l<7.4&&next.junction&&!next.conflict&&dist(node.p,next.p)<12){
+       next.conflict=area;area.add(next)
+     }
+   }
+ }
+}
+function nextIntersection(v){
+ let from=v.from,node=v.to,d=dist(v.p,node.p)
+ for(let i=0;i<8&&d<21;i++){
+   if(node.junction)return {node,d}
+   const edge=node.links.find(link=>link.next!==from)
+   if(!edge)break
+   from=node;node=edge.next;d+=edge.e.l
+ }
+}
+
+// One grant per approach group. Keep the grant through the turn until
+// the rear has cleared the conflict area. A queued vehicle must not win
+// over the vehicle immediately in front of it.
+function approachesPlayer(v,node,d,s){
+ if(!s||s.foot||s.speed<.75||d<5.4||Math.abs(Math.sin(v.a-s.angle))<.42)return false
+ const x=node.p[0]-s.car[0],z=node.p[1]-s.car[1]
+ const ahead=x*Math.sin(s.angle)-z*Math.cos(s.angle)
+ const side=x*Math.cos(s.angle)+z*Math.sin(s.angle)
+ return Math.abs(side)<3.86&&ahead> -3.4&&ahead<(s.speed*1.72+3.4)&&ahead/s.speed<d/Math.max(3,v.v)+1.08
+}
+
+export function priorities(group,now,state){
+ const requests=new Map(),busy=new Set()
+ for(const v of group){
+   v.stopAt=Infinity
+   if(!v.to||v.trial||v.waiting||v.slide||v.damage>=1){v.claim=null;continue}
+   const prev=v.claim
+   if(prev?.granted&&prev.passed){
+     const area=prev.node.conflict
+     if((area?[...area].some(node=>dist(v.p,node.p)<5.22):dist(v.p,prev.node.p)<5.22)&&now-prev.grantedAt<9){
+       busy.add(area||prev.node)
+       continue
+     }
+     v.claim=null
+   }
+   const next=nextIntersection(v)
+   if(!next){v.claim=null;continue}
+   const {node,d}=next
+   const c=v.claim=v.claim?.node===node?v.claim:{node,since:now,granted:false}
+   c.distance=d
+   c.player=approachesPlayer(v,node,d,state)
+   if(c.player)c.granted=false
+   if(c.granted&&now-c.grantedAt>7&&v.v<.33){
+     c.granted=false;c.since=now;c.defer=now+1.6
+   }
+   const area=node.conflict||node
+   if(c.granted)busy.add(area)
+   if(!requests.has(area))requests.set(area,[])
+   requests.get(area).push(v)
+ }
+ for(const [area,cars] of requests){
+   if(!busy.has(area)){
+     let first,score=Infinity
+     for(const v of cars){
+       const c=v.claim
+       if(c.player||c.distance>12.5||c.defer>now)continue
+       const priority=(v.e.r.w>=6.2?.48:0)+(v.e.r.kind==='primary'?.58:0)
+       const cost=c.distance/Math.max(3.1,v.v)-priority-Math.min(6,(now-c.since)*.61)
+       if(cost<score){score=cost;first=v}
+     }
+     if(first){first.claim.granted=true;first.claim.grantedAt=now}
+   }
+   for(const v of cars)if(!v.claim.granted)v.stopAt=Math.max(0,v.claim.distance-6.5)
+ }
+}
+
+// Use the orientation and the beam of both cars. Two opposite lanes
+// separated by 3.1 m should pass without the old circular stop envelopes.
+export function following(v,heading,state,limit){
+ const fx=Math.sin(heading),fz=-Math.cos(heading)
+ const [length,width]=body(v)
+ const playerAngle=state.foot?state.parkAngle:state.angle
+ function adjust(p,a,speed,size,other){
+   const x=p[0]-v.p[0],z=p[1]-v.p[1]
+   if(Math.abs(x)>24||Math.abs(z)>24)return
+   const forward=fx*x+fz*z
+   if(forward<.15||forward>23)return
+   const lateral=Math.abs(-fz*x+fx*z)
+   const alignment=Math.cos(heading-a),side=Math.abs(Math.sin(heading-a))
+   const cross=side>.51
+   const gap=forward-length-(size[0]*Math.abs(alignment)+size[1]*side)
+   if(lateral>width+size[1]*Math.abs(alignment)+size[0]*side+(cross?.13:.052))return
+   if(cross&&other&&other.stopAt<.1&&v.claim?.granted&&lateral>width+size[1]+.63)return
+   const lead=Math.max(0,speed*alignment)
+   // Cars waiting behind a crossing keep room for its owner to turn.
+   const desired=gap-(cross?1.19:.86)-Math.max(0,v.v)*.28
+   const target=Math.min(Math.sqrt(Math.max(0,lead*lead+Math.max(0,desired)*13)),Math.max(0,lead+desired*1.53))
+   limit=Math.min(limit,target)
+ }
+ adjust(state.car,playerAngle,state.foot?0:state.speed,state.vehicle.size)
+ for(const other of state.traffic)if(other!==v)adjust(other.p,other.a,other.v,body(other),other)
+ if(state.foot){
+   const x=state.foot[0]-v.p[0],z=state.foot[1]-v.p[1]
+   const ahead=fx*x+fz*z
+   if(ahead>0&&Math.abs(fx*z-fz*x)<width+.42)limit=Math.min(limit,Math.max(0,(ahead-length-1.42)*1.44))
+ }
+ return limit
+}
+
+// Prefer a clear exit over feeding more cars into a stopped queue.
+export function exitLink(v,choices,group,rng){
+ if(choices.length<2)return choices[0]
+ const options=choices.filter(({next})=>{
+   const dx=next.p[0]-v.to.p[0],dz=next.p[1]-v.to.p[1],l=Math.hypot(dx,dz)
+   const end=[v.to.p[0]+dx/l*16,v.to.p[1]+dz/l*16]
+   for(const u of group)if(u!==v&&(u.waiting||u.damage>=1||u.held>3||u.slide)){
+     const q=segment(...u.p,v.to.p,end)
+     if(q.t>.18&&q.d<2.8)return false
+   }
+   return true
+ })
+ const list=options.length?options:choices
+ return list[Math.floor(rng()*list.length)]
+}
