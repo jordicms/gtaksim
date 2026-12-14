@@ -60,7 +60,12 @@ async function check(touch){
  assert.equal(requests,0)
  await visit(trips[9])
  await click('#trafico')
- await page.waitForFunction(()=>document.querySelector('#motor').textContent==='Rapier')
+ // The previous trial can already say Rapier. Wait for the first HUD
+ // update of this mode before inspecting button positions.
+ await page.waitForFunction(()=>document.querySelector('#trafico').getAttribute('aria-pressed')==='true'&&
+   document.querySelector('#motor').textContent==='Rapier')
+ assert.ok(await page.locator('#cases').isVisible())
+ assert.ok(await page.locator('#swapMotor').isHidden())
  assert.equal(requests,touch?0:1)
  await checkControls()
  if(touch){
