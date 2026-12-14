@@ -1,3 +1,4 @@
+import {breakdown} from './incidents.js'
 import {venues,venue,stampsKey} from './venues.js'
 import {climbKey,loadBests,timeLabel} from './hill.js'
 import {fleet,byId,faults,profileKey} from './vehicles.js'
@@ -76,7 +77,7 @@ function filterTrips(group){
 function shareLocation(key,value){
  try{
    const url=new URL(location.href)
-   for(const name of ['vista','punto','destino','mision','interior'])url.searchParams.delete(name)
+   for(const name of ['vista','punto','destino','mision','interior','suceso'])url.searchParams.delete(name)
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
    if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
@@ -105,6 +106,12 @@ function quick(i,auto=false){
  notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
 const cycleTrip=dir=>quick(nextTripIndex(lastTrip,dir,tripGroup))
+function streetEvent(){
+ breakdown(s)
+ lastTrip=-1;keys={};resetCamera();shareLocation('suceso','averia')
+ if(paused)resume()
+ notice('Avería en Ausiàs March · Espera a que pase la furgoneta')
+}
 function story(i){
  s.start(i);lastTrip=-1;shareLocation('mision',jobs[i].id);resetCamera()
  if(paused)resume()
@@ -166,6 +173,7 @@ function controls(){
   if(code==='KeyR')repair()
   if(code==='KeyQ'){
     if(s.nearStart())return story(jobs.findIndex(j=>j.hill))
+    if(!s.culture.nearby()&&s.incidents.call(s))return notice('Taller avisado · Aléjate 65 m para que retiren el coche')
     const room=s.room
     if(!s.culture.act()){if(!s.room)notice(s.talk());else notice('Acércate al rombo amarillo')}
     if(room!==s.room)resetCamera()
@@ -250,12 +258,13 @@ function controls(){
  $('apply').onclick=()=>{
    const value=$('hour').valueAsNumber
    if(!Number.isFinite(value))return
-   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];resume()
+   s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();resume()
  }
  $('export').onclick=()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
+ button('times','Una avería en Ausiàs March',streetEvent,'Lunes · 17:17 · Observa el desvío y avisa al taller','Ir ▸').id='breakdown'
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
@@ -383,11 +392,11 @@ function hud(){
  text('jobName',race?timeLabel(race.elapsed):j?j.title:room?room.place.name:s.entrance?s.entrance.place.name:s.goal?(s.goal.label||map.sites[s.custom][0]):'Benicàssim')
  $('lap').hidden=!race
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
- text('task',race?.instruction()||s.culture.instruction()||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
+ text('task',race?.instruction()||s.culture.instruction()||s.incidents.warning(s)||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
- const start=s.nearStart()
- $('speak').hidden=!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
- text('speak',(start?'Subida al Bartolo':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
+ const start=s.nearStart(),assist=!spot&&s.incidents.nearby()
+ $('speak').hidden=!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
+ text('speak',(start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
  text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
@@ -512,6 +521,7 @@ async function boot(){
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
  if(mission>=0)story(mission)
  else if(place)indoors(place)
+ else if(params.get('suceso')==='averia')streetEvent()
  else if(initial>=0){
    if(trips[initial].street)tripGroup='Calles'
    quick(initial)

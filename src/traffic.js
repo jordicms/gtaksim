@@ -113,7 +113,7 @@ export function following(v,heading,state,limit){
    limit=Math.min(limit,target)
  }
  adjust(state.car,playerAngle,state.foot?0:state.speed,state.vehicle.size)
- for(const other of state.traffic)if(other!==v)adjust(other.p,other.a,other.v,body(other),other)
+ for(const other of state.traffic)if(other!==v&&other!==v.pass?.obstacle)adjust(other.p,other.a,other.v,body(other),other)
  if(state.foot){
    const x=state.foot[0]-v.p[0],z=state.foot[1]-v.p[1]
    const ahead=fx*x+fz*z
@@ -122,18 +122,33 @@ export function following(v,heading,state,limit){
  return limit
 }
 
-// Prefer a clear exit over feeding more cars into a stopped queue.
-export function exitLink(v,choices,group,rng){
- if(choices.length<2)return choices[0]
- const options=choices.filter(({next})=>{
-   const dx=next.p[0]-v.to.p[0],dz=next.p[1]-v.to.p[1],l=Math.hypot(dx,dz)
-   const end=[v.to.p[0]+dx/l*16,v.to.p[1]+dz/l*16]
-   for(const u of group)if(u!==v&&(u.waiting||u.damage>=1||u.held>3||u.slide)){
-     const q=segment(...u.p,v.to.p,end)
-     if(q.t>.18&&q.d<2.8)return false
+// Trace an exit up to the following junction instead of treating each
+// 18 m waypoint as a separate street. Check the actual side of the road.
+function openExit(v,choice,obstacles){
+ let from=v.to
+ for(let i=0,d=0;i<16&&d<68;i++){
+   const {next,e}=choice
+   const x=next.p[0]-from.p[0],z=next.p[1]-from.p[1],l=Math.hypot(x,z)
+   const offset=e&&e.r.w>=5.55?Math.min(2.2,e.r.w*.235):0
+   const a=[from.p[0]-z/l*offset,from.p[1]+x/l*offset]
+   const b=[a[0]+x,a[1]+z]
+   for(const u of obstacles)if(u!==v){
+     const q=segment(...u.p,a,b)
+     if(d+q.t*l>2.65&&q.d<2.66)return false
    }
-   return true
- })
+   if(next.junction||!next.links)break
+   choice=next.links.find(link=>link.next!==from)
+   if(!choice)break
+   d+=l;from=next
+ }
+ return true
+}
+
+export function exitLink(v,choices,group,rng,blocked=[]){
+ if(choices.length<2)return choices[0]
+ const obstacles=new Set(blocked)
+ for(const u of group)if(u.waiting||u.damage>=1||u.held>3||u.slide)obstacles.add(u)
+ const options=obstacles.size?choices.filter(link=>openExit(v,link,obstacles)):choices
  const list=options.length?options:choices
  return list[Math.floor(rng()*list.length)]
 }

@@ -59,7 +59,7 @@ function surface(){
      vec2 compression=front*depth.x+rear*depth.y+leftPanel*depth.z+rightPanel*depth.w;
      float crush=min(1.,dot(depth,vec4(1.)));
      vColor *= 1.-crush*.76;
-     intensity = finish == 2.0 ? lamps.x : finish == 3.0 ? lamps.y : finish == 4.0 ? lamps.z : 0.;
+     intensity = finish == 2.0 ? lamps.x : finish == 3.0 ? lamps.y : finish == 4.0 ? (abs(lamps.z)>3.5 || position.x*lamps.z>0.0 ? abs(lamps.z) : 0.) : 0.;
    `)
    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',T.ShaderChunk.begin_vertex+`
      transformed.xz-=compression*vec2(.47,.88);
@@ -153,7 +153,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    lights.v=v
    lights.front=v.parked||v.damage>=1?0:.35+(1-s.rhythm.light)*2.5
    lights.rear=v.parked?0:v.v<1||v.braking?3:.27
-   lights.flash=(v.waiting||v.damage>.6)&&Math.sin(s.t*6)>0?4:0
+   lights.flash=Math.sin(s.t*6)>0?(v.waiting||v.damage>.6?4:(v.blink||0)*3.4):0
    if(d>range+(nearby.has(v)?6:0)){
      nearby.delete(v)
      return model.far(matrix,color,0,0,lights)

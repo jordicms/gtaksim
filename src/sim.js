@@ -1,3 +1,5 @@
+import {incidents} from './incidents.js'
+import {bypass} from './bypass.js'
 import {crossSection,endPromenade,roadMesh} from './heliopolis.js'
 import {markJunctions,priorities,following,exitLink} from './traffic.js'
 import {ascent,uphill,timeLabel,splitLabel} from './hill.js'
@@ -141,7 +143,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
- const s={entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const s={incidents:incidents(),entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  const player=()=>s.foot||s.car
  const edge=z=>lineX(map.shore,z)
@@ -203,7 +205,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.until=s.t+w.delay
  }
  function travel(i){
-  s.culture.reset();repair();s.furniture.reset();s.parked=parking=parked()
+  s.culture.reset();repair();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   const pt=i.p?i:stops[i]
@@ -327,7 +329,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.culture.leave()
   const a=net.snap(s.car,true,true)
   endTrial()
-  s.furniture.reset();s.parked=parking=parked()
+  s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   for(const w of [...s.crossers,...s.people,...s.extras]){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
@@ -460,7 +462,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
   const trafficLimit=climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
   const walkerLimit=climb?3:party?40:r.beach||school?25:10
-  s.traffic=s.traffic.filter(v=>dist(v.p,p)<225&&(!v.waiting||school||v.trial))
+  s.incidents.update(s,p,school)
   if(!s.lab&&school&&s.traffic.length<38){
    for(const i of [4,5,8]){
     const stop=stops[i]
@@ -498,23 +500,25 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   for(const v of parking)if(v.slide)glide(v,dt,clear)
   const walkers=street?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
+  const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
+  for(const v of parking)if(v.damage>0)obstacles.push(v)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
    if(v.reroute){
-     v.reroute=false
+     v.reroute=false;v.pass=null;v.blink=0
      const {e,yaw:a}=net.snap(v.p)
      const flip=!e.r.one&&cos(v.a-a)<0
      v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e)
    }
    let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
-   if(dist(v.p,aim)<.72){
+   if(dist(v.p,aim)<.72||v.pass&&segment(...v.p,v.from.p,v.to.p).t>=.995){
     let choices=v.to.links.filter(l=>l.next!==v.from)
     if(!choices.length)choices=v.to.links
     if(!choices.length){v.p=[9999,9999];continue}
-    const l=walk?choices[Math.floor(rng()*choices.length)]:exitLink(v,choices,s.traffic,rng)
+    const l=walk?choices[Math.floor(rng()*choices.length)]:exitLink(v,choices,s.traffic,rng,obstacles)
     if(v.claim?.node===v.to)v.claim.passed=true
     v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
@@ -524,6 +528,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      const along=segment(...v.p,v.from.p,v.to.p).t*v.e.l
      aim=move(v.from.p,yaw(v.from.p,v.to.p),Math.min(v.e.l,along+3.45),v.offset)
    }
+   if(!walk&&!s.lab)aim=bypass(v,s,obstacles,walkers)||aim
    const a=yaw(v.p,aim)
    v.a+=diff(a,v.a)*Math.min(1,dt*6)
    let speed=v.pace,remaining=Infinity
@@ -531,7 +536,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(school)speed=v.seed<.23&&sin(s.t*.43+v.seed*30)>.05?0:2.35
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
     remaining=street?street.yieldDistance(v,walkers):stopDistance(lights,v,s.t)
-    remaining=Math.min(remaining,v.stopAt??Infinity)
+    remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity)
+    if(v.pass)speed=Math.min(speed,5.6)
     speed=Math.min(speed,Math.sqrt(9*remaining))
     if(v.claim?.distance<8&&v.claim.node.links.length>1)speed=Math.min(speed,8.5)
     speed=following(v,a,s,speed)
