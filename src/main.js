@@ -1,3 +1,4 @@
+import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
 import {tourControls} from './tourUI.js'
 import {breakdown} from './incidents.js'
@@ -48,7 +49,7 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
-let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours
+let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours,pictures
 const tripButtons=new Map()
 function searchTrips(){
  const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
@@ -130,11 +131,12 @@ function dialogue(){
  if(s.dialog===shown)return
  shown=s.dialog
  $('dialog').hidden=!shown
+ if(!shown)pictures.review(null)
  for(const el of $('hud').children)if(el!==$('dialog'))el.inert=!!shown
  keys={};drag=null
  if(!shown){document.activeElement?.blur();return}
  $('toast').hidden=true
- text('character',shown.name);text('role',shown.role);text('line',shown.line)
+ text('character',shown.name);text('role',shown.role);text('line',shown.line);pictures.review(shown)
  $('answers').replaceChildren()
  shown.options.forEach((value,i)=>{
    const answer=button('answers',value,()=>respond(i))
@@ -144,10 +146,18 @@ function dialogue(){
 }
 function respond(i){
  const finish=s.dialog?.at==='finish'
+ const album=s.dialog?.at==='picture'&&!s.photos.active()&&i===0
  if(i===-1)s.dialog=null
  else s.choose(i)
  if(finish){if(!s.race)shareLocation();resetCamera()}
+ if(s.dialog==null&&s.photos.active())resetCamera()
  dialogue()
+ if(album)openAlbum()
+}
+function openAlbum(){
+ menu('world')
+ $('book').scrollIntoView({block:'start'})
+ $($('saveSheet').hidden?'startAlbum':'saveSheet').focus({preventScroll:true})
 }
 function physicsLabel(){
  const {pending,selected,stats}=s.physics
@@ -187,7 +197,10 @@ function controls(){
   if(s.tour?.walk&&code==='KeyX')return tours.pace()
   if(s.tour&&code==='KeyQ')return
   labUI.key(code)
-  if(code==='KeyE'||code==='KeyF'){s.toggle();resetCamera()}
+  if(code==='KeyE'||code==='KeyF'){
+    if(s.photos.active())shareLocation()
+    s.toggle();resetCamera()
+  }
   if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.foot?3:4);orbit=lift=0}
   if(code==='KeyV'&&!flat&&!s.foot){cam=cam===3?0:3;orbit=lift=0}
   if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
@@ -198,6 +211,7 @@ function controls(){
   if(code==='KeyK'&&!flat)photoPending=true
   if(code==='KeyR')repair()
   if(code==='KeyQ'){
+    if(s.photos.active())return pictures.open()
     if(s.nearStart())return story(jobs.findIndex(j=>j.hill))
     if(!s.culture.nearby()&&s.incidents.call(s))return notice('Taller avisado · Aléjate 65 m para que retiren el coche')
     const room=s.room
@@ -209,6 +223,7 @@ function controls(){
  }
  addEventListener('keydown',e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||paused&&e.target.matches('input,select')&&e.code!=='Escape')return
+   if(s.photos.lens)return pictures.key(e)
    if(s.dialog){
      if(e.code==='Tab'){
        const list=Array.from($('dialog').querySelectorAll('button'))
@@ -231,8 +246,8 @@ function controls(){
    if(!paused&&controls[e.code]){e.preventDefault();keys[controls[e.code]]=true}
    if(!e.repeat)command(e.code)
  })
- addEventListener('keyup',e=>{if(controls[e.code])keys[controls[e.code]]=false})
- addEventListener('blur',()=>{keys={};drag=null;if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
+ addEventListener('keyup',e=>{pictures.release(e.code);if(controls[e.code])keys[controls[e.code]]=false})
+ addEventListener('blur',()=>{keys={};drag=null;if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
  for(const el of document.querySelectorAll('[data-key]')){
    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')}
    el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>{keys[el.dataset.key]=false;el.classList.remove('on')}
@@ -246,6 +261,8 @@ function controls(){
  $('view').onlostpointercapture=()=>drag=null
  $('leaveChat').onclick=()=>respond(-1)
  $('speak').onclick=()=>command('KeyQ')
+ $('openAlbum').onclick=openAlbum
+ $('startAlbum').onclick=()=>story(jobs.findIndex(j=>j.photos))
  $('carKey').onclick=()=>menu('garage')
  $('exit').onclick=()=>command(s.race?'KeyR':'KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=()=>menu('jobs')
@@ -295,7 +312,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor','V'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
@@ -309,8 +326,9 @@ function controls(){
 }
 function resize(){
  $('view').hidden=flat;$('aerial').hidden=!flat
- $('aerial').width=innerWidth;$('aerial').height=innerHeight
+ $('aerial').width=s.photos.lens?900:innerWidth;$('aerial').height=s.photos.lens?600:innerHeight
  view?.resize(high)
+ if(s.photos.lens)pictures.redraw()
  text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
  $('quality').disabled=$('flat').disabled=!view
 }
@@ -335,6 +353,7 @@ function menu(id){
  if(id==='map')places()
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){
+   pictures.gallery()
    $('choose').value=s.rhythm.day;$('hour').value=hhmm(s.time)
    $('venues').replaceChildren()
    for(const v of venues){
@@ -348,7 +367,7 @@ function menu(id){
    }
  }
  if(id==='jobs'){
-   $('list').replaceChildren();$('stories').replaceChildren();$('ascent').replaceChildren()
+   $('list').replaceChildren();$('journey').replaceChildren();$('stories').replaceChildren();$('ascent').replaceChildren()
    $('showGhost').checked=s.showGhost
    $('podium').replaceChildren()
    for(const v of fleet){
@@ -361,8 +380,8 @@ function menu(id){
    let total=0,done=0
    jobs.forEach((j,i)=>{
     if(records[i]){total+=j.cash;done++}
-    const badge=records[i]?'✓ '+(j.hill?'Meta':records[i]+' s'):j.cash+' €'
-    const line=button(j.hill?'ascent':j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,badge)
+    const badge=records[i]?'✓ '+(j.hill?'Meta':j.photos?'Álbum':records[i]+' s'):j.cash+' €'
+    const line=button(j.hill?'ascent':j.photos?'journey':j.venue?'stories':'list',(i===s.job?'↻  ':'')+j.title,()=>story(i),j.intro,badge)
     line.dataset.mission=j.id
     line.classList.toggle('selected',s.job===i)
    })
@@ -426,16 +445,16 @@ function hud(){
  if(race)text('lap',race.best?'Mejor · '+timeLabel(race.best.splits.at(-1)):s.vehicle.name+' · Bartolo')
  text('task',race?.instruction()||s.culture.instruction()||warning||(j?j.steps[s.step][1]:s.goal?'Sigue la ruta amarilla':s.foot?'Historias de la calle · '+s.discovered()+' / 3':'Pulsa aquí para elegir una misión'))
  $('progress').style.width=(race?100*race.metres/race.length:j?100*(s.step+Math.min(s.hold/.65,1))/j.steps.length:0)+'%'
- const start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
- $('speak').hidden=!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
- text('speak',(start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
- text('exit',race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
- $('exit').title=race?'Volver al último control · +5 s':''
+ const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
+ $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
+ text('speak',(taking?s.photos.near()?'Abrir cámara':'Ir al encuadre':start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
+ text('exit',taking?'Dejar':race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
+ $('exit').title=taking?'Dejar el álbum y volver al coche':race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
- $('objective').hidden=!!s.lab||s.dialog?.at==='finish'||s.dialog?.at==='tour'
- $('speed').hidden=!!room
+ $('objective').hidden=!!s.lab||s.dialog?.at==='finish'||s.dialog?.at==='tour'||s.dialog?.at==='picture'
+ $('speed').hidden=!!room||!!taking
  $('hud').classList.toggle('inside',!!room)
- $('hud').classList.toggle('story',!!(j?.venue||s.entrance))
+ $('hud').classList.toggle('story',!!(j?.venue||s.entrance||taking))
  const here=s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
@@ -443,7 +462,7 @@ function hud(){
  text('street',room?.place.label||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',room?room.place.title:zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
- text('tip',room?(coarse?'':'E · Salir'):s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
+ text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':[(s.timer?Math.ceil(s.timer)+' s':''),s.hint||(s.hold?'Espera…':s.event)].filter(Boolean).join('   ·   '))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  $('carKey').hidden=!!(s.lab||s.foot)
  text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
@@ -467,7 +486,12 @@ function savePhoto(blob){
 }
 function loop(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
- if(!paused){
+ if(!paused&&s.photos.lens){
+   pictures.tick(dt)
+   if(!pictures.paint())view.draw(dt,0,0,0)
+   // Capture the rendered frame synchronously, before WebGL clears it.
+   pictures.finish()
+ }else if(!paused){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
    if(!drag&&Math.abs(s.speed)>.3){
      const scenic=cam===0&&s.tour?.walk&&!reduceMotion.matches
@@ -561,6 +585,10 @@ async function boot(){
  tours=tourControls(s,map,view,{
    get:$,text,button,notice,coarse,share:shareLocation,quality:()=>flat?'Cenital':high?'Alta':'Eco',
    reset(){lastTrip=-1;keys={};drag=null;resetCamera();if(paused)resume()}
+ })
+ pictures=photoControls(s,{
+   get:$,text,coarse,flat:()=>flat,resize,dialogue,complete:()=>shareLocation(),
+   reset(){keys={};drag=null;resetCamera();photoPending=false;document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))}
  })
  document.addEventListener('visibilitychange',()=>tours.frame(0,false))
  controls();resize()

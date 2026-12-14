@@ -1,3 +1,4 @@
+import {opticsAngles} from './photos.js'
 import {effects,skidMarks} from './impactView.js'
 import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
@@ -67,9 +68,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const post=optics(renderer,camera),walker=new T.Vector3()
  function resize(high){
    range=high?450:260
-   renderer.setPixelRatio(Math.min(devicePixelRatio,high?1.35:.85));renderer.setSize(innerWidth,innerHeight,false)
+   const lens=s.photos.lens
+   renderer.setPixelRatio(lens?1:Math.min(devicePixelRatio,high?1.35:.85))
+   renderer.setSize(lens?900:innerWidth,lens?600:innerHeight,false)
    post.resize(high)
-   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+   camera.aspect=lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=high;renderer.shadowMap.type=T.PCFShadowMap
  }
  let lines
@@ -129,18 +132,19 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    rack.position.y=s.vehicle.roof+.02
    if(parcel.visible)parcel.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1])
    race(s)
-   goal.visible=!!s.goal&&!s.race&&dist(p,s.goal.p)<260
+   const lens=s.photos.lens,shot=lens&&opticsAngles(lens)
+   goal.visible=!!s.goal&&!lens&&!s.race&&dist(p,s.goal.p)<260
    if(goal.visible){
      goal.position.set(s.goal.p[0],height(...s.goal.p),s.goal.p[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
      const walking=s.foot&&s.culture.active()
-     goal.scale.setScalar(s.job===4?.54:walking?.28:1)
+     goal.scale.setScalar(s.job===4||s.photos.active()?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
    }
    path.count=0
    const spacing=s.foot?.8:s.race?2.45:3.8
    obj.scale.setScalar(s.foot?.72:1)
    let carry=0
-   for(let i=1;i<s.route.length&&path.count<65;i++){
+   for(let i=1;!lens&&i<s.route.length&&path.count<65;i++){
      const u=s.route[i-1],v=s.route[i],l=dist(u,v)
      for(;carry<l&&path.count<65;carry+=spacing){
        const x=u[0]+(v[0]-u[0])*carry/l,z=u[1]+(v[1]-u[1])*carry/l
@@ -154,11 +158,16 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    heading+=diff(a,heading)*Math.min(1,dt*6.8)
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
-   const fov=inside?76:59-17*inspect
+   const fov=shot?shot.fov:inside?76:59-17*inspect
    if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
-   if(inside)car.cockpit(camera,orbit,lift)
+   if(lens){
+     const {look,height:h}=lens.subject
+     camera.position.set(p[0],ground+1.79,p[1])
+     camera.lookAt(look[0],height(...look)+h,look[1])
+     camera.rotateY(shot.yaw);camera.rotateX(shot.tilt)
+   }else if(inside)car.cockpit(camera,orbit,lift)
    else{
      const ramp=s.lab?.ramp
      const jump=pose?Math.max(0,pose.y-ground):0

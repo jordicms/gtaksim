@@ -5,6 +5,7 @@ import {crossSection,isPromenade,roadMesh} from './heliopolis.js'
 import {markJunctions,priorities,following,exitLink} from './traffic.js'
 import {ascent,uphill,timeLabel,splitLabel} from './hill.js'
 import {bends} from './guidance.js'
+import {album,photos} from './photos.js'
 import {culture} from './culture.js'
 import {stages,venue} from './venues.js'
 import {advance} from './lab.js'
@@ -130,7 +131,7 @@ export const jobs=[
  {id:'ultimo-pase',title:'Último pase',intro:'El DJ llega en tren. Recógelo y reparte su equipo entre los dos bares.',cash:260,clock:4*1440+22*60+20,start:7,steps:[[6,'Recoge al DJ en la estación'],[12,'Deja los platos en Els Dolors'],[3,'Lleva al DJ a Sant Tomàs']]},
  {id:'punta',title:'De punta a punta',intro:'Contrarreloj por la costa. Cruza los tres controles antes de que se agote el tiempo.',cash:350,clock:6*1440+11*60,start:10,time:340,steps:[[9,'Cruza Els Terrers',true],[13,'Pasa por el Torreón',true],[2,'Meta en el Voramar',true]]},
  {id:'torre',title:'Postales de la torre',intro:'Aparca y baja del coche. Busca los dos encuadres de la torre a pie.',cash:90,clock:2*1440+19*60,start:0,steps:[[0,'Ve a pie al lado del parque de la torre',false,[-9,18]],[0,'Acércate a pie al lado del mar',false,[12,19]]]},
- ...stages,uphill
+ ...stages,uphill,album
 ]
 export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
@@ -209,7 +210,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   w.until=s.t+w.delay
  }
  function travel(i){
-  s.tour=null
+  s.photos.close();s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.furniture.reset();s.parked=parking=parked()
   s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
@@ -239,8 +240,14 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     frame:0,remainder:0,engine:null,pending:false,debug:false,impact:null}
  }
  function visit(i){
+  free();s.time=655;standAt(i)
+ }
+ function standAt(i){
   const [,dest,,point,parking]=visits[i]
-  free();s.time=655;travel(parking);s.parkAngle=s.angle
+  // The service lane at site 1 crosses the promenade. Leave the car
+  // on the inland street behind the villa so the walk stays clear.
+  const behind=i===1?[-140,-376]:i===2?[-171.7,-831.4]:null
+  travel(behind?net.snap(behind,true,true):parking);s.parkAngle=s.angle
   s.foot=point.slice();s.angle=yaw(point,dest);s.near=net.snap(point)
   s.speaker=null;s.crash=0;refresh=0
  }
@@ -256,6 +263,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function stage(){
   const job=jobs[s.job],task=s.culture.active()
   if(task)return s.culture.direct(task,target)
+  if(job.photos)return s.photos.stage()
   const [id,, ,walk]=job.steps[s.step]
   let point=stops[id]
   if(walk){
@@ -298,18 +306,20 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     s.race.reset()
     return
   }
+  if(j.photos)return s.photos.jump()
   if(j.venue)s.culture.visit(venue(j.venue))
   else travel(j.start)
   stage()
  }
  function free(id){
-  s.tour=null;s.race=null;s.entrance=null
+  s.photos.close();s.tour=null;s.race=null;s.entrance=null
   endTrial()
   if(id!=null)s.culture.leave()
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
  function toggle(){
   if(s.tour)return s.tour.cancel()
+  if(s.photos.active()){free();return rescue()}
   if(s.race)return notify('Elige Paseo libre en Misiones para dejar la subida')
   if(s.room){s.culture.leave();return}
   if(s.foot){
@@ -332,6 +342,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function rescue(){
   s.tour?.cancel()
+  if(s.photos.active())return s.photos.jump()
   if(s.race)return s.race.reset()
   s.culture.leave()
   const a=net.snap(s.car,true,true)
@@ -365,6 +376,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   if(s.job<0){if(gap<12){free();notify('Has llegado al destino')}return}
   const job=jobs[s.job],step=job.steps[s.step]
+  if(job.photos)return
   if(job.venue){
    const drive=step[0]==='drive'
    if(s.foot||!drive){
@@ -575,7 +587,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  let refresh=0
  function tick(dt,keys={}){
-  if(!s.dialog&&!s.physics.advance(dt,keys,simulate))advance(s,dt,keys,simulate)
+  if(!s.dialog&&!s.photos.lens&&!s.physics.advance(dt,keys,simulate))advance(s,dt,keys,simulate)
  }
  function simulate(dt,keys){
   if(s.lab){
@@ -608,6 +620,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}
  })
  s.culture=culture(s,jobs,notify,advanceJob,stage,yaw)
+ s.photos=photos(s,map,jobs,standAt,target,advanceJob,yaw)
  neighbours(s,move,sites)
  start(0);s.rhythm=rhythm(s.time)
  return s

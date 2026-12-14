@@ -2,6 +2,15 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+## Iteración 12 · Álbum de las villas · 14 de diciembre de 2026
+
+La [décima misión](https://jordicms.github.io/gtaksim/index.html?mision=album) empieza en Villa El Barco. Sigue el paseo a pie o salta a Villa Ana, Villa Elisa y el hotel Voramar. Son 1.326 m entre las cuatro paradas. **Q** abre la cámara y dispara cuando la fachada está enfocada. Arrastra para encuadrar, usa **F** para centrar, **Z** para acercarte y **V** para cambiar a una ilustración. En la vista cenital se dibujan las cuatro ilustraciones sin WebGL 2.
+
+- El visor en 3D usa la proyección del edificio. El reloj se detiene durante el encuadre. Las tomas se guardan sin el personaje ni los mandos. La primera entrega suma 160 € y conserva las marcas de las otras nueve misiones.
+- **Esc → Mi álbum** permite guardar cada JPEG de 900 × 600 y descargar la lámina de 1.968 × 1.712 en PNG. Las cuatro imágenes se conservan en el navegador. Si falta espacio, se pueden descargar antes de cerrar la partida. [Instrucciones y controles táctiles](README.md#álbum-de-las-villas).
+- Las pruebas recorren los tres tramos a pie con los controles de la simulación, comprueban la proyección y la persistencia y verifican el paso libre en las dos ediciones del paseo.
+- Se superaron 223 pruebas y se verificaron los 440 paquetes de detalles. En Chrome se completaron las cuatro tomas, la descarga individual y la de la lámina, la recarga y el cobro único en Alta con teclado, en Eco con controles táctiles emulados y en vista cenital sin WebGL 2. Las dos últimas pruebas usaron el archivo autónomo sin red. También se volvieron a completar las tres historias de interiores.
+
 ## Iteración 11 · La Corte y el paseo de las villas · 14 de diciembre de 2026
 
 **J → Costa** da acceso a [La Corte](https://jordicms.github.io/gtaksim/index.html?vista=la-corte), al [paso del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon), a [Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=bernat-artola) y a la [playa de Voramar](https://jordicms.github.io/gtaksim/index.html?vista=playa-voramar). Hay quince destinos nuevos y 143 en total. [Las trece panorámicas y los planos municipales](README.md#de-la-corte-a-voramar) documentan la zona y las aproximaciones del juego.

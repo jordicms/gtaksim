@@ -21,7 +21,7 @@
  <div id="credit">© OpenStreetMap · D. G. del Catastro · Mapzen</div><button id="speak" hidden>Hablar · Q</button><div id="tip"></div><div id="toast" hidden role="status"></div>
  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="character" aria-describedby="line" hidden>
    <div id="speakerTitle"><div><strong id="character"></strong><small id="role"></small></div><button id="leaveChat" aria-label="Cerrar diálogo">×</button></div>
-   <p id="line"></p><div id="answers"></div>
+   <img id="proof" hidden alt=""><p id="line"></p><div id="answers"></div>
  </section>
  <button id="mapKey" aria-label="Abrir mapa y destinos"><canvas id="mini" width="420" height="420"></canvas><b>M</b></button>
  <div id="location"><strong id="street"></strong><small id="district"></small></div>
@@ -29,12 +29,27 @@
  <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>L</kbd> Garaje <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
  <div id="touch"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button id="tourRun" hidden>Correr</button><button data-key="run" id="hand" hidden>Mano</button><button data-key="brake" id="pedal" hidden>Freno</button><button id="exit">A pie</button><button id="cam">Vista</button><button data-key="down">▼</button><button data-key="up">▲</button></div></div>
 </main>
+<section id="finder" role="dialog" aria-modal="true" aria-labelledby="subject" aria-describedby="finderTip" hidden>
+ <div id="frame" tabindex="0" aria-label="Encuadre. Arrastra la imagen o usa las flechas. Pulsa F para centrar.">
+  <i id="aim"></i><div id="focusRing"></div>
+ </div>
+ <div id="strip">
+  <div><small><span id="medium"></span> · <span id="plateNo"></span></small><strong id="subject"></strong></div>
+  <div id="lenses"><button id="switchPrint" title="Cambiar estilo · V">Ilustrar</button><button id="zoom" title="Cambiar zoom · Z">1×</button></div>
+ </div>
+ <div id="release">
+  <div id="finderTip" role="status"></div>
+  <div><button id="closeFinder" title="Cerrar · Esc">Salir</button><button id="shutter" title="Disparar · Q" aria-label="Disparar"></button><button id="center" title="Alinear la cámara · F">Centrar</button></div>
+ </div>
+</section>
 <section id="menu" hidden>
  <div id="panel">
   <header><b>BRISA <span>/</span> BENICÀSSIM</b><button id="close" aria-label="Volver al juego">×</button></header>
   <div id="tabs"><button data-tab="jobs">Misiones</button><button data-tab="trips">Viajes</button><button data-tab="map">Mapa</button><button data-tab="world">Ciudad</button><button data-tab="garage">Garaje</button><button data-tab="settings">Ajustes</button></div>
   <div id="pages">
    <article id="jobs"><div class="sub"><span id="count"></span><span id="cash"></span></div><div id="program" class="sub"><span>Historias nuevas</span><span id="collected"></span></div><div id="stories"></div>
+    <div class="albumBar"><h3>Ruta fotográfica</h3><button id="openAlbum">Mi álbum ↗</button></div>
+    <div id="journey"></div>
     <h3>Cronoescalada</h3>
     <div id="ascent"></div>
     <div id="podium" aria-label="Mejor tiempo de cada coche"></div>
@@ -57,6 +72,12 @@
     <p>Guarda la última medición de cada recorrido. Los datos se quedan en este dispositivo hasta que cierres o recargues el juego.</p>
     <div id="reports" aria-live="polite"></div>
    </div>
+   <section id="book">
+    <div class="albumBar"><h3>Álbum de las villas</h3><b id="albumCount"></b></div>
+    <p id="albumHint" role="status"></p>
+    <div class="row"><button id="saveSheet" class="action" hidden>Descargar lámina PNG</button><button id="startAlbum">Empezar ruta fotográfica</button></div>
+    <div id="cards"></div>
+   </section>
    <h3>Benicàssim a pie</h3><p>Elige una parada. Pulsa R para regresar al coche.</p><div id="tour"></div><h3>Un día en Benicàssim</h3><p>Estas escenas inician un paseo libre. Baja del coche y busca las tres historias del pueblo en la playa, el colegio y la fiesta.</p><div id="times"></div>
    <div class="row"><label>Día<select id="choose"></select></label><label>Hora<input id="hour" type="time"></label><button id="apply">Aplicar</button></div>
    <h3>Cartografía</h3><p id="coverage"></p><button id="export" class="action">Guardar datos del mapa</button><p class="legal">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. · Edificación y piscinas © Dirección General del Catastro, Ministerio de Hacienda, autora y titular de los datos. Las alturas en metros, las fachadas, los comercios y los sucesos se recrean para el juego.</p></article>

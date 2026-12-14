@@ -4,7 +4,7 @@
 
 ## Qué hacer en Brisa
 
-**Esc** o el botón de pausa abre las nueve misiones. En móvil también puedes tocar el objetivo fuera de la ruta guiada. Para explorar sin un encargo elige **Paseo libre**. El progreso se guarda en el navegador al completar cada misión. La recompensa solo se suma la primera vez. Las marcas de las cinco misiones originales se conservan.
+**Esc** o el botón de pausa abre las diez misiones. En móvil también puedes tocar el objetivo fuera de la ruta guiada. Para explorar sin un encargo elige **Paseo libre**. El progreso se guarda en el navegador al completar cada misión. La recompensa solo se suma la primera vez. Las marcas de las cinco misiones originales se conservan.
 
 | Historia | Cómo jugar |
 |---|---|
@@ -12,6 +12,7 @@
 | [A telón abierto](https://jordicms.github.io/gtaksim/index.html?mision=telon) | Habla con Júlia y utiliza la mesa de luces. Puedes repetir la función. Activa el sonido para oír las notas. |
 | [Tres tintas](https://jordicms.github.io/gtaksim/index.html?mision=tintas) | Busca a Vicent en la recepción del Moll. Recorre las tres láminas en el orden que te indica. El tríptico queda sobre la mesa. |
 | [Subida al Bartolo](https://jordicms.github.io/gtaksim/index.html?mision=bartolo&coche=serra) | Pista cerrada al tráfico en el juego. Elige un coche antes de acelerar y pasa por los doce arcos. Cada modelo conserva su marca. |
+| [Álbum de las villas](https://jordicms.github.io/gtaksim/index.html?mision=album) | Elige foto o ilustración, encuadra cuatro fachadas del paseo y guarda la lámina completa. |
 
 - **WASD** o flechas para moverte. En el coche, **Espacio** frena. A pie, **Mayús** permite correr. En pantalla táctil usa **Freno** o **Correr**.
 - **E** baja del coche, vuelve a subir si estás a menos de cinco metros o sale de una sala. **Q** entra por la puerta, conversa o utiliza el puesto cercano. En una conversación pulsa **1**, **2**, **3** o la respuesta. **Esc** la cierra. Mientras respondes, el reloj de la misión queda detenido.
@@ -55,7 +56,18 @@ También puedes detenerte en el [desvío del Bartolo](https://jordicms.github.io
 
 Al superar tu marca se guardan los doce parciales y el recorrido de ese modelo. En el siguiente intento se ve la diferencia en cada arco. Un coche turquesa y un punto en el minimapa reproducen tu mejor subida. La referencia se desvanece al coincidir con tu coche y carece de colisión. Desactívala en **Esc → Cronoescalada**. Las subidas de más de media hora conservan los parciales sin guardar el recorrido. Los datos se guardan en local. Al abrir el HTML sin conexión y al jugar en la web se usan ubicaciones de almacenamiento distintas.
 
-### Álbum local
+### Álbum de las villas
+
+En **Esc → Ruta fotográfica** elige [Álbum de las villas](https://jordicms.github.io/gtaksim/index.html?mision=album). El paseo empieza frente a Villa El Barco. Fotografía las cuatro fachadas, incluida la del hotel Voramar, para ganar 160 € la primera vez.
+
+1. Pulsa **Q** o toca **Abrir cámara** cuando estés dentro del círculo amarillo. Mientras encuadras, el mundo y el reloj de la misión permanecen detenidos.
+2. Arrastra la imagen para llevar el punto amarillo al círculo blanco. También puedes orientar la cámara con las flechas o **WASD** y pulsar **F** o **Centrar** para alinear la fachada. **Z** alterna entre 1× y 1,3×. En 3D puedes pasar a una ilustración con **V**. La vista cenital usa las ilustraciones.
+3. Cuando veas **Enfocado**, pulsa **Q** o el botón circular. **Esc** sale del visor sin disparar. La toma se guarda sin cuadrícula ni mandos. Elige la siguiente parada o **Seguir a pie** para recorrer los 1.326 m entre las cuatro vistas. Fuera del visor, **R** vuelve al punto de la foto pendiente y **E** abandona el encargo y te devuelve al coche.
+4. Abre **Esc → Mi álbum** o **T → Ciudad**. Pulsa cada toma para guardar su JPEG de 900 × 600. Con las cuatro reunidas puedes descargar la lámina de 1.968 × 1.712 en PNG.
+
+El álbum contiene la última toma de cada lugar. El juego no solicita acceso a la cámara del dispositivo ni envía imágenes. La copia web y el archivo autónomo guardan colecciones separadas. Si falla el almacenamiento local, descarga las imágenes antes de cerrar o recargar el juego. La colección se conserva al salir de la misión. Para completar el encargo debes hacer las cuatro fotos en la misma partida.
+
+### Galería de historias y vehículos
 
 Para generar `Brisa-Historias.html` junto a `Brisa.html`, ejecuta estos comandos con Chrome y el servidor local de `node scripts/serve.mjs` en marcha. El álbum muestra 27 capturas de la partida. Puedes recorrerlas con las flechas, pulsar los controles o deslizar la imagen en una pantalla táctil. Cada capítulo incluye un acceso al juego local y otro a la web.
 
@@ -224,6 +236,7 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Avenida completa**. `npm run litoral` amplía el recorrido de la Ratlla hasta el extremo norte de Ferrandis Salvador. Sigue el carril derecho al entrar en el tramo de doble sentido y el centro de los de sentido único. La comparación de los dos motores a lo largo de 4,46 km se ejecuta en Pages.
 - `npm run guiado` recorre ambos tramos con cada coche y los dos motores, a frecuencias de 30, 60, 90 y 144 Hz. Prueba las paradas, el aparcamiento y la salida a pie.
 - `npm run paseo` comprueba en Chrome los mandos de la ruta guiada y el regreso al paseo libre. Incluye la vista cenital y el HTML sin red. Con `npm run paseo -- --completo --rondas=2` recorre dos veces la ruta en Alta y Eco, con Rapier en el coche y corriendo a pie. El ensayo dura unos 43 minutos a velocidad real. Puedes elegir un solo modo con `--alta` o `--eco` o hacer el tramo a pie caminando con `--andar`. Si defines `BRISA_CAPTURAS`, guarda las capturas, los informes y la memoria medida por Chrome entre tramos.
+- **Ruta fotográfica**. `npm run postales` prueba la cámara y el álbum en Chrome, con la web y con `Brisa.html` sin red. Incluye la vista cenital sin WebGL 2, el giro de pantalla, el arrastre, la descarga de JPEG y PNG y la reapertura del álbum. `--alta`, `--eco` y `--cenital` eligen ediciones concretas.
 - **Misiones**. `npm run historias` completa las tres historias con las teclas de la simulación. Repite la entrega con tráfico y con los cuatro coches. `npm run bartolo` realiza dos subidas por modelo y comprueba los parciales, la referencia y el pago único por partida. Ambos se incluyen en Pages.
 - **Interiores y garaje**. `npm run vida` usa Chrome en la web local, el HTML sin red y la vista cenital sin WebGL 2. Prueba teclado y pantalla táctil emulada, las puertas, el diálogo, un error en la consigna, la función del teatro y la persistencia tras recargar.
 - **Subida completa en Chrome**. `npm run subida` conduce con eventos de teclado en Alta y Eco. El reloj virtual proporciona intervalos de entrada de 80 ms. Se comprueban los doce parciales frente a una simulación independiente, la persistencia y el uso de memoria. `--alta` o `--eco` eligen un solo modo. El parámetro de entorno `BRISA_TACTIL_WEB=1` cambia la prueba de Eco al servidor en los dos scripts de navegador.
@@ -636,7 +649,10 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | Espacio | Frenar |
 | E o F | Bajar con el coche detenido o subir a menos de cinco metros |
 | Mayús | Correr a pie o accionar el freno de mano con Rapier |
-| Q | Hablar a pie cerca de un personaje |
+| Q | Hablar, entrar, interactuar o usar la cámara de la ruta fotográfica |
+| F, Z y V en el visor | Centrar, cambiar el zoom y alternar foto e ilustración |
+| L | Abrir el garaje |
+| G y X en ruta guiada | Detener o continuar la ruta y cambiar entre andar y correr |
 | C y arrastrar | Alternar cuatro cámaras en coche o tres a pie y mirar alrededor |
 | V | Alternar entre la vista del conductor y la cámara de seguimiento |
 | I | Examinar el coche en parado o volver a la cámara de seguimiento |
@@ -646,7 +662,7 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | Esc o P | Pausa, misiones y ajustes |
 | J, 1–9, B y N | Abrir Viajes, saltar a una vista, retroceder y avanzar |
 | 0, Z, X, G y H | Entrar en Mohino, elegir ensayo, cambiar motor o variante, ejecutar y ver límites |
-| R | Reparar y recolocar el coche en la calzada |
+| R | Reparar y recolocar, volver al control del Bartolo o al punto de la foto pendiente |
 
 Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los cláxones de la hora punta y el bajo de la fiesta. En equipos modestos, elige Ajustes y cambia a calidad eco o vista cenital.
 
@@ -656,7 +672,12 @@ Hay controles táctiles en pantalla. El botón del altavoz activa el motor, los 
 - **El timbre de las nueve**. Lleva dos mochilas desde la estación a Doloretes y Santa Àgueda en cuatro minutos.
 - **Último pase**. Recoge al DJ del viernes y reparte su equipo entre dos locales ficticios.
 - **De punta a punta**. Tres controles en 340 segundos de Heliòpolis al Voramar.
-- **Postales de la torre**. Deja el coche en la zona de la rotonda y visita dos puntos a pie. El juego reconoce la posición y no toma fotos.
+- **Postales de la torre**. Deja el coche en la zona de la rotonda y visita dos puntos a pie. Aquí basta con llegar a los dos puntos.
+- **La lata azul**. Habla con Mar, abre la consigna y lleva la película al teatro.
+- **A telón abierto**. Entra en la sala y reproduce la secuencia de luces.
+- **Tres tintas**. Resuelve la combinación de láminas del Moll del Raïm.
+- **Subida al Bartolo**. Corre contra tu propio tiempo con cualquiera de los cuatro coches.
+- **Álbum de las villas**. Fotografía tres villas y el hotel Voramar y descarga la lámina.
 
 De lunes a viernes de 07:45 a 09:30 se acumulan coches cerca de los colegios. Viernes y sábados desde las 20:00 hasta las 04:00 del día siguiente hay fiesta. Entre las 09:00 y las 20:30 aparecen turistas en la playa. Las escenas son ficticias, con horario de verano fijo y sin calendario de festivos. En paseo libre un segundo equivale a 1,6 minutos. En misión el reloj va más despacio.
 
