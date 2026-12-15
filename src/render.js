@@ -108,7 +108,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    const flying=s.flight,highFlight=!!flying&&flying.h>26
    world.stream.update(...p,range>300,s.time,highFlight)
-   const ground=height(...p)
+   // A stepped shopping court and the road above it have different
+   // walking heights. Keep the camera and the route dots with the feet.
+   const pavement=s.foot&&!flying&&!s.photos.lens?map.street?.pavement:null
+   const ground=height(...p)+(pavement?.(p)||0)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
    updateSky(atmosphere,h,light,s.t)
@@ -147,7 +150,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const marker=s.foot&&s.goal?.trail?s.goal.walk:s.goal?.p
    goal.visible=!!marker&&!lens&&!s.race&&dist(p,marker)<260&&(!s.goal.airfield||!s.tour&&dist(p,marker)>(s.foot?5.9:14))
    if(goal.visible){
-     goal.position.set(marker[0],height(...marker),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
+     goal.position.set(marker[0],height(...marker)+(pavement?.(marker)||0),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
      const walking=s.foot&&(s.culture.active()||s.goal.trail)
      goal.scale.setScalar(s.goal.airfield?(walking?.19:.54):s.job===4||s.photos.active()?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
@@ -161,7 +164,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      for(;carry<l&&path.count<65;carry+=spacing){
        const x=u[0]+(v[0]-u[0])*carry/l,z=u[1]+(v[1]-u[1])*carry/l
        if(dist(p,[x,z])<spacing*1.35)continue
-       obj.position.set(x,height(x,z)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
+       obj.position.set(x,height(x,z)+(pavement?.([x,z])||0)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
      }
      carry-=l
    }
@@ -201,7 +204,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const [x,z]=move(p,ang,-back)
      const onRamp=s.foot&&p[1]>1400&&p[1]<1742&&p[0]>-216&&p[0]<-119
      const grade=s.foot&&!onRamp?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
-     const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+1.04)
+     const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+(pavement?.([x,z])||0)+1.04)
      camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
      const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
      const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33

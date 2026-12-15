@@ -100,6 +100,9 @@ async function check(touch){
    assert.equal(new URL(page.url()).searchParams.has('vista'),false)
    await snap('gps',true)
    for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar',
+     'el-punto','tacos-3-mexicanos','la-rosa-de-los-vientos','boca-pez','360-on-air','merca-benisol',
+     'pizzeria-san-luis','estanco-benisol','bazar-pinilla','marydor','angelo-eurosol','villalmar','stivan',
+     'iberian-kebab','la-goldonera','pinguin-s','belumar',
      '2000','tasca-el-pollo-186','alemi','orange-costa-sl','peluqueria-estetica-unisex','cesar-ruiz',
      'bora-bora','columbretes','supermercado-kon-tiki','biblioteca-del-mar-heliopolis','acta2',
      'il-tartufo','sara-tiendas','minim','mares-benicassim']){
@@ -108,7 +111,7 @@ async function check(touch){
      await filter(t.group)
      await click('[data-vista="'+id+'"]')
      await arrive(id);await snap(key)
-     if(key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'){
+     if(key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'||key==='tacos-3-mexicanos'||key==='belumar'){
        await click('#clock');await page.fill('#hour','22:20');await click('#apply')
        await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
        await snap(key+'-noche')

@@ -3,16 +3,56 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const eurosol=route==='eurosol'
 const heliopolis=route==='heliopolis'
 const noches=route==='noches'
 const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||heliopolis||noches||avenida||casco||vela||comercio?(heliopolis?[
+const scenes=ratlla||interior||terrers||torreon||norte||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(eurosol?[
+  ["galeria-124","Desde el carril bici se ve la terraza de La Rosa dels Vents sobre la planta de las tiendas."],
+  ["local-la-rosa-de-los-vientos","La escalera del centro llega a la pizzería. El punto de vista queda en el rellano superior."],
+  ["local-el-punto","El cartel negro y amarillo y la visera color vino señalan el café del extremo norte."],
+  ["local-local-souvenirs","Sombreros, bolsas y camisetas en el bajo 10, junto al café."],
+  ["local-tacos-3-mexicanos","Papel picado de colores, franja violeta y pizarra en la entrada del bajo 9."],
+  ["local-orca-services","Las dos marquesinas azules cubren los paneles de propiedades del lado sur."],
+  ["boca-pez","El paso entre los muros blancos del 131 lleva a la terraza de madera y las palmeras."],
+  ["local-boca-pez","Las lámparas cuelgan de una pérgola de listones. Las sombras dejan ver las letras doradas."],
+  ["jardin-134","El escaparate del 134 está al fondo del paso entre macizos de plantas."],
+  ["local-360-on-air","Las galerías blancas del edificio continúan sobre los expositores de ropa."],
+  ["local-cabanero","Los espejos del salón y el letrero oscuro dan al lateral del jardín."],
+  ["san-luis","Las vigas diagonales se apoyan delante de las cristaleras junto a San Luis."],
+  ["local-merca-benisol","El supermercado queda dentro del porche, detrás de la estructura triangular."],
+  ["la-punta","En la esquina se distinguen la parte curva de San Luis y la pérgola de la terraza."],
+  ["eurosol","El cartel de las dos playas señala el inicio del camino que rodea la parcela del 135."],
+  ["obras-eurosol","El acceso a la arena queda a la izquierda de la chapa, con el puesto de vigilancia al fondo."],
+  ["eurosol-playa","La pasarela continúa por detrás de las obras junto al mar."],
+  ["local-estanco-benisol","Se sube al estanco y a la ventanilla de loterías por la escalera de La Punta."],
+  ["local-bazar-pinilla","La cornisa de Pinilla queda bajo el vuelo de la terraza del estanco."],
+  ["local-el-sol-ferrandis-salvador","El Sol está en el 138 entre Pinilla y Angelo. Busca la placa negra con el motivo dorado."],
+  ["local-angelo-eurosol","Panel central y dos vitrinas de helados bajo el rótulo de letras rojas."],
+  ["local-marydor","El frente de la inmobiliaria queda entre las dos heladerías."],
+  ["local-los-jijonencos-ferrandis-salvador","El helado de la puerta, el volante rojo y el tejadillo de la terraza identifican el extremo sur."],
+  ["pasaje-benisol","En el pasaje hay bancos de mesas y una escalera central. Prueba a seguir hasta el final."],
+  ["portal-villalmar","El arco blanco, el letrero azul y la barandilla de piedra en la acera de la playa."],
+  ["terraza-villalmar","Mira la fila de mesas bajo el toldo del 139. Al fondo se ve la esquina de la pasarela."],
+  ["paso-villalmar","La abertura de la puerta de piedra deja a la vista las palmeras y el mar."],
+  ["ambassador","La escalera y la cubierta del portal verde dividen el patio comercial del 140."],
+  ["local-stivan","En el extremo norte del 140 están las vitrinas de helados de Stivan."],
+  ["local-dolores-cortes-playa","La tienda de baño queda entre Stivan y Regalos Eva."],
+  ["local-regalos-eva","Las letras blancas se recortan sobre el toldo azul próximo al portal."],
+  ["local-isa","Toldo verde lima y rótulo de regalos a la izquierda de la entrada de la finca."],
+  ["local-frutas-verduras","Fruta en los estantes detrás de los cristales, con toldo verde."],
+  ["terraza-goldonera","La galería gira hacia el Palmeral. Mesas y sombrillas permiten seguir la esquina."],
+  ["local-iberian-kebab","El letrero negro y la reja plateada están frente a la parte baja del patio lateral."],
+  ["palmeral-4","Tres pingüinos sobre la entrada de madera de Pingüin’s frente a la galería del 140."],
+  ["porches-belumar","Los bastidores de los toldos, la palmera y el zócalo de olas marcan la entrada del 141."],
+  ["terraza-belumar","Las dos filas de mesas están entre la avenida y la arena. Los asientos se ocupan según la hora."]
+]:heliopolis?[
   ["hawai","Las galerías con toldos azules flanquean la escalera. Entra por el centro para llegar al jardín."],
   ["local-bora-bora","En el bajo del 194, dos cubiertas a dos aguas protegen las mesas sin cerrar el paso central."],
   ["local-columbretes","El chiringuito queda frente a Hawai. Fíjate en las lámparas de mimbre y las sillas verdes sobre la tarima."],
@@ -360,12 +400,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

@@ -18,7 +18,7 @@ function decking({plan:{stops},height,batch}){
    }
  }
 }
-function tables(v,p,x,z,y,palette){
+export function terraceTable(v,p,x,z,y,palette){
  const {local}=v
  const [seat,frame,top]=palette
  const b=(...args)=>local(p,box,...args)
@@ -41,7 +41,7 @@ function pizzeria(v){
  for(const k of [-1,1]){
    for(const z of [-4.6,-1.617,1.617,4.6]){
      const x=4.71+2.108*k
-     tables(v,p,x,z,.745,[white,white,cream])
+     terraceTable(v,p,x,z,.745,[white,white,cream])
      local(p,tube,white,x,z,1.623,.073,.165,.073)
      local(p,ball,lime,x,z,1.788,.124,.116,.135)
    }
@@ -192,7 +192,7 @@ function italian(v){
    }
  }
  for(const z of [-5,-2.36,2.36,5]){
-   tables(v,p,3.603,z,.096,[white,iron,white])
+   terraceTable(v,p,3.603,z,.096,[white,iron,white])
    // Green-and-white check runner and a pair of white plates.
    for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++)
      local(p,box,(i+j)%2?'#62966c':'#f3edda',3.603+i*.116,z+j*.079,.931,.116,.017,.079)

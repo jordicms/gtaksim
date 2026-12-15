@@ -5,12 +5,14 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {dist,segment,clamp,buildingIndex,yaw,move} from '../src/geo.js'
 import {special,summitBlock} from '../src/visits.js'
-import {civicBlock,suspended,underMirador} from '../src/civic.js'
+import {civicBlock,suspended,openCourt} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
-import {localPoint} from '../src/ratlla.js'
+import {localPoint,offset} from '../src/ratlla.js'
 import {laneWidth,inTown} from '../src/streets.js'
 import {design,shoreShops,townShops,avenueShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
+import {frontages as eurosol} from '../src/eurosol.js'
+import {arcadeDoors} from '../src/arcades.js'
 import {stalls,terraceSigns,tablePoints,shopMap} from '../src/shopStands.js'
 import {simulation} from '../src/sim.js'
 import {guide} from './directorio.mjs'
@@ -65,7 +67,7 @@ function ground(map,items){
    }
  }
  for(const [bi,b] of map.buildings.entries()){
-   if(special(b)||summitBlock(b)||underMirador(b)||suspended(b))continue
+   if(special(b)||summitBlock(b)||openCourt(b)||suspended(b))continue
    const civic=civicBlock(b)
    const edges=base.get(b)
    for(const [i,a] of b.p.entries()){
@@ -86,6 +88,9 @@ function exposed(g,e){
  const ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len
  const front=old?.side||(g.solid((a[0]+b[0])*.5-uz*.19,(a[1]+b[1])*.5+ux*.19,.01)?-1:1)
  e.side=front;e.nx=-uz*front;e.nz=ux*front
+ // The stalls at street level occupy the same plan as the open
+ // terrace above. The restaurant entrance is on the raised deck.
+ if(e.bi===15731&&e.i===14)return e.open=true
  e.open=false
  if(g.solid(...place(e,.5,.32),.09))return false
  // Party walls often have only a short gap or a drain between them.
@@ -166,6 +171,7 @@ function assign(g,items){
 }
 function cuts(e,locations){
  const len=e.len
+ if(locations.length===1&&arcadeDoors.has(locations[0].item.id))return [[0,round(len)]]
  const widths=locations.map(({item})=>({'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
@@ -231,6 +237,8 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     'pizzeria-san-luis':[11.8,-1.62], 'cabanero':[6.12,-.1], '360-on-air':[9.24,.84],
+     'pinguin-s':[8.66,.25],
      '2000':[22.5,.1], 'alemi':[5.25,.84], 'tasca-el-pollo-186':[6.17,-1],
      'columbretes':[14.6,2.1], 'il-tartufo':[19.04,.41], 'acta2':[6.5,-.51],
      'sara-tiendas':[10.46,-1.49], 'orange-costa-sl':[10.44,1.64],
@@ -323,7 +331,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(['2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(arcadeDoors.has(row.id)||['boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -354,7 +362,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(['bora-bora','2000','il-tartufo','orange-costa-sl'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -407,7 +415,11 @@ export function shopWalks(map,items){
      // The sign at 162 faces the road from the front of the raised
      // terrace. The line of sight starts clear of its long planter.
      const reachSign=item.id==='2000'?9.57:counter?1.32:.28
-     const view=onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
+     const fixed=item.id==='merca-benisol'?offset(eurosol.market,4.846,1.117).slice(0,2):
+       item.id==='villalmar'?offset(eurosol.villalmar,-1.67,8.52).slice(0,2):
+       item.id==='belumar'?offset(eurosol.belumar,-1.34,.3).slice(0,2):
+       item.id==='boca-pez'?offset(eurosol.bocaPez,-5.8,-.52).slice(0,2):arcadeDoors.get(item.id)
+     const view=fixed?{walk:pair(fixed),look:yaw(fixed,p),score:0,margin:1}:onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
      if(!view){unplaced.push(item);continue}
      const {walk}=view
      // The hotel reception occupies the far end of the long wall along

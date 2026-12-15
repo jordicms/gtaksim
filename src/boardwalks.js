@@ -45,7 +45,7 @@ function beachGardens(view){
  watchtower(view,at(...eurosolTower))
  // Dry beds frame the ramps. Keep the centre of each public path clear.
  for(const [z,d] of [[1524,28],[1542,27],[1520,39],[1544,37],[1556,31],[1577,35],[1606,29],
-    [1627,28],[1634,35],[1878.3,17],[1892,16],[1898,19.5],[1910,22],[1920,21]]){
+    [1627,28],[1634,35],[1878.3,17]]){
    for(let j=0;j<20;j++){
      const t=z+rng()*7.2-3.6,k=d+rng()*9.1-4.55,[x,v]=at(t,k)
      if(plan.nearPath(x,v,1.63)||plan.buildings(x,v,.96))continue

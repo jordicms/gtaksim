@@ -1,7 +1,8 @@
+import {diners} from './diners.js'
 import {nearStone} from './groynes.js'
 import {towerGardens} from './estates.js'
 import {beachCourts} from './beachCourts.js'
-import {lineX,segment,dist,collides,yaw,random,buildingIndex} from './geo.js'
+import {lineX,segment,dist,collides,random,buildingIndex} from './geo.js'
 import {footprint,offset,localPoint} from './ratlla.js'
 import {crossSection} from './heliopolis.js'
 import {tideSections} from './strand.js'
@@ -107,15 +108,7 @@ function restaurant(at,fixture){
 // The height is that of the hip at rest relative to the original floor,
 // including the raised deck. No independent actor positions on a road.
 function terraceGuests(cafe,books,{dining,tartufo,columbretes}){
- const guests=[]
- function join(venue,origin,table,sitting,gap,from,to,across=false,only=0){
-   for(const k of [-1,1]){
-     if(only&&only!==k)continue
-     const p=offset(table,across?k*gap:0,across?0:k*gap).slice(0,2)
-     guests.push({type:'diner',venue,p,a:yaw(p,table),table:table.slice(0,2),sitting,origin:origin.slice(0,2),
-       seed:((guests.length+1)*.71937)%1,v:0,from,to})
-   }
- }
+ const {guests,join}=diners()
  for(const i of [1,2,4,7,9,10,12,15]){
    const b=cafe.tables[i]
    join('bora-bora',b,b,.658,.741,i%3===0?17:9.12,i%3===1?16.45:23.1)

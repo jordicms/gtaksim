@@ -19,11 +19,30 @@ export function underMirador(b){
  const [[x,z],[u]]=b.p
  return x===-171.7&&z===1557.1&&(u===-172.2||u===-179)||x===-170&&z===1540.6&&u===-167
 }
+// The circular outline between 139 and 141 is an open palm court in the
+// street view. Both this and the terraced mirador get custom geometry.
+export function openCourt(b){
+ return underMirador(b)||b.levels===1&&b.p.length===18&&b.p[0][0]===-169.3&&b.p[0][1]===1997.5
+}
 // The light gables in front of Bora Bora cover an open-air terrace.
 // Keep the rear 4.6 m enclosed. Use identical piers on the ground,
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
  if(levels!==1)return p
+ // At Belumar the side wings are lightweight roofs over a public
+ // terrace. Retain the glazed back wall and the southern pavilion.
+ if(p.length===12&&p[0][0]===-161.2&&p[0][1]===2034.8){
+   return [[-156.93,2054.96],...p.slice(3,7),[-165.21,2056.66]]
+ }
+ if(p.length===7&&p[0][0]===-168.3&&p[0][1]===2016){
+   return [p[0],p[1],[-172.72,2010.41],p[5],p[6]]
+ }
+ if(p.length===4&&p[0][0]===-174.7&&p[0][1]===2024.2){
+   return [[-170.92,2023.39],p[1],p[2],[-169.91,2028.11]]
+ }
+ // Villalmar's northern dining area has a fabric roof and a stone
+ // railing. Retain the glazed line behind the outdoor tables.
+ if(p.length===32&&p[0][0]===-170.4&&p[0][1]===1983.4)return [...p.slice(0,14),...p.slice(17)]
  // The white sliding doors of the restaurant at 162 are behind an
  // elevated patio. Follow the side walls up to the glazed dining room.
  if(p.length===11&&p[0][0]===-74.3&&p[0][1]===2459.1){

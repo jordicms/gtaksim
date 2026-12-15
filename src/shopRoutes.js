@@ -1,3 +1,4 @@
+import {arcadeDoors} from './arcades.js'
 import {dist,segment} from './geo.js'
 import catalog from '../data/locales.json' with {type:'json'}
 
@@ -15,7 +16,7 @@ export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
- return {id:'local-'+id,name,walk,point,look,time:trade==='pub'?1255:672,shop:row,group:shopGroup(trade),
+ return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:undefined,time:trade==='pub'?1255:672,shop:row,group:shopGroup(trade),
     detail:trade==='portal'?row.alias:(row.memory?'Recuerdo · ':'')+trades[trade]+' · '+address,alias:[sign,row.alias].filter(Boolean).join(' ')}
 }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id,'es'))
 

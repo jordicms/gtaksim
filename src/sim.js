@@ -148,6 +148,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
+ s.eurosolGuests=inland?.eurosol?.guests
  s.physics=freePhysics(s,inland?.height,notify)
  s.diversions=diversions(s,lane)
  const player=()=>s.flight?.p||s.foot||s.car
@@ -728,7 +729,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   if(s.tour)keys=s.tour.input(dt,keys)
-  const clock=s.tour?s.tour.paused?0:s.tour.evening?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
+  const clock=s.tour?s.tour.paused?0:(s.tour.evening||s.tour.galleries)?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
   s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0

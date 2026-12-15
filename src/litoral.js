@@ -225,6 +225,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    if(s.guests&&p[0]<-770&&p[0]>-1155&&p[1]>-255&&p[1]<-52){
      for(const w of s.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
+   if(s.eurosolGuests&&p[0]>-320&&p[0]<-70&&p[1]>1520&&p[1]<2160){
+     for(const w of s.eurosolGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
    if(s.summerGuests&&p[0]>-177&&p[0]<497&&p[1]>2350&&p[1]<3390){
      for(const w of s.summerGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }

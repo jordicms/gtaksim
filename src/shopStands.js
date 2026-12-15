@@ -1,3 +1,4 @@
+import {arcadeStalls} from './arcades.js'
 import {groundFoot} from './civic.js'
 import {move,yaw,segment} from './geo.js'
 
@@ -10,8 +11,9 @@ const runs=new Map([
  [17712,[24,5,8,9,13,15,18]],[17750,[17,15,17]],[17760,[62,4,15]],
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
+const patios=new Set([13073,13939,15251,15252,15253,15254])
 export function facadeBuilding(b,index){
- if((index===13073||index===13939)&&b){
+ if(patios.has(index)&&b){
    const p=groundFoot(b)
    return p===b.p?b:{...b,p}
  }
@@ -30,7 +32,7 @@ export function facadeBuilding(b,index){
 }
 export function shopMap(map){
  const buildings=map.buildings.slice()
- for(const bi of [13073,13939,...runs.keys()])if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
+ for(const bi of [...patios,...runs.keys()])if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
  return {...map,buildings}
 }
 
@@ -50,7 +52,7 @@ export const counters={
 }
 export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
  id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:id==='la-maranya'?6.5:3.47,levels:id==='la-maranya'?2:1
-}))
+})).concat(arcadeStalls)
 
 // These signs belong to existing custom models, rather than a second
 // building or an invented storefront on the next parcel.

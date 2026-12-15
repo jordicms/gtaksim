@@ -1,5 +1,5 @@
 import {desertProfile} from './desert.js'
-import {suspended,underMirador,groundFoot} from './civic.js'
+import {suspended,openCourt,groundFoot} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
 export const diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b))
 export const yaw=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])
@@ -51,7 +51,7 @@ export function collides(p,x,z,r){
 export function buildingIndex(buildings){
   const grid=new Map()
   for(const building of buildings){
-    if(suspended(building)||underMirador(building))continue
+    if(suspended(building)||openCourt(building))continue
     const p=groundFoot(building),{holes}=building
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
     for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)

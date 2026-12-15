@@ -4,6 +4,7 @@ import {dist,segment,diff,yaw,move} from './geo.js'
 import {itinerary} from './coastRoute.js'
 export {itinerary} from './coastRoute.js'
 import {ahead,steer} from './pursuit.js'
+import {galleryRoute,galleryStops,guideGallery} from './galleryTour.js'
 import {terracePath,terraceStops,attention} from './nightTour.js'
 
 // Labels are picked along the same northbound path used for steering.
@@ -121,18 +122,31 @@ export function startTerraces(s){
  return follow(s,terracePath,terraceStops,{walk:true,evening:true})
 }
 
-function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false}){
+export function startGalleries(s,map){
+ const {walkway,car,angle}=galleryRoute(map)
+ s.free()
+ s.time=813
+ s.travel(s.net.snap(car,true,true))
+ s.car=car
+ s.parkAngle=angle
+ s.foot=walkway[0].slice()
+ s.angle=yaw(s.foot,walkway[1])
+ s.near=s.net.snap(s.foot)
+ return follow(s,walkway,galleryStops,{walk:true,galleries:true})
+}
+
+function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false,galleries=false}){
  const metres=[0]
  for(let i=1;i<path.length;i++)metres.push(metres[i-1]+dist(path[i-1],path[i]))
  const total=metres.at(-1)
  s.steer=s.skid=s.yawKick=s.speed=0
  let i=0,place=0,stuck=0
  const cruise={
-   airport:!!airport,parking,evening,walk,running:false,total,metres:0,elapsed:0,paused:false,error:0,
+   airport:!!airport,parking,evening,galleries,walk,running:false,total,metres:0,elapsed:0,paused:false,error:0,
    get index(){return place},
    get label(){return landmarks[place][1]},
    get note(){return landmarks[place][2]},
-   get id(){return evening?'noches':airport?'aeroclub':walk?'villas':'costa'},
+   get id(){return galleries?'galerias':evening?'noches':airport?'aeroclub':walk?'villas':'costa'},
    pause(){cruise.paused=!cruise.paused},
    cancel(){
      if(s.tour!==cruise)return
@@ -150,8 +164,8 @@ function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false
      stuck=travelled>cruise.metres+.001?0:stuck+dt
      cruise.metres=Math.max(travelled,cruise.metres)
      cruise.error=Math.max(q.d,cruise.error)
-     const progress=evening?cruise.metres:p[1]
-     while(place<landmarks.length-1&&((airport||evening)?progress>=landmarks[place+1][0]:progress<=landmarks[place+1][0]))place++
+     const progress=galleries||evening?cruise.metres:p[1]
+     while(place<landmarks.length-1&&((airport||evening||galleries)?progress>=landmarks[place+1][0]:progress<=landmarks[place+1][0]))place++
      if(q.d>1.8||stuck>2.8||(!walk&&s.damage>0)){
        cruise.cancel()
        return {brake:true}
@@ -159,6 +173,7 @@ function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false
      const left=dist(p,path.at(-1))
      if(left<(walk?.5:.33))return {brake:true}
      if(!walk)return steer(s,path,i,q,Math.min(airport?19:12,Math.sqrt(Math.max(0,left-.21)*6.13)))
+     if(galleries)return guideGallery(s,path,i,q,cruise,cruise.running||keys.run)
      const aim=ahead(path,i,q,2.1)
      const error=diff(yaw(s.foot,aim),s.angle)-s.steer*.22
      const pace=evening?3.79-2.18*attention(place,cruise.metres):4

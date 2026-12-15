@@ -1,4 +1,4 @@
-import {startTour,startTerraces} from './coastTour.js'
+import {startTour,startTerraces,startGalleries} from './coastTour.js'
 import {tourMeter} from './tourMeter.js'
 
 const number=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})
@@ -30,8 +30,12 @@ export function tourControls(s,map,view,ui){
  }
  function ready(tour){
    meter=tourMeter(tour,s.vehicle.name)
-   reset(tour.evening)
+   reset(tour.evening||tour.galleries)
    share('ruta',tour.id)
+ }
+ function galleries(){
+   ready(startGalleries(s,map))
+   notice('Galerías de Eurosol · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
  }
  function terraces(){
    ready(startTerraces(s))
@@ -54,7 +58,7 @@ export function tourControls(s,map,view,ui){
  function pause(){
    if(!s.tour)return
    s.tour.pause()
-   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.evening?'La Lluna':s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
+   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.galleries?'la playa de Eurosol':s.tour.evening?'La Lluna':s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
  }
  s.onTourEnd=(tour,finished)=>{
    const report=finished&&meter?.finish(snapshot)
@@ -83,14 +87,16 @@ export function tourControls(s,map,view,ui){
      return
    }
    if(report)saveReport(report)
-   if(tour.evening){
+   if(tour.evening||tour.galleries){
      s.dialog={
-       at:'tour',role:'A pie · '+Math.round(tour.total)+' m',name:'Una noche en Els Dolors',
-       line:'Has llegado a La Lluna. El coche se ha quedado en la plaça de l’Estació.',
+       at:'tour',role:'A pie · '+Math.round(tour.total)+' m',
+       name:tour.galleries?'Playa de Eurosol':'Una noche en Els Dolors',
+       line:tour.galleries?'Has salido al paseo entre Villalmar y Belumar. El coche está frente al 124.':
+         'Has llegado a La Lluna. El coche se ha quedado en la plaça de l’Estació.',
        options:['Seguir a pie','Volver al coche','Repetir el paseo'],
        resolve(choice){
          if(choice===1){s.rescue();reset()}
-         else if(choice===2)terraces()
+         else if(choice===2)(tour.galleries?galleries:terraces)()
        }
      }
      return
@@ -129,13 +135,15 @@ export function tourControls(s,map,view,ui){
  button('guided','La Ratlla → Torreón',()=>begin(),'En coche · 4,46 km · unos 6 min','Empezar').id='driveTour'
  button('guided','Torreón → Voramar',()=>begin(true),'A pie · 1,87 km · unos 8 min','Empezar').id='walkTour'
  button('guided','Terrazas del centro',terraces,'A pie · 568 m · unos 4 min hasta La Lluna','Empezar').id='eveningTour'
+ button('guided','Galerías de Eurosol',galleries,'A pie · 553 m · del 124 hasta el mar','Empezar').id='galleryTour'
+ get('galleryWalk').onclick=galleries
  get('pubWalk').onclick=terraces
  get('tourRun').onclick=pace
  function saveReport(report){
    reports.set(report.route,report)
    get('tourReports').hidden=false
    get('reports').replaceChildren()
-   for(const [id,title] of [['costa','En coche'],['villas','A pie'],['noches','Terrazas del centro']]){
+   for(const [id,title] of [['costa','En coche'],['villas','A pie'],['noches','Terrazas del centro'],['galerias','Galerías de Eurosol']]){
      const entry=reports.get(id)
      if(!entry)continue
      const detail=[km(entry.distance),label(entry)].filter(Boolean).join(' · ')
@@ -150,5 +158,5 @@ export function tourControls(s,map,view,ui){
    a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- return {begin,terraces,frame,hud,pause,pace}
+ return {begin,terraces,galleries,frame,hud,pause,pace}
 }

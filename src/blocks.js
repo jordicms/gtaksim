@@ -1,6 +1,6 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
-import {civicBlock,suspended,underMirador} from './civic.js'
+import {civicBlock,suspended,openCourt} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
 import {skinStyle,courses} from './housing.js'
 import {inTown} from './streets.js'
@@ -70,7 +70,7 @@ export function details({group,seed}){
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
  for(const {p,h,base,coastal,fronts,civic,overhang} of group){
-   if(overhang||civic&&!fronts)continue
+   if((overhang||civic)&&!fronts)continue
    const band=h>34?apartmentBand(...p[0]):undefined
    if(band!==undefined){apartmentTrim(writer,p,base,h,band);continue}
    let cornice=0
@@ -131,8 +131,11 @@ export function details({group,seed}){
  return new Float32Array(result)
 }
 export function recipe(group,cx,cz,height,edge,survey){
- const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!underMirador(b)).map(b=>{
-   const {p,h,holes}=b,base=height(...p[0])
+ const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)).map(b=>{
+   const {p,h,holes,arcade}=b
+   const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
+   const base=arcade?height(...arcade.datum)+arcade.base:
+     upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
    const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
@@ -140,14 +143,15 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.foot=block.base;block.overhang=true
      return block
    }
-   const civic=civicBlock(b)
+   const civic=arcade||upper?'#fcf5e8':civicBlock(b)
+   if(arcade?.raised||upper){block.foot=base;block.overhang=true}
    if(civic)block.civic=civic
    const fronts=survey?.get(b)
    if(fronts){
      block.fronts={}
      for(const [i,face] of Object.entries(fronts)){
        const a=p[i],end=p[(Number(i)+1)%p.length]
-       const f=measureFront(face,a,end,b.levels,height)
+       const f=measureFront(face,a,end,b.levels,arcade||upper?()=>base+.08:height)
        block.fronts[i]=f
        if(f.style==='school')continue
        // A first vertex at the downhill end of a long parcel can put the

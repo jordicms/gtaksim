@@ -25,8 +25,8 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
- const {villas,corte,castello,evening,summer}=map.street||map.inland||{}
- const manual=(x,z)=>summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const {villas,corte,castello,evening,summer,eurosol}=map.street||map.inland||{}
+ const manual=(x,z)=>eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -123,6 +123,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
           ground.tri(center,mid,pt(...c),color)
         }else ground.tri(center,pt(...a),pt(...c),color)
       }
+    }else if(eurosol?.land.near(u,v)){
+      eurosol.land.cut(ground,pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     }else ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     if(manual(u,v)||desertSigns(u,v)||u>edge(v)-27)continue
     if(!k){

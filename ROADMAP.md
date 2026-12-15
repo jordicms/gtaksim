@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [509 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [519 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,18 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro y Heliòpolis. El siguiente paso es contrastar el entorno de Eurosol, desde les Barraques hasta el Palmeral.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis y las galerías de Eurosol. El siguiente paso es contrastar los hoteles y las calles entre la Gran Avinguda y la playa.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 23 · Las galerías de Eurosol · 15 de diciembre de 2026
+
+- El [paseo de 553 m](README.md#las-galerías-de-eurosol) sigue 37 indicaciones desde El Punto Café hasta la playa. Las diez escaleras cambian de cota al personaje, la cámara y las indicaciones del GPS. Las tres galerías quedan entre 1,45 y 1,84 m por debajo de la acera.
+- Hay 28 alzados nuevos y 28 referencias de calle de noviembre de 2024. [El directorio](COMERCIOS.md#las-galerías-de-eurosol-y-el-palmeral) llega a 519 destinos. Se situaron 323 por portal, 63 por OpenStreetMap, 30 por las coordenadas de la ficha y 103 tras una revisión manual. El juego incluye 152 alzados a medida, 164 vistas de referencia y 701 destinos en Viajes.
+- Las mesas de las galerías y los porches reciben visitantes según la hora. Los pasos entre las casas de la playa y la pasarela junto a las obras del 135 quedan abiertos. Dieciocho vistas permiten recorrer la zona a pie desde el menú Costa.
+- Se superaron las 308 pruebas automáticas y las once pruebas de navegador en Chrome. La guía sin conexión abre los 701 destinos. El comparador de Eurosol incluye 38 parejas de imágenes del juego con el mismo punto de vista. Se verificaron también los enlaces del [callejero](CALLEJERO.md) y del [directorio](COMERCIOS.md).
 
 ## Iteración 22 · Los jardines y la playa de Heliòpolis · 15 de diciembre de 2026
 

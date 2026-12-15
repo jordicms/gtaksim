@@ -136,17 +136,24 @@ test('El tráfico cede el paso desde los dos sentidos y los peatones completan e
  }
 })
 
-test('Las doce llegadas dejan libres la cámara, la franja peatonal y las cebras',()=>{
+test('Las treinta llegadas dejan libres la cámara, la franja peatonal y las cebras',()=>{
  const ids=tripGroups.Costa.slice(tripGroups.Costa.indexOf('botavara'),tripGroups.Costa.indexOf('anden')+1)
- assert.equal(ids.length,12)
+ assert.equal(ids.length,30)
  for(const data of [map,alt]){
    const s=simulation(data)
    for(const id of ids){
-     jump(s,trips.find(t=>t.id===id))
+     const trip=trips.find(t=>t.id===id)
+     jump(s,trip)
      assert.ok(s.safe(s.car,1.35),id)
      if(s.foot){
        assert.ok(s.walkable(s.foot,.38))
        assert.ok(marks.every(m=>Math.abs(localPoint(at,...s.car)[0]-m.z)>5),id)
+     }
+     if(trip.first){
+       // A view from inside a terrace or on stairs uses the player's
+       // eyes. The camera must fit on the landing with room for a step.
+       assert.ok(s.walkable(s.foot,.46)&&s.walkable(move(s.foot,s.angle,.16),.32),id)
+       continue
      }
      for(let d=1.5;d<=(s.foot?5.9:9.3);d+=.18)
        assert.ok(!s.blocked(...move(s.player(),s.angle,-d),.4),id+' cámara a '+d)

@@ -2,6 +2,7 @@ import {shopPin} from './shopRoutes.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
+import {galleryGlance,galleryTilt} from './galleryTour.js'
 import {streetGlance} from './nightTour.js'
 import {atPlane,atParking,byGate,canWalkBack} from './flight.js'
 import {flightHud} from './flightUI.js'
@@ -71,6 +72,7 @@ function searchTrips(){
  const results=matchingTrips(ids,query)
  $('stops').replaceChildren(...results.map(id=>tripButtons.get(id)))
  $('pubWalk').hidden=tripGroup!=='Pubs'||!!query
+ $('galleryWalk').hidden=tripGroup!=='Costa'||!!query
  text('matches',query?(results.length?results.length+' / '+ids.length:'Sin resultados'):'')
  text('nextTrip',query?'Ir al primero':'Siguiente →')
  $('nextTrip').disabled=!results.length
@@ -584,12 +586,13 @@ function loop(ms){
  }else if(!paused){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
    if(!drag&&Math.abs(s.speed)>.3){
-     const night=s.tour?.evening
-     const scenic=s.tour?.walk&&!s.tour.airport&&!reduceMotion.matches&&(cam===0||night&&cam===3)
-     const target=!scenic?0:night?streetGlance(s.tour,s.foot,s.angle):scenicAngle(s.foot,s.angle)
+     const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
+     const scenic=s.tour?.walk&&!s.tour.airport&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
+     const target=!scenic?0:glance?glance(s.tour,s.foot,s.angle):scenicAngle(s.foot,s.angle)
      const damping=Math.exp(-dt*(scenic?3.8:3))
      orbit=scenic?target+diff(orbit,target)*damping:orbit*damping
-     lift*=damping
+     const tilt=scenic&&s.tour.galleries&&cam===3?galleryTilt(s.tour.metres):0
+     lift=tilt+(lift-tilt)*damping
    }
    if(flat)atlas.draw($('aerial'),false,-1,true)
    else{
@@ -695,6 +698,7 @@ async function boot(){
  else if(params.get('suceso')==='averia')streetEvent()
  else if(params.get('suceso')==='desvio')diversionEvent()
  else if(params.get('ruta')==='noches')tours.terraces()
+ else if(params.get('ruta')==='galerias')tours.galleries()
  else if(params.get('ruta')==='aeroclub')tours.begin(false,false,true)
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){

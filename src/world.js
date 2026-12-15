@@ -108,11 +108,13 @@ export function buildWorld(scene,map,height,props,options={}){
   const buildings=[]
   class Sectors {
     cells=new Map()
-    quad(a,...rest){
+    cell(a){
       const k=Math.floor(a[0]/360)*1000+Math.floor(a[2]/360)
       if(!this.cells.has(k))this.cells.set(k,new Surface())
-      this.cells.get(k).quad(a,...rest)
+      return this.cells.get(k)
     }
+    quad(a,...rest){this.cell(a).quad(a,...rest)}
+    tri(a,...rest){this.cell(a).tri(a,...rest)}
     flush(scene,tex,prepare){
       for(const cell of this.cells.values()){
         const m=cell.flush(scene,tex)

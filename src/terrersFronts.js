@@ -19,12 +19,10 @@ function rail(view,a,b,d,c){
 }
 export function frontage(view){
  const {at,local,letter,place,pole,height,paving,spot,palm,plants,props}=view
- rail(view,1912,1925,-8.81,white)
  rail(view,2249,2267,-6.27,navy)
- rail(view,1979,1996,8.52,white)
  const b=(...args)=>place(box,...args)
  const vertex=(z,d,y)=>{const [x,v]=at(z,d);return [x,height(x,v)+y,v]}
- for(const [a,end,d] of [[1910,1926,-15.86],[2247,2268,-13.1]]){
+ for(const [a,end,d] of [[2247,2268,-13.1]]){
    for(let z=a;z<end;z++){
      paving.quad(vertex(z,d,.154),vertex(z+1,d,.154),vertex(z+1,-6,.154),vertex(z,-6,.154),'#e1c4a4')
    }

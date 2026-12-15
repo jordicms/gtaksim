@@ -189,9 +189,12 @@ export function joinery(writer,front,a,b,base,h){
  const rail=mint?'#242724':front.house==='ruby'?'#9a2c28':front.house==='terra'?'#eee4d3':front.stores?.some(t=>t.id==='estanco-1')?'#342f31':null
  const iron=rail||(hotel||front.stores?.some(t=>t.id==='belgica')?'#fcf9f0':front.house==='white'?'#dacfaf':front.house==='rose'?'#47392d':seed%4===0?'#394646':'#343338'),cap='#f8edd6'
  const bay=length/bays,level=h/levels
- slab(cap,0,h-.06,.09,length,.14,.24)
+ const strip=front.stores?.some(t=>t.seafront)
+ // A coastal fascia painted as part of a complete ground-floor elevation
+ // already contains its cornice. Keep the stone slab above the text.
+ if(!(strip&&levels===1))slab(cap,0,h-.06,.09,length,.14,.24)
  if(style==='school')return
- slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
+ if(!(strip&&levels===1))slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)
    if(front.stores.some(t=>t.id==='supermercado-kon-tiki'))return

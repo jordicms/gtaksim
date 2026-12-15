@@ -18,7 +18,8 @@ function layout(front,store,length,base,level){
  const {left,right,trade,seed}=store
  const width=right-left
  const x=(left+right)*.5
- const bottom=store.ground??base,top=base+level,h=top-bottom
+ // Leave the lighting slot and the overhanging slab clear of the letters.
+ const bottom=store.ground??base,top=base+level,h=top-bottom-(store.headroom||0)
  const cols=Math.max(2,Math.round((width-.25)/2.19))
  const bay=(width-.24)/cols
  const door=store.corner?-1:cols===2?seed%2:Math.floor(cols/2)
@@ -71,6 +72,7 @@ export function shopTrim(front,slab,length,base,level){
    const block=(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>slab(c,x-length*.5+u,bottom-base+y,z,w,t,d,a,roll,turn)
    if(store.elevation>=0){
      profileTrim(store,block,width,h)
+     if(store.headroom)block('#f5eee2',0,h+store.headroom*.5,.051,width,store.headroom+.008,.079)
      if(store.tables?.length)terrace(store,block,{width,h,height})
      continue
    }

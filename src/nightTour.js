@@ -41,19 +41,24 @@ export const terraceStops=[
  [536,'La Maranya','El nombre ocupa las dos plantas.','la-maranya',548],
  [548,'La Lluna','Al fondo de la plaza brillan tres líneas azules.','la-lluna',Infinity]
 ]
-const facades=terraceStops.map(([,,,id])=>id&&stores.find(t=>t.id===id)?.p)
+export function shopFocus(stops,short=false){
+ const facades=stops.map(([,,,id])=>Array.isArray(id)?id:id&&stores.find(t=>t.id===id)?.p)
+ function attention(i,metres){
+   if(!facades[i])return 0
+   const [start,,,,end,from=start]=stops[i]
+   const width=end-from
+   return smooth((metres-from)/Math.min(7,width*.42))*smooth((end-metres)/(short?Math.min(6,width*.46):6))
+ }
+ function glance(tour,p,angle){
+   const face=facades[tour.index]
+   if(!face)return 0
+   const limit=stops[tour.index][3]==='la-gaira'?2.32:1.82
+   return attention(tour.index,tour.metres)*clamp(diff(yaw(p,face),angle),-limit,limit)
+ }
+ return {facades,attention,glance}
+}
 function smooth(t){
  const x=clamp(t,0,1)
  return x*x*(3-2*x)
 }
-export function attention(i,metres){
- if(!facades[i])return 0
- const [start,,,,end,from=start]=terraceStops[i]
- return smooth((metres-from)/Math.min(7,(end-from)*.42))*smooth((end-metres)/6)
-}
-export function streetGlance(tour,p,angle){
- const face=facades[tour.index]
- if(!face)return 0
- const limit=terraceStops[tour.index][3]==='la-gaira'?2.32:1.82
- return attention(tour.index,tour.metres)*clamp(diff(yaw(p,face),angle),-limit,limit)
-}
+export const {attention,glance:streetGlance}=shopFocus(terraceStops)

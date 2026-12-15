@@ -47,11 +47,17 @@ export const musicShops=['la-lluna','piropo','la-maranya','jinete-palido','selec
 export const summerShops=['bora-bora','supermercado-kon-tiki','biblioteca-del-mar-heliopolis',
  '2000','alemi','tasca-el-pollo-186','orange-costa-sl','peluqueria-estetica-unisex',
  'cesar-ruiz','columbretes','acta2','il-tartufo','sara-tiendas']
+export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orca-services','la-rosa-de-los-vientos',
+ '360-on-air','merca-benisol','pizzeria-san-luis','cabanero','estanco-benisol',
+ 'bazar-pinilla','el-sol-ferrandis-salvador','angelo-eurosol','marydor','los-jijonencos-ferrandis-salvador',
+ 'villalmar','stivan','dolores-cortes-playa','regalos-eva','souvenirs',
+ 'isa','frutas-verduras','la-costa-souvenirs','la-goldonera','iberian-kebab',
+ 'belumar','pinguin-s','boca-pez']
 export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
