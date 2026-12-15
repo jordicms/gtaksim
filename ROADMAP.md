@@ -25,10 +25,18 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent y el Senillar. Queda ampliar los alzados a medida en las villas del norte y en las calles del casco con más establecimientos pendientes.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
-3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La siguiente revisión abordará la nitidez y la estabilidad de la imagen en móvil.
+3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 28 · Nitidez en móvil y escaparates · 15 de diciembre de 2026
+
+- [Auto, Original y Nítida](README.md#nitidez-en-móvil) separan la resolución de pantalla del nivel de detalle. Los controles y las fotos del álbum mantienen su escala.
+- El modo Auto reacciona a intervalos completos. Respeta una cadencia estable de 30 Hz y las pausas de la aplicación. La prueba de tráfico fija la misma resolución para sus dos recorridos.
+- En la calle se mantienen hasta doce alzados cercanos en capas de 512 × 256 en móvil o 768 × 384 en ordenador. La galería ligera deja sitio para 648 dibujos y muestra el resto sin detener el viaje.
+- Se comparan doce escenas en tres versiones con Chrome táctil emulado. Queda medir el consumo y la fluidez en equipos físicos iOS y Android.
+- Pasan las 344 pruebas, las repeticiones de conducción y las quince comprobaciones de Chrome. Se han verificado las 36 imágenes y sus enlaces sin conexión. La guía incluye 779 destinos. El informe de tráfico conserva la resolución probada incluso al girar el móvil. El desplegable indica la resolución de una nueva pasada.
 
 ## Iteración 27 · Materiales, tejados y vuelo · 15 de diciembre de 2026
 

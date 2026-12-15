@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const nitidez=route==='nitidez'
 const relieve=route==='relieve'
 const plaza=route==='plaza'
 const ribalta=route==='ribalta'
@@ -17,7 +18,20 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(relieve?[
+const scenes=ratlla||interior||terrers||torreon||norte||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(nitidez?[
+  ["local-maui-sup-surf","Fíjate en las letras sobre las tablas de surf y en el número 308.",true],
+  ["local-pizzeria-l-etrusquino","Sigue el dibujo de los azulejos y las sillas bajo los soportales.",true],
+  ["local-coaliment","Compara las líneas del supermercado y los carteles a altura de calle.",true],
+  ["local-hula-hula-bar","Observa cómo se lee el nombre desde la acera.",true],
+  ["local-torreon","La madera de la terraza, el rótulo y el borde de la marquesina.",true],
+  ["local-red-burger","Desplaza la línea sobre el escaparate de Sant Tomàs.",true],
+  ["local-la-lluna","En la zona de pubs, fíjate en el borde de las letras y en la primera planta.",true],
+  ["local-farmacia-saura","Acércate con el separador a la cruz verde y a las puertas de cristal.",true],
+  ["local-merca-benisol","Busca el pequeño texto de la galería del supermercado.",true],
+  ["torreon","Compara la silueta de la torre y los sillares de piedra.",true],
+  ["villa-elisa","Las hojas de las palmeras y el tejado de la villa desde el paseo.",true],
+  ["centro-noche","De noche se distingue mejor el contorno de los edificios y las letras iluminadas.",true]
+]:relieve?[
   ["torreon","La piedra sobresale en los sillares de la esquina de la torre. Desplaza la línea hasta la entrada."],
   ["villa-elisa","Las estrías de las tejas siguen la caída del tejado. Los cristales conservan el reflejo del cielo."],
   ["sant-tomas","Observa el estuco de la pared cálida y el cambio al zócalo de piedra."],
@@ -490,17 +504,22 @@ async function capture(previous){
  try{
    let page,touch
    const errors=[]
-   for(const [key,file] of [['Old',previous],['New','Brisa.html']])for(const [i,[name,time,,id,eco=false]] of scenes.entries()){
+   const sources=[['Old',previous],['New','Brisa.html']]
+   if(nitidez)sources.push(['Sharp','Brisa.html'])
+   for(const [key,file] of sources)for(const [i,[name,time,,id,eco=false]] of scenes.entries()){
      // Cerramos también el contexto periódicamente para soltar las páginas
      // con su copia completa de la ciudad y los atlas de la GPU.
      if(!page||touch!==eco||i%6===0){
        await page?.close();touch=eco
-       page=await browser.newPage({viewport:{width:1440,height:810},hasTouch:touch})
+       page=await browser.newPage(nitidez?
+         {viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:3}:
+         {viewport:{width:1440,height:810},hasTouch:touch})
        await page.context().setOffline(true)
        page.on('pageerror',e=>errors.push(String(e)))
        page.on('console',m=>{
          if(m.type()==='error'||/CONTEXT_LOST|GL_INVALID|GL_OUT_OF_MEMORY/.test(m.text()))errors.push(m.text().slice(0,350))
        })
+       if(nitidez)await page.addInitScript(mode=>localStorage.setItem('brisa-nitidez-1',mode),key==='Sharp'?'sharp':'auto')
        await page.addInitScript(()=>{
          const frame=window.requestAnimationFrame.bind(window)
          window.requestAnimationFrame=callback=>frame(()=>callback(100))
@@ -518,6 +537,10 @@ async function capture(previous){
        const draw=()=>++count<120?requestAnimationFrame(draw):resolve()
        requestAnimationFrame(draw)
      }))
+     if(nitidez){
+       const dimensions=await page.locator('#view').evaluate(c=>c.width+'×'+c.height)
+       if(dimensions!==({Old:'717×331',New:'1012×468',Sharp:'1688×780'})[key])throw Error(key+' '+dimensions)
+     }
      await page.screenshot({path:join(folder,key+i+'.jpg'),quality:94,style:'#hud { visibility:hidden }'})
      if(errors.length)throw Error(errors.join('\n'))
      console.log(key,name)
@@ -525,7 +548,7 @@ async function capture(previous){
  }finally{await browser.close()}
 }
 if(route!=='desert'&&process.env.BRISA_ANTERIOR)await capture(process.env.BRISA_ANTERIOR)
-const pairs=scenes.map((_,i)=>['Old','New'].map(key=>{
+const pairs=scenes.map((_,i)=>(nitidez?['Old','New','Sharp']:['Old','New']).map(key=>{
  const data=readFileSync(join(folder,key+i+'.jpg'))
  if(data.readUInt16BE()!==0xffd8)throw Error('JPEG inválido '+key+i)
  return 'data:image/jpeg;base64,'+data.toString('base64')
@@ -561,27 +584,36 @@ strong{font:italic 700 29px Georgia;color:#f5ca77;letter-spacing:-.03em;text-tra
 h1{font:500 clamp(25px,3vw,46px) Georgia;letter-spacing:-.03em;margin:0}section{margin:18px 0}
 button,select{background:#1b3034;color:inherit;font:inherit;border:1px solid #526467;border-radius:10px;padding:8px 12px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#f5ca77;color:#172125}button:focus-visible,select:focus-visible,figure:focus-within{outline:2px solid #f5ca77;outline-offset:3px}
-figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:16/9;--p:44%;max-width:calc(120vh)}
+figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:${nitidez?'844/390':'16/9'};--p:44%;max-width:${nitidez?'146vh':'120vh'}}
 figure>*{position:absolute}img,input{inset:0;width:100%;height:100%;margin:0}
 #old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 input{cursor:ew-resize;opacity:0;touch-action:pan-y}i{left:var(--p);width:2px;background:white;height:100%;transform:translateX(-50%)}
 i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;color:#102024;padding:5px 9px;border-radius:50%;font:24px system-ui}
 b{top:4%;padding:5px 10px;background:#0e2024db;font-size:13px;border-radius:6px;left:2%}b+b{left:auto;right:2%}
+#resolution{justify-content:flex-start;gap:6px;margin:0 0 14px}#resolution>span{margin-right:8px;color:#afd5cb}
 footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top:14px;color:#f6cb80}
 @media(max-width:670px){body{font-size:14px}button,select{padding:7px}b{font-size:11px}
+#resolution>span{display:none}#resolution button{flex:1}
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
-<figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
-<footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
+${nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
+<figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b id="newLabel">Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
+<footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0" id="newButton">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
 scenes.forEach(([name],i)=>selector.add(new Option((i+1)+' · '+name,i)))
+let source=1
+for(const button of document.querySelectorAll('[data-source]'))button.onclick=()=>{
+ source=Number(button.dataset.source)
+ for(const option of document.querySelectorAll('[data-source]'))option.setAttribute('aria-pressed',String(Number(option.dataset.source)===source))
+ show(Number(selector.value))
+}
 function show(i){
  i=(i+scenes.length)%scenes.length
  selector.value=i
@@ -595,9 +627,14 @@ function show(i){
    open.textContent=flight?'Ir al aeroclub desde la Ratlla ↗':'Abrir esta vista en el juego ↗'
    if(flight)get('meta').textContent='Vuelo guiado · Tramo '+flight+' de 16 · Calidad alta · Obra derivada de PNOA MA 2024 CC BY 4.0 scne.es'
  }
- get('current').src=pairs[i][1]
+ if(get('resolution')){
+   const mode=source===1?'Auto':'Nítida'
+   get('newLabel').textContent=get('newButton').textContent=mode
+   get('meta').textContent=time+' · Eco en móvil emulado de 844 × 390 · Anterior 717 × 331 px · '+mode+(source===1?' 1012 × 468 px al arrancar. Auto se adapta después a la fluidez.':' 1688 × 780 px.')
+ }
+ get('current').src=pairs[i][source]
  get('old').src=pairs[i][0]
- get('current').alt=name+' actual'
+ get('current').alt=name+' · '+get('newLabel').textContent
  get('old').alt=name+' en la entrega anterior'
 }
 function slide(n){

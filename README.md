@@ -111,6 +111,22 @@ Abre **Brisa-Relieve.html** para comparar la piedra de la torre, las tejas de Vi
 
 Los [materiales fotográficos, mapas de normales y cubiertas](MATERIALES.md) se preparan antes de distribuir el juego. La web carga el relieve sin interrumpir la partida y reserva las imágenes aéreas para el vuelo. En el HTML local ya están incluidas.
 
+### Nitidez en móvil
+
+En una pantalla táctil abre **Pausa → Ajustes → Nitidez 3D**. El valor en píxeles es la resolución interna de la escena. La interfaz mantiene el tamaño de sus letras y botones, y las postales de la ruta fotográfica conservan los 900 × 600 píxeles.
+
+| Opción | Uso | Ejemplo en Eco con una pantalla de 844 × 390 y densidad 3 |
+|---|---|---|
+| **Auto** | Ajusta la resolución mientras juegas. Al perder fluidez baja un escalón o dos y espera para volver a subir. | Empieza en 1012 × 468 y puede alcanzar 1477 × 682 |
+| **Original** | Mantiene la escala fija anterior, útil para ahorrar batería. | 717 × 331 |
+| **Nítida** | Prioriza el detalle. Puede aumentar el consumo y reducir la fluidez. | 1688 × 780 |
+
+La elección se guarda en el navegador cuando está permitido. La **calidad** sigue controlando las sombras y la distancia de dibujo. Auto respeta los 30 FPS estables y descarta las interrupciones largas, los menús y la cámara del álbum. En la prueba **Medir este dispositivo** se fija la resolución inicial del modo elegido durante las dos vueltas.
+
+Abre **Brisa-Nitidez.html** sin conexión para comparar doce vistas. A la izquierda está la versión anterior. A la derecha puedes alternar entre Auto al arrancar y Nítida. Las 36 imágenes proceden de Chrome con una pantalla táctil emulada. El rendimiento en un móvil físico depende de la GPU, la temperatura y el modo de energía.
+
+Al acercarte a las tiendas, el juego dibuja a mayor tamaño hasta doce alzados a medida. Al alejarte conserva un dibujo reducido. También mejora la lectura de los rótulos en escritorio. Usa `npm run nitidez` con el servidor local para probar las tres opciones, ambas calidades, las rotaciones y el almacenamiento restringido.
+
 ### Guía local y galería del aeroclub
 
 Abre **Brisa-Guia.html** junto a **Brisa.html**. La guía permite elegir coche, iniciar cualquiera de las diez misiones, buscar comercios y escoger una llegada. El apartado **De la costa al cielo** enlaza el viaje guiado y la salida con GPS. La sección de álbumes solo muestra los archivos que estén en la carpeta al construir la guía. Pulsa las flechas de la galería del vuelo para recorrer las 32 capturas. **Esc** vuelve al índice.

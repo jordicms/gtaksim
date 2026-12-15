@@ -18,6 +18,7 @@
     "desvio": "node scripts/desvio.mjs",
     "navegador": "node scripts/navegador.mjs",
     "carga": "node scripts/carga.mjs",
+    "nitidez": "node scripts/nitidez.mjs",
     "superficies": "node scripts/superficies.mjs",
     "recorrido": "node scripts/recorrido.mjs",
     "interior": "node scripts/interior.mjs",

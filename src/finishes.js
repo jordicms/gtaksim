@@ -54,7 +54,7 @@ function reflect(shader,env){
  shader.fragmentShader=shader.fragmentShader.replace('void main() {',reflectionGLSL+'\nvoid main() {')
 }
 
-export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey){
+export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,localShops){
  const extraFacades={value:null}
  const signEnd=(1-signStart/atlasSize(shops)[1]).toFixed(7)
  const grain=compressed||detailMap()
@@ -127,7 +127,9 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey)
      float second=step(1.,vMapUv.x);
      vec2 st=vMapUv-vec2(second,0.);
      vec2 dx=dFdx(vMapUv),dy=dFdy(vMapUv);
-     vec4 pane=second>.5?textureGrad(extraFacades,st,dx,dy):textureGrad(map,st,dx,dy);
+     vec2 localDx=dFdx(closePage.xy),localDy=dFdy(closePage.xy);
+     vec4 pane=closePage.z>-.5?textureGrad(nearPages,closePage,localDx,localDy):
+        second>.5?textureGrad(extraFacades,st,dx,dy):textureGrad(map,st,dx,dy);
      diffuseColor*=pane;
      float lettering=second*(1.-smoothstep(.15,.295,pane.a));
  `
@@ -135,7 +137,10 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey)
    reflect(shader,env)
    shader.uniforms.renderGrain={value:grain}
    shader.vertexShader='varying vec3 streetPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetPos=position;')
-   if(store)shader.uniforms.extraFacades=extraFacades
+   if(store){
+     shader.uniforms.extraFacades=extraFacades
+     localShops.bind(shader)
+   }
    shader.fragmentShader=(store?'uniform sampler2D extraFacades;\n':'')+'varying vec3 streetPos; uniform sampler2D renderGrain;\n'+shader.fragmentShader
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
      ${store?sampleStore:'#include <map_fragment>\n float lettering=0.;'}

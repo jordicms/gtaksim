@@ -1,3 +1,4 @@
+import {modeName} from './resolution.js'
 import {trafficLap,lapClock,sameRoute} from './trafficRun.js'
 import {loadPhysics} from './labUI.js'
 
@@ -13,7 +14,7 @@ export function openTrafficTest(high){
 
 // Deliberately isolated from the game's input loop, timers and persistence.
 // The only output is a local download after two complete runs.
-export function deviceTest(s,view,atlas,coarse){
+export function deviceTest(s,view,atlas,coarse,clarity='auto'){
  const el=id=>document.getElementById(id)
  const say=(id,t)=>{if(el(id).textContent!==t)el(id).textContent=t}
  const host=el('device'),bar=el('testBar'),panel=el('testWindow')
@@ -37,9 +38,15 @@ export function deviceTest(s,view,atlas,coarse){
    else atlas.draw(el('aerial'),false,-1,true)
  }
  function update(){
-   if(view)view.resize(high)
+   if(view)view.resize(high,clarity)
    else{el('aerial').width=innerWidth;el('aerial').height=innerHeight}
    say('testQuality','Calidad · '+quality())
+   if(coarse&&view){
+     const canvas=el('view')
+     const next=report?'Si repites ahora, se usará la calidad '+quality()+' con nitidez ':''
+     say('testResolution',next+modeName[clarity]+(clarity==='auto'?' al inicio':'')+' · '+canvas.width+' × '+canvas.height+' px durante ambas vueltas.')
+     el('testResolution').hidden=false
+   }
    el('testQuality').hidden=!view
  }
  function show(message=''){
@@ -76,10 +83,18 @@ export function deviceTest(s,view,atlas,coarse){
      f.append(result)
    }
    const count=data.laps[0].samples
-   say('deviceTitle',data.quality+' · '+data.width+' × '+data.height+' px')
+   say('deviceTitle',data.quality+' · '+data.canvas[0]+' × '+data.canvas[1]+' px')
    const info='Las dos pasadas coinciden en '+count+' muestras de posición y rumbo.'
    const warning=data.laps.some(r=>r.end.failed)?' Hubo fallos al cargar sectores.':''
    say('verdict',info+warning)
+   // The title describes the completed laps. Future runs may use a
+   // different orientation or resolution, so keep that preview in details.
+   if(coarse&&view){
+     const details=el('testSummary').querySelector('details')
+     details.open=false
+     details.append(el('testResolution'))
+     update()
+   }
    el('deviceIntro').hidden=el('deviceHelp').hidden=true
    el('testSummary').hidden=el('testSave').hidden=false
  }
@@ -94,7 +109,7 @@ export function deviceTest(s,view,atlas,coarse){
    opening=width()
    const [w,h,dpr]=opening,canvas=el(view?'view':'aerial')
    const data={version:1,test:'Santa Àgueda',car:s.vehicle.id,quality:quality(),
-     width:w,height:h,dpr,canvas:[canvas.width,canvas.height],laps:[]}
+     width:w,height:h,dpr,clarity:view&&coarse?clarity:null,canvas:[canvas.width,canvas.height],laps:[]}
    let baseline,physics
    bar.value=0;pass=0
    say('testIndex','Brisa · '+quality())

@@ -1,4 +1,5 @@
 import {shopPin} from './shopRoutes.js'
+import {resolutionKey,preferredResolution} from './resolution.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
@@ -37,6 +38,8 @@ const events=[
 ]
 const recordsKey='brisa-1'
 const coarse=matchMedia('(pointer:coarse)').matches
+let clarity='auto'
+if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 import {visits} from './visits.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
@@ -390,6 +393,12 @@ function controls(){
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
  $('toDevice').onclick=()=>openTrafficTest(high)
  $('quality').onclick=()=>{high=!high;resize()}
+ for(const option of document.querySelectorAll('[data-clarity]'))option.onclick=()=>{
+   if(!view||flat||!coarse||clarity===option.dataset.clarity)return
+   clarity=option.dataset.clarity
+   try{localStorage.setItem(resolutionKey,clarity)}catch{}
+   resize()
+ }
  function repair(){s.rescue();resetCamera()}
  $('damage').onclick=repair
  $('reset').onclick=()=>{repair();resume()}
@@ -397,10 +406,23 @@ function controls(){
  $('audio').onclick=toggleAudio
  addEventListener('resize',resize)
 }
+function showResolution(){
+ $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
+ if($('clarity').hidden)return
+ const {width,height}=$('view')
+ text('renderSize',width+' × '+height+' px')
+ for(const option of document.querySelectorAll('[data-clarity]'))option.setAttribute('aria-pressed',String(option.dataset.clarity===clarity))
+ text('clarityDetail',{
+   auto:'Ajusta la resolución mientras juegas para mantener la fluidez.',
+   original:'Mantiene la resolución fija de la versión anterior en Eco y Alta.',
+   sharp:'Da más detalle a las fachadas. Puede consumir más batería y reducir la fluidez.'
+ }[clarity])
+}
 function resize(){
  $('view').hidden=flat;$('aerial').hidden=!flat
  $('aerial').width=s.photos.lens?900:innerWidth;$('aerial').height=s.photos.lens?600:innerHeight
- view?.resize(high)
+ view?.resize(high,clarity)
+ showResolution()
  if(s.photos.lens)pictures.redraw()
  text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
  $('quality').disabled=$('flat').disabled=!view
@@ -423,7 +445,7 @@ function menu(id){
    text('garageCurrent','En uso · '+s.vehicle.name)
    garagePanel()
  }
- if(id==='settings')physicsLabel()
+ if(id==='settings'){physicsLabel();showResolution()}
  if(id==='map')places()
  if(id==='trips')filterTrips(tripGroup)
  if(id==='world'){
@@ -579,6 +601,7 @@ function savePhoto(blob){
 }
 function loop(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
+ view?.adapt(ms,!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending)
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
@@ -676,7 +699,7 @@ async function boot(){
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true
- if(benchmarking){deviceTest(s,view,atlas,coarse);brisaLoading.done();return}
+ if(benchmarking){deviceTest(s,view,atlas,coarse,clarity);brisaLoading.done();return}
  labUI=labControls(s,auto=>quick(trips.findIndex(t=>t.id==='impactos'),auto),notice)
  garagePanel=garageUI(s,view,model=>{
    if(new URLSearchParams(location.search).has('coche'))try{

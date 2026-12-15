@@ -75,19 +75,15 @@ export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano',
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
-const large=24,perRow=columns/2,compact=184
-const smallStart=(rows+large/perRow)*tile,across=Math.floor(width/(compact*2))
-const firstSheet=large+4*across,secondTile=200,secondAcross=10
-export const signStart=smallStart+4*compact
-export const gallerySize=[secondTile*2*secondAcross,secondTile*Math.ceil((artwork.length-firstSheet)/secondAcross)]
+// The first atlas keeps generic panels and names. The second holds a
+// lightweight version of every painted front. A moving set of up to
+// twelve larger originals is maintained by shopFocus near the player.
+export const signStart=rows*tile
+const compact=112
+export const thumbnailColumns=18,thumbnailRows=Math.ceil(artwork.length/thumbnailColumns)
+export const gallerySize=[compact*2*thumbnailColumns,compact*thumbnailRows]
 export function elevationTile(i){
- if(i<large)return [i%perRow*tile*2,(rows+Math.floor(i/perRow))*tile,tile*2,tile]
- if(i<firstSheet){
-   const j=i-large
-   return [j%across*compact*2,smallStart+Math.floor(j/across)*compact,compact*2,compact]
- }
- const k=i-firstSheet
- return [k%secondAcross*secondTile*2,Math.floor(k/secondAcross)*secondTile,secondTile*2,secondTile,1]
+ return [i%thumbnailColumns*compact*2,Math.floor(i/thumbnailColumns)*compact,compact*2,compact,1]
 }
 const ivory='#fff3d4',white='#fffcf4',ink='#252b30'
 const colors={

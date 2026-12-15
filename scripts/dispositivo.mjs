@@ -77,6 +77,10 @@ async function run(touch,flat=false){
    await visible('#testStart')
    assert.equal(new URL(page.url()).searchParams.get('medir'),'trafico')
    assert.equal(requests,0)
+   if(touch&&!flat){
+     await wait('#testResolution','1012 × 468 px')
+     assert.ok(await page.locator('#testResolution').isVisible())
+   }
    if(touch)for(const [w,h] of [[320,568],[390,844],[568,320],[844,390]])await shape(w,h,'inicio')
    else await shape(normal.width,normal.height,'inicio')
    if(flat)assert.ok(await page.locator('#testQuality').isHidden())
@@ -116,6 +120,8 @@ async function run(touch,flat=false){
        assert.equal(report.width,normal.width)
        assert.equal(report.height,normal.height)
        assert.equal(report.car,'gt')
+       assert.equal(report.clarity,touch&&!flat?'auto':null)
+       assert.deepEqual(report.canvas,flat?[844,390]:touch?[1012,468]:[1280,720])
        assert.deepEqual(report.laps.map(l=>l.engine),[first,second])
        for(const entry of report.laps){
          assert.equal(entry.simulationSeconds,28.25)
@@ -130,7 +136,19 @@ async function run(touch,flat=false){
          console.log(name,round,entry.engine,entry.fps,'FPS',entry.p95Ms,'ms p95',entry.over50Ms,'>50 ms')
        }
      }
-     if(touch)for(const [w,h] of [[320,568],[390,844],[568,320],[844,390]])await shape(w,h,'final')
+     if(touch)for(const [w,h] of [[320,568],[390,844],[568,320],[844,390]]){
+       await shape(w,h,'final')
+       if(!flat){
+         await wait('#deviceTitle','1012 × 468 px')
+         assert.ok(await page.locator('#testResolution').isHidden())
+         if(w===320){
+           await hit('#testSummary summary')
+           await wait('#testResolution','Si repites ahora')
+           await wait('#testResolution','384 × 681 px')
+           await hit('#testSummary summary')
+         }
+       }
+     }
      else await shape(normal.width,normal.height,'final')
      await hit('#testStart');await visible('#testStop')
      await page.keyboard.press('Escape')

@@ -510,7 +510,7 @@ function windowDisplay(c,kind,seed){
 }
 export function storefrontAtlas(catalog,small=false,page=0){
  const [width,height]=page?gallerySize:atlasSize(catalog.length)
- const scale=small?.5:1
+ const scale=small?.75:1
  return texture(c=>{
    c.scale(scale,scale)
    function paint([x,y,w,h],draw){

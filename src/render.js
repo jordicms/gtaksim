@@ -1,3 +1,4 @@
+import {displayProfile,adaptiveScale} from './resolution.js'
 import {airborne} from './stream.js'
 import {aircraftView} from './aircraft.js'
 import {opticsAngles} from './photos.js'
@@ -69,14 +70,22 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const race=raceView(scene,height,fleet.cars)
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera),walker=new T.Vector3()
- function resize(high){
-   range=high?450:260
+ let resolution
+ function buffer(high){
    const lens=s.photos.lens
-   renderer.setPixelRatio(lens?1:Math.min(devicePixelRatio,high?1.35:.85))
-   renderer.setSize(lens?900:innerWidth,lens?600:innerHeight,false)
+   renderer.setDrawingBufferSize(lens?900:innerWidth,lens?600:innerHeight,lens?1:resolution.value)
    post.resize(high)
-   camera.aspect=lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
+ }
+ function resize(high,mode='auto'){
+   range=high?450:260
+   resolution=adaptiveScale(displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio}))
+   buffer(high)
+   camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=high;renderer.shadowMap.type=T.PCFShadowMap
+ }
+ function adapt(ms,active){
+   if(!mobile||!resolution?.frame(ms,active&&!s.photos.lens))return
+   buffer(range>300)
  }
  let lines
  function drawColliders(lab){
@@ -107,6 +116,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
    const flying=s.flight,highFlight=!!flying&&flying.h>26
+   if(!highFlight)world.localShops.update(...p)
    world.stream.update(...p,range>300,s.time,highFlight)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
@@ -237,7 +247,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    }else post.render(scene)
  }
  let preview
- return {draw,resize,scene,camera,renderer,stream:world.stream,
+ return {draw,resize,adapt,scene,camera,renderer,stream:world.stream,
    preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
 }

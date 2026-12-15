@@ -45,6 +45,7 @@
     </details>
    </div>
    <p id="deviceIntro">El Levante GT rodeará una avería en Santa Àgueda dos veces, primero con los contactos clásicos y después con Rapier. La conducción es automática.</p>
+   <p id="testResolution" hidden></p>
    <p id="deviceHelp">Dura un minuto. Deja esta pestaña a la vista y mantén la pantalla en la misma orientación. Los resultados se quedan en tu dispositivo.</p>
    <p role="status" id="deviceMessage"></p>
    <div class="testButtons">
@@ -133,8 +134,19 @@
    </article>
    <article id="settings" hidden>
     <button id="toDevice">Medir este dispositivo ↗<small>Dos vueltas de tráfico · 1 min<br>Se reinicia la partida y se conservan las marcas.</small></button>
+    <div class="row" id="displayQuality"><button id="quality"></button><button id="flat">Vista cenital</button></div>
+    <div id="clarity" hidden>
+      <div class="clarity-head"><h3 id="clarityTitle">Nitidez 3D</h3><span id="renderSize"></span></div>
+      <div class="clarity-pick" role="group" aria-labelledby="clarityTitle" aria-describedby="clarityDetail">
+        <button data-clarity="auto" aria-pressed="true">Auto</button>
+        <button data-clarity="original" aria-pressed="false">Original</button>
+        <button data-clarity="sharp" aria-pressed="false">Nítida</button>
+      </div>
+      <p id="clarityDetail"></p>
+    </div>
     <h2>Controles</h2><div id="controls"></div>
-    <div class="row"><button id="edition"></button><small>Reinicia la partida</small></div><div class="row"><button id="quality"></button><button id="flat">Vista cenital</button><button id="reset">Reparar y recolocar</button></div>
+    <div class="row"><button id="edition"></button><small>Reinicia la partida</small></div>
+    <div class="row"><button id="reset">Reparar y recolocar</button></div>
     <h3>Paseo libre · Física experimental</h3>
     <div class="row"><button id="contacts" aria-pressed="false">Probar contactos Rapier</button><small id="solver" role="status">Contactos clásicos</small></div>
     <p>Cambia la respuesta de los choques entre vehículos cercanos. Se mantiene la conducción habitual. Solo en el paseo libre, al volante. Las misiones y la subida usan el motor clásico.</p>

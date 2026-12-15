@@ -7,7 +7,7 @@ import {clamp} from './geo.js'
 // each piece its own UV rectangle including a gutter for the mip chain.
 function plane(surface,positions,rect,size){
  const [x,y,w,h,page=0]=rect,[W,H]=page?gallerySize:size
- const m=h<100?2.4:3.6,k=surface.uv.length
+ const m=page?2:h<100?2.4:3.6,k=surface.uv.length
  surface.quad(...positions,'#ffffff')
  for(let j=k;j<surface.uv.length;j+=2){
    surface.uv[j]=page+(x+m+(w-m*2)*surface.uv[j])/W

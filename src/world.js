@@ -14,6 +14,7 @@ import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
 import {courtyards,footwayEdges} from './courtyards.js'
 import {storefrontView} from './shopPaths.js'
+import {closeShops} from './shopFocus.js'
 import {storefrontAtlas} from './windowArt.js'
 import {streetType,pavedLane} from './streets.js'
 import {eveningView} from './eveningView.js'
@@ -79,7 +80,8 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Pino=umbrella(plants.Pino,soil)
   const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
-  const materials=finishes(props,options.grain,catalog.length,options.surfaces,survey)
+  const localShops=closeShops(catalog,options.small)
+  const materials=finishes(props,options.grain,catalog.length,options.surfaces,survey,localShops)
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
   const batch=new Batch(scene),promenade=avenue(scene,height,{...props,Seto:plants.Seto,Flor:plants.Flor})
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
@@ -471,5 +473,5 @@ export function buildWorld(scene,map,height,props,options={}){
   promenade.flush();batch.flush()
   const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)
   const horizon=outerBlocks(scene,volumes,height,edge,stream)
-  return {horizon,farView,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
+  return {horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }
