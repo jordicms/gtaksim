@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {roofPalette} from './roofPlan.js'
 import {green} from './region.js'
 import {airport,marjal,stripEnd,stripStart} from './airfield.js'
 
@@ -40,8 +41,8 @@ function* sheet(map,small){
  for(const [,p] of airport.hangar)fill(p,'#c8d3ce')
  paint([stripStart,stripEnd],27,'#7d7e76')
  const roof=['#c49b78','#cbc0ab','#efe4cf','#cc9573','#ddcca7']
- for(const {p} of map.buildings){
-   fill(p,roof[count%5])
+ for(const {p,roofRecord} of map.buildings){
+   fill(p,roofPalette[roofRecord&31]??roof[count%5])
    if(++count%360===0)yield
  }
  for(const p of map.pools)fill(p,'#4caaba')
@@ -56,7 +57,8 @@ function* sheet(map,small){
  plane.flipY=false
  return plane
 }
-export function longView(map,soil,small){
+export function longView(map,soil,small,survey){
+ soil.userData.flightPhoto=survey?.layer
  const chart={value:null},extent={value:new T.Vector2()}
  soil.userData.chart=chart
  soil.userData.flightExtent=extent
@@ -66,6 +68,7 @@ export function longView(map,soil,small){
      extent.value.set(0,0)
      return
    }
+   survey?.start()
    if(!chart.value){
      layers??=sheet(map,small)
      const end=performance.now()+1.65
@@ -73,6 +76,7 @@ export function longView(map,soil,small){
        const step=layers.next()
        if(step.done){
          chart.value=step.value
+         survey?.attach(chart.value)
          layers=null
          break
        }

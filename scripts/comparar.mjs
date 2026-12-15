@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const relieve=route==='relieve'
 const plaza=route==='plaza'
 const ribalta=route==='ribalta'
 const hoteles=route==='hoteles'
@@ -16,7 +17,26 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(plaza?[
+const scenes=ratlla||interior||terrers||torreon||norte||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(relieve?[
+  ["torreon","La piedra sobresale en los sillares de la esquina de la torre. Desplaza la línea hasta la entrada."],
+  ["villa-elisa","Las estrías de las tejas siguen la caída del tejado. Los cristales conservan el reflejo del cielo."],
+  ["sant-tomas","Observa el estuco de la pared cálida y el cambio al zócalo de piedra."],
+  ["tarima","Desde el lado de la playa se distingue la textura de la torre entre las palmeras."],
+  ["centro","Los escaparates y los rótulos mantienen los colores originales. El revoco se nota en las plantas superiores."],
+  ["jardines-308","Las terrazas se recortan contra el cielo a ambos lados de la escalinata."],
+  ["jardin-torreon","El volumen del torreón sigue visible desde el camino del jardín."],
+  ["portal-montemar","El ladrillo de los paños dorados contrasta con las dos galerías de vidrio."],
+  ["torres-rocas","Las dos torres de Las Rocas combinan bandas de balcones con fachadas claras."],
+  ["miradores-del-250","Los miradores del Bassot y sus sombras sobre la avenida."],
+  ["eivissa","La teja de las casas bajas se distingue desde la avenida."],
+  ["local-maui-sup-surf","Los relieves de los materiales dejan legible el rótulo de la escuela."],
+  ["local-torreon","El porche y el toldo del restaurante se ven a la altura de los peatones."],
+  ["centro-noche","Comprueba que las letras y la iluminación de los comercios se conservan al caer la noche."],
+  ["torreon","Los sillares conservan el grano de la piedra con sombras simplificadas.",true],
+  ["villa-elisa","Desde el paseo se mantienen el color de la teja y la galería de arcos.",true],
+  ["portal-montemar","La misma fachada de ladrillo y cristal con el material de menor resolución.",true],
+  ["centro","Los balcones del centro en la versión ligera.",true]
+]:plaza?[
   ["porches-del-paseo","Las dos palmeras y el seto dejan paso al bajo del 36."],
   ["local-b-v","El escaparate con las fichas de pisos queda junto a la consultoría."],
   ["local-audire","El nombre azul y el número de la puerta se leen debajo de los balcones."],
@@ -510,6 +530,27 @@ const pairs=scenes.map((_,i)=>['Old','New'].map(key=>{
  if(data.readUInt16BE()!==0xffd8)throw Error('JPEG inválido '+key+i)
  return 'data:image/jpeg;base64,'+data.toString('base64')
 }))
+if(relieve&&process.env.BRISA_VUELO_ANTES&&process.env.BRISA_VUELO_AHORA){
+ const stops=[
+  [14,"Eurosol desde el aire","Los tejados mantienen la forma de cada parcela y las torres proyectan sombra en sus jardines."],
+  [4,"El Bassot","Fíjate en los bloques de primera línea y sus terrazas. Los jardines conservan la forma de los setos."],
+  [12,"El casco urbano","Se alternan azoteas, tejas y patios interiores en el centro de Benicàssim."],
+  [3,"La Ratlla","La Marjaleria conduce a la primera línea de torres de Heliòpolis."],
+  [5,"Heliòpolis","Los parasoles y los espigones de la playa sirven de referencia para reconocer las torres."],
+  [7,"Els Terrers","Sigue las manzanas de la avenida junto al espigón y la Escuela de Vela."],
+  [8,"El Torreón","La plaza de la Torre de Sant Vicent se abre al paseo de Bernat Artola."],
+  [9,"Les Vil·les","Casas bajas, bloques de pisos y jardines en la zona de las villas."],
+  [10,"Voramar","En el giro hacia el interior cambia la mezcla de viviendas y arbolado."],
+  [15,"El Palmerar","Observa los terrenos entre la avenida de Mohíno y la primera línea de la playa."]
+]
+ const airborne=stops.map(([n])=>[process.env.BRISA_VUELO_ANTES,process.env.BRISA_VUELO_AHORA].map(dir=>{
+   const bytes=readFileSync(join(dir,'Alta-costa-'+String(n).padStart(2,'0')+'.jpg'))
+   if(bytes.readUInt16BE()!==0xffd8)throw Error('JPEG aéreo inválido '+n)
+   return 'data:image/jpeg;base64,'+bytes.toString('base64')
+ }))
+ pairs.unshift(...airborne)
+ scenes.unshift(...stops.map(([n,place,note])=>[place,'Vuelo guiado',note,'aeroclub',false,n]))
+}
 const html=`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brisa · Benicàssim antes y después</title>
 <style>
@@ -531,12 +572,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
@@ -544,11 +585,16 @@ scenes.forEach(([name],i)=>selector.add(new Option((i+1)+' · '+name,i)))
 function show(i){
  i=(i+scenes.length)%scenes.length
  selector.value=i
- const [name,time,note,view,eco]=scenes[i]
+ const [name,time,note,view,eco,flight]=scenes[i]
  get('title').textContent=name
  get('note').textContent=note+(["local-frutas-paradis","local-pasteleria-152","local-prensa-152","local-estetica-152"].includes(view)?' La vista anterior retrocede hasta el borde del edificio que ocupaba el paso.':'')
  get('meta').textContent=time+' · Calidad '+(eco||!view&&i===8?'Eco':'alta')+' · Mismo destino y hora · La cámara se adapta al relieve'
- if(view)get('open').href=(location.protocol==='file:'?'Brisa.html':'https://jordicms.github.io/gtaksim/index.html')+'?vista='+view
+ if(view){
+   const open=get('open')
+   open.href=(location.protocol==='file:'?'Brisa.html':'https://jordicms.github.io/gtaksim/index.html')+(flight?'?ruta=':'?vista=')+view
+   open.textContent=flight?'Ir al aeroclub desde la Ratlla ↗':'Abrir esta vista en el juego ↗'
+   if(flight)get('meta').textContent='Vuelo guiado · Tramo '+flight+' de 16 · Calidad alta · Obra derivada de PNOA MA 2024 CC BY 4.0 scne.es'
+ }
  get('current').src=pairs[i][1]
  get('old').src=pairs[i][0]
  get('current').alt=name+' actual'

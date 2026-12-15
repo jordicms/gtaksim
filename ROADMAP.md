@@ -15,7 +15,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
 | 6 · Casco urbano | Callejero de 66 calles y plazas, [527 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
-| 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
+| 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua, arena y [materiales fotográficos](MATERIALES.md). | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
 | 10 · Mundo abierto | [Garaje](README.md#garaje), [avioneta](README.md#pilotar-la-avioneta), interacción a pie, mobiliario, cambios de hora y averías. | Ampliar las interacciones del paseo libre y las reacciones de otros personajes. | 7, 8, 9 |
 
@@ -25,10 +25,17 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent y el Senillar. Queda ampliar los alzados a medida en las villas del norte y en las calles del casco con más establecimientos pendientes.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
-3. **Texturas y relieve a distancia.** Tras contrastar cada tramo, combinar materiales de base fotográfica reutilizables con los alzados propios, mapas de normales y oclusión suave. Comparar a pie, en las transiciones de detalle y desde la avioneta. Mantener el modo sin conexión.
+3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La siguiente revisión abordará la nitidez y la estabilidad de la imagen en móvil.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 27 · Materiales, tejados y vuelo · 15 de diciembre de 2026
+
+- Seis [materiales de Poly Haven](MATERIALES.md) aportan relieve y oclusión a las paredes y cubiertas. Se preservan las letras, los reflejos en el vidrio y los colores locales.
+- Las ortofotos del PNOA permiten estimar el color de 21.851 volúmenes, el detalle de 11.712 cubiertas y la posible ubicación de copas en los jardines. Las formas elegidas para las azoteas se mantienen en el horizonte.
+- La aviación conserva el mismo acceso y la misma vuelta por la costa. El área de sombras se adapta a la altura. La galería de 28 pares permite comparar vistas desde la calle y la avioneta.
+- Pasan las 336 pruebas, las repeticiones de conducción y las trece comprobaciones de Chrome. La guía sin red incluye 779 destinos. Verificados los 28 pares de imágenes y sus enlaces al juego local.
 
 ## Iteración 26 · Portada, Torreón y Senillar · 15 de diciembre de 2026
 

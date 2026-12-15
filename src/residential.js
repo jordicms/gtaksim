@@ -22,7 +22,7 @@ function crossingSign(){
  return g
 }
 
-export function residential({scene,street,height,props,plants,pave,lights}){
+export function residential({scene,street,height,props,plants,pave,lights,materials}){
  const {pos,angle,runs,marks}=street,b=new Batch(scene,102),rng=random(109)
  const shops=new Surface(),walk=new Surface(),red=new Surface(),parking=new Surface(),lines=new Surface(),earth=new Surface()
  const point=(z,d,h)=>{const [x,v]=pos(z,d);return [x,height(x,v)+h,v]}
@@ -206,16 +206,9 @@ export function residential({scene,street,height,props,plants,pave,lights}){
      block('#ead9bd',z,d+k*w/2,y-.11,.144,.23,l)
    }
  }
- const clay=texture((c,w)=>{
-   c.fillStyle='#956742';c.fillRect(0,0,w,w)
-   for(let i=0;i<8;i++)for(let j=0;j<8;j++){
-     const x=i*32,y=j*32
-     c.fillStyle=j%3?'#dfb89d':'#ffd5aa';c.fillRect(x,y,31,30)
-     c.fillStyle='#ffe9cc';c.fillRect(x+5,y,7,30)
-   }
- },256)
- clay.repeat.setScalar(.125)
- flush(roofs,new T.MeshStandardMaterial({map:clay,side:T.DoubleSide,roughness:.88,vertexColors:true}))
+ const clay=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.78,vertexColors:true})
+ if(materials)clay.onBeforeCompile=materials.terracotta
+ flush(roofs,clay)
  // The tall, sparse conifer at the bus stop and umbrella pine crowns in gardens.
  for(const [z,d,h] of [[936,-11,15.8],[719,-12,12.5],[952,12,10.1]]){
    place(tube,'#765639',z,d,h/2,.176,h,.176)

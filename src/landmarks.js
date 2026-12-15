@@ -8,7 +8,7 @@ export function model(id,liveClock=false){
  const parts=[],rng=random(67+id),finishes=[]
  function put(g,c,x,y,z,ry=0,rx=0,rz=0){
   if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
-  finishes.push([g.attributes.position.count,c===sky||c===glass?1:c===tile?2:c===wood?3:c==='#cf9065'?4:0])
+  finishes.push([g.attributes.position.count,c===sky||c===glass?1:c===tile?2:c===wood?3:c==='#cf9065'?4:c===iron?6:id===0||c===stone?5:0])
   g.deleteAttribute('uv')
   const a=new Float32Array(g.attributes.position.count*3),color=new T.Color(c)
   for(let i=0;i<a.length;i+=3)color.toArray(a,i)

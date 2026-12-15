@@ -23,7 +23,7 @@ function terrainFog(shader){
    gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
  `)
 }
-export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
+export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
  const trees=woodland(terrainFog,props)
  const {villas,corte,castello,evening,summer,eurosol,ribalta,plaza,hotels,sports}=map.street||map.inland||{}
  const manual=(x,z)=>plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
@@ -31,7 +31,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -58,6 +58,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
+ for(const q of crowns)at(...q).crowns.push(q)
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
  for(const p of map.pools||[])at(...p[0]).pools.push(p)
  return function build(root,cx,cz){
@@ -66,6 +67,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
+  const canopy=[]
   function kindAt(x,z){
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
@@ -101,6 +103,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      width*=.71
      if(!clear())return
    }
+   if(cell.crowns.length&&h>2.8)canopy.push([x,z,h])
    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width)
   }
   for(let z=cz;z<cz+SIZE;z+=6){
@@ -219,6 +222,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     }
    }
   }
+  // Survey additions go last, preserving the deterministic sequence of
+  // existing sites and species. Respect reservations and planted trees.
+  for(const [x,z,h] of cell.crowns){
+    if(detailed(x,z)||canopy.some(([u,v])=>(x-u)**2+(z-v)**2<15))continue
+    tree(x,z,h,'garden')
+  }
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor))
     const mesh=basins.flush(root)
@@ -245,6 +254,22 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     ctx.fillStyle=green[k];ctx.beginPath()
     for(const [x,z] of p)ctx.lineTo(x,z)
     ctx.closePath();ctx.fill()
+   }
+   // Carry hedge lines and canopy contact to the low-poly view even
+   // after the individual branches, fences and posts leave the scene.
+   for(const kind of ['gardenEdge','patioEdge']){
+     if(!cell.lines.some(line=>line[0]===kind))continue
+     ctx.beginPath()
+     for(const [k,a,b] of cell.lines)if(k===kind){ctx.moveTo(...a);ctx.lineTo(...b)}
+     const garden=kind==='gardenEdge'
+     ctx.lineWidth=garden?1.13:.77
+     ctx.strokeStyle=garden?'#49572bbb':'#70624da6'
+     ctx.stroke()
+   }
+   for(const [x,z,h] of canopy){
+     const shade=ctx.createRadialGradient(x,z,.12,x,z,h*.47)
+     shade.addColorStop(0,'#2c351ea6');shade.addColorStop(1,'#2c351e00')
+     ctx.fillStyle=shade;ctx.fillRect(x-h*.5,z-h*.5,h,h)
    }
    if(cell.rivers.length){
      ctx.beginPath();ctx.lineCap='round'

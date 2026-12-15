@@ -1,0 +1,63 @@
+# Materiales de Brisa
+
+## Qué cambia al acercarte
+
+En las paredes opacas, la luz rasante revela el grano del revoco, el dibujo de la piedra y el relieve del ladrillo. Los rótulos iluminados y el vidrio conservan sus propios acabados. Un azulejo y una teja tienen tamaños distintos en el mundo aunque ocupen la misma resolución en memoria.
+
+El detalle fino se suaviza entre 27 y 116 metros. Al alejarte siguen visibles el contorno del edificio, los patios, las bandas de sombra, la profundidad de las ventanas y el color estimado de cada cubierta. Los tejados inclinados y los casetones comparten su silueta entre niveles de detalle. En calidad Alta el área de sombras se amplía al despegar y se vuelve a concentrar alrededor del coche al aterrizar. Eco mantiene las formas y las sombras dibujadas en los materiales.
+
+Para comparar las dos versiones abre **Brisa-Relieve.html** junto a **Brisa.html**. La galería incluye el vuelo desde la Ratlla, los sillares de la Torre de Sant Vicent, la galería de Villa Elisa y el ladrillo de Montemar. Las capturas son del juego. En las vistas aéreas, el enlace lleva al trayecto desde la Ratlla. Sube a la avioneta y pulsa **G** para seguir la costa.
+
+## Procedencia de los materiales
+
+Se han usado seis materiales fotográficos de [Poly Haven](https://polyhaven.com/license) publicados bajo [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Son muestras de construcción. El tono se adapta al alzado de cada edificio.
+
+| Uso | Material | Autoría | Ancho de repetición |
+|---|---|---|---:|
+| Enlucido | [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall) | Amal Kumar | 2 m |
+| Ladrillo visto | [Red Brick](https://polyhaven.com/a/red_brick) | Rob Tuytel | 1,4 m |
+| Mampostería | [Old Stone Wall](https://polyhaven.com/a/old_stone_wall) | Charlotte Baglioni | 2 m |
+| Baldosa de terraza | [Terracotta Floor Tiles](https://polyhaven.com/a/terracotta_floor_tiles) | Dimitrios Savva | 2,1 m |
+| Teja curva | [Roof 09](https://polyhaven.com/a/roof_09) | Rob Tuytel | 4 m |
+| Hormigón | [Concrete Floor 01](https://polyhaven.com/a/concrete_floor_01) | Rob Tuytel | 2 m |
+
+El archivo **relieve.webp** contiene seis filas independientes. Cada fila guarda luminosidad con oclusión ambiental, dos componentes de la normal OpenGL y rugosidad. Los cuatro canales se empaquetan por separado en gris para conservar el detalle de las normales. Al leerlos, el motor reconstruye el tercer componente en el sistema de referencia de cada cara. Los modelos con iluminación Lambert usan el relieve y la luminosidad. Los materiales estándar también utilizan la rugosidad.
+
+Cada capa mide 512 × 512 en ordenador y 256 × 256 con puntero grueso. Las seis juntas ocupan aproximadamente 8 MiB o 2 MiB en la GPU con sus niveles de detalle. Si la descarga se retrasa, el juego empieza con una superficie neutra y la sustituye al terminar. Si la imagen falla, se conservan los colores, el grano procedural y el dibujo de las fachadas.
+
+## Cubiertas y paisaje aéreo
+
+**Obra derivada de [PNOA MA 2024](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [scne.es](https://www.scne.es).** Ortofotos del Sistema Cartográfico Nacional distribuidas por el IGN. [Condiciones de reutilización](https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf) y [descripción del servicio WMS](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities).
+
+Se han consultado 33 recortes de la capa `OI.OrthoimageCoverage`. El mosaico identifica julio de 2024 y 25 cm de resolución de origen en cinco consultas de control en el Torreón, Eurosol, Voramar, el interior y el Grau. El procesado utiliza muestras de 0,5 a 1,5 m. La geometría sigue el Catastro. El desplazamiento aparente de las cubiertas respecto a la planta se estima con los bordes de 1.260 referencias, la altura aproximada y la dirección que comparten los edificios vecinos. Solo se corrige el punto en que se muestrea la imagen.
+
+- **data/cubiertas.json** guarda estimaciones de color para 21.851 de los 22.760 volúmenes del plano de origen. Se conserva el diseño propio de las cubiertas identificadas a mano. Si cambia el plano, la comprobación de su firma evita que un recorte se aplique a otro edificio.
+- **cubiertas.webp** contiene 11.712 recortes de luminosidad ajustados a los ejes de cada cubierta. Se atenúan las sombras intensas, la vegetación y los píxeles de agua. Los tejados a cuatro aguas de 46 volúmenes y los diez casetones sugeridos por la imagen son aproximaciones.
+- **huerta.webp** cubre el vuelo a tres metros por píxel. Se han ajustado el color y el contraste, suavizado la orilla y enmascarado la proyección lateral de los edificios altos para evitar duplicados. Se combina con la cartografía vectorial a medida que se aleja la cámara.
+- Se han seleccionado 12.926 posibles copas dentro de parcelas ajardinadas por su color y variación de luz. Al cargar un barrio se descartan coincidencias con edificios, piscinas, árboles, escaparates, carreteras y zonas modeladas a mano. La selección indica posibles masas de vegetación. La especie y la altura son recreaciones.
+
+La web solicita los dos archivos aéreos al subir a la avioneta. Si faltan, se conserva la representación vectorial. **Brisa.html** incluye los materiales y las imágenes para jugar sin red. Las panorámicas de Street View sirven para contrastar proporciones, colores y accesos. Las imágenes de Google quedan fuera del paquete.
+
+## Cómo repetir la preparación
+
+Una compilación normal usa los archivos ya preparados. Basta con `npm ci` y `npm run build`. Las descargas de originales son opcionales y se guardan fuera del juego. Solo para regenerar los materiales se necesitan ImageMagick, `cwebp` y, si se van a descargar las fuentes, `curl`.
+
+```sh
+node scripts/materiales.mjs ../brisa-materiales --descargar
+node scripts/cubiertas.mjs ../brisa-ortofotos --descargar
+npm run build
+node --test test/materiales.test.mjs
+```
+
+[El inventario de materiales](assets/materiales.json) y [el de ortofotos](assets/pnoa.json) identifican las fuentes por SHA-256. El mosaico de máxima actualidad puede cambiar. Si lo hace, la herramienta se detiene para evitar mezclar vuelos inadvertidamente. Es posible trabajar sin red con una copia de las fuentes y sin la opción `--descargar`.
+
+Para probar la llegada tardía, un WebP dañado, una pantalla táctil emulada y el juego sin conexión, ejecuta `npm run superficies` con el servidor local de `npm start` en otra terminal. `npm run avioneta` comprueba además la entrada en cabina, la carga de las dos imágenes aéreas y el regreso al coche.
+
+Para repetir la galería desde las dos compilaciones, coloca en cada carpeta de vuelo las capturas del mismo recorrido generadas por `BRISA_CAPTURAS=carpeta npm run avioneta`. Ambas versiones del juego deben conocer los mismos destinos.
+
+```sh
+BRISA_ANTERIOR=../anterior/Brisa.html \
+BRISA_VUELO_ANTES=../vuelo-anterior \
+BRISA_VUELO_AHORA=../vuelo-actual \
+node scripts/comparar.mjs ../comparativa Brisa-Relieve.html relieve
+```

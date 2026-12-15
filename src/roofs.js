@@ -1,0 +1,92 @@
+import {Color,ShapeUtils,Vector2} from 'three'
+import {dist} from './geo.js'
+import {floorPoint,worldPoint,roofFrame,roofPalette,roofSheet,sampleStep} from './roofPlan.js'
+
+// Both worker levels share the measured colour and the silhouette.
+// The integer parts identify material and direction. Their fractional
+// parts are the roof photo UV, inset by the offline atlas packer.
+// The unit square is reserved for ordinary walls and soffits.
+const zero=[[0,0],[0,0],[0,0]]
+const vectors=ring=>ring.map(p=>new Vector2(...p))
+const at=([x,z],h)=>[x,h,z]
+function photo(frame,record,shade,hip){
+ const angle=Math.round((Math.atan2(frame.z,frame.x)+Math.PI)*64/Math.PI)
+ const tone=new Color(shade)
+ const layer=hip?4:tone.r>tone.b*1.6?3:5
+ const a=record>>5&2047,b=record>>16&2047
+ return ([x,,z])=>{
+   const [u,v]=floorPoint(frame,x,z)
+   return a?[layer+1+(a+u/sampleStep)/roofSheet,angle+(b+v/sampleStep)/roofSheet]:[layer+1,angle]
+ }
+}
+function access(surface,frame,top,key,far){
+ const u=frame.w*(.5+((key-1)%3-1)*.25),v=frame.d*(.5+(Math.floor((key-1)/3)-1)*.25)
+ const pt=(x,z,h)=>at(worldPoint(frame,u+x,v+z),top+h)
+ const rectangle=(w,d,h)=>[pt(-w,-d,h),pt(w,-d,h),pt(w,d,h),pt(-w,d,h)]
+ const bottom=rectangle(1.74,1.34,0),cap=rectangle(1.74,1.34,2.38)
+ for(let i=0;i<4;i++){
+   const j=(i+1)%4
+   surface.quad(bottom[i],bottom[j],cap[j],cap[i],i%2?'#e1d3bc':'#f9efd8',0,0)
+ }
+ surface.quad(...rectangle(1.93,1.53,2.38).reverse(),'#ede1c6',0,0)
+ if(far)return
+ surface.quad(pt(-1.28,1.35,0),pt(-.32,1.35,0),pt(-.32,1.35,2.06),pt(-1.28,1.35,2.06),'#675e57')
+ surface.quad(pt(.52,1.35,1.28),pt(1.4,1.35,1.28),pt(1.4,1.35,1.75),pt(.52,1.35,1.75),'#867f75')
+ const a=rectangle(1.93,1.53,2.16),b=rectangle(1.93,1.53,2.38)
+ for(let i=0;i<4;i++){
+   const j=(i+1)%4
+   surface.quad(a[i],a[j],b[j],b[i],'#fff4dd')
+ }
+}
+function pitched(p,frame,top,tri){
+ const {w,d}=frame
+ const lift=Math.min(2,d*.164),run=Math.min(w*.41,d*.46)
+ const ridge=[run,w-run].map(u=>at(worldPoint(frame,u,d/2),top+lift))
+ const end=pt=>+(floorPoint(frame,...pt)[0]>w/2)
+ for(let i=0;i<4;i++){
+   const a=p[i],b=p[(i+1)%4],m=end(a),n=end(b)
+   tri(at(a,top),at(b,top),ridge[n])
+   if(m!==n)tri(at(a,top),ridge[n],ridge[m])
+ }
+}
+// Low parapets frame the upper floor and separate adjoining roof terraces.
+// Keep the geometry in the same mesh as the cap and omit the extra band
+// on small wedges and overhangs.
+function ledge(surface,p,top,far){
+ for(let i=0;i<p.length;i++){
+   const a=p[i],b=p[(i+1)%p.length]
+   if(dist(a,b)<.31)continue
+   const middle=far?top:top+.29
+   if(!far)surface.quad(at(a,top),at(b,top),at(b,middle),at(a,middle),'#c4b29e')
+   surface.quad(at(a,middle),at(b,middle),at(b,top+.41),at(a,top+.41),'#f4ecde',0,0)
+ }
+}
+export function covering(surface,block,preferred,fallback,far){
+ const {p,holes=[],h,base,overhang,roofRecord=0}=block
+ const top=h+base,frame=roofFrame(p),rings=[p,...holes]
+ const key=overhang?0:roofRecord
+ const hip=!!(key&134217728)&&p.length===4&&!holes.length
+ const shade=preferred??roofPalette[key&31]??fallback
+ const uv=far?null:photo(frame,key,shade,hip)
+ // Earcut returns CCW in XZ. That normal points down in the 3D world,
+ // which pushes the shadow query inside the roof even with DoubleSide.
+ const tri=(a,b,c)=>{
+   const turn=(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])
+   if(Math.abs(turn)<1e-7)return
+   if(turn>0)[b,c]=[c,b]
+   surface.tri(a,b,c,shade,far?zero:[uv(a),uv(b),uv(c)])
+ }
+ if(hip){
+   pitched(p,frame,top,tri)
+   return
+ }
+ const verts=rings.flat().map(q=>at(q,top))
+ const soffit=overhang&&!far&&rings.flat().map(q=>at(q,base))
+ for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))){
+   tri(verts[i],verts[j],verts[k])
+   if(soffit)surface.tri(soffit[i],soffit[j],soffit[k],'#efe3cf')
+ }
+ if(key&&h>11&&frame.d>4.5&&frame.w*frame.d>=78)ledge(surface,p,top,far)
+ const stair=key>>>28
+ if(stair)access(surface,frame,top,stair,far)
+}

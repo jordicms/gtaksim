@@ -152,6 +152,7 @@ async function check(mode){
      await hit('#clock');await steps(2);await hit('#airTour');await steps(2)
    }
    assert.match(await content('jobName'),/La Ratlla/)
+   if(!flat)assert.equal(await page.locator('#view').getAttribute('data-roofs'),null)
    if(!file)assert.equal(new URL(page.url()).searchParams.get('ruta'),'aeroclub')
    if(real)await startWatch()
    await steps(74);await photo('serradal')
@@ -235,6 +236,12 @@ async function check(mode){
    await page.locator('#tripSearch').fill('avión')
    await steps(2)
    assert.ok(await page.locator('[data-vista="aeroclub"]').isVisible())
+   if(!flat){
+     const surface=await page.locator('#view').evaluate(canvas=>({...canvas.dataset}))
+     assert.equal(surface.materials,touch?'256':'512')
+     assert.equal(surface.roofs,touch?'1024':'2048')
+     assert.equal(surface.fields,'ready')
+   }
    await photo('busqueda',true)
    await hit('[data-vista="aeroclub"]');await steps(4)
    assert.match(await content('meters'),/^1[.,]7.*km/)

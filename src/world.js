@@ -44,6 +44,7 @@ import {residency} from './residency.js'
 import {finishes} from './finishes.js'
 import {serradal} from './serradal.js'
 import {outerBlocks} from './horizon.js'
+import {aerialSurvey} from './aerialSurvey.js'
 import {longView} from './longView.js'
 import {marjaleria} from './marjaleria.js'
 import {pinar} from './pinar.js'
@@ -73,11 +74,12 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Bolardo.name='Bolardo'
   for(const name of ['Banco','Papelera','Boreal','Bolardo'])props[name].userData.furniture=options.furniture
   const plants=vegetation(),soil=soilMap()
-  const farView=longView(map,soil,options.small)
+  const survey=aerialSurvey(map,options.small,options.canvas)
+  const farView=longView(map,soil,options.small,survey)
   props.Pino=umbrella(plants.Pino,soil)
   const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
-  const materials=finishes(props,options.grain,catalog.length)
+  const materials=finishes(props,options.grain,catalog.length,options.surfaces,survey)
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
   const batch=new Batch(scene),promenade=avenue(scene,height,{...props,Seto:plants.Seto,Flor:plants.Flor})
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
@@ -320,6 +322,8 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const mapIndex=buildingIndex(obstacles)
   const {fronts,buildings:volumes,labels}=retailBlocks(map,mapIndex)
+  // Survey coordinates only apply to the original cadastral polygons.
+  for(let i=0;i<map.buildings.length;i++)if(volumes[i]!==map.buildings[i])delete volumes[i].roofRecord
   if(town)footwayEdges(fronts,paving,strip)
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
@@ -363,7 +367,7 @@ export function buildWorld(scene,map,height,props,options={}){
   materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
-  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt)
+  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt,survey.trees)
   const stream=blockStream(scene,volumes,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)
@@ -417,7 +421,7 @@ export function buildWorld(scene,map,height,props,options={}){
   block('#34c8d6',ax,.01,az,38,.04,39)
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
-  if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights})
+  if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights,materials})
   for(const [i,name] of [[3,'SANT TOMÀS'],[12,'ELS DOLORS'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
     if(town&&(i===4||i===6))continue
     const a=nearRoad(map.roads,...map.sites[i][1],r=>!r.walk)

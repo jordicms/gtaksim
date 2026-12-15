@@ -32,6 +32,23 @@ export function updateSky(sky,h,day,time){
  sky.sunTint.value.copy(white).lerp(amber,gold*.89)
 }
 
+// The same 2048² map serves the street and the city below an aircraft.
+// Move the shadow frustum down towards the ground and ahead of the wing.
+// Keep the original close-up range and texel grid on the runway.
+export function flightLight(sun,plane,ground){
+ const altitude=plane?Math.max(0,plane.h-ground):0
+ const f=smoothstep(altitude,8,83)
+ const radius=36+f*328,camera=sun.shadow.camera
+ if(camera.right!==radius){
+   Object.assign(camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:1,far:240+f*974})
+   camera.updateProjectionMatrix()
+   sun.shadow.bias=-.00013-.000092*f
+   sun.shadow.normalBias=.022+.139*f
+   sun.shadow.radius=1.4-f*.51
+ }
+ return f
+}
+
 // Lock the sun's reference point to the light-space texel grid. A sub-texel
 // camera translation then leaves the shadow map static on both world axes.
 const east=new T.Vector3(),north=new T.Vector3()
@@ -45,7 +62,7 @@ export function anchorShadow(sun,direction,x,y,z){
    const u=anchor.dot(axis)
    anchor.addScaledVector(axis,Math.round(u/texel)*texel-u)
  }
- sun.position.copy(anchor).addScaledVector(direction,98)
+ sun.position.copy(anchor).addScaledVector(direction,98+Math.max(0,camera.right-36)*1.44)
 }
 export function sunlight(sky,sun,fill,x,y,z){
  const light=sky.day.value,gold=sky.gold.value

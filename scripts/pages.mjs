@@ -18,6 +18,7 @@ for(const hash of hashes){
  await writeFile(join(zones,hash+'.gz'),bytes)
 }
 for(const name of artwork)await copyFile(join('web',name),join(out,name))
+for(const name of ['relieve','cubiertas','huerta'])await copyFile('web/'+name+'.webp',join(out,name+'.webp'))
 await copyFile('web/rapier.gz',join(out,'rapier.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))
 await writeFile(join(out,'.nojekyll'),'')

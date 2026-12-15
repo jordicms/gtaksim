@@ -6,7 +6,7 @@
 
 La selección del 15 de diciembre de 2026 cruza 278 fichas de [Comercio](https://comercio.benicassim.es/item/), 132 de [Restauración](https://turismo.benicassim.es/restaurantes/), 29 de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y 137 referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.
 
-Las imágenes son recreaciones dibujadas para Brisa. Los directorios y las vistas de calle pueden corresponder a años distintos. Las denominaciones, las fachadas y los negocios abiertos pueden haber cambiado. Los escaparates, toldos, mesas y rótulos son interpretaciones artísticas. No se incluyen fotos, panoramas ni texturas de terceros.
+Los alzados de los locales se han dibujado para Brisa. Los directorios y las vistas de calle pueden corresponder a años distintos. Las denominaciones, las fachadas y los negocios abiertos pueden haber cambiado. Los escaparates, toldos, mesas y rótulos son interpretaciones artísticas. Las vistas de calle solo sirven de referencia. Los materiales y las cubiertas usan [texturas y datos con licencia abierta](MATERIALES.md).
 
 Los destinos marcados como **Recuerdo** corresponden a negocios que figuran como cerrados de forma permanente en alguna de las fuentes. Se conserva el exterior como parte de la memoria de la calle.
 

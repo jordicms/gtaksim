@@ -7,7 +7,8 @@ import {ribaltaFinish} from './ribaltaFinish.js'
 import {hotelFinish} from './hotelBlocks.js'
 import {skinStyle,courses} from './housing.js'
 import {inTown} from './streets.js'
-import {ShapeUtils,Vector2,Color} from 'three'
+import {Color} from 'three'
+import {covering} from './roofs.js'
 import {random,dist,buildingIndex} from './geo.js'
 import {Surface,box} from './art.js'
 import {avenue} from './avenue.js'
@@ -16,11 +17,17 @@ const wall=['#fff5dc','#f9e3bb','#ffd4b0','#fffbf6','#efb496','#faf6ed','#eddbb8
 const roof=['#e4d6c6','#d78c64','#d2beb1','#ece4d3']
 // The forward bays of the Hawai twins have continuous projecting galleries.
 const hawaiBays=new Set(['116.3,2924.3','117.8,2930.2','121.6,2933','132.8,2951.2','135.1,2958','138.8,2960.5'])
-const vectors=ring=>ring.map(a=>new Vector2(...a))
 function pack(surface){
  if(!surface.p.length)return null
  const {attributes}=surface.geometry()
  return Object.fromEntries(Object.entries(attributes).map(([k,a])=>[k,a.array]))
+}
+
+// The outer rings wind counterclockwise in XZ. Retain the UVs and put
+// the normal on the street side for shadow bias, even from the air.
+function outside(surface,a,b,c,d,tint,w=1,h=1,v=0){
+ surface.tri(a,d,c,tint,[[0,v],[0,v+h],[w,v+h]])
+ surface.tri(a,c,b,tint,[[0,v],[w,v+h],[w,v]])
 }
 
 // Single-storey workshop units have vehicle-height doors. Keep the
@@ -30,7 +37,8 @@ const workshops={'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
  const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
- for(const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal,hotel} of group){
+ for(const block of group){
+   const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal,hotel}=block
    const band=hotel?.band??skinStyle(p[0],h,coastal)
    const generic=wall[Math.floor(r()*wall.length)]
    const tint=hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
@@ -41,21 +49,15 @@ export function shell({group,seed}){
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
      if(front){
        cladding(town,front,a,b,bottom,front.lintel,tops,shops)
-       if(front.lintel<top)tops.quad(at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
+       if(front.lintel<top)outside(tops,at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
      }
-     else if(!civic&&len>1.8)skin.quad(at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
-     else tops.quad(at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
+     else if(!civic&&len>1.8)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
+     else outside(tops,at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
      const low=front?bottom-3:foot??base-3
-     if(!front?.sills&&!overhang)tops.quad(at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
+     if(!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
    const cap=roof[Math.floor(r()*roof.length)]
-   const shade=hotel?.roof??towerRoof(band)??cap
-   const verts=rings.flat().map(([x,z])=>[x,top,z])
-   const soffit=overhang&&rings.flat().map(([x,z])=>[x,base,z])
-   for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))){
-     tops.tri(verts[i],verts[j],verts[k],shade)
-     if(soffit)tops.tri(soffit[k],soffit[j],soffit[i],'#efe3cf')
-   }
+   covering(tops,block,hotel?.roof??towerRoof(band),cap,false)
  }
  return {skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
 }
@@ -140,6 +142,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const base=arcade?height(...arcade.datum)+arcade.base:
      upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
    const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
+   if(b.roofRecord)block.roofRecord=b.roofRecord
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
@@ -186,18 +189,18 @@ export function recipe(group,cx,cz,height,edge,survey){
 // Merge the foundation with the elevation to save a quad per edge.
 export function skyline({group,seed}){
  const r=random(seed),far=new Surface()
- for(const {p,h,base,holes=[],foot=base-3,hotel} of group){
+ for(const block of group){
+   const {p,h,base,holes=[],foot=base-3,hotel}=block
    const band=h>34?apartmentBand(...p[0]):undefined
    const generic=wall[Math.floor(r()*wall.length)]
    const tint=hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
      const bays=Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
-     far.quad([a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,Math.max(1,Math.round((top-foot)/3.1)))
+     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,Math.max(1,Math.round((top-foot)/3.1)))
    }
    const cap=roof[Math.floor(r()*roof.length)]
-   const shade=hotel?.roof??towerRoof(band)??cap,verts=rings.flat().map(([x,z])=>[x,top,z])
-   for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors)))far.tri(verts[i],verts[j],verts[k],shade,[[0,0],[0,0],[0,0]])
+   covering(far,block,hotel?.roof??towerRoof(band),cap,true)
  }
  return {tops:pack(far)}
 }

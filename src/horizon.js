@@ -12,14 +12,26 @@ export function distantFronts(shader){
    bays=uv;`)
  shader.fragmentShader='varying vec2 bays;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
-   vec2 px=min(fwidth(bays)*.46,vec2(.36));
-   vec2 point=abs(fract(bays+vec2(.0,.04))-.5);
+   vec2 width=fwidth(bays);
+   vec2 px=min(width*.52,vec2(.42));
+   vec2 uv=fract(bays+vec2(.0,.04));
+   vec2 point=abs(uv-.5);
    vec2 size=vec2(.317,.286);
    vec2 pane=1.-smoothstep(size-px-.002,size+px+.002,point);
    if(bays.y>0.){
-     float band=1.-smoothstep(.064,.12+px.y,.5-point.y);
-     diffuseColor.rgb*=1.-band*.158;
-     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.118,.177,.194),pane.x*pane.y*.81);
+     float fade=1.-smoothstep(.15,.55,max(width.x,width.y));
+     float band=1.-smoothstep(.01,.18+px.y,.5-point.y);
+     float lintel=smoothstep(.72,.93+px.y,uv.y);
+     float sill=1.-smoothstep(.016,.052+px.y,abs(uv.y-.16));
+     float reveal=1.-smoothstep(.13,.25+px.x,uv.x);
+     // Keep the undersides of slabs and the depth of the pane. Average out
+     // subpixel mullions progressively so distant balconies do not shimmer.
+     float frame=1.-smoothstep(.01,.025+px.x,point.x);
+     vec3 glass=mix(vec3(.111,.16,.18),vec3(.22,.31,.354),uv.y);
+     glass*=1.-(reveal*.52+lintel*.56)*fade;
+     glass+=vec3(.19,.178,.14)*frame*fade;
+     diffuseColor.rgb*=1.-band*.125+(.106*sill-.23*lintel)*fade;
+     diffuseColor.rgb=mix(diffuseColor.rgb,glass,mix(.361,pane.x*pane.y,fade)*.83);
    }`)
 }
 

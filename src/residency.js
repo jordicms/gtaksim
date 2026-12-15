@@ -36,6 +36,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
        const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
          new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:name==='shops'?shopMap:wallMap,roughness:.88})
        if(far)mat.onBeforeCompile=distantFronts
+       else if(name==='tops'&&materials.coating)mat.onBeforeCompile=materials.coating
        if(name==='skin')mat.onBeforeCompile=materials.building
        if(name==='town')mat.onBeforeCompile=materials.town
        if(name==='shops')mat.onBeforeCompile=materials.retail

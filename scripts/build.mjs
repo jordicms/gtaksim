@@ -20,13 +20,17 @@ const css=await read('src/style.css')+'\n'+splash.css
 const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
 const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
+const [surfaces,roofs,fields]=await Promise.all(['relieve','cubiertas','huerta'].map(name=>readFile('assets/'+name+'.webp')))
+await writeFile('web/cubiertas.webp',roofs)
+await writeFile('web/huerta.webp',fields)
+await writeFile('web/relieve.webp',surfaces)
 const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
 const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
 const page=(screen,extra)=>template.replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
-await writeFile('Brisa.html',page(splash.offline,'window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})

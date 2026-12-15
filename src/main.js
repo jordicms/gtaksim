@@ -17,6 +17,7 @@ import {labControls,loadPhysics} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
+import {prepareSurfaces} from './surfaceMaps.js'
 import {surfaceMap} from './texture.js'
 import {simulation,jobs,rhythm,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
@@ -375,7 +376,7 @@ function controls(){
    s.free();shareLocation();s.time=Number($('choose').value)*1440+value/60000;s.rhythm=rhythm(s.time);s.people=[];s.traffic=[];s.incidents.reset();s.diversions.clear();resume()
  }
  $('export').onclick=()=>{
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(map,(key,value)=>key==='roofRecord'?undefined:value)],{type:'application/json'}));a.download='benicassim.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  visits.forEach(([name],i)=>button('tour',name,()=>{s.visit(i);shareLocation();resetCamera();resume();notice(name+' · R para volver al coche')},'','↗'))
  button('times','Una avería en Ausiàs March',streetEvent,'Lunes · 17:17 · Observa el desvío y avisa al taller','Ir ▸').id='breakdown'
@@ -647,12 +648,14 @@ async function boot(){
  }
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
+ text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
  brisaLoading.step('Preparando la costa…')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})
  if(gl){
+   const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
+   window.reliefPack=null
    const [car,models,source,grain]=await Promise.all([
      unpack('levante').arrayBuffer().then(levante),
      Promise.all(['litoral','paseo'].map(k=>unpack(k).arrayBuffer())).then(args=>litoral(...args)),
@@ -669,7 +672,7 @@ async function boot(){
    window.ktx=null
    brisaLoading.step('Iluminando las calles…')
    await new Promise(resolve=>requestAnimationFrame(resolve))
-   view=createView($('view'),map,s,coarse,car,models,{source,grain,manifest:window.zones,base:document.baseURI})
+   view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true

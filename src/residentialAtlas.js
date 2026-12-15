@@ -71,8 +71,8 @@ export function residentialAtlas(small=false){
      const trim=wooden?(j===5?'#775038':teal):j===9?'#7c594d':ivory
      const white=j===1?'#e7ebea':ivory
      r(white,0,0,256,256)
-     if(j===2||j===11)stone(5,j===2?'#e7956f':'#ebc09c',j===2?'#dc7959':'#c6a889')
-     if(stonework)stone(14,'#dcba96','#a7836d')
+     if(j===2||j===11)stone(5,j===2?'#e7956f':'#ebc09c',j===2?'#e8936d':'#e7bb98')
+     if(stonework)stone(14,'#dcba96','#d7b794')
      if(j===5)r('#efdebb',0,0,256,256)
      if(j===10)r('#e4e6d6',0,0,256,256)
      if(j===1||j===10){

@@ -9,7 +9,7 @@ import {showroom} from './showroom.js'
 import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
-import {updateSky,sunlight} from './sky.js'
+import {updateSky,sunlight,flightLight} from './sky.js'
 import {footHeight} from './paseo.js'
 import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
@@ -30,7 +30,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture,canvas}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
  const aircraft=map.airfield?aircraftView(scene,height):null
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
@@ -115,7 +115,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
    updateSky(atmosphere,h,light,s.t)
-   sunlight(atmosphere,sun,fill,p[0],flying?flying.h:ground,p[1])
+   const spread=flightLight(sun,flying,ground)
+   const shift=spread*131,shadowHeading=flying?.a||0
+   sunlight(atmosphere,sun,fill,p[0]+Math.sin(shadowHeading)*shift,
+     flying?T.MathUtils.lerp(flying.h,ground+19,spread):ground,p[1]-Math.cos(shadowHeading)*shift)
    aircraft?.update(s,dt,mode)
    const mountains=T.MathUtils.smoothstep(ground,38,132)
    const air=flying?T.MathUtils.smoothstep(flying.h,1,44):0

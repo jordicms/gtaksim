@@ -105,6 +105,12 @@ Si el arranque supera los seis segundos aparece una fotografía del juego junto 
 
 La web incluye una copia ligera en el HTML y solicita las fotografías adicionales una a una. **Brisa.html** incluye tanto la portada como las seis capturas. Con el servidor local activo, `npm run carga` prueba en Chrome la espera larga, el primer fotograma, las orientaciones táctiles, el funcionamiento sin red, la pérdida de imágenes y el reintento tras un error.
 
+### Materiales y cubiertas
+
+Abre **Brisa-Relieve.html** para comparar la piedra de la torre, las tejas de Villa Elisa, los edificios de la costa y los jardines desde la avioneta. Hay diez pares de capturas aéreas y dieciocho en la calle. Cuatro se tomaron en Eco. El deslizador permite comparar el mismo encuadre.
+
+Los [materiales fotográficos, mapas de normales y cubiertas](MATERIALES.md) se preparan antes de distribuir el juego. La web carga el relieve sin interrumpir la partida y reserva las imágenes aéreas para el vuelo. En el HTML local ya están incluidas.
+
 ### Guía local y galería del aeroclub
 
 Abre **Brisa-Guia.html** junto a **Brisa.html**. La guía permite elegir coche, iniciar cualquiera de las diez misiones, buscar comercios y escoger una llegada. El apartado **De la costa al cielo** enlaza el viaje guiado y la salida con GPS. La sección de álbumes solo muestra los archivos que estén en la carpeta al construir la guía. Pulsa las flechas de la galería del vuelo para recorrer las 32 capturas. **Esc** vuelve al índice.
@@ -852,7 +858,7 @@ La partida arranca en Els Terrers. Sigue recto hacia el Torreón. Verás la para
 
 ### Alcance y fuentes
 
-Se revisaron diez puntos de Google Street View con fecha de imagen de noviembre de 2024. Las fotos se usaron como referencia visual. Las texturas se generan en el motor y no se distribuyen imágenes de Google. Las coordenadas de la calzada y los pasos se basan en OpenStreetMap. Los edificios y piscinas siguen el Catastro. La franja revisada comprende unos 390 m, entre el entorno de Castell de Miravet y el paso de Frares. La 0.11 amplía esa cobertura.
+Se revisaron diez puntos de Google Street View con fecha de imagen de noviembre de 2024. Las fotos se usaron como referencia visual. Los alzados se dibujan en el motor. Los [materiales](MATERIALES.md) incorporan muestras de Poly Haven y del PNOA. No se distribuyen imágenes de Google. Las coordenadas de la calzada y los pasos se basan en OpenStreetMap. Los edificios y piscinas siguen el Catastro. La franja revisada comprende unos 390 m, entre el entorno de Castell de Miravet y el paso de Frares. La 0.11 amplía esa cobertura.
 
 | Referencia aproximada | Elementos observados |
 |---|---|
@@ -891,7 +897,7 @@ Para ver los cambios al jugar, sal desde Els Terrers por Ferrandis Salvador. Pul
 - Se mantiene una cuadrícula de 180 m. El hilo principal crea el terreno por sectores y conserva la prioridad de las fachadas a menos de 105 m para cubrir la llegada tras un viaje. Un Web Worker prepara el resto de edificios y envía los buffers al hilo gráfico. Si el navegador bloquea el worker, se emplea el mismo generador local.
 - LOD 0 incorpora adornos instanciados en los sectores próximos. LOD 1 conserva las fachadas texturizadas y las cubiertas. LOD 2 combina los muros y los cimientos en una malla sin textura, sin duplicar la geometría y conservando el contorno y los patios. Se cambia al nivel lejano al superar el 65 % del radio de dibujo más 32 m de margen y se recupera la fachada al volver por debajo del 65 %.
 - En la web se preparan los detalles 42 m antes del radio de detalle y se retiran 94 m después de ese radio. El navegador guarda hasta 64 paquetes verificados si Cache Storage está disponible. Si cambia un paquete cambia su URL. Ante un fallo de descarga o de integridad, el worker regenera los adornos. Al salir del sector se cancelan las solicitudes pendientes y se descartan respuestas tardías.
-- La textura de grano de estuco, madera y tejido utiliza KTX2 con BC1 y diez niveles de resolución. Cuando no se admite S3TC o falla la lectura, se usa la textura procedural original. El resto de texturas conserva su formato.
+- La textura de grano de estuco, madera y tejido utiliza KTX2 con BC1 y diez niveles de resolución. Cuando no se admite S3TC o falla la lectura, se usa la textura procedural original. Las [seis capas de acabado](MATERIALES.md) se guardan como WebP con canales de luminosidad, normales y rugosidad.
 
 ### Comprobación
 
@@ -1020,7 +1026,8 @@ Busca las tres historias de la calle en una misma sesión. Habla con alguien del
 
 - Las alturas de los volúmenes del Catastro se estiman con 3,1 metros por planta sobre rasante más una pequeña corrección de cubierta. Los patios se respetan donde la geometría original los incluye.
 - **Terreno**. Diez teselas Terrarium de Mapzen en nivel 11, remuestreadas a 50 m, suavizadas y ajustadas junto al mar. El tamaño de malla no indica precisión topográfica. El juego aproxima la costa mediante un perfil y recrea arena y espigones. Para afinar pendientes y cotas interesa sustituir la malla por el MDT05 del IGN, disponible en https://pnoa.ign.es/pnoa-lidar/productos-a-descarga.
-- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes son procedurales. Las colisiones cubren los edificios, el mar y el tráfico cercano. La respuesta al contacto con peatones y mobiliario es parcial. Pueden aparecer solapes entre elementos y pendientes exageradas. El tráfico es una simulación simplificada. Las calles y las tres salas visitables están recreadas para el juego.
+- **Materiales**. [Poly Haven](https://polyhaven.com/license), CC0. Cubiertas y paisaje aéreo, obra derivada de [PNOA MA 2024](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [scne.es](https://www.scne.es). Se adaptan los contornos, la escala y el color. [Créditos y preparación](MATERIALES.md).
+- **Acabados**. Las fachadas, ventanas, balcones, árboles, farolas, señales, toboganes, vehículos y personajes combinan modelado propio y generación procedural. Las colisiones cubren los edificios, el mar y el tráfico cercano. La respuesta al contacto con peatones y mobiliario es parcial. Pueden aparecer solapes entre elementos y pendientes exageradas. El tráfico es una simulación simplificada. Las calles y las tres salas visitables están recreadas para el juego.
 
 ## Desarrollo
 
