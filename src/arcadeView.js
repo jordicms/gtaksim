@@ -9,7 +9,7 @@ const half=Math.PI/2
 
 // Court fittings are dimensioned from the same level as the steps, even
 // when the road falls noticeably from one end of the arcade to the other.
-function courtFrame(v,c){
+export function courtFrame(v,c){
  const {batch,height,letter}=v
  const {datum,origin}=c
  const add=(q,shape,color,x,z,y,w,h,d,r=0,rx=0,rz=0)=>{
@@ -21,7 +21,7 @@ function courtFrame(v,c){
  return {...v,c,add,b,sign}
 }
 
-function courtStone({b,c,paving,height,add}){
+export function courtStone({b,c,paving,height,add}){
  const {origin:o,lo,hi,depth,floor,datum,plans,number}=c
  const tile=number===138?'#e1ba95':number===140?'#e1c4a4':'#e6d3bc'
  const vertex=([x,z])=>[x,datum+floor,z]
@@ -50,18 +50,19 @@ function courtStone({b,c,paving,height,add}){
  }
  for(const x of [-depth+.355,-depth+.484,-1.6])b('#bb8668',x,(lo+hi)/2,floor+.004,.043,.009,hi-lo)
  for(const {q,l,w,style} of c.walls){
-   const k=number===124?white:number===138?'#b68672':'#c3ac72'
-   const col=number===124?white:green,span=style==='street'
+   const k=c.rail?cream:number===124?white:number===138?'#b68672':'#c3ac72'
+   const col=c.rail||(number===124?white:green),span=style==='street'
    const count=Math.ceil(l/1.53)
    for(let j=0;j<count;j++){
      const edge=l/count,t=(j+.5-count/2)*edge,[x,z,a]=offset(q,0,t)
-     const high=height(x,z)-datum+(span?.86:1.04)
+     const high=height(x,z)-datum+(span?(c.rail?.309:.86):1.04)
      const bar=(color,u,v,y,w,h,d)=>add([x,z,a],box,color,u,v,y,w,h,d)
      bar(k,0,0,(high+floor-.12)*.5,w,high-floor+.12,edge+.016)
      bar(cream,0,0,high,w+.093,.104,edge+.021)
      if(!span||number===140&&q[1]>2044)continue
-     bar(col,0,-edge/2,high+.236,.055,.457,.053)
-     for(const y of [.189,.434])bar(col,0,0,high+y,.068,.058,edge+.019)
+     const h=c.rail?.831:.457
+     bar(col,0,-edge/2,high+h/2,.055,h,.053)
+     for(const y of c.rail?[.28,.55,.813]:[.189,.434])bar(col,0,0,high+y,.068,.058,edge+.019)
      if(number===124){
        for(let s=0;s<7;s++)bar(white,0,edge*((s+.5)/7-.5),high+.232,.074,.471,.038)
      }
@@ -69,9 +70,9 @@ function courtStone({b,c,paving,height,add}){
  }
 }
 
-function stairFlights({c,b,add}){
+export function stairFlights({c,b,add}){
  const {floor,number,origin:o}=c
- const hand=number===124?white:green
+ const hand=c.rail||(number===124?white:green)
  for(const {u,w,run,n,y,end,up,to,curb} of c.steps){
    const d=run/n
    for(let j=0;j<n;j++){

@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [520 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [526 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,19 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares y los hoteles de la Gran Avinguda y Gimeno Tomás. El siguiente paso es contrastar los bajos de la avenida entre el Palmeral y Ribalta.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los bajos del Palmeral a Ribalta. La revisión continúa por la Torre de Sant Vicent, los extremos de Ferrandis Salvador y las calles del casco con más establecimientos pendientes.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
-3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
+3. **Texturas y relieve a distancia.** Tras contrastar cada tramo, combinar materiales de base fotográfica reutilizables con los alzados propios, mapas de normales y oclusión suave. Comparar a pie, en las transiciones de detalle y desde la avioneta. Mantener el modo sin conexión.
+4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 25 · De Sénia Sevilla a Ribalta · 15 de diciembre de 2026
+
+- [Del Palmeral a Ribalta](README.md#del-palmeral-a-ribalta) reúne 25 vistas nuevas, 48 volúmenes del Catastro con acabados coordinados y 38 mesas. En el 152 hay dos pisos con cuatro tramos de escaleras y en el 170 se puede bajar hasta Pata Negra.
+- El [directorio](COMERCIOS.md#del-palmeral-a-ribalta) pasa a 526 comercios y servicios, con 307 ubicaciones por portal, 59 de OpenStreetMap, 28 por las coordenadas de la ficha y 132 revisadas a mano. Hay 178 alzados a medida, 208 vistas de referencia y 753 destinos en Viajes.
+- El Trinimar se reconoce por sus cinco plantas de balcones y el letrero sobre la cubierta. El recinto del Florida conserva la piscina y el perímetro. Las parcelas y la distribución de los pinos, las casas móviles y las autocaravanas son aproximadas.
+- Pasan las 319 pruebas, las repeticiones de conducción y las once comprobaciones de Chrome. La guía sin red contiene 753 destinos. La comparación de Ribalta se ha verificado con 40 pares de imágenes y sus enlaces al juego local.
 
 ## Iteración 24 · Hoteles y Mas dels Frares · 15 de diciembre de 2026
 

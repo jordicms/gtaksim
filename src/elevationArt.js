@@ -1,10 +1,11 @@
+import {ribaltaElevation} from './ribaltaShops.js'
 import {hotelElevation} from './hotelShops.js'
 import {eurosolElevation} from './eurosolShops.js'
 import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -55,7 +56,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(hotelShops.includes(id)){
+ if(ribaltaShops.includes(id)){
+   ribaltaElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(hotelShops.includes(id)){
    hotelElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(eurosolShops.includes(id)){
    eurosolElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
@@ -140,8 +143,8 @@ export function elevationArt(c,id){
      paint('#f3f0e6',x,186,66,8)
      if(j===3)for(const d of [23,45])paint('#c0a682',x+d,129,2,49)
    }
-   text('SERVIGROUP',256,14,113,'bold 12px Arial','#316a83')
-   text('TRINIMAR',256,35,207,'bold 27px Arial','#286477')
+   text('HOTEL SERVIGROUP',256,14,156,'bold 12px Arial','#b72a6e')
+   text('TRINIMAR',256,35,207,'bold 27px Arial','#b91965')
    for(const x of [81,137,364,420])leaves(x,248)
  }else if(id==='hotel-sunna'){
    for(let j=0;j<12;j++){

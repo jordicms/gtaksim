@@ -178,7 +178,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 171, 162, 173 y 14 destinos. El [directorio de los 520 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 174, 164, 174 y 14 destinos. El [directorio de los 526 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -203,9 +203,20 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 202 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 165 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 208 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 178 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Del Palmeral a Ribalta
+
+En **Brisa-Guia.html** elige **Galería del 152** para ver la escalera de la pastelería o **Jardín del Trinimar** para entrar entre las piscinas. Con **J → Costa** puedes recorrer las 25 vistas nuevas desde el jardín de Montemar hasta las parcelas del Florida. **N** y **B** cambian de parada. En **J → Todos**, busca un nombre o una dirección. Al escribir `Thelma 158` aparece primero la peluquería y a continuación los dos encuadres del edificio.
+
+- En el 152 sube por las escaleras exteriores a las terrazas de **Hula Hula** y **Casa Sergio**. Los dos tramos de barandilla azul que bajan llevan a Paradís, la pastelería, el quiosco y el local de estética. El buscador distingue la planta de llegada de cada local. En el 170 hay una bajada independiente a Pata Negra.
+- El jardín de **Lúcuma Beach** y la peluquería Thelma quedan detrás de los garajes del 158. La farmacia del 174 está en el patio de Azulmar. En la calle Ribalta se ven la pérgola y las celosías de Tele y Salva, frente a la valla de lamas del Autoservicio Heliópolis.
+- En **Camping Florida** puedes rodear la piscina y pasear por los caminos entre parcelas. El contorno de [OpenStreetMap](https://www.openstreetmap.org/way/37561594) delimita la zona. La distribución de los alojamientos es una recreación a partir de los [servicios del camping](https://www.campingflorida.es/).
+- Las fotos del [Trinimar](https://www.servigroup.com/es/hotel-trinimar-benicasim/) y de la [ficha del hotel](https://www.google.com/maps/search/?api=1&query=Hotel+Servigroup+Trinimar+Benic%C3%A0ssim) permiten distinguir las barandillas oscuras y las letras magenta después de la reforma. El acceso desde la costa está junto al comedor del 184.
+
+Las [referencias del tramo](COMERCIOS.md#del-palmeral-a-ribalta) distinguen los nombres confirmados de los locales identificados por su actividad. En **Brisa-Ribalta.html** hay 40 pares de capturas a la misma hora. En cuatro bajos del 152 la cámara de la versión anterior retrocede hasta el borde del edificio que ocupaba el paso. Para generar la comparación con las mismas paradas, usa `BRISA_ANTERIOR=/ruta/a/la/otra/Brisa.html node scripts/comparar.mjs capturas/ribalta Brisa-Ribalta.html ribalta`. Los álbumes abiertos desde disco enlazan con **Brisa.html**.
 
 ### Los hoteles y las pistas de Frares
 
@@ -273,7 +284,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **722 destinos**. En **Todos** aparecen las 136 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 520 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **753 destinos**. En **Todos** aparecen las 161 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 526 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -391,6 +402,31 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=eurosol) | A pie · Entre Els Terrers y Heliòpolis |
 | ↗ | [El Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=palmeral) | En coche · Cambio de sentido y galería comercial |
 | ↗ | [Sénia Sevilla](https://jordicms.github.io/gtaksim/index.html?vista=senia) | En coche · Comercios y barandilla azul |
+| ↗ | [El jardín de Montemar](https://jordicms.github.io/gtaksim/index.html?vista=palmeral-montemar) | A pie · Palmeras y faroles del supermercado |
+| ↗ | [Los miradores del 8](https://jordicms.github.io/gtaksim/index.html?vista=portal-montemar) | A pie · Dos galerías de cristal sobre la rampa de Coaliment |
+| ↗ | [La esquina de Hula Hula](https://jordicms.github.io/gtaksim/index.html?vista=senia-sevilla) | A pie · Carpas azules y la entrada desde Sénia Sevilla |
+| ↗ | [Galería del 152](https://jordicms.github.io/gtaksim/index.html?vista=galeria-152) | A pie · Sénia Sevilla desde el paseo de la playa |
+| ↗ | [Dos terrazas sobre la galería](https://jordicms.github.io/gtaksim/index.html?vista=terrazas-152) | A pie · Desde la barandilla hacia Casa Sergio |
+| ↗ | [La escalera de Paradís](https://jordicms.github.io/gtaksim/index.html?vista=bajada-paradis) | A pie · Baranda azul y pastelería rosa |
+| ↗ | [Los bajos del 152](https://jordicms.github.io/gtaksim/index.html?vista=pasaje-152) | A pie · Entre la pastelería y el quiosco |
+| ↗ | [Bajo el cañizo](https://jordicms.github.io/gtaksim/index.html?vista=balcon-sergio) | A pie · La terraza de Casa Sergio por la tarde |
+| ↗ | [Las sombrillas de Lúcuma](https://jordicms.github.io/gtaksim/index.html?vista=palapas-158) | A pie · El jardín del 158, junto a Thelma |
+| ↗ | [Pasillo de Thelma](https://jordicms.github.io/gtaksim/index.html?vista=paso-thelma) | A pie · La entrada entre los muretes de piedra |
+| ↗ | [Los bajos del 158](https://jordicms.github.io/gtaksim/index.html?vista=frente-158) | A pie · Ventanas de Thelma y toldos sobre Lúcuma |
+| ↗ | [La teja verde del 170](https://jordicms.github.io/gtaksim/index.html?vista=teja-verde) | A pie · Escalera de Pata Negra desde la acera |
+| ↗ | [Apartamentos Azulmar](https://jordicms.github.io/gtaksim/index.html?vista=azulmar) | A pie · El patio de la farmacia del 174 |
+| ↗ | [La cruz verde](https://jordicms.github.io/gtaksim/index.html?vista=cruz-azulmar) | A pie · Los arcos del bajo de Azulmar |
+| ↗ | [El portón del Florida](https://jordicms.github.io/gtaksim/index.html?vista=porton-florida) | A pie · Sigalero, 34 desde los tres mástiles |
+| ↗ | [Camping Florida](https://jordicms.github.io/gtaksim/index.html?vista=entrada-florida) | A pie · Palmeras y barrera de recepción |
+| ↗ | [El jardín de Tele y Salva](https://jordicms.github.io/gtaksim/index.html?vista=arcos-ribalta) | A pie · Pérgola de Ribalta, 2 |
+| ↗ | [Ribalta, 4](https://jordicms.github.io/gtaksim/index.html?vista=entrada-ribalta) | A pie · Tras la valla de las adelfas |
+| ↗ | [Terraza del Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=piscina-trinimar) | A pie · Tumbonas y comedor sobre la piscina |
+| ↗ | [Hotel Servigroup Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=trinimar) | A pie · Cinco plantas de balcones al mar |
+| ↗ | [Del paseo al Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=jardin-trinimar) | A pie · Entre las dos piscinas hacia el comedor |
+| ↗ | [Atardecer en el Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=tarde-trinimar) | A pie · Los balcones, la pérgola y los faroles |
+| ↗ | [La piscina del Florida](https://jordicms.github.io/gtaksim/index.html?vista=piscina-florida) | A pie · Sombrillas y tumbonas al lado de recepción |
+| ↗ | [Parcelas del Florida](https://jordicms.github.io/gtaksim/index.html?vista=parcelas-florida) | A pie · Un paseo a la sombra entre caravanas y alojamientos |
+| ↗ | [Acampada al atardecer](https://jordicms.github.io/gtaksim/index.html?vista=acampada-florida) | A pie · Desde los pinos del fondo hacia la costa |
 | ↗ | [Parada de Fondo](https://jordicms.github.io/gtaksim/index.html?vista=fondo) | En coche · Dársena amarilla junto a la playa |
 | ↗ | [Sigalero](https://jordicms.github.io/gtaksim/index.html?vista=sigalero) | En coche · Cerramientos y acceso al mar |
 | ↗ | [Ribalta](https://jordicms.github.io/gtaksim/index.html?vista=ribalta) | En coche · Última curva antes de Heliòpolis |
@@ -674,7 +710,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 520 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 526 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 

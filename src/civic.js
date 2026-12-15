@@ -22,6 +22,10 @@ export function underMirador(b){
 // The circular outline between 139 and 141 is an open palm court in the
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
+ // The cadastral overhang and its recessed base at 152 share one
+ // footprint with the shops and upper terraces of the two-level court.
+ const [x,z]=b.p[0]
+ if(x===-151.3&&z===2276.3&&b.p.length===37||x===-150.8&&z===2271.1&&b.p.length===34)return true
  return underMirador(b)||b.levels===1&&b.p.length===18&&b.p[0][0]===-169.3&&b.p[0][1]===1997.5
 }
 // The light gables in front of Bora Bora cover an open-air terrace.

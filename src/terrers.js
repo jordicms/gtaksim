@@ -85,7 +85,7 @@ export function terrersPlan(map,obstacles=[],parked=[]){
  const panel=(a,b,d,w,kind)=>add([[a,d-w],[b,d-w],[b,d+w],[a,d+w]].map(([t,u])=>at(t,u).slice(0,2)),kind)
  for(const side of [-1,1])for(let a=start,j=0;a<end;a+=2.72,j++){
    const b=Math.min(a+2.72,end),z=(a+b)*.5
-   if(side<0&&(z>1618&&z<1659||z>1880&&z<1941||z>1949&&z<2049||z>2443&&z<2459||z>2764&&z<2779||z>2786&&z<2807))continue
+   if(side<0&&(z>1618&&z<1659||z>1880&&z<1941||z>1949&&z<2049||z>2240&&z<2275||z>2335&&z<2363||z>2443&&z<2459||z>2486&&z<2507||z>2530&&z<2563||z>2730&&z<2754||z>2764&&z<2779||z>2786&&z<2807))continue
    if(side>0&&z>1823&&z<1849)continue
    if(openings(z,side)||j%13===5||j%13===6)continue
    const d=side>0?7.48:z<2036?-7.46:-6.14

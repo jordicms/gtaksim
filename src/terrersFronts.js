@@ -1,32 +1,13 @@
 import {box,tube,ball} from './art.js'
-import {dist} from './geo.js'
 import {offset} from './ratlla.js'
 import {beds,palmeralTree} from './terrers.js'
 const white='#fbf6e5',navy='#225483',stone='#d1b695',clay='#b65130',green='#327569',blue='#257792',ink='#213e50'
 
 // Shopfronts along this section now come from the streamed building blocks.
-function rail(view,a,b,d,c){
- const {at,height,batch}=view,n=Math.ceil((b-a)/1.39)
- for(let i=0;i<=n;i++){
-   const z=a+(b-a)*i/n,[x,v]=at(z,d),y=height(x,v)
-   batch.add(tube,c,x,y+.714,v,.041,1.151,.041)
-   if(!i)continue
-   const [u,t]=at(z-(b-a)/n,d)
-   const l=Math.hypot(u-x,t-v),angle=Math.atan2(x-u,v-t)
-   for(const h of [.46,.88,1.26])
-     batch.block(c,(x+u)/2,y+h,(v+t)/2,.069,.069,l+.029,angle)
- }
-}
 export function frontage(view){
  const {at,local,letter,place,pole,height,paving,spot,palm,plants,props}=view
- rail(view,2249,2267,-6.27,navy)
  const b=(...args)=>place(box,...args)
  const vertex=(z,d,y)=>{const [x,v]=at(z,d);return [x,height(x,v)+y,v]}
- for(const [a,end,d] of [[2247,2268,-13.1]]){
-   for(let z=a;z<end;z++){
-     paving.quad(vertex(z,d,.154),vertex(z+1,d,.154),vertex(z+1,-6,.154),vertex(z,-6,.154),'#e1c4a4')
-   }
- }
  // The triangle is bounded by the two branches of Carrer del Palmeral.
  // Keep the planted area behind the painted nose of the island.
  const verge=[[2050,-3.18],[2054,-7.12],[2058,-10.67],[2062,-6.58],[2065,-3.51]]

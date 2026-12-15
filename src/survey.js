@@ -4,6 +4,7 @@ import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
+import {ribaltaPlan} from './ribalta.js'
 import {eurosolPlan} from './eurosol.js'
 import {summerPlan} from './summer.js'
 import {eveningPlan} from './evening.js'
@@ -140,6 +141,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const evening=eveningPlan(map,obstacles)
  const summer=summerPlan(map,obstacles,height)
  const eurosol=eurosolPlan(terrers,obstacles,height)
+ const ribalta=ribaltaPlan(map,obstacles,eurosol)
  const sports=playingFields(map,obstacles)
  const hotels=lodgingPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)
@@ -150,5 +152,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,hotels,sports,northPavement,yieldDistance}
 }

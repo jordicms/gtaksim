@@ -101,6 +101,8 @@ async function check(touch){
    await snap('gps',true)
    for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar',
      'hotel-montreal','hotel-bersoca','les-barraques','lopera','intelier-bonaire','intelier-orange',
+     'coaliment','hula-hula-bar','thelma','b-i-ptanegra','farmacia-azulmar','tele-y-salva',
+     'autoservicio-heliopolis','casa-sergio','estetica-152','prensa-152','pasteleria-152','frutas-paradis','lucuma-beach',
      'serviverd','forn-garcia','consum-gimeno-tomas','mas-dels-frares','gorilla-box-benicassim','farmacia-m-luz-guimera',
      'el-punto','tacos-3-mexicanos','la-rosa-de-los-vientos','boca-pez','360-on-air','merca-benisol',
      'pizzeria-san-luis','estanco-benisol','bazar-pinilla','marydor','angelo-eurosol','villalmar','stivan',
@@ -113,7 +115,7 @@ async function check(touch){
      await filter(t.group)
      await click('[data-vista="'+id+'"]')
      await arrive(id);await snap(key)
-     if(key==='intelier-orange'||key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'||key==='tacos-3-mexicanos'||key==='belumar'){
+     if(key==='farmacia-azulmar'||key==='hula-hula-bar'||key==='intelier-orange'||key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'||key==='tacos-3-mexicanos'||key==='belumar'){
        await click('#clock');await page.fill('#hour','22:20');await click('#apply')
        await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
        await snap(key+'-noche')

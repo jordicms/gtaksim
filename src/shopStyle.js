@@ -56,11 +56,14 @@ export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orc
 export const hotelShops=['forn-garcia','farmacia-m-luz-guimera','lopera','art-on-you',
  'hotel-montreal','les-barraques','hotel-bersoca','consum-gimeno-tomas','intelier-orange',
  'dinamedia','serviverd','mas-dels-frares','gorilla-box-benicassim']
+export const ribaltaShops=['coaliment','hula-hula-bar','thelma','b-i-ptanegra','farmacia-azulmar',
+ 'tele-y-salva','autoservicio-heliopolis','casa-sergio','estetica-152','prensa-152',
+ 'pasteleria-152','frutas-paradis','lucuma-beach']
 export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
@@ -111,6 +114,19 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'coaliment':['naranja','none','sans','white'],
+ 'hula-hula-bar':['negro','none','caps','white'],
+ 'thelma':['hierro','none','thin','white'],
+ 'b-i-ptanegra':['negro','none','caps','white'],
+ 'farmacia-azulmar':['verde','none','caps','white'],
+ 'tele-y-salva':['azul','none','serif','white'],
+ 'autoservicio-heliopolis':['carmin','none','sans','white'],
+ 'casa-sergio':['blanco','none','serif','white'],
+ 'estetica-152':['arena','none','thin','white'],
+ 'prensa-152':['petroleo','none','sans','white'],
+ 'pasteleria-152':['rosa','none','serif','white'],
+ 'frutas-paradis':['aceituna','none','caps','white'],
+ 'lucuma-beach':['cafe','none','caps','white'],
  'forn-garcia':['cobre','none','sans','terra'],
  'farmacia-m-luz-guimera':['lila','none','sans','brick'],
  'lopera':['hierro','none','sans','slate'],
@@ -225,7 +241,7 @@ const tailored={
  'hotel-sunna':['hierro','none','lower','white'],
  'hotel-montreal':['arena','none','caps','dune'],
  'hotel-vista-alegre':['cielo','solid','caps','dune'],
- 'servigroup-trinimar':['cielo','none','caps','balear'],
+ 'servigroup-trinimar':['rosa','none','caps','balear'],
  'intelier-bonaire':['cobre','none','serif','clay'],
  'intelier-orange':['naranja','none','thin','balear'],
  'el-palasiet':['azulejo','none','caps','dune'],

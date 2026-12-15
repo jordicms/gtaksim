@@ -11,15 +11,20 @@ export function tripSearch(trips){
  return function matchingTrips(ids,query){
   const term=queryText(query)
   if(!term)return ids
-  const words=term.split(' '),results=[[],[],[],[]]
+  const words=term.split(' '),results=[[],[],[],[],[],[]]
   // Enter follows the displayed order. A full name takes precedence over
-  // a partial match such as «Mar» inside «Marinus», then come descriptions.
+  // a partial match such as «Mar» inside «Marinus». Prefer a matching
+  // shop to a viewpoint with the same words, also for name + number.
   for(const id of ids){
     const {name,detail}=terms.get(id)
+    const local=id.startsWith('local-')
     if(name===term)results[0].push(id)
-    else if(words.every(w=>(' '+name+' ').includes(' '+w+' ')))results[1].push(id)
-    else if(words.every(w=>name.includes(w)))results[2].push(id)
-    else if(words.every(w=>name.includes(w)||detail.includes(w)))results[3].push(id)
+    else if(words.every(w=>(' '+name+' ').includes(' '+w+' ')))results[local?1:2].push(id)
+    else if(words.every(w=>name.includes(w)))results[3].push(id)
+    else if(words.every(w=>name.includes(w)||detail.includes(w))){
+      const named=local&&words.some(w=>w.length>2&&!/^\d+$/.test(w)&&(' '+name+' ').includes(' '+w+' '))
+      results[named?4:5].push(id)
+    }
   }
   return results.flat()
  }

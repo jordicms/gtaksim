@@ -1,10 +1,11 @@
+import {ribaltaTrim} from './ribaltaShops.js'
 import {hotelTrim} from './hotelShops.js'
 import {eurosolTrim} from './eurosolShops.js'
 import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -24,7 +25,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(hotelShops.includes(id)){
+ if(ribaltaShops.includes(id)){
+   ribaltaTrim(store,blockAt,depth,width,h)
+ }else if(hotelShops.includes(id)){
    hotelTrim(store,blockAt,depth,width,h)
  }else if(eurosolShops.includes(id)){
    eurosolTrim(store,blockAt,depth,width,h)
@@ -102,15 +105,10 @@ export function profileTrim(store,block,width,h){
      for(let n=0;n<7;n++)block(n%3?white:gold,u,1.02-n*.112,1.05+n*.016,.42,.019,.018)
    }
  }else if(id==='servigroup-trinimar'){
-   const y=h*.765
-   block('#447fa2',0,y,depth,width,.254,.123)
-   block(white,0,y+.045,depth*.5,width,.131,depth)
-   for(const x of [12,152,361,500])blockAt(white,x,159,depth-.093,6,203,.13)
-   for(const k of [-1,1]){
-     const w=width*.293,x=k*width*.317
-     for(const y of [.14,.98])block('#366e57',x,y,depth,w,.045,.045)
-     for(let i=0;i<=16;i++)block('#366e57',x+w*(i/16-.5),.568,depth,.033,.852,.035)
-   }
+   // Glazed dining room, flush with the five balconies above.
+   for(const x of [9,151,361,501])blockAt(white,x,160,.12,6,193,.225)
+   blockAt('#e2d0b1',256,56,.27,512,9,.53)
+   blockAt('#8a7f6d',256,191,.083,495,2,.076)
  }else if(id==='veintiseis'){
    for(const x of [90,422]){
      const rx=52*width/512,ry=58*h/256

@@ -1,5 +1,5 @@
 import {sites} from './lodgings.js'
-import {arcadeStalls} from './arcades.js'
+import {arcadeStalls,ribaltaStalls} from './arcades.js'
 import {groundFoot} from './civic.js'
 import {move,yaw,segment} from './geo.js'
 
@@ -54,7 +54,7 @@ export const counters={
 }
 export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
  id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:id==='la-maranya'?6.5:3.47,levels:id==='la-maranya'?2:1
-})).concat(arcadeStalls)
+})).concat(arcadeStalls,ribaltaStalls)
 
 // These signs belong to existing custom models, rather than a second
 // building or an invented storefront on the next parcel.

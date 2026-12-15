@@ -27,6 +27,20 @@ export const galleries=[
   side:[[0,null],[4.67,'la-costa-souvenirs'],[10.23,'iberian-kebab',5.52],[16.56,null]]}
 ]
 
+// The corner at Sénia Sevilla has food and shops on the lower level,
+// with two terraces above. The small forecourt at 170 has a single stair.
+export const ribaltaGalleries=[
+ {number:152,origin:[-130.62463,2256.051753,.26137302],depth:9.84,back:7.48,
+  lo:-12.84,hi:19.1,floor:-1.43,deck:1.9,rail:'#255c90',planters:[],seats:[],
+  stairs:[[-9.12,3.54,true],[-2.13,3.06],[6.62,3.32],[13.93,3.67,true]],
+  shops:[[-12.84,'frutas-paradis',4.14],[-3.72,'pasteleria-152',3.87],
+         [3.71,'prensa-152',4.04],[10.61,'estetica-152',4.32]],
+  upstairs:[[-12.84,1.28,'hula-hula-bar',-9.12],[1.28,19.1,'casa-sergio',13.93]]},
+ {number:170,origin:[-65.828391,2498.249099,.28065246],depth:8.91,back:5.48,
+  lo:-8.22,hi:3.64,floor:-1.03,deck:2.41,rail:'#fbfaf3',planters:[],seats:[],
+  stairs:[[-3.69,3.87]],shops:[[-8.22,'b-i-ptanegra',4.98]]}
+]
+
 const point=(o,x,z)=>offset(o,x,z).slice(0,2)
 const centre=(p,q)=>p.map((t,i)=>(t+q[i])*.5)
 const world=(o,p)=>p.map(([x,z])=>point(o,x,z))
@@ -55,14 +69,23 @@ export function courtUnits(court){
    result.push({id:'estanco-benisol',q,w,d,p:world(q,[[0,w/2],[0,-w/2],[-d,-w/2],[-d,w/2]]),
      top:deck+3.43,bottom:deck,walk:point(origin,-4.21,-18.3),raised:true})
  }
+ for(const [a,b,id,u] of court.upstairs||[]){
+   const q=offset(origin,-depth,(a+b)*.5),w=b-a,d=back
+   result.push({id,q,w,d,p:world(q,[[0,w/2],[0,-w/2],[-d,-w/2],[-d,w/2]]),
+     top:deck+3.45,bottom:deck,walk:point(origin,-4.14,u),raised:true})
+ }
  return result
 }
-export const apron=(number,u)=>number===140?.6+Math.min(3.21,Math.max(0,(u-9.2)*.223)):.56
-export const arcadeStalls=galleries.flatMap(court=>courtUnits(court).filter(u=>u.id).map(u=>({
+export const apron=(number,u)=>number===152||number===170?2.54:number===140?.6+Math.min(3.21,Math.max(0,(u-9.2)*.223)):.56
+const stallsFor=courts=>courts.flatMap(court=>courtUnits(court).filter(u=>u.id).map(u=>({
  id:u.id,p:u.p,h:u.top-u.bottom,levels:1,arcade:{datum:court.origin,base:u.bottom,walk:u.walk,raised:u.raised}
 })))
+export const arcadeStalls=stallsFor(galleries)
+export const ribaltaStalls=stallsFor(ribaltaGalleries)
 export const arcadeDoors=new Map(arcadeStalls.map(b=>[b.id,b.arcade.walk]))
 arcadeDoors.set('la-rosa-de-los-vientos',point(galleries[0].origin,-4.08,-1.55))
+
+export const tieredDoors=new Map([...arcadeDoors,...ribaltaStalls.map(b=>[b.id,b.arcade.walk])])
 
 // Convex subtraction, preserving the original winding and interpolated
 // height of the terrain triangles even where the quads cross sector seams.
@@ -96,7 +119,9 @@ function cutter(p){
 }
 export function courtyardLand(courts){
  const holes=courts.flatMap(c=>c.plans.map(cutter))
- const near=(x,z,r=3.01)=>x< -168&&x> -249&&z>1608&&z<2087&&holes.some(h=>h.near(x,z,r))
+ const coords=holes.flatMap(h=>h.p),xs=coords.map(p=>p[0]),zs=coords.map(p=>p[1])
+ const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs)
+ const near=(x,z,r=3.01)=>x>=x0-r&&x<=x1+r&&z>=z0-r&&z<=z1+r&&holes.some(h=>h.near(x,z,r))
  function cut(surface,a,b,c,d,shade){
    const x=(a[0]+c[0])/2,z=(a[2]+c[2])/2
    let polygons=[[a,b,c],[a,c,d]]
@@ -114,8 +139,8 @@ export function courtyardLand(courts){
  return {near,cut}
 }
 
-export function shoppingCourts(height,obstacles){
- return galleries.map(c=>{
+export function shoppingCourts(height,obstacles,definitions=galleries){
+ return definitions.map(c=>{
    const {origin:o,lo,hi,corner,floor,deck,depth}=c
    const datum=height(...o),land=datum+floor
    const units=courtUnits(c),walls=[],steps=[],edges=[],planters=[]
@@ -155,8 +180,8 @@ export function shoppingCourts(height,obstacles){
      wall(corner[2],corner[3]);wall(corner[3],corner[4],'side')
    }else wall([0,hi],[-depth,hi],'side')
    for(const v of units)if(!v.id)solid('shutter',v.p)
-   for(const [x,z,r] of c.number===124?[[-.71,-10.88,.75],[-.61,10.15,.625]]:
-     c.number===138?[[-.78,-5.4,.832],[-.76,13.07,.83]]:[[-1.03,-7.77,.78],[-.974,19.41,.84],[-20.41,38.77,.69]]){
+   for(const [x,z,r] of c.planters??(c.number===124?[[-.71,-10.88,.75],[-.61,10.15,.625]]:
+     c.number===138?[[-.78,-5.4,.832],[-.76,13.07,.83]]:[[-1.03,-7.77,.78],[-.974,19.41,.84],[-20.41,38.77,.69]])){
      const q=offset(o,x,z)
      block('planter',q,2*r,2*r)
      planters.push({q,r})
@@ -164,10 +189,10 @@ export function shoppingCourts(height,obstacles){
    // Retractable shades cover the dining tables. Leave a second passage
    // between the fronts and the foot of the stairs, also around the bend.
    const seats=[]
-   for(const [x,z,a=0] of c.number===124?[[-4.52,-16.46],[-4.54,-11.99],[-4.68,-6.29]]:
+   for(const [x,z,a=0] of c.seats??(c.number===124?[[-4.52,-16.46],[-4.54,-11.99],[-4.68,-6.29]]:
      c.number===138?[[-6.04,-3.53],[-5.65,3.07],[-5.8,12.74],[-5.79,15.46]]:
      [[-9.69,-17.55],[-9.69,-11.99],[-8.26,17.89],[-8.26,21.13],[-8.26,24.32],
-       [-4.94,17.89],[-4.94,21.13],[-4.94,24.32],[-12.02,28.27,-1.028],[-15,30.05,-1.028]]){
+       [-4.94,17.89],[-4.94,21.13],[-4.94,24.32],[-12.02,28.27,-1.028],[-15,30.05,-1.028]])){
      const q=offset(o,x,z)
      q[2]+=a
      block('table',q,1.05,1.93)

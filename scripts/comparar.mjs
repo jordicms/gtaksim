@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const ribalta=route==='ribalta'
 const hoteles=route==='hoteles'
 const eurosol=route==='eurosol'
 const heliopolis=route==='heliopolis'
@@ -14,7 +15,48 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(hoteles?[
+const scenes=ratlla||interior||terrers||torreon||norte||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(ribalta?[
+  ["palmeral-montemar","El supermercado del Palmeral queda al final del jardín, entre dos palmeras y seis faroles."],
+  ["portal-montemar","Los dos miradores acristalados suben diez plantas sobre la rampa."],
+  ["local-coaliment","El rótulo naranja de Coaliment se lee entre los bloques salientes."],
+  ["galeria-152","Cuatro locales en la planta baja, dos terrazas encima y cuatro tramos de escaleras."],
+  ["senia-sevilla","La marquesina azul de Hula Hula dobla la esquina hacia Sénia Sevilla."],
+  ["local-hula-hula-bar","Bajo las carpas se distinguen la madera y las pantallas del bar."],
+  ["terrazas-152","A un lado subes a la terraza. Al otro bajas a la galería."],
+  ["balcon-sergio","El cañizo proyecta una franja de sombra sobre las mesas de Casa Sergio."],
+  ["local-casa-sergio","Las lámparas negras y el zócalo de madera rodean la terraza del comedor."],
+  ["bajada-paradis","La barandilla azul deja ver el friso rosa de la pastelería al fondo."],
+  ["pasaje-152","Junto a las cajas de fruta empieza el paso cubierto de la galería."],
+  ["local-frutas-paradis","Paradís tiene las cajas ordenadas a ambos lados de la entrada."],
+  ["local-pasteleria-152","Dos pastelitos enmarcan las letras de la pastelería."],
+  ["local-prensa-152","El quiosco de prensa y regalos se reconoce por el toldo verde menta."],
+  ["local-estetica-152","Las margaritas del rótulo separan los tratamientos en el local de la esquina."],
+  ["paso-thelma","El acceso a Thelma cruza el jardín por un pasillo entre dos muretes."],
+  ["frente-158","Las dos fachadas del 158 comparten la palmera central y los balcones blancos."],
+  ["palapas-158","Tres sombrillas de paja cubren las mesas de Lúcuma en el jardín."],
+  ["local-lucuma-beach","La terraza de Lúcuma Beach empieza junto a los ventanales blancos."],
+  ["local-thelma","El rótulo de la peluquería y los espejos ocupan el bajo de la derecha."],
+  ["teja-verde","La bajada al 170 deja el pequeño garaje al lado de la celosía."],
+  ["local-b-i-ptanegra","Pata Negra conserva el acceso por debajo de la acera y el toldo con ondas."],
+  ["azulmar","El antiguo destino del 176 pasa al patio del 174."],
+  ["cruz-azulmar","La cruz se eleva sobre el murete bajo de Azulmar."],
+  ["local-farmacia-azulmar","Dos puertas en arco y una banda verde bajo los balcones del primer piso."],
+  ["porton-florida","El muro calado acompaña la carretera del Sigalero."],
+  ["entrada-florida","Palmeras, faroles y una barrera separan la entrada de vehículos de recepción."],
+  ["local-camping-florida","La fachada de recepción conserva los tres mástiles y las pizarras."],
+  ["piscina-florida","Junto al muro de ladrillo se abre la piscina con tumbonas."],
+  ["parcelas-florida","Las casas móviles y las autocaravanas quedan entre los pinos del recinto."],
+  ["acampada-florida","Se puede pasear desde el fondo de la zona de acampada hasta recepción."],
+  ["arcos-ribalta","Celosías, palmera y dos grandes jardineras delante de Tele y Salva."],
+  ["local-tele-y-salva","Dos hileras de mesas dejan libre el acceso al restaurante."],
+  ["entrada-ribalta","Las adelfas y la valla de lamas señalan la entrada de Ribalta, 4."],
+  ["local-autoservicio-heliopolis","El rótulo de Autoservicio Heliópolis tiene dos placas rojas en los extremos."],
+  ["trinimar","Cinco plantas de balcones con barandillas oscuras y las letras magenta sobre la azotea."],
+  ["piscina-trinimar","La piscina mantiene su contorno y da al comedor acristalado."],
+  ["jardin-trinimar","El camino de las farolas dobles une la avenida y la terraza."],
+  ["local-servigroup-trinimar","La llegada del hotel queda junto a las sombrillas del 184."],
+  ["tarde-trinimar","El cielo del atardecer se refleja en las dos piscinas."]
+]:hoteles?[
   ["gran-avinguda-217","Desde la acera opuesta se distinguen los tres hastiales de Les Barraques y el jardín del Bersoca."],
   ["local-les-barraques","Tras la verja roja hay sombra junto a la fachada y una franja al sol frente a la avenida."],
   ["terraza-barraques","A la hora de comer se ocupan las mesas a ambos lados del pasillo."],
@@ -378,7 +420,9 @@ async function capture(previous){
    let page,touch
    const errors=[]
    for(const [key,file] of [['Old',previous],['New','Brisa.html']])for(const [i,[name,time,,id,eco=false]] of scenes.entries()){
-     if(!page||touch!==eco){
+     // Cerramos también el contexto periódicamente para soltar las páginas
+     // con su copia completa de la ciudad y los atlas de la GPU.
+     if(!page||touch!==eco||i%6===0){
        await page?.close();touch=eco
        page=await browser.newPage({viewport:{width:1440,height:810},hasTouch:touch})
        await page.context().setOffline(true)
@@ -436,12 +480,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
@@ -451,9 +495,9 @@ function show(i){
  selector.value=i
  const [name,time,note,view,eco]=scenes[i]
  get('title').textContent=name
- get('note').textContent=note
+ get('note').textContent=note+(["local-frutas-paradis","local-pasteleria-152","local-prensa-152","local-estetica-152"].includes(view)?' La vista anterior retrocede hasta el borde del edificio que ocupaba el paso.':'')
  get('meta').textContent=time+' · Calidad '+(eco||!view&&i===8?'Eco':'alta')+' · Mismo destino y hora · La cámara se adapta al relieve'
- if(view)get('open').href='https://jordicms.github.io/gtaksim/index.html?vista='+view
+ if(view)get('open').href=(location.protocol==='file:'?'Brisa.html':'https://jordicms.github.io/gtaksim/index.html')+'?vista='+view
  get('current').src=pairs[i][1]
  get('old').src=pairs[i][0]
  get('current').alt=name+' actual'

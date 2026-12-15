@@ -166,7 +166,7 @@ function garden({local,height},p,{w,d,rust}){
  }
 }
 
-function camper({local,shadow},p,{stripe}){
+export function camper({local,shadow},p,{stripe}){
  const b=(...args)=>local(p,box,...args)
  const white='#fcf8ed',rubber='#242c32'
  local(p,shadow,0xffffff,0,0,.09,3.8,1,7.8)
