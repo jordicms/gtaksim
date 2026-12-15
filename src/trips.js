@@ -1,5 +1,6 @@
 import directory from '../data/calles.json' with {type:'json'}
 import {commerce,shopGroups} from './shopRoutes.js'
+import {dist} from './geo.js'
 import {visits} from './visits.js'
 
 import {fold,tripSearch} from './tripSearch.js'
@@ -72,6 +73,7 @@ export const trips=[
  {id:'barranc',name:'Barranco de Farcha',detail:'Barandillas y desembocadura',point:[-73.01,168.76],walk:[-58.79,135.03],look:1.415,time:710},
  {id:'parque-torreon',name:'Parque del Torreón',detail:'Sendero entre la plaza y los pinos',point:[-73.01,168.76],walk:[-35.64,91.13],look:0.507,time:585},
  {id:'tarima',name:'Tarima del Torreón',detail:'La torre desde las palmeras',point:[-73.01,168.76],walk:[15.2,21],look:-0.86,time:659},
+ {id:'villa-davalos',name:'Villa Dávalos',detail:'Arcos, postigos y mirador de Bernat Artola',visit:6},
  {id:'jardin-torreon',name:'Jardín junto a la torre',detail:'Camino de la playa de la Torre',point:[-73.01,168.76],walk:[-1.42,-35.09],look:3,time:923},
  {id:'pasarela-terrers',name:'Pasarela de Els Terrers',detail:'Curva de madera entre los espigones de la playa',point:[-138.4,850.2],walk:[-83,889.6],look:-.25,time:639},
  {id:'escuela-de-vela',name:'Escuela de Vela',detail:'Catamaranes, arena y bañistas junto a Botavara',point:[-180.48,519.25],walk:[-104.8,557],look:1.817,time:623},
@@ -198,6 +200,31 @@ export const trips=[
  {id:'marquesina-308',name:'El toldo de la pizzería',detail:'La esquina del restaurante junto al paso de cebra',point:[878.12,4129.01],walk:[868.52,4117.94],look:-1.29746,first:true,time:964,lift:-0.457},
  {id:'terraza-mares',name:'La terraza de Mares',detail:'La esquina del Grau junto a la Ratlla',point:[902.3,4318.1],walk:[889.96,4325.38],look:-2.60765,first:true,time:830,lift:0.397},
  {id:'atardecer-mares',name:'Última luz en la Ratlla',detail:'La pérgola de Mares desde el paseo',point:[904.17,4346.86],walk:[893.88,4336.57],look:-1.3292,first:true,time:1235,lift:0.318},
+ {id:'villa-sofia-paseo',name:'Toldos de Villa Sofía',detail:'De Bernat Artola hacia Villa Dávalos',point:[-123.6,-515.05],walk:[-51.27,-516.59],look:-0.00591,first:true,time:783,lift:0.024},
+ {id:'puerta-villa-sofia',name:'Acceso a Villa Sofía',detail:'Entre el salón y el paseo, bajo las palmeras',point:[-120.6,-540.01],walk:[-51.43,-529.65],look:-1.65881,first:true,time:791,lift:0.344},
+ {id:'jardin-davalos',name:'Jardín de Villa Dávalos',detail:'Los postigos granates y los arcos de piedra',point:[-57.3,-708.6],walk:[-62.11,-660.44],look:-1.65732,first:true,time:630,lift:0.32},
+ {id:'veladores-jimena',name:'Bajo las lonas de Jimena',detail:'Desde la terraza hacia la casa de verano',point:[-57.3,-708.6],walk:[-61.97,-672.4],look:-2.60721,first:true,time:806,lift:0.265},
+ {id:'puerta-davalos',name:'La terraza de Jimena',detail:'El lado de Bernat Artola',point:[-57.3,-708.6],walk:[-57.11,-675.29],look:-2.42368,first:true,time:791,lift:0.352},
+ {id:'caseta-almadrava',name:'Terraza de l’Almadrava',detail:'Pasarela y mesas junto al agua',point:[-57.3,-708.6],walk:[-55.54,-671.98],look:2.22253,first:true,time:818,lift:0.441},
+ {id:'biblioteca-mar',name:'Biblioteca de la Mar',detail:'Libros junto a las columnas de Villa Ana',point:[-63.3,-816.3],walk:[-76.44,-825.51],look:-1.4886,first:true,time:663,lift:0.251},
+ {id:'prensa-playa',name:'Prensa y helados',detail:'Frente a Villa María, al cruzar el paseo',point:[-63.3,-816.3],walk:[-57.05,-873.59],look:1.19262,first:true,time:937,lift:0.443},
+ {id:'casetas-coloma',name:'De la arena al paseo',detail:'Vuelta a Pilar Coloma desde los dos puestos',point:[-63.3,-816.3],walk:[-34.24,-880.4],look:-1.90582,first:true,time:670,lift:0.298},
+ {id:'escalinata-voramar',name:'El porche del Voramar',detail:'Los balaustres rodean la palmera',point:[-22.2,-1681],walk:[-15.56,-1694.39],look:0.48319,first:true,time:632,lift:0.271},
+ {id:'acceso-voramar',name:'Acceso al Voramar',detail:'La entrada junto al cruce de la explanada',point:[-23.22,-1673.56],walk:[-16.99,-1685.68],look:0.61494,first:true,time:663,lift:0.195},
+ {id:'porche-voramar',name:'Desde el porche del Voramar',detail:'Vista hacia la playa desde el rellano de la escalera',point:[-17.08,-1712.85],walk:[-9.62,-1701.17],look:-3.05624,first:true,time:722,lift:-1.301},
+ {id:'levante-voramar',name:'Galerías al mar',detail:'Terraza y habitaciones sobre la orilla',point:[-20.84,-1690.92],walk:[23.38,-1692.13],look:-0.72586,first:true,time:813,lift:0.326},
+ {id:'via-verde',name:'El puente de la Vía Verde',detail:'El antiguo trazado ferroviario en la salida de Benicàssim',point:[33.29,-1770.33],walk:[19.62,-1769.89],look:-0.58193,first:true,time:587,lift:0.364},
+ {id:'bajo-el-puente',name:'Camino de la Pedrera',detail:'El cruce junto a la Vía Verde',point:[0.32,-1802.72],walk:[-1.33,-1787.53],look:1.80113,first:true,time:598,lift:0.328},
+ {id:'arco-azahar',name:'El arco del Azahar',detail:'El acceso a las parcelas tras el desvío de la Pedrera',point:[-77.03,-1840.33],walk:[-91.04,-1843.29],look:-1.36822,first:true,time:642,lift:0.428},
+ {id:'azahar-terraza',name:'Terraza en el Azahar',detail:'El arco y la balaustrada del bar',point:[-134.47,-1846.57],walk:[-147.88,-1843.86],look:-0.54871,first:true,time:797,lift:0.298},
+ {id:'piscina-azahar',name:'La piscina del Azahar',detail:'Bajo los pinos del camino interior',point:[-214.2,-1863.66],walk:[-199.41,-1862.69],look:0.48416,first:true,time:678,lift:0.081},
+ {id:'parcelas-azahar',name:'Las parcelas de la Pedrera',detail:'Caravanas y tiendas entre pinos',point:[-211.99,-1862.81],walk:[-224.5,-1856.28],look:-2.63675,first:true,time:665,lift:0.251},
+ {id:'pedrera-al-mar',name:'La Pedrera hacia la playa',detail:'Las banderas y la salida a Voramar',point:[-136.94,-1846.64],walk:[-122.65,-1849.34],look:1.75854,first:true,time:1145,lift:0.185},
+ {id:'termalisme',name:'Carrer del Termalisme',detail:'Ventanas del Club y muro del jardín del hotel',point:[143.79,-1870.36],walk:[157,-1877.22],look:1.60038,first:true,time:650,lift:0.339},
+ {id:'puertas-palasiet',name:'Puertas de Palasiet',detail:'La verja abierta y la piedra bajo las buganvillas',point:[194.98,-1880.46],walk:[181.03,-1875.02],look:-0.60145,first:true,time:679,lift:0.173},
+ {id:'club-patio',name:'Patio del Club Palasiet',detail:'La entrada de color barro frente al hotel',point:[194.53,-1882.3],walk:[179.64,-1882.56],look:-3.07544,first:true,time:755,lift:0.132},
+ {id:'jardin-palasiet',name:'Jardín del hotel',detail:'El pórtico bajo los balcones',point:[148.2,-1871.37],walk:[132.74,-1919.44],look:-0.81458,first:true,time:708,lift:0.391},
+ {id:'terraza-natural',name:'Terraza de Natural',detail:'La mesa bajo el arbolado de Palasiet',point:[192,-1938.8],walk:[162.89,-1921.06],look:-2.7749,first:true,time:791,lift:0.248},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -231,6 +258,11 @@ export const tripGroups={
    'balaguer','parada-curva','marquesina','curva','senillar','playa-senillar','socorrismo','palmeras','ratlla','piruli','ferrandis',
    'pasarela-terrers','escuela-de-vela','la-corte','entrada-torreon','paso-torreon','acceso-torreon','fin-avenida',
    'farcha','barranc','parque-torreon','tarima','torreon','jardin-torreon',
+   'villa-sofia-paseo','puerta-villa-sofia','villa-davalos','jardin-davalos','veladores-jimena','puerta-davalos','caseta-almadrava','biblioteca-mar','prensa-playa',
+   'casetas-coloma','escalinata-voramar','acceso-voramar','porche-voramar','levante-voramar','via-verde','bajo-el-puente',
+   'arco-azahar','azahar-terraza','piscina-azahar','parcelas-azahar','pedrera-al-mar','termalisme',
+   'puertas-palasiet','club-patio','jardin-palasiet','terraza-natural',
+
    'porches-del-paseo','calle-torre-sant-vicent','helados-al-sol','noche-garnatxa','jardin-farmacia','entrada-pardo',
    'entrada-consum','paseo-del-torreon','cena-del-torreon','sombrillas-torreon','tramontana-paseo','pasaje-india',
    'terraza-saona','noche-saona','habanero-playa','balcones-geminis','jaume-i-175','bajos-268',
@@ -253,6 +285,7 @@ export function walkingAim(p){
  return 2.53+1.39*t*t*(3-2*t)
 }
 export function walkingPlace(p,current){
+ if(current?.visit!=null&&dist(p,visits[current.visit][3])<5.5)return current.name
  if(current?.shop&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<7)return current.name
  if(current?.street&&Math.hypot(p[0]-current.walk[0],p[1]-current.walk[1])<8)return current.name
  let t,best=12

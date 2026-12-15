@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const villas=route==='villas'
 const nitidez=route==='nitidez'
 const relieve=route==='relieve'
 const plaza=route==='plaza'
@@ -18,7 +19,51 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(nitidez?[
+const scenes=ratlla||interior||terrers||torreon||norte||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(villas?[
+  ["villa-davalos","Los dos hastiales quedan a distinta profundidad. La pared de la finca deja una entrada central."],
+  ["jardin-davalos","En el jardín se ven los arcos de piedra, los postigos granates y la galería del primer piso."],
+  ["puerta-davalos","El alero del portal y la pérgola verde salvia dan al mismo paseo."],
+  ["local-jimena","La puerta de Jimena queda a la derecha de la villa, libre de mesas."],
+  ["veladores-jimena","Bajo la lona aparecen guirnaldas, mesas y clientes a la hora de comer."],
+  ["local-jota-s","La caseta estacional de l’Almadrava abre el mostrador hacia el paseo."],
+  ["caseta-almadrava","Dos pérgolas y las bombillas rodean el mostrador de madera al lado de la arena."],
+  ["villa-sofia-paseo","Los toldos de color arena y los jarrones con espigas flanquean el paseo de Bernat Artola."],
+  ["local-villa-sofia","La terraza se abre por el lateral de la villa entre las palmeras y el mar."],
+  ["puerta-villa-sofia","Tras el paso entre las terrazas se ve la entrada bajo el emparrado."],
+  ["villa-ana","De la verja del jardín a la entrada de la Biblioteca de la Mar."],
+  ["biblioteca-mar","Los estantes y las mesas de lectura se sitúan en los laterales del porche."],
+  ["prensa-playa","Prensa y helados se juntan frente a Villa María junto a la pasarela de madera."],
+  ["local-kiosco-pizarro-playa","Las revistas quedan en la caseta a rayas, con el expositor a la izquierda."],
+  ["local-gelats-villa-maria","Los helados se despachan en el puesto de al lado. El arcón y los taburetes quedan fuera."],
+  ["casetas-coloma","Desde la arena se reconoce la trasera de las dos casetas."],
+  ["voramar","La planta del hotel se ha girado para ajustarla a sus ocho huellas. Se abre una escalinata a la izquierda."],
+  ["acceso-voramar","Las cristaleras rodean el porche. Detrás asoman los cuerpos escalonados del hotel."],
+  ["escalinata-voramar","Dos escaleras de ocho peldaños rodean la palmera y se unen bajo el alero."],
+  ["porche-voramar","Desde lo alto de la escalera se ve la primera línea de playa."],
+  ["local-terraza-voramar","El rótulo y el borde de la terraza siguen la orientación del hotel."],
+  ["levante-voramar","Los pilares del toldo llegan hasta el lado de levante y dejan un pasillo al mar."],
+  ["via-verde","Las vigas del antiguo ferrocarril apoyan en dos estribos de piedra sobre el cruce."],
+  ["bajo-el-puente","Los dos carriles se ven desde la salida del paso inferior."],
+  ["arco-azahar","Las palmeras y las banderas indican la entrada del camping desde la Pedrera."],
+  ["local-camping-azahar","La recepción queda junto al desvío de acceso, con escalones y bicicletas a la izquierda."],
+  ["local-restaurante-azahar","El restaurante tiene su propio arco y balaustres al otro lado del camino."],
+  ["azahar-terraza","Las mesas ocupan la franja entre la barra y el cierre."],
+  ["piscina-azahar","El bancal de la piscina queda nivelado para que se vea el agua desde el camino."],
+  ["parcelas-azahar","Las parcelas entre los pinos quedan a ambos lados de la entrada interior."],
+  ["pedrera-al-mar","Desde la recepción se divisan las banderas y el arco de salida."],
+  ["termalisme","Los estores del club y los setos del hotel acompañan la calle hacia la rotonda."],
+  ["puertas-palasiet","El nombre del hotel sobre piedra, la verja y la buganvilla dan al lado de montaña."],
+  ["club-patio","Las celosías de madera cierran el patio del club al otro lado de la calle."],
+  ["local-club-palasiet","Una rama blanca bajo el rótulo destaca sobre la fachada de color barro."],
+  ["jardin-palasiet","El pórtico resguarda la puerta del hotel entre las palmeras del jardín."],
+  ["local-el-palasiet","La puerta acristalada se abre bajo el primer balcón."],
+  ["local-natural","La terraza de Natural ocupa el lateral de los jardines."],
+  ["local-clinica-estetica","La franja traslúcida distingue las cristaleras de la clínica."],
+  ["jardin-davalos","Las vigas del hastial, el relieve de la piedra y los marcos aparecen también en Eco.",true],
+  ["escalinata-voramar","En Eco se conservan los balaustres, las jardineras y el desnivel del porche.",true],
+  ["arco-azahar","El acceso de vehículos mantiene el arco, las banderas y las dos palmeras en Eco.",true],
+  ["terraza-natural","En Eco siguen visibles los clientes y los maceteros a la hora de comer.",true]
+]:nitidez?[
   ["local-maui-sup-surf","Fíjate en las letras sobre las tablas de surf y en el número 308.",true],
   ["local-pizzeria-l-etrusquino","Sigue el dibujo de los azulejos y las sillas bajo los soportales.",true],
   ["local-coaliment","Compara las líneas del supermercado y los carteles a altura de calle.",true],
@@ -584,7 +629,7 @@ strong{font:italic 700 29px Georgia;color:#f5ca77;letter-spacing:-.03em;text-tra
 h1{font:500 clamp(25px,3vw,46px) Georgia;letter-spacing:-.03em;margin:0}section{margin:18px 0}
 button,select{background:#1b3034;color:inherit;font:inherit;border:1px solid #526467;border-radius:10px;padding:8px 12px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#f5ca77;color:#172125}button:focus-visible,select:focus-visible,figure:focus-within{outline:2px solid #f5ca77;outline-offset:3px}
-figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:${nitidez?'844/390':'16/9'};--p:44%;max-width:${nitidez?'146vh':'120vh'}}
+figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:${villas?'De Villa Sofía a Palasiet':nitidez?'844/390':'16/9'};--p:44%;max-width:${villas?'De Villa Sofía a Palasiet':nitidez?'146vh':'120vh'}}
 figure>*{position:absolute}img,input{inset:0;width:100%;height:100%;margin:0}
 #old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 input{cursor:ew-resize;opacity:0;touch-action:pan-y}i{left:var(--p);width:2px;background:white;height:100%;transform:translateX(-50%)}
@@ -597,13 +642,13 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
-${nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
+${villas?'De Villa Sofía a Palasiet':nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b id="newLabel">Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0" id="newButton">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

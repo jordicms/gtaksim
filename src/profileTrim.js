@@ -1,3 +1,4 @@
+import {nordTrim} from './nordShops.js'
 import {plazaTrim} from './plazaShops.js'
 import {ribaltaTrim} from './ribaltaShops.js'
 import {hotelTrim} from './hotelShops.js'
@@ -6,7 +7,7 @@ import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -26,7 +27,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(plazaShops.includes(id)){
+ if(nordShops.includes(id)){
+   nordTrim(store,blockAt,depth,width,h)
+ }else if(plazaShops.includes(id)){
    plazaTrim(store,blockAt,depth,width,h)
  }else if(ribaltaShops.includes(id)){
    ribaltaTrim(store,blockAt,depth,width,h)

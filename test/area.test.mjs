@@ -48,8 +48,8 @@ test('Los modelos de la colección exportada coinciden con los del motor',async(
  const glb=await new GLTFLoader().parseAsync(raw.buffer,'')
  const meshes=[]
  glb.scene.traverse(m=>{if(m.isMesh)meshes.push(m)})
- assert.equal(meshes.length,6)
- assert.equal(map.buildings.filter(special).length,19)
+ assert.equal(meshes.length,visits.length)
+ assert.equal(map.buildings.filter(special).length,25)
  meshes.forEach((m,i)=>{
   const g=model(i).geometry
   assert.equal(g.index.count,m.geometry.index.count)

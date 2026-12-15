@@ -70,7 +70,7 @@ export function gardens(scene,props,plants,height,avenue,map,solid){
    palm(x,z,7.8+rng()*1.7);bed(x,z,1.21)
  }
  for(const [x,z,a]of [[-12,9,PI/2],[-5,28,PI],[4.8,27,PI],[-13,-4,PI/2]])put(props.Banco,0xffffff,x,z,-.035,1,1,1,a)
- for(const [x,z]of [[-14,-1692],[-8,-1686],[12,-1681],[21,-1688],[24,-1702],[26,-1716]]){
+ for(const [x,z]of [[-12.49,-1688.95],[6.43,-1680.8],[12,-1681],[21,-1688],[24,-1702],[26,-1716]]){
    palm(x,z,8+rng()*2.6);bed(x,z,1.55)
  }
  for(let j=0;j<5;j++){

@@ -165,6 +165,9 @@ export function elevation(map){
  // the correction to zero well before the lower switchbacks and the CV-147.
  const peak=map.sites?.[21]?.[1]
  const lift=peak&&map.sites[21][0]==='el Bartolo'?730-surface(...peak):0
+ // La malla de 50 m diluye el bancal de la piscina del Azahar. Conservar
+ // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
+ const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
  return desertProfile(map.roads||[],(x,z)=>{
    let h=surface(x,z)
    if(lift&&x< -4880&&z<160){
@@ -176,6 +179,10 @@ export function elevation(map){
    const transition=clamp((inland-380)/510,0,1)
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
-   return grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   if(!azahar||x< -244||x> -146||z< -1919||z> -1826)return value
+   const gap=Math.hypot(Math.max(0,Math.abs(x+195)-20),Math.max(0,Math.abs(z+1873)-17))
+   const t=Math.max(0,1-gap/28)
+   return value+(6.51-value)*t*t*(3-2*t)
  })
 }

@@ -165,7 +165,7 @@ export function coast(view){
  walls(streetFrame({...view,batch:boundary,plan}))
  boundary.flush()
  furniture(frame)
- const [x,z]=[8.67,-1692.49]
- if(typeof document!=='undefined')frame.letter('TERRAZA VORAMAR',[x,z,.225],3.62,5.82,.79,0,'#14676e')
+ const [x,z]=[3.04,-1692.61]
+ if(typeof document!=='undefined')frame.letter('TERRAZA VORAMAR',[x,z,-.294],3.62,5.82,.79,0,'#14676e')
  batch.flush()
 }

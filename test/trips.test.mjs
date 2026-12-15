@@ -11,13 +11,13 @@ map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.filter(t=>!t.shop).length,252)
- assert.equal(trips.filter(t=>t.shop).length,527)
+ assert.equal(trips.filter(t=>!t.shop).length,278)
+ assert.equal(trips.filter(t=>t.shop).length,528)
  assert.equal(tripGroups.Calles.length,66)
  assert.equal(trips[9].id,'impactos')
  assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)
  assert.equal(tripIndex('?vista=inventada'),-1)
- assert.equal(trips.filter(t=>t.visit!=null).length,6)
+ assert.equal(trips.filter(t=>t.visit!=null).length,7)
  for(const [i,t] of trips.entries()){
    assert.equal(tripIndex('?fps&vista='+t.id),i)
    s.start(1);s.crash=1;s.speed=30;s.steer=1

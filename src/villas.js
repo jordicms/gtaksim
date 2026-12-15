@@ -11,10 +11,12 @@ export const walks=[-135.2,-235.4,-398.1,-552.2,-648,-771.6,-883.7,-988.9,-1049.
  -1173.3,-1267,-1392.7,-1495.5,-1566.8,-1651.3]
 const stair=[-99.3,-312,-364,-469,-714,-827.9,-933,-1115,-1312,-1601.3]
 const openings=[...walks,...stair]
+const davalos=z=>z> -680.5&&z< -648.4
+const news=z=>z> -899.4&&z< -865.5
 const terrace=z=>Math.abs(z+528)<13
 const court=z=>z< -701&&z> -840
 const portico=z=>Math.abs(z+364)<10.3||Math.abs(z+827.9)<10.3||Math.abs(z+1601.3)<16.2
-export const lawn=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&
+export const lawn=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
   gates.every(t=>Math.abs(t-z)>5.23)
 export const exit=(z,margin=0)=>openings.some(t=>Math.abs(t-z)<2.33+margin)
 export const shoreWall=z=>4.64+Math.max(0,1.98*(Math.cos(Math.PI*Math.min(1,Math.abs(z+1173.3)/26))+1),
@@ -80,10 +82,10 @@ export function villasPlan(map,obstacles=[]){
  }
  for(let i=1;i<points.length;i++){
    const a=points[i-1],b=points[i],z=(a+b)/2
-   if(!exit(z)&&z> -1665.4&&z< -84&&!terrace(z)){
+   if(!exit(z)&&z> -1665.4&&z< -84&&!terrace(z)&&!news(z)&&!(z> -675&&z< -655)){
      wall('sea',at(a,shoreWall(a)),at(b,shoreWall(b)),.42)
    }
-   if(z< -110&&z> -1656&&!portico(z)&&!court(z)&&!terrace(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
+   if(z< -110&&z> -1656&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
      wall(Math.floor(z/16)%3?'garden':'rail',at(a,-5.27),at(b,-5.27),.23)
    }
  }
@@ -103,7 +105,7 @@ export function villasPlan(map,obstacles=[]){
    if(kind==='tree')place('palm',z,Math.min(x-road(z),-4.12),.51,.51,7.1+rng()*1.7)
  }
  for(let z=-1645;z< -80;z+=19.3){
-   if(exit(z,1)||terrace(z)||portico(z))continue
+   if(exit(z,1)||terrace(z)||portico(z)||news(z)||davalos(z))continue
    place('lamp',z,3.51,.224)
  }
  for(let z=-1650;z< -126;z+=11.47){
@@ -113,9 +115,11 @@ export function villasPlan(map,obstacles=[]){
    if(rng()<.63&&lawn(z+3.42)&&mapped.every(([,p])=>Math.abs(z+3.42-p[1])>2.66))
      place('seat',z+3.42,-3.13,.72,2.06)
  }
+ // Flanquean la explanada de los puestos y la terraza de Dávalos.
+ for(const z of [-896.5,-870.2,-673,-657])place('lamp',z,3.51,.224)
+ for(const z of [-891.8,-877.1,-868.4,-678.4,-653.4])place('palm',z,-4.18,.52,.52,6.91+rng()*1.41)
  // Seasonal installations and features observed on the two promenades.
- for(const [z,d] of [[-151,-3.54],[-954,10.58],[-1418,11.27]])place('hut',z,d,2.66,3.64)
- for(const k of [-1,1])place('terrace',-528,k*4.86,4.58,18.48,1,0)
+ for(const [z,d] of [[-151,-3.54],[-1418,11.27]])place('hut',z,d,2.66,3.64)
  for(const z of [-1156.4,-1190.2])place('candelabra',z,shoreWall(z)-.73,.32)
  for(const z of [-186,-207])for(const d of [23,32])place('post',z,d,.128,.128,1,0)
  for(const z of [-1442,-1448,-1454])place('sail',z,17.4,2.14,5.1,1,-1.34)

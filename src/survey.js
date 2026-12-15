@@ -4,6 +4,7 @@ import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
+import {nordPlan} from './nord.js'
 import {plazaPlan} from './plaza.js'
 import {ribaltaPlan} from './ribalta.js'
 import {eurosolPlan} from './eurosol.js'
@@ -143,16 +144,17 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const summer=summerPlan(map,obstacles,height)
  const eurosol=eurosolPlan(terrers,obstacles,height)
  const ribalta=ribaltaPlan(map,obstacles,eurosol)
+ const nord=nordPlan(map,obstacles,parked,height)
  const plaza=plazaPlan(map,obstacles,eurosol?.surf,height)
  const sports=playingFields(map,obstacles)
  const hotels=lodgingPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)
- const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||villas?.pavement(x,z)||0
+ const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]
    if(z>1100&&z<2840)return coastalYield(terrers.marks,v,pedestrians)
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,hotels,sports,northPavement,yieldDistance}
 }

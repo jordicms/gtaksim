@@ -1,10 +1,9 @@
 import {box,tube,ball} from './art.js'
 import {offset} from './ratlla.js'
-const white='#fbf6e8',blue='#397ca7',teal='#287f85',iron='#425957',wood='#956344'
+const white='#fbf6e8',blue='#397ca7',teal='#287f85',iron='#425957'
 const half=Math.PI/2
 
-// A small striped ticket hut, tied-down dinghies and two facing summer
-// terraces. Everything is built from shared primitives, including Eco.
+// Seasonal huts, canoes and dinghies. Everything is built from shared primitives, including Eco.
 export function summer({local,letter,shadow,plants,plan},kind,p){
  const draw=(...args)=>local(p,...args)
  const b=(...args)=>draw(box,...args)
@@ -37,39 +36,6 @@ export function summer({local,letter,shadow,plants,plan},kind,p){
      for(let j=0;j<7;j++)b(white,-1.37,0,1.56+j*.061,.046,.039,.84)
    }
    shade(4.51,5.16)
- }else if(kind==='terrace'){
-   const side=Math.sign(p[0]-plan.road(p[1]))
-   const panel=side>0?'#ead5b1':'#c47e51'
-   for(let j=0;j<48;j++)b(j%3?'#ae815a':'#aa7b51',0,-9.02+j*.383,.048,4.55,.118,.374)
-   for(let j=0;j<=4;j++){
-     const z=-9.08+j*4.54
-     for(const s of [-1,1])rod(wood,2.17*s,z,1.61,.083,3.112)
-     b(iron,0,z,3.119,4.59,.131,.12)
-   }
-   for(let j=0;j<44;j++){
-     const z=-9.105+j*.424
-     b(panel,0,z,3.238,4.89,.093,.43,0,0,side*.065)
-     b(j%2?white:panel,-2.433*side,z,2.964,.066,.288,.427)
-     rod(j%3?wood:'#b1845a',2.219*side,z,1.053,.168,1.921)
-   }
-   for(let j=-2;j<=2;j++){
-     const z=3.46*j
-     rod('#e3d2b1',-.15*side,z,.857,.654,.07)
-     rod(iron,-.15*side,z,.488,.067,.742)
-     for(const k of [-1,1]){
-       b(teal,-.15*side,z+k*.968,.559,.676,.16,.568)
-       b(wood,-.15*side,z+k*.968,.342,.54,.331,.442)
-       b(teal,-.15*side,z+k*1.221,.812,.656,.573,.082)
-     }
-     rod('#ca774c',-.15*side,z,.992,.085,.224)
-     draw(plants.Flor,white,-.15*side,z,1.084,.34,.368,.328)
-   }
-   for(const k of [-1,1]){
-     rod(white,-1.69*side,8.35*k,.519,.41,.812)
-     draw(plants.Seto,'#91aa6e',-1.69*side,8.35*k,1.21,.966,1.115,1.14)
-   }
-   sign(side>0?'TERRASSA':'VILLA SOFÍA',0,9.24,2.895,3.53,.563,0,side>0?teal:'#97472e')
-   shade(7.21,21.46)
  }else if(kind==='post'){
    rod(white,0,0,1.265,.065,2.66)
    if(p[0]-plan.road(p[1])<24){

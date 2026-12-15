@@ -31,7 +31,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture,canvas}),actors=crowd(scene,height,models,map.street?.pavement||footHeight(map,height))
+ const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
+ const footSurface=map.street?.pavement||footHeight(map,height)
+ const actors=crowd(scene,height,models,footSurface)
  const aircraft=map.airfield?aircraftView(scene,height):null
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
@@ -120,7 +122,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.stream.update(...p,range>300,s.time,highFlight)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
-   const pavement=s.foot&&!flying&&!s.photos.lens?map.street?.pavement:null
+   const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
    const ground=height(...p)+(pavement?.(p)||0)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)

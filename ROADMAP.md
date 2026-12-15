@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [527 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [528 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua, arena y [materiales fotográficos](MATERIALES.md). | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,12 +23,20 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent y el Senillar. Queda ampliar los alzados a medida en las villas del norte y en las calles del casco con más establecimientos pendientes.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera y Palasiet. Queda ampliar los alzados a medida en Pinarlandia y en las calles del casco con más establecimientos pendientes.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 29 · Las villas, el Voramar y la Pedrera · 15 de diciembre de 2026
+
+- [De Villa Sofía a la Pedrera](README.md#de-villa-sofía-a-la-pedrera) suma 26 vistas a pie. El juego distingue ahora 528 locales y servicios, con 209 alzados propios y 257 puntos de calle documentados. Se conservan los nombres anteriores de Jimena y del puesto de l’Almadrava en el buscador.
+- Villa Dávalos y el hotel Voramar siguen catorce volúmenes del Catastro. El doble acceso del hotel tiene dos escaleras de ocho peldaños y un rellano transitable alrededor de la palmera. La cámara sigue la altura del pavimento. El modelo para Blender incluye los siete edificios singulares.
+- La zona incorpora 67 mesas, 275 plazas de clientes por turnos, doce sombrillas, catorce caravanas y una tienda de campaña. Se distinguen los accesos del camping y del restaurante Azahar, los dos frentes de Termalisme y las dos casetas de Pilar Coloma. Los tramos largos de muro y el bancal de la piscina dejan libres los accesos.
+- **Brisa-Villas.html** permite comparar 43 vistas sin conexión.
+- Pasan las 352 pruebas, las repeticiones de conducción y las quince comprobaciones de Chrome. Se han verificado las 86 imágenes y los enlaces de la comparación sin conexión. La guía incluye 806 destinos.
 
 ## Iteración 28 · Nitidez en móvil y escaparates · 15 de diciembre de 2026
 

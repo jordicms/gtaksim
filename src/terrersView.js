@@ -11,6 +11,7 @@ import {sportView} from './sportView.js'
 import {hotelView} from './hotelView.js'
 import {hotelGardens} from './hotelGardens.js'
 import {eurosolView} from './eurosolView.js'
+import {nordView} from './nordView.js'
 import {plazaView} from './plazaView.js'
 import {ribaltaGardens} from './ribaltaGardens.js'
 import {ribaltaBlocks} from './ribaltaBlocks.js'
@@ -159,6 +160,8 @@ export function terrersView(view){
    hotelGardens(courtyard)
    hotelView(courtyard)
  }
+ const nord=(map.street||map.inland)?.nord
+ if(nord)nordView({...frame,plan:nord})
  const plaza=(map.street||map.inland)?.plaza
  if(plaza)plazaView({...frame,plan:plaza})
  const ribalta=(map.street||map.inland)?.ribalta

@@ -2,6 +2,7 @@ import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,openCourt} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
+import {nordFinish} from './nordFinish.js'
 import {plazaFinish} from './plazaFinish.js'
 import {ribaltaFinish} from './ribaltaFinish.js'
 import {hotelFinish} from './hotelBlocks.js'
@@ -149,7 +150,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.foot=block.base;block.overhang=true
      return block
    }
-   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)
+   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)
    if(hotel){
      block.hotel=hotel
      block.h=Math.max(h,hotel.minimum||0)

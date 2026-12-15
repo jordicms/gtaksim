@@ -208,7 +208,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 174, 164, 175 y 14 destinos. El [directorio de los 527 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 175, 164, 175 y 14 destinos. El [directorio de los 528 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -233,9 +233,19 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 236 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 200 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 257 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 209 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### De Villa Sofía a la Pedrera
+
+En **J → Costa** busca **Toldos de Villa Sofía**, **Jardín de Villa Dávalos**, **Prensa y helados** o **El porche del Voramar**. En **T → Villa Dávalos** puedes acercarte al mirador por el jardín. Prueba también con `Vistamar`, `Jimena` o `Jotas` en la búsqueda de **Todos**.
+
+- Recorre las dos terrazas de Villa Sofía y sigue hacia los arcos de Jimena. A la altura de Villa Ana encontrarás libros junto al porche y, frente a Villa María, los dos quioscos junto al paso hacia la arena.
+- En el Voramar, sube por una de las escaleras, cruza el rellano por detrás de la palmera y baja por la otra escalera. Con **Desde el porche del Voramar** empiezas arriba, mirando al mar.
+- Bajo la Vía Verde, el desvío de la Pedrera lleva a la entrada del Azahar. Cruza el arco hacia las parcelas y la piscina. En Termalisme, el Club está frente al jardín del hotel Palasiet.
+
+En las [referencias del tramo](COMERCIOS.md#de-villa-sofía-a-la-pedrera) puedes consultar las fuentes y las fechas. Los horarios de ocupación, las alturas, los jardines y el mobiliario son recreaciones. El archivo local **Brisa-Villas.html** compara 43 pares de imágenes. La opción `villas` de `scripts/comparar.mjs` usa las mismas posiciones de cámara en ambas ediciones.
 
 ### Las terrazas del Torreón y el Senillar
 
@@ -324,7 +334,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **779 destinos**. En **Todos** aparecen las 186 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 527 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **806 destinos**. En **Todos** aparecen las 212 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 528 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -508,6 +518,32 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Paso del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=paso-torreon) | En coche · Cebra y plazas en batería |
 | ↗ | [Pasarela de Ferrandis](https://jordicms.github.io/gtaksim/index.html?vista=acceso-torreon) | A pie · Camino del mar desde el paso de cebra |
 | ↗ | [Fin de la avenida](https://jordicms.github.io/gtaksim/index.html?vista=fin-avenida) | En coche · Último tramo y rotonda de Farcha |
+| ↗ | [Villa Dávalos](https://jordicms.github.io/gtaksim/index.html?vista=villa-davalos) | A pie · Arcos, postigos y mirador de Bernat Artola |
+| ↗ | [Toldos de Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=villa-sofia-paseo) | A pie · De Bernat Artola hacia Villa Dávalos |
+| ↗ | [Acceso a Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=puerta-villa-sofia) | A pie · Entre el salón y el paseo, bajo las palmeras |
+| ↗ | [Jardín de Villa Dávalos](https://jordicms.github.io/gtaksim/index.html?vista=jardin-davalos) | A pie · Los postigos granates y los arcos de piedra |
+| ↗ | [Bajo las lonas de Jimena](https://jordicms.github.io/gtaksim/index.html?vista=veladores-jimena) | A pie · Desde la terraza hacia la casa de verano |
+| ↗ | [La terraza de Jimena](https://jordicms.github.io/gtaksim/index.html?vista=puerta-davalos) | A pie · El lado de Bernat Artola |
+| ↗ | [Terraza de l’Almadrava](https://jordicms.github.io/gtaksim/index.html?vista=caseta-almadrava) | A pie · Pasarela y mesas junto al agua |
+| ↗ | [Biblioteca de la Mar](https://jordicms.github.io/gtaksim/index.html?vista=biblioteca-mar) | A pie · Libros junto a las columnas de Villa Ana |
+| ↗ | [Prensa y helados](https://jordicms.github.io/gtaksim/index.html?vista=prensa-playa) | A pie · Frente a Villa María, al cruzar el paseo |
+| ↗ | [De la arena al paseo](https://jordicms.github.io/gtaksim/index.html?vista=casetas-coloma) | A pie · Vuelta a Pilar Coloma desde los dos puestos |
+| ↗ | [El porche del Voramar](https://jordicms.github.io/gtaksim/index.html?vista=escalinata-voramar) | A pie · Los balaustres rodean la palmera |
+| ↗ | [Acceso al Voramar](https://jordicms.github.io/gtaksim/index.html?vista=acceso-voramar) | A pie · La entrada junto al cruce de la explanada |
+| ↗ | [Desde el porche del Voramar](https://jordicms.github.io/gtaksim/index.html?vista=porche-voramar) | A pie · Vista hacia la playa desde el rellano de la escalera |
+| ↗ | [Galerías al mar](https://jordicms.github.io/gtaksim/index.html?vista=levante-voramar) | A pie · Terraza y habitaciones sobre la orilla |
+| ↗ | [El puente de la Vía Verde](https://jordicms.github.io/gtaksim/index.html?vista=via-verde) | A pie · El antiguo trazado ferroviario en la salida de Benicàssim |
+| ↗ | [Camino de la Pedrera](https://jordicms.github.io/gtaksim/index.html?vista=bajo-el-puente) | A pie · El cruce junto a la Vía Verde |
+| ↗ | [El arco del Azahar](https://jordicms.github.io/gtaksim/index.html?vista=arco-azahar) | A pie · El acceso a las parcelas tras el desvío de la Pedrera |
+| ↗ | [Terraza en el Azahar](https://jordicms.github.io/gtaksim/index.html?vista=azahar-terraza) | A pie · El arco y la balaustrada del bar |
+| ↗ | [La piscina del Azahar](https://jordicms.github.io/gtaksim/index.html?vista=piscina-azahar) | A pie · Bajo los pinos del camino interior |
+| ↗ | [Las parcelas de la Pedrera](https://jordicms.github.io/gtaksim/index.html?vista=parcelas-azahar) | A pie · Caravanas y tiendas entre pinos |
+| ↗ | [La Pedrera hacia la playa](https://jordicms.github.io/gtaksim/index.html?vista=pedrera-al-mar) | A pie · Las banderas y la salida a Voramar |
+| ↗ | [Carrer del Termalisme](https://jordicms.github.io/gtaksim/index.html?vista=termalisme) | A pie · Ventanas del Club y muro del jardín del hotel |
+| ↗ | [Puertas de Palasiet](https://jordicms.github.io/gtaksim/index.html?vista=puertas-palasiet) | A pie · La verja abierta y la piedra bajo las buganvillas |
+| ↗ | [Patio del Club Palasiet](https://jordicms.github.io/gtaksim/index.html?vista=club-patio) | A pie · La entrada de color barro frente al hotel |
+| ↗ | [Jardín del hotel](https://jordicms.github.io/gtaksim/index.html?vista=jardin-palasiet) | A pie · El pórtico bajo los balcones |
+| ↗ | [Terraza de Natural](https://jordicms.github.io/gtaksim/index.html?vista=terraza-natural) | A pie · La mesa bajo el arbolado de Palasiet |
 | ↗ | [Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=bernat-artola) | A pie · Del Torreón al quiosco de helados |
 | ↗ | [Villa El Barco](https://jordicms.github.io/gtaksim/index.html?vista=villa-barco) | A pie · La entrada entre palmeras |
 | ↗ | [Terrazas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=canyis) | A pie · El pasillo de los toldos de verano |
@@ -565,7 +601,7 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red, el reintento, el desvío en Santa Àgueda y la recuperación de la ruta después de reparar. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
 - **Comparación de tráfico**. `npm run dispositivo` mide la web en Alta y el HTML sin conexión en Eco y en vista cenital. Usa Chrome y el reloj real. `-- --breve` comprueba solo los controles y las interrupciones. Con `-- --alta --eco --repetir` hace dos pruebas por calidad con el orden invertido. `BRISA_CAPTURAS` indica dónde guardar los informes y las capturas.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 49 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 181 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
 - **Terrazas del centro**. `npm run noches` usa los controles de escritorio y táctiles en Chrome, con la versión web y la copia sin conexión.
@@ -812,7 +848,7 @@ Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye l
 ## Recorrido recomendado
 
 1. Pulsa **T** y elige Villa Elisa. Camina por Pilar Coloma con las flechas o WASD. Mantén Mayús para correr y arrastra el ratón para mirar hacia las villas o el mar.
-2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
+2. Desde el mismo menú puedes saltar al Torreón, Villa El Barco, Villa Ana, Villa Dávalos, el hotel Voramar y la iglesia de Sant Tomàs. Pulsa **R** para recuperar el coche. Las visitas inician un paseo libre a las 10:55.
 3. Pulsa **M** para elegir entre 26 destinos. Prueba Heliòpolis, Montornés, la Parreta, el Refugi, Les Palmes, la carretera del Desert y el Bartolo. El GPS termina en una vía conectada al circuito de conducción. En las Agulles el acceso queda a unos 426 m del punto de interés.
 
 ## Carretera del Desert
@@ -848,7 +884,7 @@ El área de juego abarca la envolvente del término de Benicàssim. El contorno 
 | Capa | Datos y límites |
 |---|---|
 | Calles | 3.650 elementos de vía con un margen de 85 m alrededor del municipio. 1.675 admiten tráfico en el grafo y 1.975 se dibujan como vías peatonales, caminos o accesos restringidos. Un elemento puede ser sólo parte de una calle. |
-| Edificación | 4.082 referencias del Catastro con 22.760 volúmenes jugables y 2.494 piscinas. Un edificio puede tener varios volúmenes. Se excluye un volumen en la torre. Los seis modelos singulares sustituyen además 19 volúmenes gráficos, cuyas colisiones se conservan. |
+| Edificación | 4.082 referencias del Catastro con 22.760 volúmenes jugables y 2.494 piscinas. Un edificio puede tener varios volúmenes. Se excluye un volumen en la torre. Los siete modelos singulares sustituyen además 25 volúmenes gráficos, cuyas colisiones se conservan. |
 | Parcelas | 6.488 contornos de la capa CP. La selección de 2.869 patios o jardines se basa en tamaño, edificación y presencia de piscinas. Las 13.368 secciones de borde estimadas son segmentos cortos de decoración. La parcela determina la alineación. Las entradas, la altura, la vegetación y el tipo de cerramiento son supuestos artísticos. |
 | Espacio público | 648 polígonos de usos y superficies, 778 líneas de barrera y 398 puntos de mobiliario, árboles y señalización. Se filtran solapamientos, se omiten elementos de las zonas manuales y se simplifican las formas. |
 | Pasos | De 687 nodos OSM etiquetados como cruce se seleccionan 563 para marcas generales sobre calzada. Se pintan aparte seis cruces de Ferrandis Salvador con lógica peatonal. Un nodo no acredita por sí solo el tipo de pintura. |
@@ -863,7 +899,7 @@ Las vistas de calle consultadas entre la 0.9 y esta edición tienen fechas de ca
 
 ### Modelos, datos y edición
 
-- **assets/Monumentos.glb** contiene seis objetos editables con colores por vértice, separados por edificio y alineados para inspección en Blender. Incluye la iglesia de la 0.11. Para obtener el archivo nativo se incluye el generador de Blender. La exportación nativa quedó pendiente por un fallo al detectar Metal en el equipo de compilación.
+- **assets/Monumentos.glb** contiene siete objetos editables con colores por vértice, separados por edificio y alineados para inspección en Blender. Incluye la iglesia de la 0.11, el nuevo hotel Voramar y Villa Dávalos. Para obtener el archivo nativo se incluye el generador de Blender. La exportación nativa quedó pendiente por un fallo al detectar Metal en el equipo de compilación.
 - El motor construye esas mismas mallas con `src/landmarks.js`. Las posiciones y giros están en `src/visits.js`. La compilación regenera el GLB con `scripts/monuments.mjs`. Los cambios manuales en el .blend deben incorporarse expresamente al motor. Conserva tus ediciones en otra copia antes de ejecutar `blender -b --factory-startup --python scripts/monumentos.py`.
 - **data/region.json** conserva la extracción local de la [Comunitat Valenciana de Geofabrik](https://download.geofabrik.de/europe/spain/valencia.html), relación OSM 344591. Para sustituirla, instala osmium y shapely 2 y usa `python3 scripts/region.py ruta/valencia-latest.osm.pbf`. La red se extrae de esa base. El fichero histórico `data/atlas.json` aporta el relieve y la base de puntos y costa. Cartografia.html corresponde a ese flujo anterior.
 - `npm run map` regenera el mapa y ambas versiones del juego a partir de los datos incluidos. El importador admite los archivos [BU](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.BU.12028.zip) y [CP](https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.CP.12028.zip) de 21 de agosto de 2026. Si cambian las huellas o los ejes, revisa las excepciones de los monumentos, la sección manual y las pruebas antes de publicar.
@@ -919,7 +955,7 @@ Para ver los cambios al jugar, sal desde Els Terrers por Ferrandis Salvador. Pul
 
 Abre http://127.0.0.1:5198/?fps para ver la cola, los sectores por nivel, el worker, la textura, las descargas, los aciertos de caché y los fallos de lectura. El panel de diagnóstico es opcional. Para probar la edición autónoma con las mismas métricas abre http://127.0.0.1:5198/autonomo?fps.
 
-El mapa de la 0.11 dispone de 442 sectores con paquetes de detalles de fachada. Las coordenadas, la red y las colisiones están disponibles al inicio. Las mallas del terreno, la decoración de parcela y los seis modelos se crean y retiran según la posición. Asfalto, marcas, parte de la vegetación y elementos del paseo usan geometría preparada al inicio y descarte por distancia.
+El mapa de la 0.11 dispone de 442 sectores con paquetes de detalles de fachada. Las coordenadas, la red y las colisiones están disponibles al inicio. Las mallas del terreno, la decoración de parcela y los siete modelos se crean y retiran según la posición. Asfalto, marcas, parte de la vegetación y elementos del paseo usan geometría preparada al inicio y descarte por distancia.
 
 | Distancia en metros | Alta | Eco |
 |---|---:|---:|

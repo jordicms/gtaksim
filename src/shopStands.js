@@ -41,9 +41,10 @@ export function shopMap(map){
 // Low freestanding premises missing from the building extract. The local
 // origin is the centre of the public counter. Sizes are artistic estimates.
 export const counters={
- 'jimena':[-61.8,-668.2,1.54,8.5,4.8],
- 'jota-s':[-46.1,-661.7,-1.6,6.4,4],
- 'kiosco-pizarro-playa':[-53.8,-956.4,1.67,4.4,3.8],
+ 'jimena':[-67.36,-672.72,1.604,7.77,3.98],
+ 'jota-s':[-48.36,-665.85,-1.537,5.98,3.43],
+ 'kiosco-pizarro-playa':[-47.2,-879.16,-1.461,4.1,2.4],
+ 'gelats-villa-maria':[-47.76,-873.92,-1.461,4.07,2.48],
  'mares-benicassim':[maresFront[0],maresFront[1],Math.PI-maresFront[2],...maresFront.slice(3)],
  'gorilla-box-benicassim':[...sites.box.slice(0,2),Math.PI-sites.box[2],9,5.3],
  'columbretes':[172.99,2916.11,1.01154,5,4],
@@ -64,7 +65,7 @@ export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>{
 // building or an invented storefront on the next parcel.
 export const terraceSigns={
  'villa-sofia':{p:[-56.06,-518.76],walk:[-52.49,-513.68],width:3.53},
- 'terraza-voramar':{p:[8.67,-1692.49],walk:[8.24,-1685.49],width:5.82}
+ 'terraza-voramar':{p:[3.04,-1692.61],walk:[1.09,-1686.16],width:5.82}
 }
 
 // The same offsets place both the furniture and its solid outline. A

@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {voramar} from './voramar.js'
+import {davalos} from './davalos.js'
 import {visits} from './visits.js'
 import {random} from './geo.js'
 const PI=Math.PI, cream='#f7e9ca',milk='#fff8e9',ochre='#d89961',tile='#b55335',iron='#293f43',glass='#244352',sky='#74969b',wood='#714334',stone='#c8ad87'
@@ -135,29 +137,9 @@ export function model(id,liveClock=false){
   }
   for(let i=0;i<4;i++)b(stone,0,.07+i*.13,11.66-i*.34,7,.14,.46)
  }else if(id===4){
-  b(milk,0,6.46,-5,18.3,13.1,32);b(cream,0,3.29,-18.5,19,6.64,13)
-  for(let j=0;j<4;j++){
-   let y=j*3.2
-   for(let i=-2;i<=2;i++)windowAt(i*3.44,y+1.55,11.04,2.61,2.52)
-   for(let k=-4;k<=4;k++)for(let s of [-1,1]){
-    b(glass,9.17*s,y+1.59,k*3.35-4,.16,2.4,2.55)
-    b(cream,9.3*s,y+1.59,k*3.35-4,.14,2.4,.08)
-   }
-   b(milk,0,y+.04,12.35,20,.26,3.1)
-   if(j)rail(0,y+.16,13.8,20)
-   for(const s of [-1,1]){
-    b(milk,s*10.13,y,-5,2.28,.25,32)
-    b('#628287',s*11.16,y+.58,-5,.083,.9,32)
-    b(milk,s*11.16,y+1.1,-5,.086,.084,32)
-   }
-  }
-  b(cream,0,13,-5,22,.45,38);b(milk,-3,14.4,-5,7,3,7)
-  b('#f7efe0',0,3.15,16,22,.33,9.55)
-  for(let i=-4;i<=4;i++)column(i*2.55,20,3.16,0,.105)
-  b('#14676e',0,3.61,20.72,22,.8,.15)
-  for(let j=-3;j<=3;j++){
-   cyl(wood,j*2.8,.47,17,.084,.95);cyl(cream,j*2.8,.95,17,.7,.089)
-  }
+  voramar({b,rail,roof,column,windowAt,milk,stone,tile,wood,iron,glass,sky})
+ }else if(id===6){
+  davalos({b,cyl,put,T,arch,rail,roof,milk,stone,tile,wood,iron,glass,sky})
  }else{
   const brick='#cf9065',trim='#eac49f',slate='#234f86'
   b(brick,0,5.22,0,16.3,10.65,24.5)

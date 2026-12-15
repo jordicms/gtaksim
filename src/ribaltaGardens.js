@@ -49,8 +49,9 @@ export function fixture(view,item){
    b(c,0,0,h*.489,w,h*.979,d)
    b(white,0,0,h,w+.095,.091,d+.098)
    if(kind==='stone'){
-     for(let j=1;j<5;j++)r('#a88768',0,0,j*h*.197,d+.008,.016,w+.019)
-     for(let j=1;j<17;j++)r(sand,(j/17-.5)*d,0,h*.488,.021,h*.963,w+.027)
+     const thickness=Math.min(w,d)
+     for(let j=1;j<5;j++)r('#a88768',0,0,j*h*.197,span+.008,.016,thickness+.019)
+     for(let j=1;j<17;j++)r(sand,(j/17-.5)*span,0,h*.488,.021,h*.963,thickness+.027)
    }
  }else if(kind==='latticeWall'){
    b(stone,0,0,.457,w,.919,d)
