@@ -208,7 +208,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 175, 164, 175 y 14 destinos. El [directorio de los 528 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 177, 165, 178 y 14 destinos. El [directorio de los 534 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -233,9 +233,19 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 257 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 209 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 294 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 236 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### De Vilamar a Pinarlandia
+
+En **J → Costa** abre **El pasaje de los bajos** y camina entre las dos barandillas rojas. Al salir, encontrarás la heladería a un lado y las mesas altas del Bierzo al otro. Al cruzar la calle puedes entrar a la galería por los portillos. El portón de la rampa queda cerrado. En **J → Todos** prueba con **Kassimrent**, **Princicasim** y **Cafetería Churrería Benicasim**.
+
+**Escalones del Vista Alegre** lleva al jardín del hotel. Sube entre las barandillas blancas hasta la puerta. El comedor acristalado de Selma queda en la acera opuesta. **Columpios de Vilamar** sitúa al jugador en el parque frente al bar y la farmacia. El consultorio figura cerrado en la información municipal.
+
+En **La piscina de Bonterra** puedes caminar desde las tumbonas hasta la zona de mesas. Los vasos y el edificio de recepción ocupan lugares distintos. Para comparar las entradas del supermercado, busca **Mercadona por Barcelona** y **Mercadona Gran Avinguda**. Las casas de Sardana y Barcelona, 41 conservan sus garajes aunque el directorio incluya una empresa en la dirección.
+
+Las [referencias de Vilamar y Pinarlandia](COMERCIOS.md#de-vilamar-a-pinarlandia) indican qué se ve en la calle y qué se ha deducido de otras fuentes. Los horarios de ocupación, las medidas de los patios, las plantas, los colores y el mobiliario son recreaciones. **Brisa-Pinar.html** reúne 54 comparaciones del juego con la versión anterior.
 
 ### De Villa Sofía a la Pedrera
 
@@ -334,7 +344,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **806 destinos**. En **Todos** aparecen las 212 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 528 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **840 destinos**. En **Todos** aparecen las 240 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 534 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -544,6 +554,34 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Patio del Club Palasiet](https://jordicms.github.io/gtaksim/index.html?vista=club-patio) | A pie · La entrada de color barro frente al hotel |
 | ↗ | [Jardín del hotel](https://jordicms.github.io/gtaksim/index.html?vista=jardin-palasiet) | A pie · El pórtico bajo los balcones |
 | ↗ | [Terraza de Natural](https://jordicms.github.io/gtaksim/index.html?vista=terraza-natural) | A pie · La mesa bajo el arbolado de Palasiet |
+| ↗ | [Paso de Bisbe Serra](https://jordicms.github.io/gtaksim/index.html?vista=paso-bisbe-serra) | A pie · De las barandillas rojas a la rampa de teja |
+| ↗ | [La heladería del paso](https://jordicms.github.io/gtaksim/index.html?vista=heladeria-paso) | A pie · La bandera de Ángelo y las bicicletas junto al cruce |
+| ↗ | [Las bicis de Bisbe Serra](https://jordicms.github.io/gtaksim/index.html?vista=bicis-serra) | A pie · Las persianas de Kassimrent y la tienda contigua |
+| ↗ | [La fruta del súper](https://jordicms.github.io/gtaksim/index.html?vista=fruta-princi) | A pie · Los toldos y los puestos de Princicasim |
+| ↗ | [Paellas para llevar](https://jordicms.github.io/gtaksim/index.html?vista=casa-arroz) | A pie · Los azulejos y la ventanilla junto al supermercado |
+| ↗ | [La lona del Mesón](https://jordicms.github.io/gtaksim/index.html?vista=toldo-meson) | A pie · Comedor de madera al extremo del paseo |
+| ↗ | [Mesas altas del Bierzo](https://jordicms.github.io/gtaksim/index.html?vista=altas-bierzo) | A pie · La terraza detrás de las plazas en batería |
+| ↗ | [El portillo de Pinarlandia](https://jordicms.github.io/gtaksim/index.html?vista=portillo-pinarlandia) | A pie · De la acera al toldo entre las jardineras |
+| ↗ | [Las luces de la trattoria](https://jordicms.github.io/gtaksim/index.html?vista=trattoria-serra) | A pie · Entre guirnaldas y barandillas al anochecer |
+| ↗ | [La rampa de Pinarlandia](https://jordicms.github.io/gtaksim/index.html?vista=rampa-pinarlandia) | A pie · El porche y el azulejo entre las dos terrazas |
+| ↗ | [Churros junto a la galería](https://jordicms.github.io/gtaksim/index.html?vista=churros-pinarlandia) | A pie · Desayuno en el patio de la pizzería |
+| ↗ | [El jardín de Los Pinos](https://jordicms.github.io/gtaksim/index.html?vista=balaustres-pinos) | A pie · Entre las palmeras hasta el mirador de la villa |
+| ↗ | [Escalones del Vista Alegre](https://jordicms.github.io/gtaksim/index.html?vista=escalones-vista) | A pie · La entrada entre las dos líneas de balcones |
+| ↗ | [La verja de Selma](https://jordicms.github.io/gtaksim/index.html?vista=verja-selma) | A pie · El comedor desde el extremo del jardín |
+| ↗ | [Pinos de Vilamar](https://jordicms.github.io/gtaksim/index.html?vista=parque-vilamar) | A pie · El bar frente a los bancos del parque |
+| ↗ | [El porche de las paellas](https://jordicms.github.io/gtaksim/index.html?vista=porche-paellas) | A pie · Mesas al abrigo del toldo ocre |
+| ↗ | [Parada de Vilamar](https://jordicms.github.io/gtaksim/index.html?vista=parada-vilamar) | A pie · El parque de pinos detrás de la marquesina |
+| ↗ | [La esquina de la farmacia](https://jordicms.github.io/gtaksim/index.html?vista=farmacia-parque) | A pie · Del parque a la puerta de la avenida |
+| ↗ | [La entrada de Bonterra](https://jordicms.github.io/gtaksim/index.html?vista=bonterra-rotonda) | A pie · Las banderas y el seto al lado de la rotonda |
+| ↗ | [Las mesas junto al agua](https://jordicms.github.io/gtaksim/index.html?vista=bonterra-verano) | A pie · Café y sombrillas junto a la piscina de Bonterra |
+| ↗ | [La celosía del camping](https://jordicms.github.io/gtaksim/index.html?vista=celosia-bonterra) | A pie · Entre Colòmbia y los bungalós de la avenida |
+| ↗ | [Mercadona por Barcelona](https://jordicms.github.io/gtaksim/index.html?vista=mercadona-barcelona) | A pie · La segunda puerta frente al camping |
+| ↗ | [Los pórticos de Lidl](https://jordicms.github.io/gtaksim/index.html?vista=porticos-lidl) | A pie · Plazas cubiertas entre el restaurante y la tienda |
+| ↗ | [Terraza del aparcamiento](https://jordicms.github.io/gtaksim/index.html?vista=terraza-burger) | A pie · Mesas de madera entre las dos filas de plazas |
+| ↗ | [Pérgola de Merca Euro](https://jordicms.github.io/gtaksim/index.html?vista=pergola-euro) | A pie · El rótulo y la rampa del Pont de Ferro |
+| ↗ | [Columpios de Vilamar](https://jordicms.github.io/gtaksim/index.html?vista=juegos-vilamar) | A pie · La zona de juegos entre los pinos y las casas |
+| ↗ | [La piscina de Bonterra](https://jordicms.github.io/gtaksim/index.html?vista=agua-bonterra) | A pie · Desde las tumbonas hasta el restaurante |
+| ↗ | [El pasaje de los bajos](https://jordicms.github.io/gtaksim/index.html?vista=pasaje-bisbe) | A pie · Salida a la galería desde las barandillas rojas |
 | ↗ | [Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=bernat-artola) | A pie · Del Torreón al quiosco de helados |
 | ↗ | [Villa El Barco](https://jordicms.github.io/gtaksim/index.html?vista=villa-barco) | A pie · La entrada entre palmeras |
 | ↗ | [Terrazas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=canyis) | A pie · El pasillo de los toldos de verano |
@@ -601,7 +639,7 @@ La web descarga `rapier.gz` al abrir esta prueba o al activar los contactos expe
 - **Navegador**. Tras `npm run pages`, arranca `node scripts/serve.mjs` y lanza `npm run navegador` en otra terminal. Usa Chrome instalado, un perfil temporal y Node nativo del equipo. Para indicar otro ejecutable de Chromium, define `BRISA_CHROME`. Se miden intervalos entre fotogramas, memoria de JavaScript y almacenamiento de búferes en la ida y vuelta al Desert. Puedes abrir la [fila de 16 coches en marcha](https://jordicms.github.io/gtaksim/index.html?vista=impactos&prueba=trafico&caso=libre&flota=16&fila=marcha&fps) y cambiar a `fila=parada` o `flota=5`.
 - **Tráfico en paseo libre**. `npm run circulacion` comprueba la avería con prioridad de paso, el regreso al carril, el aviso al taller, la activación y desactivación de Rapier, un choque y una reparación. Comprueba el arranque sin descargar Rapier, el fallo de red, el reintento, el desvío en Santa Àgueda y la recuperación de la ruta después de reparar. Utiliza Chrome en la web con teclado y en el HTML autónomo con táctil emulado. Admite `BRISA_URL`, `BRISA_CAPTURAS` y `BRISA_TACTIL_WEB=1`.
 - **Comparación de tráfico**. `npm run dispositivo` mide la web en Alta y el HTML sin conexión en Eco y en vista cenital. Usa Chrome y el reloj real. `-- --breve` comprueba solo los controles y las interrupciones. Con `-- --alta --eco --repetir` hace dos pruebas por calidad con el orden invertido. `BRISA_CAPTURAS` indica dónde guardar los informes y las capturas.
-- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 181 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
+- **Recorrido visual**. Con el servidor en marcha, `npm run recorrido` abre 209 vistas de costa entre la Ratlla y el hotel Voramar, en la web y en `Brisa.html` sin red. Prueba teclado y táctil emulado, la carga diferida de Rapier, el acelerador, Doble, Tramo y las dos formas de reparar. Define `BRISA_CAPTURAS` con una carpeta para guardar las vistas. `BRISA_URL` cambia la base de la prueba web. Consulta [las mediciones y sus límites](ROADMAP.md).
 - **Centro, montaña y luz**. `npm run interior` recorre los tres filtros, el retorno a Sant Tomàs, los cambios de hora y calidad y las cámaras a pie y en coche. Prueba teclado en la web, táctil emulado sin conexión y la cima con la variante de terrazas. Detecta errores de WebGL y de carga de sectores. Admite las mismas variables de entorno que `recorrido`.
 - **Carretera despejada**. `npm run conduccion` maneja los cuatro coches por los ocho ejes del interior en ambos sentidos y por seis calles del centro en el sentido permitido. Usa el acelerador y la dirección desde el inicio hasta la meta. Desactiva la aparición de tráfico aleatorio, conserva los obstáculos y comprueba la trayectoria y los cuatro apoyos cada seis pasos. Los 88 recorridos se incluyen en `npm run pages`.
 - **Terrazas del centro**. `npm run noches` usa los controles de escritorio y táctiles en Chrome, con la versión web y la copia sin conexión.

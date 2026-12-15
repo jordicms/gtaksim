@@ -56,6 +56,15 @@ export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orc
 export const hotelShops=['forn-garcia','farmacia-m-luz-guimera','lopera','art-on-you',
  'hotel-montreal','les-barraques','hotel-bersoca','consum-gimeno-tomas','intelier-orange',
  'dinamedia','serviverd','mas-dels-frares','gorilla-box-benicassim']
+export const pinarShops=[
+ 'ricas-paellas','farmacia-irene-edo','iplg','hotel-vista-alegre',
+ 'selma-junior','lavalu','angelo-bisbe-serra','entre-sol-y-luna',
+ 'la-casa-del-arroz','finca-los-pinos','super-princi','pizzeria-pinarlandia',
+ 'pinarlandia','meson-del-pollo','mercadona-av-de-barcelona','bonterra-resort',
+ 'azalea','burger-king','merca-euro-av-de-barcelona','lidl',
+ 'consultorio-vilamar','kassimrent','india-bisbe','vive-saludable',
+ 'bierzo-galicia','la-clandestina','restaurante-bonterra'
+]
 export const nordShops=[
  'jimena','jota-s','kiosco-pizarro-playa','gelats-villa-maria',
  'camping-azahar','club-palasiet','el-palasiet','natural',
@@ -76,7 +85,7 @@ export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-c
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
@@ -373,7 +382,7 @@ export function design(item,number,count){
  const service=['oficina','estudio','foto','veterinaria','servicio','clinica','academia','tecnologia','motor','banco','farmacia'].includes(trade)
  const [scheme,shade,type,house]=tailored[id]||[]
  const palette=colors[scheme||list[seed%list.length]]
- const awning=shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
+ const awning=pinarShops.includes(id)?'none':shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
  const font=type||(service?'sans':['caps','serif','thin','sans','lower'][Math.floor(seed/4)%5])
  return {id,number,count,seed,trade,palette,awning,font,house,elevation:elevations.indexOf(id)}
 }

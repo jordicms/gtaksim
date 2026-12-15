@@ -606,8 +606,13 @@ export function musicElevation(id,{c,paint,window,text,oval,shade,framed,leaves}
      window(131,74,249,183)
      metal(132,75,247,182,'#4e4b46',7)
    })
-   type('T O B I K O',255,58,240,26,paper)
-   type('JAPANESE RESTAURANT',255,128,201,14,paper)
+   paint('#302928',98,36,316,41)
+   type('I N S T I N T O',255,61,239,24,'#f3ddb0')
+   type('T A S C A',255,129,120,18,'#f3ddb0')
+   for(const x of [112,396]){
+     paint('#af7449',x-2,88,4,126)
+     paint('#fff0c1',x-1,89,1,123)
+   }
  }
 }
 

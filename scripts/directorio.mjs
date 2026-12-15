@@ -2,6 +2,24 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ selmajunior:["Selma Junior","https://selmajunior.com/"],
+ pinarlandia:["Pinarlandia","https://www.restaurantepinarlandia.com/contacto"],
+ bonterra:["Bonterra","https://bonterraresort.com/contacto/"],
+ saludvilamar:["Centros médicos","https://turismo.benicassim.es/servicios/servicios-esenciales/centros-medicos/"],
+ farmaciavilamar:["Farmacias","https://turismo.benicassim.es/servicios/servicios-esenciales/farmacias/"],
+ arrozseptiembre:["Programa municipal de septiembre de 2025, p. 45","https://ayto.benicassim.es/wp-content/uploads/2025/09/programa-septiembre25_rrss.pdf#page=45"],
+ bicisbisbe:["Turismo familiar","https://turismo.benicassim.es/wp-content/uploads/2021/05/BENI_folleto_TURISMO_FAMILIAR.pdf#page=1"],
+ princicasim:["Princicasim","https://www.informa.es/directorio-empresas/Empresa_PRINCICASIM-ALIMENTACION.html"],
+ bajospinar:["Servicios de la costa norte","https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=56"],
+ princivive:["Belleza y salud","https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=50"],
+ lidlbarcelona:["Lidl","https://www.lidl.es/s/es-ES/tiendas/benicassim/avda-barcelona-21/"],
+ indianorte:["Antigua tienda de Bisbe Serra","https://nicanora.es/tienda-ropa/secretos-de-india/"],
+ clandestina:["La Clandestina","https://es.restaurantguru.com/La-Clandestina-Trattoria-Benicassim"],
+ instinto:["Tasca Instinto","https://www.castelloturismeigastronomia.es/imagenes/170%20julio%202025.pdf#page=24"],
+ cartabonterra:["Plano de Bonterra","https://bonterraresort.com/wp-content/uploads/2023/11/PLANO-CAMPING-1-CARA.pdf#page=1"],
+ restbonterra:["Bar restaurante","https://bonterraresort.com/servicios/bar-restaurante/"],
+ instintogui:["Ficha de Tasca Instinto","https://restaurantguru.com/Tasca-Instinto-Benicassim"],
+ supermercados:["Supermercados","https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=49"],
  hotelvoramar:["Voramar","https://voramar.net/contacto/"],
  palasiet:["Palasiet","https://palasiet.com/"],
  clubpalasiet:["Club Palasiet","https://palasiet.club/contacto/"],
@@ -228,6 +246,15 @@ export function guide(items,rows){
   '',
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
+  '### De Vilamar a Pinarlandia',
+  '',
+  '- Las vistas 258 a 260 sitúan la **farmacia de Vilamar** en la esquina y el **bar Ricas Paellas** frente al parque. Se han contrastado los datos de '+source('farmaciavilamar')+' y '+source('saludvilamar')+'. El consultorio figura cerrado. El juego distingue el acceso a la consulta, la terraza del bar y la farmacia. Los columpios y la forma de la marquesina son aproximaciones.',
+  '- En el 5 de Bisbe Serra se han cruzado las vistas 261 a 265 y 270 a 271 con los '+source('bajospinar')+', '+source('bicisbisbe')+', '+source('princivive')+' y el '+source('arrozseptiembre')+'. Los anchos de los siete locales de la fila se estiman a partir de las divisiones visibles. **Del Bierzo y Galicia** está al otro lado del pasaje. La ficha de '+source('indianorte')+' corresponde a la tienda antigua.',
+  '- Las fichas de '+source('r/pizzeria-pinarlandia')+' y '+source('r/cafeteria-churreria')+' dan el mismo número y teléfono. En la vista 263 aparecen los desayunos y las pizzas en la misma tapia. Ambas búsquedas llevan al portillo del 10. En las vistas 267 a 269 y 272 se reconoce el porche de la rampa y los otros dos comedores, '+source('pinarlandia')+' y '+source('clandestina')+'.',
+  '- La casa de '+source('iberflat')+' está detrás del portón de Mas Vell. Las vistas 275, 276 y 284 a 286 colocan el comedor de '+source('selmajunior')+' frente a '+source('vista')+'. Las direcciones de '+source('c/iplg')+' y '+source('c/viveros-y-jardineria-azalea')+' se conservan como viviendas, según las vistas 274 y 280. No se ha identificado una puerta de venta al público.',
+  '- En '+source('bonterra')+' se ha contrastado la rotonda de las vistas 293 y 294 con el '+source('cartabonterra')+'. La recepción y el '+source('restbonterra')+' son destinos diferentes. Las piscinas conservan el perímetro de OpenStreetMap. Las vistas 288 y 289 orientan la celosía que precede a los bungalós.',
+  '- El apartado de '+source('supermercados')+' distingue la entrada del supermercado por Gran Avinguda. Las vistas 278, 279, 292 y 294 muestran las dos caras de la manzana. '+source('lidlbarcelona')+' y el restaurante comparten el aparcamiento de las vistas 281, 282, 290 y 291. El acceso a **Merca Euro** se reconoce en la vista 283.',
+  '',
   '### De Villa Sofía a la Pedrera',
   '',
   '- En '+source('sofiaguia')+' se ha contrastado la puerta de la vista 256 de mayo de 2016 con los toldos y las macetas blancas de las vistas 239 y 257 de agosto de 2024. Las dos terrazas dejan libre el paseo.',
@@ -287,7 +314,7 @@ export function guide(items,rows){
   '- **La Lluna** conserva las letras altas junto al balcón y **Select** el bajo gris visible en la foto de 2023. La vista antigua todavía muestra el bajo rojo. **Jinete Pálido** y **Kaótico** aparecían como cerrados temporalmente en las fichas del mapa consultadas.',
   '- **Fuit Lounge** figura en el número 2 en Turismo. El rótulo y '+source('fuit')+' confirman la zona del 28. En Barberà, 7, se conserva la entrada de madera de **Acapulco** y se admite la grafía municipal Acapulpo.',
   '- En Santa Àgueda, 8, la imagen de 2017 conserva **El Niu**. Turismo recoge **Bufambo** y la ficha con fotos se llama ahora **Ay Cariño**. Los tres nombres llevan al mismo sitio.',
-  '- En la esquina de Barcelona, 4, el rótulo visible en 2024 es el de **Tobiko**. El punto cercano de Tasca Instinto se conserva como búsqueda de esa esquina. El acceso a **Casablanca** queda al otro lado del jardín.',
+  '- En la esquina de Barcelona, 4, el rótulo visible en 2024 es el de **Tobiko**. La misma dirección figura en la '+source('instintogui')+' y en el reportaje de 2025 sobre '+source('instinto')+'. Se mantiene el acceso de Tobiko en la búsqueda y el restaurante se muestra con cierre temporal. El acceso a **Casablanca** queda al otro lado del jardín.',
   '',
   '## Cómo leer las ubicaciones',
   '',
@@ -320,7 +347,7 @@ export function guide(items,rows){
    for(const t of section){
      const row=directory.get(t.id)
      if(!row||!trades[t.trade]||!method[t.via])throw Error('Ficha incompleta de '+t.id)
-     entries.push('| '+[link(t.name,page+t.id)+(t.memory?' · **Recuerdo**':''),trades[t.trade],row.address,method[t.via],t.sources.map(source).join(' · ')].join(' | ')+' |')
+     entries.push('| '+[link(t.name,page+t.id)+(t.memory?' · **Recuerdo**':t.note?' · **'+t.note+'**':''),trades[t.trade],row.address,method[t.via],t.sources.map(source).join(' · ')].join(' | ')+' |')
    }
  }
  entries.push('','© Colaboradores de OpenStreetMap, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Cartografía y direcciones de la Dirección General del Catastro. [Procedencia de la base cartográfica](README.md).')

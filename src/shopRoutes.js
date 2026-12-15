@@ -15,16 +15,18 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'hotel-vista-alegre':.697,'selma-junior':.411,'finca-los-pinos':.089,'mercadona-av-de-barcelona':.077,'azalea':.138,
+ 'consultorio-vilamar':.18,'farmacia-irene-edo':.107,'burger-king':.19,'super-princi':.042,
  'servigroup-trinimar':.895,'farmacia-azulmar':.51,'coaliment':.31,'camping-florida':.333,'tele-y-salva':.264,
  'hotel-montreal':.896,'hotel-bersoca':.958,'intelier-bonaire':.524,'intelier-orange':.912,
  'consum-gimeno-tomas':.28,'mas-dels-frares':.273,'lopera':.32,'serviverd':.518
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
-const visitingHour={jimena:809,'jota-s':815,'gelats-villa-maria':939,'terraza-voramar':798,'club-palasiet':800,'villa-sofia':777,'restaurante-azahar':796,'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
+const visitingHour={'ricas-paellas':813,'selma-junior':804,pinarlandia:803,'pizzeria-pinarlandia':645,'la-clandestina':1215,'meson-del-pollo':788,'bierzo-galicia':843,'restaurante-bonterra':797,jimena:809,'jota-s':815,'gelats-villa-maria':939,'terraza-voramar':798,'club-palasiet':800,'villa-sofia':777,'restaurante-azahar':796,'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
  return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:elevation[id],time:trade==='pub'?1255:visitingHour[id]??672,shop:row,group:shopGroup(trade),
-    detail:trade==='portal'?row.alias:(row.memory?'Recuerdo · ':'')+trades[trade]+' · '+address,alias:[sign,row.alias,additionalNames[id]].filter(Boolean).join(' ')}
+    detail:trade==='portal'?row.alias:(row.memory?'Recuerdo · ':row.note?row.note+' · ':'')+trades[trade]+' · '+address,alias:[sign,row.alias,additionalNames[id]].filter(Boolean).join(' ')}
 }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id,'es'))
 
 // The last section is stored separately so cars stop at the public road.

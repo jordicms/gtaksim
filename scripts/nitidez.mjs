@@ -68,6 +68,21 @@ async function run(mode){
      assert.deepEqual(await size(),[1088,612])
    }else{
      await check('auto')
+     // Inspect the actual hit area during the press as well as after
+     // release. The common :active effect shrinks the 44 px row.
+     const choice=page.locator('[data-clarity="original"]')
+     await choice.scrollIntoViewIfNeeded()
+     const b=await choice.boundingBox()
+     await page.mouse.move(b.x+b.width/2,b.y+b.height/2)
+     await page.mouse.down()
+     try{
+       const bounds=await choice.boundingBox()
+       console.log(mode,'pulsación',bounds.width,bounds.height)
+       assert.ok(bounds.width>=44&&bounds.height>=44)
+     }finally{
+       await page.mouse.move(1,1)
+       await page.mouse.up()
+     }
      await clickMode('original')
      await check('original')
      assert.deepEqual(await size(),[717,331])

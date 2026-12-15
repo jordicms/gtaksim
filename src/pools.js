@@ -7,7 +7,7 @@ const waterUV=[[-1,0],[-1,0],[-1,0]]
 
 // Keep the water horizontal even on terraced parcels. Sample the rendered
 // ground along long sides and close the downhill edge with a retaining wall.
-export function poolGeometry(pools,bed){
+export function poolGeometry(pools,bed,poolFloor){
  const surface=new Surface()
  for(const ring of pools){
    const p=ring.filter((a,j)=>dist(a,ring[(j+1)%ring.length])>.01)
@@ -31,7 +31,9 @@ export function poolGeometry(pools,bed){
        high=Math.max(high,y);low=Math.min(low,y)
      }
    }
-   const level=high+.046,top=level+.085
+   // A furnished deck may be above the underlying terrain triangles.
+   const deck=poolFloor?.(ring)
+   const level=Math.max(high,deck??high)+.046,top=level+.085
    const at=([x,z],y)=>[x,y,z]
    for(const tri of ShapeUtils.triangulateShape(outline,[]))
      surface.tri(...tri.map(i=>at(p[i],level)),'#41929e',waterUV)

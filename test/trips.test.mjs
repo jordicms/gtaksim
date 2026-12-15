@@ -11,8 +11,8 @@ map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.filter(t=>!t.shop).length,278)
- assert.equal(trips.filter(t=>t.shop).length,528)
+ assert.equal(trips.filter(t=>!t.shop).length,306)
+ assert.equal(trips.filter(t=>t.shop).length,534)
  assert.equal(tripGroups.Calles.length,66)
  assert.equal(trips[9].id,'impactos')
  assert.equal(new Set(trips.map(t=>t.id)).size,trips.length)

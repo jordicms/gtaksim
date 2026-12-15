@@ -1,5 +1,5 @@
 import {desertProfile} from './desert.js'
-import {suspended,openCourt,groundFoot} from './civic.js'
+import {suspended,openCourt,groundFoot,serraWings} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
 export const diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b))
 export const yaw=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])
@@ -50,9 +50,7 @@ export function collides(p,x,z,r){
 }
 export function buildingIndex(buildings){
   const grid=new Map()
-  for(const building of buildings){
-    if(suspended(building)||openCourt(building))continue
-    const p=groundFoot(building),{holes}=building
+  function insert(p,holes){
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
     for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)
       for(let j=Math.floor(Math.min(...zs)/40);j<=Math.floor(Math.max(...zs)/40);j++){
@@ -60,6 +58,12 @@ export function buildingIndex(buildings){
         if(!grid.has(key))grid.set(key,[])
         grid.get(key).push({p,holes})
       }
+  }
+  for(const building of buildings){
+    if(suspended(building)||openCourt(building))continue
+    const wings=serraWings(building)
+    if(wings)for(const p of wings)insert(p)
+    else insert(groundFoot(building),building.holes)
   }
   return (x,z,r=1.2)=>{
     for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
@@ -167,6 +171,8 @@ export function elevation(map){
  const lift=peak&&map.sites[21][0]==='el Bartolo'?730-surface(...peak):0
  // La malla de 50 m diluye el bancal de la piscina del Azahar. Conservar
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
+ // Both pools at Bonterra share the flat terrace in front of the café.
+ const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
  const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
  return desertProfile(map.roads||[],(x,z)=>{
    let h=surface(x,z)
@@ -180,6 +186,11 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   if(bonterra&&x> -613&&x< -519&&z> -1051&&z< -951){
+     const gap=Math.hypot(Math.max(0,Math.abs(x+566)-22),Math.max(0,Math.abs(z+1001)-25))
+     const t=Math.max(0,1-gap/24)
+     return value+(6.236-value)*t*t*(3-2*t)
+   }
    if(!azahar||x< -244||x> -146||z< -1919||z> -1826)return value
    const gap=Math.hypot(Math.max(0,Math.abs(x+195)-20),Math.max(0,Math.abs(z+1873)-17))
    const t=Math.max(0,1-gap/28)

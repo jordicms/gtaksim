@@ -28,6 +28,13 @@ export function openCourt(b){
  if(x===-151.3&&z===2276.3&&b.p.length===37||x===-150.8&&z===2271.1&&b.p.length===34)return true
  return underMirador(b)||b.levels===1&&b.p.length===18&&b.p[0][0]===-169.3&&b.p[0][1]===1997.5
 }
+// The single roof in the land register covers two separate shop runs.
+// The service lane through Bisbe Serra is at ground level. Preserve the
+// numbered front edges for the shop survey on the original polygon.
+export function serraWings({p}){
+ if(p.length!==15||p[0][0]!==-236||p[0][1]!==-1047.8||p[9][0]!==-271.4)return
+ return [[...p.slice(0,3),[-273.94,-1064.53],...p.slice(9)],p.slice(4,8)]
+}
 // The light gables in front of Bora Bora cover an open-air terrace.
 // Keep the rear 4.6 m enclosed. Use identical piers on the ground,
 // in the shop layout and in the detail mesh.

@@ -38,7 +38,10 @@ test('Los pubs abren al anochecer y El Tinglao tiene dos accesos independientes'
  assert.equal(pub.trade,'pub')
  assert.match(row('fuit-lounge').address,/28/)
  assert.match(row('pasticcio').address,/52/)
- assert.ok(row('tobiko').memory)
+ assert.equal(row('tobiko').name,'Tasca Instinto')
+ assert.match(row('tobiko').alias,/Tobiko/)
+ assert.equal(row('tobiko').note,'Cierre temporal')
+ assert.ok(!row('tobiko').tables)
  assert.equal(row('piropo').wall[0],20796)
 })
 test('Las láminas superiores siguen su fachada y dejan sitio para la barandilla',()=>{

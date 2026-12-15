@@ -1,3 +1,4 @@
+import {pinarElevation} from './pinarShops.js'
 import {nordElevation} from './nordShops.js'
 import {plazaElevation} from './plazaShops.js'
 import {ribaltaElevation} from './ribaltaShops.js'
@@ -7,7 +8,7 @@ import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -58,7 +59,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(nordShops.includes(id)){
+ if(pinarShops.includes(id)){
+   pinarElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(nordShops.includes(id)){
    nordElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(plazaShops.includes(id)){
    plazaElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

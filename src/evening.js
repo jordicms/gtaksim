@@ -8,7 +8,7 @@ export const canopies=[
  {name:'corb',p:[-859.98,-165.83,1.6243],width:8.46,depth:2.66},
  {name:'vicente',p:[-859.31,-153.55,1.6243],width:9.51,depth:2.72}
 ]
-// The existing parcel edge continues round the corner in front of Tobiko.
+// The existing parcel edge continues round the corner in front of the former Tobiko, now Tasca Instinto.
 // Replace only those short railings which are drawn by the garden below.
 export const clubGarden=(x,z)=>x> -837&&x< -819&&z> -600.2&&z< -577
 export const fence=[-836.2,-578.1,.9576]

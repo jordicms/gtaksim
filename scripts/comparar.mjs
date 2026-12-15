@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas','pinar'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas|pinar]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const pinar=route==='pinar'
 const villas=route==='villas'
 const nitidez=route==='nitidez'
 const relieve=route==='relieve'
@@ -19,7 +20,62 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(villas?[
+const scenes=ratlla||interior||terrers||torreon||norte||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(pinar?[
+  ["paso-bisbe-serra","En la esquina de la heladería, la barandilla roja deja paso a la galería de teja de enfrente."],
+  ["heladeria-paso","El disco azul de Ángelo sobresale de la esquina y se ve desde el paso de cebra."],
+  ["local-angelo-bisbe-serra","Dos vitrinas, letras azules y la fachada blanca junto al alquiler de bicicletas."],
+  ["bicis-serra","Las persianas del alquiler de bicicletas y las de la antigua tienda de moda ocupan paños distintos."],
+  ["local-kassimrent","Busca el pequeño dibujo de cada bici y las persianas marrones sobre el fondo fucsia."],
+  ["local-india-bisbe","El paño verde identifica la antigua tienda. La guía la conserva como recuerdo."],
+  ["local-entre-sol-y-luna","Un sol y una media luna a ambos lados de la entrada."],
+  ["local-vive-saludable","Mostrador blanco en la ventana verde y dos sillas bajo los toldos."],
+  ["casa-arroz","La cenefa de azulejo azul enmarca el mostrador junto al supermercado."],
+  ["local-la-casa-del-arroz","Dos paellas en el letrero sobre la persiana."],
+  ["fruta-princi","Las cajas de fruta asoman al extremo de la fila de toldos."],
+  ["local-super-princi","Cuatro toldos rotulados interrumpen la franja roja de Princicasim."],
+  ["toldo-meson","Los paños de la lona y las mesas de madera del Mesón del Pollo se ven desde la esquina."],
+  ["local-meson-del-pollo","Las divisiones transparentes del cerramiento dejan ver el interior de la terraza."],
+  ["altas-bierzo","La franja de mesas altas separa la entrada del estacionamiento en batería."],
+  ["local-bierzo-galicia","Letras azules y cristalera blanca detrás de la doble hilera de mesas."],
+  ["portillo-pinarlandia","El comedor queda detrás de las barandillas verdes. Se entra por el portillo entre las pilastras."],
+  ["local-pinarlandia","El toldo de lona cruda lleva el nombre del restaurante y protege el paso junto a las cristaleras."],
+  ["trattoria-serra","El toldo granate y la guirnalda de la trattoria al anochecer."],
+  ["local-la-clandestina","Bajo las bombillas se puede pasar a la terraza de La Clandestina."],
+  ["rampa-pinarlandia","El porche y el azulejo separan las dos galerías. El portón del fondo queda cerrado."],
+  ["local-pizzeria-pinarlandia","La puerta del 10 queda entre los carteles de desayunos y pizzas."],
+  ["churros-pinarlandia","La misma terraza acoge la churrería de la mañana y la pizzería."],
+  ["local-finca-los-pinos","El portón de Mas Vell enmarca los balcones blancos del mirador."],
+  ["balaustres-pinos","Palmeras y jardineras en el eje del camino hacia la villa."],
+  ["local-hotel-vista-alegre","El jardín de Vista Alegre y los mástiles corresponden a la manzana del hotel."],
+  ["escalones-vista","Se puede subir por las tres gradas cerámicas entre los dos cuerpos de balcones."],
+  ["verja-selma","La verja de ladrillo e hierro protege el jardín de la esquina con València."],
+  ["local-selma-junior","El comedor acristalado de Selma queda en la acera opuesta al hotel."],
+  ["local-lavalu","Marquesinas rojas y mangueras suspendidas sobre los tres puestos de lavado."],
+  ["local-iplg","La dirección de Sardana es residencial. La fachada mantiene el acceso al garaje."],
+  ["parque-vilamar","Los pinos y los bancos miran a la fachada larga de Ricas Paellas."],
+  ["porche-paellas","El toldo ocre cubre las mesas del lateral que da al parque."],
+  ["juegos-vilamar","El sendero entre las vallas lleva del tobogán a los soportales."],
+  ["parada-vilamar","La parada queda en el borde oblicuo de la avenida con el parque a la espalda."],
+  ["local-consultorio-vilamar","El consultorio figura cerrado en la información municipal. Se ha conservado la persiana."],
+  ["farmacia-parque","La fachada de la farmacia da al parque y a la avenida por dos caras distintas."],
+  ["local-farmacia-irene-edo","La cruz y las letras verdes sobresalen del lado corto de Vilamar."],
+  ["local-mercadona-av-de-barcelona","El acceso de Gran Avinguda tiene cristalera, zócalo de piedra y bandas en el pavimento."],
+  ["mercadona-barcelona","La segunda puerta de Mercadona se reconoce por la chapa plateada y las jardineras frente al camping."],
+  ["bonterra-rotonda","La vuelta de la entrada deja la recepción al fondo y la zona de la piscina al lado."],
+  ["local-bonterra-resort","El cartel turquesa identifica el acceso al pabellón de recepción."],
+  ["agua-bonterra","La terraza del restaurante está al otro lado de la piscina y de las tumbonas."],
+  ["celosia-bonterra","La celosía cerámica y los tejados se prolongan hasta Colòmbia."],
+  ["local-azalea","El 41 conserva la puerta de garaje y la vegetación de la finca. No se ha supuesto una tienda abierta."],
+  ["porticos-lidl","Los pórticos dan sombra a las plazas junto a Lidl y siguen el desnivel del aparcamiento."],
+  ["local-lidl","El acceso acristalado y el borde gris dan al vial del parque comercial."],
+  ["local-burger-king","El ladrillo y el alero blanco continúan sobre la cristalera del restaurante."],
+  ["terraza-burger","El vial queda abierto entre las mesas de la pérgola y la entrada del restaurante."],
+  ["pergola-euro","Una pérgola delante de Merca Euro y la barandilla de cristal en la cubierta."],
+  ["local-tobiko","La esquina de Barcelona, 4 se identifica como Tasca Instinto. La búsqueda por Tobiko sigue funcionando."],
+  ["local-ricas-paellas","En Eco se distinguen los dos comedores y la salida hacia el parque.",true],
+  ["local-restaurante-bonterra","La terraza bajo las sombrillas está separada de la recepción también en Eco.",true],
+  ["local-merca-euro-av-de-barcelona","El letrero rojo y la rampa de acceso desde el Pont de Ferro en Eco.",true]
+]:villas?[
   ["villa-davalos","Los dos hastiales quedan a distinta profundidad. La pared de la finca deja una entrada central."],
   ["jardin-davalos","En el jardín se ven los arcos de piedra, los postigos granates y la galería del primer piso."],
   ["puerta-davalos","El alero del portal y la pérgola verde salvia dan al mismo paseo."],
@@ -629,7 +685,7 @@ strong{font:italic 700 29px Georgia;color:#f5ca77;letter-spacing:-.03em;text-tra
 h1{font:500 clamp(25px,3vw,46px) Georgia;letter-spacing:-.03em;margin:0}section{margin:18px 0}
 button,select{background:#1b3034;color:inherit;font:inherit;border:1px solid #526467;border-radius:10px;padding:8px 12px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#f5ca77;color:#172125}button:focus-visible,select:focus-visible,figure:focus-within{outline:2px solid #f5ca77;outline-offset:3px}
-figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:${villas?'De Villa Sofía a Palasiet':nitidez?'844/390':'16/9'};--p:44%;max-width:${villas?'De Villa Sofía a Palasiet':nitidez?'146vh':'120vh'}}
+figure{margin:0 auto 15px;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:${nitidez?'844/390':'16/9'};--p:44%;max-width:${nitidez?'146vh':'120vh'}}
 figure>*{position:absolute}img,input{inset:0;width:100%;height:100%;margin:0}
 #old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 input{cursor:ew-resize;opacity:0;touch-action:pan-y}i{left:var(--p);width:2px;background:white;height:100%;transform:translateX(-50%)}
@@ -642,13 +698,13 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${pinar?'De Vilamar a Pinarlandia':villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
-${villas?'De Villa Sofía a Palasiet':nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
+${nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b id="newLabel">Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0" id="newButton">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

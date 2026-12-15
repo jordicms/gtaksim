@@ -500,6 +500,7 @@ body.shooting{--fh:min(calc(100dvh - 180px),calc((100vw - 32px)/1.5));--fw:calc(
 .clarity-pick{background:#081924;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px}
 .clarity-pick button{min-width:0;padding:10px 3px;font-size:14px;min-height:44px;background:transparent;color:#d9e8ed}
 .clarity-pick button[aria-pressed=true]{background:#89ebd0;color:#092926}
+.clarity-pick button:active{transform:none;box-shadow:inset 0 0 0 2px #cef4e8}
 #clarityDetail{font-size:13px;line-height:1.45;color:#d0dde2;margin:8px 0 2px}
 #displayQuality{margin:14px 0 8px;align-items:center}
 #displayQuality>button{flex:auto;min-height:44px}

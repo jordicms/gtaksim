@@ -1,7 +1,8 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
-import {civicBlock,suspended,openCourt} from './civic.js'
+import {civicBlock,suspended,openCourt,serraWings} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
+import {pinarFinish} from './pinarFinish.js'
 import {nordFinish} from './nordFinish.js'
 import {plazaFinish} from './plazaFinish.js'
 import {ribaltaFinish} from './ribaltaFinish.js'
@@ -137,6 +138,7 @@ export function details({group,seed}){
  return new Float32Array(result)
 }
 export function recipe(group,cx,cz,height,edge,survey){
+ let bierzo
  const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)).map(b=>{
    const {p,h,holes,arcade}=b
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
@@ -150,7 +152,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.foot=block.base;block.overhang=true
      return block
    }
-   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)
+   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)
    if(hotel){
      block.hotel=hotel
      block.h=Math.max(h,hotel.minimum||0)
@@ -181,8 +183,19 @@ export function recipe(group,cx,cz,height,edge,survey){
          shed?roof:Math.min(roof,f.bottom+3.72*b.levels)
      }
    }
+   const wings=serraWings(block)
+   if(wings){
+     // Split the back wall here. Both decorated edges keep their
+     // exact length, winding and anchors in the two smaller outlines.
+     delete block.roofRecord
+     const front=block.fronts
+     bierzo={...block,p:wings[1],fronts:front?.[6]?{2:front[6]}:undefined}
+     block.p=wings[0]
+     block.fronts=front?.[9]?{4:front[9]}:undefined
+   }
    return block
  })
+ if(bierzo)buildings.push(bierzo)
  return {seed:(cx*13841+cz*9427+517)>>>0,group:buildings}
 }
 
