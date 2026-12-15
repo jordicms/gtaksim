@@ -1,4 +1,5 @@
 // Stage only files referenced by this build, excluding obsolete zone hashes.
+import {artwork} from './loading.mjs'
 import {createHash} from 'node:crypto'
 import {readFile,mkdir,writeFile,copyFile,readdir,unlink} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -16,6 +17,7 @@ for(const hash of hashes){
  if(createHash('sha256').update(bytes).digest('hex')!==hash)throw Error('Sector dañado '+hash)
  await writeFile(join(zones,hash+'.gz'),bytes)
 }
+for(const name of artwork)await copyFile(join('web',name),join(out,name))
 await copyFile('web/rapier.gz',join(out,'rapier.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))
 await writeFile(join(out,'.nojekyll'),'')

@@ -14,8 +14,10 @@ h1{font-size:clamp(34px,6vw,88px);letter-spacing:-.065em;line-height:1;margin:7p
 footer{padding-top:8px}footer span{font-size:12px;color:#425969}
 @media(max-width:1050px){footer span{display:none}footer{justify-content:center}button{padding:9px 13px}}
 @media(max-width:700px){header small{display:none}button{font-size:13px;padding:9px 11px}.tools{gap:4px}header,footer{padding:14px 4vw}strong{font-size:19px}article{top:1%}#selector{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#selector button{padding:9px 3px}}
+/*LOADING_CSS*/
 </style>
-<main>
+<!--LOADING-->
+<main id="gameUI" inert>
 <header><div><strong>BRISA<i>.</i></strong><small>Litoral &nbsp; / &nbsp; Benicàssim</small></div>
 <div class="tools"><button id="far" aria-pressed="false">Lejos</button><button id="spin" aria-pressed="false">Girar</button><button id="reset">Restablecer</button></div></header>
 <section><canvas></canvas><article><label id="category">Colección litoral</label><h1>Cargando…</h1><div id="stats"></div></article></section>

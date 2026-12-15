@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [526 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [527 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,12 +23,19 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los bajos del Palmeral a Ribalta. La revisión continúa por la Torre de Sant Vicent, los extremos de Ferrandis Salvador y las calles del casco con más establecimientos pendientes.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent y el Senillar. Queda ampliar los alzados a medida en las villas del norte y en las calles del casco con más establecimientos pendientes.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** Tras contrastar cada tramo, combinar materiales de base fotográfica reutilizables con los alzados propios, mapas de normales y oclusión suave. Comparar a pie, en las transiciones de detalle y desde la avioneta. Mantener el modo sin conexión.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 26 · Portada, Torreón y Senillar · 15 de diciembre de 2026
+
+- [La portada](README.md#portada-y-esperas) encaja completa hasta el primer fotograma. Al cabo de seis segundos sigue a la vista junto a una de las seis capturas de Brisa. La secuencia se puede pausar y respeta el ajuste de movimiento reducido. La web solicita las capturas bajo demanda y el archivo autónomo las lleva incorporadas.
+- [Las terrazas del Torreón y el Senillar](README.md#las-terrazas-del-torreón-y-el-senillar) reúnen 25 vistas a pie, 22 alzados nuevos y 85 volúmenes del Catastro con una paleta por edificio. Hay 51 mesas y 209 plazas de clientes repartidas entre los turnos. Las tres escaleras del 308 se pueden recorrer en ambos sentidos.
+- El [directorio](COMERCIOS.md#desde-torre-sant-vicent-hasta-la-ratlla) reúne 527 destinos, con 294 ubicaciones por portal, 54 de OpenStreetMap, 28 por coordenadas de la ficha y 151 revisadas. Se alcanzan 200 fachadas a medida y 236 referencias de calle. Hay dos domicilios de empresas en fincas residenciales, donde se ha conservado el portal.
+- Pasan las 327 pruebas, las repeticiones de conducción y las doce comprobaciones de Chrome. La guía sin red contiene 779 destinos. La comparación del Torreón se ha verificado con 49 pares de imágenes y sus enlaces al juego local.
 
 ## Iteración 25 · De Sénia Sevilla a Ribalta · 15 de diciembre de 2026
 

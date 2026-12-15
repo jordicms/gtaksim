@@ -97,6 +97,14 @@ En **Esc → Ruta fotográfica** elige [Álbum de las villas](https://jordicms.g
 
 El álbum contiene la última toma de cada lugar. El juego no solicita acceso a la cámara del dispositivo ni envía imágenes. La copia web y el archivo autónomo guardan colecciones separadas. Si falla el almacenamiento local, descarga las imágenes antes de cerrar o recargar el juego. La colección se conserva al salir de la misión. Para completar el encargo debes hacer las cuatro fotos en la misma partida.
 
+### Portada y esperas
+
+Al abrir el juego aparece la portada **Brisa · Benicàssim** facilitada para el proyecto. Se ve completa en vertical y en horizontal. El indicador acompaña a la preparación del mapa y de las luces. La portada desaparece al dibujar el primer fotograma. Por el camino se preparan los sectores sin interrumpir la partida.
+
+Si el arranque supera los seis segundos aparece una fotografía del juego junto a la portada. Las siguientes muestran el Torreón, Villa El Barco, la galería del 152, el Trinimar y Red Burger Company. Se puede pausar la secuencia. Con el ajuste del sistema de reducir movimiento se conserva una sola imagen fija. Las vistas de **Litoral.html** y **Paseo.html** también abren con la ilustración.
+
+La web incluye una copia ligera en el HTML y solicita las fotografías adicionales una a una. **Brisa.html** incluye tanto la portada como las seis capturas. Con el servidor local activo, `npm run carga` prueba en Chrome la espera larga, el primer fotograma, las orientaciones táctiles, el funcionamiento sin red, la pérdida de imágenes y el reintento tras un error.
+
 ### Guía local y galería del aeroclub
 
 Abre **Brisa-Guia.html** junto a **Brisa.html**. La guía permite elegir coche, iniciar cualquiera de las diez misiones, buscar comercios y escoger una llegada. El apartado **De la costa al cielo** enlaza el viaje guiado y la salida con GPS. La sección de álbumes solo muestra los archivos que estén en la carpeta al construir la guía. Pulsa las flechas de la galería del vuelo para recorrer las 32 capturas. **Esc** vuelve al índice.
@@ -178,7 +186,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 174, 164, 174 y 14 destinos. El [directorio de los 526 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 174, 164, 175 y 14 destinos. El [directorio de los 527 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -203,9 +211,19 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 208 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 178 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 236 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 200 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Las terrazas del Torreón y el Senillar
+
+En **J → Costa** busca **Comer junto a la torre**, **La bajada de Maui** o **Última luz en la Ratlla**. En **Todos** puedes llegar al local exacto y seguir a pie. El buscador admite `Farmacia El Torreón`, `Saura`, `Consum 87`, `Géminis II`, `Rogesmar 175` y `Maui`.
+
+- En la calle de Torre Sant Vicent se suceden las heladerías, La Garnatxa y El Sol. Al otro lado de la avenida se llega a la consulta de María Pardo por una rampa. La farmacia queda bajo las franjas verdes de la esquina.
+- El paseo enlaza el jardín del restaurante Torreón con las celosías del Tramontana, los bajos del pasaje de Secretos de India y las terrazas de Saona y Habanero. Algunos puestos de temporada se recrean en verano. Giuliani’s Beach se recuerda con el cierre bajado.
+- En el 268, Vicente Bayo queda junto al portal de teja. En el 308, dos tramos suben al mirador entre las torres y el tercero baja a [Maui SUP & Surf](https://www.mauisupandsurf.com/) y [L’Etrusquino](https://pizzerialetrusquino.com/contacto/). Al cruzar la Ratlla aparece Mares, en la primera finca del Grau.
+
+Las [referencias del tramo](COMERCIOS.md#desde-torre-sant-vicent-hasta-la-ratlla) indican las fechas de las vistas de calle y las ubicaciones aproximadas. El archivo local **Brisa-Plaza.html** permite comparar 49 pares de imágenes. La opción de comparación `plaza` de `scripts/comparar.mjs` utiliza la misma cámara en ambas versiones.
 
 ### Del Palmeral a Ribalta
 
@@ -284,7 +302,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **753 destinos**. En **Todos** aparecen las 161 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 526 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **779 destinos**. En **Todos** aparecen las 186 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 527 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -427,6 +445,31 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [La piscina del Florida](https://jordicms.github.io/gtaksim/index.html?vista=piscina-florida) | A pie · Sombrillas y tumbonas al lado de recepción |
 | ↗ | [Parcelas del Florida](https://jordicms.github.io/gtaksim/index.html?vista=parcelas-florida) | A pie · Un paseo a la sombra entre caravanas y alojamientos |
 | ↗ | [Acampada al atardecer](https://jordicms.github.io/gtaksim/index.html?vista=acampada-florida) | A pie · Desde los pinos del fondo hacia la costa |
+| ↗ | [Los porches de Bernat Artola](https://jordicms.github.io/gtaksim/index.html?vista=porches-del-paseo) | A pie · Los balcones entre palmeras y el seto del 36 |
+| ↗ | [Calle Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-torre-sant-vicent) | A pie · De la heladería a la calle del paseo |
+| ↗ | [Helados al sol](https://jordicms.github.io/gtaksim/index.html?vista=helados-al-sol) | A pie · Los dos lados de la calle al regresar de la playa |
+| ↗ | [La cena en el 4](https://jordicms.github.io/gtaksim/index.html?vista=noche-garnatxa) | A pie · Bajo los balcones de La Garnatxa del Mar |
+| ↗ | [El jardín de la farmacia](https://jordicms.github.io/gtaksim/index.html?vista=jardin-farmacia) | A pie · Los toldos de rayas y la cruz verde del 8 |
+| ↗ | [El patio de la clínica](https://jordicms.github.io/gtaksim/index.html?vista=entrada-pardo) | A pie · Rampa y marquesina junto al portal |
+| ↗ | [La puerta de Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=entrada-consum) | A pie · Acceso lateral de Consum y zona de carros |
+| ↗ | [Comer junto a la torre](https://jordicms.github.io/gtaksim/index.html?vista=paseo-del-torreon) | A pie · La terraza del Torreón frente al jardín |
+| ↗ | [Cena junto al mar](https://jordicms.github.io/gtaksim/index.html?vista=cena-del-torreon) | A pie · El porche del Torreón al encenderse las lámparas |
+| ↗ | [Sombrillas del Torreón](https://jordicms.github.io/gtaksim/index.html?vista=sombrillas-torreon) | A pie · Al fondo de la terraza, el paseo de las villas |
+| ↗ | [El Tramontana desde el paseo](https://jordicms.github.io/gtaksim/index.html?vista=tramontana-paseo) | A pie · Banderas y toldos rojos sobre la celosía |
+| ↗ | [Pasaje de las boutiques](https://jordicms.github.io/gtaksim/index.html?vista=pasaje-india) | A pie · Las columnas de la galería del paseo |
+| ↗ | [Los parasoles de Saona](https://jordicms.github.io/gtaksim/index.html?vista=terraza-saona) | A pie · Mesas entre el pinar y las jardineras de gramíneas |
+| ↗ | [Último turno en Saona](https://jordicms.github.io/gtaksim/index.html?vista=noche-saona) | A pie · Faroles, sillas de mimbre y el rótulo al anochecer |
+| ↗ | [Habanero y la playa](https://jordicms.github.io/gtaksim/index.html?vista=habanero-playa) | A pie · La puerta de madera oscura junto a la avenida |
+| ↗ | [Los bloques de Géminis](https://jordicms.github.io/gtaksim/index.html?vista=balcones-geminis) | A pie · Dos torres de viviendas junto al jardín de Jaume I |
+| ↗ | [Oficina junto al pinar](https://jordicms.github.io/gtaksim/index.html?vista=jaume-i-175) | A pie · El patio de Rogesmar de la Gran Avenida |
+| ↗ | [Escalinata del 268](https://jordicms.github.io/gtaksim/index.html?vista=bajos-268) | A pie · La oficina y el portal de teja frente al carril bici |
+| ↗ | [El patio de L’Etrusquino](https://jordicms.github.io/gtaksim/index.html?vista=patio-etrusquino) | A pie · Pérgola de lona, cerámica y palmitos en el 308 |
+| ↗ | [Jardines del 308](https://jordicms.github.io/gtaksim/index.html?vista=jardines-308) | A pie · Doble escalinata y galerías en la primera línea de playa |
+| ↗ | [La bajada de Maui](https://jordicms.github.io/gtaksim/index.html?vista=bajada-maui) | A pie · Tablas y césped bajo la avenida de Ferrandis Salvador |
+| ↗ | [La terraza del 308](https://jordicms.github.io/gtaksim/index.html?vista=mirador-senillar) | A pie · Los dos brazos de la escalera y la salida a la playa |
+| ↗ | [El toldo de la pizzería](https://jordicms.github.io/gtaksim/index.html?vista=marquesina-308) | A pie · La esquina del restaurante junto al paso de cebra |
+| ↗ | [La terraza de Mares](https://jordicms.github.io/gtaksim/index.html?vista=terraza-mares) | A pie · La esquina del Grau junto a la Ratlla |
+| ↗ | [Última luz en la Ratlla](https://jordicms.github.io/gtaksim/index.html?vista=atardecer-mares) | A pie · La pérgola de Mares desde el paseo |
 | ↗ | [Parada de Fondo](https://jordicms.github.io/gtaksim/index.html?vista=fondo) | En coche · Dársena amarilla junto a la playa |
 | ↗ | [Sigalero](https://jordicms.github.io/gtaksim/index.html?vista=sigalero) | En coche · Cerramientos y acceso al mar |
 | ↗ | [Ribalta](https://jordicms.github.io/gtaksim/index.html?vista=ribalta) | En coche · Última curva antes de Heliòpolis |

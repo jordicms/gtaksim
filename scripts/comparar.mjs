@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const plaza=route==='plaza'
 const ribalta=route==='ribalta'
 const hoteles=route==='hoteles'
 const eurosol=route==='eurosol'
@@ -15,7 +16,57 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(ribalta?[
+const scenes=ratlla||interior||terrers||torreon||norte||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(plaza?[
+  ["porches-del-paseo","Las dos palmeras y el seto dejan paso al bajo del 36."],
+  ["local-b-v","El escaparate con las fichas de pisos queda junto a la consultoría."],
+  ["local-audire","El nombre azul y el número de la puerta se leen debajo de los balcones."],
+  ["local-giulianis-beach","Recuerdo del antiguo Giuliani’s Beach, con la persiana cerrada y el toldo de rayas."],
+  ["calle-torre-sant-vicent","Sigue el balcón de hierro sobre las heladerías hasta el paseo."],
+  ["local-heladeria-lolin","Bajo el rótulo verde de Lolín quedan el mostrador y las mesas de verano."],
+  ["local-el-sol-torre-sant-vicent","Los helados de colores distinguen El Sol de los locales contiguos."],
+  ["local-la-garnatxa-del-mar","La madera oscura de la fachada contrasta con la pared clara y las flores del macetero."],
+  ["noche-garnatxa","Las letras de las fachadas se iluminan al anochecer."],
+  ["helados-al-sol","Desde Ángelo se ve la salida de la calle hacia la playa."],
+  ["local-angelo-torre-sant-vicent","Una marquesina roja protege la pequeña terraza."],
+  ["jardin-farmacia","Frente al jardín aparecen las bandas verdes de las terrazas y los toldos de rayas."],
+  ["local-farmacia-saura","La cruz verde señala la entrada de la farmacia, en la esquina junto a la piscina."],
+  ["entrada-pardo","Una rampa con pasamanos conduce a la consulta."],
+  ["local-centro-veterinario-maria-pardo","La portada gris y el rótulo violeta quedan al fondo del patio."],
+  ["entrada-consum","La franja naranja de la pared lateral se ve desde la calle."],
+  ["local-consum-torre-sant-vicent","La puerta del supermercado se reconoce por el saludo del cristal y la fila de carros."],
+  ["paseo-del-torreon","La entrada del restaurante queda entre dos jardineras de flores blancas y rosas."],
+  ["local-torreon","Al fondo de la pérgola queda el paso entre las dos hileras de mesas."],
+  ["sombrillas-torreon","Bajo los parasoles se ve el paseo con las palmeras frente a la playa."],
+  ["cena-del-torreon","Al caer la tarde el rótulo queda iluminado sobre la terraza."],
+  ["tramontana-paseo","La celosía cerámica y el arbolado separan la entrada del jardín del hotel."],
+  ["local-hotel-tramontana","Banderas y toldos rojos sobre la fachada del Tramontana."],
+  ["pasaje-india","La cubierta blanca sigue las persianas azules hasta la esquina."],
+  ["local-secretos-de-india","Dos percheros flanquean el paso bajo el rótulo dorado."],
+  ["terraza-saona","Las sombrillas se abren entre el arbolado y las gramíneas de las jardineras."],
+  ["local-saona","Las lámparas de fibras cuelgan delante de las cristaleras."],
+  ["noche-saona","La última luz de la tarde entra de lado en la terraza del paseo."],
+  ["habanero-playa","El porche oscuro y la empalizada delimitan la entrada."],
+  ["local-habanero","Sobre la puerta hay un segundo rótulo frente a la avenida."],
+  ["local-hanei-kibin","El buscador lleva a la finca de Mas Castell. La vivienda conserva su uso residencial."],
+  ["balcones-geminis","Los edificios de apartamentos se levantan detrás de las pistas del jardín."],
+  ["local-viceversa","Llegada al portal de Géminis II, domicilio de Viceversa."],
+  ["jaume-i-175","Tras el murete bajo, el cartel grande hace esquina con la oficina."],
+  ["local-rogesmar-gran-av-jaume-i-17","Fíjate en las fichas de inmuebles y en la reja de entrada a la izquierda."],
+  ["bajos-268","El portal de teja y la escalinata separan los locales de los garajes."],
+  ["local-vicente-bayo","El panel de rombos y el escaparate de fichas quedan a la izquierda del portal."],
+  ["jardines-308","Dos escaleras con una jardinera central suben al rellano entre las torres."],
+  ["mirador-senillar","Desde la barandilla se ve el paseo frente a la playa del Senillar."],
+  ["bajada-maui","La tercera escalera baja al césped y a los dos locales del patio."],
+  ["local-maui-sup-surf","Las tablas de colores se apoyan delante de la fachada turquesa de la escuela."],
+  ["marquesina-308","La pérgola blanca del restaurante queda a la altura de la barandilla de la acera."],
+  ["patio-etrusquino","Las hileras de mesas dejan un pasillo por debajo de la lona."],
+  ["local-pizzeria-l-etrusquino","Las lámparas de fibras cuelgan sobre las mesas, frente a la barra de azulejos."],
+  ["terraza-mares","Dos sombrillas de cañizo flanquean la terraza de esquina al cruzar el término municipal."],
+  ["local-mares-benicassim","Las dos plantas blancas con contraventanas comparten la parcela de la Marjaleria."],
+  ["atardecer-mares","Cae la tarde en la Ratlla y se encienden las lámparas de la terraza."],
+  ["bajada-maui","Vista en modo Eco de las escaleras hacia el patio del 308.",true],
+  ["local-torreon","Las flores y las letras del toldo vistas en modo Eco.",true]
+]:ribalta?[
   ["palmeral-montemar","El supermercado del Palmeral queda al final del jardín, entre dos palmeras y seis faroles."],
   ["portal-montemar","Los dos miradores acristalados suben diez plantas sobre la rampa."],
   ["local-coaliment","El rótulo naranja de Coaliment se lee entre los bloques salientes."],
@@ -480,12 +531,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

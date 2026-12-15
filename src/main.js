@@ -647,8 +647,8 @@ async function boot(){
  }
  s.onStamp=values=>{try{localStorage.setItem(stampsKey,JSON.stringify(values))}catch{}}
  text('source',map.refs.toLocaleString('es-ES')+' referencias catastrales')
- text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los 488 locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
- $('load').querySelector('span').textContent='Construyendo la costa y el casco urbano…'
+ text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
+ brisaLoading.step('Preparando la costa…')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})
@@ -667,11 +667,13 @@ async function boot(){
      })
    ])
    window.ktx=null
+   brisaLoading.step('Iluminando las calles…')
+   await new Promise(resolve=>requestAnimationFrame(resolve))
    view=createView($('view'),map,s,coarse,car,models,{source,grain,manifest:window.zones,base:document.baseURI})
    view.format=grain?'KTX2':'procedural'
  }
  else flat=true
- if(benchmarking)return deviceTest(s,view,atlas,coarse)
+ if(benchmarking){deviceTest(s,view,atlas,coarse);brisaLoading.done();return}
  labUI=labControls(s,auto=>quick(trips.findIndex(t=>t.id==='impactos'),auto),notice)
  garagePanel=garageUI(s,view,model=>{
    if(new URLSearchParams(location.search).has('coche'))try{
@@ -709,11 +711,16 @@ async function boot(){
  else if(pin!=null){selected=pin;mapTravel()}
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
+   brisaLoading.step('Preparando el coche…')
    await setContacts(true)
  }
- s.tick(.01);hud();$('load').hidden=true;requestAnimationFrame(loop)
+ s.tick(.01);hud()
+ // Keep the illustration until the first frame is submitted, including in aerial mode.
+ const now=await new Promise(resolve=>requestAnimationFrame(resolve))
+ loop(now)
+ brisaLoading.done()
 }
-boot().catch(err=>{console.error(err);$('load').querySelector('span').textContent='No se pudo iniciar el juego. '+err.message})
+boot().catch(err=>{console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 
 // Optional performance check for the current browser and display.
 let meter

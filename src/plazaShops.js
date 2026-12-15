@@ -1,0 +1,418 @@
+import {frontTools} from './frontTools.js'
+
+const white='#fffdf2',sand='#e9d7bb',iron='#363b3e',slate='#6d7476',pale='#ced3cb',ink='#292529'
+const bronze='#956b46',oak='#9e6541',wood='#5d3426',gold='#e4b458',lime='#79ae55',pine='#195637'
+const red='#ba4237',fire='#ef7337',plum='#774a85',pink='#e76f99',sea='#2e798f',blue='#2257a1'
+
+export function plazaElevation(id,tools){
+ const {c,r,write,beam,wall,bright,pane,doors,lamp,stock,glass,shade,oval,leaves}=frontTools(tools)
+ const sorbet=[gold,pink,'#a4bf70',red,white,oak,'#b67a9e',fire]
+ function gelato(x,y,w){
+   r(slate,x,y,w,97)
+   glass(x+4,y+3,w-8,43)
+   for(let j=0;j<7;j++){
+     const u=x+w*(j+.5)/7
+     oval(pale,u,y+31,w*.067,11)
+     oval(sorbet[j],u,y+28,w*.062,9)
+     r(white,u+4,y+16,2,12);oval(sand,u+5,y+14,6,4)
+   }
+   r(white,x,y+44,w,3)
+   r(sand,x+2,y+50,w-4,38)
+   for(let j=0;j<17;j++)r('#8f633f88',x+w*(j+.5)/17,y+50,2,38)
+ }
+ function housing(x,y,w,h,n){
+   r(iron,x,y,w,h)
+   for(let j=0;j<n;j++){
+     const u=x+(j+.1)*w/n
+     r(white,u,y+2,w/n*.8,h-4)
+     r('#95b8c2',u+3,y+5,w/n*.8-6,h*.5)
+     r('#a69473',u+3,y+h*.4,w/n*.8-6,h*.17)
+     r(blue,u+3,y+h*.7,w/n*.53,2)
+     r('#978d82',u+4,y+h*.82,w/n*.32,1.4)
+   }
+ }
+ function louvre(x,y,w,h,col){
+   r(iron,x,y,w,h)
+   for(let i=0;i<19;i++)r(col,x+2,y+2+i*(h-4)/19,w-4,(h-4)/19-1.6)
+ }
+ function ceramics(x,y,w,h,tile){
+   r(white,x,y,w,h)
+   for(let j=0;j<Math.floor(h/tile);j++)for(let k=0;k<Math.floor(w/tile);k++){
+     const u=x+(k+.5)*tile,v=y+(j+.5)*tile
+     c.save();c.translate(u,v);c.rotate(Math.PI*.25)
+     r((k+j)%2?slate:'#99a5a4',-tile*.32,-tile*.32,tile*.64,tile*.64)
+     oval(white,0,0,tile*.226);oval(slate,0,0,tile*.104);c.restore()
+   }
+ }
+ if(id==='b-v'||id==='audire'){
+   // The two offices share the garden entrance of number 36.
+   const bv=id==='b-v'
+   wall('#d2c4ac')
+   pane(11,63,489,170,white,bv?5:3)
+   doors(bv?18:336,72,151,183,white)
+   if(bv){
+     for(const y of [88,139,190])housing(188,y,295,41,5)
+     beam(12,10,488,50,'#2d3340')
+     write('B & V',140,36,185,42,white,'Georgia')
+     write('OPORTUNIDADES',355,36,218,16,gold)
+   }else{
+     louvre(20,70,148,151,pale)
+     beam(53,15,402,41,white)
+     write('AUDIRE',171,36,198,30,sea)
+     write('CONSULTORÍA',349,36,149,15,iron)
+     write('36 · II',247,132,88,24,white)
+   }
+ }else if(id==='farmacia-saura'){
+   wall(white)
+   r('#b7c8b3',0,232,512,24)
+   pane(22,76,237,147,pale,2)
+   stock(32,95,217,114,[sea,white,lime,'#5aada1',white])
+   doors(279,67,177,188,white)
+   r('#40945f',284,162,165,11)
+   beam(13,9,487,53,pine)
+   bright('FARMACIA',237,36,391,45,white,'Georgia')
+   r(white,451,29,39,13);r(white,464,16,13,39)
+   write('EL TORREÓN',139,86,180,13,white)
+   lamp(477,121)
+ }else if(id==='centro-veterinario-maria-pardo'){
+   wall('#999692')
+   r('#b74133',0,0,54,256)
+   pane(74,94,105,82,pale)
+   doors(211,77,102,178,iron)
+   pane(345,94,143,109,pale,1,true)
+   beam(55,7,456,65,plum)
+   bright('maría pardo',212,39,253,41,white)
+   r(white,357,8,154,62)
+   write('Centro',433,27,118,17,plum)
+   write('Veterinario',433,50,136,18,plum)
+   for(const u of [122,411]){
+     oval(plum,u,144,13,9)
+     for(const a of [-1.23,-.42,.42,1.23])oval(plum,u+18*Math.sin(a),143-18*Math.cos(a),4.3,5.6)
+   }
+   r(plum,183,115,19,29)
+ }else if(id==='consum-torre-sant-vicent'){
+   wall('#b6b5b0')
+   for(let y=0;y<240;y+=24)r('#797875',0,y,512,1)
+   doors(41,63,302,192,slate)
+   r(fire,46,158,292,9)
+   beam(0,11,512,47,'#ea682b')
+   bright('consum',256,35,294,38,white)
+   write('hola',129,132,95,31,white)
+   beam(361,88,132,40,fire)
+   write('SUPERMERCADO',428,108,124,13,white)
+   for(let j=0;j<3;j++){
+     r(iron,388+j*39,194,5,45);r(pale,391+j*39,194,17,5)
+   }
+ }else if(id==='giulianis-beach'){
+   // Historical stop. Keep the shutter down.
+   wall(white)
+   louvre(22,74,468,159,'#e1e3d9')
+   for(let j=0;j<24;j++)r(j%2?blue:white,j*21.35,0,21.38,70)
+   beam(65,14,382,48,'#224074')
+   write('GIULIANI’S',256,36,340,36,white,'Georgia')
+   beam(179,140,154,27,wood)
+   write('BEACH',256,154,113,19,white)
+ }else if(id==='heladeria-lolin'){
+   wall('#f6ecd4')
+   pane(13,67,306,177,white,2)
+   gelato(22,147,287)
+   doors(334,65,156,190,white)
+   beam(9,3,494,55,'#fff6df')
+   bright('Lolín',125,31,154,47,'#446743','Georgia','italic')
+   write('Helados Artesanales',336,32,284,25,'#446743','Georgia','italic')
+   lamp(324,85)
+ }else if(id==='el-sol-torre-sant-vicent'){
+   wall('#d2eeec')
+   pane(12,60,258,173,white)
+   doors(279,59,219,196,white)
+   for(let i=0;i<5;i++){
+     const u=41+i*47
+     oval(sorbet[i],u,115,21,32)
+     r(sorbet[(i+2)%8],u-19,149,38,53)
+     r(white,u-16,175,32,9)
+   }
+   beam(25,6,458,47,'#4eafc0')
+   oval(gold,107,28,18)
+   bright('El Sol',260,29,204,43,white,'Georgia','italic')
+   write('PLAYA',407,31,93,15,white)
+ }else if(id==='la-garnatxa-del-mar'){
+   wall(wood)
+   pane(8,70,496,172,oak,4)
+   doors(186,78,147,176,white)
+   for(let j=0;j<9;j++)r('#d6ab72',18+j*59,0,2,61)
+   beam(7,6,498,52,'#79472c')
+   bright('La Garnatxa del Mar',256,33,461,35,white,'Georgia')
+   for(const x of [49,106,409,462]){
+     r(ink,x,78,2,28);oval(sand,x+1,109,14,7)
+   }
+   for(const x of [66,456])leaves(x,226)
+ }else if(id==='angelo-torre-sant-vicent'){
+   wall('#f0d4ab')
+   r(red,0,67,512,180)
+   pane(21,74,267,166,white,2)
+   gelato(25,139,258)
+   doors(297,71,194,184,white)
+   beam(0,3,512,55,red)
+   bright('Ángelo',185,32,258,47,white,'Georgia','italic')
+   write('HELADERÍA',403,34,153,19,white)
+ }else if(id==='torreon'){
+   wall('#cfb391')
+   pane(11,70,490,164,white,6)
+   doors(182,72,148,183,oak)
+   for(const u of [10,345]){
+     for(let j=0;j<20;j++)r(j%2?sand:'#c8ae8a',u+j*7.9,153,7.8,84)
+     r(white,u,147,157,8)
+   }
+   beam(2,10,508,54,'#fbf2da')
+   write('RESTAURANTE',256,22,260,15,bronze)
+   bright('TORREÓN',256,45,304,33,wood,'Georgia')
+   for(const x of [37,90,144,370,422,477]){
+     r(ink,x,67,2,23+x%7)
+     oval(gold,x,97+x%7,11,8)
+   }
+ }else if(id==='hotel-tramontana'){
+   wall('#f3d9b0')
+   pane(8,78,496,151,'#453a2e',10)
+   doors(189,73,125,182,bronze)
+   beam(33,14,446,50,'#ac4430')
+   bright('HOTEL TRAMONTANA',256,38,426,35,white,'Georgia')
+   for(const x of [36,154,362,481]){
+     r('#ffc788',x-11,155,22,14);r(white,x-7,169,14,3);lamp(x,116)
+   }
+   r('#ab5e48',0,228,188,28);r('#ab5e48',319,228,193,28)
+ }else if(id==='secretos-de-india'){
+   wall(white)
+   pane(9,65,494,135,white,4)
+   doors(195,65,118,190,white)
+   for(const u of [14,326]){
+     for(let j=0;j<5;j++){
+       const x=u+j*34,col=sorbet[j+(u===14?2:0)]
+       r(sand,x+12,69,2,13)
+       r(col,x+5,82,18,56)
+       r(col,x,86,28,12)
+       r(col,x+2,126,24,49)
+       r(sand,x+6,115,16,6)
+       r(sand,x+2,166,24,6)
+     }
+     louvre(u,189,168,53,pale)
+   }
+   beam(61,6,390,51,'#aa8036')
+   bright('SECRETOS DE INDIA',256,32,368,32,'#fff0c1','Georgia')
+ }else if(id==='saona'){
+   wall('#e5d7c2')
+   pane(3,63,506,185,bronze,8)
+   doors(194,64,124,191,wood)
+   for(const x of [22,85,155,359,418,477]){
+     r(oak,x,60,1.8,42)
+     oval('#c89865',x,104,15,12);oval(sand,x,110,14,5)
+   }
+   for(const x of [2,326]){
+     r(sand,x,178,180,69)
+     for(let i=0;i<27;i++)r('#866649',x+2+6.6*i,183,2,58)
+   }
+   beam(0,0,512,58,white)
+   bright('SAONA',256,30,212,41,sea)
+ }else if(id==='habanero'){
+   wall('#353234')
+   pane(17,68,470,169,iron,4)
+   doors(168,72,177,183,iron)
+   beam(1,9,510,52,'#242022')
+   bright('HABANERO',208,36,357,39,'#e1bc8e','Georgia')
+   write('BEACH',441,36,85,18,white)
+   for(const x of [14,354])for(let i=0;i<13;i++)r('#77604d',x+11*i,137,8.5,118)
+   lamp(152,109);lamp(356,109)
+ }else if(id==='hanei-kibin'){
+   // No street advertising visible at the studio's listed address.
+   wall('#e8d0bc')
+   louvre(15,86,224,145,'#e1dbcd')
+   pane(304,54,170,196,white,2,true)
+   lamp(279,87)
+   beam(252,103,43,35,white)
+   write('10',273,121,36,26,sea,'Georgia')
+   for(const x of [11,137,223,493])leaves(x,232)
+ }else if(id==='viceversa'){
+   wall('#94634c')
+   for(let j=0;j<13;j++){
+     r('#d4aa83',0,20*j,512,1)
+     for(let k=0;k<12;k++)r('#d4aa83',k*44+j%2*22,20*j,1,20)
+   }
+   doors(21,62,136,193,wood)
+   pane(166,65,331,159,'#6a4132',5,true)
+   beam(6,23,200,30,'#785744')
+   write('GÉMINIS II',106,38,177,20,white,'Georgia')
+   r('#f2dcba',0,0,512,18)
+   lamp(229,40);lamp(463,40)
+ }else if(id==='rogesmar-gran-av-jaume-i-17'){
+   wall(white)
+   pane(9,69,195,148,blue)
+   for(const y of [83,121,159])housing(20,y,172,34,4)
+   doors(214,65,114,190,white)
+   r(blue,331,65,64,179)
+   pane(404,73,87,82,blue)
+   beam(4,4,504,55,blue)
+   r(white,9,9,310,45)
+   bright('ROGESMAR',164,32,293,39,blue,'Georgia')
+   write('INMOBILIARIA',415,22,164,17,white)
+   write('ADMINISTRACIÓN',415,42,164,15,white)
+   r(blue,405,168,71,34);r(pale,412,177,57,4)
+ }else if(id==='vicente-bayo'){
+   wall('#e9d7c3')
+   pane(30,81,273,158,iron,2)
+   for(let j=0;j<3;j++)housing(43,92+44*j,248,39,5)
+   doors(313,81,164,174,slate)
+   beam(17,13,477,59,white)
+   for(const [x,y,col] of [[52,43,iron],[72,27,slate],[72,59,slate],[92,43,iron]]){
+     c.save();c.translate(x,y);c.rotate(Math.PI/4);r(col,-10,-10,20,20);c.restore()
+   }
+   write('VICENTE BAYO',294,34,345,34,iron)
+   r(ink,249,51,245,21);write('INMOBILIARIA',372,62,207,14,white)
+ }else if(id==='pizzeria-l-etrusquino'){
+   wall('#fcf5e4')
+   pane(4,51,504,185,iron,4)
+   ceramics(9,153,247,90,17)
+   r(wood,2,143,266,10)
+   doors(316,66,167,189,iron)
+   for(const x of [53,123,192,261]){
+     r(ink,x,52,2,41)
+     oval('#dbc08c',x+1,91,16,13);oval(sand,x+1,96,16,5)
+   }
+   beam(10,4,492,52,'#332c28')
+   write('PIZZERÍA',256,18,144,15,white)
+   bright('L’ETRUSQUINO',256,37,335,28,white,'Georgia')
+   oval(red,57,28,17);oval(lime,450,28,17)
+ }else if(id==='maui-sup-surf'){
+   wall('#f8f6e8')
+   r('#56b9b3',38,35,242,219)
+   beam(18,42,480,12,white)
+   r('#f8f6e8',278,54,32,201)
+   pane(71,79,107,126,white,2)
+   for(let j=0;j<13;j++)r(iron,75+8*j,81,1.7,128)
+   doors(307,55,142,201,'#dbd7c8')
+   beam(193,83,60,58,white)
+   r('#238b90',196,85,54,54)
+   write('SUP',223,105,47,19,white)
+   write('SURF',223,124,49,12,white)
+   for(let j=0;j<3;j++){
+     const x=15+j*19
+     oval('#20303366',x+2,170,11,81)
+     oval([fire,white,gold][j],x,165,10,82)
+     r(blue,x-7,143,14,9)
+     r(white,x-7,161,14,7)
+   }
+   for(let j=0;j<5;j++)r(pale,281,64+29*j,16,6)
+   r('#56b9b3',38,2,242,42)
+   write('ESCUELA DE SURF',157,25,181,15,white)
+   write('308',380,32,63,22,slate)
+   leaves(480,237)
+ }else if(id==='mares-benicassim'){
+   wall('#f6f0dc')
+   doors(34,54,156,201,slate)
+   pane(188,58,86,172,iron)
+   r('#314c2f',275,14,222,230)
+   for(let j=0;j<72;j++){
+     const x=283+j%12*18,y=33+36*Math.floor(j/12)
+     oval(j%3?'#3e5a36':'#253923',x,y,6,12)
+   }
+   oval('#cfb680',386,111,65,62)
+   write('Mares',386,111,114,36,wood,'Georgia','italic')
+   r(wood,265,54,3,44);oval(sand,266,99,19,17)
+   leaves(306,232);leaves(479,231)
+ }
+}
+
+export function plazaTrim({id},b,depth){
+ const post=(color,xx,top=64,w=5)=>{for(const x of xx)b(color,x,(top+255)/2,.098,w,255-top,.131)}
+ const sill=(col,x,y,w,z=.24,h=6)=>b(col,x,y,z*.5,w,h,z)
+ function canopy(color,y,d,x=256,len=500){
+   const z=Math.min(d,Math.max(depth,.32))
+   b(color,x,y,z*.5,len,5,z,0,.115)
+   b(color,x,y+9,z-.017,len,10,.041)
+   for(const k of [-1,1])b(white,x+k*(len*.5-5),y-2,z*.5,4,4,z,0,.115)
+ }
+ sill(white,256,2,511,.186,4)
+ if(id==='b-v'||id==='audire'){
+   post(white,[11,499],62,7)
+   sill(white,256,61,499,.271,4)
+   if(id==='b-v')sill(white,338,234,303,.232)
+   else sill(pale,89,222,159,.262)
+ }else if(id==='farmacia-saura'){
+   post(white,[16,267,459],68,6)
+   sill(pine,256,61,491,.187,4)
+   sill(pale,140,225,249,.249)
+   for(const u of [352,382])b(slate,u,155,.181,5,46,.086)
+ }else if(id==='centro-veterinario-maria-pardo'){
+   post(iron,[210,311],79,5)
+   sill(white,277,73,456,.265,5)
+   for(const x of [128,417])sill(pale,x, x<150?178:205,138,.197,5)
+ }else if(id==='consum-torre-sant-vicent'){
+   post(slate,[40,344],60,7);sill(fire,256,54,512,.216)
+   b(slate,371,213,.263,37,78,.477)
+ }else if(id==='giulianis-beach'){
+   post(white,[17,492],72,10);sill(blue,256,69,512,.295)
+ }else if(id==='heladeria-lolin'){
+   post(white,[7,321,496],60,6)
+   sill(lime,256,59,509,.268,4)
+   sill(white,166,196,291,.517)
+ }else if(id==='el-sol-torre-sant-vicent'){
+   post(white,[11,273,496],60,6)
+   sill(sea,255,53,457,.42,4)
+   sill(white,140,232,258,.289)
+ }else if(id==='la-garnatxa-del-mar'){
+   post(oak,[6,181,337,506],60,7)
+   sill(wood,256,60,510,.36)
+   for(const u of [57,121,393,457])b(sand,u,115,.192,22,12,.276)
+ }else if(id==='angelo-torre-sant-vicent'){
+   post(red,[11,292,503],62,9)
+   canopy(red,67,1.19)
+   sill(white,155,185,267,.465)
+ }else if(id==='torreon'){
+   post(sand,[8,180,334,503],66,9)
+   sill(white,256,65,511,.36)
+   for(const u of [87,424])sill(white,u,151,157,.347,7)
+ }else if(id==='hotel-tramontana'){
+   post(wood,[7,186,317,506],68)
+   sill('#ac4430',256,65,454,.21,4)
+   for(const u of [96,415])sill(bronze,u,228,175,.329,5)
+ }else if(id==='secretos-de-india'){
+   post(white,[6,188,320,506],62)
+   sill(gold,256,56,397,.209,4)
+   for(const u of [98,411])sill(white,u,189,173,.228)
+ }else if(id==='saona'){
+   post(bronze,[3,193,319,506],61)
+   sill(white,256,58,509,.317,5)
+   for(const u of [91,415])sill(sand,u,179,174,.304)
+ }else if(id==='habanero'){
+   post(iron,[11,161,352,493],66,9)
+   sill(iron,256,63,512,.303)
+   for(const u of [85,426])sill(wood,u,137,156,.302)
+ }else if(id==='hanei-kibin'){
+   post(white,[300,477],54,7)
+   sill(white,125,83,234,.197)
+   canopy('#dbcbb1',45,.814,386,189)
+ }else if(id==='viceversa'){
+   post(wood,[18,161,498],62,6)
+   sill('#e4d1aa',256,16,511,.41)
+   sill(wood,329,223,341,.231)
+ }else if(id==='rogesmar-gran-av-jaume-i-17'){
+   post(blue,[8,202,331],61)
+   sill(blue,256,58,506,.29)
+   sill(blue,106,218,196,.244)
+   b(blue,440,187,.173,70,37,.321)
+ }else if(id==='vicente-bayo'){
+   post(slate,[27,306,480],80,7)
+   sill(iron,256,75,488,.292,4)
+   sill(white,165,240,279,.239)
+ }else if(id==='pizzeria-l-etrusquino'){
+   post(iron,[2,308,503],60,5)
+   sill(iron,256,56,497,.246,4)
+   sill(wood,135,147,264,.453,10)
+ }else if(id==='maui-sup-surf'){
+   post(white,[34,281,452],55,7)
+   sill(white,255,41,390,.26,6)
+   sill(white,125,208,117,.37,7)
+ }else if(id==='mares-benicassim'){
+   post(slate,[31,191,273],54,5)
+   sill(white,149,51,257,.29)
+   for(const x of [304,470])b(wood,x,225,.2,39,45,.345)
+ }
+}

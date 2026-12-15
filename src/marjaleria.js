@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface} from './art.js'
 import {random,collides,buildingIndex} from './geo.js'
+import {maresHome} from './ratlla.js'
 import {marjal} from './airfield.js'
 
 // Keep the orientation of each footprint, including the garden pools.
@@ -28,6 +29,7 @@ export function marjaleria({scene,height,map}){
    if(h>4)b.block('#77583c',x,y+h*.21-.1,z,.32,h*.61,.32)
  }
  for(const [x,z,a,w,d,floors] of marjal.homes){
+   if(maresHome([x,z]))continue
    const h=floors*3.13+rng()*.23,y=height(x,z)
    b.block(pick(walls),x,y+h/2-.45,z,w,h+.9,d,-a)
    if(rng()<.72&&Math.min(w,d)>3.5){

@@ -109,13 +109,14 @@ async function check(touch){
      'iberian-kebab','la-goldonera','pinguin-s','belumar',
      '2000','tasca-el-pollo-186','alemi','orange-costa-sl','peluqueria-estetica-unisex','cesar-ruiz',
      'bora-bora','columbretes','supermercado-kon-tiki','biblioteca-del-mar-heliopolis','acta2',
-     'il-tartufo','sara-tiendas','minim','mares-benicassim']){
+     'il-tartufo','sara-tiendas','minim','mares-benicassim','saona','torreon','centro-veterinario-maria-pardo',
+     'farmacia-saura','vicente-bayo','giulianis-beach','pizzeria-l-etrusquino','maui-sup-surf','hotel-tramontana','la-garnatxa-del-mar']){
      const id='local-'+key,t=commerce.find(t=>t.id===id)
      await open()
      await filter(t.group)
      await click('[data-vista="'+id+'"]')
      await arrive(id);await snap(key)
-     if(key==='farmacia-azulmar'||key==='hula-hula-bar'||key==='intelier-orange'||key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'||key==='tacos-3-mexicanos'||key==='belumar'){
+     if(key==='torreon'||key==='saona'||key==='mares-benicassim'||key==='farmacia-azulmar'||key==='hula-hula-bar'||key==='intelier-orange'||key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'||key==='tacos-3-mexicanos'||key==='belumar'){
        await click('#clock');await page.fill('#hour','22:20');await click('#apply')
        await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
        await snap(key+'-noche')

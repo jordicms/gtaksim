@@ -20,7 +20,7 @@ const elevation={
  'consum-gimeno-tomas':.28,'mas-dels-frares':.273,'lopera':.32,'serviverd':.518
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
-const visitingHour={'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
+const visitingHour={'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
  return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:elevation[id],time:trade==='pub'?1255:visitingHour[id]??672,shop:row,group:shopGroup(trade),

@@ -1,5 +1,6 @@
+import {maresFront} from './ratlla.js'
 import {sites} from './lodgings.js'
-import {arcadeStalls,ribaltaStalls} from './arcades.js'
+import {arcadeStalls,ribaltaStalls,senillarStalls} from './arcades.js'
 import {groundFoot} from './civic.js'
 import {move,yaw,segment} from './geo.js'
 
@@ -43,7 +44,7 @@ export const counters={
  'jimena':[-61.8,-668.2,1.54,8.5,4.8],
  'jota-s':[-46.1,-661.7,-1.6,6.4,4],
  'kiosco-pizarro-playa':[-53.8,-956.4,1.67,4.4,3.8],
- 'mares-benicassim':[874.2,4335.4,1.51,10,5],
+ 'mares-benicassim':[maresFront[0],maresFront[1],Math.PI-maresFront[2],...maresFront.slice(3)],
  'gorilla-box-benicassim':[...sites.box.slice(0,2),Math.PI-sites.box[2],9,5.3],
  'columbretes':[172.99,2916.11,1.01154,5,4],
  'botavara':[-94.9,508.7,1.31,9.85,4.87],
@@ -52,9 +53,12 @@ export const counters={
  'biblioteca-del-mar-heliopolis':[240.65,3044.18,-2.13055,6.6,4.6],
  'mas-dels-frares':[...sites.pistas.slice(0,2),Math.PI-sites.pistas[2],10.26,.36]
 }
-export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
- id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:id==='la-maranya'?6.5:3.47,levels:id==='la-maranya'?2:1
-})).concat(arcadeStalls,ribaltaStalls)
+export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>{
+ const levels=id==='la-maranya'||id==='mares-benicassim'?2:1
+ return {
+   id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:levels===2?6.5:3.47,levels
+ }
+}).concat(arcadeStalls,ribaltaStalls,senillarStalls)
 
 // These signs belong to existing custom models, rather than a second
 // building or an invented storefront on the next parcel.

@@ -17,6 +17,7 @@
     "circulacion": "node scripts/circulacion.mjs",
     "desvio": "node scripts/desvio.mjs",
     "navegador": "node scripts/navegador.mjs",
+    "carga": "node scripts/carga.mjs",
     "recorrido": "node scripts/recorrido.mjs",
     "interior": "node scripts/interior.mjs",
     "escaparates": "node scripts/escaparates.mjs",

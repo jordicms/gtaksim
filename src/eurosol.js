@@ -1,4 +1,4 @@
-import {courtyardLand,shoppingCourts,ribaltaGalleries} from './arcades.js'
+import {courtyardLand,shoppingCourts,ribaltaGalleries,senillarCourt} from './arcades.js'
 import {diners} from './diners.js'
 import {footprint,offset} from './ratlla.js'
 import {collides} from './geo.js'
@@ -174,13 +174,15 @@ function shopAprons(){
 export function eurosolPlan(avenue,obstacles,height){
  const {at}=avenue
  const courts=shoppingCourts(height,obstacles),annex=shoppingCourts(height,obstacles,ribaltaGalleries)
- const land=courtyardLand([...courts,...annex])
+ const [surf]=shoppingCourts(height,obstacles,[senillarCourt])
+ const land=courtyardLand([...courts,...annex,surf])
  const site=siteBoundary.map(([t,d])=>at(t,d).slice(0,2))
  obstacles.push({p:site,eurosol:'works'})
  const fixture=(kind,q,w,l)=>obstacles.push({p:footprint(q,w,l),eurosol:kind})
  const outdoor=terraces(courts,fixture)
  const plots=gardens(at,fixture,outdoor),aprons=shopAprons()
  const pavement=(x,z)=>{
+   if(z>4078&&z<4162&&x>838)return surf.pavement(x,z)
    if(z>2200&&z<2530&&x> -170&&x< -42){
      for(const c of annex){
        const y=c.pavement(x,z)
@@ -201,5 +203,5 @@ export function eurosolPlan(avenue,obstacles,height){
  const reserved=(x,z)=>z>2200&&land.near(x,z,4.7)||z>1609&&z<2086&&x> -258&&x< -135&&(
    land.near(x,z,3.8)||z>1881&&z<1958&&collides(site,x,z,2)||
    z>1813&&z<1856&&x> -218||z>1878&&z<1948&&x< -215||z>1950&&z<2087&&x> -218&&x< -145)
- return {annex,courts,site,aprons,...outdoor,...plots,land,pavement,reserved}
+ return {annex,surf,courts,site,aprons,...outdoor,...plots,land,pavement,reserved}
 }

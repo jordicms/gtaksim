@@ -226,10 +226,12 @@ test('El pedal detiene la marcha atrás sin lanzar el coche hacia delante',()=>{
  assert.ok(l.speed<.05)
 })
 test('El panel de conducción no tapa ni sustituye la pantalla de arranque',()=>{
- const html=read('src/page.html','utf8')
+ const html=read('src/page.html','utf8').replace('<!--LOADING-->',read('src/loading.html','utf8'))
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
  assert.equal(ids.length,new Set(ids).size)
- assert.match(html,/<div id="load">[^<]*<span>/)
+ assert.match(html,/<div id="load" [^>]+>/)
+ assert.ok(html.indexOf('id="load"')<html.indexOf('id="gameUI"'))
+ assert.match(html,/<span role="status">Preparando Benicàssim/)
  for(const [,name] of read('src/labUI.js','utf8').matchAll(/\bel\('([^']+)'\)/g))assert.ok(ids.includes(name),name)
 })
 

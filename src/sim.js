@@ -148,6 +148,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
+ s.plazaGuests=inland?.plaza?.guests
  s.ribaltaGuests=inland?.ribalta?.guests
  s.hotelGuests=inland?.hotels?.guests
  s.eurosolGuests=inland?.eurosol?.guests

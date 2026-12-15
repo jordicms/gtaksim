@@ -1,6 +1,6 @@
 import {footprint,offset} from './ratlla.js'
 import {buildingIndex} from './geo.js'
-import {diners} from './diners.js'
+import {gardenPlan} from './gardenPlan.js'
 
 // Seaward faces and garden gates. Positive local Z points out into the
 // garden. Viewpoint, paving and collision objects use the same local axes.
@@ -61,35 +61,7 @@ function camping(focus){
 
 export function ribaltaPlan(map,obstacles,eurosol){
  if(map.buildings[15096]?.p[0][0]!==-252.2||!eurosol?.annex)return
- const props=[],dining=[],shades=[],areas=[]
- const {join,guests}=diners()
- function focus(name){
-   const o=ribaltaSites[name]
-   const q=(x,z,a=0)=>{const r=offset(o,x,z);r[2]+=a;return r}
-   const area=(x,z,w,d)=>areas.push({p:footprint(q(x,z),w,d)})
-   const solid=(p,kind)=>obstacles.push({p,ribalta:kind})
-   const element=(kind,x,z,w,d,h,a=0)=>{
-     const p=q(x,z,a)
-     props.push({name,kind,p,w,d,h,x,z,a})
-     solid(footprint(p,w,d),kind)
-   }
-   const palm=(x,z,h)=>element('palm',x,z,.56,.56,h)
-   const hedge=(x,z,w,d,h)=>element('hedge',x,z,w,d,h)
-   const sun=(x,z,size,kind)=>{
-     shades.push({name,x,z,size,kind})
-     solid(footprint(q(x,z),.12,.12),'parasol')
-   }
-   return {area,element,palm,hedge,sun}
- }
- function meal(venue,origin,x,z,y,palette){
-   const q=offset(origin,x,z),i=dining.length
-   dining.push({venue,origin,x,z,y,palette,q})
-   // A table on the deck must not block the walkway beneath.
-   if(y<1)obstacles.push({p:footprint(q,1.04,2.067),ribalta:'table'})
-   if(i%3!==1)join(venue,origin,q,y+.51,.747,9.23,12.09,false,i%4===0?-1:0)
-   if(i%5!==2)join(venue,origin,q,y+.51,.747,12.49,16.28)
-   if(i%3!==0)join(venue,origin,q,y+.51,.747,19.74,23.21)
- }
+ const {focus,meal,props,dining,shades,areas,guests}=gardenPlan(ribaltaSites,obstacles,'ribalta')
  camping(focus)
  const garage=eurosol.annex[1].origin
  for(const [x,z,w,l] of [[-5.684,4.25,11.34,.238],[-5.684,8.769,11.34,.238],[-12.14,6.51,2.054,4.743]])

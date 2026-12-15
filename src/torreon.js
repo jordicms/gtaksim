@@ -80,10 +80,10 @@ export function torreonPlan(map,obstacles=[]){
  for(const [from,to] of [[106,120.8],[66,94],[46,57],[18,27],[-5,2]]){
    between('seat',4.67,from,to,.62,.49)
  }
- for(const z of [116.6,112.3,96,81,75,69,55,26,21,5,-2,-23,-29,-57]){
+ for(const z of [116.6,112.3,96,81,75,69,60,26,21,5,-2,-23,-29,-57]){
    wall('seat',at(z-1,-4.42),at(z+1,-4.42),.59,.48)
  }
- for(const z of [145,126,108,87,68,49,26,4,-21,-44,-63])prop('lamp',at(z,-4.15),angle(z))
+ for(const z of [145,126,108,87,68,41,26,4,-21,-44,-63])prop('lamp',at(z,-4.15),angle(z))
  prop('sign',at(146,-3.45),angle(146))
  prop('mosaic',at(114,-7.63),0,.76)
  for(const z of [121,92,63,31,12,-14,-47,-66])prop('bollard',at(z,3.8))

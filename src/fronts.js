@@ -197,7 +197,10 @@ export function joinery(writer,front,a,b,base,h){
  if(!(strip&&levels===1))slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)
-   if(front.stores.some(t=>t.id==='supermercado-kon-tiki'))return
+   if(front.stores.some(t=>t.id==='supermercado-kon-tiki'||t.seafront&&[
+     'hotel-tramontana','farmacia-saura','centro-veterinario-maria-pardo','viceversa',
+     'heladeria-lolin','la-garnatxa-del-mar','audire','b-v','pizzeria-l-etrusquino','mares-benicassim'
+   ].includes(t.id)))return
    if(front.stores.some(t=>t.id==='centre-de-salut')){
      slab('#f0efea',0,(level+h)*.5,.04,length,h-level,.115)
      for(const k of [-1,1])for(let n=0;n<6;n++)for(const y of [.51,.77,1.03])

@@ -8,7 +8,7 @@ const pine='#306341',amber='#d99c4d',stone='#c8ad93',steel='#999d97',blue='#2445
 const cream='#f9ebce',leaf='#649342',dusk='#626564',orange='#d55621'
 const half=Math.PI*.5
 
-function fixture(view,item){
+export function fixture(view,item){
  const {kind,p,w,d,h}=item
  const {b,seto,t,o,sign}=kit(view,p)
  if(kind==='camper'||kind==='tent'||kind==='bungalow'){campPitch(view,p,kind,item.x,item.z);return}
@@ -148,8 +148,8 @@ function fixture(view,item){
    }
  }
 }
-function cover(view,{name,x,z,size,kind}){
- const r=offset(ribaltaSites[name],x,z),{t,o,b}=kit(view,r)
+export function cover(view,{name,x,z,size,kind},sites=ribaltaSites){
+ const r=offset(sites[name],x,z),{t,o,b}=kit(view,r)
  t(white,0,0,1.272,.052,2.553,.052)
  if(kind==='square'){
    for(const k of [-1,1]){

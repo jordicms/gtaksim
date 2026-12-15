@@ -189,7 +189,7 @@ export function deviceTest(s,view,atlas,coarse){
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden)stop('Prueba interrumpida al ocultar la pestaña.')
  })
- el('hud').hidden=true;host.hidden=false;el('load').hidden=true
+ el('hud').hidden=true;host.hidden=false
  el('view').hidden=!view;el('aerial').hidden=!!view
  trafficLap(s);update();paint(0);show()
 }

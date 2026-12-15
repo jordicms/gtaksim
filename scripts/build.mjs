@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto'
+import {loading} from './loading.mjs'
 import {generateKTX} from './ktx.mjs'
 import {bake} from './zones.mjs'
 import {build} from 'esbuild'
@@ -14,7 +15,8 @@ const model=gzipSync(await readFile('assets/Levante-GT.glb'),{level:9}).toString
 const coast=gzipSync(await readFile('assets/Litoral.glb'),{level:9}).toString('base64')
 const paseo=gzipSync(await readFile('assets/Paseo.glb'),{level:9}).toString('base64')
 const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
-const css=await read('src/style.css')
+const splash=await loading()
+const css=await read('src/style.css')+'\n'+splash.css
 const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022'})
 const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
@@ -23,12 +25,13 @@ await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
 const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
-const page=extra=>template.replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
-await writeFile('Brisa.html',page('window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
-await writeFile('web/index.html',page('window.zones='+JSON.stringify(manifest)+';'))
+const page=(screen,extra)=>template.replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
+await writeFile('Brisa.html',page(splash.offline,'window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
-const viewer=(await read('src/estudio.html')).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)
+const viewer=(await read('src/estudio.html')).replace('/*LOADING_CSS*/',()=>splash.css)
+ .replace('<!--LOADING-->',()=>splash.collection).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)
 await writeFile('Litoral.html',viewer+'\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->')
 const other=viewer.replace('window.litoral="'+coast+'"','window.paseo="'+paseo+'"').replaceAll('Litoral','Paseo').replace('Colección litoral','Colección paseo')
 await writeFile('Paseo.html',other+'\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->')

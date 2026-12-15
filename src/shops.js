@@ -2,7 +2,7 @@ import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
-import {artwork,catalogueStyles,upperShops,eurosolShops} from './shopStyle.js'
+import {artwork,catalogueStyles,upperShops,eurosolShops,plazaShops} from './shopStyle.js'
 export {catalog}
 
 // Convert metre offsets along a cadastral edge into offsets increasing to
@@ -27,7 +27,7 @@ export function retailBlocks(map,solid,labels=[]){
    face.house=style.house||face.house
    const x1=side>0?lo:len-hi,x2=side>0?hi:len-lo
    const headroom=b.arcade?(b.arcade.raised?.38:.423):style.id==='la-rosa-de-los-vientos'?.49:0
-   ;(face.stores??=[]).push({...style,headroom,seafront:eurosolShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
+   ;(face.stores??=[]).push({...style,headroom,seafront:eurosolShops.includes(style.id)||plazaShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
  const styles=catalogueStyles(catalog)
  for(const [i,row] of catalog.entries()){

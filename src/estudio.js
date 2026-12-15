@@ -99,6 +99,8 @@ async function start(){
  document.addEventListener('click',()=>dirty=true)
  addEventListener('keydown',()=>dirty=true)
  addEventListener('resize',()=>dirty=true)
+ renderer.render(scene,camera);dirty=false
+ brisaLoading.done()
  renderer.setAnimationLoop(()=>{controls.update();if(dirty){renderer.render(scene,camera);dirty=false}})
 }
-start().catch(e=>{el('h1').textContent='No se pudo abrir la colección';el('#stats').textContent=e.message;console.error(e)})
+start().catch(e=>{console.error(e);brisaLoading.fail('No se pudo abrir la colección.')})

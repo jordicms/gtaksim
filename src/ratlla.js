@@ -4,6 +4,10 @@ import {endBassot} from './bassot.js'
 // Ferrandis Salvador, from the crossing after Pintor Tasio to the north
 // entrance of the roundabout. Chainage is measured on the map's Z axis.
 export const endRatlla=4298.8,plazaStart=4279.4,parada=3956.26
+// The corner restaurant belongs to the first plot of the Grau.
+// Its two storeys replace the corresponding distant cadastral box.
+export const maresHome=([x,z])=>x===876&&z===4337.6
+export const maresFront=[881.1732264,4335.5899681,1.94138898,8,11.1]
 export const island=[897,4309.5],piruli=[916.6,4307.8]
 export const fountains=[[3761.43,7.18],[4026.96,7.75]]
 export const streets=[[3787.8,'Rafael Balaguer'],[4014,'La Curva'],[4099.7,'El Senillar']]
@@ -48,7 +52,10 @@ export function* blocks(crosses){
 export function* fences(){
  for(let a=endBassot;a<4272;a+=2.35){
    const b=Math.min(4272,a+2.35),z=between(a,b)
-   if(sideRoad(z)||gate(z)||Math.abs(z-3752)<3.15||z>3943&&z<3954)continue
+   // Number 308 has its own railings with three openings at the steps.
+   if(z>4103&&z<4140)continue
+   // Shop access to the lower level of number 268, beside the main gate.
+   if(sideRoad(z)||gate(z)||Math.abs(z-3752)<3.15||Math.abs(z-3761.9)<4.4||z>3943&&z<3954)continue
    const style=z<3748||z>4110&&z<4172?'white':z<3788||z>4180&&z<4245?'brick':
      z<3850||z>4014&&z<4100?'rail':'garden'
    yield {a,b,z,style}

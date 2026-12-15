@@ -41,6 +41,16 @@ export const ribaltaGalleries=[
   stairs:[[-3.69,3.87]],shops:[[-8.22,'b-i-ptanegra',4.98]]}
 ]
 
+// The homes at 308 share one raised terrace. The restaurant and the surf
+// school face the public sunken court to the north of the two main stairs.
+export const senillarCourt={
+ number:308,origin:[867.1,4117.8,.25341],depth:10.941,back:2.386,
+ lo:-12.3,hi:21.5,floor:-1.28,deck:2.03,rail:'#3d4748',planters:[],seats:[],
+ stairs:[[5.82,5.016],[13.74,3.664,true],[19.016,3.664,true]],
+ landing:{edge:11.31,front:4.71},
+ shops:[[-12.3,'pizzeria-l-etrusquino',7.19,-.17],[.104,'maui-sup-surf',6.14,.36],[11.31,null]]
+}
+
 const point=(o,x,z)=>offset(o,x,z).slice(0,2)
 const centre=(p,q)=>p.map((t,i)=>(t+q[i])*.5)
 const world=(o,p)=>p.map(([x,z])=>point(o,x,z))
@@ -76,16 +86,17 @@ export function courtUnits(court){
  }
  return result
 }
-export const apron=(number,u)=>number===152||number===170?2.54:number===140?.6+Math.min(3.21,Math.max(0,(u-9.2)*.223)):.56
+export const apron=(number,u)=>number===308?1.98:number===152||number===170?2.54:number===140?.6+Math.min(3.21,Math.max(0,(u-9.2)*.223)):.56
 const stallsFor=courts=>courts.flatMap(court=>courtUnits(court).filter(u=>u.id).map(u=>({
  id:u.id,p:u.p,h:u.top-u.bottom,levels:1,arcade:{datum:court.origin,base:u.bottom,walk:u.walk,raised:u.raised}
 })))
 export const arcadeStalls=stallsFor(galleries)
 export const ribaltaStalls=stallsFor(ribaltaGalleries)
+export const senillarStalls=stallsFor([senillarCourt])
 export const arcadeDoors=new Map(arcadeStalls.map(b=>[b.id,b.arcade.walk]))
 arcadeDoors.set('la-rosa-de-los-vientos',point(galleries[0].origin,-4.08,-1.55))
 
-export const tieredDoors=new Map([...arcadeDoors,...ribaltaStalls.map(b=>[b.id,b.arcade.walk])])
+export const tieredDoors=new Map([...arcadeDoors,...ribaltaStalls.concat(senillarStalls).map(b=>[b.id,b.arcade.walk])])
 
 // Convex subtraction, preserving the original winding and interpolated
 // height of the terrain triangles even where the quads cross sector seams.
@@ -162,7 +173,7 @@ export function shoppingCourts(height,obstacles,definitions=galleries){
      wall([0,start],[0,a]);start=b
      const curb=height(...point(o,0,u))-datum+.121,to=up?deck:floor
      const n=Math.ceil(Math.abs(to-curb)/.178)
-     const run=n*(up?.284:.295),end=up?(c.number===138?4.96:4.71):run
+     const run=n*(up?.284:.295),end=up?(c.landing?.front??(c.number===138?4.96:4.71)):run
      const dy=(to-curb)/n
      const y=i=>curb+dy*Math.min(i+1,n)
      steps.push({u,w,up,curb,to,run,n,dy,y,end})
@@ -172,13 +183,24 @@ export function shoppingCourts(height,obstacles,definitions=galleries){
        block('handrail',q,end,.131)
        edges.push({u:z,end,curb,to,run,up})
      }
-     if(up)block('landing',offset(o,-end,u),.15,w)
+     if(up&&!c.landing)block('landing',offset(o,-end,u),.15,w)
    }
    wall([0,start],[0,rear])
    wall([-depth,lo],[0,lo],'side')
    if(corner){
      wall(corner[2],corner[3]);wall(corner[3],corner[4],'side')
    }else wall([0,hi],[-depth,hi],'side')
+   if(c.landing){
+     const {edge,front}=c.landing
+     block('parapet',offset(o,-depth/2,edge),depth,.223)
+     const gaps=steps.filter(s=>s.up)
+     let stop=edge
+     for(const {u,w} of [...gaps,{u:hi,w:0}]){
+       const end=u-w/2
+       if(end>stop)block('planter',offset(o,-front/2,(end+stop)/2),front,end-stop)
+       stop=u+w/2
+     }
+   }
    for(const v of units)if(!v.id)solid('shutter',v.p)
    for(const [x,z,r] of c.planters??(c.number===124?[[-.71,-10.88,.75],[-.61,10.15,.625]]:
      c.number===138?[[-.78,-5.4,.832],[-.76,13.07,.83]]:[[-1.03,-7.77,.78],[-.974,19.41,.84],[-20.41,38.77,.69]])){
@@ -205,7 +227,8 @@ export function shoppingCourts(height,obstacles,definitions=galleries){
      if(t<0&&-t<apron(c.number,u)&&u>=lo&&u<=rear)return .123
      if(t>=0&&t<=depth&&u>=lo&&u<=hi||corner&&collides(plans[1],x,z,0)){
        const stair=steps.find(v=>Math.abs(u-v.u)<=v.w*.5&&t<=v.end)
-       const h=stair?datum+stair.y(Math.floor(t*stair.n/stair.run)):land
+       const landing=c.landing&&u>=c.landing.edge&&t>=c.landing.front
+       const h=landing?datum+deck:stair?datum+stair.y(Math.floor(t*stair.n/stair.run)):land
        return h-height(x,z)
      }
    }

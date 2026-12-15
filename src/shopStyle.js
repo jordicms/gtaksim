@@ -56,6 +56,14 @@ export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orc
 export const hotelShops=['forn-garcia','farmacia-m-luz-guimera','lopera','art-on-you',
  'hotel-montreal','les-barraques','hotel-bersoca','consum-gimeno-tomas','intelier-orange',
  'dinamedia','serviverd','mas-dels-frares','gorilla-box-benicassim']
+export const plazaShops=[
+ 'audire','farmacia-saura','centro-veterinario-maria-pardo','b-v',
+ 'giulianis-beach','heladeria-lolin','la-garnatxa-del-mar','el-sol-torre-sant-vicent',
+ 'consum-torre-sant-vicent','angelo-torre-sant-vicent','torreon','hotel-tramontana',
+ 'secretos-de-india','saona','habanero','hanei-kibin',
+ 'viceversa','rogesmar-gran-av-jaume-i-17','vicente-bayo','pizzeria-l-etrusquino',
+ 'mares-benicassim','maui-sup-surf'
+]
 export const ribaltaShops=['coaliment','hula-hula-bar','thelma','b-i-ptanegra','farmacia-azulmar',
  'tele-y-salva','autoservicio-heliopolis','casa-sergio','estetica-152','prensa-152',
  'pasteleria-152','frutas-paradis','lucuma-beach']
@@ -63,7 +71,7 @@ export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-c
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
