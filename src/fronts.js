@@ -189,6 +189,12 @@ export function joinery(writer,front,a,b,base,h){
  slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)
+   if(front.stores.some(t=>t.id==='centre-de-salut')){
+     slab('#f0efea',0,(level+h)*.5,.04,length,h-level,.115)
+     for(const k of [-1,1])for(let n=0;n<6;n++)for(const y of [.51,.77,1.03])
+       slab('#605f5d',k*(1.46+n*.287),level+y,.106,.08,.134,.02)
+     return
+   }
    if(front.plate!=null){
      const x=(platePosition(front,length).t-.5)*length
      const {gap,top}=plateMount(front,length)

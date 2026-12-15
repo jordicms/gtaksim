@@ -2,7 +2,7 @@ import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
-import {design} from './shopStyle.js'
+import {artwork,catalogueStyles} from './shopStyle.js'
 export {catalog}
 
 // Convert metre offsets along a cadastral edge into offsets increasing to
@@ -27,9 +27,10 @@ export function retailBlocks(map,solid,labels=[]){
    const x1=side>0?lo:len-hi,x2=side>0?hi:len-lo
    ;(face.stores??=[]).push({...style,left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
+ const styles=catalogueStyles(catalog)
  for(const [i,row] of catalog.entries()){
    if(!row.wall)continue
-   const style={...design(row,i,catalog.length),tables:row.tables}
+   const style={...styles[i],tables:row.tables}
    attach(row.wall,style)
    // Continue the dark surround around the clipped corner of the ice
    // cream shop. The door and the full-width lettering face Sant Tomàs.
@@ -37,6 +38,13 @@ export function retailBlocks(map,solid,labels=[]){
      const [block]=row.wall
      attach([block,4,-1,0,2.1,0],style,true)
      attach([block,3,-1,0,6.98,.56],style,true)
+   }else if(row.id==='clinica-dental'||row.id==='oii-sushi'){
+     const [block]=row.wall,clinic=row.id==='clinica-dental'
+     const p=buildings[block].p
+     const flank={...style,tables:undefined,elevation:clinic?artwork.indexOf('dental-side'):style.elevation}
+     for(const i of clinic?[16,17,18,19,20,21,22]:[8]){
+       attach([block,i,-1,0,dist(p[i],p[i+1]),clinic?.14:.47],flank,true)
+     }
    }
  }
  return {fronts,buildings,labels}

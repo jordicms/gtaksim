@@ -1,3 +1,5 @@
+import {castelloRoads} from './castello.js'
+import {castelloView} from './castelloView.js'
 import {packSurface} from './packSurface.js'
 import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
@@ -312,6 +314,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
+  if(town)castelloView({...shoreView,batch,breezes})
   heliopolis(shoreView)
   terrersView(shoreView)
   corteView(shoreView)
@@ -418,6 +421,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const lampMat=new T.MeshBasicMaterial({color:'#fff3ae'})
   const localLights=lights.length
   for(const r of map.roads)if(!r.walk&&!r.coastal&&r.w>=6&&!(town&&streetType(r))){
+    if(town&&castelloRoads.has(r.id))continue
     for(let i=1;i<r.p.length;i++){
       const a=r.p[i-1],b=r.p[i],l=dist(a,b)
       if(map.street&&isSection(r,a,b))continue

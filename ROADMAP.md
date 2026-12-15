@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [490 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [494 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,21 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** Tras Els Terrers, la revisión del centro recorre Sant Tomàs, Bayer, La Pau, Els Dolors y la plaça de l’Estació. Queda ampliar el contraste fotográfico a los frentes sin vista individual y actualizar los que cambien de actividad.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló y les Corts. El siguiente paso es ampliar el contraste fotográfico a los locales que aún comparten diseño y al resto de la costa.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 20 · Castelló, les Corts y los talleres · 15 de diciembre de 2026
+
+[Visita los números 60 y 62 de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=avenida-castello), [cruza les Corts](https://jordicms.github.io/gtaksim/index.html?vista=corts) o [llega a las naves de Isaac Peral](https://jordicms.github.io/gtaksim/index.html?vista=local-carpinteria-lopez).
+
+- El [directorio](COMERCIOS.md) recoge 494 destinos y 92 vistas de calle fechadas. Los 37 alzados nuevos elevan a 85 el total de diseños individuales. Se han revisado las 18 posiciones que antes solo se conocían por tramo. Los puntos de llegada y las direcciones siguen siendo aproximaciones a las fuentes indicadas.
+- La avenida tiene 400 m de aceras continuas entre las bocacalles. En el entorno de la plaza hay una fuente de dos alturas, un barco y otros juegos infantiles, bancos, parterres, pérgolas y una parada. Se puede ir desde la fuente hasta el quiosco y cruzar el paso de peatones hacia el centro de salud.
+- Se han corregido la nave de Caravanas Tauro, el acceso a la cooperativa, el comercio local de Estatut y la ubicación de las jugueterías. El buscador conserva los nombres de las fichas que coinciden en el 62 y distingue dos cierres documentados con **Recuerdo**.
+- El programa comprueba que las cámaras de llegada queden fuera del agua, que los coches aparcados respeten los pasos y que se puedan caminar cuatro itinerarios alrededor de la plaza y los comercios. La [guía de Castelló](README.md#avinguda-de-castelló-y-la-plaza-de-les-corts) explica cómo comparar las 40 escenas.
+- Pasaron las 282 pruebas, la validación de los 440 sectores y los nueve recorridos de Chrome. La galería abre sin conexión las 80 capturas y sus enlaces. Los cuatro coches llegaron a la avioneta con menos de 1,01 m hasta el punto de subida.
 
 ## Iteración 19 · Los escaparates del casco · 14 de diciembre de 2026
 

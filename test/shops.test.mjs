@@ -12,8 +12,9 @@ import {tables,terraceSigns,shopMap,facadeBuilding} from '../src/shopStands.js'
 import {commerce,trades,shopPin} from '../src/shopRoutes.js'
 import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
 import {elevationArt} from '../src/elevationArt.js'
+import {avenueTrim} from '../src/avenueShops.js'
 import {townTrim} from '../src/oldTownShops.js'
-import {panels,paneTile,display,signTile,townShops,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -22,6 +23,7 @@ map.street=survey(map)
 const s=simulation(map)
 const solid=buildingIndex(map.buildings)
 const pools=buildingIndex(map.pools.map(p=>({p})))
+const channels=buildingIndex(map.surfaces.filter(([k])=>k==='water').map(([,p])=>({p})))
 
 test('El directorio se reproduce a partir de las referencias y cada enlace conduce al negocio correspondiente',()=>{
  const {rows,unplaced,surveyed}=shopWalks(map,refs)
@@ -80,14 +82,16 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners,['mamma-luisa','mamma-luisa'])
+ assert.deepEqual(corners.sort(),[...Array(7).fill('clinica-dental'),'mamma-luisa','mamma-luisa','oii-sushi'])
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
  for(const [old,id,label] of [
    ['natural-petshop','flora-i-fauna','Natural Petshop'],
    ['la-dolcoreta','amori-e-sapori','La Dolçoreta'],
-   ['la-montgarri','la-piccolina','La Montgarri']
+   ['la-montgarri','la-piccolina','La Montgarri'],
+   ['sara','portal-castello-62','Zapatería Sara'],
+   ['benicassim-home','portal-castello-62','Benicàssim Home']
  ]){
    assert.deepEqual(matchingTrips(tripGroups.Todos,label),['local-'+id])
    assert.equal(tripIndex('?vista=local-'+old),tripIndex('?vista=local-'+id))
@@ -114,8 +118,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[19743,20745,21858].map(i=>work.buildings[i]))
- for(const i of [19743,20745,21858]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[17712,17750,17760,17819,18970,19743,20745,21858].map(i=>work.buildings[i]))
+ for(const i of [17712,17750,17760,17819,18970,19743,20745,21858]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -123,6 +127,32 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  const changed=structuredClone(map.buildings[20745])
  changed.p[14][0]+=1
  assert.equal(facadeBuilding(changed,20745),changed)
+})
+test('Castelló mantiene las tiendas en orden y los accesos por la calle correcta',()=>{
+ const row=id=>catalog.find(t=>t.id===id)
+ const block=['abella','antonio-mata','portal-castello-62','telepizza','oii-sushi'].map(row)
+ assert.deepEqual(block.map(t=>t.wall.slice(0,2)),[[17750,15],[17712,5],[17712,6],[17712,7],[17712,9]])
+ for(const [i,t] of block.entries()){
+   assert.ok(!i||t.p[1]>block[i-1].p[1])
+   assert.ok(t.walk[0]>t.p[0]&&t.point[0]>t.walk[0])
+ }
+ assert.deepEqual(row('caravanas-tauro').wall.slice(0,2),[16852,9])
+ assert.ok(dist(row('caravanas-tauro').p,[-1040.6,863.1])<.2)
+ assert.equal(row('caravanas-tauro').address,'Carrer dels Frares, s/n')
+ assert.deepEqual(['nanos','nomadas-kids'].map(id=>row(id).trade),['juguetes','juguetes'])
+ assert.equal(row('nomadas-kids').address,'García Sangüesa, 18')
+ assert.equal(row('bessones-patch').trade,'merceria')
+ assert.deepEqual(row('templat').wall.slice(0,2),[17703,2])
+ assert.ok(row('templat').walk[1]>row('templat').p[1])
+ assert.deepEqual(row('centre-de-salut').wall.slice(0,2),[18164,3])
+ assert.ok(row('centre-de-salut').walk[1]<row('centre-de-salut').p[1])
+ assert.deepEqual(matchingTrips(tripGroups.Todos,'Tasca Nova'),['local-tic-toc'])
+ assert.ok(row('la-gaira').p[1]<row('tic-toc').p[1])
+ for(const id of ['lucio','muebles-bellido']){
+   const t=row(id)
+   assert.ok(t.memory&&!t.tables)
+   assert.match(commerce.find(v=>v.shop===t).detail,/^Recuerdo/)
+ }
 })
 test('La acera mantiene la continuidad entre las terrazas del casco y la calzada',()=>{
  const {fronts}=retailBlocks(map,solid)
@@ -149,23 +179,24 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1196,1559,'10351.92',290])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1196,1558,'10357.03',291])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
- const canvas={save(){},restore(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- for(const id of townShops){
+ const canvas={save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
+ for(const id of [...townShops,...avenueShops]){
    const ref=refs.find(t=>t.id===id)
-   assert.ok(ref.sources.some(t=>/^sv\d+$/.test(t)),id)
+   assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    let letters=0,glass=0,parts=0
    const c={...canvas,fillText(){letters++},fillRect(){if(c.globalCompositeOperation==='destination-out')glass++}}
    elevationArt(c,id)
    assert.ok(letters>0,id)
-   assert.ok(glass||id==='nacher',id)
+   assert.ok(glass||id==='nacher'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   townTrim({id},(color,x,y,z,w,h,d,...angles)=>{
+   const trim=avenueShops.includes(id)?avenueTrim:townTrim
+   trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)
      parts++
@@ -178,7 +209,10 @@ test('Las doce familias de vivienda aparecen en el mapa y las celdas del atlas c
  assert.deepEqual([...styles].sort((a,b)=>a-b),skins.map((_,i)=>i))
  const [width,height]=atlasSize(catalog.length)
  assert.ok(Math.max(width,height)<=4096)
- const rects=[...panels.map((_,i)=>paneTile(i)),...elevations.map((_,i)=>elevationTile(i)),...catalog.map((_,i)=>signTile(i))]
+ const words=catalogueStyles(catalog).filter(t=>t.slot>=0)
+ assert.equal(words.length,catalog.length-elevations.length)
+ assert.deepEqual(words.map(t=>t.slot),words.map((_,i)=>i))
+ const rects=[...panels.map((_,i)=>paneTile(i)),...artwork.map((_,i)=>elevationTile(i)),...words.map(t=>signTile(t.slot))]
  for(const [i,[x,y,w,h]] of rects.entries()){
    assert.ok(x>=0&&y>=0&&x+w<=width&&y+h<=height)
    for(let j=0;j<i;j++){
@@ -203,6 +237,7 @@ test('Cada GPS enlaza una calle de la red principal con una llegada a pie sin at
  let samples=0
  for(const t of commerce){
    const goal=shopPin(s,t)
+   assert.ok(!channels(...t.walk,.45),t.id)
    assert.ok(goal.e.from.main&&goal.e.to.main&&s.safe(goal.p,1.35),t.id)
    assert.deepEqual(goal.trail.at(-1),t.walk)
    assert.ok(goal.metres>=goal.d-1e-5||t.shop.entry,t.id)

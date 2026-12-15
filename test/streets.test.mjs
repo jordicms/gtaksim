@@ -27,8 +27,8 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,66)
  assert.equal(fronts.size,1194)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1559)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),290)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1558)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),291)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),136)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{
@@ -80,8 +80,9 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{
  const blocks=map.buildings.filter(civicBlock),upper=map.buildings.filter(suspended)
- assert.equal(blocks.length,15)
- assert.equal(upper.length,9)
+ assert.equal(blocks.filter(b=>b.p[0][1]<0).length,15)
+ assert.equal(blocks.filter(b=>b.p[0][1]>0).length,8)
+ assert.equal(upper.length,16)
  for(const b of [...blocks,...upper])assert.ok(!fronts.has(b))
  for(const b of blocks)assert.ok(solid(...b.p[0],.05))
  const corner=map.buildings.filter(b=>b.p[0].join(',')==='-869.7,-358.2')

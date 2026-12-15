@@ -17,6 +17,10 @@ function pack(surface){
  return Object.fromEntries(Object.entries(attributes).map(([k,a])=>[k,a.array]))
 }
 
+// Single-storey workshop units have vehicle-height doors. Keep the
+// footprint and level count, and use the same height at all detail levels.
+const workshops={'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-antonio':5.8,'heliodoro':5.2,'sport-salut':5.2}
+
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
  const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
@@ -61,7 +65,7 @@ export function details({group,seed}){
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
  for(const {p,h,base,coastal,fronts,civic,overhang} of group){
-   if(civic||overhang)continue
+   if(overhang||civic&&!fronts)continue
    let cornice=0
    for(let i=0;i<p.length;i++){
      const a=p[i],b=p[(i+1)%p.length],len=dist(a,b)
@@ -70,6 +74,7 @@ export function details({group,seed}){
        joinery(writer,face,a,b,face.bottom,face.lintel-face.bottom)
        continue
      }
+     if(civic)continue
      if(a[1]>398&&a[1]<1060&&Math.abs(a[0]+156)<66){
        front.facade(a,b,len,base,h,hit)
        continue
@@ -144,10 +149,12 @@ export function recipe(group,cx,cz,height,edge,survey){
        block.base=Math.max(block.base,f.bottom+(2.55+step)*b.levels-h)
      }
      if(block.base>base)block.foot=base-3
-     const roof=block.base+h
+     const shed=b.levels===1&&Object.values(block.fronts).flatMap(f=>f.stores||[]).find(t=>workshops[t.id])
+     if(shed)block.h=Math.max(h,workshops[shed.id])
+     const roof=block.base+block.h
      for(const [i,f] of Object.entries(block.fronts)){
        f.lintel=f.style==='school'?Math.max(roof,f.bottom+(p[i][0]===-1443.5?6.35:3.3)):
-         Math.min(roof,f.bottom+3.72*b.levels)
+         shed?roof:Math.min(roof,f.bottom+3.72*b.levels)
      }
    }
    return block

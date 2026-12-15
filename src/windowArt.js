@@ -1,7 +1,7 @@
 import {random} from './geo.js'
 import {texture} from './art.js'
 import {elevationArt} from './elevationArt.js'
-import {panels,paneTile,signTile,atlasSize,design,elevations,elevationTile} from './shopStyle.js'
+import {panels,paneTile,signTile,atlasSize,catalogueStyles,artwork,elevationTile} from './shopStyle.js'
 
 const ivory='#fff3d4',black='#1e2427'
 const hues=['#a9432b','#ecc068','#c6d6c3','#fdf5db','#355361','#5e8047','#876248','#912d47','#bcada0']
@@ -338,6 +338,72 @@ function windowDisplay(c,kind,seed){
        }
      }
    }
+ }else if(kind==='juguetes'){
+   for(let j=0;j<2;j++){
+     const y=114+j*43
+     for(let i=0;i<8;i++){
+       const x=27+i*26
+       fill(pick(hues),x,y-32,24,32)
+       fill(ivory,x+3,y-28,18,12);oval(pick(hues),x+12,y-11,6)
+     }
+     fill('#d0a266',22,y,213,6)
+   }
+   fill('#e8ac69',20,219,218,14)
+   for(let j=0;j<3;j++){
+     const x=102+j*41
+     fill(['#439088','#cb4836','#dfa43a'][j],x,189,39,23)
+     fill(ivory,x+4,191,31,9)
+     if(!j){fill('#257b88',x,170,22,22);fill(black,x-2,168,26,6)}
+     for(const q of [8,31]){oval('#2a3337',x+q,213,7);oval(ivory,x+q,213,3)}
+   }
+   for(const k of [-1,1]){
+     oval('#986235',64+k*17,159,9)
+     oval('#ce9654',64+k*19,194,10,19,k*.51)
+   }
+   oval('#cf995e',64,196,21,24);oval('#e7c692',64,198,13,16)
+   oval('#cf995e',64,171,20,19)
+   for(const k of [-1,1])oval(black,64+k*8,168,3)
+   oval('#f3d9b4',64,178,11,7);oval(black,64,175,4,3)
+ }else if(kind==='merceria'){
+   for(let j=0;j<4;j++){
+     const y=103+j*28
+     for(let i=0;i<13;i++){
+       const x=25+i*16
+       fill('#f1dab9',x+1,y-22,13,21)
+       fill(pick(hues),x+2,y-20,11,17)
+       for(let k=0;k<4;k++)fill('#fff8d651',x+3,y-19+k*4,9,1.3)
+     }
+     fill('#b58253',22,y,212,4)
+   }
+   for(let i=0;i<7;i++){
+     const x=43+i*28
+     oval(pick(hues),x,203,17,16)
+     for(let k=0;k<4;k++)line(ivory,1,x-10+k*4,192,x+3+k*4,212)
+   }
+   fill(wood,19,218,216,8)
+ }else if(kind==='foto'){
+   for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+     const x=26+i*69,y=61+j*77
+     fill('#342d2a',x,y,61,72);fill(ivory,x+3,y+3,55,66)
+     fill(pick(hues),x+6,y+6,49,60)
+     oval(j?'#5c3229':'#2e2925',x+30,y+27,15,19)
+     oval(i%2?'#a56b44':'#e8b285',x+32,y+30,10,14)
+     oval(pick([ivory,black,'#87524c']),x+31,y+57,21,12)
+   }
+   fill(wood,25,218,204,6)
+ }else if(kind==='arte'){
+   for(const k of [-1,1])line(wood,7,128+k*13,130,128+k*57,228)
+   line(wood,8,128,55,128,211)
+   fill('#e7ca94',60,71,136,106);fill(ivory,65,76,126,96)
+   fill('#6d9fc6',70,82,116,83)
+   oval('#ffcc68',146,103,12)
+   line('#738469',21,70,147,98,118,123,136,162,117,185,134)
+   fill('#4b9eaa',70,142,116,23)
+   line(ivory,3,155,122,155,153,167,151,154,129)
+   fill(wood,48,177,160,6)
+   for(let i=0;i<6;i++)line(pick(hues),4,212,205,202+5*i,156-i*4)
+   fill('#af6341',198,184,30,39)
+   plant(43,224,73)
  }else if(['moda','souvenir','deporte'].includes(kind)){
    fill(black,27,73,202,3)
    for(let i=0;i<14;i++){
@@ -453,10 +519,14 @@ export function storefrontAtlas(catalog,small=false){
      c.restore()
    }
    panels.forEach((name,i)=>paint(paneTile(i),()=>windowDisplay(c,name,i)))
-   elevations.forEach((id,i)=>{
+   artwork.forEach((id,i)=>{
      const rect=elevationTile(i)
      paint(rect,()=>{c.scale(rect[2]/512,rect[3]/256);elevationArt(c,id)})
    })
-   catalog.forEach((item,i)=>paint(signTile(i),()=>typeSign(c,item,design(item,i,catalog.length))))
+   for(const style of catalogueStyles(catalog)){
+     if(style.slot<0)continue
+     const rect=signTile(style.slot)
+     paint(rect,()=>{c.scale(rect[2]/256,rect[3]/48);typeSign(c,catalog[style.number],style)})
+   }
  },width*scale,height*scale)
 }

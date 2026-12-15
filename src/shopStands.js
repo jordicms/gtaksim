@@ -1,17 +1,25 @@
 import {move,yaw,segment} from './geo.js'
 
-// On Els Dolors, Bayer and Sant Tomàs surveying can split a continuous, almost
-// straight shopfront into slivers. Join those runs for the shop layout and
-// rendering only. Keep the surveyed polygon intact for navigation.
-const runs=new Map([[19743,[1,6,11]],[20745,[11,16,16]],[21858,[9,18,24]]])
+// Surveying splits some straight shopfronts into slivers. Join those runs
+// in the shop layout and rendering only, keeping the surveyed polygon intact
+// for navigation. Each list gives the original corner indices to retain.
+const runs=new Map([
+ [17712,[24,5,8,9,13,15,18]],[17750,[17,15,17]],[17760,[62,4,15]],
+ [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
+])
 export function facadeBuilding(b,index){
  const span=runs.get(index)
  if(!span||!b)return b
- const [from,to,count]=span,{p}=b
+ const {p}=b,[count,first]=span
  if(p.length!==count)return b
- const a=p[from],end=p[to%count]
- for(let j=from+1;j<to;j++)if(segment(...p[j],a,end).d>.14)return b
- return {...b,p:[...p.slice(0,from+1),...p.slice(to)]}
+ const next=p.slice(0,first+1)
+ for(let i=2;i<span.length;i++){
+   const from=span[i-1],to=span[i]
+   const a=p[from],end=p[to%count]
+   for(let j=from+1;j<to;j++)if(segment(...p[j],a,end).d>.14)return b
+   if(to<count)next.push(end)
+ }
+ return {...b,p:next.concat(p.slice(span.at(-1)+1))}
 }
 export function shopMap(map){
  const buildings=map.buildings.slice()

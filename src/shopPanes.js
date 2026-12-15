@@ -53,9 +53,9 @@ export function storefront(surface,front,length,point,base,level){
      draw(sash,low,bay-.053,height-low,.054,paneTile(display(store,j,door)))
    }
    if(!store.corner||width>3.1)
-     draw(x,signLo,signW,signH,.224,signTile(store.number))
+     draw(x,signLo,signW,signH,.224,signTile(store.slot))
    if(v.shade&&v.depth>.96&&width>4.6&&!store.corner&&['linen','teal'].includes(store.awning)){
-     draw(x,v.valance-.171,Math.min(width-.34,1.55),.199,v.depth+.057,signTile(store.number))
+     draw(x,v.valance-.171,Math.min(width-.34,1.55),.199,v.depth+.057,signTile(store.slot))
    }
  }
 }

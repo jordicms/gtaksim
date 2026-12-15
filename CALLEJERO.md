@@ -6,7 +6,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 
 | Calle o plaza | Frentes | Longitud (m) | Locales | Placas |
 |---|---:|---:|---:|---:|
-| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 52 | 354 | 33 | 3 |
+| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 53 | 357 | 33 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
 | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 80 | 444 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 11 | 79 | 1 | 1 |
@@ -16,12 +16,12 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 126 | 680 | 72 | 7 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
-| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 23 | 173 | 6 | 1 |
+| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 23 | 173 | 5 | 1 |
 | [Carrer de Borriana](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-borriana) | 4 | 27 | 0 | 2 |
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |
-| [Carrer de Cristóbal Colón](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-cristobal-colon) | 36 | 256 | 8 | 2 |
-| [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 215 | 2 | 3 |
+| [Carrer de Cristóbal Colón](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-cristobal-colon) | 34 | 258 | 8 | 2 |
+| [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 215 | 3 | 3 |
 | [Carrer de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-germa-colom) | 18 | 92 | 0 | 2 |
 | [Carrer de José Asín Osés](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-jose-asin-oses) | 4 | 19 | 0 | 1 |
 | [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 77 | 431 | 9 | 4 |
@@ -37,7 +37,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Tirant lo Blanc](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-tirant-lo-blanc) | 7 | 45 | 0 | 2 |
 | [Carrer de Violant de Casalduch](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-violant-de-casalduch) | 5 | 48 | 0 | 2 |
 | [Carrer de l'Alameda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-l-alameda) | 6 | 42 | 2 | 1 |
-| [Carrer de l'Estatut](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-l-estatut) | 87 | 559 | 10 | 5 |
+| [Carrer de l'Estatut](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-l-estatut) | 87 | 559 | 11 | 5 |
 | [Carrer de la Baronia](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-baronia) | 4 | 25 | 0 | 1 |
 | [Carrer de la Carta Pobla](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-carta-pobla) | 5 | 31 | 0 | 1 |
 | [Carrer de la Comba](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-comba) | 27 | 224 | 0 | 2 |

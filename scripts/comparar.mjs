@@ -3,13 +3,55 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||casco||vela||comercio?(casco?[
+const scenes=ratlla||interior||terrers||torreon||norte||avenida||casco||vela||comercio?(avenida?[
+  ["corts","Los dos vasos de la fuente separan la avenida del barco azul y la zona infantil de la plaza."],
+  ["local-templat","La terraza abre hacia el barco y el balancín. El acceso desde Estadi bordea un parterre."],
+  ["local-centre-de-salut","Las puertas automáticas se retranquean tras una marquesina negra junto a la verja blanca y la palmera."],
+  ["avenida-castello","Al otro lado de la avenida se distinguen los bajos del 60 y el 62 y el chaflán del restaurante."],
+  ["local-abella","La terraza y el mostrador de pan quedan bajo el toldo de lona marfil."],
+  ["local-antonio-mata","Las piezas del escaparate y la pizarra quedan entre Abella y el portal."],
+  ["local-portal-castello-62","El portal del 62 reúne las fichas de Benicàssim Home y Zapatería Sara. Falta confirmar sus escaparates."],
+  ["local-telepizza","La banda roja sobre las pizzas iluminadas termina antes del chaflán."],
+  ["local-oii-sushi","Los listones claros, el zócalo de rombos y la cubierta con jardineras siguen la esquina."],
+  ["local-mercadona-av-de-castello","La fachada beige del supermercado tiene un paño largo de letras verdes y el acceso junto al paso de cebra."],
+  ["local-centeco-coop-v","El frente de Centeco tiene un escaparate esmerilado y un cierre de lamas."],
+  ["local-reber","Carpintería negra y muestras de equipos tras el cristal."],
+  ["local-alimentacion-siomara","El rótulo rojo de alimentación ocupa el chaflán de la manzana."],
+  ["local-b-travel","El bajo contiguo mira a Jutge Manuel Gual."],
+  ["local-casagencia-inmobiliaria","Los anuncios ocupan dos expositores bajo el rótulo negro."],
+  ["local-clinica-dental","El cristal esmerilado gira alrededor de la clínica en siete paños con una franja violeta."],
+  ["local-mama-bio-av-castello-56","El rótulo ocre marca la entrada entre los expositores."],
+  ["local-bessones-patch","Las letras en círculos oscuros y los rollos de tela identifican la mercería."],
+  ["local-casa-juan","La terraza de Cristóbal Colón se cubre con lona clara y montantes blancos."],
+  ["local-nanos","Dos ventanas exponen juguetes y un oso junto a la entrada verde."],
+  ["local-orbe","El cartel de Orbe tiene un marco blanco sobre el escaparate de cristal esmerilado."],
+  ["local-casa-celia","Puerta numerada y carta de la brasería a cada lado de la entrada."],
+  ["local-nomadas-kids","La juguetería se encuentra en García Sangüesa, 18, según la dirección publicada por el negocio."],
+  ["local-la-gaira","El pub ocupa la esquina de Estatut con Josep Barberà i Ceprià."],
+  ["local-de-luxe-estilistas","La vista de la peluquería se abre entre los soportes del toldo de la acera opuesta."],
+  ["local-tic-toc","Tic Toc aparece más adelante en Estatut. La búsqueda conserva el nombre La Tasca Nova."],
+  ["local-el-corralet","Un arco de piedra enmarca la puerta de la izquierda y dos focos iluminan los huecos de la derecha."],
+  ["local-lucio","Recuerdo de la actividad del local, con la persiana bajada."],
+  ["local-elvetia","El frente combina piedra gris perla y letras en cursiva."],
+  ["local-bar-malaje","El nombre del bar y dos círculos con el número 22 coronan el frente color madera."],
+  ["local-electricidad-fuentes","El pasaje y el rótulo de la derecha orientan la entrada."],
+  ["local-muebles-bellido","La referencia del antiguo comercio se conserva en Sant Tomàs, 132."],
+  ["local-caravanas-tauro","La nave de Frares tiene dos ventanas y un portón. Hay dos autocaravanas en la explanada."],
+  ["local-sport-salut","El gimnasio ocupa la nave oscura junto a la cooperativa."],
+  ["local-carpinteria-lopez","Se reconocen las letras azules y las dos ventanas altas con rejas."],
+  ["local-heliodoro","La chapa acanalada blanca sobre la pared salmón identifica la cerrajería."],
+  ["local-cooperativa-san-antonio","Dos viseras dan sombra a los expositores. El portalón queda a la derecha."],
+  ["local-minim","El frontal rojo del bar se ve por encima del toldo y la barandilla de madera."],
+  ["local-optica-ana-marti","El escaparate de la óptica tiene gafas en bandera y focos blancos."],
+  ["local-hotel-bosquemar","El nombre del hotel se lee de arriba abajo en una banda de pizarra."]
+]:casco?[
   ["local-red-burger","Los cinco ventanales y las dos balconadas de Els Dolors comparten ahora una sola fachada verde."],
   ["local-casal-jove","El frente azul de Bayer, 68 tiene un banco de colores, una puerta gris y un aparcabicis."],
   ["local-villa-juana","Las molduras arena y las jardineras de Villa Juana pasan a la esquina siguiente."],
@@ -258,12 +300,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

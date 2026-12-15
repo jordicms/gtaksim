@@ -91,6 +91,8 @@ export const trips=[
  {id:'playa-voramar',name:'Playa de Voramar',detail:'Última pasarela y bajada a la arena',site:2,walk:[-22.9,-1651.3],look:1.41,time:553},
  {id:'voramar',name:'Hotel Voramar',detail:'Explanada y terraza del hotel',visit:4},
  {id:'aeroclub',name:'Aeroclub del Grau',detail:'Desde la Ratlla · 1,71 km recto hasta la avioneta',airport:true,alias:'aeropuerto aeródromo El Pinar Grao de Castellón avión pilotar volar vuelo helicóptero Gurugú',time:635},
+ {id:'corts',name:'Plaça de les Corts Valencianes',detail:'La fuente, el barco y Templat',alias:'Plaza Cortes Valencianas parque infantil',point:[-1017.97,379.43],walk:[-1007.1,380.4],look:1.174,time:708},
+ {id:'avenida-castello',name:'Avinguda de Castelló',detail:'De Abella a la esquina de Oii Sushi',alias:'Avenida Castellón 60 62',point:[-1010.82,298.7],walk:[-1006.75,323.33],look:-1.2215,first:true,time:748},
  ...streets,
  ...commerce
 ]
@@ -99,7 +101,7 @@ export const matchingTrips=tripSearch(trips)
 // The first ten indices are keyboard shortcuts. A view can belong to two tours.
 export const tripGroups={
  Todos:trips.map(t=>t.id),
- Centro:['centro','plaza','sant-tomas','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
+ Centro:['centro','plaza','sant-tomas','avenida-castello','corts','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  ...Object.fromEntries(['Comer','Tiendas','Servicios'].map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
@@ -158,6 +160,8 @@ export function jump(s,t){
 }
 // Aliases preserve bookmarks after merging duplicate directory listings.
 const renamed=new Map([
+ ['local-sara','local-portal-castello-62'],
+ ['local-benicassim-home','local-portal-castello-62'],
  ['local-natural-petshop','local-flora-i-fauna'],
  ['local-la-dolcoreta','local-amori-e-sapori'],
  ['local-la-montgarri','local-la-piccolina']

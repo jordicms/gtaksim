@@ -9,7 +9,7 @@ import {civicBlock,suspended,underMirador} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
 import {localPoint} from '../src/ratlla.js'
 import {laneWidth,inTown} from '../src/streets.js'
-import {design,shoreShops,townShops} from '../src/shopStyle.js'
+import {design,shoreShops,townShops,avenueShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
 import {stalls,terraceSigns,tablePoints,shopMap} from '../src/shopStands.js'
 import {simulation} from '../src/sim.js'
@@ -51,7 +51,9 @@ function index(){
  }
  return {add,at}
 }
-function ground(map){
+function ground(map,items){
+ // Only explicitly surveyed doors may occupy a public building.
+ const reviewed=new Set(items.filter(t=>t.edge).map(t=>t.edge.join('/')))
  const roads=index(),walls=index()
  const solid=buildingIndex([...map.buildings,...stalls])
  const base=frontages(map,solid)
@@ -63,12 +65,14 @@ function ground(map){
    }
  }
  for(const [bi,b] of map.buildings.entries()){
-   if(special(b)||summitBlock(b)||underMirador(b)||suspended(b)||civicBlock(b))continue
+   if(special(b)||summitBlock(b)||underMirador(b)||suspended(b))continue
+   const civic=civicBlock(b)
    const edges=base.get(b)
    for(const [i,a] of b.p.entries()){
      const end=b.p[(i+1)%b.p.length],len=dist(a,end)
      if(len<2.35||edges?.[i]?.style==='school')continue
-     walls.add(a,end,{a,b:end,bi,i,len,old:edges?.[i]})
+     if(civic&&!reviewed.has(bi+'/'+i))continue
+     walls.add(a,end,{a,b:end,bi,i,len,old:edges?.[i],civic})
    }
  }
  return {roads,walls,solid}
@@ -120,7 +124,7 @@ function candidates(g,item){
  const list=[]
  const search=edge?2:1
  for(const e of g.walls.at(p,search)){
-   if(edge&&(e.bi!==edge[0]||e.i!==edge[1]))continue
+   if(!edge&&e.civic||edge&&(e.bi!==edge[0]||e.i!==edge[1]))continue
    const foot=segment(...p,e.a,e.b)
    if(!edge&&foot.d>44||!exposed(g,e))continue
    const dist2=marker?segment(...marker,e.a,e.b).d:foot.d
@@ -162,7 +166,7 @@ function assign(g,items){
 }
 function cuts(e,locations){
  const len=e.len
- const widths=locations.map(({item})=>({'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>({'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -197,8 +201,10 @@ function shades(used){
  for(const [e,shops] of used){
    shops.sort((a,b)=>a.anchor-b.anchor)
    for(const [i,[lo,hi]] of cuts(e,shops).entries()){
-     const {item,way}=shops[i],v=reach(way)
-     if(v<.54||design(item).awning==='none'||design(item).elevation>=0)continue
+     const {item,way}=shops[i],style=design(item)
+     const projection={'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
+     const v=Math.min(reach(way),projection??1.58)
+     if(v<.54||!projection&&(style.awning==='none'||style.elevation>=0))continue
      const edge=(u,d)=>place(e,u/e.len,d)
      awnings.push({p:[edge(lo,0),edge(hi,0),edge(hi,v),edge(lo,v)]})
    }
@@ -211,10 +217,13 @@ function approach(map,used){
  // A 75 cm bollard or a seat can block walking but cannot hide the sign.
  const tall=map.street.obstacles.filter(b=>!b.parked&&b.p.some(a=>dist(a,b.p[0])>.8))
  const occupied=buildingIndex([...map.buildings,...stalls,...tall])
- const sticks=map.street.town.fixtures.filter(o=>o.type==='lamp'||o.type==='tree')
+ const sticks=map.street.town.fixtures.concat(map.street.castello?.fixtures||[]).filter(o=>o.type==='lamp'||o.type==='tree')
  const posts=buildingIndex(sticks.map(o=>({p:[o.p]})))
  const crowns=buildingIndex(sticks.filter(o=>o.type==='tree').map(o=>({p:[o.p]})))
+ // A mapped channel can lie beyond the opposite pavement (Isaac
+ // Peral). Keep the viewpoint on dry ground, without blocking bridges.
  const pools=buildingIndex(map.pools.map(p=>({p})))
+ const channels=buildingIndex(map.surfaces.filter(([k])=>k==='water').map(([,p])=>({p})))
  const fences=buildingIndex([...map.borders,...map.walls].flatMap(([,points])=>points.slice(1).map((b,i)=>({p:[points[i],b]}))))
  // First person arrivals try the same pavement and the pavement opposite.
  // A long view is preferable to a road lane or a blocked line of sight.
@@ -223,7 +232,9 @@ function approach(map,used){
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
      'hotel-canada':[5.82,-2.14],
-     'hotel-bosquemar':[3.08,-1.03],
+     'hotel-bosquemar':[4.9,1.6],
+     'nanos':[8.22,4.35], 'de-luxe-estilistas':[7.4,5.99], 'muebles-bellido':[9.78,-7.91],
+     'cooperativa-san-antonio':[12.65,.17], 'minim':[4.12,1.28], 'centre-de-salut':[8.12,2.7], 'templat':[9.57,-1.53],
      'ruben-abargues':[5.62,2.54], 'elvetia':[6.13,-2.84], 'hotel-la-torre':[6.1,-1.7],
      'lola':[5.97,0], 'ernesto':[5.85,.88]
    }[id]
@@ -237,7 +248,7 @@ function approach(map,used){
        if(viewpoint)score+=Math.hypot(d-viewpoint[0],ratio*d-viewpoint[1])*5.6
        if(best&&score>=best.score)continue
        const q=pair([p[0]+n[0]*d-n[1]*ratio*d,p[1]+n[1]*d+n[0]*ratio*d])
-       if(occupied(...q,.41)||pools(...q,.42)||fences(...q,.41)||posts(...q,.82))continue
+       if(occupied(...q,.41)||pools(...q,.42)||channels(...q,.72)||fences(...q,.41)||posts(...q,.82))continue
        let margin=Infinity
        for(const e of links){
          if(Math.abs(e.from.p[0]-q[0])>27||Math.abs(e.from.p[1]-q[1])>27)continue
@@ -304,10 +315,10 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.id==='telepizza'||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id))continue
+   if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    const left=width/2-1.11,y=height(...row.p)
    if(left<1.88||count<1)continue
@@ -364,7 +375,7 @@ function porches(map,rows,g){
 
 export function shopWalks(map,items){
  map=shopMap(map)
- const g=ground(map)
+ const g=ground(map,items)
  const {used,unplaced}=assign(g,items.filter(t=>!(t.id in terraceSigns)&&!stalls.some(b=>b.id===t.id)))
  for(const [j,b] of stalls.entries()){
    const [a,end]=b.p,len=dist(a,end)
@@ -395,9 +406,9 @@ export function shopWalks(map,items){
      const point=park(view)
      const side=e.side
      const wall=[e.bi,e.i,side,lo,hi,reach(way)]
-     const {id,name,trade,sign,alias}=item
+     const {id,name,trade,sign,alias,memory}=item
      const address=item.address||way?.r.road.name||'Benicàssim'
-     rows.push({id,name,sign,alias,trade,address,wall,p,point,walk,look})
+     rows.push({id,name,sign,alias,trade,address,wall,p,point,walk,look,memory})
      surveyed.push({id,score:round(view.score),margin:round(view.margin),d:round(dist(p,item.p)),width:round(hi-lo),street:way?.r.road.name,p,walk,point,old:!!e.old})
    }
  }

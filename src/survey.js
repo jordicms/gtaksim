@@ -3,6 +3,7 @@ import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {townPlan} from './town.js'
+import {castelloPlan} from './castello.js'
 import {villasPlan} from './villas.js'
 import {schoolPlan} from './sailing.js'
 import {cortePlan} from './corte.js'
@@ -126,6 +127,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const school=schoolPlan(map,obstacles)
  const corte=cortePlan(map,obstacles,parked)
  const villas=villasPlan(map,obstacles)
+ const castello=castelloPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)
  const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
@@ -134,5 +136,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,northPavement,yieldDistance}
 }

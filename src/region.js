@@ -24,8 +24,8 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
- const {villas,corte}=map.street||map.inland||{}
- const manual=(x,z)=>map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const {villas,corte,castello}=map.street||map.inland||{}
+ const manual=(x,z)=>castello?.reserved(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -40,7 +40,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(let i=Math.max(-36,Math.floor((x1-padding)/SIZE));i<=Math.min(17,Math.floor((x2+padding)/SIZE));i++)
   for(let j=Math.max(-24,Math.floor((z1-padding)/SIZE));j<=Math.min(45,Math.floor((z2+padding)/SIZE));j++)callback(get(i,j),x1,x2,z1,z2)
  }
- for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[])])if(green[k])cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
+ for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[])])if(green[k]&&!(k==='playground'&&castello?.reserved(...p[0])))cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)
  for(const r of map.roads)for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],w=r.w/2

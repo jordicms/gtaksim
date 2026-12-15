@@ -7,7 +7,10 @@ const projections=new Set([
  '-915.4,-401.1/-916,-401.1','-892.3,-408.5/-892.4,-409.4','-875.5,-415.1/-875.3,-413.4', // la Mar
  '-1143.8,209.3/-1143.8,210.3','-1154.5,209.3/-1154.5,210.3', // carrer del Desert
  '-901,-79.7/-901.6,-79.8','-900.4,-86.7/-901,-86.8', // Estatut
- '-888.6,-356.3/-888.5,-355.6','-869.7,-358.2/-869.6,-357.5' // Correus
+ '-888.6,-356.3/-888.5,-355.6','-869.7,-358.2/-869.6,-357.5', // Correus
+ '-1025.8,306/-1024.9,306.1','-1027.1,319.4/-1026.9,316.4','-1027.5,323.3/-1027.2,320.4',
+ '-1028.4,331.7/-1027.4,331.8','-1032.5,338.4/-1031.8,339.2', // Castelló 60-62
+ '-996.8,317.5/-997.8,317.4','-995.9,308.4/-996.9,308.3' // Mercadona
 ])
 // The roof of the low seafront premises forms the public viewpoint.
 // The walkable platform and lower storey are modelled together.
@@ -20,13 +23,20 @@ export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
  // Three volumes in Correus start at the same corner. Check the edge.
- return x> -1155&&x< -869&&z> -416&&z<210&&projections.has(b.p[0]+'/'+b.p[1])
+ return x> -1155&&x< -869&&z> -416&&z<339&&projections.has(b.p[0]+'/'+b.p[1])
 }
 const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
 const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',
  '-924.6,-272.1','-922,-271.5','-916.1,-271.5','-914.5,-289.6','-923.2,-266.3'])
+// The white brick clinic, the park kiosk and the high bays between
+// the workshops have no residential windows or garden balconies.
+const healthCentre=new Set(['-954.9,422.9','-947.7,422.3','-926.3,420.4'])
 export function civicBlock(b){
  const [x,z]=b.p[0]
+ if(z>360&&z<440){
+   if(healthCentre.has(x+','+z)||x===-977.9&&z===365)return '#f1efea'
+   if(x===-1304.3&&z===431.7||x===-1287.1&&z===429.8)return '#c6b8a4'
+ }
  if(x< -1043||x> -800||z< -310||z> -104)return
  const id=x+','+z
  if(hall.has(id))return '#decaab'
