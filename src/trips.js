@@ -332,6 +332,15 @@ export const trips=[
  {id:'ventanas-dolors',name:'Los ventanales del 142',detail:'Del escaparate de Adara a la entrada de Paola Sánchez',point:[-1107.74,166.77],walk:[-1107.81,180.46],look:-2.18559,first:true,time:646,lift:0.226},
  {id:'ferrocarril',name:'Avinguda del Ferrocarril',detail:'Las dos puertas grises y la palmera',alias:'Avenida Ferrocarril 61',point:[-715.347,1323.073],walk:[-720.602,1334.56],look:1.75,first:true,lift:.01,time:924},
  {id:'garaje-del-ferrocarril',name:'El garaje de Ferrocarril',detail:'Acércate y sube al Polestar 2 blanco',alias:'Avenida Ferrocarril 61 eléctrico',point:[-715.347,1323.073],walk:[-714.471,1335.011],look:1.92,first:true,lift:-1.24,time:924},
+ {id:'hotel-y-quatre-camins',name:'El balcón del Avenida',detail:'De la oficina de la esquina a Da Capo',point:[-980.95,12.54],walk:[-987.27,17.69],look:-1.3538,first:true,lift:0.163,time:704},
+ {id:'pergola-de-nibu',name:'La pérgola de Nibu',detail:'Palmeras y celosía roja junto al arco azul',point:[-992.03,12.7],walk:[-988.42,37.98],look:0.862,first:true,lift:0.109,time:1000},
+ {id:'estrellas-de-castello',name:'Dos tiendas en Castelló',detail:'La estrella de Beni Blanc y la zapatería Soul & Feet',point:[-992.64,22.95],walk:[-988.67,37.71],look:-1.5454,first:true,lift:0.19,time:828},
+ {id:'la-vina-y-el-deporte',name:'Dos escaparates en el 15',detail:'De la puerta de La Viña a la tienda de deportes',point:[-998.34,118.77],walk:[-1003.51,108.79],look:1.4543,first:true,lift:0.22,time:1052},
+ {id:'jardin-del-19',name:'El jardín del 19',detail:'La verja de rombos y la entrada de Kids&Us',point:[-1002.54,188.18],walk:[-995.29,174.36],look:1.5912,first:true,lift:0.097,time:616},
+ {id:'del-royalty-a-pasticcio',name:'Del Royalty a Pasticcio',detail:'El café bajo los árboles y la puerta de la pizzería',point:[-1003.38,201.85],walk:[-996.6,185.87],look:-1.3102,first:true,lift:0.145,time:725},
+ {id:'en-la-esquina-del-23',name:'La esquina del 23',detail:'Del poste de Claudio a los escaparates de Inter Shopping',point:[-1002.79,192.28],walk:[-1009.1,208.83],look:1.3016,first:true,lift:0.19,time:1014},
+ {id:'miradores-del-58',name:'Los miradores del 58',detail:'Cristaleras sobre las tiendas y las barandillas de aspas',point:[-1001.6,283.65],walk:[-1000.91,269.36],look:-1.3923,first:true,lift:0.26,time:746},
+ {id:'sobre-el-31',name:'Enfrente del 31',detail:'La tienda de informática y la esquina del restaurante',point:[-1022.94,287.31],walk:[-1014.85,270.98],look:1.3226,first:true,lift:0.21,time:998},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -354,6 +363,9 @@ export const tripGroups={
    'taburetes-campanar','chaflan-mejillon','de-clementina-al-bar','faroles-guindilla','barra-azul','pares-de-la-pau',
    'lunares-lola','solea-dolors','las-flores-del-vino','dinamic-nou-cafe','chaflan-del-nou','entrada-dolors','la-puerta-del-29','trigo-en-dolors',
    'tasca-lerele','gimnasio-dolors','ventanas-dolors','ferrocarril','garaje-del-ferrocarril',
+   'hotel-y-quatre-camins','pergola-de-nibu','estrellas-de-castello','la-vina-y-el-deporte',
+   'jardin-del-19','del-royalty-a-pasticcio','en-la-esquina-del-23','miradores-del-58',
+   'sobre-el-31',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  ...Object.fromEntries(shopGroups.map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
@@ -444,6 +456,9 @@ export function jump(s,t){
 }
 // Aliases preserve bookmarks after merging duplicate directory listings.
 const renamed=new Map([
+ ['local-loto-moda','local-a-mitges'],
+ ['local-pepes-pollos','local-degusto'],
+ ['local-druni','local-druni-sant-tomas'],
  ['local-sara','local-portal-castello-62'],
  ['local-sedano','local-portal-castello-62'],
  ['local-bufambo','local-ay-carino'],

@@ -36,14 +36,14 @@ export function castelloPlan(map,obstacles=[],parked=[]){
  function turn([x,z,a],r){return [x,z,a+r]}
  const way=(z,k,d)=>at(z,k*(laneHalf(z)+d))
  for(const [k,rows] of [[1,[27,49,71,91,117,138,169,194,221,249,277,309,332,357,382]],
-                         [-1,[21,41,60,82,102,124,145,171,192,209,231,256,274,296,319,340,364,392]]]){
+                         [-1,[21,41,60,82,102,124,148,171,192,209,231,256,274,296,319,340,364,392]]]){
    for(const z of rows){
      const t=way(z,k,1.04)
      fixture('lamp',t,.18,.18,{k})
    }
  }
- for(const [k,rows] of [[1,[36,55,67,97,102,121,128,159,172,183,200,254,265,299,308.9,326,350.9,364,373,391]],
-                         [-1,[27,36,49,63,90,116,125,133,141,167,175,182,199,223,248,263,291,304,310.5,328,336,355,384,394]]]){
+ for(const [k,rows] of [[1,[37.59,55,67,97,102,121,128,159,172,183,200,254,267.46,299,308.9,326,350.9,364,373,391]],
+                         [-1,[27,36,49,63,90,116,125,133,138.3,167,175,182,199,223,248,259.2,291,304,310.5,328,336,355,384,394]]]){
    for(const z of rows){
      // Leave the direct pavement between Abella and Antonio Mata open.
      const d=z===308.9?3.56:z>285?4.35:z>216?1.02:1.37
@@ -52,6 +52,17 @@ export function castelloPlan(map,obstacles=[],parked=[]){
  }
  for(const [z,k] of [[40,1],[57,-1],[94,1],[136,1],[165,1],[178,-1],[198,1],[268,-1],[315,-1],[338,1],[365,1],[386,-1]]){
    fixture('bench',turn(way(z,k,z>285?3.54:.85),k*Math.PI/2),1.82,.54)
+ }
+ // Wall of the lot between the number 30 and Bazar Nuevo Siglo.
+ fixture('lot',[-1009.38,122.5,1.625],14.22,.171)
+ // The garden is set back from the kerb. Leave the double gate open
+ // straight through to the entrance and turn the two leaves inwards.
+ const entry=[-993.58,174.07,-1.647]
+ for(const k of [-1,1]){
+   const span=k===1?7.51:13.97
+   fixture('grille',offset(entry,k*(1.34+span*.5),0),span,.432,{k})
+   fixture('gate',offset(entry,k*1.489,-.86),.134,1.39)
+   fixture('bed',offset(entry,k*4.841,-4.43),5.41,6.9,{k})
  }
  // The stone tree ring and the small seated figure on the north side.
  fixture('ring',at(293.2,8.76),2.56)
@@ -63,6 +74,8 @@ export function castelloPlan(map,obstacles=[],parked=[]){
    parking.push(v);parked.push(v)
    solid('car',[x,t,r],1.86,4.52)
  }
+ // Two palms within the enclosure at the start of the avenue.
+ for(const k of [-1,1])fixture('palm',offset([-984.5,31.9,-1.636],k*8.15,1.87),.59,.59,{size:k===1?5.91:7.52})
  // Slatted canopy at the clipped corner of the sushi restaurant.
  const canopy=[-1025.25,335.88,.086]
  fixture('canopy',canopy,0,0,{span:4.75,length:6.14})

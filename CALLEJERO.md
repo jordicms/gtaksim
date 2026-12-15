@@ -6,7 +6,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 
 | Calle o plaza | Frentes | Longitud (m) | Locales | Placas |
 |---|---:|---:|---:|---:|
-| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 52 | 358 | 34 | 3 |
+| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 52 | 364 | 36 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
 | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 11 | 79 | 1 | 1 |
@@ -59,7 +59,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Cuarter](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-cuarter) | 11 | 72 | 0 | 2 |
 | [Carrer del Desert](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-desert) | 31 | 192 | 6 | 2 |
 | [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 34 | 204 | 9 | 2 |
-| [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 6 | 2 |
+| [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 4 | 2 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 3 | 2 |
 | [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 24 | 154 | 6 | 2 |
 | [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 1 |

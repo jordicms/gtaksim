@@ -1,4 +1,7 @@
 import {buildingIndex,dist,segment} from './geo.js'
+import {southBalcony} from './avenueSouth.js'
+import {marketBalcony} from './avenueMarket.js'
+import {crossingBalcony} from './crossingShops.js'
 import {dolorsBalcony} from './dolorsShops.js'
 import {upperTrim} from './musicShops.js'
 import {shopTrim,storefront,upperPanel} from './shopPanes.js'
@@ -104,14 +107,17 @@ export function measureFront(face,a,b,levels,height){
  }
  return result
 }
+const endPlaque=front=>front.stores?.some(t=>t.id==='silvia-guirado')
 export function platePosition(front,length){
  const {bays,entrance}=layout(front,length)
+ if(endPlaque(front))return {bay:bays-1,t:1-.754/length}
  const bay=front.house==='mint'?1:bays===2?1-entrance:Math.floor(bays/2)
  return {bay,t:(bay+.5)/bays}
 }
 // A street plaque on a single-storey premises needs a visible mounting.
 // Above a projecting balcony it attaches to the railing, not behind it.
 function plateMount(front,length){
+ if(endPlaque(front))return {gap:.154,top:-.54}
  const {levels,upper}=layout(front,length)
  const balcony=levels>1&&upper<2&&front.reach>=.25
  const depth=balcony?Math.min(front.reach,upper?.77:.52):.055
@@ -213,7 +219,7 @@ export function joinery(writer,front,a,b,base,h){
      const x=(platePosition(front,length).t-.5)*length
      const {gap,top}=plateMount(front,length)
      slab('#314452',x,level+top-.212,gap-.036,1.31,.45,.055)
-     if(levels===1)for(const u of [-.47,.47])slab(iron,x+u,level+.106,.079,.049,.35,.052)
+     if(levels===1&&top>0)for(const u of [-.47,.47])slab(iron,x+u,level+.106,.079,.049,.35,.052)
    }
  }
  else if(home){
@@ -254,6 +260,9 @@ export function joinery(writer,front,a,b,base,h){
      upperTrim(front.stores[0].id,at,length,Math.min(1.48,reach))
      continue
    }
+   if(front.stores&&southBalcony(front.stores[0],slab,length,bays,level,floor))continue
+   if(front.stores&&marketBalcony(front.stores[0],slab,length,bays,level,floor))continue
+   if(front.stores&&crossingBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.stores&&dolorsBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.house==='brise'){
      const n=Math.floor(length/.22)

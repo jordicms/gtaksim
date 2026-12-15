@@ -12,6 +12,10 @@ import {tables,stalls,terraceSigns,shopMap,facadeBuilding} from '../src/shopStan
 import {commerce,trades,shopPin} from '../src/shopRoutes.js'
 import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
 import {elevationArt} from '../src/elevationArt.js'
+import {crossroads} from '../src/crossingShops.js'
+import {marketRow} from '../src/avenueMarket.js'
+import {southRow} from '../src/avenueSouth.js'
+import {crossingShops,avenueSides} from '../src/shopStyle.js'
 import {avenueTrim} from '../src/avenueShops.js'
 import {bayerTrim} from '../src/bayerShops.js'
 import {tomasTrim} from '../src/tomasShops.js'
@@ -92,11 +96,14 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),['banco-sabadell','casa-vicente',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','el-charquito','el-mejillon','fotoestudi-marti','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','santa-lucia'])
+ assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','santa-lucia','the-phone-shop','ujibike'])
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
  for(const [old,id,label] of [
+   ['loto-moda','a-mitges','Loto Moda'],
+   ['pepes-pollos','degusto','Pepe’s Pollos'],
+   ['druni','druni-sant-tomas','Druni'],
    ['natural-petshop','flora-i-fauna','Natural Petshop'],
    ['la-dolcoreta','amori-e-sapori','La Dolçoreta'],
    ['la-montgarri','la-piccolina','La Montgarri'],
@@ -137,8 +144,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
- for(const i of [17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17712,17750,17760,17819,18382,18383,18970,19002,19107,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
+ for(const i of [17712,17750,17760,17819,18382,18383,18970,19002,19107,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -173,6 +180,22 @@ test('Castelló mantiene las tiendas en orden y los accesos por la calle correct
    assert.match(commerce.find(v=>v.shop===t).detail,/^Recuerdo/)
  }
 })
+test('Los cincuenta destinos de Castelló tienen alzado y las esquinas comparten la misma referencia',()=>{
+ const avenue=catalog.filter(t=>/castell[oó]/i.test(t.address)&&!t.address.includes('Grau'))
+ assert.equal(avenue.length,50)
+ for(const {id} of avenue)assert.ok(elevations.includes(id),id)
+ const panels=[crossroads,marketRow,southRow].flatMap(o=>Object.keys(o))
+ assert.deepEqual(panels.sort(),[...crossingShops,...Object.keys(avenueSides)].sort())
+ for(const [side,id] of Object.entries(avenueSides)){
+   assert.ok(artwork.includes(side)&&crossingShops.includes(id),side)
+ }
+ for(const ids of [['la-vina','atmosfera-sport'],['claudio','inter-shopping-benicassim']]){
+   const [a,b]=ids.map(id=>avenue.find(t=>t.id===id))
+   assert.deepEqual(a.wall.slice(0,3),b.wall.slice(0,3))
+   assert.equal(a.wall[3],b.wall[4])
+   assert.ok(a.p[1]<b.p[1])
+ }
+})
 test('La acera mantiene la continuidad entre las terrazas del casco y la calzada',()=>{
  const {fronts}=retailBlocks(map,solid)
  const strips=new Map()
@@ -198,7 +221,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1195,1563,'10479.33',305])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1195,1563,'10485.25',305])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{

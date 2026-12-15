@@ -54,6 +54,15 @@ test('Cuatrocientos metros de avenida mantienen ambos carriles libres, con coche
    }
  }
 })
+test('El jardín del 19 deja paso entre la verja y las dos hojas abiertas',()=>{
+ const door=near('kids-us')
+ assert.equal(summary('grille').length,2)
+ assert.equal(summary('gate').length,2)
+ assert.equal(summary('bed').length,2)
+ for(const {p} of [...summary('grille'),...summary('gate'),...summary('bed')])assert.ok(blocks(...p,.12))
+ const {walk,p}=door
+ pass(walk,move(p,yaw(p,walk),.81),.41)
+})
 test('Les Corts conserva la huella de la fuente y el barco, los dos juegos y el acceso a pie',()=>{
  assert.deepEqual(solids.find(t=>t.castello==='fountain').p,waterFeature)
  for(const [i,type] of ['ship','swing'].entries()){

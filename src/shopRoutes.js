@@ -15,6 +15,7 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'hotel-avenida':.441,'mapfre':.18,'nibu':.148,'kids-us':.184,'dormoa':.256,
  'dinamic':.207,'nou-cafe':.236,'clinica-miriam-arbas':.129,'casa-moldova':.102,
  'also-restaurant':.417,'velvet-coffee':.319,'alameda-55':.36,'la-pimienta-rosa':.454,
  'meson-estafeta':.562,'rebost-dels-roures':.531,'el-patio-de-la-masia':.114,

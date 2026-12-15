@@ -219,7 +219,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 175, 166, 182 y 14 destinos. El [directorio de los 537 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 179, 165, 181 y 14 destinos. El [directorio de los 539 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -244,7 +244,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 388 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 342 alzados a medida. De los otros destinos, 193 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 425 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 375 alzados a medida. De los otros destinos, 162 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
 
@@ -367,6 +367,10 @@ El buscador y los enlaces antiguos admiten también Natural Petshop, La Dolçore
 
 ### Avinguda de Castelló y la plaza de les Corts
 
+La avenida reúne [50 entradas con fachada propia](COMERCIOS.md#avance-por-calle). Desde **Viajes → Centro**, comienza por **El balcón del Avenida** y cruza a **La pérgola de Nibu**. Hacia el sur, La Viña comparte el 15 con Atmósfera Sport. En el 19 puedes atravesar la verja del jardín hasta la academia. En el 23, a la izquierda del portal se encuentra Claudio y a la derecha la tienda azul de Inter Shopping. Sigue el escaparate al doblar por Guitarrista Tárrega. Las [vistas 389 a 425](COMERCIOS.md#vistas-de-calle) documentan la calle, el cruce y la salida sur. En algunos locales el rótulo combina la actividad de la ficha con un edificio visto en otra fecha.
+
+**Brisa-Castello.html** compara nueve vistas a pie en Alta y repite tres en Eco. Para regenerarlas, añade las nueve cámaras de `src/trips.js` a una copia de `68e3444` y compílala. Ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Castello.html castello` desde la edición nueva.
+
 Desde [Castelló, 60 y 62](https://jordicms.github.io/gtaksim/index.html?vista=avenida-castello) mira hacia la acera de Abella. A la izquierda de la panadería se suceden Antonio Mata, el portal, Telepizza y el chaflán de Oii Sushi. Enfrente están las letras verdes de Mercadona. Busca `Benicàssim Home` o `Zapatería Sara` para llegar al [portal del 62](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). Las dos fichas municipales indican ese número y en la [vista de calle de noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0523647,0.0590777&heading=318&fov=89) no se han podido identificar sus escaparates.
 
 En [la plaza](https://jordicms.github.io/gtaksim/index.html?vista=corts) puedes rodear la fuente, pasar entre el barco y los juegos pequeños, y seguir a pie hasta [Templat](https://jordicms.github.io/gtaksim/index.html?vista=local-templat). A la derecha, el paso de Carrer Estadi lleva al [Centre de Salut](https://jordicms.github.io/gtaksim/index.html?vista=local-centre-de-salut). Los juegos son elementos del escenario.
@@ -377,7 +381,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **922 destinos**. En **Todos** aparecen las 319 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **933 destinos**. En **Todos** aparecen las 328 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -497,6 +501,15 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Los ventanales del 142](https://jordicms.github.io/gtaksim/index.html?vista=ventanas-dolors) | A pie · Del escaparate de Adara a la entrada de Paola Sánchez |
 | ↗ | [Avinguda del Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=ferrocarril) | A pie · Las dos puertas grises y la palmera |
 | ↗ | [El garaje de Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=garaje-del-ferrocarril) | A pie · Acércate y sube al Polestar 2 blanco |
+| ↗ | [El balcón del Avenida](https://jordicms.github.io/gtaksim/index.html?vista=hotel-y-quatre-camins) | A pie · De la oficina de la esquina a Da Capo |
+| ↗ | [La pérgola de Nibu](https://jordicms.github.io/gtaksim/index.html?vista=pergola-de-nibu) | A pie · Palmeras y celosía roja junto al arco azul |
+| ↗ | [Dos tiendas en Castelló](https://jordicms.github.io/gtaksim/index.html?vista=estrellas-de-castello) | A pie · La estrella de Beni Blanc y la zapatería Soul & Feet |
+| ↗ | [Dos escaparates en el 15](https://jordicms.github.io/gtaksim/index.html?vista=la-vina-y-el-deporte) | A pie · De la puerta de La Viña a la tienda de deportes |
+| ↗ | [El jardín del 19](https://jordicms.github.io/gtaksim/index.html?vista=jardin-del-19) | A pie · La verja de rombos y la entrada de Kids&Us |
+| ↗ | [Del Royalty a Pasticcio](https://jordicms.github.io/gtaksim/index.html?vista=del-royalty-a-pasticcio) | A pie · El café bajo los árboles y la puerta de la pizzería |
+| ↗ | [La esquina del 23](https://jordicms.github.io/gtaksim/index.html?vista=en-la-esquina-del-23) | A pie · Del poste de Claudio a los escaparates de Inter Shopping |
+| ↗ | [Los miradores del 58](https://jordicms.github.io/gtaksim/index.html?vista=miradores-del-58) | A pie · Cristaleras sobre las tiendas y las barandillas de aspas |
+| ↗ | [Enfrente del 31](https://jordicms.github.io/gtaksim/index.html?vista=sobre-el-31) | A pie · La tienda de informática y la esquina del restaurante |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

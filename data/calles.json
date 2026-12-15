@@ -1,5 +1,5 @@
 [
-  {"name":"Avinguda de Castelló","faces":52,"metres":358,"shops":34,"plates":3,"point":[-1002.5,187.5],"walk":[-999.05,199.71],"look":2.8164},
+  {"name":"Avinguda de Castelló","faces":52,"metres":364,"shops":36,"plates":3,"point":[-1002.5,187.5],"walk":[-999.05,199.71],"look":2.8164},
   {"name":"Calle del Castillo","faces":5,"metres":36,"shops":0,"plates":1,"point":[-969.9,-371.84],"walk":[-997.9,-371.98],"look":-1.6932},
   {"name":"Carrer Bayer","faces":82,"metres":451,"shops":24,"plates":4,"point":[-907.45,-250.03],"walk":[-911.21,-260.05],"look":0.7016},
   {"name":"Carrer Mestre Cubells","faces":11,"metres":79,"shops":1,"plates":1,"point":[-1139.6,171.94],"walk":[-1145.01,184.42],"look":-2.8139},
@@ -52,7 +52,7 @@
   {"name":"Carrer del Cuarter","faces":11,"metres":72,"shops":0,"plates":2,"point":[-1373.56,-203.58],"walk":[-1374.34,-189.97],"look":-3.1344},
   {"name":"Carrer del Desert","faces":31,"metres":192,"shops":6,"plates":2,"point":[-1036.87,216.61],"walk":[-1027.73,212.33],"look":1.2286},
   {"name":"Carrer del Escriptor Josep Barberà i Ceprià","faces":34,"metres":204,"shops":9,"plates":2,"point":[-985.27,-84.82],"walk":[-976.29,-77.97],"look":1.6786},
-  {"name":"Carrer del Guitarrista Tárrega","faces":42,"metres":310,"shops":6,"plates":2,"point":[-966.74,216.35],"walk":[-980.22,213.21],"look":-1.3757},
+  {"name":"Carrer del Guitarrista Tárrega","faces":42,"metres":310,"shops":4,"plates":2,"point":[-966.74,216.35],"walk":[-980.22,213.21],"look":-1.3757},
   {"name":"Carrer del Mestre Cubells","faces":36,"metres":283,"shops":3,"plates":2,"point":[-1032.84,150.92],"walk":[-1019.11,154.8],"look":1.674},
   {"name":"Carrer del Mestre Segarra","faces":24,"metres":154,"shops":6,"plates":2,"point":[-967.53,79.8],"walk":[-977.46,82.43],"look":-1.5647},
   {"name":"Carrer del Metge Segarra","faces":10,"metres":63,"shops":3,"plates":1,"point":[-1025.25,-267.55],"walk":[-1037.17,-265.08],"look":-1.5667},

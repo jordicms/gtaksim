@@ -250,6 +250,66 @@ function clinic({local}){
  }
 }
 
+// The white blade sits beside the balcony on the red brick pilaster.
+function hotelBlade({paintedWall,local,height}){
+ const frame=[-1003.1,15.25,1.505],x=2.216
+ local(frame,box,'#5b4b42',x,.995,5.096,.642,3.54,.532)
+ const panel=offset(frame,x,1.268)
+ paintedWall((c,w,h)=>{
+   c.fillStyle='#fffae8';c.fillRect(0,0,w,h)
+   c.textAlign='center';c.textBaseline='middle'
+   c.font='bold '+Math.floor(w*.74)+'px Georgia'
+   c.fillStyle='#8b3b34'
+   for(const [i,t] of [...'AVENIDA'].entries())c.fillText(t,w/2,(i+.57)*h/7,w*.93)
+ },panel,height(...frame)+5.096,.617,3.483,112)
+}
+
+function schoolGarden({height,local,plants},p,{type,w,d,k}){
+ const y=height(...p),ground=(x,z=0)=>height(...offset(p,x,z))-y
+ const b=(...args)=>local(p,box,...args)
+ if(type==='bed'){
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+     const x=w*(i-1.5)/4,z=d*(j-1.5)/4,h=ground(x,z)
+     b('#769348',x,z,h-.059,w/4+.013,.246,d/4+.019)
+     if(!j||j===3||i===(k===1?0:3)){
+       local(p,plants.Seto,0xffffff,x,z,h+.438,1.51,.683+.12*(i%2),1.69,j)
+       if((i+j)%3===1)local(p,plants.Flor,0xffffff,x,z,h+.737,.862,.552,.691,i)
+     }
+   }
+   const x=k*.429,z=.571
+   local(p,tube,wood,x,z,ground(x,z)+1.539,.121,3.54,.133)
+   for(let j=0;j<6;j++){
+     const a=2*Math.PI*j/5,h=j===5?4.12:3.34
+     local(p,plants.Seto,0xffffff,x+(j===5?0:Math.cos(a)),z+(j===5?0:Math.sin(a)),ground(x,z)+h,1.95,1.93,2.13,a)
+   }
+   return
+ }
+ const dark='#323634'
+ if(type==='gate'){
+   for(const z of [-.654,.654])b(dark,0,z,.879,.078,1.658,.074)
+   for(const h of [.111,.29,1.37,1.69])b(dark,0,0,h,.067,.053,1.35)
+   for(let j=-4;j<=4;j++)b(dark,0,.135*j,.917,.029,1.614,.031)
+   return
+ }
+ const n=Math.round(w/3.5),step=w/n
+ for(let i=0;i<=n;i++){
+   const x=k*(i*step-w*.5),h=ground(x)
+   b('#aaa497',x,0,h+.749,.375,2.03,.389)
+   b('#ddd6c9',x,0,h+1.79,.477,.094,.492)
+   b('#ab5136',x,0,h+1.866,.511,.073,.532)
+   if(i===n)continue
+   const u=x+k*step*.5,t=ground(u)
+   b('#eadfce',u,0,t+.199,step,.904,.255)
+   b('#bbac98',u,0,t+.653,step,.097,.309)
+   for(const v of [.75,1.49,1.61])b(dark,u,0,t+v,step,.046,.054)
+   const r=(step-.34)/8
+   for(let j=0;j<8;j++){
+     const m=u+(j-3.5)*r
+     for(const a of [-1,1])b(dark,m,0,t+1.119,.026,Math.hypot(r,.749),.038,0,0,a*Math.atan2(r,.749))
+   }
+ }
+}
+
 function avenueProps(view,item,p){
  const {type,k,w,flat}=item
  const {local,height,plants,palm,lights,letter,glass:panel}=view
@@ -258,6 +318,25 @@ function avenueProps(view,item,p){
  const t=(...args)=>local(p,tube,...args)
  const s=(...args)=>local(p,ball,...args)
  switch(type){
+   case 'grille':case 'gate':case 'bed':schoolGarden(view,p,item);break
+   case 'palm':palm(x,z,item.size);break
+   case 'lot':{
+     // Step the copings along the slope and keep the bottom buried.
+     const n=12,step=w/n
+     for(let j=0;j<n;j++){
+       const u=(j+.5)*step-w*.5,[a,v]=offset(p,u,0)
+       const h=height(a,v)-height(x,z)
+       b(j%3?'#ece7db':'#e6e2d9',u,0,h+.89,step+.003,2.4,.175)
+       b('#b5aea2',u,.021,h+.091,step,.26,.188)
+       b('#b8ab94',u,0,h+2.106,step+.011,.061,.215)
+     }
+     b('#525358',-1.27,.096,1.056,.929,2.073,.081)
+     for(const u of [-1.77,-.77])b('#a5a197',u,.107,1.063,.073,2.089,.091)
+     b(ash,-1.27,.121,2.11,1.052,.074,.102)
+     b(iron,-1.572,.165,1.063,.129,.036,.064)
+     for(const u of [-4.26,3.54])letter('PROHIBIDO FIJAR CARTELES',offset(p,u,.108),1.31,2.43,.197,0,'#e7e2d8','#4b4844')
+     break
+   }
    case 'lamp':{
      t('#70787a',0,0,3.54,.07,7.36,.07)
      t(iron,0,0,.57,.13,1.42,.13)
@@ -339,5 +418,6 @@ export function castelloView(view){
  const setup=streetFrame({...view,plan,rng:random(821),shadow:contactPatch()})
  streets(setup)
  for(const item of plan.fixtures)avenueProps(setup,item,[...item.p,item.a])
+ hotelBlade(setup)
  clinic(setup)
 }

@@ -11,6 +11,9 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // The fabric stall and the café along Castelló. Leave the actual
+ // building rings in place for walking, distance checks and the map.
+ [19107,[8,2,5]],[19002,[8,1,4]],
  // The two shutters and the inset portal of Bad Salzdetfurth 9B.
  [19964,[15,7,12]],[19966,[6,2,5]],
  [20688,[8,0,5]],[21365,[34,13,19,23,29,30]],[21430,[15,10,13]],[21672,[10,1,4]],[21865,[15,7,10]],

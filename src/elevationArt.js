@@ -10,7 +10,7 @@ import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,tomasSides,bayerShops,bayerSides} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,avenueSides,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,tomasSides,bayerShops,bayerSides} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -81,7 +81,7 @@ export function elevationArt(c,id){
    summerElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(musicShops.includes(id)||id==='neutral-side'||id==='vicente-side'||id.endsWith('-upper')){
    musicElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
- }else if(avenueShops.includes(id)||id==='dental-side'){
+ }else if(avenueShops.includes(id)||Object.hasOwn(avenueSides,id)||id==='dental-side'){
    avenueElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(townShops.includes(id)){
    townElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

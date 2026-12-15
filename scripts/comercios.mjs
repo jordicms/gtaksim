@@ -176,10 +176,15 @@ function assign(g,items){
  }
  return {used,opts,unplaced}
 }
+// The number 2 turns the corner of Quatre Camins. The shop on the
+// side street occupies only the east half of the long service wing.
+const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kailani:6.62,'silvia-guirado':3.04,
+ 'la-vina':4.76,'atmosfera-sport':6.74,claudio:5.7,'inter-shopping-benicassim':4.48,
+ dormoa:15.66,ujibike:5.92,kushala:6.19,'beep-benicasim':6.43,'chino-hung':8.65}
 function cuts(e,locations){
  const len=e.len
  if(locations.length===1&&arcadeDoors.has(locations[0].item.id))return [[0,round(len)]]
- const widths=locations.map(({item})=>bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -245,7 +250,8 @@ function approach(map,used){
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
      'pizzeria-san-luis':[11.8,-1.62], 'cabanero':[6.12,-.1], '360-on-air':[9.24,.84],
-     'pinguin-s':[8.66,.25],
+     'kids-us':[14.43,0],'auto-reparaciones-morales-sl':[14.98,-.21],'inter-shopping-benicassim':[7.3,1.66],
+     'pinguin-s':[8.66,.25],roots:[12.12,.1],'beep-benicasim':[4.44,.15],'hotel-avenida':[8.1,-.28],amore:[6.14,1.12],nibu:[11.68,1.96],
      '2000':[22.5,.1], 'alemi':[5.25,.84], 'tasca-el-pollo-186':[6.17,-1],
      'columbretes':[14.6,2.1], 'il-tartufo':[19.04,.41], 'acta2':[6.5,-.51],
      'sara-tiendas':[10.46,-1.49], 'orange-costa-sl':[10.44,1.64],
@@ -338,12 +344,13 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
-   const left=width/2-1.11,y=height(...row.p)
+   // The Amore terrace is on the narrow, steeper side of the avenue.
+   const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)
    if(left<1.88||count<1)continue
    // Leave the central two metres for the entrance.
    for(let u=left;u>=1.88;u-=2.02)for(const k of [-1,1]){

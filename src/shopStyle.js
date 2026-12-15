@@ -30,7 +30,13 @@ export const townShops=['red-burger','casal-jove','hotel-canada','la-manduca','a
  'taste-of-india','mena','vin-up','symple','avi',
  'nacher','villa-juana','benitravel','la-piccolina','tecno-shop',
  'coloma','monasteri-de-aleix','florencia','vacachopo','asmcasas']
-export const avenueShops=['bessones-patch','clinica-dental','casagencia-inmobiliaria','mama-bio-av-castello-56','abella',
+export const crossingShops=['mapfre','hotel-avenida','da-capo','nibu','beni-blanc','soul-feet',
+ 'coaliment-av-castello-3','kailani','silvia-guirado','joyeria-alvaro','el-xiquet',
+ 'the-phone-shop','multiopticas','mi-rinconcito','a-mitges','bazar-nuevo-siglo',
+ 'fruteria-carmen','degusto','atmosfera-sport','amore','roots',
+ 'royalty','kids-us','cristobal-floro','spezia','claudio','inter-shopping-benicassim','dormoa',
+ 'ujibike','kushala','beep-benicasim','chino-hung','auto-reparaciones-morales-sl']
+export const avenueShops=[...crossingShops,'bessones-patch','clinica-dental','casagencia-inmobiliaria','mama-bio-av-castello-56','abella',
  'portal-castello-62','telepizza','oii-sushi','mercadona-av-de-castello','centeco-coop-v',
  'reber','alimentacion-siomara','b-travel','casa-juan','nanos',
  'orbe','casa-celia','nomadas-kids','la-gaira','de-luxe-estilistas',
@@ -122,7 +128,11 @@ export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano',
 export const tomasSides={'mamma-side':'mamma-luisa','bazar-side':'merca-euro-sant-tomas',
  'sabadell-side':'banco-sabadell','seguros-side':'santa-lucia','charquito-side':'el-charquito'}
 export const bayerSides={'dinamic-side':'dinamic','nou-side':'nou-cafe','arbas-side':'clinica-miriam-arbas','pimienta-side':'la-pimienta-rosa','mejillon-side':'el-mejillon'}
-export const artwork=[...elevations,...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
+export const avenueSides={'kailani-side':'kailani','phone-side':'the-phone-shop','roots-side':'roots',
+ 'shopping-side':'inter-shopping-benicassim','colchon-side':'dormoa','hung-side':'chino-hung',
+ 'morales-side':'auto-reparaciones-morales-sl','morales-office':'auto-reparaciones-morales-sl',
+ 'castello-fruit':'kushala','castello-porch':'ujibike'}
+export const artwork=[...elevations,...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to
 // twelve larger originals is maintained by shopFocus near the player.
@@ -325,7 +335,6 @@ const tailored={
  'opticaudio':['azul','none','lower','brick'],
  'azahar-1991':['negro','none','serif'],
  'orange':['naranja','none','lower'],
- 'druni':['negro','none','caps'],
  'caixabank':['blanco','none','serif'],
  'bbva':['azul','none','caps'],
  'banco-santander':['carmin','none','serif'],
@@ -394,7 +403,7 @@ const windows={
  'ujibike':['bicis','taller'],'energy-bike':['bicis','bicis'],'kristal-bolera':['ocio'],
  'art-on-you':['gimnasio'],'yoga-beyond':['gimnasio'],'gorilla-box-benicassim':['gimnasio','taller','gimnasio'],
  'piscina-municipal':['gimnasio'],'mas-dels-frares':['gimnasio'],'dulcemelo':['dulces','tienda'],
- 'pata-de-elefante':['joyeria'],'druni':['belleza','belleza'],'calzados-herjovi':['zapatos','moda'],
+ 'pata-de-elefante':['joyeria'],'calzados-herjovi':['zapatos','moda'],
  'benikarts':['taller','ocio'],'el-lavadero':['persiana','taller'],'aqua':['ferreteria'],
  'pinturas-benicassim':['ferreteria'],'cooperativa-san-antonio':['mercado','plantas'],
  'taberna-la-nina':['pizarra'],'torreon':['arcada','mesa','terraza'],'jimena':['terraza','pizarra','mesa']
@@ -416,7 +425,7 @@ export function design(item,number,count){
  const service=['oficina','estudio','foto','veterinaria','servicio','clinica','academia','tecnologia','motor','banco','farmacia'].includes(trade)
  const [scheme,shade,type,house]=tailored[id]||[]
  const palette=colors[scheme||list[seed%list.length]]
- const awning=bayerShops.includes(id)||tomasShops.includes(id)||pinarShops.includes(id)?'none':shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
+ const awning=crossingShops.includes(id)||bayerShops.includes(id)||tomasShops.includes(id)||pinarShops.includes(id)?'none':shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
  const font=type||(service?'sans':['caps','serif','thin','sans','lower'][Math.floor(seed/4)%5])
  return {id,number,count,seed,trade,palette,awning,font,house,elevation:elevations.indexOf(id)}
 }

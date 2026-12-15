@@ -45,7 +45,35 @@ export function retailBlocks(map,solid,labels=[]){
      const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
      attach([bi,i,-1,start,start+width,reach],{...style,...sub,tables:undefined},true)
    }
-   if(row.id==='dinamic'){
+   if(row.id==='inter-shopping-benicassim'){
+     wing(18949,1,'shopping-side')
+     wing(18949,7,'shopping-side',4.02,.244,true)
+   }else if(row.id==='dormoa'){
+     wing(18311,2,'colchon-side')
+   }else if(row.id==='chino-hung'){
+     wing(18303,1,'hung-side')
+   }else if(row.id==='auto-reparaciones-morales-sl'){
+     wing(13872,4,'morales-office')
+     wing(13871,4,'morales-side')
+   }else if(row.id==='kushala'||row.id==='ujibike'){
+     // Infill the intervening bays without a duplicate shop, route or
+     // sign. The widths come from the same directory as the main fronts.
+     const [bi,i,side,lo]=row.wall,fruit=row.id==='kushala'
+     const panel=fruit?'castello-fruit':'castello-porch'
+     const start=fruit?0:catalog.find(t=>t.id==='kushala').wall[4]
+     if(lo>start+.28)attach([bi,i,side,start,lo,.35],
+       {...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
+   }else if(row.id==='kailani'){
+     wing(18972,0,'kailani-side')
+   }else if(row.id==='the-phone-shop'){
+     wing(19090,1,'phone-side',4.21,.33,true)
+   }else if(row.id==='roots'){
+     // The short projection between the two lengths of glass is the
+     // only entrance. Keep both windows behind that step in the plan.
+     wing(19047,2,'roots-side')
+     wing(19047,0,'roots-side')
+     wing(19047,9,'roots-side',5.31,.27,true)
+   }else if(row.id==='dinamic'){
      wing(19966,2,'dinamic-side')
    }else if(row.id==='nou-cafe'){
      wing(19921,3,'nou-side')

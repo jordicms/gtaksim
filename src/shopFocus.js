@@ -1,9 +1,9 @@
 import * as T from 'three'
-import {artwork,bayerSides,tomasSides,thumbnailColumns,thumbnailRows} from './shopStyle.js'
+import {artwork,avenueSides,bayerSides,tomasSides,thumbnailColumns,thumbnailRows} from './shopStyle.js'
 import {elevationArt} from './elevationArt.js'
 
 export const slots=12
-const additional={...bayerSides,...tomasSides,'dental-side':'clinica-dental','vicente-side':'casa-vicente','neutral-side':'neutral'}
+const additional={...avenueSides,...bayerSides,...tomasSides,'dental-side':'clinica-dental','vicente-side':'casa-vicente','neutral-side':'neutral'}
 
 export function shopPositions(catalog){
  const centres=new Map(catalog.map(row=>[row.id,row.p]))

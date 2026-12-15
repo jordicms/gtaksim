@@ -1,3 +1,7 @@
+import {southRow,paintSouthRow,trimSouthRow} from './avenueSouth.js'
+import {marketRow,paintMarketRow,marketTrim} from './avenueMarket.js'
+import {crossroads,paintCrossroads,trimCrossroads} from './crossingShops.js'
+
 // The same 512 × 256 pavement view describes both the glass mask in the
 // atlas and the dimensions of the projecting fittings in avenueTrim.
 // Sources and observed dates are listed by shop in COMERCIOS.md.
@@ -6,7 +10,11 @@ const brass='#e3b15b',rust='#a65a42',cola='#482831',clay='#ba724b',sky='#30759c'
 const ruby='#c03935',leaf='#718436',aqua='#62cac9',violet='#664885'
 const toys=['#cb5760','#5388af','#f3c052','#86a65c','#ee9a5c','#d2ade2']
 const goods=['#b14533','#ba8528','#658657','#984845','#fabb4c','#dcd382']
-export function avenueElevation(id,{c,paint,window,text,oval,shade,framed,leaves}){
+export function avenueElevation(id,tools){
+ if(Object.hasOwn(southRow,id))return paintSouthRow(id,tools)
+ if(Object.hasOwn(marketRow,id))return paintMarketRow(id,tools)
+ if(Object.hasOwn(crossroads,id))return paintCrossroads(id,tools)
+ const {c,paint,window,text,oval,shade,framed,leaves}=tools
  const bg=color=>paint(color,0,0,512,256)
  const stroke=(color,w,...v)=>{
    c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(v[0],v[1])
@@ -617,6 +625,9 @@ export function avenueElevation(id,{c,paint,window,text,oval,shade,framed,leaves
 
 export function avenueTrim(store,at,depth,width,h){
  const {id,corner}=store
+ if(Object.hasOwn(southRow,id))return trimSouthRow(store,at,depth)
+ if(Object.hasOwn(marketRow,id))return marketTrim(store,at,depth)
+ if(Object.hasOwn(crossroads,id))return trimCrossroads(store,at,depth)
  const lintel=(y,color=metal,x=256,w=502)=>at(color,x,y,.109,w,4,.141)
  const posts=(xs,color=metal,from=69,to=253,thickness=4)=>{
    for(const x of xs)at(color,x,(from+to)/2,.095,thickness,to-from,.102)
