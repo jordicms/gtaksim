@@ -53,11 +53,14 @@ export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orc
  'villalmar','stivan','dolores-cortes-playa','regalos-eva','souvenirs',
  'isa','frutas-verduras','la-costa-souvenirs','la-goldonera','iberian-kebab',
  'belumar','pinguin-s','boca-pez']
+export const hotelShops=['forn-garcia','farmacia-m-luz-guimera','lopera','art-on-you',
+ 'hotel-montreal','les-barraques','hotel-bersoca','consum-gimeno-tomas','intelier-orange',
+ 'dinamedia','serviverd','mas-dels-frares','gorilla-box-benicassim']
 export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
@@ -108,6 +111,15 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'forn-garcia':['cobre','none','sans','terra'],
+ 'farmacia-m-luz-guimera':['lila','none','sans','brick'],
+ 'lopera':['hierro','none','sans','slate'],
+ 'art-on-you':['blanco','none','sans','white'],
+ 'les-barraques':['marfil','none','sans','white'],
+ 'dinamedia':['blanco','none','sans','white'],
+ 'serviverd':['verde','none','sans','balear'],
+ 'mas-dels-frares':['azul','none','sans','white'],
+ 'gorilla-box-benicassim':['negro','none','sans','slate'],
  'la-lluna':['pizarra','none','sans','white'],
  'piropo':['cafe','none','sans','stone'],
  'la-maranya':['blanco','none','sans','white'],
@@ -222,7 +234,7 @@ const tailored={
  'hotel-tramontana':['cielo','linen','serif','balear'],
  'finca-los-pinos':['aceituna','none','caps','classic'],
  'hotel-la-torre':['marfil','none','caps','white'],
- 'hotel-bersoca':['cielo','solid','serif','white'],
+ 'hotel-bersoca':['cielo','none','serif','white'],
  'albergue-argentina':['cielo','none','caps','balear'],
  'hostal-garamar':['azulejo','none','sans','white'],
  'camping-florida':['botella','none','serif','white'],

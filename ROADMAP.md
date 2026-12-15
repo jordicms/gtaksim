@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [519 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [520 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,18 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis y las galerías de Eurosol. El siguiente paso es contrastar los hoteles y las calles entre la Gran Avinguda y la playa.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares y los hoteles de la Gran Avinguda y Gimeno Tomás. El siguiente paso es contrastar los bajos de la avenida entre el Palmeral y Ribalta.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 24 · Hoteles y Mas dels Frares · 15 de diciembre de 2026
+
+- [La Gran Avinguda y Gimeno Tomás](README.md#los-hoteles-y-las-pistas-de-frares) tienen veinte vistas nuevas entre Frares y los hoteles. Se han revisado 59 volúmenes del Catastro, el salón de Matilde Salvador, tres tejados de cañizo, la fuente del Montreal y las galerías de los cuatro hoteles. El restaurante y el horno tienen 21 mesas en conjunto. Las nueve plazas de Consum quedan fuera de los carriles de acceso.
+- El [directorio](COMERCIOS.md#hoteles-de-la-gran-avinguda-y-mas-dels-frares) reúne 520 destinos, 314 por portal, 60 por OpenStreetMap, 29 por las coordenadas de la ficha y 117 por revisión manual. Hay 165 alzados a medida, 202 vistas de referencia y 722 destinos en Viajes.
+- Las marcas de pista, porterías, redes y canastas siguen 82 superficies de [OpenStreetMap](https://www.openstreetmap.org/copyright). En Mas dels Frares hay ocho pistas de tenis, siete de pádel, una de pickleball, cuatro frontones, dos campos de fútbol 5 y dieciséis hoyos de minigolf. El acceso desde Frares deja libre el campo municipal. Las vallas y el jardín se pueden rodear tanto en el juego actual como en la variante clásica.
+- Pasan las 313 pruebas, las repeticiones de conducción y las once verificaciones en Chrome. La guía sin conexión abre 722 destinos y la galería de hoteles reúne 34 pares de capturas a la misma hora.
 
 ## Iteración 23 · Las galerías de Eurosol · 15 de diciembre de 2026
 

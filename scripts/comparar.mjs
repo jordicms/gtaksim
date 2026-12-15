@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const hoteles=route==='hoteles'
 const eurosol=route==='eurosol'
 const heliopolis=route==='heliopolis'
 const noches=route==='noches'
@@ -13,7 +14,42 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(eurosol?[
+const scenes=ratlla||interior||terrers||torreon||norte||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(hoteles?[
+  ["gran-avinguda-217","Desde la acera opuesta se distinguen los tres hastiales de Les Barraques y el jardín del Bersoca."],
+  ["local-les-barraques","Tras la verja roja hay sombra junto a la fachada y una franja al sol frente a la avenida."],
+  ["terraza-barraques","A la hora de comer se ocupan las mesas a ambos lados del pasillo."],
+  ["local-hotel-bersoca","El letrero sobre el ático y los pequeños balcones naranjas distinguen el hotel de su vecino."],
+  ["jardin-bersoca","El acceso entre los dos muretes queda junto al cartel blanco del hotel."],
+  ["balcones-bersoca","La galería de vidrio recorre los cuatro pisos del lado de la Gran Avinguda."],
+  ["gran-avinguda-258","El jardín de enfrente abre dos filas de olivos en macetones."],
+  ["local-serviverd","El camino de piedra lleva al escaparate de plantas bajo el rótulo de la nave."],
+  ["local-hotel-montreal","Letras blancas, marquesina de color granate y puertas de cristal entre dos maceteros."],
+  ["balcones-montreal","En Les Barraques, las adelfas asoman por encima del cañizo."],
+  ["fuente-montreal","Dos pequeñas copas se superponen en la fuente de la entrada."],
+  ["local-consum-gimeno-tomas","La banda naranja del 227 queda sobre las puertas automáticas y los expositores."],
+  ["parking-consum","La marquesina sigue la dirección de las plazas pintadas. Los pasillos de circulación quedan libres."],
+  ["hotel-bonaire","El cartel blanco anuncia el acceso entre los pinos de Gimeno Tomás, 3."],
+  ["jardin-bonaire","Las macetas y los setos acompañan el camino de llegada al porche."],
+  ["local-intelier-bonaire","La teja del pórtico sigue el color de la fachada y los remates de la cubierta."],
+  ["hotel-orange","Los balcones del Orange giran al llegar a la escalera entre las dos alas."],
+  ["local-intelier-orange","Una gran marquesina oscura, faroles dobles y palmeras en el patio del 9."],
+  ["sala-opera","La marquesina ondulada se ve por encima del muro escalonado de Matilde Salvador."],
+  ["local-lopera","Las puertas de cristal ocupan el centro del frente. Las palmeras enmarcan el salón de eventos."],
+  ["local-art-on-you","En Azahar se reconoce la casa por la cancela blanca y las esferas sobre los pilares."],
+  ["local-dinamedia","El 28 de Sénia Sevilla conserva el seto recortado y el portón bajo de madera."],
+  ["guimera","Desde la otra acera, la cruz verde indica la esquina de El Cid."],
+  ["local-farmacia-m-luz-guimera","La entrada se distingue por la banda violeta entre las dos persianas."],
+  ["carrerassa","Desde la acera de enfrente se ven los toldos y la terraza del horno junto al paso de cebra."],
+  ["local-forn-garcia","En el bajo rojo se distinguen la zona de alimentación y la puerta junto a las mesas."],
+  ["entrada-frares","Puerta de dos hojas entre pilares blancos, con el frontón azul al fondo."],
+  ["local-mas-dels-frares","A la derecha del camino, el nombre del club sobre el muro de juego."],
+  ["mas-frares","El camino interior bordea el frontón y llega a las primeras pistas de tenis."],
+  ["tenis-frares","Las pistas azules tienen red, líneas de juego y focos entre calles."],
+  ["padel-frares","Los paños de cristal se interrumpen para pasar a ambos lados de la red."],
+  ["minigolf","El jardín de Albacete tiene dieciséis hoyos. El trazado de los obstáculos es una interpretación libre."],
+  ["local-gorilla-box-benicassim","Un pórtico negro y amarillo identifica el gimnasio. La ubicación dentro del recinto es aproximada."],
+  ["futbol-frares","Desde la banda se ve el césped rayado entre los focos y las porterías."]
+]:eurosol?[
   ["galeria-124","Desde el carril bici se ve la terraza de La Rosa dels Vents sobre la planta de las tiendas."],
   ["local-la-rosa-de-los-vientos","La escalera del centro llega a la pizzería. El punto de vista queda en el rellano superior."],
   ["local-el-punto","El cartel negro y amarillo y la visera color vino señalan el café del extremo norte."],
@@ -400,12 +436,12 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b>Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

@@ -14,9 +14,14 @@ const dine=new Set(['restaurante','bar','helados','cafe','panaderia','pizza','vi
 const services=new Set(['portal','foto','veterinaria','arte','academia','lavanderia','estudio','oficina','servicio','peluqueria','clinica','banco','belleza','motor','hotel','camping','ocio'])
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
+const elevation={
+ 'hotel-montreal':.896,'hotel-bersoca':.958,'intelier-bonaire':.524,'intelier-orange':.912,
+ 'consum-gimeno-tomas':.28,'mas-dels-frares':.273,'lopera':.32,'serviverd':.518
+}
+const visitingHour={'les-barraques':804,'forn-garcia':593,'lopera':1036}
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
- return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:undefined,time:trade==='pub'?1255:672,shop:row,group:shopGroup(trade),
+ return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:elevation[id],time:trade==='pub'?1255:visitingHour[id]??672,shop:row,group:shopGroup(trade),
     detail:trade==='portal'?row.alias:(row.memory?'Recuerdo · ':'')+trades[trade]+' · '+address,alias:[sign,row.alias].filter(Boolean).join(' ')}
 }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id,'es'))
 

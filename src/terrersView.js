@@ -6,6 +6,10 @@ import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastPr
 import {avenueGround} from './terrersRoad.js'
 import {boardwalks} from './boardwalks.js'
 import {mirador} from './mirador.js'
+import {restaurantView} from './restaurantView.js'
+import {sportView} from './sportView.js'
+import {hotelView} from './hotelView.js'
+import {hotelGardens} from './hotelGardens.js'
 import {eurosolView} from './eurosolView.js'
 import {arcadeView} from './arcadeView.js'
 import {frontage} from './terrersFronts.js'
@@ -142,6 +146,15 @@ export function terrersView(view){
  boardwalks(frame)
  mirador(frame)
  frontage(frame)
+ const sports=(map.street||map.inland)?.sports
+ if(sports)sportView({...frame,plan:sports})
+ const hotels=(map.street||map.inland)?.hotels
+ if(hotels){
+   const courtyard={...frame,plan:hotels}
+   restaurantView(courtyard)
+   hotelGardens(courtyard)
+   hotelView(courtyard)
+ }
  const eurosol=(map.street||map.inland)?.eurosol
  if(eurosol){
    const court={...frame,plan:eurosol}

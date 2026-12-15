@@ -136,9 +136,9 @@ test('El tráfico cede el paso desde los dos sentidos y los peatones completan e
  }
 })
 
-test('Las treinta llegadas dejan libres la cámara, la franja peatonal y las cebras',()=>{
+test('Las cincuenta llegadas dejan libres la cámara, la franja peatonal y las cebras',()=>{
  const ids=tripGroups.Costa.slice(tripGroups.Costa.indexOf('botavara'),tripGroups.Costa.indexOf('anden')+1)
- assert.equal(ids.length,30)
+ assert.equal(ids.length,50)
  for(const data of [map,alt]){
    const s=simulation(data)
    for(const id of ids){

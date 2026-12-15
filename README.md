@@ -178,7 +178,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 171, 161, 173 y 14 destinos. El [directorio de los 519 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 171, 162, 173 y 14 destinos. El [directorio de los 520 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -199,12 +199,23 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Voramar y L’Almadrava | [Terraza Voramar](https://jordicms.github.io/gtaksim/index.html?vista=local-terraza-voramar), [Quiosco Pizarro](https://jordicms.github.io/gtaksim/index.html?vista=local-kiosco-pizarro-playa), [Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-sofia) |
 | Torreón y Els Terrers | [Saona](https://jordicms.github.io/gtaksim/index.html?vista=local-saona), [Bonaire](https://jordicms.github.io/gtaksim/index.html?vista=local-intelier-bonaire), [San Luis](https://jordicms.github.io/gtaksim/index.html?vista=local-pizzeria-san-luis) |
 | Escuela de Vela y Ferrandis Salvador | [Botavara](https://jordicms.github.io/gtaksim/index.html?vista=local-botavara), [Argentina](https://jordicms.github.io/gtaksim/index.html?vista=local-albergue-argentina), [El Rincón de Paco](https://jordicms.github.io/gtaksim/index.html?vista=local-el-rincon-de-paco), [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-av-ferrandis-salva), [Bélgica](https://jordicms.github.io/gtaksim/index.html?vista=local-belgica) |
+| Gran Avinguda y Frares | [Les Barraques](https://jordicms.github.io/gtaksim/index.html?vista=local-les-barraques), [Bersoca](https://jordicms.github.io/gtaksim/index.html?vista=local-hotel-bersoca), [Serviverd](https://jordicms.github.io/gtaksim/index.html?vista=local-serviverd), [La Ópera](https://jordicms.github.io/gtaksim/index.html?vista=local-lopera), [Forn García](https://jordicms.github.io/gtaksim/index.html?vista=local-forn-garcia) y [Mas dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=local-mas-dels-frares). |
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 164 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 152 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 202 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 165 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Los hoteles y las pistas de Frares
+
+En **J → Costa**, abre [Gran Avinguda, 217](https://jordicms.github.io/gtaksim/index.html?vista=gran-avinguda-217) y mira al otro lado de la avenida. La pérgola blanca y los tres tejados corresponden a **Les Barraques**. A la derecha está el jardín del Bersoca, con la entrada en sombra. Pulsa **N** para ver [las mesas a la hora de comer](https://jordicms.github.io/gtaksim/index.html?vista=terraza-barraques). **B** vuelve a la vista anterior.
+
+- Desde [Les Barraques, 5](https://jordicms.github.io/gtaksim/index.html?vista=balcones-montreal) se ven las adelfas y las galerías del Montreal. En **Gimeno Tomás** se puede entrar a pie por el jardín del [Bonaire](https://jordicms.github.io/gtaksim/index.html?vista=jardin-bonaire) y comparar su pórtico de teja con las dos alas del [Orange](https://jordicms.github.io/gtaksim/index.html?vista=hotel-orange).
+- Busca `Forn García` para ver el horno de Frares, `Serviverd` para cruzar el jardín de olivos y `Matilde Salvador` para ver el salón de eventos. Las [notas del directorio](COMERCIOS.md#hoteles-de-la-gran-avinguda-y-mas-dels-frares) explican cómo se han resuelto las direcciones con más de una referencia.
+- En la [entrada del club](https://jordicms.github.io/gtaksim/index.html?vista=entrada-frares), cruza entre los dos pilares blancos, sigue el frontón y gira hacia las pistas. El **GPS** de Gorilla Box recorre a pie 147 m alrededor de las redes. Las [instalaciones descritas por Ripotenis](https://ripotenis.com/empresa) sirven de referencia para el conjunto. Las pistas y el minigolf se pueden recorrer a pie. El juego no simula partidos.
+
+**Brisa-Hoteles.html** permite comparar 34 escenas del juego con la versión anterior. Los pares mantienen el encuadre y la hora. Para repetir la captura, usa `BRISA_ANTERIOR=/ruta/a/la/otra/Brisa.html node scripts/comparar.mjs capturas/hoteles Brisa-Hoteles.html hoteles` con las mismas vistas en ambas versiones.
 
 ### Las galerías de Eurosol
 
@@ -262,7 +273,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **701 destinos**. En **Todos** aparecen las 116 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 519 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **722 destinos**. En **Todos** aparecen las 136 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 520 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -340,6 +351,26 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Bajada del mirador](https://jordicms.github.io/gtaksim/index.html?vista=bajada) | A pie · Pasarela de madera y paseo inferior |
 | ↗ | [Les Barraques](https://jordicms.github.io/gtaksim/index.html?vista=barraques) | A pie · Bandera y acceso al paseo inferior |
 | ↗ | [Escalera de La Rosa](https://jordicms.github.io/gtaksim/index.html?vista=zaguan-124) | A pie · Desde el paso inferior del 124 |
+| ↗ | [Puerta de Mas dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=entrada-frares) | A pie · Desde el otro lado de la Carrerassa |
+| ↗ | [Club de tenis y pádel](https://jordicms.github.io/gtaksim/index.html?vista=mas-frares) | A pie · Frontón y acceso a las pistas |
+| ↗ | [Pistas de tenis](https://jordicms.github.io/gtaksim/index.html?vista=tenis-frares) | A pie · Las pistas azules junto al frontón |
+| ↗ | [Pádel en Mas dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=padel-frares) | A pie · A pie de pista dentro del cerramiento |
+| ↗ | [Minigolf de Frares](https://jordicms.github.io/gtaksim/index.html?vista=minigolf) | A pie · Las banderillas del jardín de Albacete |
+| ↗ | [Fútbol 5 en Frares](https://jordicms.github.io/gtaksim/index.html?vista=futbol-frares) | A pie · En la línea de banda de la pista sur |
+| ↗ | [Desayuno en Frares](https://jordicms.github.io/gtaksim/index.html?vista=carrerassa) | A pie · Entre la terraza del horno y las puertas de listones |
+| ↗ | [La esquina de El Cid](https://jordicms.github.io/gtaksim/index.html?vista=guimera) | A pie · La cruz de la farmacia y su jardín |
+| ↗ | [Matilde Salvador, 4](https://jordicms.github.io/gtaksim/index.html?vista=sala-opera) | A pie · La marquesina ondulada junto a la avenida |
+| ↗ | [Gran Avinguda, 217](https://jordicms.github.io/gtaksim/index.html?vista=gran-avinguda-217) | A pie · Los jardines del hotel y las tres cubiertas de cañizo |
+| ↗ | [La terraza de Les Barraques](https://jordicms.github.io/gtaksim/index.html?vista=terraza-barraques) | A pie · Al mediodía bajo la pérgola |
+| ↗ | [Entrada del Bersoca](https://jordicms.github.io/gtaksim/index.html?vista=jardin-bersoca) | A pie · La palmera inclinada y el cartel naranja |
+| ↗ | [Los balcones del 217](https://jordicms.github.io/gtaksim/index.html?vista=balcones-bersoca) | A pie · Cuatro pisos blancos con cristal naranja |
+| ↗ | [Gran Avinguda, 258](https://jordicms.github.io/gtaksim/index.html?vista=gran-avinguda-258) | A pie · Los olivos del jardín de Serviverd |
+| ↗ | [La fuente del Montreal](https://jordicms.github.io/gtaksim/index.html?vista=fuente-montreal) | A pie · Dos platos de piedra junto al vestíbulo |
+| ↗ | [Les Barraques, 5](https://jordicms.github.io/gtaksim/index.html?vista=balcones-montreal) | A pie · Del enrejado de adelfas a las terrazas del hotel |
+| ↗ | [Marquesinas de Consum](https://jordicms.github.io/gtaksim/index.html?vista=parking-consum) | A pie · El aparcamiento desde Gimeno Tomás |
+| ↗ | [Gimeno Tomás, 9](https://jordicms.github.io/gtaksim/index.html?vista=hotel-orange) | A pie · El comedor y el ángulo de los dos edificios |
+| ↗ | [El paseo del Bonaire](https://jordicms.github.io/gtaksim/index.html?vista=jardin-bonaire) | A pie · Entre macetas y pinos hasta la recepción |
+| ↗ | [Gimeno Tomás, 3](https://jordicms.github.io/gtaksim/index.html?vista=hotel-bonaire) | A pie · El letrero del hotel junto al jardín |
 | ↗ | [Galería del 124](https://jordicms.github.io/gtaksim/index.html?vista=galeria-124) | A pie · La terraza de La Rosa sobre las tiendas |
 | ↗ | [Jardín de Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=boca-pez) | A pie · Desde el otro lado de Ferrandis Salvador |
 | ↗ | [Obras de Eurosol](https://jordicms.github.io/gtaksim/index.html?vista=obras-eurosol) | A pie · Pasarela hacia el mar junto al 135 |
@@ -643,7 +674,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 519 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 520 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 

@@ -1,9 +1,10 @@
+import {hotelElevation} from './hotelShops.js'
 import {eurosolElevation} from './eurosolShops.js'
 import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -54,7 +55,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(eurosolShops.includes(id)){
+ if(hotelShops.includes(id)){
+   hotelElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(eurosolShops.includes(id)){
    eurosolElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(summerShops.includes(id)){
    summerElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

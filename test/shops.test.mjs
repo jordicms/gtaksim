@@ -13,11 +13,12 @@ import {commerce,trades,shopPin} from '../src/shopRoutes.js'
 import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
 import {elevationArt} from '../src/elevationArt.js'
 import {avenueTrim} from '../src/avenueShops.js'
+import {hotelTrim} from '../src/hotelShops.js'
 import {eurosolTrim} from '../src/eurosolShops.js'
 import {summerTrim} from '../src/summerShops.js'
 import {musicTrim,upperTrim} from '../src/musicShops.js'
 import {townTrim} from '../src/oldTownShops.js'
-import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,summerShops,eurosolShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -194,16 +195,17 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
  const canvas={save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- for(const id of [...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops]){
+ for(const id of [...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops]){
    const ref=refs.find(t=>t.id===id)
    assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    let letters=0,glass=0,parts=0
    const c={...canvas,fillText(){letters++},fillRect(){if(c.globalCompositeOperation==='destination-out')glass++}}
    elevationArt(c,id)
-   assert.ok(letters>0,id)
-   assert.ok(glass||id==='nacher'||ref.memory,id)
+   // The frontón carries its own panel on the upper part of its blue wall.
+   if(id!=='mas-dels-frares')assert.ok(letters>0,id)
+   assert.ok(glass||id==='nacher'||id==='mas-dels-frares'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   const trim=eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
+   const trim=hotelShops.includes(id)?hotelTrim:eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
    trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)
@@ -234,11 +236,12 @@ test('Las familias de vivienda aparecen en el mapa y las celdas del atlas comerc
 test('Los conjuntos de sillas y mesa tienen colisión y dejan paso hacia las entradas',()=>{
  const shared=tables(map,catalog)
  const sunken=map.street.obstacles.filter(q=>q.arcade==='table'||q.eurosol==='table')
- const items=[...shared,...sunken]
- assert.ok(shared.length>=130&&sunken.length===43&&items.length>=173)
+ const hotels=map.street.obstacles.filter(q=>q.hotel==='table')
+ const items=[...shared,...sunken,...hotels]
+ assert.ok(shared.length+hotels.length>=130&&hotels.length===21&&sunken.length===43&&items.length>=173)
  // Outside of the turn from Les Oliveres at Nou Café.
  assert.ok(!buildingIndex(items)(-1116.7,-122.83,1.08))
- const open=buildingIndex([...map.buildings,...stalls,...map.street.obstacles.filter(q=>!sunken.includes(q))])
+ const open=buildingIndex([...map.buildings,...stalls,...map.street.obstacles.filter(q=>!sunken.includes(q)&&!hotels.includes(q))])
  for(const {p:[a,,b]} of items){
    const p=[(a[0]+b[0])/2,(a[1]+b[1])/2]
    assert.ok(!open(...p,.08)&&s.blocked(...p,.08))

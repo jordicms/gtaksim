@@ -1,9 +1,10 @@
+import {hotelTrim} from './hotelShops.js'
 import {eurosolTrim} from './eurosolShops.js'
 import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -23,7 +24,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(eurosolShops.includes(id)){
+ if(hotelShops.includes(id)){
+   hotelTrim(store,blockAt,depth,width,h)
+ }else if(eurosolShops.includes(id)){
    eurosolTrim(store,blockAt,depth,width,h)
  }else if(summerShops.includes(id)){
    summerTrim(store,blockAt,depth,width,h)

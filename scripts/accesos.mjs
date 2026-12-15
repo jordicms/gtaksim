@@ -2,6 +2,7 @@
 // to the actual viewpoint, with room for a pedestrian beside obstacles.
 // Build once so changing a destination never runs a grid search on the phone.
 import {dist,move,inside,buildingIndex,lineX,rect} from '../src/geo.js'
+import {clubWalk} from '../src/playingFields.js'
 import {body} from '../src/contact.js'
 import {stalls,tables} from '../src/shopStands.js'
 
@@ -58,6 +59,12 @@ function detour(hit,a,b,step){
  }
 }
 
+// The street behind the stadium is nearer to the gym in a straight line.
+// Enter by the actual gate on Frares and follow the aisles between courts.
+const passages={
+ 'gorilla-box-benicassim':clubWalk
+}
+
 export function connections(map,rows,net){
  const {obstacles,parked}=map.street
  const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...parked.map(parking),...map.buildings,
@@ -66,6 +73,14 @@ export function connections(map,rows,net){
  const missing=[]
  for(const row of rows){
    const a=net.snap(row.walk,true,true).p,b=row.walk
+   const path=passages[row.id]
+   if(path){
+     const [entry,...bends]=path
+     const leg=[net.snap(entry,true,true).p,...bends,b]
+     if(leg.slice(1).some((q,i)=>!direct(hit,leg[i],q)))missing.push(row.id)
+     else Object.assign(row,{entry,bends})
+     continue
+   }
    if(direct(hit,a,b))continue
    // A road behind a hotel can be closer than its public frontage.
    // Try the second parking approach before committing to a long walk.
