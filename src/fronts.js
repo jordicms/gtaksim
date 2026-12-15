@@ -1,5 +1,6 @@
 import {buildingIndex,dist,segment} from './geo.js'
-import {shopTrim,storefront} from './shopPanes.js'
+import {upperTrim} from './musicShops.js'
+import {shopTrim,storefront,upperPanel} from './shopPanes.js'
 import {special} from './visits.js'
 import {civicBlock,suspended} from './civic.js'
 import {atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlates} from './streets.js'
@@ -138,6 +139,10 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  }
  for(let floor=0;floor<levels;floor++){
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
+   if(floor===1&&front.upper!=null){
+     upperPanel(retail,point,front.upper,y,h,front.stores[0].count)
+     continue
+   }
    for(let j=0;j<bays;j++){
      let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
      if(!floor){
@@ -223,7 +228,7 @@ export function joinery(writer,front,a,b,base,h){
      slab('#3d3228',0,level-.037,.094,length,.026,.043)
      slab('#514536',0,level+.017,.094,length,.016,.034)
    }
-   if(!mint&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+   if(front.upper==null&&!mint&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
      const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
      slab('#d7d4be',u,v,.142,.715,.481,.328)
      slab('#716f65',u+.075,v,.314,.394,.364,.044)
@@ -233,6 +238,13 @@ export function joinery(writer,front,a,b,base,h){
  }
  for(let floor=1;floor<levels;floor++){
    const y=floor*level
+   if(floor===1&&front.upper!=null){
+     // Use the same coordinates as the artwork, even on a sloped street.
+     const at=(color,x,v,z,w,t,d,roll=0,tilt=0)=>slab(color,length*(x/512-.5),
+       y+(1-v/256)*level,z,length*w/512,level*t/256,d,tilt,roll)
+     upperTrim(front.stores[0].id,at,length,Math.min(1.48,reach))
+     continue
+   }
    if(front.house==='brise'){
      const n=Math.floor(length/.22)
      for(let i=0;i<n;i++)if(i%14<6){

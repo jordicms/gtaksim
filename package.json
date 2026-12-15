@@ -33,6 +33,7 @@
     "litoral": "node scripts/ratlla.mjs --completa",
     "aeroclub": "node scripts/aeroclub.mjs",
     "avioneta": "node scripts/avioneta.mjs",
+    "noches": "node scripts/noches.mjs",
     "guiado": "node scripts/guiado.mjs",
     "paseo": "node scripts/paseo.mjs",
     "postales": "node scripts/postales.mjs",

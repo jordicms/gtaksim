@@ -1,4 +1,5 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {clubGarden} from './evening.js'
 import {storefrontView} from './shopPaths.js'
 import {woodland,species} from './forest.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
@@ -24,8 +25,8 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map)){
  const trees=woodland(terrainFog,props)
- const {villas,corte,castello}=map.street||map.inland||{}
- const manual=(x,z)=>castello?.reserved(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const {villas,corte,castello,evening}=map.street||map.inland||{}
+ const manual=(x,z)=>castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){

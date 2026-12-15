@@ -1,5 +1,5 @@
 import directory from '../data/calles.json' with {type:'json'}
-import {commerce} from './shopRoutes.js'
+import {commerce,shopGroups} from './shopRoutes.js'
 import {visits} from './visits.js'
 
 import {fold,tripSearch} from './tripSearch.js'
@@ -103,7 +103,7 @@ export const tripGroups={
  Todos:trips.map(t=>t.id),
  Centro:['centro','plaza','sant-tomas','avenida-castello','corts','teatre','bayer','la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
- ...Object.fromEntries(['Comer','Tiendas','Servicios'].map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
+ ...Object.fromEntries(shopGroups.map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer'],
  Costa:['mohino','heliopolis','aeroclub',
    'botavara','eivissa','mirador','bajada','barraques','eurosol','palmeral','senia','fondo','sigalero','ribalta','anden',
@@ -161,6 +161,11 @@ export function jump(s,t){
 // Aliases preserve bookmarks after merging duplicate directory listings.
 const renamed=new Map([
  ['local-sara','local-portal-castello-62'],
+ ['local-sedano','local-portal-castello-62'],
+ ['local-bufambo','local-ay-carino'],
+ ['local-fuit','local-fuit-lounge'],
+ ['local-acapulpo','local-acapulco'],
+ ['local-tasca-instinto','local-tobiko'],
  ['local-benicassim-home','local-portal-castello-62'],
  ['local-natural-petshop','local-flora-i-fauna'],
  ['local-la-dolcoreta','local-amori-e-sapori'],

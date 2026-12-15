@@ -1,16 +1,16 @@
 import {terrace} from './shopTerrace.js'
 import {profileTrim} from './profileTrim.js'
-import {signTile,paneTile,atlasSize,display,elevationTile} from './shopStyle.js'
+import {signTile,paneTile,atlasSize,display,elevationTile,gallerySize} from './shopStyle.js'
 import {clamp} from './geo.js'
 
 // Keep the glass plane behind the projecting piers and fascia. Assign
 // each piece its own UV rectangle including a gutter for the mip chain.
 function plane(surface,positions,rect,size){
- const [x,y,w,h]=rect,[W,H]=size
+ const [x,y,w,h,page=0]=rect,[W,H]=page?gallerySize:size
  const m=h<100?2.4:3.6,k=surface.uv.length
  surface.quad(...positions,'#ffffff')
  for(let j=k;j<surface.uv.length;j+=2){
-   surface.uv[j]=(x+m+(w-m*2)*surface.uv[j])/W
+   surface.uv[j]=page+(x+m+(w-m*2)*surface.uv[j])/W
    surface.uv[j+1]=1-(y+h-m-(h-m*2)*surface.uv[j+1])/H
  }
 }
@@ -33,6 +33,10 @@ function layout(front,store,length,base,level){
  const valance=Math.max(1.98,height-.37*depth)
  const bar=['cafe','bar','restaurante','pizza','vino','panaderia','helados'].includes(trade)
  return {width,x,bottom,cols,bay,door,height,signLo,signH,signW,shade,depth,valance,bar,h}
+}
+export function upperPanel(surface,point,i,y,top,count){
+ plane(surface,[point(0,y,.041),point(1,y,.041),point(1,top,.041),point(0,top,.041)],
+   elevationTile(i),atlasSize(count))
 }
 export function storefront(surface,front,length,point,base,level){
  for(const store of front.stores){

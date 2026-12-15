@@ -13,8 +13,9 @@ import {commerce,trades,shopPin} from '../src/shopRoutes.js'
 import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
 import {elevationArt} from '../src/elevationArt.js'
 import {avenueTrim} from '../src/avenueShops.js'
+import {musicTrim,upperTrim} from '../src/musicShops.js'
 import {townTrim} from '../src/oldTownShops.js'
-import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -46,8 +47,8 @@ test('El directorio se reproduce a partir de las referencias y cada enlace condu
    assert.ok([...all].filter(s=>s.startsWith(section)).length>=min,section)
  }
 })
-test('Escaparates, direcciones y nombres abreviados se encuentran sin tildes en los tres grupos',()=>{
- const ids=['Comer','Tiendas','Servicios'].flatMap(name=>tripGroups[name])
+test('Escaparates, direcciones y nombres abreviados se encuentran sin tildes en los cuatro grupos',()=>{
+ const ids=['Comer','Tiendas','Servicios','Pubs'].flatMap(name=>tripGroups[name])
  assert.equal(ids.length,catalog.length)
  assert.equal(new Set(ids).size,catalog.length)
  for(const t of commerce){
@@ -82,7 +83,7 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),[...Array(7).fill('clinica-dental'),'mamma-luisa','mamma-luisa','oii-sushi'])
+ assert.deepEqual(corners.sort(),['casa-vicente',...Array(7).fill('clinica-dental'),'mamma-luisa','mamma-luisa','neutral','neutral','oii-sushi'])
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
@@ -91,6 +92,11 @@ test('Cada local revisado conserva un destino único con los nombres y los enlac
    ['la-dolcoreta','amori-e-sapori','La Dolçoreta'],
    ['la-montgarri','la-piccolina','La Montgarri'],
    ['sara','portal-castello-62','Zapatería Sara'],
+   ['sedano','portal-castello-62','Sedano Interiorismo'],
+   ['bufambo','ay-carino','Bufambo'],
+   ['acapulpo','acapulco','Acapulpo'],
+   ['fuit','fuit-lounge','Fuit Fuio'],
+   ['tasca-instinto','tobiko','Tasca Instinto'],
    ['benicassim-home','portal-castello-62','Benicàssim Home']
  ]){
    assert.deepEqual(matchingTrips(tripGroups.Todos,label),['local-'+id])
@@ -118,8 +124,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[17712,17750,17760,17819,18970,19743,20745,21858].map(i=>work.buildings[i]))
- for(const i of [17712,17750,17760,17819,18970,19743,20745,21858]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,20745,20859,21203,21244,21248,21258,21858].map(i=>work.buildings[i]))
+ for(const i of [17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,20745,20859,21203,21244,21248,21258,21858]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -148,7 +154,7 @@ test('Castelló mantiene las tiendas en orden y los accesos por la calle correct
  assert.ok(row('centre-de-salut').walk[1]<row('centre-de-salut').p[1])
  assert.deepEqual(matchingTrips(tripGroups.Todos,'Tasca Nova'),['local-tic-toc'])
  assert.ok(row('la-gaira').p[1]<row('tic-toc').p[1])
- for(const id of ['lucio','muebles-bellido']){
+ for(const id of ['lucio','muebles-bellido','tobiko']){
    const t=row(id)
    assert.ok(t.memory&&!t.tables)
    assert.match(commerce.find(v=>v.shop===t).detail,/^Recuerdo/)
@@ -179,14 +185,14 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1196,1558,'10357.03',291])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1197,1556,'10376.32',301])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
  const canvas={save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- for(const id of [...townShops,...avenueShops]){
+ for(const id of [...townShops,...avenueShops,...musicShops]){
    const ref=refs.find(t=>t.id===id)
    assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    let letters=0,glass=0,parts=0
@@ -195,7 +201,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
    assert.ok(letters>0,id)
    assert.ok(glass||id==='nacher'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   const trim=avenueShops.includes(id)?avenueTrim:townTrim
+   const trim=musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
    trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)
@@ -207,16 +213,18 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
 test('Las doce familias de vivienda aparecen en el mapa y las celdas del atlas comercial no se solapan',()=>{
  const styles=new Set(map.buildings.map(({p:[p],h})=>skinStyle(p,h,p[0]>s.edge(p[1])-250)))
  assert.deepEqual([...styles].sort((a,b)=>a-b),skins.map((_,i)=>i))
- const [width,height]=atlasSize(catalog.length)
- assert.ok(Math.max(width,height)<=4096)
+ const sheets=[atlasSize(catalog.length),gallerySize]
+ for(const [w,h] of sheets)assert.ok(Math.max(w,h)<=4096&&w%2===0&&h%2===0)
  const words=catalogueStyles(catalog).filter(t=>t.slot>=0)
  assert.equal(words.length,catalog.length-elevations.length)
  assert.deepEqual(words.map(t=>t.slot),words.map((_,i)=>i))
  const rects=[...panels.map((_,i)=>paneTile(i)),...artwork.map((_,i)=>elevationTile(i)),...words.map(t=>signTile(t.slot))]
- for(const [i,[x,y,w,h]] of rects.entries()){
+ for(const [i,[x,y,w,h,sheet=0]] of rects.entries()){
+   const [width,height]=sheets[sheet]
    assert.ok(x>=0&&y>=0&&x+w<=width&&y+h<=height)
    for(let j=0;j<i;j++){
-     const [a,b,c,d]=rects[j]
+     const [a,b,c,d,other=0]=rects[j]
+     if(other!==sheet)continue
      assert.ok(x>=a+c||a>=x+w||y>=b+d||b>=y+h)
    }
  }

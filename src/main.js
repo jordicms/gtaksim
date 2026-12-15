@@ -2,6 +2,7 @@ import {shopPin} from './shopRoutes.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
+import {streetGlance} from './nightTour.js'
 import {atPlane,atParking,byGate,canWalkBack} from './flight.js'
 import {flightHud} from './flightUI.js'
 import {linkAirport} from './airfield.js'
@@ -69,6 +70,7 @@ function searchTrips(){
  const query=$('tripSearch').value.trim(),ids=tripGroups[tripGroup]
  const results=matchingTrips(ids,query)
  $('stops').replaceChildren(...results.map(id=>tripButtons.get(id)))
+ $('pubWalk').hidden=tripGroup!=='Pubs'||!!query
  text('matches',query?(results.length?results.length+' / '+ids.length:'Sin resultados'):'')
  text('nextTrip',query?'Ir al primero':'Siguiente →')
  $('nextTrip').disabled=!results.length
@@ -582,8 +584,9 @@ function loop(ms){
  }else if(!paused){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
    if(!drag&&Math.abs(s.speed)>.3){
-     const scenic=!s.tour?.airport&&cam===0&&s.tour?.walk&&!reduceMotion.matches
-     const target=scenic?scenicAngle(s.foot,s.angle):0
+     const night=s.tour?.evening
+     const scenic=s.tour?.walk&&!s.tour.airport&&!reduceMotion.matches&&(cam===0||night&&cam===3)
+     const target=!scenic?0:night?streetGlance(s.tour,s.foot,s.angle):scenicAngle(s.foot,s.angle)
      const damping=Math.exp(-dt*(scenic?3.8:3))
      orbit=scenic?target+diff(orbit,target)*damping:orbit*damping
      lift*=damping
@@ -675,7 +678,7 @@ async function boot(){
  })
  tours=tourControls(s,map,view,{
    get:$,text,button,notice,coarse,share:shareLocation,quality:()=>flat?'Cenital':high?'Alta':'Eco',
-   reset(){lastTrip=-1;keys={};drag=null;resetCamera();if(paused)resume()}
+   reset(first=false){lastTrip=-1;keys={};drag=null;resetCamera();if(first)cam=3;if(paused)resume()}
  })
  pictures=photoControls(s,{
    get:$,text,coarse,flat:()=>flat,resize,dialogue,complete:()=>shareLocation(),
@@ -691,6 +694,7 @@ async function boot(){
  else if(place)indoors(place)
  else if(params.get('suceso')==='averia')streetEvent()
  else if(params.get('suceso')==='desvio')diversionEvent()
+ else if(params.get('ruta')==='noches')tours.terraces()
  else if(params.get('ruta')==='aeroclub')tours.begin(false,false,true)
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')
  else if(initial>=0){

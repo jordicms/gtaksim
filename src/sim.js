@@ -145,6 +145,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
  const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
+ s.guests=inland?.evening?.guests
  s.physics=freePhysics(s,inland?.height,notify)
  s.diversions=diversions(s,lane)
  const player=()=>s.flight?.p||s.foot||s.car
@@ -470,7 +471,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const p=player(),onRoad=s.near.d<s.near.e.r.w*.5+1
   if(s.foot){
    s.angle+=s.steer*dt*2.7
-   s.speed=accel*(keys.run?7:4)
+   s.speed=accel*(keys.run?7:keys.pace??4)
    const q=move(p,s.angle,s.speed*dt)
    if(walkable(q))s.foot=q
    else if(walkable([p[0],q[1]]))s.foot=[p[0],q[1]]
@@ -724,7 +725,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   if(s.tour)keys=s.tour.input(dt,keys)
-  const clock=s.tour?s.tour.paused?0:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
+  const clock=s.tour?s.tour.paused?0:s.tour.evening?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
   s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0

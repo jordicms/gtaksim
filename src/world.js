@@ -14,6 +14,7 @@ import {courtyards,footwayEdges} from './courtyards.js'
 import {storefrontView} from './shopPaths.js'
 import {storefrontAtlas} from './windowArt.js'
 import {streetType,pavedLane} from './streets.js'
+import {eveningView} from './eveningView.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
@@ -180,7 +181,9 @@ export function buildWorld(scene,map,height,props,options={}){
   const corridor=height.corridor
   for(const road of map.roads){
     if(road.coastal||corridor?.route.has(road))continue
-    const {w,p,walk}=road,kind=town&&(pavedLane(road)?'shared':streetType(road))
+    const {w,p,walk}=road
+    const stone=road.surface==='paving_stones'&&!walk&&road.kind==='living_street'
+    const kind=town&&(pavedLane(road)?'shared':streetType(road)||(stone?'shared':undefined))
     const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
@@ -315,6 +318,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   if(town)castelloView({...shoreView,batch,breezes})
+  if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
   terrersView(shoreView)
   corteView(shoreView)
@@ -347,6 +351,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
   const shopMap=storefrontAtlas(catalog,options.small)
+  materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt)

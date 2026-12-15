@@ -38,19 +38,33 @@ export const avenueShops=['bessones-patch','clinica-dental','casagencia-inmobili
  'electricidad-fuentes','muebles-bellido','caravanas-tauro','sport-salut','carpinteria-lopez',
  'heliodoro','cooperativa-san-antonio','minim','optica-ana-marti','hotel-bosquemar',
  'templat','centre-de-salut']
+export const musicShops=['la-lluna','piropo','la-maranya','jinete-palido','select',
+ 'el-tinglao','el-tinglao-pub','st-pauli','acapulco','kaotico',
+ 'benicas-asesores','ay-carino','la-llar','tropical-surf','farmacia-ana-amoros',
+ 'fruteria-isabel','pasticcio','blau','neutral','el-corb',
+ 'l-anden','casa-vicente','fuit-lounge','casablanca','tobiko',
+ 'naturaldea']
+export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
+ 'l-anden','st-pauli','acapulco','kaotico','la-llar',
+ 'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops]
-// One additional, unlettered bay follows the rounded corner of the dental clinic.
-export const artwork=[...elevations,'dental-side']
-// Preserve the wide elevations at full resolution, then pack the smaller
-// town premises more closely. One material covers all three kinds of tile.
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops]
+// Tile slots are independent of the text-only fasciae. The extra panels
+// cover a second storey, plus two corners seen from the adjoining street.
+export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 const large=24,perRow=columns/2,compact=184
 const smallStart=(rows+large/perRow)*tile,across=Math.floor(width/(compact*2))
-export const signStart=smallStart+Math.ceil((artwork.length-large)/across)*compact
+const firstSheet=large+4*across,secondTile=200,secondAcross=10
+export const signStart=smallStart+4*compact
+export const gallerySize=[secondTile*2*secondAcross,secondTile*Math.ceil((artwork.length-firstSheet)/secondAcross)]
 export function elevationTile(i){
  if(i<large)return [i%perRow*tile*2,(rows+Math.floor(i/perRow))*tile,tile*2,tile]
- const j=i-large
- return [j%across*compact*2,smallStart+Math.floor(j/across)*compact,compact*2,compact]
+ if(i<firstSheet){
+   const j=i-large
+   return [j%across*compact*2,smallStart+Math.floor(j/across)*compact,compact*2,compact]
+ }
+ const k=i-firstSheet
+ return [k%secondAcross*secondTile*2,Math.floor(k/secondAcross)*secondTile,secondTile*2,secondTile,1]
 }
 const ivory='#fff3d4',white='#fffcf4',ink='#252b30'
 const colors={
@@ -72,7 +86,7 @@ const colors={
 }
 const bands={
  juguetes:['azul','coral','marfil'],merceria:['beige','rosa'],arte:['blanco','cafe'],foto:['pizarra','hierro'],veterinaria:['verde','blanco'],
- bar:['negro','tinto','azulejo','botella','carmin','marfil'],restaurante:['marfil','pizarra','botella','cobre','negro','cafe','aceituna'],
+ pub:['negro','cafe','granate'],bar:['negro','tinto','azulejo','botella','carmin','marfil'],restaurante:['marfil','pizarra','botella','cobre','negro','cafe','aceituna'],
  moda:['blanco','rosa','negro','hierro','beige'],mercado:['mercado','azul','carmin','amarillo'],
  cafe:['cafe','marfil','tinto','botella','coral'],helados:['coral','mar','rosa','arena'],vino:['granate','tinto','botella'],
  panaderia:['cafe','marfil','cobre','albero'],pizza:['carmin','botella','granate'],oficina:['azul','blanco','hierro','mar','cielo'],
@@ -85,6 +99,32 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'la-lluna':['pizarra','none','sans','white'],
+ 'piropo':['cafe','none','sans','stone'],
+ 'la-maranya':['blanco','none','sans','white'],
+ 'jinete-palido':['cafe','none','sans','stone'],
+ 'select':['negro','none','sans','brick'],
+ 'el-tinglao':['pizarra','none','sans','classic'],
+ 'el-tinglao-pub':['aceituna','none','sans','slate'],
+ 'st-pauli':['azulejo','none','sans','white'],
+ 'acapulco':['beige','none','sans','classic'],
+ 'kaotico':['negro','none','sans','white'],
+ 'benicas-asesores':['azul','none','sans','sand'],
+ 'ay-carino':['botella','none','sans','white'],
+ 'la-llar':['botella','none','sans','white'],
+ 'tropical-surf':['cafe','none','sans','classic'],
+ 'farmacia-ana-amoros':['negro','none','sans','brick'],
+ 'fruteria-isabel':['botella','none','sans','classic'],
+ 'pasticcio':['cafe','none','sans','brick'],
+ 'blau':['azul','none','sans','classic'],
+ 'neutral':['marfil','none','sans','classic'],
+ 'el-corb':['negro','none','sans','slate'],
+ 'l-anden':['cielo','none','sans','brick'],
+ 'casa-vicente':['arena','none','sans','sand'],
+ 'fuit-lounge':['negro','none','sans','terra'],
+ 'casablanca':['marfil','none','sans','white'],
+ 'tobiko':['negro','none','sans','white'],
+ 'naturaldea':['botella','none','sans','slate'],
  'bessones-patch':['blanco','none','sans','white'],
  'clinica-dental':['lila','none','sans','balear'],
  'casagencia-inmobiliaria':['negro','none','sans','brick'],
@@ -212,7 +252,6 @@ const tailored={
  'degusto':['cafe','stripe','thin','stone'],
  'fruteria-carmen':['arena','linen','caps','stone'],
  'carmelitano':['granate','none','serif','convent'],
- 'la-llar':['cobre','linen','serif'],
  'el-campanar':['pizarra','linen','caps'],
  'mercadona-av-de-barcelona':['mercado','none','caps'],
  'consum-torre-sant-vicent':['naranja','none','lower'],
@@ -240,7 +279,7 @@ const displays={
  portal:['piedra','entrada'],
  juguetes:['juguetes','libreria'],merceria:['merceria','cortina'],foto:['foto','estudio'],arte:['arte','ceramica'],veterinaria:['mascotas','clinica'],
  drogueria:['belleza','tienda'],
- restaurante:['mesa','terraza','arcada','restaurante'],bar:['pizarra','bar','terraza'],pizza:['pizza','mesa','arcada'],
+ pub:['bar','pizarra','vino'],restaurante:['mesa','terraza','arcada','restaurante'],bar:['pizarra','bar','terraza'],pizza:['pizza','mesa','arcada'],
  cafe:['cafe','barista','terraza'],helados:['helados','barista','terraza'],panaderia:['panaderia','cafe','panaderia'],
  vino:['vino','bodega','mesa'],moda:['moda','zapatos','cortina'],oficina:['oficina','estudio'],clinica:['clinica','cortina'],
  motor:['motor','persiana','taller'],camping:['camping','hotel'],banco:['banco','cajero','cortina'],

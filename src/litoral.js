@@ -4,6 +4,7 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {dist} from './geo.js'
+import {seatedAt} from './evening.js'
 
 export const vehicles=['Cala','Serra','Pinar']
 export const people=['Alex','Ona']
@@ -167,20 +168,24 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
  function walker(w,s,player=false){
    const {p,a,seed,v}=w
    const actor=walkers[player||seed<.5?0:1]
+   const seated=w.type==='diner'
    const flinch=w.flinch||0
    const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
    const shirt=Math.floor(seed*43)%shirts.length
    const color=player?'#158f96':w.shirt||shirts[w.type==='beach'&&shirt===1?2:shirt]
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
-   const scale=player?1:.9+.13*(seed*17%1)
+   const scale=player?1:seated?.942+.08*(seed*17%1):.9+.13*(seed*17%1)
    const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2
-   const pavement=w.type==='beach'?0:footHeight(w.p)
+   const pavement=seated?.57-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
    const matrix=base(p,a,pavement+bounce,scale)
-   footprint.makeScale(.82,1,.62)
-   footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)
-   contacts.setMatrixAt(contacts.count++,footprint)
-   const idle=1-stride,chat=w.type==='local',beat=s.t*2.7+seed*37
-   const torso=actor.torso(matrix,color,-.46*flinch-.043*stride+.012*idle*Math.sin(beat),
+   if(!seated){
+     footprint.makeScale(.82,1,.62)
+     footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)
+     contacts.setMatrixAt(contacts.count++,footprint)
+   }
+   const idle=1-stride,chat=seated||w.type==='local',beat=s.t*2.7+seed*37
+   const lean=seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride+.012*idle*Math.sin(beat)
+   const torso=actor.torso(matrix,color,lean,
       dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
    const headPose=head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
@@ -191,6 +196,17 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
    for(let j=0;j<2;j++){
      const [thigh,shin,arm,hand]=actor.sides[j],k=j?1:-1
+     if(seated){
+       // The hip stays above the chair and the knee over the shoes.
+       // Cancel the moving torso's pitch to leave both feet on the ground.
+       const hip=Math.acos((.57/scale-.476)/.379)-.038
+       const leg=thigh(torso,color,hip-lean)
+       shin(leg,color,-hip-.1)
+       const talk=j===(seed<.5?1:0)?.5+.5*Math.sin(beat*.9):0
+       const upper=arm(torso,color,.91-lean+.094*talk,-k*.078)
+       hand(upper,color,.43+talk*.562)
+       continue
+     }
      const swing=k*Math.sin(phase)*stride
      const leg=thigh(torso,color,.43*swing+.105*stride)
      shin(leg,color,-stride*(.11+.54*Math.max(0,k*Math.cos(phase))))
@@ -206,6 +222,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    const p=s.player()
    for(const v of s.parked||[])if(dist(p,v.p)<(high?155:89))vehicle(v,s,p,high?38:25)
    for(const v of s.traffic)vehicle(v,s,p,high?55:33)
+   if(s.guests&&p[0]<-770&&p[0]>-1155&&p[1]>-255&&p[1]<-52){
+     for(const w of s.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
    for(const list of [s.people,s.extras])for(const w of list)if(dist(p,w.p)<(high?115:72))walker(w,s)
    if(s.foot&&!s.photos?.lens&&!first){
      avatar.p=p;avatar.a=s.angle;avatar.v=s.speed

@@ -166,7 +166,7 @@ function assign(g,items){
 }
 function cuts(e,locations){
  const len=e.len
- const widths=locations.map(({item})=>({'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>({'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -217,7 +217,7 @@ function approach(map,used){
  // A 75 cm bollard or a seat can block walking but cannot hide the sign.
  const tall=map.street.obstacles.filter(b=>!b.parked&&b.p.some(a=>dist(a,b.p[0])>.8))
  const occupied=buildingIndex([...map.buildings,...stalls,...tall])
- const sticks=map.street.town.fixtures.concat(map.street.castello?.fixtures||[]).filter(o=>o.type==='lamp'||o.type==='tree')
+ const sticks=map.street.town.fixtures.concat(map.street.castello?.fixtures||[],map.street.evening?.items||[]).filter(o=>o.type==='lamp'||o.type==='tree')
  const posts=buildingIndex(sticks.map(o=>({p:[o.p]})))
  const crowns=buildingIndex(sticks.filter(o=>o.type==='tree').map(o=>({p:[o.p]})))
  // A mapped channel can lie beyond the opposite pavement (Isaac
@@ -232,6 +232,10 @@ function approach(map,used){
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
      'hotel-canada':[5.82,-2.14],
+     'el-corb':[13.75,-1.86], 'casa-vicente':[13.45,2.19], 'l-anden':[5.97,1.56],
+     'naturaldea':[5.47,.65], 'casablanca':[16.13,-2.47], 'tobiko':[7.3,1.46],
+     'fuit-lounge':[6.97,1.65], 'kaotico':[7.61,-2.57], 'piropo':[6.38,.69],
+     'select':[10.56,0], 'la-maranya':[6.83,.71],
      'hotel-bosquemar':[4.9,1.6],
      'nanos':[8.22,4.35], 'de-luxe-estilistas':[7.4,5.99], 'muebles-bellido':[9.78,-7.91],
      'cooperativa-san-antonio':[12.65,.17], 'minim':[4.12,1.28], 'centre-de-salut':[8.12,2.7], 'templat':[9.57,-1.53],
@@ -315,7 +319,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.id==='telepizza'||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(['telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue

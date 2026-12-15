@@ -75,14 +75,18 @@ async function run(touch){
    await advance(33)
    assert.match(await text('task'),/averiado/)
    await photo('ceder')
-   let blink=false,alongside=false
-   for(let i=0;i<100;i++){
+   // A second oncoming car can extend the wait by five seconds. Check
+   // both transitions within a bounded interval, irrespective of the queue.
+   let start=-1,end=-1,alongside=false
+   for(let i=0;i<180;i++){
      await step(100)
      const changing=(await text('task')).includes('vuelva al carril')
-     if(!blink&&changing){blink=true;console.log(name,'inicio del desvío')}
-     if(blink&&!alongside&&i>=60){await photo('desvio');alongside=true}
+     if(start<0&&changing)start=i
+     if(changing&&!alongside&&i-start>=18){await photo('desvio');alongside=true}
+     if(!changing&&start>=0){end=i;break}
    }
-   assert.ok(blink&&alongside)
+   assert.ok(start>=0&&alongside&&end>start,'El compacto debe señalizar, rebasar y volver al carril')
+   console.log(name,'desvío de',start,'a',end,'décimas tras la espera inicial')
    await advance(10)
    assert.match(await text('task'),/averiado/)
    assert.equal(await text('damage'),'')

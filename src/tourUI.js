@@ -1,4 +1,4 @@
-import {startTour} from './coastTour.js'
+import {startTour,startTerraces} from './coastTour.js'
 import {tourMeter} from './tourMeter.js'
 
 const number=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})
@@ -28,12 +28,19 @@ export function tourControls(s,map,view,ui){
    if(!s.tour){meter=null;return}
    meter.frame(now,active,quality(),snapshot)
  }
+ function ready(tour){
+   meter=tourMeter(tour,s.vehicle.name)
+   reset(tour.evening)
+   share('ruta',tour.id)
+ }
+ function terraces(){
+   ready(startTerraces(s))
+   notice('Terrazas del centro · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
+ }
  function begin(walk=false,continuing=false,airport=false){
    const tour=startTour(s,map,walk,continuing,airport)
    if(!tour)return
-   meter=tourMeter(tour,s.vehicle.name)
-   reset()
-   share('ruta',tour.id)
+   ready(tour)
    if(tour.parking)return notice('De vuelta al aparcamiento')
    if(airport)return notice(walk?'Caminando hacia la avioneta':'Recto al aeródromo · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
    notice(walk?'Rumbo a Voramar · '+(coarse?'Toca Correr para ir más rápido':'X para cambiar de ritmo'):
@@ -47,7 +54,7 @@ export function tourControls(s,map,view,ui){
  function pause(){
    if(!s.tour)return
    s.tour.pause()
-   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
+   notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.evening?'La Lluna':s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
  }
  s.onTourEnd=(tour,finished)=>{
    const report=finished&&meter?.finish(snapshot)
@@ -76,6 +83,18 @@ export function tourControls(s,map,view,ui){
      return
    }
    if(report)saveReport(report)
+   if(tour.evening){
+     s.dialog={
+       at:'tour',role:'A pie · '+Math.round(tour.total)+' m',name:'Una noche en Els Dolors',
+       line:'Has llegado a La Lluna. El coche se ha quedado en la plaça de l’Estació.',
+       options:['Seguir a pie','Volver al coche','Repetir el paseo'],
+       resolve(choice){
+         if(choice===1){s.rescue();reset()}
+         else if(choice===2)terraces()
+       }
+     }
+     return
+   }
    const detail=report&&new URLSearchParams(location.search).has('fps')&&label(report)
    const description=tour.walk?'Has llegado a Voramar. Puedes seguir por la playa o volver al coche.':
      'El coche queda aparcado junto al paseo. Puedes seguir a pie hasta Voramar.'
@@ -109,12 +128,14 @@ export function tourControls(s,map,view,ui){
  if(map.airfield)button('guided','La Ratlla → Aeroclub',()=>begin(false,false,true),'En coche · 1,71 km · pilota la avioneta','Empezar').id='airTour'
  button('guided','La Ratlla → Torreón',()=>begin(),'En coche · 4,46 km · unos 6 min','Empezar').id='driveTour'
  button('guided','Torreón → Voramar',()=>begin(true),'A pie · 1,87 km · unos 8 min','Empezar').id='walkTour'
+ button('guided','Terrazas del centro',terraces,'A pie · 568 m · unos 4 min hasta La Lluna','Empezar').id='eveningTour'
+ get('pubWalk').onclick=terraces
  get('tourRun').onclick=pace
  function saveReport(report){
    reports.set(report.route,report)
    get('tourReports').hidden=false
    get('reports').replaceChildren()
-   for(const [id,title] of [['costa','En coche'],['villas','A pie']]){
+   for(const [id,title] of [['costa','En coche'],['villas','A pie'],['noches','Terrazas del centro']]){
      const entry=reports.get(id)
      if(!entry)continue
      const detail=[km(entry.distance),label(entry)].filter(Boolean).join(' · ')
@@ -129,5 +150,5 @@ export function tourControls(s,map,view,ui){
    a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- return {begin,frame,hud,pause,pace}
+ return {begin,terraces,frame,hud,pause,pace}
 }

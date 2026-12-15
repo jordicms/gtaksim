@@ -1,7 +1,7 @@
 import {random} from './geo.js'
 import {texture} from './art.js'
 import {elevationArt} from './elevationArt.js'
-import {panels,paneTile,signTile,atlasSize,catalogueStyles,artwork,elevationTile} from './shopStyle.js'
+import {panels,paneTile,signTile,atlasSize,catalogueStyles,artwork,elevationTile,gallerySize} from './shopStyle.js'
 
 const ivory='#fff3d4',black='#1e2427'
 const hues=['#a9432b','#ecc068','#c6d6c3','#fdf5db','#355361','#5e8047','#876248','#912d47','#bcada0']
@@ -508,8 +508,8 @@ function windowDisplay(c,kind,seed){
    c.globalCompositeOperation='source-over'
  }
 }
-export function storefrontAtlas(catalog,small=false){
- const [width,height]=atlasSize(catalog.length)
+export function storefrontAtlas(catalog,small=false,page=0){
+ const [width,height]=page?gallerySize:atlasSize(catalog.length)
  const scale=small?.5:1
  return texture(c=>{
    c.scale(scale,scale)
@@ -518,12 +518,13 @@ export function storefrontAtlas(catalog,small=false){
      c.beginPath();c.rect(0,0,w,h);c.clip();draw()
      c.restore()
    }
-   panels.forEach((name,i)=>paint(paneTile(i),()=>windowDisplay(c,name,i)))
+   if(!page)panels.forEach((name,i)=>paint(paneTile(i),()=>windowDisplay(c,name,i)))
    artwork.forEach((id,i)=>{
      const rect=elevationTile(i)
+     if((rect[4]||0)!==page)return
      paint(rect,()=>{c.scale(rect[2]/512,rect[3]/256);elevationArt(c,id)})
    })
-   for(const style of catalogueStyles(catalog)){
+   if(!page)for(const style of catalogueStyles(catalog)){
      if(style.slot<0)continue
      const rect=signTile(style.slot)
      paint(rect,()=>{c.scale(rect[2]/256,rect[3]/48);typeSign(c,catalog[style.number],style)})

@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [494 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [506 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,20 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló y les Corts. El siguiente paso es ampliar el contraste fotográfico a los locales que aún comparten diseño y al resto de la costa.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà y las terrazas del centro. El siguiente paso es ampliar el contraste fotográfico a los locales que aún comparten diseño y al resto de la costa.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 21 · Terrazas del centro · 15 de diciembre de 2026
+
+- [Paseo de 568 m al anochecer](README.md#terrazas-del-centro) desde la plaça de l’Estació hasta Els Dolors. La cámara se vuelve hacia 17 fachadas sin cambiar la trayectoria del personaje. Las 22 indicaciones están disponibles también sin giros de cámara.
+- El [directorio](COMERCIOS.md) recoge 506 destinos. 346 parten de un portal del Catastro, 65 de OpenStreetMap, 30 de una ficha con coordenadas y 65 de una revisión manual. Incluye los doce pubs de la selección de Turismo y separa los dos accesos de El Tinglao.
+- Las 24 vistas de calle añadidas elevan el total a 116. Hay 26 alzados nuevos y doce tratamientos de la primera planta. La segunda textura conserva la nitidez de los rótulos y separa el brillo de las letras de los reflejos en el vidrio.
+- Dos marquesinas en la plaza, 12 mesas con ocupación según la hora, 22 faroles de pared, 70 bolardos de hierro y 12 de piedra. En Barcelona, 4, se reconstruyen el jardín y las dos cúpulas de Casablanca. Las medidas del mobiliario son aproximadas.
+- `npm run noches` prueba la llegada, la pausa, el cambio de ritmo, la salida a pie y la repetición desde los menús. `Brisa-Noches.html` permite comparar las 26 fachadas con la edición `582c146`.
+- Pasaron las 289 pruebas de `npm run pages` y los diez recorridos de Chrome en Alta y Eco. Se repitieron el paseo de costa y la circulación. En Ausiàs March un tercer coche de frente retrasa la maniobra. La prueba espera, con límite, a que termine el adelantamiento y comprueba la asistencia, el impacto y la recuperación. Se verificaron también la guía de 654 destinos y las 52 imágenes del comparador sin red.
 
 ## Iteración 20 · Castelló, les Corts y los talleres · 15 de diciembre de 2026
 

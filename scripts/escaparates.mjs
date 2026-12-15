@@ -65,7 +65,7 @@ async function check(touch){
    await filter('Todos')
    assert.equal((await results()).length,tripGroups.Todos.length)
    assert.equal((await pins()).length,commerce.length)
-   for(const g of ['Comer','Servicios','Tiendas']){
+   for(const g of ['Comer','Servicios','Pubs','Tiendas']){
      await filter(g)
      assert.deepEqual(await results(),tripGroups[g])
      assert.deepEqual(await pins(),tripGroups[g])
@@ -99,7 +99,7 @@ async function check(touch){
    assert.match(await page.textContent('#meters'),/m$/)
    assert.equal(new URL(page.url()).searchParams.has('vista'),false)
    await snap('gps',true)
-   for(const key of ['mamma-luisa','red-burger','casal-jove','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
+   for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
      const id='local-'+key,t=commerce.find(t=>t.id===id)
      await open()
      await filter(t.group)

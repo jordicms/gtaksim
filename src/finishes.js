@@ -53,6 +53,7 @@ function reflect(shader,env){
 }
 
 export function finishes(props,compressed,shops=0){
+ const extraFacades={value:null}
  const signEnd=(1-signStart/atlasSize(shops)[1]).toFixed(7)
  const grain=compressed||detailMap()
  grain.colorSpace=T.NoColorSpace
@@ -117,20 +118,32 @@ export function finishes(props,compressed,shops=0){
      #include <opaque_fragment>
    `)
  }
+ // A second atlas keeps the smaller pubs and their upper storeys sharp.
+ // U selects the sheet on each quad. Sample the correct sheet once using
+ // the original derivatives, including where two quads meet on screen.
+ const sampleStore=`
+     float second=step(1.,vMapUv.x);
+     vec2 st=vMapUv-vec2(second,0.);
+     vec2 dx=dFdx(vMapUv),dy=dFdy(vMapUv);
+     vec4 pane=second>.5?textureGrad(extraFacades,st,dx,dy):textureGrad(map,st,dx,dy);
+     diffuseColor*=pane;
+     float lettering=second*(1.-smoothstep(.15,.295,pane.a));
+ `
  function facadeGlass(shader,store){
    reflect(shader,env)
    shader.uniforms.renderGrain={value:grain}
    shader.vertexShader='varying vec3 streetPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetPos=position;')
-   shader.fragmentShader='varying vec3 streetPos; uniform sampler2D renderGrain;\n'+shader.fragmentShader
+   if(store)shader.uniforms.extraFacades=extraFacades
+   shader.fragmentShader=(store?'uniform sampler2D extraFacades;\n':'')+'varying vec3 streetPos; uniform sampler2D renderGrain;\n'+shader.fragmentShader
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
-     #include <map_fragment>
-     float glazed=1.-smoothstep(.41,.94,diffuseColor.a);
+     ${store?sampleStore:'#include <map_fragment>\n float lettering=0.;'}
+     float glazed=(1.-lettering)*(1.-smoothstep(.41,.94,diffuseColor.a));
      diffuseColor.a=1.;
      vec2 local=vec2(streetPos.x+streetPos.z*.81,streetPos.y);
      float patina=texture2D(renderGrain,.44*local).r-.5;
      diffuseColor.rgb*=1.+patina*.27*(1.-glazed);
      float plaque=${store?'0.':'step(.75,vMapUv.x)'};
-     float shopMask=${store?'mix(.24,1.,max(glazed,1.-step('+signEnd+',vMapUv.y)))':'0.'};
+     float shopMask=${store?'mix(.24,1.,max(glazed,(1.-second)*(1.-step('+signEnd+',vMapUv.y))))':'0.'};
      float nightSeed=fract(sin(dot(floor(streetPos/3.2),vec3(13.71,7.99,51.57)))*8457.);
    `).replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
@@ -139,7 +152,7 @@ export function finishes(props,compressed,shops=0){
      #include <emissivemap_fragment>
      float lightsOn=max(shopMask,step(.58,nightSeed));
      totalEmissiveRadiance+=uLit*(vec3(${store?'.14,.08,.04':'.69,.38,.16'})*glazed*lightsOn+
-       diffuseColor.rgb*(shopMask*(.85+.53*glazed)+.22*plaque));
+       diffuseColor.rgb*(shopMask*(.85+.53*glazed)+.22*plaque+2.7*lettering));
    `).replace('#include <opaque_fragment>',`
      vec3 V=normalize(vViewPosition);
      float fres=pow(1.-clamp(dot(V,normal),0.,1.),3.);
@@ -215,5 +228,5 @@ export function finishes(props,compressed,shops=0){
         #include <opaque_fragment>
      `)
  }
- return {env,building,shop,monument,town,retail}
+ return {env,building,shop,monument,town,retail,extraFacades}
 }

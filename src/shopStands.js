@@ -4,6 +4,8 @@ import {move,yaw,segment} from './geo.js'
 // in the shop layout and rendering only, keeping the surveyed polygon intact
 // for navigation. Each list gives the original corner indices to retain.
 const runs=new Map([
+ [18382,[18,12,14]],[18383,[8,3,5]],[19869,[8,0,5]],[19873,[15,0,5]],
+ [20859,[6,1,4]],[21203,[6,2,5]],[21244,[6,2,5]],[21248,[16,6,10]],[21258,[8,4,8]],
  [17712,[24,5,8,9,13,15,18]],[17750,[17,15,17]],[17760,[62,4,15]],
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
@@ -36,10 +38,12 @@ export const counters={
  'mares-benicassim':[874.2,4335.4,1.51,10,5],
  'gorilla-box-benicassim':[-604.2,1086.6,0,9,5.3],
  'columbretes':[130,2851,-1.2,7,5.2],
- 'botavara':[-94.9,508.7,1.31,9.85,4.87]
+ 'botavara':[-94.9,508.7,1.31,9.85,4.87],
+ // The youth centre fills the missing piece of the row at Els Dolors 42–44.
+ 'la-maranya':[-1054.65,-153.25,2.319,7.36,8.35]
 }
 export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
- id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:3.47,levels:1
+ id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:id==='la-maranya'?6.5:3.47,levels:id==='la-maranya'?2:1
 }))
 
 // These signs belong to existing custom models, rather than a second

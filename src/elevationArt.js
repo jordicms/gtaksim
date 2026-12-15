@@ -1,6 +1,7 @@
+import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -51,7 +52,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(avenueShops.includes(id)||id==='dental-side'){
+ if(musicShops.includes(id)||id==='neutral-side'||id==='vicente-side'||id.endsWith('-upper')){
+   musicElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(avenueShops.includes(id)||id==='dental-side'){
    avenueElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(townShops.includes(id)){
    townElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

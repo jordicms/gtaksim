@@ -2,7 +2,7 @@ import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
-import {artwork,catalogueStyles} from './shopStyle.js'
+import {artwork,catalogueStyles,upperShops} from './shopStyle.js'
 export {catalog}
 
 // Convert metre offsets along a cadastral edge into offsets increasing to
@@ -20,6 +20,7 @@ export function retailBlocks(map,solid,labels=[]){
    const faces=fronts.get(b)
    if(!faces[i])faces[i]={kind:a[0]< -640?'lane':'seaside',side,reach,seed:Math.round(Math.abs(a[0]*73+a[1]*13))}
    const face=faces[i]
+   if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
    face.style='local'
    face.side=side
    face.reach=Math.max(face.reach,reach)
@@ -38,6 +39,11 @@ export function retailBlocks(map,solid,labels=[]){
      const [block]=row.wall
      attach([block,4,-1,0,2.1,0],style,true)
      attach([block,3,-1,0,6.98,.56],style,true)
+   }else if(row.id==='casa-vicente'||row.id==='neutral'){
+     const side=row.id==='casa-vicente'
+     const bi=side?21248:row.wall[0],p=buildings[bi].p
+     const styleSide={...style,tables:undefined,elevation:artwork.indexOf(side?'vicente-side':'neutral-side')}
+     for(const i of side?[6]:[4,5])attach([bi,i,-1,0,dist(p[i],p[i+1]),.14],styleSide,true)
    }else if(row.id==='clinica-dental'||row.id==='oii-sushi'){
      const [block]=row.wall,clinic=row.id==='clinica-dental'
      const p=buildings[block].p

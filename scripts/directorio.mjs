@@ -1,7 +1,35 @@
 import views from '../data/vistas-comercio.json' with {type:'json'}
-import {shopGroup,trades} from '../src/shopRoutes.js'
+import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ pubs:["Pubs de Benicàssim","https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/"],
+ blues:["Festival de blues 2026","https://benicassimparaiso.es/wp-content/uploads/2026/05/Programa-Benicassim-Blues-Festival-2026.pdf#page=1"],
+ doble:["Los dos accesos","https://eltinglaobenicasim.com/cenar-y-copas-benicassim/"],
+ fuit:["Páginas Amarillas","https://www.paginasamarillas.es/f/benicassim-benicasim/pub-fuit-fuio_236324307_000000001.html"],
+ acapulco:["Barberà, 7","https://es.restaurantguru.com/Acapulco-Benicassim"],
+ bufambo:["Bufambo","https://bufambo.wordpress.com/"],
+ carino:["Cambio de nombre","https://es.restaurantguru.com/BUFAMBO-Dance-Club-Benicassim-Benicassim"],
+ piace:["Pasticcio","https://pasticcio-benicassim.com/"],
+ cincuatro:["Neutral","https://www.neutralshowroom.com/contact"],
+ maranya:["Xarxa Jove","https://xarxajove.info/mapa-de-recursos/espais/la-maranya-centre-civic/"],
+ javorem:["Javorem","https://www.javorem.org/about-us"],
+ antigua:["Guía turística de 2020","https://turismo.benicassim.es/wp-content/uploads/2024/04/guia_servicios_beni_2020.pdf#page=24"],
+ domicilio:["Sedano Interiorismo","https://www.es.muebles.one/castellon/benicassim-benicasim/sedano-interiorismo"],
+ "mapa-piropo":["Ubicación","https://www.google.com/maps/search/?api=1&query=Piropo%20pub%20Benic%C3%A0ssim"],
+ "mapa-la-lluna":["Ubicación","https://www.google.com/maps/search/?api=1&query=La%20Lluna%20Lounge%20Benic%C3%A0ssim"],
+ "mapa-jinete-palido":["Ubicación","https://www.google.com/maps/search/?api=1&query=Pub%20Jinete%20P%C3%A1lido%20Benic%C3%A0ssim"],
+ "mapa-pipes-i-carasses":["Ubicación","https://www.google.com/maps/search/?api=1&query=Pipes%20i%20Carasses%20Benic%C3%A0ssim"],
+ "mapa-casablanca":["Ubicación","https://www.google.com/maps/search/?api=1&query=Casablanca%20mil%20y%20una%20noches%20Benic%C3%A0ssim"],
+ "mapa-kaotico":["Ubicación","https://www.google.com/maps/search/?api=1&query=Ka%C3%B3tico%20night%20club%20Benic%C3%A0ssim"],
+ "mapa-ay-carino":["Ubicación","https://www.google.com/maps/search/?api=1&query=Ay%20Cari%C3%B1o%20BNKSIM%20Benic%C3%A0ssim"],
+ "mapa-select":["Ubicación","https://www.google.com/maps/search/?api=1&query=Restaurante%20Select%20Benic%C3%A0ssim"],
+ "mapa-tobiko":["Ubicación","https://www.google.com/maps/search/?api=1&query=Tobiko%20restaurante%20Benic%C3%A0ssim"],
+ "mapa-pasticcio":["Ubicación","https://www.google.com/maps/search/?api=1&query=Pasticcio%20Benic%C3%A0ssim"],
+ "mapa-sedano":["Ubicación","https://www.google.com/maps/search/?api=1&query=Sedano%20Interiorismo%20Benic%C3%A0ssim"],
+ "mapa-benicas-asesores":["Ubicación","https://www.google.com/maps/search/?api=1&query=Benicas%20Asesores%20Benic%C3%A0ssim"],
+ "mapa-acapulco":["Ubicación","https://www.google.com/maps/search/?api=1&query=Acapulco%20Benic%C3%A0ssim"],
+ "mapa-el-corb":["Ubicación","https://www.google.com/maps/search/?api=1&query=El%20Corb%20Benic%C3%A0ssim"],
+ "mapa-l-anden":["Ubicación","https://www.google.com/maps/search/?api=1&query=L'And%C3%A9n%20Bar%20Benic%C3%A0ssim"],
  salut:["Ayuntamiento · Centro de salud","https://ayto.benicassim.es/salud-publica/"],
  jardines:["Jardines de Benicàssim, pág. 14","https://ayto.benicassim.es/wp-content/uploads/2021/12/catalogo_jardines_de_benicassim.pdf#page=14"],
  oii:["Turismo, pág. 53","https://turismo.benicassim.es/wp-content/uploads/2024/05/SERVICIOS.pdf#page=53"],
@@ -92,7 +120,7 @@ export function source(ref){
 const sortKey=row=>row.name.normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'')+' '+row.id
 export function guide(items,rows){
  const directory=new Map(rows.map(r=>[r.id,r]))
- const groups=['Comer','Tiendas','Servicios']
+ const groups=shopGroups
  const counts=groups.map(name=>items.filter(t=>shopGroup(t.trade)===name).length)
  const uris=[...new Set(items.flatMap(t=>t.sources))]
  const count=group=>uris.filter(v=>v.startsWith(group+'/')).length
@@ -107,9 +135,20 @@ export function guide(items,rows){
   '',
   'Las imágenes son recreaciones dibujadas para Brisa. Los directorios y las vistas de calle pueden corresponder a años distintos. Las denominaciones, las fachadas y los negocios abiertos pueden haber cambiado. Los escaparates, toldos, mesas y rótulos son interpretaciones artísticas. No se incluyen fotos, panoramas ni texturas de terceros.',
   '',
-  'Los destinos marcados como **Recuerdo** corresponden a negocios que figuran como cerrados en una de las fuentes consultadas aunque todavía constan en un directorio municipal. Se ha conservado su fachada con la persiana bajada.',
+  'Los destinos marcados como **Recuerdo** corresponden a negocios que figuran como cerrados de forma permanente en alguna de las fuentes. Se conserva el exterior como parte de la memoria de la calle.',
   '',
-  'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
+  'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
+  '',
+  '### Los pubs y las terrazas',
+  '',
+  'La sección **Pubs** reúne los doce locales de '+source('pubs')+', '+source('gaira')+' y la discoteca junto a Aquarama. Los destinos se abren al anochecer. Los rótulos recrean momentos distintos de la vida del barrio. La presencia de un local en Brisa no indica su actividad actual.',
+  '',
+  '- **El Tinglao** tiene '+source('doble')+'. El pub da a Sant Tomàs, 16 y el restaurante con jardín a Josep Barberà i Ceprià, 4. Se cuentan dos llegadas al mismo negocio.',
+  '- **Piropo** figura en Els Dolors, 46 en Turismo y en el '+source('blues')+'. La ficha con fotos indica el 48. La fachada se coloca junto a La Maranya y el buscador acepta los dos números.',
+  '- **La Lluna** conserva las letras altas junto al balcón y **Select** el bajo gris visible en la foto de 2023. La vista antigua todavía muestra el bajo rojo. **Jinete Pálido** y **Kaótico** aparecían como cerrados temporalmente en las fichas del mapa consultadas.',
+  '- **Fuit Lounge** figura en el número 2 en Turismo. El rótulo y '+source('fuit')+' confirman la zona del 28. En Barberà, 7, se conserva la entrada de madera de **Acapulco** y se admite la grafía municipal Acapulpo.',
+  '- En Santa Àgueda, 8, la imagen de 2017 conserva **El Niu**. Turismo recoge **Bufambo** y la ficha con fotos se llama ahora **Ay Cariño**. Los tres nombres llevan al mismo sitio.',
+  '- En la esquina de Barcelona, 4, el rótulo visible en 2024 es el de **Tobiko**. El punto cercano de Tasca Instinto se conserva como búsqueda de esa esquina. El acceso a **Casablanca** queda al otro lado del jardín.',
   '',
   '## Cómo leer las ubicaciones',
   '',

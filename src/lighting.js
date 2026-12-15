@@ -123,7 +123,7 @@ export function lightsAtNight(scene,lights){
        s.position.set(...near[i])
        toward.subVectors(camera.position,s.position).normalize()
        s.position.addScaledVector(toward,.33)
-       s.scale.setScalar(2.46+.013*s.position.distanceTo(camera.position))
+       s.scale.setScalar((near[i][3]==='terrace'?1.09:2.46)+.013*s.position.distanceTo(camera.position))
      }
    })
    const cutoff=near[points.length]?Math.sqrt(range(near[points.length])):Infinity
@@ -132,7 +132,7 @@ export function lightsAtNight(scene,lights){
      s.position.set(...near[i]);s.position.y-=.55
      const d=Math.hypot(s.position.x-camera.position.x,s.position.z-camera.position.z)
      const fade=cutoff<Infinity?1-T.MathUtils.smoothstep(d,Math.max(4,cutoff-5),Math.max(5,cutoff)):1
-     s.intensity=night*(high?39:24)*fade
+     s.intensity=night*(high?39:24)*fade*(near[i][3]==='terrace'?.42:1)
    })
  }
 }
@@ -155,7 +155,7 @@ export function streetGlow(lights){
    pixels.fill(0)
    for(const lamp of lights){
      const u=lamp[0]-origin.x,v=lamp[2]-origin.y
-     const r=lamp[3]==='tomas'?8.1:10.7
+     const r=lamp[3]==='terrace'?4.3:lamp[3]==='tomas'?8.1:10.7
      if(u< -r||u>size+r||v< -r||v>size+r)continue
      const x0=Math.max(0,Math.floor(u-r)),z0=Math.max(0,Math.floor(v-r))
      for(let i=x0;i<=u+r&&i<size;i++)for(let j=z0;j<=v+r&&j<size;j++){

@@ -2,7 +2,7 @@ import {dist,segment} from './geo.js'
 import catalog from '../data/locales.json' with {type:'json'}
 
 export const trades={
- portal:'Portal compartido',
+ pub:'Pub y música',portal:'Portal compartido',
  juguetes:'Juguetería',merceria:'Mercería',foto:'Estudio de fotografía',veterinaria:'Clínica veterinaria',arte:'Taller de arte',
  restaurante:'Restaurante',bar:'Bar y tapas',helados:'Heladería',cafe:'Cafetería',panaderia:'Panadería',pizza:'Pizzería',vino:'Vinos',
  drogueria:'Droguería y perfumería',optica:'Óptica',farmacia:'Farmacia y parafarmacia',clinica:'Salud',tienda:'Alimentación',mercado:'Supermercado',fruta:'Frutería',moda:'Moda y calzado',belleza:'Estética',peluqueria:'Peluquería',joyeria:'Joyería',
@@ -11,10 +11,11 @@ export const trades={
 }
 const dine=new Set(['restaurante','bar','helados','cafe','panaderia','pizza','vino'])
 const services=new Set(['portal','foto','veterinaria','arte','academia','lavanderia','estudio','oficina','servicio','peluqueria','clinica','banco','belleza','motor','hotel','camping','ocio'])
-export const shopGroup=trade=>dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
+export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
+export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
- return {id:'local-'+id,name,walk,point,look,time:672,shop:row,group:shopGroup(trade),
+ return {id:'local-'+id,name,walk,point,look,time:trade==='pub'?1255:672,shop:row,group:shopGroup(trade),
     detail:trade==='portal'?row.alias:(row.memory?'Recuerdo · ':'')+trades[trade]+' · '+address,alias:[sign,row.alias].filter(Boolean).join(' ')}
 }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id,'es'))
 
