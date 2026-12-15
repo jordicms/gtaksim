@@ -184,7 +184,7 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 function cuts(e,locations){
  const len=e.len
  if(locations.length===1&&arcadeDoors.has(locations[0].item.id))return [[0,round(len)]]
- const widths=locations.map(({item})=>castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'el-gauchito':10.24,'la-carta-daurada':8.65,'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -249,6 +249,8 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     'villa-angelita':[7.3,-1.13],'casa-del-gallo':[6.97,.3],'pescalamarsala':[6.81,2.25],
+     'kilkenny-centro-de-ingles':[8.5,.74],'el-gauchito':[9.4,.9],
      'pizzeria-san-luis':[11.8,-1.62], 'cabanero':[6.12,-.1], '360-on-air':[9.24,.84],
      'kids-us':[14.43,0],'auto-reparaciones-morales-sl':[14.98,-.21],'inter-shopping-benicassim':[7.3,1.66],
      'pinguin-s':[8.66,.25],roots:[12.12,.1],'beep-benicasim':[4.44,.15],'hotel-avenida':[8.1,-.28],amore:[6.14,1.12],nibu:[11.68,1.96],
@@ -264,7 +266,7 @@ function approach(map,used){
      'hotel-bosquemar':[4.9,1.6],
      'nanos':[8.22,4.35], 'de-luxe-estilistas':[7.4,5.99], 'muebles-bellido':[9.78,-7.91],
      'cooperativa-san-antonio':[12.65,.17], 'minim':[4.12,1.28], 'centre-de-salut':[8.12,2.7], 'templat':[9.57,-1.53],
-     'ruben-abargues':[5.62,2.54], 'elvetia':[6.13,-2.84], 'hotel-la-torre':[6.1,-1.7],
+     'ruben-abargues':[5.62,2.54], 'elvetia':[6.13,-2.84], 'hotel-la-torre':[7.52,-3.73],
      'lola':[5.97,0], 'ernesto':[5.85,.88]
    }[id]
    const links=s.net.nearby(p,1)

@@ -24,7 +24,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 215 | 3 | 3 |
 | [Carrer de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-germa-colom) | 18 | 92 | 0 | 2 |
 | [Carrer de José Asín Osés](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-jose-asin-oses) | 4 | 19 | 0 | 1 |
-| [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 77 | 431 | 10 | 4 |
+| [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 77 | 432 | 8 | 4 |
 | [Carrer de Miquel Peris i Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-miquel-peris-i-segarra) | 37 | 189 | 0 | 4 |
 | [Carrer de Montevideo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-montevideo) | 6 | 39 | 0 | 1 |
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 17 | 161 | 1 | 3 |
@@ -58,7 +58,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Clot](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-clot) | 13 | 68 | 1 | 3 |
 | [Carrer del Cuarter](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-cuarter) | 11 | 72 | 0 | 2 |
 | [Carrer del Desert](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-desert) | 31 | 192 | 6 | 2 |
-| [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 34 | 204 | 9 | 2 |
+| [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 35 | 209 | 9 | 2 |
 | [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 4 | 2 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 3 | 2 |
 | [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 24 | 154 | 6 | 2 |

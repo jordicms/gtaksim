@@ -3,6 +3,15 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ farmacia43:['Salud Pública del Ayuntamiento','https://ayto.benicassim.es/salud-publica/'],
+ idiomas33:['Turismo idiomático','https://turismo.benicassim.es/servicios/servicios-esenciales/turismo-idiomatico/'],
+ carta41:['La Carta Daurada','https://lacartadaurada.org/'],
+ itiner45:['Itinerantur','https://itinerantur.com/contacto/'],
+ turismo45:['Turismo','https://turismo.benicassim.es/lugar/itinerantur/'],
+ akrasia33:['Akrasia','https://akrasiarestaurante.es/'],
+ villa30:['Villa Angelita','https://www.restaurantevillaangelita.com/'],
+ 'mapa-gauchito65':['El Gauchito','https://www.google.com/maps/search/?api=1&query=El%20Gauchito%20de%20Benicasim'],
+ 'mapa-apouquet10':['Apouquet','https://www.google.com/maps/search/?api=1&query=Apouquet%20Benic%C3%A0ssim'],
  kids19:['Kids&Us','https://www.kidsandus.es/es/academias-ingles/benicassim'],
  uji58:['Ujibike','https://www.ujibike.com/contacto/'],
  kush58:['ClassPass','https://classpass.com/studios/kushalacentrodeyoga-benicssim'],
@@ -301,7 +310,7 @@ const notes={
 }
 const page='https://jordicms.github.io/gtaksim/index.html?vista=local-'
 const link=(text,url)=>'['+text+']('+url+')'
-const pano=([lat,lon,angle,lens])=>'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+','+lon+'&heading='+angle+'&fov='+lens
+const pano=([lat,lon,angle,lens,,,,pitch])=>'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+','+lon+'&heading='+angle+'&fov='+lens+(pitch?'&pitch='+pitch:'')
 const method={portal:'Portal',osm:'OSM',ficha:'Ficha',tramo:'Tramo',revision:'Revisada'}
 export function source(ref){
  const [group,code]=ref.split('/')
@@ -326,15 +335,23 @@ export function guide(items,rows){
   '',
   '**'+rows.length+' destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.',
   '',
-  'La selección del 15 de diciembre de 2026 cruza '+count('c')+' fichas de [Comercio](https://comercio.benicassim.es/item/), '+count('r')+' de [Restauración](https://turismo.benicassim.es/restaurantes/), '+count('h')+' de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y '+count('o')+' referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.',
+  'La selección del 16 de diciembre de 2026 cruza '+count('c')+' fichas de [Comercio](https://comercio.benicassim.es/item/), '+count('r')+' de [Restauración](https://turismo.benicassim.es/restaurantes/), '+count('h')+' de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y '+count('o')+' referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.',
   '',
   'Los alzados de los locales se han dibujado para Brisa. Los directorios y las vistas de calle pueden corresponder a años distintos. Las denominaciones, las fachadas y los negocios abiertos pueden haber cambiado. Los escaparates, toldos, mesas y rótulos son interpretaciones artísticas. Las vistas de calle solo sirven de referencia. Los materiales y las cubiertas usan [texturas y datos con licencia abierta](MATERIALES.md).',
   '',
-  'Los destinos marcados como **Recuerdo** corresponden a negocios que figuran como cerrados de forma permanente en alguna de las fuentes. Se conserva el exterior como parte de la memoria de la calle.',
+  'Los destinos marcados como **Recuerdo** corresponden a negocios que han cambiado de sede o figuran como cerrados de forma permanente en alguna de las fuentes. Se conserva el exterior como parte de la memoria de la calle.',
   '',
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Querol, Estatut y Barberà',
+  '',
+  '- **Querol.** El taller y la tienda de pesca se alinean en la acera de los impares. En el 33, '+source('idiomas33')+' sitúa Kilkenny donde también figura '+source('c/arche-academy-slu-bec')+'. Las vistas 429 y 446 muestran un solo acceso comercial rotulado. El volumen entre las medianeras se ha reconstruido con tres pisos de balcones dobles sobre el bajo.',
+  '- El 41 usa el nombre de '+source('carta41')+' sobre el bajo salmón y el 65 C muestra '+source('mapa-gauchito65')+'. Se puede buscar Autoescuela Benicàssim o Cafetto y abrir los antiguos enlaces.',
+  '- **Estatut.** En el 33, '+source('akrasia33')+' sustituye a Blanc i Negre y en el 37 se conserva el frente de Aula Réggia fotografiado en 2024. Las dos puertas de este número están separadas por el portal comunitario. El 43 recupera la farmacia que identifica '+source('farmacia43')+' junto al paso de cebra.',
+  '- El 45 es la dirección de '+source('itiner45')+' y la ficha de '+source('c/pescaderia-sergio')+' da el mismo número. Las vistas 439, 444 y 445 muestran una sola oficina junto al muro liso. Buscar la pescadería lleva al 45. La tasca de La Pau tiene su propia puerta. La sede anterior de Ferrandis Salvador figura como recuerdo.',
+  '- **Barberà i Ceprià.** La pizzería y '+source('mapa-apouquet10')+' ocupan bajos contiguos. El local del 10 aún estaba en obras en la vista 441. La barra y el revestimiento son una interpretación posterior. En el 30, '+source('villa30')+' conserva la entrada de madera entre los arcos de forja.',
+  '',
   '### Bad Salzdetfurth y la placeta',
   '',
   '- **Coworking Dinamic.** La ficha municipal todavía apunta a Il·lustració. La dirección del '+source('dinamic9')+' y el portal del Catastro sitúan la oficina en el bajo junto al Nou Café del 11. El enlace anterior y la búsqueda «Dynamic» llegan al mismo local.',

@@ -15,6 +15,7 @@ import {pinarFinish} from '../src/pinarFinish.js'
 import {nordFinish} from '../src/nordFinish.js'
 import {plazaFinish} from '../src/plazaFinish.js'
 import {tomasFinish} from '../src/tomasFinish.js'
+import {centreFinish} from '../src/centreFinish.js'
 import {bayerFinish} from '../src/bayerFinish.js'
 import {apartmentBand} from '../src/promenadeFlats.js'
 import {edgeMark} from '../src/rowHomes.js'
@@ -45,7 +46,7 @@ function fixed(b,faces){
  const [x,z]=b.p[0]
  if(b.arcade||b.holes?.length||b.levels>11||special(b)||summitBlock(b)||civicBlock(b)||
    railBlock(b)||openCourt(b)||suspended(b)||serraWings(b)||hotelFinish(b)||tomasFinish(b)||
-   bayerFinish(b)||pinarFinish(b)||nordFinish(b)||plazaFinish(b)||ribaltaFinish(b))return true
+   bayerFinish(b)||centreFinish(b)||pinarFinish(b)||nordFinish(b)||plazaFinish(b)||ribaltaFinish(b))return true
  if(faces&&Object.values(faces).some(f=>f.house||f.stores||f.plate!=null||f.style==='school'||f.upper!=null||f.tint))return true
  // Keep the seafront galleries, coastal villas and industrial estate.
  return apartmentBand(x,z)!=null||z>2919&&z<2967&&x>103&&x<154||

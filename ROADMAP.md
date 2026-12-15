@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló también tiene todos los frentes del catálogo a medida. Continúa la revisión en las transversales.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut y Josep Barberà i Ceprià también tienen todos los frentes del catálogo a medida. La revisión sigue en Il·lustració, La Sequiota y Secretari Chornet.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 375 fachadas hechas a medida y 162 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 392 fachadas hechas a medida y 145 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
-2. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
+1. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente.
+2. **Mestre Albéniz, Cristóbal Colón y Mestre Segarra.** Quedan 7, 6 y 6 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 39 · Querol, Estatut y Barberà · 16 de diciembre de 2026
+
+- [Las tres calles](README.md#querol-estatut-y-barberà) suman 31 entradas, todas con fachada propia. Hay 17 alzados nuevos, ocho paños complementarios y 21 referencias de calle. Se mantienen los antiguos enlaces de BEC, la autoescuela, Cafetto y Pescadería Sergio. La farmacia del 43 se sitúa frente al cruce de Colom.
+- El edificio del 33 de Querol cierra el hueco entre medianeras. Tres plantas de balcones dobles se apoyan sobre el bajo. Las fincas del 37, 43 y 45 de Estatut comparten acabados entre piezas de cada parcela. A distancia, el muro por debajo de la acera queda sin ventanas en todo el mapa.
+- Nueve paradas en **Centro** y 17 parejas de imágenes en **Brisa-Transversales.html**, cuatro de ellas en Eco. La guía reúne 961 destinos y 539 locales o servicios. De ellos, 392 tienen alzado propio, 145 usan piezas por actividad y dos son terrazas.
+- Pasan las 404 pruebas, los recorridos de conducción y los 440 archivos de sectores de Pages. En Chrome se han comprobado las 17 parejas sin conexión, la búsqueda y el GPS en Alta y Eco, y los mandos táctiles en cuatro tamaños de pantalla emulados.
 
 ## Iteración 38 · Casas y manzanas · 15 de diciembre de 2026
 

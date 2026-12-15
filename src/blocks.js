@@ -2,6 +2,7 @@ import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,openCourt,railBlock,serraWings} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
+import {centreFinish} from './centreFinish.js'
 import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {pinarFinish} from './pinarFinish.js'
@@ -146,7 +147,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
    const base=arcade?height(...arcade.datum)+arcade.base:
      upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
-   const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
+   const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
    const family=survey?.finishes?.get(b)
    if(family)block.family=family
@@ -154,11 +155,11 @@ export function recipe(group,cx,cz,height,edge,survey){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
      block.foot=block.base;block.overhang=true
-     const finishes=tomasFinish(b)||bayerFinish(b)
+     const finishes=tomasFinish(b)||bayerFinish(b)||centreFinish(b)
      if(finishes)block.hotel=finishes
      return block
    }
-   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)
+   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(hotel){
      block.hotel=hotel
      block.h=Math.max(h,hotel.minimum||0)
@@ -221,13 +222,14 @@ export function skyline({group,seed}){
    const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
-     const face=block.home&&ring===p&&block.fronts[i]
-     const bays=face?.module?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
-     // Keep the plinth below row zero instead of adding a storey on
-     // distant houses. Cornices stay at the same height as in the shell.
-     const rows=face?.module?face.levels:Math.max(1,Math.round((top-foot)/3.1))
-     const v=face?.module?(foot-face.bottom)*rows/(top-face.bottom):0
-     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,rows-v,v)
+     const face=ring===p?block.fronts?.[i]:null
+     const bays=face?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
+     // Extend the quad below ground, keeping its window grid above
+     // the pavement. The buried foundation is never another storey.
+     const rows=face?.levels??block.levels??Math.max(1,Math.round(h/3.1))
+     const bottom=face?.bottom??base
+     const v=(foot-bottom)*rows/Math.max(.1,top-bottom)
+     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,bays,rows-v,v)
    }
    const cap=roof[Math.floor(r()*roof.length)]
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)

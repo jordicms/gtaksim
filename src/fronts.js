@@ -1,5 +1,6 @@
 import {buildingIndex,dist,segment} from './geo.js'
 import {homeTrim,homeTile} from './rowHomes.js'
+import {centreBalcony} from './centreShops.js'
 import {southBalcony} from './avenueSouth.js'
 import {marketBalcony} from './avenueMarket.js'
 import {crossingBalcony} from './crossingShops.js'
@@ -98,7 +99,9 @@ export function measureFront(face,a,b,levels,height){
  const at=t=>height(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)-.08
  const bottom=at(.5),result={...face,bottom,levels}
  const len=dist(a,b),{bays,tint}=layout(result,len)
- if(face.module)result.tint=tint
+ // A distant wall uses the same bay count even after the atlas vanishes.
+ result.bays=bays
+ result.tint=tint
  if(face.stores)result.stores=face.stores.map(s=>{
    const t=(s.left+s.right)*.5/len
    return {...s,ground:at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)}
@@ -120,6 +123,8 @@ export function platePosition(front,length){
 // A street plaque on a single-storey premises needs a visible mounting.
 // Above a projecting balcony it attaches to the railing, not behind it.
 function plateMount(front,length){
+ const id=front.stores?.[0]?.id
+ if(id==='farmacia-estatut'||id==='akrasia')return {gap:id==='akrasia'?.64:.812,top:.865}
  if(endPlaque(front))return {gap:.154,top:-.54}
  const {levels,upper}=layout(front,length)
  const balcony=levels>1&&upper<2&&front.reach>=.25
@@ -156,6 +161,10 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    for(let j=0;j<bays;j++){
      let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
      if(floor&&front.stores?.[0]?.id==='nou-cafe')id=3
+     if(floor&&front.stores?.[0]?.id==='kilkenny-centro-de-ingles'){
+       // Only the top storey has the pair of round-headed side windows.
+       id=floor===3&&(j<2||j>=bays-2)?18:16+(floor+j)%2
+     }
      if(!floor){
        if(front.module)id=homeTile(front,j)
        else if(style==='school')id=11
@@ -266,6 +275,7 @@ export function joinery(writer,front,a,b,base,h){
      upperTrim(front.stores[0].id,at,length,Math.min(1.48,reach))
      continue
    }
+   if(front.stores&&centreBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.stores&&southBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.stores&&marketBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.stores&&crossingBalcony(front.stores[0],slab,length,bays,level,floor))continue

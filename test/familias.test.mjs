@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
+import {centreFinish} from '../src/centreFinish.js'
 import {cityBlocks} from '../src/cityBlocks.js'
 import {edgeMark,residentialFronts,homeTile} from '../src/rowHomes.js'
 import {rowGardens} from '../src/rowGardens.js'
@@ -131,6 +132,46 @@ test('La primera fila mantiene el color y el mismo número de plantas cerca y le
    if(!t.module)continue
    const first=t.bottom+(t.lintel-t.bottom)/t.levels
    assert.ok(first-Math.max(...(t.sills||[t.bottom]))>2.549)
+ }
+})
+test('La silueta lejana respeta cada planta de los bajos, los patios y las torres',()=>{
+ const shapes=[]
+ for(const levels of [1,2,3,7,18]){
+   const p=[[1,4],[12,4],[12,16],[1,16]],holes=[[[5,7],[5,11],[9,11],[9,7]]]
+   const b={p,h:levels*3.1+.4,levels,holes}
+   const data=skyline(recipe([b],0,0,()=>27,()=>0)).tops
+   for(let j=0;j<8;j++){
+     const v=data.uv.slice(j*12,j*12+12)
+     assert.equal(v[3],levels)
+     assert.ok(v[1]<0&&v[1]>-1)
+     assert.ok(Math.abs(v[1]+3*levels/b.h)<.00001)
+   }
+   shapes.push(data.position.length)
+ }
+ assert.equal(new Set(shapes).size,1)
+ for(const i of [19679,18914,19766,19890,20504,buildings.findIndex(b=>b.id==='kilkenny-centro-de-ingles')]){
+   const b=buildings[i],spec=measured(b),block=spec.group[0]
+   assert.equal(block.hotel,centreFinish(b))
+   assert.ok(block.hotel)
+   const far=skyline(spec).tops
+   for(const [j,face] of Object.entries(block.fronts)){
+     const uv=far.uv.slice(j*12,j*12+12)
+     assert.equal(uv[3],b.levels)
+     assert.equal(uv[4],face.bays)
+     assert.ok(uv[1]<0)
+   }
+ }
+})
+test('Las piezas de una misma finca en Estatut comparten acabado a los dos lados de la esquina',()=>{
+ for(const group of [[19706,19695,19696,19697,19692],[19675,19679],[18911,18913,18914,18917]]){
+   const finish=centreFinish(buildings[group[0]])
+   assert.ok(finish)
+   for(const i of group){
+     assert.equal(centreFinish(buildings[i]),finish)
+     const spec=measured(buildings[i])
+     assert.equal(spec.group[0].hotel,finish)
+     for(const face of Object.values(spec.group[0].fronts||{}))assert.equal(face.tint,finish.body)
+   }
  }
 })
 test('Los muros de los jardines dejan paso en la acera y no atraviesan viviendas ni piscinas',()=>{

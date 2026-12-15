@@ -1,3 +1,5 @@
+import {centreTrim} from './centreShops.js'
+import {centreShops} from './shopStyle.js'
 import {bayerTrim} from './bayerShops.js'
 import {tomasTrim} from './tomasShops.js'
 import {pinarTrim} from './pinarShops.js'
@@ -30,7 +32,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(bayerShops.includes(id)){
+ if(centreShops.includes(id)){
+   centreTrim(store,blockAt,depth,width,h)
+ }else if(bayerShops.includes(id)){
    bayerTrim(store,blockAt,depth,width,h)
  }else if(tomasShops.includes(id)){
    tomasTrim(store,blockAt,depth,width,h)

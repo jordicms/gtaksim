@@ -11,6 +11,8 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // The pizzeria at Barberà 12 and the workshop at Querol 27.
+ [19890,[8,1,6]],[19573,[6,0,2]],
  // The fabric stall and the café along Castelló. Leave the actual
  // building rings in place for walking, distance checks and the map.
  [19107,[8,2,5]],[19002,[8,1,4]],
@@ -72,7 +74,12 @@ export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>{
  return {
    id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:levels===2?6.5:3.47,levels
  }
-}).concat(arcadeStalls,ribaltaStalls,senillarStalls)
+}).concat(arcadeStalls,ribaltaStalls,senillarStalls,{
+ // Missing front of Querol 33. The back meets the narrow volume in
+ // the courtyard. Keep the two adjoining buildings and the road clear.
+ id:'kilkenny-centro-de-ingles',levels:4,h:12.8,
+ p:[[-866.29,124.1],[-868.23,143.48],[-860.14,144.07],[-858.24,124.75]]
+})
 
 // These signs belong to existing custom models, rather than a second
 // building or an invented storefront on the next parcel.

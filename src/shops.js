@@ -1,5 +1,6 @@
 import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
+import {centreFinish} from './centreFinish.js'
 import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {frontages} from './fronts.js'
@@ -28,7 +29,7 @@ export function retailBlocks(map,solid,labels=[]){
    face.reach=Math.max(face.reach,reach)
    face.house=style.house||face.house
    const x1=side>0?lo:len-hi,x2=side>0?hi:len-lo
-   const headroom=b.arcade?(b.arcade.raised?.38:.423):style.id==='la-rosa-de-los-vientos'?.49:0
+   const headroom=b.arcade?(b.arcade.raised?.38:.423):style.id==='la-rosa-de-los-vientos'?.49:['villa-angelita','apouquet'].includes(style.id)?.263:0
    ;(face.stores??=[]).push({...style,headroom,seafront:eurosolShops.includes(style.id)||plazaShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
  const styles=catalogueStyles(catalog)
@@ -45,7 +46,24 @@ export function retailBlocks(map,solid,labels=[]){
      const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
      attach([bi,i,-1,start,start+width,reach],{...style,...sub,tables:undefined},true)
    }
-   if(row.id==='inter-shopping-benicassim'){
+   if(row.id==='kilkenny-centro-de-ingles'){
+     // The counter polygon runs in the opposite direction from the old
+     // cadastral walls. The two neighbours share its lintel and side.
+     const [bi,i,side,lo,hi]=row.wall,[a,end]=buildings[bi].p
+     for(const [panel,u,v] of [['querol-blind',0,lo],['querol-garage',hi,dist(a,end)]]){
+       attach([bi,i,side,u,v,.24],{...style,panel,elevation:artwork.indexOf(panel)},true)
+     }
+   }else if(row.id==='pescalamarsala'){
+     wing(19644,6,'cebo-side')
+   }else if(row.id==='framiser'){
+     wing(19706,11,'framiser-side')
+   }else if(row.id==='aula-reggia'){
+     wing(19706,1,'aula-side',undefined,.63)
+   }else if(row.id==='itinerantur-estatut'){
+     wing(18917,1,'estatut-wall')
+     wing(18911,6,'estatut-wall')
+     wing(18913,1,'estatut-garage')
+   }else if(row.id==='inter-shopping-benicassim'){
      wing(18949,1,'shopping-side')
      wing(18949,7,'shopping-side',4.02,.244,true)
    }else if(row.id==='dormoa'){
@@ -121,7 +139,7 @@ export function retailBlocks(map,solid,labels=[]){
  // Use the same render and joinery on both faces of a corner, even if
  // the upper projecting bay sits on a separate cadastral footprint.
  for(const [b,faces] of fronts){
-   const finish=tomasFinish(b)||bayerFinish(b)
+   const finish=tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(finish)for(const face of Object.values(faces)){
      face.tint=finish.body
      face.house=finish.house||face.house

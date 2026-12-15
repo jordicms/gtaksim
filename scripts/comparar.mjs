@@ -4,6 +4,25 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ transversales:{title:"Querol, Estatut y Barberà",views:[
+  ["los-balcones-del-33","Las dos mitades de la balaustrada se repiten en tres pisos sobre el portal y la academia de Querol."],
+  ["local-dizmotors","El taller bajo el balcón. La persiana deja ver el elevador y dos bidones."],
+  ["local-pescalamarsala","La tienda de pesca pasa a la acera de los impares, a la altura de la placeta."],
+  ["cebos-en-la-esquina","En la cara corta de la esquina de La Mar Salà está la máquina de cebos."],
+  ["cartas-en-el-41","En el chaflán de ladrillo, la puerta de tijera y la vitrina con los dados de La Carta Daurada."],
+  ["local-el-gauchito","El 65 C se encuentra después del cruce. Empanadas en la vitrina y cristaleras bajo los miradores."],
+  ["porche-de-la-torre","La estructura de madera del hostal se extiende por todo el frente de la acera."],
+  ["las-puertas-del-37","La puerta tras el anuncio de danza y la persiana del taller ahora están en la misma acera."],
+  ["toldos-de-estatut","En el 43, la cruz verde y los dos toldos de color naranja orientan hacia la esquina de Colom."],
+  ["del-muro-a-las-rutas","La franja del zócalo llega hasta la puerta de Itinerantur en el 45."],
+  ["las-cajas-del-gallo","Las cajas de botellas y las estanterías bajo el rótulo granate."],
+  ["pizza-y-tasca","Los dos bajos del 10 y el 12 de Barberà. A la derecha, el listonado de madera de Apouquet."],
+  ["local-villa-angelita","Los dos arcos de forja enmarcan la puerta de madera de Villa Angelita."],
+  ["los-balcones-del-33","La misma hilera de balaustres desde el móvil en Eco.",true],
+  ["toldos-de-estatut","La vista de la farmacia y el cruce en Eco.",true],
+  ["pizza-y-tasca","Los dos escaparates contiguos y los bolardos en Eco.",true],
+  ["local-villa-angelita","La puerta y las macetas azules en Eco.",true]
+ ]},
  manzanas:{title:"Casas de Benicàssim",views:[
   ["germa-colom","Los dos pisos de ventanas horizontales, la malla verde y las chimeneas de Germà Colom."],
   ["las-quince-de-colom","Por la acera, las bandas de pavimento se repiten delante de cada entrada."],

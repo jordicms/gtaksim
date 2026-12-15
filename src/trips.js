@@ -360,6 +360,15 @@ export const trips=[
  {id:'portales-de-querol',name:'Los portales de Querol',detail:'Tres balcones en Leopoldo Querol',point:[-864.762,70.162],walk:[-866.066,52.947],look:1.312,first:true,lift:0.393,time:703},
  {id:'otras-casas-de-ferrocarril',name:'Más al sur en Ferrocarril',detail:'Dos casas de color ocre junto a la avenida',point:[-838.857,1879.552],walk:[-845.526,1893.801],look:2.215,first:true,lift:0.177,time:880},
  {id:'salines-santa-pola',name:'Las casas de Les Salines',detail:'Cuatro portales de la misma manzana',point:[-1013.393,2656.89],walk:[-996.128,2658.156],look:2.947,first:true,lift:0.176,time:921},
+ {id:'cebos-en-la-esquina',name:'Cebos en la esquina',detail:'La máquina de pesca al doblar desde la placeta',point:[-880.19,77.15],walk:[-863.83,88.88],look:2.63527,first:true,lift:0.28,time:882},
+ {id:'los-balcones-del-33',name:'Los balcones del 33',detail:'Los tres pisos sobre la academia y el portal de forja',point:[-869.29,114.55],walk:[-875.91,135.96],look:1.31524,first:true,lift:1.643,time:925},
+ {id:'cartas-en-el-41',name:'Cartas en el 41',detail:'La vitrina con los dados y la reja del chaflán',point:[-894.19,216.54],walk:[-884.31,212.2],look:0.84816,first:true,lift:0.23,time:902},
+ {id:'porche-de-la-torre',name:'El porche de La Torre',detail:'Los balcones de madera junto a la entrada',point:[-895.21,-16.14],walk:[-907.19,7.76],look:-0.74595,first:true,lift:0.58,time:652},
+ {id:'las-puertas-del-37',name:'Las puertas del 37',detail:'El taller y el escaparate de la escuela de danza',point:[-922.23,131.46],walk:[-924.92,121.14],look:0.67403,first:true,lift:0.245,time:882},
+ {id:'toldos-de-estatut',name:'Los toldos de Estatut',detail:'La cruz verde y los dos toldos junto a Colom',point:[-939.02,155.88],walk:[-932.72,159.36],look:0.8425,first:true,lift:0.62,time:884},
+ {id:'del-muro-a-las-rutas',name:'Del muro a las rutas',detail:'La pared clara del 45 junto al paso de cebra',point:[-939.02,155.88],walk:[-929.69,163.11],look:2.2071,first:true,lift:0.17,time:914},
+ {id:'pizza-y-tasca',name:'Pizza y tasca',detail:'Apouquet al lado de la pizzería en Barberà',point:[-911.69,-75.14],walk:[-928.71,-79.7],look:-3.09171,first:true,lift:0.11,time:770},
+ {id:'las-cajas-del-gallo',name:'Las cajas del Gallo',detail:'Botellas en la esquina de las tascas',point:[-904.12,-62.22],walk:[-915.57,-72.55],look:0.67779,first:true,lift:0.077,time:715},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -389,6 +398,9 @@ export const tripGroups={
    'bajo-los-voladizos','jardines-gemelos','desde-el-solar',
    'germa-colom','las-quince-de-colom','portales-de-querol','otras-casas-de-ferrocarril',
    'casas-de-albocasser',
+   'cebos-en-la-esquina','los-balcones-del-33','cartas-en-el-41','porche-de-la-torre',
+   'las-puertas-del-37','toldos-de-estatut','del-muro-a-las-rutas','pizza-y-tasca',
+   'las-cajas-del-gallo',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',
@@ -486,6 +498,10 @@ export function jump(s,t){
 }
 // Aliases preserve bookmarks after merging duplicate directory listings.
 const renamed=new Map([
+ ['local-bec','local-kilkenny-centro-de-ingles'],
+ ['local-pescaderia-sergio','local-itinerantur-estatut'],
+ ['local-autoescuela-benicassim','local-la-carta-daurada'],
+ ['local-cafetto','local-el-gauchito'],
  ['local-loto-moda','local-a-mitges'],
  ['local-pepes-pollos','local-degusto'],
  ['local-druni','local-druni-sant-tomas'],

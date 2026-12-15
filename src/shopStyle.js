@@ -36,6 +36,12 @@ export const crossingShops=['mapfre','hotel-avenida','da-capo','nibu','beni-blan
  'fruteria-carmen','degusto','atmosfera-sport','amore','roots',
  'royalty','kids-us','cristobal-floro','spezia','claudio','inter-shopping-benicassim','dormoa',
  'ujibike','kushala','beep-benicasim','chino-hung','auto-reparaciones-morales-sl']
+export const centreShops=['asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+ 'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
+ 'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
+export const centreSides={'cebo-side':'pescalamarsala','querol-blind':'kilkenny-centro-de-ingles',
+ 'querol-garage':'kilkenny-centro-de-ingles','framiser-side':'framiser','aula-side':'aula-reggia',
+ 'estatut-wall':'itinerantur-estatut','estatut-garage':'itinerantur-estatut'}
 export const avenueShops=[...crossingShops,'bessones-patch','clinica-dental','casagencia-inmobiliaria','mama-bio-av-castello-56','abella',
  'portal-castello-62','telepizza','oii-sushi','mercadona-av-de-castello','centeco-coop-v',
  'reber','alimentacion-siomara','b-travel','casa-juan','nanos',
@@ -122,7 +128,7 @@ export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-c
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...centreShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const tomasSides={'mamma-side':'mamma-luisa','bazar-side':'merca-euro-sant-tomas',
@@ -132,7 +138,7 @@ export const avenueSides={'kailani-side':'kailani','phone-side':'the-phone-shop'
  'shopping-side':'inter-shopping-benicassim','colchon-side':'dormoa','hung-side':'chino-hung',
  'morales-side':'auto-reparaciones-morales-sl','morales-office':'auto-reparaciones-morales-sl',
  'castello-fruit':'kushala','castello-porch':'ujibike'}
-export const artwork=[...elevations,...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
+export const artwork=[...elevations,...Object.keys(centreSides),...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to
 // twelve larger originals is maintained by shopFocus near the player.
@@ -176,6 +182,22 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ 'asesoria-garcia-julve':['azul','none','sans','white'],
+ 'dizmotors':['negro','none','caps','sand'],
+ 'pescalamarsala':['carmin','none','caps','white'],
+ 'kilkenny-centro-de-ingles':['verde','none','caps','classic'],
+ 'la-carta-daurada':['albero','none','serif','brick'],
+ 'el-gauchito':['marfil','none','serif','white'],
+ 'pura-vida':['tinto','none','serif','white'],
+ 'akrasia':['marfil','none','serif','stone'],
+ 'framiser':['azul','none','caps','brick'],
+ 'aula-reggia':['azul','none','serif','brick'],
+ 'farmacia-estatut':['verde','none','caps','brick'],
+ 'itinerantur-estatut':['cafe','none','caps','stone'],
+ 'casa-del-gallo':['granate','none','serif','brick'],
+ 'apouquet':['cobre','none','serif','sand'],
+ 'pizza-da-mirko':['verde','none','serif','classic'],
+ 'villa-angelita':['blanco','none','serif','white'],
  'coaliment':['naranja','none','sans','white'],
  'hula-hula-bar':['negro','none','caps','white'],
  'thelma':['hierro','none','thin','white'],

@@ -15,7 +15,8 @@ import {elevationArt} from '../src/elevationArt.js'
 import {crossroads} from '../src/crossingShops.js'
 import {marketRow} from '../src/avenueMarket.js'
 import {southRow} from '../src/avenueSouth.js'
-import {crossingShops,avenueSides} from '../src/shopStyle.js'
+import {centrePanels,centreTrim} from '../src/centreShops.js'
+import {centreShops,centreSides,crossingShops,avenueSides} from '../src/shopStyle.js'
 import {avenueTrim} from '../src/avenueShops.js'
 import {bayerTrim} from '../src/bayerShops.js'
 import {tomasTrim} from '../src/tomasShops.js'
@@ -96,11 +97,14 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','santa-lucia','the-phone-shop','ujibike'])
+ assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','santa-lucia','the-phone-shop','ujibike',...Object.values(centreSides),'itinerantur-estatut'].sort())
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
  for(const [old,id,label] of [
+   ['bec','kilkenny-centro-de-ingles','Arche Academy'],
+   ['autoescuela-benicassim','la-carta-daurada','Autoescuela Benicàssim'],
+   ['cafetto','el-gauchito','Cafetto'],
    ['loto-moda','a-mitges','Loto Moda'],
    ['pepes-pollos','degusto','Pepe’s Pollos'],
    ['druni','druni-sant-tomas','Druni'],
@@ -144,8 +148,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17712,17750,17760,17819,18382,18383,18970,19002,19107,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
- for(const i of [17712,17750,17760,17819,18382,18383,18970,19002,19107,19743,19869,19873,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17712,17750,17760,17819,18382,18383,18970,19002,19107,19573,19743,19869,19873,19890,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
+ for(const i of [17712,17750,17760,17819,18382,18383,18970,19002,19107,19573,19743,19869,19873,19890,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -179,6 +183,52 @@ test('Castelló mantiene las tiendas en orden y los accesos por la calle correct
    assert.ok(t.memory&&!t.tables)
    assert.match(commerce.find(v=>v.shop===t).detail,/^Recuerdo/)
  }
+})
+test('Querol, Estatut y Barberà conservan los accesos, los cambios de uso y la acera de cada puerta',()=>{
+ const rows=catalog.filter(t=>/Querol|Estatut|Barber[àa]/i.test(t.address)&&!t.address.includes('Grau'))
+ assert.equal(rows.length,31)
+ for(const {id} of rows)assert.ok(elevations.includes(id),id)
+ assert.deepEqual(Object.keys(centrePanels).sort(),[...centreShops,...Object.keys(centreSides)].sort())
+ const row=id=>catalog.find(t=>t.id===id)
+ for(const [side,id] of Object.entries(centreSides)){
+   assert.ok(artwork.includes(side)&&centreShops.includes(id),side)
+ }
+ for(const id of ['dizmotors','pescalamarsala','kilkenny-centro-de-ingles','la-carta-daurada','el-gauchito',
+   'pura-vida','akrasia','framiser','aula-reggia','farmacia-estatut','itinerantur-estatut']){
+   const {p,walk}=row(id)
+   assert.ok(walk[0]<p[0]-2,id)
+ }
+ for(const id of ['asesoria-garcia-julve','hotel-la-torre'])assert.ok(row(id).walk[0]>row(id).p[0]+2)
+ const both=matchingTrips(tripGroups.Todos,'Pescadería Sergio')
+ assert.deepEqual(both.sort(),['local-itinerantur-estatut','local-la-pescaderia'])
+ assert.equal(tripIndex('?vista=local-pescaderia-sergio'),tripIndex('?vista=local-itinerantur-estatut'))
+ assert.equal(row('itinerantur').memory,true)
+ assert.equal(row('itinerantur-estatut').address,'Estatut, 45')
+ assert.equal(row('farmacia-estatut').address,'Estatut, 43')
+ assert.ok(row('farmacia-estatut').p[1]<row('itinerantur-estatut').p[1])
+ const left=row('apouquet'),right=row('pizza-da-mirko')
+ assert.ok(left.p[0]<right.p[0])
+ assert.ok(Math.abs(dist(left.p,right.p)-(left.wall[4]+right.wall[4])/2)<.01)
+ assert.ok(right.wall[4]>5.5)
+})
+test('El edificio de Querol 33 ocupa el hueco de la manzana y no invade las parcelas vecinas',()=>{
+ const q=catalog.find(t=>t.id==='kilkenny-centro-de-ingles'),{fronts,buildings}=retailBlocks(map,solid)
+ const building=buildings[q.wall[0]]
+ assert.equal(building.id,q.id)
+ assert.equal(building.levels,4)
+ const shops=fronts.get(building)[0].stores.slice().sort((a,b)=>a.left-b.left)
+ assert.deepEqual(shops.map(s=>s.panel||s.id),['querol-blind',q.id,'querol-garage'])
+ assert.equal(shops[0].right,shops[1].left)
+ assert.equal(shops[1].right,shops[2].left)
+ assert.equal(shops[2].right,dist(building.p[0],building.p[1]))
+ for(const [j,p] of building.p.entries()){
+   const end=building.p[(j+1)%building.p.length]
+   for(let d=0;d<dist(p,end);d+=.17)assert.ok(!solid(...move(p,yaw(p,end),d),.003))
+ }
+ const full=buildingIndex(buildings)
+ assert.ok(!full(...q.walk,.25))
+ assert.ok(!full(...move(q.p,q.look,-.42),.2))
+ assert.ok(full(...move(q.p,q.look,1),.2))
 })
 test('Los cincuenta destinos de Castelló tienen alzado y las esquinas comparten la misma referencia',()=>{
  const avenue=catalog.filter(t=>/castell[oó]/i.test(t.address)&&!t.address.includes('Grau'))
@@ -221,14 +271,14 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1195,1563,'10485.25',305])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1196,1564,'10491.97',303])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
  const canvas={arc(){},rotate(){},translate(){},save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- for(const id of [...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]){
+ for(const id of [...townShops,...centreShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]){
    const ref=refs.find(t=>t.id===id)
    assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    let letters=0,glass=0,parts=0
@@ -243,7 +293,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
    if(id==='pinturas-benicassim')assert.equal(ref.note,'Cerrado')
    else assert.ok(glass||id==='nacher'||id==='mas-dels-frares'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   const trim=bayerShops.includes(id)?bayerTrim:tomasShops.includes(id)?tomasTrim:pinarShops.includes(id)?pinarTrim:nordShops.includes(id)?nordTrim:plazaShops.includes(id)?plazaTrim:ribaltaShops.includes(id)?ribaltaTrim:hotelShops.includes(id)?hotelTrim:eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
+   const trim=centreShops.includes(id)?centreTrim:bayerShops.includes(id)?bayerTrim:tomasShops.includes(id)?tomasTrim:pinarShops.includes(id)?pinarTrim:nordShops.includes(id)?nordTrim:plazaShops.includes(id)?plazaTrim:ribaltaShops.includes(id)?ribaltaTrim:hotelShops.includes(id)?hotelTrim:eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
    trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)

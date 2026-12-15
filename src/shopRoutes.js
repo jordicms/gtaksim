@@ -15,6 +15,8 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'kilkenny-centro-de-ingles':.273,'pescalamarsala':.088,'aula-reggia':.115,'farmacia-estatut':.31,
+ 'el-gauchito':.31,'hotel-la-torre':.11,'villa-angelita':.094,
  'hotel-avenida':.441,'mapfre':.18,'nibu':.148,'kids-us':.184,'dormoa':.256,
  'dinamic':.207,'nou-cafe':.236,'clinica-miriam-arbas':.129,'casa-moldova':.102,
  'also-restaurant':.417,'velvet-coffee':.319,'alameda-55':.36,'la-pimienta-rosa':.454,
@@ -31,6 +33,9 @@ const elevation={
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
 const visitingHour={
+ 'kilkenny-centro-de-ingles':921,'el-gauchito':854,akrasia:783,'farmacia-estatut':893,'dizmotors':884,
+ 'aula-reggia':878,framiser:881,'la-carta-daurada':952,'itinerantur-estatut':846,'pescalamarsala':862,
+ 'villa-angelita':795,apouquet:823,'pizza-da-mirko':801,'hotel-la-torre':727,
  'also-restaurant':802,'alameda-55':816,'la-pimienta-rosa':786,'meson-estafeta':795,'rebost-dels-roures':800,
  'taberna-la-nina':843,'la-dispensa':864,'la-guindilla':826,'el-mejillon':809,'denny-s-bar':819,
  'el-campanar':772,'la-pescaderia':824,'lola':835,'ernesto':811,'la-favorita':805,'monxo-s-burger':786,
