@@ -43,7 +43,7 @@ test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y
  for(const t of trips.filter(t=>t.street))assert.equal(matchingTrips(Calles,t.name)[0],t.id)
 })
 test('Las placas, los portales y los balcones no pisan otras celdas del atlas',()=>{
- const tiles=[...Array.from({length:30},(_,i)=>wallTile(i)),...Array.from({length:96},(_,i)=>plateTile(i))]
+ const tiles=[...Array.from({length:44},(_,i)=>wallTile(i)),...Array.from({length:96},(_,i)=>plateTile(i))]
  for(const [i,[x,y,w,h]] of tiles.entries()){
    assert.ok(x>=0&&y>=0&&x+w<=atlasWidth&&y+h<=atlasHeight)
    for(const [a,b,c,d] of tiles.slice(0,i))assert.ok(x+w<=a||a+c<=x||y+h<=b||b+d<=y)

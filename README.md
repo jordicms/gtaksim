@@ -70,6 +70,33 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 **Brisa-Ferrocarril.html** incluye ocho comparaciones en Alta y tres en Eco. Para regenerarlas, añade las siete cámaras de esta calle a una copia de `0545abd` y compílala. Desde la nueva versión, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Ferrocarril.html ferrocarril`.
 
+### Casas y manzanas
+
+En **Viajes → Casas** hay 21 paradas. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+
+El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **2.018 fachadas de 331 calles**. Entre ellas hay 206 fachadas en 69 hileras y parejas. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
+
+Otros **736 edificios en 253 grupos** comparten únicamente acabado y color. Para estos casos se compara la planta completa, incluso si hay otra fila de casas entre la vivienda y la calle. Las dos cifras cuentan volúmenes del mapa. No equivalen a viviendas visitadas. Los elementos con nombre, las placas de calle, los comercios, los lugares singulares y el garaje de Ferrocarril quedan fuera del repertorio.
+
+Las diez vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
+
+| Vista de calle | Qué se repite |
+|---|---|
+| [Germà Colom](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.057325,0.0608109&heading=137&pitch=0&fov=90) | Dos plantas de ventanas apaisadas, chimeneas de remate oscuro, malla verde y acera con bandas. |
+| [Comín, olivos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0558526,0.071971&heading=82&pitch=0&fov=90) | Frente de piedra, setos, olivos y puertas blancas. |
+| [Comín, contraventanas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0562146,0.0716061&heading=46&pitch=0&fov=90) | Balcón de madera, contraventanas y alero sobre el porche. |
+| [José Serrano](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0190727,0.0384042&heading=17&pitch=0&fov=90) | Galerías con arcos, escalones y celosía blanca. |
+| [Albocàsser](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0553722,0.0695559&heading=159&pitch=0&fov=90) | Revoco claro, contraventanas y cipreses sobre el muro. |
+| [Riu Millars](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0272611,0.0372017&heading=13&pitch=0&fov=90) | Escaleras hacia los balcones, toldos de rayas y balaustrada. |
+| [Escultor Benlliure](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.032016,0.0420319&heading=78&pitch=0&fov=90) | Rejas blancas, celosía, porche y cactus. |
+| [Quevedo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0401158,0.0442819&heading=53&pitch=0&fov=90) | Setos altos, teja y balaustradas claras. |
+| [Leopoldo Querol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052893,0.0624835&heading=140&pitch=0&fov=90) | Balcones sobre zócalos de varios tonos y barandillas metálicas. |
+| [Ferrocarril](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0419036,0.0463783&heading=173&pitch=0&fov=90) | Dos volúmenes ocres, marcos claros y muro con portón oscuro. |
+
+Al modificar la cartografía o los locales, `npm run comercios` actualiza también `data/familias.json`. Para repetir solo el emparejamiento, ejecuta `npm run familias` y vuelve a compilar. El cálculo se hace fuera del juego. Las piezas cercanas se generan por sector y desaparecen al alejarse. La malla lejana conserva el número de triángulos anterior.
+
+**Brisa-Manzanas.html** permite comparar doce vistas a pie en Alta y cuatro en Eco. Para regenerarlas, añade las doce cámaras a una copia de `b57c096` y compílala. Con la versión nueva, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Manzanas.html manzanas`.
+
 ### Averías y asistencia
 
 Abre [Avería en Ausiàs March](https://jordicms.github.io/gtaksim/index.html?suceso=averia) o elige **T → Ciudad → Una avería en Ausiàs March**. Espera al volante unos trece segundos. El compacto amarillo deja pasar a la furgoneta, señaliza el desvío, rodea el coche rojo y regresa al carril.
@@ -395,7 +422,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **940 destinos**. En **Todos** aparecen las 335 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **952 destinos**. En **Todos** aparecen las 347 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -531,6 +558,18 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Bajo los voladizos](https://jordicms.github.io/gtaksim/index.html?vista=bajo-los-voladizos) | A pie · De la chumbera a las palmeras del siguiente jardín |
 | ↗ | [Los jardines de la avenida](https://jordicms.github.io/gtaksim/index.html?vista=jardines-gemelos) | A pie · Madera, ladrillo blanco y persianas entre palmeras |
 | ↗ | [Desde el solar](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-solar) | A pie · La valla de alambre al terminar las casas |
+| ↗ | [Las casas de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=germa-colom) | A pie · La hilera de nueve casas blancas |
+| ↗ | [La acera de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=las-quince-de-colom) | A pie · La malla verde junto al paseo |
+| ↗ | [Los balcones de Jorge Comín](https://jordicms.github.io/gtaksim/index.html?vista=doctor-jorge-comin) | A pie · Los olivos del jardín |
+| ↗ | [La otra hilera de Comín](https://jordicms.github.io/gtaksim/index.html?vista=otro-lado-de-comin) | A pie · Siete casas con contraventanas de madera |
+| ↗ | [Los adosados de José Serrano](https://jordicms.github.io/gtaksim/index.html?vista=jose-serrano) | A pie · Los arcos sobre el jardín |
+| ↗ | [Las casas de Albocàsser](https://jordicms.github.io/gtaksim/index.html?vista=casas-de-albocasser) | A pie · Persianas entre cipreses |
+| ↗ | [Los seis del Millars](https://jordicms.github.io/gtaksim/index.html?vista=riu-millars) | A pie · Las escaleras y los toldos de rayas |
+| ↗ | [Las casas de Benlliure](https://jordicms.github.io/gtaksim/index.html?vista=escultor-benlliure) | A pie · Los cactus junto a la celosía |
+| ↗ | [Las cinco de Quevedo](https://jordicms.github.io/gtaksim/index.html?vista=las-cinco-de-quevedo) | A pie · Una hilera de casas detrás de los setos |
+| ↗ | [Los portales de Querol](https://jordicms.github.io/gtaksim/index.html?vista=portales-de-querol) | A pie · Tres balcones en Leopoldo Querol |
+| ↗ | [Más al sur en Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=otras-casas-de-ferrocarril) | A pie · Dos casas de color ocre junto a la avenida |
+| ↗ | [Las casas de Les Salines](https://jordicms.github.io/gtaksim/index.html?vista=salines-santa-pola) | A pie · Cuatro portales de la misma manzana |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
@@ -996,7 +1035,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 526 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.563 frentes de 1.184 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,49 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 305 de los 539 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 

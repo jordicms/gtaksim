@@ -1,0 +1,11 @@
+import plans from '../data/familias.json' with {type:'json'}
+import {retailBlocks} from './shops.js'
+import {residentialFronts} from './rowHomes.js'
+
+// Keep the inferred elevations out of the street directory, shop
+// placement and pavement plans. The same geometry drives web and offline.
+export function cityBlocks(map,solid){
+ const {buildings,labels,fronts:surveyed}=retailBlocks(map,solid)
+ const fronts=residentialFronts(buildings,surveyed,plans)
+ return {buildings,labels,fronts,surveyed}
+}

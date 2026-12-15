@@ -1,4 +1,5 @@
 import {buildingIndex,dist,segment} from './geo.js'
+import {homeTrim,homeTile} from './rowHomes.js'
 import {southBalcony} from './avenueSouth.js'
 import {marketBalcony} from './avenueMarket.js'
 import {crossingBalcony} from './crossingShops.js'
@@ -83,9 +84,9 @@ function layout(front,length,h){
  const {seed,style,kind}=front
  const levels=front.levels??Math.max(1,Math.round(h/3.1))
  const width=kind==='bayer'||kind==='cross'?3.09:kind==='avenue'?3.88:3.47
- const bays=front.house==='mint'?6:Math.max(1,Math.round(length/width))
+ const bays=front.module?.bays??(front.house==='mint'?6:Math.max(1,Math.round(length/width)))
  const home=style==='portal'||style==='garage'
- const entrance=seed%2?0:bays-1
+ const entrance=front.module?.entry??(seed%2?0:bays-1)
  const detail={mint:[1,'#faf9ef'],ruby:[1,'#ffe9d0'],terra:[1,'#f1bd9b'],clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
  const upper=detail?.[0]??(['agueda','comba','promenade'].includes(kind)?2+seed%2:kind==='cross'?seed%3:seed%4)
  const tint=front.tint??detail?.[1]??plaster[seed%(kind==='agueda'?5:plaster.length)]
@@ -96,14 +97,16 @@ function layout(front,length,h){
 export function measureFront(face,a,b,levels,height){
  const at=t=>height(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)-.08
  const bottom=at(.5),result={...face,bottom,levels}
- const len=dist(a,b),{bays}=layout(result,len)
+ const len=dist(a,b),{bays,tint}=layout(result,len)
+ if(face.module)result.tint=tint
  if(face.stores)result.stores=face.stores.map(s=>{
    const t=(s.left+s.right)*.5/len
    return {...s,ground:at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)}
  })
  if(bays>1&&face.style!=='school'){
    const sills=Array.from({length:bays},(_,j)=>at(face.side>0?(j+.5)/bays:1-(j+.5)/bays))
-   if(sills.some(y=>Math.abs(y-bottom)>.04))result.sills=sills
+   if(face.module?.type==='serrano')result.sills=sills.map(y=>y+.813)
+   else if(sills.some(y=>Math.abs(y-bottom)>.04))result.sills=sills
  }
  return result
 }
@@ -154,12 +157,14 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
      if(floor&&front.stores?.[0]?.id==='nou-cafe')id=3
      if(!floor){
-       if(style==='school')id=11
+       if(front.module)id=homeTile(front,j)
+       else if(style==='school')id=11
        else if(front.stores)id=8+seed%3
        else if(j===entrance)id=style==='garage'?7:old&&seed%3?24+seed%2:4+seed%3
        else if(old&&seed%3)id=26+(j+seed)%2
        else id=8+seed%3
      }
+     if(floor&&front.module)id=homeTile(front,j,floor)??id
      const start=surface.uv.length
      const startY=floor?y:front.sills?.[j]??y
      if(!floor&&plinth&&front.sills){
@@ -192,6 +197,7 @@ export function joinery(writer,front,a,b,base,h){
  const dx=(b[0]-a[0])/length*side,dz=(b[1]-a[1])/length*side
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
+ if(front.module)return homeTrim(slab,front,length,base,h,upper)
  const hotel=['clay','balear','dune'].includes(front.house)
  const mint=front.house==='mint'
  const rail=mint?'#242724':front.house==='ruby'?'#9a2c28':front.house==='terra'?'#eee4d3':front.stores?.some(t=>t.id==='estanco-1')?'#342f31':null

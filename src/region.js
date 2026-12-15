@@ -1,4 +1,5 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {gardenView} from './gardenView.js'
 import {clubGarden} from './evening.js'
 import {storefrontView} from './shopPaths.js'
 import {woodland,species} from './forest.js'
@@ -25,13 +26,13 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
  const trees=woodland(terrainFog,props)
- const {villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,hotels,sports}=map.street||map.inland||{}
+ const {villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports}=map.street||map.inland||{}
  const manual=(x,z)=>rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -58,6 +59,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
+ for(const q of gardens?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of crowns)at(...q).crowns.push(q)
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
  for(const p of map.pools||[])at(...p[0]).pools.push(p)
@@ -84,7 +86,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     return p
   }
   function tree(x,z,h,k){
-   if(manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   if(gardens?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
@@ -172,7 +174,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
-       (storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
+       (gardens?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
     if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
@@ -233,6 +235,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
+  for(const plot of cell.plots)gardenView(plot,b,foliage,props,height,poolAt,forest)
   forest.flush()
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{
@@ -265,6 +268,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      ctx.lineWidth=garden?1.13:.77
      ctx.strokeStyle=garden?'#49572bbb':'#70624da6'
      ctx.stroke()
+   }
+   for(const {left,right,site} of cell.plots){
+     ctx.beginPath();ctx.moveTo(...left);ctx.lineTo(...right)
+     ctx.lineWidth=.85;ctx.strokeStyle=site==='comin'||site==='quevedo'?'#41502cbd':'#704e30a6';ctx.stroke()
    }
    for(const [x,z,h] of canopy){
      const shade=ctx.createRadialGradient(x,z,.12,x,z,h*.47)

@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La siguiente revisión corresponde a Castelló y las transversales.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló también tiene todos los frentes del catálogo a medida. Continúa la revisión en las transversales.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -34,11 +34,16 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 375 fachadas hechas a medida y 162 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Viviendas y manzanas.** Seguir el ejemplo de Ferrocarril y aprovechar modelos existentes donde faltan referencias de la calle. Agrupar por dimensiones, orientación, altura y proximidad sin repetir los rótulos ni los elementos exclusivos de cada casa.
-2. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
-3. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
+1. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
+2. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 38 · Casas y manzanas · 15 de diciembre de 2026
+
+- [La ruta de las casas](README.md#casas-y-manzanas) reúne 21 paradas, entre ellas doce vistas nuevas. Hay 952 destinos en Viajes.
+- Las piezas existentes se adaptan a 2.018 fachadas de 331 calles. Entre ellas, 69 grupos mantienen el ritmo de ventanas y cornisas. Otros 736 edificios en 253 conjuntos comparten acabados por planta y orientación.
+- Diez referencias de calle, 69 tramos de vallas y catorce motivos originales para ventanas, persianas y porches. El juego conserva las siluetas y el material de las cubiertas. La prueba de regeneración protege los edificios con diseño propio y comprueba el espacio de los accesos. Pasan las 400 pruebas, los recorridos y la verificación de los 440 sectores. La guía y los 16 pares de la galería funcionan sin conexión.
 
 ## Iteración 37 · Las casas de Ferrocarril · 15 de diciembre de 2026
 

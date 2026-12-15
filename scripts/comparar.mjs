@@ -4,6 +4,24 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ manzanas:{title:"Casas de Benicàssim",views:[
+  ["germa-colom","Los dos pisos de ventanas horizontales, la malla verde y las chimeneas de Germà Colom."],
+  ["las-quince-de-colom","Por la acera, las bandas de pavimento se repiten delante de cada entrada."],
+  ["doctor-jorge-comin","Los olivos rompen la línea de muros de piedra y puertas blancas."],
+  ["otro-lado-de-comin","La hilera continúa al otro lado con contraventanas y barandillas de madera."],
+  ["jose-serrano","Los arcos, la celosía blanca y las escaleras hacia los porches."],
+  ["casas-de-albocasser","Cipreses y persianas entre fachadas en tonos crema y salmón."],
+  ["riu-millars","Cada pareja comparte la disposición de escalera y balcón. Cambian los toldos."],
+  ["escultor-benlliure","Los cactus asoman detrás de la celosía del muro de color arena."],
+  ["las-cinco-de-quevedo","Los setos siguen los pequeños cambios de alineación de las casas."],
+  ["portales-de-querol","Tres portales, tres tonos y una línea de balcones con barandilla clara."],
+  ["otras-casas-de-ferrocarril","Las dos casas ocres, con las ventanas blancas hacia la avenida."],
+  ["salines-santa-pola","Un ejemplo de ajuste por dimensiones en una hilera sin referencia individual."],
+  ["germa-colom","Las ventanas de la hilera y la malla verde, en Eco.",true],
+  ["otro-lado-de-comin","En Eco se conserva la sucesión de balcones y contraventanas.",true],
+  ["riu-millars","Los toldos de rayas, el muro blanco y las escaleras, en Eco.",true],
+  ["salines-santa-pola","La misma hilera de Les Salines con el ajuste por dimensiones en Eco.",true]
+ ]},
  ferrocarril:{title:"Las casas de Ferrocarril",views:[
   ["tejas-de-ferrocarril","Dos tejados y una puerta de lamas antes del cruce."],
   ["la-chumbera","Contraventanas, farol y hojas sobre el muro."],

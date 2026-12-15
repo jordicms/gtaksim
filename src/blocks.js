@@ -43,9 +43,9 @@ export function shell({group,seed}){
  const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
  for(const block of group){
    const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal,hotel}=block
-   const band=hotel?.band??skinStyle(p[0],h,coastal)
+   const band=block.home?.band??block.family?.band??hotel?.band??skinStyle(p[0],h,coastal)
    const generic=wall[Math.floor(r()*wall.length)]
-   const tint=hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
      if(len<.02)continue
@@ -78,7 +78,7 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal,fronts,civic,overhang,hotel} of group){
+ for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home} of group){
    if((overhang||civic)&&!fronts)continue
    const band=h>34?apartmentBand(...p[0]):undefined
    if(band!==undefined){apartmentTrim(writer,p,base,h,band);continue}
@@ -90,7 +90,7 @@ export function details({group,seed}){
        joinery(writer,face,a,b,face.bottom,face.lintel-face.bottom)
        continue
      }
-     if(civic||hotel||a[1]>2924&&a[1]<2961&&hawaiBays.has(a.join(',')))continue
+     if(home||civic||hotel||a[1]>2924&&a[1]<2961&&hawaiBays.has(a.join(',')))continue
      if(a[1]>398&&a[1]<1060&&Math.abs(a[0]+156)<66){
        front.facade(a,b,len,base,h,hit)
        continue
@@ -148,6 +148,8 @@ export function recipe(group,cx,cz,height,edge,survey){
      upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
    const block={p,h,holes,base,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
+   const family=survey?.finishes?.get(b)
+   if(family)block.family=family
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
@@ -172,6 +174,11 @@ export function recipe(group,cx,cz,height,edge,survey){
        const a=p[i],end=p[(Number(i)+1)%p.length]
        const f=measureFront(face,a,end,b.levels,arcade||upper?()=>base+.08:height)
        block.fronts[i]=f
+       if(f.module){
+         // Continue the same finish around the sides at every distance.
+         const band=f.module.type?4:f.module.terracotta?8:f.house==='brick'?11:f.module.light?4:9
+         block.home={tint:f.tint,band}
+       }
        if(f.style==='school')continue
        // A first vertex at the downhill end of a long parcel can put the
        // opposing door under the roof. Raise the datum for the whole volume.
@@ -211,11 +218,16 @@ export function skyline({group,seed}){
    const {p,h,base,holes=[],foot=base-3,hotel}=block
    const band=h>34?apartmentBand(...p[0]):undefined
    const generic=wall[Math.floor(r()*wall.length)]
-   const tint=hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
-     const bays=Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
-     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,Math.max(1,Math.round((top-foot)/3.1)))
+     const face=block.home&&ring===p&&block.fronts[i]
+     const bays=face?.module?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
+     // Keep the plinth below row zero instead of adding a storey on
+     // distant houses. Cornices stay at the same height as in the shell.
+     const rows=face?.module?face.levels:Math.max(1,Math.round((top-foot)/3.1))
+     const v=face?.module?(foot-face.bottom)*rows/(top-face.bottom):0
+     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,rows-v,v)
    }
    const cap=roof[Math.floor(r()*roof.length)]
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)

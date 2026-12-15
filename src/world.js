@@ -9,7 +9,8 @@ import {nearStone,riprap} from './groynes.js'
 import {coastline,sailboat} from './water.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
-import {retailBlocks,catalog} from './shops.js'
+import {catalog} from './shops.js'
+import {cityBlocks} from './cityBlocks.js'
 import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
 import {courtyards,footwayEdges} from './courtyards.js'
@@ -323,10 +324,10 @@ export function buildWorld(scene,map,height,props,options={}){
     }
   }
   const mapIndex=buildingIndex(obstacles)
-  const {fronts,buildings:volumes,labels}=retailBlocks(map,mapIndex)
+  const {fronts,buildings:volumes,labels,surveyed}=cityBlocks(map,mapIndex)
   // Survey coordinates only apply to the original cadastral polygons.
   for(let i=0;i<map.buildings.length;i++)if(volumes[i]!==map.buildings[i])delete volumes[i].roofRecord
-  if(town)footwayEdges(fronts,paving,strip)
+  if(town)footwayEdges(surveyed,paving,strip)
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
@@ -472,6 +473,6 @@ export function buildWorld(scene,map,height,props,options={}){
   flat.flush(scene)
   promenade.flush();batch.flush()
   const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)
-  const horizon=outerBlocks(scene,volumes,height,edge,stream)
+  const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
   return {horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

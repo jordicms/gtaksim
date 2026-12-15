@@ -15,7 +15,7 @@
   {"name":"Carrer de Correus","faces":4,"metres":82,"shops":1,"plates":1,"point":[-883.81,-353.79],"walk":[-895.79,-350.55],"look":-1.6967},
   {"name":"Carrer de Cristóbal Colón","faces":34,"metres":258,"shops":8,"plates":2,"point":[-1006.05,152.45],"walk":[-991.79,150.08],"look":1.5773},
   {"name":"Carrer de García Sangüesa","faces":26,"metres":215,"shops":3,"plates":3,"point":[-1026.78,76.54],"walk":[-1013.17,74.21],"look":1.5881},
-  {"name":"Carrer de Germà Colom","faces":18,"metres":92,"shops":0,"plates":2,"point":[-1316.62,-209.92],"walk":[-1311.19,-219.08],"look":1.2739},
+  {"name":"Carrer de Germà Colom","faces":18,"metres":92,"shops":0,"plates":2,"point":[-1311.43,-242.01],"walk":[-1308.91,-228.4],"look":2.3461},
   {"name":"Carrer de José Asín Osés","faces":4,"metres":19,"shops":0,"plates":1,"point":[-701.05,-260.21],"walk":[-690.86,-266.22],"look":0.9004},
   {"name":"Carrer de Leopoldo Querol","faces":77,"metres":431,"shops":10,"plates":4,"point":[-863.24,55.04],"walk":[-861.63,70.12],"look":-3.0726},
   {"name":"Carrer de Miquel Peris i Segarra","faces":37,"metres":189,"shops":0,"plates":4,"point":[-810.52,138],"walk":[-814.86,127.2],"look":-0.6698},

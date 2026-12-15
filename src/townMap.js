@@ -236,6 +236,78 @@ export function townMap(labels=[]){
      c.font='bold 14px Georgia';c.fillText(top,mid,y+23,w-33)
      c.font='bold 21px Georgia';c.fillText(main,mid,y+44,w-30)
    })
+   // A narrow strip under the plates. Cropped horizontal glazing, paired
+   // shutters and shaded porches use the same reflection mask as the town.
+   for(let id=30;id<44;id++){
+     const [u,v,width,height]=wallTile(id)
+     c.save();c.translate(u,v);c.scale(width/384,height/384)
+     c.beginPath();c.rect(0,0,384,384);c.clip()
+     fill('#fffdfa',0,0,384,384)
+     const pair=Math.floor((id-30)/2),open=id%2
+     const white='#fcf8ec',frame=pair===0?'#54585a':pair===1||pair===3?'#74452f':white
+     const wood=open?'#8f5438':'#724532'
+     const wide=pair===0,entry=pair===4,arched=pair===5,terrace=pair===6,full=pair>=3
+     const x=wide?49:entry?104:terrace?47:pair===3?95:97
+     const w=384-2*x,y=wide?107:full?66:76,h=wide?141:full?318:190
+     if(entry){
+       fill('#dad5c7',0,326,384,58)
+       fill('#bdb4a6',x-24,y-25,w+48,h+28)
+       fill('#decfb7',x-20,y-20,w+40,h+22)
+       jamb(x,y,w,h,open?'#775241':'#e9dfce')
+       const paint=open?'#744431':'#364b50'
+       fill(paint,x+3,y+3,w-6,h-3)
+       for(let j=0;j<7;j++)fill('#190c035e',x+5,y+19+j*43,w-10,3)
+       glass(x+37,y+28,w-74,112)
+       for(const t of [0,1,2])fill(paint,x+50+36*t,y+28,7,112)
+       fill('#cea565',x+15,y+161,7,55)
+       fill('#766553',x+w+22,y+96,16,32)
+       fill('#dadbd6',x+w+24,y+100,12,16)
+       fill('#e0d9c8',x-22,372,w+44,12)
+     }else{
+       if(terrace||arched){
+         if(arched){
+           c.beginPath();c.moveTo(20,384);c.lineTo(20,150)
+           c.bezierCurveTo(20,-19,364,-19,364,150)
+           c.lineTo(364,384);c.closePath();c.clip()
+         }
+         fill(grad(0,348,'#57453c','#dac3a1'),0,0,384,384)
+         fill('#2d24251e',0,0,384,63)
+       }
+       jamb(x,y,w,h,frame)
+       glass(x+6,y+5,w-12,h-5,'#18212b',wide?'#627683':'#8ba6a2')
+       for(const sign of [-1,1]){
+         const u=192+sign*(w*.39)-w*.063
+         fill('#fff5df4f',u,y+6,w*.126,h-12)
+         fill('#fff9ec30',u+w*.033,y+7,w*.04,h-14)
+       }
+       fill(frame,188,y,8,h)
+       if(wide){
+         fill('#cfcbc4',163,y,58,h)
+         fill('#ada89e',160,y,5,h)
+         slats(x+4,y+2,112,open?25:94,'#e1e3e1',6)
+         slats(222,y+2,110,open?67:26,'#d7d9de',6)
+       }else if(pair===1||pair===3||arched){
+         const closed=!open&&pair!==3
+         for(const s of [-1,1]){
+           const p=closed?192+s*w/4-w*.245:192+s*(w/2+50)-35
+           const span=closed?w*.49:69
+           fill(wood,p,y-8,span,h+16)
+           slats(p+6,y,span-12,h,wood,7)
+           fill(wood,p,y+h*.54,span,9)
+           fill('#332621',p+4,y+24,6,9)
+           fill('#332621',p+4,y+h-22,6,9)
+         }
+       }else{
+         slats(x+4,y,w-8,open?28:167,white,7)
+       }
+       if(!full){
+         fill('#90887d',x-18,y+h+10,w+36,7)
+         fill('#f1ece2',x-18,y+h+8,w+36,4)
+       }
+     }
+     fill(grad(0,67,'#30242147','#30242100'),0,0,384,67)
+     c.restore()
+   }
    const img=c.getImageData(0,0,w,h),a=img.data
    for(let i=0;i<a.length;i+=4){
      const n=(rng()+rng()-1)*18

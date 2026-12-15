@@ -60,10 +60,10 @@ export function streetIndex(roads){
 
 // Plaster, glazing and enamel street names share the same draw call.
 // The right strip has three columns of 32 labels at 170 by 60 pixels.
-export const atlasWidth=2048,atlasHeight=1920
+export const atlasWidth=2048,atlasHeight=2048
 // Larger cells for the main doors and windows, smaller paired cells
 // below for masonry, enclosed balconies, barred windows and arches.
-export const wallTile=i=>i<12?[i%4*384,Math.floor(i/4)*384,384,384]:
+export const wallTile=i=>i>=30?[(i-30)*128,1920,128,128]:i<12?[i%4*384,Math.floor(i/4)*384,384,384]:
  [(i-12)%6*256,1152+Math.floor((i-12)/6)*256,256,256]
 export const plateTile=i=>[1536+i%3*170,Math.floor(i/3)*60,170,60]
 export function streetPlates(sites,labels){

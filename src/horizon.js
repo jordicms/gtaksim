@@ -37,7 +37,7 @@ export function distantFronts(shader){
 
 // Keep the real outlines of towers on the next skyline. Populate this
 // layer gradually during taxi. Do not duplicate any active sector.
-export function outerBlocks(scene,volumes,height,edge,stream){
+export function outerBlocks(scene,volumes,height,edge,stream,fronts){
  let stage,ready=false
  const distant=new T.Group(),list=[]
  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -48,7 +48,7 @@ export function outerBlocks(scene,volumes,height,edge,stream){
    const {cells}=indexBlocks(volumes.filter(b=>b.h>12))
    for(const [id,group] of cells){
      const [x,z]=id.split(',').map(k=>Number(k)*SIZE)
-     const packet=skyline(recipe(group,x,z,height,edge)).tops
+     const packet=skyline(recipe(group,x,z,height,edge,fronts)).tops
      if(!packet)continue
      const g=new T.BufferGeometry()
      for(const [k,data] of Object.entries(packet))g.setAttribute(k,new T.BufferAttribute(data,k==='uv'?2:3))
