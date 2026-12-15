@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas','pinar','tomas'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas|pinar|tomas]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas','pinar','tomas','bayer'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas|pinar|tomas|bayer]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const bayer=route==='bayer'
 const tomas=route==='tomas'
 const pinar=route==='pinar'
 const villas=route==='villas'
@@ -21,7 +22,32 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(tomas?[
+const scenes=ratlla||interior||terrers||torreon||norte||bayer||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(bayer?[
+  ["desde-la-alameda","La terraza de La Pimienta Rosa se reconoce por las sillas verde agua, el mural y el balcón oscuro."],
+  ["pimienta-bayer","La puerta de Bayer está detrás del mismo restaurante, junto a Villa Juana."],
+  ["arboles-del-paseo","Entre los troncos y la pared de ladrillo queda el paso frente a Also."],
+  ["mesas-velvet","Las sillas granates y los sobres de mesa negros distinguen la terraza de Velvet."],
+  ["pergolas-del-paseo","Las jardineras del Mesón Estafeta siguen la hilera de plátanos."],
+  ["paso-de-correus","El paso entre los coches mira hacia la bocacalle de Correus."],
+  ["local-el-patio-de-la-masia","Ventanas en arco, muro de color salmón y dos macetas junto a la puerta del 59."],
+  ["rosa-taina","El rótulo rosa de Dulcemelo comparte acera con la antigua agencia del Trinquet."],
+  ["prensa-y-pan","El quiosco de Prensa Adela tiene dos expositores junto al obrador de José María."],
+  ["dos-escaparates","Privato y Mare Nostrum quedan separados por los pilares y la placa perpendicular."],
+  ["muro-comercio","Al salir del teatro se ve la valla ilustrada bajo los forjados de hormigón."],
+  ["vitrinas-bayer","Del escaparate verde de Bonita Mía al toldo negro de Denny’s."],
+  ["local-el-campanar","La mesa alta lleva dos taburetes azules y un reposapiés bajo el tablero."],
+  ["chaflan-mejillon","El Mejillón continúa en el lateral que da a La Pau."],
+  ["faroles-guindilla","La franja de baldosas blancas recorre el bajo largo de La Guindilla."],
+  ["barra-azul","Fíjate en las lámparas y las olas dibujadas sobre el cristal de La Pescadería."],
+  ["lunares-lola","La entrada de Lola en el número 13 se distingue por los lunares rojos."],
+  ["solea-dolors","Los postigos y el rótulo perpendicular del hotel se ven desde la esquina."],
+  ["las-flores-del-vino","El friso floral de La Dispensa queda junto a las baldosas de La Niña."],
+  ["local-monxo-s-burger","Los dos rótulos redondos de Monxo’s se encajan en el mosaico de piezas ocres."],
+  ["bancos-y-copas","En Eco se conservan las farolas dobles y las sillas de la terraza.",true],
+  ["muro-flor","El dibujo de la valla se lee también al recorrer la plaza en Eco.",true],
+  ["pares-de-la-pau","La hilera de taburetes une las dos tascas de los números 24 y 26.",true],
+  ["ventanas-dolors","La puerta retranqueada y las franjas traslúcidas se distinguen en el extremo de Els Dolors.",true]
+]:tomas?[
   ["esquina-sant-antoni","El rótulo negro llega hasta la esquina de los pares con Sant Antoni."],
   ["local-aedas-homes","La maqueta se ve a través del cristal. La búsqueda de Aloha llega a la dirección del 146."],
   ["local-hostal-beni","Celosías blancas, una placa azul y un letrero claro a todo lo ancho de la entrada."],
@@ -493,7 +519,7 @@ const scenes=ratlla||interior||terrers||torreon||norte||tomas||pinar||villas||ni
   ["local-red-burger","Los cinco ventanales y las dos balconadas de Els Dolors comparten ahora una sola fachada verde."],
   ["local-casal-jove","El frente azul de Bayer, 68 tiene un banco de colores, una puerta gris y un aparcabicis."],
   ["local-villa-juana","Las molduras arena y las jardineras de Villa Juana pasan a la esquina siguiente."],
-  ["local-paquita-baier-59","Paquita y El Patio de la Masía comparten el número 59 de la acera de los impares."],
+  ["local-el-patio-de-la-masia","El Patio de la Masía ocupa el 59 de Bayer, también conocido por la antigua panadería Paquita."],
   ["local-la-piccolina","En la plaça de l’Estació, La Montgarri tiene una carta junto a la entrada."],
   ["local-taste-of-india","Una franja de platos y los postes blancos distinguen la entrada de Taste of India."],
   ["local-estanco-2","El friso granate y dorado recorre el bajo entre el expositor y el cajero."],
@@ -772,13 +798,13 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${tomas?'Las dos aceras de Sant Tomàs':pinar?'De Vilamar a Pinarlandia':villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${bayer?'Bayer, La Pau y Els Dolors':tomas?'Las dos aceras de Sant Tomàs':pinar?'De Vilamar a Pinarlandia':villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 ${nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b id="newLabel">Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0" id="newButton">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||bayer||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')

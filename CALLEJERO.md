@@ -8,7 +8,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 |---|---:|---:|---:|---:|
 | [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 52 | 358 | 34 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
-| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 80 | 444 | 24 | 4 |
+| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 11 | 79 | 1 | 1 |
 | [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 185 | 1 | 2 |
 | [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 23 | 242 | 4 | 2 |
@@ -46,7 +46,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Font de la Teula](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-la-teula) | 3 | 17 | 0 | 1 |
 | [Carrer de la Granja de Marinus Rich](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-granja-de-marinus-rich) | 2 | 15 | 0 | 1 |
 | [Carrer de la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar) | 16 | 139 | 0 | 1 |
-| [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-pau) | 31 | 192 | 10 | 2 |
+| [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-pau) | 29 | 199 | 10 | 2 |
 | [Carrer de la Sentinella](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sentinella) | 8 | 49 | 0 | 1 |
 | [Carrer de la Sequiota](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sequiota) | 32 | 248 | 11 | 3 |
 | [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 1 | 5 | 0 | 1 |
@@ -65,10 +65,10 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 1 |
 | [Carrer del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-raim) | 3 | 67 | 0 | 1 |
 | [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 38 | 249 | 10 | 2 |
-| [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 117 | 678 | 16 | 5 |
+| [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 118 | 686 | 17 | 5 |
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
-| [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 41 | 214 | 7 | 4 |
+| [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 6 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
 | [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 2 | 40 | 0 | 1 |

@@ -1,5 +1,6 @@
 import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
+import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
@@ -37,16 +38,22 @@ export function retailBlocks(map,solid,labels=[]){
    attach(row.wall,style)
    // Continue the dark surround around the clipped corner of the ice
    // cream shop. The door and the full-width lettering face Sant Tomàs.
-   const wing=(bi,i,panel,w,reach=.38)=>{
+   const wing=(bi,i,panel,w,reach=.38,fromEnd=false)=>{
      const p=buildings[bi].p
-     const width=w??dist(p[i],p[(i+1)%p.length])
+     const length=dist(p[i],p[(i+1)%p.length]),width=w??length
+     const start=fromEnd?length-width:0
      const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
-     attach([bi,i,-1,0,width,reach],{...style,...sub,tables:undefined},true)
+     attach([bi,i,-1,start,start+width,reach],{...style,...sub,tables:undefined},true)
    }
    if(row.id==='mamma-luisa'){
      const [block]=row.wall
      wing(block,4,'mamma-side',2.1,0)
      wing(block,3,'mamma-side',6.98,.56)
+   }else if(row.id==='la-pimienta-rosa'){
+     // The second dining room faces onto Bayer, across from the bakery site.
+     wing(21764,0,'pimienta-side',undefined,.65)
+   }else if(row.id==='el-mejillon'){
+     wing(21197,0,'mejillon-side',8.4,.74,true)
    }else if(row.id==='santa-lucia'){
      wing(21871,3,'seguros-side')
    }else if(row.id==='fotoestudi-marti'){
@@ -80,7 +87,7 @@ export function retailBlocks(map,solid,labels=[]){
  // Use the same render and joinery on both faces of a corner, even if
  // the upper projecting bay sits on a separate cadastral footprint.
  for(const [b,faces] of fronts){
-   const finish=tomasFinish(b)
+   const finish=tomasFinish(b)||bayerFinish(b)
    if(finish)for(const face of Object.values(faces)){
      face.tint=finish.body
      face.house=finish.house||face.house

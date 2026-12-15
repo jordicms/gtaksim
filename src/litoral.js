@@ -20,9 +20,14 @@ export async function litoral(buffer,paseo){
  const parts=new Map()
  function part(name){
    if(parts.has(name))return parts.get(name)
-   const obj=scenes.map(s=>s.getObjectByName(name)).find(Boolean)
+   // Alex rests his backpack before sitting. Keep the same hip joint,
+   // shirt and neck, and leave the original walking mesh untouched.
+   const seated=name==='AlexSentado'
+   const model=seated?'AlexTorso':name
+   const obj=scenes.map(s=>s.getObjectByName(model)).find(Boolean)
    if(!obj)throw new Error('Falta el modelo '+name)
-   const primitives=obj.isMesh?[obj]:obj.children.filter(o=>o.isMesh&&o.name.startsWith(name+'Mesh'))
+   const pieces=obj.isMesh?[obj]:obj.children.filter(o=>o.isMesh&&o.name.startsWith(model+'Mesh'))
+   const primitives=seated?pieces.filter(p=>['253753','TelaAlex','e2a06d'].includes(p.material.name)):pieces
    if(!primitives.length)throw new Error('Malla vacía '+name)
    const merged=mergeGeometries(primitives.map(({geometry:g,material:m})=>{
      const h=new T.BufferGeometry(),n=g.attributes.position.count
@@ -129,6 +134,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
  const walkers=people.map(name=>({
    head:batch(name+'Cabeza',160),far:batch(name+'CabezaLejos',160),
    torso:batch(name+'Torso',160),
+   dining:name==='Alex'&&!interior?batch('AlexSentado',160):null,
    sides:['I','D'].map(side=>['Muslo','Pierna','Brazo','Mano'].map(j=>batch(name+j+side,160)))
  }))
  function base([x,z],a,y,scale=1){
@@ -185,7 +191,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
    const idle=1-stride,chat=seated||w.type==='local',beat=s.t*2.7+seed*37
    const lean=seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride+.012*idle*Math.sin(beat)
-   const torso=actor.torso(matrix,color,lean,
+   const torso=(seated&&actor.dining||actor.torso)(matrix,color,lean,
       dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
    const headPose=head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
@@ -230,6 +236,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
    if(s.eurosolGuests&&p[0]>-320&&p[0]<-70&&p[1]>1520&&p[1]<2160){
      for(const w of s.eurosolGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
+   if(s.bayerGuests&&p[0]<-762&&p[0]>-1200&&p[1]>-570&&p[1]<274){
+     for(const w of s.bayerGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
    if(s.tomasGuests&&p[0]<-800&&p[0]>-1150&&p[1]>-570&&p[1]<83){
      for(const w of s.tomasGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)

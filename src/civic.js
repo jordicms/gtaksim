@@ -4,6 +4,10 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // Five bays above the shops on La Pau and two on the narrow side of Bayer.
+ '-937.8,-134.3/-937.7,-135.1','-929.9,-133.7/-929.9,-134.4','-922.6,-133.1/-922.6,-133.8',
+ '-914.2,-133.1/-914.2,-132.4','-908.9,-131.9/-908.8,-132.6',
+ '-917.1,-324.3/-916.6,-324.3','-906.9,-284.9/-907.6,-284.8',
  // Oriel windows on Sant Tomàs, above the shops and the corner doors.
  '-966.3,-421/-964.9,-423.3','-964.6,-423.9/-963.1,-426.3','-962.7,-427.1/-960.5,-430.7','-960.1,-431.4/-959,-433.3',
  '-988.9,-405.2/-989.6,-408.8','-989.9,-410.5/-992.1,-412','-953.4,-283.3/-954.1,-283.3',

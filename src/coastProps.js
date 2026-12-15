@@ -1,5 +1,5 @@
 import {MeshPhongMaterial} from 'three'
-import {box,tube,ball,label} from './art.js'
+import {box,tube,ball,label,painting} from './art.js'
 import {offset} from './ratlla.js'
 
 const white='#fbf5e5',iron='#2c3f41',blue='#18558e',yellow='#ffd24e'
@@ -15,7 +15,8 @@ export function streetFrame(view){
  const sign=(text,z,d,...args)=>letter(text,at(z,d),...args)
  const glass=box.clone()
  glass.userData={finishMaterial:new MeshPhongMaterial({transparent:true,opacity:.32,depthWrite:false,shininess:54})}
- return {...view,local,letter,sign,glass}
+ const paintedWall=(...args)=>painting(scene,...args)
+ return {...view,local,letter,sign,glass,paintedWall}
 }
 
 export function crossingSign({place,pole},z,off){

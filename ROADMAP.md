@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs ya tienen frentes a medida. Queda ampliar Bayer, Els Dolors y las calles transversales.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La siguiente revisión corresponde a Castelló y las transversales.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,21 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-1. **Bayer y Pérez Bayer, La Pau y Els Dolors.** Contrastar las dos entradas de los locales que dan a calles distintas. Distinguir las terrazas del paseo de las barras estrechas junto a las puertas.
-2. **Avenida de Castelló.** Revisar por manzanas los 30 locales que aún usan escaparate genérico. Las distintas grafías de la avenida reúnen 47 direcciones del catálogo.
-3. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro.
-4. **Il·lustració, La Sequiota, Secretari Chornet y las transversales.** Agrupar las visitas por proximidad, dando prioridad a las fachadas que se ven al girar y a las calles con más tiendas sin dibujo propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 338 fachadas hechas a medida y 197 pendientes. Las dos terrazas sin pared tienen diseño propio.
+
+1. **Avenida de Castelló.** Revisar por manzanas los 30 locales que aún usan escaparate genérico. Las distintas grafías de la avenida reúnen 47 direcciones del catálogo.
+2. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
+3. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 15, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 32 · Bayer, La Pau y Els Dolors · 15 de diciembre de 2026
+
+- [El paseo y las tascas](README.md#bayer-la-pau-y-els-dolors) suman 47 alzados, dos fachadas laterales y 39 vistas nuevas. Hay 537 comercios y servicios, 382 referencias de calle y 918 destinos. La búsqueda conserva Paquita Bayer y Pass4word.
+- Se han ajustado los acabados de 56 volúmenes y los siete voladizos que cubrían entradas. La escena incluye seis pérgolas, 53 mesas, 26 de ellas altas, 215 comensales repartidos en turnos y 112 elementos de calle. Se conserva el acceso a pie entre los soportes y los escaparates.
+- Las 227 plazas dibujadas y los 84 vehículos estacionados entre el paseo y el Clot mantienen libres los dos viales y los pasos. La señalización y la ocupación son una aproximación visual. El mural frente al teatro y el de La Pimienta se han dibujado para el juego.
+- El informe de cobertura se genera junto al catálogo. Cuenta como uno cada comercio con dos puertas y agrupa variantes de una misma dirección. La cifra se refiere a esta selección de locales.
+- Pasan las 378 pruebas, las repeticiones de conducción y la verificación de los 440 sectores. La guía incluye 918 destinos. Se han verificado las 48 imágenes y los enlaces de las 24 comparaciones sin conexión.
 
 ## Iteración 31 · Las dos aceras de Sant Tomàs · 15 de diciembre de 2026
 

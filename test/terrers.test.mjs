@@ -164,12 +164,13 @@ test('Las setenta y cinco llegadas dejan libres la cámara, la franja peatonal y
 test('Las marquesinas, la pérgola y los comercios se dibujan sin coordenadas inválidas',t=>{
  const scene=new Scene(),signs=[],road=new Surface(),lights=[],trees=[]
  const plant=(...args)=>trees.push(args)
- const ctx={fillRect(){},fillText(value){signs.push(value)}}
+ const ctx={fillRect(){},fillText(value){signs.push(value)},save(){},restore(){},translate(){},scale(){},
+   beginPath(){},closePath(){},stroke(){},fill(){},lineTo(){},moveTo(){},arc(){},ellipse(){},bezierCurveTo(){}}
  globalThis.document={createElement:()=>({getContext:()=>ctx})}
  t.after(()=>delete globalThis.document)
  terrersView({scene,map,height:street.height,lights,palm:plant,pine:plant,plants:{Seto:box},
     props:{Banco:box,Papelera:box,Bolardo:box},asphalt:road,paint:road,elevated:road,paving:road})
- for(const name of ['ELS TERRERS','Les Barraques','Palmeral','Fondo','Heliòpolis','Vigilància'])assert.ok(signs.includes(name))
+ for(const name of ['ELS TERRERS','Les Barraques','Palmeral','Fondo','Heliòpolis','Vigilància','la pimienta','rosa'])assert.ok(signs.includes(name))
  assert.ok(road.p.length&&road.p.every(Number.isFinite))
  for(const points of [trees,lights])assert.ok(points.length&&points.every(p=>p.slice(0,3).every(Number.isFinite)))
  for(const m of scene.children){

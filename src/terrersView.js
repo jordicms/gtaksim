@@ -11,6 +11,7 @@ import {sportView} from './sportView.js'
 import {hotelView} from './hotelView.js'
 import {hotelGardens} from './hotelGardens.js'
 import {eurosolView} from './eurosolView.js'
+import {bayerView} from './bayerView.js'
 import {tomasView} from './tomasView.js'
 import {pinarView} from './pinarView.js'
 import {nordView} from './nordView.js'
@@ -162,6 +163,8 @@ export function terrersView(view){
    hotelGardens(courtyard)
    hotelView(courtyard)
  }
+ const bayer=(map.street||map.inland)?.bayer
+ if(bayer)bayerView({...frame,plan:bayer})
  const tomas=(map.street||map.inland)?.tomas
  if(tomas)tomasView({...frame,plan:tomas})
  const pinar=(map.street||map.inland)?.pinar

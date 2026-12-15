@@ -208,7 +208,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 176, 166, 181 y 14 destinos. El [directorio de los 537 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 175, 166, 182 y 14 destinos. El [directorio de los 537 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -217,7 +217,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Zona | Puntos para comparar desde la acera |
 |---|---|
 | Els Dolors y la plaça de l’Estació | [Red Burger](https://jordicms.github.io/gtaksim/index.html?vista=local-red-burger), [La Montgarri](https://jordicms.github.io/gtaksim/index.html?vista=local-la-piccolina) |
-| Bayer | [Casal Jove](https://jordicms.github.io/gtaksim/index.html?vista=local-casal-jove), [Villa Juana](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-juana), [Paquita](https://jordicms.github.io/gtaksim/index.html?vista=local-paquita-baier-59) |
+| Bayer | [Casal Jove](https://jordicms.github.io/gtaksim/index.html?vista=local-casal-jove), [Villa Juana](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-juana), [El Patio de la Masía](https://jordicms.github.io/gtaksim/index.html?vista=local-el-patio-de-la-masia) |
 | Sant Tomàs del 6 al 49 | [Taste of India](https://jordicms.github.io/gtaksim/index.html?vista=local-taste-of-india), [La Cullereta](https://jordicms.github.io/gtaksim/index.html?vista=local-la-cullereta), [Asoko](https://jordicms.github.io/gtaksim/index.html?vista=local-asoko), [AVI](https://jordicms.github.io/gtaksim/index.html?vista=local-avi) |
 | Sant Tomàs del 83 al 124 | [Farmacia](https://jordicms.github.io/gtaksim/index.html?vista=local-farmacia-alfredo-garcia), [Flora i Fauna](https://jordicms.github.io/gtaksim/index.html?vista=local-flora-i-fauna), [Montesol](https://jordicms.github.io/gtaksim/index.html?vista=local-montesol), [Amori e Sapori](https://jordicms.github.io/gtaksim/index.html?vista=local-amori-e-sapori) |
 | Sant Tomàs y La Pau | [Mamma Luisa](https://jordicms.github.io/gtaksim/index.html?vista=local-mamma-luisa), [La Manduca](https://jordicms.github.io/gtaksim/index.html?vista=local-la-manduca), [Cajamar](https://jordicms.github.io/gtaksim/index.html?vista=local-cajamar), [Vin Up](https://jordicms.github.io/gtaksim/index.html?vista=local-vin-up) |
@@ -233,9 +233,17 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 339 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 291 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 382 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 338 alzados a medida. De los otros destinos, 197 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Bayer, La Pau y Els Dolors
+
+En **J → Centro** elige **La Pimienta desde la alameda**. El mural de puntos marca la entrada del paseo. **La puerta trasera del 41** te lleva al mismo restaurante por Bayer, junto a Villa Juana. Puedes recorrer el paso entre las pérgolas y las puertas, o cruzar hacia el aparcamiento por **El paso de Correus**. **El mural frente al teatro** muestra la valla de la obra desde la plaza. Continúa por **La esquina de El Mejillón**, **Los lunares de Lola** y **Las flores de La Dispensa**.
+
+El tramo suma 39 vistas y 47 fachadas comerciales dibujadas a medida. Las [notas del catálogo](COMERCIOS.md#bayer-la-pau-y-els-dolors) identifican las fuentes, las referencias históricas y los cambios de nombre. El dibujo de la valla es una interpretación propia. Los toldos, las plazas de aparcamiento y la distribución de los coches son aproximados.
+
+En la entrega local, abre **Brisa-Bayer.html** para arrastrar el separador entre las dos versiones en 24 escenas, cuatro en Eco. Para repetir la comparación, prepara una copia de `3c5ea50` con las vistas y las llegadas actuales. Copia `src/trips.js`, `src/tripSearch.js` y `src/shopRoutes.js` a su carpeta `src`. En esa copia, haz que solo `shopRoutes.js` lea el catálogo nuevo desde un segundo JSON en `data`. Mantén el catálogo original para dibujar los edificios. Compila las dos ediciones con `npm run build` y ejecuta en la nueva `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/bayer Brisa-Bayer.html bayer`.
 
 ### Las dos aceras de Sant Tomàs
 
@@ -352,7 +360,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **879 destinos**. En **Todos** aparecen las 276 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **918 destinos**. En **Todos** aparecen las 315 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -429,6 +437,45 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=centro) | En coche, junto al comercio local |
 | ↗ | [Plaça de la Constitució](https://jordicms.github.io/gtaksim/index.html?vista=plaza) | A pie, entre las palmeras frente a la iglesia |
 | ↗ | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=bayer) | A pie, junto a la pérgola |
+| ↗ | [Los plátanos de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=arboles-del-paseo) | A pie · El doble globo de las farolas, la primera línea de mesas y el ladrillo de Also |
+| ↗ | [El sol de Also](https://jordicms.github.io/gtaksim/index.html?vista=sol-de-also) | A pie · La terraza junto al bajo de ladrillo y las casas del paseo |
+| ↗ | [Las copas de los plátanos](https://jordicms.github.io/gtaksim/index.html?vista=bancos-y-copas) | A pie · La fila de farolas de dos globos y la terraza de Also |
+| ↗ | [Bajo las lonas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=bajo-las-lonas) | A pie · Pasillo desde los ventanales del restaurante hacia la calle de la Mar |
+| ↗ | [El café del paseo](https://jordicms.github.io/gtaksim/index.html?vista=mesas-velvet) | A pie · Las sillas granates y las mesas negras de Velvet junto a los árboles |
+| ↗ | [Alameda y la calle de la Mar](https://jordicms.github.io/gtaksim/index.html?vista=alameda-y-mar) | A pie · El paso entre las dos hileras de casas junto al 55 |
+| ↗ | [Las rejas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=seguros-del-paseo) | A pie · Entre la oficina de seguros y el bajo con portón |
+| ↗ | [El mural de la Pimienta](https://jordicms.github.io/gtaksim/index.html?vista=mural-pimienta) | A pie · El balcón oscuro sobre la entrada de piedra del 41 |
+| ↗ | [Las sillas verde agua](https://jordicms.github.io/gtaksim/index.html?vista=sillas-verde-agua) | A pie · Las mesas bajo los toldos de La Pimienta Rosa a mediodía |
+| ↗ | [La Pimienta desde la alameda](https://jordicms.github.io/gtaksim/index.html?vista=desde-la-alameda) | A pie · La lona clara, el mural y el balcón entre los árboles de la acera |
+| ↗ | [La terraza del Mesón Estafeta](https://jordicms.github.io/gtaksim/index.html?vista=estafeta-paseo) | A pie · Bajo el toldo tostado, con las mesas junto a la puerta del 35 |
+| ↗ | [Pérgolas del paseo](https://jordicms.github.io/gtaksim/index.html?vista=pergolas-del-paseo) | A pie · La arboleda, las jardineras y las lonas junto a Rebost y Estafeta |
+| ↗ | [De Rebost a Correus](https://jordicms.github.io/gtaksim/index.html?vista=rebost-arboles) | A pie · El paseo entre los plátanos y las casas bajas de los impares |
+| ↗ | [Del Clot al paseo](https://jordicms.github.io/gtaksim/index.html?vista=aparcamiento-perez-bayer) | A pie · Las plazas de aparcamiento y la hilera de terrazas con el Desert al fondo |
+| ↗ | [El paso de Correus](https://jordicms.github.io/gtaksim/index.html?vista=paso-de-correus) | A pie · El cruce peatonal entre el aparcamiento y los restaurantes del paseo |
+| ↗ | [Los balcones de Bayer](https://jordicms.github.io/gtaksim/index.html?vista=balcon-ciento) | A pie · Plantas bajo la barandilla y molduras claras sobre Ciento 2 |
+| ↗ | [La banderola de la Masía](https://jordicms.github.io/gtaksim/index.html?vista=banderola-masia) | A pie · Del cruce de Correus a la casa de las rejas en arco |
+| ↗ | [La puerta trasera del 41](https://jordicms.github.io/gtaksim/index.html?vista=pimienta-bayer) | A pie · El rótulo de la Pimienta Rosa junto a Villa Juana |
+| ↗ | [El escaparate rosa del 49](https://jordicms.github.io/gtaksim/index.html?vista=rosa-taina) | A pie · Dulcemelo junto al antiguo local de Viatges Taina |
+| ↗ | [Prensa y pan por la mañana](https://jordicms.github.io/gtaksim/index.html?vista=prensa-y-pan) | A pie · Las revistas del quiosco de Adela junto al obrador de José María |
+| ↗ | [Privato y Mare Nostrum](https://jordicms.github.io/gtaksim/index.html?vista=dos-escaparates) | A pie · Las vitrinas de ropa y la placa perpendicular de la gestoría |
+| ↗ | [El mural frente al teatro](https://jordicms.github.io/gtaksim/index.html?vista=muro-comercio) | A pie · Figuras de color sobre la valla de la obra en la calle Bayer |
+| ↗ | [Las flores del mural](https://jordicms.github.io/gtaksim/index.html?vista=muro-flor) | A pie · Las figuras de la valla desde la plaza de la Constitución |
+| ↗ | [Bonita Mía y Denny’s](https://jordicms.github.io/gtaksim/index.html?vista=vitrinas-bayer) | A pie · El escaparate verde junto al toldo negro y la placa amarilla del bar |
+| ↗ | [Los taburetes azules](https://jordicms.github.io/gtaksim/index.html?vista=taburetes-campanar) | A pie · La barra de El Campanar y las tiendas al fondo de Bayer |
+| ↗ | [La esquina de El Mejillón](https://jordicms.github.io/gtaksim/index.html?vista=chaflan-mejillon) | A pie · La segunda fachada y la banderola, en el cruce de La Pau con Bayer |
+| ↗ | [La Pau desde Clementina](https://jordicms.github.io/gtaksim/index.html?vista=de-clementina-al-bar) | A pie · Árboles de copa recortada entre las tiendas y las tascas |
+| ↗ | [Los faroles de La Guindilla](https://jordicms.github.io/gtaksim/index.html?vista=faroles-guindilla) | A pie · Baldosa blanca, molduras de hierro y un paso abierto entre los taburetes |
+| ↗ | [Las olas de la pescadería](https://jordicms.github.io/gtaksim/index.html?vista=barra-azul) | A pie · La pizarra en la acera y la hilera de mesas de madera |
+| ↗ | [Las tascas de los pares](https://jordicms.github.io/gtaksim/index.html?vista=pares-de-la-pau) | A pie · Los ventanales oscuros y los carteles marfil del 24 y el 26 |
+| ↗ | [Los lunares de Lola](https://jordicms.github.io/gtaksim/index.html?vista=lunares-lola) | A pie · La puerta del 13 y la pizarra junto al árbol |
+| ↗ | [El paso del hotel Solea](https://jordicms.github.io/gtaksim/index.html?vista=solea-dolors) | A pie · La fachada de los postigos azules junto a la banda de piedra |
+| ↗ | [Las flores de La Dispensa](https://jordicms.github.io/gtaksim/index.html?vista=las-flores-del-vino) | A pie · Flores sobre las botellas, junto a la pared de baldosa de La Niña |
+| ↗ | [Las mesas de la placeta](https://jordicms.github.io/gtaksim/index.html?vista=entrada-dolors) | A pie · Las dos hileras de mesas junto a los bancos de la plaza |
+| ↗ | [La puerta del 29](https://jordicms.github.io/gtaksim/index.html?vista=la-puerta-del-29) | A pie · Reja clara sobre el zócalo azul de la casa de Susana |
+| ↗ | [El horno de Els Dolors](https://jordicms.github.io/gtaksim/index.html?vista=trigo-en-dolors) | A pie · El cesto de pan junto a la puerta de Homo Panis |
+| ↗ | [De Lerele a Monxo’s](https://jordicms.github.io/gtaksim/index.html?vista=tasca-lerele) | A pie · La esquina de la tasca y las tiendas de las dos aceras |
+| ↗ | [El marco lima del gimnasio](https://jordicms.github.io/gtaksim/index.html?vista=gimnasio-dolors) | A pie · El rótulo de Beni Sport entre las fachadas de ladrillo |
+| ↗ | [Los ventanales del 142](https://jordicms.github.io/gtaksim/index.html?vista=ventanas-dolors) | A pie · Del escaparate de Adara a la entrada de Paola Sánchez |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

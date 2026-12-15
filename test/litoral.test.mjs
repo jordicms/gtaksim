@@ -7,6 +7,27 @@ import {litoral,crowd,vehicles} from '../src/litoral.js'
 
 const raw=readFileSync('assets/Litoral.glb')
 const models=await litoral(Uint8Array.from(raw).buffer)
+test('Los comensales dejan la mochila al sentarse y cada postura mantiene la misma articulación',()=>{
+ const walking=models.part('AlexTorso'),seated=models.part('AlexSentado')
+ assert.ok(seated.offset.equals(walking.offset))
+ for(const m of [walking,seated])m.geometry.computeBoundingBox()
+ assert.ok(walking.geometry.boundingBox.max.z>.29)
+ assert.ok(seated.geometry.boundingBox.max.z<.15)
+ assert.ok(seated.geometry.boundingBox.max.y>.6)
+ assert.equal(seated.geometry.attributes.position.count,196)
+ const {state,draw,mesh,matrix}=fixture()
+ const actor={p:[1,0],origin:[1,0],type:'diner',a:0,seed:.3,v:0,sitting:.85}
+ state.people=[actor]
+ draw()
+ assert.equal(mesh('AlexTorso').count,0)
+ const hip=matrix('AlexSentado').elements[13]
+ assert.ok(hip>.85&&hip<.9)
+ state.people=[{...actor,type:'local'}]
+ draw()
+ assert.equal(mesh('AlexSentado').count,0)
+ matrix('AlexTorso')
+})
+
 function fixture(height=()=>0){
  const scene=new Scene(), render=crowd(scene,height,models)
  const car={p:[0,-4],seed:.14,v:6,a:0,travelled:0}

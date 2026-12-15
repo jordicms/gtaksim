@@ -24,14 +24,16 @@ export function gardenPlan(sites,obstacles,zone){
    }
    return {area,element,palm,hedge,sun}
  }
- function meal(venue,origin,x,z,y,palette){
+ function meal(venue,origin,x,z,y,palette,high=false){
    const q=offset(origin,x,z),i=dining.length
-   dining.push({venue,origin,x,z,y,palette,q})
+   const sitting=y+(high?.767:.51)
+   const width=high?.496:1.04
+   dining.push({venue,origin,x,z,y,palette,q,high,width})
    // A table on the deck must not block the walkway beneath.
-   if(y<1)obstacles.push({p:footprint(q,1.04,2.067),[zone]:'table'})
-   if(i%3!==1)join(venue,origin,q,y+.51,.747,9.23,12.09,false,i%4===0?-1:0)
-   if(i%5!==2)join(venue,origin,q,y+.51,.747,12.49,16.28)
-   if(i%3!==0)join(venue,origin,q,y+.51,.747,19.74,23.21)
+   if(y<1)obstacles.push({p:footprint(q,width,2.067),[zone]:'table'})
+   if(i%3!==1)join(venue,origin,q,sitting,.747,9.23,12.09,false,i%4===0?-1:0)
+   if(i%5!==2)join(venue,origin,q,sitting,.747,12.49,16.28)
+   if(i%3!==0)join(venue,origin,q,sitting,.747,19.74,23.21)
  }
  return {focus,meal,props,dining,shades,areas,guests}
 }

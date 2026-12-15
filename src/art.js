@@ -95,6 +95,16 @@ export class Surface{
     mesh.receiveShadow=true;mesh.castShadow=cast;scene.add(mesh);return mesh
   }
 }
+// Painted walls use the same light and shadows as their neighbours. A single
+// sheet keeps the brush strokes readable without adding hundreds of objects.
+export function painting(scene,draw,[x,z,angle],y,w,h,pixels){
+  const map=texture(draw,pixels,Math.max(96,Math.round(pixels*h/w)))
+  map.wrapS=map.wrapT=T.ClampToEdgeWrapping
+  const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map}))
+  mesh.position.set(x,y,z);mesh.rotation.y=angle
+  mesh.receiveShadow=true
+  scene.add(mesh)
+}
 export function label(scene,value,x,y,z,angle,w,h,bg='#15474a',fg='#ffffff'){
   const map=texture((c,a,b)=>{
     c.fillStyle=bg;c.fillRect(0,0,a,b);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle'

@@ -1,3 +1,4 @@
+import {bayerTrim} from './bayerShops.js'
 import {tomasTrim} from './tomasShops.js'
 import {pinarTrim} from './pinarShops.js'
 import {nordTrim} from './nordShops.js'
@@ -9,7 +10,7 @@ import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,bayerShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -29,7 +30,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(tomasShops.includes(id)){
+ if(bayerShops.includes(id)){
+   bayerTrim(store,blockAt,depth,width,h)
+ }else if(tomasShops.includes(id)){
    tomasTrim(store,blockAt,depth,width,h)
  }else if(pinarShops.includes(id)){
    pinarTrim(store,blockAt,depth,width,h)

@@ -15,6 +15,9 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'also-restaurant':.417,'velvet-coffee':.319,'alameda-55':.36,'la-pimienta-rosa':.454,
+ 'meson-estafeta':.562,'rebost-dels-roures':.531,'el-patio-de-la-masia':.114,
+ 'taberna-la-nina':.28,'la-dispensa':.236,'la-guindilla':.078,'el-mejillon':.119,
  'la-reserva-benicassim':.496,'jose-maria-sant-tomas-103':.264,'los-jijonencos-sant-tomas-88':.216,
  'el-sol-sant-tomas-60':.064,'el-charquito':.559,'mogano':.495,'taj-mahal':.286,'pons':.548,'carniceria-26':.363,
  'ta-casa':.187,'cajamar':.131,'aedas-homes':.138,'santa-lucia':.398,
@@ -26,6 +29,9 @@ const elevation={
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
 const visitingHour={
+ 'also-restaurant':802,'alameda-55':816,'la-pimienta-rosa':786,'meson-estafeta':795,'rebost-dels-roures':800,
+ 'taberna-la-nina':843,'la-dispensa':864,'la-guindilla':826,'el-mejillon':809,'denny-s-bar':819,
+ 'el-campanar':772,'la-pescaderia':824,'lola':835,'ernesto':811,'la-favorita':805,'monxo-s-burger':786,
  'madre-superiora':628,'jose-maria-sant-tomas-103':633,'los-jijonencos-sant-tomas-88':809,'sweet-tasty':664,
  'mogano':784,'el-charquito':799,'mamma-luisa':858,'minis':684,'la-reserva-benicassim':802,'taj-mahal':841,'pons':783,'restaurante-asiatico':789,
  'ricas-paellas':813,'selma-junior':804,pinarlandia:803,'pizzeria-pinarlandia':645,'la-clandestina':1215,'meson-del-pollo':788,'bierzo-galicia':843,'restaurante-bonterra':797,jimena:809,'jota-s':815,'gelats-villa-maria':939,'terraza-voramar':798,'club-palasiet':800,'villa-sofia':777,'restaurante-azahar':796,'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}

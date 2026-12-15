@@ -2,6 +2,7 @@ import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,openCourt,serraWings} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
+import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {pinarFinish} from './pinarFinish.js'
 import {nordFinish} from './nordFinish.js'
@@ -151,10 +152,11 @@ export function recipe(group,cx,cz,height,edge,survey){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
      block.foot=block.base;block.overhang=true
-     if(tomasFinish(b))block.hotel=tomasFinish(b)
+     const finishes=tomasFinish(b)||bayerFinish(b)
+     if(finishes)block.hotel=finishes
      return block
    }
-   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)
+   const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)
    if(hotel){
      block.hotel=hotel
      block.h=Math.max(h,hotel.minimum||0)
