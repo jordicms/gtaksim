@@ -15,6 +15,9 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'la-reserva-benicassim':.496,'jose-maria-sant-tomas-103':.264,'los-jijonencos-sant-tomas-88':.216,
+ 'el-sol-sant-tomas-60':.064,'el-charquito':.559,'mogano':.495,'taj-mahal':.286,'pons':.548,'carniceria-26':.363,
+ 'ta-casa':.187,'cajamar':.131,'aedas-homes':.138,'santa-lucia':.398,
  'hotel-vista-alegre':.697,'selma-junior':.411,'finca-los-pinos':.089,'mercadona-av-de-barcelona':.077,'azalea':.138,
  'consultorio-vilamar':.18,'farmacia-irene-edo':.107,'burger-king':.19,'super-princi':.042,
  'servigroup-trinimar':.895,'farmacia-azulmar':.51,'coaliment':.31,'camping-florida':.333,'tele-y-salva':.264,
@@ -22,7 +25,10 @@ const elevation={
  'consum-gimeno-tomas':.28,'mas-dels-frares':.273,'lopera':.32,'serviverd':.518
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
-const visitingHour={'ricas-paellas':813,'selma-junior':804,pinarlandia:803,'pizzeria-pinarlandia':645,'la-clandestina':1215,'meson-del-pollo':788,'bierzo-galicia':843,'restaurante-bonterra':797,jimena:809,'jota-s':815,'gelats-villa-maria':939,'terraza-voramar':798,'club-palasiet':800,'villa-sofia':777,'restaurante-azahar':796,'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
+const visitingHour={
+ 'madre-superiora':628,'jose-maria-sant-tomas-103':633,'los-jijonencos-sant-tomas-88':809,'sweet-tasty':664,
+ 'mogano':784,'el-charquito':799,'mamma-luisa':858,'minis':684,'la-reserva-benicassim':802,'taj-mahal':841,'pons':783,'restaurante-asiatico':789,
+ 'ricas-paellas':813,'selma-junior':804,pinarlandia:803,'pizzeria-pinarlandia':645,'la-clandestina':1215,'meson-del-pollo':788,'bierzo-galicia':843,'restaurante-bonterra':797,jimena:809,'jota-s':815,'gelats-villa-maria':939,'terraza-voramar':798,'club-palasiet':800,'villa-sofia':777,'restaurante-azahar':796,'pizzeria-l-etrusquino':814,'maui-sup-surf':672,'lucuma-beach':792,'casa-sergio':818,'hula-hula-bar':1190,'tele-y-salva':811,'servigroup-trinimar':760,'les-barraques':804,'forn-garcia':593,'lopera':1036}
 export const commerce=catalog.map(row=>{
  const {id,name,sign,walk,point,look,address,trade}=row
  return {id:'local-'+id,name,walk,point,look,lift:arcadeDoors.has(id)?-.51:elevation[id],time:trade==='pub'?1255:visitingHour[id]??672,shop:row,group:shopGroup(trade),

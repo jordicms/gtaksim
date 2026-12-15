@@ -4,6 +4,10 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // Oriel windows on Sant Tomàs, above the shops and the corner doors.
+ '-966.3,-421/-964.9,-423.3','-964.6,-423.9/-963.1,-426.3','-962.7,-427.1/-960.5,-430.7','-960.1,-431.4/-959,-433.3',
+ '-988.9,-405.2/-989.6,-408.8','-989.9,-410.5/-992.1,-412','-953.4,-283.3/-954.1,-283.3',
+ '-974.6,-116.7/-975.3,-116.8','-974.9,-121.7/-974.3,-130.6','-975.1,-119.5/-974.9,-121.7',
  '-915.4,-401.1/-916,-401.1','-892.3,-408.5/-892.4,-409.4','-875.5,-415.1/-875.3,-413.4', // la Mar
  '-1143.8,209.3/-1143.8,210.3','-1154.5,209.3/-1154.5,210.3', // carrer del Desert
  '-901,-79.7/-901.6,-79.8','-900.4,-86.7/-901,-86.8', // Estatut
@@ -67,7 +71,7 @@ export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
  // Three volumes in Correus start at the same corner. Check the edge.
- return x> -1155&&x< -869&&z> -416&&z<339&&projections.has(b.p[0]+'/'+b.p[1])
+ return x> -1155&&x< -869&&z> -434&&z<339&&projections.has(b.p[0]+'/'+b.p[1])
 }
 const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
 const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',

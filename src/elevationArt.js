@@ -1,3 +1,4 @@
+import {tomasElevation} from './tomasShops.js'
 import {pinarElevation} from './pinarShops.js'
 import {nordElevation} from './nordShops.js'
 import {plazaElevation} from './plazaShops.js'
@@ -8,7 +9,7 @@ import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,tomasSides} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -59,7 +60,9 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(pinarShops.includes(id)){
+ if(tomasShops.includes(id)||Object.hasOwn(tomasSides,id)){
+   tomasElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
+ }else if(pinarShops.includes(id)){
    pinarElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(nordShops.includes(id)){
    nordElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

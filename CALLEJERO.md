@@ -13,7 +13,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 185 | 1 | 2 |
 | [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 23 | 242 | 4 | 2 |
 | [Carrer Ramón Muntaner](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-ramon-muntaner) | 9 | 44 | 0 | 3 |
-| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 127 | 689 | 74 | 7 |
+| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
 | [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 23 | 173 | 5 | 1 |
@@ -31,7 +31,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 30 | 187 | 3 | 2 |
 | [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 41 | 266 | 3 | 2 |
 | [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
-| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 47 | 319 | 11 | 4 |
+| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 48 | 322 | 9 | 4 |
 | [Carrer de Teresa Tárrega García](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-teresa-tarrega-garcia) | 1 | 5 | 0 | 1 |
 | [Carrer de Terramar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-terramar) | 28 | 142 | 0 | 2 |
 | [Carrer de Tirant lo Blanc](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-tirant-lo-blanc) | 7 | 45 | 0 | 2 |

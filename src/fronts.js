@@ -84,7 +84,7 @@ function layout(front,length,h){
  const entrance=seed%2?0:bays-1
  const detail={mint:[1,'#faf9ef'],ruby:[1,'#ffe9d0'],terra:[1,'#f1bd9b'],clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
  const upper=detail?.[0]??(['agueda','comba','promenade'].includes(kind)?2+seed%2:kind==='cross'?seed%3:seed%4)
- const tint=detail?.[1]??plaster[seed%(kind==='agueda'?5:plaster.length)]
+ const tint=front.tint??detail?.[1]??plaster[seed%(kind==='agueda'?5:plaster.length)]
  return {levels,bays,home,entrance,upper,tint}
 }
 // Sample each ground-floor bay separately on a slope. The shop windows

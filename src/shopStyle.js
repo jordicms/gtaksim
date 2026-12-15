@@ -56,6 +56,22 @@ export const eurosolShops=['el-punto','local-souvenirs','tacos-3-mexicanos','orc
 export const hotelShops=['forn-garcia','farmacia-m-luz-guimera','lopera','art-on-you',
  'hotel-montreal','les-barraques','hotel-bersoca','consum-gimeno-tomas','intelier-orange',
  'dinamedia','serviverd','mas-dels-frares','gorilla-box-benicassim']
+export const tomasShops=[
+ 'hostal-beni','yoga-beyond','gina-peluqueria','madre-superiora',
+ 'beninatura','pata-de-elefante','carmona','larbequina-alimentacio',
+ 'benicassim-consultors','la-boutique','merca-euro-sant-tomas','banco-sabadell',
+ 'bbva','banco-santander','telamarinera','jose-maria-sant-tomas-103',
+ 'fotoestudi-marti','los-jijonencos-sant-tomas-88','femavi','sweet-tasty',
+ 'oro-benicasim','orange','futur-cas','fundacion-pintor-joan-simo',
+ 'mogano','caixabank','mamma-luisa','el-sol-sant-tomas-60',
+ 'ta-casa','decor-y-reformas','clinica-aparici','la-reserva-benicassim',
+ 'cajamar','opticaudio','mone-co','minis',
+ 'lagarto-lagarto','taj-mahal','pons','restaurante-asiatico',
+ 'isabel','chalco','isabel-sant-tomas-19','ferreteria-isabel',
+ 'coral','el-charquito','amsale','marhhe',
+ 'guringure','marvic','druni-sant-tomas','carniceria-26',
+ 'melchor-zapata','aedas-homes','santa-lucia'
+]
 export const pinarShops=[
  'ricas-paellas','farmacia-irene-edo','iplg','hotel-vista-alegre',
  'selma-junior','lavalu','angelo-bisbe-serra','entre-sol-y-luna',
@@ -85,10 +101,12 @@ export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-c
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
-export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
+export const tomasSides={'mamma-side':'mamma-luisa','bazar-side':'merca-euro-sant-tomas',
+ 'sabadell-side':'banco-sabadell','seguros-side':'santa-lucia','charquito-side':'el-charquito'}
+export const artwork=[...elevations,...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to
 // twelve larger originals is maintained by shopFocus near the player.
@@ -382,7 +400,7 @@ export function design(item,number,count){
  const service=['oficina','estudio','foto','veterinaria','servicio','clinica','academia','tecnologia','motor','banco','farmacia'].includes(trade)
  const [scheme,shade,type,house]=tailored[id]||[]
  const palette=colors[scheme||list[seed%list.length]]
- const awning=pinarShops.includes(id)?'none':shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
+ const awning=tomasShops.includes(id)||pinarShops.includes(id)?'none':shade||(service||seed%5===1?'none':['solid','stripe','linen'][seed%3])
  const font=type||(service?'sans':['caps','serif','thin','sans','lower'][Math.floor(seed/4)%5])
  return {id,number,count,seed,trade,palette,awning,font,house,elevation:elevations.indexOf(id)}
 }

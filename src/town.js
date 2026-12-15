@@ -84,6 +84,8 @@ export function townPlan(map,obstacles,parked){
        const p=pos(t,k*(edge+margin))
        if(!clear(p,gap)||fixtures.some(o=>dist(o.p,p)<Math.max(.94,gap+o.gap)))return
        if(kind==='estacio'&&k<0&&p[1]> -42&&p[1]<11)return
+       // The alternating stone bench is part of the Melchor Zapata forecourt.
+       if(kind==='tomas'&&type==='bench'&&dist(p,[-996.33,-20.57])<1.04)return
        fixtures.push({type,p,kind,k,yaw,gap})
        const size=type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})

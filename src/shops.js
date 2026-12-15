@@ -1,5 +1,6 @@
 import catalog from '../data/locales.json' with {type:'json'}
 import {dist} from './geo.js'
+import {tomasFinish} from './tomasFinish.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
 import {artwork,catalogueStyles,upperShops,eurosolShops,plazaShops} from './shopStyle.js'
@@ -36,10 +37,32 @@ export function retailBlocks(map,solid,labels=[]){
    attach(row.wall,style)
    // Continue the dark surround around the clipped corner of the ice
    // cream shop. The door and the full-width lettering face Sant Tomàs.
+   const wing=(bi,i,panel,w,reach=.38)=>{
+     const p=buildings[bi].p
+     const width=w??dist(p[i],p[(i+1)%p.length])
+     const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
+     attach([bi,i,-1,0,width,reach],{...style,...sub,tables:undefined},true)
+   }
    if(row.id==='mamma-luisa'){
      const [block]=row.wall
-     attach([block,4,-1,0,2.1,0],style,true)
-     attach([block,3,-1,0,6.98,.56],style,true)
+     wing(block,4,'mamma-side',2.1,0)
+     wing(block,3,'mamma-side',6.98,.56)
+   }else if(row.id==='santa-lucia'){
+     wing(21871,3,'seguros-side')
+   }else if(row.id==='fotoestudi-marti'){
+     // The studio still has lettering on the old window next to
+     // Los Jijonencos, across the street from the listed shop.
+     wing(21410,0)
+   }else if(row.id==='banco-sabadell'){
+     const p=buildings[21711].p
+     const other=catalog.find(t=>t.id==='bbva')
+     const end=dist(p[7],p[0])
+     attach([21711,7,-1,other.wall[4]+.01,end,.3],
+       {...style,panel:'sabadell-side',elevation:artwork.indexOf('sabadell-side')},true)
+   }else if(row.id==='merca-euro-sant-tomas'){
+     wing(21716,44,'bazar-side',undefined,1.26)
+   }else if(row.id==='el-charquito'){
+     wing(20074,5,'charquito-side')
    }else if(row.id==='casa-vicente'||row.id==='neutral'){
      const side=row.id==='casa-vicente'
      const bi=side?21248:row.wall[0],p=buildings[bi].p
@@ -52,6 +75,15 @@ export function retailBlocks(map,solid,labels=[]){
      for(const i of clinic?[16,17,18,19,20,21,22]:[8]){
        attach([block,i,-1,0,dist(p[i],p[i+1]),clinic?.14:.47],flank,true)
      }
+   }
+ }
+ // Use the same render and joinery on both faces of a corner, even if
+ // the upper projecting bay sits on a separate cadastral footprint.
+ for(const [b,faces] of fronts){
+   const finish=tomasFinish(b)
+   if(finish)for(const face of Object.values(faces)){
+     face.tint=finish.body
+     face.house=finish.house||face.house
    }
  }
  return {fronts,buildings,labels}

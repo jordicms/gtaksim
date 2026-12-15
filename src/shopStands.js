@@ -7,7 +7,13 @@ import {move,yaw,segment} from './geo.js'
 // Surveying splits some straight shopfronts into slivers. Join those runs
 // in the shop layout and rendering only, keeping the surveyed polygon intact
 // for navigation. Each list gives the original corner indices to retain.
+// At 9 and 101 the first vertex is in the middle of the shopfront.
+// Shift the ring to its first corner before joining the short edges.
+const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ [22632,[25,0,13]],
+ [20071,[18,15,18]],[20582,[6,1,4]],[20597,[14,1,3]],[20679,[14,2,12]],
+ [21278,[9,0,4]],[21387,[12,3,10]],[21464,[8,3,8]],[21980,[19,9,13,19]],
  [18382,[18,12,14]],[18383,[8,3,5]],[19869,[8,0,5]],[19873,[15,0,5]],
  [20859,[6,1,4]],[21203,[6,2,5]],[21244,[6,2,5]],[21248,[16,6,10]],[21258,[8,4,8]],
  [17712,[24,5,8,9,13,15,18]],[17750,[17,15,17]],[17760,[62,4,15]],
@@ -21,7 +27,8 @@ export function facadeBuilding(b,index){
  }
  const span=runs.get(index)
  if(!span||!b)return b
- const {p}=b,[count,first]=span
+ const p=startAtCorner.has(index)?b.p.slice(1).concat([b.p[0]]):b.p
+ const [count,first]=span
  if(p.length!==count)return b
  const next=p.slice(0,first+1)
  for(let i=2;i<span.length;i++){

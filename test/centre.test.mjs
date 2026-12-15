@@ -112,7 +112,7 @@ test('Los frentes respetan los pisos, miran a la calle y no atraviesan la manzan
    }
  }
  // Two edges formerly counted on Bayer now form the custom theatre.
- assert.deepEqual(totals,{tomas:125,bayer:79,agueda:47,comba:27,lane:1010,avenue:139,promenade:66,cross:67})
+ assert.deepEqual(totals,{tomas:127,bayer:79,agueda:48,comba:27,lane:1010,avenue:139,promenade:66,cross:67})
  assert.equal(spec.group.flatMap(b=>Object.values(b.fronts)).filter(f=>f.style==='school').length,8)
 })
 test('Faroles, árboles y estacionamiento respetan los ejes, las esquinas y los pasos',()=>{

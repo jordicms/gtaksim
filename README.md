@@ -208,7 +208,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 177, 165, 178 y 14 destinos. El [directorio de los 534 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 176, 166, 181 y 14 destinos. El [directorio de los 537 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -233,9 +233,17 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 294 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 236 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 339 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 291 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Las dos aceras de Sant Tomàs
+
+Abre **J → Centro → Esquina de Sant Antoni** para empezar en la acera de los pares. Sigue hacia el Hostal Beni y el 131. Tras las vitrinas de Pata de Elefante y la curva de Carmona están las dos palmeras y el banco de **Las palmeras del 119**. La aseguradora ocupa la esquina con Santa Àgueda. Más adelante la fila de negocios del 117 acaba en los dos bancos de fachadas azules.
+
+**La vitrina del estudio** y **La segunda vitrina** enseñan las dos ubicaciones del rótulo de Fotoestudi Martí. **Las mesas de Mogano** lleva al interior de la pérgola. Puedes caminar entre las mesas hacia las tiendas de la plaza. Si sigues por los números pares encontrarás **Los sombreros de El Sol**, el café de Mini’s y el friso rojo con platos de Taj Mahal. En la otra acera, detrás del banco bicolor y de la escultura de acero, está el centro cultural. En **J → Todos** prueba con **Melchor Zapata**, **Alfredo Marqués** y **Opticalia**.
+
+Hay 36 vistas nuevas en Centro y 55 comercios o servicios con dibujo propio en esta revisión. Las [notas de Sant Tomàs](COMERCIOS.md#las-dos-aceras-de-sant-tomàs) distinguen la rotulación antigua, las fichas que comparten puerta y los nombres que han cambiado desde la foto. El mobiliario y la escultura son aproximaciones. **Brisa-Sant-Tomas.html** contiene 72 comparaciones sin conexión, cuatro de ellas en Eco.
 
 ### De Vilamar a Pinarlandia
 
@@ -344,7 +352,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **840 destinos**. En **Todos** aparecen las 240 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 534 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **879 destinos**. En **Todos** aparecen las 276 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -362,6 +370,42 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | 8 | [El Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=bartolo) | En coche |
 | 9 | [Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=colegio) | En coche, en hora punta |
 | 0 | [Prueba de impactos](https://jordicms.github.io/gtaksim/?vista=impactos) | En coche, en Mohino |
+| ↗ | [Esquina de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=esquina-sant-antoni) | A pie · Los balcones del 146 y la ventana con la maqueta |
+| ↗ | [Las casas del Hostal Beni](https://jordicms.github.io/gtaksim/index.html?vista=hostal-y-calle) | A pie · Del 147 hacia las casas bajas y los toldos de Sant Tomàs |
+| ↗ | [Los tiestos de Gina](https://jordicms.github.io/gtaksim/index.html?vista=macetas-gina) | A pie · La lona rosa y los arbustos recortados de la peluquería |
+| ↗ | [Café en el 131](https://jordicms.github.io/gtaksim/index.html?vista=cafe-131) | A pie · Las mesas de Madre Superiora junto a la persiana granate |
+| ↗ | [Plata y cuero](https://jordicms.github.io/gtaksim/index.html?vista=vitrinas-123) | A pie · Las vitrinas de Pata de Elefante junto a Beninatura |
+| ↗ | [La curva de Carmona](https://jordicms.github.io/gtaksim/index.html?vista=vuelta-carmona) | A pie · El largo escaparate de la inmobiliaria se abre a la curva |
+| ↗ | [Las palmeras del 119](https://jordicms.github.io/gtaksim/index.html?vista=palmas-119) | A pie · Entre la tienda de alimentación y la oficina de seguros |
+| ↗ | [El banco de la curva](https://jordicms.github.io/gtaksim/index.html?vista=banco-119) | A pie · Los dos troncos y el acceso de la esquina |
+| ↗ | [Un bazar en el 117](https://jordicms.github.io/gtaksim/index.html?vista=chaflan-del-117) | A pie · La asesoría, el taller de arreglos y los expositores |
+| ↗ | [Los dos azules](https://jordicms.github.io/gtaksim/index.html?vista=bancos-del-115) | A pie · Sabadell y BBVA a los lados del portal |
+| ↗ | [La esquina de Santander](https://jordicms.github.io/gtaksim/index.html?vista=tela-y-banco) | A pie · El cajero del banco y la ropa a la vista en Telamarinera |
+| ↗ | [El toldo de José María](https://jordicms.github.io/gtaksim/index.html?vista=toldo-jose) | A pie · Entre la cafetería y el estudio de fotografía |
+| ↗ | [La vitrina del estudio](https://jordicms.github.io/gtaksim/index.html?vista=estudio-101) | A pie · El retrato de Martí junto al toldo rojo |
+| ↗ | [La segunda vitrina](https://jordicms.github.io/gtaksim/index.html?vista=dos-marti) | A pie · El letrero de Martí junto a la heladería de los pares |
+| ↗ | [Calzado y crepes](https://jordicms.github.io/gtaksim/index.html?vista=puestos-femavi) | A pie · Las sandalias de Femavi y las mesas de Sweet & Tasty |
+| ↗ | [Entre el oro y los pisos](https://jordicms.github.io/gtaksim/index.html?vista=paseo-inmobiliarias) | A pie · Carteles de las agencias y escaparate de compra de oro |
+| ↗ | [El portón del 87](https://jordicms.github.io/gtaksim/index.html?vista=balcon-joan) | A pie · La fundación del pintor Joan Simó entre Orange y el museo |
+| ↗ | [Las mesas de Mogano](https://jordicms.github.io/gtaksim/index.html?vista=cafe-mogano) | A pie · Bajo el techo de lona, entre los cortavientos de retícula |
+| ↗ | [El jardín de Mogano](https://jordicms.github.io/gtaksim/index.html?vista=terraza-mogano) | A pie · Setos, cortavientos y perfumería desde la plaza |
+| ↗ | [El estanco de la plaza](https://jordicms.github.io/gtaksim/index.html?vista=hacia-el-estanco) | A pie · La plaza junto a la puerta del banco y la esquina del estanco |
+| ↗ | [Helados en la plaza](https://jordicms.github.io/gtaksim/index.html?vista=mesas-mamma) | A pie · Entre las mesas de Mamma Luisa y la plaza |
+| ↗ | [Los sombreros de El Sol](https://jordicms.github.io/gtaksim/index.html?vista=sombreros-sol) | A pie · Cestas y sombreros bajo el letrero negro del 60 |
+| ↗ | [La acera del banco](https://jordicms.github.io/gtaksim/index.html?vista=acera-cajamar) | A pie · La banda turquesa se prolonga hasta Ta Casa |
+| ↗ | [Bajo el balcón del 48](https://jordicms.github.io/gtaksim/index.html?vista=balcon-48) | A pie · El frente blanco y naranja y el portal de la clínica |
+| ↗ | [La cervecería del 42](https://jordicms.github.io/gtaksim/index.html?vista=cerveza-42) | A pie · Mesas bajo la lona blanca y la sombrilla junto al balcón |
+| ↗ | [La óptica y el fotógrafo](https://jordicms.github.io/gtaksim/index.html?vista=optica-y-foto) | A pie · El rótulo de OpticAudio se encuentra con AVI en la esquina |
+| ↗ | [Un corazón en el 45](https://jordicms.github.io/gtaksim/index.html?vista=mone-lagarto) | A pie · De la esquina de Lagarto Lagarto al arco de Mone & Co |
+| ↗ | [Una mañana en Mini’s](https://jordicms.github.io/gtaksim/index.html?vista=mini-esquina) | A pie · Pizarra, fachada rosa y la mesa de la esquina |
+| ↗ | [Dos lonas en los pares](https://jordicms.github.io/gtaksim/index.html?vista=pergolas-28) | A pie · El friso de platos de Taj Mahal y las cajas de la tienda |
+| ↗ | [Las flores de Pons](https://jordicms.github.io/gtaksim/index.html?vista=macetas-pons) | A pie · La floristería y la terraza de la cafetería |
+| ↗ | [Los dos farolillos](https://jordicms.github.io/gtaksim/index.html?vista=faroles-asiatico) | A pie · Los faroles del Asiático al encenderse las luces de la calle |
+| ↗ | [Comida para llevar](https://jordicms.github.io/gtaksim/index.html?vista=arroces-isabel) | A pie · El menú de Isabel a unos pasos de la terraza de El Lipizano |
+| ↗ | [La chapa del centro cultural](https://jordicms.github.io/gtaksim/index.html?vista=cultural-y-coral) | A pie · Cortinas y decoración junto a la fachada del Melchor Zapata |
+| ↗ | [Banco y escultura](https://jordicms.github.io/gtaksim/index.html?vista=escultura-zapata) | A pie · Cinco piezas de piedra y los aros de acero frente al centro cultural |
+| ↗ | [El poste del barbero](https://jordicms.github.io/gtaksim/index.html?vista=pizarra-barbero) | A pie · El cilindro a rayas y la pizarra de Amsale hacia el chaflán |
+| ↗ | [La terraza de El Charquito](https://jordicms.github.io/gtaksim/index.html?vista=terraza-charquito) | A pie · Los tres tramos de lona en la última manzana de los impares |
 | ↗ | [Terraza del 162](https://jordicms.github.io/gtaksim/index.html?vista=terraza-del-162) | Bajo la pérgola de la pizzería |
 | ↗ | [Jardín de Estoril](https://jordicms.github.io/gtaksim/index.html?vista=estoril) | Frente a la pasarela de la inmobiliaria |
 | ↗ | [Apartamentos Hawai](https://jordicms.github.io/gtaksim/index.html?vista=hawai) | Dos torres con toldos azules |

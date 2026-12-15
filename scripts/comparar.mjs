@@ -3,9 +3,10 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
-if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas','pinar'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas|pinar]')
+if(!folder||!['costa','desert','interior','ratlla','terrers','torreon','norte','comercio','vela','casco','avenida','noches','heliopolis','eurosol','hoteles','ribalta','plaza','relieve','nitidez','villas','pinar','tomas'].includes(route))throw Error('Uso: node scripts/comparar.mjs CARPETA [salida.html] [desert|costa|interior|ratlla|terrers|torreon|norte|comercio|vela|casco|avenida|noches|heliopolis|eurosol|hoteles|ribalta|plaza|relieve|nitidez|villas|pinar|tomas]')
 const coast=route==='costa',interior=route==='interior'
 const ratlla=route==='ratlla',terrers=route==='terrers',torreon=route==='torreon',norte=route==='norte'
+const tomas=route==='tomas'
 const pinar=route==='pinar'
 const villas=route==='villas'
 const nitidez=route==='nitidez'
@@ -20,7 +21,80 @@ const avenida=route==='avenida'
 const casco=route==='casco'
 const vela=route==='vela'
 const comercio=route==='comercio'
-const scenes=ratlla||interior||terrers||torreon||norte||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(pinar?[
+const scenes=ratlla||interior||terrers||torreon||norte||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?(tomas?[
+  ["esquina-sant-antoni","El rótulo negro llega hasta la esquina de los pares con Sant Antoni."],
+  ["local-aedas-homes","La maqueta se ve a través del cristal. La búsqueda de Aloha llega a la dirección del 146."],
+  ["local-hostal-beni","Celosías blancas, una placa azul y un letrero claro a todo lo ancho de la entrada."],
+  ["local-yoga-beyond","La cortina clara del estudio deja la puerta de vidrio a la derecha."],
+  ["macetas-gina","Los árboles recortados y las macetas lilas enmarcan el salón de peluquería."],
+  ["local-madre-superiora","Dos mesas y el nombre en relieve bajo la vivienda."],
+  ["cafe-131","La persiana de Gurínguré y la terraza del café comparten la misma acera."],
+  ["local-beninatura","El vano azul y verde continúa la fila de negocios de la curva."],
+  ["local-pata-de-elefante","Las pequeñas vitrinas blancas suben en escalera junto a la puerta."],
+  ["vuelta-carmona","La franja roja de la inmobiliaria sigue el giro hacia las palmeras."],
+  ["local-carmona","Una sola banda roja reúne los anuncios entre los montantes de aluminio."],
+  ["local-larbequina-alimentacio","El marco verde de alimentación mira al banco del 119."],
+  ["banco-119","Dos palmeras y el banco de la curva preceden a la línea de bolardos amarillos."],
+  ["local-santa-lucia","Las vitrinas de Santa Lucía en la fachada lateral de Santa Àgueda."],
+  ["local-benicassim-consultors","La puerta del chaflán queda separada de la tienda y del taller."],
+  ["local-la-boutique","El símbolo de las tijeras enmarca la puerta del local de arreglos."],
+  ["local-merca-euro-sant-tomas","Los expositores sobresalen del escaparate bajo el toldo granate."],
+  ["bancos-del-115","Los dos bancos, la entrada a la finca y la esquina del bazar."],
+  ["local-banco-sabadell","El cajero y el acceso se distinguen en la esquina azul clara."],
+  ["local-bbva","A la derecha del portal se abre el escaparate azul oscuro."],
+  ["tela-y-banco","La esquina de las viviendas separa la oficina del escaparate de ropa."],
+  ["local-telamarinera","Las perchas se ven tras el cristal y el cartel blanco."],
+  ["local-jose-maria-sant-tomas-103","El letrero blanco del toldo se lee desde la acera, frente a las mesas."],
+  ["estudio-101","La vitrina con los retratos y el toldo rojo de la cafetería."],
+  ["dos-marti","El otro rótulo del estudio se conserva en la acera de Los Jijonencos."],
+  ["local-los-jijonencos-sant-tomas-88","La persiana y el mostrador se ven entre los postes de la pérgola."],
+  ["puestos-femavi","Desde el muestrario de calzado se ven los toldos de la manzana."],
+  ["local-femavi","Cuatro estantes junto al cristal del escaparate de zapatos."],
+  ["local-sweet-tasty","Mesas claras, mostrador de dulces y pared mostaza junto a Orange."],
+  ["local-marvic","La cristalera verde de la inmobiliaria ocupa su propio vano."],
+  ["local-oro-benicasim","Las letras doradas y la reja del local de compra y venta."],
+  ["local-futur-cas","Escaparate con las fichas de pisos entre el local de oro y Mogano."],
+  ["local-orange","El letrero negro y la vitrina naranja al pie del balcón de forja."],
+  ["balcon-joan","El bajo de la casa del 87 se distingue por el portón y la reja lateral."],
+  ["local-mogano","El letrero alto del café sobresale de la baranda y se ve desde la plaza."],
+  ["cafe-mogano","Desde el interior de la pérgola se ven las mesas cubiertas y el cortavientos."],
+  ["terraza-mogano","La lona cubre la terraza del jardín, separada de los escaparates."],
+  ["local-druni-sant-tomas","Una perfumería con estanterías de colores en la acera de la plaza."],
+  ["local-caixabank","A un lado de la puerta, el estanco. Al otro se abre la plaza."],
+  ["mesas-mamma","Las mesas de dos y la perspectiva de la plaza junto a la heladería."],
+  ["local-mamma-luisa","El frontal negro de Mamma Luisa se prolonga por la esquina."],
+  ["sombreros-sol","Los soportes de sombreros y cestas quedan entre el bajo de ladrillo y el árbol."],
+  ["local-ta-casa","Letrero fino, reja de rombos y pizarra en la acera estrecha."],
+  ["acera-cajamar","La banda turquesa se extiende por todo el frente junto a los coches aparcados."],
+  ["balcon-48","Bajo las barandas blancas, la tienda de reformas y el zaguán de la clínica."],
+  ["local-clinica-aparici","La clínica se anuncia con una placa en el portal de la finca."],
+  ["cerveza-42","El faldón blanco y las hileras de mesas junto a La Reserva."],
+  ["local-la-reserva-benicassim","La entrada se distingue entre la carta de tapas y la de vinos."],
+  ["local-opticaudio","La óptica conserva la referencia a Opticalia en el buscador."],
+  ["mone-lagarto","Los arcos blancos y el nombre del comercio bajo el corazón."],
+  ["local-lagarto-lagarto","La puerta y la ropa expuesta tras el marco verde."],
+  ["mini-esquina","El rótulo rosa de Mini’s y el caballete de la cafetería."],
+  ["pergolas-28","Dos lonas de distinto color a lo largo de los bajos del 28 y el 26."],
+  ["local-taj-mahal","Los platos sobre el fondo rojo marcan la línea de la terraza."],
+  ["local-carniceria-26","Dos expositores con cajas dejan libre el acceso bajo la lona blanca."],
+  ["macetas-pons","Las macetas de la floristería junto a las mesas de la cafetería."],
+  ["faroles-asiatico","Los dos farolillos en la avenida cuando se encienden las farolas."],
+  ["local-isabel","El relieve azul grisáceo recorre el bajo de la tienda de moda."],
+  ["local-chalco","El escaparate contiguo a La Cullereta tiene toldo y estantes propios."],
+  ["arroces-isabel","Los platos de comida preparada se distinguen desde la acera."],
+  ["local-ferreteria-isabel","El letrero de la llave de tuercas y el bajo vecino de la frutería."],
+  ["local-coral","La persiana de Coral y su rótulo rojo al lado del centro cultural."],
+  ["cultural-y-coral","El frente oxidado se abre entre dos escaparates y la escultura."],
+  ["local-melchor-zapata","Juntas verticales, reja y cartel de exposiciones junto a la puerta."],
+  ["escultura-zapata","El banco bicolor y los aros sobre un pedestal de piedra frente al centro."],
+  ["pizarra-barbero","Las bandas del poste, el caballete y los paneles oscuros a ras de acera."],
+  ["local-marhhe","El cartel perpendicular de Marhhe queda a la vista al doblar la esquina."],
+  ["terraza-charquito","Los tres faldones de lona recogen las mesas de la tasca."],
+  ["local-gina-peluqueria","En Eco se distinguen el rosa de la lona y la reja del portal.",true],
+  ["local-el-sol-sant-tomas-60","La silueta y la cinta de cada sombrero se conservan en Eco.",true],
+  ["local-minis","El mostrador de Mini’s y la pizarra del café en Eco.",true],
+  ["local-el-charquito","En Eco se mantienen las puertas, el relieve de la lona y las mesas.",true]
+]:pinar?[
   ["paso-bisbe-serra","En la esquina de la heladería, la barandilla roja deja paso a la galería de teja de enfrente."],
   ["heladeria-paso","El disco azul de Ángelo sobresale de la esquina y se ve desde el paso de cebra."],
   ["local-angelo-bisbe-serra","Dos vitrinas, letras azules y la fachada blanca junto al alquiler de bicicletas."],
@@ -698,13 +772,13 @@ footer{color:#bbd1d1}p{margin:0}small{color:#a1bbba}nav{gap:6px}#note{margin-top
 section nav{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}
 section h1{font-size:23px}footer{gap:9px}figure{border-radius:8px}i:after{font-size:17px}}
 </style>
-<header><strong>Brisa</strong><span>Benicàssim · ${pinar?'De Vilamar a Pinarlandia':villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
+<header><strong>Brisa</strong><span>Benicàssim · ${tomas?'Las dos aceras de Sant Tomàs':pinar?'De Vilamar a Pinarlandia':villas?'De Villa Sofía a Palasiet':nitidez?'Nitidez en móvil':relieve?'Cubiertas y materiales':plaza?'Las terrazas del Torreón y el Senillar':ribalta?'De Sénia Sevilla a Ribalta':hoteles?'Hoteles y Mas dels Frares':eurosol?'Las galerías de Eurosol':heliopolis?'Los jardines de Heliòpolis':noches?'Terrazas del centro':avenida?'Castelló y les Corts':casco?'Las calles del centro':vela?'La Escuela de Vela y su entorno':comercio?'Fachadas y comercios':norte?'De La Corte a Voramar':torreon?'El puente y el Torreón':terrers?'De Els Terrers a Heliòpolis':ratlla?'De Heliòpolis a la Ratlla':interior?'Centro, montaña y luz':coast?'Heliòpolis':'Carretera del Desert'}</span></header>
 <section><h1 id="title"></h1><nav aria-label="Elegir destino"><button id="prev" aria-label="Vista anterior">←</button><select id="scene" aria-label="Vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav></section>
 ${nitidez?'<nav id="resolution" aria-label="Nitidez de la nueva versión"><span>Nueva versión</span><button data-source="1" aria-pressed="true">Auto al inicio</button><button data-source="2" aria-pressed="false">Nítida</button></nav>':''}
 <figure><img id="current" alt=""><img id="old" alt=""><b>Anterior</b><b id="newLabel">Actual</b><i></i><input id="divider" aria-label="Porcentaje de la imagen anterior" type="range" min="0" max="100" value="44"></figure>
 <footer><nav aria-label="Modo de comparación"><button data-pos="100">Anterior</button><button data-pos="44">Comparar</button><button data-pos="0" id="newButton">Actual</button></nav><p>Arrastra el separador o usa las flechas del teclado.</p></footer>
 <p id="note" aria-live="polite"></p><small id="meta"></small>
-${coast||interior||ratlla||terrers||torreon||norte||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
+${coast||interior||ratlla||terrers||torreon||norte||tomas||pinar||villas||nitidez||relieve||plaza||ribalta||hoteles||eurosol||heliopolis||noches||avenida||casco||vela||comercio?'<p style="margin-top:10px"><a id="open" style="color:#eac379">Abrir esta vista en el juego ↗</a></p>':''}
 <script>
 const scenes=${JSON.stringify(scenes)},pairs=${JSON.stringify(pairs)}
 const get=id=>document.getElementById(id),selector=get('scene'),bar=get('divider')
