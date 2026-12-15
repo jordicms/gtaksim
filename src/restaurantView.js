@@ -1,9 +1,6 @@
-import {Shape,ExtrudeGeometry} from 'three'
+import {gable} from './art.js'
 import {sites} from './lodgings.js'
 import {kit,ivory,white,ink,red,petrol,blue,wood,green} from './hotelGardens.js'
-const shape=new Shape()
-shape.moveTo(-.5,0);shape.lineTo(.5,0);shape.lineTo(0,1);shape.lineTo(-.5,0)
-const gable=new ExtrudeGeometry(shape,{depth:.052,bevelEnabled:false})
 
 // The three adjoining pitched roofs are visible from the street and also
 // as separate ridges from the aircraft. Include the rear gables as well.

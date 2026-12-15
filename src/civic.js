@@ -31,10 +31,18 @@ export function underMirador(b){
 // survey polygons for contact queries except the free-standing bay.
 const railParts=new Set(['-704.5,1349.4/10','-701.6,1349.8/4','-705,1345.7/4',
  '-707.9,1342.5/4','-698.4,1346.7/4','-697.4,1340.3/10','-697,1337.1/4',
- '-703.1,1333/4','-696.5,1334/4','-698.7,1330/4'])
+ '-703.1,1333/4','-696.5,1334/4','-698.7,1330/4',
+ // The same development across the small gap to the north. Both bays
+ // stay part of the survey there. Only railGarage is open to traffic.
+ '-701.4,1319.6/10','-698.5,1320.1/4','-701.9,1315.9/4','-704.8,1312.7/4',
+ '-695.3,1316.9/4','-704.2,1309.1/4','-694.3,1310.5/10',
+ '-693.9,1307.3/4','-700,1303.2/4','-693.4,1304.2/4','-695.6,1300.2/4',
+ // Two pitched-roof houses and their low rear wings on the other side
+ // of Matilde Salvador.
+ '-697.1,1276.6/11','-688.7,1270.4/10','-691.9,1263.1/13','-685,1257/7'])
 export function railBlock({p}){
  const [x,z]=p[0]
- return x> -714&&x< -691&&z>1328&&z<1351&&railParts.has(p[0]+'/'+p.length)
+ return x> -714&&x< -684&&z>1256&&z<1351&&railParts.has(p[0]+'/'+p.length)
 }
 
 export function railGarage({p,levels}){

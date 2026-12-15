@@ -341,6 +341,13 @@ export const trips=[
  {id:'en-la-esquina-del-23',name:'La esquina del 23',detail:'Del poste de Claudio a los escaparates de Inter Shopping',point:[-1002.79,192.28],walk:[-1009.1,208.83],look:1.3016,first:true,lift:0.19,time:1014},
  {id:'miradores-del-58',name:'Los miradores del 58',detail:'Cristaleras sobre las tiendas y las barandillas de aspas',point:[-1001.6,283.65],walk:[-1000.91,269.36],look:-1.3923,first:true,lift:0.26,time:746},
  {id:'sobre-el-31',name:'Enfrente del 31',detail:'La tienda de informática y la esquina del restaurante',point:[-1022.94,287.31],walk:[-1014.85,270.98],look:1.3226,first:true,lift:0.21,time:998},
+ {id:'tejas-de-ferrocarril',name:'Las tejas de Ferrocarril',detail:'Dos tejados y una puerta de lamas antes del cruce',point:[-711.63,1279.182],walk:[-719.29,1254.19],look:2.0399,first:true,lift:0.21,time:715},
+ {id:'la-chumbera',name:'La chumbera del jardín',detail:'Contraventanas, farol y hojas sobre el muro',point:[-711.34,1272.194],walk:[-714.57,1261.38],look:1.4741,first:true,lift:0.302,time:1016},
+ {id:'esquina-de-matilde',name:'La esquina de Matilde Salvador',detail:'El seto gira en la esquina junto al paso hacia los pareados',point:[-710.88,1261.213],walk:[-716.458,1292.31],look:0.8601,first:true,lift:0.186,time:931},
+ {id:'los-pareados',name:'Los pareados de Ferrocarril',detail:'Los dos portones azul grisáceo del 57 y el 59',point:[-715.98,1328],walk:[-722.63,1307.19],look:1.6544,first:true,lift:0.273,time:912},
+ {id:'bajo-los-voladizos',name:'Bajo los voladizos',detail:'De la chumbera a las palmeras del siguiente jardín',point:[-711.63,1279.182],walk:[-719.6,1296.67],look:2.6401,first:true,lift:0.238,time:985},
+ {id:'jardines-gemelos',name:'Los jardines de la avenida',detail:'Madera, ladrillo blanco y persianas entre palmeras',point:[-718.94,1357.707],walk:[-729.28,1324.62],look:1.5178,first:true,lift:0.204,time:657},
+ {id:'desde-el-solar',name:'Desde el solar',detail:'La valla de alambre al terminar las casas',point:[-721.68,1376.47],walk:[-722.31,1358.42],look:0.7392,first:true,lift:0.19,time:934},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -366,6 +373,8 @@ export const tripGroups={
    'hotel-y-quatre-camins','pergola-de-nibu','estrellas-de-castello','la-vina-y-el-deporte',
    'jardin-del-19','del-royalty-a-pasticcio','en-la-esquina-del-23','miradores-del-58',
    'sobre-el-31',
+   'tejas-de-ferrocarril','la-chumbera','esquina-de-matilde','los-pareados',
+   'bajo-los-voladizos','jardines-gemelos','desde-el-solar',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  ...Object.fromEntries(shopGroups.map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),

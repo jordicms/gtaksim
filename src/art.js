@@ -5,6 +5,9 @@ import {random} from './geo.js'
 export const {sin,cos,PI}=Math
 export const tau=PI*2
 export const box=new T.BoxGeometry(),cone=new T.ConeGeometry(1,1,10),tube=new T.CylinderGeometry(1,1,1,12),ball=new T.IcosahedronGeometry(1,1)
+const triangle=new T.Shape()
+triangle.moveTo(-.5,0);triangle.lineTo(.5,0);triangle.lineTo(0,1);triangle.lineTo(-.5,0)
+export const gable=new T.ExtrudeGeometry(triangle,{depth:.052,bevelEnabled:false})
 export function texture(draw,w=512,h=w){
   const c=document.createElement('canvas');c.width=w;c.height=h
   draw(c.getContext('2d'),w,h)

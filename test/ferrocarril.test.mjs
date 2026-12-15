@@ -3,13 +3,14 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {Matrix4,PerspectiveCamera,Scene,Vector3} from 'three'
 import {railBlock,railGarage,openCourt} from '../src/civic.js'
-import {entrance,doorSpace,fromDoor,threshold,bayAngle,inBay,parkedWhite} from '../src/ferrocarril.js'
+import {pairs,northPair,villas,entrance,doorSpace,fromDoor,threshold,bayAngle,inBay,parkedWhite} from '../src/ferrocarril.js'
 import {shutters,track} from '../src/ferrocarrilView.js'
 import {fleet,streetColor,polestar} from '../src/vehicles.js'
 import {levante} from '../src/levante.js'
 import {litoral} from '../src/litoral.js'
 import {playerCars} from '../src/roadCars.js'
-import {dist} from '../src/geo.js'
+import {dist,lineX,segment} from '../src/geo.js'
+import {offset} from '../src/ratlla.js'
 import {body,dent} from '../src/contact.js'
 import {initialize} from '../src/rapier.js'
 import {simulation} from '../src/sim.js'
@@ -38,10 +39,56 @@ function arrive(s){
  assert.ok(inBay(s.car))
 }
 
-test('Dos vistas de Ferrocarril, una sola plaza practicable en ambas ciudades',()=>{
+test('Dos hileras comparten el proyecto y solo la entrada del 61 tiene una plaza abierta',()=>{
+ const s=simulation(map),blocks=map.buildings.filter(railBlock)
+ assert.equal(blocks.filter(b=>b.p[0][1]<1288).length,4)
+ assert.equal(blocks.filter(b=>b.p[0][1]>=1290&&b.p[0][1]<1322).length,12)
+ assert.equal(blocks.filter(b=>b.p[0][1]>1322).length,11)
+ assert.equal(villas.length,2)
+ assert.equal(map.street.rail.sections.filter(([,w,k])=>w>0&&k==='fence').length,2)
+ for(const p of pairs){
+   const q=(x,z)=>offset(p,x,z).slice(0,2)
+   for(const x of [0,3.68]){
+     const active=p===entrance&&x===0
+     assert.equal(inBay(q(x,-1)),active)
+     // Sample the driver's side. The centre of the open bay is occupied.
+     assert.equal(s.walkable(q(x+1.285,-2.36),.221),active)
+     assert.ok(s.walkable(q(x,.757),.29))
+   }
+ }
+ visit(s,'los-pareados')
+ s.foot=offset(northPair,0,.776).slice(0,2)
+ step(s,92)
+ assert.equal(s.bayDoor.open,0)
+ assert.equal(s.rides().length,0)
+ assert.equal(s.parked.filter(c=>c.model===polestar).length,1)
+})
+
+test('Ambas aceras, los carriles y el giro de Matilde Salvador quedan libres entre las tapias',()=>{
+ const s=simulation(map),road=id=>map.roads.find(r=>r.id===id)
+ const axis=road(145411797).p.slice().reverse()
+ for(let z=1249.5;z<=1384;z+=.17){
+   const x=lineX(axis,z)
+   assert.ok(s.safe([x,z],2.586),z)
+   for(const k of [-1,1])assert.ok(s.walkable([x+2.849*k,z],.361),z)
+ }
+ const cross=road(24035710)
+ for(const {p} of map.street.rail.walls)for(const v of p){
+   assert.ok(segment(...v,cross.p[0],cross.p[1]).d>cross.w*.5+.71,v.join(','))
+ }
+ const footpath=road(827671953).p.filter(v=>v[1]>=1228)
+ for(const [x,z] of map.street.rail.lamps)assert.ok(x<lineX(footpath,z)-1.344)
+ for(const id of ["tejas-de-ferrocarril","la-chumbera","esquina-de-matilde","los-pareados","bajo-los-voladizos","jardines-gemelos","desde-el-solar"]){
+   visit(s,id)
+   assert.ok(s.safe(s.car)&&s.walkable(s.foot,.46),id)
+   for(const lamp of map.street.rail.lamps)assert.ok(dist(lamp,s.foot)>1.24,id)
+ }
+})
+
+test('La vista de la avenida y la del garaje conducen a la misma plaza en ambas ciudades',()=>{
  assert.deepEqual(matchingTrips(tripGroups.Todos,'Polestar 2 blanco'),[garage])
  assert.deepEqual(matchingTrips(tripGroups.Centro,'Avenida Ferrocarril 61'),[avenue,garage])
- assert.equal(map.buildings.filter(railBlock).length,11)
+ assert.equal(map.buildings.filter(railBlock).length,27)
  const bays=map.buildings.filter(railGarage)
  assert.equal(bays.length,1);assert.ok(openCourt(bays[0]))
  for(const data of [map,{...map,street:null,inland:inlandPlan(map)}]){

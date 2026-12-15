@@ -56,6 +56,20 @@ El eléctrico está en esta plaza al empezar la visita. Tu coche sigue en el map
 
 El exterior se ha dibujado con las proporciones de los dos garajes contiguos, el ladrillo, la cancela y la palmera. El interior es una interpretación. El coche es un modelo propio con las [medidas publicadas por Polestar](https://www.polestar.com/es/polestar-2/specifications/) y el frontal de panel liso. Lleva retrovisores, cuatro suspensiones, luces y una pantalla vertical.
 
+### Las casas de Ferrocarril
+
+En **Viajes → Centro**, **Los pareados de Ferrocarril** abre la vista del primer par de casas. **Bajo los voladizos** muestra la sucesión de portones desde la acera opuesta. Cada pareja comparte la viga y la cubierta del garaje. Las persianas, las cancelas y las plantas cambian de una a otra. Solo se abre la puerta del 61.
+
+| Referencias de calle | Qué se ha trasladado al juego |
+|---|---|
+| [Antes del cruce](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0445987,0.0527777&heading=74&fov=75) y [junto a la chumbera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0447078,0.0529704&heading=112&fov=75) | Tejados de teja a dos aguas, contraventanas claras, pérgola y muro bajo con seto. |
+| [Las dos primeras puertas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0444909,0.0525817&heading=140&fov=90) y [los jardines](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0444371,0.0524856&heading=146&fov=90) | Ladrillo blanco, listones de madera, dos chimeneas y tres huecos de distinta anchura por vivienda. |
+| [El final de la hilera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0442755,0.0521952&heading=116&fov=90) | Voladizo, palmeras y valla de alambre al llegar al solar. |
+
+Las huellas se basan en la [cartografía del Catastro](https://www.catastro.hacienda.gob.es/esp/inspire.asp) y los ejes del carril bici y el camino en OpenStreetMap. Los acabados, la vegetación y las partes que no se ven desde la calle son interpretaciones. Se ha reutilizado una sola textura de ladrillo con su mapa de normales en los dos pares de viviendas.
+
+**Brisa-Ferrocarril.html** incluye ocho comparaciones en Alta y tres en Eco. Para regenerarlas, añade las siete cámaras de esta calle a una copia de `0545abd` y compílala. Desde la nueva versión, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Ferrocarril.html ferrocarril`.
+
 ### Averías y asistencia
 
 Abre [Avería en Ausiàs March](https://jordicms.github.io/gtaksim/index.html?suceso=averia) o elige **T → Ciudad → Una avería en Ausiàs March**. Espera al volante unos trece segundos. El compacto amarillo deja pasar a la furgoneta, señaliza el desvío, rodea el coche rojo y regresa al carril.
@@ -381,7 +395,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **933 destinos**. En **Todos** aparecen las 328 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **940 destinos**. En **Todos** aparecen las 335 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -510,6 +524,13 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [La esquina del 23](https://jordicms.github.io/gtaksim/index.html?vista=en-la-esquina-del-23) | A pie · Del poste de Claudio a los escaparates de Inter Shopping |
 | ↗ | [Los miradores del 58](https://jordicms.github.io/gtaksim/index.html?vista=miradores-del-58) | A pie · Cristaleras sobre las tiendas y las barandillas de aspas |
 | ↗ | [Enfrente del 31](https://jordicms.github.io/gtaksim/index.html?vista=sobre-el-31) | A pie · La tienda de informática y la esquina del restaurante |
+| ↗ | [Las tejas de Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=tejas-de-ferrocarril) | A pie · Dos tejados y una puerta de lamas antes del cruce |
+| ↗ | [La chumbera del jardín](https://jordicms.github.io/gtaksim/index.html?vista=la-chumbera) | A pie · Contraventanas, farol y hojas sobre el muro |
+| ↗ | [La esquina de Matilde Salvador](https://jordicms.github.io/gtaksim/index.html?vista=esquina-de-matilde) | A pie · El seto gira en la esquina junto al paso hacia los pareados |
+| ↗ | [Los pareados de Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=los-pareados) | A pie · Los dos portones azul grisáceo del 57 y el 59 |
+| ↗ | [Bajo los voladizos](https://jordicms.github.io/gtaksim/index.html?vista=bajo-los-voladizos) | A pie · De la chumbera a las palmeras del siguiente jardín |
+| ↗ | [Los jardines de la avenida](https://jordicms.github.io/gtaksim/index.html?vista=jardines-gemelos) | A pie · Madera, ladrillo blanco y persianas entre palmeras |
+| ↗ | [Desde el solar](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-solar) | A pie · La valla de alambre al terminar las casas |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

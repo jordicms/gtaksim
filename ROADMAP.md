@@ -34,11 +34,17 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 375 fachadas hechas a medida y 162 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Viviendas y manzanas.** Extender los pareados de Ferrocarril y aprovechar modelos existentes donde faltan referencias de la calle. Agrupar por dimensiones, orientación, altura y proximidad sin repetir los rótulos ni los elementos exclusivos de cada casa.
+1. **Viviendas y manzanas.** Seguir el ejemplo de Ferrocarril y aprovechar modelos existentes donde faltan referencias de la calle. Agrupar por dimensiones, orientación, altura y proximidad sin repetir los rótulos ni los elementos exclusivos de cada casa.
 2. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
 3. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 37 · Las casas de Ferrocarril · 15 de diciembre de 2026
+
+- [Las dos parejas de casas](README.md#las-casas-de-ferrocarril) usan el mismo modelo de ladrillo y madera. Varían los portones, las persianas y los jardines. Se conserva un solo garaje practicable con el Polestar blanco.
+- Dos chalés de teja, setos y una puerta de lamas al otro lado de Matilde Salvador. El terreno acompaña al carril bici, el camino y la valla del solar. Siete vistas nuevas, 940 destinos en Viajes.
+- Las pruebas recorren los dos lados de la calzada, comprueban la distancia al cruce y distinguen la puerta móvil de los tres garajes cerrados. Pasan 394 pruebas, las repeticiones de conducción y los 440 sectores. Chrome comprueba en un móvil emulado los mandos y la entrada al garaje.
 
 ## Iteración 36 · De Quatre Camins a la salida de Castelló · 15 de diciembre de 2026
 
