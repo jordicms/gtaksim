@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 66 calles y plazas, [506 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 66 calles y plazas, [509 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua y arena. | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,11 +23,19 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà y las terrazas del centro. El siguiente paso es ampliar el contraste fotográfico a los locales que aún comparten diseño y al resto de la costa.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro y Heliòpolis. El siguiente paso es contrastar el entorno de Eurosol, desde les Barraques hasta el Palmeral.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
 
 Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+
+## Iteración 22 · Los jardines y la playa de Heliòpolis · 15 de diciembre de 2026
+
+- [De la Pizzería 2000 al Bassot](README.md#los-jardines-y-la-playa-de-heliòpolis) hay 16 puntos de vista nuevos. El paseo enlaza el jardín de Estoril, las dos torres de Hawai, Kon-Tiki, Las Rocas, Vistamar y los bloques del 250 y el 258. Cerca se ven los toldos y las barandillas en relieve. En vuelo se distinguen cuatro nuevos acabados en 26 volúmenes del Catastro.
+- El [directorio](COMERCIOS.md) recoge 509 destinos comerciales y de servicios. 339 proceden de un portal del Catastro, 65 de OpenStreetMap, 30 de una ficha con coordenadas y 75 de una revisión manual. Los 20 puntos de calle y los 13 alzados nuevos elevan los totales a 136 y 124. Se conserva el nombre anterior del italiano del 220 como alias. La antigua tasca del 186 aparece como recuerdo.
+- Desde las terrazas se puede ir a pie a la arena por catorce accesos que suman 828 m. La pasarela ancha de Xert mide 2,4 m. Dos áreas de alquiler, la biblioteca, los puestos de vigilancia, los juegos de playa y el parque acuático siguen las referencias municipales. En los bares y el porche de lectura se ocupan sillas en función de la hora simulada.
+- La costa recupera los retornos de la orilla alrededor de los dos espigones. En el mapa, el oleaje y las colisiones utilizan los mismos cinco vértices adicionales. La playa continua cubre los 872 m que quedaban sin arena entre Estoril y el Bassot.
+- Pasaron las 300 pruebas automáticas y la comprobación de los 440 sectores. En Chrome se completaron las diez pruebas de navegador. La prueba de tráfico se repitió tras una interrupción de la sesión. La guía sin conexión permite abrir los 673 destinos y recorrer 30 parejas de imágenes del tramo con el mismo encuadre.
 
 ## Iteración 21 · Terrazas del centro · 15 de diciembre de 2026
 

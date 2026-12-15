@@ -1,5 +1,6 @@
 import {frontages} from './plots.mjs'
 import {area} from './area.mjs'
+import {mainland} from '../src/strand.js'
 import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {convert,dist,collides,terrain,lineX} from '../src/geo.js'
@@ -26,7 +27,7 @@ for(let z=-7050;z<=6600;z+=50){
  for(let x=-9100;x<=2200;x+=50)row.push(Math.max(0,Math.round(dem(x,z)*10)))
  map.grid.push(row)
 }
-map.shore=map.shore.filter(([x,z])=>z>=-2100&&z<=3800)
+map.shore=mainland(map.shore.filter(([x,z])=>z>=-2100&&z<=3800))
 area(map,read('region.json'))
 frontages(map,read('plots.json'))
 if(map.shore.length<75||map.buildings.length<10000||!map.grid.some(row=>row.some(v=>v>5000)))throw Error('Datos incompletos')

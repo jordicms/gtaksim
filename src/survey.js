@@ -2,6 +2,7 @@ import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
+import {summerPlan} from './summer.js'
 import {eveningPlan} from './evening.js'
 import {townPlan} from './town.js'
 import {castelloPlan} from './castello.js'
@@ -71,6 +72,8 @@ export function survey(map){
  function pavement([px,z]){
    if(z>4392&&map.airfield)return map.airfield.pavement([px,z])
    if(z<lo)return inland.northPavement(px,z)
+   const mat=inland.summer?.pavement(px,z)
+   if(mat)return mat
    if(inPromenade(px,z))return promenade([px,z])
    const deck=inland.school?.pavement(px,z)
    if(deck)return deck
@@ -130,6 +133,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const villas=villasPlan(map,obstacles)
  const castello=castelloPlan(map,obstacles,parked)
  const evening=eveningPlan(map,obstacles)
+ const summer=summerPlan(map,obstacles,height)
  if(map.airfield)parked.push(...map.airfield.parked)
  const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
@@ -138,5 +142,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,northPavement,yieldDistance}
 }

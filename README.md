@@ -178,7 +178,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 165, 156, 171 y 14 destinos. El [directorio de los 506 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 167, 156, 172 y 14 destinos. El [directorio de los 509 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -201,9 +201,21 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Escuela de Vela y Ferrandis Salvador | [Botavara](https://jordicms.github.io/gtaksim/index.html?vista=local-botavara), [Argentina](https://jordicms.github.io/gtaksim/index.html?vista=local-albergue-argentina), [El Rincón de Paco](https://jordicms.github.io/gtaksim/index.html?vista=local-el-rincon-de-paco), [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-av-ferrandis-salva), [Bélgica](https://jordicms.github.io/gtaksim/index.html?vista=local-belgica) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 116 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 111 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 136 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 124 alzados a medida. Los demás combinan piezas por actividad y acabados propios o compartidos. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Los jardines y la playa de Heliòpolis
+
+En **J → Costa**, abre [Hawai](https://jordicms.github.io/gtaksim/index.html?vista=hawai). La escalera entre los dos bloques lleva al jardín. A un lado está [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora) y, al cruzar el paseo, el porche de [Columbretes](https://jordicms.github.io/gtaksim/index.html?vista=local-columbretes). En primera persona, arrastra sobre la imagen para mirar alrededor. Cambia de cámara con **C** o **V**.
+
+- **Para ver los escaparates**, busca `Tasca El Pollo`. El local cerrado del 186 se conserva como recuerdo. El restaurante del [162](https://jordicms.github.io/gtaksim/index.html?vista=local-2000) comparte la terraza con la pizzería, como recoge [Todo Benicàssim](https://todobenicassim.com/los-entresijos-de-la-nueva-apertura-de-la-tasca-el-pollo/). En el 220, la búsqueda por Raffaele lleva al local de [Il Tartufo](https://jordicms.github.io/gtaksim/index.html?vista=local-il-tartufo).
+- **Para comparar las fincas**, fíjate en las celosías de [Las Rocas](https://jordicms.github.io/gtaksim/index.html?vista=torres-rocas), las terrazas facetadas de [Vistamar](https://jordicms.github.io/gtaksim/index.html?vista=torres-vistamar), el vidrio de los [miradores del 250](https://jordicms.github.io/gtaksim/index.html?vista=miradores-del-250) y los perfiles marrones del [258](https://jordicms.github.io/gtaksim/index.html?vista=torres-del-258). Los bloques conservan la planta del Catastro. El dibujo de las ventanas, la apertura de los toldos y la vegetación son interpretaciones de las [vistas de calle](COMERCIOS.md#vistas-de-calle).
+- **Para acercarte al agua**, pasa por la [Biblioteca del Mar](https://jordicms.github.io/gtaksim/index.html?vista=local-biblioteca-del-mar-heliopolis) y sigue la [pasarela de Xert](https://jordicms.github.io/gtaksim/index.html?vista=xert). La playa tiene catorce pasarelas. A lo largo de los dos espigones, caminar por la arena, consultar el mapa y mirar el oleaje usan el mismo contorno.
+
+Los puestos de verano se inspiran en [los planos municipales de temporada](https://ayto.benicassim.es/wp-content/uploads/2023/05/20230512_actividades-temporada-de-playas.pdf#page=17), [las zonas de hamacas de 2026](https://ayto.benicassim.es/wp-content/uploads/2026/02/BASES-SOMBRILLAS-Y-HAMACAS-V3-1.pdf#page=74), [el parque acuático frente a Vistamar](https://ayto.benicassim.es/wp-content/uploads/2025/04/PPT-PARQUE-ACUATICO-PEP25-2.pdf#page=19) y la [biblioteca de Heliòpolis](https://cultura.benicassim.es/espacio/heliopolis/). Los permisos se refieren a distintas temporadas. La orientación de las sombrillas, las toallas y los horarios de los personajes corresponden a la escena del juego.
+
+**Brisa-Verano.html** reúne 30 pares de capturas a 1440 × 810. Para repetir la comparación, prepara `92b353a` como en [la Escuela de Vela](#la-escuela-de-vela-y-los-espigones). Copia también `src/shopRoutes.js` antes de cambiar su importación a `data/tomas.json`. En la función `quick` de la copia anterior aplica el mismo encuadre inicial que en la nueva, con `lift=t.lift??0` al elegir la cámara 3. Ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/verano Brisa-Verano.html heliopolis`.
 
 ### Terrazas del centro
 
@@ -239,7 +251,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **654 destinos**. En **Todos** aparecen las 82 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 506 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **673 destinos**. En **Todos** aparecen las 98 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 509 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -257,6 +269,22 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | 8 | [El Bartolo](https://jordicms.github.io/gtaksim/index.html?vista=bartolo) | En coche |
 | 9 | [Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=colegio) | En coche, en hora punta |
 | 0 | [Prueba de impactos](https://jordicms.github.io/gtaksim/?vista=impactos) | En coche, en Mohino |
+| ↗ | [Terraza del 162](https://jordicms.github.io/gtaksim/index.html?vista=terraza-del-162) | Bajo la pérgola de la pizzería |
+| ↗ | [Jardín de Estoril](https://jordicms.github.io/gtaksim/index.html?vista=estoril) | Frente a la pasarela de la inmobiliaria |
+| ↗ | [Apartamentos Hawai](https://jordicms.github.io/gtaksim/index.html?vista=hawai) | Dos torres con toldos azules |
+| ↗ | [Sombrillas del 202](https://jordicms.github.io/gtaksim/index.html?vista=hamacas-hawai) | Desde el espigón |
+| ↗ | [Terraza de lectura](https://jordicms.github.io/gtaksim/index.html?vista=biblioteca-porche) | Bajo el palmeral de la biblioteca |
+| ↗ | [Playa accesible de Xert](https://jordicms.github.io/gtaksim/index.html?vista=xert) | Frente a la pasarela ancha |
+| ↗ | [Torres de Las Rocas](https://jordicms.github.io/gtaksim/index.html?vista=torres-rocas) | Celosías y portal del 206 |
+| ↗ | [Las Rocas](https://jordicms.github.io/gtaksim/index.html?vista=rocas) | En la pista de vóley |
+| ↗ | [Terraza del 220](https://jordicms.github.io/gtaksim/index.html?vista=comer-en-el-220) | Frente a Il Tartufo |
+| ↗ | [Vistamar I y II](https://jordicms.github.io/gtaksim/index.html?vista=torres-vistamar) | En el paseo, frente al 226 |
+| ↗ | [Vistamar](https://jordicms.github.io/gtaksim/index.html?vista=vistamar) | En la orilla frente al parque acuático |
+| ↗ | [Miradores del 250](https://jordicms.github.io/gtaksim/index.html?vista=miradores-del-250) | Balcones de cristal del Bassot |
+| ↗ | [Poseidón](https://jordicms.github.io/gtaksim/index.html?vista=poseidon) | Desde el Bassot a las sombrillas |
+| ↗ | [Torres del 258](https://jordicms.github.io/gtaksim/index.html?vista=torres-del-258) | Galerías sobre el jardín |
+| ↗ | [Fútbol en la playa](https://jordicms.github.io/gtaksim/index.html?vista=futbol-playa) | Junto a las porterías |
+| ↗ | [Heliòpolis al atardecer](https://jordicms.github.io/gtaksim/index.html?vista=helio-tarde) | Torre de vigilancia del Bassot, a las 20:12 |
 | ↗ | [Parada de Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=parada) | En coche, antes de la dársena |
 | ↗ | [El Bassot](https://jordicms.github.io/gtaksim/index.html?vista=bassot) | En coche, ante el paso rojo |
 | ↗ | [Acceso del Bassot](https://jordicms.github.io/gtaksim/index.html?vista=playa-bassot) | A pie, mirando al mar |
@@ -586,7 +614,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 506 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.556 frentes de 1.197 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,38 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 301 de los 509 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 

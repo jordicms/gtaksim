@@ -176,7 +176,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
    const scale=player?1:seated?.942+.08*(seed*17%1):.9+.13*(seed*17%1)
    const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2
-   const pavement=seated?.57-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
+   const pavement=seated?(w.sitting??.57)-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
    const matrix=base(p,a,pavement+bounce,scale)
    if(!seated){
      footprint.makeScale(.82,1,.62)
@@ -224,6 +224,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    for(const v of s.traffic)vehicle(v,s,p,high?55:33)
    if(s.guests&&p[0]<-770&&p[0]>-1155&&p[1]>-255&&p[1]<-52){
      for(const w of s.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
+   if(s.summerGuests&&p[0]>-177&&p[0]<497&&p[1]>2350&&p[1]<3390){
+     for(const w of s.summerGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
    for(const list of [s.people,s.extras])for(const w of list)if(dist(p,w.p)<(high?115:72))walker(w,s)
    if(s.foot&&!s.photos?.lens&&!first){

@@ -2,6 +2,7 @@ import * as T from 'three'
 import axes from '../data/espigones.json' with {type:'json'}
 import {dist,move,random,segment,yaw} from './geo.js'
 import {Batch} from './art.js'
+import {tideLine} from './strand.js'
 
 // OSM splits the offshore arm opposite the Torreón into three connected ways.
 // Keep the original references, joining the common ends only for drawing.
@@ -34,7 +35,7 @@ export function shelfGrid(shore){
      }
    }
  }
- line(shore,0)
+ line(tideLine(shore),0)
  for(const [,p] of groynes)line(p,1)
  // Two chamfer sweeps. Orthogonal distance is 3 units, diagonal 4.
  for(const d of [1,-1]){

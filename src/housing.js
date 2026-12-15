@@ -1,8 +1,12 @@
+import {apartmentBand} from './promenadeFlats.js'
+
 // A building keeps the same material family on all its exposed edges.
 // Variations use position instead of the order in which sectors load.
-export const skins=['mirador','azul','coral','galeria','porche','tierra','piedra','taller','pueblo','patio','levante','miel']
+export const skins=['mirador','azul','coral','galeria','porche','tierra','piedra','taller','pueblo','patio','levante','miel','rocas','vistamar','cristal','crema']
 export const courses=64
 export function skinStyle([x,z],h,coastal){
+ const named=h>34?apartmentBand(x,z):undefined
+ if(named!==undefined)return named
  const key=Math.abs(Math.floor(x*25.39+z*79.17))
  const pick=k=>k[key%k.length]
  if(x< -3120||x< -2090&&z<480)return pick([5,6,6,9])

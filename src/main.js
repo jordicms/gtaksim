@@ -126,7 +126,7 @@ function quick(i,auto=false){
  if(!tripGroups[tripGroup].includes(t.id))tripGroup='Todos'
  const ids=tripGroups[tripGroup]
  jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
- if(t.shop||t.first)cam=3
+ if(t.shop||t.first){cam=3;lift=t.lift??0}
  if(paused)resume()
  shareLocation('vista',t.id)
  if(s.lab){

@@ -1,3 +1,5 @@
+import {tideSections} from './strand.js'
+import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
 import {packSurface} from './packSurface.js'
@@ -132,8 +134,8 @@ export function buildWorld(scene,map,height,props,options={}){
     corteBeach(sand,map,height)
     schoolBeach(sand,map,height)
   })
-  const {villas,corte,school}=map.street||map.inland||{}
-  const beachLink=(x,z)=>z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)||z>=405&&z<=903&&school?.near([x,z],2.08)
+  const {villas,corte,school,summer}=map.street||map.inland||{}
+  const beachLink=(x,z)=>summer?.reserved(x,z)||z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)||z>=405&&z<=903&&school?.near([x,z],2.08)
   for(let z=-1800;z<4250;z+=22){
     if(rng()<.5)continue
     for(let j=0;j<3;j++){
@@ -147,8 +149,12 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const hull=sailboat(dome.material.uniforms.time),wake=contactPatch()
   const fleet=new Batch(scene,860),outcrop=weatheredStone(soil)
+  const tide=tideSections(map.shore)
   function boat(x,z,a,scale){
-    if(nearStone(x,z,11))x+=38
+    const arm=tide.section(z)
+    if(arm)x=Math.max(x,arm.outer(z)+21)
+    if(summer&&dist(summer.waterPark,[x,z])<35)x+=69
+    while(nearStone(x,z,11))x+=38
     fleet.add(hull,0xffffff,x,-.071,z,scale,scale,scale,a)
     fleet.add(wake,0xffffff,x,-.052,z,4.9*scale,1,11*scale,a)
   }
@@ -320,6 +326,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
+  if(summer)summerView({...shoreView,batch,plan:summer})
   terrersView(shoreView)
   corteView(shoreView)
   schoolView(shoreView)
@@ -454,21 +461,6 @@ export function buildWorld(scene,map,height,props,options={}){
     bulbs.setMatrixAt(i,new T.Matrix4().makeScale(...shape).setPosition(...v))
   })
   scene.add(bulbs)
-  // Seasonal deckchairs and striped beach parasols.
-  for(let z=-1600;z<3677;z+=165){
-    if(z<2805.5)continue
-    const x=edge(z)
-    for(let k=0;k<22;k++)block('#c39765',x-24+k*.9,-.03,z,.87,.09,1.65)
-    const tx=x-15
-    for(let k=0;k<8;k++){
-      const a=k*PI/4
-      const fabric=new Surface()
-      fabric.tri([tx,2.8,z+4],[tx+2*cos(a),2.1,z+4+2*sin(a)],[tx+2*cos(a+PI/4),2.1,z+4+2*sin(a+PI/4)],k%2?white:'#e5573e')
-      for(let n=0;n<9;n+=3)flat.p.push(...fabric.p.slice(n,n+3))
-      flat.uv.push(...fabric.uv);flat.colors.push(...fabric.colors)
-    }
-    add(tube,stone,tx,1.27,z+4,.055,2.9,.055)
-  }
   flat.flush(scene)
   promenade.flush();batch.flush()
   const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)

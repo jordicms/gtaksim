@@ -1,7 +1,8 @@
+import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -21,7 +22,9 @@ export function profileTrim(store,block,width,h){
    for(const k of [-1,1])blockAt(iron,x+k*3,y+1,.527,.85,18,.018)
  }
  const depth=Math.min(1.48,store.reach)
- if(musicShops.includes(id)){
+ if(summerShops.includes(id)){
+   summerTrim(store,blockAt,depth,width,h)
+ }else if(musicShops.includes(id)){
    musicTrim(store,blockAt,depth,width,h)
  }else if(avenueShops.includes(id)){
    avenueTrim(store,blockAt,depth,width,h)

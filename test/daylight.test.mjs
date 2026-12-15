@@ -7,6 +7,7 @@ import {reflections,streetGlow} from '../src/lighting.js'
 import {shoreGeometry,wavePixels} from '../src/water.js'
 import {poolGeometry,poolIndex} from '../src/pools.js'
 import {lineX} from '../src/geo.js'
+import {tideLine} from '../src/strand.js'
 import {rhythm} from '../src/sim.js'
 
 const {shore}=JSON.parse(read('data/benicassim.json'))
@@ -102,15 +103,27 @@ test('Las luces lejanas se quedan en la calle al cambiar el origen y se apagan d
 test('El mar y la arena comparten todos los quiebros del litoral, también en los espigones',()=>{
  const {sea,beach}=shoreGeometry(edge,shore)
  const points=new Map()
+ function mark(z,x){
+   if(!points.has(z))points.set(z,[])
+   points.get(z).push(x)
+ }
+ // Each bank of the two inlets has its own vertices. The landward side
+ // of the hooked arm overlaps the inside strip of water by 55 cm.
  for(let i=0;i<sea.p.length;i+=18){
-   points.set(sea.p[i+2],sea.p[i]+3)
-   points.set(sea.p[i+17],sea.p[i+15]+3)
+   mark(sea.p[i+2],sea.p[i]+3)
+   mark(sea.p[i+17],sea.p[i+15]+3)
+   if(sea.p[i+3]-sea.p[i]<600){
+     mark(sea.p[i+5],sea.p[i+3]-.55)
+     mark(sea.p[i+8],sea.p[i+6]-.55)
+   }
  }
- for(const [x,z] of shore)assert.ok(Math.abs(points.get(z)-x)<.001,'costa en '+z)
- for(let i=0;i<beach.p.length;i+=36){
-   assert.ok(Math.abs(points.get(beach.p[i+2])-beach.p[i]-23)<.001)
-   assert.ok(Math.abs(points.get(beach.p[i+8])-beach.p[i+6]+.23)<.001)
+ const close=([x,z])=>points.get(z)?.some(a=>Math.abs(a-x)<.001)
+ for(const p of tideLine(shore)){
+   assert.ok(close(p),'costa en '+p)
+   const [x,z]=p
+   assert.ok(beach.p.some((v,i)=>i%3===0&&Math.abs(v-x)<=.231&&beach.p[i+2]===z),'arena en '+p)
  }
+ for(const [x,z] of shore)assert.ok(beach.p.some((v,i)=>i%3===0&&Math.abs(v-x+23)<.001&&beach.p[i+2]===z),'arena seca en '+[x,z])
  assert.ok(sea.p.every(Number.isFinite)&&beach.p.every(Number.isFinite))
  assert.ok(Math.max(...Array.from(points.keys()))>=11500)
  const data=wavePixels()

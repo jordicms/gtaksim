@@ -19,6 +19,20 @@ export function underMirador(b){
  const [[x,z],[u]]=b.p
  return x===-171.7&&z===1557.1&&(u===-172.2||u===-179)||x===-170&&z===1540.6&&u===-167
 }
+// The light gables in front of Bora Bora cover an open-air terrace.
+// Keep the rear 4.6 m enclosed. Use identical piers on the ground,
+// in the shop layout and in the detail mesh.
+export function groundFoot({p,levels}){
+ if(levels!==1)return p
+ // The white sliding doors of the restaurant at 162 are behind an
+ // elevated patio. Follow the side walls up to the glazed dining room.
+ if(p.length===11&&p[0][0]===-74.3&&p[0][1]===2459.1){
+   return [[-86.5,2456.3],...p.slice(1,6),[-90.3,2443.1]]
+ }
+ if(p.length!==4||p[0][0]!==138.7||p[0][1]!==2929.4)return p
+ const cut=(a,b)=>a.map((v,i)=>v+(b[i]-v)*.674)
+ return [cut(p[0],p[1]),p[1],p[2],cut(p[3],p[2])]
+}
 export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]

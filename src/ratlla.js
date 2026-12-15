@@ -76,6 +76,9 @@ export function square(at){
 // every change in bearing of the shore and of the waterfront square.
 export function dryBeach(surface,at,map,height){
  const outline=[]
+ // The promenade already follows the avenue from the end of the last
+ // Els Terrers strip. Keep the landward edge under the seaward kerb.
+ for(let z=2805;z<endBassot;z+=2)outline.push(at(z,12))
  for(let z=endBassot;z<plazaStart;z+=2)outline.push(at(z,12.12))
  for(const row of square(at))outline.push(row[3])
  beachStrip(surface,outline,map,height)

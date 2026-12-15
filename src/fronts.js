@@ -95,7 +95,7 @@ export function measureFront(face,a,b,levels,height){
  const len=dist(a,b),{bays}=layout(result,len)
  if(face.stores)result.stores=face.stores.map(s=>{
    const t=(s.left+s.right)*.5/len
-   return {...s,ground:at(face.side>0?t:1-t)}
+   return {...s,ground:at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)}
  })
  if(bays>1&&face.style!=='school'){
    const sills=Array.from({length:bays},(_,j)=>at(face.side>0?(j+.5)/bays:1-(j+.5)/bays))
@@ -194,6 +194,7 @@ export function joinery(writer,front,a,b,base,h){
  slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)
+   if(front.stores.some(t=>t.id==='supermercado-kon-tiki'))return
    if(front.stores.some(t=>t.id==='centre-de-salut')){
      slab('#f0efea',0,(level+h)*.5,.04,length,h-level,.115)
      for(const k of [-1,1])for(let n=0;n<6;n++)for(const y of [.51,.77,1.03])

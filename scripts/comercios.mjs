@@ -166,7 +166,7 @@ function assign(g,items){
 }
 function cuts(e,locations){
  const len=e.len
- const widths=locations.map(({item})=>({'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>({'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -231,7 +231,11 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
-     'hotel-canada':[5.82,-2.14],
+     '2000':[22.5,.1], 'alemi':[5.25,.84], 'tasca-el-pollo-186':[6.17,-1],
+     'columbretes':[14.6,2.1], 'il-tartufo':[19.04,.41], 'acta2':[6.5,-.51],
+     'sara-tiendas':[10.46,-1.49], 'orange-costa-sl':[10.44,1.64],
+     'bora-bora':[23,3.54], 'supermercado-kon-tiki':[17.95,0],
+     'biblioteca-del-mar-heliopolis':[7.56,1.22], 'hotel-canada':[5.82,-2.14],
      'el-corb':[13.75,-1.86], 'casa-vicente':[13.45,2.19], 'l-anden':[5.97,1.56],
      'naturaldea':[5.47,.65], 'casablanca':[16.13,-2.47], 'tobiko':[7.3,1.46],
      'fuit-lounge':[6.97,1.65], 'kaotico':[7.61,-2.57], 'piropo':[6.38,.69],
@@ -319,7 +323,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(['telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(['2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -350,7 +354,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(['bora-bora','2000','il-tartufo','orange-costa-sl'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -400,7 +404,10 @@ export function shopWalks(map,items){
      const [lo,hi]=cut[i],p=pair(place(e,(lo+hi)/2/e.len))
      // The low retaining walls of the promenade sit below eye level.
      const counter=item.id==='jimena'||item.id==='kiosco-pizarro-playa'
-     const view=onFoot(p,[e.nx,e.nz],hi-lo,counter?1.32:.28,item.id)
+     // The sign at 162 faces the road from the front of the raised
+     // terrace. The line of sight starts clear of its long planter.
+     const reachSign=item.id==='2000'?9.57:counter?1.32:.28
+     const view=onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
      if(!view){unplaced.push(item);continue}
      const {walk}=view
      // The hotel reception occupies the far end of the long wall along

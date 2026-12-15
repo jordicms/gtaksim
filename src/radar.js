@@ -1,4 +1,5 @@
 import {airport,planeStand,standAngle,stripStart,stripEnd,gateWalk,runwayPoint} from './airfield.js'
+import {tideLine} from './strand.js'
 import {dist,lineX,bearing} from './geo.js'
 import {stopsIn,venues} from './venues.js'
 import {cos,sin,PI} from './sim.js'
@@ -11,7 +12,7 @@ export function radar(map,s){
  const stroke=(g,p,col,width)=>{path(g,p);g.strokeStyle=col;g.lineWidth=width;g.stroke()}
  const dot=(g,p,r,c)=>{g.beginPath();g.arc(...p,r,0,2*PI);g.fillStyle=c;g.fill()}
  g.translate(-left,-top);g.fillStyle='#455a54';g.fillRect(left,top,w,h)
- for(const [offset,c] of [[-25,'#d7c592'],[0,'#1b8396']])fill(g,[[left+w+800,top],...map.shore.map(([x,z])=>[x+offset,z]),[left+w+800,top+h+600]],c)
+ for(const [offset,c] of [[-25,'#d7c592'],[0,'#1b8396']])fill(g,[[left+w+800,top],...tideLine(map.shore).map(([x,z])=>[x+offset,z]),[left+w+800,top+h+600]],c)
  const planeIcon=[[0,-23],[3,-17],[3,-6],[21,1],[21,5],[3,2],[2,14],[8,18],[8,20],[0,19],[-8,20],[-8,18],[-2,14],[-3,2],[-21,5],[-21,1],[-3,-6],[-3,-17],[0,-23]]
  if(map.airfield){
    fill(g,airport.aerodrome[0][1],'#809559')

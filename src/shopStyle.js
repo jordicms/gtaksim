@@ -44,11 +44,14 @@ export const musicShops=['la-lluna','piropo','la-maranya','jinete-palido','selec
  'fruteria-isabel','pasticcio','blau','neutral','el-corb',
  'l-anden','casa-vicente','fuit-lounge','casablanca','tobiko',
  'naturaldea']
+export const summerShops=['bora-bora','supermercado-kon-tiki','biblioteca-del-mar-heliopolis',
+ '2000','alemi','tasca-el-pollo-186','orange-costa-sl','peluqueria-estetica-unisex',
+ 'cesar-ruiz','columbretes','acta2','il-tartufo','sara-tiendas']
 export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...musicShops,...summerShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const artwork=[...elevations,'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
@@ -269,6 +272,13 @@ const tailored={
  'el-refugio':['cafe','none','serif'],
  'pizzeria-san-luis':['negro','none','caps','white'],
  'bora-bora':['arena','none','script','white'],
+ '2000':['arena','none','serif','white'], 'alemi':['arena','none','script','white'],
+ 'tasca-el-pollo-186':['carmin','none','serif','white'], 'orange-costa-sl':['azul','none','sans','white'],
+ 'cesar-ruiz':['azul','none','caps','white'], 'peluqueria-estetica-unisex':['arena','none','sans','white'],
+ 'columbretes':['mar','none','script','white'], 'il-tartufo':['cafe','none','serif','white'],
+ 'acta2':['azul','none','sans','white'], 'sara-tiendas':['carmin','none','script','white'],
+ 'supermercado-kon-tiki':['carmin','none','caps','white'],
+ 'biblioteca-del-mar-heliopolis':['azul','none','caps','white'],
  'jimena':['arena','linen','serif'],
  'kiosco-pizarro-playa':['mar','stripe','caps'],
  'mares-benicassim':['cielo','stripe','serif']

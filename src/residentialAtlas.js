@@ -28,6 +28,43 @@ export function residentialAtlas(small=false){
    const ivory='#fffcf5',iron='#31383a',teal='#2a6b63'
    for(let j=0;j<skins.length;j++)for(let i=0;i<2;i++){
      c.save();c.translate(i*256,j*256);c.beginPath();c.rect(0,0,256,256);c.clip()
+     if(j>=12){
+       // The four south-coast ensembles remain distinguishable when
+       // the close-up railings leave the frustum or vanish in flight.
+       const [wall,frame,slab,highlight,shade]=[
+         ['#e39872','#774733','#f2dbc0','#eccfc1','#a56144'],
+         ['#faf1d8','#9e4034','#fbf7f1','#fbdfbd','#a64333'],
+         ['#ebc8a9','#59372e','#edd0ae','#d6ae88','#815644'],
+         ['#ffecc7','#624132','#f6e5c4','#e9d9c1','#775947']
+       ][j-12]
+       const wide=j===13||j===14,m=wide?5:21,n=j===12?3:4
+       r(wall,0,0,256,256)
+       r(frame,m-4,9,264-2*m,225)
+       for(let v=0;v<n;v++){
+         const w=(256-m*2)/n,l=m+v*w
+         r(grad(j===14?'#362f31':'#2e3942',j===14?'#b18d7e':'#74919c',15,223),l+2,15,w-5,210)
+         c.globalCompositeOperation='destination-out'
+         r('#000000a6',l+3,17,w-7,207)
+         c.globalCompositeOperation='source-over'
+         r('#f1ece333',l+w*.23,18,w*.13,201)
+         r('#0c1a2966',l+1,19,w-1,15)
+       }
+       if(j!==14||i){
+         const drop=j===13?16:i?39:73
+         r(highlight,m,8,256-2*m,drop)
+         for(let t=12;t<8+drop;t+=6)r('#67533e99',m,t,256-2*m,1.3)
+         r(frame,m,drop+8,256-2*m,3)
+       }
+       r('#443d3951',0,166,256,63)
+       if(j===13){
+         for(let v=0;v<=256;v+=16)r(frame,v,149,3,84)
+       }else for(let t=0;t<=256;t+=64)r(frame,t,163,4,70)
+       r(frame,0,153,256,6)
+       r(shade,0,227,256,8);r(slab,0,235,256,21)
+       r('#2d130e4a',0,0,256,7)
+       c.restore()
+       continue
+     }
      const glazed=j===3,porch=j===4,stonework=j===6,shed=j===7
      const rail=j<4||j===10,urban=j===8||j===9||j===11
      const wooden=j===5||stonework||j===8

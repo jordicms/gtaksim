@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Surface,grain} from './art.js'
+import {tideSections} from './strand.js'
 import {airGLSL} from './sky.js'
 import {shelfTexture,shelf} from './groynes.js'
 import {random} from './geo.js'
@@ -8,25 +9,57 @@ import {random} from './geo.js'
 // aligned with the coast used by walking, even at the tip of a breakwater.
 export function shoreGeometry(edge,shore=[]){
  const sea=new Surface(),beach=new Surface()
- const section=(z,next,land)=>{
+ const {spans,section}=tideSections(shore)
+ // Measure the wet strip from its own waterline. The widest part of
+ // each spit stays dry, including where its two shores meet the sand.
+ function sand(x,z,u,next,end,far,wetLeft=false){
+   const row=(a,b,t)=>{
+     const width=Math.max(0,b-a)
+     const depth=Math.min(23,width*(wetLeft?.5:1))
+     const point=(v,d)=>[[v,-.121+.001*d,t],23-d]
+     return [point(wetLeft?a-.23:a,wetLeft?-.23:23),point(wetLeft?a+depth:a,depth),
+       point(b-depth,depth),point(b+.23,-.23)]
+   }
+   const first=row(x,end,z),last=row(u,far,next)
+   const tri=([a,m],[b,n],[c,t])=>beach.tri(a,b,c,0xffffff,[[m,a[2]-z],[n,b[2]-z],[t,c[2]-z]])
+   for(let i=1;i<4;i++){
+     if(first[i][0][0]-first[i-1][0][0]>1e-6)tri(first[i-1],first[i],last[i])
+     if(last[i][0][0]-last[i-1][0][0]>1e-6)tri(first[i-1],last[i],last[i-1])
+   }
+ }
+ function strip(z,next,land){
    const x=edge(z),u=edge(next),height=-.071
+   const q=section((z+next)*.5)
+   const right=q?q.outer(z):x,far=q?q.outer(next):u
    if(land){
-     beach.quad([x-23,-.098,z],[x+.23,-.121,z],[u+.23,-.121,next],[u-23,-.098,next],0xffffff,23.23,next-z)
+     sand(x-23,z,u-23,next,q?.inner?x:right,q?.inner?u:far)
      // Overlap the coarser inland grid at abrupt changes in shoreline angle.
      const reach=(v,w)=>Math.max(0,edge(v)-edge(w))
      const left=x-24-Math.max(reach(z,z+7),reach(z,z-7))
-     const right=u-24-Math.max(reach(next,next+7),reach(next,next-7))
-     beach.quad([left,-.29,z],[x-23,-.098,z],[u-23,-.098,next],[right,-.29,next],0xffffff,1,next-z)
+     const lower=u-24-Math.max(reach(next,next+7),reach(next,next-7))
+     beach.quad([left,-.29,z],[x-23,-.098,z],[u-23,-.098,next],[lower,-.29,next],0xffffff,1,next-z)
    }
-   sea.quad([x-3,height,z],[x+16400,height,z],[u+16400,height,next],[u-3,height,next],0xffffff,16403,next-z)
+   if(q?.inner){
+     const a=q.inner(z),b=q.inner(next)
+     sand(a,z,b,next,right,far,true)
+     // A short sheet of sea runs behind the tip. It must not extend
+     // beyond its own bank or cover the dry sand on the other side.
+     const west=[x-3,height,z],east=[a+.55,height,z]
+     const from=[u-3,height,next],to=[b+.55,height,next]
+     const w=a+.55-x+3,t=b+.55-u+3
+     sea.tri(west,east,to,0xffffff,[[0,0],[w,0],[t,next-z]])
+     sea.tri(west,to,from,0xffffff,[[0,0],[t,next-z],[0,next-z]])
+   }
+   sea.quad([right-3,height,z],[right+16400,height,z],[far+16400,height,next],[far-3,height,next],0xffffff,16403,next-z)
  }
  const end=Math.max(5680,Math.ceil((shore.at(-1)?.[1]||0)/10)*10)
  const points=new Set(shore.map(p=>p[1]).filter(z=>z>-4260&&z<end))
+ for(const {from,to} of spans){points.add(from);points.add(to)}
  for(let z=-4260;z<=end;z+=10)points.add(z)
  const stations=Array.from(points).sort((a,b)=>a-b)
- section(-18000,-4260,false)
- for(let i=1;i<stations.length;i++)section(stations[i-1],stations[i],true)
- section(end,18000,false)
+ strip(-18000,-4260,false)
+ for(let i=1;i<stations.length;i++)strip(stations[i-1],stations[i],true)
+ strip(end,18000,false)
  return {sea,beach}
 }
 

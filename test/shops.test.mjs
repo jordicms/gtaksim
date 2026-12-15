@@ -13,9 +13,10 @@ import {commerce,trades,shopPin} from '../src/shopRoutes.js'
 import {tripGroups,matchingTrips,tripIndex} from '../src/trips.js'
 import {elevationArt} from '../src/elevationArt.js'
 import {avenueTrim} from '../src/avenueShops.js'
+import {summerTrim} from '../src/summerShops.js'
 import {musicTrim,upperTrim} from '../src/musicShops.js'
 import {townTrim} from '../src/oldTownShops.js'
-import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,summerShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -124,7 +125,7 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,20745,20859,21203,21244,21248,21258,21858].map(i=>work.buildings[i]))
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,20745,20859,21203,21244,21248,21258,21858].map(i=>work.buildings[i]))
  for(const i of [17712,17750,17760,17819,18382,18383,18970,19743,19869,19873,20745,20859,21203,21244,21248,21258,21858]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
@@ -192,7 +193,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
  const canvas={save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- for(const id of [...townShops,...avenueShops,...musicShops]){
+ for(const id of [...townShops,...avenueShops,...musicShops,...summerShops]){
    const ref=refs.find(t=>t.id===id)
    assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    let letters=0,glass=0,parts=0
@@ -201,7 +202,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
    assert.ok(letters>0,id)
    assert.ok(glass||id==='nacher'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   const trim=musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
+   const trim=summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
    trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)

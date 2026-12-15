@@ -11,7 +11,7 @@ export function fences(){
  const runs=[]
  for(let a=startBassot;a<endBassot;a+=2.4){
    const b=Math.min(endBassot,a+2.4),z=(a+b)/2
-   if(junction(z)||gates.some(g=>Math.abs(z-g)<2.05))continue
+   if(z>3422&&z<3457||junction(z)||gates.some(g=>Math.abs(z-g)<2.05))continue
    const style=z<3446?'slats':z<3486?'hedge':z<3568?'balusters':'rails'
    runs.push({a,b,z,style})
  }
@@ -109,7 +109,6 @@ export function bassot({scene,at,height,place,pole,spot,palm,pine,plants,props,l
  // The access runs between the trees. Leave the centre of the crossing clear.
  const t=beachZ
  for(const k of [-1,1])b('#b89171',t+1.57*k,8.52,.144,7.36,.027,.275)
- for(let i=0;i<54;i++)b(i%2?'#ccb28a':'#d6bd94',t,12.4+i*.29,.079,.276,.107,1.89)
  spot(pine,t-8.8,10.64,8.85)
  for(let row=0;row<5;row++)b(row%2?'#a2a260':'#9ca15d',t-6.12,15.1+row*2.6,.037,2.61,.07,8.69)
  for(const [u,d,h] of [[-5,17.1,7.22],[-7.73,21.21,6.56],[-4.8,24.3,7.69]])spot(palm,t+u,d,h)

@@ -99,13 +99,16 @@ async function check(touch){
    assert.match(await page.textContent('#meters'),/m$/)
    assert.equal(new URL(page.url()).searchParams.has('vista'),false)
    await snap('gps',true)
-   for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar','bora-bora','mares-benicassim']){
+   for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar',
+     '2000','tasca-el-pollo-186','alemi','orange-costa-sl','peluqueria-estetica-unisex','cesar-ruiz',
+     'bora-bora','columbretes','supermercado-kon-tiki','biblioteca-del-mar-heliopolis','acta2',
+     'il-tartufo','sara-tiendas','minim','mares-benicassim']){
      const id='local-'+key,t=commerce.find(t=>t.id===id)
      await open()
      await filter(t.group)
      await click('[data-vista="'+id+'"]')
      await arrive(id);await snap(key)
-     if(key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'){
+     if(key==='mamma-luisa'||key==='red-burger'||key==='farmacia-alfredo-garcia'||key==='bora-bora'||key==='templat'||key==='il-tartufo'||key==='2000'){
        await click('#clock');await page.fill('#hour','22:20');await click('#apply')
        await page.waitForFunction(()=>document.querySelector('#time').textContent.startsWith('22:'))
        await snap(key+'-noche')

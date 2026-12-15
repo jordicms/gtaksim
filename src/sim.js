@@ -1,3 +1,4 @@
+import {tideSections} from './strand.js'
 import {navigator as roadNavigator} from './navigation.js'
 import {diversions} from './diversions.js'
 import {towerWalk} from './towerWalk.js'
@@ -146,11 +147,13 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
+ s.summerGuests=inland?.summer?.guests
  s.physics=freePhysics(s,inland?.height,notify)
  s.diversions=diversions(s,lane)
  const player=()=>s.flight?.p||s.foot||s.car
  const edge=z=>lineX(map.shore,z)
- function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&p[0]<edge(p[1])-1&&!solid(...p,r)}
+ const tide=tideSections(map.shore)
+ function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&(p[0]<edge(p[1])-1||tide.land(p[0],p[1],Math.max(1,r)))&&!solid(...p,r)}
  function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
  function walkable([x,z],r=.32){
    return safe([x,z],r)&&!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)

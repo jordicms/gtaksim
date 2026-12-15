@@ -1,6 +1,7 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,underMirador} from './civic.js'
+import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
 import {skinStyle,courses} from './housing.js'
 import {inTown} from './streets.js'
 import {ShapeUtils,Vector2,Color} from 'three'
@@ -10,6 +11,8 @@ import {avenue} from './avenue.js'
 
 const wall=['#fff5dc','#f9e3bb','#ffd4b0','#fffbf6','#efb496','#faf6ed','#eddbb8']
 const roof=['#e4d6c6','#d78c64','#d2beb1','#ece4d3']
+// The forward bays of the Hawai twins have continuous projecting galleries.
+const hawaiBays=new Set(['116.3,2924.3','117.8,2930.2','121.6,2933','132.8,2951.2','135.1,2958','138.8,2960.5'])
 const vectors=ring=>ring.map(a=>new Vector2(...a))
 function pack(surface){
  if(!surface.p.length)return null
@@ -26,7 +29,8 @@ export function shell({group,seed}){
  const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
  for(const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal} of group){
    const band=skinStyle(p[0],h,coastal)
-   const tint=wall[Math.floor(r()*wall.length)],top=base+h,rings=[p,...holes]
+   const generic=wall[Math.floor(r()*wall.length)]
+   const tint=towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
      if(len<.02)continue
@@ -41,7 +45,8 @@ export function shell({group,seed}){
      const low=front?bottom-3:foot??base-3
      if(!front?.sills&&!overhang)tops.quad(at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
-   const shade=roof[Math.floor(r()*roof.length)]
+   const cap=roof[Math.floor(r()*roof.length)]
+   const shade=towerRoof(band)??cap
    const verts=rings.flat().map(([x,z])=>[x,top,z])
    const soffit=overhang&&rings.flat().map(([x,z])=>[x,base,z])
    for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))){
@@ -66,6 +71,8 @@ export function details({group,seed}){
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
  for(const {p,h,base,coastal,fronts,civic,overhang} of group){
    if(overhang||civic&&!fronts)continue
+   const band=h>34?apartmentBand(...p[0]):undefined
+   if(band!==undefined){apartmentTrim(writer,p,base,h,band);continue}
    let cornice=0
    for(let i=0;i<p.length;i++){
      const a=p[i],b=p[(i+1)%p.length],len=dist(a,b)
@@ -74,7 +81,7 @@ export function details({group,seed}){
        joinery(writer,face,a,b,face.bottom,face.lintel-face.bottom)
        continue
      }
-     if(civic)continue
+     if(civic||a[1]>2924&&a[1]<2961&&hawaiBays.has(a.join(',')))continue
      if(a[1]>398&&a[1]<1060&&Math.abs(a[0]+156)<66){
        front.facade(a,b,len,base,h,hit)
        continue
@@ -167,13 +174,16 @@ export function recipe(group,cx,cz,height,edge,survey){
 export function skyline({group,seed}){
  const r=random(seed),far=new Surface()
  for(const {p,h,base,holes=[],foot=base-3} of group){
-   const tint=wall[Math.floor(r()*wall.length)],top=base+h,rings=[p,...holes]
+   const band=h>34?apartmentBand(...p[0]):undefined
+   const generic=wall[Math.floor(r()*wall.length)]
+   const tint=towerTone(band)??generic,top=base+h,rings=[p,...holes]
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
      const bays=Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
      far.quad([a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,bays,Math.max(1,Math.round((top-foot)/3.1)))
    }
-   const shade=roof[Math.floor(r()*roof.length)],verts=rings.flat().map(([x,z])=>[x,top,z])
+   const cap=roof[Math.floor(r()*roof.length)]
+   const shade=towerRoof(band)??cap,verts=rings.flat().map(([x,z])=>[x,top,z])
    for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors)))far.tri(verts[i],verts[j],verts[k],shade,[[0,0],[0,0],[0,0]])
  }
  return {tops:pack(far)}

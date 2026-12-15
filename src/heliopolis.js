@@ -1,3 +1,4 @@
+import {betweenRocas,betweenVistamar} from './estates.js'
 import {Batch,box,tube,ball,contactPatch,label} from './art.js'
 import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './bassot.js'
 import {lineX,random} from './geo.js'
@@ -29,7 +30,7 @@ export function mohinoFrontage(){
  const runs=[]
  for(let a=3142;a<startBassot;a+=2.5){
    const b=Math.min(a+2.5,startBassot),z=(a+b)*.5
-   if(access(z)||[3163,3248,3291,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
+   if(z>3256&&z<3301||betweenVistamar(z)||access(z)||[3163,3248,3291,3309,3365].some(t=>Math.abs(t-z)<2.1))continue
    runs.push({a,b,z})
  }
  return runs
@@ -45,7 +46,7 @@ export function coastCrossings(map){
 function* sections(crosses){
  for(let t=2805.5;t<endBassot;t+=1.5){
   const end=Math.min(t+1.5,endBassot),z=(t+end)*.5
-  yield {t,end,z,near:crosses.some(v=>Math.abs(v-z)<1.9)}
+  yield {t,end,z,near:crosses.some(v=>Math.abs(v-z)<1.9)||[3053.1,3077.5].some(v=>Math.abs(v-z)<2.06)}
  }
 }
 export function promenadeGround(map,obstacles,parked=[]){
@@ -139,7 +140,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   crossingSign({place,pole},z,4.95)
  }
  for(let z=2811;z<endBassot-2;z+=13.35){
-  if(crosses.some(v=>Math.abs(v-z)<(z>startBassot?4.6:2.4))||Math.abs(z-3102)<4||Math.abs(z-stopZ)<11||Math.abs(z-beachZ)<8)continue
+  if([3053.1,3077.5,3097.7,3519.6].some(v=>Math.abs(z-v)<4.1)||crosses.some(v=>Math.abs(v-z)<(z>startBassot?4.6:2.4))||Math.abs(z-3102)<4||Math.abs(z-stopZ)<11||Math.abs(z-beachZ)<8)continue
   for(const s of [-1,1])pole(z+s*.27,2.32,.56,.035)
   b(ink,z,2.32,.56,.07,.07,.72)
   const d=10.72
@@ -147,7 +148,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   b('#967c59',z,d,.129,1.49,.045,1.49)
   if(z<2988&&z>2895||z>3142&&Math.round(z/13.35)%3===0||rng()<.28)spot(pine,z,d,6.6+rng()*1.7)
   else spot(palm,z,d,6+rng()*3)
-  if(z>2880&&z<3100)spot(palm,z+5.25,15+rng()*4,5.1+rng()*3)
+  if(z>2880&&z<3100){rng();rng()} // Keep the remaining tree sequence stable.
   if(rng()<.54){
     place(props.Banco,0xffffff,z+2,10.48,.13,1,1,1,Math.PI/2)
     place(props.Papelera,0xffffff,z+3.45,10.64,.13,1,1,1)
@@ -170,7 +171,7 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   if(access(z)||Math.abs(z-3006)<1.75||Math.abs(z-3042)<1.9)continue
   const d=-6.08
   // The restaurant opens onto the pavement between the white screens.
-  if(Math.abs(z-2920)<4.8)continue
+  if(z>=2909&&z<=2956||z>=3019&&z<=3026||betweenRocas(z))continue
   if(z<2964){
    b('#e5e2d9',z,d,.95,.12,2.2,1.2)
    for(let i=0;i<6;i++)b('#c8c8c3',z+i/6-.42,d+.071,.96,.04,2.17,.029)
@@ -221,10 +222,6 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
  for(let j=-4;j<=4;j++)b(white,z,6.53+j*.185,2.67-j*j*.016,.21,.091,4.58,0,0,-.17*j)
  b(blue,z,7.01,1.37,.13,1.26,3.94)
  b(white,z,6.51,.59,.56,.121,3.34)
- for(let j=0;j<10;j++)b(j%2?white:blue,3092+j*.197,9.3,1.23,1.8,2.45,.24)
- b(white,3092.9,9.3,2.56,2.21,.19,2.62)
- const [x,v,a]=at(3092.9,8.38)
- label(scene,'Benicàssim  ·  Platges',x,height(x,v)+2.12,v,a-Math.PI/2,2.2,.39,blue)
  const view={scene,at,height,place,pole,spot,palm,pine,plants,props,lights}
  bassot(view)
  ratlla({...view,batch,shadow,asphalt,paving,elevated,paint,map,crosses})

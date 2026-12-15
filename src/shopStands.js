@@ -1,3 +1,4 @@
+import {groundFoot} from './civic.js'
 import {move,yaw,segment} from './geo.js'
 
 // Surveying splits some straight shopfronts into slivers. Join those runs
@@ -10,6 +11,10 @@ const runs=new Map([
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
 export function facadeBuilding(b,index){
+ if((index===13073||index===13939)&&b){
+   const p=groundFoot(b)
+   return p===b.p?b:{...b,p}
+ }
  const span=runs.get(index)
  if(!span||!b)return b
  const {p}=b,[count,first]=span
@@ -25,7 +30,7 @@ export function facadeBuilding(b,index){
 }
 export function shopMap(map){
  const buildings=map.buildings.slice()
- for(const bi of runs.keys())if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
+ for(const bi of [13073,13939,...runs.keys()])if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
  return {...map,buildings}
 }
 
@@ -37,10 +42,11 @@ export const counters={
  'kiosco-pizarro-playa':[-53.8,-956.4,1.67,4.4,3.8],
  'mares-benicassim':[874.2,4335.4,1.51,10,5],
  'gorilla-box-benicassim':[-604.2,1086.6,0,9,5.3],
- 'columbretes':[130,2851,-1.2,7,5.2],
+ 'columbretes':[172.99,2916.11,1.01154,5,4],
  'botavara':[-94.9,508.7,1.31,9.85,4.87],
  // The youth centre fills the missing piece of the row at Els Dolors 42–44.
- 'la-maranya':[-1054.65,-153.25,2.319,7.36,8.35]
+ 'la-maranya':[-1054.65,-153.25,2.319,7.36,8.35],
+ 'biblioteca-del-mar-heliopolis':[240.65,3044.18,-2.13055,6.6,4.6]
 }
 export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>({
  id,p:[[0,1],[0,-1],[-d,-1],[-d,1]].map(([v,k])=>move([x,z],a,v,k*w/2)),h:id==='la-maranya'?6.5:3.47,levels:id==='la-maranya'?2:1
