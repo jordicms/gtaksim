@@ -25,8 +25,8 @@ const at=(name,x,z)=>offset(sites[name],x,z).slice(0,2)
 test('Las vistas de Bayer, La Pau y Els Dolors dejan sitio al coche y al peatón en las dos ediciones',()=>{
  const center=tripGroups.Centro
  const ids=center.slice(center.indexOf('arboles-del-paseo'),center.indexOf('ventanas-dolors')+1)
- assert.equal(ids.length,39)
- assert.equal(Object.keys(bayerDoors).length,47)
+ assert.equal(ids.length,41)
+ assert.equal(Object.keys(bayerDoors).length,51)
  for(const id of [...ids,...Object.keys(bayerDoors).map(key=>'local-'+key)]){
    const t=trips.find(q=>q.id===id)
    if(t.shop)assert.ok(dist(approachBayer(t.shop.id),t.walk)<.01,id)
@@ -42,7 +42,8 @@ test('Las vistas de Bayer, La Pau y Els Dolors dejan sitio al coche y al peatón
 test('Un solo destino por local aunque la dirección o el nombre hayan cambiado',()=>{
  const search=tripSearch(trips),ids=trips.map(t=>t.id)
  const first=text=>search(ids,text)[0]
- for(const [text,goal] of [['Paquita Bayer','el-patio-de-la-masia'],['Pass4word','adrian-fernandez'],
+ for(const [text,goal] of [['Dinamic','dinamic'],['Coworking Dynamic','dinamic'],['Dynamic','dinamic'],['Nou Café','nou-cafe'],
+   ['Paquita Bayer','el-patio-de-la-masia'],['Pass4word','adrian-fernandez'],
    ['Paola Sánchez','natura'],['Català Tapa','denny-s-bar'],['Taina','viatges-taina'],['Denny','denny-s-bar']]){
    assert.equal(first(text),'local-'+goal,text)
  }
@@ -80,8 +81,8 @@ test('El paseo y Bayer comparten restaurante y La Pau recibe el retorno de El Me
 test('El color de las dos aceras se conserva al simplificar edificios y preparar las vistas lejanas',()=>{
  const simple=shopMap(map).buildings
  const {fronts,buildings}=retailBlocks(map,buildingIndex(map.buildings))
- assert.equal(map.buildings.filter(bayerFinish).length,56)
- assert.equal(simple.filter(bayerFinish).length,56)
+ assert.equal(map.buildings.filter(bayerFinish).length,64)
+ assert.equal(simple.filter(bayerFinish).length,64)
  for(const [i,b] of map.buildings.entries()){
    const finish=bayerFinish(b)
    if(!finish)continue
@@ -111,10 +112,10 @@ test('Las esquinas de los puestos y las mesas quedan en la acera, fuera del trá
      for(const [r,a,b] of lanes)assert.ok(segment(x,z,a,b).d>r.w/2+.15,name+' · '+r.id)
    }
  }
- assert.equal(bayer.dining.length,53)
- assert.equal(bayer.guests.length,215)
+ assert.equal(bayer.dining.length,56)
+ assert.equal(bayer.guests.length,229)
  assert.equal(bayer.shades.length,0)
- assert.equal(bayer.props.length,112)
+ assert.equal(bayer.props.length,117)
  for(const {q,venue,origin,width,high,y} of bayer.dining){
    assert.ok(dist(q,origin)<.001,venue)
    assert.equal(width,high?.496:1.04)
@@ -135,6 +136,24 @@ function follow(s,point){
  }
  assert.ok(i<512,'Bloqueo en '+s.foot+' hacia '+point)
 }
+test('El portal 9B colinda con el café y las dos puertas siguen accesibles desde la plaza',()=>{
+ const shop=id=>catalog.find(t=>t.id===id)
+ const studio=shop('dinamic'),cafe=shop('nou-cafe')
+ assert.equal(studio.address,'Bad Salzdetfurth, 9B')
+ assert.equal(cafe.address,'Bad Salzdetfurth, 11')
+ assert.equal(catalog.filter(o=>o.id==='dinamic').length,1)
+ const {buildings}=shopMap(map)
+ const ends=({wall:[b,i]})=>buildings[b].p.slice(i,i+2)
+ assert.deepEqual(ends(studio)[0],ends(cafe)[1])
+ assert.equal(bayer.dining.filter(d=>d.venue==='nou-cafe').length,3)
+ for(const s of [game,alternate]){
+   jump(s,trips[tripIndex('?vista=local-dinamic')])
+   follow(s,at('dinamic',.284,.88))
+   follow(s,at('dinamic',1,2.13))
+   follow(s,at('nou',-3.72,2.055))
+   follow(s,at('nou',-3.72,.794))
+ }
+})
 test('La fila interior de soportes conserva el paso bajo los toldos de Pérez Bayer',()=>{
  for(const s of [game,alternate])for(const [key,x,start,end] of bayerRoofs){
    const id=Object.keys(bayerDoors).find(id=>bayerDoors[id][0]===key)

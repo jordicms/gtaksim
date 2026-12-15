@@ -68,7 +68,8 @@ export const bayerShops=[
  'che-fame-da-lupi','lola','la-pescaderia','ernesto',
  'la-favorita','mala-pecora','susana','homo-panis',
  'lerele-tasca','monxo-s-burger','beni-sport','pipes-i-carasses',
- 'adara','natura','viatges-taina'
+ 'adara','natura','viatges-taina',
+ 'dinamic','nou-cafe','clinica-miriam-arbas','casa-moldova'
 ]
 export const tomasShops=[
  'hostal-beni','yoga-beyond','gina-peluqueria','madre-superiora',
@@ -120,7 +121,7 @@ export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano',
 // cover a second storey, plus two corners seen from the adjoining street.
 export const tomasSides={'mamma-side':'mamma-luisa','bazar-side':'merca-euro-sant-tomas',
  'sabadell-side':'banco-sabadell','seguros-side':'santa-lucia','charquito-side':'el-charquito'}
-export const bayerSides={'pimienta-side':'la-pimienta-rosa','mejillon-side':'el-mejillon'}
+export const bayerSides={'dinamic-side':'dinamic','nou-side':'nou-cafe','arbas-side':'clinica-miriam-arbas','pimienta-side':'la-pimienta-rosa','mejillon-side':'el-mejillon'}
 export const artwork=[...elevations,...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to

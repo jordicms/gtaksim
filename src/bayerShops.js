@@ -1,3 +1,4 @@
+import {frontage,paintFront,trimFront} from './dolorsShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 const white='#fffdf2',milk='#efe8d8',sand='#d6b48c',brick='#ac6141',brass='#a28254'
 const bark='#624332',moss='#637144',green='#23795b',sage='#88a595',blue='#24477c',red='#bc3537'
@@ -6,6 +7,7 @@ const sea='#178494',slate='#3c576a',rose='#e89bb6',copper='#914b32',plum='#732c3
 const linen=[milk,brick,bark,blue,rose,green],food=[red,gold,green,coral,milk,berry,moss]
 
 export function bayerElevation(id,tools){
+ if(Object.hasOwn(frontage,id))return paintFront(id,tools)
  const {r,write,beam,wall,bright,pane,doors,lamp,stock,glass,oval,leaves,
    framed,line,frame,blind,menu,rack,table,listings,pastries,tile,diamond,sign}=displayTools(tools)
  const caption=(s,y,color=coal,h=12)=>write(s,256,y,466,h,color)
@@ -632,6 +634,7 @@ const fittings={
 
 export function bayerTrim(store,b,depth){
  const id=store.panel||store.id
+ if(Object.hasOwn(frontage,id))return trimFront(id,b,depth)
  const {posts,header,light,shade,knob}=displayTrim(b,depth)
  const [tint,y,xs,handles=[],edge=tint]=fittings[id]
  header(tint,y)

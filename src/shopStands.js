@@ -11,6 +11,8 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // The two shutters and the inset portal of Bad Salzdetfurth 9B.
+ [19964,[15,7,12]],[19966,[6,2,5]],
  [20688,[8,0,5]],[21365,[34,13,19,23,29,30]],[21430,[15,10,13]],[21672,[10,1,4]],[21865,[15,7,10]],
  [22632,[25,0,13]],
  [20071,[18,15,18]],[20582,[6,1,4]],[20597,[14,1,3]],[20679,[14,2,12]],

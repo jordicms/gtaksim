@@ -6,6 +6,10 @@ import {buildingIndex} from './geo.js'
 // Local origin at the centre of each front, x to the right as seen
 // from the pavement, z outwards. Keep the same frames in both editions.
 export const bayerSites={
+ dinamic:[-1102.7,-119.8,3.113822],
+ nou:[-1111.45,-120.5,3.02561],
+ arbas:[-1089.25,-119.05,3.05093],
+ moldova:[-1046,-116.25,3.06112],
  also:[-881.3,-474.1,1.673003],
  ciento:[-918.25,-439.4,4.7903556],
  velvet:[-876.15,-426.2,1.6832235],
@@ -66,6 +70,10 @@ export const bayerSites={
 // Maximum width to assign on shared walls, then the pedestrian's
 // position relative to the shopfront. The street guide uses these too.
 export const bayerDoors={
+ 'dinamic':['dinamic',19,-.376,7.44],
+ 'nou-cafe':['nou',19,1.151,8.209],
+ 'clinica-miriam-arbas':['arbas',19,-.527,6.574],
+ 'casa-moldova':['moldova',19,1.418,6.237],
  'also-restaurant':['also',19,0.39,9.127],
  'ciento-2':['ciento',19,0.99,6.18],
  'velvet-coffee':['velvet',19,0.622,8.474],
@@ -228,6 +236,16 @@ export function bayerPlan(map,obstacles,parked){
  tables('pipes-i-carasses',[-1.381,1.713],.811,cream,true)
  focus('sport').element('board',-2.283,.957,.773,.579,1.343,.184)
  focus('panis').element('grain',1.479,.873,.677,.625,1.376,.288)
+ // Rotate the narrow terrace so both chairs face along the pavement.
+ for(const x of [-1.918,.217,2.359]){
+   const seat=offset(bayerSites.nou,x,.691)
+   seat[2]+=Math.PI*.5
+   meal('nou-cafe',seat,0,0,.088,['#373536','#353234','#97714e'])
+ }
+ const entrance=focus('nou')
+ entrance.area(0,.691,10.36,1.426)
+ for(const x of [-4.886,-2.982,-.85,1.291])entrance.element('bollard',x,1.476,.116,.116,.814)
+ focus('moldova').element('produce',.938,.132,1.423,.142,.83)
  const parking=carPark(bayerSites,obstacles,parked)
  focus('paseo').area(-48.66,25.29,304.56,27.7)
  const inCourt=buildingIndex(areas)

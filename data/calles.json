@@ -9,7 +9,7 @@
   {"name":"Carrer Sant Tomàs","faces":131,"metres":754,"shops":78,"plates":7,"point":[-975.98,-210.82],"walk":[-970.81,-223.76],"look":0.5404},
   {"name":"Carrer d'Encarnación Marzá","faces":6,"metres":52,"shops":0,"plates":1,"point":[-1057.28,-269.24],"walk":[-1061.13,-244.9],"look":-2.8466},
   {"name":"Carrer d'Uruguay","faces":5,"metres":28,"shops":0,"plates":2,"point":[-1137.27,-224.02],"walk":[-1149.84,-229.27],"look":-0.8382},
-  {"name":"Carrer de Bad Salzdetfurth","faces":23,"metres":173,"shops":5,"plates":1,"point":[-1061.4,-120.35],"walk":[-1048.7,-122.21],"look":2.3665},
+  {"name":"Carrer de Bad Salzdetfurth","faces":25,"metres":184,"shops":6,"plates":1,"point":[-1061.4,-120.35],"walk":[-1048.7,-122.21],"look":2.3665},
   {"name":"Carrer de Borriana","faces":4,"metres":27,"shops":0,"plates":2,"point":[-778.7,-297.35],"walk":[-770.92,-305.17],"look":0.5094},
   {"name":"Carrer de Carles Sarthou Carreres","faces":1,"metres":12,"shops":1,"plates":1,"point":[-811.3,-617.45],"walk":[-801.95,-607.44],"look":2.6495},
   {"name":"Carrer de Correus","faces":4,"metres":82,"shops":1,"plates":1,"point":[-883.81,-353.79],"walk":[-895.79,-350.55],"look":-1.6967},

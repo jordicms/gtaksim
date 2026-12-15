@@ -32,13 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 338 fachadas hechas a medida y 197 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 342 fachadas hechas a medida y 193 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
 1. **Avenida de Castelló.** Revisar por manzanas los 30 locales que aún usan escaparate genérico. Las distintas grafías de la avenida reúnen 47 direcciones del catálogo.
 2. **Leopoldo Querol, Estatut y Josep Barberà i Ceprià.** Completar los cruces con la avenida y las vías del centro. Quedan 7 fachadas en Querol, 6 en Estatut y 4 en Barberà.
-3. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 15, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
+3. **Il·lustració, La Sequiota y Secretari Chornet.** Quedan 14, 11 y 10 fachadas respectivamente. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 34 · El 9B y la terraza del Nou Café · 15 de diciembre de 2026
+
+- [Dinamic y el Nou Café](README.md#del-coworking-al-café) comparten medianera. Se conserva el enlace de la oficina al corregir la antigua dirección de Il·lustració. La búsqueda admite Dynamic y Dinamic.
+- Dos vistas a pie, seis referencias, cuatro alzados y tres retornos laterales. El callejero registra 1.563 frentes y 305 locales. Los 920 destinos incluyen 537 comercios y servicios.
+- El giro desde Les Oliveres conserva su radio libre y las dos ediciones del juego permiten recorrer el espacio entre las mesas, el coworking y la puerta del café.
 
 ## Iteración 33 · Movimiento y coches de la calle · 15 de diciembre de 2026
 

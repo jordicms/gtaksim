@@ -183,7 +183,19 @@ function prop(view,item){
  }else if(kind==='planter'||kind==='potPalm')planter(k,item)
  else if(kind==='news'||kind==='shoes')rack(k,kind,w,h)
  else if(kind==='board')board(k,item)
- else if(kind==='crates'){
+ else if(kind==='bollard'){
+   t(iron,0,0,h*.53,.057,h,.057)
+   t('#b7bfc3',0,0,h*.883,.059,.058,.059)
+   t(night,0,0,h+.029,.058,.027,.058)
+ }else if(kind==='produce'){
+   for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+     const x=j*.708-.354,z=.039-.038*i,y=.173+.247*i
+     b([night,cobalt,coffee][i],x,z,y,.68,.197,.064,0,-.064)
+     b(ink,x,z+.033,y,.176,.041,.013)
+     for(let n=0;n<10;n++)o([poppy,olive,yellow,amber,pine,wine][2*i+j],
+       x+.136*(n%5-2),z+(n<5?.016:-.016),y+.113+n%3*.009,.066,.059,.024)
+   }
+ }else if(kind==='crates'){
    for(let j=0;j<3;j++){
      b(poppy,0,0,.188+j*.229,.451,.214,.319)
      b('#7b1d14',0,.162,.209+j*.229,.148,.053,.019)
@@ -199,6 +211,22 @@ function prop(view,item){
  }else pinarProp(view,item)
 }
 function quarter(view){
+ for(const [site,w] of [[sites.nou,10.36],[sites.dinamic,7.19],[[-1097.25,-119.65,3.11457],3.7],[[-1093.7,-119.45,3.05359],3.4],[sites.arbas,5.49]]){
+   const {floor}=kit(view,site)
+   floor('#d2b39e',0,.811,w,1.531,.033)
+   for(let i=0;i<w-.39;i+=.739)floor('#bc8577',i-w*.5+.343,.809,.323,1.548,.037)
+   floor('#e3d3c3',0,1.679,w,.169,.04)
+ }
+ // The fruit shop is right against the lane. Only the high canopy
+ // projects beyond its shallow counter.
+ {
+   const {b}=kit(view,sites.moldova)
+   b('#b5c5ce',.326,.697,2.273,3.376,.057,1.239,0,.212)
+   b('#dae9ed',.326,1.285,2.071,3.381,.183,.053)
+   for(let i=0;i<16;i++)b('#aac4d0',-1.259+i*.211,1.285,1.988,.205,.068,.041)
+   for(const s of [-1,1])b('#848c8e',.326+s*1.59,.563,2.188,.044,.058,1.059,0,.06)
+ }
+
  // The supporting wall and the open concrete bays meet on the old parcel line.
  {
    const {q,b,y0}=kit(view,sites.mural)
@@ -246,6 +274,7 @@ function quarter(view){
    b(ink,.876,.94,4.311,1.636,.067,.067)
  }
  for(const [key,x,y,label,color,fg,width] of [
+   ['arbas',2.24,2.733,'Clínica Dental',night,white,1.001],
    ['patio',-2.638,2.731,'EL PATIO',ivory,coffee,1.016],['dulce',-1.081,2.818,'Dulcemelo',white,berry,.78],
    ['mare',-1.827,2.693,'MARE NOSTRUM',ivory,cobalt,.906],['esquina',-3.777,2.838,'El Mejillón',ink,ivory,1.003],
    ['solea',2.596,2.952,'S O L E A',cobalt,ivory,.946],['natura',2.369,2.962,'BEAUTY LAB',white,ink,1.023]]){
@@ -283,7 +312,7 @@ export function bayerView(view){
    else{
      terraceTable(view,origin,x,z,y,palette)
      const {t,b}=kit(view,origin)
-     const cafe=table.venue==='velvet-coffee'
+     const cafe=table.venue==='velvet-coffee'||table.venue==='nou-cafe'
      for(const k of [-1,1]){
        t(ivory,0,.213*k,y+.842,cafe?.098:.148,.018,cafe?.098:.148)
        t(cafe?white:pearl,0,.213*k,y+.861,cafe?.059:.117,cafe?.083:.021,cafe?.059:.117)

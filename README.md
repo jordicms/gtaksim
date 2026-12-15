@@ -236,9 +236,15 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 382 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 338 alzados a medida. De los otros destinos, 197 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 388 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 342 alzados a medida. De los otros destinos, 193 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
+
+### Del coworking al café
+
+En **J → Centro** elige **Del coworking al café** para ver el 9B de Bad Salzdetfurth junto al Nou Café del 11. El buscador acepta **Dynamic**, **Dinamic** y **Coworking**. También puedes salir desde **La esquina del Nou Café** y caminar entre la terraza y las entradas de la clínica y Casa Moldova.
+
+El portal, el gres, el chaflán y el color del café se han contrastado con imágenes de calle. En la referencia de 2022 los bajos del 9B están cerrados. El vidrio, el rótulo y el interior visible son una interpretación de las [referencias de la oficina](COMERCIOS.md#bad-salzdetfurth-y-la-placeta).
 
 ### Bayer, La Pau y Els Dolors
 
@@ -363,7 +369,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **918 destinos**. En **Todos** aparecen las 315 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **920 destinos**. En **Todos** aparecen las 317 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -473,6 +479,8 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Los lunares de Lola](https://jordicms.github.io/gtaksim/index.html?vista=lunares-lola) | A pie · La puerta del 13 y la pizarra junto al árbol |
 | ↗ | [El paso del hotel Solea](https://jordicms.github.io/gtaksim/index.html?vista=solea-dolors) | A pie · La fachada de los postigos azules junto a la banda de piedra |
 | ↗ | [Las flores de La Dispensa](https://jordicms.github.io/gtaksim/index.html?vista=las-flores-del-vino) | A pie · Flores sobre las botellas, junto a la pared de baldosa de La Niña |
+| ↗ | [Del coworking al café](https://jordicms.github.io/gtaksim/index.html?vista=dinamic-nou-cafe) | A pie · La oficina de Dinamic en el 9B y el Nou Café junto a la plaza de los Dolores |
+| ↗ | [La esquina del Nou Café](https://jordicms.github.io/gtaksim/index.html?vista=chaflan-del-nou) | A pie · De las ventanas del 11 al coworking de Bad Salzdetfurth |
 | ↗ | [Las mesas de la placeta](https://jordicms.github.io/gtaksim/index.html?vista=entrada-dolors) | A pie · Las dos hileras de mesas junto a los bancos de la plaza |
 | ↗ | [La puerta del 29](https://jordicms.github.io/gtaksim/index.html?vista=la-puerta-del-29) | A pie · Reja clara sobre el zócalo azul de la casa de Susana |
 | ↗ | [El horno de Els Dolors](https://jordicms.github.io/gtaksim/index.html?vista=trigo-en-dolors) | A pie · El cesto de pan junto a la puerta de Homo Panis |

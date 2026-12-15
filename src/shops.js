@@ -45,7 +45,13 @@ export function retailBlocks(map,solid,labels=[]){
      const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
      attach([bi,i,-1,start,start+width,reach],{...style,...sub,tables:undefined},true)
    }
-   if(row.id==='mamma-luisa'){
+   if(row.id==='dinamic'){
+     wing(19966,2,'dinamic-side')
+   }else if(row.id==='nou-cafe'){
+     wing(19921,3,'nou-side')
+   }else if(row.id==='clinica-miriam-arbas'){
+     wing(19932,1,'arbas-side')
+   }else if(row.id==='mamma-luisa'){
      const [block]=row.wall
      wing(block,4,'mamma-side',2.1,0)
      wing(block,3,'mamma-side',6.98,.56)

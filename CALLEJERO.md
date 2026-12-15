@@ -16,7 +16,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
-| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 23 | 173 | 5 | 1 |
+| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 6 | 1 |
 | [Carrer de Borriana](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-borriana) | 4 | 27 | 0 | 2 |
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |

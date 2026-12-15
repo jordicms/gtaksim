@@ -27,8 +27,8 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,66)
  assert.equal(fronts.size,1184)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1561)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),304)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1563)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),305)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),136)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{

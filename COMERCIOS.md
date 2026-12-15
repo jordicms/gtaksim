@@ -14,29 +14,29 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**338 fachadas dibujadas a medida** de 535 locales con pared. Quedan 197 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**342 fachadas dibujadas a medida** de 535 locales con pared. Quedan 193 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Av. de Castelló | 47 | 17 | 30 | 0 |
-| Il·lustració | 15 | 0 | 15 | 0 |
+| Il·lustració | 14 | 0 | 14 | 0 |
 | La Sequiota | 11 | 0 | 11 | 0 |
 | Secretari Chornet | 10 | 0 | 10 | 0 |
 | Leopoldo Querol | 11 | 4 | 7 | 0 |
 | Mestre Albéniz | 7 | 0 | 7 | 0 |
 | Estatut | 10 | 4 | 6 | 0 |
 | Cristóbal Colón | 8 | 2 | 6 | 0 |
-| Resto del mapa | 418 | 311 | 105 | 2 |
-| **Total del mapa** | 537 | 338 | 197 | 2 |
+| Resto del mapa | 419 | 315 | 102 | 2 |
+| **Total del mapa** | 537 | 342 | 193 | 2 |
 
 <details><summary>Ver las 85 calles, plazas y zonas por número de fachadas pendientes</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Av. de Castelló | 47 | 17 | 30 | 0 |
-| Il·lustració | 15 | 0 | 15 | 0 |
+| Il·lustració | 14 | 0 | 14 | 0 |
 | La Sequiota | 11 | 0 | 11 | 0 |
 | Secretari Chornet | 10 | 0 | 10 | 0 |
 | Leopoldo Querol | 11 | 4 | 7 | 0 |
@@ -54,7 +54,6 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Mestre Cubells | 4 | 0 | 4 | 0 |
 | Torre Sant Vicent | 10 | 7 | 3 | 0 |
 | Jutge Manuel Gual | 4 | 1 | 3 | 0 |
-| Bad Salzdetfurth | 3 | 0 | 3 | 0 |
 | Benicàssim · sin vía indicada | 3 | 0 | 3 | 0 |
 | Mossèn Oliver | 3 | 0 | 3 | 0 |
 | Pere II el Cerimoniós | 3 | 0 | 3 | 0 |
@@ -100,6 +99,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | La Pau | 10 | 10 | 0 | 0 |
 | Passeig de Pérez Bayer | 7 | 7 | 0 | 0 |
 | Passeig de Bernat Artola | 5 | 4 | 0 | 1 |
+| Bad Salzdetfurth | 4 | 4 | 0 | 0 |
 | Pontazgo | 4 | 4 | 0 | 0 |
 | Passeig de Pilar Coloma | 3 | 2 | 0 | 1 |
 | Plaça dels Dolors | 3 | 3 | 0 | 0 |
@@ -122,6 +122,11 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Bad Salzdetfurth y la placeta
+
+- **Coworking Dinamic.** La ficha municipal todavía apunta a Il·lustració. La dirección del [Sede del 9B](https://castillocanton.com/en/contact/) y el portal del Catastro sitúan la oficina en el bajo junto al Nou Café del 11. El enlace anterior y la búsqueda «Dynamic» llegan al mismo local.
+- La vista de agosto de 2022 sirve de referencia para el gres, el balcón y el portal. El escaparate abierto es una interpretación con la rotulación de [Coworking Dinamic](https://coworkingdinamic.es/) y el mobiliario de las salas. Las mesas del café dejan paso entre las dos entradas.
 
 ### Bayer, La Pau y Els Dolors
 
@@ -217,10 +222,10 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 
 | Referencia | Criterio | Locales |
 |---|---|---:|
-| Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 202 |
+| Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 199 |
 | OSM | Punto o contorno de OpenStreetMap. | 36 |
-| Ficha | Marcador del directorio municipal. | 16 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 283 |
+| Ficha | Marcador del directorio municipal. | 15 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 287 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -615,6 +620,12 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [380 · Gimnasio Beni Sport](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0543656,0.0606631&heading=329&fov=90) | noviembre de 2024 | Muro de grafito, gran marco lima, carpintería blanca, letras negras y blancas bajo el vuelo de ladrillo. |
 | [381 · Peluquería Adara](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0538842,0.0595912&heading=329&fov=90) | noviembre de 2024 | Fachada en gris, hueco estrecho con el 140, pequeña placa de servicios y escaparate a la derecha. |
 | [382 · Paola Sánchez junto al 142](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537953,0.0593857&heading=270&fov=90) | noviembre de 2024 | Puerta retranqueada entre cristales con franjas translúcidas, rótulo blanco a juego con el cartel perpendicular y placa. |
+| [383 · El acceso al 9B](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=234&fov=90) | agosto de 2022 | Dos persianas aún bajadas, aplacado claro y banda superior de gres marrón, portal retranqueado a la derecha y balcones de vidrio mate. |
+| [384 · De Dinamic al café](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=325&fov=88) | agosto de 2022 | El portal 9B linda con la entrada del café. Mesas a ambos lados, árboles de sombra, franja táctil y adoquines grises. |
+| [385 · Nou Café](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0556582,0.06215&heading=209&fov=93) | agosto de 2022 | Ocre con zócalo de piedra oscura, acceso escalonado, carta negra, letra cursiva, ventana cuadrada y retorno acristalado en el chaflán. |
+| [386 · Clínica dental del 9](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554281,0.0623696&heading=276&fov=83) | agosto de 2022 | Frente y banderola negros con un diente claro y nombre en dorado. El acceso está a la derecha del vidrio. Balcón oscuro y pilar cilíndrico. |
+| [387 · Entre el 9 y el 9B](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555007,0.0623&heading=234&fov=90) | agosto de 2022 | Persiana de grafito y puerta negra sobre el zócalo de la entrada, ladrillo crema, pilares claros y bolardos de hierro. |
+| [388 · Casa Moldova](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0551488,0.0626344&heading=187&fov=94) | abril de 2015 | Marco rojo, toldo azul con borde ondulado, letras azules sobre fondo blanco y cajas de fruta al lado de Susana. |
 
 ## Comer
 
@@ -646,7 +657,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Cafetería la Corretgera](https://jordicms.github.io/gtaksim/index.html?vista=local-la-corretgera) | Cafetería | Albéniz, 21 | Portal | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-corretgera/) · [OSM](https://www.openstreetmap.org/node/9172613798) |
 | [Cafetería Mogano](https://jordicms.github.io/gtaksim/index.html?vista=local-mogano) | Cafetería | Sant Tomàs, 80 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-mogano/) · [OSM](https://www.openstreetmap.org/node/12278465501) · [Vista 311](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0556379,0.0647731&heading=144&fov=90) |
 | [Cafetería Monasteri de Aleix](https://jordicms.github.io/gtaksim/index.html?vista=local-monasteri-de-aleix) | Cafetería | Sant Tomàs, 68 | Portal | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-monasterio/) · [Vista 5](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.055265,0.064026&heading=127&fov=99) |
-| [Cafetería Nou Café](https://jordicms.github.io/gtaksim/index.html?vista=local-nou-cafe) | Cafetería | Bad Salzdetfurth, 11 | Ficha | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-nou-cafe/) |
+| [Cafetería Nou Café](https://jordicms.github.io/gtaksim/index.html?vista=local-nou-cafe) | Cafetería | Bad Salzdetfurth, 11 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-nou-cafe/) · [Vista 383](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=234&fov=90) · [Vista 384](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=325&fov=88) · [Vista 385](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0556582,0.06215&heading=209&fov=93) |
 | [Cafetería Nou Casino](https://jordicms.github.io/gtaksim/index.html?vista=local-nou-casino) | Cafetería | Las Cruces, 8 | Portal | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-nou-casino/) · [OSM](https://www.openstreetmap.org/node/12278506619) |
 | [Cafetería Piscina Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-cafeteria-piscina) | Cafetería | Torre San Vicente, 41 | Portal | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-piscina-benicassim/) |
 | [Cafetería Pons](https://jordicms.github.io/gtaksim/index.html?vista=local-pons) | Cafetería | Sant Tomàs, 37 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-pons/) · [Vista 325](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0546213,0.0629056&heading=323&fov=90) |
@@ -828,7 +839,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Carpintería Adrián Fernández](https://jordicms.github.io/gtaksim/index.html?vista=local-adrian-fernandez) | Ferretería y reformas | Bayer, 52 | Revisada | [Carpintería Adrián Fernández](https://www.cylex.es/benicassim/carpinteros-y-carpinter%C3%ADas/) · [Vista 358](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0552195,0.0651339&heading=90&fov=75) · [Comercio](https://comercio.benicassim.es/item/pass4word/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Pass4word%20inform%C3%A1tica%20Bayer%20Benic%C3%A0ssim) |
 | [Carpintería López](https://jordicms.github.io/gtaksim/index.html?vista=local-carpinteria-lopez) | Ferretería y reformas | Isaac Peral, 3 | Revisada | [Comercio](https://comercio.benicassim.es/item/carpinteria-lopez/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Carpinter%C3%ADa%20L%C3%B3pez%20Isaac%20Peral%20Benic%C3%A0ssim) · [Vista 69](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537201,0.0555409&heading=102&fov=90) |
 | [Casa del Gallo](https://jordicms.github.io/gtaksim/index.html?vista=local-casa-del-gallo) | Alimentación | Josep Barberà i Ceprià, 17 | OSM | [Comercio](https://comercio.benicassim.es/item/casa-del-gallo-desde-1924/) · [OSM](https://www.openstreetmap.org/node/9088730300) |
-| [Casa Moldova](https://jordicms.github.io/gtaksim/index.html?vista=local-casa-moldova) | Alimentación | Bad Salzdetfurth, 7 | Portal | [Comercio](https://comercio.benicassim.es/item/casa-moldova/) · [OSM](https://www.openstreetmap.org/node/12063855980) |
+| [Casa Moldova](https://jordicms.github.io/gtaksim/index.html?vista=local-casa-moldova) | Alimentación | Bad Salzdetfurth, 7 | Revisada | [Comercio](https://comercio.benicassim.es/item/casa-moldova/) · [OSM](https://www.openstreetmap.org/node/12063855980) · [Vista 388](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0551488,0.0626344&heading=187&fov=94) |
 | [Centro Óptico Benicasim Ana Martí](https://jordicms.github.io/gtaksim/index.html?vista=local-optica-ana-marti) | Óptica | Sant Tomàs 77 | OSM | [Comercio](https://comercio.benicassim.es/item/centro-optico-benicasim-ana-marti/) · [OSM](https://www.openstreetmap.org/node/2431076220) · [Vista 83](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0553279,0.064134&heading=13.76&fov=75) |
 | [Cerrajería Heliodoro Ballesteros](https://jordicms.github.io/gtaksim/index.html?vista=local-heliodoro) | Ferretería y reformas | Isaac Peral | Revisada | [Cerrajería](https://www.cylex.es/benicassim/cerrajer%C3%ADa-met%C3%A1lica-y-art%C3%ADstica-heliodoro-ballesteros-12518838.html) · [Vista 68](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0535343,0.0557891&heading=355.29&fov=90) · [Vista 69](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537201,0.0555409&heading=102&fov=90) |
 | [Chalco](https://jordicms.github.io/gtaksim/index.html?vista=local-chalco) | Regalos y bazar | Sant Tomàs, 29 | Revisada | [Comercio](https://comercio.benicassim.es/item/chalco/) · [Vista 328](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054425,0.0626124&heading=323&fov=90) |
@@ -1035,14 +1046,14 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Clínica del Pie Victoria Martínez Cárdenas](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-del-pie) | Salud | Cristóbal Colón, 1 | Portal | [Comercio](https://comercio.benicassim.es/item/clinica-del-pie/) |
 | [Clínica Dental Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-dental) | Salud | Av. Castelló, 56, local 3 | Revisada | [Comercio](https://comercio.benicassim.es/item/clinica-dental-benicassim/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20Dental%20Benic%C3%A0ssim%2056%20Benic%C3%A0ssim) · [Clínica Dental](https://clinicadentalbenicasim.com/) · [Turismo y salud](https://turismo.benicassim.es/servicios/servicios-esenciales/clinicas-salud/) · [Vista 58](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527906,0.0597795&heading=29.91&fov=90) |
 | [Clínica Dental Dr. Aparici Simón](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-aparici) | Salud | Sant Tomàs, 48 · 3º | Revisada | [Comercio](https://comercio.benicassim.es/item/clinica-dental-dr-aparici-simon/) · [Vista 317](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0550525,0.0636539&heading=143&fov=90) |
-| [Clínica Dental Miriam Arbas Centelles](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-miriam-arbas) | Salud | Bad Salzdetfurth, 9 | Portal | [Comercio](https://comercio.benicassim.es/item/clinica-dental-dra-miriam-arbas/) |
+| [Clínica Dental Miriam Arbas Centelles](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-miriam-arbas) | Salud | Bad Salzdetfurth, 9 | Revisada | [Comercio](https://comercio.benicassim.es/item/clinica-dental-dra-miriam-arbas/) · [Clínica Miriam Arbas](https://miriamarbas.com/) · [Vista 386](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554281,0.0623696&heading=276&fov=83) · [Vista 387](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555007,0.0623&heading=234&fov=90) |
 | [Clínica Dental Torre San Vicente](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-torre-san-vicente) | Salud | Ilustración, 3 | Portal | [Comercio](https://comercio.benicassim.es/item/clinica-dental-torre-sant-vicent/) |
 | [Clínica Dental Urko Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-urko-tarrega) | Salud | Jutge Manuel Gual, 4 | Portal | [Comercio](https://comercio.benicassim.es/item/clinica-dental-urko-tarrega/) |
 | [Clínica Dental Zaldívar](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-dental-zaldivar) | Salud | García Sangüesa, 12 | Portal | [Comercio](https://comercio.benicassim.es/item/clinica-dental-zaldivar/) |
 | [Clínica estética Palasiet](https://jordicms.github.io/gtaksim/index.html?vista=local-clinica-estetica) | Salud | Pontazgo 11 | Revisada | [Comercio](https://comercio.benicassim.es/item/clinica-palasiet/) · [Equipo](https://palasiet.com/equipo/) · [Vista 245](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.057426,0.0872299&heading=36&fov=82) · [Vista 247](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0572171,0.0876089&heading=52&fov=75) |
 | [Comercial Rebecca](https://jordicms.github.io/gtaksim/index.html?vista=local-comercial-rebecca) | Estética | Secretari Chornet, 18 | Portal | [Comercio](https://comercio.benicassim.es/item/comercial-rebecca/) |
 | [Consultorio Vilamar](https://jordicms.github.io/gtaksim/index.html?vista=local-consultorio-vilamar) · **Cerrado** | Salud | Av. Barcelona, 87 | Revisada | [OSM](https://www.openstreetmap.org/node/485978397) · [Centros médicos](https://turismo.benicassim.es/servicios/servicios-esenciales/centros-medicos/) · [Vista 260](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.057322,0.0797104&heading=339&fov=49) |
-| [Coworking Dinamic Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-dinamic) | Oficina | Il·Lustració, 7 | Portal | [Comercio](https://comercio.benicassim.es/item/coworking-dinamic-benicassim/) |
+| [Coworking Dinamic Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-dinamic) | Oficina | Bad Salzdetfurth, 9B | Revisada | [Sede del 9B](https://castillocanton.com/en/contact/) · [Coworking Dinamic](https://coworkingdinamic.es/) · [Vista 383](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=234&fov=90) · [Vista 384](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555752,0.0622305&heading=325&fov=88) · [Comercio](https://comercio.benicassim.es/item/coworking-dinamic-benicassim/) |
 | [Ctrl Innova](https://jordicms.github.io/gtaksim/index.html?vista=local-ctrl-innova) | Oficina | Mossen Oliver, 4 | Portal | [Comercio](https://comercio.benicassim.es/item/ctrl-innova/) |
 | [De Luxe Estilistas](https://jordicms.github.io/gtaksim/index.html?vista=local-de-luxe-estilistas) | Peluquería | Josep Barberà i Ceprià, 18 | Portal | [Comercio](https://comercio.benicassim.es/item/de-luxe/) · [Vista 72](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0539847,0.0632655&heading=162&fov=75) · [Vista 74](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0539073,0.0632983&heading=256.58&fov=75) |
 | [Dinamedia](https://jordicms.github.io/gtaksim/index.html?vista=local-dinamedia) | Oficina | Senia Sevilla 28 | Revisada | [Comercio](https://comercio.benicassim.es/item/dinamedia/) · [Vista 182](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.038342,0.0467031&heading=244&fov=80) |

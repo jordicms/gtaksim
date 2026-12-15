@@ -1,4 +1,5 @@
 import {buildingIndex,dist,segment} from './geo.js'
+import {dolorsBalcony} from './dolorsShops.js'
 import {upperTrim} from './musicShops.js'
 import {shopTrim,storefront,upperPanel} from './shopPanes.js'
 import {special} from './visits.js'
@@ -145,6 +146,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    }
    for(let j=0;j<bays;j++){
      let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
+     if(floor&&front.stores?.[0]?.id==='nou-cafe')id=3
      if(!floor){
        if(style==='school')id=11
        else if(front.stores)id=8+seed%3
@@ -252,6 +254,7 @@ export function joinery(writer,front,a,b,base,h){
      upperTrim(front.stores[0].id,at,length,Math.min(1.48,reach))
      continue
    }
+   if(front.stores&&dolorsBalcony(front.stores[0],slab,length,bays,level,floor))continue
    if(front.house==='brise'){
      const n=Math.floor(length/.22)
      for(let i=0;i<n;i++)if(i%14<6){

@@ -3,6 +3,9 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ dinamic9:['Sede del 9B','https://castillocanton.com/en/contact/'],
+ dinamicMarca:['Coworking Dinamic','https://coworkingdinamic.es/'],
+ arbas:['Clínica Miriam Arbas','https://miriamarbas.com/'],
  estafeta35:["Mesón Estafeta","https://mesonestafeta.es/contacto/"],
  rebost31:["Rebost de Roures","https://rebostderoures.com/"],
  pimienta41:["La Pimienta Rosa","https://www.lapimientarosabenicassim.com/el-restaurante/"],
@@ -321,6 +324,11 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Bad Salzdetfurth y la placeta',
+  '',
+  '- **Coworking Dinamic.** La ficha municipal todavía apunta a Il·lustració. La dirección del '+source('dinamic9')+' y el portal del Catastro sitúan la oficina en el bajo junto al Nou Café del 11. El enlace anterior y la búsqueda «Dynamic» llegan al mismo local.',
+  '- La vista de agosto de 2022 sirve de referencia para el gres, el balcón y el portal. El escaparate abierto es una interpretación con la rotulación de '+source('dinamicMarca')+' y el mobiliario de las salas. Las mesas del café dejan paso entre las dos entradas.',
+  '',
   '### Bayer, La Pau y Els Dolors',
   '',
   '- **Bayer y Pérez Bayer son vías distintas.** La ficha de '+source('pimienta41')+' indica una entrada en cada una. Las vistas 342 y 349 sitúan la del paseo frente a las sillas verde agua y la otra junto a Villa Juana. Las pérgolas de '+source('also')+', '+source('estafeta35')+' y '+source('rebost31')+' se han dibujado por separado. La '+source('paseo59')+' ayuda a situar Velvet. La zona de aparcamiento sigue la ortofoto del [PNOA MA de 2024](MATERIALES.md) y los ejes de OpenStreetMap. Las plazas, su ocupación y la señalización son una aproximación para el juego.',
