@@ -2,6 +2,7 @@ import {Batch,box,tube,ball,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
 import {terrersPlan,start,end,junction,inland,approaches,atStop} from './terrers.js'
 import {offset} from './ratlla.js'
+import {railView} from './ferrocarrilView.js'
 import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
 import {avenueGround} from './terrersRoad.js'
 import {boardwalks} from './boardwalks.js'
@@ -163,6 +164,7 @@ export function terrersView(view){
    hotelGardens(courtyard)
    hotelView(courtyard)
  }
+ if((map.street||map.inland)?.rail)railView(frame)
  const bayer=(map.street||map.inland)?.bayer
  if(bayer)bayerView({...frame,plan:bayer})
  const tomas=(map.street||map.inland)?.tomas

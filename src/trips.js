@@ -330,6 +330,8 @@ export const trips=[
  {id:'tasca-lerele',name:'De Lerele a Monxo’s',detail:'La esquina de la tasca y las tiendas de las dos aceras',point:[-1072.4,-28.55],walk:[-1072.43,-42.46],look:0.79188,first:true,time:780,lift:0.132},
  {id:'gimnasio-dolors',name:'El marco lima del gimnasio',detail:'El rótulo de Beni Sport entre las fachadas de ladrillo',point:[-1085.96,45.79],walk:[-1085.81,60.7],look:-2.09946,first:true,time:769,lift:0.332},
  {id:'ventanas-dolors',name:'Los ventanales del 142',detail:'Del escaparate de Adara a la entrada de Paola Sánchez',point:[-1107.74,166.77],walk:[-1107.81,180.46],look:-2.18559,first:true,time:646,lift:0.226},
+ {id:'ferrocarril',name:'Avinguda del Ferrocarril',detail:'Las dos puertas grises y la palmera',alias:'Avenida Ferrocarril 61',point:[-715.347,1323.073],walk:[-720.602,1334.56],look:1.75,first:true,lift:.01,time:924},
+ {id:'garaje-del-ferrocarril',name:'El garaje de Ferrocarril',detail:'Acércate y sube al Polestar 2 blanco',alias:'Avenida Ferrocarril 61 eléctrico',point:[-715.347,1323.073],walk:[-714.471,1335.011],look:1.92,first:true,lift:-1.24,time:924},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -351,7 +353,7 @@ export const tripGroups={
    'rosa-taina','prensa-y-pan','dos-escaparates','muro-comercio','muro-flor','vitrinas-bayer',
    'taburetes-campanar','chaflan-mejillon','de-clementina-al-bar','faroles-guindilla','barra-azul','pares-de-la-pau',
    'lunares-lola','solea-dolors','las-flores-del-vino','dinamic-nou-cafe','chaflan-del-nou','entrada-dolors','la-puerta-del-29','trigo-en-dolors',
-   'tasca-lerele','gimnasio-dolors','ventanas-dolors',
+   'tasca-lerele','gimnasio-dolors','ventanas-dolors','ferrocarril','garaje-del-ferrocarril',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  ...Object.fromEntries(shopGroups.map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),

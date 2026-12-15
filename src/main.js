@@ -532,8 +532,9 @@ function audio(){
    o.connect(gain).connect(ctx.destination);o.start(t);o.stop(t+.28)
  }
  sound.lastCrash=s.crash
- motor.o.frequency.setTargetAtTime(s.flight?53+s.flight.engine*77+Math.sin(s.flight.t*17)*.8:s.vehicle.tone+(v%8)*6+v,t,.065)
- motor.g.setTargetAtTime(s.flight?.engine*.062||(s.foot?0:.038+v*.001),t,.06)
+ const electric=s.vehicle.electric&&!s.flight
+ motor.o.frequency.setTargetAtTime(s.flight?53+s.flight.engine*77+Math.sin(s.flight.t*17)*.8:electric?s.vehicle.tone+v*7.7:s.vehicle.tone+(v%8)*6+v,t,.065)
+ motor.g.setTargetAtTime(s.flight?.engine*.062||(s.foot?0:electric?Math.min(.021,v*.002):.038+v*.001),t,.06)
  bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
  horn.g.setTargetAtTime(s.event.startsWith('Hora')&&s.t%6<.27?.03:0,t,.01)
 }
@@ -597,11 +598,11 @@ function hud(){
    s.hint||(!coarse&&ride?'E · Subir al '+nearby:'')
  text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':cue||(s.hold?'Espera…':s.event))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
- $('carKey').hidden=!!(s.lab||s.foot)
- text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
+ $('carKey').hidden=!!(s.lab||s.foot&&(!s.personal||s.recoverReason()))
+ text('carKey',(s.foot&&s.personal?'Garaje':s.vehicle.name)+(coarse?'  ▾':'  ·  L'))
  const {loss,pull}=faults(s)
  text('damage',s.foot||s.damage<.01?'':(loss?'Motor':pull?'Dirección':'Daño')+' '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
- text('gear',s.foot?(v>5?'Corriendo':'A pie'):v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
+ text('gear',s.foot?(v>5?'Corriendo':'A pie'):v<.14?'Punto muerto':s.speed<0?'Marcha atrás':s.vehicle.electric?'Eléctrico':'Marcha 0'+(1+Math.floor(v/8)))
  const pct=Math.min(100,v*100/(s.foot?sprintSpeed:s.vehicle.limit))
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
  $('hud').classList.toggle('guided',!!s.tour)

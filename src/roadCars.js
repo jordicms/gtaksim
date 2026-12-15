@@ -2,7 +2,8 @@ import * as T from 'three'
 import {contactShadow} from './actors.js'
 import {bodyDamage} from './impactView.js'
 import {tyreContact} from './levante.js'
-import {paints,fleet,steeringGain,streetColor} from './vehicles.js'
+import {fastback,alloy} from './polestar.js'
+import {polestar,paints,fleet,steeringGain,streetColor} from './vehicles.js'
 
 // The traffic batches are shared by every NPC. Give the player independent
 // mutable triangles, grouped by material, without shipping another GLB.
@@ -51,9 +52,23 @@ function dashboard(spec,body,paint){
  block(dash,rubber,0,-.54,-.784,1.76,.403,.51)
  block(dash,paint,0,-.365,-.52,1.72,.037,.016)
  block(dash,steel,0,-.388,-.516,1.72,.005,.015)
- block(dash,rubber,0,-.32,-.49,.288,.226,.065)
- block(dash,steel,0,-.319,-.453,.238,.16,.008)
- block(dash,rubber,0,-.319,-.446,.227,.147,.008)
+ if(spec.electric){
+   // Slim upright display, map grid and a bright route.
+   block(dash,steel,0,-.286,-.492,.203,.282,.043)
+   block(dash,rubber,0,-.286,-.467,.198,.277,.012)
+   for(let i=0;i<5;i++){
+     block(dash,steel,0,-.337+i*.039,-.459,.161,.002,.001).rotation.z=-.1
+     block(dash,steel,-.073+i*.035,-.263,-.459,.002,.185,.001).rotation.z=-.1
+   }
+   for(const [x,y,a,l] of [[-.047,-.32,-.14,.093],[-.016,-.272,-1.48,.071],[.015,-.231,.12,.08]]){
+     block(dash,on,x,y,-.456,.005,l,.003).rotation.z=a
+   }
+   block(dash,amber,0,-.387,-.456,.145,.011,.002)
+ }else{
+   block(dash,rubber,0,-.32,-.49,.288,.226,.065)
+   block(dash,steel,0,-.319,-.453,.238,.16,.008)
+   block(dash,rubber,0,-.319,-.446,.227,.147,.008)
+ }
  // Replace the closed traffic hull in the driver's view. The painted
  // bonnet ends at the windscreen, never under the steering column.
  const nose=spec.nose-spec.seat,front=-spec.size[0]-spec.seat
@@ -74,7 +89,14 @@ function dashboard(spec,body,paint){
  }
  const dials=[]
  const rim=new T.TorusGeometry(.065,.004,6,40)
- for(const x of [-.443,-.297]){
+ let power
+ if(spec.electric){
+   block(dash,rubber,-.37,-.249,-.623,.326,.153,.064)
+   block(dash,steel,-.37,-.249,-.589,.28,.098,.002)
+   block(dash,rubber,-.37,-.249,-.587,.277,.095,.002)
+   power=block(dash,on,-.37,-.26,-.584,.002,.006,.003)
+   for(let i=-5;i<6;i++)block(dash,i===0?amber:on,-.37+i*.023,-.235,-.584,.002,i%5?.005:.012,.003)
+ }else for(const x of [-.443,-.297]){
    const circle=new T.Mesh(rim,steel)
    circle.position.set(x,-.258,-.599);dash.add(circle)
    const face=new T.Mesh(new T.CylinderGeometry(.07,.071,.053,40),rubber)
@@ -93,7 +115,7 @@ function dashboard(spec,body,paint){
  block(wheel,rubber,0,-.075,0,.046,.16,.036)
  block(wheel,steel,0,-.022,.025,.115,.008,.008)
  block(wheel,paint,0,.004,.026,.046,.017,.007)
- for(let i=0;i<11;i++)block(dash,i%4?on:amber,-.084+.0165*i,-.309,-.439,.009,.025+.018*Math.sin(i*1.1),.002)
+ if(!spec.electric)for(let i=0;i<11;i++)block(dash,i%4?on:amber,-.084+.0165*i,-.309,-.439,.009,.025+.018*Math.sin(i*1.1),.002)
  const mirrors=[]
  for(const side of [-1,1]){
    block(dash,rubber,.829*side,-.501,-.044,.129,.563,2)
@@ -110,6 +132,11 @@ function dashboard(spec,body,paint){
    if(!inside)return
    mirrors.forEach((pair,i)=>{for(const m of pair)m.visible=(detached&(1<<(i+2)))===0})
    wheel.rotation.z=-steer*1.78
+   if(power){
+     const w=Math.min(1,Math.abs(speed)/spec.limit)*.23
+     power.scale.x=w+.002;power.position.x=-.485+w/2
+     return
+   }
    dials[0].rotation.z=2.24-4.4*Math.abs(speed)/spec.limit
    dials[1].rotation.z=1.84-3.38*(Math.abs(speed)%8)/8
  }
@@ -118,17 +145,17 @@ function dashboard(spec,body,paint){
 export function roadCar(models,spec){
  const root=new T.Group(),body=new T.Group()
  root.name=spec.name;body.name='Body';root.add(body)
- const paint=new T.MeshStandardMaterial({name:'Paint',color:paints[spec.color][1],roughness:.25,metalness:.24})
+ const paint=new T.MeshStandardMaterial({name:'Paint',color:spec.paint??paints[spec.color][1],roughness:.25,metalness:.24})
  const glass=new T.MeshStandardMaterial({name:'Glass',color:0x244055,roughness:.16,metalness:.24})
  const front=new T.MeshStandardMaterial({name:'Front',color:0xf4ffff,emissive:0xd9fbff})
  const rear=new T.MeshStandardMaterial({name:'Rear',color:0xcf152a,emissive:0xff0a10})
- chassis(models.part(spec.name+'Chasis').geometry,body,paint,glass,front,rear)
+ chassis(spec===polestar?fastback():models.part(spec.name+'Chasis').geometry,body,paint,glass,front,rear)
  const {deform,fragments}=bodyDamage(body,spec)
  const outer=body.children.slice()
  const instruments=dashboard(spec,body,paint)
  const rubber=new T.MeshStandardMaterial({vertexColors:true,roughness:.61})
  const wheels=['FL','FR','RL','RR'].map((key,i)=>{
-   const {geometry,offset}=models.part(spec.name+['IF','DF','IT','DT'][i])
+   const {geometry,offset}=spec===polestar?alloy(i):models.part(spec.name+['IF','DF','IT','DT'][i])
    const hub=new T.Group(),steer=new T.Group(),wheel=new T.Mesh(geometry,rubber)
    hub.name='Suspension_'+key;steer.name='Steer_'+key;wheel.name='Wheel_'+key
    hub.position.copy(offset);wheel.castShadow=wheel.receiveShadow=true
@@ -164,9 +191,10 @@ export function roadCar(models,spec){
 
 export function playerCars(gt,models){
  const root=new T.Group(),parked=new T.Group()
- const cars=[gt,...fleet.slice(1).map(v=>roadCar(models,v))]
+ const specs=[...fleet,polestar]
+ const cars=[gt,...specs.slice(1).map(v=>roadCar(models,v))]
  for(const [i,car] of cars.entries()){
-   car.spec=fleet[i]
+   car.spec=specs[i]
    // Wheel transforms are local. Only the common root follows the terrain.
    car.place=tyreContact(car.root,root)
    car.root.visible=false;root.add(car.root)
@@ -186,7 +214,7 @@ export function playerCars(gt,models){
      if(car.root.parent!==root)root.add(car.root)
      car.root.visible=true;active=car
    }
-   car.paint.color.set(s.borrowed?.paint??paints[s.lab?car.spec.color:s.garage.colors[car.spec.id]][1])
+   car.paint.color.set(s.borrowed?.paint??car.spec.paint??paints[s.lab?car.spec.color:s.garage.colors[car.spec.id]][1])
    for(const spare of cars)if(spare.space){
      const spot=spare!==car&&height&&s.parked.find(v=>v.model===spare.spec)
      spare.space.visible=!!spot&&Math.hypot(s.player()[0]-spot.p[0],s.player()[1]-spot.p[1])<170

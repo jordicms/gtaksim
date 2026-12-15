@@ -4,6 +4,7 @@ import {readFileSync as read} from 'node:fs'
 import {buildingIndex,dist,project,elevation,segment} from '../src/geo.js'
 import {survey,inlandPlan} from '../src/survey.js'
 import {cross} from '../src/visits.js'
+import {polestar} from '../src/vehicles.js'
 import {inCorte} from '../src/corte.js'
 import {inTerrers} from '../src/terrers.js'
 import {frontages} from '../src/fronts.js'
@@ -80,7 +81,8 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  assert.deepEqual(inland.town.fixtures,fixtures)
  const bays=map.street.hotels.props.filter(t=>t.kind==='parking')
  const supermarket=v=>bays.some(t=>dist(t.q,v.p)<.02)
- const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida)
+ const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.model===polestar)
+ assert.equal(common.filter(v=>v.model===polestar).length,1)
  assert.equal(common.filter(supermarket).length,9)
  assert.equal(common.filter(v=>v.camping).length,10)
  assert.equal(common.filter(v=>v.avenida).length,14)

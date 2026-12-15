@@ -1,4 +1,5 @@
 import {axis,walking} from './motion.js'
+import {garageDoor,inBay} from './ferrocarril.js'
 import {rides} from './rides.js'
 import {tideSections} from './strand.js'
 import {navigator as roadNavigator} from './navigation.js'
@@ -130,7 +131,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const bayDoor=inland?.rail?garageDoor():null
+ const solid=(x,z,r=1.2)=>buildings(x,z,r)||!!bayDoor&&!bayDoor.clear(x,z,r)
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
@@ -146,7 +149,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }))
  const garageState=preferences(garage)
  const bartolo=climbs.find(p=>p.kind==='bartolo')?.points[0]
- const s={incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
+ const s={bayDoor,incidents:incidents(),tour:null,entrance:null,race:null,bests:{},showGhost:true,garage:garageState,vehicle:byId(garageState.id),time:jobs[0].clock,car:[0,0],angle:0,foot:null,speed:0,traffic:[],parked:parking,furniture:furniture(),people:[],records,blocked,net,stops,
    job:-1,step:0,timer:null,goal:null,route:[],near:null,t:0,hold:0,steer:0,crash:0}
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
@@ -232,7 +235,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.flight)s.pilot.leave(true)
   s.photos.close();s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
-  streetCars.reset();s.extras=[];endTrial();s.vehicle=byId(garageState.id)
+  streetCars.reset();bayDoor?.reset();s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   // A map pin can bring the player to La Ratlla but never beyond it.
   const pt=coastalStop(i)?{...net.snap(beachPoint(2),true,true),yaw:coastAngle}:i.p?i:stops[i]
@@ -383,7 +386,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
    const postcards=jobs[s.job]?.tower
-   const positions=(postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
+   // In the narrow garage, step into the space beside the door or walk
+   // around the nose. A normal two-metre exit would cross a party wall.
+   const positions=bayDoor&&inBay(s.car,.66)?
+     [-1,1].flatMap(sign=>[move(s.car,s.angle,0,sign*(s.vehicle.size[1]+.36)),move(s.car,s.angle,sign*(s.vehicle.size[0]+.44))]):
+     (postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
    const step=s.culture.active()
    if(step||s.goal?.trail){
      const dest=step?venue(step[2]).door:s.goal.trail[1]
@@ -759,6 +766,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(!s.dialog&&!s.photos.lens&&!s.physics.advance(dt,keys,simulate))advance(s,dt,keys,simulate)
  }
  function simulate(dt,keys){
+  bayDoor?.tick(s,dt)
   if(s.lab){
     const {start,angle}=s.lab
     const across=(s.car[0]-start[0])*cos(angle)+(s.car[1]-start[1])*sin(angle)

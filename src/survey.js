@@ -4,6 +4,7 @@ import {cross,towers} from './visits.js'
 import {roadsideColliders} from './desert.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
+import {railPlan} from './ferrocarril.js'
 import {bayerPlan} from './bayer.js'
 import {tomasPlan} from './santTomas.js'
 import {pinarPlan} from './pinarlandia.js'
@@ -148,6 +149,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const eurosol=eurosolPlan(terrers,obstacles,height)
  const ribalta=ribaltaPlan(map,obstacles,eurosol)
  const bayer=bayerPlan(map,obstacles,parked)
+ const rail=railPlan(map,obstacles,parked)
  const tomas=tomasPlan(map,obstacles)
  const pinar=pinarPlan(map,obstacles,parked,height)
  const nord=nordPlan(map,obstacles,parked,height)
@@ -162,5 +164,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,hotels,sports,northPavement,yieldDistance}
 }

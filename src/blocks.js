@@ -1,6 +1,6 @@
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
-import {civicBlock,suspended,openCourt,serraWings} from './civic.js'
+import {civicBlock,suspended,openCourt,railBlock,serraWings} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
 import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
@@ -141,7 +141,7 @@ export function details({group,seed}){
 }
 export function recipe(group,cx,cz,height,edge,survey){
  let bierzo
- const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)).map(b=>{
+ const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)&&!railBlock(b)).map(b=>{
    const {p,h,holes,arcade}=b
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
    const base=arcade?height(...arcade.datum)+arcade.base:

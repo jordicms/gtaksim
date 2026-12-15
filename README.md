@@ -46,7 +46,15 @@ Detén el coche y pulsa **L** o toca el nombre sobre el velocímetro. También p
 | [Serra](https://jordicms.github.io/gtaksim/index.html?vista=desert&coche=serra) | Todocamino con más agarre en tierra | 1.620 kg | 133 km/h |
 | [Pinar](https://jordicms.github.io/gtaksim/index.html?vista=estacion&coche=pinar) | Furgoneta de batalla larga y cabina elevada | 2.100 kg | 108 km/h |
 
-Las cuatro cabinas tienen retrovisores. Una cámara trasera alimenta los tres cristales con encuadres solapados. La imagen se actualiza con menos frecuencia que la vista principal. Los espejos laterales dejan de funcionar si se desprenden. El daño frontal puede reducir potencia y velocidad máxima. Un golpe lateral fuerte puede desviar la dirección. Pulsa **R** o toca el indicador de daños para reparar y recolocar el coche.
+Las cabinas tienen retrovisores. Una cámara trasera alimenta los tres cristales con encuadres solapados. La imagen se actualiza con menos frecuencia que la vista principal. Los espejos laterales dejan de funcionar si se desprenden. El daño frontal puede reducir potencia y velocidad máxima. Un golpe lateral fuerte puede desviar la dirección. Pulsa **R** o toca el indicador de daños para reparar y recolocar el coche.
+
+### El garaje de Ferrocarril
+
+En **Viajes → Centro**, abre **Avinguda del Ferrocarril** y cruza hacia el número 61. La puerta izquierda se levanta al acercarte. También puedes buscar **Polestar 2** para llegar a la entrada. Toca el coche blanco o pulsa **E**. La cámara pasa a la cabina bajo el techo y vuelve a tu vista al salir. Puedes aparcar marcha atrás y bajarte dentro.
+
+El eléctrico está en esta plaza al empezar la visita. Tu coche sigue en el mapa con una **P**. Para volver a él en paseo libre, abre **Garaje → Volver a mi coche**, incluso a pie. El botón muestra el nombre de tu modelo. Al cambiar de destino se restablece el aparcamiento.
+
+El exterior se ha dibujado con las proporciones de los dos garajes contiguos, el ladrillo, la cancela y la palmera. El interior es una interpretación. El coche es un modelo propio con las [medidas publicadas por Polestar](https://www.polestar.com/es/polestar-2/specifications/) y el frontal de panel liso. Lleva retrovisores, cuatro suspensiones, luces y una pantalla vertical.
 
 ### Averías y asistencia
 
@@ -369,7 +377,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **920 destinos**. En **Todos** aparecen las 317 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **922 destinos**. En **Todos** aparecen las 319 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 537 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -487,6 +495,8 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [De Lerele a Monxo’s](https://jordicms.github.io/gtaksim/index.html?vista=tasca-lerele) | A pie · La esquina de la tasca y las tiendas de las dos aceras |
 | ↗ | [El marco lima del gimnasio](https://jordicms.github.io/gtaksim/index.html?vista=gimnasio-dolors) | A pie · El rótulo de Beni Sport entre las fachadas de ladrillo |
 | ↗ | [Los ventanales del 142](https://jordicms.github.io/gtaksim/index.html?vista=ventanas-dolors) | A pie · Del escaparate de Adara a la entrada de Paola Sánchez |
+| ↗ | [Avinguda del Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=ferrocarril) | A pie · Las dos puertas grises y la palmera |
+| ↗ | [El garaje de Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=garaje-del-ferrocarril) | A pie · Acércate y sube al Polestar 2 blanco |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

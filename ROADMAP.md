@@ -40,6 +40,12 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 35 · El garaje de Ferrocarril · 15 de diciembre de 2026
+
+- [La avenida y el garaje](README.md#el-garaje-de-ferrocarril) añaden dos vistas a pie. Hay 922 destinos en Viajes.
+- Una puerta seccional automática da acceso al Polestar 2 blanco. El modelo tiene cabina, luces, sonido eléctrico, retrovisores, suspensión y daños propios. El garaje habitual conserva el coche y la pintura elegidos.
+- En `npm run mandos` se toca el coche en vertical, se gira a horizontal para conducir, se vuelve marcha atrás y se recupera el propio a pie. Se comprueba la maniobra en las dos físicas y que la puerta espere si hay un coche debajo.
+
 ## Iteración 34 · El 9B y la terraza del Nou Café · 15 de diciembre de 2026
 
 - [Dinamic y el Nou Café](README.md#del-coworking-al-café) comparten medianera. Se conserva el enlace de la oficina al corregir la antigua dirección de Il·lustració. La búsqueda admite Dynamic y Dinamic.

@@ -1,3 +1,4 @@
+import {entrance,fromDoor} from './ferrocarril.js'
 import {airport,planeStand,standAngle,stripStart,stripEnd,gateWalk,runwayPoint} from './airfield.js'
 import {tideLine} from './strand.js'
 import {dist,lineX,bearing} from './geo.js'
@@ -125,9 +126,20 @@ export function radar(map,s){
    for(const {door} of venues)if(dist(door,[x,z])<99){
      dot(c,door,9/k,'#0d2931');dot(c,door,6/k,'#79f8cf')
    }
+   if(flat&&s.bayDoor&&dist(entrance,[x,z])<110){
+     fill(c,[fromDoor(-1.72,.1),fromDoor(-1.72,-6.14),fromDoor(1.72,-6.14),fromDoor(1.72,.1)],'#899494')
+     for(const {p} of (map.street||map.inland).rail.walls)fill(c,p,'#ece8da')
+     stroke(c,[fromDoor(-1.62,0),fromDoor(1.62,0)],s.bayDoor.open>.85?'#51e5b3':'#29323d',.54)
+   }
    if(flat)for(const v of s.people)dot(c,v.p,.5,'#fff')
-   for(const {p,a,own,active} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true}]:[])]){
-    c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':active?'#ff7538':'#152532';c.fillRect(-1.1,-2.2,2.2,4.4);c.restore()
+   for(const {p,a,own,active,model} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true,model:s.vehicle}]:[])]){
+    c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':model?.paint||(active?'#ff7538':'#152532')
+    c.fillRect(-1.1,-2.2,2.2,4.4)
+    if(flat&&model?.electric){
+      c.fillStyle='#213648';c.fillRect(-.82,-.97,1.64,2.55)
+      c.fillStyle='#db3042';c.fillRect(-.89,1.81,1.78,.26)
+    }
+    c.restore()
    }
   }
   if(s.personal&&(full||dist(s.personal.p,[x,z])*k<197)){

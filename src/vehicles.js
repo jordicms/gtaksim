@@ -10,6 +10,11 @@ export const fleet=[
  {id:'pinar',name:'Pinar',kind:'Furgoneta',note:'Puesto elevado, batalla larga y frenada progresiva.',size:[2.446,.98,2.1],
   limit:30,power:6.4,stop:15.5,turn:.154,lock:.201,yaw:1.35,grip:1.025,reverse:7,roof:2.045,tone:33,color:3,hood:1.12,nose:-2.14,eye:1.694,seat:-1.045}
 ]
+// The white fastback is found on Ferrocarril. Keep it independent of the
+// four configurable cars and of the anonymous traffic population.
+export const polestar={id:'polestar',solo:true,electric:true,name:'Polestar 2',kind:'Eléctrico',paint:'#f7f8fb',
+ size:[2.303,.9295,2.01],limit:42,power:10.4,stop:19.8,turn:.169,lock:.206,yaw:1.68,grip:1.08,reverse:8.4,
+ roof:1.479,tone:74,hood:.96,nose:-1.09,eye:1.228,seat:.027}
 export const paints=[
  ['Mandarina','#ff6306'],['Coral','#e14938'],['Azul bruma','#477891'],['Turquesa','#18a699'],
  ['Marfil','#ffeac6'],['Grafito','#273444'],['Limón','#ffca31'],['Lavanda','#987aba']
@@ -43,7 +48,7 @@ const fixtures=[
  ['Óptica izquierda',-.59,.55,-2.24],['Matrícula',0,.46,2.24],['Retrovisor izquierdo',-1.04,.96,-.55],
  ['Retrovisor derecho',1.04,.96,-.55],['Óptica derecha',.59,.55,-2.24]
 ]
-for(const car of fleet){
+for(const car of [...fleet,polestar]){
  const {hood,nose,size:[l,w]}=car
  car.fittings=fixtures.map(([name,x,y,z],i)=>{
    if(hood){

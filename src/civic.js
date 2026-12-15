@@ -27,9 +27,23 @@ export function underMirador(b){
  const [[x,z],[u]]=b.p
  return x===-171.7&&z===1557.1&&(u===-172.2||u===-179)||x===-170&&z===1540.6&&u===-167
 }
+// These adjoining dwellings have a dedicated exterior. Retain the
+// survey polygons for contact queries except the free-standing bay.
+const railParts=new Set(['-704.5,1349.4/10','-701.6,1349.8/4','-705,1345.7/4',
+ '-707.9,1342.5/4','-698.4,1346.7/4','-697.4,1340.3/10','-697,1337.1/4',
+ '-703.1,1333/4','-696.5,1334/4','-698.7,1330/4'])
+export function railBlock({p}){
+ const [x,z]=p[0]
+ return x> -714&&x< -691&&z>1328&&z<1351&&railParts.has(p[0]+'/'+p.length)
+}
+
+export function railGarage({p,levels}){
+ return levels===1&&p.length===4&&p[0][0]===-707.3&&p[0][1]===1338.9&&p[1][0]===-713.4
+}
 // The circular outline between 139 and 141 is an open palm court in the
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
+ if(railGarage(b))return true
  // The cadastral overhang and its recessed base at 152 share one
  // footprint with the shops and upper terraces of the two-level court.
  const [x,z]=b.p[0]

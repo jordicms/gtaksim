@@ -7,6 +7,8 @@ import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {showroom} from './showroom.js'
+import {shutters} from './ferrocarrilView.js'
+import {inBay} from './ferrocarril.js'
 import {playerCars} from './roadCars.js'
 import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
@@ -66,6 +68,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
+ // Static batches above store world-space bounds. The articulated doors
+ // have local bounds, which Three transforms with their parent at draw time.
+ const shutter=s.bayDoor&&shutters(scene,height)
  const reflectionsAt=reflections(scene,renderer,fleet,world)
  const atmosphere=world.dome.material.uniforms
  const interiors=insideView(models)
@@ -117,6 +122,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function draw(dt,mode,orbit,lift){
    if(s.room)return post.render(interiors(s,dt,camera,mode,orbit,lift,range>300))
    const {light,party,h}=s.rhythm,p=s.player(),a=s.angle
+   if(shutter){
+     shutter(s.bayDoor.open)
+     // Keep the eye below the lintel without overwriting the chosen camera.
+     if(!s.flight&&inBay(p,s.foot?.464:3.85))mode=3
+   }
    const flying=s.flight,highFlight=!!flying&&flying.h>26
    if(!highFlight)world.localShops.update(...p)
    world.stream.update(...p,range>300,s.time,highFlight)
