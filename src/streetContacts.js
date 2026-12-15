@@ -1,5 +1,5 @@
 import {dent} from './contact.js'
-import {trafficModel} from './vehicles.js'
+import {streetModel} from './vehicles.js'
 import {clamp} from './geo.js'
 
 const distance2=(u,v)=>(u[0]-v[0])**2+(u[1]-v[1])**2
@@ -47,7 +47,7 @@ export function streetContacts(R,s,height=()=>0){
    for(const group of [s.traffic,s.parked])for(const v of group){
      if(v.trial)continue
      const d=distance2(v.p,s.car)
-     if(d<24**2||d<31**2&&records.has(v))register(v,trafficModel(v.seed),v.p,v.a)
+     if(d<24**2||d<31**2&&records.has(v))register(v,streetModel(v),v.p,v.a)
    }
    for(const item of records.values())if(item.frame!==frame)remove(item)
    stats.active=records.size-1

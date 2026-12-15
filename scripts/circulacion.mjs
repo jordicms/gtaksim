@@ -1,6 +1,7 @@
 // Requires Chrome and a local build. The same traffic event runs on the
 // published version, the local server and the standalone file with no network.
 import {chromium} from 'playwright-core'
+import {finger} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -45,9 +46,8 @@ async function run(touch){
  }
  async function held(key,label,n){
    if(touch){
-     const {x,y,width,height}=await page.locator('[data-key='+label+']').boundingBox()
-     const finger={x:x+width/2,y:y+height/2,id:1}
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger]})
+     const point=await finger(page,label)
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
    }else await page.keyboard.down(key)
    await advance(n)
    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})

@@ -1,3 +1,4 @@
+import {walking} from './motion.js'
 import {walkingRoute,visible} from './guidance.js'
 import {dist} from './geo.js'
 import {outdoorDoor,venue,venues,walkRoom,interaction,stopsIn} from './venues.js'
@@ -104,10 +105,8 @@ export function culture(s,jobs,notify,advance,stage,yaw){
  function tick(dt,keys){
    const room=s.room
    if(keys.left||keys.right||keys.up||keys.down)room.show=false
-   s.steer+=((Number(!!keys.right)-Number(!!keys.left))-s.steer)*Math.min(1,dt*14)
-   s.angle+=s.steer*dt*2.7
-   const v=(Number(!!keys.up)-Number(!!keys.down))*(keys.run?4.7:2.72)
-   s.speed=walkRoom(room,s.angle,dt*v)>0?v:0
+   const v=walking(s,keys,dt,true)
+   s.speed=walkRoom(room,s.facing??s.angle,dt*v)>0?v:0
    if(room.book.opened)room.opened=Math.min(1,room.opened+dt*.54)
  }
  function dialog(name,role,line,options,resolve){

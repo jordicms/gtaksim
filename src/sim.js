@@ -1,3 +1,5 @@
+import {axis,walking} from './motion.js'
+import {rides} from './rides.js'
 import {tideSections} from './strand.js'
 import {navigator as roadNavigator} from './navigation.js'
 import {diversions} from './diversions.js'
@@ -166,6 +168,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function walkable([x,z],r=.32){
    return safe([x,z],r)&&!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)
  }
+ const streetCars=rides(s,clear)
  function repair(){
   s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
   s.panels=null;s.dentVersion=0;s.detached=0
@@ -177,6 +180,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(s.lab)return 'En Mohino se ensaya con el GT de serie'
    if(s.race?.running)return 'Cambia de coche antes de iniciar la subida'
    if(s.room)return 'Sal a la calle para cambiar de coche'
+   if(s.borrowed)return 'Tu coche está marcado con una P turquesa. Vuelve a él para cambiar el modelo o la pintura.'
    if(s.foot&&dist(s.car,s.foot)>5)return 'Acércate a tu coche para cambiarlo'
    if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return 'Detén el coche para usar el garaje'
    if(model===s.vehicle)return ''
@@ -228,7 +232,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.flight)s.pilot.leave(true)
   s.photos.close();s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
-  s.extras=[];endTrial();s.vehicle=byId(garageState.id)
+  streetCars.reset();s.extras=[];endTrial();s.vehicle=byId(garageState.id)
   for(const w of s.crossers)resetCrossing(w)
   // A map pin can bring the player to La Ratlla but never beyond it.
   const pt=coastalStop(i)?{...net.snap(beachPoint(2),true,true),yaw:coastAngle}:i.p?i:stops[i]
@@ -343,7 +347,27 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(map.airfield&&id===map.airfield.index)id=airPin(s)
   s.timer=null;s.job=-1;target(id==null?null:id.p?id:stops[id]);s.custom=id
  }
- function toggle(){
+ function boardCar(v){
+   const changed=v!==s
+   streetCars.change(v)
+   s.foot=null;s.angle=s.parkAngle;s.speed=s.steer=0;s.speaker=null
+   s.near=net.snap(s.car);refresh=0
+   if(changed)notify(s.vehicle.name+(s.borrowed?' · Coche de la calle':' · Tu coche'))
+ }
+ function recoverReason(){
+   if(!s.personal)return 'Ya tienes tu coche'
+   if(s.room||s.flight||s.tour||s.lab||s.job>=0)return 'Disponible en paseo libre'
+   if(!s.foot&&Math.abs(s.speed)>.15)return 'Detén el coche para volver'
+   if(s.personal.slide)return 'Espera a que tu coche se detenga'
+   return ''
+ }
+ function recoverCar(){
+   if(recoverReason())return false
+   boardCar(s.personal)
+   if(s.guide)s.route=s.guide(s.car)
+   return true
+ }
+ function toggle(target){
   if(s.flight)return s.pilot.back()
   if(!s.tour&&s.pilot?.board())return
   if(s.readyToGo)return notify('Acelera para iniciar el reto')
@@ -352,8 +376,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.race)return notify('Elige Paseo libre en Misiones para dejar la subida')
   if(s.room){s.culture.leave();return}
   if(s.foot){
-   if(dist(s.car,s.foot)>5)return notify('Acércate al coche para subir')
-   s.foot=null;s.angle=s.parkAngle;s.speed=0;s.speaker=null
+   const options=streetCars.choices()
+   const ride=target?options.find(o=>o.target===target):options[0]
+   if(!ride)return notify('Acércate a la puerta de un coche parado')
+   boardCar(ride.target)
   }else{
    if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
    const postcards=jobs[s.job]?.tower
@@ -398,7 +424,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     a={...net.snap(beachPoint(2),true,true),yaw:coastAngle}
   }
   endTrial()
-  s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
+  s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset()
+  // Keep the new positions, including the player's original car.
+  if(!s.changedCar)s.parked=parking=parked()
   for(const w of [...s.crossers,...s.people,...s.extras]){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
@@ -477,19 +505,18 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.hold>(step[2]?0:.65))advanceJob()
  }
  function drive(dt,keys){
-  const accel=Number(!!keys.up)-Number(!!keys.down),turn=Number(!!keys.right)-Number(!!keys.left)
-  s.steer+=(turn-s.steer)*Math.min(1,dt*10)
   const p=player(),onRoad=s.near.d<s.near.e.r.w*.5+1
   if(s.foot){
-   s.angle+=s.steer*dt*2.7
-   s.speed=accel*(keys.run?7:keys.pace??4)
-   const q=move(p,s.angle,s.speed*dt)
+   s.speed=walking(s,keys,dt)
+   const q=move(p,s.facing??s.angle,s.speed*dt)
    if(walkable(q))s.foot=q
    else if(walkable([p[0],q[1]]))s.foot=[p[0],q[1]]
    else if(walkable([q[0],p[1]]))s.foot=[q[0],p[1]]
    else s.speed=0
    return
   }
+  const accel=axis(keys.up,keys.down),turn=axis(keys.right,keys.left)
+  s.steer+=(turn-s.steer)*Math.min(1,dt*10)
   const sand=!onRoad&&edge(p[1])-p[0]<25
   const soft=!onRoad&&!street?.pavement(p)
   const car=s.vehicle,{loss,pull}=faults(s)
@@ -516,7 +543,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    const cruise=car.limit*(1-.76*loss)*(soft?Math.min(1,(sand?29:35)*car.grip/42):1)
    const power=car.power*grip*(1-.58*loss)
    const thrust=accel>0?(soft||loss?clamp((cruise-s.speed)*1.6,-4,power):power): -Math.min(6,car.power*.75)*grip
-   s.speed=clamp(s.speed+dt*(thrust-gravity),-car.reverse,car.limit)
+   // A partial tilt lets the driver creep out of a parking bay.
+   const pedal=Math.abs(accel)
+   const requested=(accel>0?cruise:car.reverse)*pedal
+   const force=pedal===1?thrust:Math.sign(accel)*clamp((requested-Math.abs(s.speed))*1.6,-4,Math.abs(thrust)*pedal)
+   s.speed=clamp(s.speed+dt*(force-gravity),-car.reverse,car.limit)
   }
   const yawRate=(s.steer+pull)*grip*clamp(s.speed*steeringGain(car,s.speed),-car.yaw,car.yaw)*(keys.brake?1.4:1)
   const a=s.angle+dt*(s.yawKick+yawRate)
@@ -621,7 +652,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
-  for(const v of parking)if(v.damage>0)obstacles.push(v)
+  for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
@@ -738,6 +769,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.tour)keys=s.tour.input(dt,keys)
   const clock=s.tour?s.tour.paused?0:(s.tour.evening||s.tour.galleries)?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
   s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
+  if(s.foot&&keys.lookX&&!s.tour)s.angle+=keys.lookX*dt
   if(s.room)return s.culture.tick(dt,keys)
   const update=(refresh-=dt)<=0
   if(update){
@@ -755,7 +787,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // Used only immediately before starting the traffic comparison.
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
- Object.assign(s,{choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)

@@ -126,9 +126,15 @@ export function radar(map,s){
      dot(c,door,9/k,'#0d2931');dot(c,door,6/k,'#79f8cf')
    }
    if(flat)for(const v of s.people)dot(c,v.p,.5,'#fff')
-   for(const {p,a,seed} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,seed:1}]:[])]){
-    c.save();c.translate(...p);c.rotate(a);c.fillStyle=seed===1?'#ff7538':'#152532';c.fillRect(-1.1,-2.2,2.2,4.4);c.restore()
+   for(const {p,a,own,active} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true}]:[])]){
+    c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':active?'#ff7538':'#152532';c.fillRect(-1.1,-2.2,2.2,4.4);c.restore()
    }
+  }
+  if(s.personal&&(full||dist(s.personal.p,[x,z])*k<197)){
+    const p=s.personal.p
+    dot(c,p,12/k,'#0d242f');dot(c,p,9/k,'#67fadc')
+    c.save();c.translate(...p);c.rotate(a);c.scale(1/k,1/k)
+    c.font='bold 14px Arial';c.fillStyle='#0d242f';c.textAlign='center';c.fillText('P',0,5);c.restore()
   }
   for(const v of s.incidents.hazards(s,full)){
     if(!full&&dist(v.p,[x,z])>100)continue
@@ -165,5 +171,15 @@ export function radar(map,s){
    const goal=s.net.snap(p,true,true)
    return {...goal,label:goal.e.r.name||'Punto del mapa'}
  }
- return {draw,select}
+ function project(p){
+   const canvas=document.getElementById('aerial')
+   const w=canvas.width,h=canvas.height,a=s.angle,k=Math.min(w,h)/126
+   if(s.room){
+     const k=Math.min(w,h)/(s.room.place.half[1]*2+2)
+     return [w/2+p[0]*k,h/2+p[1]*k]
+   }
+   const x=p[0]-s.player()[0],z=p[1]-s.player()[1]
+   return [w/2+k*(x*cos(a)+z*sin(a)),h*.66+k*(z*cos(a)-x*sin(a))]
+ }
+ return {draw,select,project}
 }

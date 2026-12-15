@@ -1,6 +1,7 @@
 // Check the public mission menu, an existing local record, timed starts,
 // and the short walk from Farcha on keyboard and touch.
 import {chromium} from 'playwright-core'
+import {finger} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -31,7 +32,7 @@ async function run(touch,flat=false){
    await page.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h,[w,h])
    await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))))
    const check=await page.evaluate(()=>{
-     const nodes=document.querySelectorAll('#mapKey,#tip,#objective,#speed,nav,#touch button,#speak')
+     const nodes=document.querySelectorAll('#mapKey,#tip,#objective,#speed,nav,#touch button,.stick,#speak')
      const visible=[...nodes].filter(n=>n.getClientRects().length)
      const boxes=visible.map(n=>[n.id||n.dataset.key||n.tagName,n.getBoundingClientRect()])
      for(const [id,b] of boxes){
@@ -48,13 +49,8 @@ async function run(touch,flat=false){
  async function move(running,start){
    const keys=running?['ShiftLeft','w']:['w']
    if(touch){
-     const points=[]
-     for(const selector of running?['#hand','[data-key=up]']:['[data-key=up]']){
-       const p=await page.locator(selector).boundingBox()
-       assert.ok(p,selector)
-       points.push({x:p.x+p.width/2,y:p.y+p.height/2,id:points.length+1})
-       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points})
-     }
+     const point=await finger(page,'up',1,.36)
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
    }else for(const key of keys)await page.keyboard.down(key)
    try{
      if(running)await page.waitForFunction(start=>Number(document.querySelector('#km').textContent)>19&&

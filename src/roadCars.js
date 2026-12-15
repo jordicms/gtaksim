@@ -1,7 +1,8 @@
 import * as T from 'three'
+import {contactShadow} from './actors.js'
 import {bodyDamage} from './impactView.js'
 import {tyreContact} from './levante.js'
-import {paints,fleet,steeringGain} from './vehicles.js'
+import {paints,fleet,steeringGain,streetColor} from './vehicles.js'
 
 // The traffic batches are shared by every NPC. Give the player independent
 // mutable triangles, grouped by material, without shipping another GLB.
@@ -162,23 +163,41 @@ export function roadCar(models,spec){
 }
 
 export function playerCars(gt,models){
- const root=new T.Group()
+ const root=new T.Group(),parked=new T.Group()
  const cars=[gt,...fleet.slice(1).map(v=>roadCar(models,v))]
  for(const [i,car] of cars.entries()){
    car.spec=fleet[i]
    // Wheel transforms are local. Only the common root follows the terrain.
    car.place=tyreContact(car.root,root)
    car.root.visible=false;root.add(car.root)
+   if(car.spec.solo){
+     const space=new T.Group()
+     parked.add(space);space.visible=false
+     if(typeof document!=='undefined')contactShadow(space)
+     car.space=space
+     car.stand=tyreContact(car.root,space)
+   }
  }
  let active
- function select(s){
-   const car=cars[fleet.indexOf(s.vehicle)]
+ function select(s,height){
+   const car=cars.find(c=>c.spec===s.vehicle)
    if(car!==active){
      if(active)active.root.visible=false
+     if(car.root.parent!==root)root.add(car.root)
      car.root.visible=true;active=car
    }
-   car.paint.color.set(paints[s.lab?car.spec.color:s.garage.colors[car.spec.id]][1])
+   car.paint.color.set(s.borrowed?.paint??paints[s.lab?car.spec.color:s.garage.colors[car.spec.id]][1])
+   for(const spare of cars)if(spare.space){
+     const spot=spare!==car&&height&&s.parked.find(v=>v.model===spare.spec)
+     spare.space.visible=!!spot&&Math.hypot(s.player()[0]-spot.p[0],s.player()[1]-spot.p[1])<170
+     if(!spare.space.visible)continue
+     if(spare.root.parent!==spare.space)spare.space.add(spare.root)
+     spare.root.visible=true
+     spare.paint.color.set(streetColor(spot))
+     spare.stand(spot.p,spot.a,height)
+     spare.update(0,{...spot,foot:true},s.rhythm.light,false)
+   }
    return car
  }
- return {root,cars,select}
+ return {root,parked,cars,select}
 }

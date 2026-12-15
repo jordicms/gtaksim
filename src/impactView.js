@@ -113,10 +113,11 @@ export function bodyDamage(body,spec){
    }
    parts.push({geo,index,original,mask,p,source})
  })
- let lastDamage=0,lastVersion=0,detached=0
+ let lastDamage=0,lastVersion=0,detached=0,lastPanels=null
  function deform(s){
    const damage=s.damage||0,version=s.dentVersion||0
-   if(damage===lastDamage&&version===lastVersion&&detached===(s.detached||0))return
+   if(damage===lastDamage&&version===lastVersion&&detached===(s.detached||0)&&lastPanels===s.panels)return
+   lastPanels=s.panels
    lastDamage=damage;lastVersion=version;detached=s.detached||0
    const panels=s.panels?.filter(Boolean)||[{depth:damage,x:s.dentX,z:s.dentZ}]
    for(const {geo,index,original,mask,p,source} of parts){

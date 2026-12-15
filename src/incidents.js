@@ -10,7 +10,7 @@ export function incidents(){
  function* hazards(s,full=false){
    for(const v of s.traffic)if(!v.trial&&v.damage>=1&&!v.slide)yield v
    if(full)yield* away.keys()
-   for(const v of s.diversions.displaced)if(!v.slide)yield v
+   for(const v of s.diversions.displaced)if(!v.slide&&!v.own&&!v.model?.solo)yield v
  }
  let cleared=0
  function reset(){

@@ -1,8 +1,8 @@
 // Plan-view body envelopes in metres, excluding wing mirrors. The traffic
 // seed selects the same model as litoral.js. Mass estimates are in tonnes.
-import {fleet,trafficModel} from './vehicles.js'
+import {fleet,streetModel} from './vehicles.js'
 export const gt=fleet[0].size
-export const body=v=>trafficModel(v.seed).size
+export const body=v=>streetModel(v).size
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]
 const axes=a=>[[Math.sin(a),-Math.cos(a)],[Math.cos(a),Math.sin(a)]]
 function radius(n,axes,size){

@@ -1,3 +1,4 @@
+import {axis} from './motion.js'
 import {clamp,diff,dist,move,yaw} from './geo.js'
 import {gate,gateWalk,planeStand,runwayPoint,standAngle,stripAngle} from './airfield.js'
 import {outbound,rollStart,release,sightseeing,turnInland,excursion,approachPoint,approach,touch,rollEnd,backToStand,joinHeadings} from './airPath.js'
@@ -23,14 +24,14 @@ export function flightName(f){
  return names[f.mode]||sightseeing[f.leg]?.[2]||'Costa de Benicàssim'
 }
 export function flightPrompt(f,touch){
- const action=touch?'▲':'W',guide=touch?'Paseo guiado':'G',land=touch?'Volver':'R'
+ const action=touch?'Palanca arriba':'W',guide=touch?'Paseo guiado':'G',land=touch?'Volver':'R'
  if(!started(f))return action+' para despegar · '+guide+(touch?' por la costa':' para recorrer la costa')
  if(f.requested)return 'Regreso al aeródromo tras despegar'
  if(f.mode==='taxi'||f.mode==='roll')return 'Salida asistida · '+(f.guided?'Vuelo guiado':guide+' para volar con guía')
  if(f.mode==='home'||f.mode==='final')return 'Aterrizaje asistido · '+Math.ceil(f.remaining)+' m'
  if(f.mode==='rollout'||f.mode==='park')return 'Hasta la plataforma · '+(touch?'Bajar':'E')+' al parar'
  if(f.guided)return touch?'Toca Pilotar o gira para tomar el control':'A o D para pilotar · R para volver'
- return touch?'◀ ▶ girar · ▲ ▼ altura · Volver a pista':'A D girar · W S altura · '+land+' volver'
+ return touch?'Palanca izquierda para girar y cambiar de altura':'A D girar · W S altura · '+land+' volver'
 }
 
 // Offer a guided walk back only if the parked car is by the entrance
@@ -169,8 +170,8 @@ export function boarding(s,height,notify){
  }
  function advance(dt,k){
    const f=s.flight
-   const turn=Number(!!k.right)-Number(!!k.left)
-   const lift=Number(!!k.up)-Number(!!k.down)
+   const turn=axis(k.right,k.left)
+   const lift=axis(k.up,k.down)
    const before=f.p,old=f.h
    let bank=0
    f.t+=dt

@@ -1,6 +1,7 @@
 // WebGL smoke test for the published game and the offline HTML.
 // BRISA_CAPTURAS saves the repeatable coastal views for visual review.
 import {chromium} from 'playwright-core'
+import {finger} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -46,7 +47,7 @@ async function check(touch){
    await click('[data-vista="'+trip.id+'"]')
  }
  async function checkControls(){
-   const hidden=await page.locator('#lab button:visible,#touch button:visible,#damage:visible').evaluateAll(buttons=>
+   const hidden=await page.locator('#lab button:visible,#touch button:visible,.stick:visible,#damage:visible').evaluateAll(buttons=>
      buttons.filter(b=>{
        const {left,right,top,bottom}=b.getBoundingClientRect()
        const center=document.elementFromPoint((left+right)/2,(top+bottom)/2)
@@ -80,8 +81,8 @@ async function check(touch){
  assert.equal(requests,offline?0:1)
  await checkControls()
  if(touch){
-   const {x,y,width,height}=await page.locator('[data-key="up"]').boundingBox()
-   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x+width/2,y:y+height/2}]})
+   const point=await finger(page,'up')
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
    await page.waitForFunction(()=>Number(document.querySelector('#km').textContent)>10)
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
  }else{

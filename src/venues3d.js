@@ -341,7 +341,7 @@ function build(v,models){
    if(camera.fov!==fov||camera.near!==.031){
      camera.fov=fov;camera.near=.031;camera.updateProjectionMatrix()
    }
-   cast.pos=room.p;cast.foot=follow;cast.angle=s.angle;cast.speed=s.speed;cast.t=s.t;cast.rhythm=s.rhythm
+   cast.pos=room.p;cast.foot=follow;cast.angle=s.angle;cast.facing=s.facing;cast.speed=s.speed;cast.t=s.t;cast.rhythm=s.rhythm
    if(dist(room.p,v.host)<5)host.a=Math.atan2(x-v.host[0],v.host[1]-z)
    else host.a=pi
    actors(cast,dt,high)

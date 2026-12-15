@@ -1,6 +1,7 @@
 // End-to-end flight using only player controls. Default runs advance
 // the browser clock, never the game state. --real counts actual frames.
 import {chromium} from 'playwright-core'
+import {finger} from './palancas.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -57,8 +58,8 @@ async function check(mode){
  }
  async function hold(control,n){
    if(touch){
-     const point=await aim('[data-key="'+control+'"]')
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,id:1}]})
+     const point=await finger(page,control)
+     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
      await steps(n)
      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    }else{
@@ -85,7 +86,7 @@ async function check(mode){
      await steps(6)
      await photo(stage+'-'+width,true)
      const problems=await page.evaluate(()=>{
-       const nodes=[...document.querySelectorAll('#exit,#hand,#cam,[data-key],#speak,#objective,#answers button')]
+       const nodes=[...document.querySelectorAll('#exit,#hand,#cam,.stick,[data-key],#speak,#objective,#answers button')]
        const list=[]
        for(const el of new Set(nodes)){
          const {x,y,width,height}=el.getBoundingClientRect()
@@ -190,7 +191,7 @@ async function check(mode){
      }
      await until('jobName',/Regreso/,45)
    }else{
-     await hit('[data-key="up"]');await steps(10)
+     await hold('up',2);await steps(8)
      assert.match(await content('jobName'),/Rodaje/)
      await until('jobName',/Despegue/,33,4)
      await until('jobName',/Gurugú/,19,2)

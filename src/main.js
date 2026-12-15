@@ -1,3 +1,5 @@
+import {touchControls,pickAction} from './touch.js'
+import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
 import {resolutionKey,preferredResolution} from './resolution.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
@@ -42,7 +44,7 @@ let clarity='auto'
 if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 import {visits} from './visits.js'
-let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,drag,selected=0,timeout,sound,frameTime,previous=0
+let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
  const saved=JSON.parse(localStorage.getItem(recordsKey))
  for(const i of jobs.keys())if(Number.isSafeInteger(saved?.[i])&&saved[i]>0)records[i]=saved[i]
@@ -131,7 +133,7 @@ function quick(i,auto=false){
  const t=trips[i]
  if(!tripGroups[tripGroup].includes(t.id))tripGroup='Todos'
  const ids=tripGroups[tripGroup]
- jump(s,t);lastTrip=i;keys={};drag=null;resetCamera()
+ jump(s,t);lastTrip=i;keys={};touch?.clear();resetCamera()
  if(t.shop||t.first){cam=3;lift=t.lift??0}
  if(paused)resume()
  shareLocation('vista',t.id)
@@ -175,7 +177,7 @@ function dialogue(){
  $('dialog').hidden=!shown
  if(!shown)pictures.review(null)
  for(const el of $('hud').children)if(el!==$('dialog'))el.inert=!!shown
- keys={};drag=null
+ keys={};touch?.clear()
  if(!shown){document.activeElement?.blur();return}
  $('toast').hidden=true
  text('character',shown.name);text('role',shown.role);text('line',shown.line);pictures.review(shown)
@@ -224,7 +226,7 @@ async function setContacts(value){
 }
 function controls(){
  const controls={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake',ShiftLeft:'run',ShiftRight:'run'}
- function command(code){
+ function command(code,target){
   if(s.dialog)return
   if(code==='Escape'||code==='KeyP'){return paused?resume():menu('jobs')}
   if(code==='KeyL')return paused&&!$('garage').hidden?resume():menu('garage')
@@ -248,7 +250,8 @@ function controls(){
   labUI.key(code)
   if(code==='KeyE'||code==='KeyF'){
     if(s.photos.active())shareLocation()
-    s.toggle();resetCamera()
+    touch.clear(true)
+    s.toggle(target);resetCamera()
   }
   if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.room?3:4);orbit=lift=0}
   if(code==='KeyV'&&!flat&&!s.room){cam=cam===3?0:3;orbit=lift=0}
@@ -265,7 +268,7 @@ function controls(){
     if(!s.culture.nearby()&&s.incidents.call(s))return notice('Taller avisado · Aléjate 65 m para que retiren el coche')
     const room=s.room
     if(!s.culture.act()){if(!s.room)notice(s.talk());else notice('Acércate al rombo amarillo')}
-    if(room!==s.room)resetCamera()
+    if(room!==s.room){touch.clear(true);resetCamera()}
     dialogue()
   }
   if(code==='KeyT')menu('world')
@@ -296,21 +299,31 @@ function controls(){
    if(!e.repeat)command(e.code)
  })
  addEventListener('keyup',e=>{pictures.release(e.code);if(controls[e.code])keys[controls[e.code]]=false})
- addEventListener('blur',()=>{keys={};drag=null;if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
- for(const el of document.querySelectorAll('[data-key]')){
-   el.onpointerdown=e=>{
-     el.setPointerCapture(e.pointerId);keys[el.dataset.key]=true;el.classList.add('on')
-     if(s.flight&&el.dataset.key==='up')s.pilot.depart()
+ addEventListener('blur',()=>{keys={};touch?.clear();if(s.photos.lens)return pictures.clear();if(!s.dialog&&!paused&&s.t>2)menu('jobs')})
+ touch=touchControls($,{
+   active:()=>!paused&&!s.dialog&&!s.photos.lens,
+   depart(){if(s.flight)s.pilot.depart()},
+   look(dx,dy){
+     if(s.room)s.room.show=false
+     if(coarse&&s.foot&&!s.flight&&!s.tour)s.angle+=dx
+     else orbit+=dx
+     lift=clamp(lift+dy,-1.4,6)
+   },
+   context(x,y){
+     if(s.tour||s.lab||s.race||s.readyToGo)return
+     if(x!=null)return pickAction(s,x,y,flat?atlas.project:view.project)
+     if(s.flight)return s.flight.mode==='stand'?{key:'KeyE'}:null
+     if(s.photos.active())return s.photos.near()?{key:'KeyQ'}:null
+     if(atPlane(s))return {key:'KeyE'}
+     if(s.culture.nearby()||s.foot&&s.speaker||atParking(s))return {key:'KeyQ'}
+     if(s.room||s.foot&&s.rides().length||!s.foot&&Math.abs(s.speed)<=2.5)return {key:'KeyE'}
+   },
+   action({person,key,target}){
+     if(person){s.speaker=person;notice(s.talk());return}
+     command(key,target)
    }
-   el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>{keys[el.dataset.key]=false;el.classList.remove('on')}
- }
- $('view').onpointerdown=e=>{if(s.room)s.room.show=false;drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)}
- $('view').onpointermove=e=>{
-   if(!drag)return
-   orbit-=(e.clientX-drag[0])*.008
-   lift=clamp(lift+(e.clientY-drag[1])*.016,-1.4,6);drag=[e.clientX,e.clientY]
- }
- $('view').onlostpointercapture=()=>drag=null
+ })
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};touch.clear()}})
  $('leaveChat').onclick=()=>respond(-1)
  $('speak').onclick=()=>command('KeyQ')
  $('openAlbum').onclick=openAlbum
@@ -387,7 +400,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir o bajar','E'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor o de la cabina','V'],['Avioneta desde la Ratlla','T · Ciudad'],['Despegar / paseo guiado','W / G'],['Girar / subir o bajar en vuelo','A D / W S'],['Volver al aeródromo','R'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir al coche más cercano o bajar','E / F'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor o de la cabina','V'],['Avioneta desde la Ratlla','T · Ciudad'],['Despegar / paseo guiado','W / G'],['Girar / subir o bajar en vuelo','A D / W S'],['Volver al aeródromo','R'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
@@ -404,7 +417,7 @@ function controls(){
  $('reset').onclick=()=>{repair();resume()}
  $('flat').onclick=()=>{flat=!flat;resize();resume()}
  $('audio').onclick=toggleAudio
- addEventListener('resize',resize)
+ addEventListener('resize',()=>{touch.clear();resize()})
 }
 function showResolution(){
  $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
@@ -435,14 +448,14 @@ function places(){
  atlas.draw($('full'),true,selected)
 }
 function menu(id){
- paused=true;keys={};drag=null
+ paused=true;keys={};touch?.clear()
  $('menu').hidden=false;$('hud').hidden=true
  document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))
  document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===id);$(el.dataset.tab).hidden=el.dataset.tab!==id})
  $('pages').scrollTop=0
  if(sound)sound.ctx.suspend()
  if(id==='garage'){
-   text('garageCurrent','En uso · '+s.vehicle.name)
+   text('garageCurrent',(s.borrowed?'De la calle · ':'En uso · ')+s.vehicle.name)
    garagePanel()
  }
  if(id==='settings'){physicsLabel();showResolution()}
@@ -560,7 +573,8 @@ function hud(){
  const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
  text('speak',(taking?s.photos.near()?'Abrir cámara':'Ir al encuadre':start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
- $('exit').hidden=!!s.readyToGo
+ const ride=s.foot&&!atPlane(s)&&s.rides()[0]
+ $('exit').hidden=!!s.readyToGo||!!(s.foot&&!ride&&!room&&!s.tour&&!taking&&!s.flight&&!atPlane(s))
  text('exit',taking?'Dejar':race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=taking?'Dejar el álbum y volver al coche':race?'Volver al último control · +5 s':''
  $('hud').classList.toggle('racing',!!race)
@@ -575,15 +589,20 @@ function hud(){
  text('street',room?.place.label||(here&&trips[lastTrip]?.shop&&here===trips[lastTrip].name&&trips[lastTrip].shop.sign)||here||promenade||(nearSummit?'Cim del Bartolo':s.near.e.r.name))
  const zone=map.sites.slice(15).find(([,v])=>dist(v,p)<234)
  text('district',room?room.place.title:zone?zone[0]:p[0]<-2300?z>2000?'Montornés · La Parreta':'Desert de les Palmes':p[0]<-1500?'Montemolino':p[0]<-640?'Nucli urbà':z<-1100?'Voramar':z<-440?'L’Almadrava':z<280?'Torre de Sant Vicent':z<1700?'Els Terrers':'Heliòpolis')
- const cue=coarse&&s.hint==='Baja del coche · E'?'Toca «A pie»':s.hint
+ const nearby=ride?.model.name||''
+ if($('exit').dataset.model!==nearby)$('exit').dataset.model=nearby
+ text('moveName',s.flight?'Pilotar':s.foot?Math.abs(s.speed)>5?'Corriendo':'Mover':'Conducir')
+ $('hud').classList.toggle('walking',!!s.foot&&!s.flight)
+ const cue=coarse&&s.hint?.endsWith(' · E')?(s.foot?'Toca «Subir»':'Toca «A pie»'):
+   s.hint||(!coarse&&ride?'E · Subir al '+nearby:'')
  text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':cue||(s.hold?'Espera…':s.event))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  $('carKey').hidden=!!(s.lab||s.foot)
  text('carKey',s.vehicle.name+(coarse?'  ▾':'  ·  L'))
  const {loss,pull}=faults(s)
  text('damage',s.foot||s.damage<.01?'':(loss?'Motor':pull?'Dirección':'Daño')+' '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
- text('gear',s.foot?'A pie':v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
- const pct=Math.min(100,v*100/s.vehicle.limit)
+ text('gear',s.foot?(v>5?'Corriendo':'A pie'):v<.14?'Punto muerto':s.speed<0?'Marcha atrás':'Marcha 0'+(1+Math.floor(v/8)))
+ const pct=Math.min(100,v*100/(s.foot?sprintSpeed:s.vehicle.limit))
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
  $('hud').classList.toggle('guided',!!s.tour)
  tours.hud()
@@ -608,8 +627,15 @@ function loop(ms){
    // Capture the rendered frame synchronously, before WebGL clears it.
    pictures.finish()
  }else if(!paused){
-   for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
-   if(!drag&&Math.abs(s.speed)>.3){
+   const input=touch.input(keys,s.foot&&!s.flight)
+   if(input.lookX||input.lookY){
+     if(s.room)s.room.show=false
+     if(!s.foot||s.flight||s.tour)orbit+=(input.lookX||0)*dt
+     const invert=cam===3&&s.foot&&!s.flight||s.room&&cam===0?1:-1
+     lift=clamp(lift+(input.lookY||0)*dt*invert,-1.4,6)
+   }
+   for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),input)
+   if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
      const scenic=s.tour?.walk&&!s.tour.airport&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
      const target=!scenic?0:glance?glance(s.tour,s.foot,s.angle):scenicAngle(s.foot,s.angle)
@@ -709,14 +735,14 @@ async function boot(){
  })
  tours=tourControls(s,map,view,{
    get:$,text,button,notice,coarse,share:shareLocation,quality:()=>flat?'Cenital':high?'Alta':'Eco',
-   reset(first=false){lastTrip=-1;keys={};drag=null;resetCamera();if(first)cam=3;if(paused)resume()}
+   reset(first=false){lastTrip=-1;keys={};touch?.clear();resetCamera();if(first)cam=3;if(paused)resume()}
  })
  pictures=photoControls(s,{
    get:$,text,coarse,flat:()=>flat,resize,dialogue,complete:()=>shareLocation(),
-   reset(){keys={};drag=null;resetCamera();photoPending=false;document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))}
+   reset(){keys={};touch?.clear();resetCamera();photoPending=false;document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))}
  })
  document.addEventListener('visibilitychange',()=>tours.frame(0,false))
- s.onFlight=()=>{keys={};drag=null;resetCamera();lastTrip=-1;shareLocation()}
+ s.onFlight=()=>{keys={};touch?.clear();resetCamera();lastTrip=-1;shareLocation()}
  controls();resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)

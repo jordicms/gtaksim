@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {sprintSpeed} from '../src/motion.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {PerspectiveCamera,Vector3} from 'three'
@@ -183,5 +184,5 @@ test('Se puede completar el álbum sin viajes rápidos usando solo los controles
  }
  assert.deepEqual(s.car,car)
  assert.equal(s.job,-1)
- assert.ok(s.records[id]>185&&s.records[id]<195)
+ assert.ok(Math.abs(s.records[id]-1325.83/sprintSpeed)<4,'Duración del recorrido a máxima velocidad · '+s.records[id]+' s')
 })

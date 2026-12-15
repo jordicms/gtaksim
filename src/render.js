@@ -37,7 +37,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const aircraft=map.airfield?aircraftView(scene,height):null
  const impacts=effects(scene,height),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
- scene.add(fleet.root)
+ scene.add(fleet.root,fleet.parked)
  const shadow=contactShadow(fleet.root),showRamp=trialRamp(scene)
  const nightLights=lightsAtNight(scene,world.lights)
  const head=new T.SpotLight('#fff4c9',0,62,.54,.56,1.14)
@@ -140,7 +140,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const density=(range<300?.0056:.00345)*(1.-.56*mountains)*(1.-coastHaze*.34)
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
-   const car=fleet.select(s)
+   const car=fleet.select(s,height)
    head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
    const first=mode===3&&!!s.foot&&!s.photos?.lens
    const inside=mode===3&&!s.foot
@@ -248,8 +248,15 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      try{post.render(scene)}finally{renderer.shadowMap.autoUpdate=old}
    }else post.render(scene)
  }
+ const point=new T.Vector3()
+ function project(p,h){
+   const y=s.room?0:height(...p)+(footSurface?.(p)||0)
+   point.set(p[0],y+h,p[1]).project(camera)
+   if(point.z< -1||point.z>1)return
+   return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
+ }
  let preview
- return {draw,resize,adapt,scene,camera,renderer,stream:world.stream,
+ return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,
    preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
 }

@@ -2,7 +2,8 @@ import {fleet,paints,profileKey} from './vehicles.js'
 
 const el=id=>document.getElementById(id)
 export function garageUI(s,view,apply){
- const preview=el('preview')
+ const preview=el('preview'),back=el('recoverCar')
+ back.onclick=()=>{if(s.recoverCar())apply(s.vehicle)}
  let model,shade,yaw=-.96,drag=null,queued=false
  function render(){
    queued=false
@@ -24,7 +25,7 @@ export function garageUI(s,view,apply){
    const reason=s.garageReason(v.id)
    el('garageHint').textContent=reason
    el('takeCar').disabled=!!reason
-   el('takeCar').textContent=v!==s.vehicle?'Elegir '+v.name:s.garage.colors[v.id]!==shade?'Aplicar pintura':'Seguir con '+v.name
+   el('takeCar').textContent=s.borrowed?'Conduces el '+s.vehicle.name:v!==s.vehicle?'Elegir '+v.name:s.garage.colors[v.id]!==shade?'Aplicar pintura':'Seguir con '+v.name
    refresh()
  }
  for(const v of fleet){
@@ -56,5 +57,14 @@ export function garageUI(s,view,apply){
    e.preventDefault();yaw+=e.key==='ArrowRight'?.2:-.2;refresh()
  }
  el('studio').hidden=!view
- return ()=>{drag=null;yaw=-.96;choose(s.vehicle)}
+ return ()=>{
+   drag=null;yaw=-.96
+   back.hidden=!s.personal
+   if(s.personal){
+     const reason=s.recoverReason()
+     back.disabled=!!reason
+     back.textContent=reason||'Volver a mi '+s.personal.model.name
+   }
+   choose(s.personal?.model||s.vehicle)
+ }
 }

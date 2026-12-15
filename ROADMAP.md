@@ -40,6 +40,12 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 33 · Movimiento y coches de la calle · 15 de diciembre de 2026
+
+- A pie, la carrera manual pasa de 7 a 10,5 m/s. La palanca izquierda permite pasos cortos, movimiento lateral y carrera al llegar al borde. La derecha mueve la cámara de forma independiente. La velocidad de los recorridos guiados se mantiene.
+- Un toque sirve para subir, entrar o hablar. Dos toques activan la acción cercana. La selección usa la cámara de la escena o el plano cenital y respeta los obstáculos entre el personaje y los coches.
+- Se puede conducir un coche aparcado o detenido, dejarlo y recuperar el propio en la calle o desde el garaje. Cada uno conserva modelo, pintura y daños durante el paseo. El garaje mantiene la elección personal.
+
 ## Iteración 32 · Bayer, La Pau y Els Dolors · 15 de diciembre de 2026
 
 - [El paseo y las tascas](README.md#bayer-la-pau-y-els-dolors) suman 47 alzados, dos fachadas laterales y 39 vistas nuevas. Hay 537 comercios y servicios, 382 referencias de calle y 918 destinos. La búsqueda conserva Paquita Bayer y Pass4word.

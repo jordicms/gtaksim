@@ -1,7 +1,7 @@
 // Half length, half width and mass in tonnes. The road test in Mohino
 // always uses the stock GT, even when a different car is saved in the garage.
 export const fleet=[
- {id:'gt',name:'Levante GT',kind:'Deportivo',note:'Aceleración y velocidad en carretera.',size:[2.27,.94,1.49],
+ {id:'gt',solo:true,name:'Levante GT',kind:'Deportivo',note:'Aceleración y velocidad en carretera.',size:[2.27,.94,1.49],
   limit:42,power:10,stop:20,turn:.18,lock:.215,yaw:1.7,grip:1,reverse:10,roof:1.35,tone:45,color:0},
  {id:'cala',name:'Cala',kind:'Compacto',note:'Radio de giro corto para las calles del centro.',size:[2.056,.88,1.14],
   limit:34,power:8.4,stop:18.5,turn:.217,lock:.243,yaw:1.85,grip:.99,reverse:9,roof:1.49,tone:60,color:1,hood:.91,nose:-1.17,eye:1.226,seat:.025},
@@ -22,6 +22,13 @@ export function steeringGain(car,speed){
 }
 export const byId=id=>fleet.find(car=>car.id===id)
 export const trafficModel=seed=>fleet[seed<.43?1:seed<.79?2:3]
+export const streetModel=v=>v.model||trafficModel(v.seed)
+const trafficPaint=['#be392b','#269688','#ffba41','#fbf3d9','#334356','#4482a2','#863849','#ededeb','#52774a','#69bbbd']
+const parkedPaint=['#c8d0d5','#e9e9de','#555c66','#7e8d98','#30333a','#c7473a','#f7f5eb']
+export function streetColor(v){
+ const palette=v.parked?parkedPaint:trafficPaint
+ return v.paint||palette[Math.floor(v.seed*59)%palette.length]
+}
 export const profileKey='brisa-garaje-1'
 export function preferences(value){
  const colors={}
