@@ -573,7 +573,7 @@ function hud(){
  const taking=j?.photos,start=s.nearStart(),assist=!spot&&s.incidents.nearby(s)
  $('speak').hidden=!taking&&!assist&&!start&&!spot&&(!s.foot||room||!s.speaker)||!!s.dialog
  text('speak',(taking?s.photos.near()?'Abrir cámara':'Ir al encuadre':start?'Subida al Bartolo':assist?'Avisar al taller':spot?.[1]||'Hablar')+(coarse?'':'  ·  Q'))
- const ride=s.foot&&!atPlane(s)&&s.rides()[0]
+ const ride=s.foot&&!atPlane(s)?s.rides()[0]:null
  $('exit').hidden=!!s.readyToGo||!!(s.foot&&!ride&&!room&&!s.tour&&!taking&&!s.flight&&!atPlane(s))
  text('exit',taking?'Dejar':race?'Rescate':room?'Salir':s.foot?'Subir':'A pie')
  $('exit').title=taking?'Dejar el álbum y volver al coche':race?'Volver al último control · +5 s':''
