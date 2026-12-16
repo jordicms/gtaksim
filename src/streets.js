@@ -6,17 +6,20 @@ import {dist} from './geo.js'
 export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&
  (z<265||x> -1182&&x< -1028&&z<365)
 export const byBodolz=r=>r.id===23957833||r.id===24020081||r.id===24020082
+export const bySequiota=r=>r.id===23957522||r.id===23957692
+export const parkingStrip=r=>byBodolz(r)||bySequiota(r)
 // The standard one-way width includes the two flush pavement strips here.
 // These are estimates of the running lane between posts, in metres.
 const singleFile=new Map([
  [23957476,3.04],[23957721,3.06],[43941624,2.88],[23957548,3.14],
- [105892229,3.08],[38620392,3.35]
+ [105892229,3.08],[38620392,3.35],[23995531,3.2],[23957692,3.32],[23957522,3.32]
 ])
 export const laneWidth=r=>singleFile.get(r.id)??r.w
 export const centreLane=r=>r.id===55378185||r.id===664892697||r.id===586081225||singleFile.has(r.id)
-export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392
+export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392&&!bySequiota(r)
 export function streetType(r){
  if(r.walk)return
+ if(bySequiota(r))return 'sequiota'
  if(byBodolz(r))return 'bodolz'
  if(r.name==='Carrer Sant Tomàs'||r.name==='Carrer de Sant Tomàs')return 'tomas'
  if(r.id===23946323)return 'bayer'

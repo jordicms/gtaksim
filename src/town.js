@@ -1,5 +1,5 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType,laneWidth,pavedLane,byBodolz} from './streets.js'
+import {streetType,laneWidth,pavedLane,byBodolz,bySequiota} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
@@ -33,6 +33,9 @@ export function* lampSites(r,a,b,l){
 
 // Additional bay width outside the mapped driving lane.
 export function bayWidth(r,z,side){
+ // The two one-way sections run away from the same crossing. The
+ // parking remains along the even numbers on both stretches.
+ if(bySequiota(r))return Math.sign(side)===(r.id===23957522?1:-1)?1.96:0
  if(byBodolz(r)){
    if(r.id===24020082)return z>252&&z<353&&side>0?2.03:0
    return 2.03
@@ -47,6 +50,13 @@ export function bayWidth(r,z,side){
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
 function frontageRow(r,a,k){
+ if(r.id===23957522)return {trees:[],lamps:[],cars:k>0&&a[0]===-866.3?[10.5,16.51,46.1]:[]}
+ if(r.id===23957692){
+   if(k>0)return {trees:[],lamps:[],cars:[]}
+   return a[0]===-866.3?
+     {trees:[13.6,29.52,45.55],lamps:[],benches:[22.78,37.64],cars:[9.94,15.9,35.6]}:
+     {trees:[6.05,19.37,33.15,51.58,67.18,80],lamps:[11,48.04],benches:[14.32,25.65,60.9],cars:[5.51,30.55,36.98,53.01,70.54,78]}
+ }
  if(r.id===23957833&&a[0]===-1025.3)return k>0?
    {trees:[9.4,18.3,36.86,49,61.7,70.2],lamps:[14.8,53],cars:[11.8,48,66.2]}:
    {trees:[9,17,28.17,36.35,48.2,59.7,66.32],lamps:[13.4,43.32],cars:[12]}
@@ -82,7 +92,8 @@ export function townPlan(map,obstacles,parked){
  }
  // Add the new rows last, so the existing vehicle choices keep their
  // order and deterministic paint seeds across map revisions.
- streets.sort((a,b)=>Number(a.kind==='bodolz')-Number(b.kind==='bodolz'))
+ const order=({kind})=>kind==='sequiota'?2:kind==='bodolz'?1:0
+ streets.sort((a,b)=>order(a)-order(b))
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
    const pos=localPoint({a,b,l})
@@ -94,7 +105,7 @@ export function townPlan(map,obstacles,parked){
    const offset=side=>r.w*.5+bayWidth(r,(a[1]+b[1])*.5,side)
    for(const k of [-1,1]){
      const edge=offset(k),bay=bayWidth(r,(a[1]+b[1])*.5,k)
-     const row=kind==='bodolz'&&frontageRow(r,a,k)
+     const row=(kind==='bodolz'||kind==='sequiota')&&frontageRow(r,a,k)
      const sites=[]
      if(bay&&!row)for(let t=6;t<=l-5;t+=6.3){
        const n=Math.floor(t/6.3)
@@ -117,18 +128,44 @@ export function townPlan(map,obstacles,parked){
        // The alternating stone bench is part of the Melchor Zapata forecourt.
        if(kind==='tomas'&&type==='bench'&&dist(p,[-996.33,-20.57])<1.04)return
        fixtures.push({type,p,kind,k,yaw,gap})
-       const size=type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
+       const size=type==='stone'?.32:type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})
      }
      if(row){
        for(const t of row.trees)add('tree',t,.83,1.04)
        for(const t of row.lamps)add('lamp',t,.66,.37)
+       for(const t of row.benches||[])add('bench',t,.85,1.03)
+       if(r.id===23957692&&k>0){
+         for(let t=4.4;t<l-4;t+=3.21){
+           if(a[0]===-914.6&&t>26&&t<38)continue
+           add('post',t,.164,.136)
+         }
+       }
        continue
      }
      if(kind==='bodolz'){
        for(let t=k>0?6.7:10;t<l-4.1;t+=12.6){
          add('tree',t,.83,1.04)
          if(t<l-9&&Math.floor(t/12.6)%3===1)add('lamp',t+5.33,.66,.37)
+       }
+       continue
+     }
+     if(r.id===23995531){
+       // The railings change at the small crossing by the old salon.
+       // Leave gaps by driveways, the bar tables and the guest house.
+       if(l>36&&l<45){
+         for(let t=4.2;t<l-3;t+=3.21)add('post',t,.24,.17)
+         for(const t of k<0?[8.48,19.05,29.3,37]:[11.41,23.72,33.15])add('tree',t,1,1.08)
+         add('lamp',k>0?16.1:32.4,.51,.34)
+         if(k<0)add('bench',13.49,1.04,1.04)
+       }else if(l>60){
+         for(const t of [4,7.3,10.6,14,17.4,20.8,24.3,27.7,31.1,34.5,37.9]){
+           if(k<0&&t>21&&t<27)continue
+           add('stone',t,.24,.21)
+         }
+         for(const t of k<0?[9.7,20.62,31.2]:[4.95,19.97,32.36])add('tree',t,.86,1.05)
+         for(const t of k<0?[6.22,34.4,62.2]:[15.05,40.02,66.1])add('lamp',t,.67,.34)
+         if(k>0)add('bench',27.75,1.09,1.03)
        }
        continue
      }

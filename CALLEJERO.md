@@ -17,7 +17,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
-| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 6 | 1 |
+| [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 7 | 1 |
 | [Carrer de Borriana](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-borriana) | 4 | 27 | 0 | 2 |
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |
@@ -51,7 +51,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar) | 16 | 139 | 0 | 1 |
 | [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-pau) | 29 | 199 | 10 | 2 |
 | [Carrer de la Sentinella](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sentinella) | 8 | 49 | 0 | 1 |
-| [Carrer de la Sequiota](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sequiota) | 32 | 248 | 11 | 3 |
+| [Carrer de la Sequiota](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sequiota) | 24 | 260 | 12 | 3 |
 | [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 1 | 5 | 0 | 1 |
 | [Carrer de la Torre d'en Doménec](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-d-en-domenec) | 14 | 71 | 0 | 1 |
 | [Carrer de la Vinya](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-vinya) | 28 | 201 | 0 | 2 |
@@ -64,10 +64,10 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 35 | 209 | 9 | 2 |
 | [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 4 | 2 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 3 | 2 |
-| [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 24 | 154 | 6 | 2 |
+| [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 24 | 154 | 5 | 2 |
 | [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 1 |
 | [Carrer del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-raim) | 3 | 67 | 0 | 1 |
-| [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 38 | 249 | 10 | 2 |
+| [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 33 | 254 | 11 | 2 |
 | [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 118 | 686 | 17 | 5 |
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |

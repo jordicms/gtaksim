@@ -5,9 +5,9 @@ import {clamp} from './geo.js'
 
 // Keep the glass plane behind the projecting piers and fascia. Assign
 // each piece its own UV rectangle including a gutter for the mip chain.
-function plane(surface,positions,rect,size){
+function plane(surface,positions,rect,size,gutter){
  const [x,y,w,h,page=0]=rect,[W,H]=page?gallerySize:size
- const m=page?2:h<100?2.4:3.6,k=surface.uv.length
+ const m=gutter??(page?2:h<100?2.4:3.6),k=surface.uv.length
  surface.quad(...positions,'#ffffff')
  for(let j=k;j<surface.uv.length;j+=2){
    surface.uv[j]=page+(x+m+(w-m*2)*surface.uv[j])/W
@@ -39,6 +39,28 @@ export function upperPanel(surface,point,i,y,top,count){
  plane(surface,[point(0,y,.041),point(1,y,.041),point(1,top,.041),point(0,top,.041)],
    elevationTile(i),atlasSize(count))
 }
+// Fold the printed canvas at the valance, keeping both UV rectangles
+// inside the original store's tile at either resolution. Values are
+// left, width, top, fold and hem in panel pixels, then reach in metres.
+const awnings={
+ 'el-mercado':[[7,154,33,39,65,1.28],[175,154,33,39,65,.66],[343,154,33,39,65,1.28]],
+ pizarro:[[6,217,12,43,66,1.32],[237,173,12,43,66,1.32]]
+}
+function canvasFolds(surface,point,length,store,v,tile,size){
+ const [x,y,w,h]=tile
+ for(const [left,span,top,fold,hem,reach] of awnings[store.id]){
+   const depth=Math.min(reach,store.reach)
+   if(depth<.37)continue
+   const dy=Math.min(hem-24,top+depth*18)
+   const pos=(u,height,d)=>point((store.left+v.width*u/512)/length,v.bottom+(1-height/256)*v.h,d)
+   const edge=(from,to,start,end,d,f)=>{
+     const rect=[x+left*w/512,y+from*h/256,span*w/512,(to-from)*h/256,1]
+     plane(surface,[pos(left,end,f),pos(left+span,end,f),pos(left+span,start,d),pos(left,start,d)],rect,size,.47)
+   }
+   edge(top,fold,top,dy,.084,depth)
+   edge(fold,hem,dy,hem,depth,depth)
+ }
+}
 export function storefront(surface,front,length,point,base,level){
  for(const store of front.stores){
    const v=layout(front,store,length,base,level)
@@ -49,7 +71,9 @@ export function storefront(surface,front,length,point,base,level){
      plane(surface,[p(-.5,0),p(.5,0),p(.5,1),p(-.5,1)],tile,size)
    }
    if(store.elevation>=0){
-     draw(x,0,width,v.h,.056,elevationTile(store.elevation))
+     const tile=elevationTile(store.elevation)
+     draw(x,0,width,v.h,.056,tile)
+     if(!store.corner&&Object.hasOwn(awnings,store.id))canvasFolds(surface,point,length,store,v,tile,size)
      continue
    }
    for(let j=0;j<cols;j++){

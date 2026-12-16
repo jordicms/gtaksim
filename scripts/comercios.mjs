@@ -8,7 +8,7 @@ import {special,summitBlock} from '../src/visits.js'
 import {civicBlock,suspended,openCourt} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
 import {localPoint,offset} from '../src/ratlla.js'
-import {laneWidth,inTown,byBodolz} from '../src/streets.js'
+import {laneWidth,inTown,parkingStrip} from '../src/streets.js'
 import {bayWidth} from '../src/town.js'
 import {design,shoreShops,townShops,avenueShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
@@ -185,6 +185,10 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ // Ground walls common to several shops along Sequiota and Chornet.
+ 'seguros-ocaso':2.65,valero:10.91,benilex:5.72,oxyform:9.19,'el-mercado':14.94,
+ 'limpiezas-benicasim':7.54,'as-alba-soler':5.29,'fils-i-llanes':4.91,'la-suculenta':13.39,
+ kofu:11.86,pizarro:9.57,'como-en-casa':4.85,
  blazquez:7.55,'farmacia-manuel-marti':8.65,celia:6.44,'san-miguel-e-hijos':8.51,
  'tu-osteopata':7.49,'metro-y-nivel':12.38,
  'clinica-torre-san-vicente':6.38,'centro-educativo-benicassim':5.26,'papeleria-aida':3.88,
@@ -280,10 +284,12 @@ function approach(map,used){
      'nanos':[8.22,4.35], 'de-luxe-estilistas':[7.4,5.99], 'muebles-bellido':[9.78,-7.91],
      'cooperativa-san-antonio':[12.65,.17], 'minim':[4.12,1.28], 'centre-de-salut':[8.12,2.7], 'templat':[9.57,-1.53],
      'ruben-abargues':[5.62,2.54], 'elvetia':[6.13,-2.84], 'hotel-la-torre':[7.52,-3.73],
-     'lola':[5.97,0], 'ernesto':[5.85,.88]
+     'lola':[5.97,0], 'ernesto':[5.85,.88],
+     koppo:[8.96,1.52],oxyform:[8.27,1.31],carioca:[8.52,.1],
+     'el-raconet':[9.65,0], 'como-en-casa':[8.07,0]
    }[id]
    const links=s.net.nearby(p,1)
-   const byBays=links.some(e=>byBodolz(e.r)&&segment(...p,e.from.p,e.to.p).d<13)
+   const byBays=links.some(e=>parkingStrip(e.r)&&segment(...p,e.from.p,e.to.p).d<13)
    let best
    const aim=Math.max(4.35,width*.65+1.64)
    const origin=[p[0]+n[0]*offset,p[1]+n[1]*offset]
@@ -299,7 +305,7 @@ function approach(map,used){
          if(Math.abs(e.from.p[0]-q[0])>27||Math.abs(e.from.p[1]-q[1])>27)continue
          const h=segment(...q,e.from.p,e.to.p)
          const side=(q[0]-h.x)*Math.cos(h.yaw)+(q[1]-h.z)*Math.sin(h.yaw)
-         const bay=byBays&&byBodolz(e.r)?bayWidth(e.r,q[1],side):0
+         const bay=byBays&&parkingStrip(e.r)?bayWidth(e.r,q[1],side):0
          margin=Math.min(margin,h.d-laneWidth(e.r)*.5-bay)
        }
        if(margin<.39)score+=50+Math.max(0,1-margin)*13
@@ -366,21 +372,26 @@ function furnish(map,rows,g){
    if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&row.id!=='nieves'&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
+   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    // The Amore terrace is on the narrow, steeper side of the avenue.
    const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)
-   if(left<1.88||count<1)continue
-   // Leave the central two metres for the entrance.
-   for(let u=left;u>=1.88;u-=2.02)for(const k of [-1,1]){
-     const t=round(u*k)
+   // The short Koppo frontage uses the continuation past the shutter.
+   // At the mesón a separate strip leaves a passage along the wall.
+   const seats={koppo:[.04,2.14,4.24],kofu:[-2.85,-.68,1.49,3.66],
+     'el-raconet':[-4.74,-2.62,-.5,1.62,3.74]}[row.id]??[]
+   if(!seats.length&&count>0)for(let u=left;u>=1.88;u-=2.02)seats.push(round(-u),round(u))
+   for(const t of seats){
      // Keep the outside of the tight turn from Les Oliveres into Bad
      // Salzdetfurth clear for long vehicles, including the Serra.
      if(row.id==='nou-cafe'&&t>3)continue
      const [a,b,c,d]=tablePoints(map,row,t)
      const mid=(p,q)=>pair([(p[0]+q[0])/2,(p[1]+q[1])/2])
      const centre=mid(a,c)
-     if(![a,b,c,d,mid(a,b),mid(c,d),centre].every(q=>open(q,y)))continue
+     // The mesón sits on a slope. Match each deck to the height at its
+     // own centre and check the grade across its entire footprint.
+     const floor=row.id==='el-raconet'?height(...centre):y
+     if(![a,b,c,d,mid(a,b),mid(c,d),centre].every(q=>open(q,floor)))continue
      if(rows.some(r=>dist(r.walk,centre)<2.06||dist(r.point,centre)<3.15))continue
      used.push(centre)
      ;(row.tables??=[]).push(t)

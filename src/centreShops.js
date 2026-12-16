@@ -1,3 +1,5 @@
+import {chornetPanels,chornetTrim,chornetBalcony} from './chornetShops.js'
+import {sequiotaPanels,sequiotaTrim,sequiotaBalcony} from './sequiotaShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 
@@ -6,6 +8,8 @@ const white='#fbfaf3',cream='#ecdcc6',ochre='#d99a43',stone='#ada698',zinc='#8b9
  navy='#203149',wine='#79373a',red='#bb2c28',green='#32744a',olive='#5d7648',blue='#215789'
 const pair=[-1,1]
 export const centrePanels={
+ ...chornetPanels,
+ ...sequiotaPanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
  'kilkenny-centro-de-ingles':english,'querol-blind':shutters,'querol-garage':shutters,
@@ -399,6 +403,8 @@ function villa({wall,r,tile,framed,pane,frame,write,bright,oval,line,lamp,leaves
 
 export function centreTrim(store,b,depth,width,height){
  const id=store.panel||store.id
+ if(Object.hasOwn(chornetPanels,id))return chornetTrim(id,b,depth,width,height)
+ if(Object.hasOwn(sequiotaPanels,id))return sequiotaTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)
  const flag=(x,y,color,edge=iron,span=.58)=>{
@@ -524,6 +530,8 @@ export function centreTrim(store,b,depth,width,height){
 // The three central floors at 33 have a double loggia. Keep a single
 // bay grid from near to far, with shallow balusters only on the close mesh.
 export function centreBalcony(store,slab,length,bays,level,floor){
+ if(chornetBalcony(store,slab,length,level,floor))return true
+ if(sequiotaBalcony(store,slab,length,level,floor))return true
  if(illustracioBalcony(store,slab,length,level,floor))return true
  const {id}=store,y=level*floor
  if(id==='kilkenny-centro-de-ingles'){

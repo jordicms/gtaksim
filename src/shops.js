@@ -57,7 +57,30 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='blazquez'){
+   if(row.id==='marhhe'){
+     // From the corner glass to the vending bank. Ocaso occupies the
+     // last part of the same straight wall on the Sequiota side.
+     wing(19732,0,'marhhe-return',undefined,1.08)
+     const [bi,i,,,hi]=catalog.find(t=>t.id==='seguros-ocaso').wall,p=buildings[bi].p
+     wing(bi,i,'marhhe-side',dist(p[i],p[(i+1)%p.length])-hi,1.08,true)
+   }else if(row.id==='estanco-2'){
+     wing(19747,2,'chornet-tobacco')
+   }else if(row.id==='benilex'){
+     infill('benilex-porch',0,row.wall[3])
+     infill('benilex-blind',row.wall[4])
+   }else if(row.id==='oxyform'){
+     infill('oxyform-wall',0,row.wall[3])
+   }else if(row.id==='limpiezas-benicasim'){
+     infill('sequiota11-grille',0,row.wall[3])
+     infill('sequiota11-garage',row.wall[4])
+   }else if(row.id==='as-alba-soler'){
+     infill('sequiota4-garage',0,row.wall[3])
+     infill('sequiota4-pier',row.wall[4])
+   }else if(row.id==='kofu'){
+     infill('portal15',catalog.find(t=>t.id==='pizarro').wall[4],row.wall[3])
+   }else if(row.id==='como-en-casa'){
+     infill('sequiota-iron',0,row.wall[3])
+   }else if(row.id==='blazquez'){
      infill('illustracio-gate',0,row.wall[3])
    }else if(row.id==='celia'){
      infill('illustracio-drive',row.wall[4])

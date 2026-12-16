@@ -9,8 +9,9 @@ export function terrace(store,block,{width,h,height}){
  const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
  const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
  const bistro=store.trade==='helados'||store.trade==='cafe'
- const frame=timber?wood:onBeach?white:seed%2?metal:slate
- const fabric=id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
+ const curb=seatingDepth(id)>1.9,bar=id==='koppo'||id==='kofu'
+ const frame=curb?slate:timber?wood:onBeach?white:seed%2?metal:slate
+ const fabric=curb||id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
  // The ground of the procedural plots sits just below the pavement. A
  // narrow strip finishes the threshold, leaving the street mesh intact.
  const apron=Math.min(store.reach,1.56)
@@ -31,15 +32,25 @@ export function terrace(store,block,{width,h,height}){
      block(i%2?'#578144':'#415f3b',x+h*Math.sin(a)*.11,y+h*(.38+k*.26),z+h*Math.cos(a)*.11,h*.143,h*k*.59,h*.13,.43,0,a)
    }
  }
+ const place=block
  for(const [j,x] of tables.entries()){
-   const z=seatingDepth,chair=seed%2?1:-1
-   const leg=bistro?metal:slate,top=id==='nieves'?'#9a3937':timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
+   const block=store.steps?(c,x,y,...args)=>place(c,x,y+store.steps[j],...args):place
+   const z=seatingDepth(id),chair=seed%2?1:-1
+   // Keep the plinth and any balusters inside the surveyed footprints.
+   if(curb){
+     block(bar?'#c5bcae':'#647642',x,-.174,z,1.68,.584,.703)
+     if(!bar){
+       for(const k of [-1,1])block(wood,x+k*.815,.469,z+.314,.052,.77,.063)
+       for(const h of [.356,.724])block(wood,x,h,z+.314,1.665,.087,.063)
+     }
+   }
+   const leg=bistro?metal:slate,top=bar?slate:id==='nieves'?'#9a3937':timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
    block(leg,x,.154,z,.366,.054,.365)
    block(leg,x,.508,z,.072,.69,.072)
    block(leg,x,.821,z,.527,.054,.548)
    block(top,x,.865,z,.633,.054,.631)
-   if(timber)for(let k=-1;k<=1;k++)block('#5a3b2b',x+.161*k,.895,z,.012,.008,.615)
-   if(j%2||bistro)plant(x,z,.895,.245)
+   if(timber||bar)for(let k=-1;k<=1;k++)block(bar?'#151618':'#5a3b2b',x+.161*k,.895,z,.012,.008,.615)
+   if(j%2||bistro)plant(x,z,.895+(store.steps?.[j]??0),.245)
    else{
      for(const k of [-1,1]){
        block('#f9eee1',x+k*.184,.908,z,.171,.033,.15)

@@ -149,8 +149,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17453,17712,17715,17716,17750,17760,17819,17912,18382,18383,18970,19002,19107,19573,19743,19869,19873,19890,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
- for(const i of [17453,17712,17715,17716,17750,17760,17819,17912,18382,18383,18970,19002,19107,19573,19743,19869,19873,19890,19964,19966,20071,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[13073,13939,15251,15252,15253,15254,17453,17712,17715,17716,17750,17760,17819,17912,18382,18383,18970,19002,19107,19573,19624,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632].map(i=>work.buildings[i]))
+ for(const i of [17453,17712,17715,17716,17750,17760,17819,17912,18382,18383,18970,19002,19107,19573,19624,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20859,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -192,7 +192,7 @@ test('Querol, Estatut y Barberà conservan los accesos, los cambios de uso y la 
  assert.deepEqual(Object.keys(centrePanels).sort(),[...centreShops,...Object.keys(centreSides)].sort())
  const row=id=>catalog.find(t=>t.id===id)
  for(const [side,id] of Object.entries(centreSides)){
-   assert.ok(artwork.includes(side)&&centreShops.includes(id),side)
+   assert.ok(artwork.includes(side)&&elevations.includes(id),side)
  }
  for(const id of ['dizmotors','pescalamarsala','kilkenny-centro-de-ingles','la-carta-daurada','el-gauchito',
    'pura-vida','akrasia','framiser','aula-reggia','farmacia-estatut','itinerantur-estatut']){
@@ -272,7 +272,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1214,1609,'11042.28',319])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1208,1596,'11058.66',321])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{

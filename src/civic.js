@@ -4,6 +4,12 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // The shop thresholds follow the ground wall behind each balcony.
+ // Five volumes on Sequiota begin above the shop canopies.
+ '-965.6,17.1/-966.1,17.9','-961.7,19.8/-962.3,20.6','-978.3,9.1/-977.7,8.3',
+ '-909.8,56.2/-910.6,55.7','-892.5,65.4/-892,64.5',
+ '-959.9,-17.4/-959.8,-18.4','-963.7,-17.7/-971.4,-18.4','-890.8,-11.7/-890.7,-12.9',
+ '-960.6,-27.7/-960.6,-27',
  // These five shallow bays stand above the opposite pavement on
  // Pere el Ceremoniós. The first is over the gate beside Acoserbe.
  '-1037.1,355.2/-1041.7,355.7','-1031.3,361.1/-1030.4,361.2',

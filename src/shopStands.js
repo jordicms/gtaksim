@@ -11,6 +11,9 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // Retain the single portal between groups of windows at street level.
+ [19624,[10,0,3]],[19726,[20,15,20]],[19734,[25,21,25]],[19749,[33,4,11]],
+ [19776,[13,7,12]],[19817,[14,5,9]],[19850,[26,22,25]],[19859,[24,19,23]],[20523,[47,43,47]],
  // Clip the two chamfers as single edges and join both sides of
  // the school block. Keep all existing Castelló storefront indices.
  [17453,[21,3,5]],[17912,[21,6,13,18]],[17715,[10,1,8]],
@@ -94,14 +97,16 @@ export const terraceSigns={
 
 // The same offsets place both the furniture and its solid outline. A
 // table runs along the wall, leaving a through path on the pavement.
-export const seatingDepth=.805
+// The curbside rows have a pedestrian passage behind the chairs.
+const atCurb={koppo:2.55,kofu:2.02,'el-raconet':2.46}
+export const seatingDepth=id=>atCurb[id]??.805
 export const seatingWidth=1.69
 export function tablePoints(map,row,u){
  const [bi,i,side]=row.wall
  const {p}=facadeBuilding(map.buildings[bi],bi)||stalls[bi-map.buildings.length]
  const a=p[i],end=p[(i+1)%p.length]
  const a0=yaw(a,end)
- const corner=(k,s)=>move(row.p,a0,side*(u+k*seatingWidth/2),side*(seatingDepth+s*.354))
+ const corner=(k,s)=>move(row.p,a0,side*(u+k*seatingWidth/2),side*(seatingDepth(row.id)+s*.354))
  return [corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)]
 }
 export function tables(map,items){

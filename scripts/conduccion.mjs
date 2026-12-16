@@ -65,7 +65,7 @@ function verify(car){
  console.table(runs)
  assert.equal(runs.length,16)
 
- // The six narrow one-way streets are tested only in the permitted direction.
+ // Narrow one-way streets are tested only in the permitted direction.
  const city=map.roads.filter(r=>centreLane(r)&&r.w<4).map(r=>{
   let length=0
   const points=r.p.map(([x,z],i)=>{
@@ -84,7 +84,7 @@ function verify(car){
   return drive({points,margin,kind:r.name},false,5.5)
  })
  console.table(city)
- assert.equal(city.length,6)
+ assert.equal(city.length,9)
  for(const row of [...runs,...city]){
   assert.ok(row.margenM>0,row.eje+' · rueda fuera de la vía')
   assert.ok(row.errorMm<5,row.eje+' · rueda sin apoyo')

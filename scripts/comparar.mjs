@@ -4,6 +4,28 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ sequiota:{title:"La Sequiota y Secretari Chornet",views:[
+  ["el-horno-de-chornet","Los toldos del horno, la puerta de la casa y el escaparate de cristales se ven desde la plaza reservada."],
+  ["local-paquita-secretari-chornet","El lino ondulado cubre la reja del horno. En la planta de arriba los toldos son de rayas."],
+  ["la-terraza-de-koppo","Entre dos hileras de bolardos de piedra, las mesas continúan delante del antiguo salón."],
+  ["local-carioca","El escaparate iluminado y el nombre dorado sustituyen a la vieja persiana."],
+  ["las-banderas-del-gimnasio","El rótulo de la sala de pesas da paso al portal del 10 y a la reja blanca."],
+  ["bajo-los-balcones-del-garamar","Las barandillas dibujan las cuatro plantas del hostal sobre la marquesina curva."],
+  ["local-el-mercado","Los tres toldos llevan el nombre del bar en la tela."],
+  ["el-toldo-azul","El lateral de Marhhe se prolonga hasta el autoservicio, antes de Ocaso."],
+  ["el-escaparate-de-valero","Las lavadoras y los frigoríficos de Tien21 se reparten a los dos lados de la entrada de la finca."],
+  ["local-as-alba-soler","La firma del estudio queda sobre el cristal junto a la puerta negra."],
+  ["las-letras-de-la-suculenta","El rótulo rojo en arco ayuda a identificar el acceso por La Sequiota."],
+  ["las-dos-ventanas-de-kofu","La barra de Kofu da a dos huecos con perfiles negros."],
+  ["los-toldos-de-pizarro","Los expositores de prensa terminan en la máquina del extremo de la tienda."],
+  ["local-la-barberia-de-benicassim","La barbería está en Bad Salzdetfurth. El portal exacto es aproximado."],
+  ["las-persianas-del-lavadero","Dos ilustraciones de vehículos antiguos cubren las lamas de los portones."],
+  ["el-meson-de-la-sequiota","La tira de césped sigue la pendiente y los huecos en la valla dejan sitio para las sillas."],
+  ["local-el-mercado","El nombre del bar en el borde de los toldos en Eco.",true],
+  ["local-kofu","Las mesas y el distintivo circular se mantienen en Eco.",true],
+  ["local-pizarro","En Eco siguen las dos franjas rojas y el expositor del quiosco.",true],
+  ["las-persianas-del-lavadero","Se pueden distinguir los dos murales en Eco sin descargar imágenes.",true]
+ ]},
  ilustracio:{title:"Il·lustració, Bodolz y Pere el Ceremoniós",views:[
   ["los-chaflanes-de-bodolz","Desde el cruce se distinguen los dos nombres del 7 y la esquina azul de Nieves."],
   ["los-murales-de-piluka","En la ochava de la peluquería, el balcón queda suspendido sobre el toldo."],

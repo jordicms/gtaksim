@@ -379,6 +379,17 @@ export const trips=[
  {id:'entre-gloria-y-correos',name:'Entre Gloria y Correos',detail:'Las dos entradas bajo los miradores de Pere el Ceremoniós',point:[-1075.57,351.63],walk:[-1075.57,356.68],look:0.50004,first:true,lift:1.42,time:852},
  {id:'el-desert-desde-bodolz',name:'El Desert desde Bodolz',detail:'La cristalera verde y la verja a rayas junto al cruce',point:[-1115.86,355.23],walk:[-1111.14,359.76],look:0.70796,first:true,lift:0.88,time:736},
  {id:'portales-de-pere',name:'Portales de Pere',detail:'El bajo de Narsan junto a los balcones que dan a Castelló',point:[-1053.94,349.67],walk:[-1051.38,355.11],look:0.62492,first:true,lift:1.54,time:873},
+ {id:'el-horno-de-chornet',name:'El horno de Chornet',detail:'Las rayas verdes del toldo encima del horno, entre Lumon y la cristalería',point:[-939.55,-19.92],walk:[-964.91,-19.73],look:1.09135,first:true,lift:1.17,time:857},
+ {id:'la-terraza-de-koppo',name:'La terraza de Koppo',detail:'Las tres mesas del café entre las copas cuadradas y los bolardos de piedra',point:[-908.25,-3.14],walk:[-925.15,-15.87],look:0.61333,first:true,lift:0.62,time:892},
+ {id:'las-banderas-del-gimnasio',name:'Las banderas del gimnasio',detail:'El portal del 10 entre las pesas de EnergyFit y la reja extensible',point:[-905.82,-33.57],walk:[-921.54,-20.67],look:-2.34895,first:true,lift:0.69,time:829},
+ {id:'bajo-los-balcones-del-garamar',name:'Bajo los balcones del Garamar',detail:'El hotel y sus barandillas blancas desde la terraza de El Mercado',point:[-854.92,-27.79],walk:[-879.12,-18.54],look:2.1181,first:true,lift:1.52,time:852},
+ {id:'el-toldo-azul',name:'El toldo azul',detail:'El lateral de Marhhe y el autoservicio, entre Sant Tomàs y Ocaso',point:[-992.64,22.95],walk:[-984.91,15.1],look:1.06423,first:true,lift:0.79,time:817},
+ {id:'el-escaparate-de-valero',name:'El escaparate de Valero',detail:'Los dos rótulos de la tienda de electrodomésticos junto a Ocaso',point:[-993.21,32.47],walk:[-970.66,25.26],look:0.81222,first:true,lift:0.86,time:895},
+ {id:'las-letras-de-la-suculenta',name:'Las letras de La Suculenta',detail:'Los escalones y las tres ventanas del lado de La Sequiota',point:[-913.35,46.14],walk:[-924.31,48.63],look:-2.74326,first:true,lift:1.06,time:779},
+ {id:'las-dos-ventanas-de-kofu',name:'Las dos ventanas de Kofu',detail:'El letrero circular, las mesas y las dos barras junto al portal del 15',point:[-916.91,80.49],walk:[-912.89,65.42],look:0.52133,first:true,lift:1.14,time:820},
+ {id:'los-toldos-de-pizarro',name:'Los toldos de Pizarro',detail:'Las revistas y la máquina de golosinas junto al portal de forja',point:[-916.91,80.49],walk:[-895.82,73.4],look:1.19691,first:true,lift:1.08,time:889},
+ {id:'las-persianas-del-lavadero',name:'Las persianas del lavadero',detail:'La camioneta y la furgoneta pintadas en los dos cierres de Borja',point:[-815.03,81.81],walk:[-841.29,91.46],look:-2.7352,first:true,lift:0.46,time:851},
+ {id:'el-meson-de-la-sequiota',name:'El mesón de La Sequiota',detail:'Las rejas, el muro de piedra y las mesas escalonadas de El Raconet',point:[-815.62,113.83],walk:[-833.98,102.8],look:0.80059,first:true,lift:0.57,time:754},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -414,6 +425,9 @@ export const tripGroups={
    'los-chaflanes-de-bodolz','los-murales-de-piluka','barandillas-granates','la-acera-de-las-academias',
    'el-numero-tres','ventanas-altas','terraza-de-nieves','entre-gloria-y-correos',
    'el-desert-desde-bodolz','portales-de-pere',
+   'el-horno-de-chornet','la-terraza-de-koppo','las-banderas-del-gimnasio','bajo-los-balcones-del-garamar',
+   'el-toldo-azul','el-escaparate-de-valero','las-letras-de-la-suculenta','las-dos-ventanas-de-kofu',
+   'los-toldos-de-pizarro','las-persianas-del-lavadero','el-meson-de-la-sequiota',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',

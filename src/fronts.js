@@ -1,5 +1,6 @@
 import {buildingIndex,dist,segment} from './geo.js'
 import {homeTrim,homeTile} from './rowHomes.js'
+import {seatingDepth} from './shopStands.js'
 import {centreBalcony} from './centreShops.js'
 import {southBalcony} from './avenueSouth.js'
 import {marketBalcony} from './avenueMarket.js'
@@ -107,7 +108,14 @@ export function measureFront(face,a,b,levels,height){
  result.tint=tint
  if(face.stores)result.stores=face.stores.map(s=>{
    const t=(s.left+s.right)*.5/len
-   return {...s,ground:at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)}
+   const ground=at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)
+   if(s.id!=='el-raconet'||!s.tables)return {...s,ground}
+   const dx=b[0]-a[0],dz=b[1]-a[1],d=face.side*seatingDepth(s.id)/len
+   const steps=s.tables.map(u=>{
+     const at=(face.side>0?t:1-t)+face.side*u/len
+     return height(a[0]+dx*at-dz*d,a[1]+dz*at+dx*d)-.08-ground
+   })
+   return {...s,ground,steps}
  })
  if(bays>1&&face.style!=='school'){
    const sills=Array.from({length:bays},(_,j)=>at(face.side>0?(j+.5)/bays:1-(j+.5)/bays))

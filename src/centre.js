@@ -9,14 +9,27 @@ import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  const w=road.w,z=(a[1]+b[1])*.5,l=dist(a,b)
  const tomas=kind==='tomas',bayer=kind==='bayer',shared=kind==='shared'
- const surface=bayer||shared?paving:asphalt
+ const tiled=bayer||shared||kind==='sequiota'&&road.surface==='paving_stones'
+ const surface=tiled?paving:asphalt
  const point=d=>[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]
- strip(surface,a,b,w,0,bayer||shared?.014:0,bayer||shared?'#9ca5a6':'#ffffff',.19)
+ strip(surface,a,b,w,0,tiled?.014:0,tiled?'#9ca5a6':kind==='sequiota'?'#d3cfc6':'#ffffff',.19)
  if(shared){
    const warm=road.id===43941624||road.id===23957548
    for(const k of [-1,1]){
-     strip(paving,a,b,1.94,k*(w*.5+.97),-.012,warm?'#debeaa':'#d7cabe',.14)
+     const path=road.id===23995531?(k>0?4.65:2.99):1.94
+     strip(paving,a,b,path,k*(w*.5+path/2),-.012,warm?'#debeaa':'#d7cabe',.14)
      strip(paving,a,b,.124,k*(w*.5+.062),.016,'#f3e5d1',.04)
+     if(road.id===23995531){
+       strip(paving,a,b,.154,k*(w*.5+.72),-.004,'#9b8c83',.12)
+       for(let t=.98;t<l-.2;t+=2.72)
+         strip(paving,point(t),point(t+.15),path-.74,k*(w*.5+path*.5+.37),-.004,'#a39788')
+     }
+     if(road.id===23995531&&a[0]===-910.1&&k>0){
+       // A single reserved bay interrupts the bands in front of the oven.
+       strip(paint,point(42.4),point(47.8),1.89,w*.5+1.01,.016,'#507aa1')
+       for(const t of [42.4,47.73])strip(paint,point(t),point(t+.075),1.9,w*.5+1.01,.018,'#f6efe0')
+       strip(paint,point(42.4),point(47.8),.07,w*.5+1.92,.018,'#f6efe0')
+     }
      if(warm||road.id===23957721)for(let t=.34;t<l-.3;t+=1.02)
        strip(paving,point(t),point(t+.29),1.12,k*(w*.5+.73),.019,'#b09889')
    }
@@ -24,10 +37,14 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
-   const walk=kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
+   const walk=kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
    if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
    strip(paving,a,b,walk,k*(edge+walk*.5),-.014,bayer?'#dfdcd7':tomas?'#ede2ca':'#ded6ca',.22)
    strip(paving,a,b,.17,k*(edge+.084),.013,bayer?'#b8b2a1':'#dedcd0',.09)
+   if(kind==='sequiota'){
+     strip(paving,a,b,.26,k*(edge+.47),-.005,'#a5998d',.045)
+     for(let t=1.1;t<l-.5;t+=3.13)strip(paving,point(t),point(t+.13),3.7,k*(edge+2.42),-.005,'#bfada0')
+   }
    if(kind==='bodolz'){
      // The terracotta lines meet at the two lowered pedestrian crossings.
      strip(paving,a,b,.21,k*(edge+.32),-.005,'#ba8672',.04)
@@ -85,7 +102,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  function tree(x,z,kind){
-   const scale=kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
+   const scale=kind==='sequiota'?.63:kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
    const h=2.58+.47*rng()
    add(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
@@ -100,10 +117,10 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    if(type==='tree')tree(x,z,kind)
    if(type==='lamp')lamp(x,z,kind)
    if(type==='bench')add(props.Banco,0xffffff,x,z,.022,1,1,1,-yaw-k*PI/2)
-   if(type==='post'){
-     const stone=k<0&&z> -259&&z< -224
-     const r=stone?.157:.046,h=stone?.56:.78
-     add(tube,stone?'#c3b9a2':iron,x,z,h/2,r,h+.05,r)
+   if(type==='post'||type==='stone'){
+     const stone=type==='stone'||k<0&&z> -259&&z< -224
+     const r=stone?.157:.046,h=type==='stone'?.42:stone?.56:.78
+     add(tube,stone?'#c3b9a2':kind==='sequiota'?'#abb0b3':iron,x,z,h/2,r,h+.05,r)
      add(tube,stone?'#938978':'#d5cfbc',x,z,h-.084,r+.004,.04,r+.004)
      add(stamp,0xffffff,x,z,.042,.69,1,.69)
    }
