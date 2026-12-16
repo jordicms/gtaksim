@@ -6,6 +6,10 @@ import {buildingIndex} from './geo.js'
 // Local origin at the centre of each front, x to the right as seen
 // from the pavement, z outwards. Keep the same frames in both editions.
 export const bayerSites={
+ solet:[-875.72,-357.6,.099669],
+ imprenta:[-882.75,-582.3,1.65679],
+ sarthou:[-798,-598.2,3.05845],
+ asador:[-927,-534.65,2.54539],
  dinamic:[-1102.7,-119.8,3.113822],
  nou:[-1111.45,-120.5,3.02561],
  arbas:[-1089.25,-119.05,3.05093],
@@ -246,6 +250,31 @@ export function bayerPlan(map,obstacles,parked){
  entrance.area(0,.691,10.36,1.426)
  for(const x of [-4.886,-2.982,-.85,1.291])entrance.element('bollard',x,1.476,.116,.116,.814)
  focus('moldova').element('produce',.938,.132,1.423,.142,.83)
+ // Reuse the tall bar stools on Correus. The two gaps are the
+ // recessed door and the turn onto the paseo beside the chamfer.
+ const stools=['#f8f6ec','#f2f3ed','#957559']
+ for(const x of [-4.47,1.339,4.444]){
+   const seat=offset(bayerSites.solet,x,.66)
+   seat[2]+=Math.PI*.5
+   meal('solet',seat,0,0,.088,stools,true)
+ }
+ meal('solet',[-866.74,-361.45,3.019],0,0,.088,stools,true)
+ const cafe=focus('solet')
+ cafe.area(.12,.76,12.61,1.49)
+ cafe.element('heater',2.92,.687,.47,.47,2.152)
+ const print=focus('imprenta')
+ print.area(-1.27,2.264,19.65,4.36)
+ for(const x of [-10.281,-3.18,5.08])
+   print.element('plane',x,3.37,.52,.52,6.14+.4*Math.sin(x))
+ print.element('renderedWall',7.981,.04,10.11,.152,2.74,.048)
+ const salon=focus('sarthou')
+ salon.area(1.165,4.21,26.8,8.48)
+ for(const x of [-8.993,-4.831,6.018,12.154])
+   salon.element('plane',x,6.047,.55,.55,6.58+.49*Math.sin(x))
+ salon.element('board',-1.931,.935,.691,.458,1.18,.32)
+ for(const x of [3.667,-5.192])salon.element('potPalm',x,.889,.761,.727,1.789)
+ const roast=focus('asador')
+ roast.element('planter',-2.04,.449,.372,.355,1.09)
  const parking=carPark(bayerSites,obstacles,parked)
  focus('paseo').area(-48.66,25.29,304.56,27.7)
  const inCourt=buildingIndex(areas)

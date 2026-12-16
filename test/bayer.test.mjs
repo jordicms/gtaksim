@@ -112,10 +112,10 @@ test('Las esquinas de los puestos y las mesas quedan en la acera, fuera del trá
      for(const [r,a,b] of lanes)assert.ok(segment(x,z,a,b).d>r.w/2+.15,name+' · '+r.id)
    }
  }
- assert.equal(bayer.dining.length,56)
- assert.equal(bayer.guests.length,229)
+ assert.equal(bayer.dining.length,60)
+ assert.equal(bayer.guests.length,246)
  assert.equal(bayer.shades.length,0)
- assert.equal(bayer.props.length,117)
+ assert.equal(bayer.props.length,130)
  for(const {q,venue,origin,width,high,y} of bayer.dining){
    assert.ok(dist(q,origin)<.001,venue)
    assert.equal(width,high?.496:1.04)

@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda y Salines de Santa Pola también tienen todos los frentes del catálogo a medida. La revisión sigue en la entrada norte.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. La revisión sigue en el Clot y la N-340.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 500 fachadas hechas a medida y 40 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 509 fachadas hechas a medida y 31 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Sant Antoni, l’Albereda y las calles cercanas.** Distinguir las fichas de los talleres, los restaurantes y las tiendas de la entrada norte.
+1. **El Clot y las estaciones de servicio.** Llevar Santa Rita a su jardín junto al torreón y abrir el paso bajo las dos marquesinas de Montecasim.
 2. **La piscina, su cafetería y el entorno de la estación.** Separar la puerta de la instalación, la terraza y el acceso a pie.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 48 · Sant Antoni, Moscatell y l’Alameda · 16 de diciembre de 2026
+
+- [La entrada norte y las esquinas de Santa Àgueda y Correus](README.md#sant-antoni-moscatell-y-lalameda) añaden once vistas a pie. Hay 1.072 destinos y veinte pares de imágenes en **Brisa-Albereda.html**.
+- Nueve fachadas principales, veinticuatro laterales y un balcón dibujado. Las [vistas 703 a 717](COMERCIOS.md#sant-antoni-moscatell-y-lalameda) se completan con las fotos posteriores a las obras de El Solet, las del anticuario y las de la sala de Ochentaynueve.
+- La puerta del trece se separa de la cochera del once. Los dos chaflanes cortos se vinculan a la vía por la que se numeran. El callejero recoge 1.631 frentes de 1.200 volúmenes.
+- La bicicleta reutiliza el dibujo de Albéniz y El Solet comparte las mesas altas, las sillas y los turnos de clientes de Pérez Bayer. Las nuevas pruebas comprueban el paso entre los postes, los veladores y el acceso al café.
 
 ## Iteración 47 · Salines y los dos campings · 16 de diciembre de 2026
 

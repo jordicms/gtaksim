@@ -461,6 +461,17 @@ export const trips=[
  {id:'dos-hastiales-de-madera',name:'Dos hastiales de madera',detail:'El cartel y las dos cubiertas de La Cabaña junto a la avenida',point:[-753.69,2537.26],walk:[-756.15,2527.62],look:1.60953,first:true,lift:0.267,time:670},
  {id:'el-paso-a-la-barra',name:'El paso a la barra',detail:'Desde el menú de la verja hasta la barra blanca de La Terracita',point:[-755.03,2541.84],walk:[-752.75,2556.69],look:1.91444,first:true,lift:0.079,time:1010},
  {id:'las-verjas-del-tauro',name:'Las verjas del Tauro',detail:'Las dos hojas azules y la calle central del camping entre setos',point:[-767.37,2584.48],walk:[-768.03,2565.27],look:2.17568,first:true,lift:0.123,time:697},
+ {id:'el-tres-de-sant-antoni',name:'El tres de Sant Antoni',detail:'La banderola de pollos y el par de persianas bajo los balcones del asador',point:[-924.03,-559.01],walk:[-920.79,-540.94],look:-2.18785,first:true,lift:0.173,time:772},
+ {id:'el-chaflan-de-siomara',name:'El chaflán de Siomara',detail:'El toldo de la tienda de alimentación frente a la glorieta y la cristalera de aluminio',point:[-880.23,-511.72],walk:[-898.24,-515.41],look:0.31869,first:true,lift:0.163,time:651},
+ {id:'el-trece-y-el-once',name:'El trece y el once',detail:'La puerta negra de Puente de Hierro, los bloques de vidrio y la cochera marrón',point:[-961.87,-584.06],walk:[-961.2,-565.96],look:-2.1739,first:true,lift:0.232,time:910},
+ {id:'la-vuelta-por-santa-rita',name:'La vuelta por Santa Rita',detail:'Los balcones blancos con barandilla negra doblan sobre las rejas del aparthotel',point:[-961.87,-584.06],walk:[-982.2,-560.4],look:1.78752,first:true,lift:0.247,time:744},
+ {id:'el-taller-de-moscatell',name:'El taller de Moscatell',detail:'El portón, el zócalo de rombos y la banda de cristal y aluminio de Torguel',point:[-921.49,-562.55],walk:[-906.62,-578.26],look:-1.43373,first:true,lift:0.135,time:930},
+ {id:'del-cinco-a-la-imprenta',name:'Del cinco a la imprenta',detail:'La cristalera de Alumibe, el portal de piedra y los dibujos de Benigraphic',point:[-874.58,-568.77],walk:[-873.26,-582],look:-1.93367,first:true,lift:0.133,time:962},
+ {id:'el-ojo-de-benigraphic',name:'El ojo de Benigraphic',detail:'Los vinilos de tinta blanca y los planetas en el escaparate de l’Alameda',point:[-874.58,-568.77],walk:[-878.57,-576.9],look:-0.66247,first:true,lift:0.1,time:761},
+ {id:'el-balcon-de-1901',name:'El balcón de 1901',detail:'Una bicicleta sobre los azulejos del Mercat de Vell en Santa Àgueda',point:[-981.3,-406.97],walk:[-988.87,-412.44],look:-0.8769,first:true,lift:0.302,time:636},
+ {id:'las-rayas-del-solet',name:'Las rayas de El Solet',detail:'La fachada celeste y blanca al inicio de Correus, entre los veladores del paseo',point:[-856.93,-341.99],walk:[-865.54,-352.7],look:-0.81143,first:true,lift:0.144,time:680},
+ {id:'el-cafe-de-correus',name:'El café de Correus',detail:'La entrada, el sol en el cristal y el toldo amarillo tras la reforma',point:[-856.93,-341.99],walk:[-879.06,-351.43],look:0.49957,first:true,lift:0.113,time:973},
+ {id:'el-canizo-del-31',name:'El cañizo del 31',detail:'La verja de rombos de Carles Sarthou y las cortinas de Ochentaynueve al anochecer',point:[-807.73,-617.06],walk:[-801.36,-606.77],look:2.91624,first:true,lift:0.087,time:1244},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -519,6 +530,9 @@ export const tripGroups={
    'dos-persianas','la-lona-de-santa-pola','el-local-dos','la-esquina-turquesa',
    'el-tobogan-azul','tres-banderas','el-bar-del-camping','el-siete-de-bailen',
    'dos-hastiales-de-madera','el-paso-a-la-barra','las-verjas-del-tauro',
+   'el-tres-de-sant-antoni','el-chaflan-de-siomara','el-trece-y-el-once','la-vuelta-por-santa-rita',
+   'el-taller-de-moscatell','del-cinco-a-la-imprenta','el-ojo-de-benigraphic','el-balcon-de-1901',
+   'las-rayas-del-solet','el-cafe-de-correus','el-canizo-del-31',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',

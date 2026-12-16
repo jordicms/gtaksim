@@ -49,6 +49,8 @@ export function upperPanel(surface,point,i,y,top,count,depth=.041){
 // inside the original store's tile at either resolution. Values are
 // left, width, top, fold and hem in panel pixels, then reach in metres.
 const awnings={
+ 'siomara-carrer-de-sant-a':[[21,470,11,45,71,.812]],
+ solet:[[245,253,9,24,44,.925]],
  'cristaleria-paolo-paterno':[[10,429,35,57,77,.94]],
  decomadera:[[22,148,10,37,62,1.04]],
  'cris-ela':[[47,390,12,35,59,.91]],
@@ -79,6 +81,8 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'asador-placa':[208,2.52,.68,.68,103,89,306,41],
+ 'siomara-carrer-de-sant-a':[479,2.35,.416,.416,422,92,75,43],
  'santa-pola':[466,2.52,.76,.76,424,3,78,78],
  'papeleria-vallejo':[484,2.52,.403,.72,475,3,33,51],
  'cristaleria-el-canario':[19,2.54,.728,.503,5,8,66,42],
@@ -119,7 +123,7 @@ function projectingSign(surface,point,length,store,v,tile,size){
  const x=store.left+v.width*u/512,y=v.bottom+h,z=reach-width
  const [a,b,W,H]=tile
  const rect=[a+left*W/512,b+top*H/256,w*W/512,d*H/256,1]
- if(store.id==='acm-nails'||store.id==='santa-pola')return roundSign(surface,point,length,x,y,z,width,height,rect)
+ if(store.panel==='asador-placa'||store.id==='siomara-carrer-de-sant-a'||store.id==='acm-nails'||store.id==='santa-pola')return roundSign(surface,point,length,x,y,z,width,height,rect)
  const pos=(k,t,outer)=>point((x+k*.041)/length,y+t*height*.5,outer?reach:Math.max(.092,z))
  for(const k of [-1,1]){
    const outer=k>0
@@ -140,6 +144,14 @@ export function storefront(surface,front,length,point,base,level){
    if(store.elevation>=0){
      const tile=elevationTile(store.elevation)
      draw(x,0,width,v.h,.056,tile)
+     if(store.id==='puente-de-hierro'&&!store.corner){
+       // The sign sits on a deep box over a recessed door. Crop from
+       // the elevation so its letters line up in both texture layouts.
+       const [tx,ty,tw,th]=tile
+       const low=bottom+v.h*(1-82/256),high=bottom+v.h*(1-6/256)
+       draw(x,low-bottom,width*.961,high-low,.393,
+         [tx+tw*10/512,ty+th*6/256,tw*492/512,th*76/256,1])
+     }
      if(Object.hasOwn(flags,store.panel||(store.corner?'':store.id)))projectingSign(surface,point,length,store,v,tile,size)
      if(!store.corner&&Object.hasOwn(awnings,store.id))canvasFolds(surface,point,length,store,v,tile,size)
      continue

@@ -4,6 +4,28 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ albereda:{title:"Sant Antoni y l’Alameda",views:[
+  ["el-tres-de-sant-antoni","El asador ocupa el tres. Los azulejos oscuros y la banda de fotografías continúan hasta la segunda persiana."],
+  ["local-siomara","El rótulo de comida casera mira de frente a Sant Antoni. La placa de pollos se lee también por el canto."],
+  ["el-chaflan-de-siomara","El dos conserva la esquina amarilla, las rejas bajo las ventanas y la vidriera que anuncia pollo y conejo."],
+  ["local-siomara-carrer-de-sant-a","Toldo plegado sobre el chaflán. A ambos lados de la entrada se distinguen los dos expositores."],
+  ["el-trece-y-el-once","La puerta del alojamiento pasa del once al trece. El paño de pavés separa el garaje de la caja negra con el nombre."],
+  ["la-vuelta-por-santa-rita","La misma forja gira hacia Santa Rita por encima de los ventanucos blancos."],
+  ["el-taller-de-moscatell","Un solo taller y dos tramos de rotulación con portón metálico y zócalo de rombos."],
+  ["del-cinco-a-la-imprenta","El cristal mate del bajo, el buzón y el portal del cinco dan paso a la imprenta. Se recupera el arbolado de la acera."],
+  ["local-alumibe","Los perfiles blancos y la verja recogida quedan a la izquierda de las dos hojas de madera."],
+  ["local-benigraphic","El ojo y los planetas ocupan la mitad izquierda. Al lado de las dos hojas aparecen los servicios de la imprenta."],
+  ["el-ojo-de-benigraphic","El paño gris desde la acera, con el portal y el retorno de la pared clara."],
+  ["el-balcon-de-1901","La bicicleta, la inscripción de 1901 y los nombres en azulejo se reúnen en el chaflán de Santa Àgueda."],
+  ["local-salvador-anticuarios","Las puertas de madera enmarcan las piezas del anticuario. El cesto y la banqueta quedan junto al umbral."],
+  ["las-rayas-del-solet","Las rayas azules giran hacia el paseo. Hay sitio para pasar junto a los taburetes de Correus."],
+  ["el-cafe-de-correus","El sol del cristal da al grupo de mesas blancas. Los clientes cambian con la hora."],
+  ["local-ochentaynueve","El frente del número 31 combina el cierre de cañizo de 2024 y la paleta de la sala de 2026. Se estima la posición actual del nombre."],
+  ["el-canizo-del-31","Los huecos de la cortina y la verja se ven desde la calle al anochecer."],
+  ["el-trece-y-el-once","En Eco se conservan el rótulo en relieve del trece, el pavés y el cambio de pared en la esquina.",true],
+  ["las-rayas-del-solet","Las rayas y los taburetes de ambas aceras se mantienen en Eco.",true],
+  ["el-balcon-de-1901","El balcón del anticuario conserva su dibujo en la textura de bajo detalle.",true]
+ ]},
  salines:{title:"Salines de Santa Pola",views:[
   ["el-portillo-y-la-buganvilla","Los portillos impares, cada uno a su distancia del siguiente."],
   ["los-toldos-de-salines","Balcones y chimeneas de los números pares, con las persianas a distintas alturas."],

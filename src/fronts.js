@@ -127,7 +127,7 @@ export function measureFront(face,a,b,levels,height){
  }
  return result
 }
-const endPlaque=front=>front.stores?.some(t=>t.id==='silvia-guirado')
+const endPlaque=front=>front.stores?.some(t=>t.id==='silvia-guirado'||t.id==='ochentaynueve')
 export function platePosition(front,length){
  const {bays,entrance}=layout(front,length)
  if(endPlaque(front))return {bay:bays-1,t:1-.754/length}
@@ -172,7 +172,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    // artwork at street level and in the distant representation.
    if(floor&&front.gallery){
      const n=front.gallery.length===1?1:Math.max(1,Math.round(length/5.48))
-     const offset=front.gallery.length===1?.434:.065
+     const offset=front.galleryDepth??(front.gallery.length===1?.434:.065)
      for(let i=0;i<n;i++){
        const local=(u,y,z)=>point((u+i)/n,y,z)
        upperPanel(retail,local,front.gallery[Math.min(floor,front.gallery.length)-1],y,h,front.stores[0].count,offset)
@@ -321,7 +321,7 @@ export function joinery(writer,front,a,b,base,h){
      slab('#3d3228',0,level-.037,.094,length,.026,.043)
      slab('#514536',0,level+.017,.094,length,.016,.034)
    }
-   if(front.upper==null&&!mint&&!['nou-casino','cristaleria-el-canario','latelier-de-clara','servitrama-sl'].includes(front.stores?.[0]?.id)&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+   if(front.upper==null&&!mint&&!['puente-de-hierro','salvador-anticuarios','nou-casino','cristaleria-el-canario','latelier-de-clara','servitrama-sl'].includes(front.stores?.[0]?.id)&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
      const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
      slab('#d7d4be',u,v,.142,.715,.481,.328)
      slab('#716f65',u+.075,v,.314,.394,.364,.044)

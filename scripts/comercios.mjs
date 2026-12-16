@@ -180,6 +180,9 @@ function assign(g,items){
 }
 // The number 2 turns the corner of Quatre Camins. The shop on the
 // side street occupies only the east half of the long service wing.
+// The return of the aparthotel starts beside number 11. The two
+// remaining bays have a shared landing, not a second hotel entrance.
+const northWidths={'puente-de-hierro':3.88,'aluminios-torguel':12.16,solet:11.83}
 const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kailani:6.62,'silvia-guirado':3.04,
  'la-vina':4.76,'atmosfera-sport':6.74,claudio:5.7,'inter-shopping-benicassim':4.48,
  dormoa:15.66,ujibike:5.92,kushala:6.19,'beep-benicasim':6.43,'chino-hung':8.65}
@@ -210,7 +213,7 @@ const schoolWidths={
 function cuts(e,locations){
  const len=e.len
  if(locations.length===1&&arcadeDoors.has(locations[0].item.id))return [[0,round(len)]]
- const widths=locations.map(({item})=>schoolWidths[item.id]??castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'el-gauchito':10.24,'la-carta-daurada':8.65,'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>northWidths[item.id]??schoolWidths[item.id]??castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'el-gauchito':10.24,'la-carta-daurada':8.65,'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -386,7 +389,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -424,7 +427,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -477,7 +480,10 @@ export function shopWalks(map,items){
      // The sign at 162 faces the road from the front of the raised
      // terrace. The line of sight starts clear of its long planter.
      const reachSign=item.id==='2000'?9.57:counter?1.32:.28
-     const fixed=item.id==='automecanica-jj'?[-1377.08,390.67]:
+     const fixed=item.id==='ochentaynueve'?[-797.6,-606.63]:
+       item.id==='solet'?[-876.23,-351]:
+       item.id==='aluminios-torguel'?[-909.83,-573.3]:
+       item.id==='automecanica-jj'?[-1377.08,390.67]:
        item.id==='origen'?[-1181.32,138.55]:
        item.id==='merca-benisol'?offset(eurosol.market,4.846,1.117).slice(0,2):
        item.id==='villalmar'?offset(eurosol.villalmar,-1.67,8.52).slice(0,2):

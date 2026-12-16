@@ -158,14 +158,51 @@ const salinesStyles={
  'la-terracita':['marfil','none','serif','white'],
  'camping-tauro':['azul','none','caps','white'],
 }
-export const centreShops=[...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const alberedaStyles={
+ 'ochentaynueve':['negro','none','caps','white'],
+ 'benigraphic':['pizarra','none','sans','white'],
+ 'aluminios-torguel':['azul','none','caps','brick'],
+ 'alumibe':['marfil','none','sans','stone'],
+ 'puente-de-hierro':['negro','none','sans','brick'],
+ 'siomara':['negro','none','serif','sand'],
+ 'siomara-carrer-de-sant-a':['cafe','none','caps','white'],
+ 'salvador-anticuarios':['azul','none','serif','classic'],
+ 'solet':['blanco','none','sans','brick'],
+}
+export const centreShops=[...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'mercat-1901':'salvador-anticuarios',
  'canario-mirador':'cristaleria-el-canario',
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'ochenta-celosia':'ochentaynueve',
+ 'ochenta-lateral':'ochentaynueve',
+ 'ochenta-cortina':'ochentaynueve',
+ 'alameda-cinco':'alumibe',
+ 'alameda-buzon':'alumibe',
+ 'torguel-canto':'aluminios-torguel',
+ 'torguel-reja':'aluminios-torguel',
+ 'puente-paves':'puente-de-hierro',
+ 'puente-11':'puente-de-hierro',
+ 'puente-rejas':'puente-de-hierro',
+ 'asador-pollos':'siomara',
+ 'asador-menu':'siomara',
+ 'asador-placa':'siomara',
+ 'asador-portal':'siomara',
+ 'siomara-cristal':'siomara-carrer-de-sant-a',
+ 'siomara-puertas':'siomara-carrer-de-sant-a',
+ 'siomara-carta':'siomara-carrer-de-sant-a',
+ 'anticuario-reja':'salvador-anticuarios',
+ 'anticuario-muro':'salvador-anticuarios',
+ 'solet-bandas':'solet',
+ 'solet-esquina':'solet',
+ 'solet-bayer':'solet',
+ 'solet-luz':'solet',
+ 'solet-vuelta':'solet',
+
  'tendeta-364':'la-tendeta-de-alejandra',
  'tendeta-door':'la-tendeta-de-alejandra',
  'pet-door':'mundo-mascota',
@@ -433,6 +470,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...alberedaStyles,
  ...salinesStyles,
  ...creusStyles,
  ...oliveresStyles,

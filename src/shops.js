@@ -28,6 +28,20 @@ export function retailBlocks(map,solid,labels=[]){
    if(!corner&&['san-miguel-e-hijos','autoescola-el-desert','petinats-piluka','nieves','lacolada'].includes(style.id))face.curb??=5.28
    // The other end of the block already carries the finish of Nou Café.
    if(style.id==='lacolada')face.balusters=true
+   // A diagonal door is too short or too oblique to project onto the
+   // centre line. Keep it on the street of its numbered shop window.
+   if(!corner&&(style.id==='salvador-anticuarios'||style.id==='siomara-carrer-de-sant-a')){
+     const street=faces[style.id==='salvador-anticuarios'?3:10]
+     if(street?.way!=null){
+       face.way=street.way
+       face.kind=street.kind
+       face.curb=style.id==='salvador-anticuarios'?1.09:2.41
+     }
+   }
+   if(style.id==='salvador-anticuarios'&&!corner){
+     face.gallery=[artwork.indexOf('mercat-1901')]
+     face.galleryDepth=.065
+   }
    if(style.id==='cristaleria-el-canario')face.gallery=[artwork.indexOf('canario-mirador')]
    if(style.id==='nou-casino')face.gallery=[artwork.indexOf('casino-band'),artwork.indexOf('casino-fins')]
    if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
@@ -64,7 +78,40 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='la-tendeta-de-alejandra'){
+   if(row.id==='alumibe'){
+     wing(268,6,'alameda-cinco')
+     wing(268,7,'alameda-buzon')
+   }else if(row.id==='aluminios-torguel'){
+     wing(310,0,'torguel-canto')
+     wing(304,1,'torguel-reja')
+   }else if(row.id==='puente-de-hierro'){
+     infill('puente-paves',row.wall[4])
+     wing(22676,12,'puente-11')
+     wing(22675,1,'puente-rejas')
+   }else if(row.id==='siomara'){
+     wing(21906,2,'asador-pollos')
+     wing(21906,3,'asador-menu')
+     wing(21902,9,'asador-placa',undefined,.94)
+     wing(21902,6,'asador-portal')
+   }else if(row.id==='siomara-carrer-de-sant-a'){
+     wing(288,8,'siomara-carta')
+     wing(288,10,'siomara-cristal',10.17,.71)
+     wing(288,10,'siomara-puertas',dist(buildings[288].p[10],buildings[288].p[0])-10.17,.31,true)
+   }else if(row.id==='salvador-anticuarios'){
+     wing(22044,3,'anticuario-reja')
+     wing(22044,5,'anticuario-muro')
+   }else if(row.id==='solet'){
+     // The corner on Bayer has its own three narrow cadastral faces.
+     infill('solet-bandas',row.wall[4])
+     wing(21761,3,'solet-esquina')
+     wing(21761,2,'solet-luz')
+     wing(21762,2,'solet-bayer',undefined,.75)
+     wing(21762,3,'solet-vuelta')
+   }else if(row.id==='ochentaynueve'){
+     wing(780,2,'ochenta-celosia')
+     wing(780,3,'ochenta-lateral')
+     wing(780,5,'ochenta-cortina')
+   }else if(row.id==='la-tendeta-de-alejandra'){
      wing(10453,34,'tendeta-364')
      wing(10453,31,'tendeta-door')
    }else if(row.id==='mundo-mascota'){

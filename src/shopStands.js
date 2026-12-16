@@ -43,7 +43,17 @@ const runs=new Map([
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
 const patios=new Set([13073,13939,15251,15252,15253,15254,19148])
+// Same facade above the ground-floor return, even where the strip is
+// recorded as a separate single-storey footprint. The two balcony levels
+// at the hotel must line up on the staircase and both wings.
+const storeys=new Map([
+ [304,[-909.8,-588,2]],[310,[-913.1,-583.3,2]],
+ [22672,[-982.3,-546.3,3]],[22673,[-966.3,-554.9,3]],[22675,[-982.1,-546.6,3]]
+])
 export function facadeBuilding(b,index){
+ const height=storeys.get(index)
+ if(height&&b?.p[0][0]===height[0]&&b.p[0][1]===height[1]&&b.levels!==height[2])
+   b={...b,levels:height[2],h:height[2]*3+.5}
  if(patios.has(index)&&b){
    const p=groundFoot(b)
    return p===b.p?b:{...b,p}
@@ -68,7 +78,7 @@ export function facadeBuilding(b,index){
 }
 export function shopMap(map){
  const buildings=map.buildings.slice()
- for(const bi of [...patios,...runs.keys()])if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
+ for(const bi of [...patios,...runs.keys(),...storeys.keys()])if(buildings[bi])buildings[bi]=facadeBuilding(buildings[bi],bi)
  return {...map,buildings}
 }
 

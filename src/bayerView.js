@@ -175,6 +175,23 @@ function prop(view,item){
  const k=kit(view,item.p),{b,t,o}=k
  const {kind,h,name,w}=item
  if(kind==='plane')tree(k,h)
+ else if(kind==='heater'){
+   // Reflector, flared housing and open bars around the glass column.
+   const white='#edece6'
+   b(white,0,0,.478,.392,.786,.392)
+   for(let j=0;j<7;j++)b('#afb5b6',0,.198,.326+j*.059,.233,.014,.017)
+   for(const a of [-1,1])for(const d of [-1,1])
+     b(white,.13*a,.13*d,1.377,.028,1.13,.028,0,-.116*d,.116*a)
+   t('#b9cbcc',0,0,1.377,.057,1.12,.057)
+   for(const y of [.879,1.264,1.645,1.941])t('#dce2e1',0,0,y,.248-y*.076,.021,.248-y*.076)
+   b(white,0,0,h-.069,.212,.118,.212)
+   b(white,0,0,h,.514,.034,.514)
+ }else if(kind==='renderedWall'){
+   b('#e8d8ae',0,0,h/2,w,h,.152)
+   b('#b5a48a',0,.047,.246,w,.48,.176)
+   for(const x of [-.41,.2,.39])b('#fff7e2',x*w,.017,h/2,.247,h+.08,.277)
+   b('#b6936b',0,0,h,w,.097,.222)
+ }
  else if(kind==='globes')twinLamp(k,h,view.lights)
  else if(kind==='cafePost'){
    const col=['velvet','rebost'].includes(name)?iron:coffee

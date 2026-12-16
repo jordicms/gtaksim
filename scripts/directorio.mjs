@@ -3,6 +3,13 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-anticuario':["Portada de 2022 y balcón en marzo de 2026","https://www.google.com/maps/search/?api=1&query=Salvador%20Anticuarios%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'mapa-ochenta':["Salón de julio de 2026","https://www.google.com/maps/search/?api=1&query=Ochentaynueve%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'mapa-solet':["El Solet tras la reforma de 2025","https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Solet%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'frutas-siomara':["Frutas Siomara Bueno","https://www.frutassiomarabueno.com/contacto/"],
+ 'lista-89':["lista municipal de restaurantes","https://turismo.benicassim.es/restaurantes/"],
+ 'eventos-89':["sesiones en Ochentaynueve","https://site.fourvenues.com/es/ochentaynueve"],
+ 'directorio-industria':["directorio de servicios","https://comercio.benicassim.es/cat/servicios/"],
  'mapa-vivis':["Ficha de Vivi’s","https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Panader%C3%ADa%20Vivi's%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'mapa-lom':["Ficha del estudio","https://www.google.com/maps/search/?api=1&query=L'Om%20estudio%20de%20dise%C3%B1o%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'tienda364':["La Tendeta de Alejandra","https://latendetadealejandra.es/"],
@@ -425,6 +432,14 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Sant Antoni, Moscatell y l’Alameda',
+  '',
+  '- **Tres locales de Siomara.** En Sant Antoni el toldo del 2 da al chaflán que señala '+source('frutas-siomara')+'. El '+source('r/asador-siomara')+' ocupa el 3. La persiana de pollos y la de comida casera se prolongan bajo el vuelo del edificio. Alimentación Siomara de la avenida de Castelló sigue teniendo otra entrada.',
+  '- **El trece.** El cajón negro del acceso a '+source('h/rooms-boutique-benicasim')+' se ve justo antes de girar por Santa Rita. La puerta marrón del 11, el cristal de pavés y las dos balconadas de forja continúan a ambos lados. La distribución interior queda fuera de esta reconstrucción.',
+  '- **Del taller a la imprenta.** En '+source('c/aluminos-torguel')+' se aprovecha todo el ancho del taller, con retorno del letrero sobre el portón. El '+source('directorio-industria')+' sitúa Alumibe en el 5. Se conserva el bajo sin rótulo grande de la vista de noviembre de 2024. El portal de piedra lo separa del escaparate de '+source('c/benigraphic-servicios-graficos')+'.',
+  '- **Carles Sarthou, 31.** La '+source('lista-89')+' y las '+source('eventos-89')+' sitúan Ochentaynueve en el 31. En la vista de 2024 el cañizo, la verja y el arco aún pertenecían a Tobiko. La interpretación del frente toma la luz y las cortinas del '+source('mapa-ochenta')+'. La posición del letrero actual es aproximada. La búsqueda de Tobiko sigue llevando a Barcelona, 4.',
+  '- **Santa Àgueda y Correus.** '+source('c/salvador-anticuarios')+' queda en el chaflán de la casa de 1901. Se han contrastado los azulejos y la bicicleta con las fotos de la '+source('mapa-anticuario')+'. En la esquina de '+source('r/cafeteria-solet')+' la calle todavía estaba en obras en 2024. La fachada a rayas celestes, las mesas y el vidrio llevan el acabado de '+source('mapa-solet')+'. El buscador admite Correus, 1 y Pérez Bayer, 37.',
+  '',
   '### Salines de Santa Pola y Gran Avinguda',
   '',
   '- **Del 364 a la galería.** El rótulo de '+source('tienda364')+' vuelve por la esquina de la Gran Avinguda hacia Salines de Santa Pola. El '+source('pet-turismo')+' sitúa a '+source('pet-local')+' en el local 2, donde aún aparece Mundo Mascota en otra ficha. Se conserva el nombre antiguo para buscarlo. Las vistas 669 a 676 permiten seguir las cristaleras hasta la terraza del bar Santa Pola.',

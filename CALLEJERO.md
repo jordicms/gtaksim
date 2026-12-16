@@ -32,9 +32,9 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 17 | 161 | 1 | 3 |
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
 | [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
-| [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 41 | 266 | 3 | 2 |
+| [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 42 | 268 | 3 | 2 |
 | [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
-| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 48 | 322 | 9 | 4 |
+| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 49 | 325 | 9 | 4 |
 | [Carrer de Teresa Tárrega García](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-teresa-tarrega-garcia) | 1 | 5 | 0 | 1 |
 | [Carrer de Terramar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-terramar) | 28 | 142 | 0 | 2 |
 | [Carrer de Tirant lo Blanc](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-tirant-lo-blanc) | 7 | 45 | 0 | 2 |

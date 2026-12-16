@@ -237,7 +237,7 @@ function breakfast(t){
  grille(t,431,97,60,57,steel,grey)
 }
 
-function bicycle(t,x,y,size,color){
+export function bicycle(t,x,y,size,color){
  const {oval,line}=t
  for(const a of [-1,1]){
    const u=x+size*a

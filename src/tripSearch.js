@@ -41,7 +41,10 @@ export function tripSearch(trips){
  // A retired URL can still be the name visitors remember. An exact
  // former name ranks ahead of partial matches in other businesses.
  const former=new Map([...renamed].map(([key,id])=>[queryText(key.replace(/^local-/,'')),id]))
- const terms=new Map(trips.map(t=>[t.id,{name:queryText(t.name),detail:t.street?'':queryText(t.detail+' '+(t.alias||''))}]))
+ const terms=new Map(trips.map(t=>[t.id,{
+   name:queryText(t.name),detail:t.street?'':queryText(t.detail+' '+(t.alias||'')),
+   alias:queryText(t.alias||'')
+ }]))
  return function matchingTrips(ids,query){
   const term=queryText(query)
   if(!term)return ids
@@ -50,7 +53,7 @@ export function tripSearch(trips){
   // a partial match such as «Mar» inside «Marinus». Prefer a matching
   // shop to a viewpoint with the same words, also for name + number.
   for(const id of ids){
-    const {name,detail}=terms.get(id)
+    const {name,detail,alias}=terms.get(id)
     const local=id.startsWith('local-')
     if(name===term)results[0].push(id)
     else if(id===previous)results[1].push(id)
@@ -58,7 +61,10 @@ export function tripSearch(trips){
     else if(words.every(w=>name.includes(w)))results[4].push(id)
     else if(words.every(w=>name.includes(w)||detail.includes(w))){
       const named=local&&words.some(w=>w.length>2&&!/^\d+$/.test(w)&&(' '+name+' ').includes(' '+w+' '))
-      results[named?5:6].push(id)
+      // A full trading name in the aliases (e.g. Mercat de Vell)
+      // comes before a caption that only mentions the shop.
+      const phrase=local&&words.length>1&&(' '+alias+' ').includes(' '+term+' ')
+      results[named||phrase?5:6].push(id)
     }
   }
   return results.flat()
