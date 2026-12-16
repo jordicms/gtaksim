@@ -3,7 +3,7 @@ import {commerce,shopGroups} from './shopRoutes.js'
 import {dist} from './geo.js'
 import {visits} from './visits.js'
 
-import {fold,tripSearch} from './tripSearch.js'
+import {fold,tripSearch,renamed} from './tripSearch.js'
 const streets=directory.map(({name,faces,metres,shops,walk,point,look})=>({
  id:'calle-'+fold(name).replaceAll(' ','-'),name,walk,point,look,street:true,time:685,
  detail:faces+' '+(faces===1?'fachada':'fachadas')+' · '+metres+' m'+
@@ -402,6 +402,17 @@ export const trips=[
  {id:'dos-chaflanes-de-albeniz',name:'Los dos chaflanes de Albéniz',detail:'De Inmogrupo al Café Rebeca, junto a la hilera de Aqua',point:[-810.2,288.2],walk:[-829.19,279.08],look:-2.0063,first:true,lift:1.08,time:736},
  {id:'la-pergola-de-rebeca',name:'La pérgola de Rebeca',detail:'Los pliegues de la lona y la ventana con las letras blancas',point:[-896.48,279.32],walk:[-880.45,284.59],look:2.31764,first:true,lift:0.7,time:974},
  {id:'los-arcos-del-21',name:'Los arcos del 21',detail:'Del escaparate de Energy Bike a las macetas de La Corretgera',point:[-814.94,301.62],walk:[-816.53,284.14],look:-0.32889,first:true,lift:0.81,time:822},
+ {id:'los-tres-toldos',name:'Los tres toldos de Cubells',detail:'Dos ventanas de reja y la puerta junto al barril del mesón',point:[-1133.17,145.39],walk:[-1150.6,141.92],look:2.80508,first:true,lift:0.75,time:748},
+ {id:'la-terraza-del-meson',name:'La terraza del mesón',detail:'El comedor bajo la lona al doblar por la Font de Sant Josep',point:[-1133.17,145.39],walk:[-1163.77,152.74],look:2.08694,first:true,lift:0.77,time:956},
+ {id:'las-puertas-de-cubells',name:'Las puertas de Cubells',detail:'La nave de materiales y el escaparate de Inter Disseny',point:[-1137.87,162.32],walk:[-1146.41,148.18],look:0.02445,first:true,lift:0.57,time:698},
+ {id:'la-casa-blanca-del-diez',name:'La casa blanca del diez',detail:'La banderola de HS Fincas bajo las macetas del balcón',point:[-1014.34,151.95],walk:[-1051.38,154.2],look:-0.43757,first:true,lift:0.78,time:975},
+ {id:'las-terrazas-del-desert',name:'Las terrazas del Desert',detail:'La piedra de Kinesis y los marcos de la cristalería bajo las lonas verdes',point:[-1055.2,216.76],walk:[-1036.94,221.62],look:-0.10668,first:true,lift:1.71,time:728},
+ {id:'el-siete-del-desert',name:'El siete del Desert',detail:'El banco, la tijera en el toldo y la casa salmón del nueve',point:[-1072.66,216.9],walk:[-1052.91,212.79],look:-2.7888,first:true,lift:0.71,time:939},
+ {id:'la-bici-de-la-barbacoa',name:'La bici de La Barbacoa',detail:'De los plátanos de la acera al toldo blanco del café',point:[-1090.12,217.04],walk:[-1068.57,212.69],look:-2.68922,first:true,lift:0.64,time:841},
+ {id:'la-esquina-de-interlagos',name:'La esquina de Interlagos',detail:'La placa de la calle y la exposición de piscinas en el lateral',point:[-1193.85,228.79],walk:[-1195.56,216.37],look:0.7814,first:true,lift:0.73,time:905},
+ {id:'la-fruteria-del-dos',name:'La frutería del dos',detail:'El toldo de rayas de 2018 junto al escaparate rosa del 2B',point:[-993.47,216.3],walk:[-978.51,211.95],look:-2.7923,first:true,lift:0.55,time:751},
+ {id:'dos-letreros-en-el-veinte',name:'Dos letreros en el veinte',detail:'El arcoíris y la tinta del estudio en el chaflán que da a Querol',point:[-878.15,202.12],walk:[-876.2,211.41],look:-2.32182,first:true,lift:0.57,time:963},
+ {id:'el-patio-del-taller',name:'El patio del taller',detail:'Del enrejado de Isaac Peral a la marquesina de Automecánica JJ',point:[-1374.64,377.13],walk:[-1378.21,388.24],look:2.59837,first:true,lift:0.98,time:748},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -443,6 +454,9 @@ export const tripGroups={
    'la-bici-de-noviembre','las-mesas-de-doma','los-bancos-de-segarra','los-oficios-del-ocho',
    'los-tres-bajos-de-colon','la-verja-del-bulevard','los-toldos-de-colon','la-finca-de-benivet',
    'la-esquina-de-issa','dos-chaflanes-de-albeniz','la-pergola-de-rebeca','los-arcos-del-21',
+   'los-tres-toldos','la-terraza-del-meson','las-puertas-de-cubells','la-casa-blanca-del-diez',
+   'las-terrazas-del-desert','el-siete-del-desert','la-bici-de-la-barbacoa','la-esquina-de-interlagos',
+   'la-fruteria-del-dos','dos-letreros-en-el-veinte','el-patio-del-taller',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',
@@ -538,34 +552,6 @@ export function jump(s,t){
  }
  if(t.id==='impactos')s.impactTrial()
 }
-// Aliases preserve bookmarks after merging duplicate directory listings.
-const renamed=new Map([
- ['local-sun-magic','local-san-miguel-e-hijos'],
- ['local-bec','local-kilkenny-centro-de-ingles'],
- ['local-dos-mossets','local-emily-boutique'],
- ['local-autoescola-emes','local-hello-nails'],
- ['local-pescaderia-sergio','local-itinerantur-estatut'],
- ['local-autoescuela-benicassim','local-la-carta-daurada'],
- ['local-cafetto','local-el-gauchito'],
- ['local-loto-moda','local-a-mitges'],
- ['local-pepes-pollos','local-degusto'],
- ['local-druni','local-druni-sant-tomas'],
- ['local-sara','local-portal-castello-62'],
- ['local-sedano','local-portal-castello-62'],
- ['local-bufambo','local-ay-carino'],
- ['local-fuit','local-fuit-lounge'],
- ['local-acapulpo','local-acapulco'],
- ['local-aloha-deco-beach','local-aedas-homes'],
- ['local-paquita-baier-59','local-el-patio-de-la-masia'],
- ['local-pass4word','local-adrian-fernandez'],
- ['local-alfredo-marques','local-madre-superiora'],
- ['local-cafeteria-churreria','local-pizzeria-pinarlandia'],
- ['local-tasca-instinto','local-tobiko'],
- ['local-benicassim-home','local-portal-castello-62'],
- ['local-natural-petshop','local-flora-i-fauna'],
- ['local-la-dolcoreta','local-amori-e-sapori'],
- ['local-la-montgarri','local-la-piccolina']
-])
 export function tripIndex(search){
  const key=new URLSearchParams(search).get('vista')
  return indexes.get(renamed.get(key)||key)??-1

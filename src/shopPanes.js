@@ -44,6 +44,10 @@ export function upperPanel(surface,point,i,y,top,count){
 // inside the original store's tile at either resolution. Values are
 // left, width, top, fold and hem in panel pixels, then reach in metres.
 const awnings={
+ 'els-llauradors':[[24,152,19,40,64,.81],[195,147,19,40,64,.81],[380,123,19,40,64,.81]],
+ 'peluqueria-xaro':[[14,484,20,43,70,.93]],
+ 'barbacoa-cafe':[[4,504,13,39,68,1.48]],
+ 'fruteria-tarrega':[[6,500,18,40,65,.77]],
  benivet:[[252,251,48,53,79,1.17]],
  'el-mercado':[[7,154,33,39,65,1.28],[175,154,33,39,65,.66],[343,154,33,39,65,1.28]],
  pizarro:[[6,217,12,43,66,1.32],[237,173,12,43,66,1.32]]
@@ -67,11 +71,28 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'acm-nails':[485,2.4,.62,.62,5,4,62,62],
+ 'hs-fincas':[374,2.47,.62,.43,345,46,87,46],
+ 'inter-disseny':[311,2.37,.56,.47,298,46,73,49],
  'hello-nails':[485,2.26,.62,.56,115,3,288,62],
  'clinica-del-pie':[27,2.41,.7,.52,107,5,300,61],
  benivet:[351,2.47,.74,.57,320,4,50,42],
  'energy-bike':[461,2.44,.55,.69,211,4,55,245],
  'hotel-bulevard':[163,5.51,.81,4.2,145,3,37,249]
+}
+// The beauty salon hangs a round light box from the lintel. Its two
+// faces use the same inset in the painted elevation, mirrored in depth.
+function roundSign(surface,point,length,x,y,z,width,height,[u,v,w,h]){
+ const [W,H]=gallerySize,n=20
+ const center=z+width*.5
+ const pos=(k,a,r=1)=>point((x+k*.041)/length,y+Math.sin(a)*height*.5*r,center-k*Math.cos(a)*width*.5*r)
+ const uv=(a,r=1)=>[1+(u+w*(.5+.476*r*Math.cos(a)))/W,1-(v+h*(.5-.476*r*Math.sin(a)))/H]
+ for(let j=0;j<n;j++){
+   const a=j*2*Math.PI/n,b=(j+1)*2*Math.PI/n
+   for(const k of [-1,1])surface.tri(pos(k,0,0),pos(k,a),pos(k,b),'#ffffff',[uv(0,0),uv(a),uv(b)])
+   const rim=[u+w*.47,v,1.3,1.48,1]
+   plane(surface,[pos(-1,a),pos(-1,b),pos(1,Math.PI-b),pos(1,Math.PI-a)],rim,gallerySize,.12)
+ }
 }
 function projectingSign(surface,point,length,store,v,tile,size){
  const [u,h,width,height,left,top,w,d]=flags[store.id]
@@ -80,6 +101,7 @@ function projectingSign(surface,point,length,store,v,tile,size){
  const x=store.left+v.width*u/512,y=v.bottom+h,z=reach-width
  const [a,b,W,H]=tile
  const rect=[a+left*W/512,b+top*H/256,w*W/512,d*H/256,1]
+ if(store.id==='acm-nails')return roundSign(surface,point,length,x,y,z,width,height,rect)
  const pos=(k,t,outer)=>point((x+k*.041)/length,y+t*height*.5,outer?reach:Math.max(.092,z))
  for(const k of [-1,1]){
    const outer=k>0

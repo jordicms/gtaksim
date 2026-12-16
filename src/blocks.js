@@ -30,14 +30,25 @@ function pack(surface){
 
 // The outer rings wind counterclockwise in XZ. Retain the UVs and put
 // the normal on the street side for shadow bias, even from the air.
-function outside(surface,a,b,c,d,tint,w=1,h=1,v=0){
- surface.tri(a,d,c,tint,[[0,v],[0,v+h],[w,v+h]])
- surface.tri(a,c,b,tint,[[0,v],[w,v+h],[w,v]])
+function outside(surface,a,b,c,d,tint,w=1,h=1,v=0,u=0){
+ surface.tri(a,d,c,tint,[[u,v],[u,v+h],[u+w,v+h]])
+ surface.tri(a,c,b,tint,[[u,v],[u+w,v+h],[u+w,v]])
+}
+
+// Sample one continuous run of windows around a rounded balcony.
+// A window per cadastral chord would shrink the bays to a few cm.
+function curvedBays(p,range){
+ if(!range)return
+ const [first,end]=range
+ const offsets=[0]
+ for(let i=first;i<end;i++)offsets.push(offsets.at(-1)+dist(p[i],p[(i+1)%p.length]))
+ const total=offsets.at(-1),scale=Math.max(2,Math.round(total/2.09))/total
+ return (i)=>i>=first&&i<end?[offsets[i-first]*scale,(offsets[i-first+1]-offsets[i-first])*scale]:null
 }
 
 // Single-storey workshop units have vehicle-height doors. Keep the
 // footprint and level count, and use the same height at all detail levels.
-const workshops={'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-antonio':5.8,'heliodoro':5.2,'sport-salut':5.2}
+const workshops={'automecanica-jj':6.48,'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-antonio':5.8,'heliodoro':5.2,'sport-salut':5.2}
 
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
@@ -47,7 +58,9 @@ export function shell({group,seed}){
    const band=block.home?.band??block.family?.band??hotel?.band??skinStyle(p[0],h,coastal)
    const generic=wall[Math.floor(r()*wall.length)]
    const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
+     const span=ring===p&&arc?.(i)
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
      if(len<.02)continue
      const at=(pt,y)=>[pt[0],y,pt[1]]
@@ -56,6 +69,7 @@ export function shell({group,seed}){
        cladding(town,front,a,b,bottom,front.lintel,tops,shops)
        if(front.lintel<top)outside(tops,at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
      }
+     else if(span)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,span[1]/2,block.levels,band*courses,span[0]/2)
      else if(!civic&&len>1.8)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
      else outside(tops,at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
      const low=front?bottom-3:foot??base-3
@@ -221,7 +235,9 @@ export function skyline({group,seed}){
    const band=h>34?apartmentBand(...p[0]):undefined
    const generic=wall[Math.floor(r()*wall.length)]
    const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
+     const span=ring===p&&arc?.(i)
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
      const face=ring===p?block.fronts?.[i]:null
      const bays=face?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
@@ -230,7 +246,7 @@ export function skyline({group,seed}){
      const rows=face?.levels??block.levels??Math.max(1,Math.round(h/3.1))
      const bottom=face?.bottom??base
      const v=(foot-bottom)*rows/Math.max(.1,top-bottom)
-     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,bays,rows-v,v)
+     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)

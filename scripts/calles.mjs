@@ -39,7 +39,7 @@ function viewpoint(s,{p,road},{plots,pool,fence,post}){
  // Work from the public edge of the road. A fixed distance from the
  // facade can put the player behind a hedge or even inside a pool.
  for(const margin of margins)for(const k of [1,-1])for(const offset of [4.8,3.25,6.6,2.08,8.2,10.5,13])for(const dir of [-1,1]){
-   if(parkingStrip(road)&&margin<bayWidth(road,p[1],side*k)+.35)continue
+   if(parkingStrip(road)&&margin<bayWidth(road,axis.z,side*k)+.35)continue
    const lateral=k*(road.w*.5+margin)
    const gap=axis.d-lateral
    const score=Math.abs(margin-.91)+Math.abs(4.8-offset)+Math.abs(gap-2.4)*.69+(k<0?6:0)

@@ -60,7 +60,34 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='adam'){
+   if(row.id==='els-llauradors'){
+     wing(17842,2,'llauradors-gallery')
+     wing(17842,1,'llauradors-side')
+     wing(17842,5,'llauradors-bars')
+     wing(17842,10,'cubells-doors')
+   }else if(row.id==='tarrega'){
+     wing(18429,2,'cubells-garage')
+   }else if(row.id==='hs-fincas'){
+     wing(19133,0,'cubells-twenty')
+   }else if(row.id==='fruteria-tarrega'){
+     infill('tarrega-portal',row.wall[4])
+   }else if(row.id==='karlos-torres'){
+     infill('tarrega-twenty',0,row.wall[3])
+     infill('tarrega-white',row.wall[4])
+     wing(18278,11,'tattoo-entry')
+     wing(18276,8,'tarrega-eighteen')
+   }else if(row.id==='kinesis'){
+     wing(18372,10,'kinesis-stone')
+   }else if(row.id==='peluqueria-xaro'){
+     wing(17810,2,'desert-nine')
+   }else if(row.id==='inmuebles-benicasim'){
+     wing(17795,1,'desert-garage')
+   }else if(row.id==='piscinas-interlagos'){
+     wing(17892,0,'desert-tile')
+     wing(17892,1,'pool-images')
+   }else if(row.id==='automecanica-jj'){
+     wing(16861,1,'jj-logo')
+   }else if(row.id==='adam'){
      infill('segarra-six',row.wall[4],9.21)
      infill('segarra-gates',9.21,19.92)
    }else if(row.id==='roger'){
@@ -167,6 +194,7 @@ export function retailBlocks(map,solid,labels=[]){
      wing(18949,7,'shopping-side',4.02,.244,true)
    }else if(row.id==='dormoa'){
      wing(18311,2,'colchon-side')
+     wing(18311,3,'colchon-side',catalog.find(t=>t.id==='acm-nails').wall[3])
    }else if(row.id==='chino-hung'){
      wing(18303,1,'hung-side')
    }else if(row.id==='auto-reparaciones-morales-sl'){

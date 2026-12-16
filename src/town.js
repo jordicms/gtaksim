@@ -1,11 +1,17 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz} from './streets.js'
+import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz,byCubells,byDesert,byTarrega} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
 export const station=[[-1560.18,6.72],[-1557.81,-15.06],[-1556.39,-14.92],[-1554.39,-33.46],
  [-1553.88,-38.07],[-1557.5,-38.45],[-1557.2,-41.25],[-1562.09,-41.76],[-1564.57,-18.97],[-1567.27,5.98]]
-export const streetCycles=[[-951.92,75.71,-.041,'#cb3c2a',true],[-869.42,286.64,.13,'#258599',false]]
+export const streetCycles=[[-951.92,75.71,-.041,'#cb3c2a',true],[-869.42,286.64,.13,'#258599',false],[-1071.36,220.96,.008,'#363435',false]]
+// The glass screens and the furniture share a footprint. Use the same
+// origin and tangent for the renderer and for both collision modes.
+export const llauradors={x:-1154.22,z:150.83,yaw:-1.74,span:16.48,depth:2.12,bays:7}
+export const barrel=[-1153.44,149.18]
+export const desertPots=[[-1053.78,223.39],[-1157.81,167.52]]
+export const workshopFence={x:-1381.09,z:402.57,yaw:-Math.PI/2,span:15.42}
 export const bulevard={x:-833.84,z:166.63,slope:.052,left:-36.45,right:17.44,opening:1.886}
 export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
   x> -1002&&x< -905&&z> -277&&z< -224||
@@ -38,6 +44,11 @@ export function* lampSites(r,a,b,l){
 export function bayWidth(r,z,side){
  // The two one-way sections run away from the same crossing. The
  // parking remains along the even numbers on both stretches.
+ if(byTarrega(r))return 1.93
+ if(byCubells(r)){
+   if(r.id===23970101&&z>=144&&z<145.5)return 0
+   return (r.id===23970080||r.id===23977154)&&side>0?0:1.88
+ }
  if(byColon(r)||byAlbeniz(r))return 1.94
  if(bySequiota(r))return Math.sign(side)===(r.id===23957522?1:-1)?1.96:0
  if(byBodolz(r)){
@@ -54,6 +65,34 @@ export function bayWidth(r,z,side){
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
 function frontageRow(r,a,k){
+ // There are two short arms behind the mesón. The street level changes
+ // from a loading bay to parallel parking outside the residential doors.
+ if(byCubells(r)){
+   const row=cars=>({trees:[],lamps:[],cars})
+   if(r.id===23970080)return row(a[0]===-1168.3?(k<0?[14.6,20.86,31.29,37.28]:[]):[])
+   if(r.id===23977154)return row(k>0?[]:[13.8,20.32,33.2])
+   if(a[0]===-1180.2)return row(k>0?[]:[8.7,14.4])
+   if(a[0]===-1158.1)return row([])
+   if(a[0]===-1134.8)return row(k>0?[8.7,14.9]:[10.5])
+   if(a[0]===-1099.8)return row(k>0?[10.4,17.09,24.84,33.05,56.74,63.14,73.81,80.52]:[12.4,19.37,30.73,36.76,55.25,61.34,69.57,77])
+   return row([])
+ }
+ if(byTarrega(r)){
+   const cars=a[0]===-931.1?(k>0?[8.36,20.41,26.6,33.8,39.83]:[9.55,15.93,24.63,31.26,38.38]):
+     a[0]===-879.6?(k>0?[22.12,28.46,36.23,42.4]:[18.5,24.2,32,39.6]):
+     a[0]===-804.6?(k>0?[9.6,16.3,25.9,31.78,44.13,56.94,63.85]:[10.5,22.5,28.66,35.88,47.78,53.42,61.31]):[]
+   const posts=a[0]===-879.6&&k<0?[6.64,8.33,10.06]:a[0]===-931.1&&k<0?[49.91,51.58]:[]
+   return {cars,trees:[],lamps:[],posts}
+ }
+ // No parking on the through road at Desert. Leave the outdoor room
+ // of La Barbacoa and the bookends of the glass shop visible on foot.
+ if(byDesert(r)){
+   if(a[0]===-1110.2)return k>0?
+     {posts:[1.14,2.1,3.08],trees:[5.43,14.6,24.71,42.73,48.55,59.7,70.79,78.18],benches:[18.9,54.86],lamps:[],cars:[]}:
+     {trees:[7.92,16.41,26.75,35.55,45.68,54.96,64.14,81.29],benches:[12.07,40.83],lamps:[],cars:[]}
+   if(a[0]===-1146.7&&r.id===23911012)return {trees:k<0?[10.35,22.4]:[8.3,16.2,24.5],lamps:[],cars:[]}
+   return {trees:[],lamps:[],cars:[]}
+ }
  // At Segarra the seats alternate with tree pits on either side of the
  // central passage. Leave the bookshop and the canopy of Doma clear.
  if(bySegarra(r)){
@@ -104,6 +143,13 @@ export function townPlan(map,obstacles,parked){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
  for(const [x,z,yaw] of streetCycles)obstacles.push({p:rotated(x,z,yaw,1.74,.412)})
+ const {x:mx,z:mz,yaw:dir,span,depth}=llauradors
+ obstacles.push({p:rotated(mx+(span*Math.cos(dir)+depth*Math.sin(dir))/2,
+   mz+(depth*Math.cos(dir)-span*Math.sin(dir))/2,dir,span,depth)})
+ const fence=workshopFence
+ obstacles.push({p:rotated(fence.x,fence.z,fence.yaw,fence.span,.29)})
+ obstacles.push({p:rect(...barrel,.72,.72)})
+ for(const pot of desertPots)obstacles.push({p:rect(...pot,.684,.684)})
  const gate=bulevard
  for(const [u,v] of [[gate.left,-gate.opening],[gate.opening,gate.right]]){
    const t=(u+v)*.5
@@ -135,7 +181,7 @@ export function townPlan(map,obstacles,parked){
  }
  // Add the new rows last, so the existing vehicle choices keep their
  // order and deterministic paint seeds across map revisions.
- const order=({kind})=>kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
+ const order=({kind})=>kind==='desert'||kind==='tarrega'||kind==='cubells'?4:kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
  streets.sort((a,b)=>order(a)-order(b))
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
@@ -175,6 +221,7 @@ export function townPlan(map,obstacles,parked){
        obstacles.push({p:rect(...p,size,size)})
      }
      if(row){
+       for(const t of row.posts||[])add('post',t,.18,.16)
        for(const t of row.trees)add('tree',t,.83,1.04)
        for(const t of row.lamps)add('lamp',t,.66,.37)
        for(const t of row.benches||[])add('bench',t,.85,1.03)

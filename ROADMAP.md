@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón y Mestre Segarra también tienen todos los frentes del catálogo a medida. La revisión sigue en Desert, Guitarrista Tárrega y Mestre Cubells.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega y Mestre Cubells también tienen todos los frentes del catálogo a medida. La revisión sigue en Les Creus y Les Oliveres.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,20 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 454 fachadas hechas a medida y 86 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 470 fachadas hechas a medida y 70 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Desert, Guitarrista Tárrega y Mestre Cubells.** Quedan cinco, cuatro y cuatro fachadas respectivamente. Incluir los locales contiguos al recorrer las esquinas.
-2. **Les Oliveres, Les Creus y los cruces cercanos.** En la zona de playa quedan cinco fachadas en Gran Avinguda Jaume I y otras cinco en Salines de Santa Pola.
+1. **Les Oliveres, Les Creus y los cruces cercanos.** Quedan cuatro fachadas en cada calle. Revisar también las manzanas contiguas y las puertas de talleres.
+2. **Gran Avinguda Jaume I y Salines de Santa Pola.** En estos dos ejes de playa quedan diez fachadas, cinco en cada calle.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 43 · Desert, Cubells y Guitarrista Tárrega · 16 de diciembre de 2026
+
+- Dieciséis alzados principales y diecisiete de portales y laterales. El callejero conserva 71 vías, con 146 placas y 1.625 frentes. Las [41 referencias de calle](COMERCIOS.md#desert-mestre-cubells-y-guitarrista-tárrega) incluyen fotografías de distintas fechas.
+- Los tres toldos del mesón llevan a la galería de la Font de Sant Josep. El comedor sigue el desnivel de la acera y tiene el mismo contorno para las colisiones en web y sin conexión. Se han situado HS Fincas en el 10 e Inter Disseny en el 28.
+- En Desert se ven los toldos de las terrazas sobre Kinesis y la cristalería, el banco frente a Xaro, la bici del café y la exposición lateral de Interlagos. Las dos ventanas de la finca curva se mantienen al alejarse. La nave de Automecánica JJ tiene su propia llegada en el polígono.
+- En Tárrega el 2B conserva el enlace de Peluquería Cris y el buscador reconoce nombres de locales anteriores. Los rótulos del estudio y El Rincón Creativo comparten puerta en el 20.
+- Once vistas nuevas en **Centro** y 22 comparativas en **Brisa-Cubells.html**, cuatro en Eco. La guía reúne 1.013 destinos. Se han dibujado 470 de las 540 fachadas del catálogo. Quedan 70 y hay dos terrazas independientes.
 
 ## Iteración 42 · Mestre Segarra, Colón y Albéniz · 16 de diciembre de 2026
 

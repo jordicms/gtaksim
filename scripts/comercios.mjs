@@ -185,6 +185,10 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ 'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
+ 'cristaleria-benicasim':5.68,kinesis:6.02,'piscinas-interlagos':3.51,
+ 'acm-nails':4.06,'fruteria-tarrega':3.84,'karlos-torres':3.95,
+ 'el-rincon-creativo':5.9,'automecanica-jj':24.46,
  noviembre:11.32,'meson-doma':12.01,adam:5.63,roger:5.64,'clam-zapateros':5.34,
  'clinica-del-pie':3.44,'hello-nails':3.42,'emily-boutique':3.94,
  'peluqueria-issa':4.08,benivet:10.72,'motorcasim-albeniz':11.8,
@@ -239,7 +243,7 @@ function shades(used){
    shops.sort((a,b)=>a.anchor-b.anchor)
    for(const [i,[lo,hi]] of cuts(e,shops).entries()){
      const {item,way}=shops[i],style=design(item)
-     const projection={'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
+     const projection={'els-llauradors':.82,'barbacoa-cafe':1.49,'peluqueria-xaro':.93,'fruteria-tarrega':.77,'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
      const v=Math.min(reach(way),projection??1.58)
      if(v<.54||!projection&&(style.awning==='none'||style.elevation>=0))continue
      const edge=(u,d)=>place(e,u/e.len,d)
@@ -269,6 +273,8 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     kinesis:[11.77,0],'cristaleria-benicasim':[11.77,0],'peluqueria-xaro':[11.97,-1],
+     'inmuebles-benicasim':[12,0],'barbacoa-cafe':[12,0],'els-llauradors':[8.64,-.38],
      aqua:[13.11,-.84],benivet:[9.19,.28],roger:[6.06,.22],'clam-zapateros':[5.5,.04],
      'cafe-rebeca':[7.37,-2.36],'motorcasim-albeniz':[10,0],
      'papeleria-aida':[12.08,.12],'oficina-de-correos':[11.92,-.1],
@@ -311,7 +317,7 @@ function approach(map,used){
          if(Math.abs(e.from.p[0]-q[0])>27||Math.abs(e.from.p[1]-q[1])>27)continue
          const h=segment(...q,e.from.p,e.to.p)
          const side=(q[0]-h.x)*Math.cos(h.yaw)+(q[1]-h.z)*Math.sin(h.yaw)
-         const bay=byBays&&parkingStrip(e.r)?bayWidth(e.r,q[1],side):0
+         const bay=byBays&&parkingStrip(e.r)?bayWidth(e.r,h.z,side):0
          margin=Math.min(margin,h.d-laneWidth(e.r)*.5-bay)
        }
        if(margin<.39)score+=50+Math.max(0,1-margin)*13
@@ -378,13 +384,13 @@ function furnish(map,rows,g){
    if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
+   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    // The Amore terrace is on the narrow, steeper side of the avenue.
    const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)
    // The short Koppo frontage uses the continuation past the shutter.
    // At the mesón a separate strip leaves a passage along the wall.
-   const seats={'cafe-rebeca':[-2.63,-.52,1.58],'meson-doma':[-4.62,-2.53,2.38,4.52],
+   const seats={'barbacoa-cafe':[-1.28,1.28],'cafe-rebeca':[-2.63,-.52,1.58],'meson-doma':[-4.62,-2.53,2.38,4.52],
      'la-corretgera':[-4.14,-2.03,1.98,4.08],koppo:[.04,2.14,4.24],kofu:[-3.18,-.68,1.49,3.66],
      'el-raconet':[-4.74,-2.62,-.5,1.62,3.74]}[row.id]??[]
    if(!seats.length&&count>0)for(let u=left;u>=1.88;u-=2.02)seats.push(round(-u),round(u))
@@ -466,7 +472,9 @@ export function shopWalks(map,items){
      // The sign at 162 faces the road from the front of the raised
      // terrace. The line of sight starts clear of its long planter.
      const reachSign=item.id==='2000'?9.57:counter?1.32:.28
-     const fixed=item.id==='merca-benisol'?offset(eurosol.market,4.846,1.117).slice(0,2):
+     const fixed=item.id==='automecanica-jj'?[-1377.08,390.67]:
+       item.id==='origen'?[-1181.32,138.55]:
+       item.id==='merca-benisol'?offset(eurosol.market,4.846,1.117).slice(0,2):
        item.id==='villalmar'?offset(eurosol.villalmar,-1.67,8.52).slice(0,2):
        item.id==='belumar'?offset(eurosol.belumar,-1.34,.3).slice(0,2):
        item.id==='boca-pez'?offset(eurosol.bocaPez,-5.8,-.52).slice(0,2):arcadeDoors.get(item.id)??approachBayer(item.id)??approachTomas(item.id)??approachPinar(item.id)??approachNord(item.id)??approachPlaza(item.id)??approachRibalta(item.id)??approachHotel(item.id)

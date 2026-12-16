@@ -4,6 +4,22 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // Desert and Cubells. The curved bay, Interlagos and the long
+ // residential wings of the mesón leave public pavement beneath.
+ '-1080.3,224.6/-1083.4,224.7',
+ '-1158.5,176.1/-1159.5,175.9',
+ '-1146.1,178.6/-1145,172.2',
+ '-1156.3,157.4/-1155.1,150.1',
+ '-1142.5,158.6/-1141.1,150.8',
+ '-1158.3,169/-1156.3,157.4',
+ '-1145,172.2/-1144.1,167.2',
+ '-1183.5,209.1/-1183.5,210',
+ '-1189.1,205.6/-1190,205.5',
+ '-1176.8,209.2/-1176.8,210.1',
+ '-1054.8,209.2/-1054.8,210.2',
+ '-1048.9,209.2/-1048.9,210.2',
+ '-1044.3,209.2/-1044.3,210.2',
+ '-1026.2,209.1/-1026.2,210.1',
  // Sidewalk opposite the hotel, including the return onto Querol.
  '-867.6,155.9/-867.6,154.9',
  '-858.7,156.4/-858.7,155.4',
@@ -134,7 +150,7 @@ export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
  // Three volumes in Correus start at the same corner. Check the edge.
- return x> -1155&&x< -805&&z> -434&&z<362&&projections.has(b.p[0]+'/'+b.p[1])
+ return x> -1200&&x< -805&&z> -434&&z<362&&projections.has(b.p[0]+'/'+b.p[1])
 }
 const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
 const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',

@@ -4,6 +4,30 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ cubells:{title:"Desert, Cubells y Guitarrista Tárrega",views:[
+  ["los-tres-toldos","El frente granate del 35 tiene un toldo por hueco. Se distinguen las letras y la barrica."],
+  ["la-terraza-del-meson","Tras la esquina, los paneles protegen el comedor y queda una franja libre para pasar."],
+  ["las-puertas-de-cubells","La puerta de chapa del 32 y la banderola de Inter Disseny comparten acera."],
+  ["la-casa-blanca-del-diez","Dos puertas bajo el balcón de forja en el número 10 de Mestre Cubells."],
+  ["local-origen","El rótulo de Masaje Profesional se sitúa junto a la persiana del 37."],
+  ["las-terrazas-del-desert","Sobre la consulta y la cristalería se alternan las lonas y los paños de obra."],
+  ["local-cristaleria-benicasim","El muestrario de marcos rodea una marina. La piedra oscura se prolonga hasta el portal."],
+  ["el-siete-del-desert","La placa azul del 7 y el toldo de la peluquería, junto al balcón del 9."],
+  ["la-bici-de-la-barbacoa","Árboles y bicicleta en la acera ancha. La cristalera sigue la curva de la finca contigua."],
+  ["local-barbacoa-cafe","Las tres partes de la lona y las mesas del café en el 11 del Desert."],
+  ["local-inmuebles-benicasim","El paso de cebra lleva hasta el escaparate celeste y el garaje de chapa."],
+  ["la-esquina-de-interlagos","El letrero de piscinas da a Desert y la exposición dobla hacia el aparcamiento."],
+  ["la-fruteria-del-dos","La fruta del 2C se muestra como en 2018. El 2B conserva el rótulo rosa de 2024."],
+  ["local-acm-nails","La banderola redonda y las nueve muestras se sitúan junto al paño de Dormoa."],
+  ["dos-letreros-en-el-veinte","En la esquina se ve la entrada común del estudio y El Rincón Creativo."],
+  ["local-karlos-torres","La ventana de Tattoo queda a la izquierda de la puerta del 20."],
+  ["local-el-rincon-creativo","La exposición del estudio da a la calle Querol."],
+  ["el-patio-del-taller","La verja de Isaac Peral deja libre el acceso al taller de chapa gris y montantes rojos."],
+  ["los-tres-toldos","Los faldones del mesón conservan la letra inclinada en Eco.",true],
+  ["las-terrazas-del-desert","Los paños verdes de los balcones se distinguen en Eco.",true],
+  ["la-fruteria-del-dos","Las franjas del toldo se ven en Eco a la izquierda de la banderola.",true],
+  ["local-barbacoa-cafe","La ventana curva y las mesas del 11 en Eco.",true]
+ ]},
  mestres:{title:"Albéniz, Colón y Mestre Segarra",views:[
   ["la-bici-de-noviembre","Una bici roja con flores marca la entrada a la librería. Se ve el ladrillo sobre los libros y las puertas de cristal."],
   ["las-mesas-de-doma","La lona blanca se pliega sobre las mesas junto a la pared del mesón."],

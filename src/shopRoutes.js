@@ -15,6 +15,7 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'automecanica-jj':.437,'els-llauradors':.171,'barbacoa-cafe':.24,'piscinas-interlagos':.19,
  'hotel-bulevard':.934,
  'petinats-piluka':.212,nieves:.222,'autoescola-el-desert':.17,'san-miguel-e-hijos':.205,
  'oficina-de-correos':.276,'farmacia-manuel-marti':.47,fisiomats:.25,'papeleria-aida':.241,
@@ -36,6 +37,8 @@ const elevation={
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
 const visitingHour={
+ 'automecanica-jj':772,'acm-nails':803,'fruteria-tarrega':765,'barbacoa-cafe':845,
+ 'els-llauradors':754,'inter-disseny':966,'cristaleria-benicasim':764,kinesis:742,'inmuebles-benicasim':833,
  'autoescola-el-desert':836,'san-miguel-e-hijos':884,nieves:841,'petinats-piluka':868,blazquez:753,
  'farmacia-manuel-marti':804,celia:805,'tu-osteopata':921,'clinica-torre-san-vicente':934,
  'centro-educativo-benicassim':909,'papeleria-aida':886,'britannia-centro-de-idiomas':872,

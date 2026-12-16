@@ -11,6 +11,9 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // The paired premises at Desert 2 share a straight ground floor.
+ // On the service lane the display wraps around the corner of the pool shop.
+ [18377,[7,0,2]],[18372,[14,10,13]],[17892,[17,1,4]],
  // The chamfers bookend Aqua. Keep the two shared entrances and
  // the return of Inmogrupo. Across the street the bar is past the arch.
  [18227,[37,6,11,14,15,21,24,25,28]],[18880,[27,25,27]],
@@ -44,6 +47,10 @@ export function facadeBuilding(b,index){
    const p=groundFoot(b)
    return p===b.p?b:{...b,p}
  }
+ // The plan at Desert 2 records only the storefront. Five levels
+ // of recessed balconies continue between its two projecting wings.
+ if(index===18377&&b?.p[0][0]===-1032.6&&b.p[0][1]===209.2&&b.levels===1)
+   b={...b,levels:6,h:19}
  const span=runs.get(index)
  if(!span||!b)return b
  const p=startAtCorner.has(index)?b.p.slice(1).concat([b.p[0]]):b.p

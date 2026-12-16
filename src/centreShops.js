@@ -3,6 +3,9 @@ import {sequiotaPanels,sequiotaTrim,sequiotaBalcony} from './sequiotaShops.js'
 import {segarraPanels,segarraTrim,segarraBalcony} from './segarraShops.js'
 import {colonPanels,colonTrim,colonBalcony} from './colonShops.js'
 import {albenizPanels,albenizTrim,albenizBalcony} from './albenizShops.js'
+import {desertPanels,desertTrim,desertBalcony} from './desertShops.js'
+import {tarregaPanels,tarregaTrim,tarregaBalcony} from './tarregaShops.js'
+import {cubellsPanels,cubellsTrim,cubellsBalcony} from './cubellsShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 
@@ -16,6 +19,9 @@ export const centrePanels={
  ...segarraPanels,
  ...colonPanels,
  ...albenizPanels,
+ ...desertPanels,
+ ...tarregaPanels,
+ ...cubellsPanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
  'kilkenny-centro-de-ingles':english,'querol-blind':shutters,'querol-garage':shutters,
@@ -414,6 +420,9 @@ export function centreTrim(store,b,depth,width,height){
  if(Object.hasOwn(segarraPanels,id))return segarraTrim(id,b,depth,width,height)
  if(Object.hasOwn(colonPanels,id))return colonTrim(id,b,depth,width,height)
  if(Object.hasOwn(albenizPanels,id))return albenizTrim(id,b,depth,width,height)
+ if(Object.hasOwn(desertPanels,id))return desertTrim(id,b,depth,width,height)
+ if(Object.hasOwn(tarregaPanels,id))return tarregaTrim(id,b,depth,width,height)
+ if(Object.hasOwn(cubellsPanels,id))return cubellsTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)
  const flag=(x,y,color,edge=iron,span=.58)=>{
@@ -544,6 +553,9 @@ export function centreBalcony(store,slab,length,bays,level,floor){
  if(segarraBalcony(store,slab,length,level,floor))return true
  if(colonBalcony(store,slab,length,level,floor))return true
  if(albenizBalcony(store,slab,length,level,floor))return true
+ if(desertBalcony(store,slab,length,level,floor))return true
+ if(tarregaBalcony(store,slab,length,level,floor))return true
+ if(cubellsBalcony(store,slab,length,level,floor))return true
  if(illustracioBalcony(store,slab,length,level,floor))return true
  const {id}=store,y=level*floor
  if(id==='kilkenny-centro-de-ingles'){
