@@ -181,10 +181,22 @@ const aquaticStyles={
  'pabellon-municipal':['azul','none','caps','brick'],
  'lavamac-benicassim':['granate','none','caps','classic'],
 }
-export const centreShops=[...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const gualStyles={
+ 'snap':['azul','none','sans','brick'],
+ 'centro-educativo-mediterraneo':['blanco','none','serif','brick'],
+ 'clinica-urko-tarrega':['negro','none','caps','brick'],
+ 'mara-brasa':['marfil','none','serif','classic'],
+}
+const bodolzStyles={
+ 'carmelitano':['granate','none','serif','convent'],
+}
+export const centreShops=[...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'carmel-piso':'carmelitano','carmel-balcones':'carmelitano','carmel-cornisa':'carmelitano','carmel-arco':'carmelitano',
+ 'gual-ladrillo':'snap','gual-mirador':'clinica-urko-tarrega','gual-balcon':'snap','gual-curva':'centro-educativo-mediterraneo',
+ 'mara-piso':'mara-brasa','mara-lado':'mara-brasa',
  'elies-vidrio':'lavamac-benicassim','elies-balcon':'lavamac-benicassim','elies-arcos':'lavamac-benicassim',
  'ermita-oculo':'santa-rita','ermita-cal':'santa-rita','ermita-pisos':'santa-rita',
  'mercat-1901':'salvador-anticuarios',
@@ -192,6 +204,20 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'carmel-patio':'carmelitano',
+ 'carmel-nave':'carmelitano',
+ 'carmel-ala':'carmelitano',
+ 'carmel-testero':'carmelitano',
+
+ 'gual-dos':'snap',
+ 'gual-cuatro':'clinica-urko-tarrega',
+ 'cem-caja':'centro-educativo-mediterraneo',
+ 'cem-doble':'centro-educativo-mediterraneo',
+ 'cem-luna':'centro-educativo-mediterraneo',
+ 'cem-giro':'centro-educativo-mediterraneo',
+ 'mara-ventana':'mara-brasa',
+ 'mara-ventanas':'mara-brasa',
+
  'piscina-letras':'piscina-municipal',
  'piscina-retorno':'piscina-municipal',
  'piscina-lamas':'piscina-municipal',
@@ -448,7 +474,7 @@ export const ribaltaShops=['coaliment','hula-hula-bar','thelma','b-i-ptanegra','
 export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-carino',
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
-export const elevations=['veintiseis','la-taverna','4-bis-bistro','carmelitano','la-vina','antonio-mata',
+export const elevations=['veintiseis','la-taverna','4-bis-bistro','la-vina','antonio-mata',
  'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...centreShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
@@ -513,6 +539,8 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...bodolzStyles,
+ ...gualStyles,
  ...aquaticStyles,
  ...clotStyles,
  ...alberedaStyles,
@@ -706,7 +734,6 @@ const tailored={
  'antonio-mata':['pizarra','none','script','stone'],
  'degusto':['cafe','stripe','thin','stone'],
  'fruteria-carmen':['arena','linen','caps','stone'],
- 'carmelitano':['granate','none','serif','convent'],
  'el-campanar':['pizarra','linen','caps'],
  'mercadona-av-de-barcelona':['mercado','none','caps'],
  'consum-torre-sant-vicent':['naranja','none','lower'],

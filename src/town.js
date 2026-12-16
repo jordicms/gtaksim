@@ -1,3 +1,4 @@
+import {gualPlan} from './gual.js'
 import {aquaticPlan} from './aquatic.js'
 import {clotPlan} from './clot.js'
 import {salinesPlan} from './salines.js'
@@ -322,5 +323,5 @@ export function townPlan(map,obstacles,parked){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- return {fixtures,streets,aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
+ return {fixtures,streets,gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

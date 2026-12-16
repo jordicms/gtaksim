@@ -1,3 +1,4 @@
+import {gualHomes} from './gualHomes.js'
 import {salinesHomes} from './salines.js'
 import plans from '../data/familias.json' with {type:'json'}
 import {retailBlocks} from './shops.js'
@@ -7,6 +8,7 @@ import {residentialFronts} from './rowHomes.js'
 // placement and pavement plans. The same geometry drives web and offline.
 export function cityBlocks(map,solid){
  const {buildings,labels,fronts:surveyed}=retailBlocks(map,solid)
+ gualHomes(buildings,surveyed)
  const fronts=residentialFronts(buildings,surveyed,plans)
  salinesHomes(buildings,fronts)
  return {buildings,labels,fronts,surveyed}

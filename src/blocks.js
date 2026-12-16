@@ -1,3 +1,4 @@
+import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,openCourt,railBlock,serraWings} from './civic.js'
@@ -207,7 +208,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      const roof=block.base+block.h
      for(const [i,f] of Object.entries(block.fronts)){
        f.lintel=f.style==='school'?Math.max(roof,f.bottom+(p[i][0]===-1443.5?6.35:3.3)):
-         shed?roof:Math.min(roof,f.bottom+3.72*b.levels)
+         shed?roof:Math.min(roof,f.bottom+(hotel?.floorHeight??3.72)*b.levels)
      }
    }
    const wings=serraWings(block)
@@ -246,6 +247,7 @@ export function skyline({group,seed}){
      const rows=face?.levels??block.levels??Math.max(1,Math.round(h/3.1))
      const bottom=face?.bottom??base
      const v=(foot-bottom)*rows/Math.max(.1,top-bottom)
+     if(face?.module?.type==='screens')distantScreens(far,face,[a,b],[c,d],bottom,top)
      outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]

@@ -57,7 +57,8 @@ export function tripSearch(trips){
     const {name,detail,alias}=terms.get(id)
     const local=id.startsWith('local-')
     if(name===term)results[0].push(id)
-    else if(id===previous)results[1].push(id)
+    // A former spelling may separate words that are now printed together.
+    else if(id===previous||local&&words.length>1&&name===words.join(''))results[1].push(id)
     else if(words.every(w=>(' '+name+' ').includes(' '+w+' ')))results[local?2:3].push(id)
     else if(words.every(w=>name.includes(w)))results[4].push(id)
     else if(words.every(w=>name.includes(w)||detail.includes(w))){

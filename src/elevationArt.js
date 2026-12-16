@@ -248,27 +248,6 @@ export function elevationArt(c,id){
    }
    text('4 BIS',252,29,300,'bold 38px Georgia',white)
    text('BISTRÓ',378,34,91,'17px Arial','#b4d7cf')
- }else if(id==='carmelitano'){
-   paint('#e5d7b4',0,0,512,256)
-   for(const x of [38,398]){
-     paint('#fff5d9',x-7,71,92,138);window(x,79,78,124)
-     for(let i=0;i<6;i++)paint(dark,x+5+13*i,79,2.3,124)
-     for(const y of [100,166])paint(dark,x,y,78,2.1)
-   }
-   paint('#f6ecd4',0,214,512,42)
-   framed(156,48,200,230,62,'#bc9f74',()=>{
-     framed(170,62,172,211,55,'#463429',()=>{
-       for(let j=0;j<14;j++)paint(j%2?'#6c422c':'#805038',172+12*j,66,11,190)
-       for(let i=0;i<2;i++){
-         paint('#211f1a',179+i*78,121,72,5)
-         paint('#211f1a',179+i*78,221,72,5)
-         oval(latte,245+i*23,177,6)
-       }
-       paint('#231e1b',254,56,4,208)
-     })
-   })
-   text('CARMELITANO',256,34,244,'bold 25px Georgia','#6a3726')
-   plaque(362,123,30,44,'#846644',white,'12')
  }else if(id==='la-vina'){
    const wine='#8c293a'
    paint(wine,0,0,512,256)

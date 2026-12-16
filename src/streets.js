@@ -65,7 +65,10 @@ const cell=x=>Math.floor(x/40)
 export function streetIndex(roads){
  const grid=new Map()
  for(const r of roads){
-   const main=streetType(r),kind=main||secondary(r)
+   // Both approaches to Castelló have a separate promenade plan, but
+   // use the same street name and wall plaques in the walking tour.
+   const gual=r.id===24020175||r.id===24020118
+   const main=streetType(r)||(gual?'lane':undefined),kind=main||secondary(r)
    if(!kind)continue
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i]

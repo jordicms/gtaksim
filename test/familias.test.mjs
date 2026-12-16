@@ -27,7 +27,7 @@ test('Las familias se regeneran sin perder viviendas al cambiar de sector o de c
  assert.ok(addressed.length>=1900)
  assert.ok(new Set(addressed.map(t=>t.road.name)).size>=315)
  assert.ok(checked.length>=12)
- assert.equal(labels.length,71)
+ assert.equal(labels.length,72)
  for(const {ref,row} of series){
    for(const q of row){
      const f=fronts.get(buildings[q.bi])[q.edge]

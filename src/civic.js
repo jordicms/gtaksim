@@ -107,6 +107,18 @@ export function railGarage({p,levels}){
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
  if(railGarage(b))return true
+ // These three 90 cm projections now travel with the upper storeys of
+ // the Gual shopfronts. Their measured footprints start above the doors.
+ if(b.levels===3&&b.p[0][1]>400&&b.p[0][1]<403&&(
+   b.p.length===6&&b.p[0][0]===-1077.3&&b.p[1][1]===403||
+   b.p.length===4&&(b.p[0][0]===-1072.7&&b.p[1][1]===402.6||
+   b.p[0][0]===-1064.7&&b.p[1][1]===401.8)))return true
+ // The two shallow ledges of the coloured block are part of its
+ // cladding, rather than metre-high rooms across the ground-floor gates.
+ if(b.p.length===4&&b.levels===1&&(
+   b.p[0][0]===-1065.9&&b.p[0][1]===426.5||b.p[0][0]===-1038&&b.p[0][1]===429.2))return true
+ // The white roof seen from above covers Marabrasa's open terrace.
+ if(b.p.length===7&&b.p[0][0]===-1003.6&&b.p[0][1]===423.3&&b.p[1][0]===-1004.6)return true
  // The trapezoid on Torre Sant Vicent is the visor over an open porch.
  if(b.p.length===4&&b.p[0][0]===-716.4&&b.p[0][1]===-70.3&&b.p[1][0]===-732.4)return true
  // The cadastral overhang and its recessed base at 152 share one

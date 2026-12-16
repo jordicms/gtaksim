@@ -45,6 +45,32 @@ export function retailBlocks(map,solid,labels=[]){
      face.way=297971729
      face.curb=0
    }
+   if(style.id==='b-travel')face.curb=0
+   if(bi===17433&&i>=62){
+     face.way=24020175
+     // The planted median, parallel bays and tiled edge are drawn as one run.
+     face.curb=0
+     const panel=style.panel
+     const key=panel==='gual-dos'?'gual-ladrillo':panel==='gual-cuatro'||panel==='cem-caja'||panel==='cem-doble'?'gual-mirador':
+       style.id==='centro-educativo-mediterraneo'?'gual-curva':'gual-balcon'
+     face.gallery=[artwork.indexOf(key)]
+     face.galleryDepth=key==='gual-mirador'?.894:.057
+   }
+   if(style.id==='carmelitano'){
+     // Use the pedestrian section at the gate. Navigation by car still
+     // ends on the approach to the island, clear of the cycle lane.
+     if(!corner)face.way=192284281
+     face.curb=0
+     const key=style.panel==='carmel-nave'?'carmel-cornisa':style.panel==='carmel-testero'?'carmel-arco':
+       style.panel?'carmel-piso':'carmel-balcones'
+     style={...style,gallery:artwork.indexOf(key)}
+   }
+   if(style.id==='mara-brasa'){
+     if(!corner)face.way=23911006
+     face.gallery=[artwork.indexOf(style.panel?'mara-lado':'mara-piso')]
+     face.galleryDepth=.065
+     face.curb=0
+   }
    if(style.id==='lavamac-benicassim'){
      face.way=23957917
      face.curb??=4.07
@@ -101,7 +127,28 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='piscina-municipal'){
+   if(row.id==='carmelitano'){
+     infill('carmel-patio',0,row.wall[3])
+     infill('carmel-patio',row.wall[4])
+     wing(16857,7,'carmel-nave')
+     wing(16857,8,'carmel-ala')
+     wing(16857,10,'carmel-ala')
+     wing(16857,11,'carmel-testero')
+   }else if(row.id==='snap'){
+     wing(17433,62,'gual-dos')
+   }else if(row.id==='clinica-urko-tarrega'){
+     wing(17433,65,'gual-cuatro')
+   }else if(row.id==='centro-educativo-mediterraneo'){
+     wing(17433,66,'cem-caja')
+     wing(17433,67,'cem-doble')
+     wing(17433,69,'cem-luna')
+     wing(17433,71,'cem-luna')
+     wing(17433,72,'cem-giro')
+     wing(17433,73,'cem-giro')
+   }else if(row.id==='mara-brasa'){
+     wing(18163,5,'mara-ventana')
+     wing(18163,7,'mara-ventanas')
+   }else if(row.id==='piscina-municipal'){
      wing(21068,4,'piscina-lamas')
      wing(21068,6,'piscina-letras')
      wing(21068,8,'piscina-retorno')

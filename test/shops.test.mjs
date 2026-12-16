@@ -97,7 +97,7 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','ujibike',...Object.values(centreSides),'montecasim-i','montecasim-ii',...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut','camping-gran-avenida','camping-tauro','la-cabana'].sort())
+ assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','ujibike',...Object.values(centreSides),'carmelitano','carmelitano',...Array(2).fill('centro-educativo-mediterraneo'),'montecasim-i','montecasim-ii',...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut','camping-gran-avenida','camping-tauro','la-cabana'].sort())
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
@@ -152,8 +152,8 @@ test('Los frentes continuos respetan las fincas y la acera de Bayer, Sant Tomàs
  assert.equal(map.buildings[20745].p.length,16)
  assert.equal(map.buildings[19743].p.length,11)
  assert.equal(map.buildings[21858].p.length,24)
- assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[304,310,771,772,773,777,865,13073,13939,15251,15252,15253,15254,17453,17712,17715,17716,17750,17760,17819,17892,17912,18227,18372,18377,18382,18383,18829,18880,18970,19002,19107,19148,19573,19624,19706,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20858,20859,20870,21068,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,21994,22632,22672,22673,22675].map(i=>work.buildings[i]))
- for(const i of [304,310,771,772,773,777,865,17453,17712,17715,17716,17750,17760,17819,17892,17912,18227,18372,18377,18382,18383,18829,18880,18970,19002,19107,19573,19624,19706,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20858,20859,20870,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632,22672,22673,22675]){
+ assert.deepEqual(work.buildings.filter((b,i)=>b!==map.buildings[i]),[304,310,771,772,773,777,865,13073,13939,15251,15252,15253,15254,17433,17453,17712,17715,17716,17750,17760,17819,17892,17912,18227,18372,18377,18382,18383,18829,18880,18970,19002,19107,19148,19573,19624,19706,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20858,20859,20870,21068,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,21994,22632,22672,22673,22675].map(i=>work.buildings[i]))
+ for(const i of [304,310,771,772,773,777,865,17433,17453,17712,17715,17716,17750,17760,17819,17892,17912,18227,18372,18377,18382,18383,18829,18880,18970,19002,19107,19573,19624,19706,19726,19734,19743,19749,19776,19817,19850,19859,19869,19873,19890,19964,19966,20071,20523,20582,20597,20679,20688,20745,20858,20859,20870,21203,21244,21248,21258,21278,21365,21387,21430,21464,21672,21858,21865,21980,22632,22672,22673,22675]){
    const b=work.buildings[i]
    assert.equal(facadeBuilding(b,i),b)
    for(const p of map.buildings[i].p)assert.ok(b.p.some((v,j)=>segment(...p,v,b.p[(j+1)%b.p.length]).d<=.14))
@@ -234,9 +234,9 @@ test('El edificio de Querol 33 ocupa el hueco de la manzana y no invade las parc
  assert.ok(!full(...move(q.p,q.look,-.42),.2))
  assert.ok(full(...move(q.p,q.look,1),.2))
 })
-test('Los cincuenta destinos de Castelló tienen alzado y las esquinas comparten la misma referencia',()=>{
+test('Los cincuenta y un destinos de Castelló tienen alzado y las esquinas comparten la misma referencia',()=>{
  const avenue=catalog.filter(t=>/castell[oó]/i.test(t.address)&&!t.address.includes('Grau'))
- assert.equal(avenue.length,50)
+ assert.equal(avenue.length,51)
  for(const {id} of avenue)assert.ok(elevations.includes(id),id)
  const panels=[crossroads,marketRow,southRow].flatMap(o=>Object.keys(o))
  assert.deepEqual(panels.sort(),[...crossingShops,...Object.keys(avenueSides)].sort())
@@ -275,7 +275,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1201,1644,'11478.85',327])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1205,1661,'11639.91',333])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{

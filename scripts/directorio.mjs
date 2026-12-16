@@ -3,6 +3,12 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-snap':["ficha de Snap","https://www.google.com/maps/search/?api=1&query=Snap%20School%20of%20Languages%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'urko-web':["Urko Tárrega","https://clinicaurkotarrega.es/contacto/"],
+ 'cem-web':["Centro Educativo Mediterráneo","https://cembenicasim.com/contacto/"],
+ 'snap-web':["Snap School of Languages","https://wearesnapschool.com/"],
+ 'marabrasa-web':["Marabrasa","https://marabrasa.com/contacto/"],
+ 'marabrasa-aerea':["vista aérea del patio","https://www.google.com/maps/@?api=1&map_action=map&center=40.0516,0.0581456&zoom=20&basemap=satellite"],
  'mapa-barpiscina':["El bar de la Piscina, terraza","https://www.google.com/maps/search/?api=1&query=El%20bar%20de%20la%20Piscina%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'piscina41':["ficha del Ayuntamiento","https://ayto.benicassim.es/piscina/"],
  'piscinaweb':["las instalaciones de la piscina","https://www.piscinabenicassim.es/instalaciones.php"],
@@ -442,6 +448,13 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### El paseo del Jutge Manuel Gual y el patio de Marabrasa',
+  '',
+  '- **Del portal 2 al 4.** La banda de color turquesa de '+source('snap-web')+' ocupa el bajo junto a la clínica de '+source('urko-web')+'. El '+source('c/snap-school-of-languages')+' y la '+source('mapa-snap')+' coinciden en el 2. La escuela publica el 3, que se conserva como búsqueda. Las vistas 740 a 744 sitúan las puertas a uno y otro lado del naranjo.',
+  '- **Los dos locales del 4.** La fachada del '+source('cem-web')+' gira hacia Bodolz. Los tres ventanales de la recta quedan a la derecha de la entrada, como se aprecia en las vistas 748 a 751. Las bandas de palmeras, las baldosas del paseo y los paneles de color de la acera opuesta siguen las vistas 745 a 747 y 755.',
+  '- **La puerta de la bodega.** El acceso de '+source('c/bodegas-y-destilerias-carmelitano')+' se centra en el cuerpo de tres balcones frente al paseo. Las vistas 759 a 765 enseñan la tapia, las dos araucarias, las naves laterales y el tramo ciclista junto a la academia. La altura del remate y el interior del jardín son aproximaciones.',
+  '- **La esquina de Castelló.** '+source('marabrasa-web')+' publica la dirección de la avenida. El acceso al patio queda en diagonal hacia el cruce con Estadi, que figura como Camp de Farja en el mapa del juego. Las vistas 752 a 754 y 756 a 758 guían el cierre de ladrillo, la puerta y los olivos. El reparto de mesas, las medidas de las pérgolas y las alturas se han estimado a partir de las vistas y de la '+source('marabrasa-aerea')+'.',
+  '',
   '### Las dos entradas de Torre Sant Vicent y Mossén Elíes',
   '',
   '- **El patio del 41.** La '+source('piscina41')+' incluye piscina, gimnasio y bar. La cafetería da a la calle y la entrada de la piscina queda en el lateral derecho del patio. Las vistas 728 a 732 guían las palmeras, los vinilos de '+source('piscinaweb')+' y las letras sobre ladrillo. Las mesas de '+source('mapa-barpiscina')+' dan a las pistas. Se mantiene la búsqueda de '+source('o/n9116784896')+' y su enlace. No se ha podido confirmar un segundo café en esa esquina.',

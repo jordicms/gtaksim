@@ -6,7 +6,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 
 | Calle o plaza | Frentes | Longitud (m) | Locales | Placas |
 |---|---:|---:|---:|---:|
-| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 53 | 379 | 38 | 3 |
+| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 54 | 395 | 39 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
 | [Carrer Albéniz](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-albeniz) | 11 | 96 | 3 | 1 |
 | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
@@ -64,6 +64,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Desert](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-desert) | 31 | 196 | 6 | 2 |
 | [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 35 | 209 | 10 | 2 |
 | [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 3 | 2 |
+| [Carrer del Jutge Manuel Gual](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-jutge-manuel-gual) | 14 | 78 | 4 | 1 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 5 | 2 |
 | [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 15 | 160 | 5 | 1 |
 | [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 2 |
@@ -76,4 +77,4 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 5 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
-| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 13 | 158 | 0 | 2 |
+| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 15 | 225 | 1 | 2 |

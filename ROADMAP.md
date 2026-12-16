@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 71 calles y plazas, [542 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 72 calles y plazas, [542 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua, arena y [materiales fotográficos](MATERIALES.md). | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 517 fachadas hechas a medida y 23 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 521 fachadas hechas a medida y 19 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
 1. **Les Torres y la salida hacia Castelló.** Contrastar las dos caras de las manzanas y la continuidad de sus soportales, portales y persianas.
 2. **Talleres y naves.** Seguir los accesos del polígono, distinguir las fachadas públicas de las puertas de servicio y revisar el espacio para maniobrar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 51 · Jutge Manuel Gual, Carmelitano y Marabrasa · 16 de diciembre de 2026
+
+- [Las dos calzadas, la bodega y el restaurante](README.md#jutge-manuel-gual-y-el-patio-de-marabrasa) suman 18 vistas. La guía reúne 1.119 destinos y **Brisa-Gual.html** recoge 22 comparaciones, cuatro en Eco.
+- [Vistas 740 a 765](COMERCIOS.md#vistas-de-calle) para la mediana, los comercios junto a los portales 2 y 4, la tapia del 45 y la puerta del 12 de Bodolz. Las dos aceras de Gual sustituyen dos fachadas de reutilización automática por sus alzados de calle.
+- Las ventanas y los paneles de color se mantienen a distancia. Las cubiertas de las dos casas comparten la textura de teja y el mapa de normales. La tapia utiliza las juntas de ladrillo de Ferrocarril.
+- Se puede atravesar el paseo, acceder a ambas cancelas de la terraza, entrar al patio de la bodega y salir de las ocho plazas entre coches con ambas físicas. El buscador admite Mara Brasa y Marabrasa.
 
 ## Iteración 50 · La piscina, el pabellón y Mossén Elíes · 16 de diciembre de 2026
 

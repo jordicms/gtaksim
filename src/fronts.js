@@ -1,4 +1,5 @@
 import {buildingIndex,dist,segment} from './geo.js'
+import {screenPane,screenTrim} from './gualHomes.js'
 import {homeTrim,homeTile} from './rowHomes.js'
 import {seatingDepth,steppedSeats} from './shopStands.js'
 import {centreBalcony} from './centreShops.js'
@@ -9,7 +10,7 @@ import {dolorsBalcony} from './dolorsShops.js'
 import {upperTrim} from './musicShops.js'
 import {shopTrim,storefront,upperPanel} from './shopPanes.js'
 import {special} from './visits.js'
-import {civicBlock,suspended} from './civic.js'
+import {civicBlock,suspended,openCourt} from './civic.js'
 import {atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlates} from './streets.js'
 
 // Use the actual facing edges. A centre point alone would also decorate
@@ -19,7 +20,7 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
  const result=new Map(),sites=[]
  for(const b of map.buildings){
    const {p}=b,[x,z]=p[0]
-   if(x< -1620||x> -600||z< -1160||z>410||special(b)||civicBlock(b)||suspended(b))continue
+   if(x< -1620||x> -600||z< -1160||z>452||special(b)||civicBlock(b)||suspended(b)||openCourt(b))continue
    const edges={}
    for(let i=0;i<p.length;i++){
      const a=p[i],end=p[(i+1)%p.length],length=dist(a,end)
@@ -170,6 +171,15 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
    // A projecting oriel and the repeating window strips use the same
    // artwork at street level and in the distant representation.
+   // A central entrance and two wings share one surveyed edge. Keep
+   // the windows above each door tied to its exact bounds on the wall.
+   if(floor&&front.stores?.[0]?.gallery!=null){
+     for(const store of front.stores){
+       const local=(u,y,z)=>point((store.left+u*(store.right-store.left))/length,y,z)
+       upperPanel(retail,local,store.gallery,y,h,store.count,.068)
+     }
+     continue
+   }
    if(floor&&front.gallery){
      const n=front.gallery.length===1?1:Math.max(1,Math.round(length/5.48))
      const offset=front.galleryDepth??(front.gallery.length===1?.434:.065)
@@ -210,6 +220,10 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      if(!floor&&plinth&&front.sills){
        const low=bottom-3
        plinth.quad(point(j/bays,low),point((j+1)/bays,low),point((j+1)/bays,startY),point(j/bays,startY),'#d0bfa3')
+     }
+     if(front.module?.type==='screens'&&plinth){
+       screenPane(plinth,point,front,floor,j,startY,h)
+       continue
      }
      surface.quad(point(j/bays,startY),point((j+1)/bays,startY),point((j+1)/bays,h),point(j/bays,h),
        id<4||id>=8&&id<11||id>=12?tint:'#ffffff')
@@ -262,6 +276,7 @@ export function joinery(writer,front,a,b,base,h){
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
  if(front.shutters)return garageTrim(slab,front,length,base,h/levels,bays)
+ if(front.module?.type==='screens')return screenTrim(slab,front,length,h)
  if(front.module)return homeTrim(slab,front,length,base,h,upper)
  const hotel=['clay','balear','dune'].includes(front.house)
  const mint=front.house==='mint'

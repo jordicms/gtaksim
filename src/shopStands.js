@@ -11,6 +11,9 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,20870,21464])
 const runs=new Map([
+ // The school window, dental practice and entrances 2 and 4 are
+ // continuous across the short cadastral segments below the balconies.
+ [17433,[79,62,63,66,67,70,72]],
  [20858,[11,6,11]],[20870,[8,4,8]],
  // The paired premises at Desert 2 share a straight ground floor.
  // On the service lane the display wraps around the corner of the pool shop.

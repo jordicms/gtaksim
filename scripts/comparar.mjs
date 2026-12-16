@@ -4,6 +4,30 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ gual:{title:"Jutge Manuel Gual y Marabrasa",views:[
+  ["el-paseo-del-jutge","Dos hileras de palmeras siguen la pendiente hasta la avenida de Castelló."],
+  ["las-dos-calzadas","Las dos señales en la desembocadura de las calzadas."],
+  ["los-balcones-de-gual","Ladrillo marfil, miradores en gris y barandillas de vidrio delante de los pisos."],
+  ["local-snap","Cuatro figuras en los estores de Snap con la puerta en el centro."],
+  ["local-clinica-urko-tarrega","La entrada de la clínica a la izquierda de la luna impresa."],
+  ["las-emes-azules","Tres ventanas con la misma eme entre dos naranjos."],
+  ["la-curva-de-la-academia","La puerta de la academia gira hacia Bodolz."],
+  ["las-persianas-de-colores","La misma guía de persianas alterna paneles rojos y amarillos."],
+  ["frente-al-carmelitano","Los dos árboles, la verja y el cuerpo central de la bodega."],
+  ["la-verja-de-bodolz","El paso ciclista y el aparcabicis junto a la tapia."],
+  ["los-tres-balcones","Tres balcones sobre la puerta de madera del 12 de Bodolz."],
+  ["los-olivos-del-45","Olivos y banco en el paseo de la avenida."],
+  ["la-cancela-de-esparto","Dos pasos abiertos flanquean los discos de la cancela."],
+  ["la-tapia-de-estadi","Los postes de ladrillo bajo la cubierta de teja."],
+  ["el-patio-de-marabrasa","La terraza deja el acceso a la casa libre entre las mesas."],
+  ["local-mara-brasa","Puerta y enrejado de Marabrasa en la pared que da al patio."],
+  ["entre-las-mesas-del-45","Detalle de los faroles de mimbre y las mesas bajo el toldo."],
+  ["una-cena-en-el-patio","Luz sobre las celosías en el segundo turno de cenas."],
+  ["urko-y-la-escuela","Los dos escaparates vecinos y el portal del 4 en Eco.",true],
+  ["local-centro-educativo-mediterraneo","Las letras se leen en la curva de la academia en Eco.",true],
+  ["local-carmelitano","El eje de la puerta, el arco y las dos alas del patio en Eco.",true],
+  ["noche-entre-palmeras","El paseo de noche en Eco.",true]
+ ]},
  piscina:{title:"La piscina y el pabellón",views:[
   ["las-palmeras-del-41","Desde el carril bici, la entrada lateral del 41 y las palmeras."],
   ["los-tres-vinilos","Vinilos del vidrio, cada uno en su propio paño."],

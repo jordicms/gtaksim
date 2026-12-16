@@ -22,7 +22,7 @@ export function profileTrim(store,block,width,h){
  const [back,,,stone]=store.palette
  const blockAt=(c,u,y,z,w,t,d,roll=0,tilt=0)=>block(c,(u/512-.5)*width,(1-y/256)*h,z,w/512*width,t/256*h,d,tilt,roll)
  const white='#f9f2df',iron='#3a3632',gold='#c6a066'
- const front=id==='veintiseis'?'#ca887a':id==='la-taverna'?'#f7f3e8':id==='carmelitano'?'#e5d7b4':stone
+ const front=id==='veintiseis'?'#ca887a':id==='la-taverna'?'#f7f3e8':stone
  block(front,0,h*.5,.014,width-.006,h,.055)
  const post=(x,y)=>{
    blockAt(iron,x,y,.245,2,12,.442)
@@ -149,14 +149,6 @@ export function profileTrim(store,block,width,h){
    for(const x of [295,443])blockAt('#887349',x,150,.091,6,206,.076)
    blockAt('#312a24',252,18,.108,481,6,.136)
    blockAt('#463c32',257,23,.148,66,8,.182)
- }else if(id==='carmelitano'){
-   for(const x of [20,137,374,494]){
-     blockAt('#b76f50',x,160,.12,18,194,.214)
-     blockAt(white,x,61,.132,22,9,.29)
-     for(let k=0;k<15;k++)blockAt('#d8aa88',x,77+k*12,.231,18,1.6,.02)
-   }
-   for(const x of [168,344])blockAt('#ecdab7',x,179,.102,10,151,.112)
-   blockAt(iron,256,181,.103,2,146,.104)
  }else if(id==='la-vina'){
    for(const x of [8,449])blockAt(back,x,148,.105,9,203,.13)
    // Barrel in front of the wine display.
