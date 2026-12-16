@@ -19,6 +19,7 @@ import {pinarDoors,approachPinar} from '../src/pinarlandia.js'
 import {nordDoors,approachNord} from '../src/nord.js'
 import {plazaDoors,approachPlaza} from '../src/plaza.js'
 import {ribaltaDoors,approachRibalta} from '../src/ribalta.js'
+import {salinesWalks} from '../src/salines.js'
 import {lodgings,approachHotel} from '../src/lodgings.js'
 import {tieredDoors as arcadeDoors} from '../src/arcades.js'
 import {stalls,terraceSigns,tablePoints,shopMap,steppedSeats} from '../src/shopStands.js'
@@ -385,7 +386,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -423,7 +424,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -481,7 +482,7 @@ export function shopWalks(map,items){
        item.id==='merca-benisol'?offset(eurosol.market,4.846,1.117).slice(0,2):
        item.id==='villalmar'?offset(eurosol.villalmar,-1.67,8.52).slice(0,2):
        item.id==='belumar'?offset(eurosol.belumar,-1.34,.3).slice(0,2):
-       item.id==='boca-pez'?offset(eurosol.bocaPez,-5.8,-.52).slice(0,2):arcadeDoors.get(item.id)??approachBayer(item.id)??approachTomas(item.id)??approachPinar(item.id)??approachNord(item.id)??approachPlaza(item.id)??approachRibalta(item.id)??approachHotel(item.id)
+       item.id==='boca-pez'?offset(eurosol.bocaPez,-5.8,-.52).slice(0,2):salinesWalks[item.id]??arcadeDoors.get(item.id)??approachBayer(item.id)??approachTomas(item.id)??approachPinar(item.id)??approachNord(item.id)??approachPlaza(item.id)??approachRibalta(item.id)??approachHotel(item.id)
      const view=fixed?{walk:pair(fixed),look:yaw(fixed,p),score:0,margin:1}:onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
      if(!view){unplaced.push(item);continue}
      const {walk}=view

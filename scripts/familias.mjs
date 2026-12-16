@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {buildingIndex,dist,segment,elevation} from '../src/geo.js'
+import {salinesHomes} from '../src/salines.js'
 import {retailBlocks} from '../src/shops.js'
 import {roofFrame,worldPoint,planSignature} from '../src/roofPlan.js'
 import {poolIndex} from '../src/pools.js'
@@ -284,7 +285,9 @@ function encode({ref,row},buildings,pool){
 
 export function collections(map,survey){
  const roof=survey?.signature===planSignature(map.buildings)?survey.rows:[]
- const {fronts,buildings}=retailBlocks(map),refs=models(fronts,buildings)
+ const {fronts,buildings}=retailBlocks(map)
+ salinesHomes(buildings,fronts)
+ const refs=models(fronts,buildings)
  const street=streets(map.roads),solid=buildingIndex(buildings),height=elevation(map)
  // A lower wing attached to a taller dwelling is usually its garage,
  // porch or stairwell. Keep it with the original building.

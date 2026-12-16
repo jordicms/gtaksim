@@ -86,6 +86,7 @@ export function homeTile(front,j,floor=0){
    case 'quevedo':return door?29:34+open%2
    case 'millars':return open?42:43
    case 'serrano':return door?40+open%2:32+open%2
+   case 'salines':return door?42:34+open%2
    case 'querol':return door?43:28
  }
  return null
@@ -190,10 +191,35 @@ function gardenTrim(slab,front,length,level,h){
    }
  }
  const chimney=type==='comin'||type==='colom'||type==='serrano'||type==='benlliure'
- if(chimney){
+ if(chimney||type==='salines'){
    const w=type==='colom'?.64:.43,u=length*.37
    slab(pale,u,h+.261,-.92,w,.84,.529)
    slab(type==='colom'?'#3e4246':iron,u,h+.724,-.92,w+.081,.165,.586)
+ }
+ if(type==='salines'){
+   const sand='#f6d693',w=length-.033
+   eaves(h,.398,true)
+   // Exposed brick, square white windows behind the balustrade and
+   // alternate blind heights. The short awning is shared by the two bays.
+   for(let i=0;i<2;i++){
+     const x=length*(i?-.25:.25),width=wb*.672
+     const drop=[.16,.47,1.04,1.39][(seed+i*3)%4]
+     slab(pale,x,level*1.521,.072,width+.114,1.698,.095)
+     slab('#48616a',x,level*1.531,.12,width,1.52,.04)
+     slab(pale,x,level*1.531,.144,.069,1.52,.043)
+     slab('#e9e9df',x,level*1.531+.76-drop/2,.175,width+.035,drop,.048)
+     for(let j=0;j<drop-.09;j+=.165)slab('#bebfb3',x,level*1.531+.72-j,.201,width,.016,.018)
+     slab(pale,x,level*1.282,.162,width+.221,.084,.257)
+   }
+   for(let y of [.931,1.059])slab(pale,0,level+y,deep,w,.046,.048)
+   for(let j=0;j<=4;j++)slab(pale,w*(j/4-.5),level+.911,deep,.028,.328,.04)
+   slab(clay,0,level-.241,.523,w,.122,1.14,.24)
+   slab(sand,0,level-.018,deep/2,w,.29,deep)
+   slab(sand,0,level+.377,deep,w,.754,.125)
+   slab(pale,0,level+.768,deep,w,.081,.177)
+   for(let k of [-1,1])slab(sand,k*(w/2-.078),level+.389,deep/2,.143,.778,deep)
+   if(seed%4)shade(0,w-.239,h-.349,seed%2?'#e1b580':'#a5ada6')
+   return
  }
  if(type==='colom'){
    slab('#dddcd8',0,level-.143,.062,length,.286,.123)

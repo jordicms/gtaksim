@@ -94,13 +94,13 @@ function fountain({batch,height,plants,scene,breezes},{p,w,d}){
 
 // The purple chute uses the same slope and handrails as Les Corts.
 // Add the low stair, the cheeks and the landing visible from the street.
-function play(local,{p,type}){
+export function play(local,{p,type},chuteColor=plum){
  const b=(...args)=>local(p,box,...args)
  const t=(...args)=>local(p,tube,...args)
  const s=(...args)=>local(p,ball,...args)
  if(type==='slide'){
    const chute=(p,g,c,u,v,h,w,y,d,turn=0,...rest)=>local(p,g,c,.553-u,-v,h,w,y,d,PI+turn,...rest)
-   playground({local:chute},p,'slide',{chute:plum,rail:'#753775'})
+   playground({local:chute},p,'slide',{chute:chuteColor,rail:'#753775'})
    b(iron,-1.035,0,1.674,.962,.107,.89)
    for(let j=0;j<6;j++)b('#938970',-2.03+.134*j,0,.187+j*.266,.197,.082,.828)
    for(let k of pair){
@@ -165,6 +165,19 @@ function tiles({strip,paving},items){
    band(x-w/2-.186,x+w/2+.186,z-d/2-.174,z+d/2+.174,'#706c68',.046)
 }
 
+export function planeTree(add,stamp,plants,z,ground=0){
+ const b=(...args)=>add(box,...args)
+ const t=(...args)=>add(tube,...args)
+ add(stamp,0xffffff,0,0,.011,4.48,1,4.48)
+ b('#817361',0,0,ground-.019,1.34,.067,1.34)
+ t('#93846d',0,0,1.643,.181,3.376,.181)
+ for(let j=0;j<6;j++){
+   const turn=j*2.39+z,dx=Math.sin(turn),dz=Math.cos(turn),h=2.93+(j%3)*.51
+   t(j%2?'#b1a38b':'#9f9981',dx*.42,dz*.42,h,.081,2.189,.081,turn,.622)
+   add(plants.Seto,j%3?'#a4bb8e':'#c6cb96',1.25*dx,1.25*dz,h+1.57,3.49,2.91,3.36,turn)
+ }
+}
+
 export function estacioView(view,items){
  const {batch,height,plants,props,stamp,lights}=view
  tiles(view,items)
@@ -192,14 +205,7 @@ export function estacioView(view,items){
      continue
    }
    if(type==='plane'){
-     add(stamp,0xffffff,0,0,.011,4.48,1,4.48)
-     b('#817361',0,0,-.019,1.34,.067,1.34)
-     t('#93846d',0,0,1.643,.181,3.376,.181)
-     for(let j=0;j<6;j++){
-       const turn=j*2.39+z,dx=Math.sin(turn),dz=Math.cos(turn),h=2.93+(j%3)*.51
-       t(j%2?'#b1a38b':'#9f9981',dx*.42,dz*.42,h,.081,2.189,.081,turn,.622)
-       add(plants.Seto,j%3?'#a4bb8e':'#c6cb96',1.25*dx,1.25*dz,h+1.57,3.49,2.91,3.36,turn)
-     }
+     planeTree(add,stamp,plants,z)
      continue
    }
    if(type==='lamp'){

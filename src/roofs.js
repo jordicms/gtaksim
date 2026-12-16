@@ -38,6 +38,25 @@ function access(surface,frame,top,key,far){
    surface.quad(a[i],a[j],b[j],b[i],'#fff4dd')
  }
 }
+// Use the four actual corners, including on cadastral volumes whose
+// eaves have been split into multiple edges. Coarse and near meshes
+// keep the same ridge. Only the near mesh carries the narrow fascia.
+function gabled(surface,p,top,tri,{gable,body,roof},far){
+ const [a,b,c,d,lift]=gable
+ const peak=(i,j)=>[(p[i][0]+p[j][0])/2,top+lift,(p[i][1]+p[j][1])/2]
+ const u=peak(a,b),v=peak(c,d)
+ const e=at(p[a],top),f=at(p[b],top),g=at(p[c],top),h=at(p[d],top)
+ tri(e,u,v);tri(e,v,h);tri(f,g,v);tri(f,v,u)
+ for(const [x,y,t] of [[e,f,u],[g,h,v]]){
+   surface.tri(x,t,y,body,zero)
+   if(far)continue
+   const angle=Math.atan2(y[2]-x[2],y[0]-x[0])
+   const trim=q=>[q[0]+Math.sin(angle)*.04,q[1],q[2]-Math.cos(angle)*.04]
+   const below=q=>[q[0],q[1]-.14,q[2]]
+   const end=trim(t)
+   for(const pt of [trim(x),trim(y)])surface.quad(below(pt),pt,end,below(end),roof,0,0)
+ }
+}
 function pitched(p,frame,top,tri){
  const {w,d}=frame
  const lift=Math.min(2,d*.164),run=Math.min(w*.41,d*.46)
@@ -65,9 +84,10 @@ export function covering(surface,block,preferred,fallback,far){
  const {p,holes=[],h,base,overhang,roofRecord=0}=block
  const top=h+base,frame=roofFrame(p),rings=[p,...holes]
  const key=overhang?0:roofRecord
+ const gable=block.hotel?.gable
  const hip=!!(key&134217728)&&p.length===4&&!holes.length
  const shade=preferred??roofPalette[key&31]??fallback
- const uv=far?null:photo(frame,key,shade,hip)
+ const uv=far?null:photo(frame,key,shade,hip||!!gable)
  // Earcut returns CCW in XZ. That normal points down in the 3D world,
  // which pushes the shadow query inside the roof even with DoubleSide.
  const tri=(a,b,c)=>{
@@ -76,6 +96,7 @@ export function covering(surface,block,preferred,fallback,far){
    if(turn>0)[b,c]=[c,b]
    surface.tri(a,b,c,shade,far?zero:[uv(a),uv(b),uv(c)])
  }
+ if(gable)return gabled(surface,p,top,tri,block.hotel,far)
  if(hip){
    pitched(p,frame,top,tri)
    return

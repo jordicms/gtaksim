@@ -4,6 +4,27 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ salines:{title:"Salines de Santa Pola",views:[
+  ["el-portillo-y-la-buganvilla","Los portillos impares, cada uno a su distancia del siguiente."],
+  ["los-toldos-de-salines","Balcones y chimeneas de los números pares, con las persianas a distintas alturas."],
+  ["entre-dos-hileras","El mismo módulo de vivienda a ambos lados de la calzada.",true],
+  ["el-final-de-la-galeria","La galería desde la peluquería y el espejo."],
+  ["local-vivis","El letrero bicolor de Vivi’s y el acceso de madera del final."],
+  ["local-maros-estilistas","El salón y la entrada de Maros en el retranqueo."],
+  ["dos-persianas","El bajo de Miguel Gimeno entre la peluquería y el bar."],
+  ["la-lona-de-santa-pola","La terraza cerrada del Santa Pola y sus cuatro paños."],
+  ["local-mundo-mascota","Pet Center en el local dos, todavía localizable por Mundo Mascota."],
+  ["la-esquina-turquesa","La Tendeta desde la esquina de la Gran Avinguda.",true],
+  ["el-tobogan-azul","Caminos, tobogán y bancos en el parque frente a la galería."],
+  ["tres-banderas","El paso pintado y la caseta amarilla del Camping Gran Avenida."],
+  ["el-bar-del-camping","El porche del bar con los pilares verdes y el toldo rayado."],
+  ["el-siete-de-bailen","La tapia de hiedra y la puerta del siete de Bailén."],
+  ["dos-hastiales-de-madera","Las dos alturas de madera desde la acera opuesta."],
+  ["local-la-cabana","La entrada entre las hojas del cancel de La Cabaña."],
+  ["el-paso-a-la-barra","El acceso peatonal por el seto hasta La Terracita."],
+  ["las-verjas-del-tauro","La entrada del Tauro y los dos carteles junto al seto."],
+  ["local-camping-tauro","La oficina bajo el emparrado, con las caravanas al fondo."]
+ ]},
  creus:{title:"Les Creus, Mossèn Oliver y Trinquet",views:[
   ["el-mirador-del-trece","La caja de madera vuela sobre la puerta de la cristalería. El pasamanos de la casa amarilla continúa en el balcón de al lado."],
   ["local-cristaleria-el-canario","Dos paños de ventanas y cuarterones distinguen el número trece incluso con el detalle en Eco.",true],

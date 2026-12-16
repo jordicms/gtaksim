@@ -11,6 +11,8 @@ import {caminsPanels,caminsTrim,caminsBalcony} from './caminsShops.js'
 import {sanguesaPanels,sanguesaTrim,sanguesaBalcony} from './sanguesaShops.js'
 import {creusPanels,creusTrim,creusBalcony} from './creusShops.js'
 import {trinquetPanels,trinquetTrim,trinquetBalcony} from './trinquetShops.js'
+import {salinesPanels,salinesTrim} from './salinesShops.js'
+import {campingsPanels,campingsTrim} from './campingsShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 
@@ -32,6 +34,8 @@ export const centrePanels={
  ...sanguesaPanels,
  ...creusPanels,
  ...trinquetPanels,
+ ...salinesPanels,
+ ...campingsPanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
  'kilkenny-centro-de-ingles':english,'querol-blind':shutters,'querol-garage':shutters,
@@ -438,6 +442,8 @@ export function centreTrim(store,b,depth,width,height){
  if(Object.hasOwn(sanguesaPanels,id))return sanguesaTrim(id,b,depth,width,height)
  if(Object.hasOwn(creusPanels,id))return creusTrim(id,b,depth,width,height)
  if(Object.hasOwn(trinquetPanels,id))return trinquetTrim(id,b,depth,width,height)
+ if(Object.hasOwn(salinesPanels,id))return salinesTrim(id,b,depth,width,height)
+ if(Object.hasOwn(campingsPanels,id))return campingsTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)
  const flag=(x,y,color,edge=iron,span=.58)=>{

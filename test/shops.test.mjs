@@ -97,7 +97,7 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','ujibike',...Object.values(centreSides),...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut'].sort())
+ assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','kushala','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','ujibike',...Object.values(centreSides),...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut','camping-gran-avenida','camping-tauro','la-cabana'].sort())
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{

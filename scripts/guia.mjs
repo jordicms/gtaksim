@@ -20,6 +20,7 @@ const cars=fleet.map(({id,name,kind,note,limit},i)=>{
 const albums=[]
 for(const [file,title] of [
  ['Brisa-Aeroclub.html','De la Ratlla a la cabina'],
+ ['Brisa-Salines.html','Salines de Santa Pola'],
  ['Brisa-Creus.html','Les Creus y la guitarra'],
  ['Brisa-Paso.html','El paso de Les Oliveres'],
  ['Brisa-Oliveres.html','Les Oliveres y Quatre Camins'],

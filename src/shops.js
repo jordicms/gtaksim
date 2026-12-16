@@ -64,7 +64,34 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='papeleria-vallejo'){
+   if(row.id==='la-tendeta-de-alejandra'){
+     wing(10453,34,'tendeta-364')
+     wing(10453,31,'tendeta-door')
+   }else if(row.id==='mundo-mascota'){
+     wing(10459,3,'pet-door')
+     wing(10459,4,'pet-letters')
+   }else if(row.id==='santa-pola'){
+     wing(10453,21,'pola-door')
+   }else if(row.id==='clinica-miguel-gimeno'){
+     wing(10453,16,'gimeno-door')
+   }else if(row.id==='maros-estilistas'){
+     wing(10453,11,'maros-door')
+   }else if(row.id==='camping-gran-avenida'){
+     wing(13285,0,'recepcion-lateral')
+     wing(13284,1,'avenida-bar')
+     wing(13284,2,'avenida-porche')
+     wing(13284,3,'avenida-bar')
+     wing(13284,4,'avenida-puerta')
+   }else if(row.id==='agemar'){
+     wing(11246,3,'bailen-veranda')
+   }else if(row.id==='la-cabana'){
+     wing(12750,1,'cabana-grille')
+     wing(12752,0,'cabana-menu')
+     wing(12752,2,'cabana-grille')
+   }else if(row.id==='camping-tauro'){
+     wing(11942,0,'tauro-glass')
+     wing(11942,2,'tauro-glass')
+   }else if(row.id==='papeleria-vallejo'){
      infill('taina-corner',0,7.27)
      infill('trinquet-3',7.27,row.wall[3])
    }else if(row.id==='latelier-de-clara'){

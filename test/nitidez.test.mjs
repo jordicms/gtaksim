@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import shops from '../data/locales.json' with {type:'json'}
 import {displayProfile,adaptiveScale,preferredResolution,resolutionKey} from '../src/resolution.js'
 import {shopPositions,nearby,paintQueue,slots} from '../src/shopFocus.js'
-import {artwork,elevations,gallerySize,elevationTile,atlasSize,catalogueStyles,signTile} from '../src/shopStyle.js'
+import {thumbnailLayout,artwork,elevations,gallerySize,elevationTile,atlasSize,catalogueStyles,signTile} from '../src/shopStyle.js'
 
 const mobile={width:844,height:390,mobile:true,dpr:3,high:false}
 const profile=options=>displayProfile({...mobile,...options})
@@ -97,6 +97,17 @@ test('cada alzado y lateral tiene destino y una miniatura sin solapes',()=>{
    assert.equal(i,sign.slot)
    const [x,y,w,h]=signTile(i)
    assert.ok(x+w<=size[0]&&y+h<=size[1])
+ }
+})
+test('la galería aprovecha la última fila sin desbordar la textura en Alta ni en Eco',()=>{
+ for(const [n,size] of [[627,112],[648,112],[649,108],[666,108],[667,104],[741,104],[742,100],[801,96]]){
+   const [side,c,r]=thumbnailLayout(n)
+   assert.equal(side,size)
+   assert.ok(c*r>=n&&(r-1)*c<n)
+   for(const scale of [1,.75]){
+     assert.ok(Number.isInteger(side*scale))
+     assert.ok(2*side*c*scale<=4096&&side*r*scale<=4096)
+   }
  }
 })
 test('un viaje entre tiendas solo repinta las capas ausentes y conserva las compartidas',()=>{

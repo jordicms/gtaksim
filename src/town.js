@@ -1,3 +1,4 @@
+import {salinesPlan} from './salines.js'
 import {estacioPlan} from './estacio.js'
 import {buildingIndex,dist,segment,rect} from './geo.js'
 import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz,byCubells,byDesert,byTarrega,byCamins,bySanguesa,byOliveres} from './streets.js'
@@ -319,5 +320,5 @@ export function townPlan(map,obstacles,parked){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- return {fixtures,streets,estacio:estacioPlan(map,obstacles)}
+ return {fixtures,streets,estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

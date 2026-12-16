@@ -177,7 +177,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(hotel){
      block.hotel=hotel
-     block.h=Math.max(h,hotel.minimum||0)
+     block.h=Math.min(hotel.maximum??Infinity,Math.max(h,hotel.minimum||0))
      if(hotel.band==null||b.levels===1)block.civic=hotel.body
    }
    const civic=arcade||upper?'#fcf5e8':civicBlock(b)
@@ -192,7 +192,7 @@ export function recipe(group,cx,cz,height,edge,survey){
        block.fronts[i]=f
        if(f.module){
          // Continue the same finish around the sides at every distance.
-         const band=f.module.type?4:f.module.terracotta?8:f.house==='brick'?11:f.module.light?4:9
+         const band=f.module.type==='salines'?11:f.module.type?4:f.module.terracotta?8:f.house==='brick'?11:f.module.light?4:9
          block.home={tint:f.tint,band}
        }
        if(f.style==='school')continue

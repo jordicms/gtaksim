@@ -79,6 +79,7 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'santa-pola':[466,2.52,.76,.76,424,3,78,78],
  'papeleria-vallejo':[484,2.52,.403,.72,475,3,33,51],
  'cristaleria-el-canario':[19,2.54,.728,.503,5,8,66,42],
  'azahar-1991':[478,2.42,.639,.614,205,20,50,73],
@@ -118,7 +119,7 @@ function projectingSign(surface,point,length,store,v,tile,size){
  const x=store.left+v.width*u/512,y=v.bottom+h,z=reach-width
  const [a,b,W,H]=tile
  const rect=[a+left*W/512,b+top*H/256,w*W/512,d*H/256,1]
- if(store.id==='acm-nails')return roundSign(surface,point,length,x,y,z,width,height,rect)
+ if(store.id==='acm-nails'||store.id==='santa-pola')return roundSign(surface,point,length,x,y,z,width,height,rect)
  const pos=(k,t,outer)=>point((x+k*.041)/length,y+t*height*.5,outer?reach:Math.max(.092,z))
  for(const k of [-1,1]){
    const outer=k>0

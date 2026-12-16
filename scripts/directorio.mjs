@@ -3,6 +3,14 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-vivis':["Ficha de Vivi’s","https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Panader%C3%ADa%20Vivi's%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'mapa-lom':["Ficha del estudio","https://www.google.com/maps/search/?api=1&query=L'Om%20estudio%20de%20dise%C3%B1o%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'tienda364':["La Tendeta de Alejandra","https://latendetadealejandra.es/"],
+ 'pet-turismo':["Directorio municipal de veterinarios","https://turismo.benicassim.es/servicios/servicios-esenciales/veterinarios/"],
+ 'pet-local':["Pet Center Veterinaria","https://petcenterveterinaria.es/"],
+ 'lom-local':["Directorio municipal de interiorismo","https://comercio.benicassim.es/cat/decoracion-e-interiorismo-h/"],
+ 'gimeno364':["Clínica Miguel Gimeno","https://clinicamiguelgimeno.es/"],
+ 'terracita295':["El restaurante del Tauro","https://campingtauro.com/la-terracita/"],
  'jardines-estacio':["Catálogo municipal de jardines, p. 15","https://ayto.benicassim.es/wp-content/uploads/2021/12/catalogo_jardines_de_benicassim.pdf#page=15"],
  'guitarra-estacio':["Fuente de la Guitarra, punto de OpenStreetMap","https://mapcarta.com/N1817382228"],
  'mapa-atelier':["L’Atelier de Clara, taller de arte","https://www.google.com/maps/search/?api=1&query=L'Atelier%20de%20Clara%20Benic%C3%A0ssim%20Castell%C3%B3n"],
@@ -417,6 +425,13 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Salines de Santa Pola y Gran Avinguda',
+  '',
+  '- **Del 364 a la galería.** El rótulo de '+source('tienda364')+' vuelve por la esquina de la Gran Avinguda hacia Salines de Santa Pola. El '+source('pet-turismo')+' sitúa a '+source('pet-local')+' en el local 2, donde aún aparece Mundo Mascota en otra ficha. Se conserva el nombre antiguo para buscarlo. Las vistas 669 a 676 permiten seguir las cristaleras hasta la terraza del bar Santa Pola.',
+  '- **Del bar a la esquina de Portofino.** La '+source('gimeno364')+' da el número 364 de la avenida. La firma de la cristalera se ve desde Salines. Siguen Maros y '+source('mapa-vivis')+'. Las vistas 665 a 668, 672 y 677 a 680 incluyen la antigua parafarmacia y Lápiz y Papel. El '+source('lom-local')+' y la '+source('mapa-lom')+' remiten a esta misma zona. Hay una puerta de madera al extremo del local 6, pero no se distingue el rótulo de L’Om. Es una ubicación aproximada.',
+  '- **Las dos aceras.** La numeración se apoya en los portales del Catastro. Las vistas 663 y 664 y 697 a 702 muestran cómo se repiten los muros claros y las vallas blancas, los balcones con toldo y la teja sobre el ladrillo. Frente al bar se ven el tobogán, los setos y los bancos.',
+  '- **Avenida y Bailén.** Las vistas 681 a 683 y 696 muestran la recepción amarilla, las banderas y el porche del Camping Gran Avenida. En las vistas 684 a 687 de Bailén no se aprecia una oficina rotulada en el número 7 que figura en la ficha de '+source('c/agemarinmobiliaria')+'. El acceso es aproximado y mantiene el aspecto de una vivienda. En las vistas 688 a 695 se distinguen los dos hastiales de La Cabaña, el menú junto al paso de '+source('terracita295')+' y las dos verjas azules del Camping Tauro.',
+  '',
   '### Les Creus, Mossèn Oliver y Trinquet',
   '',
   '- **Les Creus, 2 y 6.** La ficha municipal de '+source('c/caliu')+' indica 1B. La foto exterior de '+source('mapa-caliu')+' de marzo de 2026 muestra dos capotas blancas, una puerta de vidrio, un olivo y el rótulo de '+source('caliu2')+' a pie de calle. Las dos vitrinas, las flores y la placa turquesa de '+source('mapa-azahar')+' se basan en sus fotografías de mayo de 2023. La vista 644 orienta el tramo desde Sant Tomàs.',

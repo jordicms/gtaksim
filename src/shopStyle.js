@@ -144,7 +144,21 @@ const creusStyles={
  'azahar-1991':['mar','none','serif','white'],
  'nou-casino':['botella','none','caps','stone'],
 }
-export const centreShops=[...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const salinesStyles={
+ 'la-tendeta-de-alejandra':['mar','none','sans','white'],
+ 'mundo-mascota':['azul','none','caps','white'],
+ 'santa-pola':['mar','none','serif','white'],
+ 'clinica-miguel-gimeno':['cobre','none','serif','white'],
+ 'maros-estilistas':['granate','none','lower','white'],
+ 'vivis':['tinto','none','serif','white'],
+ 'lom':['cafe','none','sans','white'],
+ 'camping-gran-avenida':['verde','none','caps','white'],
+ 'agemar':['blanco','none','sans','white'],
+ 'la-cabana':['cafe','none','serif','sand'],
+ 'la-terracita':['marfil','none','serif','white'],
+ 'camping-tauro':['azul','none','caps','white'],
+}
+export const centreShops=[...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
@@ -152,6 +166,22 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'tendeta-364':'la-tendeta-de-alejandra',
+ 'tendeta-door':'la-tendeta-de-alejandra',
+ 'pet-door':'mundo-mascota',
+ 'pet-letters':'mundo-mascota',
+ 'pola-door':'santa-pola',
+ 'gimeno-door':'clinica-miguel-gimeno',
+ 'maros-door':'maros-estilistas',
+ 'recepcion-lateral':'camping-gran-avenida',
+ 'avenida-bar':'camping-gran-avenida',
+ 'avenida-porche':'camping-gran-avenida',
+ 'avenida-puerta':'camping-gran-avenida',
+ 'bailen-veranda':'agemar',
+ 'cabana-grille':'la-cabana',
+ 'cabana-menu':'la-cabana',
+ 'tauro-glass':'camping-tauro',
+
  'trinquet-3':'papeleria-vallejo',
  'taina-corner':'papeleria-vallejo',
  'oliver-6':'latelier-de-clara',
@@ -354,8 +384,18 @@ export const artwork=[...elevations,...Object.keys(centreSides),...Object.keys(c
 // lightweight version of every painted front. A moving set of up to
 // twelve larger originals is maintained by shopFocus near the player.
 export const signStart=rows*tile
-const compact=112
-export const thumbnailColumns=18,thumbnailRows=Math.ceil(artwork.length/thumbnailColumns)
+// The permanent sheet is shared by the low detail geometry and the
+// worker. Keep the 3/4 scale canvas pixel-aligned, even on a partial row.
+// The independent 512/768 px close-up layers do not change resolution.
+export function thumbnailLayout(count){
+ for(let side=112;side>=4;side-=4){
+   const cols=Math.floor(4096/(2*side)),rows=Math.ceil(count/cols)
+   if(rows*side<=4096)return [side,cols,rows]
+ }
+ throw RangeError('Demasiados alzados para la textura comercial')
+}
+const [compact,cols,lines]=thumbnailLayout(artwork.length)
+export const thumbnailColumns=cols,thumbnailRows=lines
 export const gallerySize=[compact*2*thumbnailColumns,compact*thumbnailRows]
 export function elevationTile(i){
  return [i%thumbnailColumns*compact*2,Math.floor(i/thumbnailColumns)*compact,compact*2,compact,1]
@@ -393,6 +433,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...salinesStyles,
  ...creusStyles,
  ...oliveresStyles,
  ...desertStyles,
@@ -554,8 +595,6 @@ const tailored={
  'albergue-argentina':['cielo','none','caps','balear'],
  'camping-florida':['botella','none','serif','white'],
  'bonterra-resort':['petroleo','linen','caps','classic'],
- 'camping-gran-avenida':['verde','solid','caps','white'],
- 'camping-tauro':['granate','none','serif'],
  'solea-house':['marfil','none','thin','classic'],
  'puente-de-hierro':['hierro','none','thin','classic'],
  'dos-puertas':['azulejo','none','serif','classic'],

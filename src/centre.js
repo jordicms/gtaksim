@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {salinesView} from './salinesView.js'
 import {estacioView} from './estacioView.js'
 import {caminsDetails,oliveresMarks} from './caminsDetails.js'
 import {desertDetails} from './desertDetails.js'
@@ -180,6 +181,7 @@ export function centre({scene,plan,breezes,props,plants,height,lights,palm,mater
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
+ if(plan.salines)salinesView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.salines.items)
  if(plan.estacio)estacioView({batch,scene,props,plants,height,stamp,paving,strip,lights,breezes},plan.estacio)
  mestreDetails({batch,plants,height,stamp,paving,strip,letters,lights})
  // The two small squares on either side of Sant Tomàs and the strip
