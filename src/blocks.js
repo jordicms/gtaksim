@@ -2,7 +2,7 @@ import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
 import {civicBlock,suspended,openCourt,railBlock,serraWings} from './civic.js'
 import {apartmentTrim,apartmentBand,towerTone,towerRoof} from './promenadeFlats.js'
-import {centreFinish} from './centreFinish.js'
+import {centreFinish,projectedRails} from './centreFinish.js'
 import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {pinarFinish} from './pinarFinish.js'
@@ -79,7 +79,8 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home} of group){
+ for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels} of group){
+   if(overhang&&hotel?.parapet)projectedRails(writer,p,base,h,levels,hotel.parapet)
    if((overhang||civic)&&!fronts)continue
    const band=h>34?apartmentBand(...p[0]):undefined
    if(band!==undefined){apartmentTrim(writer,p,base,h,band);continue}

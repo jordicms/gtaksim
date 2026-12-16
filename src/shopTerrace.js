@@ -9,6 +9,7 @@ export function terrace(store,block,{width,h,height}){
  const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
  const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
  const bistro=store.trade==='helados'||store.trade==='cafe'
+ const cafe=id==='cafe-rebeca'||id==='la-corretgera'
  const curb=seatingDepth(id)>1.9,bar=id==='koppo'||id==='kofu'
  const frame=curb?slate:timber?wood:onBeach?white:seed%2?metal:slate
  const fabric=curb||id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
@@ -38,13 +39,13 @@ export function terrace(store,block,{width,h,height}){
    const z=seatingDepth(id),chair=seed%2?1:-1
    // Keep the plinth and any balusters inside the surveyed footprints.
    if(curb){
-     block(bar?'#c5bcae':'#647642',x,-.174,z,1.68,.584,.703)
-     if(!bar){
+     block(cafe?'#c5ae99':bar?'#c5bcae':'#647642',x,-.174,z,1.68,.584,.703)
+     if(!bar&&!cafe){
        for(const k of [-1,1])block(wood,x+k*.815,.469,z+.314,.052,.77,.063)
        for(const h of [.356,.724])block(wood,x,h,z+.314,1.665,.087,.063)
      }
    }
-   const leg=bistro?metal:slate,top=bar?slate:id==='nieves'?'#9a3937':timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
+   const leg=bistro?metal:slate,top=cafe?'#f0e2d2':bar?slate:id==='nieves'?'#9a3937':timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
    block(leg,x,.154,z,.366,.054,.365)
    block(leg,x,.508,z,.072,.69,.072)
    block(leg,x,.821,z,.527,.054,.548)
@@ -70,6 +71,23 @@ export function terrace(store,block,{width,h,height}){
      for(const y of [.887,1.059])seat(fabric,.144,y,0,.054,.132,.468,.025)
      if(!bistro)for(const q of [-1,1])seat(frame,.04,.765,q*.21,.362,.033,.043)
    }
+ }
+ if(id==='cafe-rebeca'&&tables.length>=2){
+   // Folded canvas above the aisle. The feet stand in the end seats.
+   const ends=[tables[0]-.694,tables.at(-1)+.694]
+   const w=ends[1]-ends[0],x=(ends[0]+ends[1])*.5,z=seatingDepth(id)+.32
+   const frame='#503d32',y=Math.min(2.69,h-.31)
+   for(const u of ends){
+     block(frame,u,y*.5,z,.081,y,.081)
+     block(frame,u,y,z*.5,.087,.09,z)
+   }
+   for(const d of [z,.12])block(frame,x,y,d,w,.111,.077)
+   for(let j=0;j<6;j++){
+     const d=(j+.5)*z/6
+     block('#e8d9bf',x,y-.068,d,w-.075,.072,z/6+.041,j%2?.28:-.28)
+     block('#9a8b78',x,y-.131,d,w-.076,.028,.046)
+   }
+   for(let j=0;j<2;j++)plant(ends[j],z-.17,.13,.8)
  }
  if(id==='nieves'){
    // The open centre remains passable. All uprights stand within

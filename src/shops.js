@@ -33,7 +33,10 @@ export function retailBlocks(map,solid,labels=[]){
    face.house=style.house||face.house
    const x1=side>0?lo:len-hi,x2=side>0?hi:len-lo
    const headroom=b.arcade?(b.arcade.raised?.38:.423):style.id==='la-rosa-de-los-vientos'?.49:['villa-angelita','apouquet'].includes(style.id)?.263:0
-   ;(face.stores??=[]).push({...style,headroom,seafront:eurosolShops.includes(style.id)||plazaShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
+   // The street slopes away from the floor slabs. A sign must stay
+   // below the projecting bay, even at the downhill end of the block.
+   const ceiling=bi===19706&&i===15||bi===18227||bi===18880&&i===25?3.04:undefined
+   ;(face.stores??=[]).push({...style,headroom,ceiling,seafront:eurosolShops.includes(style.id)||plazaShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
  const styles=catalogueStyles(catalog)
  for(const [i,row] of catalog.entries()){
@@ -57,7 +60,44 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='marhhe'){
+   if(row.id==='adam'){
+     infill('segarra-six',row.wall[4],9.21)
+     infill('segarra-gates',9.21,19.92)
+   }else if(row.id==='roger'){
+     infill('segarra-eight',19.92,row.wall[3])
+   }else if(row.id==='clam-zapateros'){
+     infill('segarra-corner',row.wall[4])
+   }else if(row.id==='emily-boutique'){
+     // Three current shopfronts share the same number. The bakery
+     // and the driving school have their old links in trips.js.
+     infill('colon-doors',row.wall[4],15.05)
+     infill('colon-portal',15.05,19.42)
+   }else if(row.id==='casa-juan'){
+     infill('colon-three',row.wall[4])
+   }else if(row.id==='peluqueria-oclock'){
+     wing(19675,20,'colon-blinds')
+     wing(19675,21,'colon-blocks')
+     wing(19675,18,'colon-olas')
+   }else if(row.id==='hotel-bulevard'){
+     wing(18829,3,'bulevard-wing')
+     wing(18831,5,'bulevard-tower')
+   }else if(row.id==='peluqueria-issa'){
+     infill('albeniz-five',row.wall[4],catalog.find(t=>t.id==='motorcasim-albeniz').wall[3])
+     wing(18302,27,'albeniz-angle')
+   }else if(row.id==='benivet'){
+     const end=catalog.find(t=>t.id==='motorcasim-albeniz').wall[4]
+     infill('albeniz-three',end,row.wall[3])
+     infill('albeniz-grilles',row.wall[4])
+   }else if(row.id==='cafe-rebeca'){
+     wing(18227,7,'rebeca-side')
+   }else if(row.id==='aqua'){
+     wing(18227,8,'albeniz-fourteen')
+     wing(18227,10,'albeniz-sixteen')
+   }else if(row.id==='grupo-benicassim'){
+     wing(18227,12,'grupo-side',6.42)
+   }else if(row.id==='la-corretgera'){
+     wing(18880,24,'corretgera-side')
+   }else if(row.id==='marhhe'){
      // From the corner glass to the vending bank. Ocaso occupies the
      // last part of the same straight wall on the Sequiota side.
      wing(19732,0,'marhhe-return',undefined,1.08)
@@ -149,7 +189,9 @@ export function retailBlocks(map,solid,labels=[]){
      // only entrance. Keep both windows behind that step in the plan.
      wing(19047,2,'roots-side')
      wing(19047,0,'roots-side')
-     wing(19047,9,'roots-side',5.31,.27,true)
+     wing(19047,9,'roots-side')
+     const p=buildings[19047].p
+     wing(19047,8,'roots-side',dist(p[8],p[9])-19.42,.27,true)
    }else if(row.id==='dinamic'){
      wing(19966,2,'dinamic-side')
    }else if(row.id==='nou-cafe'){
@@ -201,6 +243,10 @@ export function retailBlocks(map,solid,labels=[]){
    const finish=tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(finish)for(const face of Object.values(faces)){
      face.tint=finish.body
+     if(finish.garages&&face.kind==='colon'&&!face.stores&&face.plate==null){
+       face.style='garage'
+       face.shutters=true
+     }
      face.house=finish.house||face.house
    }
  }

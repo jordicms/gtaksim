@@ -96,6 +96,42 @@ export function displayTools(tools){
  return {...pack,framed:tools.framed,line,frame,blind,menu,rack,table,listings,cashier,pastries,tile,diamond,sign}
 }
 
+// Modules shared by the houses and shops on the side streets. They
+// leave the street number, signage and stock to the individual panel.
+export function lobby({wall,r,tile,doors,frame,write,pane,line},number,brick='#cfa888',dark='#4d3830'){
+ wall(brick)
+ tile(0,0,512,256,61,9,'#8b604739')
+ r('#805c43',92,38,328,218)
+ r('#4c3730',113,43,286,211)
+ pane(140,46,232,40,dark,3)
+ doors(140,85,232,165,dark)
+ for(const x of [140,256,368])r('#dbbd9f65',x,48,3,200)
+ for(const y of [145,188])r(dark,140,y,232,7)
+ r('#827669',94,117,43,42)
+ for(let j=0;j<4;j++)for(let k=0;k<2;k++)r('#2e2722',99+19*k,122+j*9,13,5)
+ line('#fbdfad',220,51,290,51,3)
+ frame(dark,136,44,240,207,5)
+ write(number,256,69,64,23,'#fff3d3','Georgia')
+ r('#b5aba1',89,249,331,7)
+}
+
+export function grille({r,frame},x,y,w,h,body='#a59c8b',bars='#504942'){
+ r(bars,x,y,w,h)
+ for(let i=2;i<h;i+=4)r(body,x,y+i,w,1.8)
+ frame(body,x,y,w,h,3)
+}
+
+// Full-height screens can wrap the corner from one panel to another.
+export function railing(slab,length,y,depth,bar,lip,step=.246){
+ slab(lip,0,y+.031,depth*.5,length,.183,depth)
+ slab(bar,0,y+1.024,depth,length,.051,.056)
+ slab(bar,0,y+.16,depth,length,.04,.05)
+ const n=Math.ceil((length-.09)/step)
+ for(let j=0;j<=n;j++)
+   slab(bar,(length-.09)*(j/n-.5),y+.595,depth,.028,.865,.029)
+ for(const k of [-1,1])slab(bar,k*(length/2-.034),y+1.02,depth*.5,.049,.043,depth)
+}
+
 // Coordinates in the painted panel, depth in metres. The roof can be
 // foreshortened if a lane or a canopy abuts the front of the shop.
 export function displayTrim(b,depth){

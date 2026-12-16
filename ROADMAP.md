@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 69 calles y plazas, [542 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 71 calles y plazas, [542 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua, arena y [materiales fotográficos](MATERIALES.md). | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota y Secretari Chornet también tienen todos los frentes del catálogo a medida. La revisión sigue en Mestre Albéniz, Cristóbal Colón y Mestre Segarra.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón y Mestre Segarra también tienen todos los frentes del catálogo a medida. La revisión sigue en Desert, Guitarrista Tárrega y Mestre Cubells.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,20 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 436 fachadas hechas a medida y 104 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 454 fachadas hechas a medida y 86 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Mestre Albéniz, Cristóbal Colón y Mestre Segarra.** Quedan 7, 6 y 5 fachadas respectivamente.
-2. **Gran Avinguda Jaume I, Desert y Salines de Santa Pola.** Quedan cinco fachadas en cada calle. Después, agrupar las transversales por proximidad, con prioridad para las esquinas que se ven al girar.
+1. **Desert, Guitarrista Tárrega y Mestre Cubells.** Quedan cinco, cuatro y cuatro fachadas respectivamente. Incluir los locales contiguos al recorrer las esquinas.
+2. **Les Oliveres, Les Creus y los cruces cercanos.** En la zona de playa quedan cinco fachadas en Gran Avinguda Jaume I y otras cinco en Salines de Santa Pola.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 42 · Mestre Segarra, Colón y Albéniz · 16 de diciembre de 2026
+
+- Dieciocho fachadas y veintiún laterales, portales y paños entre tiendas. Las cuarenta referencias de calle añadidas se complementan con las fotos de los locales y sus páginas de contacto. Los [cambios de actividad](COMERCIOS.md#mestre-segarra-colón-y-albéniz) se explican junto a las fuentes.
+- En Mestre Segarra se ven los bancos, los alcorques y la bici con flores junto a la librería. En Colón se puede atravesar la verja del Bulevard y ver los garajes de enfrente bajo los seis voladizos. Las banderolas de cinco negocios reutilizan la textura del rótulo por las dos caras.
+- En Albéniz se distinguen el taller del 3, las ventanas de Aqua entre los dos chaflanes y los arcos de La Corretgera. Motorcasim tiene entradas independientes para mecánica y para chapa y pintura. Las búsquedas y enlaces de Emes y Dos Mossets se conservan.
+- Doce paradas nuevas en **Centro** y 22 comparativas en **Brisa-Mestres.html**, cuatro en Eco. La guía reúne 1.002 destinos. Se han dibujado 454 de las 540 fachadas del catálogo. Quedan 86 y hay dos terrazas independientes.
+- Pasan las 419 pruebas, los recorridos con los cuatro coches y la comprobación de los 440 sectores. En Chrome se han recorrido las 71 calles en Alta y Eco, probado las palancas, los toques y el garaje en cuatro tamaños de pantalla y abierto las 44 imágenes de la comparativa sin conexión.
 
 ## Iteración 41 · La Sequiota y Secretari Chornet · 16 de diciembre de 2026
 

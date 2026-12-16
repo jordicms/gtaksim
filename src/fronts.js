@@ -1,6 +1,6 @@
 import {buildingIndex,dist,segment} from './geo.js'
 import {homeTrim,homeTile} from './rowHomes.js'
-import {seatingDepth} from './shopStands.js'
+import {seatingDepth,steppedSeats} from './shopStands.js'
 import {centreBalcony} from './centreShops.js'
 import {southBalcony} from './avenueSouth.js'
 import {marketBalcony} from './avenueMarket.js'
@@ -109,7 +109,7 @@ export function measureFront(face,a,b,levels,height){
  if(face.stores)result.stores=face.stores.map(s=>{
    const t=(s.left+s.right)*.5/len
    const ground=at(face.side>0?t:1-t)+(s.id==='2000'?.725:s.id==='orange-costa-sl'?.3:0)
-   if(s.id!=='el-raconet'||!s.tables)return {...s,ground}
+   if(!s.tables||!steppedSeats(s.id))return {...s,ground}
    const dx=b[0]-a[0],dz=b[1]-a[1],d=face.side*seatingDepth(s.id)/len
    const steps=s.tables.map(u=>{
      const at=(face.side>0?t:1-t)+face.side*u/len
@@ -181,6 +181,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
        else if(style==='hall')id=j<2?44:45
        else if(style==='school')id=11
        else if(front.stores)id=8+seed%3
+       else if(front.shutters)id=7
        else if(j===entrance)id=style==='garage'?7:old&&seed%3?24+seed%2:4+seed%3
        else if(old&&seed%3)id=26+(j+seed)%2
        else id=8+seed%3
@@ -212,12 +213,37 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    uv(start,...plateTile(front.plate),3)
  }
 }
+
+// Flush garage fronts are set back a metre from the loggias. Their
+// lintels follow the pavement, not the top of the projecting bays.
+function garageTrim(slab,front,length,base,level,bays){
+ const bay=length/bays
+ for(let j=0;j<bays;j++){
+   const x=(j+.5)*bay-length/2,y=(front.sills?.[j]??base)-base
+   const high=Math.min(y+2.55,level-.24),width=bay*.837
+   const tint=(front.seed+j)%3?'#e4e1d7':'#9a9fa1'
+   slab('#6b6d6c',x,high-.018,.059,width+.081,.097,.097)
+   slab('#ece8df',x,high+.022,.087,width+.131,.081,.205)
+   for(const k of [-1,1])slab(tint,x+k*width*.5,(y+high)/2,.049,.075,high-y,.081)
+   if(tint==='#9a9fa1'){
+     slab(tint,x,(y+high)/2,.041,width,high-y,.045)
+     for(let i=1;i<12;i++){
+       const u=x+(i/12-.5)*width
+       slab('#838b8d',u,(y+high)/2,.074,.022,high-y,.023)
+       slab('#504e4c',u,high-.183,.076,width/12-.045,.201,.026)
+     }
+   }
+ }
+ slab('#82776a',0,level-.203,.101,length,.039,.037)
+}
+
 export function joinery(writer,front,a,b,base,h){
  const length=dist(a,b),{side,seed,style,reach,kind}=front
  const {levels,bays,upper,home,entrance}=layout(front,length,h)
  const dx=(b[0]-a[0])/length*side,dz=(b[1]-a[1])/length*side
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
+ if(front.shutters)return garageTrim(slab,front,length,base,h/levels,bays)
  if(front.module)return homeTrim(slab,front,length,base,h,upper)
  const hotel=['clay','balear','dune'].includes(front.house)
  const mint=front.house==='mint'

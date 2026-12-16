@@ -1,23 +1,30 @@
 import {dist} from './geo.js'
 
-// Keep the southward extension inside the three blocks between the
-// avenue and the western junction of Il·lustració. A road crossing the
-// boundary must not decorate a garden farther along the same road.
+// Extend the centre along Albéniz and the western end of Il·lustració.
+// A crossing road must not decorate gardens beyond those blocks.
 export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&
- (z<265||x> -1182&&x< -1028&&z<365)
+ (z<265||x> -1015&&x< -805&&z<296||x> -1182&&x< -1028&&z<365)
 export const byBodolz=r=>r.id===23957833||r.id===24020081||r.id===24020082
 export const bySequiota=r=>r.id===23957522||r.id===23957692
-export const parkingStrip=r=>byBodolz(r)||bySequiota(r)
+export const bySegarra=r=>r.id===105892225||r.id===263078631
+export const byColon=r=>r.id===23957571
+export const byAlbeniz=r=>r.id===24020079||r.id===215621392
+export const parkingStrip=r=>byBodolz(r)||bySequiota(r)||byColon(r)||byAlbeniz(r)
 // The standard one-way width includes the two flush pavement strips here.
 // These are estimates of the running lane between posts, in metres.
 const singleFile=new Map([
+ [23957571,3.34],[24020079,3.31],[215621392,3.33],[263078631,3.27],
  [23957476,3.04],[23957721,3.06],[43941624,2.88],[23957548,3.14],
  [105892229,3.08],[38620392,3.35],[23995531,3.2],[23957692,3.32],[23957522,3.32]
 ])
 export const laneWidth=r=>singleFile.get(r.id)??r.w
 export const centreLane=r=>r.id===55378185||r.id===664892697||r.id===586081225||singleFile.has(r.id)
-export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392&&!bySequiota(r)
+export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392&&!parkingStrip(r)&&!bySegarra(r)
 export function streetType(r){
+ // The two halves are paved alike. The eastern one stays pedestrian.
+ if(bySegarra(r))return 'segarra'
+ if(byAlbeniz(r))return 'albeniz'
+ if(byColon(r))return 'colon'
  if(r.walk)return
  if(bySequiota(r))return 'sequiota'
  if(byBodolz(r))return 'bodolz'

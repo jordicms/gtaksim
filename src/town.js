@@ -1,11 +1,14 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType,laneWidth,pavedLane,byBodolz,bySequiota} from './streets.js'
+import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
 export const station=[[-1560.18,6.72],[-1557.81,-15.06],[-1556.39,-14.92],[-1554.39,-33.46],
  [-1553.88,-38.07],[-1557.5,-38.45],[-1557.2,-41.25],[-1562.09,-41.76],[-1564.57,-18.97],[-1567.27,5.98]]
-export const core=(x,z)=>x> -1002&&x< -905&&z> -277&&z< -224||
+export const streetCycles=[[-951.92,75.71,-.041,'#cb3c2a',true],[-869.42,286.64,.13,'#258599',false]]
+export const bulevard={x:-833.84,z:166.63,slope:.052,left:-36.45,right:17.44,opening:1.886}
+export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
+  x> -1002&&x< -905&&z> -277&&z< -224||
   x> -1047&&x< -1018&&z> -290&&z< -270||x> -815&&x< -797&&z> -134&&z< -101||
   x> -1572&&x< -1547&&z> -49&&z<12||x> -1496&&x< -1370&&z> -271&&z< -244
 
@@ -35,6 +38,7 @@ export function* lampSites(r,a,b,l){
 export function bayWidth(r,z,side){
  // The two one-way sections run away from the same crossing. The
  // parking remains along the even numbers on both stretches.
+ if(byColon(r)||byAlbeniz(r))return 1.94
  if(bySequiota(r))return Math.sign(side)===(r.id===23957522?1:-1)?1.96:0
  if(byBodolz(r)){
    if(r.id===24020082)return z>252&&z<353&&side>0?2.03:0
@@ -50,6 +54,35 @@ export function bayWidth(r,z,side){
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
 function frontageRow(r,a,k){
+ // At Segarra the seats alternate with tree pits on either side of the
+ // central passage. Leave the bookshop and the canopy of Doma clear.
+ if(bySegarra(r)){
+   if(r.walk)return k>0?
+     {trees:[5.6,14.2,22.4,31.1,40.5],lamps:[],benches:[10.3,18.3,35.8],cars:[]}:
+     {trees:[5.23,17.92,27.2,37.8],lamps:[11.3,33.6],benches:[13.15,31.5,42],cars:[]}
+   return k>0?
+     {trees:[10.4,20.2,34.4,44.6,59.9,69.3],lamps:[],benches:[14.9,50.4],cars:[]}:
+     {trees:[10.3,18.6,28,40.2,52.4,64.7],lamps:[22.7,46.3,69.3],benches:[14,30.2,55.8],cars:[]}
+ }
+ // Avoid the vehicle doors, the hotel garden and both café terraces.
+ if(byColon(r)){
+   if(a[0]===-991.7)return k>0?
+     {trees:[],lamps:[16.4],cars:[8.4,15,36.5,42.4,54.1]}:
+     {trees:[],lamps:[],cars:[6.5,34.9,58.4]}
+   if(a[0]===-921.8)return {trees:[],lamps:[],cars:k>0?[10.5,17,28.5,35.9]:[9.9,29.3,36]}
+   if(a[0]===-873.8)return {trees:[],lamps:k>0?[20.8]:[],cars:k>0?[9.6,16.5,46.5,53.1]:[9.8,16,24.6,32.2,52.4]}
+   return {trees:[],lamps:[],cars:[]}
+ }
+ if(byAlbeniz(r)){
+   if(a[0]===-993.6)return k>0?
+     {trees:[11.5,24.5,39.2],lamps:[],cars:[8.1,28.4,42]}:
+     {trees:[],lamps:[33.8],cars:[8.8,14.6,41.5]}
+   if(a[0]===-928.5)return {trees:k>0?[9.2,21.1]:[],lamps:[],cars:k>0?[6.6,17.1,23.2]:[7.5,19.5]}
+   if(a[0]===-875)return k>0?
+     {trees:[5.5,17.1,29.2,37.1],lamps:[],cars:[13.6,34.4]}:
+     {trees:[],lamps:[12.3,34.2],cars:[9.6,15.9,34.3]}
+   return {trees:[],lamps:[],cars:[]}
+ }
  if(r.id===23957522)return {trees:[],lamps:[],cars:k>0&&a[0]===-866.3?[10.5,16.51,46.1]:[]}
  if(r.id===23957692){
    if(k>0)return {trees:[],lamps:[],cars:[]}
@@ -70,6 +103,16 @@ function frontageRow(r,a,k){
 export function townPlan(map,obstacles,parked){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
+ for(const [x,z,yaw] of streetCycles)obstacles.push({p:rotated(x,z,yaw,1.74,.412)})
+ const gate=bulevard
+ for(const [u,v] of [[gate.left,-gate.opening],[gate.opening,gate.right]]){
+   const t=(u+v)*.5
+   obstacles.push({p:rotated(gate.x+t,gate.z+gate.slope*t,-Math.atan(gate.slope),v-u,.235)})
+ }
+ for(const k of [-1,1]){
+   const u=k*gate.opening
+   obstacles.push({p:rotated(gate.x+u,gate.z+gate.slope*u+.65,-Math.atan(gate.slope),.38,2.05)})
+ }
  obstacles.push({p:station},{p:rotated(...schoolGate,8.35,.61)})
  for(const [x,z] of parterre)obstacles.push({p:rect(x,z,.55,.55)})
  for(const [x,z] of planters)obstacles.push({p:rect(x,z,.85,.85)})
@@ -80,7 +123,7 @@ export function townPlan(map,obstacles,parked){
  obstacles.push({p:rect(x-.34,z,1.81,4.65)})
  const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<422).concat({p:station}))
  for(const r of map.roads){
-   if(r.walk)continue
+   if(r.walk&&!bySegarra(r))continue
    if(r.w!==laneWidth(r))r.w=laneWidth(r)
    const kind=pavedLane(r)?'shared':streetType(r)
    for(let i=1;i<r.p.length;i++){
@@ -92,7 +135,7 @@ export function townPlan(map,obstacles,parked){
  }
  // Add the new rows last, so the existing vehicle choices keep their
  // order and deterministic paint seeds across map revisions.
- const order=({kind})=>kind==='sequiota'?2:kind==='bodolz'?1:0
+ const order=({kind})=>kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
  streets.sort((a,b)=>order(a)-order(b))
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
@@ -105,7 +148,7 @@ export function townPlan(map,obstacles,parked){
    const offset=side=>r.w*.5+bayWidth(r,(a[1]+b[1])*.5,side)
    for(const k of [-1,1]){
      const edge=offset(k),bay=bayWidth(r,(a[1]+b[1])*.5,k)
-     const row=(kind==='bodolz'||kind==='sequiota')&&frontageRow(r,a,k)
+     const row=frontageRow(r,a,k)
      const sites=[]
      if(bay&&!row)for(let t=6;t<=l-5;t+=6.3){
        const n=Math.floor(t/6.3)
@@ -128,7 +171,7 @@ export function townPlan(map,obstacles,parked){
        // The alternating stone bench is part of the Melchor Zapata forecourt.
        if(kind==='tomas'&&type==='bench'&&dist(p,[-996.33,-20.57])<1.04)return
        fixtures.push({type,p,kind,k,yaw,gap})
-       const size=type==='stone'?.32:type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
+       const size=type==='stone'?.32:type==='tree'?.24:type==='bench'?(kind==='segarra'?1.06:.53):type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})
      }
      if(row){

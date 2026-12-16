@@ -4,12 +4,28 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // Sidewalk opposite the hotel, including the return onto Querol.
+ '-867.6,155.9/-867.6,154.9',
+ '-858.7,156.4/-858.7,155.4',
+ '-843.4,157.1/-843.4,156.1',
+ '-836.8,157.4/-836.7,156.4',
+ '-824.4,158/-824.3,157',
+ '-817.6,152.8/-818,147.9',
  // The shop thresholds follow the ground wall behind each balcony.
  // Five volumes on Sequiota begin above the shop canopies.
  '-965.6,17.1/-966.1,17.9','-961.7,19.8/-962.3,20.6','-978.3,9.1/-977.7,8.3',
  '-909.8,56.2/-910.6,55.7','-892.5,65.4/-892,64.5',
  '-959.9,-17.4/-959.8,-18.4','-963.7,-17.7/-971.4,-18.4','-890.8,-11.7/-890.7,-12.9',
  '-960.6,-27.7/-960.6,-27',
+ // Balconies projecting over Mestre Segarra and both ends of Albéniz.
+ '-914.9,90.7/-914.5,86.5','-898.2,87.3/-902.4,87.1','-888.2,87.7/-888.2,86.7',
+ '-872.8,91.6/-872.5,88.4','-876.5,88.3/-876.4,87.3','-910.3,86.7/-913.5,86.6',
+ '-876.9,290.8/-879,292.7','-874,288.4/-876.2,290.2','-864.8,288.6/-867.2,288.5',
+ '-858.9,288.9/-863.8,288.7','-843.4,289.8/-846.5,289.6','-838.2,290.1/-841.2,289.9',
+ '-831.1,290.5/-830.5,290','-974.1,288.8/-974.2,287.8','-970.5,288.4/-970.6,287.4',
+ '-955.6,286.8/-955.8,285.8','-943.4,294.8/-943.1,292.1','-942.9,290.3/-942.6,287.5',
+ '-825.2,298.3/-824.7,298.3', // Side elevation of the corner agency.
+ '-808.3,270.8/-807.2,270.7', // The rounded return above La Corretgera.
  // These five shallow bays stand above the opposite pavement on
  // Pere el Ceremoniós. The first is over the gate beside Acoserbe.
  '-1037.1,355.2/-1041.7,355.7','-1031.3,361.1/-1030.4,361.2',
@@ -118,7 +134,7 @@ export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
  // Three volumes in Correus start at the same corner. Check the edge.
- return x> -1155&&x< -869&&z> -434&&z<362&&projections.has(b.p[0]+'/'+b.p[1])
+ return x> -1155&&x< -805&&z> -434&&z<362&&projections.has(b.p[0]+'/'+b.p[1])
 }
 const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
 const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',

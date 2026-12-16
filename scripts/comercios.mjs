@@ -21,7 +21,7 @@ import {plazaDoors,approachPlaza} from '../src/plaza.js'
 import {ribaltaDoors,approachRibalta} from '../src/ribalta.js'
 import {lodgings,approachHotel} from '../src/lodgings.js'
 import {tieredDoors as arcadeDoors} from '../src/arcades.js'
-import {stalls,terraceSigns,tablePoints,shopMap} from '../src/shopStands.js'
+import {stalls,terraceSigns,tablePoints,shopMap,steppedSeats} from '../src/shopStands.js'
 import {simulation} from '../src/sim.js'
 import {guide} from './directorio.mjs'
 import {connections} from './accesos.mjs'
@@ -185,6 +185,10 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ noviembre:11.32,'meson-doma':12.01,adam:5.63,roger:5.64,'clam-zapateros':5.34,
+ 'clinica-del-pie':3.44,'hello-nails':3.42,'emily-boutique':3.94,
+ 'peluqueria-issa':4.08,benivet:10.72,'motorcasim-albeniz':11.8,
+ 'energy-bike':13.12,'la-corretgera':10.51,aqua:26.65,'grupo-benicassim':7.93,
  // Ground walls common to several shops along Sequiota and Chornet.
  'seguros-ocaso':2.65,valero:10.91,benilex:5.72,oxyform:9.19,'el-mercado':14.94,
  'limpiezas-benicasim':7.54,'as-alba-soler':5.29,'fils-i-llanes':4.91,'la-suculenta':13.39,
@@ -235,7 +239,7 @@ function shades(used){
    shops.sort((a,b)=>a.anchor-b.anchor)
    for(const [i,[lo,hi]] of cuts(e,shops).entries()){
      const {item,way}=shops[i],style=design(item)
-     const projection={'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
+     const projection={'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
      const v=Math.min(reach(way),projection??1.58)
      if(v<.54||!projection&&(style.awning==='none'||style.elevation>=0))continue
      const edge=(u,d)=>place(e,u/e.len,d)
@@ -265,6 +269,8 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     aqua:[13.11,-.84],benivet:[9.19,.28],roger:[6.06,.22],'clam-zapateros':[5.5,.04],
+     'cafe-rebeca':[7.37,-2.36],'motorcasim-albeniz':[10,0],
      'papeleria-aida':[12.08,.12],'oficina-de-correos':[11.92,-.1],
      'villa-angelita':[7.3,-1.13],'casa-del-gallo':[6.97,.3],'pescalamarsala':[6.81,2.25],
      'kilkenny-centro-de-ingles':[8.5,.74],'el-gauchito':[9.4,.9],
@@ -372,13 +378,14 @@ function furnish(map,rows,g){
    if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
+   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    // The Amore terrace is on the narrow, steeper side of the avenue.
    const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)
    // The short Koppo frontage uses the continuation past the shutter.
    // At the mesón a separate strip leaves a passage along the wall.
-   const seats={koppo:[.04,2.14,4.24],kofu:[-2.85,-.68,1.49,3.66],
+   const seats={'cafe-rebeca':[-2.63,-.52,1.58],'meson-doma':[-4.62,-2.53,2.38,4.52],
+     'la-corretgera':[-4.14,-2.03,1.98,4.08],koppo:[.04,2.14,4.24],kofu:[-3.18,-.68,1.49,3.66],
      'el-raconet':[-4.74,-2.62,-.5,1.62,3.74]}[row.id]??[]
    if(!seats.length&&count>0)for(let u=left;u>=1.88;u-=2.02)seats.push(round(-u),round(u))
    for(const t of seats){
@@ -388,9 +395,9 @@ function furnish(map,rows,g){
      const [a,b,c,d]=tablePoints(map,row,t)
      const mid=(p,q)=>pair([(p[0]+q[0])/2,(p[1]+q[1])/2])
      const centre=mid(a,c)
-     // The mesón sits on a slope. Match each deck to the height at its
+     // On sloping streets, match each terrace deck to the height at its
      // own centre and check the grade across its entire footprint.
-     const floor=row.id==='el-raconet'?height(...centre):y
+     const floor=steppedSeats(row.id)?height(...centre):y
      if(![a,b,c,d,mid(a,b),mid(c,d),centre].every(q=>open(q,floor)))continue
      if(rows.some(r=>dist(r.walk,centre)<2.06||dist(r.point,centre)<3.15))continue
      used.push(centre)

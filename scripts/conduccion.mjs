@@ -84,7 +84,7 @@ function verify(car){
   return drive({points,margin,kind:r.name},false,5.5)
  })
  console.table(city)
- assert.equal(city.length,9)
+ assert.equal(city.length,13)
  for(const row of [...runs,...city]){
   assert.ok(row.margenM>0,row.eje+' · rueda fuera de la vía')
   assert.ok(row.errorMm<5,row.eje+' · rueda sin apoyo')

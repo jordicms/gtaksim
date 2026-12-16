@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
@@ -9,10 +10,22 @@ import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  const w=road.w,z=(a[1]+b[1])*.5,l=dist(a,b)
  const tomas=kind==='tomas',bayer=kind==='bayer',shared=kind==='shared'
- const tiled=bayer||shared||kind==='sequiota'&&road.surface==='paving_stones'
+ const segarra=kind==='segarra'
+ const tiled=bayer||shared||segarra||kind==='sequiota'&&road.surface==='paving_stones'
  const surface=tiled?paving:asphalt
  const point=d=>[a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]
  strip(surface,a,b,w,0,tiled?.014:0,tiled?'#9ca5a6':kind==='sequiota'?'#d3cfc6':'#ffffff',.19)
+ if(segarra){
+   const path=road.walk?3.29:3.58
+   for(const k of [-1,1]){
+     const edge=w*.5,axis=k*(edge+path*.5)
+     strip(paving,a,b,path,axis,-.008,'#ccc6bb',.16)
+     for(const m of [.08,.66])strip(paving,a,b,.135,k*(edge+m),.014,'#8e8d86',.09)
+     for(let t=1.5;t<l-.3;t+=2.82)
+       strip(paving,point(t),point(t+.16),path,axis,.011,'#afa89c')
+   }
+   return
+ }
  if(shared){
    const warm=road.id===43941624||road.id===23957548
    for(const k of [-1,1]){
@@ -37,13 +50,27 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
-   const walk=kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
+   const walk=kind==='colon'?3.63:kind==='albeniz'?4.08:kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
    if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
    strip(paving,a,b,walk,k*(edge+walk*.5),-.014,bayer?'#dfdcd7':tomas?'#ede2ca':'#ded6ca',.22)
    strip(paving,a,b,.17,k*(edge+.084),.013,bayer?'#b8b2a1':'#dedcd0',.09)
    if(kind==='sequiota'){
      strip(paving,a,b,.26,k*(edge+.47),-.005,'#a5998d',.045)
      for(let t=1.1;t<l-.5;t+=3.13)strip(paving,point(t),point(t+.13),3.7,k*(edge+2.42),-.005,'#bfada0')
+   }
+   if(kind==='colon'||kind==='albeniz'){
+     strip(paving,a,b,.49,k*(edge+1.02),-.005,'#bd8a7a',.087)
+     for(let t=1.27;t<l-.23;t+=3.14)
+       strip(paving,point(t),point(t+.21),walk-.23,k*(edge+walk*.5+.115),-.004,'#c39687')
+     // The marked bays on Colón face the corner of Roots and the hotel.
+     const start=road.id===23957571&&a[0]===-873.8&&k>0?30.19:
+       road.id===23957571&&a[0]===-991.7&&k<0?10.37:
+       road.id===24020079&&a[0]===-993.6&&k<0?25.41:0
+     if(start){
+       const d=k*(w+bay)*.5
+       for(const t of [start,start+5.88])strip(paint,point(t),point(t+.09),bay,d,.024,'#f9efcb')
+       strip(paint,point(start),point(start+5.97),.108,k*(w*.5+.07),.022,'#3f7bbb')
+     }
    }
    if(kind==='bodolz'){
      // The terracotta lines meet at the two lowered pedestrian crossings.
@@ -102,11 +129,14 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  function tree(x,z,kind){
-   const scale=kind==='sequiota'?.63:kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
+   const scale=kind==='segarra'?.57:kind==='albeniz'?.65:kind==='sequiota'?.63:kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
    const h=2.58+.47*rng()
    add(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
-   block('#7f6d54',x,z,-.022,.88,.084,.88)
+   if(kind==='segarra'){
+     add(tube,'#7c7772',x,z,.026,.577,.046,.577)
+     add(tube,'#785d43',x,z,.047,.516,.043,.516)
+   }else block('#7f6d54',x,z,-.022,.88,.084,.88)
    for(let i=0;i<5;i++){
      const a=i*2.39+z,dx=Math.sin(a)*scale,dz=Math.cos(a)*scale
      add(tube,'#755842',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)
@@ -116,7 +146,14 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
  for(const {type,p:[x,z],kind,yaw,k} of plan.fixtures){
    if(type==='tree')tree(x,z,kind)
    if(type==='lamp')lamp(x,z,kind)
-   if(type==='bench')add(props.Banco,0xffffff,x,z,.022,1,1,1,-yaw-k*PI/2)
+   if(type==='bench'&&kind==='segarra'){
+     add(box,'#bab5a7',x,z,.21,1.08,.41,1.08,-yaw)
+     add(box,'#564538',x,z,.415,1.05,.05,1.05,-yaw)
+     for(let i=-4;i<=4;i++){
+       const t=i*.116
+       add(box,i%2?'#8f5b39':'#996746',x+t*Math.cos(yaw),z+t*Math.sin(yaw),.47,.102,.069,1.06,-yaw)
+     }
+   }else if(type==='bench')add(props.Banco,0xffffff,x,z,.022,1,1,1,-yaw-k*PI/2)
    if(type==='post'||type==='stone'){
      const stone=type==='stone'||k<0&&z> -259&&z< -224
      const r=stone?.157:.046,h=type==='stone'?.42:stone?.56:.78
@@ -125,6 +162,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
      add(stamp,0xffffff,x,z,.042,.69,1,.69)
    }
  }
+ mestreDetails({batch,plants,height,stamp,paving,strip,letters,lights})
  // The two small squares on either side of Sant Tomàs and the strip
  // between the existing pergola and Carrer Bayer.
  const square=(a,b,w,shade)=>strip(paving,a,b,w,0,-.039,shade,.03)

@@ -390,6 +390,18 @@ export const trips=[
  {id:'los-toldos-de-pizarro',name:'Los toldos de Pizarro',detail:'Las revistas y la máquina de golosinas junto al portal de forja',point:[-916.91,80.49],walk:[-895.82,73.4],look:1.19691,first:true,lift:1.08,time:889},
  {id:'las-persianas-del-lavadero',name:'Las persianas del lavadero',detail:'La camioneta y la furgoneta pintadas en los dos cierres de Borja',point:[-815.03,81.81],walk:[-841.29,91.46],look:-2.7352,first:true,lift:0.46,time:851},
  {id:'el-meson-de-la-sequiota',name:'El mesón de La Sequiota',detail:'Las rejas, el muro de piedra y las mesas escalonadas de El Raconet',point:[-815.62,113.83],walk:[-833.98,102.8],look:0.80059,first:true,lift:0.57,time:754},
+ {id:'la-bici-de-noviembre',name:'La bici de Noviembre',detail:'La cesta de flores junto a la librería y la pérgola del mesón',point:[-940.74,81.13],walk:[-956.22,82.81],look:0.5669,first:true,lift:0.58,time:868},
+ {id:'las-mesas-de-doma',name:'Las mesas de Doma',detail:'La estructura de hierro entre los libros y la esquina',point:[-924.98,81.91],walk:[-941.06,83.61],look:-0.46647,first:true,lift:0.59,time:768},
+ {id:'los-bancos-de-segarra',name:'Los bancos de Mestre Segarra',detail:'Desde Adam hacia los bancos cuadrados y la hilera de árboles',point:[-908.56,61.52],walk:[-910.77,83.29],look:1.64452,first:true,lift:0.43,time:727},
+ {id:'los-oficios-del-ocho',name:'Los oficios del 8',detail:'Las botas de Clam y los anuncios de Roger bajo los balcones',point:[-888.64,72.5],walk:[-888.08,82.06],look:2.60272,first:true,lift:0.53,time:998},
+ {id:'los-tres-bajos-de-colon',name:'Los tres bajos de Colón',detail:'Emily, Hello Nails y la clínica junto al primer portal',point:[-989.19,153.33],walk:[-968.05,158.7],look:0.193,first:true,lift:0.93,time:767},
+ {id:'la-verja-del-bulevard',name:'La verja del Bulevard',detail:'Las yucas, los cactus y la entrada del jardín del hotel',point:[-853.02,160.35],walk:[-834.88,157.08],look:3.11146,first:true,lift:1.14,time:952},
+ {id:'los-toldos-de-colon',name:'Los toldos de Colón',detail:'Garajes, barandillas grises y lonas a rayas frente al hotel',point:[-853.02,160.35],walk:[-833.77,165.76],look:-0.28323,first:true,lift:1.3,time:857},
+ {id:'la-finca-de-benivet',name:'La finca de Benivet',detail:'Del toldo de la clínica a la puerta grande de Motorcasim',point:[-954.52,278.55],walk:[-973.78,284.93],look:0.67771,first:true,lift:0.99,time:803},
+ {id:'la-esquina-de-issa',name:'La esquina de Issa',detail:'Los ladrillos del 5 y la pared salmón de la peluquería',point:[-929.84,277.13],walk:[-939.7,282.68],look:-0.74738,first:true,lift:1.12,time:805},
+ {id:'dos-chaflanes-de-albeniz',name:'Los dos chaflanes de Albéniz',detail:'De Inmogrupo al Café Rebeca, junto a la hilera de Aqua',point:[-810.2,288.2],walk:[-829.19,279.08],look:-2.0063,first:true,lift:1.08,time:736},
+ {id:'la-pergola-de-rebeca',name:'La pérgola de Rebeca',detail:'Los pliegues de la lona y la ventana con las letras blancas',point:[-896.48,279.32],walk:[-880.45,284.59],look:2.31764,first:true,lift:0.7,time:974},
+ {id:'los-arcos-del-21',name:'Los arcos del 21',detail:'Del escaparate de Energy Bike a las macetas de La Corretgera',point:[-814.94,301.62],walk:[-816.53,284.14],look:-0.32889,first:true,lift:0.81,time:822},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -428,6 +440,9 @@ export const tripGroups={
    'el-horno-de-chornet','la-terraza-de-koppo','las-banderas-del-gimnasio','bajo-los-balcones-del-garamar',
    'el-toldo-azul','el-escaparate-de-valero','las-letras-de-la-suculenta','las-dos-ventanas-de-kofu',
    'los-toldos-de-pizarro','las-persianas-del-lavadero','el-meson-de-la-sequiota',
+   'la-bici-de-noviembre','las-mesas-de-doma','los-bancos-de-segarra','los-oficios-del-ocho',
+   'los-tres-bajos-de-colon','la-verja-del-bulevard','los-toldos-de-colon','la-finca-de-benivet',
+   'la-esquina-de-issa','dos-chaflanes-de-albeniz','la-pergola-de-rebeca','los-arcos-del-21',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',
@@ -527,6 +542,8 @@ export function jump(s,t){
 const renamed=new Map([
  ['local-sun-magic','local-san-miguel-e-hijos'],
  ['local-bec','local-kilkenny-centro-de-ingles'],
+ ['local-dos-mossets','local-emily-boutique'],
+ ['local-autoescola-emes','local-hello-nails'],
  ['local-pescaderia-sergio','local-itinerantur-estatut'],
  ['local-autoescuela-benicassim','local-la-carta-daurada'],
  ['local-cafetto','local-el-gauchito'],

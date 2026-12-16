@@ -11,6 +11,10 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // The chamfers bookend Aqua. Keep the two shared entrances and
+ // the return of Inmogrupo. Across the street the bar is past the arch.
+ [18227,[37,6,11,14,15,21,24,25,28]],[18880,[27,25,27]],
+ [18829,[15,9,11]],[19706,[44,15,27]],
  // Retain the single portal between groups of windows at street level.
  [19624,[10,0,3]],[19726,[20,15,20]],[19734,[25,21,25]],[19749,[33,4,11]],
  [19776,[13,7,12]],[19817,[14,5,9]],[19850,[26,22,25]],[19859,[24,19,23]],[20523,[47,43,47]],
@@ -98,7 +102,8 @@ export const terraceSigns={
 // The same offsets place both the furniture and its solid outline. A
 // table runs along the wall, leaving a through path on the pavement.
 // The curbside rows have a pedestrian passage behind the chairs.
-const atCurb={koppo:2.55,kofu:2.02,'el-raconet':2.46}
+const atCurb={koppo:2.55,kofu:2.02,'el-raconet':2.46,'cafe-rebeca':2.35,'la-corretgera':2.61}
+export const steppedSeats=id=>id==='el-raconet'||id==='cafe-rebeca'||id==='la-corretgera'
 export const seatingDepth=id=>atCurb[id]??.805
 export const seatingWidth=1.69
 export function tablePoints(map,row,u){

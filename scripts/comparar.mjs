@@ -4,6 +4,30 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ mestres:{title:"Albéniz, Colón y Mestre Segarra",views:[
+  ["la-bici-de-noviembre","Una bici roja con flores marca la entrada a la librería. Se ve el ladrillo sobre los libros y las puertas de cristal."],
+  ["las-mesas-de-doma","La lona blanca se pliega sobre las mesas junto a la pared del mesón."],
+  ["los-bancos-de-segarra","Los alcorques y los bancos alternan a ambos lados del paso central."],
+  ["los-oficios-del-ocho","El portal y la fachada del 8 separan la zapatería y el panel de anuncios de la peluquería."],
+  ["local-adam","Tijeras, barba en el rótulo y bandas de vinilo en las puertas de Adam."],
+  ["local-roger","El escaparate tiene filas de fichas de pisos. A su izquierda quedan los zapatos de Clam."],
+  ["los-tres-bajos-de-colon","De izquierda a derecha, Emily, Hello Nails y la Clínica del Pie, junto a los dos portones."],
+  ["local-peluqueria-oclock","Los espejos redondos de la peluquería quedan debajo de los toldos de color naranja."],
+  ["la-verja-del-bulevard","El acceso pasa entre pilares, cruza el jardín y gira hasta recepción."],
+  ["los-toldos-de-colon","Al otro lado quedan las puertas de los garajes bajo los balcones grises."],
+  ["la-finca-de-benivet","Las dos cristaleras blancas de Benivet, el taller y las entradas de la finca."],
+  ["local-motorcasim-albeniz","El coche del taller se ve de espaldas en el hueco del elevador."],
+  ["la-esquina-de-issa","La peluquería cierra la hilera de bajos de ladrillo."],
+  ["dos-chaflanes-de-albeniz","Por la acera de Energy Bike se ve la hilera de Aqua entre los dos chaflanes."],
+  ["local-grupo-benicassim","El rótulo azul y las fichas de pisos de Inmogrupo doblan la esquina del 16."],
+  ["la-pergola-de-rebeca","En el otro extremo se leen los textos blancos de las ventanas bajo la pérgola del café."],
+  ["los-arcos-del-21","La fachada de Energy Bike, el portal y las mesas de La Corretgera comparten edificio."],
+  ["local-la-corretgera","Las macetas y la lona siguen la pendiente de la acera bajo los arcos."],
+  ["la-bici-de-noviembre","En Eco se ven las cubiertas, los maceteros y la bicicleta roja.",true],
+  ["los-tres-bajos-de-colon","En Eco las dos banderolas comparten la textura de cada local.",true],
+  ["local-benivet","La fachada de la clínica conserva en Eco el toldo y el letrero que sobresale.",true],
+  ["local-energy-bike","Las bicicletas de los escaparates y el rótulo vertical del 21 se distinguen en Eco.",true]
+ ]},
  sequiota:{title:"La Sequiota y Secretari Chornet",views:[
   ["el-horno-de-chornet","Los toldos del horno, la puerta de la casa y el escaparate de cristales se ven desde la plaza reservada."],
   ["local-paquita-secretari-chornet","El lino ondulado cubre la reja del horno. En la planta de arriba los toldos son de rayas."],

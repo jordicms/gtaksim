@@ -15,6 +15,7 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'hotel-bulevard':.934,
  'petinats-piluka':.212,nieves:.222,'autoescola-el-desert':.17,'san-miguel-e-hijos':.205,
  'oficina-de-correos':.276,'farmacia-manuel-marti':.47,fisiomats:.25,'papeleria-aida':.241,
  'kilkenny-centro-de-ingles':.273,'pescalamarsala':.088,'aula-reggia':.115,'farmacia-estatut':.31,

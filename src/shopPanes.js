@@ -19,7 +19,8 @@ function layout(front,store,length,base,level){
  const width=right-left
  const x=(left+right)*.5
  // Leave the lighting slot and the overhanging slab clear of the letters.
- const bottom=store.ground??base,top=base+level,h=top-bottom-(store.headroom||0)
+ const bottom=store.ground??base,top=base+level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
+ const h=top-bottom-headroom
  const cols=Math.max(2,Math.round((width-.25)/2.19))
  const bay=(width-.24)/cols
  const door=store.corner?-1:cols===2?seed%2:Math.floor(cols/2)
@@ -33,7 +34,7 @@ function layout(front,store,length,base,level){
  const depth=Math.min(1.58,store.reach)
  const valance=Math.max(1.98,height-.37*depth)
  const bar=['cafe','bar','restaurante','pizza','vino','panaderia','helados'].includes(trade)
- return {width,x,bottom,cols,bay,door,height,signLo,signH,signW,shade,depth,valance,bar,h}
+ return {width,x,bottom,headroom,cols,bay,door,height,signLo,signH,signW,shade,depth,valance,bar,h}
 }
 export function upperPanel(surface,point,i,y,top,count){
  plane(surface,[point(0,y,.041),point(1,y,.041),point(1,top,.041),point(0,top,.041)],
@@ -43,6 +44,7 @@ export function upperPanel(surface,point,i,y,top,count){
 // inside the original store's tile at either resolution. Values are
 // left, width, top, fold and hem in panel pixels, then reach in metres.
 const awnings={
+ benivet:[[252,251,48,53,79,1.17]],
  'el-mercado':[[7,154,33,39,65,1.28],[175,154,33,39,65,.66],[343,154,33,39,65,1.28]],
  pizarro:[[6,217,12,43,66,1.32],[237,173,12,43,66,1.32]]
 }
@@ -61,6 +63,31 @@ function canvasFolds(surface,point,length,store,v,tile,size){
    edge(fold,hem,dy,hem,depth,depth)
  }
 }
+// A projecting sign repeats a small part of the same painted panel.
+// Draw both sides in reading order, with a thin edge, so approaching
+// along the street works in Eco without adding a separate texture.
+const flags={
+ 'hello-nails':[485,2.26,.62,.56,115,3,288,62],
+ 'clinica-del-pie':[27,2.41,.7,.52,107,5,300,61],
+ benivet:[351,2.47,.74,.57,320,4,50,42],
+ 'energy-bike':[461,2.44,.55,.69,211,4,55,245],
+ 'hotel-bulevard':[163,5.51,.81,4.2,145,3,37,249]
+}
+function projectingSign(surface,point,length,store,v,tile,size){
+ const [u,h,width,height,left,top,w,d]=flags[store.id]
+ const reach=Math.min(store.reach,width+.16)
+ if(reach<.42)return
+ const x=store.left+v.width*u/512,y=v.bottom+h,z=reach-width
+ const [a,b,W,H]=tile
+ const rect=[a+left*W/512,b+top*H/256,w*W/512,d*H/256,1]
+ const pos=(k,t,outer)=>point((x+k*.041)/length,y+t*height*.5,outer?reach:Math.max(.092,z))
+ for(const k of [-1,1]){
+   const outer=k>0
+   plane(surface,[pos(k,-1,outer),pos(k,-1,!outer),pos(k,1,!outer),pos(k,1,outer)],rect,size,.55)
+ }
+ const edge=[rect[0],rect[1],1.7,rect[3],1]
+ plane(surface,[pos(-1,-1,true),pos(1,-1,true),pos(1,1,true),pos(-1,1,true)],edge,size,.14)
+}
 export function storefront(surface,front,length,point,base,level){
  for(const store of front.stores){
    const v=layout(front,store,length,base,level)
@@ -73,6 +100,7 @@ export function storefront(surface,front,length,point,base,level){
    if(store.elevation>=0){
      const tile=elevationTile(store.elevation)
      draw(x,0,width,v.h,.056,tile)
+     if(!store.corner&&Object.hasOwn(flags,store.id))projectingSign(surface,point,length,store,v,tile,size)
      if(!store.corner&&Object.hasOwn(awnings,store.id))canvasFolds(surface,point,length,store,v,tile,size)
      continue
    }
@@ -92,11 +120,11 @@ export function shopTrim(front,slab,length,base,level){
  for(const store of front.stores){
    const {seed,palette,trade}=store
    const [back,ink,accent,stone]=palette
-   const {width,x,bottom,cols,bay,door,height,signLo,signH,shade,depth,valance,bar,h}=layout(front,store,length,base,level)
+   const {width,x,bottom,headroom,cols,bay,door,height,signLo,signH,shade,depth,valance,bar,h}=layout(front,store,length,base,level)
    const block=(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>slab(c,x-length*.5+u,bottom-base+y,z,w,t,d,a,roll,turn)
    if(store.elevation>=0){
      profileTrim(store,block,width,h)
-     if(store.headroom)block('#f5eee2',0,h+store.headroom*.5,.051,width,store.headroom+.008,.079)
+     if(headroom)block('#f5eee2',0,h+headroom*.5,.051,width,headroom+.008,.079)
      if(store.tables?.length)terrace(store,block,{width,h,height})
      continue
    }

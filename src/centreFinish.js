@@ -1,6 +1,36 @@
 // The survey often splits one building into a corner, shallow bays
 // and a staircase. Share the plaster and roof across those seams.
 const groups=[
+ // A grey row and a sand-coloured row face the hotel garden.
+ ['#eeeae1','#a69584',3,'slate',['-869.4,154.8/-868.3,144.2/51'],{garages:true}],
+ ['#c4c8ca','#8d8985',3,'slate',[
+   '-843.4,157.1/-843.4,156.1/5','-836.8,157.4/-836.7,156.4/5','-824.4,158/-824.3,157/4',
+   '-817.6,152.8/-818,147.9/5'
+ ],{parapet:'#9097a1'}],
+ ['#e7d6c3','#b7ab9a',3,'sand',['-867.6,155.9/-867.6,154.9/5','-858.7,156.4/-858.7,155.4/5'],{parapet:'#cbb49e'}],
+ // The corner shop, return wall and projecting bay share one finish.
+ ['#d87b4c','#b5653f',2,'terra',['-961.9,74.4/-961.7,71.4/7']],
+ ['#edd1ac','#b77648',9,'sand',['-938.6,75.6/-950.6,75/4']],
+ ['#c98e66','#a84e33',11,'brick',['-992.1,148.6/-991.7,142.2/10']],
+ ['#eed2ac','#a96840',9,'sand',['-961,150.3/-960.9,148.4/9']],
+ ['#f2ede1','#b3a493',5,'white',[
+   '-855.9,184.9/-872.1,183.1/14','-839.5,186.7/-839.5,187.1/6','-850.2,172/-850.7,176.9/6',
+   '-827.8,192.4/-837.4,191.6/10','-833.5,180.4/-833.7,182.7/7'
+ ]],
+ ['#e3bf9a','#975337',11,'brick',[
+   '-983.4,275.7/-983.4,275.1/29','-983.4,275.7/-997.8,277.3/15','-967.9,262.3/-965.4,262/4',
+   '-948.6,260.3/-948.2,266.8/4'
+ ]],
+ ['#ead0ac','#a05937',11,'brick',[
+   '-988.9,336.8/-993.9,337.3/52','-974.1,288.8/-974.2,287.8/4','-970.5,288.4/-970.6,287.4/4',
+   '-955.6,286.8/-955.8,285.8/4','-943.4,294.8/-943.1,292.1/4','-942.9,290.3/-942.6,287.5/4'
+ ]],
+ ['#ddbf9e','#b66850',11,'brick',[
+   '-877,309.6/-881,309.8/22','-876.9,290.8/-879,292.7/4','-874,288.4/-876.2,290.2/4',
+   '-864.8,288.6/-867.2,288.5/4','-858.9,288.9/-863.8,288.7/4','-843.4,289.8/-846.5,289.6/4',
+   '-838.2,290.1/-841.2,289.9/4','-831.1,290.5/-830.5,290/4','-825.2,298.3/-824.7,298.3/4'
+ ]],
+ ['#e5bf96','#9e5e3b',11,'brick',['-820,277.3/-833.1,276.7/26','-808.3,270.8/-807.2,270.7/23']],
  // Extend the returns and the raised bays over the same ground floors.
  ['#d77b52','#af5b3b',2,'brick',[
    '-979.7,6.9/-982.7,4.7/22','-968.1,15.3/-966.1,12.7/16','-965.6,17.1/-966.1,17.9/4',
@@ -54,7 +84,9 @@ const groups=[
  ['#e9c2a8','#a05e49',11,'brick',['-1147.2,306.5/-1169.4,311.1/8','-1147.6,302.6/-1168.4,306.9/18']],
  ['#ebcea5','#b67956',11,'brick',[
    '-914.4,95.4/-915.4,95.3/4','-915.6,107.7/-915.9,111/4',
-   '-917.2,114.3/-917,111.9/5','-914.8,100.2/-914.7,98.3/4','-916.7,119.4/-916.4,116.5/44'
+   '-917.2,114.3/-917,111.9/5','-914.8,100.2/-914.7,98.3/4','-916.7,119.4/-916.4,116.5/33',
+   '-914.9,90.7/-914.5,86.5/4','-898.2,87.3/-902.4,87.1/4','-888.2,87.7/-888.2,86.7/4',
+   '-872.8,91.6/-872.5,88.4/4','-876.5,88.3/-876.4,87.3/4','-910.3,86.7/-913.5,86.6/4'
  ]],
  ['#e7c39d','#c07d5a',11,'brick',['-919.9,152.4/-918.8,141.1/23','-919.9,152.4/-920.9,152.3/4']],
  ['#eee1ca','#c59770',9,'stone',[
@@ -68,12 +100,49 @@ const groups=[
  ['#f6ead3','#b1714b',8,'classic',['-929.2,-70.6/-929,-73/4']]
 ]
 const palette=new Map()
-for(const [body,roof,band,house,keys] of groups){
- const finish={body,roof,band,house}
+for(const [body,roof,band,house,keys,details] of groups){
+ const finish={body,roof,band,house,...details}
  for(const key of keys)palette.set(key,finish)
 }
+
+// A bay recorded as its own floor plan has no ground front. The narrow
+// edges connect it to the house. Use the long free edge for the rail and
+// reuse this profile on each floor, including the return round a corner.
+export function projectedRails(writer,p,base,h,levels,parapet){
+ const back=p.at(-1),q=p[0]
+ const side=Math.hypot(back[0]-q[0],back[1]-q[1])<1.6
+ const a=side?back:q,b=side?p.at(-2):back
+ const len=Math.hypot(b[0]-a[0],b[1]-a[1])
+ const dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len
+ const rot=-Math.atan2(dz,dx),phase=Math.abs(Math.round(a[0]*10))
+ const put=(color,x,y,z,w,t,d,tilt=0)=>writer.block(color,
+   (a[0]+b[0])/2+dx*x-dz*z,base+y,(a[1]+b[1])/2+dz*x+dx*z,w,t,d,rot,tilt)
+ const white='#edece4',shade='#665452',level=h/levels
+ for(let j=0;j<levels;j++){
+   const y=level*j
+   put(parapet,0,y+.34,.048,len,.68,.143)
+   put(white,0,y+.89,.107,len,.05,.058)
+   put('#4c4a4b',0,y+.734,.124,len,.043,.049)
+   for(let k=-1;k<=1;k++)put(white,k*(len*.5-.05),y+.787,.104,.041,.219,.044)
+   const rolled=(phase+j)%3===0,span=len-.18
+   put(shade,0,y+level-.19,.063,span,.114,.132)
+   const depth=rolled?.51:.139
+   put('#edd2bb',0,y+level-(rolled?.391:.253),.12+depth/2,span,.044,depth*1.23,.59)
+   const count=Math.max(2,Math.round(span/.393))
+   for(let k=0;k<count;k++){
+     const x=((k+.5)/count-.5)*span
+     put('#b77564',x,y+level-(rolled?.368:.23),.125+depth/2,.12,.021,depth*1.23,.59)
+   }
+   if((phase+j)%2===0){
+     const x=(j===1?.26:-.26)*len
+     put('#aa583d',x,y+.803,.193,.631,.195,.172)
+     put('#667742',x,y+.981,.171,.627,.181,.196)
+   }
+ }
+}
+
 export function centreFinish({p}){
  const [x,z]=p[0]
- if(x< -1180||x> -810||z< -126||z>400)return
+ if(x< -1180||x> -805||z< -126||z>400)return
  return palette.get(p[0]+'/'+p[1]+'/'+p.length)
 }
