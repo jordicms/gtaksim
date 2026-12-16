@@ -59,6 +59,35 @@ function frame(ring){
  return best
 }
 
+// The single L-shaped pitch next to the terrace contains three nets.
+// Two more sit on the east half of the old five-a-side pitch. Their
+// positions are measured in the frame of the surviving tennis court.
+// Keep local keys separate from OpenStreetMap way numbers.
+export const poolCourts=[-613.2,-35.25,Math.atan2(3.1,37.9)]
+function* pitches(surfaces){
+ for(const [type,ring] of surfaces){
+   if(type!=='pitch')continue
+   const key=[...ring[0],...ring[1]].join()
+   const data=byEdge.get(key)
+   const padel=(n,x,z,w,l)=>{
+     const p=offset(poolCourts,x,z)
+     p[2]+=Math.PI/2
+     return [{way:'torre-vicent-'+n,sport:'padel',club:false,municipal:true},{p,w,l}]
+   }
+   if(key==='-632.9,-42.9,-633.8,-54.3'){
+     yield padel(1,-10.07,-15.52,10.22,19.91)
+     yield padel(2,10.94,-15.52,10.22,19.91)
+     yield padel(3,10.94,-25.39,6.31,19.91)
+   }else if(data?.way===24739708){
+     yield padel(4,9.78,14.58,10.12,19.52)
+     yield padel(5,9.78,23.89,6.05,19.52)
+   }else if(data){
+     const bounds=frame(ring)
+     if(bounds)yield [data,bounds]
+   }
+ }
+}
+
 export function playingFields(map,obstacles=[]){
  const courts=[],fixtures=[],reservedAreas=[]
  function reserve(p,w,l){reservedAreas.push({p:footprint(p,w,l)})}
@@ -67,12 +96,7 @@ export function playingFields(map,obstacles=[]){
    obstacles.push({p:footprint(p,w,l),sport:kind})
    fixtures.push(f)
  }
- for(const [type,ring] of map.surfaces||[]){
-   if(type!=='pitch')continue
-   const data=byEdge.get([...ring[0],...ring[1]].join())
-   if(!data)continue
-   const bounds=frame(ring)
-   if(!bounds)continue
+ for(const [data,bounds] of pitches(map.surfaces||[])){
    const {sport,way,club}=data,{p}=bounds
    const {w,l}=bounds
    const tennis=sport==='tennis',paddle=sport==='padel',pickle=sport==='pickleball'

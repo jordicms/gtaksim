@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {aquaticView} from './aquaticView.js'
 import {clotView} from './clotView.js'
 import {salinesView} from './salinesView.js'
 import {estacioView} from './estacioView.js'
@@ -182,6 +183,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
+ if(plan.aquatic)aquaticView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.aquatic.items)
  if(plan.clot)clotView({batch,scene,outcrop,props,plants,height,stamp,paving,strip,lights,paint},plan.clot.items)
  if(plan.salines)salinesView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.salines.items)
  if(plan.estacio)estacioView({batch,scene,props,plants,height,stamp,paving,strip,lights,breezes},plan.estacio)

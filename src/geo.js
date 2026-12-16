@@ -173,6 +173,7 @@ export function elevation(map){
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
+ const poolCourts=map.roads?.some(r=>r.id===297971729)
  const montecasim=map.roads?.some(r=>r.id===297971759)
  const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
  return desertProfile(map.roads||[],(x,z)=>{
@@ -187,6 +188,13 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   // Three rows of courts share the terrace below the pool. Without
+   // this bed the DEM buries one end of each glass screen in the ground.
+   if(poolCourts&&x> -650&&x< -575&&z> -78&&z<4){
+     const u=clamp(Math.min((x+650)/14,(-575-x)/16,(z+78)/12,(4-z)/12),0,1)
+     const bed=11.14-(x+613)*.003-(z+35)*.005
+     return value+(bed-value)*u*u*(3-2*u)
+   }
    // A single 50 m DEM cell spans both petrol stations, cutting a
    // six-metre cross-slope through the two canopies. Keep the N-340's
    // longitudinal grade and join its level apron to the two banks.

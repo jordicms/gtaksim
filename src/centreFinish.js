@@ -1,6 +1,12 @@
 // The survey often splits one building into a corner, shallow bays
 // and a staircase. Share the plaster and roof across those seams.
 const groups=[
+ ['#dcb877','#aa603f',4,'classic',['-765,-42.1/-765,-41.7/16','-773.6,-46.7/-769.5,-47/4']],
+ ['#ebccac','#9d5842',4,'classic',['-764.3,-32.7/-768.8,-32.3/11']],
+ ['#dec89f','#b9ac97',11,'brick',['-664.7,-61.4/-676.6,-60.3/25'],{minimum:3.8}],
+ ['#e5dabe','#e8e9e5',null,'brick',['-680.6,-21.3/-743.7,-15.9/6'],{minimum:11.63}],
+ ['#e4cb9e','#dfd8c8',null,'brick',['-668.8,-20.5/-670.8,-20.3/6','-659.1,-21.4/-668.8,-20.5/12'],{minimum:4.355}],
+ ['#e8e5d9','#e2dfd8',null,'white',['-637.5,-19.6/-658.8,-17.6/13'],{minimum:9.16}],
  ['#f5e8cb','#ac6945',null,'stone',[
    '-820.7,-496.5/-824.1,-496.8/4','-826.5,-494/-827.1,-494.1/8','-816.6,-494.2/-820.9,-494.6/6'
  ]],
@@ -240,6 +246,6 @@ export function projectedRails(writer,p,base,h,levels,parapet){
 
 export function centreFinish({p}){
  const [x,z]=p[0]
- if(!(x>= -1360&&x<= -805&&z>= -126&&z<=440||x>= -1120&&x<= -780&&z>= -610&&z<= -341||x>= -1120&&x<= -1090&&z>=890&&z<=910||x>= -885&&x<= -651&&z>=2294&&z<=2728))return
+ if(!(x>= -780&&x<= -630&&z>= -65&&z<= -16||x>= -1360&&x<= -805&&z>= -126&&z<=440||x>= -1120&&x<= -780&&z>= -610&&z<= -341||x>= -1120&&x<= -1090&&z>=890&&z<=910||x>= -885&&x<= -651&&z>=2294&&z<=2728))return
  return palette.get(p[0]+'/'+p[1]+'/'+p.length)
 }

@@ -38,6 +38,20 @@ export function retailBlocks(map,solid,labels=[]){
        face.curb=style.id==='salvador-anticuarios'?1.09:2.41
      }
    }
+   // The pool and the bar look into a single courtyard. Keep the two
+   // doors and the pavilion on Torre Sant Vicent in the street index.
+   // Their paving follows the fence and visor, not the wall normals.
+   if(bi===21066||bi===21068&&i<=14){
+     face.way=297971729
+     face.curb=0
+   }
+   if(style.id==='lavamac-benicassim'){
+     face.way=23957917
+     face.curb??=4.07
+     const key=['elies-casa','elies-reja','elies-zaguan'].includes(style.panel)?'elies-arcos':style.panel?'elies-balcon':'elies-vidrio'
+     face.gallery=[artwork.indexOf(key)]
+     face.galleryDepth=.069
+   }
    if(style.id==='salvador-anticuarios'&&!corner){
      face.gallery=[artwork.indexOf('mercat-1901')]
      face.galleryDepth=.065
@@ -87,7 +101,27 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='santa-rita'){
+   if(row.id==='piscina-municipal'){
+     wing(21068,4,'piscina-lamas')
+     wing(21068,6,'piscina-letras')
+     wing(21068,8,'piscina-retorno')
+     wing(21068,9,'piscina-panel')
+     wing(21068,10,'piscina-discos')
+   }else if(row.id==='cafeteria-piscina'){
+     wing(21068,14,'piscina-ladrillo')
+     wing(21068,21,'piscina-bar')
+     wing(21068,22,'piscina-salida')
+     wing(21068,13,'piscina-menu')
+   }else if(row.id==='pabellon-municipal'){
+     wing(21066,2,'pabellon-testero')
+     wing(21066,4,'pabellon-ventanas')
+   }else if(row.id==='lavamac-benicassim'){
+     wing(20456,12,'elies-portal')
+     wing(20456,14,'elies-persiana',undefined,.99)
+     wing(20459,8,'elies-casa')
+     wing(20459,9,'elies-zaguan')
+     wing(20459,10,'elies-reja')
+   }else if(row.id==='santa-rita'){
      wing(773,2,'ermita-derecha')
      wing(865,2,'ermita-izquierda')
      wing(771,4,'ermita-hastial')

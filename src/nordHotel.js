@@ -21,7 +21,7 @@ function mast(k,i){
    o('#ffd739',x,z+.029,6.151+.34*Math.cos(a),.044,.053,.044)
  }
 }
-function bikeRack(k){
+export function bikeRack(k){
  const {b,t,o}=k
  for(let j=0;j<3;j++){
    const u=(j-1)*.774,c=[blue,'#b63939',ink][j]

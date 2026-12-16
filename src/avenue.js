@@ -20,15 +20,16 @@ export function avenue(scene,height,props,facadeRng,writer){
      batch.add(props.Flor||sprig,props.Flor?0xffffff:pick(['#e71e6a','#eb3d78','#ff7398','#bc225c']),x+cos(a)*w*.74,height(x,z)+h*(1.15+r()*.62),z+sin(a)*d*.82,w*.44,h*.46,d*.53,a)
    }
  }
- function palm(x,z,h){
-   const b=height(x,z),lean=(r()-.5)*.11,a=r()*6
-   const size=.178+r()*.085
+ function palm(x,z,h,growth=1,dice=r){
+   const b=height(x,z),lean=(dice()-.5)*.11,a=dice()*6
+   const size=(.178+dice()*.085)*growth
    batch.add(trunk,0xffffff,x-h*lean/2,b+h*.5,z,size,h,size,0,0,lean)
    x-=h*lean
-   batch.add(ball,'#65432a',x,b+h-.23,z,.55,.92,.55)
+   batch.add(ball,'#65432a',x,b+h-.23,z,.55*growth,.92*growth,.55*growth)
    for(let i=0;i<20;i++){
-     const scale=.69+r()*.38
-     batch.add(leaf,pick(['#639034','#698936','#8ca43e','#4e7a38','#87a84a']),x,b+h,z,scale,scale,scale,a+i*2.4,0,i/19*1.52-.58)
+     const scale=(.69+dice()*.38)*growth
+     const color=['#639034','#698936','#8ca43e','#4e7a38','#87a84a'][Math.floor(dice()*5)]
+     batch.add(leaf,color,x,b+h,z,scale,scale,scale,a+i*2.4,0,i/19*1.52-.58)
    }
  }
  function section(a,b,width){

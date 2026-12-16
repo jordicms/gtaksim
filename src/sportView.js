@@ -17,7 +17,7 @@ function markings(view,court){
  const racquet=tennis||paddle||pickle
  const turf=way%3===0?'#498853':'#578f5c',clay=way%2?'#b7684b':'#c27750'
  const courtColor=club?carpet.has(way)?'#347798':'#568e7a':way%4===2?clay:way%4===1?'#47899f':'#599173'
- const base=racquet?paddle?'#2974a5':pickle?'#4582a2':courtColor:basket?'#b6694c':fronton?'#608879':turf
+ const base=court.municipal?'#719364':way===24739710?'#77946b':racquet?paddle?'#2974a5':pickle?'#4582a2':courtColor:basket?'#b6694c':fronton?'#608879':turf
  const mm=d>65?.145:racquet?.078:.101
  const stripe=(x,z,u,v)=>floor(chalk,x,z,u,v,.052)
  const line=(z,width=a,x=0)=>stripe(x,z,width,mm)

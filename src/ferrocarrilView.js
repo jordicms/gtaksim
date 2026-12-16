@@ -1,65 +1,13 @@
 import * as T from 'three'
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {texture,painting} from './art.js'
-import {random} from './geo.js'
+import {brickwork} from './brickwork.js'
+import {painting} from './art.js'
 import {kit} from './hotelGardens.js'
-import {entrance,pairs,doorSpace} from './ferrocarril.js'
+import {entrance,pairs} from './ferrocarril.js'
 import {villaStreet,pricklyPear} from './railVillas.js'
 
 const white='#fbfaf3',cap='#efece6',concrete='#b5b1aa',seam='#858688',metal='#525860',
  ink='#20262b',shadow='#373c43',glass='#354e58',steel='#999d9e',bronze='#967452'
 const pair=[-1,1],next=3.68
-
-// A two-metre repeating tile with a half-brick stagger. Paired diffuse
-// and tangent space maps keep the courses legible at grazing angles.
-function facing(){
- function tile(normal){
-   const rng=random(875)
-   const map=texture((c,w,h)=>{
-     c.fillStyle=normal?'#8080ff':'#c6c6bf';c.fillRect(0,0,w,h)
-     for(let j=0;j<24;j++)for(let i=-1;i<8;i++){
-       const x=(i+(j%2)*.5)*w/8,y=j*h/24,u=w/8,v=h/24
-       const tone=238+Math.floor(rng()*14)
-       c.fillStyle=normal?'#8080ff':'rgb('+tone+','+tone+','+(tone-3)+')'
-       c.fillRect(x+1,y+1,u-2,v-2)
-       if(!normal)continue
-       c.fillStyle='#5080f6';c.fillRect(x+1,y+1,1,v-2)
-       c.fillStyle='#b080f6';c.fillRect(x+u-2,y+1,1,v-2)
-       c.fillStyle='#80b0f6';c.fillRect(x+1,y+1,u-2,1.35)
-       c.fillStyle='#8050f6';c.fillRect(x+1,y+v-2,u-2,1.35)
-     }
-   },512,384)
-   if(normal)map.colorSpace=T.NoColorSpace
-   return map
- }
- return new T.MeshStandardMaterial({map:tile(false),normalMap:tile(true),roughness:.86,normalScale:new T.Vector2(.87,.87)})
-}
-
-// Keep the mortar lines on the same datum across piers, parapet and
-// chimneys. Both pairs share a material and a draw call.
-function brickwork(view){
- const pieces=[]
- const datum=view.height(entrance[0],entrance[1])
- function at({p,y0}){
-   const [u,v]=doorSpace(p)
-   return (x,z,y,w,h,d)=>{
-     const g=new T.BoxGeometry(w,h,d).translate(x,y,z)
-     const {position:p0,normal:n,uv}=g.attributes
-     for(let i=0;i<p0.count;i++){
-       const a=n.getX(i)?-p0.getZ(i)*n.getX(i):p0.getX(i)*(n.getZ(i)||1)
-       const t=n.getY(i)?p0.getZ(i):p0.getY(i)
-       uv.setXY(i,a*.5,t*.5)
-     }
-     pieces.push(g.rotateY(p[2]-entrance[2]).translate(u,y0-datum,v))
-   }
- }
- function finish(){
-   const mesh=new T.Mesh(mergeGeometries(pieces),facing())
-   mesh.position.set(entrance[0],datum,entrance[1]);mesh.rotation.y=entrance[2]
-   mesh.receiveShadow=mesh.castShadow=true;view.scene.add(mesh)
- }
- return {at,finish}
-}
 
 function residences({b,t,wall,seto,q,y0},view,home){
  for(const s of pair){
@@ -217,7 +165,7 @@ function interior({b,floor}){
 }
 
 export function railView(view){
- const bricks=brickwork(view)
+ const bricks=brickwork(view,entrance)
  for(const p of pairs){
    const garden=kit(view,p),home=p===entrance
    residences({...garden,wall:bricks.at(garden)},view,home)

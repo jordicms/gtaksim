@@ -8,6 +8,7 @@ const queryText=s=>fold(s).replace(/\bbaier\b/g,'bayer').replace(/\bcastellon\b/
 
 // Aliases preserve bookmarks after merging duplicate directory listings.
 export const renamed=new Map([
+ ['local-picadilly-coffee','local-cafeteria-piscina'],
  ['local-ctrl-innova','local-latelier-de-clara'],
  ['local-peluqueria-cris','local-acm-nails'],
  ['local-sun-magic','local-san-miguel-e-hijos'],

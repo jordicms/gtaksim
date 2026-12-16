@@ -29,7 +29,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 81 | 457 | 9 | 4 |
 | [Carrer de Miquel Peris i Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-miquel-peris-i-segarra) | 39 | 197 | 0 | 5 |
 | [Carrer de Montevideo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-montevideo) | 6 | 39 | 0 | 1 |
-| [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 17 | 161 | 1 | 3 |
+| [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 18 | 113 | 1 | 3 |
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
 | [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
 | [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 42 | 268 | 3 | 2 |
@@ -53,7 +53,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-pau) | 29 | 199 | 10 | 2 |
 | [Carrer de la Sentinella](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sentinella) | 8 | 49 | 0 | 1 |
 | [Carrer de la Sequiota](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sequiota) | 24 | 260 | 12 | 3 |
-| [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 1 | 5 | 0 | 1 |
+| [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 13 | 128 | 3 | 1 |
 | [Carrer de la Torre d'en Doménec](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-d-en-domenec) | 14 | 71 | 0 | 1 |
 | [Carrer de la Vinya](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-vinya) | 28 | 201 | 0 | 2 |
 | [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 2 | 1 |

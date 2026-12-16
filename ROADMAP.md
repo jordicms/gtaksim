@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El siguiente tramo empieza en la piscina municipal.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. El siguiente tramo empieza en Les Torres.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 513 fachadas hechas a medida y 27 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 517 fachadas hechas a medida y 23 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **La piscina, su cafetería y el entorno de la estación.** Separar la puerta de la instalación, la terraza y el acceso a pie.
-2. **Les Torres y la salida hacia Castelló.** Contrastar los escaparates a ambos lados de los bloques y los accesos a talleres y naves.
+1. **Les Torres y la salida hacia Castelló.** Contrastar las dos caras de las manzanas y la continuidad de sus soportales, portales y persianas.
+2. **Talleres y naves.** Seguir los accesos del polígono, distinguir las fachadas públicas de las puertas de servicio y revisar el espacio para maniobrar.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 50 · La piscina, el pabellón y Mossén Elíes · 16 de diciembre de 2026
+
+- [Las dos puertas del 41, el porche del 43 y Mossén Elíes](README.md#la-piscina-el-pabellón-y-mossén-elíes) suman 14 vistas. La guía reúne 1.100 destinos y **Brisa-Piscina.html** recoge 20 comparaciones, cuatro en Eco.
+- [Vistas 728 a 739](COMERCIOS.md#vistas-de-calle), directorios y foto aérea para situar las puertas, el carril bici y las cinco pistas de pádel. El café de la piscina conserva la búsqueda Picadilly Coffee y su antiguo enlace. La terraza tiene ocho mesas con dos turnos y un paso al parque infantil.
+- La visera del pabellón deja pasar a pie. El acabado de ladrillo reutiliza la textura y el mapa de normales de Ferrocarril con otro color. El rótulo de la piscina, la letra de la cafetería, el cartel del seto y el dibujo del muro comparten una sola imagen.
+- Pruebas a pie desde la acera, a través del porche y hasta el parque. Salida de cada uno de los cinco coches de Mossén Elíes con ambas físicas desde el punto de llegada de la lavandería.
 
 ## Iteración 49 · El Clot y las estaciones de la N-340 · 16 de diciembre de 2026
 

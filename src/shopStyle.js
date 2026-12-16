@@ -175,16 +175,40 @@ const clotStyles={
  'repsol':['naranja','none','caps','white'],
  'santa-rita':['marfil','none','serif','stone'],
 }
-export const centreShops=[...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const aquaticStyles={
+ 'piscina-municipal':['azul','none','sans','brick'],
+ 'cafeteria-piscina':['marfil','none','serif','brick'],
+ 'pabellon-municipal':['azul','none','caps','brick'],
+ 'lavamac-benicassim':['granate','none','caps','classic'],
+}
+export const centreShops=[...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'elies-vidrio':'lavamac-benicassim','elies-balcon':'lavamac-benicassim','elies-arcos':'lavamac-benicassim',
  'ermita-oculo':'santa-rita','ermita-cal':'santa-rita','ermita-pisos':'santa-rita',
  'mercat-1901':'salvador-anticuarios',
  'canario-mirador':'cristaleria-el-canario',
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'piscina-letras':'piscina-municipal',
+ 'piscina-retorno':'piscina-municipal',
+ 'piscina-lamas':'piscina-municipal',
+ 'piscina-discos':'piscina-municipal',
+ 'piscina-ladrillo':'cafeteria-piscina',
+ 'piscina-bar':'cafeteria-piscina',
+ 'piscina-salida':'cafeteria-piscina',
+ 'pabellon-ventanas':'pabellon-municipal',
+ 'pabellon-testero':'pabellon-municipal',
+ 'elies-portal':'lavamac-benicassim',
+ 'elies-persiana':'lavamac-benicassim',
+ 'elies-casa':'lavamac-benicassim',
+ 'piscina-panel':'piscina-municipal',
+ 'piscina-menu':'cafeteria-piscina',
+ 'elies-reja':'lavamac-benicassim',
+ 'elies-zaguan':'lavamac-benicassim',
+
  'montecasim-taller':'montecasim-i',
  'montecasim-servicios':'montecasim-i',
  'montecasim-muro':'montecasim-i',
@@ -489,6 +513,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...aquaticStyles,
  ...clotStyles,
  ...alberedaStyles,
  ...salinesStyles,

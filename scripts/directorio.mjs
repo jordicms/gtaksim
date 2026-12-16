@@ -3,6 +3,13 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-barpiscina':["El bar de la Piscina, terraza","https://www.google.com/maps/search/?api=1&query=El%20bar%20de%20la%20Piscina%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'piscina41':["ficha del Ayuntamiento","https://ayto.benicassim.es/piscina/"],
+ 'piscinaweb':["las instalaciones de la piscina","https://www.piscinabenicassim.es/instalaciones.php"],
+ 'pabellon43':["Pabellón Municipal de Deportes en la guía turística","https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=48"],
+ 'pabellon-web':["Polideportivo Municipal","https://turismo.benicassim.es/lugar/polideportivo-municipal/"],
+ 'piscina-aerea':["vista aérea del recinto","https://www.google.com/maps/@?api=1&map_action=map&center=40.051935,0.0651617&zoom=20&basemap=satellite"],
+ 'pistas22':["ampliación municipal de pádel","https://ayto.benicassim.es/noticia/benicassim-suma-una-nueva-pista-de-padel-en-el-polideportivo-municipal/"],
  'mapa-ermita':["Santa Rita Ermita, acceso y jardín en marzo de 2024","https://www.google.com/maps/search/?api=1&query=Santa%20Rita%20Ermita%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'nacional-988':["N-340, kilómetro 988","https://gasolineras.facua.org/gasolinera-bp-montecasim-md-benicasimbenicassim/"],
  'nacional-986':["Repsol · N-340, km 986,8","https://www.repsol.es/buscador-eess-y-puntos-de-recarga/castellon/benicasim/cr-n-340-9868/"],
@@ -435,6 +442,12 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Las dos entradas de Torre Sant Vicent y Mossén Elíes',
+  '',
+  '- **El patio del 41.** La '+source('piscina41')+' incluye piscina, gimnasio y bar. La cafetería da a la calle y la entrada de la piscina queda en el lateral derecho del patio. Las vistas 728 a 732 guían las palmeras, los vinilos de '+source('piscinaweb')+' y las letras sobre ladrillo. Las mesas de '+source('mapa-barpiscina')+' dan a las pistas. Se mantiene la búsqueda de '+source('o/n9116784896')+' y su enlace. No se ha podido confirmar un segundo café en esa esquina.',
+  '- **El porche del 43.** El '+source('pabellon43')+' ocupa la nave alta del '+source('pabellon-web')+'. El porche de las vistas 733 y 734 queda abierto. La '+source('piscina-aerea')+' y la '+source('pistas22')+' sitúan tres pistas dobles y dos individuales junto a la de tenis. Los juegos detrás del seto siguen las vistas 738 y 739. Las medidas de las pistas, la altura de las naves y los paneles de cubierta son aproximadas.',
+  '- **Mossén Elíes.** Las vistas 735 a 737 y la ficha de '+source('c/lavamac-benicassim')+' sitúan el rótulo granate de la lavandería en el número 6. El portal y la persiana contigua siguen bajo el balcón abierto. El tendedero y el interior son una interpretación.',
+  '',
   '### El Clot y las estaciones de la N-340',
   '',
   '- **Santa Rita.** El acceso arbolado del '+source('r/bar-e-ristorante-santa-rita-ermita')+' da al jardín del Clot. La puerta de madera bajo el arco, las contraventanas, la espadaña y el pozo siguen las fotos de '+source('mapa-ermita')+'. Se puede entrar a pie por la tapia y rodear el pozo. La terraza, el interior del recinto y la altura del torreón son aproximaciones.',

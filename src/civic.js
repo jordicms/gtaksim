@@ -107,6 +107,8 @@ export function railGarage({p,levels}){
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
  if(railGarage(b))return true
+ // The trapezoid on Torre Sant Vicent is the visor over an open porch.
+ if(b.p.length===4&&b.p[0][0]===-716.4&&b.p[0][1]===-70.3&&b.p[1][0]===-732.4)return true
  // The cadastral overhang and its recessed base at 152 share one
  // footprint with the shops and upper terraces of the two-level court.
  const [x,z]=b.p[0]
@@ -125,6 +127,10 @@ export function serraWings({p}){
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
  if(levels!==1)return p
+ // The door of the pool café opens along the glass wall under the
+ // short canopy. Move its 30 cm recess one metre along the same line.
+ if(p.length===25&&p[0][0]===-664.7&&p[0][1]===-61.4)
+   return [...p.slice(0,11),[-649.62,-70.08],[-649.59,-69.78],...p.slice(13)]
  // The 47 m outline on the town side of Montecasim includes both
  // open pump bays and the entire service lane. Only the shop is solid.
  if(p.length===6&&p[0][0]===-1074.4&&p[0][1]===-482.5&&p[1][1]===-529.6)
@@ -170,6 +176,10 @@ const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-
 const healthCentre=new Set(['-954.9,422.9','-947.7,422.3','-926.3,420.4'])
 export function civicBlock(b){
  const [x,z]=b.p[0]
+ if(z> -62&&z< -19){
+   if(x===-680.6&&z===-21.3)return '#e5dabe'
+   if(x===-664.7&&z===-61.4||x===-659.1&&z===-21.4||x===-637.5&&z===-19.6||x===-668.8&&z===-20.5)return '#e4cb9e'
+ }
  if(x===-826.8&&z===-490.8&&b.p.length===6)return '#c0a37c'
  if(z>360&&z<440){
    if(healthCentre.has(x+','+z)||x===-977.9&&z===365)return '#f1efea'

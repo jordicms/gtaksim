@@ -4,6 +4,28 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ piscina:{title:"La piscina y el pabellón",views:[
+  ["las-palmeras-del-41","Desde el carril bici, la entrada lateral del 41 y las palmeras."],
+  ["los-tres-vinilos","Vinilos del vidrio, cada uno en su propio paño."],
+  ["la-ola-de-la-piscina","Visera, nombre del centro y figura con las ondas."],
+  ["el-ladrillo-del-41","Letras sobre las hiladas de ladrillo claro."],
+  ["local-cafeteria-piscina","Puerta de la cafetería bajo el alero de madera."],
+  ["el-porche-del-43","Marquesina y huecos azules del pabellón desde la calle."],
+  ["las-puertas-azules","El antiguo volumen cerrado da paso al porche."],
+  ["entre-dos-cubiertas","Pasillo entre las dos instalaciones y ventanales altos."],
+  ["el-bar-de-las-pistas","Las mesas de la cafetería y el mostrador detrás del cristal."],
+  ["desde-el-padel","La terraza a la sombra junto a las pistas."],
+  ["las-pistas-de-cristal","Pista individual y dobles, con pasos entre los cristales."],
+  ["los-columpios-del-41","Valla de colores y tobogán a la altura de los columpios."],
+  ["la-tapia-de-elies","Muro de Mossén Elíes, plazas en batería y paso de peatones."],
+  ["los-balcones-de-mossen-elies","Miradores y terraza corrida sobre la lavandería."],
+  ["local-lavamac-benicassim","Rótulo granate y puertas de las máquinas en el número 6."],
+  ["al-cerrar-el-pabellon","El porche del polideportivo iluminado por la noche."],
+  ["las-palmeras-del-41","El patio desde la acera en Eco.",true],
+  ["las-puertas-azules","La entrada del pabellón bajo la cubierta en Eco.",true],
+  ["desde-el-padel","La terraza entre las dos pistas y el parque en Eco.",true],
+  ["los-balcones-de-mossen-elies","Balcón, miradores y hueco de la tienda en Eco.",true]
+ ]},
  clot:{title:"El Clot y las estaciones de la N-340",views:[
   ["la-higuera-del-clot","El letrero de madera queda entre la cancela blanca y la higuera. La entrada a pie está abierta."],
   ["la-tapia-de-travesura","La pantalla verde sigue la tapia hasta el jardín de la torre."],

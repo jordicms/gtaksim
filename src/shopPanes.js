@@ -81,6 +81,7 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'lavamac-benicassim':[24,2.618,.543,.543,403,4,103,54],
  'asador-placa':[208,2.52,.68,.68,103,89,306,41],
  'siomara-carrer-de-sant-a':[479,2.35,.416,.416,422,92,75,43],
  'santa-pola':[466,2.52,.76,.76,424,3,78,78],
