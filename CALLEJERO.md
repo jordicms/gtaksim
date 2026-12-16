@@ -30,7 +30,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Miquel Peris i Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-miquel-peris-i-segarra) | 39 | 197 | 0 | 5 |
 | [Carrer de Montevideo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-montevideo) | 6 | 39 | 0 | 1 |
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 17 | 161 | 1 | 3 |
-| [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 30 | 187 | 3 | 2 |
+| [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
 | [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
 | [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 41 | 266 | 3 | 2 |
 | [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
@@ -56,7 +56,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 1 | 5 | 0 | 1 |
 | [Carrer de la Torre d'en Doménec](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-d-en-domenec) | 14 | 71 | 0 | 1 |
 | [Carrer de la Vinya](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-vinya) | 28 | 201 | 0 | 2 |
-| [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 4 | 1 |
+| [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 2 | 1 |
 | [Carrer de les Oliveres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-oliveres) | 32 | 308 | 3 | 6 |
 | [Carrer del 25 d'Abril](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-25-d-abril) | 18 | 88 | 0 | 2 |
 | [Carrer del Clot](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-clot) | 13 | 68 | 1 | 3 |
@@ -66,7 +66,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 3 | 2 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 5 | 2 |
 | [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 15 | 160 | 5 | 1 |
-| [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 1 |
+| [Carrer del Metge Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-metge-segarra) | 10 | 63 | 3 | 2 |
 | [Carrer del Músic Albéniz](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-music-albeniz) | 18 | 174 | 3 | 2 |
 | [Carrer del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-raim) | 3 | 67 | 0 | 1 |
 | [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 33 | 254 | 11 | 2 |

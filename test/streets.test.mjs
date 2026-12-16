@@ -27,9 +27,9 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,71)
  assert.equal(fronts.size,1187)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1628)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),327)
- assert.equal(directory.reduce((n,r)=>n+r.plates,0),146)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1629)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),324)
+ assert.equal(directory.reduce((n,r)=>n+r.plates,0),147)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{
  const {Todos,Calles,Centro,Montaña}=tripGroups
@@ -74,7 +74,7 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
    }),road.name)
    signs++
  }
- assert.equal(signs,146)
+ assert.equal(signs,147)
  assert.equal(stepped,400)
  assert.equal(metres.toFixed(2),'11196.53')
 })

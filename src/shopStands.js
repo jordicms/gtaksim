@@ -9,8 +9,9 @@ import {move,yaw,segment} from './geo.js'
 // for navigation. Each list gives the original corner indices to retain.
 // At 9 and 101 the first vertex is in the middle of the shopfront.
 // Shift the ring to its first corner before joining the short edges.
-const startAtCorner=new Set([20071,21464])
+const startAtCorner=new Set([20071,20870,21464])
 const runs=new Map([
+ [20858,[11,6,11]],[20870,[8,4,8]],
  // The paired premises at Desert 2 share a straight ground floor.
  // On the service lane the display wraps around the corner of the pool shop.
  [18377,[7,0,2]],[18372,[14,10,13]],[17892,[17,1,4]],
@@ -109,8 +110,8 @@ export const terraceSigns={
 // The same offsets place both the furniture and its solid outline. A
 // table runs along the wall, leaving a through path on the pavement.
 // The curbside rows have a pedestrian passage behind the chairs.
-const atCurb={koppo:2.55,kofu:2.02,'el-raconet':2.46,'cafe-rebeca':2.35,'la-corretgera':2.61}
-export const steppedSeats=id=>id==='el-raconet'||id==='cafe-rebeca'||id==='la-corretgera'
+const atCurb={'nou-casino':2.65,koppo:2.55,kofu:2.02,'el-raconet':2.46,'cafe-rebeca':2.35,'la-corretgera':2.61}
+export const steppedSeats=id=>id==='nou-casino'||id==='el-raconet'||id==='cafe-rebeca'||id==='la-corretgera'
 export const seatingDepth=id=>atCurb[id]??.805
 export const seatingWidth=1.69
 export function tablePoints(map,row,u){

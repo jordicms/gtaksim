@@ -333,7 +333,7 @@ export function buildWorld(scene,map,height,props,options={}){
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
-  if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
+  if(town)centre({scene,plan:town,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})

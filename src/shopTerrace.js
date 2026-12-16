@@ -9,10 +9,11 @@ export function terrace(store,block,{width,h,height}){
  const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
  const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
  const bistro=store.trade==='helados'||store.trade==='cafe'
- const cafe=id==='cafe-rebeca'||id==='la-corretgera'
+ const casino=id==='nou-casino'
+ const cafe=id==='cafe-rebeca'||id==='la-corretgera'||casino
  const curb=seatingDepth(id)>1.9,bar=id==='koppo'||id==='kofu'
- const frame=curb?slate:timber?wood:onBeach?white:seed%2?metal:slate
- const fabric=curb||id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
+ const frame=casino?'#b9c9cc':curb?slate:timber?wood:onBeach?white:seed%2?metal:slate
+ const fabric=casino?'#759bad':curb||id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
  // The ground of the procedural plots sits just below the pavement. A
  // narrow strip finishes the threshold, leaving the street mesh intact.
  const apron=Math.min(store.reach,1.56)
@@ -51,7 +52,23 @@ export function terrace(store,block,{width,h,height}){
    block(leg,x,.821,z,.527,.054,.548)
    block(top,x,.865,z,.633,.054,.631)
    if(timber||bar)for(let k=-1;k<=1;k++)block(bar?'#151618':'#5a3b2b',x+.161*k,.895,z,.012,.008,.615)
-   if(j%2||bistro)plant(x,z,.895+(store.steps?.[j]??0),.245)
+   if(casino){
+     // The mast goes through the centre of the table. The other end of
+     // each rib meets the canvas lip without a post in the walking aisle.
+     const y=2.298
+     block(frame,x,1.613,z,.047,1.562,.047)
+     block(white,x,y+.094,z,.114,.137,.114)
+     for(const side of [-1,1]){
+       block(white,x+side*.497,y-.084,z,1.018,.044,1.96,0,-side*.174)
+       block('#d3cab8',x+side*.493,y-.131,z,1.024,.029,.03,0,-side*.174)
+       block(cream,x+side*.98,y-.225,z,.031,.13,1.96)
+       for(const end of [-1,1]){
+         block('#fff5df',x+side*.493,y-.138,z+end*.976,1.011,.125,.032,0,-side*.174)
+         block(frame,x+side*.337,y-.2,z+end*.335,.923,.029,.037,0,side*.116,-side*end*.785)
+       }
+     }
+     block('#cc5741',x+.161,.942,z,.121,.092,.049)
+   }else if(j%2||bistro)plant(x,z,.895+(store.steps?.[j]??0),.245)
    else{
      for(const k of [-1,1]){
        block('#f9eee1',x+k*.184,.908,z,.171,.033,.15)

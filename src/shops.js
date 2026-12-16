@@ -28,6 +28,8 @@ export function retailBlocks(map,solid,labels=[]){
    if(!corner&&['san-miguel-e-hijos','autoescola-el-desert','petinats-piluka','nieves','lacolada'].includes(style.id))face.curb??=5.28
    // The other end of the block already carries the finish of Nou Café.
    if(style.id==='lacolada')face.balusters=true
+   if(style.id==='cristaleria-el-canario')face.gallery=[artwork.indexOf('canario-mirador')]
+   if(style.id==='nou-casino')face.gallery=[artwork.indexOf('casino-band'),artwork.indexOf('casino-fins')]
    if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
    face.style='local'
    face.side=side
@@ -62,7 +64,28 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='lacolada'){
+   if(row.id==='papeleria-vallejo'){
+     infill('taina-corner',0,7.27)
+     infill('trinquet-3',7.27,row.wall[3])
+   }else if(row.id==='latelier-de-clara'){
+     wing(20856,8,'oliver-6',undefined,.58)
+     wing(20861,1,'oliver-lattice')
+   }else if(row.id==='servitrama-sl'){
+     wing(20870,4,'oliver-16',undefined,.78)
+   }else if(row.id==='caliu'){
+     infill('creus-2',0,row.wall[3])
+   }else if(row.id==='azahar-1991'){
+     infill('azahar-portal',row.wall[4])
+   }else if(row.id==='nou-casino'){
+     // The coffee shop opens onto the park, beyond the other end of the hall.
+     wing(21237,1,'casino-curtains')
+     wing(21236,5,'casino-hall')
+     wing(21232,4,'casino-steps')
+   }else if(row.id==='cristaleria-paolo-paterno'){
+     const p=buildings[21702].p,half=dist(p[1],p[2])*.5
+     wing(21702,1,'creus-7',half)
+     wing(21702,1,'creus-5',half,.38,true)
+   }else if(row.id==='lacolada'){
      // The door is on the chamfer. The two blue returns belong to the
      // same business and the next stone door serves the flats upstairs.
      const wall=buildings[19921].p,glazing=5.31

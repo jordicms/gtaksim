@@ -1,5 +1,5 @@
 import {centreElevation} from './centreShops.js'
-import {centreShops,centreSides} from './shopStyle.js'
+import {centreShops,centreSides,centreStoreys} from './shopStyle.js'
 import {bayerElevation} from './bayerShops.js'
 import {tomasElevation} from './tomasShops.js'
 import {pinarElevation} from './pinarShops.js'
@@ -63,7 +63,7 @@ export function elevationArt(c,id){
  }
  // Several entrances have markedly different proportions
  // from a retail display. Ground-floor elevations keep their own scale.
- if(centreShops.includes(id)||Object.hasOwn(centreSides,id)){
+ if(centreShops.includes(id)||Object.hasOwn(centreSides,id)||Object.hasOwn(centreStoreys,id)){
    centreElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(bayerShops.includes(id)||Object.hasOwn(bayerSides,id)){
    bayerElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

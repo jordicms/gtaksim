@@ -134,10 +134,37 @@ const oliveresStyles={
  'clinica-dental-zaldivar':['azul','none','sans','white'],
  'fisioterapia-y-osteopatia-maria-silvestre':['blanco','none','thin','brick'],
 }
-export const centreShops=[...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const creusStyles={
+ 'papeleria-vallejo':['carmin','none','serif','brick'],
+ 'cristaleria-el-canario':['azul','none','caps','classic'],
+ 'latelier-de-clara':['blanco','none','script','terra'],
+ 'servitrama-sl':['marfil','none','sans','white'],
+ 'caliu':['marfil','none','thin','white'],
+ 'cristaleria-paolo-paterno':['azul','none','script','brick'],
+ 'azahar-1991':['mar','none','serif','white'],
+ 'nou-casino':['botella','none','caps','stone'],
+}
+export const centreShops=[...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
+export const centreStoreys={
+ 'canario-mirador':'cristaleria-el-canario',
+ 'casino-band':'nou-casino','casino-fins':'nou-casino'
+}
 export const centreSides={
+ 'trinquet-3':'papeleria-vallejo',
+ 'taina-corner':'papeleria-vallejo',
+ 'oliver-6':'latelier-de-clara',
+ 'oliver-lattice':'latelier-de-clara',
+ 'oliver-16':'servitrama-sl',
+ 'creus-2':'caliu',
+ 'azahar-portal':'azahar-1991',
+ 'casino-curtains':'nou-casino',
+ 'casino-hall':'nou-casino',
+ 'casino-steps':'nou-casino',
+ 'creus-5':'cristaleria-paolo-paterno',
+ 'creus-7':'cristaleria-paolo-paterno',
+
  'tucolada-glass':'lacolada',
  'tucolada-gate':'lacolada',
  'oliveres-21':'lacolada',
@@ -322,7 +349,7 @@ export const avenueSides={'kailani-side':'kailani','phone-side':'the-phone-shop'
  'shopping-side':'inter-shopping-benicassim','colchon-side':'dormoa','hung-side':'chino-hung',
  'morales-side':'auto-reparaciones-morales-sl','morales-office':'auto-reparaciones-morales-sl',
  'castello-fruit':'kushala','castello-porch':'ujibike'}
-export const artwork=[...elevations,...Object.keys(centreSides),...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
+export const artwork=[...elevations,...Object.keys(centreSides),...Object.keys(centreStoreys),...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to
 // twelve larger originals is maintained by shopFocus near the player.
@@ -366,6 +393,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...creusStyles,
  ...oliveresStyles,
  ...desertStyles,
  ...mestresStyles,
@@ -542,7 +570,6 @@ const tailored={
  'mone-co':['marfil','linen','serif','classic'],
  'avi':['hierro','none','caps','brick'],
  'opticaudio':['azul','none','lower','brick'],
- 'azahar-1991':['negro','none','serif'],
  'orange':['naranja','none','lower'],
  'caixabank':['blanco','none','serif'],
  'bbva':['azul','none','caps'],

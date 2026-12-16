@@ -36,14 +36,20 @@ function layout(front,store,length,base,level){
  const bar=['cafe','bar','restaurante','pizza','vino','panaderia','helados'].includes(trade)
  return {width,x,bottom,headroom,cols,bay,door,height,signLo,signH,signW,shade,depth,valance,bar,h}
 }
-export function upperPanel(surface,point,i,y,top,count){
- plane(surface,[point(0,y,.041),point(1,y,.041),point(1,top,.041),point(0,top,.041)],
-   elevationTile(i),atlasSize(count))
+export function upperPanel(surface,point,i,y,top,count,depth=.041){
+ const rect=elevationTile(i),size=atlasSize(count)
+ plane(surface,[point(0,y,depth),point(1,y,depth),point(1,top,depth),point(0,top,depth)],rect,size)
+ if(depth>.1){
+   const [x,z,w,h]=rect
+   for(const u of [0,1])plane(surface,[point(u,y,.02),point(u,y,depth),point(u,top,depth),point(u,top,.02)],
+     [x+u*(w-17),z,17,h,1],size)
+ }
 }
 // Fold the printed canvas at the valance, keeping both UV rectangles
 // inside the original store's tile at either resolution. Values are
 // left, width, top, fold and hem in panel pixels, then reach in metres.
 const awnings={
+ 'cristaleria-paolo-paterno':[[10,429,35,57,77,.94]],
  decomadera:[[22,148,10,37,62,1.04]],
  'cris-ela':[[47,390,12,35,59,.91]],
  'els-llauradors':[[24,152,19,40,64,.81],[195,147,19,40,64,.81],[380,123,19,40,64,.81]],
@@ -73,6 +79,9 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'papeleria-vallejo':[484,2.52,.403,.72,475,3,33,51],
+ 'cristaleria-el-canario':[19,2.54,.728,.503,5,8,66,42],
+ 'azahar-1991':[478,2.42,.639,.614,205,20,50,73],
  'oliveres-21':[298,2.38,.68,.59,244,12,65,58],
  decomadera:[180,2.557,.816,.387,182,5,75,27],
  'butterfly-nails':[35,2.31,.545,.473,4,58,56,48],

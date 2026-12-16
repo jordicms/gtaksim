@@ -7,7 +7,7 @@ const stone='#c6b6a4',rim='#e5dbc6',blue='#235991',red='#aa3b34',deck='#e8b779',
 
 // The two sets of jets share a single draw and the renderer's existing
 // clock. A static frustum bound includes the whole rise of the spray.
-function spray(scene,breezes,sources){
+export function spray(scene,breezes,sources){
  const rng=random(129)
  const positions=[],velocity=[]
  for(const [x,y,z,h] of sources)for(let i=0;i<58;i++){
@@ -82,13 +82,13 @@ export function plazaFountain({scene,breezes,height,batch},origin){
 
 // Small playground boat, open bridge and two shorter rides. The hull,
 // ladders, slide and railings are solid parts in the park's local frame.
-export function playground({local},p,type){
+export function playground({local},p,type,{lever=red,coil='#84958c',chute='#bebfba',rail=red}={}){
  const b=(...args)=>local(p,box,...args)
  const t=(...args)=>local(p,tube,...args)
  const s=(...args)=>local(p,ball,...args)
  if(type==='spring'){
-   for(let j=0;j<5;j++)t(j%2?iron:'#84958c',0,0,.063+j*.079,j%2?.207:.135,.077,j%2?.207:.135)
-   b(red,0,0,.447,2.13,.185,.437,0,0,-.041)
+   for(let j=0;j<5;j++)t(j%2?iron:coil,0,0,.063+j*.079,j%2?.207:.135,.077,j%2?.207:.135)
+   b(lever,0,0,.447,2.13,.185,.437,0,0,-.041)
    for(const k of [-1,1]){
      b(red,k*.948,0,.67-.041*k,.25,.508,.42,0,0,-k*.21)
      b(iron,k*.594,0,.697,.065,.51,.063)
@@ -107,8 +107,8 @@ export function playground({local},p,type){
    return
  }
  if(type==='slide'){
-   b('#bebfba',0,0,.89,2.79,.084,.832,0,0,.609)
-   for(const k of [-1,1])b(red,0,k*.46,.991,2.84,.184,.078,0,0,.609)
+   b(chute,0,0,.89,2.79,.084,.832,0,0,.609)
+   for(const k of [-1,1])b(rail,0,k*.46,.991,2.84,.184,.078,0,0,.609)
    b('#aeb5b6',-1.42,0,.118,.63,.089,.894)
    return
  }

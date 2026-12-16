@@ -4,6 +4,26 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ creus:{title:"Les Creus, Mossèn Oliver y Trinquet",views:[
+  ["el-mirador-del-trece","La caja de madera vuela sobre la puerta de la cristalería. El pasamanos de la casa amarilla continúa en el balcón de al lado."],
+  ["local-cristaleria-el-canario","Dos paños de ventanas y cuarterones distinguen el número trece incluso con el detalle en Eco.",true],
+  ["cuatro-y-seis","El garaje del seis y el taller de pintura del cuatro comparten la fachada salmón. Un tramo de celosía remata la esquina."],
+  ["local-latelier-de-clara","Los caballetes y los cuadros ocupan el mismo bajo que en 2024 tenía el letrero de Ctrl Innova."],
+  ["la-oficina-del-catorce","El retranqueo de la oficina, el azulejo con el número y la galería del portal contiguo."],
+  ["las-dos-vitrinas","Las dos vitrinas de Vallejo separan los cuadernos por colores. La banderola se lee en las dos direcciones."],
+  ["el-tres-del-trinquet","El zaguán del tres queda entre la papelería y la vuelta de la agencia de viajes."],
+  ["las-capotas-de-caliu","El olivo y los dos toldos blancos se distinguen al entrar en Les Creus."],
+  ["local-caliu","Las capotas de Caliu proyectan sombra sobre la entrada. El zócalo de listones acaba en la persiana."],
+  ["azahar-en-les-creus","Azahar combina el porche de las flores con los dos expositores de vestidos y el portal de las viviendas."],
+  ["del-cinco-al-nueve","En el cinco y el siete se repite la casa de rejas verdes y zócalo rojo. El siete añade un balcón blanco."],
+  ["local-cristaleria-paolo-paterno","La cristalería de Paolo Paternò conserva el toldo azul, la malla, los tiestos de la ventana y la celosía de la esquina."],
+  ["las-ventanas-del-casino","Al girar desde Les Creus pasan primero las ventanas de cortinas blancas y después el portal."],
+  ["la-terraza-del-nou-casino","La cafetería abre hacia los juegos infantiles. Las cuatro sombrillas dejan leer el rótulo de la terraza."],
+  ["local-nou-casino","Sillas azules, pizarra de menú, barril y máquinas junto a las puertas acristaladas."],
+  ["la-fuente-de-la-guitarra","El surtidor sale de la guitarra y cae en un vaso con macetas en las esquinas. Detrás se ve la cafetería."],
+  ["los-juegos-de-la-plaza","Vista desde el banco, con el tobogán morado y el panel amarillo a un lado de la fuente.",true],
+  ["el-ajedrezado","Al otro lado quedan las figuras de muelle, la sombra de los plátanos, los bancos y la baranda junto a Pérez Bayer."]
+ ]},
  paso:{title:"El paso de Les Oliveres",views:[
   ["el-arco-de-les-oliveres","El paseo continúa bajo la carretera. Las dos jambas dejan libre el acceso desde Les Oliveres."],
   ["los-cuadros-amarillos","Los bolardos y los trazos amarillos de la zona despejada ante el paso."],

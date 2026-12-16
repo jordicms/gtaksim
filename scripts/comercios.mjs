@@ -185,6 +185,7 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ 'papeleria-vallejo':8.42,'azahar-1991':8.85,caliu:7.15,'cristaleria-paolo-paterno':10.83,
  decomadera:8.84,'cris-ela':3.82,'la-seta-azul':9.36,ofelia:14.62,'butterfly-nails':5.6,
  'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
  'cristaleria-benicasim':5.68,kinesis:6.02,'piscinas-interlagos':3.51,
@@ -244,7 +245,7 @@ function shades(used){
    shops.sort((a,b)=>a.anchor-b.anchor)
    for(const [i,[lo,hi]] of cuts(e,shops).entries()){
      const {item,way}=shops[i],style=design(item)
-     const projection={decomadera:1.04,'cris-ela':.91,'els-llauradors':.82,'barbacoa-cafe':1.49,'peluqueria-xaro':.93,'fruteria-tarrega':.77,'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
+     const projection={caliu:.826,'cristaleria-paolo-paterno':.94,decomadera:1.04,'cris-ela':.91,'els-llauradors':.82,'barbacoa-cafe':1.49,'peluqueria-xaro':.93,'fruteria-tarrega':.77,'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
      const v=Math.min(reach(way),projection??1.58)
      if(v<.54||!projection&&(style.awning==='none'||style.elevation>=0))continue
      const edge=(u,d)=>place(e,u/e.len,d)
@@ -387,13 +388,13 @@ function furnish(map,rows,g){
    if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&!['nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
+   if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    // The Amore terrace is on the narrow, steeper side of the avenue.
    const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)
    // The short Koppo frontage uses the continuation past the shutter.
    // At the mesón a separate strip leaves a passage along the wall.
-   const seats={'barbacoa-cafe':[-1.28,1.28],'cafe-rebeca':[-2.63,-.52,1.58],'meson-doma':[-4.62,-2.53,2.38,4.52],
+   const seats={'nou-casino':[-3.14,-1.03,1.08,3.19],'barbacoa-cafe':[-1.28,1.28],'cafe-rebeca':[-2.63,-.52,1.58],'meson-doma':[-4.62,-2.53,2.38,4.52],
      'la-corretgera':[-4.14,-2.03,1.98,4.08],koppo:[.04,2.14,4.24],kofu:[-3.18,-.68,1.49,3.66],
      'el-raconet':[-4.74,-2.62,-.5,1.62,3.74]}[row.id]??[]
    if(!seats.length&&count>0)for(let u=left;u>=1.88;u-=2.02)seats.push(round(-u),round(u))

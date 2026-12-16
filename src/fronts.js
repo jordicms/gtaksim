@@ -71,7 +71,10 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
      if(inTown(mx,mz))front.curb=d-q.width*.5
      edges[i]=front
      // Keep street plaques off the wider shop bands where awnings project.
-     if(!school&&!(length>3.5&&commercial)){
+     // The carved wooden panels of the mirador at Metge Segarra 13
+     // project across the full width of this return. Use the next wall.
+     const mirador=i===1&&x===-1046.5&&z===-261
+     if(!school&&!mirador&&!(length>3.5&&commercial)){
        const p=[mx,mz],score=Math.min(dist(p,q.a),dist(p,q.b))+(length<5?5:0)
        sites.push({q,p,score,front})
      }
@@ -165,6 +168,17 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  }
  for(let floor=0;floor<levels;floor++){
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
+   // A projecting oriel and the repeating window strips use the same
+   // artwork at street level and in the distant representation.
+   if(floor&&front.gallery){
+     const n=front.gallery.length===1?1:Math.max(1,Math.round(length/5.48))
+     const offset=front.gallery.length===1?.434:.065
+     for(let i=0;i<n;i++){
+       const local=(u,y,z)=>point((u+i)/n,y,z)
+       upperPanel(retail,local,front.gallery[Math.min(floor,front.gallery.length)-1],y,h,front.stores[0].count,offset)
+     }
+     continue
+   }
    if(floor===1&&front.upper!=null){
      upperPanel(retail,point,front.upper,y,h,front.stores[0].count)
      continue
@@ -307,7 +321,7 @@ export function joinery(writer,front,a,b,base,h){
      slab('#3d3228',0,level-.037,.094,length,.026,.043)
      slab('#514536',0,level+.017,.094,length,.016,.034)
    }
-   if(front.upper==null&&!mint&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+   if(front.upper==null&&!mint&&!['nou-casino','cristaleria-el-canario','latelier-de-clara','servitrama-sl'].includes(front.stores?.[0]?.id)&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
      const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
      slab('#d7d4be',u,v,.142,.715,.481,.328)
      slab('#716f65',u+.075,v,.314,.394,.364,.044)
