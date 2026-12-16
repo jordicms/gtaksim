@@ -321,7 +321,7 @@ export function joinery(writer,front,a,b,base,h){
      slab('#3d3228',0,level-.037,.094,length,.026,.043)
      slab('#514536',0,level+.017,.094,length,.016,.034)
    }
-   if(front.upper==null&&!mint&&!['puente-de-hierro','salvador-anticuarios','nou-casino','cristaleria-el-canario','latelier-de-clara','servitrama-sl'].includes(front.stores?.[0]?.id)&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
+   if(front.upper==null&&!mint&&!['santa-rita','puente-de-hierro','salvador-anticuarios','nou-casino','cristaleria-el-canario','latelier-de-clara','servitrama-sl'].includes(front.stores?.[0]?.id)&&(seed%6===0||front.stores?.some(t=>t.id==='4-bis-bistro'))&&bay>2.9&&length>5){
      const u=(length/2-.667)*(seed%2?-1:1),v=level+1.57
      slab('#d7d4be',u,v,.142,.715,.481,.328)
      slab('#716f65',u+.075,v,.314,.394,.364,.044)

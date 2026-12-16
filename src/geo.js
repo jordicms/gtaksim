@@ -173,6 +173,7 @@ export function elevation(map){
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
+ const montecasim=map.roads?.some(r=>r.id===297971759)
  const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
  return desertProfile(map.roads||[],(x,z)=>{
    let h=surface(x,z)
@@ -186,6 +187,14 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   // A single 50 m DEM cell spans both petrol stations, cutting a
+   // six-metre cross-slope through the two canopies. Keep the N-340's
+   // longitudinal grade and join its level apron to the two banks.
+   if(montecasim&&x> -1140&&x< -1040&&z> -579&&z< -437){
+     const u=clamp(Math.min((x+1140)/24,(-1040-x)/20,(z+579)/36,(-437-z)/32),0,1)
+     const bed=33.98-(z+510)*.036-(x+1086)*.008
+     return value+(bed-value)*u*u*(3-2*u)
+   }
    if(bonterra&&x> -613&&x< -519&&z> -1051&&z< -951){
      const gap=Math.hypot(Math.max(0,Math.abs(x+566)-22),Math.max(0,Math.abs(z+1001)-25))
      const t=Math.max(0,1-gap/24)

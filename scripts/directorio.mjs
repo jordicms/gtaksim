@@ -3,6 +3,9 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-ermita':["Santa Rita Ermita, acceso y jardín en marzo de 2024","https://www.google.com/maps/search/?api=1&query=Santa%20Rita%20Ermita%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'nacional-988':["N-340, kilómetro 988","https://gasolineras.facua.org/gasolinera-bp-montecasim-md-benicasimbenicassim/"],
+ 'nacional-986':["Repsol · N-340, km 986,8","https://www.repsol.es/buscador-eess-y-puntos-de-recarga/castellon/benicasim/cr-n-340-9868/"],
  'mapa-anticuario':["Portada de 2022 y balcón en marzo de 2026","https://www.google.com/maps/search/?api=1&query=Salvador%20Anticuarios%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'mapa-ochenta':["Salón de julio de 2026","https://www.google.com/maps/search/?api=1&query=Ochentaynueve%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'mapa-solet':["El Solet tras la reforma de 2025","https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Solet%20Benic%C3%A0ssim%20Castell%C3%B3n"],
@@ -432,6 +435,12 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### El Clot y las estaciones de la N-340',
+  '',
+  '- **Santa Rita.** El acceso arbolado del '+source('r/bar-e-ristorante-santa-rita-ermita')+' da al jardín del Clot. La puerta de madera bajo el arco, las contraventanas, la espadaña y el pozo siguen las fotos de '+source('mapa-ermita')+'. Se puede entrar a pie por la tapia y rodear el pozo. La terraza, el interior del recinto y la altura del torreón son aproximaciones.',
+  '- **Montecasim.** Dos tiendas a ambos lados de la '+source('nacional-988')+'. La del lado del pueblo queda bajo una cubierta alargada que antes se interpretaba como un edificio cerrado de lado a lado. El quiosco de enfrente queda detrás de las isletas. Los colores y la disposición de los postes proceden de las vistas de 2012 y 2017.',
+  '- **Mas dels Frares.** En '+source('nacional-986')+' la tienda de piedra y cristal queda al norte de la marquesina, separada de las dos isletas de cuatro pilares. Los carriles se pueden recorrer en ambos sentidos dentro de la explanada. Los surtidores y los paneles son decorativos.',
+  '',
   '### Sant Antoni, Moscatell y l’Alameda',
   '',
   '- **Tres locales de Siomara.** En Sant Antoni el toldo del 2 da al chaflán que señala '+source('frutas-siomara')+'. El '+source('r/asador-siomara')+' ocupa el 3. La persiana de pollos y la de comida casera se prolongan bajo el vuelo del edificio. Alimentación Siomara de la avenida de Castelló sigue teniendo otra entrada.',

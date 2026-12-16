@@ -4,6 +4,27 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ clot:{title:"El Clot y las estaciones de la N-340",views:[
+  ["la-higuera-del-clot","El letrero de madera queda entre la cancela blanca y la higuera. La entrada a pie está abierta."],
+  ["la-tapia-de-travesura","La pantalla verde sigue la tapia hasta el jardín de la torre."],
+  ["el-patio-de-la-ermita","El camino de la cancela a la ermita pasa por el brocal y las macetas."],
+  ["pozo-y-contraventanas","Las tres parejas de contraventanas dan al patio de grava."],
+  ["la-espadana","Las dovelas suben desde la puerta de madera. Encima asoman el óculo enrejado y la espadaña."],
+  ["entre-las-vigas-del-clot","La luz de la cena bajo las vigas. El espacio entre filas de mesas queda libre."],
+  ["la-torre-del-clot","El torreón sobresale entre el seto, los pilares y la casa de teja."],
+  ["la-marquesina-del-pueblo","Los tramos abiertos de la estación grande y los postes de entrada a ambos lados de la nacional."],
+  ["bajo-montecasim","El paso interior de Montecasim I comparte la cubierta con los dos grupos de surtidores."],
+  ["local-montecasim-i","El escaparate tiene la persiana del taller a un lado y las puertas de servicio al otro."],
+  ["junto-a-la-ladera","La estación pequeña tiene su propia cubierta, con una zona de paso a cada lado."],
+  ["local-montecasim-ii","El quiosco delante del corte de roca y el arbolado de la ladera."],
+  ["dos-montecasim","Desde el lado del monte se ven la carretera y los dos accesos de la estación de enfrente."],
+  ["repsol-desde-la-tienda","Las dos isletas quedan al sur de la tienda de Repsol."],
+  ["el-monolito-de-la-nacional","La fachada en chaflán queda detrás del monolito azul al entrar desde la N-340."],
+  ["la-ultima-isleta","Los puntos de luz se reparten por debajo de la cubierta al ponerse el sol."],
+  ["el-patio-de-la-ermita","La fachada y el pozo a la misma hora con el perfil de móvil.",true],
+  ["la-marquesina-del-pueblo","Escala de los dos aleros desde la entrada en Eco.",true],
+  ["la-ultima-isleta","Las bombas y las franjas de luz al anochecer en Eco.",true]
+ ]},
  albereda:{title:"Sant Antoni y l’Alameda",views:[
   ["el-tres-de-sant-antoni","El asador ocupa el tres. Los azulejos oscuros y la banda de fotografías continúan hasta la segunda persiana."],
   ["local-siomara","El rótulo de comida casera mira de frente a Sant Antoni. La placa de pollos se lee también por el canto."],

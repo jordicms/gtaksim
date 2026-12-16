@@ -169,15 +169,34 @@ const alberedaStyles={
  'salvador-anticuarios':['azul','none','serif','classic'],
  'solet':['blanco','none','sans','brick'],
 }
-export const centreShops=[...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const clotStyles={
+ 'montecasim-i':['verde','none','sans','white'],
+ 'montecasim-ii':['verde','none','sans','white'],
+ 'repsol':['naranja','none','caps','white'],
+ 'santa-rita':['marfil','none','serif','stone'],
+}
+export const centreShops=[...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'ermita-oculo':'santa-rita','ermita-cal':'santa-rita','ermita-pisos':'santa-rita',
  'mercat-1901':'salvador-anticuarios',
  'canario-mirador':'cristaleria-el-canario',
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'montecasim-taller':'montecasim-i',
+ 'montecasim-servicios':'montecasim-i',
+ 'montecasim-muro':'montecasim-i',
+ 'montecasim-lado':'montecasim-ii',
+ 'mas-frares-angulo':'repsol',
+ 'mas-frares-piedra':'repsol',
+ 'mas-frares-puerta':'repsol',
+ 'ermita-izquierda':'santa-rita',
+ 'ermita-derecha':'santa-rita',
+ 'ermita-casa':'santa-rita',
+ 'ermita-hastial':'santa-rita',
+
  'ochenta-celosia':'ochentaynueve',
  'ochenta-lateral':'ochentaynueve',
  'ochenta-cortina':'ochentaynueve',
@@ -470,6 +489,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...clotStyles,
  ...alberedaStyles,
  ...salinesStyles,
  ...creusStyles,
@@ -640,7 +660,6 @@ const tailored={
  'restaurante-azahar':['blanco','none','serif','white'],
  'camping-azahar':['botella','none','caps'],
  'burger-king':['carmin','none','caps','sand'],
- 'repsol':['naranja','none','caps'],
  'symple':['beige','linen','lower','terra'],
  'asoko':['negro','none','thin','terra'],
  'lagarto-lagarto':['blanco','none','serif','classic'],

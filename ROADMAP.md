@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. La revisión sigue en el Clot y la N-340.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El siguiente tramo empieza en la piscina municipal.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 509 fachadas hechas a medida y 31 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 513 fachadas hechas a medida y 27 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **El Clot y las estaciones de servicio.** Llevar Santa Rita a su jardín junto al torreón y abrir el paso bajo las dos marquesinas de Montecasim.
-2. **La piscina, su cafetería y el entorno de la estación.** Separar la puerta de la instalación, la terraza y el acceso a pie.
+1. **La piscina, su cafetería y el entorno de la estación.** Separar la puerta de la instalación, la terraza y el acceso a pie.
+2. **Les Torres y la salida hacia Castelló.** Contrastar los escaparates a ambos lados de los bloques y los accesos a talleres y naves.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 49 · El Clot y las estaciones de la N-340 · 16 de diciembre de 2026
+
+- [El jardín, el torreón y las tres explanadas](README.md#el-clot-y-las-estaciones-de-la-n-340) suman 14 vistas y mantienen los enlaces de las cuatro fichas anteriores. La guía reúne 1.086 destinos. La comparación **Brisa-Clot.html** recoge 19 pares de imágenes.
+- Las [vistas 718 a 727](COMERCIOS.md#vistas-de-calle) muestran las entradas y la escala de las cubiertas. El restaurante se traslada desde una fachada de vivienda al patio del Clot. Piedra con relieve compartida en el brocal y la torre, pérgola, mesas y clientes según la hora.
+- Montecasim I conserva solo la tienda como volumen cerrado. La tienda, las bombas y los pilares tienen la misma posición en la vista y en las colisiones. Las seis isletas comparten surtidores y rótulos. Una corrección local del terreno une ambas explanadas por la carretera. El talud reutiliza la roca y la vegetación del puerto.
+- Pruebas a pie por el jardín y en coche por ambos carriles de las tres estaciones en los dos sentidos con física clásica y Rapier. Las alturas, las pendientes y la decoración se han estimado a partir del mapa y de las imágenes.
 
 ## Iteración 48 · Sant Antoni, Moscatell y l’Alameda · 16 de diciembre de 2026
 

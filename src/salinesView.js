@@ -1,5 +1,6 @@
-import {box,tube,ball,PI,Surface,texture} from './art.js'
-import {streetFrame} from './coastProps.js'
+import {box,tube,ball,PI,texture} from './art.js'
+import {streetPlates} from './streetPlates.js'
+import {cafeSet,streetFrame} from './coastProps.js'
 import {offset} from './ratlla.js'
 import {salines,avenida,bailen,cabana,tauro} from './salines.js'
 import {planeTree,play} from './estacioView.js'
@@ -83,7 +84,6 @@ function pavingOf({strip,paving,paint,height}){
 // A single small sheet for all garden numbers and street furniture.
 // The two gates of the camping use exactly the same lettering.
 function enamel({scene,height}){
- const faces=new Surface()
  const plates=[
    [128,navy,'BAR   RESTAURANTE',white],[256,teal,'La Tendeta',white],
    [384,'#e6e1d3','CAMPING  TAURO','#226c56'],[512,ink,'Menú del día',ivory],
@@ -124,21 +124,8 @@ function enamel({scene,height}){
      }
    }
  },1024,896)
- function panel(p,index,x,z,y,w,h,angle=0){
-   const q=offset(p,x,z)
-   q[2]+=angle
-   const middle=height(...p.slice(0,2))+y
-   const v=(dx,dy)=>{
-     const [a,b]=offset(q,w*dx,0)
-     return [a,middle+h*dy,b]
-   }
-   const [u,t,a,b]=index<32?[index%8*64,Math.floor(index/8)*64,64,64]:index>=37?[512,(index-37)*128,512,128]:[0,128+plates[index-32][0],512,128]
-   const uv=(dx,dy)=>[(u+3+dx*(a-6))/1024,1-(t+3+dy*(b-6))/896]
-   const corners=[v(-.5,-.5),v(.5,-.5),v(.5,.5),v(-.5,.5)]
-   faces.tri(corners[0],corners[1],corners[2],white,[uv(0,1),uv(1,1),uv(1,0)])
-   faces.tri(corners[0],corners[2],corners[3],white,[uv(0,1),uv(1,0),uv(0,0)])
- }
- return {panel,flush:()=>faces.flush(scene,map)}
+ const crop=index=>index<32?[index%8*64,Math.floor(index/8)*64,64,64]:index>=37?[512,(index-37)*128,512,128]:[0,128+plates[index-32][0],512,128]
+ return streetPlates({scene,height},map,crop,white)
 }
 function garden({local,plants,lights,height,panel},{p,w,gate,number}){
  const b=(...args)=>local(p,box,...args)
@@ -199,17 +186,7 @@ function garden({local,plants,lights,height,panel},{p,w,gate,number}){
  }
 }
 
-function table(local,p){
- const b=(...args)=>local(p,box,...args)
- b(ivory,0,0,.739,.711,.074,.71)
- b(iron,0,0,.408,.081,.701,.08)
- b(steel,0,0,.067,.403,.061,.41)
- for(const k of pair){
-   b(iron,k*.573,0,.416,.392,.054,.394)
-   b(steel,k*.717,0,.671,.049,.366,.382)
-   for(let j of pair)b(iron,k*.53,j*.171,.209,.366,.405,.036)
- }
-}
+const table=(local,p)=>cafeSet(local,p,ivory,iron,steel)
 function terrace({p,w,d},{local,panel,glass}){
  const b=(...args)=>local(p,box,...args)
  const t=(...args)=>local(p,tube,...args)

@@ -19,6 +19,18 @@ export function streetFrame(view){
  return {...view,local,letter,sign,glass,paintedWall}
 }
 
+export function cafeSet(local,p,top,seat,frame,gap=.573){
+ const b=(...args)=>local(p,box,...args)
+ b(top,0,0,.739,.711,.074,.71)
+ b(seat,0,0,.408,.081,.701,.08)
+ b(frame,0,0,.067,.403,.061,.41)
+ for(const k of [-1,1]){
+   b(seat,k*gap,0,.416,.392,.054,.394)
+   b(frame,k*(gap+.144),0,.671,.049,.366,.382)
+   for(let j of [-1,1])b(seat,k*(gap-.043),j*.171,.209,.366,.405,.036)
+ }
+}
+
 export function crossingSign({place,pole},z,off){
   const b=(...args)=>place(box,...args),ink='#29393d'
   pole(z+1.9,off,2.91)

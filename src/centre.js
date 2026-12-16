@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {clotView} from './clotView.js'
 import {salinesView} from './salinesView.js'
 import {estacioView} from './estacioView.js'
 import {caminsDetails,oliveresMarks} from './caminsDetails.js'
@@ -112,7 +113,7 @@ function brick(){
    }
  })
 }
-export function centre({scene,plan,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint}){
+export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint}){
  const batch=new Batch(scene,112),rng=random(5198),stamp=contactPatch()
  const iron='#263636',white='#fffae8',bronze='#776956'
  const pt=(x,z,v=0)=>[x,height(x,z)+v,z]
@@ -181,6 +182,7 @@ export function centre({scene,plan,breezes,props,plants,height,lights,palm,mater
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
+ if(plan.clot)clotView({batch,scene,outcrop,props,plants,height,stamp,paving,strip,lights,paint},plan.clot.items)
  if(plan.salines)salinesView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.salines.items)
  if(plan.estacio)estacioView({batch,scene,props,plants,height,stamp,paving,strip,lights,breezes},plan.estacio)
  mestreDetails({batch,plants,height,stamp,paving,strip,letters,lights})

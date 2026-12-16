@@ -14,7 +14,7 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**509 fachadas dibujadas a medida** de 540 locales con pared. Quedan 31 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**513 fachadas dibujadas a medida** de 540 locales con pared. Quedan 27 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
@@ -22,14 +22,14 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 |---|---:|---:|---:|---:|
 | Torre Sant Vicent | 10 | 7 | 3 | 0 |
 | Jutge Manuel Gual | 4 | 1 | 3 | 0 |
-| Benicàssim · sin vía indicada | 3 | 0 | 3 | 0 |
 | Polígon del Desert | 3 | 1 | 2 | 0 |
 | Carles Salvador | 2 | 0 | 2 | 0 |
 | Cierva | 2 | 0 | 2 | 0 |
 | Passeig | 2 | 0 | 2 | 0 |
 | Évian-les-Bains | 2 | 0 | 2 | 0 |
-| Resto del mapa | 514 | 500 | 12 | 2 |
-| **Total del mapa** | 542 | 509 | 31 | 2 |
+| Frares | 5 | 4 | 1 | 0 |
+| Resto del mapa | 512 | 500 | 10 | 2 |
+| **Total del mapa** | 542 | 513 | 27 | 2 |
 
 <details><summary>Ver las 83 calles, plazas y zonas por número de fachadas pendientes</summary>
 
@@ -37,7 +37,6 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 |---|---:|---:|---:|---:|
 | Torre Sant Vicent | 10 | 7 | 3 | 0 |
 | Jutge Manuel Gual | 4 | 1 | 3 | 0 |
-| Benicàssim · sin vía indicada | 3 | 0 | 3 | 0 |
 | Polígon del Desert | 3 | 1 | 2 | 0 |
 | Carles Salvador | 2 | 0 | 2 | 0 |
 | Cierva | 2 | 0 | 2 | 0 |
@@ -49,7 +48,6 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Camp de Farja | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Carretera N-340 | 1 | 0 | 1 | 0 |
-| Clot | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
 | Miquel Peris i Segarra | 1 | 0 | 1 | 0 |
 | Mosen Elías | 1 | 0 | 1 | 0 |
@@ -88,6 +86,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Santa Àgueda | 4 | 4 | 0 | 0 |
 | García Sangüesa | 3 | 3 | 0 | 0 |
 | Metge Segarra | 3 | 3 | 0 | 0 |
+| N-340 | 3 | 3 | 0 | 0 |
 | Passeig de Pilar Coloma | 3 | 2 | 0 | 1 |
 | Plaça dels Dolors | 3 | 3 | 0 | 0 |
 | Quatre Camins | 3 | 3 | 0 | 0 |
@@ -104,6 +103,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Azahar | 1 | 1 | 0 | 0 |
 | Bailén | 1 | 1 | 0 | 0 |
 | Carles Sarthou Carrere | 1 | 1 | 0 | 0 |
+| Clot | 1 | 1 | 0 | 0 |
 | Concejal Juan Bonet Tàrrega | 1 | 1 | 0 | 0 |
 | Correus | 1 | 1 | 0 | 0 |
 | De la Sardana | 1 | 1 | 0 | 0 |
@@ -120,6 +120,12 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### El Clot y las estaciones de la N-340
+
+- **Santa Rita.** El acceso arbolado del [Restauración](https://turismo.benicassim.es/lugar/bar-e-ristorante-santa-rita-ermita/) da al jardín del Clot. La puerta de madera bajo el arco, las contraventanas, la espadaña y el pozo siguen las fotos de [Santa Rita Ermita, acceso y jardín en marzo de 2024](https://www.google.com/maps/search/?api=1&query=Santa%20Rita%20Ermita%20Benic%C3%A0ssim%20Castell%C3%B3n). Se puede entrar a pie por la tapia y rodear el pozo. La terraza, el interior del recinto y la altura del torreón son aproximaciones.
+- **Montecasim.** Dos tiendas a ambos lados de la [N-340, kilómetro 988](https://gasolineras.facua.org/gasolinera-bp-montecasim-md-benicasimbenicassim/). La del lado del pueblo queda bajo una cubierta alargada que antes se interpretaba como un edificio cerrado de lado a lado. El quiosco de enfrente queda detrás de las isletas. Los colores y la disposición de los postes proceden de las vistas de 2012 y 2017.
+- **Mas dels Frares.** En [Repsol · N-340, km 986,8](https://www.repsol.es/buscador-eess-y-puntos-de-recarga/castellon/benicasim/cr-n-340-9868/) la tienda de piedra y cristal queda al norte de la marquesina, separada de las dos isletas de cuatro pilares. Los carriles se pueden recorrer en ambos sentidos dentro de la explanada. Los surtidores y los paneles son decorativos.
 
 ### Sant Antoni, Moscatell y l’Alameda
 
@@ -303,9 +309,9 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Referencia | Criterio | Locales |
 |---|---|---:|
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 65 |
-| OSM | Punto o contorno de OpenStreetMap. | 19 |
+| OSM | Punto o contorno de OpenStreetMap. | 16 |
 | Ficha | Marcador del directorio municipal. | 2 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 456 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 459 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1035,6 +1041,16 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [715 · El escaparate de Benigraphic](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0567167,0.0680047&heading=342&fov=81&pitch=4) | noviembre de 2024 | Los vinilos de planetas, el ojo y la figura que señala la puerta están sobre un bajo gris. Imprenta está escrito en vertical junto al cristal con las especialidades. Hay hiedra en la pared contigua. |
 | [716 · El uno de Correus en obras](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554074,0.0659801&heading=43&fov=82&pitch=4) | noviembre de 2024 | Tras el vallado blanco se aprecia la caja de la persiana. Los pisos superiores llevan un aplacado de ladrillo con líneas blancas. Las fotos del propio café son posteriores a la obra. |
 | [717 · La esquina de Pérez Bayer y Correus](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0552987,0.0661735&heading=304&fov=79&pitch=6) | noviembre de 2024 | Balcón de ladrillo con vuelo que gira hacia Correus. Se ve el estrechamiento de la calle, los árboles y la antigua estructura de terraza delante. |
+| [718 · La entrada de Santa Rita](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=123&fov=84&pitch=5) | noviembre de 2024 | A la derecha del portón blanco se lee Santa Rita sobre madera. Una higuera cubre la tapia, la celosía y el acceso verde. Más allá empieza la pérgola del jardín. |
+| [719 · El jardín desde la acera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=163&fov=86&pitch=1) | noviembre de 2024 | El murete blanco lleva una pantalla verde. Se ven la cubierta de viguetas con faroles redondos, la tabla de Travesura y la torre de piedra. |
+| [720 · La torre del Clot](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0560359,0.0675731&heading=155&fov=75&pitch=4) | noviembre de 2024 | Un torreón con almenas y ménsulas sobresale de la casa clara de tres alturas. Continúa el cierre de pilares blancos con seto alto y barrotes oscuros. |
+| [721 · Montecasim junto a la roca](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=318&fov=90&pitch=7) | septiembre de 2017 | Una cubierta blanca rematada con dos franjas verdes da sombra a los surtidores delante de una pequeña tienda. Detrás aflora la ladera de piedra. |
+| [722 · Montecasim al lado del pueblo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=136&fov=90&pitch=3) | septiembre de 2017 | La marquesina es más larga que la de enfrente. Hay cuatro apoyos verdes, con bases blancas y protectores. Una fila de bolardos separa la explanada de la carretera. |
+| [723 · El monolito a la entrada de Montecasim](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=201&fov=71&pitch=1) | septiembre de 2017 | Junto al final de la marquesina se aprecia el panel verde de precios con remate blanco, el acceso a la pista y el giro de la N-340. |
+| [724 · La tienda de la estación grande](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0575675,0.0655712&heading=133&fov=75&pitch=4) | octubre de 2012 | Puerta entre ventanas, persianas de servicio a la izquierda y peto verde sobre la cristalera. La vista antigua completa lo que tapa un camión en la toma de 2017. |
+| [725 · El quiosco de la N-340](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0493865,0.053326&heading=325&fov=83&pitch=3) | julio de 2025 | El alero blanco gira en el chaflán sobre dos pilares de piedra. Hay jardineras delante de los cristales, poste de precios y un monolito azul oscuro independiente. |
+| [726 · Entre el edificio y los surtidores](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0493865,0.053326&heading=262&fov=83&pitch=4) | julio de 2025 | La tienda está separada de la cubierta. Los armarios y las jaulas de bombonas siguen la tapia blanca del fondo. |
+| [727 · Los cuatro pilares de Repsol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0492583,0.0530862&heading=318&fov=75&pitch=6) | julio de 2025 | Dos isletas con pasos paralelos a la N-340. El canto de la cubierta es azul marino con una esfera naranja, blanca y roja desplazada a un lado. |
 
 ## Comer
 
@@ -1049,7 +1065,6 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Antigua Tasca El Pollo](https://jordicms.github.io/gtaksim/index.html?vista=local-tasca-el-pollo-186) · **Recuerdo** | Restaurante | Av. Ferrandis Salvador, 186 | Revisada | [Vista 123](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0306718,0.0454972&heading=285&fov=87) · [Todo Benicàssim, abril de 2023](https://todobenicassim.com/los-entresijos-de-la-nueva-apertura-de-la-tasca-el-pollo/) · [Comercio](https://comercio.benicassim.es/item/alemi/) |
 | [Apouquet Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-apouquet) | Restaurante | Josep Barberà i Ceprià, 10 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/tasca-apouquet-benicassim/) · [Vista 441](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0541252,0.0631339&heading=234&fov=90) · [Apouquet](https://www.google.com/maps/search/?api=1&query=Apouquet%20Benic%C3%A0ssim) |
 | [Asador Siomara](https://jordicms.github.io/gtaksim/index.html?vista=local-siomara) | Restaurante | Sant Antoni, 3 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/asador-siomara/) · [Vista 704](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0568562,0.067251&heading=263&fov=86&pitch=1) · [Vista 709](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0568562,0.067251&heading=219&fov=83&pitch=3) |
-| [Bar E Ristorante Santa Rita Ermita](https://jordicms.github.io/gtaksim/index.html?vista=local-santa-rita) | Restaurante | Carrer del Clot | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bar-e-ristorante-santa-rita-ermita/) |
 | [Bar Malaje](https://jordicms.github.io/gtaksim/index.html?vista=local-bar-malaje) | Bar y tapas | La Pau, 22 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/taberna-shibuya/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Bar%20Malaje%20Benic%C3%A0ssim) |
 | [Bar Restaurante Bonterra](https://jordicms.github.io/gtaksim/index.html?vista=local-restaurante-bonterra) | Restaurante | Av. Barcelona, 47 | Revisada | [Bar restaurante](https://bonterraresort.com/servicios/bar-restaurante/) · [Plano de Bonterra](https://bonterraresort.com/wp-content/uploads/2023/11/PLANO-CAMPING-1-CARA.pdf#page=1) · [Vista 293](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0569434,0.0745368&heading=0&fov=75) · [Vista 294](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0569434,0.0745368&heading=270&fov=75) |
 | [Bar Restaurante El Xiquet](https://jordicms.github.io/gtaksim/index.html?vista=local-el-xiquet) | Restaurante | Av. Castelló, 14 | Revisada | [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=53) · [El Xiquet](https://elxiquet.makro.bar/?lang=es) · [Vista 397](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537513,0.0614589&heading=350&fov=75) |
@@ -1197,6 +1212,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Restaurante Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-sofia) | Restaurante | Paseo Bernat Artola, 14 · La Corte, 27 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bar-cafeteria-as/) · [Villa Sofía](https://app.guiarepsol.com/es/fichas/restaurante/villa-sofia-328240/) · [Vista 239](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507462,0.0737754&heading=317&fov=77) · [Vista 256](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0508206,0.0739023&heading=315&fov=84) · [Vista 257](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507462,0.0737754&heading=49&fov=77) |
 | [Restaurante Villalmar](https://jordicms.github.io/gtaksim/index.html?vista=local-villalmar) | Restaurante | Av. Ferrandis Salvador, 139 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-villalmar/) · [Vista 142](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0369154,0.0505395&heading=124&fov=90) · [Vista 164](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0367574,0.0504169&heading=124&fov=84) |
 | [Restaurante-Pizzería-Arrocería 2000](https://jordicms.github.io/gtaksim/index.html?vista=local-2000) | Restaurante | Av. Ferrandis Salvador, 162 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-pizzeria-arroceria-2000/) · [Vista 124](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0334038,0.0474433&heading=302&fov=90) · [Vista 125](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0334038,0.0474433&heading=257&fov=80) · [Pizzería 2000](https://www.pizzeria2000.es/) · [Todo Benicàssim, abril de 2023](https://todobenicassim.com/los-entresijos-de-la-nueva-apertura-de-la-tasca-el-pollo/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Restaurante%20Tasca%20El%20Pollo%20162%20Benic%C3%A0ssim) |
+| [Santa Rita Ermita](https://jordicms.github.io/gtaksim/index.html?vista=local-santa-rita) | Restaurante | Carrer del Clot, 108 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bar-e-ristorante-santa-rita-ermita/) · [Vista 718](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=123&fov=84&pitch=5) · [Vista 719](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=163&fov=86&pitch=1) · [Vista 720](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0560359,0.0675731&heading=155&fov=75&pitch=4) · [Santa Rita Ermita, acceso y jardín en marzo de 2024](https://www.google.com/maps/search/?api=1&query=Santa%20Rita%20Ermita%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Saona](https://jordicms.github.io/gtaksim/index.html?vista=local-saona) | Restaurante | Av. Ferrandis Salvador, 8 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/saona/) · [Vista 219](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0472676,0.0689007&heading=333&fov=88) · [Saona](https://www.gruposaona.com/restaurante/saona-benicassim/) |
 | [Stivan Heladería](https://jordicms.github.io/gtaksim/index.html?vista=local-stivan) | Heladería | Av. Ferrandis Salvador, 140, local E | Revisada | [Ubicación](https://www.google.com/maps/search/?api=1&query=Stivan%20Helader%C3%ADa%20Benic%C3%A0ssim) · [Directorio](https://destaco.es/empresa/stivan-heladeria-benicasim) · [Vista 155](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0367627,0.050407&heading=314&fov=79) |
 | [Sweet & Tasty](https://jordicms.github.io/gtaksim/index.html?vista=local-sweet-tasty) | Cafetería | Sant Tomàs, 91 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/sweet-tasty/) · [OSM](https://www.openstreetmap.org/node/9048916075) · [Vista 309](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0556819,0.0648556&heading=0&fov=75) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Sweet%20%26%20Tasty%20Benic%C3%A0ssim) |
@@ -1532,8 +1548,8 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Maui SUP & Surf](https://jordicms.github.io/gtaksim/index.html?vista=local-maui-sup-surf) | Formación | Av. Ferrandis Salvador, 308 | Revisada | [Maui SUP & Surf](https://www.mauisupandsurf.com/) · [Vista 225](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0169571,0.0398279&heading=308&fov=90) · [Vista 226](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0170267,0.0399033&heading=309&fov=69) · [Vista 236](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0170267,0.0399033&heading=359&fov=69) |
 | [Metro y Nivel Global Building](https://jordicms.github.io/gtaksim/index.html?vista=local-metro-y-nivel) | Oficina | Il·lustració, 3 | Revisada | [Vista 460](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527542,0.0589352&heading=218&fov=90) · [Metro y Nivel](https://www.google.com/maps/search/?api=1&query=Metro%20y%20Nivel%20Global%20Building%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Mitacci](https://jordicms.github.io/gtaksim/index.html?vista=local-mitacci) | Servicios | Évian-les-Bains, 4 | Portal | [Comercio](https://comercio.benicassim.es/item/mitacci/) |
-| [Montecasim I](https://jordicms.github.io/gtaksim/index.html?vista=local-montecasim-i) | Motor | Benicàssim | OSM | [OSM](https://www.openstreetmap.org/node/9774983030) |
-| [Montecasim II](https://jordicms.github.io/gtaksim/index.html?vista=local-montecasim-ii) | Motor | Benicàssim | OSM | [OSM](https://www.openstreetmap.org/node/287003939) |
+| [Montecasim I](https://jordicms.github.io/gtaksim/index.html?vista=local-montecasim-i) | Motor | N-340, km 988 · lado del pueblo | Revisada | [OSM](https://www.openstreetmap.org/node/9774983030) · [Vista 722](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=136&fov=90&pitch=3) · [Vista 723](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=201&fov=71&pitch=1) · [Vista 724](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0575675,0.0655712&heading=133&fov=75&pitch=4) · [N-340, kilómetro 988](https://gasolineras.facua.org/gasolinera-bp-montecasim-md-benicasimbenicassim/) |
+| [Montecasim II](https://jordicms.github.io/gtaksim/index.html?vista=local-montecasim-ii) | Motor | N-340, km 988 · lado del monte | Revisada | [OSM](https://www.openstreetmap.org/node/287003939) · [Vista 721](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0577627,0.065755&heading=318&fov=90&pitch=7) · [N-340, kilómetro 988](https://gasolineras.facua.org/gasolinera-bp-montecasim-md-benicasimbenicassim/) |
 | [Montse Vilar Abate](https://jordicms.github.io/gtaksim/index.html?vista=local-montse-vilar-abate) · **Acceso aproximado** | Oficina | Il·lustració, 7 | Revisada | [Comercio](https://comercio.benicassim.es/item/montse-vilar-abate/) · [Vista 453](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0530265,0.0584868&heading=217&fov=90) · [Vista 464](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531524,0.0584351&heading=201.46&fov=45) · [Directorio de asesorías](https://comercio.benicassim.es/cat/gestorias-asesorias-h/) |
 | [Morales Air Cooled](https://jordicms.github.io/gtaksim/index.html?vista=local-morales-air-cooled) | Motor | Polígon del Desert, 11 | Revisada | [Comercio](https://comercio.benicassim.es/item/morales-air-cooled/) |
 | [Motorcasim Mecánica y Electricidad](https://jordicms.github.io/gtaksim/index.html?vista=local-motorcasim-albeniz) | Motor | Albéniz, 3 | Revisada | [Vista 534](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052148,0.0598674&heading=43&fov=90&pitch=-5) · [Vista 535](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052148,0.0598674&heading=352.93&fov=90&pitch=2.88) · [Vista 538](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522637,0.0597028&heading=85.59&fov=75&pitch=-6.02) · [Guía municipal de servicios · 2024](https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=41) |
@@ -1557,7 +1573,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Pensión Dos Puertas](https://jordicms.github.io/gtaksim/index.html?vista=local-dos-puertas) | Hotel y hostal | Bayer, 22 | Revisada | [Alojamiento](https://turismo.benicassim.es/lugar/pension-dos-puertas/) · [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2026/04/GUIA_Benicassim_2025_ES_web.pdf#page=18) · [Vista 365](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0545331,0.0642478&heading=135&fov=90) |
 | [Petinats Piluka](https://jordicms.github.io/gtaksim/index.html?vista=local-petinats-piluka) | Peluquería | Bodolz, 6 | Revisada | [Comercio](https://comercio.benicassim.es/item/piluka/) · [Vista 455](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0530265,0.0584868&heading=2.47&fov=90) · [Vista 457](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531738,0.0582056&heading=38&fov=90) · [Vista 461](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0532363,0.058536&heading=314&fov=90) · [Vista 462](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531524,0.0584351&heading=313&fov=90) · [Piluka](https://www.google.com/maps/search/?api=1&query=Perruqueria%20Piluka%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Portal de Castelló, 62](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) | Portal compartido | Av. Castelló, 62 | Revisada | [Comercio](https://comercio.benicassim.es/item/benicassim-home/) · [Comercio](https://comercio.benicassim.es/item/zapateria-sara/) · [Vista 79](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0523647,0.0590777&heading=318&fov=89) · [Vista 80](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0523647,0.0590777&heading=306.54&fov=63) · [Vista 81](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.05226,0.0588914&heading=305&fov=74) · [Comercio](https://comercio.benicassim.es/item/sedano-interiorismo/) · [Sedano Interiorismo](https://www.es.muebles.one/castellon/benicassim-benicasim/sedano-interiorismo) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Sedano%20Interiorismo%20Benic%C3%A0ssim) |
-| [Repsol](https://jordicms.github.io/gtaksim/index.html?vista=local-repsol) | Motor | Benicàssim | OSM | [OSM](https://www.openstreetmap.org/node/287003917) |
+| [Repsol](https://jordicms.github.io/gtaksim/index.html?vista=local-repsol) | Motor | N-340, km 986,8 | Revisada | [OSM](https://www.openstreetmap.org/node/287003917) · [Vista 725](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0493865,0.053326&heading=325&fov=83&pitch=3) · [Vista 726](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0493865,0.053326&heading=262&fov=83&pitch=4) · [Vista 727](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0492583,0.0530862&heading=318&fov=75&pitch=6) · [Repsol · N-340, km 986,8](https://www.repsol.es/buscador-eess-y-puntos-de-recarga/castellon/benicasim/cr-n-340-9868/) |
 | [Roger Real Estate Inmobiliaria](https://jordicms.github.io/gtaksim/index.html?vista=local-roger) | Oficina | Mestre Segarra, 8 | Revisada | [Comercio](https://comercio.benicassim.es/item/roger-real-estate/) · [Vista 518](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0528646,0.0621898&heading=232&fov=90&pitch=-6) · [Vista 519](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0528646,0.0621898&heading=274.19&fov=90&pitch=-11.92) · [Vista 520](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0529566,0.0621623&heading=215.13&fov=75) · [Roger Real Estate](https://www.google.com/maps/search/?api=1&query=Roger%20Real%20Estate%20Inmobiliaria%20Mestre%20Segarra%208%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-av-ferrandis-salva) | Oficina | Av. Ferrandis Salvador, 60 | Portal | [Comercio](https://comercio.benicassim.es/item/rogesmar/) · [Rogesmar](https://rogesmar.com/donde-estamos/) · [Vista 35](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0433996,0.0612287&heading=312&fov=108) |
 | [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-gran-av-jaume-i-17) | Oficina | Gran Av. Jaume I, 175 | Revisada | [Comercio](https://comercio.benicassim.es/item/rogesmar-3/) · [Vista 223](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0449618,0.0585871&heading=137&fov=88) · [Rogesmar](https://rogesmar.com/donde-estamos/) |

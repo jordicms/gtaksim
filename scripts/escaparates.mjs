@@ -106,6 +106,7 @@ async function check(touch){
    await snap('gps',true)
    for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar',
      'puente-de-hierro','siomara','siomara-carrer-de-sant-a','salvador-anticuarios','benigraphic','solet','ochentaynueve',
+     'santa-rita','montecasim-i','montecasim-ii','repsol',
      'mundo-mascota','maros-estilistas','vivis','clinica-miguel-gimeno','camping-tauro','la-cabana',
      'hotel-montreal','hotel-bersoca','les-barraques','lopera','intelier-bonaire','intelier-orange',
      'coaliment','hula-hula-bar','thelma','b-i-ptanegra','farmacia-azulmar','tele-y-salva',

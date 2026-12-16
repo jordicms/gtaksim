@@ -26,7 +26,7 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(read('CALLEJERO.md','utf8'),streetGuide(directory,trips))
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,71)
- assert.equal(fronts.size,1187)
+ assert.equal(fronts.size,1186)
  assert.equal(directory.reduce((n,r)=>n+r.faces,0),1631)
  assert.equal(directory.reduce((n,r)=>n+r.shops,0),324)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),147)
@@ -76,11 +76,11 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
  }
  assert.equal(signs,147)
  assert.equal(stepped,400)
- assert.equal(metres.toFixed(2),'11196.53')
+ assert.equal(metres.toFixed(2),'11193.92')
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{
  const blocks=map.buildings.filter(civicBlock),upper=map.buildings.filter(suspended)
- assert.equal(blocks.filter(b=>b.p[0][1]<0).length,15)
+ assert.equal(blocks.filter(b=>b.p[0][1]<0).length,16)
  assert.equal(blocks.filter(b=>b.p[0][1]>0).length,8)
  assert.equal(upper.length,114)
  for(const b of [...blocks,...upper])assert.ok(!fronts.has(b))

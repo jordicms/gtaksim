@@ -42,6 +42,14 @@ export function retailBlocks(map,solid,labels=[]){
      face.gallery=[artwork.indexOf('mercat-1901')]
      face.galleryDepth=.065
    }
+   if(style.id==='santa-rita'){
+     const key=style.panel==='ermita-casa'?'ermita-pisos':style.panel?'ermita-cal':'ermita-oculo'
+     face.gallery=[artwork.indexOf(key)]
+     face.galleryDepth=.053
+     // The gate opens onto the Clot footpath. The door itself faces
+     // the courtyard, which has its own gravel and flagstone path.
+     if(!corner){face.way=689505088;face.curb=0}
+   }
    if(style.id==='cristaleria-el-canario')face.gallery=[artwork.indexOf('canario-mirador')]
    if(style.id==='nou-casino')face.gallery=[artwork.indexOf('casino-band'),artwork.indexOf('casino-fins')]
    if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
@@ -54,7 +62,8 @@ export function retailBlocks(map,solid,labels=[]){
    // The street slopes away from the floor slabs. A sign must stay
    // below the projecting bay, even at the downhill end of the block.
    const ceiling=bi===19706&&i===15||bi===18227||bi===18880&&i===25?3.04:undefined
-   ;(face.stores??=[]).push({...style,headroom,ceiling,seafront:eurosolShops.includes(style.id)||plazaShops.includes(style.id),left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
+   const fascia=eurosolShops.includes(style.id)||plazaShops.includes(style.id)||['montecasim-i','montecasim-ii','repsol'].includes(style.id)
+   ;(face.stores??=[]).push({...style,headroom,ceiling,seafront:fascia,left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
  const styles=catalogueStyles(catalog)
  for(const [i,row] of catalog.entries()){
@@ -78,7 +87,22 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='alumibe'){
+   if(row.id==='santa-rita'){
+     wing(773,2,'ermita-derecha')
+     wing(865,2,'ermita-izquierda')
+     wing(771,4,'ermita-hastial')
+     wing(771,6,'ermita-casa')
+   }else if(row.id==='montecasim-i'){
+     infill('montecasim-servicios',0,row.wall[3])
+     infill('montecasim-taller',row.wall[4])
+     for(const i of [1,3])wing(21994,i,'montecasim-muro')
+   }else if(row.id==='montecasim-ii'){
+     for(const i of [0,2])wing(3605,i,'montecasim-lado')
+   }else if(row.id==='repsol'){
+     wing(13875,0,'mas-frares-piedra')
+     wing(13875,2,'mas-frares-angulo')
+     wing(13875,3,'mas-frares-puerta')
+   }else if(row.id==='alumibe'){
      wing(268,6,'alameda-cinco')
      wing(268,7,'alameda-buzon')
    }else if(row.id==='aluminios-torguel'){

@@ -125,6 +125,10 @@ export function serraWings({p}){
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
  if(levels!==1)return p
+ // The 47 m outline on the town side of Montecasim includes both
+ // open pump bays and the entire service lane. Only the shop is solid.
+ if(p.length===6&&p[0][0]===-1074.4&&p[0][1]===-482.5&&p[1][1]===-529.6)
+   return [[-1069.58,-496.21],[-1070.42,-514.99],[-1066.64,-515.16],[-1065.8,-496.38]]
  // The hotel terrace and the eaves of four separate rooms form one
  // footprint. Leave each stepped room front exposed below its balcony.
  if(p.length===24&&p[0][0]===-1036.3&&p[0][1]===-9.2)
@@ -166,6 +170,7 @@ const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-
 const healthCentre=new Set(['-954.9,422.9','-947.7,422.3','-926.3,420.4'])
 export function civicBlock(b){
  const [x,z]=b.p[0]
+ if(x===-826.8&&z===-490.8&&b.p.length===6)return '#c0a37c'
  if(z>360&&z<440){
    if(healthCentre.has(x+','+z)||x===-977.9&&z===365)return '#f1efea'
    if(x===-1304.3&&z===431.7||x===-1287.1&&z===429.8)return '#c6b8a4'

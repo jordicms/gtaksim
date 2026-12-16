@@ -1,3 +1,4 @@
+import {clotPlan} from './clot.js'
 import {salinesPlan} from './salines.js'
 import {estacioPlan} from './estacio.js'
 import {buildingIndex,dist,segment,rect} from './geo.js'
@@ -320,5 +321,5 @@ export function townPlan(map,obstacles,parked){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- return {fixtures,streets,estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
+ return {fixtures,streets,clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }
