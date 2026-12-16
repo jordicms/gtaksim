@@ -25,7 +25,9 @@ export function retailBlocks(map,solid,labels=[]){
    const face=faces[i]
    // A diagonal shopfront has no parallel lane. Bridge the space between
    // the two straight pavements without inventing a street assignment.
-   if(!corner&&['san-miguel-e-hijos','autoescola-el-desert','petinats-piluka','nieves'].includes(style.id))face.curb??=5.28
+   if(!corner&&['san-miguel-e-hijos','autoescola-el-desert','petinats-piluka','nieves','lacolada'].includes(style.id))face.curb??=5.28
+   // The other end of the block already carries the finish of Nou Café.
+   if(style.id==='lacolada')face.balusters=true
    if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
    face.style='local'
    face.side=side
@@ -60,7 +62,37 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='els-llauradors'){
+   if(row.id==='lacolada'){
+     // The door is on the chamfer. The two blue returns belong to the
+     // same business and the next stone door serves the flats upstairs.
+     const wall=buildings[19921].p,glazing=5.31
+     wing(19921,0,'tucolada-glass',glazing,.38,true)
+     wing(19921,0,'tucolada-gate',dist(wall[0],wall[1])-glazing)
+     wing(19921,2,'oliveres-21',catalog.find(t=>t.id==='decomadera').wall[3],.89)
+   }else if(row.id==='cris-ela'){
+     infill('oliveres-19',row.wall[4],22.42)
+     infill('oliveres-17',22.42,32.45)
+     infill('oliveres-15',32.45)
+   }else if(row.id==='la-seta-azul'){
+     infill('oliveres-sheds',row.wall[4])
+     infill('oliveres-utility',0,row.wall[3])
+   }else if(row.id==='butterfly-nails'){
+     infill('butterfly-portal',0,row.wall[3])
+   }else if(row.id==='hotel-eco-avenida'){
+     // Four identical bays. Use one texture with four physical setbacks.
+     for(const edge of [18,20,22,24])wing(19145,edge,'eco-room')
+   }else if(row.id==='jardines-mica'){
+     wing(19280,19,'mica-window')
+   }else if(row.id==='clinica-dental-zaldivar'){
+     wing(19190,7,'sanguesa-ten')
+     wing(19198,8,'sanguesa-doors')
+     wing(19198,7,'sanguesa-blue')
+   }else if(row.id==='fisioterapia-y-osteopatia-maria-silvestre'){
+     wing(20556,1,'silvestre-side')
+     wing(20558,1,'estacio-gate')
+     wing(20557,1,'estacio-door')
+     wing(20559,1,'estacio-land')
+   }else if(row.id==='els-llauradors'){
      wing(17842,2,'llauradors-gallery')
      wing(17842,1,'llauradors-side')
      wing(17842,5,'llauradors-bars')

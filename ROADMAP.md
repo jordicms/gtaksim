@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega y Mestre Cubells también tienen todos los frentes del catálogo a medida. La revisión sigue en Les Creus y Les Oliveres.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins y García Sangüesa también tienen todos los frentes del catálogo a medida. La revisión sigue en Les Creus, Mossèn Oliver y Trinquet.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,12 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 470 fachadas hechas a medida y 70 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 480 fachadas hechas a medida y 60 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Les Oliveres, Les Creus y los cruces cercanos.** Quedan cuatro fachadas en cada calle. Revisar también las manzanas contiguas y las puertas de talleres.
+1. **Les Creus, Mossèn Oliver, Trinquet y Metge Segarra.** Comprobar los accesos que comparten oficinas, la cochera de los talleres y los bajos que han cambiado de actividad.
 2. **Gran Avinguda Jaume I y Salines de Santa Pola.** En estos dos ejes de playa quedan diez fachadas, cinco en cada calle.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 44 · Les Oliveres, Quatre Camins y García Sangüesa · 16 de diciembre de 2026
+
+- Diez fachadas principales y 18 dibujos de portales y laterales. El hotel comparte una sola lámina entre cuatro habitaciones con distinto retranqueo. En el [directorio](COMERCIOS.md#les-oliveres-quatre-camins-y-garcía-sangüesa) se recogen las 29 vistas de calle. Hay 480 fachadas a medida y quedan 60, además de dos terrazas independientes.
+- TuColada ocupa el chaflán, con las ventanas y los rótulos en ambas calles. Se mantienen los nombres de Lacolada y Cris-Ela en las búsquedas. Zaldívar se sitúa en el 12 y María Silvestre tiene la entrada por Barberà. La Seta Azul y Jardines Mica se identifican por sus portales.
+- La calzada del centro incluye 19 tramos estrechos. En Les Oliveres hay aparcamiento en batería junto al talud y en cordón al pie de las viviendas. El callejero comprueba el espacio del coche en las dos vistas al elegir aparcamiento.
+- La guía reúne 1.024 destinos y **Brisa-Oliveres.html** permite comparar 21 escenas, cuatro en Eco.
 
 ## Iteración 43 · Desert, Cubells y Guitarrista Tárrega · 16 de diciembre de 2026
 

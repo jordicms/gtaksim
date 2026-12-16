@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url'
 import {dist,segment,nearRoad,buildingIndex} from '../src/geo.js'
 import {platePosition} from '../src/fronts.js'
 import {simulation,yaw,move} from '../src/sim.js'
-import {survey} from '../src/survey.js'
+import {survey,inlandPlan} from '../src/survey.js'
 import {lampSites,bayWidth} from '../src/town.js'
 import {retailBlocks} from '../src/shops.js'
 import {streetType,parkingStrip} from '../src/streets.js'
@@ -56,7 +56,7 @@ function viewpoint(s,{p,road},{plots,pool,fence,post}){
  }
  return best
 }
-function carPoint(s,{walk,look}){
+function carPoint(s,{walk,look},alternate){
  const options=[]
  for(const e of s.net.nearby(walk,2)){
    if(!e.from.main||!e.to.main)continue
@@ -70,13 +70,17 @@ function carPoint(s,{walk,look}){
  }
  options.sort((a,b)=>a.score-b.score)
  for(const {p} of options){
-   if(!s.safe(p,2))continue
+   // In the overhead view the parking sequence starts inland. A van
+   // may replace a compact on the same spot. Check both footprints.
+   if(!s.safe(p,2)||!alternate.safe(p,2))continue
    const snap=s.net.snap(p,true,true)
-   if(snap.d<.015&&clear(s.blocked,p,snap.yaw,-1.62,1.62,1.04))return p
+   if(snap.d<.015&&clear(s.blocked,p,snap.yaw,-1.62,1.62,1.04)&&
+     clear(alternate.blocked,p,snap.yaw,-1.62,1.62,1.04))return p
  }
 }
 export function streetWalks(map){
  const s=simulation(map),names=[],{fronts}=retailBlocks(map,undefined,names)
+ const alternate=simulation({...map,street:undefined,inland:inlandPlan(map)})
  const byId=new Map(map.roads.map(r=>[r.id,r])),paths=footways(map)
  const rows=new Map(names.map(name=>[name,{name,faces:0,metres:0,shops:0,signs:[]}]))
  for(const [b,edges] of fronts)for(const [i,f] of Object.entries(edges)){
@@ -100,7 +104,7 @@ export function streetWalks(map){
      for(const spot of spots)spot.score+=Math.abs(spot.walk[1]+255)*.035
    spots.sort((a,b)=>a.score-b.score)
    for(const spot of spots){
-     const point=carPoint(s,spot)
+     const point=carPoint(s,spot,alternate)
      if(point)return {name,faces,metres:Math.round(metres),shops,plates:signs.length,point,walk:spot.walk,look:spot.look}
    }
    throw Error('Falta una llegada segura en '+name)

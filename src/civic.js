@@ -4,6 +4,8 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // The garage doors at García Sangüesa 14 stand behind this overhang.
+ '-1073.6,70.3/-1073.5,69.2',
  // Desert and Cubells. The curved bay, Interlagos and the long
  // residential wings of the mesón leave public pavement beneath.
  '-1080.3,224.6/-1083.4,224.7',
@@ -123,6 +125,10 @@ export function serraWings({p}){
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
  if(levels!==1)return p
+ // The hotel terrace and the eaves of four separate rooms form one
+ // footprint. Leave each stepped room front exposed below its balcony.
+ if(p.length===24&&p[0][0]===-1036.3&&p[0][1]===-9.2)
+   return [...p.slice(0,14),...p.slice(22)]
  // At Belumar the side wings are lightweight roofs over a public
  // terrace. Retain the glazed back wall and the southern pavilion.
  if(p.length===12&&p[0][0]===-161.2&&p[0][1]===2034.8){

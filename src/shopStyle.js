@@ -122,10 +122,41 @@ const desertStyles={
  'inmuebles-benicasim':['pizarra','none','script','brick'],
  'automecanica-jj':['azul','none','caps','slate'],
 }
-export const centreShops=[...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const oliveresStyles={
+ 'lacolada':['azul','none','sans','white'],
+ 'decomadera':['pizarra','none','serif','white'],
+ 'cris-ela':['marfil','none','serif','white'],
+ 'la-seta-azul':['hierro','none','caps','brick'],
+ 'ofelia':['marfil','none','thin','stone'],
+ 'butterfly-nails':['negro','none','script','sand'],
+ 'hotel-eco-avenida':['azul','none','thin','classic'],
+ 'jardines-mica':['marfil','none','sans','sand'],
+ 'clinica-dental-zaldivar':['azul','none','sans','white'],
+ 'fisioterapia-y-osteopatia-maria-silvestre':['blanco','none','thin','brick'],
+}
+export const centreShops=[...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreSides={
+ 'tucolada-glass':'lacolada',
+ 'tucolada-gate':'lacolada',
+ 'oliveres-21':'lacolada',
+ 'oliveres-19':'cris-ela',
+ 'oliveres-17':'cris-ela',
+ 'oliveres-15':'cris-ela',
+ 'oliveres-sheds':'la-seta-azul',
+ 'oliveres-utility':'la-seta-azul',
+ 'butterfly-portal':'butterfly-nails',
+ 'eco-room':'hotel-eco-avenida',
+ 'mica-window':'jardines-mica',
+ 'sanguesa-ten':'clinica-dental-zaldivar',
+ 'sanguesa-doors':'clinica-dental-zaldivar',
+ 'sanguesa-blue':'clinica-dental-zaldivar',
+ 'silvestre-side':'fisioterapia-y-osteopatia-maria-silvestre',
+ 'estacio-gate':'fisioterapia-y-osteopatia-maria-silvestre',
+ 'estacio-door':'fisioterapia-y-osteopatia-maria-silvestre',
+ 'estacio-land':'fisioterapia-y-osteopatia-maria-silvestre',
+
  'llauradors-gallery':'els-llauradors',
  'llauradors-side':'els-llauradors',
  'llauradors-bars':'els-llauradors',
@@ -335,6 +366,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...oliveresStyles,
  ...desertStyles,
  ...mestresStyles,
  ...sequiotaStyles,
@@ -487,7 +519,6 @@ const tailored={
  'intelier-orange':['naranja','none','thin','balear'],
  'el-palasiet':['azulejo','none','caps','dune'],
  'hotel-avenida':['azulejo','solid','serif','white'],
- 'hotel-eco-avenida':['verde','none','thin','classic'],
  'hotel-tramontana':['cielo','linen','serif','balear'],
  'finca-los-pinos':['aceituna','none','caps','classic'],
  'hotel-la-torre':['marfil','none','caps','white'],

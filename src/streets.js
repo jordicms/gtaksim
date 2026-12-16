@@ -12,10 +12,14 @@ export const byAlbeniz=r=>r.id===24020079||r.id===215621392
 export const byTarrega=r=>r.id===24807449
 export const byCubells=r=>r.id===23970101||r.id===23977154||r.id===23970080
 export const byDesert=r=>r.id===23911012||r.id===586081324||r.id===38620392||r.id===23977070
-export const parkingStrip=r=>byTarrega(r)||byCubells(r)||byBodolz(r)||bySequiota(r)||byColon(r)||byAlbeniz(r)
+export const bySanguesa=r=>r.id===23957565||r.id===170564754
+export const byCamins=r=>r.id===23970224
+export const byOliveres=r=>r.id===23958107||r.id===586081335
+export const parkingStrip=r=>byCamins(r)||bySanguesa(r)||byOliveres(r)||byTarrega(r)||byCubells(r)||byBodolz(r)||bySequiota(r)||byColon(r)||byAlbeniz(r)
 // The standard one-way width includes the two flush pavement strips here.
 // These are estimates of the running lane between posts, in metres.
 const singleFile=new Map([
+ [23957565,3.33],[170564754,3.32],[23970224,3.28],
  [23970101,3.28],[23970080,3.29],[24807449,3.26],
  [23957571,3.34],[24020079,3.31],[215621392,3.33],[263078631,3.27],
  [23957476,3.04],[23957721,3.06],[43941624,2.88],[23957548,3.14],
@@ -26,6 +30,9 @@ export const centreLane=r=>r.id===55378185||r.id===664892697||r.id===586081225||
 export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392&&!parkingStrip(r)&&!bySegarra(r)
 export function streetType(r){
  // The two halves are paved alike. The eastern one stays pedestrian.
+ if(byCamins(r))return 'camins'
+ if(bySanguesa(r))return 'sanguesa'
+ if(byOliveres(r))return 'oliveres'
  if(byTarrega(r))return 'tarrega'
  if(byCubells(r))return 'cubells'
  if(byDesert(r))return 'desert'

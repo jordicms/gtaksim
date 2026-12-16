@@ -89,7 +89,7 @@ function layout(front,length,h){
  const {seed,style,kind}=front
  const levels=front.levels??Math.max(1,Math.round(h/3.1))
  const width=kind==='bayer'||kind==='cross'?3.09:kind==='avenue'?3.88:3.47
- const bays=front.module?.bays??(front.house==='mint'?6:Math.max(1,Math.round(length/width)))
+ const bays=front.module?.bays??(front.balusters?Math.max(1,Math.round(length/5.38)):front.house==='mint'?6:Math.max(1,Math.round(length/width)))
  const home=style==='portal'||style==='garage'
  const entrance=front.module?.entry??(seed%2?0:bays-1)
  const detail={mint:[1,'#faf9ef'],ruby:[1,'#ffe9d0'],terra:[1,'#f1bd9b'],clay:[1,'#ce735a'],balear:[1,'#fffaef'],dune:[1,'#f8deb4'],brise:[3,'#d7c1aa'],brick:[2,'#f3d9b2'],rose:[0,'#e99872'],stone:[3,'#e4d7bf'],white:[1,'#faf9ed'],slate:[3,'#eeeeed'],classic:[0,'#f3e7d4'],convent:[3,'#ebd9b2'],sand:[1,'#f1cb8d']}[front.house]
@@ -171,6 +171,10 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    }
    for(let j=0;j<bays;j++){
      let id=shade==='mint'?(j%3===1?29:28):variant>=0?variant+(floor*11+j+seed+Math.floor(j/3))%2:upper
+     // The low stone rails on Les Oliveres belong to broad double
+     // windows. Smaller pairs and roller blinds follow the same rhythm.
+     if(floor&&front.balusters)id=j%4===2?3:j%4===1?16+(floor%2):j%2?28:29
+     if(floor&&front.stores?.[0]?.panel==='eco-room')id=floor%2?29:1
      if(floor&&front.stores?.[0]?.id==='nou-cafe')id=3
      if(floor&&front.stores?.[0]?.id==='kilkenny-centro-de-ingles'){
        // Only the top storey has the pair of round-headed side windows.

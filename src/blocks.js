@@ -48,7 +48,7 @@ function curvedBays(p,range){
 
 // Single-storey workshop units have vehicle-height doors. Keep the
 // footprint and level count, and use the same height at all detail levels.
-const workshops={'automecanica-jj':6.48,'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-antonio':5.8,'heliodoro':5.2,'sport-salut':5.2}
+const workshops={ofelia:5.35,'automecanica-jj':6.48,'caravanas-tauro':5.9,'carpinteria-lopez':5.3,'cooperativa-san-antonio':5.8,'heliodoro':5.2,'sport-salut':5.2}
 
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){

@@ -12,7 +12,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 13 | 79 | 0 | 1 |
 | [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 185 | 1 | 2 |
-| [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 23 | 242 | 4 | 2 |
+| [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 26 | 242 | 4 | 2 |
 | [Carrer Ramón Muntaner](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-ramon-muntaner) | 9 | 44 | 0 | 3 |
 | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
 | [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
@@ -23,7 +23,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |
 | [Carrer de Cristóbal Colón](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-cristobal-colon) | 34 | 256 | 7 | 2 |
-| [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 215 | 3 | 3 |
+| [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 213 | 3 | 3 |
 | [Carrer de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-germa-colom) | 18 | 92 | 0 | 2 |
 | [Carrer de José Asín Osés](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-jose-asin-oses) | 4 | 19 | 0 | 1 |
 | [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 81 | 457 | 9 | 4 |
@@ -57,12 +57,12 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Torre d'en Doménec](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-d-en-domenec) | 14 | 71 | 0 | 1 |
 | [Carrer de la Vinya](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-vinya) | 28 | 201 | 0 | 2 |
 | [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 4 | 1 |
-| [Carrer de les Oliveres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-oliveres) | 32 | 308 | 4 | 6 |
+| [Carrer de les Oliveres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-oliveres) | 32 | 308 | 3 | 6 |
 | [Carrer del 25 d'Abril](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-25-d-abril) | 18 | 88 | 0 | 2 |
 | [Carrer del Clot](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-clot) | 13 | 68 | 1 | 3 |
 | [Carrer del Cuarter](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-cuarter) | 11 | 72 | 0 | 2 |
 | [Carrer del Desert](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-desert) | 31 | 196 | 6 | 2 |
-| [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 35 | 209 | 9 | 2 |
+| [Carrer del Escriptor Josep Barberà i Ceprià](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-escriptor-josep-barbera-i-cepria) | 35 | 209 | 10 | 2 |
 | [Carrer del Guitarrista Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-guitarrista-tarrega) | 42 | 310 | 3 | 2 |
 | [Carrer del Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-cubells) | 36 | 283 | 5 | 2 |
 | [Carrer del Mestre Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-mestre-segarra) | 15 | 160 | 5 | 1 |
@@ -74,6 +74,6 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
-| [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 6 | 2 |
+| [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 5 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
 | [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 13 | 158 | 0 | 2 |

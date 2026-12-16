@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {caminsDetails,oliveresMarks} from './caminsDetails.js'
 import {desertDetails} from './desertDetails.js'
 import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
@@ -51,7 +52,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
-   const walk=kind==='desert'?4.72:kind==='tarrega'||kind==='cubells'?2.51:kind==='colon'?3.63:kind==='albeniz'?4.08:kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
+   const walk=kind==='oliveres'?2.97:kind==='camins'?2.28:kind==='sanguesa'?2.54:kind==='desert'?4.72:kind==='tarrega'||kind==='cubells'?2.51:kind==='colon'?3.63:kind==='albeniz'?4.08:kind==='sequiota'?4.51:kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
    if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
    strip(paving,a,b,walk,k*(edge+walk*.5),-.014,bayer?'#dfdcd7':tomas?'#ede2ca':'#ded6ca',.22)
    strip(paving,a,b,.17,k*(edge+.084),.013,bayer?'#b8b2a1':'#dedcd0',.09)
@@ -78,6 +79,13 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
        strip(paint,point(start),point(start+5.97),.108,k*(w*.5+.07),.022,'#3f7bbb')
      }
    }
+   if(kind==='camins'||kind==='oliveres'||kind==='sanguesa'){
+     const span=kind==='camins'?.95:.53
+     strip(paving,a,b,span,k*(edge+span*.5+.29),-.005,'#be8472',.09)
+     strip(paving,a,b,.186,k*(edge+span+.41),-.003,'#f5dab1',.047)
+     if(bay>4)for(let t=6.24;t<42;t+=2.72)
+       strip(paint,point(t),point(t+.096),bay-.15,k*(w+bay)*.5,.024,'#f8f6df')
+   }
    if(kind==='bodolz'){
      // The terracotta lines meet at the two lowered pedestrian crossings.
      strip(paving,a,b,.21,k*(edge+.32),-.005,'#ba8672',.04)
@@ -89,6 +97,7 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
    }
    if(bay)for(let i=1;i<l-.5;i+=4.2)strip(paint,point(i),point(Math.min(l,i+2.35)),.09,k*(w*.5-.09),.02,'#fff7e2')
  }
+ if(kind==='oliveres')oliveresMarks(road,a,point,strip,paint)
  if(!road.one&&w>=6)for(let i=2;i<l-.5;i+=7.5)strip(paint,point(i),point(Math.min(l,i+3.1)),.108,0,.022,'#fff6df')
 }
 function brick(){
@@ -169,6 +178,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    }
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
+ caminsDetails({batch,plants,height,stamp,palm,letters})
  mestreDetails({batch,plants,height,stamp,paving,strip,letters,lights})
  // The two small squares on either side of Sant Tomàs and the strip
  // between the existing pergola and Carrer Bayer.

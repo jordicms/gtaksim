@@ -44,6 +44,8 @@ export function upperPanel(surface,point,i,y,top,count){
 // inside the original store's tile at either resolution. Values are
 // left, width, top, fold and hem in panel pixels, then reach in metres.
 const awnings={
+ decomadera:[[22,148,10,37,62,1.04]],
+ 'cris-ela':[[47,390,12,35,59,.91]],
  'els-llauradors':[[24,152,19,40,64,.81],[195,147,19,40,64,.81],[380,123,19,40,64,.81]],
  'peluqueria-xaro':[[14,484,20,43,70,.93]],
  'barbacoa-cafe':[[4,504,13,39,68,1.48]],
@@ -71,6 +73,12 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
 const flags={
+ 'oliveres-21':[298,2.38,.68,.59,244,12,65,58],
+ decomadera:[180,2.557,.816,.387,182,5,75,27],
+ 'butterfly-nails':[35,2.31,.545,.473,4,58,56,48],
+ 'hotel-eco-avenida':[36,4.46,.916,3.54,5,6,26,137],
+ 'clinica-dental-zaldivar':[263,2.48,.65,.621,241,5,63,59],
+ 'fisioterapia-y-osteopatia-maria-silvestre':[14,2.43,.68,.68,4,2,63,61],
  'acm-nails':[485,2.4,.62,.62,5,4,62,62],
  'hs-fincas':[374,2.47,.62,.43,345,46,87,46],
  'inter-disseny':[311,2.37,.56,.47,298,46,73,49],
@@ -95,7 +103,7 @@ function roundSign(surface,point,length,x,y,z,width,height,[u,v,w,h]){
  }
 }
 function projectingSign(surface,point,length,store,v,tile,size){
- const [u,h,width,height,left,top,w,d]=flags[store.id]
+ const [u,h,width,height,left,top,w,d]=flags[store.panel||store.id]
  const reach=Math.min(store.reach,width+.16)
  if(reach<.42)return
  const x=store.left+v.width*u/512,y=v.bottom+h,z=reach-width
@@ -122,7 +130,7 @@ export function storefront(surface,front,length,point,base,level){
    if(store.elevation>=0){
      const tile=elevationTile(store.elevation)
      draw(x,0,width,v.h,.056,tile)
-     if(!store.corner&&Object.hasOwn(flags,store.id))projectingSign(surface,point,length,store,v,tile,size)
+     if(Object.hasOwn(flags,store.panel||(store.corner?'':store.id)))projectingSign(surface,point,length,store,v,tile,size)
      if(!store.corner&&Object.hasOwn(awnings,store.id))canvasFolds(surface,point,length,store,v,tile,size)
      continue
    }

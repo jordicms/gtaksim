@@ -4,6 +4,29 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ oliveres:{title:"Les Oliveres, Quatre Camins y García Sangüesa",views:[
+  ["el-chaflan-azul","La esquina ahora une la puerta de la lavandería y las dos cristaleras de Quatre Camins."],
+  ["local-lacolada","Por el chaflán se entra a TuColada. El paño azul continúa hacia el zaguán de Les Oliveres."],
+  ["el-toldo-de-cristina","El toldo de capota de la peluquería y el toldo recto del taller comparten dintel."],
+  ["local-cris-ela","A la altura de la puerta se lee Cristina. El directorio conserva Cris-Ela."],
+  ["los-portales-impares","Los números 15, 17 y 19 repiten el mármol y los balaustres de la finca."],
+  ["la-reja-del-23","El 23 queda al otro lado de Quatre Camins. La productora no tiene letrero visible."],
+  ["el-banco-de-ofelia","Las cestas de flores y el banco de madera flanquean el portón de OFELIA."],
+  ["local-ofelia","Se ven los dos ventanales de rejilla y la placa del número 20."],
+  ["la-mariposa-azul","La mariposa azul está sobre el cristal de la tienda, al lado del portal."],
+  ["tras-la-valla-blanca","Desde la entrada se distinguen la palmera, el cartel azul y la baranda sobre el porche."],
+  ["cuatro-balcones","Las habitaciones comparten las mismas ventanas y barandillas. Cada balcón ocupa su propio retranqueo."],
+  ["local-hotel-eco-avenida","El porche del hotel tiene columnas, ventiladores y una cerca de madera pintada."],
+  ["la-curva-de-sanguesa","La reja blanca del 22 se distingue del garaje contiguo."],
+  ["local-jardines-mica","El viaje de Jardines Mica lleva al número de la finca."],
+  ["la-sonrisa-del-doce","Zaldívar ocupa el escaparate junto al portal del 12. El 10 recupera los dos portones negros."],
+  ["las-tres-hojas","Las ventanas de la consulta miran a la plaza y a la calle Barberà."],
+  ["local-fisioterapia-y-osteopatia-maria-silvestre","La entrada está en Barberà, junto a la pequeña banderola de tres hojas."],
+  ["el-chaflan-azul","La esquina azul vista en Eco desde la acera de Quatre Camins.",true],
+  ["el-banco-de-ofelia","Las letras espaciadas y las flores del 20 en Eco.",true],
+  ["cuatro-balcones","La serie de balcones y el zócalo de piedra en Eco.",true],
+  ["las-tres-hojas","La consulta vista desde la plaza en Eco.",true]
+ ]},
  cubells:{title:"Desert, Cubells y Guitarrista Tárrega",views:[
   ["los-tres-toldos","El frente granate del 35 tiene un toldo por hueco. Se distinguen las letras y la barrica."],
   ["la-terraza-del-meson","Tras la esquina, los paneles protegen el comedor y queda una franja libre para pasar."],

@@ -185,6 +185,7 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ decomadera:8.84,'cris-ela':3.82,'la-seta-azul':9.36,ofelia:14.62,'butterfly-nails':5.6,
  'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
  'cristaleria-benicasim':5.68,kinesis:6.02,'piscinas-interlagos':3.51,
  'acm-nails':4.06,'fruteria-tarrega':3.84,'karlos-torres':3.95,
@@ -243,7 +244,7 @@ function shades(used){
    shops.sort((a,b)=>a.anchor-b.anchor)
    for(const [i,[lo,hi]] of cuts(e,shops).entries()){
      const {item,way}=shops[i],style=design(item)
-     const projection={'els-llauradors':.82,'barbacoa-cafe':1.49,'peluqueria-xaro':.93,'fruteria-tarrega':.77,'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
+     const projection={decomadera:1.04,'cris-ela':.91,'els-llauradors':.82,'barbacoa-cafe':1.49,'peluqueria-xaro':.93,'fruteria-tarrega':.77,'meson-doma':1.51,noviembre:1.04,'cafe-rebeca':1.5,'la-corretgera':.97,'casa-juan':1.46,'casa-celia':.68,'minim':1.46,'centre-de-salut':1.48}[item.id]
      const v=Math.min(reach(way),projection??1.58)
      if(v<.54||!projection&&(style.awning==='none'||style.elevation>=0))continue
      const edge=(u,d)=>place(e,u/e.len,d)
@@ -273,6 +274,8 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     'cris-ela':[1.74,2.1],decomadera:[15.74,-.45],'la-seta-azul':[12.12,0],
+     ofelia:[8.42,.01],'hotel-eco-avenida':[10.96,.29],'butterfly-nails':[8.23,.29],
      kinesis:[11.77,0],'cristaleria-benicasim':[11.77,0],'peluqueria-xaro':[11.97,-1],
      'inmuebles-benicasim':[12,0],'barbacoa-cafe':[12,0],'els-llauradors':[8.64,-.38],
      aqua:[13.11,-.84],benivet:[9.19,.28],roger:[6.06,.22],'clam-zapateros':[5.5,.04],

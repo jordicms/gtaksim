@@ -57,20 +57,21 @@ function diningRoom({batch,height,stamp,paving,strip}){
  }
 }
 
-function pots({batch,stamp,height,plants}){
- for(let [i,[x,z]] of desertPots.entries()){
-   const y=height(x,z)
-   const pot=i?oak:'#b85538'
-   batch.add(stamp,0xffffff,x,y+.038,z,1.57,1,1.45)
-   batch.add(tube,pot,x,y+.271,z,.329,.59,.329)
-   batch.add(tube,'#803e29',x,y+.548,z,.354,.09,.354)
-   batch.add(tube,'#564334',x,y+.599,z,.311,.024,.311)
-   batch.add(tube,'#695137',x,y+1.052,z,.064,.926,.064)
-   for(let j=0;j<7;j++){
-     const a=j*2.39,h=j%3*.135
-     batch.add(plants.Seto,j%3?'#4c742f':'#729338',x+.31*Math.cos(a),y+1.517+h,z+.29*Math.sin(a),.613,.635,.547,a)
-   }
+export function pottedTree({batch,stamp,height,plants},[x,z],pot,lip){
+ const y=height(x,z)
+ batch.add(stamp,0xffffff,x,y+.038,z,1.57,1,1.45)
+ batch.add(tube,pot,x,y+.271,z,.329,.59,.329)
+ batch.add(tube,lip,x,y+.548,z,.354,.09,.354)
+ batch.add(tube,'#564334',x,y+.599,z,.311,.024,.311)
+ batch.add(tube,'#695137',x,y+1.052,z,.064,.926,.064)
+ for(let j=0;j<7;j++){
+   const a=j*2.39,h=j%3*.135
+   batch.add(plants.Seto,j%3?'#4c742f':'#729338',x+.31*Math.cos(a),y+1.517+h,z+.29*Math.sin(a),.613,.635,.547,a)
  }
+}
+function pots(opts){
+ const {batch,stamp,height}=opts
+ for(const [i,p] of desertPots.entries())pottedTree(opts,p,i?oak:'#b85538','#803e29')
  const [x,z]=barrel,y=height(x,z)
  batch.add(stamp,0xffffff,x,y+.039,z,1.5,1,1.38)
  batch.add(tube,oak,x,y+.51,z,.309,1.05,.309)

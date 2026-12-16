@@ -1,5 +1,5 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz,byCubells,byDesert,byTarrega} from './streets.js'
+import {streetType,laneWidth,pavedLane,byBodolz,bySequiota,bySegarra,byColon,byAlbeniz,byCubells,byDesert,byTarrega,byCamins,bySanguesa,byOliveres} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
@@ -10,6 +10,9 @@ export const streetCycles=[[-951.92,75.71,-.041,'#cb3c2a',true],[-869.42,286.64,
 // origin and tangent for the renderer and for both collision modes.
 export const llauradors={x:-1154.22,z:150.83,yaw:-1.74,span:16.48,depth:2.12,bays:7}
 export const barrel=[-1153.44,149.18]
+export const caminsPots=[[-1131.41,-55.77],[-1132.81,-56.35],[-1134.2,-56.93]]
+export const ecoPlants=[[-1035.09,-9.6],[-1036.31,-10.52]]
+export const barberaPosts=[[-863.84,-73.49],[-865.68,-73.63],[-867.51,-73.78],[-869.33,-73.92]]
 export const desertPots=[[-1053.78,223.39],[-1157.81,167.52]]
 export const workshopFence={x:-1381.09,z:402.57,yaw:-Math.PI/2,span:15.42}
 export const bulevard={x:-833.84,z:166.63,slope:.052,left:-36.45,right:17.44,opening:1.886}
@@ -44,6 +47,12 @@ export function* lampSites(r,a,b,l){
 export function bayWidth(r,z,side){
  // The two one-way sections run away from the same crossing. The
  // parking remains along the even numbers on both stretches.
+ if(byCamins(r))return side<0||z> -35.1?1.91:0
+ if(bySanguesa(r))return r.id===170564754&&side>0?0:1.93
+ if(byOliveres(r)){
+   if(side>0)return z> -118.8&&z< -64.3?4.8:0
+   return z>=-118.8?1.96:0
+ }
  if(byTarrega(r))return 1.93
  if(byCubells(r)){
    if(r.id===23970101&&z>=144&&z<145.5)return 0
@@ -65,6 +74,29 @@ export function bayWidth(r,z,side){
 // Use the party walls and gaps between entrances for the planting pits.
 // The kerbs are shared with the navigation and collision calculations.
 function frontageRow(r,a,k){
+ // Quatre Camins narrows past the hotel. Leave space by the garage
+ // doors and the three pots on the approach to Les Oliveres.
+ if(byCamins(r)){
+   const cars=a[0]===-1002.1?(k>0?[22.3,28.35,33.99,54.35,71.24]:[10.31,16.9,22.72,31.2]):
+     a[0]===-1071.2&&k<0?[25.3,31.15,37.28,60.7]:[]
+   return {cars,trees:[],lamps:[]}
+ }
+ if(bySanguesa(r)){
+   if(r.id===170564754)return k>0?
+     {cars:[],trees:[],lamps:[]}:
+     {cars:[11.2,17.05,23.2,31.7,38.23,44.22,55.47,61.92],trees:[8,23,36,51,63.26,73.5],lamps:[]}
+   const cars=a[0]!==-1008.4?[]:k>0?[12.43,18.3,32.24,39.13,55.1]:[9.94,15.77,25.24,31.27,37.82,54.1,60.04,65.97]
+   return {cars,trees:[],lamps:[]}
+ }
+ if(byOliveres(r)){
+   if(a[0]===-1127)return k>0?
+     {cars:[7.6,10.32,13.04,18.48,29.36,32.08,46.56],across:true,trees:[],lamps:[],posts:[46.7,48.5,50.3]}:
+     {cars:[7.4,13.91,31.77,49.19],trees:[],lamps:[7.05,24.27]}
+   if(a[0]===-1142.9)return k>0?
+     {cars:[],trees:[],lamps:[32.74,63.31,102.2],benches:[11.85,43.12,82.08],posts:[4.8,6.52,8.24]}:
+     {cars:[8.13,27.73,39.03,48.94,62.45,69.92,88.39,94.08,101.89],trees:[],lamps:[25,66.58,108.13]}
+   return {cars:[],trees:[],lamps:[]}
+ }
  // There are two short arms behind the mesón. The street level changes
  // from a loading bay to parallel parking outside the residential doors.
  if(byCubells(r)){
@@ -149,7 +181,9 @@ export function townPlan(map,obstacles,parked){
  const fence=workshopFence
  obstacles.push({p:rotated(fence.x,fence.z,fence.yaw,fence.span,.29)})
  obstacles.push({p:rect(...barrel,.72,.72)})
- for(const pot of desertPots)obstacles.push({p:rect(...pot,.684,.684)})
+ for(const pot of [...desertPots,...caminsPots])obstacles.push({p:rect(...pot,.684,.684)})
+ for(const plant of ecoPlants)obstacles.push({p:rect(...plant,.502,.502)})
+ for(const post of barberaPosts)obstacles.push({p:rect(...post,.14,.14)})
  const gate=bulevard
  for(const [u,v] of [[gate.left,-gate.opening],[gate.opening,gate.right]]){
    const t=(u+v)*.5
@@ -181,7 +215,7 @@ export function townPlan(map,obstacles,parked){
  }
  // Add the new rows last, so the existing vehicle choices keep their
  // order and deterministic paint seeds across map revisions.
- const order=({kind})=>kind==='desert'||kind==='tarrega'||kind==='cubells'?4:kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
+ const order=({kind})=>kind==='camins'||kind==='sanguesa'||kind==='oliveres'?5:kind==='desert'||kind==='tarrega'||kind==='cubells'?4:kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
  streets.sort((a,b)=>order(a)-order(b))
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
@@ -202,9 +236,12 @@ export function townPlan(map,obstacles,parked){
      }
      for(const t of row?row.cars:sites){
        const d=k*(edge-bay*.5),p=pos(t,d)
-       if(![t-2,t,t+2].every(u=>clear(pos(u,d),1.08))||parked.some(v=>dist(v.p,p)<5.4))continue
-       parked.push({p,a:yaw+Math.PI,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
-       obstacles.push({parked:true,p:[pos(t-2.14,d-.94),pos(t+2.14,d-.94),pos(t+2.14,d+.94),pos(t-2.14,d+.94)]})
+       const across=row?.across
+       const ends=across?[pos(t,d-2),p,pos(t,d+2)]:[pos(t-2,d),p,pos(t+2,d)]
+       if(!ends.every(q=>clear(q,1.08))||parked.some(v=>dist(v.p,p)<(across?2.54:5.4)))continue
+       const a=yaw+(across?k*Math.PI*.5:Math.PI),u=across?.94:2.14,v=across?2.14:.94
+       parked.push({p,a,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
+       obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
      function add(type,t,margin,gap){
        const p=pos(t,k*(edge+margin))

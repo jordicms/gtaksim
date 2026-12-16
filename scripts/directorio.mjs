@@ -3,6 +3,12 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'mapa-mica':["Jardines Mica","https://www.google.com/maps/search/?api=1&query=Jardines%20Mica%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'mapa-silvestre':["María Silvestre","https://www.google.com/maps/search/?api=1&query=Fisioterapia%20y%20Osteopat%C3%ADa%20Mar%C3%ADa%20Silvestre%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'seta23':["La Seta Azul","https://lasetaazul.com/contacto/"],
+ 'jardines22':["Jardines Mica","https://www.jardinesmica.com/"],
+ 'ofelia20':["Tienda de OFELIA en Benicàssim","https://www.ofeliahomedecor.com/es/content/22-tienda-decoracion-benicassim"],
+ 'eco1':["Hotel Eco Avenida","https://www.hotelecoavenida.com/hotel-benicassim/"],
  'mapa-barbacoa':["Café Restaurante La Barbacoa","https://www.google.com/maps/search/?api=1&query=Barbacoa%20Caf%C3%A9%20Benicasim%20Ctra%20Desierto%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'mapa-jj':["Automecánica JJ","https://www.google.com/maps/search/?api=1&query=Automec%C3%A1nica%20JJ%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'mapa-acm':["ACM Nails","https://www.google.com/maps/search/?api=1&query=C%20M%20Nails%20Beauty%20Guitarrista%20Tarrega%202B%20Benic%C3%A0ssim%20Castell%C3%B3n"],
@@ -402,6 +408,13 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. El marcador de **Sedano Interiorismo** también apunta al 62, aunque la guía de comercio indica el 52, ocupado por **Pasticcio**. Puedes buscar los tres nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62) sin asignar a esas fichas un escaparate sin confirmar.',
   '',
   ...coverage(rows),
+  '### Les Oliveres, Quatre Camins y García Sangüesa',
+  '',
+  '- **Les Oliveres.** Las vistas 593 a 600 muestran la peluquería con el nombre Cristina en el toldo y la lavandería TuColada en el chaflán. Siguen disponibles las búsquedas de Cris-Ela y Lacolada. La antigua pajarería y los portones forman parte del decorado. La productora '+source('seta23')+' publica el 23 como dirección. En el bajo se distingue el portal, sin letras de la empresa.',
+  '- **Quatre Camins.** La dirección de '+source('ofelia20')+' coincide con la placa del 20 de la vista 601. Las cestas, el escaparate, la composición de flores y el banco están dibujados a partir de las vistas 601 a 603. En las vistas 604 a 611 se reconocen la otra cara de la lavandería, Butterfly Nails y los cuatro retranqueos de '+source('eco1')+'. La ficha de Hotel Avenida corresponde a otro edificio.',
+  '- **García Sangüesa.** El punto de '+source('mapa-mica')+' y la web de '+source('jardines22')+' sirven para buscar la empresa. Las vistas 612 y 613 muestran una vivienda con rejas en el 22. El escaparate esmerilado de Zaldívar queda junto al portal del 12 en las vistas 614 a 617.',
+  '- **Plaza de la Estación.** Las vistas 618 a 621 sitúan dos ventanas de '+source('mapa-silvestre')+' hacia la plaza. La entrada y la banderola de tres hojas se ven en la calle de Josep Barberà i Ceprià.',
+  '',
   '### Desert, Mestre Cubells y Guitarrista Tárrega',
   '',
   '- **Desert.** Las vistas 552 a 564 sitúan la piedra de '+source('kinesis2')+', la cristalería vecina, Xaro en el 7, '+source('mapa-barbacoa')+' en el 11 y el escaparate de Inmuebles en el 27. La curva de la finca contigua al café sigue los vértices del plano. El dibujo de las ventanas y las láminas de la exposición de piscinas son interpretaciones.',

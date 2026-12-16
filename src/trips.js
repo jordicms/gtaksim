@@ -413,6 +413,17 @@ export const trips=[
  {id:'la-fruteria-del-dos',name:'La frutería del dos',detail:'El toldo de rayas de 2018 junto al escaparate rosa del 2B',point:[-993.47,216.3],walk:[-978.51,211.95],look:-2.7923,first:true,lift:0.55,time:751},
  {id:'dos-letreros-en-el-veinte',name:'Dos letreros en el veinte',detail:'El arcoíris y la tinta del estudio en el chaflán que da a Querol',point:[-878.15,202.12],walk:[-876.2,211.41],look:-2.32182,first:true,lift:0.57,time:963},
  {id:'el-patio-del-taller',name:'El patio del taller',detail:'Del enrejado de Isaac Peral a la marquesina de Automecánica JJ',point:[-1374.64,377.13],walk:[-1378.21,388.24],look:2.59837,first:true,lift:0.98,time:748},
+ {id:'el-chaflan-azul',name:'El chaflán azul',detail:'La puerta de la lavandería une los dos letreros de la esquina',point:[-1143.5,-54.93],walk:[-1137.1,-56.11],look:0.55703,first:true,lift:0.43,time:609},
+ {id:'el-toldo-de-cristina',name:'El toldo de Cristina',detail:'La capota blanca y las dos vitrinas de madera bajo el mismo balcón',point:[-1132.32,-98.36],walk:[-1145.18,-83.82],look:1.73964,first:true,lift:0.21,time:707},
+ {id:'los-portales-impares',name:'Los portales impares',detail:'Balaustres blancos, puertas de piedra y una antigua persiana de pajarería',point:[-1138.63,-74.16],walk:[-1141.76,-96.92],look:1.83059,first:true,lift:0.83,time:838},
+ {id:'la-reja-del-23',name:'La reja del 23',detail:'El zaguán sin letrero entre los portones y la ventana del bajo salmón',point:[-1167.97,-43.06],walk:[-1152.2,-41.32],look:1.8969,first:true,lift:0.66,time:670},
+ {id:'el-banco-de-ofelia',name:'El banco de OFELIA',detail:'La puerta verde entre cestas blancas y dos ventanales de cuadrícula',point:[-1144.9,-49.17],walk:[-1113.5,-48.4],look:-0.11551,first:true,lift:0.75,time:706},
+ {id:'la-mariposa-azul',name:'La mariposa azul',detail:'El dibujo recortado en el cristal junto al zaguán de Quatre Camins',point:[-1045.63,-20.41],walk:[-1042.24,-13.59],look:0.77392,first:true,lift:0.46,time:961},
+ {id:'tras-la-valla-blanca',name:'Tras la valla blanca',detail:'Los ventiladores del porche y el letrero azul sobre la entrada al hotel',point:[-1064.29,-31.13],walk:[-1038.94,-21.48],look:-2.60003,first:true,lift:0.85,time:944},
+ {id:'cuatro-balcones',name:'Cuatro balcones escalonados',detail:'Las habitaciones del Eco Avenida retroceden una a una junto a la terraza',point:[-1045.63,-20.41],walk:[-1058.62,-33.52],look:3.09872,first:true,lift:0.38,time:678},
+ {id:'la-curva-de-sanguesa',name:'La curva de Sangüesa',detail:'El chaflán de ladrillo claro y la reja del 22 desde la acera arbolada',point:[-1173.47,72.18],walk:[-1162.77,64.27],look:0.47785,first:true,lift:0.85,time:809},
+ {id:'la-sonrisa-del-doce',name:'La sonrisa del doce',detail:'La banderola con el diente verde y la puerta negra de García Sangüesa',point:[-1082.7,73.33],walk:[-1059.37,79.03],look:0.16586,first:true,lift:0.58,time:808},
+ {id:'las-tres-hojas',name:'Las tres hojas de Barberà',detail:'Los cristales de la clínica doblan la esquina hacia la plaza de la Estación',point:[-852.07,-56.34],walk:[-856.64,-67.27],look:-0.67932,first:true,lift:0.38,time:971},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -457,6 +468,9 @@ export const tripGroups={
    'los-tres-toldos','la-terraza-del-meson','las-puertas-de-cubells','la-casa-blanca-del-diez',
    'las-terrazas-del-desert','el-siete-del-desert','la-bici-de-la-barbacoa','la-esquina-de-interlagos',
    'la-fruteria-del-dos','dos-letreros-en-el-veinte','el-patio-del-taller',
+   'el-chaflan-azul','el-toldo-de-cristina','los-portales-impares','la-reja-del-23',
+   'el-banco-de-ofelia','la-mariposa-azul','tras-la-valla-blanca','cuatro-balcones',
+   'la-curva-de-sanguesa','la-sonrisa-del-doce','las-tres-hojas',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',
