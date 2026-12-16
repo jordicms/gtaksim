@@ -583,7 +583,7 @@ function hud(){
  $('speed').hidden=!!room||!!taking
  $('hud').classList.toggle('inside',!!room)
  $('hud').classList.toggle('story',!!(j?.venue||s.entrance||taking))
- const here=s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
+ const here=s.underpass?'Pas de les Oliveres':s.bridge?.under(p)?'Pont de la Comba':s.foot&&(walkingPlace(p,trips[lastTrip])||visits.find(v=>dist(v[3],p)<12)?.[0])
  const nearSummit=dist(map.sites[21][1],p)<93
  const avenue=s.foot&&p[1]<149&&p[1]>-1670&&p[0]>-71
  const promenade=avenue&&(p[1]<-717?'Pilar Coloma':p[1]<-135?'Bernat Artola':'Torre de Sant Vicent')

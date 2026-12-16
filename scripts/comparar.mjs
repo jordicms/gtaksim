@@ -4,6 +4,22 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ paso:{title:"El paso de Les Oliveres",views:[
+  ["el-arco-de-les-oliveres","El paseo continúa bajo la carretera. Las dos jambas dejan libre el acceso desde Les Oliveres."],
+  ["los-cuadros-amarillos","Los bolardos y los trazos amarillos de la zona despejada ante el paso."],
+  ["los-pinos-del-paso","El muro de piedra acompaña la pendiente. Los pinos comparten modelo con los del resto del pueblo."],
+  ["sobre-el-passeig","La carretera sube hacia el paso y deja la calle a la izquierda, a una cota más baja."],
+  ["la-carretera-al-atardecer","Desde la cabina se ve el cambio de rasante, el arcén y la barrera."],
+  ["la-boca-de-march","Un paso de cebra lleva a la boca de poniente. Las dos aletas de piedra se abren hacia la calle."],
+  ["puente-de-la-comba","El Carrer de la Comba continúa bajo la carretera. Desde el volante se ven las dos aceras y las flechas."],
+  ["las-dos-aceras","Al otro lado del puente, el terraplén termina en las aletas blancas y el pretil lleva una barandilla tubular azul."],
+  ["bajo-las-vigas","El ritmo de las vigas se aprecia desde la acera. La luz de la plaza enmarca la salida."],
+  ["el-arco-de-les-oliveres","La entrada vista a resolución de móvil. La bóveda mantiene el hueco practicable y el relieve.",true],
+  ["sobre-el-passeig","La rampa conserva la pendiente y el borde de la calzada en Eco.",true],
+  ["la-boca-de-march","Al anochecer las luces de la bóveda también se ven en Eco.",true],
+  ["las-dos-aceras","En Eco se conserva la silueta de la barandilla y de los árboles de la ladera.",true],
+  ["bajo-las-vigas","El interior mantiene la sombra, las juntas y el bordillo a resolución móvil.",true]
+ ]},
  oliveres:{title:"Les Oliveres, Quatre Camins y García Sangüesa",views:[
   ["el-chaflan-azul","La esquina ahora une la puerta de la lavandería y las dos cristaleras de Quatre Camins."],
   ["local-lacolada","Por el chaflán se entra a TuColada. El paño azul continúa hacia el zaguán de Les Oliveres."],

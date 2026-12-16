@@ -19,6 +19,7 @@ import {closeShops} from './shopFocus.js'
 import {storefrontAtlas} from './windowArt.js'
 import {streetType,pavedLane} from './streets.js'
 import {eveningView} from './eveningView.js'
+import {buildPass} from './oliveresPassView.js'
 import {centre,centreRoad} from './centre.js'
 import {townMap} from './townMap.js'
 import {station,lampSites} from './town.js'
@@ -90,7 +91,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
   const dome=sky(scene,rng,map.grid,soil),frond=leaf()
   const obstacles=[...map.buildings,...stalls,{p:rect(.2,8,12.5,13)}]
-  const town=(map.street||map.inland)?.town
+  const {town,pass}=map.street||map.inland||{}
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
@@ -201,6 +202,7 @@ export function buildWorld(scene,map,height,props,options={}){
     for(let i=1;i<p.length;i++){
       const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
       if(!l)continue
+      if(pass?.covers(road,i))continue
       if(kind){
         centreRoad(road,kind,a,b,{asphalt,paving,strip,paint})
         continue
@@ -330,6 +332,7 @@ export function buildWorld(scene,map,height,props,options={}){
   if(town)footwayEdges(surveyed,paving,strip)
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
+  if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
   if(town)centre({scene,plan:town,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   if(town)castelloView({...shoreView,batch,breezes})

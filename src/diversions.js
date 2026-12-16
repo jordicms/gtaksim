@@ -73,6 +73,7 @@ export function diversions(s,lane){
      p.every((value,i)=>value===previous.get(v)?.[i])))return
    clear();next=s.t+.32;previous=obstacles
    for(const v of obstacles.keys())for(const e of s.net.nearby(v.p,1)){
+     if(s.bridge&&!s.bridge.matches(v,e.r))continue
      footprint(v,e,lane(e),entry=>{
        if(v.parked)displaced.add(v)
        if(!cuts.has(e))cuts.set(e,[])

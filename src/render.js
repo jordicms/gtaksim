@@ -33,11 +33,14 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:240})
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=-.00013;sun.shadow.radius=1.4
- const height=(map.street||map.inland)?.height||elevation(map),world=buildWorld(scene,map,height,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
- const footSurface=map.street?.pavement||footHeight(map,height)
- const actors=crowd(scene,height,models,footSurface)
- const aircraft=map.airfield?aircraftView(scene,height):null
- const impacts=effects(scene,height),tracks=skidMarks(scene)
+ const survey=map.street||map.inland,pass=survey?.pass
+ const groundLevel=survey?.height||elevation(map),world=buildWorld(scene,map,groundLevel,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
+ const upper=pass?.roadHeight||groundLevel,paving=map.street?.pavement||footHeight(map,groundLevel)
+ const footSurface=p=>s.underpass&&p===s.foot ? .043-pass.lift(...p) : paving(p)
+ const actors=crowd(scene,upper,models,footSurface)
+ const playerHeight=()=>s.bridge?.heightFor(s.foot||s)||upper
+ const aircraft=map.airfield?aircraftView(scene,upper):null
+ const impacts=effects(scene,(x,z)=>playerHeight()(x,z)),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
  scene.add(fleet.root,fleet.parked)
  const shadow=contactShadow(fleet.root),showRamp=trialRamp(scene)
@@ -70,11 +73,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  }
  // Static batches above store world-space bounds. The articulated doors
  // have local bounds, which Three transforms with their parent at draw time.
- const shutter=s.bayDoor&&shutters(scene,height)
+ const shutter=s.bayDoor&&shutters(scene,upper)
  const reflectionsAt=reflections(scene,renderer,fleet,world)
  const atmosphere=world.dome.material.uniforms
  const interiors=insideView(models)
- const race=raceView(scene,height,fleet.cars)
+ const race=raceView(scene,upper,fleet.cars)
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera),walker=new T.Vector3()
  let resolution
@@ -127,13 +130,17 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      // Keep the eye below the lintel without overwriting the chosen camera.
      if(!s.flight&&inBay(p,s.foot?.464:3.85))mode=3
    }
+   // Stay below the vault while passing through it, then restore the
+   // player's chosen camera as soon as the path opens up.
+   if((s.underpass||s.bridge?.under(s.foot||s))&&!s.flight)mode=3
+   const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
    if(!highFlight)world.localShops.update(...p)
    world.stream.update(...p,range>300,s.time,highFlight)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
-   const ground=height(...p)+(pavement?.(p)||0)
+   const ground=height(...p)+(s.foot&&height!==upper&&s.bridge.pavement(p)||pavement?.(p)||0)
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
    updateSky(atmosphere,h,light,s.t)
@@ -150,19 +157,19 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const density=(range<300?.0056:.00345)*(1.-.56*mountains)*(1.-coastHaze*.34)
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
-   const car=fleet.select(s,height)
+   const car=fleet.select(s,carHeight)
    head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
    const first=mode===3&&!!s.foot&&!s.photos?.lens
    const inside=mode===3&&!s.foot
    car.update(dt,s,light,inside)
-   car.fragments(scene,s,height)
+   car.fragments(scene,s,carHeight)
    world.windows.value=1-light
    world.signals(s.t,light)
    const lamp=T.MathUtils.smoothstep(1-light,.12,.88)
    world.lampMat.color.setRGB(.89+1.88*lamp,.82+1.02*lamp,.66+.31*lamp)
    clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
    const pose=s.lab?.pose
-   car.place(s.car,s.foot?s.parkAngle:a,height,pose)
+   car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)
    shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
    showRamp(s.lab?.engine&&s.lab.ramp)
    actors(s,dt,range>300,first||!!flying);impacts(s,inside)
@@ -175,7 +182,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const marker=s.foot&&s.goal?.trail?s.goal.walk:s.goal?.p
    goal.visible=!!marker&&!lens&&!s.race&&dist(p,marker)<260&&(!s.goal.airfield||!s.tour&&dist(p,marker)>(s.foot?5.9:14))
    if(goal.visible){
-     goal.position.set(marker[0],height(...marker)+(pavement?.(marker)||0),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
+     goal.position.set(marker[0],(s.bridge?.heightFor(s.goal)||height)(...marker)+(pavement?.(marker)||0),marker[1]);gem.position.y=4.2+sin(s.t*2)*.38;gem.rotation.y=s.t
      const walking=s.foot&&(s.culture.active()||s.goal.trail)
      goal.scale.setScalar(s.goal.airfield?(walking?.19:.54):s.job===4||s.photos.active()?.54:walking?.28:1)
      if(walking)gem.position.y+=4.4
@@ -186,10 +193,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    let carry=0
    for(let i=1;!lens&&i<s.route.length&&path.count<65;i++){
      const u=s.route[i-1],v=s.route[i],l=dist(u,v)
+     const level=s.bridge?.routeHeight(u,v)||height
      for(;carry<l&&path.count<65;carry+=spacing){
        const x=u[0]+(v[0]-u[0])*carry/l,z=u[1]+(v[1]-u[1])*carry/l
        if(dist(p,[x,z])<spacing*1.35)continue
-       obj.position.set(x,height(x,z)+(pavement?.([x,z])||0)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
+       obj.position.set(x,level(x,z)+(pavement?.([x,z])||0)+.10,z);obj.updateMatrix();path.setMatrixAt(path.count++,obj.matrix)
      }
      carry-=l
    }
@@ -260,7 +268,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  }
  const point=new T.Vector3()
  function project(p,h){
-   const y=s.room?0:height(...p)+(footSurface?.(p)||0)
+   const y=s.room?0:playerHeight()(...p)+(footSurface?.(p)||0)
    point.set(p[0],y+h,p[1]).project(camera)
    if(point.z< -1||point.z>1)return
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]

@@ -39,6 +39,13 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 45 · El paso de Les Oliveres · 16 de diciembre de 2026
+
+- [El paseo y la carretera](README.md#el-paso-de-les-oliveres) se cruzan a dos alturas. El terraplén sigue la curva de la carretera. Los dos bancos, los bolardos, el pavimento pintado y los pretiles siguen las [vistas 605 y 622 a 626](COMERCIOS.md#les-oliveres-quatre-camins-y-garcía-sangüesa). El gálibo y las pendientes son estimaciones. Piedra, revoco y hormigón comparten sus mapas de normales con el resto del pueblo.
+- [La Comba](https://jordicms.github.io/gtaksim/index.html?vista=puente-de-la-comba) cruza bajo la N-340 en la misma subida. Las vistas 627 a 632 muestran las vigas, las dos aceras con bordillo amarillo y la barandilla tubular azul. Se han separado la navegación, las maniobras, la asistencia y las colisiones de ambos niveles.
+- Nueve viajes. La cámara y el minimapa distinguen los dos niveles. Se puede correr bajo la bóveda sin activar las puertas de los coches ni frenar el tráfico de arriba.
+- Pruebas a pie por el centro y junto a ambas paredes, en coche en los dos sentidos y con la palanca táctil. Comparación de catorce pares de vistas en **Brisa-Paso.html**.
+
 ## Iteración 44 · Les Oliveres, Quatre Camins y García Sangüesa · 16 de diciembre de 2026
 
 - Diez fachadas principales y 18 dibujos de portales y laterales. El hotel comparte una sola lámina entre cuatro habitaciones con distinto retranqueo. En el [directorio](COMERCIOS.md#les-oliveres-quatre-camins-y-garcía-sangüesa) se recogen las 29 vistas de calle. Hay 480 fachadas a medida y quedan 60, además de dos terrazas independientes.

@@ -56,11 +56,11 @@ export function neighbours(s,move,sites=[]){
     return previous.get(w.home)||w
   })
   s.speaker=null
-  if(s.foot){
+  if(s.foot&&!s.underpass){
    let gap=5
    for(const v of [...s.extras,...s.people]){
      const d=dist(p,v.p)
-     if(d<gap){gap=d;s.speaker=v}
+     if(d<gap&&!s.bridge?.different(s.foot,v)){gap=d;s.speaker=v}
    }
   }
  }

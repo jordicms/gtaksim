@@ -8,11 +8,12 @@ const wear=['damage','worst','dentX','dentZ','panels','dentVersion','detached']
 const seedFor={gt:1,cala:.25,serra:.6,pinar:.91}
 export function rides(s,clear){
  function choices(){
-   if(!s.foot||s.room||s.tour||s.race||s.dialog||s.lab||s.flight||s.photos.active())return []
+   if(!s.foot||s.underpass||s.room||s.tour||s.race||s.dialog||s.lab||s.flight||s.photos.active())return []
    const list=[]
    const add=v=>{
      const current=v===s,p=current?s.car:v.p,a=current?s.parkAngle:v.a
      if(Math.abs(p[0]-s.foot[0])>5||Math.abs(p[1]-s.foot[1])>5)return
+     if(s.bridge?.different(v,s.foot))return
      if(!current&&(v.trial||v.assistance||v.slide||v.backing||v.damage>=1&&!v.own||Math.abs(v.v)>.95))return
      const model=current?s.vehicle:streetModel(v)
      const [l,w]=model.size
@@ -24,8 +25,8 @@ export function rides(s,clear){
      for(let i=.18;i<gap-.08;i+=.23){
        const q=move(s.foot,facing,i)
        if(parkedAt({p,a},...q,.1,model.size))break
-       if(!clear(q,.115)||!current&&parkedAt({p:s.car,a:s.parkAngle},...q,.12,s.vehicle.size))return
-       if(s.parked.some(t=>t!==v&&parkedAt(t,...q,.12)))return
+       if(!clear(q,.115)||!current&&!s.bridge?.different(s,s.foot)&&parkedAt({p:s.car,a:s.parkAngle},...q,.12,s.vehicle.size))return
+       if(s.parked.some(t=>t!==v&&parkedAt(t,...q,.12)&&!s.bridge?.different(s.foot,t)))return
      }
      const x=s.foot[0]-p[0],z=s.foot[1]-p[1]
      const side=Math.abs(x*Math.cos(a)+z*Math.sin(a)),front=Math.abs(x*Math.sin(a)-z*Math.cos(a))
@@ -47,6 +48,7 @@ export function rides(s,clear){
    const left={p:s.car.slice(),a:s.foot?s.parkAngle:s.angle,parked:true,left:true,v:0,model:s.vehicle,
      own:!s.borrowed,seed:s.borrowed?.seed??seedFor[s.vehicle.id],
      paint:s.borrowed?.paint??paints[s.garage.colors[s.vehicle.id]][1]}
+   if(s.bridge?.high(s))left.onBridge=true
    for(const field of wear){
      left[field]=s[field]
      s[field]=v[field]??(field==='panels'?null:0)
@@ -60,6 +62,7 @@ export function rides(s,clear){
    s.physics.clear()
    s.diversions.refresh(true)
    s.vehicle=model;s.car=v.p.slice();s.parkAngle=v.a
+   s.bridge?.board(v)
    s.skid=s.yawKick=s.crash=s.steer=0
    s.braking=false
  }

@@ -81,7 +81,7 @@ export function glide(v,dt,safe){
  const vel=v.slide,speed=Math.hypot(...vel)
  const q=add(v.p,vel,dt),a=v.a+v.spin*dt
  const [f,right]=axes(a)
- if(safe(q,.88)&&safe(add(q,f,1.18),.86)&&safe(add(q,f,-1.18),.86)){
+ if(safe(q,.88,v)&&safe(add(q,f,1.18),.86,v)&&safe(add(q,f,-1.18),.86,v)){
    v.p=q;v.a=a;v.travelled=(v.travelled||0)+speed*dt
  }else{
    dent(v,speed,0,dot(vel,f)>0?-1:1)
@@ -109,6 +109,7 @@ export function glide(v,dt,safe){
 function resolve(s,lead,v,safe){
  const player=!lead,p=player?s.car:lead.p,first=player?s.vehicle?.size||gt:body(lead)
  if(Math.abs(p[0]-v.p[0])>5.3||Math.abs(p[1]-v.p[1])>5.3)return
+ if(s.bridge?.different(lead,v))return
  const c=overlap(p,player?(s.foot?s.parkAngle:s.angle):lead.a,v,first)
  if(!c)return
  const {normal:n,us,them,size}=c
@@ -137,8 +138,8 @@ function resolve(s,lead,v,safe){
    v.v=0;v.slide=null
  }
  const depth=c.depth+.0005,q=add(p,n,-depth),r=add(v.p,n,depth)
- const canMove=!fixed&&safe(q,player?1.12:.84)
- if(!locked&&(!canMove||player&&(u*s.speed<0||Math.abs(u)<.45))&&safe(r,.84))v.p=r
+ const canMove=!fixed&&safe(q,player?1.12:.84,lead||s)
+ if(!locked&&(!canMove||player&&(u*s.speed<0||Math.abs(u)<.45))&&safe(r,.84,v))v.p=r
  else if(canMove){
    if(player)s.car=q
    else lead.p=q

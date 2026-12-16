@@ -262,10 +262,19 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
      `)
    relief(shader,maps,'shellPos','layer','cap>2.?1.:.77','axis',true)
  }
+ // The underpass reuses the measured stone, concrete and plaster from
+ // the façades. Project them in metres, including across the cut arch.
+ function passage(shader){
+   const header='varying vec3 passagePos; varying vec2 finish;\n'
+   shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',
+     '#include <begin_vertex>\n passagePos=position;finish=uv;')
+   shader.fragmentShader=header+shader.fragmentShader
+   relief(shader,maps,'passagePos','finish.x','finish.y','vec3(0.)',true)
+ }
  function terracotta(shader){
    shader.vertexShader='varying vec3 tilePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntilePos=position;')
    shader.fragmentShader='varying vec3 tilePos;\n'+shader.fragmentShader
    relief(shader,maps,'tilePos','4.','1.')
  }
- return {env,building,shop,monument,town,retail,extraFacades,coating,terracotta}
+ return {env,building,shop,monument,town,retail,extraFacades,coating,passage,terracotta}
 }

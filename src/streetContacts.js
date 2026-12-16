@@ -71,7 +71,7 @@ export function streetContacts(R,s,height=()=>0){
    item.enabled=enabled
    if(!enabled)return
    item.goal=goal;item.angle=angle;item.vx=vx;item.vz=vz;item.rate=rate
-   b.setTranslation({x:p[0]-origin[0],y:height(...p)-base+.72,z:p[1]-origin[1]},true)
+   b.setTranslation({x:p[0]-origin[0],y:(s.bridge?.heightFor(owner)||height)(...p)-base+.72,z:p[1]-origin[1]},true)
    b.setRotation(rotation(a),true)
    b.setLinvel({x:vx,y:0,z:vz},true)
    b.setAngvel({x:0,y:-rate,z:0},true)
@@ -109,7 +109,7 @@ export function streetContacts(R,s,height=()=>0){
    if(delta<.003&&Math.abs(spin-item.rate)<.005&&distance2(p,goal)<.00001)return
    const [length,w]=model.size,co=Math.cos(a),si=Math.sin(a)
    const forward=si*v.x-co*v.z,lateral=co*v.x+si*v.z
-   for(const k of [0,length-w,w-length])if(!safe([p[0]+si*k,p[1]-co*k],w+.03)){
+   for(const k of [0,length-w,w-length])if(!safe([p[0]+si*k,p[1]-co*k],w+.03,owner)){
      if(main)s.speed=s.skid=s.yawKick=0
      else{owner.v=owner.spin=0;owner.slide=null}
      return

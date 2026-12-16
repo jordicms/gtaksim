@@ -6,7 +6,7 @@ import {planeStand} from './airfield.js'
 // Return the projected bounds of each nearby target. Coordinates are CSS
 // pixels, independent of the canvas resolution and the adaptive Eco scale.
 export function pickAction(s,x,y,project){
- if(!s.foot||s.dialog||s.flight||s.tour||s.race||s.photos.active())return
+ if(!s.foot||s.underpass||s.dialog||s.flight||s.tour||s.race||s.photos.active())return
  let best,score=Infinity
  function hit(points,low,high,pad,action){
    let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity
@@ -26,7 +26,7 @@ export function pickAction(s,x,y,project){
  if(atPlane(s))hit([planeStand],0,3.8,96,{key:'KeyE'})
  if(best)return best
  for(const list of [s.people,s.extras])for(const w of list){
-   if(dist(w.p,s.foot)>5)continue
+   if(dist(w.p,s.foot)>5||s.bridge?.different(s.foot,w))continue
    hit([w.p],.04,1.88,27,{person:w})
  }
  for(const {model,p,a,target} of s.rides()){

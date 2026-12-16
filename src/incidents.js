@@ -51,7 +51,7 @@ export function incidents(){
    s.traffic=active
  }
  function warning(s){
-   if(s.job>=0||s.lab||s.room||s.tour)return
+   if(s.job>=0||s.lab||s.room||s.underpass||s.tour)return
    if(s.goal&&s.diversions?.detour){
      const route=s.diversions.detour
      if(route.wreck.assistance)return 'Taller avisado · Aléjate 65 m'
@@ -63,7 +63,7 @@ export function incidents(){
    const p=s.player()
    for(const v of hazards(s)){
      const q=dist(v.p,p)
-     if(q<d){d=q;close=v}
+     if(q<d&&!s.bridge?.different(v,p)){d=q;close=v}
    }
    if(!close||s.goal&&!close.assistance&&d>(s.foot?7:13))return
    if(close.assistance)return 'Taller avisado · Aléjate 65 m'
@@ -72,11 +72,11 @@ export function incidents(){
    return 'Coche averiado a '+Math.round(d)+' m · Acércate con cuidado'
  }
  function nearby(s){
-   if(s.job>=0||s.lab||s.room||s.tour||Math.abs(s.speed)>.5)return
+   if(s.job>=0||s.lab||s.room||s.underpass||s.tour||Math.abs(s.speed)>.5)return
    let near,range=s.foot?7:13
    for(const v of hazards(s))if(!v.assistance){
      const d=dist(v.p,s.player())
-     if(d<=range){near=v;range=d}
+     if(d<=range&&!s.bridge?.different(v,s.player())){near=v;range=d}
    }
    return near
  }

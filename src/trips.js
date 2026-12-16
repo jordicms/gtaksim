@@ -424,6 +424,15 @@ export const trips=[
  {id:'la-curva-de-sanguesa',name:'La curva de Sangüesa',detail:'El chaflán de ladrillo claro y la reja del 22 desde la acera arbolada',point:[-1173.47,72.18],walk:[-1162.77,64.27],look:0.47785,first:true,lift:0.85,time:809},
  {id:'la-sonrisa-del-doce',name:'La sonrisa del doce',detail:'La banderola con el diente verde y la puerta negra de García Sangüesa',point:[-1082.7,73.33],walk:[-1059.37,79.03],look:0.16586,first:true,lift:0.58,time:808},
  {id:'las-tres-hojas',name:'Las tres hojas de Barberà',detail:'Los cristales de la clínica doblan la esquina hacia la plaza de la Estación',point:[-852.07,-56.34],walk:[-856.64,-67.27],look:-0.67932,first:true,lift:0.38,time:971},
+ {id:'el-arco-de-les-oliveres',name:'El arco de Les Oliveres',detail:'Atraviesa el paso a pie hasta Ausiàs March',point:[-1143.5,-54.93],walk:[-1143.99,-66.62],look:-1.30008,first:true,lift:-0.21,time:962},
+ {id:'la-boca-de-march',name:'La boca de March',detail:'Desde el lado de Ausiàs March, las luces de la bóveda y la salida hacia la lavandería',point:[-1167.97,-43.06],walk:[-1177.82,-76],look:1.84152,first:true,lift:-0.29,time:1197},
+ {id:'los-pinos-del-paso',name:'Los pinos del paso',detail:'La acera, el murete de piedra y los pinos del talud',point:[-1132.32,-98.36],walk:[-1144.36,-85.5],look:-2.934,first:true,lift:-0.01,time:638},
+ {id:'sobre-el-passeig',name:'Sobre el Passeig',detail:'La subida entre pinos por encima del paso peatonal',point:[-1151.29,-115.3],time:598},
+ {id:'la-carretera-al-atardecer',name:'La carretera al atardecer',detail:'El perfil del pueblo al otro lado del pretil de hormigón',point:[-1160.34,-79.42],first:true,time:1117},
+ {id:'los-cuadros-amarillos',name:'Los cuadros amarillos',detail:'Desde Quatre Camins se distinguen los bancos, los bolardos y el acceso al paseo',point:[-1143.5,-54.93],walk:[-1136,-64.4],look:-1.30008,first:true,lift:-0.39,time:899},
+ {id:'puente-de-la-comba',name:'Puente de la Comba',detail:'Desde Ausiàs March, sigue las flechas bajo el puente hacia la plaza',point:[-1142.93,-222.63],first:true,time:647},
+ {id:'las-dos-aceras',name:'Las dos aceras',detail:'Desde Les Oliveres, el pretil y la barandilla azul sobre las dos aceras',point:[-1105.43,-222.2],walk:[-1107.37,-227.68],look:-1.82004,first:true,lift:-0.21,time:971},
+ {id:'bajo-las-vigas',name:'Bajo las vigas',detail:'El bordillo amarillo de la Comba lleva hasta Les Oliveres',point:[-1138.43,-222.58],walk:[-1126.12,-219.94],look:1.4158,first:true,lift:-0.47,time:961},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -471,6 +480,9 @@ export const tripGroups={
    'el-chaflan-azul','el-toldo-de-cristina','los-portales-impares','la-reja-del-23',
    'el-banco-de-ofelia','la-mariposa-azul','tras-la-valla-blanca','cuatro-balcones',
    'la-curva-de-sanguesa','la-sonrisa-del-doce','las-tres-hojas',
+   'el-arco-de-les-oliveres','la-boca-de-march','los-pinos-del-paso','sobre-el-passeig',
+   'la-carretera-al-atardecer','los-cuadros-amarillos','puente-de-la-comba','las-dos-aceras',
+   'bajo-las-vigas',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',

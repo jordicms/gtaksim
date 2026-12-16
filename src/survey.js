@@ -15,6 +15,7 @@ import {ribaltaPlan} from './ribalta.js'
 import {eurosolPlan} from './eurosol.js'
 import {summerPlan} from './summer.js'
 import {eveningPlan} from './evening.js'
+import {oliveresPass} from './oliveresPass.js'
 import {townPlan} from './town.js'
 import {castelloPlan} from './castello.js'
 import {villasPlan} from './villas.js'
@@ -134,6 +135,7 @@ function coastalYield(crossings,v,pedestrians){
 // Switching the fictional promenade must not remove inland fixtures or barriers.
 export function inlandPlan(map,obstacles=[],parked=[]){
  const town=townPlan(map,obstacles,parked),height=elevation(map)
+ const pass=oliveresPass(map,height,obstacles)
  obstacles.push(...roadsideColliders(height.corridor))
  if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){
    obstacles.push({p:rect(...cross,3.9,3.9)})
@@ -166,5 +168,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports,northPavement,yieldDistance}
 }

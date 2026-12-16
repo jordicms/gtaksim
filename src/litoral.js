@@ -137,8 +137,8 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    dining:name==='Alex'&&!interior?batch('AlexSentado',160):null,
    sides:['I','D'].map(side=>['Muslo','Pierna','Brazo','Mano'].map(j=>batch(name+j+side,160)))
  }))
- function base([x,z],a,y,scale=1){
-   origin.position.set(x,height(x,z)+y,z)
+ function base([x,z],a,y,scale=1,level=height){
+   origin.position.set(x,level(x,z)+y,z)
    origin.rotation.set(0,-a,0)
    origin.scale.setScalar(scale)
    origin.updateMatrix()
@@ -148,11 +148,12 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    if(v.model?.solo)return
    const d=dist(p,v.p),model=cars[v.seed<.43?0:v.seed<.79?1:2]
    const color=streetColor(v)
-   const lift=model.fit(v.p,v.a,height,v.pose)
+   const level=s.bridge?.heightFor(v)||height
+   const lift=model.fit(v.p,v.a,level,v.pose)
    origin.scale.setScalar(1)
    origin.updateMatrix()
    const matrix=origin.matrix
-   if(d<range+12&&(!v.pose||v.pose.up>.94&&v.pose.y-height(...v.p)<.15)){
+   if(d<range+12&&(!v.pose||v.pose.up>.94&&v.pose.y-level(...v.p)<.15)){
      footprint.makeScale(3.21,1,6.1)
      footprint.setPosition(0,.044,0).premultiply(matrix)
      carsOnRoad.setMatrixAt(carsOnRoad.count++,footprint)
@@ -184,7 +185,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    const running=player?T.MathUtils.smoothstep(Math.abs(v),4,9.5):0
    const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2+running*.064*(1-Math.cos(2*phase))
    const pavement=seated?(w.sitting??.57)-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
-   const matrix=base(p,a,pavement+bounce,scale)
+   const level=s.bridge?.heightFor(player?s.foot:w)||height
+   const kerb=level!==height&&s.bridge.pavement(p)
+   const matrix=base(p,a,(kerb||pavement)+bounce,scale,level)
    if(!seated){
      footprint.makeScale(.82,1,.62)
      footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)

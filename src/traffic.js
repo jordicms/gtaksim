@@ -37,7 +37,7 @@ function nextIntersection(v){
 // the rear has cleared the conflict area. A queued vehicle must not win
 // over the vehicle immediately in front of it.
 function approachesPlayer(v,node,d,s){
- if(!s||s.foot||s.speed<.75||d<5.4||Math.abs(Math.sin(v.a-s.angle))<.42)return false
+ if(!s||s.foot||s.speed<.75||s.bridge?.different(s,v)||d<5.4||Math.abs(Math.sin(v.a-s.angle))<.42)return false
  const x=node.p[0]-s.car[0],z=node.p[1]-s.car[1]
  const ahead=x*Math.sin(s.angle)-z*Math.cos(s.angle)
  const side=x*Math.cos(s.angle)+z*Math.sin(s.angle)
@@ -126,6 +126,7 @@ export function following(v,heading,state,limit){
    const cross=side>.51
    const gap=forward-length-(size[0]*Math.abs(alignment)+size[1]*side)
    if(lateral>width+size[1]*Math.abs(alignment)+size[0]*side+(cross?.13:.052))return
+   if(state.bridge?.different(v,other))return
    if(cross&&other&&other.stopAt<.1&&v.claim?.granted&&lateral>width+size[1]+.63)return
    const lead=Math.max(0,speed*alignment)
    // Cars waiting behind a crossing keep room for its owner to turn.
@@ -135,7 +136,7 @@ export function following(v,heading,state,limit){
  }
  adjust(state.car,playerAngle,state.foot?0:state.speed,state.vehicle.size)
  for(const other of state.traffic)if(other!==v&&(other!==v.pass?.obstacle||other.slide))adjust(other.p,other.a,other.v,body(other),other)
- if(state.foot){
+ if(state.foot&&!state.underpass&&!state.bridge?.different(v,state.foot)){
    const x=state.foot[0]-v.p[0],z=state.foot[1]-v.p[1]
    const ahead=fx*x+fz*z
    if(ahead>0&&Math.abs(fx*z-fz*x)<width+.42)limit=Math.min(limit,Math.max(0,(ahead-length-1.42)*1.44))
@@ -146,12 +147,12 @@ export function following(v,heading,state,limit){
 // Traffic drivers normally brake before contact. On a tight bend the
 // nose can sweep an adjacent lane even at a standstill. Check rotation
 // and translation together, allowing any existing overlap to decrease.
-export function sweptClear(v,before,q,group){
+export function sweptClear(v,before,q,group,bridge){
  const shape=body(v)
  for(const u of group){
    if(u===v||u.slide)continue
    const x=u.p[0]-q[0],z=u.p[1]-q[1]
-   if(x*x+z*z>28)continue
+   if(x*x+z*z>28||bridge?.different(v,u))continue
    const candidate=overlap(q,v.a,u,shape)
    if(!candidate)continue
    const previous=overlap(v.p,before,u,shape)

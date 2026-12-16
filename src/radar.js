@@ -5,6 +5,7 @@ import {dist,lineX,bearing} from './geo.js'
 import {stopsIn,venues} from './venues.js'
 import {cos,sin,PI} from './sim.js'
 export function radar(map,s){
+ const pass=(map.street||map.inland)?.pass
  const layer=document.createElement('canvas'),g=layer.getContext('2d')
  const left=-6040,top=-4050,w=map.airfield?9270:7540,h=map.airfield?11680:9460,ratio=map.airfield?.33:.42
  layer.width=Math.ceil(w*ratio);layer.height=Math.ceil(h*ratio);g.scale(ratio,ratio)
@@ -126,13 +127,46 @@ export function radar(map,s){
    for(const {door} of venues)if(dist(door,[x,z])<99){
      dot(c,door,9/k,'#0d2931');dot(c,door,6/k,'#79f8cf')
    }
+   if(pass&&(dist(pass.center,[x,z])<160||dist(pass.comba.center,[x,z])<164)){
+     const {road,walk,half,stations}=pass
+     c.save();c.lineCap='butt'
+     if(flat){
+       for(const {p} of pass.banks)fill(c,p,'#627558')
+       const route=stations.map(t=>road(t))
+       stroke(c,route,'#ede5cf',8.94)
+       stroke(c,route,'#576267',8)
+       for(const k of [-1,1])stroke(c,stations.map(t=>road(t,2.85*k)),'#fff7dd',.2)
+       stroke(c,route,'#fff7dd',.21)
+       if(s.bridge?.under(s.foot||s)){
+         const roads=pass.comba.lower.p
+         stroke(c,roads,'#e1bd6e',7.05)
+         stroke(c,roads,'#4b595c',6.63)
+         stroke(c,roads,'#fff7dd',.19)
+       }
+     }
+     for(const k of [-1,1]){
+       stroke(c,[walk(k*(half+2.35)),walk(k*half)],'#f5dd9f',4.27)
+       stroke(c,[walk(k*half,-2.36),walk(k*half,2.36)],'#2b4147',.74)
+     }
+     if(s.underpass){
+       stroke(c,pass.path.p,'#153f44',5.38)
+       stroke(c,pass.path.p,'#83decb',4.25)
+     }else{
+       c.setLineDash([1.13,1.36])
+       stroke(c,pass.path.p,'#f8cb7c',.84)
+     }
+     c.restore()
+   }
    if(flat&&s.bayDoor&&dist(entrance,[x,z])<110){
      fill(c,[fromDoor(-1.72,.1),fromDoor(-1.72,-6.14),fromDoor(1.72,-6.14),fromDoor(1.72,.1)],'#899494')
      for(const {p} of (map.street||map.inland).rail.walls)fill(c,p,'#ece8da')
      stroke(c,[fromDoor(-1.62,0),fromDoor(1.62,0)],s.bayDoor.open>.85?'#51e5b3':'#29323d',.54)
    }
-   if(flat)for(const v of s.people)dot(c,v.p,.5,'#fff')
-   for(const {p,a,own,active,model} of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true,model:s.vehicle}]:[])]){
+   if(flat)for(const v of s.people)if(!s.bridge?.different(s.foot||s,v))dot(c,v.p,.5,'#fff')
+   for(const v of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true,model:s.vehicle}]:[])]){
+    const {p,a,own,active,model}=v
+    if(s.bridge?.different(s.foot||s,active?s:v))continue
+    if(s.underpass&&Math.abs(pass.station(...p))<4.35&&pass.lift(...p)>0)continue
     c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':model?.paint||(active?'#ff7538':'#152532')
     c.fillRect(-1.1,-2.2,2.2,4.4)
     if(flat&&model?.electric){

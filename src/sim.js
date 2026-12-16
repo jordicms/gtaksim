@@ -1,5 +1,6 @@
 import {axis,walking} from './motion.js'
 import {garageDoor,inBay} from './ferrocarril.js'
+import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
 import {tideSections} from './strand.js'
 import {navigator as roadNavigator} from './navigation.js'
@@ -42,7 +43,7 @@ export function rhythm(m){
  beach:h>=9&&h<20.5,light:clamp(Math.min(h-6,21.5-h)/1.5,0,1)}
 }
 const cell=(x,z)=>Math.floor(x/50)+10000*Math.floor(z/50)
-export function network(map,blocked){
+export function network(map,blocked,roadAt){
  const vertices=new Map(),edges=[],grid=new Map()
  function node(p){
   const k=p.join(',')
@@ -105,8 +106,10 @@ export function network(map,blocked){
   return list
  }
  function snap(p,connected=false,safe=false){
+   const level=roadAt?.(p)
    let best={d:Infinity}
    const scan=list=>{for(const e of list){
+     if(level&&e.r!==level)continue
      if(connected&&(!e.from.main||!e.to.main))continue
      const s=segment(...p,e.from.p,e.to.p)
      if(s.d<best.d&&(!safe||!blocked(s.x,s.z,2)))best={...s,e,p:[s.x,s.z]}
@@ -137,7 +140,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
  const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
- const net=network(map,blocked)
+ let bridge
+ const net=network(map,blocked,p=>bridge?.linkFor(p))
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
  const stops=map.sites.map(([,p])=>net.snap(p,true,true))
  const schools=[4,5,8].map(i=>stops[i])
@@ -161,15 +165,31 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.ribaltaGuests=inland?.ribalta?.guests
  s.hotelGuests=inland?.hotels?.guests
  s.eurosolGuests=inland?.eurosol?.guests
- s.physics=freePhysics(s,inland?.height,notify)
+ // Upper traffic uses the deck. A pedestrian can enter the lower
+ // level only from one of the two ends of the passage. Keeping the last
+ // actual step prevents a trip, rescue or restart carrying the flag.
+ const pass=inland?.pass
+ bridge=s.bridge=bridgeLevels(s,pass,inland?.height)
+ let lowerStep
+ Object.defineProperty(s,'underpass',{get:()=>!!s.foot&&s.foot===lowerStep})
+ s.physics=freePhysics(s,pass?.roadHeight||inland?.height,notify)
  s.diversions=diversions(s,lane)
  const player=()=>s.flight?.p||s.foot||s.car
  const edge=z=>lineX(map.shore,z)
  const tide=tideSections(map.shore)
  function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&(p[0]<edge(p[1])-1||tide.land(p[0],p[1],Math.max(1,r)))&&!solid(...p,r)}
- function safe(p,r=1.2){return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r))}
- function walkable([x,z],r=.32){
-   return safe([x,z],r)&&!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)
+ function safe(p,r=1.2,actor){
+   return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r)&&(!actor||!bridge?.different(actor,v)))
+ }
+ function drivingSpace(q,r,v=s){return clear(q,r)&&(!bridge||bridge.allows(q,r,v))}
+ function walkable(p,r=.32){
+   const [x,z]=p
+   if(pass&&s.foot){
+     if(pass.inside(s.foot,p,s.underpass))return pass.inBore(p,r)
+     if(s.underpass&&Math.abs(pass.along(...p))<pass.half)return false
+   }
+   if(bridge&&!bridge.allows(p,r,s.foot))return false
+   return safe(p,r,s.foot)&&(!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)||bridge?.different(s,s.foot)===true)
  }
  const streetCars=rides(s,clear)
  function repair(){
@@ -184,15 +204,15 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(s.race?.running)return 'Cambia de coche antes de iniciar la subida'
    if(s.room)return 'Sal a la calle para cambiar de coche'
    if(s.borrowed)return 'Tu coche está marcado con una P turquesa. Vuelve a él para cambiar el modelo o la pintura.'
-   if(s.foot&&dist(s.car,s.foot)>5)return 'Acércate a tu coche para cambiarlo'
+   if(s.underpass||s.foot&&(dist(s.car,s.foot)>5||bridge?.different(s,s.foot)))return 'Acércate a tu coche para cambiarlo'
    if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return 'Detén el coche para usar el garaje'
    if(model===s.vehicle)return ''
    const a=s.foot?s.parkAngle:s.angle,[l,w]=model.size
    for(const d of [w-l,0,l-w]){
      const p=move(s.car,a,d)
-     if(!clear(p,w+.08)||s.foot&&dist(s.foot,p)<w+.32)return 'Busca más espacio para el cambio'
+     if(!drivingSpace(p,w+.08)||s.foot&&dist(s.foot,p)<w+.32)return 'Busca más espacio para el cambio'
    }
-   for(const v of [...s.traffic,...s.parked])if(overlap(s.car,a,v,model.size))return 'Hay otro vehículo demasiado cerca'
+   for(const v of [...s.traffic,...s.parked])if(overlap(s.car,a,v,model.size)&&!bridge?.different(s,v))return 'Hay otro vehículo demasiado cerca'
    return ''
  }
  function equip(id,color=garageState.colors[id]){
@@ -244,7 +264,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   let p=move(pt.p,a,0,centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
-  refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.near=net.snap(p);s.rhythm=rhythm(s.time)
+  refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.rhythm=rhythm(s.time)
+  bridge?.travel(pt.e.r);s.near=net.snap(p)
   if(s.guide)s.route=s.guide(p)
  }
  function endTrial(){
@@ -396,9 +417,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      const dest=step?venue(step[2]).door:s.goal.trail[1]
      positions.sort((p,q)=>dist(p,dest)-dist(q,dest))
    }
-   const p=positions.find(a=>safe(a,.35)&&!s.traffic.some(v=>parkedAt(v,...a,.35)))
+   const p=positions.find(a=>safe(a,.35,s)&&(!bridge||bridge.allows(a,.35))&&
+     !s.traffic.some(v=>parkedAt(v,...a,.35)&&!bridge?.different(s,v)))
    if(!p)return notify('Busca un sitio con más espacio')
    endTrial();s.physics.clear();s.skid=s.yawKick=s.speed=0;s.foot=p;refresh=0;s.parkAngle=s.angle
+   bridge?.exit()
    if(step)s.angle=yaw(p,venue(step[2]).door)
    else if(s.goal?.trail&&dist(p,s.goal.p)<12){
      s.angle=yaw(p,s.goal.trail[1])
@@ -438,7 +461,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     if(w.reaction){w.a=w.reaction.a;w.v=w.reaction.v}
     w.reaction=null;w.flinch=w.untilSafe=0
   }
-  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;repair()
+  s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;bridge?.travel(a.e.r);repair()
   if(s.culture.active())stage()
   notify('Coche reparado · De vuelta a la calzada')
  }
@@ -466,7 +489,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  function finish(dt){
   if(!s.goal)return
-  const gap=dist(player(),s.goal.p)
+  // A pin on the highway is only reachable on the upper level.
+  const below=s.underpass&&pass.lift(...s.goal.p)>0||s.goal.e&&bridge?.different(player(),s.goal)
+  const gap=below?Infinity:dist(player(),s.goal.p)
   if(s.entrance){
     s.hint=gap<12&&!s.foot?'Aparca y baja del coche · E':null
     return
@@ -517,9 +542,15 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.speed=walking(s,keys,dt)
    const q=move(p,s.facing??s.angle,s.speed*dt)
    if(walkable(q))s.foot=q
+   else if(s.underpass){
+     const slide=pass.slide(q,.32)
+     if(dist(p,slide)>.0001&&walkable(slide))s.foot=slide
+     else s.speed=0
+   }
    else if(walkable([p[0],q[1]]))s.foot=[p[0],q[1]]
    else if(walkable([q[0],p[1]]))s.foot=[q[0],p[1]]
    else s.speed=0
+   if(pass&&p!==s.foot)lowerStep=pass.inside(p,s.foot,p===lowerStep)?s.foot:undefined
    return
   }
   const accel=axis(keys.up,keys.down),turn=axis(keys.right,keys.left)
@@ -539,8 +570,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   // Resolve the rolling component of gravity in the direction of travel.
   // Limit it at kerbs and keep a stopped car held on steep roads.
-  const rise=!s.lab&&inland?.height&&p[0]< -1800?
-    clamp((inland.height(...move(p,s.angle,1.5))-inland.height(...move(p,s.angle,-1.5)))/3,-.2,.2):0
+  const grade=pass?.lift(...p)>0?(bridge?.heightFor(s)||pass.roadHeight):p[0]< -1800?inland?.height:null
+  const rise=!s.lab&&grade?
+    clamp((grade(...move(p,s.angle,1.5))-grade(...move(p,s.angle,-1.5)))/3,-.2,.2):0
   const gravity=rise*9.81
   if(!accel||keys.brake||brake){
    const drag=brake?car.stop*grip:2.1+Math.abs(s.speed)*.11+(1-grip)*7
@@ -561,7 +593,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const [length,width]=car.size,tip=Math.sign(s.speed||1)*(length-1.14),r=width+.06
   const q=move(p,a,s.speed*dt,s.skid*dt),front=move(q,a,tip)
   s.skid*=Math.exp(-dt*5*grip);s.yawKick*=Math.exp(-dt*4.5*grip)
-  if(!clear(q,width+.18)||!clear(front,r)||!clear(move(q,a,-tip),r)){
+  if(!drivingSpace(q,width+.18)||!drivingSpace(front,r)||!drivingSpace(move(q,a,-tip),r)){
    dent(s,Math.abs(s.speed),0,-Math.sign(s.speed))
    if(Math.abs(s.speed)>1.3)s.crash=Math.max(s.crash,Math.min(1,Math.abs(s.speed)/12))
    s.skid=s.yawKick=s.speed=0
@@ -655,9 +687,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
-  for(const v of parking)if(v.slide)glide(v,dt,clear)
+  for(const v of parking)if(v.slide)glide(v,dt,drivingSpace)
   const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
-  if(s.foot)walkers.push(s.foot)
+  if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
   if(!s.lab)priorities(s.traffic,s.t,s)
@@ -665,7 +697,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(!walk&&v.backing&&(v.slide||v.damage>=1||v.reroute))v.backing=null
-   if(walk?react(v,s,dt,safe):glide(v,dt,clear))continue
+   if(walk?react(v,s,dt,safe):glide(v,dt,drivingSpace))continue
    if(!walk&&!s.lab&&giveWay(v,s,dt,walkers))continue
    if(v.reroute){
      v.reroute=false;v.pass=v.diversion=null;v.blink=0
@@ -741,9 +773,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    const q=move(v.p,v.recover?v.a:a,dt*v.v)
    if(v.recover)v.recover=Math.max(0,v.recover-dt)
    if(!walk&&!s.lab&&(v.v>.001||Math.abs(v.a-before)>.0001)){
-     if(!sweptClear(v,before,q,s.traffic)){v.a=before;v.v=0;v.braking=true;continue}
+     if(!sweptClear(v,before,q,s.traffic,bridge)){v.a=before;v.v=0;v.braking=true;continue}
    }
-   if(safe(q,walk?.25:.84)){
+   if(safe(q,walk?.25:.84,v)&&(!bridge||bridge.allows(q,walk?.25:.84,v))){
      v.travelled=(v.travelled||0)+dt*v.v
      v.p=q
    }
@@ -779,15 +811,17 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.foot&&keys.lookX&&!s.tour)s.angle+=keys.lookX*dt
   if(s.room)return s.culture.tick(dt,keys)
+  bridge?.update()
   const update=(refresh-=dt)<=0
   if(update){
     s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
   }
   s.physics.before()
   drive(dt,keys)
+  bridge?.update()
   if(s.race)return s.race.tick(dt,keys)
   if(!s.tour)population(dt)
-  if(!s.lab?.engine)contacts(s,clear,s.physics.after(dt,clear))
+  if(!s.lab?.engine)contacts(s,drivingSpace,s.physics.after(dt,drivingSpace))
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
   s.tour?.after()

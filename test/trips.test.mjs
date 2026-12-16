@@ -11,7 +11,7 @@ map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.filter(t=>!t.shop).length,482)
+ assert.equal(trips.filter(t=>!t.shop).length,491)
  assert.equal(trips.filter(t=>t.shop).length,542)
  assert.equal(tripGroups.Calles.length,71)
  assert.equal(tripGroups.Casas.length,21)
@@ -32,7 +32,7 @@ test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
    assert.ok(!s.goal&&!s.route.length&&!s.speed&&!s.crash&&!s.steer)
    assert.equal(!!s.foot,t.visit!=null||!!t.walk)
    assert.ok(s.safe(s.car)&&!s.blocked(...s.player(),.25))
-   if(t.point)assert.ok(dist(t.point,s.car)<1)
+   if(t.point)assert.ok(dist(t.point,s.car)<1,t.id)
    s.tick(1/60)
    assert.ok(Number.isFinite(s.angle))
  }

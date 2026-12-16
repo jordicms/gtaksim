@@ -51,8 +51,8 @@ function clearTraffic(path,v,s,walkers){
    const closing=Math.max(0,-Math.cos(a-path.a)*speed)
    return ahead> -4.7&&ahead<path.end+6+closing*Math.min(9,path.end/4+1)
  }
- if(occupied(s.car,s.foot?s.parkAngle:s.angle,s.foot?0:s.speed))return false
- for(const u of s.traffic)if(u!==v&&u!==path.obstacle&&occupied(u.p,u.a,u.v))return false
+ if(!s.bridge?.different(v,s)&&occupied(s.car,s.foot?s.parkAngle:s.angle,s.foot?0:s.speed))return false
+ for(const u of s.traffic)if(u!==v&&u!==path.obstacle&&!s.bridge?.different(v,u)&&occupied(u.p,u.a,u.v))return false
  for(const p of walkers)if(occupied(p,0,0))return false
  return true
 }
@@ -77,7 +77,7 @@ export function bypass(v,s,obstacles,walkers=[]){
  let distance=Infinity
  const [l,w]=body(v)
  for(const u of obstacles){
-   if(u===v||u.slide)continue
+   if(u===v||u.slide||s.bridge?.different(v,u))continue
    const d=along(path,u.p)
    if(d<3||d>32||d>=distance)continue
    const y=across(path,u.p),[length,width]=body(u)

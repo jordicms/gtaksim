@@ -33,8 +33,9 @@ export function react(w,s,dt,safe){
    const time=contact?0:Math.max(0,ahead-l-.3)/Math.abs(speed)
    if(!nearest||time<nearest.time)nearest={p,a,speed,d,contact,time}
  }
- if(!s.foot)approach(s.car,s.angle,s.speed,s.vehicle?.size)
+ if(!s.foot&&!s.bridge?.different(w,s))approach(s.car,s.angle,s.speed,s.vehicle?.size)
  for(const v of s.traffic){
+   if(s.bridge?.different(w,v))continue
    if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
    else approach(v.p,v.a,v.v)
  }
