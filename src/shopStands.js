@@ -11,6 +11,10 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,21464])
 const runs=new Map([
+ // Clip the two chamfers as single edges and join both sides of
+ // the school block. Keep all existing Castelló storefront indices.
+ [17453,[21,3,5]],[17912,[21,6,13,18]],[17715,[10,1,8]],
+ [17716,[40,6,20,21,22,23,24,25,26,27,40]],
  // The pizzeria at Barberà 12 and the workshop at Querol 27.
  [19890,[8,1,6]],[19573,[6,0,2]],
  // The fabric stall and the café along Castelló. Leave the actual
@@ -24,7 +28,7 @@ const runs=new Map([
  [21278,[9,0,4]],[21387,[12,3,10]],[21464,[8,3,8]],[21980,[19,9,13,19]],
  [18382,[18,12,14]],[18383,[8,3,5]],[19869,[8,0,5]],[19873,[15,0,5]],
  [20859,[6,1,4]],[21203,[6,2,5]],[21244,[6,2,5]],[21248,[16,6,10]],[21258,[8,4,8]],
- [17712,[24,5,8,9,13,15,18]],[17750,[17,15,17]],[17760,[62,4,15]],
+ [17712,[24,5,8,9,13,15,18,19,20,24]],[17750,[17,15,17]],[17760,[62,4,15]],
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
 const patios=new Set([13073,13939,15251,15252,15253,15254])

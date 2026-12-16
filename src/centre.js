@@ -24,10 +24,15 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  }
  for(const k of [-1,1]){
    const bay=bayWidth(road,z,k),edge=w*.5+bay
-   const walk=tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
+   const walk=kind==='bodolz'?3.72:tomas?3.31:bayer?2.16:kind==='comba'||kind==='agueda'?3.69:2.08
    if(bay)strip(asphalt,a,b,bay,k*(w+bay)/2,-.004,'#dcd8cc',.13)
    strip(paving,a,b,walk,k*(edge+walk*.5),-.014,bayer?'#dfdcd7':tomas?'#ede2ca':'#ded6ca',.22)
    strip(paving,a,b,.17,k*(edge+.084),.013,bayer?'#b8b2a1':'#dedcd0',.09)
+   if(kind==='bodolz'){
+     // The terracotta lines meet at the two lowered pedestrian crossings.
+     strip(paving,a,b,.21,k*(edge+.32),-.005,'#ba8672',.04)
+     for(let t=1.3;t<l-.3;t+=4.5)strip(paving,point(t),point(t+.19),2.69,k*(edge+1.57),-.004,'#bd8b76')
+   }
    if(tomas){
      for(const off of [.39,2.54])strip(paving,a,b,.36,k*(edge+off),.008,'#bb7c70',.07)
      for(let i=3;i<l-.3;i+=4.5)strip(paving,point(i),point(i+.26),2.02,k*(edge+1.47),.013,'#c78172')
@@ -80,7 +85,7 @@ export function centre({scene,plan,props,plants,height,lights,palm,materials,bui
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  function tree(x,z,kind){
-   const scale=kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
+   const scale=kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
    const h=2.58+.47*rng()
    add(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)

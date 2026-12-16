@@ -7,6 +7,7 @@
   {"name":"Carrer Quatre Camins","faces":23,"metres":242,"shops":4,"plates":2,"point":[-1096.4,-45.61],"walk":[-1084.38,-37.23],"look":1.9826},
   {"name":"Carrer Ramón Muntaner","faces":9,"metres":44,"shops":0,"plates":3,"point":[-1207.1,-91.7],"walk":[-1220.21,-90.57],"look":-1.6482},
   {"name":"Carrer Sant Tomàs","faces":131,"metres":754,"shops":78,"plates":7,"point":[-975.98,-210.82],"walk":[-970.81,-223.76],"look":0.5404},
+  {"name":"Carrer d'Antonio Puerto","faces":3,"metres":43,"shops":0,"plates":1,"point":[-1186.34,325.04],"walk":[-1182.31,337.43],"look":2.1333},
   {"name":"Carrer d'Encarnación Marzá","faces":6,"metres":52,"shops":0,"plates":1,"point":[-1057.28,-269.24],"walk":[-1061.13,-244.9],"look":-2.8466},
   {"name":"Carrer d'Uruguay","faces":5,"metres":28,"shops":0,"plates":2,"point":[-1137.27,-224.02],"walk":[-1149.84,-229.27],"look":-0.8382},
   {"name":"Carrer de Bad Salzdetfurth","faces":25,"metres":184,"shops":6,"plates":1,"point":[-1061.4,-120.35],"walk":[-1048.7,-122.21],"look":2.3665},
@@ -22,6 +23,7 @@
   {"name":"Carrer de Montevideo","faces":6,"metres":39,"shops":0,"plates":1,"point":[-1263.87,-269.51],"walk":[-1258.3,-278.17],"look":-0.1956},
   {"name":"Carrer de Mossén Elíes","faces":17,"metres":161,"shops":1,"plates":3,"point":[-758.3,-76.82],"walk":[-763.29,-85.76],"look":-0.5508},
   {"name":"Carrer de Mossén Oliver","faces":30,"metres":187,"shops":3,"plates":2,"point":[-1112.24,-173.25],"walk":[-1101.27,-181.29],"look":0.9185},
+  {"name":"Carrer de Pere el Ceremoniós","faces":18,"metres":156,"shops":4,"plates":2,"point":[-1105.72,357.1],"walk":[-1092.6,357.79],"look":1.6461},
   {"name":"Carrer de Sant Antoni","faces":41,"metres":266,"shops":3,"plates":2,"point":[-1011.97,-595.72],"walk":[-1003.44,-586.41],"look":2.1952},
   {"name":"Carrer de Santa Rita","faces":23,"metres":191,"shops":0,"plates":2,"point":[-961.42,-584.69],"walk":[-951.4,-593.46],"look":0.7237},
   {"name":"Carrer de Santa Àgueda","faces":48,"metres":322,"shops":9,"plates":4,"point":[-972.8,-407.4],"walk":[-983.57,-415.5],"look":-0.5556},
@@ -38,6 +40,7 @@
   {"name":"Carrer de la Font de Sant Josep","faces":14,"metres":110,"shops":1,"plates":1,"point":[-1166.34,219.88],"walk":[-1171.39,206.11],"look":0.1137},
   {"name":"Carrer de la Font de la Teula","faces":3,"metres":17,"shops":0,"plates":1,"point":[-1317,273.4],"walk":[-1314.13,261.74],"look":0.0583},
   {"name":"Carrer de la Granja de Marinus Rich","faces":2,"metres":15,"shops":0,"plates":1,"point":[-1349.57,146.25],"walk":[-1360.35,148.4],"look":0.4754},
+  {"name":"Carrer de la Il·lustració","faces":13,"metres":234,"shops":12,"plates":2,"point":[-1119.44,307.48],"walk":[-1107.85,300.37],"look":1.3028},
   {"name":"Carrer de la Mar","faces":16,"metres":139,"shops":0,"plates":1,"point":[-919.09,-405],"walk":[-935.1,-404.57],"look":1.5015},
   {"name":"Carrer de la Pau","faces":29,"metres":199,"shops":10,"plates":2,"point":[-981.9,-130.42],"walk":[-970.55,-137.15],"look":1.6428},
   {"name":"Carrer de la Sentinella","faces":8,"metres":49,"shops":0,"plates":1,"point":[-1058.98,-415.86],"walk":[-1046.5,-411.22],"look":0.2801},
@@ -64,5 +67,5 @@
   {"name":"Passeig de Pérez Bayer","faces":40,"metres":216,"shops":7,"plates":4,"point":[-851.68,-287.22],"walk":[-853.5,-273.73],"look":-2.6165},
   {"name":"Plaça de l'Estació","faces":23,"metres":151,"shops":6,"plates":2,"point":[-851.85,-97.75],"walk":[-854.31,-85.27],"look":-2.4358},
   {"name":"Plaça de la Font del Senyor","faces":2,"metres":15,"shops":0,"plates":1,"point":[-991.8,-252.37],"walk":[-1003.95,-246.23],"look":-1.9823},
-  {"name":"Strasse Bodolz","faces":2,"metres":40,"shops":0,"plates":1,"point":[-1117.36,219.18],"walk":[-1115.76,232.79],"look":2.5732}
+  {"name":"Strasse Bodolz","faces":13,"metres":158,"shops":0,"plates":2,"point":[-1105.72,357.1],"walk":[-1101.38,369.13],"look":2.5987}
 ]

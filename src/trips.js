@@ -369,6 +369,16 @@ export const trips=[
  {id:'del-muro-a-las-rutas',name:'Del muro a las rutas',detail:'La pared clara del 45 junto al paso de cebra',point:[-939.02,155.88],walk:[-929.69,163.11],look:2.2071,first:true,lift:0.17,time:914},
  {id:'pizza-y-tasca',name:'Pizza y tasca',detail:'Apouquet al lado de la pizzería en Barberà',point:[-911.69,-75.14],walk:[-928.71,-79.7],look:-3.09171,first:true,lift:0.11,time:770},
  {id:'las-cajas-del-gallo',name:'Las cajas del Gallo',detail:'Botellas en la esquina de las tascas',point:[-904.12,-62.22],walk:[-915.57,-72.55],look:0.67779,first:true,lift:0.077,time:715},
+ {id:'los-chaflanes-de-bodolz',name:'Los chaflanes de Bodolz',detail:'La terraza azul de Nieves y los dos frentes de Sun Magic',point:[-1119.95,307.58],walk:[-1116.76,300.32],look:2.69481,first:true,lift:1.3,time:847},
+ {id:'los-murales-de-piluka',name:'Los murales de Piluka',detail:'Los retratos del chaflán desde la acera de enfrente',point:[-1110.1,316.08],walk:[-1105.72,312.32],look:-0.87557,first:true,lift:1.2,time:946},
+ {id:'barandillas-granates',name:'Barandillas granates',detail:'La galería sobre la farmacia, Celia y la clínica veterinaria',point:[-1042.62,291.41],walk:[-1065.43,301.67],look:0.54723,first:true,lift:1.72,time:785},
+ {id:'la-acera-de-las-academias',name:'La acera de las academias',detail:'Desde la esquina de Montse hasta la papelería y el centro educativo',point:[-1093.07,301.93],walk:[-1089.17,295.98],look:2.49738,first:true,lift:1.01,time:903},
+ {id:'el-numero-tres',name:'El número tres de Il·lustració',detail:'El portón de rombos y la sucesión de miradores blancos',point:[-1042.62,291.41],walk:[-1045.46,286.84],look:-2.53993,first:true,lift:1.7,time:859},
+ {id:'ventanas-altas',name:'Ventanas altas',detail:'El muro bajo y los cristales altos frente a la academia',point:[-1112.81,289.36],walk:[-1097.67,308.55],look:0.83414,first:true,lift:0.74,time:971},
+ {id:'terraza-de-nieves',name:'La terraza de Nieves',detail:'El toldo blanco y el ventanal de la esquina de Bodolz',point:[-1111.96,297.56],walk:[-1118.39,300.59],look:-3.0584,first:true,lift:0.94,time:942},
+ {id:'entre-gloria-y-correos',name:'Entre Gloria y Correos',detail:'Las dos entradas bajo los miradores de Pere el Ceremoniós',point:[-1075.57,351.63],walk:[-1075.57,356.68],look:0.50004,first:true,lift:1.42,time:852},
+ {id:'el-desert-desde-bodolz',name:'El Desert desde Bodolz',detail:'La cristalera verde y la verja a rayas junto al cruce',point:[-1115.86,355.23],walk:[-1111.14,359.76],look:0.70796,first:true,lift:0.88,time:736},
+ {id:'portales-de-pere',name:'Portales de Pere',detail:'El bajo de Narsan junto a los balcones que dan a Castelló',point:[-1053.94,349.67],walk:[-1051.38,355.11],look:0.62492,first:true,lift:1.54,time:873},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -401,6 +411,9 @@ export const tripGroups={
    'cebos-en-la-esquina','los-balcones-del-33','cartas-en-el-41','porche-de-la-torre',
    'las-puertas-del-37','toldos-de-estatut','del-muro-a-las-rutas','pizza-y-tasca',
    'las-cajas-del-gallo',
+   'los-chaflanes-de-bodolz','los-murales-de-piluka','barandillas-granates','la-acera-de-las-academias',
+   'el-numero-tres','ventanas-altas','terraza-de-nieves','entre-gloria-y-correos',
+   'el-desert-desde-bodolz','portales-de-pere',
    'la-pau','moll','ajuntament','santa-agueda','colegio','estacion','centro-noche'],
  Calles:streets.map(t=>t.id),
  Casas:['germa-colom','las-quince-de-colom','portales-de-querol','casas-de-albocasser',
@@ -498,6 +511,7 @@ export function jump(s,t){
 }
 // Aliases preserve bookmarks after merging duplicate directory listings.
 const renamed=new Map([
+ ['local-sun-magic','local-san-miguel-e-hijos'],
  ['local-bec','local-kilkenny-centro-de-ingles'],
  ['local-pescaderia-sergio','local-itinerantur-estatut'],
  ['local-autoescuela-benicassim','local-la-carta-daurada'],

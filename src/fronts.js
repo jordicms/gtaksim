@@ -18,7 +18,7 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
  const result=new Map(),sites=[]
  for(const b of map.buildings){
    const {p}=b,[x,z]=p[0]
-   if(x< -1620||x> -600||z< -1160||z>350||special(b)||civicBlock(b)||suspended(b))continue
+   if(x< -1620||x> -600||z< -1160||z>410||special(b)||civicBlock(b)||suspended(b))continue
    const edges={}
    for(let i=0;i<p.length;i++){
      const a=p[i],end=p[(i+1)%p.length],length=dist(a,end)
@@ -58,7 +58,10 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
        q.id===23957476?nz>0:q.id===43941624?false:
        q.id===23957721?nz>0&&seed%3!==0:q.kind==='cross'?seed%3!==0:
        q.kind==='avenue'||q.kind==='promenade'?seed%3===0:false
-     const style=school?'school':!historic&&length>5.6&&seed%3===0?'garage':'portal'
+     // The low wall opposite the language school has clerestory glazing
+     // only. The corner remains blind up to the coping (sv456).
+     const hall=i===10&&p.length===11&&p[0][0]===-1098.8&&p[0][1]===296.7
+     const style=hall?'hall':school?'school':!historic&&length>5.6&&seed%3===0?'garage':'portal'
      // Avoid projecting awnings into the traffic lane, even on one-way streets.
      const reach=Math.min(1.37,Math.max(0,d-q.width*.5-.24))
      const front={kind:q.kind,way:q.id,style,seed,side,reach}
@@ -167,6 +170,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      }
      if(!floor){
        if(front.module)id=homeTile(front,j)
+       else if(style==='hall')id=j<2?44:45
        else if(style==='school')id=11
        else if(front.stores)id=8+seed%3
        else if(j===entrance)id=style==='garage'?7:old&&seed%3?24+seed%2:4+seed%3
@@ -217,6 +221,13 @@ export function joinery(writer,front,a,b,base,h){
  // already contains its cornice. Keep the stone slab above the text.
  if(!(strip&&levels===1))slab(cap,0,h-.06,.09,length,.14,.24)
  if(style==='school')return
+ if(style==='hall'){
+   const span=length-2*bay
+   slab('#cdc5b8',0,.19,.04,length,.38,.096)
+   slab('#e6dfcd',bay,h*.63,.056,span,.107,.158)
+   for(let j=2;j<=bays;j++)slab('#b8afa0',(j-bays/2)*bay,h*.759,.055,.107,h*.264,.13)
+   return
+ }
  if(!(strip&&levels===1))slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)

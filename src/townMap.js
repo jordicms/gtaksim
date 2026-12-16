@@ -238,7 +238,7 @@ export function townMap(labels=[]){
    })
    // A narrow strip under the plates. Cropped horizontal glazing, paired
    // shutters and shaded porches use the same reflection mask as the town.
-   for(let id=30;id<44;id++){
+   for(let id=30;id<46;id++){
      const [u,v,width,height]=wallTile(id)
      c.save();c.translate(u,v);c.scale(width/384,height/384)
      c.beginPath();c.rect(0,0,384,384);c.clip()
@@ -249,7 +249,20 @@ export function townMap(labels=[]){
      const wide=pair===0,entry=pair===4,arched=pair===5,terrace=pair===6,full=pair>=3
      const x=wide?49:entry?104:terrace?47:pair===3?95:97
      const w=384-2*x,y=wide?107:full?66:76,h=wide?141:full?318:190
-     if(entry){
+     if(id>=44){
+       // The two halves of the Il·lustració hall share the same base.
+       // The upper row of frosted glass starts clear of the street corner.
+       fill('#faf7ed',0,0,384,384)
+       for(let j=1;j<11;j++)fill('#dedcd6',0,19+j*32,384,2)
+       fill('#dedad0',0,332,384,52)
+       if(id===45){
+         fill('#847f78',0,41,384,101)
+         glass(10,48,364,82,'#67767a','#ccd5d6')
+         for(let j=0;j<=4;j++)fill('#fbf9ed',j*92+4,44,7,92)
+         fill('#e5dfcd',0,92,384,6)
+         fill('#b8aa9d',0,142,384,6)
+       }
+     }else if(entry){
        fill('#dad5c7',0,326,384,58)
        fill('#bdb4a6',x-24,y-25,w+48,h+28)
        fill('#decfb7',x-20,y-20,w+40,h+22)

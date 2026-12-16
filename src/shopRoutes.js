@@ -15,6 +15,8 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'petinats-piluka':.212,nieves:.222,'autoescola-el-desert':.17,'san-miguel-e-hijos':.205,
+ 'oficina-de-correos':.276,'farmacia-manuel-marti':.47,fisiomats:.25,'papeleria-aida':.241,
  'kilkenny-centro-de-ingles':.273,'pescalamarsala':.088,'aula-reggia':.115,'farmacia-estatut':.31,
  'el-gauchito':.31,'hotel-la-torre':.11,'villa-angelita':.094,
  'hotel-avenida':.441,'mapfre':.18,'nibu':.148,'kids-us':.184,'dormoa':.256,
@@ -33,6 +35,11 @@ const elevation={
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
 const visitingHour={
+ 'autoescola-el-desert':836,'san-miguel-e-hijos':884,nieves:841,'petinats-piluka':868,blazquez:753,
+ 'farmacia-manuel-marti':804,celia:805,'tu-osteopata':921,'clinica-torre-san-vicente':934,
+ 'centro-educativo-benicassim':909,'papeleria-aida':886,'britannia-centro-de-idiomas':872,
+ visioelectric:952,'montse-vilar-abate':876,fisiomats:839,'gloria-leon':801,narsan:802,
+ acoserbe:915,'metro-y-nivel':875,'oficina-de-correos':788,
  'kilkenny-centro-de-ingles':921,'el-gauchito':854,akrasia:783,'farmacia-estatut':893,'dizmotors':884,
  'aula-reggia':878,framiser:881,'la-carta-daurada':952,'itinerantur-estatut':846,'pescalamarsala':862,
  'villa-angelita':795,apouquet:823,'pizza-da-mirko':801,'hotel-la-torre':727,

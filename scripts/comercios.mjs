@@ -8,7 +8,8 @@ import {special,summitBlock} from '../src/visits.js'
 import {civicBlock,suspended,openCourt} from '../src/civic.js'
 import {inTerrers,inlandWalk} from '../src/terrers.js'
 import {localPoint,offset} from '../src/ratlla.js'
-import {laneWidth,inTown} from '../src/streets.js'
+import {laneWidth,inTown,byBodolz} from '../src/streets.js'
+import {bayWidth} from '../src/town.js'
 import {design,shoreShops,townShops,avenueShops} from '../src/shopStyle.js'
 import {frontages} from '../src/fronts.js'
 import {frontages as eurosol} from '../src/eurosol.js'
@@ -181,10 +182,20 @@ function assign(g,items){
 const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kailani:6.62,'silvia-guirado':3.04,
  'la-vina':4.76,'atmosfera-sport':6.74,claudio:5.7,'inter-shopping-benicassim':4.48,
  dormoa:15.66,ujibike:5.92,kushala:6.19,'beep-benicasim':6.43,'chino-hung':8.65}
+// Nominal widths of the bays between communal doors. Their anchors
+// are measured on the ground wall, below the projecting windows.
+const schoolWidths={
+ blazquez:7.55,'farmacia-manuel-marti':8.65,celia:6.44,'san-miguel-e-hijos':8.51,
+ 'tu-osteopata':7.49,'metro-y-nivel':12.38,
+ 'clinica-torre-san-vicente':6.38,'centro-educativo-benicassim':5.26,'papeleria-aida':3.88,
+ 'britannia-centro-de-idiomas':6.42,visioelectric:6.64,'montse-vilar-abate':10.81,
+ 'oficina-de-correos':9.71,'gloria-leon':7.18,
+ fisiomats:9.75
+}
 function cuts(e,locations){
  const len=e.len
  if(locations.length===1&&arcadeDoors.has(locations[0].item.id))return [[0,round(len)]]
- const widths=locations.map(({item})=>castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'el-gauchito':10.24,'la-carta-daurada':8.65,'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
+ const widths=locations.map(({item})=>schoolWidths[item.id]??castelloWidths[item.id]??bayerDoors[item.id]?.[1]??tomasDoors[item.id]?.[1]??pinarDoors[item.id]?.[1]??nordDoors[item.id]?.[1]??plazaDoors[item.id]?.[1]??ribaltaDoors[item.id]?.[1]??lodgings[item.id]?.[1]??({'el-gauchito':10.24,'la-carta-daurada':8.65,'2000':13.74,'il-tartufo':14.2,'acta2':8.9,'bora-bora':15.48,'casablanca':14.35,'nanos':11.2,'4-bis-bistro':4.46,'red-burger':16.06,'casal-jove':16.25,'caravanas-tauro':24,'carpinteria-lopez':13.5,'cooperativa-san-antonio':38.3,'mercadona-av-de-castello':22.6}[item.id])??({mercado:18,hotel:14,motor:13,ocio:14,camping:14,restaurante:11,banco:10,oficina:5.8,estudio:5.4}[item.trade]||8.5))
  const total=widths.reduce((x,y)=>x+y)
  const fill=total*1.35>=len,left=total>len?len/locations.length:0
  let start=0
@@ -235,6 +246,7 @@ function approach(map,used){
  // A 75 cm bollard or a seat can block walking but cannot hide the sign.
  const tall=map.street.obstacles.filter(b=>!b.parked&&b.p.some(a=>dist(a,b.p[0])>.8))
  const occupied=buildingIndex([...map.buildings,...stalls,...tall])
+ const parking=buildingIndex(map.street.obstacles.filter(b=>b.parked))
  const sticks=map.street.town.fixtures.concat(map.street.castello?.fixtures||[],map.street.evening?.items||[]).filter(o=>o.type==='lamp'||o.type==='tree')
  const posts=buildingIndex(sticks.map(o=>({p:[o.p]})))
  const crowns=buildingIndex(sticks.filter(o=>o.type==='tree').map(o=>({p:[o.p]})))
@@ -249,6 +261,7 @@ function approach(map,used){
    // Observed obstructions in the game include trees opposite glazing,
    // the uphill return of a wall and the nearest parked vehicles.
    const viewpoint={
+     'papeleria-aida':[12.08,.12],'oficina-de-correos':[11.92,-.1],
      'villa-angelita':[7.3,-1.13],'casa-del-gallo':[6.97,.3],'pescalamarsala':[6.81,2.25],
      'kilkenny-centro-de-ingles':[8.5,.74],'el-gauchito':[9.4,.9],
      'pizzeria-san-luis':[11.8,-1.62], 'cabanero':[6.12,-.1], '360-on-air':[9.24,.84],
@@ -270,6 +283,7 @@ function approach(map,used){
      'lola':[5.97,0], 'ernesto':[5.85,.88]
    }[id]
    const links=s.net.nearby(p,1)
+   const byBays=links.some(e=>byBodolz(e.r)&&segment(...p,e.from.p,e.to.p).d<13)
    let best
    const aim=Math.max(4.35,width*.65+1.64)
    const origin=[p[0]+n[0]*offset,p[1]+n[1]*offset]
@@ -284,7 +298,9 @@ function approach(map,used){
        for(const e of links){
          if(Math.abs(e.from.p[0]-q[0])>27||Math.abs(e.from.p[1]-q[1])>27)continue
          const h=segment(...q,e.from.p,e.to.p)
-         margin=Math.min(margin,h.d-laneWidth(e.r)*.5)
+         const side=(q[0]-h.x)*Math.cos(h.yaw)+(q[1]-h.z)*Math.sin(h.yaw)
+         const bay=byBays&&byBodolz(e.r)?bayWidth(e.r,q[1],side):0
+         margin=Math.min(margin,h.d-laneWidth(e.r)*.5-bay)
        }
        if(margin<.39)score+=50+Math.max(0,1-margin)*13
        if(covered(...q,.29))score+=10
@@ -292,7 +308,8 @@ function approach(map,used){
        if(d<3.49)score+=Math.pow(Math.max(0,3.49-d*Math.hypot(1,ratio)),2)*5
        if(best&&score>=best.score||!line(occupied,origin,q,.095))continue
        if(!line(posts,origin,q,.65))score+=7
-       if(!line(crowns,origin,q,1.18))score+=4
+       if(!line(crowns,origin,q,byBays?1.55:1.18))score+=byBays?7:4
+       if(byBays&&!line(parking,origin,q,.4))score+=11
        if(!line(pools,origin,q,.4))score+=8
        // Keep both ends of the lettering visible around projecting corners.
        for(const k of [-1,1]){
@@ -349,7 +366,7 @@ function furnish(map,rows,g){
    if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
-   if(thing.elevation>=0&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
+   if(thing.elevation>=0&&row.id!=='nieves'&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
    const width=row.wall[4]-row.wall[3],count=Math.floor(width/3.5)
    // The Amore terrace is on the narrow, steeper side of the avenue.
    const left=row.id==='amore'?2.17:width/2-1.11,y=height(...row.p)

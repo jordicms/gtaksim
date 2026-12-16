@@ -4,9 +4,9 @@ import {dist,segment,nearRoad,buildingIndex} from '../src/geo.js'
 import {platePosition} from '../src/fronts.js'
 import {simulation,yaw,move} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {lampSites} from '../src/town.js'
+import {lampSites,bayWidth} from '../src/town.js'
 import {retailBlocks} from '../src/shops.js'
-import {streetType} from '../src/streets.js'
+import {streetType,byBodolz} from '../src/streets.js'
 import {poolIndex} from '../src/pools.js'
 
 // Bake the walking tour once. The browser only needs the chosen positions.
@@ -39,6 +39,7 @@ function viewpoint(s,{p,road},{plots,pool,fence,post}){
  // Work from the public edge of the road. A fixed distance from the
  // facade can put the player behind a hedge or even inside a pool.
  for(const margin of margins)for(const k of [1,-1])for(const offset of [4.8,3.25,6.6,2.08,8.2,10.5,13])for(const dir of [-1,1]){
+   if(byBodolz(road)&&margin<bayWidth(road,p[1],side*k)+.35)continue
    const lateral=k*(road.w*.5+margin)
    const gap=axis.d-lateral
    const score=Math.abs(margin-.91)+Math.abs(4.8-offset)+Math.abs(gap-2.4)*.69+(k<0?6:0)

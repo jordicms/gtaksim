@@ -4,6 +4,26 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ ilustracio:{title:"Il·lustració, Bodolz y Pere el Ceremoniós",views:[
+  ["los-chaflanes-de-bodolz","Desde el cruce se distinguen los dos nombres del 7 y la esquina azul de Nieves."],
+  ["los-murales-de-piluka","En la ochava de la peluquería, el balcón queda suspendido sobre el toldo."],
+  ["local-petinats-piluka","Cuatro perfiles de peluquería enmarcan la puerta de vidrio."],
+  ["local-nieves","Las dos mesas dejan libre el acceso al bar. El toldo blanco continúa sobre el ventanal lateral."],
+  ["barandillas-granates","La barandilla se prolonga sobre Celia, la farmacia y la clínica veterinaria."],
+  ["local-farmacia-manuel-marti","El portal de rombos separa los dos escaparates bajo el mismo vuelo."],
+  ["ventanas-altas","El muro bajo frente a las academias tiene una banda de ventanas altas y la esquina ciega."],
+  ["la-acera-de-las-academias","Los miradores de color marfil arrancan en la primera planta, sobre los letreros de cada bajo."],
+  ["local-papeleria-aida","La persiana de Aída entre los dos centros de enseñanza."],
+  ["el-numero-tres","El antiguo 3, con el portón, el paño de piedra oscura y la puerta de la consulta."],
+  ["el-desert-desde-bodolz","La cristalera verde de El Desert ocupa el chaflán que da a Pere el Ceremoniós."],
+  ["entre-gloria-y-correos","Las ventanas blancas se repiten en los pisos de la peluquería y de Correos."],
+  ["local-oficina-de-correos","El acceso de Correos queda a la derecha del portal y junto al portón gris."],
+  ["portales-de-pere","El bajo de Narsan enlaza con la acera de la avenida de Castelló."],
+  ["los-chaflanes-de-bodolz","En Eco se mantienen las dos esquinas y el paso de peatones.",true],
+  ["local-farmacia-manuel-marti","La farmacia y el rótulo naranja de la veterinaria en Eco.",true],
+  ["la-acera-de-las-academias","La fila de miradores y los tres locales en Eco.",true],
+  ["local-oficina-de-correos","El frente de la oficina de Correos en Eco.",true]
+ ]},
  transversales:{title:"Querol, Estatut y Barberà",views:[
   ["los-balcones-del-33","Las dos mitades de la balaustrada se repiten en tres pisos sobre el portal y la academia de Querol."],
   ["local-dizmotors","El taller bajo el balcón. La persiana deja ver el elevador y dos bidones."],

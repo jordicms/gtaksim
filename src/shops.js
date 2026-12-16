@@ -23,6 +23,9 @@ export function retailBlocks(map,solid,labels=[]){
    const faces=fronts.get(b)
    if(!faces[i])faces[i]={kind:a[0]< -640?'lane':'seaside',side,reach,seed:Math.round(Math.abs(a[0]*73+a[1]*13))}
    const face=faces[i]
+   // A diagonal shopfront has no parallel lane. Bridge the space between
+   // the two straight pavements without inventing a street assignment.
+   if(!corner&&['san-miguel-e-hijos','autoescola-el-desert','petinats-piluka','nieves'].includes(style.id))face.curb??=5.28
    if(!corner&&upperShops.includes(style.id))face.upper=artwork.indexOf(style.id+'-upper')
    face.style='local'
    face.side=side
@@ -46,7 +49,40 @@ export function retailBlocks(map,solid,labels=[]){
      const sub=panel?{panel,elevation:artwork.indexOf(panel)}:{}
      attach([bi,i,-1,start,start+width,reach],{...style,...sub,tables:undefined},true)
    }
-   if(row.id==='kilkenny-centro-de-ingles'){
+   // Extend the cladding to a neighbouring door, along the cadastral
+   // edge in walk order. Keep the extra bay out of search and routing.
+   const infill=(panel,start,end,reach=.38)=>{
+     const [bi,i,side]=row.wall,p=buildings[bi].p
+     const hi=end??dist(p[i],p[(i+1)%p.length])
+     if(hi-start<=.15)return
+     attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
+   }
+   if(row.id==='blazquez'){
+     infill('illustracio-gate',0,row.wall[3])
+   }else if(row.id==='celia'){
+     infill('illustracio-drive',row.wall[4])
+   }else if(row.id==='san-miguel-e-hijos'){
+     wing(17716,4,'magic-side')
+   }else if(row.id==='petinats-piluka'){
+     wing(17912,6,'bodolz-door')
+     wing(17912,9,'bodolz-window')
+   }else if(row.id==='nieves'){
+     wing(17453,2,'nieves-window',8.39,.33,true)
+     wing(17453,4,'nieves-blind',7.09)
+   }else if(row.id==='fisiomats'){
+     infill('sport-garage',row.wall[4])
+   }else if(row.id==='autoescola-el-desert'){
+     wing(17716,0,'desert-door')
+   }else if(row.id==='oficina-de-correos'){
+     wing(17712,12,'postal-garage')
+     infill('postal-door',row.wall[4],catalog.find(t=>t.id==='gloria-leon').wall[3])
+   }else if(row.id==='gloria-leon'){
+     infill('pere-wall',row.wall[4])
+   }else if(row.id==='narsan'){
+     wing(17712,10,'narsan-door')
+   }else if(row.id==='acoserbe'){
+     wing(17433,47,'pere-one')
+   }else if(row.id==='kilkenny-centro-de-ingles'){
      // The counter polygon runs in the opposite direction from the old
      // cadastral walls. The two neighbours share its lintel and side.
      const [bi,i,side,lo,hi]=row.wall,[a,end]=buildings[bi].p

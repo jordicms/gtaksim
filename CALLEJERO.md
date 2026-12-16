@@ -14,6 +14,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 23 | 242 | 4 | 2 |
 | [Carrer Ramón Muntaner](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-ramon-muntaner) | 9 | 44 | 0 | 3 |
 | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
+| [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
 | [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 6 | 1 |
@@ -29,6 +30,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Montevideo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-montevideo) | 6 | 39 | 0 | 1 |
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 17 | 161 | 1 | 3 |
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 30 | 187 | 3 | 2 |
+| [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
 | [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 41 | 266 | 3 | 2 |
 | [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
 | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 48 | 322 | 9 | 4 |
@@ -45,6 +47,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Font de Sant Josep](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-sant-josep) | 14 | 110 | 1 | 1 |
 | [Carrer de la Font de la Teula](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-la-teula) | 3 | 17 | 0 | 1 |
 | [Carrer de la Granja de Marinus Rich](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-granja-de-marinus-rich) | 2 | 15 | 0 | 1 |
+| [Carrer de la Il·lustració](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-il-lustracio) | 13 | 234 | 12 | 2 |
 | [Carrer de la Mar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-mar) | 16 | 139 | 0 | 1 |
 | [Carrer de la Pau](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-pau) | 29 | 199 | 10 | 2 |
 | [Carrer de la Sentinella](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-sentinella) | 8 | 49 | 0 | 1 |
@@ -71,4 +74,4 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 6 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
-| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 2 | 40 | 0 | 1 |
+| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 13 | 158 | 0 | 2 |

@@ -10,7 +10,7 @@ export function terrace(store,block,{width,h,height}){
  const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
  const bistro=store.trade==='helados'||store.trade==='cafe'
  const frame=timber?wood:onBeach?white:seed%2?metal:slate
- const fabric=onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
+ const fabric=id==='nieves'?slate:onBeach?'#31757b':bistro?back:timber?'#935e3d':seed%2?cream:accent
  // The ground of the procedural plots sits just below the pavement. A
  // narrow strip finishes the threshold, leaving the street mesh intact.
  const apron=Math.min(store.reach,1.56)
@@ -33,7 +33,7 @@ export function terrace(store,block,{width,h,height}){
  }
  for(const [j,x] of tables.entries()){
    const z=seatingDepth,chair=seed%2?1:-1
-   const leg=bistro?metal:slate,top=timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
+   const leg=bistro?metal:slate,top=id==='nieves'?'#9a3937':timber?wood:onBeach?'#ede7d6':seed%3?'#d9bd95':'#563d31'
    block(leg,x,.154,z,.366,.054,.365)
    block(leg,x,.508,z,.072,.69,.072)
    block(leg,x,.821,z,.527,.054,.548)
@@ -60,7 +60,20 @@ export function terrace(store,block,{width,h,height}){
      if(!bistro)for(const q of [-1,1])seat(frame,.04,.765,q*.21,.362,.033,.043)
    }
  }
- if(id==='bruno'||id==='desierto-de-las-palmas'||id==='el-refugio'){
+ if(id==='nieves'){
+   // The open centre remains passable. All uprights stand within
+   // the two reserved table footprints, outside the through path.
+   const d=1.19,y=Math.min(2.42,h-.36),w=width-.47
+   block(white,0,y+.045,d/2,w,.086,d+.11,.065)
+   block('#345899',0,y-.075,d,w,.148,.065)
+   block(white,0,y-.01,d+.018,w,.049,.097)
+   for(const x of tables){
+     const u=x+Math.sign(x)*.708
+     block(white,u,y/2,d-.09,.09,y,.092)
+     block(white,u,y-.072,d/2,.084,.093,d)
+     plant(u,d-.143,.117,.702)
+   }
+ }else if(id==='bruno'||id==='desierto-de-las-palmas'||id==='el-refugio'){
    const d=Math.min(1.48,store.reach)
    if(d>.87){
      const n=Math.ceil(width/.225),w=width/n

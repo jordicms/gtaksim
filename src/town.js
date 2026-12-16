@@ -1,5 +1,5 @@
 import {buildingIndex,dist,segment,rect} from './geo.js'
-import {streetType,laneWidth,pavedLane} from './streets.js'
+import {streetType,laneWidth,pavedLane,byBodolz} from './streets.js'
 
 // Projected outline of OSM way 800511864, missing from the cadastral solids.
 // Its east wall follows the station forecourt. The same polygon stops the GT.
@@ -33,12 +33,30 @@ export function* lampSites(r,a,b,l){
 
 // Additional bay width outside the mapped driving lane.
 export function bayWidth(r,z,side){
+ if(byBodolz(r)){
+   if(r.id===24020082)return z>252&&z<353&&side>0?2.03:0
+   return 2.03
+ }
  if(r.id===23911143&&z> -230&&side<0)return 2.08
  if(r.id===23970425&&side<0&&z< -242)return 2.06
  if(r.id===46581987&&side<0&&z> -615)return 1.99
  return 0
 }
 
+// Distances along each straight, in metres from the first survey point.
+// Use the party walls and gaps between entrances for the planting pits.
+// The kerbs are shared with the navigation and collision calculations.
+function frontageRow(r,a,k){
+ if(r.id===23957833&&a[0]===-1025.3)return k>0?
+   {trees:[9.4,18.3,36.86,49,61.7,70.2],lamps:[14.8,53],cars:[11.8,48,66.2]}:
+   {trees:[9,17,28.17,36.35,48.2,59.7,66.32],lamps:[13.4,43.32],cars:[12]}
+ if(r.id===23957833&&a[0]===-1121.5)return k>0?
+   {trees:[10,22,39,48],lamps:[17.78,45.4],cars:[14,44]}:
+   {trees:[12,29,44],lamps:[21.4],cars:[16.84,40.4]}
+ if(r.id===24020081&&a[0]===-1094)return k>0?
+   {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
+   {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
+}
 export function townPlan(map,obstacles,parked){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
@@ -50,7 +68,7 @@ export function townPlan(map,obstacles,parked){
  for(const bench of plaza.benches)obstacles.push({p:rotated(...bench,1.87,.55)})
  const [x,z]=plaza.fountain
  obstacles.push({p:rect(x-.34,z,1.81,4.65)})
- const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<300).concat({p:station}))
+ const hit=buildingIndex(map.buildings.filter(({p:[[x,z]]})=>x> -1650&&x< -790&&z> -1190&&z<422).concat({p:station}))
  for(const r of map.roads){
    if(r.walk)continue
    if(r.w!==laneWidth(r))r.w=laneWidth(r)
@@ -58,10 +76,13 @@ export function townPlan(map,obstacles,parked){
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i],l=dist(a,b)
      if(!l)continue
-     if(a[0]< -792&&a[0]> -1620&&a[1]> -1190&&a[1]<270)crossroads.push({a,b,r})
+     if(a[0]< -792&&a[0]> -1620&&a[1]> -1190&&a[1]<410)crossroads.push({a,b,r})
      if(kind)streets.push({r,a,b,l,kind})
    }
  }
+ // Add the new rows last, so the existing vehicle choices keep their
+ // order and deterministic paint seeds across map revisions.
+ streets.sort((a,b)=>Number(a.kind==='bodolz')-Number(b.kind==='bodolz'))
  for(const {r,a,b,l,kind} of streets){
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
    const pos=localPoint({a,b,l})
@@ -73,8 +94,13 @@ export function townPlan(map,obstacles,parked){
    const offset=side=>r.w*.5+bayWidth(r,(a[1]+b[1])*.5,side)
    for(const k of [-1,1]){
      const edge=offset(k),bay=bayWidth(r,(a[1]+b[1])*.5,k)
-     if(bay)for(let t=6;t<=l-5;t+=6.3){
-       if(Math.floor(t/6.3)%6===3||Math.floor(t/6.3)%11===1)continue
+     const row=kind==='bodolz'&&frontageRow(r,a,k)
+     const sites=[]
+     if(bay&&!row)for(let t=6;t<=l-5;t+=6.3){
+       const n=Math.floor(t/6.3)
+       if(kind==='bodolz'?l>=20&&(n+(k>0?1:0))%4===1:n%6!==3&&n%11!==1)sites.push(t)
+     }
+     for(const t of row?row.cars:sites){
        const d=k*(edge-bay*.5),p=pos(t,d)
        if(![t-2,t,t+2].every(u=>clear(pos(u,d),1.08))||parked.some(v=>dist(v.p,p)<5.4))continue
        parked.push({p,a:yaw+Math.PI,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
@@ -82,6 +108,10 @@ export function townPlan(map,obstacles,parked){
      }
      function add(type,t,margin,gap){
        const p=pos(t,k*(edge+margin))
+       // The next two corners already have the trees of Castelló.
+       // At the southern end of Bodolz the illustrated row finishes
+       // before the bend by the distillery.
+       if(kind==='bodolz'&&(p[0]> -1029||p[1]>366))return
        if(!clear(p,gap)||fixtures.some(o=>dist(o.p,p)<Math.max(.94,gap+o.gap)))return
        if(kind==='estacio'&&k<0&&p[1]> -42&&p[1]<11)return
        // The alternating stone bench is part of the Melchor Zapata forecourt.
@@ -89,6 +119,18 @@ export function townPlan(map,obstacles,parked){
        fixtures.push({type,p,kind,k,yaw,gap})
        const size=type==='tree'?.24:type==='bench'?.53:type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})
+     }
+     if(row){
+       for(const t of row.trees)add('tree',t,.83,1.04)
+       for(const t of row.lamps)add('lamp',t,.66,.37)
+       continue
+     }
+     if(kind==='bodolz'){
+       for(let t=k>0?6.7:10;t<l-4.1;t+=12.6){
+         add('tree',t,.83,1.04)
+         if(t<l-9&&Math.floor(t/12.6)%3===1)add('lamp',t+5.33,.66,.37)
+       }
+       continue
      }
      if(kind==='shared'){
        if(r.id!==43941624&&r.id!==23957548){

@@ -260,7 +260,7 @@ La Marjaleria que se ve desde arriba usa [edificios](https://www.catastro.hacien
 
 ## Fachadas y comercios
 
-Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 179, 165, 181 y 14 destinos. El [directorio de los 539 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
+Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o dirección. En **Todos**, prueba con `mamma luisa`, `bayer 26`, `heladeria` o `hotel montreal`. Los grupos **Comer**, **Tiendas**, **Servicios** y **Pubs** tienen 179, 164, 183 y 14 destinos. El [directorio de los 540 locales y servicios](COMERCIOS.md) incluye enlaces, ubicaciones y fuentes.
 
 - El **nombre del establecimiento** abre la vista a pie frente a la fachada. Arrastra para mirar alrededor. **V** alterna la primera y la tercera persona. **C** cambia de cámara. En la vista cenital se utiliza el mapa.
 - El botón **GPS** de cada resultado parte de donde estás. Al llegar al círculo en la calzada, aparca, baja con **E** o **A pie** y sigue las marcas hasta el escaparate. El último tramo se ha calculado con los obstáculos fijos y las plazas ocupadas de la partida inicial. Deja espacio junto al coche para salir.
@@ -274,6 +274,8 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Sant Tomàs del 83 al 124 | [Farmacia](https://jordicms.github.io/gtaksim/index.html?vista=local-farmacia-alfredo-garcia), [Flora i Fauna](https://jordicms.github.io/gtaksim/index.html?vista=local-flora-i-fauna), [Montesol](https://jordicms.github.io/gtaksim/index.html?vista=local-montesol), [Amori e Sapori](https://jordicms.github.io/gtaksim/index.html?vista=local-amori-e-sapori) |
 | Sant Tomàs y La Pau | [Mamma Luisa](https://jordicms.github.io/gtaksim/index.html?vista=local-mamma-luisa), [La Manduca](https://jordicms.github.io/gtaksim/index.html?vista=local-la-manduca), [Cajamar](https://jordicms.github.io/gtaksim/index.html?vista=local-cajamar), [Vin Up](https://jordicms.github.io/gtaksim/index.html?vista=local-vin-up) |
 | Bayer, Estatut y Josep Barberà i Ceprià | [Veintiséis](https://jordicms.github.io/gtaksim/index.html?vista=local-veintiseis), [4 Bis](https://jordicms.github.io/gtaksim/index.html?vista=local-4-bis-bistro), [La Taverna](https://jordicms.github.io/gtaksim/index.html?vista=local-la-taverna) |
+| Il·lustració | [La farmacia](https://jordicms.github.io/gtaksim/index.html?vista=barandillas-granates), [las academias](https://jordicms.github.io/gtaksim/index.html?vista=la-acera-de-las-academias) y [el muro bajo](https://jordicms.github.io/gtaksim/index.html?vista=ventanas-altas) |
+| Bodolz y Pere el Ceremoniós | [Los chaflanes](https://jordicms.github.io/gtaksim/index.html?vista=los-chaflanes-de-bodolz), [Piluka](https://jordicms.github.io/gtaksim/index.html?vista=local-petinats-piluka) y [Correos](https://jordicms.github.io/gtaksim/index.html?vista=local-oficina-de-correos) |
 | Leopoldo Querol | [La Mar Salà](https://jordicms.github.io/gtaksim/index.html?vista=cebos-en-la-esquina), [Kilkenny](https://jordicms.github.io/gtaksim/index.html?vista=los-balcones-del-33) y [La Carta Daurada](https://jordicms.github.io/gtaksim/index.html?vista=cartas-en-el-41) |
 | Estatut | [La Torre](https://jordicms.github.io/gtaksim/index.html?vista=porche-de-la-torre), [Farmacia](https://jordicms.github.io/gtaksim/index.html?vista=toldos-de-estatut) e [Itinerantur](https://jordicms.github.io/gtaksim/index.html?vista=del-muro-a-las-rutas) |
 | Josep Barberà i Ceprià | [Casa del Gallo](https://jordicms.github.io/gtaksim/index.html?vista=las-cajas-del-gallo), [Pizza y tasca](https://jordicms.github.io/gtaksim/index.html?vista=pizza-y-tasca) y [Villa Angelita](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-angelita) |
@@ -288,7 +290,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 446 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 392 alzados a medida. De los otros destinos, 145 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 472 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 412 alzados a medida. De los otros destinos, 126 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
 
@@ -297,6 +299,14 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 En **J → Centro** elige **Del coworking al café** para ver el 9B de Bad Salzdetfurth junto al Nou Café del 11. El buscador acepta **Dynamic**, **Dinamic** y **Coworking**. También puedes salir desde **La esquina del Nou Café** y caminar entre la terraza y las entradas de la clínica y Casa Moldova.
 
 El portal, el gres, el chaflán y el color del café se han contrastado con imágenes de calle. En la referencia de 2022 los bajos del 9B están cerrados. El vidrio, el rótulo y el interior visible son una interpretación de las [referencias de la oficina](COMERCIOS.md#bad-salzdetfurth-y-la-placeta).
+
+### Il·lustració, Bodolz y Pere el Ceremoniós
+
+En **Viajes → Centro**, abre **Los chaflanes de Bodolz**. A un lado están San Miguel e Hijos y Sun Magic Home, que comparten destino. Al otro, la terraza de Nieves. Al girar hacia el norte aparecen los murales de Piluka. En la otra punta de la manzana, cerca de la avenida de Castelló, están la peluquería y la oficina de Correos del 4 de Pere el Ceremoniós.
+
+Las [notas del cruce](COMERCIOS.md#illustració-bodolz-y-pere-el-ceremoniós) detallan qué portales son aproximados y cuáles se conservan como recuerdos. El destino del coworking Dinamic sigue en Els Dolors. Las vistas 447 a 472 de noviembre de 2024 sirvieron de referencia para dibujar las dos aceras, los locales, los portales y los miradores.
+
+**Brisa-Ilustracio.html** compara catorce vistas en Alta y cuatro en Eco. Para repetir la comparación, prepara una copia de `0a7adb2` con las diez cámaras de la zona y las posiciones y horas de los cinco destinos comerciales de la galería. Compila la copia y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Ilustracio.html ilustracio` desde la edición nueva.
 
 ### Querol, Estatut y Barberà
 
@@ -435,7 +445,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **961 destinos**. En **Todos** aparecen las 356 vistas de la tabla, las 66 llegadas del [callejero](CALLEJERO.md) y los 539 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **975 destinos**. En **Todos** aparecen las 366 vistas de la tabla, las 69 llegadas del [callejero](CALLEJERO.md) y los 540 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -592,6 +602,16 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Del muro a las rutas](https://jordicms.github.io/gtaksim/index.html?vista=del-muro-a-las-rutas) | A pie · La pared clara del 45 junto al paso de cebra |
 | ↗ | [Pizza y tasca](https://jordicms.github.io/gtaksim/index.html?vista=pizza-y-tasca) | A pie · Apouquet al lado de la pizzería en Barberà |
 | ↗ | [Las cajas del Gallo](https://jordicms.github.io/gtaksim/index.html?vista=las-cajas-del-gallo) | A pie · Botellas en la esquina de las tascas |
+| ↗ | [Los chaflanes de Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=los-chaflanes-de-bodolz) | A pie · La terraza azul de Nieves y los dos frentes de Sun Magic |
+| ↗ | [Los murales de Piluka](https://jordicms.github.io/gtaksim/index.html?vista=los-murales-de-piluka) | A pie · Los retratos del chaflán desde la acera de enfrente |
+| ↗ | [Barandillas granates](https://jordicms.github.io/gtaksim/index.html?vista=barandillas-granates) | A pie · La galería sobre la farmacia, Celia y la clínica veterinaria |
+| ↗ | [La acera de las academias](https://jordicms.github.io/gtaksim/index.html?vista=la-acera-de-las-academias) | A pie · Desde la esquina de Montse hasta la papelería y el centro educativo |
+| ↗ | [El número tres de Il·lustració](https://jordicms.github.io/gtaksim/index.html?vista=el-numero-tres) | A pie · El portón de rombos y la sucesión de miradores blancos |
+| ↗ | [Ventanas altas](https://jordicms.github.io/gtaksim/index.html?vista=ventanas-altas) | A pie · El muro bajo y los cristales altos frente a la academia |
+| ↗ | [La terraza de Nieves](https://jordicms.github.io/gtaksim/index.html?vista=terraza-de-nieves) | A pie · El toldo blanco y el ventanal de la esquina de Bodolz |
+| ↗ | [Entre Gloria y Correos](https://jordicms.github.io/gtaksim/index.html?vista=entre-gloria-y-correos) | A pie · Las dos entradas bajo los miradores de Pere el Ceremoniós |
+| ↗ | [El Desert desde Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=el-desert-desde-bodolz) | A pie · La cristalera verde y la verja a rayas junto al cruce |
+| ↗ | [Portales de Pere](https://jordicms.github.io/gtaksim/index.html?vista=portales-de-pere) | A pie · El bajo de Narsan junto a los balcones que dan a Castelló |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
@@ -1057,7 +1077,7 @@ Los puntos de la tabla se han contrastado con vistas de calle de **noviembre de 
 | Desert | [Curva de la CV-147](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0800801,0.0410108&heading=89), [aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0743045,0.0269197&heading=351) y [desvío al Bartolo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0749960,0.0267979&heading=328). Talud de roca, paneles azules, barrera metálica, grava y señales de madera. |
 | Bartolo | [Cima](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0853552,0.0311556&heading=298) de Francisco Sánchez Marín, diciembre de 2017, y [explanada de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0846840,0.0273936&heading=240) de Alumnos Master Grabado, junio de 2017. Pista, muros y antenas. La [guía de Turismo de Benicàssim](https://turismo.benicassim.es/wp-content/uploads/2024/10/Rutas-de-senderismo-y-cicloturisticas-2024_CAST_web-1.pdf#page=2) sitúa la ermita entre las antenas, da una altura de 18 m para la cruz y una cota de 730 m para la cima. |
 
-El callejero agrupa **1.564 frentes de 1.184 volúmenes del Catastro** en 66 calles y plazas del casco y su entorno. Suman 10,49 km de fachada. Se han colocado 136 placas con nombres de calle. En 35 vías de este callejero se sitúan 303 de los 539 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
+El callejero agrupa **1.609 frentes de 1.214 volúmenes del mapa** en 69 calles y plazas del casco y su entorno. Suman 11,04 km de fachada. Se han colocado 142 placas con nombres de calle. En 37 vías de este callejero se sitúan 319 de los 540 locales y servicios del mapa. Una sola fachada puede tener varios escaparates. Además del tratamiento por calle, el teatro, el ayuntamiento y el Moll del Raïm tienen fachadas propias sobre 15 volúmenes.
 
 Las plantas y las huellas proceden de la cartografía. La asignación de cada fachada a la calle, los usos, las alturas en metros, los accesos y el mobiliario son aproximaciones. El [directorio de comercios](COMERCIOS.md) documenta la fuente del nombre y de la posición de cada local. La comparación fotográfica cubre los puntos indicados. El resto del callejero se ha revisado sobre el mapa y en el juego.
 
@@ -1087,7 +1107,7 @@ Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml`
 
 Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y después `npm run check`. El comando compila el juego y ejecuta las pruebas. Usa `npm start` para probar la carga progresiva por HTTP. Consulta [la hoja de ruta](ROADMAP.md) para retomar el trabajo.
 
-Tras cambiar las calles, las huellas o los puntos de observación, ejecuta `npm run comercios` y vuelve a compilar. El comando `npm run map` incluye ese paso. Con el servidor local de `npm start` activo, ejecuta `npm run callejero` en otra terminal para recorrer las 66 calles con teclado en la web y con táctil emulado en el HTML sin conexión. `npm run interior` prueba los recorridos de Centro, Montaña y Luz. Ambos admiten `BRISA_URL` para indicar otra web y `BRISA_CAPTURAS` para guardar imágenes.
+Tras cambiar las calles, las huellas o los puntos de observación, ejecuta `npm run comercios` y vuelve a compilar. El comando `npm run map` incluye ese paso. Con el servidor local de `npm start` activo, ejecuta `npm run callejero` en otra terminal para recorrer las 69 calles con teclado en la web y con táctil emulado en el HTML sin conexión. `npm run interior` prueba los recorridos de Centro, Montaña y Luz. Ambos admiten `BRISA_URL` para indicar otra web y `BRISA_CAPTURAS` para guardar imágenes.
 
 Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye los cuatro coches, las salas, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.
 

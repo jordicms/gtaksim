@@ -1,8 +1,11 @@
 import {dist} from './geo.js'
 
-// Same rectangle as the original centre material. A road crossing the edge
-// of the district should not decorate a house several kilometres away.
-export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&z<265
+// Keep the southward extension inside the three blocks between the
+// avenue and the western junction of Il·lustració. A road crossing the
+// boundary must not decorate a garden farther along the same road.
+export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&
+ (z<265||x> -1182&&x< -1028&&z<365)
+export const byBodolz=r=>r.id===23957833||r.id===24020081||r.id===24020082
 // The standard one-way width includes the two flush pavement strips here.
 // These are estimates of the running lane between posts, in metres.
 const singleFile=new Map([
@@ -14,6 +17,7 @@ export const centreLane=r=>r.id===55378185||r.id===664892697||r.id===586081225||
 export const pavedLane=r=>singleFile.has(r.id)&&r.id!==38620392
 export function streetType(r){
  if(r.walk)return
+ if(byBodolz(r))return 'bodolz'
  if(r.name==='Carrer Sant Tomàs'||r.name==='Carrer de Sant Tomàs')return 'tomas'
  if(r.id===23946323)return 'bayer'
  if(r.name==='Carrer de Santa Àgueda')return 'agueda'
@@ -43,7 +47,7 @@ export function streetIndex(roads){
      const a=r.p[i-1],b=r.p[i]
      const left=Math.min(a[0],b[0])-14.5,right=Math.max(a[0],b[0])+14.5
      const top=Math.min(a[1],b[1])-14.5,bottom=Math.max(a[1],b[1])+14.5
-     if(!main&&(left> -685||right< -1430||top>265||bottom< -730))continue
+     if(!main&&(left> -685||right< -1430||top>365||bottom< -730))continue
      const l=dist(a,b)
      if(!l)continue
      const q={a,b,l,kind,main,width:laneWidth(r),id:r.id,name:r.name==='Carrer de Sant Tomàs'?'Carrer Sant Tomàs':r.name}
