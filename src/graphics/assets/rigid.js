@@ -11,7 +11,7 @@ export function rigidParts(model,asset,node){
  root.traverseVisible(o=>{
    if(!o.isMesh)return
    if(o.isSkinnedMesh||o.morphTargetInfluences||o.isInstancedMesh)throw Error('La pieza no es rígida')
-   parts.push({geometry:o.geometry,material:o.material,local:basis.clone().multiply(o.matrixWorld)})
+   parts.push({name:o.name,geometry:o.geometry,material:o.material,local:basis.clone().multiply(o.matrixWorld)})
  })
  if(!parts.length)throw Error('Pieza vacía '+node)
  return parts

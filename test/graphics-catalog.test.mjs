@@ -35,7 +35,7 @@ test('Un anclaje en cm y una rotación de importación respetan el origen del mu
 const bytes=async p=>Uint8Array.from(await readFile(p)).buffer
 test('Los GLB respetan el presupuesto, los ejes y las dimensiones de Litoral',async()=>{
  const {props}=await litoral(await bytes('assets/Litoral.glb'))
- for(const d of catalog.list.filter(a=>a.lod[0].kind==='model')){
+ for(const d of catalog.list.filter(a=>a.bindings&&a.lod[0].kind==='model')){
    const data=await bytes('assets/'+d.lod[0].url.replace('graphics/','graphics/models/'))
    const {scene}=await new GLTFLoader().parseAsync(data,'')
    assert.ok(data.byteLength<=d.budget.downloadBytes)

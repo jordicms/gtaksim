@@ -7,6 +7,7 @@ import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {profileIds} from '../../src/graphics/quality/profiles.js'
 import {surfaces} from '../../src/graphics/materials/surfaces.js'
 import {verifyModelMaps} from './verify-model.mjs'
+import {collection,collectionId} from '../../src/graphics/assets/collection.js'
 
 const dir=process.env.BRISA_CAPTURAS
 if(dir)await mkdir(dir,{recursive:true})
@@ -66,6 +67,28 @@ try{
      for(const id of ['tree.pine','tree.olive','tree.cypress','plant.shrub','plant.hedge','plant.grass']){
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id.startsWith('tree.')?2:id==='plant.hedge'?7:1)
+     }
+     for(const key of short?['banco_paseo','papelera','palmera','sombrilla_terraza','taxi']:Object.keys(collection)){
+       const id=collectionId(key),state=await inspect(id)
+       assert.equal(state.models.instances[id],1)
+       assert.equal(state.models.high,1)
+       if(key==='taxi'){
+         await page.click('#settings')
+         await page.locator('#turn').fill('26')
+         await page.locator('#spring').fill('-4')
+         await page.selectOption('#paint','blue')
+         await page.check('#brake')
+         await ready();await snap('chasis')
+         await page.click('#close')
+         await page.locator('#hour').fill('1280')
+         await ready();await snap('taxi-noche')
+       }
+       if(key==='banco_paseo'){
+         await page.click('#settings')
+         await page.selectOption('#reference','low')
+         await page.click('#close')
+         await ready();await snap('banco-low')
+       }
      }
      for(const id of short?['wood','brick','plaster']:Object.keys(surfaces))await inspect('surface.'+id)
      await page.click('#settings')

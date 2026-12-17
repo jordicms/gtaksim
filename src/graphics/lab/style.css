@@ -41,7 +41,7 @@ header{position:absolute;top:max(20px,env(safe-area-inset-top));left:var(--edge)
 #grip:before{content:"";position:absolute;inset:-70px -4px}
 #grip:hover{background:var(--sun)}
 #grip .icon{width:16px;height:20px}
-.flag{position:absolute;top:calc(50% - 14px);background:#072932df;color:var(--salt);padding:6px 10px;border-radius:8px;font-size:12px;box-shadow:0 3px 12px #11243326}
+.flag{position:absolute;top:calc(50% - 14px);background:#072932df;color:var(--salt);padding:6px 10px;border-radius:8px;font-size:12px;box-shadow:0 3px 12px #11243326;white-space:nowrap}
 .flag.before{right:33px}.flag.after{left:33px;color:var(--sun)}
 @media (min-height:570px){
  .studio #grip{top:76%}
@@ -88,10 +88,11 @@ input[type=range]{margin:0;accent-color:var(--sun);width:100%;cursor:pointer}
 .panelGroup input:checked{background:var(--turq)}
 .panelGroup input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;left:3px;top:3px;transition:transform .18s}
 .panelGroup input:checked:before{background:#104448;transform:translateX(15px)}
-#panel #tuning label{flex-wrap:wrap;margin-top:12px}
-#tuning output{color:var(--sun);font-weight:600}
+#panel #tuning label,#panel #collectionPanel label{flex-wrap:wrap;margin-top:12px}
+#panel output{color:var(--sun);font-weight:600}
+#collectionPanel{padding-bottom:10px}
 #tuning label:has(input[type=range]){row-gap:5px}
-#tuning select{background:#184851;border-radius:6px;padding:4px 8px}
+#panel select{background:#184851;border-radius:6px;padding:4px 8px}
 .plain{width:100%;border:1px solid var(--line);color:var(--turq);margin-top:7px;font-size:13px}
 #notice{position:absolute;bottom:142px;left:50%;transform:translateX(-50%);padding:9px 15px;max-width:90%;font-size:13px;border-radius:10px;background:var(--sea);text-align:center}
 #show{position:fixed;bottom:12px;right:12px;background:var(--sea);font-size:12px;padding:0 12px}

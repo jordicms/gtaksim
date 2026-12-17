@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
 
 export async function launch(){
  const executablePath=process.env.BRISA_CHROME
@@ -29,7 +30,10 @@ export async function serve(page,port=0){
    if(req.method!=='GET'||(!asset&&!home))return res.writeHead(404).end()
    try{
      const body=home?page:await readFile('web'+path)
-     res.writeHead(200,{'Content-Type':home?types.html:types[path.split('.').at(-1)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).end(body)
+     const gzip=path.endsWith('.glb')&&/\bgzip\b/.test(req.headers['accept-encoding']??'')
+     const headers={'Content-Type':home?types.html:types[path.split('.').at(-1)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
+     if(gzip)Object.assign(headers,{'Content-Encoding':'gzip',Vary:'Accept-Encoding'})
+     res.writeHead(200,headers).end(gzip?gzipSync(body,{level:9}):body)
    }catch{res.writeHead(404).end()}
  })
  await new Promise((ok,fail)=>server.once('error',fail).listen(port,'127.0.0.1',ok))

@@ -1,4 +1,5 @@
 import {Matrix4,Quaternion,Vector3,Euler} from 'three'
+import {collectionAssets} from './collection.js'
 
 const own={author:'Brisa',source:'scripts/graphics/models.mjs',license:'LicenseRef-Brisa-Original'}
 const legacy={author:'Brisa',source:'src/ y assets/ del juego',license:'LicenseRef-Brisa-Original'}
@@ -46,7 +47,7 @@ const entries=[
  definition('tree.palm','Palmera','palm',{'Palmera.Tronco':'Tronco','Palmera.Hoja':'Hoja'},
    {owner:'game',shape:'unchanged'},58,44,[2200,240000,270000,2],
    {bark:'wood',frond:'leaf'},[{id:'verde',tint:'#ffffff'},{id:'oliva',tint:'#ebb96c'}]),
- ...grove,...inactive
+ ...grove,...inactive,...collectionAssets()
 ]
 entries.find(d=>d.id==='tree.palm').vegetation=true
 
@@ -74,7 +75,7 @@ function validate(d){
    prior=lod.distance
  }
  if(prior){
-   if(!Object.keys(d.bindings??{}).length)fail('piezas')
+   if(!d.node&&!Object.keys(d.bindings??{}).length)fail('piezas')
    for(const k of ['triangles','downloadBytes','residentBytes','draws']){
      const min=k==='downloadBytes'&&d.lod[0].kind==='procedural'?0:1
      if(!Number.isSafeInteger(d.budget?.[k])||d.budget[k]<min)fail('presupuesto')

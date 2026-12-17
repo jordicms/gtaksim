@@ -64,6 +64,14 @@ El generador difiere el trabajo hasta el siguiente fotograma y comprueba la canc
 
 `facadeControl` amplía el punto de muestreo de `relief` conservando las derivadas, los ejes locales, el enmascarado de vidrio y letras y el enlace al atlas de carga tardía. En el revoco y el hormigón se puede mezclar otra muestra desplazada. No se duplica la junta del ladrillo o de la teja. `materials/shader.js` enlaza extensiones sin perder la clave ni el callback anterior. Cuando se actualice Three es necesario recompilar los shaders en el navegador.
 
+## Banco de vehículos y colección v2
+
+El catálogo mantiene dos índices independientes. Los nombres de geometría de Brisa identifican las piezas de la escena actual. Los identificadores `collection.*` apuntan a nodos completos de los derivados v2. El inspector fija la distancia y permite elegir la referencia cuando existe un modelo equivalente en el juego. La palmera de avenida sigue teniendo un tronco y veinte hojas con sus propias matrices.
+
+`collectionView` asigna la geometría de cada primitiva a un lote. Ordena el detalle por tamaño proyectado, conserva un margen para el LOD anterior y cuenta el precio completo de los modelos cercanos durante la transición. Los techos de 0, 58 000, 165 000 y 410 000 triángulos se refieren a detalle semirrealista en exposición. El nivel base, las pasadas de sombra y el entorno se contabilizan aparte. Si falla el LOD superior se intenta el bajo y después queda el recurso de reserva. El visor permite reintentar.
+
+`vehicleRig` calcula la batalla y la vía en los bujes originales. Da ángulos distintos a las dos ruedas delanteras mediante la geometría de Ackermann, hace rodar las cuatro según distancia y radio y desplaza verticalmente la caja hasta 6,5 cm. La dirección, altura, freno, luces, intermitentes y marcha atrás son pruebas visuales. La pintura es un color por instancia, las luces son emisivas y el parabrisas semirrealista usa un pase transparente. No hay fuerzas, daños, nuevos colisionadores, cámaras interiores ni cambios en el garaje. Una futura adaptación de +Z a −Z debe girar la raíz una sola vez y conservar las piezas móviles.
+
 ## Medición reproducible
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.

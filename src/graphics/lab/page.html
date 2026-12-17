@@ -51,6 +51,15 @@
   <div class="panelHead"><b>Ajustes gráficos</b><button id="close" aria-label="Cerrar ajustes">×</button></div>
   <div class="segments" role="group" aria-label="Perfil gráfico" id="profiles"></div>
   <p id="resolution"></p>
+  <div id="collectionPanel" hidden>
+   <label id="referenceLabel">Referencia<select id="reference"></select></label>
+   <p class="note" id="compareNote"></p>
+   <div id="vehicleControls" hidden>
+    <label>Carrocería<select id="paint"></select></label>
+    <label>Dirección <output id="turnValue"></output><input type="range" id="turn" min="-30" max="30" step="1" value="0"></label>
+    <label>Suspensión <output id="springValue"></output><input type="range" id="spring" min="-6" max="6" step=".5" value="0"></label>
+   </div>
+  </div>
   <div class="panelGroup" id="techniques"></div>
   <div id="tuning">
    <label>Exposición <output id="evValue"></output><input type="range" id="ev" min="0.82" max="1.25" step=".005" value="1.065"></label>

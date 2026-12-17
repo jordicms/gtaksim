@@ -90,6 +90,12 @@ El lote de 50 derivados ocupa 3 763 716 bytes, 2 075 025 al comprimir cada GLB c
 
 Se probaron visualmente seis recetas nuevas y el viento de las palmeras tanto en web como sin conexión. El pino y el olivo combinan curvas de v2 con ramillas propias y consumen 2900 y 3420 triángulos. El ciprés usa 2078, el arbusto con hierba 2088, el seto 884 y la muestra de hierba 1539. Los lotes de setos de Ferrandis provocaban 175 sustituciones en el primer encuadre de Alto a 1280 × 720. Con un máximo de 13 m, 66 píxeles y margen de sombra de 8 m bajaron a 17. Esta cifra cuenta instancias, no dibujos.
 
+## 9 · Inspector de Benicàssim v2
+
+Se recorrieron los 25 pares en el visor web y en el autónomo sin red con pantalla táctil emulada, junto a los nueve prototipos, 16 materiales, nueve escenarios y cuatro perfiles. No hubo errores de WebGL ni de cámara. En la mesa de inspección se fija el modelo cercano incluso en Eco para poder evaluar su forma. La selección por distancia se aplica en exteriores. Los 35 ensayos específicos de Node pasaron, incluidos los dos juegos de ruedas de cada coche y la recuperación tras una descarga fallida.
+
+En esta iteración el HTML web del laboratorio ocupa 7 658 227 bytes. Los modelos se sirven con gzip según demanda. El autónomo del laboratorio ocupa 14 943 138 bytes con las 50 variantes comprimidas y los tres GLB de prototipo. Ninguno se añade al juego distribuido.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

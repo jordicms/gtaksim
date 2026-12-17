@@ -80,6 +80,7 @@ async function start(){
  }
  function changed(){stats.reset()}
  function deactivate(p){
+   if(p.suspend){p.suspend();return}
    p.before(view.camera,canvas.height,{enabled:false});p.after()
  }
  const ui=controls(state,{
@@ -163,7 +164,8 @@ async function start(){
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
      matrices:[...view.camera.matrixWorld.elements],stats:stats.read(),models:active().stats(),
-     city,sectors:view.stream.stats(),materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
+     city,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
+     materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
  }
  requestAnimationFrame(frame)

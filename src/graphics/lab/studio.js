@@ -7,6 +7,9 @@ import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
 import {blades} from '../vegetation/grove.js'
 import {vegetation} from '../../botany.js'
+import {prototype} from '../assets/collection.js'
+import {collectionView,placement} from '../lod/collection.js'
+import {coastalEnvironment} from '../lighting/coastal.js'
 
 // A separate scene, sharing the renderer and the model cache. Furniture
 // here never goes through bindProp and cannot be hit in the street.
@@ -71,19 +74,41 @@ export function studio(props,store,materials,decorate,city){
      place(shape,pose);place(shape.userData.crown,pose)
    }
  }
- let width=1,height=1,distance=2,finish,selector
+ let width=1,height=1,distance=2,finish,selector,source
  const view=presentation(scene,store,{decorate})
+ const collection=collectionView(scene,store)
+ const environment=coastalEnvironment()
  function clear(){
+   collection.clear()
+   view.before(camera,1,{enabled:false});view.after()
    scene.remove(group)
+   group.visible=true
    group.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
    group.clear()
    for(const resource of own)resource.dispose()
    own.clear()
-   finish=selector=null
+   source=finish=selector=null
  }
  function mount(id){
    clear()
    if(!id)return
+   if(id.startsWith('collection.')){
+     const asset=catalog.get(id),key=asset.node
+     if(prototype[key])mount(prototype[key])
+     const sizes={
+       palmera:[8,4.62,20.2],pino:[10,5.1,21.8],olivo:[5,1.9,8.85],naranjo:[3.5,1.61,7.44],
+       adelfa:[2.7,1.27,5.5],banco_paseo:[2.16,.47,3.55],papelera:[1.05,.48,2.1],farola:[2.8,2.19,9.43],
+       banco_hormigon:[2.41,.29,3.58],mesa_terraza:[1.28,.39,1.88],silla_terraza:[1.15,.42,2],
+       sombrilla_terraza:[4.1,1.5,7.3],tumbona:[2.39,.45,3.46],sombrilla_playa:[3.2,1.38,6.43],
+       mesa_picnic:[2.85,.41,4.33]
+     }
+     source=asset;selector=id
+     ;[width,height,distance]=sizes[key]??[5.6,.89,key==='todoterreno'?9.4:7.94]
+     const reverse=asset.front.startsWith('+Z')
+     collection.set([placement(key,0,0,0,reverse?Math.PI:0)])
+     pedestal.scale.set(width*.68,1,width*.68)
+     return
+   }
    if(id.startsWith('surface.')){
      const key=id.split('.')[1],spec=surfaces[key]
      height=.82;width=2.86;distance=4.05
@@ -126,20 +151,36 @@ export function studio(props,store,materials,decorate,city){
    const {orbit,lift,zoom}=state
    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
    const radius=distance*zoom*Math.max(1,1.12/camera.aspect)
-   const theta=(finish?-.12:.51)+orbit,angle=T.MathUtils.clamp(.205+lift*.48,.02,1.42)
+   const vehicle=source?.group==='vehicle'
+   const theta=(finish ? -.12 : vehicle ? .82 : .51)+orbit,angle=T.MathUtils.clamp(.205+lift*.48,.02,1.42)
    camera.position.set(Math.sin(theta)*radius*Math.cos(angle),height+Math.sin(angle)*radius,-Math.cos(theta)*radius*Math.cos(angle))
    camera.lookAt(0,height,0)
    updateSky(sky,s.rhythm.h,s.rhythm.light,s.t)
    sunlight(sky,sun,fill,0,height,0)
    fill.intensity+=.19
    light.intensity=28*(1-s.rhythm.light)
+   scene.environment=state.flags.reflections?environment:null
+   scene.environmentIntensity=.12+.4*s.rhythm.light
    scene.background.copy(sky.skyEdge.value)
    scene.fog.color.copy(scene.background)
    for(const m of group.children)if(m.material?.userData.breeze)m.material.userData.breeze.value=s.t
    if(finish)for(const m of finish.meshes)m.mesh.material=enhanced&&state.flags.materials?m.enhanced:m.baseline
-   if(enhanced)view.before(camera,renderer.domElement.height,options)
-   try{renderer.render(scene,camera)}finally{view.after()}
+   const useCollection=source&&(enhanced||state.reference==='low')
+   group.visible=!useCollection
+   if(useCollection){
+     const q=state.flags
+     collection.before(camera,renderer.domElement.height,state.profile,{
+       force:enhanced?'real':'low',night:1-s.rhythm.light,clock:s.t,lights:q.lamps,
+       brake:q.brake,blink:q.blink,reverse:q.reverse,breeze:q.wind,trim:q.materials,
+       vehicle:{...state.vehicle,travel:s.t*2.85}
+     })
+     if(!collection.root.visible&&prototype[source.node])group.visible=true
+   }else if(enhanced||source&&state.reference==='prototype'){
+     materials.active.value=state.flags.materials
+     view.before(camera,renderer.domElement.height,options)
+   }
+   try{renderer.render(scene,camera)}finally{view.after();collection.after()}
    return camera
  }
- return {mount,render,view,get id(){return selector},clear}
+ return {mount,render,get view(){return source?collection:view},get id(){return selector},clear}
 }

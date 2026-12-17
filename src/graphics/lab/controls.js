@@ -2,6 +2,7 @@ import {profileIds} from '../quality/profiles.js'
 import {locations} from '../diagnostics/scenes.js'
 import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
+import {prototype,paintOptions} from '../assets/collection.js'
 import {hhmm} from '../../sim.js'
 
 export const $=id=>document.getElementById(id)
@@ -14,7 +15,8 @@ const flags=[
  ['bounce','Luz rebotada'],['haze','Perspectiva atmosférica'],
  ['shadows','Sombras solares'],['reflections','Reflejos locales'],
  ['lighting','Alumbrado intenso'],['ao','Oclusión ambiental'],['bloom','Brillo selectivo'],
- ['natural','Color neutro sin viñeta']
+ ['natural','Color neutro sin viñeta'],['lamps','Faros y pilotos'],['brake','Luz de freno'],
+ ['blink','Intermitentes al animar'],['reverse','Marcha atrás']
 ]
 export const activeAssets=catalog.list.filter(a=>a.bindings)
 export const mobile=matchMedia('(pointer:coarse)').matches
@@ -61,6 +63,9 @@ export function controls(state,actions){
    selector.append(el)
  }
  group('Recorridos de Benicàssim',locations)
+ for(const [key,name] of Object.entries({street:'Paseo',terrace:'Terraza',beach:'Playa',plant:'Jardín',vehicle:'Vehículos'})){
+   group('Benicàssim v2 · '+name,catalog.list.filter(a=>a.group===key).map(a=>[a.id,a.label]))
+ }
  group('Mobiliario',activeAssets.filter(a=>!a.vegetation).map(a=>[a.id,a.label]))
  group('Vegetación',activeAssets.filter(a=>a.vegetation).map(a=>[a.id,a.label]))
  group('Materiales',Object.values(surfaces).map(f=>['surface.'+f.id,f.label]))
@@ -118,7 +123,8 @@ export function controls(state,actions){
    for(const button of $('profiles').children)button.setAttribute('aria-pressed',button.dataset.id===id)
    $('quality').textContent=id.toUpperCase()
    const defaults={shadows:!!p.shadowSize,reflections:p.reflections,lighting:p.lighting,
-     ao:p.post.ao,bloom:p.post.bloom,bounce:true,haze:true,natural:true}
+     ao:p.post.ao,bloom:p.post.bloom,bounce:true,haze:true,natural:true,
+     brake:false,blink:false,reverse:false,lamps:true}
    for(const [key] of flags){
      const prior=state.flags[key]
      const value=defaults[key]??prior??true
@@ -160,17 +166,57 @@ export function controls(state,actions){
    $('variant').value=state.variants[asset.id]??asset.variants[0].id
  }
  $('variant').onchange=()=>{state.variants[state.id]=$('variant').value;actions.changed()}
+ function labels(){
+   const before=state.id.startsWith('collection.')?
+     ({prototype:'Prototipo',original:'Actual',low:'Low-poly'})[state.reference]:'Actual'
+   const after=state.id.startsWith('collection.')?'Semirrealista':'Propuesta'
+   state.labels=[before,after]
+   document.querySelector('.flag.before').textContent=before
+   document.querySelector('.flag.after').textContent=after
+   document.querySelector('[data-mode=original]').textContent=before
+   document.querySelector('[data-mode=enhanced]').textContent=after
+ }
+ $('reference').onchange=()=>{state.reference=$('reference').value;labels();actions.changed()}
+ for(const [value,name] of paintOptions)$('paint').append(new Option(name,value))
+ state.vehicle={}
+ function chassis(){
+   const [,,paint]=paintOptions.find(([value])=>value===$('paint').value)
+   state.vehicle={paint,steer:+$('turn').value*Math.PI/180,heave:+$('spring').value/100}
+   $('turnValue').value=$('turn').value+'°'
+   $('springValue').value=(+$('spring').value).toLocaleString('es-ES')+' cm'
+   actions.changed()
+ }
+ $('turn').oninput=$('spring').oninput=$('paint').onchange=chassis
+ chassis()
  function configure(){
    const asset=activeAssets.find(a=>a.id===state.id)
+   const source=state.id.startsWith('collection.')?catalog.get(state.id):null
+   const vehicle=source?.group==='vehicle'
+   $('collectionPanel').hidden=!source
+   $('vehicleControls').hidden=!vehicle
+   if(source){
+     const reference=$('reference')
+     reference.replaceChildren()
+     const compare=prototype[source.node]
+     if(compare)reference.append(new Option('Prototipo Brisa','prototype'),new Option('Brisa actual','original'))
+     reference.append(new Option('Low-poly v2','low'))
+     $('referenceLabel').hidden=!compare
+     state.reference=reference.value
+     $('compareNote').textContent=source.lod[0].budget.triangles.toLocaleString('es-ES')+' triángulos · '+
+       source.lod[0].budget.draws+' dibujos en semirrealista. '+(vehicle?'Reproduce para girar las ruedas.':'La propuesta muestra siempre el modelo cercano.')
+   }
+   labels()
    const surface=state.id.startsWith('surface.')?state.id.slice(8):null
-   const sample=!!(asset||surface)
-   const available=new Set(['shadows','materials'])
+   const sample=!!(asset||surface||source)
+   const available=new Set(['shadows','materials','reflections'])
    if(asset)available.add(asset.id.split('.')[1])
-   if(asset?.vegetation)available.add('wind')
+   if(asset?.vegetation||source?.vegetation)available.add('wind')
+   if(vehicle)for(const k of ['lamps','brake','reverse','blink'])available.add(k)
+   if(source?.node==='farola')available.add('lamps')
    if(state.id==='plant.shrub')available.add('grass')
    if(state.id==='plant.grass')available.delete('materials')
    if(surface==='plaster'||surface==='concrete')available.add('antiTile')
-   for(const [key] of flags)$(key).parentElement.hidden=sample&&!available.has(key)
+   for(const [key] of flags)$(key).parentElement.hidden=sample?!available.has(key):['lamps','brake','reverse','blink'].includes(key)
    $('panel').scrollTop=0
    $('assetsInfo').hidden=!!surface
    surfaceTools(surface,actions)
@@ -180,7 +226,7 @@ export function controls(state,actions){
    selector.value=id
    const location=locations.some(([value])=>id===value)
    const sample=id.startsWith('surface.')
-   $('category').textContent=location?'Benicàssim':sample?'Material':'Modelo'
+   $('category').textContent=location?'Benicàssim':sample?'Material':id.startsWith('collection.')?'Benicàssim v2':'Modelo'
    $('pad').hidden=!mobile||!location
    state.id=id;state.orbit=0;state.lift=0;state.zoom=1
    document.body.classList.toggle('studio',!location)
@@ -199,6 +245,7 @@ export function controls(state,actions){
  $('reset').onclick=()=>{
    state.flags={};state.variants={}
    $('ev').value=1.065;$('ev').oninput()
+   $('turn').value=$('spring').value=0;$('paint').value='original';chassis()
    actions.materials.reset()
    changeProfile(state.profile.id);configure();split(50)
  }
