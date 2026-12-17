@@ -32,6 +32,12 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 
 Cada `acquire(url,{signal,budget})` de `modelStore` devuelve un préstamo con `release()` idempotente. El último consumidor puede abortar una descarga. Si el decodificador ya trabaja, se descarta y libera el resultado tardío. Geometrías, materiales y texturas pertenecen al almacén, que expulsa primero los recursos inactivos menos usados. Un ejemplar puede retirarse antes del préstamo con `dispose()`. El límite de caché no interrumpe objetos activos. Los topes por ficha sí rechazan modelos individuales excesivos. El presupuesto de transferencia comprueba el archivo principal. Los recursos externos de un glTF con dependencias requieren control adicional en la entrega. Para la ciudad se prefieren GLB autocontenidos.
 
+## Presentación de las instancias
+
+`presentation` observa los lotes existentes y los hijos de los sectores que se van incorporando a la escena. El índice incluye los límites completos y margen para el desplazamiento del mobiliario. Cada pase se delimita con `before` y `after` en un bloque try/finally. Mientras la carga está pendiente, falta un recurso o se desactiva la técnica se conserva el original. Solo se oculta un lote durante la presentación que tenga sustituciones válidas. Aun entonces se leen las matrices del lote del juego. Al salir del sector se retiran los vínculos.
+
+El límite de sustitución combina distancia de ficha, diámetro físico proyectado por el FOV y la altura del búfer, calidad, velocidad y vuelo. Se anticipa la consulta hasta 76 m al conducir o 180 al volar. La franja del 78 al 100 % del límite usa coberturas complementarias en pantalla y en el mapa de sombras. Las instancias restantes del lote siguen usando el material original. Las nuevas se agrupan por primitiva, con búferes de capacidad creciente. El atributo de mezcla se mantiene fuera de las geometrías originales. Los shaders se componen con clave propia y conservando el callback anterior.
+
 ## Medición reproducible
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.

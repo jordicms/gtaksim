@@ -35,6 +35,12 @@ Hay una sola apertura por combinación, en un mismo proceso de Chrome. Influyen 
 
 El catálogo valida 23 identificadores. Banco, papelera y palmera tienen [modelos, autoría y receta](assets/graphics/README.md), presupuestos y alternativas. Las otras veinte entradas describen familias actuales y conservan sus dibujos. No representan veinte migraciones. Los tres archivos suman 599 748 bytes antes de comprimir. Las pruebas de dimensiones miden menos de 3 mm de diferencia en los extremos del mobiliario, sin alterar sus transformaciones.
 
+## 3 · Carga y primera sustitución
+
+- Se han probado la jerarquía, los dos materiales, normales y tangentes, transparencia, pesos, dos huesos, morph y clip de una escena de prueba. Dos actores animan sus huesos de forma independiente y comparten la geometría. Una baja durante la decodificación no resucita un modelo. El caché se prueba con cancelaciones y presupuesto cero.
+- Las pruebas de `presentation` montan los lotes de Litoral y una palmera con el generador real. Las matrices coinciden, incluida la escala no uniforme. Con un impacto a 30 m/s el banco produce siete piezas y la papelera se vuelca. Tras descargar y recrear el grupo mantiene la pose hasta el reinicio. El mismo archivo sustituye un tronco y 20 hojas, sin tocar el registro de colisiones.
+- El índice usa celdas de 180 m. Los grupos que atraviesan bordes se contabilizan una vez. Se comprueban previsión por velocidad y dirección, pérdida de red, reintento, umbral en píxeles y la franja donde conviven los niveles.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
