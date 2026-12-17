@@ -40,7 +40,7 @@ async function candidate(){
       <small style="flex:1 1 124px;text-align:center;color:#b9dcd9;font-size:13px">Pulsa Y para comparar</small>
     </div>
     <div id="clarity" hidden>`)
-   html=change(html,'<main id="hud">','<main id="hud"><output id="reviewNotice" hidden role="status" style="position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#072e37ed;color:#fff4d5;padding:9px 16px;border-radius:12px;white-space:nowrap;pointer-events:none;z-index:4"></output>')
+   html=change(html,'<main id="hud">','<main id="hud"><div id="reviewNotice" hidden role="status" style="position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#072e37ed;color:#fff4d5;padding:9px 16px;border-radius:12px;white-space:nowrap;pointer-events:none;z-index:4"></div>')
    html+='\n<!--\n'+license+'\n-->\n'
    await writeFile(to,html)
    console.log(to,Buffer.byteLength(html),'bytes · incremento',Buffer.byteLength(html)-Buffer.byteLength(before))

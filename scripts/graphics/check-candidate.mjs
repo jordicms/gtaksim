@@ -33,9 +33,13 @@ try{
    await page.context().setOffline(touch)
    const url=touch?pathToFileURL(name):new URL(name,server.url)
    url.searchParams.set('vista','heliopolis')
+   url.searchParams.set('fps','')
    if(touch)url.searchParams.set('graficos','actual')
    await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
    await page.locator('#load').waitFor({state:'hidden',timeout:90000})
+   // scripts/navegador.mjs reads the game's performance output by tag.
+   assert.equal(await page.evaluate(()=>document.querySelector('output')?.id),'perf')
+   await page.waitForFunction(()=>/\b0 pendientes/.test(document.querySelector('output').textContent))
    const shot=async label=>{if(dir)await page.screenshot({path:join(dir,tag+'-'+label+'.png')})}
    const click=selector=>touch?page.tap(selector):page.click(selector)
    async function state(on){
