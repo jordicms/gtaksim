@@ -42,12 +42,45 @@ function access(surface,frame,top,key,far){
 // Use the four actual corners, including on cadastral volumes whose
 // eaves have been split into multiple edges. Coarse and near meshes
 // keep the same ridge. Only the near mesh carries the narrow fascia.
+// Lay framed panels directly on one pitch between its eaves and
+// ridge. The smaller worker mesh retains the same rows as dark strips.
+function solarPitch(surface,left,right,peakA,peakB,[,columns,rows],far){
+ const mix=(p,q,u)=>p.map((x,i)=>x+(q[i]-x)*u)
+ function at(u,v,h){
+   const p=mix(mix(left,right,u),mix(peakA,peakB,u),v)
+   p[1]+=h
+   return p
+ }
+ function sheet(x,z,w,d,h,col){
+   const a=at(x,z,h),b=at(x+w,z,h),c=at(x+w,z+d,h),e=at(x,z+d,h)
+   surface.quad(a,b,c,e,col,0,0)
+ }
+ const w=.842/columns,d=.802/rows
+ for(let j=0;j<rows;j++){
+   const z=.104+j*d
+   if(far){
+     sheet(.079,z,.842,d*.94,.118,'#33405a')
+     continue
+   }
+   sheet(.079,z,.842,d*.971,.074,'#acb8c2')
+   for(let i=0;i<columns;i++){
+     const x=.079+w*(i+.022)
+     sheet(x,z+d*.036,w*.957,d*.899,.102,i%4?'#263c57':'#324563')
+     sheet(x,z+d*.472,w*.957,d*.019,.119,'#6e8192')
+   }
+ }
+}
 function gabled(surface,p,top,tri,{gable,body,roof},far){
  const [a,b,c,d,lift]=gable
  const peak=(i,j)=>[(p[i][0]+p[j][0])/2,top+lift,(p[i][1]+p[j][1])/2]
  const u=peak(a,b),v=peak(c,d)
  const e=at(p[a],top),f=at(p[b],top),g=at(p[c],top),h=at(p[d],top)
  tri(e,u,v);tri(e,v,h);tri(f,g,v);tri(f,v,u)
+ const panels=gable[5]
+ if(panels){
+   const left=panels[0]===1
+   solarPitch(surface,left?e:f,left?h:g,u,v,panels,far)
+ }
  for(const [x,y,t] of [[e,f,u],[g,h,v]]){
    surface.tri(x,t,y,body,zero)
    if(far)continue

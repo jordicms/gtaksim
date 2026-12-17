@@ -163,6 +163,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.ocioGuests=inland?.town?.ocio?.guests
  s.parque=inland?.town?.parque
  s.sala=inland?.town?.sala
+ s.miradorGuests=inland?.town?.miradores?.guests
  s.kartGuests=inland?.town?.kart?.guests
  s.patioGuests=inland?.town?.gual?.guests
  s.poolGuests=inland?.town?.aquatic?.guests

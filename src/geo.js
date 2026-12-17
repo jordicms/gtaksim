@@ -1,3 +1,4 @@
+import {innLevel} from './bancales.js'
 import {desertProfile} from './desert.js'
 import {suspended,openCourt,groundFoot,serraWings} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
@@ -169,8 +170,6 @@ export function elevation(map){
  // the correction to zero well before the lower switchbacks and the CV-147.
  const peak=map.sites?.[21]?.[1]
  const lift=peak&&map.sites[21][0]==='el Bartolo'?730-surface(...peak):0
- // La malla de 50 m diluye el bancal de la piscina del Azahar. Conservar
- // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
  // Aquarama's terraces follow the pools even in the raw elevation
@@ -181,8 +180,10 @@ export function elevation(map){
  const frares=map.pools?.some(p=>p[0][0]===-779.6&&p[0][1]===883.2)
  const poolCourts=map.roads?.some(r=>r.id===297971729)
  const montecasim=map.roads?.some(r=>r.id===297971759)
+ // La malla de 50 m diluye el bancal de la piscina del Azahar. Conservar
+ // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
- return desertProfile(map.roads||[],(x,z)=>{
+ const mountain=desertProfile(map.roads||[],(x,z)=>{
    let h=surface(x,z)
    if(lift&&x< -4880&&z<160){
      const u=clamp(1-Math.hypot(x-peak[0],z-peak[1])/440,0,1)
@@ -249,4 +250,5 @@ export function elevation(map){
    const t=Math.max(0,1-gap/28)
    return value+(6.51-value)*t*t*(3-2*t)
  })
+ return innLevel(map.roads||[],mountain)
 }

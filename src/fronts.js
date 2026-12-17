@@ -188,7 +188,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      const offset=front.galleryDepth??(front.gallery.length===1?.434:.065)
      for(let i=0;i<n;i++){
        const local=(u,y,z)=>point((u+i)/n,y,z)
-       upperPanel(retail,local,front.gallery[Math.min(floor,front.gallery.length)-1],y,h,front.stores[0].count,offset)
+       upperPanel(retail,local,front.gallery[Math.min(floor,front.gallery.length)-1],y,h,front.galleryCount??front.stores[0].count,offset)
      }
      continue
    }
@@ -295,6 +295,7 @@ export function joinery(writer,front,a,b,base,h){
  const dx=(b[0]-a[0])/length*side,dz=(b[1]-a[1])/length*side
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
+ if(front.galleryCount)return
  if(front.shutters)return garageTrim(slab,front,length,base,h/levels,bays)
  if(front.module?.type==='screens')return screenTrim(slab,front,length,h)
  if(front.module)return homeTrim(slab,front,length,base,h,upper)

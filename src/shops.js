@@ -51,6 +51,14 @@ export function retailBlocks(map,solid,labels=[]){
      if(style.id==='caravanas-tauro')face.way=224867479
      if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
    }
+   if(['desierto-de-las-palmas','bruno','el-refugio'].includes(style.id)){
+     face.nonResidential=true
+     face.curb=0
+     if(bi===3455||bi===3485){
+       face.gallery=[artwork.indexOf(bi===3455?'bruno-planta':'palmes-planta')]
+       face.galleryDepth=.06
+     }
+   }
    if(style.id==='aquarama'){
      face.nonResidential=true
      face.curb=0
@@ -196,7 +204,32 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='aquarama'){
+   if(row.id==='desierto-de-las-palmas'){
+     for(const i of [2,4,8])wing(3477,i,'palmes-lado')
+     for(const i of [3,5,6,7,11])wing(3477,i,'palmes-comedor')
+     for(const i of [0,1,2,3])wing(3478,i,'palmes-comedor')
+     for(const i of [0,3])wing(3485,i,'palmes-piedra')
+   }else if(row.id==='bruno'){
+     for(const i of [0,2])wing(3449,i,'bruno-ventanal')
+     for(const i of [0,1])wing(3450,i,'bruno-ventanal')
+     for(const i of [2,3,4])wing(3452,i,'bruno-comedor')
+     for(const i of [2,5])wing(3455,i,'bruno-lateral')
+     const [,,,lo,hi]=row.wall
+     infill('bruno-ventanal',0,lo)
+     infill('bruno-ventanal',hi)
+     // The veranda conceals the ground floor of the dining room.
+     // Keep the high sign on the recessed front instead of putting
+     // a second entrance through the veranda.
+     const upper=fronts.get(buildings[3455])
+     upper[0]={kind:'lane',style:'local',side:-1,reach:.197,seed:3455,nonResidential:true,
+       gallery:[artwork.indexOf('bruno-letras')],galleryCount:style.count,galleryDepth:.053}
+   }else if(row.id==='el-refugio'){
+     for(const i of [5,6,7,8,9,10,14,16])wing(3376,i,'refugi-ventana')
+     wing(3376,15,'refugi-lateral')
+     for(const i of [11,13])wing(3376,i,'refugi-canto',undefined,.095)
+     for(const i of [0,3,5])wing(3375,i,'refugi-almacen')
+     wing(3375,4,'refugi-lateral')
+   }else if(row.id==='aquarama'){
      // The 37 m wings turn away from the ticket counter. The kiosks
      // share the park's address and face inwards, towards the pools.
      const vendors=(bi,i,panels)=>{

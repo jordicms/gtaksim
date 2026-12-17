@@ -222,10 +222,16 @@ const salaStyles={
 const parqueStyles={
  'aquarama':['piscina','none','caps','white'],
 }
-export const centreShops=[...Object.keys(parqueStyles),...Object.keys(salaStyles),...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const miradorStyles={
+ 'desierto-de-las-palmas':['marfil','none','serif','white'],
+ 'bruno':['marfil','none','serif','white'],
+ 'el-refugio':['cafe','none','serif','stone'],
+}
+export const centreShops=[...Object.keys(miradorStyles),...Object.keys(parqueStyles),...Object.keys(salaStyles),...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'palmes-planta':'desierto-de-las-palmas','bruno-letras':'bruno','bruno-planta':'bruno',
  'buddha-mural':'buddha-benicassim','buddha-alto':'buddha-benicassim',
  'karts-cafe':'benikarts','karts-taller':'benikarts','karts-bar':'benikarts','karts-ojo':'benikarts',
  'kristal-piso':'kristal-bolera','kristal-esquina':'kristal-bolera','kristal-lateral':'kristal-bolera',
@@ -245,6 +251,17 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'palmes-lado':'desierto-de-las-palmas',
+ 'palmes-comedor':'desierto-de-las-palmas',
+ 'palmes-piedra':'desierto-de-las-palmas',
+ 'bruno-ventanal':'bruno',
+ 'bruno-comedor':'bruno',
+ 'bruno-lateral':'bruno',
+ 'refugi-canto':'el-refugio',
+ 'refugi-ventana':'el-refugio',
+ 'refugi-lateral':'el-refugio',
+ 'refugi-almacen':'el-refugio',
+
  'agua-piedra':'aquarama',
  'agua-helado':'aquarama',
  'agua-lockers':'aquarama',
@@ -643,6 +660,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...miradorStyles,
  ...parqueStyles,
  ...salaStyles,
  ...kartStyles,
@@ -858,9 +876,6 @@ const tailored={
  'saona':['marfil','linen','thin'],
  'habanero':['botella','stripe','serif'],
  'botavara':['azulejo','linen','serif','white'],
- 'bruno':['marfil','none','serif','white'],
- 'desierto-de-las-palmas':['marfil','none','serif'],
- 'el-refugio':['cafe','none','serif'],
  'pizzeria-san-luis':['negro','none','caps','white'],
  'bora-bora':['arena','none','script','white'],
  '2000':['arena','none','serif','white'], 'alemi':['arena','none','script','white'],

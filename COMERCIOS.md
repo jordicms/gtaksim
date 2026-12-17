@@ -14,30 +14,27 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**543 fachadas dibujadas a medida** de 548 locales con pared. Quedan 5 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**546 fachadas dibujadas a medida** de 548 locales con pared. Quedan 2 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| CV-147 | 1 | 0 | 1 | 0 |
-| Camí de les Palmes | 1 | 0 | 1 | 0 |
-| Desert de les Palmes | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
-| Resto del mapa | 341 | 339 | 0 | 2 |
-| **Total del mapa** | 550 | 543 | 5 | 2 |
+| Bayer | 23 | 23 | 0 | 0 |
+| Els Dolors | 17 | 17 | 0 | 0 |
+| Av. de Barcelona | 14 | 14 | 0 | 0 |
+| Resto del mapa | 290 | 288 | 0 | 2 |
+| **Total del mapa** | 550 | 546 | 2 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| CV-147 | 1 | 0 | 1 | 0 |
-| Camí de les Palmes | 1 | 0 | 1 | 0 |
-| Desert de les Palmes | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
@@ -98,12 +95,15 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Av. de l’Albereda | 1 | 1 | 0 | 0 |
 | Azahar | 1 | 1 | 0 | 0 |
 | Bailén | 1 | 1 | 0 | 0 |
+| CV-147 | 1 | 1 | 0 | 0 |
+| Camí de les Palmes | 1 | 1 | 0 | 0 |
 | Carles Sarthou Carrere | 1 | 1 | 0 | 0 |
 | Carretera Nacional | 1 | 1 | 0 | 0 |
 | Clot | 1 | 1 | 0 | 0 |
 | Concejal Juan Bonet Tàrrega | 1 | 1 | 0 | 0 |
 | Correus | 1 | 1 | 0 | 0 |
 | De la Sardana | 1 | 1 | 0 | 0 |
+| Desert de les Palmes | 1 | 1 | 0 | 0 |
 | Estadi | 1 | 1 | 0 | 0 |
 | La Pedrera | 1 | 1 | 0 | 0 |
 | Les Barraques | 1 | 1 | 0 | 0 |
@@ -119,6 +119,13 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Las tres terrazas del Desert
+
+- **Desierto de las Palmas.** La web del [Restaurante Desierto de las Palmas](https://desiertodelaspalmasbenicasim.es/el-restaurante/) describe los dos espacios al aire libre. Se han contrastado las fotos de [entrada y terrazas del Desierto](https://www.google.com/maps/search/?api=1&query=Restaurante+Desierto+de+las+Palmas+Benic%C3%A0ssim), con toldo de letras oscuras y piedra irregular delante del acceso, y la vista de [explanada y mirador](https://www.google.com/maps/@?api=1&map_action=map&center=40.0745702,0.0309461&zoom=20&basemap=satellite). La vista de calle 898 termina antes del aparcamiento. En el juego se puede subir con el coche y acercarse al mirador a pie.
+- **Bruno.** La dirección de [Restaurante Bruno](https://restaurantebruno.es/es/contacto) en la CV-147, las vistas 899 a 904 y la vista de [los dos accesos](https://www.google.com/maps/@?api=1&map_action=map&center=40.0675197,0.0217625&zoom=19&basemap=satellite) permiten situar el comedor bajo la carretera. Las fotografías de la [terraza de Bruno](https://www.google.com/maps/search/?api=1&query=Restaurante+Bruno+Desert+de+les+Palmes+Benic%C3%A0ssim) muestran los cactus, los parasoles y la barandilla orientada hacia el mar.
+- **El Refugio.** El patio se abre a la Avinguda de les Palmes, frente al paso de cebra. Las vistas 905 a 909 muestran el frontón, la escalera entre jarrones, el murete de piedra y la cubierta de lona del lado norte. Se han aproximado las tres hileras de paneles solares que se ven sobre [la cubierta de El Refugio](https://www.google.com/maps/@?api=1&map_action=map&center=40.046862,0.023089&zoom=20&basemap=satellite).
+- El relieve de cada terraza enlaza con la ladera del mapa. La pendiente de los accesos, el mobiliario y la posición de cada mesa son interpretaciones del juego.
 
 ### Aquarama
 
@@ -1272,6 +1279,18 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [895 · Aquarama · atención al cliente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=105&fov=84&pitch=4) | noviembre de 2024 | Tres mástiles, barandilla negra, adelfas rojas y taquilla bajo el primer tramo de galería. |
 | [896 · Aquarama · aparcamiento sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=114&fov=80&pitch=5) | noviembre de 2024 | Plazas azules junto al cuerpo de ladrillo bajo y árboles entre las filas. |
 | [897 · Aquarama · vista de la torre](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=152.86&fov=80&pitch=18.99) | noviembre de 2024 | Estructura blanca y azul, coronación amarilla sobre la línea de palmeras y pabellones bajos. |
+| [898 · Desierto de las Palmas · la cancela](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.074573,0.0296814&heading=104.32&fov=75) | noviembre de 2024 | Reja verde con barrotes blancos, señal roja, farol negro y pinos altos al final del tramo con imágenes. |
+| [899 · Bruno · el comedor sobre la ladera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=135&fov=82&pitch=2) | noviembre de 2024 | Tejado de teja roja a dos aguas, frente rosado con ventanas blancas y letras por encima del porche. El mar queda al fondo. |
+| [900 · Bruno · cañizo y pinar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=98.93&fov=82&pitch=-6.43) | noviembre de 2024 | Valla de cañizo detrás de una barandilla blanca, farola curva, azotea baja y alero corrido. |
+| [901 · Bruno · puerta del pinar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=44.7&fov=82&pitch=-6.43) | noviembre de 2024 | Barrotes blancos en el paso estrecho y muros de piedra que dejan un alcorque en el arcén. |
+| [902 · Bruno · hacia la curva](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=193.97&fov=82&pitch=-8.49) | noviembre de 2024 | Los montantes de la valla blanca siguen la pendiente hasta el guardarraíl. La puerta ancha queda antes del giro. |
+| [903 · Bruno · el acceso de coches](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0673443,0.0213926&heading=179.69&fov=75&pitch=-8.49) | noviembre de 2024 | Cancela de barras blancas, zócalo azul, blanco y rojo y pilares de piedra. Hay una flecha de curva a la derecha. |
+| [904 · Bruno · el farol blanco](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0673443,0.0213926&heading=139.08&fov=75&pitch=-9.28) | noviembre de 2024 | Remate en farol de sombrerete blanco sobre la piedra, detalles de forja en las rejas y una valla alta de caña. |
+| [905 · El Refugio · puerta del patio](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=248.8&fov=90&pitch=-5.55) | noviembre de 2024 | Cancela negra abierta, escalones bajos, dos jarrones blancos y bandera ante el frontón con letras azules. |
+| [906 · El Refugio · el comedor cubierto](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=291&fov=90&pitch=4) | noviembre de 2024 | Lona beige curva con faldón festoneado, postes blancos, sillas claras y murete de piedra con celosía blanca. |
+| [907 · El Refugio · el patio de los árboles](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=210.92&fov=85&pitch=-1.95) | noviembre de 2024 | Dos árboles dan sombra a las mesas, maceteros y bancos al lado de la terraza abierta. |
+| [908 · El Refugio · enfrente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=87.76&fov=85&pitch=-8.32) | noviembre de 2024 | Cruce de peatones, adelfas y cancela junto a la entrada al camino. |
+| [909 · El Refugio · la curva](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=145.6&fov=85&pitch=-8.32) | noviembre de 2024 | La acera, la farola y el poste de hormigón siguen la parcela hacia el tramo de chalés. |
 
 ## Comer
 
@@ -1294,7 +1313,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora) | Bar y tapas | Av. Ferrandis Salvador, 194 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bora-bora/) · [OSM](https://www.openstreetmap.org/node/10880951923) · [Vista 120](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0290209,0.0448536&heading=285&fov=88) · [Vista 121](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.029108,0.044888&heading=309&fov=82) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Bora%20Bora%20Ferrandis%20Salvador%20194%20Benic%C3%A0ssim) |
 | [Botavara Escuela de Vela](https://jordicms.github.io/gtaksim/index.html?vista=local-botavara) | Cafetería | Av. Ferrandis Salvador, 49 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/botavara-escuela-de-vela/) · [Ubicación en la playa](https://www.google.com/maps/search/?api=1&query=Botavara+Escuela+de+Vela+Benic%C3%A0ssim) · [Vista 32](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0452533,0.063338&heading=119&fov=108) |
 | [Braseria Casa Celia](https://jordicms.github.io/gtaksim/index.html?vista=local-casa-celia) | Restaurante | Leopoldo Querol, 53 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/braseria-casa-celia/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Braser%C3%ADa%20Casa%20Celia%20Benic%C3%A0ssim) · [Casa Celia](https://es.restaurantguru.com/Braseria-Casa-Celia-Benicassim) · [Vista 77](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0518892,0.0606256&heading=159&fov=85) |
-| [Bruno Restaurant](https://jordicms.github.io/gtaksim/index.html?vista=local-bruno) | Restaurante | CV-147, km 7 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bruno-restaurant/) · [OSM](https://www.openstreetmap.org/node/4483953316) · [Vista 21](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675197,0.0217625&heading=140&fov=110) |
+| [Bruno Restaurant](https://jordicms.github.io/gtaksim/index.html?vista=local-bruno) | Restaurante | CV-147, km 7 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bruno-restaurant/) · [OSM](https://www.openstreetmap.org/node/4483953316) · [Vista 21](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675197,0.0217625&heading=140&fov=110) · [Vista 899](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=135&fov=82&pitch=2) · [Vista 900](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=98.93&fov=82&pitch=-6.43) · [Vista 901](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=44.7&fov=82&pitch=-6.43) · [Vista 902](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0675914,0.0215551&heading=193.97&fov=82&pitch=-8.49) · [Vista 903](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0673443,0.0213926&heading=179.69&fov=75&pitch=-8.49) · [Vista 904](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0673443,0.0213926&heading=139.08&fov=75&pitch=-9.28) · [Restaurante Bruno](https://restaurantebruno.es/es/contacto) · [los dos accesos](https://www.google.com/maps/@?api=1&map_action=map&center=40.0675197,0.0217625&zoom=19&basemap=satellite) · [terraza de Bruno](https://www.google.com/maps/search/?api=1&query=Restaurante+Bruno+Desert+de+les+Palmes+Benic%C3%A0ssim) |
 | [Burger King](https://jordicms.github.io/gtaksim/index.html?vista=local-burger-king) | Restaurante | Av. Barcelona, 21 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/burger-king/) · [OSM](https://www.openstreetmap.org/way/530853966) · [Vista 281](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0571297,0.0689982&heading=47&fov=80) · [Vista 290](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565938,0.0692839&heading=355&fov=77) · [Vista 291](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0566374,0.0698747&heading=355&fov=77) |
 | [Café Bar Koppo](https://jordicms.github.io/gtaksim/index.html?vista=local-koppo) | Bar y tapas | Secretari Chornet, 15 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/cafe-bar-koppo/) · [Vista 479](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537471,0.0626746&heading=54&fov=90) · [Vista 480](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537471,0.0626746&heading=97.95&fov=90&pitch=-18.5) · [Vista 481](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0536719,0.0627451&heading=20.08&fov=75&pitch=-6.58) |
 | [Café Rebeca](https://jordicms.github.io/gtaksim/index.html?vista=local-cafe-rebeca) | Restaurante | Albéniz, 14 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/cafeteria-rebeca/) · [OSM](https://www.openstreetmap.org/node/10779178106) · [Vista 539](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0516077,0.060438&heading=232&fov=90&pitch=-4) · [Vista 540](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0516077,0.060438&heading=273.84&fov=90&pitch=-7.83) · [Vista 541](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0516077,0.060438&heading=188.5&fov=90&pitch=-7.23) |
@@ -1413,8 +1432,8 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Restaurante Casa Juan](https://jordicms.github.io/gtaksim/index.html?vista=local-casa-juan) | Restaurante | Cristóbal Colón, 3 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-casa-juan/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Casa%20Juan%20restaurante%20Benic%C3%A0ssim) · [Vista 62](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0529688,0.0608441&heading=126&fov=87) · [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=54) |
 | [Restaurante Chino Hung](https://jordicms.github.io/gtaksim/index.html?vista=local-chino-hung) | Restaurante | Av. Castelló, 31 | Revisada | [Turismo de Castellón](https://www.turismodecastellon.com/es/informacion-practica/restaurantes) · [Vista 423](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0526587,0.0595717&heading=152&fov=75) |
 | [Restaurante de Intelier Orange](https://jordicms.github.io/gtaksim/index.html?vista=local-intelier-orange) | Restaurante | Gimeno Tomás, 9 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-hotel-orange/) · [Alojamiento](https://turismo.benicassim.es/lugar/hotel-intur-orange/) · [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2026/04/GUIA_Benicassim_2025_ES_web.pdf#page=18) · [Vista 178](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0409596,0.0507171&heading=228&fov=86) · [Vista 179](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0412128,0.0505767&heading=254&fov=76) · [Restaurante del Orange](https://www.intelier.com/hotel-intelier-orange-benicasim/restaurante/) |
-| [Restaurante Desierto de Las Palmas](https://jordicms.github.io/gtaksim/index.html?vista=local-desierto-de-las-palmas) | Restaurante | Desert de les Palmes | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-desierto-de-las-palmas/) · [OSM](https://www.openstreetmap.org/way/25913118) |
-| [Restaurante el Refugio](https://jordicms.github.io/gtaksim/index.html?vista=local-el-refugio) | Restaurante | Camí de les Palmes | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-el-refugio/) · [OSM](https://www.openstreetmap.org/way/451570877) |
+| [Restaurante Desierto de las Palmas](https://jordicms.github.io/gtaksim/index.html?vista=local-desierto-de-las-palmas) | Restaurante | Desert de les Palmes | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-desierto-de-las-palmas/) · [OSM](https://www.openstreetmap.org/way/25913118) · [Vista 898](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.074573,0.0296814&heading=104.32&fov=75) · [Restaurante Desierto de las Palmas](https://desiertodelaspalmasbenicasim.es/el-restaurante/) · [explanada y mirador](https://www.google.com/maps/@?api=1&map_action=map&center=40.0745702,0.0309461&zoom=20&basemap=satellite) · [entrada y terrazas del Desierto](https://www.google.com/maps/search/?api=1&query=Restaurante+Desierto+de+las+Palmas+Benic%C3%A0ssim) |
+| [Restaurante el Refugio](https://jordicms.github.io/gtaksim/index.html?vista=local-el-refugio) | Restaurante | Camí de les Palmes | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-el-refugio/) · [OSM](https://www.openstreetmap.org/way/451570877) · [Vista 905](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=248.8&fov=90&pitch=-5.55) · [Vista 906](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=291&fov=90&pitch=4) · [Vista 907](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=210.92&fov=85&pitch=-1.95) · [Vista 908](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=87.76&fov=85&pitch=-8.32) · [Vista 909](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=145.6&fov=85&pitch=-8.32) · [la cubierta de El Refugio](https://www.google.com/maps/@?api=1&map_action=map&center=40.046862,0.023089&zoom=20&basemap=satellite) |
 | [Restaurante Japonés Asoko](https://jordicms.github.io/gtaksim/index.html?vista=local-asoko) | Restaurante | Sant Tomàs, 41 | OSM | [Restauración](https://turismo.benicassim.es/lugar/restaurante-japones-asoko/) · [OSM](https://www.openstreetmap.org/node/4972615583) · [Vista 51](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0546713,0.0629943&heading=324&fov=90) |
 | [Restaurante Jimena Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-jimena) | Restaurante | Paseo Bernat Artola, 4 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-jotas-vistamar/) · [Villa Dávalos](https://todobenicassim.com/villa-davalos-recobra-su-esplendor-con-la-apertura-de-jimena-en-benicassim/) · [Vista 237](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0517073,0.0751176&heading=317&fov=80) · [Vista 238](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0517073,0.0751176&heading=167&fov=80) |
 | [Restaurante La Llar](https://jordicms.github.io/gtaksim/index.html?vista=local-la-llar) | Restaurante | Sta. Àgueda, 9 | Portal | [Restauración](https://turismo.benicassim.es/lugar/restaurante-la-llar/) · [OSM](https://www.openstreetmap.org/node/4078511421) · [Vista 105](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0569327,0.0658244&heading=179.96&fov=75) |

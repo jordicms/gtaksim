@@ -4,10 +4,10 @@ import {seatingDepth} from './shopStands.js'
 // the same streamed instance packet as the frames and retractable shades.
 export function terrace(store,block,{width,h,height}){
  const {id,corner,seed,tables=[],palette:[back,,accent]}=store
- if(corner)return
+ if(corner||id==='desierto-de-las-palmas'||id==='bruno'||id==='el-refugio')return
  const slate='#30373b',cream='#eee1cb',white='#fffcf0',metal='#727776',wood='#94623d'
  const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
- const timber=id==='la-manduca'||id==='meson-estafeta'||id==='bruno'
+ const timber=id==='la-manduca'||id==='meson-estafeta'
  const bistro=store.trade==='helados'||store.trade==='cafe'
  const casino=id==='nou-casino'
  const cafe=id==='cafe-rebeca'||id==='la-corretgera'||casino
@@ -118,19 +118,6 @@ export function terrace(store,block,{width,h,height}){
      block(white,u,y/2,d-.09,.09,y,.092)
      block(white,u,y-.072,d/2,.084,.093,d)
      plant(u,d-.143,.117,.702)
-   }
- }else if(id==='bruno'||id==='desierto-de-las-palmas'||id==='el-refugio'){
-   const d=Math.min(1.48,store.reach)
-   if(d>.87){
-     const n=Math.ceil(width/.225),w=width/n
-     const y=Math.min(h-.25,2.77),slope=.22
-     for(let j=0;j<n;j++){
-       const x=width*((j+.5)/n-.5)
-       block(j%3?'#ab583d':'#bb7354',x,y-.128,.5*d,w+.008,.075,d*1.04,slope)
-       block('#d17b4c',x-w*.42,y-.084,.5*d,w*.42,.067,d*1.04,slope)
-     }
-     block('#6a4329',0,y-.346,d*.95,width-.1,.103,.112)
-     for(const k of [-1,1])block(wood,k*(width*.5-.24),y-.484,.375,.104,.128,.932,-.71)
    }
  }else if(id==='bora-bora'||id==='pizzeria-san-luis'||id==='villalmar'){
    const w=width-.276,d=Math.min(store.reach,1.54)

@@ -185,6 +185,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(hotel){
      block.hotel=hotel
+     if(hotel.plinth)block.base+=hotel.plinth
      block.h=Math.min(hotel.maximum??Infinity,Math.max(h,hotel.minimum||0))
      if(hotel.band==null||b.levels===1)block.civic=hotel.body
    }
@@ -196,7 +197,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.fronts={}
      for(const [i,face] of Object.entries(fronts)){
        const a=p[i],end=p[(Number(i)+1)%p.length]
-       const f=measureFront(face,a,end,b.levels,arcade||upper?()=>base+.08:height)
+       const f=measureFront(face,a,end,b.levels,arcade||upper||hotel?.plinth?()=>base+(hotel?.plinth||0)+.08:height)
        block.fronts[i]=f
        if(f.module){
          // Continue the same finish around the sides at every distance.

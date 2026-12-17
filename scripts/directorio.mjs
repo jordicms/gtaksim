@@ -3,6 +3,13 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'desert-local':["Restaurante Desierto de las Palmas","https://desiertodelaspalmasbenicasim.es/el-restaurante/"],
+ 'desert-foto':["entrada y terrazas del Desierto","https://www.google.com/maps/search/?api=1&query=Restaurante+Desierto+de+las+Palmas+Benic%C3%A0ssim"],
+ 'desert-aire':["explanada y mirador","https://www.google.com/maps/@?api=1&map_action=map&center=40.0745702,0.0309461&zoom=20&basemap=satellite"],
+ 'bruno-local':["Restaurante Bruno","https://restaurantebruno.es/es/contacto"],
+ 'bruno-foto':["terraza de Bruno","https://www.google.com/maps/search/?api=1&query=Restaurante+Bruno+Desert+de+les+Palmes+Benic%C3%A0ssim"],
+ 'bruno-aire':["los dos accesos","https://www.google.com/maps/@?api=1&map_action=map&center=40.0675197,0.0217625&zoom=19&basemap=satellite"],
+ 'refugi-aire':["la cubierta de El Refugio","https://www.google.com/maps/@?api=1&map_action=map&center=40.046862,0.023089&zoom=20&basemap=satellite"],
  'aqua-contacto':["contacto de Aquarama","https://aquarama.net/contacto/"],
  'aqua-plano':["plano del parque","https://aquarama.net/"],
  'aqua-atracciones':["atracciones","https://aquarama.net/atracciones/"],
@@ -485,6 +492,13 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### Las tres terrazas del Desert',
+  '',
+  '- **Desierto de las Palmas.** La web del '+source('desert-local')+' describe los dos espacios al aire libre. Se han contrastado las fotos de '+source('desert-foto')+', con toldo de letras oscuras y piedra irregular delante del acceso, y la vista de '+source('desert-aire')+'. La vista de calle 898 termina antes del aparcamiento. En el juego se puede subir con el coche y acercarse al mirador a pie.',
+  '- **Bruno.** La dirección de '+source('bruno-local')+' en la CV-147, las vistas 899 a 904 y la vista de '+source('bruno-aire')+' permiten situar el comedor bajo la carretera. Las fotografías de la '+source('bruno-foto')+' muestran los cactus, los parasoles y la barandilla orientada hacia el mar.',
+  '- **El Refugio.** El patio se abre a la Avinguda de les Palmes, frente al paso de cebra. Las vistas 905 a 909 muestran el frontón, la escalera entre jarrones, el murete de piedra y la cubierta de lona del lado norte. Se han aproximado las tres hileras de paneles solares que se ven sobre '+source('refugi-aire')+'.',
+  '- El relieve de cada terraza enlaza con la ladera del mapa. La pendiente de los accesos, el mobiliario y la posición de cada mesa son interpretaciones del juego.',
+  '',
   '### Aquarama',
   '',
   '- **Llegada.** La ficha de '+source('aqua-contacto')+' y las vistas 894 y 895 sitúan las taquillas bajo el sol de la galería. El marcador anterior caía en un pabellón del interior. El paso central une el aparcamiento con el jardín. La cubierta de los vestuarios y la torre se distinguen en las vistas 896 y 897.',
