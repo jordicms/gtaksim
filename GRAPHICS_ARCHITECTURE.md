@@ -24,6 +24,14 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 - `files` comprueba el SHA-256 del gzip y mantiene hasta 64 entradas web. Al faltar un paquete, `worker` y la ruta local producen el mismo detalle. Los adornos se piden 42 m antes del radio y se sueltan 94 m después. Al retirar un sector se libera cada instancia y la geometría no compartida. Los materiales con `sharedBlock` pertenecen al nivel superior.
 - `scripts/build.mjs` empaqueta juego, mapa, GLB y worker. La web solicita texturas, paquetes y ortofotos por separado. El archivo autónomo incorpora los datos, genera los adornos y mantiene la vista cenital sin WebGL 2. `scripts/pages.mjs` usa una lista explícita de archivos de publicación.
 
+## Recursos y ciclo de vida
+
+`src/graphics/assets/catalog.js` resuelve un nombre de geometría en una ficha y una pieza. `catalog.replace(id,cambios)` produce otra biblioteca aislada. El anclaje se expresa en unidades del autor, la escala en metros por unidad y los giros en radianes YXZ. La matriz final es instancia × giro × escala × traslación del anclaje negativo × transformación del nodo. Para una palmera, el tronco usa el centro de la altura normalizada y la hoja la base de su raquis. La cápsula del banco y el círculo de la papelera son descripciones del contrato de interacción. No se registran obstáculos nuevos.
+
+`modelSource` lee HTTP o un diccionario de GLB gzip en base64. El GLB autónomo debe ser autocontenido. En HTTP se admite también glTF de texto con imágenes y binarios relativos. `decodeModel` conserva la escena de GLTFLoader, mapas y clips, acepta decodificadores opcionales y libera la referencia al analizador. `rigidParts` crea una lista de primitivas sin perder materiales. Rechaza animaciones, morphs, pieles e instanciación anidada. Para personajes se usa `instantiate()` con SkeletonUtils y un mixer por ejemplar.
+
+Cada `acquire(url,{signal,budget})` de `modelStore` devuelve un préstamo con `release()` idempotente. El último consumidor puede abortar una descarga. Si el decodificador ya trabaja, se descarta y libera el resultado tardío. Geometrías, materiales y texturas pertenecen al almacén, que expulsa primero los recursos inactivos menos usados. Un ejemplar puede retirarse antes del préstamo con `dispose()`. El límite de caché no interrumpe objetos activos. Los topes por ficha sí rechazan modelos individuales excesivos. El presupuesto de transferencia comprueba el archivo principal. Los recursos externos de un glTF con dependencias requieren control adicional en la entrega. Para la ciudad se prefieren GLB autocontenidos.
+
 ## Medición reproducible
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.
