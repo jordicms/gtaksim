@@ -204,6 +204,14 @@ En el [ensayo de modelos](docs/graphics/models.json) de `d5b6e24` se hicieron 34
 
 [Comparar bancos](docs/graphics/views/banco_paseo-comparativa.jpg) · [Comparar papeleras](docs/graphics/views/papelera-comparativa.jpg) · [Comparar palmeras](docs/graphics/views/palmera-comparativa.jpg) · [Comparar pinos](docs/graphics/views/pino-comparativa.jpg) · [Comparar olivos](docs/graphics/views/olivo-comparativa.jpg). Los cuatro encuadres de cada hoja usan la escala del autor. La versión ajustada al mapa se comprueba sobre las instancias de la ciudad.
 
+## 19 · Conducción en la primera candidata
+
+En la ciudad de `2aff77e`, la [primera comparación de Alta](docs/graphics/city-alta-inicial.json) alternó original, propuesta `7ac5de2`, propuesta y original. Cada sesión del HTML autónomo recorrió nueve escenas dos veces. Sobre 12 960 intervalos, la frecuencia global pasó de 56,24 a 56,29 FPS y la mediana de los p95 por toma de 21,25 a 20,45 ms. El promedio ocultaba un problema. Al acelerar de noche, el p95 subió de 26,45 a 30,75 ms y se registró un intervalo de **470,1 ms** en la primera salida de la propuesta. En Heliòpolis pasó de 26,40 a 28,25 ms.
+
+Se hicieron [44 salidas con teclado](docs/graphics/acceleration.json) en Chrome sin red, con la tecla W mantenida en Sant Tomàs por la noche o en Heliòpolis. Se esperó a que terminaran las colas de carga, se calentó el dibujo y se registraron los intervalos reales y los enlaces de programas WebGL. Las primeras series duraron 300 intervalos. Las dos últimas usaron 4400 ms para limitar las diferencias de recorrido si el coche llegaba a chocar. No volvió a aparecer la pausa de 470,1 ms. La carga del Mac varió mucho y no permite atribuirla a una única causa.
+
+Algunos ensayos que liberaban los modelos al acelerar necesitaron volver a enlazar hasta 29 programas en Heliòpolis al frenar. La variante elegida, `rapida` en los datos y `b11b1a0` en Git, preparó la transición antes de salir y conservó las piezas ya listas. Registró cuatro enlaces durante cada aceleración y máximos de 33,3 y 33,4 ms en esas dos salidas. Se mantuvieron las palmeras y sus sombras. Es una decisión para reducir trabajo repetido, pendiente de contraste en la versión completa de la ciudad.
+
 ## Pendiente antes de una publicación
 
 1. Revisar la selección en la candidata jugable sobre la última ciudad aprobada. Mantener el contrato de `bindProp` y la posibilidad de recuperar el dibujo original.

@@ -24,6 +24,8 @@ La copia de revisión se abre con la propuesta activa. La tecla **Y** o **Pausa 
 
 En la candidata se conserva el radio del juego, el ajuste dinámico de la resolución y el posprocesado de cada calidad. Eco mantiene los pinos, cipreses, setos, matorrales y hierba de la ciudad y reduce el alcance de las demás sustituciones. El vuelo deja libres los lotes de primer plano. Los retrovisores y la sonda de reflexión se actualizan antes de la sustitución en pantalla. El laboratorio mantiene Medio y Ultra y el control independiente de las técnicas, fuera de la interfaz de la partida.
 
+Al salir en coche a menos de 3 m/s, la primera copia de un lote puede incluir una instancia con cobertura nula en color y profundidad. Así se preparan los programas de la transición antes de acelerar. Entre 9 y 17 m/s se acorta progresivamente el alcance de los modelos cercanos. A partir de 17 m/s se dibujan los lotes de la ciudad y se cancelan las solicitudes incompletas. Las piezas ya preparadas quedan disponibles para frenar, con el mismo límite de caché. Los sectores siguen retirando sus instancias y apagar la propuesta libera las sustituciones. Estos umbrales afectan solo al dibujo.
+
 ## Sectores y propiedad de recursos
 
 - `stream` indexa el primer vértice en celdas de **180 m**. Amplía el límite por los vértices restantes y calcula distancia al borde. La agenda cambia al desplazarse 24 m, cambiar de calidad o despegar. El primer plano hasta 175 m prima sobre el límite de tres celdas o 2,1 ms por fotograma. También hay lotes estáticos de 64, 320 y 360 m. No todo el mundo se descarga con un sector.
