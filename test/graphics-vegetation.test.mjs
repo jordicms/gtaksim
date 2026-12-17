@@ -82,6 +82,19 @@ test('Un bosque gestionado sigue permutando sus árboles e impostores al cruzar 
    const sprig=display.root.children.find(m=>m.material.name==='spray')
    assert.equal(sprig.instanceMatrix.array[12],x)
    assert.equal(sprig.instanceMatrix.array[13],.5)
+   // The colour target may have MSAA, while shadows and the fallback
+   // render directly. The original source material is never changed.
+   const material=sprig.material
+   for(const samples of [0,4,0]){
+     material.onBeforeRender({getRenderTarget:()=>samples?{samples}:null})
+     assert.equal(material.alphaToCoverage,!!samples)
+     const shader={...T.ShaderLib.standard,uniforms:{}}
+     material.onBeforeCompile(shader)
+     assert.equal(shader.fragmentShader.includes('gl_FragColor.a*=smoothstep'),!!samples)
+     assert.equal(shader.fragmentShader.includes('cell >= brisaCoverage'),!samples)
+     assert.equal(sprig.customDepthMaterial.alphaToCoverage,false)
+     assert.equal(near.material.alphaToCoverage,false)
+   }
    display.after()
    assert.equal(near.visible,true)
  }

@@ -84,7 +84,7 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
  function pool(state,part){
    if(!state.batches.has(part)){
      const {asset}=state
-     state.batches.set(part,instancePool(root,part,{near:true,shadows:asset.instancing.shadows,
+     state.batches.set(part,instancePool(root,part,{near:true,shadows:asset.instancing.shadows,foliage:asset.vegetation,
        name:asset.id+' · '+part.material.name,decorate:(m,d)=>decorate?.(m,asset,d)}))
    }
    return state.batches.get(part)
@@ -92,7 +92,7 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
  function original(record){
    const {mesh}=record
    if(!record.low){
-     record.low=instancePool(root,mesh,{near:false,shadows:mesh.castShadow,
+     record.low=instancePool(root,mesh,{near:false,shadows:mesh.castShadow,foliage:record.binding.asset.vegetation,
        name:mesh.geometry.name+' · original'})
      assets.get(record.binding.asset.id).copies.add(record)
    }
