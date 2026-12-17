@@ -1,6 +1,7 @@
 // Geometry-only measurement. Canvas drawing is stubbed for Node.
 import {readFileSync as read} from 'node:fs'
-import {Frustum,Matrix4,PerspectiveCamera,Scene} from 'three'
+import {move} from '../src/geo.js'
+import {Frustum,MathUtils,Matrix4,PerspectiveCamera,Scene} from 'three'
 import {trips,jump,tripGroups} from '../src/trips.js'
 let ctx=new Proxy({measureText:s=>({width:String(s).length*6}),createImageData:(x,y)=>({data:new Uint8ClampedArray(x*y*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>ctx,createRadialGradient:()=>ctx},{get:(o,k)=>o[k]||(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>ctx})}
@@ -22,7 +23,7 @@ function report(k){
  console.log(k,{ms:Math.round(performance.now()-t0),meshes,mb:(Array.from(a).reduce((n,b)=>n+b.byteLength,0)/1048576).toFixed(2),triangles:Math.round(tris),...w.stream?.stats()})
 }
 function gardens(views){
- // Same landscape first-person lens, draw ranges and static bounds as
+ // Same landscape walking lenses, draw ranges and static bounds as
  // render.js. This counts the base scene, without reflections or shadows.
  const first=tripGroups.Casas.indexOf('nueve-portales-de-abril')
  const names=views??[...tripGroups.Casas.slice(first,first+20),
@@ -39,15 +40,30 @@ function gardens(views){
    const quality=high?'Alta':'Eco',range=high?450:260
    let triangles=0,meshes=0
    for(const name of names){
-     const {walk:[x,z],look,lift=0}=trips.find(t=>t.id===name)
+     const {walk:[x,z],look,lift=0,overlook}=trips.find(t=>t.id===name)
      do{w.stream.update(x,z,high)}while(w.stream.stats().queued)
      for(const m of fixed){
        const q=m.boundingSphere||m.geometry.boundingSphere
        m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(high?149:88):range)
      }
      const ground=map.street.height(x,z)
-     camera.position.set(x,ground+1.66,z)
-     camera.lookAt(x+Math.sin(look)*5,ground+2.21+lift,z-Math.cos(look)*5)
+     camera.fov=overlook?59:69
+     camera.updateProjectionMatrix()
+     if(overlook){
+       // Match the high camera at rest on a residential street. The
+       // wall behind the walker may shorten the intended camera arm.
+       const raised=MathUtils.smoothstep(lift,1.35,6)
+       let back=14+raised*4,h=ground+10+raised*15+lift
+       for(let d=1.5;d<back;d+=.6)if(s.blocked(...move([x,z],look,-d),.4)){
+         back=d-.55;h+=2.6;break
+       }
+       const [a,b]=move([x,z],look,-back),[u,v]=move([x,z],look,4+10*raised)
+       camera.position.set(a,Math.max(h,map.street.height(a,b)+1.04),b)
+       camera.lookAt(u,ground+2.4*raised,v)
+     }else{
+       camera.position.set(x,ground+1.66,z)
+       camera.lookAt(x+Math.sin(look)*5,ground+2.21+lift,z-Math.cos(look)*5)
+     }
      camera.updateMatrixWorld()
      scene.updateMatrixWorld(true)
      clip.setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))

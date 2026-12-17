@@ -72,7 +72,7 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 ### Casas y manzanas
 
-En **Viajes → Casas** hay 175 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+En **Viajes → Casas** hay 199 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
 
 Para ver el barrio desde arriba, abre [Las tejas de Vicent](https://jordicms.github.io/gtaksim/index.html?vista=las-tejas-de-vicent) o [A la altura del pretil](https://jordicms.github.io/gtaksim/index.html?vista=a-la-altura-del-pretil). También puedes hacerlo en cualquier calle del paseo libre en 3D. A pie, pulsa **C** o toca **Vista** hasta llegar a **Vista alta**. Baja la palanca derecha o arrastra hacia abajo para subir la cámara. Al andar, la cámara vuelve suavemente a la altura habitual.
 
@@ -86,6 +86,10 @@ En [los cinco jardines de Sant Roc](https://jordicms.github.io/gtaksim/index.htm
 
 En todo el mapa hay **3.934 tramos** de seto, tapia, lamas y reja sobre los linderos de **2.468 parcelas**. En [Andròmeda](https://jordicms.github.io/gtaksim/index.html?vista=los-setos-de-andromeda) se aprecia desde lo alto cómo un mismo seto cierra dos jardines. En [el Jardí](https://jordicms.github.io/gtaksim/index.html?vista=el-arbol-del-jardi) lo puedes ver desde la piscina. El trazado procede del Catastro. La vegetación, la altura y el acabado son estimaciones.
 
+En [Pintor Ribera](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-pintor-ribera) mira hacia la fila de testeros blancos. Al cambiar de dirección aparecen los garajes, las ventanas con reja y las celosías sobre piedra. Los [tejados](https://jordicms.github.io/gtaksim/index.html?vista=los-tejados-de-ribera) siguen el escalonamiento de la calle. En [Pintor Murillo](https://jordicms.github.io/gtaksim/index.html?vista=las-escaleras-de-pintor-murillo) hay tres casas, un jardín y seis más. Desde [arriba](https://jordicms.github.io/gtaksim/index.html?vista=los-rellanos-de-murillo) se distinguen los rellanos de las escaleras exteriores y las placas solares de una de las seis. Los garajes de estas dos calles están cerrados.
+
+En otros **996 volúmenes** se aprovechan 186 fachadas del juego. Cada columna de ventanas empieza a la altura que deja libre el tejado de delante. De 8.328 huecos posibles, se dibujan 5.831. Las 777 paredes con parte de las ventanas ocultas conservan los mismos límites al alejarse. En [la avenida de Barcelona](https://jordicms.github.io/gtaksim/index.html?vista=el-escalon-de-barcelona) se puede ver el cambio de altura entre columnas. Las 53 hileras detectadas comparten carpintería aunque cada casa esté un poco más atrás que la anterior, como en [Dinamarca](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-dinamarca). Se conservan las variaciones de persianas.
+
 En [Sant Roc](https://jordicms.github.io/gtaksim/index.html?vista=los-balcones-de-sant-roc) comprueba cómo gira la barandilla verde al [doblar la esquina](https://jordicms.github.io/gtaksim/index.html?vista=la-esquina-de-sant-roc). Desde [el porche](https://jordicms.github.io/gtaksim/index.html?vista=entre-los-pilares) se distinguen los balcones acristalados y los toldos de rayas. Las dos torres blancas de les Barraques repiten los extremos curvos. [Bajo los dos arcos](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-les-barraques) se ve el pasamanos del ático. Desde [el ciprés de la piscina](https://jordicms.github.io/gtaksim/index.html?vista=entre-las-dos-torres) se pueden comparar las dos fincas.
 
 En [el paseo](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-rojos-del-paseo) los toldos rojos cambian de altura a lo largo de las dos fachadas. La forma del balcón se conserva al alejarse. También puedes buscar [las palmeras de Pilar Coloma](https://jordicms.github.io/gtaksim/index.html?vista=las-palmeras-de-pilar-coloma), [las galerías del Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=las-galerias-del-palmeral) o [los pisos de Lluís Vives](https://jordicms.github.io/gtaksim/index.html?vista=los-pisos-de-lluis-vives).
@@ -96,9 +100,9 @@ El generador compara la altura, el número de plantas y la anchura de las fachad
 
 Otros **953 volúmenes en 307 grupos** comparten material y color según la forma de la planta, aunque detrás de la primera hilera apenas se vean desde la calle. Los nombres, las placas, los comercios, los edificios singulares y el garaje de Ferrocarril quedan fuera del repertorio.
 
-El mismo criterio se aplica a los patios. Hay **5.607 paredes laterales o traseras en 3.242 edificios**. De ellos, 1.097 ya tenían un portal, 784 forman parte de los grupos de planta similar y 1.361 reciben estas piezas por primera vez. Las ventanas proceden de 188 modelos del juego, elegidos según la altura, la anchura disponible y el número de plantas. Las medianeras quedan libres. Si un porche tapa la planta baja, se mantienen las ventanas del piso de arriba.
+El mismo criterio se aplica a los patios. Hay **5.595 paredes laterales o traseras en 3.233 edificios**. De ellos, 1.097 ya tenían un portal, 784 forman parte de los grupos de planta similar y 1.352 reciben estas piezas por primera vez. Las ventanas proceden de 188 modelos del juego, elegidos según la altura, la anchura disponible y el número de plantas. Las medianeras quedan libres. Si un porche tapa la planta baja, se mantienen las ventanas del piso de arriba.
 
-Hay también **2.942 anexos** que comparten pared con la vivienda, entre ellos porches y salientes estrechos. Los 4.396 paños visibles de estos anexos se ajustan por separado y conservan la carpintería y el acabado del bloque principal. Las cifras cuentan piezas del mapa y una casa puede incluir varias. Los alzados generados de esta forma son aproximaciones.
+Hay también **2.938 anexos** que comparten pared con la vivienda, entre ellos porches y salientes estrechos. Los 4.392 paños visibles de estos anexos se ajustan por separado y conservan la carpintería y el acabado del bloque principal. Las cifras cuentan piezas del mapa y una casa puede incluir varias. Los alzados generados de esta forma son aproximaciones.
 
 En **190 calles** hay **1.020 jardines** adaptados al espacio entre la casa y el borde de la parcela. Las 684 parcelas del Catastro incluyen algunas con varias casas. De los jardines, 399 forman 134 grupos de vecinos que comparten un tipo de cierre. Los demás toman un modelo compatible con el ancho y la altura del frente. El ancho del portón, las plantas, las lamas y los herrajes varían. Además de los 1.695 tramos de separación lateral, la tapia de la esquina de Machado continúa por otra calle, [Sant Joan de Moró](https://jordicms.github.io/gtaksim/index.html?vista=el-giro-a-sant-joan). Los acabados son aproximaciones. Los portones privados se quedan cerrados.
 
@@ -151,6 +155,8 @@ Al modificar la cartografía o los locales, `npm run comercios` actualiza tambi�
 Las **42 casas** de [Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller), [Pablo Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) y [Miguel Delibes](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) se reparten entre tres conjuntos de 14, 16 y 12 viviendas. Fíjate en las celosías diagonales del primero, las piezas curvas sobre bloques grises del segundo y los balaustres blancos del tercero. Las cubiertas se ajustan a cada casa. El color de las persianas, los toldos y las plantas varía entre vecinos.
 
 Hay diez coches que puedes conducir junto a los dos últimos conjuntos. Abre [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) o [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones). Toca el coche o pulsa **E** para subir. Detente y abre el garaje con **L** si quieres volver al tuyo.
+
+**Brisa-Rellanos.html** compara 28 vistas en Alta y 6 en Eco. Para regenerarla, añade las 24 paradas a una copia de `7e3596f`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/rellanos Brisa-Rellanos.html rellanos` desde la versión nueva.
 
 **Brisa-Balconadas.html** compara 26 vistas en Alta y 6 en Eco. Para regenerarla, añade las 22 paradas a una copia de `6b81a99`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/balconadas Brisa-Balconadas.html balconadas` desde la versión nueva.
 
@@ -714,7 +720,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.447 destinos**. En **Todos** aparecen las 818 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.471 destinos**. En **Todos** aparecen las 842 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1333,6 +1339,30 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Frares desde el paseo](https://jordicms.github.io/gtaksim/index.html?vista=frares-desde-el-paseo) | A pie · La segunda hilera de terrazas por encima del vallado oscuro |
 | ↗ | [Los pisos de Lluís Vives](https://jordicms.github.io/gtaksim/index.html?vista=los-pisos-de-lluis-vives) | A pie · Las terrazas junto a la casa amarilla y la palmera |
 | ↗ | [El cruce de Boniche](https://jordicms.github.io/gtaksim/index.html?vista=el-cruce-de-boniche) | A pie · Los dos bloques junto al vallado de la pista |
+| ↗ | [Las casas de Pintor Ribera](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-pintor-ribera) | A pie · La fila de testeros blancos con una ventana cuadrada bajo cada cumbrera |
+| ↗ | [Las celosías de Ribera](https://jordicms.github.io/gtaksim/index.html?vista=las-celosias-de-ribera) | A pie · Dos filas de rosetas encima del zócalo de piedra y una cancela blanca |
+| ↗ | [Los garajes de Ribera](https://jordicms.github.io/gtaksim/index.html?vista=los-garajes-de-ribera) | A pie · Un cuerpo estrecho avanza al lado de cada entrada de coche |
+| ↗ | [Los tejados de Ribera](https://jordicms.github.io/gtaksim/index.html?vista=los-tejados-de-ribera) | A pie · La calle en diagonal y los tejados grises vistos desde arriba |
+| ↗ | [Las escaleras de Pintor Murillo](https://jordicms.github.io/gtaksim/index.html?vista=las-escaleras-de-pintor-murillo) | A pie · Barandillas claras y oscuras que acompañan los peldaños hasta la puerta |
+| ↗ | [La reja de Murillo](https://jordicms.github.io/gtaksim/index.html?vista=la-reja-de-murillo) | A pie · Una verja con rombos en el hueco que separa las dos hileras |
+| ↗ | [El seto de Murillo](https://jordicms.github.io/gtaksim/index.html?vista=el-seto-de-murillo) | A pie · El cierre del último jardín y las escaleras vistas desde la esquina |
+| ↗ | [Los rellanos de Murillo](https://jordicms.github.io/gtaksim/index.html?vista=los-rellanos-de-murillo) | A pie · Seis escaleras, los accesos a los garajes y un grupo de paneles solares |
+| ↗ | [El hueco de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=el-hueco-de-les-creus) | A pie · Los dos pisos de arriba asoman entre los aleros de la esquina |
+| ↗ | [El escalón de Barcelona](https://jordicms.github.io/gtaksim/index.html?vista=el-escalon-de-barcelona) | A pie · Un paño estrecho de ventanas sobre el tejado de la planta baja |
+| ↗ | [La vuelta de Boniche](https://jordicms.github.io/gtaksim/index.html?vista=la-vuelta-de-boniche) | A pie · Las ventanas del patio se escalonan detrás de dos casas |
+| ↗ | [Los altos de la Pobla](https://jordicms.github.io/gtaksim/index.html?vista=los-altos-de-la-pobla) | A pie · Seis huecos a la misma altura sobre los arcos de la Pobla Tornesa |
+| ↗ | [La trasera de Pilar Coloma](https://jordicms.github.io/gtaksim/index.html?vista=la-trasera-de-pilar-coloma) | A pie · Una pared dividida en cuatro tramos entre las casas bajas |
+| ↗ | [Los altos de Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=los-altos-de-sant-tomas) | A pie · Las ventanas de arriba miran al cruce entre los edificios del centro |
+| ↗ | [Entre los Arrossars](https://jordicms.github.io/gtaksim/index.html?vista=entre-los-arrossars) | A pie · La esquina deja una columna de ventanas a la vista |
+| ↗ | [El lateral de Castellfort](https://jordicms.github.io/gtaksim/index.html?vista=el-lateral-de-castellfort) | A pie · Una columna de ventanas junto a los balcones del edificio bajo |
+| ↗ | [La cuesta de Andròmeda](https://jordicms.github.io/gtaksim/index.html?vista=la-cuesta-de-andromeda) | A pie · La fachada de la esquina se adapta al desnivel de la calle |
+| ↗ | [El testero del Apòstol](https://jordicms.github.io/gtaksim/index.html?vista=el-testero-del-apostol) | A pie · La pared de ladrillo vuelve hacia las ventanas de la esquina |
+| ↗ | [Los altos de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=los-altos-de-mossen-oliver) | A pie · Los dos edificios bajos dejan al descubierto parte de la finca del fondo |
+| ↗ | [El testero de les Barraques](https://jordicms.github.io/gtaksim/index.html?vista=el-testero-de-les-barraques) | A pie · La columna de ventanas encaja entre dos cuerpos salientes |
+| ↗ | [El patio de Els Dolors](https://jordicms.github.io/gtaksim/index.html?vista=el-patio-dels-dolors) | A pie · Ventanas de dos tamaños en la casa que mira a la piscina |
+| ↗ | [La reja de l’Alger](https://jordicms.github.io/gtaksim/index.html?vista=la-reja-de-alger) | A pie · La primera planta sobresale por encima del portón azul |
+| ↗ | [Los arcos de Dinamarca](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-dinamarca) | A pie · El alero del porche tapa parte del piso de arriba |
+| ↗ | [Las casas de Gozalbo](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-gozalbo) | A pie · La serie de viviendas bajas de Ángel Sánchez Gozalbo vista desde la esquina |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
