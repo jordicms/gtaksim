@@ -1,0 +1,274 @@
+{
+  "city": "fc8920e31928d8d899e945a2e674573aebbc2705",
+  "candidate": "775495375bcc52992a3d0df03d0ee34e7c42f576",
+  "chrome": "159.0.8154.107",
+  "cpu": "Apple M4",
+  "source": "Teclado W 4400 ms tras 40 fotogramas de calentamiento. Chrome sin red, HTML autónomo. Se registra linkProgram y el intervalo entre fotogramas en pantalla.",
+  "cases": [
+    {
+      "chrome": "159.0.8154.107",
+      "start": "2026-12-17T16:14:34.977Z",
+      "city": "fc8920e31928d8d899e945a2e674573aebbc2705",
+      "end": "2026-12-17T16:16:00.743Z",
+      "name": "teclado",
+      "samples": [
+        {
+          "i": 0,
+          "mode": "original",
+          "scene": "centro-noche",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Carrer Sant Tomàs",
+          "fps": 60,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "slow": 0,
+          "programs": 6,
+          "load": [
+            6.7,
+            9.2,
+            12.5
+          ],
+          "traced": true,
+          "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f",
+          "count": 264,
+          "durationMs": 4409.3,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 0,
+          "mode": "original",
+          "scene": "heliopolis",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Avinguda de Ferrandis Salvador",
+          "fps": 60,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "slow": 0,
+          "programs": 1,
+          "load": [
+            6.6,
+            9.1,
+            12.4
+          ],
+          "traced": true,
+          "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f",
+          "count": 264,
+          "durationMs": 4405.4,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 1,
+          "mode": "propuesta",
+          "scene": "centro-noche",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Carrer Sant Tomàs",
+          "fps": 59.77,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 33.3
+          },
+          "slow": 0,
+          "programs": 13,
+          "load": [
+            6.2,
+            8.9,
+            12.3
+          ],
+          "traced": true,
+          "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e",
+          "count": 263,
+          "durationMs": 4409.2,
+          "longTaskCount": 1,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 1,
+          "mode": "propuesta",
+          "scene": "heliopolis",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Avinguda de Ferrandis Salvador",
+          "fps": 60,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "slow": 0,
+          "programs": 5,
+          "load": [
+            6.2,
+            8.8,
+            12.2
+          ],
+          "traced": true,
+          "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e",
+          "count": 264,
+          "durationMs": 4404.7,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 2,
+          "mode": "propuesta",
+          "scene": "centro-noche",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Carrer Sant Tomàs",
+          "fps": 59.78,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 33.4
+          },
+          "slow": 0,
+          "programs": 13,
+          "load": [
+            5.9,
+            8.6,
+            12.1
+          ],
+          "traced": true,
+          "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e",
+          "count": 263,
+          "durationMs": 4408.3,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 2,
+          "mode": "propuesta",
+          "scene": "heliopolis",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Avinguda de Ferrandis Salvador",
+          "fps": 59.55,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 33.3
+          },
+          "slow": 0,
+          "programs": 4,
+          "load": [
+            5.9,
+            8.6,
+            12
+          ],
+          "traced": true,
+          "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e",
+          "count": 262,
+          "durationMs": 4405.1,
+          "longTaskCount": 1,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 3,
+          "mode": "original",
+          "scene": "centro-noche",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Carrer Sant Tomàs",
+          "fps": 60,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "slow": 0,
+          "programs": 6,
+          "load": [
+            6.1,
+            8.5,
+            12
+          ],
+          "traced": true,
+          "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f",
+          "count": 264,
+          "durationMs": 4408.2,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        },
+        {
+          "i": 3,
+          "mode": "original",
+          "scene": "heliopolis",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "top": 151,
+          "last": 151,
+          "road": "Avinguda de Ferrandis Salvador",
+          "fps": 60,
+          "ms": {
+            "median": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "slow": 0,
+          "programs": 1,
+          "load": [
+            6.3,
+            8.5,
+            11.9
+          ],
+          "traced": true,
+          "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f",
+          "count": 264,
+          "durationMs": 4406.1,
+          "longTaskCount": 0,
+          "over50AtDtKmh": []
+        }
+      ]
+    }
+  ]
+}

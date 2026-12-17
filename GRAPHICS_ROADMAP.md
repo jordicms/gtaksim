@@ -1,13 +1,14 @@
 # Brisa · Evolución gráfica
 
-La versión para probar está en `prueba/brisa-candidata`. Combina la [ciudad de las 798 cubiertas](docs/graphics/city-base.json) de `main@ddf7bb4` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en esa rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
+La versión para probar es `7754953` de `prueba/brisa-candidata`. Combina la [ciudad con patios y piscinas](docs/graphics/city-base.json) de `main@fc8920e` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en la rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
 
 ## Probar la candidata
 
-- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 28 vistas en Alta y las mismas 28 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
+- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 32 vistas en Alta y las mismas 32 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
 - Abre `Brisa-Candidata.html` para jugar sin red. Pulsa **Y** durante la partida o usa **Pausa → Ajustes → Gráficos** para recuperar el dibujo anterior. Cambia la calidad de forma independiente. La hora y el tráfico siguen avanzando durante la partida.
 - Desde el código, ejecuta `npm run candidata` y `npm run candidata:web`. Prueba [Els Terrers](http://127.0.0.1:5239/?vista=botavara) a pie, [Heliòpolis](http://127.0.0.1:5239/?vista=heliopolis) en coche y [las tejas de Vicent](http://127.0.0.1:5239/?vista=las-tejas-de-vicent) desde arriba. En [el Desert](http://127.0.0.1:5239/?vista=horquilla) conviene comparar los pinos y el arcén.
-- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y siguientes recogen la integración y los resultados de esta revisión.
+- Para comprobar los patios, visita [Remolins](http://127.0.0.1:5239/?vista=la-piscina-de-remolins) y [les Agulles](http://127.0.0.1:5239/?vista=la-sombrilla-de-les-agulles). Puedes [iniciar la ruta guiada](http://127.0.0.1:5239/?ruta=costa&coche=serra&fisica=rapier) o [ir al aeroclub](http://127.0.0.1:5239/?ruta=aeroclub).
+- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y 21 recogen las pruebas sobre la versión de las cubiertas. La sección 22 y siguientes corresponden a la candidata actual.
 
 La [arquitectura y el protocolo de medición](GRAPHICS_ARCHITECTURE.md) detallan cómo reproducir la comparación. Las secciones iniciales conservan los resultados históricos desde `main@eba9f1c`.
 
@@ -274,7 +275,7 @@ En la edición normal solo cambia el vuelo. En Actual la candidata conserva las 
 
 La [primera serie](docs/graphics/city-first-pass.json), anterior a la corrección del banco, sirvió para detectar variación de carga. La primera sesión de la ciudad original en Alta dio 44,55 FPS y la última 52,57 FPS en el mismo ordenador. Las medias de las versiones en aquella prueba fueron 48,23 y 51,16 FPS. Eco dio 59,93 en ambas. Esos datos se conservan aparte de las mediciones de la candidata corregida.
 
-## 21 · Comprobaciones de integración
+## 21 · Comprobaciones de integración con las cubiertas de `ddf7bb4`
 
 Las [comprobaciones de la ciudad](docs/graphics/city-checks.json) fijan las huellas SHA-256, las fuentes compartidas y los recuentos de la candidata. El mapa de entrada conserva la huella indicada en la sección 1. Se ejecutaron 612 pruebas en Node y pasaron todas, sin omisiones.
 
@@ -285,6 +286,108 @@ En las vías cerradas de `scripts/conduccion.mjs`, con edificios, barreras y veh
 Con los [ajustes táctiles](docs/graphics/views/ciudad-ajustes.png) se comprobó también la vista elevada de Vicent, el giro de pantalla y el regreso al paseo. Se verificaron la nitidez, la textura de reserva con datos dañados y los [retrovisores desde la cabina](docs/graphics/views/ciudad-cabina.jpg) durante 750 intervalos por calidad. La vuelta de Mohino al Desert y de nuevo a Mohino pasó de 219,96 a 220,86 MiB de heap en Alta y de 210,44 a 211,30 MiB en Eco.
 
 Se completaron los 16 puntos del [vuelo guiado en Alta](docs/graphics/views/ciudad-vuelo.jpg) hasta La Ratlla y se probaron los [mandos de vuelo en Eco](docs/graphics/views/ciudad-vuelo-eco.jpg) con alturas, velocidad, regreso y toma. La edición web, la autónoma táctil y el modo cenital terminaron en el coche sin errores. Estos ensayos adelantan el reloj y sirven para validar los controles.
+
+En los [vuelos a tiempo real sobre las cubiertas](docs/graphics/city-flight-tests.json), la ciudad original registró 46,6 y 49,8 FPS y la repetición de la candidata, 59,1. El primer vuelo de la candidata duró 1571 s de reloj para 609 s registrados por el navegador. Otra apertura de la referencia agotó el tiempo de espera al cargar. Se conservan ambas incidencias. La variabilidad del equipo impide atribuir una ganancia a los cambios gráficos.
+
+## 22 · Candidata `7754953` sobre la ciudad de los patios `fc8920e`
+
+El cruce de prueba `816c8d5` conserva los acabados de suelo de 2694 parcelas y las 584 terrazas elevadas del mapa, incluidas las tumbonas y sombrillas de la ciudad. Las cuatro nuevas vistas son Remolins, les Agulles, Fleming y Sant Roc. La prueba de Remolins se incluye también en las vueltas de rendimiento.
+
+![Comparación en el espigón de Els Terrers](docs/graphics/views/rc-visor.jpg)
+
+El [visor sin conexión](docs/graphics/rc-viewer.json) abrió las 64 parejas, comprobó sus dimensiones, contadores y destinos, y cargó el juego en Els Terrers. Se probaron el deslizador con teclado y los botones de los extremos y el centro. A 844, 390 y 320 píxeles de ancho se comprobó que la página cabe en la pantalla. Para evaluar el movimiento hay que abrir la partida.
+
+En las [capturas fijas del motor](docs/graphics/rc-pixels.json) coinciden las matrices de cámara, posición, hora y tamaño de imagen de cada pareja. Al medir ya habían terminado las transiciones de nivel. La tabla recoge todas las pasadas de dibujo de un fotograma. Las dos primeras filas son medias de 32 vistas redondeadas al entero más próximo.
+
+| Vista | Calidad | Llamadas, ciudad → candidata | Triángulos, ciudad → candidata | Cambio de triángulos |
+|---|---|---:|---:|---:|
+| Conjunto | Alta | 448 → 455 | 1 420 794 → 1 372 918 | −3,37 % |
+| Conjunto | Eco | 258 → 259 | 830 770 → 822 913 | −0,95 % |
+| Els Terrers | Alta | 279 → 289 | 1 254 014 → 1 109 910 | −11,49 % |
+| Els Terrers | Eco | 111 → 111 | 640 003 → 602 539 | −5,85 % |
+| Porche de la biblioteca | Eco | 251 → 251 | 1 035 127 → 895 975 | −13,44 % |
+| Heliòpolis | Alta | 767 → 778 | 1 761 846 → 1 536 018 | −12,82 % |
+| Heliòpolis | Eco | 572 → 575 | 939 939 → 947 387 | +0,79 % |
+| Horquilla del Desert | Alta | 309 → 317 | 821 761 → 869 045 | +5,75 % |
+| Horquilla del Desert | Eco | 150 → 150 | 544 191 → 544 191 | 0 % |
+| Remolins | Alta | 405 → 413 | 1 344 798 → 1 335 502 | −0,69 % |
+| Les Agulles | Alta | 385 → 389 | 1 016 991 → 979 767 | −3,66 % |
+| Fleming, tumbonas | Alta | 355 → 359 | 929 837 → 917 309 | −1,35 % |
+| Sant Roc | Alta | 414 → 418 | 1 194 902 → 1 195 374 | +0,04 % |
+| Vuelo | Alta | 816 → 816 | 1 900 317 → 1 900 317 | 0 % |
+| Vuelo | Eco | 534 → 534 | 996 442 → 996 442 | 0 % |
+
+En Eco coinciden los recuentos en las cuatro fotos de patios. Los pinos cercanos de Alta siguen siendo la primera pieza que revisaría antes de aumentar la distancia de detalle. En vuelo se omiten las sustituciones de primer plano. Siguen activos los cambios de luz y color de la propuesta.
+
+En el [ensayo de Remolins](docs/graphics/rc-remolins.json) se situó al jugador junto a la piscina 5 de la prueba de solados y se avanzó con W. Se contrastaron la ciudad limpia y la candidata en ambas calidades. Al alternar la cámara con V, los ojos quedan a 1,66 m del pavimento y la sombra a 1,5 cm. Coinciden los obstáculos y los puntos de apoyo de ambas tumbonas con un error inferior a 0,01 mm. En la [vista desde el borde](docs/graphics/views/rc-remolins.jpg) se ve al personaje. Al girar junto al muro, la cámara puede acercarse tanto que el personaje sale del encuadre. Sucede también en la ciudad de referencia. Se conserva el comportamiento del mapa.
+
+La candidata autónoma ocupa 16 254 922 bytes y la web 8 559 431. Cada una añade 105 908 bytes a su referencia, el 0,66 % y el 1,25 % respectivamente. La compilación normal de esta rama añade 497 bytes por edición. Entre los modelos de la biblioteca v2, solo se empaquetan las dos variantes optimizadas del banco del paseo en la candidata. El visor, la escena de exposición y los originales quedan fuera del juego.
+
+### Alternancia y compatibilidad
+
+Se pulsó **Y** dos veces mientras el coche aceleraba en Heliòpolis. En el HTML sin conexión se hizo el cambio con el menú táctil. Ambas partidas completaron la ida y vuelta entre calidades, conservaron la ruta y usaron el acabado del banco sin solicitar GLB por red.
+
+Al recuperar los gráficos anteriores coinciden las 64 cámaras, poses, resoluciones, llamadas y triángulos. La misma comprobación se repitió para la compilación normal de la rama. El cálculo se hizo por canal RGB antes de empaquetar el visor.
+
+| Edición frente a `fc8920e` | Calidad | Imágenes idénticas | Mayor error medio absoluto sobre 255 | Diferencia máxima de un canal |
+|---|---|---:|---:|---:|
+| [Normal](docs/graphics/rc-normal.json) | Alta | 31 de 32 | 0,00008 | 1 |
+| Normal | Eco | 31 de 32 | 0,00245 | 2 |
+| [Candidata en Actual](docs/graphics/rc-actual.json) | Alta | 0 de 32 | 0,00544 | 10 |
+| Candidata en Actual | Eco | 29 de 32 | 0,00217 | 2 |
+
+En la compilación normal solo difieren píxeles de la vista de vuelo. Con **Actual** las extensiones del material siguen compiladas y quedan inactivas. Es una restitución visual muy próxima. Para reproducir la imagen de referencia se usa la compilación limpia identificada en [city-base.json](docs/graphics/city-base.json).
+
+En [las pruebas de integración](docs/graphics/rc-checks.json) se verifican los hashes de las ediciones y la cartografía. Pasaron 620 de 620 pruebas. `scripts/medir.mjs`, `src/instances.js` y `src/forest.js` coinciden byte a byte con la ciudad. En `src/stream.js` solo difieren dos líneas para el perfil opcional. Al mover la cámara de 0 a 40 m y volver, el bosque alterna el ejemplar cercano y su sustituto lejano. La prueba comprueba que al permutar `pairInstances` no hereda un fundido del árbol anterior. Se mantiene la actualización de los cerramientos.
+
+La comparación de `medir` coincide en los 47 estados al excluir los tiempos de ejecución. Al volver al primer recorrido quedan 41 sectores y 119,55 MiB de geometrías e instancias tras crear 852 sectores y retirar 811. Al pasar a Eco quedan 26 y 109,79 MiB. En `--jardines` coinciden los 26 destinos, con medias de 326 mallas y 811 638 triángulos en Alta y de 240 y 634 349 en Eco. El paquete web normal contiene 454 archivos incluidos 440 sectores.
+
+## 23 · Conducción, vuelo y recuperación de recursos en la candidata
+
+Se repitieron los 140 recorridos de los cuatro coches de Brisa en esta ciudad. En vías cerradas sumaron 151,39 km y 778 744 comprobaciones de apoyo de ruedas. El mayor error fue de 1,644 mm. Se verificaron también 16 combinaciones de ruta guiada, los accesos del aeroclub y la vuelta al coche. Estas son simulaciones. Las mediciones de fotogramas de la partida se recogen por separado.
+
+Los mandos táctiles permiten conducir por La Comba, entrar y salir del coche, hablar con Júlia y subir la cámara por encima de las cubiertas. Se probó el giro entre apaisado y vertical. Los [retrovisores](docs/graphics/views/rc-cabina.jpg) de los cuatro modelos y el Pinar en marcha completaron 750 intervalos por calidad. La circulación completó las maniobras de prioridad, desvío, taller, cambio de motor, impacto y rescate. Rapier se descargó una vez por web y ninguna en Eco autónomo. También pasaron el reintento tras un fallo de red y la sustitución de una textura dañada.
+
+| Mohino → Desert → Mohino | Heap JS en MiB | Búferes de Chrome en MiB |
+|---|---:|---:|
+| Alta | 222,49 → 233,13 → 224,02 | 181,30 → 175,59 → 181,59 |
+| Eco | 212,86 → 219,80 → 213,08 | 162,27 → 161,18 → 162,35 |
+
+En las capturas del [vuelo guiado en Alta](docs/graphics/views/rc-vuelo.jpg) coinciden los 16 puntos, rumbos y distancias registrados en la ciudad y la candidata. Una captura de la referencia agotó el tiempo de espera al llegar a La Ratlla. Se repitió el vuelo desde el principio. En el giro sobre Voramar se aprecia un cambio brusco de tono entre el terreno claro y la zona arbolada, visible en [la ciudad](docs/graphics/views/rc-voramar-base.jpg) y [la candidata](docs/graphics/views/rc-voramar.jpg). Es un punto a revisar en el dibujo lejano. No se modificó el terreno.
+
+La candidata completó el regreso al coche en Alta web, [Eco con mandos táctiles](docs/graphics/views/rc-vuelo-eco.jpg) y vista cenital sin red. Estas pruebas adelantan el reloj para validar el control, la velocidad, el ascenso y el aterrizaje. Se toman las fotos en esta modalidad para evitar que las capturas alteren las medidas de fluidez.
+
+### Carga y memoria en tres vueltas sobre `fc8920e`
+
+En las [cuatro aperturas de la candidata](docs/graphics/rc-game.json) se recorrieron once vistas tres veces por configuración. Cada vista tiene 40 fotogramas de calentamiento y 180 intervalos medidos. Se registraron 23 760 intervalos en Chrome 159.0.8154.107, Apple M4, ANGLE Metal. El primer envío y las peticiones se midieron una vez por apertura. Los bytes HTTP adicionales corresponden al cuerpo de los recursos, aparte del HTML. La GPU es una estimación a partir de los recursos activos.
+
+| Configuración en orden de ejecución | Primer envío en s | Cuerpos HTTP en bytes | GPU en Remolins al final de cada vuelta en MiB | Pico estimado en MiB |
+|---|---:|---:|---|---:|
+| Alta web | 10,03 | 5 213 604 | 577,49 / 578,97 / 579,13 | 599,20 |
+| Eco autónoma | 9,75 | 0 | 369,24 / 370,24 / 370,24 | 381,41 |
+| Eco web | 10,44 | 4 716 743 | 369,08 / 370,20 / 370,20 | 381,53 |
+| Alta autónoma | 8,31 | 0 | 577,49 / 578,97 / 578,97 | 598,89 |
+
+En la última visita de cada vuelta quedaron 42 sectores y 420 texturas en Alta y 21 sectores y 402 texturas en Eco. Las geometrías pasaron de 750 a 764 en Alta y de 664 a 672 en Eco. Entre la segunda y la tercera vuelta los búferes de Chrome mantuvieron el tamaño en las cuatro aperturas. La diferencia máxima de la estimación de GPU fue de 0,16 MiB. La prueba cubre tres vueltas, por lo que queda abierta la estabilidad en sesiones prolongadas de móvil.
+
+## 24 · Comparación de rendimiento con la ciudad de los patios
+
+Se alternaron A, B, B, A y después B, A, A, B. A es la ciudad limpia `fc8920e` y B la propuesta `7754953`. Las series de [Alta](docs/graphics/rc-alta.json) y [Eco](docs/graphics/rc-eco.json), y las inversas de [Alta](docs/graphics/rc-alta-inversa.json) y [Eco](docs/graphics/rc-eco-inversa.json), se ejecutaron una a una. Se usó el HTML autónomo sin red. Hay 63 360 intervalos, con 15 840 por fila. En Eco se emula el tacto a 844 × 390 con DPR 1. En las dos primeras aperturas la resolución bajó en algún momento a 717 × 331. En Alta se usaron 1280 × 720.
+
+El [desglose por lugar, calidad y sesión](docs/graphics/rc-summary.json) conserva las ocho aperturas de cada calidad. Los FPS ponderan la duración de cada toma, calculada a partir de su frecuencia redondeada. Las tres cifras de tiempo son medianas de los respectivos percentiles de cada toma de 180 intervalos. Llamadas y triángulos son medias de las medianas de cada toma. Los máximos incluyen los tirones.
+
+| Calidad y versión | FPS | Mediana / p95 / p99 en ms | Máximo en ms | Llamadas | Triángulos | GPU mediana en MiB |
+|---|---:|---|---:|---:|---:|---:|
+| Alta, ciudad | 38,65 | 24,65 / 38,70 / 48,75 | 164,3 | 531 | 1 631 660 | 573,83 |
+| Alta, propuesta | 39,69 | 23,00 / 34,50 / 46,95 | 182,0 | 536 | 1 611 432 | 575,98 |
+| Eco, ciudad | 58,54 | 16,70 / 20,90 / 23,30 | 58,1 | 320 | 916 699 | 368,70 |
+| Eco, propuesta | 58,21 | 16,70 / 20,60 / 23,00 | 129,6 | 320 | 911 596 | 368,90 |
+
+En Alta las sesiones de la propia ciudad oscilaron entre 33,55 y 45,85 FPS. La propuesta pasó de 38,04 a 43,64. En Eco una apertura de cada edición se quedó en 54–56 FPS y las demás rondaron los 59–60. La carga del equipo varió durante las series. La diferencia global es demasiado pequeña para atribuir una mejora de velocidad a la propuesta.
+
+En Heliòpolis los FPS de Alta pasaron de 30,83 a 33,60 al combinar los dos órdenes, pero el p99 pasó de 64,60 a 88,10 ms. También hubo un máximo de 129,6 ms en Eco. La horquilla del Desert bajó de 54,92 a 50,53 FPS en Alta. Conviene revisar especialmente estas dos escenas.
+
+Se hicieron [ocho salidas con la tecla W](docs/graphics/rc-drive.json) sobre el HTML autónomo, sin modificar las entradas ni la velocidad de la simulación. Se mantuvo la tecla durante 4400 ms tras calentar el dibujo. En [Sant Tomàs de noche](docs/graphics/views/rc-noche.jpg) y en Heliòpolis todas las salidas alcanzaron 151 km/h. Ningún intervalo superó 50 ms. El peor fue de 33,4 ms en la candidata y de 16,8 ms en la ciudad. El navegador enlazó 13 programas en las salidas nocturnas de la propuesta frente a 6 en la original, y 4 o 5 frente a 1 junto a la playa. El equipo tenía menos carga que en las series largas. Esta comprobación corta no descarta que vuelva a aparecer un tirón.
 
 ## Pendiente antes de una publicación
 

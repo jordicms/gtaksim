@@ -116,7 +116,7 @@ BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --ca
 BRISA_CAPTURAS="$BRISA_CAPTURAS/normal" node scripts/graphics/benchmark.mjs --city --pixels "$BRISA_CAPTURAS/normal.json"
 ```
 
-`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
+`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. Con `fc8920e` se mide también la piscina de Remolins desde la acera y se fotografían les Agulles, Fleming y Sant Roc. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
 
 `--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva de la copia de revisión contra la ciudad. `Brisa-Comparativa.html` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar este visor junto a `Brisa-Candidata.html` para poder saltar de una vista a la partida.
 
@@ -142,7 +142,7 @@ En otra terminal, sitúate en el directorio que imprimió `echo`. Ejecuta las pr
 export BRISA_URL=http://127.0.0.1:5241/
 BRISA_CAPTURAS="$PWD/vuelo-real" node scripts/avioneta.mjs --real
 BRISA_CAPTURAS="$PWD/avenida" node scripts/paseo.mjs --completo
-for prueba in mandos nitidez superficies retrovisores navegador avioneta recorrido
+for prueba in mandos nitidez superficies retrovisores navegador avioneta circulacion recorrido
 do
   BRISA_CAPTURAS="$PWD/$prueba" node "scripts/$prueba.mjs" || break
 done
@@ -150,7 +150,16 @@ done
 
 Para contrastar el vuelo y los recorridos guiados, se repiten `--real` y `--completo` desde una compilación limpia del mapa con su propio servidor local. La prueba de vuelo usa el reloj real del navegador y toma intervalos desde la salida en coche hasta el aparcamiento de la avioneta. Incluye los accesos por tierra. La modalidad ordinaria de `avioneta` adelanta el reloj para verificar los mandos, la ruta, el aterrizaje y la vuelta al coche. Las capturas del vuelo proceden de esta segunda modalidad. Los saltos a destinos del recorrido de costa tampoco se usan como medición de FPS.
 
-`paseo --completo` usa las rutas públicas de Brisa. Se puede separar en dos procesos añadiendo `--alta` o `--eco`. El coche es el Serra con Rapier. La ruta a pie se hace a paso rápido. En ambas se descarga el informe de la partida al terminar. El tamaño de ventana en Eco es de 844 × 390 con DPR 2, distinto de las mediciones de 180 intervalos con DPR 1.
+El selector de `avioneta --real` ejecuta únicamente Alta. Para cronometrar también la maniobra táctil en Eco, en cada carpeta temporal de prueba se puede seleccionar esa única modalidad en una copia del guion. Se conservan las comprobaciones del original y se usa el HTML sin conexión. El vuelo incluye un tramo libre antes del regreso y tiene una duración diferente del guiado de Alta.
+
+```sh
+mkdir -p prueba-eco
+cp scripts/palancas.mjs prueba-eco/
+sed "s/cases=real?\['Alta'\]/cases=real?['Eco']/" scripts/avioneta.mjs > prueba-eco/avioneta.mjs
+BRISA_CAPTURAS="$PWD/vuelo-tactil" node prueba-eco/avioneta.mjs --real
+```
+
+`paseo --completo` usa las rutas públicas de Brisa. Se puede separar en dos procesos añadiendo `--alta` o `--eco`. El coche es el Serra con Rapier. La ruta a pie se hace a paso rápido. En ambas se descarga el informe de la partida al terminar. El tamaño de ventana en Eco es de 844 × 390 con DPR 2, distinto de las mediciones de 180 intervalos y del vuelo en Eco con DPR 1.
 
 ### Protocolo común
 
