@@ -6,7 +6,7 @@ import {wind} from '../src/graphics/vegetation/wind.js'
 import {catalog} from '../src/graphics/assets/catalog.js'
 import {disposeModel,modelCost,modelStore} from '../src/graphics/assets/models.js'
 import {presentation} from '../src/graphics/assets/presentation.js'
-import {pairTrees} from '../src/forest.js'
+import {woodland} from '../src/forest.js'
 
 const generate=kind=>plant(kind,()=>new T.Texture({width:256,height:256}))
 test('Las seis especies se reproducen con las mismas semillas dentro del presupuesto',()=>{
@@ -33,29 +33,32 @@ test('Un bosque gestionado sigue permutando sus árboles e impostores al cruzar 
  const scene=new T.Scene(),group=new T.Group()
  const geometry=new T.BoxGeometry(.8,1,.8)
  geometry.name='Seto.Copa'
- const mat=new T.MeshLambertMaterial()
- const near=new T.InstancedMesh(geometry,mat,2),far=new T.InstancedMesh(new T.PlaneGeometry(),mat,2)
- near.userData.vegetation='managed'
- const records=[{x:0,z:0,detail:1},{x:40,z:0,detail:1}]
- for(const [i,t] of records.entries()){
-   const m=new T.Matrix4().makeTranslation(t.x,.5,0)
-   near.setMatrixAt(i,m)
-   far.setMatrixAt(1-i,m)
-   near.setColorAt(i,new T.Color(0xffffff))
-   far.setColorAt(1-i,new T.Color(0xffffff))
+ // Exercise the same public path on either side of the change from
+ // pairTrees to pairInstances. Only the atlas canvas is stubbed.
+ const original=globalThis.document
+ const ctx=new Proxy({},{get:()=>()=>{}})
+ globalThis.document={createElement:()=>({getContext:()=>ctx})}
+ try{
+   const trees=woodland(()=>{},{Seto:geometry})(group)
+   for(const x of [0,40])trees.add(x,.03,0,1,'scrub')
+   trees.flush()
+ }finally{
+   if(original)globalThis.document=original
+   else delete globalThis.document
  }
- group.add(near,far);scene.add(group)
- const update=pairTrees(records,[near],far)
+ const [near,far]=group.children
+ scene.add(group)
  const store=modelStore({source(){assert.fail('Descarga inesperada')},generate})
  const camera=new T.PerspectiveCamera(54,1.5,.1,1000)
  const display=presentation(scene,store)
  for(const x of [0,40,0]){
-   update(x,0,20);camera.position.set(x,1,3)
+   group.userData.updateTrees(x,0,54,450);camera.position.set(x,1,3)
    display.before(camera,720);display.after();await display.ready()
    const row=display.before(camera,720)
    assert.equal(row.instances['plant.shrub'],1)
    assert.equal(near.count+far.count,2)
    assert.equal(far.count,1);assert.equal(far.visible,true)
+   assert.equal(far.instanceMatrix.getComponent(0,12),40-x)
    const sprig=display.root.children.find(m=>m.material.name==='spray')
    assert.equal(sprig.instanceMatrix.array[12],x)
    assert.equal(sprig.instanceMatrix.array[13],.5)
