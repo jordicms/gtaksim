@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#113738">
+<title>Brisa · Laboratorio gráfico</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="sun" viewBox="0 0 42 42">
+  <circle cx="21" cy="21" r="20" fill="#ffb553"/>
+  <path d="M1 22Q10 15 21 20T41 20A20 20 0 0 1 1 22Z" fill="#137572"/>
+  <path d="M2 25Q10 19 21 24T40 23M5 31Q13 26 21 30T37 30M10 36Q16 33 23 36T32 36" stroke="#fff4d8" stroke-width="2.4" fill="none"/>
+ </symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+</svg>
+<canvas id="view" aria-label="Vista tridimensional. Arrastra para girar y usa WASD para moverte."></canvas>
+<canvas id="base" hidden aria-hidden="true"></canvas>
+<main id="hud">
+ <div id="divider" hidden>
+  <div class="flag before">Actual</div><div class="flag after">Propuesta</div>
+  <button id="grip" role="slider" aria-label="Separación entre actual y propuesta" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50">
+   <svg class="icon back"><use href="#arrow"/></svg><svg class="icon"><use href="#arrow"/></svg>
+  </button>
+ </div>
+ <header>
+  <div class="brand plate"><svg><use href="#sun"/></svg><div><strong>BRISA</strong><small>Laboratorio gráfico</small></div></div>
+  <nav class="plate modes" aria-label="Comparación">
+   <button data-mode="original">Actual</button>
+   <button data-mode="split" aria-pressed="true"><svg class="icon"><use href="#split"/></svg>Comparar</button>
+   <button data-mode="enhanced">Propuesta</button>
+  </nav>
+  <div class="actions plate">
+   <button id="save" aria-label="Guardar comparación PNG" title="Guardar comparación PNG"><svg class="icon"><use href="#camera"/></svg></button>
+   <button id="settings" aria-expanded="false" aria-controls="panel"><svg class="icon"><use href="#sliders"/></svg><span>Ajustes</span></button>
+  </div>
+ </header>
+ <aside class="plate" id="panel" hidden aria-label="Ajustes gráficos">
+  <div class="panelHead"><b>Ajustes gráficos</b><button id="close" aria-label="Cerrar ajustes">×</button></div>
+  <div class="segments" role="group" aria-label="Perfil gráfico" id="profiles"></div>
+  <p id="resolution"></p>
+  <details id="buffers">
+   <summary>Calidad de ambas vistas</summary>
+   <label>Relieve<select id="photoSize"><option value="256">256 px</option><option value="512">512 px</option></select></label>
+   <label>Mapa de sombras<select id="shadowSize">
+    <option value="1024">1024 px</option><option value="2048">2048 px</option><option value="3072">3072 px</option>
+   </select></label>
+   <label>Suavizado HDR<select id="samples"><option value="4">MSAA ×4</option><option value="0">Sin MSAA</option></select></label>
+  </details>
+  <div id="cityChoice" hidden>
+   <label>Catálogo urbano<select id="source"></select></label>
+   <p class="note" id="sourceNote"></p>
+   <label id="focusLabel">Encuadre<select id="focus">
+    <option value="route">Recorrido</option>
+    <option value="bench">Banco más cercano</option>
+    <option value="bin">Papelera más cercana</option>
+   </select></label>
+   <p class="note" id="focusNote" hidden></p>
+  </div>
+  <div id="collectionPanel" hidden>
+   <label id="referenceLabel">Referencia<select id="reference"></select></label>
+   <p class="note" id="compareNote"></p>
+   <div id="vehicleControls" hidden>
+    <label>Carrocería<select id="paint"></select></label>
+    <label>Dirección <output id="turnValue"></output><input type="range" id="turn" min="-30" max="30" step="1" value="0"></label>
+    <label>Suspensión <output id="springValue"></output><input type="range" id="spring" min="-6" max="6" step=".5" value="0"></label>
+   </div>
+  </div>
+  <div class="panelGroup" id="techniques"></div>
+  <div id="tuning">
+   <label>Exposición <output id="evValue"></output><input type="range" id="ev" min="0.82" max="1.25" step=".005" value="1.065"></label>
+   <label id="variantLabel">Acabado del modelo<select id="variant"></select></label>
+   <div id="surfaceOptions" hidden></div>
+  </div>
+  <p class="note" id="assetsInfo"></p>
+  <button class="plain" id="reset">Restablecer ajustes</button>
+  <button class="plain" id="retry" hidden>Reintentar modelos</button>
+ </aside>
+ <section class="plate" id="diagnostics">
+  <button id="stats" aria-expanded="false" aria-controls="measures">
+   <svg class="icon"><use href="#chart"/></svg><b id="fps">— FPS</b><span id="quality"></span><span id="working" hidden>Preparando</span>
+  </button>
+  <div id="measures" hidden><div id="readings"></div><p class="note" id="statNote"></p></div>
+ </section>
+ <div id="pad" class="plate" hidden aria-label="Controles táctiles">
+  <button data-key="left" aria-label="Izquierda">←</button><button data-key="up" aria-label="Avanzar">↑</button>
+  <button data-key="down" aria-label="Retroceder">↓</button><button data-key="right" aria-label="Derecha">→</button>
+ </div>
+ <footer>
+  <section class="plate transport">
+   <button id="prev" title="Vista anterior" aria-label="Vista anterior"><svg class="icon back"><use href="#arrow"/></svg></button>
+   <label class="picker"><span class="overline"><svg class="icon"><use href="#pin"/></svg><span id="category">Benicàssim</span></span><select id="scene" aria-label="Escenario, modelo o material"></select></label>
+   <button id="next" title="Siguiente vista" aria-label="Siguiente vista"><svg class="icon"><use href="#arrow"/></svg></button>
+   <span class="line"></span>
+   <button id="play" title="Reanudar o detener el tiempo" aria-label="Reproducir" aria-pressed="false"><svg class="icon"><use href="#playIcon"/></svg></button>
+   <label class="hour"><span><svg class="icon"><use href="#clock"/></svg><output id="clockLabel">12:00</output></span>
+    <input id="hour" aria-label="Hora del día" type="range" min="0" max="1439" step="1"></label>
+   <button id="home" title="Restaurar el encuadre" aria-label="Restaurar el encuadre"><svg class="icon"><use href="#refresh"/></svg></button>
+  </section>
+  <div id="instructions">Arrastra para girar · WASD para moverte · Espacio para animar · H para ocultar</div>
+ </footer>
+ <output id="notice" hidden role="status"></output>
+ <small id="credit">© OpenStreetMap · Catastro · Mapzen · Poly Haven · PNOA MA 2024 / IGN</small>
+</main>
+<button id="show" aria-label="Mostrar controles" hidden>Mostrar</button>
+<section id="splash">
+ <svg><use href="#sun"/></svg>
+ <strong>BRISA</strong><span>Benicàssim · Laboratorio gráfico</span>
+ <div class="rail"></div><p id="status" role="status">Preparando el mapa…</p>
+ <button id="reload" hidden>Reintentar</button>
+</section>
+<script>/*JS*/</script>
+</body></html>

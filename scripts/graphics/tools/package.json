@@ -1,0 +1,8 @@
+{
+  "name": "brisa-graphics-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "meshoptimizer": "0.22.0"
+  }
+}

@@ -1,0 +1,2270 @@
+{
+  "chrome": "159.0.8154.107",
+  "node": "v24.22.3 arm64",
+  "start": "2026-12-17T07:12:12.044Z",
+  "system": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "samples": 4,
+    "gpuTimer": true,
+    "viewport": [
+      592,
+      384
+    ]
+  },
+  "frames": 24,
+  "warm": 5,
+  "rows": [
+    {
+      "key": "banco_paseo",
+      "style": "real",
+      "decodeMs": 1.9,
+      "firstSubmitMs": 7.4,
+      "calls": 2,
+      "triangles": 1936,
+      "geometries": 2,
+      "textures": 2,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.28,
+        "p95": 2.983,
+        "p99": 3.162,
+        "max": 3.162
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "banco_paseo",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 8.8,
+      "calls": 2,
+      "triangles": 384,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.411,
+        "p95": 2.871,
+        "p99": 3.047,
+        "max": 3.047
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "banco_paseo",
+      "style": "toon",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 7.3,
+      "calls": 3,
+      "triangles": 3616,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.267,
+        "p95": 2.962,
+        "p99": 2.982,
+        "max": 2.982
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "real",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 11,
+      "calls": 2,
+      "triangles": 836,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.711,
+        "p95": 2.998,
+        "p99": 3.002,
+        "max": 3.002
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "low",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 11.2,
+      "calls": 2,
+      "triangles": 84,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 1.869,
+        "p95": 3.055,
+        "p99": 3.066,
+        "max": 3.066
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "toon",
+      "decodeMs": 1,
+      "firstSubmitMs": 10.9,
+      "calls": 3,
+      "triangles": 1672,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.735,
+        "p95": 3.182,
+        "p99": 3.417,
+        "max": 3.417
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "papelera",
+      "style": "real",
+      "decodeMs": 0.3,
+      "firstSubmitMs": 10.5,
+      "calls": 2,
+      "triangles": 636,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.7,
+        "max": 0.7
+      },
+      "gpuMs": {
+        "median": 2.053,
+        "p95": 2.859,
+        "p99": 2.898,
+        "max": 2.898
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "papelera",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 9.7,
+      "calls": 1,
+      "triangles": 132,
+      "geometries": 2,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.735,
+        "p95": 3.086,
+        "p99": 3.087,
+        "max": 3.087
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "papelera",
+      "style": "toon",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 11.9,
+      "calls": 3,
+      "triangles": 1048,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.591,
+        "p95": 2.932,
+        "p99": 3.252,
+        "max": 3.252
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "farola",
+      "style": "real",
+      "decodeMs": 0.9,
+      "firstSubmitMs": 12.6,
+      "calls": 2,
+      "triangles": 1190,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.249,
+        "p95": 3.126,
+        "p99": 3.24,
+        "max": 3.24
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "farola",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 12.7,
+      "calls": 2,
+      "triangles": 186,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.126,
+        "p95": 2.801,
+        "p99": 2.905,
+        "max": 2.905
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "farola",
+      "style": "toon",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 11.8,
+      "calls": 3,
+      "triangles": 1740,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.2,
+        "p95": 2.971,
+        "p99": 2.978,
+        "max": 2.978
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "real",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 12.2,
+      "calls": 2,
+      "triangles": 712,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.302,
+        "p95": 2.927,
+        "p99": 3.075,
+        "max": 3.075
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 11.3,
+      "calls": 1,
+      "triangles": 236,
+      "geometries": 2,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.615,
+        "p95": 2.979,
+        "p99": 3.021,
+        "max": 3.021
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "toon",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 11.7,
+      "calls": 3,
+      "triangles": 1088,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.623,
+        "p95": 3.052,
+        "p99": 3.186,
+        "max": 3.186
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "silla_terraza",
+      "style": "real",
+      "decodeMs": 0.4,
+      "firstSubmitMs": 10.6,
+      "calls": 1,
+      "triangles": 800,
+      "geometries": 2,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.482,
+        "p95": 3.017,
+        "p99": 3.06,
+        "max": 3.06
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "silla_terraza",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 10.3,
+      "calls": 1,
+      "triangles": 336,
+      "geometries": 2,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 2.562,
+        "p95": 3.199,
+        "p99": 3.303,
+        "max": 3.303
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "silla_terraza",
+      "style": "toon",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 10.6,
+      "calls": 2,
+      "triangles": 1408,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 2.463,
+        "p95": 2.944,
+        "p99": 3.029,
+        "max": 3.029
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "real",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 22.1,
+      "calls": 4,
+      "triangles": 524,
+      "geometries": 5,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.589,
+        "p95": 3.046,
+        "p99": 3.131,
+        "max": 3.131
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "low",
+      "decodeMs": 0.9,
+      "firstSubmitMs": 23.3,
+      "calls": 4,
+      "triangles": 148,
+      "geometries": 5,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.653,
+        "p95": 3.115,
+        "p99": 3.14,
+        "max": 3.14
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "toon",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 22.7,
+      "calls": 5,
+      "triangles": 1016,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.356,
+        "p95": 2.941,
+        "p99": 3.04,
+        "max": 3.04
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "real",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 10.8,
+      "calls": 2,
+      "triangles": 1836,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 1.793,
+        "p95": 2.894,
+        "p99": 3.033,
+        "max": 3.033
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 10,
+      "calls": 2,
+      "triangles": 204,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.867,
+        "p95": 3.157,
+        "p99": 3.19,
+        "max": 3.19
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "toon",
+      "decodeMs": 0.4,
+      "firstSubmitMs": 8.4,
+      "calls": 3,
+      "triangles": 3672,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.787,
+        "p95": 3.542,
+        "p99": 3.558,
+        "max": 3.558
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "tumbona",
+      "style": "real",
+      "decodeMs": 0.4,
+      "firstSubmitMs": 10.6,
+      "calls": 2,
+      "triangles": 1200,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.698,
+        "p95": 3.152,
+        "p99": 3.195,
+        "max": 3.195
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "tumbona",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 11.4,
+      "calls": 1,
+      "triangles": 368,
+      "geometries": 2,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.656,
+        "p95": 3.073,
+        "p99": 3.097,
+        "max": 3.097
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "tumbona",
+      "style": "toon",
+      "decodeMs": 0.4,
+      "firstSubmitMs": 10.2,
+      "calls": 3,
+      "triangles": 2272,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.871,
+        "p95": 3.362,
+        "p99": 3.365,
+        "max": 3.365
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "real",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 21.1,
+      "calls": 2,
+      "triangles": 948,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.767,
+        "p95": 3.113,
+        "p99": 3.157,
+        "max": 3.157
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "low",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 21.5,
+      "calls": 2,
+      "triangles": 88,
+      "geometries": 3,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.509,
+        "p95": 3.041,
+        "p99": 3.281,
+        "max": 3.281
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "toon",
+      "decodeMs": 0.3,
+      "firstSubmitMs": 15.2,
+      "calls": 3,
+      "triangles": 1256,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 2.708,
+        "p95": 3.038,
+        "p99": 3.13,
+        "max": 3.13
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "palmera",
+      "style": "real",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 14.8,
+      "calls": 3,
+      "triangles": 15692,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 3.149,
+        "p95": 3.555,
+        "p99": 3.56,
+        "max": 3.56
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "palmera",
+      "style": "low",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 21,
+      "calls": 3,
+      "triangles": 1012,
+      "geometries": 4,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.588,
+        "p95": 3.006,
+        "p99": 3.068,
+        "max": 3.068
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "palmera",
+      "style": "toon",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 15.3,
+      "calls": 4,
+      "triangles": 12024,
+      "geometries": 5,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.5,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 3.158,
+        "p95": 3.523,
+        "p99": 3.547,
+        "max": 3.547
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "pino",
+      "style": "real",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 15,
+      "calls": 5,
+      "triangles": 13248,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 3.187,
+        "p95": 3.71,
+        "p99": 3.737,
+        "max": 3.737
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "pino",
+      "style": "low",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 17.4,
+      "calls": 5,
+      "triangles": 1705,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.817,
+        "p95": 3.242,
+        "p99": 3.322,
+        "max": 3.322
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "pino",
+      "style": "toon",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 14.7,
+      "calls": 6,
+      "triangles": 8796,
+      "geometries": 7,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.94,
+        "p95": 3.42,
+        "p99": 3.423,
+        "max": 3.423
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "olivo",
+      "style": "real",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 14.7,
+      "calls": 4,
+      "triangles": 14168,
+      "geometries": 5,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "gpuMs": {
+        "median": 3.139,
+        "p95": 3.556,
+        "p99": 3.574,
+        "max": 3.574
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "olivo",
+      "style": "low",
+      "decodeMs": 0.3,
+      "firstSubmitMs": 13.1,
+      "calls": 4,
+      "triangles": 1658,
+      "geometries": 5,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "gpuMs": {
+        "median": 2.298,
+        "p95": 2.958,
+        "p99": 2.991,
+        "max": 2.991
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "olivo",
+      "style": "toon",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 13.1,
+      "calls": 5,
+      "triangles": 8928,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.1,
+        "p95": 0.1,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "gpuMs": {
+        "median": 0.282,
+        "p95": 3.039,
+        "p99": 3.087,
+        "max": 3.087
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "naranjo",
+      "style": "real",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 14.4,
+      "calls": 6,
+      "triangles": 8968,
+      "geometries": 7,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 2.966,
+        "p95": 3.384,
+        "p99": 3.736,
+        "max": 3.736
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "naranjo",
+      "style": "low",
+      "decodeMs": 0.8,
+      "firstSubmitMs": 21.5,
+      "calls": 6,
+      "triangles": 1220,
+      "geometries": 7,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 2.238,
+        "p95": 3.067,
+        "p99": 3.084,
+        "max": 3.084
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "naranjo",
+      "style": "toon",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 17,
+      "calls": 7,
+      "triangles": 8488,
+      "geometries": 8,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 3.059,
+        "p95": 3.447,
+        "p99": 3.493,
+        "max": 3.493
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "adelfa",
+      "style": "real",
+      "decodeMs": 0.7,
+      "firstSubmitMs": 14.7,
+      "calls": 5,
+      "triangles": 12202,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 3.129,
+        "p95": 3.632,
+        "p99": 3.68,
+        "max": 3.68
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "adelfa",
+      "style": "low",
+      "decodeMs": 0.5,
+      "firstSubmitMs": 18.2,
+      "calls": 5,
+      "triangles": 1768,
+      "geometries": 6,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.641,
+        "p95": 3.349,
+        "p99": 3.372,
+        "max": 3.372
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "adelfa",
+      "style": "toon",
+      "decodeMs": 0.6,
+      "firstSubmitMs": 16.4,
+      "calls": 6,
+      "triangles": 8268,
+      "geometries": 7,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 3.179,
+        "p95": 3.546,
+        "p99": 3.573,
+        "max": 3.573
+      },
+      "gpuSamples": 21
+    },
+    {
+      "key": "utilitario",
+      "style": "real",
+      "decodeMs": 2.9,
+      "firstSubmitMs": 23.1,
+      "calls": 125,
+      "triangles": 32554,
+      "geometries": 126,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1.6,
+        "p99": 1.7,
+        "max": 1.7
+      },
+      "gpuMs": {
+        "median": 3.013,
+        "p95": 3.925,
+        "p99": 3.964,
+        "max": 3.964
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "utilitario",
+      "style": "low",
+      "decodeMs": 1.4,
+      "firstSubmitMs": 9.3,
+      "calls": 50,
+      "triangles": 2656,
+      "geometries": 51,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.6,
+        "p99": 0.7,
+        "max": 0.7
+      },
+      "gpuMs": {
+        "median": 2.95,
+        "p95": 3.212,
+        "p99": 3.222,
+        "max": 3.222
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "utilitario",
+      "style": "toon",
+      "decodeMs": 2,
+      "firstSubmitMs": 13.2,
+      "calls": 129,
+      "triangles": 39742,
+      "geometries": 130,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.7,
+        "p95": 0.9,
+        "p99": 1,
+        "max": 1
+      },
+      "gpuMs": {
+        "median": 3.308,
+        "p95": 3.506,
+        "p99": 3.547,
+        "max": 3.547
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "berlina",
+      "style": "real",
+      "decodeMs": 2.5,
+      "firstSubmitMs": 20.5,
+      "calls": 126,
+      "triangles": 33630,
+      "geometries": 127,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.7,
+        "p95": 1.3,
+        "p99": 1.6,
+        "max": 1.6
+      },
+      "gpuMs": {
+        "median": 3.361,
+        "p95": 3.662,
+        "p99": 3.847,
+        "max": 3.847
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "berlina",
+      "style": "low",
+      "decodeMs": 1.5,
+      "firstSubmitMs": 10,
+      "calls": 50,
+      "triangles": 2768,
+      "geometries": 51,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.5,
+        "p95": 0.8,
+        "p99": 0.8,
+        "max": 0.8
+      },
+      "gpuMs": {
+        "median": 3.222,
+        "p95": 3.685,
+        "p99": 3.848,
+        "max": 3.848
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "berlina",
+      "style": "toon",
+      "decodeMs": 2.2,
+      "firstSubmitMs": 14.2,
+      "calls": 131,
+      "triangles": 40906,
+      "geometries": 132,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1.1,
+        "p99": 1.3,
+        "max": 1.3
+      },
+      "gpuMs": {
+        "median": 3.255,
+        "p95": 3.611,
+        "p99": 3.68,
+        "max": 3.68
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "taxi",
+      "style": "real",
+      "decodeMs": 2.5,
+      "firstSubmitMs": 21.2,
+      "calls": 132,
+      "triangles": 34562,
+      "geometries": 133,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1.2,
+        "p99": 1.2,
+        "max": 1.2
+      },
+      "gpuMs": {
+        "median": 3.071,
+        "p95": 3.909,
+        "p99": 3.936,
+        "max": 3.936
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "taxi",
+      "style": "low",
+      "decodeMs": 1,
+      "firstSubmitMs": 8.1,
+      "calls": 52,
+      "triangles": 2792,
+      "geometries": 53,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.6,
+        "p95": 1.1,
+        "p99": 1.2,
+        "max": 1.2
+      },
+      "gpuMs": {
+        "median": 2.89,
+        "p95": 3.245,
+        "p99": 3.449,
+        "max": 3.449
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "taxi",
+      "style": "toon",
+      "decodeMs": 2.6,
+      "firstSubmitMs": 15.4,
+      "calls": 137,
+      "triangles": 41838,
+      "geometries": 138,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1,
+        "p99": 1.1,
+        "max": 1.1
+      },
+      "gpuMs": {
+        "median": 3.293,
+        "p95": 3.708,
+        "p99": 3.752,
+        "max": 3.752
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "suv",
+      "style": "real",
+      "decodeMs": 2.2,
+      "firstSubmitMs": 22.1,
+      "calls": 133,
+      "triangles": 32950,
+      "geometries": 134,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1.2,
+        "p99": 1.2,
+        "max": 1.2
+      },
+      "gpuMs": {
+        "median": 2.886,
+        "p95": 3.804,
+        "p99": 3.904,
+        "max": 3.904
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "suv",
+      "style": "low",
+      "decodeMs": 1.3,
+      "firstSubmitMs": 9,
+      "calls": 55,
+      "triangles": 2976,
+      "geometries": 56,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.4,
+        "p95": 0.7,
+        "p99": 0.8,
+        "max": 0.8
+      },
+      "gpuMs": {
+        "median": 2.459,
+        "p95": 3.394,
+        "p99": 3.452,
+        "max": 3.452
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "suv",
+      "style": "toon",
+      "decodeMs": 2.8,
+      "firstSubmitMs": 15.6,
+      "calls": 137,
+      "triangles": 40230,
+      "geometries": 138,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.7,
+        "p95": 1.1,
+        "p99": 1.4,
+        "max": 1.4
+      },
+      "gpuMs": {
+        "median": 3.406,
+        "p95": 3.848,
+        "p99": 3.88,
+        "max": 3.88
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "furgoneta",
+      "style": "real",
+      "decodeMs": 1.9,
+      "firstSubmitMs": 20.6,
+      "calls": 114,
+      "triangles": 31580,
+      "geometries": 115,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1.1,
+        "p99": 1.3,
+        "max": 1.3
+      },
+      "gpuMs": {
+        "median": 3.315,
+        "p95": 3.784,
+        "p99": 4.338,
+        "max": 4.338
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "furgoneta",
+      "style": "low",
+      "decodeMs": 1.2,
+      "firstSubmitMs": 8.4,
+      "calls": 50,
+      "triangles": 2664,
+      "geometries": 51,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.4,
+        "p95": 0.7,
+        "p99": 0.7,
+        "max": 0.7
+      },
+      "gpuMs": {
+        "median": 3.065,
+        "p95": 3.639,
+        "p99": 3.67,
+        "max": 3.67
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "furgoneta",
+      "style": "toon",
+      "decodeMs": 1.7,
+      "firstSubmitMs": 14.9,
+      "calls": 119,
+      "triangles": 36842,
+      "geometries": 120,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.8,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "gpuMs": {
+        "median": 3.24,
+        "p95": 3.709,
+        "p99": 3.871,
+        "max": 3.871
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "clasico",
+      "style": "real",
+      "decodeMs": 1.7,
+      "firstSubmitMs": 20.9,
+      "calls": 104,
+      "triangles": 32468,
+      "geometries": 105,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.5,
+        "p95": 0.9,
+        "p99": 1,
+        "max": 1
+      },
+      "gpuMs": {
+        "median": 2.63,
+        "p95": 3.632,
+        "p99": 3.793,
+        "max": 3.793
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "clasico",
+      "style": "low",
+      "decodeMs": 1.1,
+      "firstSubmitMs": 11.2,
+      "calls": 45,
+      "triangles": 2772,
+      "geometries": 46,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.6,
+        "max": 0.6
+      },
+      "gpuMs": {
+        "median": 2.525,
+        "p95": 3.162,
+        "p99": 3.329,
+        "max": 3.329
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "clasico",
+      "style": "toon",
+      "decodeMs": 3.2,
+      "firstSubmitMs": 17.4,
+      "calls": 107,
+      "triangles": 38804,
+      "geometries": 108,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 2.254,
+        "p95": 3.103,
+        "p99": 3.236,
+        "max": 3.236
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "superdeportivo",
+      "style": "real",
+      "decodeMs": 1.6,
+      "firstSubmitMs": 21,
+      "calls": 108,
+      "triangles": 32114,
+      "geometries": 109,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 0.613,
+        "p95": 3.512,
+        "p99": 3.515,
+        "max": 3.515
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "superdeportivo",
+      "style": "low",
+      "decodeMs": 1,
+      "firstSubmitMs": 6.8,
+      "calls": 56,
+      "triangles": 2908,
+      "geometries": 57,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.6,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.2,
+        "p99": 0.2,
+        "max": 0.2
+      },
+      "gpuMs": {
+        "median": 0.201,
+        "p95": 2.99,
+        "p99": 3.071,
+        "max": 3.071
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "superdeportivo",
+      "style": "toon",
+      "decodeMs": 1.6,
+      "firstSubmitMs": 12.9,
+      "calls": 113,
+      "triangles": 39298,
+      "geometries": 114,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.7,
+        "p95": 1.3,
+        "p99": 1.5,
+        "max": 1.5
+      },
+      "gpuMs": {
+        "median": 3.168,
+        "p95": 3.685,
+        "p99": 3.693,
+        "max": 3.693
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "roadster",
+      "style": "real",
+      "decodeMs": 1.8,
+      "firstSubmitMs": 27.9,
+      "calls": 83,
+      "triangles": 29196,
+      "geometries": 84,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.4,
+        "p95": 0.6,
+        "p99": 0.8,
+        "max": 0.8
+      },
+      "gpuMs": {
+        "median": 3.099,
+        "p95": 3.539,
+        "p99": 4.023,
+        "max": 4.023
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "roadster",
+      "style": "low",
+      "decodeMs": 0.9,
+      "firstSubmitMs": 16.7,
+      "calls": 45,
+      "triangles": 3124,
+      "geometries": 46,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "gpuMs": {
+        "median": 3.207,
+        "p95": 3.464,
+        "p99": 3.616,
+        "max": 3.616
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "roadster",
+      "style": "toon",
+      "decodeMs": 1.4,
+      "firstSubmitMs": 20.6,
+      "calls": 87,
+      "triangles": 34116,
+      "geometries": 88,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.6,
+        "p95": 1,
+        "p99": 1.5,
+        "max": 1.5
+      },
+      "gpuMs": {
+        "median": 2.935,
+        "p95": 3.791,
+        "p99": 3.806,
+        "max": 3.806
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "todoterreno",
+      "style": "real",
+      "decodeMs": 1.8,
+      "firstSubmitMs": 21.9,
+      "calls": 127,
+      "triangles": 33966,
+      "geometries": 128,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.4,
+        "p95": 0.8,
+        "p99": 0.9,
+        "max": 0.9
+      },
+      "gpuMs": {
+        "median": 2.803,
+        "p95": 3.721,
+        "p99": 3.831,
+        "max": 3.831
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "todoterreno",
+      "style": "low",
+      "decodeMs": 1.2,
+      "firstSubmitMs": 8.4,
+      "calls": 52,
+      "triangles": 3108,
+      "geometries": 53,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.6,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "gpuMs": {
+        "median": 2.934,
+        "p95": 3.461,
+        "p99": 3.546,
+        "max": 3.546
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "todoterreno",
+      "style": "toon",
+      "decodeMs": 2,
+      "firstSubmitMs": 12.6,
+      "calls": 132,
+      "triangles": 41136,
+      "geometries": 133,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.7,
+        "p95": 1.6,
+        "p99": 1.7,
+        "max": 1.7
+      },
+      "gpuMs": {
+        "median": 2.936,
+        "p95": 3.804,
+        "p99": 3.806,
+        "max": 3.806
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "muscle",
+      "style": "real",
+      "decodeMs": 1.6,
+      "firstSubmitMs": 20.4,
+      "calls": 109,
+      "triangles": 34246,
+      "geometries": 110,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "submit": {
+        "median": 0.4,
+        "p95": 0.9,
+        "p99": 1.2,
+        "max": 1.2
+      },
+      "gpuMs": {
+        "median": 0.732,
+        "p95": 3.861,
+        "p99": 3.872,
+        "max": 3.872
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "muscle",
+      "style": "low",
+      "decodeMs": 1.3,
+      "firstSubmitMs": 7.4,
+      "calls": 54,
+      "triangles": 3320,
+      "geometries": 55,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.2,
+        "p95": 0.4,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 0.238,
+        "p95": 3.084,
+        "p99": 3.153,
+        "max": 3.153
+      },
+      "gpuSamples": 24
+    },
+    {
+      "key": "muscle",
+      "style": "toon",
+      "decodeMs": 1.7,
+      "firstSubmitMs": 13.8,
+      "calls": 114,
+      "triangles": 41022,
+      "geometries": 115,
+      "textures": 4,
+      "glError": 0,
+      "interval": {
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      },
+      "submit": {
+        "median": 0.3,
+        "p95": 0.3,
+        "p99": 0.4,
+        "max": 0.4
+      },
+      "gpuMs": {
+        "median": 0.564,
+        "p95": 3.333,
+        "p99": 3.439,
+        "max": 3.439
+      },
+      "gpuSamples": 24
+    }
+  ],
+  "end": "2026-12-17T07:12:53.139Z"
+}

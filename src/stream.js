@@ -59,9 +59,9 @@ export function blockStream(scene,buildings,build,zones,south=false){
    }
    queue.sort((a,b)=>a.d-b.d)
  }
- function update(x,z,high,time=0,inFlight=false){
+ function update(x,z,high,time=0,inFlight=false,profile){
    const config=inFlight?airborne:ranges
-   const r=high?config.high:config.eco
+   const r=profile??(high?config.high:config.eco)
    if(r!==quality||Math.hypot(x-lastX,z-lastZ)>24){
      schedule(x,z,r)
      lastX=x;lastZ=z;quality=r

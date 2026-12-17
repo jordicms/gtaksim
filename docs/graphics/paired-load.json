@@ -1,0 +1,7097 @@
+{
+  "commit": "22069f420f2d41602a86e2de87cecd05ccdab409",
+  "platform": "darwin 25.6.0",
+  "node": "v24.22.3 arm64",
+  "cpu": "Apple M4",
+  "start": "2026-12-17T08:08:59.155Z",
+  "frames": 180,
+  "warm": 40,
+  "laps": 3,
+  "releaseInfo": {
+    "web/index.html": {
+      "bytes": 7729028,
+      "sha256": "68c0a82a6a73a60d5f64d1fe068f30d4a1e2673c9e817378501bbc4daaea5471"
+    },
+    "Brisa.html": {
+      "bytes": 15424523,
+      "sha256": "624f509adf1a4c50bb7ea4371494ff57c43a4e0888aaed0054e7edb1bf6a57ab"
+    },
+    "eba9f1c": {
+      "bytes": 15423945,
+      "sha256": "7f667738ca8a924a7c4a31e0b98596b98e40c2bc5e0ca740a452253b0067a2fc"
+    }
+  },
+  "cases": [
+    {
+      "mode": "Alta",
+      "offline": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "id": "centro",
+          "readyMs": 1555.8999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 697.0396266666608,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 52,
+            "released": 11,
+            "worker": 1,
+            "generated": 42,
+            "cancelled": 8,
+            "fallback": 12,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 54
+          },
+          "n": 180,
+          "ms": {
+            "median": 25.4,
+            "p95": 33.2,
+            "p99": 37.4,
+            "max": 38.9
+          },
+          "fps": 41.07,
+          "fpsDistribution": {
+            "median": 39.37,
+            "p95": 80,
+            "p99": 90.909,
+            "max": 98.039
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 7.1,
+            "p95": 18.2,
+            "p99": 23.1,
+            "max": 23.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227408128,
+            "backingStorageSize": 209962991,
+            "geometries": 393,
+            "textures": 232,
+            "geometryBytes": 154455826,
+            "gpu": {
+              "buffers": 56187984,
+              "textures": 347637264,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 448848480
+            }
+          },
+          "load": [
+            4.3037109375,
+            3.6328125,
+            4.04541015625
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "ferrandis",
+          "readyMs": 955.6000000238419,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7940.813226666671,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 93,
+            "released": 52,
+            "worker": 1,
+            "generated": 69,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 87
+          },
+          "n": 180,
+          "ms": {
+            "median": 20,
+            "p95": 27.9,
+            "p99": 31.1,
+            "max": 32.2
+          },
+          "fps": 49.75,
+          "fpsDistribution": {
+            "median": 49.751,
+            "p95": 78.74,
+            "p99": 91.743,
+            "max": 113.636
+          },
+          "calls": {
+            "median": 591,
+            "p95": 591,
+            "p99": 628,
+            "max": 632
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1875041,
+            "p99": 2083984,
+            "max": 2093564
+          },
+          "buildMs": {
+            "median": 5.1,
+            "p95": 22.7,
+            "p99": 36.4,
+            "max": 36.4
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215055136,
+            "backingStorageSize": 191622232,
+            "geometries": 381,
+            "textures": 229,
+            "geometryBytes": 136196206,
+            "gpu": {
+              "buffers": 47362636,
+              "textures": 346588692,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 438974560
+            }
+          },
+          "load": [
+            4.19921875,
+            3.6220703125,
+            4.0390625
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "horquilla",
+          "readyMs": 902.1000000238419,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8799466666629,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 134,
+            "released": 93,
+            "worker": 1,
+            "generated": 74,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 92
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.8,
+            "p95": 21.4,
+            "p99": 25.3,
+            "max": 26.3
+          },
+          "fps": 58.92,
+          "fpsDistribution": {
+            "median": 59.524,
+            "p95": 72.993,
+            "p99": 105.263,
+            "max": 106.383
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 8.3,
+            "p95": 27.2,
+            "p99": 33.9,
+            "max": 33.9
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227226348,
+            "backingStorageSize": 180363022,
+            "geometries": 359,
+            "textures": 232,
+            "geometryBytes": 124759150,
+            "gpu": {
+              "buffers": 42782644,
+              "textures": 347637280,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 435443156
+            }
+          },
+          "load": [
+            4.50341796875,
+            3.6943359375,
+            4.06201171875
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "centro-noche",
+          "readyMs": 1795.2000000476837,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -966.8366521652408,
+              -315.4359354173394
+            ],
+            "time": 1348.932906666666,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4778,
+            "blocks": 46,
+            "queued": 0,
+            "created": 182,
+            "released": 136,
+            "worker": 1,
+            "generated": 122,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              9,
+              10,
+              18
+            ],
+            "revision": 146
+          },
+          "n": 180,
+          "ms": {
+            "median": 29.6,
+            "p95": 44.8,
+            "p99": 53.3,
+            "max": 70.2
+          },
+          "fps": 32.34,
+          "fpsDistribution": {
+            "median": 33.333,
+            "p95": 46.948,
+            "p99": 65.789,
+            "max": 68.027
+          },
+          "calls": {
+            "median": 658,
+            "p95": 712,
+            "p99": 722,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2064348,
+            "p95": 2339694,
+            "p99": 2392271,
+            "max": 2402480
+          },
+          "buildMs": {
+            "median": 8.9,
+            "p95": 21.9,
+            "p99": 34.6,
+            "max": 34.6
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231808848,
+            "backingStorageSize": 211722015,
+            "geometries": 428,
+            "textures": 238,
+            "geometryBytes": 156085214,
+            "gpu": {
+              "buffers": 61135608,
+              "textures": 349472280,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 455631120
+            }
+          },
+          "load": [
+            7.025390625,
+            4.23046875,
+            4.2490234375
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vitrinas-bayer",
+          "readyMs": 202.29999995231628,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 806.7063466666599,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4947,
+            "blocks": 47,
+            "queued": 0,
+            "created": 183,
+            "released": 136,
+            "worker": 1,
+            "generated": 127,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              6,
+              21
+            ],
+            "revision": 151
+          },
+          "n": 180,
+          "ms": {
+            "median": 27.7,
+            "p95": 36.7,
+            "p99": 40.1,
+            "max": 40.9
+          },
+          "fps": 37.43,
+          "fpsDistribution": {
+            "median": 36.101,
+            "p95": 64.103,
+            "p99": 103.093,
+            "max": 120.482
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 545,
+            "max": 552
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1876387,
+            "max": 1888101
+          },
+          "buildMs": {
+            "median": 14.9,
+            "p95": 14.9,
+            "p99": 14.9,
+            "max": 14.9
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 231794132,
+            "backingStorageSize": 212425709,
+            "geometries": 465,
+            "textures": 245,
+            "geometryBytes": 156783582,
+            "gpu": {
+              "buffers": 68323764,
+              "textures": 351918948,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 465265944
+            }
+          },
+          "load": [
+            9.5771484375,
+            4.8525390625,
+            4.46826171875
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vuelo",
+          "readyMs": 2219.899999976158,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              120.94707339772364,
+              2321.8419602657264
+            ],
+            "time": 734.005681667092,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3966,
+            "blocks": 75,
+            "queued": 0,
+            "created": 266,
+            "released": 191,
+            "worker": 1,
+            "generated": 177,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              26
+            ],
+            "revision": 201
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.6,
+            "p95": 40.9,
+            "p99": 49.6,
+            "max": 50.1
+          },
+          "fps": 35.75,
+          "fpsDistribution": {
+            "median": 37.453,
+            "p95": 59.88,
+            "p99": 103.093,
+            "max": 111.111
+          },
+          "calls": {
+            "median": 856,
+            "p95": 870,
+            "p99": 872,
+            "max": 873
+          },
+          "triangles": {
+            "median": 1853715,
+            "p95": 2005610,
+            "p99": 2019865,
+            "max": 2024651
+          },
+          "buildMs": {
+            "median": 2.8,
+            "p95": 15.1,
+            "p99": 20.8,
+            "max": 20.8
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 222671404,
+            "backingStorageSize": 204887819,
+            "geometries": 664,
+            "textures": 378,
+            "geometryBytes": 149016874,
+            "gpu": {
+              "buffers": 65398316,
+              "textures": 468757516,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 579179064
+            }
+          },
+          "load": [
+            12.49365234375,
+            5.53564453125,
+            4.71142578125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro",
+          "readyMs": 2312.399999976158,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 698.8797866666584,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 307,
+            "released": 266,
+            "worker": 1,
+            "generated": 218,
+            "cancelled": 8,
+            "fallback": 30,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 248
+          },
+          "n": 180,
+          "ms": {
+            "median": 29.7,
+            "p95": 38.4,
+            "p99": 44.3,
+            "max": 46.8
+          },
+          "fps": 32.38,
+          "fpsDistribution": {
+            "median": 33.557,
+            "p95": 39.526,
+            "p99": 51.282,
+            "max": 65.359
+          },
+          "calls": {
+            "median": 608,
+            "p95": 609,
+            "p99": 669,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821256,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 8.3,
+            "p95": 28.4,
+            "p99": 62.5,
+            "max": 62.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227567936,
+            "backingStorageSize": 220608208,
+            "geometries": 647,
+            "textures": 374,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 71214260,
+              "textures": 467359420,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 583596912
+            }
+          },
+          "load": [
+            23.07470703125,
+            8.166015625,
+            5.66064453125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "ferrandis",
+          "readyMs": 1385.7000000476837,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7942.733226666659,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 348,
+            "released": 307,
+            "worker": 1,
+            "generated": 245,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 281
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.2,
+            "p95": 34.6,
+            "p99": 48.8,
+            "max": 51.9
+          },
+          "fps": 37.28,
+          "fpsDistribution": {
+            "median": 38.023,
+            "p95": 48.78,
+            "p99": 61.35,
+            "max": 72.464
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1872113,
+            "p95": 1887975,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 8.8,
+            "p95": 23.9,
+            "p99": 32.2,
+            "max": 32.2
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215841452,
+            "backingStorageSize": 202169279,
+            "geometries": 633,
+            "textures": 371,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 62174884,
+              "textures": 466310848,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 573508964
+            }
+          },
+          "load": [
+            34.19921875,
+            10.7197265625,
+            6.57666015625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "horquilla",
+          "readyMs": 1115.9000000953674,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.9065066666636,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 389,
+            "released": 348,
+            "worker": 1,
+            "generated": 250,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 286
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 20.9,
+            "p99": 24.8,
+            "max": 25
+          },
+          "fps": 58.62,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 68.966,
+            "p99": 74.627,
+            "max": 78.125
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 11.1,
+            "p95": 22.5,
+            "p99": 28.2,
+            "max": 28.2
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228401368,
+            "backingStorageSize": 190870023,
+            "geometries": 602,
+            "textures": 372,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 57375036,
+              "textures": 466660372,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 569058640
+            }
+          },
+          "load": [
+            48.11669921875,
+            13.99462890625,
+            7.7568359375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro-noche",
+          "readyMs": 2105.1999999284744,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -967.0930452938167,
+              -311.94675936323006
+            ],
+            "time": 1348.7996266666678,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4778,
+            "blocks": 46,
+            "queued": 0,
+            "created": 437,
+            "released": 391,
+            "worker": 1,
+            "generated": 298,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              9,
+              10,
+              18
+            ],
+            "revision": 340
+          },
+          "n": 180,
+          "ms": {
+            "median": 29.7,
+            "p95": 41.5,
+            "p99": 53,
+            "max": 80
+          },
+          "fps": 32.77,
+          "fpsDistribution": {
+            "median": 33.557,
+            "p95": 43.668,
+            "p99": 45.045,
+            "max": 46.083
+          },
+          "calls": {
+            "median": 658,
+            "p95": 713,
+            "p99": 721,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2067382,
+            "p95": 2339270,
+            "p99": 2394646,
+            "max": 2403732
+          },
+          "buildMs": {
+            "median": 8.9,
+            "p95": 26.3,
+            "p99": 38.7,
+            "max": 38.7
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231692712,
+            "backingStorageSize": 222232073,
+            "geometries": 664,
+            "textures": 377,
+            "geometryBytes": 166369798,
+            "gpu": {
+              "buffers": 75000516,
+              "textures": 468407992,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 588431740
+            }
+          },
+          "load": [
+            68.67431640625,
+            19.47265625,
+            9.77001953125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vitrinas-bayer",
+          "readyMs": 245,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 806.6265066666595,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4947,
+            "blocks": 47,
+            "queued": 0,
+            "created": 438,
+            "released": 391,
+            "worker": 1,
+            "generated": 303,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              6,
+              21
+            ],
+            "revision": 345
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.8,
+            "p95": 35.1,
+            "p99": 39.8,
+            "max": 41.3
+          },
+          "fps": 37.66,
+          "fpsDistribution": {
+            "median": 37.175,
+            "p95": 56.18,
+            "p99": 65.359,
+            "max": 67.114
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 539,
+            "max": 545
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1853925,
+            "max": 1876387
+          },
+          "buildMs": {
+            "median": 15.3,
+            "p95": 15.3,
+            "p99": 15.3,
+            "max": 15.3
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 231784072,
+            "backingStorageSize": 222935971,
+            "geometries": 691,
+            "textures": 384,
+            "geometryBytes": 167068166,
+            "gpu": {
+              "buffers": 80748232,
+              "textures": 470854660,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 596626124
+            }
+          },
+          "load": [
+            74.3857421875,
+            21.47314453125,
+            10.53271484375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vuelo",
+          "readyMs": 1492.3000000715256,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              120.42231459287044,
+              2318.8189684634335
+            ],
+            "time": 734.0490366670913,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3966,
+            "blocks": 75,
+            "queued": 0,
+            "created": 521,
+            "released": 446,
+            "worker": 1,
+            "generated": 353,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              26
+            ],
+            "revision": 395
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.5,
+            "p95": 42.4,
+            "p99": 48.9,
+            "max": 57.4
+          },
+          "fps": 35.18,
+          "fpsDistribution": {
+            "median": 37.736,
+            "p95": 50.761,
+            "p99": 59.88,
+            "max": 97.087
+          },
+          "calls": {
+            "median": 864,
+            "p95": 915,
+            "p99": 922,
+            "max": 922
+          },
+          "triangles": {
+            "median": 1857685,
+            "p95": 2130125,
+            "p99": 2148911,
+            "max": 2151909
+          },
+          "buildMs": {
+            "median": 1.4,
+            "p95": 15.6,
+            "p99": 38.9,
+            "max": 38.9
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 222025524,
+            "backingStorageSize": 204891683,
+            "geometries": 693,
+            "textures": 388,
+            "geometryBytes": 149016874,
+            "gpu": {
+              "buffers": 69037544,
+              "textures": 473301380,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587362156
+            }
+          },
+          "load": [
+            68.986328125,
+            22.064453125,
+            10.87060546875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro",
+          "readyMs": 2159,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 699.0929066666579,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 562,
+            "released": 521,
+            "worker": 1,
+            "generated": 394,
+            "cancelled": 8,
+            "fallback": 48,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 442
+          },
+          "n": 180,
+          "ms": {
+            "median": 30.7,
+            "p95": 40.1,
+            "p99": 45.4,
+            "max": 50.8
+          },
+          "fps": 31.76,
+          "fpsDistribution": {
+            "median": 32.362,
+            "p95": 42.373,
+            "p99": 58.14,
+            "max": 59.172
+          },
+          "calls": {
+            "median": 608,
+            "p95": 609,
+            "p99": 669,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821256,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 8.5,
+            "p95": 28.7,
+            "p99": 42,
+            "max": 42
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228697724,
+            "backingStorageSize": 220611552,
+            "geometries": 667,
+            "textures": 381,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 72752804,
+              "textures": 470854712,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 588630748
+            }
+          },
+          "load": [
+            62.9697265625,
+            22.31103515625,
+            11.087890625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "ferrandis",
+          "readyMs": 1319.0999999046326,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7942.67962666666,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 603,
+            "released": 562,
+            "worker": 1,
+            "generated": 421,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 475
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.2,
+            "p95": 32.6,
+            "p99": 35.1,
+            "max": 36
+          },
+          "fps": 37.55,
+          "fpsDistribution": {
+            "median": 38.023,
+            "p95": 45.455,
+            "p99": 47.847,
+            "max": 56.18
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1872113,
+            "p95": 1887975,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 6.5,
+            "p95": 33.4,
+            "p99": 58.6,
+            "max": 58.6
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 216482104,
+            "backingStorageSize": 202172623,
+            "geometries": 653,
+            "textures": 378,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 63713428,
+              "textures": 469806140,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 578542800
+            }
+          },
+          "load": [
+            64.9501953125,
+            24.0380859375,
+            11.8291015625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "horquilla",
+          "readyMs": 1166.5,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 705.1197866666625,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 644,
+            "released": 603,
+            "worker": 1,
+            "generated": 426,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 480
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.1,
+            "p95": 23,
+            "p99": 26.6,
+            "max": 28.8
+          },
+          "fps": 56.44,
+          "fpsDistribution": {
+            "median": 58.48,
+            "p95": 68.493,
+            "p99": 71.942,
+            "max": 73.529
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 12.2,
+            "p95": 28,
+            "p99": 67.8,
+            "max": 67.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 229816716,
+            "backingStorageSize": 190870023,
+            "geometries": 622,
+            "textures": 379,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 58913580,
+              "textures": 470155664,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 574092476
+            }
+          },
+          "load": [
+            74.0830078125,
+            26.6103515625,
+            12.80859375
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro-noche",
+          "readyMs": 1742.5,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -967.1955438795937,
+              -310.5518873045959
+            ],
+            "time": 1348.7463466666654,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4778,
+            "blocks": 46,
+            "queued": 0,
+            "created": 692,
+            "released": 646,
+            "worker": 1,
+            "generated": 474,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              9,
+              10,
+              18
+            ],
+            "revision": 534
+          },
+          "n": 180,
+          "ms": {
+            "median": 28.7,
+            "p95": 40.7,
+            "p99": 48.8,
+            "max": 52.5
+          },
+          "fps": 32.99,
+          "fpsDistribution": {
+            "median": 34.602,
+            "p95": 45.662,
+            "p99": 52.083,
+            "max": 75.188
+          },
+          "calls": {
+            "median": 659,
+            "p95": 713,
+            "p99": 722,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2064348,
+            "p95": 2339270,
+            "p99": 2401017,
+            "max": 2412090
+          },
+          "buildMs": {
+            "median": 8,
+            "p95": 19,
+            "p99": 30.5,
+            "max": 30.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 232145936,
+            "backingStorageSize": 222232073,
+            "geometries": 684,
+            "textures": 384,
+            "geometryBytes": 166369798,
+            "gpu": {
+              "buffers": 76539060,
+              "textures": 471903284,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 593465576
+            }
+          },
+          "load": [
+            71.5009765625,
+            27.638671875,
+            13.33544921875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vitrinas-bayer",
+          "readyMs": 238.10000002384186,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 807.1061866666604,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4947,
+            "blocks": 47,
+            "queued": 0,
+            "created": 693,
+            "released": 646,
+            "worker": 1,
+            "generated": 479,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              6,
+              21
+            ],
+            "revision": 539
+          },
+          "n": 180,
+          "ms": {
+            "median": 27.6,
+            "p95": 34.6,
+            "p99": 44.6,
+            "max": 50.9
+          },
+          "fps": 35.69,
+          "fpsDistribution": {
+            "median": 36.232,
+            "p95": 47.619,
+            "p99": 67.568,
+            "max": 72.464
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 545,
+            "max": 552
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1876387,
+            "max": 1888101
+          },
+          "buildMs": {
+            "median": 12.3,
+            "p95": 12.3,
+            "p99": 12.3,
+            "max": 12.3
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 231893980,
+            "backingStorageSize": 222935971,
+            "geometries": 711,
+            "textures": 391,
+            "geometryBytes": 167068166,
+            "gpu": {
+              "buffers": 82286776,
+              "textures": 474349952,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 601659960
+            }
+          },
+          "load": [
+            69.61865234375,
+            27.9765625,
+            13.5380859375
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vuelo",
+          "readyMs": 1373.2999999523163,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              120.29092820544845,
+              2318.0620874574624
+            ],
+            "time": 734.0598916670924,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3966,
+            "blocks": 75,
+            "queued": 0,
+            "created": 776,
+            "released": 701,
+            "worker": 1,
+            "generated": 529,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              26
+            ],
+            "revision": 589
+          },
+          "n": 180,
+          "ms": {
+            "median": 27.9,
+            "p95": 43,
+            "p99": 50.5,
+            "max": 52.9
+          },
+          "fps": 35.21,
+          "fpsDistribution": {
+            "median": 35.714,
+            "p95": 64.516,
+            "p99": 78.125,
+            "max": 86.207
+          },
+          "calls": {
+            "median": 863,
+            "p95": 916,
+            "p99": 920,
+            "max": 921
+          },
+          "triangles": {
+            "median": 1857235,
+            "p95": 2129335,
+            "p99": 2149941,
+            "max": 2151389
+          },
+          "buildMs": {
+            "median": 1.8,
+            "p95": 14.8,
+            "p99": 16.3,
+            "max": 16.3
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221862788,
+            "backingStorageSize": 204893735,
+            "geometries": 693,
+            "textures": 388,
+            "geometryBytes": 149016874,
+            "gpu": {
+              "buffers": 69037544,
+              "textures": 473301380,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587362156
+            }
+          },
+          "load": [
+            62.57568359375,
+            27.83056640625,
+            13.654296875
+          ]
+        }
+      ],
+      "revision": "22069f420f2d41602a86e2de87cecd05ccdab409",
+      "load": [
+        2.08447265625,
+        3.18017578125,
+        3.89892578125
+      ],
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "samples": 4,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "coarse": false,
+        "format": "KTX2",
+        "hdr": true
+      },
+      "firstFrameMs": 8205.600000023842,
+      "instrumentedHTML": 15429592,
+      "resources": {
+        "requests": 0,
+        "encodedBytes": 0,
+        "transferBytes": 0
+      }
+    },
+    {
+      "mode": "Alta",
+      "offline": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "id": "centro",
+          "readyMs": 1994.1000000238419,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 698.4529066666585,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 52,
+            "released": 11,
+            "worker": 1,
+            "generated": 41,
+            "cancelled": 9,
+            "fallback": 12,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 53
+          },
+          "n": 180,
+          "ms": {
+            "median": 28.3,
+            "p95": 40.4,
+            "p99": 47.3,
+            "max": 49.7
+          },
+          "fps": 34.16,
+          "fpsDistribution": {
+            "median": 35.336,
+            "p95": 47.17,
+            "p99": 64.103,
+            "max": 67.568
+          },
+          "calls": {
+            "median": 608,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821256,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 8,
+            "p95": 21.1,
+            "p99": 30.5,
+            "max": 30.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 226539696,
+            "backingStorageSize": 209962269,
+            "geometries": 393,
+            "textures": 232,
+            "geometryBytes": 154455826,
+            "gpu": {
+              "buffers": 56187984,
+              "textures": 347637264,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 448848480
+            }
+          },
+          "load": [
+            52.92578125,
+            27.3583984375,
+            13.73095703125
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "ferrandis",
+          "readyMs": 1278.2000000476837,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7942.466186666658,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 93,
+            "released": 52,
+            "worker": 1,
+            "generated": 68,
+            "cancelled": 9,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 86
+          },
+          "n": 180,
+          "ms": {
+            "median": 25.4,
+            "p95": 32.2,
+            "p99": 36.8,
+            "max": 41.2
+          },
+          "fps": 38.67,
+          "fpsDistribution": {
+            "median": 39.216,
+            "p95": 48.544,
+            "p99": 53.476,
+            "max": 54.645
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1887975,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 6.7,
+            "p95": 26.2,
+            "p99": 39,
+            "max": 39
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215936320,
+            "backingStorageSize": 191621662,
+            "geometries": 381,
+            "textures": 229,
+            "geometryBytes": 136196206,
+            "gpu": {
+              "buffers": 47362636,
+              "textures": 346588692,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 438974560
+            }
+          },
+          "load": [
+            49.2119140625,
+            27.39697265625,
+            13.9033203125
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "horquilla",
+          "readyMs": 1094.6000000238419,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.826506666663,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 134,
+            "released": 93,
+            "worker": 1,
+            "generated": 73,
+            "cancelled": 9,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 91
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.4,
+            "p95": 20.9,
+            "p99": 25,
+            "max": 25.6
+          },
+          "fps": 59.66,
+          "fpsDistribution": {
+            "median": 60.606,
+            "p95": 77.519,
+            "p99": 98.039,
+            "max": 112.36
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 10.1,
+            "p95": 28.9,
+            "p99": 42.8,
+            "max": 42.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227868876,
+            "backingStorageSize": 180362446,
+            "geometries": 359,
+            "textures": 232,
+            "geometryBytes": 124759150,
+            "gpu": {
+              "buffers": 42782644,
+              "textures": 347637280,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 435443156
+            }
+          },
+          "load": [
+            45.67138671875,
+            27.02490234375,
+            13.85107421875
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "centro-noche",
+          "readyMs": 1704.2999999523163,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -969.7090143049568,
+              -276.3468332551214
+            ],
+            "time": 1347.439786666665,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 48,
+            "queued": 0,
+            "created": 182,
+            "released": 134,
+            "worker": 1,
+            "generated": 121,
+            "cancelled": 9,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              10,
+              9,
+              20
+            ],
+            "revision": 145
+          },
+          "n": 180,
+          "ms": {
+            "median": 24.9,
+            "p95": 40.4,
+            "p99": 58.8,
+            "max": 82.3
+          },
+          "fps": 38.83,
+          "fpsDistribution": {
+            "median": 40,
+            "p95": 76.336,
+            "p99": 92.593,
+            "max": 103.093
+          },
+          "calls": {
+            "median": 660,
+            "p95": 713,
+            "p99": 723,
+            "max": 725
+          },
+          "triangles": {
+            "median": 2064092,
+            "p95": 2339694,
+            "p99": 2409711,
+            "max": 2413660
+          },
+          "buildMs": {
+            "median": 8.3,
+            "p95": 27.1,
+            "p99": 43.8,
+            "max": 43.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 233075624,
+            "backingStorageSize": 213282783,
+            "geometries": 425,
+            "textures": 237,
+            "geometryBytes": 157643638,
+            "gpu": {
+              "buffers": 60687732,
+              "textures": 349122756,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 454833720
+            }
+          },
+          "load": [
+            42.814453125,
+            26.7421875,
+            13.828125
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vitrinas-bayer",
+          "readyMs": 181.5,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 805.613066666661,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 49,
+            "queued": 0,
+            "created": 183,
+            "released": 134,
+            "worker": 1,
+            "generated": 126,
+            "cancelled": 9,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              5,
+              23
+            ],
+            "revision": 150
+          },
+          "n": 180,
+          "ms": {
+            "median": 23.6,
+            "p95": 31.7,
+            "p99": 35.6,
+            "max": 38.1
+          },
+          "fps": 43.51,
+          "fpsDistribution": {
+            "median": 42.373,
+            "p95": 74.074,
+            "p99": 94.34,
+            "max": 96.154
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 12.9,
+            "p95": 12.9,
+            "p99": 12.9,
+            "max": 12.9
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 234164676,
+            "backingStorageSize": 213986901,
+            "geometries": 462,
+            "textures": 244,
+            "geometryBytes": 158342006,
+            "gpu": {
+              "buffers": 67887972,
+              "textures": 351569424,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 464480628
+            }
+          },
+          "load": [
+            37.57373046875,
+            26.142578125,
+            13.765625
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vuelo",
+          "readyMs": 1998.6000000238419,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              126.84765965919158,
+              2355.8336222105477
+            ],
+            "time": 733.518181667091,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3960,
+            "blocks": 72,
+            "queued": 0,
+            "created": 263,
+            "released": 191,
+            "worker": 1,
+            "generated": 174,
+            "cancelled": 9,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 1,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 198
+          },
+          "n": 180,
+          "ms": {
+            "median": 23.2,
+            "p95": 34.8,
+            "p99": 40.2,
+            "max": 46.4
+          },
+          "fps": 41.82,
+          "fpsDistribution": {
+            "median": 42.735,
+            "p95": 68.027,
+            "p99": 90.909,
+            "max": 95.238
+          },
+          "calls": {
+            "median": 855,
+            "p95": 866,
+            "p99": 871,
+            "max": 872
+          },
+          "triangles": {
+            "median": 1865232,
+            "p95": 2005610,
+            "p99": 2019977,
+            "max": 2021429
+          },
+          "buildMs": {
+            "median": 3.2,
+            "p95": 19.5,
+            "p99": 52.8,
+            "max": 52.8
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221435612,
+            "backingStorageSize": 204757327,
+            "geometries": 658,
+            "textures": 377,
+            "geometryBytes": 148886054,
+            "gpu": {
+              "buffers": 64664680,
+              "textures": 468407992,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 578095904
+            }
+          },
+          "load": [
+            34.96484375,
+            25.79150390625,
+            13.7138671875
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro",
+          "readyMs": 1777.8000000715256,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 697.7597866666603,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 304,
+            "released": 263,
+            "worker": 1,
+            "generated": 216,
+            "cancelled": 9,
+            "fallback": 30,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 246
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.8,
+            "p95": 35.3,
+            "p99": 41.4,
+            "max": 42.6
+          },
+          "fps": 37.13,
+          "fpsDistribution": {
+            "median": 37.313,
+            "p95": 59.524,
+            "p99": 71.942,
+            "max": 73.529
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 8.7,
+            "p95": 22.3,
+            "p99": 39.1,
+            "max": 39.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227031088,
+            "backingStorageSize": 220606036,
+            "geometries": 644,
+            "textures": 374,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 71097956,
+              "textures": 467359420,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 583480608
+            }
+          },
+          "load": [
+            31.3408203125,
+            25.31982421875,
+            13.6875
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "ferrandis",
+          "readyMs": 940.2000000476837,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7942.11978666666,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 345,
+            "released": 304,
+            "worker": 1,
+            "generated": 243,
+            "cancelled": 9,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 279
+          },
+          "n": 180,
+          "ms": {
+            "median": 24.9,
+            "p95": 33.1,
+            "p99": 39.5,
+            "max": 42.6
+          },
+          "fps": 40.62,
+          "fpsDistribution": {
+            "median": 40.161,
+            "p95": 69.444,
+            "p99": 94.34,
+            "max": 104.167
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1887975,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 5.8,
+            "p95": 19.7,
+            "p99": 21.3,
+            "max": 21.3
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 216549336,
+            "backingStorageSize": 202172052,
+            "geometries": 630,
+            "textures": 371,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 62058580,
+              "textures": 466310848,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 573392660
+            }
+          },
+          "load": [
+            30.3525390625,
+            25.21484375,
+            13.71826171875
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "horquilla",
+          "readyMs": 805.1000000238419,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8265066666631,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 386,
+            "released": 345,
+            "worker": 1,
+            "generated": 248,
+            "cancelled": 9,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 284
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.2,
+            "p99": 20.3,
+            "max": 21
+          },
+          "fps": 59.96,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 68.966,
+            "p99": 74.074,
+            "max": 74.627
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 8.7,
+            "p95": 17.4,
+            "p99": 39.1,
+            "max": 39.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228106092,
+            "backingStorageSize": 190869268,
+            "geometries": 599,
+            "textures": 372,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 57258732,
+              "textures": 466660372,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 568942336
+            }
+          },
+          "load": [
+            28.162109375,
+            24.845703125,
+            13.6552734375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro-noche",
+          "readyMs": 1134.3999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -972.6283259573534,
+              -236.61880946379463
+            ],
+            "time": 1345.8663466666728,
+            "speed": 36.49800000000004
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4702,
+            "blocks": 45,
+            "queued": 0,
+            "created": 431,
+            "released": 386,
+            "worker": 1,
+            "generated": 293,
+            "cancelled": 9,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              5,
+              21
+            ],
+            "revision": 335
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.5,
+            "p95": 37.4,
+            "p99": 53,
+            "max": 113.4
+          },
+          "fps": 49.05,
+          "fpsDistribution": {
+            "median": 57.143,
+            "p95": 74.074,
+            "p99": 99.01,
+            "max": 109.89
+          },
+          "calls": {
+            "median": 660,
+            "p95": 714,
+            "p99": 723,
+            "max": 724
+          },
+          "triangles": {
+            "median": 2066456,
+            "p95": 2358368,
+            "p99": 2401299,
+            "max": 2403052
+          },
+          "buildMs": {
+            "median": 6.2,
+            "p95": 14.4,
+            "p99": 17.2,
+            "max": 17.2
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 230178600,
+            "backingStorageSize": 222428616,
+            "geometries": 651,
+            "textures": 375,
+            "geometryBytes": 166559258,
+            "gpu": {
+              "buffers": 73315364,
+              "textures": 467708944,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 586047540
+            }
+          },
+          "load": [
+            26.14697265625,
+            24.48291015625,
+            13.5927734375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vitrinas-bayer",
+          "readyMs": 161.10000002384186,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 803.8265066666631,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 47,
+            "queued": 0,
+            "created": 433,
+            "released": 386,
+            "worker": 1,
+            "generated": 301,
+            "cancelled": 9,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              13,
+              4,
+              23
+            ],
+            "revision": 343
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.3,
+            "p99": 20,
+            "max": 20.7
+          },
+          "fps": 59.97,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 71.429,
+            "p99": 80,
+            "max": 96.154
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 9.7,
+            "p95": 11.8,
+            "p99": 11.8,
+            "max": 11.8
+          },
+          "count": 2,
+          "memory": {
+            "usedSize": 231862740,
+            "backingStorageSize": 224274000,
+            "geometries": 679,
+            "textures": 382,
+            "geometryBytes": 168405762,
+            "gpu": {
+              "buffers": 78766464,
+              "textures": 470155612,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 593945308
+            }
+          },
+          "load": [
+            24.052734375,
+            24.076171875,
+            13.5126953125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vuelo",
+          "readyMs": 963.3999999761581,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              131.56655517869618,
+              2383.017887323219
+            ],
+            "time": 733.1283116670874,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3907,
+            "blocks": 72,
+            "queued": 0,
+            "created": 511,
+            "released": 439,
+            "worker": 1,
+            "generated": 347,
+            "cancelled": 9,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 389
+          },
+          "n": 180,
+          "ms": {
+            "median": 19.7,
+            "p95": 27.4,
+            "p99": 33.5,
+            "max": 35.6
+          },
+          "fps": 49.05,
+          "fpsDistribution": {
+            "median": 50.505,
+            "p95": 61.35,
+            "p99": 85.47,
+            "max": 90.909
+          },
+          "calls": {
+            "median": 863,
+            "p95": 915,
+            "p99": 922,
+            "max": 925
+          },
+          "triangles": {
+            "median": 1899194,
+            "p95": 2134067,
+            "p99": 2148913,
+            "max": 2148979
+          },
+          "buildMs": {
+            "median": 1.1,
+            "p95": 14.4,
+            "p99": 23.6,
+            "max": 23.6
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221111316,
+            "backingStorageSize": 204504956,
+            "geometries": 688,
+            "textures": 387,
+            "geometryBytes": 148632442,
+            "gpu": {
+              "buffers": 69042228,
+              "textures": 472951856,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587017316
+            }
+          },
+          "load": [
+            22.44677734375,
+            23.74267578125,
+            13.45654296875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro",
+          "readyMs": 1240.1000000238419,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 695.6799466666621,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 552,
+            "released": 511,
+            "worker": 1,
+            "generated": 388,
+            "cancelled": 9,
+            "fallback": 48,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 436
+          },
+          "n": 180,
+          "ms": {
+            "median": 20,
+            "p95": 27.2,
+            "p99": 31.8,
+            "max": 36.9
+          },
+          "fps": 50.63,
+          "fpsDistribution": {
+            "median": 49.751,
+            "p95": 82.645,
+            "p99": 93.458,
+            "max": 99.01
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 5.7,
+            "p95": 16.2,
+            "p99": 24.3,
+            "max": 24.3
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227436536,
+            "backingStorageSize": 220607020,
+            "geometries": 664,
+            "textures": 381,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 72636500,
+              "textures": 470854712,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 588514444
+            }
+          },
+          "load": [
+            20.80908203125,
+            23.38134765625,
+            13.38916015625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "ferrandis",
+          "readyMs": 797,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7939.826346666667,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 593,
+            "released": 552,
+            "worker": 1,
+            "generated": 415,
+            "cancelled": 9,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 469
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.1,
+            "p99": 21.3,
+            "max": 21.7
+          },
+          "fps": 59.93,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 68.027,
+            "p99": 73.529,
+            "max": 73.529
+          },
+          "calls": {
+            "median": 591,
+            "p95": 591,
+            "p99": 591,
+            "max": 591
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1875041,
+            "p99": 1881465,
+            "max": 1881465
+          },
+          "buildMs": {
+            "median": 5,
+            "p95": 18.2,
+            "p99": 24.8,
+            "max": 24.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 216084820,
+            "backingStorageSize": 202171564,
+            "geometries": 650,
+            "textures": 378,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 63597124,
+              "textures": 469806140,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 578426496
+            }
+          },
+          "load": [
+            19.623046875,
+            23.0927734375,
+            13.345703125
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "horquilla",
+          "readyMs": 768.2000000476837,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8263466666633,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 634,
+            "released": 593,
+            "worker": 1,
+            "generated": 420,
+            "cancelled": 9,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 474
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 19,
+            "p99": 20.7,
+            "max": 21.8
+          },
+          "fps": 60.12,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 70.922,
+            "p99": 81.301,
+            "max": 90.909
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 9.3,
+            "p95": 20,
+            "p99": 24.1,
+            "max": 24.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228465396,
+            "backingStorageSize": 190869268,
+            "geometries": 619,
+            "textures": 379,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 58797276,
+              "textures": 470155664,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 573976172
+            }
+          },
+          "load": [
+            18.13134765625,
+            22.7255859375,
+            13.27294921875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro-noche",
+          "readyMs": 769.3999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -971.645142632454,
+              -249.99865210265705
+            ],
+            "time": 1346.4263466666705,
+            "speed": 39.9979999999999
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 46,
+            "queued": 0,
+            "created": 680,
+            "released": 634,
+            "worker": 1,
+            "generated": 468,
+            "cancelled": 9,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              7,
+              20
+            ],
+            "revision": 528
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.1,
+            "p95": 52.3,
+            "p99": 87.6,
+            "max": 193.2
+          },
+          "fps": 44.34,
+          "fpsDistribution": {
+            "median": 58.48,
+            "p95": 75.188,
+            "p99": 91.743,
+            "max": 93.458
+          },
+          "calls": {
+            "median": 660,
+            "p95": 714,
+            "p99": 723,
+            "max": 724
+          },
+          "triangles": {
+            "median": 2068462,
+            "p95": 2356267,
+            "p99": 2401299,
+            "max": 2403052
+          },
+          "buildMs": {
+            "median": 3.4,
+            "p95": 8.7,
+            "p99": 11.4,
+            "max": 11.4
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231075384,
+            "backingStorageSize": 223876940,
+            "geometries": 677,
+            "textures": 382,
+            "geometryBytes": 168014890,
+            "gpu": {
+              "buffers": 75490452,
+              "textures": 471204236,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 591717920
+            }
+          },
+          "load": [
+            16.99951171875,
+            22.41455078125,
+            13.21826171875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vitrinas-bayer",
+          "readyMs": 146.5,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 803.8263466666631,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 47,
+            "queued": 0,
+            "created": 681,
+            "released": 634,
+            "worker": 1,
+            "generated": 473,
+            "cancelled": 9,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              13,
+              4,
+              23
+            ],
+            "revision": 533
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.7,
+            "p95": 19,
+            "p99": 20,
+            "max": 20.5
+          },
+          "fps": 59.85,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 69.444,
+            "p99": 78.125,
+            "max": 78.74
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 11.9,
+            "p95": 11.9,
+            "p99": 11.9,
+            "max": 11.9
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 232405488,
+            "backingStorageSize": 224273680,
+            "geometries": 704,
+            "textures": 389,
+            "geometryBytes": 168405762,
+            "gpu": {
+              "buffers": 81279208,
+              "textures": 473650904,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 599953344
+            }
+          },
+          "load": [
+            15.71826171875,
+            22.05859375,
+            13.146484375
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vuelo",
+          "readyMs": 1215.3000000715256,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              134.32016210071467,
+              2398.88066289747
+            ],
+            "time": 732.9008116670882,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3907,
+            "blocks": 72,
+            "queued": 0,
+            "created": 759,
+            "released": 687,
+            "worker": 1,
+            "generated": 519,
+            "cancelled": 9,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 579
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.1,
+            "p95": 23.5,
+            "p99": 26.6,
+            "max": 27.9
+          },
+          "fps": 54.2,
+          "fpsDistribution": {
+            "median": 55.249,
+            "p95": 65.789,
+            "p99": 81.301,
+            "max": 91.743
+          },
+          "calls": {
+            "median": 870,
+            "p95": 918,
+            "p99": 923,
+            "max": 924
+          },
+          "triangles": {
+            "median": 1918352,
+            "p95": 2134065,
+            "p99": 2148977,
+            "max": 2149199
+          },
+          "buildMs": {
+            "median": 3,
+            "p95": 16.9,
+            "p99": 27.4,
+            "max": 27.4
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221620292,
+            "backingStorageSize": 204504500,
+            "geometries": 685,
+            "textures": 386,
+            "geometryBytes": 148632442,
+            "gpu": {
+              "buffers": 68093840,
+              "textures": 472602332,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 585719404
+            }
+          },
+          "load": [
+            14.61962890625,
+            21.7255859375,
+            13.0810546875
+          ]
+        }
+      ],
+      "revision": "eba9f1c",
+      "load": [
+        62.57568359375,
+        27.83056640625,
+        13.654296875
+      ],
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "samples": 4,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "coarse": false,
+        "format": "KTX2",
+        "hdr": true
+      },
+      "firstFrameMs": 9456.699999928474,
+      "instrumentedHTML": 15429014,
+      "resources": {
+        "requests": 0,
+        "encodedBytes": 0,
+        "transferBytes": 0
+      }
+    },
+    {
+      "mode": "Alta",
+      "offline": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "id": "centro",
+          "readyMs": 894.8000000715256,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 696.2130666666612,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 52,
+            "released": 11,
+            "worker": 1,
+            "generated": 42,
+            "cancelled": 8,
+            "fallback": 12,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 54
+          },
+          "n": 180,
+          "ms": {
+            "median": 21.7,
+            "p95": 31.6,
+            "p99": 36.3,
+            "max": 37.7
+          },
+          "fps": 46.43,
+          "fpsDistribution": {
+            "median": 46.083,
+            "p95": 82.645,
+            "p99": 93.458,
+            "max": 107.527
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 4.3,
+            "p95": 12.5,
+            "p99": 13.5,
+            "max": 13.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227411864,
+            "backingStorageSize": 209962421,
+            "geometries": 393,
+            "textures": 232,
+            "geometryBytes": 154455826,
+            "gpu": {
+              "buffers": 56187984,
+              "textures": 347637264,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 448848480
+            }
+          },
+          "load": [
+            12.8330078125,
+            21.1083984375,
+            12.962890625
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "ferrandis",
+          "readyMs": 883.3000000715256,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7940.279786666667,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 93,
+            "released": 52,
+            "worker": 1,
+            "generated": 69,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 87
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.4,
+            "p95": 23.4,
+            "p99": 26.7,
+            "max": 27.4
+          },
+          "fps": 54.49,
+          "fpsDistribution": {
+            "median": 54.348,
+            "p95": 75.758,
+            "p99": 86.207,
+            "max": 89.286
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 591,
+            "max": 591
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1875041,
+            "p99": 1881465,
+            "max": 1881465
+          },
+          "buildMs": {
+            "median": 5.5,
+            "p95": 20,
+            "p99": 37.5,
+            "max": 37.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215124936,
+            "backingStorageSize": 191621662,
+            "geometries": 381,
+            "textures": 229,
+            "geometryBytes": 136196206,
+            "gpu": {
+              "buffers": 47362636,
+              "textures": 346588692,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 438974560
+            }
+          },
+          "load": [
+            12.04541015625,
+            20.8076171875,
+            12.904296875
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "horquilla",
+          "readyMs": 886.7999999523163,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8265066666638,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 134,
+            "released": 93,
+            "worker": 1,
+            "generated": 74,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 92
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.7,
+            "p95": 18.8,
+            "p99": 19.9,
+            "max": 20.6
+          },
+          "fps": 60.02,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 68.966,
+            "p99": 79.365,
+            "max": 82.645
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 8.7,
+            "p95": 21.8,
+            "p99": 32.9,
+            "max": 32.9
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227971048,
+            "backingStorageSize": 180362267,
+            "geometries": 359,
+            "textures": 232,
+            "geometryBytes": 124759150,
+            "gpu": {
+              "buffers": 42782644,
+              "textures": 347637280,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 435443156
+            }
+          },
+          "load": [
+            11.40087890625,
+            20.5283203125,
+            12.85205078125
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "centro-noche",
+          "readyMs": 662.8999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -970.2735139768322,
+              -268.66472902480683
+            ],
+            "time": 1347.146346666671,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 48,
+            "queued": 0,
+            "created": 182,
+            "released": 134,
+            "worker": 1,
+            "generated": 122,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              10,
+              9,
+              20
+            ],
+            "revision": 146
+          },
+          "n": 180,
+          "ms": {
+            "median": 22,
+            "p95": 45.8,
+            "p99": 52.3,
+            "max": 74.7
+          },
+          "fps": 40.36,
+          "fpsDistribution": {
+            "median": 45.455,
+            "p95": 80,
+            "p99": 99.01,
+            "max": 111.111
+          },
+          "calls": {
+            "median": 660,
+            "p95": 713,
+            "p99": 722,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2062532,
+            "p95": 2339270,
+            "p99": 2391405,
+            "max": 2402478
+          },
+          "buildMs": {
+            "median": 2.5,
+            "p95": 8.2,
+            "p99": 16.2,
+            "max": 16.2
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231776268,
+            "backingStorageSize": 213283491,
+            "geometries": 422,
+            "textures": 236,
+            "geometryBytes": 157643638,
+            "gpu": {
+              "buffers": 60143432,
+              "textures": 348773232,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 453939896
+            }
+          },
+          "load": [
+            10.48779296875,
+            20.1875,
+            12.7763671875
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vitrinas-bayer",
+          "readyMs": 93.19999992847443,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 803.8263466666633,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 49,
+            "queued": 0,
+            "created": 183,
+            "released": 134,
+            "worker": 1,
+            "generated": 127,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              5,
+              23
+            ],
+            "revision": 151
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.7,
+            "p95": 19,
+            "p99": 20.5,
+            "max": 20.6
+          },
+          "fps": 59.95,
+          "fpsDistribution": {
+            "median": 59.524,
+            "p95": 70.922,
+            "p99": 78.74,
+            "max": 80
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 8.4,
+            "p95": 8.4,
+            "p99": 8.4,
+            "max": 8.4
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 233401456,
+            "backingStorageSize": 213987733,
+            "geometries": 459,
+            "textures": 243,
+            "geometryBytes": 158342006,
+            "gpu": {
+              "buffers": 67343672,
+              "textures": 351219900,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 463586804
+            }
+          },
+          "load": [
+            9.72802734375,
+            19.86865234375,
+            12.70703125
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vuelo",
+          "readyMs": 1350,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              136.1564245452833,
+              2409.458868094697
+            ],
+            "time": 732.7491016670895,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3962,
+            "blocks": 72,
+            "queued": 0,
+            "created": 260,
+            "released": 188,
+            "worker": 1,
+            "generated": 173,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              25
+            ],
+            "revision": 197
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.1,
+            "p95": 20.5,
+            "p99": 27,
+            "max": 28.6
+          },
+          "fps": 58.14,
+          "fpsDistribution": {
+            "median": 58.48,
+            "p95": 70.922,
+            "p99": 112.36,
+            "max": 120.482
+          },
+          "calls": {
+            "median": 852,
+            "p95": 864,
+            "p99": 868,
+            "max": 871
+          },
+          "triangles": {
+            "median": 1904146,
+            "p95": 2005223,
+            "p99": 2022471,
+            "max": 2024985
+          },
+          "buildMs": {
+            "median": 1.4,
+            "p95": 9.8,
+            "p99": 15.5,
+            "max": 15.5
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221133700,
+            "backingStorageSize": 204927739,
+            "geometries": 653,
+            "textures": 376,
+            "geometryBytes": 149055882,
+            "gpu": {
+              "buffers": 63465634,
+              "textures": 468058468,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 576547334
+            }
+          },
+          "load": [
+            9.02880859375,
+            19.55517578125,
+            12.63818359375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro",
+          "readyMs": 1530.7000000476837,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 696.3461866666618,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 301,
+            "released": 260,
+            "worker": 1,
+            "generated": 214,
+            "cancelled": 8,
+            "fallback": 30,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 244
+          },
+          "n": 180,
+          "ms": {
+            "median": 21.9,
+            "p95": 29.6,
+            "p99": 33.5,
+            "max": 36.5
+          },
+          "fps": 45.64,
+          "fpsDistribution": {
+            "median": 45.662,
+            "p95": 69.444,
+            "p99": 107.527,
+            "max": 109.89
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 7.4,
+            "p95": 17.8,
+            "p99": 27.3,
+            "max": 27.3
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 226953664,
+            "backingStorageSize": 220607020,
+            "geometries": 640,
+            "textures": 374,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 69933726,
+              "textures": 467359420,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 582316378
+            }
+          },
+          "load": [
+            12.22705078125,
+            19.923828125,
+            12.8515625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "ferrandis",
+          "readyMs": 913.2999999523163,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7940.413066666664,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 342,
+            "released": 301,
+            "worker": 1,
+            "generated": 241,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 277
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.6,
+            "p95": 26.6,
+            "p99": 30.6,
+            "max": 32
+          },
+          "fps": 53.29,
+          "fpsDistribution": {
+            "median": 53.763,
+            "p95": 80,
+            "p99": 97.087,
+            "max": 104.167
+          },
+          "calls": {
+            "median": 591,
+            "p95": 591,
+            "p99": 591,
+            "max": 591
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1875041,
+            "p99": 1875041,
+            "max": 1881465
+          },
+          "buildMs": {
+            "median": 6.8,
+            "p95": 19.4,
+            "p99": 29.8,
+            "max": 29.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215481392,
+            "backingStorageSize": 202172047,
+            "geometries": 626,
+            "textures": 371,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 60894350,
+              "textures": 466310848,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 572228430
+            }
+          },
+          "load": [
+            11.24755859375,
+            19.5927734375,
+            12.77587890625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "horquilla",
+          "readyMs": 807.1000000238419,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8266666666633,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 383,
+            "released": 342,
+            "worker": 1,
+            "generated": 246,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 282
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 20,
+            "p99": 22.5,
+            "max": 23.7
+          },
+          "fps": 60.01,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 70.922,
+            "p99": 74.074,
+            "max": 99.01
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 9,
+            "p95": 18.2,
+            "p99": 28.7,
+            "max": 28.7
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227956680,
+            "backingStorageSize": 190869268,
+            "geometries": 595,
+            "textures": 372,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 56094502,
+              "textures": 466660372,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 567778106
+            }
+          },
+          "load": [
+            10.5869140625,
+            19.31689453125,
+            12.71826171875
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro-noche",
+          "readyMs": 802.1000000238419,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -972.4476076070921,
+              -239.07815049127908
+            ],
+            "time": 1345.9732266666722,
+            "speed": 37.16599999999999
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4702,
+            "blocks": 45,
+            "queued": 0,
+            "created": 428,
+            "released": 383,
+            "worker": 1,
+            "generated": 291,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              5,
+              21
+            ],
+            "revision": 333
+          },
+          "n": 180,
+          "ms": {
+            "median": 19.5,
+            "p95": 29.2,
+            "p99": 38.3,
+            "max": 72.7
+          },
+          "fps": 48.4,
+          "fpsDistribution": {
+            "median": 51.02,
+            "p95": 66.225,
+            "p99": 82.645,
+            "max": 102.041
+          },
+          "calls": {
+            "median": 660,
+            "p95": 713,
+            "p99": 723,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2063764,
+            "p95": 2361335,
+            "p99": 2403223,
+            "max": 2413660
+          },
+          "buildMs": {
+            "median": 4.4,
+            "p95": 9.7,
+            "p99": 13.6,
+            "max": 13.6
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 229658376,
+            "backingStorageSize": 222428616,
+            "geometries": 647,
+            "textures": 375,
+            "geometryBytes": 166559258,
+            "gpu": {
+              "buffers": 72151134,
+              "textures": 467708944,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 584883310
+            }
+          },
+          "load": [
+            9.81884765625,
+            19.0126953125,
+            12.6494140625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vitrinas-bayer",
+          "readyMs": 125.59999990463257,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 803.8265066666629,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 47,
+            "queued": 0,
+            "created": 430,
+            "released": 383,
+            "worker": 1,
+            "generated": 299,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              13,
+              4,
+              23
+            ],
+            "revision": 341
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 20.9,
+            "p99": 23,
+            "max": 23.6
+          },
+          "fps": 59.93,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 76.923,
+            "p99": 85.47,
+            "max": 97.087
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 9.9,
+            "p95": 11.3,
+            "p99": 11.3,
+            "max": 11.3
+          },
+          "count": 2,
+          "memory": {
+            "usedSize": 231705132,
+            "backingStorageSize": 224274000,
+            "geometries": 675,
+            "textures": 382,
+            "geometryBytes": 168405762,
+            "gpu": {
+              "buffers": 77602234,
+              "textures": 470155612,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 592781078
+            }
+          },
+          "load": [
+            9.7529296875,
+            18.84619140625,
+            12.6279296875
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vuelo",
+          "readyMs": 856.6000000238419,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              134.84492090556776,
+              2401.903654699762
+            ],
+            "time": 732.8574566670883,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3907,
+            "blocks": 72,
+            "queued": 0,
+            "created": 508,
+            "released": 436,
+            "worker": 1,
+            "generated": 345,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 387
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.9,
+            "p95": 21.4,
+            "p99": 24.8,
+            "max": 24.9
+          },
+          "fps": 55.34,
+          "fpsDistribution": {
+            "median": 55.866,
+            "p95": 65.789,
+            "p99": 88.496,
+            "max": 98.039
+          },
+          "calls": {
+            "median": 874,
+            "p95": 917,
+            "p99": 922,
+            "max": 925
+          },
+          "triangles": {
+            "median": 1927700,
+            "p95": 2132127,
+            "p99": 2142577,
+            "max": 2144757
+          },
+          "buildMs": {
+            "median": 1.5,
+            "p95": 10.3,
+            "p99": 18,
+            "max": 18
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 221247912,
+            "backingStorageSize": 204504956,
+            "geometries": 682,
+            "textures": 386,
+            "geometryBytes": 148632442,
+            "gpu": {
+              "buffers": 67521174,
+              "textures": 472602332,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 585146738
+            }
+          },
+          "load": [
+            9.0517578125,
+            18.5498046875,
+            12.5595703125
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro",
+          "readyMs": 873.2000000476837,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 697.0397866666613,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 549,
+            "released": 508,
+            "worker": 1,
+            "generated": 386,
+            "cancelled": 8,
+            "fallback": 48,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 434
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.5,
+            "p95": 56.7,
+            "p99": 70.5,
+            "max": 74.5
+          },
+          "fps": 41.17,
+          "fpsDistribution": {
+            "median": 53.763,
+            "p95": 74.074,
+            "p99": 102.041,
+            "max": 102.041
+          },
+          "calls": {
+            "median": 608,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821256,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 3.6,
+            "p95": 9.3,
+            "p99": 13.3,
+            "max": 13.3
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227307056,
+            "backingStorageSize": 220607020,
+            "geometries": 662,
+            "textures": 381,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 72246786,
+              "textures": 470854712,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 588124730
+            }
+          },
+          "load": [
+            8.32666015625,
+            18.24169921875,
+            12.48583984375
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "ferrandis",
+          "readyMs": 612.3000000715256,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7941.292906666666,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 590,
+            "released": 549,
+            "worker": 1,
+            "generated": 413,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 467
+          },
+          "n": 180,
+          "ms": {
+            "median": 21.4,
+            "p95": 29.7,
+            "p99": 33.1,
+            "max": 38
+          },
+          "fps": 46.03,
+          "fpsDistribution": {
+            "median": 46.729,
+            "p95": 70.423,
+            "p99": 77.519,
+            "max": 77.519
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1881339,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 3.1,
+            "p95": 14.6,
+            "p99": 16.1,
+            "max": 16.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215916276,
+            "backingStorageSize": 202171743,
+            "geometries": 648,
+            "textures": 378,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 63207410,
+              "textures": 469806140,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 578036782
+            }
+          },
+          "load": [
+            7.97998046875,
+            18.0048828125,
+            12.43603515625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "horquilla",
+          "readyMs": 767,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8265066666635,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 631,
+            "released": 590,
+            "worker": 1,
+            "generated": 418,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 472
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.7,
+            "p95": 19,
+            "p99": 20.2,
+            "max": 20.2
+          },
+          "fps": 59.91,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 69.93,
+            "p99": 74.627,
+            "max": 76.336
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 8.9,
+            "p95": 18,
+            "p99": 32.7,
+            "max": 32.7
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228362008,
+            "backingStorageSize": 190869268,
+            "geometries": 617,
+            "textures": 379,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 58407562,
+              "textures": 470155664,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 573586458
+            }
+          },
+          "load": [
+            7.5009765625,
+            17.73876953125,
+            12.37451171875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro-noche",
+          "readyMs": 1713.5999999046326,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -969.6579273835818,
+              -277.0420596199115
+            ],
+            "time": 1347.4663466666686,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 48,
+            "queued": 0,
+            "created": 679,
+            "released": 631,
+            "worker": 1,
+            "generated": 466,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              10,
+              9,
+              20
+            ],
+            "revision": 526
+          },
+          "n": 180,
+          "ms": {
+            "median": 24.5,
+            "p95": 38.8,
+            "p99": 47.6,
+            "max": 83.2
+          },
+          "fps": 38.96,
+          "fpsDistribution": {
+            "median": 40.323,
+            "p95": 78.125,
+            "p99": 96.154,
+            "max": 100
+          },
+          "calls": {
+            "median": 660,
+            "p95": 714,
+            "p99": 722,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2066456,
+            "p95": 2355648,
+            "p99": 2407788,
+            "max": 2413660
+          },
+          "buildMs": {
+            "median": 8.5,
+            "p95": 20.6,
+            "p99": 52.8,
+            "max": 52.8
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231995132,
+            "backingStorageSize": 223789576,
+            "geometries": 678,
+            "textures": 383,
+            "geometryBytes": 167928222,
+            "gpu": {
+              "buffers": 75711842,
+              "textures": 471553760,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 592288834
+            }
+          },
+          "load": [
+            7.70068359375,
+            17.60986328125,
+            12.3603515625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vitrinas-bayer",
+          "readyMs": 160.79999995231628,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 804.8663466666616,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 49,
+            "queued": 0,
+            "created": 680,
+            "released": 631,
+            "worker": 1,
+            "generated": 471,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              5,
+              23
+            ],
+            "revision": 531
+          },
+          "n": 180,
+          "ms": {
+            "median": 20.4,
+            "p95": 31.4,
+            "p99": 35.6,
+            "max": 35.6
+          },
+          "fps": 49.13,
+          "fpsDistribution": {
+            "median": 48.78,
+            "p95": 90.909,
+            "p99": 105.263,
+            "max": 114.943
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 13.2,
+            "p95": 13.2,
+            "p99": 13.2,
+            "max": 13.2
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 233500932,
+            "backingStorageSize": 224493676,
+            "geometries": 705,
+            "textures": 390,
+            "geometryBytes": 168626590,
+            "gpu": {
+              "buffers": 81471642,
+              "textures": 474000428,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 600495302
+            }
+          },
+          "load": [
+            7.404296875,
+            17.3837890625,
+            12.31103515625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vuelo",
+          "readyMs": 1041.5,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              128.02777691148515,
+              2362.6319545995116
+            ],
+            "time": 733.4206816670898,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3907,
+            "blocks": 72,
+            "queued": 0,
+            "created": 759,
+            "released": 687,
+            "worker": 1,
+            "generated": 519,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 579
+          },
+          "n": 180,
+          "ms": {
+            "median": 22.4,
+            "p95": 34.4,
+            "p99": 43.1,
+            "max": 48.4
+          },
+          "fps": 43.43,
+          "fpsDistribution": {
+            "median": 44.643,
+            "p95": 73.529,
+            "p99": 103.093,
+            "max": 125
+          },
+          "calls": {
+            "median": 863,
+            "p95": 917,
+            "p99": 924,
+            "max": 926
+          },
+          "triangles": {
+            "median": 1880955,
+            "p95": 2136295,
+            "p99": 2150867,
+            "max": 2151389
+          },
+          "buildMs": {
+            "median": 2.4,
+            "p95": 12.9,
+            "p99": 21.5,
+            "max": 21.5
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 220850116,
+            "backingStorageSize": 204183763,
+            "geometries": 687,
+            "textures": 387,
+            "geometryBytes": 148311946,
+            "gpu": {
+              "buffers": 68302084,
+              "textures": 472951856,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 586277172
+            }
+          },
+          "load": [
+            8.18408203125,
+            17.22216796875,
+            12.31298828125
+          ]
+        }
+      ],
+      "revision": "eba9f1c",
+      "load": [
+        14.61962890625,
+        21.7255859375,
+        13.0810546875
+      ],
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "samples": 4,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "coarse": false,
+        "format": "KTX2",
+        "hdr": true
+      },
+      "firstFrameMs": 5432.800000071526,
+      "instrumentedHTML": 15429014,
+      "resources": {
+        "requests": 0,
+        "encodedBytes": 0,
+        "transferBytes": 0
+      }
+    },
+    {
+      "mode": "Alta",
+      "offline": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "id": "centro",
+          "readyMs": 943.2999999523163,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 696.1863466666615,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 52,
+            "released": 11,
+            "worker": 1,
+            "generated": 42,
+            "cancelled": 8,
+            "fallback": 12,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 54
+          },
+          "n": 180,
+          "ms": {
+            "median": 20.7,
+            "p95": 30.4,
+            "p99": 35.6,
+            "max": 38.5
+          },
+          "fps": 46.74,
+          "fpsDistribution": {
+            "median": 48.309,
+            "p95": 75.758,
+            "p99": 90.09,
+            "max": 100
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1824078,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 4.3,
+            "p95": 12.7,
+            "p99": 14.5,
+            "max": 14.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 227365740,
+            "backingStorageSize": 209962997,
+            "geometries": 393,
+            "textures": 232,
+            "geometryBytes": 154455826,
+            "gpu": {
+              "buffers": 56187984,
+              "textures": 347637264,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 448848480
+            }
+          },
+          "load": [
+            7.30615234375,
+            16.73681640625,
+            12.19775390625
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "ferrandis",
+          "readyMs": 938.7000000476837,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7940.466346666666,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 93,
+            "released": 52,
+            "worker": 1,
+            "generated": 69,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 87
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.8,
+            "p95": 24.5,
+            "p99": 29.8,
+            "max": 30.6
+          },
+          "fps": 52.66,
+          "fpsDistribution": {
+            "median": 53.191,
+            "p95": 78.74,
+            "p99": 94.34,
+            "max": 103.093
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 591,
+            "max": 591
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1875041,
+            "p99": 1881465,
+            "max": 1881465
+          },
+          "buildMs": {
+            "median": 5.8,
+            "p95": 28.9,
+            "p99": 38.4,
+            "max": 38.4
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215116496,
+            "backingStorageSize": 191622238,
+            "geometries": 381,
+            "textures": 229,
+            "geometryBytes": 136196206,
+            "gpu": {
+              "buffers": 47362636,
+              "textures": 346588692,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 438974560
+            }
+          },
+          "load": [
+            8.08203125,
+            16.74072265625,
+            12.2255859375
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "horquilla",
+          "readyMs": 949.2000000476837,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8265066666634,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 134,
+            "released": 93,
+            "worker": 1,
+            "generated": 74,
+            "cancelled": 8,
+            "fallback": 18,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 92
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.2,
+            "p99": 20.6,
+            "max": 20.8
+          },
+          "fps": 59.98,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 69.444,
+            "p99": 72.993,
+            "max": 75.758
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 10,
+            "p95": 26.1,
+            "p99": 30.9,
+            "max": 30.9
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228046776,
+            "backingStorageSize": 180363022,
+            "geometries": 359,
+            "textures": 232,
+            "geometryBytes": 124759150,
+            "gpu": {
+              "buffers": 42782644,
+              "textures": 347637280,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 435443156
+            }
+          },
+          "load": [
+            8.0751953125,
+            16.59521484375,
+            12.20068359375
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "centro-noche",
+          "readyMs": 1346.1000000238419,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -971.8391402889347,
+              -247.35859703837832
+            ],
+            "time": 1346.3197866666733,
+            "speed": 39.33199999999994
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 46,
+            "queued": 0,
+            "created": 180,
+            "released": 134,
+            "worker": 1,
+            "generated": 121,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              12,
+              6,
+              21
+            ],
+            "revision": 145
+          },
+          "n": 180,
+          "ms": {
+            "median": 19.7,
+            "p95": 33.9,
+            "p99": 59.4,
+            "max": 81.2
+          },
+          "fps": 45.71,
+          "fpsDistribution": {
+            "median": 50.505,
+            "p95": 68.493,
+            "p99": 106.383,
+            "max": 136.986
+          },
+          "calls": {
+            "median": 660,
+            "p95": 713,
+            "p99": 723,
+            "max": 724
+          },
+          "triangles": {
+            "median": 2068396,
+            "p95": 2358368,
+            "p99": 2401299,
+            "max": 2403052
+          },
+          "buildMs": {
+            "median": 6.9,
+            "p95": 29.7,
+            "p99": 30.9,
+            "max": 30.9
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 231946884,
+            "backingStorageSize": 213231951,
+            "geometries": 419,
+            "textures": 236,
+            "geometryBytes": 157584314,
+            "gpu": {
+              "buffers": 59958756,
+              "textures": 348773232,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 453755220
+            }
+          },
+          "load": [
+            7.74853515625,
+            16.3857421875,
+            12.15234375
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vitrinas-bayer",
+          "readyMs": 151.79999995231628,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 803.8265066666635,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 47,
+            "queued": 0,
+            "created": 181,
+            "released": 134,
+            "worker": 1,
+            "generated": 127,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              13,
+              4,
+              23
+            ],
+            "revision": 151
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.5,
+            "p95": 21.5,
+            "p99": 23,
+            "max": 23.2
+          },
+          "fps": 59.94,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 81.301,
+            "p99": 104.167,
+            "max": 111.111
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 10,
+            "p95": 10,
+            "p99": 10,
+            "max": 10
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 231997316,
+            "backingStorageSize": 213767338,
+            "geometries": 458,
+            "textures": 243,
+            "geometryBytes": 158121178,
+            "gpu": {
+              "buffers": 67331040,
+              "textures": 351219900,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 463574172
+            }
+          },
+          "load": [
+            7.2880859375,
+            16.146484375,
+            12.0927734375
+          ]
+        },
+        {
+          "lap": 1,
+          "id": "vuelo",
+          "readyMs": 1623.9000000953674,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              134.71432126298058,
+              2401.151305915383
+            ],
+            "time": 732.8682466670895,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3907,
+            "blocks": 72,
+            "queued": 0,
+            "created": 259,
+            "released": 187,
+            "worker": 1,
+            "generated": 173,
+            "cancelled": 8,
+            "fallback": 24,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              24
+            ],
+            "revision": 197
+          },
+          "n": 180,
+          "ms": {
+            "median": 18.1,
+            "p95": 21.6,
+            "p99": 27.2,
+            "max": 30.6
+          },
+          "fps": 54.71,
+          "fpsDistribution": {
+            "median": 54.645,
+            "p95": 68.493,
+            "p99": 98.039,
+            "max": 107.527
+          },
+          "calls": {
+            "median": 852,
+            "p95": 864,
+            "p99": 871,
+            "max": 872
+          },
+          "triangles": {
+            "median": 1901043,
+            "p95": 2003987,
+            "p99": 2022519,
+            "max": 2024985
+          },
+          "buildMs": {
+            "median": 2.5,
+            "p95": 11.1,
+            "p99": 23.3,
+            "max": 23.3
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 220430608,
+            "backingStorageSize": 204504556,
+            "geometries": 654,
+            "textures": 376,
+            "geometryBytes": 148632442,
+            "gpu": {
+              "buffers": 64061098,
+              "textures": 468058468,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 577142798
+            }
+          },
+          "load": [
+            6.9443359375,
+            15.92822265625,
+            12.0390625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro",
+          "readyMs": 1211.3000000715256,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 696.9065066666609,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 300,
+            "released": 259,
+            "worker": 1,
+            "generated": 214,
+            "cancelled": 8,
+            "fallback": 30,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 244
+          },
+          "n": 180,
+          "ms": {
+            "median": 24.8,
+            "p95": 32.4,
+            "p99": 36.2,
+            "max": 37.2
+          },
+          "fps": 41.87,
+          "fpsDistribution": {
+            "median": 40.161,
+            "p95": 69.93,
+            "p99": 78.74,
+            "max": 92.593
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821258,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 6.2,
+            "p95": 14.1,
+            "p99": 16.5,
+            "max": 16.5
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228435060,
+            "backingStorageSize": 220607292,
+            "geometries": 642,
+            "textures": 374,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 70702770,
+              "textures": 467359420,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 583085422
+            }
+          },
+          "load": [
+            7.53857421875,
+            15.7509765625,
+            12.02099609375
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "ferrandis",
+          "readyMs": 862.3999999761581,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7941.47962666666,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 341,
+            "released": 300,
+            "worker": 1,
+            "generated": 241,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 277
+          },
+          "n": 180,
+          "ms": {
+            "median": 21.6,
+            "p95": 31.5,
+            "p99": 38,
+            "max": 42.1
+          },
+          "fps": 44.55,
+          "fpsDistribution": {
+            "median": 46.083,
+            "p95": 62.893,
+            "p99": 69.444,
+            "max": 71.942
+          },
+          "calls": {
+            "median": 591,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1871987,
+            "p95": 1881339,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 5.1,
+            "p95": 19.2,
+            "p99": 39.7,
+            "max": 39.7
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 215673904,
+            "backingStorageSize": 202172319,
+            "geometries": 628,
+            "textures": 371,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 61663394,
+              "textures": 466310848,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 572997474
+            }
+          },
+          "load": [
+            7.4150390625,
+            15.5888671875,
+            11.9853515625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "horquilla",
+          "readyMs": 856.1999999284744,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 704.8530666666635,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 382,
+            "released": 341,
+            "worker": 1,
+            "generated": 246,
+            "cancelled": 8,
+            "fallback": 36,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 282
+          },
+          "n": 180,
+          "ms": {
+            "median": 16.6,
+            "p95": 21.4,
+            "p99": 23.9,
+            "max": 24.4
+          },
+          "fps": 59.49,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 76.923,
+            "p99": 102.041,
+            "max": 107.527
+          },
+          "calls": {
+            "median": 309,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 821761,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 9.4,
+            "p95": 22.7,
+            "p99": 30.3,
+            "max": 30.3
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228357084,
+            "backingStorageSize": 190870023,
+            "geometries": 597,
+            "textures": 372,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 56863546,
+              "textures": 466660372,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 568547150
+            }
+          },
+          "load": [
+            7.62158203125,
+            15.49560546875,
+            11.9736328125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "centro-noche",
+          "readyMs": 1468.3999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -968.6320317482828,
+              -291.0031610915848
+            ],
+            "time": 1347.9996266666656,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4831,
+            "blocks": 48,
+            "queued": 0,
+            "created": 430,
+            "released": 382,
+            "worker": 1,
+            "generated": 294,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              9,
+              10,
+              20
+            ],
+            "revision": 336
+          },
+          "n": 180,
+          "ms": {
+            "median": 25.4,
+            "p95": 44.3,
+            "p99": 53.6,
+            "max": 80.4
+          },
+          "fps": 36.11,
+          "fpsDistribution": {
+            "median": 38.76,
+            "p95": 58.14,
+            "p99": 89.286,
+            "max": 106.383
+          },
+          "calls": {
+            "median": 660,
+            "p95": 713,
+            "p99": 723,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2068396,
+            "p95": 2359836,
+            "p99": 2401212,
+            "max": 2413660
+          },
+          "buildMs": {
+            "median": 7.8,
+            "p95": 20.3,
+            "p99": 29.4,
+            "max": 29.4
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 232835596,
+            "backingStorageSize": 222917365,
+            "geometries": 660,
+            "textures": 377,
+            "geometryBytes": 167058402,
+            "gpu": {
+              "buffers": 74492474,
+              "textures": 468407992,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587923698
+            }
+          },
+          "load": [
+            9.73388671875,
+            15.802734375,
+            12.1025390625
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vitrinas-bayer",
+          "readyMs": 236.79999995231628,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 805.7730666666611,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5000,
+            "blocks": 49,
+            "queued": 0,
+            "created": 431,
+            "released": 382,
+            "worker": 1,
+            "generated": 299,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              6,
+              23
+            ],
+            "revision": 341
+          },
+          "n": 180,
+          "ms": {
+            "median": 23.9,
+            "p95": 30.3,
+            "p99": 35.5,
+            "max": 37.9
+          },
+          "fps": 42.55,
+          "fpsDistribution": {
+            "median": 41.667,
+            "p95": 59.524,
+            "p99": 78.74,
+            "max": 95.238
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 476,
+            "max": 476
+          },
+          "triangles": {
+            "median": 1574597,
+            "p95": 1577979,
+            "p99": 1577979,
+            "max": 1577979
+          },
+          "buildMs": {
+            "median": 13.5,
+            "p95": 13.5,
+            "p99": 13.5,
+            "max": 13.5
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 232654152,
+            "backingStorageSize": 223621231,
+            "geometries": 687,
+            "textures": 384,
+            "geometryBytes": 167756770,
+            "gpu": {
+              "buffers": 80252274,
+              "textures": 470854660,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 596130166
+            }
+          },
+          "load": [
+            11.3564453125,
+            16.0380859375,
+            12.20703125
+          ]
+        },
+        {
+          "lap": 2,
+          "id": "vuelo",
+          "readyMs": 1279,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              120.94628665288873,
+              2321.8374280441335
+            ],
+            "time": 734.0057466670904,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3966,
+            "blocks": 75,
+            "queued": 0,
+            "created": 514,
+            "released": 439,
+            "worker": 1,
+            "generated": 349,
+            "cancelled": 8,
+            "fallback": 42,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              0,
+              11,
+              26
+            ],
+            "revision": 391
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.6,
+            "p95": 40.6,
+            "p99": 47.4,
+            "max": 49.9
+          },
+          "fps": 35.8,
+          "fpsDistribution": {
+            "median": 37.453,
+            "p95": 60.976,
+            "p99": 69.93,
+            "max": 80
+          },
+          "calls": {
+            "median": 865,
+            "p95": 916,
+            "p99": 921,
+            "max": 922
+          },
+          "triangles": {
+            "median": 1858572,
+            "p95": 2127733,
+            "p99": 2144231,
+            "max": 2148915
+          },
+          "buildMs": {
+            "median": 3.1,
+            "p95": 14.1,
+            "p99": 26.1,
+            "max": 26.1
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 222528328,
+            "backingStorageSize": 204890391,
+            "geometries": 692,
+            "textures": 388,
+            "geometryBytes": 149016874,
+            "gpu": {
+              "buffers": 68994344,
+              "textures": 473301380,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587318956
+            }
+          },
+          "load": [
+            13.45361328125,
+            16.33251953125,
+            12.35595703125
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro",
+          "readyMs": 1691.3999999761581,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 690.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 697.8663466666599,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4623,
+            "blocks": 41,
+            "queued": 0,
+            "created": 555,
+            "released": 514,
+            "worker": 1,
+            "generated": 390,
+            "cancelled": 8,
+            "fallback": 48,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              5,
+              20
+            ],
+            "revision": 438
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.7,
+            "p95": 33.2,
+            "p99": 44.2,
+            "max": 45.5
+          },
+          "fps": 36.69,
+          "fpsDistribution": {
+            "median": 37.313,
+            "p95": 47.619,
+            "p99": 56.818,
+            "max": 61.728
+          },
+          "calls": {
+            "median": 609,
+            "p95": 609,
+            "p99": 663,
+            "max": 669
+          },
+          "triangles": {
+            "median": 1821258,
+            "p95": 1824078,
+            "p99": 2090562,
+            "max": 2091528
+          },
+          "buildMs": {
+            "median": 6.8,
+            "p95": 25,
+            "p99": 62,
+            "max": 62
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 229110716,
+            "backingStorageSize": 220608208,
+            "geometries": 666,
+            "textures": 381,
+            "geometryBytes": 164740410,
+            "gpu": {
+              "buffers": 72709604,
+              "textures": 470854712,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 588587548
+            }
+          },
+          "load": [
+            31.82958984375,
+            20.1337890625,
+            13.74853515625
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "ferrandis",
+          "readyMs": 1389.5,
+          "from": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7935.026666666667,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -130.17706797295085,
+              990.6127690654635
+            ],
+            "time": 7942.919626666655,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 2110,
+            "blocks": 41,
+            "queued": 0,
+            "created": 596,
+            "released": 555,
+            "worker": 1,
+            "generated": 417,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              7,
+              6,
+              13
+            ],
+            "revision": 471
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.6,
+            "p95": 37.6,
+            "p99": 39.9,
+            "max": 40.1
+          },
+          "fps": 36.39,
+          "fpsDistribution": {
+            "median": 37.594,
+            "p95": 49.505,
+            "p99": 52.632,
+            "max": 53.191
+          },
+          "calls": {
+            "median": 589,
+            "p95": 591,
+            "p99": 632,
+            "max": 643
+          },
+          "triangles": {
+            "median": 1872113,
+            "p95": 1887975,
+            "p99": 2093564,
+            "max": 2095224
+          },
+          "buildMs": {
+            "median": 7.7,
+            "p95": 28.5,
+            "p99": 58.4,
+            "max": 58.4
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 217345600,
+            "backingStorageSize": 202169279,
+            "geometries": 652,
+            "textures": 378,
+            "geometryBytes": 146480790,
+            "gpu": {
+              "buffers": 63670228,
+              "textures": 469806140,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 578499600
+            }
+          },
+          "load": [
+            36.4072265625,
+            21.27685546875,
+            14.189453125
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "horquilla",
+          "readyMs": 1863.8000000715256,
+          "from": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 700.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -4344.518914697065,
+              -529.3605200409899
+            ],
+            "time": 705.8929066666617,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 5,
+            "blocks": 41,
+            "queued": 0,
+            "created": 637,
+            "released": 596,
+            "worker": 1,
+            "generated": 422,
+            "cancelled": 8,
+            "fallback": 54,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              1,
+              0,
+              3
+            ],
+            "revision": 476
+          },
+          "n": 180,
+          "ms": {
+            "median": 17.7,
+            "p95": 38.8,
+            "p99": 44.3,
+            "max": 49.5
+          },
+          "fps": 49.22,
+          "fpsDistribution": {
+            "median": 56.497,
+            "p95": 76.336,
+            "p99": 91.743,
+            "max": 92.593
+          },
+          "calls": {
+            "median": 299,
+            "p95": 309,
+            "p99": 355,
+            "max": 357
+          },
+          "triangles": {
+            "median": 812409,
+            "p95": 821761,
+            "p99": 1078170,
+            "max": 1078872
+          },
+          "buildMs": {
+            "median": 21.3,
+            "p95": 50.1,
+            "p99": 83.9,
+            "max": 83.9
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 228402616,
+            "backingStorageSize": 190870023,
+            "geometries": 621,
+            "textures": 379,
+            "geometryBytes": 135043734,
+            "gpu": {
+              "buffers": 58870380,
+              "textures": 470155664,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 574049276
+            }
+          },
+          "load": [
+            48.9638671875,
+            24.4619140625,
+            15.40185546875
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "centro-noche",
+          "readyMs": 2040.4000000953674,
+          "from": {
+            "p": [
+              -977.5317116595866,
+              -169.8901257769025
+            ],
+            "time": 1340.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -968.1189292092406,
+              -297.9858173837564
+            ],
+            "time": 1348.2663466666697,
+            "speed": 42
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4778,
+            "blocks": 46,
+            "queued": 0,
+            "created": 685,
+            "released": 639,
+            "worker": 1,
+            "generated": 470,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              9,
+              10,
+              18
+            ],
+            "revision": 530
+          },
+          "n": 180,
+          "ms": {
+            "median": 27.2,
+            "p95": 46.4,
+            "p99": 58.1,
+            "max": 72.8
+          },
+          "fps": 34.8,
+          "fpsDistribution": {
+            "median": 36.232,
+            "p95": 51.813,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 659,
+            "p95": 714,
+            "p99": 722,
+            "max": 723
+          },
+          "triangles": {
+            "median": 2069246,
+            "p95": 2355467,
+            "p99": 2407788,
+            "max": 2413660
+          },
+          "buildMs": {
+            "median": 8.2,
+            "p95": 27.6,
+            "p99": 70.1,
+            "max": 70.1
+          },
+          "count": 41,
+          "memory": {
+            "usedSize": 232536156,
+            "backingStorageSize": 222232073,
+            "geometries": 684,
+            "textures": 384,
+            "geometryBytes": 166369798,
+            "gpu": {
+              "buffers": 76499236,
+              "textures": 471903284,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 593425752
+            }
+          },
+          "load": [
+            61.22021484375,
+            27.8623046875,
+            16.71240234375
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vitrinas-bayer",
+          "readyMs": 255.69999992847443,
+          "from": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 799.0266666666666,
+            "speed": 0
+          },
+          "to": {
+            "p": [
+              -910.13,
+              -250.54
+            ],
+            "time": 809.2396266666576,
+            "speed": 0
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 4947,
+            "blocks": 47,
+            "queued": 0,
+            "created": 686,
+            "released": 639,
+            "worker": 1,
+            "generated": 475,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 0,
+            "lod": [
+              11,
+              6,
+              21
+            ],
+            "revision": 535
+          },
+          "n": 180,
+          "ms": {
+            "median": 27,
+            "p95": 64.7,
+            "p99": 72.8,
+            "max": 80.3
+          },
+          "fps": 28.16,
+          "fpsDistribution": {
+            "median": 36.765,
+            "p95": 54.348,
+            "p99": 72.464,
+            "max": 95.238
+          },
+          "calls": {
+            "median": 475,
+            "p95": 476,
+            "p99": 545,
+            "max": 552
+          },
+          "triangles": {
+            "median": 1576317,
+            "p95": 1581343,
+            "p99": 1876387,
+            "max": 1888101
+          },
+          "buildMs": {
+            "median": 15.8,
+            "p95": 15.8,
+            "p99": 15.8,
+            "max": 15.8
+          },
+          "count": 1,
+          "memory": {
+            "usedSize": 233841964,
+            "backingStorageSize": 222935971,
+            "geometries": 711,
+            "textures": 391,
+            "geometryBytes": 167068166,
+            "gpu": {
+              "buffers": 82246952,
+              "textures": 474349952,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 601620136
+            }
+          },
+          "load": [
+            69.1298828125,
+            30.0556640625,
+            17.5517578125
+          ]
+        },
+        {
+          "lap": 3,
+          "id": "vuelo",
+          "readyMs": 1503.2999999523163,
+          "from": {
+            "p": [
+              168,
+              2548
+            ],
+            "time": 730.7341666670819,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "to": {
+            "p": [
+              122.2570035477695,
+              2329.3881092174765
+            ],
+            "time": 733.8974566670913,
+            "speed": 46,
+            "altitude": 108.99999999999903
+          },
+          "buffer": [
+            1280,
+            720
+          ],
+          "stats": {
+            "resident": 3966,
+            "blocks": 75,
+            "queued": 0,
+            "created": 769,
+            "released": 694,
+            "worker": 1,
+            "generated": 524,
+            "cancelled": 8,
+            "fallback": 60,
+            "waiting": 0,
+            "pending": 1,
+            "lod": [
+              0,
+              11,
+              25
+            ],
+            "revision": 584
+          },
+          "n": 180,
+          "ms": {
+            "median": 26.2,
+            "p95": 39.4,
+            "p99": 51.3,
+            "max": 60.2
+          },
+          "fps": 36.88,
+          "fpsDistribution": {
+            "median": 37.879,
+            "p95": 53.763,
+            "p99": 61.728,
+            "max": 82.645
+          },
+          "calls": {
+            "median": 864,
+            "p95": 915,
+            "p99": 920,
+            "max": 926
+          },
+          "triangles": {
+            "median": 1860687,
+            "p95": 2134065,
+            "p99": 2148911,
+            "max": 2148977
+          },
+          "buildMs": {
+            "median": 1.9,
+            "p95": 19.1,
+            "p99": 39.8,
+            "max": 39.8
+          },
+          "count": 69,
+          "memory": {
+            "usedSize": 222357564,
+            "backingStorageSize": 204893735,
+            "geometries": 693,
+            "textures": 388,
+            "geometryBytes": 149016874,
+            "gpu": {
+              "buffers": 69037544,
+              "textures": 473301380,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 587362156
+            }
+          },
+          "load": [
+            69.84619140625,
+            31.474609375,
+            18.19970703125
+          ]
+        }
+      ],
+      "revision": "22069f420f2d41602a86e2de87cecd05ccdab409",
+      "load": [
+        8.18408203125,
+        17.22216796875,
+        12.31298828125
+      ],
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "samples": 4,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "dpr": 1,
+        "coarse": false,
+        "format": "KTX2",
+        "hdr": true
+      },
+      "firstFrameMs": 5576.700000047684,
+      "instrumentedHTML": 15429592,
+      "resources": {
+        "requests": 0,
+        "encodedBytes": 0,
+        "transferBytes": 0
+      }
+    }
+  ],
+  "reference": "eba9f1c",
+  "chrome": "159.0.8154.107",
+  "end": "2026-12-17T08:17:13.682Z"
+}

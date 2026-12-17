@@ -1,0 +1,975 @@
+{
+  "node": "v24.22.3 arm64",
+  "zlib": "1.3.2.1-motley-285e94b",
+  "three": "182",
+  "draco": {
+    "method": "MESH_EDGEBREAKER_ENCODING",
+    "speed": [
+      5,
+      5
+    ]
+  },
+  "loaders": {
+    "meshopt_decoder.module.js": {
+      "bytes": 24848,
+      "gzip": 6499
+    },
+    "draco/gltf/draco_wasm_wrapper.js": {
+      "bytes": 58456,
+      "gzip": 11667
+    },
+    "draco/gltf/draco_decoder.wasm": {
+      "bytes": 192420,
+      "gzip": 63395
+    },
+    "basis/basis_transcoder.js": {
+      "bytes": 57529,
+      "gzip": 15143
+    },
+    "basis/basis_transcoder.wasm": {
+      "bytes": 527333,
+      "gzip": 247535
+    }
+  },
+  "texture": {
+    "sourceLayers": 0,
+    "ktx": {
+      "bytes": 175176,
+      "gzip": 163101
+    },
+    "mips": 10,
+    "bc1": 174776,
+    "rgba8": 1398100,
+    "relief": {
+      "bytes": 902116,
+      "gzip": 902409
+    }
+  },
+  "timing": {
+    "cpu": "Apple M4",
+    "start": "2026-12-17T09:19:38.905Z",
+    "load": [
+      13.93701171875,
+      20.81591796875,
+      15.4677734375
+    ],
+    "warm": 2,
+    "rows": [
+      {
+        "kind": "meshopt",
+        "ms": 11.645,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 192.807,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 349.323,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 13.418,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 9.963,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 227.189,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 219.216,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 10.615,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 8.575,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 226.159,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 254.692,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 12.537,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 8.686,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 252.293,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 233.141,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 12.501,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 11.646,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 263.653,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 229.719,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 9.252,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 11.646,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 229.295,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 197.339,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 8.4,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 9.081,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 198.051,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 278.616,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 10.857,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 9.325,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 316.274,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 277.914,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 13.817,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 9.519,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 258.1,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 217.651,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 8.344,
+        "bytes": 11565194
+      },
+      {
+        "kind": "meshopt",
+        "ms": 10.633,
+        "bytes": 11565194
+      },
+      {
+        "kind": "draco",
+        "ms": 226.238,
+        "bytes": 12361492
+      },
+      {
+        "kind": "draco",
+        "ms": 230.626,
+        "bytes": 12361492
+      },
+      {
+        "kind": "meshopt",
+        "ms": 8.904,
+        "bytes": 11565194
+      }
+    ],
+    "end": "2026-12-17T09:19:44.411Z",
+    "meshopt": {
+      "median": 9.963,
+      "p95": 13.418,
+      "p99": 13.817,
+      "max": 13.817
+    },
+    "draco": {
+      "median": 229.719,
+      "p95": 316.274,
+      "p99": 349.323,
+      "max": 349.323
+    }
+  },
+  "records": [
+    {
+      "key": "banco_paseo",
+      "style": "real",
+      "count": 1936,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 14088,
+        "gzip": 4824
+      },
+      "draco": {
+        "bytes": 8319,
+        "gzip": 7508
+      }
+    },
+    {
+      "key": "banco_paseo",
+      "style": "low",
+      "count": 384,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 5276,
+        "gzip": 2204
+      },
+      "draco": {
+        "bytes": 2255,
+        "gzip": 1736
+      }
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "real",
+      "count": 836,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 5924,
+        "gzip": 1573
+      },
+      "draco": {
+        "bytes": 3401,
+        "gzip": 2810
+      }
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "low",
+      "count": 84,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 1256,
+        "gzip": 371
+      },
+      "draco": {
+        "bytes": 678,
+        "gzip": 513
+      }
+    },
+    {
+      "key": "papelera",
+      "style": "real",
+      "count": 636,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 5160,
+        "gzip": 2646
+      },
+      "draco": {
+        "bytes": 2941,
+        "gzip": 2811
+      }
+    },
+    {
+      "key": "papelera",
+      "style": "low",
+      "count": 132,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 1712,
+        "gzip": 1143
+      },
+      "draco": {
+        "bytes": 788,
+        "gzip": 785
+      }
+    },
+    {
+      "key": "farola",
+      "style": "real",
+      "count": 1190,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 7228,
+        "gzip": 4336
+      },
+      "draco": {
+        "bytes": 4858,
+        "gzip": 4537
+      }
+    },
+    {
+      "key": "farola",
+      "style": "low",
+      "count": 186,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 2444,
+        "gzip": 1721
+      },
+      "draco": {
+        "bytes": 1246,
+        "gzip": 1098
+      }
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "real",
+      "count": 712,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 4508,
+        "gzip": 2646
+      },
+      "draco": {
+        "bytes": 2949,
+        "gzip": 2703
+      }
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "low",
+      "count": 236,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 3076,
+        "gzip": 1617
+      },
+      "draco": {
+        "bytes": 1324,
+        "gzip": 1289
+      }
+    },
+    {
+      "key": "silla_terraza",
+      "style": "real",
+      "count": 800,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 6448,
+        "gzip": 2843
+      },
+      "draco": {
+        "bytes": 3766,
+        "gzip": 3240
+      }
+    },
+    {
+      "key": "silla_terraza",
+      "style": "low",
+      "count": 336,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 4560,
+        "gzip": 2492
+      },
+      "draco": {
+        "bytes": 2028,
+        "gzip": 1650
+      }
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "real",
+      "count": 524,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 3896,
+        "gzip": 2156
+      },
+      "draco": {
+        "bytes": 2628,
+        "gzip": 2309
+      }
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "low",
+      "count": 148,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 2088,
+        "gzip": 1045
+      },
+      "draco": {
+        "bytes": 1099,
+        "gzip": 1014
+      }
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "real",
+      "count": 1836,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 13764,
+        "gzip": 2620
+      },
+      "draco": {
+        "bytes": 7593,
+        "gzip": 5483
+      }
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "low",
+      "count": 204,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 2592,
+        "gzip": 776
+      },
+      "draco": {
+        "bytes": 1138,
+        "gzip": 911
+      }
+    },
+    {
+      "key": "tumbona",
+      "style": "real",
+      "count": 1200,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 10216,
+        "gzip": 2420
+      },
+      "draco": {
+        "bytes": 4628,
+        "gzip": 3000
+      }
+    },
+    {
+      "key": "tumbona",
+      "style": "low",
+      "count": 368,
+      "primitives": 1,
+      "meshopt": {
+        "bytes": 4712,
+        "gzip": 1579
+      },
+      "draco": {
+        "bytes": 2088,
+        "gzip": 1650
+      }
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "real",
+      "count": 948,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 6048,
+        "gzip": 3581
+      },
+      "draco": {
+        "bytes": 4704,
+        "gzip": 4258
+      }
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "low",
+      "count": 88,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 1632,
+        "gzip": 906
+      },
+      "draco": {
+        "bytes": 728,
+        "gzip": 656
+      }
+    },
+    {
+      "key": "palmera",
+      "style": "real",
+      "count": 15692,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 157196,
+        "gzip": 107511
+      },
+      "draco": {
+        "bytes": 99326,
+        "gzip": 88049
+      }
+    },
+    {
+      "key": "palmera",
+      "style": "low",
+      "count": 1012,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 13484,
+        "gzip": 10497
+      },
+      "draco": {
+        "bytes": 7235,
+        "gzip": 6929
+      }
+    },
+    {
+      "key": "pino",
+      "style": "real",
+      "count": 13248,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 192812,
+        "gzip": 157675
+      },
+      "draco": {
+        "bytes": 158914,
+        "gzip": 152964
+      }
+    },
+    {
+      "key": "pino",
+      "style": "low",
+      "count": 1705,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 35584,
+        "gzip": 29688
+      },
+      "draco": {
+        "bytes": 26858,
+        "gzip": 26109
+      }
+    },
+    {
+      "key": "olivo",
+      "style": "real",
+      "count": 14168,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 207180,
+        "gzip": 166638
+      },
+      "draco": {
+        "bytes": 134527,
+        "gzip": 129480
+      }
+    },
+    {
+      "key": "olivo",
+      "style": "low",
+      "count": 1658,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 36784,
+        "gzip": 31290
+      },
+      "draco": {
+        "bytes": 21151,
+        "gzip": 20557
+      }
+    },
+    {
+      "key": "naranjo",
+      "style": "real",
+      "count": 8968,
+      "primitives": 3,
+      "meshopt": {
+        "bytes": 128544,
+        "gzip": 98065
+      },
+      "draco": {
+        "bytes": 83086,
+        "gzip": 75795
+      }
+    },
+    {
+      "key": "naranjo",
+      "style": "low",
+      "count": 1220,
+      "primitives": 3,
+      "meshopt": {
+        "bytes": 25612,
+        "gzip": 20508
+      },
+      "draco": {
+        "bytes": 14458,
+        "gzip": 13876
+      }
+    },
+    {
+      "key": "adelfa",
+      "style": "real",
+      "count": 12202,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 173120,
+        "gzip": 140891
+      },
+      "draco": {
+        "bytes": 113268,
+        "gzip": 109076
+      }
+    },
+    {
+      "key": "adelfa",
+      "style": "low",
+      "count": 1768,
+      "primitives": 2,
+      "meshopt": {
+        "bytes": 39824,
+        "gzip": 31807
+      },
+      "draco": {
+        "bytes": 20142,
+        "gzip": 19649
+      }
+    },
+    {
+      "key": "utilitario",
+      "style": "real",
+      "count": 32554,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 196416,
+        "gzip": 98531
+      },
+      "draco": {
+        "bytes": 119340,
+        "gzip": 82554
+      }
+    },
+    {
+      "key": "utilitario",
+      "style": "low",
+      "count": 2656,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 35360,
+        "gzip": 20695
+      },
+      "draco": {
+        "bytes": 13436,
+        "gzip": 10568
+      }
+    },
+    {
+      "key": "berlina",
+      "style": "real",
+      "count": 33630,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 200812,
+        "gzip": 100780
+      },
+      "draco": {
+        "bytes": 121992,
+        "gzip": 84693
+      }
+    },
+    {
+      "key": "berlina",
+      "style": "low",
+      "count": 2768,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 36664,
+        "gzip": 21757
+      },
+      "draco": {
+        "bytes": 13939,
+        "gzip": 11012
+      }
+    },
+    {
+      "key": "taxi",
+      "style": "real",
+      "count": 34562,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 206076,
+        "gzip": 103924
+      },
+      "draco": {
+        "bytes": 125076,
+        "gzip": 86982
+      }
+    },
+    {
+      "key": "taxi",
+      "style": "low",
+      "count": 2792,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 36984,
+        "gzip": 21911
+      },
+      "draco": {
+        "bytes": 14034,
+        "gzip": 11099
+      }
+    },
+    {
+      "key": "suv",
+      "style": "real",
+      "count": 32950,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 199724,
+        "gzip": 100165
+      },
+      "draco": {
+        "bytes": 120503,
+        "gzip": 82697
+      }
+    },
+    {
+      "key": "suv",
+      "style": "low",
+      "count": 2976,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 39168,
+        "gzip": 22971
+      },
+      "draco": {
+        "bytes": 14589,
+        "gzip": 11578
+      }
+    },
+    {
+      "key": "furgoneta",
+      "style": "real",
+      "count": 31580,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 181900,
+        "gzip": 86582
+      },
+      "draco": {
+        "bytes": 105825,
+        "gzip": 72827
+      }
+    },
+    {
+      "key": "furgoneta",
+      "style": "low",
+      "count": 2664,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 35164,
+        "gzip": 20128
+      },
+      "draco": {
+        "bytes": 13133,
+        "gzip": 10261
+      }
+    },
+    {
+      "key": "clasico",
+      "style": "real",
+      "count": 32468,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 187116,
+        "gzip": 93543
+      },
+      "draco": {
+        "bytes": 112999,
+        "gzip": 80137
+      }
+    },
+    {
+      "key": "clasico",
+      "style": "low",
+      "count": 2772,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 37124,
+        "gzip": 23187
+      },
+      "draco": {
+        "bytes": 14785,
+        "gzip": 11816
+      }
+    },
+    {
+      "key": "superdeportivo",
+      "style": "real",
+      "count": 32114,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 196316,
+        "gzip": 97597
+      },
+      "draco": {
+        "bytes": 119910,
+        "gzip": 82218
+      }
+    },
+    {
+      "key": "superdeportivo",
+      "style": "low",
+      "count": 2908,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 38532,
+        "gzip": 23245
+      },
+      "draco": {
+        "bytes": 14825,
+        "gzip": 11897
+      }
+    },
+    {
+      "key": "roadster",
+      "style": "real",
+      "count": 29196,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 171908,
+        "gzip": 85788
+      },
+      "draco": {
+        "bytes": 105812,
+        "gzip": 73167
+      }
+    },
+    {
+      "key": "roadster",
+      "style": "low",
+      "count": 3124,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 40672,
+        "gzip": 25200
+      },
+      "draco": {
+        "bytes": 15396,
+        "gzip": 12332
+      }
+    },
+    {
+      "key": "todoterreno",
+      "style": "real",
+      "count": 33966,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 200612,
+        "gzip": 98355
+      },
+      "draco": {
+        "bytes": 118204,
+        "gzip": 82027
+      }
+    },
+    {
+      "key": "todoterreno",
+      "style": "low",
+      "count": 3108,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 39804,
+        "gzip": 22821
+      },
+      "draco": {
+        "bytes": 14512,
+        "gzip": 11482
+      }
+    },
+    {
+      "key": "muscle",
+      "style": "real",
+      "count": 34246,
+      "primitives": 7,
+      "meshopt": {
+        "bytes": 199068,
+        "gzip": 98583
+      },
+      "draco": {
+        "bytes": 120103,
+        "gzip": 82957
+      }
+    },
+    {
+      "key": "muscle",
+      "style": "low",
+      "count": 3320,
+      "primitives": 6,
+      "meshopt": {
+        "bytes": 43312,
+        "gzip": 26447
+      },
+      "draco": {
+        "bytes": 16225,
+        "gzip": 13201
+      }
+    }
+  ]
+}
