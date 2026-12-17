@@ -89,7 +89,7 @@ export function survey(map){
    const mat=inland.summer?.pavement(px,z)
    if(mat)return mat
    if(inPromenade(px,z))return promenade([px,z])
-   const deck=inland.town?.miradores?.pavement(px,z)||inland.town?.sala?.pavement(px,z)||inland.town?.kart?.pavement(px,z)||inland.school?.pavement(px,z)
+   const deck=inland.town?.montornes?.pavement(px,z)||inland.town?.miradores?.pavement(px,z)||inland.town?.sala?.pavement(px,z)||inland.town?.kart?.pavement(px,z)||inland.school?.pavement(px,z)
    if(deck)return deck
    if(inTerrers(px,z))return terrers.paved(px,z)
    if(z>890&&z<2120&&px>-220&&px<0&&(z>hi||px>-98))return terrers.deck(px,z)
@@ -134,7 +134,7 @@ function coastalYield(crossings,v,pedestrians){
 
 // Switching the fictional promenade must not remove inland fixtures or barriers.
 export function inlandPlan(map,obstacles=[],parked=[]){
- const town=townPlan(map,obstacles,parked),height=elevation(map)
+ const height=elevation(map),town=townPlan(map,obstacles,parked,height)
  const pass=oliveresPass(map,height,obstacles)
  obstacles.push(...roadsideColliders(height.corridor))
  if(height.corridor?.profiles.some(p=>p.kind==='bartolo')){

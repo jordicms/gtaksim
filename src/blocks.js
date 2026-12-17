@@ -168,7 +168,7 @@ export function recipe(group,cx,cz,height,edge,survey){
  const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)&&!railBlock(b)).map(b=>{
    const {p,h,holes,arcade}=b
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
-   const base=arcade?height(...arcade.datum)+arcade.base:
+   let base=arcade?height(...arcade.datum)+arcade.base:
      upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
    const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
@@ -185,6 +185,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const hotel=hotelFinish(b)||ribaltaFinish(b)||plazaFinish(b)||nordFinish(b)||pinarFinish(b)||tomasFinish(b)||bayerFinish(b)||centreFinish(b)
    if(hotel){
      block.hotel=hotel
+     if(hotel.datum)base=block.base=height(...hotel.datum)
      if(hotel.plinth)block.base+=hotel.plinth
      block.h=Math.min(hotel.maximum??Infinity,Math.max(h,hotel.minimum||0))
      if(hotel.band==null||b.levels===1)block.civic=hotel.body
@@ -197,7 +198,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.fronts={}
      for(const [i,face] of Object.entries(fronts)){
        const a=p[i],end=p[(Number(i)+1)%p.length]
-       const f=measureFront(face,a,end,b.levels,arcade||upper||hotel?.plinth?()=>base+(hotel?.plinth||0)+.08:height)
+       const f=measureFront(face,a,end,b.levels,arcade||upper||hotel?.plinth||hotel?.datum?()=>base+(hotel?.plinth||0)+.08:height)
        block.fronts[i]=f
        if(f.module){
          // Continue the same finish around the sides at every distance.

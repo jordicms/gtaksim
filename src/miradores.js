@@ -1,16 +1,10 @@
-import {footprint,offset} from './ratlla.js'
 import {innLocal,desertInn,bruno,refugi} from './bancales.js'
-import {diners} from './diners.js'
+import {patioPlan} from './patioPlan.js'
+export {innPoint} from './patioPlan.js'
 
 export const patio={left:-7.9,right:14.37,front:6.82,back:-.16,top:1.074}
 export const steps={x:1.89,w:2.08,n:6,run:.372}
 export const landing=patio.front-steps.n*steps.run
-export const innPoint=(origin,x,z,a=0)=>{
- const p=offset(origin,x,z)
- p[2]+=a
- return p
-}
-
 function pavement(x,z){
  if(x< -2573||x> -2547||z<3028||z>3045)return 0
  const [u,v]=innLocal(refugi,x,z)
@@ -27,37 +21,7 @@ function pavement(x,z){
 // the third patio has a raised deck. Its steps share the walking mesh.
 export function miradorPlan(map,obstacles,parked){
  const roads=new Set(map.roads?.map(r=>r.id))
- const sites=[],items=[],fields=[],bays=[],{guests,join}=diners()
- function plot(origin,id,bounds){
-   sites.push({origin,id,bounds})
-   const q=(x,z,a)=>innPoint(origin,x,z,a)
-   function add(type,x,z,w,d,a=0,j=0,lift=0){
-     const p=q(x,z,a)
-     items.push({type,p,w,d,j,lift})
-     if(w>0)obstacles.push({p:footprint(p,w,d),mirador:type})
-     return p
-   }
-   function line(type,x1,z1,x2,z2,d,j=0,lift=0){
-     return add(type,(x1+x2)/2,(z1+z2)/2,Math.hypot(x2-x1,z2-z1),d,Math.atan2(z1-z2,x2-x1),j,lift)
-   }
-   function chairs(rows,style=0,lift=0){
-     for(const [i,[x,z,a=0]] of rows.entries()){
-       const p=add('seat',x,z,1.81,.84,a,style,lift)
-       if(i%4!==2)join(id,p,p,lift+.47,.601,12.12+.071*i,16.9-.04*i,true,i%3===1?-1:0)
-     }
-   }
-   function car(x,z,a){
-     const p=q(x,z,a)
-     bays.push(p)
-     parked.push({p:p.slice(0,2),a:Math.PI-p[2],seed:((bays.length*35+16)%103)/103,v:0,parked:true,mirador:id})
-     obstacles.push({p:footprint(p,1.88,4.29),parked:true,mirador:'car'})
-   }
-   function trees(list){
-     for(const [x,z,f=1] of list)add('pine',x,z,.56*f,.56*f,0,f)
-   }
-   function patch(kind,...points){fields.push([kind,points.map(([x,z])=>q(x,z).slice(0,2))])}
-   return {add,q,line,chairs,car,trees,patch}
- }
+ const {plot,complete}=patioPlan(obstacles,parked,'mirador')
  if(roads.has(318128063)){
    const {add,line,chairs,car,trees,patch}=plot(desertInn,'desierto-de-las-palmas',[-38,26,-37,108])
    // A narrow passage behind the long dining room leads to the
@@ -191,15 +155,5 @@ export function miradorPlan(map,obstacles,parked){
    patch('garden',[-8,17],[12,17],[12,21],[-9,21])
    patch('grassland',[-6,21],[-5,41],[24,40],[24,17])
  }
- if(!sites.length)return
- function reserved(x,z){
-   if(x> -2502)return false
-   for(const {origin,bounds:[u1,u2,v1,v2]} of sites){
-     if(Math.abs(x-origin[0])>112||Math.abs(z-origin[1])>112)continue
-     const [u,v]=innLocal(origin,x,z)
-     if(u>=u1&&u<=u2&&v>=v1&&v<=v2)return true
-   }
-   return false
- }
- return {sites,items,fields,guests,bays,reserved,pavement:roads.has(23997153)?pavement:()=>0}
+ return complete(roads.has(23997153)?pavement:()=>0)
 }

@@ -1,3 +1,4 @@
+import {montornesPlan} from './montornes.js'
 import {miradorPlan} from './miradores.js'
 import {parquePlan} from './parque.js'
 import {salaPlan} from './sala.js'
@@ -183,7 +184,7 @@ function frontageRow(r,a,k){
    {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
    {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
 }
-export function townPlan(map,obstacles,parked){
+export function townPlan(map,obstacles,parked,height){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
  for(const [x,z,yaw] of streetCycles)obstacles.push({p:rotated(x,z,yaw,1.74,.412)})
@@ -330,5 +331,5 @@ export function townPlan(map,obstacles,parked){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),sala:salaPlan(map,obstacles,parked),parque:parquePlan(map,obstacles,parked),miradores:miradorPlan(map,obstacles,parked),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
+ return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),sala:salaPlan(map,obstacles,parked),parque:parquePlan(map,obstacles,parked),miradores:miradorPlan(map,obstacles,parked),montornes:montornesPlan(map,obstacles,parked,height),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

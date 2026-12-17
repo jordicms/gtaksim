@@ -61,9 +61,9 @@ export function coverage(rows){
    '|---|---:|---:|---:|---:|']
  const line=q=>'| '+[q.name,q.total,q.drawn,q.open,q.other].join(' | ')+' |'
  return ['## Avance por calle','',
-   '**'+drawn+' fachadas dibujadas a medida** de '+(rows.length-other)+' locales con pared. Quedan '+open+' con escaparate genérico. Otros '+other+' destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.','',
+   '**'+drawn+' fachadas dibujadas a medida** de '+(rows.length-other)+' locales con pared.'+(open?' Quedan '+open+' con escaparate genérico.':'')+' Otros '+other+' destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.','',
    'La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.','',
    ...head,...summary.slice(0,8).map(line),line(rest),line({name:'**Total del mapa**',total:rows.length,drawn,open,other}),'',
-   '<details><summary>Ver las '+summary.length+' calles, plazas y zonas por número de fachadas pendientes</summary>','',
+   '<details><summary>Ver las '+summary.length+' calles, plazas y zonas por número de '+(open?'fachadas pendientes':'destinos')+'</summary>','',
    ...head,...summary.map(line),'','</details>','']
 }

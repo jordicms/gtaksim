@@ -3,6 +3,9 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'terrerola-aire':["pistas del club","https://www.google.com/maps/@?api=1&map_action=map&center=40.0505402,0.0174015&zoom=19&basemap=satellite"],
+ 'montornes-aire':["conjunto de Montornés","https://www.google.com/maps/@?api=1&map_action=map&center=40.0505144,0.0165359&zoom=19&basemap=satellite"],
+ 'ebre-aire':["cubiertas de Riu Ebre","https://www.google.com/maps/@?api=1&map_action=map&center=40.0488797,0.0199135&zoom=19&basemap=satellite"],
  'desert-local':["Restaurante Desierto de las Palmas","https://desiertodelaspalmasbenicasim.es/el-restaurante/"],
  'desert-foto':["entrada y terrazas del Desierto","https://www.google.com/maps/search/?api=1&query=Restaurante+Desierto+de+las+Palmas+Benic%C3%A0ssim"],
  'desert-aire':["explanada y mirador","https://www.google.com/maps/@?api=1&map_action=map&center=40.0745702,0.0309461&zoom=20&basemap=satellite"],
@@ -492,6 +495,12 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### Montornés y Riu Ebre',
+  '',
+  '- **Club Montornés.** Las vistas 910 a 916 muestran la entrada desde Costa de les Perdius, con el nombre sobre los buzones, el lucernario, la escalera y la rampa. Al girar hacia Ample se ve otra planta bajo la sala principal, abierta al patio de piedra. Las vistas 917 a 922 recogen también los ventanales en arco de la acera de enfrente. En la vista aérea del '+source('montornes-aire')+' se distinguen la piscina y las pistas detrás de los pinos.',
+  '- **Terrerola.** Las vistas 925 a 927 sitúan la pared verde y las canastas. En las '+source('terrerola-aire')+' se aprecian el azul de la cancha de baloncesto, las dos de tenis, la pista roja y el recinto corto de pádel. Los límites y la altura de las redes se han estimado.',
+  '- **Masiá Rodríguez.** La ficha de '+source('c/masia-rodriguez')+' indica Riu Ebre, 5 y pedidos por internet. Las vistas 923 y 924 son de 2008 y solo sirven para el tramo de ladrillo y el pinar. Las '+source('ebre-aire')+' y las plantas del Catastro permiten distinguir dos chalés casi iguales en el 1 y el 3. El juego conserva el carácter residencial del 5. La puerta, los colores y las ventanas son aproximados. Solo figura el número de la vivienda.',
+  '',
   '### Las tres terrazas del Desert',
   '',
   '- **Desierto de las Palmas.** La web del '+source('desert-local')+' describe los dos espacios al aire libre. Se han contrastado las fotos de '+source('desert-foto')+', con toldo de letras oscuras y piedra irregular delante del acceso, y la vista de '+source('desert-aire')+'. La vista de calle 898 termina antes del aparcamiento. En el juego se puede subir con el coche y acercarse al mirador a pie.',

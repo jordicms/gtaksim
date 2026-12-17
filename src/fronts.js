@@ -319,6 +319,7 @@ export function joinery(writer,front,a,b,base,h){
  if(!(strip&&levels===1))slab('#bfaa8c',0,h-.2,.065,length,.12,.17)
  if(front.stores){
    shopTrim(front,slab,length,base,level)
+   if(front.stores.some(t=>t.id==='club-montornes'||t.id==='masia-rodriguez'))return
    if(front.stores.some(t=>t.id==='supermercado-kon-tiki'||t.seafront&&[
      'hotel-tramontana','farmacia-saura','centro-veterinario-maria-pardo','viceversa',
      'heladeria-lolin','la-garnatxa-del-mar','audire','b-v','pizzeria-l-etrusquino','mares-benicassim'

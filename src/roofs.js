@@ -118,10 +118,10 @@ export function covering(surface,block,preferred,fallback,far){
  const {p,holes=[],h,base,overhang,roofRecord=0}=block
  const top=h+base,frame=roofFrame(p),rings=[p,...holes]
  const key=overhang?0:roofRecord
- const {gable,ridges}=block.hotel||{}
- const hip=!ridges&&!!(key&134217728)&&p.length===4&&!holes.length
+ const {gable,ridges,hip:corners}=block.hotel||{}
+ const hip=!ridges&&!corners&&!!(key&134217728)&&p.length===4&&!holes.length
  const shade=preferred??roofPalette[key&31]??fallback
- const uv=far?null:photo(frame,key,shade,hip||!!gable||!!ridges)
+ const uv=far?null:photo(frame,key,shade,hip||!!gable||!!ridges||!!corners)
  // Earcut returns CCW in XZ. That normal points down in the 3D world,
  // which pushes the shadow query inside the roof even with DoubleSide.
  const tri=(a,b,c)=>{
@@ -140,6 +140,12 @@ export function covering(surface,block,preferred,fallback,far){
  for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))){
    tri(verts[i],verts[j],verts[k])
    if(soffit)surface.tri(soffit[i],soffit[j],soffit[k],'#efe3cf')
+ }
+ // Four measured corners may cover only the main part of a stepped
+ // footprint. Keep its continuous slab underneath the short hip.
+ if(corners){
+   const outline=corners.map(i=>p[i])
+   pitched(outline,roofFrame(outline),top,tri)
  }
  if(ridges)for(const ridge of ridges)gabled(surface,p,top,tri,{...block.hotel,gable:ridge},far)
  if(block.hotel?.serviceRoof)serviceRoof(surface,block.hotel.serviceRoof,top,far)

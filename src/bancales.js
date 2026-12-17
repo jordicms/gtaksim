@@ -5,6 +5,10 @@ export const desertInn=[-4450.2,512.4,-Math.atan2(2.6,5)]
 export const bruno=[-4360.9,1611.25,Math.atan2(-16.9,-.4)]
 export const refugi=[-2558.1,3038,Math.atan2(1,-3.4)]
 export const inns=[desertInn,bruno,refugi]
+// Origins are projections of the public gates on the two streets.
+export const club=[-3246.7,3211.1577,-0.3676187132265]
+export const ebre=[-2933.309,3074.6525,-2.1302109037]
+export const clubGround=102.21,poolGround=99.92
 
 export function innLocal(origin,x,z){
  const [a,b,r]=origin,c=Math.cos(r),s=Math.sin(r)
@@ -14,6 +18,33 @@ function blend(a,b,t){
  if(t<=0)return a
  if(t>=1)return b
  return a+(b-a)*t*t*(3-2*t)
+}
+
+// Shape these two terraces before fitting the grade of Carrer Ample
+// and Riu Ebre. The road surface, wheels and walking height must agree.
+export function montornesLevel(roads){
+ const hasClub=roads.some(r=>r.id===24271365)
+ const hasEbre=roads.some(r=>r.id===24270833)
+ return (x,z,base)=>{
+   if(hasClub&&x> -3314&&x< -3117&&z>3054&&z<3261){
+     const [u,v]=innLocal(club,x,z)
+     // Street entrance and the lower court share an eaves line. Ease
+     // down around either side of the house, not across the pool.
+     const drop=Math.max((-v-16.5)/13.1,(u-8.5)/9.3)
+     const street=blend(clubGround,poolGround,drop)
+     const pad=blend(street,103.49,(-u-14.77)/15.42)
+     const w=Math.min((u+61)/21,(78-u)/31,(v+141)/25,(20-v)/17)
+     return blend(base,pad,w)
+   }
+   if(hasEbre&&x> -2983&&x< -2846&&z>3012&&z<3163){
+     const [u,v]=innLocal(ebre,x,z)
+     // A shallow change of grade behind the gates. The twins sit
+     // on a common slab and the pools follow the lower garden.
+     const w=Math.min((u+60)/18,(62-u)/16,(v+62)/13,(16-v)/13)
+     return blend(base,blend(87.72,86.36,(-v-11.82)/13.1),w)
+   }
+   return base
+ }
 }
 
 export function innLevel(roads,mountain){

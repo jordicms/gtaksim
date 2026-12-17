@@ -11,10 +11,10 @@ map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.filter(t=>!t.shop).length,731)
+ assert.equal(trips.filter(t=>!t.shop).length,756)
  assert.equal(trips.filter(t=>t.shop).length,550)
  assert.equal(tripGroups.Calles.length,79)
- assert.equal(tripGroups.Casas.length,27)
+ assert.equal(tripGroups.Casas.length,34)
  for(const id of ['los-balcones-del-33','las-puertas-del-37','pizza-y-tasca']){
    assert.ok(tripGroups.Centro.includes(id))
    assert.ok(!tripGroups.Casas.includes(id))

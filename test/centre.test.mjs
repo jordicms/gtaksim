@@ -9,6 +9,8 @@ import {inCorte} from '../src/corte.js'
 import {inTerrers} from '../src/terrers.js'
 import {frontages} from '../src/fronts.js'
 import {recipe,shell} from '../src/blocks.js'
+import {centreFinish} from '../src/centreFinish.js'
+import {cityBlocks} from '../src/cityBlocks.js'
 import {station,schoolGate,plaza,localPoint} from '../src/town.js'
 import {trips,jump} from '../src/trips.js'
 import {clockHands} from '../src/landmarks.js'
@@ -17,6 +19,19 @@ import {simulation} from '../src/sim.js'
 
 const map=JSON.parse(read('data/benicassim.json'))
 map.street=survey(map)
+
+test('El acabado de una finca depende de su huella y no de la antigua caja del centro',()=>{
+ const {buildings}=cityBlocks(map)
+ // Include returns and stairwells which do not have a shop of their own.
+ for(const i of [16858,20837,20856,20858,20861,20868,20870,21231,21232,21233,21235,21236,21237,21238,
+   21312,21315,21321,21698,21702]){
+   const b=buildings[i],finish=centreFinish(b)
+   assert.ok(finish?.body,i)
+   assert.equal(centreFinish({p:[b.p[0],[0,0],...b.p.slice(2)]}),undefined)
+   const {group}=recipe([b],0,0,map.street.height,()=>40)
+   assert.equal(group[0].hotel,finish,i)
+ }
+})
 const h=elevation(map),fronts=frontages(map),solid=buildingIndex(map.buildings)
 const {fixtures,streets}=map.street.town
 test('Las cuatro esferas de Sant Tomàs siguen los minutos, incluso al cambiar de día',()=>{

@@ -25,6 +25,7 @@ import {ocioPanels,ocioTrim,ocioBalcony} from './ocioShops.js'
 import {kartPanels,kartTrim,kartBalcony} from './kartShops.js'
 import {salaPanels,salaTrim,salaBalcony} from './salaShops.js'
 import {parquePanels,parqueTrim,parqueBalcony} from './parqueShops.js'
+import {montornesPanels,montornesTrim} from './montornesShops.js'
 import {miradorPanels,miradorTrim,miradorBalcony} from './miradorShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
@@ -61,6 +62,7 @@ export const centrePanels={
  ...kartPanels,
  ...salaPanels,
  ...parquePanels,
+ ...montornesPanels,
  ...miradorPanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
@@ -482,6 +484,7 @@ export function centreTrim(store,b,depth,width,height){
  if(Object.hasOwn(kartPanels,id))return kartTrim(id,b,depth,width,height)
  if(Object.hasOwn(salaPanels,id))return salaTrim(id,b,depth,width,height)
  if(Object.hasOwn(parquePanels,id))return parqueTrim(id,b,depth,width,height)
+ if(Object.hasOwn(montornesPanels,id))return montornesTrim(id,b,depth)
  if(Object.hasOwn(miradorPanels,id))return miradorTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)

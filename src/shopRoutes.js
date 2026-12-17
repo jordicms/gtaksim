@@ -15,6 +15,7 @@ const services=new Set(['portal','foto','veterinaria','arte','academia','lavande
 export const shopGroups=['Comer','Tiendas','Servicios','Pubs']
 export const shopGroup=trade=>trade==='pub'?'Pubs':dine.has(trade)?'Comer':services.has(trade)?'Servicios':'Tiendas'
 const elevation={
+ 'club-montornes':.17,'masia-rodriguez':.15,
  'desierto-de-las-palmas':-.056,'el-refugio':.157,bruno:.29,
  aquarama:.095,
  'automecanica-jj':.437,'els-llauradors':.171,'barbacoa-cafe':.24,'piscinas-interlagos':.19,
@@ -39,6 +40,7 @@ const elevation={
 }
 const additionalNames={'b-i-ptanegra':'BI Ptanegra',serviverd:'Plantas y jardinería'}
 const visitingHour={
+ 'club-montornes':835,'masia-rodriguez':709,
  'desierto-de-las-palmas':834,'el-refugio':815,bruno:772,
  aquarama:868,
  'automecanica-jj':772,'acm-nails':803,'fruteria-tarrega':765,'barbacoa-cafe':845,

@@ -67,14 +67,14 @@ test('Las mesas y el jardín dejan camino hasta la recepción y las marquesinas 
 
 test('Los recintos de Frares y las pistas de la ciudad siguen el contorno de OpenStreetMap sin duplicar redes',()=>{
  const {courts,fixtures}=sports
- assert.equal(courts.length,86)
+ assert.equal(courts.length,91)
  assert.equal(new Set(courts.map(q=>q.way)).size,courts.length)
  const club=courts.filter(c=>c.club)
  for(const [type,n] of Object.entries({tennis:8,padel:7,pickleball:1,pelota:2,futsal:2})){
    assert.equal(club.filter(c=>c.sport===type).length,n)
  }
  assert.equal(sports.golf.length,16)
- assert.equal(fixtures.filter(c=>c.kind==='net').length,68)
+ assert.equal(fixtures.filter(c=>c.kind==='net').length,71)
  assert.equal(fixtures.filter(c=>c.kind==='rebound'&&club.some(q=>q.way===c.owner)).length,4)
  const reverse=playingFields({surfaces:map.surfaces.slice().reverse()})
  // The five new courts keep the same keys even though two parent

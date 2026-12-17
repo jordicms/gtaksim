@@ -17,7 +17,7 @@ function markings(view,court){
  const racquet=tennis||paddle||pickle
  const turf=way%3===0?'#498853':'#578f5c',clay=way%2?'#b7684b':'#c27750'
  const courtColor=club?carpet.has(way)?'#347798':'#568e7a':way%4===2?clay:way%4===1?'#47899f':'#599173'
- const base=court.municipal?'#719364':way===24739710?'#77946b':racquet?paddle?'#2974a5':pickle?'#4582a2':courtColor:basket?'#b6694c':fronton?'#608879':turf
+ const base=court.paint??(court.municipal?'#719364':way===24739710?'#77946b':racquet?paddle?'#2974a5':pickle?'#4582a2':courtColor:basket?'#b6694c':fronton?'#608879':turf)
  const mm=d>65?.145:racquet?.078:.101
  const stripe=(x,z,u,v)=>floor(chalk,x,z,u,v,.052)
  const line=(z,width=a,x=0)=>stripe(x,z,width,mm)
@@ -32,8 +32,8 @@ function markings(view,court){
  }
  if(racquet){
    const margin=tennis&&club?2.36:0
-   floor(paddle?'#477e75':'#578460',0,0,w+.12+2*margin,l+.14+3.46*margin,-.058)
-   floor(base,0,0,a+.16,d+.16,.006)
+   floor(court.margin??(paddle?'#477e75':'#578460'),0,0,w+.12+2*margin,l+.14+3.46*margin,court.margin?.002:-.058)
+   floor(base,0,0,a+.16,d+.16,court.margin?.019:.006)
  }else if(!basket&&!fronton){
    const n=d>70?14:8
    for(let i=0;i<n;i++)floor(i%2?turf:'#629754',0,(i+.5-n/2)*l/n,w,l/n+.003,.005)
@@ -76,7 +76,7 @@ function markings(view,court){
  }
 }
 
-function equipment(view,{kind,p,top:h,w}){
+function equipment(view,{kind,p,top:h,w,owner}){
  const {b,t,o,seto}=kit(view,p)
  if(kind==='shade'){
    if(h>7.72)view.palm(p[0],p[1],h)
@@ -109,7 +109,7 @@ function equipment(view,{kind,p,top:h,w}){
    view.local(p,hoop,'#c74316',0,1.344,3.054,1,1,1,0,Math.PI/2)
    for(let j=0;j<10;j++)b(white,.188*Math.cos(j*.628),1.344+.184*Math.sin(j*.628),2.88,.03,.349,.029)
  }else if(kind==='rebound'||kind==='side'){
-   b(blue,0,0,h/2,w,h,.221)
+   b(owner==='montornes-fronton'?'#7a8559':blue,0,0,h/2,w,h,.221)
    for(const y of [.174,.961,h-.043])b(white,0,0,y,w,.053,.231)
    for(const x of [-w*.492,w*.493])b('#25396c',x,0,h/2,.21,h+.155,.362)
  }else if(kind==='screen'){

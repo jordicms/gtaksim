@@ -27,7 +27,8 @@ const stop=id=>trips.find(t=>t.id===id)
 const at=(x,z)=>innPoint(refugi,x,z).slice(0,2)
 
 test('El GPS aparca en el vial de cada restaurante y las vistas de montaña quedan libres',()=>{
- const views=tripGroups.Montaña.slice(tripGroups.Montaña.indexOf('la-cancela-del-desert'))
+ const views=tripGroups.Montaña.slice(tripGroups.Montaña.indexOf('la-cancela-del-desert'),
+   tripGroups.Montaña.indexOf('el-refugio-desde-el-aparcamiento')+1)
  assert.equal(views.length,23)
  for(const [j,id] of ids.entries()){
    const t=stop('local-'+id)

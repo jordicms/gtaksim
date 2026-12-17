@@ -4,7 +4,7 @@ import {seatingDepth} from './shopStands.js'
 // the same streamed instance packet as the frames and retractable shades.
 export function terrace(store,block,{width,h,height}){
  const {id,corner,seed,tables=[],palette:[back,,accent]}=store
- if(corner||id==='desierto-de-las-palmas'||id==='bruno'||id==='el-refugio')return
+ if(corner||id==='club-montornes'||id==='masia-rodriguez'||id==='desierto-de-las-palmas'||id==='bruno'||id==='el-refugio')return
  const slate='#30373b',cream='#eee1cb',white='#fffcf0',metal='#727776',wood='#94623d'
  const onBeach=['bora-bora','botavara','jimena','mares-benicassim','pizzeria-san-luis','saona','villalmar','habanero','columbretes','jota-s','torreon','la-rosa-de-los-vientos'].includes(id)
  const timber=id==='la-manduca'||id==='meson-estafeta'

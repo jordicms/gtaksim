@@ -51,6 +51,15 @@ export function retailBlocks(map,solid,labels=[]){
      if(style.id==='caravanas-tauro')face.way=224867479
      if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
    }
+   if(style.id==='club-montornes'||style.id==='masia-rodriguez'){
+     face.curb=0
+     face.nonResidential=true
+     if(bi===4790||bi===5352){
+       const key=bi===5352?'ebre-planta':i===0?'club-fronton':'club-superior'
+       face.gallery=[artwork.indexOf(key)]
+       face.galleryDepth=.066
+     }
+   }
    if(['desierto-de-las-palmas','bruno','el-refugio'].includes(style.id)){
      face.nonResidential=true
      face.curb=0
@@ -204,7 +213,21 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='desierto-de-las-palmas'){
+   if(row.id==='club-montornes'){
+     // The first storey on Ample is below the holiday club entrance.
+     // The upper windows and the sloped skylight sit on the same datum.
+     for(const i of [0,1])wing(4790,i,'club-piedra')
+     wing(4790,6,'club-patio')
+     for(const i of [1,3])wing(4789,i,'club-galeria')
+     for(const i of [0,2,3])wing(4787,i,'club-piedra')
+     wing(4788,1,'club-galeria')
+   }else if(row.id==='masia-rodriguez'){
+     wing(5363,3,'ebre-garaje')
+     wing(5356,2,'ebre-puerta')
+     for(const i of [0,1,2])wing(5351,i,'ebre-estancia')
+     for(const i of [0,11,15])wing(5352,i,'ebre-estancia')
+     for(const i of [0,4])wing(5359,i,'ebre-estancia')
+   }else if(row.id==='desierto-de-las-palmas'){
      for(const i of [2,4,8])wing(3477,i,'palmes-lado')
      for(const i of [3,5,6,7,11])wing(3477,i,'palmes-comedor')
      for(const i of [0,1,2,3])wing(3478,i,'palmes-comedor')

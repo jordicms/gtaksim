@@ -240,7 +240,7 @@ export function buildWorld(scene,map,height,props,options={}){
         for(let i=0;i<steps;i++)for(let j=0;j<bands;j++){
           const points=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)]
           if(walk)gravel.quad(...points,'#beaa84')
-          else if(road.surface==='asphalt'||road.surface==='paved'){
+          else if(road.surface==='asphalt'||road.surface==='paved'||road.id===24271365){
             asphalt.quad(...points,'#f3eee6',1,1/bands,j/bands)
           }else gravel.quad(...points,road.surface==='concrete'?'#c3b9a2':'#b09b7e')
         }

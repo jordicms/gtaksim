@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {patioMaterials} from './patioFloors.js'
+import {montornesView} from './montornesView.js'
 import {miradorView} from './miradoresView.js'
 import {parqueView} from './parqueView.js'
 import {salaView} from './salaView.js'
@@ -191,7 +193,10 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
- if(plan.miradores)miradorView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt},plan.miradores)
+ const patios=patioMaterials()
+ const hillside={batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt}
+ if(plan.miradores)miradorView(hillside,plan.miradores,patios)
+ if(plan.montornes)montornesView(hillside,plan.montornes,patios)
  if(plan.parque)parqueView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt},plan.parque)
  if(plan.sala)salaView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt},plan.sala)
  if(plan.kart)kartView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt},plan.kart)

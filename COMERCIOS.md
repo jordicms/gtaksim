@@ -14,29 +14,27 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**546 fachadas dibujadas a medida** de 548 locales con pared. Quedan 2 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**548 fachadas dibujadas a medida** de 548 locales con pared. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Riu Ebre | 1 | 0 | 1 | 0 |
-| la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
 | Bayer | 23 | 23 | 0 | 0 |
 | Els Dolors | 17 | 17 | 0 | 0 |
 | Av. de Barcelona | 14 | 14 | 0 | 0 |
-| Resto del mapa | 290 | 288 | 0 | 2 |
-| **Total del mapa** | 550 | 546 | 2 | 2 |
+| Gran Avinguda Jaume I | 14 | 14 | 0 | 0 |
+| Il·lustració | 14 | 14 | 0 | 0 |
+| Resto del mapa | 264 | 262 | 0 | 2 |
+| **Total del mapa** | 550 | 548 | 0 | 2 |
 
-<details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
+<details><summary>Ver las 82 calles, plazas y zonas por número de destinos</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Riu Ebre | 1 | 0 | 1 | 0 |
-| la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
@@ -116,9 +114,17 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Partida Vila-roig | 1 | 1 | 0 | 0 |
 | Playa de l’Almadrava | 1 | 1 | 0 | 0 |
 | Plaça de les Corts Valencianes | 1 | 1 | 0 | 0 |
+| Riu Ebre | 1 | 1 | 0 | 0 |
 | Sigalero | 1 | 1 | 0 | 0 |
+| la Costa de les Perdius | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Montornés y Riu Ebre
+
+- **Club Montornés.** Las vistas 910 a 916 muestran la entrada desde Costa de les Perdius, con el nombre sobre los buzones, el lucernario, la escalera y la rampa. Al girar hacia Ample se ve otra planta bajo la sala principal, abierta al patio de piedra. Las vistas 917 a 922 recogen también los ventanales en arco de la acera de enfrente. En la vista aérea del [conjunto de Montornés](https://www.google.com/maps/@?api=1&map_action=map&center=40.0505144,0.0165359&zoom=19&basemap=satellite) se distinguen la piscina y las pistas detrás de los pinos.
+- **Terrerola.** Las vistas 925 a 927 sitúan la pared verde y las canastas. En las [pistas del club](https://www.google.com/maps/@?api=1&map_action=map&center=40.0505402,0.0174015&zoom=19&basemap=satellite) se aprecian el azul de la cancha de baloncesto, las dos de tenis, la pista roja y el recinto corto de pádel. Los límites y la altura de las redes se han estimado.
+- **Masiá Rodríguez.** La ficha de [Comercio](https://comercio.benicassim.es/item/masia-rodriguez/) indica Riu Ebre, 5 y pedidos por internet. Las vistas 923 y 924 son de 2008 y solo sirven para el tramo de ladrillo y el pinar. Las [cubiertas de Riu Ebre](https://www.google.com/maps/@?api=1&map_action=map&center=40.0488797,0.0199135&zoom=19&basemap=satellite) y las plantas del Catastro permiten distinguir dos chalés casi iguales en el 1 y el 3. El juego conserva el carácter residencial del 5. La puerta, los colores y las ventanas son aproximados. Solo figura el número de la vivienda.
 
 ### Las tres terrazas del Desert
 
@@ -366,10 +372,10 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 
 | Referencia | Criterio | Locales |
 |---|---|---:|
-| Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 54 |
-| OSM | Punto o contorno de OpenStreetMap. | 9 |
+| Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 53 |
+| OSM | Punto o contorno de OpenStreetMap. | 8 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 486 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 488 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1291,6 +1297,24 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [907 · El Refugio · el patio de los árboles](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=210.92&fov=85&pitch=-1.95) | noviembre de 2024 | Dos árboles dan sombra a las mesas, maceteros y bancos al lado de la terraza abierta. |
 | [908 · El Refugio · enfrente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=87.76&fov=85&pitch=-8.32) | noviembre de 2024 | Cruce de peatones, adelfas y cancela junto a la entrada al camino. |
 | [909 · El Refugio · la curva](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468204,0.0231926&heading=145.6&fov=85&pitch=-8.32) | noviembre de 2024 | La acera, la farola y el poste de hormigón siguen la parcela hacia el tramo de chalés. |
+| [910 · Club Montornés · escalinata](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=70&fov=88&pitch=2) | noviembre de 2024 | Frontón blanco con dos respiraderos sobre el ventanal de madera, faldón de teja y flores junto a los peldaños. |
+| [911 · Club Montornés · terraza](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=119.98&fov=88&pitch=-3.68) | noviembre de 2024 | Galería baja de madera, malla junto a la piscina y palmera entre los pinos. |
+| [912 · Costa de les Perdius · cuesta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=160.01&fov=88&pitch=-3.68) | noviembre de 2024 | Valla verde sobre murete claro, línea amarilla y paso de peatones. |
+| [913 · Club Montornés · jardín](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=23.78&fov=88&pitch=-8.98) | noviembre de 2024 | Cancela abierta, buzones y acceso al patio. Al fondo se ven los arcos de Ample. |
+| [914 · Costa de les Perdius · cruce](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=334.81&fov=88&pitch=-1.48) | noviembre de 2024 | Ceda el paso en la subida, cañizo y pinar al otro lado. |
+| [915 · Ample · esquina](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504985,0.0161981&heading=34.19&fov=75&pitch=-3.11) | noviembre de 2024 | Señales junto a los pinos, fachadas de crema bajo teja roja y pilares de piedra. |
+| [916 · Club Montornés · entrada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504985,0.0161981&heading=96.37&fov=75&pitch=-6.55) | noviembre de 2024 | Nombre sobre la batería de buzones, farol negro, puerta bajo vidrio inclinado, rampa y escalones. |
+| [917 · Club Montornés · patio de Ample](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=200&fov=86&pitch=-2) | noviembre de 2024 | Dos alturas hacia el patio, zócalo de piedra, porche bajo, cancela de malla y palmera. |
+| [918 · Ample · subida](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=268.7&fov=86&pitch=0.26) | noviembre de 2024 | Muretes de contención, farolas grises y acera en pendiente. |
+| [919 · Ample · pinar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=340.2&fov=86&pitch=0.78) | noviembre de 2024 | Reja en diagonal y vegetación espesa delante de las siguientes parcelas. |
+| [920 · Ample · arcos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=347&fov=85&pitch=2) | noviembre de 2024 | Ventanales en arco, carpintería blanca, jardineras de barro y persianas bajas en la planta superior. |
+| [921 · Ample · entrada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=307.83&fov=85&pitch=10.95) | noviembre de 2024 | Verja curva sobre la entrada peatonal, pino y remate de piedra bajo el alero. |
+| [922 · Ample · balcón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=26.49&fov=85&pitch=2.46) | noviembre de 2024 | Logia abierta con dos faroles, antepecho y baranda fina. El seto tapa el extremo de la galería. |
+| [923 · Riu Ebre · casa de ladrillo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490953,0.0194937&heading=171&fov=88&pitch=2) | noviembre de 2008 | Dos plantas bajo cubierta a cuatro aguas, cerramiento con seto y cancela bajo teja. |
+| [924 · Riu Ebre · antes de las obras](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490953,0.0194937&heading=115.38&fov=88&pitch=-7.89) | noviembre de 2008 | Acera, farolas y pinos. La imagen antigua aún no muestra las casas de cubierta plana visibles desde el aire. |
+| [925 · Terrerola · frontón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=270&fov=85) | noviembre de 2024 | Muro verde de rebote tras el seto, canasta blanca, postes y red sobre el pavimento azul. |
+| [926 · Terrerola · valla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=221.22&fov=85&pitch=1.45) | noviembre de 2024 | Murete blanco, adelfas, farola recta y cerramiento azul junto a los pinos. |
+| [927 · Terrerola · las pistas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=294.62&fov=85&pitch=1.45) | noviembre de 2024 | Malla alta entre la pared verde y las pistas de raqueta. |
 
 ## Comer
 
@@ -1514,7 +1538,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Chandra](https://jordicms.github.io/gtaksim/index.html?vista=local-chandra) | Hogar | Baier, 40 | Revisada | [Comercio](https://comercio.benicassim.es/item/chandra/) · [Vista 362](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0549232,0.0647528&heading=90&fov=75) |
 | [Clementina](https://jordicms.github.io/gtaksim/index.html?vista=local-clementina) | Moda y calzado | La Pau, 7 | Revisada | [Comercio](https://comercio.benicassim.es/item/clementina/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Clementina%20La%20Pau%20Benic%C3%A0ssim) |
 | [Club de Tenis y Pádel Mas dels Frares Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-mas-dels-frares) | Deporte y ocio | Carrer dels Frares, s/n | Revisada | [Comercio](https://comercio.benicassim.es/item/club-de-tenis-y-padel-mas-dels-frares-benicassim/) · [Vista 196](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0441916,0.0565959&heading=209&fov=90) · [Vista 198](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0451353,0.0566586&heading=249&fov=88) · [Vista 199](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.044962,0.0567391&heading=251&fov=90) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Club%20de%20Tenis%20Mas%20dels%20Frares%20Benic%C3%A0ssim) · [RFET](https://www.rfet.es/es/club/club-de-tenis-mas-dels-frares-benicassim) · [Ripotenis](https://ripotenis.com/empresa) |
-| [Club Montornés](https://jordicms.github.io/gtaksim/index.html?vista=local-club-montornes) | Deporte y ocio | Carrer de la Costa de les Perdius, 1 | OSM | [OSM](https://www.openstreetmap.org/way/1534928240) |
+| [Club Montornés](https://jordicms.github.io/gtaksim/index.html?vista=local-club-montornes) | Deporte y ocio | Carrer de la Costa de les Perdius, 1 | Revisada | [OSM](https://www.openstreetmap.org/way/1534928240) · [Vista 910](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=70&fov=88&pitch=2) · [Vista 911](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=119.98&fov=88&pitch=-3.68) · [Vista 912](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=160.01&fov=88&pitch=-3.68) · [Vista 913](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=23.78&fov=88&pitch=-8.98) · [Vista 914](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504084,0.0162393&heading=334.81&fov=88&pitch=-1.48) · [Vista 915](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504985,0.0161981&heading=34.19&fov=75&pitch=-3.11) · [Vista 916](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504985,0.0161981&heading=96.37&fov=75&pitch=-6.55) · [Vista 917](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=200&fov=86&pitch=-2) · [Vista 918](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=268.7&fov=86&pitch=0.26) · [Vista 919](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507589,0.0167083&heading=340.2&fov=86&pitch=0.78) · [Vista 920](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=347&fov=85&pitch=2) · [Vista 921](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=307.83&fov=85&pitch=10.95) · [Vista 922](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507013,0.0163771&heading=26.49&fov=85&pitch=2.46) · [conjunto de Montornés](https://www.google.com/maps/@?api=1&map_action=map&center=40.0505144,0.0165359&zoom=19&basemap=satellite) · [Vista 925](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=270&fov=85) · [Vista 926](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=221.22&fov=85&pitch=1.45) · [Vista 927](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0504232,0.0176186&heading=294.62&fov=85&pitch=1.45) · [pistas del club](https://www.google.com/maps/@?api=1&map_action=map&center=40.0505402,0.0174015&zoom=19&basemap=satellite) |
 | [Coaliment](https://jordicms.github.io/gtaksim/index.html?vista=local-coaliment-av-castello-3) | Supermercado | Av. Castelló, 3 | Revisada | [Comercio](https://comercio.benicassim.es/item/coaliment/) · [Vista 394](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537513,0.0614589&heading=118&fov=75) · [Supermercados](https://turismo.benicassim.es/wp-content/uploads/2024/10/GUIA-MIC-2024_06.pdf#page=49) |
 | [Coaliment Supermercado Montemar](https://jordicms.github.io/gtaksim/index.html?vista=local-coaliment) | Supermercado | Palmeral, 8 | Revisada | [Comercio](https://comercio.benicassim.es/item/montemar/) · [Vista 190](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0360268,0.0491216&heading=139&fov=90) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Supermercado%20Montemar%20Benic%C3%A0ssim) |
 | [Como en casa](https://jordicms.github.io/gtaksim/index.html?vista=local-como-en-casa) · **Portal aproximado** | Alimentación | Sequiota, 21 | Revisada | [Comercio](https://comercio.benicassim.es/item/como-en-casa/) · [Vista 506](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0525427,0.0622857&heading=71&fov=90) · [Vista 507](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0525427,0.0622857&heading=144.45&fov=90&pitch=-5.91) · [Como en casa](https://como-en-casa.makro.bar/?lang=es) |
@@ -1589,7 +1613,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Lumon Castellón](https://jordicms.github.io/gtaksim/index.html?vista=local-lumon-castellon) | Hogar | Secretari Chornet, 1 | Revisada | [Vista 474](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0539689,0.0624636&heading=20.33&fov=90&pitch=-4.82) · [Vista 490](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540405,0.0623961&heading=42.42&fov=90&pitch=-4.3) · [Lumon Castellón](https://lumon.com/es/contacto/oficinas/lumon-castellon/) |
 | [Mamá Bio](https://jordicms.github.io/gtaksim/index.html?vista=local-mama-bio-av-castello-56) | Alimentación | Av. Castelló, 56 | OSM | [Comercio](https://comercio.benicassim.es/item/mama-bio-un-gran-espacio-de-bienestar/) · [OSM](https://www.openstreetmap.org/node/9309247974) · [Vista 57](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527906,0.0597795&heading=268&fov=90) · [Bonos de Benicàssim](https://bonosbenicassim.es/establecimientos-adheridos-al-programa/pagina2) |
 | [Marhhe](https://jordicms.github.io/gtaksim/index.html?vista=local-marhhe) | Tecnología | Sant Tomàs, 2 | Revisada | [Comercio](https://comercio.benicassim.es/item/marhhe/) · [Vista 332](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054097,0.0620436&heading=180&fov=90) · [Vista 491](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.053934,0.0619773&heading=85&fov=90&pitch=-6) · [Vista 492](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.053934,0.0619773&heading=3.16&fov=90&pitch=8.32) · [Vista 493](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.053934,0.0619773&heading=148.59&fov=90&pitch=-4.96) |
-| [Masiá Rodríguez](https://jordicms.github.io/gtaksim/index.html?vista=local-masia-rodriguez) | Alimentación | Riu Ebre, 5 | Portal | [Comercio](https://comercio.benicassim.es/item/masia-rodriguez/) |
+| [Masiá Rodríguez](https://jordicms.github.io/gtaksim/index.html?vista=local-masia-rodriguez) · **Pedidos en línea** | Alimentación | Riu Ebre, 5 | Revisada | [Comercio](https://comercio.benicassim.es/item/masia-rodriguez/) · [Vista 923](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490953,0.0194937&heading=171&fov=88&pitch=2) · [Vista 924](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490953,0.0194937&heading=115.38&fov=88&pitch=-7.89) · [cubiertas de Riu Ebre](https://www.google.com/maps/@?api=1&map_action=map&center=40.0488797,0.0199135&zoom=19&basemap=satellite) |
 | [Materiales Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=local-tarrega) | Ferretería y reformas | Mestre Cubells, 32 | Revisada | [Comercio](https://comercio.benicassim.es/item/materiales-tarrega/) · [Vista 583](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0542199,0.0591154&heading=329&fov=90&pitch=-3) · [Vista 584](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0542199,0.0591154&heading=279&fov=90&pitch=1) · [Vista 592](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0543195,0.0594596&heading=51&fov=90) · [Materiales de Construcción Tárrega](https://www.google.com/maps/search/?api=1&query=Materiales%20De%20Construcci%C3%B3n%20Tarrega%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Merca Benisol](https://jordicms.github.io/gtaksim/index.html?vista=local-merca-benisol) | Supermercado | Av. Ferrandis Salvador, 136 | Revisada | [Merca Benisol](https://cincodias.elpais.com/directorio-empresas/empresa/9357260/merca-benisol) · [Vista 144](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0374586,0.0510614&heading=305&fov=83) · [Vista 159](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0376035,0.051214&heading=279&fov=62) · [Vista 160](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0374586,0.0510614&heading=288&fov=76) · [Vista 162](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0374586,0.0510614&heading=329&fov=56) |
 | [Merca Euro](https://jordicms.github.io/gtaksim/index.html?vista=local-merca-euro-av-de-barcelona) | Regalos y bazar | Av. Barcelona, 2 | Revisada | [OSM](https://www.openstreetmap.org/way/777340856) · [Vista 283](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0563423,0.0679503&heading=133&fov=80) |

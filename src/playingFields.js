@@ -64,6 +64,16 @@ function frame(ring){
 // positions are measured in the frame of the surviving tennis court.
 // Keep local keys separate from OpenStreetMap way numbers.
 export const poolCourts=[-613.2,-35.25,Math.atan2(3.1,37.9)]
+// The coloured rectangles at Montornés share a single local grid.
+// Each is anchored to the corresponding pitch, never to its array index.
+export const terrerola=[-3192.172,3147.491,.941381287]
+const clubSurfaces={
+ '-3206.1,3106.3,-3192.1,3115.7':['tenis-azul','tennis',7.14,-26.38,16.14,35.86,'#575787','#71957e',true],
+ '-3209.8,3146.5,-3198,3130.4':['canastas','basketball',0,0,18.64,29.4,'#6497be'],
+ '-3187.1,3115.7,-3198,3130.4':['tenis-verde','tennis',17.11,3.04,14.95,33.86,'#59957c','#b36a53'],
+ '-3209.8,3146.5,-3185,3164.3':['fronton','pelota',-13.91,.56,8.52,29.77,'#bd6650'],
+ '-3177.7,3155.6,-3188.8,3171.8':['padel','padel',-8.13,21.32,9.49,19.41,'#77a97d','#8aa673',true]
+}
 function* pitches(surfaces){
  for(const [type,ring] of surfaces){
    if(type!=='pitch')continue
@@ -74,7 +84,12 @@ function* pitches(surfaces){
      p[2]+=Math.PI/2
      return [{way:'torre-vicent-'+n,sport:'padel',club:false,municipal:true},{p,w,l}]
    }
-   if(key==='-632.9,-42.9,-633.8,-54.3'){
+   if(clubSurfaces[key]){
+     const [part,sport,x,z,w,l,paint,margin,across]=clubSurfaces[key]
+     const p=offset(terrerola,x,z)
+     if(across)p[2]-=Math.PI/2
+     yield [{way:'montornes-'+part,sport,paint,margin,montornes:true},{p,w,l}]
+   }else if(key==='-632.9,-42.9,-633.8,-54.3'){
      yield padel(1,-10.07,-15.52,10.22,19.91)
      yield padel(2,10.94,-15.52,10.22,19.91)
      yield padel(3,10.94,-25.39,6.31,19.91)
@@ -130,6 +145,7 @@ export function playingFields(map,obstacles=[]){
        item('rebound',i*half*.5,z*((l-.24)*.5-(way===297971712?1.08:0)),0,half-.16,.24,club?6.18:4.71)
      }
      if(club)item('side',0,0,Math.PI/2,l-2.52,.217,4.35)
+     if(data.montornes)item('side',w/2-.123,0,Math.PI/2,l-.28,.212,5.04)
    }else if(sport==='basketball'){
      for(const k of [-1,1])item('hoop',0,k*length/2,k===1?Math.PI:0,.154,.154,3.6)
    }else{
