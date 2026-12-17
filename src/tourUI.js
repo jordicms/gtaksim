@@ -1,4 +1,4 @@
-import {startTour,startTerraces,startGalleries} from './coastTour.js'
+import {startTour,startTerraces,startGalleries,startStreets} from './coastTour.js'
 import {tourMeter} from './tourMeter.js'
 
 const number=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2})
@@ -30,7 +30,7 @@ export function tourControls(s,map,view,ui){
  }
  function ready(tour){
    meter=tourMeter(tour,s.vehicle.name)
-   reset(tour.evening||tour.galleries)
+   reset(tour.evening||tour.galleries||tour.streets&&tour.walk)
    share('ruta',tour.id)
  }
  function galleries(){
@@ -40,6 +40,10 @@ export function tourControls(s,map,view,ui){
  function terraces(){
    ready(startTerraces(s))
    notice('Terrazas del centro · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
+ }
+ function streets(walk){
+   ready(startStreets(s,map,walk))
+   notice((walk?'Sant Tomàs → Torreón':'La Corte → Plaça de l’Estació')+' · '+(coarse?'Toca el objetivo para parar':'G para parar o continuar'))
  }
  function begin(walk=false,continuing=false,airport=false){
    const tour=startTour(s,map,walk,continuing,airport)
@@ -58,6 +62,7 @@ export function tourControls(s,map,view,ui){
  function pause(){
    if(!s.tour)return
    s.tour.pause()
+   if(s.tour.streets&&!s.tour.paused)return notice(s.tour.walk?'Seguimos hacia la torre':'Seguimos hacia la Plaça de l’Estació')
    notice(s.tour.paused?(quality()==='Cenital'?'Parada libre':'Parada libre · Arrastra para mirar alrededor'):'Continuamos hacia '+(s.tour.galleries?'la playa de Eurosol':s.tour.evening?'La Lluna':s.tour.parking?'el aparcamiento':s.tour.airport?s.foot?'la avioneta':'el Grau':s.foot?'Voramar':'el Torreón'))
  }
  s.onTourEnd=(tour,finished)=>{
@@ -87,6 +92,16 @@ export function tourControls(s,map,view,ui){
      return
    }
    if(report)saveReport(report)
+   if(tour.streets){
+     s.dialog={
+       at:'tour',role:mode(tour)+' · '+km(tour.total),
+       name:tour.walk?'Torre de Sant Vicent':'Plaça de l’Estació',
+       line:tour.walk?'Has llegado al mar por el parque del Torreón.':'Has llegado a la antigua estación por Torre Sant Vicent.',
+       options:['Paseo libre',tour.walk?'Conducir desde la Corte':'Caminar desde Sant Tomàs','Repetir recorrido'],
+       resolve(choice){if(choice===1||choice===2)streets(choice===2?tour.walk:!tour.walk)}
+     }
+     return
+   }
    if(tour.evening||tour.galleries){
      s.dialog={
        at:'tour',role:'A pie · '+Math.round(tour.total)+' m',
@@ -136,6 +151,8 @@ export function tourControls(s,map,view,ui){
  button('guided','Torreón → Voramar',()=>begin(true),'A pie · 1,87 km · unos 8 min','Empezar').id='walkTour'
  button('guided','Terrazas del centro',terraces,'A pie · 568 m · unos 4 min hasta La Lluna','Empezar').id='eveningTour'
  button('guided','Galerías de Eurosol',galleries,'A pie · 553 m · del 124 hasta el mar','Empezar').id='galleryTour'
+ button('guided','Sant Tomàs → Torreón',()=>streets(true),'A pie · 1,79 km · por Els Dolors y la antigua estación','Empezar').id='centreWalk'
+ button('guided','La Corte → Plaça de l’Estació',()=>streets(false),'En coche · 683 m · por Torre Sant Vicent','Empezar').id='centreDrive'
  get('galleryWalk').onclick=galleries
  get('pubWalk').onclick=terraces
  get('tourRun').onclick=pace
@@ -143,7 +160,8 @@ export function tourControls(s,map,view,ui){
    reports.set(report.route,report)
    get('tourReports').hidden=false
    get('reports').replaceChildren()
-   for(const [id,title] of [['costa','En coche'],['villas','A pie'],['noches','Terrazas del centro'],['galerias','Galerías de Eurosol']]){
+   for(const [id,title] of [['costa','En coche'],['villas','A pie'],['noches','Terrazas del centro'],['galerias','Galerías de Eurosol'],
+     ['centro-mar','Sant Tomàs → Torreón'],['corte-estacio','La Corte → Plaça de l’Estació']]){
      const entry=reports.get(id)
      if(!entry)continue
      const detail=[km(entry.distance),label(entry)].filter(Boolean).join(' · ')
@@ -158,5 +176,5 @@ export function tourControls(s,map,view,ui){
    a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
- return {begin,terraces,galleries,frame,hud,pause,pace}
+ return {begin,terraces,galleries,streets,frame,hud,pause,pace}
 }

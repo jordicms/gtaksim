@@ -1,4 +1,5 @@
 import {dist,segment} from './geo.js'
+import {centre as turningCentre} from './corte.js'
 import {body,overlap} from './contact.js'
 
 // Nodes are split every 18 m for the navigator. An intermediate waypoint
@@ -48,6 +49,7 @@ export function priorities(group,now,state){
  const requests=new Map(),busy=new Set()
  for(const v of group){
    v.stopAt=Infinity
+   if(Number.isFinite(v.lightStop)){v.claim=null;continue}
    if(!v.to||v.trial||v.waiting||v.slide||v.backing||v.damage>=1){v.claim=null;continue}
    const prev=v.claim
    if(prev?.granted&&prev.passed){
@@ -100,7 +102,7 @@ export const onCircle=id=>id===441637358||id===169409378||id===378023310
 function turningCircle(group,state){
  const incoming=v=>v.e?.r.id===24842276&&v.to?.p[1]===161.5
  if(!group.some(v=>onCircle(v.e?.r.id)||incoming(v)))return
- let busy=state?.car&&dist(state.car,[-68.93,151.88])<11.5
+ let busy=state?.car&&dist(state.car,turningCentre)<11.5
  for(const v of group){
    if(onCircle(v.e?.r.id)){
      busy=true

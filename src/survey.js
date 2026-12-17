@@ -24,6 +24,7 @@ import {schoolPlan} from './sailing.js'
 import {cortePlan} from './corte.js'
 import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
+import {viarioPlan} from './viario/plan.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
 // OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
@@ -118,7 +119,7 @@ function coastalYield(crossings,v,pedestrians){
  let gap=Infinity
  // In the two-way section a vehicle can approach from either side.
  // Test the same normal and tangent as the stripes, including on bends.
- for(const {p,a,z,dual,enter=-4.45,leave=4.8} of crossings){
+ for(const {p,a,z,dual,enter=-4.45,leave=4.8,viario} of crossings){
    if(Math.abs(v.p[1]-z)>33)continue
    const direction=Math.cos(v.a-a)
    if((dual?Math.abs(direction):direction)<.85)continue
@@ -126,8 +127,9 @@ function coastalYield(crossings,v,pedestrians){
    const along=q=>(q[1]-z)*c-(q[0]-p[0])*r
    const lateral=q=>(q[0]-p[0])*c+(q[1]-z)*r
    const ahead=along(v.p)*Math.sign(direction)
-   if(ahead<4.4||ahead>32||Math.abs(lateral(v.p))>3.4)continue
-   if(pedestrians.some(q=>Math.abs(along(q))<2.2&&lateral(q)>enter&&lateral(q)<leave))
+   if(ahead<4.4||ahead>32||(viario?lateral(v.p)<enter||lateral(v.p)>leave:Math.abs(lateral(v.p))>3.4))continue
+   if(pedestrians.some(q=>Math.abs(along(q))<2.2&&lateral(q)>enter&&lateral(q)<leave&&
+     (!viario||leave-enter<14||Math.abs(lateral(q)-lateral(v.p))<6.45)))
      gap=Math.min(gap,Math.max(0,ahead-4.55))
  }
  return gap
@@ -164,12 +166,17 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  if(map.airfield)parked.push(...map.airfield.parked)
  const patios=terracedPlots(map,obstacles,parked)
  const setbacks=frontGardens(map,obstacles,families)
- const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
+ // The cadastral prepass supplies unfinished rows, before any front
+ // gates exist. Model parking and ramps only after that pass, otherwise
+ // a parked car can decide whether its own neighbouring fence exists.
+ const viario=families?undefined:viarioPlan(map,setbacks,obstacles,parked,torreon,corte)
+ const northPavement=(x,z)=>viario?.pavement(x,z)||corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]
    if(z>1100&&z<2840)return coastalYield(terrers.marks,v,pedestrians)
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
+   if(viario&&z>-395&&z<33&&v.p[0]>-1115&&v.p[0]<-121)return coastalYield(viario.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,viario,northPavement,yieldDistance}
 }

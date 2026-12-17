@@ -2,8 +2,10 @@ import {dist,move,diff,yaw as angle,clamp,segment} from './geo.js'
 
 // Use the turning circle at the end of Ferrandis Salvador. The centre
 // line of the mapped octagon is too tight for the van. Bias the arc
-// slightly inland to clear the handrail and join both arms tangentially.
-const island=[-69.5,152.24],fork=[-75.3,161.5],radius=4.75
+// towards the approach to clear the handrail with the whole van.
+// Its minimum radius is 1/.201 m. This is the centre of the driving
+// arc, offset from the geometric island in corte.js.
+const island=[-69.43,152.88],fork=[-75.3,161.5],radius=4.98
 const bearing=angle(island,fork),tangent=Math.acos(radius/dist(island,fork))
 const returning=move(fork,angle(fork,[-80.1,169.35]),0,1.51)
 const entry=bearing-tangent

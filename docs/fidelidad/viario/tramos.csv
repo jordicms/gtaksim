@@ -1,0 +1,210 @@
+id_via,via_en_la_base,sectores_A,clase,excluida_motor_base,primer_vertice_base_en_A,desde_X,desde_Z,hasta_X,hasta_Z,sentido_modelo,solo_acceso,ancho_base_m,ancho_perfil_m,hasta_margen_izq_m,hasta_margen_der_m,arcos_centro_en_A,pasos_logicos,plazas_nuevas,ocupadas,ortofoto,vistas_de_contexto,enlace_red
+23911143,Carrer Sant Tomàs,1 2,residential,0,0,-991.48,0,-972,-251.9,↔,0,6.6,6.6,8.62,6.64,18,2,0,0,O1,V01 V02 V06 V08 V46 V65,https://www.openstreetmap.org/way/23911143
+23946323,Carrer Bayer,1 2 3,living_street,0,1,-898.7,-127.8,-924.1,-467.3,→,1,4.4,,,,17,,0,0,O1 O2,V43 V44 V48,https://www.openstreetmap.org/way/23946323
+23946341,Carrer de les Creus,1,pedestrian,1,1,-973.4,-241.3,-905.2,-223.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,V02 V43,https://www.openstreetmap.org/way/23946341
+23957476,Carrer de Correus,1,living_street,0,1,-915.1,-351.7,-858.2,-355.5,→,0,3.04,,,,1,,0,0,O1,V44,https://www.openstreetmap.org/way/23957476
+23957721,Carrer el Trinquet,1,living_street,0,1,-965.4,-325.8,-913.4,-328,→,1,3.06,,,,3,,0,0,O1,V04,https://www.openstreetmap.org/way/23957721
+23958106,Carrer del Metge Segarra,1,residential,0,1,-970.3,-264.6,-1080,-270.5,→,0,4.4,3.32,4.92,3.54,10,2,11,7,O1,V01 V05 V45,https://www.openstreetmap.org/way/23958106
+23976870,Carrer dels Dolors,1 2,living_street,0,1,-974.6,-229.6,-1077.61,0,→,1,4.4,3.12,3.57,3.54,17,0,0,0,O1,V03 V07 V09 V42 V66,https://www.openstreetmap.org/way/23976870
+23977033,Carrer de Mossén Oliver,1,living_street,0,0,-1080,-225.84,-972,-251.9,→,0,4.4,3.18,3.49,3.46,11,1,0,0,O1,V01 V02 V03,https://www.openstreetmap.org/way/23977033
+23977069,Carrer de Mossén Oliver,1,living_street,0,0,-1111.5,-176.3,-1050.8,-229.1,→,1,4.4,,,,3,,0,0,O1,V03,https://www.openstreetmap.org/way/23977069
+24450541,Benicàssim,1,service,0,1,-1031.9,-311.72,-1057.6,-280.5,↔,1,4.4,3.09,0,0,5,0,0,0,O1,V05 V45,https://www.openstreetmap.org/way/24450541
+24450542,Passeig,1,footway,1,1,-1044.5,-286.6,-1031.9,-311.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/24450542
+24883162,Carrer de la Baronia,1,steps,1,1,-1002.1,-266.3,-1001.1,-277,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/24883162
+46581985,Plaça de la Constitució,1,pedestrian,1,1,-905.2,-223.7,-905.2,-223.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/46581985
+89216632,Plaça de la Font del Senyor,1,pedestrian,1,1,-1002.1,-266.3,-1004.4,-241.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/89216632
+97410879,Carrer Sant Tomàs,1,residential,0,1,-972,-251.9,-968.7,-359.2,↔,0,6.6,6.6,8.52,7.15,11,3,1,0,O1,V01 V02 V04 V44,https://www.openstreetmap.org/way/97410879
+170564756,Carrer de les Creus,1,living_street,0,1,-905.4,-221.6,-889.4,-222.1,→,0,4.4,,,,0,,0,0,O1,V43,https://www.openstreetmap.org/way/170564756
+170564766,Passeig,1,steps,1,1,-1048.4,-268.8,-1047.6,-273.9,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/170564766
+170564767,Passeig,1,footway,1,1,-1042.5,-285.7,-1047.6,-273.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/170564767
+170564768,Passeig,1,steps,1,1,-1001.8,-268.6,-1024.2,-278,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/170564768
+383668404,Passeig,1,footway,1,1,-970.3,-264.6,-941,-257.1,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/383668404
+451752537,Passeig,1,path,1,0,-1052.5,-410.1,-1088.7,-281.2,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/451752537
+468723579,Carrer Sant Tomàs,1,residential,0,1,-968.7,-359.2,-971.4,-389.3,↔,0,9.9,,,,0,,0,0,O1,V04,https://www.openstreetmap.org/way/468723579
+563917397,Passeig,1,footway,1,1,-979.7,-258.8,-971.3,-257.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/563917397
+563917398,Passeig,1,footway,1,1,-980.2,-252.7,-979.3,-265.1,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/563917398
+766315721,Benicàssim,1,service,0,1,-1058.6,-269.3,-1057.6,-280.5,→,1,4.4,3.64,4.35,3.54,2,1,0,0,O1,V45,https://www.openstreetmap.org/way/766315721
+766512566,Benicàssim,1,service,0,1,-1057.6,-280.5,-1090.8,-271.1,→,1,4.4,,,,2,,0,0,O1,V45,https://www.openstreetmap.org/way/766512566
+827671900,Carrer d'Encarnación Marzá,1,footway,1,1,-1055.2,-236.2,-1061.8,-236.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671900
+827671901,Carrer d'Encarnación Marzá,1,steps,1,1,-1062,-235,-1061.9,-236,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671901
+827671902,Carrer d'Encarnación Marzá,1,footway,1,1,-1062.7,-227.8,-1062,-235,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671902
+827671903,Carrer d'Encarnación Marzá,1,footway,1,1,-1061.7,-238.6,-1054.9,-239.1,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671903
+827671904,Carrer d'Encarnación Marzá,1,steps,1,1,-1055.1,-237.2,-1055,-238.2,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671904
+827671905,Carrer d'Encarnación Marzá,1,footway,1,1,-1054.7,-241,-1061.4,-241.6,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671905
+827671906,Carrer d'Encarnación Marzá,1,steps,1,1,-1054.6,-242,-1054.5,-243,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671906
+827671907,Carrer d'Encarnación Marzá,1,footway,1,1,-1055,-238.2,-1054.6,-242,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671907
+827671908,Carrer d'Encarnación Marzá,1,footway,1,1,-1054.3,-245.8,-1060.9,-246.5,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671908
+827671909,Carrer d'Encarnación Marzá,1,steps,1,1,-1061.6,-239.7,-1061.5,-240.8,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671909
+827671910,Carrer d'Encarnación Marzá,1,footway,1,1,-1061.9,-236,-1061.6,-239.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671910
+827671911,Carrer d'Encarnación Marzá,1,footway,1,1,-1061.2,-243.4,-1054.4,-243.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671911
+827671912,Carrer d'Encarnación Marzá,1,steps,1,1,-1061.1,-244.6,-1061,-245.5,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671912
+827671913,Carrer d'Encarnación Marzá,1,footway,1,1,-1061.5,-240.8,-1061.1,-244.6,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671913
+827671914,Carrer d'Encarnación Marzá,1,footway,1,1,-1060.7,-248.2,-1054,-248.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671914
+827671915,Carrer d'Encarnación Marzá,1,steps,1,1,-1054.2,-246.8,-1054.1,-247.8,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671915
+827671916,Carrer d'Encarnación Marzá,1,footway,1,1,-1054.5,-243,-1054.2,-246.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671916
+827671917,Carrer d'Encarnación Marzá,1,footway,1,1,-1053.8,-250.6,-1061,-251.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671917
+827671918,Carrer d'Encarnación Marzá,1,steps,1,1,-1060.6,-249.2,-1060.5,-250.3,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671918
+827671919,Carrer d'Encarnación Marzá,1,footway,1,1,-1061,-245.5,-1060.6,-249.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671919
+827671920,Carrer d'Encarnación Marzá,1,footway,1,1,-1060.2,-253,-1053.5,-253.5,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671920
+827671921,Carrer d'Encarnación Marzá,1,steps,1,1,-1053.7,-251.6,-1053.6,-252.6,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671921
+827671922,Carrer d'Encarnación Marzá,1,footway,1,1,-1054.1,-247.8,-1053.7,-251.6,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671922
+827671923,Carrer d'Encarnación Marzá,1,footway,1,1,-1053.3,-255.4,-1059.9,-256,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671923
+827671924,Carrer d'Encarnación Marzá,1,steps,1,1,-1060.1,-254.2,-1060,-255.2,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671924
+827671925,Carrer d'Encarnación Marzá,1,footway,1,1,-1060.5,-250.3,-1060.1,-254.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671925
+827671926,Carrer d'Encarnación Marzá,1,footway,1,1,-1059.7,-257.8,-1053,-258.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671926
+827671927,Carrer d'Encarnación Marzá,1,steps,1,1,-1052.8,-261.2,-1052.7,-262.2,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671927
+827671928,Carrer d'Encarnación Marzá,1,steps,1,1,-1053.2,-256.4,-1053.1,-257.4,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671928
+827671929,Carrer d'Encarnación Marzá,1,footway,1,1,-1053.6,-252.6,-1053.2,-256.4,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671929
+827671930,Carrer d'Encarnación Marzá,1,footway,1,1,-1052.9,-260.2,-1059.4,-260.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671930
+827671931,Carrer d'Encarnación Marzá,1,steps,1,1,-1059.6,-258.9,-1059.5,-260,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671931
+827671932,Carrer d'Encarnación Marzá,1,footway,1,1,-1060,-255.2,-1059.6,-258.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671932
+827671933,Carrer d'Encarnación Marzá,1,footway,1,1,-1059.1,-264.7,-1058.6,-269.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671933
+827671934,Carrer d'Encarnación Marzá,1,steps,1,1,-1059.2,-263.8,-1059.1,-264.7,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671934
+827671935,Carrer d'Encarnación Marzá,1,footway,1,1,-1059.3,-262.6,-1052.6,-263.1,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671935
+827671936,Carrer d'Encarnación Marzá,1,footway,1,1,-1053.1,-257.4,-1052.8,-261.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671936
+827671950,Carrer d'Encarnación Marzá,1,footway,1,1,-1062.1,-233.8,-1055.1,-237.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671950
+827671951,Carrer d'Encarnación Marzá,1,footway,1,1,-1052.7,-262.2,-1052,-269,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671951
+827671952,Carrer d'Encarnación Marzá,1,footway,1,1,-1059.5,-260,-1059.2,-263.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/827671952
+1016946427,Carrer de la Baronia,1,pedestrian,1,1,-1001.1,-277,-999.1,-298.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1016946427
+1016946430,Passeig,1,steps,1,1,-1001.4,-273.5,-1022.3,-282.3,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1016946430
+1020931529,Passeig,1,steps,1,1,-1015.7,-290.7,-1018.3,-291.8,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1020931529
+1020931530,Passeig,1,steps,1,1,-1012.4,-298.4,-1015,-299.5,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1020931530
+1020931534,Passeig,1,path,1,1,-1015.7,-290.7,-1012.4,-298.4,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1020931534
+1021419905,Passeig,1,path,1,1,-1011.7,-299.7,-1019.7,-281.2,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1021419905
+1095369346,Passeig,1,footway,1,1,-946.4,-259.3,-939.9,-256.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369346
+1095369347,Passeig,1,footway,1,1,-940.6,-257,-925.9,-253.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369347
+1095369348,Passeig,1,steps,1,1,-941,-257.1,-940.6,-257,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369348
+1095369352,Passeig,1,footway,1,1,-934.2,-255.4,-931.9,-264.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369352
+1095369353,Passeig,1,footway,1,1,-940.4,-257.8,-938.3,-265.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369353
+1095369354,Passeig,1,footway,1,1,-946.6,-258.5,-944.4,-267.2,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369354
+1095369357,Plaça de la Constitució,1,pedestrian,1,1,-944.7,-267.3,-908.2,-258.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369357
+1095369359,Passeig,1,footway,1,1,-931.8,-230.6,-923.6,-262.4,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369359
+1095369796,Passeig,1,steps,1,1,-959.5,-251.6,-960.1,-251.8,a pie / sin coche,0,1.55,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369796
+1095369797,Passeig,1,footway,1,1,-953,-249.9,-959.5,-251.6,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369797
+1095369798,Passeig,1,footway,1,1,-960.1,-251.8,-971.7,-254.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369798
+1095369799,Passeig,1,footway,1,1,-957.7,-237.2,-951.8,-259.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/1095369799
+23957512,Carrer del Escriptor Josep Barberà i Ceprià,2 3,living_street,0,1,-985.5,-81.7,-850.5,-72.1,→,1,4.4,3.18,3.49,3.46,9,0,0,0,O1 O2,V46,https://www.openstreetmap.org/way/23957512
+23957548,Carrer de la Pau,2 3,living_street,0,1,-853.2,-123.4,-981.5,-135.7,→,1,3.14,,,,8,,0,0,O1 O2,V08 V10 V48,https://www.openstreetmap.org/way/23957548
+23970224,Carrer Quatre Camins,2,residential,0,0,-991.9,10.5,-1141.2,-64.3,→,0,3.28,,,,5,,0,0,O1,V66,https://www.openstreetmap.org/way/23970224
+23970225,Carrer de Bad Salzdetfurth,2,living_street,0,0,-1080,-122.11,-983.2,-112.9,→,0,4.4,3.18,3.5,3.46,8,0,0,0,O1,V09 V42 V65,https://www.openstreetmap.org/way/23970225
+23995531,Carrer del Secretari Chornet,2 3,living_street,0,1,-856.4,-12.9,-989.7,-24.2,→,1,3.2,,,,10,,0,0,O1 O2,V47 V52,https://www.openstreetmap.org/way/23995531
+46581984,Carrer dels Dolors,2,pedestrian,1,1,-1078.8,-122,-1078.8,-122,a pie / sin coche,0,2.75,,,,0,,0,0,O1,,https://www.openstreetmap.org/way/46581984
+105892229,Carrer de l'Estatut,2 3,living_street,0,0,-924.8,156.6,-898.7,-127.8,→,1,3.08,,,,9,,0,0,O1 O2,V48,https://www.openstreetmap.org/way/105892229
+23920891,Plaça de l'Estació,3,residential,0,0,-856.21,-180,-853.7,-133,→,0,4.4,3.58,5.62,7.64,4,0,0,0,O1 O2,V10 V49,https://www.openstreetmap.org/way/23920891
+23957917,Carrer de Mossén Elíes,3,residential,0,0,-751.7,0,-757.9,-94.1,↔,0,6.6,6.58,9.16,6.45,7,1,0,0,O1 O2,V11 V13,https://www.openstreetmap.org/way/23957917
+24011190,Carrer de Leopoldo Querol,3,residential,0,1,-850.5,-72.1,-857.7,0,→,0,4.4,3.52,4.85,5.52,6,2,3,0,O1 O2,V51 V52,https://www.openstreetmap.org/way/24011190
+24806484,Plaça de l'Estació,3,path,1,1,-767.5,-99.4,-809.4,-101.1,a pie / sin coche,0,1.55,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/24806484
+24806485,Calle Mosén Elías,3,cycleway,1,1,-759.5,-90.9,-767.5,-99.4,a pie / sin coche,0,2.15,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/24806485
+24806992,Carrer de Miquel Peris i Segarra,3,residential,0,1,-815.4,-80.2,-816.16,0,→,0,4.4,3.42,4.36,8.1,6,2,20,13,O1 O2,V12 V52,https://www.openstreetmap.org/way/24806992
+24808068,Carrer de Miquel Peris i Segarra,3,residential,0,1,-826.7,-10.4,-844.2,-43.6,→,0,4.4,,,,4,,0,0,O1 O2,V12 V51,https://www.openstreetmap.org/way/24808068
+24842381,Carrer de la Torre Sant Vicent,3 4 5 6 7,cycleway,1,1,-176.7,-57.1,-759.5,-90.9,a pie / sin coche,0,2.15,,,,0,,0,0,O1 O2 O3 O4,,https://www.openstreetmap.org/way/24842381
+62295048,Benicàssim,3,service,0,1,-831.1,-156.3,-854.9,-155.4,↔,1,4.4,,,,3,,0,0,O1 O2,V10 V50,https://www.openstreetmap.org/way/62295048
+62295049,Plaça de l'Estació,3,residential,0,1,-834.8,-175.6,-854.9,-155.4,→,0,4.4,3.96,0,0,3,1,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/62295049
+62295055,Plaça de l'Estació,3,residential,0,1,-793.5,-166.3,-813.5,-177.7,→,0,4.4,3.98,0,0,2,1,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/62295055
+62295067,Plaça de l'Estació,3,residential,0,1,-826.9,-168.8,-820.7,-153.4,→,0,4.4,,,,1,,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/62295067
+67497960,Plaça de l'Estació,3,cycleway,1,0,-803.7,-190.4,-809.4,-101.1,a pie / sin coche,0,2.15,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/67497960
+69908686,Plaça de l'Estació,3,residential,0,1,-765.7,-101.4,-797.46,-180,→,0,4.4,3.41,3.71,4.04,8,0,0,0,O1 O2,V11 V49,https://www.openstreetmap.org/way/69908686
+95948735,Carrer de Miquel Peris i Segarra,3,path,1,1,-809.4,-101.1,-793.4,119.9,a pie / sin coche,0,1.55,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/95948735
+105892227,Plaça de l'Estació,3,residential,0,1,-844.2,-43.6,-853.6,-41.3,→,0,4.4,,,,1,,0,0,O1 O2,V51 V52,https://www.openstreetmap.org/way/105892227
+105892228,Plaça de l'Estació,3,residential,0,1,-815.4,-80.2,-820.7,-153.4,↔,0,6.6,6.32,9.95,6.38,5,1,25,17,O1 O2,V11 V49,https://www.openstreetmap.org/way/105892228
+223025593,Carrer de Miquel Peris i Segarra,3,residential,0,0,-806.98,0,-815.4,-80.2,→,0,4.4,3.42,4.36,2.4,6,0,3,1,O1 O2,V12 V52,https://www.openstreetmap.org/way/223025593
+246433478,Carrer del Secretari Chornet,3,residential,0,1,-856.4,-12.9,-816.5,-5.8,→,0,4.4,,,,3,,0,0,O1 O2,V47 V52,https://www.openstreetmap.org/way/246433478
+246433479,Carrer del Secretari Chornet,3,residential,0,1,-816.9,-17.8,-827.3,-18.2,→,0,4.4,,,,1,,0,0,O1 O2,V12 V52,https://www.openstreetmap.org/way/246433479
+246433480,Benicàssim,3,service,0,1,-816.5,-5.8,-810.7,93.1,→,1,4.4,,,,1,,0,0,O1 O2,V12 V52,https://www.openstreetmap.org/way/246433480
+246433481,Benicàssim,3,service,0,0,-802.96,0,-810.5,-64.1,→,1,4.4,3.18,2.16,8.38,5,0,15,4,O1 O2,V12 V52,https://www.openstreetmap.org/way/246433481
+297971729,Carrer de la Torre Sant Vicent,3 4 5,residential,0,1,-455.3,-75.7,-765.7,-101.4,→,0,4.4,3.04,7.04,2.72,23,5,0,0,O1 O2 O3,V13 V14 V15 V16 V17 V20 V53,https://www.openstreetmap.org/way/297971729
+441532831,Plaça de l'Estació,3,residential,0,1,-820.7,-153.4,-818.3,-170.4,→,0,4.4,,,,1,,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/441532831
+515062899,Passeig,3,footway,1,1,-825.9,-148.3,-789.3,-153.1,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/515062899
+515062900,Passeig,3,footway,1,1,-851.8,-59,-801.4,-64.4,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/515062900
+515062902,Passeig,3,footway,1,1,-816.5,-5.8,-793.6,-5.8,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/515062902
+563917396,Plaza de la Estación,3,path,1,1,-765.7,-101.4,-767.5,-99.4,a pie / sin coche,0,1.55,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/563917396
+586081312,Passeig,3,footway,1,1,-842,-58.7,-835.6,-41.6,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/586081312
+586081313,Plaça de l'Estació,3,residential,0,1,-853.7,-133,-850.5,-72.1,→,0,4.4,3.58,7.82,7.66,4,1,16,7,O1 O2,V10 V51,https://www.openstreetmap.org/way/586081313
+620383773,Passeig,3,footway,1,1,-840.1,-170.3,-825.9,-148.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/620383773
+620383774,Passeig,3,footway,1,0,-841.7,-185.7,-840.1,-170.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/620383774
+664892722,Benicàssim,3,residential,0,1,-826.9,-168.8,-818.3,-170.4,→,0,6.6,,,,1,,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/664892722
+664892723,Benicàssim,3,residential,0,0,-835.2,-182,-826.9,-168.8,→,0,6.6,,,,3,,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/664892723
+664892733,Benicàssim,3,residential,0,1,-818.3,-170.4,-814.1,-183.5,→,0,6.6,,,,1,,0,0,O1 O2,V49 V50,https://www.openstreetmap.org/way/664892733
+904665716,Passeig,3,footway,1,1,-745.8,-90.6,-745.5,-87.9,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/904665716
+1484721806,Passeig,3,footway,1,1,-726.2,-69.4,-728.2,-89.7,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/1484721806
+1484721808,Passeig,3 4,footway,1,1,-758,-73.3,-684.8,-76.3,a pie / sin coche,0,2.75,,,,0,,0,0,O1 O2,,https://www.openstreetmap.org/way/1484721808
+24002847,Carrer de Tirant lo Blanc,4,residential,0,1,-697.2,-88.1,-691.9,-180,→,0,4.4,3,2.82,4.68,6,0,11,5,O2,V14 V38,https://www.openstreetmap.org/way/24002847
+24003242,Carrer de Joaquín Ibáñez García,4 5,residential,0,1,-627.04,-141.21,-534.4,-136.5,↔,1,4.4,3.06,3.83,2.67,8,0,8,5,O2 O3,V36,https://www.openstreetmap.org/way/24003242
+24003243,Carrer d'Oceania,4 5,residential,0,0,-529.15,-180,-541.1,-80.1,→,0,4.4,3.2,3.58,4.08,7,0,0,0,O2 O3,V16 V36,https://www.openstreetmap.org/way/24003243
+24003378,Carrer Tramuntana,4,service,0,0,-543.45,0,-545.7,-80.4,↔,0,4.4,4.62,3.88,3.86,6,0,0,0,O2,V16 V53,https://www.openstreetmap.org/way/24003378
+904665713,Passeig,4,footway,1,1,-557.9,-81,-557.9,-78.1,a pie / sin coche,0,2.75,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/904665713
+904665714,Passeig,4,footway,1,1,-623.9,-84.4,-624,-81.6,a pie / sin coche,0,2.75,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/904665714
+904665715,Passeig,4,footway,1,1,-683,-87.4,-683.3,-84.6,a pie / sin coche,0,2.75,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/904665715
+1484721807,Passeig,4,steps,1,1,-684.8,-76.3,-682.7,-76.4,a pie / sin coche,0,1.55,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/1484721807
+1484721810,Benicàssim,4,service,0,1,-678.3,-44.7,-681.7,-87.3,↔,1,4.4,,,,5,,0,0,O2,V14 V15,https://www.openstreetmap.org/way/1484721810
+1484721811,Passeig,4,steps,1,1,-645.8,-77.9,-644.2,-77.9,a pie / sin coche,0,1.55,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/1484721811
+1484721812,Passeig,4,footway,1,1,-682.7,-76.4,-645.8,-77.9,a pie / sin coche,0,2.75,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/1484721812
+1484721813,Passeig,4,footway,1,1,-644.2,-77.9,-624,-81.6,a pie / sin coche,0,2.75,,,,0,,0,0,O2,,https://www.openstreetmap.org/way/1484721813
+24034630,Carrer de José Santa Cruz Teijeiro,5 6,living_street,0,1,-359.9,-142.3,-368.8,-71.1,↔,1,4.4,3.33,0,0,4,0,0,0,O2 O3,V41 V56,https://www.openstreetmap.org/way/24034630
+170565003,Benicàssim,5,service,0,1,-370.9,-71.2,-383.9,-71.9,→,1,4.4,,,,9,,0,0,O2 O3,V56,https://www.openstreetmap.org/way/170565003
+224867485,Carrer de la Torre Sant Vicent,5 6 7,residential,0,1,-179.3,-61,-455.3,-75.7,→,0,4.4,3.04,6.82,2.91,21,4,0,0,O2 O3 O4,V19 V20 V21 V22 V23 V24,https://www.openstreetmap.org/way/224867485
+467794281,Gran Avinguda Jaume I,5,tertiary,0,1,-454.6,-26.8,-455.3,-75.7,↔,0,9.9,9.9,7.36,6.68,5,1,0,0,O2 O3,V17 V19 V20 V55,https://www.openstreetmap.org/way/467794281
+467794284,Gran Avinguda Jaume I,5,tertiary,0,1,-455.3,-75.7,-454.7,-103.2,↔,0,9.9,9.9,7.42,6.57,3,0,0,0,O2 O3,V18 V19 V20,https://www.openstreetmap.org/way/467794284
+467794289,Gran Avinguda Jaume I,5,tertiary,0,1,-454.7,-103.2,-451.6,-180,↔,0,6.6,6.6,7.66,6.71,5,0,10,6,O2 O3,V18 V54,https://www.openstreetmap.org/way/467794289
+468909405,Gran Avinguda Jaume I,5,tertiary,0,0,-453.89,0,-454.6,-26.8,↔,0,9.9,9.9,7.24,6.76,2,0,0,0,O2 O3,V17 V55,https://www.openstreetmap.org/way/468909405
+904665712,Passeig,5,footway,1,1,-471.3,-76.5,-471.6,-73.6,a pie / sin coche,0,2.75,,,,0,,0,0,O2 O3,,https://www.openstreetmap.org/way/904665712
+1155321317,Passeig,5,service,1,0,-435,27.6,-379.9,20.7,a pie / sin coche,0,2.75,,,,0,,0,0,O2 O3,,https://www.openstreetmap.org/way/1155321317
+1155321327,Passeig,5,service,1,1,-361.3,-70.7,-361.4,-54.3,a pie / sin coche,0,2.75,,,,0,,0,0,O2 O3,,https://www.openstreetmap.org/way/1155321327
+1484721802,Passeig,5,footway,1,1,-369,-68.7,-368.8,-71.1,a pie / sin coche,0,2.75,,,,0,,0,0,O2 O3,,https://www.openstreetmap.org/way/1484721802
+1484721804,Passeig,5,footway,1,1,-442.4,-75.2,-442.5,-72.6,a pie / sin coche,0,2.75,,,,0,,0,0,O2 O3,,https://www.openstreetmap.org/way/1484721804
+24019596,Carrer el Pouet,6 7,living_street,0,1,-18.1,-11.9,-184.5,-19.2,servicio sin GPS,0,4.4,3.06,0,0,0,0,0,0,O3 O4,V29 V57,https://www.openstreetmap.org/way/24019596
+24034631,Carrer de Mossén Escoin,6,living_street,0,1,-328.6,-68.9,-314.73,-180,↔,1,4.4,3.32,0,0,8,0,0,0,O3,V21 V37,https://www.openstreetmap.org/way/24034631
+24034632,Carrer de Rafael Gil,6 7,living_street,0,1,-281.2,-119.9,-172.5,-112.6,→,1,4.4,3.24,0,0,7,0,0,0,O3 O4,V40,https://www.openstreetmap.org/way/24034632
+24034635,Carrer de Frai Bartolo,6,living_street,0,1,-279.4,-135.4,-287.4,-66.7,↔,1,4.4,3.23,0,0,4,0,0,0,O3,V39,https://www.openstreetmap.org/way/24034635
+24883318,Carrer de Mossén Escoin,6,living_street,0,1,-302.9,-118.4,-322.2,-120.2,↔,1,4.4,3.22,0,0,2,0,0,0,O3,V37,https://www.openstreetmap.org/way/24883318
+24883319,Carrer de Mossén Escoin,6,living_street,0,1,-294.6,-160.7,-317,-161.6,↔,1,4.4,3.22,0,0,3,0,0,0,O3,V37,https://www.openstreetmap.org/way/24883319
+169409381,Carrer de la Corte,6 7,residential,0,0,-186.95,0,-163.72,-180,→,0,4.4,3.19,3.74,5.36,16,1,11,6,O3 O4,V24 V25 V40 V57 V58 V62 V63 V64,https://www.openstreetmap.org/way/169409381
+169409384,Calle de la Corte,6 7,cycleway,1,0,-208.5,158.7,-176.7,-57.1,a pie / sin coche,0,2.15,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/169409384
+586081057,Passeig,6 7,footway,1,1,-180.7,-49.3,-177.7,-48.9,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/586081057
+586081058,Passeig,6,footway,1,1,-189.4,-59.2,-189.2,-61.5,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/586081058
+1075174454,Benicàssim,6 7,service,0,1,-174.67,-138.29,-173.56,-156.42,→,1,4.4,5.08,0,0,9,0,44,22,O3 O4,V58 V62 V63,https://www.openstreetmap.org/way/1075174454
+1155259982,Passeig,6 7,service,1,1,-180.7,-25.5,-121.2,-20.6,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,V57 V64,https://www.openstreetmap.org/way/1155259982
+1155310513,Passeig,6,service,1,1,-215.4,-4.2,-199.5,-4,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/1155310513
+1155310514,Passeig,6,service,1,1,-215.3,-6,-201.3,10.6,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/1155310514
+1155310515,Passeig,6,service,1,0,-297.9,36,-198.3,-18.1,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/1155310515
+1155311782,Passeig,6,service,1,1,-297,-64.9,-283.5,-55.9,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/1155311782
+1484721803,Passeig,6,footway,1,1,-272.9,-66,-273.1,-63.6,a pie / sin coche,0,2.75,,,,0,,0,0,O3,,https://www.openstreetmap.org/way/1484721803
+23921073,Carrer de la Torre Sant Vicent,7,pedestrian,1,1,-16.8,-48.6,-179.5,-59.2,a pie / sin coche,0,3.3,7.84,0,0,0,0,0,0,O3 O4,V23 V26 V27,https://www.openstreetmap.org/way/23921073
+24211330,Passeig Marítim de Bernat Artola,7,pedestrian,1,1,-20.6,-135.2,-55.5,-716.4,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,V28,https://www.openstreetmap.org/way/24211330
+106837217,Avinguda de Ferrandis Salvador,7 8,pedestrian,1,1,-54.7,120.8,-20.6,-135.2,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/106837217
+169409397,Passeig,7,footway,1,0,13.9,-30.9,-13.7,-99.3,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/169409397
+586081085,Passeig,7,footway,1,0,47.4,-62.6,-1.1,-51.9,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/586081085
+1075174455,Benicàssim,7,service,0,1,-173.56,-156.42,-166.86,-155.97,→,1,4.4,5.08,0,0,1,0,0,0,O3 O4,V63,https://www.openstreetmap.org/way/1075174455
+1075174456,Benicàssim,7,service,0,1,-169.24,-138.03,-174.67,-138.29,→,1,4.4,5.08,0,0,1,0,0,0,O3 O4,V62,https://www.openstreetmap.org/way/1075174456
+1155256861,Passeig,7 8,service,1,0,-184.7,6.1,-119.9,-0.5,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/1155256861
+1155259626,Passeig,7 8,service,1,1,-24.3,14.1,-84.4,-2,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/1155259626
+1155259981,Passeig,7,service,1,1,-168.5,-48.9,-171,-24.7,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/1155259981
+1155264188,Passeig,7,service,1,1,-92.7,-53.5,-94.3,-30.4,a pie / sin coche,0,2.75,,,,0,,0,0,O3 O4,,https://www.openstreetmap.org/way/1155264188
+24842276,Avinguda de Ferrandis Salvador,8,tertiary,0,0,-185.1,341.5,-75.3,161.5,↔,0,6.6,,,,2,,0,0,O4,V30 V31,https://www.openstreetmap.org/way/24842276
+34437785,Passeig,8 9,footway,1,0,-83,889.6,13.9,-30.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,V33 V34 V61,https://www.openstreetmap.org/way/34437785
+106837212,Avinguda de Ferrandis Salvador,8,pedestrian,1,1,-67.6,148,-65.8,144.2,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/106837212
+106837213,Passeig,8,steps,1,1,-21.3,65.9,-38.8,97.2,a pie / sin coche,0,1.55,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/106837213
+169409377,Avinguda de Ferrandis Salvador,8,pedestrian,1,1,-65.8,144.2,-54.7,120.8,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/169409377
+169409378,Benicàssim,8,tertiary,0,1,-67.6,148,-67.6,148,→,0,4.4,,,,8,,0,0,O4,V30 V31 V35,https://www.openstreetmap.org/way/169409378
+169409392,Passeig,8,path,1,1,-54.4,151.3,-12.5,173.3,a pie / sin coche,0,1.55,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/169409392
+169409393,Passeig,8,steps,1,1,-54.4,151.3,-58.9,148.9,a pie / sin coche,0,1.55,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/169409393
+169409399,Passeig,8,footway,1,1,-21.6,2.5,-19.2,83.4,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/169409399
+234998806,Passeig,8,pedestrian,1,1,-46.8,101.8,-206.1,148.5,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/234998806
+378023310,Avinguda de Ferrandis Salvador,8,tertiary,0,1,-72.3,153.5,-75.3,161.5,→,0,4.4,,,,1,,0,0,O4,V31 V35,https://www.openstreetmap.org/way/378023310
+378023312,Passeig,8,footway,1,1,-65.5,153.5,-58.9,148.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/378023312
+378023814,Passeig,8,steps,1,1,-36.8,108.2,-41.7,105.2,a pie / sin coche,0,1.55,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/378023814
+378023815,Passeig,8,footway,1,1,-14.4,122,-36.8,108.2,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/378023815
+378023816,Passeig,8 9,footway,1,1,1,134.4,-14.4,122,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/378023816
+441637358,Avinguda de Ferrandis Salvador,8,tertiary,0,1,-75.3,161.5,-70.2,155.3,→,0,4.4,,,,1,,0,0,O4,V30 V35,https://www.openstreetmap.org/way/441637358
+871703522,Passeig,8,footway,1,1,-41.7,105.2,-46.8,101.8,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/871703522
+1006525326,Passeig,8,service,1,1,-30.1,38.1,-180.7,52.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1006525326
+1006525327,Passeig,8,service,1,1,-43.4,91,-156.4,53.8,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1006525327
+1006525328,Passeig,8,service,1,1,-153,90.2,-195.4,130.1,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1006525328
+1033556421,Passeig,8,footway,1,1,-57.8,154.4,-60.9,152.7,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1033556421
+1033556422,Passeig,8,steps,1,1,-55.3,155.7,-57.8,154.4,a pie / sin coche,0,1.55,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1033556422
+1033556423,Passeig,8,footway,1,1,-14.4,177.6,-55.3,155.7,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1033556423
+1154969282,Passeig,8,service,1,1,-84.9,177.2,-203.7,178.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1154969282
+1155184844,Passeig,8,service,1,0,-187.6,29.3,-120.5,34.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1155184844
+1155184845,Passeig,8,service,1,1,-89,35.4,-28.5,31.7,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1155184845
+1155256860,Passeig,8,service,1,1,-122.2,20.7,-179.3,29.9,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1155256860
+1185849411,Passeig,8,footway,1,1,-38.8,97.2,-46.8,101.8,a pie / sin coche,0,2.75,,,,0,,0,0,O4,,https://www.openstreetmap.org/way/1185849411

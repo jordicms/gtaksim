@@ -47,11 +47,13 @@ export function aquaticPlan(map,obstacles,parked){
  between('hedge',[-631.73,-78.65],[-594.3,-76.75],.53)
  between('hedge',[-594.3,-76.75],[-591.42,-44.47],.53)
  add([-624.29,-75.87,-.051],'cabinet',0,0,4.16,2.13)
- add([-642.65,-80.84,-.051],'rack',0,0,2.47,1.72)
+ // The rack on the public walk belongs to viario. The two inside the
+ // gate still belong to the sports centre.
  for(const x of [-1.31,1.36])add(cafeDoor,'post',x,2.38,.098,.098)
  for(const [x,z] of [[-653.873,-71.831],[-651.312,-72.182]])add([x,z,.09],'palm',0,0,.836,.836)
  for(const x of [-70.51,-59.86,-48.42,-35.92,-25.1,-13.6,-5.58,1.37,14.14,41.45,60.29,70.6])
-   add(shade,'plane',x,-.76,1.19,1.19)
+   // The tree pit is flush. Only the trunk blocks the walk.
+   add(shade,'plane',x,-.76,.37,.37)
  for(const x of [-64.96,-41.85,-19.77,3.57,16.12,33.6,53.79,73.64])
    add(shade,'lamp',x,-.71,.168,.168)
 

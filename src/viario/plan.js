@@ -1,0 +1,27 @@
+import {buildingIndex,rect} from '../geo.js'
+import {inA,sections} from './sections.js'
+import {curbs,footHeight} from './curbs.js'
+import {reservations,park} from './parking.js'
+import {fittings} from './sites.js'
+import {pedestrianLines} from './traffic.js'
+import {stationIsland} from './station.js'
+import {corners} from './junctions.js'
+import {stalls,tables} from '../shopStands.js'
+import premises from '../../data/locales.json' with {type:'json'}
+
+export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
+ const plan=sections(map)
+ if(!plan.runs.size)return
+ Object.assign(plan,curbs(plan,map,setbacks))
+ stationIsland(plan,obstacles)
+ plan.corners=corners(plan.runs)
+ plan.pavement=footHeight(plan.runs,plan.corners)
+ const fronts=[...stalls,...tables(map,map.storefronts??premises)]
+ const reserved=reservations(map,obstacles,plan,fronts)
+ park(plan,map,parked,obstacles,reserved)
+ fittings(plan,parked,obstacles,reserved,torreon,corte)
+ const local=o=>o.p.some(q=>inA(...q))
+ const blocked=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,{p:rect(.2,8,12.5,13)}])
+ plan.walks=pedestrianLines(plan.runs,torreon,blocked)
+ return plan
+}

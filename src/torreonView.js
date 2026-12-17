@@ -75,15 +75,16 @@ function ground({plan,height,paving,gravel,batch,plants}){
    ribbon(p,w,wood?.31:1.55,(q,j)=>{
      const color=wood?tones[Math.floor(rng()*tones.length)]:j%5?'#e4d9c6':'#d7c6af'
      const end=wood?.968:1
-     quad(paving,[q(0,-1),q(0,1),q(end,1),q(end,-1)],rise,color)
-     if(wood)quad(paving,[q(end,-1),q(end,1),q(1,1),q(1,-1)],rise,'#7d604e')
+     const layer=wood?gravel:paving
+     quad(layer,[q(0,-1),q(0,1),q(end,1),q(end,-1)],rise,color)
+     if(wood)quad(layer,[q(end,-1),q(end,1),q(1,1),q(1,-1)],rise,'#73543f')
    })
  }
  for(let z=plazaEnd;z<148;z+=1){
    const unit=(s,t,u,v,color,y=.035)=>quad(paving,[at(z+s,u),at(z+s,v),at(z+t,v),at(z+t,u)],y,color)
    const i=z-plazaEnd,bridge=z>=120
    const grey=bridge&&i%3===0||!bridge&&i%7===0
-   const palette=['#d9d4c7','#dad6cb','#d2d3cd','#d8d5cf']
+   const palette=['#e3e7e9','#e7e9ea','#d8dfe1','#e0e4e6']
    unit(0,1,-4.78,4.78,grey?'#989998':palette[i%4])
    for(const side of [-1,1])unit(0,1,4.78*side,5.22*side,grey?'#aba99f':'#e5e2d9')
    if(z>0&&i%6===2)unit(0,.29,-2.16,-1.62,'#939694',.046)

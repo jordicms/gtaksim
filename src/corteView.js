@@ -1,7 +1,7 @@
 import {Batch,box,tube,ball,contactPatch} from './art.js'
 import {random,lineX,buildingIndex} from './geo.js'
 import {beachStrip,offset} from './ratlla.js'
-import {crossBike,split,curb,inlandCurb,centre,cycle,entrance,zebra} from './corte.js'
+import {crossBike,split,curb,inlandCurb,cycle,entrance,zebra} from './corte.js'
 import {streetFrame,curvedLight} from './coastProps.js'
 import {ribbon} from './ribbon.js'
 
@@ -102,8 +102,6 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
      paving.quad(...[q(0,-1),q(0,1),q(end,1),q(end,-1)].map(p=>point(p,h)),shade)
    })
  }
- for(const [r,h,c] of [[6.56,.024,'#777777'],[1.93,.164,'#ddd4b5'],[1.69,.195,'#778b4a']])
-   local(centre,tube,c,0,0,h/2,r,h,r)
 }
 
 function gardens({plan,plants,pine,palm,local,map}){
@@ -141,7 +139,6 @@ function gardens({plan,plants,pine,palm,local,map}){
      }
    }
  }
- palm(...centre,6.7)
 }
 
 function fixtures(view){

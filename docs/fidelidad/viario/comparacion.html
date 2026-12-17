@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · Benicàssim · Calles del lote A</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112f36;--sub:#486266;--sea:#006a69;--paper:#f8f6f0;--stroke:#cfdbd6;--wash:#e6eeea;--split:50%;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0}
+main,header{width:min(1200px,100% - 72px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--stroke)}
+header p,h1,p,figure{margin:0}
+.brand,.row,.actions,.switch,.jump,.readout,.book,.map{display:flex;align-items:center;gap:10px}
+.brand b{font-size:23px;letter-spacing:.13em}
+.brand span,.over{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sea)}
+.brand span{border-left:1px solid var(--stroke);padding-left:16px;margin-left:4px;color:var(--sub)}
+svg{vertical-align:middle;flex-shrink:0}
+a{color:var(--sea);text-underline-offset:3px}
+button,select,a.play{font:inherit;color:var(--ink);font-size:14px;cursor:pointer;min-height:39px;border:1px solid var(--stroke);border-radius:8px;background:#fffef9;padding:7px 13px;font-weight:600;transition:background .15s}
+button:hover,select:hover,a.play:hover{background:#e2eeea}
+a.play{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+a.drive{color:white;background:var(--sea);border-color:var(--sea)}
+a.drive:hover{background:#025456}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid #d68536;outline-offset:3px}
+.map{list-style:none;padding:0;gap:0;justify-content:space-between;margin:18px 0 23px;overflow-x:auto;scrollbar-width:thin}
+.map button{display:inline-flex;align-items:center;gap:6px;min-height:34px;background:none;border:0;color:var(--sub);padding:4px 9px;border-radius:20px;white-space:nowrap;font-size:13px;font-weight:600}
+.map button:before{content:attr(data-no);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wash);font:600 11px/1 ui-monospace,monospace}
+.map button:hover,.map button.active{background:#dcece6;color:#004e4d}
+.map button.active:before{background:var(--sea);color:white}
+.map i{flex:1;min-width:5px;height:1px;background:var(--stroke)}
+.row{justify-content:space-between;gap:14px}
+h1{font-size:clamp(23px,2.4vw,36px);line-height:1.16;font-weight:670;letter-spacing:-.037em;margin-top:5px;text-wrap:balance}
+.controls{flex-wrap:wrap;margin:15px 0 12px}
+.actions,.jump,.switch,.book{gap:7px}
+.jump{max-width:100%;min-width:0}
+.jump button{width:40px;padding:4px}
+select{max-width:360px;min-width:0;flex:1}
+.switch{border:1px solid var(--stroke);border-radius:9px;overflow:hidden;padding:3px;gap:1px;background:#edf1ed}
+.switch button{border:0;min-height:31px;background:transparent;padding:5px 12px;color:var(--sub);border-radius:6px;font-size:13px}
+.switch [aria-pressed=true]{color:white;background:var(--ink)}
+.switch button:focus-visible{outline-offset:-3px}
+#caption{font-size:15px;color:var(--sub);margin-top:7px}
+.frame{position:relative;background:#d6e0db;border-radius:12px;overflow:hidden;isolation:isolate;width:100%;--ratio:16/9}
+.frame:not(.pair){aspect-ratio:var(--ratio)}
+.photo{width:100%;height:auto;position:relative;margin:0;overflow:hidden}
+.photo img{display:block;width:100%;height:auto}
+.frame:not(.pair) .photo{position:absolute;inset:0}
+.frame:not(.pair) .before{clip-path:inset(0 calc(100% - var(--split)) 0 0);z-index:2}
+.label{position:absolute;top:15px;padding:6px 12px;border-radius:6px;color:white;font-size:13px;font-weight:600;z-index:3;box-shadow:0 2px 6px #0001}
+.before .label{left:15px;background:#132e35f0}
+.after .label{right:15px;background:#006864f2}
+.drag{position:absolute;inset:0;z-index:4}
+.drag input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.drag span{position:absolute;pointer-events:none;left:var(--split);top:50%;border:2px solid white;transform:translate(-50%,-50%);background:var(--ink);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:white;box-shadow:0 2px 8px #0004}
+.drag span:before,.drag span:after{content:"";position:absolute;width:3px;height:100vh;background:white;left:calc(50% - 1.5px);box-shadow:0 0 3px #0004}
+.drag span:before{bottom:100%}.drag span:after{top:100%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.pair .drag,.frame[aria-busy=true] .photo,.frame[aria-busy=true] .drag{visibility:hidden}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:5;pointer-events:none;color:#15454a}
+[hidden]{display:none!important}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;padding:17px 0 20px}
+.meta p,.book,.instructions{font-size:13px;color:var(--sub)}
+.meta p+ p{margin-top:5px}
+.meta strong,.book strong{color:var(--ink)}
+.meta .source{text-align:right}
+.readout{justify-content:space-between;flex-wrap:wrap;padding:16px 0;border-block:1px solid var(--stroke);gap:14px 28px}
+.readout span{display:block;font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;margin-top:1px}
+.readout small{font-size:12px;color:var(--sub)}
+.book{flex-wrap:wrap;padding:22px 0 35px;justify-content:space-between;gap:12px}
+#cost{display:contents}
+#cost b{color:var(--sea)}
+@media(min-width:950px){.review{width:min(1200px,100%,132vh);margin:auto}.frame.pair{width:100%}.review:has(.pair){width:100%}}
+@media(max-width:900px){main,header{width:calc(100% - 36px)}.brand span{display:none}.controls{gap:9px}.jump{flex:1}.actions{flex-wrap:wrap}.switch button{padding-inline:10px}}
+@media(max-width:710px){header{padding:10px 0}.brand b{font-size:18px}.brand{gap:5px}.brand svg{width:26px}.book,.meta{display:block}.meta .source{text-align:left;margin-top:13px}.book p+p{margin-top:8px}.map{margin:11px 0 16px}.controls{display:block}.jump select{max-width:none}.actions{justify-content:space-between;gap:4px;margin-top:8px}.play svg{display:none}a.play{padding:6px 11px;min-height:34px;font-size:13px}.pair{grid-template-columns:1fr}.label{top:8px;font-size:11px;padding:4px 8px}.before .label{left:8px}.after .label{right:8px}.drag span{height:34px;width:34px}#caption{font-size:14px}.readout{display:grid;grid-template-columns:1fr 1fr;gap:12px}.readout span{font-size:14px}.frame{border-radius:8px}}
+@media(max-width:365px){main,header{width:calc(100% - 24px)}.switch button{padding-inline:6px}.brand svg{display:none}a.play{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="37" height="32" viewBox="0 0 42 32" fill="none" stroke="#006a69" stroke-width="3.1" stroke-linecap="round" aria-hidden="true">
+   <path d="M3 19 Q11 9 21 16 T39 13 M3 27 Q11 17 21 24 T39 21"/>
+   <circle cx="23" cy="6" r="5.6" fill="#dc784c" stroke="none"/>
+  </svg>
+  <b>BRISA</b><span>Benicàssim · Calles</span>
+ </div>
+ <div class="actions" role="group" aria-label="Abrir una ruta guiada del juego en otra pestaña">
+  <a class="play" target="_blank" rel="noopener" href="../../../Brisa.html?ruta=centro-mar" title="Caminar de Sant Tomàs a la torre">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M6 13l1-4 5-1 4 5 3 1M12 8l-2 7 5 3 1 4m-6-7-2 4-4 2"/></svg> A pie
+  </a>
+  <a class="play drive" target="_blank" rel="noopener" href="../../../Brisa.html?ruta=corte-estacio" title="Conducir de la Corte a la Plaça de l’Estació">
+   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6l3-6h12l3 6v6ZM4 11h16M6 14h2m8 0h2M5 18v2m14-2v2"/></svg> En coche
+  </a>
+ </div>
+</header>
+<main>
+ <nav id="areas" class="map" aria-label="Ir a una de las nueve casillas"></nav>
+ <section class="review">
+  <div aria-live="polite">
+   <p class="over" id="location"></p>
+   <h1 id="title">Calles del lote A</h1>
+   <p id="caption"></p>
+  </div>
+  <div class="row controls">
+   <div class="jump">
+    <button id="previous" type="button" aria-label="Vista anterior">←</button>
+    <select id="view" aria-label="Elegir punto de vista"></select>
+    <button id="next" type="button" aria-label="Vista siguiente">→</button>
+   </div>
+   <div class="actions">
+    <div class="switch" role="group" aria-label="Calidad de las imágenes">
+     <button id="alta" type="button">Alta</button><button id="eco" type="button">Eco</button>
+    </div>
+    <div class="switch" role="group" aria-label="Cómo comparar">
+     <button type="button" id="wipe">Deslizar</button><button type="button" id="pair">En paralelo</button>
+    </div>
+   </div>
+  </div>
+  <figure id="frame" class="frame" aria-busy="true">
+   <div class="photo before"><div id="left"></div><span class="label">Antes</span></div>
+   <div class="photo after"><div id="right"></div><span class="label">Lote A</span></div>
+   <label class="drag">
+    <input id="slide" type="range" min="0" max="100" step="0.5" value="50" aria-label="Proporción de la vista anterior">
+    <span><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 9l5 5M16 4l5 5-5 5"/></svg></span>
+   </label>
+   <div id="loading" role="status">Cargando capturas…</div>
+  </figure>
+  <div class="meta">
+   <div><p><strong id="coords"></strong></p><p id="bearing"></p></div>
+   <div class="source"><p><a id="street" target="_blank" rel="noopener noreferrer"></a></p><p id="detail"></p></div>
+  </div>
+  <div class="readout"><div><small>Coste por vista</small><span>Antes → Lote A</span></div><div id="cost"></div></div>
+  <div class="book">
+   <p><strong>Comparar</strong> · Arrastra el separador. Usa ← y → para cambiar de vista.</p>
+   <p><strong>Rutas del juego</strong> · G para parar o seguir. X para correr a pie.</p>
+  </div>
+ </section>
+ <noscript>Activa JavaScript para ver las comparaciones de Brisa.</noscript>
+</main>
+<script type="application/json" id="catalogue">
+{"views":[{"id":"constitucio","name":"Sant Tomàs · acceso a la Constitució","area":0,"point":[-970.1,-266,22.21],"bearing":217,"note":"Fíjate en la anchura del paso ante la iglesia y en el dibujo de las losetas junto a la acera.","ref":"V01","refName":"Sant Tomàs · iglesia","date":"nov 2024","heading":217,"dist":6,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0554747,0.0644451&pano=XyGD5B5NS5bIb42xuBrQIA&heading=217&pitch=-9&fov=90","Alta":[[846,2125636,152.8],[874,2285385,156.2]],"Eco":[[603,1380312,132.7],[605,1454397,136.1]]},{"id":"creus","name":"Sant Tomàs · les Creus y Els Dolors","area":0,"point":[-974.3,-235.1,22.28],"bearing":58,"note":"La cuña pintada separa la boca de les Creus. Las balizas amarillas mantienen libre el paso.","ref":"V02","refName":"Entorno de les Creus","date":"nov 2024","heading":58,"dist":5,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0553816,0.0642341&pano=OyWHay_xQYb0u8Eky2FHcA&heading=58&pitch=-9&fov=90","Alta":[[503,1604934,153.1],[509,1713453,156.5]],"Eco":[[309,962864,132.8],[312,1026137,136.2]]},{"id":"trinquet","name":"Sant Tomàs · Trinquet","area":0,"point":[-964,-339,22.03],"bearing":228,"note":"En el lado de Trinquet la reserva de motos corta la fila de estacionamiento.","ref":"V04","refName":"Trinquet","date":"nov 2024","heading":223,"dist":7,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0558673,0.0651287&pano=O7PQsrzFpm_53hLyDmsRuQ&heading=223&pitch=-9&fov=90","Alta":[[856,2123767,152.7],[862,2241744,156.1]],"Eco":[[613,1335426,133.4],[622,1415331,136.8]]},{"id":"font","name":"Salida a Metge Segarra","area":0,"point":[-985.6,-265.8,22.73],"bearing":320,"note":"Compara el margen donde se aparca y el ancho que queda para avanzar hacia el interior.","ref":"V05","refName":"Metge Segarra","date":"nov 2024","heading":322,"dist":6,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555734,0.0644309&pano=6MweOU8Y4Xc7lYbzcqPklg&heading=322&pitch=-9&fov=90","Alta":[[307,1397075,154.1],[346,1530922,157.5]],"Eco":[[171,891353,133.4],[183,950270,136.8]]},{"id":"boca-dolors","name":"Sant Tomàs · entrada de Els Dolors","area":0,"point":[-975.45,-228.2,22.3],"bearing":286,"note":"La plataforma de Els Dolors llega a cota de acera. El acceso desde Sant Tomàs tiene restricciones.","ref":"V03","refName":"Entrada a Els Dolors","date":"nov 2024","heading":286,"dist":1,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0553279,0.064134&pano=V8mzcKzsf-_uhIoM_o1rvA&heading=286&pitch=-9&fov=90","Alta":[[431,1729395,153.9],[438,1830654,157.3]],"Eco":[[306,1157093,133.4],[307,1222942,136.8]]},{"id":"dolors-plaza","name":"Plaça dels Dolors · contrasentido a pie","area":1,"point":[-1055.48,-118.7,24.45],"bearing":64,"note":"Desde la plaza se distingue el brazo al que no se puede entrar. La salida por Bad es otra calle.","ref":"V09","refName":"Plaça dels Dolors · desde Bad Salzdetfurth","date":"jul 2018","heading":53,"dist":3,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0552056,0.0625797&pano=xw-ja2g9qGCLVBb8pPtrzA&heading=53&pitch=-9&fov=90","Alta":[[523,1766525,154.3],[527,1869914,157.7]],"Eco":[[318,982386,135.9],[322,1048835,139.3]]},{"id":"dolors-baja","name":"Els Dolors · hacia Secretari Chornet","area":1,"point":[-1062.4,-83.3,24.7],"bearing":242,"note":"Sigue la banda gris entre bolardos. En los laterales las losas cambian de color sin escalón alto.","ref":"V07","refName":"Els Dolors · tramo sur","date":"ago 2022","heading":239,"dist":4,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0550365,0.0621325&pano=uZn-HjpmX8Fgcx605i4WPg&heading=239&pitch=-9&fov=90","Alta":[[705,1941233,153.2],[707,2004688,156.6]],"Eco":[[545,1132604,133.5],[547,1177439,136.9]]},{"id":"pau","name":"Sant Tomàs · la Pau y Bad Salzdetfurth","area":1,"point":[-980.7,-148,22.48],"bearing":230,"note":"El paso se sitúa más allá de la boca de la Pau. El aparcamiento se interrumpe al llegar a la esquina.","ref":"V08","refName":"Sant Tomàs · la Pau","date":"nov 2024","heading":225,"dist":1,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0548916,0.0633765&pano=1VN0rS4PmqF3GGaBsGd-Ow&heading=225&pitch=-9&fov=90","Alta":[[815,2062656,154.9],[822,2185835,158.3]],"Eco":[[574,1236998,136.1],[577,1302087,139.5]]},{"id":"barbera","name":"Josep Barberà i Ceprià · hacia Estació","area":1,"point":[-975.58,-81.13,23.06],"bearing":142,"note":"La fila de postes deja huecos en la plataforma de acceso local. El panel horario queda por confirmar.","ref":"V46","refName":"Escriptor desde Sant","date":"nov 2024","heading":162,"dist":13,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0545707,0.062812&pano=JLwc32WLgnozFmzZR2tfNg&heading=162&pitch=-9&fov=90","Alta":[[454,1639440,157],[459,1773411,160.4]],"Eco":[[278,1030738,136.2],[283,1105171,139.6]]},{"id":"anden","name":"Plaça de l’Estació · desde las terrazas","area":2,"point":[-853.8,-138.5,19.31],"bearing":216,"note":"En la boca de la Pau se ven la baranda, el paso y el límite de las plazas junto a la estación.","ref":"V10","refName":"La Pau · boca oeste de la plaza","date":"nov 2024","heading":217,"dist":2,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0539817,0.0642833&pano=rxa2ny-xpXKmbOFDbCHDfw&heading=217&pitch=-9&fov=90","Alta":[[674,1683149,163],[690,1908874,166.1]],"Eco":[[484,1058224,139.5],[490,1143637,142.9]]},{"id":"vial","name":"Plaça de l’Estació · pasos y aparcamiento","area":2,"point":[-816.23,-93.3,18.78],"bearing":39,"note":"En el lado de la estación se aparca en diagonal. En el del Moll, en línea. El eje separa dos sentidos.","ref":"V11","refName":"Moll del Raïm","date":"nov 2024","heading":40,"dist":11,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0535137,0.0642361&pano=2gO2y0cwd66bIaySHw4c9Q&heading=40&pitch=-9&fov=90","Alta":[[506,1352638,163.8],[534,1722233,166.9]],"Eco":[[287,867408,139.5],[304,1009335,142.9]]},{"id":"estacio-sur","name":"Plaça de l’Estació · cruce de Miquel Peris","area":2,"point":[-811.8,-49.1,19.41],"bearing":42,"note":"Sigue las franjas hasta la segunda calzada de Miquel Peris, incluida la zona de aparcamiento.","ref":"V12","refName":"Miquel Peris i Segarra","date":"nov 2024","heading":43,"dist":12,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0530529,0.0637257&pano=zNLPX0Xhu4ZhcnOqH80OZQ&heading=43&pitch=-9&fov=90","Alta":[[483,1336793,163.6],[519,1667874,166.7]],"Eco":[[274,825315,140.6],[296,996426,144]]},{"id":"esquina","name":"Torre Sant Vicent · Mossén Elíes","area":2,"point":[-738,-90.16,16.71],"bearing":328,"note":"El paso cruza la calzada y la vía ciclista antes de la curva de Mossén Elíes.","ref":"V13","refName":"Torre Sant Vicent · curva de Mossén Elíes","date":"nov 2024","heading":325,"dist":4,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0528651,0.0647629&pano=Klm7XPT5FfdxdcJrtQv6OQ&heading=325&pitch=-9&fov=90","Alta":[[552,1718856,163],[557,1860007,166.1]],"Eco":[[300,1034771,140.6],[305,1120642,144]]},{"id":"tirant","name":"Torre Sant Vicent · Tirant lo Blanc","area":3,"point":[-675,-87,15.19],"bearing":324,"note":"Las bicicletas circulan sobre baldosa elevada. La franja gris baja en el cruce.","ref":"V14","refName":"Tirant lo Blanc","date":"nov 2024","heading":324,"dist":1,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052439,0.0651952&pano=5El_Zu6pXOQBRPCHAKHSFQ&heading=324&pitch=-9&fov=90","Alta":[[576,1747112,165.2],[581,1889629,168.6]],"Eco":[[290,930148,138.2],[296,1000435,141.6]]},{"id":"torre-inicio","name":"Torre Sant Vicent · hacia la playa","area":3,"point":[-661,-83.75,14.83],"bearing":140,"note":"A la derecha, el arbolado marca el lado del polideportivo. Compara el espacio de paseo con el de las bicicletas.","ref":"V15","refName":"Polideportivo","date":"nov 2024","heading":143,"dist":12,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522577,0.0653823&pano=hTL-7kEe1DjVzECNmqNrqg&heading=143&pitch=-9&fov=90","Alta":[[373,1301126,164.7],[383,1471008,168.1]],"Eco":[[185,777839,138.4],[192,860739,141.8]]},{"id":"tramuntana","name":"Torre Sant Vicent · Tramuntana","area":3,"point":[-554.1,-80.8,12.37],"bearing":143,"note":"Las dos flechas del cruce ciclista y la cebra corresponden a puntos distintos. La referencia mira desde la bocacalle.","ref":"V16","refName":"Tramuntana y Oceania","date":"nov 2024","heading":322,"dist":18,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0514558,0.0662018&pano=LdwFRTXQNKK4ieZmG3VAwg&heading=322&pitch=-9&fov=90","Alta":[[349,1256920,161.5],[363,1380472,164.9]],"Eco":[[170,726431,138.8],[180,810613,142.2]]},{"id":"joaquin","name":"Final de Joaquín Ibáñez García","area":3,"point":[-596,-140,11.16],"bearing":322,"note":"Al mirar al fondo, la fila de coches queda a la derecha. Hay espacio de giro y no se pintan divisiones de plaza.","ref":"V36","refName":"Joaquín Ibáñez García","date":"nov 2024","heading":316,"dist":7,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522611,0.0662104&pano=9uw55qSKQdH0dRfreN0ZIQ&heading=316&pitch=-9&fov=90","Alta":[[543,1643781,161.1],[565,1803368,164.5]],"Eco":[[279,803805,138.8],[289,909898,142.2]]},{"id":"jaume-eje","name":"Torre Sant Vicent · cruce de Gran Avinguda","area":4,"point":[-432.3,-74.7,9.37],"bearing":322,"note":"El acceso al centro tiene línea de detención, semáforo y paso. A la izquierda baja el carril bici.","ref":"V19","refName":"Gran Avinguda · desde la playa","date":"nov 2024","heading":317,"dist":5,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507568,0.0669118&pano=mX8--yNX_V1mxUJH4uVnqw&heading=317&pitch=-9&fov=90","Alta":[[472,1459687,160.3],[489,1577184,163.7]],"Eco":[[280,812293,133.3],[284,886310,136.7]]},{"id":"jaume","name":"Gran Avinguda Jaume I · desde el sur","area":4,"point":[-453.3,-49.3,9.7],"bearing":44,"note":"Desde el sur se separan el giro hacia Torre y el carril recto antes del paso de peatones.","ref":"V17","refName":"Gran Avinguda · desde el sur","date":"nov 2024","heading":43,"dist":9,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050703,0.0664543&pano=rRhfeS1FpVOmSCeYyhMvIA&heading=43&pitch=-9&fov=90","Alta":[[375,1016461,159.6],[390,1133042,162.7]],"Eco":[[215,622038,133.3],[224,743895,136.7]]},{"id":"jaume-vuelta","name":"Gran Avinguda Jaume I · desde el norte","area":4,"point":[-456.8,-97.15,10.16],"bearing":227,"note":"Desde el norte el giro es a la derecha. En este brazo se ve la línea de detención sin otra cebra.","ref":"V18","refName":"Gran Avinguda · desde el norte","date":"nov 2024","heading":228,"dist":3,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510051,0.0669304&pano=q0HHYNVpiFGtzFlXYBB0eQ&heading=228&pitch=-9&fov=90","Alta":[[572,1344467,160],[593,1431983,163.4]],"Eco":[[406,783882,133],[413,836844,136.4]]},{"id":"parada","name":"Gran Avinguda · parada de autobús","area":4,"point":[-453.62,-137.95,7.48],"bearing":50,"note":"La sección se estrecha al norte del cruce. Las filas de coches comienzan después de la transición.","ref":"V54","refName":"Jaume I a la parada","date":"nov 2024","heading":45,"dist":12,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0511828,0.0672165&pano=iPIO4Vw9fy_VhU6K-zICrA&heading=45&pitch=-9&fov=90","Alta":[[355,917611,158.6],[396,1099881,161.9]],"Eco":[[208,644539,134],[229,763348,137.4]]},{"id":"escoin","name":"Torre Sant Vicent · Mossén Escoin","area":5,"point":[-312.5,-68,6.13],"bearing":322,"note":"Dos líneas blancas delimitan la franja ciclista. Aquí va sobre el asfalto y queda espacio para contenedores en la acera.","ref":"V21","refName":"Mossén Escoin","date":"nov 2024","heading":322,"dist":7,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0498166,0.067861&pano=keRRvO3s8bjecTgdJe989w&heading=322&pitch=-9&fov=90","Alta":[[434,1262399,155.3],[444,1426730,158.7]],"Eco":[[273,731253,133.6],[282,811687,137]]},{"id":"corte","name":"Torre Sant Vicent · llegada a la Corte","area":5,"point":[-196.9,-59.6,4.34],"bearing":138,"note":"La calle arbolada queda al otro lado de la Corte. Los bolardos separan el acceso a pie del giro de los vehículos.","ref":"V23","refName":"Torre Sant Vicent · a la Corte","date":"nov 2024","heading":142,"dist":4,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490652,0.0686364&pano=9BPljvmXd9eb46MAPi4_iA&heading=142&pitch=-9&fov=90","Alta":[[237,1074918,145.9],[256,1237306,149.4]],"Eco":[[149,874617,130.5],[163,957631,133.9]]},{"id":"giro","name":"La Corte · hacia Torre Sant Vicent","area":5,"point":[-181.2,-45.5,4.15],"bearing":46,"note":"El paso cubre también la banda ciclista. El coche se puede desviar al centro en esta esquina.","ref":"V24","refName":"La Corte · entrada desde el sur","date":"nov 2024","heading":50,"dist":0,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488408,0.0686205&pano=FTrZEMympOZU7MImeYcq5Q&heading=50&pitch=-9&fov=90","Alta":[[343,938461,145.8],[359,1098855,149.3]],"Eco":[[208,605888,130.2],[215,686466,133.6]]},{"id":"corte-norte","name":"La Corte · parada y aparcamiento","area":6,"point":[-177.3,-76.8,4.17],"bearing":56,"note":"Observa la reserva amarilla de la parada y el comienzo de las plazas al lado del mar.","ref":"V25","refName":"La Corte · tras la parada","date":"nov 2024","heading":58,"dist":2,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0490001,0.0689025&pano=QhtOa4wljqGaolPbCm-b_g&heading=58&pitch=-9&fov=90","Alta":[[330,861437,141.2],[355,1035611,144.7]],"Eco":[[187,547351,125],[199,643447,128.5]]},{"id":"paseo","name":"Torre Sant Vicent · tramo peatonal","area":6,"point":[-157,-57.7,3.97],"bearing":142,"note":"Desde la Corte, los faroles y dos hileras de árboles acompañan la franja central de drenaje.","ref":"V26","refName":"Calle peatonal · inicio","date":"abr 2015","heading":142,"dist":4,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0487823,0.0688878&pano=zKx8i8KMz5YiW0jxyA7-EA&heading=142&pitch=-9&fov=90","Alta":[[271,1254618,145.9],[295,1456282,149.4]],"Eco":[[132,828769,127.8],[146,908515,131.2]]},{"id":"peatonal","name":"Torre Sant Vicent · al paseo","area":6,"point":[-89.1,-53.25,3.35],"bearing":142,"note":"La sombra continúa junto a las terrazas y el fondo se abre al paseo.","ref":"V27","refName":"Calle peatonal · hacia el mar","date":"abr 2015","heading":143,"dist":1,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0482596,0.0694042&pano=VBsSqAhlygrOdH28kOvPig&heading=143&pitch=-9&fov=90","Alta":[[234,1467330,142.4],[258,1640448,145.8]],"Eco":[[138,915900,124.8],[147,987938,128.2]]},{"id":"pouet","name":"Paso El Pouet","area":6,"point":[-26.9,-12.56,2.6],"bearing":321,"note":"El acceso de servicio es estrecho y sin eje pintado. El GPS ordinario no lo utiliza para llegar al paseo.","ref":"V29","refName":"El Pouet · hacia el interior","date":"may 2019","heading":325,"dist":3,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0476131,0.0694836&pano=6yIWcrj-WqjCpugquZ5B8g&heading=325&pitch=-9&fov=90","Alta":[[489,1789099,137.1],[509,1928639,140.7]],"Eco":[[324,1075256,123.7],[329,1136678,127.1]]},{"id":"bernat","name":"Ferrandis Salvador · encuentro con Bernat Artola","area":6,"point":[-16.3,-64,2.75],"bearing":227,"note":"En la llegada a Ferrandis se conserva el espacio peatonal abierto hacia el mar.","ref":"V28","refName":"Paseo desde el norte","date":"may 2017","heading":225,"dist":3,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047808,0.0700691&pano=lUIY2BgmCpUR6BOlGDW-7g&heading=225&pitch=-9&fov=90","Alta":[[610,1649483,138.1],[624,1769105,141.6]],"Eco":[[458,1147948,124.3],[470,1222162,127.7]]},{"id":"rotonda","name":"Ferrandis Salvador · rotonda del Torreón","area":7,"point":[-78.9,170.1,2.48],"bearing":80,"note":"La isleta es un disco bajo con señal y balizas. El tráfico gira antes del puente.","ref":"V35","refName":"Rotonda · islote","date":"nov 2024","heading":77,"dist":9,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.046921,0.0675817&pano=AdqtrJm4f-a4ErcUBfnQHA&heading=77&pitch=-11&fov=94","Alta":[[354,1395060,139.4],[360,1467914,142.8]],"Eco":[[229,927540,123.5],[236,993650,126.9]]},{"id":"rotonda-retorno","name":"Giro de salida hacia Farcha","area":7,"point":[-68.1,148.41,2.42],"bearing":279,"note":"Las cuñas de pintura ordenan la salida. Los contenedores quedan fuera del giro.","ref":"V31","refName":"Ferrandis · salida de la rotonda","date":"nov 2024","heading":260,"dist":6,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0469519,0.0677139&pano=_GkSRid9RwqsDErZyWh5RQ&heading=260&pitch=-9&fov=90","Alta":[[577,1409050,137.9],[577,1440188,141.3]],"Eco":[[431,805865,122.4],[430,815821,125.8]]},{"id":"farcha-pie","name":"Ferrandis Salvador · llegada de Farcha","area":7,"point":[-51.2,110.61,2.34],"bearing":75,"note":"La ruta a pie llega a Farcha por el paseo y vuelve por el lado del parque, sin entrar en el anillo.","ref":"V32","refName":"Boca del parque","date":"ago 2024","heading":75,"dist":4,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0470657,0.068265&pano=CIHM0ogKEICAgIC7jPyyvgE&heading=75&pitch=-9&fov=90","Alta":[[360,1463668,137.7],[366,1532102,141.1]],"Eco":[[200,942575,122.4],[209,1015281,125.8]]},{"id":"torre","name":"Tarima · torre de Sant Vicent","area":8,"point":[15.2,21,1.84],"bearing":0,"note":"La torre y su recinto son los de la base común. Esta cámara sirve de control para la unión de las dos ramas.","ref":"V33","refName":"Torre desde la zona de tarima","date":"jun 2020","heading":0,"dist":6,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0471429,0.0694853&pano=CIHM0ogKEICAgIDq3MyhJA&heading=0&pitch=-1&fov=95","Alta":[[580,1720641,137.5],[595,1854107,141]],"Eco":[[367,1033470,122],[375,1105636,125.4]]},{"id":"playa","name":"Paseo · acceso a la arena","area":8,"point":[3.6,36.2,1.89],"bearing":90,"note":"El acceso de tablas se distingue del suelo del parque y de la arena. La foto de referencia mira hacia la torre.","ref":"V33","refName":"Torre desde la zona de tarima","date":"jun 2020","heading":0,"dist":15,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0471429,0.0694853&pano=CIHM0ogKEICAgIDq3MyhJA&heading=0&pitch=-1&fov=95","Alta":[[278,1359902,137.3],[283,1469632,140.8]],"Eco":[[170,859230,122],[177,926980,125.4]]},{"id":"parque-tarima","name":"Tarima del parque y salida hacia la torre","area":8,"point":[0.8,133.7,1.7],"bearing":46,"note":"La pasarela atraviesa una hilera de pinos. La esfera es orientativa y está desplazada respecto de la cámara.","ref":"V61","refName":"Tarima costera","date":"jun 2020","heading":10,"dist":44,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468184,0.0688094&pano=CIHM0ogKEICAgIDq3Pyn7gE&heading=10&pitch=-9&fov=90","Alta":[[331,1324630,137.4],[341,1433376,141]],"Eco":[[223,943050,121.6],[231,1015240,125]]},{"id":"playa-sur","name":"Desde el acceso sur hacia la plaza","area":8,"point":[6.9,110.15,1.66],"bearing":25,"note":"Entre el arbolado y la arena se mantiene abierta la vista de la pasarela hacia el norte.","ref":"V34","refName":"Tarima al sur","date":"jun 2020","heading":124,"dist":34,"url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468338,0.0683749&pano=CIHM0ogKEICAgIDq3NzW6wE&heading=124&pitch=-9&fov=90","Alta":[[440,1400340,137.4],[450,1515696,140.9]],"Eco":[[286,938496,121.6],[294,1010686,125]]}],"areas":[{"name":"Sant Tomàs y la Constitució","short":"Sant Tomàs","sector":"-6,-2"},{"name":"Els Dolors y las conexiones del centro","short":"Els Dolors","sector":"-6,-1"},{"name":"Plaça de l’Estació y Mossén Elíes","short":"Estació","sector":"-5,-1"},{"name":"Polideportivo, Tirant y Tramuntana","short":"Tirant","sector":"-4,-1"},{"name":"Gran Avinguda Jaume I","short":"Jaume I","sector":"-3,-1"},{"name":"Torre Sant Vicent hasta la Corte","short":"Torre","sector":"-2,-1"},{"name":"La Corte, alameda y paseo","short":"La Corte","sector":"-1,-1"},{"name":"Ferrandis y Farcha","short":"Farcha","sector":"-1,0"},{"name":"Torre, parque y playa","short":"Playa","sector":"0,0"}]}
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const {views,areas}=JSON.parse($('catalogue').textContent)
+const pad=n=>String(n).padStart(2,'0')
+const number=(n,d=0)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
+const [key,quality,layout]=location.hash.slice(1).split('/')
+let index=Math.max(0,views.findIndex(v=>v.id===key))
+let profile=quality==='Eco'?'Eco':'Alta',pair=layout==='par',seq=0
+for(const [i,s] of areas.entries()){
+ const b=document.createElement('button')
+ b.textContent=s.short
+ b.dataset.no=pad(i+1)
+ b.type='button'
+ b.title=s.name+' · '+s.sector
+ b.onclick=()=>show(views.findIndex(v=>v.area===i))
+ if(i)$('areas').append(document.createElement('i'))
+ $('areas').append(b)
+ const group=document.createElement('optgroup')
+ group.label='A'+(i+1)+' · '+s.name
+ for(const [j,v] of views.entries())if(v.area===i)group.append(new Option(pad(j+1)+' · '+v.name,j))
+ $('view').append(group)
+}
+function split(){
+ $('frame').style.setProperty('--split',$('slide').value+'%')
+ $('slide').setAttribute('aria-valuetext',$('slide').value+' % de la vista anterior')
+}
+function metric(label,a,b,unit='',decimals=0){
+ const el=document.createElement('div')
+ const title=document.createElement('small')
+ title.textContent=label
+ const result=document.createElement('span')
+ const right=document.createElement('b')
+ right.textContent=number(b,decimals)+unit
+ result.append(number(a,decimals)+' → ',right)
+ el.append(title,result)
+ $('cost').append(el)
+}
+async function show(i){
+ index=(i+views.length)%views.length
+ const v=views[index],area=areas[v.area]
+ const token=++seq
+ $('frame').setAttribute('aria-busy','true')
+ $('loading').textContent='Cargando capturas…'
+ $('loading').hidden=false
+ $('location').textContent='Lote A  /  '+pad(v.area+1)+'  ·  Casilla '+area.sector+'  /  Vista '+pad(index+1)+' de '+views.length
+ $('title').textContent=v.name
+ $('caption').textContent=v.note
+ $('view').value=String(index)
+ const buttons=$('areas').querySelectorAll('button')
+ buttons.forEach((b,j)=>{
+   b.classList.toggle('active',j===v.area)
+   if(j===v.area)b.setAttribute('aria-current','location')
+   else b.removeAttribute('aria-current')
+ })
+ const active=buttons[v.area]
+ if($('areas').scrollWidth>$('areas').clientWidth){
+   const menu=$('areas')
+   menu.scrollLeft+=active.getBoundingClientRect().left-menu.getBoundingClientRect().left-(menu.clientWidth-active.offsetWidth)/2
+ }
+ for(const [id,pressed] of [['alta',profile==='Alta'],['eco',profile==='Eco'],['pair',pair],['wipe',!pair]])
+   $(id).setAttribute('aria-pressed',String(pressed))
+ $('frame').classList.toggle('pair',pair)
+ $('frame').style.setProperty('--ratio',profile==='Eco'?'844/390':'16/9')
+ $('slide').disabled=pair
+ $('frame').setAttribute('aria-label',v.name+' · '+profile)
+ $('coords').textContent='X '+number(v.point[0],2)+' · Z '+number(v.point[1],2)+' · Y '+number(v.point[2],2)+' m'
+ $('bearing').textContent=v.bearing+'° geográficos · 15:43 · '+profile+' · '+(profile==='Alta'?'1280 × 720':'844 × 390')
+ $('street').href=v.url
+ $('street').textContent=v.ref+' · '+v.refName+' ↗'
+ $('detail').textContent='Street View · '+v.date+' · '+v.heading+'° · '+(v.dist<1?'junto a la cámara':'a unos '+v.dist+' m de la cámara')
+ const [a,b]=v[profile]
+ $('cost').replaceChildren()
+ metric('Llamadas de dibujo',a[0],b[0])
+ metric('Triángulos',a[1],b[1])
+ metric('Geometría en escena',a[2],b[2],' MiB',1)
+ history.replaceState(null,'','#'+v.id+'/'+profile+(pair?'/par':''))
+ const picture=async(side,version)=>{
+   const img=new Image()
+   img.alt=v.name+' · '+(version==='base'?'antes':'lote A')+' · '+profile
+   img.src='vistas/'+v.id+'-'+profile+'-'+version+'.webp'
+   img.draggable=false
+   await img.decode()
+   if(seq===token)$(side).replaceChildren(img)
+ }
+ try{
+   await Promise.all([picture('left','base'),picture('right','lotea')])
+   if(seq===token){$('frame').setAttribute('aria-busy','false');$('loading').hidden=true}
+ }catch{
+   if(seq===token)$('loading').textContent='No se ha podido abrir este par. Comprueba la carpeta vistas junto a esta página.'
+ }
+}
+$('view').onchange=e=>show(Number(e.target.value))
+$('previous').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('slide').oninput=split
+for(const id of ['alta','eco'])$(id).onclick=()=>{profile=id==='alta'?'Alta':'Eco';show(index)}
+$('pair').onclick=()=>{pair=true;show(index)}
+$('wipe').onclick=()=>{pair=false;$('slide').value=50;split();show(index)}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault()
+   show(index+(e.key==='ArrowRight'?1:-1))
+ }
+})
+split()
+show(index)
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ export {itinerary} from './coastRoute.js'
 import {ahead,steer} from './pursuit.js'
 import {galleryRoute,galleryStops,guideGallery} from './galleryTour.js'
 import {terracePath,terraceStops,attention} from './nightTour.js'
+import {streetTrip,walkInput} from './viario/route.js'
 
 // Labels are picked along the same northbound path used for steering.
 const places=[
@@ -135,9 +136,15 @@ export function startGalleries(s,map){
  return follow(s,walkway,galleryStops,{walk:true,galleries:true})
 }
 
-function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false,galleries=false}){
+export function startStreets(s,map,walk){
+ const streets=streetTrip(s,map.street||map.inland,walk)
+ return follow(s,streets.route,streets.stops,{walk,streets})
+}
+
+function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false,galleries=false,streets}){
  const metres=[0]
  for(let i=1;i<path.length;i++)metres.push(metres[i-1]+dist(path[i-1],path[i]))
+ if(streets)landmarks=landmarks.map(([j,...info])=>[metres[j],...info])
  const total=metres.at(-1)
  s.steer=s.skid=s.yawKick=s.speed=0
  let i=0,place=0,stuck=0
@@ -145,8 +152,9 @@ function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false
    airport:!!airport,parking,evening,galleries,walk,running:false,total,metres:0,elapsed:0,paused:false,error:0,
    get index(){return place},
    get label(){return landmarks[place][1]},
-   get note(){return landmarks[place][2]},
-   get id(){return galleries?'galerias':evening?'noches':airport?'aeroclub':walk?'villas':'costa'},
+   streets:!!streets,waiting:false,
+   get note(){return cruise.waiting?'Esperando al semáforo':landmarks[place][2]},
+   get id(){return streets?streets.id:galleries?'galerias':evening?'noches':airport?'aeroclub':walk?'villas':'costa'},
    pause(){cruise.paused=!cruise.paused},
    cancel(){
      if(s.tour!==cruise)return
@@ -164,15 +172,19 @@ function follow(s,path,landmarks,{walk,airport=false,parking=false,evening=false
      stuck=travelled>cruise.metres+.001?0:stuck+dt
      cruise.metres=Math.max(travelled,cruise.metres)
      cruise.error=Math.max(q.d,cruise.error)
-     const progress=galleries||evening?cruise.metres:p[1]
-     while(place<landmarks.length-1&&((airport||evening||galleries)?progress>=landmarks[place+1][0]:progress<=landmarks[place+1][0]))place++
+     const progress=galleries||evening||streets?cruise.metres:p[1]
+     while(place<landmarks.length-1&&((airport||evening||galleries||streets)?progress>=landmarks[place+1][0]:progress<=landmarks[place+1][0]))place++
+     const limit=streets?streets.speed(s,i):Infinity
+     cruise.waiting=limit<.4
+     if(cruise.waiting){stuck=0;return {brake:true}}
      if(q.d>1.8||stuck>2.8||(!walk&&s.damage>0)){
        cruise.cancel()
        return {brake:true}
      }
      const left=dist(p,path.at(-1))
      if(left<(walk?.5:.33))return {brake:true}
-     if(!walk)return steer(s,path,i,q,Math.min(airport?19:12,Math.sqrt(Math.max(0,left-.21)*6.13)))
+     if(!walk)return steer(s,path,i,q,Math.min(limit,airport?19:12,Math.sqrt(Math.max(0,left-.21)*6.13)))
+     if(streets)return walkInput(s,path,i,q,dt,cruise.running||keys.run)
      if(galleries)return guideGallery(s,path,i,q,cruise,cruise.running||keys.run)
      const aim=ahead(path,i,q,2.1)
      const error=diff(yaw(s.foot,aim),s.angle)-s.steer*.22

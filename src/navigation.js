@@ -3,7 +3,7 @@ import {dist} from './geo.js'
 // Reverse Dijkstra. Compute the normal tree once per destination. A second
 // tree is only needed if the route actually intersects a stranded vehicle.
 function tree(goal,closures){
- const links=new Map(),cost=new Map(),heap=[]
+ const links=new Map(),cost=new Map(),heap=[],access=[]
  function push(n,d,via){
    if(d>=(cost.get(n)??Infinity))return
    cost.set(n,d);links.set(n,via)
@@ -14,7 +14,18 @@ function tree(goal,closures){
  const {e,t}=goal
  if(!closures?.blocked(e,0,t))push(e.from,dist(e.from.p,goal.p),null)
  if(!e.r.one&&!closures?.blocked(e,1,t))push(e.to,dist(e.to.p,goal.p),null)
- while(heap.length){
+ // Settle public routes before extending back into access-only streets.
+ // A delivery inside the zone can still be reached from its entrances.
+ // An origin inside can leave, but cannot create a shortcut for other cars.
+ const arrival=new Set(e.r.local?[e.from,e.to]:[])
+ let publicRoutes
+ while(heap.length||access.length){
+   if(!heap.length){
+     publicRoutes=new Set(cost.keys())
+     for(const [next,d,link] of access)if(!publicRoutes.has(next))push(next,d,link)
+     access.length=0
+     if(!heap.length)break
+   }
    const [n,d]=heap[0],tail=heap.pop()
    if(heap.length){
      let i=0
@@ -29,7 +40,16 @@ function tree(goal,closures){
    if(d===cost.get(n))for(const link of n.incoming){
      const {next,e}=link
      const start=next===e.from?0:1
-     if(!closures?.blocked(e,start,1-start))push(next,d+e.l*(e.r.w<5?1.3:1),link)
+     if(publicRoutes?.has(next)||closures?.blocked(e,start,1-start))continue
+     const distance=d+e.l*(e.r.w<5?1.3:1)
+     if(e.r.local&&!publicRoutes){
+       if(!arrival.has(n)||n.incoming.some(l=>!l.e.r.local)){
+         access.push([next,distance,link])
+         continue
+       }
+       arrival.add(next)
+     }
+     push(next,distance,link)
    }
  }
  return {links,cost}

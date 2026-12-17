@@ -96,7 +96,7 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  assert.deepEqual(inland.town.fixtures,fixtures)
  const bays=map.street.hotels.props.filter(t=>t.kind==='parking')
  const supermarket=v=>bays.some(t=>dist(t.q,v.p)<.02)
- const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.elies||v.ocio||v.patio||v.model===polestar)
+ const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.elies||v.ocio||v.patio||v.viario||v.model===polestar)
  assert.equal(common.filter(v=>v.model===polestar).length,1)
  assert.equal(common.filter(supermarket).length,9)
  assert.equal(common.filter(v=>v.camping).length,10)

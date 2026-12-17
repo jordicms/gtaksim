@@ -1,11 +1,12 @@
-import {clamp,dist,lineX,rect,segment} from './geo.js'
+import {clamp,dist,lineX,move,segment} from './geo.js'
 import {footprint,localPoint} from './ratlla.js'
 import {trafficModel} from './vehicles.js'
 
 // Z decreases towards the Torreón. Positive normal offsets face the sea.
 // Share the joins with the residential strip and the small turning circle.
 export const split=384.8,crossBike=341.5,join=396.6,turn=161.5
-export const centre=[-68.93,151.88]
+export const centre=[-69.17,151.67]
+export const islandRadius=1.09
 const roads=[664892729,441628273,24842276]
 const boardwalk=[24842379,145788274,1149637076,145788275,1585525373,1585525374]
 export const onCorte=(id,a,b)=>roads.includes(id)&&Math.max(a[1],b[1])<=join
@@ -94,7 +95,7 @@ export function cortePlan(map,obstacles=[],parked=[]){
    obstacles.push({p:footprint(p,.26,l)})
  }
  const island=[-197.25,365.5,-.136]
- obstacles.push({p:footprint(island,1.99,.105)},{p:rect(...centre,1.32,1.32)})
+ obstacles.push({p:footprint(island,1.99,.105)},{p:Array.from({length:40},(_,i)=>move(centre,i*Math.PI/20,islandRadius))})
  function pavement(x,z){
    if(!inCorte(x,z))return 0
    const [t,d]=localPoint(at,x,z)

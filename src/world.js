@@ -1,4 +1,10 @@
 import {tideSections} from './strand.js'
+import {publicSurfaces} from './viario/surfaces.js'
+import {markings} from './viario/markings.js'
+import {parkingLines} from './viario/parking.js'
+import {streetFurniture} from './viario/streetView.js'
+import {shoreSurface} from './viario/shore.js'
+import {inA} from './viario/sections.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
@@ -91,7 +97,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
   const dome=sky(scene,rng,map.grid,soil),frond=leaf()
   const obstacles=[...map.buildings,...stalls,{p:rect(.2,8,12.5,13)}]
-  const {town,pass}=map.street||map.inland||{}
+  const {town,pass,viario}=map.street||map.inland||{}
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
@@ -200,7 +206,9 @@ export function buildWorld(scene,map,height,props,options={}){
     const kind=town&&(pavedLane(road)?'shared':streetType(road)||(stone?'shared':undefined))
     const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
-      const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
+      const remainder=viario?.overrides.get(road.id)?.[i]
+      if(remainder===null)continue
+      const a=remainder?.[0]??p[i-1],b=remainder?.[1]??p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
       if(!l)continue
       if(pass?.covers(road,i))continue
       if(kind){
@@ -317,6 +325,7 @@ export function buildWorld(scene,map,height,props,options={}){
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
   for(const [x,z,a,w]of map.crossings||[]){
+    if(viario?.repainted.has(x+','+z))continue
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
@@ -335,6 +344,15 @@ export function buildWorld(scene,map,height,props,options={}){
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
   if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
+  let localSignals
+  if(viario){
+    const streetView={...shoreView,viario,gravel,batch}
+    publicSurfaces(streetView)
+    markings(streetView)
+    parkingLines(streetView)
+    shoreSurface(streetView)
+    localSignals=streetFurniture(streetView)
+  }
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})
   heliopolis(shoreView)
@@ -446,15 +464,23 @@ export function buildWorld(scene,map,height,props,options={}){
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
         if(inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||mapIndex(x,z,.15))continue
-        add(tube,'#374857',x,2.62,z,.072,5.24,.072)
-        add(tube,'#29363c',x,.46,z,.132,1.08,.132)
-        add(tube,'#434947',x,5.18,z,.27,.11,.27)
-        add(cone,'#29363c',x,5.77,z,.48,.29,.48)
-        lights.push([x,height(x,z)+5.41,z])
+        const replaced=viario?.runs.has(r.id)&&inA(x,z)
+        if(!replaced){
+          add(tube,'#374857',x,2.62,z,.072,5.24,.072)
+          add(tube,'#29363c',x,.46,z,.132,1.08,.132)
+          add(tube,'#434947',x,5.18,z,.27,.11,.27)
+          add(cone,'#29363c',x,5.77,z,.48,.29,.48)
+          lights.push([x,height(x,z)+5.41,z])
+        }
         if(rng()<.44&&!main.includes(r)){
           const tx=x+(b[0]-a[0])*2.4/l,tz=z+(b[1]-a[1])*2.4/l
           if(!mapIndex(tx,tz,1)&&!poolAt(tx,tz,.56)&&!storefrontView(tx,tz,1.36)){
-            if(tx< -595&&tx> -1440&&tz> -720&&tz<260)add(props.Olivo,0xffffff,tx,-.16,tz,1.18,1.42,1.18,rng()*6)
+            // Advance the same seed even when a surveyed row replaces
+            // this lamp and tree. Keep the rest of the city stable.
+            if(tx< -595&&tx> -1440&&tz> -720&&tz<260){
+              const yaw=rng()*6
+              if(!replaced)add(props.Olivo,0xffffff,tx,-.16,tz,1.18,1.42,1.18,yaw)
+            }else if(replaced){rng();rng();rng()}
             else pine(tx,tz,5+rng()*3)
           }
         }
@@ -470,7 +496,8 @@ export function buildWorld(scene,map,height,props,options={}){
   scene.add(bulbs)
   flat.flush(scene)
   promenade.flush();batch.flush()
-  const signals=map.street?()=>{}:plazas(scene,map,height,props,materials)
+  const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
+  const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
   return {horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

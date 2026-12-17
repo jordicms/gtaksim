@@ -257,7 +257,11 @@ export function townPlan(map,obstacles,parked,height){
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
      function add(type,t,margin,gap){
-       const p=pos(t,k*(edge+margin))
+       const bayNorth=r.id===97410879&&k<0&&pos(t,0)[1]<-291.4?2.06:0
+       // Keep the Femavi arrival clear of the relocated tree pit.
+       if(bayNorth&&type==='tree'&&Math.abs(pos(t,0)[1]+305.82)<.5)t-=1.46
+       if(bayNorth&&type==='lamp'&&Math.abs(pos(t,0)[1]+344.97)<.65)t+=2.09
+       const p=pos(t,k*(edge+margin+bayNorth))
        // The next two corners already have the trees of Castelló.
        // At the southern end of Bodolz the illustrated row finishes
        // before the bend by the distillery.

@@ -1,4 +1,6 @@
 import {axis,walking} from './motion.js'
+import {signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
+import {inA} from './viario/sections.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
@@ -47,6 +49,7 @@ export function rhythm(m){
 }
 const cell=(x,z)=>Math.floor(x/50)+10000*Math.floor(z/50)
 export function network(map,blocked,roadAt){
+ const viario=(map.street||map.inland)?.viario
  const vertices=new Map(),edges=[],grid=new Map()
  function node(p){
   const k=p.join(',')
@@ -54,19 +57,22 @@ export function network(map,blocked,roadAt){
   return vertices.get(k)
  }
  for(const r of map.roads)if(!r.walk){
-  for(let i=1;i<r.p.length;i++){
-   const a=r.p[i-1],b=r.p[i],l=dist(a,b)
+  if(viario&&r.id===24019596)continue
+  const path=viario?.paths.get(r.id)??r.p
+  for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i],l=dist(a,b)
    if(l<.05)continue
    let from=node(a)
    const steps=Math.ceil(l/18)
    for(let j=1;j<=steps;j++){
     const to=node(j===steps?b:a.map((x,k)=>x+(b[k]-x)*j/steps))
     if(r.coastal||inside(from.p,2)&&inside(to.p,2)){
-     const e={from,to,r,l:l/steps},key=cell(...from.p)
+     const road=viario?.road(r,from.p,to.p)??r
+     const e={from,to,r:road,l:l/steps},key=cell(...from.p)
      if(!grid.has(key))grid.set(key,[])
      grid.get(key).push(e);edges.push(e)
      from.links.push({next:to,e});to.incoming.push({next:from,e})
-     if(!r.one){to.links.push({next:from,e});from.incoming.push({next:to,e})}
+     if(!road.one){to.links.push({next:from,e});from.incoming.push({next:to,e})}
     }
     from=to
    }
@@ -134,6 +140,7 @@ export const jobs=[
 ]
 export function simulation(map,notify=()=>{},records={},garage={}){
  const street=map.street,inland=street||map.inland
+ const viario=inland?.viario
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
@@ -248,7 +255,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.hint=null;s.goal=goal;s.hold=0;s.diversions.detour=null
   if(goal&&!guide){
     guide=net.gps(goal,s.diversions,path=>{
-      const route=bends(farcha(path),s.vehicle,safe)
+      const route=bends(farcha(viario?laneGuide(viario.runs,path):path),s.vehicle,safe)
       return s.rhythm?.school&&!s.foot?schoolRoute(route,schools,s.vehicle,safe):route
     })
   }
@@ -277,7 +284,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   // The park's access lane is mapped southbound. Start towards the
   // north exit for the station, on the right of that two-way lane.
   if((i===9||i===7&&parkGate&&!pt.e.r.one)&&cos(a)<0)a+=PI
-  let p=move(pt.p,a,0,centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
+  let p=move(pt.p,a,0,pt.e.r.via?lane(pt.e):centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null
   refresh=0;s.steer=0;s.angle=a;s.parkAngle=a;s.car=p;s.foot=null;s.speed=0;s.traffic=[];s.people=[];s.rhythm=rhythm(s.time)
@@ -553,7 +560,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.hold>(step[2]?0:.65))advanceJob()
  }
  function drive(dt,keys){
-  const p=player(),onRoad=s.near.d<s.near.e.r.w*.5+1
+  const p=player(),onRoad=s.near.d<s.near.e.r.w*.5+(s.near.e.r.via?0:1)
   if(s.foot){
    s.speed=walking(s,keys,dt)
    const q=move(p,s.facing??s.angle,s.speed*dt)
@@ -615,7 +622,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    s.skid=s.yawKick=s.speed=0
   }else{s.car=q;s.angle=a}
  }
- function lane(e){
+ function lane(e,from=e.from,seed){
+   if(e.r.via)return runningLane(e,from,seed)
    // The southbound arm at Farcha joins the right lane of the avenue.
    // Aiming at the middle of the fork traps both streams nose to nose.
    if(e.r.id===378023310)return 1.16
@@ -643,21 +651,27 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return e.r.w/2+bay+(promenade?1.69:.92)
  }
  function spawn(near,foot=false){
+  if(foot&&viario&&inA(...player())){
+    const w=walker(viario.walks,player(),rng,safe)
+    if(w&&!s.people.some(o=>dist(o.p,w.p)<2))s.people.push(w)
+    return
+  }
   const e=near[Math.floor(rng()*near.length)]
-  if(!e||!foot&&e.r.coastal&&dist(e.to.p,gate)<68||!foot&&(e.turnout||onCircle(e.r.id)))return
+  if(!e||!foot&&e.r.coastal&&dist(e.to.p,gate)<68||!foot&&(e.turnout||e.r.local||onCircle(e.r.id)))return
   // A single public turning head serves the entire new road. When a GPS
   // route is active, populate its returning lane and keep the last spaces
   // available for the arriving driver instead of spawning a standing queue.
   const inbound=!foot&&e.r.coastal&&s.goal?.airfield
   const flip=inbound||!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
-  const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e)
+  const intended=!foot&&e.r.via?.kind==='gran'?rng():undefined
+  const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e,from,intended)
   let p=move(from.p,a,rng()*e.l,offset)
   if(!foot&&s.rhythm.school)p=schoolLine(p,schools,e.r)
   if(dist(p,player())<(foot?10:34)||!foot&&dist(p,s.car)<17+Math.abs(s.speed)*.93||!safe(p,foot?.3:1))return
   const group=foot?s.people:s.traffic
   if(!foot&&(from.junction&&dist(p,from.p)<6.6||to.junction&&dist(p,to.p)<6.6))return
   if(group.some(v=>dist(p,v.p)<(foot?2:e.r.coastal?31:8)))return
-  group.push({p,a,from,to,e,offset,seed:rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
+  group.push({p,a,from,to,e,offset,seed:intended??rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
  function population(dt){
   const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
@@ -693,7 +707,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       const d=dx*cos(axis)+dz*sin(axis),error=dz*cos(axis)-dx*sin(axis)
       const q=move(w.p,axis,clamp(error,-dt,dt),dir*dt*1.35)
       const entering=mark.coast?dir>0?d<(mark.enter??-4.45):d>(mark.leave??4.8):Math.abs(d)>5.85&&d*dir<0
-      if(dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
+      if(entering&&mark.signal&&!canCross(mark.signal,s.t)||mark.viario&&!safe(q,.29)||
+         dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue
       }
       w.v=1.35;w.travelled+=dt*w.v;w.p=q
@@ -708,18 +723,20 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
+  if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.stops,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(!walk&&v.backing&&(v.slide||v.damage>=1||v.reroute))v.backing=null
    if(walk?react(v,s,dt,safe):glide(v,dt,drivingSpace))continue
+   if(walk&&v.line){followWalk(v,safe,dt);continue}
    if(!walk&&!s.lab&&giveWay(v,s,dt,walkers))continue
    if(v.reroute){
      v.reroute=false;v.pass=v.diversion=null;v.blink=0
      const {e,yaw:a}=net.snap(v.p)
      const flip=!e.r.one&&cos(v.a-a)<0
-     v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e)
+     v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e,v.from,v.seed)
    }
    const schoolLane=!walk&&r.school
    let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
@@ -735,11 +752,12 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       if(exit)choices=[exit]
     }
     if(!choices.length)choices=v.to.links
+    if(!walk&&viario)choices=committedExit(v,choices.filter(l=>!l.e.r.local))
     if(!choices.length){v.p=[9999,9999];continue}
     const choose=(list,rand)=>exitLink(v,list,s.traffic,rand,obstacles)
     const l=walk?choices[Math.floor(rng()*choices.length)]:s.diversions.choice(v,choices,rng,choose)
     if(v.claim?.node===v.to)v.claim.passed=true
-    v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e)
+    v.from=v.to;v.to=l.next;v.e=l.e;v.offset=walk?sidewalk(v.e,v.from):lane(v.e,v.from,v.seed)
     aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
     if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    }
@@ -774,7 +792,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
     if(climb&&v.e?.r.kind==='service')speed=Math.min(speed,4.25+v.seed*1.5)
     remaining=street?street.yieldDistance(v,walkers):Math.min(stopDistance(lights,v,s.t),inland?.yieldDistance?.(v,walkers)??Infinity)
-    remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity)
+    remaining=Math.min(remaining,v.stopAt??Infinity,v.waitForGap??Infinity,v.lightStop??Infinity)
     if(v.pass)speed=Math.min(speed,5.6)
     if(v.e?.r.id===169409378)speed=Math.min(speed,4.4)
     speed=Math.min(speed,Math.sqrt(9*remaining))
@@ -823,7 +841,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   if(s.tour)keys=s.tour.input(dt,keys)
-  const clock=s.tour?s.tour.paused?0:(s.tour.evening||s.tour.galleries)?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
+  const clock=s.tour?s.tour.paused?0:(s.tour.evening||s.tour.galleries||s.tour.streets)?.24:.8:s.job<0?1.6:s.job===1?40/(s.goldRun?jobs[1].gold:jobs[1].time):.32
   s.t+=dt;s.time=(s.time+dt*clock)%10080;s.rhythm=rhythm(s.time);s.crash=Math.max(0,s.crash-dt*3)
   if(s.foot&&keys.lookX&&!s.tour)s.angle+=keys.lookX*dt
   if(s.room)return s.culture.tick(dt,keys)
@@ -846,7 +864,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
  Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[])].map((mark,i)=>{
+ s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...(inland?.viario?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}

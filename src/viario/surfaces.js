@@ -1,0 +1,153 @@
+import {clamp,move} from '../geo.js'
+import {bike,edge,opening,outer,rise,tiled} from './curbs.js'
+import {stationSquare} from './station.js'
+import {cornerSurfaces} from './junctions.js'
+
+// Keep junctions, changes in section and both edges of each ramp as
+// explicit vertices. Do not interpolate a vertical kerb across a driveway.
+function breaks(r){
+ const cuts=[...r.stations]
+ for(const {lo,hi} of r.openings)cuts.push(lo-.7,lo,hi,hi+.7)
+ for(const {lo,hi} of r.bays)cuts.push(lo-.78,lo,hi,hi+.78)
+ for(const {s,width} of r.cuts)for(const k of [-1,1])cuts.push(s+k*width/2,s+k*(width/2+.88))
+ if(r.id===467794289)cuts.push(12,31)
+ if(r.kind==='corte')cuts.push(59.67)
+ if(r.kind==='head')cuts.push(8,26,31.5,37)
+ if(r.kind==='moll')cuts.push(4,17,r.length-15)
+ for(let s=2.8;s<r.length;s+=2.8)cuts.push(s)
+ return [...new Set(cuts.filter(s=>s>=0&&s<=r.length))].sort((a,b)=>a-b)
+}
+
+export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}){
+ const ground=([x,z],h)=>[x,height(x,z)+h,z]
+ const dot=(layer,p,r,y,color,n=12)=>{
+   const at=i=>ground(move(p,i*2*Math.PI/n,r),y)
+   for(let j=0;j<n;j++)layer.tri(ground(p,y),at(j),at(j+1),color)
+ }
+ for(const r of viario.runs.values()){
+   const {w,at,kind,length}=r,half=w/2,steps=breaks(r)
+   const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
+   const lane=shared?paving:kind==='concrete'?gravel:asphalt
+   const color=shared?'#bbbec2':kind==='concrete'?'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
+   const tile=old?'#f4e3cd':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
+     high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6'
+   const q=(s,d,y)=>ground(at(s,d),y)
+   const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
+   if(kind==='head'){
+     // The circular apron is part of the street, clear of the last
+     // parallel bay. Keep the kerb open over the whole lane mouth.
+     const {centre,angle,inner,outer,first,last}=r.apron
+     const arc=(i,d,h)=>ground(move(centre,angle+i*Math.PI/24,d),h)
+     dot(asphalt,centre,inner,.005,'#ffffff',48)
+     for(let j=first;j<last;j++){
+       const band=(d,e,f,g,c)=>paving.quad(arc(j,d,f),arc(j+1,d,f),arc(j+1,e,g),arc(j,e,g),c)
+       band(inner,inner,.005,.111,'#989894')
+       band(inner,outer,.111,.111,tile)
+     }
+   }
+   if(kind==='alameda'){
+     // No street runs through the four dark spheres at the Corte end.
+     const end=length-3.85
+     for(let a=5.22;a<end;a+=3.8){
+       const b=Math.min(a+3.8,end)
+       band(paving,a,b,-half,half,.047,'#fbf8f1')
+       band(paving,a,Math.max(a,b-.39),-2.65,2.65,.059,'#bfc4ca')
+       band(paving,a,b,-.13,.13,.066,'#9b9d98')
+       if(b-a<1)continue
+       for(const k of [-1,1])band(paving,a,b,k*3.58,k*3.81,.06,'#b5b6b0')
+       band(paint,a+.35,a+.91,-.165,.165,.075,'#424b4c')
+       for(let j=0;j<7;j++)band(paint,a+.381+j*.077,a+.402+j*.077,-.16,.16,.079,'#94958c')
+     }
+     continue
+   }
+   for(let i=1;i<steps.length;i++){
+     const a=steps[i-1],b=steps[i],m=(a+b)/2
+     if(b-a<.0005)continue
+     const floor=shared?.018:kind==='concrete'?.016:.006
+     band(lane,a,b,-half,half,floor,color)
+     for(const k of [-1,1]){
+       const outside=outer(r,m,k)
+       if(!outside)continue
+       const x=edge(r,a,k),z=edge(r,b,k),d=edge(r,m,k),cycle=bike(r,m,k)
+       const open=opening(r,m,k)
+       if(open){
+         // A recessed base under the mouth fills the strips between the
+         // through street and the slightly oblique branch.
+         band(paving,a,b,k*half,k*outside,-.043,tile)
+         if(!cycle||kind==='corte'||m<5||high&&m<11||kind==='low'&&m>length-10)continue
+       }
+       if(cycle){
+         const top=s=>high?Math.min(.075,rise(r,s,k)):.009
+         const g=(s,v,h=0)=>q(s,k*v,top(s)+h)
+         if(high){
+           paving.quad(g(a,half),g(b,half),g(b,d),g(a,d),'#b89475')
+           paving.quad(q(a,k*half,.002),q(b,k*half,.002),g(b,half),g(a,half),'#82847f')
+           if(!open&&!r.cuts.some(c=>Math.abs(m-c.s)<c.width/2+.1)){
+             // Low grey separating strip along the tiled cycle track.
+             paving.quad(g(a,half),g(b,half),g(b,half+.15,.06),g(a,half+.15,.06),'#818886')
+             paving.quad(g(a,half+.15,.06),g(b,half+.15,.06),g(b,half+.24),g(a,half+.24),'#c4c7c1')
+           }
+         }else asphalt.quad(g(a,half),g(b,half),g(b,d),g(a,d),kind==='corte'?'#d48574':'#f4f3f0')
+       }else if(d>half+.001){
+         asphalt.quad(q(a,k*half,.006),q(b,k*half,.006),q(b,k*z,.006),q(a,k*x,.006),
+           gran&&r.id===467794289&&m<31?'#ffffff':'#e0dfd9',1,.15,.41)
+       }
+       if(open)continue
+       const h=rise(r,a,k),j=rise(r,b,k)
+       // The kerb face is a real vertical surface. Its top follows the ramp.
+       const walk=(l,u,c,lift=0,layer=paving)=>{
+         const inner=(s,e,y,f)=>q(s,k*(e+(outer(r,s,k)-e)*f),y+lift)
+         layer.quad(inner(a,x,h,l),inner(b,z,j,l),inner(b,z,j,u),inner(a,x,h,u),c)
+       }
+       if(!shared){
+         paving.quad(q(a,k*x,.002),q(b,k*z,.002),q(b,k*z,j),q(a,k*x,h),'#8f918c')
+         walk(0,1,tile)
+         const lip=Math.min(.59,.157/(outside-d))
+         walk(0,lip,'#f3f0de',.008)
+         if(kind==='corte')walk(.45,.65,'#bf7667',.009)
+         if(old){
+           walk(.12,.2,'#ac6b5c',.01)
+           walk(.72,.8,'#ac6b5c',.01)
+         }
+         if(r.marks.some(c=>Math.abs(m-c.s)<=1.63)&&!old)
+           walk(lip,Math.max(.5,lip+.1),gran||cycle||kind==='corte'?'#c76958':'#c3b598',.01)
+       }else{
+         walk(0,1,tile)
+         walk(0,.1,'#faf1dc',.008)
+       }
+     }
+   }
+   if(old||shared){
+     for(let s=1.6;s<length-.36;s+=old?4.22:3.58)for(const k of [-1,1]){
+       if(opening(r,s,k)||rise(r,s,k)<.103&&!shared)continue
+       const d=edge(r,s,k),outside=k<0?r.left:r.right
+       if(Math.abs(d-edge(r,s+.22,k))>.02)continue
+       const h=rise(r,s,k)
+       band(paving,s,s+.21,k*d,k*outside,h+.014,old?'#be7a64':'#ca9382')
+       if(old&&s<length-2.15&&rise(r,s+1.98,k)>.103&&!opening(r,s+1.98,k)){
+         const p=at(s+1.98,k*(edge(r,s+1.98,k)+outside)*.5)
+         dot(paving,p,.57,h+.013,'#c27b68')
+         dot(paving,p,.397,h+.02,'#f4e3cb')
+       }
+     }
+   }
+ }
+ stationSquare({viario,asphalt,paving,paint,gravel,height,strip})
+ cornerSurfaces({viario,paving,asphalt,height})
+ // The three refuges are separated by the actual crossing, not one
+ // raised wedge across the pedestrian path.
+ const west=viario.runs.get(24806992),east=viario.runs.get(223025593)
+ if(west&&east){
+   const centre=(z,r,k)=>r.at(r.chain(z),k)
+   for(let z=-68;z<0;z+=1){
+     const u=clamp((-z-61)/7,0,1),v=clamp((-z-60)/7,0,1)
+     const left=centre(z,west,-3.62*(1-u)),right=centre(z,east,-3.62*(1-u))
+     const before=centre(z+1,west,-3.62*(1-v)),after=centre(z+1,east,-3.62*(1-v))
+     paving.quad(...[left,right,after,before].map(p=>ground(p,.016)),'#abaea3')
+   }
+   for(const m of west.marks){
+     const end=d=>move(m.p,m.a,0,d)
+     strip(asphalt,end(m.enter),end(m.leave),4.59,0,.022,'#f9f8f6')
+   }
+ }
+}

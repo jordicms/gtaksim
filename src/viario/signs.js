@@ -1,0 +1,123 @@
+import * as T from 'three'
+import {Surface,texture} from '../art.js'
+import {move} from '../geo.js'
+import {phase} from './traffic.js'
+
+const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle']
+const white='#fffdf1',red='#c72327',blue='#14569a'
+function drawSigns(c){
+ function disk(r,ink){
+   c.fillStyle=ink;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill()
+ }
+ function polygon(n,r,ink,start){
+   c.beginPath()
+   for(let i=0;i<n;i++)c.lineTo(r*Math.cos(start+i*2*Math.PI/n),r*Math.sin(start+i*2*Math.PI/n))
+   c.closePath();c.fillStyle=ink;c.fill()
+ }
+ function rect(x,y,w,h,ink){c.fillStyle=ink;c.fillRect(x,y,w,h)}
+ function caption(t,size,y,ink){
+   c.font='900 '+size+'px Arial';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
+   c.fillText(t,0,y,186)
+ }
+ for(let i=0;i<faces.length+4;i++){
+   c.save();c.translate(i%4*256+128,Math.floor(i/4)*256+128)
+   const f=faces[i]
+   if(!f){
+     const back='#a6aeaf'
+     if(i===12)disk(116,back)
+     if(i===13)polygon(8,124,back,Math.PI/8)
+     if(i===14)rect(-115,-115,230,230,back)
+     if(i===15)polygon(3,120,back,Math.PI/2)
+   }else if(f==='stop'){
+     polygon(8,124,white,Math.PI/8);polygon(8,115,red,Math.PI/8);caption('STOP',81,4,white)
+   }else if(f==='triangle'){
+     polygon(3,120,red,Math.PI/2);polygon(3,87,white,Math.PI/2)
+   }else if(['access','slow','closed'].includes(f)){
+     disk(116,white);disk(111,red)
+     if(f==='closed')rect(-83,-19,166,38,white)
+     else disk(86,white)
+     if(f==='slow')caption('20',107,6,'#1d282c')
+   }else if(f==='left'){
+     disk(116,white);disk(110,blue)
+     rect(-61,-12,138,24,white)
+     c.beginPath();c.moveTo(-83,0);c.lineTo(-24,-51);c.lineTo(-24,51);c.fill()
+   }else if(f==='round'){
+     disk(116,white);disk(110,blue)
+     for(let j=0;j<3;j++){
+       c.beginPath();c.arc(0,0,66,-2.14,-1.01);c.lineWidth=16;c.strokeStyle=white;c.stroke()
+       c.save();c.translate(-32,-58);c.rotate(-.43);polygon(3,24,white,Math.PI);c.restore()
+       c.rotate(2*Math.PI/3)
+     }
+   }else{
+     rect(-115,-115,230,230,white);rect(-107,-107,214,214,blue)
+     if(f==='parking')caption('P',174,9,white)
+     if(f==='end'){rect(-19,-34,38,113,white);rect(-69,-64,138,52,white);rect(-62,-57,124,37,red)}
+     if(f==='bus'){
+       rect(-88,-91,176,132,white);rect(-54,-75,108,93,'#142d3c')
+       rect(-45,-60,90,42,white)
+       for(const x of [-43,28]){rect(x,16,15,12,'#142d3c');rect(x,-7,14,9,white)}
+       caption('BUS',51,75,white)
+     }
+     if(f==='centre'){
+       rect(-104,-63,208,167,'#ecdfba')
+       caption('Benicàssim',35,-85,white)
+       rect(65,-59,32,158,'#6eb6ce')
+       for(let j=0;j<7;j++)rect(-96,-43+j*20,j===3?161:65,5,white)
+       for(let j=0;j<4;j++)rect(-86+j*18,-56,6,150,white)
+       rect(-66,-20,11,11,red)
+     }
+     if(f==='cross'){
+       c.fillStyle=white;c.beginPath();c.moveTo(0,-95);c.lineTo(99,80);c.lineTo(-99,80);c.fill()
+       for(let j=-2;j<=2;j++)rect(j*28-9,58,18,11,'#172a36')
+       const ink='#172a36'
+       c.save();c.translate(1,-37);disk(12,ink);c.restore()
+       c.strokeStyle=ink;c.lineWidth=13;c.lineCap='round'
+       c.beginPath();c.moveTo(0,-18);c.lineTo(-6,13);c.lineTo(-29,46)
+       c.moveTo(-6,13);c.lineTo(23,46);c.moveTo(-32,8);c.lineTo(0,-16);c.lineTo(28,8);c.stroke()
+     }
+   }
+   c.restore()
+ }
+}
+
+// A single atlas for the entire lot. Reverse faces show the backplate,
+// so a prohibition cannot be read from the permitted direction.
+export function signFaces(scene){
+ const panel=new Surface(),bulbs=[]
+ function face(p,a,y,w,h,kind){
+   const id=faces.indexOf(kind)
+   if(id<0)throw Error('Missing road sign '+kind)
+   const back=kind==='stop'?13:kind==='triangle'?15:['access','closed','slow','round','left'].includes(kind)?12:14
+   for(const k of [1,-1]){
+     const index=k===1?id:back,u=index%4/4,v=1-Math.floor(index/4)/4
+     function point(side,height){
+       const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
+       return [x,y+height*h/2,z]
+     }
+     const bl=point(-1,-1),br=point(1,-1),tl=point(-1,1),tr=point(1,1)
+     const uv=(x,y)=>[u+x*.25,v-y*.25]
+     panel.tri(bl,br,tr,white,[uv(0,1),uv(1,1),uv(1,0)])
+     panel.tri(bl,tr,tl,white,[uv(0,1),uv(1,0),uv(0,0)])
+   }
+ }
+ function finish(){
+   if(panel.p.length){
+     const m=panel.flush(scene,texture(drawSigns,1024),false)
+     m.material.side=T.FrontSide;m.material.alphaTest=.5
+   }
+   if(!bulbs.length)return ()=>{}
+   const lamps=new T.InstancedMesh(new T.CircleGeometry(.107,12),new T.MeshBasicMaterial(),bulbs.length)
+   bulbs.forEach(({p,a,y},i)=>lamps.setMatrixAt(i,new T.Matrix4().makeRotationY(-a).setPosition(p[0],y,p[1])))
+   scene.add(lamps)
+   const shades={green:'#2aff8b',amber:'#ffb42c',red:'#ff342c',off:'#293737'}
+   let previous
+   return t=>{
+     const state=phase('avenue',t)+phase('torre',t)
+     if(state===previous)return
+     previous=state
+     bulbs.forEach(({group,color},i)=>lamps.setColorAt(i,new T.Color(shades[phase(group,t)===color?color:'off'])))
+     lamps.instanceColor.needsUpdate=true
+   }
+ }
+ return {face,bulbs,finish}
+}

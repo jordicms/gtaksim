@@ -646,7 +646,7 @@ function loop(ms){
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),input)
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
-     const scenic=s.tour?.walk&&!s.tour.airport&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
+     const scenic=s.tour?.walk&&!s.tour.airport&&!s.tour.streets&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
      const target=!scenic?0:glance?glance(s.tour,s.foot,s.angle):scenicAngle(s.foot,s.angle)
      const damping=Math.exp(-dt*(scenic?3.8:3))
      orbit=scenic?target+diff(orbit,target)*damping:orbit*damping
@@ -761,6 +761,7 @@ async function boot(){
  else if(params.get('suceso')==='averia')streetEvent()
  else if(params.get('suceso')==='desvio')diversionEvent()
  else if(params.get('ruta')==='noches')tours.terraces()
+ else if(['centro-mar','corte-estacio'].includes(params.get('ruta')))tours.streets(params.get('ruta')==='centro-mar')
  else if(params.get('ruta')==='galerias')tours.galleries()
  else if(params.get('ruta')==='aeroclub')tours.begin(false,false,true)
  else if(['costa','villas'].includes(params.get('ruta')))tours.begin(params.get('ruta')==='villas')

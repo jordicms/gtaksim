@@ -43,7 +43,7 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene){
  const trees=woodland(terrainFog,props)
- const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks}=map.street||map.inland||{}
+ const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks,viario}=map.street||map.inland||{}
  const manual=protectedLand(map)
  const {floor,edges}=privatePools(map)
  const painters=painterGates(map),painted=buildingIndex(painters.obstacles)
@@ -249,6 +249,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }
   }
   for(const [k,[x,z]]of cell.features){
+   if(viario&&(k==='traffic_signals'||k==='bus_stop')&&viario.sites.some(t=>
+     (t.kind==='signal'||t.detail==='bus')&&Math.abs(t.p[0]-x)<10&&Math.abs(t.p[1]-z)<10))continue
    const y=height(x,z)
    if(manual(x,z)||setbacks?.reserved(x,z,.427)||solid(x,z,.12)||roadAt(x,z,-.57))continue
    const rod=(c,h,w)=>b.add(tube,c,x,y+h*.5,z,w,h,w)
