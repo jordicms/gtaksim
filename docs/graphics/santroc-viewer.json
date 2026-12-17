@@ -1,0 +1,29 @@
+{
+  "city": "6b81a997c784ad0f59bee3947e063b76b0099547",
+  "candidate": "15884a67d9b35e9bb5303b6cd7785d812650fc2a",
+  "browser": "159.0.8154.107",
+  "pairs": 72,
+  "requests": [],
+  "screens": [
+    {
+      "width": 844,
+      "height": 390,
+      "wide": 844,
+      "figureWidth": 539
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "wide": 390,
+      "figureWidth": 367
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "wide": 320,
+      "figureWidth": 301
+    }
+  ],
+  "opened": "botavara",
+  "seconds": 10.511
+}

@@ -1,14 +1,17 @@
 # Brisa · Evolución gráfica
 
-La versión para probar es `7754953` de `prueba/brisa-candidata`. Combina la [ciudad con patios y piscinas](docs/graphics/city-base.json) de `main@fc8920e` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en la rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
+La versión para probar es `15884a6` de `prueba/brisa-candidata`. Combina la [ciudad con los jardines de Sant Roc](docs/graphics/city-base.json) de `main@6b81a99` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en la rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
+
+**Revisión cerrada el 17 de diciembre de 2026.** La candidata queda a la espera de valoración visual. El mapa avanzó a `7e3596f` durante las comprobaciones. Los últimos cambios de galerías y terrazas de esa revisión quedan fuera de esta entrega. Las secciones 25 y 26 identifican las pruebas de la versión jugable. Las cifras de otras versiones se conservan como antecedentes.
 
 ## Probar la candidata
 
-- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 32 vistas en Alta y las mismas 32 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
+- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 36 vistas en Alta y las mismas 36 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
 - Abre `Brisa-Candidata.html` para jugar sin red. Pulsa **Y** durante la partida o usa **Pausa → Ajustes → Gráficos** para recuperar el dibujo anterior. Cambia la calidad de forma independiente. La hora y el tráfico siguen avanzando durante la partida.
 - Desde el código, ejecuta `npm run candidata` y `npm run candidata:web`. Prueba [Els Terrers](http://127.0.0.1:5239/?vista=botavara) a pie, [Heliòpolis](http://127.0.0.1:5239/?vista=heliopolis) en coche y [las tejas de Vicent](http://127.0.0.1:5239/?vista=las-tejas-de-vicent) desde arriba. En [el Desert](http://127.0.0.1:5239/?vista=horquilla) conviene comparar los pinos y el arcén.
 - Para comprobar los patios, visita [Remolins](http://127.0.0.1:5239/?vista=la-piscina-de-remolins) y [les Agulles](http://127.0.0.1:5239/?vista=la-sombrilla-de-les-agulles). Puedes [iniciar la ruta guiada](http://127.0.0.1:5239/?ruta=costa&coche=serra&fisica=rapier) o [ir al aeroclub](http://127.0.0.1:5239/?ruta=aeroclub).
-- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y 21 recogen las pruebas sobre la versión de las cubiertas. La sección 22 y siguientes corresponden a la candidata actual.
+- En [el paso de Sant Roc](http://127.0.0.1:5239/?vista=el-paso-de-sant-roc), avanza recto desde la acera opuesta hacia el porche. En [las flores](http://127.0.0.1:5239/?vista=las-flores-de-sant-roc) y [los cinco jardines](http://127.0.0.1:5239/?vista=los-cinco-jardines) se ven las celosías. La vista elevada de [Andròmeda](http://127.0.0.1:5239/?vista=los-setos-de-andromeda) sirve para comprobar las divisiones entre patios.
+- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y 21 recogen las pruebas sobre la versión de las cubiertas y las secciones 22 a 24, las de patios y piscinas. La sección 25 y siguientes corresponden a la candidata de Sant Roc.
 
 La [arquitectura y el protocolo de medición](GRAPHICS_ARCHITECTURE.md) detallan cómo reproducir la comparación. Las secciones iniciales conservan los resultados históricos desde `main@eba9f1c`.
 
@@ -336,7 +339,7 @@ Al recuperar los gráficos anteriores coinciden las 64 cámaras, poses, resoluci
 | [Candidata en Actual](docs/graphics/rc-actual.json) | Alta | 0 de 32 | 0,00544 | 10 |
 | Candidata en Actual | Eco | 29 de 32 | 0,00217 | 2 |
 
-En la compilación normal solo difieren píxeles de la vista de vuelo. Con **Actual** las extensiones del material siguen compiladas y quedan inactivas. Es una restitución visual muy próxima. Para reproducir la imagen de referencia se usa la compilación limpia identificada en [city-base.json](docs/graphics/city-base.json).
+En la compilación normal solo difieren píxeles de la vista de vuelo. Con **Actual** las extensiones del material siguen compiladas y quedan inactivas. Es una restitución visual muy próxima. Para reproducir la imagen de referencia se usa la [compilación limpia de los patios](docs/graphics/rc-base.json).
 
 En [las pruebas de integración](docs/graphics/rc-checks.json) se verifican los hashes de las ediciones y la cartografía. Pasaron 620 de 620 pruebas. `scripts/medir.mjs`, `src/instances.js` y `src/forest.js` coinciden byte a byte con la ciudad. En `src/stream.js` solo difieren dos líneas para el perfil opcional. Al mover la cámara de 0 a 40 m y volver, el bosque alterna el ejemplar cercano y su sustituto lejano. La prueba comprueba que al permutar `pairInstances` no hereda un fundido del árbol anterior. Se mantiene la actualización de los cerramientos.
 
@@ -388,6 +391,85 @@ En Alta las sesiones de la propia ciudad oscilaron entre 33,55 y 45,85 FPS. La p
 En Heliòpolis los FPS de Alta pasaron de 30,83 a 33,60 al combinar los dos órdenes, pero el p99 pasó de 64,60 a 88,10 ms. También hubo un máximo de 129,6 ms en Eco. La horquilla del Desert bajó de 54,92 a 50,53 FPS en Alta. Conviene revisar especialmente estas dos escenas.
 
 Se hicieron [ocho salidas con la tecla W](docs/graphics/rc-drive.json) sobre el HTML autónomo, sin modificar las entradas ni la velocidad de la simulación. Se mantuvo la tecla durante 4400 ms tras calentar el dibujo. En [Sant Tomàs de noche](docs/graphics/views/rc-noche.jpg) y en Heliòpolis todas las salidas alcanzaron 151 km/h. Ningún intervalo superó 50 ms. El peor fue de 33,4 ms en la candidata y de 16,8 ms en la ciudad. El navegador enlazó 13 programas en las salidas nocturnas de la propuesta frente a 6 en la original, y 4 o 5 frente a 1 junto a la playa. El equipo tenía menos carga que en las series largas. Esta comprobación corta no descarta que vuelva a aparecer un tirón.
+
+## 25 · Versión de revisión con Sant Roc
+
+Se fija la candidata `15884a6` sobre el mapa `6b81a99`. El cruce local `6770756` incorporó las medianeras de 2468 parcelas, con 1804 tramos de seto y cinco jardines junto a Sant Roc. Los cambios desde la candidata de los patios son los del mapa, la referencia de compilación y cuatro destinos para las fotos. No se modificaron las posiciones de estos destinos.
+
+![Visor de la candidata de Sant Roc](docs/graphics/views/santroc-visor.jpg)
+
+El [visor autónomo](docs/graphics/santroc-viewer.json) permite revisar 36 vistas en cada calidad. Se decodificaron las 144 fotos sin pedir recursos por red. Se comprobaron los controles, el destino de cada enlace, la apertura de la partida en Els Terrers y la presentación a 320, 390 y 844 píxeles de ancho. Las imágenes del visor se codifican en WebP. Los [recuentos y diferencias](docs/graphics/santroc-pixels.json) se tomaron sobre los fotogramas de origen. Se esperó a que terminaran las transiciones de detalle y se comprobó que la cámara, la posición, el reloj y la resolución coincidían en cada par.
+
+| Vista | Calidad | Llamadas, ciudad → candidata | Triángulos, ciudad → candidata | Cambio de triángulos |
+|---|---|---:|---:|---:|
+| Media de 36 vistas | Alta | 462 → 468 | 1 412 026 → 1 367 633 | −3,14 % |
+| Media de 36 vistas | Eco | 268 → 269 | 834 401 → 827 242 | −0,86 % |
+| Els Terrers | Alta | 282 → 288 | 1 262 154 → 1 118 050 | −11,42 % |
+| Els Terrers | Eco | 113 → 113 | 642 167 → 604 703 | −5,83 % |
+| Heliòpolis | Alta | 774 → 785 | 1 766 456 → 1 540 628 | −12,78 % |
+| Heliòpolis | Eco | 573 → 576 | 940 913 → 948 361 | +0,79 % |
+| Horquilla del Desert | Alta | 309 → 317 | 821 761 → 869 045 | +5,75 % |
+| Horquilla del Desert | Eco | 150 → 150 | 544 191 → 544 191 | 0 % |
+| Las flores de Sant Roc | Alta | 685 → 701 | 1 387 481 → 1 365 693 | −1,57 % |
+| El paso de Sant Roc | Alta | 644 → 656 | 1 293 342 → 1 272 154 | −1,64 % |
+| El paso de Sant Roc | Eco | 400 → 402 | 811 662 → 809 574 | −0,26 % |
+| Los cinco jardines | Alta | 470 → 474 | 1 240 933 → 1 240 989 | +0,005 % |
+| Setos de Andròmeda | Alta | 404 → 408 | 1 128 230 → 1 108 862 | −1,72 % |
+| Vuelo | Alta | 816 → 816 | 1 900 203 → 1 900 203 | 0 % |
+| Vuelo | Eco | 534 → 534 | 996 394 → 996 394 | 0 % |
+
+### Acceso desde la calle
+
+Se abrió el destino del juego **El paso de Sant Roc**. Durante 32 pasos de reloj de 100 ms se mantuvo W en Alta y la palanca izquierda hacia delante en Eco. La única instrumentación de la partida fue una lectura del estado en memoria. En los cuatro [recorridos del portón](docs/graphics/santroc-gate.json), las 32 posiciones coinciden exactamente, el coche permanece en el mismo sitio y se avanzan 12,8 m hacia el porche. Al inicio Alta sustituye 14 setos, 10 olivos, 4 pinos y 4 cipreses. Eco solo cambia dos olivos. En ambos casos se conservan los huecos de la celosía, la piscina y los portones.
+
+![Al cruzar el portón con teclado](docs/graphics/views/santroc-gate.jpg)
+
+También se volvió a probar [el acceso al porche en Eco](docs/graphics/views/santroc-gate-eco.jpg) y la [terraza de Remolins](docs/graphics/views/santroc-remolins.jpg). En [Remolins](docs/graphics/santroc-remolins.json) se conservaron la altura de los ojos, la sombra de los pies y el límite del agua. El paso junto a la sombrilla y las dos tumbonas se comprobó en ambas calidades.
+
+### Compatibilidad y tamaño
+
+En las [comprobaciones de la candidata](docs/graphics/santroc-checks.json) pasaron 632 pruebas de Node, incluidas las de las entradas a los jardines. La comparación con la ciudad limpia conserva `scripts/medir.mjs`, `src/instances.js`, `src/forest.js` y los datos de cartografía, suelos y medianeras. Se conserva el mecanismo `pairInstances` del mapa y se prueba el paso de una misma instancia entre sus dos niveles al moverse y regresar. En `src/stream.js` se mantienen las dos líneas del perfil opcional y la selección por defecto del mapa.
+
+En los 47 estados de `medir` coinciden los resultados al excluir los tiempos de ejecución. Al volver al primer destino se recuperan 119,86 MiB de geometrías e instancias y 41 sectores, con 852 creados y 811 retirados. Eco deja 26 sectores y 109,96 MiB. En los 26 jardines de calle coinciden los recuentos con la referencia, con medias de 330 mallas y 827 690 triángulos en Alta y de 243 y 647 269 en Eco. Estas mediciones en Node se hacen antes de la sustitución en pantalla.
+
+| HTML sin compresión HTTP | Ciudad limpia | Compilación normal de la rama | Candidata |
+|---|---:|---:|---:|
+| Sin red, bytes | 16 267 349 | 16 267 840 | 16 373 251 |
+| Web, bytes | 8 571 858 | 8 572 349 | 8 677 760 |
+
+La candidata añade 105 902 bytes a cada edición. De ellos, 491 corresponden a los puntos de extensión que permanecen en la compilación normal. Se verificaron los hashes de los 440 sectores servidos en la dirección de prueba. El comparador y las fotos están separados del juego. La escena de exposición, el catálogo completo, los originales de Blender y los vehículos de prueba quedan fuera de la partida.
+
+### Vuelta al dibujo original en Sant Roc
+
+Se verificaron los gráficos de reserva en las 72 vistas. En todas coinciden matrices de cámara, posición, hora, resolución, llamadas y triángulos. La compilación normal solo difiere en algunos píxeles de los dos vuelos. Al activar **Actual** en la candidata quedan ligeras diferencias de color con los materiales preparados para la alternancia.
+
+| Edición frente a `6b81a99` | Calidad | Imágenes RGB idénticas | Mayor error medio absoluto sobre 255 | Diferencia máxima de un canal |
+|---|---|---:|---:|---:|
+| [Normal](docs/graphics/santroc-normal.json) | Alta | 35 de 36 | 0,00004 | 1 |
+| Normal | Eco | 35 de 36 | 0,00336 | 2 |
+| [Candidata en Actual](docs/graphics/santroc-actual.json) | Alta | 0 de 36 | 0,00599 | 10 |
+| Candidata en Actual | Eco | 32 de 36 | 0,00012 | 1 |
+
+Una apertura agotó el tiempo de espera al cargar durante una interrupción del equipo. En la repetición funcionaron Y en marcha, el menú táctil del archivo sin conexión y el regreso a la calidad de origen. Se confirmó que WebGL aplica el material del banco y que el juego no pide GLB por red.
+
+## 26 · Resultados de la última partida de prueba
+
+Se conserva el juego de la revisión `15884a6`. La [ficha de verificación](docs/graphics/santroc-checks.json) identifica la ciudad limpia, las compilaciones de la rama y el visor mediante SHA-256. El ZIP de entrega `Brisa-revision-6b81a99-rc.zip` ocupa 41 731 680 bytes. Se comprobaron los CRC y el contenido de los dos HTML frente al juego y al visor locales. Para jugar sin red, extraer ambos en la misma carpeta. El [botón de Ajustes](docs/graphics/views/santroc-ajustes.png) permite volver a la imagen anterior sin reiniciar.
+
+| Comprobación | Resultado en Sant Roc |
+|---|---|
+| Conducción simulada | Los cuatro coches del juego completaron 35 recorridos cada uno, con 151,39 km y 778 744 apoyos de rueda comprobados. El mayor error fue de 1,644 mm. Estos recorridos se hacen en vías cerradas. |
+| Navegación y tráfico | Terminaron 16 combinaciones de ruta guiada y las pruebas de aeroclub y GPS. En web y sin conexión se comprobaron prioridad, desvío, taller, cambio de motor, impacto y rescate. Rapier se descargó una vez en web y ninguna sin red. |
+| [Retrovisores en cabina](docs/graphics/views/santroc-cabina.jpg) | 750 intervalos por calidad en el Mac. En cada caso la mediana fue de 16,7 ms y el p95 de 16,7 a 16,8 ms. En Alta hubo siete intervalos por encima de 25 ms con el Levante GT y su p99 llegó a 33,4 ms. En Eco ninguno superó los 25 ms. |
+| [Vuelo guiado en Alta](docs/graphics/views/santroc-vuelo.jpg) | La avioneta pasó por los 16 puntos hasta La Ratlla, con 16,1 km en el indicador. Se completaron aterrizaje y regreso al coche. |
+| [Pilotaje táctil en Eco](docs/graphics/views/santroc-vuelo-eco.jpg) | Se probaron dirección, altura, aceleración, regreso y toma. Eco sin red y la vista cenital terminaron en el coche sin errores. |
+| Materiales y exposición | Pasaron la carga diferida de texturas, el recurso de reserva ante datos dañados, las sombras del banco, el paseo y Heliòpolis y el regreso a la escena inicial en web y táctil. |
+
+En la ida y vuelta Mohino → Desert → Mohino, el heap JS de Alta pasó de 225,58 a 235,94 y volvió a 226,33 MiB. Los búferes pasaron de 181,41 a 175,55 y volvieron a 181,70 MiB. En Eco las cifras fueron 215,29 → 222,94 → 216,39 MiB y 162,58 → 161,30 → 162,66 MiB.
+
+**Alcance de las medidas.** Las pruebas táctiles se ejecutaron con Chrome en el Mac. Las pruebas funcionales de vuelo adelantan el reloj. Los tiempos de retrovisores corresponden únicamente a esas tomas de cabina. Al cerrar la revisión se dejaron sin iniciar las rutas completas a tiempo real, el barrido de costa y las series largas de FPS sobre `6b81a99`. Las medias de la sección 24 y las ocho aceleraciones con W pertenecen a la ciudad anterior, `fc8920e`. Las 72 comparaciones fijas de Sant Roc miden trabajo de dibujo y permiten valorar la imagen, pero no anticipan por sí solas los FPS en movimiento.
+
+**Valoración propuesta.** Revisar primero el banco y la palmera en Els Terrers y la entrada del jardín de Sant Roc. Mantener la papelera con tapa en la ciudad y la verde en la exposición. El sobrecoste de los pinos próximos en la horquilla aconseja conservar el arbolado actual del Desert en Eco. Mantener los vehículos de la colección fuera de la conducción. Quedan señalados el encuadre junto al muro de Remolins y el cambio de tono del suelo observado en el vuelo de Voramar de la versión anterior.
 
 ## Pendiente antes de una publicación
 

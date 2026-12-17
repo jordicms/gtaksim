@@ -1,0 +1,471 @@
+{
+  "case": "Remolins · piscina 5, posición de test/solados.test.mjs. Cámara y avance con V y W.",
+  "variants": [
+    {
+      "name": "base-Alta",
+      "sha256": "c97a2135d9a613763b35dcdfc83e5417f9854f923f952672fefa34453a7de81c",
+      "first": {
+        "cam": 3,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false
+      },
+      "third": {
+        "cam": 0,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05400132965470206,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false
+      },
+      "end": {
+        "cam": 0,
+        "position": [
+          -271.42105137833397,
+          31.560904768368435
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.054000077801082895,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      },
+      "side": {
+        "cam": 0,
+        "position": [
+          -271.42105137833397,
+          31.560904768368435
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05398580251448329,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      },
+      "eye": {
+        "cam": 3,
+        "position": [
+          -271.42105137833397,
+          31.560904768368435
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      }
+    },
+    {
+      "name": "base-Eco",
+      "sha256": "c97a2135d9a613763b35dcdfc83e5417f9854f923f952672fefa34453a7de81c",
+      "first": {
+        "cam": 3,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false
+      },
+      "third": {
+        "cam": 0,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05400132965470206,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false
+      },
+      "end": {
+        "cam": 0,
+        "position": [
+          -271.42107486714275,
+          31.561570284617243
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.053999516929995765,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      },
+      "side": {
+        "cam": 0,
+        "position": [
+          -271.42107486714275,
+          31.561570284617243
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05399204163955617,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      },
+      "eye": {
+        "cam": 3,
+        "position": [
+          -271.42107486714275,
+          31.561570284617243
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false
+      }
+    },
+    {
+      "name": "propuesta-Alta",
+      "sha256": "e54f41d21f171c265caa575da906f80938a48eaddf016b06ca4cd6d0c72336b6",
+      "first": {
+        "cam": 3,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false,
+        "graphics": true
+      },
+      "third": {
+        "cam": 0,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05400132965470206,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false,
+        "graphics": true
+      },
+      "end": {
+        "cam": 0,
+        "position": [
+          -271.42497400940033,
+          31.560372355369427
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05399898640595318,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      },
+      "side": {
+        "cam": 0,
+        "position": [
+          -271.42497400940033,
+          31.560372355369427
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.0540010485142663,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      },
+      "eye": {
+        "cam": 3,
+        "position": [
+          -271.42497400940033,
+          31.560372355369427
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      }
+    },
+    {
+      "name": "propuesta-Eco",
+      "sha256": "e54f41d21f171c265caa575da906f80938a48eaddf016b06ca4cd6d0c72336b6",
+      "first": {
+        "cam": 3,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false,
+        "graphics": true
+      },
+      "third": {
+        "cam": 0,
+        "position": [
+          -271.75379384351993,
+          32.83204080354462
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05400132965470206,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": false,
+        "inWater": false,
+        "graphics": true
+      },
+      "end": {
+        "cam": 0,
+        "position": [
+          -271.42497400940033,
+          31.561037871618172
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05399883823621478,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      },
+      "side": {
+        "cam": 0,
+        "position": [
+          -271.42497400940033,
+          31.561037871618172
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": null,
+        "shadowHeight": 0.014999945708058515,
+        "shadowOffset": 0.05400029319119155,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      },
+      "eye": {
+        "cam": 3,
+        "position": [
+          -271.42497400940033,
+          31.561037871618172
+        ],
+        "deck": 2.9363361996929425,
+        "level": 2.9363361996929425,
+        "firstHeight": 1.6599999999999997,
+        "shadowHeight": null,
+        "shadowOffset": null,
+        "sunbedError": [
+          0.000006390868477659955,
+          0.000007932017515327331
+        ],
+        "seats": 2,
+        "shade": true,
+        "blockedUmbrella": true,
+        "blockedBed": true,
+        "byWater": true,
+        "inWater": false,
+        "graphics": true
+      }
+    }
+  ]
+}
