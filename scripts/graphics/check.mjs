@@ -3,6 +3,7 @@ import {pathToFileURL} from 'node:url'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {launch,serve,watch} from './browser.mjs'
+import {difference} from './session.mjs'
 import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {profileIds} from '../../src/graphics/quality/profiles.js'
 import {surfaces} from '../../src/graphics/materials/surfaces.js'
@@ -51,6 +52,28 @@ try{
    }
    try{
      await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
+     async function verifyShadow(){
+       const mode=(await read()).mode
+       if(mode!=='enhanced')await page.click('[data-mode=enhanced]')
+       const toggle=async checked=>{
+         await page.evaluate(value=>{
+           const box=document.getElementById('shadows')
+           if(box.checked!==value)box.click()
+         },checked)
+         await ready()
+       }
+       await toggle(false)
+       await difference(page,true)
+       await toggle(true)
+       const on=await difference(page,false,true)
+       await toggle(false)
+       const off=await difference(page,false)
+       console.log('Sombras', (await read()).scene,on.delta6,off.delta6)
+       assert.ok(on.delta6>on.pixels*.001,'No aparece la sombra')
+       assert.ok(off.delta6<on.delta6*.05,'La sombra queda al apagar')
+       await toggle(true)
+       if(mode!=='enhanced')await page.click('[data-mode="'+mode+'"]')
+     }
      const first=await ready()
      console.log(tag,first.scene,first.profile,first.models)
      await snap('inicio')
@@ -92,6 +115,7 @@ try{
        assert.equal(restored.settings.samples,4)
        await page.click('#buffers summary')
        await page.click('#close')
+       await verifyShadow()
      }
      if(offline){
        const button=await page.locator('[data-key=up]').boundingBox()
@@ -124,6 +148,7 @@ try{
      for(const id of ['street.bench','street.bin','tree.palm']){
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
+       if(!offline&&id==='street.bench')await verifyShadow()
        if(!short||id==='street.bench'){
          await page.click('#settings')
          for(const mode of ['real','low','prototype','selection']){
@@ -182,6 +207,7 @@ try{
        }
      }
      const road=await inspect('heliopolis')
+     if(!offline)await verifyShadow()
      await page.click('#settings')
      for(const key of ['bench','bin']){
        await page.selectOption('#focus',key)

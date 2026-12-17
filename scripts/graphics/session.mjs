@@ -83,3 +83,32 @@ export async function picture(dir,photo,id,png=false){
  if(!buffer||buffer.length<1200)throw Error('Captura vacía '+id)
  await writeFile(join(dir,id+(png?'.png':'.jpg')),buffer)
 }
+
+// A full-size lossless readback outside the timed frames. Measure changed
+// area and absolute values, not perceived quality or a preference score.
+export async function difference(page,first,keep=false){
+ return page.evaluate(async ([first,keep])=>{
+   const url=await window.brisaGraphics.photo('image/png')
+   const img=new Image()
+   img.src=url
+   await img.decode()
+   const c=document.createElement('canvas')
+   c.width=img.width;c.height=img.height
+   const ctx=c.getContext('2d')
+   ctx.drawImage(img,0,0)
+   const image=ctx.getImageData(0,0,c.width,c.height).data
+   if(first){window.samplePicture=image;return}
+   const previous=window.samplePicture
+   if(!keep)delete window.samplePicture
+   if(previous.length!==image.length)throw Error('Resolución distinta')
+   let sum=0,changed=0,visible=0,max=0
+   for(let i=0;i<image.length;i+=4){
+     const a=Math.abs(image[i]-previous[i]),b=Math.abs(image[i+1]-previous[i+1]),d=Math.abs(image[i+2]-previous[i+2])
+     const high=Math.max(a,b,d)
+     if(high)changed++
+     if(high>=6)visible++
+     max=Math.max(max,high);sum+=a+b+d
+   }
+   return {pixels:image.length/4,changed,max,mae:sum/(.75*image.length),delta6:visible}
+ },[first,keep])
+}

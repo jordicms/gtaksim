@@ -157,6 +157,7 @@ export function studio(props,store,materials,decorate,city){
    camera.position.set(Math.sin(theta)*radius*Math.cos(angle),height+Math.sin(angle)*radius,-Math.cos(theta)*radius*Math.cos(angle))
    camera.lookAt(0,height,0)
    updateSky(sky,s.rhythm.h,s.rhythm.light,s.t)
+   sun.castShadow=renderer.shadowMap.enabled
    sunlight(sky,sun,fill,0,height,0)
    fill.intensity+=.19
    light.intensity=28*(1-s.rhythm.light)

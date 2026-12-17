@@ -50,9 +50,13 @@ export function profile(id,display,overrides={}){
 }
 
 export function applyShadows(sun,renderer,size){
- if(!size){renderer.shadowMap.enabled=false;return}
+ sun.castShadow=renderer.shadowMap.enabled=!!size
+ if(!size){
+   sun.shadow.map?.dispose()
+   sun.shadow.map=null
+   return
+ }
  const actual=Math.min(size,renderer.capabilities.maxTextureSize)
- renderer.shadowMap.enabled=true
  if(sun.shadow.mapSize.x===actual)return
  sun.shadow.map?.dispose()
  sun.shadow.map=null

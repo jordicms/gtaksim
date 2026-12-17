@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {cpus,platform,release,loadavg} from 'node:os'
 import assert from 'node:assert/strict'
-import {session} from './session.mjs'
+import {session,difference} from './session.mjs'
 import {profileIds} from '../../src/graphics/quality/profiles.js'
 import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {prototype,collectionId} from '../../src/graphics/assets/collection.js'
@@ -138,34 +138,6 @@ async function models({shot,select}){
  }
 }
 
-// A full-size lossless readback outside the timed frames. Measure changed
-// area and absolute values, not perceived quality or a preference score.
-async function difference(page,first){
- return page.evaluate(async first=>{
-   const url=await window.brisaGraphics.photo('image/png')
-   const img=new Image()
-   img.src=url
-   await img.decode()
-   const c=document.createElement('canvas')
-   c.width=img.width;c.height=img.height
-   const ctx=c.getContext('2d')
-   ctx.drawImage(img,0,0)
-   const image=ctx.getImageData(0,0,c.width,c.height).data
-   if(first){window.samplePicture=image;return}
-   const previous=window.samplePicture
-   delete window.samplePicture
-   if(previous.length!==image.length)throw Error('Resolución distinta')
-   let sum=0,changed=0,visible=0,max=0
-   for(let i=0;i<image.length;i+=4){
-     const a=Math.abs(image[i]-previous[i]),b=Math.abs(image[i+1]-previous[i+1]),d=Math.abs(image[i+2]-previous[i+2])
-     const high=Math.max(a,b,d)
-     if(high)changed++
-     if(high>=6)visible++
-     max=Math.max(max,high);sum+=a+b+d
-   }
-   return {pixels:image.length/4,changed,max,mae:sum/(.75*image.length),delta6:visible}
- },first)
-}
 const switches=[
  ['canopy','paseo-lab','eco'],['flowers','terraza-lab'],['culling','terraza-lab'],
  ['street','bancos-lab'],['terrace','terraza-lab'],['beach','orilla-lab'],['vehicle','coches-lab'],

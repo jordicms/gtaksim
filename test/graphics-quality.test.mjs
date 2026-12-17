@@ -29,10 +29,17 @@ test('Un cambio de sombra libera el objetivo anterior y respeta el límite de la
  let disposed=0
  sun.shadow.map={dispose:()=>disposed++}
  applyShadows(sun,renderer,3072)
+ assert.equal(sun.castShadow,true)
  assert.equal(sun.shadow.mapSize.x,2048)
  assert.equal(disposed,1);assert.equal(sun.shadow.map,null)
+ sun.shadow.map={dispose:()=>disposed++}
  applyShadows(sun,renderer,0)
+ assert.equal(disposed,2);assert.equal(sun.shadow.map,null)
+ assert.equal(sun.castShadow,false)
  assert.equal(renderer.shadowMap.enabled,false)
+ applyShadows(sun,renderer,2048)
+ assert.equal(renderer.shadowMap.enabled,true)
+ assert.equal(sun.castShadow,true)
 })
 
 test('El rebote no modifica el sol ni acumula exposición entre comparaciones',()=>{

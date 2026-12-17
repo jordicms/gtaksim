@@ -51,8 +51,8 @@ export function exhibition({world,renderer},models,store,materials,environment,f
    if(buffer!==next){post.resize(p.post.enabled);buffer=next}
    rig.update(camera,state,width/height)
    const {x,z}=camera.position
-   const shadows=renderer.shadowMap.enabled
-   if(shadows)applyShadows(sun,renderer,p.shadowSize||1024)
+   sun.castShadow=renderer.shadowMap.enabled
+   if(sun.castShadow)applyShadows(sun,renderer,p.shadowSize||1024)
    const {h,light}=s.rhythm,night=1-light
    updateSky(sky,h,light,s.t)
    coast.update(camera)

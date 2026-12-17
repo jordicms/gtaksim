@@ -157,7 +157,9 @@ async function start(){
    enhanced=useNew
    const f=state.flags,p=state.profile
    const shadows=enhanced?f.shadows:!!p.shadowSize
-   view.renderer.shadowMap.enabled=shadows
+   // Stopping the map pass alone leaves the previous texture visible to
+   // compiled receivers. The light count must also change for this side.
+   context.sun.castShadow=view.renderer.shadowMap.enabled=shadows
    view.renderer.toneMappingExposure=enhanced?state.exposure:1.065
    graphics.reflections=enhanced?f.reflections:p.reflections
    graphics.lighting=enhanced?f.lighting:p.lighting
