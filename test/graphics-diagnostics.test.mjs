@@ -3,6 +3,25 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {countPasses,distribution,geometryBytes,mipBytes,summarize} from '../src/graphics/diagnostics/metrics.js'
 import {observeStorage} from '../src/graphics/diagnostics/gpu.js'
+import {gotoScene} from '../src/graphics/diagnostics/scenes.js'
+import {trips} from '../src/trips.js'
+import {simulation} from '../src/sim.js'
+import {survey} from '../src/survey.js'
+import {readFileSync} from 'node:fs'
+
+test('La comparativa conserva punto de vista, altura y orientación de los viajes del juego',()=>{
+ const map=JSON.parse(readFileSync('data/benicassim.json'))
+ map.street=survey(map)
+ const s=simulation(map)
+ const views=[['botavara',0],['la-verja-de-ribalta',3],['vitrinas-bayer',3],
+   ...trips.filter(t=>t.overlook&&!t.shop&&!t.first).map(t=>[t.id,1])]
+ for(const [id,mode] of views){
+   const trip=trips.find(t=>t.id===id)
+   assert.deepEqual(gotoScene(s,id),{mode,lift:mode===3?trip.lift??0:0},id)
+   assert.deepEqual(s.foot,trip.walk,id)
+   assert.ok(Math.abs(s.angle-trip.look)<1e-5,id)
+ }
+})
 
 test('Los percentiles incluyen tirones y los FPS se ponderan por el tiempo total',()=>{
  const values=Array.from({length:100},(_,i)=>100-i)

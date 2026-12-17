@@ -9,6 +9,7 @@ import {gzipSync} from 'node:zlib'
 import {launch,serve,watch} from './browser.mjs'
 import {pixels} from './pixels.mjs'
 import {candidatePlugin} from './candidate.mjs'
+import {trips} from '../../src/trips.js'
 import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {distribution,summarize} from '../../src/graphics/diagnostics/metrics.js'
 
@@ -68,9 +69,14 @@ const scenes=['centro','ferrandis','horquilla','centro-noche','vitrinas-bayer','
 const pictures=locations.map(([id])=>id)
 if(process.argv.includes('--city')){
  scenes.push('heliopolis','botavara','los-olivos-de-cremaller')
- pictures.push('botavara','marquesina','biblioteca-porche','cuando-abre-la-terraza',
+ pictures.push('botavara','torreon','marquesina','biblioteca-porche','cuando-abre-la-terraza',
    'nueve-portales-de-abril','balaustres-de-fleming','los-setos-del-palmeral',
    'la-verja-de-ribalta','las-casas-de-cremaller','los-olivos-de-cremaller')
+ // These stops belong to the portones revision. Older city builds still
+ // run the same performance circuit without inventing any coordinates.
+ for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina']){
+   if(trips.some(t=>t.id===id))pictures.push(id)
+ }
 }
 const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40
 const laps=quick?1:paired&&!process.argv.includes('--soak')?2:3
