@@ -48,9 +48,9 @@ function streets(list,all=false){
  return (x,z)=>grid.get(key(x,z))
 }
 
-export function fixed(b,faces){
+export function fixed(b,faces,maxLevels=11){
  const [x,z]=b.p[0]
- if(b.arcade||b.holes?.length||b.levels>11||special(b)||summitBlock(b)||civicBlock(b)||
+ if(b.arcade||b.holes?.length||b.levels>maxLevels||special(b)||summitBlock(b)||civicBlock(b)||
    railBlock(b)||openCourt(b)||suspended(b)||serraWings(b)||hotelFinish(b)||tomasFinish(b)||
    bayerFinish(b)||centreFinish(b)||pinarFinish(b)||nordFinish(b)||plazaFinish(b)||ribaltaFinish(b))return true
  if(faces&&Object.values(faces).some(f=>f.house||f.stores||f.plate!=null||f.style==='school'||f.upper!=null||f.tint))return true

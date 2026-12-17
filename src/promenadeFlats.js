@@ -30,12 +30,27 @@ function wall(writer,p,i,base){
  }
  return {tile,w,salt:Math.round((x+z)*14)}
 }
+// The terraces of Las Rocas and the two southern volumes have measured
+// widths. Share one anonymous bay at a time, never an address or entrance.
+export function terraceParts(w,rock){
+ const centre=rock?3.11:.39
+ const bay=(w-centre-.342)*.5
+ return {centre,bay,...terracePalette(rock)}
+}
+export function terracePalette(rock){
+ return {cells:rock?4:5,rail:rock?metal:dark,trim:rock?clay:'#ffebcd',
+   stripe:rock?copper:bronze,glazing:rock?redGlass:'#615555',frame:pearl,glass,
+   fabric:rock?'#b26a48':ochre,hem:rock?metal:dark}
+}
+export function terraceShutter(k,salt,side,rock){
+ const key=(k*43+salt+side*7)%29
+ const shade=rock?(key%2?'#b68a6e':'#d7b08c'):(key%2?'#efe0c8':'#d6bd99')
+ return {key,enclosure:key%4===0,drop:key%5===0?0:.23+(key%7)*.306,shade}
+}
 function terrace(row,h,band){
  const {tile:b,w,salt}=row
  const rock=band===12
- const trim=rock?clay:'#ffebcd',rail=rock?metal:dark
- const centre=rock?3.11:.39
- const bay=(w-centre-.342)*.5
+ const {centre,bay,cells,rail,trim,stripe,glazing,fabric,hem}=terraceParts(w,rock)
  const floors=11,step=h/floors
  b('#cfb89e',0,.085,1.56,w,.31+step,.225)
  b('#40575b',0,.218,1.343,w-.57,2.733,.047)
@@ -46,36 +61,32 @@ function terrace(row,h,band){
  for(let k=1;k<=floors;k++){
    const y=k*step
    b(pearl,0,.687,y,w+.172,.239,1.728)
-   b(rock?copper:bronze,0,1.558,y-.017,w+.147,.08,.048)
+   b(stripe,0,1.558,y-.017,w+.147,.08,.048)
    if(k===floors)break
    for(const side of [-1,1]){
      const u=side*(bay+centre)*.5
-     const key=(k*43+salt+side*7)%29
+     const {key,enclosure,drop,shade}=terraceShutter(k,salt,side,rock)
      // Some galleries are already enclosed. The dividing muntins
      // stay the same width on both sides of the central stair.
-     const enclosure=key%4===0
      const pane=enclosure?1.309:.278
      b(rail,u,pane-.069,y+1.566,bay-.098,2.997,.193)
-     const cells=rock?4:5
      for(let i=0;i<cells;i++){
        const t=u+(i-(cells-1)*.5)*(bay-.187)/cells
        b((i+k+salt)%3===0?'#687a81':glass,t,pane+.044,y+1.522,(bay-.201)/cells-.065,2.737,.046)
      }
-     if(key%5!==0){
-       const drop=.23+(key%7)*.306
-       const c=rock?(key%2?'#b68a6e':'#d7b08c'):(key%2?'#efe0c8':'#d6bd99')
-       b(c,u,pane+.109,y+2.993-drop*.5,bay-.123,drop,.055)
+     if(drop){
+       b(shade,u,pane+.109,y+2.993-drop*.5,bay-.123,drop,.055)
        b(rail,u,pane+.148,y+2.985-drop,bay-.12,.071,.055)
        for(let j=.18;j<drop;j+=.209)b('#ac987d',u,pane+.146,y+3.014-j,bay-.145,.019,.016)
      }
      for(const edge of [-1,1])b(trim,u+edge*(bay-.121)*.5,.819,y+step*.5,.144,step-.16,1.467)
-     b(rock?redGlass:'#615555',u,1.383,y+.616,bay-.076,.811,.073)
+     b(glazing,u,1.383,y+.616,bay-.076,.811,.073)
      b(rail,u,1.472,y+1.113,bay,.093,.132)
      for(const j of [-2,-1,0,1,2])b(rail,u+j*bay/5,1.46,y+.619,.053,.936,.078)
      if(!enclosure&&key%3===0){
        const drop=.662+(key%5)*.216
-       b(rock?'#b26a48':ochre,u,1.592+drop*.26,y+2.955-drop*.409,bay-.049,drop,.085,-.55)
-       b(rock?metal:dark,u,1.613+drop*.52,y+2.915-drop*.834,bay-.076,.139,.111)
+       b(fabric,u,1.592+drop*.26,y+2.955-drop*.409,bay-.049,drop,.085,-.55)
+       b(hem,u,1.613+drop*.52,y+2.915-drop*.834,bay-.076,.139,.111)
      }
    }
  }

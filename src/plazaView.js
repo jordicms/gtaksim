@@ -1,3 +1,4 @@
+import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
 import {plazaSites as sites} from './plaza.js'
 import {kit,ivory,sand,white,ink,wood,green,light} from './hotelGardens.js'
@@ -21,7 +22,7 @@ function front(view,p,{x=0,z=0,width=12,bays=4,step=3.14,start=3.32,levels=5,
    b(rail,x,z+depth,y+1.062,width,.067,.067)
    b(rail,x,z+depth,y+.183,width,.05,.05)
    for(let i=0;i<bays;i++){
-     const v=x+pitch*(i+.5-bays*.5),q=(i*17+j*11+alternate)%13
+     const v=x+pitch*(i+.5-bays*.5),{q,length:len}=foldedShade(i,j,alternate)
      b(wall,v,z+.052,y+step*.5,pitch+.01,room+.17,.192)
      const frame=i%2?'#64594a':'#695d52'
      const w=pitch*.68
@@ -38,9 +39,7 @@ function front(view,p,{x=0,z=0,width=12,bays=4,step=3.14,start=3.32,levels=5,
        b(sand,v,z+depth*.761,y+.322,.914,.366,.377)
        b(green,v,z+depth*.756,y+.548,.964,.257,.392)
      }
-     const drape=q===6||q===4||q===1||q===7||q===11
-     if(drape||q===0){
-       const len=q===11?1.266:q===4?.878:q===0?.146:.568
+     if(len){
        const span=depth+.27
        const a=Math.atan2(len,span),t=span/Math.cos(a),top=step-.226
        b(cloth,v,z+.2+span*.5,y+top-len*.5,pitch-.174,.065,t,0,a)
@@ -100,7 +99,7 @@ function lamp(view,p,x,z,h){
 function dwellings(view){
  front(view,sites.tramontana,{width:14.821,bays:5,levels:6,step:3.164,start:3.512,wall:buff,slab:'#e4c594',cloth:'#e1562f',depth:1.482})
  front(view,sites.farmacia,{width:59.983,x:-26.01,bays:13,levels:4,start:3.283,step:3.143,slab:jade,wall:ivory,cloth:jade,alternate:6,depth:1.176})
- front(view,sites.geminis,{width:11.023,x:-2.418,bays:3,levels:10,wall:ivory,rail:dusk,slab:buff,cloth:sand,depth:.987,alternate:3})
+ front(view,sites.geminis,twinFacade)
  const india=kit(view,sites.india)
  const side=india.q(-4.699,-20.4,-half)
  const {b,floor}=kit(view,side)
@@ -115,7 +114,7 @@ function dwellings(view){
  }
  const sa=kit(view,sites.saona)
  const wing=sa.q(-17.751,-28.11,-1.139)
- front(view,wing,{width:41.106,bays:10,levels:9,depth:1.526,rail:ink,cloth:'#c94833',wall:'#f1e5c7',start:3.576,step:3.129})
+ front(view,wing,parkFacade)
  const {b:r}=kit(view,sites.tramontana)
  for(const x of [-7.121,7.144])r(white,x,-7.718,22.603,.213,.724,15.292)
  r('#e5dfcd',0,-2.628,22.558,14.611,.27,5.388)

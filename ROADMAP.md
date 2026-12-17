@@ -34,11 +34,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
 
-1. **Viviendas.** Reutilizar galerías y balcones de bloques altos con dimensiones parecidas, empezando por la costa y la segunda línea de Sant Roc. Mantener su profundidad de cerca y de lejos.
-2. **Manzanas.** Aprovechar los huecos por encima de los garajes y los porches. Revisar a pie las fachadas que quedan detrás de las primeras hileras.
-3. **Paseo libre.** Ampliar las interacciones en los recintos de ocio aprovechando los accesos ya abiertos.
+1. **Manzanas.** Aprovechar los huecos por encima de los garajes y los porches. Revisar a pie las fachadas que quedan detrás de las primeras hileras.
+2. **Paseo libre.** Probar una contrarreloj desde los boxes de Benikarts con los controles de conducción actuales.
+3. **Jardines.** Revisar las piscinas próximas a la calle, empezando por el Faro. Ajustar los cierres al ancho de acera y las copas de los árboles al espacio entre fachadas.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 66 · Galerías y balcones · 17 de diciembre de 2026
+
+- [Las galerías](README.md#casas-y-manzanas) de 67 conjuntos de bloques aprovechan seis referencias. Los 383 volúmenes del Catastro comparten acabado por conjunto y las torres de planta repetida conservan la misma barandilla. Las 126 galerías aportan 1.755 huecos entre balcones y cristaleras.
+- El bloque verde de Sant Roc dobla las cuatro esquinas con las terrazas. Las dos torres de les Barraques repiten los extremos curvos y los arcos. Las dos fachadas largas del paseo combinan toldos rojos y cristaleras blancas.
+- Los suelos, las barandillas, el fondo de la galería y los arcos conservan su profundidad en la vista lejana. Los montantes, las persianas y los toldos se dibujan de cerca.
+- **Casas** añade 22 paradas para un total de 175. La guía reúne 1.447 destinos. **Brisa-Balconadas.html** compara 32 pares de imágenes del juego. En las 22 paradas se ha comprobado el regreso a pie hasta el coche.
+- En esas 22 vistas a pie, la media de triángulos visibles de la escena base pasa de 707.230 a 723.460 en Eco y de 918.911 a 937.283 en Alta. La media de mallas sube en una en cada calidad. La medición excluye sombras y reflejos.
 
 ## Iteración 65 · Tapias y setos · 17 de diciembre de 2026
 
