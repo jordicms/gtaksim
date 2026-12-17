@@ -22,6 +22,13 @@ export function probe(view,s,storage,visit,sectorTimes){
      run.sectors=sectorTimes.splice(0)
    }
    if(run.warm-->0)return
+   if(run.n===0){
+     pending=null
+     run.done({...work,pose:position(),buffer:[canvas.width,canvas.height],
+       camera:[...view.camera.matrixWorld.elements,...view.camera.projectionMatrix.elements],
+       png:canvas.toDataURL('image/png')})
+     return
+   }
    if(!run.last){
      run.last=now
      run.from=position()

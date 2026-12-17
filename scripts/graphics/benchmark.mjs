@@ -7,6 +7,8 @@ import {pathToFileURL} from 'node:url'
 import {relative} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {launch,serve,watch} from './browser.mjs'
+import {pixels} from './pixels.mjs'
+import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {distribution,summarize} from '../../src/graphics/diagnostics/metrics.js'
 
 // Add probes only in a measurement build, leaving both releases unchanged.
@@ -17,7 +19,9 @@ function replace(s,match,value){
 }
 const options={entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
-const paired=process.argv.includes('--paired')
+const snapshots=process.argv.includes('--pixels')
+const repeat=snapshots&&process.argv.includes('--repeat-base')
+const paired=snapshots||process.argv.includes('--paired')
 const reference='eba9f1c'
 // For the paired run read the six integration points from the recorded
 // revision in memory. Recreate both bundles and verify the full HTML hash.
@@ -93,7 +97,10 @@ try{
  browser=await launch()
  report.chrome=browser.version()
  const reverse=process.argv.includes('--reverse')
- const plan=paired?[true,false,false,true].map(old=>['Alta',true,reverse?!old:old]):
+ const pair=pixels(process.env.BRISA_CAPTURAS)
+ if(snapshots)Object.assign(report,{frames:0,warm:24,laps:1,method:'pixels',repeat})
+ const plan=snapshots?['Alta','Eco'].flatMap(mode=>[[mode,true,true],[mode,true,false]]):
+   paired?[true,false,false,true].map(old=>['Alta',true,reverse?!old:old]):
    [['Alta',false],['Eco',true],['Eco',false],['Alta',true]]
  for(const [mode,offline,old] of plan){
    const touch=mode==='Eco',viewport=touch?{width:844,height:390}:{width:1280,height:720}
@@ -101,17 +108,24 @@ try{
    const check=watch(page)
    const cdp=await page.context().newCDPSession(page)
    if(offline)await page.context().setOffline(true)
-   const run={mode,offline,viewport,rows:[],revision:old?reference:report.commit,load:loadavg()}
+   const run={mode,offline,viewport,rows:[],revision:old||repeat?reference:report.commit,load:loadavg()}
    report.cases.push(run)
    console.log(mode,offline?'archivo':'web',run.revision)
    try{
-     await page.goto(offline?pathToFileURL(old?oldFile:file).href:server.url,{waitUntil:'domcontentloaded',timeout:90000})
+     await page.goto(offline?pathToFileURL(old||repeat?oldFile:file).href:server.url,{waitUntil:'domcontentloaded',timeout:90000})
      await page.waitForFunction(()=>window.firstFrame||document.querySelector('#loadAgain')?.hidden===false,null,{timeout:90000})
      check()
      Object.assign(run,await page.evaluate(()=>({system:probe.system,firstFrameMs:firstFrame,
        instrumentedHTML:performance.getEntriesByType('navigation')[0].encodedBodySize})))
      console.log(run.firstFrameMs,run.system.renderer)
-     for(let lap=1;lap<=laps;lap++)for(const id of scenes){
+     if(snapshots){
+       for(const [id] of locations){
+         run.rows.push(await pair(page,id,mode,old,repeat))
+         check()
+         await writeFile(output,JSON.stringify(report,null,2)+'\n')
+       }
+     }
+     for(let lap=1;!snapshots&&lap<=laps;lap++)for(const id of scenes){
        const data=await page.evaluate(async([id,n,warm])=>{
          let timer
          const limit=new Promise((_,fail)=>{timer=setTimeout(()=>fail(Error('Muestra agotada '+id)),90000)})

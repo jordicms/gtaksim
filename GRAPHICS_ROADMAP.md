@@ -117,6 +117,10 @@ Se repitieron los 12 960 intervalos del juego [con la rama](docs/graphics/game.j
 
 El vuelo de la tercera vuelta en Alta autónoma bajó a 44,66 FPS. Se repitió esta combinación alternando el orden, con tres vueltas por página y 12 960 intervalos por serie. En [BAAB](docs/graphics/paired-load.json) se midieron 48,60 FPS en A y 40,34 en B con carga media de un minuto entre 4,2 y 74,4. En [ABBA](docs/graphics/paired-soak.json) se midieron 56,10 en A y 59,26 en B con carga entre 6,6 y 15,0. A es la referencia y B tiene los mismos hashes en las cuatro series alternadas. El signo del cambio depende de la serie. No se puede atribuir una mejora ni descartar tirones en equipos ocupados. Conviene repetir la serie en una máquina reservada antes de integrar.
 
+## 12 · Control visual del juego
+
+Con los modelos de exposición fuera del juego se cotejaron 18 vistas de la edición autónoma con [el original del mapa de partida](docs/graphics/pixels.json). En cada pareja coinciden la pose del jugador, las matrices de cámara y proyección, el tamaño del lienzo, las llamadas y los triángulos. Los 16 fotogramas de suelo son idénticos píxel a píxel. En vuelo cambian 2216 de 921 600 píxeles en Alta, con diferencia máxima de 2 sobre 255 por canal, y 294 de 329 160 en Eco, con máximo de 1. Al [abrir dos veces la propia referencia](docs/graphics/pixels-repeat.json) el vuelo también varía, con 396 píxeles y máximo de 1 en Alta, 2430 y máximo de 2 en Eco. No se presupone determinismo perfecto del vuelo.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
