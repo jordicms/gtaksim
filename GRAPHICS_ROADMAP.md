@@ -162,11 +162,51 @@ La primera medición de sombras reducía las llamadas de 280 a 149 sin cambiar l
 
 La [primera prueba de memoria del laboratorio](docs/graphics/memory-before.json) recorre cuatro veces 18 vistas en web y autónomo. El primer paseo de Alto ocupa 116 MiB en reservas WebGL estimadas. Después de ver la ciudad y volar quedan 676,82 MiB al regresar al paseo desde la segunda vuelta. Se conservan el atlas de la ciudad y los objetivos de dibujo de otras escenas. En Eco se midieron 365,47 MiB al terminar.
 
-## Secuencia de integración
+Tras liberar los atlas y los destinos de renderizado de las vistas inactivas se repitieron los [mismos 144 pasos](docs/graphics/memory.json) en `0e08b4e`. Al volver al paseo, Alto pasa de 676,82 a **380,62 MiB** y Eco de 365,47 a **252,40 MiB** estimados. Son reducciones del 43,8 % y el 30,9 %. Las tres últimas vueltas cierran con los mismos bytes, 69 o 37 sectores residentes y 31 o 21 recursos en uso, respectivamente. El laboratorio mantiene la ciudad preparada al cambiar de escena. Estas cifras no representan la memoria del juego en carretera.
 
-1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
-2. Validar banco, papelera y palmera antes de extender las familias. Mantener el contrato de `bindProp` y los lotes de bajo coste.
-3. Incorporar el cargador sin simplificar la jerarquía original, con presupuestos y cancelación.
-4. Probar acabados por superficie y proteger letras, vidrio y cubiertas.
-5. Medir detalle, perfiles y técnicas de luz de forma independiente.
-6. Contrastar vegetación y escenarios en un laboratorio aislado en web y sin conexión.
+## 18 · Recomendación por familia
+
+En la tabla, cada par indica semirrealista y low-poly, en ese orden. Las llamadas cuentan primitivas de color por modelo preparado. Al repetir un lote estático por instancias se paga una llamada por primitiva y pase, sea cual sea el número de copias visibles en ese lote. Los vehículos articulados conservan las cuatro ruedas por separado. Los [50 derivados](docs/graphics/import.json) se pueden regenerar desde el ZIP. Cartoon queda reservado. No se distribuyen los originales, los archivos de Blender ni los generadores del ZIP.
+
+**Adoptar** indica que el modelo aporta una mejora donde encaje su uso. **Adaptar** requiere el ajuste indicado. **Exposición** mantiene el vehículo disponible para inspección, fuera de la conducción y el tráfico. La selección de la calle está acotada en la sección 14. Estas recomendaciones no autorizan cambiar el mapa.
+
+| Familia | Triángulos | Llamadas | Decisión | Motivo y límites |
+|---|---:|---:|---|---|
+| Banco del paseo | 1936 / 384 | 2 / 2 | Adoptar | El perfil de hierro y los listones separados mejoran el respaldo. En el mapa encajan los herrajes añadidos y el giro de 180°. Eco usa la versión de 384 triángulos. |
+| Banco de hormigón | 836 / 84 | 2 / 2 | Adoptar | El bloque de dos metros y el asiento de madera funcionan como banco sin respaldo. Usar la versión de 84 triángulos desde media distancia y mantener el banco del juego donde tenga respaldo. |
+| Papelera de poste | 636 / 132 | 1 / 1 | Adaptar | Usar el poste verde en la arena y el paseo de exposición. Conservar en la ciudad la papelera cubierta de madera de un solo lote, más próxima al volumen que se vuelca. |
+| Farola de paseo | 1190 / 186 | 2 / 2 | Adoptar | El fuste fino y la linterna se leen bien junto al mar. El difusor emisivo se puede instanciar. Limitar las luces puntuales a las más cercanas. |
+| Mesa redonda | 712 / 236 | 1 / 1 | Adoptar | El canto redondo y el pie de cuatro apoyos se mantienen en una sola llamada de dibujo. Separar el mástil de la sombrilla para que no cruce el pedestal. |
+| Silla de aluminio | 800 / 336 | 1 / 1 | Adoptar | El respaldo abierto y los reposabrazos de aluminio aportan detalle con una sola llamada por lote. Reservar la ligera para las mesas del fondo. |
+| Sombrilla de terraza | 524 / 148 | 2 / 2 | Adaptar | Conservar el volumen cuadrado de tres metros y el borde de color. La lona lisa agradece el grano y las bandas del laboratorio. Revisar la altura libre antes de usarla bajo toldos. |
+| Mesa de pícnic | 1836 / 204 | 1 / 1 | Adaptar | Usar el derivado con los pies corregidos. Descartar el apoyo original, que penetra unos siete centímetros en el suelo. El tablero conserva su altura. |
+| Tumbona | 1200 / 368 | 1 / 1 | Adoptar | Los listones y las ruedas pequeñas definen el perfil cerca del agua. La versión ligera conserva la inclinación y permite filas largas. |
+| Sombrilla de playa | 948 / 88 | 2 / 2 | Adoptar | Conservar los flecos cerca y el cono ligero al fondo. Los 35 cm de mástil bajo la cota cero permiten hincarla en la arena. |
+| Palmera | 15692 / 1012 | 2 / 2 | Adaptar | Conservar el árbol entero v2 para la exposición. En la ciudad, mantener las veinte hojas orientadas por el mapa y usar el tronco y los foliolos plegados de Brisa. Descartar la copa low-poly sin retoques en primer plano. |
+| Pino | 13248 / 1705 | 2 / 2 | Adaptar | Aprovechar la curva del tronco y abrir la copa con ramillas recortadas. El prototipo de 2900 triángulos en la primera versión evita los penachos rígidos del modelo ligero y admite viento. |
+| Olivo | 14168 / 1658 | 2 / 2 | Adaptar | Conservar las ramas principales y usar hojas plateadas en el prototipo de 3420 triángulos. La copa compacta v2 oculta las bifurcaciones desde la calle. |
+| Naranjo | 8968 / 1220 | 3 / 3 | Adoptar | Los frutos identifican la especie en el primer plano. Reservar el modelo ligero para jardines lejanos. Encajar el disco de tierra en el alcorque al colocar ejemplares nuevos. |
+| Adelfa | 12202 / 1768 | 2 / 2 | Adaptar | Conservar la distribución de las 105 flores y reemplazar las formas macizas por ramilletes. La versión del café baja a 5466 triángulos por ejemplar. |
+| Utilitario | 32554 / 2656 | 7 / 6 | Exposición | Buen candidato para coche urbano por su longitud de 4,10 m. Conservar las ruedas independientes y el acabado de pintura. Validar las holguras antes de usarlo en circulación. |
+| Berlina | 33630 / 2768 | 7 / 6 | Exposición | El perfil largo funciona como base de flota. La carrocería y el taxi comparten batalla. Evaluar la reutilización de ruedas y del interior antes de multiplicar ejemplares. |
+| Taxi | 34562 / 2792 | 7 / 6 | Exposición | Mantener la franja, el rótulo y el testigo luminoso en el modelo cercano. Mejorar la señalización lateral del ligero para que siga siendo reconocible. |
+| SUV | 32950 / 2976 | 7 / 6 | Exposición | El techo oscuro se mantiene al variar la pintura. Comprobar el contacto de los pasos de rueda con la suspensión comprimida. |
+| Furgoneta | 31580 / 2664 | 7 / 6 | Exposición | Buena silueta para reparto y servicios. Conservar la caja opaca y preparar variaciones de carrocería sin añadir un material por vehículo. |
+| Clásico | 32468 / 2772 | 7 / 6 | Exposición | Los faros redondos y la batalla corta lo diferencian en la muestra. Reservar el cromado y las llantas detalladas para planos cercanos. |
+| Superdeportivo | 32114 / 2908 | 7 / 6 | Exposición | El alerón y las entradas de aire se reconocen a distancia. Limitar las copias cercanas y revisar el bajo delantero en rampas. |
+| Descapotable | 29196 / 3124 | 7 / 6 | Exposición | El interior abierto justifica la versión cercana. Descartar el parabrisas opaco de la ligera en planos próximos y verificar la altura del conductor. |
+| Todoterreno | 33966 / 3108 | 7 / 6 | Exposición | La caja alta y el volumen trasero lo distinguen. Con 5,30 m de longitud necesita una comprobación específica de gálibo, giros y plazas. |
+| Coupé deportivo | 34246 / 3320 | 7 / 6 | Exposición | Las franjas y los pilotos distinguen el cupé. Mantener el color de los detalles al cambiar la pintura y revisar el voladizo antes de activar daños. |
+
+### Comparación de los tres modelos prioritarios
+
+En el [ensayo de modelos](docs/graphics/models.json) de `d5b6e24` se hicieron 34 tomas de 120 intervalos a 1280 × 720, con sombras de 2048 y cuatro muestras en Chrome. Para el banco, el prototipo propio necesitó 9 llamadas de la escena completa, frente a las 7 del adaptado. Para la papelera se pasó de 11 a 5 y para la palmera se conservaron 9, con 29 138 y 5538 triángulos respectivamente, contando sombras y suelo. La mediana GPU del banco seleccionado fue 2,29 ms, la de la papelera 2,21 ms y la de la palmera 1,41 ms. Una toma aislada a 60 Hz no predice la velocidad en la ciudad.
+
+[Comparar bancos](docs/graphics/views/banco_paseo-comparativa.jpg) · [Comparar papeleras](docs/graphics/views/papelera-comparativa.jpg) · [Comparar palmeras](docs/graphics/views/palmera-comparativa.jpg) · [Comparar pinos](docs/graphics/views/pino-comparativa.jpg) · [Comparar olivos](docs/graphics/views/olivo-comparativa.jpg). Los cuatro encuadres de cada hoja usan la escala del autor. La versión ajustada al mapa se comprueba sobre las instancias de la ciudad.
+
+## Pendiente antes de una publicación
+
+1. Revisar la selección en la candidata jugable sobre la última ciudad aprobada. Mantener el contrato de `bindProp` y la posibilidad de recuperar el dibujo original.
+2. Contrastar nitidez, temperatura, tiempo de carga y estabilidad de memoria en iOS y Android físicos. Aquí los controles táctiles se emulan en Chrome sobre el Mac.
+3. Reservar los coches para una revisión de holguras, dirección, suspensión, conductor y daños con la geometría del juego. La actuación de los mandos de exposición es visual.
+4. Esperar autorización antes de integrar la candidata en la rama principal.
