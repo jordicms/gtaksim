@@ -21,12 +21,12 @@ export function watch(page){
 
 const types={webp:'image/webp',gz:'application/gzip',ktx2:'image/ktx2',glb:'model/gltf-binary',html:'text/html; charset=utf-8'}
 // Only serve generated game assets on loopback. Never expose the checkout.
-export async function serve(page,port=0){
+export async function serve(page,port=0,entry='Brisa-Graphics.html'){
  const server=createServer(async(req,res)=>{
    const path=req.url.split('?')[0]
    if(path==='/favicon.ico')return res.writeHead(204).end()
-   const home=['/','/index.html','/Brisa-Graphics.html'].includes(path)
-   const asset=/^\/(?:[a-z0-9-]+\.webp|detalle\.ktx2|zones\/[a-f0-9]{64}\.gz|graphics\/[a-z0-9-]+\.glb)$/.test(path)
+   const home=['/','/index.html','/'+entry].includes(path)
+   const asset=/^\/(?:[a-z0-9-]+\.webp|detalle\.ktx2|rapier\.gz|zones\/[a-f0-9]{64}\.gz|graphics\/[a-z0-9-]+\.glb)$/.test(path)
    if(req.method!=='GET'||(!asset&&!home))return res.writeHead(404).end()
    try{
      const body=home?page:await readFile('web'+path)
