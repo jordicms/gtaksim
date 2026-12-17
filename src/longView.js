@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {roofPalette} from './roofPlan.js'
-import {green} from './region.js'
+import {landColour} from './region.js'
 import {airport,marjal,stripEnd,stripStart} from './airfield.js'
 
 // Draw a low-resolution continuation of the actual cadastral blocks on
@@ -27,7 +27,8 @@ function* sheet(map,small){
  }
  yield
  for(const [k,p] of [...map.surfaces,...(map.yards||[])]){
-   if(green[k])fill(p,green[k])
+   const color=landColour(k,p)
+   if(color)fill(p,color)
    if(++count%290===0)yield
  }
  for(const p of map.parks)fill(p,'#7d9a51')

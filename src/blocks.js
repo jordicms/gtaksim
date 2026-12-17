@@ -1,3 +1,4 @@
+import {oriel,openBays} from './oriels.js'
 import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
@@ -62,6 +63,7 @@ export function shell({group,seed}){
    const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
+     if(hotel?.oriel){oriel(tops,block,i,false);continue}
      const a=ring[i],b=ring[(i+1)%ring.length],len=dist(a,b)
      if(len<.02)continue
      const at=(pt,y)=>[pt[0],y,pt[1]]
@@ -77,6 +79,7 @@ export function shell({group,seed}){
      if(!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
    const cap=roof[Math.floor(r()*roof.length)]
+   if(hotel?.masia)openBays(tops,block,false)
    covering(tops,block,hotel?.roof??towerRoof(band),cap,false)
  }
  return {skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
@@ -239,6 +242,7 @@ export function skyline({group,seed}){
    const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
+     if(hotel?.oriel){oriel(far,block,i,true);continue}
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
      const face=ring===p?block.fronts?.[i]:null
      const bays=face?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
@@ -251,6 +255,7 @@ export function skyline({group,seed}){
      outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]
+   if(hotel?.masia)openBays(far,block,true)
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)
  }
  return {tops:pack(far)}

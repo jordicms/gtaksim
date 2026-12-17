@@ -35,7 +35,7 @@ export const crossingShops=['mapfre','hotel-avenida','da-capo','nibu','beni-blan
  'the-phone-shop','multiopticas','mi-rinconcito','a-mitges','bazar-nuevo-siglo',
  'fruteria-carmen','degusto','atmosfera-sport','amore','roots',
  'royalty','kids-us','cristobal-floro','spezia','claudio','inter-shopping-benicassim','dormoa',
- 'ujibike','kushala','beep-benicasim','chino-hung','auto-reparaciones-morales-sl']
+ 'istanbul','aura','kushala','sedano-interiorismo','beep-benicasim','chino-hung','auto-reparaciones-morales-sl']
 const illustracioStyles={
  'blazquez':['naranja','none','caps','stone'],
  'farmacia-manuel-marti':['verde','none','caps','stone'],
@@ -190,10 +190,19 @@ const gualStyles={
 const bodolzStyles={
  'carmelitano':['granate','none','serif','convent'],
 }
-export const centreShops=[...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const torresStyles={
+ 'enredados':['pizarra','none','serif','white'],
+ '33studio':['botella','none','serif','white'],
+ 'mitacci':['hierro','none','serif','brick'],
+ 'tintoreria-les-torres':['azulejo','none','caps','brick'],
+ 'aigua-sens':['cielo','none','sans','brick'],
+ 'ujibike':['carmin','none','caps','brick'],
+}
+export const centreShops=[...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'masia-pisos':'33studio','evian-terrazas':'enredados','torres-pisos':'tintoreria-les-torres',
  'carmel-piso':'carmelitano','carmel-balcones':'carmelitano','carmel-cornisa':'carmelitano','carmel-arco':'carmelitano',
  'gual-ladrillo':'snap','gual-mirador':'clinica-urko-tarrega','gual-balcon':'snap','gual-curva':'centro-educativo-mediterraneo',
  'mara-piso':'mara-brasa','mara-lado':'mara-brasa',
@@ -204,6 +213,26 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'masia-rincon':'enredados',
+ 'masia-bajo':'enredados',
+ 'masia-garaje':'33studio',
+ 'masia-lamas':'33studio',
+ 'evian-zocalo':'enredados',
+ 'evian-chaflan':'enredados',
+ 'evian-garaje':'mitacci',
+ 'evian-portal':'mitacci',
+ 'evian-ventanas':'mitacci',
+ 'evian-cierre':'mitacci',
+ 'torres-lunas':'tintoreria-les-torres',
+ 'torres-portal':'tintoreria-les-torres',
+ 'torres-persiana':'tintoreria-les-torres',
+ 'spa-lamas':'aigua-sens',
+ 'spa-placa':'aigua-sens',
+ 'uji-tienda':'ujibike',
+ 'uji-banda':'ujibike',
+ 'uji-vado':'ujibike',
+ 'uji-lateral':'ujibike',
+
  'carmel-patio':'carmelitano',
  'carmel-nave':'carmelitano',
  'carmel-ala':'carmelitano',
@@ -484,7 +513,7 @@ export const bayerSides={'dinamic-side':'dinamic','nou-side':'nou-cafe','arbas-s
 export const avenueSides={'kailani-side':'kailani','phone-side':'the-phone-shop','roots-side':'roots',
  'shopping-side':'inter-shopping-benicassim','colchon-side':'dormoa','hung-side':'chino-hung',
  'morales-side':'auto-reparaciones-morales-sl','morales-office':'auto-reparaciones-morales-sl',
- 'castello-fruit':'kushala','castello-porch':'ujibike'}
+ 'sedano-puerta':'sedano-interiorismo','sedano-lateral':'sedano-interiorismo'}
 export const artwork=[...elevations,...Object.keys(centreSides),...Object.keys(centreStoreys),...Object.keys(avenueSides),...Object.keys(bayerSides),...Object.keys(tomasSides),'dental-side','neutral-side','vicente-side',...upperShops.map(id=>id+'-upper')]
 // The first atlas keeps generic panels and names. The second holds a
 // lightweight version of every painted front. A moving set of up to
@@ -539,6 +568,11 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...torresStyles,
+ 'aura':['rosa','none','serif','brick'],
+ 'istanbul':['carmin','none','caps','brick'],
+ 'kushala':['blanco','none','serif','brick'],
+ 'sedano-interiorismo':['negro','none','serif','brick'],
  ...bodolzStyles,
  ...gualStyles,
  ...aquaticStyles,

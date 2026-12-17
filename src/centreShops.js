@@ -19,6 +19,7 @@ import {clotPanels,clotTrim,clotBalcony} from './clotShops.js'
 import {aquaticPanels,aquaticTrim,aquaticBalcony} from './aquaticShops.js'
 import {gualPanels,gualTrim,gualBalcony} from './gualShops.js'
 import {bodolzPanels,bodolzTrim,bodolzBalcony} from './bodolzShops.js'
+import {torresPanels,torresTrim,torresBalcony} from './torresShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 
@@ -48,6 +49,7 @@ export const centrePanels={
  ...aquaticPanels,
  ...gualPanels,
  ...bodolzPanels,
+ ...torresPanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
  'kilkenny-centro-de-ingles':english,'querol-blind':shutters,'querol-garage':shutters,
@@ -462,6 +464,7 @@ export function centreTrim(store,b,depth,width,height){
  if(Object.hasOwn(aquaticPanels,id))return aquaticTrim(id,b,depth,width,height)
  if(Object.hasOwn(gualPanels,id))return gualTrim(id,b,depth,width,height)
  if(Object.hasOwn(bodolzPanels,id))return bodolzTrim(id,b,depth,width,height)
+ if(Object.hasOwn(torresPanels,id))return torresTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)
  const flag=(x,y,color,edge=iron,span=.58)=>{
@@ -606,6 +609,7 @@ export function centreBalcony(store,slab,length,bays,level,floor){
  if(aquaticBalcony(store,slab,length,level,floor))return true
  if(gualBalcony(store,slab,length,level,floor))return true
  if(bodolzBalcony(store,slab,length,level,floor))return true
+ if(torresBalcony(store,slab,length,level,floor))return true
  if(illustracioBalcony(store,slab,length,level,floor))return true
  const {id}=store,y=level*floor
  if(id==='kilkenny-centro-de-ingles'){

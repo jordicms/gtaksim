@@ -4,6 +4,7 @@ import {dist} from './geo.js'
 // A crossing road must not decorate gardens beyond those blocks.
 export const inTown=(x,z)=>x> -1430&&x< -685&&z> -730&&
  (z<265||x> -1015&&x< -805&&z<296||x> -1182&&x< -1028&&z<365)
+export const byTorres=r=>r.id===374568960||r.id===23946286||r.id===23945682||r.id===223025592||r.id===586081314
 export const byBodolz=r=>r.id===23957833||r.id===24020081||r.id===24020082
 export const bySequiota=r=>r.id===23957522||r.id===23957692
 export const bySegarra=r=>r.id===105892225||r.id===263078631
@@ -68,7 +69,9 @@ export function streetIndex(roads){
    // Both approaches to Castelló have a separate promenade plan, but
    // use the same street name and wall plaques in the walking tour.
    const gual=r.id===24020175||r.id===24020118
-   const main=streetType(r)||(gual?'lane':undefined),kind=main||secondary(r)
+   // Extend the frontages along Évian and the block between the
+   // bicycle shop, the dry cleaner and the spa. Leave the path free.
+   const main=streetType(r)||(gual||byTorres(r)?'lane':undefined),kind=main||secondary(r)
    if(!kind)continue
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i]

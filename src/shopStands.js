@@ -11,6 +11,8 @@ import {move,yaw,segment} from './geo.js'
 // Shift the ring to its first corner before joining the short edges.
 const startAtCorner=new Set([20071,20870,21464])
 const runs=new Map([
+ // La Masia. Preserve the two entrances underneath its rounded bays.
+ [18183,[38,10,13,14,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,34,36,38]],
  // The school window, dental practice and entrances 2 and 4 are
  // continuous across the short cadastral segments below the balconies.
  [17433,[79,62,63,66,67,70,72]],

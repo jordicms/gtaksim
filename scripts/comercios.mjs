@@ -185,7 +185,9 @@ function assign(g,items){
 const northWidths={'mara-brasa':15.76,snap:9.24,'pabellon-municipal':16.06,'montecasim-i':9.2,'puente-de-hierro':3.88,'aluminios-torguel':12.16,solet:11.83}
 const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kailani:6.62,'silvia-guirado':3.04,
  'la-vina':4.76,'atmosfera-sport':6.74,claudio:5.7,'inter-shopping-benicassim':4.48,
- dormoa:15.66,ujibike:5.92,kushala:6.19,'beep-benicasim':6.43,'chino-hung':8.65}
+ // The corner beyond the white lobby wraps round into Il·lustració.
+ istanbul:9.63,aura:6.19,kushala:6.66,'sedano-interiorismo':6.52,
+ dormoa:15.66,'beep-benicasim':6.43,'chino-hung':8.65}
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
@@ -366,6 +368,8 @@ function approach(map,used){
      // Avoid blocking the nose-in row in front of the long wall
      // in Mossén Elíes, including when leaving in a borrowed car.
      if(id==='lavamac-benicassim'&&p[1]< -48.6)continue
+     // Leave space to swing out of all six bays when arriving at the 7.
+     if(id==='33studio'&&p[0]> -884&&p[0]< -826&&p[1]>359)continue
      if(!s.safe(p,2))continue
      const snap=s.net.snap(p,true,true)
      if(snap.d<.015&&line(s.blocked,move(p,snap.yaw,-1.68),move(p,snap.yaw,1.68),1.04))return p
@@ -392,7 +396,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa','istanbul'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -430,7 +434,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1

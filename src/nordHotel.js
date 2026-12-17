@@ -1,3 +1,4 @@
+import {TorusGeometry} from 'three'
 import {kit,ivory,white,ink,wood,green,light,clay} from './hotelGardens.js'
 import {nordSites as sites} from './nord.js'
 import {offset} from './ratlla.js'
@@ -21,13 +22,15 @@ function mast(k,i){
    o('#ffd739',x,z+.029,6.151+.34*Math.cos(a),.044,.053,.044)
  }
 }
+// One low-poly tyre, instanced at the hotel, pool and bike rental.
+const tyre=new TorusGeometry(.312,.028,5,20)
 export function bikeRack(k){
- const {b,t,o}=k
+ const {b,t,o,instance}=k
  for(let j=0;j<3;j++){
    const u=(j-1)*.774,c=[blue,'#b63939',ink][j]
    for(const z of [-.516,.516]){
-     t(ink,u,z,.385,.339,.062,.339,0,0,half)
-     t('#afb5ac',u,z,.385,.281,.079,.281,0,0,half)
+     instance(tyre,ink,u,z,.385,1,1,1,half)
+     for(let q=0;q<7;q++)b('#afb5ac',u,z,.385,.013,.599,.013,0,q*Math.PI/7)
      t(ink,u,z,.385,.049,.112,.049,0,0,half)
    }
    b(c,u,0,.441,.049,.083,.933)

@@ -4,6 +4,12 @@
 // The narrow parts along these lanes project from the upper storeys.
 // Their supporting ground floors belong to the adjoining volumes.
 const projections=new Set([
+ // La Masia. The oriels stand above the hairdresser's and the
+ // entrance to number 7. Both faces of Évian have overhangs.
+ '-880.2,389.5/-879.6,390.3','-887.4,374.3/-888.4,374.2','-867.8,379.6/-865.5,377.7',
+ '-885.5,355/-886.5,354.9','-885,349.8/-885.8,349.7','-880.3,342.3/-883,345',
+ '-879,341/-877.9,339.9','-868.1,340.1/-871.8,340.4',
+ '-829.2,322.5/-828.3,322.4','-840.6,323.5/-840.5,324.5',
  // The garage doors at García Sangüesa 14 stand behind this overhang.
  '-1073.6,70.3/-1073.5,69.2',
  // Desert and Cubells. The curved bay, Interlagos and the long
@@ -178,7 +184,7 @@ export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
  // Three volumes in Correus start at the same corner. Check the edge.
- return x> -1200&&x< -805&&z> -434&&z<362&&projections.has(b.p[0]+'/'+b.p[1])
+ return x> -1200&&x< -805&&z> -434&&z<390&&projections.has(b.p[0]+'/'+b.p[1])
 }
 const hall=new Set(['-1042.7,-287','-1021.7,-284.4','-1034.1,-304.5','-1017.4,-294.5'])
 const theatre=new Set(['-945.3,-277.4','-946.3,-289.2','-941.9,-276.5','-931.3,-273.8',

@@ -11,7 +11,8 @@ export const ivory='#fffaf0',sand='#e5cbaa',white='#f6f7ee',ink='#2e3031',red='#
 export function kit(view,p){
  const {local,height,paving}=view
  const q=(x,z,a=0)=>{const t=offset(p,x,z);t[2]+=a;return t}
- const b=(...args)=>local(p,box,...args)
+ const instance=(shape,...args)=>local(p,shape,...args)
+ const b=(...args)=>instance(box,...args)
  const t=(...args)=>local(p,tube,...args)
  const o=(...args)=>local(p,ball,...args)
  const seto=(...args)=>local(p,view.plants.Seto,...args)
@@ -31,7 +32,7 @@ export function kit(view,p){
      paving.quad(spot(i,j),spot(i,j+1),spot(i+1,j+1),spot(i+1,j),(i+j)%3===1&&grain?grain:c)
    }
  }
- return {q,b,t,o,seto,sign,floor,point,p,y0}
+ return {q,b,t,o,seto,sign,floor,point,p,y0,instance}
 }
 
 function planted(view,item){

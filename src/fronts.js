@@ -11,7 +11,7 @@ import {upperTrim} from './musicShops.js'
 import {shopTrim,storefront,upperPanel} from './shopPanes.js'
 import {special} from './visits.js'
 import {civicBlock,suspended,openCourt} from './civic.js'
-import {atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlates} from './streets.js'
+import {byTorres,atlasHeight,atlasWidth,plateTile,wallTile,inTown,streetIndex,streetPlates} from './streets.js'
 
 // Use the actual facing edges. A centre point alone would also decorate
 // party walls, courtyards and the next building behind a narrow townhouse.
@@ -69,7 +69,7 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
      const front={kind:q.kind,way:q.id,style,seed,side,reach}
      // Distance from the façade to the near edge of the road. Unlike
      // reach, this includes the public pavement and the parking bay.
-     if(inTown(mx,mz))front.curb=d-q.width*.5
+     if(inTown(mx,mz)||byTorres(q))front.curb=d-q.width*.5
      edges[i]=front
      // Keep street plaques off the wider shop bands where awnings project.
      // The carved wooden panels of the mirador at Metge Segarra 13

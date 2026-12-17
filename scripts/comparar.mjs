@@ -4,6 +4,32 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ torres:{title:"Évian y Les Torres",views:[
+  ["las-dos-caras-de-evian","Al salir de Querol se ven a la vez la terraza de ladrillo y los miradores de color verde."],
+  ["el-zocalo-de-ladrillo","El zócalo de ventanas enrejadas se adapta a tres tramos del mismo bloque."],
+  ["en-el-chaflan-de-enredados","La doble puerta de Enredados ocupa el chaflán pequeño bajo el mirador."],
+  ["los-miradores-verdes","Los cristales, las persianas y los paños curvos de La Masia."],
+  ["el-taller-de-mitacci","El hueco de Mitacci entre la persiana cerrada y el vado."],
+  ["la-vuelta-de-las-burbujas","Los tres anuncios del escaparate de la tintorería al volver la esquina."],
+  ["el-banco-de-les-torres","Los árboles y el banco de Les Torres junto al paso de cebra."],
+  ["la-puerta-roja-de-evian","La franja negra y el muro rojo recorren el número 19 hasta la esquina."],
+  ["las-bicis-del-19","Bicicletas con cestas y sillitas frente a la zona de alquiler."],
+  ["la-balaustrada-del-paseo","La barandilla y las luces de globo siguen la curva del paseo."],
+  ["el-cauce-del-farcha","El cauce seco con grava y vegetación en la otra orilla."],
+  ["el-balcon-del-spa","La placa de la calle a la izquierda del chaflán de Aigua Sens."],
+  ["la-curva-de-carles-salvador","La hilera de coches se interrumpe antes del paso peatonal."],
+  ["el-siete-de-la-masia","El balcón abierto y el peto sobre el 7 junto al garaje verde."],
+  ["los-tres-relieves","Las tres molduras continúan a lo largo del mismo edificio."],
+  ["del-istanbul-a-aura","El rótulo y los platos de Istanbul junto a las flores de Aura."],
+  ["las-flores-del-58","La secuencia de comercios y el portal del 58 de Castelló."],
+  ["los-toldos-de-sedano","La puerta de color teja enlaza los dos escaparates bajo los toldos de rayas."],
+  ["ilustracio-a-rayas","Las lámparas y los muebles vistos desde la calle de Il·lustració."],
+  ["luces-en-el-58","La esquina iluminada después del cierre."],
+  ["local-33studio","La inscripción sobre el portal de La Masia en Eco.",true],
+  ["local-aigua-sens","La placa junto al cristal opaco del spa en Eco.",true],
+  ["la-ultima-bici","La última bici a la luz de las farolas en Eco.",true],
+  ["las-farolas-de-carles","El paseo del Farcha después de anochecer en Eco.",true]
+ ]},
  gual:{title:"Jutge Manuel Gual y Marabrasa",views:[
   ["el-paseo-del-jutge","Dos hileras de palmeras siguen la pendiente hasta la avenida de Castelló."],
   ["las-dos-calzadas","Las dos señales en la desembocadura de las calzadas."],

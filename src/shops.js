@@ -45,6 +45,24 @@ export function retailBlocks(map,solid,labels=[]){
      face.way=297971729
      face.curb=0
    }
+   if(bi===18183||bi===18222||bi===18219||bi===18244){
+     // The return of a run of red brick terraces faces the same road
+     // as the hairdresser across the street. Repeat the balcony bays
+     // over each continuous frontage, including the 30 m basement.
+     const key=bi===18183?'masia-pisos':bi===18222?'evian-terrazas':'torres-pisos'
+     const tile=artwork.indexOf(key)
+     face.gallery=[tile,tile]
+     face.galleryDepth=.059
+     // A cut corner has no parallel road. The paved apron of each
+     // turn is drawn by the street plan, up to both crosswalks.
+     face.curb??=0
+     if(!corner){
+       if(style.id==='enredados'||style.id==='ujibike')face.way=374568960
+       if(style.id==='33studio'||style.id==='aigua-sens')face.way=23946286
+       if(style.id==='tintoreria-les-torres')face.way=23945682
+     }
+   }
+   if(style.id==='mitacci'&&!corner)face.way=374568960
    if(style.id==='b-travel')face.curb=0
    if(bi===17433&&i>=62){
      face.way=24020175
@@ -127,7 +145,37 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='carmelitano'){
+   if(row.id==='enredados'){
+     wing(18183,10,'masia-rincon')
+     wing(18183,12,'masia-bajo')
+     // The bars across the basement repeat opposite the shop.
+     const p=buildings[18222].p,w=dist(p[3],p[0])/3
+     for(let j=0;j<3;j++)attach([18222,3,-1,w*j,w*(j+1),.3],
+       {...style,panel:'evian-zocalo',elevation:artwork.indexOf('evian-zocalo')},true)
+     wing(18222,0,'evian-chaflan')
+   }else if(row.id==='33studio'){
+     wing(18183,27,'masia-garaje')
+     wing(18183,29,'masia-lamas')
+   }else if(row.id==='mitacci'){
+     wing(18204,2,'evian-garaje')
+     wing(18210,5,'evian-cierre')
+     wing(18215,2,'evian-portal')
+     wing(18214,4,'evian-ventanas')
+   }else if(row.id==='tintoreria-les-torres'){
+     wing(18219,15,'torres-lunas')
+     wing(18219,17,'torres-portal')
+     wing(18219,18,'torres-persiana')
+   }else if(row.id==='aigua-sens'){
+     wing(18219,0,'spa-lamas')
+     wing(18219,20,'spa-placa')
+   }else if(row.id==='ujibike'){
+     wing(18244,14,'uji-banda')
+     wing(18244,15,'uji-tienda')
+     wing(18244,16,'uji-vado')
+     wing(18244,10,'uji-lateral')
+     wing(18244,11,'uji-banda')
+     wing(18244,12,'uji-banda')
+   }else if(row.id==='carmelitano'){
      infill('carmel-patio',0,row.wall[3])
      infill('carmel-patio',row.wall[4])
      wing(16857,7,'carmel-nave')
@@ -434,14 +482,9 @@ export function retailBlocks(map,solid,labels=[]){
    }else if(row.id==='auto-reparaciones-morales-sl'){
      wing(13872,4,'morales-office')
      wing(13871,4,'morales-side')
-   }else if(row.id==='kushala'||row.id==='ujibike'){
-     // Infill the intervening bays without a duplicate shop, route or
-     // sign. The widths come from the same directory as the main fronts.
-     const [bi,i,side,lo]=row.wall,fruit=row.id==='kushala'
-     const panel=fruit?'castello-fruit':'castello-porch'
-     const start=fruit?0:catalog.find(t=>t.id==='kushala').wall[4]
-     if(lo>start+.28)attach([bi,i,side,start,lo,.35],
-       {...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
+   }else if(row.id==='sedano-interiorismo'){
+     wing(17832,6,'sedano-puerta',undefined,.94)
+     wing(17832,7,'sedano-lateral',undefined,1.28)
    }else if(row.id==='kailani'){
      wing(18972,0,'kailani-side')
    }else if(row.id==='the-phone-shop'){

@@ -22,7 +22,7 @@ export const renamed=new Map([
  ['local-pepes-pollos','local-degusto'],
  ['local-druni','local-druni-sant-tomas'],
  ['local-sara','local-portal-castello-62'],
- ['local-sedano','local-portal-castello-62'],
+ ['local-sedano','local-sedano-interiorismo'],
  ['local-bufambo','local-ay-carino'],
  ['local-fuit','local-fuit-lounge'],
  ['local-acapulpo','local-acapulco'],

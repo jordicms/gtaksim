@@ -42,7 +42,7 @@ export function castelloPlan(map,obstacles=[],parked=[]){
      fixture('lamp',t,.18,.18,{k})
    }
  }
- for(const [k,rows] of [[1,[37.59,55,67,97,102,121,128,159,172,183,200,254,267.46,299,308.9,326,350.9,364,373,391]],
+ for(const [k,rows] of [[1,[37.59,55,67,97,102,121,128,159,172,183,200,258.45,271.57,299,308.9,326,350.9,364,373,391]],
                          [-1,[27,36,49,63,90,116,125,133,138.3,167,175,182,199,223,248,259.2,291,304,310.5,328,336,355,384,394]]]){
    for(const z of rows){
      // Leave the direct pavement between Abella and Antonio Mata open.

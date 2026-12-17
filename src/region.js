@@ -17,6 +17,11 @@ import {SIZE} from './stream.js'
 export const green={airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
+// The survey marks the whole seasonal channel as water. Keep its exact
+// polygon, including the upstream section, in the dry summer palette.
+export function landColour(k,p){
+ return k==='water'&&p.some(([x,z])=>x===-803.4&&z===355.5)?'#d5c9b0':green[k]
+}
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
    float haze=1.-exp(-.00065*max(vFogDepth-42.,0.));
@@ -27,7 +32,7 @@ function terrainFog(shader){
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
  const trees=woodland(terrainFog,props)
  const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports}=map.street||map.inland||{}
- const manual=(x,z)=>town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const manual=(x,z)=>town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -254,7 +259,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    ctx.setTransform(scale,0,0,scale,(-cx+2)*scale,(-cz+2)*scale)
    for(let j=cell.zones.length-1;j>=0;j--){
     const {p,k}=cell.zones[j]
-    ctx.fillStyle=green[k];ctx.beginPath()
+    ctx.fillStyle=landColour(k,p);ctx.beginPath()
     for(const [x,z] of p)ctx.lineTo(x,z)
     ctx.closePath();ctx.fill()
    }

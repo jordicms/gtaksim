@@ -6,8 +6,9 @@ const pair=[-1,1]
 export const southRow={
  royalty:cafe,'kids-us':academy,'cristobal-floro':electro,spezia:blackShop,claudio:barber,
  'inter-shopping-benicassim':corner,'shopping-side':corner,dormoa:beds,'colchon-side':beds,
- 'beep-benicasim':computers,'chino-hung':restaurant,'hung-side':restaurant,kushala:yoga,ujibike:cycles,
- 'castello-fruit':groceries,'castello-porch':lobby,'auto-reparaciones-morales-sl':garage,
+ 'beep-benicasim':computers,'chino-hung':restaurant,'hung-side':restaurant,
+ istanbul,aura:flowers,kushala:yoga,'sedano-interiorismo':sedano,'sedano-puerta':sedano,
+ 'sedano-lateral':sedano,'auto-reparaciones-morales-sl':garage,
  'morales-side':garage,'morales-office':garage
 }
 export function paintSouthRow(id,tools){
@@ -180,67 +181,173 @@ function restaurant({r,wall,pane,bright,write,table,oval,doors,lamp},id){
  }
 }
 
-function yoga({r,pane,doors,wall,write,bright,oval,line,leaves}){
+// A common wall at number 58. From the corner towards the centre,
+// the shutter stays on the left of the studio with the white recess.
+function yoga({r,pane,doors,wall,write,bright,oval,line,leaves,blind,menu}){
+ const sky='#3886aa',navy='#1b4964'
+ wall(white)
+ blind(1,63,131,193,'#949492',32)
+ r(stone,0,58,136,9)
+ r('#eee9dd',138,13,367,50)
+ bright('KUSHALA',321,32,220,24,navy,'Georgia','normal')
+ write('CENTRO DE YOGA Y BIENESTAR',321,50,272,10,navy)
+ for(const x of [180,466]){
+   oval('#76b8c2',x,37,22,19)
+   oval(white,x,37,17,15)
+   write('ॐ',x,39,26,19,navy,'Arial','normal')
+ }
+ pane(148,68,353,167,white,3)
+ r('#40708c58',160,78,99,145)
+ r('#c2dfe282',383,78,111,145)
+ // Splayed reveals, checkerboard floor and lower rail.
+ for(const s of pair){
+   const x=321+s*69
+   line(white,321+s*176,68,x,91,7);line(white,321+s*171,237,x,213,6)
+ }
+ for(let j=0;j<5;j++)for(let i=0;i<17;i++)
+   r((i+j)%2?navy:'#e0d6b7',149+i*20.65,216+j*8,21,8)
+ doors(249,86,145,137,white)
+ r('#efe4cf73',256,99,131,107)
+ for(let j=0;j<6;j++){
+   const k=j*.42-1.05
+   line(sky,201,156,201+33*Math.sin(k),156-36*Math.cos(k),4)
+ }
+ oval(sky,201,107,9,8)
+ write('KUSHALA',202,172,78,11,white)
+ r('#f8f6e8df',401,95,84,104)
+ for(const [j,label] of ['YOGA','MEDITACIÓN','PILATES','TALLERES'].entries()){
+   write(label,443,111+22*j,73,9,navy)
+   r(sky,418,119+22*j,50,1.5)
+ }
+ menu(179,185,54,60,'Yoga')
+ for(const x of [163,476]){
+   leaves(x,216);r('#806956',x-11,222,22,26);r(cream,x-13,217,26,6)
+ }
+}
+function flowers({r,pane,doors,wall,write,bright,oval,line,leaves}){
  wall('#e5bba0');r('#d8aa8d',0,231,512,25)
  r('#edd9b2',50,32,429,18)
  pane(70,87,369,153,'#a8b99a',4)
  doors(147,92,139,159,'#92a48a')
  r('#a3b595',75,215,361,24)
- r('#496954',156,81,207,36)
- bright('KUSHALA',256,96,164,22,white,'Georgia','normal')
- write('YOGA   ·   BIENESTAR',257,111,128,8,cream)
+ r('#829e85',156,81,207,36)
+ bright('A U R A',256,96,130,21,white,'Georgia','normal')
+ write('TIENDA ESOTÉRICA',257,111,139,8,cream)
  for(let j=0;j<68;j++){
    const x=60+(j*73)%397,y=52+9*Math.sin(j*1.7)
    oval(j%3?'#3c5a45':green,x,y,21,8)
-   oval([rose,cream,white,'#774054'][j%4],x+4,y-5,6,5)
+   for(let p=0;p<5;p++)oval(j%4?white:'#f0c4ba',x+4+4*Math.cos(p*1.257),y-6+4*Math.sin(p*1.257),3.7,3.8)
+   oval(gold,x+4,y-6,2.1,2.4)
  }
  for(const x of [59,455]){
    line('#66523d',x,51,x,136,5)
-   for(let j=0;j<12;j++)oval(j%2?green:cream,x+3*Math.sin(j),62+6*j,7,5)
+   for(let j=0;j<22;j++)oval(j%3?green:white,x+5*Math.sin(j),62+6*j,7,5)
  }
  for(const x of [39,477])leaves(x,219)
 }
-function cycles({r,wall,pane,doors,bright,line,oval,leaves}){
- wall('#5c6160')
- r(iron,10,5,493,58)
- bright('UJI',164,28,102,36,'#ffe85f','Arial','italic bold')
- bright('BIKE',299,28,157,36,white,'Arial','italic bold')
- for(let i=0;i<32;i++)r(i%2?white:iron,16+15*i,53,15.2,21)
- pane(18,76,327,154,silver);doors(353,76,141,177,iron)
- for(const [x,y,col] of [[99,189,'#eb783a'],[248,153,'#dfdebe']]){
-   for(const s of pair){
-     oval(silver,x+s*47,y,34,32);oval(dark,x+s*47,y,29,27)
-     for(let k=0;k<8;k++)line(greyInk,x+s*47,y,x+s*47+28*Math.cos(k*.785),y+27*Math.sin(k*.785),1)
-     oval(white,x+s*47,y,3,3)
-   }
-   for(const [u,v,a,b] of [[-47,0,0,0],[-47,0,-12,-32],[-16,-47,0,0],[0,0,30,-32],[-12,-32,30,-32],[47,0,25,-49]]){
-     line(col,x+u,y+v,x+a,y+b,4)
-   }
-   r(iron,x-29,y-51,25,6);r(cream,x+18,y-53,21,4)
- }
- leaves(26,227)
-}
-function groceries({wall,r,pane,doors,write,oval,stock}){
- const veg=['#8faa46','#efba4a','#cc4638','#a85a40','#ffdc91','#6b7c37']
+function istanbul({wall,r,pane,doors,write,bright,oval,table,line}){
+ const emerald='#145c41',leaf='#99af47'
  wall(white)
- for(let j=0;j<21;j++)for(const y of [15,64])oval(veg[j%6],16+j*24,y,10,8)
- write('FRUTAS Y VERDURAS',256,31,341,16,'#853b24')
- write('ALIMENTACIÓN Y CARNICERÍA',256,48,426,17,'#853b24')
- doors(58,79,235,174,white);pane(294,79,158,162,white)
- stock(300,112,148,121,veg)
- for(let i=0;i<7;i++)for(let j=0;j<5;j++){
-   oval(veg[(i+j)%6],317+i*19,113+j*25,8,6)
-   r(green,302,119+j*25,144,6)
+ r(emerald,5,8,502,60)
+ r('#fff9ec',9,11,494,55)
+ bright('ISTANBUL DONER KEBAB',256,31,423,25,'#c92722')
+ write('PIZZERÍA   ·   TACOS   ·   POLLO FRITO',256,54,316,14,emerald)
+ const dish=(x,y,n)=>{
+   oval(iron,x,y,21,26);oval(white,x,y,20,24)
+   oval('#e3b872',x,y,17,19)
+   for(let j=0;j<19;j++){
+     const a=j*2.4,t=2.98*Math.sqrt(j)
+     oval([red,'#8e491b','#fcde63',leaf,cream,'#b36327'][(j+n)%6],x+t*Math.cos(a),y+t*1.3*Math.sin(a),3.5,4.2)
+   }
  }
- for(let j=0;j<7;j++)for(const x of [24,480])oval(veg[(j+3)%6],x,87+23*j,14,9)
+ doors(65,75,193,176,white);pane(265,75,187,154,white,2)
+ table(281,159,62,47,'#d7c189');table(370,159,58,47,'#d7c189')
+ for(const x of [31,480]){
+   r(emerald,x-26,74,52,170)
+   for(let j=0;j<3;j++)dish(x,102+j*54,j)
+   for(let j=0;j<8;j++){
+     line(leaf,x-24,74+j*22,x-18,87+j*22,2)
+     line(gold,x+22,85+j*22,x+18,75+j*22,3)
+   }
+ }
+ r(emerald,264,181,189,71)
+ for(let i=0;i<4;i++)dish(291+i*45,215,i)
+ for(let i=0;i<2;i++)dish(100+i*124,116,i+3)
+ r('#db6d18',27,183,31,69);oval(ice,42,169,15,20)
+ for(let i=0;i<14;i++)oval([red,blue,green,gold][i%4],33+i*7%20,165+i*11%21,3,3)
+ r(silver,318,202,15,51);r(iron,315,199,21,6)
 }
-function lobby({wall,r,doors,pane,blind,write}){
- wall(white)
- r('#d4cec3',4,70,153,186);doors(30,75,97,181,iron)
- write('58',78,55,33,13,iron)
- blind(171,59,129,196,'#76726e',24)
- pane(325,76,175,114,white,4)
- r(stone,0,237,512,19)
+// The dark striped cloth turns across the burnt-red entrance.
+function sedano({wall,r,pane,doors,bright,oval,line,leaves,write},id){
+ const cut=id==='sedano-puerta',long=id==='sedano-lateral',clay='#b4563b'
+ wall('#e6dccd')
+ if(cut){
+   r(clay,0,8,512,248)
+   doors(104,67,304,189,iron)
+   r('#92524388',114,77,283,162)
+   bright('SEDANO',256,118,211,27,white,'Georgia','normal')
+   write('INTERIORISMO',256,145,187,13,white)
+   r(cream,0,244,512,12)
+ }else{
+   if(!long){
+     r('#bcb7ad',385,12,127,244);r('#635c51',393,64,114,192)
+     doors(404,76,92,177,white)
+     write('58',451,48,54,21,iron)
+     for(let i=0;i<5;i++)r(silver,393,130+i*6,10,3)
+   }
+   for(let j=0;j<(long?2:1);j++){
+     const x=long?6+256*j:5,w=long?243:374
+     pane(x,66,w,173,iron,3)
+     const warm=long&&j,brass='#d5a770',linen='#e9d3b1'
+     r('#493529ac',x+5,73,w-10,156)
+     // Three pendants at different drops, one grouping per window.
+     // A thin cord and reflections keep their scale behind the glass.
+     for(let i=0;i<3;i++){
+       const u=x+w*(i+.5)/3,v=108+13*((i+j)%3),radius=w*(i===1?.061:.049)
+       for(let p=0;p<3;p++)oval('#fcce7321',u,v+11,radius*(1.9-p*.32),19-p*4)
+       line(brass,u,73,u,v-11,1.8)
+       r(brass,u-2,v-19,4,9)
+       for(let n=0;n<8;n++){
+         const k=radius*(.37+n*.088)
+         r(n%2?'#b57b4d':'#d39b54',u-k,v-12+n*1.68,2*k,2.1)
+       }
+       oval('#674330',u,v+2,radius,4.3)
+       oval('#ffe7a7',u,v+2,radius*.92,3.8)
+       oval('#fff9d8',u,v+3,4,5)
+     }
+     bright(j?'MODISS':'porada',x+w*.5,154,w*.5,18,white,'Georgia','normal')
+     for(let i=0;i<2;i++){
+       const u=x+w*(.154+i*.458),m=w*.236
+       oval('#261c1ad4',u+m*.48,223,m*.85,4)
+       for(const dx of [.09,.91])line(oak,u+m*dx,199,u+m*(dx*1.13-.065),222,4)
+       if((i+j)%2){
+         // Slatted sideboard, recessed plinth and ceramic vase.
+         r('#5f4032',u,183,m,24)
+         for(let j=0;j<14;j++)r(j===7?'#432e25':'#ba8156',u+j*m/14,184,m*.052,21)
+         r('#d4a074',u-2,181,m+4,4)
+         oval(linen,u+m*.21,174,6,8);r(linen,u+m*.21-2,165,4,6)
+         r('#d9c2a8',u+.531*m,177,m*.31,4);r('#973f36',u+.562*m,174,m*.28,3)
+       }else{
+         const fabric=warm?'#b3b193':'#ce9e7c'
+         r(fabric,u+3,174,m-6,29);oval(fabric,u+m*.5,176,m*.455,8)
+         r('#815b47',u,198,m,11)
+         r(linen,u+3,194,m-6,9)
+         for(const dx of [0,m-6]){r(fabric,u+dx,184,6,23);oval(linen,u+dx+3,184,3.5,2)}
+         oval('#f5bc67',u+m*.67,184,8,10)
+       }
+     }
+     for(const u of [.31,.65]){
+       line('#e1edf41a',x+u*w+19,79,x+u*w-42,222,10)
+       line('#e1edf41c',x+u*w+27,79,x+u*w-34,222,3)
+     }
+     r('#abc7cd18',x+5,74,w-10,156)
+   }
+   if(!long)leaves(30,217)
+ }
+ const extent=cut||long?512:382,n=long?48:cut?11:21
+ r(iron,0,39,extent,33)
+ for(let j=0;j<n;j+=2)r(white,j*extent/n,39,extent/n,32)
+ r('#111b2344',0,62,extent,17)
 }
 
 // The blue band is continuous over all three cadastral edges.
@@ -331,25 +438,55 @@ export function trimSouthRow(store,b,depth){
      posts(oak,[95,255,415],82,252,8);knob(270)
    }
  }else if(id==='kushala'){
+   header(silver,62,68,132);header(white,65,321,353)
+   posts(white,[147,248,394,500],68,237,5)
+   knob(312,159);knob(330,159)
+   for(const x of [165,476]){
+     b(oak,x,231,.212,20,36,.261)
+     b(cream,x,214,.212,24,5,.302)
+     b(green,x,198,.198,21,29,.26)
+   }
+   b(iron,202,217,.32,43,59,.08,0,-.183)
+   b(cream,202,199,.351,31,3,.064)
+   for(let i=0;i<4;i++){
+     b(cream,191,210+i*6,.373+i*.017,2,2,.022)
+     b(silver,204,210+i*6,.373+i*.017,19-i%3*3,1.25,.025)
+   }
+ }else if(id==='aura'){
    posts('#9fae96',[70,150,281,438],90,241)
    shade('#e6c9a1',32,.82,263,417,cream)
    for(let j=0;j<20;j++){
      const x=70+j*20
      b(green,x,57,.171,23,14,.126,.28)
-     b(j%2?rose:cream,x+3,57+j%3*3,.253,8,7,.08,j*.82)
+     b(j%5?white:rose,x+3,57+j%3*3,.253,8,7,.08,j*.82)
    }
    knob(208)
- }else if(id==='castello-fruit'){
-   header(white,71);posts(white,[57,175,293,451],80,243,4)
-   for(let j=0;j<4;j++)b(green,382,124+27*j,.17,148,5,.23)
- }else if(id==='castello-porch'){
-   header(silver,58,235,134);posts(white,[325,410,498],76,190)
-   header(stone,191,413,183)
- }else if(id==='ujibike'){
-   const d=Math.min(1.34,depth)
-   shade(cream,56,d,256,482,iron,.343)
-   for(let j=0;j<16;j++)b(iron,38+j*30,57+13*d,.07+d*.49,15,6,d,0,.343)
-   posts(silver,[19,343,494],79,231);knob(412)
+ }else if(id==='istanbul'){
+   header(white,68);posts(white,[65,162,258,267,361,452],75,241,4)
+   light([85,251,429]);knob(153);knob(171)
+   b('#ce581e',42,218,.222,27,69,.331)
+   b(ice,42,169,.228,29,33,.352)
+   b(red,42,151,.223,28,5,.345)
+   b(silver,318,228,.207,15,51,.224);b(iron,318,199,.198,21,5,.301)
+ }else if(id.startsWith('sedano-')){
+   const cut=id==='sedano-puerta',long=id==='sedano-lateral'
+   const d=Math.min(cut?.935:1.28,depth),width=long||cut?509:379
+   const x=(width+2)/2,n=long?48:cut?11:21
+   shade(iron,48,d,x,width,iron,.264)
+   if(d>.28)for(let j=0;j<n;j+=2){
+     const u=1+(j+.5)*width/n
+     b(white,u,45,.058+d*.5,width/n,2,d,0,.264)
+     b(white,u,52+Math.sin(.264)*d*38,d+.014,width/n,10,.065)
+   }
+   if(cut){
+     posts('#b4563b',[49,463],64,252,95)
+     posts(iron,[104,256,408],66,247)
+     knob(240);knob(272)
+   }else{
+     posts(iron,long?[6,87,168,249,262,343,424,505]:[6,129,255,379],66,238,4)
+     header(stone,237,x,width)
+     if(!long){posts(white,[404,450,496],75,254);knob(444)}
+   }
  }else{
    header(blue,11,256,512,.375)
    const left=id==='morales-office',wing=id==='morales-side'
@@ -364,7 +501,7 @@ export function trimSouthRow(store,b,depth){
 
 export function southBalcony(store,slab,length,bays,level,floor){
  const {id}=store,y=level*floor
- const shop=id==='inter-shopping-benicassim'||id==='claudio',rail=id==='kushala'||id==='ujibike'
+ const shop=id==='inter-shopping-benicassim'||id==='claudio',rail=['istanbul','aura','kushala','sedano-interiorismo'].includes(id)
  if(id==='dormoa'||id==='auto-reparaciones-morales-sl'){
    const margin=length*.45
    slab(brick,0,y+.142,.16,length,.304,.35)

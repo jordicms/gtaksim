@@ -6,7 +6,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 
 | Calle o plaza | Frentes | Longitud (m) | Locales | Placas |
 |---|---:|---:|---:|---:|
-| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 54 | 395 | 39 | 3 |
+| [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 54 | 395 | 41 | 3 |
 | [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
 | [Carrer Albéniz](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-albeniz) | 11 | 96 | 3 | 1 |
 | [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
@@ -17,9 +17,11 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
 | [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
+| [Carrer d'Evian-les-Bains](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-evian-les-bains) | 29 | 179 | 3 | 3 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
 | [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 7 | 1 |
 | [Carrer de Borriana](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-borriana) | 4 | 27 | 0 | 2 |
+| [Carrer de Carles Salvador](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-salvador) | 11 | 64 | 2 | 1 |
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |
 | [Carrer de Cristóbal Colón](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-cristobal-colon) | 34 | 256 | 7 | 2 |
@@ -27,7 +29,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-germa-colom) | 18 | 92 | 0 | 2 |
 | [Carrer de José Asín Osés](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-jose-asin-oses) | 4 | 19 | 0 | 1 |
 | [Carrer de Leopoldo Querol](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-leopoldo-querol) | 81 | 457 | 9 | 4 |
-| [Carrer de Miquel Peris i Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-miquel-peris-i-segarra) | 39 | 197 | 0 | 5 |
+| [Carrer de Miquel Peris i Segarra](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-miquel-peris-i-segarra) | 44 | 233 | 1 | 6 |
 | [Carrer de Montevideo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-montevideo) | 6 | 39 | 0 | 1 |
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 18 | 113 | 1 | 3 |
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
