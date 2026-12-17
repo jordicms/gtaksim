@@ -17,7 +17,7 @@ test('La comparativa conserva punto de vista, altura y orientación de los viaje
    ...trips.filter(t=>t.overlook&&!t.shop&&!t.first).map(t=>[t.id,1])]
  for(const [id,mode] of views){
    const trip=trips.find(t=>t.id===id)
-   assert.deepEqual(gotoScene(s,id),{mode,lift:mode===3?trip.lift??0:0},id)
+   assert.deepEqual(gotoScene(s,id),{mode,lift:mode?trip.lift??0:0},id)
    assert.deepEqual(s.foot,trip.walk,id)
    assert.ok(Math.abs(s.angle-trip.look)<1e-5,id)
  }

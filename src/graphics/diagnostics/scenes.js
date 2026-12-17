@@ -22,6 +22,6 @@ export function gotoScene(s,id){
    if(s.flight.leg!==5||s.flight.h<26)throw Error('No se alcanzó Heliòpolis')
  }else s.tick(1/60)
  // Keep the game's quick-travel view, including elevated garden visits.
- if(trip.first||trip.shop)return {mode:3,lift:trip.lift??0}
- return {mode:trip.overlook?1:0,lift:0}
+ const mode=trip.first||trip.shop?3:trip.overlook?1:0
+ return {mode,lift:mode?trip.lift??0:0}
 }
