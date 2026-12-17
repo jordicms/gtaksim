@@ -6,23 +6,20 @@ import {fenceDetails} from './fenceDetails.js'
 import {setbackView} from './setbackView.js'
 import {patioView} from './patioView.js'
 import {gardenView} from './gardenView.js'
-import {clubGarden} from './evening.js'
 import {storefrontView} from './shopPaths.js'
 import {woodland,species} from './forest.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
-import {inPromenade} from './heliopolis.js'
-import {inCorte} from './corte.js'
-import {inTorreon} from './torreon.js'
-import {inTerrers} from './terrers.js'
-import {core} from './town.js'
-import {onSummit,desertSigns} from './visits.js'
+import {desertSigns} from './visits.js'
 import * as T from 'three'
 import {Batch,box,tube,ball,Surface} from './art.js'
-import {dist,random,collides,segment} from './geo.js'
+import {dist,random,collides,segment,buildingIndex} from './geo.js'
 import {SIZE} from './stream.js'
+import {protectedLand,detailed} from './landReservations.js'
+import {furnishWater} from './solarium.js'
+import {paintCourt} from './outdoorFloors.js'
+import {privatePools} from './privatePools.js'
 export const green={verge:'#bfae8a',airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
-const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 // The survey marks the whole seasonal channel as water. Keep its exact
 // polygon, including the upstream section, in the dry summer palette.
 export function landColour(k,p){
@@ -40,8 +37,10 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene){
  const trees=woodland(terrainFog,props)
- const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports}=map.street||map.inland||{}
- const manual=(x,z)=>patios?.reserved(x,z,.64)||town?.naves?.reserved(x,z)||town?.ocio?.reserved(x,z)||town?.parque?.reserved(x,z)||town?.montornes?.reserved(x,z)||town?.miradores?.reserved(x,z)||town?.sala?.reserved(x,z)||town?.kart?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks}=map.street||map.inland||{}
+ const manual=protectedLand(map)
+ const {floor,edges}=privatePools(map)
+ const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -116,7 +115,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   if(poolAt(x,z,.56))return
+   if(poolAt(x,z,.56)||deckAt(x,z,.43))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -250,7 +249,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
-      ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool)
+      ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage))
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
@@ -291,7 +290,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const {p,k}=cell.zones[j]
     ctx.fillStyle=landColour(k,p);ctx.beginPath()
     for(const [x,z] of p)ctx.lineTo(x,z)
-    ctx.closePath();ctx.fill()
+    ctx.closePath()
+    const plan=floor.get(p)
+    if(plan)paintCourt(ctx,plan)
+    else ctx.fill()
    }
    // Carry hedge lines and canopy contact to the low-poly view even
    // after the individual branches, fences and posts leave the scene.

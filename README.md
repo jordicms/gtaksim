@@ -72,11 +72,15 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 ### Casas y manzanas
 
-En **Viajes → Casas** hay 113 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+En **Viajes → Casas** hay 131 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
 
 Para ver el barrio desde arriba, abre [Las tejas de Vicent](https://jordicms.github.io/gtaksim/index.html?vista=las-tejas-de-vicent) o [A la altura del pretil](https://jordicms.github.io/gtaksim/index.html?vista=a-la-altura-del-pretil). También puedes hacerlo en cualquier calle del paseo libre en 3D. A pie, pulsa **C** o toca **Vista** hasta llegar a **Vista alta**. Baja la palanca derecha o arrastra hacia abajo para subir la cámara. Al andar, la cámara vuelve suavemente a la altura habitual.
 
 Las **798 cubiertas** de esta pasada se ajustan a la planta de cada edificio. Hay 353 tejados a dos aguas, 33 a cuatro y 412 azoteas con pretil. En 72 grupos de casas, 212 viviendas comparten el perfil. En [Albocàsser](https://jordicms.github.io/gtaksim/index.html?vista=la-hilera-de-albocasser) se distinguen los dos faldones del tejado gris. En el 25 d’Abril, Teresa Tárrega García y Ramón Muntaner se repiten los remates de las azoteas. La forma y la altura de estas piezas son [estimaciones a partir de las ortofotos](MATERIALES.md#cubiertas-y-paisaje-aéreo). Los tejados conservan su perfil a distancia y al activar Eco.
+
+Para comparar los **patios y piscinas**, mira desde la acera [las baldosas de la Pobla Tornesa](https://jordicms.github.io/gtaksim/index.html?vista=la-pobla-tornesa) o [las tumbonas de Remolins](https://jordicms.github.io/gtaksim/index.html?vista=la-piscina-de-remolins). En [las dos piscinas de la Font de la Parreta](https://jordicms.github.io/gtaksim/index.html?vista=las-dos-de-la-parreta) y [los patios de Sant Roc](https://jordicms.github.io/gtaksim/index.html?vista=las-piscinas-de-sant-roc) puedes ver desde arriba cómo cambia el suelo de una parcela a otra.
+
+En **2.694 parcelas** se han separado zonas verdes, grava, barro cocido, piedra y baldosa gris. Hay pavimento junto a 2.330 piscinas. En 584 cabe una terraza horizontal con volumen. Se puede caminar por la piedra hasta el borde. El agua de estas piscinas, las escaleras, las tumbonas y los pies de sombrilla detienen al personaje y a los coches. Las terrazas reutilizan las mismas piezas de playa de Brisa. La [clasificación del suelo](MATERIALES.md#cubiertas-y-paisaje-aéreo) y el mobiliario son aproximaciones.
 
 El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **1.995 fachadas de 327 calles**. Entre ellas hay 194 fachadas en 64 hileras y parejas. Aparte, en Salines hay 25 frentes de vivienda con un módulo específico. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
 
@@ -137,6 +141,8 @@ Al modificar la cartografía o los locales, `npm run comercios` actualiza tambi�
 Las **42 casas** de [Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller), [Pablo Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) y [Miguel Delibes](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) se reparten entre tres conjuntos de 14, 16 y 12 viviendas. Fíjate en las celosías diagonales del primero, las piezas curvas sobre bloques grises del segundo y los balaustres blancos del tercero. Las cubiertas se ajustan a cada casa. El color de las persianas, los toldos y las plantas varía entre vecinos.
 
 Hay diez coches que puedes conducir junto a los dos últimos conjuntos. Abre [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) o [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones). Toca el coche o pulsa **E** para subir. Detente y abre el garaje con **L** si quieres volver al tuyo.
+
+**Brisa-Solados.html** compara 24 vistas en Alta y seis en Eco. Para regenerarla, añade las 18 paradas a una copia de `ddf7bb4`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/solados Brisa-Solados.html solados` desde la versión nueva.
 
 **Brisa-Tejados.html** compara 20 vistas en Alta y seis en Eco. Para regenerarla, añade las 18 paradas y los ajustes de cámara de `src/main.js` y `src/render.js` a una copia de `9c1b218`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/tejados Brisa-Tejados.html tejados` desde la versión nueva.
 
@@ -692,7 +698,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.385 destinos**. En **Todos** aparecen las 756 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.403 destinos**. En **Todos** aparecen las 774 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1249,6 +1255,24 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [La fila de Villahermosa](https://jordicms.github.io/gtaksim/index.html?vista=la-fila-de-villahermosa) | A pie · Las azoteas y los patios traseros de Villahermosa del Río |
 | ↗ | [Al otro lado de Turina](https://jordicms.github.io/gtaksim/index.html?vista=al-otro-lado-de-turina) | A pie · Las casas pareadas de la acera de los impares de Joaquim Turina |
 | ↗ | [A dos aguas en Blaumar](https://jordicms.github.io/gtaksim/index.html?vista=a-dos-aguas-en-blaumar) | A pie · Las cumbreras y los jardines en la calle Blaumar |
+| ↗ | [La piscina de Remolins](https://jordicms.github.io/gtaksim/index.html?vista=la-piscina-de-remolins) | A pie · Las tumbonas de la piscina larga, vistas desde la acera de Remolins |
+| ↗ | [La piedra del borde](https://jordicms.github.io/gtaksim/index.html?vista=la-piedra-del-borde) | A pie · Una terraza estrecha en el carrer de la Torre d’en Doménec |
+| ↗ | [La sombrilla de les Agulles](https://jordicms.github.io/gtaksim/index.html?vista=la-sombrilla-de-les-agulles) | A pie · Dos tumbonas y una sombrilla junto al agua |
+| ↗ | [Las dos de la Parreta](https://jordicms.github.io/gtaksim/index.html?vista=las-dos-de-la-parreta) | A pie · Las dos piscinas de la Font de la Parreta, una junto a la otra |
+| ↗ | [El jardín de Mohíno](https://jordicms.github.io/gtaksim/index.html?vista=el-jardin-de-mohino) | A pie · La sombrilla que asoma por la abertura del seto en la avenida de Mohíno |
+| ↗ | [Baldosa de barro](https://jordicms.github.io/gtaksim/index.html?vista=baldosa-de-barro) | A pie · La franja de terracota entre la casa y el agua en el carrer del Jardí |
+| ↗ | [Una junto a otra](https://jordicms.github.io/gtaksim/index.html?vista=una-junto-a-otra) | A pie · Dos jardines contiguos junto a la avenida de Mohíno |
+| ↗ | [La Pobla Tornesa](https://jordicms.github.io/gtaksim/index.html?vista=la-pobla-tornesa) | A pie · El borde de piedra y las juntas de las baldosas en la Pobla Tornesa |
+| ↗ | [La terraza de Viver](https://jordicms.github.io/gtaksim/index.html?vista=la-terraza-de-viver) | A pie · El patio entre las dos hileras de casas en la calle de Viver |
+| ↗ | [Las tumbonas de Fleming](https://jordicms.github.io/gtaksim/index.html?vista=las-tumbonas-de-fleming) | A pie · Losas de piedra y dos tumbonas junto a la calle del Doctor Fleming |
+| ↗ | [La terraza de Santiago](https://jordicms.github.io/gtaksim/index.html?vista=la-terraza-de-santiago) | A pie · Peldaños de acero al borde de la piscina de l’Apòstol Santiago |
+| ↗ | [Las dos del Sigalero](https://jordicms.github.io/gtaksim/index.html?vista=las-dos-del-sigalero) | A pie · Las dos piscinas de la misma parcela en el Sigalero |
+| ↗ | [El patio rojizo](https://jordicms.github.io/gtaksim/index.html?vista=el-patio-rojizo) | A pie · La piedra de color arcilla junto a la fachada del Sigalero |
+| ↗ | [Sombra en el Palmeral](https://jordicms.github.io/gtaksim/index.html?vista=sombra-en-el-palmeral) | A pie · Una sombrilla junto al árbol que da sombra al patio del Palmeral |
+| ↗ | [Las piscinas de Sant Roc](https://jordicms.github.io/gtaksim/index.html?vista=las-piscinas-de-sant-roc) | A pie · La hilera de piscinas, jardines y terrazas de la calle de Sant Roc |
+| ↗ | [Desde els Dolors](https://jordicms.github.io/gtaksim/index.html?vista=desde-els-dolors) | A pie · Un jardín visto desde el carrer dels Dolors |
+| ↗ | [Junto a Farja](https://jordicms.github.io/gtaksim/index.html?vista=junto-a-farja) | A pie · El pasamanos de la escalera y la sombra de los árboles de Farja |
+| ↗ | [En la calle Gregal](https://jordicms.github.io/gtaksim/index.html?vista=en-la-calle-gregal) | A pie · El patio y el arbolado de Gregal |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

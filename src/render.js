@@ -14,6 +14,7 @@ import {optics} from './optics.js'
 import {reflections,lightsAtNight} from './lighting.js'
 import {updateSky,sunlight,flightLight} from './sky.js'
 import {footHeight} from './paseo.js'
+import {privatePools} from './privatePools.js'
 import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
@@ -37,7 +38,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const survey=map.street||map.inland,pass=survey?.pass
  const groundLevel=survey?.height||elevation(map),world=buildWorld(scene,map,groundLevel,models.props,{...options,small:mobile,furniture:s.furniture,canvas})
  const upper=pass?.roadHeight||groundLevel,paving=map.street?.pavement||footHeight(map,groundLevel)
- const footSurface=p=>s.underpass&&p===s.foot ? .043-pass.lift(...p) : paving(p)
+ const poolDeck=privatePools(map).level
+ const footSurface=p=>{
+   if(s.underpass&&p===s.foot)return .043-pass.lift(...p)
+   const level=poolDeck(p)
+   return level==null?paving(p):level-upper(...p)
+ }
  const actors=crowd(scene,upper,models,footSurface)
  const playerHeight=()=>s.bridge?.heightFor(s.foot||s)||upper
  const aircraft=map.airfield?aircraftView(scene,upper):null
