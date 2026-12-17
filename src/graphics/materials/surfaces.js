@@ -69,7 +69,7 @@ export function facadeControl(maps){
        float patina=(cloud-.5)*param.w-age.y*max(0.,.48-sampleMap.r)+age.x*max(0.,sampleMap.r-.54);
        rgb*=1.+mask*patina;
        sampleMap.gb=vec2(128./255.)+(sampleMap.gb-128./255.)*param.y;
-       sampleMap.a+=param.z-.87;
+       sampleMap.a+=(param.z-.87)/.72;
      }
    `)
    shader.fragmentShader=code
@@ -98,13 +98,12 @@ function grain(){
  map.needsUpdate=true
  return map
 }
-function microfinish(material,f,map,active,vertical){
+function microfinish(material,f,map,active,vertical,settings=parameters(f)){
  const wood=f.id==='wood'
  const kind=wood?'wood':f.id==='sidewalk'?'slab':f.id==='water'?'water':'grain'
  return extend(material,'finish-'+kind+(vertical?'-vertical':''),shader=>{
-   const params=new T.Vector4(f.width,f.normal,f.variation,f.wear)
-   Object.assign(shader.uniforms,{brisaPattern:{value:map},brisaPhysical:{value:params},brisaOn:active,
-     brisaDepth:{value:new T.Vector3(f.dirt,f.near,f.far)}})
+   Object.assign(shader.uniforms,{brisaPattern:{value:map},brisaPhysical:{value:settings.physical},brisaOn:active,
+     brisaDepth:{value:settings.depth}})
    const head='varying vec3 brisaLocal;\n'
    shader.vertexShader=head+inject(shader.vertexShader,'#include <begin_vertex>','brisaLocal=position;')
    shader.fragmentShader=head+'uniform sampler2D brisaPattern;uniform vec4 brisaPhysical;uniform vec3 brisaDepth;uniform bool brisaOn;\n'+shader.fragmentShader
@@ -138,23 +137,60 @@ function microfinish(material,f,map,active,vertical){
  })
 }
 
-export function surfaceLibrary(maps){
+function parameters(f){
+ return {physical:new T.Vector4(f.width,f.normal,f.variation,f.wear),depth:new T.Vector3(f.dirt,f.near,f.far)}
+}
+
+// Use authored UV in metres on a curved inspection mesh. Projecting the
+// radius of a sphere on its tangent plane always samples the same texel.
+function unwrap(shader){
+ const src='vec2 uv=(pos*basis).xy*scale;'
+ if(!shader.fragmentShader.includes(src))throw Error('Ha cambiado la proyección fotográfica')
+ shader.fragmentShader=shader.fragmentShader.replace(src,'vec2 uv=pos.xy*scale;')
+   .replace('(dFdx(pos)*basis).xy','dFdx(pos.xy)').replace('(dFdy(pos)*basis).xy','dFdy(pos.xy)')
+}
+
+export function surfaceLibrary(maps,{onPhoto}={}){
  const noise=grain(),cache=new Map(),active={value:true}
- function material(id,options={}){
-   const f=finish(id,options)
-   const key=JSON.stringify(f)
+ const settings=new Map()
+ function palette(id){
+   if(!settings.has(id)){
+     const f=finish(id)
+     settings.set(id,{...parameters(f),f,materials:new Set()})
+   }
+   return settings.get(id)
+ }
+ function tune(id,changes){
+   const entry=palette(id)
+   const f=entry.f=finish(id,changes?{...entry.f,...changes}:{})
+   entry.physical.set(f.width,f.normal,f.variation,f.wear)
+   entry.depth.set(f.dirt,f.near,f.far)
+   if(f.layer!=null&&onPhoto){onPhoto(id,f);return}
+   for(const m of entry.materials){
+     m.color.set(f.color);m.roughness=f.roughness;m.metalness=f.metalness
+   }
+ }
+ function material(id,options={},metricUV=false){
+   const shared=!Object.keys(options).length
+   const key=(shared?id:JSON.stringify(finish(id,options)))+(metricUV?'|uv':'')
    if(cache.has(key))return cache.get(key)
+   const entry=palette(id)
+   const f=shared?entry.f:finish(id,options)
    const glass=id==='glass',water=id==='water'
-   const m=new T.MeshStandardMaterial({color:f.color,metalness:f.metalness,roughness:f.roughness,
+   const roughness=f.layer!=null&&onPhoto ? .87 : f.roughness
+   const m=new T.MeshStandardMaterial({color:f.color,metalness:f.metalness,roughness,
      transparent:glass||water,depthWrite:!glass,opacity:glass?.54:water?.91:1,side:T.DoubleSide})
    m.name=f.label
    if(f.layer!=null){
-     extend(m,'photo-'+id,shader=>{
-       shader.vertexShader='varying vec3 samplePosition;\n'+inject(shader.vertexShader,'#include <begin_vertex>','samplePosition=position;')
+     extend(m,'photo-'+id+(metricUV?'-uv':''),shader=>{
+       shader.vertexShader='varying vec3 samplePosition;\n'+inject(shader.vertexShader,'#include <begin_vertex>',
+         metricUV?'samplePosition=vec3(uv,0.);':'samplePosition=position;')
        shader.fragmentShader='varying vec3 samplePosition;\n'+shader.fragmentShader
        relief(shader,maps,'samplePosition',f.layer+'.','1.')
+       if(metricUV)unwrap(shader)
      })
-   }else microfinish(m,f,noise,active,false)
+   }else microfinish(m,f,noise,active,false,shared?entry:parameters(f))
+   if(shared)entry.materials.add(m)
    cache.set(key,m)
    return m
  }
@@ -162,10 +198,11 @@ export function surfaceLibrary(maps){
    const id=asset.materials[m.name]
    if(!id||id==='leaf')return
    const f=finish(id,{roughness:m.roughness,metalness:m.metalness})
-   microfinish(m,f,noise,active,asset.id==='street.bin'||m.name==='bark')
+   microfinish(m,f,noise,active,asset.id==='street.bin'||m.name==='bark',palette(id))
  }
- return {material,decorate,active,get size(){return cache.size},dispose(){
+ return {material,decorate,active,tune,values:id=>({...palette(id).f}),
+   reset(){for(const id of settings.keys())tune(id)},get size(){return cache.size},dispose(){
    for(const m of cache.values())m.dispose()
-   cache.clear();noise.dispose()
+   cache.clear();settings.clear();noise.dispose()
  }}
 }

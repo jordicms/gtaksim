@@ -16,6 +16,37 @@ const flags=[
 ]
 export const activeAssets=catalog.list.filter(a=>a.bindings)
 export const mobile=matchMedia('(pointer:coarse)').matches
+const surfaceRanges=[
+ ['width','Ancho de repetición',.2,10,.01,' m'],['roughness','Rugosidad',.04,1,.01],
+ ['normal','Relieve',0,2.4,.01],['variation','Variación de color',0,.6,.005],
+ ['wear','Desgaste',0,.75,.01],['dirt','Suciedad',0,.7,.01],
+ ['near','Detalle pleno',0,50,1,' m'],['far','Fin de detalle',52,250,1,' m']
+]
+
+function surfaceTools(id,actions){
+ const panel=$('surfaceOptions')
+ panel.replaceChildren()
+ panel.hidden=!id
+ if(!id)return
+ const values=actions.materials.values(id)
+ for(const [key,text,min,max,step,unit=''] of surfaceRanges){
+   const label=document.createElement('label')
+   const output=document.createElement('output'),input=document.createElement('input')
+   Object.assign(input,{type:'range',min,max,step,value:values[key],id:'swatch-'+key})
+   const format=()=>{output.value=Number(input.value).toLocaleString('es-ES')+unit}
+   input.oninput=()=>{
+     actions.materials.tune(id,{[key]:Number(input.value)})
+     format();actions.changed()
+   }
+   format()
+   label.append(text,output,input);panel.append(label)
+ }
+ const note=document.createElement('p')
+ note.className='note'
+ note.textContent=values.layer!=null?'La foto base y sus juntas se conservan. Los ajustes se aplican también a las fachadas compatibles.':
+   'La muestra base es un color liso. El relieve, la escala y el desgaste se comparten con los modelos que usan este acabado.'
+ panel.append(note)
+}
 
 export function controls(state,actions){
  const query=new URLSearchParams(location.search)
@@ -60,7 +91,7 @@ export function controls(state,actions){
 
  function panel(open){
    $('panel').hidden=!open;$('settings').setAttribute('aria-expanded',open)
-   if(open&&innerWidth<720)stats(false)
+   if(open){$('panel').scrollTop=0;if(innerWidth<720)stats(false)}
  }
  function stats(open){
    $('measures').hidden=!open;$('stats').setAttribute('aria-expanded',open)
@@ -126,6 +157,19 @@ export function controls(state,actions){
    $('variant').value=state.variants[asset.id]??asset.variants[0].id
  }
  $('variant').onchange=()=>{state.variants[state.id]=$('variant').value;actions.changed()}
+ function configure(){
+   const asset=activeAssets.find(a=>a.id===state.id)
+   const surface=state.id.startsWith('surface.')?state.id.slice(8):null
+   const sample=!!(asset||surface)
+   const available=new Set(['shadows','materials'])
+   if(asset)available.add(asset.id.split('.')[1])
+   if(surface==='plaster'||surface==='concrete')available.add('antiTile')
+   for(const [key] of flags)$(key).parentElement.hidden=sample&&!available.has(key)
+   $('panel').scrollTop=0
+   $('assetsInfo').hidden=!!surface
+   surfaceTools(surface,actions)
+   variant()
+ }
  function changeScene(id){
    selector.value=id
    const location=locations.some(([value])=>id===value)
@@ -134,7 +178,7 @@ export function controls(state,actions){
    $('pad').hidden=!mobile||!location
    state.id=id;state.orbit=0;state.lift=0;state.zoom=1
    document.body.classList.toggle('studio',!location)
-   play(false);variant()
+   play(false);configure()
    const minute=actions.travel(id,!location)
    clock(minute)
    $('instructions').textContent=location?'Arrastra para girar · WASD para moverte · C para cambiar de cámara · H para ocultar':
@@ -149,8 +193,8 @@ export function controls(state,actions){
  $('reset').onclick=()=>{
    state.flags={};state.variants={}
    $('ev').value=1.065;$('ev').oninput()
-   changeProfile(state.profile.id);variant();split(50)
-   actions.reset?.()
+   actions.materials.reset()
+   changeProfile(state.profile.id);configure();split(50)
  }
 
  let drag

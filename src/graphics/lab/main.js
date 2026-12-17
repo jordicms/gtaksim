@@ -25,7 +25,7 @@ function fail(err){
 async function start(){
  const {gl,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'))
  const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
- const materials=surfaceLibrary(facade.maps)
+ const materials=surfaceLibrary(facade.maps,{onPhoto:facade.change})
  let context,pose,enhanced=false,takePhoto=false,city=true,first=true
  const graphics={post:filmControls(),
    attach(value){context=value},
@@ -78,6 +78,7 @@ async function start(){
    profile:setProfile,
    resize(){state.profile=setProfile(state.profile.id)},
    changed,
+   materials,
    release(){deactivate(active())},
    time(m){s.time=Math.floor(s.time/1440)*1440+m;s.rhythm=rhythm(s.time)},
    travel(id,studio){

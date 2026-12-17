@@ -88,8 +88,9 @@ input[type=range]{margin:0;accent-color:var(--sun);width:100%;cursor:pointer}
 .panelGroup input:checked{background:var(--turq)}
 .panelGroup input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;left:3px;top:3px;transition:transform .18s}
 .panelGroup input:checked:before{background:#104448;transform:translateX(15px)}
-#tuning label{flex-wrap:wrap;margin-top:12px}
-#tuning output{color:var(--sun)}
+#panel #tuning label{flex-wrap:wrap;margin-top:12px}
+#tuning output{color:var(--sun);font-weight:600}
+#tuning label:has(input[type=range]){row-gap:5px}
 #tuning select{background:#184851;border-radius:6px;padding:4px 8px}
 .plain{width:100%;border:1px solid var(--line);color:var(--turq);margin-top:7px;font-size:13px}
 #notice{position:absolute;bottom:142px;left:50%;transform:translateX(-50%);padding:9px 15px;max-width:90%;font-size:13px;border-radius:10px;background:var(--sea);text-align:center}

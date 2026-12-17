@@ -63,7 +63,15 @@ try{
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
      }
-     for(const id of short?['wood','plaster']:Object.keys(surfaces))await inspect('surface.'+id)
+     for(const id of short?['wood','brick','plaster']:Object.keys(surfaces))await inspect('surface.'+id)
+     await page.click('#settings')
+     await page.locator('#swatch-width').fill('1.75')
+     await page.locator('#swatch-normal').fill('1.95')
+     await ready()
+     await snap('material')
+     await page.click('#reset')
+     assert.equal(+await page.inputValue('#swatch-width'),surfaces[(await read()).scene.slice(8)].width)
+     await page.click('#close')
      if(!short){
        for(const [id] of locations)await inspect(id)
        for(const profile of profileIds){

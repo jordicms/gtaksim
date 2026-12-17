@@ -47,16 +47,20 @@ export function studio(props,store,materials,decorate){
    if(!id)return
    if(id.startsWith('surface.')){
      const key=id.split('.')[1],spec=surfaces[key]
-     height=.83;width=2.86;distance=3.82
-     const panel=new T.Mesh(new T.BoxGeometry(1.58,1.65,.21),materials.material(key))
-     const ball=new T.Mesh(new T.SphereGeometry(.59,72,48),panel.material)
-     panel.position.set(.49,.825,.19);ball.position.set(-.743,.59,-.34)
+     height=.82;width=2.86;distance=4.05
+     const radius=.553
+     const panel=new T.Mesh(new T.BoxGeometry(1.7,1.65,.21),materials.material(key))
+     const ball=new T.Mesh(new T.SphereGeometry(radius,72,48),materials.material(key,{},spec.layer!=null))
+     const uv=ball.geometry.getAttribute('uv')
+     for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.PI*2*radius,uv.getY(i)*Math.PI*radius)
+     panel.position.set(.24,.825,.18);ball.position.set(-.831,radius,-.39)
      group.add(panel,ball)
      own.add(panel.geometry);own.add(ball.geometry)
      for(const m of [panel,ball])m.castShadow=m.receiveShadow=true
      const baseline=new T.MeshStandardMaterial({color:spec.color,roughness:.87})
      own.add(baseline)
-     finish={key,baseline,meshes:[panel,ball]}
+     finish={meshes:[panel,ball].map(mesh=>({mesh,enhanced:mesh.material,
+       baseline:spec.layer==null?baseline:mesh.material}))}
    }else if(id==='tree.palm'){
      height=4.18;width=6.9;distance=17.9
      const b=avenue(group,()=>0,{Seto:props.Banco})
@@ -92,7 +96,7 @@ export function studio(props,store,materials,decorate){
    scene.background.copy(sky.skyEdge.value)
    scene.fog.color.copy(scene.background)
    for(const m of group.children)if(m.material?.userData.breeze)m.material.userData.breeze.value=s.t
-   if(finish)for(const m of finish.meshes)m.material=enhanced&&state.flags.materials?materials.material(finish.key):finish.baseline
+   if(finish)for(const m of finish.meshes)m.mesh.material=enhanced&&state.flags.materials?m.enhanced:m.baseline
    if(enhanced)view.before(camera,renderer.domElement.height,options)
    try{renderer.render(scene,camera)}finally{view.after()}
    return camera

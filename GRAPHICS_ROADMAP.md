@@ -49,7 +49,7 @@ Eco y Alto heredan los radios de suelo, vuelo y el escalón inicial de nitidez. 
 
 Se han recorrido Sant Tomàs, Bayer, Ferrandis, Heliòpolis, Voramar, Aquarama, la horquilla del Desert, Sant Tomàs de noche y el vuelo en las dos ediciones. Chrome probó los tres modelos, 16 muestras físicas, los cuatro perfiles, los dos formatos de pantalla táctil emulada, el deslizador por teclado y la exportación PNG. El glTF de control conservó las cinco texturas, UV, tangente, transparencia, pivote, dos huesos y animación, con búfer relativo en HTTP e incrustado sin conexión. La comprobación compara matrices de vista y proyección. Heliòpolis reunió los tres modelos en el mismo encuadre. En el vuelo quedaron únicamente las alternativas existentes.
 
-El comparador paga dos dibujos y una copia de pantalla. No usar sus FPS como cifra de rendimiento del juego. En la primera revisión se ajustó el encuadre de la palmera y la altura del mando para dejar el modelo libre. Hay que corregir la proyección sobre la esfera de muestras, añadir controles de detalle y medir los efectos por separado.
+El comparador paga dos dibujos y una copia de pantalla. No usar sus FPS como cifra de rendimiento del juego. Se ajustó el encuadre de la palmera y la altura del mando para dejar el modelo libre. La esfera emplea ahora UV en metros. Se confirmó en Chrome el relieve del ladrillo curvo y se probaron los ajustes de escala y normales, el restablecimiento y la conservación de materiales tras cien ediciones. El comparador de las seis fotos parte de la misma fotografía. En las recetas procedurales se indica que el testigo es liso.
 
 ## Secuencia de integración
 
