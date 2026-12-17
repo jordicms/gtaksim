@@ -19,6 +19,8 @@ import {furnishWater} from './solarium.js'
 import {paintCourt} from './outdoorFloors.js'
 import {privatePools} from './privatePools.js'
 import {lotMarkings,oldFence} from './rocCourts.js'
+import {painterGates} from './painterGates.js'
+import {paintDrive,steppedGarden} from './painterGarden.js'
 import {rocFront} from './rocGardens.js'
 import {partyWalls} from './partyWalls.js'
 import {gardenDivider} from './dividerView.js'
@@ -44,6 +46,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks}=map.street||map.inland||{}
  const manual=protectedLand(map)
  const {floor,edges}=privatePools(map)
+ const painters=painterGates(map),painted=buildingIndex(painters.obstacles)
  const walls=partyWalls(map),wallAt=buildingIndex(walls.obstacles)
  const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
  const paths=buildingIndex(walls.frames.flatMap(t=>t.walk.slice(1).map((p,j)=>({p:[t.walk[j],p]}))))
@@ -51,7 +54,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -83,6 +86,11 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    at(...t.point(48,6.12)).oldFence=t
    cover(t.bounds,3,cell=>cell.lot=t)
    for(const crown of t.trees)at(...crown).crowns.push(crown)
+ }
+ for(const row of painters.rows){
+   at(...row.anchor).entrances.push(row)
+   cover(row.drive,3,cell=>cell.drives.push(row))
+   for(const part of row.parts)cover(part.p,2,cell=>cell.footings.push(part))
  }
  for(const row of walls.frames){
    at(...row.walk[0]).entrances.push(row)
@@ -136,7 +144,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   if(poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||paths(x,z,.997))return
+   if(poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||painted(x,z,1.128)||paths(x,z,.997))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -212,7 +220,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
-       (gardens?.reserved(x,z,2.44)||setbacks?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
+       (painted(x,z,1.88)||gardens?.reserved(x,z,2.44)||setbacks?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
     if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
@@ -281,7 +289,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   if(cell.entrances.length){
     const row=cell.entrances.find(t=>t.j===1)
     const brick=row&&brickwork({height,scene:scene||props},[...row.walk[0],row.parts[0].angle],'#dcc192')
-    for(const frame of cell.entrances)rocFront(frame,b,trim,props,height,brick,masonry.stonework)
+    for(const frame of cell.entrances){
+      if(frame.painter)steppedGarden(frame,b,trim,height,masonry.stonework,forest,props)
+      else rocFront(frame,b,trim,props,height,brick,masonry.stonework)
+    }
     brick?.finish(root)
   }
   let facing
@@ -307,7 +318,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length&&!cell.rivers.length)return
+   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -347,6 +358,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      ctx.lineWidth=1.53;ctx.strokeStyle='#9e8d70';ctx.stroke()
      ctx.lineWidth=1.24;ctx.strokeStyle='#e3cda9';ctx.stroke()
    }
+   for(const row of cell.drives)paintDrive(ctx,row)
    if(cell.footings.length){
      ctx.beginPath()
      for(const {point,length}of cell.footings){ctx.moveTo(...point(0));ctx.lineTo(...point(length))}

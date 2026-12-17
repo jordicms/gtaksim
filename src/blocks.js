@@ -1,10 +1,11 @@
+import {steppedFront,steppedDetail} from './painterView.js'
 import {balconySkin,balconyTrim,returns} from './highBalconies.js'
 import {endWall,endTrim} from './coastalEnds.js'
 import {oriel,openBays} from './oriels.js'
 import {distantShutters,homeBand} from './rowHomes.js'
 import {verandaSkin,verandaTrim} from './verandaView.js'
 import {patioStack} from './patioTrim.js'
-import {gardenBands} from './sideWalls.js'
+import {gardenBands,raisedWindows} from './sideWalls.js'
 import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
@@ -97,6 +98,7 @@ export function shell({group,seed}){
      if(!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
    const cap=roof[Math.floor(r()*roof.length)]
+   if(block.painter?.part===0)steppedFront(tops,block,false)
    verandaSkin(tops,block)
    if(hotel?.masia)openBays(tops,block,false)
    covering(tops,block,hotel?.roof??towerRoof(band),cap,false,tint)
@@ -118,6 +120,10 @@ export function details({group,seed}){
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
  for(const block of group){
    const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover,veranda}=block
+   if(block.painter){
+     if(!block.painter.part)steppedDetail(writer,block)
+     continue
+   }
    if(block.balcony){balconyTrim(writer,block);continue}
    if(block.endWall){
      endTrim(writer,block)
@@ -197,6 +203,14 @@ export function recipe(group,cx,cz,height,edge,survey){
      upper?height(-203.766747,1637.317452)+1.88:height(...(survey?.joints?.get(b)??p[0]))
    const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
+   const painter=survey?.painters?.get(b)
+   if(painter){
+     block.base=height(...painter.a)
+     block.painter=painter
+     block.civic=painter.tint
+     block.family={tint:painter.tint}
+     return block
+   }
    const high=survey?.high?.get(b)
    if(high?.datum)base=block.base=height(...high.datum)
    if(high?.endWall)block.endWall=high.endWall
@@ -305,6 +319,10 @@ export function skyline({group,seed}){
      const rows=face?.levels??block.levels??Math.max(1,Math.round(h/3.1))
      const bottom=face?.bottom??base
      const v=(foot-bottom)*rows/Math.max(.1,top-bottom)
+     if(block.painter){
+       outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],tint,0,0)
+       continue
+     }
      if(face?.module?.leaves){
        distantShutters(far,face,[a,b],[c,d],foot,top)
        continue
@@ -313,12 +331,17 @@ export function skyline({group,seed}){
      // The distant window shader still needs the original number of
      // openings even where we draw an arch or a projecting bay.
      const paint=block.veranda?tint:face?.tint??tint
+     if(face?.module?.starts){
+       raisedWindows(far,face,[a,b],[c,d],foot,top,paint,outside)
+       continue
+     }
      outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],paint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]
    if(block.fronts)for(const [i,face] of Object.entries(block.fronts)){
      if(!face.veranda&&face.style==='side'&&(face.module.balcony||face.module.loggia!=null))gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
    }
+   if(block.painter?.part===0)steppedFront(far,block,true)
    verandaSkin(far,block,true)
    if(hotel?.masia)openBays(far,block,true)
    covering(far,block,hotel?.roof??towerRoof(band),cap,true,tint)

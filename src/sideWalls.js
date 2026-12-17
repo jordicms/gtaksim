@@ -2,7 +2,7 @@ import {patioTrim,patioBand,patioTile} from './patioTrim.js'
 
 export function sideTile(front,j,floor){
  const {seed,module:{timber,balcony,trim,blocked,wing,bays,patio}}=front
- if(!floor&&(blocked&(1<<j)))return -1
+ if(front.module.starts&&floor<front.module.starts[j]||!floor&&(blocked&(1<<j)))return -1
  if(patio)return patioTile(front,j,floor)
  const open=((seed>>>8)+j*3+floor*2)%5<2?1:0
  if(wing===1){
@@ -12,6 +12,24 @@ export function sideTile(front,j,floor){
  if(floor&&balcony)return (timber?36:42)+open
  if(timber)return 32+open
  return (trim===1?30:trim===2?34:22)+open
+}
+
+
+// A nonzero start moves the zero of the window shader up to the
+// first exposed storey. Neighbours of equal height share one quad.
+export function raisedWindows(surface,face,a,b,foot,top,paint,outside){
+ const {side,levels,bottom,module:{starts,bays}}=face
+ const level=(top-bottom)/levels
+ const cut=j=>starts[side>0?j:bays-j-1]
+ const pt=(j,y)=>[a[0]+(b[0]-a[0])*j/bays,y,a[1]+(b[1]-a[1])*j/bays]
+ for(let i=0;i<bays;){
+   const start=cut(i)
+   let j=i+1
+   while(j<bays&&cut(j)===start)j++
+   outside(surface,pt(i,foot),pt(j,foot),pt(j,top),pt(i,top),paint,j-i,
+     (top-foot)/level,(foot-bottom)/level-start,i)
+   i=j
+ }
 }
 
 const cream='#f7edda',reveal='#b9a38d'

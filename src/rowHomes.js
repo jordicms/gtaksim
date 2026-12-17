@@ -67,23 +67,46 @@ export function residentialFronts(buildings,known,plans){
  return result
 }
 
+// A corner has one set of fittings, regardless of which face is read
+// first. Resolve the common sample only if its source and target both
+// survive the cadastral stamp check. Never transfer shop metadata.
+function commonFinishes(buildings,known,sides){
+ const result=new Map()
+ for(const [bi,edge,stamp,,run]of sides){
+   for(const [i,j,mark,,,,anchor]of run){
+     if(anchor!==mark)continue
+     const source=buildings[bi],sample=known.get(source)?.[edge],b=buildings[i]
+     if(sample?.house&&sample.stores?.length&&edgeMark(source,edge)===stamp&&b&&!known.has(b)&&
+       b.levels===source.levels&&edgeMark(b,j)===mark)result.set(anchor,sample)
+   }
+ }
+ return result
+}
+
 // The same survey can supply residential windows and the rhythm of
 // each storey without transferring a business or an entrance.
-function sideWalls(result,buildings,known,sides){
+export function sideWalls(result,buildings,known,sides,grouped=false){
+ const common=grouped?commonFinishes(buildings,known,sides):null
  for(const [bi,edge,stamp,bays,run] of sides){
    const source=buildings[bi],sample=known.get(source)?.[edge]
    if(!sample?.house||!sample.stores?.length||edgeMark(source,edge)!==stamp)continue
-   for(const [i,j,mark,reach,blocked=0] of run){
+   for(const [i,j,mark,reach,blocked=0,,anchor] of run){
      const b=buildings[i]
      if(!b||b.levels!==source.levels||known.has(b)||edgeMark(b,j)!==mark)continue
      const existing=result.get(b)
      if(existing?.[j])continue
      const front=existing&&Object.values(existing)[0],finish=result.finishes.get(b)
-     const house=front?.house??sample.house,tint=front?front.tint:finish?.tint??sample.tint
-     const trim=(front?.module.trim??finish?.seed??mark)%4
-     const timber=trim===0||!finish&&(house==='classic'||house==='rose')
+     const family=common?.get(anchor)
+     const house=family?.house??front?.house??sample.house
+     const tint=finish?.tint??(family?family.tint:front?front.tint:sample.tint)
+     const trim=(family?anchor:front?.module.trim??finish?.seed??mark)%4
+     const timber=trim===0||(!!family||!finish)&&(house==='classic'||house==='rose')
      const balcony=Math.abs(reach)>60&&bays>1&&trim!==3
      const module={bays,entry:-1,gate:-1,trim,timber,balcony,blocked}
+     if(Array.isArray(blocked)){
+       if(blocked.length!==bays||balcony||blocked.some(k=>!Number.isInteger(k)||k<0||k>b.levels))continue
+       module.starts=blocked;module.blocked=0
+     }
      const face={style:'side',kind:'dwelling',side:Math.sign(reach),reach:Math.abs(reach)*.01,
         seed:mark,tint,house,module}
      result.set(b,{...existing,[j]:face})

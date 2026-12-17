@@ -34,11 +34,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
 
-1. **Manzanas.** Aprovechar los huecos por encima de los garajes y los porches. Revisar a pie las fachadas que quedan detrás de las primeras hileras.
-2. **Paseo libre.** Probar una contrarreloj desde los boxes de Benikarts con los controles de conducción actuales.
-3. **Jardines.** Revisar las piscinas próximas a la calle, empezando por el Faro. Ajustar los cierres al ancho de acera y las copas de los árboles al espacio entre fachadas.
+El siguiente bloque de desarrollo partirá de la versión de `main` que reúna la ciudad y las mejoras gráficas. Tras la integración conviene volver a comprobar el paseo, los patios y las hileras de las iteraciones 66 y 67 en Alta y Eco.
+
+1. **Paseo libre.** Probar una contrarreloj desde los boxes de Benikarts con los controles de conducción actuales.
+2. **Jardines.** Revisar las piscinas próximas a la calle, empezando por el Faro. Ajustar los cierres al ancho de acera y las copas de los árboles al espacio entre fachadas.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 67 · Rellanos y patios · 17 de diciembre de 2026
+
+- [Las hileras de Ribera y Murillo](README.md#casas-y-manzanas) reúnen 25 casas repartidas en 101 volúmenes del Catastro. La cubierta de cada casa une la planta principal y el cuerpo posterior sin cambiar la huella de ninguno. Las nueve escaleras exteriores y los 23 cierres nuevos respetan la franja de paso junto a la calle.
+- En otros 996 volúmenes se han ajustado 1.585 paredes a la altura de los tejados vecinos. Quedan 5.831 huecos visibles y se omiten 2.497. Los 168 edificios de 53 grupos comparten carpintería. Se ha comprobado el resultado con las fachadas en orden inverso.
+- **Casas** añade 24 paradas y llega a 199. La guía reúne 1.471 destinos. **Brisa-Rellanos.html** compara 34 vistas del juego. En las 24 nuevas paradas se ha comprobado el regreso a pie hasta el coche.
+- En esas 24 vistas, tres de ellas elevadas, los triángulos visibles de la escena base pasan de 598.042 a 611.457 de media en Eco y de 759.942 a 777.615 en Alta. En ambos casos se dibujan dos mallas más de media. El cálculo excluye reflejos y sombras.
 
 ## Iteración 66 · Galerías y balcones · 17 de diciembre de 2026
 

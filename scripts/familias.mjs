@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {buildingIndex,dist,segment,elevation} from '../src/geo.js'
+import {steppedRows} from '../src/painterRows.js'
 import {salinesHomes} from '../src/salines.js'
 import {fraresHomes} from '../src/fraresHomes.js'
 import {gualHomes} from '../src/gualHomes.js'
@@ -29,7 +30,7 @@ import {edgeMark} from '../src/rowHomes.js'
 const roads=new Set(['residential','living_street','unclassified','pedestrian','secondary','tertiary'])
 const cell=x=>Math.floor(x/48)
 const key=(x,z)=>cell(x)*10000+cell(z)
-function streets(list,all=false){
+export function streets(list,all=false){
  const grid=new Map()
  for(const r of list){
    if(all?r.walk||!r.w:!r.name||r.name==='Benicàssim'||!roads.has(r.kind))continue
@@ -61,7 +62,7 @@ export function fixed(b,faces,maxLevels=11){
 
 // The nominal width of a module is measured on its source wall. There
 // is no copy of a store, an address, a logo or a unique landmark here.
-function models(fronts,buildings){
+export function models(fronts,buildings){
  const refs=new Map()
  for(const [bi,b] of buildings.entries()){
    const faces=fronts.get(b)
@@ -178,7 +179,7 @@ function rowsOf(choices,grid){
  return rows
 }
 
-function closest(group,refs){
+export function closest(group,refs){
  const a=group[0],w=group.reduce((n,t)=>n+t.w,0)/group.length
  let score=Infinity,best
  for(const ref of refs){
@@ -301,9 +302,10 @@ export function collections(map,survey){
  const high=new Map()
  for(const b of buildings)for(const p of b.p)high.set(p.join(','),Math.max(high.get(p.join(','))||0,b.levels))
  const choices=[],other=[],unmarked=[]
+ const painters=steppedRows(buildings,fronts)
  for(let i=0;i<map.buildings.length;i++){
    const b=buildings[i],faces=fronts.get(b)
-   if(fixed(b,faces))continue
+   if(fixed(b,faces)||painters.has(b))continue
    if(!faces&&b.levels<=3)unmarked.push(i)
    if(b.p.some(v=>high.get(v.join(','))>b.levels+(b.levels===1?0:1)))continue
    const q=refs.has(b.levels)&&eligible(b,i,faces,street,solid,height)
