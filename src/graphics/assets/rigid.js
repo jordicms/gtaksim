@@ -1,4 +1,4 @@
-import {placementMatrix} from './catalog.js'
+import {placementMatrix} from './library.js'
 
 // The full scene stays intact. Only the instancing path flattens transforms,
 // with one draw per primitive and all the original vertex attributes.

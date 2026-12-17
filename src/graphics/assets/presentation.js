@@ -1,12 +1,11 @@
 import * as T from 'three'
-import {catalog} from './catalog.js'
 import {rigidParts} from './rigid.js'
 import {instancePool} from '../lod/batch.js'
 import {sectorIndex,focalLength,reach,detailMix,ahead} from '../lod/selection.js'
 
 // Adapt the batches already created by art.Batch and stream. The original
 // mesh remains the sole owner of its registration and all collision poses.
-export function presentation(scene,store,{library=catalog,decorate,onError=()=>{}}={}){
+export function presentation(scene,store,{library,decorate,onError=()=>{}}){
  const index=sectorIndex(),sources=new Map(),assets=new Map()
  const root=new T.Group()
  root.name='Gráficos · instancias próximas'

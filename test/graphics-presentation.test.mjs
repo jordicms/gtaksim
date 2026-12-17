@@ -277,7 +277,7 @@ test('Al detenerse en el cambio de detalle queda una sola copa, también despué
 
 test('El banco y la papelera cambian de malla y conservan matriz, golpe, vuelco y reinicio',async()=>{
  const scene=new T.Scene(),store=modelStore({source}),registry=furniture()
- const p=presentation(scene,store)
+ const p=presentation(scene,store,{library:catalog})
  const sector=await street(registry)
  scene.add(sector)
  const [bench,bin]=sector.children,original=[all(bench),all(bin)]
@@ -320,7 +320,7 @@ test('Un único GLB sustituye tronco y veinte hojas sin cambiar posiciones ni ti
  const b=avenue(scene,()=>.22,{Seto:new T.BoxGeometry()})
  b.palm(-1.6,0,6.7,.91,random(18));b.flush()
  const before=scene.children.map(m=>[m.geometry.name,all(m)])
- const p=presentation(scene,store)
+ const p=presentation(scene,store,{library:catalog})
  const row=await one(p)
  assert.equal(store.stats().loads,1)
  assert.equal(row.instances['tree.palm'],21)
@@ -339,7 +339,7 @@ test('Fallo de red, reintento y cambio de sector durante una solicitud',async()=
  const store=modelStore({source:url=>fail?Promise.reject(Error('sin red')):source(url)})
  const scene=new T.Scene(),sector=await street()
  scene.add(sector)
- const p=presentation(scene,store)
+ const p=presentation(scene,store,{library:catalog})
  assert.deepEqual((await one(p)).instances,{})
  assert.equal(p.stats().errors.length,2)
  assert.ok(sector.children.every(m=>m.visible))
@@ -350,7 +350,7 @@ test('Fallo de red, reintento y cambio de sector durante una solicitud',async()=
  const pending=modelStore({source:(_,signal)=>new Promise((resolve,reject)=>{
    signal.addEventListener('abort',()=>{aborted++;reject(signal.reason)})
  })})
- const other=presentation(scene,pending)
+ const other=presentation(scene,pending,{library:catalog})
  other.before(cam,720);other.after()
  const done=other.ready()
  scene.remove(sector)
@@ -366,7 +366,7 @@ test('El prefijo de sustitución conserva las instancias lejanas y desaparece al
  const b=new Batch(scene)
  for(const z of [-2,-26,-101])b.add(props.Banco,0xffffff,0,0,z,1,1,1)
  b.flush()
- const p=presentation(scene,store)
+ const p=presentation(scene,store,{library:catalog})
  const stats=await one(p)
  assert.equal(stats.instances['street.bench'],2)
  assert.equal(stats.transitions,1)
