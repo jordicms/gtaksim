@@ -11,10 +11,18 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 | `art.Batch` → `impactView.bindProp` → `interaction.furniture` | Malla por familia y material compartido | Registro por nombre, x, z y ángulo en el lote original. Un impacto escribe la matriz, invalida la esfera y puede mandar un banco roto a y = −500. `dispose` desengancha el dibujo y una nueva alta recupera la pose. Duplicar el registro anularía el anterior. |
 | `litoral.part`, `litoral.crowd` | Recurso rígido conocido | Se fusionan posición, normal, índice, color y el atributo `finish` de cada pieza. Las articulaciones, luces, daños, ropa y suspensión leen nombres y desplazamientos locales. `levante` sí conserva nodos del GLB y busca pivotes de ruedas y dirección. |
 | `world`, `avenue`, `residential`, `region` | Las instancias de Banco y Papelera y las piezas comunes de palmera | Varios bancos se dibujan con cajas sueltas y hay palmeras genéricas con cilindros. Compartir la misma forma primitiva no identifica su función. No sustituir todos los tubos del mundo. |
-| `forest`, `botany` | Copas, troncos, color, viento y atlas | `pairTrees` permuta las matrices y colores en el sitio. Dos prefijos opuestos cubren exactamente la lista inicial. Las copas comparten atributos con el tronco. Una posición en el búfer puede cambiar de árbol. |
+| `forest`, `botany`, `instances` | Copas, troncos, color, viento y atlas | `pairInstances` sustituye a `pairTrees` y permuta matrices y colores en el sitio. Los dos prefijos opuestos cubren la lista inicial. Las copas comparten atributos con el tronco. Una posición en el búfer puede cambiar de árbol. |
 | `blocks`, `fronts`, `roofs` | Acabados comunes de muros, vidrio y cubiertas | Los bajos, alzados, balcones y excepciones se resuelven por zona. Las UV codifican también planta, familia, paño, capa y giro. Reproyectarlas indiscriminadamente rompería escaparates y cubiertas. |
 | `materials`, `pbr`, `finishes`, `surfaceTypes`, `surfaceMaps`, `relief` | Parámetros físicos, normales, desgaste y mezcla de detalle | El mapa de calzada guarda el ancho transversal en `across`. El alfa del atlas urbano distingue letras y vidrio. Seis capas lineales de WebP codifican luz, normal XY y rugosidad. Se conserva la carga neutra y las 12 páginas próximas de `shopFocus`. |
 | `sky`, `lighting`, `optics`, `mirrors` | Relleno, exposición, niebla, filtros y reflejos | Un único reloj rige el cielo, el mar y las luces. La sonda local alterna dos cubos de 128 px, con capa 1 y seis caras completas. Los espejos usan otra pasada. La sombra solar de 2048 se ancla al texel y amplía su alcance en vuelo. |
+
+## Candidata jugable para revisión
+
+En `prueba/brisa-candidata`, `npm run candidata` genera primero los dos juegos normales y después dos copias con el nombre `Brisa-Candidata.html`, en la raíz y en `web/`. Para las copias, `scripts/graphics/candidate.mjs` redirige únicamente el import de `./render.js` que hace `src/main.js`. El adaptador llama al mismo `createView`. La simulación, los viajes, el reloj, las cámaras, las misiones y la configuración de nitidez siguen en sus módulos de origen. Se conserva el worker y se comprueba la igualdad de los paquetes de la compilación. La única pareja de GLB adicional corresponde al banco v2. La vegetación cercana y la papelera se generan localmente. El resto de la biblioteca se utiliza en la exposición.
+
+La copia de revisión se abre con la propuesta activa. La tecla **Y** o **Pausa → Ajustes → Gráficos** cambia el dibujo durante la partida. Se puede entrar directamente en la referencia con `?vista=botavara&graficos=actual`. El estado dura hasta recargar la página. El control de gráficos es independiente de Alta y Eco. El aviso usa un elemento con `role="status"` para dejar `output#perf` a disposición del medidor. La edición autónoma se puede probar con la red desactivada. `npm run candidata:web` sirve la edición web en [127.0.0.1:5239](http://127.0.0.1:5239/?vista=botavara) y `npm run candidata:check` comprueba ambos caminos en Chrome.
+
+En la candidata se conserva el radio del juego, el ajuste dinámico de la resolución y el posprocesado de cada calidad. Eco mantiene los pinos, cipreses, setos, matorrales y hierba de la ciudad y reduce el alcance de las demás sustituciones. El vuelo deja libres los lotes de primer plano. Los retrovisores y la sonda de reflexión se actualizan antes de la sustitución en pantalla. El laboratorio mantiene Medio y Ultra y el control independiente de las técnicas, fuera de la interfaz de la partida.
 
 ## Sectores y propiedad de recursos
 
@@ -23,6 +31,7 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 - `residency` prepara la receta y `jobs` serializa los pedidos. El worker transfiere los atributos de `shell` o `skyline` y los registros de 11 valores de `details`. Ante un viaje se cancelan los pendientes y se ignoran los resultados viejos. La envolvente a menos de 105 m se resuelve en el hilo principal. La sustitución lejana tiene 32 m de histéresis.
 - `files` comprueba el SHA-256 del gzip y mantiene hasta 64 entradas web. Al faltar un paquete, `worker` y la ruta local producen el mismo detalle. Los adornos se piden 42 m antes del radio y se sueltan 94 m después. Al retirar un sector se libera cada instancia y la geometría no compartida. Los materiales con `sharedBlock` pertenecen al nivel superior.
 - `scripts/build.mjs` empaqueta juego, mapa, GLB y worker. La web solicita texturas, paquetes y ortofotos por separado. El archivo autónomo incorpora los datos, genera los adornos y mantiene la vista cenital sin WebGL 2. `scripts/pages.mjs` usa una lista explícita de archivos de publicación.
+- `stream.update` admite un sexto argumento opcional para el perfil del laboratorio. El flujo de la partida conserva las llamadas del mapa a `updateTrees` y `updateFences` y el control de `count`. Después de la permutación, la presentación lee el prefijo vigente de cada lote y los colores de ese mismo fotograma. Los cerramientos siguen siendo propiedad de la ciudad. `test/graphics-vegetation.test.mjs` mueve la cámara entre dos posiciones sobre el `woodland` de la revisión instalada.
 
 ## Recursos y ciclo de vida
 
@@ -50,7 +59,7 @@ El importador especializa estas mallas rígidas sin mapas. Descarta los UV libre
 
 `presentation` observa los lotes existentes y los hijos de los sectores que se van incorporando a la escena. El índice incluye los límites completos y margen para el desplazamiento del mobiliario. Cada pase se delimita con `before` y `after` en un bloque try/finally. Mientras la carga está pendiente, falta un recurso o se desactiva la técnica se conserva el original. Solo se oculta un lote durante la presentación que tenga sustituciones válidas. Aun entonces se leen las matrices del lote del juego. Al salir del sector se retiran los vínculos.
 
-El límite de sustitución combina distancia de ficha, diámetro físico proyectado por el FOV y la altura del búfer, calidad, velocidad y vuelo. Se anticipa la consulta hasta 76 m al conducir o 180 al volar. La franja del 78 al 100 % del límite usa coberturas complementarias en pantalla y en el mapa de sombras. Las instancias restantes del lote siguen usando el material original. Las nuevas se agrupan por primitiva, con búferes de capacidad creciente. El atributo de mezcla se mantiene fuera de las geometrías originales. Los shaders se componen con clave propia y conservando el callback anterior.
+El límite de sustitución combina distancia de ficha, diámetro físico proyectado por el FOV y la altura del búfer, calidad, velocidad y vuelo. Se anticipa la consulta hasta 76 m al conducir o 180 al volar. En la franja del 78 al 100 % del límite se cruzan los dos niveles. La vegetación en un destino de color con MSAA usa la cobertura de las submuestras para suavizar los bordes de las hojas. El mapa de sombras y los destinos de una muestra conservan el descarte ordenado complementario. Las instancias restantes del lote siguen usando el material original. Las nuevas se agrupan por primitiva con búferes de capacidad creciente. El atributo de mezcla se mantiene fuera de las geometrías originales. Los shaders se componen con clave propia y conservando el callback anterior.
 
 En `assets/city.js` se elige una biblioteca inmutable para la vista de ciudad. El ajuste de escala admite tres factores adicionales, solo en el espacio local del modelo. La referencia de Litoral sigue registrando los impactos. El banco gira π alrededor de Y y recupera las dimensiones y la asimetría del asiento de Brisa. La versión de madera de la papelera agrupa cuatro acabados en una llamada mediante el atributo de material de v2. El canal 12 distingue las duelas. La textura de fronda sirve tanto para una copa completa como para las veinte piezas de avenida.
 
@@ -83,6 +92,28 @@ El orden de preferencia del detalle usa tamaño proyectado, coste y retención d
 Para obtener imágenes limpias con cámara comprobada, ejecuta `BRISA_CAPTURAS=/tmp/brisa-vistas node scripts/graphics/shots.mjs` tras generar el laboratorio. Admite `--paseo`, `--png` e identificadores de encuadre. Con `?prueba=1` se habilitan la muestra de intervalos, los temporizadores de GPU cuando están disponibles y la foto del lienzo antes de su presentación. `&memoria=1` añade el observador de reservas de WebGL.
 
 ## Medición reproducible
+
+### Candidata y ciudad de referencia
+
+El informe [city-base.json](docs/graphics/city-base.json) identifica la revisión y el árbol de la ciudad. Para las comparaciones el medidor recupera con `git show` los seis módulos donde se añadieron puntos de extensión (`botany`, `materials`, `optics`, `relief`, `render` y `stream`). Reconstruye el juego y su worker en memoria. Exige que el SHA-256 del HTML resultante coincida con una compilación aparte de la revisión indicada. Una discrepancia detiene el ensayo. Se puede especificar esa compilación mediante `BRISA_ORIGINAL` y la revisión correspondiente con `BRISA_REFERENCIA`. Cuando el controlador de Chrome usa una versión distinta de Node, `BRISA_BUILD_NODE` debe apuntar al ejecutable de compilación para reproducir los bytes gzip del worker.
+
+Tras compilar la candidata, ejecutar de uno en uno desde la raíz de la copia de prueba. Los ficheros de medición son temporales y dos ejecuciones podrían compartirlos.
+
+```sh
+export BRISA_CAPTURAS="$(mktemp -d)"
+node scripts/graphics/benchmark.mjs --candidate --city --paired "$BRISA_CAPTURAS/alta.json"
+node scripts/graphics/benchmark.mjs --candidate --city --paired --eco "$BRISA_CAPTURAS/eco.json"
+node scripts/graphics/benchmark.mjs --candidate --city "$BRISA_CAPTURAS/partida.json"
+node scripts/graphics/benchmark.mjs --candidate --city --pixels "$BRISA_CAPTURAS/vistas.json"
+node scripts/graphics/comparison.mjs "$BRISA_CAPTURAS/vistas.json"
+BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --candidate --city --pixels --actual "$BRISA_CAPTURAS/actual.json"
+```
+
+`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas de nueve escenas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
+
+`--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva de la copia de revisión contra la ciudad. `Brisa-Comparativa.html` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar este visor junto a `Brisa-Candidata.html` para poder saltar de una vista a la partida.
+
+### Protocolo común
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.
 2. En Apple Silicon usa Node arm64 para Playwright. Si esbuild se instaló para otro Node, reinstala las dependencias con el nativo o exporta `ESBUILD_BINARY_PATH="$PWD/node_modules/esbuild/bin/esbuild"` si el binario existente es ejecutable.
