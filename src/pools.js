@@ -40,24 +40,33 @@ function waveSheet(surface,p,level,triangles){
  for(const [a,b,c] of triangles)split(p[a],p[b],p[c])
 }
 
+// Share the actual outer lip with the garden survey. A simple buffer
+// around the water alone misses mitred corners and retaining walls.
+export function poolOutline(ring){
+ const p=ring.filter((a,j)=>dist(a,ring[(j+1)%ring.length])>.01)
+ if(p.length<3)return
+ const outline=p.map(v=>new Vector2(...v))
+ const sign=ShapeUtils.isClockWise(outline)?-1:1
+ const out=p.map(([x,z],i)=>{
+   const q=p[(i+1)%p.length],length=dist(q,p[i])
+   return [(q[1]-z)*sign/length,(x-q[0])*sign/length]
+ })
+ const rim=p.map(([x,z],i)=>{
+   const a=out[i],b=out[(i+p.length-1)%p.length]
+   const k=.195/Math.max(.67,1+a[0]*b[0]+a[1]*b[1])
+   return [x+k*(a[0]+b[0]),z+k*(a[1]+b[1])]
+ })
+ return {p,outline,rim}
+}
+
 // Keep the water horizontal even on terraced parcels. Sample the rendered
 // ground along long sides and close the downhill edge with a retaining wall.
 export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
  const surface=new Surface()
  for(const ring of pools){
-   const p=ring.filter((a,j)=>dist(a,ring[(j+1)%ring.length])>.01)
-   if(p.length<3)continue
-   const outline=p.map(v=>new Vector2(...v))
-   const sign=ShapeUtils.isClockWise(outline)?-1:1
-   const out=p.map(([x,z],i)=>{
-     const q=p[(i+1)%p.length],length=dist(q,p[i])
-     return [(q[1]-z)*sign/length,(x-q[0])*sign/length]
-   })
-   const rim=p.map(([x,z],i)=>{
-     const a=out[i],b=out[(i+p.length-1)%p.length]
-     const k=.195/Math.max(.67,1+a[0]*b[0]+a[1]*b[1])
-     return [x+k*(a[0]+b[0]),z+k*(a[1]+b[1])]
-   })
+   const shape=poolOutline(ring)
+   if(!shape)continue
+   const {p,outline,rim}=shape
    let high=-Infinity,low=Infinity
    for(const [i,a] of rim.entries()){
      const b=rim[(i+1)%p.length],n=Math.max(1,Math.ceil(dist(a,b)/2.5))

@@ -35,6 +35,8 @@ Se han consultado 33 recortes de la capa `OI.OrthoimageCoverage`. El mosaico ide
 - **cubiertas.webp** contiene 11.712 recortes de luminosidad ajustados a los ejes de cada cubierta. Se atenúan las sombras intensas, la vegetación y los píxeles de agua. Los tejados a cuatro aguas de 46 volúmenes y los diez casetones sugeridos por la imagen son aproximaciones.
 - **data/cumbreras.json** registra 798 perfiles adicionales. El color de la teja y la diferencia de luminosidad entre las dos mitades de una cubierta ayudan a elegir el eje. Para cubiertas grises se exige que el contraste se repita en varias casas alineadas. Las azoteas de las hileras comparten altura de pretil y se omiten los tramos entre viviendas contiguas. Se han interpretado 17 manchas oscuras como lucernarios y 26 claras como pequeñas cajas de ventilación. El tipo de remate, las pendientes y las alturas son aproximados. Si cambia un contorno, el registro de la imagen o un alzado protegido de la fila, se omite el grupo completo.
 - **data/solados.json** contiene las zonas de césped, grava y pavimento de 2.694 patios. Se excluyen del muestreo los edificios, los vasos de piscina, los reflejos y las sombras intensas. Se agrupan las muestras en paños orientados según el eje largo de cada parcela. Se estiman el ancho y el color del borde de 2.330 piscinas. Solo se eleva la terraza si cabe dentro de la finca, deja las calles y los accesos libres y el desnivel lo permite. Las baldosas, las escaleras y el mobiliario son diseños del juego.
+- **data/medianeras.json** identifica cada separación una sola vez por los vértices de una parcela del Catastro y las distancias a sus extremos. Las dos parcelas deben compartir el lado. Se conservan los huecos del viario, las puertas y los itinerarios peatonales y se recorta el contorno junto a las piscinas. Se estiman los setos a partir de varias muestras verdes del PNOA. Para el resto se reutilizan acabados de los cierres de esa parcela o se estima el material por el color.
+- **Sant Roc.** La [piedra y el ladrillo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0397657,0.0519431&heading=60&pitch=0&fov=75), el [hierro y la celosía](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0396155,0.0520569&heading=60&pitch=0&fov=88) y el [jardín](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0395126,0.0521362&heading=61&pitch=0&fov=75) se dibujaron en 3D tras consultar Street View de julio de 2013. Las piscinas conservan el trazado catastral más reciente. Se reutilizan las texturas de ladrillo y piedra del juego y las franjas de los toldos de las hileras. Los restos de las pistas de enfrente se han estimado con la ortofoto. Pueden haber cambiado desde el vuelo.
 - **huerta.webp** cubre el vuelo a tres metros por píxel. Se han ajustado el color y el contraste, suavizado la orilla y enmascarado la proyección lateral de los edificios altos para evitar duplicados. Se combina con la cartografía vectorial a medida que se aleja la cámara.
 - Se han seleccionado 12.926 posibles copas dentro de parcelas ajardinadas por su color y variación de luz. Al cargar un barrio se descartan coincidencias con edificios, piscinas, árboles, escaparates, carreteras y zonas modeladas a mano. La selección indica posibles masas de vegetación. La especie y la altura son recreaciones.
 
@@ -50,9 +52,10 @@ node scripts/cubiertas.mjs ../brisa-ortofotos --descargar
 npm run familias
 node scripts/cumbreras.mjs ../brisa-ortofotos
 node scripts/solados.mjs ../brisa-ortofotos
+node scripts/medianeras.mjs ../brisa-ortofotos
 node scripts/calles.mjs
 npm run build
-node --test test/materiales.test.mjs test/cumbreras.test.mjs test/solados.test.mjs
+node --test test/materiales.test.mjs test/cumbreras.test.mjs test/solados.test.mjs test/medianeras.test.mjs
 ```
 
 [El inventario de materiales](assets/materiales.json) y [el de ortofotos](assets/pnoa.json) identifican las fuentes por SHA-256. El mosaico de máxima actualidad puede cambiar. Si lo hace, la herramienta se detiene para evitar mezclar vuelos inadvertidamente. Es posible trabajar sin red con una copia de las fuentes y sin la opción `--descargar`.

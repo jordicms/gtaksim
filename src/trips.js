@@ -762,7 +762,7 @@ export const trips=[
  {id:'las-azoteas-de-teresa-tarrega',name:'Las azoteas de Teresa Tárrega',detail:'La hilera de trece viviendas de Teresa Tárrega García, del 12 al 36',point:[-1506.315,-91.029],walk:[-1492.863,-91.378],look:0.2352,time:675,overlook:true,lift:5.8},
  {id:'de-casa-en-casa',name:'De casa en casa',detail:'Los remates blancos cambian de posición entre las casas de Ramón Muntaner',point:[-1450.449,-151.165],walk:[-1470.964,-151.447],look:2.98691,time:805,overlook:true,lift:5.56},
  {id:'los-seis-de-vila-real',name:'Los seis de Vila-real',detail:'Tejas a dos aguas sobre seis casas en la calle de Vila-real',point:[-373.728,872.015],walk:[-361.089,867.394],look:-0.0893,time:864,overlook:true,lift:5.56},
- {id:'desde-sant-roc',name:'Desde Sant Roc',detail:'Los dos faldones de teja de las casas que se ven desde Sant Roc',point:[-310.259,1698.064],walk:[-328.252,1691.04],look:0.44891,time:941,overlook:true,lift:5.56},
+ {id:'desde-sant-roc',name:'Desde Sant Roc',detail:'Los dos faldones de teja de las casas que se ven desde Sant Roc',point:[-310.259,1698.064],walk:[-320.505,1693.061],look:-0.0213,time:941,overlook:true,lift:5.56},
  {id:'cuatro-aguas-en-fleming',name:'Cuatro aguas en Fleming',detail:'La casa de cuatro vertientes junto a la calle del Doctor Fleming',point:[112.224,3189.226],walk:[116.49,3201.989],look:-2.15457,time:704,overlook:true,lift:4.81},
  {id:'el-tejado-de-xert',name:'El tejado de Xert',detail:'La cubierta de cuatro aguas vista desde la acera de Xert',point:[27.078,3226.748],walk:[34.951,3217.101],look:-0.56798,time:950,overlook:true,lift:4.7},
  {id:'la-casa-de-servet',name:'La casa de Servet',detail:'Un tejado con cuatro vertientes junto a Miguel Servet',point:[-154.789,2957.029],walk:[-135.33,2958.796],look:-0.52958,time:866,overlook:true,lift:4.22},
@@ -787,6 +787,28 @@ export const trips=[
  {id:'desde-els-dolors',name:'Desde els Dolors',detail:'Un jardín visto desde el carrer dels Dolors',point:[-1079.864,12.363],walk:[-1079.926,28.616],look:1.51991,time:697,overlook:true,lift:3.86},
  {id:'junto-a-farja',name:'Junto a Farja',detail:'El pasamanos de la escalera y la sombra de los árboles de Farja',point:[-415.349,231.061],walk:[-398.237,233.137],look:-2.74274,time:804,lift:-1.24,first:true},
  {id:'en-la-calle-gregal',name:'En la calle Gregal',detail:'El patio y el arbolado de Gregal',point:[-386.633,87.909],walk:[-405.382,83.706],look:0.42745,time:713,overlook:true,lift:5},
+ {id:'la-piedra-de-sant-roc',name:'La piedra de Sant Roc',detail:'La madera de la entrada y las lamas blancas sobre piedra',time:914,point:[-313.944,1697.35],walk:[-363.871,1692.783],first:true,lift:-1.24,look:-0.13012},
+ {id:'las-lamas-de-sant-roc',name:'Las lamas de Sant Roc',detail:'El ladrillo claro, la pérgola y las franjas del toldo',time:821,point:[-313.944,1697.35],walk:[-354.73,1692.42],first:true,lift:-1.24,look:0.08099},
+ {id:'tres-huecos',name:'Tres huecos',detail:'Las piezas de la celosía blanca junto al portón negro',time:941,point:[-313.944,1697.35],walk:[-342.055,1696.377],first:true,lift:-1.24,look:0.19129},
+ {id:'las-flores-de-sant-roc',name:'Las flores de Sant Roc',detail:'La buganvilla por encima del seto',time:669,point:[-313.944,1697.35],walk:[-317.596,1701.023],first:true,lift:-1.24,look:0.19137},
+ {id:'frente-a-las-pistas',name:'Frente a las pistas',detail:'Las verjas a los dos lados de Sant Roc',time:1012,point:[-313.944,1697.35],walk:[-338.542,1694.012],first:true,lift:-1.24,look:1.51107},
+ {id:'el-paso-de-sant-roc',name:'El paso de Sant Roc',detail:'Entre las dos hojas del portón hacia los porches',time:842,point:[-313.944,1697.35],walk:[-333.854,1695.042],first:true,lift:-1.24,look:0.25189},
+ {id:'los-cinco-jardines',name:'Los cinco jardines',detail:'La hilera en pendiente desde la puerta de madera',time:859,point:[-313.944,1697.35],walk:[-362.747,1690.658],first:true,lift:-1.24,look:1.17123},
+ {id:'los-setos-de-andromeda',name:'Los setos de Andròmeda',detail:'Los setos entre patios a los dos lados de la casa',point:[-3474.636,3107.054],walk:[-3464.185,3123.251],look:0.80966,time:631,overlook:true,lift:5.72},
+ {id:'los-lindes-de-almenara',name:'Los lindes de Almenara',detail:'La sombra de los árboles sobre las tapias entre las piscinas',point:[-467.147,1920.506],walk:[-465.073,1900.521],look:-1.46621,time:938,overlook:true,lift:4.8},
+ {id:'la-esquina-de-sirio',name:'La esquina de Sirio',detail:'Los jardines de la esquina de Sirio',point:[-3111.953,3415.083],walk:[-3108.68,3429.032],look:1.94242,time:925,overlook:true,lift:5.72},
+ {id:'patios-de-carta-pobla',name:'Patios de Carta Pobla',detail:'El encuentro de los tres jardines tras los portones',point:[-653.698,-463.948],walk:[-659.734,-475.859],look:0.53146,time:686,overlook:true,lift:5.72},
+ {id:'el-seto-de-esparreguera',name:'El seto de Esparreguera',detail:'El seto que separa las dos parcelas junto a la piscina',point:[-2710.274,2429.374],walk:[-2727.244,2441.705],look:1.88945,time:792,overlook:true,lift:5.72},
+ {id:'las-rejas-del-lledo',name:'Las rejas del Lledó',detail:'Las dos rejas perpendiculares a la calle',point:[-999.167,2844.375],walk:[-1018.335,2841.505],look:3.1252,time:792,overlook:true,lift:4.8},
+ {id:'las-tapias-de-borriol',name:'Las tapias de Borriol',detail:'Los diferentes colores del muro entre chalés de Borriol',point:[-510.814,2334.744],walk:[-514.964,2355.526],look:1.42544,time:938,overlook:true,lift:5.72},
+ {id:'tras-los-arboles-del-jardi',name:'Tras los árboles del Jardí',detail:'El lateral del patio y las terrazas del Jardí',point:[-118.032,3402.072],walk:[-137.027,3409.252],look:-0.11977,time:925,overlook:true,lift:4.8},
+ {id:'los-patios-de-cabanes',name:'Los patios de Cabanes',detail:'Los setos de Cabanes entre patios de piedra',point:[-632.769,2494.429],walk:[-635.714,2514.514],look:1.25633,time:792,overlook:true,lift:5.72},
+ {id:'el-pou-dels-andreus',name:'El Pou dels Andreus',detail:'Las esquinas de los jardines de la calle del Pou dels Andreus',point:[-780.513,2237.134],walk:[-771.605,2218.068],look:2.43239,time:631,overlook:true,lift:4.8},
+ {id:'la-valla-de-benlloch',name:'La valla de Benlloch',detail:'El paso entre las casas hasta el fondo de la manzana',point:[-692.062,2675.436],walk:[-694.348,2691.525],look:3.10931,time:938,overlook:true,lift:5.72},
+ {id:'la-piscina-del-faro',name:'La piscina del Faro',detail:'La curva de la piscina y los cierres que la rodean',point:[-362.415,1257.955],walk:[-341.313,1255.994],look:-2.60898,time:925,overlook:true,lift:5.72},
+ {id:'el-arbol-del-jardi',name:'El árbol del Jardí',detail:'La sombra sobre el césped y el seto al lado de la piscina',point:[-118.032,3402.072],walk:[-137.027,3409.252],look:-0.11977,time:925,lift:-1.24,first:true},
+ {id:'a-un-paso-del-faro',name:'A un paso del Faro',detail:'La orilla curva y el camino entre los setos',point:[-362.415,1257.955],walk:[-341.313,1255.994],look:-2.60898,time:925,lift:-1.24,first:true},
+ {id:'por-la-acera-de-sirio',name:'Por la acera de Sirio',detail:'Los cipreses y la sierra desde el cruce de Sirio',point:[-3111.953,3415.083],walk:[-3108.68,3429.032],look:1.94242,time:925,lift:-1.24,first:true},
  ...commerce
 ]
 const indexes=new Map(trips.map((t,i)=>[t.id,i]))
@@ -909,6 +931,12 @@ export const tripGroups={
    'la-terraza-de-viver','las-tumbonas-de-fleming','la-terraza-de-santiago','las-dos-del-sigalero',
    'el-patio-rojizo','sombra-en-el-palmeral','las-piscinas-de-sant-roc','desde-els-dolors',
    'junto-a-farja','en-la-calle-gregal',
+   'la-piedra-de-sant-roc','las-lamas-de-sant-roc','tres-huecos','las-flores-de-sant-roc',
+   'frente-a-las-pistas','el-paso-de-sant-roc','los-cinco-jardines','los-setos-de-andromeda',
+   'los-lindes-de-almenara','la-esquina-de-sirio','patios-de-carta-pobla','el-seto-de-esparreguera',
+   'las-rejas-del-lledo','las-tapias-de-borriol','tras-los-arboles-del-jardi','los-patios-de-cabanes',
+   'el-pou-dels-andreus','la-valla-de-benlloch','la-piscina-del-faro','el-arbol-del-jardi',
+   'a-un-paso-del-faro','por-la-acera-de-sirio',
    'el-tejado-del-porche','los-huecos-del-seto','la-esquina-de-los-chales'],
  ...Object.fromEntries(shopGroups.map(g=>[g,commerce.filter(t=>t.group===g).map(t=>t.id)])),
  Montaña:['montornes','parreta','refugi','desert','horquilla','cruce-bartolo','pista-bartolo','cruz','cima','bartolo','atardecer',
@@ -1008,7 +1036,8 @@ export function walkingPlace(p,current){
  let t,best=12
  for(const place of landmarks){
    const d=Math.hypot(p[0]-place.walk[0],p[1]-place.walk[1])
-   if(d<best){best=d;t=place}
+   // Aerial and street views may share the same spot on the pavement.
+   if(d<best||t&&d===best&&place.id===current?.id){best=d;t=place}
  }
  return t?.id==='amanecer'||t?.id==='orilla'?'Platja d’Heliòpolis':t?.name
 }

@@ -11,10 +11,10 @@ map.street=survey(map)
 
 test('Enlaces estables y llegadas seguras en coche y a pie',()=>{
  const s=simulation(map)
- assert.equal(trips.filter(t=>!t.shop).length,853)
+ assert.equal(trips.filter(t=>!t.shop).length,875)
  assert.equal(trips.filter(t=>t.shop).length,550)
  assert.equal(tripGroups.Calles.length,79)
- assert.equal(tripGroups.Casas.length,131)
+ assert.equal(tripGroups.Casas.length,153)
  for(const id of ['los-balcones-del-33','las-puertas-del-37','pizza-y-tasca']){
    assert.ok(tripGroups.Centro.includes(id))
    assert.ok(!tripGroups.Casas.includes(id))
@@ -65,6 +65,17 @@ test('El rótulo a pie distingue la ermita, la estación y la arena de la carret
  for(const id of ['marquesina','playa-senillar','socorrismo','ratlla','piruli'])
    assert.equal(place(id),trips.find(t=>t.id===id).name)
  assert.equal(walkingPlace([0,0]),undefined)
+})
+test('Dos vistas desde la misma baldosa mantienen su rótulo al llegar y al dar el primer paso',()=>{
+ for(const [a,b]of [['tras-los-arboles-del-jardi','el-arbol-del-jardi'],['la-esquina-de-sirio','por-la-acera-de-sirio'],['la-piscina-del-faro','a-un-paso-del-faro']]){
+   const [first,other]=[a,b].map(id=>trips.find(t=>t.id===id))
+   assert.deepEqual(first.walk,other.walk)
+   for(const t of [first,other]){
+     assert.equal(walkingPlace(t.walk,t),t.name)
+     assert.equal(walkingPlace([t.walk[0]+.23,t.walk[1]],t),t.name)
+   }
+   assert.equal(walkingPlace(other.walk),first.name)
+ }
 })
 test('El mapa distingue marcadores y puntos libres con GPS y viaje rápido',()=>{
  const s=simulation(map)

@@ -15,6 +15,7 @@ export function rowStamp(ids,buildings,records){
 
 export function roofFamilies(map,buildings,fronts,surveyed,data){
  const result=fronts.roofFamilies=new Map()
+ const joints=fronts.joints=new Map()
  for(const [kind,centimetres,stamp,group,finish] of data.rows){
    const ids=group.map(t=>t[0])
    if(rowStamp(ids,buildings)!==stamp)continue
@@ -30,6 +31,17 @@ export function roofFamilies(map,buildings,fronts,surveyed,data){
      if(finish==='grey')profile.grey=true
      if(fitting)profile.fitting=fitting
      result.set(buildings[i],profile)
+   }
+   // The three pairs at Sant Roc share a high party wall. A common
+   // corner also fixes their base on the same datum across sector cuts.
+   if(kind==='gable'&&ids.length===2&&[1703764875,2158077130,1285840904].includes(stamp)){
+     const [a,b]=ids.map(i=>buildings[i])
+     const same=(u,v)=>u[0]===v[0]&&u[1]===v[1]
+     const i=a.p.findIndex((v,i)=>b.p.some((u,j)=>same(u,a.p[(i+1)%a.p.length])&&same(b.p[(j+1)%b.p.length],v)))
+     if(i<0)continue
+     const j=b.p.findIndex(u=>same(u,a.p[(i+1)%a.p.length]))
+     result.get(a).joint=i;result.get(b).joint=j
+     joints.set(a,a.p[i]);joints.set(b,a.p[i])
    }
  }
 }
