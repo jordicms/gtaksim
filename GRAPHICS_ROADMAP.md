@@ -45,6 +45,12 @@ El catálogo valida 23 identificadores. Banco, papelera y palmera tienen [modelo
 
 Eco y Alto heredan los radios de suelo, vuelo y el escalón inicial de nitidez. Medio limita la sombra a 1024 y conserva la salida directa. Ultra solicita hasta 3072 según la GPU. El filtro opcional puede omitir el precálculo de brillo y la oclusión por separado. Sin soporte para color flotante se prueba la salida directa. El relleno toma el horizonte y el sol del juego en el mismo instante. Los ajustes solo se prueban en el laboratorio.
 
+## 5 · Laboratorio y superficies
+
+Se han recorrido Sant Tomàs, Bayer, Ferrandis, Heliòpolis, Voramar, Aquarama, la horquilla del Desert, Sant Tomàs de noche y el vuelo en las dos ediciones. Chrome probó los tres modelos, 16 muestras físicas, los cuatro perfiles, los dos formatos de pantalla táctil emulada, el deslizador por teclado y la exportación PNG. El glTF de control conservó las cinco texturas, UV, tangente, transparencia, pivote, dos huesos y animación, con búfer relativo en HTTP e incrustado sin conexión. La comprobación compara matrices de vista y proyección. Heliòpolis reunió los tres modelos en el mismo encuadre. En el vuelo quedaron únicamente las alternativas existentes.
+
+El comparador paga dos dibujos y una copia de pantalla. No usar sus FPS como cifra de rendimiento del juego. En la primera revisión se ajustó el encuadre de la palmera y la altura del mando para dejar el modelo libre. Hay que corregir la proyección sobre la esfera de muestras, añadir controles de detalle y medir los efectos por separado.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

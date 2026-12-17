@@ -1,0 +1,110 @@
+import {mkdir,readFile} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+import {join} from 'node:path'
+import assert from 'node:assert/strict'
+import {launch,serve,watch} from './browser.mjs'
+import {locations} from '../../src/graphics/diagnostics/scenes.js'
+import {profileIds} from '../../src/graphics/quality/profiles.js'
+import {surfaces} from '../../src/graphics/materials/surfaces.js'
+import {verifyModelMaps} from './verify-model.mjs'
+
+const dir=process.env.BRISA_CAPTURAS
+if(dir)await mkdir(dir,{recursive:true})
+const short=process.argv.includes('--smoke')
+const server=await serve(await readFile('web/Brisa-Graphics.html'))
+const browser=await launch()
+try{
+ for(const offline of [false,true]){
+   const tag=offline?'tactil':'web'
+   const viewport=offline?{width:844,height:390}:{width:1280,height:720}
+   const page=await browser.newPage({viewport,hasTouch:offline,isMobile:offline,deviceScaleFactor:1})
+   const check=watch(page)
+   const remote=[]
+   page.on('request',req=>{if(/^https?:/.test(req.url()))remote.push(req.url())})
+   await page.context().setOffline(offline)
+   const url=offline?pathToFileURL('Brisa-Graphics.html'):new URL(server.url)
+   url.searchParams.set('prueba','')
+   const read=()=>page.evaluate(()=>window.brisaGraphics())
+   const snap=async id=>{if(dir)await page.screenshot({path:join(dir,tag+'-'+id+'.png')})}
+   async function ready(){
+     await page.waitForFunction(()=>window.brisaGraphics?.().ready||!document.getElementById('reload').hidden,null,{timeout:90000})
+     check()
+     await page.waitForFunction(()=>{
+       const state=window.brisaGraphics()
+       const w=state.sectors
+       return state.models.frame>0&&!state.models.pending&&(!state.city||(!w.pending&&!w.queued&&!w.waiting))&&state.materials!=='loading'
+     },null,{timeout:40000})
+     await page.evaluate(()=>new Promise(resolve=>{
+       let n=0
+       const step=()=>++n===12?resolve():requestAnimationFrame(step)
+       requestAnimationFrame(step)
+     }))
+     check()
+     const result=await read()
+     assert.ok(result.matched,'Cámaras distintas en '+result.scene)
+     assert.equal(result.glError,0)
+     assert.deepEqual(result.models.errors,[])
+     return result
+   }
+   try{
+     await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
+     const first=await ready()
+     console.log(tag,first.scene,first.profile,first.models)
+     await snap('inicio')
+     const inspect=async id=>{
+       await page.selectOption('#scene',id)
+       const state=await ready()
+       assert.equal(state.scene,id)
+       console.log(tag,id,state.models.instances)
+       await snap(id)
+       return state
+     }
+     for(const id of ['street.bench','street.bin','tree.palm']){
+       const state=await inspect(id)
+       assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
+     }
+     for(const id of short?['wood','plaster']:Object.keys(surfaces))await inspect('surface.'+id)
+     if(!short){
+       for(const [id] of locations)await inspect(id)
+       for(const profile of profileIds){
+         await page.click('#settings')
+         await page.click('[data-id="'+profile+'"]')
+         const state=await ready()
+         assert.equal(state.profile,profile)
+         await page.click('#close')
+       }
+     }
+     await inspect('centro')
+     await page.click('#settings')
+     await snap('panel')
+     await page.click('#close')
+     await page.click('#stats')
+     await page.waitForFunction(()=>!!document.querySelector('#readings div'))
+     await snap('stats')
+     await page.click('#stats')
+     const download=page.waitForEvent('download')
+     await page.click('#save')
+     const file=await download
+     if(dir)await file.saveAs(join(dir,tag+'-captura.png'))
+     const buffer=await readFile(await file.path())
+     assert.equal(buffer.toString('ascii',1,4),'PNG')
+     assert.equal(buffer.readUInt32BE(16),await page.locator('#view').evaluate(c=>c.width))
+     await page.click('[data-mode=enhanced]')
+     await page.click('[data-mode=original]')
+     await page.click('[data-mode=split]')
+     await page.focus('#grip');await page.keyboard.press('ArrowRight')
+     assert.equal(await page.getAttribute('#grip','aria-valuenow'),'52')
+     if(offline){
+       await page.setViewportSize({width:390,height:844})
+       await ready();await snap('vertical')
+       await page.setViewportSize(viewport)
+       assert.deepEqual(remote,[])
+     }
+     if(!short)await verifyModelMaps(page,offline)
+     check()
+   }catch(error){
+     await snap('error').catch(()=>{})
+     throw error
+   }finally{await page.close()}
+ }
+}finally{await browser.close();server.close()}

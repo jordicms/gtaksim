@@ -1,0 +1,162 @@
+import * as T from 'three'
+import {createView} from '../../render.js'
+import {rhythm} from '../../sim.js'
+import {load} from './load.js'
+import {controls,mobile,$} from './controls.js'
+import {meter,saveComparison} from './metrics.js'
+import {studio} from './studio.js'
+import {gotoScene} from '../diagnostics/scenes.js'
+import {presentation} from '../assets/presentation.js'
+import {profile,applyShadows} from '../quality/profiles.js'
+import {surfaceLibrary} from '../materials/surfaces.js'
+import {daylight} from '../lighting/daylight.js'
+import {filmControls} from '../postprocessing/film.js'
+
+const canvas=$('view'),base=$('base'),left=base.getContext('2d',{alpha:false})
+const display=()=>({mobile,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
+const diagnostic=new URLSearchParams(location.search).has('prueba')
+function fail(err){
+ console.error(err)
+ $('splash').hidden=false
+ $('status').textContent='No se pudo preparar la vista. '+err.message
+ $('reload').hidden=false
+ $('reload').onclick=()=>location.reload()
+}
+async function start(){
+ const {gl,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'))
+ const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
+ const materials=surfaceLibrary(facade.maps)
+ let context,pose,enhanced=false,takePhoto=false,city=true,first=true
+ const graphics={post:filmControls(),
+   attach(value){context=value},
+   camera(camera){
+     if(state.zoom!==1){
+       camera.fov=Math.max(23,Math.min(107,camera.fov*state.zoom))
+       camera.updateProjectionMatrix()
+     }
+   },
+   light(clock){daylight(context,clock,enhanced?{...state.flags,exposure:state.exposure}:{})},
+   present(){
+     if(enhanced)modelsView.before(view.camera,canvas.height,modelOptions())
+   }
+ }
+ const view=createView(canvas,map,s,mobile,car,models,{...options,graphics})
+ const decorate=(...args)=>materials.decorate(...args)
+ const modelsView=presentation(view.scene,store,{decorate})
+ const showroom=studio(models.props,store,materials,decorate)
+ const active=()=>city?modelsView:showroom.view
+ const stats=meter(view,store,state)
+ let previous=0
+ const bearing=new T.Vector3(),disabled=new Set()
+ function modelOptions(){
+   disabled.clear()
+   if(!state.flags.bench)disabled.add('street.bench')
+   if(!state.flags.bin)disabled.add('street.bin')
+   if(!state.flags.palm)disabled.add('tree.palm')
+   return {disabled,scale:city?state.profile.models:2,speed:city?s.speed:0,flight:city&&!!s.flight,
+     direction:bearing.set(Math.sin(s.angle),0,-Math.cos(s.angle)),
+     variants:state.variants,transitions:state.flags.transitions,prefetch:state.flags.prefetch}
+ }
+ function setProfile(id){
+   const p=profile(id,display())
+   Object.assign(graphics,{resolution:p.resolution,ground:p.ground,air:p.air,shadows:!!p.shadowSize})
+   graphics.post.enabled=p.post.enabled;graphics.post.samples=p.post.samples
+   texture(p.texture);store.setLimit(p.assetBytes)
+   applyShadows(context.sun,view.renderer,p.shadowSize)
+   view.resize(p.high)
+   base.width=canvas.width;base.height=canvas.height
+   $('resolution').textContent=canvas.width+' × '+canvas.height+' px · '+p.ground.draw+' m · Relieve '+p.texture+' px'+
+     (p.post.enabled&&state.hdr?' · HDR':' · Directo')
+   stats.reset()
+   return p
+ }
+ function changed(){stats.reset()}
+ function deactivate(p){
+   p.before(view.camera,canvas.height,{enabled:false});p.after()
+ }
+ const ui=controls(state,{
+   profile:setProfile,
+   resize(){state.profile=setProfile(state.profile.id)},
+   changed,
+   release(){deactivate(active())},
+   time(m){s.time=Math.floor(s.time/1440)*1440+m;s.rhythm=rhythm(s.time)},
+   travel(id,studio){
+     deactivate(active())
+     city=!studio
+     showroom.mount(studio?id:null)
+     if(city)pose=gotoScene(s,id)
+     else{s.time=650;s.rhythm=rhythm(s.time);s.t=0}
+     previous=0
+     return s.time
+   },
+   save(){takePhoto=true},
+   retry(){active().retry()},
+   camera(){if(city)pose.mode=(pose.mode+1)%4}
+ })
+ function tick(dt){
+   const keys=state.keys
+   const moving=Object.keys(keys).length>0
+   if(!state.playing&&!moving)return
+   if(city){
+     for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
+     if(state.playing)ui.clock(s.time)
+   }else if(state.playing){state.orbit+=dt*.32;s.t+=dt}
+ }
+ const equality=new T.Matrix4(),projection=new T.Matrix4()
+ let matched=true
+ function draw(useNew,both){
+   enhanced=useNew
+   const f=state.flags,p=state.profile
+   const shadows=enhanced?f.shadows:!!p.shadowSize
+   view.renderer.shadowMap.enabled=shadows
+   view.renderer.toneMappingExposure=enhanced?state.exposure:1.065
+   graphics.reflections=enhanced?f.reflections:p.reflections
+   graphics.lighting=enhanced?f.lighting:p.lighting
+   graphics.post.set(enhanced?f:p.post)
+   facade.active.value=materials.active.value=enhanced&&f.materials
+   facade.blend.value=f.antiTile
+   let camera
+   if(city){
+     // The simulation advances once. Drawing twice must not advance wheels,
+     // the clock, wind or the follow-camera integrator a second time.
+     try{view.draw(0,pose.mode,state.orbit,pose.lift+state.lift)}finally{modelsView.after()}
+     camera=view.camera
+   }else camera=showroom.render(view.renderer,state,s,enhanced,modelOptions())
+   if(both){
+     if(!enhanced){equality.copy(camera.matrixWorld);projection.copy(camera.projectionMatrix)}
+     else matched=equality.equals(camera.matrixWorld)&&projection.equals(camera.projectionMatrix)
+   }
+   stats.pass(enhanced?'enhanced':'original')
+ }
+ function loop(ms){
+   const dt=previous?Math.min(.1,(ms-previous)/1000):0
+   previous=ms
+   tick(dt)
+   const both=state.mode==='split'||takePhoto
+   if(both||state.mode==='original'){
+     draw(false,both)
+     if(both)left.drawImage(canvas,0,0)
+   }
+   if(both||state.mode==='enhanced')draw(true,both)
+   if(takePhoto){
+     takePhoto=false
+     if(!matched)throw Error('Las cámaras han divergido')
+     saveComparison(state,base,canvas)
+   }
+   if(first){$('splash').hidden=true;first=false}
+   stats.frame(performance.now(),active())
+   requestAnimationFrame(frame)
+ }
+ function frame(ms){try{loop(ms)}catch(err){fail(err)}}
+ document.addEventListener('visibilitychange',()=>{previous=0;stats.reset()})
+ if(diagnostic){
+   let glError=0
+   window.brisaGraphics=()=>({
+     scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
+     matrices:[...view.camera.matrixWorld.elements],stats:stats.read(),models:active().stats(),
+     city,sectors:view.stream.stats(),materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
+   })
+ }
+ requestAnimationFrame(frame)
+}
+start().catch(fail)

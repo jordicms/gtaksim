@@ -1,0 +1,51 @@
+import {linkAirport} from '../../airfield.js'
+import {survey} from '../../survey.js'
+import {simulation} from '../../sim.js'
+import {litoral} from '../../litoral.js'
+import {levante} from '../../levante.js'
+import {surfaceMap} from '../../texture.js'
+import {prepareSurfaces} from '../../surfaceMaps.js'
+import {facadeControl} from '../materials/surfaces.js'
+import {modelStore,modelSource} from '../assets/models.js'
+
+function unpack(key){
+ const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
+ window[key]=null
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
+}
+const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+export async function load(canvas,mobile,status){
+ const gl=canvas.getContext('webgl2',{antialias:!mobile,powerPreference:'high-performance'})
+ if(!gl)throw Error('El laboratorio necesita WebGL 2. Brisa.html mantiene la vista cenital.')
+ const map=await unpack('pack').json()
+ linkAirport(map)
+ map.street=survey(map)
+ const s=simulation(map)
+ status.textContent='Preparando el paseo y los vehículos…'
+ await tick()
+ const [car,models,worker,grain]=await Promise.all([
+   unpack('levante').arrayBuffer().then(levante),
+   Promise.all(['litoral','paseo'].map(k=>unpack(k).arrayBuffer())).then(args=>litoral(...args)),
+   unpack('workerCode').text(),
+   surfaceMap(gl,async()=>{
+     const data=window.ktx?unpack('ktx'):await fetch('./detalle.ktx2')
+     if(!data.ok)throw Error('KTX2')
+     return new Uint8Array(await data.arrayBuffer())
+   })
+ ])
+ const store=modelStore({source:modelSource({pack:window.graphicsPack})})
+ const textureSource=window.reliefPack||'./relieve.webp'
+ const levels=new Map()
+ let current
+ function texture(size){
+   if(!levels.has(size))levels.set(size,prepareSurfaces(canvas,size===256,textureSource))
+   current=levels.get(size)
+ }
+ texture(mobile?256:512)
+ const facade=facadeControl({get value(){return current.value}})
+ status.textContent='Construyendo la ciudad y la luz…'
+ await tick()
+ return {gl,map,s,models,car,store,texture,facade,options:{
+   source:worker,grain,surfaces:facade.maps,manifest:window.zones,base:document.baseURI
+ }}
+}

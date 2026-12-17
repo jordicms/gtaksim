@@ -39,8 +39,9 @@ export function fixture({texture,external=false}={}){
    accessors,bufferViews:views,buffers:[{byteLength:bytes.length,
      uri:external?'geometria.bin':'data:application/octet-stream;base64,'+btoa(String.fromCharCode(...bytes))}]}
  if(texture){
-   data.images=[{uri:texture}]
-   data.textures=[{source:0},{source:0}]
+   data.images=[{uri:texture},{uri:texture}]
+   data.samplers=[{}, {wrapS:33071,wrapT:33071}]
+   data.textures=[{source:0,sampler:0},{source:1,sampler:1}]
    const m=data.materials[0]
    m.pbrMetallicRoughness.baseColorTexture={index:0}
    m.pbrMetallicRoughness.metallicRoughnessTexture={index:1}
