@@ -66,6 +66,24 @@ Con el primer orden las dos aperturas de B dieron 59,25 y 56,21 FPS. En la segun
 
 El 17 de diciembre se revisó `main@adeb5f0`. Los cambios de Montornés y Riu Ebre no se solapan con los archivos de integración. Continúa la evaluación del paquete propio Benicàssim v2, de sus 75 GLB y del paseo de exposición. La conducción real y la publicación quedan fuera de esta prueba.
 
+## 7 · Auditoría Benicàssim v2
+
+Se leyeron los 75 binarios por nombre dentro del ZIP, sin ejecutar scripts adjuntos. [Geometría, materiales y anclajes](docs/graphics/collection.json) y [mediciones de cada modelo en Chrome](docs/graphics/collection-render.json). La colección es propia y se ha autorizado su adaptación para Brisa. Se mantiene la procedencia del autor. No se asigna una licencia pública.
+
+| Estilo | GLB en bytes | Triángulos | Llamadas de color | Geometrías en bytes |
+|---|---:|---:|---:|---:|
+| Semirrealista | 11 428 892 | 402 162 | 1205 | 10 584 052 |
+| Low-poly | 2 499 728 | 38 617 | 550 | 2 106 306 |
+| Cartoon | 12 052 412 | 459 226 | 1265 | 11 162 482 |
+
+Cada suma toma un ejemplar de cada modelo. Todos conservan normales de longitud unitaria, sin índices fuera de rango ni triángulos sin área. No hay mapas de textura. Solo algunos componentes llevan UV. Hay 237 caras de cartoon con orientación opuesta a la normal media, que requieren revisión junto con los contornos invertidos. El estilo queda en el inventario.
+
+Los 30 coches tienen cuatro bujes en sus centros. El giro de 90° de la raíz lleva el eje Z local del buje al X del vehículo. Avanzan hacia +Z. Las ruedas low-poly dejan entre 13 y 20 mm de aire por el perfil poligonal. La sombrilla de playa incluye 35 cm para hincar en la arena. Las patas de la mesa de pícnic atraviesan la cota de apoyo en unos 7 cm. Se deben tratar por separado.
+
+Se mantuvo el encuadre del semirrealista para las tres variantes. Chrome con Metal, 592 × 384 y cuatro muestras. Tras cinco dibujos de calentamiento se solicitaron 24 tiempos de GPU con EXT_disjoint_timer_query_webgl2 por modelo y los intervalos reales. Se cronometró la escena vacía salvo el objeto, luces y entorno. El receptor de sombra se añade solo a la foto. Hubo 1797 consultas válidas de 1800. La adelfa cartoon tiene 21. El total de llamadas y triángulos de cada render coincide con la inspección estática. Los tiempos incluyen la limpieza de pantalla y dependen de la ocupación de píxeles y del estado de caché. No se suman para predecir FPS de calle.
+
+Las versiones low-poly de los diez coches conservan la batalla del semirrealista. En cartoon la acortan un 16 %, otra razón para mantenerlo como propuesta artística separada.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
