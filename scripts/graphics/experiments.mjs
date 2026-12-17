@@ -27,7 +27,7 @@ const touch={width:844,height:390,profile:'eco',offline:true,mobile:true}
 // Render intervals and GPU time exclude screenshots, UI selections, GC
 // and waiting for model decodes. Each treatment draws a single view.
 async function run(display,task){
- const file=display.offline?'Brisa-Graphics.html':'web/Brisa-Graphics.html'
+ const file=display.offline?'Brisa-Graphics.html':'.graphics/Brisa-Graphics.html'
  const raw=await readFile(file)
  const start=performance.now()
  await session(display,async api=>{

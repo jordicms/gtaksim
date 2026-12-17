@@ -6,7 +6,7 @@ import {launch,serve,watch} from './browser.mjs'
 
 export async function session({width=1280,height=720,mobile=false,offline=false,profile='alto',
   scene='paseo-lab',mode='enhanced',memory=false}={},use){
- const server=await serve(await readFile('web/Brisa-Graphics.html'))
+ const server=await serve(await readFile('.graphics/Brisa-Graphics.html'))
  let browser
  try{
    browser=await launch()

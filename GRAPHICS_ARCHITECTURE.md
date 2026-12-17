@@ -16,13 +16,17 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 | `materials`, `pbr`, `finishes`, `surfaceTypes`, `surfaceMaps`, `relief` | Parámetros físicos, normales, desgaste y mezcla de detalle | El mapa de calzada guarda el ancho transversal en `across`. El alfa del atlas urbano distingue letras y vidrio. Seis capas lineales de WebP codifican luz, normal XY y rugosidad. Se conserva la carga neutra y las 12 páginas próximas de `shopFocus`. |
 | `sky`, `lighting`, `optics`, `mirrors` | Relleno, exposición, niebla, filtros y reflejos | Un único reloj rige el cielo, el mar y las luces. La sonda local alterna dos cubos de 128 px, con capa 1 y seis caras completas. Los espejos usan otra pasada. La sombra solar de 2048 se ancla al texel y amplía su alcance en vuelo. |
 
-## Candidata jugable para revisión
+## Juego web y autónomo
 
-En `prueba/brisa-candidata`, `npm run candidata` genera primero los dos juegos normales y después dos copias con el nombre `Brisa-Candidata.html`, en la raíz y en `web/`. Para las copias, `scripts/graphics/candidate.mjs` redirige únicamente el import de `./render.js` que hace `src/main.js`. El adaptador llama al mismo `createView`. La simulación, los viajes, el reloj, las cámaras, las misiones y la configuración de nitidez siguen en sus módulos de origen. Se conserva el worker y se comprueba la igualdad de los paquetes de la compilación. La única pareja de GLB adicional corresponde al banco v2. La vegetación cercana y la papelera se generan localmente. El resto de la biblioteca se utiliza en la exposición.
+`npm run build` genera `web/index.html` y `Brisa.html` con los gráficos mejorados de serie. `npm start` sirve el juego en [127.0.0.1:5198](http://127.0.0.1:5198/?vista=botavara). El autónomo se abre directamente sin red. La tecla **Y** o **Pausa → Ajustes → Gráficos** alterna entre **Mejorados** y **Originales** en la misma partida. La elección dura hasta recargar. Para iniciar una sesión con los originales se admite `?graficos=original` y se conserva el enlace de revisión `?graficos=actual`. El selector se oculta en vista cenital. El aviso deja libre `output#perf` para el medidor.
 
-La copia de revisión se abre con la propuesta activa. La tecla **Y** o **Pausa → Ajustes → Gráficos** cambia el dibujo durante la partida. Se puede entrar directamente en la referencia con `?vista=botavara&graficos=actual`. El estado dura hasta recargar la página. El control de gráficos es independiente de Alta y Eco. El aviso usa un elemento con `role="status"` para dejar `output#perf` a disposición del medidor. La edición autónoma se puede probar con la red desactivada. `npm run candidata:web` sirve la edición web en [127.0.0.1:5239](http://127.0.0.1:5239/?vista=botavara) y `npm run candidata:check` comprueba ambos caminos en Chrome.
+`src/main.js` llama a `src/graphics/game.js`, que delega en `render.createView`. La simulación, los viajes, el reloj, las cámaras, las misiones y la configuración de nitidez siguen en sus módulos de origen. El selector cambia la presentación y mantiene la calidad elegida. Los lotes originales siguen disponibles en distancia, durante la carga, si falla un modelo y al volver a Originales.
 
-En la candidata se conserva el radio del juego, el ajuste dinámico de la resolución y el posprocesado de cada calidad. Eco mantiene los pinos, cipreses, setos, matorrales y hierba de la ciudad y reduce el alcance de las demás sustituciones. El vuelo deja libres los lotes de primer plano. Los retrovisores y la sonda de reflexión se actualizan antes de la sustitución en pantalla. El laboratorio mantiene Medio y Ultra y el control independiente de las técnicas, fuera de la interfaz de la partida.
+En la compilación, `scripts/build.mjs` selecciona las nueve fichas con correspondencia en la ciudad y la variante Eco del banco. Solo incluye dos GLB nuevos, comprimidos e integrados en ambos HTML. El banco semirrealista pesa 5 714 bytes en gzip y el ligero 3 143, antes de base64. Los demás reemplazos se generan en memoria. `assets/library.js` valida las fichas y `assets/rigid.js` prepara el instanciado. El cargador usa los contadores de memoria de geometrías y texturas. `materials/street.js` comparte el acabado del banco y la papelera con el laboratorio.
+
+El catálogo de exposición, el código de los vehículos de muestra, las sondas y el comparador quedan fuera del paquete. `npm run graphics` genera el laboratorio aparte en `.graphics/` y `Brisa-Graphics.html`. `npm run graphics:serve` lo abre en [127.0.0.1:5217](http://127.0.0.1:5217/). Solo el servidor de laboratorio ofrece sus GLB. El juego usa `scripts/serve.mjs` y el directorio de distribución se prepara con la lista de `scripts/pages.mjs`.
+
+El juego conserva el radio del juego, el ajuste dinámico de la resolución y el posprocesado de cada calidad. Eco mantiene los pinos, cipreses, setos, matorrales y hierba de la ciudad y reduce el alcance de las demás sustituciones. El vuelo deja libres los lotes de primer plano. Los retrovisores y la sonda de reflexión se actualizan antes de la sustitución en pantalla. El laboratorio mantiene Medio y Ultra y el control independiente de las técnicas, fuera de la interfaz de la partida.
 
 Al salir en coche a menos de 3 m/s, la primera copia de un lote puede incluir una instancia con cobertura nula en color y profundidad. Así se preparan los programas de la transición antes de acelerar. Entre 9 y 17 m/s se acorta progresivamente el alcance de los modelos cercanos. A partir de 17 m/s se dibujan los lotes de la ciudad y se cancelan las solicitudes incompletas. Las piezas ya preparadas quedan disponibles para frenar, con el mismo límite de caché. Los sectores siguen retirando sus instancias y apagar la propuesta libera las sustituciones. Estos umbrales afectan solo al dibujo.
 
@@ -37,7 +41,7 @@ Al salir en coche a menos de 3 m/s, la primera copia de un lote puede incluir un
 
 ## Recursos y ciclo de vida
 
-`src/graphics/assets/catalog.js` resuelve un nombre de geometría en una ficha y una pieza. `catalog.replace(id,cambios)` produce otra biblioteca aislada. El anclaje se expresa en unidades del autor, la escala en metros por unidad y los giros en radianes YXZ. La matriz final es instancia × giro × escala × traslación del anclaje negativo × transformación del nodo. Para una palmera, el tronco usa el centro de la altura normalizada y la hoja la base de su raquis. La cápsula del banco y el círculo de la papelera son descripciones del contrato de interacción. No se registran obstáculos nuevos.
+`src/graphics/assets/library.js` resuelve un nombre de geometría en una ficha y una pieza. `catalog.replace(id,cambios)` produce otra biblioteca aislada. El anclaje se expresa en unidades del autor, la escala en metros por unidad y los giros en radianes YXZ. La matriz final es instancia × giro × escala × traslación del anclaje negativo × transformación del nodo. Para una palmera, el tronco usa el centro de la altura normalizada y la hoja la base de su raquis. La cápsula del banco y el círculo de la papelera son descripciones del contrato de interacción. No se registran obstáculos nuevos.
 
 `modelSource` lee HTTP o un diccionario de GLB gzip en base64. El GLB autónomo debe ser autocontenido. En HTTP se admite también glTF de texto con imágenes y binarios relativos. `decodeModel` conserva la escena de GLTFLoader, mapas y clips, acepta decodificadores opcionales y libera la referencia al analizador. `rigidParts` crea una lista de primitivas sin perder materiales. Rechaza animaciones, morphs, pieles e instanciación anidada. Para personajes se usa `instantiate()` con SkeletonUtils y un mixer por ejemplar.
 
@@ -97,56 +101,55 @@ Para obtener imágenes limpias con cámara comprobada, ejecuta `BRISA_CAPTURAS=/
 
 ## Medición reproducible
 
-### Candidata y ciudad de referencia
+### Juego y ciudad de referencia
 
-El informe [city-base.json](docs/graphics/city-base.json) identifica la revisión y el árbol de la ciudad. Para las comparaciones el medidor recupera con `git show` los seis módulos donde se añadieron puntos de extensión (`botany`, `materials`, `optics`, `relief`, `render` y `stream`). Reconstruye el juego y su worker en memoria. Exige que el SHA-256 del HTML resultante coincida con una compilación aparte de la revisión indicada. Una discrepancia detiene el ensayo. Se puede especificar esa compilación mediante `BRISA_ORIGINAL` y la revisión correspondiente con `BRISA_REFERENCIA`. Cuando el controlador de Chrome usa una versión distinta de Node, `BRISA_BUILD_NODE` debe apuntar al ejecutable de compilación para reproducir los bytes gzip del worker.
+[city-base.json](docs/graphics/city-base.json) identifica la revisión y el árbol de la ciudad antes de integrar los gráficos. El modo pareado lee el HTML autónomo original generado en una carpeta separada y valida su SHA-256. Para instrumentarlo, recupera con `git show` la entrada `main` y los seis módulos con puntos de extensión (`botany`, `materials`, `optics`, `relief`, `render` y `stream`). El script reconstruido debe coincidir con el contenido del HTML. Se conserva el worker de cada edición. Para una reproducción exacta, usa la versión de Node registrada en el informe al compilar la referencia y el mismo archivo de dependencias.
 
-Tras compilar la candidata, ejecutar de uno en uno desde la raíz de la copia de prueba. Los ficheros de medición son temporales y dos ejecuciones podrían compartirlos.
+Desde la raíz del proyecto con las dependencias instaladas, ejecuta las pruebas una a una. Se comparten los ficheros temporales de medición. La rama debe contener en su historial la revisión identificada en el informe.
 
 ```sh
+npm run build
 export BRISA_CAPTURAS="$(mktemp -d)"
-node scripts/graphics/benchmark.mjs --candidate --city --paired "$BRISA_CAPTURAS/alta.json"
-node scripts/graphics/benchmark.mjs --candidate --city --paired --eco "$BRISA_CAPTURAS/eco.json"
-node scripts/graphics/benchmark.mjs --candidate --city "$BRISA_CAPTURAS/partida.json"
-node scripts/graphics/benchmark.mjs --candidate --city --paired --reverse "$BRISA_CAPTURAS/alta-inversa.json"
-node scripts/graphics/benchmark.mjs --candidate --city --paired --eco --reverse "$BRISA_CAPTURAS/eco-inversa.json"
-node scripts/graphics/benchmark.mjs --candidate --city --pixels "$BRISA_CAPTURAS/vistas.json"
+base="$(mktemp -d)"
+revision="$(node -p "require('./docs/graphics/city-base.json').commit")"
+git archive "$revision" | tar -xf - -C "$base"
+ln -s "$PWD/node_modules" "$base/node_modules"
+(cd "$base" && npm run build)
+export BRISA_ORIGINAL="$base/Brisa.html"
+node scripts/graphics/benchmark.mjs --city --paired "$BRISA_CAPTURAS/alta.json"
+node scripts/graphics/benchmark.mjs --city --paired --eco "$BRISA_CAPTURAS/eco.json"
+node scripts/graphics/benchmark.mjs --city "$BRISA_CAPTURAS/partida.json"
+node scripts/graphics/benchmark.mjs --city --paired --reverse "$BRISA_CAPTURAS/alta-inversa.json"
+node scripts/graphics/benchmark.mjs --city --paired --eco --reverse "$BRISA_CAPTURAS/eco-inversa.json"
+node scripts/graphics/benchmark.mjs --city --pixels "$BRISA_CAPTURAS/vistas.json"
 node scripts/graphics/comparison.mjs "$BRISA_CAPTURAS/vistas.json"
-BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --candidate --city --pixels --actual "$BRISA_CAPTURAS/actual.json"
-BRISA_CAPTURAS="$BRISA_CAPTURAS/normal" node scripts/graphics/benchmark.mjs --city --pixels "$BRISA_CAPTURAS/normal.json"
+BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --city --pixels --actual "$BRISA_CAPTURAS/actual.json"
 ```
 
-`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. Con `fc8920e` se mide también la piscina de Remolins desde la acera y se fotografían les Agulles, Fleming y Sant Roc. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
+`--paired` alterna ciudad original, juego integrado, juego integrado y ciudad original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. Con `fc8920e` se mide también la piscina de Remolins desde la acera y se fotografían les Agulles, Fleming y Sant Roc. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
 
-`--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva de la copia de revisión contra la ciudad. `scripts/graphics/comparison.mjs` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar `Brisa-Comparativa.html` junto a `Brisa-Candidata.html` para poder saltar de una vista a la partida.
+`--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva del juego integrado contra la ciudad. `scripts/graphics/comparison.mjs` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar `Brisa-Comparativa.html` junto a `Brisa.html` para poder saltar de una vista a la partida.
 
-La referencia de `6b81a99` en `docs/graphics/city-base.json` añade a las fotos los destinos de las flores, el paso, los cinco jardines de Sant Roc y los setos de Andròmeda. Se mantienen los once destinos cronometrados. Las 36 vistas de cada calidad proceden del mapa. La referencia anterior, `fc8920e`, se conserva en `docs/graphics/rc-base.json`. Para reproducir las 32 fotos y las series anteriores se usa el código de la revisión `7754953` en otra copia.
+La revisión con balconadas incorpora los balcones de Sant Roc, los arcos de les Barraques, el espacio entre las torres y las palmeras de Pilar Coloma. Se mantienen los once destinos cronometrados. Las referencias históricas están en [santroc-base.json](docs/graphics/santroc-base.json) para `6b81a99` y [rc-base.json](docs/graphics/rc-base.json) para `fc8920e`.
 
 ### Pruebas con los mandos de la partida
 
-`npm run candidata:check` comprueba el empaquetado y la alternancia de modelos con Y y con el menú táctil. Para reproducir las pruebas de la ciudad que esperan los nombres originales, se prepara un directorio temporal con los dos HTML de la candidata, los recursos de la web y enlaces de lectura al código. Así se conservan las compilaciones normales. Desde la raíz de esta rama, después de `npm run candidata`, ejecuta en una terminal
+`npm run graphics:test` comprueba el empaquetado tras compilar. `npm run graphics:check-game` prueba el arranque en Mejorados, la vuelta a Originales, la alternancia con **Y** en marcha y el menú táctil. Para las rutas oficiales basta el juego habitual. Tras `npm run build`, en una terminal ejecuta
 
 ```sh
-prueba="$(mktemp -d)"
-mkdir "$prueba/web"
-ln -s "$PWD"/{scripts,src,data,assets,node_modules,package.json} "$prueba/"
-ln -s "$PWD"/web/{*.webp,*.ktx2,*.gz,zones} "$prueba/web/"
-cp Brisa-Candidata.html "$prueba/Brisa.html"
-cp web/Brisa-Candidata.html "$prueba/web/index.html"
-echo "$prueba"
-cd "$prueba"
 PORT=5241 node scripts/serve.mjs
 ```
 
-En otra terminal, sitúate en el directorio que imprimió `echo`. Ejecuta las pruebas una a una y detén el servidor al finalizar.
+En otra terminal, desde la raíz, ejecuta las pruebas una a una y detén el servidor al finalizar.
 
 ```sh
+salida="$(mktemp -d)"
 export BRISA_URL=http://127.0.0.1:5241/
-BRISA_CAPTURAS="$PWD/vuelo-real" node scripts/avioneta.mjs --real
-BRISA_CAPTURAS="$PWD/avenida" node scripts/paseo.mjs --completo
+BRISA_CAPTURAS="$salida/vuelo-real" node scripts/avioneta.mjs --real
+BRISA_CAPTURAS="$salida/avenida" node scripts/paseo.mjs --completo
 for prueba in mandos nitidez superficies retrovisores navegador avioneta circulacion recorrido
 do
-  BRISA_CAPTURAS="$PWD/$prueba" node "scripts/$prueba.mjs" || break
+  BRISA_CAPTURAS="$salida/$prueba" node "scripts/$prueba.mjs" || break
 done
 ```
 
@@ -176,7 +179,7 @@ Los FPS medios dividen intervalos por tiempo total. Los percentiles de tiempos y
 
 La memoria de GPU es una **estimación de reservas explícitas**. Cuenta cargas de buffers, formatos de textura, mips, capas y renderbuffers con MSAA. No incluye el swapchain, alineación interna, programas, cachés del controlador ni memoria unificada física. El tamaño en disco corresponde al HTML sin instrumentar. `resources` cuenta las demás respuestas HTTP de todo el recorrido. El servidor local no aplica compresión HTTP adicional.
 
-Como contraste de Alta autónoma, `node scripts/graphics/benchmark.mjs --paired /tmp/abba.json` reproduce la referencia, la rama dos veces y la referencia otra vez. Con `--reverse` invierte el orden. Cada apertura tiene dos vueltas. Se leen seis archivos de la revisión original mediante Git, se recompilan el script principal y el worker y se verifica el SHA-256 completo antes de insertar las mismas sondas. Se necesita el mismo mapa y empaquetado. En este Mac el juego se construyó con Node 23.10.0 x64 y las medidas con Node 24.22.3 arm64. Para reproducir la compresión original, indica el primero en `BRISA_BUILD_NODE`. Si cambia el mapa hay que establecer otra referencia. La prueba se detiene si no coinciden los bytes.
+Con la referencia preparada, `node scripts/graphics/benchmark.mjs --paired /tmp/abba.json` ejecuta la comparación autónoma en Alta. `--reverse` invierte el orden. Cada apertura tiene dos vueltas.
 
 Con `--paired --soak` se conservan tres vueltas por apertura. Cada fila incluye las medias de carga del sistema a 1, 5 y 15 minutos. La posición final de un trayecto en movimiento depende del tiempo empleado en dibujar los 180 intervalos.
 

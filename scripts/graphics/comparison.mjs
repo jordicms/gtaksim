@@ -8,11 +8,11 @@ import {trips} from '../../src/trips.js'
 import {launch} from './browser.mjs'
 
 const file=process.argv[2],dir=process.env.BRISA_CAPTURAS
-if(!file||!dir)throw Error('Indica el informe de --candidate --pixels y su carpeta BRISA_CAPTURAS')
+if(!file||!dir)throw Error('Indica el informe de --pixels y su carpeta BRISA_CAPTURAS')
 const report=JSON.parse(await readFile(file))
-assert.ok(report.candidate&&!report.disabled&&!report.repeat&&report.method==='pixels'&&report.end)
+assert.ok(report.enhanced&&!report.disabled&&!report.repeat&&report.method==='pixels'&&report.end)
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
-assert.equal(sha(await readFile('Brisa-Candidata.html')),report.releaseInfo['Brisa-Candidata.html'].sha256)
+assert.equal(sha(await readFile('Brisa.html')),report.releaseInfo['Brisa.html'].sha256)
 const data=[],browser=await launch()
 try{
  const page=await browser.newPage()
@@ -84,7 +84,7 @@ nav{margin:5px 0}button,select{min-height:36px;padding:5px 10px}figure{max-width
 <nav aria-label="Encuadre y calidad">
 <div class="group"><button id="prev" aria-label="Anterior">←</button><select id="scene" aria-label="Lugar"></select><button id="next" aria-label="Siguiente">→</button></div>
 <span id="clock"></span><div class="group"><button data-mode="Alta">Alta</button><button data-mode="Eco">Eco</button></div></nav>
-<figure><img id="after"><img id="before"><b>Ciudad actual</b><b>Candidata</b><i></i><input aria-label="Porcentaje de la ciudad actual" type="range" min="0" max="100" value="50"></figure>
+<figure><img id="after"><img id="before"><b>Originales</b><b>Mejorados</b><i></i><input aria-label="Porcentaje de gráficos originales" type="range" min="0" max="100" value="50"></figure>
 <footer><div class="group"><button data-pos="100">Antes</button><button data-pos="50">Comparar</button><button data-pos="0">Después</button></div><span id="numbers"></span></footer>
 <small>Capturas del juego con cámara y hora fijas · Ciudad ${report.reference.slice(0,7)} · Eco con pantalla táctil emulada · Coste de un fotograma con todas las pasadas.</small>
 <small>© OpenStreetMap · D. G. del Catastro · Mapzen · Obra derivada de PNOA MA 2024 CC BY 4.0 scne.es</small>
@@ -102,7 +102,7 @@ function show(i){
  $('#clock').textContent=v.time+'   ·   '+w+' × '+h+' px'
  const f=n=>n.toLocaleString('es-ES')
  $('#numbers').textContent=f(a.triangles)+' → '+f(b.triangles)+' triángulos   ·   '+a.calls+' → '+b.calls+' llamadas'
- $('#open').href='Brisa-Candidata.html?'+(v.id==='vuelo'?'ruta=aeroclub':'vista='+encodeURIComponent(v.id))
+ $('#open').href='Brisa.html?'+(v.id==='vuelo'?'ruta=aeroclub':'vista='+encodeURIComponent(v.id))
  $('#open').textContent=v.id==='vuelo'?'Ir al aeroclub ↗':'Jugar esta vista ↗'
  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode))
 }

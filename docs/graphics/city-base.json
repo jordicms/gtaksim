@@ -1,15 +1,15 @@
 {
-  "commit": "6b81a997c784ad0f59bee3947e063b76b0099547",
-  "tree": "4100bac0e81927485b291cc606f02d5e82215f53",
+  "commit": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+  "tree": "89d5571b4dd8170e63c517f4e547469ff5ad60aa",
   "node": "v23.10.0 x64",
   "releaseInfo": {
     "Brisa.html": {
-      "sha256": "026a3db7f9eb62c876d28f66ad390d5da5c903681197ae0d067c3a05fb3c47eb",
-      "bytes": 16267349
+      "sha256": "a83a1e0478f022940818b0a1c6767456da192f4600bd48c017875796393d6823",
+      "bytes": 16295384
     },
     "web/index.html": {
-      "sha256": "c97a2135d9a613763b35dcdfc83e5417f9854f923f952672fefa34453a7de81c",
-      "bytes": 8571858
+      "sha256": "8b978509a465e5b03a60f045605873aea38739e893500837c8e928c87840c8c2",
+      "bytes": 8599893
     }
   }
 }

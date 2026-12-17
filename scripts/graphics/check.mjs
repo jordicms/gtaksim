@@ -14,7 +14,7 @@ import {views} from '../../src/graphics/showcase/layout.js'
 const dir=process.env.BRISA_CAPTURAS
 if(dir)await mkdir(dir,{recursive:true})
 const short=process.argv.includes('--smoke')
-const server=await serve(await readFile('web/Brisa-Graphics.html'))
+const server=await serve(await readFile('.graphics/Brisa-Graphics.html'))
 const browser=await launch()
 try{
  const exhibit=process.argv.includes('--exhibition')

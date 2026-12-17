@@ -29,7 +29,7 @@ export async function serve(page,port=0,entry='Brisa-Graphics.html'){
    const asset=/^\/(?:[a-z0-9-]+\.webp|detalle\.ktx2|rapier\.gz|zones\/[a-f0-9]{64}\.gz|graphics\/[a-z0-9-]+\.glb)$/.test(path)
    if(req.method!=='GET'||(!asset&&!home))return res.writeHead(404).end()
    try{
-     const body=home?page:await readFile('web'+path)
+     const body=home?page:await readFile((path.startsWith('/graphics/')?'.graphics':'web')+path)
      const gzip=path.endsWith('.glb')&&/\bgzip\b/.test(req.headers['accept-encoding']??'')
      const headers={'Content-Type':home?types.html:types[path.split('.').at(-1)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
      if(gzip)Object.assign(headers,{'Content-Encoding':'gzip',Vary:'Accept-Encoding'})

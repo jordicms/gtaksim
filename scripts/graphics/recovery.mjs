@@ -7,7 +7,7 @@ import {launch,serve} from './browser.mjs'
 // reference-only mode. Keep the ordinary browser error policy unchanged.
 const dir=process.env.BRISA_CAPTURAS
 if(dir)await mkdir(dir,{recursive:true})
-const server=await serve(await readFile('web/Brisa-Graphics.html'))
+const server=await serve(await readFile('.graphics/Brisa-Graphics.html'))
 const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1144,height:690}})

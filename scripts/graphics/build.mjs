@@ -18,12 +18,12 @@ function readPack(html,key){
 }
 const common=Object.fromEntries(['pack','workerCode','levante','litoral','paseo'].map(k=>[k,readPack(web,k)]))
 const pack={}
-await mkdir('web/graphics',{recursive:true})
+await mkdir('.graphics/graphics',{recursive:true})
 for(const entry of catalog.list)for(const {url} of entry.lod){
  if(!url)continue
  if(!/^graphics\/[a-z0-9-]+\.glb$/.test(url))throw Error('Solo GLB autocontenidos en el laboratorio autónomo')
  const src='assets/graphics/'+(entry.node?'collection/':'models/')+url.slice(9)
- await copyFile(src,'web/'+url)
+ await copyFile(src,'.graphics/'+url)
  const data=await readFile(src)
  if(data.byteLength>entry.budget.downloadBytes)throw Error('Modelo demasiado grande '+entry.id)
  pack[url]=gzipSync(data,{level:9}).toString('base64')
@@ -34,7 +34,7 @@ for(const offline of [false,true]){
  if(offline)data.graphicsPack=pack
  const script='Object.assign(window,'+JSON.stringify(data).replaceAll('<','\\u003c')+');'+code
  const page=template.replace('/*CSS*/',()=>css).replace('/*JS*/',()=>script)+'\n<!--\n'+license+'\n'+meshopt+'\n-->\n'
- const path=(offline?'':'web/')+'Brisa-Graphics.html'
+ const path=(offline?'':'.graphics/')+'Brisa-Graphics.html'
  await writeFile(path,page)
  console.log(path,Buffer.byteLength(page),'bytes')
 }

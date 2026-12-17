@@ -5,10 +5,8 @@ import {createHash} from 'node:crypto'
 import {readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {relative} from 'node:path'
-import {gzipSync} from 'node:zlib'
 import {launch,serve,watch} from './browser.mjs'
 import {pixels} from './pixels.mjs'
-import {candidatePlugin} from './candidate.mjs'
 import {trips} from '../../src/trips.js'
 import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {distribution,summarize} from '../../src/graphics/diagnostics/metrics.js'
@@ -24,25 +22,21 @@ const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/scrip
 const snapshots=process.argv.includes('--pixels')
 const repeat=snapshots&&process.argv.includes('--repeat-base')
 const paired=snapshots||process.argv.includes('--paired')
-const candidate=process.argv.includes('--candidate')
-const disabled=candidate&&process.argv.includes('--actual')
+const disabled=process.argv.includes('--actual')
 const baseline=JSON.parse(await readFile('docs/graphics/city-base.json','utf8'))
-const reference=process.env.BRISA_REFERENCIA||baseline.commit
-const web=candidate?'web/Brisa-Candidata.html':'web/index.html'
-const local=candidate?'Brisa-Candidata.html':'Brisa.html'
-// For the paired run read the six integration points from the recorded
-// revision in memory. Recreate both bundles and verify the full HTML hash.
+const reference=baseline.commit
+const web='web/index.html',local='Brisa.html'
+// Use the original entry point and renderer hooks to instrument the previous release.
 const overlay=old=>({name:'referencia',setup(b){
  if(!old)return
- b.onLoad({filter:/\/src\/(botany|materials|optics|relief|render|stream)\.js$/},({path})=>({
+ b.onLoad({filter:/\/src\/(main|botany|materials|optics|relief|render|stream)\.js$/},({path})=>({
    contents:readOriginal(path),loader:'js'
  }))
 }})
 function readOriginal(path){
  return execFileSync('git',['show',reference+':'+relative(process.cwd(),path).replaceAll('\\','/')],{encoding:'utf8'})
 }
-const normal=await script(options)
-const original=candidate?await script({...options,plugins:[candidatePlugin]}):normal
+const original=await script(options)
 const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
  b.onLoad({filter:/\/src\/(main|stream)\.js$/},async({path})=>{
    let contents=old?readOriginal(path):await readFile(path,'utf8')
@@ -63,7 +57,7 @@ const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
    }
    return {contents,loader:'js'}
  })
-}},overlay(old),...(!old&&candidate?[candidatePlugin]:[])]})
+}},overlay(old)]})
 const instrumented=await instrument(false)
 const scenes=['centro','ferrandis','horquilla','centro-noche','vitrinas-bayer','vuelo']
 const pictures=locations.map(([id])=>id)
@@ -76,7 +70,8 @@ if(process.argv.includes('--city')){
  for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina',
    'las-tejas-de-vicent','diecisiete-azoteas','cuatro-aguas-en-fleming',
    'la-piscina-de-remolins','la-sombrilla-de-les-agulles','las-tumbonas-de-fleming','las-piscinas-de-sant-roc',
-   'las-flores-de-sant-roc','el-paso-de-sant-roc','los-cinco-jardines','los-setos-de-andromeda']){
+   'las-flores-de-sant-roc','el-paso-de-sant-roc','los-cinco-jardines','los-setos-de-andromeda',
+   'los-balcones-de-sant-roc','los-arcos-de-les-barraques','entre-las-dos-torres','las-palmeras-de-pilar-coloma']){
    if(trips.some(t=>t.id===id))pictures.push(id)
  }
  if(pictures.includes('las-tejas-de-vicent'))scenes.push('las-tejas-de-vicent')
@@ -94,7 +89,7 @@ async function prepare(file){
 }
 const server=await serve(await prepare(web))
 const report={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
- candidate,disabled,
+ enhanced:true,disabled,
  platform:platform()+' '+release(),node:process.version+' '+process.arch,cpu:cpus()[0].model,
  start:new Date(),frames,warm,laps,releaseInfo,cases:[]}
 let browser
@@ -103,19 +98,12 @@ try{
  await writeFile(file,await prepare(local))
  const oldFile='Brisa-Reference.html'
  if(paired){
-   const html=await readFile('Brisa.html','utf8')
-   const baseScript=await script({...options,plugins:[overlay(true)]})
-   const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022',plugins:[overlay(true)]})
-   // gzip output differs between Node versions. Allow reusing the executable
-   // that built the original release when Chrome runs under another arch.
-   const encoded=(process.env.BRISA_BUILD_NODE?
-     execFileSync(process.env.BRISA_BUILD_NODE,['-e',"process.stdout.write(require('node:zlib').gzipSync(require('node:fs').readFileSync(0)))"],
-       {input:worker.outputFiles[0].contents}):gzipSync(worker.outputFiles[0].contents)).toString('base64')
-   const current=html.match(/window\.workerCode="([^"]+)"/)[1]
-   const restored=replace(replace(html,normal,baseScript),current,encoded)
+   // Read the pristine game built from the recorded tree. It has its own
+   // template, styles, embedded payloads and workers, without the new UI.
+   const restored=await readFile(process.env.BRISA_ORIGINAL||'Brisa-Original.html','utf8')
    const hash=releaseInfo[reference]=fingerprint(restored)
-   const expected=process.env.BRISA_ORIGINAL?fingerprint(await readFile(process.env.BRISA_ORIGINAL,'utf8')):baseline.releaseInfo['Brisa.html']
-   if(hash.sha256!==expected.sha256)throw Error('La referencia no coincide. Comprueba los datos, la revisión y BRISA_BUILD_NODE (Node 23.10.0).')
+   if(hash.sha256!==baseline.releaseInfo[local].sha256)throw Error('BRISA_ORIGINAL no coincide con la referencia '+reference+' ('+baseline.node+').')
+   const baseScript=await script({...options,plugins:[overlay(true)]})
    await writeFile(oldFile,replace(restored,baseScript,await instrument(true)))
    report.reference=reference
  }
@@ -148,7 +136,7 @@ try{
      if(snapshots){
        for(const id of pictures){
          run.rows.push(await pair(page,id,mode,old,repeat))
-         if(candidate&&!old&&!repeat)verifySelection(run.rows.at(-1),mode,disabled)
+         if(!old&&!repeat)verifySelection(run.rows.at(-1),mode,disabled)
          check()
          await writeFile(output,JSON.stringify(report,null,2)+'\n')
        }
@@ -167,7 +155,7 @@ try{
        const row={lap,id,...result,...summarize(samples),buildMs:sectors.length?distribution(sectors):null,
          count:sectors.length,memory:{usedSize,backingStorageSize,...memory},load:loadavg()}
        if(!row.calls.median||!row.triangles.median||!row.stats.worker)throw Error('Faltan datos de WebGL o worker')
-       if(candidate&&!old)verifySelection(row,mode,disabled)
+       if(!old)verifySelection(row,mode,disabled)
        if(['centro-noche','vuelo','heliopolis'].includes(id)&&Math.hypot(...row.from.p.map((v,i)=>v-row.to.p[i]))<.01)throw Error('No hay movimiento')
        if(row.stats.created-row.stats.released!==row.stats.blocks)throw Error('Sectores sin contabilizar')
        run.rows.push(row)
