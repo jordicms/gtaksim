@@ -65,6 +65,7 @@ function validate(d){
  if(!d.credits?.author||!d.credits.source||!d.credits.license)fail('procedencia')
  const p=d.placement
  if(!vector(p?.anchor)||!vector(p?.rotation)||!Number.isFinite(p.metresPerUnit)||p.metresPerUnit<=0)fail('anclaje')
+ if(p.stretch&&(!vector(p.stretch)||p.stretch.some(x=>x<=0)))fail('ajuste de escala')
  if(!d.collision?.owner||!d.fallback?.kind||d.lod?.at(-1)?.kind!=='existing')fail('alternativa')
  let prior=0
  for(const lod of d.lod.slice(0,-1)){
@@ -112,9 +113,10 @@ export const catalog=library()
 
 // Rotate and scale around the model's authoring anchor, then apply the
 // existing instance transform. Euler YXZ agrees with art.Batch.
-export function placementMatrix({anchor,rotation,metresPerUnit}){
+export function placementMatrix({anchor,rotation,metresPerUnit,stretch}){
  const rotationQ=new Quaternion().setFromEuler(new Euler(...rotation,'YXZ'))
  const scale=new Vector3().setScalar(metresPerUnit)
+ if(stretch)scale.multiply(new Vector3(...stretch))
  return new Matrix4().compose(new Vector3(),rotationQ,scale)
    .multiply(new Matrix4().makeTranslation(...anchor.map(n=>-n)))
 }

@@ -3,6 +3,7 @@ import {locations} from '../diagnostics/scenes.js'
 import {views,isExhibition} from '../showcase/layout.js'
 import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
+import {cityOptions} from '../assets/city.js'
 import {prototype,paintOptions} from '../assets/collection.js'
 import {hhmm} from '../../sim.js'
 
@@ -184,6 +185,19 @@ export function controls(state,actions){
    document.querySelector('[data-mode=enhanced]').textContent=after
  }
  $('reference').onchange=()=>{state.reference=$('reference').value;labels();actions.changed()}
+ for(const [id,title] of cityOptions)$('source').append(new Option(title,id))
+ function source(value){
+   state.choice=$('source').value=value
+   $('sourceNote').textContent={
+     selection:'Banco v2 con herrajes, papelera de madera y palmera de hojas plegadas. Eco usa el banco ligero.',
+     prototype:'Banco, papelera de madera y palmera de alta densidad de Brisa.',
+     real:'Banco y papelera de poste v2 ajustados al espacio del juego. Palmera del prototipo.',
+     low:'Banco y papelera de poste ligeros. Palmera del prototipo.'
+   }[value]
+   actions.changed()
+ }
+ $('source').onchange=()=>source($('source').value)
+ source(cityOptions.some(([id])=>id===query.get('catalogo'))?query.get('catalogo'):'selection')
  for(const [value,name] of paintOptions)$('paint').append(new Option(name,value))
  state.vehicle={}
  function chassis(){
@@ -220,6 +234,7 @@ export function controls(state,actions){
    labels()
    const surface=state.id.startsWith('surface.')?state.id.slice(8):null
    const sample=!!(asset||surface||source||state.outdoor)
+   $('cityChoice').hidden=sample&&!['street.bench','street.bin','tree.palm'].includes(state.id)
    const available=new Set(['shadows','materials','reflections'])
    if(state.outdoor)for(const k of ['street','terrace','plant','vehicle','beach','culling','visitors','canopy',
      'flowers','transitions','antiTile','wind','bounce','haze','ao','bloom','natural','lighting'])available.add(k)
@@ -261,6 +276,7 @@ export function controls(state,actions){
  $('home').onclick=()=>changeScene(state.id)
  $('reset').onclick=()=>{
    state.flags={};state.variants={}
+   source('selection')
    $('ev').value=1.065;$('ev').oninput()
    $('turn').value=$('spring').value=0;$('paint').value='original';chassis()
    actions.materials.reset()

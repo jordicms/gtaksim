@@ -108,6 +108,17 @@ try{
      for(const id of ['street.bench','street.bin','tree.palm']){
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
+       if(!short||id==='street.bench'){
+         await page.click('#settings')
+         for(const mode of ['real','low','prototype','selection']){
+           await page.selectOption('#source',mode)
+           const model=await ready()
+           assert.equal(model.choice,mode)
+           assert.equal(model.models.instances[id],state.models.instances[id])
+           assert.deepEqual(model.matrices,state.matrices)
+         }
+         await page.click('#close')
+       }
      }
      for(const id of ['tree.pine','tree.olive','tree.cypress','plant.shrub','plant.hedge','plant.grass']){
        const state=await inspect(id)
@@ -156,6 +167,12 @@ try{
      }
      await inspect('centro')
      await page.click('#settings')
+     for(const mode of ['prototype','real','low','selection']){
+       await page.selectOption('#source',mode)
+       const result=await ready()
+       assert.equal(result.choice,mode)
+       assert.ok(result.models.instances['street.bench']>0)
+     }
      await snap('panel')
      await page.click('#close')
      await page.click('#stats')

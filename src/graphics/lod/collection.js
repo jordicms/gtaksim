@@ -146,7 +146,7 @@ export function collectionView(parent,store,{crown,flowers}={}){
        part.batch=instancePool(root,part,{near:high,shadows:!m.transparent&&item.asset.instancing.shadows,
          name:item.asset.label+' · '+slot.lod.style+' · '+part.name,decorate:(surface,depth)=>{
            if(m.name==='paint')surface.color.copy(white)
-           finish.decorate(surface,depth,slot.asset.node,part.local.getMaxScaleOnAxis())
+           finish.decorate(surface,depth,slot.asset.node,part.local.getMaxScaleOnAxis(),!!options.hardware)
          }})
      }
      const color=m.name==='paint'?paint.set(options.vehicle?.paint??item.paint??m.color):

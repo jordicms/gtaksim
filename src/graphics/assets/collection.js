@@ -47,7 +47,8 @@ export function collectionAssets(){
    const files=inventory[key]
    const lod=['real','low'].map(style=>{
      const {file,bytes,memory,triangles,draws}=files[style]
-     return {kind:'model',style,url:'graphics/'+file,distance:style==='real'?near:far,
+     const bounds={min:files[style].min,max:files[style].max}
+     return {kind:'model',style,bounds,url:'graphics/'+file,distance:style==='real'?near:far,
        minPixels:style==='real'?pixels:6,budget:{triangles,draws,downloadBytes:bytes,residentBytes:memory}}
    })
    const budget=Object.fromEntries(Object.keys(lod[0].budget).map(k=>[k,Math.max(...lod.map(d=>d.budget[k]))]))

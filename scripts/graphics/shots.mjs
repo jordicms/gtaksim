@@ -42,5 +42,10 @@ await session({width:1600,height:900,profile:'alto'},async({select,photo,system}
      await save(key+'-'+label,{values:{reference}},first)
    }
    await save(key+'-real',{mode:'enhanced'},first)
+   if(['banco_paseo','papelera','palmera'].includes(key)){
+     const city=prototype[key]
+     const base=await save(key+'-mapa',{scene:city,mode:'original'})
+     await save(key+'-seleccion',{mode:'enhanced',values:{source:'selection'}},base)
+   }
  }
 })

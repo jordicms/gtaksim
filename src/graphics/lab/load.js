@@ -8,6 +8,7 @@ import {prepareSurfaces} from '../../surfaceMaps.js'
 import {facadeControl} from '../materials/surfaces.js'
 import {modelStore,modelSource} from '../assets/models.js'
 import {grow} from '../vegetation/grove.js'
+import {streetModel} from '../assets/street.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {observeStorage} from '../diagnostics/gpu.js'
 
@@ -37,7 +38,13 @@ export async function load(canvas,mobile,status,diagnoseMemory=false){
      return new Uint8Array(await data.arrayBuffer())
    })
  ])
- const store=modelStore({source:modelSource({pack:window.graphicsPack}),generate:grow,codecs:{meshopt:MeshoptDecoder}})
+ async function generate(kind,signal){
+   if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
+   await tick()
+   signal.throwIfAborted()
+   return streetModel(kind)
+ }
+ const store=modelStore({source:modelSource({pack:window.graphicsPack}),generate,codecs:{meshopt:MeshoptDecoder}})
  const textureSource=window.reliefPack||'./relieve.webp'
  const levels=new Map()
  let current

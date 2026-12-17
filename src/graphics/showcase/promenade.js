@@ -81,7 +81,7 @@ export function exhibition({world,renderer},models,store,materials,environment,f
      enabled:enhanced||low,baseOnly:low,disabled,night,clock:s.t,vehicle:state.vehicle,
      now:enhanced?performance.now()*.001:undefined,featured:state.id==='coches-lab'?'vehicle':undefined,
      transitions:f.transitions,culling:f.culling,lights:f.lamps,brake:f.brake,blink:f.blink,reverse:f.reverse,
-     breeze:f.wind,trim:f.materials,canopy:enhanced&&f.canopy,flowers:enhanced&&f.flowers,stripes:'#b5edee'
+     breeze:f.wind,trim:f.materials,hardware:true,canopy:enhanced&&f.canopy,flowers:enhanced&&f.flowers,stripes:'#b5edee'
    })
    try{
      before.update()

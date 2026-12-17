@@ -4,6 +4,11 @@ import * as T from 'three'
 import {readFile} from 'node:fs/promises'
 import {presentation} from '../src/graphics/assets/presentation.js'
 import {modelStore} from '../src/graphics/assets/models.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {catalog,placementMatrix} from '../src/graphics/assets/catalog.js'
+import {cityCatalog} from '../src/graphics/assets/city.js'
+import {streetModel} from '../src/graphics/assets/street.js'
+import {rigidParts} from '../src/graphics/assets/rigid.js'
 import {focalLength,reach,detailMix,sectorIndex,ahead} from '../src/graphics/lod/selection.js'
 import {furniture} from '../src/interaction.js'
 import {Batch} from '../src/art.js'
@@ -31,6 +36,103 @@ async function street(registry=furniture()){
  b.flush()
  return sector
 }
+
+const cityStore=()=>modelStore({
+ source:url=>url.includes('/v2-')?sourceV2(url):source(url),
+ codecs:{meshopt:MeshoptDecoder},generate:streetModel
+})
+const sourceV2=async url=>({bytes:await data('assets/graphics/collection/'+url.split('/').pop())})
+for(const [mode,eco=false] of [['selection'],['selection',true],['real'],['low']]){
+ test('Se conservan los anclajes y el impacto con el catálogo '+mode+(eco?' Eco':''),async()=>{
+   const scene=new T.Scene(),registry=furniture(),store=cityStore()
+   const group=await street(registry)
+   scene.add(group)
+   const lib=cityCatalog(mode,eco)
+   const p=presentation(scene,store,{library:lib}),initial=group.children.map(all)
+   const stats=await one(p)
+   assert.deepEqual(stats.instances,{'street.bench':1,'street.bin':1})
+   assert.deepEqual(p.stats().errors,[])
+   assert.equal(store.stats().loads,2)
+   assert.notEqual(lib,catalog)
+   assert.equal(cityCatalog('prototype'),catalog)
+   assert.equal(lib.get('street.bench').lod[0].style,eco||mode==='low'?'low':'real')
+   const rows=[]
+   for(const mesh of group.children){
+     const key=mesh.geometry.name,{asset,node}=lib.match(key)
+     const original=catalog.get(asset.id)
+     assert.deepEqual(asset.collision,original.collision)
+     const level=asset.lod[0]
+     const handle=await store.acquire(level.url??'procedural:'+level.factory,{budget:asset.budget})
+     const box=new T.Box3()
+     const anchor=new T.Vector3(...asset.placement.anchor).applyMatrix4(placementMatrix(asset.placement))
+     assert.ok(anchor.length()<.00001)
+     for(const part of rigidParts(handle.model,asset,node)){
+       const position=part.geometry.attributes.position
+       for(let i=0;i<position.count;i++){
+         const x=new T.Vector3().fromBufferAttribute(position,i).applyMatrix4(part.local)
+         box.expandByPoint(x)
+         if(key==='Papelera')assert.ok(Math.hypot(x.x,x.z)<=.24)
+       }
+       const target=p.root.children.find(o=>o.name===asset.id+' · '+part.material.name)
+       rows.push({mesh,target,local:part.local})
+       assert.ok(target.visible&&target.count===1)
+     }
+     if(key==='Banco'){
+       const front=new T.Vector3(0,0,1).transformDirection(placementMatrix(asset.placement))
+       assert.ok(front.z<-.999)
+     }
+     // The bin with a post is narrower in Z, inside the original circle.
+     for(const k of ['min','max'])for(const axis of ['x','y','z']){
+       const limit=axis==='z'&&key==='Papelera'&&mode!=='selection'?.032:.0012
+       assert.ok(Math.abs(box[k][axis]-mesh.geometry.boundingBox[k][axis])<limit,key+' · '+k+' '+axis)
+     }
+     handle.release()
+   }
+   function samePose(){
+     for(const {mesh,target,local} of rows){
+       const required=new T.Matrix4(),actual=new T.Matrix4()
+       mesh.getMatrixAt(0,required)
+       target.getMatrixAt(0,actual)
+       if(required.elements[13]<-100){assert.ok(!target.visible);continue}
+       required.multiply(local)
+       assert.ok(required.elements.every((n,i)=>Math.abs(n-actual.elements[i])<.00001))
+     }
+   }
+   samePose()
+   p.after()
+   assert.deepEqual(group.children.map(all),initial)
+   const state={car:[0,0],angle:0,speed:30,crash:0,parked:[],traffic:[]}
+   for(let i=0;i<36;i++)registry.tick(state,1/60,()=>true)
+   p.before(cam,720);samePose();p.after()
+   assert.equal(registry.pieces.length,7)
+   assert.ok(Math.abs(all(group.children[1])[5])<.001)
+   registry.reset()
+   assert.deepEqual(group.children.map(all),initial)
+   p.dispose()
+   assert.equal(store.stats().active,0)
+   store.dispose()
+ })
+}
+
+test('La copa plegada ahorra geometría conservando cada pose y el color de la palmera',async()=>{
+ const scene=new T.Scene(),store=cityStore()
+ const b=avenue(scene,()=>.22,{Seto:new T.BoxGeometry()})
+ b.palm(-1.6,0,6.7,.91,random(18));b.flush()
+ const p=presentation(scene,store,{library:cityCatalog()})
+ const state=await one(p)
+ assert.equal(state.instances['tree.palm'],21)
+ let count=0
+ for(const [key,name] of [['Palmera.Tronco','bark'],['Palmera.Hoja','frond']]){
+   const src=scene.children.find(m=>m.geometry?.name===key)
+   const mesh=p.root.children.find(m=>m.material.name===name)
+   assert.deepEqual(all(mesh),all(src))
+   assert.deepEqual([...src.instanceColor.array],[...mesh.instanceColor.array.slice(0,3*src.count)])
+   if(name==='frond')assert.ok(mesh.material.map&&mesh.material.map===mesh.customDepthMaterial.map)
+   count+=mesh.geometry.index.count*mesh.count/3
+ }
+ assert.equal(count,2368)
+ p.after();p.dispose();store.dispose()
+})
 test('El banco y la papelera cambian de malla y conservan matriz, golpe, vuelco y reinicio',async()=>{
  const scene=new T.Scene(),store=modelStore({source}),registry=furniture()
  const p=presentation(scene,store)

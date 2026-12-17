@@ -125,6 +125,18 @@ Con los modelos de exposición fuera del juego se cotejaron 18 vistas de la edic
 
 Se sustituyeron las esferas rosas y las masas opacas por grupos de flores y ramillas a partir de los once volúmenes del modelo. Los 105 centros se recuperan por conectividad de la malla semirrealista. Incluidos los tallos v2, la adelfa pasa de 12 202 a 5466 triángulos. Mantiene dos lotes y añade una textura local de 512 × 256 compartida. En el paseo se pueden desactivar por separado esta modificación y la copa de palmera. El inspector de la colección sigue mostrando los derivados sin esas modificaciones.
 
+## 14 · Selección en la ciudad
+
+Se probaron cuatro catálogos en las tomas reales, sin modificar la copia distribuida. El selector conserva los prototipos y las dos variantes importadas. Las 47 pruebas específicas y la vuelta web y autónoma del laboratorio pasaron. En el Banco se midió menos de 1,1 mm de diferencia en cada extremo del ajuste con las dos versiones. La opción de papelera de poste cabe dentro del círculo original y se estrecha unos 3 cm a cada lado en profundidad para incluir el soporte. Se validaron la rotura en siete piezas, el vuelco y la vuelta al origen con las distintas opciones.
+
+| Objeto | Juego | Prototipo | Semirrealista v2 | Selección en el mapa |
+|---|---:|---:|---:|---|
+| Banco | 1180 | 3940 | 1936 | v2 adaptado con veta, herrajes y separación de los listones en dos lotes. Eco usa 384 triángulos. |
+| Papelera | 692 | 5504 | 636 | 1224 en un lote con cubierta y listones. Poste v2 en la exposición. |
+| Palmera | 7720 | 14 168 | 15 692 | 2368 en dos lotes con las veinte transformaciones de las hojas. Árbol completo v2 en el paseo de prueba. |
+
+Las cifras son triángulos por ejemplar antes de sombras. Para la palmera se cuentan tronco y veinte hojas, sin el remate de copa que el mapa genera aparte. La silueta y la medida originales se mantienen como alternativa. En la mesa v2 se pueden comparar las cuatro referencias de cada familia a escala de autor. En Mobiliario y Vegetación se ve la adaptación de la ciudad.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

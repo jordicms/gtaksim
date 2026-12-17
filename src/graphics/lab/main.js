@@ -9,6 +9,8 @@ import {studio} from './studio.js'
 import {exhibition} from '../showcase/promenade.js'
 import {gotoScene} from '../diagnostics/scenes.js'
 import {presentation} from '../assets/presentation.js'
+import {cityCatalog} from '../assets/city.js'
+import {collectionFinish} from '../materials/collection.js'
 import {profile,applyShadows} from '../quality/profiles.js'
 import {surfaceLibrary} from '../materials/surfaces.js'
 import {daylight} from '../lighting/daylight.js'
@@ -41,16 +43,28 @@ async function start(){
    },
    light(clock){daylight(context,clock,enhanced?{...state.flags,exposure:state.exposure}:{})},
    present(){
-     if(enhanced)modelsView.before(view.camera,canvas.height,modelOptions())
+     if(enhanced){
+       const next=cityCatalog(state.choice,state.profile.id==='eco')
+       if(next!==library){
+         modelsView.dispose()
+         library=next
+         modelsView=presentation(view.scene,store,{decorate,library})
+       }
+       modelsView.before(view.camera,canvas.height,modelOptions())
+     }
    }
  }
  const view=createView(canvas,map,s,mobile,car,models,{...options,graphics})
- const air=wind()
+ const air=wind(),streetFinish=collectionFinish()
  const decorate=(material,asset,depth)=>{
+   if(asset.finish){
+     streetFinish.decorate(material,depth,asset.finish,1,asset.hardware)
+     return
+   }
    materials.decorate(material,asset)
    air.decorate(material,asset,depth)
  }
- const modelsView=presentation(view.scene,store,{decorate})
+ let library=cityCatalog(),modelsView=presentation(view.scene,store,{decorate,library})
  const showroom=studio(models.props,store,materials,decorate,view.scene)
  let promenade,outdoor=false
  const active=()=>city?modelsView:outdoor?promenade.view:showroom.view
@@ -65,6 +79,7 @@ async function start(){
    for(const name of ['palm','pine','olive','cypress'])if(!state.flags[name])disabled.add('tree.'+name)
    for(const name of ['shrub','hedge','grass'])if(!state.flags[name])disabled.add('plant.'+name)
    air.update(s.t,state.flags.wind)
+   streetFinish.update({trim:state.flags.materials})
    return {disabled,hiddenParts:state.flags.grass?null:noGrass,scale:city?state.profile.models:3,
      vegetation:city?state.profile.vegetation:3,speed:city?s.speed:0,flight:city&&!!s.flight,
      direction:bearing.set(Math.sin(s.angle),0,-Math.cos(s.angle)),
@@ -182,7 +197,7 @@ async function start(){
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
      matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
-     city,outdoor,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
+     city,outdoor,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
      materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
    Object.assign(window.brisaGraphics,{measure:capture.measure,photo:capture.photo,system:capture.system,gpu,

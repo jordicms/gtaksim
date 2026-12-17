@@ -94,13 +94,15 @@ export function bench(detail=true){
 }
 
 export function bin(detail=true){
+ const fitted=detail==='street'
+ if(fitted)detail=false
  const {add,box,rod,finish}=workshop('Papelera',detail)
- const n=detail?32:16
+ const n=detail?32:fitted?24:16
  const drum=(kind,c,y,h,r,t=r)=>rod(kind,c,[0,y,0],[0,y+h,0],r,t,n)
  drum('enamel',green,0,.043,.19)
  drum('enamel',edge,.042,.084,.173,.206)
  drum('liner','#233034',.107,.604,.19,.201)
- const bars=detail?22:14
+ const bars=detail?22:fitted?20:14
  for(let i=0;i<bars;i++){
    const a=i*Math.PI*2/bars
    const on=r=>[r*Math.sin(a),r*Math.cos(a)]

@@ -5,6 +5,7 @@ import {atmosphere,updateSky,sunlight} from '../../sky.js'
 import {presentation} from '../assets/presentation.js'
 import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
+import {cityCatalog} from '../assets/city.js'
 import {blades} from '../vegetation/grove.js'
 import {vegetation} from '../../botany.js'
 import {prototype} from '../assets/collection.js'
@@ -75,7 +76,7 @@ export function studio(props,store,materials,decorate,city){
    }
  }
  let width=1,height=1,distance=2,finish,selector,source
- const view=presentation(scene,store,{decorate})
+ let library=catalog,view=presentation(scene,store,{decorate,library})
  const collection=collectionView(scene,store)
  const environment=coastalEnvironment()
  function clear(){
@@ -176,6 +177,12 @@ export function studio(props,store,materials,decorate,city){
      })
      if(!collection.root.visible&&prototype[source.node])group.visible=true
    }else if(enhanced||source&&state.reference==='prototype'){
+     const next=source?catalog:cityCatalog(state.choice,state.profile.id==='eco')
+     if(next!==library){
+       view.dispose()
+       library=next
+       view=presentation(scene,store,{decorate,library})
+     }
      materials.active.value=state.flags.materials
      view.before(camera,renderer.domElement.height,options)
    }
