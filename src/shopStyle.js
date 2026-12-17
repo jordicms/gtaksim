@@ -198,10 +198,26 @@ const torresStyles={
  'aigua-sens':['cielo','none','sans','brick'],
  'ujibike':['carmin','none','caps','brick'],
 }
-export const centreShops=[...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const navesStyles={
+ 'aluminios-soliva':['hierro','none','caps','white'],
+ 'benimat-gamma':['carmin','none','caps','white'],
+ 'morales-air-cooled':['azul','none','serif','white'],
+ 'reformamos':['granate','none','caps','white'],
+ 'motorcasim-s-l':['azul','none','caps','white'],
+ 'fobesa':['azulejo','none','sans','white'],
+ 'almacen-municipal':['blanco','none','caps','white'],
+ 'hielos-la-polar':['cielo','none','serif','white'],
+ 'eventos-molimar':['azul','none','caps','white'],
+}
+export const centreShops=[...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'fo-vidrio':'fobesa',
+ 'fo-alta':'fobesa',
+ 'fo-logotipo':'fobesa',
+ 'servicio-alto':'fobesa',
+ 'peral-letras':'motorcasim-s-l',
  'masia-pisos':'33studio','evian-terrazas':'enredados','torres-pisos':'tintoreria-les-torres',
  'carmel-piso':'carmelitano','carmel-balcones':'carmelitano','carmel-cornisa':'carmelitano','carmel-arco':'carmelitano',
  'gual-ladrillo':'snap','gual-mirador':'clinica-urko-tarrega','gual-balcon':'snap','gual-curva':'centro-educativo-mediterraneo',
@@ -213,6 +229,21 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'cierva-porton':'aluminios-soliva',
+ 'cierva-medianera':'aluminios-soliva',
+ 'desert-nueve':'almacen-municipal',
+ 'servicio-gris':'fobesa',
+ 'servicio-azul':'fobesa',
+ 'fo-corta':'fobesa',
+ 'fo-larga':'fobesa',
+ 'cierva-pares':'fobesa',
+ 'cierva-rampa':'fobesa',
+ 'galileo-lateral':'fobesa',
+ 'galileo-rojo':'benimat-gamma',
+ 'cierva-verde':'benimat-gamma',
+ 'peral-pizarra':'hielos-la-polar',
+ 'peral-salmon':'motorcasim-s-l',
+
  'masia-rincon':'enredados',
  'masia-bajo':'enredados',
  'masia-garaje':'33studio',
@@ -568,6 +599,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...navesStyles,
  ...torresStyles,
  'aura':['rosa','none','serif','brick'],
  'istanbul':['carmin','none','caps','brick'],

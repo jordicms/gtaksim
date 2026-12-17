@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {navesView} from './navesView.js'
 import {torresView} from './torresView.js'
 import {gualView} from './gualView.js'
 import {aquaticView} from './aquaticView.js'
@@ -185,6 +186,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
+ if(plan.naves)navesView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.naves.items)
  if(plan.torres)torresView({batch,scene,props,plants,height,stamp,paving,strip,lights,paint},plan.torres.items)
  if(plan.gual)gualView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.gual.items)
  if(plan.aquatic)aquaticView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.aquatic.items)

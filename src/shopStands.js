@@ -47,11 +47,13 @@ const runs=new Map([
  [17712,[24,5,8,9,13,15,18,19,20,24]],[17750,[17,15,17]],[17760,[62,4,15]],
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
-const patios=new Set([13073,13939,15251,15252,15253,15254,19148,21068,21994])
+const patios=new Set([13073,13939,15251,15252,15253,15254,16867,19148,21068,21994])
 // Same facade above the ground-floor return, even where the strip is
 // recorded as a separate single-storey footprint. The two balcony levels
 // at the hotel must line up on the staircase and both wings.
 const storeys=new Map([
+ // The glass entrance links both levels of the offices behind it.
+ [16871,[-1277.3,308.4,2]],
  // Raised plaster nave, side bays and the two connected houses.
  [771,[-804.7,-504.5,2]],[772,[-820.7,-496.5,2]],[773,[-826.5,-494,2]],
  [865,[-816.6,-494.2,2]],[777,[-823.1,-481.4,3]],

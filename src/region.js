@@ -20,7 +20,10 @@ const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(
 // The survey marks the whole seasonal channel as water. Keep its exact
 // polygon, including the upstream section, in the dry summer palette.
 export function landColour(k,p){
- return k==='water'&&p.some(([x,z])=>x===-803.4&&z===355.5)?'#d5c9b0':green[k]
+ if(k!=='water')return green[k]
+ if(p.some(([x,z])=>x===-803.4&&z===355.5))return '#d5c9b0'
+ if(p.some(([x,z])=>x===-1386.7&&z===455))return '#c7ac8e'
+ return green[k]
 }
 function terrainFog(shader){
  shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
@@ -32,7 +35,7 @@ function terrainFog(shader){
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
  const trees=woodland(terrainFog,props)
  const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports}=map.street||map.inland||{}
- const manual=(x,z)=>town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const manual=(x,z)=>town?.naves?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){

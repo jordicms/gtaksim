@@ -145,6 +145,10 @@ export function serraWings({p}){
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
  if(levels!==1)return p
+ // The old roof outline of Desert 5 includes two lightweight
+ // shelters across an open yard. Retain the triangular rear unit.
+ if(p.length===5&&p[0][0]===-1304.5&&p[0][1]===347&&p[1][0]===-1316.1&&p[1][1]===348.3)
+   return [p[0],p[1],p[4]]
  // The door of the pool café opens along the glass wall under the
  // short canopy. Move its 30 cm recess one metre along the same line.
  if(p.length===25&&p[0][0]===-664.7&&p[0][1]===-61.4)

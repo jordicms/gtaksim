@@ -95,7 +95,10 @@ test('Las naves mantienen su planta, los rótulos en altura y los acabados de lo
    const {wall:[i,j]}=near(id),b=buildings[i],civic=id==='templat'||id==='centre-de-salut'
    const spec=recipe([b],0,0,height,s.edge,fronts),[block]=spec.group
    assert.equal(block.p,b.p)
-   assert.equal(!!block.civic,civic)
+   // Plain cladding now continues round the service elevations.
+   const industrial=i>=16879&&i<=16886
+   if(industrial)assert.equal(block.civic,block.hotel.body)
+   else assert.equal(!!block.civic,civic)
    const face=block.fronts[j]
    if(!civic){
      assert.equal(b.levels,1)

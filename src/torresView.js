@@ -131,7 +131,7 @@ function rack(view,p,j){
    }
  }
 }
-function curvedLight(view,p){
+export function curvedLight(view,p){
  const {t,b,o,point}=kit(view,p)
  t(steel,0,0,2.14,.074,4.32,.074)
  t(slate,0,0,.537,.109,1.182,.109)

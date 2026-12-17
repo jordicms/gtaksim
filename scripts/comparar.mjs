@@ -4,6 +4,32 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ naves:{title:"El polígono del Desert",views:[
+  ["las-naves-del-desert","Al pasar por el muro aparecen las tres primeras entradas del polígono."],
+  ["la-verja-de-morales","Los pilares a rayas enmarcan el hueco del taller de clásicos."],
+  ["local-morales-air-cooled","Dos siluetas de coches pintadas en el muro junto al portón."],
+  ["el-patio-del-nueve","La entrada de la brigada lleva al otro lado de la verja roja."],
+  ["la-caja-naranja","El camión espera bajo la cubierta abierta por los cuatro lados."],
+  ["local-almacen-municipal","El letrero del almacén se lee desde el patio de obra."],
+  ["los-cristales-del-siete","El garaje de servicio continúa la línea de las lunas."],
+  ["los-cobertizos-del-cinco","Se ve la nave entre las puertas de madera abiertas."],
+  ["local-reformamos","Los dos acopios de material dejan paso al centro del taller."],
+  ["de-la-verja-al-vestibulo","La entrada de cristal enlaza las dos bandas de ventanas de Fobesa."],
+  ["local-aluminios-soliva","Los portones grises se alternan con pilares de hormigón en el 1."],
+  ["el-taller-de-fobesa","El rótulo sobre las ventanas altas identifica el taller de servicio."],
+  ["la-calle-de-galileo","Galileo separa los dos almacenes junto al cruce."],
+  ["local-benimat-gamma","Las muestras de baldosa y los estantes de pintura junto al portón."],
+  ["el-hielo-y-el-molino","Los dos cubitos y el molino anuncian dos negocios distintos en Isaac Peral."],
+  ["local-eventos-molimar","El portón azul y las cuatro rejas quedan bajo el cartel de catering."],
+  ["las-furgonetas-del-molino","Los chopos y las plazas se alinean a lo largo del pretil."],
+  ["el-rotulo-de-motorcasim","La chapa y la pintura continúan hasta la puerta azul del taller."],
+  ["de-motorcasim-a-lopez","El vecino del taller mantiene la carpintería al pie de las ventanas."],
+  ["ultima-luz-en-las-naves","La luz de la tarde sobre las vallas y las entradas del polígono."],
+  ["local-fobesa","El vestíbulo de Fobesa desde las palmeras, en Eco.",true],
+  ["azulejos-y-banos","Las letras claras sobre el fondo rojo de Benimat en Eco.",true],
+  ["local-hielos-la-polar","La persiana y el rótulo azul de La Polar en Eco.",true],
+  ["en-bateria-junto-al-cauce","La fila de vehículos vista desde el taller de chapa en Eco.",true]
+ ]},
  torres:{title:"Évian y Les Torres",views:[
   ["las-dos-caras-de-evian","Al salir de Querol se ven a la vez la terraza de ladrillo y los miradores de color verde."],
   ["el-zocalo-de-ladrillo","El zócalo de ventanas enrejadas se adapta a tres tramos del mismo bloque."],

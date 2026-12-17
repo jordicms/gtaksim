@@ -1,3 +1,4 @@
+import {serviceRoof} from './shedRoofs.js'
 import {Color,ShapeUtils,Vector2} from 'three'
 import {dist} from './geo.js'
 import {floorPoint,worldPoint,roofFrame,roofPalette,roofSheet,sampleStep} from './roofPlan.js'
@@ -107,6 +108,7 @@ export function covering(surface,block,preferred,fallback,far){
    tri(verts[i],verts[j],verts[k])
    if(soffit)surface.tri(soffit[i],soffit[j],soffit[k],'#efe3cf')
  }
+ if(block.hotel?.serviceRoof)serviceRoof(surface,block.hotel.serviceRoof,top,far)
  if(key&&h>11&&frame.d>4.5&&frame.w*frame.d>=78)ledge(surface,p,top,far)
  const stair=key>>>28
  if(stair)access(surface,frame,top,stair,far)

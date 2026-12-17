@@ -45,6 +45,18 @@ export function retailBlocks(map,solid,labels=[]){
      face.way=297971729
      face.curb=0
    }
+   if(bi>=16861&&bi<=16889){
+     // The front gates look onto Font Tallada across a 16 m yard.
+     // Keep the address of the access, even beyond the pavement scan.
+     if(!corner){
+       if(bi<=16871)face.way=bi===16871?387486688:586081323
+       else face.way=bi===16874||bi===16878?170245643:23972494
+     }
+     face.curb=0
+     const key=bi===16889?'peral-letras':bi===16864?'servicio-alto':bi===16871?'fo-vidrio':
+       bi===16870&&i===14?'fo-logotipo':bi===16869||bi===16870?'fo-alta':null
+     if(key){face.gallery=[artwork.indexOf(key)];face.galleryDepth=.058}
+   }
    if(bi===18183||bi===18222||bi===18219||bi===18244){
      // The return of a run of red brick terraces faces the same road
      // as the hairdresser across the street. Repeat the balcony bays
@@ -145,7 +157,28 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='enredados'){
+   if(row.id==='aluminios-soliva'){
+     infill('cierva-porton',row.wall[4])
+     wing(16874,7,'cierva-medianera')
+   }else if(row.id==='almacen-municipal'){
+     wing(16863,4,'desert-nueve')
+   }else if(row.id==='fobesa'){
+     wing(16864,2,'servicio-gris')
+     wing(16867,1,'servicio-azul')
+     wing(16869,2,'fo-corta')
+     wing(16870,2,'fo-corta')
+     wing(16870,14,'fo-larga')
+     wing(16872,1,'cierva-pares')
+     wing(16876,0,'cierva-rampa',undefined,1.22)
+     wing(16876,17,'galileo-lateral')
+   }else if(row.id==='benimat-gamma'){
+     wing(16878,2,'galileo-rojo')
+     wing(16879,6,'cierva-verde')
+   }else if(row.id==='hielos-la-polar'){
+     wing(16861,0,'peral-pizarra')
+   }else if(row.id==='motorcasim-s-l'){
+     wing(16889,3,'peral-salmon')
+   }else if(row.id==='enredados'){
      wing(18183,10,'masia-rincon')
      wing(18183,12,'masia-bajo')
      // The bars across the basement repeat opposite the shop.

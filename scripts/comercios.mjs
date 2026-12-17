@@ -19,6 +19,7 @@ import {pinarDoors,approachPinar} from '../src/pinarlandia.js'
 import {nordDoors,approachNord} from '../src/nord.js'
 import {plazaDoors,approachPlaza} from '../src/plaza.js'
 import {ribaltaDoors,approachRibalta} from '../src/ribalta.js'
+import {yardWalks,desert,peral} from '../src/naves.js'
 import {salinesWalks} from '../src/salines.js'
 import {lodgings,approachHotel} from '../src/lodgings.js'
 import {tieredDoors as arcadeDoors} from '../src/arcades.js'
@@ -191,6 +192,8 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 // Nominal widths of the bays between communal doors. Their anchors
 // are measured on the ground wall, below the projecting windows.
 const schoolWidths={
+ 'aluminios-soliva':20.45,'benimat-gamma':20.57,reformamos:22.45,'morales-air-cooled':31.05,
+ 'almacen-municipal':20.16,fobesa:9.06,'hielos-la-polar':11.97,'eventos-molimar':12.08,
  'papeleria-vallejo':8.42,'azahar-1991':8.85,caliu:7.15,'cristaleria-paolo-paterno':10.83,
  decomadera:8.84,'cris-ela':3.82,'la-seta-azul':9.36,ofelia:14.62,'butterfly-nails':5.6,
  'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
@@ -487,7 +490,9 @@ export function shopWalks(map,items){
      // The sign at 162 faces the road from the front of the raised
      // terrace. The line of sight starts clear of its long planter.
      const reachSign=item.id==='2000'?9.57:counter?1.32:.28
-     const fixed=item.id==='carmelitano'?[-1107.27,417.23]:
+     const fixed=yardWalks[item.id]?offset(desert,...yardWalks[item.id]).slice(0,2):
+       item.id==='motorcasim-s-l'?offset(peral,60.87,3.73).slice(0,2):
+       item.id==='carmelitano'?[-1107.27,417.23]:
        item.id==='snap'?[-1054.91,403.39]:
        item.id==='clinica-urko-tarrega'?[-1060.63,403.58]:
        item.id==='mara-brasa'?[-996.35,417.06]:

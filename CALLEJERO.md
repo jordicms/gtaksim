@@ -18,6 +18,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Evian-les-Bains](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-evian-les-bains) | 29 | 179 | 3 | 3 |
+| [Carrer d'Isaac Peral](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-isaac-peral) | 11 | 138 | 7 | 2 |
 | [Carrer d'Uruguay](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-uruguay) | 5 | 28 | 0 | 2 |
 | [Carrer de Bad Salzdetfurth](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-bad-salzdetfurth) | 25 | 184 | 7 | 1 |
 | [Carrer de Borriana](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-borriana) | 4 | 27 | 0 | 2 |
@@ -25,6 +26,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Carles Sarthou Carreres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-carles-sarthou-carreres) | 1 | 12 | 1 | 1 |
 | [Carrer de Correus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-correus) | 4 | 82 | 1 | 1 |
 | [Carrer de Cristóbal Colón](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-cristobal-colon) | 34 | 256 | 7 | 2 |
+| [Carrer de Galileo](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-galileo) | 5 | 76 | 0 | 1 |
 | [Carrer de García Sangüesa](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-garcia-sanguesa) | 26 | 213 | 3 | 3 |
 | [Carrer de Germà Colom](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-germa-colom) | 18 | 92 | 0 | 2 |
 | [Carrer de José Asín Osés](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-jose-asin-oses) | 4 | 19 | 0 | 1 |
@@ -34,6 +36,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Mossén Elíes](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-elies) | 18 | 113 | 1 | 3 |
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
 | [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
+| [Carrer de Ricardo de la Cierva](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-ricardo-de-la-cierva) | 5 | 132 | 2 | 2 |
 | [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 42 | 268 | 3 | 2 |
 | [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
 | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 49 | 325 | 9 | 4 |
@@ -46,7 +49,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Baronia](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-baronia) | 4 | 25 | 0 | 1 |
 | [Carrer de la Carta Pobla](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-carta-pobla) | 5 | 31 | 0 | 1 |
 | [Carrer de la Comba](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-comba) | 27 | 224 | 0 | 2 |
-| [Carrer de la Font Tallada](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-tallada) | 1 | 14 | 0 | 1 |
+| [Carrer de la Font Tallada](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-tallada) | 9 | 146 | 5 | 1 |
 | [Carrer de la Font de Sant Josep](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-sant-josep) | 14 | 110 | 0 | 1 |
 | [Carrer de la Font de la Teula](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-la-teula) | 3 | 17 | 0 | 1 |
 | [Carrer de la Granja de Marinus Rich](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-granja-de-marinus-rich) | 2 | 15 | 0 | 1 |
