@@ -1,19 +1,16 @@
 # Brisa · Evolución gráfica
 
-La versión para probar es `15884a6` de `prueba/brisa-candidata`. Combina la [ciudad con los jardines de Sant Roc](docs/graphics/city-base.json) de `main@6b81a99` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en la rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
+## Integración local del 17 de diciembre de 2026
 
-**Revisión cerrada el 17 de diciembre de 2026.** La candidata queda a la espera de valoración visual. El mapa avanzó a `7e3596f` durante las comprobaciones. Los últimos cambios de galerías y terrazas de esa revisión quedan fuera de esta entrega. Las secciones 25 y 26 identifican las pruebas de la versión jugable. Las cifras de otras versiones se conservan como antecedentes.
+El juego web y el autónomo arrancan en **Mejorados**. La tecla **Y** o **Pausa → Ajustes → Gráficos** recupera los **Originales** en la misma partida. Alta y Eco son independientes del selector. La elección dura hasta recargar. Para empezar directamente con el aspecto anterior se puede usar `?graficos=original`.
 
-## Probar la candidata
+La revisión `7ac870f` une el trabajo gráfico de `afb5750` con `mejora/rellanos@d7d1e45` sobre las balconadas de `7e3596f`. Se mantienen los 24 archivos aportados por el mapa sin cambios adicionales, incluidos los ajustes de 996 volúmenes, Pintor Ribera, Pintor Murillo y la revisión de `scripts/medir.mjs` para vistas altas. Los dos historiales quedan en el mismo `main` local. El cierre no incluye publicación ni push.
 
-- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 36 vistas en Alta y las mismas 36 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
-- Abre `Brisa-Candidata.html` para jugar sin red. Pulsa **Y** durante la partida o usa **Pausa → Ajustes → Gráficos** para recuperar el dibujo anterior. Cambia la calidad de forma independiente. La hora y el tráfico siguen avanzando durante la partida.
-- Desde el código, ejecuta `npm run candidata` y `npm run candidata:web`. Prueba [Els Terrers](http://127.0.0.1:5239/?vista=botavara) a pie, [Heliòpolis](http://127.0.0.1:5239/?vista=heliopolis) en coche y [las tejas de Vicent](http://127.0.0.1:5239/?vista=las-tejas-de-vicent) desde arriba. En [el Desert](http://127.0.0.1:5239/?vista=horquilla) conviene comparar los pinos y el arcén.
-- Para comprobar los patios, visita [Remolins](http://127.0.0.1:5239/?vista=la-piscina-de-remolins) y [les Agulles](http://127.0.0.1:5239/?vista=la-sombrilla-de-les-agulles). Puedes [iniciar la ruta guiada](http://127.0.0.1:5239/?ruta=costa&coche=serra&fisica=rapier) o [ir al aeroclub](http://127.0.0.1:5239/?ruta=aeroclub).
-- En [el paso de Sant Roc](http://127.0.0.1:5239/?vista=el-paso-de-sant-roc), avanza recto desde la acera opuesta hacia el porche. En [las flores](http://127.0.0.1:5239/?vista=las-flores-de-sant-roc) y [los cinco jardines](http://127.0.0.1:5239/?vista=los-cinco-jardines) se ven las celosías. La vista elevada de [Andròmeda](http://127.0.0.1:5239/?vista=los-setos-de-andromeda) sirve para comprobar las divisiones entre patios.
-- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y 21 recogen las pruebas sobre la versión de las cubiertas y las secciones 22 a 24, las de patios y piscinas. La sección 25 y siguientes corresponden a la candidata de Sant Roc.
+- `npm run build` genera `web/index.html` y `Brisa.html`. El segundo se abre sin conexión. `npm start` abre el servidor local para [Pintor Ribera](http://127.0.0.1:5198/?vista=las-casas-de-pintor-ribera), [Pintor Murillo](http://127.0.0.1:5198/?vista=las-escaleras-de-pintor-murillo) y [las balconadas de Sant Roc](http://127.0.0.1:5198/?vista=los-balcones-de-sant-roc).
+- El [informe de cierre](docs/graphics/integracion.json) recoge las comprobaciones del código combinado y separa los ensayos previos. La [referencia](docs/graphics/city-base.json) identifica la compilación limpia del último mapa.
+- Consulta la [arquitectura](GRAPHICS_ARCHITECTURE.md) para reproducir los controles. La sección 27 detalla las cifras del cierre. Las secciones 1 a 26 son históricas.
 
-La [arquitectura y el protocolo de medición](GRAPHICS_ARCHITECTURE.md) detallan cómo reproducir la comparación. Las secciones iniciales conservan los resultados históricos desde `main@eba9f1c`.
+![Casas de Pintor Ribera en la compilación integrada](docs/graphics/views/integracion-ribera.jpg)
 
 ## 1 · Referencia inicial
 
@@ -471,9 +468,39 @@ En la ida y vuelta Mohino → Desert → Mohino, el heap JS de Alta pasó de 225
 
 **Valoración propuesta.** Revisar primero el banco y la palmera en Els Terrers y la entrada del jardín de Sant Roc. Mantener la papelera con tapa en la ciudad y la verde en la exposición. El sobrecoste de los pinos próximos en la horquilla aconseja conservar el arbolado actual del Desert en Eco. Mantener los vehículos de la colección fuera de la conducción. Quedan señalados el encuadre junto al muro de Remolins y el cambio de tono del suelo observado en el vuelo de Voramar de la versión anterior.
 
-## Pendiente antes de una publicación
+## 27 · Comprobaciones de cierre
 
-1. Recoger la valoración visual de esta candidata, en particular los bancos y palmeras de Els Terrers, el arbolado de Heliòpolis y el coste de los pinos del Desert.
-2. Contrastar nitidez, temperatura, tiempo de carga y estabilidad de memoria en iOS y Android físicos. Aquí los controles táctiles se emulan en Chrome sobre el Mac.
-3. Reservar los coches para una revisión de holguras, dirección, suspensión, conductor y daños con la geometría del juego. La actuación de los mandos de exposición es visual.
-4. Esperar autorización antes de integrar la candidata en la rama principal.
+### Resultado combinado de los gráficos y los rellanos
+
+Pasaron 35 pruebas específicas de balconadas, rellanos, viajes, sectores, vegetación y empaquetado. La geometría base coincide con `d7d1e45` en cuatro vistas por perfil. En Chrome 159 se abrieron las [casas de Ribera](docs/graphics/views/integracion-ribera.jpg), las celosías de Ribera, las [escaleras de Murillo](docs/graphics/views/integracion-murillo.jpg) y los [balcones de Sant Roc](docs/graphics/views/integracion-sant-roc.jpg). Se comprobó el destino, la calidad y el estado inicial en cada caso. En Heliòpolis se verificó la alternancia en marcha, el menú táctil, la inversión de calidad, el arranque en Originales por URL y el funcionamiento autónomo sin red.
+
+| HTML | Mapa d7d1e45 | Integrado | Incremento |
+| --- | ---: | ---: | ---: |
+| Web | 8 675 871 B | 8 771 725 B | 95 854 B |
+| Autónomo | 16 371 362 B | 16 467 216 B | 95 854 B |
+
+Se verificaron los 454 archivos de `dist`. Los 440 sectores y los 12 recursos estáticos coinciden con la compilación limpia del mapa. Los dos HTML contienen solo dos GLB nuevos del banco y nueve fichas de ciudad y la variante del banco para Eco. Los modelos de exposición, el laboratorio, el comparador y las sondas quedan fuera. El servidor de partida rechazó las nueve rutas de desarrollo comprobadas. La petición automática de Chrome a `/favicon.ico` recibe un 404 en el servidor local original. Para las cuatro vistas se respondió con 204 solo a esa ruta, como en `scripts/recorrido.mjs`. La diferencia en el worker procede de los nombres de tronco y hoja de la palmera. Al omitir esos dos nombres en una compilación de control, el worker coincidió byte a byte con el de la ciudad.
+
+### Pruebas terminadas antes de incluir los rellanos
+
+La [base con balconadas](docs/graphics/balconadas-base.json) corresponde a `7e3596f`. Sobre ella se probó la integración gráfica de `afb5750`. Pasaron las 644 pruebas de Node, la cadena local de `npm run pages`, los ensayos de colisiones Clásico y Rapier y las pruebas de mandos, nitidez, superficies, retrovisores, navegador, avioneta, circulación y carga. El vuelo funcional usó el reloj acelerado del navegador. Se recorrieron 16 puntos en Alta hasta La Ratlla y se verificó el regreso al coche en Alta, Eco y vista cenital.
+
+La [comparación de 80 parejas](docs/graphics/integracion-vistas.json) mantuvo pose, cámara y resolución. Los triángulos por imagen bajaron un 3,02 % en Alta y un 0,80 % en Eco de media. En la horquilla subieron un 5,75 % en Alta. Al recuperar Originales coincidieron las llamadas y los triángulos en las 80 parejas. El mayor error medio absoluto de color por canal fue de 0,006 sobre 255.
+
+En la [prueba de 31 680 intervalos](docs/graphics/integracion-rendimiento.json) se alternaron dos aperturas de cada edición por perfil en orden A, B, B, A. Las cifras de p95 son las medianas de los p95 por toma. GPU representa la estimación de reservas explícitas de WebGL.
+
+| Perfil | FPS antes → después | p95 antes → después | GPU antes → después |
+| --- | ---: | ---: | ---: |
+| Alta | 59,97 → 59,98 | 18,85 → 18,50 ms | 573,48 → 575,90 MiB |
+| Eco | 59,98 → 59,97 | 18,60 → 18,60 ms | 369,09 → 369,37 MiB |
+
+Los [recorridos a tiempo real](docs/graphics/integracion-recorridos.json) usaron el Serra con Rapier durante 4 456 m y siguieron a pie 1 869 m por las villas. Se completaron los 17 tramos en coche y los 9 a pie sin daños ni fallos de carga.
+
+| Perfil y recorrido | FPS antes → después | p95 antes → después | Máximo antes → después |
+| --- | ---: | ---: | ---: |
+| Alta web, coche | 60 → 60 | 18,75 → 19,00 ms | 101,5 → 116 ms |
+| Alta web, a pie | 60 → 60 | 19,75 → 19,50 ms | 63,8 → 61 ms |
+| Eco autónomo, coche | 60 → 59,9 | 18,00 → 18,25 ms | 139,4 → 315 ms |
+| Eco autónomo, a pie | 60 → 60 | 19,50 → 19,50 ms | 97 → 52,9 ms |
+
+La mayor pausa fue de 315 ms en Ribalta en Eco. En esa ruta hubo cinco intervalos por encima de 50 ms frente a dos en la referencia. Una pasada por versión no permite atribuir la causa. Las pruebas se hicieron en un Apple M4 con Chrome y entrada táctil emulada. Quedan sin medir los móviles físicos. Tras añadir los rellanos se comprobó la compatibilidad del conjunto sin repetir las series largas.

@@ -1,0 +1,1392 @@
+{
+  "commit": "afb57503fc61a437e2fe4cbaf91edc5f72e82e46",
+  "reference": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+  "html": {
+    "bytes": 16391206,
+    "sha256": "4edf86621e54684ae545a6580dc0f9c388fb913e96dfb51eb8283de913125b2f"
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "chrome": "159.0.8154.107",
+  "method": "Cámara, pose, reloj y resolución idénticos dentro de cada pareja. El conteo incluye todas las pasadas. MAE es el error medio absoluto por canal RGB de 0 a 255. La referencia de cada comparación se abrió por separado. Sin interfaz. Cero peticiones de red.",
+  "viewer": {
+    "city": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+    "integrated": "afb57503fc61a437e2fe4cbaf91edc5f72e82e46",
+    "browser": "159.0.8154.107",
+    "pairs": 80,
+    "requests": [],
+    "screens": [
+      {
+        "width": 844,
+        "height": 390,
+        "wide": 844,
+        "figureWidth": 539
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "wide": 390,
+        "figureWidth": 367
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "wide": 320,
+        "figureWidth": 301
+      }
+    ],
+    "opened": "botavara",
+    "seconds": 12.733
+  },
+  "profiles": {
+    "Alta": {
+      "pairs": 40,
+      "reference": {
+        "calls": 464.55,
+        "triangles": 1426914.45
+      },
+      "enhanced": {
+        "calls": 471.25,
+        "triangles": 1383839.6
+      },
+      "originalDrawsMatch": true,
+      "originalMatches": 0,
+      "originalMaxMAE": 0.005990306712962963,
+      "maxModelBytes": 2636235,
+      "active": [
+        "plant.hedge",
+        "plant.shrub",
+        "street.bench",
+        "street.bin",
+        "tree.cypress",
+        "tree.olive",
+        "tree.palm",
+        "tree.pine"
+      ],
+      "deltaTriangles": -3.02,
+      "rows": [
+        {
+          "id": "centro",
+          "reference": {
+            "calls": 610,
+            "triangles": 1802906
+          },
+          "enhanced": {
+            "calls": 614,
+            "triangles": 1810466
+          },
+          "instances": {
+            "street.bench": 5
+          },
+          "mae": 1.652611400462963,
+          "originalMAE": 0.0011078559027777777
+        },
+        {
+          "id": "vitrinas-bayer",
+          "reference": {
+            "calls": 483,
+            "triangles": 1552071
+          },
+          "enhanced": {
+            "calls": 486,
+            "triangles": 1522211
+          },
+          "instances": {
+            "street.bench": 5,
+            "tree.olive": 4,
+            "tree.palm": 21
+          },
+          "mae": 1.3741945167824074,
+          "originalMAE": 0.000978370949074074
+        },
+        {
+          "id": "ferrandis",
+          "reference": {
+            "calls": 591,
+            "triangles": 1828601
+          },
+          "enhanced": {
+            "calls": 599,
+            "triangles": 1824193
+          },
+          "instances": {
+            "plant.hedge": 15,
+            "tree.palm": 60,
+            "tree.cypress": 6
+          },
+          "mae": 3.896457609953704,
+          "originalMAE": 0.0015285011574074075
+        },
+        {
+          "id": "heliopolis",
+          "reference": {
+            "calls": 776,
+            "triangles": 1787694
+          },
+          "enhanced": {
+            "calls": 787,
+            "triangles": 1561866
+          },
+          "instances": {
+            "street.bench": 2,
+            "street.bin": 1,
+            "tree.palm": 63,
+            "tree.pine": 14,
+            "tree.cypress": 4
+          },
+          "mae": 10.750238353587964,
+          "originalMAE": 0.0014619502314814814
+        },
+        {
+          "id": "voramar",
+          "reference": {
+            "calls": 358,
+            "triangles": 1681845
+          },
+          "enhanced": {
+            "calls": 363,
+            "triangles": 1631347
+          },
+          "instances": {
+            "plant.hedge": 1,
+            "tree.palm": 105,
+            "tree.olive": 2
+          },
+          "mae": 5.094469401041667,
+          "originalMAE": 0.0014717158564814814
+        },
+        {
+          "id": "local-aquarama",
+          "reference": {
+            "calls": 535,
+            "triangles": 1909316
+          },
+          "enhanced": {
+            "calls": 540,
+            "triangles": 1864336
+          },
+          "instances": {
+            "tree.palm": 126,
+            "plant.hedge": 10
+          },
+          "mae": 3.746954933449074,
+          "originalMAE": 0.0008698640046296296
+        },
+        {
+          "id": "horquilla",
+          "reference": {
+            "calls": 309,
+            "triangles": 821761
+          },
+          "enhanced": {
+            "calls": 317,
+            "triangles": 869045
+          },
+          "instances": {
+            "tree.pine": 50,
+            "plant.shrub": 9,
+            "tree.cypress": 2,
+            "plant.hedge": 1
+          },
+          "mae": 9.177016782407408,
+          "originalMAE": 0.0011103877314814815
+        },
+        {
+          "id": "centro-noche",
+          "reference": {
+            "calls": 663,
+            "triangles": 2071540
+          },
+          "enhanced": {
+            "calls": 667,
+            "triangles": 2079100
+          },
+          "instances": {
+            "street.bench": 5
+          },
+          "mae": 1.7210441984953704,
+          "originalMAE": 0.0009194155092592593
+        },
+        {
+          "id": "vuelo",
+          "reference": {
+            "calls": 816,
+            "triangles": 1915119
+          },
+          "enhanced": {
+            "calls": 816,
+            "triangles": 1915119
+          },
+          "instances": {},
+          "mae": 2.3051341869212965,
+          "originalMAE": 0.0007074652777777778
+        },
+        {
+          "id": "botavara",
+          "reference": {
+            "calls": 282,
+            "triangles": 1269782
+          },
+          "enhanced": {
+            "calls": 288,
+            "triangles": 1125678
+          },
+          "instances": {
+            "plant.hedge": 3,
+            "tree.pine": 12,
+            "tree.cypress": 2,
+            "tree.olive": 2,
+            "street.bench": 4,
+            "tree.palm": 294
+          },
+          "mae": 12.946380570023148,
+          "originalMAE": 0.0010362413194444444
+        },
+        {
+          "id": "torreon",
+          "reference": {
+            "calls": 270,
+            "triangles": 1815681
+          },
+          "enhanced": {
+            "calls": 272,
+            "triangles": 1668337
+          },
+          "instances": {
+            "street.bench": 3,
+            "tree.palm": 252,
+            "tree.pine": 12
+          },
+          "mae": 7.1270543981481485,
+          "originalMAE": 0.0011711516203703704
+        },
+        {
+          "id": "marquesina",
+          "reference": {
+            "calls": 752,
+            "triangles": 1459195
+          },
+          "enhanced": {
+            "calls": 758,
+            "triangles": 1401287
+          },
+          "instances": {
+            "street.bin": 1,
+            "tree.palm": 126,
+            "tree.pine": 2
+          },
+          "mae": 3.071011284722222,
+          "originalMAE": 0.0007443576388888889
+        },
+        {
+          "id": "biblioteca-porche",
+          "reference": {
+            "calls": 477,
+            "triangles": 1996487
+          },
+          "enhanced": {
+            "calls": 483,
+            "triangles": 1640747
+          },
+          "instances": {
+            "street.bench": 2,
+            "tree.palm": 672,
+            "tree.pine": 2
+          },
+          "mae": 4.771967230902778,
+          "originalMAE": 0.0009190538194444445
+        },
+        {
+          "id": "cuando-abre-la-terraza",
+          "reference": {
+            "calls": 462,
+            "triangles": 1793909
+          },
+          "enhanced": {
+            "calls": 468,
+            "triangles": 1780805
+          },
+          "instances": {
+            "plant.hedge": 28,
+            "street.bin": 1,
+            "tree.palm": 126,
+            "tree.pine": 2
+          },
+          "mae": 1.910433304398148,
+          "originalMAE": 0.000404369212962963
+        },
+        {
+          "id": "nueve-portales-de-abril",
+          "reference": {
+            "calls": 331,
+            "triangles": 1013564
+          },
+          "enhanced": {
+            "calls": 339,
+            "triangles": 1007892
+          },
+          "instances": {
+            "plant.hedge": 1,
+            "tree.pine": 4,
+            "tree.cypress": 14
+          },
+          "mae": 2.850010127314815,
+          "originalMAE": 0.0010687934027777779
+        },
+        {
+          "id": "balaustres-de-fleming",
+          "reference": {
+            "calls": 466,
+            "triangles": 1214913
+          },
+          "enhanced": {
+            "calls": 480,
+            "triangles": 1164077
+          },
+          "instances": {
+            "plant.hedge": 9,
+            "tree.pine": 2,
+            "tree.cypress": 10,
+            "tree.olive": 8
+          },
+          "mae": 3.063878761574074,
+          "originalMAE": 0.0009740306712962963
+        },
+        {
+          "id": "los-setos-del-palmeral",
+          "reference": {
+            "calls": 455,
+            "triangles": 1066850
+          },
+          "enhanced": {
+            "calls": 467,
+            "triangles": 1021654
+          },
+          "instances": {
+            "tree.pine": 6,
+            "tree.olive": 8,
+            "tree.cypress": 12
+          },
+          "mae": 3.5492256221064813,
+          "originalMAE": 0.0005837673611111111
+        },
+        {
+          "id": "la-verja-de-ribalta",
+          "reference": {
+            "calls": 457,
+            "triangles": 1155694
+          },
+          "enhanced": {
+            "calls": 463,
+            "triangles": 1122402
+          },
+          "instances": {
+            "tree.pine": 4,
+            "tree.cypress": 2,
+            "tree.olive": 12,
+            "plant.hedge": 15
+          },
+          "mae": 3.5580598958333334,
+          "originalMAE": 0.001197193287037037
+        },
+        {
+          "id": "las-casas-de-cremaller",
+          "reference": {
+            "calls": 429,
+            "triangles": 1960165
+          },
+          "enhanced": {
+            "calls": 441,
+            "triangles": 1957389
+          },
+          "instances": {
+            "tree.cypress": 8,
+            "tree.pine": 2,
+            "tree.olive": 4,
+            "plant.hedge": 31
+          },
+          "mae": 4.747848668981481,
+          "originalMAE": 0.0010091145833333334
+        },
+        {
+          "id": "los-olivos-de-cremaller",
+          "reference": {
+            "calls": 421,
+            "triangles": 1963436
+          },
+          "enhanced": {
+            "calls": 433,
+            "triangles": 1931540
+          },
+          "instances": {
+            "tree.cypress": 8,
+            "tree.olive": 4,
+            "plant.hedge": 18
+          },
+          "mae": 2.9610322627314813,
+          "originalMAE": 0.0013089554398148149
+        },
+        {
+          "id": "los-arcos-de-turina",
+          "reference": {
+            "calls": 350,
+            "triangles": 1268444
+          },
+          "enhanced": {
+            "calls": 362,
+            "triangles": 1194756
+          },
+          "instances": {
+            "tree.olive": 4,
+            "plant.hedge": 7,
+            "tree.palm": 51,
+            "tree.cypress": 10
+          },
+          "mae": 3.6029857494212965,
+          "originalMAE": 0.002046440972222222
+        },
+        {
+          "id": "palmeras-de-machado",
+          "reference": {
+            "calls": 283,
+            "triangles": 1223769
+          },
+          "enhanced": {
+            "calls": 293,
+            "triangles": 1184145
+          },
+          "instances": {
+            "plant.hedge": 19,
+            "tree.cypress": 14,
+            "tree.olive": 4,
+            "tree.palm": 34
+          },
+          "mae": 4.717018952546296,
+          "originalMAE": 0.0011848958333333334
+        },
+        {
+          "id": "dos-rampas",
+          "reference": {
+            "calls": 277,
+            "triangles": 1040411
+          },
+          "enhanced": {
+            "calls": 281,
+            "triangles": 1030611
+          },
+          "instances": {
+            "tree.cypress": 4
+          },
+          "mae": 1.8258344184027777,
+          "originalMAE": 0.0054448784722222225
+        },
+        {
+          "id": "desde-el-olivo",
+          "reference": {
+            "calls": 570,
+            "triangles": 1263881
+          },
+          "enhanced": {
+            "calls": 570,
+            "triangles": 1233201
+          },
+          "instances": {
+            "tree.cypress": 4,
+            "tree.olive": 10
+          },
+          "mae": 3.030050274884259,
+          "originalMAE": 0.0037771267361111113
+        },
+        {
+          "id": "las-cumbreras-de-turina",
+          "reference": {
+            "calls": 329,
+            "triangles": 1376790
+          },
+          "enhanced": {
+            "calls": 341,
+            "triangles": 1291402
+          },
+          "instances": {
+            "tree.olive": 2,
+            "tree.palm": 51,
+            "tree.cypress": 14
+          },
+          "mae": 3.2341182002314817,
+          "originalMAE": 0.004490379050925926
+        },
+        {
+          "id": "las-tejas-de-vicent",
+          "reference": {
+            "calls": 416,
+            "triangles": 1192305
+          },
+          "enhanced": {
+            "calls": 420,
+            "triangles": 1166097
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 2.0927723524305555,
+          "originalMAE": 0.004775752314814815
+        },
+        {
+          "id": "diecisiete-azoteas",
+          "reference": {
+            "calls": 361,
+            "triangles": 1004393
+          },
+          "enhanced": {
+            "calls": 361,
+            "triangles": 1004393
+          },
+          "instances": {},
+          "mae": 2.1745713975694443,
+          "originalMAE": 0.004949001736111111
+        },
+        {
+          "id": "cuatro-aguas-en-fleming",
+          "reference": {
+            "calls": 366,
+            "triangles": 1012261
+          },
+          "enhanced": {
+            "calls": 370,
+            "triangles": 997069
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 2.230220630787037,
+          "originalMAE": 0.005990306712962963
+        },
+        {
+          "id": "la-piscina-de-remolins",
+          "reference": {
+            "calls": 410,
+            "triangles": 1366790
+          },
+          "enhanced": {
+            "calls": 418,
+            "triangles": 1357494
+          },
+          "instances": {
+            "tree.pine": 16,
+            "tree.cypress": 8,
+            "tree.olive": 2
+          },
+          "mae": 5.312513744212963,
+          "originalMAE": 0.0004680266203703704
+        },
+        {
+          "id": "la-sombrilla-de-les-agulles",
+          "reference": {
+            "calls": 393,
+            "triangles": 1053327
+          },
+          "enhanced": {
+            "calls": 397,
+            "triangles": 1016103
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 2.2542635995370373,
+          "originalMAE": 0.004034649884259259
+        },
+        {
+          "id": "las-tumbonas-de-fleming",
+          "reference": {
+            "calls": 373,
+            "triangles": 1004555
+          },
+          "enhanced": {
+            "calls": 377,
+            "triangles": 992027
+          },
+          "instances": {
+            "tree.olive": 6
+          },
+          "mae": 3.803956886574074,
+          "originalMAE": 0.00437355324074074
+        },
+        {
+          "id": "las-piscinas-de-sant-roc",
+          "reference": {
+            "calls": 348,
+            "triangles": 1156083
+          },
+          "enhanced": {
+            "calls": 352,
+            "triangles": 1140891
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 2.375953052662037,
+          "originalMAE": 0.004540653935185185
+        },
+        {
+          "id": "las-flores-de-sant-roc",
+          "reference": {
+            "calls": 686,
+            "triangles": 1462265
+          },
+          "enhanced": {
+            "calls": 702,
+            "triangles": 1440477
+          },
+          "instances": {
+            "tree.pine": 6,
+            "tree.olive": 4,
+            "tree.cypress": 2,
+            "plant.hedge": 2
+          },
+          "mae": 3.3831358506944444,
+          "originalMAE": 0.0027690972222222223
+        },
+        {
+          "id": "el-paso-de-sant-roc",
+          "reference": {
+            "calls": 644,
+            "triangles": 1368968
+          },
+          "enhanced": {
+            "calls": 656,
+            "triangles": 1347780
+          },
+          "instances": {
+            "tree.pine": 4,
+            "tree.olive": 10,
+            "tree.cypress": 4,
+            "plant.hedge": 14
+          },
+          "mae": 3.0238679108796296,
+          "originalMAE": 0.003060619212962963
+        },
+        {
+          "id": "los-cinco-jardines",
+          "reference": {
+            "calls": 470,
+            "triangles": 1312917
+          },
+          "enhanced": {
+            "calls": 474,
+            "triangles": 1312973
+          },
+          "instances": {
+            "tree.olive": 8,
+            "tree.cypress": 8,
+            "plant.hedge": 12,
+            "tree.pine": 18
+          },
+          "mae": 5.372264178240741,
+          "originalMAE": 0.0013841869212962963
+        },
+        {
+          "id": "los-setos-de-andromeda",
+          "reference": {
+            "calls": 404,
+            "triangles": 1128230
+          },
+          "enhanced": {
+            "calls": 408,
+            "triangles": 1108862
+          },
+          "instances": {
+            "tree.olive": 4
+          },
+          "mae": 1.9946647135416666,
+          "originalMAE": 0.003433521412037037
+        },
+        {
+          "id": "los-balcones-de-sant-roc",
+          "reference": {
+            "calls": 537,
+            "triangles": 1273666
+          },
+          "enhanced": {
+            "calls": 545,
+            "triangles": 1271962
+          },
+          "instances": {
+            "tree.pine": 8,
+            "tree.cypress": 4,
+            "plant.hedge": 7
+          },
+          "mae": 2.611506076388889,
+          "originalMAE": 0.002458405671296296
+        },
+        {
+          "id": "los-arcos-de-les-barraques",
+          "reference": {
+            "calls": 582,
+            "triangles": 1401583
+          },
+          "enhanced": {
+            "calls": 586,
+            "triangles": 1350227
+          },
+          "instances": {
+            "tree.pine": 10,
+            "tree.olive": 8,
+            "tree.cypress": 12
+          },
+          "mae": 4.87729419849537,
+          "originalMAE": 0.0012619357638888888
+        },
+        {
+          "id": "entre-las-dos-torres",
+          "reference": {
+            "calls": 510,
+            "triangles": 1496334
+          },
+          "enhanced": {
+            "calls": 522,
+            "triangles": 1479150
+          },
+          "instances": {
+            "tree.pine": 10,
+            "tree.olive": 4,
+            "tree.cypress": 10
+          },
+          "mae": 7.956920934606481,
+          "originalMAE": 0.00244140625
+        },
+        {
+          "id": "las-palmeras-de-pilar-coloma",
+          "reference": {
+            "calls": 330,
+            "triangles": 1589077
+          },
+          "enhanced": {
+            "calls": 334,
+            "triangles": 1534473
+          },
+          "instances": {
+            "plant.hedge": 6,
+            "tree.palm": 126
+          },
+          "mae": 8.13656394675926,
+          "originalMAE": 0.001099898726851852
+        }
+      ]
+    },
+    "Eco": {
+      "pairs": 40,
+      "reference": {
+        "calls": 274.38,
+        "triangles": 840800.18
+      },
+      "enhanced": {
+        "calls": 275,
+        "triangles": 834037.97
+      },
+      "originalDrawsMatch": true,
+      "originalMatches": 37,
+      "originalMaxMAE": 0.0004050714951188885,
+      "maxModelBytes": 830629,
+      "active": [
+        "street.bench",
+        "tree.olive",
+        "tree.palm"
+      ],
+      "deltaTriangles": -0.8,
+      "rows": [
+        {
+          "id": "centro",
+          "reference": {
+            "calls": 373,
+            "triangles": 1087191
+          },
+          "enhanced": {
+            "calls": 373,
+            "triangles": 1087191
+          },
+          "instances": {},
+          "mae": 1.1393901648640985,
+          "originalMAE": 0
+        },
+        {
+          "id": "vitrinas-bayer",
+          "reference": {
+            "calls": 276,
+            "triangles": 875321
+          },
+          "enhanced": {
+            "calls": 279,
+            "triangles": 862313
+          },
+          "instances": {
+            "street.bench": 1,
+            "tree.palm": 21
+          },
+          "mae": 1.2580791509701463,
+          "originalMAE": 0
+        },
+        {
+          "id": "ferrandis",
+          "reference": {
+            "calls": 391,
+            "triangles": 980825
+          },
+          "enhanced": {
+            "calls": 393,
+            "triangles": 975745
+          },
+          "instances": {
+            "tree.palm": 20
+          },
+          "mae": 1.0426722566532993,
+          "originalMAE": 0
+        },
+        {
+          "id": "heliopolis",
+          "reference": {
+            "calls": 573,
+            "triangles": 945961
+          },
+          "enhanced": {
+            "calls": 576,
+            "triangles": 953409
+          },
+          "instances": {
+            "tree.palm": 21
+          },
+          "mae": 0.9506268481386965,
+          "originalMAE": 0
+        },
+        {
+          "id": "voramar",
+          "reference": {
+            "calls": 211,
+            "triangles": 1043090
+          },
+          "enhanced": {
+            "calls": 211,
+            "triangles": 1043090
+          },
+          "instances": {},
+          "mae": 0.7734394620650544,
+          "originalMAE": 0
+        },
+        {
+          "id": "local-aquarama",
+          "reference": {
+            "calls": 367,
+            "triangles": 1134264
+          },
+          "enhanced": {
+            "calls": 368,
+            "triangles": 1129960
+          },
+          "instances": {
+            "tree.palm": 42
+          },
+          "mae": 0.700419248997448,
+          "originalMAE": 0
+        },
+        {
+          "id": "horquilla",
+          "reference": {
+            "calls": 150,
+            "triangles": 544191
+          },
+          "enhanced": {
+            "calls": 150,
+            "triangles": 544191
+          },
+          "instances": {},
+          "mae": 0.7903056264430672,
+          "originalMAE": 0
+        },
+        {
+          "id": "centro-noche",
+          "reference": {
+            "calls": 379,
+            "triangles": 1082611
+          },
+          "enhanced": {
+            "calls": 379,
+            "triangles": 1082611
+          },
+          "instances": {},
+          "mae": 0.49356341394256087,
+          "originalMAE": 0
+        },
+        {
+          "id": "vuelo",
+          "reference": {
+            "calls": 534,
+            "triangles": 999444
+          },
+          "enhanced": {
+            "calls": 534,
+            "triangles": 999444
+          },
+          "instances": {},
+          "mae": 0.41871835378944383,
+          "originalMAE": 0.0004050714951188885
+        },
+        {
+          "id": "botavara",
+          "reference": {
+            "calls": 113,
+            "triangles": 645981
+          },
+          "enhanced": {
+            "calls": 113,
+            "triangles": 608517
+          },
+          "instances": {
+            "tree.palm": 147
+          },
+          "mae": 6.1812289869161905,
+          "originalMAE": 0
+        },
+        {
+          "id": "torreon",
+          "reference": {
+            "calls": 163,
+            "triangles": 963448
+          },
+          "enhanced": {
+            "calls": 165,
+            "triangles": 952744
+          },
+          "instances": {
+            "tree.palm": 42
+          },
+          "mae": 2.48443816583627,
+          "originalMAE": 0
+        },
+        {
+          "id": "marquesina",
+          "reference": {
+            "calls": 557,
+            "triangles": 852052
+          },
+          "enhanced": {
+            "calls": 557,
+            "triangles": 852052
+          },
+          "instances": {},
+          "mae": 0.739347632357111,
+          "originalMAE": 0
+        },
+        {
+          "id": "biblioteca-porche",
+          "reference": {
+            "calls": 258,
+            "triangles": 1059821
+          },
+          "enhanced": {
+            "calls": 258,
+            "triangles": 920669
+          },
+          "instances": {
+            "tree.palm": 546
+          },
+          "mae": 6.033851824847085,
+          "originalMAE": 0
+        },
+        {
+          "id": "cuando-abre-la-terraza",
+          "reference": {
+            "calls": 267,
+            "triangles": 1051998
+          },
+          "enhanced": {
+            "calls": 269,
+            "triangles": 1041294
+          },
+          "instances": {
+            "tree.palm": 42
+          },
+          "mae": 0.6668783165228663,
+          "originalMAE": 0
+        },
+        {
+          "id": "nueve-portales-de-abril",
+          "reference": {
+            "calls": 147,
+            "triangles": 607903
+          },
+          "enhanced": {
+            "calls": 147,
+            "triangles": 607903
+          },
+          "instances": {},
+          "mae": 0.8760066026653704,
+          "originalMAE": 0
+        },
+        {
+          "id": "balaustres-de-fleming",
+          "reference": {
+            "calls": 228,
+            "triangles": 681222
+          },
+          "enhanced": {
+            "calls": 228,
+            "triangles": 681222
+          },
+          "instances": {},
+          "mae": 0.809403734759185,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-setos-del-palmeral",
+          "reference": {
+            "calls": 244,
+            "triangles": 630291
+          },
+          "enhanced": {
+            "calls": 246,
+            "triangles": 628203
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 0.6890063596224734,
+          "originalMAE": 0
+        },
+        {
+          "id": "la-verja-de-ribalta",
+          "reference": {
+            "calls": 260,
+            "triangles": 749016
+          },
+          "enhanced": {
+            "calls": 260,
+            "triangles": 749016
+          },
+          "instances": {},
+          "mae": 1.11006805201118,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-casas-de-cremaller",
+          "reference": {
+            "calls": 200,
+            "triangles": 1037979
+          },
+          "enhanced": {
+            "calls": 200,
+            "triangles": 1037979
+          },
+          "instances": {},
+          "mae": 0.786820998906307,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-olivos-de-cremaller",
+          "reference": {
+            "calls": 247,
+            "triangles": 1167377
+          },
+          "enhanced": {
+            "calls": 247,
+            "triangles": 1167377
+          },
+          "instances": {},
+          "mae": 0.8603445133065987,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-arcos-de-turina",
+          "reference": {
+            "calls": 153,
+            "triangles": 746194
+          },
+          "enhanced": {
+            "calls": 155,
+            "triangles": 729050
+          },
+          "instances": {
+            "tree.palm": 17
+          },
+          "mae": 1.4789626119010004,
+          "originalMAE": 0
+        },
+        {
+          "id": "palmeras-de-machado",
+          "reference": {
+            "calls": 131,
+            "triangles": 697721
+          },
+          "enhanced": {
+            "calls": 131,
+            "triangles": 689193
+          },
+          "instances": {
+            "tree.palm": 34
+          },
+          "mae": 2.031127719042411,
+          "originalMAE": 0
+        },
+        {
+          "id": "dos-rampas",
+          "reference": {
+            "calls": 146,
+            "triangles": 665906
+          },
+          "enhanced": {
+            "calls": 146,
+            "triangles": 665906
+          },
+          "instances": {},
+          "mae": 1.3483230040102079,
+          "originalMAE": 0
+        },
+        {
+          "id": "desde-el-olivo",
+          "reference": {
+            "calls": 387,
+            "triangles": 788446
+          },
+          "enhanced": {
+            "calls": 387,
+            "triangles": 788446
+          },
+          "instances": {},
+          "mae": 1.390916271721959,
+          "originalMAE": 0.0000010126787377972212
+        },
+        {
+          "id": "las-cumbreras-de-turina",
+          "reference": {
+            "calls": 126,
+            "triangles": 760833
+          },
+          "enhanced": {
+            "calls": 128,
+            "triangles": 750129
+          },
+          "instances": {
+            "tree.palm": 17
+          },
+          "mae": 1.7764744602422327,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-tejas-de-vicent",
+          "reference": {
+            "calls": 195,
+            "triangles": 706014
+          },
+          "enhanced": {
+            "calls": 195,
+            "triangles": 706014
+          },
+          "instances": {},
+          "mae": 1.9004769716855026,
+          "originalMAE": 0
+        },
+        {
+          "id": "diecisiete-azoteas",
+          "reference": {
+            "calls": 192,
+            "triangles": 703338
+          },
+          "enhanced": {
+            "calls": 192,
+            "triangles": 703338
+          },
+          "instances": {},
+          "mae": 1.7093176570664723,
+          "originalMAE": 0
+        },
+        {
+          "id": "cuatro-aguas-en-fleming",
+          "reference": {
+            "calls": 195,
+            "triangles": 646879
+          },
+          "enhanced": {
+            "calls": 195,
+            "triangles": 646879
+          },
+          "instances": {},
+          "mae": 1.3039555231498359,
+          "originalMAE": 0
+        },
+        {
+          "id": "la-piscina-de-remolins",
+          "reference": {
+            "calls": 258,
+            "triangles": 959136
+          },
+          "enhanced": {
+            "calls": 258,
+            "triangles": 959136
+          },
+          "instances": {},
+          "mae": 1.2216814517762384,
+          "originalMAE": 0
+        },
+        {
+          "id": "la-sombrilla-de-les-agulles",
+          "reference": {
+            "calls": 182,
+            "triangles": 644841
+          },
+          "enhanced": {
+            "calls": 182,
+            "triangles": 644841
+          },
+          "instances": {},
+          "mae": 1.407405719609511,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-tumbonas-de-fleming",
+          "reference": {
+            "calls": 205,
+            "triangles": 658747
+          },
+          "enhanced": {
+            "calls": 205,
+            "triangles": 658747
+          },
+          "instances": {},
+          "mae": 1.3473994410013368,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-piscinas-de-sant-roc",
+          "reference": {
+            "calls": 196,
+            "triangles": 731885
+          },
+          "enhanced": {
+            "calls": 196,
+            "triangles": 731885
+          },
+          "instances": {},
+          "mae": 1.2594898124518978,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-flores-de-sant-roc",
+          "reference": {
+            "calls": 461,
+            "triangles": 894205
+          },
+          "enhanced": {
+            "calls": 461,
+            "triangles": 894205
+          },
+          "instances": {},
+          "mae": 1.0841779074006561,
+          "originalMAE": 0
+        },
+        {
+          "id": "el-paso-de-sant-roc",
+          "reference": {
+            "calls": 401,
+            "triangles": 853086
+          },
+          "enhanced": {
+            "calls": 403,
+            "triangles": 850998
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 1.1055869485964274,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-cinco-jardines",
+          "reference": {
+            "calls": 276,
+            "triangles": 851840
+          },
+          "enhanced": {
+            "calls": 276,
+            "triangles": 847664
+          },
+          "instances": {
+            "tree.olive": 4
+          },
+          "mae": 1.151129136792644,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-setos-de-andromeda",
+          "reference": {
+            "calls": 224,
+            "triangles": 821312
+          },
+          "enhanced": {
+            "calls": 224,
+            "triangles": 821312
+          },
+          "instances": {},
+          "mae": 1.030398590351197,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-balcones-de-sant-roc",
+          "reference": {
+            "calls": 343,
+            "triangles": 791178
+          },
+          "enhanced": {
+            "calls": 343,
+            "triangles": 791178
+          },
+          "instances": {},
+          "mae": 0.8530967715801839,
+          "originalMAE": 0
+        },
+        {
+          "id": "los-arcos-de-les-barraques",
+          "reference": {
+            "calls": 434,
+            "triangles": 916727
+          },
+          "enhanced": {
+            "calls": 436,
+            "triangles": 914639
+          },
+          "instances": {
+            "tree.olive": 2
+          },
+          "mae": 0.9043869242921375,
+          "originalMAE": 0.0000030380362133916637
+        },
+        {
+          "id": "entre-las-dos-torres",
+          "reference": {
+            "calls": 367,
+            "triangles": 930758
+          },
+          "enhanced": {
+            "calls": 367,
+            "triangles": 930758
+          },
+          "instances": {},
+          "mae": 1.2262982541418561,
+          "originalMAE": 0
+        },
+        {
+          "id": "las-palmeras-de-pilar-coloma",
+          "reference": {
+            "calls": 165,
+            "triangles": 722975
+          },
+          "enhanced": {
+            "calls": 167,
+            "triangles": 712271
+          },
+          "instances": {
+            "tree.palm": 42
+          },
+          "mae": 2.075984323733139,
+          "originalMAE": 0
+        }
+      ]
+    }
+  }
+}
