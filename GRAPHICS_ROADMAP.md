@@ -41,6 +41,10 @@ El catálogo valida 23 identificadores. Banco, papelera y palmera tienen [modelo
 - Las pruebas de `presentation` montan los lotes de Litoral y una palmera con el generador real. Las matrices coinciden, incluida la escala no uniforme. Con un impacto a 30 m/s el banco produce siete piezas y la papelera se vuelca. Tras descargar y recrear el grupo mantiene la pose hasta el reinicio. El mismo archivo sustituye un tronco y 20 hojas, sin tocar el registro de colisiones.
 - El índice usa celdas de 180 m. Los grupos que atraviesan bordes se contabilizan una vez. Se comprueban previsión por velocidad y dirección, pérdida de red, reintento, umbral en píxeles y la franja donde conviven los niveles.
 
+## 4 · Perfiles y control de luz
+
+Eco y Alto heredan los radios de suelo, vuelo y el escalón inicial de nitidez. Medio limita la sombra a 1024 y conserva la salida directa. Ultra solicita hasta 3072 según la GPU. El filtro opcional puede omitir el precálculo de brillo y la oclusión por separado. Sin soporte para color flotante se prueba la salida directa. El relleno toma el horizonte y el sol del juego en el mismo instante. Los ajustes solo se prueban en el laboratorio.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
