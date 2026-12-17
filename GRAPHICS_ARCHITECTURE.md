@@ -38,6 +38,12 @@ Cada `acquire(url,{signal,budget})` de `modelStore` devuelve un préstamo con `r
 
 El límite de sustitución combina distancia de ficha, diámetro físico proyectado por el FOV y la altura del búfer, calidad, velocidad y vuelo. Se anticipa la consulta hasta 76 m al conducir o 180 al volar. La franja del 78 al 100 % del límite usa coberturas complementarias en pantalla y en el mapa de sombras. Las instancias restantes del lote siguen usando el material original. Las nuevas se agrupan por primitiva, con búferes de capacidad creciente. El atributo de mezcla se mantiene fuera de las geometrías originales. Los shaders se componen con clave propia y conservando el callback anterior.
 
+## Acabados
+
+`materials/surfaces.js` usa las medidas de las seis filas de `surfaceTypes`. Define 16 recetas de acabado. Los parámetros de rugosidad son ajustes artísticos. La biblioteca comparte el material por receta y el ruido lineal de 128². La madera del banco tiene la veta longitudinal y los listones de la papelera la tienen vertical. Las demás superficies procedurales también se pueden estudiar en el visor. El catálogo no cambia el modelo de oleaje del mar ni los shaders particulares de cada calle.
+
+`facadeControl` amplía el punto de muestreo de `relief` conservando las derivadas, los ejes locales, el enmascarado de vidrio y letras y el enlace al atlas de carga tardía. En el revoco y el hormigón se puede mezclar otra muestra desplazada. No se duplica la junta del ladrillo o de la teja. `materials/shader.js` enlaza extensiones sin perder la clave ni el callback anterior. Cuando se actualice Three es necesario recompilar los shaders en el navegador.
+
 ## Medición reproducible
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.
