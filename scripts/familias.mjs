@@ -48,7 +48,7 @@ function streets(list,all=false){
  return (x,z)=>grid.get(key(x,z))
 }
 
-function fixed(b,faces){
+export function fixed(b,faces){
  const [x,z]=b.p[0]
  if(b.arcade||b.holes?.length||b.levels>11||special(b)||summitBlock(b)||civicBlock(b)||
    railBlock(b)||openCourt(b)||suspended(b)||serraWings(b)||hotelFinish(b)||tomasFinish(b)||

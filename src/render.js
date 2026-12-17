@@ -231,8 +231,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const ramp=s.lab?.ramp
      const jump=pose?Math.max(0,pose.y-ground):0
      const ang=(ramp&&mode===0||s.lab?.mode==='derrape'&&mode===1?s.lab.angle:heading)+orbit
-     let back=mode===1?14:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
-     let y=(mode===1?10:mode===2?2.3:s.foot?2.3:2.74+s.vehicle.roof-1.35)+lift
+     // The first part of the tilt keeps the regular walking camera.
+     // Pull back farther to take in the next few rows of houses. The
+     // existing obstruction test still keeps walls behind the camera.
+     const raised=mode===1&&s.foot&&!s.tour&&!s.lab?T.MathUtils.smoothstep(lift,1.35,6):0
+     let back=mode===1?14+raised*4:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
+     let y=(mode===1?10+raised*15:mode===2?2.3:s.foot?2.3:2.74+s.vehicle.roof-1.35)+lift
      if(ramp&&mode===0){back+=2.6;y+=.9}
      back=T.MathUtils.lerp(back,5.25,inspect)
      y-=.97*inspect
@@ -245,9 +249,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const grade=s.foot&&!onRamp?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+(pavement?.([x,z])||0)+1.04)
      camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
-     const [tx,tz]=move(p,ang,mode===2?9:mode===1?4:5*(1-inspect))
+     const ahead=mode===2?9:mode===1?4+raised*10:5*(1-inspect)
+     const [tx,tz]=move(p,ang,ahead)
      const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33
-     camera.lookAt(tx,ground+jump*.85+grade*(mode===2?9:mode===1?4:5*(1-inspect))+(mode===2?1.1:mode===1?0:eyeLevel),tz)
+     camera.lookAt(tx,ground+jump*.85+grade*ahead+(mode===2?1.1:mode===1?raised*2.4:eyeLevel),tz)
    }
    const {x,z}=camera.position
    dome.position.copy(camera.position)

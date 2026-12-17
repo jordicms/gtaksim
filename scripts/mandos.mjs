@@ -194,4 +194,28 @@ try{
  await shot('salida-comba')
  assert.deepEqual(errors,[])
  console.log('La Comba, entrada y salida bajo la N-340 con la palanca de conducción')
+ await page.clock.resume()
+ await load('vista=las-tejas-de-vicent')
+ await is('street','Las tejas de Vicent')
+ await shot('vista-tejados')
+ // Cycle back to the standard high camera, then raise it with the right
+ // stick only. The player must stay on the same spot throughout the pan.
+ for(let i=0;i<4;i++){await page.tap('#cam');await step(195)}
+ await is('toast','Vista alta')
+ await shot('vista-normal')
+ const pad=await page.locator('#lookStick').boundingBox()
+ await send('touchStart',{x:pad.x+pad.width*.5,y:pad.y+pad.height*.845,id:1})
+ await step(2665)
+ assert.equal(await page.locator('#lookStick.on').count(),1)
+ await send('touchEnd');await step(585)
+ await is('km','000');await is('street','Las tejas de Vicent')
+ await shot('vista-palanca')
+ await page.setViewportSize({width:390,height:844});await step(520)
+ await checkPads()
+ await shot('vista-alta-vertical')
+ await send('touchStart',await finger(page,'up',1,.21))
+ await step(1105);await send('touchEnd');await step(195)
+ await shot('vista-al-andar')
+ assert.deepEqual(errors,[])
+ console.log('Vista alta, subida con la palanca derecha, giro del móvil y regreso al andar')
 }finally{await browser.close()}

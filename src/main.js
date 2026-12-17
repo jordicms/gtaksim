@@ -135,7 +135,7 @@ function quick(i,auto=false){
  const ids=tripGroups[tripGroup]
  jump(s,t);lastTrip=i;keys={};touch?.clear();resetCamera()
  if(t.shop||t.first){cam=3;lift=t.lift??0}
- else if(t.overlook)cam=1
+ else if(t.overlook){cam=1;lift=t.lift??0}
  if(paused)resume()
  shareLocation('vista',t.id)
  if(s.lab){
@@ -254,7 +254,13 @@ function controls(){
     touch.clear(true)
     s.toggle(target);resetCamera()
   }
-  if(code==='KeyC'){if(s.room)s.room.show=false;cam=(cam+1)%(s.room?3:4);orbit=lift=0}
+  if(code==='KeyC'){
+    if(s.room)s.room.show=false
+    cam=(cam+1)%(s.room?3:4)
+    orbit=lift=0
+    if(cam===1&&s.foot&&!flat&&!s.room&&!s.tour&&!s.lab&&!s.flight)
+      notice(coarse?'Vista alta · Baja la palanca derecha para subir':'Vista alta · Arrastra hacia abajo para subir')
+  }
   if(code==='KeyV'&&!flat&&!s.room){cam=cam===3?0:3;orbit=lift=0}
   if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
     const show=cam!==0||Math.abs(orbit)<.01
