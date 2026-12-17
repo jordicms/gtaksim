@@ -11,6 +11,7 @@ import {profile,applyShadows} from '../quality/profiles.js'
 import {surfaceLibrary} from '../materials/surfaces.js'
 import {daylight} from '../lighting/daylight.js'
 import {filmControls} from '../postprocessing/film.js'
+import {wind} from '../vegetation/wind.js'
 
 const canvas=$('view'),base=$('base'),left=base.getContext('2d',{alpha:false})
 const display=()=>({mobile,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
@@ -41,19 +42,26 @@ async function start(){
    }
  }
  const view=createView(canvas,map,s,mobile,car,models,{...options,graphics})
- const decorate=(...args)=>materials.decorate(...args)
+ const air=wind()
+ const decorate=(material,asset,depth)=>{
+   materials.decorate(material,asset)
+   air.decorate(material,asset,depth)
+ }
  const modelsView=presentation(view.scene,store,{decorate})
- const showroom=studio(models.props,store,materials,decorate)
+ const showroom=studio(models.props,store,materials,decorate,view.scene)
  const active=()=>city?modelsView:showroom.view
  const stats=meter(view,store,state)
  let previous=0
- const bearing=new T.Vector3(),disabled=new Set()
+ const bearing=new T.Vector3(),disabled=new Set(),noGrass=new Set(['blades'])
  function modelOptions(){
    disabled.clear()
    if(!state.flags.bench)disabled.add('street.bench')
    if(!state.flags.bin)disabled.add('street.bin')
-   if(!state.flags.palm)disabled.add('tree.palm')
-   return {disabled,scale:city?state.profile.models:2,speed:city?s.speed:0,flight:city&&!!s.flight,
+   for(const name of ['palm','pine','olive','cypress'])if(!state.flags[name])disabled.add('tree.'+name)
+   for(const name of ['shrub','hedge','grass'])if(!state.flags[name])disabled.add('plant.'+name)
+   air.update(s.t,state.flags.wind)
+   return {disabled,hiddenParts:state.flags.grass?null:noGrass,scale:city?state.profile.models:3,
+     vegetation:city?state.profile.vegetation:3,speed:city?s.speed:0,flight:city&&!!s.flight,
      direction:bearing.set(Math.sin(s.angle),0,-Math.cos(s.angle)),
      variants:state.variants,transitions:state.flags.transitions,prefetch:state.flags.prefetch}
  }

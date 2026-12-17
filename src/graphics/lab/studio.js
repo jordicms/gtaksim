@@ -5,15 +5,17 @@ import {atmosphere,updateSky,sunlight} from '../../sky.js'
 import {presentation} from '../assets/presentation.js'
 import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
+import {blades} from '../vegetation/grove.js'
+import {vegetation} from '../../botany.js'
 
 // A separate scene, sharing the renderer and the model cache. Furniture
 // here never goes through bindProp and cannot be hit in the street.
-export function studio(props,store,materials,decorate){
+export function studio(props,store,materials,decorate,city){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.04,180)
  const sky=atmosphere(),sun=new T.DirectionalLight(),fill=new T.HemisphereLight()
  const group=new T.Group()
  scene.background=new T.Color('#bccfcd')
- scene.fog=new T.FogExp2('#bccfcd',.039)
+ scene.fog=new T.FogExp2('#bccfcd',.018)
  sun.castShadow=true
  sun.shadow.mapSize.set(1536,1536)
  Object.assign(sun.shadow.camera,{left:-7,right:7,bottom:-7,top:7,near:.1,far:240})
@@ -32,6 +34,43 @@ export function studio(props,store,materials,decorate){
  pedestal.castShadow=pedestal.receiveShadow=true
  scene.add(pedestal)
  const own=new Set()
+ let bush
+ city.traverse(o=>{if(o.geometry?.name==='Seto.Copa')bush=o.geometry})
+ function planted(id){
+   function place(geometry,matrix,managed=false,material=geometry.userData.finishMaterial){
+     const mesh=new T.InstancedMesh(geometry,material,matrix.length)
+     if(managed)mesh.userData.vegetation='managed'
+     for(const [i,m] of matrix.entries()){
+       mesh.setMatrixAt(i,m)
+       mesh.setColorAt(i,new T.Color(0xffffff))
+     }
+     mesh.castShadow=mesh.receiveShadow=true
+     group.add(mesh)
+   }
+   if(id==='plant.grass'){
+     width=1.38;height=.13;distance=1.43
+     const low=blades(true)
+     own.add(low.geometry);own.add(low.material)
+     place(low.geometry,[new T.Matrix4()],false,low.material)
+   }else if(id==='plant.shrub'||id==='plant.hedge'){
+     const single=id==='plant.shrub'
+     width=single?2.16:4.85;height=.54;distance=single?3.42:4.62
+     bush??=vegetation().Seto
+     const poses=[]
+     const n=single?0:3
+     for(let i=-n;i<=n;i++)poses.push(new T.Matrix4().makeRotationY(i*2.35).setPosition(i*.53,.5,0))
+     place(bush,poses,single)
+   }else{
+     const pine=id==='tree.pine',olive=id==='tree.olive'
+     const shape=props[pine?'Pino':olive?'Olivo':'Cipres']
+     const scale=pine?7.25:1
+     width=pine?7.61:olive?4.7:3.98
+     height=pine?4.28:olive?1.83:3.05
+     distance=pine?18.62:olive?8.82:13.05
+     const pose=[new T.Matrix4().makeScale(scale,scale,scale)]
+     place(shape,pose);place(shape.userData.crown,pose)
+   }
+ }
  let width=1,height=1,distance=2,finish,selector
  const view=presentation(scene,store,{decorate})
  function clear(){
@@ -69,7 +108,8 @@ export function studio(props,store,materials,decorate){
        if(m.geometry.name.startsWith('Palmera.'))own.add(m.geometry)
        own.add(m.material)
      }
-   }else{
+   }else if(catalog.get(id).vegetation)planted(id)
+   else{
      const d=catalog.get(id),geometry=props[Object.keys(d.bindings)[0]]
      const bench=id==='street.bench'
      width=bench?2.16:1.04;height=.47;distance=bench?3.29:2.08

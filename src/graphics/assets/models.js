@@ -104,7 +104,7 @@ function instance(model){
 
 // Share a single request per URL. Only the last subscriber can abort it.
 // A decoded response that arrives after eviction can never re-enter the cache.
-export function modelStore({source=modelSource(),decode=decodeModel,codecs={},limit=8*1024*1024}={}){
+export function modelStore({source=modelSource(),decode=decodeModel,generate,codecs={},limit=8*1024*1024}={}){
  const entries=new Map()
  let bytes=0,clock=0,closed=false
  const totals={loads:0,hits:0,aborts:0,dropped:0,failures:0}
@@ -134,10 +134,12 @@ export function modelStore({source=modelSource(),decode=decodeModel,codecs={},li
    entries.set(url,e)
    totals.loads++
    e.ready=(async()=>{
-     const data=await source(url,signal)
+     const local=url.startsWith('procedural:')
+     if(local&&!generate)throw Error('Generador no disponible '+url)
+     const data=local?null:await source(url,signal)
      check(signal)
-     e.transfer=data.bytes.byteLength
-     const model=await decode(data,signal,codecs)
+     e.transfer=data?.bytes.byteLength??0
+     const model=local?await generate(url.slice(11),signal):await decode(data,signal,codecs)
      try{
        check(signal)
        e.cost=modelCost(model)

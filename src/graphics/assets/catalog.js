@@ -7,8 +7,7 @@ const instancing={enabled:true,shadows:true,cell:180}
 const fallback={kind:'existing'}
 const inactive=[
  ['street.lamp','Farola'],['street.bollard','Bolardo'],['street.sign','Señal urbana'],
- ['tree.pine','Pino'],['tree.olive','Olivo'],['tree.cypress','Ciprés'],['plant.shrub','Arbusto'],
- ['plant.hedge','Seto'],['plant.grass','Hierba'],['terrace.table','Mesa'],['terrace.chair','Silla'],
+ ['terrace.table','Mesa'],['terrace.chair','Silla'],
  ['terrace.parasol','Sombrilla'],['facade.door','Puerta'],['facade.window','Ventana'],
  ['facade.balcony','Balcón'],['facade.blind','Persiana'],['boundary.fence','Cerramiento'],
  ['boundary.wall','Muro'],['traffic.vehicle','Vehículo'],['traffic.pedestrian','Peatón']
@@ -22,6 +21,21 @@ function definition(id,label,filename,bindings,collision,metres,pixels,budget,su
    lod:[{kind:'model',url:'graphics/'+filename+'.glb',distance:metres,minPixels:pixels},{kind:'existing'}],
    budget:{triangles:budget[0],downloadBytes:budget[1],residentBytes:budget[2],draws:budget[3]}}
 }
+const grove=[
+ ['tree.pine','Pino mediterráneo','pine',{'Pino':'Fuste','Pino.Copa':'Copa'},1.2,46,74],
+ ['tree.olive','Olivo','olive',{'Olivo':'Fuste','Olivo.Copa':'Copa'},4.9,38,63],
+ ['tree.cypress','Ciprés','cypress',{'Cipres':'Fuste','Cipres.Copa':'Copa'},6.2,39,68],
+ ['plant.shrub','Arbusto','shrub',{'Bosque.Seto.Copa':'Copa'},1.45,22,44],
+ ['plant.hedge','Seto','hedge',{'Seto.Copa':'Copa'},1.38,13,66],
+ ['plant.grass','Hierba','grass',{'Hierba':'Hierba'},.86,14,42]
+].map(([id,label,factory,bindings,span,distance,minPixels])=>({
+ id,label,span,bindings,placement,instancing,vegetation:true,collision:{owner:'game',shape:'unchanged'},fallback,
+ credits:{...own,source:'src/graphics/vegetation/grove.js'},
+ materials:{wood:'wood',spray:'leaf',blades:'leaf'},textures:factory==='grass'?[]:['ramilla procedural 256'],
+ variants:[{id:'natural',tint:'#ffffff'},{id:'seco',tint:'#ffdb99'}],
+ lod:[{kind:'procedural',factory,distance,minPixels},{kind:'existing'}],
+ budget:{triangles:6000,downloadBytes:0,residentBytes:1250000,draws:3}
+}))
 const entries=[
  definition('street.bench','Banco','bench',{Banco:'Banco'},
    {owner:'furniture',shape:'capsule',axis:'x',halfSegment:.76,radius:.32},
@@ -32,8 +46,9 @@ const entries=[
  definition('tree.palm','Palmera','palm',{'Palmera.Tronco':'Tronco','Palmera.Hoja':'Hoja'},
    {owner:'game',shape:'unchanged'},58,44,[2200,240000,270000,2],
    {bark:'wood',frond:'leaf'},[{id:'verde',tint:'#ffffff'},{id:'oliva',tint:'#ebb96c'}]),
- ...inactive
+ ...grove,...inactive
 ]
+entries.find(d=>d.id==='tree.palm').vegetation=true
 
 function freeze(value){
  if(value&&typeof value==='object'){
@@ -53,12 +68,17 @@ function validate(d){
  let prior=0
  for(const lod of d.lod.slice(0,-1)){
    if(!Number.isFinite(lod.distance)||lod.distance<=prior||!(lod.minPixels>=0))fail('distancia')
-   if(lod.kind!=='model'||!lod.url?.match(/\.(glb|gltf)(?:\?|$)/i))fail('modelo')
+   if(lod.kind==='procedural'){
+     if(!/^[a-z][a-z0-9-]*$/.test(lod.factory??''))fail('generador')
+   }else if(lod.kind!=='model'||!lod.url?.match(/\.(glb|gltf)(?:\?|$)/i))fail('modelo')
    prior=lod.distance
  }
  if(prior){
    if(!Object.keys(d.bindings??{}).length)fail('piezas')
-   for(const k of ['triangles','downloadBytes','residentBytes','draws'])if(!Number.isSafeInteger(d.budget?.[k])||d.budget[k]<=0)fail('presupuesto')
+   for(const k of ['triangles','downloadBytes','residentBytes','draws']){
+     const min=k==='downloadBytes'&&d.lod[0].kind==='procedural'?0:1
+     if(!Number.isSafeInteger(d.budget?.[k])||d.budget[k]<min)fail('presupuesto')
+   }
  }
 }
 

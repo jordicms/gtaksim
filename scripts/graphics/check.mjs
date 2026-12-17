@@ -63,6 +63,10 @@ try{
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
      }
+     for(const id of ['tree.pine','tree.olive','tree.cypress','plant.shrub','plant.hedge','plant.grass']){
+       const state=await inspect(id)
+       assert.equal(state.models.instances[id],id.startsWith('tree.')?2:id==='plant.hedge'?7:1)
+     }
      for(const id of short?['wood','brick','plaster']:Object.keys(surfaces))await inspect('surface.'+id)
      await page.click('#settings')
      await page.locator('#swatch-width').fill('1.75')

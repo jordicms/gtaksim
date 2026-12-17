@@ -7,6 +7,8 @@ import {hhmm} from '../../sim.js'
 export const $=id=>document.getElementById(id)
 const flags=[
  ['bench','Bancos'],['bin','Papeleras'],['palm','Palmeras'],
+ ['pine','Pinos'],['olive','Olivos'],['cypress','Cipreses'],
+ ['shrub','Arbustos'],['hedge','Setos'],['grass','Hierba baja'],['wind','Viento en hojas nuevas'],
  ['materials','Acabados físicos'],['antiTile','Variación de revoco'],
  ['transitions','Transiciones de detalle'],['prefetch','Precarga en movimiento'],
  ['bounce','Luz rebotada'],['haze','Perspectiva atmosférica'],
@@ -59,7 +61,8 @@ export function controls(state,actions){
    selector.append(el)
  }
  group('Recorridos de Benicàssim',locations)
- group('Modelos',activeAssets.map(a=>[a.id,a.label]))
+ group('Mobiliario',activeAssets.filter(a=>!a.vegetation).map(a=>[a.id,a.label]))
+ group('Vegetación',activeAssets.filter(a=>a.vegetation).map(a=>[a.id,a.label]))
  group('Materiales',Object.values(surfaces).map(f=>['surface.'+f.id,f.label]))
  const ids=[...selector.options].map(o=>o.value)
 
@@ -163,6 +166,9 @@ export function controls(state,actions){
    const sample=!!(asset||surface)
    const available=new Set(['shadows','materials'])
    if(asset)available.add(asset.id.split('.')[1])
+   if(asset?.vegetation)available.add('wind')
+   if(state.id==='plant.shrub')available.add('grass')
+   if(state.id==='plant.grass')available.delete('materials')
    if(surface==='plaster'||surface==='concrete')available.add('antiTile')
    for(const [key] of flags)$(key).parentElement.hidden=sample&&!available.has(key)
    $('panel').scrollTop=0

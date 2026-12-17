@@ -84,6 +84,12 @@ Se mantuvo el encuadre del semirrealista para las tres variantes. Chrome con Met
 
 Las versiones low-poly de los diez coches conservan la batalla del semirrealista. En cartoon la acortan un 16 %, otra razón para mantenerlo como propuesta artística separada.
 
+## 8 · Prototipos mediterráneos
+
+El lote de 50 derivados ocupa 3 763 716 bytes, 2 075 025 al comprimir cada GLB con gzip a nivel 9. Se guardó la [comparación completa](docs/graphics/import.json). Las 440 779 caras siguen teniendo área, se conserva la posición de cada buje y la geometría compactada de un ejemplar de cada semirrealista solicita 96 llamadas de color. En low-poly son 86. La prueba valida cada derivado con el decodificador de Three sin necesitar el ZIP.
+
+Se probaron visualmente seis recetas nuevas y el viento de las palmeras tanto en web como sin conexión. El pino y el olivo combinan curvas de v2 con ramillas propias y consumen 2900 y 3420 triángulos. El ciprés usa 2078, el arbusto con hierba 2088, el seto 884 y la muestra de hierba 1539. Los lotes de setos de Ferrandis provocaban 175 sustituciones en el primer encuadre de Alto a 1280 × 720. Con un máximo de 13 m, 66 píxeles y margen de sombra de 8 m bajaron a 17. Esta cifra cuenta instancias, no dibujos.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

@@ -32,11 +32,31 @@ Punto de partida local `main@eba9f1c`. En Brisa una unidad equivale a un metro. 
 
 Cada `acquire(url,{signal,budget})` de `modelStore` devuelve un préstamo con `release()` idempotente. El último consumidor puede abortar una descarga. Si el decodificador ya trabaja, se descarta y libera el resultado tardío. Geometrías, materiales y texturas pertenecen al almacén, que expulsa primero los recursos inactivos menos usados. Un ejemplar puede retirarse antes del préstamo con `dispose()`. El límite de caché no interrumpe objetos activos. Los topes por ficha sí rechazan modelos individuales excesivos. El presupuesto de transferencia comprueba el archivo principal. Los recursos externos de un glTF con dependencias requieren control adicional en la entrega. Para la ciudad se prefieren GLB autocontenidos.
 
+## Biblioteca propia Benicàssim v2
+
+Para repetir la importación, desde la raíz y con las dependencias del juego instaladas, define `BRISA_ASSETS` como la ruta al ZIP del autor. Solo se leen los GLB cuyos nombres coinciden con la colección. Se puede pasar también la ruta como primer argumento. No se necesita el ZIP para usar la rama ya preparada.
+
+```sh
+node scripts/graphics/audit.mjs
+BRISA_CAPTURAS=/tmp/brisa-v2 node scripts/graphics/render-audit.mjs
+npm ci --prefix scripts/graphics/tools --ignore-scripts
+node scripts/graphics/import.mjs
+node --test test/graphics-collection.test.mjs test/graphics-import.test.mjs
+```
+
+El importador especializa estas mallas rígidas sin mapas. Descarta los UV libres de uso, retiene normales y agrupa por función. Cada buje conserva el origen de la escena ya orientada. El color lineal queda en `COLOR_0`. Los cuatro bytes normalizados de `_BRISA` contienen rugosidad, metalicidad, canal de superficie o de luz e intensidad relativa. La pintura admite una capa transparente. Cada accesor de posiciones usa enteros con signo de 16 bits y escala uniforme en el nodo, las normales usan 8 bits con signo y los índices 16 sin signo. Meshopt reordena vértices e índices por primitiva y comprime los flujos. Si un original nuevo incluyera piel, animación o mapas, la especialización se detendría para conservarlos por la ruta general.
+
 ## Presentación de las instancias
 
 `presentation` observa los lotes existentes y los hijos de los sectores que se van incorporando a la escena. El índice incluye los límites completos y margen para el desplazamiento del mobiliario. Cada pase se delimita con `before` y `after` en un bloque try/finally. Mientras la carga está pendiente, falta un recurso o se desactiva la técnica se conserva el original. Solo se oculta un lote durante la presentación que tenga sustituciones válidas. Aun entonces se leen las matrices del lote del juego. Al salir del sector se retiran los vínculos.
 
 El límite de sustitución combina distancia de ficha, diámetro físico proyectado por el FOV y la altura del búfer, calidad, velocidad y vuelo. Se anticipa la consulta hasta 76 m al conducir o 180 al volar. La franja del 78 al 100 % del límite usa coberturas complementarias en pantalla y en el mapa de sombras. Las instancias restantes del lote siguen usando el material original. Las nuevas se agrupan por primitiva, con búferes de capacidad creciente. El atributo de mezcla se mantiene fuera de las geometrías originales. Los shaders se componen con clave propia y conservando el callback anterior.
+
+## Vegetación mediterránea
+
+Las formas de pino y olivo adaptan las curvas de `scripts/props.py` del lote v2 al origen de los árboles de Brisa. Se prolongan las ramas hasta las ramillas en vez de añadir hojas a un volumen opaco. El ciprés se ahúsa desde la parte central. Los setos, el matorral y los grupos de hierba tienen formas distintas. Una misma semilla reproduce cada árbol. La variación de escala, tono e inclinación del lote se conserva. Los tallos de hierba incluidos en los matorrales gestionados usan la cota de raíz y nunca generan posiciones nuevas en la ciudad.
+
+El generador difiere el trabajo hasta el siguiente fotograma y comprueba la cancelación. Cada especie comparte la geometría y una textura de recorte de 256², sin descarga. Se mantienen los impostores lejanos de `forest` y la permutación de sus prefijos en los cambios de distancia. La etiqueta de bosque distingue un matorral de los setos recortados de avenida. La banda de transición del tronco y la copa de pino, olivo y ciprés comparte escala y posición. El viento de los extremos de hoja usa el mismo reloj y fase al dibujar color y sombra. Las palmeras de avenida se benefician de esa deformación. Otras plantas dibujadas directamente sobre geometría anónima siguen como en el juego.
 
 ## Acabados
 

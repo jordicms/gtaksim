@@ -1,5 +1,6 @@
 import {distribution,countPasses} from '../diagnostics/metrics.js'
 import {$} from './controls.js'
+import {catalog} from '../assets/catalog.js'
 
 const number=n=>n.toLocaleString('es-ES')
 const fixed=n=>n.toFixed(1).replace('.',',')
@@ -24,9 +25,9 @@ export function meter(view,store,state){
    $('fps').textContent=Math.round(fps)+' FPS'
    $('working').hidden=pending===0
    $('retry').hidden=assets.errors.length===0
-   const details=Object.entries(assets.instances??{}).map(([k,n])=>n+' '+({'street.bench':'bancos','street.bin':'papeleras','tree.palm':'piezas de palmera'}[k]??k))
+   const details=Object.entries(assets.instances??{}).map(([k,n])=>n+' × '+catalog.get(k).label.toLowerCase())
    $('assetsInfo').textContent=assets.errors.length?'Se conserva el original. '+assets.errors[0]:
-     state.mode==='original'?'Se muestra la versión actual.':details.length?'Sustituciones visibles · '+details.join(' · '):
+     state.mode==='original'?'Se muestra la versión actual.':details.length?'Piezas sustituidas · '+details.join(' · '):
      'Sin modelos sustituidos en este encuadre.'
    if(!$('measures').hidden){
      const rows=[

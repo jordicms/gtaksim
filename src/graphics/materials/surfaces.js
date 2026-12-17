@@ -198,7 +198,7 @@ export function surfaceLibrary(maps,{onPhoto}={}){
    const id=asset.materials[m.name]
    if(!id||id==='leaf')return
    const f=finish(id,{roughness:m.roughness,metalness:m.metalness})
-   microfinish(m,f,noise,active,asset.id==='street.bin'||m.name==='bark',palette(id))
+   microfinish(m,f,noise,active,asset.id==='street.bin'||m.name==='bark'||m.name==='wood',palette(id))
  }
  return {material,decorate,active,tune,values:id=>({...palette(id).f}),
    reset(){for(const id of settings.keys())tune(id)},get size(){return cache.size},dispose(){

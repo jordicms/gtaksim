@@ -28,7 +28,9 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
  }
  function register(mesh){
    if(!mesh.isInstancedMesh||sources.has(mesh))return
-   const binding=library.match(mesh.geometry.name)
+   const managed=mesh.userData.vegetation==='managed'
+   const name=mesh.geometry.name
+   const binding=(managed&&library.match('Bosque.'+name))||library.match(name)
    if(!binding||!binding.asset.instancing.enabled)return
    const {asset}=binding
    if(!assets.has(asset.id))assets.set(asset.id,{asset,parts:new Map(),batches:new Map()})
@@ -57,7 +59,9 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    if(state.controller||state.error)return
    const controller=state.controller=new AbortController()
    const {asset}=state
-   state.promise=store.acquire(asset.lod[0].url,{signal:controller.signal,budget:asset.budget}).then(handle=>{
+   const lod=asset.lod[0]
+   const key=lod.kind==='procedural'?'procedural:'+lod.factory:lod.url
+   state.promise=store.acquire(key,{signal:controller.signal,budget:asset.budget}).then(handle=>{
      if(controller.signal.aborted){handle.release();return}
      for(const name of new Set(Object.values(asset.bindings))){
        const parts=rigidParts(handle.model,asset,name)
@@ -76,7 +80,7 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    if(!state.batches.has(part)){
      const {asset}=state
      state.batches.set(part,instancePool(root,part,{near:true,shadows:asset.instancing.shadows,
-       name:asset.id+' · '+part.material.name,decorate:m=>decorate?.(m,asset)}))
+       name:asset.id+' · '+part.material.name,decorate:(m,d)=>decorate?.(m,asset,d)}))
    }
    return state.batches.get(part)
  }
@@ -104,10 +108,12 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
      readPose(mesh,i)
      const distance=camera.position.distanceTo(point)
      const a=world.elements
-     const size=Math.max((max.x-min.x)*Math.hypot(a[0],a[1],a[2]),
+     const span=binding.asset.span
+     const size=span?span*world.getMaxScaleOnAxis():Math.max((max.x-min.x)*Math.hypot(a[0],a[1],a[2]),
        (max.y-min.y)*Math.hypot(a[4],a[5],a[6]),(max.z-min.z)*Math.hypot(a[8],a[9],a[10]))
      sphere.set(point,size*1.25)
-     if(options.culling!==false&&distance>40&&!frustum.intersectsSphere(sphere)){mix[i]=-1;continue}
+     const shadowMargin=binding.asset.id.startsWith('plant.')?8:40
+     if(options.culling!==false&&distance>shadowMargin&&!frustum.intersectsSphere(sphere)){mix[i]=-1;continue}
      const limit=reach(binding.asset.lod[0],size,focal,scale)
      const amount=options.transitions===false?Number(distance<limit):detailMix(distance,limit)
      mix[i]=amount
@@ -131,7 +137,10 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
        const swatch=binding.asset.variants?.find(v=>v.id===variant)
        if(swatch)color.multiply(tint.set(swatch.tint))
      }
-     for(const part of parts)pool(state,part).write(node.multiplyMatrices(world,part.local),color,amount)
+     for(const part of parts){
+       if(options.hiddenParts?.has(part.material.name))continue
+       pool(state,part).write(node.multiplyMatrices(world,part.local),color,amount)
+     }
    }
  }
  const tint=new T.Color()
@@ -148,14 +157,18 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    const {scale=1,speed=0,flight=false,enabled=true,prefetch=true}=options
    stats={instances:{},transitions:0,queries:0,frame}
    const focal=focalLength(camera,height)
-   const factor=scale*(flight?.4:1)/(1+Math.min(1,Math.abs(speed)/55)*.32)
+   const motion=(flight?.4:1)/(1+Math.min(1,Math.abs(speed)/55)*.32)
    camera.updateMatrixWorld()
    frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    ahead(camera.position,options.direction??camera.getWorldDirection(direction),speed,flight,lead)
    wanted.clear();candidates.clear()
    let radius=0
-   for(const {asset} of assets.values())radius=Math.max(radius,asset.lod[0].distance*factor)
-   if(enabled&&factor>0){
+   for(const state of assets.values()){
+     const {asset}=state
+     state.factor=(asset.vegetation?options.vegetation??scale:scale)*motion
+     radius=Math.max(radius,asset.lod[0].distance*state.factor)
+   }
+   if(enabled&&radius>0){
      index.query(camera.position,radius,candidates)
      if(prefetch)index.query(lead,radius,candidates)
    }
@@ -163,7 +176,8 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
      for(const record of candidates){
        const {asset}=record.binding
        if(options.disabled?.has(asset.id))continue
-       const state=assets.get(asset.id),threshold=asset.lod[0].distance*factor
+       const state=assets.get(asset.id),factor=state.factor,threshold=asset.lod[0].distance*factor
+       if(!factor)continue
        const distance=record.bounds.distanceToPoint(camera.position)
        if(distance>threshold&&(!prefetch||record.bounds.distanceToPoint(lead)>threshold))continue
        stats.queries++

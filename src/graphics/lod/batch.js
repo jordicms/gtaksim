@@ -20,11 +20,11 @@ function dissolve(mat,near){
 export function instancePool(root,part,{near,shadows,decorate,name}){
  const geometry=part.geometry.clone()
  const surface=derived(part.material)
- if(near)decorate?.(surface)
- const material=dissolve(surface,near)
  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,
    map:surface.map,alphaTest:surface.alphaTest,alphaMap:surface.alphaMap,side:surface.side})
  depth.onBeforeCompile=part.depthPatch??depth.onBeforeCompile
+ if(near)decorate?.(surface,depth)
+ const material=dissolve(surface,near)
  dissolve(depth,near)
  let mesh,mix,count=0,capacity=0
  function reserve(n){

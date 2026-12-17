@@ -7,6 +7,7 @@ import {surfaceMap} from '../../texture.js'
 import {prepareSurfaces} from '../../surfaceMaps.js'
 import {facadeControl} from '../materials/surfaces.js'
 import {modelStore,modelSource} from '../assets/models.js'
+import {grow} from '../vegetation/grove.js'
 
 function unpack(key){
  const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
@@ -33,7 +34,7 @@ export async function load(canvas,mobile,status){
      return new Uint8Array(await data.arrayBuffer())
    })
  ])
- const store=modelStore({source:modelSource({pack:window.graphicsPack})})
+ const store=modelStore({source:modelSource({pack:window.graphicsPack}),generate:grow})
  const textureSource=window.reliefPack||'./relieve.webp'
  const levels=new Map()
  let current
