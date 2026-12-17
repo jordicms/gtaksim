@@ -13,7 +13,9 @@ export function probe(view,s,storage,visit,sectorTimes){
    const run=pending
    if(!run.ready){
      const q=stream.stats()
-     if(q.pending+q.queued+q.waiting||canvas.dataset.materials==='loading'||
+     const assets=view.graphicsStats?.()
+     if(assets?.errors.length)throw Error(assets.errors.join(' · '))
+     if(assets?.pending||q.pending+q.queued+q.waiting||canvas.dataset.materials==='loading'||
         (s.flight&&(!canvas.dataset.roofs||!canvas.dataset.fields))){
        if(now-run.start>30000)throw Error('La escena no se estabiliza '+JSON.stringify(q))
        return
@@ -24,7 +26,7 @@ export function probe(view,s,storage,visit,sectorTimes){
    if(run.warm-->0)return
    if(run.n===0){
      pending=null
-     run.done({...work,pose:position(),buffer:[canvas.width,canvas.height],
+     run.done({...work,graphics:view.graphicsStats?.(),pose:position(),buffer:[canvas.width,canvas.height],
        camera:[...view.camera.matrixWorld.elements,...view.camera.projectionMatrix.elements],
        png:canvas.toDataURL('image/png')})
      return
@@ -39,13 +41,13 @@ export function probe(view,s,storage,visit,sectorTimes){
    if(run.samples.length>=run.n){
      pending=null
      run.done({readyMs:run.ready,sectors:run.sectors,from:run.from,to:position(),
-       samples:run.samples,buffer:[canvas.width,canvas.height],stats:stream.stats()})
+       samples:run.samples,graphics:view.graphicsStats?.(),buffer:[canvas.width,canvas.height],stats:stream.stats()})
    }
  }
  return {
    frame,
    get hold(){return !pending||!pending.last},
-   get accelerate(){return pending?.id==='centro-noche'&&!!pending.last},
+   get accelerate(){return !!pending?.last&&(pending.id==='centro-noche'||pending.id==='heliopolis')},
    system:{
      renderer:gpu?gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),
      webgl:gl.getParameter(gl.VERSION),samples:gl.getParameter(gl.SAMPLES),userAgent:navigator.userAgent,

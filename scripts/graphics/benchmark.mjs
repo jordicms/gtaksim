@@ -8,6 +8,7 @@ import {relative} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {launch,serve,watch} from './browser.mjs'
 import {pixels} from './pixels.mjs'
+import {candidatePlugin} from './candidate.mjs'
 import {locations} from '../../src/graphics/diagnostics/scenes.js'
 import {distribution,summarize} from '../../src/graphics/diagnostics/metrics.js'
 
@@ -22,7 +23,12 @@ const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/scrip
 const snapshots=process.argv.includes('--pixels')
 const repeat=snapshots&&process.argv.includes('--repeat-base')
 const paired=snapshots||process.argv.includes('--paired')
-const reference='eba9f1c'
+const candidate=process.argv.includes('--candidate')
+const disabled=candidate&&process.argv.includes('--actual')
+const baseline=JSON.parse(await readFile('docs/graphics/city-base.json','utf8'))
+const reference=process.env.BRISA_REFERENCIA||baseline.commit
+const web=candidate?'web/Brisa-Candidata.html':'web/index.html'
+const local=candidate?'Brisa-Candidata.html':'Brisa.html'
 // For the paired run read the six integration points from the recorded
 // revision in memory. Recreate both bundles and verify the full HTML hash.
 const overlay=old=>({name:'referencia',setup(b){
@@ -34,7 +40,8 @@ const overlay=old=>({name:'referencia',setup(b){
 function readOriginal(path){
  return execFileSync('git',['show',reference+':'+relative(process.cwd(),path).replaceAll('\\','/')],{encoding:'utf8'})
 }
-const original=await script(options)
+const normal=await script(options)
+const original=candidate?await script({...options,plugins:[candidatePlugin]}):normal
 const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
  b.onLoad({filter:/\/src\/(main|stream)\.js$/},async({path})=>{
    let contents=old?readOriginal(path):await readFile(path,'utf8')
@@ -55,9 +62,16 @@ const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
    }
    return {contents,loader:'js'}
  })
-}},overlay(old)]})
+}},overlay(old),...(!old&&candidate?[candidatePlugin]:[])]})
 const instrumented=await instrument(false)
 const scenes=['centro','ferrandis','horquilla','centro-noche','vitrinas-bayer','vuelo']
+const pictures=locations.map(([id])=>id)
+if(process.argv.includes('--city')){
+ scenes.push('heliopolis','botavara','los-olivos-de-cremaller')
+ pictures.push('botavara','marquesina','biblioteca-porche','cuando-abre-la-terraza',
+   'nueve-portales-de-abril','balaustres-de-fleming','los-setos-del-palmeral',
+   'la-verja-de-ribalta','las-casas-de-cremaller','los-olivos-de-cremaller')
+}
 const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40
 const laps=quick?1:paired&&!process.argv.includes('--soak')?2:3
 const output=process.argv.slice(2).find(a=>a.endsWith('.json'))||'graphics-results.json'
@@ -68,17 +82,17 @@ async function prepare(file){
  releaseInfo[file]=fingerprint(html)
  return replace(html,original,instrumented)
 }
-const server=await serve(await prepare('web/index.html'))
+const server=await serve(await prepare(web))
 const report={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+ candidate,disabled,
  platform:platform()+' '+release(),node:process.version+' '+process.arch,cpu:cpus()[0].model,
  start:new Date(),frames,warm,laps,releaseInfo,cases:[]}
 let browser
 try{
  const file='Brisa-Metrics.html'
- await writeFile(file,await prepare('Brisa.html'))
+ await writeFile(file,await prepare(local))
  const oldFile='Brisa-Reference.html'
  if(paired){
-   const baseline=JSON.parse(await readFile('docs/graphics/baseline.json','utf8'))
    const html=await readFile('Brisa.html','utf8')
    const baseScript=await script({...options,plugins:[overlay(true)]})
    const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022',plugins:[overlay(true)]})
@@ -88,9 +102,10 @@ try{
      execFileSync(process.env.BRISA_BUILD_NODE,['-e',"process.stdout.write(require('node:zlib').gzipSync(require('node:fs').readFileSync(0)))"],
        {input:worker.outputFiles[0].contents}):gzipSync(worker.outputFiles[0].contents)).toString('base64')
    const current=html.match(/window\.workerCode="([^"]+)"/)[1]
-   const restored=replace(replace(html,original,baseScript),current,encoded)
+   const restored=replace(replace(html,normal,baseScript),current,encoded)
    const hash=releaseInfo[reference]=fingerprint(restored)
-   if(hash.sha256!==baseline.releaseInfo['Brisa.html'].sha256)throw Error('La referencia no coincide. Comprueba los datos, la revisión y BRISA_BUILD_NODE (Node 23.10.0).')
+   const expected=process.env.BRISA_ORIGINAL?fingerprint(await readFile(process.env.BRISA_ORIGINAL,'utf8')):baseline.releaseInfo['Brisa.html']
+   if(hash.sha256!==expected.sha256)throw Error('La referencia no coincide. Comprueba los datos, la revisión y BRISA_BUILD_NODE (Node 23.10.0).')
    await writeFile(oldFile,replace(restored,baseScript,await instrument(true)))
    report.reference=reference
  }
@@ -100,7 +115,7 @@ try{
  const pair=pixels(process.env.BRISA_CAPTURAS)
  if(snapshots)Object.assign(report,{frames:0,warm:24,laps:1,method:'pixels',repeat})
  const plan=snapshots?['Alta','Eco'].flatMap(mode=>[[mode,true,true],[mode,true,false]]):
-   paired?[true,false,false,true].map(old=>['Alta',true,reverse?!old:old]):
+   paired?[true,false,false,true].map(old=>[process.argv.includes('--eco')?'Eco':'Alta',true,reverse?!old:old]):
    [['Alta',false],['Eco',true],['Eco',false],['Alta',true]]
  for(const [mode,offline,old] of plan){
    const touch=mode==='Eco',viewport=touch?{width:844,height:390}:{width:1280,height:720}
@@ -112,15 +127,18 @@ try{
    report.cases.push(run)
    console.log(mode,offline?'archivo':'web',run.revision)
    try{
-     await page.goto(offline?pathToFileURL(old||repeat?oldFile:file).href:server.url,{waitUntil:'domcontentloaded',timeout:90000})
+     const url=offline?pathToFileURL(old||repeat?oldFile:file):new URL(server.url)
+     if(disabled&&!old&&!repeat)url.searchParams.set('graficos','actual')
+     await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
      await page.waitForFunction(()=>window.firstFrame||document.querySelector('#loadAgain')?.hidden===false,null,{timeout:90000})
      check()
      Object.assign(run,await page.evaluate(()=>({system:probe.system,firstFrameMs:firstFrame,
        instrumentedHTML:performance.getEntriesByType('navigation')[0].encodedBodySize})))
      console.log(run.firstFrameMs,run.system.renderer)
      if(snapshots){
-       for(const [id] of locations){
+       for(const id of pictures){
          run.rows.push(await pair(page,id,mode,old,repeat))
+         if(candidate&&!old&&!repeat)verifySelection(run.rows.at(-1),mode,disabled)
          check()
          await writeFile(output,JSON.stringify(report,null,2)+'\n')
        }
@@ -139,7 +157,8 @@ try{
        const row={lap,id,...result,...summarize(samples),buildMs:sectors.length?distribution(sectors):null,
          count:sectors.length,memory:{usedSize,backingStorageSize,...memory},load:loadavg()}
        if(!row.calls.median||!row.triangles.median||!row.stats.worker)throw Error('Faltan datos de WebGL o worker')
-       if((id==='centro-noche'||id==='vuelo')&&Math.hypot(...row.from.p.map((v,i)=>v-row.to.p[i]))<.01)throw Error('No hay movimiento')
+       if(candidate&&!old)verifySelection(row,mode,disabled)
+       if(['centro-noche','vuelo','heliopolis'].includes(id)&&Math.hypot(...row.from.p.map((v,i)=>v-row.to.p[i]))<.01)throw Error('No hay movimiento')
        if(row.stats.created-row.stats.released!==row.stats.blocks)throw Error('Sectores sin contabilizar')
        run.rows.push(row)
        console.log(lap,id,row.fps,row.ms,row.calls.median,row.triangles.median,Math.round(memory.gpu.total/1048576)+' MiB')
@@ -155,3 +174,9 @@ try{
  report.end=new Date()
  await writeFile(output,JSON.stringify(report,null,2)+'\n')
 }finally{await browser?.close();server.close()}
+
+function verifySelection({id,graphics:g},mode,disabled){
+ if(!g||g.enabled===disabled||g.profile!==(mode==='Alta'?'alto':'eco'))throw Error('Perfil inesperado '+id)
+ if(g.errors.length||g.failures)throw Error('Fallo de modelos '+id+' '+g.errors.join(' · '))
+ if((disabled||id==='vuelo')&&g.active)throw Error('Sustituciones activas en '+id)
+}
