@@ -29,6 +29,21 @@ try{
    const viewport=touch?{width:844,height:390}:{width:1280,height:720}
    const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,deviceScaleFactor:1})
    const check=watch(page),requests=[],notices=[]
+   // Heliòpolis has both the bench and the bin. Check what actually
+   // reaches WebGL, since the playable build has no showroom update loop.
+   await page.addInitScript(()=>{
+     const gl=WebGL2RenderingContext.prototype
+     const {getUniformLocation,uniform4f}=gl,finishes=new WeakSet()
+     gl.getUniformLocation=function(program,name){
+       const value=getUniformLocation.call(this,program,name)
+       if(value&&name==='v2Settings')finishes.add(value)
+       return value
+     }
+     gl.uniform4f=function(location,x,y,z,w){
+       if(finishes.has(location))window.streetTrim=y
+       return uniform4f.call(this,location,x,y,z,w)
+     }
+   })
    page.on('request',req=>{if(/^https?:/.test(req.url()))requests.push(req.url())})
    await page.context().setOffline(touch)
    const url=touch?pathToFileURL(name):new URL(name,server.url)
@@ -73,6 +88,7 @@ try{
    assert.equal(await page.textContent('#quality'),'Calidad '+tag.toLowerCase())
    await click('#resume')
    await page.locator('#toast').waitFor({state:'hidden'})
+   await page.waitForFunction(()=>window.streetTrim===1)
    if(!touch){
      await page.keyboard.down('w')
      await page.waitForFunction(()=>Number(document.querySelector('#km').textContent)>18)

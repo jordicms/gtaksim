@@ -70,6 +70,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
  }
  function configure(){
    facade.active.value=materials.active.value=enabled
+   // The game has no exhibition loop to initialise the slats and fasteners.
+   street.update({trim:enabled,lights:false})
    post.set({...quality.post,natural:enabled})
    if(!enabled)suspend()
    const label=enabled?'Propuesta':'Actual'
