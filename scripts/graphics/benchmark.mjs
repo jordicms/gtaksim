@@ -54,7 +54,8 @@ const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
 }},overlay(old)]})
 const instrumented=await instrument(false)
 const scenes=['centro','ferrandis','horquilla','centro-noche','vitrinas-bayer','vuelo']
-const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40,laps=quick?1:paired?2:3
+const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40
+const laps=quick?1:paired&&!process.argv.includes('--soak')?2:3
 const output=process.argv.slice(2).find(a=>a.endsWith('.json'))||'graphics-results.json'
 const releaseInfo={}
 const fingerprint=html=>({bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex')})

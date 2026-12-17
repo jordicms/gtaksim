@@ -104,6 +104,19 @@ En el primer encuadre a 1280 × 720 con Alto se seleccionaron 30 semirrealistas 
 
 Se comprobó `main@1f21ac8` el 17 de diciembre. Los porches y jardines nuevos tampoco se solapan con los archivos de integración de la rama.
 
+## 11 · Rendimiento del juego después de los puntos de extensión
+
+Se repitieron los 12 960 intervalos del juego [con la rama](docs/graphics/game.json), en el mismo orden y con los mismos ajustes. Se conservan las pausas de 228,8 ms en Eco web y 222,5 ms en Alta autónoma. Los FPS ponderan por tiempo. Los tres percentiles son medianas de los percentiles de las 18 muestras por modo.
+
+| Modo | FPS inicial / rama | Mediana, p95 y p99 de la rama en ms | GPU al final de las tres vueltas en MiB |
+|---|---|---|---|
+| Alta web | 59,67 / 59,97 | 16,6 / 19,0 / 20,2 | 549,39 / 556,85 / 557,03 |
+| Eco autónoma | 59,98 / 59,98 | 16,6 / 19,1 / 20,3 | 346,76 / 351,43 / 351,43 |
+| Eco web | 59,97 / 59,76 | 16,6 / 18,8 / 20,2 | 346,76 / 351,43 / 351,43 |
+| Alta autónoma | 58,13 / 52,04 | 18,8 / 25,3 / 30,0 | 550,55 / 558,65 / 559,11 |
+
+El vuelo de la tercera vuelta en Alta autónoma bajó a 44,66 FPS. Se repitió esta combinación alternando el orden, con tres vueltas por página y 12 960 intervalos por serie. En [BAAB](docs/graphics/paired-load.json) se midieron 48,60 FPS en A y 40,34 en B con carga media de un minuto entre 4,2 y 74,4. En [ABBA](docs/graphics/paired-soak.json) se midieron 56,10 en A y 59,26 en B con carga entre 6,6 y 15,0. A es la referencia y B tiene los mismos hashes en las cuatro series alternadas. El signo del cambio depende de la serie. No se puede atribuir una mejora ni descartar tirones en equipos ocupados. Conviene repetir la serie en una máquina reservada antes de integrar.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
