@@ -21,7 +21,8 @@ import {wind} from '../vegetation/wind.js'
 
 const canvas=$('view'),base=$('base'),left=base.getContext('2d',{alpha:false})
 const display=()=>({mobile,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
-const diagnostic=new URLSearchParams(location.search).has('prueba')
+const query=new URLSearchParams(location.search)
+const diagnostic=query.has('prueba')
 function fail(err){
  console.error(err)
  $('splash').hidden=false
@@ -202,6 +203,11 @@ async function start(){
    }else if(state.playing){state.orbit+=dt*.32;s.t+=dt}
  }
  const equality=new T.Matrix4(),projection=new T.Matrix4()
+ const initialScene=state.id
+ let requested=city&&state.id!=='vuelo'&&['bench','bin'].includes(query.get('enfoque'))?query.get('enfoque'):null
+ if(query.has('hora')&&/^\d{1,4}$/.test(query.get('hora'))&&+query.get('hora')<1440){
+   $('hour').value=query.get('hora');$('hour').oninput()
+ }
  let matched=true,currentCamera
  function draw(useNew,both){
    enhanced=useNew
@@ -244,6 +250,11 @@ async function start(){
    if(both||state.mode==='enhanced')draw(true,both)
    capture?.end(stats.passes())
    if(photo)settlePhoto()
+   if(requested){
+     const {queued,waiting,pending}=view.stream.stats()
+     if(state.id!==initialScene||state.playing||state.orbit||state.focus!=='route')requested=null
+     else if(!queued&&!waiting&&!pending){ui.focus(requested);requested=null}
+   }
    if(first){$('splash').hidden=true;first=false}
    stats.frame(performance.now(),active())
    requestAnimationFrame(frame)
@@ -254,7 +265,8 @@ async function start(){
    let glError=0
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
-     matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
+     matrices:[...(currentCamera??view.camera).matrixWorld.elements],projection:[...(currentCamera??view.camera).projectionMatrix.elements],
+     stats:stats.read(),models:active().stats(),
      city,outdoor,atlases,focus:state.focus,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
      settings:{flags:{...state.flags},texture:state.profile.texture,shadow:state.profile.shadowSize,
        samples:state.profile.post.samples,exposure:state.exposure},materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
