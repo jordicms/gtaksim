@@ -44,7 +44,7 @@ function geometry(scene){
  })
  return {vertices,positions:unique.size,invalid,unindexed,degenerate,reversed,mirrored,normals,badNormals,uv,tangents}
 }
-function axles(scene){
+export function axles(scene){
  const wheels=[]
  for(const name of wheelNames){
    const part=scene.getObjectByName(name)

@@ -1,0 +1,402 @@
+{
+  "banco_paseo": {
+    "real": {
+      "file": "v2-banco-paseo-real.glb",
+      "bytes": 17816,
+      "memory": 44016,
+      "triangles": 1936,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-banco-paseo-low.glb",
+      "bytes": 8988,
+      "memory": 17024,
+      "triangles": 384,
+      "draws": 2
+    }
+  },
+  "banco_hormigon": {
+    "real": {
+      "file": "v2-banco-hormigon-real.glb",
+      "bytes": 9608,
+      "memory": 18456,
+      "triangles": 836,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-banco-hormigon-low.glb",
+      "bytes": 4920,
+      "memory": 3864,
+      "triangles": 84,
+      "draws": 2
+    }
+  },
+  "papelera": {
+    "real": {
+      "file": "v2-papelera-real.glb",
+      "bytes": 7244,
+      "memory": 17336,
+      "triangles": 636,
+      "draws": 1
+    },
+    "low": {
+      "file": "v2-papelera-low.glb",
+      "bytes": 3788,
+      "memory": 5572,
+      "triangles": 132,
+      "draws": 1
+    }
+  },
+  "farola": {
+    "real": {
+      "file": "v2-farola-real.glb",
+      "bytes": 10932,
+      "memory": 25840,
+      "triangles": 1190,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-farola-low.glb",
+      "bytes": 6144,
+      "memory": 8176,
+      "triangles": 186,
+      "draws": 2
+    }
+  },
+  "mesa_terraza": {
+    "real": {
+      "file": "v2-mesa-terraza-real.glb",
+      "bytes": 6612,
+      "memory": 14872,
+      "triangles": 712,
+      "draws": 1
+    },
+    "low": {
+      "file": "v2-mesa-terraza-low.glb",
+      "bytes": 5176,
+      "memory": 9856,
+      "triangles": 236,
+      "draws": 1
+    }
+  },
+  "silla_terraza": {
+    "real": {
+      "file": "v2-silla-terraza-real.glb",
+      "bytes": 8552,
+      "memory": 20400,
+      "triangles": 800,
+      "draws": 1
+    },
+    "low": {
+      "file": "v2-silla-terraza-low.glb",
+      "bytes": 6664,
+      "memory": 15216,
+      "triangles": 336,
+      "draws": 1
+    }
+  },
+  "sombrilla_terraza": {
+    "real": {
+      "file": "v2-sombrilla-terraza-real.glb",
+      "bytes": 7608,
+      "memory": 13124,
+      "triangles": 524,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-sombrilla-terraza-low.glb",
+      "bytes": 5784,
+      "memory": 6448,
+      "triangles": 148,
+      "draws": 2
+    }
+  },
+  "mesa_picnic": {
+    "real": {
+      "file": "v2-mesa-picnic-real.glb",
+      "bytes": 15868,
+      "memory": 43656,
+      "triangles": 1836,
+      "draws": 1
+    },
+    "low": {
+      "file": "v2-mesa-picnic-low.glb",
+      "bytes": 4676,
+      "memory": 9384,
+      "triangles": 204,
+      "draws": 1
+    }
+  },
+  "tumbona": {
+    "real": {
+      "file": "v2-tumbona-real.glb",
+      "bytes": 12316,
+      "memory": 33520,
+      "triangles": 1200,
+      "draws": 1
+    },
+    "low": {
+      "file": "v2-tumbona-low.glb",
+      "bytes": 6800,
+      "memory": 16608,
+      "triangles": 368,
+      "draws": 1
+    }
+  },
+  "sombrilla_playa": {
+    "real": {
+      "file": "v2-sombrilla-playa-real.glb",
+      "bytes": 9760,
+      "memory": 19528,
+      "triangles": 948,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-sombrilla-playa-low.glb",
+      "bytes": 5328,
+      "memory": 4168,
+      "triangles": 88,
+      "draws": 2
+    }
+  },
+  "palmera": {
+    "real": {
+      "file": "v2-palmera-real.glb",
+      "bytes": 160952,
+      "memory": 567472,
+      "triangles": 15692,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-palmera-low.glb",
+      "bytes": 17204,
+      "memory": 44792,
+      "triangles": 1012,
+      "draws": 2
+    }
+  },
+  "pino": {
+    "real": {
+      "file": "v2-pino-real.glb",
+      "bytes": 196584,
+      "memory": 604768,
+      "triangles": 13248,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-pino-low.glb",
+      "bytes": 39328,
+      "memory": 107010,
+      "triangles": 1705,
+      "draws": 2
+    }
+  },
+  "olivo": {
+    "real": {
+      "file": "v2-olivo-real.glb",
+      "bytes": 210944,
+      "memory": 648608,
+      "triangles": 14168,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-olivo-low.glb",
+      "bytes": 40524,
+      "memory": 106548,
+      "triangles": 1658,
+      "draws": 2
+    }
+  },
+  "naranjo": {
+    "real": {
+      "file": "v2-naranjo-real.glb",
+      "bytes": 133912,
+      "memory": 406728,
+      "triangles": 8968,
+      "draws": 3
+    },
+    "low": {
+      "file": "v2-naranjo-low.glb",
+      "bytes": 30948,
+      "memory": 76560,
+      "triangles": 1220,
+      "draws": 3
+    }
+  },
+  "adelfa": {
+    "real": {
+      "file": "v2-adelfa-real.glb",
+      "bytes": 176892,
+      "memory": 523532,
+      "triangles": 12202,
+      "draws": 2
+    },
+    "low": {
+      "file": "v2-adelfa-low.glb",
+      "bytes": 43560,
+      "memory": 112768,
+      "triangles": 1768,
+      "draws": 2
+    }
+  },
+  "utilitario": {
+    "real": {
+      "file": "v2-utilitario-real.glb",
+      "bytes": 208608,
+      "memory": 677664,
+      "triangles": 32554,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-utilitario-low.glb",
+      "bytes": 45692,
+      "memory": 116336,
+      "triangles": 2656,
+      "draws": 6
+    }
+  },
+  "berlina": {
+    "real": {
+      "file": "v2-berlina-real.glb",
+      "bytes": 213036,
+      "memory": 691460,
+      "triangles": 33630,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-berlina-low.glb",
+      "bytes": 47024,
+      "memory": 121448,
+      "triangles": 2768,
+      "draws": 6
+    }
+  },
+  "taxi": {
+    "real": {
+      "file": "v2-taxi-real.glb",
+      "bytes": 218284,
+      "memory": 714332,
+      "triangles": 34562,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-taxi-low.glb",
+      "bytes": 47324,
+      "memory": 122552,
+      "triangles": 2792,
+      "draws": 6
+    }
+  },
+  "suv": {
+    "real": {
+      "file": "v2-suv-real.glb",
+      "bytes": 211916,
+      "memory": 686680,
+      "triangles": 32950,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-suv-low.glb",
+      "bytes": 49504,
+      "memory": 130936,
+      "triangles": 2976,
+      "draws": 6
+    }
+  },
+  "furgoneta": {
+    "real": {
+      "file": "v2-furgoneta-real.glb",
+      "bytes": 194104,
+      "memory": 644780,
+      "triangles": 31580,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-furgoneta-low.glb",
+      "bytes": 45496,
+      "memory": 116264,
+      "triangles": 2664,
+      "draws": 6
+    }
+  },
+  "clasico": {
+    "real": {
+      "file": "v2-clasico-real.glb",
+      "bytes": 199328,
+      "memory": 654928,
+      "triangles": 32468,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-clasico-low.glb",
+      "bytes": 47464,
+      "memory": 122032,
+      "triangles": 2772,
+      "draws": 6
+    }
+  },
+  "superdeportivo": {
+    "real": {
+      "file": "v2-superdeportivo-real.glb",
+      "bytes": 208544,
+      "memory": 665924,
+      "triangles": 32114,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-superdeportivo-low.glb",
+      "bytes": 48900,
+      "memory": 127968,
+      "triangles": 2908,
+      "draws": 6
+    }
+  },
+  "roadster": {
+    "real": {
+      "file": "v2-roadster-real.glb",
+      "bytes": 184096,
+      "memory": 598476,
+      "triangles": 29196,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-roadster-low.glb",
+      "bytes": 51020,
+      "memory": 137784,
+      "triangles": 3124,
+      "draws": 6
+    }
+  },
+  "todoterreno": {
+    "real": {
+      "file": "v2-todoterreno-real.glb",
+      "bytes": 212824,
+      "memory": 713756,
+      "triangles": 33966,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-todoterreno-low.glb",
+      "bytes": 50148,
+      "memory": 135688,
+      "triangles": 3108,
+      "draws": 6
+    }
+  },
+  "muscle": {
+    "real": {
+      "file": "v2-muscle-real.glb",
+      "bytes": 211296,
+      "memory": 693976,
+      "triangles": 34246,
+      "draws": 7
+    },
+    "low": {
+      "file": "v2-muscle-low.glb",
+      "bytes": 53676,
+      "memory": 146360,
+      "triangles": 3320,
+      "draws": 6
+    }
+  }
+}
