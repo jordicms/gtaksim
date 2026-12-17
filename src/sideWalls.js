@@ -1,5 +1,9 @@
-export function sideTile({seed,module:{timber,balcony,trim,blocked,wing,bays}},j,floor){
+import {patioTrim,patioBand,patioTile} from './patioTrim.js'
+
+export function sideTile(front,j,floor){
+ const {seed,module:{timber,balcony,trim,blocked,wing,bays,patio}}=front
  if(!floor&&(blocked&(1<<j)))return -1
+ if(patio)return patioTile(front,j,floor)
  const open=((seed>>>8)+j*3+floor*2)%5<2?1:0
  if(wing===1){
    const full=(seed>>>5)%4===0||j===((seed>>>7)%bays)
@@ -19,13 +23,14 @@ const shades=['#c8a576','#5f8874','#a48069','#829aa5']
 // silhouette at the next level. Zero UVs keep windows off their faces.
 export function gardenBands(surface,face,a,b,far){
  const {bottom,lintel,levels,side,module:{balcony,timber}}=face
- if(!balcony)return
+ if(!balcony&&face.module.loggia==null)return
  const dx=b[0]-a[0],dz=b[1]-a[1],w=Math.hypot(dx,dz)
  const pt=(x,y,v)=>{
    const u=side>0?x/w:1-x/w
    return [a[0]+u*dx-side*dz*v/w,y,a[1]+u*dz+side*dx*v/w]
  }
  const quad=(c,p,q,r,s)=>surface.quad(p,q,r,s,c,0,0)
+ if(face.module.loggia!=null)return patioBand(quad,pt,face,w,far)
  const level=(lintel-bottom)/levels,u=.292,v=w-u,d=.741
  const tint=timber?'#d3bd9e':'#f8efd9'
  for(let k=1;k<levels;k++){
@@ -62,6 +67,7 @@ function porchTrim(slab,front,w,h){
 // shutter. The first sill above it is higher than a single-storey roof.
 export function sideTrim(slab,front,w,h){
  const {seed,levels,module:{bays,trim,timber,balcony}}=front,bay=w/bays,level=h/levels
+ if(front.module.patio)return patioTrim(slab,front,w,h)
  if(front.module.wing&&levels===1)return porchTrim(slab,front,w,h)
  const iron=timber?frames[0]:frames[trim]
  const depth=Math.min(front.reach,.204)

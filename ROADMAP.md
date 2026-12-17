@@ -40,6 +40,12 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 60 · Hileras, patios y porches · 17 de diciembre de 2026
+
+- Las [familias de viviendas](README.md#casas-y-manzanas) se extienden a 5.607 paredes laterales o traseras y a 4.396 paños de anexos. Se comprueba cada hueco por planta para que un porche no oculte las ventanas de arriba. Los balcones conservan volumen a distancia.
+- Las nueve vistas de calle de Cremaller, Pablo Sarasate y Miguel Delibes permiten distinguir tres tipos de cierres en 42 casas. Las hileras comparten piezas y materiales. Cambian los jardines y los acabados de cada portal.
+- Hay 21 vistas más en **Casas** y 1.327 destinos en la guía. Se han probado las diez salidas de los coches de Sarasate y Delibes con los dos motores de físicas y el toque directo en ambas calles.
+
 ## Iteración 59 · De la galería del club a Riu Ebre · 17 de diciembre de 2026
 
 - Las [vistas 910 a 927](COMERCIOS.md#montornés-y-riu-ebre) completan la revisión gráfica de los dos últimos destinos del directorio. La [ruta de Montornés](README.md#entre-ample-y-riu-ebre) añade 18 vistas de montaña y siete de casas. La guía reúne 1.306 destinos.

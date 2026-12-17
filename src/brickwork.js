@@ -51,10 +51,11 @@ export function brickwork(view,origin,color=0xffffff){
      pieces.push(g.rotateY(p[2]-origin[2]).translate(u,y0-datum,v))
    }
  }
- function finish(){
+ function finish(target=view.scene){
+   if(!pieces.length)return
    const mesh=new T.Mesh(mergeGeometries(pieces),facing(view.scene,color))
    mesh.position.set(origin[0],datum,origin[1]);mesh.rotation.y=origin[2]
-   mesh.receiveShadow=mesh.castShadow=true;view.scene.add(mesh)
+   mesh.receiveShadow=mesh.castShadow=true;target.add(mesh)
  }
  return {at,finish}
 }

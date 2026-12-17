@@ -1,4 +1,5 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {patioView} from './patioView.js'
 import {gardenView} from './gardenView.js'
 import {clubGarden} from './evening.js'
 import {storefrontView} from './shopPaths.js'
@@ -14,7 +15,7 @@ import * as T from 'three'
 import {Batch,box,tube,ball,Surface} from './art.js'
 import {dist,random,collides,segment} from './geo.js'
 import {SIZE} from './stream.js'
-export const green={airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
+export const green={verge:'#bfae8a',airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 const detailed=(x,z)=>inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||inTorreon(x,z)||core(x,z)||x< -5280&&onSummit(x,z)||z>396&&z<1045&&x>-212&&x<-118||z<150&&z>-1670&&x>-76&&x<10
 // The survey marks the whole seasonal channel as water. Keep its exact
@@ -32,10 +33,10 @@ function terrainFog(shader){
    gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
  `)
 }
-export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
+export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene){
  const trees=woodland(terrainFog,props)
- const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports}=map.street||map.inland||{}
- const manual=(x,z)=>town?.naves?.reserved(x,z)||town?.ocio?.reserved(x,z)||town?.parque?.reserved(x,z)||town?.montornes?.reserved(x,z)||town?.miradores?.reserved(x,z)||town?.sala?.reserved(x,z)||town?.kart?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,hotels,sports}=map.street||map.inland||{}
+ const manual=(x,z)=>patios?.reserved(x,z,.64)||town?.naves?.reserved(x,z)||town?.ocio?.reserved(x,z)||town?.parque?.reserved(x,z)||town?.montornes?.reserved(x,z)||town?.miradores?.reserved(x,z)||town?.sala?.reserved(x,z)||town?.kart?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -50,7 +51,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(let i=Math.max(-36,Math.floor((x1-padding)/SIZE));i<=Math.min(17,Math.floor((x2+padding)/SIZE));i++)
   for(let j=Math.max(-24,Math.floor((z1-padding)/SIZE));j<=Math.min(45,Math.floor((z2+padding)/SIZE));j++)callback(get(i,j),x1,x2,z1,z2)
  }
- for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[]),...(rail?.fields||[]),...(town?.kart?.fields||[]),...(town?.sala?.fields||[]),...(town?.parque?.fields||[]),...(town?.montornes?.fields||[]),...(town?.miradores?.fields||[])])if(green[k]&&!(k==='playground'&&castello?.reserved(...p[0])))cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k:p===town?.kart?.yard?'lawn':k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
+ for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[]),...(rail?.fields||[]),...(patios?.fields||[]),...(town?.kart?.fields||[]),...(town?.sala?.fields||[]),...(town?.parque?.fields||[]),...(town?.montornes?.fields||[]),...(town?.miradores?.fields||[])])if(green[k]&&!(k==='playground'&&castello?.reserved(...p[0])))cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k:p===town?.kart?.yard?'lawn':k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)
  for(const r of map.roads)for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],w=r.w/2
@@ -67,6 +68,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
+ for(const q of patios?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of gardens?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of crowns)at(...q).crowns.push(q)
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
@@ -244,7 +246,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
-  for(const plot of cell.plots)gardenView(plot,b,foliage,props,height,poolAt,forest)
+  for(const plot of cell.plots)if(!plot.courts)gardenView(plot,b,foliage,props,height,poolAt,forest)
+  if(cell.plots.length)patioView(cell.plots.filter(t=>t.courts),root,scene||props,b,foliage,props,height,poolAt,solid,forest)
   forest.flush()
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{

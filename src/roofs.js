@@ -118,9 +118,10 @@ export function covering(surface,block,preferred,fallback,far){
  const {p,holes=[],h,base,overhang,roofRecord=0}=block
  const top=h+base,frame=roofFrame(p),rings=[p,...holes]
  const key=overhang?0:roofRecord
- const {gable,ridges,hip:corners}=block.hotel||{}
+ const design=block.cover||block.hotel
+ const {gable,ridges,hip:corners}=design||{}
  const hip=!ridges&&!corners&&!!(key&134217728)&&p.length===4&&!holes.length
- const shade=preferred??roofPalette[key&31]??fallback
+ const shade=block.cover?.roof??preferred??roofPalette[key&31]??fallback
  const uv=far?null:photo(frame,key,shade,hip||!!gable||!!ridges||!!corners)
  // Earcut returns CCW in XZ. That normal points down in the 3D world,
  // which pushes the shadow query inside the roof even with DoubleSide.
@@ -147,7 +148,7 @@ export function covering(surface,block,preferred,fallback,far){
    const outline=corners.map(i=>p[i])
    pitched(outline,roofFrame(outline),top,tri)
  }
- if(ridges)for(const ridge of ridges)gabled(surface,p,top,tri,{...block.hotel,gable:ridge},far)
+ if(ridges)for(const ridge of ridges)gabled(surface,p,top,tri,{...design,gable:ridge},far)
  if(block.hotel?.serviceRoof)serviceRoof(surface,block.hotel.serviceRoof,top,far)
  if(key&&h>11&&frame.d>4.5&&frame.w*frame.d>=78)ledge(surface,p,top,far)
  const stair=key>>>28

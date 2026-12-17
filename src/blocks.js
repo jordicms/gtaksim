@@ -1,5 +1,6 @@
 import {oriel,openBays} from './oriels.js'
 import {distantShutters,homeBand} from './rowHomes.js'
+import {patioStack} from './patioTrim.js'
 import {gardenBands} from './sideWalls.js'
 import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
@@ -103,7 +104,8 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels} of group){
+ for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover} of group){
+   if(cover?.ridges)patioStack(writer,{p,h,base,cover})
    if(overhang&&hotel?.parapet)projectedRails(writer,p,base,h,levels,hotel.parapet)
    if((overhang||civic)&&!fronts)continue
    const band=h>34?apartmentBand(...p[0]):undefined
@@ -176,6 +178,8 @@ export function recipe(group,cx,cz,height,edge,survey){
    if(b.roofRecord)block.roofRecord=b.roofRecord
    const family=survey?.finishes?.get(b)
    if(family)block.family=family
+   const cover=survey?.covers?.get(b)
+   if(cover)block.cover=cover
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
@@ -273,7 +277,7 @@ export function skyline({group,seed}){
    }
    const cap=roof[Math.floor(r()*roof.length)]
    if(block.fronts)for(const [i,face] of Object.entries(block.fronts)){
-     if(face.style==='side'&&face.module.balcony)gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
+     if(face.style==='side'&&(face.module.balcony||face.module.loggia!=null))gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
    }
    if(hotel?.masia)openBays(far,block,true)
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)

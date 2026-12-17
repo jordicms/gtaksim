@@ -4,6 +4,35 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ hileras:{title:"Patios e hileras",views:[
+  ["las-casas-de-cremaller","El jardín ocupa el espacio entre las casas blancas y la tapia de Cremaller."],
+  ["celosia-en-diagonal","Las diagonales se alternan alrededor del portillo de hierro y su farol."],
+  ["los-olivos-de-cremaller","Dos porches con distinta carpintería debajo de la misma línea de aleros."],
+  ["junto-al-passeig","Los portones de lamas y los setos acompañan la bajada hasta el Passeig."],
+  ["los-toldos-de-sarasate","Los toldos bajo teja roja se prolongan a lo largo de Pablo Sarasate."],
+  ["la-puerta-de-madera","La celosía curva remata el bloque gris. Dos hojas de madera entre los pilares."],
+  ["teja-y-persianas","Desde el final de la calle se distinguen los perfiles de las chimeneas."],
+  ["el-muro-de-sarasate","La tapia pasa de bloque a ladrillo alrededor de los huecos para los coches."],
+  ["las-parejas-de-delibes","En Miguel Delibes los huecos de los balcones se reflejan a ambos lados de la medianera."],
+  ["el-toldo-granate","El toldo de rayas finas se despliega entre la reja y el balcón de peto blanco."],
+  ["balaustres-blancos","Las lamas de la cancela y los balaustres dejan entrever el jardín."],
+  ["los-jardines-de-delibes","Los árboles separan los grupos de dos chalés."],
+  ["los-pisos-de-isla-del-hierro","Los anexos que forman la parte inferior del bloque se tiñen como las plantas altas."],
+  ["un-paseo-por-sanchis-guarner","Las ventanas de la hilera de Sanchis Guarner conservan la proporción entre las dos plantas."],
+  ["las-persianas-de-machado","En Antonio Machado se alternan contraventanas de madera y cristaleras bajo el porche."],
+  ["la-otra-hilera-de-turina","Al otro lado de Pablo Sarasate hay una segunda hilera de viviendas."],
+  ["los-porches-de-farja","Las persianas cambian de posición sin alterar la altura de los dinteles."],
+  ["balcones-entre-los-pinos","En la avenida de Barcelona los balcones se leen entre los edificios altos."],
+  ["las-casas-de-doctor-fleming","Los huecos de las viviendas de Doctor Fleming se agrupan detrás del seto."],
+  ["un-coche-en-sarasate","El Cala rojo se puede conducir. Enfrente siguen los toldos y las tapias de Sarasate."],
+  ["frente-a-los-balcones","Junto a Delibes se puede subir al coche blanco y recorrer la hilera completa."],
+  ["las-casas-de-cremaller","La celosía de Cremaller en Eco.",true],
+  ["los-toldos-de-sarasate","Portones, bloque gris y teja en Eco.",true],
+  ["el-toldo-granate","El balcón blanco y el toldo de Delibes en Eco.",true],
+  ["los-pisos-de-isla-del-hierro","Tres alturas hacia Isla del Hierro en Eco.",true],
+  ["balcones-entre-los-pinos","Las terrazas por encima de la tapia en Eco.",true],
+  ["un-coche-en-sarasate","Un coche prestado junto a la hilera en Eco.",true]
+ ]},
  pinaralto:{title:"Montornés",views:[
   ["la-cuesta-de-las-perdices","El paso de peatones y la línea amarilla de Costa de les Perdius bordean el jardín."],
   ["las-dos-entradas-del-club","La escalinata y la rampa dan acceso al mismo edificio."],

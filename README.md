@@ -72,7 +72,7 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 ### Casas y manzanas
 
-En **Viajes → Casas** hay 34 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+En **Viajes → Casas** hay 55 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
 
 El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **1.995 fachadas de 327 calles**. Entre ellas hay 194 fachadas en 64 hileras y parejas. Aparte, en Salines hay 25 frentes de vivienda con un módulo específico. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
 
@@ -82,7 +82,7 @@ El mismo criterio se aplica a los patios. Hay **5.607 paredes laterales o traser
 
 Hay también **2.942 anexos** que comparten pared con la vivienda, entre ellos porches y salientes estrechos. Los 4.396 paños visibles de estos anexos se ajustan por separado y conservan la carpintería y el acabado del bloque principal. Las cifras cuentan piezas del mapa y una casa puede incluir varias. Los alzados generados de esta forma son aproximaciones.
 
-Las diez vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
+Las diecinueve vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
 
 | Vista de calle | Qué se repite |
 |---|---|
@@ -96,8 +96,23 @@ Las diez vistas de noviembre de 2024 de Google Street View sirvieron de referenc
 | [Quevedo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0401158,0.0442819&heading=53&pitch=0&fov=90) | Setos altos, teja y balaustradas claras. |
 | [Leopoldo Querol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052893,0.0624835&heading=140&pitch=0&fov=90) | Balcones sobre zócalos de varios tonos y barandillas metálicas. |
 | [Ferrocarril](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0419036,0.0463783&heading=173&pitch=0&fov=90) | Dos volúmenes ocres, marcos claros y muro con portón oscuro. |
+| [Cremaller · patios largos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0495742,0.0603543&heading=316&pitch=-4&fov=88) | Portillos de hierro, pilastras blancas y dos viviendas con porches distintos. |
+| [Cremaller · celosías](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0495742,0.0603543&heading=4.2&pitch=-2.65&fov=88) | Piezas diagonales sobre zócalo tostado, seto y portón de lamas blancas. |
+| [Cremaller · jardín](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0495742,0.0603543&heading=276.73&pitch=-2.65&fov=88) | Olivo, enredadera con flores y porche acristalado bajo teja envejecida. |
+| [Pablo Sarasate · frente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0214705,0.0359861&heading=45&pitch=-4&fov=88) | Puerta color madera, bloque gris y celosía curva delante de persianas ocres. |
+| [Pablo Sarasate · aleros](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0214705,0.0359861&heading=354.96&pitch=-3.44&fov=88) | Continuidad de teja roja y toldos de franjas con jardineras de separación. |
+| [Pablo Sarasate · cierres](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0214705,0.0359861&heading=84.37&pitch=-3.44&fov=88) | Cambios de bloque a ladrillo, portón gris y olivo entre tapias. |
+| [Miguel Delibes · accesos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=59&pitch=-4&fov=88) | Lamas de madera, postes de ladrillo, remate de bola y balaustres blancos. |
+| [Miguel Delibes · balcón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=93.26&pitch=6.65&fov=88) | Ventanas enrejadas, balcón con peto ciego, marquesina de teja y toldo rayado. |
+| [Miguel Delibes · pérgola](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=20.74&pitch=6.65&fov=88) | Contraventanas color madera, dos alturas blancas, pérgola y muro vegetal. |
 
 Al modificar la cartografía o los locales, `npm run comercios` actualiza también `data/familias.json`. Para repetir solo el emparejamiento, ejecuta `npm run familias` y vuelve a compilar. El cálculo se hace fuera del juego. Las piezas cercanas se generan por sector y desaparecen al alejarse. En la malla lejana se conservan el relieve de los balcones y el ritmo de ventanas de cada planta. Las barandillas finas, los toldos y las jardineras se dibujan al acercarse.
+
+Las **42 casas** de [Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller), [Pablo Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) y [Miguel Delibes](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) se reparten entre tres conjuntos de 14, 16 y 12 viviendas. Fíjate en las celosías diagonales del primero, las piezas curvas sobre bloques grises del segundo y los balaustres blancos del tercero. Las cubiertas se ajustan a cada casa. El color de las persianas, los toldos y las plantas varía entre vecinos.
+
+Hay diez coches que puedes conducir junto a los dos últimos conjuntos. Abre [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) o [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones). Toca el coche o pulsa **E** para subir. Detente y abre el garaje con **L** si quieres volver al tuyo.
+
+**Brisa-Hileras.html** compara 21 vistas en Alta y seis en Eco. Incluye los tres tramos y ejemplos de otras calles donde se han elegido las piezas por dimensiones. Para regenerar la galería, añade las 21 cámaras a una copia de `adeb5f0` y compílala. Con la versión nueva, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/hileras Brisa-Hileras.html hileras`.
 
 **Brisa-Manzanas.html** permite comparar doce vistas a pie en Alta y cuatro en Eco. Para regenerarlas, añade las doce cámaras a una copia de `b57c096` y compílala. Con la versión nueva, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Manzanas.html manzanas`.
 
@@ -643,7 +658,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.306 destinos**. En **Todos** aparecen las 677 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.327 destinos**. En **Todos** aparecen las 698 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1121,6 +1136,27 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [El chalé blanco](https://jordicms.github.io/gtaksim/index.html?vista=el-chale-blanco) | A pie · El cuerpo central del siete se eleva por encima de la azotea |
 | ↗ | [Teja sobre ladrillo](https://jordicms.github.io/gtaksim/index.html?vista=teja-sobre-ladrillo) | A pie · El tejadillo bajo y la puerta oscura del nueve |
 | ↗ | [El pinar de Riu Ebre](https://jordicms.github.io/gtaksim/index.html?vista=el-pinar-de-riu-ebre) | A pie · El claro que se abre al final de la hilera de casas |
+| ↗ | [Las casas de Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller) | A pie · Dos hileras de siete viviendas con el jardín entre el porche y la calle |
+| ↗ | [Celosía en diagonal](https://jordicms.github.io/gtaksim/index.html?vista=celosia-en-diagonal) | A pie · Los bloques de la tapia cambian de orientación junto a los portillos de hierro |
+| ↗ | [Los olivos de Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=los-olivos-de-cremaller) | A pie · Dos copas por encima de los setos y una trepadora violeta junto a la puerta |
+| ↗ | [Junto al Passeig](https://jordicms.github.io/gtaksim/index.html?vista=junto-al-passeig) | A pie · Desde la salida peatonal se ven los aleros de la segunda hilera |
+| ↗ | [Los toldos de Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) | A pie · La teja corre sobre los toldos de rayas de Pablo Sarasate |
+| ↗ | [La puerta de madera](https://jordicms.github.io/gtaksim/index.html?vista=la-puerta-de-madera) | A pie · El portón de dos hojas y la celosía curva de Pablo Sarasate |
+| ↗ | [Teja y persianas](https://jordicms.github.io/gtaksim/index.html?vista=teja-y-persianas) | A pie · La misma hilera vista desde la esquina de la calle sin salida |
+| ↗ | [El muro de Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=el-muro-de-sarasate) | A pie · Los cambios de ladrillo, bloque y listones a la altura de la acera |
+| ↗ | [Las parejas de Delibes](https://jordicms.github.io/gtaksim/index.html?vista=las-parejas-de-delibes) | A pie · Seis pares de casas en Miguel Delibes con balcones a uno y otro lado |
+| ↗ | [El toldo granate](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) | A pie · Una marquesina de teja y la reja clara del piso de arriba en Miguel Delibes |
+| ↗ | [Balaustres blancos](https://jordicms.github.io/gtaksim/index.html?vista=balaustres-blancos) | A pie · Pilares de ladrillo entre la barandilla y las puertas de lamas de Miguel Delibes |
+| ↗ | [Los jardines de Delibes](https://jordicms.github.io/gtaksim/index.html?vista=los-jardines-de-delibes) | A pie · Mirando hacia los olivos y los setos del otro extremo de la calle |
+| ↗ | [Los pisos de Isla del Hierro](https://jordicms.github.io/gtaksim/index.html?vista=los-pisos-de-isla-del-hierro) | A pie · Los salientes escalonados delante del bloque de tres plantas |
+| ↗ | [Un paseo por Sanchis Guarner](https://jordicms.github.io/gtaksim/index.html?vista=un-paseo-por-sanchis-guarner) | A pie · Los dos pisos de cada vivienda asoman por encima de la franja verde |
+| ↗ | [Las persianas de Machado](https://jordicms.github.io/gtaksim/index.html?vista=las-persianas-de-machado) | A pie · Las ventanas de madera sobre los porches de Antonio Machado |
+| ↗ | [La otra hilera de Turina](https://jordicms.github.io/gtaksim/index.html?vista=la-otra-hilera-de-turina) | A pie · La calle de Joaquim Turina, al otro lado de las casas de Pablo Sarasate |
+| ↗ | [Los porches de Farja](https://jordicms.github.io/gtaksim/index.html?vista=los-porches-de-farja) | A pie · Varias alturas de persiana entre los huecos de los chalés de Farja |
+| ↗ | [Balcones entre los pinos](https://jordicms.github.io/gtaksim/index.html?vista=balcones-entre-los-pinos) | A pie · Las barandillas de las viviendas entre las torres de la avenida de Barcelona |
+| ↗ | [Las casas de Doctor Fleming](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-doctor-fleming) | A pie · La hilera en dos alturas por encima del seto junto a la calle |
+| ↗ | [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) | A pie · Toca el coche estacionado frente a las casas de Pablo Sarasate o pulsa E para subir |
+| ↗ | [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones) | A pie · Sube al coche del descampado de Miguel Delibes y pasa junto a las seis parejas de casas |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
