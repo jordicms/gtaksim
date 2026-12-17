@@ -1,5 +1,6 @@
 import {oriel,openBays} from './oriels.js'
-import {distantShutters} from './rowHomes.js'
+import {distantShutters,homeBand} from './rowHomes.js'
+import {gardenBands} from './sideWalls.js'
 import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
@@ -74,6 +75,7 @@ export function shell({group,seed}){
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
      if(front){
        cladding(town,front,a,b,bottom,front.lintel,tops,shops)
+       if(front.style==='side')gardenBands(tops,front,a,b,false)
        if(front.lintel<top)outside(tops,at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
      }
      else if(span)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,span[1]/2,block.levels,band*courses,span[0]/2)
@@ -198,14 +200,14 @@ export function recipe(group,cx,cz,height,edge,survey){
      block.fronts={}
      for(const [i,face] of Object.entries(fronts)){
        const a=p[i],end=p[(Number(i)+1)%p.length]
-       const f=measureFront(face,a,end,b.levels,arcade||upper||hotel?.plinth||hotel?.datum?()=>base+(hotel?.plinth||0)+.08:height)
+       const fixed=face.style==='side'||arcade||upper||hotel?.plinth||hotel?.datum
+       const f=measureFront(face,a,end,b.levels,fixed?()=>base+(hotel?.plinth||0)+.08:height)
        block.fronts[i]=f
-       if(f.module){
+       if(f.module&&(f.style!=='side'||!block.home)){
          // Continue the same finish around the sides at every distance.
-         const band=f.module.type==='salines'?11:f.module.type?4:f.module.terracotta?8:f.house==='brick'?11:f.module.light?4:9
-         block.home={tint:f.tint,band}
+         block.home=block.family??{tint:f.tint,band:homeBand(f)}
        }
-       if(f.style==='school')continue
+       if(f.style==='school'||f.style==='side')continue
        // A first vertex at the downhill end of a long parcel can put the
        // opposing door under the roof. Raise the datum for the whole volume.
        const step=Math.max(0,...(f.sills||[]).map(y=>y-f.bottom),...(f.stores||[]).map(s=>s.ground-f.bottom))
@@ -216,6 +218,11 @@ export function recipe(group,cx,cz,height,edge,survey){
      if(shed)block.h=Math.max(h,workshops[shed.id])
      const roof=block.base+block.h
      for(const [i,f] of Object.entries(block.fronts)){
+       if(f.style==='side'){
+         f.bottom=block.base
+         f.lintel=roof
+         continue
+       }
        f.lintel=f.style==='school'?Math.max(roof,f.bottom+(p[i][0]===-1443.5?6.35:3.3)):
          shed?roof:Math.min(roof,f.bottom+(hotel?.floorHeight??3.72)*b.levels)
      }
@@ -265,6 +272,9 @@ export function skyline({group,seed}){
      outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]
+   if(block.fronts)for(const [i,face] of Object.entries(block.fronts)){
+     if(face.style==='side'&&face.module.balcony)gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
+   }
    if(hotel?.masia)openBays(far,block,true)
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)
  }

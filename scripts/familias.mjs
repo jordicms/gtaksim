@@ -4,6 +4,10 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {buildingIndex,dist,segment,elevation} from '../src/geo.js'
 import {salinesHomes} from '../src/salines.js'
+import {fraresHomes} from '../src/fraresHomes.js'
+import {gualHomes} from '../src/gualHomes.js'
+import {annexes} from './anexos.mjs'
+import {gardenPlans} from './laterales.mjs'
 import {retailBlocks} from '../src/shops.js'
 import {roofFrame,worldPoint,planSignature} from '../src/roofPlan.js'
 import {poolIndex} from '../src/pools.js'
@@ -24,10 +28,10 @@ import {edgeMark} from '../src/rowHomes.js'
 const roads=new Set(['residential','living_street','unclassified','pedestrian','secondary','tertiary'])
 const cell=x=>Math.floor(x/48)
 const key=(x,z)=>cell(x)*10000+cell(z)
-function streets(list){
+function streets(list,all=false){
  const grid=new Map()
  for(const r of list){
-   if(!r.name||r.name==='Benicàssim'||!roads.has(r.kind))continue
+   if(all?r.walk||!r.w:!r.name||r.name==='Benicàssim'||!roads.has(r.kind))continue
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i],l=dist(a,b)
      if(l<.3)continue
@@ -179,7 +183,7 @@ function closest(group,refs){
  for(const ref of refs){
    if(Math.abs(a.height-ref.height)>.59||!group.every(q=>ratio(ref.width,q.w)>.81&&q.w/ref.bays>=2.21&&q.w/ref.bays<4.77))continue
    const d=Math.hypot(a.x-ref.x,a.z-ref.z)
-   const fit=Math.abs(Math.log(ref.width/w))*4+Math.log1p(d/48)*.148-(a.road.id===ref.way ? .218 : 0)
+   const fit=Math.abs(Math.log(ref.width/w))*4+Math.log1p(d/48)*.148-(a.road?.id===ref.way ? .218 : 0)
    if(fit<score){score=fit;best=ref}
  }
  return best
@@ -192,14 +196,14 @@ function outline(b,bi,record){
  if(levels<2||p.length<4||p.length>26)return
  const frame=roofFrame(p),[x,z]=worldPoint(frame,frame.w/2,frame.d/2)
  const w=Math.min(frame.w,frame.d),d=Math.max(frame.w,frame.d)
- if(w<4.2||d<6.45||d>52||w*d>1450)return
+ if(w<4.02||d<5.92||d>52||w*d>1450)return
  let area=0
  for(let i=0;i<p.length;i++){
    const a=p[i],b=p[(i+1)%p.length]
    area+=a[0]*b[1]-a[1]*b[0]
  }
  area=Math.abs(area)/2
- if(area<38||area<.647*w*d)return
+ if(area<30||area<.647*w*d)return
  // Long axis, invariant to a reversed ring or a different start vertex.
  const [dx,dz]=frame.w>=frame.d?[frame.x,frame.z]:[-frame.z,frame.x]
  return {x,z,dx,dz,w,d,area,levels,bi,hip:!!(record&134217728),mark:edgeMark(b,0)}
@@ -286,6 +290,8 @@ function encode({ref,row},buildings,pool){
 export function collections(map,survey){
  const roof=survey?.signature===planSignature(map.buildings)?survey.rows:[]
  const {fronts,buildings}=retailBlocks(map)
+ fraresHomes(buildings,fronts)
+ gualHomes(buildings,fronts)
  salinesHomes(buildings,fronts)
  const refs=models(fronts,buildings)
  const street=streets(map.roads),solid=buildingIndex(buildings),height=elevation(map)
@@ -293,10 +299,11 @@ export function collections(map,survey){
  // porch or stairwell. Keep it with the original building.
  const high=new Map()
  for(const b of buildings)for(const p of b.p)high.set(p.join(','),Math.max(high.get(p.join(','))||0,b.levels))
- const choices=[],other=[]
+ const choices=[],other=[],unmarked=[]
  for(let i=0;i<map.buildings.length;i++){
    const b=buildings[i],faces=fronts.get(b)
    if(fixed(b,faces))continue
+   if(!faces&&b.levels<=3)unmarked.push(i)
    if(b.p.some(v=>high.get(v.join(','))>b.levels+(b.levels===1?0:1)))continue
    const q=refs.has(b.levels)&&eligible(b,i,faces,street,solid,height)
    if(q&&closest([q],refs.get(q.levels)))choices.push(q)
@@ -312,10 +319,14 @@ export function collections(map,survey){
    else for(const q of row)series.push({ref:closest([q],refs.get(q.levels)),row:[q]})
  }
  const pool=poolIndex(map),plans={rows:series.map(group=>encode(group,buildings,pool)),pairs:twins(other,street)}
+ const courtyards=[...choices.filter(q=>!q.centre),...other].map(q=>q.bi)
+ const index={buildings,refs,street:streets(map.roads,true),solid,height,pool,closest,upper:buildingIndex(buildings.filter(b=>b.levels>=2))}
+ plans.sides=gardenPlans(courtyards,plans,index)
+ plans.wings=annexes(unmarked,plans,index)
  return {series,plans}
 }
 const compact=list=>'[\n'+list.map(row=>'  '+JSON.stringify(row)).join(',\n')+'\n]'
-export const serial=({rows,pairs})=>'{"rows":'+compact(rows)+',\n"pairs":'+compact(pairs)+'}\n'
+export const serial=({rows,pairs,sides,wings})=>'{"rows":'+compact(rows)+',\n"pairs":'+compact(pairs)+',\n"sides":'+compact(sides)+',\n"wings":'+compact(wings)+'}\n'
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -325,4 +336,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const count=groups.reduce((n,t)=>n+t.row.length,0)
  console.log(series.length-groups.length+count+' fachadas · '+count+' en '+groups.length+' grupos · '+new Set(series.map(t=>t.row[0].road.name)).size+' calles')
  console.log(plans.pairs.flat().length+' volúmenes en '+plans.pairs.length+' familias de planta similar')
+ const returns=plans.sides.flatMap(r=>r[4])
+ console.log(returns.length+' laterales y traseras · '+new Set(returns.map(a=>a[0])).size+' edificios · '+plans.sides.length+' modelos')
+ console.log(plans.wings.length+' anexos · '+plans.wings.reduce((n,r)=>n+r[3].length,0)+' paredes')
 }

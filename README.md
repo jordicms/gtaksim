@@ -76,7 +76,11 @@ En **Viajes → Casas** hay 34 paradas. En **El uno y el tres** verás dos de la
 
 El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **1.995 fachadas de 327 calles**. Entre ellas hay 194 fachadas en 64 hileras y parejas. Aparte, en Salines hay 25 frentes de vivienda con un módulo específico. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
 
-Otros **736 edificios en 253 grupos** comparten únicamente acabado y color. Para estos casos se compara la planta completa, incluso si hay otra fila de casas entre la vivienda y la calle. Las dos cifras cuentan volúmenes del mapa. No equivalen a viviendas visitadas. Los elementos con nombre, las placas de calle, los comercios, los lugares singulares y el garaje de Ferrocarril quedan fuera del repertorio.
+Otros **953 volúmenes en 307 grupos** comparten material y color según la forma de la planta, aunque detrás de la primera hilera apenas se vean desde la calle. Los nombres, las placas, los comercios, los edificios singulares y el garaje de Ferrocarril quedan fuera del repertorio.
+
+El mismo criterio se aplica a los patios. Hay **5.607 paredes laterales o traseras en 3.242 edificios**. De ellos, 1.097 ya tenían un portal, 784 forman parte de los grupos de planta similar y 1.361 reciben estas piezas por primera vez. Las ventanas proceden de 188 modelos del juego, elegidos según la altura, la anchura disponible y el número de plantas. Las medianeras quedan libres. Si un porche tapa la planta baja, se mantienen las ventanas del piso de arriba.
+
+Hay también **2.942 anexos** que comparten pared con la vivienda, entre ellos porches y salientes estrechos. Los 4.396 paños visibles de estos anexos se ajustan por separado y conservan la carpintería y el acabado del bloque principal. Las cifras cuentan piezas del mapa y una casa puede incluir varias. Los alzados generados de esta forma son aproximaciones.
 
 Las diez vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
 
@@ -93,7 +97,7 @@ Las diez vistas de noviembre de 2024 de Google Street View sirvieron de referenc
 | [Leopoldo Querol](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.052893,0.0624835&heading=140&pitch=0&fov=90) | Balcones sobre zócalos de varios tonos y barandillas metálicas. |
 | [Ferrocarril](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0419036,0.0463783&heading=173&pitch=0&fov=90) | Dos volúmenes ocres, marcos claros y muro con portón oscuro. |
 
-Al modificar la cartografía o los locales, `npm run comercios` actualiza también `data/familias.json`. Para repetir solo el emparejamiento, ejecuta `npm run familias` y vuelve a compilar. El cálculo se hace fuera del juego. Las piezas cercanas se generan por sector y desaparecen al alejarse. La malla lejana conserva el número de triángulos anterior.
+Al modificar la cartografía o los locales, `npm run comercios` actualiza también `data/familias.json`. Para repetir solo el emparejamiento, ejecuta `npm run familias` y vuelve a compilar. El cálculo se hace fuera del juego. Las piezas cercanas se generan por sector y desaparecen al alejarse. En la malla lejana se conservan el relieve de los balcones y el ritmo de ventanas de cada planta. Las barandillas finas, los toldos y las jardineras se dibujan al acercarse.
 
 **Brisa-Manzanas.html** permite comparar doce vistas a pie en Alta y cuatro en Eco. Para regenerarlas, añade las doce cámaras a una copia de `b57c096` y compílala. Con la versión nueva, ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html node scripts/comparar.mjs capturas Brisa-Manzanas.html manzanas`.
 

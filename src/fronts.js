@@ -220,6 +220,14 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      if(floor&&front.module)id=homeTile(front,j,floor)??id
      const start=surface.uv.length
      const startY=floor?y:front.sills?.[j]??y
+     if(id===-1){
+       // A low garage meets this bay. Sample just the plaster, with
+       // the same derivative and tint as the unblocked windows.
+       const [x,z,,d]=wallTile(34)
+       surface.quad(point(j/bays,startY),point((j+1)/bays,startY),point((j+1)/bays,h),point(j/bays,h),tint)
+       uv(start,x,z,16,d,3.2)
+       continue
+     }
      if(!floor&&plinth&&front.sills){
        const low=bottom-3
        plinth.quad(point(j/bays,low),point((j+1)/bays,low),point((j+1)/bays,startY),point(j/bays,startY),'#d0bfa3')

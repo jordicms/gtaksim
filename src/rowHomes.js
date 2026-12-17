@@ -1,4 +1,5 @@
 import {skinStyle} from './housing.js'
+import {sideTile,sideTrim} from './sideWalls.js'
 
 // Reject stale indices when new cadastral footprints have been imported.
 export function edgeMark({p,levels},i){
@@ -30,7 +31,7 @@ export function residentialFronts(buildings,known,plans){
    const b=buildings[series[0][0]]
    if(!b||series.some(([i,mark])=>!buildings[i]||known.has(buildings[i])||edgeMark(buildings[i],0)!==mark))continue
    const seed=series[0][1]
-   const finish={band:skinStyle(b.p[0],b.h,b.p[0][0]>-240),tint:repeat(pairedFinish,seed)}
+   const finish={seed,band:skinStyle(b.p[0],b.h,b.p[0][0]>-240),tint:repeat(pairedFinish,seed)}
    for(const [i] of series)result.finishes.set(buildings[i],finish)
  }
  for(const [bi,edge,sourceMark,bays,run,site] of plans.rows){
@@ -61,13 +62,71 @@ export function residentialFronts(buildings,known,plans){
      result.set(b,{...existing,[i]:face})
    }
  }
+ sideWalls(result,buildings,known,plans.sides||[])
+ joinWings(result,buildings,known,plans.wings||[])
  return result
+}
+
+// The same survey can supply residential windows and the rhythm of
+// each storey without transferring a business or an entrance.
+function sideWalls(result,buildings,known,sides){
+ for(const [bi,edge,stamp,bays,run] of sides){
+   const source=buildings[bi],sample=known.get(source)?.[edge]
+   if(!sample?.house||!sample.stores?.length||edgeMark(source,edge)!==stamp)continue
+   for(const [i,j,mark,reach,blocked=0] of run){
+     const b=buildings[i]
+     if(!b||b.levels!==source.levels||known.has(b)||edgeMark(b,j)!==mark)continue
+     const existing=result.get(b)
+     if(existing?.[j])continue
+     const front=existing&&Object.values(existing)[0],finish=result.finishes.get(b)
+     const house=front?.house??sample.house,tint=front?front.tint:finish?.tint??sample.tint
+     const trim=(front?.module.trim??finish?.seed??mark)%4
+     const timber=trim===0||!finish&&(house==='classic'||house==='rose')
+     const balcony=Math.abs(reach)>60&&bays>1&&trim!==3
+     const module={bays,entry:-1,gate:-1,trim,timber,balcony,blocked}
+     const face={style:'side',kind:'dwelling',side:Math.sign(reach),reach:Math.abs(reach)*.01,
+        seed:mark,tint,house,module}
+     result.set(b,{...existing,[j]:face})
+   }
+ }
+}
+
+export function homeBand({module:m,house}){
+ return m.band??(m.type==='salines'?11:m.type?4:m.terracotta?8:house==='brick'?11:m.light?4:9)
+}
+
+// A small extension sharing an edge can inherit the finish.
+// Donors have already passed the checks above. A porch can follow
+// an upper projection but contributes no address or private detail.
+function joinWings(result,buildings,known,wings){
+ for(const [owner,stamp,index,walls,through,viaStamp] of wings){
+   if(through!=null&&(!buildings[through]||edgeMark(buildings[through],0)!==viaStamp))continue
+   const b=buildings[index],source=buildings[owner]
+   if(!source||edgeMark(source,0)!==stamp||known.has(source)||!b||b.levels>2||result.has(b)||
+      result.finishes.has(b)||walls.some(([j,mark])=>edgeMark(b,j)!==mark))continue
+   const finish=result.finishes.get(source)
+   const list=Object.values(result.get(source)||{})
+   const donor=list.find(f=>f.style==='portal')??list[0]
+   if(!donor&&!finish)continue
+   const trim=(donor?.module.trim??finish.seed)%4
+   const timber=donor?.module.timber??(trim===0||!!donor?.module.terracotta)
+   const tint=donor?.tint??finish?.tint,house=donor?.house??'white'
+   const band=finish?.band??homeBand(donor)
+   const faces={}
+   for(const [i,seed,depth,bays,blocked] of walls){
+     const module={bays,entry:-1,gate:-1,trim,timber,balcony:false,blocked,wing:b.levels,band}
+     faces[i]={style:'side',kind:'dwelling',side:Math.sign(depth),reach:Math.abs(depth)*.01,
+        seed,tint,house,module}
+   }
+   result.set(b,faces)
+ }
 }
 
 // The atlas already has plaster and stone surrounds, balcony doors,
 // timber shutters, iron screens, a garage shutter and a ceramic frieze.
 // Alternate only the fittings, never the number of openings in a run.
 export function homeTile(front,j,floor=0){
+ if(front.style==='side')return sideTile(front,j,floor)
  const {seed,module:{entry,gate,terracotta,trim,type}}=front
  const door=j===entry,open=(seed+floor*3+j)%5
  if(type==='frares')return !floor&&door?39:34+open%2
@@ -124,6 +183,7 @@ const fabric=['#ead7ad','#93b8b2','#ebc5a5','#f0ead4']
 // Reuse the normal facade batch and its distance cut-off. Wide balustrades
 // have a flat panel with a top rail. Narrow ones use individual posts.
 export function homeTrim(slab,front,length,base,h,upper){
+ if(front.style==='side')return sideTrim(slab,front,length,h)
  const {levels,seed,module,reach}=front
  const {light,terracotta,entry,gate,bays,trim}=module
  const iron=light?'#e7e5d6':terracotta?'#3b3b37':screens[trim]

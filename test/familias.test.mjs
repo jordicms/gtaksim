@@ -95,7 +95,7 @@ test('La disposición se refleja por parejas, las persianas varían y se evitan 
    for(let v=.28;v<d-road.w*.5;v+=.62)assert.ok(!pool(x+dx*u+nx*v,z+dz*u+nz*v,1.08))
  }
 })
-test('Los conjuntos interiores solo heredan el acabado, también a distancia',()=>{
+test('Los conjuntos interiores comparten acabado, también a distancia',()=>{
  assert.ok(plans.pairs.length>=215&&fronts.finishes.size>=660)
  assert.equal(fronts.finishes.size,plans.pairs.flat().length)
  for(const group of plans.pairs){
@@ -110,6 +110,188 @@ test('Los conjuntos interiores solo heredan el acabado, también a distancia',()
  assert.deepEqual(shell(spec).skin.color.slice(0,3),skyline(spec).tops.color.slice(0,3))
  assert.deepEqual(skyline(spec).tops.color.slice(0,3),skyline(measured(b,3)).tops.color.slice(0,3))
 })
+test('Los laterales reutilizan huecos por altura y anchura, sin duplicar carteles, portales ni garajes',()=>{
+ const seen=new Set(),homes=new Set()
+ let balconies=0,hidden=0
+ for(const [bi,ei,stamp,bays,run] of plans.sides){
+   const source=buildings[bi],sample=surveyed.get(source)[ei]
+   assert.equal(edgeMark(source,ei),stamp)
+   assert.ok(sample.house&&!sample.nonResidential)
+   const width=dist(source.p[ei],source.p[(ei+1)%source.p.length])
+   for(const [i,j,mark,reach,blocked=0] of run){
+     const key=i+'/'+j,b=buildings[i],f=fronts.get(b)[j]
+     assert.ok(!seen.has(key),key)
+     seen.add(key);homes.add(i)
+     assert.equal(f.style,'side',key)
+     assert.equal(f.module.bays,bays)
+     assert.equal(f.module.blocked,blocked)
+     assert.ok(!surveyed.has(b)&&!f.stores&&f.plate==null&&f.upper==null)
+     assert.equal(f.module.entry,-1)
+     assert.equal(f.module.gate,-1)
+     assert.equal(edgeMark(b,j),mark)
+     assert.equal(f.side,Math.sign(reach))
+     assert.equal(source.levels,b.levels)
+     assert.ok(Math.abs(source.h-b.h)<=.59)
+     const w=dist(b.p[j],b.p[(j+1)%b.p.length])
+     assert.ok(ratio(width,w)>.81&&w/bays>=2.21&&w/bays<4.77)
+     for(let k=0;k<bays;k++){
+       const tile=homeTile(f,k)
+       if(tile===-1)hidden++
+       assert.equal(tile===-1,!!(blocked&(1<<k)))
+       assert.ok(tile===-1||[22,23,30,31,32,33,34,35].includes(tile))
+       assert.ok([22,23,30,31,32,33,34,35,36,37,42,43].includes(homeTile(f,k,1)))
+     }
+     if(f.module.balcony){
+       assert.ok(!blocked&&f.reach>.88&&bays>1)
+       balconies++
+     }
+   }
+ }
+ assert.ok(seen.size>5000&&homes.size>2850&&balconies>1800&&hidden>2300)
+ const [ref,edge,stamp,bays,run]=plans.sides[0]
+ const [i,j,mark,gap]=run[0],target=buildings[i]
+ for(const sides of [[[ref,edge,stamp+1,bays,run]],[[ref,edge,stamp,bays,[[i,j,mark+1,gap]]]]])
+   assert.ok(!residentialFronts(buildings,surveyed,{sides,rows:[],pairs:[]}).has(target))
+})
+
+test('Un volumen bajo oculta solo los huecos de abajo y las medianeras quedan libres',()=>{
+ const solid=buildingIndex(buildings),upper=buildingIndex(buildings.filter(b=>b.levels>=2)),water=poolIndex(map)
+ for(const [,,,,run] of plans.sides)for(const [i,j] of run){
+   const b=buildings[i],a=b.p[j],end=b.p[(j+1)%b.p.length],len=dist(a,end)
+   const {side,module:{bays,balcony,blocked}}=fronts.get(b)[j]
+   const dx=side*(end[0]-a[0])/len,dz=side*(end[1]-a[1])/len
+   const pt=(u,v)=>[(a[0]+end[0])*.5+dx*u-dz*v,(a[1]+end[1])*.5+dz*u+dx*v]
+   for(let k=0;k<bays;k++)for(const shift of [-.32,0,.32]){
+     const x=len*((k+.5+shift)/bays-.5)
+     const wall=pt(x,.117)
+     assert.ok(!upper(...wall,.089),i+'/'+j)
+     if(!(blocked&(1<<k)))assert.ok(!solid(...wall,.089),i+'/'+j)
+     if(balcony){
+       assert.ok(!solid(...pt(x,.664),.179))
+       assert.ok(!water(...pt(x,.751),.083))
+     }
+   }
+ }
+})
+
+test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfiles y balcones al alejarse',()=>{
+ const before=residentialFronts(buildings,surveyed,{rows:plans.rows,pairs:plans.pairs})
+ let railing=0
+ for(const [first,count] of [[18759,14],[7830,16],[8580,12],[9000,9]]){
+   const row=plans.pairs.find(q=>q[0][0]===first)
+   assert.equal(row.length,count)
+   const trims=new Set()
+   for(const [i] of row){
+     const b=buildings[i],spec=measured(b),block=spec.group[0]
+     const original=recipe([b],0,0,height,()=>0,before)
+     assert.equal(block.base,original.group[0].base)
+     assert.equal(block.h,b.h)
+     assert.equal(block.p,b.p)
+     const near=shell(spec),far=skyline(spec).tops
+     assert.ok(near.town.uv.every(u=>u>=0&&u<=1))
+     assert.ok(near.tops.position.every(Number.isFinite)&&far.position.every(Number.isFinite))
+     for(const [edge,face] of Object.entries(block.fronts)){
+       assert.equal(face.bottom,block.base)
+       assert.equal(face.lintel,block.base+b.h)
+       assert.equal(face.tint,block.family.tint)
+       trims.add(face.module.trim)
+       assert.equal(far.uv[edge*12+4],face.bays)
+       assert.equal(far.uv[edge*12+3],b.levels)
+       if(!face.module.balcony)continue
+       const a=b.p[edge],end=b.p[(+edge+1)%b.p.length]
+       const dx=(end[0]-a[0])/dist(a,end),dz=(end[1]-a[1])/dist(a,end)
+       const x=a[0]+dx*.292-dz*face.side*.741,z=a[1]+dz*.292+dx*face.side*.741
+       const corner=({position:p})=>p.some((v,k)=>k%3===0&&Math.hypot(v-x,p[k+2]-z)<.001)
+       assert.ok(corner(far)&&corner(near.tops))
+       railing++
+     }
+     const parts=details(spec)
+     assert.ok(parts.every(Number.isFinite))
+     for(let k=0;k<parts.length;k+=STRIDE)assert.ok(parts[k+5]>0&&parts[k+6]>0&&parts[k+7]>0)
+   }
+   assert.equal(trims.size,1)
+ }
+ assert.ok(railing>0)
+})
+
+
+test('Los porches comparten material con la casa contigua y no se añaden portales a los anexos',()=>{
+ const seen=new Set(),above=buildingIndex(buildings.filter(b=>b.levels>=2)),solid=buildingIndex(buildings),water=poolIndex(map)
+ const joins=(a,b)=>a.p.some((p,i)=>b.p.some((q,j)=>dist(p,b.p[(j+1)%b.p.length])<.001&&dist(a.p[(i+1)%a.p.length],q)<.001))
+ let covered=0,steps=0
+ for(const [owner,stamp,index,walls,through,viaStamp] of plans.wings){
+   const b=buildings[index],source=buildings[owner]
+   assert.ok(!seen.has(index)&&!surveyed.has(b)&&!surveyed.has(source))
+   seen.add(index)
+   assert.equal(edgeMark(source,0),stamp)
+   assert.ok(source.levels>=b.levels&&b.levels<=2)
+   if(through!=null){
+     assert.equal(edgeMark(buildings[through],0),viaStamp)
+     assert.ok(joins(source,buildings[through])&&joins(buildings[through],b))
+     steps++
+   }else assert.ok(joins(source,b))
+   const spec=measured(b),block=spec.group[0],parent=measured(source).group[0]
+   assert.equal(block.p,b.p)
+   assert.equal(block.h,b.h)
+   assert.equal(block.base,height(...b.p[0]))
+   assert.equal(block.home.tint,(parent.home||parent.family).tint)
+   assert.equal(block.home.band,(parent.home||parent.family).band)
+   assert.equal(Object.keys(block.fronts).length,walls.length)
+   for(const [j,mark,reach,bays,blocked] of walls){
+     const f=block.fronts[j],a=b.p[j],end=b.p[(j+1)%b.p.length]
+     assert.equal(edgeMark(b,j),mark)
+     assert.equal(f.module.wing,b.levels)
+     assert.equal(f.style,'side')
+     assert.equal(f.bays,bays)
+     assert.equal(f.module.blocked,blocked)
+     assert.equal(f.module.entry,-1)
+     assert.equal(f.module.gate,-1)
+     assert.ok(!f.plate&&!f.stores&&!f.module.balcony)
+     assert.equal(f.side,Math.sign(reach))
+     const w=dist(a,end),dx=f.side*(end[0]-a[0])/w,dz=f.side*(end[1]-a[1])/w
+     const pt=(u,v)=>[(a[0]+end[0])*.5+dx*u-dz*v,(a[1]+end[1])*.5+dz*u+dx*v]
+     for(let k=0;k<bays;k++){
+       const tile=homeTile(f,k)
+       assert.equal(tile===-1,!!(blocked&(1<<k)))
+       if(tile===-1)covered++
+       for(const shift of [-.32,0,.32]){
+         const x=w*((k+.5+shift)/bays-.5)
+         assert.ok(!above(...pt(x,.117),.089))
+         if(tile!==-1)assert.ok(!solid(...pt(x,.117),.089))
+         if(f.reach>.4&&b.levels===1){
+           assert.ok(!solid(...pt(x,.664),.179))
+           assert.ok(!water(...pt(x,.751),.083))
+         }
+       }
+     }
+   }
+   const parts=details(spec)
+   assert.ok(parts.every(Number.isFinite))
+   for(let j=0;j<parts.length;j+=STRIDE)assert.ok(parts[j+5]>0&&parts[j+6]>0&&parts[j+7]>0)
+ }
+ assert.equal(seen.size,plans.wings.length)
+ assert.ok(covered&&steps)
+ // The two lower bays in front of this split three-storey building
+ // are the porch roof. Both upper windows must remain visible.
+ const [front]=Object.values(measured(buildings[8917]).group[0].fronts)
+ assert.deepEqual([0,1].map(j=>homeTile(front,j)),[-1,-1])
+ assert.ok([0,1].every(j=>homeTile(front,j,1)>0))
+ for(const i of [3150,3152,18761,18762,18800,18801,7875,8603])assert.ok(seen.has(i))
+})
+
+test('Un nuevo vuelo catastral invalida también las coincidencias que pasaban por un saliente',()=>{
+ const [root,stamp,child,walls,through,viaStamp]=plans.wings.find(r=>r[2]===3150)
+ assert.equal(through,3151)
+ assert.equal(root,3160)
+ const pairs=plans.pairs.filter(row=>row.some(([i])=>i===root))
+ const recover=wing=>residentialFronts(buildings,surveyed,{pairs,rows:[],wings:[wing]}).get(buildings[child])
+ assert.ok(recover([root,stamp,child,walls,through,viaStamp]))
+ assert.ok(!recover([root,stamp+1,child,walls,through,viaStamp]))
+ assert.ok(!recover([root,stamp,child,walls,through,viaStamp+1]))
+ const stale=walls.map(([i,stamp,...rest])=>[i,stamp+1,...rest])
+ assert.ok(!recover([root,stamp,child,stale,through,viaStamp]))
+})
+
 test('La primera fila mantiene el color y el mismo número de plantas cerca y lejos',()=>{
  for(const [, , ,bays,run] of checked){
    for(const [i,j] of run){
