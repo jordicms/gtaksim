@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Surface,texture} from './art.js'
+import {pairInstances} from './instances.js'
 import {random} from './geo.js'
 
 // One shared atlas. Each cell is drawn at startup from seeded branch clusters.
@@ -75,40 +76,6 @@ export const species={
  scrub:{model:'Seto',scale:.94,radius:1.13,range:.265}
 }
 
-// Store detailed instances from the front and their low-cost twins from
-// the back. A crossing swaps only two records instead of rebuilding a cell.
-// The two visible prefixes always cover the original tree list exactly once.
-export function pairTrees(records,near,far){
- const size=records.length
- let count=0
- const swap=(attribute,i,j)=>{
-   const a=attribute.array,n=attribute.itemSize
-   for(let k=0;k<n;k++){
-     const x=i*n+k,y=j*n+k,tmp=a[x]
-     a[x]=a[y];a[y]=tmp
-   }
-   attribute.needsUpdate=true
- }
- function move(i,j){
-   if(i===j)return
-   const tmp=records[i];records[i]=records[j];records[j]=tmp
-   for(const attribute of [near[0].instanceMatrix,near[0].instanceColor])swap(attribute,i,j)
-   for(const attribute of [far.instanceMatrix,far.instanceColor])swap(attribute,size-1-i,size-1-j)
- }
- return (x,z,range)=>{
-   for(let i=count-1;i>=0;i--){
-     const tree=records[i]
-     if((x-tree.x)**2+(z-tree.z)**2>(tree.detail*range+7)**2)move(i,--count)
-   }
-   for(let i=count;i<size;i++){
-     const tree=records[i]
-     if((x-tree.x)**2+(z-tree.z)**2<(tree.detail*range)**2)move(i,count++)
-   }
-   for(const m of near)m.count=count
-   far.count=size-count
- }
-}
-
 export function woodland(onCompile,props){
  const mat=new T.MeshLambertMaterial({map:treeAtlas(),alphaTest:.32,side:T.DoubleSide})
  const distanceLimit={value:450}
@@ -172,7 +139,7 @@ export function woodland(onCompile,props){
       crown.instanceMatrix=model.instanceMatrix; crown.instanceColor=model.instanceColor
       near.push(crown)
     }
-    groups.push(pairTrees(trees,near,low))
+    groups.push(pairInstances(trees,near,low))
    }
    let lastX=Infinity,lastZ=Infinity,lastRange=0
    root.userData.updateTrees=(x,z,range,limit)=>{

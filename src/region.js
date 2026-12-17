@@ -1,4 +1,7 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {brickwork} from './brickwork.js'
+import {fenceDetails} from './fenceDetails.js'
+import {setbackView} from './setbackView.js'
 import {patioView} from './patioView.js'
 import {gardenView} from './gardenView.js'
 import {clubGarden} from './evening.js'
@@ -35,7 +38,7 @@ function terrainFog(shader){
 }
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene){
  const trees=woodland(terrainFog,props)
- const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,hotels,sports}=map.street||map.inland||{}
+ const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports}=map.street||map.inland||{}
  const manual=(x,z)=>patios?.reserved(x,z,.64)||town?.naves?.reserved(x,z)||town?.ocio?.reserved(x,z)||town?.parque?.reserved(x,z)||town?.montornes?.reserved(x,z)||town?.miradores?.reserved(x,z)||town?.sala?.reserved(x,z)||town?.kart?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
@@ -51,7 +54,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(let i=Math.max(-36,Math.floor((x1-padding)/SIZE));i<=Math.min(17,Math.floor((x2+padding)/SIZE));i++)
   for(let j=Math.max(-24,Math.floor((z1-padding)/SIZE));j<=Math.min(45,Math.floor((z2+padding)/SIZE));j++)callback(get(i,j),x1,x2,z1,z2)
  }
- for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[]),...(rail?.fields||[]),...(patios?.fields||[]),...(town?.kart?.fields||[]),...(town?.sala?.fields||[]),...(town?.parque?.fields||[]),...(town?.montornes?.fields||[]),...(town?.miradores?.fields||[])])if(green[k]&&!(k==='playground'&&castello?.reserved(...p[0])))cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k:p===town?.kart?.yard?'lawn':k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
+ for(const [k,p]of [...(map.surfaces||[]),...(map.yards||[]),...(rail?.fields||[]),...(patios?.fields||[]),...(setbacks?.fields||[]),...(town?.kart?.fields||[]),...(town?.sala?.fields||[]),...(town?.parque?.fields||[]),...(town?.montornes?.fields||[]),...(town?.miradores?.fields||[])])if(green[k]&&!(k==='playground'&&castello?.reserved(...p[0])))cover(p,3,(cell,x1,x2,z1,z2)=>cell.zones.push({p,k:p===town?.kart?.yard?'lawn':k,x1,x2,z1,z2,area:(x2-x1)*(z2-z1)+(/lawn|patio/.test(k)?1e10:0)}))
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)
  for(const r of map.roads)for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],w=r.w/2
@@ -69,6 +72,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
  }
  for(const q of patios?.plots||[])at(q.x,q.z).plots.push(q)
+ for(const q of setbacks?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of gardens?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of crowns)at(...q).crowns.push(q)
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
@@ -96,7 +100,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     return p
   }
   function tree(x,z,h,k){
-   if(gardens?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   if(gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
@@ -184,7 +188,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
-       (gardens?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
+       (gardens?.reserved(x,z,2.44)||setbacks?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
     if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
      bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
@@ -214,7 +218,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   for(const [k,[x,z]]of cell.features){
    const y=height(x,z)
-   if(manual(x,z)||solid(x,z,.12)||roadAt(x,z,-.57))continue
+   if(manual(x,z)||setbacks?.reserved(x,z,.427)||solid(x,z,.12)||roadAt(x,z,-.57))continue
    const rod=(c,h,w)=>b.add(tube,c,x,y+h*.5,z,w,h,w)
    if(k==='tree')tree(x,z,6+rng()*2)
    if(k==='bench')b.add(props.Banco,0xffffff,x,y,z,1,1,1)
@@ -246,8 +250,17 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
-  for(const plot of cell.plots)if(!plot.courts)gardenView(plot,b,foliage,props,height,poolAt,forest)
+  const trim=cell.plots.length?fenceDetails(root):null
+  let facing
+  for(const plot of cell.plots){
+    if(plot.yard){
+      facing??=brickwork({height,scene:scene||props},plot.p,'#bc7859')
+      setbackView(plot,b,trim,props,height,poolAt,solid,forest,facing)
+    }else if(!plot.courts)gardenView(plot,b,foliage,props,height,poolAt,forest)
+  }
+  facing?.finish(root)
   if(cell.plots.length)patioView(cell.plots.filter(t=>t.courts),root,scene||props,b,foliage,props,height,poolAt,solid,forest)
+  trim?.flush()
   forest.flush()
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{
@@ -281,8 +294,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      ctx.strokeStyle=garden?'#49572bbb':'#70624da6'
      ctx.stroke()
    }
-   for(const {left,right,site} of cell.plots){
+   for(const {left,right,site,sides,point} of cell.plots){
      ctx.beginPath();ctx.moveTo(...left);ctx.lineTo(...right)
+     for(const {u,length} of sides||[]){ctx.moveTo(...point(u,0));ctx.lineTo(...point(u,-length))}
      ctx.lineWidth=.85;ctx.strokeStyle=site==='comin'||site==='quevedo'?'#41502cbd':'#704e30a6';ctx.stroke()
    }
    for(const [x,z,h] of canopy){

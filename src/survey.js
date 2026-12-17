@@ -5,7 +5,7 @@ import {roadsideColliders} from './desert.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
 import {terracedPlots} from './patioRows.js'
-import {rowGardens} from './rowGardens.js'
+import {rowGardens,frontGardens} from './rowGardens.js'
 import {railPlan} from './ferrocarril.js'
 import {bayerPlan} from './bayer.js'
 import {tomasPlan} from './santTomas.js'
@@ -134,7 +134,7 @@ function coastalYield(crossings,v,pedestrians){
 }
 
 // Switching the fictional promenade must not remove inland fixtures or barriers.
-export function inlandPlan(map,obstacles=[],parked=[]){
+export function inlandPlan(map,obstacles=[],parked=[],families){
  const height=elevation(map),town=townPlan(map,obstacles,parked,height)
  const pass=oliveresPass(map,height,obstacles)
  obstacles.push(...roadsideColliders(height.corridor))
@@ -154,7 +154,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const ribalta=ribaltaPlan(map,obstacles,eurosol)
  const bayer=bayerPlan(map,obstacles,parked)
  const rail=railPlan(map,obstacles,parked)
- const gardens=rowGardens(map,obstacles)
+ const gardens=rowGardens(map,obstacles,families)
  const tomas=tomasPlan(map,obstacles)
  const pinar=pinarPlan(map,obstacles,parked,height)
  const nord=nordPlan(map,obstacles,parked,height)
@@ -163,6 +163,7 @@ export function inlandPlan(map,obstacles=[],parked=[]){
  const hotels=lodgingPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)
  const patios=terracedPlots(map,obstacles,parked)
+ const setbacks=frontGardens(map,obstacles,families)
  const northPavement=(x,z)=>corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]
@@ -170,5 +171,5 @@ export function inlandPlan(map,obstacles=[],parked=[]){
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    return Infinity
  }
- return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,hotels,sports,northPavement,yieldDistance}
+ return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,northPavement,yieldDistance}
 }

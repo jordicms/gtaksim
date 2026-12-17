@@ -4,6 +4,37 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ parcelas:{title:"Parcelas y jardines",views:[
+  ["nueve-portales-de-abril","Tres plantas y nueve patios enlazados en la calle del 25 de Abril."],
+  ["balaustres-de-fleming","Los nueve jardines con balaustrada del Doctor Fleming."],
+  ["segunda-fila-de-fleming","Seis patios con celosía en diagonal y setos que separan las casas."],
+  ["siete-jardines-de-falla","La tapia del jardín cambia de altura al pasar de una casa a la siguiente."],
+  ["los-cipreses-de-mohino","Seis entradas y sus setos al pie de las torres de la avenida."],
+  ["la-reja-de-mohino","Las verjas a pocos pasos de la otra hilera de la avenida."],
+  ["los-patios-de-quevedo","Seis casas detrás de un zócalo de ladrillo en Francisco de Quevedo."],
+  ["los-arcos-de-serrano","La celosía curva de seis patios en la calle de José Serrano."],
+  ["la-verja-de-ribalta","Cinco patios con lamas, pilares claros y un ciprés detrás del muro."],
+  ["los-cinco-de-vicent","Cinco portones de lamas a lo largo de Vicent Fuentes i Ramón."],
+  ["los-patios-de-xivert","Arcos de hormigón en cinco cierres de la calle de Alcalà de Xivert."],
+  ["cuatro-casas-de-ibanez","La barandilla clara y los jardines de Joaquín Ibáñez García."],
+  ["los-setos-del-palmeral","Cuatro jardines entre los portones y las contraventanas."],
+  ["las-puertas-de-blaumar","Dos pares de casas con la misma tapia y puertas de distinto color."],
+  ["las-rejas-de-la-pobla","Verjas de hierro y jardineras de la Pobla Tornesa."],
+  ["la-celosia-de-la-pobla","Cuatro patios más de la Pobla Tornesa con un cierre de piezas diagonales."],
+  ["la-balaustrada-de-vinaros","Los pilares del muro se repiten en cuatro casas de Vinaròs."],
+  ["ladrillo-en-agustina","Muro de ladrillo y vegetación en Agustina de Aragón."],
+  ["verjas-de-jaume","Tres portillos en la Gran Avinguda junto a los bloques de pisos."],
+  ["la-tapia-de-carta-pobla","Balaustres blancos entre los pilares de la calle de la Carta Pobla."],
+  ["la-otra-hilera-de-turina","Los portones y los setos acompañan la hilera de Joaquim Turina."],
+  ["un-paseo-por-sanchis-guarner","El jardín ocupa el espacio entre las viviendas y la acera."],
+  ["las-persianas-de-machado","El jardín delantero deja ver las contraventanas de la planta alta."],
+  ["balaustres-de-fleming","Los balaustres de Doctor Fleming en Eco.",true],
+  ["segunda-fila-de-fleming","Las diagonales del segundo tramo de Fleming en Eco.",true],
+  ["la-reja-de-mohino","Verjas de hierro y cipreses en Mohíno en Eco.",true],
+  ["los-patios-de-quevedo","Los setos y el zócalo de ladrillo de Quevedo en Eco.",true],
+  ["los-arcos-de-serrano","Las piezas curvas de José Serrano en Eco.",true],
+  ["la-balaustrada-de-vinaros","El perfil escalonado de los cierres de Vinaròs en Eco.",true]
+ ]},
  hileras:{title:"Patios e hileras",views:[
   ["las-casas-de-cremaller","El jardín ocupa el espacio entre las casas blancas y la tapia de Cremaller."],
   ["celosia-en-diagonal","Las diagonales se alternan alrededor del portillo de hierro y su farol."],

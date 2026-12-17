@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {pairTrees,silhouettes,species} from '../src/forest.js'
+import {pairInstances} from '../src/instances.js'
+import {silhouettes,species} from '../src/forest.js'
 import {soilPixels,terrainBed} from '../src/terrain.js'
 import {blockStream,SIZE} from '../src/stream.js'
 import {region} from '../src/region.js'
@@ -60,7 +61,7 @@ test('Cada árbol cambia de detalle por separado sin perder la posición, el tin
    set(trunk,i,x);set(far,locations.length-1-i,x)
  }
  leaves.instanceMatrix=trunk.instanceMatrix;leaves.instanceColor=trunk.instanceColor
- const update=pairTrees(trees,[trunk,leaves],far)
+ const update=pairInstances(trees,[trunk,leaves],far)
  const visible=m=>Array.from({length:m.count},(_,i)=>{
    const x=m.instanceMatrix.getComponent(i,12)
    assert.equal(m.instanceColor.getX(i),x+100)

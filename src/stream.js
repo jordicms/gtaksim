@@ -92,6 +92,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
      if(!c.root.visible)continue
      c.root.userData.setMinute?.(time)
      c.root.userData.updateTrees?.(x,z,r.detail,r.draw)
+     c.root.userData.updateFences?.(x,z,r.detail)
      for(const m of c.root.children){
        if(!m.isInstancedMesh)continue
        const flora=m.userData.vegetation
@@ -102,7 +103,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
          continue
        }
        const q=m.boundingSphere
-       m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+r.detail
+       m.visible=m.count>0&&Math.hypot(q.center.x-x,q.center.z-z)<q.radius+r.detail
      }
    }
  }

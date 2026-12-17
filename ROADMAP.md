@@ -40,6 +40,12 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 61 · De la acera al porche · 17 de diciembre de 2026
+
+- Los [jardines delanteros](README.md#casas-y-manzanas) de 1.017 casas comparten ocho tipos de cerramiento. Las 1.697 separaciones laterales siguen la pendiente y se unen en el lindero. El generador comprueba el espacio de paseo, las placas y el acceso a los comercios antes de colocar una tapia.
+- En 134 grupos de casas contiguas se repiten la estructura y los materiales. El dibujo de las celosías se conserva a distancia. En 26 vistas, el aumento medio de triángulos visibles en Eco respecto a `1f21ac8` ha pasado del 14 % al 6 % al simplificar las piezas lejanas.
+- La guía tiene 1.347 destinos. Las 20 vistas nuevas están en **Casas**. **Brisa-Parcelas.html** compara 29 pares de imágenes del juego.
+
 ## Iteración 60 · Hileras, patios y porches · 17 de diciembre de 2026
 
 - Las [familias de viviendas](README.md#casas-y-manzanas) se extienden a 5.607 paredes laterales o traseras y a 4.396 paños de anexos. Se comprueba cada hueco por planta para que un porche no oculte las ventanas de arriba. Los balcones conservan volumen a distancia.

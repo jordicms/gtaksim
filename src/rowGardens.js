@@ -6,9 +6,9 @@ import {edgeMark} from './rowHomes.js'
 const midpoint=(a,b)=>a.map((v,i)=>(v+b[i])/2)
 // Same endpoints for the visual wall, the collision and the edge of the
 // garden. Meet the next panel even where the porch steps back a metre.
-export function rowGardens(map,obstacles=[]){
+export function rowGardens(map,obstacles=[],families=plans){
  const plots=[],reserved=[]
- for(const [bi,edge,stamp,,run,site,setback] of plans.rows){
+ for(const [bi,edge,stamp,,run,site,setback] of families.rows){
    if(!setback||!map.buildings[bi]||edgeMark(facadeBuilding(map.buildings[bi],bi),edge)!==stamp)continue
    if(run.some(([index,i,mark])=>!map.buildings[index]||edgeMark(map.buildings[index],i)!==mark))continue
    const slots=run.map(([index,i,seed,gap,blocked=0],order)=>{
@@ -38,4 +38,41 @@ export function rowGardens(map,obstacles=[]){
    }
  }
  return {plots,reserved:buildingIndex(reserved)}
+}
+
+// The gate, collision and painted driveway all use the same local axes.
+// Coordinates in the compact table are centimetres. Their origin is the
+// middle of the street-facing edge. A negative v points into the plot.
+export function frontGardens(map,obstacles=[],families=plans){
+ const plots=[],reserved=[],fields=[]
+ const roadIds=new Set(map.roads?.map(r=>r.id))
+ for(const [style,series] of families.yards||[]){
+   if(series.some(([i,stamp,,id])=>!roadIds.has(id)||!map.buildings[i]||edgeMark(map.buildings[i],0)!==stamp))continue
+   const shared=series[0][1]
+   for(const [order,[index,seed,parcel,road,x1,z1,x2,z2,d,g,span,flags]] of series.entries()){
+     const left=[x1*.01,z1*.01],right=[x2*.01,z2*.01]
+     const [x,z]=midpoint(left,right),w=dist(left,right),depth=d*.01
+     const dx=(right[0]-left[0])/w,dz=(right[1]-left[1])/w
+     const point=(u,v=0)=>[x+dx*u-dz*v,z+dz*u+dx*v]
+     const rect=(u,v,width,length)=>[point(u-width/2,v-length),point(u+width/2,v-length),point(u+width/2,v),point(u-width/2,v)]
+     const fence=rect(0,.15,w,.30),plot=rect(0,0,w,depth)
+     const gate=g*.01,width=span*.01
+     obstacles.push({p:fence,setback:index})
+     const sides=[]
+     for(const [i,s] of [-1,1].entries()){
+       if(!(flags&(1<<i)))continue
+       const u=(w/2-.078)*s,length=depth-.11
+       const wall=rect(u,0,.142,length)
+       sides.push({u,s,length,wall})
+       obstacles.push({p:wall,party:index})
+     }
+     reserved.push({p:plot})
+     const green=style==='privet'||style==='iron'||depth>4.45&&seed%5!==1
+     fields.push([green?'grass':'verge',plot])
+     fields.push(['verge',rect(gate,0,width-.13,depth)])
+     plots.push({yard:true,site:style,index,seed,shared,order,parcel,road,
+       w,depth,gate,width,x,z,left,right,point,fence,plot,sides,p:[x,z,-Math.atan2(dz,dx)]})
+   }
+ }
+ return {plots,fields,reserved:buildingIndex(reserved)}
 }

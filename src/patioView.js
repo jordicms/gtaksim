@@ -38,6 +38,7 @@ export function gardenScreen(site){
    }
    shape=new ExtrudeGeometry(tile,{depth:1,bevelEnabled:false,steps:1}).translate(0,0,-.5)
  }
+ shape.userData.screen=site
  screens.set(site,shape)
  return shape
 }
@@ -97,7 +98,8 @@ function frontWall(t,view){
      const color=(i+j)%3===1?'#e7deca':white
      const roll=terra?0:cream?(i+j)%2*Math.PI/2:j%2*Math.PI
      const scale=length/n
-     place(unit,color,x,bottom+low+.027+(j+.5)*rise/count,0,scale,terra?rise:rise/count,terra?scale:.122,0,roll)
+     const pitch=rise/count,turn=cream&&roll
+     place(unit,color,x,bottom+low+.027+(j+.5)*pitch,0,turn?pitch:scale,turn?scale:pitch,terra?scale:.122,0,roll)
    }
    const y=at(start),high=top+(terra?.321:.196)
    if(masonry)brick(start,y+high*.5-.135,post,high+.27,.302)

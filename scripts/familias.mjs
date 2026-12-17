@@ -7,6 +7,7 @@ import {salinesHomes} from '../src/salines.js'
 import {fraresHomes} from '../src/fraresHomes.js'
 import {gualHomes} from '../src/gualHomes.js'
 import {annexes} from './anexos.mjs'
+import {setbacks} from './retranqueos.mjs'
 import {gardenPlans} from './laterales.mjs'
 import {retailBlocks} from '../src/shops.js'
 import {roofFrame,worldPoint,planSignature} from '../src/roofPlan.js'
@@ -323,10 +324,11 @@ export function collections(map,survey){
  const index={buildings,refs,street:streets(map.roads,true),solid,height,pool,closest,upper:buildingIndex(buildings.filter(b=>b.levels>=2))}
  plans.sides=gardenPlans(courtyards,plans,index)
  plans.wings=annexes(unmarked,plans,index)
+ plans.yards=setbacks(map,plans,{...index,floors:other.map(q=>q.bi)},fronts)
  return {series,plans}
 }
 const compact=list=>'[\n'+list.map(row=>'  '+JSON.stringify(row)).join(',\n')+'\n]'
-export const serial=({rows,pairs,sides,wings})=>'{"rows":'+compact(rows)+',\n"pairs":'+compact(pairs)+',\n"sides":'+compact(sides)+',\n"wings":'+compact(wings)+'}\n'
+export const serial=({rows,pairs,sides,wings,yards})=>'{"rows":'+compact(rows)+',\n"pairs":'+compact(pairs)+',\n"sides":'+compact(sides)+',\n"wings":'+compact(wings)+',\n"yards":'+compact(yards)+'}\n'
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -338,5 +340,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  console.log(plans.pairs.flat().length+' volúmenes en '+plans.pairs.length+' familias de planta similar')
  const returns=plans.sides.flatMap(r=>r[4])
  console.log(returns.length+' laterales y traseras · '+new Set(returns.map(a=>a[0])).size+' edificios · '+plans.sides.length+' modelos')
+ const plots=plans.yards.flatMap(r=>r[1])
+ console.log(plots.length+' jardines en '+new Set(plots.map(t=>t[3])).size+' tramos')
  console.log(plans.wings.length+' anexos · '+plans.wings.reduce((n,r)=>n+r[3].length,0)+' paredes')
 }
