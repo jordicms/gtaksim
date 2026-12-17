@@ -72,6 +72,17 @@ function controls(s,path,k,q,step,pace,gap){
  }
  const circle=farcha(p)<14
  let aim=ahead(path,k,q,circle?2.45:clamp(Math.abs(s.speed)*.43,2.95,6.1))
+ // The first short link projects the car onto the road and is not
+ // a turn. At a sharp junction without a guide arc, start steering
+ // early enough to stay on our side of the outgoing road.
+ if(traffic&&k>0&&k+2<path.length&&!circle&&dist(path[k+1],path[k+2])>7){
+   const bend=Math.abs(diff(yaw(path[k],path[k+1]),yaw(path[k+1],path[k+2])))
+   if(bend>1.31&&bend<2.08&&dist(p,path[k+1])<8){
+     const reach=Math.min(8,(1/car.lock+.86)*Math.tan(bend*.5)+1.62)
+     const q2=ahead(path,k,q,reach)
+     if(s.safe(q2,car.size[1]+.23))aim=q2
+   }
+ }
  // Keep a little more room for the opposing lane on a narrow bend.
  if(traffic&&s.traffic.some(v=>{
    const dx=v.p[0]-p[0],dz=v.p[1]-p[1],x=Math.cos(s.angle),z=Math.sin(s.angle)

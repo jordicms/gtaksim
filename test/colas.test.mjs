@@ -79,6 +79,46 @@ test('Farcha deja entrar un coche por turno y los tres salen hacia el sur a la p
  assert.equal(passed.size,3)
  assert.equal(done.size,3)
 })
+test('Borriana deja terminar el giro del jugador sin entrar marcha atrás en el cruce',()=>{
+ const s=game()
+ s.free()
+ s.car=[-648.75,-296.23];s.angle=-1.15556
+ const e=s.net.snap([-652.56,-294.99]).e
+ assert.equal(e.r.id,317109207)
+ const from=e.from.p[0]<e.to.p[0]?e.from:e.to,to=from===e.from?e.to:e.from
+ const v={p:[-652.56,-294.99],a:-4.662,e,from,to,v:0,held:1,offset:1.034,pace:7.2,seed:.3}
+ s.traffic.push(v)
+ const initial=v.p
+ const behind=move(initial,v.a,-3.94)
+ const attempt=walkers=>{
+   s.t+=1
+   return giveWay(v,s,dt,walkers)
+ }
+ assert.equal(attempt([behind]),false)
+ s.traffic.push({p:behind,a:v.a,v:0,waiting:true,seed:.7})
+ assert.equal(attempt([]),false)
+ s.traffic.pop()
+ s.speed=1
+ assert.equal(attempt([]),false)
+ s.speed=0;s.foot=move(s.car,s.angle,0,2)
+ assert.equal(attempt([]),false)
+ s.foot=null;s.angle+=Math.PI
+ assert.equal(attempt([]),false)
+ s.angle-=Math.PI
+ assert.equal(v.p,initial)
+ assert.equal(attempt([]),true)
+ for(let j=0;j<320&&v.backing;j++){
+   const prev=v.p
+   s.t+=dt
+   giveWay(v,s,dt,[])
+   assert.ok(dist(prev,v.p)<.025)
+   assert.ok(dist(from.p,v.p)>.6)
+   assert.equal(overlap(s.car,s.angle,v,s.vehicle.size),undefined)
+ }
+ assert.ok(!v.backing&&dist(initial,v.p)>3.4&&v.braking)
+ assert.equal(v.v,0)
+})
+
 function opposed(){
  const s=game()
  s.free();s.car=[-655,-275];s.angle=s.parkAngle=.3

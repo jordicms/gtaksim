@@ -12,7 +12,7 @@ function path(v,s){
  const side=(v.p[0]-from.p[0])*x+(v.p[1]-from.p[1])*z
  const delta=v.offset-side
  if(delta<-.18||delta>1.8||Math.cos(v.a-a)<.85)return
- const other=s.traffic.find(u=>{
+ let other=s.traffic.find(u=>{
    if(u===v||u.e!==e||u.to!==from||u.slide||u.waiting||u.damage>=1||u.v>.4)return false
    const gap=(u.p[0]-v.p[0])*z-(u.p[1]-v.p[1])*x
    const lateral=Math.abs((u.p[0]-v.p[0])*x+(u.p[1]-v.p[1])*z)
@@ -21,12 +21,26 @@ function path(v,s){
    // before both cars have stopped. The car still off line can retreat.
    return gap>1&&gap<l+length+2.6&&lateral<w+width+.25
  })
+ // A player turning in from a side street can be nose-to-nose with
+ // a driver already on this link. The player has no graph edge. Check
+ // their projection, orientation and speed before offering any space.
+ let peerSize
+ if(!other&&!s.foot&&!s.lab&&Math.abs(s.speed)<.35&&Math.cos(s.angle-a)<-.82&&
+    dist(s.car,to.p)<4&&!s.bridge?.different(v,s)){
+   const dx=s.car[0]-v.p[0],dz=s.car[1]-v.p[1]
+   const gap=dx*z-dz*x,lateral=Math.abs(dx*x+dz*z)
+   const [length,width]=body(v),size=s.vehicle.size
+   if(gap>1&&gap<length+size[0]+2.6&&lateral<width+size[1]+.25){
+     other={p:s.car,offset:v.offset}
+     peerSize=size
+   }
+ }
  if(!other)return
  // A car just emerging from the junction has no room behind it. The
  // oncoming driver already in lane can retreat straight to make room.
  const peer=(other.p[0]-from.p[0])*x+(other.p[1]-from.p[1])*z
  const entering=peer>=.12-other.offset&&dist(other.p,to.p)<=4
- if(delta<.045&&!entering)return
+ if((peerSize||delta<.045)&&!entering)return
  // Small lateral corrections still need a full car's nose of clearance.
  // Reserve enough longitudinal space even if we are almost centred.
  const run=4.25*Math.sqrt(Math.max(0,delta))+.3
@@ -36,7 +50,7 @@ function path(v,s){
  // With neighbouring front corners almost level, steering immediately
  // can swing the nose into the other car. Back straight until clear.
  const gap=(other.p[0]-v.p[0])*z-(other.p[1]-v.p[1])*x
- const space=body(v)[0]+body(other)[0]-gap
+ const space=body(v)[0]+(peerSize||body(other))[0]-gap
  const lead=space>.35?Math.max(0,Math.min(space+.16,d-.6-length,4.7-length)):0
  return {start:v.p,delta,a,length:length+lead,slope,lead,at:0,seed:v.seed}
 }
