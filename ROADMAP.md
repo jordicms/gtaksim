@@ -35,10 +35,17 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
 
 1. **Viviendas.** Extender los grupos de fachadas repetidas por dimensiones, con especial atención a los huecos en las segundas filas de casas y los bloques altos.
-2. **Distancia.** Revisar las parcelas sin detalle que se ven al elevar la cámara. Ajustar límites, caminos de acceso y vegetación junto a piscinas y traseras.
+2. **Distancia.** Completar las tapias y los setos entre parcelas vecinas. Mantener el paso desde la calle hasta cada portal y evitar duplicar las cercas existentes.
 3. **Paseo libre.** Ampliar las interacciones en los recintos de ocio aprovechando los accesos ya abiertos.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 64 · Patios y piscinas · 17 de diciembre de 2026
+
+- [Patios y piscinas](README.md#casas-y-manzanas) separa 5.981 paños de suelo dentro de 2.694 parcelas. Los cinco acabados y sus límites se estiman con las ortofotos. Las piscinas conservan la planta del Catastro.
+- Alrededor de 2.330 piscinas se ha añadido pavimento. Las 584 terrazas elevadas tienen juntas entre las baldosas, bordes y desniveles. Hay 579 escaleras, 210 tumbonas y 39 sombrillas. La posición del mobiliario es una recreación. Se ha comprobado el paso junto a las tumbonas y la separación de las terrazas contiguas.
+- **Casas** añade 18 paradas para un total de 131. **Brisa-Solados.html** compara 30 pares de imágenes. La guía reúne 1.403 destinos. Se ha desplazado la llegada a pie de Terramar 3,4 m para dejar libre el encuadre junto a la piscina.
+- En las [26 cámaras de calle](README.md#casas-y-manzanas), el promedio de triángulos pasa de 632.007 a 634.349 en Eco y de 807.759 a 811.638 en Alta. Las medias de mallas pasan de 238 a 240 y de 321 a 326. Son conteos de la escena base.
 
 ## Iteración 63 · Tejados y azoteas · 17 de diciembre de 2026
 

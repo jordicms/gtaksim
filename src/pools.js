@@ -1,5 +1,6 @@
 import {ShapeUtils,Vector2} from 'three'
 import {Surface} from './art.js'
+import {pavingMesh} from './outdoorFloors.js'
 import {buildingIndex,dist,segment} from './geo.js'
 
 export const poolIndex=map=>buildingIndex((map.pools||[]).map(p=>({p})))
@@ -41,7 +42,7 @@ function waveSheet(surface,p,level,triangles){
 
 // Keep the water horizontal even on terraced parcels. Sample the rendered
 // ground along long sides and close the downhill edge with a retaining wall.
-export function poolGeometry(pools,bed,poolFloor,wavePool){
+export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
  const surface=new Surface()
  for(const ring of pools){
    const p=ring.filter((a,j)=>dist(a,ring[(j+1)%ring.length])>.01)
@@ -68,6 +69,12 @@ export function poolGeometry(pools,bed,poolFloor,wavePool){
    // A furnished deck may be above the underlying terrain triangles.
    const deck=poolFloor?.(ring)
    const level=Math.max(high,deck??high)+.046,top=level+.085
+   const terrace=terraces?.get(ring)
+   if(terrace?.outer&&deck==null){
+     const y=pavingMesh(surface,ring,rim,terrace,top,low)
+     terrace.level=y
+     furnish?.(terrace,y)
+   }
    const at=([x,z],y)=>[x,y,z]
    const triangles=ShapeUtils.triangulateShape(outline,[])
    if(ring===wavePool)waveSheet(surface,p,level,triangles)
@@ -92,7 +99,7 @@ export function poolFinish(shader,sea){
  shader.uniforms.poolSky=sea.skyEdge
  shader.vertexShader='varying vec4 basin; uniform float poolTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
    #include <begin_vertex>
-   basin=vec4(position,uv.x);
+   basin=uv.x>2. ? vec4(uv,0.,2.) : vec4(position,uv.x);
    if(uv.x< -1.5){
      float pulse=.5+.5*cos((position.x+987.+(position.z-1132.)*.13)*.554+poolTime*1.72);
      transformed.y+=uv.y*(.227*pulse*pulse-.022);
@@ -102,7 +109,16 @@ export function poolFinish(shader,sea){
  shader.fragmentShader='varying vec4 basin; uniform float poolTime; uniform sampler2D poolWaves; uniform vec3 poolLight,poolSky;\n'+
    shader.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
-   if(basin.w<-.5){
+   if(basin.w>1.5){
+     vec2 grid=basin.xy;
+     vec2 span=clamp(fwidth(grid),.002,.42);
+     vec2 joint=abs(fract(grid+.5)-.5);
+     vec2 seam=1.-smoothstep(vec2(.003),vec2(.018)+span,joint);
+     vec2 cell=floor(grid);
+     float pigment=.043*sin(dot(cell,vec2(2.4,3.8))+cos(cell.y*1.78));
+     float range=1.-smoothstep(8.,34.,length(vViewPosition));
+     diffuseColor.rgb*=1.+range*(pigment-.27*max(seam.x,seam.y));
+   }else if(basin.w<-.5){
      vec3 eye=normalize(cameraPosition-basin.xyz);
      vec3 smallWave=texture2D(poolWaves,basin.xz*.19+vec2(.018,-.015)*poolTime).rgb-.5;
      vec3 waterNormal=normalize(vec3(smallWave.x*.3,1.,smallWave.y*.3));

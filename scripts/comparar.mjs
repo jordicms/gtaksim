@@ -4,6 +4,38 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ solados:{title:"Patios y piscinas",views:[
+  ["la-piscina-de-remolins","Las tumbonas de la piscina larga, vistas desde la acera de Remolins."],
+  ["la-piedra-del-borde","Una terraza estrecha en el carrer de la Torre d’en Doménec."],
+  ["la-sombrilla-de-les-agulles","Dos tumbonas y una sombrilla junto al agua."],
+  ["las-dos-de-la-parreta","Las dos piscinas de la Font de la Parreta, una junto a la otra."],
+  ["el-jardin-de-mohino","La sombrilla que asoma por la abertura del seto en la avenida de Mohíno."],
+  ["baldosa-de-barro","La franja de terracota entre la casa y el agua en el carrer del Jardí."],
+  ["una-junto-a-otra","Dos jardines contiguos junto a la avenida de Mohíno."],
+  ["la-pobla-tornesa","El borde de piedra y las juntas de las baldosas en la Pobla Tornesa."],
+  ["la-terraza-de-viver","El patio entre las dos hileras de casas en la calle de Viver."],
+  ["las-tumbonas-de-fleming","Losas de piedra y dos tumbonas junto a la calle del Doctor Fleming."],
+  ["la-terraza-de-santiago","Peldaños de acero al borde de la piscina de l’Apòstol Santiago."],
+  ["las-dos-del-sigalero","Las dos piscinas de la misma parcela en el Sigalero."],
+  ["el-patio-rojizo","La piedra de color arcilla junto a la fachada del Sigalero."],
+  ["sombra-en-el-palmeral","Una sombrilla junto al árbol que da sombra al patio del Palmeral."],
+  ["las-piscinas-de-sant-roc","La hilera de piscinas, jardines y terrazas de la calle de Sant Roc."],
+  ["desde-els-dolors","Un jardín visto desde el carrer dels Dolors."],
+  ["junto-a-farja","El pasamanos de la escalera y la sombra de los árboles de Farja."],
+  ["en-la-calle-gregal","El patio y el arbolado de Gregal."],
+  ["las-tejas-de-vicent","El cambio de suelo entre el garaje y las zonas verdes de la urbanización."],
+  ["desde-quevedo","Césped junto a la piscina y pavimento en las entradas de Quevedo."],
+  ["desde-sant-roc","La vista anterior de las piscinas con los tejados a dos aguas al fondo."],
+  ["el-tejado-de-xert","Las franjas del jardín de Xert vistas desde arriba."],
+  ["la-casa-de-servet","El patio y el borde de la piscina en Miguel Servet."],
+  ["la-fila-de-villahermosa","Los patios traseros de Villahermosa del Río."],
+  ["la-piscina-de-remolins","En Eco se distinguen los paños de la sombrilla y el dibujo del pavimento.",true],
+  ["las-dos-de-la-parreta","Las dos piscinas de la Font de la Parreta en Eco.",true],
+  ["la-pobla-tornesa","Las tumbonas de la Pobla Tornesa en Eco.",true],
+  ["la-terraza-de-santiago","El pasamanos de l’Apòstol Santiago en Eco.",true],
+  ["las-dos-del-sigalero","Vista elevada de los patios y las piscinas del Sigalero en Eco.",true],
+  ["desde-els-dolors","Los colores del pavimento y el agua junto a Els Dolors en Eco.",true]
+ ]},
  tejados:{title:"Tejados y azoteas",views:[
   ["las-tejas-de-vicent","Ocho casas unidas por la cumbrera en Vicent Fuentes i Ramón."],
   ["el-giro-de-la-senia","La hilera gira junto al jardín comunitario de la Sénia Sevilla."],

@@ -33,6 +33,7 @@ import {bayWidth} from './town.js'
 import {centreLane} from './streets.js'
 import {onAvenue,inlandWalk} from './terrers.js'
 import {visits} from './visits.js'
+import {privatePools} from './privatePools.js'
 export const {sin,cos,PI}=Math
 export {diff,yaw,move}
 export const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
@@ -134,7 +135,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...privatePools(map).obstacles,...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
  const bayDoor=inland?.rail?garageDoor():null
  const solid=(x,z,r=1.2)=>buildings(x,z,r)||!!bayDoor&&!bayDoor.clear(x,z,r)
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
