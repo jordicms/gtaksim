@@ -74,10 +74,12 @@ if(process.argv.includes('--city')){
    'la-verja-de-ribalta','las-casas-de-cremaller','los-olivos-de-cremaller')
  // Only use camera poses supplied by the city under review.
  for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina',
-   'las-tejas-de-vicent','diecisiete-azoteas','cuatro-aguas-en-fleming']){
+   'las-tejas-de-vicent','diecisiete-azoteas','cuatro-aguas-en-fleming',
+   'la-piscina-de-remolins','la-sombrilla-de-les-agulles','las-tumbonas-de-fleming','las-piscinas-de-sant-roc']){
    if(trips.some(t=>t.id===id))pictures.push(id)
  }
  if(pictures.includes('las-tejas-de-vicent'))scenes.push('las-tejas-de-vicent')
+ if(pictures.includes('la-piscina-de-remolins'))scenes.push('la-piscina-de-remolins')
 }
 const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40
 const laps=quick?1:paired&&!process.argv.includes('--soak')?2:3
