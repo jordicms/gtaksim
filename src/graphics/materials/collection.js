@@ -25,8 +25,9 @@ export function collectionFinish(){
      #endif
    `)
  }
- function decorate(m,depth){
+ function decorate(m,depth,asset,units=1){
    const type=m.name
+   const palm=type==='trunk'&&asset==='palmera'
    if(type==='glass'){
      m.depthWrite=false
      m.roughness=Math.max(.12,m.roughness)
@@ -37,11 +38,12 @@ export function collectionFinish(){
      m.envMapIntensity=1.21
      return
    }
-   if(type==='foliage'){
+   if(type==='foliage'||type==='frond-mask'){
      extend(m,'v2-brisa',motion)
      if(depth)extend(depth,'v2-brisa',motion)
+     if(type==='frond-mask')return
    }
-   extend(m,'v2-'+type,shader=>{
+   extend(m,'v2-'+type+(palm?'-palm-'+units:''),shader=>{
      Object.assign(shader.uniforms,{v2Power:power,v2Settings:settings,v2Stripe:stripe})
      const varying='varying vec4 v2Data;varying vec3 v2Local;\n'
      shader.vertexShader=varying+'attribute vec4 _brisa;\n'+inject(shader.vertexShader,'#include <begin_vertex>',
@@ -56,17 +58,41 @@ export function collectionFinish(){
            float streaks=v2Local.y*374.+v2Local.z*247.+1.78*sin(v2Local.x*12.+v2Local.y*5.);
            v2Grain=.063*sin(streaks)+.038*sin(2.71*streaks+3.4*sin(v2Local.x*19.));
            diffuseColor.rgb*=vec3(.86,.74,.62)*(1.+v2Grain);
+         `:palm?`
+           // Follow the exported 7.2 m S-curve so old leaf sockets wrap
+           // around the stem, even after scaling the whole tree.
+           vec3 localPalm=v2Local*float(${units});
+           float t=clamp(localPalm.y/7.2,0.,1.);
+           vec2 axis=vec2(.35*sin(2.2*t)*t,-.12*sin(3.1*t));
+           vec2 polar=localPalm.xz-axis;
+           float phase=atan(polar.y,polar.x)*1.59154943;
+           float ring=t*31.+.031*sin(phase*6.)+.028*sin(3.*phase);
+           vec2 socket=vec2(phase+ring*.5,phase-ring*.5);
+           vec2 cell=fract(socket)-.5;
+           float ridge=2.*max(abs(cell.x),abs(cell.y));
+           float detail=1.-smoothstep(.047,.3,fwidth(t)*31.);
+           float seam=1.-smoothstep(.68,.999,ridge);
+           float fibre=sin(phase*50.2655+12.*sin(ring*.77)+.31*sin(ring*23.));
+           float bevel=.82+.48*seam-.36*(cell.x-cell.y)*seam+.065*fibre;
+           float mottling=.96+.11*sin(phase*6.283+floor(ring+.32)*7.3);
+           diffuseColor.rgb*=vec3(.88,.81,.76)*mix(1.,bevel*mottling,detail);
+           v2Grain=detail*(.036*fibre+.072*seam);
          `:type==='trunk'?`
            float furrow=sin(v2Local.x*281.+v2Local.z*177.+sin(v2Local.y*35.));
            v2Grain=.061*furrow;
            diffuseColor.rgb*=vec3(.75,.68,.59)*(.91+v2Grain+.09*sin(v2Local.y*301.));
          `:type==='foliage'?`
-           float crown=.83+.17*smoothstep(.3,1.,v2Local.y);
-           diffuseColor.rgb*=vec3(.95,.94,1.02)*crown;
+           float crown=.78+.27*smoothstep(.3,1.,v2Local.y);
+           float spray=.95+.109*cos(v2Local.z*103.+v2Local.x*76.+sin(v2Local.y*29.));
+           if(v2Code==8)diffuseColor.rgb*=vec3(.81,.698,.53);
+           else diffuseColor.rgb*=vec3(.98,.95,1.02)*crown*spray;
          `:type==='finish'?`
            if(v2Code==10){
-             float weave=sin(264.*atan(v2Local.x,v2Local.z));
-             diffuseColor.rgb*=.89+.065*weave+.035*sin(length(v2Local.xz)*352.);
+             float phi=atan(v2Local.x,v2Local.z);
+             float straw=length(v2Local.xz)*352.;
+             float weave=sin(264.*phi+1.23*sin(straw));
+             float ribs=.064*smoothstep(.8,1.,cos(20.*phi));
+             diffuseColor.rgb*=.89-ribs+(.071*weave+.048*sin(straw))*(1.-smoothstep(1.,3.,fwidth(straw)));
            }
          `:''}
        }

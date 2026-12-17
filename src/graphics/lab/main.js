@@ -4,7 +4,9 @@ import {rhythm} from '../../sim.js'
 import {load} from './load.js'
 import {controls,mobile,$} from './controls.js'
 import {meter,saveComparison} from './metrics.js'
+import {sampler} from './sample.js'
 import {studio} from './studio.js'
+import {exhibition} from '../showcase/promenade.js'
 import {gotoScene} from '../diagnostics/scenes.js'
 import {presentation} from '../assets/presentation.js'
 import {profile,applyShadows} from '../quality/profiles.js'
@@ -24,7 +26,8 @@ function fail(err){
  $('reload').onclick=()=>location.reload()
 }
 async function start(){
- const {gl,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'))
+ const memory=diagnostic&&new URLSearchParams(location.search).has('memoria')
+ const {gl,gpu,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'),memory)
  const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
  const materials=surfaceLibrary(facade.maps,{onPhoto:facade.change})
  let context,pose,enhanced=false,takePhoto=false,city=true,first=true
@@ -49,8 +52,10 @@ async function start(){
  }
  const modelsView=presentation(view.scene,store,{decorate})
  const showroom=studio(models.props,store,materials,decorate,view.scene)
- const active=()=>city?modelsView:showroom.view
+ let promenade,outdoor=false
+ const active=()=>city?modelsView:outdoor?promenade.view:showroom.view
  const stats=meter(view,store,state)
+ const capture=diagnostic?sampler(canvas,gl,view.renderer,state):null
  let previous=0
  const bearing=new T.Vector3(),disabled=new Set(),noGrass=new Set(['blades'])
  function modelOptions(){
@@ -90,11 +95,17 @@ async function start(){
    materials,
    release(){deactivate(active())},
    time(m){s.time=Math.floor(s.time/1440)*1440+m;s.rhythm=rhythm(s.time)},
-   travel(id,studio){
-     deactivate(active())
+   travel(id,studio,show){
+     if(outdoor&&!show)promenade.leave()
+     else if(!outdoor)deactivate(active())
      city=!studio
-     showroom.mount(studio?id:null)
+     outdoor=show
+     showroom.mount(studio&&!show?id:null)
      if(city)pose=gotoScene(s,id)
+     else if(outdoor){
+       promenade??=exhibition(context,models,store,materials,showroom.environment,graphics.post)
+       s.time=promenade.set(id);s.rhythm=rhythm(s.time);s.t=0
+     }
      else{s.time=650;s.rhythm=rhythm(s.time);s.t=0}
      previous=0
      return s.time
@@ -110,10 +121,13 @@ async function start(){
    if(city){
      for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
      if(state.playing)ui.clock(s.time)
+   }else if(outdoor){
+     if(moving)promenade.move(state,dt)
+     if(state.playing)s.t+=dt
    }else if(state.playing){state.orbit+=dt*.32;s.t+=dt}
  }
  const equality=new T.Matrix4(),projection=new T.Matrix4()
- let matched=true
+ let matched=true,currentCamera
  function draw(useNew,both){
    enhanced=useNew
    const f=state.flags,p=state.profile
@@ -131,7 +145,9 @@ async function start(){
      // the clock, wind or the follow-camera integrator a second time.
      try{view.draw(0,pose.mode,state.orbit,pose.lift+state.lift)}finally{modelsView.after()}
      camera=view.camera
-   }else camera=showroom.render(view.renderer,state,s,enhanced,modelOptions())
+   }else if(outdoor)camera=promenade.render(state,s,enhanced)
+   else camera=showroom.render(view.renderer,state,s,enhanced,modelOptions())
+   currentCamera=camera
    if(both){
      if(!enhanced){equality.copy(camera.matrixWorld);projection.copy(camera.projectionMatrix)}
      else matched=equality.equals(camera.matrixWorld)&&projection.equals(camera.projectionMatrix)
@@ -142,12 +158,14 @@ async function start(){
    const dt=previous?Math.min(.1,(ms-previous)/1000):0
    previous=ms
    tick(dt)
+   capture?.begin()
    const both=state.mode==='split'||takePhoto
    if(both||state.mode==='original'){
      draw(false,both)
      if(both)left.drawImage(canvas,0,0)
    }
    if(both||state.mode==='enhanced')draw(true,both)
+   capture?.end(stats.passes())
    if(takePhoto){
      takePhoto=false
      if(!matched)throw Error('Las cámaras han divergido')
@@ -163,10 +181,12 @@ async function start(){
    let glError=0
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
-     matrices:[...view.camera.matrixWorld.elements],stats:stats.read(),models:active().stats(),
-     city,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
+     matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
+     city,outdoor,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
      materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
+   Object.assign(window.brisaGraphics,{measure:capture.measure,photo:capture.photo,system:capture.system,gpu,
+     scene:ui.changeScene,profile:ui.changeProfile,mode:ui.mode})
  }
  requestAnimationFrame(frame)
 }

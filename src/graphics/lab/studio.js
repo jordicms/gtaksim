@@ -182,5 +182,5 @@ export function studio(props,store,materials,decorate,city){
    try{renderer.render(scene,camera)}finally{view.after();collection.after()}
    return camera
  }
- return {mount,render,get view(){return source?collection:view},get id(){return selector},clear}
+ return {mount,render,environment,get view(){return source?collection:view},get id(){return selector},clear}
 }

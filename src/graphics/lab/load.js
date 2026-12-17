@@ -9,6 +9,7 @@ import {facadeControl} from '../materials/surfaces.js'
 import {modelStore,modelSource} from '../assets/models.js'
 import {grow} from '../vegetation/grove.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {observeStorage} from '../diagnostics/gpu.js'
 
 function unpack(key){
  const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
@@ -16,9 +17,10 @@ function unpack(key){
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
 const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
-export async function load(canvas,mobile,status){
+export async function load(canvas,mobile,status,diagnoseMemory=false){
  const gl=canvas.getContext('webgl2',{antialias:!mobile,powerPreference:'high-performance'})
  if(!gl)throw Error('El laboratorio necesita WebGL 2. Brisa.html mantiene la vista cenital.')
+ const gpu=diagnoseMemory?observeStorage(gl):null
  const map=await unpack('pack').json()
  linkAirport(map)
  map.street=survey(map)
@@ -47,7 +49,7 @@ export async function load(canvas,mobile,status){
  const facade=facadeControl({get value(){return current.value}})
  status.textContent='Construyendo la ciudad y la luz…'
  await tick()
- return {gl,map,s,models,car,store,texture,facade,options:{
+ return {gl,gpu,map,s,models,car,store,texture,facade,options:{
    source:worker,grain,surfaces:facade.maps,manifest:window.zones,base:document.baseURI
  }}
 }

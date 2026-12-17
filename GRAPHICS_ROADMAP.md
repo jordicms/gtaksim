@@ -96,6 +96,14 @@ Se recorrieron los 25 pares en el visor web y en el autónomo sin red con pantal
 
 En esta iteración el HTML web del laboratorio ocupa 7 658 227 bytes. Los modelos se sirven con gzip según demanda. El autónomo del laboratorio ocupa 14 943 138 bytes con las 50 variantes comprimidas y los tres GLB de prototipo. Ninguno se añade al juego distribuido.
 
+## 10 · Paseo de exposición
+
+Se probaron siete encuadres con el mismo cielo, reloj, motor y materiales de Brisa. El paseo aislado tiene 205 emplazamientos de 21 familias, seis coches, ocho mesas de café y 16 sillas. La referencia combina modelos de Brisa y formas simples. Las vistas de ciudad conservan el mapa y la referencia del juego. En el paseo se puede comparar también con los GLB ligeros de v2.
+
+En el primer encuadre a 1280 × 720 con Alto se seleccionaron 30 semirrealistas y 126 ligeros, con 220 006 triángulos de objetos antes de sombras. En la pantalla táctil emulada de 844 × 390 con Eco se usaron 158 ligeros y 101 208 triángulos. La copa alternativa de la palmera usa el tronco low-poly y una máscara generada de 256 × 64. Pasa de 1012 a 796 triángulos por árbol y evita los huecos grandes entre hojas. Las dos versiones pasaron la prueba de movimiento, vuelta al punto de partida y captura PNG.
+
+Se comprobó `main@1f21ac8` el 17 de diciembre. Los porches y jardines nuevos tampoco se solapan con los archivos de integración de la rama.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

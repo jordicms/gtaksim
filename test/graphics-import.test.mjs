@@ -36,6 +36,7 @@ test('Los 50 derivados se pueden cargar con Three y Meshopt sin el ZIP ni herram
    assert.ok(cost.draws<=ref.draws)
    calls+=cost.draws;total+=raw.length
    const box=new T.Box3().setFromObject(model.scene,true)
+   assert.ok(new T.Box3(new T.Vector3(...desc.min),new T.Vector3(...desc.max)).containsBox(box))
    const span=box.getSize(new T.Vector3())
    if(ref.chassis){
      const after=axles(model.scene)

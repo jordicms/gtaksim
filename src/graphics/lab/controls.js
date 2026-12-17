@@ -1,5 +1,6 @@
 import {profileIds} from '../quality/profiles.js'
 import {locations} from '../diagnostics/scenes.js'
+import {views,isExhibition} from '../showcase/layout.js'
 import {surfaces} from '../materials/surfaces.js'
 import {catalog} from '../assets/catalog.js'
 import {prototype,paintOptions} from '../assets/collection.js'
@@ -7,6 +8,10 @@ import {hhmm} from '../../sim.js'
 
 export const $=id=>document.getElementById(id)
 const flags=[
+ ['street','Mobiliario del paseo'],['terrace','Terraza'],['beach','Equipamiento de playa'],
+ ['vehicle','Vehículos de exposición'],['plant','Jardín mediterráneo'],['culling','Descarte fuera de cámara'],
+ ['visitors','Paseantes y terraza ocupada'],
+ ['canopy','Copa ligera de palmera'],
  ['bench','Bancos'],['bin','Papeleras'],['palm','Palmeras'],
  ['pine','Pinos'],['olive','Olivos'],['cypress','Cipreses'],
  ['shrub','Arbustos'],['hedge','Setos'],['grass','Hierba baja'],['wind','Viento en hojas nuevas'],
@@ -62,6 +67,7 @@ export function controls(state,actions){
    for(const [id,text] of values)el.append(new Option(text,id))
    selector.append(el)
  }
+ group('Exposición · Escena de prueba',views)
  group('Recorridos de Benicàssim',locations)
  for(const [key,name] of Object.entries({street:'Paseo',terrace:'Terraza',beach:'Playa',plant:'Jardín',vehicle:'Vehículos'})){
    group('Benicàssim v2 · '+name,catalog.list.filter(a=>a.group===key).map(a=>[a.id,a.label]))
@@ -167,7 +173,7 @@ export function controls(state,actions){
  }
  $('variant').onchange=()=>{state.variants[state.id]=$('variant').value;actions.changed()}
  function labels(){
-   const before=state.id.startsWith('collection.')?
+   const before=state.outdoor?(state.reference==='low'?'Low-poly':'Referencia'):state.id.startsWith('collection.')?
      ({prototype:'Prototipo',original:'Actual',low:'Low-poly'})[state.reference]:'Actual'
    const after=state.id.startsWith('collection.')?'Semirrealista':'Propuesta'
    state.labels=[before,after]
@@ -191,10 +197,15 @@ export function controls(state,actions){
  function configure(){
    const asset=activeAssets.find(a=>a.id===state.id)
    const source=state.id.startsWith('collection.')?catalog.get(state.id):null
-   const vehicle=source?.group==='vehicle'
-   $('collectionPanel').hidden=!source
+   const vehicle=source?.group==='vehicle'||state.outdoor
+   $('collectionPanel').hidden=!(source||state.outdoor)
    $('vehicleControls').hidden=!vehicle
-   if(source){
+   if(state.outdoor){
+     $('referenceLabel').hidden=false
+     $('reference').replaceChildren(new Option('Brisa + formas simples','existing'),new Option('Low-poly v2','low'))
+     state.reference='existing'
+     $('compareNote').textContent='Escena ficticia sin tráfico. La referencia usa modelos de Brisa y formas simples para las piezas sin equivalente. Eco elige los GLB ligeros.'
+   }else if(source){
      const reference=$('reference')
      reference.replaceChildren()
      const compare=prototype[source.node]
@@ -207,8 +218,10 @@ export function controls(state,actions){
    }
    labels()
    const surface=state.id.startsWith('surface.')?state.id.slice(8):null
-   const sample=!!(asset||surface||source)
+   const sample=!!(asset||surface||source||state.outdoor)
    const available=new Set(['shadows','materials','reflections'])
+   if(state.outdoor)for(const k of ['street','terrace','plant','vehicle','beach','culling','visitors','canopy',
+     'transitions','antiTile','wind','bounce','haze','ao','bloom','natural','lighting'])available.add(k)
    if(asset)available.add(asset.id.split('.')[1])
    if(asset?.vegetation||source?.vegetation)available.add('wind')
    if(vehicle)for(const k of ['lamps','brake','reverse','blink'])available.add(k)
@@ -216,7 +229,8 @@ export function controls(state,actions){
    if(state.id==='plant.shrub')available.add('grass')
    if(state.id==='plant.grass')available.delete('materials')
    if(surface==='plaster'||surface==='concrete')available.add('antiTile')
-   for(const [key] of flags)$(key).parentElement.hidden=sample?!available.has(key):['lamps','brake','reverse','blink'].includes(key)
+   for(const [key] of flags)$(key).parentElement.hidden=sample?!available.has(key):
+     ['street','terrace','plant','vehicle','beach','culling','visitors','canopy','lamps','brake','reverse','blink'].includes(key)
    $('panel').scrollTop=0
    $('assetsInfo').hidden=!!surface
    surfaceTools(surface,actions)
@@ -226,14 +240,16 @@ export function controls(state,actions){
    selector.value=id
    const location=locations.some(([value])=>id===value)
    const sample=id.startsWith('surface.')
-   $('category').textContent=location?'Benicàssim':sample?'Material':id.startsWith('collection.')?'Benicàssim v2':'Modelo'
-   $('pad').hidden=!mobile||!location
+   state.outdoor=isExhibition(id)
+   $('category').textContent=state.outdoor?'Exposición':location?'Benicàssim':sample?'Material':id.startsWith('collection.')?'Benicàssim v2':'Modelo'
+   $('pad').hidden=!mobile||!(location||state.outdoor)
    state.id=id;state.orbit=0;state.lift=0;state.zoom=1
-   document.body.classList.toggle('studio',!location)
+   document.body.classList.toggle('studio',!location&&!state.outdoor)
    play(false);configure()
-   const minute=actions.travel(id,!location)
+   const minute=actions.travel(id,!location,state.outdoor)
    clock(minute)
-   $('instructions').textContent=location?'Arrastra para girar · WASD para moverte · C para cambiar de cámara · H para ocultar':
+   $('instructions').textContent=state.outdoor?'Arrastra para mirar · WASD para pasear · Espacio para animar el mar y el viento · H para ocultar':
+     location?'Arrastra para girar · WASD para moverte · C para cambiar de cámara · H para ocultar':
      'Arrastra para girar · Rueda para acercar · Espacio para animar · H para ocultar'
    if(innerWidth<660)panel(false)
    actions.changed()
@@ -289,6 +305,6 @@ export function controls(state,actions){
  $('ev').oninput()
  changeProfile(profileIds.includes(query.get('perfil'))?query.get('perfil'):mobile?'eco':'alto')
  mode([...modes].find(el=>el.dataset.mode===query.get('modo'))?.dataset.mode??'split')
- changeScene(ids.includes(query.get('vista'))?query.get('vista'):'ferrandis')
+ changeScene(ids.includes(query.get('vista'))?query.get('vista'):'paseo-lab')
  return {clock,changeScene,mode,play,changeProfile}
 }

@@ -7,7 +7,10 @@ const fixed=n=>n.toFixed(1).replace('.',',')
 export function meter(view,store,state){
  const counter=countPasses(view.renderer.info)
  let last=0,since=0,samples=[],reads={},report={}
- function reset(){last=since=0;samples=[];reads={}}
+ function reset(){
+   last=since=0;samples=[];reads={};report={}
+   $('fps').textContent='— FPS';$('working').hidden=true
+ }
  function pass(key){
    reads[key]=counter.take()
  }
@@ -15,11 +18,11 @@ export function meter(view,store,state){
    if(last&&now>last)samples.push(now-last)
    last=now
    if(!since)since=now
-   if(now-since<800||!samples.length)return
+   if(now-since<800||samples.length<12)return
    const periods=distribution(samples),fps=1000*samples.length/(now-since)
    const {geometries,textures}=view.renderer.info.memory
    const stream=view.stream.stats(),assets=presentation.stats()
-   const pending=stream.queued+stream.pending+stream.waiting+store.stats().pending
+   const pending=(document.body.classList.contains('studio')||state.outdoor?0:stream.queued+stream.pending+stream.waiting)+store.stats().pending
    const current=state.mode==='original'?reads.original:reads.enhanced
    report={fps,periods,geometries,textures,stream,assets,pending,passes:{...reads}}
    $('fps').textContent=Math.round(fps)+' FPS'
@@ -34,8 +37,13 @@ export function meter(view,store,state){
        ['Mediana · p95 · p99', [periods.median,periods.p95,periods.p99].map(fixed).join(' / ')+' ms'],
        ...Object.entries(reads).map(([key,v])=>[state.labels[key==='original'?0:1],number(v.calls)+' dib. · '+fixed(v.triangles/1000)+' k△']),
        ['Geometrías · texturas',geometries+' · '+textures],
-       ['Sectores · pendientes',stream.blocks+' · '+pending],
-       ['LOD 0 / 1 / 2',stream.lod.join(' / ')],
+       ...(state.outdoor?[
+         ['Objetos · pendientes',assets.sources+' · '+pending],
+         ['Semirrealista / low', (assets.high??0)+' / '+(assets.low??0)]
+       ]:document.body.classList.contains('studio')?[['Pendientes',pending]]:[
+         ['Sectores · pendientes',stream.blocks+' · '+pending],
+         ['LOD 0 / 1 / 2',stream.lod.join(' / ')]
+       ]),
        ['Modelos en caché',assets.entries+' · '+fixed(assets.bytes/1048576)+' MiB'],
        ['Descargas · aciertos',assets.loads+' · '+assets.hits],
        ['Piezas en transición',assets.transitions??0],
@@ -50,7 +58,7 @@ export function meter(view,store,state){
    }
    samples=[];since=now
  }
- return {pass,reset,frame,read:()=>report}
+ return {pass,reset,frame,read:()=>report,passes:()=>reads}
 }
 
 export function saveComparison(state,left,right){

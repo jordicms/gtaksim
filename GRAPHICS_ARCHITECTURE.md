@@ -72,6 +72,14 @@ El catálogo mantiene dos índices independientes. Los nombres de geometría de 
 
 `vehicleRig` calcula la batalla y la vía en los bujes originales. Da ángulos distintos a las dos ruedas delanteras mediante la geometría de Ackermann, hace rodar las cuatro según distancia y radio y desplaza verticalmente la caja hasta 6,5 cm. La dirección, altura, freno, luces, intermitentes y marcha atrás son pruebas visuales. La pintura es un color por instancia, las luces son emisivas y el parabrisas semirrealista usa un pase transparente. No hay fuerzas, daños, nuevos colisionadores, cámaras interiores ni cambios en el garaje. Una futura adaptación de +Z a −Z debe girar la raíz una sola vez y conservar las piezas móviles.
 
+## Exposición del paseo
+
+Las siete cámaras y la disposición en metros de `showcase/layout.js` pertenecen solo al laboratorio. La geometría del paseo se agrupa en lotes, sin registrar las referencias en los sistemas de impactos ni de tráfico. Las personas usan un estado propio. La terraza, el jardín, la playa y los vehículos se pueden desactivar por separado. El muelle y las villas son una composición para inspección, sin correspondencia cartográfica. Las dos imágenes comparten posición, lente, hora y semillas. El original del mapa se compara por separado en los recorridos.
+
+El orden de preferencia del detalle usa tamaño proyectado, coste y retención del modelo anterior. Tras un cambio de encuadre se resuelve de inmediato. En movimiento, la cobertura de 210 ms también contabiliza los modelos salientes. Una banda de 10 m conserva las sombras próximas cuando el emisor queda detrás de la cámara. Las texturas de recorte se liberan con el lote. Por la noche se reutilizan las dos luminarias más cercanas y una de terraza. El resto del paseo usa huellas de luz sobre el pavimento.
+
+Para obtener imágenes limpias con cámara comprobada, ejecuta `BRISA_CAPTURAS=/tmp/brisa-vistas node scripts/graphics/shots.mjs` tras generar el laboratorio. Admite `--paseo`, `--png` e identificadores de encuadre. Con `?prueba=1` se habilitan la muestra de intervalos, los temporizadores de GPU cuando están disponibles y la foto del lienzo antes de su presentación. `&memoria=1` añade el observador de reservas de WebGL.
+
 ## Medición reproducible
 
 1. Ejecuta `npm ci`, `npm run build` y `npm run measure`. Este último usa un lienzo simulado. Cuenta los bytes únicos de geometrías e instancias de todo el mundo cargado, incluso fuera de la vista. No mide ni los píxeles de los rótulos ni la memoria de Chrome.

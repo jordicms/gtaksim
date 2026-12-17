@@ -10,6 +10,7 @@ import {rigidParts} from '../src/graphics/assets/rigid.js'
 import {steeringAngle,vehicleRig} from '../src/graphics/assets/vehicle.js'
 import {collectionView,placement,planDetail} from '../src/graphics/lod/collection.js'
 import {profile} from '../src/graphics/quality/profiles.js'
+import {palmCrown} from '../src/graphics/vegetation/palmLod.js'
 
 const source=async url=>({bytes:Uint8Array.from(await readFile('assets/graphics/collection/'+url.split('/').pop())).buffer})
 const memory=request=>modelStore({source:request||source,codecs:{meshopt:MeshoptDecoder}})
@@ -88,4 +89,27 @@ test('La instancia original permanece si falla la descarga y se recupera con el 
  assert.equal(frame().high,1)
  assert.equal(p.stats().errors.length,0)
  p.dispose();store.dispose()
+})
+
+test('La copa de recorte conserva los troncos low-poly y su coste se contabiliza sin otra descarga',async()=>{
+ const store=memory(),scene=new T.Scene()
+ let released=0
+ const p=collectionView(scene,store,{crown(){
+   const m=palmCrown()
+   assert.equal(m.geometry.index.count/3,672)
+   assert.equal(m.material.map.image.data.length,65536)
+   m.material.map.addEventListener('dispose',()=>released++)
+   return m
+ }})
+ p.set([placement('palmera'),placement('palmera',2.2,0,-1.7)])
+ const frame=canopy=>p.before(camera,720,quality('eco'),{canopy})
+ frame(true);await p.ready()
+ const before=frame(false)
+ assert.equal(before.triangles,2024)
+ const after=frame(true)
+ assert.equal(after.triangles,1592)
+ assert.equal(p.stats().loads,1)
+ assert.equal(p.root.children.filter(c=>c.visible).length,2)
+ p.dispose();store.dispose()
+ assert.equal(released,1)
 })

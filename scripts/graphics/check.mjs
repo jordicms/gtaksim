@@ -8,6 +8,7 @@ import {profileIds} from '../../src/graphics/quality/profiles.js'
 import {surfaces} from '../../src/graphics/materials/surfaces.js'
 import {verifyModelMaps} from './verify-model.mjs'
 import {collection,collectionId} from '../../src/graphics/assets/collection.js'
+import {views} from '../../src/graphics/showcase/layout.js'
 
 const dir=process.env.BRISA_CAPTURAS
 if(dir)await mkdir(dir,{recursive:true})
@@ -15,9 +16,10 @@ const short=process.argv.includes('--smoke')
 const server=await serve(await readFile('web/Brisa-Graphics.html'))
 const browser=await launch()
 try{
- for(const offline of [false,true]){
+ const exhibit=process.argv.includes('--exhibition')
+ for(const offline of exhibit?[false]:[false,true]){
    const tag=offline?'tactil':'web'
-   const viewport=offline?{width:844,height:390}:{width:1280,height:720}
+   const viewport=offline?{width:844,height:390}:exhibit?{width:1440,height:900}:{width:1280,height:720}
    const page=await browser.newPage({viewport,hasTouch:offline,isMobile:offline,deviceScaleFactor:1})
    const check=watch(page)
    const remote=[]
@@ -60,6 +62,49 @@ try{
        await snap(id)
        return state
      }
+     assert.ok(first.outdoor&&first.models.low>0)
+     if(offline)assert.equal(first.models.high,0)
+     await page.click('[data-mode=enhanced]')
+     for(const [id] of short?views.slice(0,2):views){
+       const state=await inspect(id)
+       assert.equal(state.outdoor,true)
+       assert.ok(state.models.low>0)
+       if(!offline)assert.ok(state.models.high>0)
+       if(exhibit){
+         await page.click('[data-mode=original]')
+         await ready();await snap(id+'-antes')
+         await page.click('[data-mode=enhanced]')
+       }
+     }
+     const here=await inspect('paseo-lab')
+     if(offline){
+       const button=await page.locator('[data-key=up]').boundingBox()
+       const session=await page.context().newCDPSession(page)
+       await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:button.x+10,y:button.y+10}]})
+       await ready()
+       await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+     }else{
+       await page.keyboard.down('w')
+       await ready()
+       await page.keyboard.up('w')
+     }
+     assert.notDeepEqual((await ready()).matrices,here.matrices)
+     await page.click('#home')
+     assert.deepEqual((await ready()).matrices,here.matrices)
+     await page.locator('#hour').fill('1260')
+     await ready();await snap('ocaso')
+     await page.locator('#hour').fill('1340')
+     await ready();await snap('noche')
+     await page.click('#settings')
+     await page.uncheck('#terrace')
+     await page.selectOption('#reference','low')
+     await page.click('#close')
+     await page.click('[data-mode=split]')
+     const partial=await ready()
+     assert.equal(partial.reference,'low')
+     assert.ok(!partial.models.instances['collection.silla-terraza'])
+     await page.click('#settings');await page.click('#reset');await page.click('#close')
+     if(exhibit)continue
      for(const id of ['street.bench','street.bin','tree.palm']){
        const state=await inspect(id)
        assert.equal(state.models.instances[id],id==='tree.palm'?21:1)
