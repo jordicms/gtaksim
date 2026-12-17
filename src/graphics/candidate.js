@@ -54,7 +54,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
      if(!enabled||s.flight)return
      air.update(s.t,true)
      display.before(context.camera,canvas.height,{
-       disabled:quality.high?null:useOriginalInEco,scale:quality.models,vegetation:quality.vegetation,speed:s.speed,
+       disabled:quality.high?null:useOriginalInEco,scale:quality.models,vegetation:quality.vegetation,
+       speed:s.speed,driving:!s.foot,
        direction:direction.set(Math.sin(s.angle),0,-Math.cos(s.angle))
      })
      showing=true

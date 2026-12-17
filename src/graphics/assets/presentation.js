@@ -138,7 +138,12 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
      readPose(mesh,i)
      if(mesh.instanceColor)mesh.getColorAt(i,color)
      else color.set(0xffffff)
-     if(amount<1)original(record).write(world,color,amount)
+     // On departure, prime the far colour and shadow programs before
+     // the first moving transition. At mix=1 this single sample has
+     // zero coverage in both passes. Skip it on foot and in flight.
+     if(amount<1||(options.driving&&record.lastCopy===undefined&&Math.abs(options.speed)<3)){
+       original(record).write(world,color,amount)
+     }
      if(!amount)continue
      if(amount<1)stats.transitions++
      const id=binding.asset.id
@@ -162,17 +167,26 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
  }
  function before(camera,height,options={}){
    after()
-   frame++
    for(const pool of activeLow)pool.mesh.visible=false
    activeLow.clear()
    const {scale=1,speed=0,flight=false,enabled=true,prefetch=true}=options
+   // Preserve the city's moving batches at speed. Keep the bounded set
+   // of already-prepared parts warm for braking. Sector removal still
+   // unregisters sources, and disabling the feature always releases it.
+   const driving=enabled&&options.driving&&!flight
+   const detail=driving?1-T.MathUtils.smoothstep(Math.abs(speed),9,17):1
+   wanted.clear();candidates.clear()
+   if(detail)frame++
    stats={instances:{},transitions:0,queries:0,frame}
+   if(!detail){
+     for(const state of assets.values())if(state.controller&&!state.handle)release(state)
+     return stats
+   }
    const focal=focalLength(camera,height)
-   const motion=(flight?.4:1)/(1+Math.min(1,Math.abs(speed)/55)*.32)
+   const motion=(flight?.4:detail)/(1+Math.min(1,Math.abs(speed)/55)*.32)
    camera.updateMatrixWorld()
    frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    ahead(camera.position,options.direction??camera.getWorldDirection(direction),speed,flight,lead)
-   wanted.clear();candidates.clear()
    let radius=0
    for(const state of assets.values()){
      const {asset}=state

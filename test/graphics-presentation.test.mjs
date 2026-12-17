@@ -129,6 +129,47 @@ for(const [mode,eco=false] of [['selection'],['selection',true],['real'],['low']
  })
 }
 
+test('Acelerar, frenar y bajar del coche conserva la pose y reutiliza los lotes de la calle',async()=>{
+ const group=await street(),scene=new T.Scene(),store=cityStore()
+ const matrices=group.children.map(all)
+ scene.add(group)
+ const p=presentation(scene,store,{library:cityCatalog()})
+ const rest=await one(p,{driving:true,speed:0})
+ const ids={'street.bench':1,'street.bin':1}
+ assert.deepEqual(rest.instances,ids)
+ const low=p.root.children.filter(o=>o.name.includes('original'))
+ assert.equal(low.length,2)
+ assert.ok(low.every(m=>m.count===1&&m.geometry.attributes.brisaMix.getX(0)===1))
+ const seat=p.root.children.find(o=>o.material.name==='teak')
+ assert.ok(seat)
+ p.after()
+ p.before(cam,720,{driving:true,speed:1})
+ assert.ok(low.every(m=>!m.visible))
+ let transition=false
+ for(let speed=9;speed<17;speed+=.1){
+   const current=p.before(cam,720,{driving:true,speed})
+   if(current.transitions)transition=true
+ }
+ assert.ok(transition)
+ for(let i=0;i<150;i++){
+   const fast=p.before(cam,720,{driving:true,speed:i%2?34:-19})
+   assert.deepEqual(fast.instances,{})
+   assert.equal(fast.queries,0)
+   assert.ok(!p.root.visible&&group.children.every(o=>o.visible))
+ }
+ const stopped=p.before(cam,720,{driving:true,speed:0})
+ assert.deepEqual(stopped.instances,ids)
+ assert.equal(store.stats().loads,2)
+ assert.equal(seat.parent,p.root)
+ assert.deepEqual(p.before(cam,720,{driving:false,speed:30}).instances,ids)
+ p.after()
+ assert.deepEqual(group.children.map(all),matrices)
+ p.before(cam,720,{driving:true,speed:30,enabled:false})
+ assert.equal(store.stats().active,0)
+ assert.equal(seat.parent,null)
+ p.dispose();store.dispose()
+})
+
 test('La copa plegada ahorra geometría conservando cada pose y el color de la palmera',async()=>{
  const scene=new T.Scene(),store=cityStore()
  const b=avenue(scene,()=>.22,{Seto:new T.BoxGeometry()})
