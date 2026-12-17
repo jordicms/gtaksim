@@ -51,7 +51,11 @@ export function collectionAssets(){
        minPixels:style==='real'?pixels:6,budget:{triangles,draws,downloadBytes:bytes,residentBytes:memory}}
    })
    const budget=Object.fromEntries(Object.keys(lod[0].budget).map(k=>[k,Math.max(...lod.map(d=>d.budget[k]))]))
-   return {id:collectionId(key),label,node:key,group,span:spans[key]??span,front,budget,
+   const bounds={
+     min:files.real.min.map((x,i)=>Math.min(x,files.low.min[i])),
+     max:files.real.max.map((x,i)=>Math.max(x,files.low.max[i]))
+   }
+   return {id:collectionId(key),label,node:key,group,span:spans[key]??span,front,budget,bounds,
      placement:{metresPerUnit:1,anchor:[0,0,0],rotation:[0,0,0]},
      instancing:{enabled:true,shadows:true,cell:180},vegetation:group==='plant',
      materials:{teak:'wood',trunk:'wood',glass:'glass',paint:'metal',foliage:'leaf'},

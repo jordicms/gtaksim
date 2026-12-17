@@ -11,15 +11,16 @@ const white=new T.Color(0xffffff)
 export function placement(key,x=0,y=0,z=0,yaw=0,size=1,extras={}){
  const asset=catalog.get(collectionId(key))
  const transform=new T.Matrix4().makeRotationY(yaw).scale(new T.Vector3().setScalar(size)).setPosition(x,y,z)
- const center=new T.Vector3(x,y+size*asset.span*.39,z)
- const bounds=new T.Sphere(center,size*asset.span*.86)
- return {asset,transform,bounds,tint:white,retained:false,...extras}
+ const box=new T.Box3(new T.Vector3(...asset.bounds.min),new T.Vector3(...asset.bounds.max))
+ box.expandByScalar(asset.group==='vehicle'?.16:asset.vegetation?.06:.01).applyMatrix4(transform)
+ const bounds=box.getBoundingSphere(new T.Sphere())
+ return {asset,transform,bounds,box,span:size*asset.span,tint:white,retained:false,...extras}
 }
 
 // The expensive budget is shared by the exhibition, in addition to the
 // normal low-detail scene. Prefer the largest objects on screen, with a
 // small retention bonus to avoid oscillating on equal projected sizes.
-export function planDetail(list,camera,height,quality,{force,transitions=true,culling=true}={}){
+export function planDetail(list,camera,height,quality,{force,transitions=true,culling=true,enabled=true,disabled}={}){
  const focal=focalLength(camera,height)
  const frustum=new T.Frustum()
  camera.updateMatrixWorld()
@@ -27,16 +28,24 @@ export function planDetail(list,camera,height,quality,{force,transitions=true,cu
  const visible=[]
  let limit=quality.detailTriangles
  for(const item of list){
-   const {asset,bounds}=item
+   const {asset,bounds,span:size}=item
    const d=camera.position.distanceTo(bounds.center)
-   const size=bounds.radius/.86
+   const inView=force||!culling||frustum.intersectsBox(item.box)
    if(!force){
-     if(culling&&d>15&&!frustum.intersectsSphere(bounds))continue
+     // Keep a low-cost band of off-camera casters for nearby shadows.
+     if(!inView&&bounds.distanceToPoint(camera.position)>10)continue
      if(d>reach(asset.lod[1],size,focal,1))continue
+     if(!enabled||disabled?.has(asset.group)){
+       if(item.fallback)item.fallback.visible=true
+       continue
+     }
    }
    const range=reach(asset.lod[0],size,focal,asset.vegetation?quality.vegetation:quality.models)
-   item.priority=size/Math.max(1,d)*(item.retained?1.12:1)
-   item.mix=force?Number(force==='real'):transitions?detailMix(d,range):Number(d<range)
+   // Weight coverage by the cost of the silhouette. Otherwise a handful
+   // of large background crowns consume the whole budget before any chairs.
+   const expense=1+Math.sqrt(asset.lod[0].budget.triangles/1800)
+   item.priority=size/Math.max(1,d)/expense*(item.retained?1.12:1)
+   item.mix=force?Number(force==='real'):!inView?0:transitions?detailMix(d,range):Number(d<range)
    visible.push(item)
  }
  if(!force){
@@ -113,11 +122,12 @@ export function collectionView(parent,store){
    frame++
    last={frame,instances:{},transitions:0,high:0,low:0,triangles:0}
    finish.update(options)
-   for(const p of items)if(p.fallback)p.fallback.visible=true
-   const visible=options.enabled===false?[]:planDetail(items,camera,height,quality,options)
+   for(const p of items)if(p.fallback)p.fallback.visible=false
+   const visible=planDetail(items,camera,height,quality,options)
    for(const p of visible){
      const {asset,mix}=p
-     if(options.disabled?.has(asset.group))continue
+     if(p.fallback)p.fallback.visible=true
+     if(options.enabled===false||options.disabled?.has(asset.group))continue
      const high=mix>0?request(asset,0):null
      const low=mix<1||high?.error?request(asset,1):resources.get(asset.lod[1].url)
      if(!high?.parts&&!low?.parts)continue
@@ -129,7 +139,7 @@ export function collectionView(parent,store){
      if(p.fallback)p.fallback.visible=false
    }
    for(const slot of resources.values()){
-     if(!slot.error&&slot.used<frame-45){release(slot);continue}
+     if(slot.used<frame-45){release(slot);continue}
      for(const part of slot.parts??[])part.batch?.finish()
    }
    root.visible=!!(last.low+last.high)

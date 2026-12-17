@@ -45,7 +45,11 @@ for(const item of source.models){
      bottom:+bbox.min.y.toFixed(5),hash:sha256(file)}
    costs.push(metrics)
    manifest[key]??={}
-   manifest[key][style]={file:name,bytes:file.length,memory:bytes,triangles,draws}
+   // Bound actual vertices, including off-centre tree crowns, mirrors and
+   // the buried umbrella mast. Round outwards to millimetres.
+   const min=bbox.min.toArray().map(n=>Math.floor(1000*n)/1000)
+   const max=bbox.max.toArray().map(n=>Math.ceil(1000*n)/1000)
+   manifest[key][style]={file:name,bytes:file.length,memory:bytes,triangles,draws,min,max}
    derived.push({name,file})
  }finally{disposeModel(model)}
 }

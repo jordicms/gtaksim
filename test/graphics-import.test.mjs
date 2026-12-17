@@ -22,6 +22,8 @@ test('Los 50 derivados se pueden cargar con Three y Meshopt sin el ZIP ni herram
    const {key,style}=item
    const ref=source.rows.find(r=>r.key===key&&r.style===style)
    const desc=inventory[key][style]
+   assert.equal(desc.min.length,3)
+   assert.ok(desc.max.every((v,i)=>Number.isFinite(v)&&v>desc.min[i]))
    const raw=await readFile(directory+desc.file)
    assert.equal(sha256(raw),item.hash)
    const json=glbJSON(raw)
