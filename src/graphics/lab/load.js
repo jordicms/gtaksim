@@ -47,10 +47,23 @@ export async function load(canvas,mobile,status,diagnoseMemory=false){
  const store=modelStore({source:modelSource({pack:window.graphicsPack}),generate,codecs:{meshopt:MeshoptDecoder}})
  const textureSource=window.reliefPack||'./relieve.webp'
  const levels=new Map()
- let current
+ let current,wanted
  function texture(size){
-   if(!levels.has(size))levels.set(size,prepareSurfaces(canvas,size===256,textureSource))
-   current=levels.get(size)
+   wanted=size
+   if(!levels.has(size)){
+     // Keep the completion of a slow 512 px decode from reporting that
+     // Eco is ready while the smaller texture is still loading.
+     const level={}
+     const dataset={set materials(status){
+       level.status=status
+       if(size===wanted)canvas.dataset.materials=status
+     }}
+     level.maps=prepareSurfaces({dataset},size===256,textureSource)
+     levels.set(size,level)
+   }
+   const level=levels.get(size)
+   current=level.maps
+   canvas.dataset.materials=level.status
  }
  texture(mobile?256:512)
  const facade=facadeControl({get value(){return current.value}})

@@ -51,6 +51,14 @@
   <div class="panelHead"><b>Ajustes gráficos</b><button id="close" aria-label="Cerrar ajustes">×</button></div>
   <div class="segments" role="group" aria-label="Perfil gráfico" id="profiles"></div>
   <p id="resolution"></p>
+  <details id="buffers">
+   <summary>Calidad de ambas vistas</summary>
+   <label>Relieve<select id="photoSize"><option value="256">256 px</option><option value="512">512 px</option></select></label>
+   <label>Mapa de sombras<select id="shadowSize">
+    <option value="1024">1024 px</option><option value="2048">2048 px</option><option value="3072">3072 px</option>
+   </select></label>
+   <label>Suavizado HDR<select id="samples"><option value="4">MSAA ×4</option><option value="0">Sin MSAA</option></select></label>
+  </details>
   <div id="cityChoice" hidden>
    <label>Catálogo urbano<select id="source"></select></label>
    <p class="note" id="sourceNote"></p>

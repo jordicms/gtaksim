@@ -77,6 +77,22 @@ try{
        }
      }
      const here=await inspect('paseo-lab')
+     if(!offline){
+       await page.click('#settings')
+       await page.click('#buffers summary')
+       const changed=[['photoSize','256'],['shadowSize','1024'],['samples','0']]
+       for(const [id,value] of changed)await page.selectOption('#'+id,value)
+       const result=await ready()
+       assert.equal(result.settings.samples,0)
+       assert.equal(result.settings.shadow,1024)
+       assert.equal(result.materials,'256')
+       await page.click('#reset')
+       const restored=await ready()
+       assert.equal(restored.materials,'512')
+       assert.equal(restored.settings.samples,4)
+       await page.click('#buffers summary')
+       await page.click('#close')
+     }
      if(offline){
        const button=await page.locator('[data-key=up]').boundingBox()
        const session=await page.context().newCDPSession(page)

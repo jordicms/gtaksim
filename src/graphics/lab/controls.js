@@ -130,6 +130,11 @@ export function controls(state,actions){
    state.profile=p
    for(const button of $('profiles').children)button.setAttribute('aria-pressed',button.dataset.id===id)
    $('quality').textContent=id.toUpperCase()
+   $('photoSize').value=p.texture
+   $('shadowSize').value=p.shadowSize||1024
+   $('shadowSize').disabled=!p.shadowSize
+   $('samples').value=p.post.samples
+   $('samples').disabled=!(p.post.enabled&&state.hdr)
    const defaults={shadows:!!p.shadowSize,reflections:p.reflections,lighting:p.lighting,
      ao:p.post.ao,bloom:p.post.bloom,bounce:true,haze:true,natural:true,
      brake:false,blink:false,reverse:false,lamps:true}
@@ -139,6 +144,12 @@ export function controls(state,actions){
      state.flags[key]=$(key).checked=value
      $(key).disabled=(key==='ao'||key==='bloom'||key==='natural')&&(!p.post.enabled||!state.hdr)
    }
+   actions.changed()
+ }
+ for(const name of ['photoSize','shadowSize','samples'])$(name).onchange=()=>{
+   const p=state.profile
+   state.profile=actions.profile(p.id,{texture:+$('photoSize').value,
+     shadowSize:p.shadowSize?+$('shadowSize').value:0,post:{samples:+$('samples').value}})
    actions.changed()
  }
  for(const id of profileIds){
@@ -245,6 +256,7 @@ export function controls(state,actions){
    labels()
    const surface=state.id.startsWith('surface.')?state.id.slice(8):null
    const sample=!!(asset||surface||source||state.outdoor)
+   $('buffers').hidden=sample&&!state.outdoor
    $('cityChoice').hidden=sample&&!['street.bench','street.bin','tree.palm'].includes(state.id)
    $('focusLabel').hidden=sample||state.id==='vuelo'
    const available=new Set(['shadows','materials','reflections'])

@@ -87,8 +87,8 @@ async function start(){
      direction:bearing.set(Math.sin(s.angle),0,-Math.cos(s.angle)),
      variants:state.variants,transitions:state.flags.transitions,prefetch:state.flags.prefetch}
  }
- function setProfile(id){
-   const p=profile(id,display())
+ function setProfile(id,options){
+   const p=profile(id,display(),options)
    Object.assign(graphics,{resolution:p.resolution,ground:p.ground,air:p.air,shadows:!!p.shadowSize})
    graphics.post.enabled=p.post.enabled;graphics.post.samples=p.post.samples
    texture(p.texture);store.setLimit(p.assetBytes)
@@ -107,7 +107,10 @@ async function start(){
  }
  const ui=controls(state,{
    profile:setProfile,
-   resize(){state.profile=setProfile(state.profile.id)},
+   resize(){
+     const {id,texture,shadowSize,post}=state.profile
+     state.profile=setProfile(id,{texture,shadowSize,post})
+   },
    changed,
    materials,
    focus(value){
@@ -205,7 +208,8 @@ async function start(){
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
      matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
      city,outdoor,focus:state.focus,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
-     materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
+     settings:{flags:{...state.flags},texture:state.profile.texture,shadow:state.profile.shadowSize,
+       samples:state.profile.post.samples,exposure:state.exposure},materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
    Object.assign(window.brisaGraphics,{measure:capture.measure,photo:capture.photo,system:capture.system,gpu,
      scene:ui.changeScene,profile:ui.changeProfile,mode:ui.mode})
