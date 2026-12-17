@@ -51,6 +51,16 @@ export function retailBlocks(map,solid,labels=[]){
      if(style.id==='caravanas-tauro')face.way=224867479
      if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
    }
+   if(style.id==='buddha-benicassim'){
+     face.nonResidential=true
+     face.curb=0
+     // The unnamed service road only carries the town name in OSM.
+     // Leave the venue in the pub directory, without a street plaque.
+     if(bi===15222){
+       face.gallery=[artwork.indexOf(i===3?'buddha-mural':'buddha-alto')]
+       face.galleryDepth=.06
+     }
+   }
    if(style.id==='benikarts'){
      face.curb=0
      if(!corner)face.way=23972583
@@ -182,7 +192,16 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='benikarts'){
+   if(row.id==='buddha-benicassim'){
+     wing(15221,4,'buddha-bar')
+     wing(15221,2,'buddha-canas')
+     wing(15221,1,'buddha-canas')
+     wing(15221,0,'buddha-puerta')
+     wing(15222,6,'buddha-puerta')
+     wing(15223,1,'buddha-bar')
+     wing(15223,2,'buddha-puerta')
+     wing(15223,3,'buddha-canas')
+   }else if(row.id==='benikarts'){
      wing(3694,1,'karts-caseta')
      wing(3694,0,'karts-servicio')
      wing(3694,2,'karts-servicio')

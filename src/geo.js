@@ -173,6 +173,7 @@ export function elevation(map){
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
+ const sala=map.roads?.some(r=>r.id===23945576)
  const kart=map.roads?.some(r=>r.id===26183195)
  const frares=map.pools?.some(p=>p[0][0]===-779.6&&p[0][1]===883.2)
  const poolCourts=map.roads?.some(r=>r.id===297971729)
@@ -190,6 +191,12 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   // Level dance floor between the bar, raised terrace and sculpture.
+   // Return to the road grade beyond the screen and service entrance.
+   if(sala&&x> -1086&&x< -1028&&z>977&&z<1049){
+     const u=clamp(Math.min((x+1086)/11,(-1028-x)/16,(z-977)/14,(1049-z)/15),0,1)
+     return value+(30.51-value)*u*u*(3-2*u)
+   }
    // One level for the café, pit roof, stairs and lookout. Fade back
    // into the slope on both ends of the track and before the road.
    if(kart&&x> -1278&&x< -1176&&z>776&&z<839){

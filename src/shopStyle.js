@@ -216,10 +216,14 @@ const ocioStyles={
 const kartStyles={
  'benikarts':['blanco','none','caps','white'],
 }
-export const centreShops=[...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const salaStyles={
+ 'buddha-benicassim':['negro','none','caps','white'],
+}
+export const centreShops=[...Object.keys(salaStyles),...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'buddha-mural':'buddha-benicassim','buddha-alto':'buddha-benicassim',
  'karts-cafe':'benikarts','karts-taller':'benikarts','karts-bar':'benikarts','karts-ojo':'benikarts',
  'kristal-piso':'kristal-bolera','kristal-esquina':'kristal-bolera','kristal-lateral':'kristal-bolera',
  'fo-vidrio':'fobesa',
@@ -238,6 +242,10 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'buddha-bar':'buddha-benicassim',
+ 'buddha-canas':'buddha-benicassim',
+ 'buddha-puerta':'buddha-benicassim',
+
  'karts-servicio':'benikarts',
  'karts-caseta':'benikarts',
  'karts-motor':'benikarts',
@@ -621,6 +629,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...salaStyles,
  ...kartStyles,
  ...ocioStyles,
  ...navesStyles,

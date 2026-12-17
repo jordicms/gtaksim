@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. Los comercios de Gual, Bodolz, Évian y Les Torres tienen frentes a medida. El polígono del Desert suma el recorrido entre los patios, las naves de Ricardo de la Cierva e Isaac Peral. En Frares se puede recorrer a pie el recinto de Kristal y El Barko y comparar los cuatro chalés del número 9. En Benikarts, la escalera lleva del aparcamiento a la terraza sobre boxes.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. Los comercios de Gual, Bodolz, Évian y Les Torres tienen frentes a medida. El polígono del Desert suma el recorrido entre los patios, las naves de Ricardo de la Cierva e Isaac Peral. En Frares se puede recorrer a pie el recinto de Kristal y El Barko y comparar los cuatro chalés del número 9. En Benikarts, la escalera lleva del aparcamiento a la terraza sobre boxes. En Buddha se puede atravesar el patio, subir a la pérgola y hablar con quienes bailan por la noche.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,13 +32,19 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 541 fachadas hechas a medida y 7 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 542 fachadas hechas a medida y 6 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Ocio.** Revisar las entradas de Buddha y las piscinas y toboganes de Aquarama.
+1. **Ocio.** Revisar las taquillas, los accesos, las piscinas y los toboganes de Aquarama.
 2. **Montaña.** Completar las fachadas y los accesos de los restaurantes del interior y del Club Montornés.
 3. **Viviendas.** Extender los grupos de fachadas repetidas por dimensiones y revisar los cambios de detalle entre la calle y el vuelo.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 56 · El patio de Buddha · 17 de diciembre de 2026
+
+- [La Santa y Buddha](README.md#el-patio-de-buddha) comparten un destino en la vía de servicio. Las [vistas 886 a 893](COMERCIOS.md#buddha-junto-a-aquarama) recogen el mural, las dos entradas y la figura dorada. La escultura se dibuja en una sola malla.
+- Veinte escalones unen el patio y la terraza. En la pista, el público baila al anochecer y participa en las conversaciones a pie. El juego aprovecha las dos luces del centro cuando el jugador está en el recinto.
+- La guía reúne 1.234 destinos, con trece vistas nuevas. Las pruebas recorren los dos accesos, la escalera y la salida de seis coches con las dos físicas. La guía incluye dieciocho comparaciones de día y de noche.
 
 ## Iteración 55 · Las curvas de Benikarts · 17 de diciembre de 2026
 

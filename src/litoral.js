@@ -183,7 +183,12 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    const stride=Math.min(1,Math.abs(v)),phase=(w.travelled||0)*4.7+seed*37
    const scale=player?1:seated?.942+.08*(seed*17%1):.9+.13*(seed*17%1)
    const running=player?T.MathUtils.smoothstep(Math.abs(v),4,9.5):0
-   const bounce=dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2+running*.064*(1-Math.cos(2*phase))
+   // At the outdoor club, keep the shoes on the floor. A small knee
+   // bend takes the hips down by the lost vertical length of the legs.
+   const club=dance&&w.venue==='buddha-benicassim'
+   const music=club?s.t*6.42+seed*3.1:0
+   const bend=club?.155+.09*Math.sin(music)+.032*Math.sin(2*music):0
+   const bounce=club?-.85*scale*(1-Math.cos(bend)):dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2+running*.064*(1-Math.cos(2*phase))
    const pavement=seated?(w.sitting??.57)-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
    const level=s.bridge?.heightFor(player?s.foot:w)||height
    const kerb=level!==height&&s.bridge.pavement(p)
@@ -194,9 +199,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
      contacts.setMatrixAt(contacts.count++,footprint)
    }
    const idle=1-stride,chat=seated||w.type==='local',beat=s.t*2.7+seed*37
-   const lean=seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride-.167*running+.012*idle*Math.sin(beat)
-   const torso=(seated&&actor.dining||actor.torso)(matrix,color,lean,
-      dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,.075*stride*Math.sin(phase))
+   const lean=club?(w.style==='dj'?-.24:-.054)+.043*Math.sin(music):seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride-.167*running+.012*idle*Math.sin(beat)
+   const torso=((seated||club)&&actor.dining||actor.torso)(matrix,color,lean,
+      dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,club?.156*Math.sin(music*.5):.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
    const headPose=head(torso,color,(chat?.065:.018)*Math.sin(beat*1.6),.024*Math.sin(beat*.4),null,
         idle*(chat?.17:.32)*Math.sin(beat*.52)-.06*stride*Math.sin(phase))
@@ -215,6 +220,18 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
        const talk=j===(seed<.5?1:0)?.5+.5*Math.sin(beat*.9):0
        const upper=arm(torso,color,.91-lean+.094*talk,-k*.078)
        hand(upper,color,.43+talk*.562)
+       continue
+     }
+     if(club&&!flinch){
+       const leg=thigh(torso,color,bend-lean,k*.091-.08*Math.sin(phase+s.t*5))
+       shin(leg,color,-bend*1.86)
+       const wave=.5+.5*Math.sin(music*.5+k*.74+seed*4)
+       const high=w.style==='reach'||w.style==='wave'&&j===(seed<.5?1:0)
+       const desk=w.style==='dj',pulse=w.style==='pulse'
+       const raise=desk?.041:high?1.76+.648*wave:pulse?.24+.26*wave:.088+.21*wave
+       const pitch=desk?.93-.254*wave:high?.43:pulse?.35+.326*wave:.27+.22*wave
+       const upper=arm(torso,color,pitch,k*raise)
+       hand(upper,color,desk?.59+.217*wave:high?.435+.377*wave:pulse?1.14+.26*wave:.59)
        continue
      }
      const swing=k*Math.sin(phase)*stride
@@ -240,6 +257,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
    if(s.eurosolGuests&&p[0]>-320&&p[0]<-70&&p[1]>1520&&p[1]<2160){
      for(const w of s.eurosolGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
+   if(s.sala&&dist(p,s.sala.lamps[0])<99){
+     for(const w of s.sala.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
    if(s.kartGuests&&Math.abs(p[0]+1226)<98&&Math.abs(p[1]-815)<90){
      for(const w of s.kartGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)

@@ -26,7 +26,7 @@ export function pickAction(s,x,y,project){
  if(atPlane(s))hit([planeStand],0,3.8,96,{key:'KeyE'})
  if(best)return best
  for(const list of [s.people,s.extras])for(const w of list){
-   if(dist(w.p,s.foot)>5||s.bridge?.different(s.foot,w))continue
+   if(dist(w.p,s.foot)>5||!s.canHear(w))continue
    hit([w.p],.04,1.88,27,{person:w})
  }
  for(const {model,p,a,target} of s.rides()){

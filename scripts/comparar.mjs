@@ -4,6 +4,26 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ sala:{title:"Buddha",views:[
+  ["tras-la-tapia-gris","Los pilares de piedra y la sombra de la cubierta marcan el acceso por el aparcamiento."],
+  ["la-taquilla-del-patio","Las dos jardineras de la taquilla dejan paso entre el mostrador y el pilar suelto."],
+  ["la-figura-de-perfil","La figura asoma sobre el cañizo detrás de la valla de la vía de servicio."],
+  ["local-buddha-benicassim","El punto de llegada queda entre la zona de baile y el Buda."],
+  ["el-mural-de-buddha","Las letras claras y el dibujo de la figura van sobre el bar, en la planta superior."],
+  ["el-buda-dorado","La mano alzada, la túnica y las piernas cruzadas se recortan entre palmeras."],
+  ["la-escalera-roja","Veinte escalones de terracota comunican el patio con la terraza."],
+  ["entre-dos-pisos","Las tres mesas bajo la pérgola dejan un pasillo al lado de la barandilla."],
+  ["la-barra-de-madera","Las guirnaldas cuelgan de los travesaños del pórtico."],
+  ["los-platos-de-la-sala","Una mirada a los dos platos y a la pista desde la cabina del DJ."],
+  ["la-pista-encendida","Las luces de la cabina bañan las mesas a ambos lados de la pista."],
+  ["la-noche-en-la-pergola","Desde el piso superior se ve el patio al completo."],
+  ["las-luces-del-buda","La luz de la pista se refleja en los pliegues de la túnica."],
+  ["el-ultimo-disco","El mostrador del fondo y las botellas, pasada la medianoche."],
+  ["la-taquilla-del-patio","La taquilla desde las plazas de aparcamiento en Eco.",true],
+  ["el-buda-dorado","El perfil y la mano siguen siendo visibles con menor resolución.",true],
+  ["la-escalera-roja","Peldaños y pasamanos de la escalera exterior en Eco.",true],
+  ["la-noche-en-la-pergola","Una vista de la pista desde el piso superior en Eco.",true]
+ ]},
  kart:{title:"Benikarts",views:[
   ["hacia-el-karting","A la izquierda, la linde de piedra y los olivos. A la derecha, el arranque de las plazas en espiga."],
   ["el-rotulo-de-go-karts","Las letras caladas sobre cinco montantes se leen desde el lado de la carretera."],

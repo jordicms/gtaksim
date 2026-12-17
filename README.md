@@ -275,6 +275,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Sant Tomàs y La Pau | [Mamma Luisa](https://jordicms.github.io/gtaksim/index.html?vista=local-mamma-luisa), [La Manduca](https://jordicms.github.io/gtaksim/index.html?vista=local-la-manduca), [Cajamar](https://jordicms.github.io/gtaksim/index.html?vista=local-cajamar), [Vin Up](https://jordicms.github.io/gtaksim/index.html?vista=local-vin-up) |
 | Bayer, Estatut y Josep Barberà i Ceprià | [Veintiséis](https://jordicms.github.io/gtaksim/index.html?vista=local-veintiseis), [4 Bis](https://jordicms.github.io/gtaksim/index.html?vista=local-4-bis-bistro), [La Taverna](https://jordicms.github.io/gtaksim/index.html?vista=local-la-taverna) |
 | Pas de les Oliveres | [A pie hacia Ausiàs March](https://jordicms.github.io/gtaksim/index.html?vista=el-arco-de-les-oliveres), [entrada de poniente](https://jordicms.github.io/gtaksim/index.html?vista=la-boca-de-march), [al volante sobre el paseo](https://jordicms.github.io/gtaksim/index.html?vista=la-carretera-al-atardecer). |
+| N-340, junto al parque | [El Buda de día](https://jordicms.github.io/gtaksim/index.html?vista=el-buda-dorado), [la entrada de la sala en noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=176.5&pitch=1.3&fov=36), [la figura de perfil](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=179&pitch=5.25&fov=36) y [la vista desde el piso superior](https://jordicms.github.io/gtaksim/index.html?vista=la-noche-en-la-pergola). |
 | Carrerassa del Mas dels Frares | [El café del karting](https://jordicms.github.io/gtaksim/index.html?vista=local-benikarts), [las ventanas de la entrada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=68&pitch=4&fov=60), [la galería de Benikarts](https://benikarts.com/circuit) y [la parrilla al caer el sol](https://jordicms.github.io/gtaksim/index.html?vista=los-focos-del-karting). |
 | Carrer dels Frares | [La entrada a Kristal](https://jordicms.github.io/gtaksim/index.html?vista=la-verja-blanca), [el frontón y las palmeras](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=54&pitch=3&fov=83), [la terraza al anochecer](https://jordicms.github.io/gtaksim/index.html?vista=cuando-abre-la-terraza) y [las fachadas del 9](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=229&pitch=4&fov=90). |
 | Polígono del Desert | [El patio de Morales](https://jordicms.github.io/gtaksim/index.html?vista=local-morales-air-cooled), [los coches pintados](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544607,0.0559253&heading=200&pitch=8&fov=85), [la entrada de Benimat](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0533505,0.0567044&heading=315&pitch=6&fov=90) y [el molino de Molimar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537864,0.0554553&heading=350&pitch=18&fov=89). |
@@ -314,7 +315,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 885 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 541 alzados a medida. De los otros destinos, 7 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 893 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 542 alzados a medida. De los otros destinos, 6 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
 
@@ -323,6 +324,14 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 En **J → Centro** elige **Del coworking al café** para ver el 9B de Bad Salzdetfurth junto al Nou Café del 11. El buscador acepta **Dynamic**, **Dinamic** y **Coworking**. También puedes salir desde **La esquina del Nou Café** y caminar entre la terraza y las entradas de la clínica y Casa Moldova.
 
 El portal, el gres, el chaflán y el color del café se han contrastado con imágenes de calle. En la referencia de 2022 los bajos del 9B están cerrados. El vidrio, el rótulo y el interior visible son una interpretación de las [referencias de la oficina](COMERCIOS.md#bad-salzdetfurth-y-la-placeta).
+
+### El patio de Buddha
+
+Busca **Buddha** o **La Santa** en Viajes. Los dos nombres llevan a [la misma sala](https://jordicms.github.io/gtaksim/index.html?vista=local-buddha-benicassim). El coche se queda en la vía de servicio. A pie puedes entrar por el paso de la valla o junto a [la taquilla del aparcamiento](https://jordicms.github.io/gtaksim/index.html?vista=la-taquilla-del-patio). Se pueden conducir seis coches de las dos filas del aparcamiento.
+
+Para ver [la pista de noche](https://jordicms.github.io/gtaksim/index.html?vista=la-pista-encendida), pon el reloj del juego a las 23:00. Toca a un bailarín cercano o pulsa **Q** a su lado para hablar. Junto a [la mesa de mezclas](https://jordicms.github.io/gtaksim/index.html?vista=los-platos-de-la-sala) hay una [escalera roja](https://jordicms.github.io/gtaksim/index.html?vista=la-escalera-roja). Sube los veinte peldaños y sigue la barandilla para ver la figura iluminada desde la terraza.
+
+Las [referencias del patio](COMERCIOS.md#buddha-junto-a-aquarama) incluyen la entrada, el mural y el perfil de la figura. Los horarios, los diálogos y el mobiliario son parte del juego. **Brisa-Buddha.html** reúne 18 comparaciones de la escena, cuatro de ellas en Eco.
 
 ### Benikarts y la carrerassa
 
@@ -601,7 +610,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.221 destinos**. En **Todos** aparecen las 592 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.234 destinos**. En **Todos** aparecen las 605 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -994,6 +1003,19 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [La curva de Frares](https://jordicms.github.io/gtaksim/index.html?vista=la-curva-de-frares) | A pie · La franja rojiblanca gira junto a los neumáticos y la malla |
 | ↗ | [Las ruedas junto al camino](https://jordicms.github.io/gtaksim/index.html?vista=las-ruedas-junto-al-camino) | A pie · El cobertizo de techo redondo y la fila de ruedas a dos colores |
 | ↗ | [Los focos del karting](https://jordicms.github.io/gtaksim/index.html?vista=los-focos-del-karting) | A pie · La parrilla y la torre de celosía cuando cae el sol |
+| ↗ | [La taquilla del patio](https://jordicms.github.io/gtaksim/index.html?vista=la-taquilla-del-patio) | A pie · La piedra clara y el mostrador bajo el porche |
+| ↗ | [Tras la tapia gris](https://jordicms.github.io/gtaksim/index.html?vista=tras-la-tapia-gris) | A pie · La entrada junto al aparcamiento y las dos palmeras |
+| ↗ | [El mural de Buddha](https://jordicms.github.io/gtaksim/index.html?vista=el-mural-de-buddha) | A pie · La franja de sombra y la figura blanca sobre la barra |
+| ↗ | [El Buda dorado](https://jordicms.github.io/gtaksim/index.html?vista=el-buda-dorado) | A pie · El pedestal y la mano alzada entre palmeras y cañas |
+| ↗ | [La figura de perfil](https://jordicms.github.io/gtaksim/index.html?vista=la-figura-de-perfil) | A pie · El lado del cañizo desde la vía de servicio |
+| ↗ | [La escalera roja](https://jordicms.github.io/gtaksim/index.html?vista=la-escalera-roja) | A pie · La subida junto a la cabina del DJ |
+| ↗ | [Entre dos pisos](https://jordicms.github.io/gtaksim/index.html?vista=entre-dos-pisos) | A pie · Las copas de las palmeras vistas desde la pérgola |
+| ↗ | [La barra de madera](https://jordicms.github.io/gtaksim/index.html?vista=la-barra-de-madera) | A pie · Bajo las bombillas del porche |
+| ↗ | [Los platos de la sala](https://jordicms.github.io/gtaksim/index.html?vista=los-platos-de-la-sala) | A pie · La mesa de mezclas, los dos platos y el público al otro lado |
+| ↗ | [La pista encendida](https://jordicms.github.io/gtaksim/index.html?vista=la-pista-encendida) | A pie · La cabina entre los dos altavoces a medianoche |
+| ↗ | [La noche en la pérgola](https://jordicms.github.io/gtaksim/index.html?vista=la-noche-en-la-pergola) | A pie · La pista y la barra vistas desde arriba |
+| ↗ | [Las luces del Buda](https://jordicms.github.io/gtaksim/index.html?vista=las-luces-del-buda) | A pie · Dos haces de color sobre los pliegues de la túnica |
+| ↗ | [El último disco](https://jordicms.github.io/gtaksim/index.html?vista=el-ultimo-disco) | A pie · La barra del patio después de la medianoche |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

@@ -439,7 +439,15 @@ export function buildWorld(scene,map,height,props,options={}){
     }
     if(party){
       const light=new T.PointLight(i===3?0xff3ea8:0x42dbff,0,23)
-      light.position.set(x,height(x,z)+3,z);scene.add(light);clubs.push(light)
+      light.position.set(x,height(x,z)+3,z)
+      // The club and the town-centre terraces are out of each other's
+      // light radius. One pair of lamps can serve both, including Eco.
+      if(town?.sala){
+        const [u,v,h]=town.sala.lamps[clubs.length]
+        light.userData.square=light.position.clone()
+        light.userData.sala=new T.Vector3(u,height(u,v)+h,v)
+      }
+      scene.add(light);clubs.push(light)
     }
   }
   const lampMat=new T.MeshBasicMaterial({color:'#fff3ae'})

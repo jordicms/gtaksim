@@ -1,4 +1,5 @@
 import {random,dist} from './geo.js'
+import {seatedAt} from './evening.js'
 
 
 // These extras have stable positions and share the same dialogue and rendering data.
@@ -7,12 +8,15 @@ export function neighbours(s,move,sites=[]){
  const conversations={
   school:['Solo son dos minutos, que hoy dejan la mochila en clase.','¡Y el disfraz era para hoy! ¿Alguien lleva cartulina?','Quien haya aparcado en tercera fila, que levante la mano.'],
   party:['Me han dicho que en la otra calle se oye mejor al DJ.','Una y a casa. Eso lo he dicho ya en tres terrazas.','Demà, esmorzar al poble. Si nos levantamos.'],
+  sala:['¿Has visto la pista desde arriba? La escalera roja está al lado de la cabina.','¡Esa es la que pusieron ayer en la plaza!','Habíamos quedado junto a la palmera. Tendríamos que haber dicho cuál.','De camino he oído los karts desde la carretera.'],
   beach:['Excuse me… Is this the bus to the festival?','¡Esa sombrilla estaba aquí cuando he llegado a las siete!','¿A que no adivinas dónde hemos enterrado las llaves?'],
   local:['Bon dia! La ruta de les Vil·les empieza junto al mar.','Al amanecer, el Voramar tiene otra luz.','El viernes por la noche, pásate por Els Dolors.']
  }
  const seen=new Set()
  s.extras=[]
  s.discovered=()=>seen.size
+ s.canHear=w=>!s.bridge?.different(s.foot,w)&&
+   (w.venue!=='buddha-benicassim'||s.sala.pavement(...s.foot)<1.36)
  s.neighbours=()=>{
   const p=s.player(),rh=s.rhythm,list=[]
   if(rh.h>=8&&rh.h<23)for(const {pos,a,side,style} of sites){
@@ -48,6 +52,11 @@ export function neighbours(s,move,sites=[]){
      list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
    }
   }
+  // Put the dancers in the same list as the other people who can
+  // be spoken to. The plan stays immutable across independent games.
+  if(s.sala&&dist(p,s.sala.lamps[0])<93){
+   for(const w of s.sala.dancers)if(seatedAt(w,rh.h))list.push({...w})
+  }
   for(const w of s.crossers||[])if(dist(p,w.p)<145)list.push(w)
   const previous=new Map(s.extras.filter(w=>w.home).map(w=>[w.home,w]))
   s.extras=list.map(w=>{
@@ -60,7 +69,7 @@ export function neighbours(s,move,sites=[]){
    let gap=5
    for(const v of [...s.extras,...s.people]){
      const d=dist(p,v.p)
-     if(d<gap&&!s.bridge?.different(s.foot,v)){gap=d;s.speaker=v}
+     if(d<gap&&s.canHear(v)){gap=d;s.speaker=v}
    }
   }
  }
@@ -69,7 +78,7 @@ export function neighbours(s,move,sites=[]){
    const {type='local',seed}=s.speaker
    const first=!seen.has(type)&&type!=='local'
    if(first)seen.add(type)
-   const lines=conversations[type]
+   const lines=conversations[s.speaker.venue==='buddha-benicassim'?'sala':type]
    return '«'+lines[Math.floor(seed*lines.length)]+'»'+(first?(seen.size===3?'  ★ Cronista de Benicàssim':'  ·  Historias '+seen.size+'/3'):'')
  }
 }

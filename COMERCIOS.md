@@ -14,13 +14,12 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**541 fachadas dibujadas a medida** de 548 locales con pared. Quedan 7 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**542 fachadas dibujadas a medida** de 548 locales con pared. Quedan 6 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Carretera N-340 | 2 | 1 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
@@ -28,14 +27,14 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
-| Resto del mapa | 457 | 455 | 0 | 2 |
-| **Total del mapa** | 550 | 541 | 7 | 2 |
+| Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
+| Resto del mapa | 393 | 391 | 0 | 2 |
+| **Total del mapa** | 550 | 542 | 6 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Carretera N-340 | 2 | 1 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
@@ -89,6 +88,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Av. Gimeno Tomás | 2 | 2 | 0 | 0 |
 | Bodolz | 2 | 2 | 0 | 0 |
 | Carles Salvador | 2 | 2 | 0 | 0 |
+| Carretera N-340 | 2 | 2 | 0 | 0 |
 | Cierva | 2 | 2 | 0 | 0 |
 | La Sénia Sevilla | 2 | 2 | 0 | 0 |
 | Mossèn Oliver | 2 | 2 | 0 | 0 |
@@ -119,6 +119,11 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Buddha junto a Aquarama
+
+- **Un solo patio.** La ficha de [Buddha Benicasim](https://www.google.com/maps/search/?api=1&query=Buddha%20discoteca%20Benic%C3%A0ssim%20Castell%C3%B3n) y [La Santa en Fourvenues](https://site.fourvenues.com/es/la-santa) dan la misma dirección. La [vista aérea del patio](https://www.google.com/maps/@?api=1&map_action=map&center=40.04862,0.05273&zoom=20&basemap=satellite) sitúa las dos referencias en el mismo conjunto. El buscador acepta los dos nombres. Se conserva el mural con el nombre Buddha de la vista 888. La escena no confirma la programación del local.
+- **La vía de servicio.** En las vistas 886 a 889 destacan la franja blanca, las sombras del pórtico, la figura dorada con la mano derecha alzada y el cañizo. En las vistas 890 a 892 se distinguen la taquilla de piedra, la tapia gris y la subida a la terraza. La vista 893 muestra el muro anterior en blanco. La altura de la figura, los escalones, los muebles y la iluminación nocturna son interpretaciones del juego.
 
 ### Benikarts y la carrerassa
 
@@ -350,9 +355,9 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Referencia | Criterio | Locales |
 |---|---|---:|
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 54 |
-| OSM | Punto o contorno de OpenStreetMap. | 11 |
+| OSM | Punto o contorno de OpenStreetMap. | 10 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 484 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 485 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1250,6 +1255,14 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [883 · Camino al Tossalet](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=302&fov=80&pitch=1) | noviembre de 2024 | Cuneta de tierra y palmito bajo los postes del lado de la montaña. La hilera de plazas sigue la valla. |
 | [884 · Las ruedas del lazo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=1&fov=80&pitch=1) | noviembre de 2024 | Neumáticos amarillos y azules semienterrados. Detrás se ven los negros, la curva y el cobertizo de cubierta redonda. |
 | [885 · El piso del Café-Bar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=68&fov=60&pitch=4) | noviembre de 2024 | Cuatro huecos con rejas. El más ancho queda junto a las letras rojas. En la planta baja hay una máquina de aire y tres pequeñas rejillas. |
+| [886 · Buddha · del otro lado de la valla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=147&fov=80&pitch=3) | noviembre de 2024 | Pórtico de madera, franja de sombra y mural sobre la barra. A la derecha de la explanada, una gran figura sentada. |
+| [887 · Buddha · extremo norte del patio](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=96&fov=80&pitch=3) | noviembre de 2024 | Un muro gris oculta la entrada. Detrás, terraza blanca, escalera exterior de peldaños rojos y travesaños oscuros. |
+| [888 · Buddha · mural sobre la barra](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=157&fov=36&pitch=4) | noviembre de 2024 | Banda oscura con letras claras y una figura en gris. Cubierta blanca sobre un toldo de rayas muy finas. |
+| [889 · Buddha · figura de perfil](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=179&fov=36&pitch=5.25) | noviembre de 2024 | Sobre el pedestal oscuro, la mano derecha está alzada. Al fondo se distinguen los cipreses, una palmera y el cañizo. |
+| [890 · Buddha · entrada por el aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=179&fov=90&pitch=1.5) | noviembre de 2024 | Valla baja negra con un paso junto a la acera, macetones y muro de piedra junto al portillo. |
+| [891 · Buddha · la taquilla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=176.5&fov=36&pitch=1.3) | noviembre de 2024 | Cubierta ligera con dos pilares de piedra, mostrador negro, palmeras y un cactus alto sobre el muro gris. |
+| [892 · Buddha · tapia de la vía de servicio](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488129,0.0525143&heading=179&fov=75&pitch=1.5) | noviembre de 2024 | La tapia opaca solo cubre la esquina. La valla del patio deja ver el edificio y la cabeza dorada. |
+| [893 · Buddha · acceso anterior](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0489496,0.0527847&heading=198&fov=46&pitch=2) | diciembre de 2018 | Comparación de la escalera y la entrada antes de pintar de gris el cerramiento. Se conserva la versión posterior. |
 
 ## Comer
 
@@ -1807,7 +1820,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 |---|---|---|---|---|
 | [Acapulco](https://jordicms.github.io/gtaksim/index.html?vista=local-acapulco) | Pub y música | Josep Barberà i Ceprià, 7 | Portal | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Barberà, 7](https://es.restaurantguru.com/Acapulco-Benicassim) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Acapulco%20Benic%C3%A0ssim) · [Vista 101](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0542005,0.0630666&heading=54&fov=90) |
 | [Ay Cariño BNKSIM](https://jordicms.github.io/gtaksim/index.html?vista=local-ay-carino) | Pub y música | Santa Àgueda, 8 | Portal | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Bufambo](https://bufambo.wordpress.com/) · [Cambio de nombre](https://es.restaurantguru.com/BUFAMBO-Dance-Club-Benicassim-Benicassim) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Ay%20Cari%C3%B1o%20BNKSIM%20Benic%C3%A0ssim) · [Vista 104](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.056692,0.06576&heading=104&fov=89) |
-| [Buddha Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-buddha-benicassim) | Pub y música | Carretera N-340, km 78 | OSM | [OSM](https://www.openstreetmap.org/way/1041946466) · [Guía turística de 2020](https://turismo.benicassim.es/wp-content/uploads/2024/04/guia_servicios_beni_2020.pdf#page=24) |
+| [Buddha Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-buddha-benicassim) | Pub y música | Carretera N-340, km 78 | Revisada | [OSM](https://www.openstreetmap.org/way/1041946466) · [Guía turística de 2020](https://turismo.benicassim.es/wp-content/uploads/2024/04/guia_servicios_beni_2020.pdf#page=24) · [Buddha Benicasim](https://www.google.com/maps/search/?api=1&query=Buddha%20discoteca%20Benic%C3%A0ssim%20Castell%C3%B3n) · [La Santa en Fourvenues](https://site.fourvenues.com/es/la-santa) · [vista aérea del patio](https://www.google.com/maps/@?api=1&map_action=map&center=40.04862,0.05273&zoom=20&basemap=satellite) · [Vista 886](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=147&fov=80&pitch=3) · [Vista 887](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=96&fov=80&pitch=3) · [Vista 888](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=157&fov=36&pitch=4) · [Vista 889](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=179&fov=36&pitch=5.25) · [Vista 890](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=179&fov=90&pitch=1.5) · [Vista 891](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=176.5&fov=36&pitch=1.3) · [Vista 892](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488129,0.0525143&heading=179&fov=75&pitch=1.5) · [Vista 893](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0489496,0.0527847&heading=198&fov=46&pitch=2) |
 | [Casablanca](https://jordicms.github.io/gtaksim/index.html?vista=local-casablanca) | Pub y música | Av. Barcelona, 4 | Revisada | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Casablanca%20mil%20y%20una%20noches%20Benic%C3%A0ssim) · [Vista 110](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565455,0.0686203&heading=175&fov=88) · [Vista 112](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565323,0.0684482&heading=159.74&fov=75) |
 | [El Barko Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-el-barko) | Pub y música | Carrer dels Frares | Revisada | [El Barko en Fourvenues](https://site.fourvenues.com/es/el-barko-benicassim) · [fotos de El Barko](https://www.google.com/maps/search/?api=1&query=El%20Barko%20Benic%C3%A0ssim%20Castell%C3%B3n) · [vista aérea de las pistas y la terraza](https://www.google.com/maps/@?api=1&map_action=map&center=40.0477084,0.0554991&zoom=20&basemap=satellite) · [Vista 848](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=80&fov=85) · [Vista 850](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=42&fov=75&pitch=4) · [Vista 851](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=80&fov=75) |
 | [El Corb](https://jordicms.github.io/gtaksim/index.html?vista=local-el-corb) | Pub y música | Plaça de l’Estació, 11 | Portal | [OSM](https://www.openstreetmap.org/node/10749227824) · [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=El%20Corb%20Benic%C3%A0ssim) · [Vista 107](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0541655,0.0645222&heading=316&fov=90) · [Vista 116](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540375,0.0643756&heading=26.56&fov=42) |

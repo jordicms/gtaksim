@@ -3,6 +3,9 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'buddha-maps':["Buddha Benicasim","https://www.google.com/maps/search/?api=1&query=Buddha%20discoteca%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'sala-santa':["La Santa en Fourvenues","https://site.fourvenues.com/es/la-santa"],
+ 'buddha-aerea':["vista aérea del patio","https://www.google.com/maps/@?api=1&map_action=map&center=40.04862,0.05273&zoom=20&basemap=satellite"],
  'benikarts-campos':["vista de conjunto de la carrerassa","https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=18&basemap=satellite"],
  'benikarts-pista':["Benikarts","https://benikarts.com/circuit"],
  'benikarts-turismo':["Turismo de Benicàssim","https://turismo.benicassim.es/lugar/karting-benikarts/"],
@@ -475,6 +478,11 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### Buddha junto a Aquarama',
+  '',
+  '- **Un solo patio.** La ficha de '+source('buddha-maps')+' y '+source('sala-santa')+' dan la misma dirección. La '+source('buddha-aerea')+' sitúa las dos referencias en el mismo conjunto. El buscador acepta los dos nombres. Se conserva el mural con el nombre Buddha de la vista 888. La escena no confirma la programación del local.',
+  '- **La vía de servicio.** En las vistas 886 a 889 destacan la franja blanca, las sombras del pórtico, la figura dorada con la mano derecha alzada y el cañizo. En las vistas 890 a 892 se distinguen la taquilla de piedra, la tapia gris y la subida a la terraza. La vista 893 muestra el muro anterior en blanco. La altura de la figura, los escalones, los muebles y la iluminación nocturna son interpretaciones del juego.',
+  '',
   '### Benikarts y la carrerassa',
   '',
   '- **De la carretera a la escalera.** Tanto la ficha de '+source('benikarts-pista')+' como '+source('benikarts-turismo')+' indican el km 987 de la N-340. La llegada en coche utiliza la carrerassa. En las vistas 861 a 867 la escalera queda entre dos palmeras frente a la puerta de la cafetería. El antiguo acceso del menú llevaba al lateral del edificio.',

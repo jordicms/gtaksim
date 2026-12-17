@@ -62,7 +62,7 @@ function models(fronts,buildings){
    const faces=fronts.get(b)
    if(!faces)continue
    for(const [i,t] of Object.entries(faces)){
-     if(!t.house||!t.stores?.some(s=>!s.corner)||t.house==='convent'||t.house==='brise')continue
+     if(t.nonResidential||!t.house||!t.stores?.some(s=>!s.corner)||t.house==='convent'||t.house==='brise')continue
      const edge=+i,a=b.p[edge],end=b.p[(edge+1)%b.p.length],width=dist(a,end)
      if(width<3.6||width>34)continue
      const pitch=t.kind==='bayer'||t.kind==='cross'?3.09:t.kind==='avenue'?3.88:3.47

@@ -167,7 +167,13 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.signals(s.t,light)
    const lamp=T.MathUtils.smoothstep(1-light,.12,.88)
    world.lampMat.color.setRGB(.89+1.88*lamp,.82+1.02*lamp,.66+.31*lamp)
-   clubs.forEach((v,i)=>v.intensity=party?79+36*sin(s.t*7+i):0)
+   clubs.forEach((v,i)=>{
+     const {sala,square}=v.userData
+     const patio=sala&&Math.abs(p[0]-sala.x)<90&&Math.abs(p[1]-sala.z)<90
+     if(sala)v.position.copy(patio?sala:square)
+     const on=patio?h>=20.5||h<3.35:party
+     v.intensity=!on?0:patio?56+22*sin(s.t*2.75+i):79+36*sin(s.t*7+i)
+   })
    const pose=s.lab?.pose
    car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)
    shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
