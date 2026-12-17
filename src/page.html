@@ -7,6 +7,7 @@
 <canvas id="view"></canvas><canvas id="aerial" hidden></canvas>
 <div id="shade"></div>
 <main id="hud">
+ <div id="graphicsNotice" hidden role="status"></div>
  <div id="brand"><svg viewBox="0 0 46 46" width="46" height="46"><defs><clipPath id="disc"><circle cx="23" cy="23" r="22"/></clipPath></defs><g clip-path="url(#disc)"><rect width="46" height="46" fill="#ffb542"/><path d="M-1 24Q8 16 22 22T47 20V50H-1" fill="#102632"/><path d="M-1 27Q10 19 22 25T47 23M-1 34Q10 26 22 32T47 30M-1 41Q10 33 22 39T47 37" stroke="#fff9db" stroke-width="3" fill="none"/></g></svg><div>BRISA<small>BENICÀSSIM</small></div></div>
  <nav><button id="tripKey" aria-label="Viajes rápidos" title="Viajes rápidos · J"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Viajes</span></button><button id="clock" title="Cambiar hora y día"><span id="sun">☀</span><span id="day"></span><b id="time"></b></button>
  <button id="audio" aria-label="Activar o silenciar el sonido"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="speaker" d="m16 10 5 5m0-5-5 5"/></svg></button>
@@ -151,6 +152,10 @@
    <article id="settings" hidden>
     <button id="toDevice">Medir este dispositivo ↗<small>Dos vueltas de tráfico · 1 min<br>Se reinicia la partida y se conservan las marcas.</small></button>
     <div class="row" id="displayQuality"><button id="quality"></button><button id="flat">Vista cenital</button></div>
+    <div id="graphicsSettings" class="row" hidden>
+      <button id="graphicsMode" aria-pressed="true" aria-keyshortcuts="Y">Gráficos · Mejorados</button>
+      <small>Pulsa Y para cambiar</small>
+    </div>
     <div id="clarity" hidden>
       <div class="clarity-head"><h3 id="clarityTitle">Nitidez 3D</h3><span id="renderSize"></span></div>
       <div class="clarity-pick" role="group" aria-labelledby="clarityTitle" aria-describedby="clarityDetail">

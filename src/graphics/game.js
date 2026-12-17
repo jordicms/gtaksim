@@ -1,11 +1,11 @@
-import {Vector3} from 'three'
+import {Vector3,Vector4} from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {createView as gameView} from '../render.js'
 import {presentation} from './assets/presentation.js'
 import {modelStore,modelSource} from './assets/models.js'
-import {cityCatalog} from './assets/city.js'
+import {library} from './assets/library.js'
 import {streetModel} from './assets/street.js'
-import {collectionFinish} from './materials/collection.js'
+import {decorateStreet} from './materials/street.js'
 import {facadeControl,surfaceLibrary} from './materials/surfaces.js'
 import {wind} from './vegetation/wind.js'
 import {grow} from './vegetation/grove.js'
@@ -13,13 +13,14 @@ import {applyShadows,profile} from './quality/profiles.js'
 import {daylight} from './lighting/daylight.js'
 import {filmControls} from './postprocessing/film.js'
 
-// Only the candidate bundle routes the main game's createView call here.
-// The simulation, quality switch, adaptive resolution, cameras, sectors,
-// missions, vehicles, aircraft and the entire HUD still belong to Brisa.
+// Use the original game view for the city, controls, simulation and cameras.
+// Only the visual presentation of existing batches changes.
 export function createView(canvas,map,s,mobile,car,models,options){
  const pack=window.graphicsPack
  delete window.graphicsPack
- const cache=modelStore({source:modelSource({pack}),codecs:{meshopt:MeshoptDecoder},async generate(kind,signal){
+ if(!pack)return gameView(canvas,map,s,mobile,car,models,options)
+ const highAssets=library(pack.assets),ecoAssets=highAssets.replace('street.bench',pack.ecoBench)
+ const cache=modelStore({source:modelSource({pack:pack.models}),codecs:{meshopt:MeshoptDecoder},async generate(kind,signal){
    if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
    await new Promise(resolve=>requestAnimationFrame(resolve))
    signal.throwIfAborted()
@@ -27,11 +28,12 @@ export function createView(canvas,map,s,mobile,car,models,options){
  }})
  const facade=facadeControl(options.surfaces)
  const materials=surfaceLibrary(facade.maps)
- const air=wind(),street=collectionFinish(),post=filmControls(),direction=new Vector3()
+ const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()
  const light={bounce:true,haze:true}
  const useOriginalInEco=new Set(['tree.pine','tree.cypress','plant.hedge','plant.shrub','plant.grass'])
- const toggle=document.getElementById('reviewGraphics'),message=document.getElementById('reviewNotice')
- let enabled=new URLSearchParams(location.search).get('graficos')!=='actual'
+ const toggle=document.getElementById('graphicsMode'),message=document.getElementById('graphicsNotice')
+ const initial=new URLSearchParams(location.search).get('graficos')
+ let enabled=initial!=='actual'&&initial!=='original'
  let context,display,quality,showing=false,timer
  function notify(text){
    message.textContent=text
@@ -40,7 +42,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    timer=setTimeout(()=>message.hidden=true,1500)
  }
  function decorate(material,asset,depth){
-   if(asset.finish)street.decorate(material,depth,asset.finish,1,asset.hardware)
+   if(asset.finish)decorateStreet(material,depth,trim,asset.hardware)
    else{
      materials.decorate(material,asset)
      air.decorate(material,asset,depth)
@@ -71,14 +73,13 @@ export function createView(canvas,map,s,mobile,car,models,options){
  }
  function configure(){
    facade.active.value=materials.active.value=enabled
-   // The game has no exhibition loop to initialise the slats and fasteners.
-   street.update({trim:enabled,lights:false})
+   trim.value.y=enabled?1:0
    post.set({...quality.post,natural:enabled})
    if(!enabled)suspend()
-   const label=enabled?'Propuesta':'Actual'
+   const label=enabled?'Mejorados':'Originales'
    toggle.textContent='Gráficos · '+label
    toggle.setAttribute('aria-pressed',String(enabled))
-   canvas.dataset.graphics=enabled?'propuesta':'actual'
+   canvas.dataset.graphics=enabled?'mejorados':'originales'
  }
  view.resize=(high,clarity)=>{
    if(!quality||high!==quality.high){
@@ -88,7 +89,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      cache.setLimit(quality.assetBytes)
      post.enabled=high
      applyShadows(context.sun,context.renderer,quality.shadowSize)
-     display=presentation(view.scene,cache,{decorate,library:cityCatalog('selection',!high),
+     display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
    }
@@ -98,8 +99,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    if(s.flight||s.room)suspend()
    try{return draw(...args)}finally{display?.after()}
  }
- toggle.parentElement.hidden=false
- if(mobile)toggle.nextElementSibling.textContent='Toca para comparar'
+ if(mobile)toggle.nextElementSibling.textContent='Toca para cambiar'
  toggle.onclick=()=>{
    enabled=!enabled
    if(enabled)display.retry()

@@ -26,7 +26,7 @@ import {simulation,jobs,rhythm,hhmm,days,diff} from './sim.js'
 import {dist,clamp} from './geo.js'
 import {litoral} from './litoral.js'
 import {levante} from './levante.js'
-import {createView} from './render.js'
+import {createView} from './graphics/game.js'
 import {radar} from './radar.js'
 
 const $=id=>document.getElementById(id)
@@ -446,6 +446,7 @@ function resize(){
  if(s.photos.lens)pictures.redraw()
  text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
  $('quality').disabled=$('flat').disabled=!view
+ $('graphicsSettings').hidden=flat||!view?.graphicsStats||!!s.photos.lens
 }
 function places(){
  $('places').replaceChildren()

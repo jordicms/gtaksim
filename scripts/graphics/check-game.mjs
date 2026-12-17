@@ -6,22 +6,7 @@ import {launch,serve,watch} from './browser.mjs'
 
 const dir=process.env.BRISA_CAPTURAS
 if(dir)await mkdir(dir,{recursive:true})
-const name='Brisa-Candidata.html'
-for(const [base,edition] of [['Brisa.html',name],['web/index.html','web/'+name]]){
- const html=await readFile(edition,'utf8')
- const normal=await readFile(base,'utf8')
- assert.ok(!normal.includes('reviewGraphics')&&!normal.includes('graphicsPack'))
- assert.ok(Buffer.byteLength(html)-Buffer.byteLength(normal)<128*1024)
- const pack=JSON.parse(html.match(/window\.graphicsPack=(\{[^;]*\});/)[1])
- assert.deepEqual(Object.keys(pack).sort(),['graphics/v2-banco-paseo-low.glb','graphics/v2-banco-paseo-real.glb'])
- const extra=base==='Brisa.html'?['ktx','reliefPack','roofPack','fieldPack']:['zones']
- for(const key of ['pack','workerCode','levante','litoral','paseo',...extra]){
-   const payload=text=>text.match(new RegExp('window\\.'+key+'=("[^"]*"|\\{[^;]*\\});'))?.[1]
-   const expected=payload(normal)
-   assert.ok(expected&&payload(html)===expected,key)
- }
-}
-const server=await serve(await readFile('web/'+name),0,name)
+const server=await serve(await readFile('web/index.html'),0,'index.html')
 const browser=await launch()
 try{
  for(const touch of [false,true]){
@@ -46,10 +31,9 @@ try{
    })
    page.on('request',req=>{if(/^https?:/.test(req.url()))requests.push(req.url())})
    await page.context().setOffline(touch)
-   const url=touch?pathToFileURL(name):new URL(name,server.url)
+   const url=touch?pathToFileURL('Brisa.html'):new URL('index.html',server.url)
    url.searchParams.set('vista','heliopolis')
    url.searchParams.set('fps','')
-   if(touch)url.searchParams.set('graficos','actual')
    await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
    await page.locator('#load').waitFor({state:'hidden',timeout:90000})
    // scripts/navegador.mjs reads the game's performance output by tag.
@@ -58,29 +42,33 @@ try{
    const shot=async label=>{if(dir)await page.screenshot({path:join(dir,tag+'-'+label+'.png')})}
    const click=selector=>touch?page.tap(selector):page.click(selector)
    async function state(on){
-     const key=on?'propuesta':'actual'
+     const key=on?'mejorados':'originales'
      assert.equal(await page.getAttribute('#view','data-graphics'),key)
-     assert.equal(await page.getAttribute('#reviewGraphics','aria-pressed'),String(on))
-     assert.equal(await page.textContent('#reviewGraphics'),on?'Gráficos · Propuesta':'Gráficos · Actual')
+     assert.equal(await page.getAttribute('#graphicsMode','aria-pressed'),String(on))
+     assert.equal(await page.textContent('#graphicsMode'),on?'Gráficos · Mejorados':'Gráficos · Originales')
      assert.equal(new URL(page.url()).searchParams.get('vista'),'heliopolis')
-     notices.push(await page.textContent('#reviewNotice'))
+     notices.push(await page.textContent('#graphicsNotice'))
      check()
    }
-   await state(!touch)
+   await state(true)
    if(!touch){
      await page.keyboard.press('y')
      await state(false)
    }
    await click('#pause')
    await click('[data-tab="settings"]')
-   await click('#reviewGraphics')
+   if(touch){
+     await click('#graphicsMode')
+     await state(false)
+   }
+   await click('#graphicsMode')
    await state(true)
    await shot('ajustes')
    await click('#quality')
    assert.equal(await page.textContent('#quality'),touch?'Calidad alta':'Calidad eco')
    await state(true)
    await click('#resume')
-   await page.locator('#reviewNotice').waitFor({state:'hidden'})
+   await page.locator('#graphicsNotice').waitFor({state:'hidden'})
    await shot('calidad-invertida')
    await click('#pause')
    await click('[data-tab="settings"]')
@@ -99,10 +87,14 @@ try{
      assert.ok(Number(await page.textContent('#km'))>15)
      await page.keyboard.up('w')
    }
-   await page.locator('#reviewNotice').waitFor({state:'hidden'})
+   await page.locator('#graphicsNotice').waitFor({state:'hidden'})
    await shot('paseo')
    await state(true)
    assert.ok(!notices.some(n=>n.includes('reserva')))
+   url.searchParams.set('graficos',touch?'actual':'original')
+   await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000})
+   await page.locator('#load').waitFor({state:'hidden',timeout:90000})
+   await state(false)
    if(touch)assert.deepEqual(requests,[])
    assert.ok(!requests.some(r=>r.endsWith('.glb')))
    console.log(tag,touch?'archivo sin red':'web','· alternancia, calidad y regreso verificados')
