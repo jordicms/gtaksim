@@ -23,7 +23,11 @@ export function gardenScreen(site){
      path.closePath()
      tile.holes.push(path)
    }
-   if(site==='cremaller'){
+   if(site==='sant-roc'){
+     // Slender hexagons alternate with the short upper and lower vents.
+     cut([[-.161,-.253],[-.317,0],[-.161,.253],[.161,.253],[.317,0],[.161,-.253]])
+     for(const side of [-1,1])cut([[-.421,.348],[0,.307],[.421,.348],[.421,.414],[0,.451],[-.421,.414]].map(([x,y])=>[x,side*y]))
+   }else if(site==='cremaller'){
      cut([[-.408,-.26],[-.408,-.406],[-.25,-.406],[.408,.254],[.408,.413],[.264,.413]])
      cut([[-.41,.039],[-.41,.263],[-.259,.412],[-.034,.412]])
      cut([[.41,-.039],[.41,-.263],[.259,-.412],[.034,-.412]])

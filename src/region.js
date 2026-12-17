@@ -18,6 +18,10 @@ import {protectedLand,detailed} from './landReservations.js'
 import {furnishWater} from './solarium.js'
 import {paintCourt} from './outdoorFloors.js'
 import {privatePools} from './privatePools.js'
+import {lotMarkings,oldFence} from './rocCourts.js'
+import {rocFront} from './rocGardens.js'
+import {partyWalls} from './partyWalls.js'
+import {gardenDivider} from './dividerView.js'
 export const green={verge:'#bfae8a',airstrip:'#aeac72',lawn:'#83974f',patio:'#c9b392',wood:'#557246',forest:'#5a754b',orchard:'#819052',grass:'#91ad63',grassland:'#9ca467',garden:'#94a95c',farmland:'#bdac76',scrub:'#8b945d',park:'#84a263',pitch:'#619879',playground:'#bd936f',water:'#549caa',bare_rock:'#9e8d77',scree:'#a99e8d',wetland:'#819f88',construction:'#bb926e',allotments:'#a39d60',dog_park:'#91a363'}
 const dry=['#b6ac8a','#b8ae8a','#b5a988','#b9ac86']
 // The survey marks the whole seasonal channel as water. Keep its exact
@@ -40,12 +44,14 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks}=map.street||map.inland||{}
  const manual=protectedLand(map)
  const {floor,edges}=privatePools(map)
+ const walls=partyWalls(map),wallAt=buildingIndex(walls.obstacles)
  const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
+ const paths=buildingIndex(walls.frames.flatMap(t=>t.walk.slice(1).map((p,j)=>({p:[t.walk[j],p]}))))
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -71,6 +77,21 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
   for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
+ }
+ if(walls.lot){
+   const t=walls.lot
+   at(...t.point(48,6.12)).oldFence=t
+   cover(t.bounds,3,cell=>cell.lot=t)
+   for(const crown of t.trees)at(...crown).crowns.push(crown)
+ }
+ for(const row of walls.frames){
+   at(...row.walk[0]).entrances.push(row)
+   cover(row.walk,3,cell=>cell.paths.push(row.walk))
+ }
+ for(const wall of walls.runs){
+   const {point,length}=wall,n=wall.pieces,step=length/n
+   for(let i=0;i<n;i++)at(...point((i+.5)*step)).walls.push([wall,i,n,step])
+   cover(wall.p,3,cell=>cell.footings.push(wall))
  }
  for(const q of patios?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of setbacks?.plots||[])at(q.x,q.z).plots.push(q)
@@ -115,7 +136,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   if(poolAt(x,z,.56)||deckAt(x,z,.43))return
+   if(poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||paths(x,z,.997))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -247,14 +268,22 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(detailed(x,z)||canopy.some(([u,v])=>(x-u)**2+(z-v)**2<15))continue
     tree(x,z,h,'garden')
   }
+  if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
+  for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
       ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage))
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
-  const trim=cell.plots.length?fenceDetails(root):null
-  const masonry=cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
+  const trim=cell.plots.length||cell.entrances.length?fenceDetails(root):null
+  const masonry=cell.entrances.length||cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
+  if(cell.entrances.length){
+    const row=cell.entrances.find(t=>t.j===1)
+    const brick=row&&brickwork({height,scene:scene||props},[...row.walk[0],row.parts[0].angle],'#dcc192')
+    for(const frame of cell.entrances)rocFront(frame,b,trim,props,height,brick,masonry.stonework)
+    brick?.finish(root)
+  }
   let facing
   for(const plot of cell.plots){
     if(plot.yard){
@@ -310,6 +339,18 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      ctx.beginPath();ctx.moveTo(...left);ctx.lineTo(...right)
      for(const {u,length} of sides||[]){ctx.moveTo(...point(u,0));ctx.lineTo(...point(u,-length))}
      ctx.lineWidth=.85;ctx.strokeStyle=site==='comin'||site==='quevedo'?'#41502cbd':'#704e30a6';ctx.stroke()
+   }
+   if(cell.lot)lotMarkings(ctx,cell.lot)
+   for(const path of cell.paths){
+     ctx.beginPath();ctx.moveTo(...path[0])
+     for(const p of path.slice(1))ctx.lineTo(...p)
+     ctx.lineWidth=1.53;ctx.strokeStyle='#9e8d70';ctx.stroke()
+     ctx.lineWidth=1.24;ctx.strokeStyle='#e3cda9';ctx.stroke()
+   }
+   if(cell.footings.length){
+     ctx.beginPath()
+     for(const {point,length}of cell.footings){ctx.moveTo(...point(0));ctx.lineTo(...point(length))}
+     ctx.lineWidth=.85;ctx.strokeStyle='#4b472d9c';ctx.stroke()
    }
    for(const [x,z,h] of canopy){
      const shade=ctx.createRadialGradient(x,z,.12,x,z,h*.47)

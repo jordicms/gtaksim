@@ -254,6 +254,18 @@ export function homeTrim(slab,front,length,base,h,upper){
  }
 }
 
+export function stripedCanopy(slab,x,w,y,cloth,deep){
+ const d=deep*.91
+ slab(cloth,x,y,d*.52,w,.065,d,.36)
+ slab(cloth,x,y-d*.21,d,w,.148,.046)
+ const n=Math.max(2,Math.round(w/.485))
+ for(let j=0;j<n;j++){
+   const v=x+w*((j+.5)/n-.5)
+   slab('#fff9d8',v,y+.024,d*.52,w*.48/n,.031,d,.36)
+   slab('#fff9d8',v,y-d*.21,d+.014,w*.48/n,.15,.035)
+ }
+}
+
 // Cottage eaves sit below the roof surface so they do not obscure
 // imagery or change the pitch and height recorded on the original parcel.
 function gardenTrim(slab,front,length,level,h){
@@ -265,17 +277,7 @@ function gardenTrim(slab,front,length,level,h){
    slab(pale,0,top-.109,depth*.5,length,.141,depth)
    if(tile)slab(clay,0,top-.028,depth*.5,length,.079,depth+.025,.085)
  }
- const shade=(x,w,y,cloth)=>{
-   const d=deep*.91
-   slab(cloth,x,y,d*.52,w,.065,d,.36)
-   slab(cloth,x,y-d*.21,d,w,.148,.046)
-   const n=Math.max(2,Math.round(w/.485))
-   for(let j=0;j<n;j++){
-     const v=x+w*((j+.5)/n-.5)
-     slab('#fff9d8',v,y+.024,d*.52,w*.48/n,.031,d,.36)
-     slab('#fff9d8',v,y-d*.21,d+.014,w*.48/n,.15,.035)
-   }
- }
+ const shade=(x,w,y,cloth)=>stripedCanopy(slab,x,w,y,cloth,deep)
  if(type==='frares'){
    // Reuse a single louvred leaf. The wide windows have a centre rail.
    eaves(h,.46,false)

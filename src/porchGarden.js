@@ -77,7 +77,7 @@ function ramp(view){
 }
 
 // Keep the stone courses a fixed size on broad spans and gateposts.
-function masonry({t,height,stonework},l,r,h,depth,tone){
+export function masonry({t,height,stonework},l,r,h,depth,tone){
  if(!stonework||r-l<.128)return
  const p=(u,y)=>{
    const [x,z]=t.point(u,depth+.019)

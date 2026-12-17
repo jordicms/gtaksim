@@ -21,6 +21,7 @@ function clip(ring,f,g){
 }
 
 export function slopes(surface,outline,faces,frame,top,form,colour,tri,far){
+ if(form.joint!=null)return sharedPitch(surface,outline,faces,top,form,colour,tri,far)
  const {w,d}=frame
  const {axis,lift,kind}=form
  const sides=[[0,1,0],[0,-1,d]],ends=[[1,0,0],[-1,0,w]]
@@ -80,6 +81,38 @@ export function slopes(surface,outline,faces,frame,top,form,colour,tri,far){
    }
  }
  if(!far)coping(surface,ring,hip,axis,vertex,lift,w,d,scale,form.grey)
+}
+
+// A single slope rises towards the matching cadastral edge. The outer
+// return is lower and flat. Split each triangle at that break, retaining
+// the same horizontal coverage and aerial coordinates in both meshes.
+function sharedPitch(surface,p,faces,top,{joint,lift},colour,tri,far){
+ const a=p[joint],b=p[(joint+1)%p.length],w=Math.hypot(a[0]-b[0],a[1]-b[1])
+ const x=(b[0]-a[0])/w,z=(b[1]-a[1])/w,run=6.36
+ const flat=[0,0,0],plane=[z,-x,run-a[0]*z+a[1]*x]
+ const rise=q=>Math.max(0,Math.min(1,gap(q,plane)/run))*lift
+ const roof=q=>at(q,top+rise(q))
+ for(const face of faces){
+   const polygon=face.map(i=>p[i])
+   for(const [f,g]of [[plane,flat],[flat,plane]]){
+     const patch=clip(polygon,f,g)
+     for(let j=2;j<patch.length;j++)tri(roof(patch[0]),roof(patch[j-1]),roof(patch[j]))
+   }
+ }
+ for(const [i,u]of p.entries()){
+   if(i===joint)continue
+   const v=p[(i+1)%p.length],f=gap(u,plane),g=gap(v,plane)
+   if(f<=eps&&g<=eps)continue
+   const r=f<0?mix(u,v,f/(f-g)):u,s=g<0?mix(u,v,f/(f-g)):v
+   const l=roof(r),h=roof(s)
+   if(rise(r)>eps)surface.tri(at(r,top),l,h,colour,zero)
+   if(rise(s)>eps)surface.tri(at(r,top),h,at(s,top),colour,zero)
+   if(!far){
+     const d=Math.hypot(v[0]-u[0],v[1]-u[1])
+     const trim=(q,y)=>[q[0]+(v[1]-u[1])*.039/d,q[1]+y,q[2]-(v[0]-u[0])*.039/d]
+     surface.quad(trim(l,-.117),trim(l,0),trim(h,0),trim(h,-.117),'#a9563c',0,0)
+   }
+ }
 }
 
 // Sweep a low clay cap along the actual intervals of the ridge. A

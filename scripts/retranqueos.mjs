@@ -9,7 +9,7 @@ import {patioRows} from '../src/patioRows.js'
 import parcels from '../data/plots.json' with {type:'json'}
 
 const cell=x=>Math.floor(x/32)
-function localIndex(){
+export function localIndex(){
  const list=new Map()
  const at=(x,z)=>list.get(cell(x)*1e5+cell(z))||[]
  function register(p,value,r=0){
@@ -396,7 +396,7 @@ function pack(t,order,{buildings,fronts,homes}){
 
 // Some corner addresses belong to an attached porch. The wall right
 // behind them may be unlabelled, but the way to the plaque is public.
-function plateAccess(map,known){
+export function plateAccess(map,known){
  const roads=new Map(map.roads.map(r=>[r.id,r])),paths=[]
  for(const [b,faces] of known)for(const [j,f] of Object.entries(faces)){
    const r=roads.get(f.way)

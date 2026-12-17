@@ -180,7 +180,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    const {p,h,holes,arcade}=b
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
    let base=arcade?height(...arcade.datum)+arcade.base:
-     upper?height(-203.766747,1637.317452)+1.88:height(...p[0])
+     upper?height(-203.766747,1637.317452)+1.88:height(...(survey?.joints?.get(b)??p[0]))
    const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
    const family=survey?.finishes?.get(b)

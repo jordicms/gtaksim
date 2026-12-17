@@ -34,11 +34,18 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
 
-1. **Viviendas.** Extender los grupos de fachadas repetidas por dimensiones, con especial atención a los huecos en las segundas filas de casas y los bloques altos.
-2. **Distancia.** Completar las tapias y los setos entre parcelas vecinas. Mantener el paso desde la calle hasta cada portal y evitar duplicar las cercas existentes.
+1. **Viviendas.** Reutilizar galerías y balcones de bloques altos con dimensiones parecidas, empezando por la costa y la segunda línea de Sant Roc. Mantener su profundidad de cerca y de lejos.
+2. **Manzanas.** Aprovechar los huecos por encima de los garajes y los porches. Revisar a pie las fachadas que quedan detrás de las primeras hileras.
 3. **Paseo libre.** Ampliar las interacciones en los recintos de ocio aprovechando los accesos ya abiertos.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 65 · Tapias y setos · 17 de diciembre de 2026
+
+- [Sant Roc](README.md#casas-y-manzanas) tiene cinco jardines con entradas a pie. Tres parejas de viviendas comparten cumbrera. Se repiten los porches, la piedra, el ladrillo, las celosías de tres huecos y las lamas. Cambian los toldos, la vegetación y los portones. La recreación de la calle combina las fotos de 2013 con las piscinas del plano catastral y las huellas de las pistas en la ortofoto.
+- En 2.468 parcelas se han separado 3.934 tramos de lindero, unos 67,8 km en total. De ellos, 1.804 llevan seto. La simulación y las vistas de cerca y de lejos utilizan las mismas líneas. Se ha comprobado el paso al porche en los 1.020 jardines con portón, los cinco de Sant Roc y la vuelta a pie al coche en las 46 llegadas cercanas a un cierre o al borde de una piscina.
+- **Casas** añade 22 paradas para un total de 153. La guía reúne 1.425 destinos. Se ha desplazado la llegada de **Desde Sant Roc** para despejar un pilar nuevo y se conserva la posición del coche. **Brisa-Medianeras.html** compara 32 pares de imágenes.
+- En las [26 cámaras de calle](README.md#casas-y-manzanas), la media de triángulos pasa de 634.349 a 647.269 en Eco y de 811.638 a 827.690 en Alta. Las medias de mallas de la escena base pasan de 240 a 243 y de 326 a 330. Las pendientes suaves permiten reutilizar un paño de hasta 15,6 m.
 
 ## Iteración 64 · Patios y piscinas · 17 de diciembre de 2026
 
