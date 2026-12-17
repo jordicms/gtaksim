@@ -35,4 +35,5 @@ export function relief(shader,maps,position,layer,amount,axis='vec3(0.)',lambert
      float roughDelta=photograph(${position},${axis},${layer},${amount},diffuseColor.rgb,normal);
      ${lambert?'':'roughnessFactor=clamp(roughnessFactor+roughDelta*.72,.16,1.);'}
    `)
+ maps.extendRelief?.(shader)
 }
