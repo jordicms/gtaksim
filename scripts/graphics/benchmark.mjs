@@ -75,7 +75,8 @@ if(process.argv.includes('--city')){
  // Only use camera poses supplied by the city under review.
  for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina',
    'las-tejas-de-vicent','diecisiete-azoteas','cuatro-aguas-en-fleming',
-   'la-piscina-de-remolins','la-sombrilla-de-les-agulles','las-tumbonas-de-fleming','las-piscinas-de-sant-roc']){
+   'la-piscina-de-remolins','la-sombrilla-de-les-agulles','las-tumbonas-de-fleming','las-piscinas-de-sant-roc',
+   'las-flores-de-sant-roc','el-paso-de-sant-roc','los-cinco-jardines','los-setos-de-andromeda']){
    if(trips.some(t=>t.id===id))pictures.push(id)
  }
  if(pictures.includes('las-tejas-de-vicent'))scenes.push('las-tejas-de-vicent')
