@@ -31,6 +31,10 @@ Trabajo local desde `main@eba9f1c` en la rama `mejora/arquitectura-grafica`. Est
 
 Hay una sola apertura por combinación, en un mismo proceso de Chrome. Influyen cachés, compilación y carga del equipo. No cabe atribuir las diferencias de arranque a una edición. El vuelo deja mapas aéreos residentes. Entre la segunda y la tercera vuelta el almacenamiento externo del vuelo se mantiene dentro de 0,5 MiB. Es una comprobación corta. En Alta autónoma el vuelo oscila entre 48,94 y 57,61 FPS. En Alta web el primer paso de noche registró un máximo de 191,2 ms y p99 de 97,8 ms. No se han filtrado esos tirones.
 
+## 2 · Catálogo y originales
+
+El catálogo valida 23 identificadores. Banco, papelera y palmera tienen [modelos, autoría y receta](assets/graphics/README.md), presupuestos y alternativas. Las otras veinte entradas describen familias actuales y conservan sus dibujos. No representan veinte migraciones. Los tres archivos suman 599 748 bytes antes de comprimir. Las pruebas de dimensiones miden menos de 3 mm de diferencia en los extremos del mobiliario, sin alterar sus transformaciones.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
