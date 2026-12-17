@@ -165,6 +165,23 @@ try{
          await page.click('#close')
        }
      }
+     const road=await inspect('heliopolis')
+     await page.click('#settings')
+     for(const key of ['bench','bin']){
+       await page.selectOption('#focus',key)
+       const spot=await ready()
+       assert.equal(spot.focus,key)
+       assert.ok(spot.models.instances['street.bench']&&spot.models.instances['street.bin'])
+       assert.deepEqual(spot.point,road.point)
+       assert.notDeepEqual(spot.matrices,road.matrices)
+       await page.click('#close')
+       await snap('acera-'+key)
+       await page.click('#settings')
+     }
+     await page.selectOption('#focus','route')
+     const restored=await ready()
+     assert.deepEqual(restored.matrices,road.matrices)
+     await page.click('#close')
      await inspect('centro')
      await page.click('#settings')
      for(const mode of ['prototype','real','low','selection']){

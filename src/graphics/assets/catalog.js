@@ -49,7 +49,11 @@ const entries=[
    {bark:'wood',frond:'leaf'},[{id:'verde',tint:'#ffffff'},{id:'oliva',tint:'#ebb96c'}]),
  ...grove,...inactive,...collectionAssets()
 ]
-entries.find(d=>d.id==='tree.palm').vegetation=true
+// One projected size for each assembled crown, even though its leaves
+// are individually scaled and the trunk is centred halfway up.
+Object.assign(entries.find(d=>d.id==='tree.palm'),{
+ vegetation:true,cluster:{span:6.5,pivot:{Tronco:[0,.5,0],Hoja:[0,0,0]}}
+})
 
 function freeze(value){
  if(value&&typeof value==='object'){
@@ -66,6 +70,7 @@ function validate(d){
  const p=d.placement
  if(!vector(p?.anchor)||!vector(p?.rotation)||!Number.isFinite(p.metresPerUnit)||p.metresPerUnit<=0)fail('anclaje')
  if(p.stretch&&(!vector(p.stretch)||p.stretch.some(x=>x<=0)))fail('ajuste de escala')
+ if(d.cluster&&(!(d.cluster.span>0)||Object.values(d.bindings).some(n=>!vector(d.cluster.pivot[n]))))fail('copa')
  if(!d.collision?.owner||!d.fallback?.kind||d.lod?.at(-1)?.kind!=='existing')fail('alternativa')
  let prior=0
  for(const lod of d.lod.slice(0,-1)){

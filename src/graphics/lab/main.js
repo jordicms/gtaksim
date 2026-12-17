@@ -6,6 +6,7 @@ import {controls,mobile,$} from './controls.js'
 import {meter,saveComparison} from './metrics.js'
 import {sampler} from './sample.js'
 import {studio} from './studio.js'
+import {streetFocus} from './focus.js'
 import {exhibition} from '../showcase/promenade.js'
 import {gotoScene} from '../diagnostics/scenes.js'
 import {presentation} from '../assets/presentation.js'
@@ -32,10 +33,11 @@ async function start(){
  const {gl,gpu,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'),memory)
  const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
  const materials=surfaceLibrary(facade.maps,{onPhoto:facade.change})
- let context,pose,enhanced=false,takePhoto=false,city=true,first=true
+ let context,pose,focus,enhanced=false,takePhoto=false,city=true,first=true
  const graphics={post:filmControls(),
    attach(value){context=value},
    camera(camera){
+     if(focus){focus.update(camera,state);return}
      if(state.zoom!==1){
        camera.fov=Math.max(23,Math.min(107,camera.fov*state.zoom))
        camera.updateProjectionMatrix()
@@ -108,6 +110,10 @@ async function start(){
    resize(){state.profile=setProfile(state.profile.id)},
    changed,
    materials,
+   focus(value){
+     focus=value==='route'?null:streetFocus(view.scene,s.player(),value)
+     return !!focus||value==='route'
+   },
    release(){deactivate(active())},
    time(m){s.time=Math.floor(s.time/1440)*1440+m;s.rhythm=rhythm(s.time)},
    travel(id,studio,show){
@@ -127,13 +133,14 @@ async function start(){
    },
    save(){takePhoto=true},
    retry(){active().retry()},
-   camera(){if(city)pose.mode=(pose.mode+1)%4}
+   camera(){if(city){if(focus)ui.focus('route');else pose.mode=(pose.mode+1)%4}}
  })
  function tick(dt){
    const keys=state.keys
    const moving=Object.keys(keys).length>0
    if(!state.playing&&!moving)return
    if(city){
+     if(focus&&(moving||state.playing))ui.focus('route')
      for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),keys)
      if(state.playing)ui.clock(s.time)
    }else if(outdoor){
@@ -197,7 +204,7 @@ async function start(){
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
      matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
-     city,outdoor,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
+     city,outdoor,focus:state.focus,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
      materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
    Object.assign(window.brisaGraphics,{measure:capture.measure,photo:capture.photo,system:capture.system,gpu,

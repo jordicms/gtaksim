@@ -197,6 +197,17 @@ export function controls(state,actions){
    actions.changed()
  }
  $('source').onchange=()=>source($('source').value)
+ function focus(value){
+   state.orbit=state.lift=0;state.zoom=1
+   if(value!=='route')play(false)
+   const success=actions.focus(value)
+   state.focus=$('focus').value=success?value:'route'
+   $('focusNote').hidden=success&&value==='route'
+   $('focusNote').textContent=success?'Arrastra para girar. Con WASD vuelves al recorrido.':
+     'No hay una pieza cercana a la vista. Prueba en Heliòpolis.'
+   actions.changed()
+ }
+ $('focus').onchange=()=>focus($('focus').value)
  source(cityOptions.some(([id])=>id===query.get('catalogo'))?query.get('catalogo'):'selection')
  for(const [value,name] of paintOptions)$('paint').append(new Option(name,value))
  state.vehicle={}
@@ -235,6 +246,7 @@ export function controls(state,actions){
    const surface=state.id.startsWith('surface.')?state.id.slice(8):null
    const sample=!!(asset||surface||source||state.outdoor)
    $('cityChoice').hidden=sample&&!['street.bench','street.bin','tree.palm'].includes(state.id)
+   $('focusLabel').hidden=sample||state.id==='vuelo'
    const available=new Set(['shadows','materials','reflections'])
    if(state.outdoor)for(const k of ['street','terrace','plant','vehicle','beach','culling','visitors','canopy',
      'flowers','transitions','antiTile','wind','bounce','haze','ao','bloom','natural','lighting'])available.add(k)
@@ -259,7 +271,7 @@ export function controls(state,actions){
    state.outdoor=isExhibition(id)
    $('category').textContent=state.outdoor?'Exposición':location?'Benicàssim':sample?'Material':id.startsWith('collection.')?'Benicàssim v2':'Modelo'
    $('pad').hidden=!mobile||!(location||state.outdoor)
-   state.id=id;state.orbit=0;state.lift=0;state.zoom=1
+   state.id=id;focus('route')
    document.body.classList.toggle('studio',!location&&!state.outdoor)
    play(false);configure()
    const minute=actions.travel(id,!location,state.outdoor)
@@ -277,6 +289,7 @@ export function controls(state,actions){
  $('reset').onclick=()=>{
    state.flags={};state.variants={}
    source('selection')
+   focus('route')
    $('ev').value=1.065;$('ev').oninput()
    $('turn').value=$('spring').value=0;$('paint').value='original';chassis()
    actions.materials.reset()
@@ -323,5 +336,5 @@ export function controls(state,actions){
  changeProfile(profileIds.includes(query.get('perfil'))?query.get('perfil'):mobile?'eco':'alto')
  mode([...modes].find(el=>el.dataset.mode===query.get('modo'))?.dataset.mode??'split')
  changeScene(ids.includes(query.get('vista'))?query.get('vista'):'paseo-lab')
- return {clock,changeScene,mode,play,changeProfile}
+ return {clock,changeScene,mode,play,changeProfile,focus}
 }

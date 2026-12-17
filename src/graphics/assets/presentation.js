@@ -23,6 +23,7 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    const record=sources.get(mesh)
    if(!record)return
    mesh.removeEventListener('dispose',record.retire)
+   assets.get(record.binding.asset.id).copies.delete(record)
    activeLow.delete(record.low);record.low?.dispose()
    sources.delete(mesh);index.remove(record)
  }
@@ -33,7 +34,7 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    const binding=(managed&&library.match('Bosque.'+name))||library.match(name)
    if(!binding||!binding.asset.instancing.enabled)return
    const {asset}=binding
-   if(!assets.has(asset.id))assets.set(asset.id,{asset,parts:new Map(),batches:new Map()})
+   if(!assets.has(asset.id))assets.set(asset.id,{asset,parts:new Map(),batches:new Map(),copies:new Set()})
    if(!mesh.boundingSphere)mesh.computeBoundingSphere()
    mesh.updateWorldMatrix(true,false)
    const bounds=mesh.boundingSphere.clone().applyMatrix4(mesh.matrixWorld)
@@ -51,6 +52,10 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
 
  function release(state){
    for(const pool of state.batches.values())pool.dispose()
+   for(const record of state.copies){
+     activeLow.delete(record.low);record.low.dispose();record.low=null
+   }
+   state.copies.clear()
    state.batches.clear();state.parts.clear()
    state.controller?.abort()
    state.controller=state.handle=state.promise=null
@@ -86,8 +91,12 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
  }
  function original(record){
    const {mesh}=record
-   record.low??=instancePool(root,mesh,{near:false,shadows:mesh.castShadow,
-     name:mesh.geometry.name+' · original'})
+   if(!record.low){
+     record.low=instancePool(root,mesh,{near:false,shadows:mesh.castShadow,
+       name:mesh.geometry.name+' · original'})
+     assets.get(record.binding.asset.id).copies.add(record)
+   }
+   record.lastCopy=frame
    activeLow.add(record.low)
    return record.low
  }
@@ -106,10 +115,12 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    mesh.updateWorldMatrix(true,false)
    for(let i=0;i<mesh.count;i++){
      readPose(mesh,i)
+     const {cluster}=binding.asset
+     if(cluster)point.fromArray(cluster.pivot[binding.node]).applyMatrix4(world)
      const distance=camera.position.distanceTo(point)
      const a=world.elements
      const span=binding.asset.span
-     const size=span?span*world.getMaxScaleOnAxis():Math.max((max.x-min.x)*Math.hypot(a[0],a[1],a[2]),
+     const size=cluster?cluster.span:span?span*world.getMaxScaleOnAxis():Math.max((max.x-min.x)*Math.hypot(a[0],a[1],a[2]),
        (max.y-min.y)*Math.hypot(a[4],a[5],a[6]),(max.z-min.z)*Math.hypot(a[8],a[9],a[10]))
      sphere.set(point,size*1.25)
      const shadowMargin=binding.asset.id.startsWith('plant.')?8:40
@@ -187,6 +198,9 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
      }
      for(const state of assets.values()){
        if(!wanted.has(state)&&(!enabled||!state.handle||frame-state.touched>90))release(state)
+       for(const record of state.copies)if(frame-record.lastCopy>90){
+         record.low.dispose();record.low=null;state.copies.delete(record)
+       }
        for(const batch of state.batches.values())batch.finish()
      }
      for(const pool of activeLow)pool.finish()

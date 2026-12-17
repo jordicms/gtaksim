@@ -137,6 +137,10 @@ Se probaron cuatro catálogos en las tomas reales, sin modificar la copia distri
 
 Las cifras son triángulos por ejemplar antes de sombras. Para la palmera se cuentan tronco y veinte hojas, sin el remate de copa que el mapa genera aparte. La silueta y la medida originales se mantienen como alternativa. En la mesa v2 se pueden comparar las cuatro referencias de cada familia a escala de autor. En Mobiliario y Vegetación se ve la adaptación de la ciudad.
 
+## 15 · Revisión a pie de calle
+
+Se inspeccionó el mobiliario existente de Heliòpolis, Sant Tomàs y el entorno de Bayer. El encuadre se obtiene de las instancias visibles, sin añadir coordenadas. Al volver al recorrido se comprueban las matrices originales en web y autónomo. Ferrandis y Voramar no tienen un banco compatible a menos de 58 m del punto de inicio probado. Se indica cuándo falta la pieza. En Eco se corrigió una transición parcial de la palmera al usar cada hoja su propia distancia. Se verificó la transición de la copa completa cada 20 cm entre 8 y 37 m. También se liberan las copias temporales del modelo anterior tras 90 fotogramas sin uso.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.

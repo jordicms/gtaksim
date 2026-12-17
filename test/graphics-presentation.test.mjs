@@ -9,6 +9,7 @@ import {catalog,placementMatrix} from '../src/graphics/assets/catalog.js'
 import {cityCatalog} from '../src/graphics/assets/city.js'
 import {streetModel} from '../src/graphics/assets/street.js'
 import {rigidParts} from '../src/graphics/assets/rigid.js'
+import {streetFocus} from '../src/graphics/lab/focus.js'
 import {focalLength,reach,detailMix,sectorIndex,ahead} from '../src/graphics/lod/selection.js'
 import {furniture} from '../src/interaction.js'
 import {Batch} from '../src/art.js'
@@ -36,6 +37,20 @@ async function street(registry=furniture()){
  b.flush()
  return sector
 }
+
+test('El encuadre del mobiliario lee la pareja de la calle sin registrar ni desplazar objetos',async()=>{
+ const group=await street(),scene=new T.Scene(),eye=cam.clone()
+ scene.add(group)
+ const original=group.children.map(all)
+ assert.equal(streetFocus(scene,[400,30],'bench'),null)
+ for(const type of ['bench','bin']){
+   const view=streetFocus(scene,[0,0],type)
+   view.update(eye,{orbit:0,lift:0,zoom:1})
+   eye.updateMatrixWorld()
+   assert.ok(view.aim.clone().project(eye).lengthSq()<1)
+   assert.deepEqual(group.children.map(all),original)
+ }
+})
 
 const cityStore=()=>modelStore({
  source:url=>url.includes('/v2-')?sourceV2(url):source(url),
@@ -131,6 +146,24 @@ test('La copa plegada ahorra geometría conservando cada pose y el color de la p
    count+=mesh.geometry.index.count*mesh.count/3
  }
  assert.equal(count,2368)
+ // On a touch viewport, measuring the projected area of each leaf on
+ // its own used to drop part of the crown in the middle of a transition.
+ const eye=cam.clone()
+ let fading=false
+ for(let distance=8;distance<37;distance+=.2){
+   eye.position.set(0,1.81,distance)
+   const current=p.before(eye,390,{vegetation:.48})
+   const instances=current.instances['tree.palm']??0
+   assert.ok(instances===21||instances===0,'Copa incompleta a '+distance)
+   if(current.transitions){
+     fading=true
+     const amounts=p.root.children.filter(o=>o.visible&&o.material.name==='frond')
+       .flatMap(m=>[...m.geometry.attributes.brisaMix.array.slice(0,m.count)])
+     assert.ok(Math.max(...amounts)-Math.min(...amounts)<.00001)
+   }
+   p.after()
+ }
+ assert.ok(fading)
  p.after();p.dispose();store.dispose()
 })
 test('El banco y la papelera cambian de malla y conservan matriz, golpe, vuelco y reinicio',async()=>{
@@ -236,6 +269,8 @@ test('El prefijo de sustitución conserva las instancias lejanas y desaparece al
  scene.children[0].visible=false
  p.before(cam,720)
  assert.equal(low.visible,false)
+ p.before(cam,720,{enabled:false})
+ assert.equal(low.parent,null)
  p.after();p.dispose();store.dispose()
 })
 
