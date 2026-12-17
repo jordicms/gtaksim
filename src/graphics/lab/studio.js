@@ -11,13 +11,16 @@ import {vegetation} from '../../botany.js'
 import {prototype} from '../assets/collection.js'
 import {collectionView,placement} from '../lod/collection.js'
 import {coastalEnvironment} from '../lighting/coastal.js'
+import {reference} from '../showcase/reference.js'
 
 // A separate scene, sharing the renderer and the model cache. Furniture
 // here never goes through bindProp and cannot be hit in the street.
-export function studio(props,store,materials,decorate,city){
+export function studio(models,store,materials,decorate,city){
+ const {props}=models
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.04,180)
  const sky=atmosphere(),sun=new T.DirectionalLight(),fill=new T.HemisphereLight()
- const group=new T.Group()
+ const group=new T.Group(),reserve=new T.Group()
+ reserve.visible=false;scene.add(reserve)
  scene.background=new T.Color('#bccfcd')
  scene.fog=new T.FogExp2('#bccfcd',.018)
  sun.castShadow=true
@@ -75,12 +78,26 @@ export function studio(props,store,materials,decorate,city){
      place(shape,pose);place(shape.userData.crown,pose)
    }
  }
- let width=1,height=1,distance=2,finish,selector,source
+ let width=1,height=1,distance=2,finish,selector,source,item,standIn
  let library=catalog,view=presentation(scene,store,{decorate,library})
  const collection=collectionView(scene,store)
  const environment=coastalEnvironment()
+ const inspector={
+   retry(){view.retry();collection.retry()},
+   suspend(){
+     collection.suspend()
+     view.before(camera,1,{enabled:false});view.after()
+   },
+   stats(){
+     const a=collection.stats(),b=view.stats()
+     const primary=reserve.visible||!group.visible?a:b
+     return {...primary,errors:[...a.errors,...b.errors],standIn:reserve.visible}
+   }
+ }
  function clear(){
    collection.clear()
+   standIn?.dispose();standIn=null;item=null;reserve.visible=false
+   view.retry()
    view.before(camera,1,{enabled:false});view.after()
    scene.remove(group)
    group.visible=true
@@ -106,7 +123,9 @@ export function studio(props,store,materials,decorate,city){
      source=asset;selector=id
      ;[width,height,distance]=sizes[key]??[5.6,.89,key==='todoterreno'?9.4:7.94]
      const reverse=asset.front.startsWith('+Z')
-     collection.set([placement(key,0,0,0,reverse?Math.PI:0)])
+     item=placement(key,0,0,0,reverse?Math.PI:0,1,{fallback:{visible:true},
+       original:key==='furgoneta'?'Pinar':'Cala'})
+     collection.set([item])
      pedestal.scale.set(width*.68,1,width*.68)
      return
    }
@@ -169,6 +188,7 @@ export function studio(props,store,materials,decorate,city){
    if(finish)for(const m of finish.meshes)m.mesh.material=enhanced&&state.flags.materials?m.enhanced:m.baseline
    const useCollection=source&&(enhanced||state.reference==='low')
    group.visible=!useCollection
+   reserve.visible=false
    if(useCollection){
      const q=state.flags
      collection.before(camera,renderer.domElement.height,state.profile,{
@@ -176,7 +196,16 @@ export function studio(props,store,materials,decorate,city){
        brake:q.brake,blink:q.blink,reverse:q.reverse,breeze:q.wind,trim:q.materials,
        vehicle:{...state.vehicle,travel:s.t*2.85}
      })
-     if(!collection.root.visible&&prototype[source.node])group.visible=true
+     if(!collection.root.visible){
+       if(prototype[source.node])group.visible=true
+       else if(collection.stats().errors.length){
+         // Draw the same local stand-in as the promenade when both levels
+         // are missing. Build it lazily, never request another remote file.
+         standIn??=reference(reserve,models,[item])
+         reserve.visible=true
+         standIn.update()
+       }
+     }
    }else if(enhanced||source&&state.reference==='prototype'){
      const next=source?catalog:cityCatalog(state.choice,state.profile.id==='eco')
      if(next!==library){
@@ -190,5 +219,5 @@ export function studio(props,store,materials,decorate,city){
    try{renderer.render(scene,camera)}finally{view.after();collection.after()}
    return camera
  }
- return {mount,render,environment,get view(){return source?collection:view},get id(){return selector},clear}
+ return {mount,render,environment,get view(){return source?inspector:view},get id(){return selector},clear}
 }

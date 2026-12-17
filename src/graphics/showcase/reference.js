@@ -20,7 +20,7 @@ export function reference(scene,models,items){
  function oldCar(item){
    const name=item.original
    const body=models.part(name+'Chasis')
-   add(body.geometry,item.paint,0,0,0,1,1,1,halfTurn,0,0,car)
+   add(body.geometry,item.paint??'#457e84',0,0,0,1,1,1,halfTurn,0,0,car)
    for(const wheel of ['IF','DF','IT','DT']){
      const {geometry,offset}=models.part(name+wheel)
      add(geometry,0xffffff,-offset.x,offset.y,-offset.z,1,1,1,halfTurn,0,0,car)
@@ -84,5 +84,5 @@ export function reference(scene,models,items){
  }
  for(const item of items)b.place(item.transform,item.fallback,()=>pose(item))
  b.flush()
- return b
+ return {update:b.update,dispose(){b.dispose();car.dispose()}}
 }

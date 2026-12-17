@@ -33,7 +33,7 @@ async function start(){
  const {gl,gpu,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'),memory)
  const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
  const materials=surfaceLibrary(facade.maps,{onPhoto:facade.change})
- let context,pose,focus,enhanced=false,takePhoto=false,city=true,first=true
+ let context,pose,focus,enhanced=false,photo,city=true,first=true
  const graphics={post:filmControls(),
    attach(value){context=value},
    camera(camera){
@@ -67,7 +67,7 @@ async function start(){
    air.decorate(material,asset,depth)
  }
  let library=cityCatalog(),modelsView=presentation(view.scene,store,{decorate,library})
- const showroom=studio(models.props,store,materials,decorate,view.scene)
+ const showroom=studio(models,store,materials,decorate,view.scene)
  let promenade,outdoor=false
  const active=()=>city?modelsView:outdoor?promenade.view:showroom.view
  const stats=meter(view,store,state)
@@ -100,7 +100,37 @@ async function start(){
    stats.reset()
    return p
  }
- function changed(){stats.reset()}
+ function changed(){
+   if(photo)finishPhoto('Captura cancelada al cambiar la vista.')
+   else $('notice').hidden=true
+   stats.reset()
+ }
+ function finishPhoto(message){
+   photo=null
+   $('save').disabled=false
+   $('notice').textContent=message
+   $('notice').hidden=!message
+   base.hidden=state.mode!=='split'
+   base.style.removeProperty('clip-path')
+   if(state.mode==='original')deactivate(active())
+   stats.reset()
+ }
+ function settlePhoto(){
+   if(!matched)throw Error('Las cámaras han divergido')
+   const {queued,pending,waiting}=view.stream.stats()
+   const assets=active().stats()
+   const busy=assets.pending||canvas.dataset.materials==='loading'||
+     city&&(queued+pending+waiting)||outdoor&&assets.transitions
+   photo.stable=busy?0:photo.stable+1
+   if(performance.now()-photo.start>20000){
+     finishPhoto('La escena sigue cargando. Vuelve a capturar cuando esté lista.')
+     return
+   }
+   if(photo.stable<3)return
+   const missing=assets.errors.length>0
+   saveComparison(state,base,canvas,missing)
+   finishPhoto(missing?'La captura incluye modelos de reserva. Puedes reintentarlo en Ajustes.':'')
+ }
  function deactivate(p){
    if(p.suspend){p.suspend();return}
    p.before(view.camera,canvas.height,{enabled:false});p.after()
@@ -134,7 +164,13 @@ async function start(){
      previous=0
      return s.time
    },
-   save(){takePhoto=true},
+   save(){
+     photo={start:performance.now(),stable:0}
+     $('save').disabled=true
+     $('notice').hidden=false
+     $('notice').textContent='Preparando las dos vistas…'
+     if(state.mode==='original'){base.hidden=false;base.style.clipPath='none'}
+   },
    retry(){active().retry()},
    camera(){if(city){if(focus)ui.focus('route');else pose.mode=(pose.mode+1)%4}}
  })
@@ -184,20 +220,16 @@ async function start(){
  function loop(ms){
    const dt=previous?Math.min(.1,(ms-previous)/1000):0
    previous=ms
-   tick(dt)
+   if(!photo)tick(dt)
    capture?.begin()
-   const both=state.mode==='split'||takePhoto
+   const both=state.mode==='split'||!!photo
    if(both||state.mode==='original'){
      draw(false,both)
      if(both)left.drawImage(canvas,0,0)
    }
    if(both||state.mode==='enhanced')draw(true,both)
    capture?.end(stats.passes())
-   if(takePhoto){
-     takePhoto=false
-     if(!matched)throw Error('Las cámaras han divergido')
-     saveComparison(state,base,canvas)
-   }
+   if(photo)settlePhoto()
    if(first){$('splash').hidden=true;first=false}
    stats.frame(performance.now(),active())
    requestAnimationFrame(frame)

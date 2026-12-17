@@ -195,7 +195,10 @@ export function controls(state,actions){
    document.querySelector('[data-mode=original]').textContent=before
    document.querySelector('[data-mode=enhanced]').textContent=after
  }
- $('reference').onchange=()=>{state.reference=$('reference').value;labels();actions.changed()}
+ $('reference').onchange=()=>{
+   if(!state.outdoor)actions.release()
+   state.reference=$('reference').value;labels();actions.changed()
+ }
  for(const [id,title] of cityOptions)$('source').append(new Option(title,id))
  function source(value){
    state.choice=$('source').value=value

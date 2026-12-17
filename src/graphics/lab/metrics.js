@@ -61,7 +61,7 @@ export function meter(view,store,state){
  return {pass,reset,frame,read:()=>report,passes:()=>reads}
 }
 
-export function saveComparison(state,left,right){
+export function saveComparison(state,left,right,missing=false){
  const c=document.createElement('canvas'),ctx=c.getContext('2d')
  c.width=right.width;c.height=right.height
  const x=Math.round(c.width*state.split/100)
@@ -70,16 +70,18 @@ export function saveComparison(state,left,right){
  ctx.fillStyle='#fffcf0';ctx.fillRect(x-1,0,2,c.height)
  const font=Math.max(12,c.width/86),pad=font*.7
  ctx.font='600 '+font+'px system-ui'
- for(const [text,align] of [[state.labels[0],'left'],[state.labels[1],'right']]){
+ const labels=missing?['Referencia','Con reservas']:state.labels
+ for(const [text,align] of [[labels[0],'left'],[labels[1],'right']]){
    const w=Math.ceil(ctx.measureText(text).width+2*pad)
    const start=align==='left'?pad:c.width-pad-w
    ctx.fillStyle='#072932e8';ctx.fillRect(start,pad,w,2.4*font)
    ctx.fillStyle='#fffcf0';ctx.fillText(text,start+pad,pad+1.53*font)
  }
+ const name='Brisa-'+state.id+'-'+state.profile.id+'.png'
  c.toBlob(blob=>{
    if(!blob)return
    const a=document.createElement('a')
-   a.href=URL.createObjectURL(blob);a.download='Brisa-'+state.id+'-'+state.profile.id+'.png';a.click()
+   a.href=URL.createObjectURL(blob);a.download=name;a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  },'image/png')
 }

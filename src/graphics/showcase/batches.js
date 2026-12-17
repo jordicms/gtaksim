@@ -59,5 +59,14 @@ export function batches(scene){
      scene.add(m)
    }
  }
- return {place,add,cube,orb,rod,flush,update}
+ // Shapes and supplied finishes are owned by the game. Only the instance
+ // attributes and these two defaults belong to this set of batches.
+ function dispose(){
+   for(const {mesh} of groups.values()){
+     mesh?.removeFromParent()
+     mesh?.dispose()
+   }
+   plain.dispose();vertex.dispose();groups.clear()
+ }
+ return {place,add,cube,orb,rod,flush,update,dispose}
 }
