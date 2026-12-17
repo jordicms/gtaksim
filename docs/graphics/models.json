@@ -1,0 +1,2593 @@
+{
+  "suite": "models",
+  "smoke": false,
+  "start": "2026-12-17T09:19:52.511Z",
+  "frames": 120,
+  "warm": 30,
+  "node": "v24.22.3 arm64",
+  "platform": "darwin 25.6.0",
+  "cpu": "Apple M4",
+  "revision": "d5b6e243f0ce6847e5e02d943b89f728e02dc79e",
+  "cases": [
+    {
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "profile": "alto",
+        "offline": false,
+        "mobile": false,
+        "scene": "collection.banco-paseo"
+      },
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "samples": 4,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "timer": true
+      },
+      "chrome": "159.0.8154.107",
+      "html": {
+        "bytes": 7721747,
+        "sha256": "3fc1369f17da82b638ca79ac5c3c7fa09dcdd00624dfc8293cbad79a0d160ba5"
+      },
+      "rows": [
+        {
+          "test": "banco_paseo",
+          "variant": "original",
+          "scene": "collection.banco-paseo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 246.69,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.5,
+            "p99": 17.7,
+            "max": 17.7
+          },
+          "fps": 60.01,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 3002,
+            "p95": 3002,
+            "p99": 3002,
+            "max": 3002
+          },
+          "gpu": {
+            "median": 2.089,
+            "p95": 2.24,
+            "p99": 2.894,
+            "max": 3.16
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.8
+          },
+          "geometries": 13,
+          "textures": 7,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 44016,
+            "active": 0,
+            "loads": 1,
+            "hits": 0
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.99755859375,
+            19.82861328125,
+            15.26708984375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "prototype",
+          "scene": "collection.banco-paseo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 279.62,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.291,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 8522,
+            "p95": 8522,
+            "p99": 8522,
+            "max": 8522
+          },
+          "gpu": {
+            "median": 2.465,
+            "p95": 2.699,
+            "p99": 3.09,
+            "max": 3.167
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.4
+          },
+          "geometries": 16,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 187752,
+            "active": 1,
+            "loads": 2,
+            "hits": 0
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.99755859375,
+            19.82861328125,
+            15.26708984375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "low",
+          "scene": "collection.banco-paseo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 281.53,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.7,
+            "max": 17.8
+          },
+          "fps": 59.98,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.291,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 1410,
+            "p95": 1410,
+            "p99": 1410,
+            "max": 1410
+          },
+          "gpu": {
+            "median": 2.283,
+            "p95": 2.603,
+            "p99": 2.826,
+            "max": 3.102
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.5
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.banco-paseo": 1
+            },
+            "high": 0,
+            "low": 1,
+            "triangles": 384,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 204776,
+            "active": 1,
+            "loads": 3,
+            "hits": 0
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.51708984375,
+            19.5986328125,
+            15.21240234375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "real",
+          "scene": "collection.banco-paseo",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 251.33,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.5,
+            "p99": 17.7,
+            "max": 17.7
+          },
+          "fps": 60.04,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 4514,
+            "p95": 4514,
+            "p99": 4514,
+            "max": 4514
+          },
+          "gpu": {
+            "median": 2.388,
+            "p95": 3.436,
+            "p99": 4.575,
+            "max": 4.86
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.2,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.5
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.banco-paseo": 1
+            },
+            "high": 1,
+            "low": 0,
+            "triangles": 1936,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 204776,
+            "active": 1,
+            "loads": 3,
+            "hits": 1
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.51708984375,
+            19.5986328125,
+            15.21240234375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "street-original",
+          "scene": "street.bench",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 250.54,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.7,
+            "max": 18.2
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 64.103,
+            "max": 66.225
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 3002,
+            "p95": 3002,
+            "p99": 3002,
+            "max": 3002
+          },
+          "gpu": {
+            "median": 2.082,
+            "p95": 3.039,
+            "p99": 3.5,
+            "max": 5.023
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.2,
+            "p95": 0.3,
+            "p99": 0.4,
+            "max": 0.5
+          },
+          "geometries": 13,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {},
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 204776,
+            "active": 0,
+            "loads": 3,
+            "hits": 2
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.9150390625,
+            19.33935546875,
+            15.146484375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "street-prototype",
+          "scene": "street.bench",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "prototype",
+          "settleMs": 247.37,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.291,
+            "max": 63.291
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 8522,
+            "p95": 8522,
+            "p99": 8522,
+            "max": 8522
+          },
+          "gpu": {
+            "median": 2.405,
+            "p95": 3.004,
+            "p99": 3.623,
+            "max": 5.965
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 16,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 1
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 204776,
+            "active": 1,
+            "loads": 3,
+            "hits": 3
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.9150390625,
+            19.33935546875,
+            15.146484375
+          ]
+        },
+        {
+          "test": "banco_paseo",
+          "variant": "street-selection",
+          "scene": "street.bench",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 265.28,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.291,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 4514,
+            "p95": 4514,
+            "p99": 4514,
+            "max": 4514
+          },
+          "gpu": {
+            "median": 2.286,
+            "p95": 2.461,
+            "p99": 2.899,
+            "max": 3.137
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 1
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 204776,
+            "active": 1,
+            "loads": 3,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            12.12255859375,
+            19.44970703125,
+            15.2099609375
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "original",
+          "scene": "collection.papelera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 249,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.291,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 2026,
+            "p95": 2026,
+            "p99": 2026,
+            "max": 2026
+          },
+          "gpu": {
+            "median": 1.979,
+            "p95": 2.61,
+            "p99": 4.783,
+            "max": 6.01
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.2,
+            "p95": 0.3,
+            "p99": 0.4,
+            "max": 0.4
+          },
+          "geometries": 14,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 204776,
+            "active": 0,
+            "loads": 3,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.4716796875,
+            19.19287109375,
+            15.14404296875
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "prototype",
+          "scene": "collection.papelera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 266.17,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 17.5,
+            "p99": 17.6,
+            "max": 17.8
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.291,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 11,
+            "p95": 11,
+            "p99": 11,
+            "max": 11
+          },
+          "triangles": {
+            "median": 11650,
+            "p95": 11650,
+            "p99": 11650,
+            "max": 11650
+          },
+          "gpu": {
+            "median": 2.27,
+            "p95": 2.544,
+            "p99": 3.077,
+            "max": 3.401
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.2,
+            "p95": 0.3,
+            "p99": 0.4,
+            "max": 0.4
+          },
+          "geometries": 18,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 418880,
+            "active": 1,
+            "loads": 4,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.4716796875,
+            19.19287109375,
+            15.14404296875
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "low",
+          "scene": "collection.papelera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 287.19,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.6,
+            "p99": 17.7,
+            "max": 22.1
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 65.359,
+            "max": 87.719
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 906,
+            "p95": 906,
+            "p99": 906,
+            "max": 906
+          },
+          "gpu": {
+            "median": 2.064,
+            "p95": 2.316,
+            "p99": 2.774,
+            "max": 6.363
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.6,
+            "max": 0.7
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.papelera": 1
+            },
+            "high": 0,
+            "low": 1,
+            "triangles": 132,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 424452,
+            "active": 1,
+            "loads": 5,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.79296875,
+            18.923828125,
+            15.07275390625
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "real",
+          "scene": "collection.papelera",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 268.78,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.6,
+            "p99": 17.8,
+            "max": 17.8
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 63.694,
+            "max": 64.516
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 1914,
+            "p95": 1914,
+            "p99": 1914,
+            "max": 1914
+          },
+          "gpu": {
+            "median": 2.085,
+            "p95": 2.653,
+            "p99": 3.754,
+            "max": 4.568
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.5
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.papelera": 1
+            },
+            "high": 1,
+            "low": 0,
+            "triangles": 636,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 441788,
+            "active": 1,
+            "loads": 6,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.79296875,
+            18.923828125,
+            15.07275390625
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "street-original",
+          "scene": "street.bin",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 248.9,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.5,
+            "max": 17.6
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 2026,
+            "p95": 2026,
+            "p99": 2026,
+            "max": 2026
+          },
+          "gpu": {
+            "median": 2.014,
+            "p95": 3.047,
+            "p99": 3.561,
+            "max": 3.654
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.5,
+            "p99": 0.5,
+            "max": 0.5
+          },
+          "geometries": 14,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {},
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 494175,
+            "active": 0,
+            "loads": 7,
+            "hits": 4
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.96923828125,
+            18.8251953125,
+            15.060546875
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "street-prototype",
+          "scene": "street.bin",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "prototype",
+          "settleMs": 251.67,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 59.99,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.291,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 11,
+            "p95": 11,
+            "p99": 11,
+            "max": 11
+          },
+          "triangles": {
+            "median": 11650,
+            "p95": 11650,
+            "p99": 11650,
+            "max": 11650
+          },
+          "gpu": {
+            "median": 2.264,
+            "p95": 3.027,
+            "p99": 4.802,
+            "max": 4.918
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 18,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bin": 1
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 494175,
+            "active": 1,
+            "loads": 7,
+            "hits": 5
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.96923828125,
+            18.8251953125,
+            15.060546875
+          ]
+        },
+        {
+          "test": "papelera",
+          "variant": "street-selection",
+          "scene": "street.bin",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 248.94,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.5,
+            "max": 17.6
+          },
+          "fps": 59.98,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.112,
+            "p99": 63.291,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5
+          },
+          "triangles": {
+            "median": 3090,
+            "p95": 3090,
+            "p99": 3090,
+            "max": 3090
+          },
+          "gpu": {
+            "median": 2.211,
+            "p95": 2.793,
+            "p99": 3.292,
+            "max": 4.251
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 15,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bin": 1
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 494175,
+            "active": 1,
+            "loads": 7,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.4912109375,
+            18.59521484375,
+            15.00146484375
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "original",
+          "scene": "collection.palmera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 248.26,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.3,
+            "p99": 17.5,
+            "max": 17.6
+          },
+          "fps": 60.01,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.694,
+            "max": 64.516
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 16242,
+            "p95": 16242,
+            "p99": 16242,
+            "max": 16242
+          },
+          "gpu": {
+            "median": 2.125,
+            "p95": 2.901,
+            "p99": 3.425,
+            "max": 4.195
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.5
+          },
+          "geometries": 17,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 494175,
+            "active": 0,
+            "loads": 7,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.13134765625,
+            18.3857421875,
+            14.9482421875
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "prototype",
+          "scene": "collection.palmera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 284.35,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 17.5,
+            "p99": 17.7,
+            "max": 17.7
+          },
+          "fps": 60.02,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 62.893,
+            "p99": 63.694,
+            "max": 64.516
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 29138,
+            "p95": 29138,
+            "p99": 29138,
+            "max": 29138
+          },
+          "gpu": {
+            "median": 2.434,
+            "p95": 3.199,
+            "p99": 3.819,
+            "max": 4.959
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.4,
+            "p95": 0.5,
+            "p99": 0.5,
+            "max": 0.5
+          },
+          "geometries": 19,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 723891,
+            "active": 1,
+            "loads": 8,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.13134765625,
+            18.3857421875,
+            14.9482421875
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "low",
+          "scene": "collection.palmera",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 1034.24,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.7,
+            "max": 17.7
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 2666,
+            "p95": 2666,
+            "p99": 2666,
+            "max": 2666
+          },
+          "gpu": {
+            "median": 2.025,
+            "p95": 3.154,
+            "p99": 4.179,
+            "max": 4.205
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.5
+          },
+          "geometries": 19,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.palmera": 1
+            },
+            "high": 0,
+            "low": 1,
+            "triangles": 1012,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 768683,
+            "active": 1,
+            "loads": 9,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.84130859375,
+            18.3955078125,
+            14.9716796875
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "real",
+          "scene": "collection.palmera",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 282.67,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.7,
+            "max": 17.7
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 64.103,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 32026,
+            "p95": 32026,
+            "p99": 32026,
+            "max": 32026
+          },
+          "gpu": {
+            "median": 2.377,
+            "p95": 2.785,
+            "p99": 3.508,
+            "max": 3.565
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.5
+          },
+          "geometries": 19,
+          "textures": 8,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.palmera": 1
+            },
+            "high": 1,
+            "low": 0,
+            "triangles": 15692,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 1336155,
+            "active": 1,
+            "loads": 10,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.84130859375,
+            18.3955078125,
+            14.9716796875
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "street-original",
+          "scene": "tree.palm",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 249.94,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.694,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 16242,
+            "p95": 16242,
+            "p99": 16242,
+            "max": 16242
+          },
+          "gpu": {
+            "median": 2.082,
+            "p95": 2.754,
+            "p99": 6.09,
+            "max": 7.364
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 17,
+          "textures": 9,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {},
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 1581484,
+            "active": 0,
+            "loads": 11,
+            "hits": 6
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.53369140625,
+            18.2060546875,
+            14.9248046875
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "street-prototype",
+          "scene": "tree.palm",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "prototype",
+          "settleMs": 249.45,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.5,
+            "p99": 17.8,
+            "max": 17.8
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 63.694,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 29138,
+            "p95": 29138,
+            "p99": 29138,
+            "max": 29138
+          },
+          "gpu": {
+            "median": 1.936,
+            "p95": 4.142,
+            "p99": 6.177,
+            "max": 6.208
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 19,
+          "textures": 9,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "tree.palm": 21
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 1581484,
+            "active": 1,
+            "loads": 11,
+            "hits": 7
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.01025390625,
+            17.9697265625,
+            14.8603515625
+          ]
+        },
+        {
+          "test": "palmera",
+          "variant": "street-selection",
+          "scene": "tree.palm",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 264.04,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.3,
+            "p99": 17.6,
+            "max": 17.7
+          },
+          "fps": 60.01,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 64.103,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 9,
+            "p95": 9,
+            "p99": 9,
+            "max": 9
+          },
+          "triangles": {
+            "median": 5538,
+            "p95": 5538,
+            "p99": 5538,
+            "max": 5538
+          },
+          "gpu": {
+            "median": 1.409,
+            "p95": 3.527,
+            "p99": 5.866,
+            "max": 8.509
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.5,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 19,
+          "textures": 9,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "tree.palm": 21
+            },
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 1581484,
+            "active": 1,
+            "loads": 11,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.01025390625,
+            17.9697265625,
+            14.8603515625
+          ]
+        },
+        {
+          "test": "pino",
+          "variant": "original",
+          "scene": "collection.pino",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 249,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.5,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60.02,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 64.103,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 1986,
+            "p95": 1986,
+            "p99": 1986,
+            "max": 1986
+          },
+          "gpu": {
+            "median": 2.129,
+            "p95": 2.769,
+            "p99": 4.031,
+            "max": 8.541
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.8
+          },
+          "geometries": 17,
+          "textures": 11,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 1581484,
+            "active": 0,
+            "loads": 11,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.48974609375,
+            17.93701171875,
+            14.86669921875
+          ]
+        },
+        {
+          "test": "pino",
+          "variant": "prototype",
+          "scene": "collection.pino",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 338.29,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.5,
+            "p99": 17.6,
+            "max": 17.7
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 63.694,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 6442,
+            "p95": 6442,
+            "p99": 6442,
+            "max": 6442
+          },
+          "gpu": {
+            "median": 2.083,
+            "p95": 5.567,
+            "p99": 6.768,
+            "max": 6.785
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.7
+          },
+          "geometries": 19,
+          "textures": 12,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 2072833,
+            "active": 1,
+            "loads": 12,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.48974609375,
+            17.93701171875,
+            14.86669921875
+          ]
+        },
+        {
+          "test": "pino",
+          "variant": "low",
+          "scene": "collection.pino",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 658.13,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.2,
+            "p99": 17.6,
+            "max": 17.7
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 61.728,
+            "p99": 63.291,
+            "max": 63.291
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 4052,
+            "p95": 4052,
+            "p99": 4052,
+            "max": 4052
+          },
+          "gpu": {
+            "median": 2.287,
+            "p95": 2.687,
+            "p99": 3.89,
+            "max": 4.451
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 19,
+          "textures": 12,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.pino": 1
+            },
+            "high": 0,
+            "low": 1,
+            "triangles": 1705,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 2179843,
+            "active": 1,
+            "loads": 13,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.4501953125,
+            17.80517578125,
+            14.837890625
+          ]
+        },
+        {
+          "test": "pino",
+          "variant": "real",
+          "scene": "collection.pino",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 745.71,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 17.5,
+            "p99": 17.7,
+            "max": 17.8
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 64.103,
+            "max": 65.359
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 27138,
+            "p95": 27138,
+            "p99": 27138,
+            "max": 27138
+          },
+          "gpu": {
+            "median": 2.703,
+            "p95": 5.154,
+            "p99": 7.369,
+            "max": 9.028
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.6
+          },
+          "geometries": 19,
+          "textures": 12,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.pino": 1
+            },
+            "high": 1,
+            "low": 0,
+            "triangles": 13248,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 2784611,
+            "active": 1,
+            "loads": 14,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.21484375,
+            17.84130859375,
+            14.86767578125
+          ]
+        },
+        {
+          "test": "olivo",
+          "variant": "original",
+          "scene": "collection.olivo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 244.74,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.6,
+            "max": 17.6
+          },
+          "fps": 60.02,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.5,
+            "p99": 63.291,
+            "max": 63.694
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 11658,
+            "p95": 11658,
+            "p99": 11658,
+            "max": 11658
+          },
+          "gpu": {
+            "median": 2.615,
+            "p95": 2.808,
+            "p99": 3.752,
+            "max": 4.746
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.4,
+            "max": 0.5
+          },
+          "geometries": 19,
+          "textures": 13,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 2784611,
+            "active": 0,
+            "loads": 14,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.21484375,
+            17.84130859375,
+            14.86767578125
+          ]
+        },
+        {
+          "test": "olivo",
+          "variant": "prototype",
+          "scene": "collection.olivo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 281,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.4,
+            "p99": 17.7,
+            "max": 17.9
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 62.893,
+            "p99": 64.103,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 7482,
+            "p95": 7482,
+            "p99": 7482,
+            "max": 7482
+          },
+          "gpu": {
+            "median": 2.663,
+            "p95": 3.756,
+            "p99": 4.588,
+            "max": 5.889
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.6,
+            "max": 0.7
+          },
+          "geometries": 21,
+          "textures": 14,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 3300500,
+            "active": 1,
+            "loads": 15,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.876953125,
+            17.6611328125,
+            14.8212890625
+          ]
+        },
+        {
+          "test": "olivo",
+          "variant": "low",
+          "scene": "collection.olivo",
+          "profile": "alto",
+          "mode": "original",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 265.25,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.6,
+            "p99": 17.6,
+            "max": 17.7
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 63.291,
+            "p99": 64.103,
+            "max": 64.103
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 3958,
+            "p95": 3958,
+            "p99": 3958,
+            "max": 3958
+          },
+          "gpu": {
+            "median": 2.195,
+            "p95": 3.157,
+            "p99": 5.312,
+            "max": 6.86
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.6,
+            "max": 0.6
+          },
+          "geometries": 21,
+          "textures": 14,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.olivo": 1
+            },
+            "high": 0,
+            "low": 1,
+            "triangles": 1658,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 3407048,
+            "active": 1,
+            "loads": 16,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.876953125,
+            17.6611328125,
+            14.8212890625
+          ]
+        },
+        {
+          "test": "olivo",
+          "variant": "real",
+          "scene": "collection.olivo",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 650,
+          "focus": "route",
+          "choice": "selection",
+          "settleMs": 280.91,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.3,
+            "p99": 17.4,
+            "max": 17.4
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 61.728,
+            "p99": 63.291,
+            "max": 63.291
+          },
+          "calls": {
+            "median": 7,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          },
+          "triangles": {
+            "median": 28978,
+            "p95": 28978,
+            "p99": 28978,
+            "max": 28978
+          },
+          "gpu": {
+            "median": 2.524,
+            "p95": 2.868,
+            "p99": 3.265,
+            "max": 3.933
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 0.3,
+            "p95": 0.4,
+            "p99": 0.5,
+            "max": 0.8
+          },
+          "geometries": 21,
+          "textures": 14,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "collection.olivo": 1
+            },
+            "high": 1,
+            "low": 0,
+            "triangles": 14168,
+            "transitions": 0
+          },
+          "cache": {
+            "bytes": 4055656,
+            "active": 1,
+            "loads": 17,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.646484375,
+            17.50048828125,
+            14.78125
+          ]
+        },
+        {
+          "test": "street",
+          "variant": "original",
+          "scene": "heliopolis",
+          "profile": "alto",
+          "mode": "original",
+          "time": 680.0266666666666,
+          "focus": "bench",
+          "choice": "selection",
+          "settleMs": 248.32,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 17.9,
+            "p99": 19.1,
+            "max": 19.2
+          },
+          "fps": 60.03,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 64.516,
+            "p99": 69.93,
+            "max": 74.627
+          },
+          "calls": {
+            "median": 318,
+            "p95": 318,
+            "p99": 318,
+            "max": 318
+          },
+          "triangles": {
+            "median": 1284654,
+            "p95": 1284654,
+            "p99": 1284654,
+            "max": 1284654
+          },
+          "gpu": {
+            "median": 6.118,
+            "p95": 7.668,
+            "p99": 8.94,
+            "max": 10.321
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 4.9,
+            "p95": 5.7,
+            "p99": 7.1,
+            "max": 7.2
+          },
+          "geometries": 536,
+          "textures": 398,
+          "width": 1280,
+          "height": 720,
+          "cache": {
+            "bytes": 4055656,
+            "active": 0,
+            "loads": 17,
+            "hits": 8
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.51416015625,
+            17.35888671875,
+            14.7470703125
+          ]
+        },
+        {
+          "test": "street",
+          "variant": "prototype",
+          "scene": "heliopolis",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 680.0266666666666,
+          "focus": "bench",
+          "choice": "prototype",
+          "settleMs": 431.46,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 18.7,
+            "p99": 20.1,
+            "max": 20.8
+          },
+          "fps": 59.96,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 66.667,
+            "p99": 77.519,
+            "max": 83.333
+          },
+          "calls": {
+            "median": 337,
+            "p95": 337,
+            "p99": 337,
+            "max": 337
+          },
+          "triangles": {
+            "median": 1149550,
+            "p95": 1149550,
+            "p99": 1149550,
+            "max": 1149550
+          },
+          "gpu": {
+            "median": 8.965,
+            "p95": 12.144,
+            "p99": 12.318,
+            "max": 12.867
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 6.5,
+            "p95": 9.5,
+            "p99": 10.5,
+            "max": 11.8
+          },
+          "geometries": 554,
+          "textures": 399,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 2,
+              "street.bin": 1,
+              "tree.palm": 63,
+              "tree.pine": 14,
+              "tree.cypress": 4
+            },
+            "transitions": 4
+          },
+          "cache": {
+            "bytes": 4914506,
+            "active": 7,
+            "loads": 19,
+            "hits": 13
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.51416015625,
+            17.35888671875,
+            14.7470703125
+          ]
+        },
+        {
+          "test": "street",
+          "variant": "real",
+          "scene": "heliopolis",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 680.0266666666666,
+          "focus": "bench",
+          "choice": "real",
+          "settleMs": 414.09,
+          "n": 120,
+          "ms": {
+            "median": 16.7,
+            "p95": 18.2,
+            "p99": 19,
+            "max": 20.2
+          },
+          "fps": 60.14,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 67.114,
+            "p99": 72.993,
+            "max": 73.529
+          },
+          "calls": {
+            "median": 329,
+            "p95": 329,
+            "p99": 329,
+            "max": 329
+          },
+          "triangles": {
+            "median": 1131798,
+            "p95": 1131798,
+            "p99": 1131798,
+            "max": 1131798
+          },
+          "gpu": {
+            "median": 6.271,
+            "p95": 11.837,
+            "p99": 16.056,
+            "max": 17.467
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 4.8,
+            "p95": 6.8,
+            "p99": 7.1,
+            "max": 7.8
+          },
+          "geometries": 550,
+          "textures": 399,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 2,
+              "street.bin": 1,
+              "tree.palm": 63,
+              "tree.pine": 14,
+              "tree.cypress": 4
+            },
+            "transitions": 4
+          },
+          "cache": {
+            "bytes": 4914506,
+            "active": 7,
+            "loads": 19,
+            "hits": 20
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.11328125,
+            17.369140625,
+            14.76611328125
+          ]
+        },
+        {
+          "test": "street",
+          "variant": "low",
+          "scene": "heliopolis",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 680.0266666666666,
+          "focus": "bench",
+          "choice": "low",
+          "settleMs": 339.6,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.3,
+            "p99": 19.9,
+            "max": 20.5
+          },
+          "fps": 60,
+          "fpsDistribution": {
+            "median": 60.241,
+            "p95": 70.423,
+            "p99": 81.301,
+            "max": 84.746
+          },
+          "calls": {
+            "median": 329,
+            "p95": 329,
+            "p99": 329,
+            "max": 329
+          },
+          "triangles": {
+            "median": 1124582,
+            "p95": 1124582,
+            "p99": 1124582,
+            "max": 1124582
+          },
+          "gpu": {
+            "median": 6.541,
+            "p95": 10.845,
+            "p99": 11.753,
+            "max": 11.81
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 5.8,
+            "p95": 9.2,
+            "p99": 10.2,
+            "max": 10.6
+          },
+          "geometries": 550,
+          "textures": 399,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 2,
+              "street.bin": 1,
+              "tree.palm": 63,
+              "tree.pine": 14,
+              "tree.cypress": 4
+            },
+            "transitions": 4
+          },
+          "cache": {
+            "bytes": 4914506,
+            "active": 7,
+            "loads": 19,
+            "hits": 27
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            11.11328125,
+            17.369140625,
+            14.76611328125
+          ]
+        },
+        {
+          "test": "street",
+          "variant": "selection",
+          "scene": "heliopolis",
+          "profile": "alto",
+          "mode": "enhanced",
+          "time": 680.0266666666666,
+          "focus": "bench",
+          "choice": "selection",
+          "settleMs": 464.51,
+          "n": 120,
+          "ms": {
+            "median": 16.6,
+            "p95": 19.2,
+            "p99": 19.8,
+            "max": 24.5
+          },
+          "fps": 60.01,
+          "fpsDistribution": {
+            "median": 59.88,
+            "p95": 71.429,
+            "p99": 76.336,
+            "max": 106.383
+          },
+          "calls": {
+            "median": 329,
+            "p95": 329,
+            "p99": 329,
+            "max": 329
+          },
+          "triangles": {
+            "median": 1062174,
+            "p95": 1062174,
+            "p99": 1062174,
+            "max": 1062174
+          },
+          "gpu": {
+            "median": 8.715,
+            "p95": 12.293,
+            "p99": 12.703,
+            "max": 13.483
+          },
+          "queries": 120,
+          "submitMs": {
+            "median": 7,
+            "p95": 10.4,
+            "p99": 11.7,
+            "max": 16.7
+          },
+          "geometries": 550,
+          "textures": 399,
+          "width": 1280,
+          "height": 720,
+          "models": {
+            "instances": {
+              "street.bench": 2,
+              "street.bin": 1,
+              "tree.palm": 63,
+              "tree.pine": 14,
+              "tree.cypress": 4
+            },
+            "transitions": 4
+          },
+          "cache": {
+            "bytes": 4914506,
+            "active": 7,
+            "loads": 19,
+            "hits": 34
+          },
+          "texture": 512,
+          "samples": 4,
+          "shadow": 2048,
+          "load": [
+            10.54345703125,
+            17.14697265625,
+            14.70263671875
+          ]
+        }
+      ],
+      "launchToStableMs": 5214.027666,
+      "initial": {
+        "flags": {
+          "street": true,
+          "terrace": true,
+          "beach": true,
+          "vehicle": true,
+          "plant": true,
+          "culling": true,
+          "visitors": true,
+          "canopy": true,
+          "flowers": true,
+          "bench": true,
+          "bin": true,
+          "palm": true,
+          "pine": true,
+          "olive": true,
+          "cypress": true,
+          "shrub": true,
+          "hedge": true,
+          "grass": true,
+          "wind": true,
+          "materials": true,
+          "antiTile": true,
+          "transitions": true,
+          "prefetch": true,
+          "bounce": true,
+          "haze": true,
+          "shadows": true,
+          "reflections": true,
+          "lighting": true,
+          "ao": true,
+          "bloom": true,
+          "natural": true,
+          "lamps": true,
+          "brake": false,
+          "blink": false,
+          "reverse": false
+        },
+        "texture": 512,
+        "shadow": 2048,
+        "samples": 4,
+        "exposure": 1.065
+      },
+      "requests": {
+        "ktx2": {
+          "n": 1,
+          "encodedBytes": 175176,
+          "decodedBytes": 175176
+        },
+        "webp": {
+          "n": 1,
+          "encodedBytes": 902116,
+          "decodedBytes": 902116
+        },
+        "glb": {
+          "n": 13,
+          "encodedBytes": 682560,
+          "decodedBytes": 1303120
+        },
+        "gz": {
+          "n": 8,
+          "encodedBytes": 95511,
+          "decodedBytes": 95511
+        }
+      }
+    }
+  ],
+  "end": "2026-12-17T09:21:38.289Z"
+}
