@@ -1,3 +1,4 @@
+import {fraresHomes} from './fraresHomes.js'
 import {gualHomes} from './gualHomes.js'
 import {salinesHomes} from './salines.js'
 import plans from '../data/familias.json' with {type:'json'}
@@ -9,6 +10,7 @@ import {residentialFronts} from './rowHomes.js'
 export function cityBlocks(map,solid){
  const {buildings,labels,fronts:surveyed}=retailBlocks(map,solid)
  gualHomes(buildings,surveyed)
+ fraresHomes(buildings,surveyed)
  const fronts=residentialFronts(buildings,surveyed,plans)
  salinesHomes(buildings,fronts)
  return {buildings,labels,fronts,surveyed}

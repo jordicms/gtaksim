@@ -1,4 +1,5 @@
 import {oriel,openBays} from './oriels.js'
+import {distantShutters} from './rowHomes.js'
 import {distantScreens} from './gualHomes.js'
 import {special,summitBlock} from './visits.js'
 import {cladding,joinery,measureFront} from './fronts.js'
@@ -254,6 +255,10 @@ export function skyline({group,seed}){
      const rows=face?.levels??block.levels??Math.max(1,Math.round(h/3.1))
      const bottom=face?.bottom??base
      const v=(foot-bottom)*rows/Math.max(.1,top-bottom)
+     if(face?.module?.leaves){
+       distantShutters(far,face,[a,b],[c,d],foot,top)
+       continue
+     }
      if(face?.module?.type==='screens')distantScreens(far,face,[a,b],[c,d],bottom,top)
      outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
    }

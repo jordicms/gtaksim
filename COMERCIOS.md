@@ -1,8 +1,8 @@
 # Brisa · Comercios de Benicàssim
 
-[Comer · 179](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 188](#servicios) · [Pubs · 14](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
+[Comer · 179](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 188](#servicios) · [Pubs · 15](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
 
-**549 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
+**550 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
 
 La selección del 17 de diciembre de 2026 cruza 278 fichas de [Comercio](https://comercio.benicassim.es/item/), 132 de [Restauración](https://turismo.benicassim.es/restaurantes/), 29 de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y 140 referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.
 
@@ -14,29 +14,28 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**538 fachadas dibujadas a medida** de 547 locales con pared. Quedan 9 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**540 fachadas dibujadas a medida** de 548 locales con pared. Quedan 8 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Passeig | 2 | 0 | 2 | 0 |
-| Frares | 5 | 4 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Carretera N-340 | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
-| Resto del mapa | 536 | 534 | 0 | 2 |
-| **Total del mapa** | 549 | 538 | 9 | 2 |
+| Sant Tomàs | 85 | 85 | 0 | 0 |
+| Resto del mapa | 457 | 455 | 0 | 2 |
+| **Total del mapa** | 550 | 540 | 8 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Passeig | 2 | 0 | 2 | 0 |
-| Frares | 5 | 4 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Carretera N-340 | 1 | 0 | 1 | 0 |
@@ -64,6 +63,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Isaac Peral | 7 | 7 | 0 | 0 |
 | Passeig de Pérez Bayer | 7 | 7 | 0 | 0 |
 | Desert | 6 | 6 | 0 | 0 |
+| Frares | 6 | 6 | 0 | 0 |
 | Plaça de l’Estació | 6 | 6 | 0 | 0 |
 | Bad Salzdetfurth | 5 | 5 | 0 | 0 |
 | Mestre Cubells | 5 | 5 | 0 | 0 |
@@ -119,6 +119,13 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### La bolera y El Barko
+
+- **Un camino, dos destinos.** [Kristal Bolera](https://www.kristalbolera.com/) y [El Barko en Fourvenues](https://site.fourvenues.com/es/el-barko-benicassim) indican Carrer dels Frares. La [vista aérea de las pistas y la terraza](https://www.google.com/maps/@?api=1&map_action=map&center=40.0477084,0.0554991&zoom=20&basemap=satellite) y las vistas 847 a 852 sitúan el camino de setos entre las tres palmeras y la terraza. El portón de chapa al fondo y las plazas de la carretera sirven de referencia para separar la entrada de servicio de la peatonal.
+- **Kristal.** Las vistas 853 y 854 distinguen las letras grises inclinadas del frontón y el rótulo de colores que se ve desde la carretera. Las fotos de [Kristal Bolera](https://www.google.com/maps/search/?api=1&query=Kristal%20Bolera%20Benic%C3%A0ssim%20Castell%C3%B3n) sirven para el porche de noche y la ficha de [Bolera Kristal en Turismo de Benicàssim](https://turismo.benicassim.es/lugar/bolera-kristal/) confirma la zona de piscina.
+- **El Barko.** El muro con letras negras y la pantalla de cañas se ven en la vista 851. La barra redonda, las sombrillas claras y el mobiliario sobre suelo verde se inspiran en las [fotos de El Barko](https://www.google.com/maps/search/?api=1&query=El%20Barko%20Benic%C3%A0ssim%20Castell%C3%B3n). La planta del muro, los puestos de la terraza, los horarios de los personajes y los detalles de la piscina son aproximaciones.
+- **Las casas del 9.** Las vistas 855 a 860 permiten comparar tres frentes de entre 5,2 y 5,3 m y otro de 10,7 m. Comparten aleros y librillos blancos. Cambian la proporción de las ventanas, la longitud del muro, los faroles, los setos y el porche de teja. El Catastro de direcciones da un único 9 para este grupo. El juego no asigna letras a cada acceso.
 
 ### Las naves del Desert
 
@@ -337,9 +344,9 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Referencia | Criterio | Locales |
 |---|---|---:|
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 54 |
-| OSM | Punto o contorno de OpenStreetMap. | 13 |
+| OSM | Punto o contorno de OpenStreetMap. | 12 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 481 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 483 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1198,6 +1205,20 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [844 · El molino de las furgonetas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537864,0.0554553&heading=216&fov=90&pitch=-4) | noviembre de 2024 | Furgonetas blancas del catering con letras de color rojo y un molino junto a la paella. Tras la barandilla se ve el cauce seco con árboles. |
 | [845 · La batería del barranco](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537864,0.0554553&heading=259&fov=90&pitch=-4) | noviembre de 2024 | Plazas amarillas en diagonal y barandilla de dos tubos sobre un pretil. |
 | [846 · Del molino a la sierra](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537864,0.0554553&heading=303&fov=90&pitch=-1) | noviembre de 2024 | Vehículos oblicuos bajo las naves, aparcamiento en línea al otro lado y luminarias curvas junto a la acera. |
+| [847 · Kristal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=54&fov=83&pitch=3) | noviembre de 2024 | Tres palmeras en alcorques blancos a la izquierda del pasillo de setos. Fachada alta y dos alas más bajas. |
+| [848 · El Barko](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=80&fov=85) | noviembre de 2024 | Acceso entre setos, fachada lateral con letras negras y cañizo sobre el antepecho hacia el aparcamiento. |
+| [849 · Entrada lateral de Kristal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=3&fov=75&pitch=4) | noviembre de 2024 | Rótulo de la bolera junto al acceso de vehículos. Cancela blanca sobre ruedas y carretera lateral. |
+| [850 · Kristal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=42&fov=75&pitch=4) | noviembre de 2024 | Frontón triangular sobre cuatro columnas, barandilla oscura, paños de vidrio y cubierta de teja. Puerta blanca en dos hojas. |
+| [851 · El Barko](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=80&fov=75) | noviembre de 2024 | Porche con banco corrido, carpintería gris, muro claro con el nombre en negro, lona blanca, sombrilla y palmera. |
+| [852 · La bolera desde Frares](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=3&fov=75&pitch=4) | noviembre de 2024 | Cartel cuadrado alto con letras de colores. Tres palmeras grandes y seto junto a la entrada. |
+| [853 · Frontón de Kristal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=50&fov=26&pitch=6) | noviembre de 2024 | Los dos nombres siguen las pendientes. Parejas de columnas ocres a ambos lados, montantes blancos, barandilla tubular y enredadera. |
+| [854 · Banderola de Kristal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=19&fov=31&pitch=3) | noviembre de 2024 | Caja cuadrada blanca. Letras rojas y amarillas, un bolo en lugar de la i y bola roja en la palabra Bolera. |
+| [855 · Chalés de Frares](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=229&fov=90&pitch=4) | noviembre de 2024 | Dos cuerpos de dos plantas, ventanas de lamas blancas, aleros anchos y zócalos con huecos redondeados. Puertas verde oscuro y blanca. |
+| [856 · La esquina de los chalés](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=274&fov=90&pitch=4) | noviembre de 2024 | Pérgola de vigas vistas junto a la persiana blanca. Casa blanca, árbol de copa redonda y seto alto junto al quiebro del vial. |
+| [857 · El porche de tejas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=215&fov=90&pitch=5) | noviembre de 2024 | Pilares de ladrillo, puerta de madera y platos de cerámica en la pared. Faroles blancos y chapas verdes en la tapia. |
+| [858 · Frares hacia la playa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=174&fov=90&pitch=3) | noviembre de 2024 | El porche cubre el garaje. Una torre con franjas verticales se levanta detrás de la última casa. |
+| [859 · El seto de la última casa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0434649,0.0579831&heading=174&fov=75&pitch=3) | noviembre de 2024 | Cinco huecos curvos en el murete claro, seto oscuro, acceso blanco y una larga tapia opaca. |
+| [860 · La cochera verde](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0434649,0.0579831&heading=219&fov=75&pitch=6) | noviembre de 2024 | La doble hoja verde da paso a un porche entre pilares de ladrillo. Tejas oscuras y persianas de librillo. |
 
 ## Comer
 
@@ -1484,7 +1505,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Juanjo Bellido Instalaciones SL](https://jordicms.github.io/gtaksim/index.html?vista=local-juanjo-bellido) | Ferretería y reformas | Baier, 53 | Revisada | [Comercio](https://comercio.benicassim.es/item/juanjo-bellido-instalaciones-sl/) · [OSM](https://www.openstreetmap.org/node/7503708560) · [Vista 350](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555982,0.0657272&heading=315&fov=90) |
 | [Kailani](https://jordicms.github.io/gtaksim/index.html?vista=local-kailani) | Hogar | Av. Castelló, 7 | Revisada | [Comercio](https://comercio.benicassim.es/item/kailani/) · [Vista 395](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537513,0.0614589&heading=150&fov=75) · [Vista 411](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0536112,0.0612226&heading=90&fov=75) |
 | [Kiosco Pizarro playa](https://jordicms.github.io/gtaksim/index.html?vista=local-kiosco-pizarro-playa) | Prensa y estanco | Paseo Pilar Coloma · frente a Villa María | Revisada | [Comercio](https://comercio.benicassim.es/item/kiosco-pizarro-playa/) · [Plano de los quioscos](https://ayto.benicassim.es/wp-content/uploads/2025/03/BASES-QUISCO-PRENSA-HELADOS.pdf#page=6) · [Vista 240](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0533513,0.0777045&heading=235&fov=76) · [Vista 241](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0529732,0.0770165&heading=144&fov=75) |
-| [Kristal Bolera](https://jordicms.github.io/gtaksim/index.html?vista=local-kristal-bolera) | Deporte y ocio | Carrer dels Frares | OSM | [OSM](https://www.openstreetmap.org/node/9309423551) |
+| [Kristal Bolera](https://jordicms.github.io/gtaksim/index.html?vista=local-kristal-bolera) | Deporte y ocio | Carrer dels Frares | Revisada | [OSM](https://www.openstreetmap.org/node/9309423551) · [Vista 847](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=54&fov=83&pitch=3) · [Vista 849](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=3&fov=75&pitch=4) · [Vista 850](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=42&fov=75&pitch=4) · [Vista 852](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=3&fov=75&pitch=4) · [Vista 853](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=50&fov=26&pitch=6) · [Vista 854](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=19&fov=31&pitch=3) · [Bolera Kristal en Turismo de Benicàssim](https://turismo.benicassim.es/lugar/bolera-kristal/) · [Kristal Bolera](https://www.kristalbolera.com/) · [Kristal Bolera](https://www.google.com/maps/search/?api=1&query=Kristal%20Bolera%20Benic%C3%A0ssim%20Castell%C3%B3n) · [vista aérea de las pistas y la terraza](https://www.google.com/maps/@?api=1&map_action=map&center=40.0477084,0.0554991&zoom=20&basemap=satellite) |
 | [Kushala Centro de Yoga y Bienestar](https://jordicms.github.io/gtaksim/index.html?vista=local-kushala) | Deporte y ocio | Av. Castelló, 58 bajo 3 | Revisada | [Comercio](https://comercio.benicassim.es/item/kushala-centro-de-yoga-y-bienestar/) · [Vista 420](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527172,0.0596557&heading=315&fov=75) · [Vista 421](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0526587,0.0595717&heading=327&fov=75) · [Vista 422](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0526587,0.0595717&heading=279&fov=75) · [ClassPass](https://classpass.com/studios/kushalacentrodeyoga-benicssim) · [Vista 786](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527172,0.0596557&heading=292&fov=75&pitch=1) · [Vista 787](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0527172,0.0596557&heading=265&fov=75) · [Vista 788](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0525976,0.0594829&heading=296&fov=75&pitch=2) · [Kushala](https://www.google.com/maps/search/?api=1&query=Kushala%20Centro%20de%20Yoga%20y%20Bienestar%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [La Costa](https://jordicms.github.io/gtaksim/index.html?vista=local-la-costa-souvenirs) | Regalos y bazar | Av. Ferrandis Salvador, 140 | Revisada | [Ubicación](https://www.google.com/maps/search/?api=1&query=La%20Costa%20Souveniers%20y%20articulos%20de%20playa%20Benic%C3%A0ssim) · [Vista 151](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0364607,0.0498935&heading=9&fov=83) |
 | [La Tendeta de Alejandra](https://jordicms.github.io/gtaksim/index.html?vista=local-la-tendeta-de-alejandra) | Alimentación | Gran Avinguda Jaume I, 364 | Revisada | [OSM](https://www.openstreetmap.org/node/12278206838) · [Vista 674](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0369152,0.0393199&heading=241&fov=79&pitch=-3) · [Vista 675](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0369152,0.0393199&heading=267&fov=79&pitch=-2) · [Vista 676](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0367525,0.039269&heading=338&fov=81&pitch=-3) · [La Tendeta de Alejandra](https://latendetadealejandra.es/) |
@@ -1757,6 +1778,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Ay Cariño BNKSIM](https://jordicms.github.io/gtaksim/index.html?vista=local-ay-carino) | Pub y música | Santa Àgueda, 8 | Portal | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Bufambo](https://bufambo.wordpress.com/) · [Cambio de nombre](https://es.restaurantguru.com/BUFAMBO-Dance-Club-Benicassim-Benicassim) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Ay%20Cari%C3%B1o%20BNKSIM%20Benic%C3%A0ssim) · [Vista 104](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.056692,0.06576&heading=104&fov=89) |
 | [Buddha Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-buddha-benicassim) | Pub y música | Carretera N-340, km 78 | OSM | [OSM](https://www.openstreetmap.org/way/1041946466) · [Guía turística de 2020](https://turismo.benicassim.es/wp-content/uploads/2024/04/guia_servicios_beni_2020.pdf#page=24) |
 | [Casablanca](https://jordicms.github.io/gtaksim/index.html?vista=local-casablanca) | Pub y música | Av. Barcelona, 4 | Revisada | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Casablanca%20mil%20y%20una%20noches%20Benic%C3%A0ssim) · [Vista 110](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565455,0.0686203&heading=175&fov=88) · [Vista 112](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565323,0.0684482&heading=159.74&fov=75) |
+| [El Barko Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=local-el-barko) | Pub y música | Carrer dels Frares | Revisada | [El Barko en Fourvenues](https://site.fourvenues.com/es/el-barko-benicassim) · [fotos de El Barko](https://www.google.com/maps/search/?api=1&query=El%20Barko%20Benic%C3%A0ssim%20Castell%C3%B3n) · [vista aérea de las pistas y la terraza](https://www.google.com/maps/@?api=1&map_action=map&center=40.0477084,0.0554991&zoom=20&basemap=satellite) · [Vista 848](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=80&fov=85) · [Vista 850](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=42&fov=75&pitch=4) · [Vista 851](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.047454,0.0551727&heading=80&fov=75) |
 | [El Corb](https://jordicms.github.io/gtaksim/index.html?vista=local-el-corb) | Pub y música | Plaça de l’Estació, 11 | Portal | [OSM](https://www.openstreetmap.org/node/10749227824) · [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=El%20Corb%20Benic%C3%A0ssim) · [Vista 107](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0541655,0.0645222&heading=316&fov=90) · [Vista 116](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540375,0.0643756&heading=26.56&fov=42) |
 | [El Tinglao · Pub](https://jordicms.github.io/gtaksim/index.html?vista=local-el-tinglao-pub) | Pub y música | Sant Tomàs, 16 | Portal | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Los dos accesos](https://eltinglaobenicasim.com/cenar-y-copas-benicassim/) · [Vista 97](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.05437,0.0625256&heading=143&fov=89) |
 | [Fuit Lounge](https://jordicms.github.io/gtaksim/index.html?vista=local-fuit-lounge) | Pub y música | Leopoldo Querol, 28 | Portal | [Pubs de Benicàssim](https://turismo.benicassim.es/servicios/servicios-esenciales/pubs/) · [Páginas Amarillas](https://www.paginasamarillas.es/f/benicassim-benicasim/pub-fuit-fuio_236324307_000000001.html) · [Vista 109](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0528426,0.0623924&heading=325&fov=90) |

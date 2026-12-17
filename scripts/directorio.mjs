@@ -3,6 +3,12 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'kristal-maps':["Kristal Bolera","https://www.google.com/maps/search/?api=1&query=Kristal%20Bolera%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'barko-fotos':["fotos de El Barko","https://www.google.com/maps/search/?api=1&query=El%20Barko%20Benic%C3%A0ssim%20Castell%C3%B3n"],
+ 'kristal-frares':["Bolera Kristal en Turismo de Benicàssim","https://turismo.benicassim.es/lugar/bolera-kristal/"],
+ 'kristal-web':["Kristal Bolera","https://www.kristalbolera.com/"],
+ 'barko-frares':["El Barko en Fourvenues","https://site.fourvenues.com/es/el-barko-benicassim"],
+ 'kristal-aerea':["vista aérea de las pistas y la terraza","https://www.google.com/maps/@?api=1&map_action=map&center=40.0477084,0.0554991&zoom=20&basemap=satellite"],
  'alu-soliva':["Aluminios Soliva","https://aluminiossoliva.com/"],
  'gamma-cierva':["GAMMA Benimat","https://www.gamma.es/es/stores/gamma-benimat-144/"],
  'miguel-asin':["Miguel Asin","https://miguelasin.com/contacto/"],
@@ -465,6 +471,13 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### La bolera y El Barko',
+  '',
+  '- **Un camino, dos destinos.** '+source('kristal-web')+' y '+source('barko-frares')+' indican Carrer dels Frares. La '+source('kristal-aerea')+' y las vistas 847 a 852 sitúan el camino de setos entre las tres palmeras y la terraza. El portón de chapa al fondo y las plazas de la carretera sirven de referencia para separar la entrada de servicio de la peatonal.',
+  '- **Kristal.** Las vistas 853 y 854 distinguen las letras grises inclinadas del frontón y el rótulo de colores que se ve desde la carretera. Las fotos de '+source('kristal-maps')+' sirven para el porche de noche y la ficha de '+source('kristal-frares')+' confirma la zona de piscina.',
+  '- **El Barko.** El muro con letras negras y la pantalla de cañas se ven en la vista 851. La barra redonda, las sombrillas claras y el mobiliario sobre suelo verde se inspiran en las '+source('barko-fotos')+'. La planta del muro, los puestos de la terraza, los horarios de los personajes y los detalles de la piscina son aproximaciones.',
+  '- **Las casas del 9.** Las vistas 855 a 860 permiten comparar tres frentes de entre 5,2 y 5,3 m y otro de 10,7 m. Comparten aleros y librillos blancos. Cambian la proporción de las ventanas, la longitud del muro, los faroles, los setos y el porche de teja. El Catastro de direcciones da un único 9 para este grupo. El juego no asigna letras a cada acceso.',
+  '',
   '### Las naves del Desert',
   '',
   '- **De la Font Tallada a la carretera del Desierto.** La dirección de '+source('fo-desert')+' sitúa sus oficinas en el 1 y el 3. La '+source('fo-flota')+' y las vistas 821 a 823, 828 a 830 y 842 a 843 permiten distinguir la entrada acristalada de los otros dos accesos de servicio. Los tres se reconocen desde la calle y comparten una ficha.',

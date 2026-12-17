@@ -107,6 +107,7 @@ async function check(touch){
    for(const key of ['mamma-luisa','red-burger','casal-jove','la-lluna','piropo','el-corb','casa-vicente','casablanca','la-maranya','st-pauli','el-tinglao-pub','el-tinglao','fuit-lounge','abella','oii-sushi','portal-castello-62','centre-de-salut','templat','caravanas-tauro','nanos','lucio','amori-e-sapori','flora-i-fauna','la-manduca','hotel-canada','taste-of-india','farmacia-alfredo-garcia','montesol','la-taverna','la-vina','carmelitano','4-bis-bistro','antonio-mata','bruno','restaurante-azahar','hotel-albades','hotel-sunna','intelier-bonaire','camping-florida','servigroup-trinimar',
      'puente-de-hierro','siomara','siomara-carrer-de-sant-a','salvador-anticuarios','benigraphic','solet','ochentaynueve',
      'piscina-municipal','cafeteria-piscina','pabellon-municipal','lavamac-benicassim',
+     'kristal-bolera','el-barko',
      'aluminios-soliva','reformamos','morales-air-cooled','benimat-gamma','motorcasim-s-l',
      'almacen-municipal','fobesa','hielos-la-polar','eventos-molimar',
      'enredados','33studio','mitacci','tintoreria-les-torres','aigua-sens','ujibike',

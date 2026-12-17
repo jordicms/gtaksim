@@ -209,10 +209,15 @@ const navesStyles={
  'hielos-la-polar':['cielo','none','serif','white'],
  'eventos-molimar':['azul','none','caps','white'],
 }
-export const centreShops=[...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const ocioStyles={
+ 'kristal-bolera':['blanco','none','serif','white'],
+ 'el-barko':['marfil','none','serif','white'],
+}
+export const centreShops=[...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
+ 'kristal-piso':'kristal-bolera','kristal-esquina':'kristal-bolera','kristal-lateral':'kristal-bolera',
  'fo-vidrio':'fobesa',
  'fo-alta':'fobesa',
  'fo-logotipo':'fobesa',
@@ -229,6 +234,12 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'kristal-porche':'kristal-bolera',
+ 'kristal-banco':'kristal-bolera',
+ 'kristal-jardin':'kristal-bolera',
+ 'kristal-torre':'kristal-bolera',
+ 'kristal-pistas':'kristal-bolera',
+
  'cierva-porton':'aluminios-soliva',
  'cierva-medianera':'aluminios-soliva',
  'desert-nueve':'almacen-municipal',
@@ -599,6 +610,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...ocioStyles,
  ...navesStyles,
  ...torresStyles,
  'aura':['rosa','none','serif','brick'],
@@ -850,7 +862,7 @@ const windows={
  'mamma-luisa':['helados','barista','luneta'],'monasteri-de-aleix':['cafe','terraza'],'florencia':['helados','luneta'],
  'la-manduca':['arcada','mesa','pizarra'],'vin-up':['bodega','mesa'],'asoko':['mesa','madera'],
  'botavara':['terraza','pizarra','cafe'],'carmelitano':['bodega','vino','bodega'],
- 'ujibike':['bicis','taller'],'energy-bike':['bicis','bicis'],'kristal-bolera':['ocio'],
+ 'ujibike':['bicis','taller'],'energy-bike':['bicis','bicis'],
  'art-on-you':['gimnasio'],'yoga-beyond':['gimnasio'],'gorilla-box-benicassim':['gimnasio','taller','gimnasio'],
  'piscina-municipal':['gimnasio'],'mas-dels-frares':['gimnasio'],'dulcemelo':['dulces','tienda'],
  'pata-de-elefante':['joyeria'],'calzados-herjovi':['zapatos','moda'],

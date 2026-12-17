@@ -118,6 +118,10 @@ export const stalls=Object.entries(counters).map(([id,[x,z,a,w,d]])=>{
  // the courtyard. Keep the two adjoining buildings and the road clear.
  id:'kilkenny-centro-de-ingles',levels:4,h:12.8,
  p:[[-866.29,124.1],[-868.23,143.48],[-860.14,144.07],[-858.24,124.75]]
+},{
+ // The pale bar wall continues the right wing of Kristal, between
+ // the open tables and the pool. Leave the two exits unobstructed.
+ id:'el-barko',levels:1,h:3.47,p:[[-806.879,884.302],[-797.661,885.372],[-797.292,882.214],[-806.51,881.139]]
 })
 
 // These signs belong to existing custom models, rather than a second

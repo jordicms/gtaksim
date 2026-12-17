@@ -25,11 +25,11 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.deepEqual(streetWalks(map),directory,'Ejecuta npm run calles después de cambiar el mapa')
  assert.equal(read('CALLEJERO.md','utf8'),streetGuide(directory,trips))
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
- assert.equal(labels.length,77)
- assert.equal(fronts.size,1227)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1735)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),355)
- assert.equal(directory.reduce((n,r)=>n+r.plates,0),158)
+ assert.equal(labels.length,78)
+ assert.equal(fronts.size,1244)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1757)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),361)
+ assert.equal(directory.reduce((n,r)=>n+r.plates,0),160)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{
  const {Todos,Calles,Centro,Montaña}=tripGroups
@@ -74,9 +74,9 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
    }),road.name)
    signs++
  }
- assert.equal(signs,158)
- assert.equal(stepped,434)
- assert.equal(metres.toFixed(2),'11882.73')
+ assert.equal(signs,160)
+ assert.equal(stepped,438)
+ assert.equal(metres.toFixed(2),'12043.35')
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{
  const blocks=map.buildings.filter(civicBlock),upper=map.buildings.filter(suspended)
@@ -118,7 +118,7 @@ test('Se puede seguir el eje de cada calle del centro con 1,35 m libres hasta la
  assert.equal(narrow,19)
  assert.ok(samples>=15881)
 })
-test('Las 77 llegadas quedan en la vía pública, con espacio para el GT y la cámara horizontal y vertical',()=>{
+test('Las 78 llegadas quedan en la vía pública, con espacio para el GT y la cámara horizontal y vertical',()=>{
  const pool=poolIndex(map),plots=buildingIndex(map.yards.map(([,p])=>({p})))
  const edges=buildingIndex([...map.borders,...map.walls].flatMap(([,p])=>
    p.slice(1).map((b,i)=>({p:[p[i],b]}))))

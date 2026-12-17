@@ -45,6 +45,22 @@ export function retailBlocks(map,solid,labels=[]){
      face.way=297971729
      face.curb=0
    }
+   if(!corner){
+     // The club and the bakery have their own paving on the seafront.
+     if(['caravanas-tauro','mas-dels-frares','gorilla-box-benicassim','forn-garcia'].includes(style.id))face.curb=0
+     if(style.id==='caravanas-tauro')face.way=224867479
+     if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
+   }
+   if(style.id==='kristal-bolera'||style.id==='el-barko'){
+     // The path to both doors starts on Frares, across the terrace.
+     face.curb=0
+     if(!corner)face.way=224867479
+     if(bi===16851){
+       const key=i===6?'kristal-esquina':i===1||i===7?'kristal-lateral':'kristal-piso'
+       face.gallery=[artwork.indexOf(key)]
+       face.galleryDepth=.058
+     }
+   }
    if(bi>=16861&&bi<=16889){
      // The front gates look onto Font Tallada across a 16 m yard.
      // Keep the address of the access, even beyond the pavement scan.
@@ -157,7 +173,15 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='aluminios-soliva'){
+   if(row.id==='kristal-bolera'){
+     wing(16851,1,'kristal-torre')
+     wing(16851,2,'kristal-banco')
+     wing(16851,3,'kristal-torre')
+     wing(16851,5,'kristal-porche')
+     wing(16851,6,'kristal-jardin')
+     wing(16851,7,'kristal-torre')
+     wing(16850,1,'kristal-pistas')
+   }else if(row.id==='aluminios-soliva'){
      infill('cierva-porton',row.wall[4])
      wing(16874,7,'cierva-medianera')
    }else if(row.id==='almacen-municipal'){

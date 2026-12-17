@@ -35,7 +35,7 @@ function terrainFog(shader){
 export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[]){
  const trees=woodland(terrainFog,props)
  const {town,villas,corte,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,hotels,sports}=map.street||map.inland||{}
- const manual=(x,z)=>town?.naves?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
+ const manual=(x,z)=>town?.naves?.reserved(x,z)||town?.ocio?.reserved(x,z)||town?.torres?.reserved(x,z)||town?.gual?.reserved(x,z)||town?.aquatic?.reserved(x,z)||town?.clot?.reserved(x,z)||town?.salines?.reserved(x,z)||rail?.reserved(x,z)||bayer?.reserved(x,z)||tomas?.reserved(x,z)||pinar?.reserved(x,z)||nord?.reserved(x,z)||plaza?.reserved(x,z)||ribalta?.reserved(x,z)||sports?.reserved(x,z,.63)||hotels?.reserved(x,z)||eurosol?.reserved(x,z)||summer?.reserved(x,z)||castello?.reserved(x,z)||evening&&clubGarden(x,z)||map.airfield&&(x>820&&z>4393||x> -882&&z>4324&&!collides(map.boundary,x,z,0))||detailed(x,z)||z<-70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&x> -212&&x<50&&corte?.nearPath([x,z],1.66)
  const parking=map.roads.find(r=>r.id===25913241)?.p
  const cells=new Map()
  function get(i,j){
@@ -239,7 +239,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(x,z,h,'garden')
   }
   if(cell.pools.length){
-    const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),pinar?.poolFloor)
+    const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
+      ring=>town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring))
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }

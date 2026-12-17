@@ -77,6 +77,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer del Raïm](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-raim) | 3 | 67 | 0 | 1 |
 | [Carrer del Secretari Chornet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-secretari-chornet) | 33 | 254 | 11 | 2 |
 | [Carrer dels Dolors](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-dolors) | 118 | 686 | 17 | 5 |
+| [Carrer dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-frares) | 22 | 216 | 6 | 2 |
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |

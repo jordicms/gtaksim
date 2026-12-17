@@ -20,7 +20,9 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
  const result=new Map(),sites=[]
  for(const b of map.buildings){
    const {p}=b,[x,z]=p[0]
-   if(x< -1620||x> -600||z< -1160||z>452||special(b)||civicBlock(b)||suspended(b)||openCourt(b))continue
+   // Include the end of Frares between the chalets and the seafront.
+   const frares=x> -410&&x< -109&&z>1000&&z<1090
+   if(!frares&&(x< -1620||x> -600||z< -1160||z>452)||special(b)||civicBlock(b)||suspended(b)||openCourt(b))continue
    const edges={}
    for(let i=0;i<p.length;i++){
      const a=p[i],end=p[(i+1)%p.length],length=dist(a,end)
@@ -29,7 +31,7 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
      const dx=(end[0]-a[0])/length,dz=(end[1]-a[1])/length
      let best=14.5,match,blockedSide=0
      for(const q of nearby(mx,mz)){
-       if(!q.main&&!inTown(mx,mz))continue
+       if(frares?q.id!==24018662:!q.main&&!inTown(mx,mz))continue
        const [u,v]=q.a,[w,t]=q.b
        if(mx<Math.min(u,w)-best||mx>Math.max(u,w)+best||mz<Math.min(v,t)-best||mz>Math.max(v,t)+best)continue
        if(Math.abs((w-u)*dx+(t-v)*dz)<.8*q.l)continue
@@ -223,6 +225,23 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
      }
      if(front.module?.type==='screens'&&plinth){
        screenPane(plinth,point,front,floor,j,startY,h)
+       continue
+     }
+     if(front.module?.leaves){
+       // A blank section samples just the plaster down one side of the
+       // existing tile. Compress only the opening for a single shutter.
+       const [x,y,w,d]=wallTile(id)
+       const section=(lo,hi,blank=false)=>{
+         const a=(j+lo)/bays,b=(j+hi)/bays,index=surface.uv.length
+         surface.quad(point(a,startY),point(b,startY),point(b,h),point(a,h),tint)
+         uv(index,x,y,blank?16:w,d,3.2)
+       }
+       const leaves=!floor&&j===entrance?2:front.module.leaves[j]
+       if(leaves===1){
+         section(0,.224,true)
+         section(.224,.776)
+         section(.776,1,true)
+       }else section(0,1,!leaves)
        continue
      }
      surface.quad(point(j/bays,startY),point((j+1)/bays,startY),point((j+1)/bays,h),point(j/bays,h),

@@ -81,12 +81,13 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  assert.deepEqual(inland.town.fixtures,fixtures)
  const bays=map.street.hotels.props.filter(t=>t.kind==='parking')
  const supermarket=v=>bays.some(t=>dist(t.q,v.p)<.02)
- const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.elies||v.model===polestar)
+ const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.elies||v.ocio||v.model===polestar)
  assert.equal(common.filter(v=>v.model===polestar).length,1)
  assert.equal(common.filter(supermarket).length,9)
  assert.equal(common.filter(v=>v.camping).length,10)
  assert.equal(common.filter(v=>v.avenida).length,14)
  assert.equal(common.filter(v=>v.elies).length,5)
+ assert.equal(common.filter(v=>v.ocio).length,7)
  assert.equal(common.filter(v=>inTerrers(...v.p)).length,70)
  assert.equal(common.filter(v=>inCorte(...v.p)).length,41)
  assert.deepEqual(s.parked.map(v=>v.p),common.map(v=>v.p))
@@ -116,7 +117,7 @@ test('Los frentes respetan los pisos, miran a la calle y no atraviesan la manzan
    }
  }
  // Two edges formerly counted on Bayer now form the custom theatre.
- assert.deepEqual(totals,{tomas:127,bayer:79,agueda:48,comba:27,lane:803,oliveres:20,camins:31,sanguesa:26,cubells:63,desert:31,tarrega:42,sequiota:32,bodolz:65,avenue:141,albeniz:33,colon:36,segarra:24,promenade:66,cross:66})
+ assert.deepEqual(totals,{tomas:127,bayer:79,agueda:48,comba:27,lane:820,oliveres:20,camins:31,sanguesa:26,cubells:63,desert:31,tarrega:42,sequiota:32,bodolz:65,avenue:141,albeniz:33,colon:36,segarra:24,promenade:66,cross:66})
  assert.equal(spec.group.flatMap(b=>Object.values(b.fronts)).filter(f=>f.style==='school').length,8)
 })
 test('Faroles, árboles y estacionamiento respetan los ejes, las esquinas y los pasos',()=>{

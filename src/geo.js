@@ -173,6 +173,7 @@ export function elevation(map){
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
+ const frares=map.pools?.some(p=>p[0][0]===-779.6&&p[0][1]===883.2)
  const poolCourts=map.roads?.some(r=>r.id===297971729)
  const montecasim=map.roads?.some(r=>r.id===297971759)
  const azahar=map.pools?.some(p=>p[0][0]===-204.9&&p[0][1]===-1883.2)
@@ -188,6 +189,12 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   // The lanes, veranda and pool sit on the same garden terrace.
+   // Return to the road grade before the entrance on Carrer dels Frares.
+   if(frares&&x> -843&&x< -748&&z>822&&z<922){
+     const u=clamp(Math.min((x+843)/12,(-748-x)/21,(z-822)/21,(922-z)/19),0,1)
+     return value+(21.82-value)*u*u*(3-2*u)
+   }
    // Three rows of courts share the terrace below the pool. Without
    // this bed the DEM buries one end of each glass screen in the ground.
    if(poolCourts&&x> -650&&x< -575&&z> -78&&z<4){

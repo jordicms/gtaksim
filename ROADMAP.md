@@ -13,7 +13,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 | 3 · Tráfico | Prioridades, peatones, maniobras, [desvíos y asistencia](README.md#desvíos-y-calles-bloqueadas). | Ampliar la cobertura de cruces y de colas mixtas con vehículos de distintas dimensiones. | 7 |
 | 4 · Vehículos | Cuatro modelos con daños en carrocería, motor y dirección. Suspensión de prueba en Mohino. | Afinar el comportamiento de cada modelo en pendientes y después de un impacto. | 8 |
 | 5 · Costa | [4,46 km en coche y 1,87 km a pie](README.md#de-la-ratlla-a-voramar) entre la Ratlla y Voramar. [1,71 km más hasta el aeroclub](README.md#de-la-ratlla-al-aeródromo-del-grau). | Contrastar fincas, accesos y mobiliario estacional fuera de los puntos documentados. | 4 |
-| 6 · Casco urbano | Callejero de 77 calles y plazas, [549 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
+| 6 · Casco urbano | Callejero de 78 calles y plazas, [550 comercios y servicios](COMERCIOS.md) en el municipio y edificios singulares. | Revisar las manzanas restantes con referencias fechadas. | 5 |
 | 7 · Montaña | Ocho ejes del interior y [subida al Bartolo](README.md#cronoescalada) con doce controles. | Afinar desmontes, accesos laterales, pendientes y peraltes. | 6, 8 |
 | 8 · Gráficos | [Luz, sombras y reflejos](README.md#luz-y-paisaje), arbolado, agua, arena y [materiales fotográficos](MATERIALES.md). | Revisar transiciones de detalle y solapes de vegetación en ambas calidades. | 2, 3, 10 |
 | 9 · Jugabilidad | [Diez misiones](README.md#qué-hacer-en-brisa), tres interiores, conversaciones, fotografía y retos de oro. | Extender los recorridos con tráfico a más situaciones de partida. | 9 |
@@ -23,7 +23,7 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 ### Orden actual de trabajo
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. Los comercios de Gual, Bodolz, Évian y Les Torres tienen frentes a medida. El polígono del Desert suma el recorrido entre los patios, las naves de Ricardo de la Cierva e Isaac Peral.
+1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. Los comercios de Gual, Bodolz, Évian y Les Torres tienen frentes a medida. El polígono del Desert suma el recorrido entre los patios, las naves de Ricardo de la Cierva e Isaac Peral. En Frares se puede recorrer a pie el recinto de Kristal y El Barko y comparar los cuatro chalés del número 9.
 2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
 3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
 4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
@@ -32,13 +32,20 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 
 ### Siguientes calles
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 538 fachadas hechas a medida y 9 pendientes. Las dos terrazas sin pared tienen diseño propio.
+El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Hay 540 fachadas hechas a medida y 8 pendientes. Las dos terrazas sin pared tienen diseño propio.
 
-1. **Ocio.** Contrastar las entradas de Benikarts, la bolera, Buddha y Aquarama y ajustar el tamaño de los recintos.
+1. **Ocio.** Revisar el circuito de Benikarts, las entradas de Buddha y las piscinas y toboganes de Aquarama.
 2. **Montaña.** Completar las fachadas y los accesos de los restaurantes del interior y del Club Montornés.
 3. **Viviendas.** Extender los grupos de fachadas repetidas por dimensiones y revisar los cambios de detalle entre la calle y el vuelo.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 54 · De la bolera a las casas de Frares · 17 de diciembre de 2026
+
+- [Frares, Kristal y El Barko](README.md#frares-kristal-y-el-barko) añade dos frentes a medida y separa los dos destinos del recinto. Las [vistas 847 a 860](COMERCIOS.md#la-bolera-y-el-barko) permiten situar los rótulos, el camino entre setos, las tres palmeras y las casas hacia la playa.
+- En la terraza hay 24 mesas, 42 plazas con comensales de tarde, una barra circular y una cabina de música. El camino hasta las tumbonas rodea el vaso de agua a nivel. Se puede sacar cada uno de los siete coches con ambos motores de físicas.
+- Las cuatro casas del 9 reutilizan los materiales de teja y ladrillo y las ventanas de lamas del centro. Una lista de hojas sencillas y dobles conserva el tramo sin ventanas de la casa más ancha tanto en la acera como en vuelo.
+- La guía reúne 1.201 destinos, con 22 vistas nuevas, 78 calles y 550 locales. La galería de Frares permite comparar 24 pares de imágenes.
 
 ## Iteración 53 · Los patios y naves del Desert · 17 de diciembre de 2026
 

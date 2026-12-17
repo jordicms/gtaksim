@@ -70,6 +70,7 @@ export function residentialFronts(buildings,known,plans){
 export function homeTile(front,j,floor=0){
  const {seed,module:{entry,gate,terracotta,trim,type}}=front
  const door=j===entry,open=(seed+floor*3+j)%5
+ if(type==='frares')return !floor&&door?39:34+open%2
  if(type==='colom')return floor?30+open%2:door?38:35
  if(type==='ochre')return 34+open%2
  if(!floor){
@@ -90,6 +91,31 @@ export function homeTile(front,j,floor=0){
    case 'querol':return door?43:28
  }
  return null
+}
+
+// Keep asymmetric shutters and blind stretches on the flight mesh.
+// All UVs are zero so the distant window shader leaves the paint alone.
+export function distantShutters(surface,face,a,b,foot,top){
+ const {levels,bottom,side,module:{bays,entry,leaves}}=face
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)
+ const point=(u,y,v)=>{
+   const t=side>0?u:1-u
+   return [a[0]+dx*t-dz*side*v/length,y,a[1]+dz*t+dx*side*v/length]
+ }
+ const quad=(u,v,y,h,d,c)=>surface.quad(point(u,y,d),point(v,y,d),point(v,h,d),point(u,h,d),c,0,0)
+ quad(0,1,foot,top,0,face.tint)
+ const level=(top-bottom)/levels
+ for(let k=0;k<levels;k++){
+   const y=bottom+level*k
+   quad(0,1,y+level-.148,y+level,.116,'#fff7e9')
+   for(let j=0;j<bays;j++){
+     if(!leaves[j])continue
+     const door=k===0&&j===entry,w=door?.24:leaves[j]===1?.151:.277
+     const u=(j+.5-w)/bays,v=(j+.5+w)/bays
+     quad(u,v,y+(door?0:level*.27),y+level*.805,.093,door?'#865139':'#aba599')
+     if(!door)quad(u,v,y+level*.301,y+level*.803,.163,'#e5e3d8')
+   }
+ }
 }
 
 const cream='#f7ecdb',green='#4e723c'
@@ -189,6 +215,34 @@ function gardenTrim(slab,front,length,level,h){
      slab('#fff9d8',v,y+.024,d*.52,w*.48/n,.031,d,.36)
      slab('#fff9d8',v,y-d*.21,d+.014,w*.48/n,.15,.035)
    }
+ }
+ if(type==='frares'){
+   // Reuse a single louvred leaf. The wide windows have a centre rail.
+   eaves(h,.46,false)
+   eaves(level+.018,.161,false)
+   slab('#dfceb3',0,level-.136,.068,length,.046,.138)
+   const {bays,leaves}=front.module,w=length/bays
+   const drain=(entry===0?1:-1)*length*.077
+   slab('#e4d7bf',drain,h*.5,.056,.069,h-.233,.107)
+   for(let j=0;j<bays;j++){
+     const x=(j+.5)*w-length*.5
+     for(let k=0;k<2;k++){
+       if(!leaves[j]||!k&&j===entry)continue
+       const y=level*(k+.555),width=w*(leaves[j]===2?.554:.302)
+       slab('#af9983',x,y-.053,.039,width+.084,level*.526,.069)
+       slab(pale,x,y,.078,width,level*.518,.099)
+       const open=(seed+3*k+j)%5===1
+       slab(open?'#4b5964':'#c6c7c1',x,y,.129,width-.099,level*.463,.027)
+       const panel=(width-.038)/leaves[j]
+       for(let s=0;s<leaves[j];s++){
+         const u=x+panel*(s-(leaves[j]-1)/2)
+         for(const edge of [-1,1])slab(pale,u+edge*(panel/2-.022),y,.161,.044,level*.488,.051)
+         for(let l=-6;l<=6;l++)slab(open?'#d3d4d0':'#e6e5df',u,y+l*level*.036,.163,panel-.076,open?.055:.102,.038,open?.61:.25)
+       }
+       slab(pale,x,y-.255*level,.153,width+.089,.083,.237)
+     }
+   }
+   return
  }
  const chimney=type==='comin'||type==='colom'||type==='serrano'||type==='benlliure'
  if(chimney||type==='salines'){

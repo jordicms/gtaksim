@@ -97,7 +97,7 @@ test('Cada local ocupa un tramo exterior propio con la entrada en el centro y la
      for(let j=0;j<10;j++)assert.ok(panels[display(store,j,3)],id)
    }
  }
- assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','sedano-interiorismo','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','sedano-interiorismo',...Object.values(centreSides),'fobesa','enredados','enredados','ujibike','ujibike','carmelitano','carmelitano',...Array(2).fill('centro-educativo-mediterraneo'),'montecasim-i','montecasim-ii',...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut','camping-gran-avenida','camping-tauro','la-cabana'].sort())
+ assert.deepEqual(corners.sort(),['auto-reparaciones-morales-sl','auto-reparaciones-morales-sl','banco-sabadell','casa-vicente','chino-hung',...Array(7).fill('clinica-dental'),'clinica-miriam-arbas','dinamic','dormoa','dormoa','el-charquito','el-mejillon','fotoestudi-marti','inter-shopping-benicassim','inter-shopping-benicassim','kailani','sedano-interiorismo','la-pimienta-rosa','mamma-luisa','mamma-luisa','merca-euro-sant-tomas','neutral','neutral','nou-cafe','oii-sushi','roots','roots','roots','roots','santa-lucia','the-phone-shop','sedano-interiorismo',...Object.values(centreSides),'kristal-bolera','kristal-bolera','fobesa','enredados','enredados','ujibike','ujibike','carmelitano','carmelitano',...Array(2).fill('centro-educativo-mediterraneo'),'montecasim-i','montecasim-ii',...Array(3).fill('hotel-eco-avenida'),'itinerantur-estatut','camping-gran-avenida','camping-tauro','la-cabana'].sort())
  assert.deepEqual(found.sort(),catalog.filter(r=>r.wall).map(r=>r.id).sort())
 })
 test('Cada local revisado conserva un destino único con los nombres y los enlaces anteriores',()=>{
@@ -275,7 +275,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1247,1735,'12397.31',355])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1269,1757,'12613.76',361])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{

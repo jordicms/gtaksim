@@ -241,6 +241,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    if(s.eurosolGuests&&p[0]>-320&&p[0]<-70&&p[1]>1520&&p[1]<2160){
      for(const w of s.eurosolGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
+   if(s.ocioGuests&&Math.abs(p[0]+805)<92&&Math.abs(p[1]-900)<94){
+     for(const w of s.ocioGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
    if(s.patioGuests&&Math.abs(p[0]+995)<92&&Math.abs(p[1]-422)<85){
      for(const w of s.patioGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }

@@ -468,7 +468,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const bulbs=new T.InstancedMesh(ball,lampMat,lights.length)
   lights.forEach((v,i)=>{
-    const shape=v[3]==='tomas'?[.179,.26,.179]:v[3]==='bayer'?[.225,.245,.225]:
+    const shape=v[4]==='globe'?[.079,.088,.079]:v[3]==='tomas'?[.179,.26,.179]:v[3]==='bayer'?[.225,.245,.225]:
       i<localLights?[.24,.051,.147]:[.24,.23,.24]
     bulbs.setMatrixAt(i,new T.Matrix4().makeScale(...shape).setPosition(...v))
   })

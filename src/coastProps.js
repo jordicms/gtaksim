@@ -19,13 +19,26 @@ export function streetFrame(view){
  return {...view,local,letter,sign,glass,paintedWall}
 }
 
-export function cafeSet(local,p,top,seat,frame,gap=.573){
+export function cafeSet(local,p,top,seat,frame,gap=.573,open=false){
  const b=(...args)=>local(p,box,...args)
  b(top,0,0,.739,.711,.074,.71)
  b(seat,0,0,.408,.081,.701,.08)
  b(frame,0,0,.067,.403,.061,.41)
  for(const k of [-1,1]){
    b(seat,k*gap,0,.416,.392,.054,.394)
+   if(open){
+     // Moulded terrace chair. Leave room under the seat and between
+     // the slats so the legs and shoulders of a diner show through.
+     for(const side of [-1,1]){
+       for(const end of [-1,1])b(seat,k*(gap+end*.167),side*.167,.211,.041,.421,.042,0,0,k*end*.121)
+       b(seat,k*(gap+.191),side*.175,.658,.044,.481,.047,0,0,-k*.152)
+       b(seat,k*(gap-.097),side*.184,.548,.036,.204,.039)
+       b(seat,k*(gap+.052),side*.186,.653,.313,.036,.047)
+     }
+     for(const z of [-.079,0,.079])b(seat,k*(gap+.21),z,.747,.027,.257,.049,0,0,-k*.152)
+     b(seat,k*(gap+.227),0,.878,.044,.071,.382,0,0,-k*.152)
+     continue
+   }
    b(frame,k*(gap+.144),0,.671,.049,.366,.382)
    for(let j of [-1,1])b(seat,k*(gap-.043),j*.171,.209,.366,.405,.036)
  }

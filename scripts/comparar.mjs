@@ -4,6 +4,32 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ ocio:{title:"Frares, Kristal y El Barko",views:[
+  ["el-bolo-y-la-bola","El bolo amarillo y la bola roja señalan la entrada de servicio."],
+  ["kristal-desde-frares","La calzada y las plazas dejan libre el acceso entre los dos setos."],
+  ["los-tres-alcorques","Las tres palmeras siguen una diagonal hasta el cristal de la bolera."],
+  ["entre-setos-y-columnas","La entrada vista desde la altura de los setos recortados."],
+  ["el-fronton-de-kristal","Los nombres siguen las dos pendientes del frontón."],
+  ["bolos-tras-el-cristal","Dos columnas con enredaderas dan paso al vestíbulo."],
+  ["local-kristal-bolera","El piso de vidrio continúa a ambos lados del frontón."],
+  ["por-el-porche","Un banco bajo la galería. El mural se ve al lado del puesto de bebidas."],
+  ["local-el-barko","El nombre del local y el mostrador de bebidas comparten una pared clara."],
+  ["patio-del-barko","Entre el porche y el césped quedan las primeras mesas."],
+  ["sombrillas-de-frares","Los comensales ocupan la terraza según cae el sol."],
+  ["desde-la-cabina","La terraza y la bolera vistas desde la mesa de mezclas."],
+  ["cuando-abre-la-terraza","Las bombillas suspendidas sobre la terraza y las mesas de noche."],
+  ["la-piscina-de-kristal","El extremo curvo de la piscina llega casi hasta el bar."],
+  ["las-camas-del-fondo","Tres toldos detrás de las tumbonas y las escaleras del agua."],
+  ["los-cuatro-chales","Se repiten los aleros y las contraventanas a lo largo de cuatro casas."],
+  ["los-cuatro-faroles","Los faroles blancos sobre los pilares de las puertas del jardín."],
+  ["el-tejado-del-porche","Los pilares de ladrillo sostienen el tejado sobre la cochera."],
+  ["los-huecos-del-seto","Cinco recortes redondeados dejan ver el seto al final de la hilera."],
+  ["la-esquina-de-los-chales","Una copa redonda, una pérgola de madera y un portón blanco."],
+  ["la-verja-blanca","Dos hojas blancas se pliegan hacia dentro al pie del camino en Eco.",true],
+  ["la-barra-redonda","Un borde de madera recorre la barra circular bajo la sombrilla en Eco.",true],
+  ["el-agua-y-la-bolera","La nave de las pistas vista desde la piscina en Eco.",true],
+  ["las-casas-del-nueve","Las ventanas sencillas cambian de lado en las dos casas vecinas en Eco.",true]
+ ]},
  naves:{title:"El polígono del Desert",views:[
   ["las-naves-del-desert","Al pasar por el muro aparecen las tres primeras entradas del polígono."],
   ["la-verja-de-morales","Los pilares a rayas enmarcan el hueco del taller de clásicos."],

@@ -42,6 +42,32 @@ export function tileRoofs({scene,height}){
      sheet.quad(v(-x,z,0),v(x,z,0),v(x,0,rise),v(-x,0,rise),0xffffff,w/2.16,Math.hypot(d*.5,rise)/2.16)
    }
  }
+ // Both sloping ends of a hipped roof use the same metre-to-UV
+ // scale as the long faces. The ridge can shorten to a single point.
+ function hip(p,w,d,eave,rise){
+   if(w<d)return hip([p[0],p[1],p[2]+PI/2],d,w,eave,rise)
+   const top=height(p[0],p[1])+eave
+   const v=(x,z,h)=>{
+     const [a,b]=offset(p,x,z)
+     return [a,top+h,b]
+   }
+   const end=(w-d)/2,s=Math.hypot(d/2,rise)/2.16
+   for(const k of [-1,1]){
+     const x=k*w*.5,z=k*d*.5
+     const a=v(-x,z,0),b=v(x,z,0),c=v(k*end,0,rise)
+     sheet.tri(a,b,c,0xffffff,[[0,0],[w/2.16,0],[(w+end*2)/4.32,s]])
+     if(end>0)sheet.tri(a,c,v(-k*end,0,rise),0xffffff,[[0,0],[(w+end*2)/4.32,s],[d/4.32,s]])
+     sheet.tri(b,v(x,-z,0),c,0xffffff,[[0,0],[d/2.16,0],[d/4.32,s]])
+   }
+ }
+ function lean(p,w,d,eave,rise){
+   const y=height(p[0],p[1])+eave
+   const at=(x,z,h)=>{
+     const [u,v]=offset(p,x*w,z*d)
+     return [u,y+h,v]
+   }
+   sheet.quad(at(-.5,.5,0),at(.5,.5,0),at(.5,-.5,rise),at(-.5,-.5,rise),0xffffff,w/2.16,Math.hypot(d,rise)/2.16)
+ }
  function finish(){
    if(!sheet.p.length)return
    if(!roofs.has(scene))roofs.set(scene,new T.MeshStandardMaterial({
@@ -51,5 +77,5 @@ export function tileRoofs({scene,height}){
    mesh.receiveShadow=mesh.castShadow=true
    scene.add(mesh)
  }
- return {saddle,finish}
+ return {saddle,hip,lean,finish}
 }
