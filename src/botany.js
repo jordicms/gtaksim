@@ -68,6 +68,7 @@ export function vegetation(){
  const result={}
  for(const key of ['Olivo','Cipres','Seto','Flor','Pino']){
    const g=foliageGeometry(key)
+   g.name=key+'.Copa'
    const mat=new T.MeshLambertMaterial({map:foliageMap(key),side:T.DoubleSide,alphaTest:.32,vertexColors:true})
    mat.userData.sharedBlock=true
    const time=mat.userData.breeze={value:0}
@@ -133,6 +134,7 @@ export function umbrella(sprig,soil){
   }
  }
  const g=trunk.geometry(),tips=foliage.geometry()
+ g.name='Pino';tips.name='Pino.Copa'
  if(soil){
    const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
    mat.userData.sharedBlock=true
