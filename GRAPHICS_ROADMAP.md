@@ -9,6 +9,28 @@ Trabajo local desde `main@eba9f1c` en la rama `mejora/arquitectura-grafica`. Est
 - La prueba corta de Chrome recorrió las seis escenas con WebGL 2 y KTX2. El proceso de control x64 agotó el tiempo de espera del navegador. Se repitió correctamente con Node 24.22.3 arm64. La pantalla táctil emulada corre en la GPU del Mac.
 - Queda fuera del alcance de una prueba de escritorio conocer el consumo térmico o la autonomía en iOS y Android físicos.
 
+### Chrome 159.0.8154.107 · Apple M4 · 17/12/2026
+
+[Datos completos de las 72 mediciones](docs/graphics/baseline.json) con las distribuciones de FPS, tiempos y coste de construir cada sector. Tres vueltas por combinación con 180 intervalos por escena, 12 960 en total. WebGL 2, ANGLE Metal, KTX2, DPR 1, Chrome sin interfaz. Alta a 1280 × 720 y Eco con táctil emulado a 844 × 390. En la tabla se ve la tercera vuelta web en Alta. Las cifras de memoria están en MiB. GPU es estimada. El tiempo de espera del salto incluye las colas.
+
+| Vista | FPS | ms mediana / p95 / p99 | Llamadas / triángulos medianos | Geometrías / texturas | Heap / búferes / GPU | Salto ms |
+|---|---:|---|---|---|---|---:|
+| Sant Tomàs | 59,97 | 16,7 / 19,0 / 20,1 | 609 / 1 824 078 | 660 / 381 | 215 / 204 / 560 | 789 |
+| Ferrandis | 59,96 | 16,6 / 19,3 / 23,3 | 591 / 1 871 987 | 646 / 378 | 204 / 186 / 551 | 507 |
+| Horquilla | 59,98 | 16,6 / 17,7 / 18,2 | 309 / 821 761 | 615 / 379 | 216 / 175 / 546 | 622 |
+| Conducción nocturna | 59,93 | 16,6 / 19,8 / 24,2 | 660 / 2 063 764 | 667 / 382 | 217 / 205 / 563 | 710 |
+| Escaparates de Bayer | 59,92 | 16,8 / 18,9 / 20,7 | 475 / 1 574 597 | 695 / 389 | 220 / 207 / 570 | 88 |
+| Vuelo | 60,00 | 16,7 / 19,1 / 21,9 | 883 / 1 960 451 | 678 / 385 | 210 / 190 / 557 | 698 |
+
+| Configuración en orden de ejecución | Primer envío en s | Cuerpos HTTP adicionales en bytes | GPU al terminar cada vuelo en MiB |
+|---|---:|---:|---|
+| Alta web | 15,57 | 4 545 921 | 549,39 / 556,85 / 557,03 |
+| Eco autónoma | 10,57 | 0 | 346,76 / 351,43 / 351,43 |
+| Eco web | 4,47 | 4 339 393 | 346,76 / 351,43 / 351,43 |
+| Alta autónoma | 5,89 | 0 | 551,65 / 559,46 / 558,22 |
+
+Hay una sola apertura por combinación, en un mismo proceso de Chrome. Influyen cachés, compilación y carga del equipo. No cabe atribuir las diferencias de arranque a una edición. El vuelo deja mapas aéreos residentes. Entre la segunda y la tercera vuelta el almacenamiento externo del vuelo se mantiene dentro de 0,5 MiB. Es una comprobación corta. En Alta autónoma el vuelo oscila entre 48,94 y 57,61 FPS. En Alta web el primer paso de noche registró un máximo de 191,2 ms y p99 de 97,8 ms. No se han filtrado esos tirones.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
