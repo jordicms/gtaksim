@@ -72,7 +72,11 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 ### Casas y manzanas
 
-En **Viajes → Casas** hay 95 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+En **Viajes → Casas** hay 113 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+
+Para ver el barrio desde arriba, abre [Las tejas de Vicent](https://jordicms.github.io/gtaksim/index.html?vista=las-tejas-de-vicent) o [A la altura del pretil](https://jordicms.github.io/gtaksim/index.html?vista=a-la-altura-del-pretil). También puedes hacerlo en cualquier calle del paseo libre en 3D. A pie, pulsa **C** o toca **Vista** hasta llegar a **Vista alta**. Baja la palanca derecha o arrastra hacia abajo para subir la cámara. Al andar, la cámara vuelve suavemente a la altura habitual.
+
+Las **798 cubiertas** de esta pasada se ajustan a la planta de cada edificio. Hay 353 tejados a dos aguas, 33 a cuatro y 412 azoteas con pretil. En 72 grupos de casas, 212 viviendas comparten el perfil. En [Albocàsser](https://jordicms.github.io/gtaksim/index.html?vista=la-hilera-de-albocasser) se distinguen los dos faldones del tejado gris. En el 25 d’Abril, Teresa Tárrega García y Ramón Muntaner se repiten los remates de las azoteas. La forma y la altura de estas piezas son [estimaciones a partir de las ortofotos](MATERIALES.md#cubiertas-y-paisaje-aéreo). Los tejados conservan su perfil a distancia y al activar Eco.
 
 El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **1.995 fachadas de 327 calles**. Entre ellas hay 194 fachadas en 64 hileras y parejas. Aparte, en Salines hay 25 frentes de vivienda con un módulo específico. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
 
@@ -133,6 +137,8 @@ Al modificar la cartografía o los locales, `npm run comercios` actualiza tambi�
 Las **42 casas** de [Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller), [Pablo Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) y [Miguel Delibes](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) se reparten entre tres conjuntos de 14, 16 y 12 viviendas. Fíjate en las celosías diagonales del primero, las piezas curvas sobre bloques grises del segundo y los balaustres blancos del tercero. Las cubiertas se ajustan a cada casa. El color de las persianas, los toldos y las plantas varía entre vecinos.
 
 Hay diez coches que puedes conducir junto a los dos últimos conjuntos. Abre [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) o [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones). Toca el coche o pulsa **E** para subir. Detente y abre el garaje con **L** si quieres volver al tuyo.
+
+**Brisa-Tejados.html** compara 20 vistas en Alta y seis en Eco. Para regenerarla, añade las 18 paradas y los ajustes de cámara de `src/main.js` y `src/render.js` a una copia de `9c1b218`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/tejados Brisa-Tejados.html tejados` desde la versión nueva.
 
 **Brisa-Portones.html** compara 22 vistas en Alta y seis en Eco. Para regenerarla, añade las 20 paradas y el ajuste de cámara `overlook` de `src/main.js` a una copia de `2aff77e`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/portones Brisa-Portones.html portones` desde la versión nueva.
 
@@ -686,7 +692,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.367 destinos**. En **Todos** aparecen las 738 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.385 destinos**. En **Todos** aparecen las 756 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1225,6 +1231,24 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Los portones verdes](https://jordicms.github.io/gtaksim/index.html?vista=los-portones-verdes) | A pie · El farol y las puertas de chapa verde se repiten en las tres parejas |
 | ↗ | [Desde el olivo](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-olivo) | A pie · Vista alta del olivo y los tres escalones que llevan a la puerta blanca |
 | ↗ | [Hacia el 135](https://jordicms.github.io/gtaksim/index.html?vista=hacia-el-135) | A pie · Los tres pares de casas del Ferrocarril desde el otro extremo |
+| ↗ | [Las tejas de Vicent](https://jordicms.github.io/gtaksim/index.html?vista=las-tejas-de-vicent) | A pie · Ocho casas unidas por la cumbrera en Vicent Fuentes i Ramón |
+| ↗ | [El giro de la Sénia](https://jordicms.github.io/gtaksim/index.html?vista=el-giro-de-la-senia) | A pie · La hilera gira junto al jardín comunitario de la Sénia Sevilla |
+| ↗ | [Sobre el Pou](https://jordicms.github.io/gtaksim/index.html?vista=sobre-el-pou) | A pie · Los tejados entre el Pou dels Andreus y Alcalà de Xivert |
+| ↗ | [Desde Quevedo](https://jordicms.github.io/gtaksim/index.html?vista=desde-quevedo) | A pie · Las dos casas de delante y el ritmo de los tejados desde Quevedo |
+| ↗ | [Teja junto a la vía](https://jordicms.github.io/gtaksim/index.html?vista=teja-junto-a-la-via) | A pie · Los tejados gemelos y los patios junto a la avenida del Ferrocarril |
+| ↗ | [La hilera de Albocàsser](https://jordicms.github.io/gtaksim/index.html?vista=la-hilera-de-albocasser) | A pie · Las seis casas que comparten un tejado gris en Albocàsser |
+| ↗ | [Diecisiete azoteas](https://jordicms.github.io/gtaksim/index.html?vista=diecisiete-azoteas) | A pie · El extremo de la hilera de azoteas claras junto al 25 d’Abril |
+| ↗ | [A la altura del pretil](https://jordicms.github.io/gtaksim/index.html?vista=a-la-altura-del-pretil) | A pie · Las piezas oscuras se repiten en las terrazas del 25 d’Abril |
+| ↗ | [Las azoteas de Teresa Tárrega](https://jordicms.github.io/gtaksim/index.html?vista=las-azoteas-de-teresa-tarrega) | A pie · La hilera de trece viviendas de Teresa Tárrega García, del 12 al 36 |
+| ↗ | [De casa en casa](https://jordicms.github.io/gtaksim/index.html?vista=de-casa-en-casa) | A pie · Los remates blancos cambian de posición entre las casas de Ramón Muntaner |
+| ↗ | [Los seis de Vila-real](https://jordicms.github.io/gtaksim/index.html?vista=los-seis-de-vila-real) | A pie · Tejas a dos aguas sobre seis casas en la calle de Vila-real |
+| ↗ | [Desde Sant Roc](https://jordicms.github.io/gtaksim/index.html?vista=desde-sant-roc) | A pie · Los dos faldones de teja de las casas que se ven desde Sant Roc |
+| ↗ | [Cuatro aguas en Fleming](https://jordicms.github.io/gtaksim/index.html?vista=cuatro-aguas-en-fleming) | A pie · La casa de cuatro vertientes junto a la calle del Doctor Fleming |
+| ↗ | [El tejado de Xert](https://jordicms.github.io/gtaksim/index.html?vista=el-tejado-de-xert) | A pie · La cubierta de cuatro aguas vista desde la acera de Xert |
+| ↗ | [La casa de Servet](https://jordicms.github.io/gtaksim/index.html?vista=la-casa-de-servet) | A pie · Un tejado con cuatro vertientes junto a Miguel Servet |
+| ↗ | [La fila de Villahermosa](https://jordicms.github.io/gtaksim/index.html?vista=la-fila-de-villahermosa) | A pie · Las azoteas y los patios traseros de Villahermosa del Río |
+| ↗ | [Al otro lado de Turina](https://jordicms.github.io/gtaksim/index.html?vista=al-otro-lado-de-turina) | A pie · Las casas pareadas de la acera de los impares de Joaquim Turina |
+| ↗ | [A dos aguas en Blaumar](https://jordicms.github.io/gtaksim/index.html?vista=a-dos-aguas-en-blaumar) | A pie · Las cumbreras y los jardines en la calle Blaumar |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |
@@ -1923,7 +1947,7 @@ Arrancas en la avenida de Ferrandis Salvador mirando hacia el Torreón. Sigue la
 | F, Z y V en el visor | Centrar, cambiar el zoom y alternar foto e ilustración |
 | L | Abrir el garaje |
 | G y X en ruta guiada | Detener o continuar la ruta y cambiar entre andar y correr |
-| C y arrastrar | Alternar cuatro cámaras en coche o tres a pie y mirar alrededor |
+| C y arrastrar | Alternar entre cuatro cámaras en el exterior o tres en interiores y mirar alrededor. A pie en Vista alta, arrastra hacia abajo para ver los tejados |
 | V | Alternar entre la vista del conductor y la cámara de seguimiento |
 | I | Examinar el coche en parado o volver a la cámara de seguimiento |
 | K | Guardar una captura PNG de la escena 3D |

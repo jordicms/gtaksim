@@ -4,6 +4,34 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ tejados:{title:"Tejados y azoteas",views:[
+  ["las-tejas-de-vicent","Ocho casas unidas por la cumbrera en Vicent Fuentes i Ramón."],
+  ["el-giro-de-la-senia","La hilera gira junto al jardín comunitario de la Sénia Sevilla."],
+  ["sobre-el-pou","Los tejados entre el Pou dels Andreus y Alcalà de Xivert."],
+  ["desde-quevedo","Las dos casas de delante y el ritmo de los tejados desde Quevedo."],
+  ["teja-junto-a-la-via","Los tejados gemelos y los patios junto a la avenida del Ferrocarril."],
+  ["la-hilera-de-albocasser","Las seis casas que comparten un tejado gris en Albocàsser."],
+  ["diecisiete-azoteas","El extremo de la hilera de azoteas claras junto al 25 d’Abril."],
+  ["a-la-altura-del-pretil","Las piezas oscuras se repiten en las terrazas del 25 d’Abril."],
+  ["las-azoteas-de-teresa-tarrega","La hilera de trece viviendas de Teresa Tárrega García, del 12 al 36."],
+  ["de-casa-en-casa","Los remates blancos cambian de posición entre las casas de Ramón Muntaner."],
+  ["los-seis-de-vila-real","Tejas a dos aguas sobre seis casas en la calle de Vila-real."],
+  ["desde-sant-roc","Los dos faldones de teja de las casas que se ven desde Sant Roc."],
+  ["cuatro-aguas-en-fleming","La casa de cuatro vertientes junto a la calle del Doctor Fleming."],
+  ["el-tejado-de-xert","La cubierta de cuatro aguas vista desde la acera de Xert."],
+  ["la-casa-de-servet","Un tejado con cuatro vertientes junto a Miguel Servet."],
+  ["la-fila-de-villahermosa","Las azoteas y los patios traseros de Villahermosa del Río."],
+  ["al-otro-lado-de-turina","Las casas pareadas de la acera de los impares de Joaquim Turina."],
+  ["a-dos-aguas-en-blaumar","Las cumbreras y los jardines en la calle Blaumar."],
+  ["casas-de-albocasser","La hilera gris desde la acera, entre los cipreses."],
+  ["nueve-portales-de-abril","Desde la acera se ve el cambio del borde de las azoteas sin perder los patios del 25 de Abril."],
+  ["las-tejas-de-vicent","El perfil que comparten las casas de Vicent en Eco.",true],
+  ["la-hilera-de-albocasser","Las dos vertientes de las cubiertas grises de Albocàsser en Eco.",true],
+  ["a-la-altura-del-pretil","Los remates oscuros del 25 d’Abril en Eco.",true],
+  ["las-azoteas-de-teresa-tarrega","Los trece volúmenes blancos de Teresa Tárrega en Eco.",true],
+  ["cuatro-aguas-en-fleming","Los cuatro faldones del tejado de Fleming en Eco.",true],
+  ["al-otro-lado-de-turina","Las tres parejas de viviendas de Turina en Eco.",true]
+ ]},
  portones:{title:"Porches y portones",views:[
   ["los-arcos-de-turina","Dos arcos de ladrillo bajo el mismo alero de teja en Joaquim Turina."],
   ["la-puerta-del-ocho","Balaustres blancos, cañizo y una palmera en el jardín del ocho."],

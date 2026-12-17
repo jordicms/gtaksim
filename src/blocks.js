@@ -92,7 +92,7 @@ export function shell({group,seed}){
    const cap=roof[Math.floor(r()*roof.length)]
    verandaSkin(tops,block)
    if(hotel?.masia)openBays(tops,block,false)
-   covering(tops,block,hotel?.roof??towerRoof(band),cap,false)
+   covering(tops,block,hotel?.roof??towerRoof(band),cap,false,tint)
  }
  return {skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
 }
@@ -189,6 +189,8 @@ export function recipe(group,cx,cz,height,edge,survey){
    if(veranda)block.veranda=veranda
    const cover=veranda?.cover??survey?.covers?.get(b)
    if(cover)block.cover=cover
+   const profile=survey?.roofFamilies?.get(b)
+   if(profile&&!cover)block.profile=profile
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
      block.base=Math.max(...p.map(v=>height(...v)))+3.09
@@ -294,7 +296,7 @@ export function skyline({group,seed}){
    }
    verandaSkin(far,block,true)
    if(hotel?.masia)openBays(far,block,true)
-   covering(far,block,hotel?.roof??towerRoof(band),cap,true)
+   covering(far,block,hotel?.roof??towerRoof(band),cap,true,tint)
  }
  return {tops:pack(far)}
 }

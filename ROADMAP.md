@@ -35,10 +35,17 @@ Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de l
 El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
 
 1. **Viviendas.** Extender los grupos de fachadas repetidas por dimensiones, con especial atención a los huecos en las segundas filas de casas y los bloques altos.
-2. **Distancia.** Revisar los cambios entre la calle y el vuelo. Conservar el relieve de ventanas, balcones y tejados cuando se simplifica la geometría.
+2. **Distancia.** Revisar las parcelas sin detalle que se ven al elevar la cámara. Ajustar límites, caminos de acceso y vegetación junto a piscinas y traseras.
 3. **Paseo libre.** Ampliar las interacciones en los recintos de ocio aprovechando los accesos ya abiertos.
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+
+## Iteración 63 · Tejados y azoteas · 17 de diciembre de 2026
+
+- [798 cubiertas](README.md#casas-y-manzanas) conservan su perfil de cerca y de lejos. Entre ellas hay 212 viviendas en 72 grupos. El análisis compara los colores y las zonas de luz de las 33 ortofotos del PNOA ya utilizadas para el mapa.
+- En el 25 d’Abril, Teresa Tárrega García y Ramón Muntaner se repiten 43 piezas de azotea. Sus formas son interpretaciones de la imagen aérea. Los establecimientos, los portales con placa y los conjuntos ajustados a mano mantienen su diseño.
+- A pie en paseo libre se puede elevar la cámara en **Vista alta** con la palanca derecha o el ratón. **Casas** tiene 113 paradas. La guía reúne 1.385 destinos y **Brisa-Tejados.html** compara 26 pares de imágenes del juego.
+- En las mismas [26 cámaras de calle](README.md#casas-y-manzanas), el promedio de triángulos visibles pasa de 630.905 a 632.007 en Eco y de 805.931 a 807.759 en Alta. La media de mallas se mantiene en 238 y 321. Esta prueba solo cuenta la geometría de la escena base.
 
 ## Iteración 62 · Porches y portones · 17 de diciembre de 2026
 

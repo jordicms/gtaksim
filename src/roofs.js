@@ -1,3 +1,4 @@
+import {slopes,parapet} from './slopes.js'
 import {serviceRoof} from './shedRoofs.js'
 import {Color,ShapeUtils,Vector2} from 'three'
 import {dist} from './geo.js'
@@ -114,15 +115,17 @@ function ledge(surface,p,top,far){
    surface.quad(at(a,middle),at(b,middle),at(b,top+.41),at(a,top+.41),'#f4ecde',0,0)
  }
 }
-export function covering(surface,block,preferred,fallback,far){
+export function covering(surface,block,preferred,fallback,far,body='#ede2d1'){
  const {p,holes=[],h,base,overhang,roofRecord=0}=block
  const top=h+base,frame=roofFrame(p),rings=[p,...holes]
  const key=overhang?0:roofRecord
  const design=block.cover||block.hotel
+ const profile=!design&&!overhang&&!holes.length&&key&&!(key>>>27)?block.profile:null
+ const sloped=profile&&profile.kind!=='terrace'
  const {gable,ridges,hip:corners}=design||{}
  const hip=!ridges&&!corners&&!!(key&134217728)&&p.length===4&&!holes.length
- const shade=block.cover?.roof??preferred??roofPalette[key&31]??fallback
- const uv=far?null:photo(frame,key,shade,hip||!!gable||!!ridges||!!corners)
+ const shade=profile?.grey?'#98948d':block.cover?.roof??preferred??roofPalette[key&31]??fallback
+ const uv=far?null:photo(frame,key,shade,sloped||hip||!!gable||!!ridges||!!corners)
  // Earcut returns CCW in XZ. That normal points down in the 3D world,
  // which pushes the shadow query inside the roof even with DoubleSide.
  const tri=(a,b,c)=>{
@@ -138,7 +141,10 @@ export function covering(surface,block,preferred,fallback,far){
  }
  const verts=rings.flat().map(q=>at(q,top))
  const soffit=overhang&&!far&&rings.flat().map(q=>at(q,base))
- for(const [i,j,k] of ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))){
+ const faces=ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))
+ if(sloped)return slopes(surface,p,faces,frame,top,profile,body,tri,far)
+ if(profile)parapet(surface,p,top,profile,body,far,frame)
+ for(const [i,j,k] of faces){
    tri(verts[i],verts[j],verts[k])
    if(soffit)surface.tri(soffit[i],soffit[j],soffit[k],'#efe3cf')
  }

@@ -1,3 +1,5 @@
+import peaks from '../data/cumbreras.json' with {type:'json'}
+import {roofFamilies} from './roofFamilies.js'
 import {verandaFinishes} from './verandas.js'
 import {patioFinishes} from './patioRows.js'
 import {fraresHomes} from './fraresHomes.js'
@@ -17,5 +19,6 @@ export function cityBlocks(map,solid){
  salinesHomes(buildings,fronts)
  patioFinishes(map,buildings,fronts,plans)
  verandaFinishes(map,buildings,fronts)
+ roofFamilies(map,buildings,fronts,surveyed,peaks)
  return {buildings,labels,fronts,surveyed}
 }
