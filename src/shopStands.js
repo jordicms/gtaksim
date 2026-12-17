@@ -47,7 +47,7 @@ const runs=new Map([
  [17712,[24,5,8,9,13,15,18,19,20,24]],[17750,[17,15,17]],[17760,[62,4,15]],
  [17819,[28,23,25]],[18970,[16,4,8]],[19743,[11,1,6]],[20745,[16,11,16]],[21858,[24,9,18]]
 ])
-const patios=new Set([13073,13939,15251,15252,15253,15254,16867,19148,21068,21994])
+const patios=new Set([13073,13939,15241,15251,15252,15253,15254,16867,19148,21068,21994])
 // Same facade above the ground-floor return, even where the strip is
 // recorded as a separate single-storey footprint. The two balcony levels
 // at the hotel must line up on the staircase and both wings.
@@ -66,6 +66,7 @@ export function facadeBuilding(b,index){
    b={...b,levels:height[2],h:height[2]*3+.5}
  if(patios.has(index)&&b){
    const p=groundFoot(b)
+   if(index===15241&&p!==b.p)return {...b,p,levels:1,h:3.5}
    return p===b.p?b:{...b,p}
  }
  // The plan at Desert 2 records only the storefront. Five levels

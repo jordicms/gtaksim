@@ -24,6 +24,7 @@ import {navesPanels,navesTrim,navesBalcony} from './navesShops.js'
 import {ocioPanels,ocioTrim,ocioBalcony} from './ocioShops.js'
 import {kartPanels,kartTrim,kartBalcony} from './kartShops.js'
 import {salaPanels,salaTrim,salaBalcony} from './salaShops.js'
+import {parquePanels,parqueTrim,parqueBalcony} from './parqueShops.js'
 import {illustracioPanels,illustracioTrim,illustracioBalcony} from './illustracioShops.js'
 import {displayTools,displayTrim} from './shopDraw.js'
 
@@ -58,6 +59,7 @@ export const centrePanels={
  ...ocioPanels,
  ...kartPanels,
  ...salaPanels,
+ ...parquePanels,
  ...illustracioPanels,
  'asesoria-garcia-julve':agency,dizmotors:motor,pescalamarsala:angler,'cebo-side':bait,
  'kilkenny-centro-de-ingles':english,'querol-blind':shutters,'querol-garage':shutters,
@@ -477,6 +479,7 @@ export function centreTrim(store,b,depth,width,height){
  if(Object.hasOwn(ocioPanels,id))return ocioTrim(id,b,depth,width,height)
  if(Object.hasOwn(kartPanels,id))return kartTrim(id,b,depth,width,height)
  if(Object.hasOwn(salaPanels,id))return salaTrim(id,b,depth,width,height)
+ if(Object.hasOwn(parquePanels,id))return parqueTrim(id,b,depth,width,height)
  if(Object.hasOwn(illustracioPanels,id))return illustracioTrim(id,b,depth,width,height)
  const {posts,header,shade,light,knob}=displayTrim(b,depth)
  const flag=(x,y,color,edge=iron,span=.58)=>{
@@ -626,6 +629,7 @@ export function centreBalcony(store,slab,length,bays,level,floor){
  if(ocioBalcony(store,slab,length,level,floor))return true
  if(kartBalcony(store,slab,length,level,floor))return true
  if(salaBalcony(store,slab,length,level,floor))return true
+ if(parqueBalcony(store,slab,length,level,floor))return true
  if(illustracioBalcony(store,slab,length,level,floor))return true
  const {id}=store,y=level*floor
  if(id==='kilkenny-centro-de-ingles'){

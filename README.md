@@ -275,6 +275,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Sant Tomàs y La Pau | [Mamma Luisa](https://jordicms.github.io/gtaksim/index.html?vista=local-mamma-luisa), [La Manduca](https://jordicms.github.io/gtaksim/index.html?vista=local-la-manduca), [Cajamar](https://jordicms.github.io/gtaksim/index.html?vista=local-cajamar), [Vin Up](https://jordicms.github.io/gtaksim/index.html?vista=local-vin-up) |
 | Bayer, Estatut y Josep Barberà i Ceprià | [Veintiséis](https://jordicms.github.io/gtaksim/index.html?vista=local-veintiseis), [4 Bis](https://jordicms.github.io/gtaksim/index.html?vista=local-4-bis-bistro), [La Taverna](https://jordicms.github.io/gtaksim/index.html?vista=local-la-taverna) |
 | Pas de les Oliveres | [A pie hacia Ausiàs March](https://jordicms.github.io/gtaksim/index.html?vista=el-arco-de-les-oliveres), [entrada de poniente](https://jordicms.github.io/gtaksim/index.html?vista=la-boca-de-march), [al volante sobre el paseo](https://jordicms.github.io/gtaksim/index.html?vista=la-carretera-al-atardecer). |
+| N-340, parque acuático | [Las taquillas](https://jordicms.github.io/gtaksim/index.html?vista=local-aquarama), [la entrada en noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=139&pitch=3&fov=80), [el plano del parque](https://jordicms.github.io/gtaksim/index.html?vista=el-plano-del-parque) y [la piscina de olas](https://jordicms.github.io/gtaksim/index.html?vista=piscina-de-olas). |
 | N-340, junto al parque | [El Buda de día](https://jordicms.github.io/gtaksim/index.html?vista=el-buda-dorado), [la entrada de la sala en noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=176.5&pitch=1.3&fov=36), [la figura de perfil](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.048713,0.0523161&heading=179&pitch=5.25&fov=36) y [la vista desde el piso superior](https://jordicms.github.io/gtaksim/index.html?vista=la-noche-en-la-pergola). |
 | Carrerassa del Mas dels Frares | [El café del karting](https://jordicms.github.io/gtaksim/index.html?vista=local-benikarts), [las ventanas de la entrada](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=68&pitch=4&fov=60), [la galería de Benikarts](https://benikarts.com/circuit) y [la parrilla al caer el sol](https://jordicms.github.io/gtaksim/index.html?vista=los-focos-del-karting). |
 | Carrer dels Frares | [La entrada a Kristal](https://jordicms.github.io/gtaksim/index.html?vista=la-verja-blanca), [el frontón y las palmeras](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0475371,0.0551176&heading=54&pitch=3&fov=83), [la terraza al anochecer](https://jordicms.github.io/gtaksim/index.html?vista=cuando-abre-la-terraza) y [las fachadas del 9](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=229&pitch=4&fov=90). |
@@ -315,7 +316,7 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 | Eurosol y el Palmeral | [Boca Pez](https://jordicms.github.io/gtaksim/index.html?vista=local-boca-pez), [360° On Air](https://jordicms.github.io/gtaksim/index.html?vista=local-360-on-air), [Marydor](https://jordicms.github.io/gtaksim/index.html?vista=local-marydor) |
 | Heliòpolis y la Ratlla | [Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar), [Bora Bora](https://jordicms.github.io/gtaksim/index.html?vista=local-bora-bora), [Mares](https://jordicms.github.io/gtaksim/index.html?vista=local-mares-benicassim) |
 
-**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 893 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 542 alzados a medida. De los otros destinos, 6 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
+**Qué está contrastado.** Los nombres y direcciones parten de directorios, de los propios establecimientos y de OpenStreetMap. Los 897 [puntos de calle](COMERCIOS.md#vistas-de-calle) recogen fechas y detalles vistos en cada zona. Se han dibujado 543 alzados a medida. De los otros destinos, 5 combinan piezas por actividad y dos son terrazas sin pared. El [avance por calle](COMERCIOS.md#avance-por-calle) se actualiza al regenerar el catálogo y agrupa las grafías de cada vía. Las fotos y los directorios corresponden a fechas diferentes y la lista puede incluir cambios de nombre, cierres y ubicaciones aproximadas.
 
 **Cómo reproducirlo.** `npm run comercios` parte de [las referencias](data/comercio.json) y del mapa local, elige los frentes, ajusta las cámaras y reserva recorridos a pie. Regenera el directorio, el callejero y sus datos. `npm run build` crea el juego y `npm run escaparates` prueba el buscador y el GPS en Chrome con el servidor local activo. Para una comparación desde la misma posición, la copia de `c325b22` necesita los destinos y la cámara a pie de esta entrega. Conserva su mundo y sus materiales. Con esa copia compilada, ejecuta `BRISA_ANTERIOR=../anterior/Brisa.html node scripts/comparar.mjs /tmp/escaparates Brisa-Comercios.html comercio`.
 
@@ -324,6 +325,14 @@ Pulsa **J** o toca **Viajes**. Puedes buscar por nombre, rótulo, actividad o di
 En **J → Centro** elige **Del coworking al café** para ver el 9B de Bad Salzdetfurth junto al Nou Café del 11. El buscador acepta **Dynamic**, **Dinamic** y **Coworking**. También puedes salir desde **La esquina del Nou Café** y caminar entre la terraza y las entradas de la clínica y Casa Moldova.
 
 El portal, el gres, el chaflán y el color del café se han contrastado con imágenes de calle. En la referencia de 2022 los bajos del 9B están cerrados. El vidrio, el rótulo y el interior visible son una interpretación de las [referencias de la oficina](COMERCIOS.md#bad-salzdetfurth-y-la-placeta).
+
+### Aquarama
+
+Busca **Aquarama** en Viajes o elige el número **8** del mapa. Los dos te llevan a [las taquillas](https://jordicms.github.io/gtaksim/index.html?vista=local-aquarama). Si vienes en coche, aparca, baja y cruza el paso de peatones. Hay seis pasos entre los lectores. En la primera bifurcación, junto a los cubos, encontrarás [el plano](https://jordicms.github.io/gtaksim/index.html?vista=el-plano-del-parque).
+
+A la izquierda, la fila de consignas conduce a [Cala Pirata](https://jordicms.github.io/gtaksim/index.html?vista=cala-pirata), [la Boa](https://jordicms.github.io/gtaksim/index.html?vista=la-boa) y [el Kraken](https://jordicms.github.io/gtaksim/index.html?vista=el-kraken). De frente, tras las dos filas de sombrillas, está [la piscina de olas](https://jordicms.github.io/gtaksim/index.html?vista=piscina-de-olas). A la derecha, el camino pasa por [La Burguesa](https://jordicms.github.io/gtaksim/index.html?vista=la-burguesa) y llega hasta [la lanzadera](https://jordicms.github.io/gtaksim/index.html?vista=space-shot) y [Los Lagos](https://jordicms.github.io/gtaksim/index.html?vista=los-lagos). De día hay bañistas y puedes hablar con los visitantes que están de pie. Acércate y pulsa **Q** o toca al personaje.
+
+Las [referencias del parque](COMERCIOS.md#aquarama) incluyen las taquillas y los aparcamientos. Las curvas de los toboganes y el paisaje interior son aproximaciones. Esta visita se hace en seco y a pie. El agua, los toboganes y la lanzadera forman parte del escenario. **Brisa-Aquarama.html** recoge treinta comparaciones, cinco en Eco.
 
 ### El patio de Buddha
 
@@ -610,7 +619,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.234 destinos**. En **Todos** aparecen las 605 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.258 destinos**. En **Todos** aparecen las 629 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1016,6 +1025,30 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [La noche en la pérgola](https://jordicms.github.io/gtaksim/index.html?vista=la-noche-en-la-pergola) | A pie · La pista y la barra vistas desde arriba |
 | ↗ | [Las luces del Buda](https://jordicms.github.io/gtaksim/index.html?vista=las-luces-del-buda) | A pie · Dos haces de color sobre los pliegues de la túnica |
 | ↗ | [El último disco](https://jordicms.github.io/gtaksim/index.html?vista=el-ultimo-disco) | A pie · La barra del patio después de la medianoche |
+| ↗ | [El sol de Aquarama](https://jordicms.github.io/gtaksim/index.html?vista=el-sol-de-aquarama) | A pie · La galería blanca sobre el paso de las taquillas |
+| ↗ | [Desde el aparcamiento sur](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-aparcamiento-sur) | A pie · La torre azul y blanca detrás de la cubierta de vestuarios |
+| ↗ | [Los tornos del parque](https://jordicms.github.io/gtaksim/index.html?vista=los-tornos-del-parque) | A pie · Del paso de cebra a los lectores de las entradas |
+| ↗ | [El plano del parque](https://jordicms.github.io/gtaksim/index.html?vista=el-plano-del-parque) | A pie · El panel bajo las tejas y la salida al lado |
+| ↗ | [La Burguesa](https://jordicms.github.io/gtaksim/index.html?vista=la-burguesa) | A pie · La terraza junto al ala sur de la galería |
+| ↗ | [Cubos Locos](https://jordicms.github.io/gtaksim/index.html?vista=cubos-locos) | A pie · Cuatro cubos de colores entre las rocas y las sombrillas |
+| ↗ | [Entre las sombrillas](https://jordicms.github.io/gtaksim/index.html?vista=entre-las-sombrillas) | A pie · Tumbonas azules bajo los parasoles de paja |
+| ↗ | [Piscina de Olas](https://jordicms.github.io/gtaksim/index.html?vista=piscina-de-olas) | A pie · El tobogán rojo visto desde la orilla de las olas |
+| ↗ | [Cala Pirata](https://jordicms.github.io/gtaksim/index.html?vista=cala-pirata) | A pie · Dos velas rojiblancas junto a la isla de los toboganes pequeños |
+| ↗ | [El Kraken](https://jordicms.github.io/gtaksim/index.html?vista=el-kraken) | A pie · Los tentáculos rosados al pie del cerro |
+| ↗ | [La Boa](https://jordicms.github.io/gtaksim/index.html?vista=la-boa) | A pie · La serpiente verde junto a las pistas azules |
+| ↗ | [Dunas Surf](https://jordicms.github.io/gtaksim/index.html?vista=dunas-surf) | A pie · Los seis carriles azules entre el río y el tubo oscuro |
+| ↗ | [Río Aventura](https://jordicms.github.io/gtaksim/index.html?vista=rio-aventura) | A pie · La curva blanca sobre la salida de Black Hole |
+| ↗ | [Los Enrollados](https://jordicms.github.io/gtaksim/index.html?vista=los-enrollados) | A pie · Los dos canales blancos de Bucle y Tornado |
+| ↗ | [La espiral de WOW](https://jordicms.github.io/gtaksim/index.html?vista=la-espiral-de-wow) | A pie · El tubo verde y blanco se cruza por encima de los dos canales |
+| ↗ | [El Salto del Diablo](https://jordicms.github.io/gtaksim/index.html?vista=el-salto-del-diablo) | A pie · La caída roja entre WOW y los dos kamikazes |
+| ↗ | [Las Minidunas](https://jordicms.github.io/gtaksim/index.html?vista=las-minidunas) | A pie · Cuatro carriles cortos frente a la gran bajada amarilla |
+| ↗ | [Twin Twister](https://jordicms.github.io/gtaksim/index.html?vista=twin-twister) | A pie · Las cuatro bajadas de colores vistas desde la piscina del fondo |
+| ↗ | [El Remolino](https://jordicms.github.io/gtaksim/index.html?vista=el-remolino) | A pie · El embudo de ocho colores y la bajada final |
+| ↗ | [Los Lagos](https://jordicms.github.io/gtaksim/index.html?vista=los-lagos) | A pie · El agua tranquila bajo la torre de Space Shot |
+| ↗ | [Chiquilandia](https://jordicms.github.io/gtaksim/index.html?vista=chiquilandia) | A pie · Los tres paraguas de agua al lado de Los Lagos |
+| ↗ | [La Pérgola](https://jordicms.github.io/gtaksim/index.html?vista=la-pergola-del-parque) | A pie · El merendero junto al quiosco de la zona verde |
+| ↗ | [Space Shot](https://jordicms.github.io/gtaksim/index.html?vista=space-shot) | A pie · La estructura triangular de la lanzadera en el cielo de Benicàssim |
+| ↗ | [La plataforma azul](https://jordicms.github.io/gtaksim/index.html?vista=la-plataforma-azul) | A pie · Los asientos rojos de la torre tras la primera barrera |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

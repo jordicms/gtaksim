@@ -5,6 +5,7 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {dist} from './geo.js'
+import {waveLift} from './pools.js'
 import {seatedAt} from './evening.js'
 
 export const vehicles=['Cala','Serra','Pinar']
@@ -175,7 +176,7 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
  function walker(w,s,player=false){
    const {p,a,seed,v}=w
    const actor=walkers[player||seed<.5?0:1]
-   const seated=w.type==='diner'
+   const seated=w.type==='diner',swimming=w.type==='swimmer'
    const flinch=w.flinch||0
    const dance=w.type==='party'||(!player&&!w.type&&s.rhythm.party&&s.event.startsWith('Verbena'))
    const shirt=Math.floor(seed*43)%shirts.length
@@ -189,17 +190,18 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    const music=club?s.t*6.42+seed*3.1:0
    const bend=club?.155+.09*Math.sin(music)+.032*Math.sin(2*music):0
    const bounce=club?-.85*scale*(1-Math.cos(bend)):dance?.115*Math.abs(Math.sin(s.t*5+seed*17)):stride*.032*(Math.cos(2*phase)-1)/2+running*.064*(1-Math.cos(2*phase))
-   const pavement=seated?(w.sitting??.57)-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
+   const paddle=swimming?s.t*1.825+seed*17:0
+   const pavement=swimming?.126-1.153*scale+.057*Math.sin(paddle)+waveLift(p,s.t,w.bank):seated?(w.sitting??.57)-.855*scale+height(...w.origin)-height(...p):w.type==='beach'?0:footHeight(w.p)
    const level=s.bridge?.heightFor(player?s.foot:w)||height
    const kerb=level!==height&&s.bridge.pavement(p)
    const matrix=base(p,a,(kerb||pavement)+bounce,scale,level)
-   if(!seated){
+   if(!seated&&!swimming){
      footprint.makeScale(.82,1,.62)
      footprint.setPosition(0,(.015-bounce)/scale,-.054).premultiply(matrix)
      contacts.setMatrixAt(contacts.count++,footprint)
    }
    const idle=1-stride,chat=seated||w.type==='local',beat=s.t*2.7+seed*37
-   const lean=club?(w.style==='dj'?-.24:-.054)+.043*Math.sin(music):seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride-.167*running+.012*idle*Math.sin(beat)
+   const lean=swimming?-.161+.097*Math.cos(paddle):club?(w.style==='dj'?-.24:-.054)+.043*Math.sin(music):seated?.084+.035*Math.sin(beat*.53):-.46*flinch-.043*stride-.167*running+.012*idle*Math.sin(beat)
    const torso=((seated||club)&&actor.dining||actor.torso)(matrix,color,lean,
       dance?.08*Math.sin(phase+s.t*5):.025*stride*Math.sin(phase),null,club?.156*Math.sin(music*.5):.075*stride*Math.sin(phase))
    const head=player||dist(p,s.player())<24?actor.head:actor.far
@@ -220,6 +222,14 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
        const talk=j===(seed<.5?1:0)?.5+.5*Math.sin(beat*.9):0
        const upper=arm(torso,color,.91-lean+.094*talk,-k*.078)
        hand(upper,color,.43+talk*.562)
+       continue
+     }
+     if(swimming){
+       // The submerged legs are not submitted. Relax the elbow as
+       // the forearm sweeps outwards on alternating strokes.
+       const stroke=.5+k*.5*Math.sin(paddle)
+       const upper=arm(torso,color,.69+.62*stroke,k*(.492+.56*stroke))
+       hand(upper,color,1.3-.88*stroke)
        continue
      }
      if(club&&!flinch){
@@ -257,6 +267,9 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    }
    if(s.eurosolGuests&&p[0]>-320&&p[0]<-70&&p[1]>1520&&p[1]<2160){
      for(const w of s.eurosolGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
+   }
+   if(s.parque&&p[0]>-1140&&p[0]<-837&&p[1]>982&&p[1]<1315){
+     for(const w of s.parque.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
    if(s.sala&&dist(p,s.sala.lamps[0])<99){
      for(const w of s.sala.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)

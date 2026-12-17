@@ -144,6 +144,10 @@ export function serraWings({p}){
 // Keep the rear 4.6 m enclosed. Use identical piers on the ground,
 // in the shop layout and in the detail mesh.
 export function groundFoot({p,levels}){
+ // Only the south ticket office reaches the ground underneath this
+ // gallery. The other office and the turnstiles are in parquePlan.
+ if(levels===2&&p.length===4&&p[0][0]===-1070.5&&p[0][1]===1133.2&&p[2][1]===1107.7)
+   return [p[0],p[1],[-1078.051,1125.223],[-1069.626,1126.353]]
  if(levels!==1)return p
  // The old roof outline of Desert 5 includes two lightweight
  // shelters across an open yard. Retain the triangular rear unit.

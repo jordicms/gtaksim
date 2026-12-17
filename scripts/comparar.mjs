@@ -4,6 +4,38 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ agua:{title:"Aquarama",views:[
+  ["desde-el-aparcamiento-sur","La aguja de la lanzadera y los tejados de los vestuarios se ven desde las plazas del sur."],
+  ["local-aquarama","El paso de peatones guía al visitante entre las taquillas y el puesto de atención al cliente."],
+  ["el-sol-de-aquarama","La galería blanca y los dos mostradores comparten la cubierta verde."],
+  ["los-tornos-del-parque","Las barandillas de los seis pasos dejan sitio para entrar y salir a pie."],
+  ["el-plano-del-parque","El plano bajo el alero se dibuja a partir de las piscinas y los caminos del juego."],
+  ["la-burguesa","Los tres mostradores de La Burguesa siguen el giro de la galería."],
+  ["cubos-locos","El cubo rojo vierte agua entre los soportes del canal de entrada."],
+  ["entre-las-sombrillas","Las dos hileras de tumbonas miran hacia la piscina de olas."],
+  ["piscina-de-olas","La cresta de la ola empuja a los bañistas y se desvanece junto al borde."],
+  ["cala-pirata","La vela de rayas, la bandera y el tobogán de popa de Cala Pirata."],
+  ["el-kraken","Los ocho tentáculos del pulpo asoman por debajo de las pistas."],
+  ["la-boa","La serpiente verde y amarilla está en el mismo vaso que el pulpo."],
+  ["dunas-surf","Los seis carriles azules desembocan junto a los dos tubos del lado de la valla."],
+  ["rio-aventura","La curva del río vuelve sobre sí misma junto a Black Hole."],
+  ["los-enrollados","Bucle y Tornado desembocan en el mismo vaso."],
+  ["la-espiral-de-wow","Los tramos blancos y verdes de WOW se cruzan a distintas alturas."],
+  ["el-salto-del-diablo","La caída de la pista roja arranca a treinta metros de la piscina."],
+  ["las-minidunas","Cuatro canales cortos al lado de los kamikazes."],
+  ["twin-twister","El color de cada tubo acompaña la bajada desde la plataforma hasta la piscina."],
+  ["el-remolino","El embudo de ocho sectores vierte en el canal de frenado."],
+  ["los-lagos","La lanzadera y el merendero se ven al otro lado de Los Lagos."],
+  ["chiquilandia","Tres paraguas de agua rodean las dos rampas pequeñas."],
+  ["la-pergola-del-parque","Las mesas bajo los tejadillos verdes quedan junto a los árboles y el quiosco."],
+  ["space-shot","Los tres pilares de la torre y las crucetas se distinguen sobre el cielo."],
+  ["la-plataforma-azul","La plataforma azul tiene tres filas de asientos rojos."],
+  ["local-aquarama","El sol, las letras y las ventanas de las taquillas en Eco.",true],
+  ["piscina-de-olas","La piscina y el perfil de las bajadas en Eco.",true],
+  ["dunas-surf","Los seis carriles de Dunas Surf en Eco.",true],
+  ["la-espiral-de-wow","WOW y los dos canales blancos con detalle reducido.",true],
+  ["el-remolino","El embudo y la última bajada en Eco.",true]
+ ]},
  sala:{title:"Buddha",views:[
   ["tras-la-tapia-gris","Los pilares de piedra y la sombra de la cubierta marcan el acceso por el aparcamiento."],
   ["la-taquilla-del-patio","Las dos jardineras de la taquilla dejan paso entre el mostrador y el pilar suelto."],

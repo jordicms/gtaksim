@@ -6,6 +6,7 @@ import {seatedAt} from './evening.js'
 export function neighbours(s,move,sites=[]){
  const rng=random(847),extras=Array.from({length:96},()=>[rng(),rng(),rng()])
  const conversations={
+  aquarama:['Nos vemos al salir, debajo del sol de la entrada.','¿Has visto la torre desde la piscina de olas?','Me quedo en Los Lagos. Ya me contarás qué tal el rojo.','¿Otra carrera en las pistas azules? Esta vez elijo yo el carril.','Hemos dejado las toallas bajo la tercera sombrilla de paja.'],
   school:['Solo son dos minutos, que hoy dejan la mochila en clase.','¡Y el disfraz era para hoy! ¿Alguien lleva cartulina?','Quien haya aparcado en tercera fila, que levante la mano.'],
   party:['Me han dicho que en la otra calle se oye mejor al DJ.','Una y a casa. Eso lo he dicho ya en tres terrazas.','Demà, esmorzar al poble. Si nos levantamos.'],
   sala:['¿Has visto la pista desde arriba? La escalera roja está al lado de la cabina.','¡Esa es la que pusieron ayer en la plaza!','Habíamos quedado junto a la palmera. Tendríamos que haber dicho cuál.','De camino he oído los karts desde la carretera.'],
@@ -52,6 +53,9 @@ export function neighbours(s,move,sites=[]){
      list.push({p:q,a:seed*6,seed,v:rh.party?.68:0,type:rh.party?'party':'school'})
    }
   }
+  if(s.parque&&p[0]>-1180&&p[0]<-760&&p[1]>950&&p[1]<1340){
+   for(const w of s.parque.visitors)if(dist(p,w.p)<90&&seatedAt(w,rh.h))list.push({...w})
+  }
   // Put the dancers in the same list as the other people who can
   // be spoken to. The plan stays immutable across independent games.
   if(s.sala&&dist(p,s.sala.lamps[0])<93){
@@ -78,7 +82,7 @@ export function neighbours(s,move,sites=[]){
    const {type='local',seed}=s.speaker
    const first=!seen.has(type)&&type!=='local'
    if(first)seen.add(type)
-   const lines=conversations[s.speaker.venue==='buddha-benicassim'?'sala':type]
+   const lines=conversations[s.speaker.venue==='buddha-benicassim'?'sala':s.speaker.venue==='aquarama'?'aquarama':type]
    return '«'+lines[Math.floor(seed*lines.length)]+'»'+(first?(seen.size===3?'  ★ Cronista de Benicàssim':'  ·  Historias '+seen.size+'/3'):'')
  }
 }

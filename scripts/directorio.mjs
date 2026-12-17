@@ -3,6 +3,13 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'aqua-contacto':["contacto de Aquarama","https://aquarama.net/contacto/"],
+ 'aqua-plano':["plano del parque","https://aquarama.net/"],
+ 'aqua-atracciones':["atracciones","https://aquarama.net/atracciones/"],
+ 'aqua-torre':["Space Shot","https://aquarama.net/atracciones/spaceshot/"],
+ 'aqua-rest':["restauración","https://aquarama.net/restauracion/"],
+ 'aqua-aire':["vista aérea de las piscinas","https://www.google.com/maps/@?api=1&map_action=map&center=40.0473359,0.0522242&zoom=18&basemap=satellite"],
+ 'aqua-patio':["panorámica del interior de 2016","https://www.google.com/maps/@40.0482486,0.0513058,3a,90y,26.1h,96.98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDE0LigWA!2e10"],
  'buddha-maps':["Buddha Benicasim","https://www.google.com/maps/search/?api=1&query=Buddha%20discoteca%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'sala-santa':["La Santa en Fourvenues","https://site.fourvenues.com/es/la-santa"],
  'buddha-aerea':["vista aérea del patio","https://www.google.com/maps/@?api=1&map_action=map&center=40.04862,0.05273&zoom=20&basemap=satellite"],
@@ -478,6 +485,11 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### Aquarama',
+  '',
+  '- **Llegada.** La ficha de '+source('aqua-contacto')+' y las vistas 894 y 895 sitúan las taquillas bajo el sol de la galería. El marcador anterior caía en un pabellón del interior. El paso central une el aparcamiento con el jardín. La cubierta de los vestuarios y la torre se distinguen en las vistas 896 y 897.',
+  '- **Dentro del parque.** El '+source('aqua-plano')+' identifica las '+source('aqua-atracciones')+' y los puestos de '+source('aqua-rest')+'. A partir de la '+source('aqua-aire')+' y los contornos de OpenStreetMap se han aproximado las curvas de las bajadas. La '+source('aqua-patio')+' sirve de referencia para las sombrillas, las tumbonas y los indicadores. La torre sigue la altura publicada de '+source('aqua-torre')+'. Las pendientes, las escaleras, la vegetación y el mobiliario son interpretaciones del juego.',
+  '',
   '### Buddha junto a Aquarama',
   '',
   '- **Un solo patio.** La ficha de '+source('buddha-maps')+' y '+source('sala-santa')+' dan la misma dirección. La '+source('buddha-aerea')+' sitúa las dos referencias en el mismo conjunto. El buscador acepta los dos nombres. Se conserva el mural con el nombre Buddha de la vista 888. La escena no confirma la programación del local.',

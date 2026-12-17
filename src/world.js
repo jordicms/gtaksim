@@ -412,19 +412,6 @@ export function buildWorld(scene,map,height,props,options={}){
     mountains=landform.flush(scene)
     mountains.material.onBeforeCompile=shader=>landscape(shader,soil,true)
   }
-  // The park's water slides and pools are a stylised landmark.
-  const [ax,az]=map.sites[7][1]
-  for(let i=0;i<3;i++){
-    const points=[]
-    for(let j=0;j<=54;j++){
-      const a=j*.24,r=11+i*3
-      points.push(new T.Vector3(ax+cos(a)*r,height(ax,az)+24-j*.39,az+sin(a)*r))
-    }
-    const slide=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),88,1.22,8,false),new T.MeshStandardMaterial({color:['#ff7335','#fbcd40','#30c5e1'][i]}))
-    slide.castShadow=true;scene.add(slide)
-    add(tube,white,ax+11+i*3,11.8,az,.39,23.6,.39)
-  }
-  block('#34c8d6',ax,.01,az,38,.04,39)
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
   if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights,materials})

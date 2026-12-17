@@ -219,7 +219,10 @@ const kartStyles={
 const salaStyles={
  'buddha-benicassim':['negro','none','caps','white'],
 }
-export const centreShops=[...Object.keys(salaStyles),...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
+const parqueStyles={
+ 'aquarama':['piscina','none','caps','white'],
+}
+export const centreShops=[...Object.keys(parqueStyles),...Object.keys(salaStyles),...Object.keys(kartStyles),...Object.keys(ocioStyles),...Object.keys(navesStyles),...Object.keys(torresStyles),...Object.keys(bodolzStyles),...Object.keys(gualStyles),...Object.keys(aquaticStyles),...Object.keys(clotStyles),...Object.keys(alberedaStyles),...Object.keys(salinesStyles),...Object.keys(creusStyles),...Object.keys(oliveresStyles),...Object.keys(desertStyles),...Object.keys(mestresStyles),...Object.keys(sequiotaStyles),...Object.keys(illustracioStyles),'asesoria-garcia-julve','dizmotors','pescalamarsala','kilkenny-centro-de-ingles',
  'la-carta-daurada','el-gauchito','hotel-la-torre','pura-vida','akrasia','framiser','aula-reggia',
  'farmacia-estatut','itinerantur-estatut','casa-del-gallo','apouquet','pizza-da-mirko','villa-angelita']
 export const centreStoreys={
@@ -242,6 +245,17 @@ export const centreStoreys={
  'casino-band':'nou-casino','casino-fins':'nou-casino'
 }
 export const centreSides={
+ 'agua-piedra':'aquarama',
+ 'agua-helado':'aquarama',
+ 'agua-lockers':'aquarama',
+ 'agua-aseos':'aquarama',
+ 'agua-puesto':'aquarama',
+ 'agua-burguesa':'aquarama',
+ 'agua-mesas':'aquarama',
+ 'agua-grill':'aquarama',
+ 'agua-lateral':'aquarama',
+ 'agua-rejilla':'aquarama',
+
  'buddha-bar':'buddha-benicassim',
  'buddha-canas':'buddha-benicassim',
  'buddha-puerta':'buddha-benicassim',
@@ -629,6 +643,7 @@ const neutral=['azulejo','cafe','marfil','petroleo','aceituna','pizarra','azul',
 // A distinct scheme is an artistic choice. The surveyed views are listed
 // individually in COMERCIOS.md, including the dates of the street scenes.
 const tailored={
+ ...parqueStyles,
  ...salaStyles,
  ...kartStyles,
  ...ocioStyles,
@@ -838,7 +853,6 @@ const tailored={
  'consum-torre-sant-vicent':['naranja','none','lower'],
  'consum-gimeno-tomas':['naranja','none','lower'],
  'lidl':['azul','none','caps'],
- 'aquarama':['piscina','none','caps'],
  'la-terraza':['botella','linen','script'],
  'torreon':['marfil','linen','serif'],
  'saona':['marfil','linen','thin'],

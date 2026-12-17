@@ -143,7 +143,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  let bridge
  const net=network(map,blocked,p=>bridge?.linkFor(p))
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
- const stops=map.sites.map(([,p])=>net.snap(p,true,true))
+ // The park's number belongs in the centre of its map outline. A
+ // driver must arrive at the same entrance as in the shop directory.
+ const parkGate=inland?.town?.parque&&(map.storefronts??premises).find(row=>row.id==='aquarama')?.point
+ const stops=map.sites.map(([name,p])=>net.snap(name==='Aquarama'&&parkGate?parkGate:p,true,true))
  const schools=[4,5,8].map(i=>stops[i])
  const schoolBays=new Map(schools.map(stop=>{
    // Keep the side street into Doloretes open to turning traffic.
@@ -158,6 +161,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  s.guests=inland?.evening?.guests
  s.summerGuests=inland?.summer?.guests
  s.ocioGuests=inland?.town?.ocio?.guests
+ s.parque=inland?.town?.parque
  s.sala=inland?.town?.sala
  s.kartGuests=inland?.town?.kart?.guests
  s.patioGuests=inland?.town?.gual?.guests
@@ -266,7 +270,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   // A map pin can bring the player to La Ratlla but never beyond it.
   const pt=coastalStop(i)?{...net.snap(beachPoint(2),true,true),yaw:coastAngle}:i.p?i:stops[i]
   let a=pt.yaw
-  if(i===9&&cos(a)<0)a+=PI
+  // The park's access lane is mapped southbound. Start towards the
+  // north exit for the station, on the right of that two-way lane.
+  if((i===9||i===7&&parkGate&&!pt.e.r.one)&&cos(a)<0)a+=PI
   let p=move(pt.p,a,0,centreLane(pt.e.r)?0:Math.min(2.4,pt.e.r.w*.22))
   if(!safe(p,1.35)||net.snap(p).d>pt.e.r.w*.48)p=pt.p.slice()
   s.speaker=null;s.crash=0;s.braking=false;s.event='';s.hint=null

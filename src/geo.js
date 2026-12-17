@@ -173,6 +173,9 @@ export function elevation(map){
  // un borde llano más allá del vaso en las celdas trianguladas de 6 m.
  // Both pools at Bonterra share the flat terrace in front of the café.
  const bonterra=map.pools?.some(p=>p[0][0]===-571.8&&p[0][1]===-1004.3)
+ // Aquarama's terraces follow the pools even in the raw elevation
+ // model used to measure changes due to the mountain road alone.
+ const parque=map.pools?.some(p=>p[0][0]===-1030.2&&p[0][1]===1148.3)
  const sala=map.roads?.some(r=>r.id===23945576)
  const kart=map.roads?.some(r=>r.id===26183195)
  const frares=map.pools?.some(p=>p[0][0]===-779.6&&p[0][1]===883.2)
@@ -196,6 +199,18 @@ export function elevation(map){
    if(sala&&x> -1086&&x< -1028&&z>977&&z<1049){
      const u=clamp(Math.min((x+1086)/11,(-1028-x)/16,(z-977)/14,(1049-z)/15),0,1)
      return value+(30.51-value)*u*u*(3-2*u)
+   }
+   // The park has three decks. The pools, hedges and flumes meet on
+   // level ground. Keep the two descents between their surveyed rims.
+   if(parque&&x> -1104&&x< -824&&z>1037&&z<1284){
+     const u=clamp(Math.min((x+1104)/17,(-824-x)/26,(z-1037)/25,(1284-z)/43),0,1)
+     const a=clamp((x+1049)/15,0,1),b=clamp((x+910)/41,0,1)
+     const bed=29.97-1.48*a*a*(3-2*a)-5.29*b*b*(3-2*b)
+     const park=value+(bed-value)*u*u*(3-2*u)
+     // The changing rooms stand on a short level shelf, parallel to
+     // the service road, below the path that leads to the picnic area.
+     const c=clamp(Math.min((x+915)/13,(-868-x)/11,(z-1228)/14,(1270-z)/14),0,1)
+     return park+(26-park)*c*c*(3-2*c)
    }
    // One level for the café, pit roof, stairs and lookout. Fade back
    // into the slope on both ends of the track and before the road.

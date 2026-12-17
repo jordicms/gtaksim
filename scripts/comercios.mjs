@@ -361,6 +361,9 @@ function approach(map,used){
    const options=[]
    for(const e of s.net.nearby(walk,2)){
      if(!e.from.main||!e.to.main)continue
+     // The N-340 runs parallel to the park. Stop in front of the
+     // ticket windows, on the loop that serves the two car parks.
+     if(id==='aquarama'&&e.r.id!==26209638)continue
      for(const t of [.5,.15,.85]){
        const p=pair(e.from.p.map((v,i)=>v+(e.to.p[i]-v)*t))
        const d=dist(walk,p)
@@ -437,7 +440,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim','aquarama'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -491,6 +494,7 @@ export function shopWalks(map,items){
      // terrace. The line of sight starts clear of its long planter.
      const reachSign=item.id==='2000'?9.57:counter?1.32:.28
      const fixed=yardWalks[item.id]?offset(desert,...yardWalks[item.id]).slice(0,2):
+       item.id==='aquarama'?[-1092.153,1122.645]:
        item.id==='buddha-benicassim'?[-1065.661,1014.467]:
        item.id==='benikarts'?[-1229.163,833.974]:
        item.id==='kristal-bolera'?[-818.413,899.132]:
@@ -516,7 +520,7 @@ export function shopWalks(map,items){
      const {walk}=view
      // The hotel reception occupies the far end of the long wall along
      // La Pau. Aim at the entrance without moving the pedestrian into traffic.
-     const focus=item.id==='hotel-canada'?move(p,yaw(e.a,e.b),2.85*e.side):p
+     const focus=item.id==='aquarama'?[-1078,1120.24]:item.id==='hotel-canada'?move(p,yaw(e.a,e.b),2.85*e.side):p
      const look=+yaw(walk,focus).toFixed(5)
      const point=park(view,item.id)
      const side=e.side

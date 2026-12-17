@@ -51,6 +51,10 @@ export function retailBlocks(map,solid,labels=[]){
      if(style.id==='caravanas-tauro')face.way=224867479
      if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
    }
+   if(style.id==='aquarama'){
+     face.nonResidential=true
+     face.curb=0
+   }
    if(style.id==='buddha-benicassim'){
      face.nonResidential=true
      face.curb=0
@@ -192,7 +196,35 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='buddha-benicassim'){
+   if(row.id==='aquarama'){
+     // The 37 m wings turn away from the ticket counter. The kiosks
+     // share the park's address and face inwards, towards the pools.
+     const vendors=(bi,i,panels)=>{
+       const p=buildings[bi].p
+       const span=dist(p[i],p[i+1])/panels.length
+       panels.forEach((key,k)=>{
+         const panel='agua-'+key
+         attach([bi,i,-1,k*span,(k+1)*span,.86],{...style,panel,elevation:artwork.indexOf(panel)},true)
+       })
+     }
+     vendors(15244,8,['lockers','aseos','helado','puesto'])
+     vendors(15239,2,['burguesa','grill','mesas','piedra'])
+     wing(15239,6,'agua-aseos')
+     wing(15244,7,'agua-aseos')
+     for(const i of [3,4,5])wing(15244,i,'agua-lateral')
+     for(const i of [14,19,20])wing(15239,i,'agua-lateral')
+     // The smaller service buildings repeat the same stone base,
+     // louvres and shutters as the wings beside the entrance.
+     for(const [bi,doors,vents] of [
+       [15237,[2],[0,1,3]],[15238,[4,5],[0,2,7]],[15240,[0],[1,2,3]],
+       [15242,[0],[1]],[15243,[2],[1,3]],[15246,[2],[0,1,3]],
+       [15247,[0],[1,2,3]],[15248,[0],[1,2,3]],[15249,[0],[1,2,3]]
+     ]){
+       for(const i of doors)wing(bi,i,i===2&&bi===15246||bi===15249?'agua-aseos':'agua-piedra')
+       const p=buildings[bi].p
+       for(const i of vents)wing(bi,i,dist(p[i],p[(i+1)%p.length])<9?'agua-rejilla':'agua-lateral')
+     }
+   }else if(row.id==='buddha-benicassim'){
      wing(15221,4,'buddha-bar')
      wing(15221,2,'buddha-canas')
      wing(15221,1,'buddha-canas')

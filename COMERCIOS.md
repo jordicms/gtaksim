@@ -14,7 +14,7 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**542 fachadas dibujadas a medida** de 548 locales con pared. Quedan 6 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**543 fachadas dibujadas a medida** de 548 locales con pared. Quedan 5 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
@@ -23,13 +23,13 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
-| Passeig | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
-| Resto del mapa | 393 | 391 | 0 | 2 |
-| **Total del mapa** | 550 | 542 | 6 | 2 |
+| Av. de Castelló | 53 | 53 | 0 | 0 |
+| Resto del mapa | 341 | 339 | 0 | 2 |
+| **Total del mapa** | 550 | 543 | 5 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
 
@@ -38,7 +38,6 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
-| Passeig | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
@@ -100,6 +99,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Azahar | 1 | 1 | 0 | 0 |
 | Bailén | 1 | 1 | 0 | 0 |
 | Carles Sarthou Carrere | 1 | 1 | 0 | 0 |
+| Carretera Nacional | 1 | 1 | 0 | 0 |
 | Clot | 1 | 1 | 0 | 0 |
 | Concejal Juan Bonet Tàrrega | 1 | 1 | 0 | 0 |
 | Correus | 1 | 1 | 0 | 0 |
@@ -119,6 +119,11 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Aquarama
+
+- **Llegada.** La ficha de [contacto de Aquarama](https://aquarama.net/contacto/) y las vistas 894 y 895 sitúan las taquillas bajo el sol de la galería. El marcador anterior caía en un pabellón del interior. El paso central une el aparcamiento con el jardín. La cubierta de los vestuarios y la torre se distinguen en las vistas 896 y 897.
+- **Dentro del parque.** El [plano del parque](https://aquarama.net/) identifica las [atracciones](https://aquarama.net/atracciones/) y los puestos de [restauración](https://aquarama.net/restauracion/). A partir de la [vista aérea de las piscinas](https://www.google.com/maps/@?api=1&map_action=map&center=40.0473359,0.0522242&zoom=18&basemap=satellite) y los contornos de OpenStreetMap se han aproximado las curvas de las bajadas. La [panorámica del interior de 2016](https://www.google.com/maps/@40.0482486,0.0513058,3a,90y,26.1h,96.98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDE0LigWA!2e10) sirve de referencia para las sombrillas, las tumbonas y los indicadores. La torre sigue la altura publicada de [Space Shot](https://aquarama.net/atracciones/spaceshot/). Las pendientes, las escaleras, la vegetación y el mobiliario son interpretaciones del juego.
 
 ### Buddha junto a Aquarama
 
@@ -355,9 +360,9 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Referencia | Criterio | Locales |
 |---|---|---:|
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 54 |
-| OSM | Punto o contorno de OpenStreetMap. | 10 |
+| OSM | Punto o contorno de OpenStreetMap. | 9 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 485 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 486 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1263,6 +1268,10 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [891 · Buddha · la taquilla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488625,0.0526122&heading=176.5&fov=36&pitch=1.3) | noviembre de 2024 | Cubierta ligera con dos pilares de piedra, mostrador negro, palmeras y un cactus alto sobre el muro gris. |
 | [892 · Buddha · tapia de la vía de servicio](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0488129,0.0525143&heading=179&fov=75&pitch=1.5) | noviembre de 2024 | La tapia opaca solo cubre la esquina. La valla del patio deja ver el edificio y la cabeza dorada. |
 | [893 · Buddha · acceso anterior](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0489496,0.0527847&heading=198&fov=46&pitch=2) | diciembre de 2018 | Comparación de la escalera y la entrada antes de pintar de gris el cerramiento. Se conserva la versión posterior. |
+| [894 · Aquarama · puerta de las taquillas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=139&fov=80&pitch=3) | noviembre de 2024 | Teja verde clara sobre una galería corrida, banda blanca, sol amarillo y zócalo de piedra en el frente rojo. |
+| [895 · Aquarama · atención al cliente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=105&fov=84&pitch=4) | noviembre de 2024 | Tres mástiles, barandilla negra, adelfas rojas y taquilla bajo el primer tramo de galería. |
+| [896 · Aquarama · aparcamiento sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=114&fov=80&pitch=5) | noviembre de 2024 | Plazas azules junto al cuerpo de ladrillo bajo y árboles entre las filas. |
+| [897 · Aquarama · vista de la torre](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=152.86&fov=80&pitch=18.99) | noviembre de 2024 | Estructura blanca y azul, coronación amarilla sobre la línea de palmeras y pabellones bajos. |
 
 ## Comer
 
@@ -1637,7 +1646,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Almacén municipal](https://jordicms.github.io/gtaksim/index.html?vista=local-almacen-municipal) | Servicios | Polígon del Desert, 9 | Revisada | [inventario municipal](https://contrataciondelestado.es/wps/wcm/connect/eb845be6-3e95-4f71-be31-b90996d293eb/DOC2022110309004722%2BPPT%2Bok%2BTELECOMUNICACIONES%2BF%2BM%2BD.pdf?MOD=AJPERES#page=13) · [Vista 809](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544304,0.0566986&heading=216&fov=85&pitch=-2) · [Vista 824](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544443,0.056342&heading=186&fov=83&pitch=3) · [Vista 825](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544443,0.056342&heading=147&fov=83&pitch=3) · [Vista 826](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544443,0.056342&heading=197&fov=83&pitch=4) · [Vista 827](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544443,0.056342&heading=239&fov=83&pitch=4) · [Vista 839](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0544607,0.0559253&heading=168&fov=85&pitch=5) · [Vista 842](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054435,0.0565814&heading=175&fov=90&pitch=4) |
 | [Amsale Peluqueros](https://jordicms.github.io/gtaksim/index.html?vista=local-amsale) | Peluquería | Sant Tomàs, 4 | Revisada | [Comercio](https://comercio.benicassim.es/item/peluqueria-jaime/) · [Vista 331](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054097,0.0620436&heading=143&fov=90) |
 | [Apartamentos Puente de Hierro](https://jordicms.github.io/gtaksim/index.html?vista=local-puente-de-hierro) | Hotel y hostal | Sant Antoni, 13 | Revisada | [Alojamiento](https://turismo.benicassim.es/lugar/rooms-boutique-benicasim/) · [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2026/04/GUIA_Benicassim_2025_ES_web.pdf#page=18) · [Vista 705](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0572025,0.0671997&heading=262&fov=82&pitch=3) · [Vista 711](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0572025,0.0671997&heading=306&fov=90&pitch=7) · [Vista 712](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0573365,0.0671786&heading=231&fov=83&pitch=9) |
-| [Aquarama](https://jordicms.github.io/gtaksim/index.html?vista=local-aquarama) | Ocio | Passeig | OSM | [OSM](https://www.openstreetmap.org/way/26181165) |
+| [Aquarama](https://jordicms.github.io/gtaksim/index.html?vista=local-aquarama) | Ocio | Carretera Nacional 340, km 986,8 | Revisada | [OSM](https://www.openstreetmap.org/way/26181165) · [contacto de Aquarama](https://aquarama.net/contacto/) · [plano del parque](https://aquarama.net/) · [atracciones](https://aquarama.net/atracciones/) · [Space Shot](https://aquarama.net/atracciones/spaceshot/) · [restauración](https://aquarama.net/restauracion/) · [vista aérea de las piscinas](https://www.google.com/maps/@?api=1&map_action=map&center=40.0473359,0.0522242&zoom=18&basemap=satellite) · [panorámica del interior de 2016](https://www.google.com/maps/@40.0482486,0.0513058,3a,90y,26.1h,96.98t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgIDE0LigWA!2e10) · [Vista 894](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=139&fov=80&pitch=3) · [Vista 895](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0481795,0.0512698&heading=105&fov=84&pitch=4) · [Vista 896](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=114&fov=80&pitch=5) · [Vista 897](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0478515,0.0506239&heading=152.86&fov=80&pitch=18.99) |
 | [Ariber Peluqueros](https://jordicms.github.io/gtaksim/index.html?vista=local-ariber) · **Recuerdo** | Peluquería | Secretari Chornet, 17 | Revisada | [Comercio](https://comercio.benicassim.es/item/ariber-peluqueros/) · [Vista 480](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537471,0.0626746&heading=97.95&fov=90&pitch=-18.5) · [Vista 481](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0536719,0.0627451&heading=20.08&fov=75&pitch=-6.58) · [Vista 482](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0536719,0.0627451&heading=105.67&fov=75&pitch=-4.58) · [Ariber](https://www.google.com/maps/search/?api=1&query=Ariber%20Peluqueros%20Carrer%20Secretari%20Chornet%2017%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Arquitecto Paco Aljibe (Inmuebles Benicásim)](https://jordicms.github.io/gtaksim/index.html?vista=local-inmuebles-benicasim) | Oficina | Desert, 27 | Revisada | [Comercio](https://comercio.benicassim.es/item/arquitecto-paco-aljibe-inmuebles-benicasim/) · [Vista 561](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0535935,0.0591953&heading=229&fov=90) · [Vista 562](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0535935,0.0591953&heading=328&fov=90&pitch=-4) |
 | [AS Alba Soler Estudio de Belleza](https://jordicms.github.io/gtaksim/index.html?vista=local-as-alba-soler) | Estética | Sequiota 4 | Revisada | [Comercio](https://comercio.benicassim.es/item/as-alba-soler-estudio-de-belleza/) · [Vista 501](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0534044,0.0620445&heading=311.25&fov=90&pitch=-8.03) · [Vista 502](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0534916,0.0620326&heading=267.09&fov=75&pitch=-2.55) · [Alba Soler](https://www.google.com/maps/search/?api=1&query=AS%20Alba%20Soler%20Estudio%20de%20Belleza%20Benic%C3%A0ssim%20Castell%C3%B3n) |
