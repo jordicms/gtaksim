@@ -21,13 +21,14 @@ function report(k){
  })
  console.log(k,{ms:Math.round(performance.now()-t0),meshes,mb:(Array.from(a).reduce((n,b)=>n+b.byteLength,0)/1048576).toFixed(2),triangles:Math.round(tris),...w.stream?.stats()})
 }
-function gardens(){
+function gardens(views){
  // Same landscape first-person lens, draw ranges and static bounds as
  // render.js. This counts the base scene, without reflections or shadows.
  const first=tripGroups.Casas.indexOf('nueve-portales-de-abril')
- const names=[...tripGroups.Casas.slice(first,first+20),
+ const names=views??[...tripGroups.Casas.slice(first,first+20),
    'las-casas-de-cremaller','los-toldos-de-sarasate','las-parejas-de-delibes',
    'la-otra-hilera-de-turina','balcones-entre-los-pinos','las-casas-de-doctor-fleming']
+ for(const id of names)if(!trips.some(t=>t.id===id&&t.walk&&Number.isFinite(t.look)))throw Error('Falta una vista a pie para '+id)
  const camera=new PerspectiveCamera(69,16/9,.12,11500),clip=new Frustum()
  const fixed=[...w.buildings]
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
@@ -63,7 +64,9 @@ function gardens(){
    console.log(quality,'media',names.length,{meshes:Math.round(meshes/names.length),triangles:Math.round(triangles/names.length)})
  }
 }
-if(process.argv.includes('--jardines'))gardens()
+const selection=process.argv.find(t=>t.startsWith('--vistas='))
+if(selection)gardens(selection.slice('--vistas='.length).split(','))
+else if(process.argv.includes('--jardines'))gardens()
 else if(!w.stream)report('original')
 else{
  const frame=(high=true)=>w.stream.update(...s.player(),high)

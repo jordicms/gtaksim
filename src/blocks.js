@@ -1,3 +1,5 @@
+import {balconySkin,balconyTrim,returns} from './highBalconies.js'
+import {endWall,endTrim} from './coastalEnds.js'
 import {oriel,openBays} from './oriels.js'
 import {distantShutters,homeBand} from './rowHomes.js'
 import {verandaSkin,verandaTrim} from './verandaView.js'
@@ -75,7 +77,12 @@ export function shell({group,seed}){
      if(len<.02)continue
      const at=(pt,y)=>[pt[0],y,pt[1]]
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
-     if(front){
+     const gallery=ring===p&&(block.balcony?.index===i?block:block.endWall&&returns(block,i))
+     if(gallery)balconySkin(tops,skin,gallery,false,outside)
+     else if(ring===p&&block.endWall&&endWall(tops,block,i,false,outside)){
+       // The side wall and its windows are already on the surveyed corner.
+     }
+     else if(front){
        // The measured elevation changes the visible plaster only. Preserve
        // the family's source colour for wings and later levels of detail.
        cladding(town,block.veranda?{...front,tint}:front,a,b,bottom,front.lintel,tops,shops)
@@ -109,7 +116,14 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover,veranda} of group){
+ for(const block of group){
+   const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover,veranda}=block
+   if(block.balcony){balconyTrim(writer,block);continue}
+   if(block.endWall){
+     endTrim(writer,block)
+     for(const i of block.endWall.returns??[])balconyTrim(writer,returns(block,i))
+     continue
+   }
    if(veranda)verandaTrim(writer,{p,h,base,veranda})
    if(cover?.ridges)patioStack(writer,{p,h,base,cover})
    if(overhang&&hotel?.parapet)projectedRails(writer,p,base,h,levels,hotel.parapet)
@@ -183,7 +197,11 @@ export function recipe(group,cx,cz,height,edge,survey){
      upper?height(-203.766747,1637.317452)+1.88:height(...(survey?.joints?.get(b)??p[0]))
    const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
    if(b.roofRecord)block.roofRecord=b.roofRecord
-   const family=survey?.finishes?.get(b)
+   const high=survey?.high?.get(b)
+   if(high?.datum)base=block.base=height(...high.datum)
+   if(high?.endWall)block.endWall=high.endWall
+   if(high?.balcony)block.balcony=high.balcony
+   const family=high?.finish??survey?.finishes?.get(b)
    if(family)block.family=family
    const veranda=survey?.verandas?.get(b)
    if(veranda)block.veranda=veranda
@@ -272,6 +290,13 @@ export function skyline({group,seed}){
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
      if(hotel?.oriel){oriel(far,block,i,true);continue}
+     const gallery=ring===p&&(block.balcony?.index===i?block:block.endWall&&returns(block,i))
+     if(gallery||ring===p&&block.endWall&&endWall(far,block,i,true,outside)){
+       if(gallery)balconySkin(far,far,gallery,true,outside)
+       const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
+       outside(far,[a,foot,b],[c,foot,d],[c,base,d],[a,base,b],tint,0,0)
+       continue
+     }
      const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length]
      const face=ring===p?block.fronts?.[i]:null
      const bays=face?.bays??Math.max(1,Math.round(Math.hypot(a-c,b-d)/3.3))
