@@ -4,6 +4,7 @@ import {laneWidth} from '../src/streets.js'
 import {edgeMark,residentialFronts} from '../src/rowHomes.js'
 import {inlandPlan} from '../src/survey.js'
 import {storefrontView} from '../src/shopPaths.js'
+import {porchPlots,porchCatalog,porchGate,rampGate} from '../src/porchRows.js'
 import {patioRows} from '../src/patioRows.js'
 import parcels from '../data/plots.json' with {type:'json'}
 
@@ -361,7 +362,7 @@ function exemplar(row,library){
 const cm=x=>Math.round(x*100)
 // Align to the door or vehicle bay where the selected elevation has
 // one facing this road. Leave clear shoulders for the two gateposts.
-function pack(t,order,{buildings,fronts}){
+function pack(t,order,{buildings,fronts,homes}){
  const {a,b,index,range:w,uid,run,dx:[x,z]}=t
  const building=buildings[index]
  let gate=(order%2?1:-1)*w*.235,width=w>6.48&&uid%3!==0?2.8:1.28
@@ -377,8 +378,20 @@ function pack(t,order,{buildings,fronts}){
    gate=along+span*((which+.5)/m.bays-.5)
    width=m.gate>=0?Math.min(3.21,w-1.42):1.24
  }
+ const home=homes.get(index)
+ if(home?.road===t.road.id){
+   ;[gate,width]=porchGate(home,w)
+   if(home.site==='cajal')gate=rampGate(home,buildings,mid([a,b]),x,z)
+ }
  const limit=(w-width)*.5-.59
- return [index,uid,t.plot,t.road.id,...a.map(cm),...b.map(cm),cm(run),cm(clamp(gate,-limit,limit)),cm(width),t.returns]
+ let sides=t.returns
+ // Two separate sunken drives share their central apron. A full-height
+ // return between them would cut across the inner edge of the ramp.
+ if(home?.road===t.road.id){
+   if(home.site==='cajal'&&home.order)sides&=home.mirror>0?1:2
+   if(home.site==='machado'&&!home.order)sides&=2
+ }
+ return [index,uid,t.plot,t.road.id,...a.map(cm),...b.map(cm),cm(run),cm(clamp(gate,-limit,limit)),cm(width),sides]
 }
 
 // Some corner addresses belong to an attached porch. The wall right
@@ -409,12 +422,24 @@ export function setbacks(map,plans,index,known){
  const skip=new Set(plans.rows.filter(r=>r[5]).flatMap(r=>r[4].map(t=>t[0])))
  for(const row of patioRows)for(const [i] of row.homes)skip.add(i)
  const candidates=select(plans,g)
- const plots=groups(candidates,skip).map(t=>rowPlot(t,g)).filter(t=>typeof t!=='string')
+ const checked=[]
+ for(const q of porchPlots(map)){
+   const p=mid([q.a,q.b])
+   const distance=r=>segment(...p,r.a,r.b).d
+   const road=g.streets.at(...p).filter(r=>r.id===q.road).sort((a,b)=>distance(a)-distance(b))[0]
+   if(!road)continue
+   checked.push({...q,road})
+ }
+ // Subdivide the entire cadastral edge before substituting the measured
+ // ends. Omitting the last bay would grant its frontage to its neighbour.
+ const plots=groups(candidates,skip).filter(t=>!checked.some(q=>q.index===t.index))
+   .map(t=>rowPlot(t,g)).filter(t=>typeof t!=='string')
+ plots.push(...checked)
  alignPlots(plots)
  const library=[...gardens.plots,...patios.plots]
  const fronts=residentialFronts(g.buildings,known,plans)
  const series=sync(plots.filter(t=>trim(t,g)),g.buildings)
  returns(series.flat())
- const context={buildings:g.buildings,fronts}
+ const context={buildings:g.buildings,fronts,homes:porchCatalog(map)}
  return series.map(row=>[exemplar(row,library),row.map((q,i)=>pack(q,i,context))])
 }

@@ -27,6 +27,15 @@ export function gardenScreen(site){
      cut([[-.408,-.26],[-.408,-.406],[-.25,-.406],[.408,.254],[.408,.413],[.264,.413]])
      cut([[-.41,.039],[-.41,.263],[-.259,.412],[-.034,.412]])
      cut([[.41,-.039],[.41,-.263],[.259,-.412],[.034,-.412]])
+   }else if(site==='cruz'||site==='roseta'){
+     const cross=site==='cruz'
+     for(let i=0;i<4;i++){
+       const angle=i*Math.PI/2
+       const p=cross?[[.074,.074],[.399,.074],[.399,.384],[.237,.287],[.074,.384]]:
+         [[.081,.081],[.232,.057],[.403,.222],[.421,.39],[.232,.398],[.063,.235]]
+       cut(p.map(([x,y])=>[x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle)]))
+     }
+     if(!cross)cut([[0,.054],[.054,0],[0,-.054],[-.054,0]])
    }else{
      for(const sign of [-1,1]){
        const rim=d=>Array.from({length:7},(_,i)=>{

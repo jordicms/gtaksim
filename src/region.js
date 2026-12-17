@@ -1,4 +1,6 @@
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {numberTiles} from './enamel.js'
+import {limestone} from './limestone.js'
 import {brickwork} from './brickwork.js'
 import {fenceDetails} from './fenceDetails.js'
 import {setbackView} from './setbackView.js'
@@ -142,6 +144,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
           ground.tri(center,mid,pt(...c),color)
         }else ground.tri(center,pt(...a),pt(...c),color)
       }
+    }else if(setbacks?.land?.near(u,v)){
+      setbacks.land.cut(ground,pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     }else if(eurosol?.land.near(u,v)){
       eurosol.land.cut(ground,pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
     }else ground.quad(pt(x,z),pt(x,z+6),pt(x+6,z+6),pt(x+6,z),color)
@@ -251,12 +255,18 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
   const trim=cell.plots.length?fenceDetails(root):null
+  const masonry=cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
   let facing
   for(const plot of cell.plots){
     if(plot.yard){
       facing??=brickwork({height,scene:scene||props},plot.p,'#bc7859')
-      setbackView(plot,b,trim,props,height,poolAt,solid,forest,facing)
+      setbackView(plot,b,trim,props,height,poolAt,solid,forest,facing,masonry)
     }else if(!plot.courts)gardenView(plot,b,foliage,props,height,poolAt,forest)
+  }
+  if(masonry){
+    limestone(masonry.stonework,root)
+    numberTiles(masonry.tiles,root)
+    if(masonry.surface.p.length)masonry.surface.flush(root,null,true).name='Patios · rampas'
   }
   facing?.finish(root)
   if(cell.plots.length)patioView(cell.plots.filter(t=>t.courts),root,scene||props,b,foliage,props,height,poolAt,solid,forest)

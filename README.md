@@ -72,7 +72,7 @@ Las huellas se basan en la [cartografía del Catastro](https://www.catastro.haci
 
 ### Casas y manzanas
 
-En **Viajes → Casas** hay 75 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
+En **Viajes → Casas** hay 95 paradas. En **El uno y el tres** verás dos de las casas de Riu Ebre que comparten planta y materiales. En **Las casas del nueve** puedes comparar los cuatro chalés de Frares y sus accesos. Pasa de una a otra con **B** y **N**. En **Germà Colom** se ve la repetición de quince viviendas desde el otro lado de la calle y a ras del muro. En **Riu Millars** las escaleras exteriores desembocan en el balcón. La vista de **Les Salines** enseña el resultado en una calle sin inspección individual.
 
 El generador compara la altura, el número de plantas y la anchura de las fachadas. Conserva los contornos del Catastro y las cubiertas del mapa. Reutiliza huecos y materiales de los alzados del juego en **1.995 fachadas de 327 calles**. Entre ellas hay 194 fachadas en 64 hileras y parejas. Aparte, en Salines hay 25 frentes de vivienda con un módulo específico. Se agrupan los vecinos con profundidad y orientación parecidas que miran a la misma vía. En las esquinas se comprueba que la serie no continúe al otro lado de un cruce. Una piscina entre la casa y el bordillo puede cambiar de lado o suprimir el acceso.
 
@@ -82,11 +82,17 @@ El mismo criterio se aplica a los patios. Hay **5.607 paredes laterales o traser
 
 Hay también **2.942 anexos** que comparten pared con la vivienda, entre ellos porches y salientes estrechos. Los 4.396 paños visibles de estos anexos se ajustan por separado y conservan la carpintería y el acabado del bloque principal. Las cifras cuentan piezas del mapa y una casa puede incluir varias. Los alzados generados de esta forma son aproximaciones.
 
-En **191 calles** hay **1.017 jardines** adaptados al espacio entre la casa y el borde de la parcela. Las 682 parcelas del Catastro incluyen algunas con varias casas. De los jardines, 396 forman 134 grupos de vecinos que comparten un tipo de cierre. Los demás toman un modelo compatible con el ancho y la altura del frente. El ancho del portón, las plantas, las lamas y los herrajes varían. Los acabados son aproximaciones. Los portones privados se quedan cerrados.
+En **190 calles** hay **1.020 jardines** adaptados al espacio entre la casa y el borde de la parcela. Las 684 parcelas del Catastro incluyen algunas con varias casas. De los jardines, 399 forman 134 grupos de vecinos que comparten un tipo de cierre. Los demás toman un modelo compatible con el ancho y la altura del frente. El ancho del portón, las plantas, las lamas y los herrajes varían. Además de los 1.695 tramos de separación lateral, la tapia de la esquina de Machado continúa por otra calle, [Sant Joan de Moró](https://jordicms.github.io/gtaksim/index.html?vista=el-giro-a-sant-joan). Los acabados son aproximaciones. Los portones privados se quedan cerrados.
 
 Prueba [los balaustres de Fleming](https://jordicms.github.io/gtaksim/index.html?vista=balaustres-de-fleming), [la reja de Mohíno](https://jordicms.github.io/gtaksim/index.html?vista=la-reja-de-mohino) y [los arcos de Serrano](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-serrano). Fíjate en cómo se unen los muros cuando hay desnivel. A distancia, cada balaustre o celosía usa el perfil de su pieza en relieve para conservar los huecos en dos triángulos.
 
-Las diecinueve vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
+Otras **43 viviendas** comparten cuatro diseños ajustados a los 109 volúmenes del Catastro. En las 16 de [Joaquim Turina](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-turina) hay arcos de ladrillo, portones de casetones y balaustres sobre piedra. En las 12 de [Antonio Machado](https://jordicms.github.io/gtaksim/index.html?vista=los-cipreses-del-catorce) hay persianas de madera y patios con cipreses, palmeras y setos. Las juntas de la piedra irregular tienen su propio mapa de normales.
+
+En [Ramón y Cajal](https://jordicms.github.io/gtaksim/index.html?vista=las-escaleras-de-cajal) las nueve escaleras suben desde el patio mientras las rampas bajan hasta los garajes cerrados. En [Ferrocarril, del 125 al 135](https://jordicms.github.io/gtaksim/index.html?vista=los-miradores-del-ferrocarril), las tres parejas tienen miradores curvos y celosías caladas. Los miradores y los 28 tejados inclinados de Turina y Machado conservan el volumen al alejar la cámara. Las 34 placas se basan en los portales del Catastro. Se ha omitido la numeración individual de Ramón y Cajal porque la referencia corresponde al conjunto.
+
+Cinco paradas abren la cámara elevada, entre ellas [Dos rampas](https://jordicms.github.io/gtaksim/index.html?vista=dos-rampas) y [Desde el olivo](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-olivo). Pulsa **C** o toca **Vista** para cambiar la perspectiva.
+
+Las treinta y una vistas de noviembre de 2024 de Google Street View sirvieron de referencia visual. Los huecos, las piezas de jardín y los motivos de las 14 celdas nuevas del atlas son dibujos y geometría del juego. Los colores por puerta y los tramos ocultos son aproximaciones.
 
 | Vista de calle | Qué se repite |
 |---|---|
@@ -109,12 +115,26 @@ Las diecinueve vistas de noviembre de 2024 de Google Street View sirvieron de re
 | [Miguel Delibes · accesos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=59&pitch=-4&fov=88) | Lamas de madera, postes de ladrillo, remate de bola y balaustres blancos. |
 | [Miguel Delibes · balcón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=93.26&pitch=6.65&fov=88) | Ventanas enrejadas, balcón con peto ciego, marquesina de teja y toldo rayado. |
 | [Miguel Delibes · pérgola](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0294268,0.0374051&heading=20.74&pitch=6.65&fov=88) | Contraventanas color madera, dos alturas blancas, pérgola y muro vegetal. |
+| [Ramón y Cajal · entradas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.029854,0.0403452&heading=151&pitch=-4&fov=88) | Escaleras y garajes hundidos, persianas de librillo y rejas blancas. |
+| [Ramón y Cajal · extremo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.029854,0.0403452&heading=103.59&pitch=-6.7&fov=88) | Tapias escalonadas con barandilla, portones de paños y pilares ocres. |
+| [Ramón y Cajal · galería](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.029854,0.0403452&heading=178.86&pitch=-3.44&fov=88) | Alero corrido de teja, retranqueos pareados y remates altos en la azotea. |
+| [Antonio Machado · el catorce](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0296283,0.0378871&heading=239&pitch=-4&fov=88) | Cipreses altos detrás de la tapia blanca y puerta peatonal negra. |
+| [Antonio Machado · portones](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0296283,0.0378871&heading=293.84&pitch=-0.15&fov=88) | Chapa negra y verde, reja de dos hojas y portón blanco curvo entre paños de piedra. |
+| [Antonio Machado · jardín](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0296283,0.0378871&heading=216.71&pitch=0.82&fov=88) | Dos palmeras altas junto al seto de flores rojas y los aleros de teja. |
+| [Turina · los porches](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.022122,0.0359836&heading=225&pitch=-4&fov=88) | Dos arcos de ladrillo bajo teja roja, persianas blancas y balaustrada sobre piedra. |
+| [Turina · el ocho](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.022122,0.0359836&heading=279.34&pitch=-2.12&fov=88) | Caña detrás de los balaustres, hibiscos y palmera al fondo. |
+| [Turina · portón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.022122,0.0359836&heading=198.76&pitch=-2.12&fov=88) | Hojas blancas con casetones y pilares de piedra, celosía entre patios. |
+| [Ferrocarril · el 129](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0407734,0.0434654&heading=153&pitch=-4&fov=88) | Fachada arena, torreón curvo, chapa verde y celosía clara sobre zócalo ondulado. |
+| [Ferrocarril · garajes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0407734,0.0434654&heading=209.38&pitch=-0.76&fov=88) | Puertas verdes pareadas, piedra, olivo y ciprés junto al portón. |
+| [Ferrocarril · casas gemelas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0407734,0.0434654&heading=132.48&pitch=-0.21&fov=88) | Dos viviendas en espejo con miradores redondos y vanos verticales estrechos. |
 
 Al modificar la cartografía o los locales, `npm run comercios` actualiza también `data/familias.json`. Para repetir solo el emparejamiento, ejecuta `npm run familias` y vuelve a compilar. El cálculo se hace fuera del juego. Las piezas cercanas se generan por sector y desaparecen al alejarse. En la malla lejana se conservan el relieve de los balcones y el ritmo de ventanas de cada planta. Las barandillas finas, los toldos y las jardineras se dibujan al acercarse.
 
 Las **42 casas** de [Cremaller](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cremaller), [Pablo Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=los-toldos-de-sarasate) y [Miguel Delibes](https://jordicms.github.io/gtaksim/index.html?vista=el-toldo-granate) se reparten entre tres conjuntos de 14, 16 y 12 viviendas. Fíjate en las celosías diagonales del primero, las piezas curvas sobre bloques grises del segundo y los balaustres blancos del tercero. Las cubiertas se ajustan a cada casa. El color de las persianas, los toldos y las plantas varía entre vecinos.
 
 Hay diez coches que puedes conducir junto a los dos últimos conjuntos. Abre [Un coche en Sarasate](https://jordicms.github.io/gtaksim/index.html?vista=un-coche-en-sarasate) o [Frente a los balcones](https://jordicms.github.io/gtaksim/index.html?vista=frente-a-los-balcones). Toca el coche o pulsa **E** para subir. Detente y abre el garaje con **L** si quieres volver al tuyo.
+
+**Brisa-Portones.html** compara 22 vistas en Alta y seis en Eco. Para regenerarla, añade las 20 paradas y el ajuste de cámara `overlook` de `src/main.js` a una copia de `2aff77e`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/portones Brisa-Portones.html portones` desde la versión nueva.
 
 **Brisa-Parcelas.html** compara 23 vistas en Alta y seis en Eco. Para regenerarla, añade las 20 cámaras nuevas a una copia de `1f21ac8`, compílala y ejecuta `BRISA_ANTERIOR=/ruta/anterior/Brisa.html npm run comparar -- /tmp/parcelas Brisa-Parcelas.html parcelas` desde la versión nueva.
 
@@ -666,7 +686,7 @@ La distribución combina el [catálogo de jardines del Ayuntamiento, página 14]
 
 ## Viajes rápidos
 
-Pulsa **J** o toca **Viajes** para elegir entre **1.347 destinos**. En **Todos** aparecen las 718 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
+Pulsa **J** o toca **Viajes** para elegir entre **1.367 destinos**. En **Todos** aparecen las 738 vistas de la tabla, las 79 llegadas del [callejero](CALLEJERO.md) y los 550 [locales y servicios](COMERCIOS.md). Los filtros **Centro**, **Calles**, **Casas**, **Comer**, **Tiendas**, **Servicios**, **Pubs**, **Montaña**, **Costa**, **Luz** e **Impactos** acortan el recorrido. Algunas vistas pertenecen a dos grupos.
 
 En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez bayer` o `santa agueda`. **Intro** o **Ir al primero** abre el primer resultado. **Esc** borra la búsqueda. Cada ficha muestra cuántas fachadas y locales se han recreado y cuánto suman sus frentes en metros. El personaje llega a pie y el coche se queda en una vía conectada cercana.
 
@@ -1185,6 +1205,26 @@ En **Calles** puedes buscar sin tildes y en cualquier orden. Prueba con `perez b
 | ↗ | [Ladrillo en Agustina](https://jordicms.github.io/gtaksim/index.html?vista=ladrillo-en-agustina) | A pie · Muro de ladrillo y vegetación en Agustina de Aragón |
 | ↗ | [Verjas de Jaume I](https://jordicms.github.io/gtaksim/index.html?vista=verjas-de-jaume) | A pie · Tres portillos en la Gran Avinguda junto a los bloques de pisos |
 | ↗ | [La tapia de Carta Pobla](https://jordicms.github.io/gtaksim/index.html?vista=la-tapia-de-carta-pobla) | A pie · Balaustres blancos entre los pilares de la calle de la Carta Pobla |
+| ↗ | [Los arcos de Turina](https://jordicms.github.io/gtaksim/index.html?vista=los-arcos-de-turina) | A pie · Dos arcos de ladrillo bajo el mismo alero de teja en Joaquim Turina |
+| ↗ | [La puerta del ocho](https://jordicms.github.io/gtaksim/index.html?vista=la-puerta-del-ocho) | A pie · Balaustres blancos, cañizo y una palmera en el jardín del ocho |
+| ↗ | [Dos porches de Turina](https://jordicms.github.io/gtaksim/index.html?vista=dos-porches-de-turina) | A pie · Una hilera de portones blancos va bajando de escalón en escalón |
+| ↗ | [La tapia de piedra](https://jordicms.github.io/gtaksim/index.html?vista=la-tapia-de-piedra) | A pie · Los pilares a ambos lados de la puerta se levantan sobre piedra irregular |
+| ↗ | [Las cumbreras de Turina](https://jordicms.github.io/gtaksim/index.html?vista=las-cumbreras-de-turina) | A pie · Vista alta de las cubiertas y los porches que miran a Joaquim Turina |
+| ↗ | [Los cipreses del catorce](https://jordicms.github.io/gtaksim/index.html?vista=los-cipreses-del-catorce) | A pie · Tres cipreses tras el muro blanco del catorce de Antonio Machado |
+| ↗ | [Palmeras de Machado](https://jordicms.github.io/gtaksim/index.html?vista=palmeras-de-machado) | A pie · Las dos palmeras y el seto florido junto a la puerta del dieciséis |
+| ↗ | [El portal curvo](https://jordicms.github.io/gtaksim/index.html?vista=el-portal-curvo) | A pie · La puerta clara con el remate curvo entre paños de piedra |
+| ↗ | [El giro a Sant Joan](https://jordicms.github.io/gtaksim/index.html?vista=el-giro-a-sant-joan) | A pie · El cierre de la última casa dobla la esquina hacia Sant Joan de Moró |
+| ↗ | [Los patios de Machado](https://jordicms.github.io/gtaksim/index.html?vista=los-patios-de-machado) | A pie · Vista alta de los jardines entre la acera y las persianas de madera |
+| ↗ | [Las casas de Cajal](https://jordicms.github.io/gtaksim/index.html?vista=las-casas-de-cajal) | A pie · Persianas de librillo y rejas blancas en Ramón y Cajal |
+| ↗ | [Dos rampas](https://jordicms.github.io/gtaksim/index.html?vista=dos-rampas) | A pie · Vista alta de las dos rampas que bajan juntas bajo las ventanas enrejadas |
+| ↗ | [Las escaleras de Cajal](https://jordicms.github.io/gtaksim/index.html?vista=las-escaleras-de-cajal) | A pie · Vista alta de las escaleras exteriores y sus pasamanos de hierro |
+| ↗ | [Los pilares ocres](https://jordicms.github.io/gtaksim/index.html?vista=los-pilares-ocres) | A pie · Puertas blancas intercaladas entre los pilares de Ramón y Cajal |
+| ↗ | [De puerta en puerta](https://jordicms.github.io/gtaksim/index.html?vista=de-puerta-en-puerta) | A pie · Desde el extremo de la hilera se ve el juego de alturas de las azoteas |
+| ↗ | [Los miradores del Ferrocarril](https://jordicms.github.io/gtaksim/index.html?vista=los-miradores-del-ferrocarril) | A pie · Dos casas color arena con miradores redondos en la avenida del Ferrocarril |
+| ↗ | [La celosía del 129](https://jordicms.github.io/gtaksim/index.html?vista=la-celosia-del-129) | A pie · Rosetas, cruces y el zócalo ondulado de la tapia del 129 |
+| ↗ | [Los portones verdes](https://jordicms.github.io/gtaksim/index.html?vista=los-portones-verdes) | A pie · El farol y las puertas de chapa verde se repiten en las tres parejas |
+| ↗ | [Desde el olivo](https://jordicms.github.io/gtaksim/index.html?vista=desde-el-olivo) | A pie · Vista alta del olivo y los tres escalones que llevan a la puerta blanca |
+| ↗ | [Hacia el 135](https://jordicms.github.io/gtaksim/index.html?vista=hacia-el-135) | A pie · Los tres pares de casas del Ferrocarril desde el otro extremo |
 | ↗ | [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=santa-agueda) | En coche, en la cuesta |
 | ↗ | [Estació de Benicàssim](https://jordicms.github.io/gtaksim/index.html?vista=estacion) | A pie, frente al vestíbulo |
 | ↗ | [Montornés](https://jordicms.github.io/gtaksim/index.html?vista=montornes) | En coche, por el carrer Ample |

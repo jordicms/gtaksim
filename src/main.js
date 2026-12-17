@@ -135,6 +135,7 @@ function quick(i,auto=false){
  const ids=tripGroups[tripGroup]
  jump(s,t);lastTrip=i;keys={};touch?.clear();resetCamera()
  if(t.shop||t.first){cam=3;lift=t.lift??0}
+ else if(t.overlook)cam=1
  if(paused)resume()
  shareLocation('vista',t.id)
  if(s.lab){
