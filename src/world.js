@@ -194,7 +194,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   const corridor=height.corridor
   for(const road of map.roads){
-    if(road.coastal||corridor?.route.has(road))continue
+    if(road.coastal||corridor?.route.has(road)||town?.kart&&road.kind==='raceway')continue
     const {w,p,walk}=road
     const stone=road.surface==='paving_stones'&&!walk&&road.kind==='living_street'
     const kind=town&&(pavedLane(road)?'shared':streetType(road)||(stone?'shared':undefined))
@@ -333,7 +333,7 @@ export function buildWorld(scene,map,height,props,options={}){
   courtyards(map,catalog,paving,strip)
   const lights=[],clubs=[]
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
-  if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint})
+  if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
   const shoreView={scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})

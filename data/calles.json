@@ -73,6 +73,7 @@
   {"name":"Carrer dels Frares","faces":22,"metres":216,"shops":6,"plates":2,"point":[-238.02,1031.36],"walk":[-227.35,1027.76],"look":1.5216},
   {"name":"Carrer dels Romerets","faces":7,"metres":52,"shops":0,"plates":2,"point":[-768.34,137.02],"walk":[-778.51,125.66],"look":-0.1129},
   {"name":"Carrer el Trinquet","faces":5,"metres":72,"shops":1,"plates":1,"point":[-914.08,-337.48],"walk":[-917.25,-325.61],"look":-1.66},
+  {"name":"Carrerassa del Mas dels Frares","faces":2,"metres":19,"shops":1,"plates":1,"point":[-1220.65,839.13],"walk":[-1234.42,836.56],"look":-0.5182},
   {"name":"Passeig de Pérez Bayer","faces":40,"metres":216,"shops":7,"plates":4,"point":[-851.68,-287.22],"walk":[-853.5,-273.73],"look":-2.6165},
   {"name":"Plaça de l'Estació","faces":23,"metres":151,"shops":5,"plates":2,"point":[-851.85,-97.75],"walk":[-854.31,-85.27],"look":-2.4358},
   {"name":"Plaça de la Font del Senyor","faces":2,"metres":15,"shops":0,"plates":1,"point":[-991.8,-252.37],"walk":[-1003.95,-246.23],"look":-1.9823},

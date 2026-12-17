@@ -3,6 +3,10 @@ import views from '../data/vistas-comercio.json' with {type:'json'}
 import {shopGroup,shopGroups,trades} from '../src/shopRoutes.js'
 
 const notes={
+ 'benikarts-campos':["vista de conjunto de la carrerassa","https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=18&basemap=satellite"],
+ 'benikarts-pista':["Benikarts","https://benikarts.com/circuit"],
+ 'benikarts-turismo':["Turismo de Benicàssim","https://turismo.benicassim.es/lugar/karting-benikarts/"],
+ 'benikarts-aerea':["vista aérea","https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=20&basemap=satellite"],
  'kristal-maps':["Kristal Bolera","https://www.google.com/maps/search/?api=1&query=Kristal%20Bolera%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'barko-fotos':["fotos de El Barko","https://www.google.com/maps/search/?api=1&query=El%20Barko%20Benic%C3%A0ssim%20Castell%C3%B3n"],
  'kristal-frares':["Bolera Kristal en Turismo de Benicàssim","https://turismo.benicassim.es/lugar/bolera-kristal/"],
@@ -471,6 +475,12 @@ export function guide(items,rows){
   'La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castelló, 62. Las vistas de calle muestran otros negocios en el bajo. Puedes buscar ambos nombres y llegar al [portal](https://jordicms.github.io/gtaksim/index.html?vista=local-portal-castello-62). El antiguo enlace de [Sedano Interiorismo](https://jordicms.github.io/gtaksim/index.html?vista=local-sedano) conduce al chaflán de Il·lustració.',
   '',
   ...coverage(rows),
+  '### Benikarts y la carrerassa',
+  '',
+  '- **De la carretera a la escalera.** Tanto la ficha de '+source('benikarts-pista')+' como '+source('benikarts-turismo')+' indican el km 987 de la N-340. La llegada en coche utiliza la carrerassa. En las vistas 861 a 867 la escalera queda entre dos palmeras frente a la puerta de la cafetería. El antiguo acceso del menú llevaba al lateral del edificio.',
+  '- **Un edificio, tres alturas de observación.** En las vistas 868 a 873 aparecen el arco negro, la caseta blanca, los toldos del taller, el casco pintado y la entrada a boxes. Las fotografías del bar y de la pista permiten distinguir la terraza alta con toldo azul, la bancada blanca y los karts bajo la marquesina amarilla. La '+source('benikarts-aerea')+' sirve para encajar la azotea a cuadros y el cambio de dirección de la escalera. Las vistas 880 a 885 permiten distinguir los olivos, la cuneta, las plazas con neumáticos a media altura, los barrotes de la planta alta y la caseta. Los bancales se inspiran en la '+source('benikarts-campos')+'. Peldaños, muebles y distribución interior del patio son aproximaciones.',
+  '- **La pista.** Las vistas 870 a 879 muestran los pianos rojiblancos, las barreras azules y amarillas, la pantalla, las torres de luz y el reverso de las letras elevadas. La línea de OpenStreetMap se ha redondeado y ensanchado a unos 8 m. La vuelta del juego mide unos 795 m. La ficha de Benikarts anuncia 940 m. El juego conserva el espacio disponible entre las curvas, la terraza y la carretera.',
+  '',
   '### La bolera y El Barko',
   '',
   '- **Un camino, dos destinos.** '+source('kristal-web')+' y '+source('barko-frares')+' indican Carrer dels Frares. La '+source('kristal-aerea')+' y las vistas 847 a 852 sitúan el camino de setos entre las tres palmeras y la terraza. El portón de chapa al fondo y las plazas de la carretera sirven de referencia para separar la entrada de servicio de la peatonal.',

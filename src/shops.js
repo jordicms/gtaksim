@@ -51,6 +51,15 @@ export function retailBlocks(map,solid,labels=[]){
      if(style.id==='caravanas-tauro')face.way=224867479
      if(style.id==='mas-dels-frares'||style.id==='gorilla-box-benicassim')face.way=586081270
    }
+   if(style.id==='benikarts'){
+     face.curb=0
+     if(!corner)face.way=23972583
+     if(bi===3695){
+       const key=i===5?'karts-cafe':i===1?'karts-taller':i===2?'karts-bar':'karts-ojo'
+       face.gallery=[artwork.indexOf(key)]
+       face.galleryDepth=.058
+     }
+   }
    if(style.id==='kristal-bolera'||style.id==='el-barko'){
      // The path to both doors starts on Frares, across the terrace.
      face.curb=0
@@ -173,7 +182,15 @@ export function retailBlocks(map,solid,labels=[]){
      if(hi-start<=.15)return
      attach([bi,i,side,start,hi,reach],{...style,panel,elevation:artwork.indexOf(panel),tables:undefined},true)
    }
-   if(row.id==='kristal-bolera'){
+   if(row.id==='benikarts'){
+     wing(3694,1,'karts-caseta')
+     wing(3694,0,'karts-servicio')
+     wing(3694,2,'karts-servicio')
+     wing(3695,1,'karts-motor')
+     wing(3695,2,'karts-puertas')
+     wing(3695,4,'karts-grada')
+     wing(3696,0,'karts-cierre')
+   }else if(row.id==='kristal-bolera'){
      wing(16851,1,'kristal-torre')
      wing(16851,2,'kristal-banco')
      wing(16851,3,'kristal-torre')

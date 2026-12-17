@@ -80,6 +80,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-frares) | 22 | 216 | 6 | 2 |
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
+| [Carrerassa del Mas dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrerassa-del-mas-dels-frares) | 2 | 19 | 1 | 1 |
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 5 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |

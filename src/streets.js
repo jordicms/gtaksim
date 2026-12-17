@@ -72,7 +72,7 @@ export function streetIndex(roads){
    const gual=r.id===24020175||r.id===24020118
    // Extend the frontages along Évian and the block between the
    // bicycle shop, the dry cleaner and the spa. Leave the path free.
-   const main=streetType(r)||(gual||byTorres(r)||byNaves(r)||r.id===24018662?'lane':undefined),kind=main||secondary(r)
+   const main=streetType(r)||(gual||byTorres(r)||byNaves(r)||r.id===24018662||r.id===23972583?'lane':undefined),kind=main||secondary(r)
    if(!kind)continue
    for(let i=1;i<r.p.length;i++){
      const a=r.p[i-1],b=r.p[i]

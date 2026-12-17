@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
+import {kartView} from './kartView.js'
 import {ocioView} from './ocioView.js'
 import {navesView} from './navesView.js'
 import {torresView} from './torresView.js'
@@ -118,7 +119,7 @@ function brick(){
    }
  })
 }
-export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint}){
+export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint,asphalt}){
  const batch=new Batch(scene,112),rng=random(5198),stamp=contactPatch()
  const iron='#263636',white='#fffae8',bronze='#776956'
  const pt=(x,z,v=0)=>[x,height(x,z)+v,z]
@@ -187,6 +188,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  desertDetails({batch,plants,height,stamp,paving,strip})
  caminsDetails({batch,plants,height,stamp,palm,letters})
+ if(plan.kart)kartView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint,asphalt},plan.kart)
  if(plan.ocio)ocioView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.ocio.items)
  if(plan.naves)navesView({batch,scene,props,plants,height,stamp,paving,strip,lights,palm,paint},plan.naves.items)
  if(plan.torres)torresView({batch,scene,props,plants,height,stamp,paving,strip,lights,paint},plan.torres.items)

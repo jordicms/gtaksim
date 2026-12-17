@@ -14,32 +14,32 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**540 fachadas dibujadas a medida** de 548 locales con pared. Quedan 8 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**541 fachadas dibujadas a medida** de 548 locales con pared. Quedan 7 con escaparate genérico. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Passeig | 2 | 0 | 2 | 0 |
+| Carretera N-340 | 2 | 1 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
-| Carretera N-340 | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
+| Passeig | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Resto del mapa | 457 | 455 | 0 | 2 |
-| **Total del mapa** | 550 | 540 | 8 | 2 |
+| **Total del mapa** | 550 | 541 | 7 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de fachadas pendientes</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
-| Passeig | 2 | 0 | 2 | 0 |
+| Carretera N-340 | 2 | 1 | 1 | 0 |
 | CV-147 | 1 | 0 | 1 | 0 |
 | Camí de les Palmes | 1 | 0 | 1 | 0 |
-| Carretera N-340 | 1 | 0 | 1 | 0 |
 | Desert de les Palmes | 1 | 0 | 1 | 0 |
+| Passeig | 1 | 0 | 1 | 0 |
 | Riu Ebre | 1 | 0 | 1 | 0 |
 | la Costa de les Perdius | 1 | 0 | 1 | 0 |
 | Sant Tomàs | 85 | 85 | 0 | 0 |
@@ -119,6 +119,12 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sigalero | 1 | 1 | 0 | 0 |
 
 </details>
+
+### Benikarts y la carrerassa
+
+- **De la carretera a la escalera.** Tanto la ficha de [Benikarts](https://benikarts.com/circuit) como [Turismo de Benicàssim](https://turismo.benicassim.es/lugar/karting-benikarts/) indican el km 987 de la N-340. La llegada en coche utiliza la carrerassa. En las vistas 861 a 867 la escalera queda entre dos palmeras frente a la puerta de la cafetería. El antiguo acceso del menú llevaba al lateral del edificio.
+- **Un edificio, tres alturas de observación.** En las vistas 868 a 873 aparecen el arco negro, la caseta blanca, los toldos del taller, el casco pintado y la entrada a boxes. Las fotografías del bar y de la pista permiten distinguir la terraza alta con toldo azul, la bancada blanca y los karts bajo la marquesina amarilla. La [vista aérea](https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=20&basemap=satellite) sirve para encajar la azotea a cuadros y el cambio de dirección de la escalera. Las vistas 880 a 885 permiten distinguir los olivos, la cuneta, las plazas con neumáticos a media altura, los barrotes de la planta alta y la caseta. Los bancales se inspiran en la [vista de conjunto de la carrerassa](https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=18&basemap=satellite). Peldaños, muebles y distribución interior del patio son aproximaciones.
+- **La pista.** Las vistas 870 a 879 muestran los pianos rojiblancos, las barreras azules y amarillas, la pantalla, las torres de luz y el reverso de las letras elevadas. La línea de OpenStreetMap se ha redondeado y ensanchado a unos 8 m. La vuelta del juego mide unos 795 m. La ficha de Benikarts anuncia 940 m. El juego conserva el espacio disponible entre las curvas, la terraza y la carretera.
 
 ### La bolera y El Barko
 
@@ -344,9 +350,9 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Referencia | Criterio | Locales |
 |---|---|---:|
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 54 |
-| OSM | Punto o contorno de OpenStreetMap. | 12 |
+| OSM | Punto o contorno de OpenStreetMap. | 11 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 483 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 484 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1219,6 +1225,31 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [858 · Frares hacia la playa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0435343,0.0579054&heading=174&fov=90&pitch=3) | noviembre de 2024 | El porche cubre el garaje. Una torre con franjas verticales se levanta detrás de la última casa. |
 | [859 · El seto de la última casa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0434649,0.0579831&heading=174&fov=75&pitch=3) | noviembre de 2024 | Cinco huecos curvos en el murete claro, seto oscuro, acceso blanco y una larga tapia opaca. |
 | [860 · La cochera verde](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0434649,0.0579831&heading=219&fov=75&pitch=6) | noviembre de 2024 | La doble hoja verde da paso a un porche entre pilares de ladrillo. Tejas oscuras y persianas de librillo. |
+| [861 · Entrada de Benikarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=15&fov=83&pitch=3) | noviembre de 2024 | Dos palmeras altas, escalera entre muros blancos, puerta con arco negro recto y rótulo rojo de Café-Bar en el piso superior. |
+| [862 · Acceso lateral de Benikarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=54&fov=83&pitch=4) | noviembre de 2024 | Dos portones de barrotes negros, suelo verde y una pérgola con parras. Sobre la azotea se ve el reverso de las letras. |
+| [863 · La caseta junto al circuito](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=93&fov=83) | noviembre de 2024 | Caseta de listones, cierre blanco de malla, neumáticos de dos colores y valla de la pista. |
+| [864 · El aparcamiento hacia la N-340](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=122&fov=71&pitch=-1) | noviembre de 2024 | Plazas oblicuas, postes de luz y árboles podados a lo largo de la valla de malla. |
+| [865 · El olivo del aparcamiento](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=317&fov=83&pitch=3) | noviembre de 2024 | Un olivo con tronco nudoso entre las plazas blancas. Caseta de servicio con zócalo oscuro y dos huecos negros. |
+| [866 · El café de Benikarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=64&fov=76&pitch=3) | noviembre de 2024 | Ventanas de distintos tamaños con rejas. Entrada señalizada con letras negras y plaza azul junto al aire acondicionado. |
+| [867 · Escalera de Benikarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=80&fov=76&pitch=1) | noviembre de 2024 | Peldaños de baldosa y muros inclinados. Dos palmeras en alcorques blancos a ambos lados de la entrada. |
+| [868 · El paso de boxes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=30&fov=76&pitch=1) | noviembre de 2024 | La franja roja dobla la esquina entre pilas de neumáticos amarillos y azules. Tejadillo azul en el lateral blanco. |
+| [869 · Las plazas del lado norte](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=330&fov=75&pitch=-1) | noviembre de 2024 | Plazas en espiga, troncos podados y neumáticos junto a la malla. Al fondo se ve la cubierta curva del cobertizo. |
+| [870 · Los pianos del karting](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=25&fov=75) | noviembre de 2024 | Bandas blancas y rojas en las curvas, isletas de césped, neumáticos alternos y torre de focos de celosía. |
+| [871 · La pantalla de Benikarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=75&fov=75) | noviembre de 2024 | Poste del marcador en mitad de la curva. Grupos de neumáticos y banderas frente a la recta. |
+| [872 · La salida de boxes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=102&fov=75) | noviembre de 2024 | Dos bandas rojas bajo una marquesina a dos aguas. Mural de motor y escalera exterior del bar. |
+| [873 · El taller del circuito](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=105&fov=29&pitch=1) | noviembre de 2024 | Tejadillos azules, persianas blancas y dibujo de un casco y un kart en la puerta. Ventanas enrejadas en el piso de arriba. |
+| [874 · Las banderas de la recta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=71&fov=29&pitch=1) | noviembre de 2024 | Portería estrecha y bandera de cuadros junto a la torre de focos. Pantalla de tiempos negra sobre un pie. |
+| [875 · El karting desde el sur](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=3&fov=75&pitch=3) | noviembre de 2024 | Dos palmeras, copas podadas, mesas junto a la valla y cartel elevado de dos líneas. |
+| [876 · GoKarts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=16&fov=25&pitch=5) | noviembre de 2024 | Letras amarillas sobre Karting Benikarts en rojo. Bastidor blanco con cinco montantes, visible por las dos caras. |
+| [877 · La terraza baja del karting](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=15&fov=25&pitch=-5) | noviembre de 2024 | Sillas claras, troncos podados, neumáticos amarillos y azules, rejas negras y caseta de madera. |
+| [878 · La curva junto a boxes](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=34&fov=25&pitch=-5) | noviembre de 2024 | Pilas de neumáticos en el interior del giro, pianos de franjas claras y rojas y carteles de colores al fondo de la pista. |
+| [879 · El lazo corto](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=64&fov=75&pitch=1) | noviembre de 2024 | Dos giros a distinto radio envuelven una isla de césped. Las torres de luz quedan en el interior. |
+| [880 · El ensanche de la carrerassa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=212&fov=87&pitch=1) | noviembre de 2024 | Olivos dispersos, ribazo de piedras sueltas y postes de madera antes de la rotonda. |
+| [881 · La malla y los neumáticos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=143&fov=87&pitch=1) | noviembre de 2024 | Plazas dibujadas a escuadra, ruedas semienterradas junto a la malla, arbolado podado y cipreses al fondo. |
+| [882 · Frente a la pista](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=236&fov=80) | noviembre de 2024 | Talud bajo con hierba seca y caminos de tierra que atraviesan los bancales. |
+| [883 · Camino al Tossalet](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=302&fov=80&pitch=1) | noviembre de 2024 | Cuneta de tierra y palmito bajo los postes del lado de la montaña. La hilera de plazas sigue la valla. |
+| [884 · Las ruedas del lazo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=1&fov=80&pitch=1) | noviembre de 2024 | Neumáticos amarillos y azules semienterrados. Detrás se ven los negros, la curva y el cobertizo de cubierta redonda. |
+| [885 · El piso del Café-Bar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=68&fov=60&pitch=4) | noviembre de 2024 | Cuatro huecos con rejas. El más ancho queda junto a las letras rojas. En la planta baja hay una máquina de aire y tres pequeñas rejillas. |
 
 ## Comer
 
@@ -1611,7 +1642,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [BBVA](https://jordicms.github.io/gtaksim/index.html?vista=local-bbva) | Banco | Sant Tomàs, 115 | Revisada | [Turismo](https://turismo.benicassim.es/servicios/servicios-esenciales/bancos/) · [Vista 303](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.056213,0.0655831&heading=314&fov=85) · [Ubicación](https://www.google.com/maps/search/?api=1&query=BBVA%20Sant%20Tom%C3%A0s%20115%20Benic%C3%A0ssim) |
 | [Benicas Asesores](https://jordicms.github.io/gtaksim/index.html?vista=local-benicas-asesores) | Oficina | Metge Segarra, 1 | Portal | [Comercio](https://comercio.benicassim.es/item/asesoria-benicas/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Benicas%20Asesores%20Benic%C3%A0ssim) · [Vista 106](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0558302,0.0641743&heading=232&fov=90) |
 | [Benicàssim Consultors Assessoria](https://jordicms.github.io/gtaksim/index.html?vista=local-benicassim-consultors) | Oficina | Sant Tomàs, 117 · esquina Santa Àgueda | Revisada | [Comercio](https://comercio.benicassim.es/item/benicassim-gestio-assessoria/) · [Vista 301](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0562719,0.065691&heading=335&fov=90) · [Vista 336](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.05632,0.0659561&heading=270&fov=87) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Benic%C3%A0ssim%20Consultors%20Assessoria%20Santa%20%C3%80gueda%20Benic%C3%A0ssim) |
-| [Benikarts](https://jordicms.github.io/gtaksim/index.html?vista=local-benikarts) | Ocio | Passeig | OSM | [OSM](https://www.openstreetmap.org/way/26183202) |
+| [Benikarts](https://jordicms.github.io/gtaksim/index.html?vista=local-benikarts) | Ocio | Carretera N-340, km 987 | Revisada | [OSM](https://www.openstreetmap.org/way/26183202) · [Benikarts](https://benikarts.com/circuit) · [Turismo de Benicàssim](https://turismo.benicassim.es/lugar/karting-benikarts/) · [vista aérea](https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=20&basemap=satellite) · [Vista 861](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=15&fov=83&pitch=3) · [Vista 862](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=54&fov=83&pitch=4) · [Vista 863](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=93&fov=83) · [Vista 864](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=122&fov=71&pitch=-1) · [Vista 865](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0506283,0.0528498&heading=317&fov=83&pitch=3) · [Vista 866](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=64&fov=76&pitch=3) · [Vista 867](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=80&fov=76&pitch=1) · [Vista 868](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=30&fov=76&pitch=1) · [Vista 869](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=330&fov=75&pitch=-1) · [Vista 870](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=25&fov=75) · [Vista 871](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=75&fov=75) · [Vista 872](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=102&fov=75) · [Vista 873](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=105&fov=29&pitch=1) · [Vista 874](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=71&fov=29&pitch=1) · [Vista 875](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=3&fov=75&pitch=3) · [Vista 876](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=16&fov=25&pitch=5) · [Vista 877](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=15&fov=25&pitch=-5) · [Vista 878](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=34&fov=25&pitch=-5) · [Vista 879](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=64&fov=75&pitch=1) · [vista de conjunto de la carrerassa](https://www.google.com/maps/@?api=1&map_action=map&center=40.0508237,0.053015&zoom=18&basemap=satellite) · [Vista 880](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=212&fov=87&pitch=1) · [Vista 881](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0503851,0.0530142&heading=143&fov=87&pitch=1) · [Vista 882](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=236&fov=80) · [Vista 883](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=302&fov=80&pitch=1) · [Vista 884](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0510238,0.0523827&heading=1&fov=80&pitch=1) · [Vista 885](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.050833,0.052627&heading=68&fov=60&pitch=4) |
 | [Benilex Abogados](https://jordicms.github.io/gtaksim/index.html?vista=local-benilex) | Oficina | Secretari Chornet, 2 | Revisada | [Comercio](https://comercio.benicassim.es/item/benilex/) · [Vista 488](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540405,0.0623961&heading=234&fov=90&pitch=-5) · [Vista 489](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0540405,0.0623961&heading=347.19&fov=90&pitch=3.8) |
 | [Benivet Clínica Veterinaria](https://jordicms.github.io/gtaksim/index.html?vista=local-benivet) | Clínica veterinaria | Albéniz, 3 | Revisada | [Comercio](https://comercio.benicassim.es/item/benivet-clinica-veterinaria/) · [Vista 536](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522637,0.0597028&heading=327&fov=75&pitch=-1.55) · [Vista 537](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522637,0.0597028&heading=41.77&fov=75&pitch=-4.48) · [Vista 538](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0522637,0.0597028&heading=85.59&fov=75&pitch=-6.02) |
 | [Biblioteca del Mar Heliòpolis](https://jordicms.github.io/gtaksim/index.html?vista=local-biblioteca-del-mar-heliopolis) | Servicios | Av. Ferrandis Salvador, frente al carrer de Xert | OSM | [OSM](https://www.openstreetmap.org/node/1631676095) · [Vista 117](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0278052,0.0443781&heading=105&fov=78) · [Cultura](https://cultura.benicassim.es/espacio/heliopolis/) · [Turismo](https://turismo.benicassim.es/playas/playa-heliopolis/) |

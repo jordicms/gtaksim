@@ -1,3 +1,4 @@
+import {kartPlan} from './kart.js'
 import {ocioPlan} from './ocio.js'
 import {navesPlan} from './naves.js'
 import {torresPlan} from './torres.js'
@@ -326,5 +327,5 @@ export function townPlan(map,obstacles,parked){
      if(kind==='bayer')for(let t=2.8;t<l-.9;t+=3.68)add('post',t,.22,.11)
    }
  }
- return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
+ return {fixtures,streets,naves:navesPlan(map,obstacles,parked),ocio:ocioPlan(map,obstacles,parked),kart:kartPlan(map,obstacles,parked),torres:torresPlan(map,obstacles,parked),gual:gualPlan(map,obstacles,parked),aquatic:aquaticPlan(map,obstacles,parked),clot:clotPlan(map,obstacles),estacio:estacioPlan(map,obstacles),salines:salinesPlan(map,obstacles)}
 }

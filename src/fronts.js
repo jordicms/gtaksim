@@ -22,7 +22,8 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
    const {p}=b,[x,z]=p[0]
    // Include the end of Frares between the chalets and the seafront.
    const frares=x> -410&&x< -109&&z>1000&&z<1090
-   if(!frares&&(x< -1620||x> -600||z< -1160||z>452)||special(b)||civicBlock(b)||suspended(b)||openCourt(b))continue
+   const kart=x> -1244&&x< -1212&&z>805&&z<828
+   if(!kart&&!frares&&(x< -1620||x> -600||z< -1160||z>452)||special(b)||civicBlock(b)||suspended(b)||openCourt(b))continue
    const edges={}
    for(let i=0;i<p.length;i++){
      const a=p[i],end=p[(i+1)%p.length],length=dist(a,end)
@@ -31,7 +32,7 @@ export function frontages(map,solid=buildingIndex(map.buildings),labels=[]){
      const dx=(end[0]-a[0])/length,dz=(end[1]-a[1])/length
      let best=14.5,match,blockedSide=0
      for(const q of nearby(mx,mz)){
-       if(frares?q.id!==24018662:!q.main&&!inTown(mx,mz))continue
+       if(kart?q.id!==23972583:frares?q.id!==24018662:!q.main&&!inTown(mx,mz))continue
        const [u,v]=q.a,[w,t]=q.b
        if(mx<Math.min(u,w)-best||mx>Math.max(u,w)+best||mz<Math.min(v,t)-best||mz>Math.max(v,t)+best)continue
        if(Math.abs((w-u)*dx+(t-v)*dz)<.8*q.l)continue

@@ -89,7 +89,7 @@ export function survey(map){
    const mat=inland.summer?.pavement(px,z)
    if(mat)return mat
    if(inPromenade(px,z))return promenade([px,z])
-   const deck=inland.school?.pavement(px,z)
+   const deck=inland.town?.kart?.pavement(px,z)||inland.school?.pavement(px,z)
    if(deck)return deck
    if(inTerrers(px,z))return terrers.paved(px,z)
    if(z>890&&z<2120&&px>-220&&px<0&&(z>hi||px>-98))return terrers.deck(px,z)

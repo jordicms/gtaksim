@@ -4,6 +4,32 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ kart:{title:"Benikarts",views:[
+  ["hacia-el-karting","A la izquierda, la linde de piedra y los olivos. A la derecha, el arranque de las plazas en espiga."],
+  ["el-rotulo-de-go-karts","Las letras caladas sobre cinco montantes se leen desde el lado de la carretera."],
+  ["la-caseta-de-listones","Los dos portones enrejados se abren a la terraza baja y al puesto de madera."],
+  ["el-cafe-entre-palmeras","La caseta con su zócalo oscuro adelanta la línea del edificio del bar."],
+  ["local-benikarts","La llegada a pie queda frente a la escalera entre las dos palmeras."],
+  ["la-escalera-del-karting","Los peldaños de terracota giran a la derecha tras la puerta de barrotes."],
+  ["bajo-las-letras","El solado a cuadros y las letras vistas por detrás desde la azotea."],
+  ["el-tren-del-mirador","El tren y las primeras mesas de la terraza, a la altura de las ventanas."],
+  ["la-grada-azul","Las dos sillas de cada mesa dejan un pasillo frente al mostrador."],
+  ["tras-la-barandilla","Los huecos en la barandilla dejan ver la recta y las banderas."],
+  ["los-karts-en-boxes","Dos filas de karts bajo la cubierta amarilla."],
+  ["la-banda-roja","La franja roja dobla la esquina entre los vestuarios y el circuito."],
+  ["el-casco-del-taller","Dos viseras azules, una bandera de cuadros y un casco pintado sobre las persianas."],
+  ["el-poste-de-tiempos","El panel de tiempos junto a la curva al final de boxes."],
+  ["la-parrilla-de-salida","Las marcas de salida se alternan hasta la línea a cuadros."],
+  ["los-pianos-del-norte","Pianos blancos y rojos en la curva cerrada del extremo norte."],
+  ["banderas-de-benikarts","Las banderas y la silueta de las torres de luz al fondo."],
+  ["la-curva-de-frares","Las torres de celosía y los neumáticos siguen la curva exterior frente al café."],
+  ["las-ruedas-junto-al-camino","Las ruedas quedan medio enterradas junto a la malla, al lado de las plazas."],
+  ["los-focos-del-karting","Los proyectores se encienden sobre la recta cuando cae el sol."],
+  ["local-benikarts","La planta del café conserva en Eco el color de las letras y las rejas de las ventanas.",true],
+  ["tras-la-barandilla","El toldo de la terraza y las sillas vistas desde el extremo de la barandilla en Eco.",true],
+  ["los-karts-en-boxes","Los asientos, las ruedas y los volantes de los karts en Eco.",true],
+  ["la-curva-de-frares","Los pianos, las pilas de neumáticos y el letrero del circuito en Eco.",true]
+ ]},
  ocio:{title:"Frares, Kristal y El Barko",views:[
   ["el-bolo-y-la-bola","El bolo amarillo y la bola roja señalan la entrada de servicio."],
   ["kristal-desde-frares","La calzada y las plazas dejan libre el acceso entre los dos setos."],
