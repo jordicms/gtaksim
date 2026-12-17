@@ -111,7 +111,7 @@ node scripts/graphics/comparison.mjs "$BRISA_CAPTURAS/vistas.json"
 BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --candidate --city --pixels --actual "$BRISA_CAPTURAS/actual.json"
 ```
 
-`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas de nueve escenas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
+`--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
 
 `--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva de la copia de revisión contra la ciudad. `Brisa-Comparativa.html` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar este visor junto a `Brisa-Candidata.html` para poder saltar de una vista a la partida.
 

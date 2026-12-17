@@ -72,11 +72,12 @@ if(process.argv.includes('--city')){
  pictures.push('botavara','torreon','marquesina','biblioteca-porche','cuando-abre-la-terraza',
    'nueve-portales-de-abril','balaustres-de-fleming','los-setos-del-palmeral',
    'la-verja-de-ribalta','las-casas-de-cremaller','los-olivos-de-cremaller')
- // These stops belong to the portones revision. Older city builds still
- // run the same performance circuit without inventing any coordinates.
- for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina']){
+ // Only use camera poses supplied by the city under review.
+ for(const id of ['los-arcos-de-turina','palmeras-de-machado','dos-rampas','desde-el-olivo','las-cumbreras-de-turina',
+   'las-tejas-de-vicent','diecisiete-azoteas','cuatro-aguas-en-fleming']){
    if(trips.some(t=>t.id===id))pictures.push(id)
  }
+ if(pictures.includes('las-tejas-de-vicent'))scenes.push('las-tejas-de-vicent')
 }
 const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40
 const laps=quick?1:paired&&!process.argv.includes('--soak')?2:3
