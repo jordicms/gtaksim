@@ -3,6 +3,8 @@ import {readFileSync as read} from 'node:fs'
 import {Scene} from 'three'
 import {trips,jump} from '../src/trips.js'
 let ctx=new Proxy({createImageData:(x,y)=>({data:new Uint8ClampedArray(x*y*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>ctx,createRadialGradient:()=>ctx},{get:(o,k)=>o[k]||(()=>{})})
+// Only the atlas layout needs an advance. No glyphs or pixels are measured here.
+ctx.measureText=text=>({width:String(text).length*8})
 globalThis.document={createElement:()=>({getContext:()=>ctx})}
 const [models,game,world]=await Promise.all(['litoral','sim','world'].map(k=>import(process.cwd()+'/src/'+k+'.js')))
 const map=JSON.parse(read('data/benicassim.json'))
