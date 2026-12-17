@@ -1,0 +1,226 @@
+{
+  "reference": "ddf7bb4b7b330169629b1189f6d8d3871fae586d",
+  "from": "9c2e3c6f5f76e56ea4448295fc16b5ac07a56cad",
+  "to": "c5d027160878d2364be62bb719d272a2a0e60ba5",
+  "poses": 56,
+  "stable": 47,
+  "equalInStable": 47,
+  "pendingBefore": 8,
+  "pendingAfter": 0,
+  "rows": [
+    {
+      "mode": "Alta",
+      "id": "botavara",
+      "before": {
+        "layers": 2,
+        "instances": {
+          "plant.hedge": 3,
+          "tree.pine": 12,
+          "tree.cypress": 2,
+          "tree.olive": 2,
+          "street.bench": 6,
+          "tree.palm": 294
+        },
+        "calls": 287,
+        "triangles": 1112650,
+        "sha256": "e5274544d5f2e2c5858283b68bf706d3546708ff33358273280895ca6a80c86e"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {
+          "plant.hedge": 3,
+          "tree.pine": 12,
+          "tree.cypress": 2,
+          "tree.olive": 2,
+          "street.bench": 4,
+          "tree.palm": 294
+        },
+        "calls": 287,
+        "triangles": 1104906,
+        "sha256": "d548142de29f69d11312d3b1e5a439dbb1465ef636bbfa2e7f003c7e7a9adcb1"
+      }
+    },
+    {
+      "mode": "Alta",
+      "id": "torreon",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 4,
+          "tree.palm": 252,
+          "tree.pine": 12
+        },
+        "calls": 272,
+        "triangles": 1670005,
+        "sha256": "cce79b817315da0a875980567fae3260902d3ba5bd59e0cff6a0e476de5ec3da"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {
+          "street.bench": 3,
+          "tree.palm": 252,
+          "tree.pine": 12
+        },
+        "calls": 272,
+        "triangles": 1666133,
+        "sha256": "d70464dacbc8f74a312c44971f19fbdf263d5d3aefe17e4ec099ae1c756847a9"
+      }
+    },
+    {
+      "mode": "Alta",
+      "id": "marquesina",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 1,
+          "street.bin": 1,
+          "tree.palm": 126,
+          "tree.pine": 2
+        },
+        "calls": 756,
+        "triangles": 1399657,
+        "sha256": "b42b825fb31114c2b063ecc22ccaa398b330ce61977372b01771c5592f44d3b7"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {
+          "street.bin": 1,
+          "tree.palm": 126,
+          "tree.pine": 2
+        },
+        "calls": 752,
+        "triangles": 1395785,
+        "sha256": "ae7aa7a8216fec94f47ef1e9c72bfaeba21f6e46afabf835acf1875706439dcd"
+      }
+    },
+    {
+      "mode": "Alta",
+      "id": "biblioteca-porche",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 2,
+          "tree.palm": 672,
+          "tree.pine": 2
+        },
+        "calls": 462,
+        "triangles": 1582311,
+        "sha256": "b18a4751687f1f6ccf76f3191d5da4cd0f6ac260653da4d3b85409423d2b05e0"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {
+          "street.bench": 2,
+          "tree.palm": 672,
+          "tree.pine": 2
+        },
+        "calls": 460,
+        "triangles": 1579951,
+        "sha256": "858613928152b48302ffac32d292f5205878556b61fb0cb6d156036657d5b63c"
+      }
+    },
+    {
+      "mode": "Eco",
+      "id": "centro",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 1
+        },
+        "calls": 375,
+        "triangles": 1086397,
+        "sha256": "ed8ceff06b31c19fa00652597ed45930f9ab993bb6508938bd26a273d8eda349"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {},
+        "calls": 373,
+        "triangles": 1086013,
+        "sha256": "ed8ceff06b31c19fa00652597ed45930f9ab993bb6508938bd26a273d8eda349"
+      }
+    },
+    {
+      "mode": "Eco",
+      "id": "centro-noche",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 1
+        },
+        "calls": 381,
+        "triangles": 1081817,
+        "sha256": "441fd86fe348d950fe7766e9bcc3335a99eaa1f0866d327703302f53107c3274"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {},
+        "calls": 379,
+        "triangles": 1081433,
+        "sha256": "441fd86fe348d950fe7766e9bcc3335a99eaa1f0866d327703302f53107c3274"
+      }
+    },
+    {
+      "mode": "Eco",
+      "id": "botavara",
+      "before": {
+        "layers": 1,
+        "instances": {
+          "street.bench": 1,
+          "tree.palm": 147
+        },
+        "calls": 111,
+        "triangles": 598171,
+        "sha256": "194a214eabd476bce7e4c1a58099ac078ae2c1e11e9ea36a3637bb76db2dd91f"
+      },
+      "after": {
+        "layers": 0,
+        "instances": {
+          "tree.palm": 147
+        },
+        "calls": 109,
+        "triangles": 597787,
+        "sha256": "18501f8352879d2edcc776f02e6e9f6b1d4fe7b6d6c91b0145229f14590f63f2"
+      }
+    }
+  ],
+  "flights": [
+    {
+      "mode": "Alta",
+      "baseFirst": [
+        816,
+        1899549
+      ],
+      "first": [
+        816,
+        1899549
+      ],
+      "baseSecond": [
+        816,
+        1899549
+      ],
+      "second": [
+        816,
+        1899549
+      ]
+    },
+    {
+      "mode": "Eco",
+      "baseFirst": [
+        535,
+        996174
+      ],
+      "first": [
+        535,
+        996174
+      ],
+      "baseSecond": [
+        534,
+        994768
+      ],
+      "second": [
+        534,
+        994768
+      ]
+    }
+  ]
+}

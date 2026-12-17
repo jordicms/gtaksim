@@ -1,6 +1,15 @@
 # Brisa · Evolución gráfica
 
-Trabajo local desde `main@eba9f1c` en la rama `mejora/arquitectura-grafica`. Este trabajo no se publica ni se integra en main automáticamente. Véase [arquitectura, acoplamientos y protocolo](GRAPHICS_ARCHITECTURE.md).
+La versión para probar está en `prueba/brisa-candidata`. Combina la [ciudad de las 798 cubiertas](docs/graphics/city-base.json) de `main@ddf7bb4` con el trabajo de `mejora/arquitectura-grafica`. Solo se ha integrado en esa rama de prueba. Se mantiene la edición normal de Brisa. La integración definitiva requiere aprobación.
+
+## Probar la candidata
+
+- En la carpeta de la revisión, abre `Brisa-Comparativa.html`. Hay 28 vistas en Alta y las mismas 28 en Eco. Arrastra la separación, elige Antes o Después y usa **Jugar esta vista**. En vuelo el enlace lleva al aeroclub. El visor usa capturas del motor con cámara y hora fijas.
+- Abre `Brisa-Candidata.html` para jugar sin red. Pulsa **Y** durante la partida o usa **Pausa → Ajustes → Gráficos** para recuperar el dibujo anterior. Cambia la calidad de forma independiente. La hora y el tráfico siguen avanzando durante la partida.
+- Desde el código, ejecuta `npm run candidata` y `npm run candidata:web`. Prueba [Els Terrers](http://127.0.0.1:5239/?vista=botavara) a pie, [Heliòpolis](http://127.0.0.1:5239/?vista=heliopolis) en coche y [las tejas de Vicent](http://127.0.0.1:5239/?vista=las-tejas-de-vicent) desde arriba. En [el Desert](http://127.0.0.1:5239/?vista=horquilla) conviene comparar los pinos y el arcén.
+- La exposición de vehículos, terraza y playa y los cuatro perfiles de prueba siguen en `Brisa-Graphics.html`, que se genera con `npm run graphics`. Los vehículos de exposición siguen separados de los mandos y las físicas del juego. La sección 18 contiene la selección de los 25 diseños. Las secciones 20 y siguientes recogen la integración y los resultados de esta revisión.
+
+La [arquitectura y el protocolo de medición](GRAPHICS_ARCHITECTURE.md) detallan cómo reproducir la comparación. Las secciones iniciales conservan los resultados históricos desde `main@eba9f1c`.
 
 ## 1 · Referencia inicial
 
@@ -88,7 +97,7 @@ Las versiones low-poly de los diez coches conservan la batalla del semirrealista
 
 El lote de 50 derivados ocupa 3 763 716 bytes, 2 075 025 al comprimir cada GLB con gzip a nivel 9. Se guardó la [comparación completa](docs/graphics/import.json). Las 440 779 caras siguen teniendo área, se conserva la posición de cada buje y la geometría compactada de un ejemplar de cada semirrealista solicita 96 llamadas de color. En low-poly son 86. La prueba valida cada derivado con el decodificador de Three sin necesitar el ZIP.
 
-Se probaron visualmente seis recetas nuevas y el viento de las palmeras tanto en web como sin conexión. El pino y el olivo combinan curvas de v2 con ramillas propias y consumen 2900 y 3420 triángulos. El ciprés usa 2078, el arbusto con hierba 2088, el seto 884 y la muestra de hierba 1539. Los lotes de setos de Ferrandis provocaban 175 sustituciones en el primer encuadre de Alto a 1280 × 720. Con un máximo de 13 m, 66 píxeles y margen de sombra de 8 m bajaron a 17. Esta cifra cuenta instancias, no dibujos.
+Se probaron visualmente seis recetas nuevas y el viento de las palmeras tanto en web como sin conexión. Las primeras versiones del pino y el olivo combinaban curvas de v2 con ramillas propias y consumían 2900 y 3420 triángulos. El ciprés usa 2078, el arbusto con hierba 2088, el seto 884 y la muestra de hierba 1539. Los lotes de setos de Ferrandis provocaban 175 sustituciones en el primer encuadre de Alto a 1280 × 720. Con un máximo de 13 m, 66 píxeles y margen de sombra de 8 m bajaron a 17 instancias.
 
 ## 9 · Inspector de Benicàssim v2
 
@@ -183,7 +192,7 @@ En la tabla, cada par indica semirrealista y low-poly, en ese orden. Las llamada
 | Tumbona | 1200 / 368 | 1 / 1 | Adoptar | Los listones y las ruedas pequeñas definen el perfil cerca del agua. La versión ligera conserva la inclinación y permite filas largas. |
 | Sombrilla de playa | 948 / 88 | 2 / 2 | Adoptar | Conservar los flecos cerca y el cono ligero al fondo. Los 35 cm de mástil bajo la cota cero permiten hincarla en la arena. |
 | Palmera | 15692 / 1012 | 2 / 2 | Adaptar | Conservar el árbol entero v2 para la exposición. En la ciudad, mantener las veinte hojas orientadas por el mapa y usar el tronco y los foliolos plegados de Brisa. Descartar la copa low-poly sin retoques en primer plano. |
-| Pino | 13248 / 1705 | 2 / 2 | Adaptar | Aprovechar la curva del tronco y abrir la copa con ramillas recortadas. El prototipo de 2900 triángulos en la primera versión evita los penachos rígidos del modelo ligero y admite viento. |
+| Pino | 13248 / 1705 | 2 / 2 | Adaptar | Aprovechar la curva del tronco y abrir la copa con ramillas recortadas. La adaptación de 1798 triángulos conserva las puntas exteriores, las sombras y el viento. Eco mantiene el pino de la ciudad. |
 | Olivo | 14168 / 1658 | 2 / 2 | Adaptar | Conservar las ramas principales y usar hojas plateadas en el prototipo de 3420 triángulos. La copa compacta v2 oculta las bifurcaciones desde la calle. |
 | Naranjo | 8968 / 1220 | 3 / 3 | Adoptar | Los frutos identifican la especie en el primer plano. Reservar el modelo ligero para jardines lejanos. Encajar el disco de tierra en el alcorque al colocar ejemplares nuevos. |
 | Adelfa | 12202 / 1768 | 2 / 2 | Adaptar | Conservar la distribución de las 105 flores y reemplazar las formas macizas por ramilletes. La versión del café baja a 5466 triángulos por ejemplar. |
@@ -212,9 +221,74 @@ Se hicieron [44 salidas con teclado](docs/graphics/acceleration.json) en Chrome 
 
 Algunos ensayos que liberaban los modelos al acelerar necesitaron volver a enlazar hasta 29 programas en Heliòpolis al frenar. La variante elegida, `rapida` en los datos y `b11b1a0` en Git, preparó la transición antes de salir y conservó las piezas ya listas. Registró cuatro enlaces durante cada aceleración y máximos de 33,3 y 33,4 ms en esas dos salidas. Se mantuvieron las palmeras y sus sombras. Es una decisión para reducir trabajo repetido, pendiente de contraste en la versión completa de la ciudad.
 
+## 20 · Integración aislada de la ciudad y revisión visual
+
+Se mantuvo la rama de desarrollo y se creó la copia de prueba `prueba/brisa-candidata`. El primer cruce con los jardines de `2aff77e` conservó íntegro `scripts/medir.mjs` del mapa, incluida la medición de jardines. El cambio en `src/stream.js` se limita al argumento de perfil opcional y a su selección. Las llamadas a `updateTrees` y `updateFences` y el control de lotes vacíos se conservan. Se comprueba la permutación de las matrices y colores en el bosque mediante la API de la ciudad, que ahora usa `pairInstances`.
+
+En [la prueba con los 43 porches](docs/graphics/city-porches.json) de `9c1b218` pasaron 603 pruebas. Al obtener varias series de imágenes a la vez, una captura superó los 90 s en la parada 224 de Alta. Se repitió la ruta desde el principio de forma aislada y se verificó la secuencia completa de 287 destinos en Alta web y otros 287 en Eco sin conexión.
+
+Al parar en Heliòpolis se podían ver ramas superpuestas al cambiar de nivel. Se conservó la banda de distancia y se acotó el fundido de la vegetación a 125 ms. En [ocho encuadres por calidad](docs/graphics/city-foliage.json) se mantuvieron el tamaño, la cámara, la posición y la hora. En Heliòpolis, seis transiciones abiertas quedaron resueltas y se ahorraron 4032 triángulos en Alta. En la horquilla se evitaron 32 020 triángulos y diez llamadas de dibujo. Estas diferencias miden solo el ajuste del fundido sobre la misma ciudad.
+
+### Candidata `c5d0271` sobre el mapa `ddf7bb4`
+
+La combinación de prueba incorpora el relieve de 798 cubiertas y la cámara alta del mapa. El código de la cámara sigue en `src/render.js`. Las muestras usan el valor de inclinación de cada destino. Se incluyeron las tejas de Vicent, diecisiete azoteas del 25 d’Abril y una casa a cuatro aguas de Fleming.
+
+En `9c2e3c6` se veían puntos entre los listones del banco de la derecha en Els Terrers en Eco. La mezcla de los dos modelos se quedaba fija al parar. Una prueba unitaria reprodujo un 18,26 % de cobertura residual. Se aplicó la misma duración de fundido que en las ramas. En [la repetición de las 56 vistas](docs/graphics/city-furniture.json) las ocho mezclas abiertas en siete encuadres pasaron a cero. Las otras 47 imágenes terrestres coinciden byte a byte con la primera candidata. En las dos vistas de vuelo las cifras coinciden con la ciudad base de cada ejecución, aunque el conteo del vuelo en Eco varió una llamada entre ejecuciones.
+
+Se [comprobaron los 56 pares](docs/graphics/city-viewer.json) del [visor](docs/graphics/views/ciudad-visor.jpg) en Chrome sin red, incluidos sus recuentos, tamaños y enlaces. Se abrió la partida en el espigón desde el visor. Una primera apertura agotó el tiempo de espera y otra comprobación detectó que el archivo anterior seguía en disco mientras se generaba el nuevo. Se repitió la comprobación completa tras cerrar la generación.
+
+Los [112 fotogramas de control](docs/graphics/city-pixels.json) se capturaron en el propio motor. Cada pareja tiene la misma pose, matrices de cámara y proyección, hora y tamaño de dibujo. La versión original se reconstruyó y se verificó mediante el SHA-256 de su HTML autónomo. Los recuentos incluyen todas las pasadas del fotograma.
+
+| Vista | Calidad | Llamadas de dibujo | Triángulos | Cambio de triángulos |
+|---|---|---:|---:|---:|
+| Media de 28 vistas | Alta | 454 → 460 | 1 460 297 → 1 407 674 | −3,60 % |
+| Media de 28 vistas | Eco | 264 → 265 | 842 699 → 833 719 | −1,07 % |
+| Heliòpolis | Alta | 767 → 778 | 1 761 042 → 1 535 214 | −12,82 % |
+| Espigón de Els Terrers | Alta | 277 → 287 | 1 249 010 → 1 104 906 | −11,54 % |
+| Espigón de Els Terrers | Eco | 109 → 109 | 635 251 → 597 787 | −5,90 % |
+| Horquilla del Desert | Alta | 309 → 317 | 821 761 → 869 045 | +5,75 % |
+| Horquilla del Desert | Eco | 150 → 150 | 544 191 → 544 191 | 0 % |
+| Desde el olivo | Alta | 550 → 550 | 1 215 595 → 1 184 915 | −2,52 % |
+| Las tejas de Vicent | Alta | 398 → 402 | 1 165 413 → 1 128 189 | −3,19 % |
+| Las tejas de Vicent | Eco | 188 → 188 | 681 432 → 681 432 | 0 % |
+| Vuelo | Alta | 816 → 816 | 1 899 549 → 1 899 549 | 0 % |
+
+El pino cercano se redujo de 2900 a 1798 triángulos y el alcance máximo pasó de 46 a 34 m. En el Desert, el incremento de Alta se acepta para revisión visual de los pinos próximos. Eco conserva el dibujo anterior en esa ladera. En vuelo no hay sustituciones activas de primer plano. El conteo de triángulos por sí solo no mide la fluidez.
+
+El juego autónomo pasa de 15 992 659 a 16 098 649 bytes, y el HTML web de 8 297 168 a 8 403 158. La diferencia respecto a la ciudad limpia es de **105 990 bytes** por edición. De ellos, 594 corresponden a los puntos de extensión que permanecen en la compilación normal de esta rama. El paquete web normal preparado con `scripts/pages.mjs` contiene 454 archivos, entre ellos los 440 sectores verificados. Quedan fuera las copias de revisión, la colección de GLB, los originales de Blender, el ZIP y los generadores.
+
+### Regreso al dibujo de la ciudad
+
+Se pasó de propuesta a actual y de vuelta con la tecla Y mientras avanzaba el Levante, y desde el menú táctil del HTML sin conexión. Se cambió de calidad y se volvió a la de partida. Se comprobó que el banco recibe el acabado de los listones en WebGL, que el contador del juego tiene cero trabajos pendientes y que ningún GLB se solicita por red.
+
+En cada una de las dos comprobaciones de restauración coinciden las 56 parejas de matrices, poses, resoluciones, llamadas y triángulos. Las diferencias de color se calculan antes de convertir las capturas a WebP.
+
+| Edición frente a la ciudad limpia | Calidad | Imágenes RGB idénticas | Mayor error medio absoluto sobre 255 | Diferencia máxima de un canal |
+|---|---|---:|---:|---:|
+| [Normal](docs/graphics/city-normal.json) | Alta | 27 de 28 | 0,00008 | 1 |
+| Normal | Eco | 27 de 28 | 0,00227 | 2 |
+| [Candidata en Actual](docs/graphics/city-actual.json) | Alta | 0 de 28 | 0,00538 | 10 |
+| Candidata en Actual | Eco | 26 de 28 | 0,00019 | 1 |
+
+En la edición normal solo cambia el vuelo. En Actual la candidata conserva las extensiones del material compiladas e inactivas. Es una restitución visual muy próxima, con pequeñas diferencias numéricas. Para comparar píxeles con la referencia se conserva el HTML limpio.
+
+La [primera serie](docs/graphics/city-first-pass.json), anterior a la corrección del banco, sirvió para detectar variación de carga. La primera sesión de la ciudad original en Alta dio 44,55 FPS y la última 52,57 FPS en el mismo ordenador. Las medias de las versiones en aquella prueba fueron 48,23 y 51,16 FPS. Eco dio 59,93 en ambas. Esos datos se conservan aparte de las mediciones de la candidata corregida.
+
+## 21 · Comprobaciones de integración
+
+Las [comprobaciones de la ciudad](docs/graphics/city-checks.json) fijan las huellas SHA-256, las fuentes compartidas y los recuentos de la candidata. El mapa de entrada conserva la huella indicada en la sección 1. Se ejecutaron 612 pruebas en Node y pasaron todas, sin omisiones.
+
+Los 47 estados de `scripts/medir.mjs` coinciden con la ciudad de referencia al excluir la duración. Al regresar al primer viaje hay 41 sectores residentes, tras crear 852 y retirar 811. La memoria de geometrías e instancias vuelve a 119,37 MiB. El cambio a Eco deja 26 sectores y 109,65 MiB. En los 26 jardines de `--jardines` también coinciden los recuentos. La media en Alta es de 321 mallas y 807 759 triángulos, y en Eco de 238 y 632 007. Este ensayo en Node mide los lotes de la ciudad. Los modelos que se sustituyen al dibujar, las sombras y las reflexiones se miden en Chrome.
+
+En las vías cerradas de `scripts/conduccion.mjs`, con edificios, barreras y vehículos aparcados, los cuatro coches de Brisa completaron 35 recorridos cada uno. Sumaron 151,39 km y 778 744 comprobaciones de apoyo de ruedas. El mayor error vertical fue de 1,644 mm. Estos recorridos se simulan sin tráfico aleatorio ni peatones. Se probaron por separado la circulación, las prioridades, desvíos, impactos, rescate, cambio de motor y reintento tras un fallo de descarga. En la prueba de circulación Rapier se descargó una vez en web y ninguna al abrir el archivo autónomo sin red.
+
+Con los [ajustes táctiles](docs/graphics/views/ciudad-ajustes.png) se comprobó también la vista elevada de Vicent, el giro de pantalla y el regreso al paseo. Se verificaron la nitidez, la textura de reserva con datos dañados y los [retrovisores desde la cabina](docs/graphics/views/ciudad-cabina.jpg) durante 750 intervalos por calidad. La vuelta de Mohino al Desert y de nuevo a Mohino pasó de 219,96 a 220,86 MiB de heap en Alta y de 210,44 a 211,30 MiB en Eco.
+
+Se completaron los 16 puntos del [vuelo guiado en Alta](docs/graphics/views/ciudad-vuelo.jpg) hasta La Ratlla y se probaron los [mandos de vuelo en Eco](docs/graphics/views/ciudad-vuelo-eco.jpg) con alturas, velocidad, regreso y toma. La edición web, la autónoma táctil y el modo cenital terminaron en el coche sin errores. Estos ensayos adelantan el reloj y sirven para validar los controles.
+
 ## Pendiente antes de una publicación
 
-1. Revisar la selección en la candidata jugable sobre la última ciudad aprobada. Mantener el contrato de `bindProp` y la posibilidad de recuperar el dibujo original.
+1. Recoger la valoración visual de esta candidata, en particular los bancos y palmeras de Els Terrers, el arbolado de Heliòpolis y el coste de los pinos del Desert.
 2. Contrastar nitidez, temperatura, tiempo de carga y estabilidad de memoria en iOS y Android físicos. Aquí los controles táctiles se emulan en Chrome sobre el Mac.
 3. Reservar los coches para una revisión de holguras, dirección, suspensión, conductor y daños con la geometría del juego. La actuación de los mandos de exposición es visual.
 4. Esperar autorización antes de integrar la candidata en la rama principal.

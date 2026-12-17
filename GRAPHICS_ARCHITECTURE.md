@@ -67,6 +67,8 @@ En `assets/city.js` se elige una biblioteca inmutable para la vista de ciudad. E
 
 ## Vegetación mediterránea
 
+En las vistas de ciudad, `presentation` utiliza la hora de simulación en segundos. La franja de distancia determina cuándo pueden cambiar de nivel la vegetación y el mobiliario. Dentro de ella se aplican dos umbrales según el nivel anterior y el fundido dura hasta 125 ms de simulación, incluso si se deja de andar. Así se evitan las siluetas dobles en las ramas y los puntos visibles entre los listones del banco. Una permutación de `pairInstances` cambia la versión de la matriz y anula el fundido anterior. Al entrar en un sector, cambiar de cámara sin tiempo transcurrido o tomar una foto con el reloj congelado se elige un único nivel. La mezcla se guarda en el búfer temporal que ya usaba cada lote.
+
 Las formas de pino y olivo adaptan las curvas de `scripts/props.py` del lote v2 al origen de los árboles de Brisa. Se prolongan las ramas hasta las ramillas en vez de añadir hojas a un volumen opaco. El ciprés se ahúsa desde la parte central. Los setos, el matorral y los grupos de hierba tienen formas distintas. Una misma semilla reproduce cada árbol. La variación de escala, tono e inclinación del lote se conserva. Los tallos de hierba incluidos en los matorrales gestionados usan la cota de raíz y nunca generan posiciones nuevas en la ciudad.
 
 El generador difiere el trabajo hasta el siguiente fotograma y comprueba la cancelación. Cada especie comparte la geometría y una textura de recorte de 256², sin descarga. Se mantienen los impostores lejanos de `forest` y la permutación de sus prefijos en los cambios de distancia. La etiqueta de bosque distingue un matorral de los setos recortados de avenida. La banda de transición del tronco y la copa de pino, olivo y ciprés comparte escala y posición. El viento de los extremos de hoja usa el mismo reloj y fase al dibujar color y sombra. Las palmeras de avenida se benefician de esa deformación. Otras plantas dibujadas directamente sobre geometría anónima siguen como en el juego.
@@ -106,14 +108,49 @@ export BRISA_CAPTURAS="$(mktemp -d)"
 node scripts/graphics/benchmark.mjs --candidate --city --paired "$BRISA_CAPTURAS/alta.json"
 node scripts/graphics/benchmark.mjs --candidate --city --paired --eco "$BRISA_CAPTURAS/eco.json"
 node scripts/graphics/benchmark.mjs --candidate --city "$BRISA_CAPTURAS/partida.json"
+node scripts/graphics/benchmark.mjs --candidate --city --paired --reverse "$BRISA_CAPTURAS/alta-inversa.json"
+node scripts/graphics/benchmark.mjs --candidate --city --paired --eco --reverse "$BRISA_CAPTURAS/eco-inversa.json"
 node scripts/graphics/benchmark.mjs --candidate --city --pixels "$BRISA_CAPTURAS/vistas.json"
 node scripts/graphics/comparison.mjs "$BRISA_CAPTURAS/vistas.json"
 BRISA_CAPTURAS="$BRISA_CAPTURAS/actual" node scripts/graphics/benchmark.mjs --candidate --city --pixels --actual "$BRISA_CAPTURAS/actual.json"
+BRISA_CAPTURAS="$BRISA_CAPTURAS/normal" node scripts/graphics/benchmark.mjs --city --pixels "$BRISA_CAPTURAS/normal.json"
 ```
 
 `--paired` alterna original, propuesta, propuesta y original en cuatro sesiones autónomas, con dos vueltas por sesión. `--reverse` invierte el orden. `--city` incluye Heliòpolis con aceleración, Els Terrers y los olivos de Cremaller. Desde `ddf7bb4` la décima vista mira por encima de las casas de Vicent Fuentes i Ramón. En las fotos de cubiertas se toman la cámara alta y la inclinación de cada destino de `trips`. Las cuatro pruebas de tres vueltas sin `--paired` cruzan calidad y tipo de entrega. En cada tramo dinámico se comprueba que el vehículo o el avión se ha desplazado.
 
 `--pixels` deja la simulación quieta, espera a los modelos y compara matrices de cámara y proyección, pose, reloj y resolución antes de leer los píxeles. `--actual` comprueba el dibujo de reserva de la copia de revisión contra la ciudad. `Brisa-Comparativa.html` comprueba los hashes de la edición y de los PNG antes de empaquetar los pares en WebP al 96 %. Las diferencias numéricas proceden de los PNG. Guardar este visor junto a `Brisa-Candidata.html` para poder saltar de una vista a la partida.
+
+### Pruebas con los mandos de la partida
+
+`npm run candidata:check` comprueba el empaquetado y la alternancia de modelos con Y y con el menú táctil. Para reproducir las pruebas de la ciudad que esperan los nombres originales, se prepara un directorio temporal con los dos HTML de la candidata, los recursos de la web y enlaces de lectura al código. Así se conservan las compilaciones normales. Desde la raíz de esta rama, después de `npm run candidata`, ejecuta en una terminal
+
+```sh
+prueba="$(mktemp -d)"
+mkdir "$prueba/web"
+ln -s "$PWD"/{scripts,src,data,assets,node_modules,package.json} "$prueba/"
+ln -s "$PWD"/web/{*.webp,*.ktx2,*.gz,zones} "$prueba/web/"
+cp Brisa-Candidata.html "$prueba/Brisa.html"
+cp web/Brisa-Candidata.html "$prueba/web/index.html"
+echo "$prueba"
+cd "$prueba"
+PORT=5241 node scripts/serve.mjs
+```
+
+En otra terminal, sitúate en el directorio que imprimió `echo`. Ejecuta las pruebas una a una y detén el servidor al finalizar.
+
+```sh
+export BRISA_URL=http://127.0.0.1:5241/
+BRISA_CAPTURAS="$PWD/vuelo-real" node scripts/avioneta.mjs --real
+BRISA_CAPTURAS="$PWD/avenida" node scripts/paseo.mjs --completo
+for prueba in mandos nitidez superficies retrovisores navegador avioneta recorrido
+do
+  BRISA_CAPTURAS="$PWD/$prueba" node "scripts/$prueba.mjs" || break
+done
+```
+
+Para contrastar el vuelo y los recorridos guiados, se repiten `--real` y `--completo` desde una compilación limpia del mapa con su propio servidor local. La prueba de vuelo usa el reloj real del navegador y toma intervalos desde la salida en coche hasta el aparcamiento de la avioneta. Incluye los accesos por tierra. La modalidad ordinaria de `avioneta` adelanta el reloj para verificar los mandos, la ruta, el aterrizaje y la vuelta al coche. Las capturas del vuelo proceden de esta segunda modalidad. Los saltos a destinos del recorrido de costa tampoco se usan como medición de FPS.
+
+`paseo --completo` usa las rutas públicas de Brisa. Se puede separar en dos procesos añadiendo `--alta` o `--eco`. El coche es el Serra con Rapier. La ruta a pie se hace a paso rápido. En ambas se descarga el informe de la partida al terminar. El tamaño de ventana en Eco es de 844 × 390 con DPR 2, distinto de las mediciones de 180 intervalos con DPR 1.
 
 ### Protocolo común
 

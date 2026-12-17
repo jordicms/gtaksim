@@ -1,0 +1,472 @@
+{
+  "city": "ddf7bb4b7b330169629b1189f6d8d3871fae586d",
+  "candidate": "c5d027160878d2364be62bb719d272a2a0e60ba5",
+  "compiledWith": "v23.10.0 x64",
+  "chrome": "159.0.8154.107",
+  "cpu": "Apple M4",
+  "testsNode": "v24.22.3 arm64",
+  "mapSHA256": "1c508f4377d401f4c9194c0904eed80491341a5fba755088aa565e13c43e0d42",
+  "changesInSharedSources": [
+    "src/botany.js",
+    "src/materials.js",
+    "src/optics.js",
+    "src/relief.js",
+    "src/render.js",
+    "src/stream.js"
+  ],
+  "matched": [
+    "scripts/medir.mjs",
+    "src/instances.js",
+    "src/forest.js",
+    "src/main.js",
+    "src/geo.js",
+    "src/sim.js",
+    "src/navigation.js",
+    "src/trips.js",
+    "src/region.js",
+    "src/world.js",
+    "src/art.js",
+    "src/survey.js",
+    "src/worker.js",
+    "scripts/build.mjs",
+    "scripts/pages.mjs"
+  ],
+  "files": {
+    "Brisa-Candidata.html": {
+      "city": {
+        "bytes": 15992659,
+        "sha256": "9b7c57f67a7f95325b494d6d0b049b79c23d8feb95be99ff71c8c416faf000a7"
+      },
+      "normal": {
+        "bytes": 15993253,
+        "sha256": "02313ca3ddd530b68b5d1f12328e28645709bcde065ecb543b68e33b1f15bfcc"
+      },
+      "graphics": {
+        "bytes": 16098649,
+        "sha256": "4885955a687e8c4a98dcec22209dc90d70d3269c4ce5abad176e40ac569f9ee0"
+      },
+      "extraBytes": 105990,
+      "extensionBytes": 594
+    },
+    "web/Brisa-Candidata.html": {
+      "city": {
+        "bytes": 8297168,
+        "sha256": "6dd7ad425dc58e27044e423c09f8b9bdb0a24eea1ce67af9657b7e6d5be2ab38"
+      },
+      "normal": {
+        "bytes": 8297762,
+        "sha256": "542e2d4b502090d4e21e27b488930e8756dfe5dc3cc87cd983d0315183c0760e"
+      },
+      "graphics": {
+        "bytes": 8403158,
+        "sha256": "18409a045b7c6f85dc8713b181e52b555bd5aacbbe95c8e829a98912b7767288"
+      },
+      "extraBytes": 105990,
+      "extensionBytes": 594
+    }
+  },
+  "viewer": {
+    "bytes": 30928642,
+    "sha256": "104b0a6427604f8cfe0914a214adc9a24233c4339e4892565750099c53dc7b8c"
+  },
+  "normalPackage": {
+    "files": 454,
+    "zones": 440,
+    "graphicsAssets": 0
+  },
+  "aliasesMatch": true,
+  "geometry": {
+    "matchedWithoutTimes": 47,
+    "referencePoints": [
+      {
+        "id": "arranque",
+        "MiB": 101.22,
+        "sectors": 9,
+        "created": 9,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.37,
+        "sectors": 41,
+        "created": 41,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.37,
+        "sectors": 41,
+        "created": 852,
+        "released": 811
+      },
+      {
+        "id": "eco",
+        "MiB": 109.65,
+        "sectors": 26,
+        "created": 852,
+        "released": 826
+      }
+    ],
+    "gardens": [
+      "Eco media 26 { meshes: 238, triangles: 632007 }",
+      "Alta media 26 { meshes: 321, triangles: 807759 }"
+    ]
+  },
+  "nodeTests": {
+    "tests": 612,
+    "suites": 0,
+    "pass": 612,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 517081.32275
+  },
+  "simulation": {
+    "drives": [
+      {
+        "car": "Levante GT",
+        "trials": 35,
+        "metres": 37847.34,
+        "wheelChecks": 194244,
+        "marginM": 0.21,
+        "errorMm": 1.539
+      },
+      {
+        "car": "Cala",
+        "trials": 35,
+        "metres": 37848.32,
+        "wheelChecks": 194680,
+        "marginM": 0.327,
+        "errorMm": 1.433
+      },
+      {
+        "car": "Serra",
+        "trials": 35,
+        "metres": 37846.39,
+        "wheelChecks": 194548,
+        "marginM": 0.186,
+        "errorMm": 1.454
+      },
+      {
+        "car": "Pinar",
+        "trials": 35,
+        "metres": 37846.33,
+        "wheelChecks": 195272,
+        "marginM": 0.07,
+        "errorMm": 1.644
+      }
+    ],
+    "guided": [
+      "gt Clásico coche 4455.57 0.294 374.7",
+      "gt Clásico andar 1868.99 0.524 466.9",
+      "gt Rapier coche 4455.57 0.294 374.7",
+      "gt Rapier andar 1868.99 0.524 466.9",
+      "cala Clásico coche 4455.57 0.289 375.7",
+      "cala Clásico correr 1868.99 0.365 266.8",
+      "cala Rapier coche 4455.57 0.289 375.7",
+      "cala Rapier correr 1868.99 0.365 266.8",
+      "serra Clásico coche 4455.57 0.306 375.6",
+      "serra Clásico andar 1868.99 0.517 466.9",
+      "serra Rapier coche 4455.57 0.3 375.2",
+      "serra Rapier andar 1868.99 0.519 466.9",
+      "pinar Clásico coche 4455.57 0.313 377.6",
+      "pinar Clásico correr 1868.99 0.368 266.8",
+      "pinar Rapier coche 4455.57 0.31 377.2",
+      "pinar Rapier correr 1868.99 0.367 266.8"
+    ],
+    "airfield": [
+      "gt Clásico Costa 490.2 19537.9 144.5 10",
+      "gt Rapier Libre 202.9 6358.3 205.4 11.7",
+      "cala Clásico Costa 490.2 19537.9 144.5 10",
+      "cala Rapier Libre 202.9 6356.8 205.4 11.7",
+      "serra Clásico Costa 490.2 19537.9 144.5 10",
+      "serra Rapier Libre 202.9 6355.6 205.4 11.7",
+      "pinar Clásico Costa 490.1 19537.9 144.5 10",
+      "pinar Rapier Libre 202.9 6357.1 205.4 11.7",
+      "GPS desde la Ratlla · gt · sin daños · 0.97 m del ala",
+      "GPS desde la Ratlla · cala · sin daños · 1.00 m del ala",
+      "GPS desde la Ratlla · serra · sin daños · 0.98 m del ala",
+      "GPS desde la Ratlla · pinar · sin daños · 0.94 m del ala"
+    ],
+    "impactMotorKmhMetresRotation": [
+      [
+        "Clásico",
+        "100",
+        "17.33",
+        "136"
+      ],
+      [
+        "Rapier",
+        "100",
+        "14.06",
+        "82"
+      ]
+    ],
+    "trafficCarsTestDamaged": [
+      [
+        "5",
+        "Cadena",
+        "4"
+      ],
+      [
+        "5",
+        "Parada",
+        "0"
+      ],
+      [
+        "5",
+        "En marcha",
+        "0"
+      ],
+      [
+        "16",
+        "Cadena",
+        "5"
+      ],
+      [
+        "16",
+        "Parada",
+        "0"
+      ],
+      [
+        "16",
+        "En marcha",
+        "0"
+      ]
+    ]
+  },
+  "browser": {
+    "flightControls": [
+      "Alta 16 La Ratlla 202° · 16.1 km",
+      "Alta De vuelta al coche · 0 errores",
+      "Eco De vuelta al coche · 0 errores",
+      "Cenital De vuelta al coche · 0 errores"
+    ],
+    "resolution": [
+      "web sin errores",
+      "sin red sin errores",
+      "privado sin errores",
+      "ordenador sin errores"
+    ],
+    "surfaces": [
+      "demora 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "dañado fallback Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "táctil 256 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "sin red 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores"
+    ],
+    "mirrors": [
+      "Alta actual · 750 intervalos sin errores",
+      "Eco actual · 750 intervalos sin errores"
+    ],
+    "traffic": [
+      "Alta { width: 1280, height: 720 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Alta Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Alta Mohino → Desert → Mohino {",
+      "Alta 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco { width: 844, height: 390 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Eco Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Eco Mohino → Desert → Mohino {",
+      "Eco 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'"
+    ],
+    "touch": [
+      "Cala de la calle, arrastre, toque, doble toque, movimiento, frenada y regreso al Levante · cuatro tamaños",
+      "Toque en el teatro y diálogo con Júlia",
+      "Palancas independientes, carrera, pasos cortos, cancelación y giro de pantalla · file:",
+      "Ferrocarril, toque en el Polestar 2, cabina, salida, marcha atrás y recuperación del Levante",
+      "un-coche-en-sarasate · toque en el coche, conducción y recuperación · 844×390",
+      "frente-a-los-balcones · toque en el coche, conducción y recuperación · 390×844",
+      "Palanca y doble toque bajo el paso de Les Oliveres, salida a Ausiàs March",
+      "La Comba, entrada y salida bajo la N-340 con la palanca de conducción",
+      "Vista alta, subida con la palanca derecha, giro del móvil y regreso al andar"
+    ],
+    "exhibition": [
+      "Sombras paseo-lab 135572 0",
+      "Sombras street.bench 33401 0",
+      "Sombras heliopolis 101933 0",
+      "Reentrada web 10 0 921600",
+      "Reentrada tactil 9 0 329160"
+    ],
+    "mirrorIntervals": [
+      {
+        "mode": "Alta",
+        "car": "Levante GT",
+        "median": 16.7,
+        "p95": 33.4,
+        "p99": 33.4,
+        "long": 57
+      },
+      {
+        "mode": "Alta",
+        "car": "Cala",
+        "median": 16.7,
+        "p95": 33.4,
+        "p99": 33.4,
+        "long": 41
+      },
+      {
+        "mode": "Alta",
+        "car": "Serra",
+        "median": 16.7,
+        "p95": 33.4,
+        "p99": 50,
+        "long": 53
+      },
+      {
+        "mode": "Alta",
+        "car": "Pinar",
+        "median": 16.7,
+        "p95": 33.4,
+        "p99": 50,
+        "long": 69
+      },
+      {
+        "mode": "Alta",
+        "car": "Pinar en marcha",
+        "median": 16.7,
+        "p95": 33.4,
+        "p99": 66.7,
+        "long": 62
+      },
+      {
+        "mode": "Eco",
+        "car": "Levante GT",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Cala",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 33.3,
+        "long": 3
+      },
+      {
+        "mode": "Eco",
+        "car": "Serra",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Pinar",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Pinar en marcha",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "long": 0
+      }
+    ],
+    "trafficActions": [
+      "Alta web local · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 1",
+      "Eco archivo sin red · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 0",
+      "Arranque sin descarga, fallo de red y reintento correctos"
+    ],
+    "actual": [
+      {
+        "mode": "Alta",
+        "count": 28,
+        "exact": 0,
+        "mae": 0.005376157407407408,
+        "max": 10
+      },
+      {
+        "mode": "Eco",
+        "count": 28,
+        "exact": 26,
+        "mae": 0.00018734556649248593,
+        "max": 1
+      }
+    ],
+    "normal": [
+      {
+        "mode": "Alta",
+        "count": 28,
+        "exact": 27,
+        "mae": 0.00007848668981481481,
+        "max": 1
+      },
+      {
+        "mode": "Eco",
+        "count": 28,
+        "exact": 27,
+        "mae": 0.0022653623364523837,
+        "max": 2
+      }
+    ]
+  },
+  "verifiedHTTP": {
+    "candidate": {
+      "web/index.html": {
+        "bytes": 8403158,
+        "sha256": "18409a045b7c6f85dc8713b181e52b555bd5aacbbe95c8e829a98912b7767288"
+      },
+      "Brisa.html": {
+        "bytes": 16098649,
+        "sha256": "4885955a687e8c4a98dcec22209dc90d70d3269c4ce5abad176e40ac569f9ee0"
+      },
+      "web/rapier.gz": {
+        "bytes": 1664173,
+        "sha256": "be9c5ea4d861bd0b3b7964856b3b38c91c8a0d9743de2b5d3621dd035292a96a"
+      },
+      "web/detalle.ktx2": {
+        "bytes": 175176,
+        "sha256": "cf3ef87c87ca09768fa2c5490a9c00d07a0347d254b5d3d6f6329fa299324696"
+      },
+      "web/cubiertas.webp": {
+        "bytes": 940924,
+        "sha256": "92e9433bf93a3a10181f9e6c1ee225a67e60901f548bdf2e42b49b38abc7d3c9"
+      }
+    },
+    "original": {
+      "web/index.html": {
+        "bytes": 8297168,
+        "sha256": "6dd7ad425dc58e27044e423c09f8b9bdb0a24eea1ce67af9657b7e6d5be2ab38"
+      },
+      "Brisa.html": {
+        "bytes": 15992659,
+        "sha256": "9b7c57f67a7f95325b494d6d0b049b79c23d8feb95be99ff71c8c416faf000a7"
+      },
+      "web/rapier.gz": {
+        "bytes": 1664173,
+        "sha256": "be9c5ea4d861bd0b3b7964856b3b38c91c8a0d9743de2b5d3621dd035292a96a"
+      },
+      "web/detalle.ktx2": {
+        "bytes": 175176,
+        "sha256": "cf3ef87c87ca09768fa2c5490a9c00d07a0347d254b5d3d6f6329fa299324696"
+      },
+      "web/cubiertas.webp": {
+        "bytes": 940924,
+        "sha256": "92e9433bf93a3a10181f9e6c1ee225a67e60901f548bdf2e42b49b38abc7d3c9"
+      }
+    }
+  }
+}

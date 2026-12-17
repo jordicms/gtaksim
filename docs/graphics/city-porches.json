@@ -1,0 +1,306 @@
+{
+  "city": "9c1b218327abaed93475e8df501929614dd9e5f3",
+  "candidate": "28afc44a06f60993c3806f1ef77808563ab641c6",
+  "compiledWith": "v23.10.0 x64",
+  "chrome": "159.0.8154.107",
+  "cpu": "Apple M4",
+  "testsNode": "v24.22.3 arm64",
+  "mapSHA256": "1c508f4377d401f4c9194c0904eed80491341a5fba755088aa565e13c43e0d42",
+  "changesInSharedSources": [
+    "src/botany.js",
+    "src/materials.js",
+    "src/optics.js",
+    "src/relief.js",
+    "src/render.js",
+    "src/stream.js"
+  ],
+  "matched": [
+    "scripts/medir.mjs",
+    "src/instances.js",
+    "src/forest.js",
+    "src/main.js",
+    "src/geo.js",
+    "src/sim.js",
+    "src/navigation.js",
+    "src/trips.js",
+    "src/region.js",
+    "src/world.js",
+    "src/art.js",
+    "src/survey.js",
+    "src/worker.js",
+    "scripts/build.mjs",
+    "scripts/pages.mjs"
+  ],
+  "files": {
+    "Brisa-Candidata.html": {
+      "city": {
+        "bytes": 15953796,
+        "sha256": "2829926b5486c5cdfb5c5b01793fd96ad456a31a49890a34c69a3ca6c71838d9"
+      },
+      "normal": {
+        "bytes": 15954366,
+        "sha256": "a2563b4530e4aa5eb237f660d3e24cb9344dfd317c809fdf6ba3992c00b2dba2"
+      },
+      "graphics": {
+        "bytes": 16059482,
+        "sha256": "13b722653bfd0272d30abd9faf4ae1bc04d6719fb6126cdbb6e5eabc4a4c63f4"
+      },
+      "extraBytes": 105686,
+      "extensionBytes": 570
+    },
+    "web/Brisa-Candidata.html": {
+      "city": {
+        "bytes": 8258305,
+        "sha256": "25e8cc04a64437332d58a4c8bf7715ac54f1d10b8d9a26b7793443cf1b7a977c"
+      },
+      "normal": {
+        "bytes": 8258875,
+        "sha256": "fbfb1752e0721617d750f0c55069005b022a2cd9f74f5f4aaa692af10ac73d57"
+      },
+      "graphics": {
+        "bytes": 8363991,
+        "sha256": "61db23ed7b9de4bbb17bf4d7f90efb954f511c7cac6f1c86a0c852bb65ffd487"
+      },
+      "extraBytes": 105686,
+      "extensionBytes": 570
+    }
+  },
+  "viewer": {
+    "bytes": 26799467,
+    "sha256": "0d7b9f299c3275f7fca2932dbe029e921f4803504b50167fea3d2ce6a619fffb"
+  },
+  "normalPackage": {
+    "files": 454,
+    "zones": 440,
+    "graphicsAssets": 0
+  },
+  "geometry": {
+    "matchedWithoutTimes": 47,
+    "referencePoints": [
+      {
+        "id": "arranque",
+        "MiB": 101.1,
+        "sectors": 9,
+        "created": 9,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.04,
+        "sectors": 41,
+        "created": 41,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.04,
+        "sectors": 41,
+        "created": 852,
+        "released": 811
+      },
+      {
+        "id": "eco",
+        "MiB": 109.42,
+        "sectors": 26,
+        "created": 852,
+        "released": 826
+      }
+    ],
+    "gardens": [
+      "Eco media 26 { meshes: 238, triangles: 630905 }",
+      "Alta media 26 { meshes: 321, triangles: 805931 }"
+    ]
+  },
+  "nodeTests": {
+    "tests": 603,
+    "suites": 0,
+    "pass": 603,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 1268994.281291
+  },
+  "simulation": {
+    "drives": [
+      {
+        "car": "Levante GT",
+        "trials": 35,
+        "metres": 37847.34,
+        "contacts": 194244,
+        "marginM": 0.21,
+        "errorMm": 1.539
+      },
+      {
+        "car": "Cala",
+        "trials": 35,
+        "metres": 37848.32,
+        "contacts": 194680,
+        "marginM": 0.327,
+        "errorMm": 1.433
+      },
+      {
+        "car": "Serra",
+        "trials": 35,
+        "metres": 37846.39,
+        "contacts": 194548,
+        "marginM": 0.186,
+        "errorMm": 1.454
+      },
+      {
+        "car": "Pinar",
+        "trials": 35,
+        "metres": 37846.33,
+        "contacts": 195272,
+        "marginM": 0.07,
+        "errorMm": 1.644
+      }
+    ],
+    "guided": [
+      "gt Clásico coche 4455.57 0.294 374.7",
+      "gt Clásico andar 1868.99 0.524 466.9",
+      "gt Rapier coche 4455.57 0.294 374.7",
+      "gt Rapier andar 1868.99 0.524 466.9",
+      "cala Clásico coche 4455.57 0.289 375.7",
+      "cala Clásico correr 1868.99 0.365 266.8",
+      "cala Rapier coche 4455.57 0.289 375.7",
+      "cala Rapier correr 1868.99 0.365 266.8",
+      "serra Clásico coche 4455.57 0.306 375.6",
+      "serra Clásico andar 1868.99 0.517 466.9",
+      "serra Rapier coche 4455.57 0.3 375.2",
+      "serra Rapier andar 1868.99 0.519 466.9",
+      "pinar Clásico coche 4455.57 0.313 377.6",
+      "pinar Clásico correr 1868.99 0.368 266.8",
+      "pinar Rapier coche 4455.57 0.31 377.2",
+      "pinar Rapier correr 1868.99 0.367 266.8"
+    ],
+    "airfield": [
+      "gt Clásico Costa 490.2 19537.9 144.5 10",
+      "gt Rapier Libre 202.9 6358.3 205.4 11.7",
+      "cala Clásico Costa 490.2 19537.9 144.5 10",
+      "cala Rapier Libre 202.9 6356.8 205.4 11.7",
+      "serra Clásico Costa 490.2 19537.9 144.5 10",
+      "serra Rapier Libre 202.9 6355.6 205.4 11.7",
+      "pinar Clásico Costa 490.1 19537.9 144.5 10",
+      "pinar Rapier Libre 202.9 6357.1 205.4 11.7",
+      "GPS desde la Ratlla · gt · sin daños · 0.97 m del ala",
+      "GPS desde la Ratlla · cala · sin daños · 1.00 m del ala",
+      "GPS desde la Ratlla · serra · sin daños · 0.98 m del ala",
+      "GPS desde la Ratlla · pinar · sin daños · 0.94 m del ala"
+    ],
+    "impactMotorKmhMetresRotation": [
+      [
+        "Clásico",
+        "100",
+        "17.33",
+        "136"
+      ],
+      [
+        "Rapier",
+        "100",
+        "14.06",
+        "82"
+      ]
+    ],
+    "trafficCarsTestDamaged": [
+      [
+        "5",
+        "Cadena",
+        "4"
+      ],
+      [
+        "5",
+        "Parada",
+        "0"
+      ],
+      [
+        "5",
+        "En marcha",
+        "0"
+      ],
+      [
+        "16",
+        "Cadena",
+        "5"
+      ],
+      [
+        "16",
+        "Parada",
+        "0"
+      ],
+      [
+        "16",
+        "En marcha",
+        "0"
+      ]
+    ]
+  },
+  "browser": {
+    "flightControls": [
+      "Alta 16 La Ratlla 202° · 16.1 km",
+      "Alta De vuelta al coche · 0 errores",
+      "Eco De vuelta al coche · 0 errores",
+      "Cenital De vuelta al coche · 0 errores"
+    ],
+    "resolution": [
+      "web sin errores",
+      "sin red sin errores",
+      "privado sin errores",
+      "ordenador sin errores"
+    ],
+    "surfaces": [
+      "demora 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "dañado fallback Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "táctil 256 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "sin red 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores"
+    ],
+    "mirrors": [
+      "Alta actual · 750 intervalos sin errores",
+      "Eco actual · 750 intervalos sin errores"
+    ],
+    "traffic": [
+      "Alta { width: 1280, height: 720 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Alta Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Alta Mohino → Desert → Mohino {",
+      "Alta 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco { width: 844, height: 390 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Eco Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Eco Mohino → Desert → Mohino {",
+      "Eco 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'"
+    ],
+    "coast": [
+      {
+        "mode": "Alta",
+        "stops": 287,
+        "expected": 287,
+        "first": "botavara",
+        "last": "voramar",
+        "orderDigest": "e38f66101aff751cbe27e796a736ff209f6d9a50444b63942c7506c137b4b830"
+      },
+      {
+        "mode": "Eco",
+        "stops": 287,
+        "expected": 287,
+        "first": "botavara",
+        "last": "voramar",
+        "orderDigest": "e38f66101aff751cbe27e796a736ff209f6d9a50444b63942c7506c137b4b830"
+      }
+    ]
+  }
+}
