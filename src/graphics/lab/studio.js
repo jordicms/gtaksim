@@ -12,6 +12,7 @@ import {prototype} from '../assets/collection.js'
 import {collectionView,placement} from '../lod/collection.js'
 import {coastalEnvironment} from '../lighting/coastal.js'
 import {reference} from '../showcase/reference.js'
+import {releaseShadow} from './standby.js'
 
 // A separate scene, sharing the renderer and the model cache. Furniture
 // here never goes through bindProp and cannot be hit in the street.
@@ -109,7 +110,7 @@ export function studio(models,store,materials,decorate,city){
  }
  function mount(id){
    clear()
-   if(!id)return
+   if(!id){releaseShadow(sun);return}
    if(id.startsWith('collection.')){
      const asset=catalog.get(id),key=asset.node
      if(prototype[key])mount(prototype[key])

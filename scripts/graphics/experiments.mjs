@@ -142,7 +142,7 @@ const switches=[
  ['canopy','paseo-lab','eco'],['flowers','terraza-lab'],['culling','terraza-lab'],
  ['street','bancos-lab'],['terrace','terraza-lab'],['beach','orilla-lab'],['vehicle','coches-lab'],
  ['plant','jardin-lab'],['visitors','paseo-lab'],['lamps','coches-lab','alto',{hour:1290}],
- ['palm','voramar'],['wind','voramar'],['pine','heliopolis'],['olive','vitrinas-bayer'],
+ ['palm','voramar'],['wind','voramar'],['pine','heliopolis'],['olive','tree.olive'],
  ['shadows','paseo-lab'],['shadowSize','paseo-lab','alto',{},1024,2048],
  ['samples','paseo-lab','alto',{},0,4],['photoSize','vitrinas-bayer','alto',{},256,512],
  ['materials','vitrinas-bayer'],['antiTile','vitrinas-bayer'],['haze','vuelo'],
@@ -165,9 +165,40 @@ async function techniques({reset,page,select,shot,group}){
      assert.deepEqual(start.matrices,state.matrices)
      assert.equal(start.time,state.time)
      if(i===0)await difference(page,true)
-     if(i===1)row.delta=await difference(page,false)
+     if(i===1){
+       row.delta=await difference(page,false)
+       if(key==='shadows')assert.ok(row.delta.delta6>row.delta.pixels*.01)
+     }
    }
    await save()
+ }
+}
+
+async function street({select,shot}){
+ await select({scene:'heliopolis',mode:'original'})
+ const {matrices,time}=await select({values:{focus:'bench'}})
+ // Original, new lighting only, high prototypes, raw v2, low v2, fitted
+ // selection and a control without the procedural finishes. Rotate the
+ // order between laps and reverse each second pass to vary cache effects.
+ const disable=['bench','bin','palm','pine','olive','cypress','shrub','hedge','grass']
+ const options=[
+   ['original',{mode:'original'}],
+   ['light',{values:Object.fromEntries(disable.map(k=>[k,false]))}],
+   ...['prototype','real','low','selection'].map(source=>[source,{values:{source}}]),
+   ['plain',{values:{source:'selection',materials:false}}]
+ ]
+ for(let lap=0;lap<(smoke?1:4);lap++){
+   const offset=lap<2?0:3
+   const order=[...options.slice(offset),...options.slice(0,offset)]
+   if(lap%2)order.reverse()
+   for(const [key,settings] of order){
+     const values={...Object.fromEntries(disable.map(k=>[k,true])),source:'selection',materials:true,...settings.values}
+     const {state}=await shot('street',key,{mode:settings.mode??'enhanced',values},{lap:lap+1})
+     assert.equal(state.focus,'bench')
+     assert.deepEqual(matrices,state.matrices)
+     assert.equal(time,state.time)
+     if(!['original','light'].includes(key))assert.ok(state.models.instances['street.bench'])
+   }
  }
 }
 
@@ -188,7 +219,7 @@ async function memory({heap,group,select,read}){
      assert.equal(pending+failures,0)
      assert.deepEqual(memory.gpu.unknownFormats,[])
      const row={lap,index,scene,waitMs,cache:{active,entries,bytes,limit,loads,dropped,hits},
-       sectors:before.sectors.blocks,memory}
+       sectors:before.sectors.blocks,atlases:before.atlases,memory}
      group.rows.push(row)
      console.log(lap,scene,Math.round(memory.gpu.total/1048576),entries,active)
      await save()
@@ -206,6 +237,9 @@ switch(suite){
    break
  case 'techniques':
    await run(desktop,techniques)
+   break
+ case 'street':
+   await run({...desktop,scene:'heliopolis'},street)
    break
  case 'memory':
    report.frames=0;report.warm=smoke?8:24

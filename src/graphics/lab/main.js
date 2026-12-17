@@ -7,6 +7,7 @@ import {meter,saveComparison} from './metrics.js'
 import {sampler} from './sample.js'
 import {studio} from './studio.js'
 import {streetFocus} from './focus.js'
+import {releaseAtlases,releaseShadow} from './standby.js'
 import {exhibition} from '../showcase/promenade.js'
 import {gotoScene} from '../diagnostics/scenes.js'
 import {presentation} from '../assets/presentation.js'
@@ -33,7 +34,7 @@ async function start(){
  const {gl,gpu,map,s,models,car,store,options,facade,texture}=await load(canvas,mobile,$('status'),memory)
  const state={flags:{},variants:{},hdr:!!gl.getExtension('EXT_color_buffer_float'),split:50}
  const materials=surfaceLibrary(facade.maps,{onPhoto:facade.change})
- let context,pose,focus,enhanced=false,photo,city=true,first=true
+ let context,pose,focus,enhanced=false,photo,city=true,first=true,atlases=0
  const graphics={post:filmControls(),
    attach(value){context=value},
    camera(camera){
@@ -90,9 +91,9 @@ async function start(){
  function setProfile(id,options){
    const p=profile(id,display(),options)
    Object.assign(graphics,{resolution:p.resolution,ground:p.ground,air:p.air,shadows:!!p.shadowSize})
-   graphics.post.enabled=p.post.enabled;graphics.post.samples=p.post.samples
+   graphics.post.enabled=city&&p.post.enabled;graphics.post.samples=p.post.samples
    texture(p.texture);store.setLimit(p.assetBytes)
-   applyShadows(context.sun,view.renderer,p.shadowSize)
+   applyShadows(context.sun,view.renderer,city?p.shadowSize:0)
    view.resize(p.high)
    base.width=canvas.width;base.height=canvas.height
    $('resolution').textContent=canvas.width+' × '+canvas.height+' px · '+p.ground.draw+' m · Relieve '+p.texture+' px'+
@@ -152,9 +153,22 @@ async function start(){
    travel(id,studio,show){
      if(outdoor&&!show)promenade.leave()
      else if(!outdoor)deactivate(active())
+     const wasCity=city
      city=!studio
      outdoor=show
      showroom.mount(studio&&!show?id:null)
+     if(wasCity!==city){
+       if(!city){
+         releaseShadow(context.sun)
+         atlases=releaseAtlases(view.scene,view.renderer)
+       }
+       // The three scenes share the context, never a pair of multisample
+       // buffers. Resize also recreates the game's post targets on return.
+       const p=state.profile
+       graphics.post.enabled=city&&p.post.enabled
+       if(city)applyShadows(context.sun,view.renderer,p.shadowSize)
+       view.resize(p.high)
+     }
      if(city)pose=gotoScene(s,id)
      else if(outdoor){
        promenade??=exhibition(context,models,store,materials,showroom.environment,graphics.post)
@@ -241,7 +255,7 @@ async function start(){
    window.brisaGraphics=()=>({
      scene:state.id,profile:state.profile.id,mode:state.mode,time:s.time,point:[...s.player()],matched,
      matrices:[...(currentCamera??view.camera).matrixWorld.elements],stats:stats.read(),models:active().stats(),
-     city,outdoor,focus:state.focus,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
+     city,outdoor,atlases,focus:state.focus,choice:state.choice,vehicle:state.vehicle,reference:state.reference,sectors:view.stream.stats(),
      settings:{flags:{...state.flags},texture:state.profile.texture,shadow:state.profile.shadowSize,
        samples:state.profile.post.samples,exposure:state.exposure},materials:canvas.dataset.materials,ready:!first,glError:glError||=gl.getError()
    })
