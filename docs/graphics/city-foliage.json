@@ -1,0 +1,274 @@
+[
+  {
+    "id": "heliopolis",
+    "mode": "Alta",
+    "transitions": [
+      6,
+      0
+    ],
+    "calls": [
+      778,
+      778
+    ],
+    "triangles": [
+      1538121,
+      1534089
+    ],
+    "hash": "460ddebb38bace2da29ce477e61ed3759295d54ae9fe8f937a1eb88c2274ed78"
+  },
+  {
+    "id": "desde-el-olivo",
+    "mode": "Alta",
+    "transitions": [
+      16,
+      0
+    ],
+    "calls": [
+      554,
+      550
+    ],
+    "triangles": [
+      1225598,
+      1181106
+    ],
+    "hash": "117a378bdb671e652fe5628140207d449af2ea489eaecd858338115355cecbf4"
+  },
+  {
+    "id": "horquilla",
+    "mode": "Alta",
+    "transitions": [
+      31,
+      0
+    ],
+    "calls": [
+      327,
+      317
+    ],
+    "triangles": [
+      901065,
+      869045
+    ],
+    "hash": "181932d7b4515c954975159cff74d9dba42fb515be13918a3946e8974ad294d9"
+  },
+  {
+    "id": "botavara",
+    "mode": "Alta",
+    "transitions": [
+      8,
+      2
+    ],
+    "calls": [
+      291,
+      287
+    ],
+    "triangles": [
+      1124758,
+      1110578
+    ],
+    "hash": "92c5fd79c9a2ed1cfd53c9547c278672d02f4fdaca2d595bdb8fe2f5ebce721e"
+  },
+  {
+    "id": "torreon",
+    "mode": "Alta",
+    "transitions": [
+      106,
+      1
+    ],
+    "calls": [
+      272,
+      272
+    ],
+    "triangles": [
+      1725797,
+      1670005
+    ],
+    "hash": "cce79b817315da0a875980567fae3260902d3ba5bd59e0cff6a0e476de5ec3da"
+  },
+  {
+    "id": "palmeras-de-machado",
+    "mode": "Alta",
+    "transitions": [
+      14,
+      0
+    ],
+    "calls": [
+      292,
+      292
+    ],
+    "triangles": [
+      1196159,
+      1166495
+    ],
+    "hash": "2a9e4de414ef1ed31393b2c58b507e02790527007acd501a616ea03fd2ff64ad"
+  },
+  {
+    "id": "las-cumbreras-de-turina",
+    "mode": "Alta",
+    "transitions": [
+      30,
+      0
+    ],
+    "calls": [
+      341,
+      333
+    ],
+    "triangles": [
+      1316670,
+      1273998
+    ],
+    "hash": "0a210a5c359615a5b0d42de7be95d432cb51e69bd31a628243cde19e180d2df5"
+  },
+  {
+    "id": "voramar",
+    "mode": "Alta",
+    "transitions": [
+      42,
+      0
+    ],
+    "calls": [
+      362,
+      362
+    ],
+    "triangles": [
+      1637727,
+      1628255
+    ],
+    "hash": "f58f140a7b32006e648f4fad93aee0f747a5c67d60d3c2c0943d3ddd73a928f3"
+  },
+  {
+    "id": "heliopolis",
+    "mode": "Eco",
+    "transitions": [
+      21,
+      0
+    ],
+    "calls": [
+      571,
+      571
+    ],
+    "triangles": [
+      948497,
+      946129
+    ],
+    "hash": "ebd3148b0040e289101ac525c0317961390997685f19cc31d63fc6676aac5662"
+  },
+  {
+    "id": "desde-el-olivo",
+    "mode": "Eco",
+    "transitions": [
+      0,
+      0
+    ],
+    "calls": [
+      378,
+      378
+    ],
+    "triangles": [
+      762143,
+      762143
+    ],
+    "hash": "51787b0bd2fd69675c5cd286775fa3b99847f7ffb442769a7bc12749410ec036"
+  },
+  {
+    "id": "horquilla",
+    "mode": "Eco",
+    "transitions": [
+      0,
+      0
+    ],
+    "calls": [
+      150,
+      150
+    ],
+    "triangles": [
+      544191,
+      544191
+    ],
+    "hash": "7babf7faa54fa9213d6aaad9520a249c12a137cbf8fd805c9dfe9d700dd9f7ff"
+  },
+  {
+    "id": "botavara",
+    "mode": "Eco",
+    "transitions": [
+      43,
+      1
+    ],
+    "calls": [
+      111,
+      111
+    ],
+    "triangles": [
+      601995,
+      597259
+    ],
+    "hash": "7484d875191d4b380ab43107884bcd3de67e9b77e8a0aa273f40904f9211819e"
+  },
+  {
+    "id": "torreon",
+    "mode": "Eco",
+    "transitions": [
+      0,
+      0
+    ],
+    "calls": [
+      165,
+      165
+    ],
+    "triangles": [
+      951297,
+      951297
+    ],
+    "hash": "1673714229fef9e7d2e5c4a04d35577f6c2bb05f761e7b8e06cd5a6b6fb4408e"
+  },
+  {
+    "id": "palmeras-de-machado",
+    "mode": "Eco",
+    "transitions": [
+      0,
+      0
+    ],
+    "calls": [
+      130,
+      130
+    ],
+    "triangles": [
+      682125,
+      682125
+    ],
+    "hash": "9accff2134876a4a05d5b192f92bd9eee2d06126934e2d458145eab8cc072bce"
+  },
+  {
+    "id": "las-cumbreras-de-turina",
+    "mode": "Eco",
+    "transitions": [
+      0,
+      0
+    ],
+    "calls": [
+      126,
+      126
+    ],
+    "triangles": [
+      743759,
+      743759
+    ],
+    "hash": "28a3e642fe74f1a9b11c96125ec2388c1e9d11097f9926b8cb1aede303c6fb62"
+  },
+  {
+    "id": "voramar",
+    "mode": "Eco",
+    "transitions": [
+      21,
+      0
+    ],
+    "calls": [
+      213,
+      211
+    ],
+    "triangles": [
+      1045298,
+      1042930
+    ],
+    "hash": "106c5b11d9aa9fb3c135bac6af32daa9acc959e4d386ab2f24179c463d38e9b1"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "commit": "d7d1e457e8898878b78a980a664f5966594076dc",
+  "tree": "7ad9dcd2cdc41c39109397c9db835cca27faa41e",
+  "node": "v23.10.0 x64",
+  "releaseInfo": {
+    "Brisa.html": {
+      "sha256": "c39ee566123278dd0fa2dc69bd2aa4b23a1eca7e406ee55d42ddc0fafa147e42",
+      "bytes": 16371362
+    },
+    "web/index.html": {
+      "sha256": "a8dbdb86004ecf67c1b62995b6923a9afbb23dae24521186da3f4305de550243",
+      "bytes": 8675871
+    }
+  }
+}

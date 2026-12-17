@@ -1,0 +1,381 @@
+{
+  "combined": {
+    "code": "7ac870faab0cfd4f6bcb9bc9cb5551cb46009e79",
+    "map": "d7d1e457e8898878b78a980a664f5966594076dc",
+    "graphics": "afb57503fc61a437e2fe4cbaf91edc5f72e82e46",
+    "unchangedMapFiles": [
+      "MATERIALES.md",
+      "README.md",
+      "ROADMAP.md",
+      "data/familias.json",
+      "data/rellanos.json",
+      "scripts/comparar.mjs",
+      "scripts/familias.mjs",
+      "scripts/guia.mjs",
+      "scripts/medir.mjs",
+      "scripts/rellanos.mjs",
+      "src/blocks.js",
+      "src/cityBlocks.js",
+      "src/painterGarden.js",
+      "src/painterGates.js",
+      "src/painterRows.js",
+      "src/painterView.js",
+      "src/region.js",
+      "src/roofs.js",
+      "src/rowHomes.js",
+      "src/sideWalls.js",
+      "src/sim.js",
+      "src/trips.js",
+      "test/rellanos.test.mjs",
+      "test/trips.test.mjs"
+    ],
+    "checks": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "build": {
+      "reference": "d7d1e457e8898878b78a980a664f5966594076dc",
+      "node": "v23.10.0 x64",
+      "files": {
+        "Brisa.html": {
+          "before": 16371362,
+          "bytes": 16467216,
+          "extra": 95854,
+          "sha256": "7c00d6d20addbbed375e93e671b571c869ec6703942189fe284dc9d6011beaba",
+          "unchanged": [
+            "physicsRevision",
+            "pack",
+            "levante",
+            "litoral",
+            "paseo",
+            "roofPack",
+            "fieldPack",
+            "reliefPack",
+            "rapierPack",
+            "ktx"
+          ]
+        },
+        "web/index.html": {
+          "before": 8675871,
+          "bytes": 8771725,
+          "extra": 95854,
+          "sha256": "a5ce6e33b768b366f7e9e49f10f6711d72650454b917370f53e3ecf533970ea8",
+          "unchanged": [
+            "physicsRevision",
+            "pack",
+            "levante",
+            "litoral",
+            "paseo",
+            "zones"
+          ]
+        }
+      },
+      "zones": 440,
+      "worker": {
+        "before": 881651,
+        "bytes": 881713,
+        "verified": "Al retirar únicamente los nombres Palmera.Hoja y Palmera.Tronco se reproduce el worker original byte a byte."
+      },
+      "models": [
+        {
+          "url": "graphics/v2-banco-paseo-real.glb",
+          "gzip": 5714,
+          "bytes": 17816
+        },
+        {
+          "url": "graphics/v2-banco-paseo-low.glb",
+          "gzip": 3143,
+          "bytes": 8988
+        }
+      ],
+      "assets": [
+        "street.bench",
+        "street.bin",
+        "tree.palm",
+        "tree.pine",
+        "tree.olive",
+        "tree.cypress",
+        "plant.shrub",
+        "plant.hedge",
+        "plant.grass"
+      ],
+      "packHash": "1ba856d4abf7f3336ac35c840d76b7a74c5b4439ccb3dfa08801b3d674b76bf6",
+      "unchanged": [
+        "portada.webp",
+        "carga-vuelo.webp",
+        "carga-torreon.webp",
+        "carga-villa.webp",
+        "carga-galeria.webp",
+        "carga-trinimar.webp",
+        "carga-centro.webp",
+        "relieve.webp",
+        "cubiertas.webp",
+        "huerta.webp",
+        "rapier.gz",
+        "detalle.ktx2"
+      ],
+      "distFiles": 454
+    },
+    "availableViews": [
+      "Eco las-casas-de-pintor-ribera 83 480878",
+      "Eco las-celosias-de-ribera 98 472841",
+      "Eco las-escaleras-de-pintor-murillo 94 438325",
+      "Eco los-balcones-de-sant-roc 284 739859",
+      "Eco media 4 { meshes: 140, triangles: 532976 }",
+      "Alta las-casas-de-pintor-ribera 148 577614",
+      "Alta las-celosias-de-ribera 159 570051",
+      "Alta las-escaleras-de-pintor-murillo 159 498517",
+      "Alta los-balcones-de-sant-roc 375 957600",
+      "Alta media 4 { meshes: 210, triangles: 650946 }"
+    ],
+    "checkedBrowser": {
+      "browser": "159.0.8154.107",
+      "places": [
+        {
+          "id": "las-casas-de-pintor-ribera",
+          "name": "Las casas de Pintor Ribera",
+          "quality": "Calidad alta",
+          "offline": false,
+          "initial": "mejorados",
+          "checkedToggle": true,
+          "requests": 15,
+          "meter": "57 FPS · 328 llamadas · 42 sectores · 2927 edificios · 0 pendientes · LOD 11/4/20 · Worker · KTX2 · 11 descargas · 0 caché · 0 fallos"
+        },
+        {
+          "id": "las-celosias-de-ribera",
+          "name": "Las celosías de Ribera",
+          "quality": "Calidad eco",
+          "offline": true,
+          "initial": "mejorados",
+          "checkedToggle": false,
+          "requests": 0,
+          "meter": "60 FPS · 150 llamadas · 20 sectores · 1594 edificios · 0 pendientes · LOD 6/0/12 · Worker · KTX2 · 0 descargas · 0 caché · 0 fallos"
+        },
+        {
+          "id": "las-escaleras-de-pintor-murillo",
+          "name": "Las escaleras de Pintor Murillo",
+          "quality": "Calidad alta",
+          "offline": false,
+          "initial": "mejorados",
+          "checkedToggle": true,
+          "requests": 14,
+          "meter": "59 FPS · 304 llamadas · 44 sectores · 2301 edificios · 0 pendientes · LOD 10/3/23 · Worker · KTX2 · 10 descargas · 0 caché · 0 fallos"
+        },
+        {
+          "id": "los-balcones-de-sant-roc",
+          "name": "Los balcones de Sant Roc",
+          "quality": "Calidad eco",
+          "offline": true,
+          "initial": "mejorados",
+          "checkedToggle": false,
+          "requests": 0,
+          "meter": "60 FPS · 354 llamadas · 20 sectores · 1499 edificios · 0 pendientes · LOD 7/1/12 · Worker · KTX2 · 0 descargas · 0 caché · 0 fallos"
+        }
+      ]
+    },
+    "selection": [
+      "Alta web · alternancia, calidad y regreso verificados",
+      "Eco archivo sin red · alternancia, calidad y regreso verificados"
+    ]
+  },
+  "priorValidation": {
+    "code": "afb57503fc61a437e2fe4cbaf91edc5f72e82e46",
+    "reference": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+    "checks": {
+      "tests": 644,
+      "pass": 644,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "controls": [
+      "mandos",
+      "nitidez",
+      "superficies",
+      "retrovisores",
+      "navegador",
+      "avioneta",
+      "circulacion",
+      "carga"
+    ],
+    "packages": {
+      "reference": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+      "node": "v23.10.0 x64",
+      "files": {
+        "Brisa.html": {
+          "before": 16295384,
+          "bytes": 16391206,
+          "extra": 95822,
+          "sha256": "4edf86621e54684ae545a6580dc0f9c388fb913e96dfb51eb8283de913125b2f",
+          "unchanged": [
+            "physicsRevision",
+            "pack",
+            "levante",
+            "litoral",
+            "paseo",
+            "roofPack",
+            "fieldPack",
+            "reliefPack",
+            "rapierPack",
+            "ktx"
+          ]
+        },
+        "web/index.html": {
+          "before": 8599893,
+          "bytes": 8695715,
+          "extra": 95822,
+          "sha256": "a9811c1cacfd829084c7957c6a79caee0e942055bca8ec98c219b393d715890a",
+          "unchanged": [
+            "physicsRevision",
+            "pack",
+            "levante",
+            "litoral",
+            "paseo",
+            "zones"
+          ]
+        }
+      },
+      "zones": 440,
+      "worker": {
+        "before": 876011,
+        "bytes": 876073,
+        "verified": "Al retirar únicamente los nombres Palmera.Hoja y Palmera.Tronco se reproduce el worker original byte a byte."
+      },
+      "models": [
+        {
+          "url": "graphics/v2-banco-paseo-real.glb",
+          "gzip": 5714,
+          "bytes": 17816
+        },
+        {
+          "url": "graphics/v2-banco-paseo-low.glb",
+          "gzip": 3143,
+          "bytes": 8988
+        }
+      ],
+      "assets": [
+        "street.bench",
+        "street.bin",
+        "tree.palm",
+        "tree.pine",
+        "tree.olive",
+        "tree.cypress",
+        "plant.shrub",
+        "plant.hedge",
+        "plant.grass"
+      ],
+      "packHash": "1ba856d4abf7f3336ac35c840d76b7a74c5b4439ccb3dfa08801b3d674b76bf6",
+      "unchanged": [
+        "portada.webp",
+        "carga-vuelo.webp",
+        "carga-torreon.webp",
+        "carga-villa.webp",
+        "carga-galeria.webp",
+        "carga-trinimar.webp",
+        "carga-centro.webp",
+        "relieve.webp",
+        "cubiertas.webp",
+        "huerta.webp",
+        "rapier.gz",
+        "detalle.ktx2"
+      ],
+      "distFiles": 454
+    },
+    "collision": [
+      [
+        "Clásico",
+        "100",
+        "17.33",
+        "136",
+        "0.1039",
+        "0.1084"
+      ],
+      [
+        "Rapier",
+        "100",
+        "14.06",
+        "82",
+        "0.1254",
+        "0.1403"
+      ],
+      [
+        "5",
+        "Cadena",
+        "4",
+        "0.1189",
+        "0.6314"
+      ],
+      [
+        "5",
+        "Parada",
+        "0",
+        "0.1057",
+        "0.6750"
+      ],
+      [
+        "5",
+        "En marcha",
+        "0",
+        "0.1156",
+        "0.6713"
+      ],
+      [
+        "16",
+        "Cadena",
+        "5",
+        "0.2682",
+        "0.7976"
+      ],
+      [
+        "16",
+        "Parada",
+        "0",
+        "0.2546",
+        "0.8219"
+      ],
+      [
+        "16",
+        "En marcha",
+        "0",
+        "0.2933",
+        "0.8520"
+      ]
+    ],
+    "flight": [
+      "Alta Web Controles",
+      "Alta 1 Platja del Gurugú 179° · 0.5 km",
+      "Alta 2 El Serradal 008° · 1.5 km",
+      "Alta 3 La Ratlla 023° · 2.6 km",
+      "Alta 4 El Bassot 026° · 3.7 km",
+      "Alta 5 Heliòpolis 017° · 4.7 km",
+      "Alta 6 Eurosol 027° · 5.7 km",
+      "Alta 7 Els Terrers 052° · 6.6 km",
+      "Alta 8 Torre de Sant Vicent 051° · 7.3 km",
+      "Alta 9 Les Vil·les 048° · 8.2 km",
+      "Alta 10 Voramar 040° · 9.7 km",
+      "Alta 11 Nucli urbà 257° · 10.6 km",
+      "Alta 12 Sant Tomàs 228° · 12.0 km",
+      "Alta 13 Els Terrers 216° · 12.8 km",
+      "Alta 14 Eurosol 218° · 14.1 km",
+      "Alta 15 El Palmerar 208° · 14.9 km",
+      "Alta 16 La Ratlla 202° · 16.1 km",
+      "Alta De vuelta al coche · 0 errores",
+      "Eco HTML sin red Controles",
+      "Eco De vuelta al coche · 0 errores",
+      "Cenital HTML sin red Controles",
+      "Cenital De vuelta al coche · 0 errores"
+    ],
+    "traffic": [
+      "Alta desvío de 24 a 74 décimas tras la espera inicial",
+      "Alta http://127.0.0.1:5241/ · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 1",
+      "Eco desvío de 26 a 76 décimas tras la espera inicial",
+      "Eco archivo sin red · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 0",
+      "Arranque sin descarga, fallo de red y reintento correctos"
+    ]
+  }
+}

@@ -72,7 +72,9 @@ export function plume(){
     s.tri(p(u),m,t,c);s.tri(p(u),p(f-.004),m,c);s.tri(m,p(f-.004),t,c)
    }
  }
- return s.geometry()
+ const g=s.geometry()
+ g.name='Palmera.Hoja'
+ return g
 }
 export function bark(){
  const s=new Surface(),r=random(8)
@@ -85,7 +87,9 @@ export function bark(){
    s.tri(p(u,a,d),p(u,b,d),pt,'#513927')
    s.tri(p(u,a,d),pt,p(v,a,d),c);s.tri(p(v,a,d),pt,p(v,b,d),'#ba8d5f');s.tri(pt,p(u,b,d),p(v,b,d),c)
  }
- return s.geometry()
+ const g=s.geometry()
+ g.name='Palmera.Tronco'
+ return g
 }
 export function foliage(){
  const s=new Surface(),r=random(32)

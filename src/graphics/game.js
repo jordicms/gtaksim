@@ -1,0 +1,116 @@
+import {Vector3,Vector4} from 'three'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {createView as gameView} from '../render.js'
+import {presentation} from './assets/presentation.js'
+import {modelStore,modelSource} from './assets/models.js'
+import {library} from './assets/library.js'
+import {streetModel} from './assets/street.js'
+import {decorateStreet} from './materials/street.js'
+import {facadeControl,surfaceLibrary} from './materials/surfaces.js'
+import {wind} from './vegetation/wind.js'
+import {grow} from './vegetation/grove.js'
+import {applyShadows,profile} from './quality/profiles.js'
+import {daylight} from './lighting/daylight.js'
+import {filmControls} from './postprocessing/film.js'
+
+// Use the original game view for the city, controls, simulation and cameras.
+// Only the visual presentation of existing batches changes.
+export function createView(canvas,map,s,mobile,car,models,options){
+ const pack=window.graphicsPack
+ delete window.graphicsPack
+ if(!pack)return gameView(canvas,map,s,mobile,car,models,options)
+ const highAssets=library(pack.assets),ecoAssets=highAssets.replace('street.bench',pack.ecoBench)
+ const cache=modelStore({source:modelSource({pack:pack.models}),codecs:{meshopt:MeshoptDecoder},async generate(kind,signal){
+   if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
+   await new Promise(resolve=>requestAnimationFrame(resolve))
+   signal.throwIfAborted()
+   return streetModel(kind)
+ }})
+ const facade=facadeControl(options.surfaces)
+ const materials=surfaceLibrary(facade.maps)
+ const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()
+ const light={bounce:true,haze:true}
+ const useOriginalInEco=new Set(['tree.pine','tree.cypress','plant.hedge','plant.shrub','plant.grass'])
+ const toggle=document.getElementById('graphicsMode'),message=document.getElementById('graphicsNotice')
+ const initial=new URLSearchParams(location.search).get('graficos')
+ let enabled=initial!=='actual'&&initial!=='original'
+ let context,display,quality,showing=false,timer
+ function notify(text){
+   message.textContent=text
+   message.hidden=false
+   clearTimeout(timer)
+   timer=setTimeout(()=>message.hidden=true,1500)
+ }
+ function decorate(material,asset,depth){
+   if(asset.finish)decorateStreet(material,depth,trim,asset.hardware)
+   else{
+     materials.decorate(material,asset)
+     air.decorate(material,asset,depth)
+   }
+ }
+ const graphics={
+   post,
+   attach(value){context=value},
+   light(rhythm){if(enabled)daylight(context,rhythm,light)},
+   present(){
+     if(!enabled||s.flight)return
+     air.update(s.t,true)
+     display.before(context.camera,canvas.height,{
+       disabled:quality.high?null:useOriginalInEco,scale:quality.models,vegetation:quality.vegetation,
+       speed:s.speed,driving:!s.foot,seconds:s.t,
+       direction:direction.set(Math.sin(s.angle),0,-Math.cos(s.angle))
+     })
+     showing=true
+   }
+ }
+ const view=gameView(canvas,map,s,mobile,car,models,{...options,graphics,surfaces:facade.maps})
+ const resize=view.resize,draw=view.draw
+ function suspend(){
+   if(!showing)return
+   display.before(view.camera,canvas.height,{enabled:false})
+   display.after()
+   showing=false
+ }
+ function configure(){
+   facade.active.value=materials.active.value=enabled
+   trim.value.y=enabled?1:0
+   post.set({...quality.post,natural:enabled})
+   if(!enabled)suspend()
+   const label=enabled?'Mejorados':'Originales'
+   toggle.textContent='Gráficos · '+label
+   toggle.setAttribute('aria-pressed',String(enabled))
+   canvas.dataset.graphics=enabled?'mejorados':'originales'
+ }
+ view.resize=(high,clarity)=>{
+   if(!quality||high!==quality.high){
+     display?.dispose()
+     showing=false
+     quality=profile(high?'alto':'eco',{width:innerWidth,height:innerHeight,mobile})
+     cache.setLimit(quality.assetBytes)
+     post.enabled=high
+     applyShadows(context.sun,context.renderer,quality.shadowSize)
+     display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
+       onError(asset){notify(asset.label+' · Modelo de reserva')}})
+     configure()
+   }
+   resize(high,clarity)
+ }
+ view.draw=(...args)=>{
+   if(s.flight||s.room)suspend()
+   try{return draw(...args)}finally{display?.after()}
+ }
+ if(mobile)toggle.nextElementSibling.textContent='Toca para cambiar'
+ toggle.onclick=()=>{
+   enabled=!enabled
+   if(enabled)display.retry()
+   configure()
+   notify(toggle.textContent)
+ }
+ addEventListener('keydown',e=>{
+   if(e.code!=='KeyY'||e.repeat||e.metaKey||e.altKey||e.ctrlKey||s.dialog||s.photos.lens||
+     e.target?.matches?.('input,textarea,select,[contenteditable]')||canvas.hidden)return
+   toggle.click()
+ })
+ view.graphicsStats=()=>({enabled,profile:quality?.id,...display?.stats()})
+ return view
+}

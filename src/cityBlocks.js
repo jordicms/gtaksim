@@ -1,3 +1,4 @@
+import {steppedRows} from './painterRows.js'
 import galleries from '../data/balconadas.json' with {type:'json'}
 import {highBalconies} from './highBalconies.js'
 import peaks from '../data/cumbreras.json' with {type:'json'}
@@ -9,7 +10,9 @@ import {gualHomes} from './gualHomes.js'
 import {salinesHomes} from './salines.js'
 import plans from '../data/familias.json' with {type:'json'}
 import {retailBlocks} from './shops.js'
-import {residentialFronts} from './rowHomes.js'
+import {residentialFronts,sideWalls} from './rowHomes.js'
+import {planSignature} from './roofPlan.js'
+import raised from '../data/rellanos.json' with {type:'json'}
 
 // Keep the inferred elevations out of the street directory, shop
 // placement and pavement plans. The same geometry drives web and offline.
@@ -23,5 +26,7 @@ export function cityBlocks(map,solid){
  verandaFinishes(map,buildings,fronts)
  roofFamilies(map,buildings,fronts,surveyed,peaks)
  highBalconies(map,buildings,fronts,galleries)
+ fronts.painters=steppedRows(buildings,surveyed)
+ if(raised.signature===planSignature(map.buildings))sideWalls(fronts,buildings,surveyed,raised.rows,true)
  return {buildings,labels,fronts,surveyed}
 }

@@ -1,0 +1,1119 @@
+{
+  "commit": "afb57503fc61a437e2fe4cbaf91edc5f72e82e46",
+  "reference": "7e3596f1a5e91bda920cac30031e29852fed1f00",
+  "note": "A es la ciudad original, B es la compilación habitual con gráficos mejorados. Cada toma suma 180 intervalos tras 40 de calentamiento. FPS ponderados por tiempo aproximado a partir de las frecuencias de cada toma, redondeadas a dos decimales. Mediana de los tiempos medianos y de los p95 y p99 por toma en ms. Llamadas y triángulos son medias de medianas. lapEnd contiene GPU estimada, heap, búferes en MiB y sectores al final de cada vuelta.",
+  "profiles": {
+    "Alta": {
+      "cases": [
+        {
+          "version": "A",
+          "fps": 59.97,
+          "firstMs": 3472,
+          "load": 4.01,
+          "max": 28.2,
+          "buffers": [
+            "1280×720"
+          ],
+          "lapEnd": [
+            [
+              574.59,
+              228.94,
+              209.85,
+              42
+            ],
+            [
+              576.21,
+              229.62,
+              209.85,
+              42
+            ]
+          ]
+        },
+        {
+          "version": "B",
+          "fps": 59.99,
+          "firstMs": 3361,
+          "load": 3.19,
+          "max": 35.6,
+          "buffers": [
+            "1280×720"
+          ],
+          "lapEnd": [
+            [
+              576.95,
+              231.34,
+              211.55,
+              42
+            ],
+            [
+              578.56,
+              231.82,
+              211.55,
+              42
+            ]
+          ]
+        },
+        {
+          "version": "B",
+          "fps": 59.97,
+          "firstMs": 3341,
+          "load": 3.19,
+          "max": 32.3,
+          "buffers": [
+            "1280×720"
+          ],
+          "lapEnd": [
+            [
+              576.95,
+              231.34,
+              211.55,
+              42
+            ],
+            [
+              578.56,
+              231.84,
+              211.55,
+              42
+            ]
+          ]
+        },
+        {
+          "version": "A",
+          "fps": 59.97,
+          "firstMs": 3260,
+          "load": 3.45,
+          "max": 26.8,
+          "buffers": [
+            "1280×720"
+          ],
+          "lapEnd": [
+            [
+              574.59,
+              228.94,
+              209.85,
+              42
+            ],
+            [
+              576.21,
+              229.47,
+              209.85,
+              42
+            ]
+          ]
+        }
+      ],
+      "original": {
+        "intervals": 7920,
+        "fps": 59.97,
+        "median": 16.6,
+        "p95": 18.85,
+        "p99": 19.8,
+        "max": 28.2,
+        "worst": "heliopolis",
+        "calls": 533,
+        "triangles": 1646789,
+        "readyMs": 546,
+        "load": 3.58,
+        "buildP95": 8.3,
+        "heapMiB": 232.02,
+        "arraysMiB": 207.08,
+        "gpuMiB": 573.48,
+        "maxGPU": 591.86
+      },
+      "proposal": {
+        "intervals": 7920,
+        "fps": 59.98,
+        "median": 16.6,
+        "p95": 18.5,
+        "p99": 19.6,
+        "max": 35.6,
+        "worst": "heliopolis",
+        "calls": 540,
+        "triangles": 1628308,
+        "readyMs": 563,
+        "load": 3.19,
+        "buildP95": 8.3,
+        "heapMiB": 234.2,
+        "arraysMiB": 208.9,
+        "gpuMiB": 575.9,
+        "maxGPU": 594.04
+      },
+      "scenes": {
+        "centro": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.6,
+            "p95": 18.75,
+            "p99": 19.8,
+            "max": 23.5,
+            "worst": "centro",
+            "calls": 610,
+            "triangles": 1828768,
+            "readyMs": 568,
+            "load": 3.97,
+            "buildP95": 7.2,
+            "heapMiB": 234.95,
+            "arraysMiB": 213.68,
+            "gpuMiB": 507.26,
+            "maxGPU": 586.06
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.6,
+            "p95": 18.45,
+            "p99": 19.45,
+            "max": 21.8,
+            "worst": "centro",
+            "calls": 614,
+            "triangles": 1836328,
+            "readyMs": 609,
+            "load": 3.46,
+            "buildP95": 7.75,
+            "heapMiB": 236.9,
+            "arraysMiB": 214.73,
+            "gpuMiB": 508.68,
+            "maxGPU": 587.96
+          }
+        },
+        "ferrandis": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.6,
+            "p95": 18.6,
+            "p99": 19.9,
+            "max": 22.2,
+            "worst": "ferrandis",
+            "calls": 591,
+            "triangles": 1882711,
+            "readyMs": 480,
+            "load": 3.9,
+            "buildP95": 8.8,
+            "heapMiB": 221.82,
+            "arraysMiB": 194.76,
+            "gpuMiB": 496,
+            "maxGPU": 572.38
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.7,
+            "p95": 18.3,
+            "p99": 19.25,
+            "max": 20,
+            "worst": "ferrandis",
+            "calls": 599,
+            "triangles": 1878303,
+            "readyMs": 524,
+            "load": 3.3,
+            "buildP95": 8.25,
+            "heapMiB": 224.01,
+            "arraysMiB": 196.35,
+            "gpuMiB": 497.97,
+            "maxGPU": 574.84
+          }
+        },
+        "horquilla": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.7,
+            "p95": 18.15,
+            "p99": 19.15,
+            "max": 20.2,
+            "worst": "horquilla",
+            "calls": 309,
+            "triangles": 821761,
+            "readyMs": 627,
+            "load": 3.78,
+            "buildP95": 7.1,
+            "heapMiB": 231.62,
+            "arraysMiB": 179.84,
+            "gpuMiB": 491.21,
+            "maxGPU": 567.14
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.6,
+            "p95": 18.1,
+            "p99": 18.75,
+            "max": 19.8,
+            "worst": "horquilla",
+            "calls": 317,
+            "triangles": 869045,
+            "readyMs": 642,
+            "load": 3.35,
+            "buildP95": 6.7,
+            "heapMiB": 234.09,
+            "arraysMiB": 181.73,
+            "gpuMiB": 493.54,
+            "maxGPU": 569.64
+          }
+        },
+        "centro-noche": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.92,
+            "median": 16.6,
+            "p95": 19.1,
+            "p99": 21.95,
+            "max": 27.2,
+            "worst": "centro-noche",
+            "calls": 663,
+            "triangles": 2077732,
+            "readyMs": 631,
+            "load": 3.64,
+            "buildP95": 7.95,
+            "heapMiB": 235.18,
+            "arraysMiB": 211.66,
+            "gpuMiB": 508.33,
+            "maxGPU": 583.95
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.55,
+            "p95": 18.85,
+            "p99": 22.4,
+            "max": 24.2,
+            "worst": "centro-noche",
+            "calls": 668,
+            "triangles": 2085560,
+            "readyMs": 664,
+            "load": 3.19,
+            "buildP95": 7.95,
+            "heapMiB": 237.38,
+            "arraysMiB": 212.92,
+            "gpuMiB": 510.11,
+            "maxGPU": 585.89
+          }
+        },
+        "vitrinas-bayer": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.65,
+            "p95": 18.85,
+            "p99": 19.8,
+            "max": 20.7,
+            "worst": "vitrinas-bayer",
+            "calls": 484,
+            "triangles": 1597215,
+            "readyMs": 100,
+            "load": 3.59,
+            "buildP95": 6.05,
+            "heapMiB": 238.19,
+            "arraysMiB": 214.33,
+            "gpuMiB": 516.99,
+            "maxGPU": 591.86
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.65,
+            "p95": 18.55,
+            "p99": 19.8,
+            "max": 23.1,
+            "worst": "vitrinas-bayer",
+            "calls": 487,
+            "triangles": 1567355,
+            "readyMs": 122,
+            "load": 3.22,
+            "buildP95": 5.4,
+            "heapMiB": 240.37,
+            "arraysMiB": 215.83,
+            "gpuMiB": 519.16,
+            "maxGPU": 594.04
+          }
+        },
+        "vuelo": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.6,
+            "p95": 19.2,
+            "p99": 25.7,
+            "max": 27.4,
+            "worst": "vuelo",
+            "calls": 872,
+            "triangles": 1961786,
+            "readyMs": 801,
+            "load": 3.63,
+            "buildP95": 8.65,
+            "heapMiB": 232.31,
+            "arraysMiB": 207.79,
+            "gpuMiB": 566.39,
+            "maxGPU": 581.16
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 60,
+            "median": 16.7,
+            "p95": 18.65,
+            "p99": 25.1,
+            "max": 27.8,
+            "worst": "vuelo",
+            "calls": 872,
+            "triangles": 1961786,
+            "readyMs": 787,
+            "load": 3.12,
+            "buildP95": 7.8,
+            "heapMiB": 234.25,
+            "arraysMiB": 208.91,
+            "gpuMiB": 568.16,
+            "maxGPU": 582.93
+          }
+        },
+        "heliopolis": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.55,
+            "p95": 19.05,
+            "p99": 20.55,
+            "max": 28.2,
+            "worst": "heliopolis",
+            "calls": 791,
+            "triangles": 1958566,
+            "readyMs": 224,
+            "load": 3.54,
+            "buildP95": 10.45,
+            "heapMiB": 226.73,
+            "arraysMiB": 202.54,
+            "gpuMiB": 571.42,
+            "maxGPU": 579.03
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.95,
+            "median": 16.65,
+            "p95": 19.05,
+            "p99": 26.1,
+            "max": 35.6,
+            "worst": "heliopolis",
+            "calls": 802,
+            "triangles": 1938740,
+            "readyMs": 310,
+            "load": 3.03,
+            "buildP95": 9.75,
+            "heapMiB": 229.37,
+            "arraysMiB": 205.01,
+            "gpuMiB": 574.53,
+            "maxGPU": 582.14
+          }
+        },
+        "botavara": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.7,
+            "p95": 19.05,
+            "p99": 19.85,
+            "max": 22,
+            "worst": "botavara",
+            "calls": 282,
+            "triangles": 1326060,
+            "readyMs": 425,
+            "load": 3.38,
+            "buildP95": 8.25,
+            "heapMiB": 221.91,
+            "arraysMiB": 197.79,
+            "gpuMiB": 560.61,
+            "maxGPU": 567.03
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.65,
+            "p95": 18.6,
+            "p99": 19.6,
+            "max": 25,
+            "worst": "botavara",
+            "calls": 288,
+            "triangles": 1181586,
+            "readyMs": 444,
+            "load": 2.92,
+            "buildP95": 8.45,
+            "heapMiB": 224.49,
+            "arraysMiB": 199.84,
+            "gpuMiB": 563.34,
+            "maxGPU": 569.76
+          }
+        },
+        "los-olivos-de-cremaller": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.65,
+            "p95": 18.85,
+            "p99": 19.7,
+            "max": 20.5,
+            "worst": "los-olivos-de-cremaller",
+            "calls": 419,
+            "triangles": 2020612,
+            "readyMs": 548,
+            "load": 3.43,
+            "buildP95": 9.15,
+            "heapMiB": 234.86,
+            "arraysMiB": 218.22,
+            "gpuMiB": 578.18,
+            "maxGPU": 580.66
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 60.01,
+            "median": 16.65,
+            "p95": 18.3,
+            "p99": 19.35,
+            "max": 23.1,
+            "worst": "los-olivos-de-cremaller",
+            "calls": 431,
+            "triangles": 1988716,
+            "readyMs": 571,
+            "load": 3.23,
+            "buildP95": 11.25,
+            "heapMiB": 237.32,
+            "arraysMiB": 220.18,
+            "gpuMiB": 580.81,
+            "maxGPU": 583.3
+          }
+        },
+        "las-tejas-de-vicent": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.7,
+            "p95": 18.8,
+            "p99": 19.45,
+            "max": 21.3,
+            "worst": "las-tejas-de-vicent",
+            "calls": 416,
+            "triangles": 1252805,
+            "readyMs": 594,
+            "load": 3.6,
+            "buildP95": 8.05,
+            "heapMiB": 237.86,
+            "arraysMiB": 207.08,
+            "gpuMiB": 577.42,
+            "maxGPU": 579.86
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.7,
+            "p95": 18.35,
+            "p99": 19.15,
+            "max": 21.2,
+            "worst": "las-tejas-de-vicent",
+            "calls": 420,
+            "triangles": 1226597,
+            "readyMs": 621,
+            "load": 3.22,
+            "buildP95": 9,
+            "heapMiB": 240.28,
+            "arraysMiB": 208.96,
+            "gpuMiB": 579.91,
+            "maxGPU": 582.35
+          }
+        },
+        "la-piscina-de-remolins": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.7,
+            "p95": 18.55,
+            "p99": 19.35,
+            "max": 20,
+            "worst": "la-piscina-de-remolins",
+            "calls": 431,
+            "triangles": 1386668,
+            "readyMs": 539,
+            "load": 3.65,
+            "buildP95": 10.5,
+            "heapMiB": 229.21,
+            "arraysMiB": 209.85,
+            "gpuMiB": 575.4,
+            "maxGPU": 576.21
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.6,
+            "p95": 18.45,
+            "p99": 19.3,
+            "max": 20.1,
+            "worst": "la-piscina-de-remolins",
+            "calls": 439,
+            "triangles": 1377372,
+            "readyMs": 561,
+            "load": 3.17,
+            "buildP95": 11.5,
+            "heapMiB": 231.58,
+            "arraysMiB": 211.55,
+            "gpuMiB": 577.76,
+            "maxGPU": 578.56
+          }
+        }
+      }
+    },
+    "Eco": {
+      "cases": [
+        {
+          "version": "A",
+          "fps": 59.98,
+          "firstMs": 3156,
+          "load": 3.65,
+          "max": 27.6,
+          "buffers": [
+            "844×390"
+          ],
+          "lapEnd": [
+            [
+              369.47,
+              217.87,
+              182.42,
+              21
+            ],
+            [
+              370.73,
+              218.24,
+              182.42,
+              21
+            ]
+          ]
+        },
+        {
+          "version": "B",
+          "fps": 59.97,
+          "firstMs": 3159,
+          "load": 4.2,
+          "max": 43.4,
+          "buffers": [
+            "844×390"
+          ],
+          "lapEnd": [
+            [
+              369.56,
+              219.53,
+              183.12,
+              21
+            ],
+            [
+              370.83,
+              220.01,
+              183.12,
+              21
+            ]
+          ]
+        },
+        {
+          "version": "B",
+          "fps": 59.98,
+          "firstMs": 3309,
+          "load": 4.02,
+          "max": 27.5,
+          "buffers": [
+            "844×390"
+          ],
+          "lapEnd": [
+            [
+              369.56,
+              219.53,
+              183.12,
+              21
+            ],
+            [
+              370.83,
+              220.01,
+              183.12,
+              21
+            ]
+          ]
+        },
+        {
+          "version": "A",
+          "fps": 59.98,
+          "firstMs": 3389,
+          "load": 3.15,
+          "max": 29.7,
+          "buffers": [
+            "844×390"
+          ],
+          "lapEnd": [
+            [
+              369.47,
+              217.85,
+              182.42,
+              21
+            ],
+            [
+              370.73,
+              218.23,
+              182.42,
+              21
+            ]
+          ]
+        }
+      ],
+      "original": {
+        "intervals": 7920,
+        "fps": 59.98,
+        "median": 16.6,
+        "p95": 18.6,
+        "p99": 19.8,
+        "max": 29.7,
+        "worst": "vuelo",
+        "calls": 320,
+        "triangles": 920993,
+        "readyMs": 268,
+        "load": 3.58,
+        "buildP95": 8.25,
+        "heapMiB": 217.72,
+        "arraysMiB": 176.17,
+        "gpuMiB": 369.09,
+        "maxGPU": 380.3
+      },
+      "proposal": {
+        "intervals": 7920,
+        "fps": 59.97,
+        "median": 16.7,
+        "p95": 18.6,
+        "p99": 19.7,
+        "max": 43.4,
+        "worst": "horquilla",
+        "calls": 321,
+        "triangles": 916620,
+        "readyMs": 279,
+        "load": 4.12,
+        "buildP95": 8.55,
+        "heapMiB": 219.46,
+        "arraysMiB": 177.04,
+        "gpuMiB": 369.37,
+        "maxGPU": 380.64
+      },
+      "scenes": {
+        "centro": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.65,
+            "p95": 18.8,
+            "p99": 20.05,
+            "max": 22.8,
+            "worst": "centro",
+            "calls": 373,
+            "triangles": 1093095,
+            "readyMs": 325,
+            "load": 3.68,
+            "buildP95": 9.5,
+            "heapMiB": 218.17,
+            "arraysMiB": 178.85,
+            "gpuMiB": 318.85,
+            "maxGPU": 374.51
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.7,
+            "p95": 18.85,
+            "p99": 20.55,
+            "max": 27.6,
+            "worst": "centro",
+            "calls": 373,
+            "triangles": 1093095,
+            "readyMs": 331,
+            "load": 4.02,
+            "buildP95": 9.4,
+            "heapMiB": 219.69,
+            "arraysMiB": 179.45,
+            "gpuMiB": 318.95,
+            "maxGPU": 374.6
+          }
+        },
+        "ferrandis": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.6,
+            "p95": 18.7,
+            "p99": 19.6,
+            "max": 23.5,
+            "worst": "ferrandis",
+            "calls": 391,
+            "triangles": 992679,
+            "readyMs": 219,
+            "load": 3.68,
+            "buildP95": 7.8,
+            "heapMiB": 211.69,
+            "arraysMiB": 168.36,
+            "gpuMiB": 313.47,
+            "maxGPU": 369.05
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.7,
+            "p95": 18.45,
+            "p99": 19.5,
+            "max": 21.9,
+            "worst": "ferrandis",
+            "calls": 393,
+            "triangles": 987599,
+            "readyMs": 238,
+            "load": 3.97,
+            "buildP95": 8.3,
+            "heapMiB": 213.4,
+            "arraysMiB": 169.32,
+            "gpuMiB": 313.94,
+            "maxGPU": 369.51
+          }
+        },
+        "horquilla": {
+          "original": {
+            "intervals": 720,
+            "fps": 60,
+            "median": 16.65,
+            "p95": 18.35,
+            "p99": 19.35,
+            "max": 20.2,
+            "worst": "horquilla",
+            "calls": 149,
+            "triangles": 544189,
+            "readyMs": 184,
+            "load": 3.5,
+            "buildP95": 9.3,
+            "heapMiB": 214,
+            "arraysMiB": 159.39,
+            "gpuMiB": 310.5,
+            "maxGPU": 365.63
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.92,
+            "median": 16.7,
+            "p95": 18.45,
+            "p99": 19.25,
+            "max": 43.4,
+            "worst": "horquilla",
+            "calls": 149,
+            "triangles": 544189,
+            "readyMs": 184,
+            "load": 3.89,
+            "buildP95": 9.4,
+            "heapMiB": 215.65,
+            "arraysMiB": 160.09,
+            "gpuMiB": 310.59,
+            "maxGPU": 365.72
+          }
+        },
+        "centro-noche": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.65,
+            "p95": 18.35,
+            "p99": 19.8,
+            "max": 21.5,
+            "worst": "centro-noche",
+            "calls": 379,
+            "triangles": 1080163,
+            "readyMs": 319,
+            "load": 3.38,
+            "buildP95": 7.7,
+            "heapMiB": 218.71,
+            "arraysMiB": 180.75,
+            "gpuMiB": 321.14,
+            "maxGPU": 376.21
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.99,
+            "median": 16.65,
+            "p95": 18.25,
+            "p99": 20.15,
+            "max": 22.8,
+            "worst": "centro-noche",
+            "calls": 379,
+            "triangles": 1080163,
+            "readyMs": 316,
+            "load": 3.9,
+            "buildP95": 7.7,
+            "heapMiB": 220.36,
+            "arraysMiB": 181.42,
+            "gpuMiB": 321.24,
+            "maxGPU": 376.3
+          }
+        },
+        "vitrinas-bayer": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.55,
+            "p95": 19.05,
+            "p99": 19.75,
+            "max": 23.8,
+            "worst": "vitrinas-bayer",
+            "calls": 276,
+            "triangles": 886371,
+            "readyMs": 49,
+            "load": 3.51,
+            "buildP95": 4.75,
+            "heapMiB": 219.51,
+            "arraysMiB": 181.2,
+            "gpuMiB": 325.52,
+            "maxGPU": 380.3
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.7,
+            "p95": 18.7,
+            "p99": 19.65,
+            "max": 27.5,
+            "worst": "vitrinas-bayer",
+            "calls": 279,
+            "triangles": 873363,
+            "readyMs": 106,
+            "load": 4.03,
+            "buildP95": 4.7,
+            "heapMiB": 221.5,
+            "arraysMiB": 182.13,
+            "gpuMiB": 325.87,
+            "maxGPU": 380.64
+          }
+        },
+        "vuelo": {
+          "original": {
+            "intervals": 720,
+            "fps": 60.01,
+            "median": 16.7,
+            "p95": 18.2,
+            "p99": 25.85,
+            "max": 29.7,
+            "worst": "vuelo",
+            "calls": 557,
+            "triangles": 1024607,
+            "readyMs": 428,
+            "load": 3.51,
+            "buildP95": 8.1,
+            "heapMiB": 216.66,
+            "arraysMiB": 176.55,
+            "gpuMiB": 360.78,
+            "maxGPU": 373.81
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.6,
+            "p95": 18.15,
+            "p99": 26.4,
+            "max": 27.4,
+            "worst": "vuelo",
+            "calls": 557,
+            "triangles": 1024607,
+            "readyMs": 435,
+            "load": 3.91,
+            "buildP95": 8,
+            "heapMiB": 218.49,
+            "arraysMiB": 177.24,
+            "gpuMiB": 360.88,
+            "maxGPU": 373.9
+          }
+        },
+        "heliopolis": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.95,
+            "median": 16.65,
+            "p95": 18.75,
+            "p99": 19.7,
+            "max": 24,
+            "worst": "heliopolis",
+            "calls": 574,
+            "triangles": 966755,
+            "readyMs": 115,
+            "load": 3.71,
+            "buildP95": 9.5,
+            "heapMiB": 215.24,
+            "arraysMiB": 175.79,
+            "gpuMiB": 365.44,
+            "maxGPU": 371.25
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.6,
+            "p95": 18.65,
+            "p99": 19.7,
+            "max": 24.5,
+            "worst": "heliopolis",
+            "calls": 575,
+            "triangles": 974203,
+            "readyMs": 142,
+            "load": 4.18,
+            "buildP95": 9.7,
+            "heapMiB": 217.1,
+            "arraysMiB": 176.87,
+            "gpuMiB": 365.9,
+            "maxGPU": 371.71
+          }
+        },
+        "botavara": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.6,
+            "p95": 18.75,
+            "p99": 20,
+            "max": 24.8,
+            "worst": "botavara",
+            "calls": 114,
+            "triangles": 664771,
+            "readyMs": 183,
+            "load": 3.61,
+            "buildP95": 7.65,
+            "heapMiB": 212.49,
+            "arraysMiB": 173,
+            "gpuMiB": 361.11,
+            "maxGPU": 365.96
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.65,
+            "p95": 18.65,
+            "p99": 19.5,
+            "max": 20.8,
+            "worst": "botavara",
+            "calls": 114,
+            "triangles": 627307,
+            "readyMs": 188,
+            "load": 4.4,
+            "buildP95": 8.7,
+            "heapMiB": 214.45,
+            "arraysMiB": 174.09,
+            "gpuMiB": 361.59,
+            "maxGPU": 366.43
+          }
+        },
+        "los-olivos-de-cremaller": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.96,
+            "median": 16.7,
+            "p95": 18.55,
+            "p99": 19.8,
+            "max": 21.8,
+            "worst": "los-olivos-de-cremaller",
+            "calls": 248,
+            "triangles": 1189261,
+            "readyMs": 344,
+            "load": 3.48,
+            "buildP95": 10.9,
+            "heapMiB": 219.22,
+            "arraysMiB": 186.15,
+            "gpuMiB": 371.35,
+            "maxGPU": 373.56
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.7,
+            "p95": 18.45,
+            "p99": 19.15,
+            "max": 22.6,
+            "worst": "los-olivos-de-cremaller",
+            "calls": 248,
+            "triangles": 1189261,
+            "readyMs": 359,
+            "load": 4.36,
+            "buildP95": 9.5,
+            "heapMiB": 221.08,
+            "arraysMiB": 186.84,
+            "gpuMiB": 371.44,
+            "maxGPU": 373.65
+          }
+        },
+        "las-tejas-de-vicent": {
+          "original": {
+            "intervals": 720,
+            "fps": 59.97,
+            "median": 16.65,
+            "p95": 18.8,
+            "p99": 19.7,
+            "max": 21.9,
+            "worst": "las-tejas-de-vicent",
+            "calls": 206,
+            "triangles": 724728,
+            "readyMs": 279,
+            "load": 3.46,
+            "buildP95": 8.5,
+            "heapMiB": 220.75,
+            "arraysMiB": 179.34,
+            "gpuMiB": 371.72,
+            "maxGPU": 373.72
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.6,
+            "p95": 18.65,
+            "p99": 20.7,
+            "max": 23.7,
+            "worst": "las-tejas-de-vicent",
+            "calls": 206,
+            "triangles": 724728,
+            "readyMs": 285,
+            "load": 4.31,
+            "buildP95": 8.6,
+            "heapMiB": 222.6,
+            "arraysMiB": 180.07,
+            "gpuMiB": 371.81,
+            "maxGPU": 373.81
+          }
+        },
+        "la-piscina-de-remolins": {
+          "original": {
+            "intervals": 720,
+            "fps": 60,
+            "median": 16.6,
+            "p95": 18.5,
+            "p99": 19,
+            "max": 20.5,
+            "worst": "la-piscina-de-remolins",
+            "calls": 258,
+            "triangles": 964304,
+            "readyMs": 285,
+            "load": 3.42,
+            "buildP95": 9.9,
+            "heapMiB": 218.05,
+            "arraysMiB": 182.42,
+            "gpuMiB": 370.1,
+            "maxGPU": 370.73
+          },
+          "proposal": {
+            "intervals": 720,
+            "fps": 59.98,
+            "median": 16.65,
+            "p95": 18.6,
+            "p99": 19.35,
+            "max": 20,
+            "worst": "la-piscina-de-remolins",
+            "calls": 258,
+            "triangles": 964304,
+            "readyMs": 330,
+            "load": 4.21,
+            "buildP95": 12.25,
+            "heapMiB": 219.77,
+            "arraysMiB": 183.12,
+            "gpuMiB": 370.19,
+            "maxGPU": 370.83
+          }
+        }
+      }
+    }
+  }
+}

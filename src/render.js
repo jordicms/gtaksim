@@ -24,6 +24,7 @@ import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
 
 export function createView(canvas,map,s,mobile,gt,models,options){
+ const graphics=options?.graphics
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
@@ -85,19 +86,20 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const interiors=insideView(models)
  const race=raceView(scene,upper,fleet.cars)
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
- const post=optics(renderer,camera),walker=new T.Vector3()
+ const post=optics(renderer,camera,graphics?.post),walker=new T.Vector3()
+ graphics?.attach?.({scene,camera,renderer,sun,fill,world})
  let resolution
  function buffer(high){
    const lens=s.photos.lens
-   renderer.setDrawingBufferSize(lens?900:innerWidth,lens?600:innerHeight,lens?1:resolution.value)
-   post.resize(high)
+   renderer.setDrawingBufferSize(lens?900:innerWidth,lens?600:innerHeight,lens?1:graphics?.resolution??resolution.value)
+   post.resize(graphics?.post?.enabled??high)
  }
  function resize(high,mode='auto'){
-   range=high?450:260
+   range=graphics?.ground?.draw??(high?450:260)
    resolution=adaptiveScale(displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio}))
    buffer(high)
    camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
-   renderer.shadowMap.enabled=high;renderer.shadowMap.type=T.PCFShadowMap
+   renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active){
    if(!mobile||!resolution?.frame(ms,active&&!s.photos.lens))return
@@ -142,7 +144,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
@@ -158,7 +160,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const mountains=T.MathUtils.smoothstep(ground,38,132)
    const air=flying?T.MathUtils.smoothstep(flying.h,1,44):0
    world.horizon(flying,range>300)
-   world.farView(flying,(range>300?airborne.high:airborne.eco).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
+   world.farView(flying,(graphics?.air??(range>300?airborne.high:airborne.eco)).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
    const coastHaze=map.airfield?T.MathUtils.smoothstep(p[1],5200,5950):0
    const density=(range<300?.0056:.00345)*(1.-.56*mountains)*(1.-coastHaze*.34)
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
@@ -260,6 +262,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33
      camera.lookAt(tx,ground+jump*.85+grade*ahead+(mode===2?1.1:mode===1?raised*2.4:eyeLevel),tz)
    }
+   graphics?.camera?.(camera)
    const {x,z}=camera.position
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
@@ -270,11 +273,13 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    }
    for(const time of world.breezes)time.value=s.t
    world.glow.update(x,z,1-light)
-   nightLights(camera,1-light,range>300)
-   reflectionsAt(range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
+   nightLights(camera,1-light,graphics?.lighting??range>300)
+   graphics?.light?.(s.rhythm)
+   reflectionsAt(graphics?.reflections??range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)
    const rear=mirrors(s,car,inside,range>300)
+   graphics?.present?.()
    // Stagger the extra rear pass and the 2048² sun map. Reuse a single
    // recent shadow for one frame only, never on a camera cut or fast jump.
    if(rear&&range>300&&dt>0&&dt<.04&&Math.abs(s.speed)*dt<.55&&sun.shadow.map){

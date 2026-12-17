@@ -1,0 +1,8895 @@
+{
+  "source": "Benicassim_assets_3D_v2.zip",
+  "sha256": "ab31b2459037d95b413fc8b6ea90a5f8305a281cf130c5169d717405e7c5dbde",
+  "bytes": 30256886,
+  "exporter": "Khronos glTF Blender I/O v5.3.43",
+  "rows": [
+    {
+      "key": "banco_paseo",
+      "style": "real",
+      "sha256": "d17536fefd980d88ca1bf6afcf845332fe050912724062a14afe4127fd8daee5",
+      "bytes": 52440,
+      "gzip": 15940,
+      "geometryBytes": 50496,
+      "triangles": 1936,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        1.8,
+        0.86172,
+        0.5987
+      ],
+      "min": [
+        -0.9,
+        -0.00299,
+        -0.2987
+      ],
+      "max": [
+        0.9,
+        0.85873,
+        0.3
+      ],
+      "center": [
+        0,
+        0.42787,
+        0.00065
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 1620,
+      "positions": 1012,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1620,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_green_real",
+          "wood_slat_real"
+        ],
+        "metal": [
+          0,
+          0.6
+        ],
+        "roughness": [
+          0.45,
+          0.6
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "banco_paseo",
+      "style": "low",
+      "sha256": "39c34b02974d22b51472d4bab754e27f9d0ed7f2bd5809b72b4aa5fa6f70e76e",
+      "bytes": 21896,
+      "gzip": 5083,
+      "geometryBytes": 19968,
+      "triangles": 384,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        1.8,
+        0.85948,
+        0.57294
+      ],
+      "min": [
+        -0.9,
+        -0.00242,
+        -0.2987
+      ],
+      "max": [
+        0.9,
+        0.85707,
+        0.27424
+      ],
+      "center": [
+        0,
+        0.42733,
+        -0.01223
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 736,
+      "positions": 224,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 736,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_green_low",
+          "wood_slat_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.6
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "banco_paseo",
+      "style": "toon",
+      "sha256": "66fa9cd24b34d5ecf4a3eaf2f91a426d4ee28393bc3bc62ca9cb5340a45d2852",
+      "bytes": 101880,
+      "gzip": 31674,
+      "geometryBytes": 99168,
+      "triangles": 3616,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        1.81548,
+        0.87372,
+        0.61392
+      ],
+      "min": [
+        -0.90774,
+        -0.00847,
+        -0.30619
+      ],
+      "max": [
+        0.90774,
+        0.86525,
+        0.30774
+      ],
+      "center": [
+        0,
+        0.42839,
+        0.00078
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 3228,
+      "positions": 1896,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 3228,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_green_toon_toon",
+          "wood_slat_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "real",
+      "sha256": "052884c5a55cc2e6469a577a6bd0a4c3c46b512273a4fd186eae625934ceae6c",
+      "bytes": 23004,
+      "gzip": 6724,
+      "geometryBytes": 21144,
+      "triangles": 836,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2,
+        0.42,
+        0.55
+      ],
+      "min": [
+        -1,
+        0,
+        -0.275
+      ],
+      "max": [
+        1,
+        0.42,
+        0.275
+      ],
+      "center": [
+        0,
+        0.21,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 672,
+      "positions": 432,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 672,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "concrete_real",
+          "wood_light_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "low",
+      "sha256": "b37524ab4e91c4e8c7ca7deb78abbe724f4bbcd56a4cf6bd05c9f21a8ceb6003",
+      "bytes": 6380,
+      "gzip": 1308,
+      "geometryBytes": 4536,
+      "triangles": 84,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2,
+        0.42,
+        0.55
+      ],
+      "min": [
+        -1,
+        0,
+        -0.275
+      ],
+      "max": [
+        1,
+        0.42,
+        0.275
+      ],
+      "center": [
+        0,
+        0.21,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 168,
+      "positions": 56,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 168,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "concrete_low",
+          "wood_light_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "banco_hormigon",
+      "style": "toon",
+      "sha256": "7f9c1a4954aa3f0fdd2979fb3ac474a3e5857b55573be39c7f4d35f2af27ebf4",
+      "bytes": 44936,
+      "gzip": 12383,
+      "geometryBytes": 42288,
+      "triangles": 1672,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        2.01573,
+        0.4356,
+        0.56573
+      ],
+      "min": [
+        -1.00786,
+        -0.00786,
+        -0.28286
+      ],
+      "max": [
+        1.00786,
+        0.42774,
+        0.28286
+      ],
+      "center": [
+        0,
+        0.20994,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 1344,
+      "positions": 864,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1344,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "concrete_toon_toon",
+          "wood_light_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "papelera",
+      "style": "real",
+      "sha256": "57bfccc2ec89bdc5256e3933ff6f1d566a49bb7bcaa01a8c84912739e7de569f",
+      "bytes": 21948,
+      "gzip": 6351,
+      "geometryBytes": 20040,
+      "triangles": 636,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.505,
+        0.95,
+        0.44
+      ],
+      "min": [
+        -0.285,
+        0,
+        -0.22
+      ],
+      "max": [
+        0.22,
+        0.95,
+        0.22
+      ],
+      "center": [
+        -0.0325,
+        0.475,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "-X poste",
+      "vertices": 676,
+      "positions": 356,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 676,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bin_green_real",
+          "iron_black_real"
+        ],
+        "metal": [
+          0.3,
+          0.7
+        ],
+        "roughness": [
+          0.4,
+          0.5
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "papelera",
+      "style": "low",
+      "sha256": "c19ad7dfb0209394231e1ac951decea1193baea0e179fc48e4ac13ed889ca8c4",
+      "bytes": 7648,
+      "gzip": 2053,
+      "geometryBytes": 6528,
+      "triangles": 132,
+      "draws": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.505,
+        0.95,
+        0.44
+      ],
+      "min": [
+        -0.285,
+        0,
+        -0.22
+      ],
+      "max": [
+        0.22,
+        0.95,
+        0.22
+      ],
+      "center": [
+        -0.0325,
+        0.475,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "-X poste",
+      "vertices": 239,
+      "positions": 72,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 239,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bin_green_low"
+        ],
+        "metal": [
+          0.3,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.55
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "papelera",
+      "style": "toon",
+      "sha256": "620171cebf860c6f366abfba6c55f66bd74ad26dacac38fa29b1586ed1fc65f1",
+      "bytes": 32192,
+      "gzip": 9952,
+      "geometryBytes": 29520,
+      "triangles": 1048,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        0.51821,
+        0.966,
+        0.45401
+      ],
+      "min": [
+        -0.29121,
+        -0.008,
+        -0.227
+      ],
+      "max": [
+        0.227,
+        0.958,
+        0.227
+      ],
+      "center": [
+        -0.0321,
+        0.475,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "-X poste",
+      "vertices": 968,
+      "positions": 600,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 968,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bin_green_toon_toon",
+          "iron_black_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "farola",
+      "style": "real",
+      "sha256": "390f3d34ace97509043ae21a9ac34c6c4ca2affc7d7e9de961f10b55b8941456",
+      "bytes": 31664,
+      "gzip": 11364,
+      "geometryBytes": 29580,
+      "triangles": 1190,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.48,
+        4.38,
+        0.44
+      ],
+      "min": [
+        -0.24,
+        0,
+        -0.22
+      ],
+      "max": [
+        0.24,
+        4.38,
+        0.22
+      ],
+      "center": [
+        0,
+        2.19,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 935,
+      "positions": 641,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 935,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_black_real",
+          "lamp_glass_real"
+        ],
+        "metal": [
+          0,
+          0.7
+        ],
+        "roughness": [
+          0.1,
+          0.4
+        ],
+        "luminous": 1,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "farola",
+      "style": "low",
+      "sha256": "4924fc712e654cb00edbf6952ba3f11011ecacea6901037e25b365f4d71ee7a7",
+      "bytes": 11660,
+      "gzip": 3112,
+      "geometryBytes": 9588,
+      "triangles": 186,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.48,
+        4.32,
+        0.41569
+      ],
+      "min": [
+        -0.24,
+        0,
+        -0.20785
+      ],
+      "max": [
+        0.24,
+        4.32,
+        0.20785
+      ],
+      "center": [
+        0,
+        2.16,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 353,
+      "positions": 96,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 353,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_black_low",
+          "lamp_glass_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.55
+        ],
+        "luminous": 1,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "farola",
+      "style": "toon",
+      "sha256": "073868c445c1b0511d99198552d81a66c620f43a6e138f4b6249c11758e14350",
+      "bytes": 44048,
+      "gzip": 16759,
+      "geometryBytes": 41208,
+      "triangles": 1740,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        0.49473,
+        4.396,
+        0.45447
+      ],
+      "min": [
+        -0.24737,
+        -0.008,
+        -0.22724
+      ],
+      "max": [
+        0.24737,
+        4.388,
+        0.22724
+      ],
+      "center": [
+        0,
+        2.19,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 1282,
+      "positions": 946,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1282,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "iron_black_toon_toon",
+          "lamp_glass_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 1,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "real",
+      "sha256": "3315795327a7acffbc322b4f05acb878d715269103fd7befc6514991a350b886",
+      "bytes": 18864,
+      "gzip": 6321,
+      "geometryBytes": 16992,
+      "triangles": 712,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.7,
+        0.765,
+        0.7
+      ],
+      "min": [
+        -0.35,
+        0,
+        -0.35
+      ],
+      "max": [
+        0.35,
+        0.765,
+        0.35
+      ],
+      "center": [
+        0,
+        0.3825,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 530,
+      "positions": 372,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 530,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_real",
+          "iron_black_real"
+        ],
+        "metal": [
+          0.7,
+          1
+        ],
+        "roughness": [
+          0.3,
+          0.4
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "low",
+      "sha256": "13c110a57318be2bcb71e9bb80fcc8e18fed670c2b0ec5330d9bbcddc0f248cf",
+      "bytes": 12664,
+      "gzip": 3222,
+      "geometryBytes": 11544,
+      "triangles": 236,
+      "draws": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.7,
+        0.765,
+        0.7
+      ],
+      "min": [
+        -0.35,
+        0,
+        -0.35
+      ],
+      "max": [
+        0.35,
+        0.765,
+        0.35
+      ],
+      "center": [
+        0,
+        0.3825,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 422,
+      "positions": 126,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 422,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_low"
+        ],
+        "metal": [
+          0.3,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.55
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "mesa_terraza",
+      "style": "toon",
+      "sha256": "f561f4a5e9c25d2156870878a56bc217846e81b3c09ef1ccf1fb81844183d7ee",
+      "bytes": 30196,
+      "gzip": 9970,
+      "geometryBytes": 27528,
+      "triangles": 1088,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        0.71534,
+        0.781,
+        0.71534
+      ],
+      "min": [
+        -0.35767,
+        -0.008,
+        -0.35767
+      ],
+      "max": [
+        0.35767,
+        0.773,
+        0.35767
+      ],
+      "center": [
+        0,
+        0.3825,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 875,
+      "positions": 576,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 875,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_toon_toon",
+          "iron_black_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "silla_terraza",
+      "style": "real",
+      "sha256": "cf4c02649604605e88d18d3d7759c613b43825884ca6f16d92752c2760b572d8",
+      "bytes": 24632,
+      "gzip": 8152,
+      "geometryBytes": 23520,
+      "triangles": 800,
+      "draws": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.49677,
+        0.86301,
+        0.51263
+      ],
+      "min": [
+        -0.24839,
+        -0.0008,
+        -0.28063
+      ],
+      "max": [
+        0.24839,
+        0.86221,
+        0.232
+      ],
+      "center": [
+        0,
+        0.43071,
+        -0.02432
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 780,
+      "positions": 428,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 780,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_real"
+        ],
+        "metal": [
+          1,
+          1
+        ],
+        "roughness": [
+          0.3,
+          0.3
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "silla_terraza",
+      "style": "low",
+      "sha256": "98a0bd03db24dfe7378bab6c4813173e15577bc361d740620c3a4f018a7421e1",
+      "bytes": 19004,
+      "gzip": 4450,
+      "geometryBytes": 17856,
+      "triangles": 336,
+      "draws": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.49553,
+        0.86259,
+        0.51109
+      ],
+      "min": [
+        -0.24777,
+        -0.0008,
+        -0.28139
+      ],
+      "max": [
+        0.24777,
+        0.86179,
+        0.22971
+      ],
+      "center": [
+        0,
+        0.4305,
+        -0.02584
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 660,
+      "positions": 200,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 660,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_low"
+        ],
+        "metal": [
+          0.3,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.55
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "silla_terraza",
+      "style": "toon",
+      "sha256": "1a5a38c227acfa29462ad41d37432d141b21d8af0dde00ea01b3bda3f686f00e",
+      "bytes": 49928,
+      "gzip": 14623,
+      "geometryBytes": 48000,
+      "triangles": 1408,
+      "draws": 2,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        0.51766,
+        0.87574,
+        0.5322
+      ],
+      "min": [
+        -0.25883,
+        -0.00646,
+        -0.28772
+      ],
+      "max": [
+        0.25883,
+        0.86928,
+        0.24447
+      ],
+      "center": [
+        0,
+        0.43141,
+        -0.02162
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z",
+      "vertices": 1648,
+      "positions": 768,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1648,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "aluminium_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "real",
+      "sha256": "c97640e5ba3742c95a4e3bafb59ef1ebe69117b8aa9af906205d13b0baceca61",
+      "bytes": 18464,
+      "gzip": 5567,
+      "geometryBytes": 15120,
+      "triangles": 524,
+      "draws": 4,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        3.02,
+        3.05,
+        3.02
+      ],
+      "min": [
+        -1.51,
+        0,
+        -1.51
+      ],
+      "max": [
+        1.51,
+        3.05,
+        1.51
+      ],
+      "center": [
+        0,
+        1.525,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "cuadrada",
+      "vertices": 499,
+      "positions": 295,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 499,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "parasol_fabric_real",
+          "parasol_stripe_real",
+          "wood_light_real",
+          "concrete_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "low",
+      "sha256": "52a5ed3204adeb8d8e9246efe3bee9b667714631d25f466cd975ad2bf493be08",
+      "bytes": 10880,
+      "gzip": 2402,
+      "geometryBytes": 7560,
+      "triangles": 148,
+      "draws": 4,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        3.02,
+        3.05,
+        3.02
+      ],
+      "min": [
+        -1.51,
+        0,
+        -1.51
+      ],
+      "max": [
+        1.51,
+        3.05,
+        1.51
+      ],
+      "center": [
+        0,
+        1.525,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "cuadrada",
+      "vertices": 278,
+      "positions": 95,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 278,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "parasol_fabric_low",
+          "parasol_stripe_low",
+          "wood_light_low",
+          "concrete_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "sombrilla_terraza",
+      "style": "toon",
+      "sha256": "a9bacae9f84e7820534181d23c209d960b10016abdb815774d035262129ff63d",
+      "bytes": 30360,
+      "gzip": 10285,
+      "geometryBytes": 26208,
+      "triangles": 1016,
+      "draws": 5,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        3.02924,
+        3.066,
+        3.02924
+      ],
+      "min": [
+        -1.51462,
+        -0.008,
+        -1.51462
+      ],
+      "max": [
+        1.51462,
+        3.058,
+        1.51462
+      ],
+      "center": [
+        0,
+        1.525,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "cuadrada",
+      "vertices": 838,
+      "positions": 574,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 838,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "parasol_fabric_toon_toon",
+          "parasol_stripe_toon_toon",
+          "wood_light_toon_toon",
+          "concrete_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "real",
+      "sha256": "cc46712e99c5ae2ac27f7d31e333cc6550604fb50d6a678f23bb2b4873a355b0",
+      "bytes": 52068,
+      "gzip": 10973,
+      "geometryBytes": 50184,
+      "triangles": 1836,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2,
+        0.89473,
+        1.7
+      ],
+      "min": [
+        -1,
+        -0.06737,
+        -0.85
+      ],
+      "max": [
+        1,
+        0.82737,
+        0.85
+      ],
+      "center": [
+        0,
+        0.38,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 1632,
+      "positions": 952,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1632,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "wood_light_real",
+          "wood_slat_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.7
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "low",
+      "sha256": "57ea7af55e6284cc0589b7037ec33d25230b16db98e4482154ea68b6caa8bea0",
+      "bytes": 12888,
+      "gzip": 2014,
+      "geometryBytes": 11016,
+      "triangles": 204,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2,
+        0.89957,
+        1.7
+      ],
+      "min": [
+        -1,
+        -0.06978,
+        -0.85
+      ],
+      "max": [
+        1,
+        0.82978,
+        0.85
+      ],
+      "center": [
+        0,
+        0.38,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 408,
+      "positions": 136,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 408,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "wood_light_low",
+          "wood_slat_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.7
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "mesa_picnic",
+      "style": "toon",
+      "sha256": "f05111c52f6bd033857dbb06061903d6d841f79ee4f0d00f02f94410df840eb2",
+      "bytes": 103040,
+      "gzip": 24314,
+      "geometryBytes": 100368,
+      "triangles": 3672,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        2.01548,
+        0.90812,
+        1.71548
+      ],
+      "min": [
+        -1.00774,
+        -0.07406,
+        -0.85774
+      ],
+      "max": [
+        1.00774,
+        0.83406,
+        0.85774
+      ],
+      "center": [
+        0,
+        0.38,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "±Z",
+      "vertices": 3264,
+      "positions": 1904,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 3264,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "wood_light_toon_toon",
+          "wood_slat_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "tumbona",
+      "style": "real",
+      "sha256": "24f4b8c54fb8595ade05196c73f762c19a3e75d9dac854dcce1a77fa01dac6f5",
+      "bytes": 40684,
+      "gzip": 10293,
+      "geometryBytes": 38784,
+      "triangles": 1200,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.712,
+        0.89408,
+        1.76758
+      ],
+      "min": [
+        -0.356,
+        0,
+        -0.8169
+      ],
+      "max": [
+        0.356,
+        0.89408,
+        0.95068
+      ],
+      "center": [
+        0,
+        0.44704,
+        0.06689
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z pies",
+      "vertices": 1316,
+      "positions": 656,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1316,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_white_real",
+          "iron_black_real"
+        ],
+        "metal": [
+          0,
+          0.7
+        ],
+        "roughness": [
+          0.4,
+          0.45
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "tumbona",
+      "style": "low",
+      "sha256": "c80887aaff25253dec3d53b658be4a130e00b4f714cc71b2321c41858604b6d6",
+      "bytes": 20592,
+      "gzip": 3926,
+      "geometryBytes": 19488,
+      "triangles": 368,
+      "draws": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        0.64755,
+        0.89527,
+        1.76672
+      ],
+      "min": [
+        -0.32378,
+        0,
+        -0.81607
+      ],
+      "max": [
+        0.32378,
+        0.89527,
+        0.95064
+      ],
+      "center": [
+        0,
+        0.44764,
+        0.06728
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z pies",
+      "vertices": 720,
+      "positions": 238,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 720,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_white_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.55,
+          0.55
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "tumbona",
+      "style": "toon",
+      "sha256": "4b9f6302e9ccbc338e799009d6525be3596d35791268800b3dfe44aa27b646c7",
+      "bytes": 78888,
+      "gzip": 19590,
+      "geometryBytes": 76224,
+      "triangles": 2272,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        0.728,
+        0.90552,
+        1.77761
+      ],
+      "min": [
+        -0.364,
+        -0.00606,
+        -0.82198
+      ],
+      "max": [
+        0.364,
+        0.89946,
+        0.95563
+      ],
+      "center": [
+        0,
+        0.4467,
+        0.06683
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "+Z pies",
+      "vertices": 2608,
+      "positions": 1248,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 2608,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_white_toon_toon",
+          "iron_black_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 0,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "real",
+      "sha256": "9469028138ca6cebaace2418b542549ffc7e4e01f06c6fcb4d195a6b015722f6",
+      "bytes": 24216,
+      "gzip": 9931,
+      "geometryBytes": 22296,
+      "triangles": 948,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.74,
+        3.1,
+        2.74
+      ],
+      "min": [
+        -1.37,
+        -0.35,
+        -1.37
+      ],
+      "max": [
+        1.37,
+        2.75,
+        1.37
+      ],
+      "center": [
+        0,
+        1.2,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 692,
+      "positions": 660,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 692,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "straw_real",
+          "wood_slat_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 1,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "low",
+      "sha256": "6f561029edc48b3530f41be1043205e0b47a00fcaa6942bed7eeff1170de92d7",
+      "bytes": 6800,
+      "gzip": 1911,
+      "geometryBytes": 4896,
+      "triangles": 88,
+      "draws": 2,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.7,
+        3.1,
+        2.7
+      ],
+      "min": [
+        -1.35,
+        -0.35,
+        -1.35
+      ],
+      "max": [
+        1.35,
+        2.75,
+        1.35
+      ],
+      "center": [
+        0,
+        1.2,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 182,
+      "positions": 48,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 182,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "straw_low",
+          "wood_slat_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 1,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "sombrilla_playa",
+      "style": "toon",
+      "sha256": "67f7c78982d3dd7fdc08f55f19f52d82e7184bf9bb0b575f3c8ba7b15780c0c5",
+      "bytes": 31940,
+      "gzip": 12790,
+      "geometryBytes": 29232,
+      "triangles": 1256,
+      "draws": 3,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        2.74,
+        3.116,
+        2.74
+      ],
+      "min": [
+        -1.37,
+        -0.358,
+        -1.37
+      ],
+      "max": [
+        1.37,
+        2.758,
+        1.37
+      ],
+      "center": [
+        0,
+        1.2,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "radial",
+      "vertices": 904,
+      "positions": 856,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 904,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "straw_toon_toon",
+          "wood_slat_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 1,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "palmera",
+      "style": "real",
+      "sha256": "0a7447e1056e8ddcab082db9855027cd685a664ebeb8a746f23b18f9ecd30f37",
+      "bytes": 664868,
+      "gzip": 329736,
+      "geometryBytes": 662136,
+      "triangles": 15692,
+      "draws": 3,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        5.31865,
+        9.36557,
+        5.62644
+      ],
+      "min": [
+        -2.33066,
+        -0.0226,
+        -2.93266
+      ],
+      "max": [
+        2.98799,
+        9.34297,
+        2.69378
+      ],
+      "center": [
+        0.32866,
+        4.66018,
+        -0.11944
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 23666,
+      "positions": 13026,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 23666,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "palm_bark_real",
+          "palm_frond_real",
+          "palm_frond_dry_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "palmera",
+      "style": "low",
+      "sha256": "a9db20913e83b7661fcd971a7f3597caa41064da169e7410f619cbc2155f3073",
+      "bytes": 55248,
+      "gzip": 22260,
+      "geometryBytes": 52536,
+      "triangles": 1012,
+      "draws": 3,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        5.14171,
+        9.39293,
+        5.31337
+      ],
+      "min": [
+        -2.34412,
+        -0.02063,
+        -2.62684
+      ],
+      "max": [
+        2.79758,
+        9.3723,
+        2.68653
+      ],
+      "center": [
+        0.22673,
+        4.67584,
+        0.02985
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 1936,
+      "positions": 894,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 1936,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "palm_bark_low",
+          "palm_frond_low",
+          "palm_frond_dry_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "palmera",
+      "style": "toon",
+      "sha256": "fdbb8e67217a13c6e06b1f4a741c428dd8f6c04f5c03b203a234a639436b0c7d",
+      "bytes": 456112,
+      "gzip": 264515,
+      "geometryBytes": 452592,
+      "triangles": 12024,
+      "draws": 4,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        5.40846,
+        9.3914,
+        5.2638
+      ],
+      "min": [
+        -2.43249,
+        -0.03508,
+        -2.73128
+      ],
+      "max": [
+        2.97597,
+        9.35632,
+        2.53252
+      ],
+      "center": [
+        0.27174,
+        4.66062,
+        -0.09938
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 15852,
+      "positions": 9644,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 44,
+      "mirrored": 0,
+      "normals": 15852,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "palm_bark_toon_toon",
+          "palm_frond_toon_toon",
+          "palm_frond_dry_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "pino",
+      "style": "real",
+      "sha256": "7b50950bc7c6a8def5b304e3b35c7ea02f4bb4b0fbd6054dab2896254fd48a58",
+      "bytes": 677016,
+      "gzip": 451171,
+      "geometryBytes": 672984,
+      "triangles": 13248,
+      "draws": 5,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        9.9361,
+        10.05641,
+        9.00696
+      ],
+      "min": [
+        -3.5762,
+        -0.00399,
+        -5.1643
+      ],
+      "max": [
+        6.3599,
+        10.05241,
+        3.84265
+      ],
+      "center": [
+        1.39185,
+        5.02421,
+        -0.66083
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 26264,
+      "positions": 26160,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 26264,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "pine_bark_real",
+          "pine_needles_real",
+          "pine_needles_light_real",
+          "pine_tufts_real",
+          "pine_tufts_light_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": []
+    },
+    {
+      "key": "pino",
+      "style": "low",
+      "sha256": "0064d92dc668587eb5c56727bc1dea5d640c4c09380d07e448c8a9a35e96f2b0",
+      "bytes": 130636,
+      "gzip": 77163,
+      "geometryBytes": 126366,
+      "triangles": 1705,
+      "draws": 5,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        8.81438,
+        10.34837,
+        8.62251
+      ],
+      "min": [
+        -3.48618,
+        -0.01098,
+        -5.13298
+      ],
+      "max": [
+        5.3282,
+        10.33739,
+        3.48953
+      ],
+      "center": [
+        0.92101,
+        5.16321,
+        -0.82172
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 4839,
+      "positions": 4122,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 4839,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "pine_bark_low",
+          "pine_needles_low",
+          "pine_needles_light_low",
+          "pine_tufts_low",
+          "pine_tufts_light_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "pino",
+      "style": "toon",
+      "sha256": "b025851e4d25ddbdcfe6054981619f91bf994b9d134c51b0f910ee766cee5e89",
+      "bytes": 468932,
+      "gzip": 313888,
+      "geometryBytes": 464118,
+      "triangles": 8796,
+      "draws": 6,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        9.96208,
+        10.23773,
+        9.1234
+      ],
+      "min": [
+        -3.72142,
+        -0.01703,
+        -5.29432
+      ],
+      "max": [
+        6.24066,
+        10.2207,
+        3.82909
+      ],
+      "center": [
+        1.25962,
+        5.10183,
+        -0.73261
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 17604,
+      "positions": 17460,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 17604,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "pine_bark_toon_toon",
+          "pine_needles_toon_toon",
+          "pine_needles_light_toon_toon",
+          "pine_tufts_toon_toon",
+          "pine_tufts_light_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.7,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "olivo",
+      "style": "real",
+      "sha256": "ded143ead350436986105300c51c4748430d7c49f085a9fd1ec15809b35c1516",
+      "bytes": 764824,
+      "gzip": 427094,
+      "geometryBytes": 761328,
+      "triangles": 14168,
+      "draws": 4,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        4.37571,
+        3.45751,
+        4.47258
+      ],
+      "min": [
+        -1.99377,
+        -0.03723,
+        -2.22997
+      ],
+      "max": [
+        2.38194,
+        3.42028,
+        2.24261
+      ],
+      "center": [
+        0.19409,
+        1.69153,
+        0.00632
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 28180,
+      "positions": 19722,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 28180,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "olive_bark_real",
+          "olive_leaves_real",
+          "olive_leaf_real",
+          "olive_leaf_silver_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.55,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "olivo",
+      "style": "low",
+      "sha256": "6ef35ea248a3260c14457a38da533ae05f44137ac5f4c77a783674ae00d53b46",
+      "bytes": 129324,
+      "gzip": 64903,
+      "geometryBytes": 125868,
+      "triangles": 1658,
+      "draws": 4,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        4.54788,
+        3.59685,
+        3.88549
+      ],
+      "min": [
+        -2.25109,
+        -0.03064,
+        -1.96335
+      ],
+      "max": [
+        2.29679,
+        3.56621,
+        1.92214
+      ],
+      "center": [
+        0.02285,
+        1.76778,
+        -0.02061
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 4830,
+      "positions": 2947,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 4830,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "olive_bark_low",
+          "olive_leaves_low",
+          "olive_leaf_low",
+          "olive_leaf_silver_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.55,
+          0.95
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "olivo",
+      "style": "toon",
+      "sha256": "13c3134976564b3a80714c5deb2ddf57324451d294ff02376d00b29b3873bf94",
+      "bytes": 438208,
+      "gzip": 284535,
+      "geometryBytes": 433920,
+      "triangles": 8928,
+      "draws": 5,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        4.39328,
+        3.57817,
+        4.45848
+      ],
+      "min": [
+        -1.95465,
+        -0.05224,
+        -2.21081
+      ],
+      "max": [
+        2.43863,
+        3.52594,
+        2.24768
+      ],
+      "center": [
+        0.24199,
+        1.73685,
+        0.01844
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 15848,
+      "positions": 12940,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 15848,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "olive_bark_toon_toon",
+          "olive_leaves_toon_toon",
+          "olive_leaf_toon_toon",
+          "olive_leaf_silver_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "naranjo",
+      "style": "real",
+      "sha256": "e2f42fefe576d0dcf48a15fd317865130e8994234a7385ee651e99795ecedaeb",
+      "bytes": 482356,
+      "gzip": 247589,
+      "geometryBytes": 477312,
+      "triangles": 8968,
+      "draws": 6,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.67036,
+        3.28304,
+        2.67535
+      ],
+      "min": [
+        -1.3155,
+        -0.02,
+        -1.31609
+      ],
+      "max": [
+        1.35487,
+        3.26304,
+        1.35926
+      ],
+      "center": [
+        0.01969,
+        1.62152,
+        0.02158
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 17646,
+      "positions": 12362,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 17646,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bark_real",
+          "soil_real",
+          "orange_leaves_real",
+          "orange_leaf_real",
+          "orange_leaf_light_real",
+          "orange_fruit_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.35,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "naranjo",
+      "style": "low",
+      "sha256": "46e94192ff569dcd70e11feb057e4730de274f41fe0e85029e5950fc61e3c3b4",
+      "bytes": 95408,
+      "gzip": 42566,
+      "geometryBytes": 90408,
+      "triangles": 1220,
+      "draws": 6,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.90447,
+        3.33677,
+        2.90783
+      ],
+      "min": [
+        -1.43118,
+        -0.02,
+        -1.35193
+      ],
+      "max": [
+        1.4733,
+        3.31677,
+        1.55589
+      ],
+      "center": [
+        0.02106,
+        1.64838,
+        0.10198
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 3462,
+      "positions": 1935,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 3462,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bark_low",
+          "soil_low",
+          "orange_leaves_low",
+          "orange_leaf_low",
+          "orange_leaf_light_low",
+          "orange_fruit_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.55,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "naranjo",
+      "style": "toon",
+      "sha256": "2d8ac67c20b587d06cb3035fa2d92c60d580b57229fc59a6b48ea238b85f3e89",
+      "bytes": 331764,
+      "gzip": 178761,
+      "geometryBytes": 325968,
+      "triangles": 8488,
+      "draws": 7,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        2.73666,
+        3.3601,
+        2.81718
+      ],
+      "min": [
+        -1.35411,
+        -0.04,
+        -1.32233
+      ],
+      "max": [
+        1.38255,
+        3.3201,
+        1.49484
+      ],
+      "center": [
+        0.01422,
+        1.64005,
+        0.08626
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 11460,
+      "positions": 9596,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 11460,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "bark_toon_toon",
+          "soil_toon_toon",
+          "orange_leaves_toon_toon",
+          "orange_leaf_toon_toon",
+          "orange_leaf_light_toon_toon",
+          "orange_fruit_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "adelfa",
+      "style": "real",
+      "sha256": "5a9f41550477be5b7a5c755cdf15af19b6339e5295c8c38b253d42ec46aafa72",
+      "bytes": 617912,
+      "gzip": 352648,
+      "geometryBytes": 613596,
+      "triangles": 12202,
+      "draws": 5,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.4591,
+        2.53766,
+        2.34956
+      ],
+      "min": [
+        -1.2056,
+        -0.01236,
+        -1.08937
+      ],
+      "max": [
+        1.2535,
+        2.52529,
+        1.26019
+      ],
+      "center": [
+        0.02395,
+        1.25647,
+        0.08541
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 22516,
+      "positions": 15947,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 22516,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "oleander_leaves_real",
+          "bark_real",
+          "oleander_leaf_real",
+          "oleander_leaf_light_real",
+          "oleander_flowers_real"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.45,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "adelfa",
+      "style": "low",
+      "sha256": "6049ac3009951c7cf117190ffc479090bb61fd8ff533e2231dac4d9089757c61",
+      "bytes": 137504,
+      "gzip": 62859,
+      "geometryBytes": 133200,
+      "triangles": 1768,
+      "draws": 5,
+      "nodes": 2,
+      "meshes": 1,
+      "dimensions": [
+        2.48527,
+        2.48895,
+        2.57937
+      ],
+      "min": [
+        -1.40052,
+        -0.06417,
+        -1.29228
+      ],
+      "max": [
+        1.08475,
+        2.42478,
+        1.28709
+      ],
+      "center": [
+        -0.15789,
+        1.18031,
+        -0.0026
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 5108,
+      "positions": 2549,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5108,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "oleander_leaves_low",
+          "bark_low",
+          "oleander_leaf_low",
+          "oleander_leaf_light_low",
+          "oleander_flowers_low"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "adelfa",
+      "style": "toon",
+      "sha256": "e0a29833c39806214a143df3f1d7f469792784b115ad09f1b9ec1e40d25ecd21",
+      "bytes": 373248,
+      "gzip": 244563,
+      "geometryBytes": 368136,
+      "triangles": 8268,
+      "draws": 6,
+      "nodes": 3,
+      "meshes": 2,
+      "dimensions": [
+        2.61541,
+        2.56205,
+        2.55272
+      ],
+      "min": [
+        -1.30663,
+        -0.029,
+        -1.28917
+      ],
+      "max": [
+        1.30879,
+        2.53304,
+        1.26355
+      ],
+      "center": [
+        0.00108,
+        1.25202,
+        -0.01281
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "front": "vertical",
+      "vertices": 13272,
+      "positions": 10790,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 13272,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "oleander_leaves_toon_toon",
+          "bark_toon_toon",
+          "oleander_leaf_toon_toon",
+          "oleander_leaf_light_toon_toon",
+          "oleander_flowers_toon_toon",
+          "outline_toon_ol"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 0,
+        "blend": 0,
+        "double": 2,
+        "extensions": []
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "utilitario",
+      "style": "real",
+      "sha256": "c3651e4a66d5df2c7912c2e3b5ff5995cb061a9c9c36bfc4cb7a72a3effc7bcf",
+      "bytes": 800880,
+      "gzip": 279701,
+      "geometryBytes": 714740,
+      "triangles": 32554,
+      "draws": 125,
+      "nodes": 91,
+      "meshes": 90,
+      "dimensions": [
+        2.01631,
+        1.50143,
+        4.10262
+      ],
+      "min": [
+        -1.00815,
+        0,
+        -2.05425
+      ],
+      "max": [
+        1.00815,
+        1.50143,
+        2.04837
+      ],
+      "center": [
+        0,
+        0.75071,
+        -0.00294
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 24117,
+      "positions": 17634,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 24117,
+      "badNormals": 0,
+      "uv": 1096,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_rojo_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "seat_real",
+          "chrome_real",
+          "dark_real",
+          "headlight_lens_real",
+          "grille_mesh_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "steel_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.76415,
+              0.31,
+              1.2231
+            ],
+            "radius": 0.31,
+            "width": 0.204,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.76414,
+              0.31,
+              1.2231
+            ],
+            "radius": 0.31,
+            "width": 0.204,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.76642,
+              0.31,
+              -1.3365
+            ],
+            "radius": 0.31,
+            "width": 0.204,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.76642,
+              0.31,
+              -1.3365
+            ],
+            "radius": 0.31,
+            "width": 0.204,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.5596,
+        "track": [
+          1.52829,
+          1.53284
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "utilitario",
+      "style": "low",
+      "sha256": "b2dafba3690a9f13bfddba1cca6f886612b8eeb1f921e6670d184cd9191ad07a",
+      "bytes": 168804,
+      "gzip": 37334,
+      "geometryBytes": 134004,
+      "triangles": 2656,
+      "draws": 50,
+      "nodes": 31,
+      "meshes": 30,
+      "dimensions": [
+        2.03063,
+        1.43797,
+        4.08369
+      ],
+      "min": [
+        -1.01532,
+        0.01517,
+        -2.03438
+      ],
+      "max": [
+        1.01532,
+        1.45314,
+        2.04932
+      ],
+      "center": [
+        0,
+        0.73416,
+        0.00747
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5020,
+      "positions": 1469,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5020,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_rojo_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "grille_mesh_low",
+          "headlight_low",
+          "drl_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.76415,
+              0.31,
+              1.2231
+            ],
+            "radius": 0.29483,
+            "width": 0.2,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.76414,
+              0.31,
+              1.2231
+            ],
+            "radius": 0.29483,
+            "width": 0.2,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.76642,
+              0.31,
+              -1.3365
+            ],
+            "radius": 0.29483,
+            "width": 0.2,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.76642,
+              0.31,
+              -1.3365
+            ],
+            "radius": 0.29483,
+            "width": 0.2,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.5596,
+        "track": [
+          1.52829,
+          1.53284
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "utilitario",
+      "style": "toon",
+      "sha256": "702699e1035816bbad553ec8a16700ecb22388d2b01606da8872370d32914b8e",
+      "bytes": 967060,
+      "gzip": 354042,
+      "geometryBytes": 878180,
+      "triangles": 39742,
+      "draws": 129,
+      "nodes": 95,
+      "meshes": 94,
+      "dimensions": [
+        2.10517,
+        1.68545,
+        3.48737
+      ],
+      "min": [
+        -1.05258,
+        -0.00984,
+        -1.74379
+      ],
+      "max": [
+        1.05258,
+        1.67562,
+        1.74358
+      ],
+      "center": [
+        0,
+        0.83289,
+        -0.00011
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 29810,
+      "positions": 21612,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 26,
+      "mirrored": 0,
+      "normals": 29810,
+      "badNormals": 0,
+      "uv": 1096,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_rojo_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "chrome_toon_toon",
+          "dark_toon_toon",
+          "headlight_lens_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "steel_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.79285,
+              0.3968,
+              1.0274
+            ],
+            "radius": 0.39391,
+            "width": 0.2346,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.79285,
+              0.3968,
+              1.0274
+            ],
+            "radius": 0.39391,
+            "width": 0.2346,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.79524,
+              0.3968,
+              -1.12266
+            ],
+            "radius": 0.39391,
+            "width": 0.2346,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.79524,
+              0.3968,
+              -1.12266
+            ],
+            "radius": 0.39391,
+            "width": 0.2346,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.15006,
+        "track": [
+          1.5857,
+          1.59048
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "berlina",
+      "style": "real",
+      "sha256": "cc7e27c50b7268e8e1e0e42d1f8842397f8274e77e8480a395cabf7cd2baa547",
+      "bytes": 814584,
+      "gzip": 286716,
+      "geometryBytes": 727700,
+      "triangles": 33630,
+      "draws": 126,
+      "nodes": 92,
+      "meshes": 91,
+      "dimensions": [
+        2.02642,
+        1.48507,
+        4.67145
+      ],
+      "min": [
+        -1.01321,
+        0,
+        -2.33913
+      ],
+      "max": [
+        1.01321,
+        1.48507,
+        2.33232
+      ],
+      "center": [
+        0,
+        0.74254,
+        -0.0034
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 24484,
+      "positions": 18205,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 24484,
+      "badNormals": 0,
+      "uv": 748,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_plata_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "chrome_real",
+          "seat_real",
+          "dark_real",
+          "headlight_lens_real",
+          "grille_mesh_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "steel_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7027,
+        "track": [
+          1.55228,
+          1.55514
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "berlina",
+      "style": "low",
+      "sha256": "033c94841ef2f5c9a326aad18bad64ed04f532d46c97c83e724e9db83ee9f084",
+      "bytes": 174736,
+      "gzip": 39050,
+      "geometryBytes": 140016,
+      "triangles": 2768,
+      "draws": 50,
+      "nodes": 31,
+      "meshes": 30,
+      "dimensions": [
+        2.04074,
+        1.43333,
+        4.6463
+      ],
+      "min": [
+        -1.02037,
+        0.0164,
+        -2.31313
+      ],
+      "max": [
+        1.02037,
+        1.44973,
+        2.33317
+      ],
+      "center": [
+        0,
+        0.73306,
+        0.01002
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5242,
+      "positions": 1523,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5242,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_plata_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "grille_mesh_low",
+          "headlight_low",
+          "drl_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7027,
+        "track": [
+          1.55228,
+          1.55514
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "berlina",
+      "style": "toon",
+      "sha256": "a116b1e6daf69d9ea85725b70b351b0ca8baaf40687397708833e8184167ff77",
+      "bytes": 985204,
+      "gzip": 360742,
+      "geometryBytes": 894656,
+      "triangles": 40906,
+      "draws": 131,
+      "nodes": 97,
+      "meshes": 96,
+      "dimensions": [
+        2.11644,
+        1.66713,
+        3.95533
+      ],
+      "min": [
+        -1.05822,
+        -0.00962,
+        -1.97272
+      ],
+      "max": [
+        1.05822,
+        1.65751,
+        1.98261
+      ],
+      "center": [
+        0,
+        0.82394,
+        0.00494
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 30422,
+      "positions": 22225,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 30,
+      "mirrored": 0,
+      "normals": 30422,
+      "badNormals": 0,
+      "uv": 748,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_plata_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "chrome_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "dark_toon_toon",
+          "headlight_lens_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "steel_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.8047,
+              0.4288,
+              1.20305
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.8047,
+              0.4288,
+              1.20305
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.8062,
+              0.4288,
+              -1.06722
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.8062,
+              0.4288,
+              -1.06722
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.27027,
+        "track": [
+          1.6094,
+          1.6124
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "taxi",
+      "style": "real",
+      "sha256": "186a355b753a011a52cb1f1b4249bb1dd6f44a699ab8e84cebeb0bd5dc82a759",
+      "bytes": 848480,
+      "gzip": 294804,
+      "geometryBytes": 756508,
+      "triangles": 34562,
+      "draws": 132,
+      "nodes": 98,
+      "meshes": 97,
+      "dimensions": [
+        2.02642,
+        1.62502,
+        4.67145
+      ],
+      "min": [
+        -1.01321,
+        0,
+        -2.33913
+      ],
+      "max": [
+        1.01321,
+        1.62502,
+        2.33232
+      ],
+      "center": [
+        0,
+        0.81251,
+        -0.0034
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 25348,
+      "positions": 18699,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 25348,
+      "badNormals": 0,
+      "uv": 1376,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_blanco_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "seat_real",
+          "chrome_real",
+          "dark_real",
+          "headlight_lens_real",
+          "grille_mesh_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "taxi_green_real",
+          "taxisign_real",
+          "taxi_stripe_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "steel_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 7,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.335,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7027,
+        "track": [
+          1.55228,
+          1.55514
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "taxi",
+      "style": "low",
+      "sha256": "96a6093aa275207ee1229f001cd081c896dd92eba6445e4b86c301abf103e9d5",
+      "bytes": 177660,
+      "gzip": 39419,
+      "geometryBytes": 141168,
+      "triangles": 2792,
+      "draws": 52,
+      "nodes": 33,
+      "meshes": 32,
+      "dimensions": [
+        2.04074,
+        1.60788,
+        4.6463
+      ],
+      "min": [
+        -1.02037,
+        0.0164,
+        -2.31313
+      ],
+      "max": [
+        1.02037,
+        1.62428,
+        2.33317
+      ],
+      "center": [
+        0,
+        0.82034,
+        0.01002
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5290,
+      "positions": 1539,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5290,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_blanco_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "grille_mesh_low",
+          "headlight_low",
+          "drl_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "taxi_green_low",
+          "taxisign_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.77614,
+              0.335,
+              1.4322
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.77757,
+              0.335,
+              -1.2705
+            ],
+            "radius": 0.3186,
+            "width": 0.215,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7027,
+        "track": [
+          1.55228,
+          1.55514
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "taxi",
+      "style": "toon",
+      "sha256": "74facc41165f5c224e8933fd48cbd2a8baf1c5d69dca32230c05a74d4fce6525",
+      "bytes": 1019896,
+      "gzip": 368928,
+      "geometryBytes": 924112,
+      "triangles": 41838,
+      "draws": 137,
+      "nodes": 103,
+      "meshes": 102,
+      "dimensions": [
+        2.11644,
+        1.80829,
+        3.95533
+      ],
+      "min": [
+        -1.05822,
+        -0.00962,
+        -1.97272
+      ],
+      "max": [
+        1.05822,
+        1.79866,
+        1.98261
+      ],
+      "center": [
+        0,
+        0.89452,
+        0.00494
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 31286,
+      "positions": 22719,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 30,
+      "mirrored": 0,
+      "normals": 31286,
+      "badNormals": 0,
+      "uv": 1376,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_blanco_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "chrome_toon_toon",
+          "dark_toon_toon",
+          "headlight_lens_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "taxi_green_toon_toon",
+          "taxisign_toon_toon",
+          "taxi_stripe_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "steel_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 7,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.8047,
+              0.4288,
+              1.20305
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.8047,
+              0.4288,
+              1.20305
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.8062,
+              0.4288,
+              -1.06722
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.8062,
+              0.4288,
+              -1.06722
+            ],
+            "radius": 0.42567,
+            "width": 0.2522,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.27027,
+        "track": [
+          1.6094,
+          1.6124
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "suv",
+      "style": "real",
+      "sha256": "64e2194f076bda6dff652bee1059211cca7fd51d558f64e12ce0a07b84ae2078",
+      "bytes": 814420,
+      "gzip": 283205,
+      "geometryBytes": 722524,
+      "triangles": 32950,
+      "draws": 133,
+      "nodes": 98,
+      "meshes": 97,
+      "dimensions": [
+        2.06653,
+        1.64851,
+        4.2701
+      ],
+      "min": [
+        -1.03326,
+        0,
+        -2.13814
+      ],
+      "max": [
+        1.03326,
+        1.64851,
+        2.13196
+      ],
+      "center": [
+        0,
+        0.82426,
+        -0.00309
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 24449,
+      "positions": 17889,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 24449,
+      "badNormals": 0,
+      "uv": 866,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_negro_real",
+          "plastic_black_real",
+          "paint_blanco_real",
+          "underbody_real",
+          "trim_black_real",
+          "glass_real",
+          "seat_real",
+          "chrome_real",
+          "dark_real",
+          "headlight_lens_real",
+          "grille_mesh_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "steel_real",
+          "taillight_dark_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.79957,
+              0.345,
+              1.266
+            ],
+            "radius": 0.345,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.79957,
+              0.345,
+              1.266
+            ],
+            "radius": 0.345,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.80206,
+              0.345,
+              -1.3504
+            ],
+            "radius": 0.345,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.80207,
+              0.345,
+              -1.3504
+            ],
+            "radius": 0.345,
+            "width": 0.2193,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.6164,
+        "track": [
+          1.59914,
+          1.60413
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "suv",
+      "style": "low",
+      "sha256": "f7551ca72ac44b038b482762b139f2cd807e30bcdcb8e9ea21b28e2fc55767bb",
+      "bytes": 189140,
+      "gzip": 40827,
+      "geometryBytes": 150780,
+      "triangles": 2976,
+      "draws": 55,
+      "nodes": 35,
+      "meshes": 34,
+      "dimensions": [
+        2.08085,
+        1.62196,
+        4.24948
+      ],
+      "min": [
+        -1.04042,
+        0.01689,
+        -2.11357
+      ],
+      "max": [
+        1.04043,
+        1.63884,
+        2.13592
+      ],
+      "center": [
+        0,
+        0.82786,
+        0.01117
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5654,
+      "positions": 1641,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5654,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_low",
+          "paint_blanco_low",
+          "underbody_low",
+          "trim_black_low",
+          "glass_low",
+          "paint_negro_low",
+          "chrome_low",
+          "dark_low",
+          "grille_mesh_low",
+          "headlight_low",
+          "drl_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.79957,
+              0.345,
+              1.266
+            ],
+            "radius": 0.32811,
+            "width": 0.215,
+            "floor": 0.01689,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.79957,
+              0.345,
+              1.266
+            ],
+            "radius": 0.32811,
+            "width": 0.215,
+            "floor": 0.01689,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.80206,
+              0.345,
+              -1.3504
+            ],
+            "radius": 0.32811,
+            "width": 0.215,
+            "floor": 0.01689,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.80207,
+              0.345,
+              -1.3504
+            ],
+            "radius": 0.32811,
+            "width": 0.215,
+            "floor": 0.01689,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.6164,
+        "track": [
+          1.59914,
+          1.60413
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "suv",
+      "style": "toon",
+      "sha256": "7399492fb6b0201889d6678e1a05a5938cd4bd156c72ced95a49c649904d7b2e",
+      "bytes": 981248,
+      "gzip": 358347,
+      "geometryBytes": 886828,
+      "triangles": 40230,
+      "draws": 137,
+      "nodes": 102,
+      "meshes": 101,
+      "dimensions": [
+        2.15994,
+        1.84983,
+        3.62931
+      ],
+      "min": [
+        -1.07997,
+        -0.00953,
+        -1.81524
+      ],
+      "max": [
+        1.07997,
+        1.8403,
+        1.81408
+      ],
+      "center": [
+        0,
+        0.91538,
+        -0.00058
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 30180,
+      "positions": 21912,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 22,
+      "mirrored": 0,
+      "normals": 30180,
+      "badNormals": 0,
+      "uv": 866,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_negro_toon_toon",
+          "plastic_black_toon_toon",
+          "paint_blanco_toon_toon",
+          "underbody_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "chrome_toon_toon",
+          "dark_toon_toon",
+          "headlight_lens_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "steel_toon_toon",
+          "taillight_dark_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.8284,
+              0.4416,
+              1.06344
+            ],
+            "radius": 0.43838,
+            "width": 0.2522,
+            "floor": 0.00322,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.8284,
+              0.4416,
+              1.06344
+            ],
+            "radius": 0.43838,
+            "width": 0.2522,
+            "floor": 0.00322,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.83102,
+              0.4416,
+              -1.13434
+            ],
+            "radius": 0.43838,
+            "width": 0.2522,
+            "floor": 0.00322,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.83102,
+              0.4416,
+              -1.13434
+            ],
+            "radius": 0.43838,
+            "width": 0.2522,
+            "floor": 0.00322,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.19778,
+        "track": [
+          1.6568,
+          1.66204
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "furgoneta",
+      "style": "real",
+      "sha256": "d65c8826e77279fb6db3c261276ec2591c133dc5df8d643068da9a3171c74c7d",
+      "bytes": 768348,
+      "gzip": 265524,
+      "geometryBytes": 689512,
+      "triangles": 31580,
+      "draws": 114,
+      "nodes": 78,
+      "meshes": 77,
+      "dimensions": [
+        2.15404,
+        1.81,
+        4.44491
+      ],
+      "min": [
+        -1.07702,
+        0,
+        -2.223
+      ],
+      "max": [
+        1.07702,
+        1.81,
+        2.22191
+      ],
+      "center": [
+        0,
+        0.905,
+        -0.00055
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 22765,
+      "positions": 16751,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 22765,
+      "badNormals": 0,
+      "uv": 1094,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_real",
+          "paint_blanco_real",
+          "underbody_real",
+          "trim_black_real",
+          "glass_real",
+          "seat_real",
+          "dark_real",
+          "grille_mesh_real",
+          "chrome_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "headlight_lens_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "reverse_lamp_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "steel_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.80404,
+              0.32,
+              1.408
+            ],
+            "radius": 0.32,
+            "width": 0.2205,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.80404,
+              0.32,
+              1.408
+            ],
+            "radius": 0.32,
+            "width": 0.2205,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.8075,
+              0.32,
+              -1.276
+            ],
+            "radius": 0.32,
+            "width": 0.2205,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.8075,
+              0.32,
+              -1.276
+            ],
+            "radius": 0.32,
+            "width": 0.2205,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.684,
+        "track": [
+          1.60808,
+          1.615
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "furgoneta",
+      "style": "low",
+      "sha256": "13b8db7afaae725f383aef2fc183a44c85f8c9e8e290cf1da18e1efe2474afc5",
+      "bytes": 168328,
+      "gzip": 36726,
+      "geometryBytes": 133812,
+      "triangles": 2664,
+      "draws": 50,
+      "nodes": 29,
+      "meshes": 28,
+      "dimensions": [
+        2.16837,
+        1.79434,
+        4.42725
+      ],
+      "min": [
+        -1.08418,
+        0.01566,
+        -2.20241
+      ],
+      "max": [
+        1.08418,
+        1.81,
+        2.22484
+      ],
+      "center": [
+        0,
+        0.91283,
+        0.01122
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5014,
+      "positions": 1467,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5014,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_low",
+          "paint_blanco_low",
+          "underbody_low",
+          "trim_black_low",
+          "glass_low",
+          "grille_mesh_low",
+          "headlight_low",
+          "drl_low",
+          "dark_low",
+          "chrome_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "indicator_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 4,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.80404,
+              0.32,
+              1.408
+            ],
+            "radius": 0.30434,
+            "width": 0.205,
+            "floor": 0.01566,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.80404,
+              0.32,
+              1.408
+            ],
+            "radius": 0.30434,
+            "width": 0.205,
+            "floor": 0.01566,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.8075,
+              0.32,
+              -1.276
+            ],
+            "radius": 0.30434,
+            "width": 0.205,
+            "floor": 0.01566,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.8075,
+              0.32,
+              -1.276
+            ],
+            "radius": 0.30434,
+            "width": 0.205,
+            "floor": 0.01566,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.684,
+        "track": [
+          1.60808,
+          1.615
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "furgoneta",
+      "style": "toon",
+      "sha256": "68fdd832f4622945bd6df68fb4cfec870e33adb3ca7af484a44874241be50c09",
+      "bytes": 882284,
+      "gzip": 316187,
+      "geometryBytes": 799948,
+      "triangles": 36842,
+      "draws": 119,
+      "nodes": 83,
+      "meshes": 82,
+      "dimensions": [
+        2.25242,
+        2.05695,
+        3.78083
+      ],
+      "min": [
+        -1.12621,
+        -0.00975,
+        -1.891
+      ],
+      "max": [
+        1.12621,
+        2.0472,
+        1.88982
+      ],
+      "center": [
+        0,
+        1.01872,
+        -0.00059
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 26636,
+      "positions": 19509,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 4,
+      "mirrored": 0,
+      "normals": 26636,
+      "badNormals": 0,
+      "uv": 1094,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_toon_toon",
+          "paint_blanco_toon_toon",
+          "underbody_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "dark_toon_toon",
+          "grille_mesh_toon_toon",
+          "chrome_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "headlight_lens_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "reverse_lamp_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "steel_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.83449,
+              0.4096,
+              1.18272
+            ],
+            "radius": 0.40661,
+            "width": 0.24818,
+            "floor": 0.00299,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.83449,
+              0.4096,
+              1.18272
+            ],
+            "radius": 0.40661,
+            "width": 0.24818,
+            "floor": 0.00299,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.83812,
+              0.4096,
+              -1.07184
+            ],
+            "radius": 0.40661,
+            "width": 0.24818,
+            "floor": 0.00299,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.83813,
+              0.4096,
+              -1.07184
+            ],
+            "radius": 0.40661,
+            "width": 0.24818,
+            "floor": 0.00299,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.25456,
+        "track": [
+          1.66898,
+          1.67625
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "clasico",
+      "style": "real",
+      "sha256": "f3852586917feaa6f7f4c7f89b089a47f49963ba46975cbb7db3e6fbfe968613",
+      "bytes": 751452,
+      "gzip": 248290,
+      "geometryBytes": 679208,
+      "triangles": 32468,
+      "draws": 104,
+      "nodes": 83,
+      "meshes": 82,
+      "dimensions": [
+        1.6756,
+        1.37999,
+        3.47272
+      ],
+      "min": [
+        -0.8378,
+        0,
+        -1.72812
+      ],
+      "max": [
+        0.8378,
+        1.37999,
+        1.74459
+      ],
+      "center": [
+        0,
+        0.69,
+        0.00823
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 23006,
+      "positions": 17263,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 23006,
+      "badNormals": 0,
+      "uv": 1102,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_celeste_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "chrome_real",
+          "seat_real",
+          "dark_real",
+          "grille_mesh_real",
+          "headlight_lens_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.60769,
+              0.27,
+              1.089
+            ],
+            "radius": 0.27,
+            "width": 0.1665,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.60769,
+              0.27,
+              1.089
+            ],
+            "radius": 0.27,
+            "width": 0.1665,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.60761,
+              0.27,
+              -0.957
+            ],
+            "radius": 0.27,
+            "width": 0.1665,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.60761,
+              0.27,
+              -0.957
+            ],
+            "radius": 0.27,
+            "width": 0.1665,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.046,
+        "track": [
+          1.21538,
+          1.21522
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "clasico",
+      "style": "low",
+      "sha256": "cf119f1377fa5647273782d31b495e86740dc820f1edf62f3f3f172ebcc074a8",
+      "bytes": 171040,
+      "gzip": 34643,
+      "geometryBytes": 138840,
+      "triangles": 2772,
+      "draws": 45,
+      "nodes": 33,
+      "meshes": 32,
+      "dimensions": [
+        1.68992,
+        1.36501,
+        3.43992
+      ],
+      "min": [
+        -0.84496,
+        0.01321,
+        -1.69455
+      ],
+      "max": [
+        0.84496,
+        1.37823,
+        1.74537
+      ],
+      "center": [
+        0,
+        0.69572,
+        0.02541
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5270,
+      "positions": 1542,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5270,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_celeste_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "headlight_lens_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 2,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.60769,
+              0.27,
+              1.089
+            ],
+            "radius": 0.25679,
+            "width": 0.14615,
+            "floor": 0.01321,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.60769,
+              0.27,
+              1.089
+            ],
+            "radius": 0.25679,
+            "width": 0.14615,
+            "floor": 0.01321,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.60761,
+              0.27,
+              -0.957
+            ],
+            "radius": 0.25679,
+            "width": 0.14615,
+            "floor": 0.01321,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.60761,
+              0.27,
+              -0.957
+            ],
+            "radius": 0.25679,
+            "width": 0.14615,
+            "floor": 0.01321,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.046,
+        "track": [
+          1.21538,
+          1.21522
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "clasico",
+      "style": "toon",
+      "sha256": "888ad3d03bb0c2db5aa08f932099fece02de6df30c27e29bad993f7a6832626e",
+      "bytes": 891492,
+      "gzip": 305051,
+      "geometryBytes": 816680,
+      "triangles": 38804,
+      "draws": 107,
+      "nodes": 87,
+      "meshes": 85,
+      "dimensions": [
+        1.7458,
+        1.57546,
+        2.93153
+      ],
+      "min": [
+        -0.8729,
+        -0.01007,
+        -1.47218
+      ],
+      "max": [
+        0.8729,
+        1.56539,
+        1.45935
+      ],
+      "center": [
+        0,
+        0.77766,
+        -0.00641
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 27712,
+      "positions": 20600,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 20,
+      "mirrored": 0,
+      "normals": 27712,
+      "badNormals": 0,
+      "uv": 1102,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_celeste_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "chrome_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "dark_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_lens_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.63133,
+              0.3456,
+              0.91476
+            ],
+            "radius": 0.34308,
+            "width": 0.18608,
+            "floor": 0.00252,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.63133,
+              0.3456,
+              0.91476
+            ],
+            "radius": 0.34308,
+            "width": 0.18608,
+            "floor": 0.00252,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.63124,
+              0.3456,
+              -0.80388
+            ],
+            "radius": 0.34308,
+            "width": 0.18608,
+            "floor": 0.00252,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.63124,
+              0.3456,
+              -0.80388
+            ],
+            "radius": 0.34308,
+            "width": 0.18608,
+            "floor": 0.00252,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 1.71864,
+        "track": [
+          1.26266,
+          1.26248
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "superdeportivo",
+      "style": "real",
+      "sha256": "332e2edfdd377deb61b58ee4b31a128f29f125edce837035cf74a8d76e1a22ca",
+      "bytes": 782900,
+      "gzip": 280502,
+      "geometryBytes": 707500,
+      "triangles": 32114,
+      "draws": 108,
+      "nodes": 76,
+      "meshes": 75,
+      "dimensions": [
+        2.10784,
+        1.12977,
+        4.69714
+      ],
+      "min": [
+        -1.05392,
+        0,
+        -2.33419
+      ],
+      "max": [
+        1.05392,
+        1.12977,
+        2.36296
+      ],
+      "center": [
+        0,
+        0.56488,
+        0.01438
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 23662,
+      "positions": 17230,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 23662,
+      "badNormals": 0,
+      "uv": 1118,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_naranja_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "seat_real",
+          "chrome_real",
+          "dark_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "grille_mesh_real",
+          "plate_real",
+          "eu_blue_real",
+          "headlight_lens_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_dark_real",
+          "steel_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.86667,
+              0.355,
+              1.3629
+            ],
+            "radius": 0.355,
+            "width": 0.306,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.86667,
+              0.355,
+              1.3629
+            ],
+            "radius": 0.355,
+            "width": 0.306,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.88192,
+              0.355,
+              -1.2705
+            ],
+            "radius": 0.355,
+            "width": 0.306,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.88192,
+              0.355,
+              -1.2705
+            ],
+            "radius": 0.355,
+            "width": 0.306,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.6334,
+        "track": [
+          1.73334,
+          1.76384
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "superdeportivo",
+      "style": "low",
+      "sha256": "33af1e80ff78587b9c91ae155e1ab67b527249c81caad3973412759597ba55b3",
+      "bytes": 185892,
+      "gzip": 39612,
+      "geometryBytes": 146928,
+      "triangles": 2908,
+      "draws": 56,
+      "nodes": 37,
+      "meshes": 36,
+      "dimensions": [
+        2.10784,
+        1.11251,
+        4.65223
+      ],
+      "min": [
+        -1.05392,
+        0.01737,
+        -2.30012
+      ],
+      "max": [
+        1.05392,
+        1.12989,
+        2.3521
+      ],
+      "center": [
+        0,
+        0.57363,
+        0.02599
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5526,
+      "positions": 1624,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5526,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_naranja_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "headlight_low",
+          "drl_low",
+          "grille_mesh_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "tire_low",
+          "rim_dark_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.86667,
+              0.355,
+              1.3629
+            ],
+            "radius": 0.33763,
+            "width": 0.3,
+            "floor": 0.01737,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.86667,
+              0.355,
+              1.3629
+            ],
+            "radius": 0.33763,
+            "width": 0.3,
+            "floor": 0.01737,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.88192,
+              0.355,
+              -1.2705
+            ],
+            "radius": 0.33763,
+            "width": 0.3,
+            "floor": 0.01737,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.88192,
+              0.355,
+              -1.2705
+            ],
+            "radius": 0.33763,
+            "width": 0.3,
+            "floor": 0.01737,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.6334,
+        "track": [
+          1.73334,
+          1.76384
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "superdeportivo",
+      "style": "toon",
+      "sha256": "01650484d4ed62ca611906b1277b277123a51d1528af09df062b6f2132caec39",
+      "bytes": 951104,
+      "gzip": 356247,
+      "geometryBytes": 871756,
+      "triangles": 39298,
+      "draws": 113,
+      "nodes": 81,
+      "meshes": 80,
+      "dimensions": [
+        2.24917,
+        1.29498,
+        3.96817
+      ],
+      "min": [
+        -1.12458,
+        -0.00951,
+        -1.97418
+      ],
+      "max": [
+        1.12458,
+        1.28547,
+        1.99399
+      ],
+      "center": [
+        0,
+        0.63798,
+        0.0099
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 29414,
+      "positions": 21214,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 20,
+      "mirrored": 0,
+      "normals": 29414,
+      "badNormals": 0,
+      "uv": 1118,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_naranja_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "chrome_toon_toon",
+          "dark_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "grille_mesh_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "headlight_lens_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_dark_toon_toon",
+          "steel_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.89411,
+              0.4544,
+              1.14484
+            ],
+            "radius": 0.45109,
+            "width": 0.3519,
+            "floor": 0.00331,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.89411,
+              0.4544,
+              1.14484
+            ],
+            "radius": 0.45109,
+            "width": 0.3519,
+            "floor": 0.00331,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.91012,
+              0.4544,
+              -1.06722
+            ],
+            "radius": 0.45109,
+            "width": 0.3519,
+            "floor": 0.00331,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.91012,
+              0.4544,
+              -1.06722
+            ],
+            "radius": 0.45109,
+            "width": 0.3519,
+            "floor": 0.00331,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.21206,
+        "track": [
+          1.78822,
+          1.82024
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "roadster",
+      "style": "real",
+      "sha256": "f07f65d66592bc90f6c1403492493e0720efbb0d678ecbec904e27ec10ba9af9",
+      "bytes": 682228,
+      "gzip": 236071,
+      "geometryBytes": 623744,
+      "triangles": 29196,
+      "draws": 83,
+      "nodes": 68,
+      "meshes": 67,
+      "dimensions": [
+        1.70199,
+        1.17266,
+        4.43449
+      ],
+      "min": [
+        -0.85099,
+        0,
+        -2.21322
+      ],
+      "max": [
+        0.85099,
+        1.17266,
+        2.22127
+      ],
+      "center": [
+        0,
+        0.58633,
+        0.00402
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 21165,
+      "positions": 15843,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 21165,
+      "badNormals": 0,
+      "uv": 916,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_burdeos_real",
+          "underbody_real",
+          "plastic_black_real",
+          "glass_real",
+          "chrome_real",
+          "dark_real",
+          "grille_mesh_real",
+          "seat_real",
+          "headlight_lens_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "trim_black_real",
+          "taillight_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 1,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.73295,
+              0.31,
+              1.2325
+            ],
+            "radius": 0.31,
+            "width": 0.203,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.73295,
+              0.31,
+              1.2325
+            ],
+            "radius": 0.31,
+            "width": 0.203,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.73469,
+              0.31,
+              -1.08375
+            ],
+            "radius": 0.31,
+            "width": 0.203,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.73469,
+              0.31,
+              -1.08375
+            ],
+            "radius": 0.31,
+            "width": 0.203,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.31625,
+        "track": [
+          1.4659,
+          1.46938
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "roadster",
+      "style": "low",
+      "sha256": "05b88cd467f078649fb438aed5f20aee13ff99cb72b1bab99a3355eb6d808105",
+      "bytes": 188944,
+      "gzip": 37940,
+      "geometryBytes": 156768,
+      "triangles": 3124,
+      "draws": 45,
+      "nodes": 36,
+      "meshes": 35,
+      "dimensions": [
+        1.68339,
+        1.14133,
+        4.40303
+      ],
+      "min": [
+        -0.84169,
+        0.01517,
+        -2.18117
+      ],
+      "max": [
+        0.84169,
+        1.1565,
+        2.22185
+      ],
+      "center": [
+        0,
+        0.58584,
+        0.02034
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5952,
+      "positions": 1740,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5952,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_burdeos_low",
+          "underbody_low",
+          "plastic_black_low",
+          "chrome_low",
+          "dark_low",
+          "headlight_lens_low",
+          "plate_low",
+          "eu_blue_low",
+          "seat_low",
+          "taillight_low",
+          "tire_low",
+          "rim_alloy_low",
+          "glass_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 2,
+        "blend": 0,
+        "double": 1,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.73295,
+              0.31,
+              1.2325
+            ],
+            "radius": 0.29483,
+            "width": 0.17,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.73295,
+              0.31,
+              1.2325
+            ],
+            "radius": 0.29483,
+            "width": 0.17,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.73469,
+              0.31,
+              -1.08375
+            ],
+            "radius": 0.29483,
+            "width": 0.17,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.73469,
+              0.31,
+              -1.08375
+            ],
+            "radius": 0.29483,
+            "width": 0.17,
+            "floor": 0.01517,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.31625,
+        "track": [
+          1.4659,
+          1.46938
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "roadster",
+      "style": "toon",
+      "sha256": "c0b2edfc12b24f1881280da45e23bda82a8a1137aa0bc2824f068d74b577e23f",
+      "bytes": 791160,
+      "gzip": 294934,
+      "geometryBytes": 729392,
+      "triangles": 34116,
+      "draws": 87,
+      "nodes": 73,
+      "meshes": 72,
+      "dimensions": [
+        1.8055,
+        1.28513,
+        3.75452
+      ],
+      "min": [
+        -0.90275,
+        -0.00978,
+        -1.8733
+      ],
+      "max": [
+        0.90275,
+        1.27536,
+        1.88122
+      ],
+      "center": [
+        0,
+        0.63279,
+        0.00396
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 24740,
+      "positions": 18834,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 17,
+      "mirrored": 0,
+      "normals": 24740,
+      "badNormals": 0,
+      "uv": 916,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_burdeos_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "outline_toon_ol",
+          "chrome_toon_toon",
+          "dark_toon_toon",
+          "grille_mesh_toon_toon",
+          "seat_toon_toon",
+          "headlight_lens_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "trim_black_toon_toon",
+          "taillight_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "glass_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 1,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.7612,
+              0.3968,
+              1.0353
+            ],
+            "radius": 0.39391,
+            "width": 0.22595,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.7612,
+              0.3968,
+              1.0353
+            ],
+            "radius": 0.39391,
+            "width": 0.22595,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.76303,
+              0.3968,
+              -0.91035
+            ],
+            "radius": 0.39391,
+            "width": 0.22595,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.76303,
+              0.3968,
+              -0.91035
+            ],
+            "radius": 0.39391,
+            "width": 0.22595,
+            "floor": 0.00289,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 1.94565,
+        "track": [
+          1.5224,
+          1.52606
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "todoterreno",
+      "style": "real",
+      "sha256": "a9c751e913d9c605d13facfea53f9a10676e8ff66b974d6b0bf867e41e98f351",
+      "bytes": 846824,
+      "gzip": 291202,
+      "geometryBytes": 759308,
+      "triangles": 33966,
+      "draws": 127,
+      "nodes": 92,
+      "meshes": 91,
+      "dimensions": [
+        2.29815,
+        1.9796,
+        5.30016
+      ],
+      "min": [
+        -1.14907,
+        0,
+        -2.8012
+      ],
+      "max": [
+        1.14907,
+        1.9796,
+        2.49896
+      ],
+      "center": [
+        0,
+        0.9898,
+        -0.15112
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 25498,
+      "positions": 18294,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 25498,
+      "badNormals": 0,
+      "uv": 1018,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_real",
+          "paint_negro_real",
+          "underbody_real",
+          "trim_black_real",
+          "glass_real",
+          "chrome_real",
+          "steel_real",
+          "seat_real",
+          "dark_real",
+          "grille_mesh_real",
+          "headlight_real",
+          "drl_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "headlight_lens_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "reverse_lamp_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_alloy_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.873,
+              0.4,
+              1.55925
+            ],
+            "radius": 0.4,
+            "width": 0.2652,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.873,
+              0.4,
+              1.55925
+            ],
+            "radius": 0.4,
+            "width": 0.2652,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.873,
+              0.4,
+              -1.386
+            ],
+            "radius": 0.4,
+            "width": 0.2652,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.873,
+              0.4,
+              -1.386
+            ],
+            "radius": 0.4,
+            "width": 0.2652,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.94525,
+        "track": [
+          1.746,
+          1.746
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "todoterreno",
+      "style": "low",
+      "sha256": "1c11b3320c82da5c1175167f7a882d94e4fd15a6eaf06a1bc9977de9331a571e",
+      "bytes": 192252,
+      "gzip": 41013,
+      "geometryBytes": 156360,
+      "triangles": 3108,
+      "draws": 52,
+      "nodes": 32,
+      "meshes": 31,
+      "dimensions": [
+        2.31247,
+        1.96138,
+        5.25717
+      ],
+      "min": [
+        -1.15624,
+        0.01958,
+        -2.75899
+      ],
+      "max": [
+        1.15624,
+        1.98095,
+        2.49818
+      ],
+      "center": [
+        0,
+        1.00027,
+        -0.1304
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 5852,
+      "positions": 1694,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 5852,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_low",
+          "paint_negro_low",
+          "underbody_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "headlight_low",
+          "drl_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "indicator_low",
+          "tire_low",
+          "rim_alloy_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 4,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.873,
+              0.4,
+              1.55925
+            ],
+            "radius": 0.38042,
+            "width": 0.26,
+            "floor": 0.01958,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.873,
+              0.4,
+              1.55925
+            ],
+            "radius": 0.38042,
+            "width": 0.26,
+            "floor": 0.01958,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.873,
+              0.4,
+              -1.386
+            ],
+            "radius": 0.38042,
+            "width": 0.26,
+            "floor": 0.01958,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.873,
+              0.4,
+              -1.386
+            ],
+            "radius": 0.38042,
+            "width": 0.26,
+            "floor": 0.01958,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.94525,
+        "track": [
+          1.746,
+          1.746
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "todoterreno",
+      "style": "toon",
+      "sha256": "393e07ad543006e78835dfc51ea1e599cad16b7f8e43195b39ac5b243dfc20f6",
+      "bytes": 1013792,
+      "gzip": 366166,
+      "geometryBytes": 922304,
+      "triangles": 41136,
+      "draws": 132,
+      "nodes": 97,
+      "meshes": 96,
+      "dimensions": [
+        2.40591,
+        2.21999,
+        4.55506
+      ],
+      "min": [
+        -1.20295,
+        -0.00906,
+        -2.43432
+      ],
+      "max": [
+        1.20295,
+        2.21093,
+        2.12074
+      ],
+      "center": [
+        0,
+        1.10093,
+        -0.15679
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 31277,
+      "positions": 22261,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 15,
+      "mirrored": 0,
+      "normals": 31277,
+      "badNormals": 0,
+      "uv": 1018,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "plastic_black_toon_toon",
+          "paint_negro_toon_toon",
+          "underbody_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "chrome_toon_toon",
+          "outline_toon_ol",
+          "steel_toon_toon",
+          "seat_toon_toon",
+          "dark_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_toon_toon",
+          "drl_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "headlight_lens_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "reverse_lamp_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_alloy_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 5,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.90375,
+              0.512,
+              1.30977
+            ],
+            "radius": 0.50827,
+            "width": 0.30498,
+            "floor": 0.00373,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.90375,
+              0.512,
+              1.30977
+            ],
+            "radius": 0.50827,
+            "width": 0.30498,
+            "floor": 0.00373,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.90375,
+              0.512,
+              -1.16424
+            ],
+            "radius": 0.50827,
+            "width": 0.30498,
+            "floor": 0.00373,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.90375,
+              0.512,
+              -1.16424
+            ],
+            "radius": 0.50827,
+            "width": 0.30498,
+            "floor": 0.00373,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.47401,
+        "track": [
+          1.8075,
+          1.8075
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "muscle",
+      "style": "real",
+      "sha256": "013a4b6ecaffccf7778cf7c3a9b9e5d81fc303f5f5ff1d2521ef517098a49fea",
+      "bytes": 803816,
+      "gzip": 281460,
+      "geometryBytes": 727796,
+      "triangles": 34246,
+      "draws": 109,
+      "nodes": 85,
+      "meshes": 84,
+      "dimensions": [
+        2.05179,
+        1.30992,
+        4.95179
+      ],
+      "min": [
+        -1.02589,
+        0,
+        -2.47091
+      ],
+      "max": [
+        1.02589,
+        1.30992,
+        2.48088
+      ],
+      "center": [
+        0,
+        0.65496,
+        0.00498
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 24425,
+      "positions": 18263,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 24425,
+      "badNormals": 0,
+      "uv": 1084,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_azulmuscle_real",
+          "underbody_real",
+          "plastic_black_real",
+          "trim_black_real",
+          "glass_real",
+          "stripe_white_real",
+          "chrome_real",
+          "seat_real",
+          "dark_real",
+          "grille_mesh_real",
+          "headlight_lens_real",
+          "indicator_real",
+          "plate_real",
+          "eu_blue_real",
+          "taillight_real",
+          "taillight_dark_real",
+          "tire_real",
+          "rim_inner_real",
+          "rim_dark_real",
+          "steel_real",
+          "caliper_real"
+        ],
+        "metal": [
+          0,
+          1
+        ],
+        "roughness": [
+          0.03,
+          0.9
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_clearcoat",
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.82063,
+              0.335,
+              1.434
+            ],
+            "radius": 0.335,
+            "width": 0.2601,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.82063,
+              0.335,
+              1.434
+            ],
+            "radius": 0.335,
+            "width": 0.2601,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.83003,
+              0.335,
+              -1.2667
+            ],
+            "radius": 0.335,
+            "width": 0.2601,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.83004,
+              0.335,
+              -1.2667
+            ],
+            "radius": 0.335,
+            "width": 0.2601,
+            "floor": 0,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7007,
+        "track": [
+          1.64126,
+          1.66007
+        ]
+      },
+      "issues": []
+    },
+    {
+      "key": "muscle",
+      "style": "low",
+      "sha256": "d09cb911118efce5298d9c95cc68e52fa79a991adbeddba312b4f08535c72540",
+      "bytes": 204400,
+      "gzip": 41362,
+      "geometryBytes": 166272,
+      "triangles": 3320,
+      "draws": 54,
+      "nodes": 39,
+      "meshes": 38,
+      "dimensions": [
+        2.06611,
+        1.2936,
+        4.91912
+      ],
+      "min": [
+        -1.03306,
+        0.0164,
+        -2.44162
+      ],
+      "max": [
+        1.03306,
+        1.31,
+        2.4775
+      ],
+      "center": [
+        0,
+        0.6632,
+        0.01794
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 6322,
+      "positions": 1841,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 0,
+      "mirrored": 0,
+      "normals": 6322,
+      "badNormals": 0,
+      "uv": 0,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_azulmuscle_low",
+          "underbody_low",
+          "plastic_black_low",
+          "trim_black_low",
+          "glass_low",
+          "chrome_low",
+          "dark_low",
+          "grille_mesh_low",
+          "headlight_lens_low",
+          "plate_low",
+          "eu_blue_low",
+          "taillight_low",
+          "taillight_dark_low",
+          "tire_low",
+          "rim_dark_low"
+        ],
+        "metal": [
+          0,
+          0.3
+        ],
+        "roughness": [
+          0.55,
+          0.9
+        ],
+        "luminous": 2,
+        "blend": 0,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.82063,
+              0.335,
+              1.434
+            ],
+            "radius": 0.3186,
+            "width": 0.255,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.82063,
+              0.335,
+              1.434
+            ],
+            "radius": 0.3186,
+            "width": 0.255,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.83003,
+              0.335,
+              -1.2667
+            ],
+            "radius": 0.3186,
+            "width": 0.255,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.83004,
+              0.335,
+              -1.2667
+            ],
+            "radius": 0.3186,
+            "width": 0.255,
+            "floor": 0.0164,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.7007,
+        "track": [
+          1.64126,
+          1.66007
+        ]
+      },
+      "issues": [
+        "revisar apoyo"
+      ]
+    },
+    {
+      "key": "muscle",
+      "style": "toon",
+      "sha256": "80d2de823a39f30caee23db62e403879cd62b214a62799faec42086cea1d3766",
+      "bytes": 953500,
+      "gzip": 349256,
+      "geometryBytes": 874148,
+      "triangles": 41022,
+      "draws": 114,
+      "nodes": 90,
+      "meshes": 89,
+      "dimensions": [
+        2.1434,
+        1.49683,
+        4.17746
+      ],
+      "min": [
+        -1.0717,
+        -0.00967,
+        -2.07886
+      ],
+      "max": [
+        1.0717,
+        1.48716,
+        2.09859
+      ],
+      "center": [
+        0,
+        0.73875,
+        0.00986
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0.70711,
+        0,
+        0.70711
+      ],
+      "front": "+Z",
+      "vertices": 29552,
+      "positions": 21973,
+      "invalid": 0,
+      "unindexed": 0,
+      "degenerate": 0,
+      "reversed": 9,
+      "mirrored": 0,
+      "normals": 29552,
+      "badNormals": 0,
+      "uv": 1084,
+      "tangents": 0,
+      "pbr": {
+        "names": [
+          "paint_azulmuscle_toon_toon",
+          "underbody_toon_toon",
+          "plastic_black_toon_toon",
+          "trim_black_toon_toon",
+          "glass_toon_toon",
+          "stripe_white_toon_toon",
+          "chrome_toon_toon",
+          "outline_toon_ol",
+          "seat_toon_toon",
+          "dark_toon_toon",
+          "grille_mesh_toon_toon",
+          "headlight_lens_toon_toon",
+          "indicator_toon_toon",
+          "plate_toon_toon",
+          "eu_blue_toon_toon",
+          "taillight_toon_toon",
+          "taillight_dark_toon_toon",
+          "tire_toon_toon",
+          "rim_inner_toon_toon",
+          "rim_dark_toon_toon",
+          "steel_toon_toon",
+          "caliper_toon_toon"
+        ],
+        "metal": [
+          0,
+          0
+        ],
+        "roughness": [
+          0.6,
+          1
+        ],
+        "luminous": 3,
+        "blend": 1,
+        "double": 0,
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "textures": 0,
+      "clips": 0,
+      "skins": 0,
+      "chassis": {
+        "wheels": [
+          {
+            "id": "FL",
+            "hub": [
+              0.84851,
+              0.4288,
+              1.20456
+            ],
+            "radius": 0.42567,
+            "width": 0.29912,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "FR",
+            "hub": [
+              -0.84851,
+              0.4288,
+              1.20456
+            ],
+            "radius": 0.42567,
+            "width": 0.29912,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RL",
+            "hub": [
+              0.85839,
+              0.4288,
+              -1.06403
+            ],
+            "radius": 0.42567,
+            "width": 0.29912,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "RR",
+            "hub": [
+              -0.85839,
+              0.4288,
+              -1.06403
+            ],
+            "radius": 0.42567,
+            "width": 0.29912,
+            "floor": 0.00313,
+            "eccentricity": 0,
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "forward": "+Z",
+        "wheelbase": 2.26859,
+        "track": [
+          1.69702,
+          1.71678
+        ]
+      },
+      "issues": [
+        "revisar orden de vértices",
+        "revisar apoyo"
+      ]
+    }
+  ]
+}

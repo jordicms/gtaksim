@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto'
+import {cityCatalog} from '../src/graphics/assets/city.js'
 import {loading} from './loading.mjs'
 import {generateKTX} from './ktx.mjs'
 import {bake} from './zones.mjs'
@@ -14,6 +15,18 @@ const data=gzipSync(await read('data/benicassim.json'),{level:9}).toString('base
 const model=gzipSync(await readFile('assets/Levante-GT.glb'),{level:9}).toString('base64')
 const coast=gzipSync(await readFile('assets/Litoral.glb'),{level:9}).toString('base64')
 const paseo=gzipSync(await readFile('assets/Paseo.glb'),{level:9}).toString('base64')
+// Resolve the approved city assets at build time. Never bundle the exhibition catalogue.
+const assets=cityCatalog('selection').list.filter(asset=>asset.bindings)
+const ecoBench=cityCatalog('selection',true).get('street.bench')
+const models={}
+for(const bench of [assets.find(asset=>asset.id==='street.bench'),ecoBench]){
+ const {url}=bench.lod[0]
+ if(!/^graphics\/v2-banco-paseo-(real|low)\.glb$/.test(url))throw Error('Banco no previsto para el juego')
+ const glb=await readFile('assets/graphics/collection/'+url.slice('graphics/'.length))
+ if(glb.byteLength!==bench.budget.downloadBytes)throw Error('Revisa el presupuesto del banco')
+ models[url]=gzipSync(glb,{level:9}).toString('base64')
+}
+const graphics=JSON.stringify({assets,ecoBench,models}).replaceAll('<','\\u003c')
 const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 const splash=await loading()
 const css=await read('src/style.css')+'\n'+splash.css
@@ -28,8 +41,8 @@ const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
 const template=(await read('src/page.html')).replace('/*STYLE*/',()=>css)
-const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n-->'
-const page=(screen,extra)=>template.replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}${script}`)+license
+const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n'+await read('assets/graphics/MESHOPT-LICENSE.txt')+'\n-->'
+const page=(screen,extra)=>template.replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}window.graphicsPack=${graphics};${script}`)+license
 await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';'))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')

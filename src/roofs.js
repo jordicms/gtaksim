@@ -120,7 +120,7 @@ export function covering(surface,block,preferred,fallback,far,body='#ede2d1'){
  const top=h+base,frame=roofFrame(p),rings=[p,...holes]
  const key=overhang?0:roofRecord
  const design=block.cover||block.hotel
- const profile=!design&&!overhang&&!holes.length&&key&&!(key>>>27)?block.profile:null
+ const profile=block.painter?.frame?{kind:'gable',axis:0,lift:1.18,grey:true}:!design&&!overhang&&!holes.length&&key&&!(key>>>27)?block.profile:null
  const sloped=profile&&profile.kind!=='terrace'
  const {gable,ridges,hip:corners}=design||{}
  const hip=!ridges&&!corners&&!!(key&134217728)&&p.length===4&&!holes.length
@@ -142,7 +142,7 @@ export function covering(surface,block,preferred,fallback,far,body='#ede2d1'){
  const verts=rings.flat().map(q=>at(q,top))
  const soffit=overhang&&!far&&rings.flat().map(q=>at(q,base))
  const faces=ShapeUtils.triangulateShape(vectors(p),holes.map(vectors))
- if(sloped)return slopes(surface,p,faces,frame,top,profile,body,tri,far)
+ if(sloped)return slopes(surface,p,faces,block.painter?.frame??frame,top,profile,body,tri,far)
  if(profile)parapet(surface,p,top,profile,body,far,frame)
  for(const [i,j,k] of faces){
    tri(verts[i],verts[j],verts[k])

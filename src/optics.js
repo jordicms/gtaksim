@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Resolve the multisampled scene once. Reconstruct in view metres so the
 // contact radius also works in first person and does not change with FOV.
-export function optics(renderer,camera){
+export function optics(renderer,camera,controls){
  let target,highlights
  const size=new T.Vector2()
  const quad=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,0,2)
@@ -73,6 +73,7 @@ export function optics(renderer,camera){
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`})
+ controls?.configure?.(film)
  const plane=new T.Mesh(new T.PlaneGeometry(2,2),film)
  quad.add(plane)
  function resize(high){
@@ -82,7 +83,7 @@ export function optics(renderer,camera){
    if(!high||!renderer.extensions.has('EXT_color_buffer_float'))return
    renderer.getDrawingBufferSize(size)
    const {x,y}=size
-   target=new T.WebGLRenderTarget(x,y,{type:T.HalfFloatType,samples:Math.min(4,renderer.capabilities.maxSamples),
+   target=new T.WebGLRenderTarget(x,y,{type:T.HalfFloatType,samples:Math.min(controls?.samples??4,renderer.capabilities.maxSamples),
     depthTexture:new T.DepthTexture(x,y,T.UnsignedIntType)})
    highlights=new T.WebGLRenderTarget(Math.ceil(x/4),Math.ceil(y/4),{type:T.HalfFloatType,depthBuffer:false})
    uniforms.lights.value=highlights.texture
@@ -93,8 +94,10 @@ export function optics(renderer,camera){
    if(!target){renderer.render(scene,camera);return}
    renderer.info.autoReset=false;renderer.info.reset()
    renderer.setRenderTarget(target);renderer.render(scene,camera)
-   plane.material=prefilter
-   renderer.setRenderTarget(highlights);renderer.render(quad,eye)
+   if(controls?.bloom!==false){
+     plane.material=prefilter
+     renderer.setRenderTarget(highlights);renderer.render(quad,eye)
+   }
    plane.material=film
    renderer.setRenderTarget(null);renderer.render(quad,eye)
    renderer.info.autoReset=true

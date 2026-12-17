@@ -1,0 +1,4059 @@
+{
+  "suite": "memory",
+  "smoke": false,
+  "start": "2026-12-17T09:14:36.144Z",
+  "frames": 0,
+  "warm": 24,
+  "node": "v24.22.3 arm64",
+  "platform": "darwin 25.6.0",
+  "cpu": "Apple M4",
+  "revision": "a6171047a483e003b1f731fe7bba2722da6e1df7",
+  "cases": [
+    {
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "profile": "alto",
+        "offline": false,
+        "mobile": false,
+        "memory": true
+      },
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "samples": 4,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "timer": true
+      },
+      "chrome": "159.0.8154.107",
+      "html": {
+        "bytes": 7720186,
+        "sha256": "0ccf7dc588189bd91dd8cbb361487439f87dc7413c2ce5ea2fccf73b20c0fd2e"
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 424.12,
+          "cache": {
+            "active": 31,
+            "entries": 31,
+            "bytes": 3457638,
+            "limit": 8388608,
+            "loads": 31,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 196379196,
+            "backingStorageSize": 171295288,
+            "gpu": {
+              "buffers": 7489638,
+              "textures": 69619337,
+              "renderbuffers": 44236800,
+              "unknownFormats": [],
+              "total": 121345775
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 454.34,
+          "cache": {
+            "active": 34,
+            "entries": 34,
+            "bytes": 4784938,
+            "limit": 8388608,
+            "loads": 34,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 196767792,
+            "backingStorageSize": 173970608,
+            "gpu": {
+              "buffers": 8837558,
+              "textures": 70045189,
+              "renderbuffers": 44236800,
+              "unknownFormats": [],
+              "total": 123119547
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 468.53,
+          "cache": {
+            "active": 35,
+            "entries": 39,
+            "bytes": 6908886,
+            "limit": 8388608,
+            "loads": 39,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 197217224,
+            "backingStorageSize": 178120910,
+            "gpu": {
+              "buffers": 10863746,
+              "textures": 70045189,
+              "renderbuffers": 44236800,
+              "unknownFormats": [],
+              "total": 125145735
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 448.36,
+          "cache": {
+            "active": 28,
+            "entries": 39,
+            "bytes": 6908886,
+            "limit": 8388608,
+            "loads": 39,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 196089080,
+            "backingStorageSize": 177237702,
+            "gpu": {
+              "buffers": 10186614,
+              "textures": 69346137,
+              "renderbuffers": 44236800,
+              "unknownFormats": [],
+              "total": 123769551
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 437.09,
+          "cache": {
+            "active": 26,
+            "entries": 39,
+            "bytes": 6908886,
+            "limit": 8388608,
+            "loads": 39,
+            "dropped": 0,
+            "hits": 3
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 195684584,
+            "backingStorageSize": 175784430,
+            "gpu": {
+              "buffers": 8733342,
+              "textures": 69346137,
+              "renderbuffers": 44236800,
+              "unknownFormats": [],
+              "total": 122316279
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 2969.5,
+          "cache": {
+            "active": 2,
+            "entries": 40,
+            "bytes": 7304664,
+            "limit": 8388608,
+            "loads": 40,
+            "dropped": 0,
+            "hits": 4
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 225998172,
+            "backingStorageSize": 216442688,
+            "gpu": {
+              "buffers": 53976962,
+              "textures": 311037861,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 410038055
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 1035.65,
+          "cache": {
+            "active": 4,
+            "entries": 42,
+            "bytes": 8065882,
+            "limit": 8388608,
+            "loads": 42,
+            "dropped": 0,
+            "hits": 6
+          },
+          "sectors": 47,
+          "memory": {
+            "usedSize": 230263408,
+            "backingStorageSize": 220699737,
+            "gpu": {
+              "buffers": 64317142,
+              "textures": 332096921,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 441437295
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 1939.84,
+          "cache": {
+            "active": 7,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 45,
+            "dropped": 6,
+            "hits": 10
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 217123932,
+            "backingStorageSize": 194277297,
+            "gpu": {
+              "buffers": 54801521,
+              "textures": 438021809,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 537846562
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 1381.1,
+          "cache": {
+            "active": 3,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 45,
+            "dropped": 6,
+            "hits": 13
+          },
+          "sectors": 42,
+          "memory": {
+            "usedSize": 221262524,
+            "backingStorageSize": 188470258,
+            "gpu": {
+              "buffers": 53209583,
+              "textures": 439419909,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 537652724
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 1428.53,
+          "cache": {
+            "active": 5,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 17
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 231008216,
+            "backingStorageSize": 187383972,
+            "gpu": {
+              "buffers": 53693084,
+              "textures": 440468497,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 539184813
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 2359.96,
+          "cache": {
+            "active": 2,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 19
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 228819504,
+            "backingStorageSize": 215694478,
+            "gpu": {
+              "buffers": 67818550,
+              "textures": 441254925,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 554096707
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 2801.17,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 19
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223819048,
+            "backingStorageSize": 211642612,
+            "gpu": {
+              "buffers": 63603802,
+              "textures": 488091317,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 596718351
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 493.52,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 20
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223811636,
+            "backingStorageSize": 211689540,
+            "gpu": {
+              "buffers": 63668002,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615656919
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 393.5,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 21
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223772796,
+            "backingStorageSize": 211696716,
+            "gpu": {
+              "buffers": 63675093,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615664010
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 444.73,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 22
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223964908,
+            "backingStorageSize": 212023072,
+            "gpu": {
+              "buffers": 64001283,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615990200
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 468.27,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 23
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223966548,
+            "backingStorageSize": 212366449,
+            "gpu": {
+              "buffers": 64344642,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616333559
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 419.97,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 46,
+            "dropped": 10,
+            "hits": 23
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 223817888,
+            "backingStorageSize": 211799278,
+            "gpu": {
+              "buffers": 63777262,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615766179
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 940.75,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 55,
+            "dropped": 11,
+            "hits": 45
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227456080,
+            "backingStorageSize": 214454103,
+            "gpu": {
+              "buffers": 66857328,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 708943917
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 402.85,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 55,
+            "dropped": 11,
+            "hits": 45
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227597816,
+            "backingStorageSize": 214454103,
+            "gpu": {
+              "buffers": 66857328,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 708943917
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 425.28,
+          "cache": {
+            "active": 34,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 55,
+            "dropped": 11,
+            "hits": 48
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227776244,
+            "backingStorageSize": 215801883,
+            "gpu": {
+              "buffers": 68205108,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 710291697
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 502.4,
+          "cache": {
+            "active": 35,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 57,
+            "dropped": 14,
+            "hits": 51
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228254108,
+            "backingStorageSize": 218658622,
+            "gpu": {
+              "buffers": 70231296,
+              "textures": 551777985,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 711269313
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 437.55,
+          "cache": {
+            "active": 28,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 57,
+            "dropped": 14,
+            "hits": 57
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 226926036,
+            "backingStorageSize": 217775414,
+            "gpu": {
+              "buffers": 69554164,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709893129
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 422.07,
+          "cache": {
+            "active": 26,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 57,
+            "dropped": 14,
+            "hits": 60
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 226466712,
+            "backingStorageSize": 216322142,
+            "gpu": {
+              "buffers": 68100892,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 708439857
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 1896.87,
+          "cache": {
+            "active": 2,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 57,
+            "dropped": 14,
+            "hits": 62
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 230807280,
+            "backingStorageSize": 227619136,
+            "gpu": {
+              "buffers": 72585076,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 624224469
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 900.01,
+          "cache": {
+            "active": 4,
+            "entries": 43,
+            "bytes": 8118269,
+            "limit": 8388608,
+            "loads": 58,
+            "dropped": 15,
+            "hits": 65
+          },
+          "sectors": 47,
+          "memory": {
+            "usedSize": 236292776,
+            "backingStorageSize": 231522510,
+            "gpu": {
+              "buffers": 78662332,
+              "textures": 509062829,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 632748393
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 1626.2,
+          "cache": {
+            "active": 7,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 60,
+            "dropped": 21,
+            "hits": 70
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 219237704,
+            "backingStorageSize": 205007136,
+            "gpu": {
+              "buffers": 63187255,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 614826648
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 1308.33,
+          "cache": {
+            "active": 3,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 60,
+            "dropped": 21,
+            "hits": 73
+          },
+          "sectors": 42,
+          "memory": {
+            "usedSize": 222905660,
+            "backingStorageSize": 199177422,
+            "gpu": {
+              "buffers": 59860425,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 611499818
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 1307.57,
+          "cache": {
+            "active": 5,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 77
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 233408120,
+            "backingStorageSize": 198048571,
+            "gpu": {
+              "buffers": 60124070,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 612112987
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 2332.78,
+          "cache": {
+            "active": 2,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 79
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 232522564,
+            "backingStorageSize": 226359065,
+            "gpu": {
+              "buffers": 73804664,
+              "textures": 507664733,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 626492629
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 1625.13,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 79
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225643344,
+            "backingStorageSize": 211799263,
+            "gpu": {
+              "buffers": 64372764,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616361681
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 667.54,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 80
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224815164,
+            "backingStorageSize": 211690014,
+            "gpu": {
+              "buffers": 64419416,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616408333
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 448.35,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 81
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224746392,
+            "backingStorageSize": 211697105,
+            "gpu": {
+              "buffers": 64426507,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616415424
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 512.98,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 82
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224881244,
+            "backingStorageSize": 212023387,
+            "gpu": {
+              "buffers": 64752697,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616741614
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 500.53,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 83
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224949576,
+            "backingStorageSize": 212366730,
+            "gpu": {
+              "buffers": 65096056,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 617084973
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 419.31,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 61,
+            "dropped": 25,
+            "hits": 83
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224694312,
+            "backingStorageSize": 211799365,
+            "gpu": {
+              "buffers": 64528676,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616517593
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 1083.21,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 70,
+            "dropped": 26,
+            "hits": 105
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228661212,
+            "backingStorageSize": 214454167,
+            "gpu": {
+              "buffers": 67608742,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709695331
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 464.41,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 70,
+            "dropped": 26,
+            "hits": 105
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228641768,
+            "backingStorageSize": 214454167,
+            "gpu": {
+              "buffers": 67608742,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709695331
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 445.19,
+          "cache": {
+            "active": 34,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 70,
+            "dropped": 26,
+            "hits": 108
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228466956,
+            "backingStorageSize": 215801947,
+            "gpu": {
+              "buffers": 68956522,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 711043111
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 702.31,
+          "cache": {
+            "active": 22,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 72,
+            "dropped": 29,
+            "hits": 111
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228848020,
+            "backingStorageSize": 218658686,
+            "gpu": {
+              "buffers": 68322730,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 708661695
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 467.54,
+          "cache": {
+            "active": 28,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 72,
+            "dropped": 29,
+            "hits": 117
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227690060,
+            "backingStorageSize": 217775478,
+            "gpu": {
+              "buffers": 70305578,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 710644543
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 609.79,
+          "cache": {
+            "active": 26,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 72,
+            "dropped": 29,
+            "hits": 120
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227354004,
+            "backingStorageSize": 216322206,
+            "gpu": {
+              "buffers": 68852306,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709191271
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 2053.47,
+          "cache": {
+            "active": 2,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 72,
+            "dropped": 29,
+            "hits": 122
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 231262024,
+            "backingStorageSize": 227619200,
+            "gpu": {
+              "buffers": 73336490,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 624975883
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 926.94,
+          "cache": {
+            "active": 4,
+            "entries": 43,
+            "bytes": 8118269,
+            "limit": 8388608,
+            "loads": 73,
+            "dropped": 30,
+            "hits": 125
+          },
+          "sectors": 47,
+          "memory": {
+            "usedSize": 237107696,
+            "backingStorageSize": 231522574,
+            "gpu": {
+              "buffers": 79413746,
+              "textures": 509062829,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 633499807
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 3157.54,
+          "cache": {
+            "active": 7,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 75,
+            "dropped": 36,
+            "hits": 130
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 220163304,
+            "backingStorageSize": 205007200,
+            "gpu": {
+              "buffers": 63938669,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615578062
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 1702.88,
+          "cache": {
+            "active": 3,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 75,
+            "dropped": 36,
+            "hits": 133
+          },
+          "sectors": 42,
+          "memory": {
+            "usedSize": 224719772,
+            "backingStorageSize": 199177486,
+            "gpu": {
+              "buffers": 60611839,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 612251232
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 6055.56,
+          "cache": {
+            "active": 5,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 137
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 232951276,
+            "backingStorageSize": 198048635,
+            "gpu": {
+              "buffers": 60875484,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 612864401
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 2354.96,
+          "cache": {
+            "active": 2,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 139
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 232071276,
+            "backingStorageSize": 226359129,
+            "gpu": {
+              "buffers": 74556078,
+              "textures": 507664733,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 627244043
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 1829.78,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 139
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225629292,
+            "backingStorageSize": 211799327,
+            "gpu": {
+              "buffers": 64372764,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616361681
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 479.15,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 140
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225013680,
+            "backingStorageSize": 211690014,
+            "gpu": {
+              "buffers": 64419416,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616408333
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 452.48,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 141
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224948936,
+            "backingStorageSize": 211697105,
+            "gpu": {
+              "buffers": 64426507,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616415424
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 460.17,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 142
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225093704,
+            "backingStorageSize": 212023387,
+            "gpu": {
+              "buffers": 64752697,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616741614
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 480.57,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 143
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225164192,
+            "backingStorageSize": 212366730,
+            "gpu": {
+              "buffers": 65096056,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 617084973
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 432.03,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 76,
+            "dropped": 40,
+            "hits": 143
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224903576,
+            "backingStorageSize": 211799365,
+            "gpu": {
+              "buffers": 64528676,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616517593
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 957.48,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 85,
+            "dropped": 41,
+            "hits": 165
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228735928,
+            "backingStorageSize": 214454167,
+            "gpu": {
+              "buffers": 67608742,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709695331
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 563.78,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 85,
+            "dropped": 41,
+            "hits": 165
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228931584,
+            "backingStorageSize": 214454167,
+            "gpu": {
+              "buffers": 67608742,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709695331
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 419.34,
+          "cache": {
+            "active": 34,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 85,
+            "dropped": 41,
+            "hits": 168
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 229034456,
+            "backingStorageSize": 215801947,
+            "gpu": {
+              "buffers": 68956522,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 711043111
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 476.49,
+          "cache": {
+            "active": 35,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 87,
+            "dropped": 44,
+            "hits": 171
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 229252408,
+            "backingStorageSize": 218658686,
+            "gpu": {
+              "buffers": 70982710,
+              "textures": 551777985,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 712020727
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 403.75,
+          "cache": {
+            "active": 28,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 87,
+            "dropped": 44,
+            "hits": 171
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227727304,
+            "backingStorageSize": 217775478,
+            "gpu": {
+              "buffers": 70305578,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 710644543
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 419.26,
+          "cache": {
+            "active": 26,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 87,
+            "dropped": 44,
+            "hits": 174
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 227595672,
+            "backingStorageSize": 216322206,
+            "gpu": {
+              "buffers": 68852306,
+              "textures": 551078933,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709191271
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 1979.49,
+          "cache": {
+            "active": 2,
+            "entries": 43,
+            "bytes": 8070272,
+            "limit": 8388608,
+            "loads": 87,
+            "dropped": 44,
+            "hits": 176
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 232705140,
+            "backingStorageSize": 227619200,
+            "gpu": {
+              "buffers": 73336490,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 624975883
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 866.25,
+          "cache": {
+            "active": 4,
+            "entries": 43,
+            "bytes": 8118269,
+            "limit": 8388608,
+            "loads": 88,
+            "dropped": 45,
+            "hits": 179
+          },
+          "sectors": 47,
+          "memory": {
+            "usedSize": 236613712,
+            "backingStorageSize": 231522574,
+            "gpu": {
+              "buffers": 79413746,
+              "textures": 509062829,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 633499807
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 1756.65,
+          "cache": {
+            "active": 7,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 90,
+            "dropped": 51,
+            "hits": 184
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 220622500,
+            "backingStorageSize": 205007200,
+            "gpu": {
+              "buffers": 63938669,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 615578062
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 4448.45,
+          "cache": {
+            "active": 3,
+            "entries": 39,
+            "bytes": 8367090,
+            "limit": 8388608,
+            "loads": 90,
+            "dropped": 51,
+            "hits": 187
+          },
+          "sectors": 42,
+          "memory": {
+            "usedSize": 224057916,
+            "backingStorageSize": 199177486,
+            "gpu": {
+              "buffers": 60611839,
+              "textures": 506616161,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 612251232
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 1383.18,
+          "cache": {
+            "active": 5,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 191
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 233016768,
+            "backingStorageSize": 198048635,
+            "gpu": {
+              "buffers": 60875484,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 612864401
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 2204.92,
+          "cache": {
+            "active": 2,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 193
+          },
+          "sectors": 41,
+          "memory": {
+            "usedSize": 233206896,
+            "backingStorageSize": 226359129,
+            "gpu": {
+              "buffers": 74556078,
+              "textures": 507664733,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 627244043
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 1692.01,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 193
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225011992,
+            "backingStorageSize": 211799327,
+            "gpu": {
+              "buffers": 64372764,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616361681
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 472.32,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 194
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224928320,
+            "backingStorageSize": 211690014,
+            "gpu": {
+              "buffers": 64419416,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616408333
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 406.38,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 195
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224882760,
+            "backingStorageSize": 211697105,
+            "gpu": {
+              "buffers": 64426507,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616415424
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 464.33,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 196
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225062224,
+            "backingStorageSize": 212023387,
+            "gpu": {
+              "buffers": 64752697,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616741614
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 474.46,
+          "cache": {
+            "active": 1,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 197
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 225122360,
+            "backingStorageSize": 212366730,
+            "gpu": {
+              "buffers": 65096056,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 617084973
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 423.53,
+          "cache": {
+            "active": 0,
+            "entries": 36,
+            "bytes": 7857662,
+            "limit": 8388608,
+            "loads": 91,
+            "dropped": 55,
+            "hits": 197
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 224860824,
+            "backingStorageSize": 211799365,
+            "gpu": {
+              "buffers": 64528676,
+              "textures": 506965685,
+              "renderbuffers": 45023232,
+              "unknownFormats": [],
+              "total": 616517593
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 1080.52,
+          "cache": {
+            "active": 31,
+            "entries": 44,
+            "bytes": 8287206,
+            "limit": 8388608,
+            "loads": 100,
+            "dropped": 56,
+            "hits": 219
+          },
+          "sectors": 69,
+          "memory": {
+            "usedSize": 228602088,
+            "backingStorageSize": 214454167,
+            "gpu": {
+              "buffers": 67608742,
+              "textures": 552826557,
+              "renderbuffers": 89260032,
+              "unknownFormats": [],
+              "total": 709695331
+            }
+          }
+        }
+      ],
+      "launchToStableMs": 9423.943958,
+      "initial": {
+        "flags": {
+          "street": true,
+          "terrace": true,
+          "beach": true,
+          "vehicle": true,
+          "plant": true,
+          "culling": true,
+          "visitors": true,
+          "canopy": true,
+          "flowers": true,
+          "bench": true,
+          "bin": true,
+          "palm": true,
+          "pine": true,
+          "olive": true,
+          "cypress": true,
+          "shrub": true,
+          "hedge": true,
+          "grass": true,
+          "wind": true,
+          "materials": true,
+          "antiTile": true,
+          "transitions": true,
+          "prefetch": true,
+          "bounce": true,
+          "haze": true,
+          "shadows": true,
+          "reflections": true,
+          "lighting": true,
+          "ao": true,
+          "bloom": true,
+          "natural": true,
+          "lamps": true,
+          "brake": false,
+          "blink": false,
+          "reverse": false
+        },
+        "texture": 512,
+        "shadow": 2048,
+        "samples": 4,
+        "exposure": 1.065
+      },
+      "requests": {
+        "ktx2": {
+          "n": 1,
+          "encodedBytes": 175176,
+          "decodedBytes": 175176
+        },
+        "webp": {
+          "n": 3,
+          "encodedBytes": 3107386,
+          "decodedBytes": 3107386
+        },
+        "glb": {
+          "n": 81,
+          "encodedBytes": 3395833,
+          "decodedBytes": 5111628
+        },
+        "gz": {
+          "n": 29,
+          "encodedBytes": 686139,
+          "decodedBytes": 686139
+        }
+      }
+    },
+    {
+      "display": {
+        "width": 844,
+        "height": 390,
+        "profile": "eco",
+        "offline": true,
+        "mobile": true,
+        "memory": true
+      },
+      "system": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "samples": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "timer": true
+      },
+      "chrome": "159.0.8154.107",
+      "html": {
+        "bytes": 15005097,
+        "sha256": "676ba0dace94db671566690f6e5e667dd2e5216518ca44ccd040639068b760a5"
+      },
+      "rows": [
+        {
+          "lap": 1,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 411.82,
+          "cache": {
+            "active": 21,
+            "entries": 21,
+            "bytes": 1317026,
+            "limit": 2097152,
+            "loads": 21,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 199210496,
+            "backingStorageSize": 163389467,
+            "gpu": {
+              "buffers": 5619986,
+              "textures": 13884381,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 19504367
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 410.67,
+          "cache": {
+            "active": 21,
+            "entries": 21,
+            "bytes": 1317026,
+            "limit": 2097152,
+            "loads": 21,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 199141512,
+            "backingStorageSize": 163389607,
+            "gpu": {
+              "buffers": 5620126,
+              "textures": 14310233,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 19930359
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 394.69,
+          "cache": {
+            "active": 21,
+            "entries": 21,
+            "bytes": 1317026,
+            "limit": 2097152,
+            "loads": 21,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 199038920,
+            "backingStorageSize": 163389607,
+            "gpu": {
+              "buffers": 5620126,
+              "textures": 14310233,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 19930359
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 410.32,
+          "cache": {
+            "active": 19,
+            "entries": 21,
+            "bytes": 1317026,
+            "limit": 2097152,
+            "loads": 21,
+            "dropped": 0,
+            "hits": 0
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 198916776,
+            "backingStorageSize": 163111578,
+            "gpu": {
+              "buffers": 5342070,
+              "textures": 14310233,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 19652303
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 400.66,
+          "cache": {
+            "active": 20,
+            "entries": 21,
+            "bytes": 1317026,
+            "limit": 2097152,
+            "loads": 21,
+            "dropped": 0,
+            "hits": 1
+          },
+          "sectors": 0,
+          "memory": {
+            "usedSize": 198985604,
+            "backingStorageSize": 163265618,
+            "gpu": {
+              "buffers": 5496110,
+              "textures": 14310233,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 19806343
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 1715.57,
+          "cache": {
+            "active": 2,
+            "entries": 22,
+            "bytes": 1712804,
+            "limit": 2097152,
+            "loads": 22,
+            "dropped": 0,
+            "hits": 2
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 216085420,
+            "backingStorageSize": 187732691,
+            "gpu": {
+              "buffers": 47015756,
+              "textures": 188511225,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 235526981
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 750.94,
+          "cache": {
+            "active": 4,
+            "entries": 16,
+            "bytes": 2095620,
+            "limit": 2097152,
+            "loads": 24,
+            "dropped": 8,
+            "hits": 4
+          },
+          "sectors": 21,
+          "memory": {
+            "usedSize": 216519676,
+            "backingStorageSize": 190183511,
+            "gpu": {
+              "buffers": 53930997,
+              "textures": 210618837,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 264549834
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 1162.49,
+          "cache": {
+            "active": 6,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 27,
+            "dropped": 21,
+            "hits": 7
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 211264592,
+            "backingStorageSize": 172072950,
+            "gpu": {
+              "buffers": 48545682,
+              "textures": 312349393,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 360895075
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 809.6,
+          "cache": {
+            "active": 3,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 27,
+            "dropped": 21,
+            "hits": 10
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 212251512,
+            "backingStorageSize": 170126989,
+            "gpu": {
+              "buffers": 49772425,
+              "textures": 314097017,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 363869442
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 695.58,
+          "cache": {
+            "active": 5,
+            "entries": 5,
+            "bytes": 2333980,
+            "limit": 2097152,
+            "loads": 29,
+            "dropped": 24,
+            "hits": 13
+          },
+          "sectors": 16,
+          "memory": {
+            "usedSize": 215900528,
+            "backingStorageSize": 168103785,
+            "gpu": {
+              "buffers": 49237997,
+              "textures": 315058217,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 364296214
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 992.12,
+          "cache": {
+            "active": 2,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 30,
+            "dropped": 25,
+            "hits": 14
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 218325076,
+            "backingStorageSize": 186891883,
+            "gpu": {
+              "buffers": 57903752,
+              "textures": 314796073,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 372699825
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 1151.54,
+          "cache": {
+            "active": 0,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 30,
+            "dropped": 25,
+            "hits": 14
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213913984,
+            "backingStorageSize": 181329661,
+            "gpu": {
+              "buffers": 54457936,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381487389
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 415.21,
+          "cache": {
+            "active": 1,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 30,
+            "dropped": 25,
+            "hits": 15
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212040692,
+            "backingStorageSize": 182059291,
+            "gpu": {
+              "buffers": 54495144,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381524597
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 416.56,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1912042,
+            "limit": 2097152,
+            "loads": 31,
+            "dropped": 25,
+            "hits": 15
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212084996,
+            "backingStorageSize": 182145846,
+            "gpu": {
+              "buffers": 54529227,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381558680
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 449.7,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1641482,
+            "limit": 2097152,
+            "loads": 32,
+            "dropped": 26,
+            "hits": 15
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212237972,
+            "backingStorageSize": 182528957,
+            "gpu": {
+              "buffers": 54855417,
+              "textures": 327116841,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381972258
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 452.13,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 33,
+            "dropped": 27,
+            "hits": 15
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212165016,
+            "backingStorageSize": 183612256,
+            "gpu": {
+              "buffers": 55198776,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381966093
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 394.05,
+          "cache": {
+            "active": 0,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 33,
+            "dropped": 27,
+            "hits": 15
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212013132,
+            "backingStorageSize": 183045108,
+            "gpu": {
+              "buffers": 54631396,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381398713
+            }
+          }
+        },
+        {
+          "lap": 1,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 609.9,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 16
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214323268,
+            "backingStorageSize": 184702619,
+            "gpu": {
+              "buffers": 55863694,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382631011
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 402.92,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 16
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214250356,
+            "backingStorageSize": 184702619,
+            "gpu": {
+              "buffers": 55863694,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382631011
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 412.68,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 16
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214172772,
+            "backingStorageSize": 184702619,
+            "gpu": {
+              "buffers": 55863694,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382631011
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 396.68,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 16
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214111372,
+            "backingStorageSize": 184702619,
+            "gpu": {
+              "buffers": 55863694,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382631011
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 407.1,
+          "cache": {
+            "active": 19,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 16
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214058536,
+            "backingStorageSize": 184424563,
+            "gpu": {
+              "buffers": 55585638,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382352955
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 409.1,
+          "cache": {
+            "active": 20,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 53,
+            "dropped": 31,
+            "hits": 17
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214019536,
+            "backingStorageSize": 184578603,
+            "gpu": {
+              "buffers": 55739678,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382506995
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 981.22,
+          "cache": {
+            "active": 2,
+            "entries": 22,
+            "bytes": 1712804,
+            "limit": 2097152,
+            "loads": 54,
+            "dropped": 32,
+            "hits": 18
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 217635912,
+            "backingStorageSize": 196139667,
+            "gpu": {
+              "buffers": 61635268,
+              "textures": 326330405,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 387965673
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 773.55,
+          "cache": {
+            "active": 4,
+            "entries": 16,
+            "bytes": 2095620,
+            "limit": 2097152,
+            "loads": 56,
+            "dropped": 40,
+            "hits": 20
+          },
+          "sectors": 21,
+          "memory": {
+            "usedSize": 218325636,
+            "backingStorageSize": 198581453,
+            "gpu": {
+              "buffers": 64650061,
+              "textures": 327466365,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 392116426
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 767.67,
+          "cache": {
+            "active": 6,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 59,
+            "dropped": 53,
+            "hits": 23
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 211060100,
+            "backingStorageSize": 180441734,
+            "gpu": {
+              "buffers": 54102190,
+              "textures": 326417793,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 380519983
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 717.33,
+          "cache": {
+            "active": 3,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 59,
+            "dropped": 53,
+            "hits": 26
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 211334500,
+            "backingStorageSize": 178474397,
+            "gpu": {
+              "buffers": 53733529,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 380500846
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 680.02,
+          "cache": {
+            "active": 5,
+            "entries": 5,
+            "bytes": 2333980,
+            "limit": 2097152,
+            "loads": 61,
+            "dropped": 56,
+            "hits": 29
+          },
+          "sectors": 16,
+          "memory": {
+            "usedSize": 214237292,
+            "backingStorageSize": 176450587,
+            "gpu": {
+              "buffers": 52969605,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 379999058
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 1403.98,
+          "cache": {
+            "active": 2,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 62,
+            "dropped": 57,
+            "hits": 30
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 218223808,
+            "backingStorageSize": 195238673,
+            "gpu": {
+              "buffers": 61635268,
+              "textures": 326679929,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 388315197
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 936.28,
+          "cache": {
+            "active": 0,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 62,
+            "dropped": 57,
+            "hits": 30
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213369028,
+            "backingStorageSize": 184792205,
+            "gpu": {
+              "buffers": 55066742,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382096195
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 410.7,
+          "cache": {
+            "active": 1,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 62,
+            "dropped": 57,
+            "hits": 31
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212977328,
+            "backingStorageSize": 184655877,
+            "gpu": {
+              "buffers": 55086402,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382115855
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 405.24,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1912042,
+            "limit": 2097152,
+            "loads": 63,
+            "dropped": 57,
+            "hits": 31
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212946928,
+            "backingStorageSize": 184742347,
+            "gpu": {
+              "buffers": 55120485,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382149938
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 429.32,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1641482,
+            "limit": 2097152,
+            "loads": 64,
+            "dropped": 58,
+            "hits": 31
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213048444,
+            "backingStorageSize": 185125448,
+            "gpu": {
+              "buffers": 55446675,
+              "textures": 327116841,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382563516
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 447.23,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 65,
+            "dropped": 59,
+            "hits": 31
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213146456,
+            "backingStorageSize": 186069141,
+            "gpu": {
+              "buffers": 55790034,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382557351
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 433.47,
+          "cache": {
+            "active": 0,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 65,
+            "dropped": 59,
+            "hits": 31
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 212939360,
+            "backingStorageSize": 185501776,
+            "gpu": {
+              "buffers": 55222654,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381989971
+            }
+          }
+        },
+        {
+          "lap": 2,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 619.46,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 32
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214922836,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 399.3,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 32
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215087764,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 403.86,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 32
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214984248,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 415.91,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 32
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214793104,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 411.96,
+          "cache": {
+            "active": 19,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 32
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214684996,
+            "backingStorageSize": 186881231,
+            "gpu": {
+              "buffers": 56176896,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382944213
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 408.53,
+          "cache": {
+            "active": 20,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 85,
+            "dropped": 63,
+            "hits": 33
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214840292,
+            "backingStorageSize": 187035271,
+            "gpu": {
+              "buffers": 56330936,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383098253
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 1174.26,
+          "cache": {
+            "active": 2,
+            "entries": 22,
+            "bytes": 1712804,
+            "limit": 2097152,
+            "loads": 86,
+            "dropped": 64,
+            "hits": 34
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 218908160,
+            "backingStorageSize": 198596335,
+            "gpu": {
+              "buffers": 62226526,
+              "textures": 326330405,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 388556931
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 690.46,
+          "cache": {
+            "active": 4,
+            "entries": 16,
+            "bytes": 2095620,
+            "limit": 2097152,
+            "loads": 88,
+            "dropped": 72,
+            "hits": 36
+          },
+          "sectors": 21,
+          "memory": {
+            "usedSize": 218838564,
+            "backingStorageSize": 201038121,
+            "gpu": {
+              "buffers": 65241319,
+              "textures": 327466365,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 392707684
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 835.63,
+          "cache": {
+            "active": 6,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 91,
+            "dropped": 85,
+            "hits": 39
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 211527980,
+            "backingStorageSize": 182898402,
+            "gpu": {
+              "buffers": 54693448,
+              "textures": 326417793,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381111241
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 762.56,
+          "cache": {
+            "active": 3,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 91,
+            "dropped": 85,
+            "hits": 42
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 213112200,
+            "backingStorageSize": 180931065,
+            "gpu": {
+              "buffers": 54324787,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381092104
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 639.34,
+          "cache": {
+            "active": 5,
+            "entries": 5,
+            "bytes": 2333980,
+            "limit": 2097152,
+            "loads": 93,
+            "dropped": 88,
+            "hits": 45
+          },
+          "sectors": 16,
+          "memory": {
+            "usedSize": 215774844,
+            "backingStorageSize": 178907255,
+            "gpu": {
+              "buffers": 53560863,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 380590316
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 1140.89,
+          "cache": {
+            "active": 2,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 94,
+            "dropped": 89,
+            "hits": 46
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 218466324,
+            "backingStorageSize": 197695341,
+            "gpu": {
+              "buffers": 62226526,
+              "textures": 326679929,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 388906455
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 795.51,
+          "cache": {
+            "active": 0,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 94,
+            "dropped": 89,
+            "hits": 46
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213216544,
+            "backingStorageSize": 184792205,
+            "gpu": {
+              "buffers": 55066742,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382096195
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 419.81,
+          "cache": {
+            "active": 1,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 94,
+            "dropped": 89,
+            "hits": 47
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213263464,
+            "backingStorageSize": 184655877,
+            "gpu": {
+              "buffers": 55086402,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382115855
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 416.77,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1912042,
+            "limit": 2097152,
+            "loads": 95,
+            "dropped": 89,
+            "hits": 47
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213225992,
+            "backingStorageSize": 184742347,
+            "gpu": {
+              "buffers": 55120485,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382149938
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 448.42,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1641482,
+            "limit": 2097152,
+            "loads": 96,
+            "dropped": 90,
+            "hits": 47
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213321120,
+            "backingStorageSize": 185125448,
+            "gpu": {
+              "buffers": 55446675,
+              "textures": 327116841,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382563516
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 449.39,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 97,
+            "dropped": 91,
+            "hits": 47
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213416772,
+            "backingStorageSize": 186069141,
+            "gpu": {
+              "buffers": 55790034,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382557351
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 400.84,
+          "cache": {
+            "active": 0,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 97,
+            "dropped": 91,
+            "hits": 47
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213205724,
+            "backingStorageSize": 185501776,
+            "gpu": {
+              "buffers": 55222654,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381989971
+            }
+          }
+        },
+        {
+          "lap": 3,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 626.04,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 48
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215548700,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 0,
+          "scene": "paseo-lab",
+          "waitMs": 425.07,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 48
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215370088,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 1,
+          "scene": "terraza-lab",
+          "waitMs": 403.43,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 48
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215283476,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 2,
+          "scene": "jardin-lab",
+          "waitMs": 401.58,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 48
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215220920,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 3,
+          "scene": "coches-lab",
+          "waitMs": 422.66,
+          "cache": {
+            "active": 19,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 48
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215014344,
+            "backingStorageSize": 186881231,
+            "gpu": {
+              "buffers": 56176896,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382944213
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 4,
+          "scene": "orilla-lab",
+          "waitMs": 544.43,
+          "cache": {
+            "active": 20,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 117,
+            "dropped": 95,
+            "hits": 49
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215130460,
+            "backingStorageSize": 187035271,
+            "gpu": {
+              "buffers": 56330936,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383098253
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 5,
+          "scene": "centro",
+          "waitMs": 1175.18,
+          "cache": {
+            "active": 2,
+            "entries": 22,
+            "bytes": 1712804,
+            "limit": 2097152,
+            "loads": 118,
+            "dropped": 96,
+            "hits": 50
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 219460964,
+            "backingStorageSize": 198596335,
+            "gpu": {
+              "buffers": 62226526,
+              "textures": 326330405,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 388556931
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 6,
+          "scene": "vitrinas-bayer",
+          "waitMs": 750.29,
+          "cache": {
+            "active": 4,
+            "entries": 16,
+            "bytes": 2095620,
+            "limit": 2097152,
+            "loads": 120,
+            "dropped": 104,
+            "hits": 52
+          },
+          "sectors": 21,
+          "memory": {
+            "usedSize": 219068684,
+            "backingStorageSize": 201038121,
+            "gpu": {
+              "buffers": 65241319,
+              "textures": 327466365,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 392707684
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 7,
+          "scene": "heliopolis",
+          "waitMs": 1039.67,
+          "cache": {
+            "active": 6,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 123,
+            "dropped": 117,
+            "hits": 55
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 211470320,
+            "backingStorageSize": 182898402,
+            "gpu": {
+              "buffers": 54693448,
+              "textures": 326417793,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381111241
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 8,
+          "scene": "voramar",
+          "waitMs": 908.05,
+          "cache": {
+            "active": 3,
+            "entries": 6,
+            "bytes": 1664939,
+            "limit": 2097152,
+            "loads": 123,
+            "dropped": 117,
+            "hits": 58
+          },
+          "sectors": 18,
+          "memory": {
+            "usedSize": 213136596,
+            "backingStorageSize": 180931065,
+            "gpu": {
+              "buffers": 54324787,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381092104
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 9,
+          "scene": "horquilla",
+          "waitMs": 727.6,
+          "cache": {
+            "active": 5,
+            "entries": 5,
+            "bytes": 2333980,
+            "limit": 2097152,
+            "loads": 125,
+            "dropped": 120,
+            "hits": 61
+          },
+          "sectors": 16,
+          "memory": {
+            "usedSize": 215096208,
+            "backingStorageSize": 178907255,
+            "gpu": {
+              "buffers": 53560863,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 380590316
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 10,
+          "scene": "centro-noche",
+          "waitMs": 1159.22,
+          "cache": {
+            "active": 2,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 126,
+            "dropped": 121,
+            "hits": 62
+          },
+          "sectors": 20,
+          "memory": {
+            "usedSize": 218480756,
+            "backingStorageSize": 197695341,
+            "gpu": {
+              "buffers": 62226526,
+              "textures": 326679929,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 388906455
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 11,
+          "scene": "vuelo",
+          "waitMs": 784.31,
+          "cache": {
+            "active": 0,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 126,
+            "dropped": 121,
+            "hits": 62
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 214663456,
+            "backingStorageSize": 184792205,
+            "gpu": {
+              "buffers": 55066742,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382096195
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 12,
+          "scene": "street.bench",
+          "waitMs": 409.02,
+          "cache": {
+            "active": 1,
+            "entries": 5,
+            "bytes": 1859655,
+            "limit": 2097152,
+            "loads": 126,
+            "dropped": 121,
+            "hits": 63
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213280540,
+            "backingStorageSize": 184655877,
+            "gpu": {
+              "buffers": 55086402,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382115855
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 13,
+          "scene": "street.bin",
+          "waitMs": 431.2,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1912042,
+            "limit": 2097152,
+            "loads": 127,
+            "dropped": 121,
+            "hits": 63
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213264820,
+            "backingStorageSize": 184742347,
+            "gpu": {
+              "buffers": 55120485,
+              "textures": 327029453,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382149938
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 14,
+          "scene": "tree.palm",
+          "waitMs": 440.41,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1641482,
+            "limit": 2097152,
+            "loads": 128,
+            "dropped": 122,
+            "hits": 63
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213385004,
+            "backingStorageSize": 185125448,
+            "gpu": {
+              "buffers": 55446675,
+              "textures": 327116841,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382563516
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 15,
+          "scene": "collection.taxi",
+          "waitMs": 466.51,
+          "cache": {
+            "active": 1,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 129,
+            "dropped": 123,
+            "hits": 63
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213531060,
+            "backingStorageSize": 186069141,
+            "gpu": {
+              "buffers": 55790034,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 382557351
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 16,
+          "scene": "surface.plaster",
+          "waitMs": 421.48,
+          "cache": {
+            "active": 0,
+            "entries": 6,
+            "bytes": 1892742,
+            "limit": 2097152,
+            "loads": 129,
+            "dropped": 123,
+            "hits": 63
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 213256928,
+            "backingStorageSize": 185501776,
+            "gpu": {
+              "buffers": 55222654,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 381989971
+            }
+          }
+        },
+        {
+          "lap": 4,
+          "index": 17,
+          "scene": "paseo-lab",
+          "waitMs": 631.78,
+          "cache": {
+            "active": 21,
+            "entries": 22,
+            "bytes": 2031358,
+            "limit": 2097152,
+            "loads": 149,
+            "dropped": 127,
+            "hits": 64
+          },
+          "sectors": 37,
+          "memory": {
+            "usedSize": 215313000,
+            "backingStorageSize": 187159287,
+            "gpu": {
+              "buffers": 56454952,
+              "textures": 326767317,
+              "renderbuffers": 0,
+              "unknownFormats": [],
+              "total": 383222269
+            }
+          }
+        }
+      ],
+      "launchToStableMs": 8604.356417000003,
+      "initial": {
+        "flags": {
+          "street": true,
+          "terrace": true,
+          "beach": true,
+          "vehicle": true,
+          "plant": true,
+          "culling": true,
+          "visitors": true,
+          "canopy": true,
+          "flowers": true,
+          "bench": true,
+          "bin": true,
+          "palm": true,
+          "pine": true,
+          "olive": true,
+          "cypress": true,
+          "shrub": true,
+          "hedge": true,
+          "grass": true,
+          "wind": true,
+          "materials": true,
+          "antiTile": true,
+          "transitions": true,
+          "prefetch": true,
+          "bounce": true,
+          "haze": true,
+          "shadows": false,
+          "reflections": false,
+          "lighting": false,
+          "ao": false,
+          "bloom": false,
+          "natural": true,
+          "lamps": true,
+          "brake": false,
+          "blink": false,
+          "reverse": false
+        },
+        "texture": 256,
+        "shadow": 0,
+        "samples": 0,
+        "exposure": 1.065
+      },
+      "requests": {}
+    }
+  ],
+  "end": "2026-12-17T09:17:40.617Z"
+}

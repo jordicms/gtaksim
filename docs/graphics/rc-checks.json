@@ -1,0 +1,706 @@
+{
+  "poolSHA256": "8bb537e1bdbdf4c571ac3d73b6605680eb85f41ccec202ffcc42a55529d33800",
+  "city": "fc8920e31928d8d899e945a2e674573aebbc2705",
+  "candidate": "775495375bcc52992a3d0df03d0ee34e7c42f576",
+  "compiledWith": "v23.10.0 x64",
+  "chrome": "159.0.8154.107",
+  "cpu": "Apple M4",
+  "testsNode": "v24.22.3 arm64",
+  "mapSHA256": "1c508f4377d401f4c9194c0904eed80491341a5fba755088aa565e13c43e0d42",
+  "changesInSharedSources": [
+    "src/botany.js",
+    "src/materials.js",
+    "src/optics.js",
+    "src/relief.js",
+    "src/render.js",
+    "src/stream.js"
+  ],
+  "matched": [
+    "scripts/medir.mjs",
+    "src/instances.js",
+    "src/forest.js",
+    "src/main.js",
+    "src/geo.js",
+    "src/sim.js",
+    "src/navigation.js",
+    "src/trips.js",
+    "src/region.js",
+    "src/privatePools.js",
+    "src/sunbed.js",
+    "src/solarium.js",
+    "src/summerView.js",
+    "src/outdoorFloors.js",
+    "src/landReservations.js",
+    "src/pools.js",
+    "src/world.js",
+    "src/art.js",
+    "src/survey.js",
+    "src/worker.js",
+    "scripts/build.mjs",
+    "scripts/pages.mjs"
+  ],
+  "files": {
+    "Brisa-Candidata.html": {
+      "city": {
+        "bytes": 16149014,
+        "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f"
+      },
+      "normal": {
+        "bytes": 16149511,
+        "sha256": "24ee79f0e1dc0566283817d4196e5037b840d56ce853c00543692ca76e31cd8e"
+      },
+      "graphics": {
+        "bytes": 16254922,
+        "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e"
+      },
+      "extraBytes": 105908,
+      "extensionBytes": 497
+    },
+    "web/Brisa-Candidata.html": {
+      "city": {
+        "bytes": 8453523,
+        "sha256": "c4415830360cb231868055035d927badc903c73a436592a4fe31e59446066a77"
+      },
+      "normal": {
+        "bytes": 8454020,
+        "sha256": "67a5eca0f627261ef17ce75e85a09d2ebe9e15411123bcf8a63597fb7b42e2ac"
+      },
+      "graphics": {
+        "bytes": 8559431,
+        "sha256": "f65629eb8274eff1cca938f503a899859cfd033dbe7e13fd7f9664b13e552e3a"
+      },
+      "extraBytes": 105908,
+      "extensionBytes": 497
+    }
+  },
+  "viewer": {
+    "bytes": 35891215,
+    "sha256": "56c1ff10d10a4382dc6fb9ae6ac83b7e69b1e1759283c32658bfea54270cc668"
+  },
+  "normalPackage": {
+    "files": 454,
+    "zones": 440,
+    "graphicsAssets": 0
+  },
+  "aliasesMatch": true,
+  "geometry": {
+    "matchedWithoutTimes": 47,
+    "referencePoints": [
+      {
+        "id": "arranque",
+        "MiB": 101.25,
+        "sectors": 9,
+        "created": 9,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.55,
+        "sectors": 41,
+        "created": 41,
+        "released": 0
+      },
+      {
+        "id": "viaje 9",
+        "MiB": 119.55,
+        "sectors": 41,
+        "created": 852,
+        "released": 811
+      },
+      {
+        "id": "eco",
+        "MiB": 109.79,
+        "sectors": 26,
+        "created": 852,
+        "released": 826
+      }
+    ],
+    "gardens": [
+      "Eco media 26 { meshes: 240, triangles: 634349 }",
+      "Alta media 26 { meshes: 326, triangles: 811638 }"
+    ]
+  },
+  "nodeTests": {
+    "tests": 620,
+    "suites": 0,
+    "pass": 620,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 366942.6735
+  },
+  "simulation": {
+    "drives": [
+      {
+        "car": "Levante GT",
+        "trials": 35,
+        "metres": 37847.34,
+        "wheelChecks": 194244,
+        "marginM": 0.21,
+        "errorMm": 1.539
+      },
+      {
+        "car": "Cala",
+        "trials": 35,
+        "metres": 37848.32,
+        "wheelChecks": 194680,
+        "marginM": 0.327,
+        "errorMm": 1.433
+      },
+      {
+        "car": "Serra",
+        "trials": 35,
+        "metres": 37846.39,
+        "wheelChecks": 194548,
+        "marginM": 0.186,
+        "errorMm": 1.454
+      },
+      {
+        "car": "Pinar",
+        "trials": 35,
+        "metres": 37846.33,
+        "wheelChecks": 195272,
+        "marginM": 0.07,
+        "errorMm": 1.644
+      }
+    ],
+    "guided": [
+      "gt Clásico coche 4455.57 0.294 374.7",
+      "gt Clásico andar 1868.99 0.524 466.9",
+      "gt Rapier coche 4455.57 0.294 374.7",
+      "gt Rapier andar 1868.99 0.524 466.9",
+      "cala Clásico coche 4455.57 0.289 375.7",
+      "cala Clásico correr 1868.99 0.365 266.8",
+      "cala Rapier coche 4455.57 0.289 375.7",
+      "cala Rapier correr 1868.99 0.365 266.8",
+      "serra Clásico coche 4455.57 0.306 375.6",
+      "serra Clásico andar 1868.99 0.517 466.9",
+      "serra Rapier coche 4455.57 0.3 375.2",
+      "serra Rapier andar 1868.99 0.519 466.9",
+      "pinar Clásico coche 4455.57 0.313 377.6",
+      "pinar Clásico correr 1868.99 0.368 266.8",
+      "pinar Rapier coche 4455.57 0.31 377.2",
+      "pinar Rapier correr 1868.99 0.367 266.8"
+    ],
+    "airfield": [
+      "gt Clásico Costa 490.2 19537.9 144.5 10",
+      "gt Rapier Libre 202.9 6358.3 205.4 11.7",
+      "cala Clásico Costa 490.2 19537.9 144.5 10",
+      "cala Rapier Libre 202.9 6356.8 205.4 11.7",
+      "serra Clásico Costa 490.2 19537.9 144.5 10",
+      "serra Rapier Libre 202.9 6355.6 205.4 11.7",
+      "pinar Clásico Costa 490.1 19537.9 144.5 10",
+      "pinar Rapier Libre 202.9 6357.1 205.4 11.7",
+      "GPS desde la Ratlla · gt · sin daños · 0.97 m del ala",
+      "GPS desde la Ratlla · cala · sin daños · 1.00 m del ala",
+      "GPS desde la Ratlla · serra · sin daños · 0.98 m del ala",
+      "GPS desde la Ratlla · pinar · sin daños · 0.94 m del ala"
+    ],
+    "impactMotorKmhMetresRotation": [
+      [
+        "Clásico",
+        "100",
+        "17.33",
+        "136"
+      ],
+      [
+        "Rapier",
+        "100",
+        "14.06",
+        "82"
+      ]
+    ],
+    "trafficCarsTestDamaged": [
+      [
+        "5",
+        "Cadena",
+        "4"
+      ],
+      [
+        "5",
+        "Parada",
+        "0"
+      ],
+      [
+        "5",
+        "En marcha",
+        "0"
+      ],
+      [
+        "16",
+        "Cadena",
+        "5"
+      ],
+      [
+        "16",
+        "Parada",
+        "0"
+      ],
+      [
+        "16",
+        "En marcha",
+        "0"
+      ]
+    ]
+  },
+  "browser": {
+    "flightControls": [
+      "Alta 16 La Ratlla 202° · 16.1 km",
+      "Alta De vuelta al coche · 0 errores",
+      "Eco De vuelta al coche · 0 errores",
+      "Cenital De vuelta al coche · 0 errores"
+    ],
+    "resolution": [
+      "web sin errores",
+      "sin red sin errores",
+      "privado sin errores",
+      "ordenador sin errores"
+    ],
+    "surfaces": [
+      "demora 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "dañado fallback Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "táctil 256 Torre de Sant Vicent · sin descargas aéreas · 0 errores",
+      "sin red 512 Torre de Sant Vicent · sin descargas aéreas · 0 errores"
+    ],
+    "mirrors": [
+      "Alta actual · 750 intervalos sin errores",
+      "Eco actual · 750 intervalos sin errores"
+    ],
+    "traffic": [
+      "Alta { width: 1280, height: 720 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Alta Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Alta Mohino → Desert → Mohino {",
+      "Alta 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Alta 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco { width: 844, height: 390 } ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "Eco Leve {",
+      "result: '45 km/h · 0,5 m · 1,9 s'",
+      "Eco Mohino → Desert → Mohino {",
+      "Eco 5 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 5 marcha {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 parada {",
+      "result: 'Sin contacto · 0,0 m'",
+      "Eco 16 marcha {",
+      "result: 'Sin contacto · 0,0 m'"
+    ],
+    "touch": [
+      "Cala de la calle, arrastre, toque, doble toque, movimiento, frenada y regreso al Levante · cuatro tamaños",
+      "Toque en el teatro y diálogo con Júlia",
+      "Palancas independientes, carrera, pasos cortos, cancelación y giro de pantalla · file:",
+      "Ferrocarril, toque en el Polestar 2, cabina, salida, marcha atrás y recuperación del Levante",
+      "un-coche-en-sarasate · toque en el coche, conducción y recuperación · 844×390",
+      "frente-a-los-balcones · toque en el coche, conducción y recuperación · 390×844",
+      "Palanca y doble toque bajo el paso de Les Oliveres, salida a Ausiàs March",
+      "La Comba, entrada y salida bajo la N-340 con la palanca de conducción",
+      "Vista alta, subida con la palanca derecha, giro del móvil y regreso al andar"
+    ],
+    "roundTripMemory": {
+      "Alta": {
+        "start": {
+          "heapMiB": 222.49,
+          "buffersMiB": 181.3
+        },
+        "away": {
+          "heapMiB": 233.13,
+          "buffersMiB": 175.59
+        },
+        "return": {
+          "heapMiB": 224.02,
+          "buffersMiB": 181.59
+        }
+      },
+      "Eco": {
+        "start": {
+          "heapMiB": 212.86,
+          "buffersMiB": 162.27
+        },
+        "away": {
+          "heapMiB": 219.8,
+          "buffersMiB": 161.18
+        },
+        "return": {
+          "heapMiB": 213.08,
+          "buffersMiB": 162.35
+        }
+      }
+    },
+    "flightPhotoStops": [
+      "Alta 1 Platja del Gurugú 179° · 0.5 km",
+      "Alta 2 El Serradal 008° · 1.5 km",
+      "Alta 3 La Ratlla 023° · 2.6 km",
+      "Alta 4 El Bassot 026° · 3.7 km",
+      "Alta 5 Heliòpolis 017° · 4.7 km",
+      "Alta 6 Eurosol 027° · 5.7 km",
+      "Alta 7 Els Terrers 052° · 6.6 km",
+      "Alta 8 Torre de Sant Vicent 051° · 7.3 km",
+      "Alta 9 Les Vil·les 048° · 8.2 km",
+      "Alta 10 Voramar 040° · 9.7 km",
+      "Alta 11 Nucli urbà 257° · 10.6 km",
+      "Alta 12 Sant Tomàs 228° · 12.0 km",
+      "Alta 13 Els Terrers 216° · 12.8 km",
+      "Alta 14 Eurosol 218° · 14.1 km",
+      "Alta 15 El Palmerar 208° · 14.9 km",
+      "Alta 16 La Ratlla 202° · 16.1 km"
+    ],
+    "flightComparison": [
+      {
+        "label": "Alta 1 Platja del Gurugú 179° · 0.5 km",
+        "candidate": {
+          "bytes": 156630,
+          "sha256": "fbff92b8bddfa93f815105b4beaf496fc87262403bc30e70152c7a6747fb2e38"
+        },
+        "city": {
+          "bytes": 156865,
+          "sha256": "ead189eb3fe2ce6dcae989d60fd2320ab51bec6118e277d5df738300100bff31"
+        }
+      },
+      {
+        "label": "Alta 2 El Serradal 008° · 1.5 km",
+        "candidate": {
+          "bytes": 174274,
+          "sha256": "0d5650d3c08a25ad5dd35d69601366ba59f2bb0295978b144b200c56f7d7bca0"
+        },
+        "city": {
+          "bytes": 173620,
+          "sha256": "97fad14ed179dc457bdbb3a6c689d59f02a5e04a8665c593259656b0a5745a22"
+        }
+      },
+      {
+        "label": "Alta 3 La Ratlla 023° · 2.6 km",
+        "candidate": {
+          "bytes": 220354,
+          "sha256": "ba00975620182f6b28595c02ee9cb8b509151023dc3f64d87ca9f573b8534c79"
+        },
+        "city": {
+          "bytes": 218991,
+          "sha256": "952ed3d36507de8ae66d83078b95a58378153040b39241fd4de79e2ede9d927a"
+        }
+      },
+      {
+        "label": "Alta 4 El Bassot 026° · 3.7 km",
+        "candidate": {
+          "bytes": 243938,
+          "sha256": "c093d1526bf508215e5ebc4c76799051fd6249c7209b0eca8243c05731d87c49"
+        },
+        "city": {
+          "bytes": 243179,
+          "sha256": "953bfab72d8c08fec0ccc415a20dbd5983460555e14b1312a686612e7a42cbde"
+        }
+      },
+      {
+        "label": "Alta 5 Heliòpolis 017° · 4.7 km",
+        "candidate": {
+          "bytes": 240748,
+          "sha256": "aea76a0bda0cc1c5c657cdd2f69b5a7ec66c2e47f65ae6f91e108e8827a830d0"
+        },
+        "city": {
+          "bytes": 239603,
+          "sha256": "2ccd7fe767df73ff20efc22f9f290cec40d95ad94e92ccd18d48bb986d8ac39f"
+        }
+      },
+      {
+        "label": "Alta 6 Eurosol 027° · 5.7 km",
+        "candidate": {
+          "bytes": 231304,
+          "sha256": "7f88240913dbd5665df21727560b4e224eec9ebde18f78a7792eb035aef3356f"
+        },
+        "city": {
+          "bytes": 230229,
+          "sha256": "aa842468f013dbea4ac1d00f9ff42158287e81306cc828a3591c64bab4b0b84d"
+        }
+      },
+      {
+        "label": "Alta 7 Els Terrers 052° · 6.6 km",
+        "candidate": {
+          "bytes": 254266,
+          "sha256": "04cd289d584a5c8654523e71f6f08b9bd36c0b91d9d76c9f2ecc16515964930c"
+        },
+        "city": {
+          "bytes": 253064,
+          "sha256": "60b753312b1a7a84b01c975147678d986a67bb86c4fe926e2d10fd0bc74316b8"
+        }
+      },
+      {
+        "label": "Alta 8 Torre de Sant Vicent 051° · 7.3 km",
+        "candidate": {
+          "bytes": 223584,
+          "sha256": "fb67d7a5c1bdce5adab0accaeaad08be0beda31b0ea2f02ff3b9bae22b473c7c"
+        },
+        "city": {
+          "bytes": 222463,
+          "sha256": "92ad639df50b60d4347109624cccfb3b7c3f35804efdbecf0302d74c2ddac585"
+        }
+      },
+      {
+        "label": "Alta 9 Les Vil·les 048° · 8.2 km",
+        "candidate": {
+          "bytes": 229020,
+          "sha256": "9a90145c6cf578c76c680aaa9b9aa83e98e02d627418371ac8fb3e46c03c5d62"
+        },
+        "city": {
+          "bytes": 228268,
+          "sha256": "71ccc78561a2217113a12435acea8e2d504c3df57b7a58c511aacb4e33004f62"
+        }
+      },
+      {
+        "label": "Alta 10 Voramar 040° · 9.7 km",
+        "candidate": {
+          "bytes": 255445,
+          "sha256": "289c37b87ba401345b5a566443cd2342d4b45550002c047d16bc2db6d5a696d7"
+        },
+        "city": {
+          "bytes": 256071,
+          "sha256": "3a874bbde63c1d9c5b4a7880852add12d7f7d648d4e7c93b8159ac60bfed2c2f"
+        }
+      },
+      {
+        "label": "Alta 11 Nucli urbà 257° · 10.6 km",
+        "candidate": {
+          "bytes": 287680,
+          "sha256": "fcdef912f98cd97370b3408e47c664c56155ea85a6e3261e354b3834c96317b1"
+        },
+        "city": {
+          "bytes": 286762,
+          "sha256": "437cf2b69f3f5ae580e441913b9a2c090710fddcbafb96a44a49b1d5007372dd"
+        }
+      },
+      {
+        "label": "Alta 12 Sant Tomàs 228° · 12.0 km",
+        "candidate": {
+          "bytes": 336218,
+          "sha256": "be961a94381116b428938624a8cfd19e0483a9e6a12197beb809d7cf1b385eb0"
+        },
+        "city": {
+          "bytes": 334667,
+          "sha256": "f24f7a26cbd6ef4beb16149e4639ecd7b70b99edcbabc465d1eb9ab468a5e2fa"
+        }
+      },
+      {
+        "label": "Alta 13 Els Terrers 216° · 12.8 km",
+        "candidate": {
+          "bytes": 297867,
+          "sha256": "4d57e7178fbc88bb3b6488f0f2ebabcadc7649fef662335ac1c1c7d2af806cf8"
+        },
+        "city": {
+          "bytes": 297143,
+          "sha256": "9cd12b263bf3a3fd699ed3f9d9f98b9c422f94c36a888b7481aed2b021706b7f"
+        }
+      },
+      {
+        "label": "Alta 14 Eurosol 218° · 14.1 km",
+        "candidate": {
+          "bytes": 296120,
+          "sha256": "14f029f05ba44a445ca9be4cb4bf2b70f725abc144f6c84b78aebf778bd24bae"
+        },
+        "city": {
+          "bytes": 295241,
+          "sha256": "8ff019337fe5a51ac73cb2b25ccecb15d01d5998563a76535a11392c7be98894"
+        }
+      },
+      {
+        "label": "Alta 15 El Palmerar 208° · 14.9 km",
+        "candidate": {
+          "bytes": 274770,
+          "sha256": "87c867d9b0e17b3282fed2459d5b9c960498c3645cdbb52fb9be9a71fd8f6ba7"
+        },
+        "city": {
+          "bytes": 273933,
+          "sha256": "9e6ef9a313d2b227d9e4b18174dc98d50b187a1a92af3ced0d386ad83f7f115c"
+        }
+      },
+      {
+        "label": "Alta 16 La Ratlla 202° · 16.1 km",
+        "candidate": {
+          "bytes": 228461,
+          "sha256": "164e61fb9bc73b9ca96194d0e21682239e4b832fe01cc59ee6fe02d664a886a3"
+        },
+        "city": {
+          "bytes": 228068,
+          "sha256": "69e40664ad6184ecf3fbf3aac169c23f9c3d0e9208e841bdf25bd261bbef1e58"
+        }
+      }
+    ],
+    "exhibition": [
+      "Sombras paseo-lab 135572 0",
+      "Sombras street.bench 33401 0",
+      "Sombras heliopolis 101933 0",
+      "Reentrada web 10 0 921600",
+      "Reentrada tactil 9 0 329160"
+    ],
+    "mirrorIntervals": [
+      {
+        "mode": "Alta",
+        "car": "Levante GT",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 33.4,
+        "long": 6
+      },
+      {
+        "mode": "Alta",
+        "car": "Cala",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Alta",
+        "car": "Serra",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Alta",
+        "car": "Pinar",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Alta",
+        "car": "Pinar en marcha",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 1
+      },
+      {
+        "mode": "Eco",
+        "car": "Levante GT",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Cala",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Serra",
+        "median": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Pinar",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "long": 0
+      },
+      {
+        "mode": "Eco",
+        "car": "Pinar en marcha",
+        "median": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "long": 0
+      }
+    ],
+    "trafficActions": [
+      "Alta web local · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 1",
+      "Eco archivo sin red · prioridad, desvío, taller, cambio de motor, impacto y rescate · Rapier · 1 cerca · 1 impacto · descargas Rapier 0",
+      "Arranque sin descarga, fallo de red y reintento correctos"
+    ],
+    "actual": [
+      {
+        "mode": "Alta",
+        "count": 32,
+        "exact": 0,
+        "mae": 0.0054448784722222225,
+        "max": 10
+      },
+      {
+        "mode": "Eco",
+        "count": 32,
+        "exact": 29,
+        "mae": 0.0021661198201482564,
+        "max": 2
+      }
+    ],
+    "normal": [
+      {
+        "mode": "Alta",
+        "count": 32,
+        "exact": 31,
+        "mae": 0.00007848668981481481,
+        "max": 1
+      },
+      {
+        "mode": "Eco",
+        "count": 32,
+        "exact": 31,
+        "mae": 0.0024476445092558837,
+        "max": 2
+      }
+    ]
+  },
+  "verifiedHTTP": {
+    "candidate": {
+      "web/index.html": {
+        "bytes": 8559431,
+        "sha256": "f65629eb8274eff1cca938f503a899859cfd033dbe7e13fd7f9664b13e552e3a"
+      },
+      "Brisa.html": {
+        "bytes": 16254922,
+        "sha256": "f5690bd25228d141edf9efbf1141147ef31132e64bb692e42c7e46b57be2600e"
+      },
+      "web/rapier.gz": {
+        "bytes": 1664173,
+        "sha256": "be9c5ea4d861bd0b3b7964856b3b38c91c8a0d9743de2b5d3621dd035292a96a"
+      },
+      "web/detalle.ktx2": {
+        "bytes": 175176,
+        "sha256": "cf3ef87c87ca09768fa2c5490a9c00d07a0347d254b5d3d6f6329fa299324696"
+      },
+      "web/cubiertas.webp": {
+        "bytes": 940924,
+        "sha256": "92e9433bf93a3a10181f9e6c1ee225a67e60901f548bdf2e42b49b38abc7d3c9"
+      }
+    },
+    "original": {
+      "web/index.html": {
+        "bytes": 8453523,
+        "sha256": "c4415830360cb231868055035d927badc903c73a436592a4fe31e59446066a77"
+      },
+      "Brisa.html": {
+        "bytes": 16149014,
+        "sha256": "91718ee4e52558d633a2cb4d7398b695b82f3323efc80e5ae6ec10b8b535300f"
+      },
+      "web/rapier.gz": {
+        "bytes": 1664173,
+        "sha256": "be9c5ea4d861bd0b3b7964856b3b38c91c8a0d9743de2b5d3621dd035292a96a"
+      },
+      "web/detalle.ktx2": {
+        "bytes": 175176,
+        "sha256": "cf3ef87c87ca09768fa2c5490a9c00d07a0347d254b5d3d6f6329fa299324696"
+      },
+      "web/cubiertas.webp": {
+        "bytes": 940924,
+        "sha256": "92e9433bf93a3a10181f9e6c1ee225a67e60901f548bdf2e42b49b38abc7d3c9"
+      }
+    }
+  }
+}
