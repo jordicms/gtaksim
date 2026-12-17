@@ -1,9 +1,11 @@
 import {build} from 'esbuild'
-import {cpus,release,platform} from 'node:os'
+import {cpus,release,platform,loadavg} from 'node:os'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
+import {relative} from 'node:path'
+import {gzipSync} from 'node:zlib'
 import {launch,serve,watch} from './browser.mjs'
 import {distribution,summarize} from '../../src/graphics/diagnostics/metrics.js'
 
@@ -15,10 +17,23 @@ function replace(s,match,value){
 }
 const options={entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+const paired=process.argv.includes('--paired')
+const reference='eba9f1c'
+// For the paired run read the six integration points from the recorded
+// revision in memory. Recreate both bundles and verify the full HTML hash.
+const overlay=old=>({name:'referencia',setup(b){
+ if(!old)return
+ b.onLoad({filter:/\/src\/(botany|materials|optics|relief|render|stream)\.js$/},({path})=>({
+   contents:readOriginal(path),loader:'js'
+ }))
+}})
+function readOriginal(path){
+ return execFileSync('git',['show',reference+':'+relative(process.cwd(),path).replaceAll('\\','/')],{encoding:'utf8'})
+}
 const original=await script(options)
-const instrumented=await script({...options,plugins:[{name:'diagnostico',setup(b){
+const instrument=old=>script({...options,plugins:[{name:'diagnostico',setup(b){
  b.onLoad({filter:/\/src\/(main|stream)\.js$/},async({path})=>{
-   let contents=await readFile(path,'utf8')
+   let contents=old?readOriginal(path):await readFile(path,'utf8')
    if(path.endsWith('/stream.js')){
      const mark='build(c.root,c.group,c.x,c.z,SIZE)'
      contents=replace(contents,mark,'const tBuild=performance.now();'+mark+';window.sectorTimes.push(performance.now()-tBuild)')
@@ -36,14 +51,16 @@ const instrumented=await script({...options,plugins:[{name:'diagnostico',setup(b
    }
    return {contents,loader:'js'}
  })
-}}]})
+}},overlay(old)]})
+const instrumented=await instrument(false)
 const scenes=['centro','ferrandis','horquilla','centro-noche','vitrinas-bayer','vuelo']
-const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40,laps=quick?1:3
+const quick=process.argv.includes('--smoke'),frames=quick?12:180,warm=quick?3:40,laps=quick?1:paired?2:3
 const output=process.argv.slice(2).find(a=>a.endsWith('.json'))||'graphics-results.json'
 const releaseInfo={}
+const fingerprint=html=>({bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex')})
 async function prepare(file){
  const html=await readFile(file,'utf8')
- releaseInfo[file]={bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex')}
+ releaseInfo[file]=fingerprint(html)
  return replace(html,original,instrumented)
 }
 const server=await serve(await prepare('web/index.html'))
@@ -54,19 +71,40 @@ let browser
 try{
  const file='Brisa-Metrics.html'
  await writeFile(file,await prepare('Brisa.html'))
+ const oldFile='Brisa-Reference.html'
+ if(paired){
+   const baseline=JSON.parse(await readFile('docs/graphics/baseline.json','utf8'))
+   const html=await readFile('Brisa.html','utf8')
+   const baseScript=await script({...options,plugins:[overlay(true)]})
+   const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,write:false,target:'es2022',plugins:[overlay(true)]})
+   // gzip output differs between Node versions. Allow reusing the executable
+   // that built the original release when Chrome runs under another arch.
+   const encoded=(process.env.BRISA_BUILD_NODE?
+     execFileSync(process.env.BRISA_BUILD_NODE,['-e',"process.stdout.write(require('node:zlib').gzipSync(require('node:fs').readFileSync(0)))"],
+       {input:worker.outputFiles[0].contents}):gzipSync(worker.outputFiles[0].contents)).toString('base64')
+   const current=html.match(/window\.workerCode="([^"]+)"/)[1]
+   const restored=replace(replace(html,original,baseScript),current,encoded)
+   const hash=releaseInfo[reference]=fingerprint(restored)
+   if(hash.sha256!==baseline.releaseInfo['Brisa.html'].sha256)throw Error('La referencia no coincide. Comprueba los datos, la revisión y BRISA_BUILD_NODE (Node 23.10.0).')
+   await writeFile(oldFile,replace(restored,baseScript,await instrument(true)))
+   report.reference=reference
+ }
  browser=await launch()
  report.chrome=browser.version()
- for(const [mode,offline] of [['Alta',false],['Eco',true],['Eco',false],['Alta',true]]){
+ const reverse=process.argv.includes('--reverse')
+ const plan=paired?[true,false,false,true].map(old=>['Alta',true,reverse?!old:old]):
+   [['Alta',false],['Eco',true],['Eco',false],['Alta',true]]
+ for(const [mode,offline,old] of plan){
    const touch=mode==='Eco',viewport=touch?{width:844,height:390}:{width:1280,height:720}
    const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,deviceScaleFactor:1})
    const check=watch(page)
    const cdp=await page.context().newCDPSession(page)
    if(offline)await page.context().setOffline(true)
-   const run={mode,offline,viewport,rows:[]}
+   const run={mode,offline,viewport,rows:[],revision:old?reference:report.commit,load:loadavg()}
    report.cases.push(run)
-   console.log(mode,offline?'archivo':'web')
+   console.log(mode,offline?'archivo':'web',run.revision)
    try{
-     await page.goto(offline?pathToFileURL(file).href:server.url,{waitUntil:'domcontentloaded',timeout:90000})
+     await page.goto(offline?pathToFileURL(old?oldFile:file).href:server.url,{waitUntil:'domcontentloaded',timeout:90000})
      await page.waitForFunction(()=>window.firstFrame||document.querySelector('#loadAgain')?.hidden===false,null,{timeout:90000})
      check()
      Object.assign(run,await page.evaluate(()=>({system:probe.system,firstFrameMs:firstFrame,
@@ -84,7 +122,7 @@ try{
        const {usedSize,backingStorageSize}=await cdp.send('Runtime.getHeapUsage')
        const memory=await page.evaluate(()=>probe.memory())
        const row={lap,id,...result,...summarize(samples),buildMs:sectors.length?distribution(sectors):null,
-         count:sectors.length,memory:{usedSize,backingStorageSize,...memory}}
+         count:sectors.length,memory:{usedSize,backingStorageSize,...memory},load:loadavg()}
        if(!row.calls.median||!row.triangles.median||!row.stats.worker)throw Error('Faltan datos de WebGL o worker')
        if((id==='centro-noche'||id==='vuelo')&&Math.hypot(...row.from.p.map((v,i)=>v-row.to.p[i]))<.01)throw Error('No hay movimiento')
        if(row.stats.created-row.stats.released!==row.stats.blocks)throw Error('Sectores sin contabilizar')
@@ -97,7 +135,7 @@ try{
      },{requests:0,encodedBytes:0,transferBytes:0}))
      if(offline&&run.resources.requests)throw Error('Petición de red en el autónomo')
    }finally{await page.close();check()}
-   if(quick&&offline)break
+   if(quick&&!paired&&offline)break
  }
  report.end=new Date()
  await writeFile(output,JSON.stringify(report,null,2)+'\n')
