@@ -111,6 +111,12 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    if(!parts||!mesh.count||!visible(mesh)||!mesh.layers.test(camera.layers))return
    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
    const {min,max}=mesh.geometry.boundingBox
+   // A stationary tree should never retain two translucent silhouettes.
+   // Do not carry a fade across a camera cut or a pairInstances swap.
+   const timed=binding.asset.vegetation&&Number.isFinite(options.seconds)
+   const dt=options.seconds-record.time
+   const step=record.frame===frame-1&&record.version===mesh.instanceMatrix.version&&dt>0?Math.min(1,dt*8):1
+   record.frame=frame;record.version=mesh.instanceMatrix.version;record.time=options.seconds
    let changed=false
    mesh.updateWorldMatrix(true,false)
    for(let i=0;i<mesh.count;i++){
@@ -126,7 +132,14 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
      const shadowMargin=binding.asset.id.startsWith('plant.')?8:40
      if(options.culling!==false&&distance>shadowMargin&&!frustum.intersectsSphere(sphere)){mix[i]=-1;continue}
      const limit=reach(binding.asset.lod[0],size,focal,scale)
-     const amount=options.transitions===false?Number(distance<limit):detailMix(distance,limit)
+     let amount=options.transitions===false?Number(distance<limit):detailMix(distance,limit)
+     if(timed&&amount>0&&amount<1){
+       const prior=mix[i]
+       // Opposite thresholds prevent chatter. Complete the crossfade in
+       // 125 ms even when the player stops inside the transition band.
+       if(step===1||prior<0)amount=Number(amount>=.5)
+       else amount=T.MathUtils.clamp(Number(amount>=(prior>=.5?.3:.7)),prior-step,prior+step)
+     }
      mix[i]=amount
      if(amount>0)changed=true
    }

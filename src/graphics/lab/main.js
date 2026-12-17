@@ -85,7 +85,7 @@ async function start(){
    air.update(s.t,state.flags.wind)
    streetFinish.update({trim:state.flags.materials})
    return {disabled,hiddenParts:state.flags.grass?null:noGrass,scale:city?state.profile.models:3,
-     vegetation:city?state.profile.vegetation:3,speed:city?s.speed:0,flight:city&&!!s.flight,
+     vegetation:city?state.profile.vegetation:3,speed:city?s.speed:0,flight:city&&!!s.flight,seconds:city?s.t:undefined,
      direction:bearing.set(Math.sin(s.angle),0,-Math.cos(s.angle)),
      variants:state.variants,transitions:state.flags.transitions,prefetch:state.flags.prefetch}
  }

@@ -207,6 +207,38 @@ test('La copa plegada ahorra geometría conservando cada pose y el color de la p
  assert.ok(fading)
  p.after();p.dispose();store.dispose()
 })
+test('Al detenerse en el cambio de detalle queda una sola copa, también después de permutar instancias',async()=>{
+ const scene=new T.Scene(),store=cityStore(),eye=cam.clone()
+ const street=avenue(scene,()=>.22,{Seto:new T.BoxGeometry()})
+ street.palm(-1.6,0,6.7,.91,random(18));street.flush()
+ const p=presentation(scene,store,{library:cityCatalog()})
+ const leaf=scene.children.find(m=>m.geometry?.name==='Palmera.Hoja')
+ const origin=new T.Vector3().fromArray(leaf.instanceMatrix.array,12)
+ const limit=reach(catalog.get('tree.palm').lod[0],6.5,focalLength(eye,720),1)
+ await one(p,{seconds:0})
+ const crown=p.root.children.find(m=>m.material.name==='frond')
+ function sample(ratio,seconds){
+   eye.position.copy(origin);eye.position.z+=ratio*limit
+   const state=p.before(eye,720,{seconds})
+   const amount=crown.count?crown.geometry.attributes.brisaMix.getX(0):0
+   assert.equal(state.instances['tree.palm']??0,amount?21:0)
+   assert.equal(state.transitions,amount>0&&amount<1?21:0)
+   p.after()
+   return amount
+ }
+ assert.equal(sample(.8,1),1)
+ for(let i=1;i<=5;i++)assert.ok(Math.abs(sample(.94,1+i*.025)-(1-i*.2))<1e-5)
+ assert.equal(sample(.94,1.15),0)
+ assert.equal(sample(.88,1.16),0)
+ assert.ok(sample(.83,1.18)>0)
+ assert.equal(sample(.83,1.32),1)
+ assert.ok(sample(.94,1.34)<1)
+ for(const m of scene.children)if(m.isInstancedMesh)m.instanceMatrix.needsUpdate=true
+ assert.equal(sample(.94,1.36),0)
+ assert.equal(sample(.83,0),1)
+ p.dispose();store.dispose()
+})
+
 test('El banco y la papelera cambian de malla y conservan matriz, golpe, vuelco y reinicio',async()=>{
  const scene=new T.Scene(),store=modelStore({source}),registry=furniture()
  const p=presentation(scene,store)

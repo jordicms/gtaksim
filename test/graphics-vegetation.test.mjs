@@ -71,10 +71,12 @@ test('Un bosque gestionado sigue permutando sus árboles e impostores al cruzar 
  const store=modelStore({source(){assert.fail('Descarga inesperada')},generate})
  const camera=new T.PerspectiveCamera(54,1.5,.1,1000)
  const display=presentation(scene,store)
+ let seconds=0
  for(const x of [0,40,0]){
    group.userData.updateTrees(x,0,54,450);camera.position.set(x,1,3)
-   display.before(camera,720);display.after();await display.ready()
-   const row=display.before(camera,720)
+   display.before(camera,720,{seconds:seconds+=1/60});display.after();await display.ready()
+   const row=display.before(camera,720,{seconds:seconds+=1/60})
+   assert.equal(row.transitions,0)
    assert.equal(row.instances['plant.shrub'],1)
    assert.equal(near.count+far.count,2)
    assert.equal(far.count,1);assert.equal(far.visible,true)
