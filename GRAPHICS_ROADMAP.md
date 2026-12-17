@@ -141,6 +141,27 @@ Las cifras son triángulos por ejemplar antes de sombras. Para la palmera se cue
 
 Se inspeccionó el mobiliario existente de Heliòpolis, Sant Tomàs y el entorno de Bayer. El encuadre se obtiene de las instancias visibles, sin añadir coordenadas. Al volver al recorrido se comprueban las matrices originales en web y autónomo. Ferrandis y Voramar no tienen un banco compatible a menos de 58 m del punto de inicio probado. Se indica cuándo falta la pieza. En Eco se corrigió una transición parcial de la palmera al usar cada hoja su propia distancia. Se verificó la transición de la copa completa cada 20 cm entre 8 y 37 m. También se liberan las copias temporales del modelo anterior tras 90 fotogramas sin uso.
 
+## 16 · Transmisión y recuperación
+
+Se probaron los dos códecs de geometría con las 182 primitivas de los 50 derivados. Tras decodificar se cotejaron las 440 779 caras con su orientación y los cuatro atributos en cada vértice, admitiendo permutaciones de índices. [Resultado completo](docs/graphics/codecs.json). Los bytes gzip corresponden al nivel 9 por modelo, sin metadatos glTF. Los tiempos de CPU en ms miden la vuelta completa a matrices tipadas con WebAssembly ya iniciado, en Node 24.22.3 arm64. Son 20 vueltas por códec, alternando ABBA tras dos de calentamiento. La carga media del último minuto era 13,94.
+
+| Códec | Datos | Gzip | Decodificador gzip | Mediana | p95 |
+|---|---:|---:|---:|---:|---:|
+| Meshopt | 3 439 500 | 2 030 279 | 6499 | 9,96 | 13,42 |
+| Draco Edgebreaker 5/5 | 2 052 762 | 1 617 950 | 75 062 | 229,72 | 316,27 |
+
+Draco reduce el lote en 412 329 bytes gzip antes del decodificador. En los diez semirrealistas de calle, terraza y arena pesa más. Para el acceso por cercanía se conserva Meshopt, que abre el conjunto más rápido y permite mantener los atributos intercalados. Se puede reconsiderar Draco para una descarga separada de coches con un worker. No se midió el arranque en un teléfono ni el coste de red.
+
+El grano KTX2 de diez niveles mide 175 176 bytes. Con BC1 usa 174 776 bytes de texels frente a 1 398 100 en RGBA8. Se conserva la alternativa del juego en equipos sin S3TC. Ninguno de los 75 GLB trae imágenes. El transcodificador de Basis de Three costaría otros 262 678 bytes gzip. Se mantiene la entrada KTX2 del cargador y se aplaza Basis hasta disponer de texturas de modelo que lo justifiquen. No se ha medido un codificador Basis ni se ha recomprimido el relieve fotográfico.
+
+Un fallo HTTP simulado en ambos niveles de la furgoneta deja el modelo de reserva de Brisa en pantalla. El reintento recupera la misma cámara. La exportación espera a ambos lados de la comparación. Tras retener en red el taxi semirrealista durante ocho fotogramas, el PNG coincidió byte a byte con una segunda captura en caliente.
+
+## 17 · Controles de imagen y memoria
+
+La primera medición de sombras reducía las llamadas de 280 a 149 sin cambiar la imagen. Se estaba leyendo el último mapa al detener la actualización. Se sincronizó también el estado de la luz. En el recorrido de prueba apagar, encender y apagar cambia 135 572 píxeles en el paseo, 33 401 en la mesa del banco y 121 328 en Heliòpolis. Entre las dos imágenes apagadas quedan cero píxeles con diferencia de al menos seis niveles en un canal RGB.
+
+La [primera prueba de memoria del laboratorio](docs/graphics/memory-before.json) recorre cuatro veces 18 vistas en web y autónomo. El primer paseo de Alto ocupa 116 MiB en reservas WebGL estimadas. Después de ver la ciudad y volar quedan 676,82 MiB al regresar al paseo desde la segunda vuelta. Se conservan el atlas de la ciudad y los objetivos de dibujo de otras escenas. En Eco se midieron 365,47 MiB al terminar.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
