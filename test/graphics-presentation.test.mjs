@@ -170,6 +170,42 @@ test('Acelerar, frenar y bajar del coche conserva la pose y reutiliza los lotes 
  p.dispose();store.dispose()
 })
 
+test('Al parar en la franja de cambio queda un solo banco o papelera en Alta y Eco',async()=>{
+ for(const [height,scale] of [[720,1],[390,.52]]){
+   const group=await street(),scene=new T.Scene(),eye=cam.clone(),store=cityStore()
+   const library=cityCatalog('selection',height===390)
+   scene.add(group)
+   const p=presentation(scene,store,{library})
+   await one(p,{seconds:0})
+   p.after()
+   for(const mesh of group.children){
+     const {asset}=library.match(mesh.geometry.name)
+     const matrix=new T.Matrix4(),origin=new T.Vector3(),size=new T.Vector3()
+     mesh.getMatrixAt(0,matrix)
+     origin.setFromMatrixPosition(matrix)
+     mesh.geometry.boundingBox.getSize(size).multiply(new T.Vector3().setFromMatrixScale(matrix))
+     const distance=reach(asset.lod[0],Math.max(size.x,size.y,size.z),focalLength(eye,height),scale)
+     function draw(ratio,seconds){
+       eye.position.copy(origin)
+       eye.position.z+=ratio*distance
+       p.before(eye,height,{scale,seconds})
+       const near=p.root.children.find(m=>m.visible&&m.name.startsWith(asset.id+' · '))
+       const coverage=near?.geometry.attributes.brisaMix.getX(0)??0
+       assert.equal(mesh.visible,coverage===0)
+       p.after()
+       return coverage
+     }
+     assert.equal(draw(.7,1),1)
+     const fading=draw(.94,1.05)
+     assert.ok(fading>0&&fading<1)
+     assert.equal(draw(.94,1.15),0)
+     assert.equal(draw(.83,1.28),1)
+     assert.equal(draw(.94,1.28),0)
+   }
+   p.dispose();store.dispose()
+ }
+})
+
 test('La copa plegada ahorra geometría conservando cada pose y el color de la palmera',async()=>{
  const scene=new T.Scene(),store=cityStore()
  const b=avenue(scene,()=>.22,{Seto:new T.BoxGeometry()})

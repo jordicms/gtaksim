@@ -111,9 +111,9 @@ export function presentation(scene,store,{library=catalog,decorate,onError=()=>{
    if(!parts||!mesh.count||!visible(mesh)||!mesh.layers.test(camera.layers))return
    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
    const {min,max}=mesh.geometry.boundingBox
-   // A stationary tree should never retain two translucent silhouettes.
+   // A stopped camera must resolve to one silhouette, including bench slats.
    // Do not carry a fade across a camera cut or a pairInstances swap.
-   const timed=binding.asset.vegetation&&Number.isFinite(options.seconds)
+   const timed=Number.isFinite(options.seconds)
    const dt=options.seconds-record.time
    const step=record.frame===frame-1&&record.version===mesh.instanceMatrix.version&&dt>0?Math.min(1,dt*8):1
    record.frame=frame;record.version=mesh.instanceMatrix.version;record.time=options.seconds
