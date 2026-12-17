@@ -2,7 +2,8 @@
 // and rails join the sector's existing instance batches. Only the small
 // parts are culled with street furniture as the camera moves away.
 import {IcosahedronGeometry} from 'three'
-import {box,tube} from './art.js'
+import {porchGarden} from './porchGarden.js'
+import {box,tube,Surface} from './art.js'
 import {species} from './forest.js'
 import {gardenScreen} from './patioView.js'
 
@@ -13,7 +14,7 @@ const doors=[iron,'#435953','#926543','#ede9df','#656766','#5b686f',wood]
 const leaves=['#516636','#59783f','#506b35','#628445','#3e622d']
 const blooms=['#9c317c','#c23c5d','#ec8953','#e9eee1']
 const screens={spindle:'delibes',arches:'sarasate',diagonal:'cremaller'}
-export function setbackView(t,b,detail,props,height,pool,solid,forest,facing){
+export function setbackView(t,b,detail,props,height,pool,solid,forest,facing,finishes){
  const {w,gate,width,site,point,shared,seed,order,depth,p}=t
  const angle=p[2]
  const hedge=site==='privet'||site==='clay'
@@ -36,6 +37,7 @@ export function setbackView(t,b,detail,props,height,pool,solid,forest,facing){
    add(b,box,color,u,y,v,length/Math.cos(roll),h,d,roll)
  }
  function trim(c,u,y,v,l,h,d,roll=0){add(detail,box,c,u,y,v,l,h,d,roll)}
+ if(t.home)return porchGarden({t,b,detail,props,height,solid,pool,forest,add,slab,trim,...(finishes??{surface:new Surface()})})
  const post=(u,high,pier,colour)=>{
    slab(colour,u,high/2-.121,0,pier,high+.242,.289)
    slab(cap,u,high+.019,0,pier+.068,.073,.352)

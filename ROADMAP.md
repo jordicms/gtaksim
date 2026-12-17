@@ -40,6 +40,12 @@ El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafí
 
 En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
 
+## Iteración 62 · Porches y portones · 17 de diciembre de 2026
+
+- Doce referencias de calle han servido para ajustar [43 casas de cuatro conjuntos](README.md#casas-y-manzanas). Los arcos, las escaleras y los miradores siguen el contorno de cada vivienda. Hay 34 placas de portal, dos celosías caladas y piedra con relieve.
+- Las rampas de Ramón y Cajal bajan bajo la acera. Los tabiques respetan las nueve entradas. La esquina de Machado continúa por Sant Joan de Moró. El total pasa a 1.020 jardines sobre 684 parcelas.
+- **Casas** suma 20 vistas, cinco con la cámara alta. La guía reúne 1.367 destinos y **Brisa-Portones.html** permite comparar 28 pares de imágenes del juego.
+
 ## Iteración 61 · De la acera al porche · 17 de diciembre de 2026
 
 - Los [jardines delanteros](README.md#casas-y-manzanas) de 1.017 casas comparten ocho tipos de cerramiento. Las 1.697 separaciones laterales siguen la pendiente y se unen en el lindero. El generador comprueba el espacio de paseo, las placas y el acceso a los comercios antes de colocar una tapia.

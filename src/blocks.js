@@ -1,5 +1,6 @@
 import {oriel,openBays} from './oriels.js'
 import {distantShutters,homeBand} from './rowHomes.js'
+import {verandaSkin,verandaTrim} from './verandaView.js'
 import {patioStack} from './patioTrim.js'
 import {gardenBands} from './sideWalls.js'
 import {distantScreens} from './gualHomes.js'
@@ -65,7 +66,7 @@ export function shell({group,seed}){
    const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal,hotel}=block
    const band=block.home?.band??block.family?.band??hotel?.band??skinStyle(p[0],h,coastal)
    const generic=wall[Math.floor(r()*wall.length)]
-   const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const tint=block.veranda?.cover.body??block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
@@ -75,10 +76,13 @@ export function shell({group,seed}){
      const at=(pt,y)=>[pt[0],y,pt[1]]
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
      if(front){
-       cladding(town,front,a,b,bottom,front.lintel,tops,shops)
-       if(front.style==='side')gardenBands(tops,front,a,b,false)
+       // The measured elevation changes the visible plaster only. Preserve
+       // the family's source colour for wings and later levels of detail.
+       cladding(town,block.veranda?{...front,tint}:front,a,b,bottom,front.lintel,tops,shops)
+       if(!front.veranda&&front.style==='side')gardenBands(tops,front,a,b,false)
        if(front.lintel<top)outside(tops,at(a,front.lintel),at(b,front.lintel),at(b,top),at(a,top),tint)
      }
+     else if(ring===p&&block.veranda?.links[i])outside(tops,at(a,base),at(b,base),at(b,top),at(a,top),tint,0,0)
      else if(span)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,span[1]/2,block.levels,band*courses,span[0]/2)
      else if(!civic&&len>1.8)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
      else outside(tops,at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
@@ -86,6 +90,7 @@ export function shell({group,seed}){
      if(!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
    const cap=roof[Math.floor(r()*roof.length)]
+   verandaSkin(tops,block)
    if(hotel?.masia)openBays(tops,block,false)
    covering(tops,block,hotel?.roof??towerRoof(band),cap,false)
  }
@@ -104,7 +109,8 @@ export function details({group,seed}){
    block(...args){this.add(box,...args)}
  }
  const front=avenue(null,null,{Balcon:true},random(seed),writer)
- for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover} of group){
+ for(const {p,h,base,coastal,fronts,civic,overhang,hotel,home,levels,cover,veranda} of group){
+   if(veranda)verandaTrim(writer,{p,h,base,veranda})
    if(cover?.ridges)patioStack(writer,{p,h,base,cover})
    if(overhang&&hotel?.parapet)projectedRails(writer,p,base,h,levels,hotel.parapet)
    if((overhang||civic)&&!fronts)continue
@@ -114,6 +120,7 @@ export function details({group,seed}){
    for(let i=0;i<p.length;i++){
      const a=p[i],b=p[(i+1)%p.length],len=dist(a,b)
      const face=fronts?.[i]
+     if(veranda?.links[i])continue
      if(face){
        joinery(writer,face,a,b,face.bottom,face.lintel-face.bottom)
        continue
@@ -178,7 +185,9 @@ export function recipe(group,cx,cz,height,edge,survey){
    if(b.roofRecord)block.roofRecord=b.roofRecord
    const family=survey?.finishes?.get(b)
    if(family)block.family=family
-   const cover=survey?.covers?.get(b)
+   const veranda=survey?.verandas?.get(b)
+   if(veranda)block.veranda=veranda
+   const cover=veranda?.cover??survey?.covers?.get(b)
    if(cover)block.cover=cover
    if(suspended(b)){
      // Ceiling clearance is measured from the highest corner of the span.
@@ -206,6 +215,7 @@ export function recipe(group,cx,cz,height,edge,survey){
        const a=p[i],end=p[(Number(i)+1)%p.length]
        const fixed=face.style==='side'||arcade||upper||hotel?.plinth||hotel?.datum
        const f=measureFront(face,a,end,b.levels,fixed?()=>base+(hotel?.plinth||0)+.08:height)
+       if(veranda?.links[i])f.veranda=true
        block.fronts[i]=f
        if(f.module&&(f.style!=='side'||!block.home)){
          // Continue the same finish around the sides at every distance.
@@ -255,7 +265,7 @@ export function skyline({group,seed}){
    const {p,h,base,holes=[],foot=base-3,hotel}=block
    const band=h>34?apartmentBand(...p[0]):undefined
    const generic=wall[Math.floor(r()*wall.length)]
-   const tint=block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
+   const tint=block.veranda?.cover.body??block.home?.tint??block.family?.tint??hotel?.body??towerTone(band)??generic,top=base+h,rings=[p,...holes]
    const arc=curvedBays(p,hotel?.arc)
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
@@ -273,12 +283,16 @@ export function skyline({group,seed}){
        continue
      }
      if(face?.module?.type==='screens')distantScreens(far,face,[a,b],[c,d],bottom,top)
-     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],face?.tint??tint,span?.[1]??bays,rows-v,v,span?.[0])
+     // The distant window shader still needs the original number of
+     // openings even where we draw an arch or a projecting bay.
+     const paint=block.veranda?tint:face?.tint??tint
+     outside(far,[a,foot,b],[c,foot,d],[c,top,d],[a,top,b],paint,span?.[1]??bays,rows-v,v,span?.[0])
    }
    const cap=roof[Math.floor(r()*roof.length)]
    if(block.fronts)for(const [i,face] of Object.entries(block.fronts)){
-     if(face.style==='side'&&(face.module.balcony||face.module.loggia!=null))gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
+     if(!face.veranda&&face.style==='side'&&(face.module.balcony||face.module.loggia!=null))gardenBands(far,face,p[i],p[(Number(i)+1)%p.length],true)
    }
+   verandaSkin(far,block,true)
    if(hotel?.masia)openBays(far,block,true)
    covering(far,block,hotel?.roof??towerRoof(band),cap,true)
  }

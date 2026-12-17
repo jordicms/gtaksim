@@ -66,7 +66,7 @@ function rowFits({road,homes},map){
 const position=([x,z,a],[u,v])=>[(u-x)*Math.cos(a)-(v-z)*Math.sin(a),(v-z)*Math.cos(a)+(u-x)*Math.sin(a)]
 // Each house is a different polygon, including the two mirrored plans.
 // Take the ends of its own eaves. Do not straighten the party walls.
-function pitched(p,site,order){
+export function pitched(p,site,order){
  const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
  const corner=(x,z)=>{
    let best=Infinity,index
@@ -79,8 +79,8 @@ function pitched(p,site,order){
  const l=Math.min(...xs),r=Math.max(...xs),a=Math.min(...zs),b=Math.max(...zs)
  const ids=[corner(l,a),corner(l,b),corner(r,b),corner(r,a)]
  if(new Set(ids).size<4)return
- const rise=site==='cremaller'?.812:site==='sarasate'?.963:.69
- const solar=site==='cremaller'?[2,3,11].includes(order):site==='sarasate'?order===12:order===6||order===9
+ const rise=site==='cremaller'?.812:site==='sarasate'?.963:site==='machado'?1.04:site==='turina'?.98:.69
+ const solar=site==='cremaller'?[2,3,11].includes(order):site==='sarasate'?order===12:site==='delibes'&&(order===6||order===9)
  return [...ids,rise,...solar?[[0,site==='cremaller'?3:4,2]]:[]]
 }
 const tones={

@@ -1,6 +1,8 @@
 import plans from '../data/familias.json' with {type:'json'}
 import {buildingIndex,dist} from './geo.js'
 import {facadeBuilding} from './shopStands.js'
+import {approach,cornerWall,porchCatalog} from './porchRows.js'
+import {courtyardLand} from './arcades.js'
 import {edgeMark} from './rowHomes.js'
 
 const midpoint=(a,b)=>a.map((v,i)=>(v+b[i])/2)
@@ -45,6 +47,7 @@ export function rowGardens(map,obstacles=[],families=plans){
 // middle of the street-facing edge. A negative v points into the plot.
 export function frontGardens(map,obstacles=[],families=plans){
  const plots=[],reserved=[],fields=[]
+ const homes=porchCatalog(map),ramps=[]
  const roadIds=new Set(map.roads?.map(r=>r.id))
  for(const [style,series] of families.yards||[]){
    if(series.some(([i,stamp,,id])=>!roadIds.has(id)||!map.buildings[i]||edgeMark(map.buildings[i],0)!==stamp))continue
@@ -67,12 +70,27 @@ export function frontGardens(map,obstacles=[],families=plans){
        obstacles.push({p:wall,party:index})
      }
      reserved.push({p:plot})
-     const green=style==='privet'||style==='iron'||depth>4.45&&seed%5!==1
+     const match=homes.get(index),home=match?.road===road?match:null
+     const green=home?home.site!=='cajal':style==='privet'||style==='iron'||depth>4.45&&seed%5!==1
      fields.push([green?'grass':'verge',plot])
      fields.push(['verge',rect(gate,0,width-.13,depth)])
-     plots.push({yard:true,site:style,index,seed,shared,order,parcel,road,
-       w,depth,gate,width,x,z,left,right,point,fence,plot,sides,p:[x,z,-Math.atan2(dz,dx)]})
+     const t={yard:true,site:style,index,seed,shared,order,parcel,road,home,
+       w,depth,gate,width,x,z,left,right,point,fence,plot,sides,p:[x,z,-Math.atan2(dz,dx)]}
+     if(home?.site==='machado'&&home.order===0){
+       const corner=cornerWall(t)
+       if(roadIds.has(corner.road)){
+         t.corner=corner
+         obstacles.push({p:corner.fence,party:index})
+         reserved.push({p:corner.plot})
+       }
+     }
+     if(home?.site==='cajal'){
+       t.ramp=approach(t,home,map.buildings)
+       ramps.push(t.ramp)
+       obstacles.push({p:t.ramp.plans[0],party:index,ramp:true})
+     }
+     plots.push(t)
    }
  }
- return {plots,fields,reserved:buildingIndex(reserved)}
+ return {plots,fields,land:ramps.length?courtyardLand(ramps):null,reserved:buildingIndex(reserved)}
 }

@@ -1,3 +1,4 @@
+import {verandaFinishes} from './verandas.js'
 import {patioFinishes} from './patioRows.js'
 import {fraresHomes} from './fraresHomes.js'
 import {gualHomes} from './gualHomes.js'
@@ -15,5 +16,6 @@ export function cityBlocks(map,solid){
  const fronts=residentialFronts(buildings,surveyed,plans)
  salinesHomes(buildings,fronts)
  patioFinishes(map,buildings,fronts,plans)
+ verandaFinishes(map,buildings,fronts)
  return {buildings,labels,fronts,surveyed}
 }

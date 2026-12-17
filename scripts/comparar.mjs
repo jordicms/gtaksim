@@ -4,6 +4,36 @@ import {pathToFileURL} from 'node:url'
 import {trips} from '../src/trips.js'
 const [folder,out='Brisa-Comparativa.html',route='desert']=process.argv.slice(2)
 const streets={
+ portones:{title:"Porches y portones",views:[
+  ["los-arcos-de-turina","Dos arcos de ladrillo bajo el mismo alero de teja en Joaquim Turina."],
+  ["la-puerta-del-ocho","Balaustres blancos, cañizo y una palmera en el jardín del ocho."],
+  ["dos-porches-de-turina","Una hilera de portones blancos va bajando de escalón en escalón."],
+  ["la-tapia-de-piedra","Los pilares a ambos lados de la puerta se levantan sobre piedra irregular."],
+  ["las-cumbreras-de-turina","Vista alta de las cubiertas y los porches que miran a Joaquim Turina."],
+  ["los-cipreses-del-catorce","Tres cipreses tras el muro blanco del catorce de Antonio Machado."],
+  ["palmeras-de-machado","Las dos palmeras y el seto florido junto a la puerta del dieciséis."],
+  ["el-portal-curvo","La puerta clara con el remate curvo entre paños de piedra."],
+  ["el-giro-a-sant-joan","El cierre de la última casa dobla la esquina hacia Sant Joan de Moró."],
+  ["los-patios-de-machado","Vista alta de los jardines entre la acera y las persianas de madera."],
+  ["las-casas-de-cajal","Persianas de librillo y rejas blancas en Ramón y Cajal."],
+  ["dos-rampas","Vista alta de las dos rampas que bajan juntas bajo las ventanas enrejadas."],
+  ["las-escaleras-de-cajal","Vista alta de las escaleras exteriores y sus pasamanos de hierro."],
+  ["los-pilares-ocres","Puertas blancas intercaladas entre los pilares de Ramón y Cajal."],
+  ["de-puerta-en-puerta","Desde el extremo de la hilera se ve el juego de alturas de las azoteas."],
+  ["los-miradores-del-ferrocarril","Dos casas color arena con miradores redondos en la avenida del Ferrocarril."],
+  ["la-celosia-del-129","Rosetas, cruces y el zócalo ondulado de la tapia del 129."],
+  ["los-portones-verdes","El farol y las puertas de chapa verde se repiten en las tres parejas."],
+  ["desde-el-olivo","Vista alta del olivo y los tres escalones que llevan a la puerta blanca."],
+  ["hacia-el-135","Los tres pares de casas del Ferrocarril desde el otro extremo."],
+  ["la-otra-hilera-de-turina","Los arcos, desde la parada que ya miraba a la hilera de Joaquim Turina."],
+  ["las-persianas-de-machado","El porche y las persianas vistos desde la parada original de Antonio Machado."],
+  ["los-arcos-de-turina","En Eco se conservan los huecos de los arcos de Turina.",true],
+  ["las-cumbreras-de-turina","En Eco se mantiene el perfil del tejado de la hilera.",true],
+  ["el-giro-a-sant-joan","La tapia continúa en la otra calle también en Eco.",true],
+  ["dos-rampas","Desnivel de los garajes y escalones exteriores en Eco.",true],
+  ["los-miradores-del-ferrocarril","Las ventanas de los miradores curvos en Eco.",true],
+  ["la-celosia-del-129","Las dos tramas de la celosía del 129 en Eco.",true]
+ ]},
  parcelas:{title:"Parcelas y jardines",views:[
   ["nueve-portales-de-abril","Tres plantas y nueve patios enlazados en la calle del 25 de Abril."],
   ["balaustres-de-fleming","Los nueve jardines con balaustrada del Doctor Fleming."],

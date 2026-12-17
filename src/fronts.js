@@ -218,6 +218,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
        else id=8+seed%3
      }
      if(floor&&front.module)id=homeTile(front,j,floor)??id
+     if(front.veranda)id=-1
      const start=surface.uv.length
      const startY=floor?y:front.sills?.[j]??y
      if(id===-1){
