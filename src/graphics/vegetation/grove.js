@@ -57,15 +57,15 @@ function limb(g,nodes,radii,c,sides=6,twist=0){
 
 // A curved spray has a fixed insertion and a free tip. Its normals vary
 // along the curve to catch light from several directions without billboards.
-function shoot(g,p,yaw,angle,width,length,shade,r){
+function shoot(g,p,yaw,angle,width,length,shade,r,steps=2){
  const tint=new T.Color().setRGB(.96+r()*.18,1,.91+r()*.15)
  const right=radial(yaw+PI/2,1,r()*.54-.27).normalize()
  const bend=.1+r()*.36
- for(let j=0;j<3;j++){
-   const t=j*.5
+ for(let j=0;j<=steps;j++){
+   const t=j/steps
    const reach=length*t
    const middle=radial(yaw,reach*sin(angle),reach*(cos(angle)-bend*t)).add(p)
-   const w=width*(.77+.28*sin(PI*t))
+   const w=width*(steps===1?.91:.77+.28*sin(PI*t))
    const a=g.vertex(middle.clone().addScaledVector(right,-w),0,t,tint,shade*(.55+.58*t))
    const b=g.vertex(middle.clone().addScaledVector(right,w),1,t,tint,shade*(.63+.52*t))
    if(j)g.index.push(a-2,b-2,b,a-2,b,a)
@@ -78,8 +78,11 @@ function cluster(g,p,radius,count,flat,r,env=.97){
    const a=i*2.4+offset+r()*.31
    const v=r()*.9
    const base=radial(a,radius*v,(r()-.5)*flat*radius*.65).add(p)
-   shoot(g,base,a+r()-.5,.24+r()*(flat<.65?1.99:1.75),radius*(.54+r()*.45),
-     radius*(.9+r()*.74)*(.76+.24*flat),env*(.76+r()*.41),r)
+   // Keep the curved outer sprays. Inside the dense pine canopy a single
+   // quad keeps both tips and the same random sequence for every needle.
+   const pine=flat<.65
+   shoot(g,base,a+r()-.5,.24+r()*(pine?1.99:1.75),radius*(.54+r()*.45),
+     radius*(.9+r()*.74)*(.76+.24*flat),env*(.76+r()*.41),r,pine&&v<.68?1:2)
  }
 }
 
@@ -87,13 +90,13 @@ function cluster(g,p,radius,count,flat,r,env=.97){
 // props.py. Convert Blender Z-up to the existing umbrella() unit height.
 function pine(wood,leaves,r){
  const trunk=[],radii=[],scale=.109
- for(let j=0;j<=12;j++){
-   const t=j/12
+ for(let j=0;j<=9;j++){
+   const t=j/9
    trunk.push(at(1.08*t*t,6.5*t,-.36*t*t).multiplyScalar(scale))
    radii.push((.32-.12*t+.093*(1-t)**9)*scale)
  }
  trunk[0].y=-.048
- limb(wood,trunk,radii,'#79503a',12,.035)
+ limb(wood,trunk,radii,'#79503a',10,.046)
  const fork=trunk.at(-1)
  for(let i=0;i<3;i++){
    const a=-i*2.1-.4
@@ -103,13 +106,12 @@ function pine(wood,leaves,r){
      branch.push(radial(a,2.2*t*scale,2*sin(t*1.4)*scale).add(fork))
      radii.push((.18-.09*t)*scale)
    }
-   limb(wood,branch,radii,'#875a43',7)
+   limb(wood,branch,radii,'#875a43',6)
    for(let j=0;j<8;j++){
      const b=a+(j-3.5)*.51
      const start=branch[3+j%3]
      const end=radial(b,.08+r()*.15,.065+.067*r()).add(start)
-     const mid=start.clone().lerp(end,.51).add(at(-.012,-.01,.016))
-     limb(wood,[start,mid,end],[.009,.006,.003],'#755442',4)
+     limb(wood,[start,end],[.009,.003],'#755442',3)
      cluster(leaves,end,.125+r()*.046,19,.49,r,.93+Math.min(.18,(end.y-.84)*1.5))
    }
  }

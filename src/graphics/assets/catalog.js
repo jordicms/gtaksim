@@ -23,7 +23,7 @@ function definition(id,label,filename,bindings,collision,metres,pixels,budget,su
    budget:{triangles:budget[0],downloadBytes:budget[1],residentBytes:budget[2],draws:budget[3]}}
 }
 const grove=[
- ['tree.pine','Pino mediterráneo','pine',{'Pino':'Fuste','Pino.Copa':'Copa'},1.2,46,74],
+ ['tree.pine','Pino mediterráneo','pine',{'Pino':'Fuste','Pino.Copa':'Copa'},1.2,34,74],
  ['tree.olive','Olivo','olive',{'Olivo':'Fuste','Olivo.Copa':'Copa'},4.9,38,63],
  ['tree.cypress','Ciprés','cypress',{'Cipres':'Fuste','Cipres.Copa':'Copa'},6.2,39,68],
  ['plant.shrub','Arbusto','shrub',{'Bosque.Seto.Copa':'Copa'},1.45,22,44],
@@ -35,7 +35,7 @@ const grove=[
  materials:{wood:'wood',spray:'leaf',blades:'leaf'},textures:factory==='grass'?[]:['ramilla procedural 256'],
  variants:[{id:'natural',tint:'#ffffff'},{id:'seco',tint:'#ffdb99'}],
  lod:[{kind:'procedural',factory,distance,minPixels},{kind:'existing'}],
- budget:{triangles:6000,downloadBytes:0,residentBytes:1250000,draws:3}
+ budget:{triangles:factory==='pine'?1850:6000,downloadBytes:0,residentBytes:1250000,draws:3}
 }))
 const entries=[
  definition('street.bench','Banco','bench',{Banco:'Banco'},

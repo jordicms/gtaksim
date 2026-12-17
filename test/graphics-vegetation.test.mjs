@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {plant} from '../src/graphics/vegetation/grove.js'
+import {streetModel} from '../src/graphics/assets/street.js'
 import {wind} from '../src/graphics/vegetation/wind.js'
 import {catalog} from '../src/graphics/assets/catalog.js'
 import {disposeModel,modelCost,modelStore} from '../src/graphics/assets/models.js'
@@ -27,6 +28,25 @@ test('Las seis especies se reproducen con las mismas semillas dentro del presupu
    })
    disposeModel(first);disposeModel(second)
  }
+})
+
+test('La copa del pino mantiene las puntas y la palmera deja pasar luz entre los foliolos',()=>{
+ const pine=generate('pine'),palm=streetModel('avenue-palm')
+ const canopy=new T.Box3().setFromObject(pine.scene.getObjectByName('Copa'))
+ assert.ok(canopy.min.x<-.52&&canopy.max.x>.74&&canopy.max.y>1.22)
+ assert.ok(modelCost(pine).triangles<=1850)
+ const blade=palm.scene.getObjectByName('Hoja')
+ const {data,width,height}=blade.material.map.image
+ let opaque=0
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   const alpha=data[(y*width+x)*4+3]
+   if(y===height/2)assert.equal(alpha,255)
+   if(alpha>0)opaque++
+ }
+ const coverage=opaque/(width*height)
+ assert.ok(coverage>.50&&coverage<.65)
+ assert.equal(blade.geometry.index.count/3,48)
+ disposeModel(pine);disposeModel(palm)
 })
 
 test('Un bosque gestionado sigue permutando sus árboles e impostores al cruzar el umbral',async()=>{
