@@ -51,6 +51,21 @@ Se han recorrido Sant Tomàs, Bayer, Ferrandis, Heliòpolis, Voramar, Aquarama, 
 
 El comparador paga dos dibujos y una copia de pantalla. No usar sus FPS como cifra de rendimiento del juego. Se ajustó el encuadre de la palmera y la altura del mando para dejar el modelo libre. La esfera emplea ahora UV en metros. Se confirmó en Chrome el relieve del ladrillo curvo y se probaron los ajustes de escala y normales, el restablecimiento y la conservación de materiales tras cien ediciones. El comparador de las seis fotos parte de la misma fotografía. En las recetas procedurales se indica que el testigo es liso.
 
+## 6 · Contraste del juego y recursos aportados
+
+En Alta autónoma se compararon dos aperturas por compilación, dos vueltas cada una, 180 intervalos por escena. Se reconstruyó exactamente el HTML inicial. Cada serie usó 8640 intervalos. FPS pondera por tiempo total. Los tiempos son las medianas de los percentiles de cada muestra, en ms.
+
+| Orden | HTML | FPS | Mediana | p95 | p99 |
+|---|---|---:|---:|---:|---:|
+| [ABBA](docs/graphics/paired.json) | A · original | 59,52 | 16,6 | 19,3 | 22,5 |
+| ABBA | B · rama | 57,69 | 16,7 | 19,9 | 25,2 |
+| [BAAB](docs/graphics/paired-reverse.json) | A · original | 59,97 | 16,6 | 18,7 | 19,6 |
+| BAAB | B · rama | 59,97 | 16,7 | 18,6 | 20,5 |
+
+Con el primer orden las dos aperturas de B dieron 59,25 y 56,21 FPS. En la segunda serie todas rondaron 60. La pérdida de la primera serie merece seguimiento, pero no se reproduce de forma sostenida al invertir el orden. Los hashes de ambos HTML de juego B coinciden en ambas series. El autónomo y la web añaden 578 bytes cada uno respecto a la referencia, sin los modelos del laboratorio.
+
+El 17 de diciembre se revisó `main@adeb5f0`. Los cambios de Montornés y Riu Ebre no se solapan con los archivos de integración. Continúa la evaluación del paquete propio Benicàssim v2, de sus 75 GLB y del paseo de exposición. La conducción real y la publicación quedan fuera de esta prueba.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
