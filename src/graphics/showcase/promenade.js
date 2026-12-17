@@ -13,6 +13,7 @@ import {villas} from './villas.js'
 import {details} from './details.js'
 import {visitors} from './visitors.js'
 import {palmCrown} from '../vegetation/palmLod.js'
+import {oleander} from '../vegetation/oleander.js'
 
 export function exhibition({world,renderer},models,store,materials,environment,film){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.072,11500)
@@ -33,7 +34,7 @@ export function exhibition({world,renderer},models,store,materials,environment,f
  b.flush()
  const before=reference(scene,models,layout.items)
  const people=visitors(scene,models,layout)
- const view=collectionView(scene,store,{crown:palmCrown})
+ const view=collectionView(scene,store,{crown:palmCrown,flowers:oleander})
  view.set(layout.items)
  const spot=(x,y,z,reach)=>{
    const m=new T.PointLight(0xffc991,0,reach,1.87)
@@ -80,7 +81,7 @@ export function exhibition({world,renderer},models,store,materials,environment,f
      enabled:enhanced||low,baseOnly:low,disabled,night,clock:s.t,vehicle:state.vehicle,
      now:enhanced?performance.now()*.001:undefined,featured:state.id==='coches-lab'?'vehicle':undefined,
      transitions:f.transitions,culling:f.culling,lights:f.lamps,brake:f.brake,blink:f.blink,reverse:f.reverse,
-     breeze:f.wind,trim:f.materials,canopy:enhanced&&f.canopy,stripes:'#b5edee'
+     breeze:f.wind,trim:f.materials,canopy:enhanced&&f.canopy,flowers:enhanced&&f.flowers,stripes:'#b5edee'
    })
    try{
      before.update()

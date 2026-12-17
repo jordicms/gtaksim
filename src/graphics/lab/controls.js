@@ -12,6 +12,7 @@ const flags=[
  ['vehicle','Vehículos de exposición'],['plant','Jardín mediterráneo'],['culling','Descarte fuera de cámara'],
  ['visitors','Paseantes y terraza ocupada'],
  ['canopy','Copa ligera de palmera'],
+ ['flowers','Ramas y flores de adelfa'],
  ['bench','Bancos'],['bin','Papeleras'],['palm','Palmeras'],
  ['pine','Pinos'],['olive','Olivos'],['cypress','Cipreses'],
  ['shrub','Arbustos'],['hedge','Setos'],['grass','Hierba baja'],['wind','Viento en hojas nuevas'],
@@ -221,7 +222,7 @@ export function controls(state,actions){
    const sample=!!(asset||surface||source||state.outdoor)
    const available=new Set(['shadows','materials','reflections'])
    if(state.outdoor)for(const k of ['street','terrace','plant','vehicle','beach','culling','visitors','canopy',
-     'transitions','antiTile','wind','bounce','haze','ao','bloom','natural','lighting'])available.add(k)
+     'flowers','transitions','antiTile','wind','bounce','haze','ao','bloom','natural','lighting'])available.add(k)
    if(asset)available.add(asset.id.split('.')[1])
    if(asset?.vegetation||source?.vegetation)available.add('wind')
    if(vehicle)for(const k of ['lamps','brake','reverse','blink'])available.add(k)
@@ -230,7 +231,7 @@ export function controls(state,actions){
    if(state.id==='plant.grass')available.delete('materials')
    if(surface==='plaster'||surface==='concrete')available.add('antiTile')
    for(const [key] of flags)$(key).parentElement.hidden=sample?!available.has(key):
-     ['street','terrace','plant','vehicle','beach','culling','visitors','canopy','lamps','brake','reverse','blink'].includes(key)
+     ['street','terrace','plant','vehicle','beach','culling','visitors','canopy','flowers','lamps','brake','reverse','blink'].includes(key)
    $('panel').scrollTop=0
    $('assetsInfo').hidden=!!surface
    surfaceTools(surface,actions)

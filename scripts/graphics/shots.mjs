@@ -24,13 +24,14 @@ await session({width:1600,height:900,profile:'alto'},async({select,photo,system}
  for(const [id,scene,values] of [
    ...views.map(([name])=>[name,name]),
    ['noche-lab','paseo-lab',{hour:1340}],['ocaso-lab','duna-lab',{hour:1197}],
-   ['copa-lab','paseo-lab',{reference:'low'}],
+   ['copa-lab','paseo-lab',{canopy:false}],['flor-lab','terraza-lab',{flowers:false}],
    ...(swift?[]:locations.map(([name])=>[name,name]))
  ]){
    if(names.size&&!names.has(id))continue
    const profile=id==='copa-lab'?'eco':'alto'
-   const first=await save(id+'-antes',{profile,scene,mode:'original',values})
-   await save(id+'-despues',{mode:'enhanced'},first)
+   const flag=({ 'copa-lab':'canopy','flor-lab':'flowers' })[id]
+   const first=await save(id+'-antes',{profile,scene,mode:flag?'enhanced':'original',values})
+   await save(id+'-despues',{mode:'enhanced',values:flag?{[flag]:true}:{}},first)
  }
  if(swift)return
  for(const key of Object.keys(prototype)){

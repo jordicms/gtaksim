@@ -11,6 +11,7 @@ import {steeringAngle,vehicleRig} from '../src/graphics/assets/vehicle.js'
 import {collectionView,placement,planDetail} from '../src/graphics/lod/collection.js'
 import {profile} from '../src/graphics/quality/profiles.js'
 import {palmCrown} from '../src/graphics/vegetation/palmLod.js'
+import {oleander,sockets} from '../src/graphics/vegetation/oleander.js'
 
 const source=async url=>({bytes:Uint8Array.from(await readFile('assets/graphics/collection/'+url.split('/').pop())).buffer})
 const memory=request=>modelStore({source:request||source,codecs:{meshopt:MeshoptDecoder}})
@@ -18,6 +19,45 @@ const quality=id=>profile(id,{width:1280,height:720})
 const camera=new T.PerspectiveCamera(54,16/9,.025,400)
 camera.position.set(0,1.3,6)
 const at=m=>new T.Vector3().setFromMatrixPosition(m)
+
+test('La adelfa conserva los 105 centros de flor y comparte una sola máscara en el lote',async()=>{
+ const store=memory(),scene=new T.Scene()
+ const asset=catalog.get('collection.adelfa')
+ const source=await store.acquire(asset.lod[0].url)
+ const original=rigidParts(source.model,asset,asset.node).find(p=>p.name==='foliage')
+ const groups=sockets(original)
+ assert.equal(groups.filter(g=>g.pink).length,105)
+ assert.equal(groups.filter(g=>!g.pink).length,11)
+ let copies=0,drops=0
+ const flowers=p=>oleander(p,()=>{
+   const map=new T.Texture()
+   copies++
+   map.addEventListener('dispose',()=>drops++)
+   return map
+ })
+ const view=collectionView(scene,store,{flowers})
+ view.set([placement('adelfa'),placement('adelfa',2)])
+ const show=flowers=>view.before(camera,720,quality('alto'),{force:'real',flowers})
+ show(false)
+ await view.ready()
+ const base=show(false)
+ assert.equal(base.triangles,12202*2)
+ const after=show(true)
+ assert.equal(after.triangles,5466*2)
+ assert.equal(copies,1)
+ const mesh=view.root.children.find(o=>o.material.name==='oleander-mask')
+ assert.equal(mesh.count,2)
+ assert.equal(mesh.material.map,mesh.customDepthMaterial.map)
+ mesh.geometry.computeBoundingBox()
+ const margin=new T.Box3(new T.Vector3(...asset.bounds.min),new T.Vector3(...asset.bounds.max)).expandByScalar(.06)
+ assert.ok(margin.containsBox(mesh.geometry.boundingBox))
+ assert.equal(show(false).triangles,base.triangles)
+ assert.equal(mesh.visible,false)
+ assert.equal(store.stats().loads,1)
+ view.dispose()
+ assert.equal(drops,1)
+ source.release();store.dispose()
+})
 
 test('La dirección Ackermann, el giro y la suspensión respetan todos los centros de rueda en ambos LOD',async()=>{
  const store=memory()

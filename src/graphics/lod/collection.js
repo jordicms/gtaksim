@@ -88,7 +88,7 @@ export function coverage(item,target,now){
  return item.amount=value+T.MathUtils.clamp(target-value,-step,step)
 }
 
-export function collectionView(parent,store,{crown}={}){
+export function collectionView(parent,store,{crown,flowers}={}){
  const root=new T.Group(),finish=collectionFinish()
  root.name='Benicàssim v2';root.visible=false;parent.add(root)
  const resources=new Map(),paint=new T.Color(),local=new T.Matrix4(),world=new T.Matrix4()
@@ -115,11 +115,14 @@ export function collectionView(parent,store,{crown}={}){
        if(controller.signal.aborted){handle.release();return}
        const parts=rigidParts(handle.model,asset,asset.node)
        if(asset.group==='vehicle')slot.rig=vehicleRig(parts)
-       if(crown&&asset.node==='palmera'&&index===1){
+       const alternative=asset.node==='palmera'&&index===1?crown:
+         asset.node==='adelfa'&&index===0?flowers:null
+       if(alternative){
          const foliage=parts.find(p=>p.material.name==='foliage')
-         if(foliage){
+         const replacement=foliage&&alternative(foliage)
+         if(replacement){
            foliage.cover='source'
-           parts.push({...crown(),cover:'folded'})
+           parts.push({...replacement,cover:'adapted'})
          }
        }
        slot.parts=parts
@@ -135,8 +138,9 @@ export function collectionView(parent,store,{crown}={}){
  function submit(slot,item,mix,options){
    if(!slot?.parts)return
    const high=slot.lod.style==='real'
+   const adapted=slot.asset.node==='palmera'?options.canopy:options.flowers
    for(const part of slot.parts){
-     if(part.cover&&part.cover!==(options.canopy?'folded':'source'))continue
+     if(part.cover&&part.cover!==(adapted?'adapted':'source'))continue
      const m=part.material
      if(!part.batch){
        part.batch=instancePool(root,part,{near:high,shadows:!m.transparent&&item.asset.instancing.shadows,

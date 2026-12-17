@@ -38,10 +38,10 @@ export function collectionFinish(){
      m.envMapIntensity=1.21
      return
    }
-   if(type==='foliage'||type==='frond-mask'){
+   if(type==='foliage'||type==='frond-mask'||type==='oleander-mask'){
      extend(m,'v2-brisa',motion)
      if(depth)extend(depth,'v2-brisa',motion)
-     if(type==='frond-mask')return
+     if(type!=='foliage')return
    }
    extend(m,'v2-'+type+(palm?'-palm-'+units:''),shader=>{
      Object.assign(shader.uniforms,{v2Power:power,v2Settings:settings,v2Stripe:stripe})

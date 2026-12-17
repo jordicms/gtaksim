@@ -121,6 +121,10 @@ El vuelo de la tercera vuelta en Alta autónoma bajó a 44,66 FPS. Se repitió e
 
 Con los modelos de exposición fuera del juego se cotejaron 18 vistas de la edición autónoma con [el original del mapa de partida](docs/graphics/pixels.json). En cada pareja coinciden la pose del jugador, las matrices de cámara y proyección, el tamaño del lienzo, las llamadas y los triángulos. Los 16 fotogramas de suelo son idénticos píxel a píxel. En vuelo cambian 2216 de 921 600 píxeles en Alta, con diferencia máxima de 2 sobre 255 por canal, y 294 de 329 160 en Eco, con máximo de 1. Al [abrir dos veces la propia referencia](docs/graphics/pixels-repeat.json) el vuelo también varía, con 396 píxeles y máximo de 1 en Alta, 2430 y máximo de 2 en Eco. No se presupone determinismo perfecto del vuelo.
 
+## 13 · Adelfas de primer plano
+
+Se sustituyeron las esferas rosas y las masas opacas por grupos de flores y ramillas a partir de los once volúmenes del modelo. Los 105 centros se recuperan por conectividad de la malla semirrealista. Incluidos los tallos v2, la adelfa pasa de 12 202 a 5466 triángulos. Mantiene dos lotes y añade una textura local de 512 × 256 compartida. En el paseo se pueden desactivar por separado esta modificación y la copa de palmera. El inspector de la colección sigue mostrando los derivados sin esas modificaciones.
+
 ## Secuencia de integración
 
 1. Contrastar la referencia de Chrome con los artefactos finales y vigilar altas y bajas en varias vueltas.
