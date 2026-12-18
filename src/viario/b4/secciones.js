@@ -1,0 +1,135 @@
+import {abreBocas} from '../lote.js'
+import {profileA} from '../sections.js'
+
+// Lote B4 · de Castelló a la Corte. Ocho casillas de 180 m: X = −5 a −2
+// con Z = 0 y 1. Datos propios del lote. La maquinaria es la común
+// (../lote.js) y el reparto de cada eje entre lotes se decide por posición
+// en ../lots.js.
+//
+// Metros desde el eje almacenado de cada vía. Izquierda y derecha siguen
+// su sentido almacenado. Son estimaciones sobre PNOA (IGN, vuelo 2024-07,
+// consultado el 18-12-2026) leídas en tiras enderezadas a lo largo del
+// eje, con error de ±0,5 m. No son medidas de campo.
+// Ver docs/fidelidad/viario-b4.
+export const limites=[[-900,-180,0,360]]
+export const sustituidas=new Set()
+export function enB4(x,z){
+ const i=Math.floor(x/180),j=Math.floor(z/180)
+ return (j===0||j===1)&&i>=-5&&i<=-2
+}
+
+// Ejes que llegan de A. Conservan sus medidas al cruzar Z = 0. El tipo
+// pasa a ser el común: los de A llevan reglas ligadas a su propio tramo.
+export const deA=[24011190,24806992,223025593,246433481,23957917,24003378,468909405,169409381]
+const comoA=(id,tipo='b1',origen=id)=>[id,[...profileA(origen).slice(0,3),tipo]]
+// Gran Avinguda y la Corte cambian de identificador dentro del lote sin
+// cambiar de sección: se reutiliza la del tramo de A.
+const GRAN=467794289,CORTE=169409381
+
+// [calzada, trasdós izquierdo, trasdós derecho, tipo]. Cero: sin acera.
+export const perfiles=new Map([
+ // Primera parte · columnas −5 y −4
+ comoA(24011190),
+ comoA(24806992),comoA(223025593),comoA(246433481),
+ // Pasillo oeste del aparcamiento: comparte banda de asfalto con la
+ // calzada oeste, como el pasillo este con la suya. Batería al oeste.
+ [246433480,[3.2,0,7.6,'b1']],
+ // Miquel Peris al norte de la glorieta: dos calzadas de un carril con
+ // dos filas en línea a los lados de la mediana verde
+ [223025596,[4,4.7,8.2,'b1']],
+ [223025594,[4,4.7,7.6,'b1']],
+ comoA(23957917,'b1-eje'),
+ // Romerets: entre tapias, con acera solo al lado de las casas
+ [223025597,[4.6,0,4.6,'b1']],
+ [586081294,[5,0,3.6,'b1']],
+ [586081293,[5,0,0,'b1']],
+ // Ferrocarril: dos carriles con eje pintado. La pista roja queda fuera.
+ [563917383,[6.6,5.6,5.2,'b1-eje']],
+ // Cremaller: un carril y una fila en línea junto a la tapia
+ [24035207,[4.2,4.7,4.2,'b1']],
+ // Farja oeste: calzada de 6 m con coches en línea sin marcar dentro
+ [24018422,[6.2,4.6,0,'b1']],
+ // Segunda parte · columnas −3 y −2
+ // Farja este: un carril y batería bajo los árboles al sur
+ [1154856032,[3.6,7.6,3.2,'b1']],
+ [24018449,[3.4,3.2,3.2,'b1']],
+ // Mas Castell y Josep García: de tapia a tapia
+ [24018474,[5,0,0,'b1']],
+ [24018475,[5,0,0,'b1']],
+ comoA(24003378),
+ comoA(468909405),
+ ...[169409386,169409385,1017310423,467794277,467794271].map(id=>comoA(id,'b1-eje',GRAN)),
+ // Ensanche ante Farja, con carril de giro. Se pinta solo el eje.
+ [467794275,[8,7,6.7,'b1-eje']],
+ [467794274,[8,7,6.7,'b1-eje']],
+ // Remolins: tapia al norte de la calzada, acera estrecha al sur
+ [24019529,[4.8,3.4,0,'b1']],
+ // Gregal: un carril, fila en línea sin marcar y paseo de palmeras
+ [24019527,[3.4,3.2,4.3,'b1']],
+ comoA(CORTE),comoA(169409383,'b1',CORTE),comoA(24842278,'b1',CORTE)
+])
+
+export const acceso=new Set()
+
+// [vía, lado, desde, hasta, ancho, tipo]. La coordenada es X local en las
+// vías transversales y Z en las longitudinales, como en los demás lotes.
+// Las bocas las recorta la maquinaria común. Los pasos de cebra, aquí.
+export const aparcamiento=[
+ // Leopoldo Querol: sigue el cordón oeste de A. Sin plazas ante el
+ // local de la esquina de Tárrega, cuya llegada a pie cae en esa banda.
+ [24011190,1,20,72,1.97],[24011190,1,98,148,1.97],[24011190,1,172,204,1.97],
+ [24011190,1,232,266,1.97],[24011190,1,298,320,1.97],
+ // Miquel Peris sur: las mismas bandas de A hasta el paso de la glorieta
+ [24806992,-1,3,88,2.02],[246433480,1,8,80,4.65,'angle'],
+ [223025593,-1,3,88,2.02],
+ [246433481,1,3,32,4.67,'angle'],[246433481,1,60,88,2.1],
+ // Miquel Peris norte
+ [223025596,-1,126,153,2],[223025596,-1,161,206,2],[223025596,-1,214,228,2],
+ [223025596,1,128,153,4.5,'angle'],[223025596,1,161,206,4.5,'angle'],
+ [223025594,-1,135,228,2],
+ [223025594,1,172,216,2],[223025594,1,128,165,4.5,'angle'],
+ // Mossén Elíes: sigue la batería oeste de A
+ [23957917,-1,6,95,4.58,'across'],
+ [24035207,-1,292,352,2,'unpainted'],
+ [1154856032,-1,-424,-324,4.5,'angle'],
+ // Gran Avinguda: cordones de A, con sus mismas anchuras
+ [169409386,-1,36,70,2.17],[169409386,-1,78,106,2.17],[169409386,1,108,124,2.01],
+ [467794277,-1,154,192,2.17],[467794277,1,154,192,2.01],
+ [467794271,-1,264,344,2.17],[467794271,1,300,357,2.01],
+ // Gregal: sin plazas frente a las dos calles de la plaza, donde gira el tráfico
+ [24019527,1,-440,-376,2,'unpainted'],[24019527,1,-362,-245,2,'unpainted'],[24019527,1,-231,-205,2,'unpainted']
+]
+
+// Gregal: el paseo norte mide unos 6 m entre X ≈ −240 y −350.
+// La calzada este de Miquel Peris y su pasillo forman una sola banda de
+// asfalto: no hay acera entre ambos.
+export const aceras=[[24019527,-1,(r,s)=>s>40&&s<150?8:3.2],[223025593,1,()=>0],[246433481,-1,()=>0],[24806992,1,()=>0],
+ // Leopoldo Querol es más estrecha aquí que en A: las fachadas del este
+ // quedan a 4 m del eje hasta Tárrega y a unos 3 m después.
+ [24011190,-1,(r,s)=>s<22?3.1:s<187?3.9:s<216?2.55:s<265?3.3:s<277?2.4:4.85],
+ [24011190,1,(r,s)=>s<104?4.35:4.85],
+ // Miquel Peris norte: la acera oeste se cierra hacia la glorieta
+ [223025596,1,(r,s)=>s<134?7.1:Math.max(3.2,7.1-(s-134)*.2)],
+ // Fachadas que asoman sobre la sección de A o sobre la común
+ [169409381,-1,(r,s)=>s>146?3.1:3.74],
+ [24003378,1,(r,s)=>s>100&&s<109?3.7:3.86],
+ [467794277,-1,()=>7.4],
+ [1154856032,1,()=>2.9]]
+
+// La Corte: sigue el carril bici rojo de A, al este y a cota de calzada.
+export const carriles=[[169409381,1,2.24],[169409383,1,2.24],[24842278,1,2.24]]
+
+// Pasos mapeados sobre vías con perfil.
+export const pasos=[
+ [24011190,76.5],[24011190,91.6],[24011190,152.8],[24011190,165.7],[24011190,209.4],
+ [24011190,271.4],[24011190,291.9],[24011190,324.1],[24011190,348.5],
+ // El pasillo comparte el nodo de paso con la calzada este
+ [24806992,93.1],[223025593,93.2],
+ // El de Z = 276,6 cae en el extremo del tramo oeste: lo pinta el juego
+ [223025596,157.2],[223025596,210.1],[223025594,277.4],
+ [23957917,100.6],[563917383,346.5],[1154856032,-308.8],
+ [169409386,73.5],[1017310423,145],[467794275,227],
+ [169409381,31.7],[169409381,54.4],[169409381,111.7],[169409381,147.7]
+]
+
+export const bocas=abreBocas(perfiles,enB4)

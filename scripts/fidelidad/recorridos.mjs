@@ -32,7 +32,7 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 const locales=JSON.parse(readFileSync('data/locales.json'))
 linkAirport(map)
 const {viario,parked}=map.street=survey(map)
-const lotes={a:viario,b1:viario.b1,lote:viario.lote,b3:viario.b3,b5:viario.b5},lote=viario[nombre]
+const lotes={a:viario,b1:viario.b1,b2:viario.b2,b3:viario.b3,b4:viario.b4,b5:viario.b5},lote=viario[nombre]
 const eje=id=>map.roads.find(r=>r.id===id)
 const s=simulation(map)
 // Punto del eje almacenado en la coordenada dada (X en las vías
@@ -144,7 +144,14 @@ function walk(){
      else gaps++
    }
  }
- for(const m of lote.marks)for(let d=m.enter-.6;d<=m.leave+.6;d+=.3){
+ // El desembarco se comprueba hasta 0,6 m tras el bordillo, o hasta donde
+ // llega la acera declarada si es más estrecha (Querol junto a Tárrega
+ // tiene 0,8 m entre bordillo y fachada, como en la ortofoto).
+ const fondo=(m,k)=>{
+   const r=lote.runs.get(m.id),out=r&&outer(r,m.s,k)
+   return out?Math.min(.6,Math.max(0,out-edge(r,m.s,k)-.3)):.6
+ }
+ for(const m of lote.marks)for(let d=m.enter-fondo(m,-1);d<=m.leave+fondo(m,1)+1e-9;d+=.3){
    const p=move(m.p,m.a,0,d)
    assert.ok(s.safe(p,.3),'Paso obstruido en '+fp(p))
  }

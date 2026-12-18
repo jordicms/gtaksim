@@ -90,6 +90,8 @@ export function outer(r,s,k){
 export function bike(r,s,k){
  if(k<0&&(r.kind==='high'||r.kind==='low'))return 2.19
  if(r.kind==='corte'&&k>0&&s<59.67)return 2.24
+ // Lotes posteriores: carril bici a cota de calzada (lote.cycles).
+ if(r.cycle&&k===r.cycle.k)return r.cycle.width
  return 0
 }
 

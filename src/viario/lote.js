@@ -60,6 +60,11 @@ export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
 export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  const plan=sections(map,lote)
  if(!plan.runs.size)return
+ // [vía, lado, ancho]: carril bici pintado junto a la calzada, a su cota.
+ for(const [id,k,width] of lote.cycles||[]){
+   const r=plan.runs.get(id)
+   if(r)r.cycle={k,width}
+ }
  Object.assign(plan,curbs(plan,map,setbacks,lote))
  // Ninguna bahía atraviesa una boca. El bordillo vuelve a la calzada
  // a cada lado del encuentro y no se aparca delante de otra calle.
