@@ -12,13 +12,15 @@ B2P={'-7,-2','-7,-1'}  # con sección propia medida; el resto, revisión parcial
 B3={'-5,-2','-4,-2','-3,-2','-2,-2'}
 B5={'-1,-2','0,-2','0,-1','-1,1','0,1'}
 B5P={'-1,-2'}  # con sección propia; -1,1 ya resuelta; el resto, sin viario rodado
+B4={'-5,0','-5,1','-4,0','-4,1','-3,0','-3,1','-2,0','-2,1'}
 def grupo(s):
     if s['lote']=='A':return 'A'
     if s['id'] in B1:return 'B1'
     if s['id'] in B2:return 'B2' if s['id'] in B2P else 'B2p'
     if s['id'] in B3:return 'B3'
     if s['id'] in B5:return 'B5' if s['id'] in B5P else 'B5r' if s['id']=='-1,1' else 'B5n'
-    return 'B+' if s['lote']=='B' else s['lote']
+    if s['id'] in B4:return 'B4'
+    return s['lote']
 ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'A':('#22b573','#7df0b8','Lote A · viario y parcelas'),
  'B1':('#2f8fe6','#9cd0ff','B1 · viario, dos pasadas'),
@@ -28,9 +30,10 @@ ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'B5':('#d94f9a','#ffb3dc','B5 · viario con sección medida'),
  'B5r':('#9a4573','#e0a3c6','B5 · revisado, ya resuelto'),
  'B5n':('#5c3a4c','#b48aa0','B5 · sin viario rodado'),
- 'B+':('#3a3320','#e0a82e','B4 · siguiente'),
- 'C':('#303033','#77777c','Lotes C, D y E · pendientes')}
-ESTADO['D']=ESTADO['E']=ESTADO['C']
+ 'B4':('#e0a82e','#ffe19a','B4 · viario con sección, parcial'),
+ 'C':('#1f3d3a','#4fb8ab','Lote C · pendiente'),
+ 'D':('#3a2f1c','#c79a55','Lote D · pendiente'),
+ 'E':('#303033','#77777c','Lote E · pendiente')}
 S=2;W,H=1440*S,1220*S
 b=math.radians(49);c,s_=math.cos(b),math.sin(b)
 en=lambda x,z:(x*c-z*s_,-x*s_-z*c)
@@ -55,7 +58,7 @@ for r in m['roads']:
     w=3 if r['kind'] in ('trunk','primary','motorway','secondary') else 2 if not r.get('walk') else 1
     g.line([P(*p) for p in r['p']],fill='#4a4a4e' if w>1 else '#343437',width=w*S//2 or 1)
 for t in m['tracks']:g.line([P(*p) for p in t[1]],fill='#5a5a60',width=S)
-HECHAS=('A','B1','B2','B2p','B3','B5','B5r','B5n')
+HECHAS=('A','B1','B2','B2p','B3','B5','B5r','B5n','B4')
 cuenta={}
 for s in sect:
     q=grupo(s);cuenta[q]=cuenta.get(q,0)+1
@@ -92,8 +95,8 @@ d.text((40*S,34*S),'Brisa · Fidelidad de las 167 casillas',font=fuente(30,True)
 d.text((40*S,78*S),f'18 dic 2026 · {hechas} de {len(sect)} casillas con viario revisado · parcelas del lote A integradas · {len(sect)-hechas} pendientes',font=fuente(18),fill='#b9b9be')
 # Leyenda.
 x,y=40*S,H-194*S
-for q in ('A','B1','B2','B2p','B3','B5','B5r','B5n','B+','C'):
-    f,bd,t=ESTADO[q];n=cuenta.get(q,0)+(cuenta.get('D',0)+cuenta.get('E',0) if q=='C' else 0)
+for q in ('A','B1','B2','B2p','B3','B5','B5r','B5n','B4','C','D','E'):
+    f,bd,t=ESTADO[q];n=cuenta.get(q,0)
     d.rounded_rectangle([x,y,x+20*S,y+20*S],4*S,fill=f,outline=bd,width=S)
     d.text((x+30*S,y-1*S),str(n),font=fuente(18,True),fill='#f2f2f2');tx=x+30*S+d.textlength(str(n)+' ',font=fuente(18,True))
     d.text((tx,y-1*S),t,font=fuente(18),fill='#d6d6da');x=tx+d.textlength(t,font=fuente(18))+34*S
@@ -101,7 +104,7 @@ for q in ('A','B1','B2','B2p','B3','B5','B5r','B5n','B+','C'):
 # Evolución.
 y=H-70*S;x=40*S
 d.text((x,y),'Evolución',font=fuente(16,True),fill='#f2f2f2');x+=110*S
-pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B3','B3 · 4','18 dic'),('B5','B5 · 5','18 dic'),('B+','B4 · 8','siguiente'),('C','C · D · E · 127','después'))
+pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B3','B3 · 4','18 dic'),('B5','B5 · 5','18 dic'),('B4','B4 · 8','18 dic'))+tuple((q,f'{q} · {cuenta.get(q,0)}','pendiente') for q in ('C','D','E'))
 for i,(q,t,cuando) in enumerate(pasos):
     f,bd,_=ESTADO[q];tw=d.textlength(t,font=fuente(16,True))
     d.rounded_rectangle([x,y-8*S,x+tw+28*S,y+28*S],18*S,fill=f,outline=bd,width=S)
