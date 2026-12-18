@@ -1,4 +1,4 @@
-import {clamp,collides,dist,yaw,segment} from '../geo.js'
+import {clamp,collides,dist,yaw,segment,move} from '../geo.js'
 import {lotPoint} from './sections.js'
 
 // Each interval is given by the easier coordinate to check on the ortho:
@@ -113,7 +113,7 @@ export function rise(r,s,k){
  return .022+.089*factor
 }
 
-export function curbs({runs},map,setbacks,lot){
+export function curbs({runs,closures},map,setbacks,lot){
  // A later lot brings its own tables and opens its own mouths.
  const mouths=lot?[]:mouthsA,parking=lot?.parking??parkingA,crossings=lot?.crossings??crossingsA
  lot?.mouths(runs,map,edge,outer)
@@ -146,6 +146,9 @@ export function curbs({runs},map,setbacks,lot){
    const signal=id===467794281?'avenue':n===-442.4||n===-471.3?'torre':null
    const mark={id,s,p,a,z:p[1],dual:!map.roads.find(t=>t.id===id).one||!!left,coast:true,
      from:-enter+.72,far:leave+(n===-287.4?.53:.72),enter,leave,signal,viario:true}
+   // La espera queda delante de un cierre medido, nunca dentro.
+   if(closures)for(const [key,k] of [['from',-1],['far',1]])
+     while(mark[key]>1&&closures(...move(p,a,0,k*mark[key]),.42))mark[key]-=.02
    marks.push(mark);r.marks.push(mark);r.cuts.push({s,width:3.26})
    if(end)station.cuts.push({s:station.chain(-153.1),width:3.93})
    if(id===586081313){
@@ -165,7 +168,7 @@ export function curbs({runs},map,setbacks,lot){
  }
  // Only lower the public kerb. Never extend the private threshold or
  // assume that a narrow pedestrian gate is a driveway.
- for(const plot of setbacks?.plots||[]){
+ for(const plot of [...setbacks?.plots||[],...setbacks?.measured||[]]){
    const r=runs.get(plot.road)
    if(!r)continue
    const door=plot.point(plot.gate),{s,offset,d}=r.project(...door)

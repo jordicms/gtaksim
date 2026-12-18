@@ -207,6 +207,22 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r)&&(!actor||!bridge?.different(actor,v)))
  }
  function drivingSpace(q,r,v=s){return clear(q,r)&&(!bridge||bridge.allows(q,r,v))}
+ // Un cierre medido puede quedar más cerca del eje de un carril estrecho
+ // que el cuerpo de un coche. El eje no se mueve: el carril se arrima al
+ // lado libre, sin salir de la calzada. Solo donde el centro no pasa.
+ for(const e of net.edges){
+   if(!e.r.via||runningLane(e,e.from)!==0)continue
+   const a=yaw(e.from.p,e.to.p),limit=e.r.via.w/2-.9
+   const free=d=>{
+     for(let i=0;i<e.l;i+=.42)if(!safe(move(e.from.p,a,i,d),1.02))return false
+     return safe(move(e.from.p,a,e.l,d),1.02)
+   }
+   if(free(0))continue
+   for(let d=.06;d<=limit;d+=.06){
+     const side=free(d)?d:free(-d)?-d:0
+     if(side){e.bias=side;break}
+   }
+ }
  function walkable(p,r=.32){
    const [x,z]=p
    if(pass&&s.foot){

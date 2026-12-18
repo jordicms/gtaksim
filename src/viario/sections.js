@@ -155,7 +155,16 @@ const carPark=new Map([
  [1075174456,[entry,south]],
  [1075174454,[south,lotPoint(-13.78,9.08),lotPoint(-16.38,7.99),lotPoint(-17.48,5.38),
     lotPoint(-17.48,-5.38),lotPoint(-16.38,-7.99),lotPoint(-13.78,-9.08),north]],
- [1075174455,[north,exit]]
+ [1075174455,[north,exit]],
+ // El portón medido de Las Vegas (parcelasA/cocheras.js) cierra el fondo
+ // de José Santa Cruz medio metro antes del nodo almacenado. La vía
+ // acaba donde un coche todavía cabe delante. Los demás nodos no cambian.
+ [24034630,[[-360.136,-140.415],[-362.125,-124.5],[-364.35,-106.7],[-366.575,-88.9],[-368.8,-71.1]]],
+ // Aparcamiento de Consum. El eje almacenado roza la isleta de la boca de
+ // levante y las plazas del fondo. Pasa por el centro de las dos bocas
+ // medidas (parcelasA/pista.js) y entre las filas de plazas.
+ [170565003,[[-370.9,-71.2],[-371.3,-68.8],[-372.1,-65.4],[-372.1,-55],[-370.75,-51],[-370.75,-41.07],
+    [-370.75,-27.2],[-383.6,-27.2],[-383.6,-41.3],[-383.6,-55.4],[-383.6,-69.5],[-383.9,-71.9]]]
 ])
 
 export function sections(map,lot=loteA){

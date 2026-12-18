@@ -11,10 +11,14 @@ import {planB1} from './b1/plan.js'
 import {planB2} from './b2/plan.js'
 import {stalls,tables} from '../shopStands.js'
 import premises from '../../data/locales.json' with {type:'json'}
+import {lotPlan} from '../parcelasA/parcelas.js'
 
 export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  const plan=sections(map)
  if(!plan.runs.size)return
+ // Cierres medidos de las parcelas de A. Donde uno entra en la banda
+ // inferida de acera, la espera del paso y el itinerario peatonal ceden.
+ plan.closures=buildingIndex(lotPlan(map).obstacles)
  Object.assign(plan,curbs(plan,map,setbacks))
  stationIsland(plan,obstacles)
  plan.corners=corners(plan.runs)
@@ -25,7 +29,7 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  fittings(plan,parked,obstacles,reserved,torreon,corte)
  const local=o=>o.p.some(q=>inA(...q))
  const blocked=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,{p:rect(.2,8,12.5,13)}])
- plan.walks=pedestrianLines(plan.runs,torreon,blocked)
+ plan.walks=pedestrianLines(plan.runs,torreon,(x,z,r)=>blocked(x,z,r)||plan.closures(x,z,r),plan.closures)
  // B1 parks last, so every car, seed and obstacle of A stays as it was.
  plan.inside=inA
  plan.b1=planB1(map,setbacks,obstacles,parked)

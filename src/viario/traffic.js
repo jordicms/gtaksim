@@ -52,7 +52,8 @@ export function committedExit(v,choices){
 export function runningLane(e,from,seed=1){
  const r=e.r.via
  if(!r)return
- if(e.r.one||r.w<4)return 0
+ // sim.js arrima el carril cuando un cierre medido estrecha el paso.
+ if(e.r.one||r.w<4)return e.bias?(from===e.from?e.bias:-e.bias):0
  const to=from===e.from?e.to:e.from
  return offset(r,from===e.from,to.p[1],seed<.31)
 }
@@ -117,7 +118,7 @@ export function laneGuide(runs,path){
 
 // People on a one-way street can use either footway. Preserve the same
 // side across changes in parking depth. A street with no footway is shared.
-export function pedestrianLines(runs,torreon,blocked){
+export function pedestrianLines(runs,torreon,blocked,closures){
  const lines=[]
  for(const r of runs.values())for(const k of [-1,1]){
    if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
@@ -137,6 +138,13 @@ export function pedestrianLines(runs,torreon,blocked){
        // Between the plane trees and the municipal pool hedge.
        if(k<0&&r.kind==='high'&&s>136&&s<204)width=5.26
      }else width=r.kind==='alameda'?1.2:d-.49
+     // Un cierre medido puede entrar en la banda inferida. El peatón
+     // se acerca al eje hasta librarlo. En una calle sin acera comparte
+     // la calzada. Si no cabe, el itinerario se corta.
+     if(closures){
+       while(width>.3&&closures(...r.at(s,k*width),.46))width-=.1
+       if(closures(...r.at(s,k*width),.46)){finish();continue}
+     }
      strip.push(r.at(s,k*width))
    }
    finish()

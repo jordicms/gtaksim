@@ -52,7 +52,8 @@ export function streetWalk(plan){
  walk([-463.91,-68.37],[-462.43,-65.38],[-462.2,-60.72])
  const waitAt=route.length
  crossing(467794281,-60)
- walk([-448.02,-60.79],[-447.86,-65.28],[-445.52,-68.52])
+ // El murete medido del jardín de Consum hace esquina en −447,6. Se rodea.
+ walk([-448.02,-60.79],[-448.12,-62],[-447.86,-65.28],[-445.52,-68.52])
  tag('Tramo bajo','El carril bici baja al nivel de la calzada.')
  along(224867485,[-442.4,-416,-383.9,-370.9,-361.3,-328.6,-287.4,-272.9,-189.2,-185.7],-5.72)
  tag('La Corte','Cruzamos la Corte por el paso junto a la parada.')
