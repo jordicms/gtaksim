@@ -1,0 +1,4 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-7,-2",25924254,"Carrer del 25 d'Abril",19334,izquierda,-1263.76,-184.52,-1261.13,-183.92,1.28,no,24.91,0.111
+"-7,-2",25924254,"Carrer del 25 d'Abril",19342,izquierda,-1261.35,-195.01,-1258.72,-194.40,1.28,no,25.21,0.111
+"-7,-2",25924254,"Carrer del 25 d'Abril",19346,izquierda,-1260.64,-198.14,-1258.00,-197.54,1.28,no,25.30,0.111
