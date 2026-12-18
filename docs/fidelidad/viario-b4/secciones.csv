@@ -1,0 +1,33 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23957917,"Carrer de Mossén Elíes",no,141,6.58,6.6,5.87,3.16,b1-eje,A,"izq 46–135 m · 4.58 m · batería",1,3,0,35,18
+24003378,"Carrer Tramuntana",no,111,4.62,4.4,1.57,1.39–1.55,b1,A,"",0,2,0,0,0
+24011190,"Carrer de Leopoldo Querol",sí,362,3.52,4.4,0.64–3.09,2.59–3.09,b1,A,"der 20–72 m · 1.97 m; der 99–149 m · 1.97 m; der 173–205 m · 1.97 m; der 233–267 m · 1.97 m; der 299–322 m · 1.97 m",9,6,0,28,11
+24018422,"Carrer de Farja",sí,243,6.2,4.4,1.50,0,b1,—,"",0,7,0,0,0
+24018449,"Carrer de Farja",sí,80,3.4,4.4,1.50,1.50,b1,—,"",0,2,0,0,0
+24018474,"Carrer del Mas Castell",sí,216,5,4.4,0,0,b1,—,"",0,2,0,0,0
+24018475,"Carrer de Josep García",sí,178,5,4.4,0,0,b1,—,"",0,1,1,0,0
+24019527,"Carrer de Gregal",sí,252,3.4,4.4,1.50–6.30,2.60,b1,—,"der 177–241 m · 2 m; der 45–163 m · 2 m; der 5–31 m · 2 m",0,4,0,33,21
+24019529,"Carrer Remolins",sí,261,4.8,4.4,1.00,0,b1,—,"",0,3,0,0,0
+24035207,"Carrer del Cremaller",sí,101,4.2,4.4,2.60,2.10,b1,—,"izq 12–93 m · 2 m",0,1,0,13,8
+24806992,"Carrer de Miquel Peris i Segarra",sí,107,3.42,4.4,2.65,0,b1,A,"izq 3–88 m · 2.02 m",1,3,0,14,7
+24842278,"Carrer de la Corte",sí,169,3.19,4.4,2.15,3.77,b1,—,"",0,6,0,0,0
+169409381,"Carrer de la Corte",sí,160,3.19,4.4,1.51–2.15,3.77,b1,A+B5,"",4,4,0,0,0
+169409383,"Carrer de la Corte",sí,21,3.19,4.4,2.15,3.77,b1,—,"",0,2,0,0,0
+169409385,"Gran Avinguda Jaume I",no,16,6.6,6.6,4.36,3.41,b1-eje,—,"",0,2,0,0,0
+169409386,"Gran Avinguda Jaume I",no,100,6.6,6.6,4.36,3.41,b1-eje,—,"izq 56–90 m · 2.17 m; izq 20–48 m · 2.17 m; der 9–18 m · 2.01 m",1,4,0,10,8
+223025593,"Carrer de Miquel Peris i Segarra",sí,107,3.42,4.4,2.65,0,b1,A,"izq 19–104 m · 2.02 m",1,3,0,7,2
+223025594,"Carrer de Miquel Peris i Segarra",sí,171,4,4.4,2.70,5.60,b1,—,"izq 63–156 m · 2 m; der 75–119 m · 2 m; der 126–163 m · 4.5 m",1,4,0,34,22
+223025596,"Carrer de Miquel Peris i Segarra",sí,157,4,4.4,2.70,1.20–5.10,b1,—,"izq 6–33 m · 2 m; izq 41–86 m · 2 m; izq 94–109 m · 2 m; der 8–33 m · 4.5 m; der 46–86 m · 4.5 m",2,6,0,27,16
+223025597,"Carrer dels Romerets",sí,69,4.6,4.4,0,2.30,b1,—,"",0,2,0,0,0
+246433480,"Benicàssim",sí,94,3.2,4.4,0,6.00,b1,—,"der 8–80 m · 4.65 m",0,1,0,23,12
+246433481,"Benicàssim",sí,93,3.18,4.4,0,6.79,b1,A,"der 61–90 m · 4.67 m; der 5–33 m · 2.1 m",0,1,0,13,8
+467794271,"Gran Avinguda Jaume I",no,103,6.6,6.6,4.36,3.41,b1-eje,—,"izq 16–95 m · 2.17 m; der 3–54 m · 2.01 m",0,2,0,21,12
+467794274,"Gran Avinguda Jaume I",no,25,8,9.899999999999999,3.00,2.70,b1-eje,—,"",0,4,0,0,0
+467794275,"Gran Avinguda Jaume I",no,37,8,9.899999999999999,3.00,2.70,b1-eje,—,"",1,4,0,0,0
+467794277,"Gran Avinguda Jaume I",no,45,6.6,6.6,4.10,3.41,b1-eje,—,"izq 8–38 m · 2.17 m; der 8–38 m · 2.01 m",0,2,0,10,4
+468909405,"Gran Avinguda Jaume I",no,26,9.9,9.899999999999999,2.29,1.81,b1,A,"",0,2,0,0,0
+563917383,"Avinguda del Ferrocarril",no,39,6.6,6.6,2.30,1.90,b1-eje,—,"",1,1,0,0,0
+586081293,"Carrer dels Romerets",sí,78,5,4.4,0,0,b1,—,"",0,4,0,0,0
+586081294,"Carrer dels Romerets",sí,78,5,4.4,0,1.10,b1,—,"",0,5,0,0,0
+1017310423,"Gran Avinguda Jaume I",no,8,6.6,6.6,4.36,3.41,b1-eje,—,"",1,2,0,0,0
+1154856032,"Carrer de Farja",sí,143,3.6,4.4,5.80,1.10,b1,—,"izq 23–123 m · 4.5 m",1,4,0,32,17

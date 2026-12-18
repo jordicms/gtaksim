@@ -1,0 +1,2 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-2,1",24018475,"Carrer de Josep García",20918,derecha,-284.36,340.66,-284.12,342.54,1.24,no,1.76,0.111
