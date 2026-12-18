@@ -214,8 +214,10 @@ export function sections(map,lot=loteA){
      if(kind==='head')run.apron={centre:p[0],angle:run.angle(0),inner:6.14,outer:7.23,first:2,last:44}
      runs.set(id,run)
    }
-   if(!r.walk)edges.set(id,{...r,w:run?.w??r.w,one:r.one||id===24034632,
-      via:run,local:access.has(id)})
+   // A later lot may leave the traffic on its mapped width and general
+   // lane rules. Its drawn section then changes no driving behaviour.
+   if(!r.walk)edges.set(id,{...r,w:lot.mapped?r.w:run?.w??r.w,one:r.one||id===24034632,
+      via:lot.mapped?undefined:run,local:access.has(id)})
  }
  function road(r,a,b){
    return edges.has(r.id)&&inside((a[0]+b[0])/2,(a[1]+b[1])/2)?edges.get(r.id):r

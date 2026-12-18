@@ -19,12 +19,12 @@ export const perfiles=new Map([
  // Avinguda de la Mediterrània, de norte a sur
  [1553629398,[6.7,0,0,'b1-arcen']],
  [24883037,[6.4,5,4.7,'b1-eje']],
- [586081317,[6.4,0,0,'b1-eje']],
- [97410882,[6.4,0,0,'b1']],
+ [586081317,[6.4,0,0,'b1-arcen']],
+ [97410882,[6.4,0,0,'b1-arcen']],
  // Teresa Tárrega, Vallejo y Muntaner
  [25924247,[4.4,0,8.5,'b1']],
  [25924248,[4.4,7.7,4.7,'b1']],
- [25924252,[7.6,8.6,9.5,'b1-eje']],
+ [25924252,[7.6,8.6,8.8,'b1-eje']],
  [26047381,[4.4,6.8,6.6,'b1']],
  [25924253,[4,4.9,6.6,'b1']],
  [25924254,[3.9,5,6.6,'b1']],
@@ -33,12 +33,11 @@ export const perfiles=new Map([
  [215621391,[3.6,7,4.3,'b1']],
  [32787059,[6.2,0,6.2,'b1-eje']],
  [25924249,[7,7,6.5,'b1']],
- [75746296,[5.6,0,8,'b1']],
- [89216631,[3.4,0,0,'b1']],
- // Font Tallada y la Granja
- [24227139,[5,0,0,'b1']],
- [170245641,[2.8,0,0,'concrete']]
+ [75746296,[5.6,0,0,'b1']]
 ])
+// Montevideo (≈3,4 m) y la Granja de Marinus Rich (≈2,8 m) conservan la
+// sección general. Con su anchura observada dos coches del juego no se
+// cruzan y el tráfico de doble sentido se bloquea. Ver pendientes.
 
 // Cuarter entre la Comba y Muntaner: calle residencial solo para destino.
 export const acceso=new Set([75746296])
@@ -49,17 +48,21 @@ export const aparcamiento=[
  [25924247,1,-1266,-1404,2.9],[25924247,1,-1425,-1497,2.9],
  [25924248,-1,-106,-152,2.3],
  [25924252,-1,-1272,-1383,2.2],[25924252,-1,-1403,-1500,2.2],
- [26047381,-1,-84,-121,2,'unpainted'],[26047381,1,-84,-121,2,'unpainted'],
+ // Cuarter: ensanche oeste sin uso confirmado y carril bici a nivel de
+ // calzada por el este (vía 32789852). Ninguno recibe coches.
+ [26047381,-1,-84,-121,1.8,'existing'],[26047381,1,-82,-135,2.4,'existing'],
  [25924253,1,-136,-226,2.3],
  [25924254,1,-121,-221,2.1],
  // La fila norte de la Comba ya existía en el plano del pueblo.
  [23970425,-1,-1478,-1378,2.06,'existing'],[23970425,-1,-1343,-1262,2.06,'existing'],
- [23970425,1,-1470,-1420,2.1],[23970425,1,-1404,-1378,2.1],
- [23970425,1,-1340,-1316,2.1],[23970425,1,-1298,-1262,2.1],
+ // Frente al colegio la banda sur se dibuja sin coches fijos. El juego
+ // forma ahí la doble fila de la entrada y necesita el bordillo libre.
+ [23970425,1,-1470,-1420,2.1,'existing'],[23970425,1,-1404,-1378,2.1,'existing'],
+ [23970425,1,-1340,-1316,2.1],
  [215621391,-1,-1497,-1362,2.4]
 ]
 
-// Los pasos mapeados. El de la Font Tallada sobre la nave queda como estaba.
+// Los pasos mapeados sobre vías con perfil. Los de la Font Tallada quedan como estaban.
 export const pasos=[
  [23970425,-1488.1],[23970425,-1372.9],[23970425,-1348.2],
  [24883037,-32.9],[24883037,172.6],
@@ -68,8 +71,7 @@ export const pasos=[
  [25924252,-1502.8],[25924252,-1401.2],[25924252,-1380.8],
  [25924253,-230.1],[26047381,-123.9],[26047381,-81.4],
  [75746296,-242.3],[75746296,-146.4],
- [215621391,-1499],[215621391,-1480],[215621391,-1354.6],
- [24227139,-1314.9]
+ [215621391,-1499],[215621391,-1480],[215621391,-1354.6]
 ]
 
 // Abre el bordillo en cada encuentro. La vía pasante se abre entre las
