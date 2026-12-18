@@ -58,7 +58,7 @@ export function network(map,blocked,roadAt){
  }
  for(const r of map.roads)if(!r.walk){
   if(viario&&r.id===24019596)continue
-  const path=viario?.paths.get(r.id)??r.p
+  const path=viario?.paths.get(r.id)??viario?.b1?.paths.get(r.id)??r.p
   for(let i=1;i<path.length;i++){
    const a=path[i-1],b=path[i],l=dist(a,b)
    if(l<.05)continue
@@ -67,7 +67,8 @@ export function network(map,blocked,roadAt){
    for(let j=1;j<=steps;j++){
     const to=node(j===steps?b:a.map((x,k)=>x+(b[k]-x)*j/steps))
     if(r.coastal||inside(from.p,2)&&inside(to.p,2)){
-     const road=viario?.road(r,from.p,to.p)??r
+     const surveyed=viario?.road(r,from.p,to.p)??r
+     const road=surveyed===r?viario?.b1?.road(r,from.p,to.p)??r:surveyed
      const e={from,to,r:road,l:l/steps},key=cell(...from.p)
      if(!grid.has(key))grid.set(key,[])
      grid.get(key).push(e);edges.push(e)
@@ -864,7 +865,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
  Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
- s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...(inland?.viario?.marks||[])].map((mark,i)=>{
+ s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...(inland?.viario?.marks||[]),...(inland?.viario?.b1?.marks||[])].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)
    return {mark,axis:mark.coast?mark.a:0,initialDir,travelled:0,seed:(.127+index*.22)%1,delay:3+(index%7)*(mark.coast?2:5)}

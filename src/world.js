@@ -5,6 +5,7 @@ import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
 import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
+import {marcasB1} from './viario/b1/marcas.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
@@ -206,7 +207,7 @@ export function buildWorld(scene,map,height,props,options={}){
     const kind=town&&(pavedLane(road)?'shared':streetType(road)||(stone?'shared':undefined))
     const entrance=corridor&&road.kind==='service'&&p.some(a=>corridor.distance(...a)<22)
     for(let i=1;i<p.length;i++){
-      const remainder=viario?.overrides.get(road.id)?.[i]
+      const remainder=(viario?.overrides.get(road.id)??viario?.b1?.overrides.get(road.id))?.[i]
       if(remainder===null)continue
       const a=remainder?.[0]??p[i-1],b=remainder?.[1]??p[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
       if(!l)continue
@@ -325,7 +326,7 @@ export function buildWorld(scene,map,height,props,options={}){
     for(let i=-3;i<=3;i++)block(white,a.x+i*cos(a.yaw),.035,a.z+i*sin(a.yaw),.45,.012,3.3,-a.yaw)
   }
   for(const [x,z,a,w]of map.crossings||[]){
-    if(viario?.repainted.has(x+','+z))continue
+    if(viario?.repainted.has(x+','+z)||viario?.b1?.repainted.has(x+','+z))continue
     if(isCoastCrossing(x,z,a)||acrossAvenue(x,z,a)||atCorteZebra(x,z))continue
     const span=Math.min(w,12),n=Math.max(4,Math.floor(span/.91))
     const across=d=>[x+cos(a)*d,z+sin(a)*d]
@@ -352,6 +353,11 @@ export function buildWorld(scene,map,height,props,options={}){
     parkingLines(streetView)
     shoreSurface(streetView)
     localSignals=streetFurniture(streetView)
+    if(viario.b1){
+      const b1View={...streetView,viario:viario.b1}
+      publicSurfaces(b1View)
+      marcasB1(b1View)
+    }
   }
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})

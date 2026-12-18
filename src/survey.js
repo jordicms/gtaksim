@@ -25,6 +25,7 @@ import {cortePlan} from './corte.js'
 import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
 import {viarioPlan} from './viario/plan.js'
+import {enB1} from './viario/b1/secciones.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
 // OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
@@ -170,12 +171,13 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  // gates exist. Model parking and ramps only after that pass, otherwise
  // a parked car can decide whether its own neighbouring fence exists.
  const viario=families?undefined:viarioPlan(map,setbacks,obstacles,parked,torreon,corte)
- const northPavement=(x,z)=>viario?.pavement(x,z)||corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
+ const northPavement=(x,z)=>viario?.pavement(x,z)||viario?.b1?.pavement(x,z)||corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]
    if(z>1100&&z<2840)return coastalYield(terrers.marks,v,pedestrians)
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
    if(viario&&z>-395&&z<33&&v.p[0]>-1115&&v.p[0]<-121)return coastalYield(viario.marks,v,pedestrians)
+   if(viario?.b1&&enB1(...v.p))return coastalYield(viario.b1.marks,v,pedestrians)
    return Infinity
  }
  return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,viario,northPavement,yieldDistance}

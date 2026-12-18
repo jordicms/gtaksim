@@ -8,7 +8,8 @@ import {inA,lotPoint,lotAngle} from './sections.js'
 
 // Protect the prescribed arrivals, entrances and the full pedestrian sweep,
 // including the long crossing across the two carriageways of Peris.
-export function reservations(map,obstacles,plan,fronts){
+export function reservations(map,obstacles,plan,fronts,inside=inA){
+ const inA=inside
  const local=o=>o.p.some(q=>inA(...q))
  // Street and shop arrival pins are *derived* from the obstacle index.
  // Feeding those pins back into the index changes the next bake.

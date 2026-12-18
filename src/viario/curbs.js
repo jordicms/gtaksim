@@ -4,7 +4,7 @@ import {lotPoint} from './sections.js'
 // Each interval is given by the easier coordinate to check on the ortho:
 // local X on transversal ways and local Z on longitudinal ones. Positive
 // sides are right of the way, not necessarily east. Zero opens both.
-const mouths=[
+const mouthsA=[
  [97410879,-1,-268.4,-261.3],[97410879,-1,-255,-251.9],[97410879,1,-328.45,-323.1],
  [23911143,-1,-251.9,-249.2],[23911143,1,-247.7,-233.5],[23911143,-1,-233.7,-226],
  [23911143,1,-138.14,-133.28],[23911143,-1,-115.38,-110.67],[23911143,1,-84.23,-79.27],
@@ -37,7 +37,7 @@ const mouths=[
 
 // The bay itself is continuous. Its end, the lines and any parked car
 // all use the same interval. Keep the end nearest the crossing empty.
-const parking=[
+const parkingA=[
  [97410879,-1,-360,-335.8,2.06,'bus'],[97410879,-1,-328,-291.4,2.06],
  [23911143,-1,-223.66,-140.83,2.08],[23911143,-1,-125.37,-116.98,2.08],
  [23911143,-1,-108.9,-80.19,2.08],[23911143,-1,-71.95,0,2.08],
@@ -60,7 +60,7 @@ const parking=[
 
 // The two halves of Miquel Peris share stripes. Include the parking aisle.
 // The extra OSM node on the Tramuntana bike crossing is not a second zebra.
-const crossings=[
+const crossingsA=[
  [97410879,-332],[97410879,-287.4],[97410879,-257.8],[23958106,-979.3],[23958106,-1070.9],[23977033,-980.2],
  [23911143,-129.1],[23911143,-75.7],
  [766315721,-274.5],[62295049,-170.3],[62295055,-807.7],
@@ -111,7 +111,10 @@ export function rise(r,s,k){
  return .022+.089*factor
 }
 
-export function curbs({runs},map,setbacks){
+export function curbs({runs},map,setbacks,lot){
+ // A later lot brings its own tables and opens its own mouths.
+ const mouths=lot?[]:mouthsA,parking=lot?.parking??parkingA,crossings=lot?.crossings??crossingsA
+ lot?.mouths(runs,map,edge,outer)
  const marks=[],gates=[],repainted=new Set()
  function interval(id,k,a,b){
    const r=runs.get(id)

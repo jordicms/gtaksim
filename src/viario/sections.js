@@ -65,9 +65,12 @@ export function inA(x,z){
  return j===-2&&i===-6||j===-1&&i>=-6&&i<0||j===0&&(i===-1||i===0)
 }
 
+// Later lots (see ./b1) reuse this module with their own tables.
+const loteA={profiles,access,replaced,bounds,inside:inA}
+
 // Clip segments, not vertices. The remainder is still drawn by the game.
 // No way overridden here exits and re-enters A on the same segment.
-function clip(a,b){
+function clip(a,b,bounds){
  for(const [x0,x1,z0,z1] of bounds){
    let lo=0,hi=1
    for(const [v,d,l,h] of [[a[0],b[0]-a[0],x0,x1],[a[1],b[1]-a[1],z0,z1]]){
@@ -81,11 +84,11 @@ function clip(a,b){
 
 // A line may pass directly from one rectangle into the next. Split only
 // at real outer boundaries to avoid a step in the middle of a sector.
-function portion(a,b){
- if(inA(...a)&&inA(...b))return [0,1]
- const span=clip(a,b)
- if(span&&inA(...a))span[0]=0
- if(span&&inA(...b))span[1]=1
+function portion(a,b,{bounds,inside}){
+ if(inside(...a)&&inside(...b))return [0,1]
+ const span=clip(a,b,bounds)
+ if(span&&inside(...a))span[0]=0
+ if(span&&inside(...b))span[1]=1
  return span
 }
 
@@ -147,14 +150,15 @@ const carPark=new Map([
  [1075174455,[north,exit]]
 ])
 
-export function sections(map){
+export function sections(map,lot=loteA){
+ const {profiles,access,replaced,inside}=lot
  const runs=new Map(),edges=new Map(),overrides=new Map(),paths=new Map()
  for(const r of map.roads){
    const {id}=r,spec=profiles.get(id)
    if(!spec&&!access.has(id)&&!replaced.has(id))continue
    const p=[],spans=[],path=[r.p[0]]
    for(let i=1;i<r.p.length;i++){
-     const a=r.p[i-1],b=r.p[i],part=portion(a,b)
+     const a=r.p[i-1],b=r.p[i],part=portion(a,b,lot)
      if(!part){path.push(b);continue}
      const [lo,hi]=part
      const point=u=>u===0?a:u===1?b:a.map((x,j)=>x+(b[j]-x)*u)
@@ -214,7 +218,7 @@ export function sections(map){
       via:run,local:access.has(id)})
  }
  function road(r,a,b){
-   return edges.has(r.id)&&inA((a[0]+b[0])/2,(a[1]+b[1])/2)?edges.get(r.id):r
+   return edges.has(r.id)&&inside((a[0]+b[0])/2,(a[1]+b[1])/2)?edges.get(r.id):r
  }
  return {runs,road,overrides,paths}
 }
