@@ -2,7 +2,8 @@
 // con física), con --trafico (tráfico y peatones observados), con --pie
 // (aceras y pasos a pie) o con --comercios (rutas a los locales del lote).
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
-// limita los trayectos y --conocidos reproduce los fallos anteriores. Los datos de cada lote están en
+// limita los trayectos, --conocidos reproduce los fallos anteriores y
+// --huecos lista con --pie los puntos de acera ocupados. Los datos de cada lote están en
 // scripts/viario-<lote>/recorridos.json: rutas [nombre, [lote, vía, n],
 // [lote, vía, n], velocidad, eje a mano], visitas [vía, n, desvío], origen
 // y mínimo de locales. Común a B3 y siguientes; B1 y B2 tienen el suyo.
@@ -32,7 +33,7 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 const locales=JSON.parse(readFileSync('data/locales.json'))
 linkAirport(map)
 const {viario,parked}=map.street=survey(map)
-const lotes={a:viario,b1:viario.b1,b2:viario.b2,b3:viario.b3,b4:viario.b4,b5:viario.b5},lote=viario[nombre]
+const lotes={a:viario,b1:viario.b1,b2:viario.b2,b3:viario.b3,b4:viario.b4,b5:viario.b5,c1:viario.c1,c2:viario.c2,c3:viario.c3},lote=viario[nombre]
 const eje=id=>map.roads.find(r=>r.id===id)
 const s=simulation(map)
 // Punto del eje almacenado en la coordenada dada (X en las vías
@@ -141,7 +142,7 @@ function walk(){
      if(opening(r,t,k)||out-d<1.2)continue
      const p=r.at(t,k*(d+Math.min(1,(out-d)/2)))
      if(s.walkable(p))metres+=.5
-     else gaps++
+     else{gaps++;if(process.argv.includes('--huecos'))console.log('hueco',r.id,k,t.toFixed(1),fp(p))}
    }
  }
  // El desembarco se comprueba hasta 0,6 m tras el bordillo, o hasta donde

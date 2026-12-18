@@ -19,7 +19,7 @@ for(const g of [...b2.gates].sort((a,b)=>a.id-b.id||a.s-b.s)){
    f(g.width),g.drop?'sí':'no',f(height(...g.p)),f(rise(r,g.s,g.k),3)].join(','))
 }
 writeFileSync(dir+'accesos.csv',rows.join('\n')+'\n')
-const otros=id=>[['A',viario],['B1',viario.b1],['B2',viario.b2],['B3',viario.b3],['B5',viario.b5]].filter(([,l])=>l&&l!==b2&&l.runs.has(id)).map(([n])=>n).join('+')
+const otros=id=>[['A',viario],['B1',viario.b1],['B2',viario.b2],['B3',viario.b3],['B4',viario.b4],['B5',viario.b5],['C1',viario.c1],['C2',viario.c2],['C3',viario.c3]].filter(([,l])=>l&&l!==b2&&l.runs.has(id)).map(([n])=>n).join('+')
 const sec=['via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas']
 for(const r of b2.runs.values()){
  const via=map.roads.find(t=>t.id===r.id)

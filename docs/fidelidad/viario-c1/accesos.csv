@@ -1,0 +1,24 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-3,-3",23911759,"Carrer de Violant de Casalduch",1000,derecha,-430.86,-418.06,-430.48,-421.04,2.80,sí,3.85,0.022
+"-3,-3",23911759,"Carrer de Violant de Casalduch",1002,derecha,-405.26,-415.22,-405.00,-417.88,1.24,no,3.56,0.111
+"-2,-3",23911759,"Carrer de Violant de Casalduch",1023,izquierda,-316.06,-415.66,-316.20,-414.32,3.21,sí,2.75,0.022
+"-2,-3",23911759,"Carrer de Violant de Casalduch",1228,derecha,-249.44,-398.28,-249.11,-401.39,1.24,no,2.15,0.111
+"-4,-3",24000816,"Carrer de Violant de Casalduch",808,izquierda,-670.50,-447.31,-670.68,-444.95,1.24,no,8.89,0.111
+"-4,-3",24000816,"Carrer de Violant de Casalduch",742,izquierda,-605.02,-442.16,-605.13,-440.52,1.28,no,7.18,0.111
+"-4,-3",24000816,"Carrer de Violant de Casalduch",738,izquierda,-591.74,-441.42,-591.87,-439.62,2.80,sí,6.87,0.022
+"-4,-3",24000816,"Carrer de Violant de Casalduch",735,izquierda,-575.61,-440.33,-575.74,-438.52,1.28,no,6.51,0.111
+"-2,-3",24000882,"Carrer de les Agulles",1259,derecha,-245.03,-457.00,-248.04,-457.59,2.80,sí,2.15,0.022
+"-3,-3",24003243,"Carrer d'Oceania",22282,izquierda,-515.20,-370.95,-517.96,-370.73,1.24,no,5.35,0.111
+"-5,-3",24019945,"Carrer de la Carta Pobla",781,izquierda,-746.63,-529.97,-746.85,-528.02,1.24,no,10.55,0.111
+"-4,-3",24019945,"Carrer de la Carta Pobla",793,derecha,-692.25,-517.02,-693.34,-520.54,1.24,no,9.32,0.111
+"-4,-3",24019978,"Carrer de la Carta Pobla",796,derecha,-667.07,-501.62,-665.68,-501.96,2.80,sí,8.69,0.022
+"-4,-3",24019978,"Carrer de la Carta Pobla",799,derecha,-665.81,-496.43,-664.41,-496.77,1.28,no,8.65,0.111
+"-4,-3",24019978,"Carrer de la Carta Pobla",803,derecha,-662.59,-483.09,-661.17,-483.43,2.80,sí,8.56,0.022
+"-2,-3",24034798,"Carrer d'Àfrica",1221,izquierda,-337.50,-400.00,-339.15,-400.10,2.80,sí,2.96,0.022
+"-4,-3",24739059,"Carrer de Terramar",22376,izquierda,-710.41,-420.05,-708.73,-420.16,2.80,sí,10.20,0.022
+"-5,-3",71810138,"Carrer del Clot",22517,derecha,-818.56,-375.10,-823.82,-374.27,1.24,no,14.38,0.111
+"-1,-3",169409381,"Carrer de la Corte",1348,derecha,-131.46,-407.92,-134.88,-408.33,1.24,no,1.12,0.022
+"-1,-3",169409381,"Carrer de la Corte",1335,derecha,-118.80,-506.63,-120.92,-506.88,1.24,no,1.07,0.111
+"-3,-3",467794289,"Gran Avinguda Jaume I",22284,izquierda,-468.50,-396.72,-462.65,-397.13,2.80,sí,4.32,0.022
+"-3,-3",467794293,"Gran Avinguda Jaume I",1083,derecha,-458.03,-498.45,-460.07,-498.37,1.24,no,4.31,0.111
+"-4,-3",563917399,"Carrer de Lleida",22197,izquierda,-659.63,-417.86,-658.02,-417.98,1.28,no,8.57,0.111

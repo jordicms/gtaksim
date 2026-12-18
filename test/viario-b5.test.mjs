@@ -42,7 +42,9 @@ test('B5 ocupa sus cinco casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-150,-270),b)
  assert.equal(lotAt(a,-150,-100),a)
  assert.equal(lotAt(a,-200,-270),a.b3)
- assert.equal(lotAt(a,-150,-400),undefined)
+ // Al norte sigue el lote C1.
+ assert.equal(lotAt(a,-150,-400),a.c1)
+ assert.equal(lotAt(a,-150,-600),a.c2)
 })
 
 test('La Corte, Europa y Las Vegas conservan su sección al cruzar cada límite',()=>{
