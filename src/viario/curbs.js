@@ -1,5 +1,5 @@
 import {clamp,collides,dist,yaw,segment,move} from '../geo.js'
-import {lotPoint} from './sections.js'
+import {lotPoint,inA} from './sections.js'
 
 // Each interval is given by the easier coordinate to check on the ortho:
 // local X on transversal ways and local Z on longitudinal ones. Positive
@@ -98,7 +98,7 @@ export function edge(r,s,k){
  for(const b of r.bays)if(k===b.k&&s>b.lo-.78&&s<b.hi+.78)
    d=Math.max(d,r.w/2+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
  // Narrow the three lanes into two before the parallel parking at Gran.
- if(r.id===467794289)d+=1.65*clamp((31-s)/19,0,1)
+ if(r.id===467794289&&r.kind==='gran')d+=1.65*clamp((31-s)/19,0,1)
  return d
 }
 
@@ -176,6 +176,8 @@ export function curbs({runs,closures},map,setbacks,lot){
    // Between lots, the gate belongs to the stretch that passes in front
    // of it, not to the end of the neighbouring one.
    if(lot&&d>Math.abs(offset)+.03)continue
+   // Una entrada medida al otro lado del límite es del lote vecino.
+   if(!lot&&plot.measured&&!inA(...door))continue
    const k=Math.sign(offset),width=plot.width
    const drop=width>=2.4&&!opening(r,s,k)
    if(drop)r.cuts.push({s,k,width,gate:plot.index})

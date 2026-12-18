@@ -25,8 +25,9 @@ const middle=(p,q)=>p.map((x,j)=>(x+q[j])/2)
 const edges=game.net.edges.filter(e=>enB2(...middle(e.from.p,e.to.p)))
 const route=(start,finish)=>game.net.gps(game.net.snap(finish,true))(start)
 const lots=lotsOf(a)
-// Vías con sección en más de un lote: los cuatro ejes de B1, la Granja y los cinco de A.
-const compartidas=map.roads.filter(r=>lots.filter(l=>l.runs.has(r.id)).length>1)
+// Vías de B2 con sección en más de un lote: los cuatro ejes de B1, la
+// Granja y los cinco de A. Los lotes posteriores comparten otras.
+const compartidas=map.roads.filter(r=>b.runs.has(r.id)&&lots.filter(l=>l.runs.has(r.id)).length>1)
 
 test('B2 ocupa sus seis casillas y no pisa los lotes A ni B1',()=>{
  const keys=['-7,-2','-7,-1','-7,0','-7,1','-6,0','-6,1']
@@ -36,7 +37,7 @@ test('B2 ocupa sus seis casillas y no pisa los lotes A ni B1',()=>{
    assert.ok([enB2(x,z),inA(x,z),enB1(x,z)].filter(Boolean).length<=1)
    assert.equal(enB2(x,z),limites.some(([x0,x1,z0,z1])=>x>=x0&&x<x1&&z>=z0&&z<z1))
  }
- assert.deepEqual(lots,[a,b1,b])
+ assert.deepEqual(lots.slice(0,3),[a,b1,b])
  assert.equal(lotAt(a,-1200,-100),b)
  assert.equal(lotAt(a,-1300,-100),b1)
  assert.equal(lotAt(a,-1000,-100),a)
@@ -161,7 +162,7 @@ test('No se duplican plazas, pasos ni mobiliario entre lotes',()=>{
    assert.ok(dist(s.p,t.p)>1.9,'plaza doble en '+s.p)
  }
  const marcas=lotMarks(a)
- assert.equal(marcas.length,a.marks.length+b1.marks.length+b.marks.length)
+ assert.equal(marcas.length,lots.reduce((n,o)=>n+o.marks.length,0))
  for(const m of marcas)for(const n of marcas)if(m!==n)assert.ok(dist(m.p,n.p)>1,'paso doble en '+m.p)
  for(const c of map.crossings){
    const key=c[0]+','+c[1],n=lots.filter(o=>o.repainted.has(key)).length

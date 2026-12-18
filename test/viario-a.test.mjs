@@ -163,12 +163,14 @@ test('La cara exterior de la acera queda antes del lindero en los portones compa
  const gates=v.gates.filter(g=>g.plot!=null)
  // Catorce jardines deducidos de A pasaron a cierres medidos (parcelasA).
  // Sus veintitrés entradas medidas sustituyen a los catorce portones
- // deducidos; el decimoquinto, en la Corte, sigue como estaba.
+ // deducidos; el decimoquinto, en la Corte, sigue como estaba. Una de
+ // las entradas queda al norte de Z = −180 y su vado es del lote B3.
  const {plots,measured}=map.street.setbacks
  assert.equal(measured.length,23)
- assert.equal(gates.length,24)
- assert.equal(gates.filter(g=>measured.some(t=>t.index===g.plot)).length,23)
- assert.equal(gates.filter(g=>g.drop).length,13)
+ assert.equal(measured.filter(t=>!inA(...t.point(t.gate))).length,1)
+ assert.equal(gates.length,23)
+ assert.equal(gates.filter(g=>measured.some(t=>t.index===g.plot)).length,22)
+ assert.equal(gates.filter(g=>g.drop).length,12)
  assert.ok(gates.every(g=>g.drop===(g.width>=2.4)))
  for(const g of gates){
    const plot=[...plots,...measured].find(o=>o.index===g.plot),r=run(g.id)
