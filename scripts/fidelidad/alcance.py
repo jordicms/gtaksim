@@ -15,7 +15,7 @@ def grupo(s):
     if s['id'] in B2:return 'B2' if s['id'] in B2P else 'B2p'
     return 'B+' if s['lote']=='B' else s['lote']
 ESTADO={ # clave: (relleno, borde, texto de leyenda)
- 'A':('#22b573','#7df0b8','Lote A · viario; parcelas en curso'),
+ 'A':('#22b573','#7df0b8','Lote A · viario y parcelas'),
  'B1':('#2f8fe6','#9cd0ff','B1 · viario, dos pasadas'),
  'B2':('#7b61ff','#c9bcff','B2 · viario con sección medida'),
  'B2p':('#5a4a9e','#a99be0','B2 · viario revisado, parcial'),
@@ -79,7 +79,7 @@ d.text((sx+k*250-22*S,sy-34*S),'500 m',font=fuente(15),fill='#f2f2f2');d.line([s
 # Cabecera.
 hechas=sum(cuenta.get(q,0) for q in('A','B1','B2','B2p'))
 d.text((40*S,34*S),'Brisa · Fidelidad de las 167 casillas',font=fuente(30,True),fill='#f5f5f5')
-d.text((40*S,78*S),f'18 dic 2026 · {hechas} de {len(sect)} casillas con viario revisado · parcelas del lote A en curso, sin fusionar · {len(sect)-hechas} pendientes',font=fuente(18),fill='#b9b9be')
+d.text((40*S,78*S),f'18 dic 2026 · {hechas} de {len(sect)} casillas con viario revisado · parcelas del lote A integradas · {len(sect)-hechas} pendientes',font=fuente(18),fill='#b9b9be')
 # Leyenda.
 x,y=40*S,H-150*S
 for q in ('A','B1','B2','B2p','B+','C'):
