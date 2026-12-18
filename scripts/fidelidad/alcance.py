@@ -1,0 +1,102 @@
+# Mapa del alcance de la fase de fidelidad por casillas de 180 m.
+# Desde la raíz: python3 scripts/fidelidad/alcance.py <sectores.json> [salida.png]
+# El estado de cada lote está en ESTADO, más abajo. Norte arriba.
+import sys,json,math
+from PIL import Image,ImageDraw,ImageFont
+sect=json.load(open(sys.argv[1]))['sectores']
+out=sys.argv[2] if len(sys.argv)>2 else 'docs/fidelidad/alcance.png'
+m=json.load(open('data/benicassim.json'))
+B1={'-9,-2','-9,-1','-9,0','-9,1','-8,-2','-8,-1','-8,0','-8,1'}
+B2={'-7,-2','-7,-1','-7,0','-7,1','-6,0','-6,1'}
+B2P={'-7,-2','-7,-1'}  # con sección propia medida; el resto, revisión parcial
+def grupo(s):
+    if s['lote']=='A':return 'A'
+    if s['id'] in B1:return 'B1'
+    if s['id'] in B2:return 'B2' if s['id'] in B2P else 'B2p'
+    return 'B+' if s['lote']=='B' else s['lote']
+ESTADO={ # clave: (relleno, borde, texto de leyenda)
+ 'A':('#22b573','#7df0b8','Lote A · viario; parcelas en curso'),
+ 'B1':('#2f8fe6','#9cd0ff','B1 · viario, dos pasadas'),
+ 'B2':('#7b61ff','#c9bcff','B2 · viario con sección medida'),
+ 'B2p':('#5a4a9e','#a99be0','B2 · viario revisado, parcial'),
+ 'B+':('#3a3320','#e0a82e','B3–B5 · siguiente'),
+ 'C':('#303033','#77777c','Lotes C, D y E · pendientes')}
+ESTADO['D']=ESTADO['E']=ESTADO['C']
+S=2;W,H=1440*S,1180*S
+b=math.radians(49);c,s_=math.cos(b),math.sin(b)
+en=lambda x,z:(x*c-z*s_,-x*s_-z*c)
+pts=[en(180*(s['x']+i),180*(s['z']+j)) for s in sect for i in (0,1) for j in (0,1)]
+e0,e1=min(p[0] for p in pts)-520,max(p[0] for p in pts)+520
+n0,n1=min(p[1] for p in pts)-330,max(p[1] for p in pts)+330
+mapa=(40*S,150*S,W-40*S,H-170*S)
+k=min((mapa[2]-mapa[0])/(e1-e0),(mapa[3]-mapa[1])/(n1-n0))
+ox=(mapa[0]+mapa[2])/2-k*(e0+e1)/2;oy=(mapa[1]+mapa[3])/2+k*(n0+n1)/2
+P=lambda x,z:(ox+k*en(x,z)[0],oy-k*en(x,z)[1])
+def fuente(t,negra=False):
+    for f in (('/System/Library/Fonts/Supplemental/Arial Bold.ttf' if negra else '/System/Library/Fonts/Supplemental/Arial.ttf'),'/Library/Fonts/Arial.ttf','DejaVuSans.ttf'):
+        try:return ImageFont.truetype(f,t*S)
+        except OSError:pass
+    return ImageFont.load_default()
+im=Image.new('RGB',(W,H),'#161617');d=ImageDraw.Draw(im,'RGBA')
+d.rounded_rectangle(mapa,24*S,fill='#232325')
+capa=Image.new('RGBA',(W,H),(0,0,0,0));g=ImageDraw.Draw(capa)
+# Mar: la costa prolongada hacia X creciente.
+sh=m['shore'];g.polygon([P(*p) for p in sh]+[P(p[0]+9000,p[1]) for p in reversed(sh)],fill='#14283a')
+for r in m['roads']:
+    w=3 if r['kind'] in ('trunk','primary','motorway','secondary') else 2 if not r.get('walk') else 1
+    g.line([P(*p) for p in r['p']],fill='#4a4a4e' if w>1 else '#343437',width=w*S//2 or 1)
+for t in m['tracks']:g.line([P(*p) for p in t[1]],fill='#5a5a60',width=S)
+cuenta={}
+for s in sect:
+    q=grupo(s);cuenta[q]=cuenta.get(q,0)+1
+    f,bd,_=ESTADO[q];x,z=180*s['x'],180*s['z'];i=7
+    poly=[P(x+i,z+i),P(x+180-i,z+i),P(x+180-i,z+180-i),P(x+i,z+180-i)]
+    hecho=q in('A','B1','B2','B2p')
+    g.polygon(poly,fill=f+('e6' if hecho else '99'),outline=bd if hecho else bd+'aa')
+    if hecho:g.line(poly+[poly[0]],fill=bd,width=S)
+# Límites de los lotes hechos, en blanco, para leer el empalme.
+mask=Image.new('L',(W,H),0);ImageDraw.Draw(mask).rounded_rectangle(mapa,24*S,fill=255)
+im.paste(capa,(0,0),Image.composite(capa.split()[3],Image.new('L',(W,H),0),mask))
+d=ImageDraw.Draw(im,'RGBA')
+# Rótulos de lugares.
+usados=[]
+def rotulo(txt,x,z,dx=14,dy=-10):
+    px,py=P(x,z);f=fuente(15,True);tw=d.textlength(txt,font=f);bx=(px+dx*S,py+dy*S-12*S,px+dx*S+tw+16*S,py+dy*S+14*S)
+    if bx[0]<mapa[0] or bx[2]>mapa[2] or bx[1]<mapa[1] or bx[3]>mapa[3]:return
+    if any(not(bx[2]<u[0] or bx[0]>u[2] or bx[3]<u[1] or bx[1]>u[3]) for u in usados):return
+    usados.append(bx);d.line([px,py,bx[0],(bx[1]+bx[3])/2],fill='#ffffffaa',width=S)
+    d.ellipse([px-3*S,py-3*S,px+3*S,py+3*S],fill='#ffffff')
+    d.rounded_rectangle(bx,6*S,fill='#111112ee');d.text((bx[0]+8*S,bx[1]+4*S),txt,font=f,fill='#f2f2f2')
+for txt,x,z,dx,dy in (('Torre de Sant Vicent',0,8,40,30),('Estació',-1500,-60,-150,-95),('Casco · Sant Tomàs',-990,-300,90,-120),
+   ('Ausiàs March',-1190,60,-240,40),('Plaça de les Corts Valencianes',-955,348,-330,70)):
+    rotulo(txt,x,z,dx,dy)
+# Norte y escala.
+nx,ny=mapa[2]-46*S,mapa[1]+34*S
+d.text((nx-6*S,ny-18*S),'N',font=fuente(15,True),fill='#fff');d.polygon([(nx,ny+4*S),(nx-9*S,ny+30*S),(nx,ny+23*S),(nx+9*S,ny+30*S)],fill='#fff')
+sx,sy=mapa[0]+30*S,mapa[3]-40*S
+d.rounded_rectangle([sx-14*S,sy-40*S,sx+k*500+14*S,sy+16*S],8*S,fill='#111112ee')
+d.text((sx+k*250-22*S,sy-34*S),'500 m',font=fuente(15),fill='#f2f2f2');d.line([sx,sy-6*S,sx,sy,sx+k*500,sy,sx+k*500,sy-6*S],fill='#fff',width=S*3//2)
+# Cabecera.
+hechas=sum(cuenta.get(q,0) for q in('A','B1','B2','B2p'))
+d.text((40*S,34*S),'Brisa · Fidelidad de las 167 casillas',font=fuente(30,True),fill='#f5f5f5')
+d.text((40*S,78*S),f'18 dic 2026 · {hechas} de {len(sect)} casillas con viario revisado · parcelas del lote A en curso, sin fusionar · {len(sect)-hechas} pendientes',font=fuente(18),fill='#b9b9be')
+# Leyenda.
+x,y=40*S,H-150*S
+for q in ('A','B1','B2','B2p','B+','C'):
+    f,bd,t=ESTADO[q];n=cuenta.get(q,0)+(cuenta.get('D',0)+cuenta.get('E',0) if q=='C' else 0)
+    d.rounded_rectangle([x,y,x+20*S,y+20*S],4*S,fill=f,outline=bd,width=S)
+    d.text((x+30*S,y-1*S),str(n),font=fuente(18,True),fill='#f2f2f2');tx=x+30*S+d.textlength(str(n)+' ',font=fuente(18,True))
+    d.text((tx,y-1*S),t,font=fuente(18),fill='#d6d6da');x=tx+d.textlength(t,font=fuente(18))+34*S
+    if x>W-420*S:x=40*S;y+=34*S
+# Evolución.
+y=H-70*S;x=40*S
+d.text((x,y),'Evolución',font=fuente(16,True),fill='#f2f2f2');x+=110*S
+pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B+','B3–B5 · 17','siguiente'),('C','C · D · E · 127','después'))
+for i,(q,t,cuando) in enumerate(pasos):
+    f,bd,_=ESTADO[q];tw=d.textlength(t,font=fuente(16,True))
+    d.rounded_rectangle([x,y-8*S,x+tw+28*S,y+28*S],18*S,fill=f,outline=bd,width=S)
+    d.text((x+14*S,y),t,font=fuente(16,True),fill='#fff')
+    d.text((x+6*S,y+34*S),cuando,font=fuente(13),fill='#9a9aa0');x+=tw+28*S
+    if i<len(pasos)-1:d.line([x+8*S,y+10*S,x+34*S,y+10*S],fill='#77777c',width=S);d.polygon([(x+34*S,y+4*S),(x+44*S,y+10*S),(x+34*S,y+16*S)],fill='#77777c');x+=54*S
+im.save(out)
+print(out,im.size,cuenta)
