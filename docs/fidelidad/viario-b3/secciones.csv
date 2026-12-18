@@ -1,0 +1,19 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23920891,"Plaça de l'Estació",sí,20,3.58,4.4,3.83,5.85,b1,A,"",0,2,0,0,0
+23972443,"Carrer de José Asín Osés",sí,293,5.4,4.4,1.30–4.50,1.50,b1,—,"",2,4,1,0,0
+23995891,"Carrer d'Europa",sí,274,5.4,4.4,0,0.70,b1,B5,"",0,5,4,0,0
+24002847,"Carrer de Tirant lo Blanc",sí,84,3,4.4,1.32,3.18,b1,A,"der 0–25 m · 2 m",0,2,0,4,0
+24003241,"Carrer de Francisco Ramón Martí",sí,167,6,4.4,1.60,0.90,b1,—,"",0,2,3,0,0
+24003243,"Carrer d'Oceania",sí,181,3.2,4.4,1.98,2.48,b1,A,"",0,4,4,0,0
+24003245,"Carrer d'Alacant",sí,133,5,4.4,0,0,b1,—,"",0,3,1,0,0
+24003246,"Carrer de Borriana",sí,129,5.9,4.4,1.45,0,b1,—,"",0,4,0,0,0
+24034631,"Carrer de Mossén Escoin",no,60,3.32,4.4,0,0,b1,A,"",0,2,0,0,0
+24034795,"Carrer de Las Vegas",sí,269,4.8,4.4,0,1.00,b1,B5,"",0,5,6,0,0
+24034796,"Carrer d'Amèrica",sí,227,5.2,4.4,0.60,0.80,b1,—,"",0,4,6,0,0
+24034798,"Carrer d'Àfrica",sí,117,4.8,4.4,0,0,b1,—,"",0,3,1,0,0
+69908686,"Plaça de l'Estació",sí,12,3.41,4.4,2.00,2.33,b1,A,"",0,1,1,0,0
+71810138,"Carrer del Clot",sí,166,3.2,4.4,0,5.00,b1,—,"",1,6,0,0,0
+316359130,"Passeig de Pérez Bayer",sí,135,3.2,4.4,0.60–2.80,4.90,b1,—,"izq 2–39 m · 2.2 m; izq 46–69 m · 2.2 m; izq 75–88 m · 2.2 m; izq 98–125 m · 2.2 m",2,4,0,4,2
+317109207,"Carrer de Borriana",no,169,3.9,4.4,1.05,1.45,b1,—,"",1,3,0,0,0
+467794289,"Gran Avinguda Jaume I",no,180,6.6,6.6,4.36,3.41,b1-eje,A,"izq 0–70 m · 2.17 m; izq 82–110 m · 2.17 m; der 0–56 m · 2.01 m; der 82–116 m · 2.01 m",1,3,3,21,14
+1553629397,"Carrer d'Amèrica",sí,69,4.8,4.4,0,0,b1,—,"",0,3,0,0,0
