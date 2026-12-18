@@ -324,10 +324,15 @@ test('Las marcas de cada lote se pintan sin errores, con la batería y las cebra
    const lineas=[]
    const view={viario:lot,map,paint:'paint',strip:(layer,p,q,w,o,y,c)=>{
      assert.ok([...p,...q,w,y].every(Number.isFinite))
-     lineas.push([p,q,w])
+     lineas.push([p,q,w,y])
    }}
    lot.draw(view)
    assert.ok(lineas.length>lot.marks.length*3)
+   // El carril bici de Muntaner se repinta en cada lote solo dentro de su ámbito.
+   const bici=lineas.filter(([,,w,y])=>w===2.2&&y===.128)
+     .filter(([p,q])=>lot.runs.get(25924252).project((p[0]+q[0])/2,(p[1]+q[1])/2).d<9)
+   assert.ok(bici.length>=(lot===b?18:25),bici.length)
+   for(const [p,q] of bici)assert.ok(lot.inside((p[0]+q[0])/2,(p[1]+q[1])/2))
    if(lot!==b)continue
    // Una línea por plaza de batería, de 5 m menos el resguardo.
    const fondo=lineas.filter(([p,q,w])=>w===.1&&Math.abs(dist(p,q)-4.75)<.01)

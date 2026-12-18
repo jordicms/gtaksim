@@ -1,4 +1,5 @@
-import {move} from '../geo.js'
+import {dist,move,yaw} from '../geo.js'
+import {edge,opening} from './curbs.js'
 
 // Marcas comunes de los lotes posteriores al A, con sus mismas cotas y tonos.
 const marfil='#fffdf2'
@@ -38,4 +39,24 @@ export function marcasLote({viario,strip,paint}){
      linea(move(p,a,0,d-.237),move(p,a,0,d+.237),3.12,marfil,.054)
    }
  }
+}
+
+// Carril bici cartografiado que va sobre la acera de una vía con sección.
+// Se repinta encima porque la franja general queda bajo el pavimento
+// elevado. Cada lote pinta solo la parte que cae dentro de su ámbito.
+export function carrilSobreAcera({viario,map,strip,paint},idCarril,idVia,lado,dentro){
+ const bici=map.roads.find(r=>r.id===idCarril),via=viario.runs.get(idVia)
+ if(!bici||!via)return 0
+ let tramos=0
+ for(let i=1;i<bici.p.length;i++){
+   const a=bici.p[i-1],b=bici.p[i],n=Math.ceil(dist(a,b)/3),giro=yaw(a,b)
+   for(let j=0;j<n;j++){
+     const u=move(a,giro,j*dist(a,b)/n),v=move(a,giro,(j+1)*dist(a,b)/n)
+     const m=[(u[0]+v[0])/2,(u[1]+v[1])/2],hit=via.project(...m),d=hit.offset*lado
+     if(!dentro(...m)||d<edge(via,hit.s,lado)||d>(lado<0?via.left:via.right)||opening(via,hit.s,lado))continue
+     strip(paint,u,v,2.2,0,.128,'#b46c56')
+     tramos++
+   }
+ }
+ return tramos
 }
