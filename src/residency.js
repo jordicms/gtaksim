@@ -20,6 +20,8 @@ function drop(mesh){
 }
 
 export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap,shopMap}){
+ // Atlas compartido de carpinterías caladas. Se libera con la residencia.
+ let tiles
  const pool=jobs(source)
  const files=manifest?localFiles(manifest,base):null
  let waiting=0,revision=0
@@ -41,7 +43,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
        if(name==='skin')mat.onBeforeCompile=materials.building
        if(name==='town')mat.onBeforeCompile=materials.town
        if(name==='carpentry'){
-         mat.map=makeTiles()
+         mat.map=tiles??=makeTiles()
          mat.alphaTest=.2
          mat.onBeforeCompile=materials.pierced
        }

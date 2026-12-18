@@ -117,7 +117,7 @@ export const bayerDoors={
  'la-favorita':['favorita',19,0,5.24],
  'mala-pecora':['mala',6.38,0.31,8.52],
  'susana':['susana',19,-3.28,5.83],
- 'homo-panis':['panis',19,0,6.42],
+ 'homo-panis':['panis',19,0,6.6],
  'lerele-tasca':['lerele',19,0,5.773],
  'monxo-s-burger':['monxo',19,0,7.08],
  'beni-sport':['sport',19,0,7.68],

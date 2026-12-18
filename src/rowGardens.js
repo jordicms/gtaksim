@@ -48,18 +48,27 @@ export function rowGardens(map,obstacles=[],families=plans){
 // middle of the street-facing edge. A negative v points into the plot.
 export function frontGardens(map,obstacles=[],families=plans){
  const plots=[],reserved=[],fields=[]
- const homes=porchCatalog(map),ramps=[...lotPlan(map).ramps]
+ const lots=lotPlan(map),homes=porchCatalog(map),ramps=[...lots.ramps],measured=[]
  const roadIds=new Set(map.roads?.map(r=>r.id))
  for(const [style,series] of families.yards||[]){
    if(series.some(([i,stamp,,id])=>!roadIds.has(id)||!map.buildings[i]||edgeMark(map.buildings[i],0)!==stamp))continue
    const shared=series[0][1]
    for(const [order,[index,seed,parcel,road,x1,z1,x2,z2,d,g,span,flags]] of series.entries()){
-     if(measuredYard(index,parcel))continue
      const left=[x1*.01,z1*.01],right=[x2*.01,z2*.01]
      const [x,z]=midpoint(left,right),w=dist(left,right),depth=d*.01
      const dx=(right[0]-left[0])/w,dz=(right[1]-left[1])/w
      const point=(u,v=0)=>[x+dx*u-dz*v,z+dz*u+dx*v]
      const rect=(u,v,width,length)=>[point(u-width/2,v-length),point(u+width/2,v-length),point(u+width/2,v),point(u-width/2,v)]
+     if(measuredYard(index,parcel)){
+       // El cierre medido sustituye al jardín deducido, pero el suelo sigue
+       // siendo jardín privado: conserva su reserva para tabiques y arbolado.
+       reserved.push({p:rect(0,0,w,depth)})
+       // Las entradas medidas sustituyen al portón deducido. El viario
+       // rebaja el bordillo delante de las de coche, como en las demás.
+       const row=lots.rows.find(t=>t.yard===index&&t.plot===parcel)
+       for(const e of row?.entries||[])measured.push({index,parcel,road,measured:row.id,gate:e.u,width:e.w,point:u=>row.point(u)})
+       continue
+     }
      const fence=rect(0,.15,w,.30),plot=rect(0,0,w,depth)
      const gate=g*.01,width=span*.01
      obstacles.push({p:fence,setback:index})
@@ -94,5 +103,5 @@ export function frontGardens(map,obstacles=[],families=plans){
      plots.push(t)
    }
  }
- return {plots,fields,land:ramps.length?courtyardLand(ramps):null,reserved:buildingIndex(reserved)}
+ return {plots,measured,fields,land:ramps.length?courtyardLand(ramps):null,reserved:buildingIndex(reserved)}
 }

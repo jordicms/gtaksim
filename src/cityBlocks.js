@@ -1,4 +1,4 @@
-import {observedFronts} from './parcelasA/frentes.js'
+import {observedFronts,clearBuried} from './parcelasA/frentes.js'
 import {elevations} from './parcelasA/alzados.js'
 import {steppedRows} from './painterRows.js'
 import galleries from '../data/balconadas.json' with {type:'json'}
@@ -31,7 +31,9 @@ export function cityBlocks(map,solid){
  fronts.painters=steppedRows(buildings,surveyed)
  if(raised.signature===planSignature(map.buildings))sideWalls(fronts,buildings,surveyed,raised.rows,true)
  // Append only after the BU indices, shops and family assignments are fixed.
- buildings.push(...observedFronts(map))
+ const observed=observedFronts(map)
+ buildings.push(...observed)
  fronts.elevations=elevations(buildings,fronts.joints)
+ fronts.buried=clearBuried(fronts,observed,fronts.elevations)
  return {buildings,labels,fronts,surveyed}
 }

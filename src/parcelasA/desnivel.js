@@ -129,7 +129,10 @@ function driveLevels(lots,height){
  }
  if(!profiles.length)return
  const x0=Math.min(...profiles.map(p=>p.x-p.depth-p.half)),x1=Math.max(...profiles.map(p=>p.x+p.depth+p.half))
- return (x,z)=>{
+ const z0=Math.min(...profiles.map(p=>p.z-p.depth-p.half)),z1=Math.max(...profiles.map(p=>p.z+p.depth+p.half))
+ // Fuera de este recuadro la calzada es exactamente la de siempre.
+ const near=(x,z,r=12)=>x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r
+ return Object.assign((x,z)=>{
    if(x<x0||x>x1)return
    for(const p of profiles){
      const u=x-p.x,v=z-p.z,d=u*p.dz-v*p.dx
@@ -137,7 +140,7 @@ function driveLevels(lots,height){
      const width=u*p.dx+v*p.dz+p.u-p.at(d)
      if(Math.abs(width)<=p.half)return p.level(d,width)
    }
- }
+ },{near})
 }
 // The car and driver can be on different surfaces after getting out.
 // Feet already use pavement(). Keep the road solver and the terrain
@@ -149,7 +152,10 @@ export function withDrives(s,bridge,lots,road){
  const deck=(x,z)=>down(x,z)??road(x,z)
  return {...bridge,heightFor(v){
    const h=bridge.heightFor(v)
-   return h===road&&(v===s||v===s.car||v?.parked)?deck:h
+   if(h!==road||!(v===s||v===s.car||v?.parked))return h
+   // Lejos de las tres rampas se devuelve la misma función de calzada.
+   const p=v===s?s.car:v.p||v
+   return p&&down.near(p[0],p[1])?deck:h
  }}
 }
 

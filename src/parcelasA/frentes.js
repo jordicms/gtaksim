@@ -13,3 +13,39 @@ export function observedFronts(map){
     raw[20791].p[1]?.join()!=='-1046.6,-162.1')return []
  return candidates
 }
+
+// A side row of openings was deduced when the gap next to it was empty.
+// Once an observed volume fills that gap the windows and balcony would be
+// buried in it. Withdraw the row unless the face already has its own
+// observed elevation, which replaces the deduced openings.
+export function clearBuried(fronts,added,elevations){
+ const cleared=[]
+ const inside=(p,x,z)=>{
+   let hit=false
+   for(let i=0,j=p.length-1;i<p.length;j=i++){
+     const [a,b]=p[i],[c,d]=p[j]
+     if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit
+   }
+   return hit
+ }
+ for(const t of added){
+   const xs=t.p.map(v=>v[0]),zs=t.p.map(v=>v[1])
+   const box=[Math.min(...xs)-1,Math.max(...xs)+1,Math.min(...zs)-1,Math.max(...zs)+1]
+   for(const [b,faces] of fronts){
+     if(!b.p?.some(([x,z])=>x>box[0]-30&&x<box[1]+30&&z>box[2]-30&&z<box[3]+30))continue
+     for(const [j,f] of Object.entries(faces)){
+       if(f.style!=='side'||!f.module||elevations?.get(b)?.[j])continue
+       const a=b.p[j],end=b.p[(+j+1)%b.p.length],len=Math.hypot(end[0]-a[0],end[1]-a[1])
+       const dx=f.side*(end[0]-a[0])/len,dz=f.side*(end[1]-a[1])/len,bays=f.module.bays
+       let buried=false
+       for(let k=0;k<bays&&!buried;k++)for(const shift of [-.32,0,.32]){
+         const u=len*((k+.5+shift)/bays-.5)
+         for(const v of [.03,.117,.2])if(inside(t.p,(a[0]+end[0])*.5+dx*u-dz*v,(a[1]+end[1])*.5+dz*u+dx*v))buried=true
+       }
+       if(buried){delete faces[j];cleared.push([b,+j])}
+     }
+   }
+ }
+ return cleared
+}
+
