@@ -39,13 +39,16 @@ test('B3 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
  assert.ok(lots.includes(b))
  assert.equal(lotAt(a,-600,-270),b)
  assert.equal(lotAt(a,-600,-100),a)
- assert.equal(lotAt(a,-600,-400),undefined)
+ // Al norte sigue el lote C1.
+ assert.equal(lotAt(a,-600,-400),a.c1)
+ assert.equal(lotAt(a,-600,-600),undefined)
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = −180',()=>{
- // Con A. Europa y Las Vegas siguen además en B5: ver su prueba.
+ // Con A. Europa y Las Vegas siguen además en B5, y Àfrica, Clot y
+ // Pérez Bayer en C1: ver sus pruebas.
  assert.deepEqual(compartidas.filter(r=>a.runs.has(r.id)).map(r=>r.id).sort((x,y)=>x-y),[...deA,467794289].sort((x,y)=>x-y))
- assert.deepEqual(compartidas.filter(r=>!a.runs.has(r.id)).map(r=>r.id).sort((x,y)=>x-y),[23995891,24034795])
+ assert.deepEqual(compartidas.filter(r=>!a.runs.has(r.id)).map(r=>r.id).sort((x,y)=>x-y),[23995891,24034795,24034798,71810138,316359130])
  for(const r of compartidas.filter(r=>a.runs.has(r.id))){
    const [w,left,right]=profileA(r.id),u=run(r.id),o=a.runs.get(r.id)
    assert.deepEqual([u.w,u.left,u.right],[w,left,right],r.id)

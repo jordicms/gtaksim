@@ -1,0 +1,103 @@
+import {abreBocas} from '../lote.js'
+import {profileA} from '../sections.js'
+import {perfiles as perfilesB3} from '../b3/secciones.js'
+
+// Lote C1 · franja de Violant de Casalduch. Seis casillas de 180 m:
+// X = −5 a 0 con Z = −3, justo al norte de B3 y B5. Datos propios del
+// lote. La maquinaria es la común (../lote.js).
+//
+// Metros desde el eje almacenado de cada vía. Izquierda y derecha siguen
+// su sentido almacenado. Estimaciones sobre PNOA (IGN, vuelo 2024-07,
+// consultado el 18-12-2026) leídas en tiras enderezadas, ±0,5 m. No son
+// medidas de campo. Ver docs/fidelidad/viario-c1.
+export const limites=[[-900,180,-540,-360]]
+export const sustituidas=new Set()
+export function enC1(x,z){
+ const i=Math.floor(x/180),j=Math.floor(z/180)
+ return j===-3&&i>=-5&&i<=0
+}
+
+// La Corte llega de A por B5 y conserva sus medidas al cruzar Z = −360.
+export const deA=[169409381]
+// Ejes que llegan de B3 y conservan su sección: Clot, Pérez Bayer,
+// Oceania, Àfrica y la Gran Avinguda.
+export const deB3=[71810138,316359130,24003243,24034798,467794289]
+
+// [calzada, trasdós izquierdo, trasdós derecho, tipo]. Cero: sin acera.
+export const perfiles=new Map([
+ [169409381,[...profileA(169409381).slice(0,3),'b1']],
+ ...deB3.map(id=>[id,perfilesB3.get(id)]),
+ // Violant de Casalduch: un carril central entre dos filas en línea.
+ // Unos 8,4 m entre bordillos. Marcas de plaza visibles al oeste de la
+ // Gran Avinguda y casi borradas al este.
+ [24000816,[3.6,6.5,5,'b1']],
+ [23911759,[3.8,5.6,5.4,'b1']],
+ [24883391,[4.4,0,0,'b1']],
+ // Gran Avinguda al norte de Violant: abocinado del cruce y luego dos
+ // carriles con eje pintado y cordón a ambos lados, como en A y B3.
+ [467794296,[9.9,6.5,6.5,'b1']],
+ [467794293,[6.6,7.9,7.5,'b1-eje']],
+ // Bulevares del ensanche norte: un carril, fila en línea a cada lado y
+ // aceras arboladas de unos 4 m.
+ [24000884,[4,8.5,7.7,'b1']],
+ [24000882,[3.8,9,7.5,'b1']],
+ [24002399,[4,8.5,7,'b1']],
+ // Urbanización al oeste: calzada de 5 a 7 m entre tapias con aceras de
+ // un metro escaso. Los coches aparcan dentro de la calzada, sin marcas.
+ [24019945,[7,4.5,4.5,'b1']],
+ [24019978,[5.3,3.5,3.8,'b1']],
+ [24883258,[3.4,0,0,'b1']],
+ [24003244,[3.4,2.7,4.7,'b1']],
+ [297971727,[5,3.4,3.4,'b1']],
+ [563917399,[5,3.3,3.3,'b1']],
+ [24739059,[4.7,3.2,3.2,'b1']]
+])
+
+// Carta Pobla este es un callejón de 3,4 m entre tapias: solo destino.
+export const acceso=new Set([24883258])
+
+// [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
+// transversales y Z en las longitudinales.
+export const aparcamiento=[
+ // La Corte: sigue el cordón este de B5, interrumpido en el paso
+ [169409381,1,-362,-403,2.04],[169409381,1,-413,-538,2.04],
+ // Pérez Bayer: sigue el cordón este de B3
+ [316359130,-1,-488,-420,2.2],[316359130,-1,-409,-362,2.2],
+ // Violant oeste, a ambos lados, interrumpido en los dos pasos
+ [24000816,-1,-826,-670,2.3],[24000816,-1,-658,-487,2.3],
+ [24000816,1,-826,-670,2.3],[24000816,1,-658,-487,2.3],
+ // Violant este, a ambos lados
+ [23911759,-1,-448,-150,2.2,'unpainted'],[23911759,1,-448,-150,2.2,'unpainted'],
+ // Gran Avinguda norte: los cordones de A
+ [467794293,-1,-480,-538,2.17],[467794293,1,-480,-538,2.01],
+ // Font Pollosa, Agulles y Bonet: fila a cada lado
+ [24000884,-1,-538,-439,2.2],[24000884,1,-538,-439,2.2],
+ [24000882,-1,-424,-529,2.1],[24000882,1,-424,-529,2.1],
+ [24002399,-1,-147,-232,2.1],[24002399,1,-147,-232,2.1],
+ // Girona: fila sin marcar junto a la tapia norte
+ [24003244,1,-535,-645,1.9,'unpainted']
+]
+
+// La calzada de la Corte llega 1,5 m más al oeste que el perfil de A,
+// como en B5: bordillo a 3,1 m del eje y tapias a 4,6 m.
+export const ensanches=[[169409381,-1,-540,-360,1.5,4.6]]
+
+// Pérez Bayer: el cordón este da al aparcamiento, sin acera, como en B3.
+export const aceras=[[316359130,-1,0],
+ // Tres edificios asoman a la acera: el trasdós se ciñe a su fachada.
+ [24000816,-1,(r,s)=>s>349&&s<357?4.8:6.5],
+ [24000884,-1,(r,s)=>s>58&&s<66?6.8:8.5],
+ [169409381,1,(r,s)=>(s>30&&s<39)||(s>61&&s<66)?4.9:5.36]]
+
+// Pasos mapeados sobre vías con perfil.
+export const pasos=[
+ [24000816,-834.3],[24000816,-664.2],[24000816,-481],
+ [316359130,-494.5],[316359130,-414.8],
+ [71810138,-361.2],[71810138,-462.6],
+ [169409381,-408.2],[467794289,-415],
+ [24002399,-140.6],[24002399,-238.6],
+ [24000882,-417.6],[24000882,-535.3],
+ [24000884,-432.8]
+]
+
+export const bocas=abreBocas(perfiles,enC1)
