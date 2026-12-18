@@ -1,0 +1,8 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-4,-4",24019955,"Carrer de la Torre d'en Doménec",786,izquierda,-704.00,-548.69,-703.00,-548.93,1.24,no,9.43,0.111
+"-5,-4",37524041,"Carrer de Carles Sarthou Carreres",785,derecha,-749.94,-596.50,-749.36,-601.43,1.24,no,9.72,0.111
+"-5,-4",37524041,"Carrer de Carles Sarthou Carreres",784,derecha,-739.83,-595.60,-739.20,-600.57,1.24,no,9.51,0.111
+"-4,-4",37524041,"Carrer de Carles Sarthou Carreres",586,derecha,-580.88,-596.34,-580.93,-600.80,2.80,sí,6.26,0.022
+"-3,-4",37524041,"Carrer de Carles Sarthou Carreres",633,derecha,-508.88,-596.95,-509.58,-601.90,2.80,sí,5.08,0.022
+"-3,-4",597036558,"Gran Avinguda Jaume I",653,izquierda,-475.95,-570.33,-473.53,-570.42,2.80,sí,4.67,0.022
+"-3,-4",597036558,"Gran Avinguda Jaume I",652,izquierda,-476.33,-580.90,-471.75,-581.07,1.24,no,4.63,0.022

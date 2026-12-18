@@ -1,0 +1,23 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23958842,"Carrer de Carles Sarthou Carreres",sí,330,4.6,4.4,0.90,6.90–8.20,b1,—,"der 16–67 m · 2.3 m; der 86–175 m · 2.3 m; der 181–201 m · 2.3 m; der 214–303 m · 2.3 m",4,8,0,41,22
+23958844,"Carrer de la Font de la Bartola",no,6,6.6,6.6,0,0,b1,—,"",0,3,0,0,0
+23958845,"Carrer de la Font de la Parreta",sí,108,3.8,4.4,6.60,6.60,b1,—,"izq 4–90 m · 2.2 m; der 4–90 m · 2.2 m",1,2,0,27,15
+24000882,"Carrer de les Agulles",sí,112,3.8,4.4,7.10,5.60,b1,C1,"izq 44–97 m · 2.1 m; der 44–97 m · 2.1 m",2,3,0,18,10
+24000883,"Carrer del Castell de Montornés",sí,135,4,4.4,5.50,4.50,b1,—,"izq 15–122 m · 2.2 m; der 15–122 m · 2.2 m",2,2,0,36,19
+24000884,"Carrer de la Font Pollosa",sí,120,4,4.4,6.50,5.70,b1,C1,"izq 16–36 m · 2.2 m; der 16–36 m · 2.2 m; izq 73–89 m · 2.2 m; der 73–89 m · 2.2 m; izq 110–116 m · 2.2 m; der 101–116 m · 2.2 m",2,4,0,13,7
+24000995,"Carrer de l'Ullat Salat",sí,143,4,4.4,6.50,6.50,b1,—,"izq 18–126 m · 2.2 m; der 18–126 m · 2.2 m",2,2,0,36,24
+24002371,"Carrer Almadrava",sí,129,5.2,4.4,0,2.90,b1,—,"",1,2,0,0,0
+24002474,"Carrer de Carles Sarthou Carreres",sí,66,4.2,4.4,3.00,7.40,b1,—,"",1,2,0,0,0
+24002475,"Carrer de Carles Sarthou Carreres",sí,66,4.2,4.4,3.00,7.40,b1,—,"",1,2,0,0,0
+24019904,"Carrer de la Font de Santa Àgueda",sí,92,3.8,4.4,6.60,6.60,b1,—,"izq 18–66 m · 2.2 m; der 18–66 m · 2.2 m",2,2,0,16,12
+24019955,"Carrer de la Torre d'en Doménec",no,71,6.4,4.4,1.00,1.10,b1,—,"",0,2,1,0,0
+24019977,"Carrer de la Mare de Déu de la Balma",no,65,4.8,4.4,0,0,b1,—,"",0,1,0,0,0
+24019998,"Carrer d'Albocàsser",sí,66,4.4,4.4,0,0,b1,—,"",0,1,0,0,0
+37524041,"Carrer de Carles Sarthou Carreres",sí,335,4.6,4.4,0.90,6.70–8.20,b1,—,"der 35–104 m · 2.3 m; der 113–120 m · 2.3 m; der 143–168 m · 2.3 m; der 174–248 m · 2.3 m; der 260–318 m · 2.3 m",4,7,4,32,16
+37524042,"Carrer de la Font de la Parreta",no,6,6.6,6.6,0,0,b1,—,"",0,3,0,0,0
+37524043,"Carrer de la Font de la Bartola",sí,110,3.8,4.4,6.60,6.60,b1,—,"izq 18–83 m · 2.2 m; izq 89–106 m · 2.2 m; der 18–106 m · 2.2 m",1,3,0,28,18
+169409381,"Carrer de la Corte",sí,181,3.19,4.4,3.00,3.77,b1,A+B4+B5+C1,"der 30–176 m · 2.04 m",1,1,0,23,11
+467794307,"Gran Avinguda Jaume I",no,13,9.9,9.899999999999999,2.95,2.55,b1,—,"",0,1,0,0,0
+545878493,"Gran Avinguda Jaume I",no,34,6.6,6.6,4.60,4.20,b1-eje,—,"der 6–25 m · 2.01 m",0,3,0,3,2
+597036557,"Gran Avinguda Jaume I",no,32,6.6,6.6,4.60,4.20,b1-eje,—,"izq 9–24 m · 2.17 m; der 9–24 m · 2.01 m",0,2,0,4,3
+597036558,"Gran Avinguda Jaume I",no,41,6.6,6.6,4.60,4.20,b1-eje,—,"izq 6–36 m · 2.17 m",0,3,2,3,2

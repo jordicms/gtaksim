@@ -76,11 +76,12 @@ export const glorietas=[{c:[-469.3,-611.7],isla:15.2,gorjal:15.2,fuera:22,verde:
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales, en el sentido almacenado.
 export const aparcamiento=[
- // La Corte: sigue el cordón este de C1
- [169409381,1,-556,-715,2.04],
+ // La Corte: sigue el cordón este de C1, libre frente a la boca de
+ // Almadrava
+ [169409381,1,-570,-715,2.04],
  // Carles Sarthou oeste: fila al lado exterior de cada calzada. La acera
  // avanza hasta el carril en cada paso, como en la ortofoto.
- [37524041,1,-790,-701,2.3],[37524041,1,-688,-573,2.3],[37524041,1,-561,-503,2.3],
+ [37524041,1,-786,-701,2.3],[37524041,1,-688,-573,2.3],[37524041,1,-561,-503,2.3],
  [23958842,1,-503,-561,2.3],[23958842,1,-573,-688,2.3],[23958842,1,-701,-790,2.3],
  // Gran Avinguda. Al sur de la glorieta la parada de autobús ocupa el
  // lado este; al norte, un zigzag pintado ocupa el oeste.
@@ -93,7 +94,6 @@ export const aparcamiento=[
  [37524043,-1,-628,-716,2.2],[37524043,1,-628,-716,2.2],
  [23958845,-1,-716,-630,2.2],[23958845,1,-716,-630,2.2],
  [24019904,-1,-684,-732,2.2],[24019904,1,-684,-732,2.2],
- [24019904,-1,-744,-752,2.2],[24019904,1,-744,-752,2.2],
  [24000884,-1,-644,-624,2.2],[24000884,1,-644,-624,2.2],
  [24000884,-1,-587,-571,2.2],[24000884,1,-587,-571,2.2],
  [24000884,-1,-559,-544,2.2],[24000884,1,-559,-544,2.2],
