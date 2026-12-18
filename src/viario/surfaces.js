@@ -91,6 +91,9 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
              paving.quad(g(a,half+.15,.06),g(b,half+.15,.06),g(b,half+.24),g(a,half+.24),'#c4c7c1')
            }
          }else asphalt.quad(g(a,half),g(b,half),g(b,d),g(a,d),kind==='corte'||r.cycle?'#d48574':'#f4f3f0')
+       }else if(d>base+.001&&shared){
+         // En una calle de adoquín los coches aparcan sobre el mismo pavimento.
+         paving.quad(q(a,k*base,floor),q(b,k*base,floor),q(b,k*z,floor),q(a,k*x,floor),color)
        }else if(d>base+.001){
          asphalt.quad(q(a,k*base,.006),q(b,k*base,.006),q(b,k*z,.006),q(a,k*x,.006),
            gran&&r.id===467794289&&m<31?'#ffffff':'#e0dfd9',1,.15,.41)
