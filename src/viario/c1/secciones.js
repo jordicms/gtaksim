@@ -31,7 +31,7 @@ export const perfiles=new Map([
  // Unos 8,4 m entre bordillos. Marcas de plaza visibles al oeste de la
  // Gran Avinguda y casi borradas al este.
  [24000816,[3.6,6.5,5,'b1']],
- [23911759,[3.8,5.6,5.4,'b1']],
+ [23911759,[3.6,5.6,5.4,'b1']],
  [24883391,[4.4,0,0,'b1']],
  // Gran Avinguda al norte de Violant: abocinado del cruce y luego dos
  // carriles con eje pintado y cordón a ambos lados, como en A y B3.
@@ -59,15 +59,17 @@ export const acceso=new Set([24883258])
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales.
 export const aparcamiento=[
- // La Corte: sigue el cordón este de B5, interrumpido en el paso
- [169409381,1,-362,-403,2.04],[169409381,1,-413,-538,2.04],
+ // La Corte: sigue el cordón este de B5. Sin coches frente a la boca de
+ // Violant, donde la ortofoto muestra el hueco, ni en el paso.
+ [169409381,1,-362,-383,2.04],[169409381,1,-413,-538,2.04],
  // Pérez Bayer: sigue el cordón este de B3
  [316359130,-1,-488,-420,2.2],[316359130,-1,-409,-362,2.2],
- // Violant oeste, a ambos lados, interrumpido en los dos pasos
- [24000816,-1,-826,-670,2.3],[24000816,-1,-658,-487,2.3],
- [24000816,1,-826,-670,2.3],[24000816,1,-658,-487,2.3],
+ // Violant oeste, a ambos lados, interrumpido en los dos pasos y libre
+ // en el cruce con Lleida y Carta Pobla, donde gira el tráfico
+ [24000816,-1,-826,-670,2.3],[24000816,-1,-644,-487,2.3],
+ [24000816,1,-826,-670,2.3],[24000816,1,-648,-487,2.3],
  // Violant este, a ambos lados
- [23911759,-1,-448,-150,2.2,'unpainted'],[23911759,1,-448,-150,2.2,'unpainted'],
+ [23911759,-1,-448,-150,2.2,'unpainted'],[23911759,1,-448,-150,2,'unpainted'],
  // Gran Avinguda norte: los cordones de A
  [467794293,-1,-480,-538,2.17],[467794293,1,-480,-538,2.01],
  // Font Pollosa, Agulles y Bonet: fila a cada lado
@@ -87,7 +89,9 @@ export const aceras=[[316359130,-1,0],
  // Tres edificios asoman a la acera: el trasdós se ciñe a su fachada.
  [24000816,-1,(r,s)=>s>349&&s<357?4.8:6.5],
  [24000884,-1,(r,s)=>s>58&&s<66?6.8:8.5],
- [169409381,1,(r,s)=>(s>30&&s<39)||(s>61&&s<66)?4.9:5.36]]
+ [169409381,1,(r,s)=>(s>30&&s<39)||(s>61&&s<66)?4.9:5.36],
+ // Violant este: tres tapias del lado sur quedan a 4,5 m del eje.
+ [23911759,1,(r,s)=>(s>19&&s<37)||(s>47&&s<66)||(s>200&&s<221)?4.5:5.4]]
 
 // Pasos mapeados sobre vías con perfil.
 export const pasos=[

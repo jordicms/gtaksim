@@ -2,7 +2,8 @@
 // con física), con --trafico (tráfico y peatones observados), con --pie
 // (aceras y pasos a pie) o con --comercios (rutas a los locales del lote).
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
-// limita los trayectos y --conocidos reproduce los fallos anteriores. Los datos de cada lote están en
+// limita los trayectos, --conocidos reproduce los fallos anteriores y
+// --huecos lista con --pie los puntos de acera ocupados. Los datos de cada lote están en
 // scripts/viario-<lote>/recorridos.json: rutas [nombre, [lote, vía, n],
 // [lote, vía, n], velocidad, eje a mano], visitas [vía, n, desvío], origen
 // y mínimo de locales. Común a B3 y siguientes; B1 y B2 tienen el suyo.
@@ -141,7 +142,7 @@ function walk(){
      if(opening(r,t,k)||out-d<1.2)continue
      const p=r.at(t,k*(d+Math.min(1,(out-d)/2)))
      if(s.walkable(p))metres+=.5
-     else gaps++
+     else{gaps++;if(process.argv.includes('--huecos'))console.log('hueco',r.id,k,t.toFixed(1),fp(p))}
    }
  }
  // El desembarco se comprueba hasta 0,6 m tras el bordillo, o hasta donde
