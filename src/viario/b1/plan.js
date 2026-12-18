@@ -1,7 +1,8 @@
 import {sections} from '../sections.js'
 import {curbs,footHeight} from '../curbs.js'
 import {reservations,park} from '../parking.js'
-import {perfiles,acceso,sustituidas,limites,enB1,aparcamiento,pasos,bocas} from './secciones.js'
+import {clamp} from '../../geo.js'
+import {perfiles,acceso,sustituidas,limites,enB1,aparcamiento,pasos,bocas,aceras} from './secciones.js'
 
 // El lote B1 es un plan aparte con la misma forma que el de A. Así el
 // plan de A conserva sus tramos, pasos, vados, plazas y recuentos.
@@ -29,6 +30,18 @@ export function planB1(map,setbacks,obstacles,parked){
      for(const [lo,hi] of tramos)partes.push({...bay,lo,hi})
    }
    r.bays=partes
+ }
+ for(const [id,lado,ancho] of aceras){
+   const r=plan.runs.get(id)
+   if(!r)continue
+   const fijo=lado<0?r.left:r.right
+   // Mismo abocinado de 0,78 m que el bordillo de la bahía.
+   r.back=(s,k)=>{
+     if(k!==lado)return k<0?r.left:r.right
+     let d=fijo
+     for(const b of r.bays)if(b.k===k)d=Math.max(d,fijo+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
+     return d
+   }
  }
  plan.corners=[]
  plan.sites=[]

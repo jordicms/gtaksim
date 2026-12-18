@@ -10,7 +10,7 @@ Todas las consultas son del 2026-12-18.
 |---|---|---|---|
 | Datos del proyecto (`data/benicassim.json`, `src/town.js`, `src/streets.js`) | Ejes, sentidos, anchuras cartográficas, edificios, parcelas, puertas | Los del commit `bb83308` | Las anchuras son genéricas (4,4 o 6,6 m) |
 | OpenStreetMap vía Overpass | Sentidos, carriles, límites, pasos de cebra, bolardos, badenes, acceso «destination» | Base de datos a 2026-12-18T07:28:50Z. Última edición de cada elemento en [osm.md](osm.md) | Sin anchuras, aparcamiento, farolas ni arbolado en el ámbito. Etiquetas no verificadas sobre el terreno |
-| Ortofoto PNOA máxima actualidad, WMS del IGN | Bordes de calzada, aceras, bandas de aparcamiento, carril bici, isletas | Descargada el 2026-12-18. **Fecha de vuelo no consultada** | 0,15 m por píxel en la descarga. Sombras y copas tapan bordes. Solo medición, sin uso como textura |
+| Ortofoto PNOA máxima actualidad, WMS del IGN | Bordes de calzada, aceras, bandas de aparcamiento, carril bici, isletas | Descargada el 2026-12-18. **Vuelo 2024-07**, resolución 0,25 m (`GetFeatureInfo` sobre `OI.MosaicElement` en tres puntos del ámbito, consultado el 2026-12-18) | 0,15 m por píxel en la descarga. Sombras y copas tapan bordes. Solo medición, sin uso como textura |
 | Estudio de movilidad de la modificación puntual del PGOU DG-UN/6-2025-82 (agosto de 2025) | Contexto de la parcela Clot | Firmado 2025-09-02 | No describe secciones de estas calles |
 
 Teselas PNOA descargadas (EPSG:4326, capa `OI.OrthoimageCoverage`):
@@ -53,7 +53,6 @@ Correcciones a la primera lectura, hechas al contrastar con los edificios del pr
 
 ## Pendiente o desconocido
 
-- Fecha de vuelo de la ortofoto.
 - Anchuras reales, altura y tipo de bordillo, pavimento de aceras y rebajes: sin fuente. Los vados usan el rebaje y el resalto del lote A.
 - Farolas, árboles, bancos, papeleras, contenedores, señales verticales y paradas: sin inventario. B1 no añade ni mueve mobiliario.
 - Líneas de aparcamiento, sentido de estacionamiento y zonas reservadas (carga, PMR): sin fuente.

@@ -46,4 +46,14 @@ export function marcasB1({viario,map,strip,paint}){
      strip(paint,u,v,2.2,0,.128,'#b46c56')
    }
  }
+ // Cuarter central: banda roja a cota de calzada en el lado oeste, entre
+ // la plataforma clara y Muntaner (PNOA 2024-07). Uso sin confirmar.
+ const cuarter=viario.runs.get(75746296)
+ if(cuarter){
+   const desde=cuarter.chain(-196),hasta=cuarter.chain(-141)
+   for(let s=Math.min(desde,hasta);s<Math.max(desde,hasta);s+=3){
+     const t=Math.min(s+3,Math.max(desde,hasta))
+     strip(paint,cuarter.at(s,1.45),cuarter.at(t,1.45),2.3,0,.04,'#b46c56')
+   }
+ }
 }

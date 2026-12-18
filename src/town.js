@@ -268,6 +268,9 @@ export function townPlan(map,obstacles,parked,height){
        if(kind==='bodolz'&&(p[0]> -1029||p[1]>366))return
        if(!clear(p,gap)||fixtures.some(o=>dist(o.p,p)<Math.max(.94,gap+o.gap)))return
        if(kind==='estacio'&&k<0&&p[1]> -42&&p[1]<11)return
+       // Viario B1: banda de aparcamiento en el lado oeste de Mediterrània.
+       // Sin árboles ni farolas dentro de la banda (PNOA 2024-07).
+       if(kind==='estacio'&&p[0]<pos(t,0)[0]&&(p[1]> -121&&p[1]< -45||p[1]>11&&p[1]<86))return
        // The alternating stone bench is part of the Melchor Zapata forecourt.
        if(kind==='tomas'&&type==='bench'&&dist(p,[-996.33,-20.57])<1.04)return
        fixtures.push({type,p,kind,k,yaw,gap})

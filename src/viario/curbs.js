@@ -77,6 +77,8 @@ export const tiled=r=>r.kind==='shared'||r.kind==='dolors'
 // line steps in by the sports hall. The east walk at the Moll widens
 // between its corners. Do not pave all the way to an inset fence.
 export function outer(r,s,k){
+ // A later lot may keep a constant walk behind a kerb that steps out.
+ if(r.back)return r.back(s,k)
  if(r.kind==='head'){
    const wide=clamp((37-s)/5.5,0,1)
    return k<0?r.left+wide*(.61+.17*clamp((s-8)/18,0,1)):r.right+.735*wide

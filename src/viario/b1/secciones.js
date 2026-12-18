@@ -59,8 +59,16 @@ export const aparcamiento=[
  // forma ahí la doble fila de la entrada y necesita el bordillo libre.
  [23970425,1,-1470,-1420,2.1,'existing'],[23970425,1,-1404,-1378,2.1,'existing'],
  [23970425,1,-1340,-1316,2.1],
- [215621391,-1,-1497,-1362,2.4]
+ [215621391,-1,-1497,-1362,2.4],
+ // Mediterrània: banda oeste con línea discontinua entre la estación y
+ // el cambio de sección del norte (PNOA 2024-07). Se interrumpe ante
+ // el edificio de viajeros, cuya fachada ocupa esa misma línea.
+ [24883037,-1,85,12,2.5],[24883037,-1,-46,-120,2.5]
 ]
+
+// Acera de anchura constante detrás del bordillo, también donde la
+// banda de aparcamiento lo desplaza. [vía, lado, anchura].
+export const aceras=[[24883037,-1,1.8]]
 
 // Los pasos mapeados sobre vías con perfil. Los de la Font Tallada quedan como estaban.
 export const pasos=[
