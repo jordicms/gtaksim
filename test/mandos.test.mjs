@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {move,dist} from '../src/geo.js'
 import {body,dent} from '../src/contact.js'
 import {byId,streetColor,paints} from '../src/vehicles.js'
-import {stick,fromSticks,sprintSpeed} from '../src/motion.js'
+import {stick,pedals,fromSticks,sprintSpeed} from '../src/motion.js'
 import {rides} from '../src/rides.js'
 import {tapSequence,pickAction} from '../src/touch.js'
 import {playerCars} from '../src/roadCars.js'
@@ -48,6 +48,25 @@ test('Palancas con zona central, marcha de precisión y carrera sin ventaja en d
  assert.equal(s.speed,10.5)
  s.tick(1/60,{up:true,pace:3})
  assert.equal(s.speed,3)
+})
+
+test('Al volante el giro no resta acelerador y un toque lateral no hace avanzar',()=>{
+ assert.deepEqual(pedals(.1,.2),{x:0,y:0,value:0})
+ assert.equal(pedals(1,.2).y,0)
+ assert.equal(pedals(1,.2).x,1)
+ const corner=pedals(.9,.85)
+ assert.equal(corner.y,1)
+ assert.ok(corner.x>.8&&corner.x<1)
+ assert.equal(pedals(0,-3).y,-1)
+ assert.ok(pedals(.4,0).x<.4)
+ const diagonal=stick(.9,.85)
+ const driving=fromSticks({},diagonal,null,false,corner)
+ assert.equal(driving.up,1)
+ assert.equal(driving.right,corner.x)
+ assert.equal(driving.stick,undefined)
+ const onFoot=fromSticks({},diagonal,null,true,corner)
+ assert.equal(onFoot.stick,diagonal)
+ assert.ok(onFoot.up<1)
 })
 
 test('Un coche aparcado conserva su color y sus daños y el deportivo queda donde lo dejaste',()=>{

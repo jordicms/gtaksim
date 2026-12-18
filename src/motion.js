@@ -12,6 +12,16 @@ export function stick(x,y){
  const dx=axis(Math.cos(heading)),dy=axis(Math.sin(heading)),scale=value/Math.hypot(dx,dy)
  return {x:dx*scale,y:dy*scale,value}
 }
+// At the wheel each axis works alone, so steering never takes throttle away.
+// A wide vertical dead zone lets the thumb steer without creeping forward.
+export function pedals(x,y){
+ const reach=(n,dead,full)=>{
+   const m=Math.abs(n)
+   return m<=dead?0:Math.sign(n)*Math.min(1,(m-dead)/(full-dead))
+ }
+ const turn=reach(x,.14,1),drive=reach(y,.22,.8)
+ return {x:Math.sign(turn)*Math.abs(turn)**1.3,y:drive,value:Math.max(Math.abs(turn),Math.abs(drive))}
+}
 export const axis=(positive,negative)=>Number(positive||0)-Number(negative||0)
 export function walking(s,keys,dt,indoors=false){
  const walk=indoors?2.72:4,run=indoors?5.8:s.tour?7:sprintSpeed
@@ -29,8 +39,9 @@ export function walking(s,keys,dt,indoors=false){
  s.angle+=s.steer*dt*2.7
  return axis(keys.up,keys.down)*(keys.run?run:keys.pace??walk)
 }
-export function fromSticks(keys,move,looking,walking){
+export function fromSticks(keys,move,looking,walking,wheel){
  const input={...keys}
+ if(!walking&&wheel)move=wheel
  if(move?.value){
    const {x,y}=move
    if(walking)input.stick=move

@@ -10,6 +10,8 @@ export async function verified(bytes,hash){
 export function localFiles(manifest,base,storage,request=fetch){
  const counters={downloads:0,hits:0,misses:0}
  const cache=Promise.resolve().then(()=>(storage??globalThis.caches)?.open('brisa-sectors-v1')).catch(()=>null)
+ // The service worker keeps every sector of the installed game here.
+ const device=storage?null:Promise.resolve().then(()=>globalThis.caches?.open('brisa-zones-v1')).catch(()=>null)
  let writes=Promise.resolve()
  function keep(store,url,bytes){
    if(!store)return
@@ -25,7 +27,7 @@ export function localFiles(manifest,base,storage,request=fetch){
    if(!globalThis.crypto?.subtle)throw Error('Validación local no disponible')
    const url=new URL('zones/'+hash+'.gz',base).href
    const store=await cache
-   const old=await store?.match(url).catch(()=>null)
+   const old=await store?.match(url).catch(()=>null)||await (await device)?.match(url).catch(()=>null)
    let bytes=old?await old.arrayBuffer():null
    if(bytes&&await verified(bytes,hash))counters.hits++
    else{

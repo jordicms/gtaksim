@@ -1,7 +1,7 @@
 // WebGL smoke test for the published game and the offline HTML.
 // BRISA_CAPTURAS saves the repeatable coastal views for visual review.
 import {chromium} from 'playwright-core'
-import {finger} from './palancas.mjs'
+import {finger,press} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -82,7 +82,7 @@ async function check(touch){
  await checkControls()
  if(touch){
    const point=await finger(page,'up')
-   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+   await press(cdp,point)
    await page.waitForFunction(()=>Number(document.querySelector('#km').textContent)>10)
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
  }else{

@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {finger} from './palancas.mjs'
+import {finger,press} from './palancas.mjs'
 
 const shots=process.env.BRISA_CAPTURAS
 if(shots)await mkdir(shots,{recursive:true})
@@ -15,7 +15,7 @@ const errors=[]
 page.on('pageerror',e=>errors.push(String(e)))
 page.on('console',m=>{if(m.type()==='error'||/GL_INVALID|CONTEXT_LOST|WebGL.*ERROR/.test(m.text()))errors.push(m.text().slice(-270))})
 const url=process.env.BRISA_TACTIL_WEB?new URL('index.html',process.env.BRISA_URL||'http://127.0.0.1:5198/'):pathToFileURL('Brisa.html')
-const send=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
+const send=(type,...touchPoints)=>type==='touchStart'?press(cdp,...touchPoints):cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
 const tap=(x,y)=>page.touchscreen.tap(x,y)
 const read=id=>page.textContent('#'+id)
 const is=async(id,value)=>assert.ok((await read(id)).includes(value),id+' · '+await read(id)+' / '+value)

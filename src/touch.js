@@ -1,4 +1,4 @@
-import {stick,fromSticks} from './motion.js'
+import {stick,pedals,fromSticks} from './motion.js'
 import {dist,move} from './geo.js'
 import {atPlane} from './flight.js'
 import {planeStand} from './airfield.js'
@@ -84,21 +84,31 @@ export function touchControls(get,{active,context,look,action,depart}){
  const ends=new Map()
  for(const name of ['move','look']){
    const el=get(name+'Stick'),thumb=el.querySelector('.knob')
-   let cx,cy,r
+   let cx,cy,r,ox,oy
    const finish=hold(el,(e,start)=>{
      if(start){
-       const rect=el.getBoundingClientRect()
-       cx=rect.x+rect.width/2;cy=rect.y+rect.height/2;r=rect.width*.323
+       // The pad is centred under the thumb, so the first contact never
+       // moves the player. Touches beyond the ring keep an outward tilt.
+       const rect=el.getBoundingClientRect(),half=rect.width/2
+       r=Math.min(64,Math.max(40,rect.width*.46))
+       ox=e.clientX-rect.x-half;oy=e.clientY-rect.y-half
+       const far=Math.hypot(ox,oy),limit=half*.55
+       if(far>limit){ox*=limit/far;oy*=limit/far}
+       cx=rect.x+half+ox;cy=rect.y+half+oy
      }
      const dx=e.clientX-cx,dy=cy-e.clientY
      const scale=Math.max(1,Math.hypot(dx,dy)/r)
      const axis=stick(dx/r,dy/r)
      sticks[name]=axis
-     if(name==='move'&&axis.y>.43)depart()
-     thumb.style.transform='translate('+dx/scale+'px,'+(-dy/scale)+'px)'
+     if(name==='move'){
+       sticks.wheel=pedals(dx/r,dy/r)
+       if(axis.y>.43)depart()
+     }
+     thumb.style.transform='translate('+(ox+dx/scale)+'px,'+(oy-dy/scale)+'px)'
    },()=>{
      thumb.style.transform=''
      sticks[name]=null
+     if(name==='move')sticks.wheel=null
    })
    ends.set(el,finish)
  }
@@ -144,10 +154,12 @@ export function touchControls(get,{active,context,look,action,depart}){
  }
  return {
    get looking(){return !!(drag||sticks.look?.value)},
+   // Sideways tilt of the walking stick, used to bring the camera round.
+   get turn(){return sticks.move?.x||0},
    clear,
    input(keys,onFoot){
      if(!pointers.size)return keys
-     return fromSticks({...keys,...buttons},sticks.move,sticks.look,onFoot)
+     return fromSticks({...keys,...buttons},sticks.move,sticks.look,onFoot,sticks.wheel)
    }
  }
 }
