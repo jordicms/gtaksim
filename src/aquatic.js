@@ -78,7 +78,8 @@ export function aquaticPlan(map,obstacles,parked){
  add(playArea,'tree',1.72,-2.372,.451,.451)
  // Do not place cars next to the zebra crossing. Existing parking
  // physics frees the corresponding rectangle as soon as one is taken.
- between('wall',[-765.81,-51.12],[-767.83,-74.79],.185)
+ // The old blind wall is now three sections, including an actual
+ // two-leaf gate. Drawing and collision belong to parcelasA/elies.js.
  for(const j of [0,1,3,5,6]){
    const [x,z]=offset(parking,0,-j*pitch),a=-half-parking[2]+(j===3?Math.PI:0)
    parked.push({p:[x,z],a,v:0,parked:true,elies:true,seed:((j*17+2)%99)/99})

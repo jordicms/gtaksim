@@ -5,6 +5,10 @@ import {roadsideColliders} from './desert.js'
 import {playingFields} from './playingFields.js'
 import {lodgingPlan} from './lodgings.js'
 import {terracedPlots} from './patioRows.js'
+import {shopLevel,supermarket} from './parcelasA/compra.js'
+import {clinicLevel} from './parcelasA/clinica.js'
+import {approachSteps} from './parcelasA/desnivel.js'
+import {lotPlan} from './parcelasA/parcelas.js'
 import {rowGardens,frontGardens} from './rowGardens.js'
 import {railPlan} from './ferrocarril.js'
 import {bayerPlan} from './bayer.js'
@@ -84,7 +88,10 @@ export function survey(map){
  const marks=crossings.map(([id,z])=>({id,z,p:pos(z),a:angle(z)}))
  const promenade=promenadeGround(map,obstacles,parked),coastMarks=coastCrossings(map)
  const inland=inlandPlan(map,obstacles,parked),{terrers}=inland
+ const steps=approachSteps(lotPlan(map),inland.height)
  function pavement([px,z]){
+   const landing=steps?.(px,z)??(inland.plaza&&(clinicLevel(px,z)??shopLevel(px,z)))
+   if(landing)return landing
    if(z>4392&&map.airfield)return map.airfield.pavement([px,z])
    if(z<lo)return inland.northPavement(px,z)
    const arcade=inland.eurosol?.pavement(px,z)
@@ -162,6 +169,7 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  const pinar=pinarPlan(map,obstacles,parked,height)
  const nord=nordPlan(map,obstacles,parked,height)
  const plaza=plazaPlan(map,obstacles,eurosol?.surf,height)
+ if(plaza)supermarket(obstacles,parked)
  const sports=playingFields(map,obstacles)
  const hotels=lodgingPlan(map,obstacles,parked)
  if(map.airfield)parked.push(...map.airfield.parked)

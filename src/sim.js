@@ -38,6 +38,9 @@ import {onAvenue,inlandWalk} from './terrers.js'
 import {visits} from './visits.js'
 import {privatePools} from './privatePools.js'
 import {painterGates} from './painterGates.js'
+import {withDrives} from './parcelasA/desnivel.js'
+import {privateGround} from './parcelasA/porches.js'
+import {lotPlan} from './parcelasA/parcelas.js'
 import {partyWalls} from './partyWalls.js'
 export const {sin,cos,PI}=Math
 export {diff,yaw,move}
@@ -145,7 +148,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...privatePools(map).obstacles,...partyWalls(map).obstacles,...painterGates(map).obstacles,...map.buildings,...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...privatePools(map).obstacles,...partyWalls(map).obstacles,...lotPlan(map).obstacles,...painterGates(map).obstacles,...privateGround(map),...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
  const bayDoor=inland?.rail?garageDoor():null
  const solid=(x,z,r=1.2)=>buildings(x,z,r)||!!bayDoor&&!bayDoor.clear(x,z,r)
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
@@ -191,7 +194,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // level only from one of the two ends of the passage. Keeping the last
  // actual step prevents a trip, rescue or restart carrying the flag.
  const pass=inland?.pass
- bridge=s.bridge=bridgeLevels(s,pass,inland?.height)
+ bridge=s.bridge=withDrives(s,bridgeLevels(s,pass,inland?.height),lotPlan(map),pass?.roadHeight)
  let lowerStep
  Object.defineProperty(s,'underpass',{get:()=>!!s.foot&&s.foot===lowerStep})
  s.physics=freePhysics(s,pass?.roadHeight||inland?.height,notify)

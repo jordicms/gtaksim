@@ -7,6 +7,7 @@ import {survey,inlandPlan} from '../src/survey.js'
 import {lampSites,bayWidth} from '../src/town.js'
 import {retailBlocks} from '../src/shops.js'
 import {streetType,parkingStrip} from '../src/streets.js'
+import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {poolIndex} from '../src/pools.js'
 
 // Bake the walking tour once. The browser only needs the chosen positions.
@@ -85,7 +86,12 @@ export function streetWalks(map){
  const rows=new Map(names.map(name=>[name,{name,faces:0,metres:0,shops:0,signs:[]}]))
  for(const [b,edges] of fronts)for(const [i,f] of Object.entries(edges)){
    const a=b.p[i],end=b.p[(+i+1)%b.p.length],len=dist(a,end)
-   if(f.way==null)continue
+   if(f.way==null){
+     // The hotel door occupies the chamfer (no road ID of its own).
+     // Keep the address of the shop on Leopoldo Querol, 3.
+     if(f.stores?.some(t=>!t.corner&&t.id==='hotel-sunna'))rows.get('Carrer de Leopoldo Querol').shops++
+     continue
+   }
    const road=byId.get(f.way),name=road.name.replace('Carrer de Sant Tomàs','Carrer Sant Tomàs')
    const row=rows.get(name)
    if(!row)throw Error('Falta una placa en '+name)
@@ -94,7 +100,11 @@ export function streetWalks(map){
    if(f.plate==null)continue
    const {t}=platePosition(f,len),u=f.side>0?t:1-t
    const p=a.map((v,k)=>v+u*(end[k]-v))
-   row.signs.push({p,road})
+   // If the plaque is on a recessed house, approach its fence. The
+   // original building is still the carrier, beyond a private garden.
+   const fence=lotPlan(map).rows.find(t=>t.frontage&&map.buildings[t.frontage[0]]===b&&t.frontage[1]===+i)
+   const site=fence&&segment(...p,fence.a,fence.b)
+   row.signs.push({p:site?[site.x,site.z]:p,road})
  }
  return [...rows.values()].map(({name,faces,metres,shops,signs})=>{
    const spots=signs.map(sign=>viewpoint(s,sign,paths)).filter(Boolean)

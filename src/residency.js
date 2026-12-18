@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {makeTiles} from './parcelasA/azulejos.js'
 import {Batch,box} from './art.js'
 import {recipe,STRIDE} from './blocks.js'
 import {distantFronts} from './horizon.js'
@@ -39,6 +40,11 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
        else if(name==='tops'&&materials.coating)mat.onBeforeCompile=materials.coating
        if(name==='skin')mat.onBeforeCompile=materials.building
        if(name==='town')mat.onBeforeCompile=materials.town
+       if(name==='carpentry'){
+         mat.map=makeTiles()
+         mat.alphaTest=.2
+         mat.onBeforeCompile=materials.pierced
+       }
        if(name==='shops')mat.onBeforeCompile=materials.retail
        const m=new T.Mesh(attributes(data),mat)
        m.castShadow=!far;m.receiveShadow=!far
@@ -96,5 +102,5 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
    for(const s of states)if(s.lod>=0)lod[s.lod]++
    return {...pool.counters,...files?.counters,waiting,pending:pool.pending(),lod,revision}
  }
- return {sector,stats,dispose:pool.dispose}
+ return {sector,stats,dispose(){pool.dispose();tiles?.dispose()}}
 }

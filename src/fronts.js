@@ -171,6 +171,7 @@ export function cladding(surface,front,a,b,bottom,top,plinth,retail){
    }
  }
  for(let floor=0;floor<levels;floor++){
+   if(front.elevation&&(floor||front.elevation.ground))continue
    const y=bottom+floor*(top-bottom)/levels,h=bottom+(floor+1)*(top-bottom)/levels
    // A projecting oriel and the repeating window strips use the same
    // artwork at street level and in the distant representation.
@@ -304,6 +305,10 @@ export function joinery(writer,front,a,b,base,h){
  const dx=(b[0]-a[0])/length*side,dz=(b[1]-a[1])/length*side
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5,rot=-Math.atan2(dz,dx)
  const slab=(c,u,y,v,w,t,d,tilt=0,roll=0,turn=0)=>writer.block(c,mx+dx*u-dz*v,base+y,mz+dz*u+dx*v,w,t,d,rot+turn,tilt,roll)
+ if(front.elevation){
+   if(front.stores)shopTrim(front,slab,length,base,h/levels)
+   return
+ }
  if(front.galleryCount)return
  if(front.shutters)return garageTrim(slab,front,length,base,h/levels,bays)
  if(front.module?.type==='screens')return screenTrim(slab,front,length,h)

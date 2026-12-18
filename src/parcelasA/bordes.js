@@ -1,0 +1,158 @@
+import {ball,tube} from '../art.js'
+import {random} from '../geo.js'
+
+// Extra profiles appearing on Torre Sant Vicent. These helpers get the
+// same horizontal / vertical frame and the same heights as the collider.
+// Traditional iron crest with a separate leaf on each side of the ridge.
+export function pointed(gate,{at,grade,face,block}){
+ const {u,w,h,peak,c,recess:d=0}=gate
+ const y=grade(u,d)+h,m=Math.ceil(w/.134)*2
+ const k=t=>y+peak*(1-2*Math.abs(t-.5))
+ const x=t=>u+w*(t-.5)
+ for(let j=0;j<m;j++){
+   const l=j/m,r=(j+1)/m
+   const p=(t,h)=>at(x(t),h,d+.026)
+   face(j%2?'#484753':'#555462',null,p(l,y-.01),p(r,y-.01),p(r,k(r)),p(l,k(l)))
+   const q=(t,v)=>at(x(t),k(t)+v,d-.014)
+   face(c,null,q(l,0),q(r,0),q(r,.033),q(l,.033))
+   if(j%2===0)block('#2f2c30',x(l),y+(k(l)-y)*.5,d-.01,.024,k(l)-y+.023,.037,true)
+ }
+ block(c,u,y+peak*.474,d-.012,.067,peak*1.081,.04)
+ block(c,u,y-.173,d-.028,w,.038,.046)
+ for(let j=0;j<=16;j++)block(c,x(j/16),y-.621,d-.028,.026,1.161,.049,true)
+ // Cast ornaments in the top register. A stem with a small diamond
+ // is readable as a forging, even when the solid backing is in shade.
+ for(let j=1;j<16;j+=2){
+   const a=x(j/16)
+   for(const s of [-1,1])block(c,a+s*.04,y-.087,d-.043,.104,.021,.029,true,-s*.745)
+   block(c,a,y-.861,d-.047,.079,.079,.045,true,Math.PI/4)
+ }
+}
+
+export function pierPot({trim,b,foliage},at,u,y,w){
+ const clay='#bc7051',soil='#5e4330',z=w*.51
+ for(const [h,r,t,c]of [[.046,.189,.087,clay],[.124,.126,.069,'#9b5031'],[.184,.244,.092,clay],[.26,.287,.087,clay],[.325,.332,.062,clay],[.361,.298,.012,soil]]){
+   b.add(tube,c,...at(u,y+h,z),r,t,r)
+ }
+ for(let k=0;k<14;k++){
+   const a=k*Math.PI/7,h=.392+.049*Math.cos(k*11)
+   trim.add(ball,'#d89165',...at(u+.265*Math.sin(a),y+.24,z+.265*Math.cos(a)),.043,.089,.043)
+   foliage.add(ball,k%3?'#5c793b':'#819b4e',...at(u+.226*Math.cos(a),y+h,z+.22*Math.sin(a)),.131,.134,.112)
+ }
+}
+
+// Uneven crowns, a visible chain-link fence and occasional gaps. The
+// crowns use a few sloping quads and a shared cutout for the outer tips.
+// High and Eco keep their silhouette without a separate draw per tree.
+function conifers(row,{at,grade,face}){
+ for(const [l,r,z,h,radius=.64,gaps=[]]of row.conifers||[]){
+   const rng=random(Math.abs(Math.floor(row.a[0]*137+row.a[1]*59+l*177)))
+   const count=Math.ceil((r-l)/(radius*1.195))
+   for(let j=0;j<count;j++){
+     const x=l+(r-l)*(j+.5)/count
+     if(gaps.some(([a,b])=>x>=a&&x<b))continue
+     const d=z+.143+(rng()-.5)*.178,root=grade(x)+row.wall[0]-.029+rng()*.118
+     const total=h+grade(x)-root+.437*(rng()-.51)
+     const w=radius*(.85+rng()*.152)
+     const tint=['#c9d8bb','#fff3df','#dfe9cc','#fff8e9'][Math.floor(rng()*4)]
+     const n=7
+     const lobes=Array.from({length:n},()=>.124*rng())
+     function p(k,i){
+       const a=Math.PI*2*k/n
+       const rad=w*[.514,1,.873,.431][i]
+       const u=x+rad*Math.sin(a),v=d+rad*Math.cos(a)
+       return at(u,root+total*([0,.195,.586,.795][i]+(i>1?lobes[k%n]*(i===3?1:.42):0)),v)
+     }
+     for(let k=0;k<n;k++){
+       for(let i=0;i<3;i++)face(tint,'cipres',p(k,i),p(k+1,i),p(k+1,i+1),p(k,i+1))
+       const tip=at(x,root+total*.894,d)
+       face(tint,'cipres',p(k,3),p(k+1,3),tip,tip)
+     }
+     for(let k=0;k<23;k++){
+       const tier=k<8?0:k<16?1:2
+       const theta=(k+rng()*.53)*Math.PI*2/[8,8,7][tier]
+       const rad=w*[.762,.873,.553][tier]
+       const a=Math.sin(theta),b=Math.cos(theta)
+       const u=x+rad*a,v=d+rad*b
+       const beta=theta+.921*(rng()-.5)
+       const dx=Math.cos(beta),dz=-Math.sin(beta)
+       const y=root+total*([.052,.216,.511][tier]+(rng()-.5)*.11)
+       const h=total*([.482,.55,.473][tier]+.237*rng())
+       const width=w*(rng()*.23+.457)
+       const tilt=[.167,.102,-.113][tier],side=rng()*.193
+       const q=(s,m)=>at(u+s*dx*width+m*(tilt*a+side*dx),y+m*h,v+s*dz*width+m*(tilt*b+side*dz))
+       if(!tier)face(tint,'brotes',q(1,1),q(-1,1),q(-1,0),q(1,0))
+       else face(tint,'brotes',q(-1,0),q(1,0),q(1,1),q(-1,1))
+     }
+   }
+ }
+}
+export function localEdge(row,painter){
+ const {at,grade,face,solid,block,plane}=painter
+ const {wall:[high,depth]}=row
+ if(row.conifers)conifers(row,painter)
+ // The soldier course caps the limestone. It follows the private
+ // plinth past the change of grade on either side of the door.
+ for(const [l,r,y]of row.soldier||[]){
+   const n=Math.max(1,Math.round((r-l)/.069))
+   for(let i=0;i<n;i++){
+     const a=l+(r-l)*(i+.5)/n
+     block(['#ba6644','#a55837','#bd714c','#b36a4c'][i%4],a,grade(a)+y+.058,depth*.498,(r-l)/n-.006,.135,depth+.045)
+   }
+ }
+ // Thin slats clipped to a low pair of cross members. Leave the pattern
+ // visible from both sides of the mesh when looking back at the pavement.
+ for(const [l,r] of row.rails||[]){
+   const base=grade(l)+high+.08,rise=grade(r)-grade(l),c=row.railColour||'#86473e'
+   const n=Math.max(2,Math.round((r-l)/.499))
+   for(let i=0;i<n;i++){
+     const a=i/n,b=(i+1)/n,y=base+rise*a
+     plane('#fffef3','cana',l+(r-l)*a,l+(r-l)*b,y-.014,y+.683-.035*((i*3+l)%2),depth*.44,rise/n)
+   }
+   for(const y of [.117,.457])solid(c,null,l,r,base+y,base+y+.116,depth*.268,.044,rise)
+   for(const u of [l,(r+l)/2,r])block('#494447',u,grade(u)+high+.399,depth*.436,.038,.66,.041,true)
+ }
+ // Fabric tied between posts has a different profile from a solid wall.
+ for(const [l,r,count,c,height=1.091,sag=.081,screen='brezo',poles='#534d47']of row.canvas||[]){
+   for(let j=0;j<=count;j++){
+     const u=l+(r-l)*j/count,y=grade(u)+high,z=depth*.51
+     block(poles,u,y+height*.516,z,.044,height*1.11,.044)
+     if(j===count)continue
+     const delta=(r-l)/count
+     const p=(k,up)=>{
+       const t=k/5,x=u+delta*t,a=4*t*(1-t)
+       return at(x,grade(x)+high+(up?height+Math.sin(j*2.35)*.027-sag*a:.031),z-a*.053+.021*Math.sin(k*7+j))
+     }
+     for(let k=0;k<5;k++)face(c,screen,p(k,0),p(k+1,0),p(k+1,1),p(k,1))
+   }
+ }
+ // A cutout in a pilaster has a metal frame, a recess and a catch.
+ for(const [u,y,w,h,c='#87847c',d=-.029,pattern='chapa']of row.boxes||[]){
+   const k=y+grade(u)
+   if(pattern!=='oval')block('#a6a199',u,k+h*.5,d+.014,w+.055,h+.049,.085,true)
+   if(pattern==='oval'){
+     for(const [r,t,fill]of [[.5,.04,c],[.39,.049,'#fff6dd']])for(let i=0;i<16;i++){
+       const p=i=>at(u+r*w*Math.sin(i*Math.PI/8),k+h*(.5+r*Math.cos(i*Math.PI/8)),d-t)
+       const mid=at(u,k+h*.5,d-t)
+       face(fill,null,p(i),p(i+1),mid,mid)
+     }
+   }else if(pattern==='caja'||pattern==='correo'){
+     const mail=pattern==='correo'
+     plane(c,null,u-w/2,u+w/2,k,k+h,d-.032)
+     const slot=(x,y,w,h,paint)=>block(paint,x,y,d-.044,w,h,.027,true)
+     slot(u,k+h*.858,w*.821,mail?.029:.011,'#63544a')
+     slot(u+(mail?0:-w*.311),k+h*.444,.029,.052,'#55493f')
+     if(mail){
+       slot(u,k+h*.683,w*.571,.047,'#efe0c8')
+       block(c,u,k+h*.91,d-.021,w+.036,.055,.103)
+     }else{
+       slot(u,k+h*.181,w*.94,.008,'#776e68')
+       for(let i=0;i<2;i++)slot(u+w*(.103+i*.222),k+h*.654,.089,.129,'#969281')
+     }
+   }else plane(c,pattern,u-w/2,u+w/2,k,k+h,d-.031)
+ }
+ for(const [l,r,y,h,n,c,p=.075,d=depth] of row.slats||[]){
+   const tread=(r-l)/n
+   for(let i=0;i<n;i++)block(c,l+(i+.5)*tread,grade(l+(i+.5)*tread)+y+h/2,d*.49,p,h,d)
+ }
+}

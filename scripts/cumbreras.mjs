@@ -256,6 +256,22 @@ export function collections(buildings,observed,records,plans){
    }
    for(const t of direct){
      const {frame:{w,d},pic}=t
+     // Rafael Gil. The two houses with timber railings share the same
+     // low hips (6ag, F1093, F1094), including the porch. F1089 shows
+     // the eave returning level over the raised flight, not a gable.
+     const gil=({96:[2495317785,64],104:[3557281148,83],106:[2470702479,84]})[t.bi]
+     if(gil&&rowStamp([t.bi],buildings,records)===gil[0]){
+       t.axis=0
+       append('hip',gil[1],[t])
+       continue
+     }
+     // Torre Sant Vicent 32. The orthophoto looks almost evenly lit.
+     // The front gable and both eaves can be seen in views 5ap and 5aq.
+     if(t.bi===22318&&rowStamp([t.bi],buildings,records)===616105241){
+       t.axis=1
+       append('gable',154,[t])
+       continue
+     }
      const [a,b]=pic.contrast
      const known=Math.max(a,b)>=12&&Math.abs(a-b)>5
      t.axis=known?+(b>a):+(d>w)

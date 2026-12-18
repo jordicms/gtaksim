@@ -608,18 +608,17 @@ export function avenueElevation(id,tools){
    for(let j=0;j<6;j++)paint(milk,15,85+j*8,23,2)
    for(const x of [179,314])pull(x,167)
  }else if(id==='hotel-bosquemar'){
-   bg(milk);stripe('#917f72',153,103);joint(0,153,512,101,49,29)
-   for(const x of [25,103,315,395]){
-     bay(x,36,61,102,ink,4)
-     stripe('#ddd9cf',133,6,x,62)
-     bay(x+5,189,49,41,metal,3)
+   bg(milk);stripe('#917f72',146,110);joint(0,146,512,110,49,29)
+   // The stacked sign is high on the brick pier. Enter beside La Manduca.
+   bay(29,60,55,196,ink,4);pull(71,154)
+   paint('#1b507e',86,135,12,17);letters('H',92,144,10,12)
+   for(const [x,w] of [[108,97],[223,96],[336,148]]){
+     bay(x,25,w,121,ink,4)
+     for(let j=1;j<Math.round(w/48);j++)paint(ink,x+Math.round(w*j/Math.round(w/48)),26,2,118)
+     stripe(ink,116,3,x,w);stripe(ink,127,2,x,w)
+     bay(x+5,185,w-24,46,metal,3)
+     for(let j=9;j<w-21;j+=5)paint(ink,x+j,186,1.4,44)
    }
-   paint('#454951',184,0,112,256)
-   for(const [i,s] of ['hotel','BOS','QUE','MAR'].entries()){
-     letters(s,240,20+i*24,83,i?27:17,milk,'400')
-   }
-   bay(201,107,78,149,metal,3);pull(213,167)
-   stripe(ivory,147,6,0,185);stripe(ivory,147,6,295,217)
  }
 }
 
@@ -814,8 +813,11 @@ export function avenueTrim(store,at,depth,width,h){
    }
    at(milk,27,146,.118,36,3,.134)
  }else if(id==='hotel-bosquemar'){
-   for(const x of [55,134,344,424])at(milk,x,139,.129,67,6,.186)
-   at(metal,240,109,.291,109,5,.493)
-   handle(213)
+   for(const [x,w] of [[156,97],[271,96],[410,148]]){
+     at(milk,x,146,.115,w,5,.16)
+     at(ink,x,116,.173,w,3,.046)
+     at(metal,x-5,183,.084,w-17,4,.095)
+   }
+   handle(71)
  }
 }

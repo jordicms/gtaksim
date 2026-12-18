@@ -1,6 +1,7 @@
 import {offset,footprint,maresFront} from './ratlla.js'
 import {senillarCourt,senillarStalls} from './arcades.js'
 import {buildingIndex} from './geo.js'
+import {clinicSite} from './parcelasA/clinica.js'
 import {gardenPlan} from './gardenPlan.js'
 
 const lowerFront=id=>{
@@ -13,7 +14,7 @@ const lowerFront=id=>{
 export const plazaSites={
  audire:[-42.4,-89.25,1.4893443],
  farmacia:[-196.14,-74.61,6.2336391],
- veterinario:[-389.05,-86.45,6.2270645],
+ veterinario:clinicSite,
  inmobiliaria:[-42.95,-81.65,1.507053],
  playa:[-39.9,-61.3,6.2261045],
  lolin:[-92.4,-60.35,6.2083255],
@@ -116,12 +117,9 @@ export function plazaPlan(map,obstacles,surf,height){
  {
    const {area,element,hedge}=focus('consum')
    area(-1.838,6.484,20,19)
-   for(const z of [2.068,7.042]){
-     hedge(2.115,z,3.432,.823,.488)
-     hedge(.79,z+1.41,.82,3.285,.488)
-     hedge(3.467,z+1.41,.764,3.285,.488)
-   }
-   element('box',2.231,11.828,2.084,.749,.82)
+   for(const z of [3.916,16.303])hedge(1.656,z,2.916,.533,.487)
+   for(const z of [7.017,13.203])for(const x of [.371,2.925])hedge(x,z,.519,6.176,.497)
+   element('box',-1.446,16.812,1.385,.811,.873)
  }
  {
    const {area,element}=focus('sol')

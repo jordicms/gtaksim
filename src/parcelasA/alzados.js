@@ -1,0 +1,133 @@
+import {casco} from './casco.js'
+
+import {dolors} from './dolors.js'
+
+import {tomas} from './tomas.js'
+
+import {laterales} from './laterales.js'
+
+import {bayer} from './bayer.js'
+
+import {oliver} from './oliver.js'
+
+import {union} from './union.js'
+
+import {estatut} from './estatut.js'
+
+import {estacion} from './estacion.js'
+
+import {angelita} from './angelita.js'
+
+import {travesia} from './travesia.js'
+
+import {chornet} from './chornet.js'
+
+import {peris} from './peris.js'
+
+import {villas} from './villas.js'
+
+import {historica} from './historica.js'
+
+import {arqueria} from './arqueria.js'
+
+import {via} from './via.js'
+
+import {postigos} from './postigos.js'
+
+import {alicatado} from './alicatado.js'
+
+import {aljibe} from './aljibe.js'
+
+import {escalera} from './escalera.js'
+
+import {palmitos} from './palmitos.js'
+
+import {capotas} from './capotas.js'
+
+import {gran} from './gran.js'
+
+import {vidriera} from './vidriera.js'
+
+import {canalon} from './canalon.js'
+
+import {porche} from './porche.js'
+
+import {hileras} from './hileras.js'
+
+import {mirador} from './mirador.js'
+
+import {nave} from './nave.js'
+
+import {dobles} from './dobles.js'
+
+import {escoin} from './escoin.js'
+
+import {vegas} from './vegas.js'
+
+import {veleta} from './veleta.js'
+
+import {luceros} from './luceros.js'
+
+import {tablones} from './tablones.js'
+
+import {artalia} from './artalia.js'
+
+// Confirm both ends and the level count. After a footprint refresh, a
+// shifted building index must never send a shop or a gate to its neighbour.
+export const surveyedFaces=[...casco,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export function edgeId({p,levels},i){
+ return [p[i],p[(i+1)%p.length],levels].join('/')
+}
+export function elevations(buildings,joints){
+ const map=new Map()
+ for(const [id,i,mark,source,spec] of surveyedFaces){
+   const b=buildings[id]
+   if(!b||edgeId(b,i)!==mark)continue
+   if(spec.align&&joints)joints.set(b,spec.align)
+   if(!map.has(b))map.set(b,{})
+   map.get(b)[i]={...spec,source}
+ }
+ return map
+}
+
+// A level lintel does not imply a level street. Sample each threshold in
+// the same terrain as the pedestrian. Store numbers only for the worker.
+export function fitGround(block,height){
+ // The first row of a suspended bay is a window above an arcade.
+ if(block.overhang)return
+ const faces={}
+ for(const [i,spec] of Object.entries(block.elevations)){
+   const a=block.p[i],b=block.p[(Number(i)+1)%block.p.length]
+   if(spec.shelter)block.shelter=true
+   if(spec.roofTone)block.roofTone=spec.roofTone
+   const side=block.fronts?.[i]?.side??-1
+   // A narrow return of an existing shop can share the section with
+   // another door. Keep the catalogue and its entrance on the main face.
+   if(spec.wingWidth&&block.fronts?.[i]?.stores){
+     const f=block.fronts[i]
+     f.stores=f.stores.map(s=>s.corner?{...s,right:s.left+spec.wingWidth}:s)
+   }
+   const floors=spec.ground?.map(([t])=>{
+     const u=side<0?1-t:t
+     return height(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)-.08
+   })
+   faces[i]=spec.cornerPorch?.stair?{...spec,datum:height(...a),floors}:floors?.length?{...spec,floors}:spec
+ }
+ block.elevations=faces
+}
+
+// The terrace on Sant Tomàs is open to the sky on the street side.
+// Keep the fifth level and the highest point, but set the room behind
+// the railing. The small inset outline is a visual estimate, not a BU.
+export function setBack(block){
+ const deck=Object.values(block.elevations).find(t=>t.deck)?.deck
+ if(!deck)return
+ const h=block.h/block.levels
+ block.loft={base:block.base+block.h-h,h,p:deck,levels:1,civic:'#f6f5f0',overhang:true}
+ block.levels--
+ block.h-=h
+ for(const f of Object.values(block.fronts||{})){
+   f.levels=block.levels
+   f.lintel=block.base+block.h
+ }
+}

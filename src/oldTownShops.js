@@ -189,6 +189,7 @@ export function townElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
    const first=id==='estanco-1'
    bg(first?white:'#dfc9a9')
    if(first){
+     for(const x of [0,151])for(let i=0;i<5;i++)paint(i%2?'#185d52':'#277764',x,216+i*8,x?32:14,7)
      paint('#925d36',14,37,137,219)
      for(let i=0;i<4;i++)paint('#ac7b4e',20+i*32,42,26,211)
      bay(28,57,109,48,walnut,3)

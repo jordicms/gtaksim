@@ -195,10 +195,10 @@ function blindSix(t){
  r('#613828',385,129,97,112);frame(oak,390,138,87,92,5)
  r(white,369,240,129,11);plaque(t,'6',423,25)
 }
-function wallEnd({r,tile,wall,frame}){
- wall('#f2eee4')
- r('#c78051',0,0,512,57);tile(0,0,512,57,34,27,'#f9d6ac',false)
- for(let i=0;i<15;i++)for(let j=0;j<2;j++)r('#512e23',9+34*i,j*27+6,17,16)
+function wallEnd({r,wall,frame}){
+ // Only the cabinet is flush with the shop return. The perforated panel
+ // stands along the outer wall of the adjacent light well (plot 5842).
+ wall('#fbfaf4')
  r('#beb5a4',352,108,116,91);frame('#9a907f',352,108,116,91,3)
  r('#dbd5c9',356,112,108,84)
  for(let j=0;j<5;j++)r(ash,373,117+j*4,72,2)
@@ -278,7 +278,7 @@ export function trinquetTrim(id,b,depth){
    posts(cream,[18,352,383,482],44,245,6);knob(416)
    break
  case 'oliver-lattice':
-   header(cream,57);posts(ash,[353,466],107,201,4)
+   posts(ash,[353,466],107,201,4)
    header(ash,107,409,115,.105)
    break
  case 'servitrama-sl':

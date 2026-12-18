@@ -13,7 +13,7 @@ export const bayerSites={
  dinamic:[-1102.7,-119.8,3.113822],
  nou:[-1111.45,-120.5,3.02561],
  arbas:[-1089.25,-119.05,3.05093],
- moldova:[-1046,-116.25,3.06112],
+ moldova:[-1040.55,-115.1,3.0601406],
  also:[-881.3,-474.1,1.673003],
  ciento:[-918.25,-439.4,4.7903556],
  velvet:[-876.15,-426.2,1.6832235],
@@ -53,7 +53,7 @@ export const bayerSites={
  favorita:[-884.35,-123.25,3.0553871],
  mala:[-1076.46,-118.96,3.0779532],
  susana:[-1054.25,-111.7,4.5256996],
- panis:[-1064.7,-92.5,1.3961241],
+ panis:[-1064.1,-95.65,1.3667783],
  lerele:[-1065.95,-45.3,4.5302207],
  monxo:[-1079.7,-13,1.3940875],
  sport:[-1094.1,63,1.3734008],
@@ -77,7 +77,7 @@ export const bayerDoors={
  'dinamic':['dinamic',19,-.376,7.44],
  'nou-cafe':['nou',19,1.151,8.209],
  'clinica-miriam-arbas':['arbas',19,-.527,6.574],
- 'casa-moldova':['moldova',19,1.418,6.237],
+ 'casa-moldova':['moldova',19,-.341,5.575],
  'also-restaurant':['also',19,0.39,9.127],
  'ciento-2':['ciento',19,0.99,6.18],
  'velvet-coffee':['velvet',19,0.622,8.474],
@@ -102,7 +102,7 @@ export const bayerDoors={
  'el-campanar':['campanar',19,-0.06,5.57],
  'pinturas-benicassim':['pintura',19,0,5.88],
  'calzados-herjovi':['herjovi',19,0,6.48],
- 'solea-house':['solea',19,0,5.88],
+ 'solea-house':['solea',19,-1.99,5.88],
  'dos-puertas':['dos',19,0,6.44],
  'dual-estilistas':['dual',19,0,6.18],
  'taberna-la-nina':['nina',19,0.794,5.697],
@@ -117,7 +117,7 @@ export const bayerDoors={
  'la-favorita':['favorita',19,0,5.24],
  'mala-pecora':['mala',6.38,0.31,8.52],
  'susana':['susana',19,-3.28,5.83],
- 'homo-panis':['panis',19,0,6.67],
+ 'homo-panis':['panis',19,0,6.42],
  'lerele-tasca':['lerele',19,0,5.773],
  'monxo-s-burger':['monxo',19,0,7.08],
  'beni-sport':['sport',19,0,7.68],
@@ -197,13 +197,13 @@ export function bayerPlan(map,obstacles,parked){
  for(const [key,xs,z] of [['atras',[-1.456,2.619],.433],['ciento',[-2.212,2.136],.671],
    ['dulce',[-1.157],.738],['privato',[-1.599,1.649],.741],['bonita',[1.187],.659],
    ['dos',[-2.773,2.799],.714],['taina',[-2.798],.619],['dual',[2.708],.647],
-   ['solea',[-2.564,2.608],.427],['adara',[-2.296,1.562],.804],['natura',[2.319],.818]]){
+   ['solea',[-1.011,2.608],.427],['adara',[-2.296,1.562],.804],['natura',[2.319],.818]]){
    for(const x of xs)focus(key).element('planter',x,z,.507,.488,1.186)
  }
  for(const x of [-1.409,1.52])focus('adela').element('news',x,.432,.687,.499,1.542)
- focus('herjovi').element('shoes',1.117,.79,.742,.621,1.18)
- tables('denny-s-bar',[-.524],.433,brick,true)
- tables('el-campanar',[.467],.368,sky,true)
+ focus('herjovi').element('shoes',-.61,.79,.742,.621,1.18)
+ tables('denny-s-bar',[-.988],.433,brick,true)
+ tables('el-campanar',[-.793],.368,sky,true)
  {
    const {area,element}=focus('guindilla')
    area(-1.417,1.016,16.769,2.183)
@@ -214,18 +214,18 @@ export function bayerPlan(map,obstacles,parked){
    const {area,element}=focus('esquina')
    area(0,.961,8.713,2.372)
    for(const x of [-3.583,3.669])element('planter',x,.668,.522,.509,1.167)
-   tables('el-mejillon',[-2.274,1.295],.594,dark,true)
-   for(const x of [-2.167,1.39]){
+   tables('el-mejillon',[-2.274,-.109],.594,dark,true)
+   for(const x of [-2.167,.527]){
      const p=offset(bayerSites.esquina,x,.777)
      p[2]+=Math.PI*.5
      meal('el-mejillon',p,0,0,.088,dark,true)
    }
  }
  tables('la-pescaderia',[-2.061,1.589],.735,sky,true)
- tables('ernesto',[-3.14,-.477,2.637],.728,metal,true)
+ tables('ernesto',[-3.14,-1.024,2.637],.728,metal,true)
  tables('la-favorita',[-2.157,1.373],.749,brick,true)
- tables('lola',[-2.791,.506,2.801],.733,metal,true)
- focus('lola').element('crates',-1.339,.539,.48,.357,.727)
+ tables('lola',[-3.15,-1.048,2.597],.733,metal,true)
+ focus('lola').element('crates',1.281,.539,.48,.357,.727)
  focus('clementina').element('board',2.103,.687,.567,.498,1.178,-.297)
  focus('pescado').element('board',-.036,.597,.608,.493,1.186,.129)
  {
@@ -235,11 +235,12 @@ export function bayerPlan(map,obstacles,parked){
  }
  tables('la-dispensa',[-1.954,1.214],4.101,metal)
  tables('taberna-la-nina',[-2.181,-.224,1.979],4.224,white)
- tables('lerele-tasca',[-1.238,1.353],.517,metal,true)
+ // Keep both tables between the wooden entrance and the patio arch.
+ tables('lerele-tasca',[.611,2.733],.517,metal,true)
  tables('monxo-s-burger',[-1.564,1.578],.884,brick,true)
  tables('pipes-i-carasses',[-1.381,1.713],.811,cream,true)
  focus('sport').element('board',-2.283,.957,.773,.579,1.343,.184)
- focus('panis').element('grain',1.479,.873,.677,.625,1.376,.288)
+ focus('panis').element('grain',-.874,.873,.677,.625,1.376,.288)
  // Rotate the narrow terrace so both chairs face along the pavement.
  for(const x of [-1.918,.217,2.359]){
    const seat=offset(bayerSites.nou,x,.691)

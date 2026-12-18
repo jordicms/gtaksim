@@ -100,13 +100,28 @@ function clinic(t,id){
  write('SILVESTRE',35,52,58,8,iron)
 }
 function shutter(t,id){
- const {r,wall,blind,doors,tile}=t
- wall('#ce845c');tile(0,0,512,256,66,12,'#8e4d3e61')
+ const {r,wall,blind}=t
+ wall('#ebdcc4')
+ r('#c9a989',0,0,512,37)
  if(id==='estacio-door'){
-   doors(19,63,201,187,white)
-   blind(243,45,254,205,'#8a8b86')
- }else blind(15,35,482,215,id==='estacio-gate'?'#9c9b95':'#878786')
- r('#734e43',0,25,512,7)
+   r('#957d62',97,53,299,203)
+   r(white,112,62,273,194)
+   r('#4f4e45',124,66,249,15)
+   for(let j=0;j<4;j++)r('#5e5e56',132+j*60,87,41,151)
+ }else if(id==='estacio-gate'){
+   r('#736458',57,62,400,194)
+   r('#46443b',61,67,392,183)
+   r(white,61,89,392,161)
+   for(let x=69;x<452;x+=16){
+     r(white,x,67,4,22)
+     r('#bdb7ac',x,89,3,162)
+   }
+   r('#87847b',254,65,4,188)
+ }else{
+   r('#524839',45,57,422,21)
+   for(let x=53;x<466;x+=25)r('#c2bfb7',x,57,7,21)
+   blind(45,76,422,178,'#ece8de')
+ }
 }
 
 export function sanguesaTrim(id,b,depth){
@@ -147,9 +162,10 @@ export function sanguesaTrim(id,b,depth){
    }
    break
  default:
-   header('#915740',29)
-   posts(zinc,[13,499],33,250)
-   if(id==='estacio-door'){posts(white,[115,218],63,249,8);knob(131)}
+   header('#c8af97',31)
+   const gap=id==='estacio-door'?107:id==='estacio-gate'?57:44
+   posts(cream,[gap,512-gap],59,252)
+   if(id==='estacio-door')knob(134)
  }
 }
 

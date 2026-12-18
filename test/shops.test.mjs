@@ -275,7 +275,13 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
    assert.ok(strip.width>=Math.min(9.5,f.curb))
    checked.push(...f.stores.map(t=>t.id))
  }
- assert.deepEqual([volumes.size,count,length.toFixed(2),local],[1271,1759,'12633.17',362])
+ // Sunna's entrance is on the recessed corner between the two runs of
+ // pavement. Verify that only this entrance has left the count on way.
+ const chamfer=fronts.get(map.buildings[19601])[1]
+ assert.equal(chamfer.way==null,true)
+ const across=chamfer.stores.filter(t=>!t.corner)
+ assert.deepEqual(across.map(t=>t.id),['hotel-sunna'])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local+across.length],[1271,1759,'12633.17',362])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{

@@ -1,5 +1,7 @@
 import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
+import {supermarketView} from './parcelasA/rotulos.js'
+import {approachClinic} from './parcelasA/clinica.js'
 import {plazaSites as sites} from './plaza.js'
 import {kit,ivory,sand,white,ink,wood,green,light} from './hotelGardens.js'
 import {cover,fixture} from './ribaltaGardens.js'
@@ -150,40 +152,16 @@ function santVicent(view){
    kit(view,p).sign('GIULIANI’S',0,3.696,2.807,3.854,.49,blue,white)
  }
  {
-   const p=sites.veterinario,{b,floor,sign}=kit(view,p)
-   floor('#bb9d86',1.091,6.558,9.116,13.418,.062,'#cfb397')
-   for(const x of [-1.843,.738])floor(white,x,6.63,.163,7.94,.075)
+   const p=sites.veterinario,{b,sign}=kit(view,p)
+   approachClinic(view,kit(view,p))
    canopy(view,p,4.542,6.007,6.623,10.156,3.248,slate)
    for(const d of [5.06,9.951])b(slate,4.526,d,2.962,6.437,.067,.117)
    for(let j=0;j<12;j++)b(slate,1.6+j*.522,9.964,3.114,.042,.618,.061,0,0,(j%2?1:-1)*.92)
    b(plum,4.546,11.162,3.343,6.608,.753,.178)
    sign('maría pardo',2.828,11.256,3.345,3.121,.721,plum,white)
    sign('Centro Veterinario',6.062,11.259,3.345,3.478,.714,white,plum)
-   b('#b44839',-5.644,.634,1.583,2.388,3.274,.222)
-   for(let j=0;j<7;j++){
-     const y=j*3.1+3.446
-     b(buff,.701,.497,y,16.591,.22,1.783)
-     b('#d5b591',.701,1.332,y+.509,16.584,.907,.123)
-     b(sugar,.701,1.348,y+.961,16.539,.1,.152)
-   }
  }
- {
-   const p=sites.consum,{b,floor,sign}=kit(view,p)
-   floor('#cbbfac',-.635,6.542,7.721,13.842,.053)
-   for(const x of [.789,3.511])floor('#788446',x,4.875,1.633,7.745,.042)
-   b('#bdc0bd',3.988,8.376,2.047,.195,4.254,17.264)
-   for(let j=0;j<7;j++)b('#aaaead',3.866,8.376,j*.497+.63,.083,.045,17.242)
-   b('#e9783a',3.916,6.481,3.848,.27,1.101,12.793)
-   b('#e9783a',.023,.081,4.022,8.203,.932,.276)
-   const left=kit(view,kit(view,p).q(3.783,8.59,-half))
-   left.sign('consum',1.538,.049,3.759,5.177,.936,'#e9783a',white)
-   for(let j=0;j<4;j++){
-     const x=1.255+.421*j
-     b(slate,x,1.129,.595,.063,.982,.073)
-     b(pale,x,1.344,.748,.416,.173,.664)
-     b('#ef782f',x,1.639,.968,.431,.063,.084)
-   }
- }
+ supermarketView(view,sites.consum)
  {
    const p=sites.farmacia,{floor,b,sign}=kit(view,p)
    floor('#cda383',1.514,5.763,4.709,11.656,.048,'#d7ad90')
@@ -405,7 +383,10 @@ export function plazaView(view){
  jaumeI(view)
  south(view)
  senillarView(view,sites)
- for(const item of view.plan.props)fixture(view,item)
+ for(const item of view.plan.props){
+   if(item.name==='veterinario'&&(item.kind==='rail'||item.kind==='gate'))continue
+   fixture(view,item)
+ }
  for(const shade of view.plan.shades)cover(view,shade,sites)
  for(const {origin,x,z,y,palette} of view.plan.dining)terraceTable(view,origin,x,z,y,palette)
 }

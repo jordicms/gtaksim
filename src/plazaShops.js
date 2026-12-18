@@ -75,34 +75,42 @@ export function plazaElevation(id,tools){
    write('EL TORREÓN',139,86,180,13,white)
    lamp(477,121)
  }else if(id==='centro-veterinario-maria-pardo'){
-   wall('#999692')
-   r('#b74133',0,0,54,256)
-   pane(74,94,105,82,pale)
-   doors(211,77,102,178,iron)
-   pane(345,94,143,109,pale,1,true)
-   beam(55,7,456,65,plum)
-   bright('maría pardo',212,39,253,41,white)
-   r(white,357,8,154,62)
-   write('Centro',433,27,118,17,plum)
-   write('Veterinario',433,50,136,18,plum)
-   for(const u of [122,411]){
-     oval(plum,u,144,13,9)
-     for(const a of [-1.23,-.42,.42,1.23])oval(plum,u+18*Math.sin(a),143-18*Math.cos(a),4.3,5.6)
+   wall('#92908f')
+   r('#b44537',0,0,143,256)
+   for(let j=0;j<4;j++)for(let k=0;k<=j;k++){
+     r(sand,9+k*9,56+j*11,9,11)
+     glass(10+k*9,57+j*11,7,9)
    }
-   r(plum,183,115,19,29)
+   r('#efe2c9',48,21,95,235)
+   r('#5d4e44',62,46,66,201)
+   pane(70,53,55,176,ink)
+   for(let j=0;j<8;j++)r(pale,75+6*j,92,1.4,116)
+   r(iron,55,107,4,27)
+   write('20',135,49,13,9,iron)
+   r('#d4c8b3',144,207,367,49)
+   pane(155,102,59,80,pale)
+   doors(226,86,62,143,iron)
+   pane(344,88,149,137,pale,2)
+   for(const [text,x,y,w]of [['maría',183,30,62],['pardo',196,55,66]]){
+     write(text,x+2,y+2,w,28,ink)
+     bright(text,x,y,w,28,white)
+   }
+   write('veterinaria',262,69,82,20,'#5a2756')
+   for(const u of [178,409]){
+     oval(white,u,141,7,6)
+     for(const a of [-1.23,-.42,.42,1.23])oval(white,u+11*Math.sin(a),140-11*Math.cos(a),2.6,3.8)
+   }
+   r(plum,215,97,9,29)
  }else if(id==='consum-torre-sant-vicent'){
    wall('#b6b5b0')
-   for(let y=0;y<240;y+=24)r('#797875',0,y,512,1)
-   doors(41,63,302,192,slate)
-   r(fire,46,158,292,9)
-   beam(0,11,512,47,'#ea682b')
-   bright('consum',256,35,294,38,white)
-   write('hola',129,132,95,31,white)
-   beam(361,88,132,40,fire)
-   write('SUPERMERCADO',428,108,124,13,white)
-   for(let j=0;j<3;j++){
-     r(iron,388+j*39,194,5,45);r(pale,391+j*39,194,17,5)
-   }
+   for(let y=0;y<240;y+=68)r('#898783',0,y,512,1)
+   doors(66,72,247,184,slate)
+   for(let j=0;j<3;j++)r('#e6ead1aa',76,89+j*8,226,2)
+   r('#88999c8f',121,133,132,72)
+   beam(0,27,512,43,'#969895')
+   bright('Bienvenidos | Benvinguts',205,48,298,23,'#d38349')
+   write('hola',182,168,76,29,white)
+   r(iron,443,194,23,61);r(slate,440,188,29,9)
  }else if(id==='giulianis-beach'){
    // Historical stop. Keep the shutter down.
    wall(white)
@@ -341,12 +349,13 @@ export function plazaTrim({id},b,depth){
    sill(pale,140,225,249,.249)
    for(const u of [352,382])b(slate,u,155,.181,5,46,.086)
  }else if(id==='centro-veterinario-maria-pardo'){
-   post(iron,[210,311],79,5)
-   sill(white,277,73,456,.265,5)
-   for(const x of [128,417])sill(pale,x, x<150?178:205,138,.197,5)
+   post('#efe2c9',[55,135],36,12)
+   post(iron,[227,287],86,4)
+   sill('#efe2c9',95,36,95,.194,14)
+   for(const [x,y,w] of [[184,182,63],[418,225,154]])sill(pale,x,y,w,.197,5)
  }else if(id==='consum-torre-sant-vicent'){
-   post(slate,[40,344],60,7);sill(fire,256,54,512,.216)
-   b(slate,371,213,.263,37,78,.477)
+   post(slate,[65,314],71,6);sill('#909391',256,67,512,.207)
+   b(slate,454,222,.263,30,69,.477)
  }else if(id==='giulianis-beach'){
    post(white,[17,492],72,10);sill(blue,256,69,512,.295)
  }else if(id==='heladeria-lolin'){

@@ -1,3 +1,5 @@
+import {setBack,fitGround} from './parcelasA/alzados.js'
+import {elevationWall,elevationTrim} from './parcelasA/relieve.js'
 import {steppedFront,steppedDetail} from './painterView.js'
 import {balconySkin,balconyTrim,returns} from './highBalconies.js'
 import {endWall,endTrim} from './coastalEnds.js'
@@ -64,7 +66,7 @@ const workshops={
 
 // Both the synchronous fallback and the worker generate the same watertight roof outlines.
 export function shell({group,seed}){
- const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface()
+ const r=random(seed),skin=new Surface(),tops=new Surface(),town=new Surface(),shops=new Surface(),carpentry=new Surface()
  for(const block of group){
    const {p,h,base,holes=[],fronts,civic,foot,overhang,coastal,hotel}=block
    const band=block.home?.band??block.family?.band??hotel?.band??skinStyle(p[0],h,coastal)
@@ -79,7 +81,12 @@ export function shell({group,seed}){
      const at=(pt,y)=>[pt[0],y,pt[1]]
      const front=ring===p&&fronts?.[i],bottom=front?.bottom??base
      const gallery=ring===p&&(block.balcony?.index===i?block:block.endWall&&returns(block,i))
-     if(gallery)balconySkin(tops,skin,gallery,false,outside)
+     const elevation=ring===p&&block.elevations?.[i]
+     if(elevation){
+       elevationWall(tops,carpentry,block,i,elevation)
+       if(front)cladding(town,{...front,elevation},a,b,bottom,front.lintel,tops,shops)
+     }
+     else if(gallery)balconySkin(tops,skin,gallery,false,outside)
      else if(ring===p&&block.endWall&&endWall(tops,block,i,false,outside)){
        // The side wall and its windows are already on the surveyed corner.
      }
@@ -95,15 +102,17 @@ export function shell({group,seed}){
      else if(!civic&&len>1.8)outside(skin,at(a,base),at(b,base),at(b,top),at(a,top),tint,Math.max(.5,Math.round(len/3.3)/2),Math.round(h/3.1),band*courses)
      else outside(tops,at(a,base),at(b,base),at(b,top),at(a,top),civic||tint)
      const low=front?bottom-3:foot??base-3
-     if(!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
+     if(!elevation?.ground&&!front?.sills&&!overhang)outside(tops,at(a,low),at(b,low),at(b,bottom),at(a,bottom),civic||tint)
    }
    const cap=roof[Math.floor(r()*roof.length)]
    if(block.painter?.part===0)steppedFront(tops,block,false)
    verandaSkin(tops,block)
    if(hotel?.masia)openBays(tops,block,false)
-   covering(tops,block,hotel?.roof??towerRoof(band),cap,false,tint)
+   if(!block.shelter)covering(tops,block,hotel?.roof??towerRoof(band),cap,false,block.roofTone??tint)
  }
- return {skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
+ const packet={skin:pack(skin),tops:pack(tops),town:pack(town),shops:pack(shops)}
+ if(carpentry.p.length)packet.carpentry=pack(carpentry)
+ return packet
 }
 
 // Instance records: primitive, packed colour, centre, scale and three Euler angles.
@@ -133,13 +142,19 @@ export function details({group,seed}){
    if(veranda)verandaTrim(writer,{p,h,base,veranda})
    if(cover?.ridges)patioStack(writer,{p,h,base,cover})
    if(overhang&&hotel?.parapet)projectedRails(writer,p,base,h,levels,hotel.parapet)
-   if((overhang||civic)&&!fronts)continue
+   if((overhang||civic)&&!fronts&&!block.elevations)continue
    const band=h>34?apartmentBand(...p[0]):undefined
    if(band!==undefined){apartmentTrim(writer,p,base,h,band);continue}
    let cornice=0
    for(let i=0;i<p.length;i++){
      const a=p[i],b=p[(i+1)%p.length],len=dist(a,b)
      const face=fronts?.[i]
+     const elevation=block.elevations?.[i]
+     if(elevation){
+       elevationTrim(writer,block,i,elevation)
+       if(face)joinery(writer,{...face,elevation},a,b,face.bottom,face.lintel-face.bottom)
+       continue
+     }
      if(veranda?.links[i])continue
      if(face){
        joinery(writer,face,a,b,face.bottom,face.lintel-face.bottom)
@@ -197,11 +212,15 @@ export function details({group,seed}){
 export function recipe(group,cx,cz,height,edge,survey){
  let bierzo
  const buildings=group.filter(b=>!special(b)&&!summitBlock(b)&&!openCourt(b)&&!railBlock(b)).map(b=>{
-   const {p,h,holes,arcade}=b
+   const {p,h:rawHeight,holes,arcade}=b
+   const elevations=survey?.elevations?.get(b)
+   const correction=elevations&&Object.values(elevations).find(t=>t.storeys)?.storeys
+   const h=correction?.[1]??rawHeight
    const upper=b.p[0][0]===-224.5&&b.p[0][1]===1640.8&&b.levels===1
    let base=arcade?height(...arcade.datum)+arcade.base:
      upper?height(-203.766747,1637.317452)+1.88:height(...(survey?.joints?.get(b)??p[0]))
-   const block={p,h,holes,base,levels:b.levels,coastal:p[0][0]>edge(p[0][1])-250}
+   const block={p,h,holes,base,levels:correction?.[0]??b.levels,coastal:p[0][0]>edge(p[0][1])-250}
+   if(elevations)block.elevations=elevations
    if(b.roofRecord)block.roofRecord=b.roofRecord
    const painter=survey?.painters?.get(b)
    if(painter){
@@ -248,7 +267,7 @@ export function recipe(group,cx,cz,height,edge,survey){
      for(const [i,face] of Object.entries(fronts)){
        const a=p[i],end=p[(Number(i)+1)%p.length]
        const fixed=face.style==='side'||arcade||upper||hotel?.plinth||hotel?.datum
-       const f=measureFront(face,a,end,b.levels,fixed?()=>base+(hotel?.plinth||0)+.08:height)
+       const f=measureFront(face,a,end,block.levels,fixed?()=>base+(hotel?.plinth||0)+.08:height)
        if(veranda?.links[i])f.veranda=true
        block.fronts[i]=f
        if(f.module&&(f.style!=='side'||!block.home)){
@@ -259,7 +278,7 @@ export function recipe(group,cx,cz,height,edge,survey){
        // A first vertex at the downhill end of a long parcel can put the
        // opposing door under the roof. Raise the datum for the whole volume.
        const step=Math.max(0,...(f.sills||[]).map(y=>y-f.bottom),...(f.stores||[]).map(s=>s.ground-f.bottom))
-       block.base=Math.max(block.base,f.bottom+(2.55+step)*b.levels-h)
+       block.base=Math.max(block.base,f.bottom+(2.55+step)*block.levels-h)
      }
      if(block.base>base)block.foot=base-3
      const shed=b.levels===1&&Object.values(block.fronts).flatMap(f=>f.stores||[]).find(t=>workshops[t.id])
@@ -272,9 +291,10 @@ export function recipe(group,cx,cz,height,edge,survey){
          continue
        }
        f.lintel=f.style==='school'?Math.max(roof,f.bottom+(p[i][0]===-1443.5?6.35:3.3)):
-         shed?roof:Math.min(roof,f.bottom+(hotel?.floorHeight??3.72)*b.levels)
+         shed?roof:Math.min(roof,f.bottom+(hotel?.floorHeight??3.72)*block.levels)
      }
    }
+   if(elevations){setBack(block);fitGround(block,height)}
    const wings=serraWings(block)
    if(wings){
      // Split the back wall here. Both decorated edges keep their
@@ -288,6 +308,8 @@ export function recipe(group,cx,cz,height,edge,survey){
    return block
  })
  if(bierzo)buildings.push(bierzo)
+ const lofts=buildings.flatMap(b=>b.loft?[b.loft]:[])
+ buildings.push(...lofts)
  return {seed:(cx*13841+cz*9427+517)>>>0,group:buildings}
 }
 
@@ -304,6 +326,10 @@ export function skyline({group,seed}){
    for(const ring of rings)for(let i=0;i<ring.length;i++){
      const span=ring===p&&arc?.(i)
      if(hotel?.oriel){oriel(far,block,i,true);continue}
+     if(ring===p&&block.elevations?.[i]){
+       elevationWall(far,null,block,i,block.elevations[i])
+       continue
+     }
      const gallery=ring===p&&(block.balcony?.index===i?block:block.endWall&&returns(block,i))
      if(gallery||ring===p&&block.endWall&&endWall(far,block,i,true,outside)){
        if(gallery)balconySkin(far,far,gallery,true,outside)
@@ -344,7 +370,7 @@ export function skyline({group,seed}){
    if(block.painter?.part===0)steppedFront(far,block,true)
    verandaSkin(far,block,true)
    if(hotel?.masia)openBays(far,block,true)
-   covering(far,block,hotel?.roof??towerRoof(band),cap,true,tint)
+   if(!block.shelter)covering(far,block,hotel?.roof??towerRoof(band),cap,true,block.roofTone??tint)
  }
  return {tops:pack(far)}
 }

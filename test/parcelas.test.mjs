@@ -6,6 +6,7 @@ import {collides,buildingIndex,dist,segment,move} from '../src/geo.js'
 import {poolIndex} from '../src/pools.js'
 import {laneWidth} from '../src/streets.js'
 import {survey,inlandPlan} from '../src/survey.js'
+import {lotPlan,measuredYard} from '../src/parcelasA/parcelas.js'
 import {frontGardens} from '../src/rowGardens.js'
 import {setbackView} from '../src/setbackView.js'
 import {gardenScreen} from '../src/patioView.js'
@@ -35,6 +36,21 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
  assert.ok(groups.length>=128&&groups.flatMap(t=>t[1]).length>=380)
  assert.ok(groups.some(([,g])=>g.length===15&&name(byIndex.get(g[0][0])).includes('Turina')))
  for(const [style,series] of groups){
+   const replaced=series.filter(([index,,parcel])=>measuredYard(index,parcel))
+   if(replaced.length){
+     // A surveyed row needs its own continuous frontage. Leaving one
+     // generated yard in the middle would duplicate the shared fence.
+     assert.equal(replaced.length,series.length)
+     const lots=lotPlan(data)
+     for(const [index,,parcel] of replaced){
+       assert.ok(!byIndex.has(index))
+       const owners=lots.rows.filter(t=>t.yard===index&&t.plot===parcel)
+       assert.equal(owners.length,1)
+       assert.ok(owners[0].entries?.length)
+       assert.ok(lots.obstacles.some(o=>o.lot===owners[0].id&&o.part==='gate'))
+     }
+     continue
+   }
    const first=byIndex.get(series[0][0])
    for(const [order,[index]] of series.entries()){
      const t=byIndex.get(index)
@@ -149,6 +165,7 @@ test('Al alejarse cada pieza conserva su silueta, su orientación y su tono en d
 })
 
 test('Se puede llegar a pie y en coche a los veinte jardines en las dos versiones de la costa',()=>{
+ const gardens=[...plots,...lotPlan(data).rows.filter(t=>t.yard).map(t=>({left:t.a,right:t.b}))]
  const ids=tripGroups.Casas.slice(tripGroups.Casas.indexOf('nueve-portales-de-abril'),tripGroups.Casas.indexOf('la-tapia-de-carta-pobla')+1)
  assert.equal(ids.length,20)
  for(const map of [{...data,street},{...data,inland:inlandPlan(data)}]){
@@ -158,7 +175,7 @@ test('Se puede llegar a pie y en coche a los veinte jardines en las dos versione
      jump(s,t)
      assert.ok(dist(t.point,s.car)<.016&&s.safe(s.car,1.59),id)
      assert.ok(s.walkable(s.foot,.46)&&s.walkable(move(s.foot,s.angle,.16),.32),id)
-     assert.ok(plots.some(t=>dist(s.foot,t.left)<24&&dist(s.foot,t.right)<29),id)
+     assert.ok(gardens.some(t=>dist(s.foot,t.left)<24&&dist(s.foot,t.right)<29),id)
    }
  }
 })

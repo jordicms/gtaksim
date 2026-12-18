@@ -51,7 +51,7 @@
   {"name":"Carrer de la Pau","faces":29,"metres":199,"shops":10,"plates":2,"point":[-981.9,-130.42],"walk":[-970.55,-137.15],"look":1.6428},
   {"name":"Carrer de la Sentinella","faces":8,"metres":49,"shops":0,"plates":1,"point":[-1058.98,-415.86],"walk":[-1046.5,-411.22],"look":0.2801},
   {"name":"Carrer de la Sequiota","faces":24,"metres":260,"shops":12,"plates":3,"point":[-1000.06,5.78],"walk":[-987,5.25],"look":2.1163},
-  {"name":"Carrer de la Torre Sant Vicent","faces":13,"metres":128,"shops":3,"plates":1,"point":[-709.6,-88.74],"walk":[-723.91,-92.08],"look":-1.2304},
+  {"name":"Carrer de la Torre Sant Vicent","faces":13,"metres":128,"shops":3,"plates":1,"point":[-709.6,-88.74],"walk":[-724.21,-86.38],"look":-0.7661},
   {"name":"Carrer de la Torre d'en Doménec","faces":14,"metres":71,"shops":0,"plates":1,"point":[-696.16,-523.8],"walk":[-693.98,-537.11],"look":0.73},
   {"name":"Carrer de la Vinya","faces":28,"metres":201,"shops":0,"plates":2,"point":[-1020.7,-538.3],"walk":[-1027.68,-546.86],"look":-0.8612},
   {"name":"Carrer de les Creus","faces":11,"metres":98,"shops":2,"plates":1,"point":[-973.64,-238.96],"walk":[-960.13,-235.68],"look":1.8737},

@@ -133,7 +133,7 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
      diffuseColor*=pane;
      float lettering=second*(1.-smoothstep(.15,.295,pane.a));
  `
- function facadeGlass(shader,store){
+ function facadeGlass(shader,store,pierced=false){
    reflect(shader,env)
    shader.uniforms.renderGrain={value:grain}
    shader.vertexShader='varying vec3 streetPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetPos=position;')
@@ -144,12 +144,13 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
    shader.fragmentShader=(store?'uniform sampler2D extraFacades;\n':'')+'varying vec3 streetPos; uniform sampler2D renderGrain;\n'+shader.fragmentShader
    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
      ${store?sampleStore:'#include <map_fragment>\n float lettering=0.;'}
+     ${pierced?'if(diffuseColor.a<.2)discard;':''}
      float glazed=(1.-lettering)*(1.-smoothstep(.41,.94,diffuseColor.a));
      diffuseColor.a=1.;
      vec2 local=vec2(streetPos.x+streetPos.z*.81,streetPos.y);
      float patina=texture2D(renderGrain,.44*local).r-.5;
      diffuseColor.rgb*=1.+patina*.19*(1.-glazed)*(1.-lettering);
-     float plaque=${store?'0.':'step(.75,vMapUv.x)*step(.0625,vMapUv.y)'};
+     float plaque=${store||pierced?'0.':'step(.75,vMapUv.x)*step(.0625,vMapUv.y)'};
      float shopMask=${store?'mix(.24,1.,max(glazed,(1.-second)*(1.-step('+signEnd+',vMapUv.y))))':'0.'};
      float nightSeed=fract(sin(dot(floor(streetPos/3.2),vec3(13.71,7.99,51.57)))*8457.);
    `).replace('#include <roughnessmap_fragment>',`
@@ -170,6 +171,7 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
    relief(shader,maps,'streetPos','0.','(1.-glazed)*(1.-lettering)*'+(store?'.36':'.7'))
  }
  function town(shader){facadeGlass(shader,false)}
+ function pierced(shader){facadeGlass(shader,false,true)}
  function retail(shader){facadeGlass(shader,true)}
  function shop(shader){
    reflect(shader,env)
@@ -276,5 +278,5 @@ export function finishes(props,compressed,shops=0,maps=neutralSurfaces(),survey,
    shader.fragmentShader='varying vec3 tilePos;\n'+shader.fragmentShader
    relief(shader,maps,'tilePos','4.','1.')
  }
- return {env,building,shop,monument,town,retail,extraFacades,coating,passage,terracotta}
+ return {env,building,shop,monument,town,pierced,retail,extraFacades,coating,passage,terracotta}
 }

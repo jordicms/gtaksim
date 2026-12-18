@@ -253,14 +253,14 @@ function quarter(view){
    b(stone,x,.164,2.493,w,.146,.414)
    b('#776e62',x,.239,.167,w,.266,.172)
    view.paintedWall(merchants,q(x,.321),y0+1.334,w,2.113,2048)
-   // Exposed floor plates, beams and dark unfinished openings.
+   // Views 1bf and 1bg show a continuous two-storey frame, also on
+   // the north side. The BU outline stays in place under the mural.
    const solid='#aea696'
-   for(let level=0;level<7;level++){
-     const a=level<2?left:-5.527,end=level<2?right:5.473
-     const width=end-a,cx=(a+end)*.5,y=level*3.145+3.03
+   for(let level=0;level<2;level++){
+     const a=left,width=w,cx=x,y=level*3.145+3.03
      b(solid,cx,.179,y,width,.325,.359)
      if(!level)continue
-     const n=level===1?6:3
+     const n=6
      const bay=(width-.225)/n
      b('#555158',cx,.166,y-1.566,width,2.976,.219)
      b('#817970',cx,.271,y-.404,width,.531,.063)
@@ -270,12 +270,10 @@ function quarter(view){
        b('#756f67',u+.126,.231,y-1.58,.021,2.859,.337)
        if(i===n)continue
        const panel=u+bay*.5
-       const brick=(i+level)%4===1
-       b(brick?'#a56e50':'#847d73',panel,.299,y-2.739,bay-.224,brick?.71:.398,.079)
+       b('#847d73',panel,.299,y-2.739,bay-.224,.398,.079)
        b('#978f86',panel+.54,.298,y-1.566,.179,2.579,.089)
        b('#807469',panel,.337,y-2.245,bay-.23,.068,.094)
-       b('#c5a352',panel,.338,y-1.97,bay-.23,.033,.052)
-       if(brick)for(let k=0;k<3;k++)b('#ccc5b5',panel,.344,y-2.918+k*.198,bay-.229,.029,.016)
+       b('#c7c6bb',panel,.338,y-1.97,bay-.23,.033,.052)
      }
    }
  }
@@ -294,11 +292,20 @@ function quarter(view){
    ['arbas',2.24,2.733,'Clínica Dental',night,white,1.001],
    ['patio',-2.638,2.731,'EL PATIO',ivory,coffee,1.016],['dulce',-1.081,2.818,'Dulcemelo',white,berry,.78],
    ['mare',-1.827,2.693,'MARE NOSTRUM',ivory,cobalt,.906],['esquina',-3.777,2.838,'El Mejillón',ink,ivory,1.003],
-   ['solea',2.596,2.952,'S O L E A',cobalt,ivory,.946],['natura',2.369,2.962,'BEAUTY LAB',white,ink,1.023]]){
+   ['natura',2.369,2.962,'BEAUTY LAB',white,ink,1.023]]){
    const {b,sign}=kit(view,sites[key])
    b(iron,x,.576,y+.311,.052,.054,1.156)
    b(color,x,.666,y,.081,.469,width)
    for(const s of [-1,1])sign(label,x+s*.046,.666,y+.013,width-.027,.381,color,fg,half*s)
+ }
+ {
+   const {b,sign}=kit(view,sites.solea)
+   b(night,2.638,.529,4.237,.082,2.376,.718)
+   for(const y of [3.116,5.338])b(iron,2.638,.492,y,.053,.054,.924)
+   for(const s of [-1,1]){
+     for(const [j,glyph] of [...'Hotel'].entries())sign(glyph,2.638+s*.047,.529,5.113-.359*j,.282,.312,night,ivory,half*s)
+     sign('S O L E A',2.638+s*.047,.529,3.281,.604,.159,night,ivory,half*s)
+   }
  }
  {
    const {b,o}=kit(view,sites.ciento)

@@ -429,19 +429,21 @@ export function bayerElevation(id,tools){
    write('10',492,63,23,16,coal)
  }else if(id==='solea-house'){
    wall('#fffefa')
-   r('#d4cbb7',0,220,512,36);r('#1c405f',0,4,512,8)
-   pane(39,70,100,148,blue,2);pane(364,70,104,148,blue,2)
-   for(let x of [40,365]){
-     blind(x+3,75,92,44,'#e1e6dd',7);beam(x-6,217,110,7,'#c7c1af')
+   tile(0,51,512,205,27,7,'#baa79086',true)
+   r('#d4cbb7',0,233,512,23);r('#222d33',0,3,512,46)
+   doors(31,58,98,195,'#18303e')
+   r(white,31,76,98,4)
+   write('16',79,69,27,13,white)
+   pane(309,79,118,78,white,3)
+   r(white,310,105,117,4);r(white,310,131,117,4)
+   beam(304,158,128,4,white)
+   bright('Soléa House Hotel',256,28,305,28,white,'Georgia','italic')
+   sign('H',162,84,29,33,blue,white,'Georgia')
+   beam(221,173,59,59,'#beb79c')
+   for(const x of [231,266])r(coal,x,181,7,9)
+   for(const x of [200,461]){
+     lamp(x,103);leaves(x,131);oval(bark,x,135,13,6)
    }
-   doors(183,61,144,191,'#1c323e')
-   r(blue,181,137,147,5);r(blue,181,96,147,5)
-   write('H O T E L',257,23,125,13,'#152b36')
-   bright('Soléa House',257,44,241,30,'#203d58','Georgia','italic')
-   sign('H',55,23,36,39,blue,white,'Georgia')
-   write('16',343,74,25,17,iron);lamp(162,92);lamp(343,92)
-   card(148,130,29,44,milk)
-   for(let x of [61,429]){leaves(x,212);r('#8f624a',x-11,214,22,42)}
  }else if(id==='taberna-la-nina'){
    wall('#cf913e');tile(0,0,512,256,22,22,'#73431f92',false)
    for(let i=0;i<24;i++)for(let j=0;j<12;j++){
@@ -509,14 +511,17 @@ export function bayerElevation(id,tools){
    bright('HOMO PANIS',255,27,341,32,coal,'Georgia')
    card(247,131,37,44,white);lamp(29,43);lamp(474,43)
  }else if(id==='lerele-tasca'){
-   wall('#dbbd98');r('#625245',0,214,512,42)
-   beam(1,1,510,59,'#302925');frame('#cca867',7,6,494,46,2)
-   bright('L E R E L E',253,27,302,31,white,'Georgia')
-   write('T A S C A',251,48,145,11,gold)
-   woodDoor(36,74,165,181,'#602f1c');bars(36,74,165,178,8)
-   pane(239,74,228,173,bark,3);r('#4b282585',243,77,218,165)
-   table(250,177,187,66);menu(341,104,73,68,'Tasca')
-   for(let x of [42,232,452])lamp(x,63)
+   // The sign is newer than the two surveyed views. The white render
+   // and high barred window continue into the courtyard on Quatre Camins.
+   wall('#f8f6f1')
+   beam(61,16,363,36,'#302925');frame('#cca867',66,20,353,28,2)
+   bright('L E R E L E',208,34,217,23,white,'Georgia')
+   write('TASCA',361,34,78,13,gold)
+   woodDoor(43,65,161,190,'#613c2c');bars(43,65,161,182,7,iron)
+   pane(301,86,157,120,iron,2);bars(301,86,157,120,8,white)
+   beam(296,205,167,6,'#dad8cd')
+   menu(218,128,63,69,'Tasca')
+   for(let x of [24,478])lamp(x,63)
  }else if(id==='monxo-s-burger'){
    wall('#323236')
    for(let k=0;k<8;k++)for(let j=0;j<6+Math.floor(k*.6);j++){
@@ -617,14 +622,14 @@ const fittings={
  'ernesto':[bark,55,[19,153,171,336,358,489],[244,265]],
  'la-favorita':[milk,49,[232,328,339,499],[307],iron],
  'pinturas-benicassim':[inox,52,[27,474]],
- 'solea-house':[white,60,[39,137,183,327,365,466],[245,265],blue],
+ 'solea-house':[milk,52,[30,131],[103],white],
  'taberna-la-nina':[coal,81,[10,177,200,321,344,498],[252,273]],
  'la-dispensa':[bark,97,[36,199,271,339,466],[262,282],coal],
  'che-fame-da-lupi':[coal,66,[18,105,187,210,487],[94,118]],
  'mala-pecora':[coal,69,[32,160,179,478],[84,107],iron],
  'susana':[milk,10,[338,446],[],bark],
  'homo-panis':[bark,48,[39,138,238,291,378,465],[363,394],brass],
- 'lerele-tasca':[bark,67,[36,202,240,469],[109,127],coal],
+ 'lerele-tasca':[milk,57,[41,204],[111,128],milk],
  'monxo-s-burger':[coal,8,[39,253]],
  'beni-sport':['#96b929',69,[125,155,250,344,419],[237,263],white],
  'adara':[inox,76,[18,130,205,400,485],[417]],
@@ -717,11 +722,10 @@ export function bayerTrim(store,b,depth){
  }else if(id==='pinturas-benicassim'){
    header(iron,244,249,458,.125)
  }else if(id==='solea-house'){
-   for(let x of [90,417]){
-     shade(milk,65,.66,x,118,blue,.27)
-     for(let j=-2;j<3;j++)b(blue,x+24*j,63,.345,11,4,.609,0,.27)
-   }
-   light([172,339],6)
+   shade('#fffbef',56,1.732,291,403,white,.247)
+   posts(white,[308,427],79,157)
+   header(white,159,368,129,.204)
+   light([200,461],92)
  }else if(id==='taberna-la-nina'){
    for(let x of [92,419])header(bark,167,x,156,.21)
    light([132,379])
@@ -736,7 +740,7 @@ export function bayerTrim(store,b,depth){
  }else if(id==='homo-panis'){
    header(milk,241,142,200,.137);light([41,477])
  }else if(id==='lerele-tasca'){
-   header('#a97441',177,353,228,.136);light([51,262,453],5)
+   header(milk,206,379,166,.139);light([24,478],5)
  }else if(id==='monxo-s-burger'){
    light([113,304,465]);header(coal,41,148,218,.135)
  }else if(id==='beni-sport'){

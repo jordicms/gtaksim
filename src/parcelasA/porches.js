@@ -1,0 +1,57 @@
+import {cornerPlan} from './esquinero.js'
+import {parkingPlan} from './chapa.js'
+import {porticoPlan} from './galerias.js'
+import {stairCurve} from './torreta.js'
+import {dist} from '../geo.js'
+import {surveyedFaces,edgeId} from './alzados.js'
+
+// A BU ring can represent the outside of an upstairs gallery. Recess
+// ONLY the walkable bays of its ground floor. Return each pier to the
+// street plane and leave the full polygon intact for the roof survey.
+export function privateGround(map){
+ const buildings=map.buildings
+ const replacements=new Map(),arcades=new Map()
+ for(const [id,i,stamp,,f] of surveyedFaces){
+   const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
+   if(!b||edgeId(b,i)!==stamp)continue
+   if(f.cornerPorch){
+     const {body,pillar,step}=cornerPlan(b.p,i,f.cornerPorch)
+     arcades.set(id,[body,pillar,...step?.guards??[]])
+     continue
+   }
+   if(f.shelter){
+     arcades.set(id,parkingPlan(b.p,f.shelter).piers)
+     continue
+   }
+   if(f.colonnade){
+     arcades.set(id,porticoPlan(b.p,i,f.colonnade).piers)
+     continue
+   }
+   if(!slots?.length&&!f.turret)continue
+   const a=b.p[i],end=b.p[(i+1)%b.p.length],len=dist(a,end)
+   const dx=(end[0]-a[0])/len,dz=(end[1]-a[1])/len
+   const point=(u,d)=>[a[0]+u*dx-dz*d,a[1]+u*dz+dx*d]
+   if(!replacements.has(id))replacements.set(id,[])
+   if(f.turret){
+     replacements.get(id)[i]=stairCurve(len,f.turret).reverse().map(([u,d])=>point(len-u,-d))
+     continue
+   }
+   const profile=[]
+   for(const {t,w,d} of slots.reverse()){
+     const u=len*(1-t),l=u-w/2,r=u+w/2
+     profile.push(point(l,0),point(l,d),point(r,d),point(r,0))
+   }
+   replacements.get(id)[i]=profile
+ }
+ if(!replacements.size&&!arcades.size)return buildings
+ const out=buildings.slice()
+ for(const [id,faces]of replacements){
+   const b=buildings[id]
+   out[id]={...b,p:b.p.flatMap((p,i)=>faces[i]?[p,...faces[i]]:[p])}
+ }
+ for(const [id,piers]of arcades){
+   out[id]={p:piers[0]}
+   for(const p of piers.slice(1))out.push({p})
+ }
+ return out
+}

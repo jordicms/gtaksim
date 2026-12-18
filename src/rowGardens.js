@@ -3,6 +3,7 @@ import {buildingIndex,dist} from './geo.js'
 import {facadeBuilding} from './shopStands.js'
 import {approach,cornerWall,porchCatalog} from './porchRows.js'
 import {courtyardLand} from './arcades.js'
+import {lotPlan,measuredYard} from './parcelasA/parcelas.js'
 import {edgeMark} from './rowHomes.js'
 
 const midpoint=(a,b)=>a.map((v,i)=>(v+b[i])/2)
@@ -47,12 +48,13 @@ export function rowGardens(map,obstacles=[],families=plans){
 // middle of the street-facing edge. A negative v points into the plot.
 export function frontGardens(map,obstacles=[],families=plans){
  const plots=[],reserved=[],fields=[]
- const homes=porchCatalog(map),ramps=[]
+ const homes=porchCatalog(map),ramps=[...lotPlan(map).ramps]
  const roadIds=new Set(map.roads?.map(r=>r.id))
  for(const [style,series] of families.yards||[]){
    if(series.some(([i,stamp,,id])=>!roadIds.has(id)||!map.buildings[i]||edgeMark(map.buildings[i],0)!==stamp))continue
    const shared=series[0][1]
    for(const [order,[index,seed,parcel,road,x1,z1,x2,z2,d,g,span,flags]] of series.entries()){
+     if(measuredYard(index,parcel))continue
      const left=[x1*.01,z1*.01],right=[x2*.01,z2*.01]
      const [x,z]=midpoint(left,right),w=dist(left,right),depth=d*.01
      const dx=(right[0]-left[0])/w,dz=(right[1]-left[1])/w

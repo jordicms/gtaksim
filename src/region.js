@@ -1,3 +1,6 @@
+import {lotPlan,keepLine} from './parcelasA/parcelas.js'
+import {lotColours} from './parcelasA/suelo.js'
+import {exteriors} from './parcelasA/exterior.js'
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
 import {numberTiles} from './enamel.js'
 import {limestone} from './limestone.js'
@@ -46,6 +49,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks,viario}=map.street||map.inland||{}
  const manual=protectedLand(map)
  const {floor,edges}=privatePools(map)
+ const lots=lotPlan(map),reserve=buildingIndex(lots.reserved)
  const painters=painterGates(map),painted=buildingIndex(painters.obstacles)
  const walls=partyWalls(map),wallAt=buildingIndex(walls.obstacles)
  const deckAt=buildingIndex([...edges.values()].filter(q=>q.outer).map(q=>({p:q.outer})))
@@ -54,7 +58,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -71,21 +75,30 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   cover([a,b],w+9,cell=>cell.roads.push([a,b,w]))
  }
  for(const [k,p]of [...(map.walls||[]),...(map.tracks||[]),...(map.borders||[])])for(let i=1;i<p.length;i++){
-  const a=p[i-1],b=p[i],n=Math.ceil(dist(a,b)/7)
   if(k==='river'){
     // A seasonal channel follows the actual facets, even where it crosses
     // a steep hairpin. Include the same overlap as other terrain markings.
+    const a=p[i-1],b=p[i]
     cover([a,b],5,cell=>cell.rivers.push([a,b]))
     continue
   }
-  const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
-  for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
+  for(const [a,b] of keepLine(lots.cut,p,i-1)){
+    const n=Math.ceil(dist(a,b)/7)
+    const point=j=>a.map((v,k)=>v+(b[k]-v)*j/n)
+    for(let j=0;j<n;j++)at(...point(j+.5)).lines.push([k,point(j),point(j+1)])
+  }
  }
  if(walls.lot){
    const t=walls.lot
    at(...t.point(48,6.12)).oldFence=t
    cover(t.bounds,3,cell=>cell.lot=t)
    for(const crown of t.trees)at(...crown).crowns.push(crown)
+ }
+ for(const t of lots.rows){
+   at(...t.point(t.length/2)).lots.push(t)
+   // Soil is rasterised independently for each cell. The centre of
+   // the fence and the bed behind it need not fall in the same one.
+   if(t.beds)cover(t.beds.flatMap(([, ...p])=>p.map(([u,d])=>t.point(u,d))),3,cell=>cell.beds.push(t))
  }
  for(const row of painters.rows){
    at(...row.anchor).entrances.push(row)
@@ -144,7 +157,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
-   if(poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||painted(x,z,1.128)||paths(x,z,.997))return
+   if(reserve(x,z,.36)||poolAt(x,z,.56)||deckAt(x,z,.43)||wallAt(x,z,.48)||painted(x,z,1.128)||paths(x,z,.997))return
    if(!clear()){
      width*=.71
      if(!clear())return
@@ -286,7 +299,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
-  const trim=cell.plots.length||cell.entrances.length?fenceDetails(root):null
+  const trim=cell.plots.length||cell.entrances.length||cell.lots.length?fenceDetails(root):null
+  if(cell.lots.length)exteriors(cell.lots,b,trim,height,root,forest,foliage,props)
   const masonry=cell.entrances.length||cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
   if(cell.entrances.length){
     const row=cell.entrances.find(t=>t.j===1)
@@ -320,7 +334,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length)return
+   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -337,6 +351,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(plan)paintCourt(ctx,plan)
     else ctx.fill()
    }
+   lotColours(ctx,cell.beds)
    // Carry hedge lines and canopy contact to the low-poly view even
    // after the individual branches, fences and posts leave the scene.
    for(const kind of ['gardenEdge','patioEdge']){
