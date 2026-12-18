@@ -2,6 +2,7 @@ import {sections} from './sections.js'
 import {curbs,footHeight} from './curbs.js'
 import {reservations,park} from './parking.js'
 import {clamp} from '../geo.js'
+import {contorno} from './glorieta.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
 // aporta solo sus tablas. Ver ./b1 y ./b2.
@@ -97,6 +98,9 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
      return d
    }
  }
+ // La isleta de cada glorieta es un sólido: no se cruza en coche ni a pie.
+ plan.rings=lote.rings||[]
+ for(const g of plan.rings)if(g.isla)obstacles.push({p:contorno(g),lote:nombre})
  plan.corners=[]
  plan.sites=[]
  plan.pavement=footHeight(plan.runs,plan.corners)

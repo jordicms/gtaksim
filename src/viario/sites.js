@@ -170,7 +170,7 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
  sign(run(24019596),-177.62,-1.85,'access',true)
  if(run(1075174454)){
    add('sign',lotPoint(15.71,-11.93),lotAngle+Math.PI,'closed')
-   sign(corte,-134.32,-2.65,'parking')
+   sign(corte,-134.32,-3.45,'parking')
    for(const k of [-1,1]){
      for(const u of [-12.51,-5.33,2.03,9.21])add('tree',lotPoint(u,1.12*k),lotAngle,'small')
      for(const u of [-10.2,-7.86,-2.85,-.54,4.31,6.78,11.67,14.01])add('bollard',lotPoint(u,1.28*k),lotAngle)

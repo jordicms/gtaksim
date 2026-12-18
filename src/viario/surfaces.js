@@ -1,5 +1,5 @@
 import {clamp,move} from '../geo.js'
-import {bike,edge,opening,outer,rise,tiled} from './curbs.js'
+import {bike,edge,extra,opening,outer,rise,tiled} from './curbs.js'
 import {stationSquare} from './station.js'
 import {cornerSurfaces} from './junctions.js'
 
@@ -9,6 +9,7 @@ function breaks(r){
  const cuts=[...r.stations]
  for(const {lo,hi} of r.openings)cuts.push(lo-.7,lo,hi,hi+.7)
  for(const {lo,hi} of r.bays)cuts.push(lo-.78,lo,hi,hi+.78)
+ for(const {lo,hi} of r.wides||[])cuts.push(lo,hi)
  for(const {s,width} of r.cuts)for(const k of [-1,1])cuts.push(s+k*width/2,s+k*(width/2+.88))
  if(r.id===467794289)cuts.push(12,31)
  if(r.kind==='corte')cuts.push(59.67)
@@ -27,9 +28,10 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
  for(const r of viario.runs.values()){
    const {w,at,kind,length}=r,half=w/2,steps=breaks(r)
    const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
-   const lane=shared?paving:kind==='concrete'?gravel:asphalt
-   const color=shared?'#bbbec2':kind==='concrete'?'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
-   const tile=old?'#f4e3cd':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
+   const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
+   const lane=shared?paving:concrete?gravel:asphalt
+   const color=rosy?'#d9b8ab':shared?'#bbbec2':concrete?'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
+   const tile=old?'#f4e3cd':rosy?'#e6cbbf':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
      high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6'
    const q=(s,d,y)=>ground(at(s,d),y)
    const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
@@ -63,13 +65,14 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    for(let i=1;i<steps.length;i++){
      const a=steps[i-1],b=steps[i],m=(a+b)/2
      if(b-a<.0005)continue
-     const floor=shared?.018:kind==='concrete'?.016:.006
+     const floor=shared?.018:concrete?.016:.006
      band(lane,a,b,-half,half,floor,color)
      for(const k of [-1,1]){
        const outside=outer(r,m,k)
        if(!outside)continue
        const x=edge(r,a,k),z=edge(r,b,k),d=edge(r,m,k),cycle=bike(r,m,k)
-       const open=opening(r,m,k)
+       const open=opening(r,m,k),base=half+extra(r,m,k)
+       if(base>half)band(lane,a,b,k*half,k*base,floor,color)
        if(open){
          // A recessed base under the mouth fills the strips between the
          // through street and the slightly oblique branch.
@@ -88,8 +91,8 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
              paving.quad(g(a,half+.15,.06),g(b,half+.15,.06),g(b,half+.24),g(a,half+.24),'#c4c7c1')
            }
          }else asphalt.quad(g(a,half),g(b,half),g(b,d),g(a,d),kind==='corte'||r.cycle?'#d48574':'#f4f3f0')
-       }else if(d>half+.001){
-         asphalt.quad(q(a,k*half,.006),q(b,k*half,.006),q(b,k*z,.006),q(a,k*x,.006),
+       }else if(d>base+.001){
+         asphalt.quad(q(a,k*base,.006),q(b,k*base,.006),q(b,k*z,.006),q(a,k*x,.006),
            gran&&r.id===467794289&&m<31?'#ffffff':'#e0dfd9',1,.15,.41)
        }
        if(open)continue

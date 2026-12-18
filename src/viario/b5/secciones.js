@@ -36,6 +36,10 @@ export const aparcamiento=[
  [169409381,1,-180,-221,2.04],[169409381,1,-243,-294,2.04],[169409381,1,-306,-359,2.04]
 ]
 
+// La calzada real llega 1,5 m más al oeste que el perfil de A, como en
+// los últimos metros de A: bordillo a 3,1 m del eje y tapias a 4,6 m.
+export const ensanches=[[169409381,-1,-360,-180,1.5,4.6]]
+
 export const aceras=[]
 
 // Los dos pasos mapeados de la Corte, a cada lado de la boca de Las Vegas.

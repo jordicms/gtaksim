@@ -184,7 +184,8 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    }
  }
  assert.ok(con>=90,con)
- assert.equal(acceso.size,0)
+ // Callejones vecinales de 3,3 m: Magnòlia, Gladiol y su ramal.
+ assert.deepEqual([...acceso].sort(),[1553629400,24884002,24884003,24884004].sort())
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
@@ -260,10 +261,14 @@ test('La acera eleva al peatón y la calzada queda a cota de rodadura',()=>{
 
 test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
  const lineas=[]
- b.draw({viario:b,map,paint:'paint',strip:(layer,p,q,w,o,y,c)=>{
+ const caras=[]
+ const capa={quad:(...v)=>caras.push(v.slice(0,4)),tri:(...v)=>caras.push(v.slice(0,3))}
+ b.draw({viario:b,map,paint:capa,asphalt:capa,paving:capa,gravel:capa,height:()=>0,strip:(layer,p,q,w,o,y,c)=>{
    assert.ok([...p,...q,w,y].every(Number.isFinite))
    lineas.push([p,q,w,y])
  }})
+ // Las glorietas dibujan calzada anular, gorjal e isleta con vértices válidos.
+ assert.ok(caras.length>300&&caras.every(v=>v.every(q=>q.length===3&&q.every(Number.isFinite))))
  assert.ok(lineas.length>b.marks.length*3)
  // Eje discontinuo solo en Elíes, Ferrocarril y los tramos de dos carriles de la Gran Avinguda.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')

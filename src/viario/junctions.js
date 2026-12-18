@@ -43,7 +43,7 @@ export function corners(runs){
  join(lower(-445.34,1),end(467794284,-82.8,1),[-450.34,-77.02],gran)
  join(upper(-465.48,-1),end(467794281,-66.55,-1),[-460.36,-72.19],gran)
  join(lower(-445.34,-1),end(467794281,-65.51,1),[-450.45,-71.91],gran)
- join(lower(-184,1),corte(-65.1,-1),[-180.68,-62.59],turn)
+ join(lower(-184,1),corte(-65.1,-1),[-182.18,-62.59],turn)
  join(lower(-184,-1),corte(-55.53,-1),[-181.28,-57.42],turn)
  return returns
 }

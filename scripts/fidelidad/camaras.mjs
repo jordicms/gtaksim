@@ -2,7 +2,7 @@
 // Lee scripts/viario-<lote>/camaras.json, con filas [nombre, vía, eje (0 = X,
 // 1 = Z), valor], y escribe docs/fidelidad/viario-<lote>/camaras.csv. Cada
 // cámara mira a lo largo de su vía en el sentido almacenado, a 1,2 m y a
-// las 15:43.
+// las 15:43. Una fila [nombre, [x, z], [x, z]] fija el punto y la mira.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {yaw} from '../../src/geo.js'
 const lote=process.argv[2]
@@ -10,6 +10,11 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 const lista=JSON.parse(readFileSync(`scripts/viario-${lote}/camaras.json`))
 const filas=['clave,nombre,via,x,z,rumbo,altura,hora']
 for(const [nombre,id,eje,valor] of lista){
+ // [nombre, [x, z], [x, z]]: cámara libre en un punto, mirando a otro.
+ if(Array.isArray(id)){
+   filas.push(`"${Math.floor(id[0]/180)},${Math.floor(id[1]/180)}",${nombre},,${id[0].toFixed(1)},${id[1].toFixed(1)},${yaw(id,eje).toFixed(3)},1.2,943`)
+   continue
+ }
  const r=map.roads.find(t=>t.id===id)
  if(!r)throw new Error('Sin vía '+id)
  let hecho=false

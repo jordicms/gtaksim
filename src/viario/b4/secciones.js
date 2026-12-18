@@ -66,10 +66,34 @@ export const perfiles=new Map([
  [24019529,[4.8,3.4,0,'b1']],
  // Gregal: un carril, fila en línea sin marcar y paseo de palmeras
  [24019527,[3.4,3.2,4.3,'b1']],
- comoA(CORTE),comoA(169409383,'b1',CORTE),comoA(24842278,'b1',CORTE)
+ comoA(CORTE),comoA(169409383,'b1',CORTE),comoA(24842278,'b1',CORTE),
+ // Calles de coexistencia de la plaza, entre Gregal y la Corte. La
+ // primera y la tercera son de adoquín rosado a un solo nivel, con coches
+ // en línea sin marcar. La segunda es un carril de asfalto con bandas de
+ // adoquín a su misma cota.
+ [1033556427,[3.4,6.9,0,'b1-adoquin']],
+ [1033556428,[3.2,3.6,4.5,'b1-ras']],
+ [1033556426,[3,4.8,4.1,'b1-adoquin']],
+ // Callejones vecinales entre tapias o setos, sin aceras. Magnòlia es
+ // de hormigón; Gladiol y el ramal, de asfalto.
+ [1553629400,[3.4,0,0,'b1-hormigon']],
+ [24884002,[3.3,0,0,'b1-hormigon']],
+ [24884003,[3.3,0,0,'b1']],
+ [24884004,[3.2,0,0,'b1']]
 ])
 
-export const acceso=new Set()
+// Callejones de unos 3,3 m con doble sentido en el mapa: dos coches no se
+// cruzan. Quedan como acceso vecinal, sin tráfico de paso, igual que los
+// accesos laterales de A.
+export const acceso=new Set([1553629400,24884002,24884003,24884004])
+
+// Glorietas: centro y radios leídos en la ortofoto, ±0,5 m. La de Mossén
+// Elíes es una explanada de asfalto sin isleta.
+export const glorietas=[
+ {c:[-806.8,113],isla:4.5,gorjal:6.7,fuera:11.5},
+ {c:[-805.1,296.7],isla:5.3,gorjal:7.8,fuera:13.8,verde:true},
+ {c:[-753.4,148],isla:0,gorjal:0,fuera:7.5}
+]
 
 // [vía, lado, desde, hasta, ancho, tipo]. La coordenada es X local en las
 // vías transversales y Z en las longitudinales, como en los demás lotes.
@@ -97,7 +121,9 @@ export const aparcamiento=[
  [467794277,-1,154,192,2.17],[467794277,1,154,192,2.01],
  [467794271,-1,264,344,2.17],[467794271,1,300,357,2.01],
  // Gregal: sin plazas frente a las dos calles de la plaza, donde gira el tráfico
- [24019527,1,-440,-376,2,'unpainted'],[24019527,1,-362,-245,2,'unpainted'],[24019527,1,-231,-205,2,'unpainted']
+ [1033556427,-1,97,135,2.3,'unpainted'],
+ [1033556426,-1,104,157,2,'unpainted'],[1033556426,1,104,157,2,'unpainted'],
+ [24019527,1,-440,-376,2,'unpainted'],[24019527,1,-362,-251,2,'unpainted'],[24019527,1,-231,-205,2,'unpainted']
 ]
 
 // Gregal: el paseo norte mide unos 6 m entre X ≈ −240 y −350.
@@ -129,6 +155,7 @@ export const pasos=[
  [223025596,157.2],[223025596,210.1],[223025594,277.4],
  [23957917,100.6],[563917383,346.5],[1154856032,-308.8],
  [169409386,73.5],[1017310423,145],[467794275,227],
+ [1033556428,-358.8],[1033556428,-253.7],
  [169409381,31.7],[169409381,54.4],[169409381,111.7],[169409381,147.7]
 ]
 

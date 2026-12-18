@@ -71,12 +71,24 @@ const crossingsA=[
  [224867485,-368.8],[224867485,-272.9],[224867485,-189.2],[169409381,-49.3]
 ]
 
-export const tiled=r=>r.kind==='shared'||r.kind==='dolors'
+// Lotes posteriores: 'b1-adoquin' es calzada de adoquín a un solo nivel y
+// 'b1-ras' calzada de asfalto con las bandas laterales a su misma cota.
+export const tiled=r=>r.kind==='shared'||r.kind==='dolors'||r.kind==='b1-adoquin'
+
+// Ensanche de la calzada hacia un solo lado, sin mover el eje ni el carril
+// de circulación: [vía, lado, desde, hasta, metros, trasdós de la acera].
+// La Corte al norte de la boca de Torre: bordillo oeste a unos 3,1 m del
+// eje y tapias a 4,5 m (PNOA 2024-07, ±0,5 m). Ver docs/fidelidad/cierre-b.
+const widesA=[[169409381,-1,-180,-61,1.5,4.5]]
+const wide=(r,s,k)=>r.wides?.find(w=>w.k===k&&s>=w.lo&&s<=w.hi)
+export const extra=(r,s,k)=>wide(r,s,k)?.extra??0
 
 // Distance to the back of the footway. In Joaquín Ibáñez the parcel
 // line steps in by the sports hall. The east walk at the Moll widens
 // between its corners. Do not pave all the way to an inset fence.
 export function outer(r,s,k){
+ const w=wide(r,s,k)
+ if(w?.back)return w.back
  // A later lot may keep a constant walk behind a kerb that steps out.
  if(r.back)return r.back(s,k)
  if(r.kind==='head'){
@@ -96,7 +108,7 @@ export function bike(r,s,k){
 }
 
 export function edge(r,s,k){
- let d=r.w/2+bike(r,s,k)
+ let d=r.w/2+extra(r,s,k)+bike(r,s,k)
  for(const b of r.bays)if(k===b.k&&s>b.lo-.78&&s<b.hi+.78)
    d=Math.max(d,r.w/2+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
  // Narrow the three lanes into two before the parallel parking at Gran.
@@ -106,7 +118,7 @@ export function edge(r,s,k){
 
 export const opening=(r,s,k)=>r.openings.some(o=>(!o.k||o.k===k)&&o.lo<=s&&o.hi>=s)
 export function rise(r,s,k){
- if(tiled(r))return .021
+ if(tiled(r)||r.kind==='b1-ras')return .021
  let factor=1
  for(const c of r.cuts)if(!c.k||k===c.k)
    factor=Math.min(factor,clamp((Math.abs(c.s-s)-c.width/2)/.88,0,1))
@@ -118,7 +130,6 @@ export function rise(r,s,k){
 export function curbs({runs,closures},map,setbacks,lot){
  // A later lot brings its own tables and opens its own mouths.
  const mouths=lot?[]:mouthsA,parking=lot?.parking??parkingA,crossings=lot?.crossings??crossingsA
- lot?.mouths(runs,map,edge,outer)
  const marks=[],gates=[],repainted=new Set()
  function interval(id,k,a,b){
    const r=runs.get(id)
@@ -127,6 +138,13 @@ export function curbs({runs,closures},map,setbacks,lot){
    if(Math.abs(x-z)<.001)return
    return {k,lo:Math.min(x,z),hi:Math.max(x,z)}
  }
+ // Antes de abrir las bocas: las vías que llegan se detienen en el
+ // bordillo ya ensanchado.
+ for(const [id,k,a,b,extra,back] of lot?lot.wides||[]:widesA){
+   const o=interval(id,k,a,b)
+   if(o)(runs.get(id).wides??=[]).push({...o,extra,back})
+ }
+ lot?.mouths(runs,map,edge,outer)
  for(const args of mouths){
    const o=interval(...args)
    if(o)runs.get(args[0]).openings.push(o)
