@@ -19,7 +19,7 @@ export function enC3(x,z){
 
 // Secciones que cruzan X = −900 y comparten C1 o C2.
 export const SANT_TOMAS=[6.6,6.3,5.6,'b1']
-export const MOSCATELL=[3,4,3.6,'b1']
+export const MOSCATELL=[4.4,3.7,3.6,'b1']
 export const MAR=[3,0,0,'b1']
 // Ejes que siguen al este en C1 (Sant Tomàs, la Mar) o en C2 (Moscatell).
 export const conC1=[772875464,43941624]
@@ -27,9 +27,11 @@ export const conC2=[23977351]
 
 // [calzada, trasdós izquierdo, trasdós derecho, tipo]. Cero: sin acera.
 export const perfiles=new Map([
- // Santa Àgueda: un carril, fila en línea sin marcar al oeste y acera
- // estrecha a cada lado
- [46581987,[3.6,5,3,'b1']],
+ // Santa Àgueda: 6,4 m de asfalto con la fila en línea sin marcar al
+ // oeste. Se conserva el carril cartográfico y la fila de 1,99 m que ya
+ // usaba el casco (src/town.js), con sus coches. El eje queda 0,6 m al
+ // este del centro real: al oeste no cabe acera.
+ [46581987,[4.4,0,3,'b1']],
  // Santa Àgueda al norte del casco: dos carriles y acera a cada lado
  [67497958,[6.6,5.2,0,'b1']],
  [586081329,[6.6,5.2,5,'b1']],
@@ -48,7 +50,8 @@ export const perfiles=new Map([
  // Sant Antoni: unos 6 m de asfalto descentrado respecto del eje
  [23912427,[5,4.3,0,'b1']],
  [468723581,[5,0,3.4,'b1']],
- // Moscatell: un carril y fila en línea sin marcar al oeste
+ // Moscatell: 6,3 m de fachada a fachada con coches en línea sin marcar
+ // al oeste. La fila no se dibuja: caería sobre la llegada de un local.
  [23977351,MOSCATELL],
  // Santa Rita y el Raïm: de fachada a fachada
  [23977316,[5.2,0,0,'b1']],
@@ -70,19 +73,17 @@ export const acceso=new Set([23946323,43941624,23977356,586081106])
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales, en el sentido almacenado.
 export const aparcamiento=[
- [46581987,-1,-435,-455,1.9,'unpainted'],[46581987,-1,-497,-544,1.9,'unpainted'],[46581987,-1,-574,-612,1.9,'unpainted'],
- [23977315,1,-942,-952,1.85,'unpainted'],[23977315,1,-984,-1016,1.85,'unpainted'],
- [23977351,-1,-586,-561,1.85,'unpainted']
+ // Santa Àgueda: la fila de siempre, cortada en los dos pasos
+ [46581987,-1,-417,-473,1.99,'unpainted'],[46581987,-1,-486,-612,1.99,'unpainted'],
+ [23977315,1,-942,-952,1.85,'unpainted'],[23977315,1,-984,-1016,1.85,'unpainted']
 ]
 
 // Las aceras se retiran donde otra calle entra en ángulo agudo y su
 // calzada caería bajo ellas.
 export const aceras=[
- // Santa Àgueda, la Vinya y Moscatell: el trasdós se ciñe a las fachadas.
- [46581987,-1,(r,s)=>s>5&&s<17?0:s<33?4.1:s<110?4.55:4.4],
+ // La Vinya y Moscatell: el trasdós se ciñe a las fachadas.
  [23977315,-1,(r,s)=>s>r.length-7?0:s>75&&s<88?2.5:3.05],
- // Moscatell: junto a la fila no queda sitio para acera al oeste.
- [23977351,-1,(r,s)=>s<62?0:s<77?2.7:3.7],
+ [23977351,-1,(r,s)=>s>62&&s<77?0:3.7],
  [46581986,-1,(r,s)=>s>58?0:6.3],
  [46581986,1,(r,s)=>s>58?0:5.6]]
 
