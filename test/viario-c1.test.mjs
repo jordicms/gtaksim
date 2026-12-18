@@ -28,7 +28,7 @@ const middle=(p,q)=>p.map((x,j)=>(x+q[j])/2)
 const edges=game.net.edges.filter(e=>enC1(...middle(e.from.p,e.to.p)))
 const route=(start,finish)=>game.net.gps(game.net.snap(finish,true))(start)
 const lots=lotsOf(a)
-// Ejes que llegan de A, B3 o B5 y siguen en C1.
+// Ejes que C1 comparte con A, B3, B5 o C2.
 const compartidas=map.roads.filter(r=>b.runs.has(r.id)&&lots.filter(l=>l.runs.has(r.id)).length>1)
 
 test('C1 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
@@ -43,11 +43,12 @@ test('C1 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-450),b)
  assert.equal(lotAt(a,-600,-270),a.b3)
  assert.equal(lotAt(a,-150,-270),a.b5)
- assert.equal(lotAt(a,-600,-600),undefined)
+ assert.equal(lotAt(a,-600,-600),a.c2)
 })
 
 test('Cada eje compartido conserva sus medidas al cruzar Z = −360',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deB3].sort((x,y)=>x-y))
+ // Font Pollosa y Agulles siguen al norte en C2.
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deB3,24000884,24000882].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){
@@ -132,7 +133,8 @@ test('Cota y colisión coinciden a ambos lados de Z = −360',()=>{
      }
    }
  }
- assert.equal(pares,compartidas.length)
+ // La Corte empalma por sus dos extremos: con B5 al sur y con C2 al norte.
+ assert.equal(pares,compartidas.length+1)
 })
 
 test('No se duplican plazas, pasos, vados ni coches con otros lotes',()=>{

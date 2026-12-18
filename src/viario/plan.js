@@ -13,6 +13,7 @@ import {planB3} from './b3/plan.js'
 import {planB4} from './b4/plan.js'
 import {planB5} from './b5/plan.js'
 import {planC1} from './c1/plan.js'
+import {planC2} from './c2/plan.js'
 import {stalls,tables} from '../shopStands.js'
 import premises from '../../data/locales.json' with {type:'json'}
 import {lotPlan} from '../parcelasA/parcelas.js'
@@ -42,7 +43,8 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  plan.b5=planB5(map,setbacks,obstacles,parked)
  plan.b4=planB4(map,setbacks,obstacles,parked)
  plan.c1=planC1(map,setbacks,obstacles,parked)
- plan.lots=[plan.b1,plan.b2,plan.b3,plan.b5,plan.b4,plan.c1].filter(Boolean)
+ plan.c2=planC2(map,setbacks,obstacles,parked)
+ plan.lots=[plan.b1,plan.b2,plan.b3,plan.b5,plan.b4,plan.c1,plan.c2].filter(Boolean)
  joinCuts(plan)
  return plan
 }

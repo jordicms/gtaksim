@@ -41,7 +41,7 @@ test('B3 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-100),a)
  // Al norte sigue el lote C1.
  assert.equal(lotAt(a,-600,-400),a.c1)
- assert.equal(lotAt(a,-600,-600),undefined)
+ assert.equal(lotAt(a,-600,-600),a.c2)
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = −180',()=>{
