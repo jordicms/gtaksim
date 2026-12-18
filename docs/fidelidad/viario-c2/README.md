@@ -18,7 +18,7 @@ Cifras de `casillas.csv`.
 
 | Casilla | Con sección | Vías | Pasos | Plazas | Sin sección | Estado |
 |---|---|---|---|---|---|---|
-| −5,−4 | 236 m | 3 | 3 | 24 | 947 m en 23 vías | **Parcial.** Solo el extremo oeste de Sarthou |
+| −5,−4 | 324 m | 5 | 3 | 24 | 858 m en 21 vías | **Parcial.** Extremo oeste de Sarthou, Moscatell y l'Alameda (estas dos, añadidas con C3) |
 | −4,−4 | 846 m | 10 | 7 | 110 | 0 | Tratada |
 | −3,−4 | 530 m | 11 | 8 | 39 | 167 m en 7 vías | Tratada, salvo los arcos y ramales de la glorieta |
 | −2,−4 | 407 m | 4 | 5 | 84 | 0 | Tratada |
@@ -73,9 +73,10 @@ como se ve en la ortofoto.
 
 ## Lo que queda sin hacer en C2
 
-- Casilla `-5,-4`: Avinguda de Barcelona, Juan Carlos I, l'Alameda, los viales
-  del aparcamiento comercial y la Rotonda del Pont de Ferro. 947 m. Encaja con
-  la esquina de la estación que quedó pendiente en C1.
+- Casilla `-5,-4`: los viales del aparcamiento comercial y la Rotonda del Pont
+  de Ferro. Avinguda de Barcelona y Juan Carlos I se dejan fuera a propósito:
+  ya tenían un tratamiento propio mejor que la sección del lote (ver la ficha
+  de C3). 858 m sin sección.
 - Acceso de servicio al este de la Corte (329262103 y 37853194). 48 m.
 - El tramo de Torre d'en Doménec que cae en C1 (15 m) sigue sin sección.
 

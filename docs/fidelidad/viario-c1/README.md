@@ -18,7 +18,7 @@ Cifras de `casillas.csv` (generado con `scripts/fidelidad/tablas.mjs`).
 
 | Casilla | Con sección | Vías | Pasos | Plazas | Sin sección | Estado |
 |---|---|---|---|---|---|---|
-| −5,−3 | 414 m | 4 | 5 | 35 | 723 m en 22 vías | **Parcial.** Falta la esquina de la estación |
+| −5,−3 | 451 m | 5 | 5 | 35 | 686 m en 21 vías | **Parcial.** Falta la esquina de la estación (la Mar, añadida con C3) |
 | −4,−3 | 706 m | 8 | 1 | 60 | 123 m en 4 vías | Casi completa. Faltan dos fondos de saco |
 | −3,−3 | 573 m | 8 | 3 | 85 | 0 | Tratada |
 | −2,−3 | 471 m | 5 | 3 | 92 | 0 | Tratada |
@@ -65,7 +65,8 @@ Lecturas sobre PNOA (IGN, vuelo de julio de 2024), con ±0,5 m. Son
 
 - Esquina de la estación en `-5,-3`: Rotonda del Pont de Ferro, tramos norte del
   Clot (690922446, 689505088), trozos de Sant Tomàs y Sant Antoni y los viales
-  de servicio 3163591xx. 723 m.
+  de servicio 3163591xx. 686 m. Sant Tomàs se deja fuera a propósito (ver la
+  ficha de C3).
 - Los dos fondos de saco de Carta Pobla (24019944 y 24019946) y los arranques de
   Albocàsser, Balma y Torre d'en Doménec. 123 m.
 - En Pérez Bayer no hay plazas del lote en el lado este: allí está el

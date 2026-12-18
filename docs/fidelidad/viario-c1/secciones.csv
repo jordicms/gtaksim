@@ -1,8 +1,8 @@
 via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
 23911759,"Carrer de Violant de Casalduch",sí,325,3.6,4.4,3.80,2.70–3.60,b1,—,"izq 14–54 m · 2.2 m; izq 60–200 m · 2.2 m; izq 206–258 m · 2.2 m; izq 264–313 m · 2.2 m; der 68–118 m · 2 m; der 125–201 m · 2 m; der 224–256 m · 2 m; der 270–313 m · 2 m",0,8,4,75,38
 24000816,"Carrer de Violant de Casalduch",sí,377,3.6,4.4,3.00–4.70,3.20,b1,—,"izq 12–133 m · 2.3 m; izq 147–168 m · 2.3 m; izq 194–351 m · 2.3 m; der 12–126 m · 2.3 m; der 133–168 m · 2.3 m; der 194–312 m · 2.3 m; der 317–351 m · 2.3 m",3,8,4,94,51
-24000882,"Carrer de les Agulles",sí,136,3.8,4.4,7.10,5.60,b1,—,"izq 20–77 m · 2.1 m; izq 93–125 m · 2.1 m; der 20–83 m · 2.1 m; der 89–125 m · 2.1 m",2,2,1,28,15
-24000884,"Carrer de la Font Pollosa",sí,121,4,4.4,4.80–6.50,5.70,b1,—,"izq 2–102 m · 2.2 m; der 2–102 m · 2.2 m",1,1,0,32,17
+24000882,"Carrer de les Agulles",sí,136,3.8,4.4,7.10,5.60,b1,C2,"izq 20–77 m · 2.1 m; izq 93–125 m · 2.1 m; der 20–83 m · 2.1 m; der 89–125 m · 2.1 m",2,2,1,28,15
+24000884,"Carrer de la Font Pollosa",sí,121,4,4.4,4.80–6.50,5.70,b1,C2,"izq 2–102 m · 2.2 m; der 2–102 m · 2.2 m",1,1,0,32,17
 24002399,"Carrer del Concejal Juan Bonet Tárrega",sí,123,4,4.4,6.50,5.00,b1,—,"izq 19–105 m · 2.1 m; der 19–105 m · 2.1 m",2,2,0,28,13
 24003243,"Carrer d'Oceania",sí,71,3.2,4.4,1.98,2.48,b1,A+B3,"",0,2,1,0,0
 24003244,"Carrer de Girona",sí,133,3.4,4.4,1.00,3.00,b1,—,"der 15–125 m · 1.9 m",0,3,0,18,10
@@ -12,8 +12,9 @@ via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,
 24739059,"Carrer de Terramar",no,84,4.7,4.4,0.85,0.85,b1,—,"",0,1,1,0,0
 24883258,"Carrer de la Carta Pobla",no,25,3.4,4.4,0,0,b1,—,"",0,1,0,0,0
 24883391,"Carrer de Violant de Casalduch",no,30,4.4,4.4,0,0,b1,—,"",0,1,0,0,0
+43941624,"Carrer de la Mar",sí,36,3,2.88,0,0,b1,C3,"",0,1,0,0,0
 71810138,"Carrer del Clot",sí,110,3.2,4.4,0,5.00,b1,B3,"",2,4,1,0,0
-169409381,"Carrer de la Corte",sí,181,3.19,4.4,3.00,3.31–3.77,b1,A+B4+B5,"der 2–23 m · 2.04 m; der 53–179 m · 2.04 m",1,2,2,20,9
+169409381,"Carrer de la Corte",sí,181,3.19,4.4,3.00,3.31–3.77,b1,A+B4+B5+C2,"der 2–23 m · 2.04 m; der 53–179 m · 2.04 m",1,2,2,20,9
 297971727,"Carrer de Girona",no,21,5,4.4,0.90,0.90,b1,—,"",0,2,0,0,0
 316359130,"Passeig de Pérez Bayer",sí,152,3.2,4.4,0.60,4.90,b1,B3,"",2,4,0,0,0
 467794289,"Gran Avinguda Jaume I",no,67,6.6,6.6,4.36,3.41,b1-eje,A+B3,"",1,3,1,0,0

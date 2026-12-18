@@ -1,0 +1,19 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23912427,"Carrer de Sant Antoni",sí,139,5,4.4,1.80,0,b1,—,"",2,7,0,0,0
+23912576,"Carrer de Santa Àgueda",no,20,6.6,6.6,0,0,b1,—,"",0,4,0,0,0
+23946323,"Carrer Bayer",sí,108,4,4.4,0,0,b1,—,"",0,3,0,0,0
+23977315,"Carrer de la Vinya",sí,150,3.4,4.4,0.80–1.35,2.75,b1,—,"der 24–37 m · 1.85 m; der 75–95 m · 1.85 m; der 102–114 m · 1.85 m",2,4,0,7,4
+23977316,"Carrer de Santa Rita",sí,104,5.2,4.4,0,0,b1,—,"",1,4,0,0,0
+23977351,"Carrer Moscatell",sí,113,4.4,4.4,1.50,1.40,b1,C2,"",1,3,0,0,0
+23977356,"Carrer del Raïm",no,47,4,4.4,0,0,b1,—,"",0,1,0,0,0
+23977433,"Carrer de la Sentinella",sí,43,4.4,4.4,0,0,b1,—,"",0,3,0,0,0
+23986201,"Carrer de Santa Àgueda",sí,16,4.4,4.4,0,0,b1,—,"",0,4,0,0,0
+43941624,"Carrer de la Mar",sí,19,3,2.88,0,0,b1,C1,"",0,1,0,0,0
+46581987,"Carrer de Santa Àgueda",sí,232,4.4,4.4,0,0.80,b1,—,"izq 14–81 m · 1.99 m; izq 96–223 m · 1.99 m",2,7,0,3,3
+67497958,"Carrer de Santa Àgueda",no,23,6.6,6.6,1.90,0,b1,—,"",0,4,0,0,0
+67497964,"Carrer de Santa Rita",no,62,5,4.4,0,0,b1,—,"",0,2,0,0,0
+451752534,"Carrer de la Sentinella",no,38,4.4,4.4,0,0,b1,—,"",0,5,0,0,0
+468723581,"Carrer de Sant Antoni",sí,41,5,6.6,0,0.90,b1,—,"",0,2,0,0,0
+586081106,"Carrer de la Sentinella",sí,34,4,4.4,0,0,b1,—,"",0,2,0,0,0
+586081329,"Carrer de Santa Àgueda",no,77,6.6,6.6,1.90,1.70,b1,—,"",0,2,0,0,0
+1535906774,"Carrer de la Sentinella",no,26,4.4,4.4,0,0,b1,—,"",0,2,0,0,0

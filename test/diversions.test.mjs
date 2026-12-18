@@ -178,7 +178,9 @@ test('El tráfico señaliza, atraviesa Santa Rita y la Vinya y vuelve a Santa À
    const {driver,goal,van}=detour(s)
    let gap=Infinity,closest=Infinity
    const turns=[],roads=[]
-   for(let i=0;i<60*24;i++){
+   // 25 s: desde el lote C3 el paso de cebra de la Vinya tiene peatones y
+   // el conductor puede ceder 1,7 s antes de volver a Santa Àgueda.
+   for(let i=0;i<60*25;i++){
      s.tick(1/60)
      const name=driver.e.r.name
      if(roads.at(-1)!==name)roads.push(name)

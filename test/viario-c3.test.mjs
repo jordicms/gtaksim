@@ -78,7 +78,7 @@ test('El tramo se elige por posición: cada lado se dibuja una sola vez',()=>{
      if(dueno)assert.notEqual(dueno.road(r,m,m),r)
    }
  }
- assert.ok(cruces>=3,cruces)
+ assert.ok(cruces>=2,cruces)
 })
 
 test('Los nodos de navegación conservan el corte de X = −900 y el GPS lo cruza',()=>{
@@ -98,9 +98,9 @@ test('Los nodos de navegación conservan el corte de X = −900 y el GPS lo cruz
      if(Math.abs(v[0]+900)<1e-6)assert.ok(path.some(q=>dist(q,v)<1e-6),r.id+' pierde el corte '+v)
    }
  }
- // De Sant Tomàs a Santa Àgueda norte, por el casco.
- const ca=run(46581986),bo=run(586081329)
- const ruta=route(ca.at(ca.chain(-440)),bo.at(bo.chain(-690)))
+ // Por Santa Àgueda, del casco a su salida norte.
+ const ca=run(46581987),bo=run(586081329)
+ const ruta=route(ca.at(ca.chain(-450)),bo.at(bo.chain(-690)))
  assert.ok(ruta.some(p=>enC3(...p)))
  assert.ok(ruta.length>3)
  for(let i=1;i<ruta.length;i++)assert.ok(dist(ruta[i-1],ruta[i])<60)

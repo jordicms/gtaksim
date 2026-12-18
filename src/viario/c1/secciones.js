@@ -1,7 +1,7 @@
 import {abreBocas} from '../lote.js'
 import {profileA} from '../sections.js'
 import {perfiles as perfilesB3} from '../b3/secciones.js'
-import {SANT_TOMAS,MAR} from '../c3/secciones.js'
+import {MAR} from '../c3/secciones.js'
 
 // Lote C1 · franja de Violant de Casalduch. Seis casillas de 180 m:
 // X = −5 a 0 con Z = −3, justo al norte de B3 y B5. Datos propios del
@@ -52,9 +52,8 @@ export const perfiles=new Map([
  [297971727,[5,3.4,3.4,'b1']],
  [563917399,[5,3.3,3.3,'b1']],
  [24739059,[4.7,3.2,3.2,'b1']],
- // Esquina de la estación: Sant Tomàs y el callejón de la Mar llegan de
- // C3 con su sección.
- [772875464,SANT_TOMAS],
+ // Esquina de la estación: el callejón de la Mar llega de C3 con su
+ // sección.
  [43941624,MAR]
 ])
 

@@ -66,13 +66,9 @@ export const perfiles=new Map([
  [24019955,[6.4,4.2,4.3,'b1']],
  [24019998,[4.4,0,0,'b1']],
  [24019977,[4.8,0,0,'b1']],
- // Esquina oeste. Juan Carlos I: 8,4 m con eje pintado y aceras anchas.
- // Avinguda de Barcelona: bajo el arbolado no se lee el bordillo; se
- // conserva la anchura cartográfica. L'Alameda: camino del parque.
- [24030472,[8.4,8,6.2,'b1-eje']],
- [24031079,[4.4,0,0,'b1']],
- [470381888,[6.6,7,7,'b1']],
- [520371490,[6.6,0,0,'b1']],
+ // Esquina oeste. Juan Carlos I y la Avinguda de Barcelona no entran en
+ // el lote: ya tienen arbolado, setos y carril bici propios, que una
+ // sección genérica borraba. L'Alameda: camino del parque.
  [23977352,[4,0,0,'b1']],
  [23977351,MOSCATELL]
 ])
@@ -116,11 +112,6 @@ export const ensanches=[[169409381,-1,-720,-540,1.5,4.6]]
 
 // Dos edificios asoman a la acera de Carles Sarthou.
 export const aceras=[
- // Barcelona y Juan Carlos I: sin acera en el nudo donde entran las dos
- // calzadas de Sarthou y el ramal, que llegan en ángulo agudo.
- [470381888,1,(r,s)=>s<36?0:7],
- [470381888,-1,(r,s)=>s>14&&s<36?0:7],
- [24030472,-1,(r,s)=>s>r.length-52?0:8],
  [23958842,1,(r,s)=>s>157&&s<166?9.2:10.5],
  [37524041,1,(r,s)=>s>271&&s<280?9:10.5]]
 
@@ -133,10 +124,7 @@ export const pasos=[
  [24000995,-378.9],[24000995,-259],[24002371,-235.8],
  [24000883,-254.1],[24000883,-373.3],
  [24000884,-650.1],[24000884,-565.3],[24000882,-578],[24000882,-642.8],
- [169409381,-550],
- // Esquina oeste
- [520371490,-572.2],[520371490,-582.5],[470381888,-640],[470381888,-690.9],
- [24030472,-589.3],[24030472,-663.9],[24031079,-821.8]
+ [169409381,-550]
 ]
 
 export const bocas=abreBocas(perfiles,enC2)

@@ -47,8 +47,8 @@ test('C1 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
 })
 
 test('Cada eje compartido conserva sus medidas al cruzar Z = −360',()=>{
- // Font Pollosa y Agulles siguen al norte en C2; la Mar y Sant Tomàs, al oeste en C3.
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deB3,24000884,24000882,43941624,772875464].sort((x,y)=>x-y))
+ // Font Pollosa y Agulles siguen al norte en C2; la Mar, al oeste en C3.
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deB3,24000884,24000882,43941624].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){

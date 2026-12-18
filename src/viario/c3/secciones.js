@@ -18,11 +18,10 @@ export function enC3(x,z){
 }
 
 // Secciones que cruzan X = −900 y comparten C1 o C2.
-export const SANT_TOMAS=[6.6,6.3,5.6,'b1']
 export const MOSCATELL=[4.4,3.7,3.6,'b1']
 export const MAR=[3,0,0,'b1']
-// Ejes que siguen al este en C1 (Sant Tomàs, la Mar) o en C2 (Moscatell).
-export const conC1=[772875464,43941624]
+// Ejes que siguen al este en C1 (la Mar) o en C2 (Moscatell).
+export const conC1=[43941624]
 export const conC2=[23977351]
 
 // [calzada, trasdós izquierdo, trasdós derecho, tipo]. Cero: sin acera.
@@ -38,11 +37,9 @@ export const perfiles=new Map([
  // Enlaces de Santa Àgueda con Sant Tomàs
  [23912576,[6.6,0,0,'b1']],
  [23986201,[4.4,0,0,'b1']],
- // Sant Tomàs: dos carriles entre aceras arboladas. El abocinado del
- // extremo sur (468723579) asoma 1 m dentro de A y no se toca.
- [97410876,[6.6,0,0,'b1']],
- [46581986,SANT_TOMAS],
- [772875464,SANT_TOMAS],
+ // Sant Tomàs (46581986, 772875464, 97410876 y 468723579) no entra en el
+ // lote: el casco ya lo dibuja con su pavimento de bandas, arbolado, bancos
+ // y eje pintado (src/town.js), y una sección genérica lo empeoraba.
  // La Vinya: unos 7,8 m de fachada a fachada, con coches en línea sin
  // marcar a los dos lados por tramos. El eje queda cerca de la fachada
  // sur: allí solo cabe una acera, y la fila se dibuja al norte.
@@ -83,14 +80,11 @@ export const aparcamiento=[
 export const aceras=[
  // La Vinya y Moscatell: el trasdós se ciñe a las fachadas.
  [23977315,-1,(r,s)=>s>r.length-7?0:s>75&&s<88?2.5:3.05],
- [23977351,-1,(r,s)=>s>62&&s<77?0:3.7],
- [46581986,-1,(r,s)=>s>58?0:6.3],
- [46581986,1,(r,s)=>s>58?0:5.6]]
+ [23977351,-1,(r,s)=>s>62&&s<77?0:3.7]]
 
 // Pasos mapeados sobre vías con perfil.
 export const pasos=[
  [46581987,-410.2],[46581987,-479.6],[23977316,-490.5],
- [46581986,-419.4],[46581986,-458.1],[772875464,-498.4],
  [23912427,-1045.5],[23912427,-943.8],[23977315,-927.4],[23977315,-1038.5],
  [23977351,-549]
 ]
