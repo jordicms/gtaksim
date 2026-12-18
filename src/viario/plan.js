@@ -8,6 +8,7 @@ import {stationIsland} from './station.js'
 import {corners} from './junctions.js'
 import {joinCuts} from './lots.js'
 import {planB1} from './b1/plan.js'
+import {planB2} from './b2/plan.js'
 import {stalls,tables} from '../shopStands.js'
 import premises from '../../data/locales.json' with {type:'json'}
 
@@ -28,7 +29,8 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  // B1 parks last, so every car, seed and obstacle of A stays as it was.
  plan.inside=inA
  plan.b1=planB1(map,setbacks,obstacles,parked)
- plan.lots=[plan.b1].filter(Boolean)
+ plan.b2=planB2(map,setbacks,obstacles,parked)
+ plan.lots=[plan.b1,plan.b2].filter(Boolean)
  joinCuts(plan)
  return plan
 }
