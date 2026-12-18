@@ -1,8 +1,8 @@
 casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
-"-3,-3",23911759,"Carrer de Violant de Casalduch",1000,derecha,-430.86,-418.06,-430.71,-419.06,2.80,sí,3.85,0.022
-"-3,-3",23911759,"Carrer de Violant de Casalduch",1002,derecha,-405.26,-415.22,-405.23,-415.89,1.24,no,3.56,0.111
+"-3,-3",23911759,"Carrer de Violant de Casalduch",1000,derecha,-430.86,-418.06,-430.48,-421.04,2.80,sí,3.85,0.022
+"-3,-3",23911759,"Carrer de Violant de Casalduch",1002,derecha,-405.26,-415.22,-405.00,-417.88,1.24,no,3.56,0.111
 "-2,-3",23911759,"Carrer de Violant de Casalduch",1023,izquierda,-316.06,-415.66,-316.20,-414.32,3.21,sí,2.75,0.022
-"-2,-3",23911759,"Carrer de Violant de Casalduch",1228,derecha,-249.44,-398.28,-249.32,-399.40,1.24,no,2.15,0.111
+"-2,-3",23911759,"Carrer de Violant de Casalduch",1228,derecha,-249.44,-398.28,-249.11,-401.39,1.24,no,2.15,0.111
 "-4,-3",24000816,"Carrer de Violant de Casalduch",808,izquierda,-670.50,-447.31,-670.68,-444.95,1.24,no,8.89,0.111
 "-4,-3",24000816,"Carrer de Violant de Casalduch",742,izquierda,-605.02,-442.16,-605.13,-440.52,1.28,no,7.18,0.111
 "-4,-3",24000816,"Carrer de Violant de Casalduch",738,izquierda,-591.74,-441.42,-591.87,-439.62,2.80,sí,6.87,0.022
