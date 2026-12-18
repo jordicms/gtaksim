@@ -11,7 +11,7 @@ Los tres roces conocidos (`--conocidos`) y el resto de recomendaciones quedan co
 
 ## Resultado
 
-- **La Corte**: 124 m de A y 180 m de B5 pasan de 4,7 a 6,2 m entre bordillos.
+- **La Corte**: 119 m de A y 180 m de B5 pasan de 4,7 a 6,2 m entre bordillos.
 - **Siete vías nuevas con sección en B4** (633 m de eje): tres calles de adoquín de la plaza y cuatro carriles estrechos.
 - **Tres glorietas dibujadas** en B4: Romerets, Ferrocarril y la miniglorieta de Elíes.
 - Casillas: `-3,1` y `-2,0` quedan sin ninguna vía rodada sin sección, y `-2,1` solo con las del módulo de la avenida. `-4,1` baja de 174 a 71 m sin sección y `-3,0` de 167 a 105 m.
