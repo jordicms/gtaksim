@@ -1,0 +1,16 @@
+via,nombre,sentido_unico,longitud_en_b1_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23970425,"Carrer de la Comba",sí,243,4.4,4.4,5.80,4.10,"izq 23–124 m · 2.06 m · sin plazas nuevas; izq 159–226 m · 2.06 m · sin plazas nuevas; izq 232–241 m · 2.06 m · sin plazas nuevas; der 31–82 m · 2.1 m · sin plazas nuevas; der 98–124 m · 2.1 m · sin plazas nuevas; der 162–186 m · 2.1 m",3,7,1,3,1
+24883037,"Avinguda de la Mediterrània",no,406,6.4,6.6,1.80,1.50,"",2,4,0,0,0
+25924247,"Carrer de Teresa Tárrega García",sí,291,4.4,4.4,0,6.30,"der 8–120 m · 2.9 m; der 126–148 m · 2.9 m; der 170–244 m · 2.9 m",0,5,0,33,16
+25924248,"Carrer Gerardo Vallejo Ramón",sí,168,4.4,4.4,5.50,2.50,"izq 12–58 m · 2.3 m",2,5,1,6,4
+25924249,"Carrer del Cuarter",sí,77,7,4.4,3.50,3.00,"",2,4,0,0,0
+25924252,"Carrer Ramón Muntaner",no,260,7.6,6.6,4.80,5.00,"izq 12–103 m · 2.2 m; izq 109–127 m · 2.2 m; izq 147–247 m · 2.2 m",3,6,2,30,13
+25924253,"Carrer de Germà Colom",sí,122,4,4.4,2.90,4.60,"der 13–105 m · 2.3 m",1,2,0,14,4
+25924254,"Carrer del 25 d'Abril",sí,73,3.9,4.4,3.05,4.65,"der 13–73 m · 2.1 m",0,1,10,6,3
+26047381,"Carrer del Cuarter",sí,71,4.4,4.4,4.60,4.40,"izq 16–54 m · 1.8 m · sin plazas nuevas; der 14–62 m · 2.4 m · sin plazas nuevas",2,3,2,0,0
+32787059,"Carrer de Ferran d'Aragó",no,72,6.2,4.4,0,3.10,"",0,2,0,0,0
+75746296,"Carrer del Cuarter",no,115,5.6,4.4,0,0,"",2,5,0,0,0
+97410882,"Avinguda de la Mediterrània",no,14,6.4,6.6,0,0,"",0,4,0,0,0
+215621391,"Carrer de Ferran d'Aragó",sí,232,3.6,4.4,5.20,2.50,"izq 34–211 m · 2.4 m",3,5,0,29,15
+586081317,"Avinguda de la Mediterrània",no,52,6.4,6.6,0,0,"",0,2,0,0,0
+1553629398,"Avinguda de la Mediterrània",no,172,6.7,6.6,0,0,"",0,2,0,0,0
