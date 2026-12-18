@@ -36,7 +36,7 @@
   {"name":"Carrer de Teresa Tárrega García","faces":1,"metres":5,"shops":0,"plates":1,"point":[-1371.19,-58.63],"walk":[-1384.77,-65.09],"look":-0.2417},
   {"name":"Carrer de Terramar","faces":28,"metres":142,"shops":0,"plates":2,"point":[-705.33,-405.94],"walk":[-703.22,-416.73],"look":0.4866},
   {"name":"Carrer de Tirant lo Blanc","faces":7,"metres":45,"shops":0,"plates":2,"point":[-695.11,-117.44],"walk":[-690.01,-145.38],"look":0.1225},
-  {"name":"Carrer de Violant de Casalduch","faces":5,"metres":48,"shops":0,"plates":2,"point":[-708.02,-441.26],"walk":[-696.24,-439.47],"look":2.5708},
+  {"name":"Carrer de Violant de Casalduch","faces":5,"metres":48,"shops":0,"plates":2,"point":[-797.12,-449.42],"walk":[-813.8,-453.65],"look":-0.4215},
   {"name":"Carrer de l'Alameda","faces":6,"metres":42,"shops":2,"plates":1,"point":[-875.95,-580.15],"walk":[-880.59,-592.79],"look":-0.4849},
   {"name":"Carrer de l'Estatut","faces":88,"metres":564,"shops":11,"plates":5,"point":[-930.28,277.1],"walk":[-939.57,267.44],"look":0.0542},
   {"name":"Carrer de la Baronia","faces":4,"metres":25,"shops":0,"plates":1,"point":[-988.42,-265.58],"walk":[-1000.04,-272.07],"look":0.1237},

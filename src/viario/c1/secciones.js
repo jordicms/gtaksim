@@ -62,19 +62,21 @@ export const aparcamiento=[
  // La Corte: sigue el cordón este de B5. Sin coches frente a la boca de
  // Violant, donde la ortofoto muestra el hueco, ni en el paso.
  [169409381,1,-362,-383,2.04],[169409381,1,-413,-538,2.04],
- // Pérez Bayer: sigue el cordón este de B3
- [316359130,-1,-488,-420,2.2],[316359130,-1,-409,-362,2.2],
  // Violant oeste, a ambos lados, interrumpido en los dos pasos y libre
- // en el cruce con Lleida y Carta Pobla, donde gira el tráfico
- [24000816,-1,-826,-670,2.3],[24000816,-1,-644,-487,2.3],
- [24000816,1,-826,-670,2.3],[24000816,1,-648,-487,2.3],
- // Violant este, a ambos lados
- [23911759,-1,-448,-150,2.2,'unpainted'],[23911759,1,-448,-150,2,'unpainted'],
+ // frente a las bocas de Terramar, Lleida y Carta Pobla, donde gira el
+ // tráfico que sale de ellas
+ [24000816,-1,-826,-705,2.3],[24000816,-1,-691,-670,2.3],[24000816,-1,-644,-487,2.3],
+ [24000816,1,-826,-670,2.3],[24000816,1,-644,-487,2.3],
+ // Violant este, a ambos lados. Al sur se interrumpe ante tres tapias que
+ // quedan a 4,5 m del eje: allí la acera ocupa el ancho de la fila.
+ [23911759,-1,-448,-150,2.2,'unpainted'],
+ [23911759,1,-394,-262,2,'unpainted'],[23911759,1,-239,-207,2,'unpainted'],[23911759,1,-193,-150,2,'unpainted'],
  // Gran Avinguda norte: los cordones de A
  [467794293,-1,-480,-538,2.17],[467794293,1,-480,-538,2.01],
  // Font Pollosa, Agulles y Bonet: fila a cada lado
  [24000884,-1,-538,-439,2.2],[24000884,1,-538,-439,2.2],
- [24000882,-1,-424,-529,2.1],[24000882,1,-424,-529,2.1],
+ // Agulles: libre frente a la boca de Bonet
+ [24000882,-1,-424,-481,2.1],[24000882,-1,-497,-529,2.1],[24000882,1,-424,-529,2.1],
  [24002399,-1,-147,-232,2.1],[24002399,1,-147,-232,2.1],
  // Girona: fila sin marcar junto a la tapia norte
  [24003244,1,-535,-645,1.9,'unpainted']
@@ -84,7 +86,8 @@ export const aparcamiento=[
 // como en B5: bordillo a 3,1 m del eje y tapias a 4,6 m.
 export const ensanches=[[169409381,-1,-540,-360,1.5,4.6]]
 
-// Pérez Bayer: el cordón este da al aparcamiento, sin acera, como en B3.
+// Pérez Bayer: el lado este da al aparcamiento de la estación, que ya
+// dibuja src/bayerParking.js con su primera fila. Sin acera ni cordón.
 export const aceras=[[316359130,-1,0],
  // Tres edificios asoman a la acera: el trasdós se ciñe a su fachada.
  [24000816,-1,(r,s)=>s>349&&s<357?4.8:6.5],
