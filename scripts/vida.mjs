@@ -1,7 +1,7 @@
 // End-to-end controls. Runs with the public URL or local web server and
 // the offline standalone file. No simulation hooks or position overrides.
 import {chromium} from 'playwright-core'
-import {finger} from './palancas.mjs'
+import {finger,press} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -54,7 +54,7 @@ async function run(touch,flat=false){
    await page.clock.pauseAt(new Date(now+1500))
    if(touch){
      const point=await finger(page,dir)
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+     await press(cdp,point)
    }else await page.keyboard.down(key)
    const n=Math.ceil(ms/75)
    for(let i=0;i<n;i++)await page.clock.fastForward(Math.round(ms*(i+1)/n)-Math.round(ms*i/n))

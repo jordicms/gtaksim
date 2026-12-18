@@ -43,6 +43,14 @@ const coarse=matchMedia('(pointer:coarse)').matches
 let clarity='auto'
 if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+// The game owns every gesture. Safari ignores user-scalable=no, so cancel
+// its pinch here; touch-action in the style sheet covers the double tap.
+for(const type of ['gesturestart','gesturechange','gestureend'])
+ document.addEventListener(type,e=>e.preventDefault(),{passive:false})
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})
+document.addEventListener('dblclick',e=>e.preventDefault())
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
+document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
@@ -65,6 +73,7 @@ function button(parent,label,fn,detail='',badge=''){
  if(badge){const b=document.createElement('b');b.textContent=badge;el.append(b)}
  el.onclick=fn;$(parent).append(el);return el
 }
+const benchmarkStart=params=>['prueba','fisica','motor','caso'].some(name=>params.has(name))
 function resetCamera(){cam=orbit=lift=0;frameTime=0}
 let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours,pictures
 const tripButtons=new Map()
@@ -643,6 +652,8 @@ function loop(ms){
      const invert=cam===3&&s.foot&&!s.flight||s.room&&cam===0?1:-1
      lift=clamp(lift+(input.lookY||0)*dt*invert,-1.4,6)
    }
+   // With one thumb the view comes round towards the side you walk to.
+   if(input.stick&&!touch.looking&&!s.room&&!s.tour&&!s.dialog)s.angle+=touch.turn*1.45*dt
    for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),input)
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
@@ -710,7 +721,9 @@ async function boot(){
  brisaLoading.step('Preparando la costa…')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  atlas=radar(map,s)
- const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})
+ // Some phones refuse the preferred context and accept a plain one.
+ const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
+   $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
  if(gl){
    const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
    window.reliefPack=null
@@ -771,16 +784,33 @@ async function boot(){
    quick(initial)
  }
  else if(pin!=null){selected=pin;mapTravel()}
+ else if(!benchmarkStart(params)){
+   // A plain visit opens on Carrer Sant Tomàs. Missions wait in the menu.
+   jump(s,trips.find(t=>t.id==='centro'));resetCamera()
+ }
  if(params.get('fisica')==='rapier'){
    if(mission<0&&!place&&initial<0&&pin==null&&s.job>=0)s.free()
    brisaLoading.step('Preparando el coche…')
    await setContacts(true)
  }
  s.tick(.01);hud()
+ if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
  loop(now)
  brisaLoading.done()
+ keepOnDevice()
+}
+// The hosted game stores its files for the next visit. Once the scene is
+// running it also brings the remaining sectors, unless data saving is on.
+function keepOnDevice(){
+ const sectors=window.zones&&Object.values(window.zones)
+ if(!sectors||!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||new URLSearchParams(location.search).has('sincache'))return
+ navigator.serviceWorker.register('./sw.js').then(async()=>{
+   const {active}=await navigator.serviceWorker.ready
+   if(navigator.connection?.saveData)return
+   setTimeout(()=>active?.postMessage({sectors}),9000)
+ }).catch(()=>{})
 }
 boot().catch(err=>{console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 

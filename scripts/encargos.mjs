@@ -1,7 +1,7 @@
 // Check the public mission menu, an existing local record, timed starts,
 // and the short walk from Farcha on keyboard and touch.
 import {chromium} from 'playwright-core'
-import {finger} from './palancas.mjs'
+import {finger,press} from './palancas.mjs'
 import {mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -50,7 +50,7 @@ async function run(touch,flat=false){
    const keys=running?['ShiftLeft','w']:['w']
    if(touch){
      const point=await finger(page,'up',1,.36)
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+     await press(cdp,point)
    }else for(const key of keys)await page.keyboard.down(key)
    try{
      if(running)await page.waitForFunction(start=>Number(document.querySelector('#km').textContent)>19&&

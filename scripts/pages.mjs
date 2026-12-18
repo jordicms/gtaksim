@@ -1,5 +1,6 @@
 // Stage only files referenced by this build, excluding obsolete zone hashes.
 import {artwork} from './loading.mjs'
+const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
 import {createHash} from 'node:crypto'
 import {readFile,mkdir,writeFile,copyFile,readdir,unlink} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -21,6 +22,7 @@ for(const name of artwork)await copyFile(join('web',name),join(out,name))
 for(const name of ['relieve','cubiertas','huerta'])await copyFile('web/'+name+'.webp',join(out,name+'.webp'))
 await copyFile('web/rapier.gz',join(out,'rapier.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))
+for(const name of app)await copyFile(join('web',name),join(out,name))
 await writeFile(join(out,'.nojekyll'),'')
 await writeFile(join(out,'index.html'),html)
 for(const name of await readdir(zones)){

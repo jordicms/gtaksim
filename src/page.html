@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Brisa · Benicàssim</title><style>/*STYLE*/</style></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<title>Brisa · Benicàssim</title><!--APP--><style>/*STYLE*/</style></head>
 <body>
 <!--LOADING-->
 <div id="gameUI" inert style="display:contents">
@@ -33,7 +33,7 @@
  <section id="touch" aria-label="Mandos táctiles">
    <div id="moveStick" class="stick" role="group" aria-label="Movimiento y dirección. Desliza desde el centro.">
      <i class="knob"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></i>
-     <span id="moveName">Conducir</span>
+     <span id="moveName">Conducir</span><b class="reach"></b>
    </div>
    <div id="actions">
      <button id="tourRun" hidden>Correr</button><button data-key="run" id="hand" hidden>Mano</button>
@@ -43,7 +43,7 @@
    </div>
    <div id="lookStick" class="stick" role="group" aria-label="Mirar alrededor. Desliza para girar la cámara.">
      <i class="knob"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></i>
-     <span>Mirar</span>
+     <span>Mirar</span><b class="reach"></b>
    </div>
  </section>
 </main>

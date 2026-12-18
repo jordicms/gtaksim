@@ -1,7 +1,7 @@
 // End-to-end flight using only player controls. Default runs advance
 // the browser clock, never the game state. --real counts actual frames.
 import {chromium} from 'playwright-core'
-import {finger} from './palancas.mjs'
+import {finger,press} from './palancas.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -59,7 +59,7 @@ async function check(mode){
  async function hold(control,n){
    if(touch){
      const point=await finger(page,control)
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]})
+     await press(cdp,point)
      await steps(n)
      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    }else{

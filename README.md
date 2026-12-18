@@ -15,7 +15,7 @@
 | [Álbum de las villas](https://jordicms.github.io/gtaksim/index.html?mision=album) | Elige foto o ilustración, encuadra cuatro fachadas del paseo y guarda la lámina completa. |
 
 - **WASD** o flechas para moverte. En el coche, **Espacio** frena. A pie, mantén **Mayús** para correr hasta 10,5 m/s.
-- **En móvil**, mueve la palanca izquierda un poco para caminar, hasta el borde para correr o en diagonal para moverte de lado. Al volante, empuja para acelerar, tira hacia ti para frenar y dar marcha atrás, y mueve a los lados para girar. Con la derecha puedes mirar alrededor mientras avanzas. También puedes arrastrar la escena.
+- **En móvil**, mueve la palanca izquierda un poco para caminar, hasta el borde para correr o en diagonal para moverte de lado. Al volante, empuja para acelerar, tira hacia ti para frenar y dar marcha atrás, y mueve a los lados para girar. Con la derecha puedes mirar alrededor mientras avanzas. También puedes arrastrar la escena. La palanca se centra donde apoyas el pulgar y también responde si tocas justo fuera del aro. A pie, la vista gira hacia el lado al que caminas. Al volante, girar no resta acelerador. El juego bloquea el zoom y el desplazamiento del navegador.
 - **Un toque** sobre una persona, una puerta interactiva o un coche parado al alcance ejecuta la acción. **Dos toques seguidos** en un hueco de la escena hacen la acción cercana o te permiten bajar del coche parado. Los botones siguen disponibles.
 - **E / F** para bajar, subir al coche más próximo o salir de una sala. Puedes conducir coches aparcados y de tráfico detenido. Acércate a la puerta. En el móvil, **Subir** indica el modelo. Si cambias de coche, verás el tuyo en el mapa con una **P** turquesa. En paseo libre, detente y usa **L → Volver a mi coche** para recuperarlo. Los coches conservan su pintura, sus daños y el lugar donde los dejaste hasta que cambias de escenario.
 - **Q** entra por la puerta, conversa o utiliza el puesto cercano. En una conversación pulsa **1**, **2**, **3** o la respuesta. **Esc** la cierra. Mientras respondes, el reloj de la misión queda detenido.
@@ -237,6 +237,10 @@ Al abrir el juego aparece la portada **Brisa · Benicàssim** facilitada para el
 Si el arranque supera los seis segundos aparece una fotografía del juego junto a la portada. Las siguientes muestran el Torreón, Villa El Barco, la galería del 152, el Trinimar y Red Burger Company. Se puede pausar la secuencia. Con el ajuste del sistema de reducir movimiento se conserva una sola imagen fija. Las vistas de **Litoral.html** y **Paseo.html** también abren con la ilustración.
 
 La web incluye una copia ligera en el HTML y solicita las fotografías adicionales una a una. **Brisa.html** incluye tanto la portada como las seis capturas. Con el servidor local activo, `npm run carga` prueba en Chrome la espera larga, el primer fotograma, las orientaciones táctiles, el funcionamiento sin red, la pérdida de imágenes y el reintento tras un error.
+
+### Instalar y jugar sin conexión
+
+La web se puede añadir a la pantalla de inicio del móvil desde el menú del navegador. Se abre a pantalla completa, sin barra de direcciones. Tras la primera visita, el juego guarda en el dispositivo la página, las texturas y los 440 sectores del mapa, unos 27 MB. La siguiente visita arranca desde esa copia aunque no haya cobertura y recibe la versión nueva cuando hay conexión. Con el ahorro de datos del navegador activo solo se guardan los sectores que recorres. Añade `?sincache` a la dirección para abrir el juego sin instalar esta copia. **Brisa.html** no la usa.
 
 ### Materiales y cubiertas
 
