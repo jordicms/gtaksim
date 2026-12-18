@@ -164,7 +164,7 @@ test('Las llegadas de Els Terrers y Frares dejan libres la cámara, la franja pe
 test('Las marquesinas, la pérgola y los comercios se dibujan sin coordenadas inválidas',t=>{
  const scene=new Scene(),signs=[],road=new Surface(),lights=[],trees=[]
  const plant=(...args)=>trees.push(args)
- const ctx={fillRect(){},fillText(value){signs.push(value)},save(){},restore(){},translate(){},scale(){},
+ const ctx={fillRect(){},fillText(value){signs.push(value)},save(){},restore(){},translate(){},scale(){},rotate(){},
    beginPath(){},closePath(){},stroke(){},fill(){},lineTo(){},moveTo(){},arc(){},ellipse(){},bezierCurveTo(){}}
  globalThis.document={createElement:()=>({getContext:()=>ctx})}
  t.after(()=>delete globalThis.document)

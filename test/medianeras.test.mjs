@@ -241,7 +241,9 @@ test('Cada pareja de Sant Roc dibuja un único caballete, con la misma cota aunq
  assert.ok(installSurvey(city.buildings,records))
  const {buildings,fronts}=cityBlocks(city)
  const height=elevation(city)
- assert.equal(fronts.joints.size,6)
+ // Los alzados observados del lote A fijan además su propia cota.
+ const aligned=b=>Object.values(fronts.elevations.get(b)||{}).some(t=>t.align)
+ assert.equal([...fronts.joints.keys()].filter(b=>!aligned(b)).length,6)
  for(const pair of [[15771,15768],[15767,15765],[15763,15761]]){
    const [l,r]=pair.map(i=>{
      const block=recipe([buildings[i]],0,0,height,()=>0,fronts).group[0]

@@ -158,13 +158,20 @@ test('El paso, su rampa, la espera y la travesía completa coinciden',()=>{
  }
 })
 
-test('La cara exterior de la acera queda antes del lindero en los quince portones compartidos',()=>{
+test('La cara exterior de la acera queda antes del lindero en los portones compartidos',()=>{
  const parcels=JSON.parse(readFileSync('data/plots.json'))
  const gates=v.gates.filter(g=>g.plot!=null)
- assert.equal(gates.length,15)
- assert.equal(gates.filter(g=>g.drop).length,6)
+ // Catorce jardines deducidos de A pasaron a cierres medidos (parcelasA).
+ // Sus veintitrés entradas medidas sustituyen a los catorce portones
+ // deducidos; el decimoquinto, en la Corte, sigue como estaba.
+ const {plots,measured}=map.street.setbacks
+ assert.equal(measured.length,23)
+ assert.equal(gates.length,24)
+ assert.equal(gates.filter(g=>measured.some(t=>t.index===g.plot)).length,23)
+ assert.equal(gates.filter(g=>g.drop).length,13)
+ assert.ok(gates.every(g=>g.drop===(g.width>=2.4)))
  for(const g of gates){
-   const plot=map.street.setbacks.plots.find(o=>o.index===g.plot),r=run(g.id)
+   const plot=[...plots,...measured].find(o=>o.index===g.plot),r=run(g.id)
    for(let j=0;j<=12;j++){
      const s=g.s+(j/12-.5)*g.width
      const p=r.at(s,g.k*outer(r,s,g.k))

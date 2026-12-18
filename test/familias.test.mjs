@@ -106,7 +106,10 @@ test('Los conjuntos interiores comparten acabado, también a distancia',()=>{
      assert.equal(measured(buildings[i]).group[0].family,exemplar)
    }
  }
- const b=buildings[plans.pairs[0][0][0]],spec=measured(b)
+ // Primer conjunto sin alzado observado: en los que lo tienen, el primer
+ // triángulo ya no es el paño genérico y lo cubre test/parcelas.test.mjs.
+ const b=buildings[plans.pairs.find(g=>!fronts.elevations.has(buildings[g[0][0]]))[0][0]],spec=measured(b)
+ assert.ok(!fronts.elevations.has(b))
  assert.deepEqual(shell(spec).skin.color.slice(0,3),skyline(spec).tops.color.slice(0,3))
  assert.deepEqual(skyline(spec).tops.color.slice(0,3),skyline(measured(b,3)).tops.color.slice(0,3))
 })
@@ -122,6 +125,8 @@ test('Los laterales reutilizan huecos por altura y anchura, sin duplicar cartele
      const key=i+'/'+j,b=buildings[i],f=fronts.get(b)[j]
      assert.ok(!seen.has(key),key)
      seen.add(key);homes.add(i)
+     // Hilera retirada porque un volumen observado ocupa el hueco vecino.
+     if(!f&&fronts.buried.some(t=>t[0]===b&&t[1]===j))continue
      assert.equal(f.style,'side',key)
      assert.equal(f.module.bays,bays)
      assert.equal(f.module.blocked,blocked)
@@ -156,8 +161,17 @@ test('Los laterales reutilizan huecos por altura y anchura, sin duplicar cartele
 
 test('Un volumen bajo oculta solo los huecos de abajo y las medianeras quedan libres',()=>{
  const solid=buildingIndex(buildings),upper=buildingIndex(buildings.filter(b=>b.levels>=2)),water=poolIndex(map)
+ let withdrawn=0
  for(const [,,,,run] of plans.sides)for(const [i,j] of run){
    const b=buildings[i],a=b.p[j],end=b.p[(j+1)%b.p.length],len=dist(a,end)
+   // Un alzado observado sustituye a los huecos deducidos de esa cara. Una
+   // hilera enterrada por un volumen observado nuevo se retira entera.
+   if(fronts.elevations.get(b)?.[j])continue
+   if(!fronts.get(b)[j]){
+     assert.ok(fronts.buried.some(t=>t[0]===b&&t[1]===j),i+'/'+j)
+     withdrawn++
+     continue
+   }
    const {side,module:{bays,balcony,blocked}}=fronts.get(b)[j]
    const dx=side*(end[0]-a[0])/len,dz=side*(end[1]-a[1])/len
    const pt=(u,v)=>[(a[0]+end[0])*.5+dx*u-dz*v,(a[1]+end[1])*.5+dz*u+dx*v]
@@ -172,6 +186,9 @@ test('Un volumen bajo oculta solo los huecos de abajo y las medianeras quedan li
      }
    }
  }
+ // Solo la medianera de 20792 hacia la parcela 5820 queda enterrada.
+ assert.equal(withdrawn,1)
+ assert.deepEqual(fronts.buried.map(([b,j])=>[buildings.indexOf(b),j]),[[20792,4]])
 })
 
 test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfiles y balcones al alejarse',()=>{
@@ -218,7 +235,7 @@ test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfile
 test('Los porches comparten material con la casa contigua y no se añaden portales a los anexos',()=>{
  const seen=new Set(),above=buildingIndex(buildings.filter(b=>b.levels>=2)),solid=buildingIndex(buildings),water=poolIndex(map)
  const joins=(a,b)=>a.p.some((p,i)=>b.p.some((q,j)=>dist(p,b.p[(j+1)%b.p.length])<.001&&dist(a.p[(i+1)%a.p.length],q)<.001))
- let covered=0,steps=0
+ let covered=0,steps=0,observed=0
  for(const [owner,stamp,index,walls,through,viaStamp] of plans.wings){
    const b=buildings[index],source=buildings[owner]
    assert.ok(!seen.has(index)&&!surveyed.has(b)&&!surveyed.has(source))
@@ -232,8 +249,12 @@ test('Los porches comparten material con la casa contigua y no se añaden portal
    }else assert.ok(joins(source,b))
    const spec=measured(b),block=spec.group[0],parent=measured(source).group[0]
    assert.equal(block.p,b.p)
-   assert.equal(block.h,b.h)
-   assert.equal(block.base,height(...b.p[0]))
+   // La altura medida en un alzado observado sustituye a la genérica.
+   const storeys=Object.values(fronts.elevations.get(b)||{}).find(t=>t.storeys)?.storeys
+   if(storeys)observed++
+   assert.equal(block.h,storeys?.[1]??b.h)
+   // Un alzado observado puede fijar la cota en otra esquina de la planta.
+   assert.equal(block.base,height(...(fronts.joints.get(b)??b.p[0])))
    assert.equal(block.home.tint,(parent.home||parent.family).tint)
    assert.equal(block.home.band,(parent.home||parent.family).band)
    assert.equal(Object.keys(block.fronts).length,walls.length)
@@ -331,11 +352,16 @@ test('La silueta lejana respeta cada planta de los bajos, los patios y las torre
    shapes.push(data.position.length)
  }
  assert.equal(new Set(shapes).size,1)
+ let plain=0
  for(const i of [19679,18914,19766,19890,20504,buildings.findIndex(b=>b.id==='kilkenny-centro-de-ingles')]){
    const b=buildings[i],spec=measured(b),block=spec.group[0]
    assert.equal(block.hotel,centreFinish(b))
    assert.ok(block.hotel)
    const far=skyline(spec).tops
+   // Con un alzado observado la silueta ya no lleva un paño por cara y el
+   // orden de los paños cambia. Esos frentes los cubre test/parcelas.test.mjs.
+   if(fronts.elevations.has(b))continue
+   plain++
    for(const [j,face] of Object.entries(block.fronts)){
      const uv=far.uv.slice(j*12,j*12+12)
      assert.equal(uv[3],b.levels)
@@ -343,6 +369,7 @@ test('La silueta lejana respeta cada planta de los bajos, los patios y las torre
      assert.ok(uv[1]<0)
    }
  }
+ assert.equal(plain,3)
 })
 test('Las piezas de una misma finca en Estatut comparten acabado a los dos lados de la esquina',()=>{
  for(const group of [[19706,19695,19696,19697,19692],[19675,19679],[18911,18913,18914,18917]]){

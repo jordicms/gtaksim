@@ -124,7 +124,13 @@ test('La selección respeta las medidas, la altura y los acabados originales',()
    }
  }
  assert.ok(homes.size>0&&paired>0&&stepped>0&&hidden>0&&overhang>0)
- for(const [b,faces]of before)if(live.has(b))assert.deepEqual(live.get(b),faces)
+ // La única hilera retirada es la que tapa el volumen observado vecino.
+ assert.equal(live.buried.length,1)
+ for(const [b,faces]of before)if(live.has(b)){
+   const kept={...faces}
+   for(const [other,j]of live.buried)if(other===b)delete kept[j]
+   assert.deepEqual(live.get(b),kept)
+ }
 })
 
 test('Cambiar la referencia o retocar una de las fachadas anula solo la copia afectada',()=>{
