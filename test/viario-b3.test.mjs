@@ -43,7 +43,9 @@ test('B3 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = −180',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,467794289].sort((x,y)=>x-y))
+ // Con A. Europa y Las Vegas siguen además en B5: ver su prueba.
+ assert.deepEqual(compartidas.filter(r=>a.runs.has(r.id)).map(r=>r.id).sort((x,y)=>x-y),[...deA,467794289].sort((x,y)=>x-y))
+ assert.deepEqual(compartidas.filter(r=>!a.runs.has(r.id)).map(r=>r.id).sort((x,y)=>x-y),[23995891,24034795])
  for(const r of compartidas.filter(r=>a.runs.has(r.id))){
    const [w,left,right]=profileA(r.id),u=run(r.id),o=a.runs.get(r.id)
    assert.deepEqual([u.w,u.left,u.right],[w,left,right],r.id)

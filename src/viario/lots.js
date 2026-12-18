@@ -1,4 +1,4 @@
-import {dist} from '../geo.js'
+import {dist,segment} from '../geo.js'
 
 // Punto común de reparto de un eje entre lotes. Cada lote recorta sus
 // tramos por posición (sections.js). Aquí se decide, también por
@@ -12,7 +12,8 @@ export const lotAt=(v,x,z)=>lotsOf(v).find(l=>l.inside(x,z))
 export function lotPath(v,r){
  const found=lotsOf(v).map(l=>l.paths.get(r.id)).filter(Boolean)
  const plain=p=>r.p.every(q=>p.includes(q))
- if(found.length<2||!found.every(plain))return found[0]
+ if(found.length<2)return found[0]
+ if(!found.every(plain))return rectified(found)
  const out=[r.p[0]]
  for(let i=1;i<r.p.length;i++){
    const a=r.p[i-1],b=r.p[i],l=dist(a,b),steps=Math.ceil(l/18)
@@ -27,6 +28,32 @@ export function lotPath(v,r){
    out.push(...kept.sort((x,y)=>x.t-y.t).map(q=>q.p),b)
  }
  return out
+}
+
+// Eje rectificado: los lotes comparten una línea que no conserva todos
+// los vértices almacenados (la Corte junto a su parada). Se ordenan los
+// nodos de todos por su posición sobre la primera línea. El corte exacto
+// de un borde de casilla sustituye al nodo regular que lo roza.
+function rectified(found){
+ const base=found[0],cum=[0]
+ for(let i=1;i<base.length;i++)cum.push(cum[i-1]+dist(base[i-1],base[i]))
+ const along=q=>{
+   let best=Infinity,at=0
+   for(let i=1;i<base.length;i++){
+     const h=segment(...q,base[i-1],base[i]),t=Math.max(0,Math.min(1,h.t))
+     if(h.d<best){best=h.d;at=cum[i-1]+t*(cum[i]-cum[i-1])}
+   }
+   return at
+ }
+ const border=q=>q.some(n=>Math.abs(n/180-Math.round(n/180))<1e-9)
+ const items=base.map((p,i)=>({s:cum[i],p}))
+ for(const path of found.slice(1))for(const q of path){
+   if(items.some(t=>dist(t.p,q)<.001))continue
+   const near=items.findIndex(t=>dist(t.p,q)<.05)
+   if(near<0)items.push({s:along(q),p:q})
+   else if(border(q)&&!border(items[near].p))items[near]={s:items[near].s,p:q}
+ }
+ return items.sort((x,y)=>x.s-y.s).map(t=>t.p)
 }
 
 // Arista de tráfico de un trozo: la del lote que contiene su punto medio.

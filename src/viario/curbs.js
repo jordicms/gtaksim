@@ -187,7 +187,8 @@ export function curbs({runs,closures},map,setbacks,lot){
  // source's service path starts just inside the kerb. Keep its walk-only
  // routing and stop the public ramp at the back edge of the footway.
  const path=map.roads.find(t=>t.id===1155259982),corte=runs.get(169409381)
- if(corte&&path){
+ // Solo en A: en otro lote el tramo de la Corte no pasa por esa boca.
+ if(!lot&&corte&&path){
    const {s}=corte.project(...path.p[0]),width=path.w
    corte.cuts.push({s,k:1,width})
    gates.push({id:corte.id,service:path.id,door:corte.at(s,corte.right),k:1,s,width,drop:true,p:corte.at(s,edge(corte,s,1))})
