@@ -9,26 +9,35 @@ m=json.load(open('data/benicassim.json'))
 B1={'-9,-2','-9,-1','-9,0','-9,1','-8,-2','-8,-1','-8,0','-8,1'}
 B2={'-7,-2','-7,-1','-7,0','-7,1','-6,0','-6,1'}
 B2P={'-7,-2','-7,-1'}  # con sección propia medida; el resto, revisión parcial
+B3={'-5,-2','-4,-2','-3,-2','-2,-2'}
+B5={'-1,-2','0,-2','0,-1','-1,1','0,1'}
+B5P={'-1,-2'}  # con sección propia; -1,1 ya resuelta; el resto, sin viario rodado
 def grupo(s):
     if s['lote']=='A':return 'A'
     if s['id'] in B1:return 'B1'
     if s['id'] in B2:return 'B2' if s['id'] in B2P else 'B2p'
+    if s['id'] in B3:return 'B3'
+    if s['id'] in B5:return 'B5' if s['id'] in B5P else 'B5r' if s['id']=='-1,1' else 'B5n'
     return 'B+' if s['lote']=='B' else s['lote']
 ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'A':('#22b573','#7df0b8','Lote A · viario y parcelas'),
  'B1':('#2f8fe6','#9cd0ff','B1 · viario, dos pasadas'),
  'B2':('#7b61ff','#c9bcff','B2 · viario con sección medida'),
  'B2p':('#5a4a9e','#a99be0','B2 · viario revisado, parcial'),
- 'B+':('#3a3320','#e0a82e','B3–B5 · siguiente'),
+ 'B3':('#e6622f','#ffb899','B3 · viario con sección medida'),
+ 'B5':('#d94f9a','#ffb3dc','B5 · viario con sección medida'),
+ 'B5r':('#9a4573','#e0a3c6','B5 · revisado, ya resuelto'),
+ 'B5n':('#5c3a4c','#b48aa0','B5 · sin viario rodado'),
+ 'B+':('#3a3320','#e0a82e','B4 · siguiente'),
  'C':('#303033','#77777c','Lotes C, D y E · pendientes')}
 ESTADO['D']=ESTADO['E']=ESTADO['C']
-S=2;W,H=1440*S,1180*S
+S=2;W,H=1440*S,1220*S
 b=math.radians(49);c,s_=math.cos(b),math.sin(b)
 en=lambda x,z:(x*c-z*s_,-x*s_-z*c)
 pts=[en(180*(s['x']+i),180*(s['z']+j)) for s in sect for i in (0,1) for j in (0,1)]
 e0,e1=min(p[0] for p in pts)-520,max(p[0] for p in pts)+520
 n0,n1=min(p[1] for p in pts)-330,max(p[1] for p in pts)+330
-mapa=(40*S,150*S,W-40*S,H-170*S)
+mapa=(40*S,150*S,W-40*S,H-210*S)
 k=min((mapa[2]-mapa[0])/(e1-e0),(mapa[3]-mapa[1])/(n1-n0))
 ox=(mapa[0]+mapa[2])/2-k*(e0+e1)/2;oy=(mapa[1]+mapa[3])/2+k*(n0+n1)/2
 P=lambda x,z:(ox+k*en(x,z)[0],oy-k*en(x,z)[1])
@@ -46,12 +55,13 @@ for r in m['roads']:
     w=3 if r['kind'] in ('trunk','primary','motorway','secondary') else 2 if not r.get('walk') else 1
     g.line([P(*p) for p in r['p']],fill='#4a4a4e' if w>1 else '#343437',width=w*S//2 or 1)
 for t in m['tracks']:g.line([P(*p) for p in t[1]],fill='#5a5a60',width=S)
+HECHAS=('A','B1','B2','B2p','B3','B5','B5r','B5n')
 cuenta={}
 for s in sect:
     q=grupo(s);cuenta[q]=cuenta.get(q,0)+1
     f,bd,_=ESTADO[q];x,z=180*s['x'],180*s['z'];i=7
     poly=[P(x+i,z+i),P(x+180-i,z+i),P(x+180-i,z+180-i),P(x+i,z+180-i)]
-    hecho=q in('A','B1','B2','B2p')
+    hecho=q in HECHAS
     g.polygon(poly,fill=f+('e6' if hecho else '99'),outline=bd if hecho else bd+'aa')
     if hecho:g.line(poly+[poly[0]],fill=bd,width=S)
 # Límites de los lotes hechos, en blanco, para leer el empalme.
@@ -77,12 +87,12 @@ sx,sy=mapa[0]+30*S,mapa[3]-40*S
 d.rounded_rectangle([sx-14*S,sy-40*S,sx+k*500+14*S,sy+16*S],8*S,fill='#111112ee')
 d.text((sx+k*250-22*S,sy-34*S),'500 m',font=fuente(15),fill='#f2f2f2');d.line([sx,sy-6*S,sx,sy,sx+k*500,sy,sx+k*500,sy-6*S],fill='#fff',width=S*3//2)
 # Cabecera.
-hechas=sum(cuenta.get(q,0) for q in('A','B1','B2','B2p'))
+hechas=sum(cuenta.get(q,0) for q in HECHAS)
 d.text((40*S,34*S),'Brisa · Fidelidad de las 167 casillas',font=fuente(30,True),fill='#f5f5f5')
 d.text((40*S,78*S),f'18 dic 2026 · {hechas} de {len(sect)} casillas con viario revisado · parcelas del lote A integradas · {len(sect)-hechas} pendientes',font=fuente(18),fill='#b9b9be')
 # Leyenda.
-x,y=40*S,H-150*S
-for q in ('A','B1','B2','B2p','B+','C'):
+x,y=40*S,H-194*S
+for q in ('A','B1','B2','B2p','B3','B5','B5r','B5n','B+','C'):
     f,bd,t=ESTADO[q];n=cuenta.get(q,0)+(cuenta.get('D',0)+cuenta.get('E',0) if q=='C' else 0)
     d.rounded_rectangle([x,y,x+20*S,y+20*S],4*S,fill=f,outline=bd,width=S)
     d.text((x+30*S,y-1*S),str(n),font=fuente(18,True),fill='#f2f2f2');tx=x+30*S+d.textlength(str(n)+' ',font=fuente(18,True))
@@ -91,7 +101,7 @@ for q in ('A','B1','B2','B2p','B+','C'):
 # Evolución.
 y=H-70*S;x=40*S
 d.text((x,y),'Evolución',font=fuente(16,True),fill='#f2f2f2');x+=110*S
-pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B+','B3–B5 · 17','siguiente'),('C','C · D · E · 127','después'))
+pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B3','B3 · 4','18 dic'),('B5','B5 · 5','18 dic'),('B+','B4 · 8','siguiente'),('C','C · D · E · 127','después'))
 for i,(q,t,cuando) in enumerate(pasos):
     f,bd,_=ESTADO[q];tw=d.textlength(t,font=fuente(16,True))
     d.rounded_rectangle([x,y-8*S,x+tw+28*S,y+28*S],18*S,fill=f,outline=bd,width=S)
