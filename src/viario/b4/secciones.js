@@ -88,11 +88,11 @@ export const perfiles=new Map([
 export const acceso=new Set([1553629400,24884002,24884003,24884004])
 
 // Glorietas: centro y radios leídos en la ortofoto, ±0,5 m. La de Mossén
-// Elíes es una explanada de asfalto sin isleta.
+// Elíes es una explanada de asfalto con solo la base de la farola central.
 export const glorietas=[
  {c:[-806.8,113],isla:4.5,gorjal:6.7,fuera:11.5},
  {c:[-805.1,296.7],isla:5.3,gorjal:7.8,fuera:13.8,verde:true},
- {c:[-753.4,148],isla:0,gorjal:0,fuera:7.5}
+ {c:[-753.4,148],isla:1.2,gorjal:1.2,fuera:7.5}
 ]
 
 // [vía, lado, desde, hasta, ancho, tipo]. La coordenada es X local en las

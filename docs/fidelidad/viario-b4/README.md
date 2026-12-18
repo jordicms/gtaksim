@@ -6,11 +6,11 @@ Rama local `fidelidad/viario-b4`, creada desde `main` (`03fc846`, con A, B1, B2,
 
 ## Resultado
 
-B4 da sección propia a 32 vías (3 793 m de eje): Leopoldo Querol, el aparcamiento central de Miquel Peris i Segarra, Mossén Elíes, Romerets, Ferrocarril, Cremaller y Farja en la primera parte; Tramuntana, la Gran Avinguda Jaume I, Remolins, Gregal, Farja, Mas Castell, Josep García y la Corte en la segunda. Ocho ejes llegan de A y conservan su perfil al cruzar Z = 0. La Corte continúa además el carril bici rojo de A.
+B4 da sección propia a 39 vías (4 426 m de eje, con las siete añadidas en el [cierre del bloque B](../viario-cierre-b/README.md)): Leopoldo Querol, el aparcamiento central de Miquel Peris i Segarra, Mossén Elíes, Romerets, Ferrocarril, Cremaller y Farja en la primera parte; Tramuntana, la Gran Avinguda Jaume I, Remolins, Gregal, Farja, Mas Castell, Josep García y la Corte en la segunda. Ocho ejes llegan de A y conservan su perfil al cruzar Z = 0. La Corte continúa además el carril bici rojo de A.
 
-Lo respaldan 108 trayectos en coche con física, el recorrido a pie, la observación de tráfico y las 13 pruebas de `test/viario-b4.test.mjs`.
+Lo respaldan 128 trayectos en coche con física, el recorrido a pie, la observación de tráfico y las 13 pruebas de `test/viario-b4.test.mjs`.
 
-Todas las casillas quedan **parciales**: en cada una hay vías rodadas sin sección propia, que se listan abajo. No he añadido ninguna vía.
+Tras el cierre, `-3,1` y `-2,0` no tienen ninguna vía rodada sin sección y `-2,1` solo las del módulo de la avenida. Las otras cinco siguen **parciales** por vías que no eran de los tres tipos tratados en el cierre; se listan abajo. No he añadido ninguna vía.
 
 ## Estado por casilla
 
@@ -18,14 +18,14 @@ Metros de eje dentro de cada casilla, de [casillas.csv](casillas.csv).
 
 | Casilla | Con sección B4 | Rodado sin sección | Estado |
 |---|---|---|---|
-| `-5,0` | 860 m en 9 vías | 372 m en 15 | **Parcial.** Querol, Miquel Peris sur con sus dos pasillos, Elíes. 8 pasos, 143 plazas. Sin sección: los arcos de la glorieta de Romerets, Romerets oeste, y Colón y Sequiota, que ya tienen dibujo propio del casco (`src/streets.js`) y no se tocan. |
-| `-5,1` | 462 m en 5 vías | 533 m en 18 | **Parcial.** Querol, Miquel Peris norte, Ferrocarril. 8 pasos. Sin sección: la glorieta del Ferrocarril y sus ramales, Carles Salvador, y Tárrega, Albéniz y Evian (dibujo propio del casco). |
+| `-5,0` | 860 m en 9 vías | 372 m en 15 | **Parcial.** Querol, Miquel Peris sur con sus dos pasillos, Elíes. 8 pasos, 143 plazas. La glorieta de Romerets y la miniglorieta de Elíes ya tienen isleta y calzada circular; sus arcos conservan la anchura cartográfica y cuentan aquí como «sin sección». También sin sección: Romerets oeste, y Colón y Sequiota, que tienen dibujo propio del casco (`src/streets.js`) y no se tocan. |
+| `-5,1` | 462 m en 5 vías | 533 m en 18 | **Parcial.** Querol, Miquel Peris norte, Ferrocarril. 8 pasos. La glorieta del Ferrocarril ya está dibujada; sus arcos y ramales cuentan como «sin sección». También sin sección: Carles Salvador, y Tárrega, Albéniz y Evian (dibujo propio del casco). |
 | `-4,0` | 111 m en 1 vía | 188 m en 4 | **Parcial.** Solo Tramuntana, que llega de A. Sin sección: el vial de servicio del polideportivo (24739523) y su ramal. |
-| `-4,1` | 426 m en 5 vías | 174 m en 6 | **Parcial.** Romerets, Cremaller, Farja oeste. Sin sección: Magnòlia, Nou d'octubre y el final de Romerets. |
-| `-3,0` | 365 m en 7 vías | 167 m en 5 | **Parcial.** Jaume I, Remolins, Gregal. Sin sección: los dos ramales de servicio de Tramuntana y la calle de coexistencia de la plaza (1033556427). |
-| `-3,1` | 472 m en 8 vías | 237 m en 3 | **Parcial.** Jaume I, Farja, Mas Castell, Josep García. Sin sección: Gladiol, Magnòlia este y el vial 24884004. |
-| `-2,0` | 512 m en 5 vías | 231 m en 2 | **Parcial.** La Corte, Remolins, Gregal. Sin sección: las dos calles de coexistencia de la plaza (1033556428 y 1033556426), que son de adoquín y no de asfalto. |
-| `-2,1` | 585 m en 5 vías | 89 m en 6 | **Parcial, casi completa.** La Corte, Farja, Mas Castell, Josep García. Sin sección: los últimos metros de la Corte y los ramales de Ferrandis Salvador, que pertenecen al módulo de la avenida (`src/corte.js`). |
+| `-4,1` | 529 m en 7 vías | 71 m en 4 | **Parcial, casi completa.** Romerets, Cremaller, Farja oeste y Magnòlia. Sin sección: Nou d'octubre y el final de Romerets. |
+| `-3,0` | 426 m en 9 vías | 105 m en 3 | **Parcial.** Jaume I, Remolins, Gregal y la calle oeste de la plaza. Sin sección: los dos ramales de servicio de Tramuntana. |
+| `-3,1` | 709 m en 11 vías | 0 m | **Verificado en mi ámbito.** Jaume I, Farja, Mas Castell, Josep García, Gladiol, Magnòlia este y el ramal 24884004. |
+| `-2,0` | 743 m en 7 vías | 0 m | **Verificado en mi ámbito.** La Corte, Remolins, Gregal y las calles de la plaza. |
+| `-2,1` | 585 m en 5 vías | 89 m en 6 | **Verificado en mi ámbito.** La Corte, Farja, Mas Castell, Josep García. Sin sección: los últimos metros de la Corte y los ramales de Ferrandis Salvador, que pertenecen al módulo de la avenida (`src/corte.js`). |
 
 ## Secciones
 
@@ -47,17 +47,23 @@ Tabla en [secciones.csv](secciones.csv), vado en [accesos.csv](accesos.csv). Lec
 - **Tramuntana (24003378)**. Perfil de A. [tira](evidencia/tira-tramuntana-sur.jpg)
 - **Gran Avinguda Jaume I**. Los primeros 26 m conservan el ensanche de A (9,9 m). El resto reutiliza la sección de dos carriles de A (6,6 m con cordones de 2,17 y 2,01 m), con las plazas donde se ven en la ortofoto. Ante Farja se ensancha a 8 m para el carril de giro. Tres pasos. [sur](evidencia/tira-jaume-sur.jpg) · [norte](evidencia/tira-jaume-norte.jpg)
 - **Remolins (24019529)**. 4,8 m con acera estrecha al norte y tapia al sur. Los coches en línea del lado sur quedan dentro de la calzada, sin dibujar. [tira](evidencia/tira-remolins-oeste.jpg)
-- **Gregal (24019527)**. Un carril de 3,4 m, fila en línea sin marcar al sur y paseo de palmeras de unos 6 m al norte. Sin plazas frente a las dos calles de la plaza, donde gira el tráfico. [tira](evidencia/tira-gregal-oeste.jpg)
+- **Gregal (24019527)**. Un carril de 3,4 m, fila en línea sin marcar al sur y paseo de palmeras de unos 6 m al norte. Sin plazas frente a las dos calles de la plaza, donde gira el tráfico; en el cierre el hueco de la calle este se alargó 6 m porque un monovolumen rozaba un coche aparcado al salir. [tira](evidencia/tira-gregal-oeste.jpg)
 - **Farja este (1154856032) y final (24018449)**. Un carril, con batería en espiga bajo los árboles al norte en el tramo este. [este](evidencia/tira-farja-este.jpg) · [final](evidencia/tira-farja-fin.jpg)
 - **Mas Castell (24018474) y Josep García (24018475)**. 5 m de tapia a tapia. Los coches en línea quedan dentro de la calzada, sin dibujar.
-- **La Corte (169409381, 169409383, 24842278)**. Perfil de A en los tres tramos y **carril bici rojo al este, a cota de calzada**, como el de A. Cuatro pasos. La discrepancia de anchura con A ya anotada en la ficha de B5 sigue abierta. [sur](evidencia/tira-corte-sur.jpg) · [norte](evidencia/tira-corte-norte.jpg)
+- **La Corte (169409381, 169409383, 24842278)**. Perfil de A en los tres tramos y **carril bici rojo al este, a cota de calzada**, como el de A. Cuatro pasos. La discrepancia de anchura anotada en la ficha de B5 se resolvió en el cierre y no afecta a este tramo: al sur de la boca de la Torre el bordillo oeste ya coincidía. [sur](evidencia/tira-corte-sur.jpg) · [norte](evidencia/tira-corte-norte.jpg)
 
-### Sin tratar en este lote
+### Añadido en el cierre del bloque B
+
+Detalle, lecturas y comparativas en [../viario-cierre-b/README.md](../viario-cierre-b/README.md).
+
+- **Calles de la plaza (1033556427, 1033556428, 1033556426)**: adoquín a un solo nivel, sin bordillo. La transversal lleva acera enrasada; las dos que bajan a Gregal, plazas en línea sobre el mismo adoquín.
+- **Magnòlia (1553629400, 24884002), Gladiol (24884003) y el ramal 24884004**: carriles de 3,2 a 3,4 m entre tapias, sin acera. Son de acceso: sin tráfico de paso. Magnòlia es de hormigón.
+- **Glorietas de Romerets y del Ferrocarril, y miniglorieta de Elíes**: calzada circular, gorjal e isleta.
+
+### Sin tratar
 
 - **Colón, Sequiota, Tárrega, Albéniz y Evian**: tienen dibujo propio del casco. No aplicable.
-- **Magnòlia y Gladiol**: carriles de unos 3 m entre tapias con doble sentido en el mapa. Con esa anchura el tráfico de dos sentidos no cabe; quedan con la anchura cartográfica hasta decidir cómo tratarlos.
-- **Calles de coexistencia de la plaza** (entre Gregal y la Corte): son de adoquín a un solo nivel. Necesitan un tipo de sección que no existe todavía.
-- **Glorietas** de Romerets y del Ferrocarril, y viales de servicio.
+- **Viales de servicio** del polideportivo y de Tramuntana, Nou d'octubre, Carles Salvador, y el primer tramo y el final de Romerets.
 
 ## Comprobación por partes
 
@@ -82,11 +88,11 @@ El encargo pide una comprobación intermedia entre las dos partes. Las dos se ha
 | Prueba | Resultado |
 |---|---|
 | `npm run check` | 729 de 729, salida 0, sobre el código final (compilación y todas las pruebas: A, B1, B2, B3, B4, B5, parcelas, centro, comercios, colas y mandos). |
-| `node --test` de A, B1, B2, B3, B4, B5 y centro | 82 de 82. |
+| `node --test` de A, B1, B2, B3, B4, B5, centro y la Corte | 87 de 87. |
 | `node --test test/viario-b4.test.mjs` | 13 de 13. |
-| `node scripts/fidelidad/recorridos.mjs b4` | 108 trayectos en coche con física (27 rutas por 4 modelos), sin contactos. |
-| `… b4 --pie` | 3 622 m de acera transitable, 0 puntos ocupados, 24 pasos libres, 13 aceras continuas en los límites. |
-| `… b4 --trafico` | 83 vías con tráfico, 23 de 24 pasos cruzados por peatones, sin solapes con coches aparcados. |
+| `node scripts/fidelidad/recorridos.mjs b4` | 128 trayectos en coche con física (32 rutas por 4 modelos), sin contactos. |
+| `… b4 --pie` | 4 069 m de acera transitable, 0 puntos ocupados, 26 pasos libres, 13 aceras continuas en los límites. |
+| `… b4 --trafico` | 80 vías con tráfico (los cuatro carriles estrechos pasan a ser de acceso), 25 de 26 pasos cruzados por peatones, sin solapes con coches aparcados. |
 | `… b4 --comercios` | 28 locales con llegada a pie libre y ruta en coche desde la estación. |
 
 Son recorridos simulados por guion, no partidas jugadas con los mandos.
@@ -133,7 +139,8 @@ Cambios más visibles: [Miquel Peris sur](comparativas/peris-oeste-sur.jpg), [Mi
 
 ## Pendiente
 
-- Vías sin sección listadas arriba, en especial las calles de coexistencia de la plaza, Magnòlia y Gladiol.
+- Vías sin sección listadas arriba: viales de servicio, Nou d'octubre, Carles Salvador y los extremos de Romerets.
+- Aceras exteriores e isletas de los brazos de las glorietas.
 - Batería este de Mossén Elíes.
 - Lado este de Querol: confirmar con otra fuente si hay aparcamiento.
 - Ejes de Miquel Peris desplazados respecto a la ortofoto.

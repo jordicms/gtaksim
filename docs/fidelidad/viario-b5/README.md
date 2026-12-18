@@ -28,7 +28,7 @@ Metros de eje dentro de cada casilla, de [casillas.csv](casillas.csv).
 
 Tabla en [secciones.csv](secciones.csv), vados en [accesos.csv](accesos.csv). Lecturas sobre PNOA (vuelo 2024-07, 0,15 m por píxel, consultado el 2026-12-18) en las tiras de [evidencia/](evidencia/), ±0,5 m. No son medidas de campo.
 
-- **La Corte (169409381)**. Conserva el perfil de A al norte de Z = −180: calzada de 3,19 m y cordón oeste de 2,04 m, interrumpido en los dos pasos y en las bocas de Las Vegas y Europa. **Discrepancia observada**: la ortofoto muestra unos 6,2 m entre bordillos (unos 4,2 m de carril más el cordón), también en los últimos metros de A. El bordillo este real queda 1,5 m más lejos del eje que en el juego. No lo cambio en B5 para no crear un salto en el límite: hay que resolverlo junto con A. [tira](evidencia/tira-corte.jpg)
+- **La Corte (169409381)**. Conserva el perfil de A al norte de Z = −180: calzada de 3,19 m y cordón oeste de 2,04 m, interrumpido en los dos pasos y en las bocas de Las Vegas y Europa. **Discrepancia resuelta en el [cierre del bloque B](../viario-cierre-b/README.md)**: la ortofoto muestra unos 6,2 m entre bordillos y el juego tenía 4,7. La primera lectura la atribuyó al bordillo este; el perfil numérico mostró que el desplazado era el **oeste**, 1,5 m más lejos del eje. El tramo lleva ahora ese ensanche de Z = −360 a −180, y A lo continúa hasta la boca de la Torre. [tira](evidencia/tira-corte.jpg)
 - **Europa (23995891)** y **Las Vegas (24034795)**. Misma sección que en B3 hasta su encuentro con la Corte.
 - **Ferrandis Salvador (24842276)**. Lectura: cordón en línea al lado de tierra con bordillo a unos −5,5 m, dos carriles, aparcamiento en espiga al lado del mar con bordillo a unos +7 m, y un paso en Z ≈ 280. El módulo existente coloca el bordillo de tierra entre −5,4 y −5,55 m y el del mar entre 6,05 y 7,99 m, con el mismo paso. Coincide dentro del error de lectura. [tira](evidencia/tira-ferrandis.jpg)
 - **Carril bici**. No se distingue ninguno en la Corte norte ni hay vía ciclista cartografiada en el ámbito. El de Ferrandis Salvador es del módulo existente y no cambia.
@@ -91,7 +91,6 @@ Los de B3, más `src/viario/lots.js` (ejes rectificados) y la guarda de la boca 
 
 ## Pendiente
 
-- Anchura real de la Corte, a resolver junto con A.
 - Aparcamiento en espiga de Ferrandis Salvador: no he comprobado plaza a plaza el dibujo del módulo existente.
 - Mobiliario del paseo y de la tarima, sin revisar.
 - Tramo jugado con mandos y comprobación táctil.

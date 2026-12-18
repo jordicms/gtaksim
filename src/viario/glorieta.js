@@ -7,7 +7,7 @@ import {move} from '../geo.js'
 //
 // {c, isla, gorjal, fuera, verde}: centro, radio de la isleta elevada,
 // radio exterior del gorjal y radio exterior de la calzada, en metros.
-// `isla: 0` es una miniglorieta sin isleta, solo con la calzada.
+// `isla: 0` deja solo la calzada. `gorjal` igual a `isla`: sin gorjal.
 const N=40
 const giro=i=>i*2*Math.PI/N
 export const contorno=({c,isla},n=16)=>Array.from({length:n},(_,i)=>move(c,i*2*Math.PI/n,isla))
@@ -28,7 +28,7 @@ export function dibujaGlorietas(lista,{asphalt,paving,gravel,paint,height}){
    anillo(asphalt,isla,fuera,.009,'#ffffff')
    // Gorjal a cota de calzada, con la línea discontinua de su borde.
    anillo(paving,isla,gorjal,.014,'#c9c8c2')
-   for(let i=0;i<N;i+=2)paint.quad(en(i,gorjal-.32,.02),en(i+1,gorjal-.32,.02),en(i+1,gorjal-.05,.02),en(i,gorjal-.05,.02),'#fffdf2')
+   if(gorjal>isla)for(let i=0;i<N;i+=2)paint.quad(en(i,gorjal-.32,.02),en(i+1,gorjal-.32,.02),en(i+1,gorjal-.05,.02),en(i,gorjal-.05,.02),'#fffdf2')
    // Bordillo y tierra de la isleta.
    anillo(paving,isla,isla,.014,'#8f918c',.13)
    anillo(paving,isla-.3,isla,.13,'#dfdcd6')

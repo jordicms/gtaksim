@@ -1,4 +1,4 @@
 via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
 23995891,"Carrer d'Europa",sí,30,5.4,4.4,0,0.70,b1,B3,"",0,1,0,0,0
 24034795,"Carrer de Las Vegas",sí,23,4.8,4.4,0,1.00,b1,B3,"",0,1,0,0,0
-169409381,"Carrer de la Corte",sí,181,3.19,4.4,2.15,3.77,b1,A,"der 0–41 m · 2.04 m; der 63–115 m · 2.04 m; der 127–180 m · 2.04 m",2,2,2,23,13
+169409381,"Carrer de la Corte",sí,181,3.19,4.4,3.00,3.77,b1,A,"der 0–41 m · 2.04 m; der 63–115 m · 2.04 m; der 127–180 m · 2.04 m",2,2,2,23,13
