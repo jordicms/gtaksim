@@ -13,7 +13,12 @@ B3={'-5,-2','-4,-2','-3,-2','-2,-2'}
 B5={'-1,-2','0,-2','0,-1','-1,1','0,1'}
 B5P={'-1,-2'}  # con sección propia; -1,1 ya resuelta; el resto, sin viario rodado
 B4={'-5,0','-5,1','-4,0','-4,1','-3,0','-3,1','-2,0','-2,1'}
-C1={'-5,-3','-4,-3','-3,-3','-2,-3','-1,-3','0,-3'}  # en la rama fidelidad/viario-c
+# C1, C2 y C3. Parciales: quedan vías rodadas sin sección. Sin viario: el mapa
+# no tiene vías rodadas en la casilla.
+C1={'-5,-3','-4,-3','-3,-3','-2,-3','-1,-3','0,-3',
+    '-5,-4','-4,-4','-3,-4','-2,-4','-1,-4','0,-4','-6,-3','-6,-4'}
+C1P={'-5,-3','-5,-4','-6,-3'}
+C1N={'0,-3','0,-4'}
 def grupo(s):
     if s['lote']=='A':return 'A'
     if s['id'] in B1:return 'B1'
@@ -21,7 +26,7 @@ def grupo(s):
     if s['id'] in B3:return 'B3'
     if s['id'] in B5:return 'B5' if s['id'] in B5P else 'B5r' if s['id']=='-1,1' else 'B5n'
     if s['id'] in B4:return 'B4'
-    if s['id'] in C1:return 'C1p' if s['id']=='-5,-3' else 'C1n' if s['id']=='0,-3' else 'C1'
+    if s['id'] in C1:return 'C1p' if s['id'] in C1P else 'C1n' if s['id'] in C1N else 'C1'
     return s['lote']
 ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'A':('#22b573','#7df0b8','Lote A · viario y parcelas'),
@@ -33,9 +38,9 @@ ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'B5r':('#9a4573','#e0a3c6','B5 · revisado, ya resuelto'),
  'B5n':('#5c3a4c','#b48aa0','B5 · sin viario rodado'),
  'B4':('#e0a82e','#ffe19a','B4 · viario con sección, parcial'),
- 'C1':('#19b3a6','#9af0e6','C1 · viario con sección, sin publicar'),
- 'C1p':('#12766e','#6fcfc5','C1 · parcial'),
- 'C1n':('#274d49','#7fb5ae','C1 · sin viario rodado'),
+ 'C1':('#19b3a6','#9af0e6','C1–C3 · viario con sección'),
+ 'C1p':('#12766e','#6fcfc5','C1–C3 · parcial'),
+ 'C1n':('#274d49','#7fb5ae','C1–C3 · sin viario rodado'),
  'C':('#1f3d3a','#4fb8ab','Lote C · pendiente'),
  'D':('#3a2f1c','#c79a55','Lote D · pendiente'),
  'E':('#303033','#77777c','Lote E · pendiente')}
@@ -109,7 +114,7 @@ for q in ('A','B1','B2','B2p','B3','B5','B5r','B5n','B4','C1','C1p','C1n','C','D
 # Evolución.
 y=H-70*S;x=40*S
 d.text((x,y),'Evolución',font=fuente(16,True),fill='#f2f2f2');x+=110*S
-pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B3','B3 · 4','18 dic'),('B5','B5 · 5','18 dic'),('B4','B4 · 8','18 dic'),('C1','C1 · 6','18 dic · en rama'))+tuple((q,f'{q} · {cuenta.get(q,0)}','pendiente') for q in ('C','D','E'))
+pasos=(('A','Lote A · 9','17 dic'),('B1','B1 · 8','17–18 dic'),('B2','B2 · 6','18 dic'),('B3','B3 · 4','18 dic'),('B5','B5 · 5','18 dic'),('B4','B4 · 8','18 dic'),('C1','C1–C3 · 14','18 dic'))+tuple((q,f'{q} · {cuenta.get(q,0)}','pendiente') for q in ('C','D','E'))
 for i,(q,t,cuando) in enumerate(pasos):
     f,bd,_=ESTADO[q];tw=d.textlength(t,font=fuente(16,True))
     d.rounded_rectangle([x,y-8*S,x+tw+28*S,y+28*S],18*S,fill=f,outline=bd,width=S)
