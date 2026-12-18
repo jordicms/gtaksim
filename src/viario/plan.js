@@ -6,6 +6,7 @@ import {fittings} from './sites.js'
 import {pedestrianLines} from './traffic.js'
 import {stationIsland} from './station.js'
 import {corners} from './junctions.js'
+import {joinCuts} from './lots.js'
 import {planB1} from './b1/plan.js'
 import {stalls,tables} from '../shopStands.js'
 import premises from '../../data/locales.json' with {type:'json'}
@@ -25,6 +26,9 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  const blocked=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,{p:rect(.2,8,12.5,13)}])
  plan.walks=pedestrianLines(plan.runs,torreon,blocked)
  // B1 parks last, so every car, seed and obstacle of A stays as it was.
+ plan.inside=inA
  plan.b1=planB1(map,setbacks,obstacles,parked)
+ plan.lots=[plan.b1].filter(Boolean)
+ joinCuts(plan)
  return plan
 }

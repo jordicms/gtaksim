@@ -56,13 +56,14 @@ test('El recorte coincide con el borde real y el resto de cada vía sigue en el 
  }
  // Empalmes que salen del perímetro, documentados en la entrega.
  const salen=[...b.overrides].filter(([,parts])=>parts.some(Boolean)).map(([id])=>id).sort((x,y)=>x-y)
- assert.deepEqual(salen,[23970425,25924247,25924252,25924254,1553629398].sort((x,y)=>x-y))
+ assert.deepEqual(salen,[23970425,25924247,25924252,25924254,170245641,1553629398].sort((x,y)=>x-y))
 })
 
 test('Cada sección deja la acera fuera de la calzada y de los edificios',()=>{
  const local=map.buildings.filter(o=>o.p.some(q=>enB1(...q)))
  for(const r of b.runs.values()){
-   assert.ok(r.w>=3.6&&r.w<=7.6,r.id)
+   // La Granja de Marinus Rich es un camino de grava de 2,9 m.
+   assert.ok(r.w>=2.9&&r.w<=7.6,r.id)
    for(let s=.5;s<r.length;s+=1.5)for(const k of [-1,1]){
      const d=edge(r,s,k),back=outer(r,s,k)
      assert.ok(d>=r.w/2-1e-9)

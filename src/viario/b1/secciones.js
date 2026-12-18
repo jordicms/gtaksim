@@ -1,3 +1,4 @@
+import {abreBocas} from '../lote.js'
 // Lote B1 · Mediterrània y entorno. Ocho casillas de 180 m: X = −9 o −8,
 // Z = −2 a 1. Datos propios del lote. La maquinaria (tramos, bordillos,
 // pasos, aparcamiento, tráfico) es la del lote A.
@@ -33,21 +34,25 @@ export const perfiles=new Map([
  [215621391,[3.6,7,4.3,'b1']],
  [32787059,[6.2,0,6.2,'b1-eje']],
  [25924249,[7,7,6.5,'b1']],
- [75746296,[5.6,0,0,'b1']]
+ [75746296,[5.6,0,0,'b1']],
+ [170245641,[2.9,0,0,'concrete']]
 ])
-// Montevideo (≈3,4 m) y la Granja de Marinus Rich (≈2,8 m) conservan la
-// sección general. Con su anchura observada dos coches del juego no se
-// cruzan y el tráfico de doble sentido se bloquea. Ver pendientes.
+// Montevideo mide ≈4,5 m entre tapias y conserva la sección general
+// (4,4 m), que ya coincide. La Granja de Marinus Rich es un camino de
+// grava de ≈2,9 m. Sigue en B2 con el mismo perfil.
 
 // Cuarter entre la Comba y Muntaner: calle residencial solo para destino.
-export const acceso=new Set([75746296])
+// La Granja: un solo carril de grava, sin tráfico de paso (inferido).
+export const acceso=new Set([75746296,170245641])
 
 // [vía, lado, desde, hasta, ancho, tipo]. La coordenada es X local en las
 // vías transversales y Z en las longitudinales, como en el lote A.
 export const aparcamiento=[
- [25924247,1,-1266,-1404,2.9],[25924247,1,-1425,-1497,2.9],
+ // Las bandas de Tárrega y Muntaner llegan al límite con B2, donde
+ // siguen sin interrupción (PNOA 2024-07).
+ [25924247,1,-1260,-1404,2.9],[25924247,1,-1425,-1497,2.9],
  [25924248,-1,-106,-152,2.3],
- [25924252,-1,-1272,-1383,2.2],[25924252,-1,-1403,-1500,2.2],
+ [25924252,-1,-1260,-1383,2.2],[25924252,-1,-1403,-1500,2.2],
  // Cuarter: ensanche oeste sin uso confirmado y carril bici a nivel de
  // calzada por el este (vía 32789852). Ninguno recibe coches.
  [26047381,-1,-84,-121,1.8,'existing'],[26047381,1,-82,-135,2.4,'existing'],
@@ -82,49 +87,4 @@ export const pasos=[
  [215621391,-1499],[215621391,-1480],[215621391,-1354.6]
 ]
 
-// Abre el bordillo en cada encuentro. La vía pasante se abre entre las
-// líneas de bordillo de la que llega. La que termina se detiene en el
-// trasdós de la acera de la pasante, y así la esquina queda pavimentada
-// una sola vez. `borde` y `fondo` son las funciones del lote A.
-export function bocas(runs,map,borde,fondo){
- const tramos=[...runs.values()].filter(r=>perfiles.has(r.id))
- const mitad=(via,s,k)=>via?borde(via,s,k):0
- for(const r of tramos)for(const q of map.roads){
-   if(q.id===r.id||q.walk)continue
-   const via=runs.get(q.id)
-   q.p.forEach((v,i)=>{
-     if(!enB1(...v))return
-     const hit=r.project(...v)
-     if(hit.d>.3)return
-     const {s}=hit,final=s<.5||s>r.length-.5
-     const lados=[q.p[i-1],q.p[i+1]].filter(Boolean)
-     if(final){
-       // Esta vía termina en q. Se abre a todo lo ancho.
-       const u=via?.project(...v)
-       let d=q.w/2+1.55
-       if(u&&u.d<.3){
-         const dentro=r.at(s<.5?Math.min(3,r.length):Math.max(r.length-3,0))
-         const k=via.project(...dentro).offset<0?-1:1
-         d=Math.max(fondo(via,u.s,k),borde(via,u.s,k))
-       }
-       r.openings.push(s<.5?{k:0,lo:0,hi:Math.min(d,r.length)}:{k:0,lo:Math.max(0,r.length-d),hi:r.length})
-       return
-     }
-     for(const otro of lados){
-       const lado=r.project(...otro)
-       if(lado.d<.3&&lados.length<2)continue
-       const k=lados.length>1?0:lado.offset<0?-1:1
-       // Extensión de q a cada lado, medida sobre el eje de r.
-       const a=q.p[Math.max(1,i)-1],b=q.p[Math.max(1,i)]
-       const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(a[1]-b[1])/l,(b[0]-a[0])/l]
-       const antes=r.at(Math.max(0,s-1)),despues=r.at(Math.min(r.length,s+1))
-       const adelante=n[0]*(despues[0]-antes[0])+n[1]*(despues[1]-antes[1])>0
-       const u=via?.project(...v).s??0
-       const derecha=via?mitad(via,u,1):q.w/2,izquierda=via?mitad(via,u,-1):q.w/2
-       const lo=s-(adelante?izquierda:derecha),hi=s+(adelante?derecha:izquierda)
-       r.openings.push({k,lo:Math.max(0,lo),hi:Math.min(r.length,hi)})
-       if(!k)break
-     }
-   })
- }
-}
+export const bocas=abreBocas(perfiles,enB1)

@@ -158,10 +158,10 @@ export function curbs({runs},map,setbacks,lot){
    }
  }
  for(const [x,z] of map.crossings||[]){
-   if(marks.some(m=>Math.hypot(m.p[0]-x,m.z-z)<.66)||
+   if(marks.some(m=>Math.hypot(m.p[0]-x,m.z-z)<.66)||!lot&&(
      x===-545.7&&z===-77.6||
      x===-789.3&&z===-153.1||x===-810.5&&z===-64.1||
-     (x===-807.3||x===-803.2)&&z===-5.8)repainted.add(x+','+z)
+     (x===-807.3||x===-803.2)&&z===-5.8))repainted.add(x+','+z)
  }
  // Only lower the public kerb. Never extend the private threshold or
  // assume that a narrow pedestrian gate is a driveway.
@@ -170,6 +170,9 @@ export function curbs({runs},map,setbacks,lot){
    if(!r)continue
    const door=plot.point(plot.gate),{s,offset,d}=r.project(...door)
    if(d>10.5||d<r.w/2)continue
+   // Between lots, the gate belongs to the stretch that passes in front
+   // of it, not to the end of the neighbouring one.
+   if(lot&&d>Math.abs(offset)+.03)continue
    const k=Math.sign(offset),width=plot.width
    const drop=width>=2.4&&!opening(r,s,k)
    if(drop)r.cuts.push({s,k,width,gate:plot.index})

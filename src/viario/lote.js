@@ -1,0 +1,109 @@
+import {sections} from './sections.js'
+import {curbs,footHeight} from './curbs.js'
+import {reservations,park} from './parking.js'
+import {clamp} from '../geo.js'
+
+// Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
+// aporta solo sus tablas. Ver ./b1 y ./b2.
+
+// Abre el bordillo en cada encuentro. La vía pasante se abre entre las
+// líneas de bordillo de la que llega. La que termina se detiene en el
+// trasdós de la acera de la pasante, y así la esquina queda pavimentada
+// una sola vez. `borde` y `fondo` son las funciones del lote A.
+export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
+ const tramos=[...runs.values()].filter(r=>perfiles.has(r.id))
+ const mitad=(via,s,k)=>via?borde(via,s,k):0
+ for(const r of tramos)for(const q of map.roads){
+   if(q.id===r.id||q.walk)continue
+   const via=runs.get(q.id)
+   q.p.forEach((v,i)=>{
+     if(!dentro(...v))return
+     const hit=r.project(...v)
+     if(hit.d>.3)return
+     const {s}=hit,final=s<.5||s>r.length-.5
+     const lados=[q.p[i-1],q.p[i+1]].filter(Boolean)
+     if(final){
+       // Esta vía termina en q. Se abre a todo lo ancho.
+       const u=via?.project(...v)
+       let d=q.w/2+1.55
+       if(u&&u.d<.3){
+         const dentro=r.at(s<.5?Math.min(3,r.length):Math.max(r.length-3,0))
+         const k=via.project(...dentro).offset<0?-1:1
+         d=Math.max(fondo(via,u.s,k),borde(via,u.s,k))
+       }
+       r.openings.push(s<.5?{k:0,lo:0,hi:Math.min(d,r.length)}:{k:0,lo:Math.max(0,r.length-d),hi:r.length})
+       return
+     }
+     for(const otro of lados){
+       const lado=r.project(...otro)
+       if(lado.d<.3&&lados.length<2)continue
+       const k=lados.length>1?0:lado.offset<0?-1:1
+       // Extensión de q a cada lado, medida sobre el eje de r.
+       const a=q.p[Math.max(1,i)-1],b=q.p[Math.max(1,i)]
+       const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(a[1]-b[1])/l,(b[0]-a[0])/l]
+       const antes=r.at(Math.max(0,s-1)),despues=r.at(Math.min(r.length,s+1))
+       const adelante=n[0]*(despues[0]-antes[0])+n[1]*(despues[1]-antes[1])>0
+       const u=via?.project(...v).s??0
+       const derecha=via?mitad(via,u,1):q.w/2,izquierda=via?mitad(via,u,-1):q.w/2
+       const lo=s-(adelante?izquierda:derecha),hi=s+(adelante?derecha:izquierda)
+       r.openings.push({k,lo:Math.max(0,lo),hi:Math.min(r.length,hi)})
+       if(!k)break
+     }
+   })
+ }
+}
+
+// Un lote es un plan aparte con la misma forma que el de A. Así el plan
+// de A conserva sus tramos, pasos, vados, plazas y recuentos. `aceras`
+// fija el trasdós de la acera: [vía, lado, anchura] la mantiene constante
+// detrás de las bahías y [vía, lado, función(s)] lo da punto a punto.
+export function planLote(lote,nombre,map,setbacks,obstacles,parked){
+ const plan=sections(map,lote)
+ if(!plan.runs.size)return
+ Object.assign(plan,curbs(plan,map,setbacks,lote))
+ // Ninguna bahía atraviesa una boca. El bordillo vuelve a la calzada
+ // a cada lado del encuentro y no se aparca delante de otra calle.
+ for(const r of plan.runs.values()){
+   const partes=[]
+   for(const bay of r.bays){
+     let tramos=[[bay.lo,bay.hi]]
+     for(const o of r.openings){
+       if(o.k&&o.k!==bay.k)continue
+       tramos=tramos.flatMap(([lo,hi])=>o.hi+1<=lo||o.lo-1>=hi?[[lo,hi]]:[[lo,o.lo-1],[o.hi+1,hi]].filter(([u,v])=>v-u>4.5))
+     }
+     for(const [lo,hi] of tramos)partes.push({...bay,lo,hi})
+   }
+   r.bays=partes
+ }
+ for(const [id,lado,ancho] of lote.walks||[]){
+   const r=plan.runs.get(id)
+   if(!r)continue
+   const fijo=lado<0?r.left:r.right,previo=r.back
+   const otro=(s,k)=>previo?previo(s,k):k<0?r.left:r.right
+   if(typeof ancho==='function'){
+     r.back=(s,k)=>k===lado?ancho(r,s):otro(s,k)
+     continue
+   }
+   // Mismo abocinado de 0,78 m que el bordillo de la bahía.
+   r.back=(s,k)=>{
+     if(k!==lado)return otro(s,k)
+     let d=fijo
+     for(const b of r.bays)if(b.k===k)d=Math.max(d,fijo+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
+     return d
+   }
+ }
+ plan.corners=[]
+ plan.sites=[]
+ plan.pavement=footHeight(plan.runs,plan.corners)
+ plan.inside=lote.inside
+ plan.draw=lote.draw
+ const reserved=reservations(map,obstacles,plan,[],lote.inside)
+ const coches=parked.length,solidos=obstacles.length
+ park(plan,map,parked,obstacles,reserved)
+ // Las pruebas de A cuentan sus propios coches por la marca `viario`.
+ for(const lista of [parked.slice(coches),obstacles.slice(solidos)])for(const o of lista){
+   delete o.viario
+   o.lote=nombre
+ }
+ return plan
+}

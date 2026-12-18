@@ -65,12 +65,17 @@ export function inA(x,z){
  return j===-2&&i===-6||j===-1&&i>=-6&&i<0||j===0&&(i===-1||i===0)
 }
 
-// Later lots (see ./b1) reuse this module with their own tables.
+// Later lots (see ./b1, ./b2) reuse this module with their own tables.
+// A way that leaves A keeps the very same profile in the next lot.
+export const profileA=id=>profiles.get(id)
 const loteA={profiles,access,replaced,bounds,inside:inA}
 
 // Clip segments, not vertices. The remainder is still drawn by the game.
 // No way overridden here exits and re-enters A on the same segment.
-function clip(a,b,bounds){
+// With `merge`, a segment that runs through adjoining rectangles of the
+// same lot keeps its whole covered span, not only the first one.
+function clip(a,b,bounds,merge){
+ let found
  for(const [x0,x1,z0,z1] of bounds){
    let lo=0,hi=1
    for(const [v,d,l,h] of [[a[0],b[0]-a[0],x0,x1],[a[1],b[1]-a[1],z0,z1]]){
@@ -78,15 +83,18 @@ function clip(a,b,bounds){
      lo=Math.max(lo,((d<0?h:l)-v)/d)
      hi=Math.min(hi,((d<0?l:h)-v)/d)
    }
-   if(hi-lo>1e-6)return [lo,hi]
+   if(hi-lo<=1e-6)continue
+   if(!merge)return [lo,hi]
+   found=found?[Math.min(found[0],lo),Math.max(found[1],hi)]:[lo,hi]
  }
+ return found
 }
 
 // A line may pass directly from one rectangle into the next. Split only
 // at real outer boundaries to avoid a step in the middle of a sector.
-function portion(a,b,{bounds,inside}){
+function portion(a,b,{bounds,inside,merge}){
  if(inside(...a)&&inside(...b))return [0,1]
- const span=clip(a,b,bounds)
+ const span=clip(a,b,bounds,merge)
  if(span&&inside(...a))span[0]=0
  if(span&&inside(...b))span[1]=1
  return span
