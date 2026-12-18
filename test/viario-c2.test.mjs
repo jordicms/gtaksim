@@ -48,7 +48,7 @@ test('C2 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
 })
 
 test('Cada eje compartido conserva sus medidas al cruzar Z = −540',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deC1].sort((x,y)=>x-y))
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deC1,23977351].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){
@@ -271,9 +271,9 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en los tres tramos de dos carriles de la Gran Avinguda.
+ // Eje discontinuo en los tres tramos de la Gran Avinguda y en Juan Carlos I.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
- assert.equal(conEje.length,3)
+ assert.equal(conEje.length,4)
  // La glorieta dibuja calzada anular e isleta, y la isleta es un sólido.
  assert.equal(b.rings.length,glorietas.length)
  for(const g of glorietas){
