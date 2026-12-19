@@ -44,11 +44,11 @@ test('C2 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-600),b)
  assert.equal(lotAt(a,-600,-450),a.c1)
  assert.equal(lotAt(a,-150,-450),a.c1)
- assert.equal(lotAt(a,-600,-780),undefined)
+ assert.equal(lotAt(a,-600,-780),a.c4)
 })
 
 test('Cada eje compartido conserva sus medidas al cruzar Z = −540',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deC1,23977351].sort((x,y)=>x-y))
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA,...deC1,23977351,467794307,37524043,23958845].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){

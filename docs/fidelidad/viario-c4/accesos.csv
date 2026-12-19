@@ -1,0 +1,12 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-3,-5",23958841,"Carrer del Doctor Jorge Comín",1307,izquierda,-496.96,-759.91,-496.72,-764.69,1.24,no,4.74,0.111
+"-3,-5",343272066,"Gran Avinguda Jaume I",1577,izquierda,-484.65,-859.92,-482.93,-860.04,1.24,no,4.80,0.111
+"-3,-5",467794300,"Gran Avinguda Jaume I",1926,derecha,-467.41,-786.39,-469.65,-786.30,3.21,sí,4.45,0.022
+"-3,-5",467794300,"Gran Avinguda Jaume I",1560,izquierda,-482.86,-791.36,-479.73,-791.48,1.24,no,4.58,0.111
+"-3,-5",467794300,"Gran Avinguda Jaume I",1548,izquierda,-483.24,-806.90,-480.25,-807.01,2.80,sí,4.62,0.022
+"-4,-5",470381886,"Carrer de Colòmbia",1525,izquierda,-598.18,-883.47,-597.67,-882.05,1.28,no,6.66,0.111
+"-4,-5",470381886,"Carrer de Colòmbia",1558,derecha,-575.71,-874.73,-576.13,-876.70,1.24,no,6.19,0.111
+"-4,-5",470381886,"Carrer de Colòmbia",1513,izquierda,-553.39,-883.55,-553.07,-882.14,2.80,sí,5.73,0.022
+"-4,-5",470381886,"Carrer de Colòmbia",1555,derecha,-547.86,-875.21,-548.16,-876.75,1.24,no,5.65,0.111
+"-3,-5",470381886,"Carrer de Colòmbia",1534,derecha,-531.63,-875.24,-531.86,-876.79,1.24,no,5.39,0.111
+"-3,-5",470381886,"Carrer de Colòmbia",1575,derecha,-492.07,-875.31,-492.13,-876.87,1.28,no,4.81,0.111
