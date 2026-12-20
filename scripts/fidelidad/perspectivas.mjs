@@ -44,12 +44,11 @@ const instrument=()=>script({...options,plugins:[{name:'diagnostico',setup(b){
      contents=replace(contents,'if(gl){','if(gl){const storage=observeStorage(gl)')
      contents=replace(contents,"view.format=grain?'KTX2':'procedural'",`
        view.format=grain?'KTX2':'procedural'
-       window.state=s;window.view=view;window.probe=probe(view,s,storage,pose=>{resetCamera();cam=pose.mode;lift=pose.lift},window.sectorTimes)`)
+       window.profileName=profileName;window.state=s;window.view=view;window.probe=probe(view,s,storage,pose=>{resetCamera();cam=pose.mode;lift=pose.lift},window.sectorTimes)`)
      contents=replace(contents,'const dt=Math.max(0,Math.min(.1,(ms-previous)/1000))',
        'const dt=window.probe.hold?0:Math.max(0,Math.min(.1,(ms-previous)/1000))')
-     contents=replace(contents,'const input=touch.input(keys,s.foot&&!s.flight)','const input=touch.input({up:window.probe.accelerate},s.foot&&!s.flight)')
-     contents=replace(contents,'requestAnimationFrame(loop)','window.probe.frame(now);requestAnimationFrame(loop)')
-     contents=replace(contents,'loop(now)\n brisaLoading.done()','loop(now)\n window.firstFrame=performance.now();brisaLoading.done()')
+     contents=replace(contents,'tours.frame(now,active)','tours.frame(now,active);window.probe.frame(now)')
+     contents=replace(contents,'brisaLoading.done()\n keepOnDevice()', 'window.firstFrame=performance.now();brisaLoading.done()\n keepOnDevice()')
    }
    return {contents,loader:'js'}
  })
@@ -70,7 +69,8 @@ try{
   await page.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded',timeout:90000})
   await page.waitForFunction(()=>window.firstFrame||document.querySelector('#loadAgain')?.hidden===false,null,{timeout:90000})
   check()
-  const profile={mode,viewport,...await page.evaluate(()=>({system:probe.system,firstFrame})),rows:[]}
+  const profile={mode,viewport,...await page.evaluate(()=>({system:probe.system,firstFrame,actual:window.profileName()})),rows:[]}
+  if(profile.actual!==mode)throw Error('Calidad esperada '+mode+', activa '+profile.actual)
   console.log(mode,profile.system.renderer,profile.firstFrame)
   report.profiles.push(profile)
   for(const [id] of cameras){
