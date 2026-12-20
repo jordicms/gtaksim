@@ -15,7 +15,8 @@ const ajustes=new Map([
 ])
  // El fondo ciego queda antes del testero. El grafo conserva la
  // conexión con la Cierva y no entra en la nave 16863.
-export const ejes=new Map([[galileo,[[-1308.12,387.84],[-1294.44,388],[-1277.58,386.3],[-1275.12,384.85],
+export const ejes=new Map([[galileo,[[-1308.12,387.84],[-1299.74,387.62],[-1294.44,387.66],
+   [-1280.8,386.29],[-1277.58,386.3],[-1275.12,384.85],
    [-1245.77,381.77],[-1234.18,380.42],[-1230.85,380.56],[-1227,381.2]]]])
 export function traza(id,p){
  // El camino no corta en diagonal el murete a la entrada de la

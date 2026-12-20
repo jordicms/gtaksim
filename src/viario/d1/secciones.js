@@ -16,7 +16,7 @@ export const perfiles=new Map([
  [133524490,rural(5.56)],[133524481,rural(5.34)],[23972585,rural(4.41)],
  [23972584,rural(3.24)],[133524476,[2.85,0,0,'b1-hormigon']],
  // Naves. La banda de furgonetas de Isaac Peral cambia a cordón.
- [peral,[4.4,0,8.48,'b1']],[586081322,[3.69,5.83,6.21,'b1']],
+ [peral,[4.4,7.61,8.48,'b1']],[586081322,[3.69,5.83,6.21,'b1']],
  [586081323,[5.87,4.23,4.17,'b1']],[galileo,[3.23,2.91,1.86,'b1']],
  [170245643,[6.48,5.09,9.23,'b1']],[170245642,rural(7.23)],
  [23918629,rural(7.34)],[24811688,rural(5.12)],
@@ -40,7 +40,7 @@ export const perfiles=new Map([
  [24020226,rural(4.25)],[470381889,[3.83,0,5.44,'b1']],
  [202962520,[4.42,0,5.11,'b1']],[586081127,[3.91,3.91,4.23,'b1']],
  [586083763,[6.94,5.42,5.62,'b1']],[1551509163,rural(3.54)],[1551509164,rural(3.38)],
- [1003749712,rural(5.6)],[202962513,[4.62,0,4.83,'b1']],
+ [1003749712,rural(5.6)],[202962513,[4.62,0,4.83,'b1-ras']],
  [24020177,[4.38,0,5.37,'b1']],[586081107,[4.35,0,4.81,'b1']],
  // Acceso al puente de Farja, la plaza y los dos lados de Jutge Manuel Gual.
  [173660884,[7.02,6.21,5.43,'b1']],[173660883,[7.02,6.21,5.43,'b1']],
@@ -75,9 +75,13 @@ export const pasos=[
 const fila=(id,k,a,b,w=1.94)=>[id,k,a,b,w,'unpainted']
 export const aparcamiento=[
  // navesPlan y gualPlan ya materializan estas plazas y sus ocupantes.
- [peral,-1,-1227.88,-1374.71,5.14,'existing'],
- fila(peral,1,-1233.79,-1299.31,2.52),fila(peral,1,-1306,-1315.5,2.59),
- fila(peral,1,-1334.43,-1343.5,2.58),fila(peral,1,-1352.47,-1376.11,2.49),
+ // El cordón junto a la baranda se abre en batería en la mitad oeste.
+ [peral,-1,-1227.88,-1318.24,2.91,'existing'],[peral,-1,-1318.24,-1374.71,5.14,'existing'],
+ // Reservar la llegada ya existente frente al centro deportivo.
+ fila(peral,1,-1233.79,-1249.47,2.52),[peral,1,-1249.47,-1252.4,2.52,'existing'],
+ fila(peral,1,-1252.4,-1278.99,2.52),[peral,1,-1278.99,-1285.29,2.52,'existing'],
+ fila(peral,1,-1285.29,-1301.98,2.52),fila(peral,1,-1309.98,-1315.5,2.59),
+ fila(peral,1,-1334.43,-1349.14,2.58),fila(peral,1,-1357.23,-1376.11,2.49),
  fila(586081322,1,443.65,423.87,2.07),
  fila(586081322,1,420.02,398.3,2.07),[170245643,1,426.33,360.05,3.06,'existing'],
  // Frente de la bodega, Antonio Puerto y Bodolz.
@@ -90,20 +94,52 @@ export const aparcamiento=[
  [705754432,1,360.5,391.64,2.75,'existing'],fila(castello,-1,427.62,445.23),
  fila(castello,1,429.39,445.32),
  [camp,-1,-1001.57,-978.95,2.11],[camp,-1,-959.29,-916.34,1.98],
- [camp,1,-999.37,-974.04,2.11],[camp,1,-958.18,-914.15,2.12],
+ [camp,1,-999.37,-974.98,2.11],[camp,1,-974.98,-968.4,1.97,'pmr'],
+ [camp,1,-958.18,-948.98,2.12],[camp,1,-948.98,-943.38,2.12,'existing'],
+ [camp,1,-943.38,-914.15,2.12],
  fila(40850412,1,-915.88,-951.19,1.98),fila(40850412,1,-955.4,-986.7,2.06),
  fila(40850412,1,-989,-1008.16,2.06),
  fila(estadi,1,-1005.47,-959.71,2.04),fila(estadi,1,-950.6,-914.74,2.09),
  [querol,-1,498,589.7,4.88,'angle'],[lateral,1,557.5,514.39,2.03],
  fila(lateral,1,592,562.8,2.07),
- [202962513,1,510.91,535.96,2.14,'existing'],
+ [202962513,1,515.2,535.96,2.14,'existing'],
  [586083763,-1,710.21,674.92,2.07,'existing']
 ]
+// Distancia al trasdós en los cambios de alineación. Las estaciones se
+// miden sobre cada tramo de D1. Interpolar evita un escalón de loseta
+// donde avanzan los portales, sin desviar el bordillo ni la hilera de coches.
+const fondo=(...p)=>(r,s)=>{
+ for(let i=1;i<p.length;i++){
+   const [b,v]=p[i]
+   if(s>b)continue
+   const [a,u]=p[i-1]
+   return u+(v-u)*(s-a)/(b-a)
+ }
+ return p.at(-1)[1]
+}
 export const aceras=[
- [586081322,-1,(r,s)=>s<13?6.25:3.26],
- [galileo,-1,(r,s)=>s<29.41?5.1:s<40?3.07:2.83],
- [carles,-1,(r,s)=>s<17?5.86:s<43?6.81:5.54],
- [carles,1,(r,s)=>s<27?2.54:s<47?2.84:3.58],
+ // Bodolz. Los tres salientes están en la banda opuesta a la bici.
+ [bodolz,-1,fondo([0,6.66],[5.6,6.09],[14,6.09],[16.8,6.62],[19.6,6.04],
+   [25.2,6.04],[28,6.62],[30.8,6.02],[36.4,6.02],[41.43,6.66])],
+ [bodolz,1,fondo([0,3.51],[8.4,3.35],[30.8,3.46],[39.2,3.51])],
+ // Gual. Dos alineaciones distintas. La más cercana al carril (6,05 m)
+ // es el testero que sobresale en la última cabecera de la acera norte.
+ [jutge,-1,fondo([0,7.42],[16.8,7.42],[19.6,6.3],[28,6.3],[56,6.75],
+   [58.8,5.98],[67.2,5.98],[70,7.42])],
+ [gual,1,fondo([0,7.42],[16.8,7.42],[22.4,6.9],[58.8,6.62],[64.4,7.42])],
+ [camp,1,fondo([0,7.26],[84,7.26],[119,6.99])],
+ // El retranqueo de la bodega permite ensanchar el paso de 85 cm.
+ [34379223,-1,fondo([0,3.2],[11.2,3.34],[21.4,3.51])],
+ [carles,-1,fondo([0,6.85],[8.4,5.86],[16.8,5.86],[19.6,6.81],[42,6.81],[44.8,5.54])],
+ [carles,1,fondo([0,3.34],[2.8,3.34],[5.6,8.52],[7.5,8.13],[8.4,6.91],
+   [11.2,4.54],[12.5,3.32],[13,3.14],[19.6,3.16],[28,2.93],[33.6,2.93],[47.6,3.58])],
+ // V65–66. La explanada lateral se estrecha entre las cancelas y el
+ // talud. Acaba antes del cierre y se conserva la entrada sin peldaño.
+ [202962513,1,fondo([0,4.83],[5.6,4.83],[8.4,9.21],[30.8,6.68],[42,5.48],[47.6,5.48],[56,4.83])],
+ [peral,1,fondo([0,8.29],[14,8.29],[70,8.39],[140,8.48])],
+ [586081322,-1,fondo([0,6.25],[8.4,6.25],[11.2,3.21],[25.2,3.21],[28,3.26])],
+ [586081323,1,fondo([0,4.17],[9,4.81],[39,5.11],[44.09,4.17])],
+ [galileo,-1,fondo([0,5.1],[28,5.1],[30.8,3.07],[42,2.83])],
  [querol,-1,(r,s)=>s<127.3?7.04:2.86],
  [querol,1,(r,s)=>s<48.8?4.41:s<120?4.57:6.12]
 ]
@@ -113,6 +149,14 @@ export function bocas(runs,map,borde,fondo){
  const q=runs.get(querol)
  q.bays.push({k:1,lo:157.43,hi:193.12,width:2.01,type:'parallel'})
  abre(runs,map,borde,fondo)
+ // Carles Salvador es una T. La única bocacalle está al norte. Al
+ // otro lado el andén del barranco no se interrumpe bajo la cebra.
+ for(const id of [carles,24020083]){
+   const r=runs.get(id),inicio=id===carles
+   r.openings=r.openings.filter(o=>inicio?o.lo>.01:o.hi<r.length-.01)
+   const d=borde(runs.get(34379223),0,inicio?-1:1)+(inicio?.58:0)
+   r.openings.push({k:1,lo:inicio?0:r.length-d,hi:inicio?d:r.length})
+ }
  // Prolongación del chaflán hasta la prolongación de la tangente.
  for(const [id,k,lo,hi] of [[586081322,0,48.77,57.52],[170245643,-1,50.89,60.89],
    [24020177,0,0,7.51],[586081107,0,5.11,14.47]]){

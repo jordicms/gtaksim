@@ -5,6 +5,7 @@ import {dist,move,segment,buildingIndex} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
+import {edge,outer,opening,rise} from '../src/viario/curbs.js'
 import {liberaCalzada} from '../src/viario/d1/bodega.js'
 import {committedExit,runningLane} from '../src/viario/traffic.js'
 
@@ -161,4 +162,78 @@ test('D1 · el borde de actividad no congela a un peatón dentro del paso de Car
  w.until=0
  s.tick(.05,{})
  assert.equal(w.p,p)
+})
+
+test('D1 · los dos andenes de Gual y los salientes de Bodolz quedan fuera de las huellas',()=>{
+ const solido=buildingIndex(d1.volumes(map.buildings))
+ const secciones=[24020082,24020118,24020175,24020090,34379223,23920893,23972494,586081322,24883036]
+ for(const id of secciones){
+   const r=run(id)
+   for(let i=0;i<r.length;i+=.1)for(const k of [-1,1]){
+     if(opening(r,i,k))continue
+     const fin=outer(r,i,k),ancho=fin-edge(r,i,k)
+     if(!fin)continue
+     const p=r.at(i,k*fin)
+     assert.ok(!solido(...p,.005),'Trasdós de '+id+' en '+p)
+     if(id===24020175&&k<0||id===24020118&&k>0)assert.ok(ancho>=1.54)
+     if(id===24020090&&k>0)assert.ok(ancho>=1.23)
+   }
+ }
+ const lista=map.buildings.slice(),b=lista[16858]
+ lista[16858]={...b,p:b.p.map(([x,z])=>[x,z-.1])}
+ assert.equal(liberaCalzada(lista),lista,'No recortar una huella revisada por arquitectura')
+})
+
+test('D1 · el andén de Farja continúa por la T de Bodolz y la boca queda abierta al giro',()=>{
+ const a=run(24020083),b=run(24020090)
+ cerca(dist(a.p.at(-1),b.p[0]),0)
+ for(const r of [a,b])for(let i=0;i<=6;i+=.12){
+   const t=r===a?r.length-i:i
+   assert.equal(opening(r,t,-1),false)
+   const p=r.at(t,-3.3)
+   assert.ok(d1.pavement(...p)>.016&&game.walkable(p),'Andén de Farja en '+p)
+ }
+ const u=run(34379223)
+ for(let i=0;i<10;i+=.11)for(const d of [-1.21,0,1.21]){
+   const p=u.at(i,d)
+   assert.ok(d1.pavement(...p)<.047,'Bordillo invadiendo la boca en '+p)
+ }
+})
+
+test('D1 · los cinco vados de las naves se pueden atravesar y las dos cancelas conservan el cierre privado',()=>{
+ const cortes=[...d1.runs.values()].flatMap(r=>r.cuts.filter(c=>c.paint).map(c=>({r,...c})))
+ assert.deepEqual(cortes.map(c=>c.r.id).sort(),[23972494,23972494,23972494,24883036,586081323])
+ for(const {r,s,k,width} of cortes){
+   assert.ok(width>=4&&!opening(r,s,k))
+   const fin=outer(r,s,k),borde=edge(r,s,k)
+   for(let d=-width/2+.01;d<width/2;d+=.15)assert.ok(rise(r,s+d,k)<.03)
+   for(let y=0;y<fin-.36;y+=.12){
+     const p=r.at(s,k*y)
+     if(y<=Math.min(fin-1,borde+1))assert.ok(game.safe(p,.88),'Entrada rodada en '+p)
+     for(const j of [-1,0,1])assert.ok(game.walkable(r.at(s+j,k*y)),'Entrada a pie en '+p)
+   }
+   assert.ok(!d1.slots.some(t=>t.id===r.id&&t.k===k&&Math.abs(t.s-s)<width/2+2.55))
+ }
+ const puertas=d1.gates.filter(g=>g.id===202962513)
+ assert.deepEqual(puertas.map(t=>t.plot).sort(),[16854,16856])
+ for(const {door,p,width,drop} of puertas){
+   // La geometría original es una cancela cerrada en el plano del lindero.
+   // Terminar el recorrido a un radio de peatón de la cara exterior.
+   assert.ok(width<2.4&&!drop)
+   const l=dist(p,door)
+   for(let i=0;i<=l-.5;i+=.08){
+     const q=p.map((x,j)=>x+(door[j]-x)*i/l)
+     assert.ok(game.walkable(q),'Acceso público en '+q)
+   }
+ }
+})
+
+test('D1 · reserva accesible junto al ambulatorio y llegada de Esport Salut sin coche encima',()=>{
+ const plaza=d1.slots.find(t=>t.id===23920893&&t.blue)
+ assert.ok(plaza&&!plaza.occupied&&game.safe(plaza.p,.88))
+ const paso=d1.marks.find(t=>t.id===23920893&&Math.abs(t.p[0]+962.7)<1)
+ assert.ok(dist(paso.p,plaza.p)<10)
+ const local=JSON.parse(readFileSync('data/locales.json')).find(t=>t.id==='sport-salut')
+ assert.ok(game.walkable(local.walk,.6))
+ assert.ok(!d1.slots.some(t=>dist(t.p,local.walk)<3))
 })

@@ -12,6 +12,7 @@ export function elementos({run,row,add,place,sign}){
    [-1452.63,449.68,6.33],[-1449.44,446.01,6.94],[-1442.32,440.59,6.34],
    [-1445.64,435.31,7.32],[-1447.33,435,6.72]])add('pine',[x,z],.41*x,h)
  // V13–19. El grupo de recogida de residuos ocupa tramos de cordón.
+ place(run(peral),-1251.32,3.65,'container')
  place(run(peral),-1231.33,-2.91,'container')
  place(run(peral),-1229.78,-2.91,'container','yellow')
  place(run(galileo),-1305.9,-3.38,'container')
@@ -59,6 +60,7 @@ export function elementos({run,row,add,place,sign}){
  row(run(camp),-1,.47,'tree',[-997.2,-986.6,-976.2,-970.96,-954.43,-943.94,-932.52,-921.96,-911.02],'small')
  row(run(camp),1,.45,'tree',[-987.92,-974.22,-947.56,-936.61,-922.65],'small')
  row(run(camp),-1,.55,'lamp',[-992.72,-959.97,-928.44])
+ place(run(camp),-949.24,4.48,'litter')
  place(run(camp),-1002.17,2.86,'container','blue')
  place(run(camp),-999.93,2.86,'container','yellow')
  // V47–50. Bancos y arbolado al otro lado de la acera ciclista.

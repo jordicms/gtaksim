@@ -6,7 +6,7 @@ import {enlace} from './enlace.js'
 import {glorieta} from './jardin.js'
 import {puentes} from './puentes.js'
 import {detenciones} from './calle.js'
-import {bodolz,gual,jutge,castello,camp,estadi,descenso,desert} from './trazas.js'
+import {peral,bodolz,gual,jutge,castello,camp,estadi,descenso,desert} from './trazas.js'
 import {carrilN} from './giros.js'
 
 export function dibuja(view){
@@ -53,6 +53,20 @@ export function dibuja(view){
    const a=run(id),s=a.chain(n)
    flecha(a.at(s,d),a.angle(s)+(d<0?Math.PI:0),turn,.94)
  }
+ // V58 y V67. La caja amarilla de recogida está a continuación del
+ // portón, no en la línea de llegada a la fachada del gimnasio.
+ const nave=run(peral),p=(x,d)=>nave.at(nave.chain(x),d)
+ const amarillo='#ecbb47'
+ for(const x of [-1252.21,-1250.36])linea(p(x,4.52),p(x,2.77),.097,amarillo,.056)
+ linea(p(-1252.21,2.77),p(-1250.36,2.77),.097,amarillo,.056)
+ // V68–70. Reserva sin coches y borde amarillo en el frente sanitario.
+ const centro=run(camp),q=(x,d)=>centro.at(centro.chain(x),d)
+ for(let i=0;i<5;i++){
+   const x=-948.98+1.12*i
+   linea(q(x,i%2?3.77:1.93),q(x+1.12,i%2?1.93:3.77),.117,amarillo,.056)
+ }
+ for(const [a,b] of [[-975,-969.2],[-958,-932]])for(let x=a;x<b;x+=1.2)
+   linea(q(x,3.966),q(Math.min(b,x+1.2),3.966),.13,amarillo,.129)
  const b=run(bodolz)
  for(const d of [1.61,2.86])marca(b,d,.11,0,2.11,1,b.length-3)
  bici(b.at(b.chain(387.11),2.21),b.angle(15),.066)
