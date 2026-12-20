@@ -74,6 +74,8 @@ export function elementos({run,row,add,place,sign}){
  // faroles, papeleras y naranjos de los portales a ambos lados de Gual.
  // El cruce de la plaza conserva su parada y sus farolas anteriores.
  sign(run(castello),440.34,4.28,'noLeft')
+ sign(run(173660883),469.18,-6.47,'noRight',true)
+ sign(run(40850412),-1019.37,-2.61,'closed',true)
  row(run(castello),-1,.61,'tree',[428.96,439.34],'plane')
  row(run(camp),-1,.47,'tree',[-997.2,-986.6,-976.2,-970.96,-954.43,-943.94,-932.52,-921.96,-911.02],'small')
  row(run(camp),1,.45,'tree',[-987.92,-974.22,-947.56,-936.61,-922.65],'small')

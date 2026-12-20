@@ -11,7 +11,7 @@ import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
 import {puentes} from '../src/viario/d1/puentes.js'
 import {liberaCalzada} from '../src/viario/d1/bodega.js'
-import {committedExit,runningLane} from '../src/viario/traffic.js'
+import {committedExit,runningLane,signalDistance} from '../src/viario/traffic.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 const {viario:{d1},height}=map.street=survey(map)
@@ -298,6 +298,30 @@ test('D1 · reserva accesible junto al ambulatorio y llegada de Esport Salut sin
  const local=JSON.parse(readFileSync('data/locales.json')).find(t=>t.id==='sport-salut')
  assert.ok(game.walkable(local.walk,.6))
  assert.ok(!d1.slots.some(t=>dist(t.p,local.walk)<3))
+})
+
+test('D1 · Castelló mantiene la cebra al norte, el cruce ciclista al sur y el STOP en Carles Salvador',()=>{
+ const avenida=run(23911006),rio=run(173660883),ramal=run(40850412)
+ assert.deepEqual(avenida.marks.filter(m=>m.z>440).map(m=>m.z),[448.7])
+ assert.ok(d1.repainted.has('-1025.7,465.5'))
+ assert.ok(!game.crossers.some(w=>dist(w.mark.p,[-1025.7,465.5])<6))
+ for(let i=-5.4;i<5.4;i+=.1)for(const d of [-.65,.65]){
+   const p=avenida.at(avenida.chain(465.39)+d,i)
+   assert.ok(game.walkable(p,.32)&&d1.pavement(...p)<.047,'Rebaje ciclista en '+p)
+ }
+ for(const k of [-1,1])for(let s=.05;s<rio.length;s+=.1){
+   const p=rio.at(s,k*(edge(rio,s,k)+.65))
+   assert.ok(!opening(rio,s,k)&&game.walkable(p,.32),'Paso por el tablero en '+p)
+ }
+ const e=game.net.edges.find(e=>e.r.id===ramal.id&&e.to.p[0]===-1025.2)
+ const v={e,from:e.from,to:e.to,a:yaw(e.from.p,e.to.p),v:0}
+ v.p=move(ramal.stop,v.a,-2.95)
+ assert.ok(dist(v.p,ramal.marks.find(m=>m.p[0]<-1000).p)>3.96)
+ assert.ok(signalDistance([],v,10)<.01)
+ assert.ok(signalDistance([],v,10.6)<.01)
+ assert.equal(signalDistance([],v,10.8),Infinity)
+ assert.ok(d1.sites.some(t=>t.detail==='stop'&&dist(t.p,ramal.stop)<2.5))
+ assert.ok(d1.sites.some(t=>t.detail==='noRight'&&dist(t.p,[-1020,470])<1))
 })
 
 test('D1 · ambas ruedas y los dos ejes conservan apoyo al entrar y al salir de cada tablero',()=>{

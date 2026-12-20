@@ -52,21 +52,36 @@ export function margenes({viario,batch,height,palm,strip,paving,paint}){
    }
  }
  // La vía ciclista sobre el andén sigue la curva de la balaustrada.
- const carril=[[-1095.06,458.57],[-1084.96,459.64],[-1042.37,463.36],[-1030.52,464.43]]
- const este=[[-1017.78,465.29],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-900.02,424.01]]
- // La banda del andén vuelve a subir desde la rampa de Bodolz.
- // Muestrear la misma transición que utiliza el peatón.
- for(let i=0;i<12;i++){
-   const v=(j,d,y)=>{
-     const x=-1099.68+j*.385,z=458.09+j*.04+d
-     return [x,height(x,z)+viario.pavement(x,z)+y,z]
+ const carril=[[-1095.06,458.57],[-1084.96,459.64],[-1042.37,463.36],[-1033.51,464.32]]
+ const este=[[-1017.78,466.02],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-900.02,424.01]]
+ // Muestrear la misma transición que utiliza el peatón, tanto al
+ // subir desde Bodolz como en los dos rebajes del puente de Farja.
+ function rampa(a,b){
+   const t=yaw(a,b),l=dist(a,b),n=Math.ceil(l/.32)
+   for(let j=0;j<n;j++){
+     const v=(i,d,h)=>{
+       const [x,z]=move(a,t,l*i/n,d)
+       return [x,height(x,z)+viario.pavement(x,z)+h,z]
+     }
+     function banda(layer,u,w,h,c){
+       layer.quad(v(j,u,h),v(j+1,u,h),v(j+1,w,h),v(j,w,h),c)
+     }
+     banda(paving,-1.12,1.12,.014,'#dfcdb0')
+     for(const k of [-1,1])banda(paint,k*.99-.07,k*.99+.07,.036,'#428769')
    }
-   function tramo(layer,a,b,y,c){
-     layer.quad(v(i,a,y),v(i+1,a,y),v(i+1,b,y),v(i,b,y),c)
-   }
-   tramo(paving,-1.12,1.12,.014,'#dfcdb0')
-   for(const k of [-1,1])tramo(paint,k*.99-.07,k*.99+.07,.035,'#428769')
  }
+ rampa([-1099.68,458.09],carril[0])
+ // V88–93. El tramo entre rebajes es rojo y está delimitado
+ // por bloques blancos. No colocar aquí las barras de la cebra norte.
+ const av=viario.runs.get(23911006),s=av.chain(465.39)
+ const oeste=av.at(s,3.35),oriente=av.at(s,-3.35)
+ strip(paint,oeste,oriente,2.38,0,.043,'#ad6358')
+ for(let j=0;j<7;j++)for(const lado of [-1,1]){
+   const d=(j-3)*.959
+   strip(paint,av.at(s,d-.227),av.at(s,d+.227),.46,lado*1.196,.059,'#fffdf2')
+ }
+ rampa(carril.at(-1),oeste)
+ rampa(oriente,este[0])
  for(const linea of [carril,este])for(const [i,p] of linea.slice(1).entries()){
    const q=linea[i]
    strip(paving,q,p,2.24,0,.117,'#dfcdb0',.068)

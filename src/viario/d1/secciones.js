@@ -43,7 +43,7 @@ export const perfiles=new Map([
  [1003749712,rural(5.6)],[202962513,[4.62,0,4.83,'b1-ras']],
  [24020177,[4.38,0,5.37,'b1']],[586081107,[4.35,0,4.81,'b1']],
  // Acceso al puente de Farja, la plaza y los dos lados de Jutge Manuel Gual.
- [173660884,[7.02,6.21,5.43,'b1']],[173660883,[7.02,6.21,5.43,'b1']],
+ [173660884,[7.02,6.21,5.43,'b1']],[173660883,[7.02,7.49,5.43,'b1']],
  [castello,[6.68,7.49,6.88,'b1']],[705754432,[6.6,8.48,8.63,'b1']],
  [camp,[3.62,6.16,7.26,'b1']],[jutge,[3.54,7.42,2.61,'b1']],[gual,[3.41,2.56,7.42,'b1']],
  [bodolz,[4.2,6.66,3.51,'b1']],[34379223,[4.46,3.53,6.21,'b1']],
@@ -69,7 +69,7 @@ export const pasos=[
  [24020081,-1170.8],[carles,-1164],
  [bodolz,368.3],[34379223,441.5],[24020083,-1084.7],[24020083,-1042],
  [jutge,-1077],[jutge,-1035.2],[gual,-1075.4],[gual,-1034.9],
- [705754432,395.4],[castello,423.9],[castello,448.7],[castello,465.5],
+ [705754432,395.4],[castello,423.9],[castello,448.7],
  [camp,-1005],[camp,-962.7],[camp,-910.5],[40850412,-1012.7],[40850412,-912.2],
  [estadi,-1009],[estadi,-953.4],[querol,493.2]
 ]
@@ -154,6 +154,12 @@ export function bocas(runs,map,borde,fondo){
  const q=runs.get(querol)
  q.bays.push({k:1,lo:157.43,hi:193.12,width:2.01,type:'parallel'})
  abre(runs,map,borde,fondo)
+ // V88–91. Los dos cambios de identificador al atravesar el
+ // barranco son juntas del puente, no cruces a ras de calzada.
+ for(const id of [castello,173660883]){
+   const r=runs.get(id)
+   r.openings=r.openings.filter(o=>o.k||id===castello&&o.lo<.01)
+ }
  // Carles Salvador es una T. La única bocacalle está al norte. Al
  // otro lado el andén del barranco no se interrumpe bajo la cebra.
  for(const id of [carles,24020083]){

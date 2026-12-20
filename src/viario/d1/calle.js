@@ -9,7 +9,7 @@ import {peral,galileo,puente,via,bodolz,jutge,gual,
 // calzada transversal. La distancia de espera incluye el morro.
 export const detenciones=[
  [133524490,478.75],[23970732,625.68],[586081322,396.09],
- [gual,-1026.46],[34379223,436.37]
+ [gual,-1026.46],[34379223,436.37],[40850412,-1020.04]
 ]
 export function configura(plan,map){
  const {runs,footpaths}=plan
@@ -52,6 +52,12 @@ export function configura(plan,map){
  // sobre los cuadrados ni generar allí una espera peatonal.
  plan.repainted.add('-1099.7,453.5')
  runs.get(carles).cuts.push({k:-1,s:2.69,width:2.72})
+ // V89–93. El sur del cruce es ciclista. La cebra peatonal
+ // está al norte y las otras dos en las calles transversales.
+ plan.repainted.add('-1025.7,465.5')
+ const avenida=runs.get(castello),rio=runs.get(173660883)
+ avenida.cuts.push({s:avenida.chain(465.39),width:3.24})
+ rio.cuts.push({s:rio.length,width:.45,joined:true})
  for(const [id,n] of detenciones){
    const r=runs.get(id),s=r.chain(n)
    r.stop=r.at(s,id===34379223?motorSur:0)

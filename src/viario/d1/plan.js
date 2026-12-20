@@ -15,6 +15,8 @@ export const loteD1={
  guided:guiadas,mapped:true,pedestrians:true,
  // V40 y V81–84. Calzada asimétrica. La bici va al este en el
  // brazo norte y al oeste en el sur, siempre sobre asfalto.
- wides:[[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49]],
+ wides:[[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49],
+   // V88. Arcén cebreado al este del tablero, fuera del carril.
+   [173660883,-1,468.2,488.9,1.68]],
  configure:configura,fittings:elementos,draw:dibuja
 }

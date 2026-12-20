@@ -103,7 +103,7 @@ export function dibuja(view){
  linea(b.at(n,-4.59),b.at(n,-2.65),.176)
  alto(b.at(n-.74,-3.14),b.angle(n),.437)
  // También se detiene quien sale del paseo en sentido contrario.
- alto([-1098.66,457.21],-.05,.455,.072)
+ alto([-1098.66,457.83],-.05,.455,.077)
  alto([-1099.1,406.27],-.11,.453,.079)
  // El primer cruce corta en oblicuo la calzada norte de Gual.
  // El segundo desemboca en el andén sur de Carles Salvador.
@@ -124,8 +124,18 @@ export function dibuja(view){
    linea([x,z],[x-.78,z-.97],.38,'#f4f1e4',.071)
  }
  flecha(b.at(b.chain(391),motorNorte),b.angle(15),-1,.946)
- for(const z of [433.43,476.14]){
-   const v=run(z<450?castello:173660883),s=v.chain(z)
-   linea(v.at(s-2.84),v.at(s+2.86))
+ const avenida=run(castello),rio=run(173660883)
+ marca(avenida,0,.126,0,2.6,avenida.chain(420),avenida.chain(446.5))
+ marca(avenida,0,.12,1.66,3.16,avenida.chain(450.48),avenida.chain(463.88))
+ marca(rio,0)
+ marca(rio,-3.32)
+ for(let s=.24;s<rio.length-1.05;s+=1.79)
+   linea(rio.at(s,-3.51),rio.at(s+.94,-5.07),.36)
+ // Las tres bandas transversales solo cubren el carril entrante.
+ for(const [r,z,d] of [[rio,478.09,-3.12],[avenida,452.82,3.12]]){
+   for(const u of [-1.03,0,1.03]){
+     const s=r.chain(z+u)
+     linea(r.at(s,d),r.at(s,d*.069),.414)
+   }
  }
 }
