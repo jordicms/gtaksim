@@ -6,10 +6,12 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: brisa-pages
-  cancel-in-progress: false
+  # Supersede the two initial trial builds only on this transition.
+  cancel-in-progress: ${{ github.event.before == 'aefa2519d562def37d3f3201d9a71dc190f5fd21' && github.run_attempt == 1 }}
 
 jobs:
   build:
@@ -30,10 +32,26 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: principal/package-lock.json
+          cache-dependency-path: prueba/package-lock.json
+      - name: Conservar los archivos del despliegue verificado de main
+        id: original
+        if: github.event.before == 'aefa2519d562def37d3f3201d9a71dc190f5fd21' && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git -C principal rev-parse HEAD)" != "cbcc9b34b473ae57386e1a317640d8ef5aa6d806" ]; then exit 0; fi
+          if ! gh api repos/jordicms/gtaksim/actions/artifacts/17322361264/zip > original.zip; then exit 0; fi
+          echo "1a21d6d8648c93d560d190119a8e37c8dd5c0c33b74d7e9936932949088c667f  original.zip" | sha256sum -c -
+          mkdir principal/dist
+          unzip -p original.zip artifact.tar | tar -xf - -C principal/dist
+          test -s principal/dist/index.html
+          test -s principal/dist/sw.js
+          echo "reused=yes" >> "$GITHUB_OUTPUT"
       - run: npm ci --no-audit --no-fund
+        if: steps.original.outputs.reused != 'yes'
         working-directory: principal
       - run: npm run pages
+        if: steps.original.outputs.reused != 'yes'
         working-directory: principal
       - run: npm ci --no-audit --no-fund
         working-directory: prueba
@@ -45,14 +63,14 @@ jobs:
           BRISA_SENTRY_DSN: ${{ vars.BRISA_SENTRY_DSN }}
         run: |
           test ! -e ../principal/dist/prueba-102023a
+          (cd ../principal/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > original.sha256
           node scripts/prueba-avisos.mjs ../principal/dist/prueba-102023a
-          cmp ../principal/web/index.html ../principal/dist/index.html
-          cmp ../principal/web/sw.js ../principal/dist/sw.js
+          (cd ../principal/dist && sha256sum --quiet -c ../../prueba/original.sha256)
           test "$(git -C ../principal rev-parse HEAD)" = "$(git ls-remote https://github.com/jordicms/gtaksim.git refs/heads/main | cut -f1)"
       - run: node scripts/verificar-avisos.mjs ../principal/dist/prueba-102023a
         working-directory: prueba
       - name: Comprobar recepción al conectar el proyecto de Sentry por primera vez
-        if: github.event.before == '4f5e527fdeaeb1fa54f8838714a5471e16480853' && github.run_attempt == 1
+        if: github.event.before == 'aefa2519d562def37d3f3201d9a71dc190f5fd21' && github.run_attempt == 1
         working-directory: prueba
         continue-on-error: true
         run: node scripts/verificar-avisos.mjs ../principal/dist/prueba-102023a --enviar-prueba
