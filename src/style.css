@@ -618,3 +618,5 @@ body{position:fixed;inset:0}
 #mobileReport pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:13px/1.4 monospace}
 #mobileReport button{min-height:44px;margin:2px}
 #contextStatus{position:fixed;inset:30% 10% auto;z-index:85;background:#10212c;padding:18px;border-radius:12px;text-align:center}
+#extraProfiles button,#mobileFull,#recoverWalk,#cacheSectors{min-height:44px;flex:auto}
+#extraProfiles [aria-pressed=true]{color:#10212c;background:#89ebd0}

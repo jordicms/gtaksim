@@ -99,13 +99,17 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  function resize(high,mode='auto'){
    if(!high)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   resolution=adaptiveScale(displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio}))
+   const profile=displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
+   if(graphics?.stable){
+     const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
+     resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})
+   }else resolution=adaptiveScale(profile)
    buffer(high)
    camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active){
-   if(!mobile||!resolution?.frame(ms,active&&!s.photos.lens))return
+   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens))return
    buffer(range>300)
  }
  let lines

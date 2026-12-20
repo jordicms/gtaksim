@@ -1,3 +1,4 @@
+import {qualityController,stages} from './mobileQuality.js'
 import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
 import {sprintSpeed} from './motion.js'
@@ -49,6 +50,17 @@ const diagnostic=compare||diagnosticParams.has('diagnostico')?diagnostics($('vie
 const compareFrame=compare?comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=compare||matchMedia('(pointer:coarse)').matches
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
+const controller=qualityController(coarse)
+let policy='manual'
+const stage=()=>policy==='auto'?controller.stage:policy==='stable'?5:high?0:4
+const profileName=()=>flat?'Cenital':policy==='manual'?high?'Alta':'Eco':(policy==='auto'?'Auto · ':'')+stages[stage()]
+function setPolicy(mode){
+ policy=mode
+ controller.suspend()
+ high=stage()<3
+ diagnostic?.event('profile',profileName())
+ resize()
+}
 let clarity='auto'
 if(compare)clarity='original'
 else if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
@@ -431,7 +443,9 @@ function controls(){
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
  $('toDevice').onclick=()=>openTrafficTest(high)
- $('quality').onclick=()=>{high=!high;resize()}
+ $('quality').onclick=()=>{high=!high;setPolicy('manual')}
+ $('autoProfile').onclick=()=>setPolicy(policy==='auto'?'manual':'auto')
+ $('stableProfile').onclick=()=>setPolicy(policy==='stable'?'manual':'stable')
  for(const option of document.querySelectorAll('[data-clarity]'))option.onclick=()=>{
    if(!view||flat||!coarse||clarity===option.dataset.clarity)return
    clarity=option.dataset.clarity
@@ -485,10 +499,13 @@ function resize(){
  const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
  if($('aerial').width!==w)$('aerial').width=w
  if($('aerial').height!==h)$('aerial').height=h
- if(!lost)view?.resize(high,clarity)
+ if(!lost)view?.resize(high,clarity,stage())
+ $('autoProfile').setAttribute('aria-pressed',String(policy==='auto'))
+ $('stableProfile').setAttribute('aria-pressed',String(policy==='stable'))
+ $('extraProfiles').hidden=!view||flat||!!s.photos.lens
  showResolution()
  if(s.photos.lens)pictures.redraw()
- text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
+ text('quality',policy==='manual'?high?'Calidad alta':'Calidad eco':profileName());text('flat',flat?'Vista 3D':'Vista cenital')
  $('quality').disabled=$('flat').disabled=!view
  $('graphicsSettings').hidden=flat||!view?.graphicsStats||!!s.photos.lens
 }
@@ -673,7 +690,9 @@ function savePhoto(blob){
 }
 function loop(ms){
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
- view?.adapt(ms,!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending)
+ const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens
+ if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
+ view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
@@ -712,7 +731,7 @@ function loop(ms){
  const active=!paused&&!document.hidden
  const now=performance.now()
  tours.frame(now,active)
- diagnostic?.frame(now,active&&!flat,view,s,high?'Alta':'Eco')
+ diagnostic?.frame(now,active&&!flat,view,s,profileName())
  if(active&&!flat)compareFrame?.(now,view,s)
  if(meter)meter(now,active&&!flat)
  if(active)savePoint?.write(s,cam)
@@ -722,7 +741,7 @@ function suspendGame(){
  keys={};touch?.clear();pictures?.clear()
  sound?.ctx.suspend().catch(()=>{})
  if(ready)savePoint?.write(s,cam,true)
- view?.adapt(0,false)
+ controller.suspend();view?.adapt(0,false)
 }
 function wakeGame(){
  if(!ready||document.hidden||lost)return
@@ -730,6 +749,7 @@ function wakeGame(){
  if(restorePending){
    restorePending=false
    view?.restored()
+   if(coarse){policy='stable';high=false}
    $('contextStatus').hidden=true
  }
  resize()
@@ -849,7 +869,9 @@ async function boot(){
  })
  document.addEventListener('visibilitychange',()=>tours.frame(0,false))
  s.onFlight=()=>{keys={};touch?.clear();resetCamera();lastTrip=-1;shareLocation()}
- controls();resize()
+ controls()
+ if(['auto','stable'].includes(diagnosticParams.get('perfil')))setPolicy(diagnosticParams.get('perfil'))
+ else resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))

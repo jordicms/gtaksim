@@ -1,3 +1,4 @@
+import {settings} from '../mobileQuality.js'
 import {loadQueue} from '../loadQueue.js'
 import {Vector3,Vector4} from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
@@ -83,14 +84,23 @@ export function createView(canvas,map,s,mobile,car,models,options){
    toggle.setAttribute('aria-pressed',String(enabled))
    canvas.dataset.graphics=enabled?'mejorados':'originales'
  }
- view.resize=(high,clarity)=>{
-   if(!quality||high!==quality.high){
+ let previousStage
+ view.resize=(high,clarity,stage=high?0:4)=>{
+   if(stage!==previousStage){
+     previousStage=stage
+     const config=settings(stage,mobile)
      display?.dispose()
      showing=false
-     quality=profile(high?'alto':'eco',{width:innerWidth,height:innerHeight,mobile})
+     quality=profile(config.id,{width:innerWidth,height:innerHeight,mobile})
+     graphics.ground=config.ground??quality.ground
+     graphics.air=quality.air
+     graphics.reflections=config.post
+     graphics.stable=config.stable
+     graphics.shadows=!!config.shadows
+     post.samples=config.samples
      cache.setLimit(quality.assetBytes)
-     post.enabled=high
-     applyShadows(context.sun,context.renderer,quality.shadowSize)
+     post.enabled=config.post
+     applyShadows(context.sun,context.renderer,config.shadows)
      display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
