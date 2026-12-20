@@ -159,9 +159,14 @@ test('C6–C7 · el paseo longitudinal de Vila-roig queda fuera de las tres calz
 })
 
 test('C7 · Estellés está cortada a pie y en coche, también en la rejilla y en los extremos del muro',()=>{
- const b=v.c7,r=b.runs.get(24031178),centro=[-506.6,-1352.6],a=yaw(centro,[-498.4,-1380.9])
- for(let d=-3.96;d<4.42;d+=.13)assert.ok(!game.walkable(move(centro,a,0,d)))
- for(const k of [-1,1])for(const d of [-2.37,0,2.1])assert.ok(game.walkable(move(centro,a,k*.74,d)))
+ const b=v.c7,r=b.runs.get(24031178),centro=[-506.6,-1352.6]
+ // Verificación independiente de los dos extremos del paño sesgado.
+ // El corte de la red sigue referido al mismo nodo de Estellés.
+ const pared=[-506.48,-1353.01],a=yaw([-510.52,-1353.6],[-502,-1352.36])-Math.PI/2
+ for(let d=-4.09;d<=4.54;d+=.052)assert.ok(!game.walkable(move(pared,a,0,d)))
+ for(const k of [-1,1])for(const d of [-2.37,0,2.1])assert.ok(game.walkable(move(pared,a,k*.74,d)))
+ const frente=map.street.setbacks.plots.find(t=>t.index===2875)
+ for(let u=-frente.w/2;u<frente.w/2;u+=.12)assert.ok(game.walkable(frente.point(u,.914),.428))
  const tramos=net.edges.filter(e=>e.r.via===r)
  assert.ok(tramos.length>=4)
  for(const e of tramos){

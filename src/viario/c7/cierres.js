@@ -4,7 +4,10 @@ import {dist,move,yaw} from '../../geo.js'
 // Cierre visto desde ambos lados en V2–V3 y de frente en V20.
 // La pequeña abertura inferior lleva reja. No hay paso peatonal.
 export const muro=[-506.6,-1352.6]
-const brida=yaw(muro,[-498.4,-1380.9]),base=d=>move(muro,brida,0,d)
+// El nudo del GPS no representa la cara física. La franja blanca
+// se ve sesgada respecto del eje, de X −510,52 a −502,00. Se toma
+// la base al norte del canto visible, frente a la parcela 1567.
+const brida=.145,base=d=>move([-506.48,-1353.011],brida,0,d)
 const origen=[-658.9,-1246.2],rumbo=yaw(origen,[-716.2,-1283.5])
 const tramos=[[-2.79,25.29,53.42],[2.84,25.29,54.44]]
 const vallas=[[-2.79,53.42,63.8],[2.84,54.44,64.22]]

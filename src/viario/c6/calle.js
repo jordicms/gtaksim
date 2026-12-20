@@ -117,7 +117,9 @@ export function elementos({run,add,row,place,sign}){
  row(run(24030818),-1,.125,'lamp',[-1123.3,-1150.12,-1178.4])
  place(run(1122043821),-253.1,2.16,'bollard')
  // Conde Bau, estacionamiento de Espadilla y paso de las Villas.
- row(mar,1,.23,'lamp',[-1088,-1119.3,-1146,-1175.2,-1207.72,-1239.9])
+ // Pasado el extremo del frente 3361 queda libre el itinerario
+ // a 0,914 m del vallado, también al rodear el último pie de luz.
+ row(mar,1,.23,'lamp',[-1088,-1119.3,-1146,-1175.2,-1207.72,-1245.84])
  sign(mar,-1181.36,2.05,'cross')
  sign(mar,-1139.6,-3.67,'parking')
  place(mar,-1158,2.93,'container')

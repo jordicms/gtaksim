@@ -66,7 +66,9 @@ export function bocas(runs,map,borde,fondo){
  av.openings.push({k:1,lo:108.74,hi:113.17},{k:-1,lo:39.94,hi:44.73})
  // Las dos aceras terminan contra el muro. Rebaje de desagüe en su base.
  const e=runs.get(24031178),fin=e.chain(muro[1])
- e.openings.push({k:0,lo:fin-.51,hi:fin+.51})
+ // En proyección sobre el eje, el cierre llega primero a la
+ // izquierda y al cabo de algo más de un metro a la derecha.
+ e.openings.push({k:-1,lo:fin-.67,hi:fin+.53},{k:1,lo:fin+.23,hi:fin+1.64})
  // La acera recta termina al empezar la curva del bordillo.
  for(const [[a,x,k],[b,y,j]] of chaflanes){
    const u=runs.get(a),v=runs.get(b)
