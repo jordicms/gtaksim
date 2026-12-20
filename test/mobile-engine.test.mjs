@@ -148,3 +148,26 @@ test('PWA sin descarga masiva al visitar, caché verificada, sin duplicados y na
  assert.equal(await (await get(url)).text(),'sector')
  await tick()
 })
+
+import {sectorDetails,detailMaterials} from '../src/sectorDetails.js'
+import {Batch,box} from '../src/art.js'
+import {BoxGeometry,Group} from 'three'
+import {STRIDE} from '../src/blocks.js'
+test('La ruta directa de detalle conserva matrices, colores, orden y partición de Batch',()=>{
+ const balcony=new BoxGeometry(),data=new Float32Array(221*STRIDE)
+ const old=new Group(),fresh=new Group(),batch=new Batch(old,64)
+ for(let i=0;i<221;i++){
+   const k=i*STRIDE
+   data.set([i%2,(i*178477)%0xffffff,3*i-220,3.8,25-i,1.3,1,.04,.123,i*.4,-.17],k)
+   batch.add(i%2?balcony:box,...data.subarray(k+1,k+STRIDE))
+ }
+ batch.flush()
+ sectorDetails(data,balcony,detailMaterials(),m=>fresh.add(m))
+ assert.equal(fresh.children.length,old.children.length)
+ for(const [i,m] of old.children.entries()){
+   const actual=fresh.children[i]
+   assert.equal(actual.geometry,m.geometry)
+   assert.deepEqual(actual.instanceMatrix.array,m.instanceMatrix.array)
+   assert.deepEqual(actual.instanceColor.array,m.instanceColor.array)
+ }
+})

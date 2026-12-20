@@ -1,8 +1,8 @@
 import {packSurface} from './packSurface.js'
 import * as T from 'three'
 import {makeTiles} from './parcelasA/azulejos.js'
-import {Batch,box} from './art.js'
-import {recipe,STRIDE} from './blocks.js'
+import {detailMaterials,sectorDetails} from './sectorDetails.js'
+import {recipe} from './blocks.js'
 import {distantFronts} from './horizon.js'
 import {jobs} from './jobs.js'
 import {localFiles} from './files.js'
@@ -25,6 +25,27 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  // Atlas compartido de carpinterías caladas. Se libera con la residencia.
  let tiles
  const pool=jobs(source)
+ const plain=detailMaterials()
+ const wallMaterials=new Map()
+ function getMaterial(name,far){
+   const key=far?'skyline':name
+   if(wallMaterials.has(key))return wallMaterials.get(key)
+   const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
+     new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:name==='shops'?shopMap:wallMap,roughness:.88})
+   if(far)mat.onBeforeCompile=distantFronts
+   else if(name==='tops'&&materials.coating)mat.onBeforeCompile=materials.coating
+   if(name==='skin')mat.onBeforeCompile=materials.building
+   if(name==='town')mat.onBeforeCompile=materials.town
+   if(name==='carpentry'){
+     mat.map=tiles??=makeTiles()
+     mat.alphaTest=.2
+     mat.onBeforeCompile=materials.pierced
+   }
+   if(name==='shops')mat.onBeforeCompile=materials.retail
+   mat.userData.sharedBlock=true
+   wallMaterials.set(key,mat)
+   return mat
+ }
  const files=manifest?localFiles(manifest,base,null,fetch,small?1:4):null
  let waiting=0,revision=0
  const states=new Set()
@@ -38,18 +59,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      parts=[]
      for(const [name,data] of Object.entries(packet)){
        if(!data)continue
-       const mat=name==='tops'?new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}):
-         new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:name==='town'?townMap:name==='shops'?shopMap:wallMap,roughness:.88})
-       if(far)mat.onBeforeCompile=distantFronts
-       else if(name==='tops'&&materials.coating)mat.onBeforeCompile=materials.coating
-       if(name==='skin')mat.onBeforeCompile=materials.building
-       if(name==='town')mat.onBeforeCompile=materials.town
-       if(name==='carpentry'){
-         mat.map=tiles??=makeTiles()
-         mat.alphaTest=.2
-         mat.onBeforeCompile=materials.pierced
-       }
-       if(name==='shops')mat.onBeforeCompile=materials.retail
+       const mat=getMaterial(name,far)
        const m=new T.Mesh(attributes(data,small),mat)
        m.castShadow=!far;m.receiveShadow=!far
        parts.push(m);root.add(m)
@@ -58,11 +68,8 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      revision++
    }
    function installDetail(data){
-     const batch=new Batch({add(m){m.computeBoundingSphere();extra.push(m);root.add(m)}},64)
-     for(let i=0;i<data.length;i+=STRIDE){
-       batch.add(data[i]?props.Balcon:box,...data.subarray(i+1,i+STRIDE))
-     }
-     batch.flush();hasDetail=true
+     sectorDetails(data,props.Balcon,plain,m=>{m.computeBoundingSphere();extra.push(m);root.add(m)})
+     hasDetail=true
      state.lod=0;revision++
    }
    function more(){
@@ -106,5 +113,9 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
    for(const s of states)if(s.lod>=0)lod[s.lod]++
    return {...pool.counters,...files?.counters,io:files?.stats(),waiting,pending:pool.pending(),lod,revision}
  }
- return {sector,stats,dispose(){pool.dispose();tiles?.dispose()}}
+ return {sector,stats,dispose(){
+   pool.dispose();tiles?.dispose()
+   for(const mat of [...plain,...wallMaterials.values()])mat.dispose()
+   wallMaterials.clear()
+ }}
 }
