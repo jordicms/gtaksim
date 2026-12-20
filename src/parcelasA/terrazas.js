@@ -35,6 +35,12 @@ export function loggias(brush,a,f,low,far){
      surface('#a79781',r,k,l,k)
      surface(lining,l,k,l,b)
      surface(lining,r,b,r,k)
+     // Solid sloped sill over the masonry base of a recessed dormer.
+     // The walkable facade line is unchanged, including in the low LOD.
+     if(box.incline){
+       const [up,c]=box.incline
+       quad(c,point(l,b,0),point(r,b,0),point(r,b+up,-d),point(l,b+up,-d))
+     }
      panel(inside,x,b,-d,w,k-b)
      // A round corner post covers the solid end of the opening. Its
      // centre sits in the end pier, outside the traversable span.

@@ -82,7 +82,6 @@ export const laterales=[
  [19900,3,'-908.1,-61.2/-908.4,-57.9/2','2aw',{...ceramic,tone:'#c4a785',upper:[[.504,1.698,'sol']],ground:[[.51,2.351,'vitrinas',.049,2.558]],dado:['#d4d0c8',3.222]}],
  [19902,6,'-908.4,-57.9/-908.8,-53.8/1','2aw',{tone:'#d6c1a8',trim:'#c5a58b',plain:true,cap:['ático',0,1.844,'#c9b59c'],
    patches:[[.5,4.129,3.524,1.82,'#e0c9b6','piedra']]}],
- [19902,7,'-908.8,-53.8/-909.1,-50.1/1','2aw',{tone:'#d1ba98',trim:'#cbb598',finish:'piedra',ground:[[.408,1.458,'arco',.109,2.621,'#e1ba91']]}],
  // Chornet. The projecting volumes have no door at street level.
  [19751,2,'-971.3,-19.4/-963.6,-18.7/4','2bd',{tone:'#f9eddb',trim:chalk,frame:'#f3ede1',belt:chalk,
    ground:[[.212,2.4,'carbon',.172,2.491],[.512,1.26,'media',.831,2.45],[.868,1.36,'cerrada',.797,2.46]],

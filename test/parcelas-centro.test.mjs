@@ -43,3 +43,28 @@ test('Les Creus · las dos tiendas comparten edificio y cada ruta vuelve al coch
  assert.notDeepEqual(a.walk,b.walk)
  for(const t of [a,b,shop('nou-casino')])assert.ok(around(shopPin(s,t).trail).metres>10)
 })
+
+import {surveyedFaces} from '../src/parcelasA/alzados.js'
+test('Cada alzado documentado conserva la firma de su paño y un único autor',()=>{
+ const seen=new Set()
+ for(const [b,i,,source] of surveyedFaces){
+   const key=b+'/'+i
+   assert.equal(edge(b,i)?.source,source,key+' geometría desplazada o reemplazada')
+   assert.ok(!seen.has(key),key+' duplicado')
+   seen.add(key)
+ }
+ assert.equal(edge(19902,7).ground[0][2],'cortina')
+ assert.equal(edge(19902,6).source,'2aw')
+ assert.equal(Object.keys(fronts.elevations.get(buildings[22060])).length,6)
+})
+
+import {pechos} from '../src/parcelasA/pechos.js'
+import {alcobas} from '../src/parcelasA/alcobas.js'
+test('La plaza, Barberà y el cambio de plano hasta los patios del hotel',()=>{
+ check(pechos,alcobas)
+ assert.equal(edge(19145,15).ground.length,1)
+ assert.ok(edge(19145,15).ground[0][3]>1)
+ assert.equal(edge(19878,1).displays.length,3)
+ for(const i of [1,5,9])assert.equal(edge(19145,i).loggias.length,1)
+ for(const b of [19149,19147,19142])assert.ok(edge(b,b===19142?2:3).loggias[0].incline)
+})
