@@ -14,3 +14,15 @@ export function screen(spans,h,width=.652,d=.183,lo=.173,tint){
  return {rooted:true,plainHedge:true,clipped:spans.map(([l,r,y=h])=>[l,r,d,y,width,lo,tint]),
    solids:spans.map(([l,r])=>[l,r,d,d+width])}
 }
+
+// The stone posts of the double handrail taper at the top. The
+// collision footprint remains the bottom square used by the survey.
+export function tapered({at,face},u,w,y,h,c){
+ const square=[[-1,-1],[1,-1],[1,1],[-1,1]]
+ const p=(j,v)=>{
+   const [x,z]=square[j%4],r=w*(v?.274:.5)
+   return at(u+r*x,y+(v?h:-.329),w*.5+r*z)
+ }
+ for(let j=0;j<4;j++)face(c,'tosca',p(j,0),p(j+1,0),p(j+1,1),p(j,1))
+ face(c,null,p(0,1),p(1,1),p(2,1),p(3,1))
+}

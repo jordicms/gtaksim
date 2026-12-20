@@ -131,13 +131,37 @@ import {ediculo} from '../parcelasB3/ediculo.js'
 import {pinones} from '../parcelasB3/pinones.js'
 import {terramar} from '../parcelasB3/terramar.js'
 import {alacant} from '../parcelasB3/alacant.js'
+import {bocacalle as cruceOceania} from '../parcelasB3/bocacalle.js'
+import {villasPlanas} from '../parcelasB3/villasPlanas.js'
+import {parejasPista} from '../parcelasB3/parejasPista.js'
+import {jardinesLargos} from '../parcelasB3/jardinesLargos.js'
+import {plantaAmerica} from '../parcelasB3/plantaAmerica.js'
+import {parejaEuropa} from '../parcelasB3/parejaEuropa.js'
+import {villaEuropa} from '../parcelasB3/villaEuropa.js'
+import {torresVegas} from '../parcelasB3/torresVegas.js'
+import {olivosVegas} from '../parcelasB3/olivosVegas.js'
+import {testerosVegas} from '../parcelasB3/testerosVegas.js'
+import {terrazasVegas} from '../parcelasB3/terrazasVegas.js'
 import {clot} from '../parcelasB3/clot.js'
 import {bayerB3} from '../parcelasB3/bayer.js'
 import {tamarindo} from './tamarindo.js'
 
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...alacant,...terramar,...pinones,...ediculo,...casasSalmon,...tirantB3,...aulas,...clot,...bayerB3,...casco,...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[
+ ...terrazasVegas,...testerosVegas,...olivosVegas,...torresVegas,...villaEuropa,...parejaEuropa,...plantaAmerica,
+ ...jardinesLargos,...parejasPista,...villasPlanas,...cruceOceania,...alacant,...terramar,...pinones,
+ ...ediculo,...casasSalmon,...tirantB3,...aulas,...clot,...bayerB3,...casco,
+ ...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,
+ ...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,
+ ...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,
+ ...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,
+ ...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,
+ ...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,
+ ...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,
+ ...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,
+ ...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors
+]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }

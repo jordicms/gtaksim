@@ -7,7 +7,10 @@ import {privateGround} from '../src/parcelasA/porches.js'
 import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
-import {recipe} from '../src/blocks.js'
+import {recipe,shell} from '../src/blocks.js'
+import {collides} from '../src/geo.js'
+import plots from '../data/plots.json' with {type:'json'}
+import {towerBase} from '../src/parcelasB3/pilaresVegas.js'
 import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
@@ -169,4 +172,99 @@ test('Terramar, Lleida y Alacant · esquinas permeables solo por la calle, sin t
  assert.ok(edge(22275,0).curvedTerrace)
  assert.equal(edge(22217,1).upper.length,0)
  assert.equal(edge(22217,22).upper.length,0)
+})
+
+test('B3.3 · se alcanza cada hoja y las dos nuevas pendientes arrancan en la parcela',()=>{
+ const fronts33=zone('33')
+ assert.equal(checkDoors(fronts33),79)
+ let drives=0,wells=0
+ for(const r of fronts33)for(const e of r.entries||[]){
+   if(e.w<=2.65)continue
+   drives++
+   const approach=r.point(e.u,-1.36)
+   // Parking belongs to the B3 road work. If the car goes away,
+   // the approach must be available like the other 32.
+   const occupied=r.id==='jaume-marco'&&map.street.obstacles.some(o=>
+     o.parked&&collides(o.p,...approach,1.126))
+   assert.ok(occupied||s.safe(approach,1.126),r.id)
+   assert.ok(!s.safe(r.point(e.u,e.recess??0),1.126),r.id)
+   if(e.basement){
+     wells++
+     const a=lots.ramps.find(g=>g.lot===r.id&&g.u===e.u)
+     assert.ok(a.start>0&&a.depth>a.start)
+     assert.ok(!s.walkable(r.point(e.u,1.228)),r.id)
+   }
+ }
+ assert.equal(drives,33)
+ assert.equal(wells,2)
+})
+test('Oceania y Jaume I · unión con A y giros a ambas calles',()=>{
+ const link=(x,y)=>assert.deepEqual(row(x).b,lots.rows.find(r=>r.id===y).a)
+ assert.deepEqual(row('marti-ultimo').a,lots.rows.find(r=>r.id==='oceania-20').b)
+ assert.deepEqual(row('jaume-marco').a,lots.rows.find(r=>r.id==='recreo-entrada').b)
+ link('oceania-cana','palma-12')
+ link('jaume-balaustres','lazos-norte')
+ assert.equal(edge(22311,0).source,'33af')
+ assert.equal(block(22288).levels,1)
+ assert.equal(block(1014).levels,2)
+ assert.ok(lineSafe(s,[-518.776,-316.641],[-519.728,-301.752]))
+ assert.ok(lineSafe(s,[-513.41,-303.04],[-514.402,-291.895]))
+})
+test('Las Vegas · ocho plantas sobre pilares, núcleos macizos y accesos bajo marquesina',()=>{
+ for(const id of [547,549]){
+   const b=block(id)
+   assert.equal(b.levels,9)
+   assert.ok(edge(id,0).twin)
+   assert.equal(edge(id,0).twin.glass.length,4)
+   const columns=towerBase(b.p)
+   assert.equal(columns.length,20)
+   for(const polygon of columns){
+     const centre=[0,1].map(k=>polygon.reduce((n,p)=>n+p[k],0)/polygon.length)
+     assert.ok(!s.walkable(centre))
+     assert.ok(!s.safe(centre,.05))
+   }
+   for(let j=0;j<4;j++){
+     const l=b.p[j],a=b.p[(j+1)%4],q=b.p[(j+3)%4]
+     const opening=l.map((x,k)=>x+(a[k]-x)*.15+(q[k]-x)*.199)
+     assert.ok(s.walkable(opening))
+     assert.ok(s.safe(opening,1.126))
+   }
+ }
+ for(const p of [[-372.88,-291.6],[-374.35,-265.4]])assert.ok(!s.walkable(p))
+ for(const p of [[-380.95,-250.27],[-373.13,-307.45],[-353.46,-272.84],[-395.2,-271.65]]){
+   assert.ok(s.safe(p,1.126)&&s.walkable(p))
+ }
+ for(const i of [546,551,552,553]){
+   assert.ok(edge(i,0).shelter)
+   assert.equal(edge(i,0).plain,true)
+ }
+})
+test('Europa y Las Vegas · las cubiertas no cruzan la linde ni superan la altura de una planta sobre la cornisa',()=>{
+ for(const [cp,ids] of [[1178,[536,539]],[1181,[554,555,557]],[1096,[117,118,120]]]){
+   for(const id of ids){
+     const job=recipe([buildings[id]],0,0,height,()=>40,fronts)
+     const {base,h}=job.group[0]
+     for(const g of Object.values(shell(job))){
+       if(!g)continue
+       const p=g.position
+       for(let j=0;j<p.length;j+=3){
+         if(p[j+1]<base+h-.06)continue
+         assert.ok(p[j+1]<base+h+3.038,'altura BU '+id)
+         assert.ok(collides(plots[cp],p[j],p[j+2],.36),'vuelo BU '+id)
+       }
+     }
+   }
+ }
+})
+
+test('Oceania y Amèrica · malla de la pista, patio libre y peldaños tras el portillo',()=>{
+ const net=row('pista-red'),face=row('pista-entrada')
+ assert.ok(Math.abs(net.length-12.202)<.01)
+ assert.ok(!s.walkable(net.point(6,.024)))
+ assert.ok(s.walkable(face.point(6,5)))
+ assert.ok(s.walkable(face.point(6,21)))
+ assert.ok(!s.walkable(face.point(7.382,.047)))
+ assert.deepEqual(row('america-arcos').steps.slice(4,6),[3,.161])
+ assert.equal(edge(1010,12).loggias.filter(l=>l.arc).length,2)
+ assert.equal(edge(22288,0).cantilever[0],2.986)
 })

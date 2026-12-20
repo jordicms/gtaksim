@@ -8,6 +8,7 @@ import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
 import {gardenStructures} from './cenador.js'
 import {segmental,pierLamp,hardware,louvres} from './portones.js'
+import {tapered} from '../parcelasB3/perimetros.js'
 import {doubleLoops} from '../parcelasB3/terramarSetos.js'
 import {gardenTree} from '../parcelasB3/copa.js'
 import {vine,cornerBoard} from '../parcelasB3/parra.js'
@@ -132,7 +133,8 @@ export function boundary(row,kit){
  }
  for(const [u,w,postHeight,c=colour,coping=cap,shape] of row.piers||[]){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
-   if(row.pierFinish){
+   if(shape==='talud')tapered(painter,u,w,y,h,c)
+   else if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
      const rows=Math.ceil((h+.163)/(row.pierFinish==='travertino'?.941:1.073))
      for(let j=0;j<rows;j++){

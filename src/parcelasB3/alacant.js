@@ -6,7 +6,7 @@ import {blank,outline,ivory,blind,grille,canopy,pane} from './casas.js'
 // steps down towards the landing, as seen from Lleida.
 const cream='#f0cca5',salmon='#e7ae89',lemon='#efd6ae',edge='#fff4dc'
 const solar=[1,.786,1.574,1.052,[5,3]],solarShort=[1,.996,1.457,1.022,[6,3]]
-function villa(align,tone,variant=0){
+export function villa(align,tone,variant=0){
  const bare=blank(tone),floor=[1,3.187]
  const brick=variant===1,round=variant===2
  const main=whole=>outline(whole,tone,align,[2,6.374])

@@ -15,7 +15,7 @@ const pier=(x,c,h=1.85,w=.418,decor)=>[x,w,h,c,light,decor]
 const border={plainHedge:true,reserve:9.77}
 const r1=[-623.6,-254.7],r2=[-604.8,-253.5],r3=[-586,-252.3],r4=[-567.1,-251.2]
 const s1=[-625.8,-212],s2=[-607,-211],s3=[-588.2,-210.1],s4=[-569.2,-209.1]
-const field={...wire,wall:[.144,.125,'#9b9883'],stiles:[2.167,'#72503c',.042]}
+export const field={...wire,wall:[.144,.125,'#9b9883'],stiles:[2.167,'#72503c',.042]}
 const ochre='#b48866',iron='#343334'
 export const rampas=[
  {id:'asin-13',plot:6258,source:'32ap',a:r1,b:[-642.3,-255.9],...slats(.831),...border,

@@ -1,3 +1,4 @@
+import {towerBase} from '../parcelasB3/pilaresVegas.js'
 import {galleryPlan} from './terrazasAbiertas.js'
 import {cornerPlan} from './esquinero.js'
 import {parkingPlan} from './chapa.js'
@@ -33,6 +34,10 @@ export function privateGround(map){
    if(f.galleryProfile){
      const {ring,piers}=galleryPlan(b.p,i,f.galleryProfile)
      arcades.set(id,[ring,...piers])
+     continue
+   }
+   if(f.twin){
+     arcades.set(id,towerBase(b.p))
      continue
    }
    if(f.magna){

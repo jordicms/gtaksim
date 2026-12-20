@@ -14,9 +14,10 @@ El comparador se abre sin servidor. Se puede arrastrar la línea o pulsar **Ante
 - Las coordenadas X, Z están en metros del juego. BU identifica una parte edificada y CP la parcela en las listas de esta versión del mapa. Una vista puede estar tomada al otro lado de un límite de casilla. Se agrupa por el frente observado.
 - **Comprobado** indica un rasgo legible en una referencia o medido en el juego. **Aproximado** indica una estimación de volumen, material, color o distancia. **Pendiente** indica que falta una vista suficiente o la coordinación con viario. Una huella por sí sola no acredita una fachada.
 
-Las fotos de Catastro no traen la fecha de toma. En Street View se indica el mes que mostraba el visor. Al reabrir el enlace puede aparecer una toma más reciente. Los datos del proyecto proceden de [Catastro INSPIRE](https://www.catastro.hacienda.gob.es/webinspire/index.html) y las ortofotos de [PNOA MA](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web) del IGN, CC BY 4.0 scne.es.
+Los metadatos de las fichas de Catastro no indican cuándo se tomó la foto. Algunas imágenes llevan la fecha impresa. En Street View se indica el mes que mostraba el visor. Al reabrir el enlace puede aparecer una toma más reciente. Los datos del proyecto proceden de [Catastro INSPIRE](https://www.catastro.hacienda.gob.es/webinspire/index.html) y las ortofotos de [PNOA MA](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web) del IGN, CC BY 4.0 scne.es.
 
 ## B3 · Estación y ensanche
 
 - [B3.1 · −5,−2 · Plaça de l’Estació, Pérez Bayer y El Clot](b31.md) · [Fuentes](fuentes-31.md) · [Comparar](comparar.html#31-piscina)
 - [B3.2 · −4,−2 · Borriana, Asín Osés y Martí](b32.md) · [Fuentes](fuentes-32.md) · [Comparar](comparar.html#32-esc)
+- [B3.3 · −3,−2 · Oceania, Gran Avinguda Jaume I, Amèrica y las torres](b33.md) · [Fuentes](fuentes-33.md) · [Comparar](comparar.html#33-vidrio)
