@@ -12,23 +12,26 @@ const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-
 
 self.addEventListener('install',event=>{
  self.skipWaiting()
- event.waitUntil(caches.open(SHELL).then(cache=>Promise.all([home,...companions.map(name=>new URL(name,scope).href)]
-   .map(url=>cache.add(url).catch(()=>{})))))
+ event.waitUntil(caches.open(SHELL).then(async cache=>{
+   for(const name of [home,...companions])await cache.add(new URL(name,scope).href).catch(()=>{})
+ }))
 })
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
 
 // Answer with the network. After a wait, or without a connection, use the stored copy.
 async function fresh(event,key){
- const cache=await caches.open(SHELL)
+ const cache=await caches.open(SHELL).catch(()=>null)
+ if(!cache)return fetch(event.request)
  const old=await cache.match(key)
  const network=fetch(event.request).then(async response=>{
-   if(response.ok&&response.status===200)await cache.put(key,response.clone())
+   if(response.ok&&response.status===200)await cache.put(key,response.clone()).catch(()=>{})
    return response
  })
  if(!old)return network
  event.waitUntil(network.catch(()=>{}))
- const late=new Promise(resolve=>setTimeout(resolve,key===home?3500:6000,old))
- return Promise.race([network.then(response=>response.ok?response:old,()=>old),late])
+ let timer
+ const late=new Promise(resolve=>{timer=setTimeout(resolve,key===home?3500:6000,old)})
+ return Promise.race([network.then(response=>response.ok?response:old,()=>old),late]).finally(()=>clearTimeout(timer))
 }
 
 async function checked(bytes,hash){
@@ -40,12 +43,15 @@ async function download(cache,url,signal){
  const response=await fetch(url,{cache:'no-store',signal})
  if(!response.ok)return response
  const bytes=await response.arrayBuffer()
- if(await checked(bytes,url.match(sector)[1]))await cache.put(url,new Response(bytes,{headers:{'Content-Type':'application/gzip'}})).catch(()=>{})
+ if(!await checked(bytes,new URL(url).pathname.match(sector)[1]))return new Response(null,{status:502})
+ await cache.put(url,new Response(bytes,{headers:{'Content-Type':'application/gzip'}})).catch(()=>{})
  return new Response(bytes,{status:200,headers:{'Content-Type':'application/gzip'}})
 }
 async function stored(request){
- const cache=await caches.open(ZONES)
- return await cache.match(request.url)||download(cache,request.url,request.signal)
+ const cache=await caches.open(ZONES).catch(()=>null)
+ if(!cache)return fetch(request)
+ const url=new URL(request.url);url.search=''
+ return await cache.match(url.href)||download(cache,url.href,request.signal)
 }
 
 self.addEventListener('fetch',event=>{
@@ -61,29 +67,30 @@ self.addEventListener('fetch',event=>{
  if(/^[\w-]+\.(webp|ktx2|gz|png|webmanifest)$/.test(path))event.respondWith(fresh(event,request.url))
 })
 
-// Once the game is running the page sends the sectors of this release.
-// Drop the ones that left the map and bring the rest a few at a time.
+// Visiting a release only prunes stale hashes. An explicit offline pack
+// request uses one transfer at a time and counts successful writes only.
 let stocking
-async function stock(hashes){
+async function stock(hashes,full){
  const cache=await caches.open(ZONES)
  const wanted=new Set(hashes.filter(hash=>/^[a-f0-9]{64}$/.test(hash)).map(hash=>new URL('zones/'+hash+'.gz',scope).href))
- const have=new Set()
- for(const {url} of await cache.keys()){
-   if(wanted.has(url))have.add(url)
-   else await cache.delete(url)
+ const total=wanted.size
+ for(const {url} of await cache.keys())if(!wanted.delete(url))await cache.delete(url)
+ if(!full)return
+ let stored=total-wanted.size,failures=0
+ for(const url of wanted){
+   try{
+     if(!await cache.match(url))await download(cache,url)
+     if(await cache.match(url))stored++
+     else failures++
+   }catch{failures++}
+   if(failures>=4)break
  }
- const missing=[...wanted].filter(url=>!have.has(url))
- let failures=0
- await Promise.all(Array.from({length:3},async()=>{
-   for(let url;failures<4&&(url=missing.pop());){
-     try{if(!(await download(cache,url)).ok)failures++}
-     catch{failures++}
-   }
- }))
- return {stored:wanted.size-missing.length,total:wanted.size}
+ return {stored,total}
 }
 self.addEventListener('message',event=>{
- if(!Array.isArray(event.data?.sectors)||stocking)return
- stocking=stock(event.data.sectors).then(result=>event.source?.postMessage({brisa:result}),()=>{}).finally(()=>stocking=null)
- event.waitUntil(stocking)
+ const {sectors,prune}=event.data||{}
+ if(Array.isArray(prune)&&!stocking)return event.waitUntil(stock(prune,false).catch(()=>{}))
+ if(!Array.isArray(sectors))return
+ stocking??=stock(sectors,true).catch(()=>({stored:0,total:sectors.length})).finally(()=>stocking=null)
+ event.waitUntil(stocking.then(result=>event.source?.postMessage({brisa:result})))
 })

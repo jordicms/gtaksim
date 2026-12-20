@@ -818,16 +818,27 @@ async function boot(){
  brisaLoading.done()
  keepOnDevice()
 }
-// The hosted game stores its files for the next visit. Once the scene is
-// running it also brings the remaining sectors, unless data saving is on.
+// Local generation is available offline even without the optional sector pack.
 function keepOnDevice(){
  const sectors=window.zones&&Object.values(window.zones)
- if(!sectors||!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||new URLSearchParams(location.search).has('sincache'))return
- navigator.serviceWorker.register('./sw.js').then(async()=>{
-   const {active}=await navigator.serviceWorker.ready
-   if(navigator.connection?.saveData)return
-   setTimeout(()=>active?.postMessage({sectors}),9000)
- }).catch(()=>{})
+ if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
+ const sw=navigator.serviceWorker,button=$('cacheSectors')
+ sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
+ sw.register('./sw.js').then(()=>sw.ready).then(registration=>{
+   button.hidden=false
+   registration.active?.postMessage({prune:sectors})
+   button.onclick=()=>{
+     button.disabled=true;button.textContent='Preparando sectores…'
+     registration.active?.postMessage({sectors})
+   }
+   sw.addEventListener('message',({data})=>{
+     if(!data?.brisa)return
+     const {stored,total}=data.brisa
+     button.disabled=false
+     button.textContent='Sectores sin conexión · '+stored+' / '+total
+     diagnostic?.event('offline',data.brisa)
+   })
+ }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
 boot().catch(err=>{console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 

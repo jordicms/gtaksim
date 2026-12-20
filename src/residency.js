@@ -25,7 +25,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  // Atlas compartido de carpinterías caladas. Se libera con la residencia.
  let tiles
  const pool=jobs(source)
- const files=manifest?localFiles(manifest,base):null
+ const files=manifest?localFiles(manifest,base,null,fetch,small?1:4):null
  let waiting=0,revision=0
  const states=new Set()
  function sector(root,group,x,z,id){
@@ -104,7 +104,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  function stats(){
    const lod=[0,0,0]
    for(const s of states)if(s.lod>=0)lod[s.lod]++
-   return {...pool.counters,...files?.counters,waiting,pending:pool.pending(),lod,revision}
+   return {...pool.counters,...files?.counters,io:files?.stats(),waiting,pending:pool.pending(),lod,revision}
  }
  return {sector,stats,dispose(){pool.dispose();tiles?.dispose()}}
 }
