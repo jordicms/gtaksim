@@ -45,6 +45,8 @@ test('la planta libre del 52 se apoya en una sola plataforma y 22 pilares',()=>{
 })
 
 test('portillo y armarios retranqueados, rampa libre y sin un segundo seto',()=>{
+ assert.ok(s.safe([-279.4,-135.4],1.02),'Fondo de Frai Bartolo')
+ assert.equal(s.walkable([-279.4,-136.73]),false,'El jardín conserva la tapia')
  for(let i=556;i<=563;i++)assert.deepEqual(keepLine(lots.cut,data.borders[i][1],0),[])
  for(let i=583;i<=589;i++)assert.deepEqual(keepLine(lots.cut,data.borders[i][1],0),[])
  for(const {u,recess=0,basement} of row.entries){

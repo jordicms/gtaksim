@@ -9,6 +9,7 @@ const frame={plot:1165,source:'F1165'}
 const beam=(d,t,c=white)=>[12.498,2.824,2.617,.156,d,t,c]
 const trim=(u,w=.253,h=2.648)=>[u,w,h,white]
 const start=[-258.7,-135.1],middle=[-275.278,-135.971],end=[-280.6,-136.2]
+const elbow=[-280.527,-136.785],corner=[-278.461,-136.696],goya=[-277.7,-136.1]
 const lawn='#87a847',pale='#b2aca4'
 // Keep the pool in its original outline. This arm of the enclosure
 // stands on the grass beyond the coping, not in the water.
@@ -42,7 +43,11 @@ export const corteJardin=[
    top:[.343,'liston',steel,1.518]},
  {...frame,id:'corte-jardin-sur',a:[-220.2,-133.1],b:court,wall:[1.753,.159,'#e1dfdc'],
    clipped:[[.652,9.875,.215,1.962,.627,.167]]},
- {...frame,id:'corte-fondo-piscina',a:end,b:middle,wall:[1.873,.186,'#cbc7c0']},
+ // The last 2.9 m face the blind end of Frai Bartolo rather than
+ // the neighbour's yard. Keep the vehicle envelope clear at the stop.
+ {...frame,id:'corte-remate-frai',a:elbow,b:corner,wall:[1.873,.186,'#cbc7c0']},
+ {...frame,id:'corte-retorno-frai',a:corner,b:goya,wall:[1.873,.186,'#cbc7c0']},
+ {...frame,id:'corte-fondo-piscina',a:goya,b:middle,wall:[1.873,.186,'#cbc7c0']},
  {...frame,id:'corte-encuentro-frai',a:[-280.5,-137],b:end,wall:[1.887,.182,'#dcd7d0']},
  {...frame,id:'corte-encuentro-tenis',a:[-275.873,-170.481],b:[-276.2,-168.4],wall:[1.536,.186,white]},
  {...frame,id:'corte-balaustres',a:middle,b:start,wall:[0,.168],
