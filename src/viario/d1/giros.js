@@ -81,7 +81,7 @@ export function giros(plan){
  r(24020089).turnout=e=>dist(e.to.p,[-1182.1,361.3])<6
  r(563917378).turnout=()=>true
  // Evitar dos vehículos enfrentados en los pasillos sin anchura de cruce.
- plan.singleLane=[[1150499669,33181252],[133524476],[23972584],[galileo],[133524490,133524481,23972585]]
+ plan.singleLane=[[133524476],[23972584],[galileo],[133524490,133524481,23972585]]
  plan.junctions=[
    [[-1097.9,432.5],[-1097.2,441.5]],
    [[-1020.2,404.3],[-1020.7,409.5],[-1021.2,415.6]],

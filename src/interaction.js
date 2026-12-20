@@ -25,11 +25,14 @@ export function react(w,s,dt,safe){
  }
  if(s.t<w.untilSafe)return false
  let nearest
- function approach(p,a,speed,[l,width]=[2.27,.94]){
+ function approach(p,a,speed,[l,width]=[2.27,.94],traffic){
    if(Math.abs(speed)<.5||Math.abs(w.p[0]-p[0])>21||Math.abs(w.p[1]-p[1])>21)return
    const [f,d]=local(w.p,p,a),ahead=f*Math.sign(speed)
    const contact=Math.abs(f)<l+.3&&Math.abs(d)<width+.23
    if(!contact&&(ahead<1.6||ahead>l+.38+.42*Math.abs(speed)||Math.abs(d)>width+.61))return
+   // En una curva, la tangente puede apuntar a la acera aunque
+   // el coche siga su carril. Solo rectificar la anticipación.
+   if(!contact&&traffic&&w.mark?.misses?.(traffic,w.p,width+.61))return
    const time=contact?0:Math.max(0,ahead-l-.3)/Math.abs(speed)
    if(!nearest||time<nearest.time)nearest={p,a,speed,d,contact,time}
  }
@@ -37,7 +40,7 @@ export function react(w,s,dt,safe){
  for(const v of s.traffic){
    if(s.bridge?.different(w,v))continue
    if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
-   else approach(v.p,v.a,v.v)
+   else approach(v.p,v.a,v.v,undefined,v)
  }
  if(!nearest)return false
  const {p,a:angle,speed,d,contact}=nearest

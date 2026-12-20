@@ -32,7 +32,11 @@ export function marcasLote({viario,strip,paint}){
      for(const s of [lo,hi])linea(at(s,d),at(s,d+k*(b.width-.19)),.108)
    }
  }
- for(const {p,a,enter,leave,bars=a} of viario.marks){
+ for(const {p,a,enter,leave,bars=a,strokes} of viario.marks){
+   if(strokes){
+     for(const [u,v,w] of strokes)linea(u,v,w,marfil,.054)
+     continue
+   }
    const span=leave-enter,n=Math.max(3,Math.round(span/.944))
    for(let i=0;i<n;i++){
      const d=enter+(i+.5)*span/n

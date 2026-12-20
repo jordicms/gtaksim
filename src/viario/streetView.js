@@ -104,7 +104,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        block(iron,.061+.19*Math.cos(a),.578,.19*Math.sin(a),.015,.484,.024,a)
      }
    }else if(kind==='container'){
-     const c=detail==='blue'?'#36658a':detail==='yellow'?'#d2aa39':['#36658a','#d2aa39','#508475','#627071'][Math.floor(Math.abs(x+z))%4]
+     const c=detail==='gray'?'#627071':detail==='blue'?'#36658a':detail==='yellow'?'#d2aa39':['#36658a','#d2aa39','#508475','#627071'][Math.floor(Math.abs(x+z))%4]
      block('#6d7978',0,.682,0,1.135,1.14,1.385)
      block(c,0,1.298,0,1.164,.272,1.422)
      for(const k of [-1,1]){

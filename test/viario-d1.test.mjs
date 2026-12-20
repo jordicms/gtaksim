@@ -9,6 +9,7 @@ import {following,sweptClear,priorities} from '../src/traffic.js'
 import {simulation} from '../src/sim.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
+import {escala,vuelos,semiancho} from '../src/viario/d1/escalera.js'
 import {puentes} from '../src/viario/d1/puentes.js'
 import {liberaCalzada} from '../src/viario/d1/bodega.js'
 import {committedExit,runningLane,signalDistance} from '../src/viario/traffic.js'
@@ -658,6 +659,79 @@ test('D1 · los límites de la vía de salida miran al conductor que abandona la
      const d=runningLane(e,ida?e.from:e.to,.15)
      const g=r.guide(ida,[],0,s)
      assert.ok(Math.abs(g-d)<.07&&g>1.1&&g<2.4)
+   }
+ }
+})
+
+test('D1 · los dos sentidos de Montemolino ceden en la curva y mantienen fuera del carril la espera del andén',()=>{
+ const curva=run(1150499669),norte=run(33181252),m=norte.marks[0]
+ assert.equal(m.strokes.length,8)
+ assert.ok(dist(curva.p.at(-1),norte.p[0])<1e-6)
+ const oeste=move(m.p,m.a,0,-m.from),este=move(m.p,m.a,0,m.far)
+ // Resguardo junto al puesto de observación original, sin moverlo.
+ const llegada=game.net.edges.find(e=>e.r.via===norte&&e.from.p[1]===596.7)
+ const lane=runningLane(llegada,llegada.to,.75)
+ cerca(norte.guide(false,[],0,norte.chain(595.2)),lane)
+ assert.ok(2.83-lane>1.46)
+ assert.ok(!d1.walks.some(l=>l.some(p=>dist(p,[-1610.95,593.33])<1.6)))
+ assert.ok(curva.walkProjection(...este).offset>curva.w/2+.32)
+ assert.ok(norte.walkProjection(...oeste).offset<-norte.w/2-.32)
+ for(const [a,b,w] of m.strokes){
+   const t=yaw(a,b)
+   for(const p of [a,b])for(const k of [-1,1]){
+     const q=move(p,t,0,k*w/2)
+     assert.ok(Math.min(curva.project(...q).d,norte.project(...q).d)<2.88,'Franja sobre el andén '+q)
+   }
+ }
+ for(const r of [curva,norte]){
+   const ida=r===curva
+   const e=game.net.edges.find(t=>t.r.via===r&&(ida?t.to.p[1]<613&&t.from.p[1]>612:t.to.p[1]===596.7))
+   assert.ok(e&&!e.narrow)
+   const from=ida?e.from:e.to
+   const to=ida?e.to:e.from
+   const a=yaw(from.p,to.p),offset=runningLane(e,from,.3),p=move(from.p,a,.55,offset)
+   const v={p,a,e,from,to,offset,v:9}
+   assert.equal(map.street.yieldDistance(v,[oeste,este]),Infinity)
+   assert.ok(Number.isFinite(map.street.yieldDistance(v,[m.p])))
+   for(const d of [m.kerb[0]+.1,m.kerb[1]-.1])
+     assert.ok(Number.isFinite(map.street.yieldDistance(v,[move(m.p,m.a,0,d)])))
+   if(ida){
+     assert.ok(m.misses(v,este,1.55))
+     assert.ok(!m.misses(v,m.p,1.55))
+     assert.ok(!m.misses({...v,recover:1},este,1.55))
+   }
+ }
+})
+
+test('D1 · subir y bajar la escalera desde la cebra hasta el tablero con el mismo peatón',()=>{
+ const s=simulation(map),m=run(33181252).marks[0],p=ferrocarril
+ const punto=(x,d)=>p.at(x-p.l/2,d)
+ const camino=[move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far),...escala,punto(-1.5,-4.18),punto(13,-4.18)]
+ const altura=()=>s.bridge.heightFor(s.foot)(...s.foot)+map.street.pavement(s.foot)
+ s.free()
+ s.goldRun=true;s.traffic=[];s.net.nearby=()=>[]
+ s.foot=camino[0].slice();s.car=[-270,938]
+ let avance=0
+ for(const sentido of [1,-1]){
+   const ruta=sentido>0?camino:camino.slice().reverse()
+   for(const q of ruta.slice(1)){
+     for(let i=0;dist(s.foot,q)>.005;i++){
+       assert.ok(i<240,'Interrumpido en '+s.foot)
+       const h=altura(),prev=s.foot.slice()
+       s.angle=yaw(s.foot,q)
+       s.tick(.05,{up:true,pace:Math.min(1.5,dist(prev,q)/.05)})
+       assert.ok(s.walkable(s.foot)&&Math.abs(altura()-h)<.18,'Resalto o colisión en '+s.foot)
+       avance+=dist(prev,s.foot)
+     }
+   }
+   assert.equal(s.bridge.high(s.foot),sentido>0)
+ }
+ assert.ok(avance>82&&avance<84)
+ for(const t of vuelos){
+   for(const k of [-1,1])assert.ok(!s.safe(t.pie(t.l/2,k*semiancho),.17),'Falta un pasamanos')
+   for(let j=0;j<t.n;j++){
+     const q=t.pie(t.desde+(j+.5)*t.huella)
+     cerca(height(...q)+map.street.pavement(q),t.cota(j+1))
    }
  }
 })

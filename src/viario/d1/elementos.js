@@ -19,6 +19,11 @@ export function elementos({run,row,add,place,sign}){
  for(const [x,z,h] of [[-1443.09,443.57,6.51],[-1451.15,450.22,6.9],[-1457.3,452.34,7.58],
    [-1452.63,449.68,6.33],[-1449.44,446.01,6.94],[-1442.32,440.59,6.34],
    [-1445.64,435.31,7.32],[-1447.33,435,6.72]])add('pine',[x,z],.41*x,h)
+ // V109–117. La señal queda por fuera de la baranda de la CV.
+ add('lamp',[-1606.83,604.15],-.28,-1)
+ add('container',[-1608.07,602.46],.22,'gray')
+ add('bench',[-1603.37,602.18],1.29,-1)
+ sign(run(24277651),617.4,-5.51,'limit40',true)
  // V13–19. El grupo de recogida de residuos ocupa tramos de cordón.
  place(run(peral),-1251.32,3.65,'container')
  place(run(peral),-1231.33,-2.91,'container')

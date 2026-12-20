@@ -1,3 +1,4 @@
+import {accesoEscala} from './pasamanos.js'
 import {marcasLote} from '../marcas.js'
 import {roadArrow,roadStop,roadCycle} from '../markings.js'
 import {dibujaSendas} from '../viaVerde.js'
@@ -15,6 +16,7 @@ export function dibuja(view){
  dibujaSendas(view)
  marcasLote(view)
  puentes(view)
+ accesoEscala(view)
  enlace(view)
  glorieta(view)
  margenes(view)
@@ -31,6 +33,15 @@ export function dibuja(view){
    const p=s=>a.at(s,typeof d==='function'?d(s):d)
    for(let s=inicio;s<fin-.01;s+=paso)linea(p(s),p(Math.min(fin,s+(trazo||paso))),w)
  }
+ // Av. de Montemolino. El eje queda interrumpido en el paso,
+ // la raya del lado de la bifurcación es discontinua.
+ const curva=run(1150499669),bifurca=run(33181252)
+ marca(curva,0,.097,0,.65,0,curva.length-1.42)
+ marca(curva,-2.62,.107,0,.69)
+ marca(curva,2.62,.107,0,.69,.01,curva.length-5.22)
+ marca(bifurca,0,.101,0,.76,4.81)
+ marca(bifurca,-2.64,.11,0,.69,6.23)
+ marca(bifurca,2.64,.107,.99,1.91,5.23)
  for(const id of [469217223,1536899607,170245645,170245646,214434078,170245647]){
    const a=run(id),e=s=>carrilN(a,s,true,false)-1.76
    marca(a,e,.151)

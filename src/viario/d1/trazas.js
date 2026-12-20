@@ -1,3 +1,4 @@
+import {ejeMontemolino} from './montemolino.js'
 import {dist,move,yaw} from '../../geo.js'
 
 export const peral=23972494,galileo=24883036,desert=23926802,puente=170245644,descenso=24030353,via=23926801
@@ -24,7 +25,8 @@ export function traza(id,p){
  if(id===23972584)return p.slice(0,-1).concat([
    [-1430.96,602.31],[-1430.24,595.38],[-1429.67,577.29],p.at(-1)
  ])
- if(id===1150499669)return [p[0],[-1616.27,615.56],[-1612.49,613.72],[-1611.33,610.86],p.at(-1)]
+ const vuelta=ejeMontemolino(id,p)
+ if(vuelta)return vuelta
  // V85–87. La misma tangente a ambos lados del cambio de nombre
  // cierra la curva sin crear un triángulo entre las dos aceras.
  if(id===puerto)return [p[0],move(p[0],-.636,.92),...p.slice(1)]

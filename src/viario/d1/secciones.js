@@ -10,7 +10,7 @@ export const enD1=(x,z)=>x>=-1620&&x< -900&&z>=360&&z<720
 const rural=w=>[w,0,0,'b1']
 export const perfiles=new Map([
  // Ramal de la Comba, carretera del Desert y el camino de festivales.
- [1150499669,rural(4.02)],[33181252,rural(4.19)],[24277288,[6.04,0,0,'b1-arcen']],
+ [1150499669,[5.76,0,3.98,'b1']],[33181252,[5.76,4.21,3.98,'b1']],[24277288,[6.04,0,0,'b1-arcen']],
  [24277651,rural(9.38)],[via,rural(10.16)],[descenso,rural(9.17)],[desert,rural(6.51)],
  [586081318,rural(6.63)],[1553629398,b1.get(1553629398)],
  [133524490,rural(5.56)],[133524481,rural(5.34)],[23972585,rural(4.41)],
@@ -61,10 +61,10 @@ export const completas=new Set([querol])
 export const acceso=new Set([23972584,23972585,133524476,133524481,133524490,
  24811688,galileo,173660888,1003749712,1551509163,1551509164])
 export const guiadas=new Set(perfiles.keys())
-export const sustituidas=new Set([23920895,24806487,192284281,577528251,577528252,577528253,
+export const sustituidas=new Set([40511663,1549104319,1549104320,23920895,24806487,192284281,577528251,577528252,577528253,
  577528254,577528255,577528256,577528257,577528258,677430461,1008964541])
 export const pasos=[
- [33181252,604.35],[23918629,538.4],
+ [33181252,604.83],[23918629,538.4],
  // V39 y V85–87. La cebra está sobre Carles, después de la curva.
  [24020081,-1170.8],[carles,-1164],
  [bodolz,368.3],[34379223,441.5],[24020083,-1084.7],[24020083,-1042],
@@ -133,6 +133,8 @@ const fondo=(...p)=>(r,s)=>{
 const andenInstituto=fondo([0,4.41],[8.4,4.41],[19.6,7.61],[58.8,7.61],
  [64.4,6.16],[65.8,5.54],[66.6,4.57])
 export const aceras=[
+ [33181252,-1,(r,s)=>s<3.19-1e-8||s>10.23+1e-8?0:Math.min(4.21,3.72+(s-3.19)*.36)],
+ [33181252,1,(r,s)=>s<=8.4?3.98:0],
  // Bodolz. Los tres salientes están en la acera junto a la bici.
  [bodolz,-1,fondo([0,6.66],[5.6,6.09],[14,6.09],[16.8,6.62],[19.6,6.04],
    [25.2,6.04],[28,6.62],[30.8,6.02],[36.4,6.02],[41.43,6.66])],

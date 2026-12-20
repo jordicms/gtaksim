@@ -1,3 +1,5 @@
+import {taludEscala} from './escalera.js'
+
 // Los dos perfiles cruzan a distinta altura. Las referencias de los
 // tableros son los extremos de los tramos centrales, en metros de juego.
 // El MDT05 no distingue en una misma celda el carril inferior del superior.
@@ -62,6 +64,12 @@ function variante(x,z,h){
 function desert(x,z,h){
  const t=ferrocarril.s(x,z),d=ferrocarril.d(x,z)
  const via=viaTren(x,z)
+ // Dar continuidad a la meseta del paso. El relieve suavizado de
+ // la ladera no debe imponerse como peralte entre los dos vados.
+ if(x< -1603&&z>591&&z<618){
+   const f=Math.min((x+1620)/5.8,(-1603-x)/4.3,(z-591)/11,(614-z)/5.7)
+   h=mezcla(h,h+.039*(x+1612.53),f)
+ }
  // El eje de la bajada se desplaza gradualmente hacia el polígono.
  const w=Math.abs(d+.031*Math.max(0,t-23))
  const m=ferrocarril.l/2
@@ -72,7 +80,11 @@ function desert(x,z,h){
  const acuerdo=u>0&&u<5?u*(1-u/5)**3:0
  const apoyo=t< -m?oeste+.087*acuerdo:t<m?cotaCV(t):cotaCV(m)-.086*u+.059*acuerdo
  // El pie del terraplén se retrae junto al quiebro de Montemolino.
- const ancho=d<0?mezcla(11.9,9.12,(-t-22)/10):11.9
+ const pieOeste=mezcla(11.9,9.12,(-t-22)/10)
+ // V112 y V115. Al pie del murete quedan dos carriles y el andén.
+ // El muro absorbe el desnivel sin peraltar la curva del camino.
+ const lateral=t+m
+ const ancho=d<0?mezcla(pieOeste,6.42,Math.min((lateral+24)/6,(-4-lateral)/4)):11.9
  const rampa=mezcla(h,apoyo,Math.min((ancho-w)/(ancho-5.46),(t+61)/2,(151-t)/26))
  // La plataforma del tren sigue su propia directriz, a cota inferior.
  const vias=38.04+.012*(z-595.35)
@@ -86,7 +98,7 @@ function desert(x,z,h){
 }
 export function rasante(x,z,h){
  if(z>507&&z<720&&x> -1241&&x< -1067)return variante(x,z,h)
- if(z>466&&z<673&&x> -1620&&x< -1460)return desert(x,z,h)
+ if(z>466&&z<673&&x> -1620&&x< -1460)return taludEscala(x,z,desert(x,z,h))
  return h
 }
 export function cercaDesnivel(x,z,r){

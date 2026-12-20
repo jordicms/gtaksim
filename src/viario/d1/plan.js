@@ -1,3 +1,4 @@
+import {bordesEscala} from './pasamanos.js'
 import {perfiles,acceso,sustituidas,limites,enD1,aparcamiento,pasos,bocas,guiadas,aceras,completas} from './secciones.js'
 import {traza,bodolz,carles,ejes} from './trazas.js'
 import {configura} from './calle.js'
@@ -11,7 +12,7 @@ export const loteD1={
  profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enD1,
  continuous:new Set([586081323,705754432,bodolz]),
  parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,traces:ejes,refine:traza,whole:completas,
- islands:plan=>[...islas,...pretiles,...defensas(plan)],
+ islands:plan=>[...islas,...bordesEscala,...pretiles,...defensas(plan)],
  guided:guiadas,mapped:true,pedestrians:true,
  // V40 y V81–84. Calzada asimétrica. La bici va al este en el
  // brazo norte y al oeste en el sur, siempre sobre asfalto.

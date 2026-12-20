@@ -740,7 +740,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       const {mark,axis,dir}=w,dx=w.p[0]-mark.p[0],dz=w.p[1]-mark.z
       const d=dx*cos(axis)+dz*sin(axis),error=dz*cos(axis)-dx*sin(axis)
       const q=move(w.p,axis,clamp(error,-dt,dt),dir*dt*1.35)
-      const entering=mark.coast?dir>0?d<(mark.enter??-4.45):d>(mark.leave??4.8):Math.abs(d)>5.85&&d*dir<0
+      const entering=mark.coast?dir>0?d<(mark.kerb?.[0]??mark.enter??-4.45):d>(mark.kerb?.[1]??mark.leave??4.8):Math.abs(d)>5.85&&d*dir<0
       if(entering&&mark.signal&&!canCross(mark.signal,s.t)||mark.viario&&!safe(q,.29)||
          dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue

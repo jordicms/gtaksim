@@ -1,3 +1,4 @@
+import {montemolino} from './montemolino.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from './rasante.js'
 import {pisoSenda} from '../viaVerde.js'
 import {giros,motorSur} from './giros.js'
@@ -76,5 +77,6 @@ export function configura(plan,map){
  footpaths.set(192284281,[[-1097.9,432.5],[-1098.54,423.3],[-1098.96,419.33],[-1100.43,413.78],[-1101.1,401.2]])
  const pasajes=[[192284281,2.09]]
  pisoSenda(plan,pasajes.flatMap(([id,w])=>footpaths.has(id)?[{id,w,p:footpaths.get(id)}]:[]))
+ montemolino(plan)
  giros(plan)
 }
