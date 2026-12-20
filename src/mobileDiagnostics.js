@@ -94,27 +94,28 @@ export function diagnostics(canvas){
    const now=Date.now()
    if(!force&&now-written<15000)return
    written=now
+   session.saved=now
    try{localStorage.setItem(key,JSON.stringify({session,prior:session.samples.length?undefined:previous}))}catch{storage=false}
  }
- function event(type,detail,force=false){
+ function event(type,detail,force=false,source){
    session.events.push([Date.now(),type,detail])
    if(session.events.length>48)session.events.shift()
-   alerts?.event(type,detail)
+   alerts?.event(type,source??detail)
    persist(force)
  }
  function reset(){stamp=0;frames=[];cursor=0}
  for(const type of ['pagehide','pageshow','orientationchange','error','unhandledrejection'])addEventListener(type,e=>{
    if(type.startsWith('page')){session.closed=type==='pagehide'&&!e.persisted;reset()}
-   event(type,e.message?.slice(0,160)??e.reason?.name??e.persisted,type==='pagehide')
+   event(type,e.message?.slice(0,160)??e.reason?.name??e.persisted,type==='pagehide'||(!!alerts&&type==='pageshow'),e)
  })
  for(const type of ['visibilitychange','freeze','resume'])document.addEventListener(type,()=>{
-   reset();event(type,document.visibilityState,document.hidden)
+   reset();event(type,document.visibilityState,document.hidden||!!alerts)
  })
  canvas.addEventListener('webglcontextlost',()=>{session.lost=true;session.losses++;reset();event('contextlost',null,true)})
  canvas.addEventListener('webglcontextrestored',()=>{session.lost=false;session.restores++;event('contextrestored',null,true)})
  document.getElementById('loadAgain')?.addEventListener('click',()=>request('Reintentar'),true)
  function request(reason){session.request=reason;session.requestAt=Date.now();event('reload',reason,true)}
- const alerts=window.brisaAlerts?.(panel,session,latest)
+ const alerts=window.brisaAlerts?.(panel,session,latest,persist)
  event('boot',nav)
  function observe(gl){
    if(typeof WeakRef==='function')try{storageBytes=observeStorage(gl)}catch{event('gpu-unavailable')}
