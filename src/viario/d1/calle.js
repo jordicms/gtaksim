@@ -28,6 +28,10 @@ export function configura(plan,map){
    const inicio=Math.abs(z-360)<.001||Math.abs(x+900)<.001||Math.abs(z-720)<.001
    r.cuts.push({s:inicio?0:r.length,width:.44,joined:true})
  }
+ // La banda al pie del muro o tras la batería no sirve para
+ // generar un paseo. Se conserva el andén opuesto, sin desplazar coches.
+ for(const id of [peral,querol,586083763])runs.get(id).walkSide=1
+ runs.get(galileo).walkSide=-1
  const losa={color:'#dfcfb3',ink:'#b8745d',band:'#bf745e',step:4.08}
  for(const id of [bodolz,34379223,jutge,gual,castello,705754432,camp,carles,24020083,40850412,puerto,estadi,lateral,querol])
    runs.get(id).tiles=losa

@@ -6,7 +6,7 @@ import {enlace} from './enlace.js'
 import {glorieta} from './jardin.js'
 import {puentes} from './puentes.js'
 import {detenciones} from './calle.js'
-import {peral,bodolz,gual,jutge,castello,camp,estadi,descenso,desert} from './trazas.js'
+import {peral,bodolz,gual,jutge,castello,camp,estadi,descenso,desert,querol} from './trazas.js'
 import {carrilN,motorNorte,motorSur} from './giros.js'
 
 export function dibuja(view){
@@ -80,6 +80,37 @@ export function dibuja(view){
  }
  for(const [a,b] of [[-975,-969.2],[-958,-932]])for(let x=a;x<b;x+=1.2)
    linea(q(x,3.966),q(Math.min(b,x+1.2),3.966),.13,amarillo,.129)
+ // V94–99. Las rayas de borde dejan libres las dos entradas del
+ // taller. La calzada no tiene acera elevada ni una plaza en la isleta.
+ const feria=run(586083763)
+ for(const [a,b] of [[0,6.51],[12.32,20.05],[26.27,46.24],[50.12,86.64]])
+   marca(feria,-3.39,.121,0,1.56,a,b)
+ marca(feria,3.54,.136,0,1.54,0,38.94)
+ marca(feria,3.54,.136,0,1.54,46.71,85.48)
+ for(const [a,b,d] of [[27.12,38.77,6.36],[47.17,66.84,5.91]]){
+   for(let s=a;s+2.18<b;s+=2.74)linea(feria.at(s,3.58),feria.at(s+2.18,d),.38)
+   linea(feria.at(b-1.11,3.54),feria.at(b+.62,d),.14)
+ }
+ const boca=feria.chain(679.47)
+ linea(feria.at(boca-2.27,3.73),feria.at(boca+.03,3.73),.323)
+ alto(feria.at(boca-1.12,5.48),feria.angle(boca)-Math.PI/2,.83)
+ // V102. La flecha apunta hacia el codo de Isaac Peral.
+ flecha(nave.at(nave.chain(-1369.43)),nave.angle(149),0,.87)
+ // V105–107. BUS entre la línea y el bordillo del instituto.
+ const instituto=run(querol),bus=instituto.bays.find(t=>t.type==='bus')
+ // El borde de la batería sale de D1 antes que el eje.
+ marca(instituto,-1.69,.122,1.52,3.2,24.97,46.84)
+ const e=instituto.w/2+.033
+ linea(instituto.at(bus.lo,e),instituto.at(bus.hi,e),.131,amarillo)
+ for(const s of [bus.lo,bus.lo+15.37])
+   linea(instituto.at(s,e),instituto.at(s,e+1.86),.128,amarillo)
+ const letras=[[[0,0],[0,1],[.8,1],[1,.85],[1,.63],[.8,.5],[0,.5],[.8,.5],
+    [1,.38],[1,.14],[.82,0],[0,0]],[[0,1],[0,.1],[.16,0],[.84,0],[1,.1],[1,1]],
+    [[1,.97],[.12,.97],[0,.83],[0,.59],[.13,.5],[.87,.5],[1,.41],[1,.12],[.87,0],[0,0]]]
+ for(const s of [bus.lo+7.64,bus.lo+22.88])letras.forEach((g,i)=>{
+   const p=([x,z])=>instituto.at(s+(z-.5)*1.61,e+.96+(i-1)*.579+(x-.5)*.352)
+   for(let j=1;j<g.length;j++)linea(p(g[j-1]),p(g[j]),.107,amarillo,.052)
+ })
  // V40 y V81–84. A cada lado de Gual la bicicleta cambia de
  // margen. Las dos bandas tienen circulación en ambos sentidos.
  const b=run(bodolz),sur=run(34379223)

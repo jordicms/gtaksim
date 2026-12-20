@@ -39,7 +39,7 @@ export const perfiles=new Map([
  [664892736,rural(6.62)],[664892716,rural(6.62)],[1499723752,rural(6.62)],
  [24020226,rural(4.25)],[470381889,[3.83,0,5.44,'b1']],
  [202962520,[4.42,0,5.11,'b1']],[586081127,[3.91,3.91,4.23,'b1']],
- [586083763,[6.94,5.42,5.62,'b1']],[1551509163,rural(3.54)],[1551509164,rural(3.38)],
+ [586083763,[6.94,6.27,7.53,'b1-ras']],[1551509163,rural(3.54)],[1551509164,rural(3.38)],
  [1003749712,rural(5.6)],[202962513,[4.62,0,4.83,'b1-ras']],
  [24020177,[4.38,0,5.37,'b1']],[586081107,[4.35,0,4.81,'b1']],
  // Acceso al puente de Farja, la plaza y los dos lados de Jutge Manuel Gual.
@@ -105,10 +105,16 @@ export const aparcamiento=[
  fila(40850412,1,-915.88,-951.19,1.98),fila(40850412,1,-955.4,-986.7,2.06),
  fila(40850412,1,-989,-1008.16,2.06),
  fila(estadi,1,-1005.47,-959.71,2.04),fila(estadi,1,-950.6,-914.74,2.09),
- [querol,-1,498,589.7,4.88,'angle'],[lateral,1,557.5,514.39,2.03],
+ [querol,-1,498,589.7,4.88,'angle'],
+ // V104–108. Reserva del instituto hasta el corte del eje en X = −900.
+ [querol,1,508.05,538.38,1.98,'bus'],[lateral,1,557.5,514.39,2.03],
  fila(lateral,1,592,562.8,2.07),
  [202962513,1,515.2,535.96,2.14,'existing'],
- [586083763,-1,710.21,674.92,2.07,'existing']
+ // V94–99. El arcén queda a nivel de los dos portones. La entrada
+ // del recinto separa las dos islas pintadas del margen contrario.
+ fila(586083763,-1,710.21,674.92,2.07),
+ [586083763,1,720,679.36,3.01,'existing'],
+ [586083763,1,677.1,658.05,2.56,'existing']
 ]
 // Distancia al trasdós en los cambios de alineación. Las estaciones se
 // miden sobre cada tramo de D1. Interpolar evita un escalón de loseta
@@ -122,6 +128,8 @@ const fondo=(...p)=>(r,s)=>{
  }
  return p.at(-1)[1]
 }
+const andenInstituto=fondo([0,4.41],[8.4,4.41],[19.6,7.61],[58.8,7.61],
+ [64.4,6.16],[65.8,5.54],[66.6,4.57])
 export const aceras=[
  // Bodolz. Los tres salientes están en la acera junto a la bici.
  [bodolz,-1,fondo([0,6.66],[5.6,6.09],[14,6.09],[16.8,6.62],[19.6,6.04],
@@ -149,7 +157,9 @@ export const aceras=[
  [586081323,1,fondo([0,4.17],[9,4.81],[39,5.11],[44.09,4.17])],
  [galileo,-1,fondo([0,5.1],[28,5.1],[30.8,3.07],[42,2.83])],
  [querol,-1,(r,s)=>s<127.3?7.04:2.86],
- [querol,1,(r,s)=>s<48.8?4.41:s<120?4.57:6.12]
+ [querol,1,(r,s)=>s<66.6?andenInstituto(r,s):s<120?4.57:6.12],
+ [586083763,-1,fondo([0,6.27],[47.6,6.27],[56,4.94],[84,4.94])],
+ [586083763,1,fondo([0,7.53],[50.4,7.53],[67.2,6.91],[72.8,5.62])]
 ]
 const abre=abreBocas(perfiles,enD1)
 export function bocas(runs,map,borde,fondo){

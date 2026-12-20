@@ -39,10 +39,13 @@ export function elementos({run,row,add,place,sign}){
  sign(run(202962513),555.71,2.71,'triangle')
  sign(run(202962513),561.08,2.7,'round')
  sign(run(202962520),586.75,2.52,'triangle')
- sign(run(586083763),683.45,3.92,'parking')
+ // V94–99. La P se apoya en el extremo de la isleta. A su lado
+ // las balizas verdes protegen el acceso, fuera del carril y el arcén.
+ sign(run(586083763),683.45,5.86,'parking')
+ for(const z of [691.78,689.31,686.84,684.37])place(run(586083763),z,4.68,'peg','verde')
  add('sign',[-1186.32,619.91],3.02,'straight')
  add('sign',[-1043.21,591.64],-.16,'round')
- row(run(586083763),1,.54,'mast',[697.43,662.98])
+ row(run(586083763),1,.96,'mast',[697.43,662.98])
  for(const [x,z] of [[-1060.19,622.32],[-1058.33,637],[-1054.19,643.91],[-1051.07,649.07],
     [-1077.81,617.34],[-1082.27,624.63],[-1079.48,630.98],[-1085.62,640.72],
     [-1083.88,672.5],[-1086.09,684.3],[-1084.04,653.84]])add('tree',[x,z],x)
@@ -102,6 +105,9 @@ export function elementos({run,row,add,place,sign}){
  row(run(estadi),1,.57,'lamp',[-1003.38,-970.31,-938.84])
  row(run(lateral),-1,.52,'tree',[605.42,595.15,581.04,568.31,551.35,541.34,529.91,515.67],'small')
  row(run(lateral),-1,.54,'lamp',[600.96,566.58,534.13])
+ // V105–107. Árboles medidos por copas. La última copa pertenece
+ // al mismo andén que llega al límite este de D1.
+ row(run(querol),1,.58,'tree',[500.93,506.21,512.78,518.66,524.85,530.47,536.19],'plane')
  row(run(querol),1,.47,'lamp',[509.27,549.37,586.28])
  for(const [id,n] of detenciones){
    const r=run(id)

@@ -301,6 +301,44 @@ test('D1 · los cinco vados de las naves se pueden atravesar y las dos cancelas 
  }
 })
 
+test('D1 · los dos portones de Morales y la entrada del recinto conservan el paso a nivel',()=>{
+ const r=run(586083763)
+ const bocas=r.openings.filter(o=>o.k)
+ assert.deepEqual(bocas.map(o=>o.k).sort(),[-1,-1,1])
+ for(const {k,lo,hi} of bocas){
+   const t=(lo+hi)/2
+   assert.ok(hi-lo>=3.3)
+   for(let d=.1;d<6.27;d+=.1){
+     const p=r.at(t,k*d)
+     assert.ok(game.safe(p,.98)&&game.walkable(p,.32),'Boca en '+p)
+     assert.ok(d1.pavement(...p)<.03,'Escalón en '+p)
+   }
+   assert.ok(!d1.slots.some(c=>c.id===r.id&&c.k===k&&c.s>lo-2.55&&c.s<hi+2.55))
+ }
+ const balizas=d1.sites.filter(o=>o.kind==='peg'&&o.detail==='verde'&&r.project(...o.p).d<6)
+ assert.equal(balizas.length,4)
+ for(const o of balizas){
+   const {s,offset}=r.project(...o.p)
+   assert.ok(offset>3.74&&offset<edge(r,s,1)&&!opening(r,s,1))
+   assert.ok(!game.walkable(o.p,.32))
+ }
+ for(let s=0;s<r.length;s+=.07){
+   for(const k of [-1,1])assert.ok(outer(r,s,k)>edge(r,s,k)+.65)
+ }
+})
+
+test('D1 · reserva de autobuses libre, acera del instituto y carril de Querol separados',()=>{
+ const r=run(40850411),b=r.bays.find(t=>t.type==='bus')
+ assert.ok(b.k===1&&b.width>=1.95&&b.hi-b.lo>30)
+ assert.ok(r.at(b.hi+.78)[0]<-900)
+ assert.ok(!d1.slots.some(c=>c.id===r.id&&c.k===b.k&&c.s>b.lo&&c.s<b.hi))
+ for(let t=b.lo;t<b.hi;t+=.1){
+   assert.ok(game.safe(r.at(t),1.2)&&game.safe(r.at(t,2.77),.84))
+   assert.ok(game.walkable(r.at(t,4.89),.32))
+   assert.ok(d1.pavement(...r.at(t,2.77))<.035&&d1.pavement(...r.at(t,4.89))>.1)
+ }
+})
+
 test('D1 · reserva accesible junto al ambulatorio y llegada de Esport Salut sin coche encima',()=>{
  const plaza=d1.slots.find(t=>t.id===23920893&&t.blue)
  assert.ok(plaza&&!plaza.occupied&&game.safe(plaza.p,.88))
