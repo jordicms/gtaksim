@@ -38,6 +38,24 @@ export function loggias(brush,a,f,low,far){
      panel(inside,x,b,-d,w,k-b)
      // A round corner post covers the solid end of the opening. Its
      // centre sits in the end pier, outside the traversable span.
+     // One continuous setback between the walls at the ends. Only
+     // the pillars split the walking space under the common beam.
+     for(const [t,p,back=.04,corbel] of box.posts||[]){
+       const mid=l+w*t
+       slab(trim,mid,b,p,k-b,-back,-back-p)
+       if(!far)slab(trim,mid,k-.221,p*.758,.223,.126,-d+.031)
+       if(corbel){
+         for(const side of [-1,1]){
+           const steps=far?3:8
+           for(let j=0;j<steps;j++){
+             const u=Math.PI*.5*(j+.5)/steps
+             const tail=corbel*(1-Math.cos(u))
+             const hi=corbel*(1-Math.sin(j/steps*Math.PI/2))
+             slab(trim,mid+side*(p+tail)/2,k-hi,tail+.014,hi+.014,-back-.012,-back-p+.012)
+           }
+         }
+       }
+     }
      if(box.plates&&!far)porchDetails(brush,point,l,w,d,box.plates)
      if(box.column){
        const [side,diameter,c=trim]=box.column

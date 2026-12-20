@@ -185,7 +185,7 @@ export const trips=[
  {id:'paseo-del-torreon',name:'Comer junto a la torre',detail:'La terraza del Torreón frente al jardín',point:[-67.6,148],walk:[-19.5,-25.42],look:-0.95807,first:true,time:817,lift:0.337},
  {id:'cena-del-torreon',name:'Cena junto al mar',detail:'El porche del Torreón al encenderse las lámparas',point:[-179.6,-58.35],walk:[-22.23,-33.73],look:-2.15828,first:true,time:1272,lift:0.274},
  {id:'sombrillas-torreon',name:'Sombrillas del Torreón',detail:'Al fondo de la terraza, el paseo de las villas',point:[-67.6,148],walk:[-23.31,-25.78],look:0.17296,first:true,time:783,lift:0.25},
- {id:'tramontana-paseo',name:'El Tramontana desde el paseo',detail:'Banderas y toldos rojos sobre la celosía',point:[-67.6,148],walk:[-18.31,11.9],look:-1.11574,first:true,time:589,lift:1.219},
+ {id:'tramontana-paseo',name:'El Tramontana desde el paseo',detail:'El pasaje de los comercios conduce al jardín del hotel',point:[-67.6,148],walk:[-28.28,35.42],look:-1.43574,first:true,time:589,lift:.889},
  {id:'pasaje-india',name:'Pasaje de las boutiques',detail:'Las columnas de la galería del paseo',point:[-67.6,148],walk:[-32.82,36.08],look:-0.94313,first:true,time:699,lift:0.691},
  {id:'terraza-saona',name:'Los parasoles de Saona',detail:'Mesas entre el pinar y las jardineras de gramíneas',point:[-67.6,148],walk:[-28.06,43.71],look:-2.42227,first:true,time:872,lift:0.156},
  {id:'noche-saona',name:'Último turno en Saona',detail:'Faroles, sillas de mimbre y el rótulo al anochecer',point:[-67.6,148],walk:[-30.38,61.18],look:-0.38215,first:true,time:1206,lift:0.37},

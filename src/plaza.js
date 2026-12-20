@@ -24,7 +24,8 @@ export const plazaSites={
  consum:[-420.4,-61,4.6624306],
  angelo:[-60.95,-39.1,3.0781857],
  torreon:[-32.9,-32.05,1.5031033],
- tramontana:[-35.2,3.9,1.5978168],
+ pouet:[-35.2,3.9,1.5978168],
+ tramontana:[-147.8,28.05,-.08800737],
  india:[-40.4,26.7,1.6142472],
  saona:[-38.25,49.3,1.3258177],
  habanero:[-64.35,172.7,4.2095458],
@@ -51,7 +52,7 @@ export const plazaDoors={
  'consum-torre-sant-vicent':['consum',8.01,-1.928,7.781],
  'angelo-torre-sant-vicent':['angelo',6.31,1.008,7.279],
  'torreon':['torreon',5.91,-0.79,12.557],
- 'hotel-tramontana':['tramontana',14.81,-2.681,10.48],
+ 'hotel-tramontana':['tramontana',3.41,1.229,5.244],
  'secretos-de-india':['india',9.21,1.041,6.61],
  'saona':['saona',14.43,2.218,6.178],
  'habanero':['habanero',6.85,-0.269,6.994],
@@ -144,15 +145,16 @@ export function plazaPlan(map,obstacles,surf,height){
    for(const x of [-6.404,11.812])element('oleander',x,8.155,1.618,.794,1.706)
  }
  {
-   const {area,element,hedge}=focus('tramontana')
+   const {area,element,hedge}=focus('pouet')
    area(.566,5.242,24.676,12.381)
+   // Posts below the seaward loggia and the planted strips inside
+   // the actual CP line. The tree shades the boutique, further south.
    for(const x of [-7.203,-4.98,5.015,7.208])element('pier',x,3.18,.213,.213,3.061)
-   element('pine',-6.522,7.083,.69,.69,9.542)
-   for(const k of [-1,1]){
-     element('latticeWall',k*6.529,8.24,5.212,.261,.919)
-     hedge(k*6.547,7.757,4.89,.608,.694)
-     element('oleander',k*5.285,7.613,1.283,.737,1.03)
-   }
+   element('pine',-17.496,1.269,.69,.69,9.542)
+   hedge(-5.641,3.833,2.574,.464,.716)
+   hedge(8.191,5.67,4.52,.779,.985)
+   for(const [x,z]of [[-5.844,1.682],[-7.481,3.772],[7.356,6.79],[10.824,5.111]])
+     element('oleander',x,z,1.171,.642,1.291)
    for(const x of [3.243,5.174])element('box',x,4.113,1.588,.756,.397)
  }
  {

@@ -1,5 +1,6 @@
 import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
+import {passageSigns} from './parcelasA/pasaje.js'
 import {pharmacyCorner} from './parcelasA/rotuloCapri.js'
 import {supermarketView} from './parcelasA/rotulos.js'
 import {approachClinic} from './parcelasA/clinica.js'
@@ -98,32 +99,13 @@ function lamp(view,p,x,z,h){
  }
 }
 function dwellings(view){
- front(view,sites.tramontana,{width:14.821,bays:5,levels:6,step:3.164,start:3.512,wall:buff,slab:'#e4c594',cloth:'#e1562f',depth:1.482})
  front(view,sites.geminis,twinFacade)
- const india=kit(view,sites.india)
- const side=india.q(-4.699,-20.4,-half)
- const {b,floor}=kit(view,side)
- floor('#c7a185',0,1.31,41.146,3.407,.045)
- canopy(view,side,0,.948,41.776,2.323,3.244)
- for(let i=-5;i<=5;i++){
-   const x=i*3.823
-   b(white,x-1.784,1.946,1.615,.324,3.274,.314)
-   b(blue,x,.132,1.517,2.923,1.896,.14)
-   for(let j=0;j<12;j++)b('#334470',x,.207,.623+j*.155,2.941,.025,.021)
-   b(white,x,.112,.522,3.208,.091,.314)
- }
+ // The columned gallery and the folded balconies are part of the
+ // measured building shell. The small signs still use the shop atlas.
+ passageSigns(view,sites)
  const sa=kit(view,sites.saona)
  const wing=sa.q(-17.751,-28.11,-1.139)
  front(view,wing,parkFacade)
- const {b:r}=kit(view,sites.tramontana)
- for(const x of [-7.121,7.144])r(white,x,-7.718,22.603,.213,.724,15.292)
- r('#e5dfcd',0,-2.628,22.558,14.611,.27,5.388)
- r(buff,2.785,-5.941,23.38,4.633,1.746,4.862)
- r(white,2.785,-5.941,24.264,4.975,.144,5.015)
- for(const x of [-5.633,-3.417,-1.201]){
-   r(pale,x,-4.839,23.136,1.613,1.125,1.764)
-   r(ink,x,-3.945,23.176,1.211,.738,.084)
- }
 }
 
 function santVicent(view){
@@ -193,19 +175,8 @@ function seaGardens(view){
    mirror(view,p,8.532,7.52,1.761,8.781,2.896,8)
  }
  {
-   const p=sites.tramontana,{floor,b,t}=kit(view,p)
-   floor('#75954c',.06,5.536,17.97,5.066,.046)
-   floor('#cbb69a',.087,1.642,16.334,3.331,.066)
-   floor('#e2c7a6',-.624,5.704,4.595,11.499,.072)
-   floor('#d29f7a',-3.63,7.556,1.788,7.489,.061)
-   for(let j=0;j<12;j++)floor('#ca9c76',-.66,j*.912,4.488,.063,.086)
-   canopy(view,p,0,1.548,14.925,3.394,3.204,buff)
-   for(let i=0;i<3;i++){
-     const x=5.238+i*.917,y=6.874-i*.267
-     t(slate,x,5.226,y*.503,.048,y,.048)
-     b(i===2?'#25659b':clay,x+.52,5.226,y-.529,1.141,.713,.063,-.516)
-     if(i===1)b('#f3bc47',x+.533,5.248,y-.528,1.141,.379,.078,-.516)
-   }
+   const p=sites.pouet
+   canopy(view,p,-.033,1.515,14.803,3.182,2.878,buff)
  }
  {
    const p=sites.india,{floor,b}=kit(view,p)

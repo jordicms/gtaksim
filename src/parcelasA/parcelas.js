@@ -15,6 +15,24 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
+ ['w',197,0,'-87.3,-7.6/-90.4,18.6',0,1,'8ba'],
+ ['w',197,1,'-90.4,18.6/-90.5,20.8',0,1,'8ba'],
+ ['w',197,2,'-90.5,20.8/-31.5,18.4',0,1,'8ba'],
+ ['w',197,3,'-31.5,18.4/-30.9,14.3',0,1,'8ba'],
+ ['w',197,4,'-30.9,14.3/-27.2,-9.3',0,1,'8ba'],
+ ['w',197,5,'-27.2,-9.3/-87.3,-7.6',0,1,'8ba'],
+ ['w',198,0,'-107.7,-8.4/-95.7,-8',0,1,'8ay'],
+ ['w',198,1,'-95.7,-8/-92.4,-7.2',0,1,'8ay'],
+ ['w',198,2,'-92.4,-7.2/-92.3,-2.5',0,1,'8ay'],
+ ['w',198,3,'-92.3,-2.5/-88,-2.5',0,1,'8ay'],
+ ['w',198,4,'-88,-2.5/-90.4,18.6',0,1,'8ay'],
+ ['w',191,5,'-90.4,18.6/-91.1,37.5',0,1,'8ax'],
+ ['w',192,0,'-91.1,37.5/-90.5,20.8',0,1,'8ax'],
+ ['w',192,1,'-90.5,20.8/-31.5,18.4',0,1,'8ax'],
+ ['w',192,2,'-31.5,18.4/-33.9,32.1',0,1,'8ax'],
+ ['w',192,3,'-33.9,32.1/-34.4,34.5',0,1,'8ax'],
+ ['w',192,4,'-34.4,34.5/-91.1,37.5',0,1,'8ax'],
+ ['w',47,6,'-91.1,37.5/-34.4,34.5',0,1,'8av'],
  ['w',190,0,'-181.4,10/-177.9,-16.3',0,1,'8u'],
  ['w',190,1,'-177.9,-16.3/-107.7,-8.4',0,1,'8u'],
  ['w',190,2,'-107.7,-8.4/-108.2,-2.3',0,1,'8u'],
@@ -392,6 +410,13 @@ function layout(row,obstacles){
  }
  section(start,row.length)
  row.spans=spans
+ for(const [x,w,d,,n,,,chain] of row.parking||[]){
+   if(!chain)continue
+   for(let j=0;j<=n;j++){
+     const a=x+w*j/n
+     solid(a-.036,a+(j<n&&!chain[1].includes(j)?w/n:.036),d-.036,d+.036,'chain')
+   }
+ }
  for(const [u,w]of row.piers||[])solid(u-w/2,u+w/2,0,w,'pier')
  for(const roof of row.canopies||[]){
    const points=roof.points.map(([u,d])=>row.point(u,d))

@@ -18,7 +18,8 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
      const n=tiles?Math.ceil(Math.abs(b-a)/.911):1
      const p=(j,top)=>point(a+(b-a)*j/n,top?y:z,top?l:r)
      for(let j=0;j<n;j++){
-       if(tiles)tile(tiles,fabric,p(j,0),p(j+1,0),p(j+1,1),p(j,1),c)
+       if(run.colour)quad(run.colour,p(j,0),p(j+1,0),p(j+1,1),p(j,1))
+       else if(tiles)tile(tiles,fabric,p(j,0),p(j+1,0),p(j+1,1),p(j,1),c)
        else quad('#746e6a',p(j,0),p(j+1,0),p(j+1,1),p(j,1))
      }
    }
@@ -89,7 +90,8 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
            // Folded fabric is attached to the next soffit.
            const next=atHeight(floor+1)-lip
            const c=(X,d,h)=>from(X,d-.069,h)
-           tile(tiles,'lona',c(x,a,next-.118),c(u,b,next-.118),c(u,b,next),c(x,a,next))
+           if(run.colour)quad(run.colour,c(x,a,next-.118),c(u,b,next-.118),c(u,b,next),c(x,a,next))
+           else tile(tiles,'lona',c(x,a,next-.118),c(u,b,next-.118),c(u,b,next),c(x,a,next))
          }
        }
        for(let k=1;k<points.length;k++){

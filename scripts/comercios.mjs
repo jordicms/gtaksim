@@ -359,7 +359,7 @@ function approach(map,used){
    return best
  }
  function park({walk,look},id){
-   if(id==='torreon'&&s.safe(torreWalks.torreon[0],2))return torreWalks.torreon[0]
+   if((id==='torreon'||id==='hotel-tramontana')&&s.safe(torreWalks[id][0],2))return torreWalks[id][0]
    const options=[]
    for(const e of s.net.nearby(walk,2)){
      if(!e.from.main||!e.to.main)continue

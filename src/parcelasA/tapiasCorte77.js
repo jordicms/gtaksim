@@ -1,4 +1,4 @@
-import {gate,planks} from './lindes.js'
+import {gate,planks,posts} from './lindes.js'
 
 const white='#fbfaf3',cream='#e7d4be',red='#bc6d4b',paving='#a59c93',green='#315849'
 const start=[-178.2,-16.1],corner=[-181.7,10.8],turn=[-184.9,34.9],fence=[-108.3,-8.7]
@@ -31,7 +31,8 @@ const back={plot:1074,id:'saratoga-pouet',source:'8y',a:fence,b:start,
  [paving,[1.077,1.102],[14.557,1.135],[14.487,20.796],[1.113,20.773]]],reserve:7.372}
 const trees=(lo,n,step,d)=>Array.from({length:n},(_,i)=>[lo+i*step,d,3.897+.166*(i%4),'orchard',.526])
 const south={plot:1074,id:'saratoga-hotel',source:'8o',a:corner,b:court,
- wall:[.427,.173,'#ac674f','ladrillo'],top:[1.035,'ovalos',white,1.822],noRim:true,
+ wall:[.427,.173,'#ac674f','ladrillo'],top:[1.035,'ovalos','#f4e3b9',1.822],noRim:true,
+ piers:posts(.696,65.152,16,.22,1.538,'#c27d5c','#d99677'),
  clipped:[hedge(.225,64.745,1.947,.197,.618)],trees:trees(3.399,17,3.778,.716),
  parking:[[4.733,56.71,1.103,4.371,21,-1.013]],
  beds:[[paving,[1.62,1.012],[64.743,1.053],[64.493,8.931],[1.547,8.029]]],reserve:8.77}
@@ -50,15 +51,22 @@ const hotel={plot:1073,id:'hotel-77',source:'8p',a:corner,b:turn,wall:[.725,.217
  clipped:[hedge(.389,5.84,1.205),hedge(18.522,24.139,2.102)],climbers:[[.095,5.839,1.129],[18.556,24.125,2.079]],
  beds:[[paving,[.387,1.035],[23.519,1.187],[21.379,8.592],[.224,7.167]]],reserve:8.697}
 const divider={plot:1073,id:'hotel-aparcamiento',source:'8p',a:turn,b:[-119.2,38.1],
- wall:[1.096,.152,'#f1e7d9','viejo'],top:[1.225,'tenis','#8a9592',2.495],noRim:true,
+ wall:[.649,.152,'#e1aa98'],top:[.822,'aspas',white,1.822],noRim:true,
+ piers:posts(.288,65.555,16,.213,1.573,'#c87c69','#e59c84'),
+ canvas:[[.18,13.153,6,'#90958e',1.546,0,'tenis','#949c99']],
  stiles:[3.745,'#90958e',.046],clipped:[hedge(2.435,57.816,.708,.228,.287)],
  parking:[[4.322,52.17,.77,4.123,19,-1.27]],
  beds:[[paving,[.493,.783],[64.852,.785],[64.464,6.746],[.392,6.858]]],reserve:5.211}
 const garden={plot:1073,id:'hotel-jardin',source:'8y',a:divider.b,b:[-91.3,37.1],
- wall:[.394,.166,cream],top:[1.188,'tenis',green],noRim:true,
- clipped:[hedge(.131,27.761,1.688)],trees:[[7.115,8.418,6.317,'orchard',.789],[15.413,4.808,6.254,'orchard',.711],
- [23.427,10.129,8.153,'pine',.78]],palms:[[9.508,4.215,7.249,.86],[15.117,9.347,10.024,.871],[20.856,8.066,8.487,.806]],
- beds:[['#719153',[4.773,1.133],[27.16,1.127],[26.958,17.977],[4.972,17.771]]],reserve:17.682}
+ wall:[.617,.166,'#cc856f'],top:[1.029,'aspas',white],noRim:true,
+ piers:posts(.13,27.817,7,.241,1.723,'#c57b69','#ec9876'),
+ clipped:[hedge(.131,27.761,1.315)],trees:[[7.115,8.418,6.317,'orchard',.789],[15.413,4.808,6.254,'orchard',.711],
+ [23.427,10.129,8.153,'pine',.78]],palms:[[9.508,6.659,7.249,.86],[15.117,9.347,10.024,.871],[20.856,8.066,8.487,.806],
+ [12.181,16.732,7.461,.866],[4.377,16.534,6.224,.815]],
+ specimens:[[9.43,9.563,3.816,'yuca',1.588],[3.336,11.418,4.101,'poda',1.616]],
+ umbrellas:[[16.026,13.185,2.553,1.527,white]],seats:[[14.954,12.129,1.49],[17.227,14.012,1.358]],
+ solids:[[15.986,16.066,13.143,13.228],[14.163,15.745,11.882,12.517],[16.498,17.955,13.756,14.399]],
+ beds:[['#719153',[4.773,5.501],[27.16,4.707],[26.958,17.977],[4.972,17.771]],['#b28b76',[13.446,10.982],[17.844,10.788],[18.225,15.394],[13.288,15.428]]],reserve:17.682}
 const elbow=[-116.2,17.1]
 const link=[court,elbow].map((a,j)=>({id:'saratoga-fondo-'+j,plot:1074,source:'8y',
  a,b:j?east.a:elbow,wall:[.303,.143,cream],top:[1.183,'tenis',green,2.513],

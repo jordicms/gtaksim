@@ -11,11 +11,23 @@ export function gardenStructures(row,{block,face,grade,at}){
  }
  // Diagonal markings within a private parking court. Follow terrain at
  // each end of the stripe. The manoeuvring aisle stays completely open.
- for(const [x,w,d,length,n,skew=0]of row.parking||[]){
+ for(const [x,w,d,length,n,skew=0,c='#f4f1de',chain]of row.parking||[]){
    const p=(u,v)=>at(u,grade(u,v)+.028,v)
    for(let j=0;j<=n;j++){
      const a=x+w*j/n,b=a+skew
-     face('#f4f1de',null,p(a-.048,d),p(a+.048,d),p(b+.048,d+length),p(b-.048,d+length))
+     face(c,null,p(a-.048,d),p(a+.048,d),p(b+.048,d+length),p(b-.048,d+length))
+     if(!chain)continue
+     const [rise,gaps,colour=iron]=chain
+     block(c,a,grade(a,d)+rise/2,d,.072,rise,.072)
+     if(j===n)continue
+     const end=a+w/n+skew,riseEnd=d+length
+     face(c,null,p(b,riseEnd-.045),p(end,riseEnd-.045),p(end,riseEnd+.045),p(b,riseEnd+.045))
+     if(gaps.includes(j))continue
+     const q=(i,add=0)=>{
+       const f=i/8,u=a+f*w/n
+       return at(u,grade(u,d)+rise-.084+add-1.153*f*(1-f),d)
+     }
+     for(let k=0;k<8;k++)face(colour,null,q(k),q(k+1),q(k+1,.023),q(k,.023))
    }
  }
  for(const [u,d,tilt,colour] of row.springs||[]){

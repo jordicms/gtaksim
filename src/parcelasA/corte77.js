@@ -12,7 +12,10 @@ const alignment=[-152.5,20.5]
 const paint={align:alignment,tone:cream,plain:true,ground:[],roofTone:'#b59d89',trim:cream}
 const fired={...paint,tone:brick,finish:'ladrillo',courses:[cream,0,.567,0]}
 const cantilever=(n,i)=>({align:alignment,whole:[n],cantilever:[H,i],continuation:true,enclosed:true,ground:[]})
-const rooms=(n,d,count=5)=>({...fired,dado:['#757975',2.165,'liston'],
+// Along the car park, full-height curtains, the glazed lobby under the
+// stairs and the two garden windows replace the assumed blind plinth.
+const rooms=(n,d,count=5)=>({...fired,dado:[cream,2.918],
+ ground:seq(n,i=>[(i+.5)/n,3.126,'vidrio',.339,2.611,'#fff0c8']),
  upper:seq(n,i=>slider((i+.511)/n,1.803,'nogal')),
  terraces:[slab(d,{count:n,edge:cream,lip:.295,height:1.034,parapet:[.684,peach,2],
   walls:[d+.064,peach,null,[1.544,1.1,.207,.142]],last:count})]})
@@ -31,20 +34,25 @@ const north=n=>({...paint,upper:seq(n,i=>short((i+.5)/n,i===n-1?1.653:2.983)),
  piers:seq(n,i=>(i+.04)/n),ledges:seq(5,i=>[.5,n===5?18.57:32.427,H*(i+1)+2.543,.165,.286,cream])})
 const hotel=[
  [11,0,'-146.3,29.6/-146.3,28.8/5','8aa',cantilever(7,3)],
- [12,0,'-119,29.9/-120.5,29.8/5','8y',{...paint,whole:[4],rest:fired}],
- [12,3,'-118.5,22.8/-119,29.9/5','8y',{...paint,upper:[[.424,1.177,'vidrio',1.119,2.064]],
-   strips:[[.765,3.015,brick,'ladrillo']],courses:[cream,0,.452,0]}],
+ [12,0,'-119,29.9/-120.5,29.8/5','8ax',cantilever(4,1)],
  [13,0,'-149.5,27.9/-149.6,29.4/5','8aa',cantilever(4,3)],
  [14,0,'-172.8,26.5/-172.3,18.3/6','8ab',end],
  [14,1,'-172.3,18.3/-171.1,18.4/6','8t',{...paint,numbers:[...'HOTEL'].map((k,i)=>[.573,17.716-1.153*i,k,.915,wine,null,-.081])}],
  [14,2,'-171.1,18.4/-171.1,19.3/6','8o',paint],
  [14,3,'-171.1,19.3/-152.5,20.5/6','8o',{...north(5),ground:[[.872,1.147,'nogal',.075,2.316]],pipes:[.051]}],
  [14,4,'-152.5,20.5/-120,22.7/6','8o',{...north(8),pipes:[.035,.788]}],
- [14,6,'-120.5,29.8/-127,29.4/6','8aa',fired],
+ [14,5,'-120,22.7/-120.5,29.8/6','8ax',{...rooms(2,1.502),machines:seq(5,j=>[.927,H*(j+1)+1.85,.405]),
+  ground:[[.267,2.397,'galeria',.279,2.537],[.75,2.582,'media',.279,2.537,'#ffecbd']],
+  valance:[.511,6.835,2.452,2.125,.406,16,'#4a8874','#589b8a'],
+  ledges:[[.5,7.091,18.971,1.158,1.443,cream,-.137]],
+  numbers:[[.171,19.316,'HOTEL',.469,ink,null,-1.472],[.664,19.302,'TRAMONTANA',.486,white,null,-1.478]]}],
+ [14,6,'-120.5,29.8/-127,29.4/6','8aa',{...fired,dado:[cream,2.851],ground:[[.294,2.586,'media',.377,2.566,'#f9d79c'],[.753,2.354,'galeria',.422,2.631]]}],
  [14,7,'-127,29.4/-142.9,28.4/6','8aa',{...rooms(4,1.486),machines:machines(4)}],
  [14,8,'-142.9,28.4/-146.1,28.2/6','8aa',{...rooms(1,1.411),machines:machines(1)}],
- [14,9,'-146.1,28.2/-149.5,27.9/6','8aa',{...fired,ledges:[[.485,3.133,18.984,2.491,.155,cream,-2.913]]}],
- [14,10,'-149.5,27.9/-172.8,26.5/6','8ac',{...rooms(6,1.453),machines:machines(6)}]
+ [14,9,'-146.1,28.2/-149.5,27.9/6','8aa',{...fired,ground:undefined,ledges:[[.485,3.133,18.984,2.491,.155,cream,-2.913]]}],
+ [14,10,'-149.5,27.9/-172.8,26.5/6','8ac',{...rooms(6,1.453),machines:machines(6),
+   ledges:[[.5,23.364,18.999,.986,.097,cream,-.395]],
+   numbers:[[.074,19.307,'HOTEL',.429,ink,null,-.12],[.222,19.31,'TRAMONTANA',.454,white,null,-.124]]}]
 ]
 
 const block={...paint,align:[-167.5,-1.4],tone:'#f6e8d1',dado:['#da9783',1.08],trim:white,roofTone:'#bd6f56'}

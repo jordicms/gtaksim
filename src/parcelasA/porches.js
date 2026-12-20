@@ -64,9 +64,14 @@ export function privateGround(map){
      continue
    }
    const profile=[]
-   for(const {t,w,d} of slots.reverse()){
+   for(const {t,w,d,posts} of slots.reverse()){
      const u=len*(1-t),l=u-w/2,r=u+w/2
      profile.push(point(l,0),point(l,d),point(r,d),point(r,0))
+     for(const [x,width,back=.04] of posts||[]){
+       const q=r-x*w,left=q-width/2,right=q+width/2
+       if(!arcades.has(id))arcades.set(id,[null])
+       arcades.get(id).push([point(left,back),point(right,back),point(right,back+width),point(left,back+width)])
+     }
    }
    replacements.get(id)[i]=profile
  }
@@ -84,7 +89,7 @@ export function privateGround(map){
    out[id]={...b,p:b.p.flatMap((p,i)=>faces[i]?[p,...faces[i]]:[p])}
  }
  for(const [id,piers]of arcades){
-   out[id]={p:piers[0]}
+   if(piers[0])out[id]={p:piers[0]}
    for(const p of piers.slice(1))out.push({p})
  }
  return out
