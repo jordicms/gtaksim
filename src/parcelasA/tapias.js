@@ -285,7 +285,7 @@ export function boundary(row,kit){
  localEdge(row,painter)
  if(row.umbrellas||row.trellises||row.crooks||row.carports||row.huts)gardenFrame(row,painter)
  if(row.numbers)plates(row,painter)
- if(row.hippedGate||row.hearth||row.shelters||row.spikes||row.slide||row.rusticHat)gardenStructures(row,painter)
+ if(row.seats||row.swing||row.springs||row.parking||row.hippedGate||row.hearth||row.shelters||row.spikes||row.slide||row.rusticHat)gardenStructures(row,painter)
  if(row.specimens||row.climbers)planting(row,painter)
  for(const [l,r,h,t,c,d=0,w=thickness] of row.bands||[]){
    const y=grade(l)+h

@@ -1,3 +1,4 @@
+import {terraceRun} from './balconadas.js'
 import {foldingGallery} from './curvas.js'
 import {corteksim} from './corteksim.js'
 import {gardenPorch} from './esquinero.js'
@@ -158,6 +159,7 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  if(far&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
  if(finish&&!f.loggias)repeat(tone,0,ground?0:level,.013,length,height-(ground?0:level),finish,3,Math.max(1,levels-(ground?0:1)))
+ if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
  if(f.dado){
    const [c,y,name]=f.dado

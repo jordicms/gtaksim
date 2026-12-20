@@ -1,6 +1,55 @@
 // Free-standing structures behind the boundary. All dimensions in the
 // local frame of that wall, with a level datum between the corner posts.
 export function gardenStructures(row,{block,face,grade,at}){
+ const iron='#585554'
+ for(const [u,d,w] of row.seats||[]){
+   const y=grade(u,d)
+   for(const s of [-1,1])block(iron,u+w*.36*s,y+.177,d,.063,.723,.412)
+   for(const z of [-.16,0,.16])block('#ac6b45',u,y+.534,d+z,w,.056,.139)
+   for(const rise of [.698,.868])block('#b7744d',u,y+rise,d+.236,w,.132,.047)
+   for(const s of [-1,1])block(iron,u+w*.36*s,y+.708,d+.212,.044,.391,.052,true)
+ }
+ // Diagonal markings within a private parking court. Follow terrain at
+ // each end of the stripe. The manoeuvring aisle stays completely open.
+ for(const [x,w,d,length,n,skew=0]of row.parking||[]){
+   const p=(u,v)=>at(u,grade(u,v)+.028,v)
+   for(let j=0;j<=n;j++){
+     const a=x+w*j/n,b=a+skew
+     face('#f4f1de',null,p(a-.048,d),p(a+.048,d),p(b+.048,d+length),p(b-.048,d+length))
+   }
+ }
+ for(const [u,d,tilt,colour] of row.springs||[]){
+   const y=grade(u,d)
+   block(iron,u,y+.123,d,.133,.573,.138)
+   for(let i=0;i<5;i++)block('#e7c253',u,y+.083+i*.06,d,.178,.028,.185,true,tilt)
+   block('#4b6578',u,y+.418,d,.492,.069,.358)
+   for(const s of [-1,1]){
+     const z=d+s*.148
+     block(colour,u+.032,y+.397,z,.823,.183,.047,false,tilt)
+     block(colour,u+.279,y+.569,z,.164,.437,.052,false,-.124)
+     block(colour,u+.344,y+.756,z,.336,.199,.058,false,-.16)
+     block('#313134',u+.362,y+.785,z,.04,.045,.072,true)
+     block(colour,u-.283,y+.488,z,.238,.243,.047,false,.372)
+   }
+   for(const [x,z]of [[.226,.558],[.191,.247]])block(iron,u+x,y+z,d,.036,.038,.516)
+ }
+ if(row.swing){
+   const [u,d,w,h,foot]=row.swing,y=grade(u,d),oak='#857554'
+   block(iron,u,y+h,d,w+.099,.109,.106)
+   for(const side of [-1,1]){
+     const x=u+side*w*.5
+     block('#ddb355',x,y+h-.083,d,.13,.265,.356)
+     for(const s of [-1,1]){
+       const end=y+h-.096,lo=grade(x,d+s*foot)-.391
+       const corners=(k,b)=>[at(x-.051,b,d+k-.053),at(x+.051,b,d+k-.053),
+         at(x+.051,b,d+k+.053),at(x-.051,b,d+k+.053)]
+       const high=corners(s*.103,end),low=corners(s*foot,lo)
+       for(let j=0;j<4;j++)face(oak,null,low[j],low[(j+1)%4],high[(j+1)%4],high[j])
+       block(iron,u+w*.25*side+s*.263,y+(h+.481)/2,d,.018,h-.482,.018,true)
+     }
+     block(iron,u+w*.25*side,y+.462,d,.618,.061,.266)
+   }
+ }
  if(row.hippedGate){
    const [u,width,h,depth,rise]=row.hippedGate
    const y=grade(u)+h,e='#eedfcd',clay='#b8654a',rim='#c68256'

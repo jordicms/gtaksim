@@ -458,6 +458,9 @@ export function makeTiles(){
        line('#545990',2,[39,251],[48,246],[62,245],[72,251])
        line('#3a4583',3,[43,248],[49,244],[57,245],[63,248])
        for(let j=0;j<20;j++)rect('#303677',6+j*5,221,2,2)
+       // Four black-and-white repeats between the plaque and the alarm.
+       rect('#fffdf3',113,216,51,43)
+       for(let j=0;j<4;j++)rect('#303136',117+j*10,216,5,43)
        rect(white,165,184,91,72);rect('#94352e',166,187,89,19)
        c.fillStyle=white;c.font='bold 14px Arial';c.fillText('ALARMA',210,197,72)
        for(let j=0;j<5;j++)rect('#313435',177,212+j*7,57-j*5,3)

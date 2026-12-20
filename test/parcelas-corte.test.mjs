@@ -8,6 +8,11 @@ import {keepLine,lotPlan} from '../src/parcelasA/parcelas.js'
 import {xy as p,origin,deck,piers} from '../src/parcelasA/plataforma.js'
 import {parkingPlan} from '../src/parcelasA/chapa.js'
 import {surveyedFaces,validCorte} from '../src/parcelasA/alzados.js'
+import {trips} from '../src/trips.js'
+import {shopPin} from '../src/shopRoutes.js'
+import {poolIndex} from '../src/pools.js'
+import {Surface} from '../src/art.js'
+import {boundary} from '../src/parcelasA/tapias.js'
 import {walk,lineSafe} from '../scripts/parcelas-a/pie.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map),lots=lotPlan(map)
@@ -75,5 +80,41 @@ test('el coche sigue la cota de la rampa al entrar y al salir marcha atrás',()=
    }
    if(dir===1)assert.ok(y(0)-y(d)>1.65)
    s.speed=0
+ }
+})
+
+test('Capri · GPS hasta la farmacia por el paso abierto de Torre Sant Vicent y vuelta por la misma puerta',()=>{
+ const t=trips.find(t=>t.id==='local-farmacia-saura'),pin=shopPin(s,t)
+ assert.deepEqual(t.shop.wall.slice(0,2),[110,4])
+ assert.ok(pin.metres<26&&pin.p[1]>-63&&Math.abs(pin.p[0]+196)<1)
+ round('farmacia',[...pin.trail,[-189.946,-77.429],[-191.335,-76.213]],.338)
+ const pool=poolIndex(map),route=[t.walk,[-185.241,-77.241],[-185.288,-75.218],[-184.905,-74.271],[-185.198,-71.878],[-185.189,-68.322]]
+ for(let j=1;j<route.length;j++){
+   const a=route[j-1],b=route[j]
+   for(let i=0;i<=40;i++)assert.ok(!pool(...a.map((x,k)=>x+(b[k]-x)*i/40),.318))
+ }
+ round('borde de la piscina pequeña',route,.334)
+ const fore=lots.rows.find(t=>t.id==='capri-torre'),end=lots.rows.find(t=>t.id==='capri-corte')
+ for(const wall of [fore,end])for(const {u,w,leaf,recess=0} of wall.entries){
+   round('umbral '+u,[wall.point(u,-2.116),wall.point(u,-.511),wall.point(u,leaf?recess-.413:2.266)])
+   assert.equal(s.walkable(wall.point(u,recess)),!leaf)
+   if(!leaf)assert.ok(s.walkable(wall.point(u,0),w*.452))
+ }
+ round('juegos',[fore.point(6.013,1.832),fore.point(6.013,6.237),fore.point(6.035,8.489),[-278.141,-85.769],[-277.187,-91.727],[-277.181,-94.203]])
+ round('las galerías',[[-276.085,-77.047],[-253.183,-75.981],[-226.946,-74.643],[-214.545,-73.989],[-198.191,-73.669]])
+ round('portillo del 60',[end.point(16.391,.584),[-187.913,-81.455],[-190.848,-82.221]])
+ round('entre filas del aparcamiento',[[-202.533,-91.827],[-224.592,-92.665],[-254.412,-94.271],[-266.418,-94.667]],1.11)
+ for(let i=467;i<=472;i++)assert.deepEqual(keepLine(lots.cut,data.borders[i][1],0),[])
+})
+
+test('cierres de Capri · lamas y rombos sin coordenadas degeneradas',()=>{
+ const check=(...args)=>{for(const n of args)if(typeof n==='number')assert.ok(Number.isFinite(n))}
+ const batch={add:check,block:check}
+ for(const row of lots.rows.filter(t=>t.plot===1095)){
+   const tiles=new Surface(),stone=new Surface(),garden=new Surface()
+   boundary(row,{b:batch,trim:batch,forest:batch,foliage:batch,props:batch,height:h,tiles,stone,garden})
+   for(const g of [stone,tiles,garden]){
+     assert.ok(g.p.every(Number.isFinite)&&g.uv.every(Number.isFinite),row.id)
+   }
  }
 })

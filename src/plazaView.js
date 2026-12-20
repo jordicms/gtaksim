@@ -1,5 +1,6 @@
 import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
+import {pharmacyCorner} from './parcelasA/rotuloCapri.js'
 import {supermarketView} from './parcelasA/rotulos.js'
 import {approachClinic} from './parcelasA/clinica.js'
 import {plazaSites as sites} from './plaza.js'
@@ -9,7 +10,7 @@ import {terraceTable} from './beachBusinessView.js'
 
 const brick='#b8603c',clay='#b54530',red='#cb4526',buff='#f2d5a5',sea='#417584'
 const blue='#244c8a',slate='#6d7476',pale='#ced3cb',sugar='#f8eed9',dusk='#514a47'
-const jade='#74a17e',pine='#175037',plum='#754884',ochre='#b08c4e',straw='#ccad71'
+const pine='#175037',plum='#754884',ochre='#b08c4e',straw='#ccad71'
 const half=Math.PI*.5
 
 // Handrails are continuous, with differently folded sunshades in each bay.
@@ -45,8 +46,6 @@ function front(view,p,{x=0,z=0,width=12,bays=4,step=3.14,start=3.32,levels=5,
        const span=depth+.27
        const a=Math.atan2(len,span),t=span/Math.cos(a),top=step-.226
        b(cloth,v,z+.2+span*.5,y+top-len*.5,pitch-.174,.065,t,0,a)
-       if(cloth===jade)for(let k=-6;k<=6;k++)
-         b('#f9efdd',v+k*pitch/14,z+.2+span*.5,y+top-len*.5+.013,pitch*.034,.088,t,0,a)
        b(cloth,v,z+.2+span,y+top-len-.099,pitch-.158,.239,.04)
        for(const k of [-1,1])b(white,v+k*(pitch*.5-.129),z+.2+span*.5,y+top-len*.5-.034,.035,.057,t+.079,0,a)
      }else b(cloth,v,z+.34,y+step-.222,pitch-.194,.134,.173)
@@ -100,7 +99,6 @@ function lamp(view,p,x,z,h){
 }
 function dwellings(view){
  front(view,sites.tramontana,{width:14.821,bays:5,levels:6,step:3.164,start:3.512,wall:buff,slab:'#e4c594',cloth:'#e1562f',depth:1.482})
- front(view,sites.farmacia,{width:59.983,x:-26.01,bays:13,levels:4,start:3.283,step:3.143,slab:jade,wall:ivory,cloth:jade,alternate:6,depth:1.176})
  front(view,sites.geminis,twinFacade)
  const india=kit(view,sites.india)
  const side=india.q(-4.699,-20.4,-half)
@@ -162,18 +160,7 @@ function santVicent(view){
    sign('Centro Veterinario',6.062,11.259,3.345,3.478,.714,white,plum)
  }
  supermarketView(view,sites.consum)
- {
-   const p=sites.farmacia,{floor,b,sign}=kit(view,p)
-   floor('#cda383',1.514,5.763,4.709,11.656,.048,'#d7ad90')
-   floor('#67864c',5.565,3.63,2.963,7.279,.044)
-   for(let j=0;j<11;j++)floor('#e5d5ba',1.635,.531+j,4.617,.096,.06)
-   const end=kit(view,kit(view,p).q(4.391,-3.347,half))
-   end.b(white,0,0,1.451,6.75,3.074,.167)
-   end.sign('FARMACIA',-.33,.125,2.479,4.565,.553,pine,white)
-   mirror(view,end.p,.93,.103,1.219,2.151,2.15,2)
-   b(pine,3.476,.436,2.272,.314,.161,.967)
-   sign('8',3.478,.928,2.262,.353,.408,pine,ivory)
- }
+ pharmacyCorner(view)
  {
    const p=sites.sol,{floor,b,sign}=kit(view,p)
    floor('#c6a988',.014,2.619,23.179,5.503,.065,'#d3b392')

@@ -1,6 +1,7 @@
 import {offset,footprint,maresFront} from './ratlla.js'
 import {senillarCourt,senillarStalls} from './arcades.js'
 import {buildingIndex} from './geo.js'
+import {pharmacyGarden,pharmacySite} from './parcelasA/farmacia.js'
 import {clinicSite} from './parcelasA/clinica.js'
 import {gardenPlan} from './gardenPlan.js'
 
@@ -13,7 +14,7 @@ const lowerFront=id=>{
 // the pavement. Door records store width and the pedestrian approach.
 export const plazaSites={
  audire:[-42.4,-89.25,1.4893443],
- farmacia:[-196.14,-74.61,6.2336391],
+ farmacia:pharmacySite,
  veterinario:clinicSite,
  inmobiliaria:[-42.95,-81.65,1.507053],
  playa:[-39.9,-61.3,6.2261045],
@@ -40,7 +41,7 @@ export const plazaSites={
 }
 export const plazaDoors={
  'audire':['audire',4.94,0.61,4.817],
- 'farmacia-saura':['farmacia',8.5,1.255,8.713],
+ 'farmacia-saura':['farmacia',5.1,2.107,5.326],
  'centro-veterinario-maria-pardo':['veterinario',8.91,-0.44,11.86],
  'b-v':['inmobiliaria',4.71,-0.729,5.984],
  'giulianis-beach':['playa',7.01,1.31,7.782],
@@ -95,15 +96,7 @@ export function plazaPlan(map,obstacles,surf,height){
    element('gate',3.261,4.083,3.443,.147,1.061)
    for(const x of [-6.746,-3.578,3.53])element('pier',x,3.53,.168,.168,2.762)
  }
- {
-   const {area,palm,element,hedge}=focus('farmacia')
-   area(-6.226,5.2,28.391,12.803)
-   element('pharmacy',5.188,6.559,.21,.21,4.065)
-   for(const [x,z,w] of [[-9.418,1.78,13.858],[-8.212,9.074,13.53],[5.998,3.62,1.05]])
-     hedge(x,z,w,.687,.814)
-   for(const x of [-1.337,4.91])element('oleander',x,1.666,1.045,.81,.865)
-   palm(-13.597,10.749,10.721)
- }
+ pharmacyGarden(focus('farmacia'))
  {
    const {area,element}=focus('veterinario')
    area(1.52,6,14,13.4)

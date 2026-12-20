@@ -65,14 +65,14 @@ export function plazaElevation(id,tools){
  }else if(id==='farmacia-saura'){
    wall(white)
    r('#b7c8b3',0,232,512,24)
-   pane(22,76,237,147,pale,2)
-   stock(32,95,217,114,[sea,white,lime,'#5aada1',white])
-   doors(279,67,177,188,white)
-   r('#40945f',284,162,165,11)
+   pane(262,76,226,147,pale,2)
+   stock(272,95,205,114,[sea,white,lime,'#5aada1',white])
+   doors(32,67,207,188,white)
+   r('#40945f',37,162,195,11)
    beam(13,9,487,53,pine)
    bright('FARMACIA',237,36,391,45,white,'Georgia')
    r(white,451,29,39,13);r(white,464,16,13,39)
-   write('EL TORREÓN',139,86,180,13,white)
+   write('EL TORREÓN',373,86,180,13,white)
    lamp(477,121)
  }else if(id==='centro-veterinario-maria-pardo'){
    wall('#92908f')
@@ -344,10 +344,10 @@ export function plazaTrim({id},b,depth){
    if(id==='b-v')sill(white,338,234,303,.232)
    else sill(pale,89,222,159,.262)
  }else if(id==='farmacia-saura'){
-   post(white,[16,267,459],68,6)
+   post(white,[26,246,493],68,6)
    sill(pine,256,61,491,.187,4)
-   sill(pale,140,225,249,.249)
-   for(const u of [352,382])b(slate,u,155,.181,5,46,.086)
+   sill(pale,375,225,233,.249)
+   for(const u of [121,151])b(slate,u,155,.181,5,46,.086)
  }else if(id==='centro-veterinario-maria-pardo'){
    post('#efe2c9',[55,135],36,12)
    post(iron,[227,287],86,4)

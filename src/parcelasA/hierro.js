@@ -11,6 +11,17 @@ export function ironwork(gate,{at,grade,face,block}){
  }
  const flat=(x,r,y,z,tint,t=.026)=>face(tint,null,p(x,y,t),p(r,y,t),p(r,z,t),p(x,z,t))
  const crown=i=>h+bow*4*i*(1-i)
+ if(iron==='diamantes'){
+   const n=Math.max(1,Math.round(w/.153))
+   for(let j=1;j<n;j++)bar(w*j/n,.076,w*j/n,h-.045,.019,.016)
+   for(const z of [.076,h-.053])bar(0,z,w,z,.039,.037)
+   for(let j=0;j<2;j++){
+     const x=w*(.25+j*.5)
+     for(const side of [-1,1])for(const z of [.129,h-.109])
+       bar(x+side*(w*.25-.082),h*.5,x,z,.038,.046)
+   }
+   return
+ }
  if(iron==='filigrana'){
    for(let j=1;j<8;j++){
      const x=w*j/8
@@ -239,7 +250,7 @@ export function ironwork(gate,{at,grade,face,block}){
        }
      }
    }
-   if(!grate&&!curled){
+   if(!grate&&!curled&&bow>0){
      bar(w*.5,h,w*.5,h+bow,.024,.044)
      circle(w*.5,h+bow/2,.143,bow*.461,.016)
      for(const side of [-1,1]){

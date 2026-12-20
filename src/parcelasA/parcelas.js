@@ -14,6 +14,12 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
+ ['b',467,0,'-179.7,-92.4/-180.2,-88.1',0,1,'6bg'],
+ ['b',468,0,'-180.2,-88.1/-180.8,-83.7',0,1,'6bg'],
+ ['b',469,0,'-180.8,-83.7/-181.3,-79.3',0,1,'6bg'],
+ ['b',470,0,'-181.3,-79.3/-181.9,-74.9',0,1,'6bg'],
+ ['b',471,0,'-181.9,-74.9/-182.4,-70.6',0,1,'6bg'],
+ ['b',472,0,'-182.4,-70.6/-183,-66.2',0,1,'6bg'],
  ['b',583,0,'-205.9,-166.1/-206.5,-161.3',0,1,'6ai'],
  ['b',584,0,'-206.5,-161.3/-207.2,-156.5',0,1,'6ai'],
  ['b',585,0,'-207.2,-156.5/-207.8,-151.7',0,1,'6ai'],
