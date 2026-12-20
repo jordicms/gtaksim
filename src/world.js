@@ -1,3 +1,4 @@
+import {localBulbs} from './localLights.js'
 import {signCache} from './signCache.js'
 import {sceneSigns} from './art.js'
 import {tideSections} from './strand.js'
@@ -505,10 +506,11 @@ export function buildWorld(scene,map,height,props,options={}){
     bulbs.setMatrixAt(i,new T.Matrix4().makeScale(...shape).setPosition(...v))
   })
   scene.add(bulbs)
+  const updateBulbs=options.small?localBulbs(bulbs,lights):null
   flat.flush(scene)
   promenade.flush();batch.flush()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
-  return {signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
+  return {updateBulbs,signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

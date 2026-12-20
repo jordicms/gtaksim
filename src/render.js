@@ -150,6 +150,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if((s.underpass||s.bridge?.under(s.foot||s))&&!s.flight)mode=3
    const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
+   world.updateBulbs?.(p[0],p[1],highFlight?1250:range)
    world.signs?.update(...p,highFlight?0:range)
    if(!highFlight)world.localShops.update(...p)
    world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground)

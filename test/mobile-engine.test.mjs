@@ -171,3 +171,19 @@ test('La ruta directa de detalle conserva matrices, colores, orden y partición 
    assert.deepEqual(actual.instanceColor.array,m.instanceColor.array)
  }
 })
+
+import {localBulbs} from '../src/localLights.js'
+import {InstancedMesh,Matrix4} from 'three'
+test('Las luces se reagrupan sin cambiar las transformaciones y vuelven con el jugador',()=>{
+ const p=[[-400,1,0],[1,2,-1],[415,2,50],[800,5,-21]]
+ const mesh=new InstancedMesh(box,undefined,p.length)
+ p.forEach((v,i)=>mesh.setMatrixAt(i,new Matrix4().makeScale(.1,.2,.3).setPosition(...v)))
+ const all=mesh.instanceMatrix.array.slice(),update=localBulbs(mesh,p)
+ for(const i of [1,3,0,2,1]){
+   update(p[i][0],p[i][2],260)
+   assert.equal(mesh.count,1)
+   assert.deepEqual(mesh.instanceMatrix.array.slice(0,16),all.slice(16*i,16*i+16))
+ }
+ update(0,0,1250)
+ assert.equal(mesh.count,4)
+})
