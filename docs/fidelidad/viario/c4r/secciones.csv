@@ -1,0 +1,19 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23958841,"Carrer del Doctor Jorge Comín",no,208,6.1,6.6,1.56–3.60,1.95,b1-eje,—,"izq 25–62 m · 2.04 m; izq 92–184 m · 2.04 m",2,9,1,19,10
+23958845,"Carrer de la Font de la Parreta",sí,51,3.8,4.4,2.40–6.60,4.40–6.60,b1,C2,"izq 19–47 m · 2.2 m; der 19–47 m · 2.2 m",1,1,0,8,4
+23995945,"Carrer del Doctor Jorge Comín",sí,337,4.4,4.4,2.20–4.20,2.20–4.40,b1,—,"der 10–78 m · 2.2 m; der 100–319 m · 2.2 m; izq 23–84 m · 2 m; izq 100–321 m · 2 m",1,5,0,95,39
+24030582,"Carrer del Conde Bau",sí,150,4.4,4.4,1.20–4.40,2.20–4.40,b1,—,"izq 16–139 m · 2.2 m · sin pintar; der 86–139 m · 2.2 m · sin pintar",1,1,0,30,17
+24031081,"Carrer de Colòmbia",sí,207,4.4,4.4,0.60–2.80,3.30–5.30,b1,—,"der 13–193 m · 2 m",0,3,0,30,14
+24034513,"Passeig Marítim de Pilar Coloma",no,33,6.92,4.4,0,0,b1-ras,—,"",1,4,0,0,0
+37524043,"Carrer de la Font de la Bartola",sí,58,3.8,4.4,4.40–6.60,4.40–6.60,b1,C2,"izq 4–36 m · 2.2 m; der 4–36 m · 2.2 m",1,1,0,10,6
+46261227,"Passeig Marítim de Pilar Coloma",no,46,6.56,4.4,0,0,b1-ras,—,"",0,1,0,0,0
+71810115,"Carrer del Doctor Jorge Comín",sí,19,5.04,4.4,0,0,b1,—,"",0,5,0,0,0
+71810116,"Carrer del Doctor Jorge Comín",sí,157,4.4,4.4,3.20–6.60,4.30,b1,—,"izq 27–136 m · 2.2 m",2,4,0,18,9
+71810133,"Carrer del Doctor Jorge Comín",sí,16,3.32,4.4,0,0,b1,—,"",0,5,0,0,0
+169409381,"Carrer de la Corte",sí,28,3.19,4.4,1.50,1.91–3.77,b1,A+B5+B4+C1+C2,"",1,3,0,0,0
+343272066,"Gran Avinguda Jaume I",no,81,6.6,6.6,1.77–4.60,2.00–4.20,b1-eje,—,"izq 14–52 m · 2.23 m; der 14–76 m · 2.2 m",0,3,1,15,5
+467794300,"Gran Avinguda Jaume I",no,52,9.9,9.899999999999999,2.07–2.37,1.95–2.55,b1-eje,—,"",0,5,3,0,0
+467794307,"Gran Avinguda Jaume I",no,47,9.9,9.899999999999999,2.37,2.55,b1,C2,"",1,3,0,0,0
+469742615,"Carrer del Doctor Jorge Comín",sí,44,6.6,6.6,2.20,2.20,b1,—,"",1,4,0,0,0
+470381886,"Carrer de Colòmbia",sí,150,3.23,4.4,1.49,1.10–3.10,b1,—,"der 14–23 m · 2 m · sin pintar; der 44–65 m · 2 m · sin pintar; der 76–87 m · 2 m · sin pintar; der 93–105 m · 2 m · sin pintar",1,4,6,4,1
+515062903,"Carrer del Doctor Jorge Comín",sí,17,3.44,4.4,0,0,b1,—,"",0,5,0,0,0

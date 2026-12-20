@@ -1,0 +1,131 @@
+{
+ "vistas": [
+  [
+   "barcelona-comin",
+   "-4,-5",
+   "23958841",
+   -668,
+   -777.6,
+   319.6,
+   8.933
+  ],
+  [
+   "barcelona-centro",
+   "-4,-5",
+   "470381888",
+   -714,
+   -760,
+   84.5,
+   9.649
+  ],
+  [
+   "reserva",
+   "-1,-5",
+   "24034513",
+   -92,
+   -749,
+   93.7,
+   2.482
+  ],
+  [
+   "plazas-mar",
+   "-1,-5",
+   "46261227",
+   -71,
+   -772,
+   55.3,
+   2.297
+  ],
+  [
+   "cierre",
+   "-1,-5",
+   "46261227",
+   -68,
+   -798,
+   54.7,
+   2.311
+  ],
+  [
+   "corte-sur",
+   "-1,-5",
+   "37853194",
+   -91,
+   -746,
+   169.3,
+   2.473
+  ],
+  [
+   "calle-sirera",
+   "-2,-5",
+   "983051741",
+   -260,
+   -890,
+   129.2,
+   3.985
+  ]
+ ],
+ "medianas": [
+  [
+   "Alta",
+   "antes",
+   281,
+   992905,
+   146.34,
+   16.7,
+   16.7,
+   7
+  ],
+  [
+   "Alta",
+   "despues",
+   281,
+   993463,
+   146.39,
+   16.7,
+   16.8,
+   7
+  ],
+  [
+   "Eco",
+   "antes",
+   167,
+   596434,
+   132.14,
+   16.7,
+   16.7,
+   7
+  ],
+  [
+   "Eco",
+   "despues",
+   167,
+   596992,
+   132.19,
+   16.7,
+   16.7,
+   7
+  ]
+ ],
+ "muestras": [
+  {
+   "cpu": "Apple M4",
+   "chrome": "159.0.8154.108",
+   "date": "2026-12-20T09:47:29.724Z",
+   "sha256": "99764f56c64f05c42894e3bb42d7643b17ea78e135118fae03ad950268a16f6f",
+   "render": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+   ]
+  },
+  {
+   "cpu": "Apple M4",
+   "chrome": "159.0.8154.108",
+   "date": "2026-12-20T10:03:38.623Z",
+   "sha256": "5c04a3310fcc9ad98dbc12dc6fbb0b4520bd410a6d2c8a4458dafaef4ab88740",
+   "render": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+   ]
+  }
+ ]
+}
