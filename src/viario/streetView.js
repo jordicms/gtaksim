@@ -124,7 +124,16 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    }else if(kind==='sign'){
      post(steel,2.29,.049)
      const d=detail==='access'?.8:.74
-     face(p,a,y+2.35,d,d,detail==='stopNoLeft'?'stop':detail)
+     const salida=detail==='exit80'||detail==='exit60'||detail==='exit40'
+     const cara=detail==='stopNoLeft'?'stop':detail==='turnLeft'?'left':detail
+     if(salida){
+       face(p,a,y+2.35,.95,.95,'limit'+detail.slice(-2))
+       face(p,a,y+1.66,.86,.46,'exitPanel')
+       if(detail==='exit40'){
+         post(steel,3.2,.044)
+         face(p,a,y+3.12,1.05,1.05,'rightBend')
+       }
+     }else face(p,a,y+2.35,d,d,cara)
      if(detail==='left'||detail==='stopNoLeft'){
        post(steel,3.07,.044)
        face(p,a,y+3.09,d,d,detail==='left'?'stop':'noLeft')

@@ -71,6 +71,11 @@ export function enlace({height,strip,paint,asphalt,batch,viario,plants}){
    }
  }
  for(const p of [portal,acceso,recinto,sur,frente,circulo,cuneta,arcen])banda(p)
+ // V22 y V73. El asfalto de la divergencia prolonga todo el
+ // tablero hasta el primer tramo ya paralelo de la vía de salida.
+ const via=r(170245647),ramal=r(1536899606)
+ banda([[...nacional.at(nacional.l/2,4.76),...nacional.at(nacional.l/2,7.46)],
+   [...via.at(8.16,4.68),...ramal.at(0,3.26)]])
  for(const id of ovalo){
    const o=r(id),t=[]
    for(let i=0;i<o.p.length;i++)t.push([...centro,...o.p[i]])
@@ -120,7 +125,7 @@ export function enlace({height,strip,paint,asphalt,batch,viario,plants}){
  cuna([-1020.79,633.37],[-1021.57,615.26],[-1016.55,611.11])
  cuna([-1023.16,584.42],[-1020.63,590.47],[-1024.12,591.59])
  cuna([-1049.31,557.39],[-1039.42,552.37],[-1037.46,557.52])
- cuna([-1128.71,694.32],[-1129.61,715.5],[-1122.84,715.5],2.65)
+ cuna([-1125.99,701.84],[-1130.34,716.55],[-1121.14,716.55],1.28)
  cuna([-1175.29,522.22],[-1169.51,544.42],[-1159.77,546.66],1.85)
  cuna([-1189.78,636.83],[-1184.52,633.41],[-1188.41,631.69],1.09)
  // Ceda, triángulo hueco y raya gruesa de la aproximación.
@@ -199,13 +204,22 @@ export function defensas(viario){
    }
    for(let j=0;j<n;j++)tramo(at(j),at(j+1))
  }
+ // El ramal se desplaza a la derecha desde el extremo del pretil.
+ const salida=r(1536899606)
+ const fin=nacional.at(nacional.l/2,7.33)
+ const inicio=salida.at(salida.chain(642.7),salida.w/2+.43)
+ for(let i=0;i<3;i++){
+   const punto=j=>fin.map((v,n)=>v+(inicio[n]-v)*j/3)
+   tramo(punto(i),punto(i+1))
+ }
  // V20–31. La barrera de seguridad se corta en los portillos.
  // Sobre los dos niveles la barrera se dibuja junto al tablero.
  for(const [id,k,x,z,extra] of [
    [23918629,1,474.2,520.8,.22],[23918629,1,546.11,594.85,.29],
    [263078645,1,650.78,703.19,.44],
    [23912721,1,-1087,-1166.52,.46],[24030353,1,577.2,504.58,.13],
-   [214434078,1,555.31,604.38,.05],[170245647,-1,635,712.73,.19]
+   [214434078,1,555.31,604.38,.05],[170245647,-1,635,712.73,.19],
+   [1536899606,1,642.7,687.98,.43]
  ]){
    const o=r(id),u=o.chain(x),v=o.chain(z),n=Math.ceil(Math.abs(v-u)/3.27)
    for(let i=0;i<n;i++){

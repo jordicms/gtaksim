@@ -5,7 +5,7 @@ const salida=[-1147.4,642.3]
 const desvia=(p,i)=>p.slice(i,i+12).some(t=>dist(t,salida)<.1)
 const cunya=(r,s)=>r.id===214434078?clamp((s-7)/40,0,1):1
 const central=(r,s)=>r.id===puente?-.13-.49*s/r.length:
- r.id===170245647?-.62+1.12*clamp(s/17,0,1):r.id===214434078?.14-.27*s/r.length:0
+ r.id===170245647?-.62+.29*clamp(s/92,0,1):r.id===214434078?.14-.27*s/r.length:0
 
 // Distancias desde el eje cartográfico. La vía de salida sobre la
 // variante no es un carril de circulación libre hasta Castelló.

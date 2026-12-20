@@ -37,6 +37,17 @@ export function dibuja(view){
    if(id===214434078){
      marca(a,s=>carrilN(a,s,true,true)+1.78,.139)
      marca(a,s=>e(s)+3.5,.28,1.75,3.26,41.08)
+   }else if(id===170245647){
+     // La línea gruesa separa la salida del carril de paso y continúa
+     // hasta el extremo de D1. La cuña se abre unos 70 m tras el tablero.
+     marca(a,s=>e(s)+3.56,.288,1.75,3.26,0,6.54)
+     marca(a,s=>e(s)+3.56,.226,0,2.1,6.54)
+     marca(a,s=>e(s)+7,.133,0,2.1,.01,36.64)
+     marca(a,s=>e(s)+7,.205,1.37,2.56,36.64,70.95)
+     const n=11.94
+     flecha(a.at(n,e(n)+1.78),a.angle(n),0,1.2)
+     flecha(a.at(n,e(n)+5.24),a.angle(n),1,1.16)
+     flecha(a.at(n,e(n)-1.78),a.angle(n)+Math.PI,0,1.19)
    }else marca(a,s=>e(s)+3.58,.143)
  }
  for(const id of [24277651,descenso,desert,586081318,23918629,170245642,170245643,586083763]){

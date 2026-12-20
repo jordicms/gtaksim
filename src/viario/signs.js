@@ -7,6 +7,10 @@ const faces=['cross','stop','access','closed','bus','parking','slow','end','roun
 const white='#fffdf1',red='#c72327',blue='#14569a'
 const small=['limit30','limit50','noParking','noPassing','limit80']
 const iconSize=256/small.length
+// Cuatro recuadros en el antiguo dorso del aviso ciclista.
+// El dorso ya existe invertido en el ceda. Se conserva la resolución
+// de las demás señales y se utiliza la misma textura de 1024 px.
+const branch=['limit60','limit40','rightBend','exitPanel']
 function drawSigns(c){
  function disk(r,ink){
    c.fillStyle=ink;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill()
@@ -36,7 +40,24 @@ function drawSigns(c){
      c.scale(.25,.25)
    }else c.translate(i%4*256+128,Math.floor(i/4)*256+128)
    const f=faces[i]
-   if(rev>=6){
+   if(rev===5){
+     for(const [j,kind] of branch.entries()){
+       c.save()
+       c.translate(j%2?64:-64,j<2?-64:64);c.scale(.5,.5)
+       if(kind==='rightBend'){
+         polygon(3,120,red,-Math.PI/2);polygon(3,86,white,-Math.PI/2)
+         c.lineWidth=19;c.strokeStyle='#20272b'
+         c.beginPath();c.moveTo(-21,32);c.quadraticCurveTo(-21,-21,23,-21);c.stroke()
+       }else if(kind==='exitPanel'){
+         rect(-120,-112,240,224,white)
+         c.rotate(Math.PI/4);rect(-12,-34,24,112,'#19252b')
+         polygon(3,54,'#19252b',-Math.PI/2)
+       }else{
+         disk(120,red);disk(96,white);caption(kind.slice(-2),107,6,'#1d282c')
+       }
+       c.restore()
+     }
+   }else if(rev>=6){
      disk(120,red)
      const tipo=small[rev-6]
      disk(96,tipo==='noParking'?blue:white)
@@ -51,19 +72,17 @@ function drawSigns(c){
          rect(44*k-16,-23,32,12,white)
        }
      }else caption(tipo.slice(-2),107,6,'#1d282c')
-   }else if(rev===4||rev===5){
-     polygon(3,120,rev===5?'#a6aeaf':red,-Math.PI/2)
-     if(rev===4){
-       polygon(3,86,white,-Math.PI/2)
-       c.strokeStyle='#222b2e'
-       c.lineWidth=5
-       for(const x of [-27,27]){
-         c.beginPath();c.arc(x,18,14,0,Math.PI*2);c.stroke()
-       }
-       c.beginPath()
-       for(const [x,y] of [[-27,18],[-13,-8],[17,-8],[1,18],[-27,18],[1,18],[-17,-15],[-23,-15]])c.lineTo(x,y)
-       c.moveTo(27,18);c.lineTo(13,-19);c.lineTo(23,-19);c.stroke()
+   }else if(rev===4){
+     polygon(3,120,red,-Math.PI/2)
+     polygon(3,86,white,-Math.PI/2)
+     c.strokeStyle='#222b2e'
+     c.lineWidth=5
+     for(const x of [-27,27]){
+       c.beginPath();c.arc(x,18,14,0,Math.PI*2);c.stroke()
      }
+     c.beginPath()
+     for(const [x,y] of [[-27,18],[-13,-8],[17,-8],[1,18],[-27,18],[1,18],[-17,-15],[-23,-15]])c.lineTo(x,y)
+     c.moveTo(27,18);c.lineTo(13,-19);c.lineTo(23,-19);c.stroke()
    }else if(!f){
      const back='#a6aeaf'
      if(rev===0)disk(116,back)
@@ -143,23 +162,26 @@ function drawSigns(c){
 export function signFaces(scene){
  const panel=new Surface(),bulbs=[]
  function face(p,a,y,w,h,kind){
-   const flipped=kind==='noRight'
+   const flipped=kind==='noRight'||kind==='right'
    const bike=kind==='cycleWarn'
    const icon=small.indexOf(kind)
-   const id=bike||icon>=0?15:faces.indexOf(flipped?'noLeft':kind)
+   const slot=branch.indexOf(kind)
+   const id=bike||icon>=0||slot>=0?15:faces.indexOf(kind==='right'?'left':flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=flipped||icon>=0?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
+   const warning=bike||kind==='rightBend'
+   const back=warning?3:flipped||icon>=0||kind.startsWith('limit')?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
-     const compact=icon>=0&&k===1
-     const u=compact?.75+icon*iconSize/1024:bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
-     const v=compact?(96+iconSize/2)/1024:bike?.25:k===1?1-Math.floor(id/4)/4:.0625
-     const span=compact?iconSize/1024:bike?.125:k===1?.25:.0625
+     const compact=icon>=0
+     const [u,v,span]=k<0?[.75+back/16,.0625,.0625]:
+       compact?[.75+icon*iconSize/1024,(96+iconSize/2)/1024,iconSize/1024]:
+       slot>=0?[.875+slot%2/16,.25-Math.floor(slot/2)/16,.0625]:
+       bike?[.75,.25,.125]:[id%4/4,1-Math.floor(id/4)/4,.25]
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]
      }
      const bl=point(-1,-1),br=point(1,-1),tl=point(-1,1),tr=point(1,1)
-     const uv=(x,y)=>[u+(flipped&&k===1?1-x:x)*span,v-y*span]
+     const uv=(x,y)=>[u+(flipped&&k===1?1-x:x)*span,v-(k<0&&warning?1-y:y)*span]
      panel.tri(bl,br,tr,white,[uv(0,1),uv(1,1),uv(1,0)])
      panel.tri(bl,tr,tl,white,[uv(0,1),uv(1,0),uv(0,0)])
    }

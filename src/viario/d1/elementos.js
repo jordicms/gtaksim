@@ -1,5 +1,6 @@
 import {peral,galileo,descenso,bodolz,
  castello,camp,carles,puerto,querol,estadi,lateral} from './trazas.js'
+import {nacional} from './rasante.js'
 import {detenciones} from './calle.js'
 
 export function elementos({run,row,add,place,sign}){
@@ -26,7 +27,12 @@ export function elementos({run,row,add,place,sign}){
  place(run(galileo),-1304.14,-3.38,'container','blue')
  row(run(586081322),1,.44,'lamp',[425.54,399.71])
  // V21, V24–36. Señales antes de la cuña, no en la zona de cruce.
- sign(run(214434078),553.09,7.98,'limit80')
+ sign(run(214434078),553.09,7.98,'exit80')
+ // V73–75. Las reducciones solo afectan a quien abandona la N‑340.
+ add('sign',nacional.at(18.5,7.85),nacional.angle,'exit60')
+ sign(run(1536899606),669.96,3.8,'exit40')
+ row(run(170245647),-1,.88,'mast',[643.54,680.29,716.7])
+ row(run(1536899606),1,1.04,'mast',[641.97,679.62])
  sign(run(23912721),-1155.46,3.17,'straight')
  sign(run(23912713),608.93,3.34,'triangle')
  sign(run(202962503),-1061.88,2.52,'triangle')

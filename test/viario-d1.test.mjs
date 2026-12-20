@@ -405,3 +405,21 @@ test('D1 · al acabar Bodolz ambos sentidos giran a Gual, el enlace entre ellos 
  assert.ok(!salidas([-1025.2,460]).includes(40850412))
  assert.ok(salidas([-1025.2,460]).includes(24020083))
 })
+
+test('D1 · los límites de la vía de salida miran al conductor que abandona la N‑340',()=>{
+ for(const [detalle,id] of [['exit80',214434078],['exit60',170245647],['exit40',1536899606]]){
+   const f=d1.sites.filter(t=>t.kind==='sign'&&t.detail===detalle)
+   assert.equal(f.length,1,detalle)
+   const {p,a}=f[0],r=run(id),u=r.project(...p)
+   assert.ok(u.offset>r.w/2&&Math.cos(a-r.angle(u.s))>.93,detalle+' en '+p)
+ }
+ const r=run(170245647)
+ for(let s=0;s<r.length;s+=.5){
+   const e=game.net.edges.find(e=>e.r.id===r.id&&segment(...r.at(s),e.from.p,e.to.p).d<.01)
+   for(const ida of [true,false]){
+     const d=runningLane(e,ida?e.from:e.to,.15)
+     const g=r.guide(ida,[],0,s)
+     assert.ok(Math.abs(g-d)<.07&&g>1.1&&g<2.4)
+   }
+ }
+})
