@@ -1,3 +1,4 @@
+import {openGallery} from './terrazasAbiertas.js'
 import {piercedParapet,screenTerrace,timberGable,crossGuards} from './peinetas.js'
 import {drum} from './cilindro.js'
 import {perforations} from './bloquesCalados.js'
@@ -137,6 +138,7 @@ export function elevationWall(walls,tiles,block,i,f){
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ if(f.galleryProfile)return openGallery(paint,block,i,f.galleryProfile,tiles)
  if(f.drum)return drum(paint,block,tiles,f.drum)
  if(f.cantilever){
    const {p,base}=block

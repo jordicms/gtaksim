@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa · Parcelas A y B3</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f3eb;--sea:#68ded3;--dim:#b3c5cd;--line:#374349;--bg:#10191d}
+body{margin:0 auto;padding:16px clamp(12px,3vw,48px) 28px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;max-width:1512px}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:11px}
+strong{font-size:18px;margin-right:auto}
+strong span{color:var(--sea);font-style:italic;letter-spacing:1px}
+button,select{font:inherit;color:var(--ink);background:#213036;border:1px solid #49595d;padding:8px 13px;border-radius:7px;cursor:pointer;min-height:44px}
+button:hover,select:hover{border-color:var(--sea)}:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+#vista{flex:auto;min-width:0;max-width:100%}#grupo{min-width:84px}
+#serie{font-size:14px;color:var(--sea)}
+main{margin:14px auto 0;max-width:min(100%,117vh)}
+figure{--pos:40%;margin:0;position:relative;overflow:hidden;aspect-ratio:16/9;background:#071015;border-radius:6px;touch-action:pan-y;cursor:ew-resize}
+img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;user-select:none}
+#antes{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+i{position:absolute;background:white;width:2px;left:var(--pos);height:100%;box-shadow:0 0 4px #0007}
+b{position:absolute;top:10px;padding:4px 10px;background:#0a141bd9;border-radius:4px;font-size:13px;letter-spacing:.02em;pointer-events:none}
+#izq{left:10px}#der{right:10px;color:var(--sea)}
+input{min-width:0;flex:1;height:30px;accent-color:var(--sea);cursor:ew-resize}
+.row{margin-top:7px;justify-content:space-between}
+.row button{padding:5px 9px;font-size:14px;min-height:38px}
+p{margin:7px 0;font-size:17px}
+small,footer,details{font-size:14px;color:var(--dim)}
+footer{margin-top:10px;gap:6px 12px}
+a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#datos{white-space:pre-line;font-variant-numeric:tabular-nums}
+@media(max-width:750px){body{padding:10px 10px 18px}nav{gap:7px}strong{font-size:17px}#vista{order:-1;width:100%;flex-basis:100%}#grupo{flex:auto}#serie{font-size:13px}b{top:6px;font-size:11px}p,select{font-size:15px}}
+</style>
+<header><strong><span>BRISA</span> &nbsp; Parcelas · A y B3</strong><small id="serie"></small></header>
+<nav aria-label="Puntos de observación">
+ <select id="grupo" aria-label="Casilla"></select>
+ <select id="vista" aria-label="Punto de observación"></select>
+ <select id="perfil" aria-label="Calidad"><option>Alta</option><option>Eco</option></select>
+ <button id="anterior" aria-label="Vista anterior">←</button><button id="siguiente" aria-label="Vista siguiente">→</button>
+</nav>
+<main>
+ <figure id="par">
+  <img id="despues" alt="Después"><img id="antes" alt="Antes">
+  <i></i><b id="izq">Antes</b><b id="der">Después</b>
+ </figure>
+ <div class="row"><button id="soloA">Antes</button>
+ <input id="corte" type="range" min="0" max="100" value="40" aria-label="Porcentaje de la imagen anterior">
+ <button id="soloD">Después</button></div>
+ <small id="estado" aria-live="polite"></small>
+ <p id="nota"></p>
+ <footer id="enlaces"></footer>
+ <details><summary>Posición de la cámara y carga gráfica</summary><div id="datos"></div></details>
+</main>
+<script src="vistas.js"></script>
+<script>
+const el=k=>document.getElementById(k)
+const controls=['grupo','vista','perfil','corte','par','antes','despues']
+const [group,view,quality,divider,pair,left,right]=controls.map(el)
+const sectors=[...new Set(pares.map(a=>a.sector))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))
+const add=(list,label,value)=>list.add(new Option(label,value))
+sectors.forEach(s=>add(group,s,s))
+const order=sectors.flatMap(s=>pares.filter(a=>a.sector===s))
+const set=t=>{
+ divider.value=t
+ pair.style.setProperty('--pos',divider.value+'%')
+ el('izq').hidden=+divider.value<18
+ el('der').hidden=+divider.value>82
+}
+function show(){
+ const q=quality.value,id=view.value,entry=pares.find(p=>p.id===id)
+ const file='vistas/'+id+(q==='Eco'?'-eco':'')
+ const d=entry.views[q]
+ const label=entry.kind==='control'?'Vista de control':'Intervención en parcela'
+ el('serie').textContent=entry.sector+' · '+(order.indexOf(entry)+1)+' / '+order.length+' · '+q
+ left.src=file+'-0.webp';right.src=file+'-1.webp'
+ left.alt=entry.title+' antes';right.alt=entry.title+' después'
+ el('nota').textContent=entry.desc
+ el('estado').textContent=label+' · Base '+entry.base+' · '+['Coche','Vista elevada','A pie','A la altura de los ojos'][d.cam]
+ el('enlaces').replaceChildren()
+ for(const [code,title,url]of entry.links){
+   const a=document.createElement('a')
+   a.href=url;a.textContent=code+' · '+title;a.target='_blank';a.rel='noopener noreferrer'
+   el('enlaces').appendChild(a)
+ }
+ const nums=a=>a.map(x=>x.toFixed(3)).join(' / ')
+ const h=String(Math.floor(d.time/60)).padStart(2,'0')+':'+String(Math.floor(d.time%60)).padStart(2,'0')
+ el('datos').textContent=[
+   'Jugador X, Z  '+nums(d.xz)+' m · Cámara X, Y, Z  '+nums(d.p)+' m',
+   'Giro de cámara (x, y, z, w)  '+d.rot.map(x=>x.toFixed(6)).join(' / '),
+   'Campo vertical '+d.fov+'° · '+d.dimensions.join(' × ')+' · '+h+' · '+d.quality,
+   ...d.stats.map(([tris,calls,blocks],i)=>(i?'Después  ':'Antes  ')+tris.toLocaleString('es')+' triángulos · '+calls+' llamadas de dibujo · '+blocks+' sectores'),
+   'Misma posición, giro, hora, campo y calidad dentro de cada par. Los recuentos corresponden al fotograma completo.'
+ ].join('\n')
+ if(location.hash!=='#'+file.slice(7))location.replace('#'+file.slice(7))
+}
+function go(item){
+ group.value=item.sector;view.replaceChildren()
+ order.filter(t=>t.sector===item.sector).forEach(t=>add(view,t.title,t.id))
+ view.value=item.id;show()
+}
+function hash(){
+ const s=location.hash.slice(1)
+ quality.value=s.endsWith('-eco')?'Eco':'Alta'
+ go(order.find(a=>a.id===s.replace(/-eco$/,''))||pares[0])
+}
+const step=dir=>go(order[(order.findIndex(p=>p.id===view.value)+dir+order.length)%order.length])
+group.onchange=()=>go(order.find(a=>a.sector===group.value))
+view.onchange=quality.onchange=show
+el('anterior').onclick=()=>step(-1);el('siguiente').onclick=()=>step(1)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,button,a,summary'))return
+ if(e.key==='ArrowRight')step(1)
+ if(e.key==='ArrowLeft')step(-1)
+})
+divider.oninput=()=>set(divider.value)
+el('soloA').onclick=()=>set(100);el('soloD').onclick=()=>set(0)
+function slide(e){
+ const r=pair.getBoundingClientRect()
+ set(100*(e.clientX-r.left)/r.width)
+}
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);slide(e)}
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))slide(e)}
+window.addEventListener('hashchange',hash)
+hash()
+</script>
+</html>

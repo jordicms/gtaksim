@@ -3,6 +3,14 @@ import {box,Surface} from '../art.js'
 import {makeTiles} from './azulejos.js'
 import {gardenSheet} from './jardin.js'
 import {boundary} from './tapias.js'
+import {indexPanels} from './paneles.js'
+
+function finish(surface,root,map=null){
+ const mesh=surface.flush(root,map,true)
+ if(!map)mesh.geometry.deleteAttribute('uv')
+ indexPanels(mesh.geometry)
+ return mesh
+}
 
 // Mossén Oliver. The high corner wall encloses a light well. Leave real
 // apertures through the upper screen and the pierced terracotta panel.
@@ -52,14 +60,14 @@ export function exteriors(rows,b,trim,height,root,forest,foliage,props){
    if(row.screen)screen(row,b,trim,height)
    else boundary(row,{b,trim,height,forest,foliage,props,tiles,stone,garden})
  }
- if(stone.p.length)stone.flush(root,null,true).name='Fincas · fábrica'
+ if(stone.p.length)finish(stone,root).name='Fincas · fábrica'
  if(garden.p.length){
-   const mesh=garden.flush(root,gardenSheet(),true)
+   const mesh=finish(garden,root,gardenSheet())
    mesh.material.alphaTest=.321
    mesh.name='Fincas · jardín'
  }
  if(tiles.p.length){
-   const mesh=tiles.flush(root,makeTiles(),true)
+   const mesh=finish(tiles,root,makeTiles())
    mesh.material.alphaTest=.2
    mesh.name='Fincas · aparejos, verjas y puertas'
  }

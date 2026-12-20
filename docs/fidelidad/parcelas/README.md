@@ -1,6 +1,10 @@
 # Brisa · Parcelas y edificios de Benicàssim
 
-[Abrir el comparador local](comparar.html) · [Recorrido de A](recorrido.md) · [Referencias](fuentes.md) · [Accesos y cotas](umbrales.md) · [Integración con el viario](integracion.md) · [Juego local](../../../Brisa.html?ruta=centro-mar)
+**Ronda desde `5d29e3a`** · [Estado y reservas por casilla](ab3/README.md) · [Comparador de A y B3](ab3/comparar.html#a7-tamarindosporche) · [Cierre selectivo de A](ab3/a.md)
+
+## Archivo de la ronda anterior
+
+[Abrir el comparador anterior](comparar.html) · [Recorrido de A](recorrido.md) · [Referencias](fuentes.md) · [Accesos y cotas](umbrales.md) · [Integración con el viario](integracion.md) · [Juego local](../../../Brisa.html?ruta=centro-mar)
 
 Para jugar desde esta copia, ejecutar `npm run build` en la raíz y abrir `Brisa.html`. El comparador funciona sin servidor. Al arrastrar la separación se conserva la cámara. El selector de calidad alterna Alta y Eco. La ficha desplegable incluye posición y giro de cámara, el número de sectores y la carga de dibujo. En [vistas.js](vistas.js) están las coordenadas sin redondear. Las referencias externas sí requieren conexión.
 

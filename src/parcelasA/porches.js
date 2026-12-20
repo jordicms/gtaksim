@@ -1,3 +1,4 @@
+import {galleryPlan} from './terrazasAbiertas.js'
 import {cornerPlan} from './esquinero.js'
 import {parkingPlan} from './chapa.js'
 import {porticoPlan} from './galerias.js'
@@ -27,6 +28,11 @@ export function privateGround(map){
    }
    if(f.envelope){
      arcades.set(id,[f.envelope.ring])
+     continue
+   }
+   if(f.galleryProfile){
+     const {ring,piers}=galleryPlan(b.p,i,f.galleryProfile)
+     arcades.set(id,[ring,...piers])
      continue
    }
    if(f.magna){

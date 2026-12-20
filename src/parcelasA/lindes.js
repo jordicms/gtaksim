@@ -21,3 +21,12 @@ export function planks(l,r,lo,n,rise,thick,c,d=.046,depth=.068){
 }
 export const gate=(u,w,h,c,leaf,recess=.138,rest)=>({u,w,h,c,leaf,recess,...rest})
 export const rods=(u,w,h,c,rest)=>gate(u,w,h,c,'calada',.107,{iron:'varillas',...rest})
+
+// Lateral screens behind the street gates. A continuous clipped hedge
+// uses just the two faces, top and ends, without the individual tufts of
+// the street close-up. The solid uses the exact same depth as the foliage.
+export function hedge(id,plot,source,a,b,h,width=.56,tint){
+ const length=Math.hypot(b[0]-a[0],b[1]-a[1])
+ return {id,plot,source,a,b,wall:[0,width,'#456335'],rooted:true,plainHedge:true,
+   clipped:[[0,length,0,h,width,-.14,tint]],solids:[[0,length,0,width]]}
+}

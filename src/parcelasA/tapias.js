@@ -330,7 +330,7 @@ export function boundary(row,kit){
      if(j===0)face(tint,'cipres',p,a,e,t)
      if(j===n-1)face(tint,'cipres',b,q,s,c)
      const delta=(r-l)/n
-     if(width>1.82||delta<.19)continue
+     if(row.plainHedge||width>1.82||delta<.19)continue
      for(let m=0;m<5;m++){
        const u=l+delta*(j+(m+.5)/5)
        const top=ground(u)+h,k=.021*Math.sin(u*47),span=Math.min(.29,delta*.376)

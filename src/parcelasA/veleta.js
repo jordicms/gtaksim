@@ -27,7 +27,9 @@ export const veleta=[
  [408,5,'-310.5,-90.4/-313.4,-89.1/2','6t',{...top,upper:[shut(.548,1.186)],cap:['ático',0,.418,white]}],
  [408,4,'-312.6,-94.9/-310.5,-90.4/2','6t',{...top,cap:['ático',0,.418,white]}],
  [408,0,'-313.4,-89.1/-314.1,-90.6/2','F1143',top],[408,3,'-320.1,-91.4/-312.6,-94.9/2','F1143',top],
- [407,0,'-307.8,-91.7/-310.5,-90.4/1','F1143',{...low,ground:[shut(.476,1.091)]}],
+ // F1143 and 6t support the white return. No window is visible behind the slats.
+ [407,0,'-307.8,-91.7/-310.5,-90.4/1','F1143',{...low,ground:[shut(.476,1.091)],
+   whole:[6,2,-312.6,-94.9,3,-309.9,-96.2],rest:{...low,plain:true}}],
  // The next house has a separate shuttered garage and ochre tile forecourt.
  [485,2,'-303.8,-91.4/-307.1,-90.1/1','6w',{...twelve,tone:'#fafaf5',roofTone:'#ece8db',ground:[[.514,2.887,'persiana',.032,2.372,'#dddacb']],
    ledges:[[.5,3.719,2.956,.231,.311,white]]}],
