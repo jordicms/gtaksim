@@ -46,6 +46,10 @@ export function giros(plan){
    t.lane=(_,semilla,e)=>aparta(t.project(...e.to.p).s)
    t.guide=(_,camino,i,s)=>aparta(s)
  }
+ // V29–30. Al salir bajo la variante desaparece el carril central.
+ // La línea de triángulos está antes de la punta de la cuña.
+ r(373006099).yieldTo=373015195
+ r(373006099).hold=10.14
  // Reservar el radio de giro de Mediterrània hacia el puente
  // y formar la cola antes del ensanchamiento, en ambas aproximaciones.
  r(descenso).hold=8.33

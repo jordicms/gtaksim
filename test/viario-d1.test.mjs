@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {dist,move,segment,buildingIndex} from '../src/geo.js'
+import {dist,move,segment,buildingIndex,yaw} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
 import {contacts} from '../src/contact.js'
-import {following,sweptClear} from '../src/traffic.js'
+import {following,sweptClear,priorities} from '../src/traffic.js'
 import {simulation} from '../src/sim.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
@@ -379,4 +379,29 @@ test('D1 · los dos tableros generan una sola capa cada uno y las piezas de las 
      cerca(y,cota(p.s(x,z))+.021)
    }
  }
+})
+
+test('D1 · en la incorporación bajo la variante cede el carril central y se libera cuando no hay tráfico',()=>{
+ const coche=(id,d)=>{
+   const e=game.net.edges.find(e=>e.r.id===id&&dist(e.to.p,[-1129.3,617])<.01)
+   const a=yaw(e.from.p,e.to.p)
+   return {e,a,from:e.from,to:e.to,p:move(e.to.p,a,-d),v:6}
+ }
+ const centro=coche(373006099,7),derecha=coche(373015195,11)
+ priorities([centro,derecha],2)
+ assert.equal(centro.stopAt,0)
+ assert.ok(derecha.claim.granted&&!centro.claim.granted)
+ priorities([centro],3)
+ assert.ok(centro.claim.granted)
+ assert.equal(centro.stopAt,Infinity)
+})
+
+test('D1 · al acabar Bodolz ambos sentidos giran a Gual, el enlace entre ellos queda para bicis y peatones',()=>{
+ const salidas=p=>game.net.edges.find(e=>dist(e.to.p,p)<.01).to.links.map(l=>l.e.r.id)
+ assert.deepEqual(salidas([-1101.1,401.2]),[24020175])
+ assert.deepEqual(salidas([-1097.9,432.5]),[24020118])
+ assert.ok(d1.footpaths.has(192284281))
+ // V47. Carles Salvador al este de Castelló solo llega a la avenida.
+ assert.ok(!salidas([-1025.2,460]).includes(40850412))
+ assert.ok(salidas([-1025.2,460]).includes(24020083))
 })

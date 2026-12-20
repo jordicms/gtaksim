@@ -25,10 +25,14 @@ export function puentes({asphalt,paint,batch,height}){
        for(let i=0;i<=26;i++)pieza((i/26-.5)*l,d,.93,.079,.084,1.3,verde,0)
        for(let i=0;i<130;i++)pieza(((i+.5)/130-.5)*l,d,1.11,.021,.027,.69,'#598677',0)
        pieza(0,k*(w-.3),.67,l,.14,.29,metal)
-       for(const s of [-16.55,13.71])if(k<0){
+       // Bastidor de malla sobre los barrotes. El brazo de las farolas
+       // asoma desde el lado sur de la CV hacia el centro de la vía.
+       for(const y of [1.71,1.9,2.09,2.28])pieza(0,d,y,l,.018,.02,verde)
+       for(let j=0;j<=16;j++)pieza((j/16-.5)*l,d,1.89,.044,.047,.8,verde,0)
+       for(const s of [-16.55,13.71])if(k>0){
          pieza(s,d,3.8,.14,.14,7.77,'#8d9292',0)
-         pieza(s,d+.75,7.69,.13,1.68,.092,metal,0)
-         pieza(s,d+1.53,7.62,.36,.78,.17,metal,0)
+         pieza(s,d-.75,7.69,.13,1.68,.092,metal,0)
+         pieza(s,d-1.53,7.62,.36,.78,.17,metal,0)
        }
      }else{
        pieza(0,d,.53,l,.28,.81,'#bdbbb2')
@@ -51,14 +55,21 @@ export function puentes({asphalt,paint,batch,height}){
      paint.quad(y(a,-1),y(b,-1),y(b,1),y(a,1),marfil)
    }
    if(!tren)eje(-m,m,0,.066)
-   for(let s=-m+.18;s<m;s+=tren?6.2:3.26)eje(s,Math.min(m,s+(tren?2.45:1.75)),tren?0:3.5,tren?.06:.135)
+   if(!tren)for(let s=-m+.18;s<m;s+=3.26)eje(s,Math.min(m,s+1.75),3.5,.135)
+   else eje(-m,m,0,.043)
    // Las cuatro esquinas de cada apoyo siguen el tablero, incluso en
    // el corte oblicuo sobre las vías. La cara clara nace a ras de suelo.
    for(const muro of p.estribos){
+     if(!tren){
+       const a=p.s(...muro[0]),b=p.s(...muro[3]),largo=Math.abs(a-b)
+       pieza((a+b)/2,0,-2.2,largo,p.ancho*2,3.58,'#b3afa2')
+       pieza((a+b)/2,0,-5.15,largo,p.ancho*2,2.32,'#d7d2c4')
+       continue
+     }
      const cara=muro.map(([x,z])=>[x,cota(p.s(x,z))-.41,z])
-     const base=muro.map(([x,z])=>[x,tren?37:23.8,z])
+     const base=muro.map(([x,z])=>[x,37,z])
      paint.quad(...cara,cemento)
-     const punto=k=>[muro[k][0],cara[k][1]-(tren?6.32:3.58),muro[k][1]]
+     const punto=k=>[muro[k][0],cara[k][1]-6.32,muro[k][1]]
      for(let i=0;i<4;i++){
        const j=(i+1)%4
        paint.quad(base[i],base[j],punto(j),punto(i),'#ebe9dc')

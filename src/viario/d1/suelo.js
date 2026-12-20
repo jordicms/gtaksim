@@ -41,7 +41,8 @@ export function dibuja(view){
  }
  for(const id of [24277651,descenso,desert,586081318,23918629,170245642,170245643,586083763]){
    const a=run(id),curva=id===586081318||id===descenso||id===desert||id===24277651
-   if(curva)marca(a,0,.116,2.39,6.2)
+   if(id===descenso||id===24277651)marca(a,0,.089)
+   else if(curva)marca(a,0,.116,2.39,6.2)
    else marca(a,0)
    if(curva||id===23918629)for(const k of [-1,1])marca(a,k*Math.min(3.3,a.w/2-.146))
  }

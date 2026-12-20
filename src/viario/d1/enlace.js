@@ -3,6 +3,7 @@ import {box} from '../../art.js'
 import {roadArrow} from '../markings.js'
 import {ovalo} from './trazas.js'
 import {centro} from './islas.js'
+import {nacional,defensasBajas} from './rasante.js'
 
 // Líneas de borde de ambos sentidos, tomadas por pares transversales.
 // Se completan las cuñas de asfalto entre los ejes de sentido único.
@@ -50,7 +51,7 @@ const arcen=[
  [-1195.34,708.86,-1188.27,711.76]
 ]
 const blanco='#f8f6e8'
-export function enlace({height,strip,paint,asphalt,batch,viario}){
+export function enlace({height,strip,paint,asphalt,batch,viario,plants}){
  const r=id=>viario.runs.get(id)
  const ground=([x,z],h=.004)=>[x,height(x,z)+h,z]
  const interp=(a,b,u)=>a.map((v,k)=>v+(b[k]-v)*u)
@@ -78,8 +79,22 @@ export function enlace({height,strip,paint,asphalt,batch,viario}){
  function raya(puntos,w=.124){
    for(let i=1;i<puntos.length;i++)linea(puntos[i-1],puntos[i],w)
  }
+ // V29–30. Arcenes hasta las defensas, incluida la parte que tapa
+ // el tablero en la ortofoto. Los dos taludes de levante son vegetales.
+ const borde=(d,k)=>nacional.at(defensasBajas[k]+(k?1:-1)*Math.max(0,Math.abs(d)-9)*.067,d)
+ const base=[]
+ for(let d=-21;d<=17;d+=2)base.push([...borde(d,0),...borde(d,1)])
+ banda(base)
+ for(const k of [0,1])for(let i=0;i<10;i++){
+   const d=-10.64-i*1.73
+   const x=k?8.83+.18*i:-5.51-.21*i
+   const p=nacional.at(x,d)
+   batch.add(plants.Seto,i%3?'#5c793b':'#6c8646',...ground(p,.72+.08*Math.cos(i)),1.54,2.13,1.91,-nacional.angle+Math.PI/2)
+ }
  // El eje continuo separa el carril hacia el polígono. A su derecha
  // se incorporan los dos carriles de salida del paso inferior.
+ raya([[-1177.18,616.33],[-1171.31,617.77],[-1163.07,621.2],[-1153.25,617.29],[-1140.2,612.27],
+   [-1133.78,609.79],[-1122.54,607.26],[-1111.2,604.62],[-1106.27,602.6]],.113)
  raya([[-1179.37,619.89],[-1172.14,621.31],[-1162.75,624.57],[-1132.61,613.21],
    [-1119.1,609.55],[-1106.3,605.6],[-1093.8,600.7]])
  raya([[-1176.31,640.47],[-1167.96,635.24],[-1158.86,629.26],[-1130.17,619.01],
@@ -115,12 +130,29 @@ export function enlace({height,strip,paint,asphalt,batch,viario}){
    const punta=move(p,t,-4.91)
    raya([punta,move(p,t,-2.61,-.77),move(p,t,-2.61,.77),punta],.197)
  }
- const unirse=r(373006099),s=unirse.chain(-1134.76)
- flecha(unirse.at(s),unirse.angle(s),1,.86)
- for(const {p,q,a,l} of viario.defensas){
+ // El carril central cede al de la derecha antes de la cuña.
+ const unirse=r(373006099),s=unirse.chain(-1156.32)
+ const cede=(l,d)=>unirse.at(s+l,d)
+ raya([cede(-1.75,0),cede(1.71,-.81),cede(1.71,.81),cede(-1.75,0)],.153)
+ const recta=r(373015195),n=recta.project(-1154.77,625.9).s
+ flecha(recta.at(n),recta.angle(n),0,1.04)
+ const contrario=r(373006095),u=contrario.chain(-1157.52)
+ flecha(contrario.at(u),contrario.angle(u),0,1.02)
+ cuna([-1136.78,614.73],[-1124.92,610.94],[-1110.66,606.94],1.62)
+ for(let i=0;i<4;i++)linea(cede(20.1,-.86+i*.56),cede(20.1,-.53+i*.56),.321)
+ for(const {p,q,a,l,baranda} of viario.defensas){
    const [x,z]=interp(p,q,.5),h=height(...p),g=height(...q)
    batch.add(box,'#9b9d98',p[0],h+.394,p[1],.094,.81,.083,-a)
-   batch.add(box,'#b7bcb8',x,(g+h)/2+.667,z,.152,.292,l+.055,-a,Math.atan2(g-h,l))
+   const pendiente=Math.atan2(g-h,l)
+   batch.add(box,'#b7bcb8',x,(g+h)/2+.667,z,.152,.292,l+.055,-a,pendiente)
+   if(baranda){
+     const u=move(p,a,l/2,-.26)
+     batch.add(box,'#377b69',u[0],(g+h)/2+1.25,u[1],.071,.067,l+.04,-a,pendiente)
+     for(let i=0;i<7;i++){
+       const [x,z]=move(p,a,l*i/7,-.26)
+       batch.add(box,'#477d6c',x,h+(g-h)*i/7+.68,z,.042,1.14,.043,-a)
+     }
+   }
  }
 }
 
@@ -136,6 +168,35 @@ export function defensas(viario){
    const borde=j=>[cuneta[j][0]-.14,cuneta[j][1]]
    const p=borde(i-1),q=borde(i),n=Math.ceil(dist(p,q)/3.27)
    const at=k=>p.map((x,j)=>x+(q[j]-x)*k/n)
+   for(let j=0;j<n;j++)tramo(at(j),at(j+1))
+ }
+ // V2. La barandilla se prolonga junto al arcén norte. El paso
+ // libre junto al quitamiedos continúa a la misma distancia que arriba.
+ const cv=r(24030353)
+ for(let i=0;i<29;i++){
+   const at=n=>cv.at(n*2.7,-4.78)
+   tramo(at(i),at(i+1))
+   viario.defensas.at(-1).baranda=true
+ }
+ // Las defensas del vano se prolongan por los arcenes, sin dibujar
+ // el obstáculo en el nivel superior ni atravesar la calzada nacional.
+ for(const k of [0,1])for(const lado of [-1,1]){
+   const desde=nacional.ancho*lado
+   if(!k&&lado>0){
+     // La línea de defensa gira al norte con Ricardo de la Cierva.
+     // Prolongar la tangente del vano cierra el primer carril de salida.
+     const puntos=[nacional.at(defensasBajas[0],desde),[-1163.17,619.36],
+       [-1166.41,618.54],[-1171.42,616.72],[-1177.14,615.5]]
+     for(let i=1;i<puntos.length;i++)tramo(puntos[i-1],puntos[i])
+     continue
+   }
+   const fin=lado<0?(k? -20.6:-25.8):21
+   const n=Math.ceil(Math.abs(fin-desde)/2.9)
+   const at=i=>{
+     const d=desde+(fin-desde)*i/n
+     const margen=Math.max(0,Math.abs(d)-9)*(lado>0?.205:.067)
+     return nacional.at(defensasBajas[k]+(k?margen:-margen),d)
+   }
    for(let j=0;j<n;j++)tramo(at(j),at(j+1))
  }
  // V20–31. La barrera de seguridad se corta en los portillos.

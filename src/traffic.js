@@ -84,6 +84,11 @@ export function priorities(group,now,state){
        // The next car in a queue may have more speed or a longer wait.
        // Give the crossing to the head of its lane, even after a timeout.
        if(cars.some(u=>u.claim.node===c.node&&u.claim.approach===c.approach&&u.claim.distance<c.distance))continue
+       // En una fusión señalizada se concede primero el carril que
+       // continúa, siempre que el otro coche ya pueda entrar al nudo.
+       const preferente=v.e.r.via?.yieldTo
+       if(preferente&&cars.some(u=>u.e.r.id===preferente&&!u.claim.player&&
+         u.claim.distance<=12.5&&!(u.claim.defer>now)))continue
        const priority=(v.e.r.w>=6.2?.48:0)+(v.e.r.kind==='primary'?.58:0)
        const cost=c.distance/Math.max(3.1,v.v)-priority-Math.min(6,(now-c.since)*.61)
        if(cost<score){score=cost;first=v}
