@@ -478,6 +478,31 @@ test('D1 · en la incorporación bajo la variante cede el carril central y se li
  assert.equal(centro.stopAt,Infinity)
 })
 
+test('D1 · dos coches en sentidos opuestos se cruzan sin atasco entre las cuñas del enlace',()=>{
+ const s=simulation(map)
+ s.free();s.goldRun=true;s.foot=[-1083,578];s.car=[-865,388];s.net.nearby=()=>[]
+ const este=[-1093.8,600.7],oeste=[-1106.3,605.6]
+ function coche(id,inverso,metros,vel,seed){
+   const punto=id===24020195?este:oeste
+   const e=s.net.edges.find(e=>e.r.id===id&&dist(e.to.p,punto)<.01)
+   const [from,to]=inverso?[e.to,e.from]:[e.from,e.to]
+   const a=yaw(from.p,to.p),offset=runningLane(e,from,seed)
+   return {e,a,from,to,offset,seed,p:move(to.p,a,-metros,offset),v:vel,pace:vel}
+ }
+ for(const [a,b] of [[24020195,24020194],[24020194,373015195]]){
+   for(const k of [-1,1]){
+     const v=coche(a,false,5,9+2*k,.4),w=coche(b,b===24020194,6,9-2*k,.87)
+     s.traffic=[v,w]
+     for(let i=0;i<60;i++){
+       s.tick(.05,{})
+       assert.ok(dist(v.p,w.p)>3,'Separación insuficiente en '+v.p)
+       assert.ok(v.v>.4&&w.v>.4,'Retención en '+v.p)
+     }
+     assert.ok(v.p[0]<este[0]-7&&w.p[0]>oeste[0]+7)
+   }
+ }
+})
+
 test('D1 · al acabar Bodolz ambos sentidos giran a Gual, el enlace entre ellos queda para bicis y peatones',()=>{
  const salidas=p=>game.net.edges.find(e=>dist(e.to.p,p)<.01).to.links.map(l=>l.e.r.id)
  assert.deepEqual(salidas([-1101.1,401.2]),[24020175])

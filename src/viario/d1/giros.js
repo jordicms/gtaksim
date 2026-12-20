@@ -45,11 +45,27 @@ export function giros(plan){
  // Abrir los dos carriles opuestos antes de alcanzar el vértice
  // común de Castelló y la embocadura del paso a las naves.
  for(const [id,lado,tope,ancho] of [[202962513,1,18,1.15],[586081107,-1,18,1.17],
-    [373006095,1,21,.968],[373015195,-1,19,.979]]){
+    [373015195,-1,19,.979]]){
    const t=r(id)
    const aparta=s=>ancho*clamp(1-(lado>0?s:t.length-s)/tope,0,1)
    t.lane=(_,semilla,e)=>aparta(t.project(...e.to.p).s)
    t.guide=(_,camino,i,s)=>aparta(s)
+ }
+ // V29–32. El corto tramo de doble sentido entre las dos cuñas
+ // no comparte carril. Sus extremos no son cruces ni lugares de
+ // cambio de sentido. La tangencia continúa la separación central.
+ const par=r(24020194),ida=r(24020195),vuelta=r(373015195)
+ plan.dividers=[par.p[0],par.p.at(-1)]
+ ida.turn={node:par.p[0],only:par.id,tangent:par.at(0,1.72)}
+ vuelta.turn={node:par.p.at(-1),only:par.id,tangent:par.at(par.length,-1.72)}
+ ida.lane=()=>1.15
+ ida.guide=(_,p,i,s)=>s>ida.length-.01?ida.turn.tangent:1.15
+ const guia=vuelta.guide
+ vuelta.guide=(f,p,i,s)=>s>vuelta.length-.01?vuelta.turn.tangent:guia(f,p,i,s)
+ for(const [id,d,c] of [[202962503,.975,.46],[373006095,.968,0]]){
+   const u=r(id)
+   u.lane=(_,semilla,e)=>u.project(...e.from.p).s<1?d:c
+   u.guide=(_,camino,i,s)=>c+(d-c)*clamp(1-s/14,0,1)
  }
  // V29–30. Al salir bajo la variante desaparece el carril central.
  // La línea de triángulos está antes de la punta de la cuña.
