@@ -6,6 +6,7 @@ import {buildingIndex,dist,move,yaw} from '../../src/geo.js'
 import {linkAirport} from '../../src/airfield.js'
 import {survey} from '../../src/survey.js'
 import {simulation} from '../../src/sim.js'
+import {shopPin,walkToShop} from '../../src/shopRoutes.js'
 import {jump} from '../../src/trips.js'
 import {edge,outer,opening} from '../../src/viario/curbs.js'
 
@@ -19,7 +20,7 @@ const remates=new Map()
 for(const r of d1.runs.values())for(const k of [-1,1]){
  const n=Math.ceil(r.length/.1)
  for(let j=0;j<=n;j++){
-   const t=r.length*j/n,d=edge(r,t,k),b=outer(r,t,k),boca=opening(r,t,k)
+   const t=r.length*(j/n),d=edge(r,t,k),b=outer(r,t,k),boca=opening(r,t,k)
    const p=r.at(t,k*(boca?r.w/2:Math.max(d,b)))
    muestras++
    if(bruto(...p,.005))proyecciones++
@@ -79,10 +80,39 @@ for(const [id,k,a,b,lateral] of laterales){
  }
  console.log(id,'lado',k,'paso continuo',metros.toFixed(2),'m')
 }
+// Seguir la línea del navegador desde el final de la red rodada.
+// El coche propio se aparta de la línea para ensayar el itinerario
+// peatonal completo. La plaza de llegada se prueba aparte.
+function aproxima(l){
+ const pin=shopPin(s,{walk:l.walk,shop:l})
+ const ruta=walkToShop(s,pin,s.net.gps(pin))
+ s.resetTrafficClock()
+ jump(s,{point:[-272,938],walk:pin.p,look:pin.yaw,time:943})
+ assert.ok(s.foot&&dist(s.foot,pin.p)<.01)
+ const camino=ruta(s.foot)
+ assert.ok(camino.length>=2&&dist(camino.at(-1),l.walk)<.01,l.id+' sin continuación')
+ let total=0
+ for(const meta of camino.slice(1)){
+   const max=Math.ceil(dist(s.foot,meta)/.1)+3
+   for(let j=0;dist(s.foot,meta)>.005;j++){
+     assert.ok(j<max,l.id+' atascado en '+s.foot+' hacia '+meta)
+     const prev=s.foot.slice()
+     s.angle=yaw(s.foot,meta)
+     s.tick(.05,{up:true,pace:Math.min(2,dist(s.foot,meta)/.05)})
+     assert.ok(s.foot&&s.walkable(s.foot,.32)&&dist(prev,s.foot)<.101,l.id+' en '+prev)
+     total+=dist(prev,s.foot)
+   }
+ }
+ assert.ok(Math.abs(total-pin.metres)<.03,l.id+' salida del trazado')
+ return total
+}
 const locales=JSON.parse(readFileSync('data/locales.json')).filter(t=>d1.inside(...t.p))
 const guion=JSON.parse(readFileSync('scripts/viario-d1/recorridos.json'))
 assert.equal(locales.length,guion.locales)
+let recorrido=0
 for(const l of locales){
+ const camino=aproxima(l)
+ recorrido+=camino
  s.resetTrafficClock()
  jump(s,{...l,time:943})
  assert.ok(s.foot&&dist(s.foot,l.walk)<1e-6&&s.walkable(s.foot,.32),l.id+' a pie')
@@ -103,6 +133,6 @@ for(const l of locales){
      assert.ok(s.foot&&s.walkable(s.foot,.32),l.id+' bloqueado')
    }
  }
- console.log(l.id,'· coche',l.point.join(','),'· a pie',l.walk.join(','),'· 2 + 2 m')
+ console.log(l.id,'· coche',l.point.join(','),'· a pie',l.walk.join(','),'· GPS',camino.toFixed(2),'m · 2 + 2 m')
 }
-console.log(locales.length,'viajes rápidos, salidas y regresos a pie')
+console.log(locales.length,'viajes rápidos, salidas y regresos a pie ·',recorrido.toFixed(2),'m de navegación peatonal')
