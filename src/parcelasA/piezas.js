@@ -11,7 +11,7 @@ export const pieces=[
 // less frequent details. Both the worker and the painter use this layout.
 export const extras={
  celosia:['travertino','roseton','lazada'],
- mate:['crema','laja'],
+ mate:['crema','laja','rodeno'],
  ojo:['mallorquin','gozne','talla'],
  piedra:['mamposteria','pelado','pintada'],
  sillar:['lavanda','portada','feston'],
@@ -42,13 +42,14 @@ for(const [slot,names] of Object.entries(extras)){
  for(const [j,key] of [slot,...names].entries())
    inserts[key]=[slot,j%2?134:6,j>=2?134:6,116,116]
 }
-export function tile(surface,name,a,b,c,d,shade='#ffffff'){
+export function tile(surface,name,a,b,c,d,shade='#ffffff',crop){
  if(name==='vertical')return tile(surface,'ladrillo',b,c,d,a,shade)
  const [slot,left,top,w,h]=inserts[name]||[name,6,6,244,244]
  const i=pieces.indexOf(slot)
  if(i<0)throw Error('Pieza desconocida '+name)
- const x=(i%8*256+left)/2048,y=1-(Math.floor(i/8)*256+top+h)/1024
- const u=x+w/2048,v=y+h/1024
+ const x0=(i%8*256+left)/2048,y0=1-(Math.floor(i/8)*256+top+h)/1024
+ const x=crop?x0+w*crop[0]/2048:x0,y=crop?y0+h*crop[1]/1024:y0
+ const u=x0+(crop?crop[2]:1)*w/2048,v=y0+(crop?crop[3]:1)*h/1024
  surface.tri(a,b,c,shade,[[x,y],[u,y],[u,v]])
  surface.tri(a,c,d,shade,[[x,y],[u,v],[x,v]])
 }

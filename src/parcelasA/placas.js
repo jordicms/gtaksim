@@ -1,6 +1,6 @@
 // The numbers below are only used where legible on the property itself.
 // Each point is a small fraction of a metre, no DOM labels or billboards.
-const strokes=[
+export const strokes=[
  [[.5,0],[.15,.058],[.026,.256],[.026,.748],[.18,.957],[.472,1],[.843,.949],[.965,.729],[.965,.237],[.75,.043],[.5,0]],
  [[.071,.716],[.537,.971],[.537,.034],[.139,.034],[.938,.034]],
  [[.05,.82],[.216,.956],[.507,1],[.79,.943],[.937,.79],[.852,.57],[.052,.049],[.984,.049]],

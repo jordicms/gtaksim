@@ -117,13 +117,14 @@ test('El coche cruza el 71, pasa detrás de la caseta y retrocede por el mismo v
  }
 })
 
-test('Los tres últimos tramos del GPS usan las entradas medidas del Torreón',()=>{
+test('Los tramos a pie del GPS usan las entradas medidas del Torreón',()=>{
  for(const [id,[entry,...bends]]of Object.entries(torreWalks)){
    const t=trips.find(v=>v.id==='local-'+id),pin=shopPin(s,t)
    assert.deepEqual(t.shop.entry,entry)
    assert.deepEqual(t.shop.bends,bends)
    for(let j=1;j<pin.trail.length;j++)assert.ok(lineSafe(s,pin.trail[j-1],pin.trail[j],.359),id)
-   around(pin.trail.slice(-2))
+   const [a,b]=pin.trail.slice(-2),f=Math.min(1,4.2/dist(a,b))
+   around([b.map((p,j)=>p+f*(a[j]-p)),b])
  }
 })
 
@@ -141,4 +142,54 @@ test('El calado de los bloques del paseo y la ventilación de la nave tienen cot
    }
    assert.ok(details(job).every(Number.isFinite))
  }
+})
+
+test('Bon Repòs y 3A–3D · puertas, barrera de piedra y pasos bajo las dos pérgolas',()=>{
+ const rows=lots.rows.filter(r=>r.plot===1139||r.plot===1140)
+ geometry(rows)
+ assert.equal(checkGates(rows),8)
+ for(const r of rows)for(const e of r.entries||[]){
+   const D=e.recess??0,p=d=>r.point(e.u,d)
+   assert.ok(lineSafe(s,p(-1.682),p(D-.425),.335),r.id)
+   if(e.w<3)continue
+   assert.equal(s.safe(p(D),1.126),false)
+   for(const d of [-1.34,1.3,1.577,2.1,3.8,5.1,7.44])assert.ok(s.safe(p(D+d),1.126),r.id)
+ }
+ around([[-77.6,-46.5],[-78.261,-41.2],[-86.59,-41.72],[-86.58,-44.491],[-87.449,-48.196]])
+ around([[-94.074,-48.697],[-94.351,-42.306],[-104.21,-43.04],[-107.362,-43.47],[-107.913,-49.318]])
+ around([[-132.28,-33.95],[-122.278,-34.15]])
+ around([[-151.769,-51.912],[-152.996,-43.893],[-154.54,-40.756],[-154.632,-39.572]])
+})
+
+test('El Pouet · vuelta por el soportal y las fachadas de la torre',()=>{
+ const path=[[-168.22,-44.12],[-163.16,-42.497],[-157.003,-42.046],[-154.38,-41.83],[-150.523,-41.634],
+   [-138.515,-40.58],[-138.595,-32.346],[-139.108,-25.415],[-152.388,-26.878],[-165.12,-28.069],
+   [-170.684,-28.667],[-174.42,-24.273]]
+ for(let j=1;j<path.length;j++)assert.ok(lineSafe(s,path[j-1],path[j],.356))
+ // Each actual support has a foot at ground level. The glass front
+ // above the middle of the three west shutters casts a shadow only.
+ const {buildings,fronts}=cityBlocks(map)
+ for(const i of [379,381,382,384]){
+   const job=recipe([buildings[i]],0,0,h,()=>40,fronts)
+   const part=job.group[0],tops=shell(job).tops.position
+   const y=Array.from(tops).filter((_,j)=>j%3===1)
+   if(i===379)assert.ok(Math.min(...y)>h(-166.2,-37.4)+2.82)
+   else{
+     assert.ok(Math.min(...y)<h(...part.p[0]))
+     assert.ok(Math.max(...y)>31)
+   }
+ }
+})
+
+test('El Pouet · dos peldaños dentro de la propiedad y casa blanca del garaje',()=>{
+ const rows=lots.rows.filter(r=>r.plot===1142)
+ geometry(rows)
+ assert.equal(checkGates(rows),1)
+ const row=rows.find(t=>t.id==='domingo-arco'),g=row.entries[0],p=d=>row.point(g.u,d)
+ around([p(-1.32),p(g.recess-.389)])
+ const level=d=>h(...p(d))+map.street.pavement(p(d))
+ assert.ok(level(.432)-level(.108)>.1)
+ assert.equal(s.walkable(p(g.recess)),false)
+ around([[-106.42,-11.163],[-106.45,-13.036]])
+ assert.equal(s.walkable([-106.43,-13.66]),false)
 })

@@ -1,3 +1,4 @@
+import {drum} from './cilindro.js'
 import {perforations} from './bloquesCalados.js'
 import {locksmith,streetScreen} from './cerrajeria.js'
 import {cornerSlab} from './voladizos.js'
@@ -135,6 +136,14 @@ export function elevationWall(walls,tiles,block,i,f){
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ if(f.drum)return drum(paint,block,tiles,f.drum)
+ if(f.cantilever){
+   const {p,base}=block
+   for(let k=1;k+1<p.length;k++){
+     const xy=([x,z])=>[x,base,z]
+     quad(trim,xy(p[0]),xy(p[k]),xy(p[k+1]),xy(p[0]))
+   }
+ }
  if(f.lunas)return curtainWall(paint,a,f,low,far)
  if(f.wrap)return cornerGallery(paint,a,f,low,far)
  if(f.stack)return foldingGallery(quad,tiles,block,f.stack)
@@ -335,7 +344,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.station)stationDetails(paint,a,f,far)
  if(f.turret)roundStair(paint,a,f,low,far)
  if(f.sails)shades(paint,a,f)
- if(f.rods||f.mouldings||f.numbers||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
+ if(f.rods||f.mouldings||f.numbers||f.blade||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
  if(f.skirt||f.cheek||f.flowers||f.vane)solana(paint,a,f,tiles)
  if(f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
  if(f.lozenges)lozenges(paint,a,f,far)

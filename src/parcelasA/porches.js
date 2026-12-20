@@ -17,6 +17,14 @@ export function privateGround(map){
  for(const [id,i,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
    if(!matches(b,i,stamp,f))continue
+   if(f.cantilever){
+     // The supporting wall belongs to the neighbouring building. Keep
+     // only a narrow bearing strip behind it at pedestrian level.
+     const [,j]=f.cantilever,n=b.p.length,a=b.p[j],c=b.p[(j+1)%n]
+     const from=(v,d)=>v.map((q,k)=>q+.064*(q-d[k])/dist(v,d))
+     arcades.set(id,[[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]])
+     continue
+   }
    if(f.envelope){
      arcades.set(id,[f.envelope.ring])
      continue

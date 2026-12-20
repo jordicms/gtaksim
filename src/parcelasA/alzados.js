@@ -88,9 +88,13 @@ import {artola} from './artola.js'
 
 import {santVicent} from './santVicent.js'
 
+import {repos} from './repos.js'
+
+import {domingo} from './domingo.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...casco,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
@@ -135,6 +139,15 @@ export function elevations(buildings,joints){
 export function fitGround(block,height){
  // The first row of a suspended bay is a window above an arcade.
  if(block.overhang)return
+ // A suspended BU may have neither posts nor a commercial frontage.
+ // Its first apertures sit one storey above the adjoining footway.
+ const flight=block.elevations[0]?.cantilever
+ if(flight&&!block.fronts){
+   block.base+=flight[0]
+   block.foot=block.base
+   block.overhang=true
+   return
+ }
  // BU can survey the outer edge of stacked balconies as a separate
  // ring around occupied rooms. Recess the supporting walls, then bring
  // the terraces out to that outline. Keep the original survey immutable.

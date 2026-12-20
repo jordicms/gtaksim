@@ -107,6 +107,18 @@ export function locksmith(brush,a,f,tiles){
      }
    }
  }
+ if(f.blade){
+   // A narrow shop sign projecting at right angles to the street.
+   // The two directions can carry different lettering or colours.
+   const [t,y,w,h,tints,lines,ink]=f.blade,u=at(t)
+   slab(tints[0],u,y,.085,h,w+.123,.123)
+   if(tiles)for(const side of [-1,1]){
+     const at=(x,z,d)=>point(u+side*(.056-d),y+z,w/2+.123-side*x)
+     quad(tints[(side+1)/2],at(-w/2,0,0),at(w/2,0,0),at(w/2,h,0),at(-w/2,h,0))
+     plates({numbers:lines.map(([s,b,k])=>[0,b,s,k,ink])},
+      {at,grade:()=>0,face:(c,k,...p)=>quad(c,...p)})
+   }
+ }
  if(!tiles)return
  if(f.numbers)plates({numbers:f.numbers.map(([t,...rest])=>[at(t),...rest])},{
    at:(u,y,d)=>point(u,y,-d),grade:()=>0,

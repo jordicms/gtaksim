@@ -31,7 +31,7 @@ export function sheetMetal({quad},block,profile,tiles){
    for(const part of profile.sections)sheetMetal({quad},block,part,tiles)
    return
  }
- const {n,tilt,top,wall,fall=0,stem,front=0}=profile
+ const {n,tilt=0,top,wall,fall=0,stem,front=0,posts,rafters}=profile
  const {piers,at,depth,w}=parkingPlan(block.p,profile)
  const z=(u,v,h=0)=>{
    const [x,t]=at(u,v)
@@ -50,10 +50,29 @@ export function sheetMetal({quad},block,profile,tiles){
    const point=(k,h)=>[q[k][0],ceiling+h+incline+fall*(side?(k>=2?1:0):level),q[k][1]]
    for(let k=0;k<4;k++){
      const m=(k+1)%4
-     quad(side?'#e4ded0':metal,point(k,-4.13),point(m,-4.13),point(m,-.096),point(k,-.096))
+     quad(side?'#e4ded0':metal,point(k,-top-1),point(m,-top-1),point(m,posts?0:-.096),point(k,posts?0:-.096))
    }
  }
+ // Sometimes BU is a gallery above a completely open passage. The
+ // balcony builder supplies the successive slabs on the adjoining face.
+ if(posts)return
  const from=front/depth
+ if(rafters){
+   // Two uninterrupted headers, open through the full depth. The
+   // intermediate white cross-beams stop at the edge of the survey.
+   const beam=(l,r,s,e,h)=>{
+     band(l,r,s,e,0,col);band(l,r,e,s,-h,metal)
+     for(const u of [l,r])edge(u,s,u,e,-h,0,col)
+     for(const v of [s,e])edge(l,v,r,v,-h,0,col)
+   }
+   for(const u of [.17/w,1-.17/w])beam(u-.068/w,u+.068/w,from,1,.229)
+   const m=tiles?rafters:Math.ceil(rafters/2),step=.064/depth
+   for(let j=0;j<=m;j++){
+     const v=from+step+(1-from-2*step)*j/m
+     beam(0,1,v-step,v+step,.128)
+   }
+   return
+ }
  band(0,1,from,1,0,col)
  band(0,1,1,from,-.077,'#86827a')
  for(const s of [0,1]){

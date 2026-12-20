@@ -1,3 +1,4 @@
+import {letterArch,grilles} from './arquivolta.js'
 import {sheetMetal} from './chapa.js'
 import {drawDeck} from './plataforma.js'
 import {squareRings,gardenFrame} from './alero.js'
@@ -227,6 +228,7 @@ export function boundary(row,kit){
        const [bottom,h,c]=gate.mid
        block(c,u,y+bottom+h/2,d+.026,w,h,.043)
      }
+     if(gate.archText)letterArch({...gate,h},painter)
      if(gate.iron)ironwork({...gate,h},painter)
      if(gate.lanterns)for(const x of [u-gate.lanterns,u+gate.lanterns]){
        block('#4b4238',x,y+1.768,-.123,.067,.042,.261)
@@ -293,6 +295,7 @@ export function boundary(row,kit){
    const n=Math.max(1,Math.ceil((r-l)/1.457))
    for(let j=0;j<n;j++)tiledHead([l+j*(r-l)/n,l+(j+1)*(r-l)/n,h,depth,tint,edge],painter)
  }
+ if(row.fret)grilles(row,painter)
  localEdge(row,painter)
  if(row.umbrellas||row.trellises||row.crooks||row.carports||row.huts)gardenFrame(row,painter)
  if(row.numbers)plates(row,painter)

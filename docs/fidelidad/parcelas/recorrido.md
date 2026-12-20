@@ -294,3 +294,33 @@ Se repitió la prueba de medianeras y piscinas y se añadió una caminata real d
 | 4 este | −68,28 / −55,78 | −63,74 / −55,48 | 1,49 | 4,56 | 7ak |
 
 **Validación.** Las siete pruebas de Artola incluyen la entrada en coche por el 71 desde 3,64 m delante de la cancela, unos 16 m de marcha y la salida en reversa. Se han recorrido a pie los cuatro umbrales y el rellano. En el 4 se llega desde la calle peatonal. A 70 cm por delante no hay paso de coche con radio de 1,13 m. Se conserva el espacio público tal como está. Los itinerarios a B&V y Audire entran por el 71 y continúan por el pasillo. El de Giuliani’s comparte el tramo del Sol. Se comprobaron los tres recorridos GPS de ida y vuelta, unos 871 m en total. Pasaron los 30 controles de comercios, plaza y viario A. El [comparador](comparar.html#a7-vado71) conserva siete pares de este tramo en ambas calidades.
+
+### Bon Repòs y las casas gemelas del 3
+
+**CP 1139.** Se ha tomado el aspecto del [testero de La Corte en noviembre de 2024](comparar.html#a7-bonrepos), con revoco gris perla, zunchos más oscuros y tres persianas limpias. En 7br–7bt, 7bx y 7by se ve la obra en curso. Las imágenes de 2015 (7av–ax, 7bu, 7bz y 7ca), las de 2019 (7bi–bk, 7bm, 7bo–bq) y F1139 justifican el reparto, aunque el ladrillo y algunas pintadas se hayan cubierto. Se ha extendido el gris al frente menos visible de la reforma como estimación.
+
+- Las partes 381, 382 y 384 de BU son losas de las galerías. Se ha retirado el macizo que bajaba hasta el suelo. Se camina entre los pilares exteriores y los cierres de planta baja. La caja que reúne las dos ventanas por piso sobre la persiana central del oeste queda volada (379). En la escalera hay paños de ventilación y pavés a distinto lado del vestíbulo. Se conserva el cuerpo más alto. No se asigna actividad a los antiguos rótulos.
+- El perímetro del jardín sigue la curva de la esquina de CP, con zócalo de piedra, setos en escuadra y el cacto ramificado. El paso de La Corte va entre pilas con faroles y retorna en blanco hasta la barrera. Se conserva la cartela del conjunto. Hacia la piscina se pasa de seto alto a rosal y malla fina, con palmeras y un segundo vallado de protección. El vaso existente y el arbolado público se conservan. Se retiraron los tramos genéricos coincidentes, incluidas las segundas trazas del lindero.
+- La altura de los setos, el dibujo de la reja interior, la posición de su paso, la plegadura de las telas por planta, la proporción exacta de las persianas y el despiece del aparcamiento siguen siendo aproximaciones. En 7bz se ve una hoja entornada. Se han representado las puertas privadas de la calle cerradas.
+
+**CP 1140.** Cuatro entradas y paso central de vehículos en dos cuerpos pareados de ladrillo claro (7ay, 7az, 7ba, 7cb–cf, F1140). El alicatado oscuro del zócalo y sus juntas continúan bajo barrotes, vegetación y lamas. Cambian los buzones y las cajas de servicio. Las dos pérgolas de vigas blancas se pueden atravesar por debajo. Desde arriba se ven las chimeneas de remate negro y las piezas solares. Falta confirmar el equipamiento de la cubierta y el remate lateral más cercano a Ángelo. El portón se ha centrado en el pasillo entre los dos cuerpos y se ha contrastado la anchura de los paños con las fotos. No se presupone que hoy sea una entrada de coche desde la calle peatonal.
+
+| Umbral | Jamba izquierda X / Z | Derecha X / Z | Cotas | Luz | Vista |
+|---|---|---|---|---|---|
+| 5 | −150,49 / −53,04 | −152,52 / −53,19 | 2,24 / 2,26 | 2,04 | 7bz |
+| Bon Repòs, boca de La Corte | −176,66 / −26,62 | −177,06 / −22,83 | 2,36 / 2,35 | 3,81 | 7bv, verja a 1,82 m |
+| 3A | −76,94 / −48,48 | −77,95 / −48,54 | 1,56 / 1,57 | 1,01 | 7cd |
+| 3B | −86,96 / −49,14 | −87,93 / −49,21 | 1,66 / 1,67 | 0,97 | 7cc |
+| Entre B y C | −88,93 / −49,28 | −92,48 / −49,51 | 1,68 / 1,71 | 3,56 | 7cf |
+| 3C | −93,28 / −49,57 | −94,26 / −49,63 | 1,72 / 1,72 | 0,98 | 7cf |
+| 3D | −106,95 / −50,48 | −107,91 / −50,54 | 1,84 / 1,85 | 0,97 | 7cb |
+
+**Control de acceso.** Se recorrieron a pie los ocho pasos, contando la piscina. Se probaron las dos pérgolas, el acceso al vestíbulo y la vuelta bajo las galerías de Bon Repòs (165,5 m de ida y vuelta). Los portones cerrados detienen al coche. Se comprobaron los márgenes delante y detrás con radio de 1,126 m. En la primera aproximación había tres interferencias frontales con elementos de calle. Al ceñir la entrada central al eje del pasillo y ajustar los paños de los extremos, se llega en perpendicular a todas las hojas sin mover bancos, árboles ni postes. El comparador incluye siete encuadres de este tramo, uno desde la casilla contigua para ver el testero de frente y otro desde el giro.
+
+### El Pouet a la altura de Casa Domingo
+
+**CP 1142, BU 403–405 (7bg–7bh, 7bl, 7bn, 7cg–7ck y F1142).** Se conserva el garaje gris con barandilla tubular encima, el zócalo rojo sobre pared blanca casi ciega, los paños de pavés, las contraventanas y la piedra vista de la esquina. La terraza pasa de volumen opaco a un espacio cubierto tras tres filas de ladrillo hueco y reja blanca de lancetas. La bandera y las tres partes del [rótulo del arco](comparar.html#a7-bar) corresponden a mayo de 2019. La [ficha de Casa Domingo](https://carta.menu/restaurants/benicassim/domingo) sirve de contraste del nombre. No se afirma que el establecimiento siga en activo. Faltan una toma reciente y una vista interior del patio. Son aproximadas la posición transversal del arco, la profundidad de la terraza, los dos arbustos, el vuelo del toldo y la caída del tejado.
+
+**Acceso.** La boca, desde −86,46 / −12,20 hasta −84,11 / −11,85, mide 2,38 m, con cota en el centro de 1,46 m. La verja cierra a 83 cm del límite. Dos peldaños de 15 cm de alto llevan hasta ella. En 7ck se ve una rampa portátil que llegaba al pavimento público. No se ha prolongado sobre la calle. La puerta de cochera en BU 403 sigue cerrada. Se probó a pie la aproximación a las dos puertas y se recorrieron 248,9 m de ida y vuelta por El Pouet.
+
+**Rutas a pie de A7.** Tras cerrar el frente del 5, cinco accesos cortaban su seto o los muros del 3. La llegada común gira por el paseo a la altura de −170,14 / −59,80. Se usa también para Lolín, que tenía un margen menor. La llegada al Torreón rodea su terraza por fuera. Se volvieron a revisar los diez recorridos GPS que tocan este tramo con los cierres colocados. Las fichas y la posición de cada escaparate se conservan.

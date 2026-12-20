@@ -94,6 +94,29 @@ export function ornaments(c,{rect,pen,line,circle,bg}){
      rect('#abb0a8',132,0,2,256)
      for(let j=0;j<7;j++)rect('#b2839e',177,110+j*7,53-j*3,2)
    },
+   // Rust-coloured sandstone. Vary the size of the dressed blocks
+   // along each course and keep the pale mortar visible at a distance.
+   rodeno(){
+     bg('#d4b8a2')
+     const rng=random(9145),tones=['#ae7464','#ae7062','#975d52','#995e54','#b26d5b','#9c6257']
+     for(let j=0;j<7;j++){
+       const y=j*256/7
+       for(let x=-42*rng();x<256;){
+         const w=33+24*rng()
+         c.beginPath()
+         for(const [a,b] of [[2,6],[4,2],[w*.67,1],[w-4,2],[w-1,12],[w-2,31],[w-6,35],[6,34],[1,30]])
+           c.lineTo(x+a,y+b+rng())
+         c.closePath()
+         c.fillStyle=tones[Math.floor(tones.length*rng())]
+         c.fill()
+         for(let m=0;m<85;m++){
+           const l=x+3+(w-8)*rng(),v=y+3+29*rng()
+           rect(m%3?'#7b413339':'#ffe6ca4a',l,v,.9+4*rng(),1+3*rng())
+         }
+         x+=w
+       }
+     }
+   },
    laja(){
      bg('#afa498')
      const rng=random(657)
