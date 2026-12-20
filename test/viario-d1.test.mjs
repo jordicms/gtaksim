@@ -3,9 +3,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,segment,buildingIndex} from '../src/geo.js'
 import {survey} from '../src/survey.js'
+import {initialize} from '../src/rapier.js'
+import {contacts} from '../src/contact.js'
+import {following,sweptClear} from '../src/traffic.js'
 import {simulation} from '../src/sim.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
+import {puentes} from '../src/viario/d1/puentes.js'
 import {liberaCalzada} from '../src/viario/d1/bodega.js'
 import {committedExit,runningLane} from '../src/viario/traffic.js'
 
@@ -236,4 +240,143 @@ test('D1 · reserva accesible junto al ambulatorio y llegada de Esport Salut sin
  const local=JSON.parse(readFileSync('data/locales.json')).find(t=>t.id==='sport-salut')
  assert.ok(game.walkable(local.walk,.6))
  assert.ok(!d1.slots.some(t=>dist(t.p,local.walk)<3))
+})
+
+test('D1 · ambas ruedas y los dos ejes conservan apoyo al entrar y al salir de cada tablero',()=>{
+ const s=game
+ for(const [id,p,cota] of ejes){
+   const superior=s.net.edges.find(e=>e.r.id===id)
+   for(const k of [-1,1]){
+     const ramal=p===nacional?(k>0?170245647:214434078):(k>0?24030353:24277651)
+     const acceso=s.net.edges.find(e=>e.r.id===ramal)
+     for(const d of p===nacional?[-2.25,1.22,4.7]:[-1.58,1.58]){
+       // Entrar por la rampa y salir marcha atrás, sin recolocar el nivel.
+       const m=p.l/2
+       s.car=p.at(k*(m+4),d);s.foot=null;s.bridge.travel(acceso.r)
+       for(let n=-84;n<=84;n++){
+         const t=k*(m+Math.abs(n)*.1-4.4)
+         const e=Math.abs(t)>m?acceso:superior
+         s.car=p.at(t,d);s.bridge.update()
+         const otro={p:s.car,e}
+         assert.ok(!s.bridge.different(s,otro))
+         for(const H of [s.bridge.heightFor(s),s.bridge.heightFor(otro)]){
+           for(const eje of [-1.5,1.5])for(const rueda of [-.79,.79]){
+             const u=t+eje,q=p.at(u,d+rueda)
+             cerca(H(...q),Math.abs(u)<m?cota(u):height(...q),.003)
+           }
+           const y=u=>H(...p.at(t+u,d))
+           assert.ok(Math.abs(y(1.5)-y(-1.5))<.299,'Cabeceo '+id+' en '+t)
+           assert.ok(Math.abs(y(.9)+y(-.9)-2*y(0))<.055,'Salto '+id+' en '+t)
+         }
+       }
+     }
+   }
+ }
+})
+
+test('D1 · los taludes no invaden las bandas de rodadura, el ramal ni el camino de festivales',()=>{
+ for(const id of [23912721,170245651,24030353,24277651,24811688,263078645,24277288,1150499669]){
+   const r=run(id),d=r.w/2-.23
+   for(let i=0;i<r.length-.25;i+=.25)for(const k of [-1,1]){
+     const p=r.at(i,k*d),q=r.at(i+.25,k*d)
+     const y=height(...p),l=dist(p,q)
+     assert.ok(Math.abs(height(...q)-y)/l<.106,'Rasante '+id+' en '+p)
+     // El tramo norte de 24277288 queda sobre el relieve heredado.
+     if(id===24277288&&(p[1]<514||p[1]>566))continue
+     assert.ok(Math.abs(height(...r.at(i))-y)/d<.102,'Arcén '+id+' en '+p)
+   }
+ }
+})
+
+test('D1 · el esviaje de las vías y los dos estribos de la nacional coinciden en imagen y colisión',()=>{
+ const s=game
+ for(const [id,p,cota] of ejes){
+   for(const [i,m] of p.estribos.entries()){
+     for(const punto of m.slice(0,2))cerca(p.portal(...punto),i?p.hasta:p.desde)
+     for(let j=0;j<=20;j++){
+       const q=m[0].map((x,k)=>x+(m[1][k]-x)*j/20),t=p.s(...q)
+       assert.ok(t>-p.l/2&&t<p.l/2)
+       assert.ok(!s.bridge.allows(q,.32,{p:q,onBridge:false}))
+       assert.ok(cota(t)-height(...q)>(p===nacional?5.25:6.95),'Estribo sin gálibo en '+q)
+       if(Math.abs(p.d(...q))<p.semi-1.6){
+         const v={p:q,e:s.net.edges.find(e=>e.r.id===id)}
+         assert.ok(s.bridge.allows(q,1.08,v),'El muro no corta el tablero')
+       }
+     }
+   }
+   for(const k of [-1,1]){
+     const u=p.at(0,k*(p.ancho+1.5))
+     assert.ok(s.bridge.allows(u,.32,{p:u,onBridge:false}))
+   }
+ }
+})
+
+test('D1 · Rapier y el contacto clásico separan los tres carriles de la N‑340 y mantienen los alcances en las rampas',async()=>{
+ const api=await initialize()
+ const s=simulation(map)
+ const e=id=>s.net.edges.find(q=>q.r.id===id)
+ function caso(p,propia,otra,a,b,choca){
+   s.free()
+   s.car=p;s.foot=null;s.angle=a;s.speed=12;s.damage=0;s.crash=0
+   s.bridge.travel(propia.r)
+   const v={p:choca?move(p,a,2*s.vehicle.size[0]+.06):p.slice(),a:b,seed:.01,v:choca?0:11,e:otra,model:s.vehicle}
+   s.traffic=[v];s.parked=[]
+   assert.equal(s.bridge.different(s,v),!choca)
+   if(!choca){
+     const u={p:s.car,a,seed:.16,v:12,e:propia}
+     assert.ok(sweptClear(v,b,p,[u,v],s.bridge))
+     assert.equal(following(v,b,s,14),14)
+     contacts(s,()=>true)
+     cerca(s.speed,12)
+   }
+   const motor=api.street(s,map.street.pass.roadHeight)
+   try{
+     motor.begin()
+     s.car=move(s.car,a,.2);v.p=move(v.p,b,v.v/60)
+     s.bridge.update()
+     motor.step(1/60,q=>s.safe(q,.12))
+     contacts(s,()=>true,motor.handles)
+     assert.equal(motor.stats.steps,1)
+     assert.equal(motor.stats.hits,choca?1:0,'Contacto en '+p)
+     if(choca)assert.ok(s.speed<11&&s.damage>0)
+     else{cerca(s.speed,12,.003);assert.equal(s.damage,0)}
+   }finally{motor.dispose()}
+ }
+ const p=nacional
+ for(const id of [373006095,373006099,373015195]){
+   const r=run(id),t=r.project(...p.at(0,0)).s
+   const o=r.at(t),a=r.angle(t)
+   caso(o,e(id),e(170245644),a,p.angle,false)
+   caso(o,e(170245644),e(id),p.angle,a,false)
+ }
+ for(const [id,puente] of ejes)for(const k of [-1,1]){
+   const ramal=puente===nacional?(k>0?170245647:214434078):(k>0?24030353:24277651)
+   for(const dir of [-1,1]){
+     const a=puente.angle+(dir<0?Math.PI:0)
+     const q=puente.at(k*puente.l/2-2.3*dir,dir*1.46)
+     caso(q,e(dir===k?id:ramal),e(dir===k?ramal:id),a,a,true)
+   }
+ }
+})
+
+test('D1 · los dos tableros generan una sola capa cada uno y las piezas de las aletas quedan dentro del enlace',()=>{
+ const firmes=[]
+ let piezas=0
+ const batch={add(_,color,x,y,z,w,h,d){
+   assert.ok(++piezas<1100&&[x,y,z,w,h,d].every(Number.isFinite))
+   const p=x< -1400?ferrocarril:nacional
+   assert.ok(Math.abs(p.s(x,z))<=p.l/2+.03&&Math.abs(p.d(x,z))<=p.ancho+.01)
+   assert.ok(h>0&&w>0&&d>0)
+ }}
+ puentes({height,batch,asphalt:{quad:(...q)=>firmes.push(q)},paint:{quad(...q){
+   for(const p of q.slice(0,4))assert.ok(p.every(Number.isFinite))
+ }}})
+ assert.equal(firmes.length,2)
+ for(const [i,[,p,cota]] of ejes.entries()){
+   for(const [x,y,z] of firmes[i].slice(0,4)){
+     cerca(Math.abs(p.d(x,z)),p.semi)
+     cerca(Math.abs(p.s(x,z)),p.l/2)
+     cerca(y,cota(p.s(x,z))+.021)
+   }
+ }
 })
