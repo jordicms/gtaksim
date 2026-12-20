@@ -50,7 +50,8 @@ const testing=['breve','30','60'].includes(soak)
 let run
 const diagnostic=window.brisaTools?.diagnostics($('view'))
 const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
-const coarse=testing||compare||matchMedia('(pointer:coarse)').matches
+const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
+ (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 const controller=qualityController(coarse)
 let policy='manual'
@@ -469,7 +470,7 @@ function controls(){
  addEventListener('resize',()=>{
    touch.clear();clearTimeout(resizeTimer)
    resizeTimer=setTimeout(()=>{
-     if(!document.hidden&&!lost&&innerWidth&&innerHeight){
+     if(!document.hidden&&(!lost||flat)&&innerWidth&&innerHeight){
        resize();diagnostic?.event('resize',[innerWidth,innerHeight])
      }
    },100)
@@ -515,7 +516,7 @@ function resize(){
  showResolution()
  if(s.photos.lens)pictures.redraw()
  text('quality',policy==='manual'?high?'Calidad alta':'Calidad eco':profileName());text('flat',flat?'Vista 3D':'Vista cenital')
- $('quality').disabled=$('flat').disabled=!view
+ $('quality').disabled=$('flat').disabled=!view||lost
  $('graphicsSettings').hidden=flat||!view?.graphicsStats||!!s.photos.lens
 }
 function places(){
@@ -527,6 +528,9 @@ function places(){
 }
 function menu(id){
  paused=true;keys={};touch?.clear()
+ clock.stop();run?.suspend();controller.suspend();diagnostic?.reset()
+ view?.adapt(0,false)
+ tours?.frame(performance.now(),false)
  $('menu').hidden=false;$('hud').hidden=true
  document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))
  document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===id);$(el.dataset.tab).hidden=el.dataset.tab!==id})
@@ -585,7 +589,10 @@ function menu(id){
 }
 function resume(){
  $('menu').hidden=true;$('hud').hidden=false;paused=false;previous=performance.now();frameTime=0
- if(sound?.enabled)sound.ctx.resume()
+ if(ready&&!document.hidden&&(!lost||flat)){
+   if(sound?.enabled)sound.ctx.resume().catch(()=>{})
+   clock.start()
+ }
  document.activeElement?.blur()
 }
 function toggleAudio(){
@@ -700,7 +707,7 @@ function savePhoto(blob){
 function loop(ms){
  const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
- if(lost)return
+ if(lost&&!flat)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
  view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
@@ -755,7 +762,7 @@ function suspendGame(){
  controller.suspend();view?.adapt(0,false)
 }
 function wakeGame(){
- if(!ready||document.hidden||lost)return
+ if(!ready||document.hidden||lost&&!flat)return
  previous=performance.now();frameTime=0
  if(restorePending){
    restorePending=false
@@ -765,7 +772,7 @@ function wakeGame(){
  }
  resize()
  if(sound?.enabled&&!paused)sound.ctx.resume().catch(()=>{})
- clock.start()
+ if(!paused)clock.start()
 }
 function lifecycle(canvas){
  document.addEventListener('visibilitychange',()=>document.hidden?suspendGame():wakeGame())
@@ -776,8 +783,17 @@ function lifecycle(canvas){
  canvas.addEventListener('webglcontextlost',event=>{
    event.preventDefault()
    lost=true;suspendGame()
-   $('contextStatus').hidden=false
+   $('contextStatus').hidden=flat
+   if(flat)wakeGame()
  })
+ $('contextFlat').onclick=()=>{
+   if(!lost||!ready)return
+   flat=true;photoPending=false
+   if(s.photos.lens)pictures.close()
+   $('contextStatus').hidden=true
+   diagnostic?.event('fallback','cenital',true)
+   wakeGame()
+ }
  canvas.addEventListener('webglcontextrestored',()=>{
    // Three restores renderer internals synchronously. Invalidate dependent
    // targets only after its listener has also run.
@@ -924,7 +940,7 @@ async function boot(){
  ready=true
  if(!lost&&!document.hidden){
    if(restorePending)wakeGame()
-   else{loop(now);clock.start()}
+   else{loop(now);if(!paused)clock.start()}
  }
  brisaLoading.done()
  keepOnDevice()

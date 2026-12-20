@@ -92,7 +92,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
    function update(d,r){
      const far=d>r.draw*.65+(level==='shell'?32:0)
      const next=far?'skyline':'shell'
-     if(spec.group.length&&(level!==next||(!parts.length&&d<105))){
+     if(spec.group.length&&(level!==next||(state.lod<0&&d<105))){
        shellJob?.abort()
        shellJob=new AbortController()
        level=next

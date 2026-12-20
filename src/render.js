@@ -97,7 +97,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    post.resize(graphics?.post?.enabled??high)
  }
  function resize(high,mode='auto'){
-   if(!high)reflectionsAt.release()
+   if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
    const profile=displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
    if(graphics?.stable){

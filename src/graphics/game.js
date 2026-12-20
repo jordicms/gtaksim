@@ -89,8 +89,8 @@ export function createView(canvas,map,s,mobile,car,models,options){
    if(stage!==previousStage){
      previousStage=stage
      const config=settings(stage,mobile)
-     display?.dispose()
-     showing=false
+     const rebuild=!display||quality.high!==config.high
+     if(rebuild){display?.dispose();showing=false}
      quality=profile(config.id,{width:innerWidth,height:innerHeight,mobile})
      graphics.ground=config.ground??quality.ground
      graphics.air=quality.air
@@ -101,7 +101,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
      cache.setLimit(quality.assetBytes)
      post.enabled=config.post
      applyShadows(context.sun,context.renderer,config.shadows)
-     display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
+     if(rebuild)display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
    }
