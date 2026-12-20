@@ -16,13 +16,8 @@ export function enC4(x,z){
  return j===-5&&i>=-5&&i<=0
 }
 
-// Llegan de C2 y conservan su sección: la Gran Avinguda al norte de la
-// glorieta y los bulevares de la Bartola y la Parreta.
-//
-// Los últimos 28 m de la Corte no entran: su paso de peatones queda a 2 m
-// del límite con C2 y el rebaje daría una cota de acera distinta a cada
-// lado del límite.
-export const deC2=[467794307,37524043,23958845]
+// Llegan de C2. El rebaje de la Corte se comparte con el tramo sur.
+export const deC2=[169409381,467794307,37524043,23958845]
 
 // Conde Bau sigue al norte, fuera del lote, con esta sección.
 export const CONDE_BAU=[4.4,6.6,6.6,'b1']
@@ -62,6 +57,7 @@ export const perfiles=new Map([
 ])
 
 export const acceso=new Set()
+export const ensanches=[[169409381,-1,-720,-747.9,1.5,4.6]]
 
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales, en el sentido almacenado.
@@ -96,6 +92,7 @@ export const aceras=[
 
 // Pasos mapeados sobre vías con perfil.
 export const pasos=[
+ [169409381,-722.1],
  [23995945,-186.1],[469742615,-462.1],[23958841,-488.5],[23958841,-677.4],
  [71810116,-721.9],[71810116,-846],[470381886,-622.6],[24030582,-896.2],
  [467794307,-754.4],[37524043,-763.8],[23958845,-758.9]

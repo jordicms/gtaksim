@@ -133,7 +133,8 @@ test('Cota y colisión coinciden a ambos lados de Z = −540',()=>{
      }
    }
  }
- assert.equal(pares,compartidas.length)
+ // La Corte se une ahora a C1 en el sur y a C4 en el norte.
+ assert.equal(pares,compartidas.length+1)
 })
 
 test('No se duplican plazas, pasos, vados ni coches con otros lotes',()=>{

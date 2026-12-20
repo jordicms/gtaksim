@@ -249,7 +249,8 @@ export function footHeight(runs,corners=[]){
        }
      }
      const {s,d,offset}=r.project(x,z),k=offset<0?-1:1
-     if(d>Math.max(outer(r,s,k),r.w/2)||d>Math.abs(offset)+.03)continue
+     const joined=s===0&&r.joinsStart||s===r.length&&r.joinsEnd
+     if(d>Math.max(outer(r,s,k),r.w/2)||d>Math.abs(offset)+(joined?1e-10:.03))continue
      if(r.kind==='alameda'){
        if(s>5.22&&s<r.length-3.85)y=Math.max(y,.047)
        continue

@@ -105,6 +105,12 @@ export function joinCuts(v){
    if(!w)continue
    for(const s of [0,u.length])for(const t of [0,w.length]){
      if(dist(u.at(s),w.at(t))>1e-6)continue
+     // En una unión recta manda la normal del corte. La tolerancia del
+     // extremo redondeado proyectaba la acera vecina sobre el rebaje.
+     if(Math.cos(u.angle(s)-w.angle(t))>.999999){
+       if(s)u.joinsEnd=true
+       else u.joinsStart=true
+     }
      for(const c of w.cuts){
        const gap=Math.abs(c.s-t)
        if(c.joined||gap>c.width/2+.88)continue

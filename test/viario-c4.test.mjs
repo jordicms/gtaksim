@@ -137,6 +137,25 @@ test('Cota y colisión coinciden a ambos lados de Z = −720',()=>{
  assert.equal(pares,compartidas.length)
 })
 
+test('La rampa de la Corte cruza de C2 a C4 sin meseta artificial ni segundo paso',()=>{
+ const sur=a.c2.runs.get(169409381),norte=run(169409381)
+ const [m]=norte.marks
+ assert.deepEqual(m.p,[-97.4,-722.1])
+ assert.equal(sur.cuts.filter(c=>c.joined&&c.s>sur.length).length,1)
+ for(const k of [-1,1]){
+   let prev=1
+   for(let i=-20;i<=24;i++){
+     const r=i<0?sur:norte,s=i*.05+(i<0?r.length:0)
+     const p=r.at(s,k*(edge(r,s,k)+.4)),y=map.street.northPavement(...p)
+     assert.ok(Math.abs(y-(i<0?a.c2:b).pavement(...p))<1e-8)
+     assert.ok(y>0&&y<prev+1e-8&&(i===-20||prev-y<.006),y)
+     assert.ok(game.walkable(p))
+     prev=y
+   }
+   assert.equal(prev,.022)
+ }
+})
+
 test('No se duplican plazas, pasos, vados ni coches con otros lotes',()=>{
  for(const o of lots)if(o!==b)for(const s of o.slots)for(const t of b.slots)assert.ok(dist(s.p,t.p)>1.9,'plaza doble en '+s.p)
  const marcas=lotMarks(a)
