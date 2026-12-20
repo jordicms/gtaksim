@@ -19,19 +19,25 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
 
 // Answer with the network. After a wait, or without a connection, use the stored copy.
-async function fresh(event,key){
- const cache=await caches.open(SHELL).catch(()=>null)
- if(!cache)return fetch(event.request)
- const old=await cache.match(key)
- const network=fetch(event.request).then(async response=>{
-   if(response.ok&&response.status===200)await cache.put(key,response.clone()).catch(()=>{})
-   return response
+function fresh(event,key){
+ // Register the background write during dispatch. Return headers immediately
+ // so loading the HTML never waits for a second complete copy in Cache API.
+ const network=caches.open(SHELL).catch(()=>null).then(async cache=>{
+   const old=await cache?.match(key).catch(()=>null)
+   const remote=fetch(event.request).then(response=>{
+     const written=cache&&response.status===200?cache.put(key,response.clone()).catch(()=>{}):null
+     return {response,written}
+   })
+   return {old,remote}
  })
- if(!old)return network
- event.waitUntil(network.catch(()=>{}))
- let timer
- const late=new Promise(resolve=>{timer=setTimeout(resolve,key===home?3500:6000,old)})
- return Promise.race([network.then(response=>response.ok?response:old,()=>old),late]).finally(()=>clearTimeout(timer))
+ event.waitUntil(network.then(({remote})=>remote).then(({written})=>written).catch(()=>{}))
+ return network.then(({old,remote})=>{
+   if(!old)return remote.then(({response})=>response)
+   let timer
+   const late=new Promise(resolve=>{timer=setTimeout(resolve,key===home?3500:6000,old)})
+   return Promise.race([remote.then(({response})=>response.ok?response:old,()=>old),late])
+     .finally(()=>clearTimeout(timer))
+ })
 }
 
 async function checked(bytes,hash){

@@ -215,3 +215,51 @@ test('Dos impactos consecutivos conservan escalas, orientación y reinicio indep
  assert.deepEqual(mesh.instanceMatrix.array,before)
  mesh.dispose();assert.deepEqual(released,[0,1])
 })
+
+import {touchControls} from '../src/touch.js'
+test('Dos pulgares, cancelación parcial y giro de pantalla liberan el control correcto',()=>{
+ const captured=new Set()
+ const el=()=>({
+   classList:{add(){},remove(){}},querySelector:()=>({style:{}}),querySelectorAll:()=>[],
+   getBoundingClientRect:()=>({x:0,y:0,width:120}),
+   setPointerCapture:id=>captured.add(id),hasPointerCapture:id=>captured.has(id),
+   releasePointerCapture:id=>captured.delete(id)
+ })
+ const nodes={moveStick:el(),lookStick:el(),touch:el(),view:el(),aerial:el()}
+ const touch=touchControls(name=>nodes[name],{active:()=>true,depart(){},look(){}})
+ const event=(pointerId,clientX=60,clientY=60)=>({pointerId,clientX,clientY,button:0,preventDefault(){}})
+ for(let i=0;i<20;i++){
+   nodes.moveStick.onpointerdown(event(1))
+   nodes.lookStick.onpointerdown(event(2))
+   nodes.moveStick.onpointerdown(event(3))
+   nodes.moveStick.onpointermove(event(1,60,0))
+   nodes.lookStick.onpointermove(event(2,120))
+   const drive=touch.input({},false)
+   assert.equal(drive.up,1);assert.ok(drive.lookX>2)
+   assert.equal(touch.input({},true).stick.value,1)
+   captured.delete(2);nodes.lookStick.onpointercancel(event(2))
+   assert.equal(touch.looking,false)
+   assert.equal(touch.input({},false).up,1)
+   touch.clear();touch.clear()
+   assert.deepEqual(touch.input({},false),{})
+   assert.equal(captured.size,0)
+ }
+})
+
+test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agotada',async()=>{
+ const handlers={},scope='https://example.test/brisa/'
+ const self={registration:{scope},addEventListener:(k,fn)=>handlers[k]=fn}
+ let rejectWrite,finished=false
+ const cache={match:async()=>null,put:()=>new Promise((resolve,reject)=>{rejectWrite=reject})}
+ runInNewContext(read('src/sw.js','utf8'),{self,caches:{open:async()=>cache},URL,Response,
+   setTimeout,clearTimeout,fetch:async()=>new Response('lista')})
+ let reply,pending
+ handlers.fetch({request:{url:scope,method:'GET',mode:'navigate',headers:new Headers()},
+   waitUntil:p=>pending=p.then(()=>finished=true),respondWith:p=>reply=p})
+ assert.ok(pending)
+ assert.equal(await (await reply).text(),'lista')
+ assert.equal(finished,false)
+ rejectWrite(Error('QuotaExceededError'))
+ await pending
+ assert.equal(finished,true)
+})
