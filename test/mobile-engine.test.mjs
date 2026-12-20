@@ -187,3 +187,31 @@ test('Las luces se reagrupan sin cambiar las transformaciones y vuelven con el j
  update(0,0,1250)
  assert.equal(mesh.count,4)
 })
+
+import {bindProp} from '../src/impactView.js'
+import {Object3D,Vector3} from 'three'
+test('Dos impactos consecutivos conservan escalas, orientación y reinicio independientes',()=>{
+ const mesh=new InstancedMesh(box,undefined,2)
+ const draw=[],released=[]
+ const register=(kind,x,z,a,fn)=>{draw.push(fn);return ()=>released.push(x)}
+ const pose=new Object3D(),axis=new Vector3()
+ for(let i=0;i<2;i++){
+   pose.position.set(i,5,7);pose.scale.set(i+1,2.2,3)
+   pose.rotation.set(.11*i,.125,.2);pose.updateMatrix()
+   mesh.setMatrixAt(i,pose.matrix)
+   bindProp(mesh,i,pose.matrix.clone(),{register})
+ }
+ const before=mesh.instanceMatrix.array.slice()
+ for(let i=0;i<2;i++){
+   draw[i]({hit:true,p:[i,6],tilt:.4,dir:.55})
+   const original=new Matrix4().fromArray(before,16*i)
+   original.decompose(pose.position,pose.quaternion,pose.scale)
+   pose.position.set(i,5+.235*Math.sin(.4),6)
+   pose.rotateOnWorldAxis(axis.set(-Math.cos(.55),0,-Math.sin(.55)),.4)
+   pose.updateMatrix()
+   pose.matrix.elements.forEach((v,j)=>assert.ok(Math.abs(mesh.instanceMatrix.array[i*16+j]-v)<1e-6))
+ }
+ draw[1]({hit:false});draw[0]({hit:false})
+ assert.deepEqual(mesh.instanceMatrix.array,before)
+ mesh.dispose();assert.deepEqual(released,[0,1])
+})
