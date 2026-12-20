@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · BLOQUE · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.03em;margin:0 auto 0 0;font-weight:600}
+small,a{color:#89dfd1}small{font-size:.77rem;letter-spacing:.11em}
+button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.53em .8em;cursor:pointer;font:inherit;max-width:100%}
+button[aria-pressed=true]{color:#10292e;background:#a4ecdc}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.6em 0 .65em}
+figure{margin:0}figcaption{font-size:.92em;letter-spacing:.065em;margin-bottom:.6em}
+img{display:block;width:100%;height:auto;border-radius:4px}p{margin:.5em 0 0;color:#d4e5e3;font-variant-numeric:tabular-nums}
+footer{padding-top:.8em}footer a{font-size:.9em}footer span{flex:1}
+@media(max-width:850px){main{grid-template-columns:1fr;margin-top:1em}h1{width:100%}body{padding:16px}nav{gap:6px}}
+</style>
+<header><h1><small>BRISA &nbsp; / &nbsp; BLOQUE</small><br>Benicàssim a pie de calle</h1>
+<nav aria-label="Cámara"><button id="prev" aria-label="Vista anterior">←</button><select id="where" aria-label="Punto de vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav>
+<nav aria-label="Perfil"><button id="alta">Alta</button><button id="eco">Eco</button></nav></header>
+<main><figure><figcaption>01 &nbsp; ANTES</figcaption><a id="left"><img alt="Antes de intervenir"></a></figure>
+<figure><figcaption>02 &nbsp; DESPUÉS</figcaption><a id="right"><img alt="Después de intervenir"></a></figure></main>
+<p id="info" aria-live="polite"></p>
+<footer><a href="mediciones.csv">Mediciones por vista</a><a href="README.md">Fuentes y límites</a><span></span><small>CAMBIA DE VISTA CON ← →</small></footer>
+<script>
+const frames=LISTA_DE_VISTAS
+const el=id=>document.getElementById(id)
+const select=el('where')
+let profile='Alta'
+frames.forEach(([name,cell],i)=>select.add(new Option(String(i+1).padStart(2,'0')+'  ·  '+name.replaceAll('-',' ')+'  ('+cell+')',i)))
+function show(i,mode=profile){
+ i=(i+frames.length)%frames.length
+ select.value=i
+ profile=mode
+ const [name,cell,id,x,z,heading,eye]=frames[i]
+ for(const q of ['Alta','Eco'])el(q.toLowerCase()).setAttribute('aria-pressed',mode===q)
+ for(const [a,dir] of [['left','antes'],['right','despues']]){
+   const src=dir+'/'+mode+'-'+name+'.webp'
+   el(a).href=src
+   el(a).firstElementChild.src=src
+ }
+ el('info').textContent='Casilla '+cell+'   ·   X '+x+' m   ·   Z '+z+' m   ·   '+heading+'°   ·   Cota de cámara '+eye+' m   ·   '+(mode==='Alta'?'1280 × 720':'844 × 390')
+}
+select.onchange=()=>show(+select.value)
+el('prev').onclick=()=>show(+select.value-1)
+el('next').onclick=()=>show(+select.value+1)
+el('alta').onclick=()=>show(+select.value,'Alta')
+el('eco').onclick=()=>show(+select.value,'Eco')
+onkeydown=e=>{
+ if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))show(+select.value+(e.key==='ArrowRight'?1:-1))
+}
+show(Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>

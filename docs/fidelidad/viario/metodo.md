@@ -1,0 +1,33 @@
+# Cómo leer las fichas del viario · C4 revisado y siguientes
+
+## Referencias
+
+- La selección del usuario contiene 167 celdas de 180 m. El archivo `sectores.json` de partida tiene SHA-256 `8ba8a79df2ee9128b2a2ce6d6b1e75e93fef676e7db70020fd5df193b5669bf7`. Las fichas identifican cada celda por suelo entero de X/180 y Z/180. Los ejes del juego crecen hacia el mar y hacia Castelló. El [plano del Ayuntamiento](https://turismo.benicassim.es/wp-content/uploads/2021/04/PLANO_BENICASSIM_2021.pdf#page=1) sirve de control de nombres, red y destinos. Los detalles de cada calle se han cotejado aparte.
+- Se parte de la [red](../../../data/benicassim.json) de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright) y las [parcelas](../../../data/plots.json) de la [Dirección General del Catastro, INSPIRE](https://www.catastro.hacienda.gob.es/esp/inspire.asp), municipio 12028. Se ha cotejado la posición del eje con el vuelo, las fachadas y ambos linderos. La alineación catastral puede incluir suelo de uso público. Una discrepancia es un aviso para revisar. Por sí sola no acredita el régimen de paso.
+- Obra derivada de [PNOA Máxima Actualidad · IGN/CNIG](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [scne.es](https://www.scne.es). [Consultas por zona](ortofotos.md) del 20 de diciembre de 2026. Reproyección de los mosaicos a la planta del juego, cuadrícula de 0,20 m, lectura de franjas rectificadas perpendiculares al eje y contraste con las panorámicas indicadas en cada ficha. A falta de levantamiento de campo, se estima ±0,5 m para los bordes bien visibles, peor bajo las copas. La resolución remuestreada y los decimales de configuración no dan precisión topográfica.
+- El [MDT05 del IGN](https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion4258_5&subset=Lat(40.026,40.078)&subset=Long(0.038,0.091)&format=image/tiff) se contrasta con la cota que usa el juego a intervalos de 4 m o menos. La respuesta está cuantizada al metro. Una diferencia de un metro en un ramal de 15 m cambia la pendiente aparente unos 6,7 puntos. El dato sirve para comprobar tendencias largas. Se conserva la base altimétrica continua en los umbrales y en las transiciones con parcelas y playas.
+- En `calle.md` se enlaza la fotografía consultada y se indica su fecha visible, por separado del día de consulta. La foto permite distinguir orientación de plazas, señal, superficie y tipo de mobiliario. Su fecha puede discrepar del vuelo. Los árboles bajo copa conjunta, la posición fina de un poste, el tono de una loseta y el ancho tapado por coches se estiman. El tráfico y el uso de las plazas se simulan. Se excluyen instalaciones temporales sin confirmar. No se distribuye fotografía de terceros.
+
+## Archivos de cada revisión
+
+- `secciones.csv` recoge la calzada útil y la acera, las bandas reservadas y las vías compartidas. Derecha e izquierda siguen el orden de los puntos del eje. `casillas.csv` mide por muestreo de la red de partida cada medio metro. Incluye servicios privados en el residual. Las vías a pie se contabilizan aparte. Un tramo de borde se reparte entre las celdas que atraviesa.
+- `cotas.csv` da las coordenadas del principio y fin de cada perfil en metros locales, pendiente entre extremos y diferencia mediana juego menos MDT. Incluye la mediana de la primera intersección lateral con parcela, truncada a 13 m en la mayoría de las secciones.
+- `lindes.csv` recoge los intervalos donde la proyección en planta alcanza una parcela o la huella de planta baja. Se muestrea longitudinalmente cada metro y lateralmente cada 20 cm. Se dan el punto de mayor discrepancia, el último contacto, la distancia lateral desde el eje y el exceso máximo en metros. Se respeta el hueco de las bocas. Este control también detecta jardines y vías interiores catastradas. `accesos.csv` da las coordenadas de puerta y bordillo, anchura, rebaje y cota. Se conservan las entradas privadas. `mobiliario.csv` inventaría las piezas del sublote, además de las ya presentes en la ciudad.
+- `comparar.html` abre sin servidor y usa las capturas de la compilación local con el mismo encuadre. `camaras.json` fija nombre, vía de referencia, X, Z y giro. `mediciones.csv` mide cada vista por perfil. `lecturas.json` conserva la información del navegador. Se usa el mismo minuto y la altura del ojo de la primera toma, 1280 × 720 en Alta y 844 × 390 en Eco con DPR 1. Se comprueban las matrices de vista y proyección. Eco se ejecuta con el perfil táctil emulado en Chrome de escritorio. Las medianas de intervalos de animación están limitadas por la pantalla y dependen de la carga del equipo. Las llamadas, triángulos y memoria de geometría son del motor. El tiempo de fotograma no predice el rendimiento de un móvil físico.
+- Las sesiones de `recorridos.mjs` son simulaciones locales. El coche usa el GPS y el movimiento de los cuatro modelos con Rapier. La a pie comprueba el paso dentro del ancho útil, los cruces y empalmes. Se distingue un punto ocupado en la línea de muestreo de una sección sin salida. La de tráfico comprueba sentidos y aparcados en intervalos de 95 s. Las esperas máximas son de esa ventana. La de comercios comprueba las llegadas a locales. La comprobación de paso del juego no certifica el cumplimiento de normativa urbanística.
+
+## Reproducción
+
+Desde la raíz del juego con las dependencias del proyecto, Chrome accesible, Python 3 y Pillow. La variable `MDT` apunta al GeoTIFF anterior. Las mediciones y las fotografías quedan fuera de la compilación y de los recursos de distribución.
+
+```sh
+npm run check
+node scripts/fidelidad/recorridos.mjs c4
+node scripts/fidelidad/recorridos.mjs c4 --pie
+node scripts/fidelidad/recorridos.mjs c4 --trafico
+node scripts/fidelidad/recorridos.mjs c4 --comercios
+FICHA=c4r MDT=/ruta/terreno.tif node scripts/fidelidad/tablas.mjs c4 -5,-5 -4,-5 -3,-5 -2,-5 -1,-5 0,-5
+python3 scripts/fidelidad/alcance.py /ruta/sectores.json
+```
+
+Para cada versión se recompila con `npm run build` y se ejecuta `scripts/fidelidad/perspectivas.mjs` con `FRAMES` apuntando al mismo archivo de cámaras y `DIR` a una carpeta temporal con sufijo `-antes` o `-despues`. En la segunda se pasa `BEFORE` apuntando a la primera. En la copia que contiene las herramientas de medida, `python3 scripts/fidelidad/contraste.py c4r /ruta/temporal` comprueba y escribe la pareja desde `c4r-antes` y `c4r-despues`. La revisión de C4 usa el identificador de juego `c4` y el directorio de ficha `c4r`. En las siguientes coincide el nombre.

@@ -33,7 +33,7 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 const locales=JSON.parse(readFileSync('data/locales.json'))
 linkAirport(map)
 const {viario,parked}=map.street=survey(map)
-const lotes={a:viario,b1:viario.b1,b2:viario.b2,b3:viario.b3,b4:viario.b4,b5:viario.b5,c1:viario.c1,c2:viario.c2,c3:viario.c3,c4:viario.c4},lote=viario[nombre]
+const lotes={a:viario,...Object.fromEntries(Object.entries(viario).filter(([,p])=>viario.lots.includes(p)))},lote=viario[nombre]
 const eje=id=>map.roads.find(r=>r.id===id)
 const s=simulation(map)
 // Punto del eje almacenado en la coordenada dada (X en las vías
