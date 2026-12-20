@@ -1,4 +1,5 @@
 import {parkWing,parkFacade,twinWing,twinFacade,foldedShade} from './parkFacade.js'
+import {gardenGallery,gardenTrim} from './parcelasA/galeriasParque.js'
 import {dist} from './geo.js'
 import {checkedTower,parapetRails,archedOpening} from './coastalEnds.js'
 import {stripedCanopy} from './rowHomes.js'
@@ -77,6 +78,7 @@ export function balconySkin(tops,skin,block,far,outside){
    const count=rows===1?Math.round(w/2.98):bays*2
    outside(skin,pt(l,b,v),pt(r,b,v),pt(r,t,v),pt(l,t,v),block.family?.tint??paint(style),far?count:count*.5,rows,far?0:style*courses)
  }
+ if(block.windowWall)return gardenGallery(tops,bayFrame(block),panel,block,far)
  const shade='#b6a48e',sill='#ebddc8'
  panel(0,w,0,step-.164,0,1)
  panel(left,end,step-.164,h,depth,levels-1)
@@ -124,6 +126,7 @@ export function balconySkin(tops,skin,block,far,outside){
 }
 
 export function balconyTrim(writer,block){
+ if(block.windowWall)return gardenTrim(writer,bayFrame(block),block.windowWall)
  const {pt,left,end,step,rock,parts,bay,bays,depth,yaw,salt,style,site}=bayFrame(block)
  const {frame,rail,trim,stripe,fabric,hem,cells}=parts
  const box=(c,u,y,v,w,h,d,pitch=0)=>writer.block(c,...pt(u,y,v),w,h,d,yaw,pitch)

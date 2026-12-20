@@ -20,6 +20,7 @@ export const torreWalks={
  // return to La Corte led into the private gardens on El Pouet.
  // Take the signed lane behind the gallery, crossing the gardens on
  // the parking side. The flats on El Pouet are a different property.
+ 'secretos-de-india':[[-68.05,148.03],[-60.4,125.08],[-57,116.58],[-51.9,106.38],[-35.75,57.93],[-32.35,45.18]],
  'hotel-tramontana':[[-67.6,148],[-35.7,60.4],[-28.12,35.948],[-32.177,33.168],[-38.366,33.521],[-84.4,35.371],[-112.6,35.263]],
  torreon:[[-67.6,148],[-35.7,60.4],[-18.1,-11.9]]
 }

@@ -1,4 +1,4 @@
-import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
+import {twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
 import {passageSigns} from './parcelasA/pasaje.js'
 import {pharmacyCorner} from './parcelasA/rotuloCapri.js'
@@ -103,9 +103,7 @@ function dwellings(view){
  // The columned gallery and the folded balconies are part of the
  // measured building shell. The small signs still use the shop atlas.
  passageSigns(view,sites)
- const sa=kit(view,sites.saona)
- const wing=sa.q(-17.751,-28.11,-1.139)
- front(view,wing,parkFacade)
+ // The three towers beside Saona now share the surveyed balcony renderer.
 }
 
 function santVicent(view){

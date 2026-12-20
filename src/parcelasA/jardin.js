@@ -382,7 +382,7 @@ export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  if(name==='nervios')return gardenTile(sheet,'lamasBlancas',d,a,b,c,shade)
  const mould=moulds.indexOf(name)
  if(mould>=0)name='esparto'
- const k=lattice.indexOf(name)
+ const k=name==='aspaDoble'?0:lattice.indexOf(name)
  const i=patterns.indexOf(k>=0?'cana':name==='tenis'?'alambre':name==='ovalos'?'puntas':name==='corazones'?'aros':name==='flores'?'simple':name==='perforada'?'cuarteron':name)
  if(i<0)return false
  let x=(i%4*256+5.25)/1024,y=1-(Math.floor(i/4)*256+250.75)/1024
@@ -395,7 +395,7 @@ export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  }
  if(k>=0){
    l=x+86*k*(248/256)/1024;u=l+74.4/1024
-   y=v-116.4/1024
+   y=v-(name==='aspaDoble'?77.6:116.4)/1024
  }
  sheet.tri(a,b,c,shade,[[l,y],[u,y],[u,v]])
  sheet.tri(a,c,d,shade,[[l,y],[u,v],[l,v]])

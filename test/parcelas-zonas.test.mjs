@@ -50,3 +50,25 @@ test('El Tramontana · del coche al cristal de recepción pasando junto a las bo
  assert.ok(around(path).metres>460)
  assert.ok(lineSafe(s,t.walk,[-147.846,28.647]))
 })
+
+test('La Corte 79 · dos portillos de bola, tres hojas entre la cancha y el paseo',()=>{
+ const rows=edges(1079)
+ forms(...range(28,57))
+ checkWalls(rows)
+ assert.equal(checkDoors(rows,{cars:true}),5)
+ assert.equal(rows.reduce((n,r)=>n+(r.piers?.filter(t=>t[5]==='bola').length??0),0),4)
+ // Under each projection the columns must leave an aisle long enough
+ // for the pedestrian to return to the same corner.
+ around([[-89.5,61.585],[-53.27,54.832]])
+ around([[-149.51,73.023],[-112.021,66.014]])
+ around([[-183.464,129.244],[-148.255,112.594]])
+ around([[-185.928,35.807],[-188.291,52.434],[-194.165,96.562],[-195.361,102.858],[-203.103,144.733]])
+})
+
+test('Farcha · por el paseo a la terraza y las tiendas sin atravesar el 79',()=>{
+ for(const id of ['saona','secretos-de-india']){
+   const t=trips.find(v=>v.shop?.id===id)
+   assert.ok(around(shopPin(s,t).trail).metres>205)
+ }
+ around([[-45.039,90.481],[-42.55,79.918],[-38.085,65.632],[-36.754,60.227]])
+})

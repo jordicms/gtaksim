@@ -98,9 +98,11 @@ import {corte77} from './corte77.js'
 
 import {pouet} from './pouet.js'
 
+import {parque} from './parque.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...casco,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
@@ -171,6 +173,12 @@ export function fitGround(block,height){
    const a=block.p[i],b=block.p[(Number(i)+1)%block.p.length]
    if(spec.shelter||spec.joint||spec.stack||spec.enclosed)block.shelter=true
    if(spec.roofTone)block.roofTone=spec.roofTone
+   // Where a prior balcony survey exists keep its exact setbacks and
+   // footprint. Only the verified panel is replaced by the summer view.
+   if(spec.windowWall){
+     block.windowWall=spec.windowWall
+     block.balcony??=spec.windowWall.front
+   }
    if(spec.magna)block.entrances=spec.magna.ground.slice(0,2).map(p=>[0,2].map(j=>
      height(...p[j].map((x,k)=>(x+p[j+1][k])/2))))
    const side=block.fronts?.[i]?.side??-1
@@ -186,6 +194,7 @@ export function fitGround(block,height){
    })
    faces[i]=spec.cornerPorch?.stair?{...spec,datum:height(...a),floors}:floors?.length?{...spec,floors}:spec
  }
+ if(block.windowWall)delete faces[block.balcony.index]
  block.elevations=faces
 }
 
