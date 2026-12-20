@@ -1,6 +1,7 @@
 import {dist,lineX,segment,random} from './geo.js'
 import {plazaEnd,walkLine} from './torreon.js'
 import {footprint} from './ratlla.js'
+import {surveyedPromenade} from './parcelasA/tapiasArtola.js'
 
 export const hotelEnd=-1668.6
 const links=[24030674,24034297,24034433,24034434,28422886,222650545,414546041,414546042,842370171,842370185]
@@ -68,6 +69,7 @@ export function villasPlan(map,obstacles=[]){
    return !path?0:path.wood?.018:.024
  }
  const walls=[],props=[],cuts=[hotelEnd,plazaEnd]
+ const measured=surveyedPromenade(map)
  for(const z of openings)cuts.push(z-2.33,z+2.33)
  for(const [,z] of path)cuts.push(z)
  for(let z=hotelEnd+3.45;z<plazaEnd;z+=3.45)cuts.push(z)
@@ -85,7 +87,7 @@ export function villasPlan(map,obstacles=[]){
    if(!exit(z)&&z> -1665.4&&z< -84&&!terrace(z)&&!news(z)&&!(z> -675&&z< -655)){
      wall('sea',at(a,shoreWall(a)),at(b,shoreWall(b)),.42)
    }
-   if(z< -110&&z> -1656&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
+   if(z< -110&&z> -1656&&!measured(z)&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
      wall(Math.floor(z/16)%3?'garden':'rail',at(a,-5.27),at(b,-5.27),.23)
    }
  }

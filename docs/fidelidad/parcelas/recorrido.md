@@ -252,3 +252,29 @@ La primera prueba conjunta encontró un roce en la terminación de la vía 24034
 El punto que usaba `?vista=la-piscina-de-remolins` caía 25 cm dentro del seto del 6cs. La prueba general de vuelta al coche lo detectó. Se mantiene la alineación de la finca entre (−294,30, 33,00) y (−256,825, 35,242). La visita empieza ahora en (−283,948, 34,409), 79 cm por fuera del cierre. Se conserva coche, hora y orientación, con vista alta para ver el vaso tras el seto. La comparativa `b8-regresopiscina` usa esta misma posición en las dos versiones, a la hora del resto del recorrido. La primera persona a esa altura de la calle encuentra la pantalla verde.
 
 Se repitió la prueba de medianeras y piscinas y se añadió una caminata real de unos 20 m en Remolins. Se llega al coche desde la visita y se puede subir con la interacción normal. La malla y la colisión del seto quedan en el mismo sitio. El único ajuste fuera de los módulos de fincas es el registro de esa posición panorámica en `src/trips.js`.
+
+## A7 · De La Corte al paseo por Torre Sant Vicent
+
+### Dos caras de las villas de Bernat Artola
+
+**Observado.** En cuatro fincas estrechas el frente de servicio y la casa al fondo del jardín tienen formas distintas. Se contrastaron las fichas exteriores de Catastro F1274 a F1277 con los dos extremos desde la calle, 7b–7e, 7o–7r y 7v–7ac. La fila entera se prolonga una finca hasta el rótulo de Tamarindos (F1273 y F1280, 7a y 7v). La linde llega a Z −195,9, unos 16 m dentro de la casilla de al lado.
+
+* **61**. El portillo oscuro, la puerta de lamas y la corredera comparten pilares en el lado de La Corte. Detrás del rótulo están el seto y las palmeras. La cara del mar lleva dos tablones oscuros y otro letrero sobre blanco. [Ver la entrada](comparar.html#a7-mirando61).
+* **63**. Portón junto a la malla, caseta con reja, jardín de pino y araucaria. Del lado del paseo hay un pabellón bajo sobre apoyos finos y un paño de celosía rectangular con sombra de ramas. 7aa oculta parte del cierre. Se deja sin portillo en ese tramo hasta verlo.
+* **65**. Reja de varillas con dos vanos, antepecho y hueco alto al oeste. Al otro lado hay [un porche bajo el balcón de dos vanos](comparar.html#a7-villa65), alero de teja y una tapia de dos filas de arquillos desfasados.
+* **67**. [Vela bajo un cuerpo blanco](comparar.html#a7-vela), dos ventanas altas, tres laterales, reja baja, registros y portones grises a La Corte. Al este, pilar, persiana, chimenea rojiza, canto azul y pretil de tres travesaños tras [las pilas de piedra rosada](comparar.html#a7-sobrepiedra).
+* **69**. Blanco y barras junto al portón de lamas. En el paseo, [madera sobre zócalo de fábrica](comparar.html#a7-maderaypiedra), camino de lajas, bola recortada y dos lunas profundas bajo peto recto.
+
+**Estimado.** Las longitudes y quiebros proceden de CP y BU. Se ajustan los ejes de las hojas entre apoyos visibles. No hay medición directa de altura de cada vallado. Se aproximan color, cortes de persiana, número de piezas finas, profundidad de porches, arbolado y trazado dentro del jardín. Los interiores, la parte oculta de la cubierta y los testeros de servicio entre fincas quedan pendientes. En este tramo se ha retirado solo la vieja línea estimada de cierres privados del paseo. Se conserva el muro de la playa y los pasos públicos. En BU 912 se sustituyó una entrada supuesta por las dos de 7x/7y. El inventario de las pruebas recoge ese cambio.
+
+**Encuentros con el viario.** En estos puntos se llega andando al cierre por la acera, a veces desde un lateral. Hay que revisar el aparcamiento y los postes delante de la finca. Las coordenadas de las jambas y cotas son las del juego, en metros. Se conservan las hojas cerradas y el viario.
+
+| Hoja | Jamba izquierda X / Z | Derecha X / Z | Cotas | Luz | Vista y obstáculo exterior |
+|---|---|---|---|---|---|
+| 61 portillo claro | −157,97 / −184,74 | −158,07 / −183,97 | 1,79 / 1,80 | 0,774 | 7v, inicio del coche en −161,36 / −184,74 |
+| 61 corredera | −158,14 / −183,39 | −158,59 / −179,71 | 1,80 / 1,83 | 3,713 | 7a, coche hasta −160,14 / −180,44 |
+| 65 peatonal | −162,89 / −146,41 | −163,04 / −145,14 | 2,08 / 2,09 | 1,274 | 7c, aparcamiento desde −166,32 / −146,86 |
+| 65 coche | −163,09 / −144,69 | −163,51 / −141,08 | 2,10 / 2,12 | 3,637 | 7c, coche hasta −165,11 / −142,55 y poste en −164,40 / −142,55 |
+| 69 peatonal | −166,11 / −119,67 | −166,29 / −118,34 | 2,27 / 2,28 | 1,343 | 7d, poste en −167,43 / −119,01 |
+
+**Validación.** Las tres pruebas de Artola recorren ida y vuelta a 15 hojas y tres retranqueos, comprueban que hay colisión en las hojas, continuidad de los cinco cierres del paseo y posiciones finitas. Pasan también los 32 controles de viario A, parcelas, medianeras y visitas. [La Corte desde el coche](comparar.html#a7-incorporacion) permite revisar en Alta y Eco la aproximación longitudinal. Queda por resolver con viario la maniobra perpendicular en los dos estacionamientos indicados.
