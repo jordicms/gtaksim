@@ -457,6 +457,43 @@ test('D1 · al acabar Bodolz ambos sentidos giran a Gual, el enlace entre ellos 
  assert.ok(salidas([-1025.2,460]).includes(24020083))
 })
 
+test('D1 · los perfiles de acera llegan al juego también al sur de la división de la playa',()=>{
+ let muestras=0
+ for(const r of d1.runs.values())for(const k of [-1,1])for(let i=0;i<r.length;i+=.25){
+   const d=edge(r,i,k),ancho=outer(r,i,k)-d
+   if(ancho<.7||opening(r,i,k))continue
+   const p=r.at(i,k*(d+ancho/2)),y=d1.pavement(...p)
+   if(y<=.01)continue
+   cerca(map.street.pavement(p),y)
+   muestras++
+ }
+ assert.ok(muestras>12000)
+})
+
+test('D1 · el GPS atraviesa las 24 salidas en los 40 sentidos permitidos',()=>{
+ let salidas=0,sentidos=0
+ for(const r of d1.runs.values())for(const s of [0,r.length]){
+   const q=r.at(s),[x,z]=q
+   if(Math.min(Math.abs(x+1620),Math.abs(x+900),Math.abs(z-360),Math.abs(z-720))>.001)continue
+   salidas++
+   const via=map.roads.find(t=>t.id===r.id)
+   // En Puerto hay solo 1,54 m hasta el giro obligado. No extrapolar
+   // el eje más allá del nudo y enganchar el sentido contrario.
+   const d=Math.min(2.1,r.length*.49,dist(q,via.p[0])*.77,dist(q,via.p.at(-1))*.77)
+   for(const k of via.one?[1]:[-1,1]){
+     const a=r.at(s-k*d),b=r.at(s+k*d),destino=game.net.snap(b,true)
+     assert.equal(game.net.snap(a,true).e.r.id,r.id)
+     assert.equal(destino.e.r.id,r.id)
+     const ruta=game.net.gps(destino)(a)
+     const l=ruta.slice(1).reduce((t,p,i)=>t+dist(p,ruta[i]),0)
+     assert.ok(ruta.length>=2&&l>=d&&l<=2*d+.75,'Desvío '+r.id+' en '+q)
+     sentidos++
+   }
+ }
+ assert.equal(salidas,24)
+ assert.equal(sentidos,40)
+})
+
 test('D1 · los límites de la vía de salida miran al conductor que abandona la N‑340',()=>{
  for(const [detalle,id] of [['exit80',214434078],['exit60',170245647],['exit40',1536899606]]){
    const f=d1.sites.filter(t=>t.kind==='sign'&&t.detail===detalle)

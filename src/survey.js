@@ -94,6 +94,10 @@ export function survey(map){
    if(landing)return landing
    if(z>4392&&map.airfield)return map.airfield.pavement([px,z])
    if(z<lo)return inland.northPavement(px,z)
+   // El corte de la playa (Z = 396,6) atraviesa D1 tierra adentro.
+   // Consultar también el arco de Querol que sale de la cuadrícula.
+   const calle=inland.viario?.d1?.pavement(px,z)
+   if(calle)return calle
    const arcade=inland.eurosol?.pavement(px,z)
    if(arcade!==undefined)return arcade
    const mat=inland.summer?.pavement(px,z)

@@ -19,6 +19,15 @@ export function configura(plan,map){
    if(!r.left||!r.right)r.walkSide=r.left?-1:r.right?1:0
    r.tiles={color:'#c6c1b6'}
  }
+ // Las aceras anteriores de B1 y B2 llegan a ras del terreno. Lo
+ // mismo ocurre en los tres empalmes al este y el lateral sur de
+ // la glorieta. La transición es de malla, no un vado de parcela.
+ for(const id of [586081323,170245643,24020081,bodolz,705754432,
+    camp,40850412,173660887,586083763]){
+   const r=runs.get(id),[x,z]=r.p[0]
+   const inicio=Math.abs(z-360)<.001||Math.abs(x+900)<.001||Math.abs(z-720)<.001
+   r.cuts.push({s:inicio?0:r.length,width:.44,joined:true})
+ }
  const losa={color:'#dfcfb3',ink:'#b8745d',band:'#bf745e',step:4.08}
  for(const id of [bodolz,34379223,jutge,gual,castello,705754432,camp,carles,24020083,40850412,puerto,estadi,lateral,querol])
    runs.get(id).tiles=losa
