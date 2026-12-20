@@ -41,7 +41,12 @@ test('B2 ocupa sus seis casillas y no pisa los lotes A ni B1',()=>{
  assert.equal(lotAt(a,-1200,-100),b)
  assert.equal(lotAt(a,-1300,-100),b1)
  assert.equal(lotAt(a,-1000,-100),a)
- assert.equal(lotAt(a,-1300,500),undefined)
+ // El punto exterior a B2 pertenece a la nueva casilla −8,2.
+ assert.equal(lotAt({...a,lots:a.lots.filter(l=>l!==a.d1)},-1300,500),undefined)
+ assert.ok(a.d1)
+ assert.equal(lotAt(a,-1300,500),a.d1)
+ assert.equal(lotAt(a,-1620,500),a.d1)
+ assert.equal(lotAt(a,-1620.01,500),undefined)
 })
 
 test('Cada eje compartido conserva su perfil al cruzar un límite',()=>{
