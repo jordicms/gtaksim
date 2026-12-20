@@ -1,7 +1,9 @@
 import {sections} from './sections.js'
 import {curbs,footHeight} from './curbs.js'
 import {reservations,park} from './parking.js'
-import {clamp} from '../geo.js'
+import {fixtures} from './sites.js'
+import {pedestrianLines} from './traffic.js'
+import {buildingIndex,clamp} from '../geo.js'
 import {contorno} from './glorieta.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
@@ -106,6 +108,7 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  plan.pavement=footHeight(plan.runs,plan.corners)
  plan.inside=lote.inside
  plan.draw=lote.draw
+ lote.configure?.(plan)
  const reserved=reservations(map,obstacles,plan,[],lote.inside)
  const coches=parked.length,solidos=obstacles.length
  park(plan,map,parked,obstacles,reserved)
@@ -113,6 +116,18 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  for(const lista of [parked.slice(coches),obstacles.slice(solidos)])for(const o of lista){
    delete o.viario
    o.lote=nombre
+ }
+ if(lote.fittings){
+   const f=fixtures(plan,parked,obstacles,reserved,nombre)
+   lote.fittings(f)
+   plan.sites=f.sites
+   plan.stops=f.stops
+ }
+ if(lote.pedestrians){
+   // La fila de aparcamiento y los alcorques se conocen tras park().
+   const cerca=o=>o.p.some(q=>plan.inside(...q))
+   const solid=buildingIndex([...map.buildings.filter(cerca),...obstacles.filter(cerca)])
+   plan.walks=pedestrianLines(plan.runs,null,solid)
  }
  return plan
 }

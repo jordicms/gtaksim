@@ -8,7 +8,7 @@ import {overlap} from '../src/contact.js'
 import {trafficModel} from '../src/vehicles.js'
 import {inA,profileA} from '../src/viario/sections.js'
 import {edge,outer,opening} from '../src/viario/curbs.js'
-import {runningLane} from '../src/viario/traffic.js'
+import {runningLane,signalDistance,phase,canCross,committedExit,laneGuide} from '../src/viario/traffic.js'
 import {lotsOf,lotAt,lotPath,lotRemainder,lotMarks,lotPavement} from '../src/viario/lots.js'
 import {enB1} from '../src/viario/b1/secciones.js'
 import {enB2} from '../src/viario/b2/secciones.js'
@@ -18,7 +18,7 @@ import {enB4} from '../src/viario/b4/secciones.js'
 import {enC1} from '../src/viario/c1/secciones.js'
 import {enC2} from '../src/viario/c2/secciones.js'
 import {enC3} from '../src/viario/c3/secciones.js'
-import {enC4,perfiles,acceso,aparcamiento,pasos,limites,deC2} from '../src/viario/c4/secciones.js'
+import {enC4,perfiles,acceso,aparcamiento,pasos,limites,deC2,guiadas} from '../src/viario/c4/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
@@ -190,7 +190,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    assert.equal(!!e.r.one,unico.has(e.r.id),e.r.name)
    if(!profile)continue
    con++
-   const guiada=false
+   const guiada=guiadas.has(e.r.id)
    assert.equal(e.r.via,guiada?profile:undefined)
    assert.equal(e.r.w,guiada?profile.w:way(e.r.id).w)
    assert.ok(profile.project(...middle(e.from.p,e.to.p)).d<.01,e.r.name)
@@ -198,7 +198,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    for(const from of e.r.one?[e.from]:[e.from,e.to]){
      const to=from===e.from?e.to:e.from,angle=yaw(from.p,to.p)
      assert.equal(runningLane(e,from,.75)===undefined,!guiada)
-     const lane=guiada?runningLane(e,from,.75):e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
+     const lane=guiada?Math.abs(runningLane(e,from,.75)):e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
      if(!e.r.local)assert.ok(lane+.9<=profile.w/2+1e-9,e.r.name+' carril a '+lane+' en calzada de '+profile.w)
      for(let i=0;i<e.l;i+=.42){
        const p=move(from.p,angle,i,lane)
@@ -291,7 +291,73 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en los tres tramos de dos carriles de la Gran Avinguda.
+ // Tres perfiles con eje. Los dos de Jaume I llevan doble continua.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,3)
+ assert.deepEqual(conEje.filter(r=>r.divider).map(r=>r.id).sort(),[343272066,467794300])
+})
+
+test('Cuatro semáforos en Comín. El tráfico y los tres pasos comparten el ciclo',()=>{
+ assert.equal(b.stops.length,4)
+ assert.equal(a.signals.length,a.stops.length+b.stops.length+a.lots.filter(l=>l!==b).reduce((n,l)=>n+(l.stops?.length??0),0))
+ const lights=b.sites.filter(q=>q.kind==='signal')
+ assert.equal(lights.length,4)
+ for(const q of b.sites)assert.ok(!game.walkable(q.p),q.kind+' '+q.p)
+ for(const {group,p,a:angle} of b.stops){
+   assert.ok(lights.some(q=>q.detail.group===group&&dist(q.p,p)<6.2))
+   const car={p:move(p,angle,-13,1.3),v:4,a:angle}
+   for(let t=0;t<46;t++){
+     assert.equal(Number.isFinite(signalDistance(a.signals,car,t)),phase(group,t)!=='green')
+     assert.equal(signalDistance(a.signals,{...car,p:move(p,angle,3)},t),Infinity)
+     if(canCross(group,t))assert.equal(phase(group,t),'red')
+   }
+ }
+ assert.deepEqual(b.marks.filter(m=>m.signal).map(m=>m.id).sort(),[23958841,467794307,469742615])
+})
+
+test('El tráfico y el GPS eligen el carril de su flecha al entrar en Comín',()=>{
+ for(const [id,n,forward,dir,left,right] of [
+   [467794307,-749.4,true,23958841,0,3.26],
+   [467794300,-777.3,false,23958841,3.26,0],
+   [469742615,-459.1,true,467794307,-1.65,1.65]
+ ]){
+   const r=run(id),edge=edges.find(e=>e.r.id===id&&dist((forward?e.to:e.from).p,[-474,-766.7])<.01)
+   const from=forward?edge.from:edge.to,to=forward?edge.to:edge.from
+   for(const [seed,dest,d] of [[.1,dir,left],[.7,id===467794300?467794307:467794300,right]]){
+     assert.equal(runningLane(edge,from,seed),d)
+     const choices=committedExit({to,seed,e:edge},to.links.filter(l=>l.next!==from))
+     assert.ok(choices.some(l=>l.e.r.id===dest))
+     assert.ok(choices.every(l=>l.e.r.id!==469742615&&(l.e.r.id===dir)===(seed===.1)))
+     const w=run(dest),start=r.at(forward?1:r.length-1)
+     const end=w.at(dest===467794307?1:w.length-1)
+     const guide=laneGuide(a.runs,route(start,end),a.channels)
+     const expected=r.at(r.chain(n),forward?d:-d)
+     assert.ok(guide.some(p=>dist(p,expected)<.035),id+' → '+dest+' en '+expected)
+   }
+ }
+})
+
+test('Los itinerarios públicos dejan paso entre las copas, los coches y las fachadas',()=>{
+ assert.ok(b.walks.length>=25)
+ for(const line of b.walks)for(const p of line)assert.ok(game.walkable(p),p)
+ for(const r of b.runs.values())for(const k of [-1,1])for(let s=1;s<r.length-.2;s+=.25){
+   if(opening(r,s,k))continue
+   const lo=edge(r,s,k)+.32,hi=outer(r,s,k)-.32
+   if(hi-lo<.01)continue
+   const count=Math.ceil((hi-lo)/.08)
+   let free=false
+   for(let i=0;i<=count&&!free;i++)free=game.walkable(r.at(s,k*(lo+(hi-lo)*i/count)))
+   assert.ok(free,r.id+' '+k+' en '+s)
+ }
+})
+
+test('Colòmbia conserva los cruces y desplaza juntos el carril, el GPS y el tráfico',()=>{
+ const id=470381886,r=run(id),p=way(id).p
+ assert.deepEqual(r.p[0],p[0])
+ assert.deepEqual(r.p.at(-1),p.at(-1))
+ assert.ok(r.at(r.chain(-558))[1]<-880)
+ assert.deepEqual(lotPath(a,way(id)),r.p)
+ assert.equal(r.bays.length,4)
+ assert.ok(r.bays.every(q=>q.k===1&&q.type==='unpainted'))
+ assert.ok(edges.filter(e=>e.r.id===id).every(e=>e.r.via===r&&e.r.one))
 })

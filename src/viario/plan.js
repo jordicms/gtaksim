@@ -50,5 +50,7 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  plan.c4=planC4(map,setbacks,obstacles,parked)
  plan.lots=[plan.b1,plan.b2,plan.b3,plan.b5,plan.b4,plan.c1,plan.c2,plan.c3,plan.c4].filter(Boolean)
  joinCuts(plan)
+ plan.signals=[...plan.stops,...plan.lots.flatMap(l=>l.stops??[])]
+ plan.channels=plan.lots.flatMap(l=>[...l.runs.values()].filter(r=>r.guide))
  return plan
 }

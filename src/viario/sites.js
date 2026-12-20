@@ -16,9 +16,9 @@ const shape={
  rail:[.073,1.38],recycle:[1.26,1.26],pine:[.55,.55]
 }
 
-export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
+export function fixtures(plan,parked,obstacles,reserved,lote){
  const sites=[],stops=[],run=id=>plan.runs.get(id)
- const near=parked.filter(({p:[x,z]})=>x>=-1085&&x<50&&z>-365&&z<186)
+ const near=parked.filter(({p:[x,z]})=>lote?plan.inside(x,z):x>=-1085&&x<50&&z>-365&&z<186)
  function add(kind,p,a=0,detail){
    const [w,l]=shape[kind],gap=Math.max(w,l)/2
    if(reserved(p,gap)||near.some(v=>parkedAt(v,...p,gap+.08)))return
@@ -26,12 +26,13 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
    if((kind==='tree'||kind==='container')&&storefrontView(...p,.77))return
    const item={kind,p,a,detail,gap}
    sites.push(item)
-   obstacles.push({p:footprint([...p,-a],w,l),viario:kind})
+   obstacles.push({p:footprint([...p,-a],w,l),...lote?{lote,fitting:kind}:{viario:kind}})
    return item
  }
  function place(r,n,d,kind,detail,reverse=false){
    if(!r)return
    const s=r.chain(n),a=r.angle(s)+(reverse?Math.PI:0)
+   if(lote&&kind==='lamp')detail=reverse?Math.sign(d):-Math.sign(d)
    if(kind==='bench')detail=Math.sign(d)
    return add(kind,r.at(s,d),a,detail)
  }
@@ -39,18 +40,23 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
    if(!r)return
    for(const n of coords){
      const s=r.chain(n)
-     if(opening(r,s,k))continue
+     if(opening(r,s,k)||lote&&r.cuts.some(c=>(!c.k||c.k===k)&&Math.abs(s-c.s)<c.width/2+.64))continue
      place(r,n,k*(edge(r,s,k)+extra),kind,detail,reverse)
    }
  }
  const sign=(r,n,d,detail,reverse=false)=>place(r,n,d,'sign',detail,reverse)
- function light(r,n,k,group,arms){
+ function light(r,n,k,group,arms,side=r?.w/2+.63){
    if(!r)return
    const s=r.chain(n),a=r.angle(s)+(k<0?Math.PI:0)
    const p=r.at(s)
    stops.push({group,p,a})
-   add('signal',r.at(s,k*(r.w/2+.63)),a,{group,arms})
+   add('signal',r.at(s,k*side),a,{group,arms})
  }
+ return {sites,stops,add,place,row,sign,light,run}
+}
+
+export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
+ const {sites,stops,add,place,row,sign,light,run}=fixtures(plan,parked,obstacles,reserved)
  // 1. Sant Tomàs: island at les Creus, pedestals, signs and parking.
  const north=run(97410879),south=run(23911143),dolors=run(23976870)
  sign(north,-335.42,3.8,'cross')

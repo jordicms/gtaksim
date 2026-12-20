@@ -31,8 +31,8 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
    const lane=shared?paving:concrete?gravel:asphalt
    const color=rosy?'#d9b8ab':shared?'#bbbec2':concrete?'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
-   const tile=old?'#f4e3cd':rosy?'#e6cbbf':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
-     high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6'
+   const tile=r.tiles?.color??(old?'#f4e3cd':rosy?'#e6cbbf':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
+     high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6')
    const q=(s,d,y)=>ground(at(s,d),y)
    const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
    if(kind==='head'){
@@ -110,6 +110,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
          walk(0,1,tile)
          const lip=Math.min(.59,.157/(outside-d))
          walk(0,lip,'#f3f0de',.008)
+         if(r.tiles?.band&&outside-d>1.1)walk(.45,.61,r.tiles.band,.009)
          if(kind==='corte')walk(.45,.65,'#bf7667',.009)
          if(old){
            walk(.12,.2,'#ac6b5c',.01)
@@ -121,6 +122,14 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
          walk(0,1,tile)
          walk(0,.1,'#faf1dc',.008)
        }
+     }
+   }
+   if(r.tiles?.step){
+     const {step,ink}=r.tiles
+     for(let s=step/2;s<length-.28;s+=step)for(const k of [-1,1]){
+       const d=edge(r,s,k),back=outer(r,s,k)
+       if(!back||opening(r,s,k)||rise(r,s,k)<.11||rise(r,s+.22,k)<.11||Math.abs(edge(r,s+.22,k)-d)>.02)continue
+       band(paving,s,s+.22,k*(d+.16),k*back,rise(r,s,k)+.012,ink)
      }
    }
    if(old||shared){

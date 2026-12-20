@@ -220,7 +220,8 @@ export function sections(map,lot=loteA){
        if(line[i][1]===-152.6)line[i]=exit
      }
    }
-   const aisle=carPark.get(id)
+   // Ejes medidos completos. Mismos nodos en la superficie y el grafo.
+   const aisle=lot.traces?.get(id)??carPark.get(id)
    if(aisle)p.splice(0,p.length,...aisle)
    if(!r.walk&&(aisle||path.length>r.p.length||id===24450541||id===169409381))paths.set(id,aisle??path)
    if(spans.length)overrides.set(id,spans)

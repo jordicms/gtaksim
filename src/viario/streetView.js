@@ -1,5 +1,6 @@
 import {box,tube,ball,cone} from '../art.js'
 import {move,random} from '../geo.js'
+import {lotsOf} from './lots.js'
 import {signFaces} from './signs.js'
 
 const iron='#28383b',steel='#858f91',ash='#a7adab',light='#ede5ca',slate='#3c494d'
@@ -7,8 +8,8 @@ const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
  const {face,bulbs,finish}=signFaces(scene)
  const rng=random(6576)
- for(const {kind,p,a,detail} of viario.sites){
-   const [x,z]=p,y=height(x,z)+viario.pavement(x,z)
+ for(const lot of lotsOf(viario))for(const {kind,p,a,detail} of lot.sites){
+   const [x,z]=p,y=height(x,z)+lot.pavement(x,z)
    const pos=(u,d)=>move(p,a,d,u)
    function part(g,c,u,v,d,w,h,l,ry=0,rx=0,rz=0){
      const [x,z]=pos(u,d)
@@ -27,8 +28,9 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    }else if(kind==='tree'){
      const plane=detail==='plane',size=detail==='small'?.71:plane?1.12:1
      const h=(plane?3.15:2.68)+rng()*.52
-     const b=plane?1.09:.94
-     const base=viario.pavement(x,z)
+     // Alcorques estrechos de los ensanches. No invadir el cordón.
+     const b=lot===viario?plane?1.09:.94:plane?.82:.74
+     const base=lot.pavement(x,z)
      for(const [w,c,lift] of [[b+.18,'#b0a290',.014],[b,'#67533d',.026]])
        strip(paving,pos(0,-w/2),pos(0,w/2),w,0,base+lift,c)
      post(plane?'#93806a':'#71513d',h,.13*size)
@@ -49,7 +51,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      part(ball,iron,0,4.74,0,.064,.11,.064)
      bulb(0,4.062,'tomas')
    }else if(kind==='mast'||kind==='lamp'){
-     const mast=kind==='mast',h=mast?8.21:5.86,towards=x<-461&&x>-766||x>-447&&x<-183?1:-1
+     const mast=kind==='mast',h=mast?8.21:5.86,towards=typeof detail==='number'?detail:(x<-461&&x>-766||x>-447&&x<-183?1:-1)
      if(detail==='station')for(let j=0;j<20;j++){
        const t=j*2.39,r=1.18*Math.sqrt(j+1)
        part(plants.Seto,j%3?'#aab97b':'#9cb16c',r*Math.sin(t),.27,r*Math.cos(t),2.3,.99,2.4,t)

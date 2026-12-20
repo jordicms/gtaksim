@@ -16,8 +16,8 @@ export function canCross(group,t){
 }
 export function signalDistance(stops,v,t){
  const [x,z]=v.p
- if(x< -504||x> -400||z< -135||z> -6)return Infinity
  for(const {a,p,group} of stops){
+   if(Math.abs(x-p[0])>46||Math.abs(z-p[1])>46)continue
    if(Math.cos(a-v.a)<.86)continue
    const c=Math.cos(a),s=Math.sin(a)
    const ahead=(p[0]-x)*s+(z-p[1])*c
@@ -44,6 +44,11 @@ function offset(r,along,z,turn){
 // Use a stable decision before the stop line so the chosen turn and
 // approach lane agree. Both turns lead west into the one-way stretch.
 export function committedExit(v,choices){
+ const turn=v.e.r.via?.turn
+ if(turn&&dist(v.to.p,turn.node)<.01){
+   const lane=choices.filter(l=>turn.accept(l.e.r.id,v.seed))
+   return lane.length?lane:choices
+ }
  if(v.to.p[0]!==-455.3||v.to.p[1]!==-75.7)return choices
  if(v.e.r.id!==467794281&&v.e.r.id!==467794284)return choices
  const lane=choices.filter(l=>(l.e.r.id===297971729)===(v.seed<.31))
@@ -52,6 +57,7 @@ export function committedExit(v,choices){
 export function runningLane(e,from,seed=1){
  const r=e.r.via
  if(!r)return
+ if(r.lane)return r.lane(from===e.from,seed,e)
  // sim.js arrima el carril cuando un cierre medido estrecha el paso.
  if(e.r.one||r.w<4)return e.bias?(from===e.from?e.bias:-e.bias):0
  const to=from===e.from?e.to:e.from
@@ -60,7 +66,7 @@ export function runningLane(e,from,seed=1){
 
 // Shift only straight, two-way guide segments in the surveyed area.
 // Keep the guide's start, final pin and every unrelated road untouched.
-export function laneGuide(runs,path){
+export function laneGuide(runs,path,channels=[]){
  if(path.length<3)return path
  const wide=[...runs.values()].filter(r=>r.w>=4&&r.kind!=='alameda')
  const exit=runs.get(1075174455)
@@ -74,6 +80,24 @@ export function laneGuide(runs,path){
      result.push(move(p,exit.angle(exit.length),-.49))
      continue
    }
+   // Tramos con carril de giro medido. La guía conserva los anclajes
+   // del grafo y gana el centro del carril antes de la línea de detención.
+   let onLane=false
+   for(const r of channels){
+     const n=p[r.axis],a=r.p[0][r.axis],b=r.p.at(-1)[r.axis]
+     if(n<Math.min(a,b)-.01||n>Math.max(a,b)+.01)continue
+     const h=r.project(...p)
+     if(h.d>.01)continue
+     const prevIn=dist(p,prev)>.04&&r.project(...prev).d<.03
+     if(!prevIn&&(dist(p,next)<.04||r.project(...next).d>=.03))continue
+     const forward=Math.cos((prevIn?yaw(prev,p):yaw(p,next))-r.angle(h.s))>0
+     const d=r.guide(forward,path,i,h.s)
+     const mix=Math.min(1,dist(path[0],p)/10,dist(path.at(-1),p)/10)
+     result.push(r.at(h.s,(forward?1:-1)*d*mix))
+     onLane=true
+     break
+   }
+   if(onLane)continue
    if(p[0]<-1081||p[0]>-170||p[1]>0||p[1]<-360){result.push(p);continue}
    // The two nodes on the cycle/foot links at la Corte split the last
    // tangent into 1.7 m pieces. Keep the nodes in the graph, give the

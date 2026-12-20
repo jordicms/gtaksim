@@ -1,7 +1,6 @@
 import {axis,walking} from './motion.js'
 import {signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
-import {inA} from './viario/sections.js'
-import {lotPath,lotRoad,lotMarks} from './viario/lots.js'
+import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
@@ -275,7 +274,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.hint=null;s.goal=goal;s.hold=0;s.diversions.detour=null
   if(goal&&!guide){
     guide=net.gps(goal,s.diversions,path=>{
-      const route=bends(farcha(viario?laneGuide(viario.runs,path):path),s.vehicle,safe)
+      const route=bends(farcha(viario?laneGuide(viario.runs,path,viario.channels):path),s.vehicle,safe)
       return s.rhythm?.school&&!s.foot?schoolRoute(route,schools,s.vehicle,safe):route
     })
   }
@@ -671,8 +670,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return e.r.w/2+bay+(promenade?1.69:.92)
  }
  function spawn(near,foot=false){
-  if(foot&&viario&&inA(...player())){
-    const w=walker(viario.walks,player(),rng,safe)
+  const walks=foot&&lotAt(viario,...player())?.walks
+  if(walks?.length){
+    const w=walker(walks,player(),rng,safe)
     if(w&&!s.people.some(o=>dist(o.p,w.p)<2))s.people.push(w)
     return
   }
@@ -683,7 +683,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   // available for the arriving driver instead of spawning a standing queue.
   const inbound=!foot&&e.r.coastal&&s.goal?.airfield
   const flip=inbound||!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
-  const intended=!foot&&e.r.via?.kind==='gran'?rng():undefined
+  const intended=!foot&&(e.r.via?.kind==='gran'||e.r.via?.turn)?rng():undefined
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e,from,intended)
   let p=move(from.p,a,rng()*e.l,offset)
   if(!foot&&s.rhythm.school)p=schoolLine(p,schools,e.r)
@@ -743,7 +743,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
-  if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.stops,v,s.t)
+  if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.signals,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue

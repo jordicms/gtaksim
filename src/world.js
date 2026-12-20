@@ -5,7 +5,7 @@ import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
 import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
-import {lotRemainder,lotRepainted} from './viario/lots.js'
+import {lotAt,lotRemainder,lotRepainted} from './viario/lots.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
 import {castelloView} from './castelloView.js'
@@ -470,7 +470,7 @@ export function buildWorld(scene,map,height,props,options={}){
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
         if(inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||mapIndex(x,z,.15))continue
-        const replaced=viario?.runs.has(r.id)&&inA(x,z)
+        const replaced=viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit
         if(!replaced){
           add(tube,'#374857',x,2.62,z,.072,5.24,.072)
           add(tube,'#29363c',x,.46,z,.132,1.08,.132)

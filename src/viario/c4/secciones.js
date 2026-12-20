@@ -1,14 +1,9 @@
 import {abreBocas} from '../lote.js'
 import {perfiles as perfilesC2} from '../c2/secciones.js'
 
-// Lote C4 · franja de Doctor Jorge Comín. Seis casillas de 180 m: X = −5 a
-// 0 con Z = −5, justo al norte de C2. Datos propios del lote. La
-// maquinaria es la común (../lote.js).
-//
-// Metros desde el eje almacenado de cada vía. Izquierda y derecha siguen
-// su sentido almacenado. Estimaciones sobre PNOA (IGN, vuelo 2024-07,
-// consultado el 19-12-2026) leídas en tiras enderezadas, ±0,5 m. No son
-// medidas de campo. Ver docs/fidelidad/viario-c4.
+// Franja de Doctor Jorge Comín. Estimaciones sobre PNOA (IGN, 2024-07)
+// enderezado, ±0,5 m cuando no lo tapan las copas. Ver también las
+// vistas de calle y reservas en docs/fidelidad/viario/c4r.
 export const limites=[[-900,180,-900,-720]]
 export const sustituidas=new Set()
 export function enC4(x,z){
@@ -16,64 +11,52 @@ export function enC4(x,z){
  return j===-5&&i>=-5&&i<=0
 }
 
-// Llegan de C2. El rebaje de la Corte se comparte con el tramo sur.
 export const deC2=[169409381,467794307,37524043,23958845]
-
-// Conde Bau sigue al norte, fuera del lote, con esta sección.
 export const CONDE_BAU=[4.4,6.6,6.6,'b1']
-
-// [calzada, trasdós izquierdo, trasdós derecho, tipo]. Cero: sin acera.
 export const perfiles=new Map([
  ...deC2.map(id=>[id,perfilesC2.get(id)]),
- // Jorge Comín al este de la Gran Avinguda: un carril entre dos filas en
- // línea, unos 8,2 m de asfalto donde el arbolado lo deja ver (s 90–140).
- // Más al oeste la copa de los árboles lo tapa todo: se mantiene la
- // sección y no se dibujan filas.
+ // Comín, dos bandas discontinuas al este, incluso bajo las copas.
+ // Dos carriles de entrada en la boca de la avenida y doble sentido a poniente.
  [23995945,[4.4,6.4,6.6,'b1']],
- // Tramo de llegada a la Gran Avinguda y tramo central, de dos carriles:
- // bajo el arbolado. Anchura cartográfica, sin lectura.
  [469742615,[6.6,5.5,5.5,'b1']],
- [23958841,[6.6,5.6,5,'b1-eje']],
- // Jorge Comín al oeste de Barcelona: asfalto de −4,4 a +3,5 m, un carril
- // y fila en línea al sur; aceras arboladas, la del sur de 4,5 m.
+ [23958841,[6.1,6.65,5,'b1-eje']],
  [71810116,[4.4,8.8,6.5,'b1']],
- // Colòmbia oeste: asfalto de −2,5 a +4 m, carril y fila en línea al sur
+ // Colòmbia. Al este se desplaza el eje útil al norte dentro de la sección
+ // existente. Se conserva el hueco de las tapias y los dos nodos extremos.
  [24031081,[4.4,5,7.5,'b1']],
- // Colòmbia este: se lee un asfalto de −2,9 a +3,8 m con coches en línea
- // sin marcar al sur y aceras de 1,4 m. Las tapias del modelo dejan solo
- // unos 8 m de paso: se dibuja una calzada de 5,4 m sin fila, con las
- // aceras que caben.
- [470381886,[5.4,3.9,4.1,'b1']],
- // Conde Bau: 8,8 m de asfalto, carril entre dos filas en línea
+ [470381886,[3.23,3.1,4.72,'b1']],
  [24030582,CONDE_BAU],
- // Gran Avinguda. Hasta Colòmbia se lee un asfalto de unos 13,5 m sin
- // filas; se conserva la sección de C2, con su eje pintado. Más al norte, dos carriles con
- // eje y fila en línea a cada lado.
+ // Gran Avinguda. Tres carriles y banda de resguardo antes de Colòmbia.
  [467794300,[...perfilesC2.get(467794307).slice(0,3),'b1-eje']],
  [343272066,[6.6,7.9,7.5,'b1-eje']]
- // Los dos viales interiores de la urbanización entre Comín y Colòmbia
- // (24883289 y 263078629) quedan fuera: unos 4 m entre tapias, con el eje
- // del mapa a menos de 1,1 m de los edificios.
 ])
-
 export const acceso=new Set()
-export const ensanches=[[169409381,-1,-720,-747.9,1.5,4.6]]
+export const guiadas=new Set([169409381,467794307,467794300,469742615,23958841,343272066,470381886])
+export const ejes=new Map([
+ [470381886,[[-627.2,-881.5],[-622.6,-879.3],[-614.4,-879.91],[-595,-880.09],[-503,-880.28],[-490,-880.14],[-477.8,-879.6]]]
+])
+export const ensanches=[
+ [169409381,-1,-720,-747.9,1.5,4.6],
+ [169409381,1,-725.8,-740.6,1.86,5.36],
+ [467794307,-1,-720,-766.7,.58],
+ [467794300,-1,-766.7,-818.9,.58],
+ [343272066,-1,-818.9,-833,2.23],
+ [343272066,1,-818.9,-833,1.65]]
 
-// [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
-// transversales y Z en las longitudinales, en el sentido almacenado.
 export const aparcamiento=[
- // Jorge Comín este: fila al norte hasta donde se ve, cortada en el paso y
- // en la boca de Conde Bau; al sur, solo el tramo visible
- [23995945,1,-102,-172,2.2,'unpainted'],[23995945,1,-194,-254,2.2,'unpainted'],
- [23995945,-1,-194,-218,2,'unpainted'],
- // Jorge Comín oeste: fila al sur, entre los dos pasos
- [71810116,-1,-728,-820,2.2,'unpainted'],
- // Colòmbia
- [24031081,1,-836,-656,2,'unpainted'],
+ // Comín. Se interrumpe el cordón al acercarse a los pasos y a los giros.
+ [23995945,1,-104,-172,2.2],[23995945,1,-194,-413,2.2],
+ [23995945,-1,-117,-178,2],[23995945,-1,-194,-415,2],
+ [23958841,-1,-499,-536,2.04],[23958841,-1,-566,-658,2.04],
+ [71810116,-1,-728,-837,2.2],
+ // Colòmbia. El tramo oriental no tiene línea de delimitación.
+ [24031081,1,-836,-656,2],
+ [470381886,1,-614,-605,2,'unpainted'],[470381886,1,-584,-563,2,'unpainted'],
+ [470381886,1,-552,-541,2,'unpainted'],[470381886,1,-535,-523,2,'unpainted'],
  // Conde Bau
  [24030582,-1,-766,-889,2.2,'unpainted'],[24030582,1,-836,-889,2.2,'unpainted'],
  // Gran Avinguda al norte de Colòmbia
- [343272066,-1,-832,-866,2.5],[343272066,1,-848,-888,2.5],
+ [343272066,-1,-833,-871,2.23],[343272066,1,-833,-895,2.2],
  // Bulevares: siguen las filas de C2 hasta Jorge Comín
  [37524043,-1,-724,-756,2.2],[37524043,1,-724,-756,2.2],
  [23958845,-1,-752,-724,2.2],[23958845,1,-752,-724,2.2]

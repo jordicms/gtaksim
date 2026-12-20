@@ -272,9 +272,10 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en los tres tramos de dos carriles de la Gran Avinguda.
+ // La aproximación a Comín pasa a doble continua antes de los tres carriles.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,3)
+ assert.deepEqual(conEje.filter(r=>r.divider).map(r=>r.id),[597036557])
  // La glorieta dibuja calzada anular e isleta, y la isleta es un sólido.
  assert.equal(b.rings.length,glorietas.length)
  for(const g of glorietas){

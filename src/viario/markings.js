@@ -3,13 +3,8 @@ import {lotAngle,lotPoint} from './sections.js'
 import {edge,opening} from './curbs.js'
 
 const ivory='#fffdf2',yellow='#ffca44'
-export function markings({viario,strip,paint,paving,asphalt,height}){
- const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
- function dashes(a,b,length,gap,w,c=ivory,y){
-   const angle=yaw(a,b),l=dist(a,b)
-   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
- }
- function arrow(p,a,turn=0,scale=1,y=.043){
+export function roadArrow(line){
+ return function arrow(p,a,turn=0,scale=1,y=.043){
    const q=(u,d=0)=>move(p,a,u*scale,d*scale)
    const ink=(v,w,b)=>line(v,w,b*scale,ivory,y)
    ink(q(-1.68),q(turn?.36:1.55),.171)
@@ -19,6 +14,14 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      ink(q(.93,.99*turn),q(.28,.71*turn),.19)
    }else for(const k of [-1,1])ink(q(1.54),q(.53,k*.49),.214)
  }
+}
+export function markings({viario,strip,paint,paving,asphalt,height}){
+ const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
+ function dashes(a,b,length,gap,w,c=ivory,y){
+   const angle=yaw(a,b),l=dist(a,b)
+   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
+ }
+ const arrow=roadArrow(line)
  function stop(p,a,scale=1,y=.047){
    // Compact road stencil, oriented towards the oncoming rider/driver.
    const glyphs=[[[1,1],[0,1],[0,.5],[1,.5],[1,0],[0,0]],

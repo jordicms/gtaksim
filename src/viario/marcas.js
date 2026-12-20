@@ -8,7 +8,7 @@ export function marcasLote({viario,strip,paint}){
  for(const r of viario.runs.values()){
    const {kind,length:l,at,w}=r
    // Eje discontinuo en las vías de dos sentidos con anchura para dos carriles.
-   if(kind==='b1-eje'||kind==='b1-arcen')for(let s=1.4;s<l-2.8;s+=6.2){
+   if(!r.divider&&(kind==='b1-eje'||kind==='b1-arcen'))for(let s=1.4;s<l-2.8;s+=6.2){
      if(r.marks.some(m=>Math.abs(m.s-s-1.15)<3.05))continue
      linea(at(s),at(s+2.3),.112)
    }
