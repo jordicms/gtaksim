@@ -72,3 +72,30 @@ test('Farcha · por el paseo a la terraza y las tiendas sin atravesar el 79',()=
  }
  around([[-45.039,90.481],[-42.55,79.918],[-38.085,65.632],[-36.754,60.227]])
 })
+
+test('Ferrandis Salvador 14 y 16 · portón de villa, portillo en La Corte y dos entradas abiertas al mar',()=>{
+ const rows=edges(6009,6010)
+ forms(...range(21518,21527))
+ checkWalls(rows)
+ assert.equal(checkDoors(rows,{cars:true}),4)
+ const [garden]=edges('jardin-16')
+ const path=[garden.point(37.516,-2.131),garden.point(37.516,2.638),
+  [-102.494,173.253],[-143.421,172.584],[-186.814,174.621]]
+ assert.ok(Math.abs(around(path).metres-195.749)<.02)
+ // Allow for a driver's radius for the whole turn between both rows
+ // of parking, not only at the two points either side of the threshold.
+ for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i]
+   const n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.25)
+   for(let j=0;j<=n;j++)assert.ok(s.safe(a.map((x,k)=>x+(b[k]-x)*j/n),1.126))
+ }
+ const t=trips.find(x=>x.shop?.id==='cosa-mia')
+ const q=shopPin(s,t).trail
+ assert.equal(t.shop.wall[0],21525)
+ assert.ok(around(q).metres>56)
+ assert.ok(lineSafe(s,t.walk,[-117.246,183.202]))
+ // The previous run of improvised fencing lay just behind the garden
+ // wall. Both the unsurfaced inner walk and the pavement must be clear.
+ for(const d of [-.61,.723])assert.ok(lineSafe(s,garden.point(8,d),garden.point(29.72,d),.336))
+ for(const {side,p} of map.street.corte.fences)if(side<0)assert.ok(p[1]>206.6||p[1]<164)
+})

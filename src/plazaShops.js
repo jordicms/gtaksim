@@ -232,6 +232,22 @@ export function plazaElevation(id,tools){
    }
    beam(0,0,512,58,white)
    bright('SAONA',256,30,212,41,sea)
+ }else if(id==='cosa-mia'){
+   // Cosa Mia, Ferrandis Salvador 16. The lettering sits on a pale
+   // salmon-painted band above the white grilles facing the garden.
+   wall('#f6e8d6')
+   pane(11,63,490,179,white,8)
+   doors(209,65,94,189,white)
+   for(const a of [12,309]){
+     for(let i=0;i<24;i++)r('#f3ece0',a+8*i,63,1.79,174)
+     for(const y of [83,181,222])r(white,a,y,190,2)
+     r('#dbcaae',a,237,190,13)
+   }
+   beam(2,4,508,53,'#efcabb')
+   write('RISTORANTE',81,31,123,20,wood,'Georgia')
+   write('ITALIANO',174,31,63,15,wood,'Georgia')
+   bright('COSA MIA',301,31,152,31,'#633229','Georgia')
+   write('PIZZERIA',443,31,100,21,wood,'Georgia')
  }else if(id==='habanero'){
    wall('#353234')
    pane(17,68,470,169,iron,4)
@@ -402,6 +418,10 @@ export function plazaTrim({id},b,depth){
    post(bronze,[3,193,319,506],61)
    sill(white,256,58,509,.317,5)
    for(const u of [91,415])sill(sand,u,179,174,.304)
+ }else if(id==='cosa-mia'){
+   post(white,[8,204,308,504],61,7)
+   sill(white,256,57,510,.24,5)
+   for(const x of [104,408])sill(sand,x,237,183,.229)
  }else if(id==='habanero'){
    post(iron,[11,161,352,493],66,9)
    sill(iron,256,63,512,.303)

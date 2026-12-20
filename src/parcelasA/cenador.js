@@ -116,7 +116,15 @@ export function gardenStructures(row,{block,face,grade,at}){
  if(row.slide){
    // The blue pool slide rises above the white slats of 96. Its upper
    // rails, ladder, trough and lip belong to the same pool-side patch.
-   const [u,d,h]=row.slide,y=grade(u,d),steel='#ececec',blue='#89bcda'
+   const [u,d,h,blue='#89bcda',side='#6eb2da',hood]=row.slide,y=grade(u,d),steel='#ececec'
+   if(hood){
+     const peak=y+h+1.543
+     for(const s of [-1,1]){
+       for(const dx of [-.244,.644])block('#f0b547',u+dx,y+h+.702,d+.423*s,.082,1.437,.082)
+       const g=(v,k)=>at(u+.189+v,peak-.415*k,d+s*.73*k)
+       face(hood,null,g(-.72,0),g(.72,0),g(.72,1),g(-.72,1))
+     }
+   }
    for(let k=0;k<8;k++)block(steel,u-.522+.067*k,y+h*k/8,d,.058,.037,.66)
    for(const s of [-1,1]){
      for(let k=0;k<=8;k++)block(steel,u-.51+.063*k,y+h*(k+.5)/9,d+.319*s,.082,h/8,.045)
@@ -127,7 +135,7 @@ export function gardenStructures(row,{block,face,grade,at}){
    block(blue,u+.189,y+h-.039,d,.647,.131,.786)
    for(let i=0;i<14;i++){
      face(blue,null,p(i,-1),p(i,1),p(i+1,1),p(i+1,-1))
-     for(const s of [-1,1])face('#6eb2da',null,p(i,s,-.089),p(i,s,.229),p(i+1,s,.229),p(i+1,s,-.089))
+     for(const s of [-1,1])face(side,null,p(i,s,-.089),p(i,s,.229),p(i+1,s,.229),p(i+1,s,-.089))
    }
  }
  if(row.hearth){

@@ -1,8 +1,8 @@
 # Brisa · Comercios de Benicàssim
 
-[Comer · 179](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 188](#servicios) · [Pubs · 15](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
+[Comer · 180](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 188](#servicios) · [Pubs · 15](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
 
-**550 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
+**551 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
 
 La selección del 17 de diciembre de 2026 cruza 278 fichas de [Comercio](https://comercio.benicassim.es/item/), 132 de [Restauración](https://turismo.benicassim.es/restaurantes/), 29 de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y 140 referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.
 
@@ -14,14 +14,14 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**548 fachadas dibujadas a medida** de 548 locales con pared. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**549 fachadas dibujadas a medida** de 549 locales con pared. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Sant Tomàs | 85 | 85 | 0 | 0 |
-| Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
+| Av. de Ferrandis Salvador | 67 | 67 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
 | Bayer | 23 | 23 | 0 | 0 |
 | Els Dolors | 17 | 17 | 0 | 0 |
@@ -29,14 +29,14 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Gran Avinguda Jaume I | 14 | 14 | 0 | 0 |
 | Il·lustració | 14 | 14 | 0 | 0 |
 | Resto del mapa | 264 | 262 | 0 | 2 |
-| **Total del mapa** | 550 | 548 | 0 | 2 |
+| **Total del mapa** | 551 | 549 | 0 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de destinos</summary>
 
 | Dirección principal | En el mapa | Fachada propia | Pendientes | Terraza sin fachada |
 |---|---:|---:|---:|---:|
 | Sant Tomàs | 85 | 85 | 0 | 0 |
-| Av. de Ferrandis Salvador | 66 | 66 | 0 | 0 |
+| Av. de Ferrandis Salvador | 67 | 67 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
 | Bayer | 23 | 23 | 0 | 0 |
 | Els Dolors | 17 | 17 | 0 | 0 |
@@ -375,7 +375,7 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 53 |
 | OSM | Punto o contorno de OpenStreetMap. | 8 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 488 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 489 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1476,6 +1476,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Restaurante Villa Sofía](https://jordicms.github.io/gtaksim/index.html?vista=local-villa-sofia) | Restaurante | Paseo Bernat Artola, 14 · La Corte, 27 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bar-cafeteria-as/) · [Villa Sofía](https://app.guiarepsol.com/es/fichas/restaurante/villa-sofia-328240/) · [Vista 239](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507462,0.0737754&heading=317&fov=77) · [Vista 256](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0508206,0.0739023&heading=315&fov=84) · [Vista 257](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0507462,0.0737754&heading=49&fov=77) |
 | [Restaurante Villalmar](https://jordicms.github.io/gtaksim/index.html?vista=local-villalmar) | Restaurante | Av. Ferrandis Salvador, 139 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-villalmar/) · [Vista 142](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0369154,0.0505395&heading=124&fov=90) · [Vista 164](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0367574,0.0504169&heading=124&fov=84) |
 | [Restaurante-Pizzería-Arrocería 2000](https://jordicms.github.io/gtaksim/index.html?vista=local-2000) | Restaurante | Av. Ferrandis Salvador, 162 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/restaurante-pizzeria-arroceria-2000/) · [Vista 124](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0334038,0.0474433&heading=302&fov=90) · [Vista 125](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0334038,0.0474433&heading=257&fov=80) · [Pizzería 2000](https://www.pizzeria2000.es/) · [Todo Benicàssim, abril de 2023](https://todobenicassim.com/los-entresijos-de-la-nueva-apertura-de-la-tasca-el-pollo/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Restaurante%20Tasca%20El%20Pollo%20162%20Benic%C3%A0ssim) |
+| [Ristorante Italiano Pizzería Cosa Mia](https://jordicms.github.io/gtaksim/index.html?vista=local-cosa-mia) | Restaurante | Av. Ferrandis Salvador, 16 | Revisada | [Cosa Mia](https://es.restaurantguru.com/Ristorante-Italiano-Pizzeria-Cosa-Mia-Benicassim) · [Rótulo y jardín · noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0468633,0.0673541&heading=328&pitch=18&fov=74) · [Acceso · agosto de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0469248,0.0675588&heading=317&pitch=0&fov=90) |
 | [Santa Rita Ermita](https://jordicms.github.io/gtaksim/index.html?vista=local-santa-rita) | Restaurante | Carrer del Clot, 108 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/bar-e-ristorante-santa-rita-ermita/) · [Vista 718](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=123&fov=84&pitch=5) · [Vista 719](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0561215,0.0676761&heading=163&fov=86&pitch=1) · [Vista 720](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0560359,0.0675731&heading=155&fov=75&pitch=4) · [Santa Rita Ermita, acceso y jardín en marzo de 2024](https://www.google.com/maps/search/?api=1&query=Santa%20Rita%20Ermita%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Saona](https://jordicms.github.io/gtaksim/index.html?vista=local-saona) | Restaurante | Av. Ferrandis Salvador, 8 | Revisada | [Restauración](https://turismo.benicassim.es/lugar/saona/) · [Vista 219](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0472676,0.0689007&heading=333&fov=88) · [Saona](https://www.gruposaona.com/restaurante/saona-benicassim/) |
 | [Stivan Heladería](https://jordicms.github.io/gtaksim/index.html?vista=local-stivan) | Heladería | Av. Ferrandis Salvador, 140, local E | Revisada | [Ubicación](https://www.google.com/maps/search/?api=1&query=Stivan%20Helader%C3%ADa%20Benic%C3%A0ssim) · [Directorio](https://destaco.es/empresa/stivan-heladeria-benicasim) · [Vista 155](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0367627,0.050407&heading=314&fov=79) |

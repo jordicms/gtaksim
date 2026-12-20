@@ -411,7 +411,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa','istanbul'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['cosa-mia','chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa','istanbul'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -449,7 +449,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim','aquarama','bruno','desierto-de-las-palmas','el-refugio','club-montornes'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['cosa-mia','boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim','aquarama','bruno','desierto-de-las-palmas','el-refugio','club-montornes'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -515,6 +515,7 @@ export function shopWalks(map,items){
        item.id==='el-barko'?[-803.12,892.136]:
        item.id==='motorcasim-s-l'?offset(peral,60.87,3.73).slice(0,2):
        item.id==='carmelitano'?[-1107.27,417.23]:
+       item.id==='cosa-mia'?[-112.84,183.2]:
        item.id==='snap'?[-1054.91,403.39]:
        item.id==='clinica-urko-tarrega'?[-1060.63,403.58]:
        item.id==='mara-brasa'?[-996.35,417.06]:

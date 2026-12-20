@@ -273,10 +273,18 @@ export function gardenSheet(){
        }
        ctx.restore()
        // Perforated sheet for the four framed panels in Joaquín Ibáñez.
-       for(let i=0;i<15;i++)for(let j=0;j<31;j++){
+       for(let i=0;i<15;i++)for(let j=0;j<17;j++){
          const x=132+i*8.46,y=j*8.46
          ink('#efeee9',x,y,8.57,5.45);ink('#d8d6cf',x,y+5.45,5.38,3.04)
          ink('#999587',x+5.4,y+5.2,3.03,.96)
+       }
+       // Offset horizontal voids, like those enclosing the pool at no. 16.
+       // Four rows in one tile avoid modelling hundreds of tiny soffits.
+       ink('#fff9ec',129,149,127,107)
+       for(let j=0;j<4;j++)for(let i=0;i<3;i++){
+         const x=130+42*i+(j%2?17:0),y=153+j*25
+         ink('#9b8f80',x,y,24,10)
+         ctx.clearRect(x+2,y+2,21,8)
        }
      }
      ctx.restore()
@@ -379,6 +387,8 @@ function breezeblocks(ctx,line,ink){
  }
 }
 export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
+ const slots=name==='aparejo'
+ if(slots)name='perforada'
  if(name==='nervios')return gardenTile(sheet,'lamasBlancas',d,a,b,c,shade)
  const mould=moulds.indexOf(name)
  if(mould>=0)name='esparto'
@@ -388,6 +398,8 @@ export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  let x=(i%4*256+5.25)/1024,y=1-(Math.floor(i/4)*256+250.75)/1024
  let l=name==='tenis'||name==='ovalos'||name==='corazones'||name==='flores'||name==='perforada'?x+128/1024:x
  let u=x+(name==='alambre'||name==='puntas'||name==='aros'||name==='simple'||name==='cuarteron'?118:245.5)/1024,v=y+245.5/1024
+ if(slots)v=y+97/1024
+ else if(name==='perforada')y=v-128/1024
  if(name==='cana'||name==='esparto'&&mould<0)v=y+116/1024
  if(mould>=0){
    l=x+64*mould*(248/256)/1024;u=l+53/1024

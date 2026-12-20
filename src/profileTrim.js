@@ -12,7 +12,7 @@ import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,bayerShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaPanels,nordShops,pinarShops,tomasShops,bayerShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
@@ -42,7 +42,7 @@ export function profileTrim(store,block,width,h){
    pinarTrim(store,blockAt,depth,width,h)
  }else if(nordShops.includes(id)){
    nordTrim(store,blockAt,depth,width,h)
- }else if(plazaShops.includes(id)){
+ }else if(plazaPanels.includes(id)){
    plazaTrim(store,blockAt,depth,width,h)
  }else if(ribaltaShops.includes(id)){
    ribaltaTrim(store,blockAt,depth,width,h)

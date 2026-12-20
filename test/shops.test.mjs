@@ -29,7 +29,7 @@ import {eurosolTrim} from '../src/eurosolShops.js'
 import {summerTrim} from '../src/summerShops.js'
 import {musicTrim,upperTrim} from '../src/musicShops.js'
 import {townTrim} from '../src/oldTownShops.js'
-import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,bayerShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
+import {panels,paneTile,display,signTile,catalogueStyles,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaPanels,nordShops,pinarShops,tomasShops,bayerShops,upperShops,gallerySize,artwork,elevations,elevationTile,atlasSize} from '../src/shopStyle.js'
 import {skinStyle,skins} from '../src/housing.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -288,7 +288,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
  assert.equal(elevations.length,new Set(elevations).size)
  for(const id of elevations)assert.equal(catalog.filter(q=>q.id===id&&q.wall).length,1,id)
  const canvas={arc(){},rotate(){},translate(){},save(){},restore(){},scale(){},clip(){},beginPath(){},rect(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},ellipse(){},fill(){},stroke(){},createLinearGradient(){return {addColorStop(){}}}}
- const doors=new Set([...townShops,...centreShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops])
+ const doors=new Set([...townShops,...centreShops,...avenueShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaPanels,...nordShops,...pinarShops,...tomasShops,...bayerShops])
  // All panes are drawn at startup, even if a side wall or an upper
  // floor is only visible from a roof. Exercise the entire atlas here.
  for(const id of artwork){
@@ -309,7 +309,7 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
    if(id==='pinturas-benicassim')assert.equal(ref.note,'Cerrado')
    else assert.ok(glass||id==='nacher'||id==='mas-dels-frares'||ref.memory,id)
    const {wall}=catalog.find(t=>t.id===id)
-   const trim=centreShops.includes(id)?centreTrim:bayerShops.includes(id)?bayerTrim:tomasShops.includes(id)?tomasTrim:pinarShops.includes(id)?pinarTrim:nordShops.includes(id)?nordTrim:plazaShops.includes(id)?plazaTrim:ribaltaShops.includes(id)?ribaltaTrim:hotelShops.includes(id)?hotelTrim:eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
+   const trim=centreShops.includes(id)?centreTrim:bayerShops.includes(id)?bayerTrim:tomasShops.includes(id)?tomasTrim:pinarShops.includes(id)?pinarTrim:nordShops.includes(id)?nordTrim:plazaPanels.includes(id)?plazaTrim:ribaltaShops.includes(id)?ribaltaTrim:hotelShops.includes(id)?hotelTrim:eurosolShops.includes(id)?eurosolTrim:summerShops.includes(id)?summerTrim:musicShops.includes(id)?musicTrim:avenueShops.includes(id)?avenueTrim:townTrim
    trim({id},(color,x,y,z,w,h,d,...angles)=>{
      assert.ok(color&&[x,y,z,w,h,d,...angles].every(Number.isFinite),id)
      assert.ok(w>0&&h>0&&d>0&&x>=0&&x<=512&&z<=Math.max(.69,wall[5]+.02),id)

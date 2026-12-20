@@ -10,6 +10,9 @@ const promenade=[[-180.2,-53.4],[-170.14,-59.8]]
 const sea=[...promenade,[-39.3,-50.11]]
 export const torreWalks={
  audire:through71,
+ // The wall of the pizzeria has two openings. Approach its garden
+ // path between the parked cars and head towards the central grille.
+ 'cosa-mia':[[-93.33,191],[-99.65,197.44],[-101.65,195.69],[-104.61,193.86],[-108.25,190.73],[-111.79,185.03]],
  'b-v':[...through71,[-39.7,-80.97]],
  'heladeria-lolin':promenade,
  'la-garnatxa-del-mar':promenade,
