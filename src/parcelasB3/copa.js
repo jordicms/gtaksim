@@ -18,13 +18,18 @@ function fan(){
    const span=r*(3.46-k**4*1.841),h=r*(.995+1.754*k),droop=r*(2.658-k*1.87)
    const p=(u,v=0,t=0)=>[dx*span*u+dz*v,h*u+3.031*r*u*(1-u)-droop*u*u+t,dz*span*u-dx*v]
    const n=14
+   // Each pair of leaflets shares one bent segment of the rachis.
+   // Their inner edges follow that segment, including the narrowing tip.
    for(let i=0;i<n;i++){
-     const l=i/n,u=(i+.94)/n,d=.475*(l+u),w=.044-.034*l
-     group.quad(p(l,-w),p(l,w),p((i+1)/n,w),p((i+1)/n,-w),'#acac58')
+     const l=i/n,u=(i+.94)/n,d=.475*(l+u)
+     const start=(i-i%2)/n,end=start+2/n
+     const w=.044-.034*start,t=.044-.034*end
+     if(i%2===0)group.quad(p(start,-w),p(start,w),p(end,t),p(end,-t),'#acac58')
+     const a=p(start),b=p(end),root=v=>a.map((value,k)=>value+(b[k]-value)*(v-start)/(end-start))
      for(const side of [-1,1]){
        const tip=(.183+.389*Math.sin(Math.PI*l))*(.823+.42*rng())*side*r
        const q=p(d+.083+rng()*.042,tip,-Math.abs(tip)*(.917+rng()*.337))
-       group.tri(p(l),p(u),q,colours[Math.floor(rng()*6)])
+       group.tri(root(l),root(u),q,colours[Math.floor(rng()*6)])
      }
    }
  }
@@ -49,7 +54,9 @@ export function gardenTree({b,garden,height},x,z,h,width,palm){
      const a=j*2.398+x,r=(.55+.47*rng())*span,top=h*(.627+.189*rng()+.231*j/8)
      const d=.604*r,dy=(top-.371*h)*.633
      const centre=ring(a,d/2,.397*h,0,dy/2)
-     b.add(tube,wood,...centre,.049,Math.hypot(d,dy),.057,-a,0,-Math.atan2(d,dy))
+     // Only trunks need round sections. Use the existing solid batch
+     // for the eight small interior branches of each background tree.
+     b.block(wood,...centre,.09,Math.hypot(d,dy),.101,-a,0,-Math.atan2(d,dy))
      for(let k=0;k<3;k++){
        const dir=a+k*1.047,start=ring(a,d,.397*h,0,dy-.183*h)
        const end=ring(a,r*.854,top,0,0),w=span*(.625+.541*rng())
