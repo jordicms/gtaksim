@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · C9 · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.03em;margin:0 auto 0 0;font-weight:600}
+small,a{color:#89dfd1}small{font-size:.77rem;letter-spacing:.11em}
+button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.53em .8em;cursor:pointer;font:inherit;max-width:100%}
+button[aria-pressed=true]{color:#10292e;background:#a4ecdc}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.6em 0 .65em}
+figure{margin:0}figcaption{font-size:.92em;letter-spacing:.065em;margin-bottom:.6em}
+img{display:block;width:100%;height:auto;border-radius:4px}p{margin:.5em 0 0;color:#d4e5e3;font-variant-numeric:tabular-nums}
+footer{padding-top:.8em}footer a{font-size:.9em}footer span{flex:1}
+@media(max-width:850px){main{grid-template-columns:1fr;margin-top:1em}h1{width:100%}body{padding:16px}nav{gap:6px}}
+</style>
+<header><h1><small>BRISA &nbsp; / &nbsp; C9</small><br>Benicàssim a pie de calle</h1>
+<nav aria-label="Cámara"><button id="prev" aria-label="Vista anterior">←</button><select id="where" aria-label="Punto de vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav>
+<nav aria-label="Perfil"><button id="alta">Alta</button><button id="eco">Eco</button></nav></header>
+<main><figure><figcaption>01 &nbsp; ANTES</figcaption><a id="left"><img alt="Antes de intervenir"></a></figure>
+<figure><figcaption>02 &nbsp; DESPUÉS</figcaption><a id="right"><img alt="Después de intervenir"></a></figure></main>
+<p id="info" aria-live="polite"></p>
+<footer><a href="mediciones.csv">Mediciones por vista</a><a href="README.md">Fuentes y límites</a><span></span><small>CAMBIA DE VISTA CON ← →</small></footer>
+<script>
+const frames=[["camino-alto", "-3,-11", "1282019291", -539.98, -1838.4, 79.5, 20.476], ["flanco-camping", "-3,-11", "288597862", -482, -1818.9, 138.1, 15.074], ["campo-oeste", "-3,-10", "297971762", -488, -1704.62, 142.9, 9.493], ["camino-medio", "-3,-10", "297971762", -389, -1697.87, 322.9, 6.194], ["colada", "-2,-11", "288597864", -238, -1943.08, 190.9, 18.379], ["ascenso", "-2,-11", "288597862", -296, -1821.69, 138.1, 6.853], ["via-seca", "-2,-10", "1217387222", -296, -1658.97, 115.6, 4.752], ["via-arbolada", "-2,-10", "390463584", -339, -1628.08, 111.7, 5.035], ["plataforma", "-2,-10", "390463584", -200, -1690.44, 297.6, 4.03], ["camino-del-monte", "-2,-10", "297971760", -213, -1704.26, 116.2, 4.225], ["pista", "-1,-10", "390463584", -136, -1715.52, 117.6, 3.605], ["separacion", "-1,-10", "1217387222", -89, -1748.44, 112.7, 3.45], ["aparcamiento-pista", "-1,-10", "390463584", -54, -1751.21, 104.5, 3.161], ["camping", "-1,-11", "24033835", -83, -1843.64, 348.1, 4.626], ["entrada-azahar", "-1,-11", "24033835", -100, -1856.04, 12.7, 4.981], ["pedrera", "-1,-11", "24033835", -43, -1825.92, 161.5, 3.986], ["giro-pedrera", "-1,-11", "24033835", -117, -1877.8, 3.2, 6.093], ["final-pedrera", "-1,-11", "24033835", -148, -1891.62, 155.0, 8.021], ["ramal-gurugu", "-1,-11", "586081336", -95, -1863.14, 136.5, 5.101], ["fondo", "-1,-11", "288598297", -108, -1882.08, 333.0, 6.078], ["paella", "-1,-11", "24033475", -43.06, -1890, 76.8, 5.024], ["gurugu", "-1,-11", "24033475", -70.88, -1923, 3.5, 6.776], ["ladera", "-1,-11", "24033475", -107.62, -1958, 177.9, 9.595], ["calle-alta", "-1,-11", "24883717", -50, -1948.87, 334.5, 7.142], ["puertas", "-1,-11", "24883717", -101, -1961.92, 141.7, 9.203], ["origen-barcelona", "-1,-10", "866472330", -93.57, -1627, 83.1, 2.823], ["villa-elisa", "-1,-10", "866472330", -82.09, -1644, 83.1, 2.772], ["arboleda", "-1,-10", "866472330", -56.5, -1684, 81.5, 2.707], ["hacia-elisa", "-1,-10", "866472330", -47.57, -1698, 261.5, 2.7], ["voramar", "-1,-10", "866472330", -42.46, -1706, 81.5, 2.701], ["acera", "-1,-10", "866472330", -32.54, -1729.66, 263.2, 2.778], ["paseo", "-1,-10", "0", -29, -1626, 236.3, 2.271], ["plaza", "-1,-10", "0", -24.63, -1665, 55.9, 2.366], ["aparcamiento", "-1,-10", "45561371", -20.01, -1697, 236.8, 2.446], ["frente-hotel", "-1,-10", "45561371", -22.61, -1678, 56.8, 2.373], ["llegada", "-1,-10", "24030997", -31, -1713.59, 171.6, 2.647], ["salida", "-1,-10", "24030998", -14.83, -1722, 62.8, 2.56], ["cebra-hotel", "-1,-10", "0", -16.07, -1733.03, 355.7, 2.658], ["barcelona", "-1,-10", "839714417", -17.33, -1742.49, 91.2, 2.751], ["hacia-oropesa", "-1,-10", "519121771", -2, -1754.89, 106.3, 2.729], ["enlace", "-1,-10", "586081338", -5.89, -1759, 78.6, 2.804], ["retorno", "0,-10", "215836455", 14, -1767.48, 1.5, 2.712], ["puente", "0,-10", "690922456", 5.48, -1779, 83.5, 2.915], ["paso-inferior", "0,-10", "690922456", 13.71, -1791, 263.5, 2.985], ["isleta", "0,-11", "586081337", 4, -1805.22, 358.6, 3.261], ["verde", "-1,-10", "0", -6, -1788.9, 124.1, 3.136], ["curva", "0,-11", "24883771", 31, -1817.14, 262.5, 3.188], ["bolsa", "0,-11", "562037969", 38.97, -1829.23, 1.0, 3.299], ["trepada", "0,-11", "24883771", 59, -1849, 112.4, 3.435], ["palasiet", "0,-11", "24883771", 93, -1858.8, 126.2, 3.286], ["clinica", "0,-11", "24883771", 162, -1874.51, 306.2, 2.908], ["via-verde", "0,-11", "390463584", 120, -1817.99, 295.0, 2.374], ["travesia", "0,-10", "1499723753", 104, -1799.24, 296.8, 2.254], ["mar", "0,-10", "1499723753", 46, -1775.52, 116.8, 2.512], ["puerto", "0,-11", "519121768", 175, -1829.67, 293.0, 1.66]]
+const el=id=>document.getElementById(id)
+const select=el('where')
+let profile='Alta'
+frames.forEach(([name,cell],i)=>select.add(new Option(String(i+1).padStart(2,'0')+'  ·  '+name.replaceAll('-',' ')+'  ('+cell+')',i)))
+function show(i,mode=profile){
+ i=(i+frames.length)%frames.length
+ select.value=i
+ profile=mode
+ const [name,cell,id,x,z,heading,eye]=frames[i]
+ for(const q of ['Alta','Eco'])el(q.toLowerCase()).setAttribute('aria-pressed',mode===q)
+ for(const [a,dir] of [['left','antes'],['right','despues']]){
+   const src=dir+'/'+mode+'-'+name+'.webp'
+   el(a).href=src
+   el(a).firstElementChild.src=src
+ }
+ el('info').textContent='Casilla '+cell+'   ·   X '+x+' m   ·   Z '+z+' m   ·   '+heading+'°   ·   Cota de cámara '+eye+' m   ·   '+(mode==='Alta'?'1280 × 720':'844 × 390')
+}
+select.onchange=()=>show(+select.value)
+el('prev').onclick=()=>show(+select.value-1)
+el('next').onclick=()=>show(+select.value+1)
+el('alta').onclick=()=>show(+select.value,'Alta')
+el('eco').onclick=()=>show(+select.value,'Eco')
+onkeydown=e=>{
+ if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))show(+select.value+(e.key==='ArrowRight'?1:-1))
+}
+show(Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>
