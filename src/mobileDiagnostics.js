@@ -44,10 +44,10 @@ export function overview(data){
  return heading.join('\n')
 }
 export function diagnostics(canvas){
- let previous,storage=true
+ let previous,latest,storage=true
  try{
    const stored=JSON.parse(localStorage.getItem(key))
-   previous=stored?.session??stored
+   previous=latest=stored?.session??stored
    // Keep one last useful sample through a second failed boot.
    if(!previous?.samples?.length&&stored?.prior)previous=stored.prior
  }catch{storage=false}
@@ -99,6 +99,7 @@ export function diagnostics(canvas){
  function event(type,detail,force=false){
    session.events.push([Date.now(),type,detail])
    if(session.events.length>48)session.events.shift()
+   alerts?.event(type,detail)
    persist(force)
  }
  function reset(){stamp=0;frames=[];cursor=0}
@@ -113,6 +114,7 @@ export function diagnostics(canvas){
  canvas.addEventListener('webglcontextrestored',()=>{session.lost=false;session.restores++;event('contextrestored',null,true)})
  document.getElementById('loadAgain')?.addEventListener('click',()=>request('Reintentar'),true)
  function request(reason){session.request=reason;session.requestAt=Date.now();event('reload',reason,true)}
+ const alerts=window.brisaAlerts?.(panel,session,latest)
  event('boot',nav)
  function observe(gl){
    if(typeof WeakRef==='function')try{storageBytes=observeStorage(gl)}catch{event('gpu-unavailable')}
