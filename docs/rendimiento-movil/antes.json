@@ -1,0 +1,701 @@
+{
+  "rows": [
+    {
+      "id": "centro",
+      "at": 1797777048720,
+      "fps": 59.8,
+      "p50": 17,
+      "p95": 23.3,
+      "p99": 26.4,
+      "max": 26.6,
+      "n": 179,
+      "calls": 372,
+      "triangles": 1183918,
+      "geometries": 262,
+      "textures": 142,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 49812928,
+        "textures": 198799844,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 248612772
+      },
+      "sectors": {
+        "resident": 3189,
+        "blocks": 20,
+        "queued": 0,
+        "created": 20,
+        "released": 0,
+        "worker": 1,
+        "generated": 20,
+        "cancelled": 0,
+        "fallback": 6,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          6,
+          1,
+          13
+        ],
+        "revision": 26
+      },
+      "models": {
+        "active": 1,
+        "bytes": 17024,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -977.3342440714758,
+        -169.8756153790541
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 165613794
+    },
+    {
+      "id": "torreon",
+      "at": 1797777054020,
+      "fps": 58.4,
+      "p50": 15.9,
+      "p95": 26.9,
+      "p99": 33.1,
+      "max": 34.1,
+      "n": 175,
+      "calls": 159,
+      "triangles": 1054024,
+      "geometries": 266,
+      "textures": 145,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 43876757,
+        "textures": 200307185,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 244183942
+      },
+      "sectors": {
+        "resident": 789,
+        "blocks": 18,
+        "queued": 0,
+        "created": 38,
+        "released": 20,
+        "worker": 1,
+        "generated": 29,
+        "cancelled": 0,
+        "fallback": 8,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          2,
+          3,
+          4
+        ],
+        "revision": 37
+      },
+      "models": {
+        "active": 2,
+        "bytes": 262353,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -19,
+        27
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 151239747
+    },
+    {
+      "id": "gran-avinguda-217",
+      "at": 1797777059897,
+      "fps": 57.8,
+      "p50": 17.4,
+      "p95": 25.5,
+      "p99": 29,
+      "max": 29.4,
+      "n": 173,
+      "calls": 226,
+      "triangles": 835010,
+      "geometries": 338,
+      "textures": 178,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 53156459,
+        "textures": 219181677,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 272338136
+      },
+      "sectors": {
+        "resident": 1471,
+        "blocks": 22,
+        "queued": 0,
+        "created": 60,
+        "released": 38,
+        "worker": 1,
+        "generated": 52,
+        "cancelled": 0,
+        "fallback": 13,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          7,
+          1,
+          13
+        ],
+        "revision": 65
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -432.87,
+        1576.78
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 143133203
+    },
+    {
+      "id": "voramar",
+      "at": 1797777064044,
+      "fps": 59.3,
+      "p50": 16.6,
+      "p95": 25.2,
+      "p99": 27.5,
+      "max": 28.3,
+      "n": 177,
+      "calls": 203,
+      "triangles": 1056150,
+      "geometries": 335,
+      "textures": 176,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 50783419,
+        "textures": 218220485,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 269003904
+      },
+      "sectors": {
+        "resident": 450,
+        "blocks": 18,
+        "queued": 0,
+        "created": 78,
+        "released": 60,
+        "worker": 1,
+        "generated": 66,
+        "cancelled": 0,
+        "fallback": 15,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          4,
+          1,
+          7
+        ],
+        "revision": 81
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -13,
+        -1671
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 133501639
+    },
+    {
+      "id": "centro",
+      "at": 1797777068580,
+      "fps": 54.8,
+      "p50": 17.9,
+      "p95": 24.8,
+      "p99": 30.3,
+      "max": 31,
+      "n": 163,
+      "calls": 372,
+      "triangles": 1190146,
+      "geometries": 347,
+      "textures": 177,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 61523202,
+        "textures": 218570009,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 280093211
+      },
+      "sectors": {
+        "resident": 3189,
+        "blocks": 20,
+        "queued": 0,
+        "created": 98,
+        "released": 78,
+        "worker": 1,
+        "generated": 86,
+        "cancelled": 0,
+        "fallback": 21,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          6,
+          1,
+          13
+        ],
+        "revision": 107
+      },
+      "models": {
+        "active": 1,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -977.3342440714758,
+        -169.8756153790541
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 165613794
+    },
+    {
+      "id": "torreon",
+      "at": 1797777073067,
+      "fps": 58.5,
+      "p50": 16.8,
+      "p95": 25.4,
+      "p99": 30.9,
+      "max": 35.1,
+      "n": 175,
+      "calls": 159,
+      "triangles": 1047302,
+      "geometries": 334,
+      "textures": 176,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 51491207,
+        "textures": 218220485,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 269711692
+      },
+      "sectors": {
+        "resident": 789,
+        "blocks": 18,
+        "queued": 0,
+        "created": 116,
+        "released": 98,
+        "worker": 1,
+        "generated": 95,
+        "cancelled": 0,
+        "fallback": 23,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          2,
+          3,
+          4
+        ],
+        "revision": 118
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -19,
+        27
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 151239747
+    },
+    {
+      "id": "gran-avinguda-217",
+      "at": 1797777077395,
+      "fps": 58.2,
+      "p50": 16.8,
+      "p95": 25.1,
+      "p99": 27,
+      "max": 28.4,
+      "n": 174,
+      "calls": 230,
+      "triangles": 839002,
+      "geometries": 353,
+      "textures": 179,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 54742987,
+        "textures": 219269057,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 274012044
+      },
+      "sectors": {
+        "resident": 1471,
+        "blocks": 22,
+        "queued": 0,
+        "created": 138,
+        "released": 116,
+        "worker": 1,
+        "generated": 118,
+        "cancelled": 0,
+        "fallback": 28,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          7,
+          1,
+          13
+        ],
+        "revision": 146
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -432.87,
+        1576.78
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 143133203
+    },
+    {
+      "id": "voramar",
+      "at": 1797777081371,
+      "fps": 59.5,
+      "p50": 16.8,
+      "p95": 24.7,
+      "p99": 28.3,
+      "max": 31.6,
+      "n": 178,
+      "calls": 202,
+      "triangles": 1061650,
+      "geometries": 335,
+      "textures": 176,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 50783419,
+        "textures": 218220485,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 269003904
+      },
+      "sectors": {
+        "resident": 450,
+        "blocks": 18,
+        "queued": 0,
+        "created": 156,
+        "released": 138,
+        "worker": 1,
+        "generated": 132,
+        "cancelled": 0,
+        "fallback": 30,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          4,
+          1,
+          7
+        ],
+        "revision": 162
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -13,
+        -1671
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 133501639
+    },
+    {
+      "id": "centro",
+      "at": 1797777086071,
+      "fps": 50.2,
+      "p50": 19.6,
+      "p95": 27.7,
+      "p99": 33.3,
+      "max": 37.4,
+      "n": 150,
+      "calls": 372,
+      "triangles": 1180892,
+      "geometries": 347,
+      "textures": 177,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 61523202,
+        "textures": 218570009,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 280093211
+      },
+      "sectors": {
+        "resident": 3189,
+        "blocks": 20,
+        "queued": 0,
+        "created": 176,
+        "released": 156,
+        "worker": 1,
+        "generated": 152,
+        "cancelled": 0,
+        "fallback": 36,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          6,
+          1,
+          13
+        ],
+        "revision": 188
+      },
+      "models": {
+        "active": 1,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -977.3342440714758,
+        -169.8756153790541
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 165613794
+    },
+    {
+      "id": "torreon",
+      "at": 1797777090249,
+      "fps": 58.6,
+      "p50": 16.5,
+      "p95": 26.3,
+      "p99": 29.3,
+      "max": 32.5,
+      "n": 175,
+      "calls": 159,
+      "triangles": 1047646,
+      "geometries": 334,
+      "textures": 176,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 51491207,
+        "textures": 218220485,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 269711692
+      },
+      "sectors": {
+        "resident": 789,
+        "blocks": 18,
+        "queued": 0,
+        "created": 194,
+        "released": 176,
+        "worker": 1,
+        "generated": 161,
+        "cancelled": 0,
+        "fallback": 38,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          2,
+          3,
+          4
+        ],
+        "revision": 199
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -19,
+        27
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 151239747
+    },
+    {
+      "id": "gran-avinguda-217",
+      "at": 1797777094489,
+      "fps": 60,
+      "p50": 16,
+      "p95": 25,
+      "p99": 26.5,
+      "max": 27.9,
+      "n": 180,
+      "calls": 216,
+      "triangles": 831304,
+      "geometries": 353,
+      "textures": 179,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 54742987,
+        "textures": 219269057,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 274012044
+      },
+      "sectors": {
+        "resident": 1471,
+        "blocks": 22,
+        "queued": 0,
+        "created": 216,
+        "released": 194,
+        "worker": 1,
+        "generated": 184,
+        "cancelled": 0,
+        "fallback": 43,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          7,
+          1,
+          13
+        ],
+        "revision": 227
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -432.87,
+        1576.78
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 143133203
+    },
+    {
+      "id": "voramar",
+      "at": 1797777098504,
+      "fps": 59.6,
+      "p50": 16.7,
+      "p95": 25.1,
+      "p99": 27.6,
+      "max": 27.9,
+      "n": 178,
+      "calls": 201,
+      "triangles": 1050262,
+      "geometries": 335,
+      "textures": 176,
+      "js": 462000000,
+      "gpu": {
+        "buffers": 50783419,
+        "textures": 218220485,
+        "renderbuffers": 0,
+        "unknownFormats": [],
+        "total": 269003904
+      },
+      "sectors": {
+        "resident": 450,
+        "blocks": 18,
+        "queued": 0,
+        "created": 234,
+        "released": 216,
+        "worker": 1,
+        "generated": 198,
+        "cancelled": 0,
+        "fallback": 45,
+        "waiting": 0,
+        "pending": 0,
+        "lod": [
+          4,
+          1,
+          7
+        ],
+        "revision": 243
+      },
+      "models": {
+        "active": 2,
+        "bytes": 778242,
+        "pending": 0,
+        "limit": 2097152
+      },
+      "position": [
+        -13,
+        -1671
+      ],
+      "profile": "Eco",
+      "dpr": 2,
+      "size": [
+        1224,
+        636
+      ],
+      "geometryBytes": 133501639
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+}
