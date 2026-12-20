@@ -12,6 +12,9 @@ export const loteD1={
  continuous:new Set([586081323,705754432,bodolz]),
  parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,traces:ejes,refine:traza,whole:completas,
  islands:plan=>[...islas,...pretiles,...defensas(plan)],
- guided:guiadas,mapped:true,pedestrians:true,cycles:[[bodolz,1,1.34]],
+ guided:guiadas,mapped:true,pedestrians:true,
+ // V40 y V81–84. Calzada asimétrica. La bici va al este en el
+ // brazo norte y al oeste en el sur, siempre sobre asfalto.
+ wides:[[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49]],
  configure:configura,fittings:elementos,draw:dibuja
 }

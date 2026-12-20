@@ -40,7 +40,7 @@ for(const r of b2.runs.values()){
    return hi-lo<.05?f(lo):f(lo)+'–'+f(hi)
  }
  sec.push([r.id,'"'+name(r.id)+'"',via.one?'sí':'no',f(r.length,0),r.w,via.w,walk(-1),walk(1),r.kind,otros(r.id)||'—',
-   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.inset?' + '+b.inset+' m de ensanche':'')+(b.type==='existing'?' · sin plazas nuevas':b.type==='pmr'?' · PMR':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
+   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.inset<0?' · inicio a '+f(r.w/2+b.inset)+' m del eje':b.inset?' + '+b.inset+' m de ensanche':'')+(b.type==='libre'?' · libre al inicio':b.type==='existing'?' · sin plazas nuevas':b.type==='pmr'?' · PMR':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
    r.marks.length,r.openings.length,accesos.filter(g=>g.id===r.id).length,
    b2.slots.filter(s=>s.id===r.id).length,b2.slots.filter(s=>s.id===r.id&&s.occupied).length].join(','))
 }

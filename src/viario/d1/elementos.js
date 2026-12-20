@@ -63,8 +63,13 @@ export function elementos({run,row,add,place,sign}){
  row(run(puerto),-1,.62,'tree',[420.68,410.46,395.6,382.01,371.36],'plane')
  row(run(puerto),1,.58,'tree',[416.21,400.85,384.62],'plane')
  sign(run(puerto),379,3.15,'bus')
- sign(run(bodolz),382.14,2.91,'cycleWarn')
- sign(run(34379223),445.45,-2.34,'access',true)
+ sign(run(bodolz),382.14,2.56,'cycleWarn')
+ // V41 y V77–79. La señal norte de giro y los aparcabicis ya
+ // pertenecen a la plaza. La embocadura sur se protege en diagonal.
+ add('sign',[-1099.18,406.47],3.05,'access')
+ add('peg',[-1098.95,431.53])
+ add('peg',[-1097.37,430.04])
+ add('sign',[-1096.29,428.73],-.08,'right')
  // El paseo central ya aporta las dos filas de palmeras, los bancos,
  // faroles, papeleras y naranjos de los portales a ambos lados de Gual.
  // El cruce de la plaza conserva su parada y sus farolas anteriores.
@@ -94,7 +99,7 @@ export function elementos({run,row,add,place,sign}){
  row(run(querol),1,.47,'lamp',[509.27,549.37,586.28])
  for(const [id,n] of detenciones){
    const r=run(id)
-   sign(r,n,r.w/2+.56,'stop')
+   sign(r,n,r.w/2+(id===34379223?1.05:.56),'stop')
    if(id===23970732)sign(r,n,-r.w/2-.54,'stop')
  }
 }

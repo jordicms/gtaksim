@@ -46,7 +46,7 @@ export const perfiles=new Map([
  [173660884,[7.02,6.21,5.43,'b1']],[173660883,[7.02,6.21,5.43,'b1']],
  [castello,[6.68,7.49,6.88,'b1']],[705754432,[6.6,8.48,8.63,'b1']],
  [camp,[3.62,6.16,7.26,'b1']],[jutge,[3.54,7.42,2.61,'b1']],[gual,[3.41,2.56,7.42,'b1']],
- [bodolz,[3.12,6.66,3.51,'b1']],[34379223,[3.31,3.53,6.21,'b1']],
+ [bodolz,[4.2,6.66,3.51,'b1']],[34379223,[4.46,3.53,6.21,'b1']],
  [24020083,[3.58,7.05,6.45,'b1']],[carles,[3.38,6.78,3.53,'b1']],
  [puerto,[4.11,9.3,9.52,'b1']],[24020081,[3.54,3.56,6.06,'b1']],
  [563917378,[3.92,4.67,4.51,'b1']],[40850412,[3.43,7.52,6.57,'b1']],
@@ -65,7 +65,7 @@ export const sustituidas=new Set([23920895,24806487,192284281,577528251,57752825
  577528254,577528255,577528256,577528257,577528258,677430461,1008964541])
 export const pasos=[
  [33181252,604.35],[23918629,538.4],
- [24020081,-1170.8],[puerto,433.04],[carles,-1164],[carles,-1099.7],
+ [24020081,-1170.8],[puerto,433.04],[carles,-1164],
  [bodolz,368.3],[34379223,441.5],[24020083,-1084.7],[24020083,-1042],
  [jutge,-1077],[jutge,-1035.2],[gual,-1075.4],[gual,-1034.9],
  [705754432,395.4],[castello,423.9],[castello,448.7],[castello,465.5],
@@ -86,8 +86,12 @@ export const aparcamiento=[
  fila(586081322,1,420.02,398.3,2.07),[170245643,1,426.33,360.05,3.06,'existing'],
  // Frente de la bodega, Antonio Puerto y Bodolz.
  [puerto,-1,428.1,367.38,5.17,'angle'],[puerto,1,421.43,379.46,4.75,'across'],
- [puerto,1,378.7,366.1,2.34,'bus'],fila(bodolz,-1,371.06,393.18,2.09),
- fila(34379223,1,451.34,444.42),fila(24020083,1,-1044.75,-1081.97),
+ [puerto,1,378.7,366.1,2.34,'bus'],
+ // El eje original cae dentro de la sección, junto a la línea
+ // de aparcamiento. Tres plazas utilizables a la derecha. Un coche
+ // inicial aquí cortaría la reserva de 1,35 m del eje de llegadas.
+ [bodolz,1,371.06,393.18,1.93,'libre',-1.78],
+ fila(24020083,1,-1044.75,-1081.97),
  [jutge,-1,-1073,-1038.35,2.66,'existing'],[gual,1,-1072.47,-1038.63,2.66,'existing'],
  // La plaza ya aporta coches y el refugio de bus.
  [705754432,-1,360.5,374.02,2.6,'bus'],[705754432,-1,374.89,389.91,2.69,'existing'],
@@ -118,7 +122,7 @@ const fondo=(...p)=>(r,s)=>{
  return p.at(-1)[1]
 }
 export const aceras=[
- // Bodolz. Los tres salientes están en la banda opuesta a la bici.
+ // Bodolz. Los tres salientes están en la acera junto a la bici.
  [bodolz,-1,fondo([0,6.66],[5.6,6.09],[14,6.09],[16.8,6.62],[19.6,6.04],
    [25.2,6.04],[28,6.62],[30.8,6.02],[36.4,6.02],[41.43,6.66])],
  [bodolz,1,fondo([0,3.51],[8.4,3.35],[30.8,3.46],[39.2,3.51])],

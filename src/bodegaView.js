@@ -37,9 +37,11 @@ function zebra({strip,paint},p,u,v,d){
 function cycle(view,k){
  const {floor}=k
  floor('#8b8985',0,16.759,31.62,4.479,.026)
- for(const z of [16.211,18.783])floor(white,0,z,31.43,.071,.044)
- for(let j=-8;j<=8;j++)floor(white,j*1.82,17.503,.876,.059,.044)
- for(const x of [-14.04,-3.82,3.83,14.01])zebra(view,bodega,x,16.83,2.067)
+ for(const z of [16.211,18.783])floor(white,0,z,23.61,.071,.044)
+ for(let j=-6;j<=6;j++)floor(white,j*1.82,17.503,.876,.059,.044)
+ // V78, V81. Solo hay una cebra en el paseo de Gual. Los dos
+ // extremos del carril bici se señalizan desde viario/d1.
+ zebra(view,bodega,0,16.83,1.89)
  for(const s of pairs){
    const {b,t}=kit(view,offset(bodega,9.24*s,17.498+s*.62))
    for(const z of [-.353,.353]){

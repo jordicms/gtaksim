@@ -42,6 +42,57 @@ test('D1 · rasantes independientes, apoyos enrasados y continuidad de las rampa
  }
 })
 
+test('D1 · al bajar por Bodolz norte se aparca a la derecha y se deja el paso ciclista a la izquierda',()=>{
+ const r=run(24020082),plazas=d1.slots.filter(t=>t.id===r.id)
+ assert.ok(plazas.length>0&&plazas.every(t=>t.k===1&&r.project(...t.p).offset>1))
+ assert.equal(plazas.length,3)
+ for(const t of plazas){
+   assert.ok(!t.occupied&&game.safe(t.p,.94))
+   assert.ok(game.safe(r.at(t.s),1.35))
+ }
+ const e=game.net.edges.find(e=>e.r.via===r)
+ const d=runningLane(e,e.from,.4)
+ cerca(d,-1.14)
+ cerca(r.guide(true,[],0,18),d)
+ for(let i=0;i<r.length;i+=.1){
+   for(const carril of [-4.12,-3.12]){
+     const p=r.at(i,carril)
+     assert.ok(game.walkable(p,.36)&&d1.pavement(...p)<.047,'Bicicleta en '+p)
+   }
+   assert.ok(game.safe(r.at(i,d),1.02))
+ }
+})
+
+test('D1 · Bodolz sur deja sitio a la banda ciclista de dos sentidos y al cruce rebajado de Farja',()=>{
+ const r=run(34379223),b=run(24020090)
+ const pegs=d1.sites.filter(t=>t.kind==='peg'&&dist(t.p,[-1098,431])<3)
+ assert.equal(pegs.length,2)
+ assert.ok(pegs.every(t=>!game.walkable(t.p)))
+ assert.ok(d1.sites.some(t=>t.detail==='right'&&dist(t.p,[-1096,429])<1))
+ for(const e of game.net.edges.filter(e=>e.r.id===r.id)){
+   const d=runningLane(e,e.from,.4)
+   cerca(d,1.24)
+   cerca(r.project(...r.stop).offset,d)
+   cerca(r.guide(true,[],0,9),d)
+ }
+ for(let i=0;i<r.length;i+=.1){
+   for(const d of [-1.74,-.74,1.24]){
+     const p=r.at(i,d)
+     assert.ok(d1.pavement(...p)<.047,'Resalto en '+p)
+     assert.ok(d>0?game.safe(p,1.02):game.walkable(p,.36),'Paso ocupado en '+p)
+   }
+ }
+ // Desde la bicicleta al andén sur, incluidos tanto el bordillo como la
+ // embocadura de la banda sobre el paseo. Fuera del rebaje vuelve a subir.
+ for(let z=449;z<458.7;z+=.1){
+   const p=[-1098.39-(z-449)*.074,z]
+   assert.ok(d1.pavement(...p)<.033&&game.walkable(p,.36),'Cruce de Farja en '+p)
+ }
+ assert.ok(rise(b,5,-1)>.105&&rise(b,0,-1)>.105)
+ assert.ok(d1.repainted.has('-1099.7,453.5'))
+ assert.ok(!d1.marks.some(m=>dist(m.p,[-1099.7,453.5])<2))
+})
+
 test('D1 · los tres carriles inferiores mantienen gálibo, GPS y contacto de su nivel',()=>{
  const s=game
  const sup=s.net.edges.find(e=>e.r.id===170245644)

@@ -23,7 +23,7 @@ const lineas=perfiles.flatMap(([tipo,pts])=>pts.slice(1).map((b,i)=>{
 export const pretiles=lineas.map(({a,b,t,w})=>[
  move(a,t,0,-w/2),move(a,t,0,w/2),move(b,t,0,w/2),move(b,t,0,-w/2)
 ])
-export function margenes({batch,height,palm,strip,paving,paint}){
+export function margenes({viario,batch,height,palm,strip,paving,paint}){
  palm(-1024.99,603.53,4.36)
  for(const {a,t,l,tipo,w} of lineas){
    const balaustre=tipo==='balaustre',bajo=tipo==='zocalo',verde=tipo==='verde'
@@ -52,8 +52,21 @@ export function margenes({batch,height,palm,strip,paving,paint}){
    }
  }
  // La vía ciclista sobre el andén sigue la curva de la balaustrada.
- const carril=[[-1098.73,458.19],[-1084.96,459.64],[-1042.37,463.36],[-1030.52,464.43]]
+ const carril=[[-1095.06,458.57],[-1084.96,459.64],[-1042.37,463.36],[-1030.52,464.43]]
  const este=[[-1017.78,465.29],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-900.02,424.01]]
+ // La banda del andén vuelve a subir desde la rampa de Bodolz.
+ // Muestrear la misma transición que utiliza el peatón.
+ for(let i=0;i<12;i++){
+   const v=(j,d,y)=>{
+     const x=-1099.68+j*.385,z=458.09+j*.04+d
+     return [x,height(x,z)+viario.pavement(x,z)+y,z]
+   }
+   function tramo(layer,a,b,y,c){
+     layer.quad(v(i,a,y),v(i+1,a,y),v(i+1,b,y),v(i,b,y),c)
+   }
+   tramo(paving,-1.12,1.12,.014,'#dfcdb0')
+   for(const k of [-1,1])tramo(paint,k*.99-.07,k*.99+.07,.035,'#428769')
+ }
  for(const linea of [carril,este])for(const [i,p] of linea.slice(1).entries()){
    const q=linea[i]
    strip(paving,q,p,2.24,0,.117,'#dfcdb0',.068)

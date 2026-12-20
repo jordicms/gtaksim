@@ -34,11 +34,11 @@ export function reservations(map,obstacles,plan,fronts,inside=inA){
 
 export function park(plan,map,parked,obstacles,reserved){
  const slots=[]
- function record(slot,compact){
+ function record(slot,compact,libre=false){
    const {p,a,id,k,s,row=0}=slot
    // A gate added at the station must not reshuffle the cars at the beach.
    const i=10000+Math.round(s*10+row*100)+k*291
-   slot.occupied=!slot.blue&&(i*47+id)%13<7
+   slot.occupied=!slot.blue&&!libre&&(i*47+id)%13<7
    slots.push(slot)
    if(!slot.occupied)return
    const seed=((i*43+11)%97)/97*(compact?.47:.98)
@@ -70,7 +70,7 @@ export function park(plan,map,parked,obstacles,reserved){
      if(parked.some(v=>dist(p,v.p)<(oblique?2.89:across?2.3:5.31)))continue
      if(r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55))continue
      // A space must be usable even if it is empty in this session.
-     record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98)
+     record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98,type==='libre')
    }
  }
  // Public car park, not the private supermarket forecourt. The blue

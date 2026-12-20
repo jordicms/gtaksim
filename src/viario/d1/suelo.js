@@ -7,7 +7,7 @@ import {glorieta} from './jardin.js'
 import {puentes} from './puentes.js'
 import {detenciones} from './calle.js'
 import {peral,bodolz,gual,jutge,castello,camp,estadi,descenso,desert} from './trazas.js'
-import {carrilN} from './giros.js'
+import {carrilN,motorNorte,motorSur} from './giros.js'
 
 export function dibuja(view){
  const {viario:r,paint,strip}=view
@@ -22,8 +22,9 @@ export function dibuja(view){
  const linea=(p,q,w=.12,c='#f4f1e4',h=.041)=>strip(paint,p,q,w,0,h,c)
  const alto=roadStop(linea),flecha=roadArrow(linea),bici=roadCycle(linea)
  for(const [id,n] of detenciones){
-   const a=run(id),s=a.chain(n),w=a.w/2,d=id===133524490?w/2:0
-   linea(a.at(s,d?0:-w+.08),a.at(s,w-.08),.348)
+   const a=run(id),s=a.chain(n),w=a.w/2+(id===34379223?.49:0)
+   const d=id===133524490?w/2:id===34379223?motorSur:0
+   linea(a.at(s,2*d-w+.08),a.at(s,w-.08),.348)
    alto(a.at(s-2.33,d),a.angle(s),.904)
  }
  function marca(a,d,w=.121,trazo=0,paso=2.3,inicio=.06,fin=a.length){
@@ -60,7 +61,7 @@ export function dibuja(view){
  for(const [id,n,d,turn=0] of [
    [170245643,410,1.57],[170245643,404,-1.49],[23918629,513,1.68],[23918629,511,-1.63],
    [23918629,594,-1.57,1],[23918628,607,.03],[373015195,681,0],[23970731,670,0],
-   [24020083,-1036,0],[estadi,-1020,0],[bodolz,391,0,-1],[gual,-1042,0],[jutge,-1043,0],[camp,-991,0]
+   [24020083,-1036,0],[estadi,-1020,0],[gual,-1042,0],[jutge,-1043,0],[camp,-991,0]
  ]){
    const a=run(id),s=a.chain(n)
    flecha(a.at(s,d),a.angle(s)+(d<0?Math.PI:0),turn,.94)
@@ -79,9 +80,50 @@ export function dibuja(view){
  }
  for(const [a,b] of [[-975,-969.2],[-958,-932]])for(let x=a;x<b;x+=1.2)
    linea(q(x,3.966),q(Math.min(b,x+1.2),3.966),.13,amarillo,.129)
- const b=run(bodolz)
- for(const d of [1.61,2.86])marca(b,d,.11,0,2.11,1,b.length-3)
- bici(b.at(b.chain(387.11),2.21),b.angle(15),.066)
+ // V40 y V81–84. A cada lado de Gual la bicicleta cambia de
+ // margen. Las dos bandas tienen circulación en ambos sentidos.
+ const b=run(bodolz),sur=run(34379223)
+ const par=(a,s,d)=>{
+   bici(a.at(s,d),a.angle(s),.057)
+   for(const k of [-1,1])flecha(a.at(s-1.6,d+k*.504),a.angle(s)+(k<0?Math.PI:0),0,.41)
+ }
+ for(const [a,d] of [[b,-2.61],[sur,-.24]]){
+   const norte=a===b
+   for(const [lo,hi] of norte?[[.07,6.6],[10,36.98]]:[[5.63,10.72],[14.04,18.64]]){
+     for(const e of [0,.182])marca(a,d+e,.096,0,1.9,lo,hi)
+   }
+ }
+ marca(b,.32,.115,1.25,2.77,b.chain(371.06),b.chain(393.04))
+ par(b,b.chain(393.56),-3.63)
+ par(sur,sur.chain(444.75),-1.24)
+ const espera=sur.chain(448.08)
+ linea(sur.at(espera,-2.19),sur.at(espera,-.24),.186)
+ alto(sur.at(espera+.62,-1.7),sur.angle(espera)+Math.PI,.397)
+ const n=b.chain(396.48)
+ linea(b.at(n,-4.59),b.at(n,-2.65),.176)
+ alto(b.at(n-.74,-3.14),b.angle(n),.437)
+ // También se detiene quien sale del paseo en sentido contrario.
+ alto([-1098.66,457.21],-.05,.455,.072)
+ alto([-1099.1,406.27],-.11,.453,.079)
+ // El primer cruce corta en oblicuo la calzada norte de Gual.
+ // El segundo desemboca en el andén sur de Carles Salvador.
+ for(let i=0;i<8;i++){
+   const z=449.37+i*.941,x=-1100.64+i*.037
+   for(const u of [x,x+2.65])linea([u,z],[u+.02,z+.47],.45)
+   const v=397.58+i*1.04
+   for(const t of [-1099.64,-1097.14]){
+     const w=t-.112*i
+     linea([w,v],[w-.06,v+.47],.465,'#f4f1e4',.069)
+   }
+ }
+ // La cuña rayada entre las balizas protege la entrada sur.
+ linea([-1099.63,432.29],[-1095.64,429.21],.12,'#f4f1e4',.071)
+ linea([-1099.79,430.58],[-1096.17,427.96],.12,'#f4f1e4',.071)
+ for(let i=0;i<3;i++){
+   const x=-1099.19+1.23*i,z=431.77-.92*i
+   linea([x,z],[x-.78,z-.97],.38,'#f4f1e4',.071)
+ }
+ flecha(b.at(b.chain(391),motorNorte),b.angle(15),-1,.946)
  for(const z of [433.43,476.14]){
    const v=run(z<450?castello:173660883),s=v.chain(z)
    linea(v.at(s-2.84),v.at(s+2.86))

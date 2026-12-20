@@ -1,6 +1,9 @@
 import {clamp,dist} from '../../geo.js'
-import {puente,descenso,desert,via,ovalo,galileo} from './trazas.js'
+import {bodolz,puente,descenso,desert,via,ovalo,galileo} from './trazas.js'
 
+// Los dos tramos de Bodolz tienen bordillos asimétricos. Las filas
+// de coches y las dos direcciones ciclistas dejan un carril de motor.
+export const motorNorte=-1.14,motorSur=1.24
 const salida=[-1147.4,642.3]
 const desvia=(p,i)=>p.slice(i,i+12).some(t=>dist(t,salida)<.1)
 const cunya=(r,s)=>r.id===214434078?clamp((s-7)/40,0,1):1
@@ -34,6 +37,8 @@ export function giros(plan){
    const u=r(id)
    u.lane=u.guide=()=>Math.min(id===descenso||id===via||id===24277651?1.58:1.72,u.w/4)
  }
+ r(bodolz).lane=r(bodolz).guide=()=>motorNorte
+ r(34379223).lane=r(34379223).guide=()=>motorSur
  r(galileo).lane=r(galileo).guide=()=>.28
  // V7. Desde la bajada no se gira a la derecha al paso del barranco.
  r(descenso).turn={node:[-1468.5,475],only:desert}

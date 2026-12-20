@@ -1,6 +1,6 @@
 import {nacional,ferrocarril,cotaN,cotaCV} from './rasante.js'
 import {pisoSenda} from '../viaVerde.js'
-import {giros} from './giros.js'
+import {giros,motorSur} from './giros.js'
 import {liberaCalzada} from './bodega.js'
 import {peral,galileo,puente,via,bodolz,jutge,gual,
  castello,camp,carles,puerto,querol,estadi,lateral} from './trazas.js'
@@ -37,9 +37,15 @@ export function configura(plan,map){
    const r=runs.get(id),s=r.chain(n)
    if(!r.cuts.some(c=>Math.abs(c.s-s)<2))r.cuts.push({k,s,width,paint:true})
  }
+ // V77. Dos hileras de cuadrados llegan al andén sur de Carles
+ // Salvador. Rebaje ciclista sin abrir una bocacalle para coches.
+ // V80. El punto heredado es ciclista. No dibujar una cebra
+ // sobre los cuadrados ni generar allí una espera peatonal.
+ plan.repainted.add('-1099.7,453.5')
+ runs.get(carles).cuts.push({k:-1,s:2.69,width:2.72})
  for(const [id,n] of detenciones){
    const r=runs.get(id),s=r.chain(n)
-   r.stop=r.at(s)
+   r.stop=r.at(s,id===34379223?motorSur:0)
    r.stopFromStart=true
    r.hold=r.length-s+2.61
  }
