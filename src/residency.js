@@ -79,8 +79,11 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      const generate=()=>{if(!signal.aborted)pool.run('details',spec,signal,accept,true)}
      if(!files)return generate()
      waiting++
-     files.load(id,signal).then(data=>accept(data||new Float32Array()),()=>{
-       if(!signal.aborted){files.counters.misses++;generate()}
+     files.load(id,signal).then(data=>accept(data||new Float32Array()),error=>{
+       if(!signal.aborted){
+         files.counters.misses++;generate()
+         globalThis.brisaAlerts?.sector?.(id,error)
+       }
      }).finally(()=>waiting--)
    }
    function clearDetail(){

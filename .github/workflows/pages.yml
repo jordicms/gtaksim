@@ -1,7 +1,7 @@
 name: Brisa en GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [prueba/avisos-102023a]
   workflow_dispatch:
 
 permissions:
@@ -13,21 +13,45 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/prueba/avisos-102023a'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
         with:
+          persist-credentials: false
+          path: prueba
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: principal
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: principal/package-lock.json
       - run: npm ci --no-audit --no-fund
+        working-directory: principal
       - run: npm run pages
+        working-directory: principal
+      - run: npm ci --no-audit --no-fund
+        working-directory: prueba
+      - run: npm run build && node --test test/mobile-*.test.mjs
+        working-directory: prueba
+      - name: Añadir únicamente la subruta de diagnóstico
+        working-directory: prueba
+        env:
+          BRISA_SENTRY_DSN: ${{ vars.BRISA_SENTRY_DSN }}
+        run: |
+          test ! -e ../principal/dist/prueba-102023a
+          node scripts/prueba-avisos.mjs ../principal/dist/prueba-102023a
+          cmp ../principal/web/index.html ../principal/dist/index.html
+          cmp ../principal/web/sw.js ../principal/dist/sw.js
+          test "$(git -C ../principal rev-parse HEAD)" = "$(git ls-remote https://github.com/jordicms/gtaksim.git refs/heads/main | cut -f1)"
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: principal/dist
 
   deploy:
     needs: build
