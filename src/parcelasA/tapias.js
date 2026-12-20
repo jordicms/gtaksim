@@ -1,3 +1,4 @@
+import {sheetMetal} from './chapa.js'
 import {drawDeck} from './plataforma.js'
 import {squareRings,gardenFrame} from './alero.js'
 import {plates} from './placas.js'
@@ -59,6 +60,12 @@ export function boundary(row,kit){
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
    if(cap)return grade((cap[0]+cap[1])/2)+cap[2]
  }
+ for(const roof of row.canopies||[]){
+   const points=roof.points.map(([u,d])=>point(u,d))
+   const base=height(...points[0]),end=height(...points[3])
+   sheetMetal({quad:cQuad},{base},{...roof,points,fall:end-base},tiles)
+ }
+ function cQuad(c,...vertices){face(c,null,...vertices)}
  if(row.deck52)drawDeck(height,{face,block:(...v)=>b.block(...v)})
  if(row.overDivider){
    // A narrow crown carried by an existing gardenDivider, not a second

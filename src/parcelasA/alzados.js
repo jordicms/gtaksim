@@ -86,9 +86,11 @@ import {portal62} from './portal62.js'
 
 import {artola} from './artola.js'
 
+import {santVicent} from './santVicent.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...casco,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
@@ -118,7 +120,7 @@ export function elevations(buildings,joints){
    if(!matches(b,i,mark,spec)||spec.joint&&!joined)continue
    if(spec.align&&joints)joints.set(b,spec.align)
    if(spec.whole){
-     const faces={},continuation={source,ground:[],plain:true,continuation:true}
+     const faces={},continuation=spec.rest?{...spec.rest,source}:{source,ground:[],plain:true,continuation:true}
      for(let j=0;j<b.p.length;j++)faces[j]=continuation
      map.set(b,faces)
    }
@@ -133,10 +135,19 @@ export function elevations(buildings,joints){
 export function fitGround(block,height){
  // The first row of a suspended bay is a window above an arcade.
  if(block.overhang)return
+ // BU can survey the outer edge of stacked balconies as a separate
+ // ring around occupied rooms. Recess the supporting walls, then bring
+ // the terraces out to that outline. Keep the original survey immutable.
+ const wrap=block.elevations[0]?.envelope
+ if(wrap&&!block.fronts){
+   block.p=wrap.ring
+   block.holes=[]
+   block.elevations=wrap.faces
+ }
  const faces={}
  for(const [i,spec] of Object.entries(block.elevations)){
    const a=block.p[i],b=block.p[(Number(i)+1)%block.p.length]
-   if(spec.shelter||spec.joint||spec.stack)block.shelter=true
+   if(spec.shelter||spec.joint||spec.stack||spec.enclosed)block.shelter=true
    if(spec.roofTone)block.roofTone=spec.roofTone
    if(spec.magna)block.entrances=spec.magna.ground.slice(0,2).map(p=>[0,2].map(j=>
      height(...p[j].map((x,k)=>(x+p[j+1][k])/2))))

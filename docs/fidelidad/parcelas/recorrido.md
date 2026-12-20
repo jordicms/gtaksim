@@ -278,3 +278,19 @@ Se repitió la prueba de medianeras y piscinas y se añadió una caminata real d
 | 69 peatonal | −166,11 / −119,67 | −166,29 / −118,34 | 2,27 / 2,28 | 1,343 | 7d, poste en −167,43 / −119,01 |
 
 **Validación.** Las tres pruebas de Artola recorren ida y vuelta a 15 hojas y tres retranqueos, comprueban que hay colisión en las hojas, continuidad de los cinco cierres del paseo y posiciones finitas. Pasan también los 32 controles de viario A, parcelas, medianeras y visitas. [La Corte desde el coche](comparar.html#a7-incorporacion) permite revisar en Alta y Eco la aproximación longitudinal. Queda por resolver con viario la maniobra perpendicular en los dos estacionamientos indicados.
+
+### Del aparcamiento del 71 al número 36 del paseo
+
+- **La Corte 71 y Torre Sant Vicent 6, CP 1278.** En 7e–g, 7ae y 7ao–aq se distinguen la caseta junto al vado, la valla de tres tableros, el chaflán y el seto. La nave opaca de 131 m (BU 928) se convierte en estacionamiento bajo chapa inclinada con apoyos y dos cubiertas laterales en el patio. Desde [la puerta del 6](comparar.html#a7-portico6) se ven la hoja blanca de lamas, los escalones, los tres bajos enrejados, el portal y dos paños de triángulos calados por planta. El frente de terrazas ahora se apoya en una pared interior. Se mantiene el núcleo que asoma por encima. La envolvente y la colisión dejan espacio bajo los vuelos. Las fotos antiguas muestran más ladrillo a bandas. Se adopta el testero claro de la reforma visible en 2024 y un matiz cálido en el retorno.
+- **Torre Sant Vicent 4, CP 1279.** En 7s–u, 7ak, 7ar–as y F1279 se ven dos entradas a los lados, la cubierta de coches, el centro macizo de doble persiana y las dos pilas de terrazas con toldos a rayas. Se han retirado los balcones que atravesaban el paño central. Se respetan los soportales blancos, las entradas y la planta comercial de Lolín, El Sol y La Garnatxa del Mar.
+- **Bernat Artola 36, CP 1278 y esquina con CP 1281.** El giro de [las cinco terrazas en diente](comparar.html#a7-diente) sigue el contorno de BU 920 (7al, 7at). Hacia el mar hay dos columnas de galerías separadas por un entrante calado (7ad, 7an, 7au, F1278). Los toldos cálidos siguen la imagen de agosto de 2024. Las fotos de 2017 muestran más tonos crema. Se conservan el jardín, los porches y la presencia histórica de Giuliani’s Beach con su marquesina azul y blanca (7z, F1281). No se le atribuye actividad actual.
+- **Estimaciones y pendientes.** La combinación de hojas abiertas, toldos, particiones de cristal y mobiliario por planta, la profundidad de los soportales, la posición de cada apoyo del aparcamiento y los remates ocultos en cubierta son aproximaciones. Falta ver por dentro los patios y las caras entre cuerpos.
+
+| Paso | Jamba izquierda X / Z | Derecha X / Z | Cota en eje | Luz | Vista |
+|---|---|---|---|---|---|
+| 71 | −167,83 / −106,64 | −168,35 / −102,58 | 2,36 | 4,09 | 7ap |
+| 6 | −152,18 / −61,46 | −150,23 / −61,33 | 2,27 | 1,96 | 7aq |
+| 4 oeste | −106,60 / −58,38 | −103,33 / −58,16 | 1,85 | 3,28 | 7as |
+| 4 este | −68,28 / −55,78 | −63,74 / −55,48 | 1,49 | 4,56 | 7ak |
+
+**Validación.** Las siete pruebas de Artola incluyen la entrada en coche por el 71 desde 3,64 m delante de la cancela, unos 16 m de marcha y la salida en reversa. Se han recorrido a pie los cuatro umbrales y el rellano. En el 4 se llega desde la calle peatonal. A 70 cm por delante no hay paso de coche con radio de 1,13 m. Se conserva el espacio público tal como está. Los itinerarios a B&V y Audire entran por el 71 y continúan por el pasillo. El de Giuliani’s comparte el tramo del Sol. Se comprobaron los tres recorridos GPS de ida y vuelta, unos 871 m en total. Pasaron los 30 controles de comercios, plaza y viario A. El [comparador](comparar.html#a7-vado71) conserva siete pares de este tramo en ambas calidades.

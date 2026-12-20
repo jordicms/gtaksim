@@ -17,6 +17,10 @@ export function privateGround(map){
  for(const [id,i,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
    if(!matches(b,i,stamp,f))continue
+   if(f.envelope){
+     arcades.set(id,[f.envelope.ring])
+     continue
+   }
    if(f.magna){
      arcades.set(id,f.magna.ground)
      continue

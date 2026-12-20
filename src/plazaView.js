@@ -132,15 +132,7 @@ function santVicent(view){
    floor('#d8c8a9',3.216,3.376,14.325,7.23,.077,'#e3cfb5')
    floor('#ddc7ae',-.657,9.531,2.911,7.295,.062)
    for(let j=0;j<4;j++)b(sugar,-.647,5.811+.275*j,.122-.026*j,3.438,.118,.316)
-   for(let i=0;i<5;i++){
-     const y=3.466+3.082*i
-     b(white,3.434,.455,y,12.546,.167,1.034)
-     screen(view,p,3.434,.956,y+1.076,12.413)
-     if(i%3!==1){
-       b(i===1?ivory:red,1.369,.894,y+2.457,6.821,.081,1.734,0,.409)
-       b(red,1.369,1.672,y+2.037,6.821,.211,.059)
-     }
-   }
+   // Upper galleries now follow the surveyed twin stacks in santVicent.
  }
  {
    const p=sites.playa,{b,floor}=kit(view,p)
@@ -169,15 +161,7 @@ function santVicent(view){
      b(brick,x,4.332,.583,.349,1.236,.354)
      b(white,x,4.332,1.21,.418,.089,.415)
    }
-   for(let i=0;i<4;i++){
-     const y=3.346+i*3.112
-     b(buff,-1.727,.714,y,28.021,.239,1.49)
-     screen(view,p,-1.727,1.417,y+1.027,27.792,ink)
-     for(const x of [-13.84,-8.222,-2.61,3.008,8.62]){
-       b(sugar,x,.665,y+1.528,.311,3.212,1.41)
-       if(i!==3)b(white,x+2.473,1.387,y+2.943,4.572,.189,.201)
-     }
-   }
+   // The two wings sit on either side of the solid central wall.
    b(ink,-2.968,.156,1.493,1.591,3.016,.181)
    b(white,-2.977,.241,2.731,1.661,.338,.113)
    sign('4',-2.966,.306,2.735,.378,.281,white,dusk)

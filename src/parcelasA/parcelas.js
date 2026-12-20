@@ -1,3 +1,4 @@
+import {parkingPlan} from './chapa.js'
 import {kerbs52} from './plataforma.js'
 import {edgeId,surveyedFaces,validCorte} from './alzados.js'
 import {cornerPlan} from './esquinero.js'
@@ -345,6 +346,10 @@ function layout(row,obstacles){
  section(start,row.length)
  row.spans=spans
  for(const [u,w]of row.piers||[])solid(u-w/2,u+w/2,0,w,'pier')
+ for(const roof of row.canopies||[]){
+   const points=roof.points.map(([u,d])=>row.point(u,d))
+   for(const p of parkingPlan(null,{...roof,points}).piers)obstacles.push({p,lot:row.id,part:'post'})
+ }
  for(const [l,r,d,v]of row.solids||[])solid(l,r,d,v,'panel')
 }
 export function lotPlan(map){

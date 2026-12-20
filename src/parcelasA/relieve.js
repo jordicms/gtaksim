@@ -1,3 +1,4 @@
+import {perforations} from './bloquesCalados.js'
 import {locksmith,streetScreen} from './cerrajeria.js'
 import {cornerSlab} from './voladizos.js'
 import {curvedLoggias} from './mediasLunas.js'
@@ -174,6 +175,7 @@ export function elevationWall(walls,tiles,block,i,f){
      if(j<hi&&second)panel(paint,0,y+v,.022,length,second)
    }
  }
+ if(f.pierced)perforations(paint,a,f.pierced,far)
  if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
  if(f.dado){

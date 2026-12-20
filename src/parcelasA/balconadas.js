@@ -7,7 +7,7 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
  for(const run of runs){
    const {count=1,span=[0,1],shape,edge,rail,first=1,last=levels-1,
      walls,shades,canopy,ceiling='#f8f3e7',grille='barras',lip=.205,
-     height=.974,cover,cap=true,base=0,stagger,soffit}=run
+     height=.974,cover,fabric='lona',cap=true,base=0,stagger,soffit}=run
    const left=at(span[0]),width=length*(span[1]-span[0])/count
    const atHeight=n=>base+n*level
    const surface=(c,pattern,a,b,d,e)=>{
@@ -18,7 +18,7 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
      const n=tiles?Math.ceil(Math.abs(b-a)/.911):1
      const p=(j,top)=>point(a+(b-a)*j/n,top?y:z,top?l:r)
      for(let j=0;j<n;j++){
-       if(tiles)tile(tiles,'lona',p(j,0),p(j+1,0),p(j+1,1),p(j,1),c)
+       if(tiles)tile(tiles,fabric,p(j,0),p(j+1,0),p(j+1,1),p(j,1),c)
        else quad('#746e6a',p(j,0),p(j+1,0),p(j+1,1),p(j,1))
      }
    }
@@ -56,7 +56,19 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
          const sill=y+height
          if(tiles)strip(y,sill,rail,-.016,grille)
          strip(sill-.008,sill+.047,rail)
-         if(glass)strip(y+.034,y+level-lip,tiles?'#f7f8f6':'#79949e',end?0:-.106,glass)
+         if(glass){
+           if(Array.isArray(glass)){
+             // A sliding enclosure sometimes stops before the last room.
+             const [a,b,name,tint='#f7f8f6']=glass
+             const side=x===u
+             const visible=!side||x===l&&a===0||x===r&&b===1
+             if(visible){
+               const low=side?0:a,high=side?1:b
+               const q=(t,v)=>from(x+(u-x)*t,side?points[0][1]*t-.056:points[0][1]-.106,v)
+               surface(tiles?tint:'#78858a',name,q(low,y+.037),q(high,y+.037),q(high,y+level-lip),q(low,y+level-lip))
+             }
+           }else strip(y+.034,y+level-lip,tiles?'#f7f8f6':'#79949e',end?0:-.106,glass)
+         }
          if(end)return
          if(tiles){
            strip(y+.089,y+.119,rail)
