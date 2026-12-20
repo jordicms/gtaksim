@@ -3,6 +3,90 @@ import {centre as turningCentre} from '../corte.js'
 import {inA,lotPoint} from './sections.js'
 import {edge,opening,outer} from './curbs.js'
 
+// Algunas bocas de una misma intersección se han cartografiado como
+// nudos separados. Comparten la prioridad, conservando el grafo del GPS.
+export function joinApproaches(viario,vertices,edges=[]){
+ // Una misma calzada puede cambiar de nombre o de lote en mitad de
+ // un estrechamiento. Ningún nudo interior es una zona de espera.
+ const groups=new Map()
+ for(const lot of viario.lots)for(const ids of lot.singleLane||[]){
+   for(const id of ids)groups.set(Math.abs(id),{ids,reverse:id<0})
+ }
+ for(const e of edges){
+   if(e.r.via?.turnout?.(e))e.turnout=true
+   const lane=groups.get(e.r.id)
+   if(lane)e.narrow=lane
+ }
+ // Un separador en una carretera de doble sentido da lugar a dos
+ // líneas de un solo sentido. No se espera en mitad de su embocadura.
+ for(const plan of viario.lots)for(const p of plan.dividers||[]){
+   const node=vertices.get(p.join(','))
+   if(node?.junction&&node.incoming.length===2&&node.links.length===2)node.junction=false
+ }
+ for(const lot of viario.lots)for(const r of lot.runs.values())if(r.turn?.only){
+   const node=vertices.get(r.turn.node.join(','))
+   if(node)mandatoryTurn(node,r.id,r.turn.only)
+ }
+ for(const lot of viario.lots)for(const points of lot.junctions||[]){
+   const shared=new Set()
+   for(const p of points){
+     const n=vertices.get(p.join(','))
+     if(n?.junction)for(const node of n.conflict)shared.add(node)
+   }
+   for(const node of shared)node.conflict=shared
+ }
+}
+
+// La vía sigue siendo bidireccional para el GPS. El tráfico de paso
+// elige otro ramal si el carril ya está ocupado en sentido contrario.
+// La misma reserva rige al poblar la zona, antes del primer fotograma.
+export function laneAvailable(e,from,traffic){
+ const lane=e.narrow
+ if(!lane)return true
+ const forward=(edge,start)=>(start===edge.from)!==edge.narrow.reverse
+ const direction=forward(e,from)
+ return !traffic.some(v=>v.e?.narrow?.ids===lane.ids&&forward(v.e,v.from)!==direction)
+}
+
+// Giro obligatorio desde una entrada de sentido único. Para el árbol
+// inverso del GPS, llegar a esta boca por el ramal solo permite avanzar
+// por el tramo autorizado hasta la primera salida pública. El tráfico
+// y las colisiones conservan los mismos nodos físicos y los mismos ejes.
+// Los estados de paso comparten la posición, nunca se añaden al mapa.
+function mandatoryTurn(node,id,exit){
+ const arrival=node.incoming.find(l=>l.e.r.id===id&&l.e.r.one&&l.e.to===node)
+ if(!arrival)return
+ const path=[]
+ let from=node,previous=arrival.next
+ for(let i=0;i<60;i++){
+   const choices=from.links.filter(l=>l.next!==previous&&!l.e.r.local)
+   if(i&&choices.length!==1)break
+   const l=i?choices[0]:choices.find(l=>l.e.r.id===exit)
+   if(!l)break
+   path.push([from,l])
+   if(l.e.r.one)break
+   previous=from
+   from=l.next
+ }
+ if(!path.length)return
+ const entry={p:node.p,incoming:[]}
+ entry.incoming.push({...arrival,arrive:entry})
+ arrival.e.gpsTo=entry
+ node.gpsIncoming=(node.gpsIncoming??node.incoming).filter(l=>l!==arrival)
+ let via=entry
+ for(const [i,[at,{next,e}]] of path.entries()){
+   const end=i===path.length-1
+   const to=end?next:{p:next.p,incoming:[]}
+   const incoming={next:via,e,arrive:to}
+   if(end)(to.gpsIncoming??=[...to.incoming]).push(incoming)
+   else to.incoming.push(incoming)
+   // Un destino a mitad de la avenida también es alcanzable.
+   const entries=e.gpsEntries??=[]
+   entries.push({via,forward:at===e.from})
+   via=to
+ }
+}
+
 // Timing is simulated. The lamps, queues and walking permissions share the
 // clock. Allow time to clear the crossing before releasing the other stream.
 export function phase(group,t){
@@ -15,9 +99,24 @@ export function canCross(group,t){
  return group==='avenue'?u>=26&&u<30:u>=1&&u<13
 }
 export function signalDistance(stops,v,t){
+ // Un STOP levantado en un ramal de sentido único usa la misma línea
+ // que se pinta. No se reserva el cruce hasta detenerse detrás de ella.
+ const road=v.e?.r.via
+ const stop=road?.stop&&(!road.stopFromEnd||v.from===v.e.to)&&
+   (!road.stopFromStart||v.from===v.e.from)&&road.stop
+ if(!stop)v.atStop=null
+ else{
+   const a=yaw(v.from.p,v.to.p)
+   const gap=(stop[0]-v.p[0])*Math.sin(a)+(v.p[1]-stop[1])*Math.cos(a)
+   if(gap>0&&gap<24){
+     if(v.atStop?.line!==stop)v.atStop={line:stop}
+     if(gap<=3.35&&v.v<.15)v.atStop.since??=t
+     if(v.atStop.since==null||t-v.atStop.since<.7)return Math.max(0,gap-2.95-v.v*.22)
+   }
+ }
  const [x,z]=v.p
- if(x< -504||x> -400||z< -135||z> -6)return Infinity
  for(const {a,p,group} of stops){
+   if(Math.abs(x-p[0])>46||Math.abs(z-p[1])>46)continue
    if(Math.cos(a-v.a)<.86)continue
    const c=Math.cos(a),s=Math.sin(a)
    const ahead=(p[0]-x)*s+(z-p[1])*c
@@ -44,6 +143,11 @@ function offset(r,along,z,turn){
 // Use a stable decision before the stop line so the chosen turn and
 // approach lane agree. Both turns lead west into the one-way stretch.
 export function committedExit(v,choices){
+ const turn=v.e.r.via?.turn
+ if(turn&&dist(v.to.p,turn.node)<.01){
+   const lane=choices.filter(l=>turn.only?l.e.r.id===turn.only:turn.accept(l.e.r.id,v.seed,l.next.p))
+   return lane.length?lane:choices
+ }
  if(v.to.p[0]!==-455.3||v.to.p[1]!==-75.7)return choices
  if(v.e.r.id!==467794281&&v.e.r.id!==467794284)return choices
  const lane=choices.filter(l=>(l.e.r.id===297971729)===(v.seed<.31))
@@ -52,6 +156,7 @@ export function committedExit(v,choices){
 export function runningLane(e,from,seed=1){
  const r=e.r.via
  if(!r)return
+ if(r.lane)return r.lane(from===e.from,seed,e)
  // sim.js arrima el carril cuando un cierre medido estrecha el paso.
  if(e.r.one||r.w<4)return e.bias?(from===e.from?e.bias:-e.bias):0
  const to=from===e.from?e.to:e.from
@@ -60,7 +165,7 @@ export function runningLane(e,from,seed=1){
 
 // Shift only straight, two-way guide segments in the surveyed area.
 // Keep the guide's start, final pin and every unrelated road untouched.
-export function laneGuide(runs,path){
+export function laneGuide(runs,path,channels=[]){
  if(path.length<3)return path
  const wide=[...runs.values()].filter(r=>r.w>=4&&r.kind!=='alameda')
  const exit=runs.get(1075174455)
@@ -74,6 +179,26 @@ export function laneGuide(runs,path){
      result.push(move(p,exit.angle(exit.length),-.49))
      continue
    }
+   // Tramos con carril de giro medido. La guía conserva los anclajes
+   // del grafo y gana el centro del carril antes de la línea de detención.
+   let onLane=false
+   for(const r of channels){
+     const n=p[r.axis],a=r.p[0][r.axis],b=r.p.at(-1)[r.axis]
+     if(n<Math.min(a,b)-.01||n>Math.max(a,b)+.01)continue
+     const h=r.project(...p)
+     if(h.d>.01)continue
+     const prevIn=dist(p,prev)>.04&&r.project(...prev).d<.03
+     if(!prevIn&&(dist(p,next)<.04||r.project(...next).d>=.03))continue
+     const forward=Math.cos((prevIn?yaw(prev,p):yaw(p,next))-r.angle(h.s))>0
+     const d=r.guide(forward,path,i,h.s)
+     const mix=Math.min(1,dist(path[0],p)/10,dist(path.at(-1),p)/10)
+     // En las bocas oblicuas la intersección de las tangentes puede
+     // desplazarse también longitudinalmente respecto al nudo.
+     result.push(Array.isArray(d)?p.map((x,j)=>x+(d[j]-x)*mix):r.at(h.s,(forward?1:-1)*d*mix))
+     onLane=true
+     break
+   }
+   if(onLane)continue
    if(p[0]<-1081||p[0]>-170||p[1]>0||p[1]<-360){result.push(p);continue}
    // The two nodes on the cycle/foot links at la Corte split the last
    // tangent into 1.7 m pieces. Keep the nodes in the graph, give the
@@ -121,6 +246,7 @@ export function laneGuide(runs,path){
 export function pedestrianLines(runs,torreon,blocked,closures){
  const lines=[]
  for(const r of runs.values())for(const k of [-1,1]){
+   if(r.walkSide!=null&&k!==r.walkSide)continue
    if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
    let strip=[]
    function finish(){
@@ -133,11 +259,11 @@ export function pedestrianLines(runs,torreon,blocked,closures){
      let width=d
      if(outside){
        // A continuous pedestrian line, even in front of empty bays.
-       for(const b of r.bays)if(b.k===k)width=Math.max(width,r.w/2+b.width)
+       for(const b of r.bays)if(b.k===k)width=Math.max(width,r.w/2+(b.inset||0)+b.width)
        width+=clamp((outside-width)*.65,.42,2.1)
        // Between the plane trees and the municipal pool hedge.
        if(k<0&&r.kind==='high'&&s>136&&s<204)width=5.26
-     }else width=r.kind==='alameda'?1.2:d-.49
+     }else width=r.kind==='alameda'?1.2:d-(r.walkSide?.32:.49)
      // Un cierre medido puede entrar en la banda inferida. El peatón
      // se acerca al eje hasta librarlo. En una calle sin acera comparte
      // la calzada. Si no cabe, el itinerario se corta.

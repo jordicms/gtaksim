@@ -3,13 +3,8 @@ import {lotAngle,lotPoint} from './sections.js'
 import {edge,opening} from './curbs.js'
 
 const ivory='#fffdf2',yellow='#ffca44'
-export function markings({viario,strip,paint,paving,asphalt,height}){
- const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
- function dashes(a,b,length,gap,w,c=ivory,y){
-   const angle=yaw(a,b),l=dist(a,b)
-   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
- }
- function arrow(p,a,turn=0,scale=1,y=.043){
+export function roadArrow(line){
+ return function arrow(p,a,turn=0,scale=1,y=.043){
    const q=(u,d=0)=>move(p,a,u*scale,d*scale)
    const ink=(v,w,b)=>line(v,w,b*scale,ivory,y)
    ink(q(-1.68),q(turn?.36:1.55),.171)
@@ -19,7 +14,9 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      ink(q(.93,.99*turn),q(.28,.71*turn),.19)
    }else for(const k of [-1,1])ink(q(1.54),q(.53,k*.49),.214)
  }
- function stop(p,a,scale=1,y=.047){
+}
+export function roadStop(line){
+ return function stop(p,a,scale=1,y=.047){
    // Compact road stencil, oriented towards the oncoming rider/driver.
    const glyphs=[[[1,1],[0,1],[0,.5],[1,.5],[1,0],[0,0]],
      [[0,1],[1,1],[.5,1],[.5,0]],[[1,1],[0,1],[0,0],[1,0],[1,1]],
@@ -29,7 +26,9 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      for(let j=1;j<g.length;j++)line(q(g[j-1]),q(g[j]),.103*scale,ivory,y)
    })
  }
- function cycle(p,a,y){
+}
+export function roadCycle(line){
+ return function cycle(p,a,y){
    const q=(v,d)=>move(p,a,v,d)
    for(const v of [-.47,.47]){
      const rim=i=>move(q(v,0),i*Math.PI/6,.227)
@@ -39,6 +38,16 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
     [[-.08,-.04],[-.47,0]],[[-.08,-.04],[-.25,.35]],[[.47,0],[.22,.36]],[[.22,.36],[.35,.36]],
     [[-.36,.35],[-.16,.35]]])line(q(...u),q(...v),.057,ivory,y)
  }
+}
+export function markings({viario,strip,paint,paving,asphalt,height}){
+ const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
+ function dashes(a,b,length,gap,w,c=ivory,y){
+   const angle=yaw(a,b),l=dist(a,b)
+   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
+ }
+ const arrow=roadArrow(line)
+ const stop=roadStop(line)
+ const cycle=roadCycle(line)
  function taper(a,b,c,shade=ivory){
    line(a,b,.137,shade);line(a,c,.137,shade)
    const l=Math.max(dist(a,b),dist(a,c))

@@ -14,6 +14,9 @@ function tree(goal,closures){
  const {e,t}=goal
  if(!closures?.blocked(e,0,t))push(e.from,dist(e.from.p,goal.p),null)
  if(!e.r.one&&!closures?.blocked(e,1,t))push(e.to,dist(e.to.p,goal.p),null)
+ for(const {via,forward} of e.gpsEntries??[]){
+   if(!closures?.blocked(e,forward?0:1,t))push(via,dist(via.p,goal.p),null)
+ }
  // Settle public routes before extending back into access-only streets.
  // A delivery inside the zone can still be reached from its entrances.
  // An origin inside can leave, but cannot create a shortcut for other cars.
@@ -37,9 +40,9 @@ function tree(goal,closures){
      }
      heap[i]=tail
    }
-   if(d===cost.get(n))for(const link of n.incoming){
+   if(d===cost.get(n))for(const link of n.gpsIncoming??n.incoming){
      const {next,e}=link
-     const start=next===e.from?0:1
+     const start=next.p===e.from.p?0:1
      if(publicRoutes?.has(next)||closures?.blocked(e,start,1-start))continue
      const distance=d+e.l*(e.r.w<5?1.3:1)
      if(e.r.local&&!publicRoutes){
@@ -69,7 +72,7 @@ function trace(p,start,goal,tree,closures,verify=false){
    if(!verify&&hit(e,t,n===e.from?0:1))return Infinity
    return dist(n.p,start.p)+(cost.get(n)??Infinity)
  }
- let node=!e.r.one&&score(e.from)<score(e.to)?e.from:e.to
+ let node=!e.r.one&&score(e.from)<score(e.to)?e.from:e.gpsTo??e.to
  if(score(node)===Infinity)return
  if(verify){
    const wreck=hit(e,t,node===e.from?0:1)
@@ -79,15 +82,15 @@ function trace(p,start,goal,tree,closures,verify=false){
    path.push(node.p)
    const link=links.get(node)
    if(!link)break
-   const from=node===link.e.from?0:1
+   const from=node.p===link.e.from.p?0:1
    if(verify){
      const wreck=hit(link.e,from,1-from)
      if(wreck)return {path,wreck}
    }
-   node=link.e.from===node?link.e.to:link.e.from
+   node=link.arrive??(from?link.e.from:link.e.to)
  }
  if(verify){
-   const wreck=hit(goal.e,node===goal.e.from?0:1,goal.t)
+   const wreck=hit(goal.e,node.p===goal.e.from.p?0:1,goal.t)
    if(wreck)return {path,wreck}
  }
  path.push(goal.p)

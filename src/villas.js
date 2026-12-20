@@ -1,3 +1,4 @@
+import {plazas,farola,murete,cotaAcceso,nivel,paneles,esquinas} from './viario/c8/paseo.js'
 import {dist,lineX,segment,random} from './geo.js'
 import {plazaEnd,walkLine} from './torreon.js'
 import {footprint} from './ratlla.js'
@@ -7,9 +8,11 @@ const links=[24030674,24034297,24034433,24034434,28422886,222650545,414546041,41
 export const isVillasLink=id=>links.includes(id)
 const gates=[-135.2,-235.4,-364,-398.1,-552.2,-708.6,-771.6,-816.3,-827.9,-883.7,-988.9,
   -1049.6,-1173.3,-1392.7,-1495.5,-1566.8,-1601.3,-1632.8,-1637]
-export const walks=[-135.2,-235.4,-398.1,-552.2,-648,-771.6,-883.7,-988.9,-1049.6,
+const anteriores=[-135.2,-235.4,-398.1,-552.2,-648,-771.6,-883.7,-988.9,-1049.6,
  -1173.3,-1267,-1392.7,-1495.5,-1566.8,-1651.3]
+export const walks=anteriores.map(cotaAcceso)
 const stair=[-99.3,-312,-364,-469,-714,-827.9,-933,-1115,-1312,-1601.3]
+const plantilla=[...anteriores,...stair]
 const openings=[...walks,...stair]
 const davalos=z=>z> -680.5&&z< -648.4
 const news=z=>z> -899.4&&z< -865.5
@@ -19,7 +22,7 @@ const portico=z=>Math.abs(z+364)<10.3||Math.abs(z+827.9)<10.3||Math.abs(z+1601.3
 export const lawn=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
   gates.every(t=>Math.abs(t-z)>5.23)
 export const exit=(z,margin=0)=>openings.some(t=>Math.abs(t-z)<2.33+margin)
-export const shoreWall=z=>4.64+Math.max(0,1.98*(Math.cos(Math.PI*Math.min(1,Math.abs(z+1173.3)/26))+1),
+export const shoreWall=z=>murete(z)??4.64+Math.max(0,1.98*(Math.cos(Math.PI*Math.min(1,Math.abs(z+1173.3)/26))+1),
   2.92*(Math.cos(Math.PI*Math.min(1,Math.abs(z+766)/67))+1))
 const access=r=>{
  // The simplified footway cuts close to a corner of the footprint at
@@ -63,12 +66,14 @@ export function villasPlan(map,obstacles=[]){
    if(z<hotelEnd||z>=plazaEnd||x< -91||x>138)return 0
    const d=x-road(z)
    if(d< -5.27)return 0
+   const y=nivel(d,z)
+   if(y!==undefined)return y
    if(d<=shoreWall(z))return d>=-4.88&&d<=-3.37&&lawn(z)?.038:.032
    const path=beachPaths.find(({p,w})=>Math.abs(p[0][1]-z)<w/2&&x<=p.at(-1)[0])
    return !path?0:path.wood?.018:.024
  }
  const walls=[],props=[],cuts=[hotelEnd,plazaEnd]
- for(const z of openings)cuts.push(z-2.33,z+2.33)
+ for(const z of plantilla)cuts.push(z-2.33,z+2.33)
  for(const [,z] of path)cuts.push(z)
  for(let z=hotelEnd+3.45;z<plazaEnd;z+=3.45)cuts.push(z)
  const points=[...new Set(cuts)].sort((a,b)=>a-b)
@@ -80,15 +85,20 @@ export function villasPlan(map,obstacles=[]){
    walls.push({p,l,kind,w})
    obstacles.push({p:footprint(p,w,l)})
  }
+ const extra=[]
+ const mar=(a,b)=>wall('sea',at(a,shoreWall(a)),at(b,shoreWall(b)),.42)
  for(let i=1;i<points.length;i++){
    const a=points[i-1],b=points[i],z=(a+b)/2
-   if(!exit(z)&&z> -1665.4&&z< -84&&!terrace(z)&&!news(z)&&!(z> -675&&z< -655)){
-     wall('sea',at(a,shoreWall(a)),at(b,shoreWall(b)),.42)
+   if(!exit(cotaAcceso(z))&&z> -1665.4&&z< -84&&!terrace(z)&&!news(z)&&!(z> -675&&z< -655)){
+     const zs=paneles(a,b)
+     mar(zs[0],zs[1])
+     for(let j=2;j<zs.length;j++)extra.push([zs[j-1],zs[j]])
    }
    if(z< -110&&z> -1656&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
      wall(Math.floor(z/16)%3?'garden':'rail',at(a,-5.27),at(b,-5.27),.23)
    }
  }
+ for(const [a,b] of extra)mar(a,b)
  function place(kind,z,d,w,l=w,size=1,angle){
    const p=pose(z,d)
    if(angle!==undefined)p[2]=angle
@@ -105,8 +115,9 @@ export function villasPlan(map,obstacles=[]){
    if(kind==='tree')place('palm',z,Math.min(x-road(z),-4.12),.51,.51,7.1+rng()*1.7)
  }
  for(let z=-1645;z< -80;z+=19.3){
-   if(exit(z,1)||terrace(z)||portico(z)||news(z)||davalos(z))continue
-   place('lamp',z,3.51,.224)
+   if(plantilla.some(t=>Math.abs(t-z)<3.33)||terrace(z)||portico(z)||news(z)||davalos(z))continue
+   const t=farola(z)
+   place('lamp',t,Math.min(3.51,shoreWall(t)-.57),.224)
  }
  for(let z=-1650;z< -126;z+=11.47){
    if(!lawn(z)||mapped.some(([,p])=>Math.abs(z-p[1])<3.41))continue
@@ -126,5 +137,6 @@ export function villasPlan(map,obstacles=[]){
  for(const [z,d] of [[-1664,-4.55],[-1664,-3.08],[-1664,3.46]])place('pot',z,d,.99)
  place('panel',-1659.4,3.64,.18,2.87)
  place('rack',-1661.4,2.95,.81,2.92)
- return {at,road,axis,paths,points,walls,props,nearPath,pavement}
+ plazas(place,wall,at)
+ return {at,road,axis,paths,points:esquinas(points),walls,props,nearPath,pavement}
 }

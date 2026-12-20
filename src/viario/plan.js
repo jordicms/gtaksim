@@ -15,6 +15,8 @@ import {planB5} from './b5/plan.js'
 import {planC1} from './c1/plan.js'
 import {planC2} from './c2/plan.js'
 import {planC3} from './c3/plan.js'
+import {planLote} from './lote.js'
+import {siguientes} from './continuacion.js'
 import {planC4} from './c4/plan.js'
 import {stalls,tables} from '../shopStands.js'
 import premises from '../../data/locales.json' with {type:'json'}
@@ -49,6 +51,12 @@ export function viarioPlan(map,setbacks,obstacles,parked,torreon,corte){
  plan.c3=planC3(map,setbacks,obstacles,parked)
  plan.c4=planC4(map,setbacks,obstacles,parked)
  plan.lots=[plan.b1,plan.b2,plan.b3,plan.b5,plan.b4,plan.c1,plan.c2,plan.c3,plan.c4].filter(Boolean)
+ for(const [id,lot] of Object.entries(siguientes)){
+   plan[id]=planLote(lot,id,map,setbacks,obstacles,parked)
+   if(plan[id])plan.lots.push(plan[id])
+ }
  joinCuts(plan)
+ plan.signals=[...plan.stops,...plan.lots.flatMap(l=>l.stops??[])]
+ plan.channels=plan.lots.flatMap(l=>[...l.runs.values()].filter(r=>r.guide))
  return plan
 }

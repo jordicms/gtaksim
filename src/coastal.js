@@ -1,3 +1,4 @@
+import {cortes,paseo} from './viario/c8/paseo.js'
 import {Batch,box,ball,tube,contactPatch} from './art.js'
 import {random,lineX} from './geo.js'
 import {beachStrip} from './ratlla.js'
@@ -19,6 +20,8 @@ export function villasBeach(surface,map,height){
    outline.push([x,z])
  }
  outline.push([plan.road(-85)+4.45,-85])
+ for(const z of cortes)outline.push([plan.road(z)+shoreWall(z)-.19,z])
+ outline.sort((a,b)=>a[1]-b[1])
  beachStrip(surface,outline,map,height)
 }
 
@@ -53,6 +56,7 @@ function pavement({plan,paving,gravel,height}){
      fill(paving,[at(a,-4.9),at(a,shoreWall(a)),at(u,shoreWall(u)),at(u,-4.9)],key?'#868e97':'#a3acae',.041)
    }
  }
+ paseo({plan,paving,height,gravel})
  const tones=['#be895d','#c8986d','#bc8659','#ca946b','#bf8960']
  for(const {p,id,w,wood} of paths){
    if(id==='paseo')continue

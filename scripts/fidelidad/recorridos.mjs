@@ -1,6 +1,8 @@
 // Desde la raíz: node scripts/fidelidad/recorridos.mjs <lote> (conducción
 // con física), con --trafico (tráfico y peatones observados), con --pie
-// (aceras y pasos a pie) o con --comercios (rutas a los locales del lote).
+// (aceras y pasos), con --paseo (caminar con mandos simulados) o con
+// --comercios (rutas a los locales del lote).
+// --ceder=ID hace una pasada adicional cediendo el paso en la vía ID.
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
 // limita los trayectos, --conocidos reproduce los fallos anteriores y
 // --huecos lista con --pie los puntos de acera ocupados. Los datos de cada lote están en
@@ -17,6 +19,8 @@ import {simulation} from '../../src/sim.js'
 import {initialize} from '../../src/rapier.js'
 import {dist,move,yaw,segment} from '../../src/geo.js'
 import {jump} from '../../src/trips.js'
+import {pinarDoors} from '../../src/pinarlandia.js'
+import {nordDoors} from '../../src/nord.js'
 import {steer} from '../../src/pursuit.js'
 import {overlap} from '../../src/contact.js'
 import {edge,outer,opening} from '../../src/viario/curbs.js'
@@ -25,6 +29,7 @@ import {edge,outer,opening} from '../../src/viario/curbs.js'
 // con el estado anterior. --solo=Nombre limita los trayectos en coche.
 const nombre=process.argv[2]
 const sinLote=process.argv.includes('--sin-lote'),solo=process.argv.find(a=>a.startsWith('--solo='))?.slice(7)
+const ceder=Number(process.argv.find(a=>a.startsWith('--ceder='))?.slice(8))
 const datos=await import(`../../src/viario/${nombre}/secciones.js`)
 const dentro=Object.entries(datos).find(([k])=>/^en[A-Z]/.test(k))[1]
 const guion=JSON.parse(readFileSync(`scripts/viario-${nombre}/recorridos.json`))
@@ -33,7 +38,7 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 const locales=JSON.parse(readFileSync('data/locales.json'))
 linkAirport(map)
 const {viario,parked}=map.street=survey(map)
-const lotes={a:viario,b1:viario.b1,b2:viario.b2,b3:viario.b3,b4:viario.b4,b5:viario.b5,c1:viario.c1,c2:viario.c2,c3:viario.c3,c4:viario.c4},lote=viario[nombre]
+const lotes={a:viario,...Object.fromEntries(Object.entries(viario).filter(([,p])=>viario.lots.includes(p)))},lote=viario[nombre]
 const eje=id=>map.roads.find(r=>r.id===id)
 const s=simulation(map)
 // Punto del eje almacenado en la coordenada dada (X en las vías
@@ -77,13 +82,24 @@ function drive([name,start,finish,target=6.9,manual],id){
  const total=path.reduce((l,p,j)=>j?l+dist(p,path[j-1]):0,0)
  let i=0,steps=0,peak=0,metres=0,roces=0
  const label=name+' '+id,lots=new Set()
+ const pasos=ceder?s.crossers.filter(w=>w.mark.id===ceder):[]
+ if(ceder)assert.ok(pasos.length,'Falta el paso solicitado')
+ let espera=0
  while(steps<60*(total/target*2+10)&&dist(s.car,path.at(-1))>.46){
    const gap=j=>segment(...s.car,path[j],path[j+1])
    while(i<path.length-2&&gap(i).d>=gap(i+1).d)i++
    const q=gap(i)
    assert.ok(s.safe(s.car,.85),label+' · sin espacio en '+fp(s.car))
    peak=Math.max(peak,q.d)
-   s.tick(1/60,steer(s,path,i,q,target))
+   // Segunda lectura opcional con los mismos vehículos, rutas,
+   // límites de tiempo, tolerancias y comprobaciones de contacto.
+   // Frenar antes de la cebra si alguien entra o está cruzando.
+   const cede=pasos.some(w=>dist(s.car,w.mark.p)<10.3&&w.until-s.t<2.8&&
+     segment(...w.p,s.car,move(s.car,s.angle,12)).d<5.7&&
+     Math.cos(yaw(s.car,w.p)-s.angle)>0)
+   if(cede)espera++
+   const mando=steer(s,path,i,q,target)
+   s.tick(1/60,cede?{...mando,up:false,brake:true}:mando)
    steps++
    metres+=Math.abs(s.speed)/60
    for(const [n,l] of Object.entries(lotes))if(l?.inside(...s.car))lots.add(n)
@@ -93,6 +109,7 @@ function drive([name,start,finish,target=6.9,manual],id){
    assert.ok(!s.crash&&!s.damage,label+' · contacto en '+fp(s.car))
  }
  assert.ok(dist(s.car,path.at(-1))<=.46,label+' · sin llegada en '+fp(s.car))
+ if(ceder)console.log('Cesión',label,ceder,f(espera/60),'s de freno')
  console.log(label,f(metres),'m',f(peak),'m de desvío máximo · lotes',[...lots].sort().join('+'),roces?'· '+roces+' roces con peatones':'')
 }
 
@@ -187,25 +204,58 @@ function walk(){
 }
 
 // Cada local del lote conserva su llegada a pie y una ruta en coche desde
-// la estación, sin saltos.
+// el origen indicado en el guion, sin saltos. En los portales con
+// aproximación prescrita se reserva el mismo radio que en el viaje rápido.
 function shops(){
  const origen=at(...guion.origen)
  let n=0,largo=0
  for(const l of locales){
    if(!dentro(...l.p))continue
    n++
-   if(l.walk)assert.ok(s.safe(l.walk,.3),'Llegada a pie ocupada en '+l.id+' '+fp(l.walk))
+   if(l.walk){
+     const radio=pinarDoors[l.id]||nordDoors[l.id] ? .6:.3
+     assert.ok(s.safe(l.walk,.3)&&s.walkable(l.walk,radio),'Llegada a pie ocupada en '+l.id+' '+fp(l.walk))
+   }
    const fin=s.net.snap(l.point??l.p,true),path=s.net.gps(fin)(origen)
    assert.ok(path.length>2,'Sin ruta a '+l.id)
    for(let i=1;i<path.length;i++)assert.ok(dist(path[i-1],path[i])<60,'Salto en la ruta a '+l.id)
    assert.ok(dist(path.at(-1),l.point??l.p)<40,'La ruta no llega a '+l.id)
    largo=Math.max(largo,path.reduce((t,p,j)=>j?t+dist(p,path[j-1]):0,0))
  }
- console.log(n,'locales del lote con llegada a pie libre y ruta desde la estación. Ruta más larga',f(largo),'m')
+ console.log(n,'locales del lote con llegada a pie libre y ruta desde el origen del guion. Ruta más larga',f(largo),'m')
  assert.ok(n>=guion.locales,n)
 }
 
-if(process.argv.includes('--trafico'))observe()
+// Caminata real en la simulación, con la misma velocidad y la misma
+// prueba de colisión que el mando. El guion proporciona puntos, no
+// teletransportes entre tramos. El tráfico comparte la calle.
+function paseo(){
+ assert.ok(guion.paseos?.length,'Falta el itinerario de paseo de '+nombre)
+ for(const [name,...path] of guion.paseos){
+   s.resetTrafficClock()
+   jump(s,{point:[-272,938],walk:path[0],look:yaw(path[0],path[1]),time:943})
+   assert.ok(s.foot&&dist(s.foot,path[0])<.05&&s.walkable(s.foot),name+' · inicio en '+fp(path[0]))
+   let travelled=0,steps=0
+   for(let j=1;j<path.length;j++){
+     let stalled=0
+     const dest=path[j]
+     while(dist(s.foot,dest)>.058){
+       const p=s.foot.slice(),d=dist(p,dest)
+       s.angle=yaw(p,dest)
+       s.tick(.05,{up:true,pace:Math.min(4,d/.05)})
+       assert.ok(s.foot&&s.walkable(s.foot),name+' · contacto en '+fp(p))
+       const dl=dist(p,s.foot)
+       stalled=dist(s.foot,dest)>=d-.005?stalled+1:0
+       assert.ok(dl<=.201&&stalled<8&&++steps<30000,name+' · sin paso en '+fp(p))
+       travelled+=dl
+     }
+   }
+   console.log(name,f(travelled),'m a pie hasta',fp(s.foot))
+ }
+}
+
+if(process.argv.includes('--paseo'))paseo()
+else if(process.argv.includes('--trafico'))observe()
 else if(process.argv.includes('--pie'))walk()
 else if(process.argv.includes('--comercios'))shops()
 else{

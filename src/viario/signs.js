@@ -3,8 +3,9 @@ import {Surface,texture} from '../art.js'
 import {move} from '../geo.js'
 import {phase} from './traffic.js'
 
-const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle']
+const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft','straight','priority']
 const white='#fffdf1',red='#c72327',blue='#14569a'
+const small=['limit30','limit50','noParking','noPassing']
 function drawSigns(c){
  function disk(r,ink){
    c.fillStyle=ink;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill()
@@ -19,15 +20,63 @@ function drawSigns(c){
    c.font='900 '+size+'px Arial';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
    c.fillText(t,0,y,186)
  }
- for(let i=0;i<faces.length+4;i++){
-   c.save();c.translate(i%4*256+128,Math.floor(i/4)*256+128)
+ for(let i=0;i<faces.length+6+small.length;i++){
+   c.save()
+   const rev=i-faces.length
+   // Dorsos, límites y peligro ciclista en la última celda.
+   if(rev>=6){
+     c.translate(800+64*(rev-6),928)
+     c.scale(.25,.25)
+   }else if(rev>=4){
+     c.translate(rev===4?832:960,832)
+     c.scale(.5,.5)
+   }else if(rev>=0){
+     c.translate(800+64*rev,992)
+     c.scale(.25,.25)
+   }else c.translate(i%4*256+128,Math.floor(i/4)*256+128)
    const f=faces[i]
-   if(!f){
+   if(rev>=6){
+     disk(120,red)
+     const tipo=small[rev-6]
+     disk(96,tipo==='noParking'?blue:white)
+     if(tipo==='noParking'){
+       c.rotate(-Math.PI/4)
+       rect(-12,-106,24,212,red)
+     }else if(tipo==='noPassing'){
+       for(const k of [-1,1]){
+         const ink=k<0?red:'#212c31'
+         rect(44*k-36,-9,72,48,ink)
+         rect(44*k-26,-32,52,29,ink)
+         rect(44*k-16,-23,32,12,white)
+       }
+     }else caption(tipo.slice(-2),107,6,'#1d282c')
+   }else if(rev===4||rev===5){
+     polygon(3,120,rev===5?'#a6aeaf':red,-Math.PI/2)
+     if(rev===4){
+       polygon(3,86,white,-Math.PI/2)
+       c.strokeStyle='#222b2e'
+       c.lineWidth=5
+       for(const x of [-27,27]){
+         c.beginPath();c.arc(x,18,14,0,Math.PI*2);c.stroke()
+       }
+       c.beginPath()
+       for(const [x,y] of [[-27,18],[-13,-8],[17,-8],[1,18],[-27,18],[1,18],[-17,-15],[-23,-15]])c.lineTo(x,y)
+       c.moveTo(27,18);c.lineTo(13,-19);c.lineTo(23,-19);c.stroke()
+     }
+   }else if(!f){
      const back='#a6aeaf'
-     if(i===12)disk(116,back)
-     if(i===13)polygon(8,124,back,Math.PI/8)
-     if(i===14)rect(-115,-115,230,230,back)
-     if(i===15)polygon(3,120,back,Math.PI/2)
+     if(rev===0)disk(116,back)
+     if(rev===1)polygon(8,124,back,Math.PI/8)
+     if(rev===2)rect(-115,-115,230,230,back)
+     if(rev===3)polygon(3,120,back,Math.PI/2)
+   }else if(f==='noLeft'){
+     disk(116,white);disk(111,red);disk(86,white)
+     const ink='#182226'
+     rect(19,-40,21,99,ink)
+     rect(-27,-40,56,21,ink)
+     c.fillStyle=ink;c.beginPath();c.moveTo(-61,-29)
+     c.lineTo(-21,-59);c.lineTo(-21,1);c.fill()
+     c.rotate(Math.PI/4);rect(-106,-10,212,20,red)
    }else if(f==='stop'){
      polygon(8,124,white,Math.PI/8);polygon(8,115,red,Math.PI/8);caption('STOP',81,4,white)
    }else if(f==='triangle'){
@@ -37,7 +86,8 @@ function drawSigns(c){
      if(f==='closed')rect(-83,-19,166,38,white)
      else disk(86,white)
      if(f==='slow')caption('20',107,6,'#1d282c')
-   }else if(f==='left'){
+   }else if(f==='left'||f==='straight'){
+     if(f==='straight')c.rotate(Math.PI/2)
      disk(116,white);disk(110,blue)
      rect(-61,-12,138,24,white)
      c.beginPath();c.moveTo(-83,0);c.lineTo(-24,-51);c.lineTo(-24,51);c.fill()
@@ -50,6 +100,13 @@ function drawSigns(c){
      }
    }else{
      rect(-115,-115,230,230,white);rect(-107,-107,214,214,blue)
+     if(f==='priority'){
+       for(const [x,k,size,ink] of [[44,1,1,white],[-44,-1,.78,red]]){
+         c.save();c.translate(x,0);c.scale(size,k*size)
+         rect(-10,-47,20,126,ink)
+         c.beginPath();c.moveTo(0,-86);c.lineTo(39,-24);c.lineTo(-39,-24);c.fill();c.restore()
+       }
+     }
      if(f==='parking')caption('P',174,9,white)
      if(f==='end'){rect(-19,-34,38,113,white);rect(-69,-64,138,52,white);rect(-62,-57,124,37,red)}
      if(f==='bus'){
@@ -85,17 +142,23 @@ function drawSigns(c){
 export function signFaces(scene){
  const panel=new Surface(),bulbs=[]
  function face(p,a,y,w,h,kind){
-   const id=faces.indexOf(kind)
+   const flipped=kind==='noRight'
+   const bike=kind==='cycleWarn'
+   const icon=small.indexOf(kind)
+   const id=bike||icon>=0?15:faces.indexOf(flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=kind==='stop'?13:kind==='triangle'?15:['access','closed','slow','round','left'].includes(kind)?12:14
+   const back=flipped||icon>=0?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
-     const index=k===1?id:back,u=index%4/4,v=1-Math.floor(index/4)/4
+     const compact=icon>=0&&k===1
+     const u=compact?.75+icon/16:bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
+     const v=compact?.125:bike?.25:k===1?1-Math.floor(id/4)/4:.0625
+     const span=compact?.0625:bike?.125:k===1?.25:.0625
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]
      }
      const bl=point(-1,-1),br=point(1,-1),tl=point(-1,1),tr=point(1,1)
-     const uv=(x,y)=>[u+x*.25,v-y*.25]
+     const uv=(x,y)=>[u+(flipped&&k===1?1-x:x)*span,v-y*span]
      panel.tri(bl,br,tr,white,[uv(0,1),uv(1,1),uv(1,0)])
      panel.tri(bl,tr,tl,white,[uv(0,1),uv(1,0),uv(0,0)])
    }

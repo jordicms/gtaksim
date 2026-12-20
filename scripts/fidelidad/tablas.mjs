@@ -3,15 +3,15 @@
 // partir del plan. Común a B3 y siguientes.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {survey} from '../../src/survey.js'
-import {edge,outer,rise} from '../../src/viario/curbs.js'
+import {edge,outer,opening,rise} from '../../src/viario/curbs.js'
 const lote=process.argv[2],casillas=process.argv.slice(3)
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 const {viario,height,parked}=map.street=survey(map)
 const b2=viario[lote],f=(n,d=2)=>n.toFixed(d)
 const clave=([x,z])=>Math.floor(x/180)+','+Math.floor(z/180)
-const name=id=>map.roads.find(r=>r.id===id).name
-const dir=`docs/fidelidad/viario-${lote}/`
+const name=id=>map.roads.find(r=>r.id===id).name.replaceAll('"','""')
+const dir=process.env.FICHA?'docs/fidelidad/viario/'+process.env.FICHA+'/':`docs/fidelidad/viario-${lote}/`
 const rows=['casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m']
 for(const g of [...b2.gates].sort((a,b)=>a.id-b.id||a.s-b.s)){
  const r=b2.runs.get(g.id)
@@ -19,21 +19,21 @@ for(const g of [...b2.gates].sort((a,b)=>a.id-b.id||a.s-b.s)){
    f(g.width),g.drop?'sí':'no',f(height(...g.p)),f(rise(r,g.s,g.k),3)].join(','))
 }
 writeFileSync(dir+'accesos.csv',rows.join('\n')+'\n')
-const otros=id=>[['A',viario],['B1',viario.b1],['B2',viario.b2],['B3',viario.b3],['B4',viario.b4],['B5',viario.b5],['C1',viario.c1],['C2',viario.c2],['C3',viario.c3],['C4',viario.c4]].filter(([,l])=>l&&l!==b2&&l.runs.has(id)).map(([n])=>n).join('+')
+const lotes=[['a',viario],...Object.entries(viario).filter(([,p])=>viario.lots.includes(p))]
+const otros=id=>lotes.filter(([,l])=>l!==b2&&l.runs.has(id)).map(([n])=>n.toUpperCase()).join('+')
 const sec=['via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas']
 for(const r of b2.runs.values()){
  const via=map.roads.find(t=>t.id===r.id)
- // Anchura de acera: mínimo y máximo a lo largo del tramo, sin bahías ni bocas.
+ // Anchura de acera: mínimo y máximo a lo largo del tramo, descontando las bahías y sin contar bocas.
  const walk=k=>{
-   if(!(k<0?r.left:r.right))return '0'
    let lo=99,hi=0
    // Sin los tramos donde la fachada llega a la calzada (trasdós 0).
-   for(let s=1;s<r.length-1;s+=1){const o=outer(r,s,k);if(!o)continue;const d=o-r.w/2;lo=Math.min(lo,d);hi=Math.max(hi,d)}
+   for(let s=1;s<r.length-1;s+=1){const o=outer(r,s,k);if(!o||opening(r,s,k))continue;const d=o-edge(r,s,k);lo=Math.min(lo,d);hi=Math.max(hi,d)}
    if(lo===99)return '0'
    return hi-lo<.05?f(lo):f(lo)+'–'+f(hi)
  }
- sec.push([r.id,'"'+via.name+'"',via.one?'sí':'no',f(r.length,0),r.w,via.w,walk(-1),walk(1),r.kind,otros(r.id)||'—',
-   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.type==='existing'?' · sin plazas':b.type==='across'?' · batería':'')).join('; ')+'"',
+ sec.push([r.id,'"'+name(r.id)+'"',via.one?'sí':'no',f(r.length,0),r.w,via.w,walk(-1),walk(1),r.kind,otros(r.id)||'—',
+   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.inset?' + '+b.inset+' m de ensanche':'')+(b.type==='existing'?' · sin plazas nuevas':b.type==='pmr'?' · PMR':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
    r.marks.length,r.openings.length,b2.gates.filter(g=>g.id===r.id).length,
    b2.slots.filter(s=>s.id===r.id).length,b2.slots.filter(s=>s.id===r.id&&s.occupied).length].join(','))
 }
@@ -55,6 +55,17 @@ for(const k of casillas){
  }
  cas.push(['"'+k+'"',f(con,0),ids.size,b2.marks.filter(m=>clave(m.p)===k).length,b2.slots.filter(s=>clave(s.p)===k).length,
    parked.filter(c=>c.lote===lote&&clave(c.p)===k).length,b2.gates.filter(g=>clave(b2.runs.get(g.id).at(g.s))===k).length,libres.size,f(sin,0),f(pie,0)].join(','))
+}
+if(process.env.FICHA){
+ if(process.env.MDT){
+   const {contraste}=await import('./lindes.mjs')
+   contraste(map,b2,dir,process.env.MDT)
+ }
+ const objetos=['elemento,x,z,rumbo_rad,cota_base_m,detalle']
+ for(const {kind,p,a,detail} of b2.sites){
+   objetos.push([kind,...p.map(x=>f(x)),f(a,3),f(height(...p)+b2.pavement(...p),3),detail?.group??detail??''].join(','))
+ }
+ writeFileSync(dir+'mobiliario.csv',objetos.join('\n')+'\n')
 }
 writeFileSync(dir+'casillas.csv',cas.join('\n')+'\n')
 console.log(b2.gates.length,'accesos',b2.runs.size,'secciones',b2.marks.length,'pasos',b2.slots.length,'plazas',parked.filter(c=>c.lote===lote).length,'coches')

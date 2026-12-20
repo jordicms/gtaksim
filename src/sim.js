@@ -1,7 +1,6 @@
 import {axis,walking} from './motion.js'
-import {signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
-import {inA} from './viario/sections.js'
-import {lotPath,lotRoad,lotMarks} from './viario/lots.js'
+import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
+import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
@@ -72,6 +71,10 @@ export function network(map,blocked,roadAt){
     const to=node(j===steps?b:a.map((x,k)=>x+(b[k]-x)*j/steps))
     if(r.coastal||inside(from.p,2)&&inside(to.p,2)){
      const road=lotRoad(viario,r,from.p,to.p)
+     // Los dos extremos de una calle cortada son destinos distintos.
+     // La línea de pintura y la malla siguen hasta el cierre físico.
+     const end=road.via?.blockedNode
+     if(end&&(dist(from.p,end)<.01||dist(to.p,end)<.01)){from=to;continue}
      const e={from,to,r:road,l:l/steps},key=cell(...from.p)
      if(!grid.has(key))grid.set(key,[])
      grid.get(key).push(e);edges.push(e)
@@ -83,6 +86,7 @@ export function network(map,blocked,roadAt){
   }
  }
  markJunctions(vertices.values())
+ if(viario)joinApproaches(viario,vertices,edges)
  // Terminal service accesses are often split into several graph links.
  // Keep through traffic out of short dead ends and entrances whose end
  // lies inside a solid building. Longer open approaches remain usable.
@@ -275,7 +279,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.hint=null;s.goal=goal;s.hold=0;s.diversions.detour=null
   if(goal&&!guide){
     guide=net.gps(goal,s.diversions,path=>{
-      const route=bends(farcha(viario?laneGuide(viario.runs,path):path),s.vehicle,safe)
+      const route=bends(farcha(viario?laneGuide(viario.runs,path,viario.channels):path),s.vehicle,safe)
       return s.rhythm?.school&&!s.foot?schoolRoute(route,schools,s.vehicle,safe):route
     })
   }
@@ -671,8 +675,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return e.r.w/2+bay+(promenade?1.69:.92)
  }
  function spawn(near,foot=false){
-  if(foot&&viario&&inA(...player())){
-    const w=walker(viario.walks,player(),rng,safe)
+  const walks=foot&&lotAt(viario,...player())?.walks
+  if(walks?.length){
+    const w=walker(walks,player(),rng,safe)
     if(w&&!s.people.some(o=>dist(o.p,w.p)<2))s.people.push(w)
     return
   }
@@ -683,7 +688,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   // available for the arriving driver instead of spawning a standing queue.
   const inbound=!foot&&e.r.coastal&&s.goal?.airfield
   const flip=inbound||!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
-  const intended=!foot&&e.r.via?.kind==='gran'?rng():undefined
+  if(!foot&&e.narrow&&!laneAvailable(e,from,s.traffic))return
+  const intended=!foot&&(e.r.via?.kind==='gran'||e.r.via?.turn)?rng():undefined
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e,from,intended)
   let p=move(from.p,a,rng()*e.l,offset)
   if(!foot&&s.rhythm.school)p=schoolLine(p,schools,e.r)
@@ -743,7 +749,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
-  if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.stops,v,s.t)
+  if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.signals,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){
    if(v.trial&&s.lab?.engine)continue
@@ -759,7 +765,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e,v.from,v.seed)
    }
    const schoolLane=!walk&&r.school
-   let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
+   // Un giro obligatorio puede tener su tangencia antes del centro del cruce.
+   const turn=!walk&&v.e.r.via?.turn
+   let aim=turn?.tangent&&dist(v.to.p,turn.node)<.01?turn.tangent:move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
    if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    if(dist(v.p,aim)<.72||v.pass&&segment(...v.p,v.from.p,v.to.p).t>=.995){
     let choices=v.to.links.filter(l=>l.next!==v.from)
@@ -773,6 +781,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
     if(!choices.length)choices=v.to.links
     if(!walk&&viario)choices=committedExit(v,choices.filter(l=>!l.e.r.local))
+    if(!walk&&choices.length>1&&choices.some(l=>l.e.narrow)){
+      const free=choices.filter(l=>laneAvailable(l.e,v.to,s.traffic))
+      if(free.length)choices=free
+    }
     if(!choices.length){v.p=[9999,9999];continue}
     const choose=(list,rand)=>exitLink(v,list,s.traffic,rand,obstacles)
     const l=walk?choices[Math.floor(rng()*choices.length)]:s.diversions.choice(v,choices,rng,choose)

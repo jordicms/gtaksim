@@ -1,5 +1,6 @@
 import {box,tube,ball,cone} from '../art.js'
 import {move,random} from '../geo.js'
+import {lotsOf} from './lots.js'
 import {signFaces} from './signs.js'
 
 const iron='#28383b',steel='#858f91',ash='#a7adab',light='#ede5ca',slate='#3c494d'
@@ -7,8 +8,8 @@ const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
  const {face,bulbs,finish}=signFaces(scene)
  const rng=random(6576)
- for(const {kind,p,a,detail} of viario.sites){
-   const [x,z]=p,y=height(x,z)+viario.pavement(x,z)
+ for(const lot of lotsOf(viario))for(const {kind,p,a,detail} of lot.sites){
+   const [x,z]=p,y=height(x,z)+lot.pavement(x,z)
    const pos=(u,d)=>move(p,a,d,u)
    function part(g,c,u,v,d,w,h,l,ry=0,rx=0,rz=0){
      const [x,z]=pos(u,d)
@@ -24,11 +25,17 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      ring(0,.52,.62,1.05,'#40824f')
      part(ball,'#589252',0,1.04,0,.62,.56,.62)
      part(tube,iron,-.56,1.14,0,.141,.182,.146,0,0,Math.PI/2)
+   }else if(kind==='planter'){
+     ring(0,.224,.269,.485,'#ddd8c6')
+     ring(0,.435,.301,.104,'#faf6e9')
+     ring(0,.489,.262,.015,'#64452f')
+     part(plants.Seto,'#91b369',0,.76,0,.81,.76,.81)
    }else if(kind==='tree'){
      const plane=detail==='plane',size=detail==='small'?.71:plane?1.12:1
      const h=(plane?3.15:2.68)+rng()*.52
-     const b=plane?1.09:.94
-     const base=viario.pavement(x,z)
+     // Alcorques estrechos de los ensanches. No invadir el cordón.
+     const b=lot===viario?plane?1.09:.94:plane?.82:.74
+     const base=lot.pavement(x,z)
      for(const [w,c,lift] of [[b+.18,'#b0a290',.014],[b,'#67533d',.026]])
        strip(paving,pos(0,-w/2),pos(0,w/2),w,0,base+lift,c)
      post(plane?'#93806a':'#71513d',h,.13*size)
@@ -49,7 +56,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      part(ball,iron,0,4.74,0,.064,.11,.064)
      bulb(0,4.062,'tomas')
    }else if(kind==='mast'||kind==='lamp'){
-     const mast=kind==='mast',h=mast?8.21:5.86,towards=x<-461&&x>-766||x>-447&&x<-183?1:-1
+     const mast=kind==='mast',h=mast?8.21:5.86,towards=typeof detail==='number'?detail:(x<-461&&x>-766||x>-447&&x<-183?1:-1)
      if(detail==='station')for(let j=0;j<20;j++){
        const t=j*2.39,r=1.18*Math.sqrt(j+1)
        part(plants.Seto,j%3?'#aab97b':'#9cb16c',r*Math.sin(t),.27,r*Math.cos(t),2.3,.99,2.4,t)
@@ -68,19 +75,19 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        block('#baab95',0,.245,0,.52,.46,1.72)
        block('#ded0b8',0,.46,0,.56,.11,1.82)
      }else{
-       const side=-detail
+       const side=detail==='azul'?-1:-detail
        for(const d of [-.64,.64]){
          block(iron,0,.208,d,.46,.085,.081)
          block(iron,0,.215,d,.087,.445,.113)
          block(iron,-side*.22,.59,d,.072,.59,.069,0,0,side*.14)
        }
-       const slats=x< -1040?[iron,slate,iron,slate]:wood
+       const slats=detail==='azul'?['#40799e','#347caa','#4681a7','#458bb9']:x< -1040?[iron,slate,iron,slate]:wood
        for(let j=0;j<4;j++)block(slats[j],(j-1.5)*.136,.44,0,.12,.064,1.8)
        for(let j=0;j<3;j++)block(slats[j],-side*(.21+j*.018),.59+j*.127,0,.072,.105,1.8,0,0,side*.14)
      }
    }else if(kind==='peg'||kind==='bollard'){
      const h=kind==='peg'?.93:detail==='stone'?.56:.78
-     const c=kind==='peg'?'#f6b92c':detail==='stone'?'#afa492':'#222c30',r=detail==='stone'?.136:.066
+     const c=kind==='peg'?(detail==='verde'?'#1f8460':'#f6b92c'):detail==='stone'?'#afa492':'#222c30',r=detail==='stone'?.136:.066
      post(c,h,r)
      ring(0,h-.121,r+.004,.07,'#deded6')
      if(kind==='peg')ring(0,h-.31,r+.004,.07,'#deded6')
@@ -97,7 +104,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        block(iron,.061+.19*Math.cos(a),.578,.19*Math.sin(a),.015,.484,.024,a)
      }
    }else if(kind==='container'){
-     const c=['#36658a','#d2aa39','#508475','#627071'][Math.floor(Math.abs(x+z))%4]
+     const c=detail==='blue'?'#36658a':detail==='yellow'?'#d2aa39':['#36658a','#d2aa39','#508475','#627071'][Math.floor(Math.abs(x+z))%4]
      block('#6d7978',0,.682,0,1.135,1.14,1.385)
      block(c,0,1.298,0,1.164,.272,1.422)
      for(const k of [-1,1]){
@@ -117,10 +124,10 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    }else if(kind==='sign'){
      post(steel,2.29,.049)
      const d=detail==='access'?.8:.74
-     face(p,a,y+2.35,d,d,detail)
-     if(detail==='left'){
+     face(p,a,y+2.35,d,d,detail==='stopNoLeft'?'stop':detail)
+     if(detail==='left'||detail==='stopNoLeft'){
        post(steel,3.07,.044)
-       face(p,a,y+3.09,d,d,'stop')
+       face(p,a,y+3.09,d,d,detail==='left'?'stop':'noLeft')
      }
      if(detail==='access'){
        block('#edece4',0,1.85,-.055,.61,.189,.04)

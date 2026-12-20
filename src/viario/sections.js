@@ -169,13 +169,13 @@ const carPark=new Map([
 
 export function sections(map,lot=loteA){
  const {profiles,access,replaced,inside}=lot
- const runs=new Map(),edges=new Map(),overrides=new Map(),paths=new Map()
+ const runs=new Map(),edges=new Map(),overrides=new Map(),paths=new Map(),footpaths=new Map()
  for(const r of map.roads){
    const {id}=r,spec=profiles.get(id)
    if(!spec&&!access.has(id)&&!replaced.has(id))continue
    const p=[],spans=[],path=[r.p[0]]
    for(let i=1;i<r.p.length;i++){
-     const a=r.p[i-1],b=r.p[i],part=portion(a,b,lot)
+     const a=r.p[i-1],b=r.p[i],part=lot.whole?.has(id)?[0,1]:portion(a,b,lot)
      if(!part){path.push(b);continue}
      const [lo,hi]=part
      const point=u=>u===0?a:u===1?b:a.map((x,j)=>x+(b[j]-x)*u)
@@ -188,7 +188,10 @@ export function sections(map,lot=loteA){
      // Preserve the original spacing of the navigation nodes on both
      // sides. Repartitioning a whole long segment at a sector boundary
      // would also move the fast-travel pins on neighbouring streets.
-     if((lo>0||hi<1)&&id!==24003378){
+     // En las secciones idénticas a ambos lados con llegada comercial
+     // se mantiene el punto de muestreo original de la red. La malla
+     // sigue cortada en el límite exacto.
+     if((lo>0||hi<1)&&id!==24003378&&!lot.continuous?.has(id)){
        const length=dist(a,b),steps=Math.ceil(length/18),t=lo||hi
        const cuts=[t]
        for(let j=1;j<steps;j++)if(Math.abs(j/steps-t)*length>.05)cuts.push(j/steps)
@@ -220,14 +223,18 @@ export function sections(map,lot=loteA){
        if(line[i][1]===-152.6)line[i]=exit
      }
    }
-   const aisle=carPark.get(id)
+   // Ejes medidos completos. Mismos nodos en la superficie y el grafo.
+   const aisle=lot.traces?.get(id)??carPark.get(id)
    if(aisle)p.splice(0,p.length,...aisle)
    if(!r.walk&&(aisle||path.length>r.p.length||id===24450541||id===169409381))paths.set(id,aisle??path)
+   if(r.walk&&replaced.has(id))footpaths.set(id,p)
    if(spans.length)overrides.set(id,spans)
    let run
    if(spec){
      const [w,left,right,kind]=spec
-     run={id,w,left,right,kind,...alignment(p),cuts:[],openings:[],bays:[],marks:[]}
+     const measured=lot.refine?.(id,p)
+     run={id,w,left,right,kind,...alignment(measured??p),cuts:[],openings:[],bays:[],marks:[]}
+     if(measured)run.adjusted=true
      if(kind==='head')run.apron={centre:p[0],angle:run.angle(0),inner:6.14,outer:7.23,first:2,last:44}
      runs.set(id,run)
    }
@@ -240,7 +247,7 @@ export function sections(map,lot=loteA){
       via:drawn?run:undefined,local:access.has(id)})
  }
  function road(r,a,b){
-   return edges.has(r.id)&&inside((a[0]+b[0])/2,(a[1]+b[1])/2)?edges.get(r.id):r
+   return edges.has(r.id)&&(lot.whole?.has(r.id)||inside((a[0]+b[0])/2,(a[1]+b[1])/2))?edges.get(r.id):r
  }
- return {runs,road,overrides,paths}
+ return {runs,road,overrides,paths,footpaths}
 }

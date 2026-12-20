@@ -1,0 +1,11 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-1,-7",24030582,"Carrer del Conde Bau",2276,izquierda,-143.60,-1169.34,-140.69,-1169.40,3.21,sí,1.33,0.022
+"-1,-7",24030582,"Carrer del Conde Bau",3361,derecha,-137.63,-1232.88,-139.01,-1233.10,1.24,no,1.36,0.111
+"-3,-7",24031176,"Carrer de Vilaroig",1938,izquierda,-481.39,-1166.97,-480.87,-1169.49,2.80,sí,5.01,0.022
+"-4,-7",24031178,"Carrer de Vicent Andrés Estellés",3020,izquierda,-566.57,-1227.23,-564.29,-1226.51,2.80,sí,7.30,0.022
+"-4,-7",24031178,"Carrer de Vicent Andrés Estellés",3129,derecha,-555.28,-1231.20,-556.82,-1231.69,2.80,sí,7.03,0.022
+"-4,-7",751103977,"Carrer de Joan Fuster",2032,derecha,-544.46,-1105.05,-543.56,-1109.04,1.24,no,5.94,0.111
+"-4,-7",772875471,"Carrer de Josep Pascual Tirado",2039,izquierda,-623.35,-1199.55,-625.98,-1200.22,1.24,no,9.76,0.111
+"-4,-7",772875471,"Carrer de Josep Pascual Tirado",2035,derecha,-641.48,-1162.53,-639.01,-1161.90,1.24,no,9.59,0.036
+"-3,-7",866472331,"Carrer de Joan Fuster",1946,derecha,-519.39,-1125.26,-520.21,-1121.25,1.24,no,5.50,0.111
+"-2,-7",1122043821,"Carrer de València",3297,derecha,-262.16,-1199.14,-262.61,-1196.84,2.80,sí,2.46,0.021

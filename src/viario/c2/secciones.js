@@ -73,7 +73,10 @@ export const perfiles=new Map([
  [23977351,MOSCATELL]
 ])
 
-export const acceso=new Set([24019998,24019977])
+export const acceso=new Set([24019998,24019977,37853194,329262103,
+ // Pasillos de aparcamiento. Sigue siendo posible llegar en coche.
+ 320407265,436727243,530853970,562037954,562037955,562037956,562037957,562037958,562037959,
+ 777340848,777340849,777340850])
 
 // Glorieta de la Gran Avinguda con Carles Sarthou: centro y radios
 // leídos en la ortofoto, ±0,5 m. Isleta ajardinada, sin gorjal.
@@ -84,7 +87,8 @@ export const glorietas=[{c:[-469.3,-611.7],isla:15.2,gorjal:15.2,fuera:22,verde:
 export const aparcamiento=[
  // La Corte: sigue el cordón este de C1, libre frente a la boca de
  // Almadrava
- [169409381,1,-570,-715,2.04],
+ [169409381,1,-570,-705.4,2.04],
+ [169409381,1,-705.4,-718.7,2.04,'existing'],
  // Carles Sarthou oeste: fila al lado exterior de cada calzada. La acera
  // avanza hasta el carril en cada paso, como en la ortofoto.
  [37524041,1,-786,-701,2.3],[37524041,1,-688,-573,2.3],[37524041,1,-561,-503,2.3],
@@ -108,7 +112,9 @@ export const aparcamiento=[
 
 // La calzada de la Corte llega 1,5 m más al oeste que el perfil de A,
 // como en B5 y C1.
-export const ensanches=[[169409381,-1,-720,-540,1.5,4.6]]
+export const ensanches=[[169409381,-1,-720,-540,1.5,4.6],
+ [467794307,-1,-706.9,-720,.58],
+ [597036557,-1,-698.4,-706.9,2.23],[597036557,1,-698.4,-706.9,1.65]]
 
 // Dos edificios asoman a la acera de Carles Sarthou.
 export const aceras=[

@@ -109,7 +109,9 @@ export function pinarPlan(map,obstacles,parked,height){
    for(const x of [-11.797,-8.311,-4.812,-1.666,3.167,6.88,10.38])element('tap',x,5.38,1.283,.827,1.082)
    element('rack',-9.778,8.589,2.961,.947,.905)
    for(const x of [-12.77,-2.71,3.151,12.604])element('canopy',x,3.472,.119,.119,2.739)
-   for(const x of [-5.201,5.586,8.431])car('bierzo',x,11.26,.435)
+   // C6. Las tres plazas públicas del Bisbe Serra siguen la diagonal
+   // de la batería y dejan la banda de paso detrás del maletero.
+   for(const x of [2.16,5.67,9.09])car('bierzo',x,11.95+(x-2.16)*.024,.751)
    palm(11.733,8.323,6.24)
  }
  {

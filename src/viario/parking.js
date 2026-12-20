@@ -46,7 +46,7 @@ export function park(plan,map,parked,obstacles,reserved){
    parked.push({p,a,v:0,parked:true,viario:true,seed})
    obstacles.push({p:footprint([...p,-a],2*w,2*l),parked:true,viario:'parking'})
  }
- for(const r of plan.runs.values())for(const {lo,hi,width,k,type} of r.bays){
+ for(const r of plan.runs.values())for(const {lo,hi,width,k,type,inset=0} of r.bays){
    if(type==='existing'||type==='bus'||r.id===23911143)continue
    // 'across': batería a 90°, medida en lotes posteriores.
    const oblique=type==='angle',across=type==='across',step=oblique?3.08:across?2.5:5.86
@@ -60,7 +60,7 @@ export function park(plan,map,parked,obstacles,reserved){
      if(r.id===24011190&&Math.abs(s-r.chain(-41.3))<3.49)continue
      if(r.id===169409381&&s>89&&s<96)continue // recycling, north of the bus stop
      if(r.id===467794289&&k<0&&s>52)continue
-     const d=k*(r.w/2+width/2),p=r.at(s,d),axis=r.angle(s)
+     const d=k*(r.w/2+inset+width/2),p=r.at(s,d),axis=r.angle(s)
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
@@ -70,7 +70,7 @@ export function park(plan,map,parked,obstacles,reserved){
      if(parked.some(v=>dist(p,v.p)<(oblique?2.89:across?2.3:5.31)))continue
      if(r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55))continue
      // A space must be usable even if it is empty in this session.
-     record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n},oblique||across||width<1.98)
+     record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98)
    }
  }
  // Public car park, not the private supermarket forecourt. The blue

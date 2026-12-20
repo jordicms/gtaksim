@@ -133,7 +133,8 @@ test('Cota y colisión coinciden a ambos lados de Z = −540',()=>{
      }
    }
  }
- assert.equal(pares,compartidas.length)
+ // La Corte se une ahora a C1 en el sur y a C4 en el norte.
+ assert.equal(pares,compartidas.length+1)
 })
 
 test('No se duplican plazas, pasos, vados ni coches con otros lotes',()=>{
@@ -188,7 +189,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
  }
  assert.ok(con>=90,con)
  // Callejones de Albocàsser y Balma.
- assert.deepEqual([...acceso],[24019998,24019977])
+ assert.deepEqual([...acceso],[24019998,24019977,37853194,329262103,320407265,436727243,530853970,562037954,562037955,562037956,562037957,562037958,562037959,777340848,777340849,777340850])
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
@@ -271,9 +272,10 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en los tres tramos de dos carriles de la Gran Avinguda.
+ // La aproximación a Comín pasa a doble continua antes de los tres carriles.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,3)
+ assert.deepEqual(conEje.filter(r=>r.divider).map(r=>r.id),[597036557])
  // La glorieta dibuja calzada anular e isleta, y la isleta es un sólido.
  assert.equal(b.rings.length,glorietas.length)
  for(const g of glorietas){

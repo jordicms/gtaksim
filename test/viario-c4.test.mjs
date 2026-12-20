@@ -8,7 +8,7 @@ import {overlap} from '../src/contact.js'
 import {trafficModel} from '../src/vehicles.js'
 import {inA,profileA} from '../src/viario/sections.js'
 import {edge,outer,opening} from '../src/viario/curbs.js'
-import {runningLane} from '../src/viario/traffic.js'
+import {runningLane,signalDistance,phase,canCross,committedExit,laneGuide} from '../src/viario/traffic.js'
 import {lotsOf,lotAt,lotPath,lotRemainder,lotMarks,lotPavement} from '../src/viario/lots.js'
 import {enB1} from '../src/viario/b1/secciones.js'
 import {enB2} from '../src/viario/b2/secciones.js'
@@ -18,7 +18,7 @@ import {enB4} from '../src/viario/b4/secciones.js'
 import {enC1} from '../src/viario/c1/secciones.js'
 import {enC2} from '../src/viario/c2/secciones.js'
 import {enC3} from '../src/viario/c3/secciones.js'
-import {enC4,perfiles,acceso,aparcamiento,pasos,limites,deC2} from '../src/viario/c4/secciones.js'
+import {enC4,perfiles,acceso,aparcamiento,pasos,limites,deC2,guiadas} from '../src/viario/c4/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
@@ -46,11 +46,12 @@ test('C4 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-780),b)
  assert.equal(lotAt(a,-150,-780),b)
  assert.equal(lotAt(a,-600,-600),a.c2)
- assert.equal(lotAt(a,-600,-960),undefined)
+ assert.ok(a.c5)
+ assert.equal(lotAt(a,-600,-960),a.c5)
 })
 
-test('Cada eje compartido conserva sus medidas al cruzar Z = −720',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deC2].sort((x,y)=>x-y))
+test('Cada eje compartido conserva sus medidas al cruzar Z = −720 y −900',()=>{
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deC2,24030582,343272066].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){
@@ -96,7 +97,7 @@ test('Los nodos de navegación conservan el corte de Z = −720 y el GPS lo cruz
    }
    for(let i=1;i<path.length;i++)assert.ok(dist(path[i-1],path[i])>.049,r.id+' nodo doble en '+path[i])
    for(const parte of partes)for(const v of parte){
-     if(Math.abs(v[1]+720)<1e-6)assert.ok(path.some(q=>dist(q,v)<1e-6),r.id+' pierde el corte '+v)
+     if(Math.abs(v[1]+720)<1e-6||Math.abs(v[1]+900)<1e-6)assert.ok(path.some(q=>dist(q,v)<1e-6),r.id+' pierde el corte '+v)
    }
  }
  // De la Corte en C1 hacia el interior, por Almadrava y Ullat Salat.
@@ -137,6 +138,25 @@ test('Cota y colisión coinciden a ambos lados de Z = −720',()=>{
  assert.equal(pares,compartidas.length)
 })
 
+test('La rampa de la Corte cruza de C2 a C4 sin meseta artificial ni segundo paso',()=>{
+ const sur=a.c2.runs.get(169409381),norte=run(169409381)
+ const [m]=norte.marks
+ assert.deepEqual(m.p,[-97.4,-722.1])
+ assert.equal(sur.cuts.filter(c=>c.joined&&c.s>sur.length).length,1)
+ for(const k of [-1,1]){
+   let prev=1
+   for(let i=-20;i<=24;i++){
+     const r=i<0?sur:norte,s=i*.05+(i<0?r.length:0)
+     const p=r.at(s,k*(edge(r,s,k)+.4)),y=map.street.northPavement(...p)
+     assert.ok(Math.abs(y-(i<0?a.c2:b).pavement(...p))<1e-8)
+     assert.ok(y>0&&y<prev+1e-8&&(i===-20||prev-y<.006),y)
+     assert.ok(game.walkable(p))
+     prev=y
+   }
+   assert.equal(prev,.022)
+ }
+})
+
 test('No se duplican plazas, pasos, vados ni coches con otros lotes',()=>{
  for(const o of lots)if(o!==b)for(const s of o.slots)for(const t of b.slots)assert.ok(dist(s.p,t.p)>1.9,'plaza doble en '+s.p)
  const marcas=lotMarks(a)
@@ -171,7 +191,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    assert.equal(!!e.r.one,unico.has(e.r.id),e.r.name)
    if(!profile)continue
    con++
-   const guiada=false
+   const guiada=guiadas.has(e.r.id)
    assert.equal(e.r.via,guiada?profile:undefined)
    assert.equal(e.r.w,guiada?profile.w:way(e.r.id).w)
    assert.ok(profile.project(...middle(e.from.p,e.to.p)).d<.01,e.r.name)
@@ -179,7 +199,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    for(const from of e.r.one?[e.from]:[e.from,e.to]){
      const to=from===e.from?e.to:e.from,angle=yaw(from.p,to.p)
      assert.equal(runningLane(e,from,.75)===undefined,!guiada)
-     const lane=guiada?runningLane(e,from,.75):e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
+     const lane=guiada?Math.abs(runningLane(e,from,.75)):e.r.one&&e.r.w<=4.6?0:Math.min(2.2,e.r.w*.235)
      if(!e.r.local)assert.ok(lane+.9<=profile.w/2+1e-9,e.r.name+' carril a '+lane+' en calzada de '+profile.w)
      for(let i=0;i<e.l;i+=.42){
        const p=move(from.p,angle,i,lane)
@@ -188,8 +208,12 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    }
  }
  assert.ok(con>=60,con)
- // Callejones de Albocàsser y Balma.
- assert.deepEqual([...acceso],[])
+ // Servicio de la urbanización y fondos de saco del paseo y Mas de Sirera.
+ assert.deepEqual([...acceso],[24034513,46261227,37853194,24883289,263078629,983051741,320407265,530853967,562037953,562037957,777340847,777340848])
+ for(const id of acceso){
+   const local=edges.filter(e=>e.r.id===id)
+   assert.ok(local.length&&local.every(e=>e.r.local))
+ }
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
@@ -272,7 +296,104 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en los tres tramos de dos carriles de la Gran Avinguda.
+ // Tres perfiles con eje. Los dos de Jaume I llevan doble continua.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,3)
+ assert.deepEqual(conEje.filter(r=>r.divider).map(r=>r.id).sort(),[343272066,467794300])
+})
+
+test('Cuatro semáforos en Comín. El tráfico y los tres pasos comparten el ciclo',()=>{
+ assert.equal(b.stops.length,4)
+ assert.equal(a.signals.length,a.stops.length+b.stops.length+a.lots.filter(l=>l!==b).reduce((n,l)=>n+(l.stops?.length??0),0))
+ const lights=b.sites.filter(q=>q.kind==='signal')
+ assert.equal(lights.length,4)
+ for(const q of b.sites)assert.ok(!game.walkable(q.p),q.kind+' '+q.p)
+ for(const {group,p,a:angle} of b.stops){
+   assert.ok(lights.some(q=>q.detail.group===group&&dist(q.p,p)<6.2))
+   const car={p:move(p,angle,-13,1.3),v:4,a:angle}
+   for(let t=0;t<46;t++){
+     assert.equal(Number.isFinite(signalDistance(a.signals,car,t)),phase(group,t)!=='green')
+     assert.equal(signalDistance(a.signals,{...car,p:move(p,angle,3)},t),Infinity)
+     if(canCross(group,t))assert.equal(phase(group,t),'red')
+   }
+ }
+ assert.deepEqual(b.marks.filter(m=>m.signal).map(m=>m.id).sort(),[23958841,467794307,469742615])
+})
+
+test('Barcelona conserva sus tres bocas, con un único turno en la zona de giro',()=>{
+ const nodes=[...new Set(edges.flatMap(e=>[e.from,e.to]))]
+ const points=[[-701.3,-778.1],[-696.9,-784.2],[-690.6,-793]]
+ const area=nodes.find(n=>dist(n.p,points[0])<.001).conflict
+ assert.equal(area.size,3)
+ for(const p of points){
+   const node=nodes.find(n=>dist(n.p,p)<.001)
+   assert.ok(area.has(node))
+   assert.equal(node.conflict,area)
+ }
+})
+
+test('El STOP de Comín deja libre el carril de Barcelona y exige una detención real',()=>{
+ const e=edges.find(e=>e.r.id===71810133)
+ const {from,to}=e,angle=yaw(from.p,to.p),line=e.r.via.stop
+ assert.deepEqual(line,[-691.59,-781.89])
+ assert.ok(dist(line,to.p)>5.5)
+ const v={e,from,to,a:angle,p:move(line,angle,-3.43),v:4}
+ assert.equal(signalDistance(a.signals,v,8),0)
+ assert.equal(signalDistance(a.signals,v,10),0)
+ v.p=move(line,angle,-2.8)
+ v.v=0
+ assert.equal(signalDistance(a.signals,v,10.5),0)
+ assert.equal(signalDistance(a.signals,v,11.1),0)
+ assert.equal(signalDistance(a.signals,v,11.3),Infinity)
+ v.e=edges.find(e=>e.r.id===71810115)
+ assert.equal(signalDistance(a.signals,v,12),Infinity)
+ v.e=e
+ assert.equal(signalDistance(a.signals,v,13),0)
+})
+
+test('El tráfico y el GPS eligen el carril de su flecha al entrar en Comín',()=>{
+ for(const [id,n,forward,dir,left,right] of [
+   [467794307,-749.4,true,23958841,0,3.26],
+   [467794300,-777.3,false,23958841,3.26,0],
+   [469742615,-459.1,true,467794307,-1.65,1.65]
+ ]){
+   const r=run(id),edge=edges.find(e=>e.r.id===id&&dist((forward?e.to:e.from).p,[-474,-766.7])<.01)
+   const from=forward?edge.from:edge.to,to=forward?edge.to:edge.from
+   for(const [seed,dest,d] of [[.1,dir,left],[.7,id===467794300?467794307:467794300,right]]){
+     assert.equal(runningLane(edge,from,seed),d)
+     const choices=committedExit({to,seed,e:edge},to.links.filter(l=>l.next!==from))
+     assert.ok(choices.some(l=>l.e.r.id===dest))
+     assert.ok(choices.every(l=>l.e.r.id!==469742615&&(l.e.r.id===dir)===(seed===.1)))
+     const w=run(dest),start=r.at(forward?1:r.length-1)
+     const end=w.at(dest===467794307?1:w.length-1)
+     const guide=laneGuide(a.runs,route(start,end),a.channels)
+     const expected=r.at(r.chain(n),forward?d:-d)
+     assert.ok(guide.some(p=>dist(p,expected)<.035),id+' → '+dest+' en '+expected)
+   }
+ }
+})
+
+test('Los itinerarios públicos dejan paso entre las copas, los coches y las fachadas',()=>{
+ assert.ok(b.walks.length>=25)
+ for(const line of b.walks)for(const p of line)assert.ok(game.walkable(p),p)
+ for(const r of b.runs.values())for(const k of [-1,1])for(let s=1;s<r.length-.2;s+=.25){
+   if(opening(r,s,k))continue
+   const lo=edge(r,s,k)+.32,hi=outer(r,s,k)-.32
+   if(hi-lo<.01)continue
+   const count=Math.ceil((hi-lo)/.08)
+   let free=false
+   for(let i=0;i<=count&&!free;i++)free=game.walkable(r.at(s,k*(lo+(hi-lo)*i/count)))
+   assert.ok(free,r.id+' '+k+' en '+s)
+ }
+})
+
+test('Colòmbia conserva los cruces y desplaza juntos el carril, el GPS y el tráfico',()=>{
+ const id=470381886,r=run(id),p=way(id).p
+ assert.deepEqual(r.p[0],p[0])
+ assert.deepEqual(r.p.at(-1),p.at(-1))
+ assert.ok(r.at(r.chain(-558))[1]<-880)
+ assert.deepEqual(lotPath(a,way(id)),r.p)
+ assert.equal(r.bays.length,4)
+ assert.ok(r.bays.every(q=>q.k===1&&q.type==='unpainted'))
+ assert.ok(edges.filter(e=>e.r.id===id).every(e=>e.r.via===r&&e.r.one))
 })
