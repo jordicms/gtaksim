@@ -153,7 +153,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.updateBulbs?.(p[0],p[1],highFlight?1250:range)
    world.signs?.update(...p,highFlight?0:range)
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground,flying?.v??s.speed,flying?.a??a)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
@@ -276,8 +276,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
    for(const m of culled){
+     if(m.isInstancedMesh&&!m.boundingSphere)m.computeBoundingSphere()
      const q=m.boundingSphere||m.geometry.boundingSphere
-     m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
+     const radius=q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
+     m.visible=(q.center.x-x)**2+(q.center.z-z)**2<radius*radius
      if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
    }
    for(const time of world.breezes)time.value=s.t

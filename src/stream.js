@@ -10,18 +10,27 @@ export const ranges={
 export const airborne={high:{draw:628,load:727,keep:790,detail:56},eco:{draw:425,load:519,keep:568,detail:37}}
 const key=(x,z)=>x+','+z
 export function indexBlocks(buildings){
- const cells=new Map()
+ const cells=new Map(),bounds=new Map()
  let reach=0
  for(const b of buildings){
    const [x,z]=b.p[0],id=key(Math.floor(x/SIZE),Math.floor(z/SIZE))
-   if(!cells.has(id))cells.set(id,[])
+   if(!cells.has(id)){
+     const left=Math.floor(x/SIZE)*SIZE,top=Math.floor(z/SIZE)*SIZE
+     cells.set(id,[])
+     bounds.set(id,{left,top,right:left+SIZE,bottom:top+SIZE})
+   }
    cells.get(id).push(b)
-   for(const [u,v] of b.p)reach=Math.max(reach,Math.abs(x-u),Math.abs(z-v))
+   const c=bounds.get(id)
+   for(const [u,v] of b.p){
+     reach=Math.max(reach,Math.abs(x-u),Math.abs(z-v))
+     c.left=Math.min(c.left,u);c.top=Math.min(c.top,v)
+     c.right=Math.max(c.right,u);c.bottom=Math.max(c.bottom,v)
+   }
  }
- return {cells,reach}
+ return {cells,reach,bounds}
 }
 export function blockStream(scene,buildings,build,zones,south=false){
- const {cells,reach}=indexBlocks(buildings)
+ const {cells,reach,bounds}=indexBlocks(buildings)
  const live=new Map()
  let lastX=Infinity,lastZ=Infinity,quality,queue=[],created=0,released=0
  const distance=(x,z,c)=>Math.hypot(Math.max(0,c.left-x,x-c.right),Math.max(0,c.top-z,z-c.bottom))
@@ -44,7 +53,9 @@ export function blockStream(scene,buildings,build,zones,south=false){
    })
    live.delete(c.id);released++
  }
- function schedule(x,z,r){
+ function schedule(x,z,r,speed,angle){
+   const lead=Math.max(-36,Math.min(72,speed*1.35))
+   const nextX=x+Math.sin(angle)*lead,nextZ=z-Math.cos(angle)*lead
    for(const c of live.values())if(distance(x,z,c)>r.keep)retire(c)
    queue=[]
    const span=r.load+reach
@@ -55,21 +66,22 @@ export function blockStream(scene,buildings,build,zones,south=false){
        const group=cells.get(id)||[]
        const c={id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
        if(!group.length&&(c.right<=-6210||c.left>(south?3060:1710)||c.bottom<=-4230||c.top>=(south?8100:5670)))continue
-       for(const b of group)for(const [u,v] of b.p){
-         c.left=Math.min(c.left,u);c.top=Math.min(c.top,v)
-         c.right=Math.max(c.right,u);c.bottom=Math.max(c.bottom,v)
-       }
+       if(group.length)Object.assign(c,bounds.get(id))
        c.d=distance(x,z,c)
-       if(c.d<=r.load)queue.push(c)
+       if(c.d<=r.load){
+         // Never let speculative work overtake the spawn foreground.
+         c.priority=c.d<=175?c.d:176+distance(nextX,nextZ,c)+c.d*.25
+         queue.push(c)
+       }
      }
    }
-   queue.sort((a,b)=>a.d-b.d)
+   queue.sort((a,b)=>a.priority-b.priority)
  }
- function update(x,z,high,time=0,inFlight=false,profile){
+ function update(x,z,high,time=0,inFlight=false,profile,speed=0,angle=0){
    const config=inFlight?airborne:ranges
    const r=profile??(high?config.high:config.eco)
    if(r!==quality||Math.hypot(x-lastX,z-lastZ)>24){
-     schedule(x,z,r)
+     schedule(x,z,r,speed,angle)
      lastX=x;lastZ=z;quality=r
    }
    // Spawn and fast travel need a complete foreground on the first frame.
@@ -108,8 +120,9 @@ export function blockStream(scene,buildings,build,zones,south=false){
          m.visible=flora==='all'||(flora==='near'?near:!near)
          continue
        }
+       if(!m.boundingSphere)m.computeBoundingSphere()
        const q=m.boundingSphere
-       m.visible=m.count>0&&Math.hypot(q.center.x-x,q.center.z-z)<q.radius+r.detail
+       m.visible=m.count>0&&(q.center.x-x)**2+(q.center.z-z)**2<(q.radius+r.detail)**2
      }
    }
  }

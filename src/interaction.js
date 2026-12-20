@@ -73,7 +73,18 @@ export function furniture(){
    }
    item.draw=draw
    if(item.hit)draw(item)
-   return ()=>{if(item.draw===draw)item.draw=null}
+   return ()=>{
+     if(item.draw!==draw)return
+     item.draw=null
+     if(!item.hit)forget(item)
+   }
+ }
+ function forget(item){
+   const k=key(item.x,item.z),cell=grid.get(k)
+   if(!cell)return
+   const i=cell.indexOf(item)
+   if(i>=0)cell.splice(i,1)
+   if(!cell.length)grid.delete(k)
  }
  function strike(o,car,a,speed,[length,width]=[2.27,.94]){
    const [f,d]=local(o.p,car,a)
@@ -150,6 +161,7 @@ export function furniture(){
  function reset(){
    for(const o of changed){
      o.hit=o.broken=false;o.p=[o.x,o.z];o.tilt=0;o.draw?.(o)
+     if(!o.draw)forget(o)
    }
    moving.clear();changed.clear();pieces.length=scraps.length=0
  }
