@@ -14,5 +14,12 @@
     "-2,-7": "sección",
     "-1,-7": "sección",
     "0,-7": "sin calzada"
+  },
+  "C7": {
+    "-4,-8": "sección",
+    "-3,-8": "sección",
+    "-2,-8": "sección",
+    "-1,-8": "sección",
+    "0,-8": "sin calzada"
   }
 }

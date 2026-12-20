@@ -1,0 +1,9 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-3,-8",24031178,"Carrer de Vicent Andrés Estellés",3075,izquierda,-522.44,-1317.70,-520.15,-1316.32,1.28,no,5.95,0.111
+"-3,-8",24031178,"Carrer de Vicent Andrés Estellés",2875,derecha,-502.89,-1348.85,-505.63,-1349.65,1.28,no,5.73,0.111
+"-3,-8",24031212,"Carrer de Ràdio Castelló",2704,derecha,-363.18,-1365.01,-363.26,-1363.46,1.24,no,3.41,0.111
+"-3,-8",24031413,"Carrer d'Ángel Sánchez Gozalbo",2621,derecha,-371.23,-1414.18,-371.08,-1415.93,1.24,no,3.58,0.111
+"-3,-8",24883526,"Carrer de Korinto",2976,derecha,-464.38,-1273.97,-463.77,-1275.95,1.28,no,4.74,0.111
+"-3,-8",24883526,"Carrer de Korinto",2978,derecha,-451.40,-1269.99,-450.79,-1271.99,2.80,sí,4.51,0.022
+"-3,-8",24883526,"Carrer de Korinto",2943,izquierda,-420.85,-1269.21,-421.47,-1267.20,3.21,sí,4.05,0.022
+"-3,-8",24883526,"Carrer de Korinto",2942,izquierda,-407.09,-1265.04,-407.71,-1263.01,3.21,sí,3.86,0.022

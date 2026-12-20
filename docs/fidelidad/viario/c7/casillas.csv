@@ -1,0 +1,6 @@
+casilla,m_con_seccion,vias_con_seccion,pasos,plazas,coches,vados,vias_rodadas_sin_seccion,m_sin_seccion,m_a_pie
+"-4,-8",338,9,1,13,2,0,0,0,746
+"-3,-8",841,11,0,54,32,8,0,0,87
+"-2,-8",628,10,3,9,6,0,0,0,97
+"-1,-8",277,3,0,26,16,0,0,0,181
+"0,-8",0,0,0,0,0,0,0,0,0
