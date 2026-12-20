@@ -1,3 +1,4 @@
+import {endurance} from './mobileSoak.js'
 import {qualityController,stages} from './mobileQuality.js'
 import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
@@ -46,9 +47,12 @@ const diagnosticParams=new URLSearchParams(location.search)
 let lost=false,ready=false,resizeTimer,restorePending=false
 const clock=frameLoop(loop)
 const compare=diagnosticParams.get('ensayo')==='comparar'
-const diagnostic=compare||diagnosticParams.has('diagnostico')?diagnostics($('view')):null
+const soak=diagnosticParams.get('ensayo')
+const testing=['breve','30','60'].includes(soak)
+let run
+const diagnostic=testing||compare||diagnosticParams.has('diagnostico')?diagnostics($('view')):null
 const compareFrame=compare?comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
-const coarse=compare||matchMedia('(pointer:coarse)').matches
+const coarse=testing||compare||matchMedia('(pointer:coarse)').matches
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 const controller=qualityController(coarse)
 let policy='manual'
@@ -689,7 +693,9 @@ function savePhoto(blob){
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 function loop(ms){
+ const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
+ if(lost)return
  const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
  view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
@@ -699,7 +705,7 @@ function loop(ms){
    // Capture the rendered frame synchronously, before WebGL clears it.
    pictures.finish()
  }else if(!paused){
-   const input=touch.input(keys,s.foot&&!s.flight)
+   const input=testInput??touch.input(keys,s.foot&&!s.flight)
    if(input.lookX||input.lookY){
      if(s.room)s.room.show=false
      if(!s.foot||s.flight||s.tour)orbit+=(input.lookX||0)*dt
@@ -737,7 +743,7 @@ function loop(ms){
  if(active)savePoint?.write(s,cam)
 }
 function suspendGame(){
- clock.stop();clearTimeout(resizeTimer)
+ clock.stop();run?.suspend();clearTimeout(resizeTimer)
  keys={};touch?.clear();pictures?.clear()
  sound?.ctx.suspend().catch(()=>{})
  if(ready)savePoint?.write(s,cam,true)
@@ -903,6 +909,13 @@ async function boot(){
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
+ if(testing&&view){
+   const url=new URL(location.href)
+   url.searchParams.delete('ensayo');url.searchParams.set('diagnostico','1')
+   try{history.replaceState(null,'',url)}catch{}
+   run=endurance({minutes:Number(soak)||0,s,view,diag:diagnostic,profile:profileName,
+     quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
+ }
  ready=true
  if(!lost&&!document.hidden){
    if(restorePending)wakeGame()
