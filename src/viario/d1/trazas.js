@@ -39,3 +39,35 @@ export function traza(id,p){
  if(id===carles)linea.splice(-1,0,move(linea.at(-1),-.636,-.92))
  return linea
 }
+
+// El suelo une los cortes transversales de r.at(), oblicuos en los
+// vértices. Sobre la acera, la proyección perpendicular al eje adelanta
+// los vados y puede caer en el hueco de dos tangentes. Invertimos el
+// mismo trapecio a distancia d. El GPS sigue proyectando sobre el eje.
+export function proyeccionAcera(r){
+ const tramos=[]
+ for(let i=1;i<r.stations.length;i++){
+   const a=r.stations[i-1],b=r.stations[i],l=b-a
+   const [x,z]=r.p[i-1],u=(r.p[i][0]-x)/l,w=(r.p[i][1]-z)/l
+   // Adelanto longitudinal por metro de desplazamiento lateral.
+   const avance=s=>{
+     const [px,pz]=r.at(s),[qx,qz]=r.at(s,1)
+     return (qx-px)*u+(qz-pz)*w
+   }
+   const inicio=avance(a)
+   tramos.push({x,z,u,w,a,l,inicio,delta:avance(b)-inicio})
+ }
+ return (x,z)=>{
+   let hit
+   for(const t of tramos){
+     const u=x-t.x,v=z-t.z,d=v*t.u-u*t.w
+     if(hit&&Math.abs(d)>=hit.d)continue
+     const longitud=t.l+d*t.delta
+     if(longitud<=0)continue
+     const f=(u*t.u+v*t.w-d*t.inicio)/longitud
+     if(f>=-1e-8&&f<=1+1e-8)
+       hit={s:t.a+Math.max(0,Math.min(f,1))*t.l,d:Math.abs(d),offset:d}
+   }
+   return hit
+ }
+}

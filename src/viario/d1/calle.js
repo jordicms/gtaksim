@@ -3,7 +3,7 @@ import {pisoSenda} from '../viaVerde.js'
 import {giros,motorSur} from './giros.js'
 import {liberaCalzada} from './bodega.js'
 import {peral,galileo,puente,via,bodolz,jutge,gual,
- castello,camp,carles,puerto,querol,estadi,lateral} from './trazas.js'
+ castello,camp,carles,puerto,querol,estadi,lateral,proyeccionAcera} from './trazas.js'
 
 // Detenciones medidas por la posición del rótulo y el borde de la
 // calzada transversal. La distancia de espera incluye el morro.
@@ -16,6 +16,7 @@ export function configura(plan,map){
  plan.volumes=liberaCalzada
  for(const r of runs.values()){
    r.lit=true
+   if(r.p.length>2&&(r.left||r.right))r.walkProjection=proyeccionAcera(r)
    if(!r.left||!r.right)r.walkSide=r.left?-1:r.right?1:0
    r.tiles={color:'#c6c1b6'}
  }

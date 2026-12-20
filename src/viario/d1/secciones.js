@@ -187,7 +187,6 @@ export function bocas(runs,map,borde,fondo){
  }
  // La vuelta del final de Carles no es una intersección.
  const fin=runs.get(carles),vuelta=runs.get(puerto)
- fin.bend=vuelta.bend=true
  fin.joinsEnd=vuelta.joinsStart=true
  fin.openings=fin.openings.filter(o=>o.lo<.01)
  vuelta.openings=vuelta.openings.filter(o=>o.lo>.01)

@@ -589,6 +589,24 @@ test('D1 · al acabar Bodolz ambos sentidos giran a Gual, el enlace entre ellos 
  assert.ok(salidas([-1025.2,460]).includes(24020083))
 })
 
+test('D1 · los dos bordes y el centro de la loseta apoyan al girar y junto a cada rebaje',()=>{
+ let muestras=0
+ for(const r of d1.runs.values())for(const k of [-1,1]){
+   const n=Math.ceil(r.length/.1)
+   for(let j=0;j<=n;j++){
+     const t=r.length*(j/n),e=edge(r,t,k),b=outer(r,t,k)
+     if(b-e<.65||opening(r,t,k))continue
+     for(const d of [e+.32,(e+b)/2,b-.32]){
+       const p=r.at(t,k*d)
+       // En el solape con otra acera prevalece la superficie más alta.
+       assert.ok(d1.pavement(...p)>=rise(r,t,k)-.001,'Desnivel en '+r.id+' '+p)
+       muestras++
+     }
+   }
+ }
+ assert.ok(muestras>97000)
+})
+
 test('D1 · los perfiles de acera llegan al juego también al sur de la división de la playa',()=>{
  let muestras=0
  for(const r of d1.runs.values())for(const k of [-1,1])for(let i=0;i<r.length;i+=.25){
