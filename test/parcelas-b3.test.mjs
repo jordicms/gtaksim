@@ -51,6 +51,24 @@ test('B3 · firmas, geometría lejana, cercana y cierres con el mismo trazado qu
    }
  }
 })
+test('B3 · los huecos de las terrazas superiores se sitúan en su planta',()=>{
+ const seen=new Set()
+ for(const [id,i,,source,spec]of surveyedFaces){
+   if(!/^3[1-4]/.test(source))continue
+   for(const box of spec.loggias||[]){
+     if(box.from===0||!box.slots?.length)continue
+     const {levels,h}=block(id)
+     const base=(box.from??1)*h/levels
+     for(const [,,y,height]of box.slots){
+       const sill=box.relative?base+y:y
+       assert.ok(sill>=base&&sill+height<=base+h/levels,id+'/'+i+' '+source)
+     }
+     seen.add(id)
+   }
+ }
+ for(const id of [22423,22429,22441,22541,22543])assert.ok(seen.has(id))
+})
+
 test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
  const once=new Set()
  for(const [kind,id,j,signature,start,end,view]of cortesB3){

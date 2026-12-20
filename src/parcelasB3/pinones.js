@@ -22,14 +22,14 @@ function bay(tone,c,open=false){
  const lower={from:0,to:0,t:.635,w:5.401,d:2.705,wall:0,walkIn:true,guard:0,soffit:.222,
    inside:tone,lining:tone,posts:[[.334,.228,.106],[.678,.228,.106]],
    slots:[[.342,2.331,.072,2.543,'galeria','#5e696e'],[.811,1.218,.124,2.499,'galeria','#879797']]}
- const high={from:1,to:1,t:.635,w:5.401,d:2.611,wall:.125,guard:.868,kind:open?'balaustre':'madera',rail:c,
+ const high={from:1,to:1,relative:true,t:.635,w:5.401,d:2.611,wall:.125,guard:.868,kind:open?'balaustre':'madera',rail:c,
    soffit:.186,inside:tone,lining:tone,posts:[[.334,.182,.113],[.678,.182,.113]],
    slots:[[.304,2.077,.104,2.138,'media',ivory],[.745,1.657,.124,2.161,'galeria','#87867d']]}
  return {...blank(tone),trim:c,loggias:[lower,high],ledges:[canopy(.5,8.843,.682,2.787),[.5,8.839,4.876,.143,.439,c]]}
 }
 const west=pair(pale,[-611.3,-195.1],8.466),rose=pair(pink,[-587.4,-193.8],8.467)
 const vine=pair(ivory,[-564.2,-192.5],8.396),east=pair(ochre,[-543.7,-192.3],8.74)
-const deck=(c)=>({from:1,to:1,t:.5,w:2.721,d:1.955,guard:.923,soffit:.149,kind:c===tree?'madera':'balaustre',rail:c,
+const deck=(c)=>({from:1,to:1,relative:true,t:.5,w:2.721,d:1.955,guard:.923,soffit:.149,kind:c===tree?'madera':'balaustre',rail:c,
   slots:[[.472,1.528,.116,2.056,'galeria','#848887']]})
 const porch={from:0,to:0,t:.5,w:2.721,d:2.335,wall:0,walkIn:true,guard:0,soffit:.233,
   lining:'#f9e3cb',inside:'#bba899',slots:[[.51,1.734,.081,2.478,'galeria','#646d63']]}

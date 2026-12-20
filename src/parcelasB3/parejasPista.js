@@ -23,7 +23,7 @@ const shade=(w,y=2.935)=>[.5,w,y,.163,.527,chalk]
 const stack=u=>[u,2.32,1.994,.63,ivory,'huecos']
 const slit=(t,w=.822)=>pane(t,w,'vidrio',1.375,2.114,'#839495')
 const guard=(w,d,c=ivory)=>[.5,w,d,'baranda',c]
-const gallery=(w,d,h=1)=>({from:h,to:h,t:.5,w,d,guard:h?.916:0,wall:h?.139:0,walkIn:h===0,kind:'baranda',
+const gallery=(w,d,h=1)=>({from:h,to:h,relative:true,t:.5,w,d,guard:h?.916:0,wall:h?.139:0,walkIn:h===0,kind:'baranda',
   rail:chalk,soffit:.186,lining:ivory,inside:'#c7b59d',
   slots:[[.493,w-.325,.166,2.338,'galeria','#a9b5b4']]})
 export const parejasPista=[
