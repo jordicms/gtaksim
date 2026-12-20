@@ -263,3 +263,23 @@ test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agot
  await pending
  assert.equal(finished,true)
 })
+
+test('Un reinicio que no sale del punto inicial conserva el último paseo útil',()=>{
+ const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+ const saved={at:Date.now(),cam:0,car:[123,4],angle:0,parkAngle:0,time:340}
+ let writes=0
+ try{
+   Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+     getItem:()=>JSON.stringify(saved),setItem:()=>writes++}})
+   const slot=checkpoint(),s={car:[0,0],photos:{},vehicle:{id:'gt'},net:{snap(){throw Error('sin acceso')}}}
+   slot.write(s,0);slot.write(s,0,true)
+   assert.equal(writes,0)
+   assert.equal(slot.recover(s),undefined)
+   s.car[0]+=10
+   slot.write(s,0);slot.write(s,0,true)
+   assert.equal(writes,1)
+ }finally{
+   if(old)Object.defineProperty(globalThis,'localStorage',old)
+   else delete globalThis.localStorage
+ }
+})

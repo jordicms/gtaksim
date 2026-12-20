@@ -5,11 +5,18 @@ export function validCheckpoint(p,now){
    now>=p.at&&now-p.at<86400000&&Number.isInteger(p.cam)&&p.cam>=0&&p.cam<=3
 }
 export function checkpoint(){
- let saved,last=0
+ let saved,last=0,origin,accepted=false
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  function write(s,cam,force=false){
    const now=Date.now()
-   if(!s||(!force&&now-last<15000))return
+   if(!s||(!force&&now-last<15000)||force&&now-last<1000)return
+   // A crash loop at spawn must not replace the only usable checkpoint.
+   if(!accepted&&validCheckpoint(saved,now)){
+     const [x,z]=s.foot||s.car
+     origin??=[x,z]
+     if(Math.hypot(x-origin[0],z-origin[1])<2)return
+     accepted=true
+   }
    last=now
    if(s.job>=0||s.race||s.lab||s.room||s.flight||s.tour||s.borrowed||s.underpass||s.dialog||s.photos.lens)return
    const data={at:now,car:s.car,foot:s.foot,angle:s.angle,parkAngle:s.parkAngle,time:s.time,cam,vehicle:s.vehicle.id}
@@ -17,13 +24,15 @@ export function checkpoint(){
  }
  function recover(s){
    if(!validCheckpoint(saved,Date.now()))return
-   const pt=s.net.snap(saved.car,true,true)
+   let pt
+   try{pt=s.net.snap(saved.car,true,true)}catch{return}
    if(!pt?.e||pt.d>150)return
    s.free();s.travel(pt)
    if(s.safe(saved.car,1.05))s.car=saved.car.slice()
+   s.parkAngle=saved.parkAngle
    if(saved.foot&&s.walkable(saved.foot))s.foot=saved.foot.slice()
    s.angle=s.foot||!saved.foot?saved.angle:saved.parkAngle
-   s.parkAngle=saved.parkAngle;s.time=saved.time
+   s.time=saved.time;accepted=true;last=0
    s.near=s.net.snap(s.player())
    s.tick(.01)
    return saved.cam
