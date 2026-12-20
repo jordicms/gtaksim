@@ -348,9 +348,9 @@
   [
    "Alta",
    "despues",
-   388,
-   1291701,
-   149.14,
+   389,
+   1354306,
+   152.99,
    16.7,
    16.8,
    37
@@ -369,10 +369,10 @@
    "Eco",
    "despues",
    203,
-   803921,
-   137.53,
+   837328,
+   141.31,
    16.7,
-   16.7,
+   16.8,
    37
   ]
  ],
@@ -390,8 +390,8 @@
   {
    "cpu": "Apple M4",
    "chrome": "159.0.8154.108",
-   "date": "2026-12-20T11:50:52.579Z",
-   "sha256": "066a5993ab054174b008c37688a43d6b9c428126a6eea879be3eb6f329dd4569",
+   "date": "2026-12-20T15:25:08.082Z",
+   "sha256": "13ce60c6966c6d855c18ecab234b0e5a497ba14fdf571eca4f0725fd50f85b21",
    "render": [
     "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
     "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"

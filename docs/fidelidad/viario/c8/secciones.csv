@@ -1,11 +1,11 @@
 via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
-24031273,"Carrer de Dinamarca",sí,54,2.85,4.4,0.73–2.66,1.01,b1,C7,"izq 4–44 m · 1.93 m · sin pintar",0,1,0,5,4
+24031273,"Carrer de Dinamarca",sí,54,2.85,4.4,0.73–2.66,1.01,b1,C7,"izq 4–44 m · 1.93 m · sin pintar",0,1,0,4,3
 24031274,"Carrer de Suècia",sí,29,2.96,4.4,1.52–2.55,0.98,b1,C7,"",0,1,0,0,0
-24031275,"Carrer de l'Alger",sí,162,3.02,4.4,0.81–2.70,0.79–2.68,b1,—,"izq 7–34 m · 1.89 m · sin pintar; izq 47–77 m · 1.89 m · sin pintar; der 91–154 m · 1.89 m · sin pintar",0,6,0,19,12
+24031275,"Carrer de l'Alger",sí,162,3.02,4.4,0.81–2.70,0.79–2.68,b1,—,"izq 7–34 m · 1.89 m · sin pintar; izq 47–77 m · 1.89 m · sin pintar; der 91–154 m · 1.89 m · sin pintar",0,6,0,17,10
 24031304,"Avinguda de Juan Carlos I",no,101,5.64,4.4,1.63–3.70,0,b1-eje,—,"izq 5–76 m · 2.07 m; izq 76–86 m · 2.07 m · sin plazas nuevas",0,0,0,12,7
 24031305,"Carrer de Vistabella",sí,15,3.16,4.4,1.09,2.54,b1,C7,"",0,2,0,0,0
 71810113,"Carrer de Manuel Sanchis Guarner",no,283,5.64,6.6,1.67–3.65,1.30–3.29,b1,—,"izq 28–158 m · 1.98 m; der 38–158 m · 1.98 m; izq 189–258 m · 1.98 m; der 187–254 m · 1.98 m; der 254–261 m · 1.99 m · sin plazas nuevas",3,6,15,46,26
 71810130,"Carrer d'Holanda",sí,79,2.91,4.4,0.68–2.59,0.98,b1,C7,"izq 4–67 m · 1.91 m · sin pintar",0,2,0,10,5
 525637952,"Benicàssim",no,52,2.62,4.4,0,0,b1-adoquin,—,"",0,0,0,0,0
 586081310,"Carrer de Vistabella",no,48,3.95,4.4,1.56,0.81–1.55,b1,—,"",1,4,0,0,0
-866472330,"Avinguda de Barcelona",no,219,6.55,6.6,2.54–3.35,2.92–3.19,b1-eje,C6+C7,"",0,2,0,0,0
+866472330,"Avinguda de Barcelona",no,219,6.55,6.6,2.54–3.35,2.92–3.19,b1-eje,C6+C7+C9,"",0,2,0,0,0

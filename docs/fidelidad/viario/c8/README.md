@@ -2,15 +2,15 @@
 
 [Comparar en el juego](comparar.html) · [Fotos de calle y encuadres](calle.md) · [Recorridos](recorridos.md) · [Cómo leer las mediciones](../metodo.md) · [Mapa de las 167 casillas](../../alcance.png)
 
-La referencia anterior corresponde a `8f9a39f`, con C7 y sus ajustes de paso peatonal. Para los encuadres ampliados se reconstruyó `425f7a9` y se verificó la misma huella SHA-256 de la compilación. Hay 10 ejes con sección propia en C8, unos 1051 m dentro de la selección, 4 pasos, 92 plazas estimadas con 54 coches y 102 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
+La referencia anterior corresponde a `8f9a39f`, con C7 y sus ajustes de paso peatonal. Para los encuadres ampliados se reconstruyó `425f7a9` y se verificó la misma huella SHA-256 de la compilación. Hay 10 ejes con sección propia en C8, unos 1051 m dentro de la selección, 4 pasos, 89 plazas estimadas con 51 coches y 102 elementos colocados. [Secciones](secciones.csv) y [posiciones](mobiliario.csv).
 
 ## Casillas
 
 | Casilla | Alcance | Eje (m) | Pasos | Plazas | Coches | Accesos | Sin sección (m) | Red a pie (m) | Vistas del juego |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | `-4,-9` | sin calzada | 0 | 0 | 0 | 0 | 0 | 0 | 882 | huerta-poniente, margen, monte, via-sur |
-| `-3,-9` | sección | 513 | 1 | 59 | 37 | 9 | 0 | 480 | via-verde, cruce-via, paralelo, via-norte, juan-carlos, juan-curva, fondo-norte, holanda, holanda-alger, pasaje, dinamarca, suecia, alger, alger-curva, alger-final, guarner, guarner-sur, cuneta |
-| `-2,-9` | sección | 336 | 3 | 33 | 17 | 6 | 0 | 124 | vistabella, tapia-sur, tapia-norte, entrada, guarner-medio, guarner-vistabella, guarner-barcelona, paso-av, guarner-avenida, servicio |
+| `-3,-9` | sección | 513 | 1 | 57 | 35 | 9 | 0 | 480 | via-verde, cruce-via, paralelo, via-norte, juan-carlos, juan-curva, fondo-norte, holanda, holanda-alger, pasaje, dinamarca, suecia, alger, alger-curva, alger-final, guarner, guarner-sur, cuneta |
+| `-2,-9` | sección | 336 | 3 | 32 | 16 | 6 | 0 | 124 | vistabella, tapia-sur, tapia-norte, entrada, guarner-medio, guarner-vistabella, guarner-barcelona, paso-av, guarner-avenida, servicio |
 | `-1,-9` | sección | 202 | 0 | 0 | 0 | 0 | 0 | 687 | av-villas, avenida-norte, av-voramar, callejon, paso-estrecho, pilar-coloma, al-mar, palmeras, acceso-voramar, murete, mirador, bajada, villa-elisa, pasarela-norte, pasarela-sur, bancos |
 | `0,-9` | sin calzada | 0 | 0 | 0 | 0 | 0 | 0 | 0 | arena |
 
@@ -49,10 +49,14 @@ Superadas 85 pruebas de continuidad, Voramar, C4, Pinarlandia, centro y Villas. 
 | Perfil | Fase | Vistas | Llamadas | Triángulos | Geometría (MiB) | Mediana (ms) | P95 (ms) | Libres a pie |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Alta | antes | 50 | 297 | 1072562.5 | 146.88 | 16.7 | 16.7 | 50 |
-| Alta | después | 50 | 300.5 | 1184781 | 148.08 | 16.7 | 16.8 | 50 |
+| Alta | después | 50 | 306.5 | 1199076 | 149.43 | 16.7 | 16.75 | 50 |
 | Eco | antes | 50 | 141.5 | 707387.5 | 137.19 | 16.7 | 16.7 | 50 |
-| Eco | después | 50 | 147 | 745778.5 | 138.4 | 16.7 | 16.7 | 50 |
+| Eco | después | 50 | 149.5 | 746951.5 | 139.6 | 16.7 | 16.7 | 50 |
 
 Medianas entre vistas, incluida la de sus percentiles 95. Muestras breves con cámara fija a 1280 × 720 en Alta y 844 × 390 en Eco táctil. La carga del equipo varió entre tomas. [Mediciones](mediciones.csv) · [Matrices, hora, proyección y fotogramas](lecturas.json) · [Cámaras](camaras.json).
 
 Las cinco pruebas específicas de `test/viario-voramar.test.mjs` contrastan el cierre de Vistabella y sus alternativas, la curva y el desnivel transversal, el STOP y los rebajes, las trayectorias por Holanda y la separación entre pasaje, escalera y madera. En `test/villas.test.mjs` se comprueban por separado las 101 palmeras anteriores del recorrido y las cinco nuevas con sus posiciones.
+
+## Revisión conjunta al cerrar C
+
+En l’Alger y Dinamarca se dejan libres las llegadas a los tres viajes de las fachadas. Los puntos fijos `−354,64, −1455,59`, `−386, −1458,55` y `−472,233, −1449,839` quedaban bajo coches. Las reservas son una medida de compatibilidad con los viajes, sin pintura inventada en el suelo. Se conservan las cámaras y las vistas de partida. Las capturas posteriores y el inventario se han vuelto a obtener con C9 activo. Los recorridos corresponden al ensayo del sublote.

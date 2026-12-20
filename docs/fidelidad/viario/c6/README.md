@@ -49,10 +49,14 @@ La primera observación detectó un roce con el primer coche aparcado de la curv
 | Perfil | Fase | Vistas | Llamadas | Triángulos | Geometría (MiB) | Mediana (ms) | P95 (ms) | Libres a pie |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Alta | antes | 37 | 376 | 1124814 | 147.17 | 16.7 | 16.8 | 37 |
-| Alta | después | 37 | 388 | 1291701 | 149.14 | 16.7 | 16.8 | 37 |
+| Alta | después | 37 | 389 | 1354306 | 152.99 | 16.7 | 16.8 | 37 |
 | Eco | antes | 37 | 200 | 732534 | 135.56 | 16.7 | 16.8 | 37 |
-| Eco | después | 37 | 203 | 803921 | 137.53 | 16.7 | 16.7 | 37 |
+| Eco | después | 37 | 203 | 837328 | 141.31 | 16.7 | 16.8 | 37 |
 
 Medianas entre vistas, incluida la de sus percentiles 95. Muestras breves con cámara fija a 1280 × 720 en Alta y 844 × 390 en Eco táctil. La carga del equipo varió entre tomas. [Mediciones](mediciones.csv) · [Matrices, hora, proyección y fotogramas](lecturas.json) · [Cámaras](camaras.json).
 
 Las decisiones que afectan a otros sistemas se acotan al viario declarado por lote. En la simulación se consulta el sentido de los coches que ocupan el ramal estrecho antes de crear otro en sentido opuesto o de tomar la salida desde un cruce. Las calles conservan sus enlaces de ida y vuelta. Las comprobaciones específicas de `test/viario-voramar.test.mjs` se suman a las de continuidad entre casillas.
+
+## Revisión conjunta al cerrar C
+
+En Conde Bau se ha movido la última farola al otro lado del extremo del frente 3361, en X −138,37, Z −1245,81 m. Su posición es estimada. Así se conservan los 0,914 m de separación del itinerario frontal y el barrido de 0,428 m de radio de la prueba de parcelas. Se conservan las cámaras y las vistas de partida. Las capturas posteriores y el inventario se han vuelto a obtener con C9 activo. Los recorridos corresponden al ensayo del sublote.
