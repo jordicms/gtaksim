@@ -124,13 +124,20 @@ import {caminos} from './caminos.js'
 
 import {aldabas} from './aldabas.js'
 
+import {aulas} from '../parcelasB3/aulas.js'
+import {tirantB3} from '../parcelasB3/tirant.js'
+import {casasSalmon} from '../parcelasB3/salmon.js'
+import {ediculo} from '../parcelasB3/ediculo.js'
+import {pinones} from '../parcelasB3/pinones.js'
+import {terramar} from '../parcelasB3/terramar.js'
+import {alacant} from '../parcelasB3/alacant.js'
 import {clot} from '../parcelasB3/clot.js'
 import {bayerB3} from '../parcelasB3/bayer.js'
 import {tamarindo} from './tamarindo.js'
 
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...clot,...bayerB3,...casco,...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...alacant,...terramar,...pinones,...ediculo,...casasSalmon,...tirantB3,...aulas,...clot,...bayerB3,...casco,...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }

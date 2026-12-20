@@ -19,3 +19,4 @@ Las fotos de Catastro no traen la fecha de toma. En Street View se indica el mes
 ## B3 · Estación y ensanche
 
 - [B3.1 · −5,−2 · Plaça de l’Estació, Pérez Bayer y El Clot](b31.md) · [Fuentes](fuentes-31.md) · [Comparar](comparar.html#31-piscina)
+- [B3.2 · −4,−2 · Borriana, Asín Osés y Martí](b32.md) · [Fuentes](fuentes-32.md) · [Comparar](comparar.html#32-esc)

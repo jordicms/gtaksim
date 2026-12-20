@@ -66,7 +66,11 @@ export function frontGardens(map,obstacles=[],families=plans){
        // Las entradas medidas sustituyen al portón deducido. El viario
        // rebaja el bordillo delante de las de coche, como en las demás.
        const row=lots.rows.find(t=>t.yard===index&&t.plot===parcel)
-       for(const e of row?.entries||[])measured.push({index,parcel,road,measured:row.id,gate:e.u,width:e.w,point:u=>row.point(u)})
+       // B3 conserva el catálogo de rebajes integrado. La verja y el
+       // paso real se corrigen dentro de la finca. Las discrepancias
+       // con la acera se anotan aparte para la revisión de viario.
+       if(row?.keepKerb)measured.push({index,parcel,road,measured:row.id,gate:g*.01,width:span*.01,point})
+       else for(const e of row?.entries||[])measured.push({index,parcel,road,measured:row.id,gate:e.u,width:e.w,point:u=>row.point(u)})
        continue
      }
      const fence=rect(0,.15,w,.30),plot=rect(0,0,w,depth)

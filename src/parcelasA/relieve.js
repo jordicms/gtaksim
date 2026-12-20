@@ -1,3 +1,5 @@
+import {curvedTerrace,archMould} from '../parcelasB3/miradores.js'
+import {classroom} from '../parcelasB3/aulas.js'
 import {sunScreens} from '../parcelasB3/celosias.js'
 import {unfinished} from '../parcelasB3/obra.js'
 import {openGallery} from './terrazasAbiertas.js'
@@ -140,6 +142,8 @@ export function elevationWall(walls,tiles,block,i,f){
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ if(f.curvedTerrace)return curvedTerrace(paint,block,f.curvedTerrace,tone,tiles)
+ if(f.classroom)return classroom(paint,a,low,f.classroom,far)
  if(f.unfinished)return unfinished(paint,a,low,far)
  if(f.galleryProfile)return openGallery(paint,block,i,f.galleryProfile,tiles)
  if(f.drum)return drum(paint,block,tiles,f.drum)
@@ -386,6 +390,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.skirt||f.cheek||f.flowers||f.vane)solana(paint,a,f,tiles)
  if(f.panels||f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
  if(f.lozenges)lozenges(paint,a,f,far)
+ if(f.archMould)archMould(paint,a,f.archMould,far)
  if(f.frontons||f.ridge||f.pitch||f.hip||f.lean||f.flues||f.solar||f.tribune)roofline(paint,a,f,tiles)
  if(f.cartouche){
    const z=.159,y=height+.636,r=.392

@@ -22,7 +22,7 @@ const zone=key=>rows.filter(r=>r.source.startsWith(key))
 test('B3 · firmas, geometría lejana, cercana y cierres con el mismo trazado que las colisiones',()=>{
  const ids=new Set()
  for(const [id,i,stamp,source,spec]of surveyedFaces){
-   if(!/^3[1-4][a-z]/.test(source))continue
+   if(!/^3[1-4][a-z]/.test(source)&&!['F6221','F6226'].includes(source))continue
    assert.equal(edge(id,i).source,source,id+'/'+i)
    assert.ok(matches(buildings[id],i,stamp,spec))
    if(spec.domestic||spec.envelope?.domestic)
@@ -110,4 +110,63 @@ test('Borriana · entrada entre las piscinas y el solar libre en toda su longitu
  }
  assert.ok(lineSafe(s,[-816.3,-349.5],[-813.4,-330.7]))
  assert.ok(lineSafe(s,[-804,-306.5],[-759.4,-303.76]))
+})
+
+test('B3.2 · los portillos se alcanzan a pie y las rampas empiezan dentro de la finca',()=>{
+ const fronts32=zone('32')
+ assert.equal(checkDoors(fronts32),63)
+ let drives=0,wells=0
+ for(const r of fronts32)for(const e of r.entries||[]){
+   if(e.w<=2.65)continue
+   drives++
+   assert.ok(s.safe(r.point(e.u,-1.36),1.126),r.id)
+   assert.ok(!s.safe(r.point(e.u,e.recess??0),1.126),r.id)
+   if(e.basement){
+     wells++
+     const a=lots.ramps.find(g=>g.lot===r.id&&g.u===e.u)
+     assert.ok(a.start>0&&a.depth>a.start)
+     assert.ok(!s.walkable(r.point(e.u,1.228)),r.id)
+   }
+ }
+ assert.equal(drives,36)
+ assert.equal(wells,11)
+})
+test('Martí · dos pasos abiertos, el portón del 17 y la puerta junto a los armarios',()=>{
+ for(const [a,b] of [[[-600.871,-205.82],[-601.744,-185.45]],[[-576.66,-204.784],[-577.391,-186.84]]]){
+   assert.ok(lineSafe(s,a,b))
+   for(let j=0;j<=100;j++){
+     const p=a.map((v,k)=>v+(b[k]-v)*j/100)
+     assert.ok(s.safe(p,1.126),p.join())
+   }
+ }
+ assert.ok(!s.walkable([-554.42,-200.03]))
+ assert.equal(row('marti-paso2-seto').yard,22427)
+ const gate=row('marti-17')
+ assert.ok(gate.entries[1].recess>1.3)
+ assert.ok(lineSafe(s,gate.point(43.945,-1.567),gate.point(43.945,.84)))
+ assert.equal(block(22413).levels,2)
+ assert.equal(edge(22414,11).source,'4eb')
+ assert.equal(edge(22414,7).source,'32at')
+ assert.deepEqual(row('marti-empalme').b,lots.rows.find(r=>r.id==='tirant-calado').a)
+})
+test('Doloretes · vestíbulo, cerco del patio y testero hacia Lleida',()=>{
+ assert.ok(lineSafe(s,[-685.868,-269.81],[-685.768,-272.957]))
+ assert.ok(!s.walkable([-685.78,-273.761]))
+ assert.ok(!s.walkable(row('aula-patio').point(6,.115)))
+ assert.ok(block(22548).h<4.4&&block(22545).h>6.8)
+ assert.equal(edge(22548,26).classroom,'north')
+ assert.equal(edge(22548,68).classroom,'south')
+ assert.equal(edge(22548,45).patches.length,1)
+ assert.equal(edge(22548,45).ground.length,0)
+})
+test('Terramar, Lleida y Alacant · esquinas permeables solo por la calle, sin tapar la calzada',()=>{
+ assert.ok(lineSafe(s,[-703.526,-356.97],[-700.05,-311.828]))
+ assert.ok(lineSafe(s,[-697.542,-303.946],[-696.838,-316.221]))
+ assert.ok(lineSafe(s,[-651.481,-339.848],[-648.855,-308.931]))
+ assert.ok(lineSafe(s,[-646.948,-339.829],[-644.767,-309.261]))
+ assert.ok(row('terramar-calado').doubleLoops)
+ assert.ok(edge(22181,8).paves.length===5&&edge(22181,9).paves.length===5)
+ assert.ok(edge(22275,0).curvedTerrace)
+ assert.equal(edge(22217,1).upper.length,0)
+ assert.equal(edge(22217,22).upper.length,0)
 })

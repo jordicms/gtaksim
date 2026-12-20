@@ -8,6 +8,8 @@ import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
 import {gardenStructures} from './cenador.js'
 import {segmental,pierLamp,hardware,louvres} from './portones.js'
+import {doubleLoops} from '../parcelasB3/terramarSetos.js'
+import {gardenTree} from '../parcelasB3/copa.js'
 import {vine,cornerBoard} from '../parcelasB3/parra.js'
 import {planting} from './plantas.js'
 import {ironwork,tiledHead} from './hierro.js'
@@ -112,7 +114,8 @@ export function boundary(row,kit){
      if(top){
        const [h,pattern,c=steel,unit=1.723]=top
        const n=Math.max(1,Math.round((r-l)/unit))
-       plane(c,pattern,l,r,y,y+h,thickness*.46,rise,n)
+       if(row.doubleLoops)doubleLoops(row,painter,l,r)
+       else plane(c,pattern,l,r,y,y+h,thickness*.46,rise,n)
        if(row.mesh){
          const [name,fill,lo,hi,meshWidth]=row.mesh
          const wires=meshWidth?Math.max(1,Math.round((r-l)/meshWidth)):n
@@ -345,9 +348,11 @@ export function boundary(row,kit){
      }
    }
  }
+ for(const [u,d,h,w=1] of row.fronds||[])gardenTree(kit,...point(u,d),h,w,true)
  for(const [u,d,h,kind,s=1] of row.trees||[]){
    const [x,z]=point(u,d),y=height(x,z)-.262
-   forest.add(x,y,z,h,kind,s)
+   if(kind==='copa')gardenTree(kit,x,z,h,s,false)
+   else forest.add(x,y,z,h,kind,s)
  }
  for(const [l,r,d,h,width=.77] of row.hedges||[]){
    const n=Math.max(1,Math.ceil((r-l)/(width*.815)))
