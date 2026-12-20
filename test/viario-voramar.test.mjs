@@ -6,6 +6,8 @@ import {fleet} from '../src/vehicles.js'
 import {bends} from '../src/guidance.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
+import {villasPlan} from '../src/villas.js'
+import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {edge,rise,outer} from '../src/viario/curbs.js'
 import {signalDistance,committedExit,laneAvailable,runningLane,phase,canCross,laneGuide} from '../src/viario/traffic.js'
 import {siguientes} from '../src/viario/continuacion.js'
@@ -381,7 +383,72 @@ test('C8 · el pasaje entre jardines y las dos pasarelas quedan separados de la 
  assert.ok(l.pavement(...l.at(-1451,12.87))>.03)
  assert.ok(game.walkable(l.at(-1451,12.87),.39))
  assert.equal(l.pavement(...l.at(-1451,14.54)),0)
- assert.equal(l.walls.filter(t=>t.kind!=='sea').length,355)
+ // Sólo C8, con la partición de jardín anterior a la rectificación del lado de mar.
+ const jardin=l.walls.filter(t=>t.kind!=='sea'&&v.c8.inside(t.p[0],t.p[1]))
+ assert.deepEqual(extremos(jardin),tramosJardin([[-1620.3,1],[-1585.8,4],[-1561.65,18],[-1489.2,14]]))
+ for(const t of jardin)assert.ok(game.blocked(...t.p.slice(0,2),.012))
+})
+
+function extremos(walls){
+ return walls.map(({p,l})=>{
+   const dz=l*Math.cos(p[2])/2
+   return [p[1]-dz,p[1]+dz].map(z=>+z.toFixed(5))
+ })
+}
+function tramosJardin(series){
+ return series.flatMap(([z,n])=>Array.from({length:n},(_,i)=>
+   [z+3.45*i,z+3.45*(i+1)].map(t=>+t.toFixed(5))))
+}
+
+test('Artola · las cinco tapias sustituyen exactamente los dos grupos de jardín sin alterar el pretil',()=>{
+ // Misma costa y viario sin el catastro que habilita las tapias medidas.
+ const base=villasPlan({...map,buildings:[]}).walls
+ const villas=map.street.villas.walls
+ const garden=base.filter(t=>t.kind!=='sea')
+ assert.equal(garden.length,355)
+ const replaced=t=>t.kind!=='sea'&&t.p[1]>=-195.9&&t.p[1]<=-100.1
+ assert.deepEqual(extremos(garden.filter(replaced)),tramosJardin([[-195.45,16],[-129.9,6]]))
+ const retained=base.filter(t=>!replaced(t))
+ const seam=retained.findIndex(t=>t.kind!=='sea'&&Math.abs(t.p[1]+197.175)<1e-5)
+ assert.ok(seam>=0)
+ // Salvo la junta de Tamarindos, se conserva cada muro, incluido el pretil.
+ assert.deepEqual(villas.slice(0,seam),retained.slice(0,seam))
+ assert.deepEqual(villas.slice(seam+1),retained.slice(seam+1))
+ const joint=villas[seam]
+ assert.equal(joint.kind,retained[seam].kind)
+ assert.equal(joint.w,retained[seam].w)
+ const begin=map.street.villas.at(-198.9,-5.27)
+ const end=[-37,-195.9]
+ const offset=[Math.sin(joint.p[2])*joint.l/2,Math.cos(joint.p[2])*joint.l/2]
+ for(const [k,p] of [[-1,begin],[1,end]]){
+   assert.ok(dist(p,offset.map((d,i)=>joint.p[i]+k*d))<1e-6,'Junta abierta en '+p)
+ }
+ for(let d=0;d<=dist(begin,end);d+=.05){
+   const [x,z]=move(begin,yaw(begin,end),d)
+   assert.ok(game.blocked(x,z,.01),'Hueco en la unión con Tamarindos')
+ }
+
+ const ids=['artola-tamarindos','artola-celosia','artola-arcos','artola-rosa','artola-madera']
+ const rows=lotPlan(map).rows.filter(t=>ids.includes(t.id))
+ assert.deepEqual(rows.map(t=>t.id),ids)
+ const corners=[[-37,-195.9],[-32.4,-164.2],[-29.7,-147.3],[-27.4,-129.5],[-25,-111.5],[-24.4,-100.1]]
+ for(const [i,row] of rows.entries()){
+   assert.deepEqual([row.b,row.a],corners.slice(i,i+2))
+   // La unión de paños y cancelas cubre cada frente una sola vez.
+   const doors=(row.entries||[]).map(({u,w,leaf,recess=0})=>{
+     assert.ok(leaf&&game.blocked(...row.point(u,recess+.04),.01),row.id+' cancela')
+     return [u-w/2,u+w/2]
+   })
+   let last=0
+   for(const [a,b] of [...row.spans,...doors].sort(([a],[b])=>a-b)){
+     assert.ok(b>a&&Math.abs(last-a)<1e-6,row.id+' discontinuidad en '+a)
+     last=b
+   }
+   assert.ok(Math.abs(last-row.length)<1e-6,row.id)
+   for(const [a,b] of row.spans){
+     for(let u=a+.03;u<b;u+=.1)assert.ok(game.blocked(...row.point(u,row.wall[1]/2),.01),row.id+' muro '+u)
+   }
+ }
 })
 
 test('C9 · la Vía Verde conserva sus dos bandas hasta C8 y cruza a nivel tras el estribo',()=>{

@@ -161,15 +161,17 @@ test('El paso, su rampa, la espera y la travesía completa coinciden',()=>{
 test('La cara exterior de la acera queda antes del lindero en los portones compartidos',()=>{
  const parcels=JSON.parse(readFileSync('data/plots.json'))
  const gates=v.gates.filter(g=>g.plot!=null)
- // Catorce jardines deducidos de A pasaron a cierres medidos (parcelasA).
- // Sus veintitrés entradas medidas sustituyen a los catorce portones
- // deducidos; el decimoquinto, en la Corte, sigue como estaba. Una de
- // las entradas queda al norte de Z = −180 y su vado es del lote B3.
+ // Los 14 primeros jardines siguen aportando sus 23 entradas, una de
+ // ellas en B3. En el que faltaba, La Corte, el portón y el portillo
+ // comparten parcela. Solo el primero lleva rebaje.
  const {plots,measured}=map.street.setbacks
- assert.equal(measured.length,23)
+ const corte=gates.filter(g=>g.plot===912)
+ assert.equal(measured.filter(t=>t.index!==912).length,23)
+ assert.equal(measured.filter(t=>t.index===912&&t.parcel===1276).length,2)
  assert.equal(measured.filter(t=>!inA(...t.point(t.gate))).length,1)
- assert.equal(gates.length,23)
- assert.equal(gates.filter(g=>measured.some(t=>t.index===g.plot)).length,22)
+ assert.equal(gates.filter(g=>g.plot!==912).length,22)
+ assert.deepEqual(corte.map(g=>[g.width,g.drop]),[[1.178,false],[3.397,true]])
+ assert.equal(gates.filter(g=>measured.some(t=>t.index===g.plot)).length,24)
  assert.equal(gates.filter(g=>g.drop).length,12)
  assert.ok(gates.every(g=>g.drop===(g.width>=2.4)))
  for(const g of gates){

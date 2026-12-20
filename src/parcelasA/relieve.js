@@ -1,6 +1,15 @@
+import {piercedParapet,screenTerrace,timberGable,crossGuards} from './peinetas.js'
+import {drum} from './cilindro.js'
+import {perforations} from './bloquesCalados.js'
+import {locksmith,streetScreen} from './cerrajeria.js'
+import {cornerSlab} from './voladizos.js'
+import {curvedLoggias} from './mediasLunas.js'
+import {terraceRun} from './balconadas.js'
+import {foldingGallery} from './curvas.js'
+import {corteksim} from './corteksim.js'
 import {gardenPorch} from './esquinero.js'
 import {solana} from './solanas.js'
-import {curtainWall,warehouse} from './lunas.js'
+import {curtainWall,warehouse,glassReturn,shopDisplays} from './lunas.js'
 import {cornerGallery} from './miradores.js'
 import {sheetMetal} from './chapa.js'
 import {portico} from './galerias.js'
@@ -17,7 +26,7 @@ import {tile} from './piezas.js'
 
 const ivory='#fff7e7',steel='#282b2d',shadow='#796c5c',clay='#bd6543',white='#ffffff'
 const farTone={mallorquin:'#bf9361',portada:'#5b4035',gozne:'#946042',lavanda:'#eadeed',galon:'#b9b8b2',arco:'#814f37',portal:'#674532',cerrada:'#d4cebf',galeria:'#afa89c',sol:'#b8a896',lacado:'#875138',persiana:'#b7b5ac',mate:'#b6c8c8',azulejo:'#216e58',ojo:ivory,tejas:clay}
-const guards=['madera','escocia','reja','forja','barras','baranda','calado','floron','balaustre','rombos','remate','tijera','celosia']
+const guards=['roseton','lazada','madera','escocia','reja','forja','barras','baranda','calado','floron','balaustre','rombos','remate','tijera','celosia']
 const include=(level,lo=1,hi=Infinity)=>level>=lo&&level<=hi
 
 // A fractional coordinate runs from left to right AS SEEN FROM THE STREET.
@@ -122,12 +131,25 @@ function opening(slot,a,n,f){
 }
 
 export function elevationWall(walls,tiles,block,i,f){
+ if(f.continuation)return
+ if(f.magna)return curvedLoggias(walls,tiles,block,f.magna)
  const a=axes(block,i),{point,length,level,levels,height,bottom,at}=a
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ if(f.drum)return drum(paint,block,tiles,f.drum)
+ if(f.cantilever){
+   const {p,base}=block
+   for(let k=1;k+1<p.length;k++){
+     const xy=([x,z])=>[x,base,z]
+     quad(trim,xy(p[0]),xy(p[k]),xy(p[k+1]),xy(p[0]))
+   }
+ }
+ if(f.glassReturn)return glassReturn(paint,a,[f.glassReturn[0],low,...f.glassReturn.slice(1)])
  if(f.lunas)return curtainWall(paint,a,f,low,far)
  if(f.wrap)return cornerGallery(paint,a,f,low,far)
+ if(f.stack)return foldingGallery(quad,tiles,block,f.stack)
+ if(f.joint==='52'&&f.lead)return corteksim(quad,tiles,block.base)
  if(f.shelter)return sheetMetal(paint,block,f.shelter,tiles)
  if(f.porticoSide&&!f.aboveCorner)return
  if(f.colonnade){
@@ -136,7 +158,8 @@ export function elevationWall(walls,tiles,block,i,f){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
+ if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
  else if(!f.porticoSide)panel(tone,0,low,0,length,height-low)
  // The decorated front is sometimes higher than the roof behind it.
@@ -153,7 +176,22 @@ export function elevationWall(walls,tiles,block,i,f){
    }
  }
  if(far&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
- if(finish&&!f.loggias)repeat(tone,0,ground?0:level,.013,length,height-(ground?0:level),finish,3,Math.max(1,levels-(ground?0:1)))
+ if(finish&&!f.loggias){
+   const rows=Math.max(1,levels-(ground?0:1)),glazed=finish==='alicatado'
+   repeat(glazed&&tiles?white:tone,0,ground?0:level,.013,length,height-(ground?0:level),
+     finish,glazed?1.528:3,glazed?rows*5:rows)
+ }
+ if(f.cornerSlab)cornerSlab(paint,block,i,f.cornerSlab,tiles)
+ if(f.courses){
+   const [paint,v,w=.671,second=.248,lo=1,hi=levels]=f.courses
+   for(let j=lo;j<=hi;j++){
+     const y=j*level
+     panel(paint,0,y-w,.022,length,w)
+     if(j<hi&&second)panel(paint,0,y+v,.022,length,second)
+   }
+ }
+ if(f.pierced)perforations(paint,a,f.pierced,far)
+ if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
  if(f.dado){
    const [c,y,name]=f.dado
@@ -162,7 +200,13 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  for(const [t,w,c,name,lo=1,hi=levels] of f.strips||[]){
    const h=Math.min(height,level*hi)-level*lo
-   repeat(c,at(t),level*lo,.034,w,h,name,2.6,hi-lo)
+   if(name==='roseton'){
+     for(let j=lo;j<hi;j++){
+       const y=level*j,b=f.vent?.[0]??0,span=f.vent?.[1]??level
+       panel('#747771',at(t),y+b,.032,w,span)
+       if(!far)repeat(c,at(t),y+b,.047,w,span,name,1.043,Math.max(1,Math.round(span/1.065)))
+     }
+   }else repeat(c,at(t),level*lo,.034,w,h,name,2.6,hi-lo)
  }
  // Horizontal patches on the street face, independent of storey height.
  // Stacked courses, deep stringers and overhanging jambs need real returns.
@@ -185,7 +229,15 @@ export function elevationWall(walls,tiles,block,i,f){
          quad(trim,p(j,0),p(j+1,0),p(j+1,.18),p(j,.18))
        }
      }
-     panel(paint,x,lo,.056,w,h,name)
+     if(name==='cuatro'){
+       // Four leaves in a single reveal, with a continuous sill. Narrow
+       // rails and the joints between the leaves share the door texture.
+       repeat(paint,x,lo,.056,w,h,'crema',w/4)
+       if(!far){
+         slab('#92745c',x,lo+h*.851,w,.061,.084,.051)
+         for(const side of [-1,1])slab(steel,x+side*.087,lo+h*.431,.041,.134,.103,.057)
+       }
+     }else panel(paint,x,lo,.056,w,h,name)
      if(!far&&metal){
        const screen=['tijera','rombos','barras','trama'].includes(metal)
        repeat(screen?steel:metal,x,lo,.149,w,h,screen?metal:'reja',1.22)
@@ -288,6 +340,24 @@ export function elevationWall(walls,tiles,block,i,f){
    const p=k=>point(at(t)+r*Math.sin(k*Math.PI/9),h+r*Math.cos(k*Math.PI/9),.064)
    for(let j=0;j<18;j+=2)quad(c,p(j+2),p(j+1),p(j),point(at(t),h,.064))
  }
+ if(f.displays&&tiles)shopDisplays(paint,a,f,opening)
+ if(f.arcadeCap)piercedParapet(paint,a,tiles,f.arcadeCap)
+ if(f.roofFrame){
+   const [t,w,rise,d,c,beams=3]=f.roofFrame
+   const x=at(t)
+   for(const s of [-1,1]){
+     slab(c,x+s*w/2,height,.127,rise,.055,-.063)
+     slab(c,x+s*w/2,height,.127,rise,-d+.116,-d)
+     slab(c,x+s*w/2,height+rise-.122,.138,.134,.072,-d)
+   }
+   for(let j=0;j<beams;j++){
+     const v=-d*j/(beams-1)
+     slab(c,x,height+rise-.151,w,.14,v+.067,v-.064)
+   }
+ }
+ if(f.skyTerrace)screenTerrace(paint,a,tiles,f.skyTerrace)
+ if(f.gable)timberGable(paint,a,tiles,f.gable)
+ if(f.crosses)crossGuards(paint,a,tiles,f.crosses)
  if(f.crest){
    // Continuous raised edge along the blind end of Villa Angelita.
    // The front and the courtyard side are both visible from Querol.
@@ -306,8 +376,9 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.station)stationDetails(paint,a,f,far)
  if(f.turret)roundStair(paint,a,f,low,far)
  if(f.sails)shades(paint,a,f)
+ if(f.squareGrids||f.rods||f.mouldings||f.numbers||f.blade||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
  if(f.skirt||f.cheek||f.flowers||f.vane)solana(paint,a,f,tiles)
- if(f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
+ if(f.panels||f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
  if(f.lozenges)lozenges(paint,a,f,far)
  if(f.frontons||f.ridge||f.pitch||f.hip||f.lean||f.flues||f.solar||f.tribune)roofline(paint,a,f,tiles)
  if(f.cartouche){
@@ -410,7 +481,7 @@ export function elevationWall(walls,tiles,block,i,f){
  }
 }
 export function elevationTrim(writer,block,i,f){
- if(f.hall||f.lunas)return
+ if(f.continuation||f.magna||f.hall||f.lunas)return
  const a=axes(block,i),{point,rot,length,level,levels,height,at}=a
  const {trim=ivory,cap}=f
  const bar=(c,x,y,d,w,h,t,tilt=0,roll=0)=>writer.block(c,...point(x,y,d),w,h,t,rot,tilt,roll)
@@ -466,6 +537,17 @@ export function elevationTrim(writer,block,i,f){
      }
      if(!plants)continue
      for(const m of plants){
+       // A light planter clipped to the handrail has its own elevation
+       // and glaze. Large clay pots sit on the slab behind the guard.
+       if(Array.isArray(m)){
+         const [t,c,rise,span=.186]=m
+         const u=x+(t-.5)*w,v=d+.108,z=y+rise
+         bar(c,u,z,v,span*.827,.18,span*.796)
+         bar(c,u,z+.077,v,span,.046,span)
+         bar(steel,u,z+.065,d+.033,.019,.018,.223)
+         for(const k of [-1,0,1])bar(k?'#647545':'#648e52',u+k*span*.241,z+.168,v,.061,.155+.052*Math.abs(k),.073,0,k*.46)
+         continue
+       }
        const u=x+(m-.5)*w
        bar(clay,u,y+.25,d-.17,.303,.366,.274)
        bar('#da8758',u,y+.395,d-.17,.36,.069,.327)

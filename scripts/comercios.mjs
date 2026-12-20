@@ -17,6 +17,7 @@ import {bayerDoors,approachBayer} from '../src/bayer.js'
 import {tomasDoors,approachTomas} from '../src/santTomas.js'
 import {pinarDoors,approachPinar} from '../src/pinarlandia.js'
 import {nordDoors,approachNord} from '../src/nord.js'
+import {torreWalks} from '../src/parcelasA/pasosTorre.js'
 import {plazaDoors,approachPlaza} from '../src/plaza.js'
 import {ribaltaDoors,approachRibalta} from '../src/ribalta.js'
 import {yardWalks,desert,peral} from '../src/naves.js'
@@ -194,7 +195,7 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 const schoolWidths={
  'aluminios-soliva':20.45,'benimat-gamma':20.57,reformamos:22.45,'morales-air-cooled':31.05,
  'almacen-municipal':20.16,fobesa:9.06,'hielos-la-polar':11.97,'eventos-molimar':12.08,
- 'papeleria-vallejo':8.42,'azahar-1991':8.85,caliu:7.15,'cristaleria-paolo-paterno':10.83,
+ 'papeleria-vallejo':8.42,'azahar-1991':6.36,'sapa-nails':7.54,caliu:7.15,'cristaleria-paolo-paterno':10.83,
  decomadera:8.84,'cris-ela':3.82,'la-seta-azul':9.36,ofelia:14.62,'butterfly-nails':5.6,
  'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
  'cristaleria-benicasim':5.68,kinesis:6.02,'piscinas-interlagos':3.51,
@@ -300,7 +301,7 @@ function approach(map,used){
      'columbretes':[14.6,2.1], 'il-tartufo':[19.04,.41], 'acta2':[6.5,-.51],
      'sara-tiendas':[10.46,-1.49], 'orange-costa-sl':[10.44,1.64],
      'bora-bora':[23,3.54], 'supermercado-kon-tiki':[17.95,0],
-     'biblioteca-del-mar-heliopolis':[7.56,1.22], 'hotel-canada':[5.82,-2.14],
+     'biblioteca-del-mar-heliopolis':[7.56,1.22], 'hotel-canada':[4.59,-.34],
      'el-corb':[13.75,-1.86], 'casa-vicente':[13.45,2.19], 'l-anden':[5.97,1.56],
      'naturaldea':[5.47,.65], 'casablanca':[16.13,-2.47], 'tobiko':[7.3,1.46],
      'fuit-lounge':[6.97,1.65], 'kaotico':[7.61,-2.57], 'piropo':[6.38,.69],
@@ -358,6 +359,7 @@ function approach(map,used){
    return best
  }
  function park({walk,look},id){
+   if((id==='torreon'||id==='hotel-tramontana')&&s.safe(torreWalks[id][0],2))return torreWalks[id][0]
    const options=[]
    for(const e of s.net.nearby(walk,2)){
      if(!e.from.main||!e.to.main)continue
@@ -409,7 +411,7 @@ function furnish(map,rows,g){
    return !used.some(other=>dist(other,q)<1.07)
  }
  for(const row of rows){
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa','istanbul'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['cosa-mia','chino-hung','nibu','degusto','boca-pez','2000','il-tartufo','columbretes','bora-bora','telepizza','kaotico','acapulco','fuit-lounge','el-tinglao-pub','blau','ay-carino','casablanca','casa-vicente','el-corb','santa-pola','la-cabana','la-terracita','vivis','ochentaynueve','solet','siomara','santa-rita','cafeteria-piscina','mara-brasa','istanbul'].includes(row.id)||row.memory||!row.wall||!['cafe','bar','helados','vino','pizza','restaurante','panaderia'].includes(row.trade))continue
    const thing=design(row)
    if(row.wall[5]<1.31)continue
    if(thing.elevation>=0&&!['nou-casino','nieves','koppo','kofu','el-raconet','el-mercado','cafe-rebeca','meson-doma','la-corretgera','barbacoa-cafe'].includes(row.id)&&!shoreShops.includes(row.id)&&!townShops.includes(row.id)&&!avenueShops.includes(row.id))continue
@@ -447,7 +449,7 @@ function porches(map,rows,g){
  const pool=buildingIndex(map.pools.map(p=>({p})))
  for(const row of rows){
    const {p,wall,trade}=row
-   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim','aquarama','bruno','desierto-de-las-palmas','el-refugio','club-montornes'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
+   if(row.note||bayerDoors[row.id]||tomasDoors[row.id]||pinarDoors[row.id]||nordDoors[row.id]||plazaDoors[row.id]||ribaltaDoors[row.id]||lodgings[row.id]||arcadeDoors.has(row.id)||['cosa-mia','boca-pez','bora-bora','2000','il-tartufo','orange-costa-sl','pizzeria-san-luis','merca-benisol','belumar','villalmar','la-tendeta-de-alejandra','mundo-mascota','santa-pola','clinica-miguel-gimeno','maros-estilistas','vivis','camping-gran-avenida','camping-tauro','la-cabana','la-terracita','ochentaynueve','solet','siomara','puente-de-hierro','santa-rita','montecasim-i','montecasim-ii','repsol','cafeteria-piscina','piscina-municipal','pabellon-municipal','lavamac-benicassim','mara-brasa','centro-educativo-mediterraneo','snap','clinica-urko-tarrega','carmelitano','ujibike','mitacci','enredados','33studio','tintoreria-les-torres','aigua-sens','kristal-bolera','benikarts','buddha-benicassim','aquarama','bruno','desierto-de-las-palmas','el-refugio','club-montornes'].includes(row.id)||!wall||inTown(...p)||wall[0]>=map.buildings.length||wall[5]<1.32)continue
    const [bi,i,k,lo,hi]=wall,ring=map.buildings[bi].p
    const a=yaw(ring[i],ring[(i+1)%ring.length])+k*Math.PI/2
    const roads=g.roads.at(p),w=hi-lo-.1
@@ -513,6 +515,7 @@ export function shopWalks(map,items){
        item.id==='el-barko'?[-803.12,892.136]:
        item.id==='motorcasim-s-l'?offset(peral,60.87,3.73).slice(0,2):
        item.id==='carmelitano'?[-1107.27,417.23]:
+       item.id==='cosa-mia'?[-112.84,183.2]:
        item.id==='snap'?[-1054.91,403.39]:
        item.id==='clinica-urko-tarrega'?[-1060.63,403.58]:
        item.id==='mara-brasa'?[-996.35,417.06]:
@@ -530,9 +533,7 @@ export function shopWalks(map,items){
      const view=fixed?{walk:pair(fixed),look:yaw(fixed,p),score:0,margin:1}:onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
      if(!view){unplaced.push(item);continue}
      const {walk}=view
-     // The hotel reception occupies the far end of the long wall along
-     // La Pau. Aim at the entrance without moving the pedestrian into traffic.
-     const focus=item.id==='aquarama'?[-1078,1120.24]:item.id==='hotel-canada'?move(p,yaw(e.a,e.b),2.85*e.side):p
+     const focus=item.id==='aquarama'?[-1078,1120.24]:p
      const look=+yaw(walk,focus).toFixed(5)
      const point=park(view,item.id)
      const side=e.side

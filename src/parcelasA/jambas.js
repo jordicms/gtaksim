@@ -29,6 +29,12 @@ export function joinery({quad,panel,slab,repeat},{point,at},f,tiles){
      panel('#545249',x-w/n*.427,y+j*h/m,d+.034,.011,h/m-.027)
    }
  }
+ for(const [t,w,b,h,z,pattern,frame,tint='#fff7e6']of f.panels||[]){
+   const x=at(t)
+   slab(frame,x,b,w,h,z,z-.244)
+   if(tiles)panel(tint,x,b+.141,z+.012,w-.279,h-.286,pattern)
+   slab(frame,x,b+h,w+.249,.14,z+.233,z-.352)
+ }
  // Two stacked air conditioning units at the recess between the bays.
  for(const [t,b,z,n=1]of f.machines||[]){
    const u=at(t)
@@ -56,12 +62,15 @@ export function joinery({quad,panel,slab,repeat},{point,at},f,tiles){
    slab(ash,at(t),h+rise,w+.048,.061,.163)
  }
  if(f.bonnet){
-   const [t,w,y,rise,d,c]=f.bonnet
-   const p=(i,z)=>point(at(t)+w*.5*Math.cos(Math.PI*i/10),y+rise*Math.sin(Math.PI*i/10),z)
+   const [t,w,y,rise,d,c,edge]=f.bonnet
+   const p=(i,z,v=0)=>point(at(t)+(w*.5+v)*Math.cos(Math.PI*i/10),y+(rise+v)*Math.sin(Math.PI*i/10),z)
    const top=point(at(t),y,d)
    for(let i=0;i<10;i++){
      quad(c,p(i,.014),p(i+1,.014),p(i+1,d),p(i,d))
-     quad(c,top,p(i,d),p(i+1,d),top)
+     if(edge){
+       quad(edge,p(i,d),p(i+1,d),p(i+1,d,.044),p(i,d,.044))
+       if(tiles)quad('#aea797',p(i,.015),p(i,d),p(i+.042,d),p(i+.042,.015))
+     }else quad(c,top,p(i,d),p(i+1,d),top)
    }
    for(const s of [-1,1])slab('#211e22',at(t)+s*w*.49,y-.058,.043,.069,d)
  }

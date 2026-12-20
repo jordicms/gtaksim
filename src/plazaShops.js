@@ -65,14 +65,14 @@ export function plazaElevation(id,tools){
  }else if(id==='farmacia-saura'){
    wall(white)
    r('#b7c8b3',0,232,512,24)
-   pane(22,76,237,147,pale,2)
-   stock(32,95,217,114,[sea,white,lime,'#5aada1',white])
-   doors(279,67,177,188,white)
-   r('#40945f',284,162,165,11)
+   pane(262,76,226,147,pale,2)
+   stock(272,95,205,114,[sea,white,lime,'#5aada1',white])
+   doors(32,67,207,188,white)
+   r('#40945f',37,162,195,11)
    beam(13,9,487,53,pine)
    bright('FARMACIA',237,36,391,45,white,'Georgia')
    r(white,451,29,39,13);r(white,464,16,13,39)
-   write('EL TORREÓN',139,86,180,13,white)
+   write('EL TORREÓN',373,86,180,13,white)
    lamp(477,121)
  }else if(id==='centro-veterinario-maria-pardo'){
    wall('#92908f')
@@ -179,15 +179,25 @@ export function plazaElevation(id,tools){
      oval(gold,x,97+x%7,11,8)
    }
  }else if(id==='hotel-tramontana'){
-   wall('#f3d9b0')
-   pane(8,78,496,151,'#453a2e',10)
-   doors(189,73,125,182,bronze)
-   beam(33,14,446,50,'#ac4430')
-   bright('HOTEL TRAMONTANA',256,38,426,35,white,'Georgia')
-   for(const x of [36,154,362,481]){
-     r('#ffc788',x-11,155,22,14);r(white,x-7,169,14,3);lamp(x,116)
+   // The glass lobby and the curved staircase are behind the garden,
+   // between the two runs of balconies. Dark profiles and two safety bands.
+   wall('#f9efdd')
+   beam(0,20,512,24,ink)
+   for(const x of [32,205,381,481])oval('#fff8dd',x,40,5,2)
+   r(iron,2,43,508,213)
+   glass(8,48,496,194)
+   r('#6e634e',16,61,126,146)
+   for(let j=0;j<12;j++){
+     const x=184+j*16,y=205-9*j
+     r('#775443',x,y,128-j*4.4,11)
+     r('#ebd6b7',x,y,128-j*4.4,3)
+     r('#84442f',x+3,y-66,4,66)
+     r('#81402d',x,y-66,18,6)
    }
-   r('#ab5e48',0,228,188,28);r('#ab5e48',319,228,193,28)
+   r('#8fabc266',7,49,495,199)
+   for(const x of [6,127,254,379,504])r(ink,x-3,46,6,210)
+   for(const y of [146,151])r('#fffef6ab',7,y,496,2)
+   bright('Tramontana',396,147,153,16,'#ebeee5','Georgia')
  }else if(id==='secretos-de-india'){
    wall(white)
    pane(9,65,494,135,white,4)
@@ -205,7 +215,9 @@ export function plazaElevation(id,tools){
      louvre(u,189,168,53,pale)
    }
    beam(61,6,390,51,'#aa8036')
-   bright('SECRETOS DE INDIA',256,32,368,32,'#fff0c1','Georgia')
+   // The yellow valance, lettering and hangers are on the awning at
+   // the outer edge of the porch. Inside, keep the smaller shop name.
+   bright('INDIA',256,32,113,18,'#fff0c1','Georgia')
  }else if(id==='saona'){
    wall('#e5d7c2')
    pane(3,63,506,185,bronze,8)
@@ -220,6 +232,22 @@ export function plazaElevation(id,tools){
    }
    beam(0,0,512,58,white)
    bright('SAONA',256,30,212,41,sea)
+ }else if(id==='cosa-mia'){
+   // Cosa Mia, Ferrandis Salvador 16. The lettering sits on a pale
+   // salmon-painted band above the white grilles facing the garden.
+   wall('#f6e8d6')
+   pane(11,63,490,179,white,8)
+   doors(209,65,94,189,white)
+   for(const a of [12,309]){
+     for(let i=0;i<24;i++)r('#f3ece0',a+8*i,63,1.79,174)
+     for(const y of [83,181,222])r(white,a,y,190,2)
+     r('#dbcaae',a,237,190,13)
+   }
+   beam(2,4,508,53,'#efcabb')
+   write('RISTORANTE',81,31,123,20,wood,'Georgia')
+   write('ITALIANO',174,31,63,15,wood,'Georgia')
+   bright('COSA MIA',301,31,152,31,'#633229','Georgia')
+   write('PIZZERIA',443,31,100,21,wood,'Georgia')
  }else if(id==='habanero'){
    wall('#353234')
    pane(17,68,470,169,iron,4)
@@ -344,10 +372,10 @@ export function plazaTrim({id},b,depth){
    if(id==='b-v')sill(white,338,234,303,.232)
    else sill(pale,89,222,159,.262)
  }else if(id==='farmacia-saura'){
-   post(white,[16,267,459],68,6)
+   post(white,[26,246,493],68,6)
    sill(pine,256,61,491,.187,4)
-   sill(pale,140,225,249,.249)
-   for(const u of [352,382])b(slate,u,155,.181,5,46,.086)
+   sill(pale,375,225,233,.249)
+   for(const u of [121,151])b(slate,u,155,.181,5,46,.086)
  }else if(id==='centro-veterinario-maria-pardo'){
    post('#efe2c9',[55,135],36,12)
    post(iron,[227,287],86,4)
@@ -379,9 +407,9 @@ export function plazaTrim({id},b,depth){
    sill(white,256,65,511,.36)
    for(const u of [87,424])sill(white,u,151,157,.347,7)
  }else if(id==='hotel-tramontana'){
-   post(wood,[7,186,317,506],68)
-   sill('#ac4430',256,65,454,.21,4)
-   for(const u of [96,415])sill(bronze,u,228,175,.329,5)
+   post(ink,[6,127,254,379,504],42,4)
+   sill(iron,256,32,511,.588,17)
+   sill(pale,256,254,508,.371,4)
  }else if(id==='secretos-de-india'){
    post(white,[6,188,320,506],62)
    sill(gold,256,56,397,.209,4)
@@ -390,6 +418,10 @@ export function plazaTrim({id},b,depth){
    post(bronze,[3,193,319,506],61)
    sill(white,256,58,509,.317,5)
    for(const u of [91,415])sill(sand,u,179,174,.304)
+ }else if(id==='cosa-mia'){
+   post(white,[8,204,308,504],61,7)
+   sill(white,256,57,510,.24,5)
+   for(const x of [104,408])sill(sand,x,237,183,.229)
  }else if(id==='habanero'){
    post(iron,[11,161,352,493],66,9)
    sill(iron,256,63,512,.303)

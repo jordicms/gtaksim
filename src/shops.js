@@ -5,7 +5,7 @@ import {bayerFinish} from './bayerFinish.js'
 import {tomasFinish} from './tomasFinish.js'
 import {frontages} from './fronts.js'
 import {stalls,shopMap} from './shopStands.js'
-import {artwork,catalogueStyles,upperShops,eurosolShops,plazaShops} from './shopStyle.js'
+import {artwork,catalogueStyles,upperShops,eurosolShops,plazaPanels} from './shopStyle.js'
 export {catalog}
 
 // Convert metre offsets along a cadastral edge into offsets increasing to
@@ -188,7 +188,7 @@ export function retailBlocks(map,solid,labels=[]){
    // The street slopes away from the floor slabs. A sign must stay
    // below the projecting bay, even at the downhill end of the block.
    const ceiling=bi===19706&&i===15||bi===18227||bi===18880&&i===25?3.04:undefined
-   const fascia=eurosolShops.includes(style.id)||plazaShops.includes(style.id)||['montecasim-i','montecasim-ii','repsol'].includes(style.id)
+   const fascia=eurosolShops.includes(style.id)||plazaPanels.includes(style.id)||['montecasim-i','montecasim-ii','repsol'].includes(style.id)
    ;(face.stores??=[]).push({...style,headroom,ceiling,seafront:fascia,left:Math.max(0,x1),right:Math.min(len,x2),reach,corner})
  }
  const styles=catalogueStyles(catalog)
@@ -482,8 +482,10 @@ export function retailBlocks(map,solid,labels=[]){
      wing(20870,4,'oliver-16',undefined,.78)
    }else if(row.id==='caliu'){
      infill('creus-2',0,row.wall[3])
-   }else if(row.id==='azahar-1991'){
-     infill('azahar-portal',row.wall[4])
+   }else if(row.id==='sapa-nails'){
+     // The three windows are on Les Creus. The doorway is on the
+     // short turn facing Bayer. Keep one destination for both.
+     wing(21321,4,'sapa-entrada',undefined,.128)
    }else if(row.id==='nou-casino'){
      // The coffee shop opens onto the park, beyond the other end of the hall.
      wing(21237,1,'casino-curtains')

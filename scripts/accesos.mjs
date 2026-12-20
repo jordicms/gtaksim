@@ -2,6 +2,8 @@
 // to the actual viewpoint, with room for a pedestrian beside obstacles.
 // Build once so changing a destination never runs a grid search on the phone.
 import {dist,move,inside,buildingIndex,lineX,rect} from '../src/geo.js'
+import {torreWalks} from '../src/parcelasA/pasosTorre.js'
+import {pharmacyWalk} from '../src/parcelasA/farmacia.js'
 import {clubWalk} from '../src/playingFields.js'
 import {body} from '../src/contact.js'
 import {stalls,tables} from '../src/shopStands.js'
@@ -62,7 +64,9 @@ function detour(hit,a,b,step){
 // The street behind the stadium is nearer to the gym in a straight line.
 // Enter by the actual gate on Frares and follow the aisles between courts.
 const passages={
- 'gorilla-box-benicassim':clubWalk
+ ...torreWalks,
+ 'gorilla-box-benicassim':clubWalk,
+ 'farmacia-saura':pharmacyWalk
 }
 
 export function connections(map,rows,net){

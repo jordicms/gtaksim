@@ -12,18 +12,18 @@ import {summerTrim} from './summerShops.js'
 import {musicTrim} from './musicShops.js'
 import {avenueTrim} from './avenueShops.js'
 import {townTrim} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,bayerShops} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaPanels,nordShops,pinarShops,tomasShops,bayerShops} from './shopStyle.js'
 import {shoreTrim} from './shoreShops.js'
 
 // Convert the scaled artwork into projecting frames and hardware. At
 // greater distances the painted leaf, arch and jambs remain in the shell.
-export function profileTrim(store,block,width,h){
+export function profileTrim(store,block,width,h,recess){
  const {id}=store
  const [back,,,stone]=store.palette
  const blockAt=(c,u,y,z,w,t,d,roll=0,tilt=0)=>block(c,(u/512-.5)*width,(1-y/256)*h,z,w/512*width,t/256*h,d,tilt,roll)
  const white='#f9f2df',iron='#3a3632',gold='#c6a066'
  const front=id==='veintiseis'?'#ca887a':id==='la-taverna'?'#f7f3e8':stone
- block(front,0,h*.5,.014,width-.006,h,.055)
+ if(!recess)block(front,0,h*.5,.014,width-.006,h,.055)
  const post=(x,y)=>{
    blockAt(iron,x,y,.245,2,12,.442)
    blockAt(iron,x,y-9,.446,9,5,.203)
@@ -42,7 +42,7 @@ export function profileTrim(store,block,width,h){
    pinarTrim(store,blockAt,depth,width,h)
  }else if(nordShops.includes(id)){
    nordTrim(store,blockAt,depth,width,h)
- }else if(plazaShops.includes(id)){
+ }else if(plazaPanels.includes(id)){
    plazaTrim(store,blockAt,depth,width,h)
  }else if(ribaltaShops.includes(id)){
    ribaltaTrim(store,blockAt,depth,width,h)

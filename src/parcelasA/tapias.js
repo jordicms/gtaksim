@@ -1,3 +1,8 @@
+import {clubhouse} from './terrazaMar.js'
+import {boom} from './barrera.js'
+import {letterArch,grilles} from './arquivolta.js'
+import {sheetMetal} from './chapa.js'
+import {drawDeck} from './plataforma.js'
 import {squareRings,gardenFrame} from './alero.js'
 import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
@@ -42,7 +47,7 @@ export function boundary(row,kit){
    }
  }
  function solid(c,pattern,l,r,lo,hi,d,t,rise=0){
-   const unit=row.bond&&pattern==='tosca'?row.bond:0
+   const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
    for(let j=0;j<rows;j++)plane(c,pattern,l,r,lo+(hi-lo)*j/rows,lo+(hi-lo)*(j+1)/rows,d,rise,n)
@@ -58,13 +63,30 @@ export function boundary(row,kit){
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
    if(cap)return grade((cap[0]+cap[1])/2)+cap[2]
  }
+ for(const roof of row.canopies||[]){
+   const points=roof.points.map(([u,d])=>point(u,d))
+   const base=height(...points[0]),end=height(...points[3])
+   sheetMetal({quad:cQuad},{base},{...roof,points,fall:end-base},tiles)
+ }
+ function cQuad(c,...vertices){face(c,null,...vertices)}
+ if(row.deck52)drawDeck(height,{face,block:(...v)=>b.block(...v)})
+ if(row.overDivider){
+   // A narrow crown carried by an existing gardenDivider, not a second
+   // wall. Both faces meet the same sloping top of the original masonry.
+   const [sill,h,c,pattern]=row.overDivider
+   const x=grade(0)+sill,rise=grade(length)-grade(0)
+   plane(c,pattern,0,length,x,x+h,0,rise,Math.ceil(length/1.003))
+   solid(c,null,0,length,x+h,x+h+.063,-.112,.224,rise)
+ }
+ if(row.beams)for(const [u,w,y,h,d,t,c]of row.beams)block(c,u,grade(u)+y,d,w,h,t)
+ if(row.walkway||row.baskets||row.dining)clubhouse(row,painter,kit)
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
  for(const [a,end] of row.segmental?[]:row.spans){
-   const parts=Math.ceil((end-a)/4.3)
+   const parts=Math.ceil((end-a)/(row.stepped||4.3))
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
-     const lo=grade(l),rise=grade(r)-lo
+     const lo=grade(row.stepped?(l+r)*.5:l),rise=row.stepped?0:grade(r)-lo
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
@@ -76,6 +98,10 @@ export function boundary(row,kit){
          plane(c,null,l,r,lo-.487,lo+h,-.007,rise)
          plane(back,null,l,r,lo-.487,lo+h,thickness+.011,rise)
        }
+     }
+     if(row.stepped){
+       // Two level soldier courses. The wall below them absorbs the grade.
+       for(const v of [-.25,-.107])solid(colour,finish,l,r,y+v,y+v+.106,-.028,thickness+.055)
      }
      if(cap){
        solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise)
@@ -104,7 +130,7 @@ export function boundary(row,kit){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
    if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
-     const rows=Math.ceil((h+.163)/1.073)
+     const rows=Math.ceil((h+.163)/(row.pierFinish==='travertino'?.941:1.073))
      for(let j=0;j<rows;j++){
        const lo=y-.163+(h+.163)*j/rows
        plane(c,row.pierFinish,u-w/2,u+w/2,lo,lo+(h+.163)/rows,-.016)
@@ -119,7 +145,7 @@ export function boundary(row,kit){
    }else block(c,u,y+(h-.48)*.5,w/2,w,h+.48,w)
    if(coping){
      block(coping,u,y+h+.044,w/2,w+.067,.088,w+.067)
-     if(shape==='farol'||shape==='farolClaro')pierLamp(painter,u,y+h+.088,w/2,shape==='farolClaro'?c:undefined)
+     if(shape==='farol'||shape==='farolClaro'||shape==='farolMarfil')pierLamp(painter,u,y+h+.088,w/2,shape==='farolMarfil'?'#fffbf2':shape==='farolClaro'?c:undefined)
      if(shape==='tiesto')pierPot(kit,at,u,y+h+.088,w)
      if(shape==='bola')trim.add(ball,coping,...at(u,y+h+.211,w/2),.143,.143,.143)
      if(shape==='piña'){
@@ -181,7 +207,8 @@ export function boundary(row,kit){
      solid(colour,finish,l,r,end,y+high,0,thickness)
      if(cap)solid(cap,null,l,r,y+high,y+high+.086,0,thickness+.033)
    }
-   if(leaf){
+   if(gate.boom)boom(gate,painter,capHeight(u))
+   else if(leaf){
      if(!gate.pad&&!gate.basement){
        // The bed of a garden can be lower than the collision surface.
        // Join a closed leaf to its private threshold even without a path.
@@ -205,6 +232,7 @@ export function boundary(row,kit){
        const [bottom,h,c]=gate.mid
        block(c,u,y+bottom+h/2,d+.026,w,h,.043)
      }
+     if(gate.archText)letterArch({...gate,h},painter)
      if(gate.iron)ironwork({...gate,h},painter)
      if(gate.lanterns)for(const x of [u-gate.lanterns,u+gate.lanterns]){
        block('#4b4238',x,y+1.768,-.123,.067,.042,.261)
@@ -271,10 +299,11 @@ export function boundary(row,kit){
    const n=Math.max(1,Math.ceil((r-l)/1.457))
    for(let j=0;j<n;j++)tiledHead([l+j*(r-l)/n,l+(j+1)*(r-l)/n,h,depth,tint,edge],painter)
  }
+ if(row.fret)grilles(row,painter)
  localEdge(row,painter)
  if(row.umbrellas||row.trellises||row.crooks||row.carports||row.huts)gardenFrame(row,painter)
  if(row.numbers)plates(row,painter)
- if(row.hippedGate||row.hearth||row.shelters||row.spikes||row.slide||row.rusticHat)gardenStructures(row,painter)
+ if(row.seats||row.swing||row.springs||row.parking||row.hippedGate||row.hearth||row.shelters||row.spikes||row.slide||row.rusticHat)gardenStructures(row,painter)
  if(row.specimens||row.climbers)planting(row,painter)
  for(const [l,r,h,t,c,d=0,w=thickness] of row.bands||[]){
    const y=grade(l)+h

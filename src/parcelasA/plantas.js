@@ -49,9 +49,9 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
  const foot=point(0,-.32,0)
  // Cloud-pruned trunk at the yellow villa, with splayed, flattened
  // branches. The topiary between the two doors is clipped to an egg.
- if(kind==='bandejas'||kind==='huevo'){
-   const egg=kind==='huevo'
-   const joint=point(-.123,h*.487,.032)
+ if(kind==='bandejas'||kind==='huevo'||kind==='bola'){
+   const round=kind==='bola',egg=kind==='huevo'||round
+   const joint=point(-.123,round?h-r*.86:h*.487,.032)
    twig(face,foot,joint,egg?.111:.331,egg?.079:.234,'#796650',7)
    const crown=(x,y,z,rx,ry,rz,tint)=>{
      const p=(j,k)=>{
@@ -60,7 +60,8 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
      }
      for(let j=0;j<10;j++)for(let k=0;k<6;k++)face(tint,'cipres',p(j,k),p(j+1,k),p(j+1,k+1),p(j,k+1))
    }
-   if(egg)crown(0,.587*h,0,r,.413*h,.949*r,'#f9f8b1')
+   if(round)crown(0,h-r*.773,0,r,.789*r,.978*r,'#def08b')
+   else if(egg)crown(0,.587*h,0,r,.413*h,.949*r,'#f9f8b1')
    else for(let j=0;j<9;j++){
      const a=j*2.39,b=j===8?0:(.395+.617*rng())*r,x=b*Math.cos(a),z=b*Math.sin(a)
      const y=h*(.632+.039*j)
@@ -71,7 +72,7 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
    }
    return
  }
- if(kind==='suelta'){
+ if(kind==='suelta'||kind==='ciruelo'){
    const fork=point(-.164,.415*h,.082)
    twig(face,foot,fork,.161,.111,'#5d4c40')
    for(let j=0;j<6;j++){
@@ -87,7 +88,7 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
          return point(x*w+width*rad*Math.cos(a),h*v+width*[-.716,-.418,.245,.643][t]+.134*Math.sin(4*i+j),z*w+width*rad*Math.sin(a))
        }
        for(let i=0;i<6;i++){
-         const c=i%3?'#d1dca2':'#fff6b8'
+         const c=kind==='ciruelo'?(i%3?'#d278ae':'#ff90d4'):i%3?'#d1dca2':'#fff6b8'
          for(let t=0;t<3;t++)face(c,'cipres',at(i,t),at(i+1,t),at(i+1,t+1),at(i,t+1))
          if(i%2)continue
          const spray=(n,d)=>point(x*w+Math.cos(i)*width*d-Math.sin(i)*n*.535,h*v+.172+d*.683+.077*n,z*w+Math.sin(i)*width*d+Math.cos(i)*n*.535)

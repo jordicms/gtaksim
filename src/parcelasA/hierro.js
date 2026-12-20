@@ -11,6 +11,41 @@ export function ironwork(gate,{at,grade,face,block}){
  }
  const flat=(x,r,y,z,tint,t=.026)=>face(tint,null,p(x,y,t),p(r,y,t),p(r,z,t),p(x,z,t))
  const crown=i=>h+bow*4*i*(1-i)
+ if(iron==='tableros'){
+   const [n,hue,rise=.33]=gate.boards
+   for(let j=0;j<n;j++){
+     const v=h-(j+1)*rise
+     flat(0,w,v+.018,v+rise,j%2?hue:c)
+     bar(0,v,w,v,.018,.037)
+   }
+   for(const a of [.026,w/2,w-.026])bar(a,0,a,h,.029,.045)
+   return
+ }
+ if(iron==='bastidor'){
+   const split=w*.323
+   for(const z of [.054,.475,.963,1.465,h-.025])bar(0,z,w,z,.048,.035)
+   bar(split,0,split,h,.08,.047)
+   flat(0,w,.055,.466,c,.019)
+   return
+ }
+ if(iron==='dosTramos'){
+   const n=Math.floor(w/.183)
+   bar(0,h*.708,w,h*.708,.055,.041)
+   for(let j=1;j<n;j++)bar(w*j/n,.076,w*j/n,h*.708,.039,.037)
+   for(let j=1;j<3*n;j++)bar(w*j/(3*n),h*.708,w*j/(3*n),h-.042,.01,.036)
+   return
+ }
+ if(iron==='diamantes'){
+   const n=Math.max(1,Math.round(w/.153))
+   for(let j=1;j<n;j++)bar(w*j/n,.076,w*j/n,h-.045,.019,.016)
+   for(const z of [.076,h-.053])bar(0,z,w,z,.039,.037)
+   for(let j=0;j<2;j++){
+     const x=w*(.25+j*.5)
+     for(const side of [-1,1])for(const z of [.129,h-.109])
+       bar(x+side*(w*.25-.082),h*.5,x,z,.038,.046)
+   }
+   return
+ }
  if(iron==='filigrana'){
    for(let j=1;j<8;j++){
      const x=w*j/8
@@ -24,6 +59,18 @@ export function ironwork(gate,{at,grade,face,block}){
      const v=k=>[w*(.5+side*.263)+s*(.214*k+.026*Math.sin(k*6.28)),.786+.079*Math.sin(k*4.912)**2]
      for(let k=0;k<11;k++)bar(...v(k/11),...v((k+1)/11),.014)
    }
+   return
+ }
+ if(iron==='tablas'){
+   const [step,thick,cross=.114,hinge=false]=gate.laths
+   const n=Math.max(2,Math.round(w/step))
+   for(let i=0;i<n;i++){
+     const x=l+w*(i+.5)/n
+     const start=gate.apron?.[0]??.045
+     block(c,x,y+(h+start)/2,d,thick,h-start,.049)
+   }
+   for(const a of [.125,h-cross])block(c,u,y+a,d+.04,w,.048,.045)
+   if(hinge)block(c,u,y+h*.492,d+.029,w,.052,.044)
    return
  }
  if(iron==='varillas'||iron==='parejas'){
@@ -239,7 +286,7 @@ export function ironwork(gate,{at,grade,face,block}){
        }
      }
    }
-   if(!grate&&!curled){
+   if(!grate&&!curled&&bow>0){
      bar(w*.5,h,w*.5,h+bow,.024,.044)
      circle(w*.5,h+bow/2,.143,bow*.461,.016)
      for(const side of [-1,1]){

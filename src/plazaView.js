@@ -1,5 +1,7 @@
-import {parkFacade,twinFacade,foldedShade} from './parkFacade.js'
+import {twinFacade,foldedShade} from './parkFacade.js'
 import {senillarView} from './senillarView.js'
+import {passageSigns} from './parcelasA/pasaje.js'
+import {pharmacyCorner} from './parcelasA/rotuloCapri.js'
 import {supermarketView} from './parcelasA/rotulos.js'
 import {approachClinic} from './parcelasA/clinica.js'
 import {plazaSites as sites} from './plaza.js'
@@ -9,7 +11,7 @@ import {terraceTable} from './beachBusinessView.js'
 
 const brick='#b8603c',clay='#b54530',red='#cb4526',buff='#f2d5a5',sea='#417584'
 const blue='#244c8a',slate='#6d7476',pale='#ced3cb',sugar='#f8eed9',dusk='#514a47'
-const jade='#74a17e',pine='#175037',plum='#754884',ochre='#b08c4e',straw='#ccad71'
+const pine='#175037',plum='#754884',ochre='#b08c4e',straw='#ccad71'
 const half=Math.PI*.5
 
 // Handrails are continuous, with differently folded sunshades in each bay.
@@ -45,8 +47,6 @@ function front(view,p,{x=0,z=0,width=12,bays=4,step=3.14,start=3.32,levels=5,
        const span=depth+.27
        const a=Math.atan2(len,span),t=span/Math.cos(a),top=step-.226
        b(cloth,v,z+.2+span*.5,y+top-len*.5,pitch-.174,.065,t,0,a)
-       if(cloth===jade)for(let k=-6;k<=6;k++)
-         b('#f9efdd',v+k*pitch/14,z+.2+span*.5,y+top-len*.5+.013,pitch*.034,.088,t,0,a)
        b(cloth,v,z+.2+span,y+top-len-.099,pitch-.158,.239,.04)
        for(const k of [-1,1])b(white,v+k*(pitch*.5-.129),z+.2+span*.5,y+top-len*.5-.034,.035,.057,t+.079,0,a)
      }else b(cloth,v,z+.34,y+step-.222,pitch-.194,.134,.173)
@@ -99,33 +99,11 @@ function lamp(view,p,x,z,h){
  }
 }
 function dwellings(view){
- front(view,sites.tramontana,{width:14.821,bays:5,levels:6,step:3.164,start:3.512,wall:buff,slab:'#e4c594',cloth:'#e1562f',depth:1.482})
- front(view,sites.farmacia,{width:59.983,x:-26.01,bays:13,levels:4,start:3.283,step:3.143,slab:jade,wall:ivory,cloth:jade,alternate:6,depth:1.176})
  front(view,sites.geminis,twinFacade)
- const india=kit(view,sites.india)
- const side=india.q(-4.699,-20.4,-half)
- const {b,floor}=kit(view,side)
- floor('#c7a185',0,1.31,41.146,3.407,.045)
- canopy(view,side,0,.948,41.776,2.323,3.244)
- for(let i=-5;i<=5;i++){
-   const x=i*3.823
-   b(white,x-1.784,1.946,1.615,.324,3.274,.314)
-   b(blue,x,.132,1.517,2.923,1.896,.14)
-   for(let j=0;j<12;j++)b('#334470',x,.207,.623+j*.155,2.941,.025,.021)
-   b(white,x,.112,.522,3.208,.091,.314)
- }
- const sa=kit(view,sites.saona)
- const wing=sa.q(-17.751,-28.11,-1.139)
- front(view,wing,parkFacade)
- const {b:r}=kit(view,sites.tramontana)
- for(const x of [-7.121,7.144])r(white,x,-7.718,22.603,.213,.724,15.292)
- r('#e5dfcd',0,-2.628,22.558,14.611,.27,5.388)
- r(buff,2.785,-5.941,23.38,4.633,1.746,4.862)
- r(white,2.785,-5.941,24.264,4.975,.144,5.015)
- for(const x of [-5.633,-3.417,-1.201]){
-   r(pale,x,-4.839,23.136,1.613,1.125,1.764)
-   r(ink,x,-3.945,23.176,1.211,.738,.084)
- }
+ // The columned gallery and the folded balconies are part of the
+ // measured building shell. The small signs still use the shop atlas.
+ passageSigns(view,sites)
+ // The three towers beside Saona now share the surveyed balcony renderer.
 }
 
 function santVicent(view){
@@ -134,15 +112,7 @@ function santVicent(view){
    floor('#d8c8a9',3.216,3.376,14.325,7.23,.077,'#e3cfb5')
    floor('#ddc7ae',-.657,9.531,2.911,7.295,.062)
    for(let j=0;j<4;j++)b(sugar,-.647,5.811+.275*j,.122-.026*j,3.438,.118,.316)
-   for(let i=0;i<5;i++){
-     const y=3.466+3.082*i
-     b(white,3.434,.455,y,12.546,.167,1.034)
-     screen(view,p,3.434,.956,y+1.076,12.413)
-     if(i%3!==1){
-       b(i===1?ivory:red,1.369,.894,y+2.457,6.821,.081,1.734,0,.409)
-       b(red,1.369,1.672,y+2.037,6.821,.211,.059)
-     }
-   }
+   // Upper galleries now follow the surveyed twin stacks in santVicent.
  }
  {
    const p=sites.playa,{b,floor}=kit(view,p)
@@ -162,18 +132,7 @@ function santVicent(view){
    sign('Centro Veterinario',6.062,11.259,3.345,3.478,.714,white,plum)
  }
  supermarketView(view,sites.consum)
- {
-   const p=sites.farmacia,{floor,b,sign}=kit(view,p)
-   floor('#cda383',1.514,5.763,4.709,11.656,.048,'#d7ad90')
-   floor('#67864c',5.565,3.63,2.963,7.279,.044)
-   for(let j=0;j<11;j++)floor('#e5d5ba',1.635,.531+j,4.617,.096,.06)
-   const end=kit(view,kit(view,p).q(4.391,-3.347,half))
-   end.b(white,0,0,1.451,6.75,3.074,.167)
-   end.sign('FARMACIA',-.33,.125,2.479,4.565,.553,pine,white)
-   mirror(view,end.p,.93,.103,1.219,2.151,2.15,2)
-   b(pine,3.476,.436,2.272,.314,.161,.967)
-   sign('8',3.478,.928,2.262,.353,.408,pine,ivory)
- }
+ pharmacyCorner(view)
  {
    const p=sites.sol,{floor,b,sign}=kit(view,p)
    floor('#c6a988',.014,2.619,23.179,5.503,.065,'#d3b392')
@@ -182,15 +141,7 @@ function santVicent(view){
      b(brick,x,4.332,.583,.349,1.236,.354)
      b(white,x,4.332,1.21,.418,.089,.415)
    }
-   for(let i=0;i<4;i++){
-     const y=3.346+i*3.112
-     b(buff,-1.727,.714,y,28.021,.239,1.49)
-     screen(view,p,-1.727,1.417,y+1.027,27.792,ink)
-     for(const x of [-13.84,-8.222,-2.61,3.008,8.62]){
-       b(sugar,x,.665,y+1.528,.311,3.212,1.41)
-       if(i!==3)b(white,x+2.473,1.387,y+2.943,4.572,.189,.201)
-     }
-   }
+   // The two wings sit on either side of the solid central wall.
    b(ink,-2.968,.156,1.493,1.591,3.016,.181)
    b(white,-2.977,.241,2.731,1.661,.338,.113)
    sign('4',-2.966,.306,2.735,.378,.281,white,dusk)
@@ -222,19 +173,8 @@ function seaGardens(view){
    mirror(view,p,8.532,7.52,1.761,8.781,2.896,8)
  }
  {
-   const p=sites.tramontana,{floor,b,t}=kit(view,p)
-   floor('#75954c',.06,5.536,17.97,5.066,.046)
-   floor('#cbb69a',.087,1.642,16.334,3.331,.066)
-   floor('#e2c7a6',-.624,5.704,4.595,11.499,.072)
-   floor('#d29f7a',-3.63,7.556,1.788,7.489,.061)
-   for(let j=0;j<12;j++)floor('#ca9c76',-.66,j*.912,4.488,.063,.086)
-   canopy(view,p,0,1.548,14.925,3.394,3.204,buff)
-   for(let i=0;i<3;i++){
-     const x=5.238+i*.917,y=6.874-i*.267
-     t(slate,x,5.226,y*.503,.048,y,.048)
-     b(i===2?'#25659b':clay,x+.52,5.226,y-.529,1.141,.713,.063,-.516)
-     if(i===1)b('#f3bc47',x+.533,5.248,y-.528,1.141,.379,.078,-.516)
-   }
+   const p=sites.pouet
+   canopy(view,p,-.033,1.515,14.803,3.182,2.878,buff)
  }
  {
    const p=sites.india,{floor,b}=kit(view,p)

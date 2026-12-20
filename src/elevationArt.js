@@ -12,7 +12,7 @@ import {summerElevation} from './summerShops.js'
 import {musicElevation} from './musicShops.js'
 import {avenueElevation} from './avenueShops.js'
 import {townElevation} from './oldTownShops.js'
-import {shoreShops,townShops,avenueShops,avenueSides,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaShops,nordShops,pinarShops,tomasShops,tomasSides,bayerShops,bayerSides} from './shopStyle.js'
+import {shoreShops,townShops,avenueShops,avenueSides,musicShops,summerShops,eurosolShops,hotelShops,ribaltaShops,plazaPanels,nordShops,pinarShops,tomasShops,tomasSides,bayerShops,bayerSides} from './shopStyle.js'
 import {shoreElevation} from './shoreShops.js'
 
 // A handful of characteristic elevations do not fit a strip of shop windows.
@@ -73,7 +73,7 @@ export function elevationArt(c,id){
    pinarElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(nordShops.includes(id)){
    nordElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
- }else if(plazaShops.includes(id)){
+ }else if(plazaPanels.includes(id)){
    plazaElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
  }else if(ribaltaShops.includes(id)){
    ribaltaElevation(id,{c,paint,window,text,oval,shade,framed,leaves})

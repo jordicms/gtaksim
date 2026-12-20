@@ -2,6 +2,7 @@ import {plazas,farola,murete,cotaAcceso,nivel,paneles,esquinas} from './viario/c
 import {dist,lineX,segment,random} from './geo.js'
 import {plazaEnd,walkLine} from './torreon.js'
 import {footprint} from './ratlla.js'
+import {seafront,surveyedPromenade} from './parcelasA/tapiasArtola.js'
 
 export const hotelEnd=-1668.6
 const links=[24030674,24034297,24034433,24034434,28422886,222650545,414546041,414546042,842370171,842370185]
@@ -73,7 +74,8 @@ export function villasPlan(map,obstacles=[]){
    return !path?0:path.wood?.018:.024
  }
  const walls=[],props=[],cuts=[hotelEnd,plazaEnd]
- for(const z of plantilla)cuts.push(z-2.33,z+2.33)
+ const measured = surveyedPromenade(map)
+ for (const z of plantilla) cuts.push(z - 2.33, z + 2.33)
  for(const [,z] of path)cuts.push(z)
  for(let z=hotelEnd+3.45;z<plazaEnd;z+=3.45)cuts.push(z)
  const points=[...new Set(cuts)].sort((a,b)=>a-b)
@@ -94,8 +96,11 @@ export function villasPlan(map,obstacles=[]){
      mar(zs[0],zs[1])
      for(let j=2;j<zs.length;j++)extra.push([zs[j-1],zs[j]])
    }
-   if(z< -110&&z> -1656&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
-     wall(Math.floor(z/16)%3?'garden':'rail',at(a,-5.27),at(b,-5.27),.23)
+   if(z< -110&&z> -1656&&!measured(z)&&!portico(z)&&!court(z)&&!terrace(z)&&!davalos(z)&&gates.every(t=>Math.abs(t-z)>5.5)){
+     // Rematar el último paño inferido en la esquina medida de Tamarindos.
+     // El eje genérico dejaba aquí una abertura transitable de 1,40 m.
+     const end=measured(b)?seafront[0].b:at(b,-5.27)
+     wall(Math.floor(z/16)%3?'garden':'rail',at(a,-5.27),end,.23)
    }
  }
  for(const [a,b] of extra)mar(a,b)

@@ -1,3 +1,5 @@
+import {paseo52,origin} from './plataforma.js'
+
 // Descending drives to the garage doors. The well starts
 // inside the lot. It never removes the sidewalk or the external threshold.
 // Use the same convex terrain cutter as the basements of Ramón y Cajal.
@@ -49,6 +51,28 @@ export function driveway(row,gate,{at,grade,face,block,plane}){
  plane(gate.shutter??'#64554b','persiana',l,r,z1-.065,top,depth-.115)
  for(const x of [l-.075,r+.075])block(tint,x,z1+1.076,depth-.112,.19,2.54,.236)
  block(tint,u+sweep,top+.051,depth-.048,w+.361,.226,.41)
+ if(gate.roofed){
+   // The long sheet roof is independent of the slope of the descent.
+   const [first,high,fall,shade]=gate.roofed
+   const c='#4a4b4d',span=half+.089
+   const bar=(side,z,h=0)=>at(x(side*span,z),z0+high+fall*(z-first)/(depth-first)+h,z)
+   for(const dir of [-1,1]){
+     const p=(z,h)=>bar(dir,z,h)
+     face(c,null,p(first,0),p(depth,0),p(depth,-.137),p(first,-.137))
+     for(let i=0;i<5;i++){
+       const z=first+i*(depth-first)/4,a=x(dir*span,z),lo=grade(a,z)-.203,hi=p(z,-.019)[1]
+       block(c,a,(lo+hi)/2,z,.088,hi-lo,.102)
+     }
+   }
+   for(const [z,d]of [[first,1],[depth,-1]]){
+     face(c,null,bar(-1,z),bar(1,z),bar(1,z,-.139),bar(-1,z,-.139))
+     for(let j=0;j<21;j++){
+       const s=j/10.5-1
+       face('#b8b2a1',null,bar(s,z,.031),bar(s+.054,z,.031),bar(s+.054,z+d*.611,.031),bar(s,z+d*.611,.031))
+     }
+   }
+   for(const v of [0,-.116])face(shade,null,bar(-1,first,v),bar(1,first,v),bar(1,depth,v),bar(-1,depth,v))
+ }
  if(canopy){
    const h=top-.068
    block('#c8b49b',u+sweep,h,depth-1.026,w+.199,.111,2.084)
@@ -76,6 +100,7 @@ export function approachSteps(map,height){
  }))
  const down=driveLevels(map,height)
  const decks=map.landings.map(s=>({...s,level:height(...s.origin)}))
+ if(map.rows.some(t=>t.deck52))decks.push({...paseo52(height),level:height(...origin)})
  if(!flights.length&&!down&&!decks.length)return
  return (x,z)=>{
    const level=down?.(x,z)
@@ -129,9 +154,12 @@ function driveLevels(lots,height){
  }
  if(!profiles.length)return
  const x0=Math.min(...profiles.map(p=>p.x-p.depth-p.half)),x1=Math.max(...profiles.map(p=>p.x+p.depth+p.half))
- const z0=Math.min(...profiles.map(p=>p.z-p.depth-p.half)),z1=Math.max(...profiles.map(p=>p.z+p.depth+p.half))
- // Fuera de este recuadro la calzada es exactamente la de siempre.
- const near=(x,z,r=12)=>x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r
+ // Keep the original road function between distant properties as well
+ // as beyond them. Widen only the approach to each individual ramp.
+ const near=(x,z,r=12)=>x>x0-r&&x<x1+r&&profiles.some(p=>{
+   const u=x-p.x,v=z-p.z,d=u*p.dz-v*p.dx
+   return d> -r&&d<p.depth+r&&Math.abs(u*p.dx+v*p.dz+p.u-p.at(Math.max(0,Math.min(p.depth,d))))<p.half+r
+ })
  return Object.assign((x,z)=>{
    if(x<x0||x>x1)return
    for(const p of profiles){
@@ -144,7 +172,7 @@ function driveLevels(lots,height){
 }
 // The car and driver can be on different surfaces after getting out.
 // Feet already use pavement(). Keep the road solver and the terrain
-// unchanged outside the three cuts through the private garden.
+// unchanged outside the cuts through the private garden.
 export function withDrives(s,bridge,lots,road){
  if(!bridge||!road)return bridge
  const down=driveLevels(lots,road)
@@ -153,7 +181,7 @@ export function withDrives(s,bridge,lots,road){
  return {...bridge,heightFor(v){
    const h=bridge.heightFor(v)
    if(h!==road||!(v===s||v===s.car||v?.parked))return h
-   // Lejos de las tres rampas se devuelve la misma función de calzada.
+   // Lejos de las rampas se devuelve la misma función de calzada.
    const p=v===s?s.car:v.p||v
    return p&&down.near(p[0],p[1])?deck:h
  }}
@@ -163,11 +191,12 @@ function openDrive(row,gate,{at,grade,face,block,plane}){
  const {at:along,level,start,depth,half,base}=descent(row,gate,grade)
  const c='#f8f6ee',gray='#7d7e80',kind=gate.open
  const floor=(x,d,h=0)=>at(along(d,x),level(d,x)+h,d)
- const colour=kind==='lamas'?'#aca49c':'#b0a698'
+ const modern=kind==='corte'
+ const colour=modern?'#a4a2a3':kind==='lamas'?'#aca49c':'#b0a698'
  const count=Math.ceil(depth/1.125)
  for(let j=0;j<count;j++){
    const a=j?start+(j-1)*(depth-start)/(count-1):0,b=start+j*(depth-start)/(count-1)
-   face(colour,'ceramica',floor(-half,a),floor(half,a),floor(half,b),floor(-half,b))
+   face(colour,modern?null:'ceramica',floor(-half,a),floor(half,a),floor(half,b),floor(-half,b))
    if(j===0)face('#aaa297',null,floor(-half,a,-.53),floor(half,a,-.53),floor(half,a),floor(-half,a))
    if(j===1||j===count-1){
      const z=a+.043
@@ -179,12 +208,16 @@ function openDrive(row,gate,{at,grade,face,block,plane}){
    }
    for(const s of [-1,1]){
      const v=s*(half-.04),outer=s*(half+.13)
-     const high=kind==='lamas'?1.31:kind==='norte'&&s<0?1.688:.847
+     const high=modern?(s<0?.757:1.923):kind==='lamas'?1.31:kind==='norte'&&s<0?1.688:.847
      const edge=(x,d,y=0)=>at(along(d,x),grade(along(d,x),d)+high+y,d)
-     face(c,j%3===0?'viejo':null,floor(v,a,-.102),floor(v,b,-.102),edge(v,b),edge(v,a))
+     face(c,!modern&&j%3===0?'viejo':null,floor(v,a,-.102),floor(v,b,-.102),edge(v,b),edge(v,a))
      face('#f4f1e7',null,edge(outer,b,-high-.39),edge(outer,a,-high-.39),edge(outer,a),edge(outer,b))
      face(c,null,edge(v,a),edge(v,b),edge(outer,b),edge(outer,a))
      if(!j)face(c,'viejo',edge(outer,0,-high-.44),edge(v,0,-high-.44),edge(v,0),edge(outer,0))
+     if(modern&&s>0){
+       face('#858585',null,edge(v-.008,a,-.764),edge(v-.008,b,-.764),edge(v-.008,b),edge(v-.008,a))
+       face('#f4eddd',null,edge(v-.031,a,-1.082),edge(v-.031,b,-1.082),edge(v-.031,b,-1.041),edge(v-.031,a,-1.041))
+     }
      if(kind==='sur'){
        const x=v-s*.011
        face('#af7052',null,floor(x,a,-.034),floor(x,b,-.034),floor(x,b,.143),floor(x,a,.143))
@@ -206,6 +239,11 @@ function openDrive(row,gate,{at,grade,face,block,plane}){
  plane(gray,'nervios',l,r,base-.071,lintel-.259,depth-.117,0,2)
  plane('#b3b0a4','simple',l,r,lintel-.26,lintel,depth-.133,0,2)
  for(const x of [l+.024,side,r-.024])block(gray,x,base+1.07,depth-.113,.072,2.229,.09)
+ if(modern){
+   block('#d5d3cd',x,lintel+.648,depth,half*2+.154,1.323,.384)
+   block(c,x,lintel+1.301,depth,half*2+.399,.159,.767)
+   return
+ }
  if(kind!=='sur')plane('#a19e92','simple',l,side,base+.051,lintel-.24,depth-.153)
  block('#807f7b',kind==='sur'?r-.416:l+.418,base+1.1,depth-.179,.807,.041,.045)
  block('#eeeadd',x,lintel+.287,depth-.23,half*2+.292,.655,1.442)

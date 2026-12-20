@@ -66,7 +66,9 @@ export const estatut=[
  [20520,2,'-902.4,-38.4/-901.8,-44.8/3','2ct',{tone:'#ecdabe',trim:'#e7d8c0',frame:'#423b35',ground:[hatch(.192,1.13),hatch(.466,1.074),hatch(.823,.927)],
    rows:[[[.206,1.14,'media'],[.459,1.075,'cerrada'],[.831,.924,'media']],[]],cap:['barras',2,.613,grey]}],
  // The wall of El Corralet ends with a separate slit and a beaded curtain.
- [19902,7,'-908.8,-53.8/-909.1,-50.1/1','2dc',{...stone,ground:[[.555,1.055,'cortina',.087,2.347]],screen:[1,.338],
+ [19902,7,'-908.8,-53.8/-909.1,-50.1/1','2eb',{...stone,finish:'mamposteria',
+   patches:[[.107,.197,1.264,.391,milk,'chapa'],[.814,.457,1.035,.681,milk,'chapa'],[.923,.247,1.078,.587,milk,'chapa']],
+   ground:[[.555,1.055,'cortina',.087,2.347]],screen:[1,.338],
    upper:[[.544,.789,'cortina',.127,2.554]],rails:[[.533,1.317,.447,'barras','#614b3b']],eave:.43,
    ledges:[[.553,2.462,2.903,.138,.568,milk]]}],
  [19901,0,'-909.1,-50.1/-909.5,-45.4/2','2dc',{...plaster,ground:[[.497,2.513,'liston',.047,2.532,'#573f36']],dado:[milk,3.196,'cuadro'],upper:[[.476,1.789,'media']],

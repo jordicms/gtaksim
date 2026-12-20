@@ -21,10 +21,44 @@ import {balaustres} from './balaustres.js'
 import {ramales} from './ramales.js'
 import {jazmin} from './jazmin.js'
 import {goya} from './goya.js'
+import {corteJardin} from './corteJardin.js'
+import {patioCapri} from './patioCapri.js'
+import {jardinesMagna} from './jardinesMagna.js'
+import {tapiasFranjas} from './tapiasFranjas.js'
+import {tapiasArtola} from './tapiasArtola.js'
+import {tapiasTorre} from './tapiasTorre.js'
+import {tapiasRepos} from './tapiasRepos.js'
+import {tapiasDomingo} from './tapiasDomingo.js'
+import {tapiasTorreon} from './tapiasTorreon.js'
+import {tapiasCorte77} from './tapiasCorte77.js'
+import {tapiasPouet} from './tapiasPouet.js'
+import {lindesParque} from './lindesParque.js'
+import {tapiasChimenea} from './tapiasChimenea.js'
+import {lindes16} from './lindes16.js'
+import {lindes17} from './lindes17.js'
+import {lindes15} from './lindes15.js'
+import {tapiasDolors} from './tapiasDolors.js'
 // Coordinates follow the outer face, from left to right with the observer
 // in the street. Positive recess lies INSIDE the lot. A plot number indexes
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
+ ...tapiasDolors,
+ ...lindes15,
+ ...lindes17,
+ ...lindes16,
+ ...tapiasChimenea,
+ ...lindesParque,
+ ...tapiasPouet,
+ ...tapiasCorte77,
+ ...tapiasTorreon,
+ ...tapiasDomingo,
+ ...tapiasRepos,
+ ...tapiasTorre,
+ ...tapiasArtola,
+ ...tapiasFranjas,
+ ...jardinesMagna,
+ ...patioCapri,
+ ...corteJardin,
  ...goya,
  ...jazmin,
  ...ramales,

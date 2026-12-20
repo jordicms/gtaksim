@@ -3,7 +3,9 @@ import {parkingPlan} from './chapa.js'
 import {porticoPlan} from './galerias.js'
 import {stairCurve} from './torreta.js'
 import {dist} from '../geo.js'
-import {surveyedFaces,edgeId} from './alzados.js'
+import {balconyPosts} from './curvas.js'
+import {posts52} from './plataforma.js'
+import {surveyedFaces,matches,validCorte} from './alzados.js'
 
 // A BU ring can represent the outside of an upstairs gallery. Recess
 // ONLY the walkable bays of its ground floor. Return each pier to the
@@ -11,12 +13,37 @@ import {surveyedFaces,edgeId} from './alzados.js'
 export function privateGround(map){
  const buildings=map.buildings
  const replacements=new Map(),arcades=new Map()
+ const joined=validCorte(buildings),rings=new Set()
  for(const [id,i,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
-   if(!b||edgeId(b,i)!==stamp)continue
+   if(!matches(b,i,stamp,f))continue
+   if(f.cantilever){
+     // The supporting wall belongs to the neighbouring building. Keep
+     // only a narrow bearing strip behind it at pedestrian level.
+     const [,j]=f.cantilever,n=b.p.length,a=b.p[j],c=b.p[(j+1)%n]
+     const from=(v,d)=>v.map((q,k)=>q+.064*(q-d[k])/dist(v,d))
+     arcades.set(id,[[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]])
+     continue
+   }
+   if(f.envelope){
+     arcades.set(id,[f.envelope.ring])
+     continue
+   }
+   if(f.magna){
+     arcades.set(id,f.magna.ground)
+     continue
+   }
+   if(f.joint==='52'){
+     if(joined)rings.add(id)
+     continue
+   }
    if(f.cornerPorch){
      const {body,pillar,step}=cornerPlan(b.p,i,f.cornerPorch)
      arcades.set(id,[body,pillar,...step?.guards??[]])
+     continue
+   }
+   if(f.stack){
+     arcades.set(id,balconyPosts(f.stack))
      continue
    }
    if(f.shelter){
@@ -37,11 +64,23 @@ export function privateGround(map){
      continue
    }
    const profile=[]
-   for(const {t,w,d} of slots.reverse()){
+   for(const {t,w,d,posts} of slots.reverse()){
      const u=len*(1-t),l=u-w/2,r=u+w/2
      profile.push(point(l,0),point(l,d),point(r,d),point(r,0))
+     for(const [x,width,back=.04] of posts||[]){
+       const q=r-x*w,left=q-width/2,right=q+width/2
+       if(!arcades.has(id))arcades.set(id,[null])
+       arcades.get(id).push([point(left,back),point(right,back),point(right,back+width),point(left,back+width)])
+     }
    }
    replacements.get(id)[i]=profile
+ }
+ // Each of the old solid footprints is replaced by part of the same
+ // colonnade. The remaining posts are indexed after the source buildings.
+ if(rings.size){
+   const parts=posts52()
+   for(const id of rings)arcades.set(id,[parts.shift()])
+   arcades.get(rings.values().next().value).push(...parts)
  }
  if(!replacements.size&&!arcades.size)return buildings
  const out=buildings.slice()
@@ -50,7 +89,7 @@ export function privateGround(map){
    out[id]={...b,p:b.p.flatMap((p,i)=>faces[i]?[p,...faces[i]]:[p])}
  }
  for(const [id,piers]of arcades){
-   out[id]={p:piers[0]}
+   if(piers[0])out[id]={p:piers[0]}
    for(const p of piers.slice(1))out.push({p})
  }
  return out

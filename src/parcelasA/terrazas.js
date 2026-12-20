@@ -35,9 +35,33 @@ export function loggias(brush,a,f,low,far){
      surface('#a79781',r,k,l,k)
      surface(lining,l,k,l,b)
      surface(lining,r,b,r,k)
+     // Solid sloped sill over the masonry base of a recessed dormer.
+     // The walkable facade line is unchanged, including in the low LOD.
+     if(box.incline){
+       const [up,c]=box.incline
+       quad(c,point(l,b,0),point(r,b,0),point(r,b+up,-d),point(l,b+up,-d))
+     }
      panel(inside,x,b,-d,w,k-b)
      // A round corner post covers the solid end of the opening. Its
      // centre sits in the end pier, outside the traversable span.
+     // One continuous setback between the walls at the ends. Only
+     // the pillars split the walking space under the common beam.
+     for(const [t,p,back=.04,corbel] of box.posts||[]){
+       const mid=l+w*t
+       slab(trim,mid,b,p,k-b,-back,-back-p)
+       if(!far)slab(trim,mid,k-.221,p*.758,.223,.126,-d+.031)
+       if(corbel){
+         for(const side of [-1,1]){
+           const steps=far?3:8
+           for(let j=0;j<steps;j++){
+             const u=Math.PI*.5*(j+.5)/steps
+             const tail=corbel*(1-Math.cos(u))
+             const hi=corbel*(1-Math.sin(j/steps*Math.PI/2))
+             slab(trim,mid+side*(p+tail)/2,k-hi,tail+.014,hi+.014,-back-.012,-back-p+.012)
+           }
+         }
+       }
+     }
      if(box.plates&&!far)porchDetails(brush,point,l,w,d,box.plates)
      if(box.column){
        const [side,diameter,c=trim]=box.column
@@ -57,8 +81,8 @@ export function loggias(brush,a,f,low,far){
          if(!far)quad(tint,v(j,0,.03),v(j+1,0,.03),v(j+1,rim,.03),v(j,rim,.03))
        }
      }
-     if(box.slots)for(const [t,w,b,h,pattern,paint='#ffffff',rail] of box.slots){
-       const u=l+box.w*t
+     if(box.slots)for(const [t,w,bottom,h,pattern,paint='#ffffff',rail] of box.slots){
+       const u=l+box.w*t,b=bottom+(box.relative?y:0)
        if(box.timber&&pattern==='lacado'){
          panel('#483326',u,b-.03,-d+.018,w+.078,h+.064)
          panel(paint,u,b,-d+.026,w,h)

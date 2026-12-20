@@ -87,7 +87,42 @@ function conifers(row,{at,grade,face}){
    }
  }
 }
+// Cast blocks with two offset rows of shallow arches on Bernat Artola.
+// Follow the two fence grades. Keep a soffit beneath each curved lintel,
+// so the openings are visible even when looking along the wall.
+function breeze(row,{at,grade,face}){
+ const [rows,span,rise,tint,curve=true]=row.breeze
+ const [high,depth]=row.wall,edge=depth*.63
+ for(const [l,r]of row.spans){
+   const count=Math.max(1,Math.round((r-l)/span)),dx=(r-l)/count
+   const y0=grade(l)+high,slope=(grade(r)-grade(l))/(r-l)
+   const p=(u,y,v=0)=>at(u,y0+y+(u-l)*slope,depth*.14+v)
+   function panel(a,b,h,k,top){
+     face(tint,null,p(a,h),p(b,k),p(b,top),p(a,top))
+     face(tint,null,p(b,k,edge),p(a,h,edge),p(a,top,edge),p(b,top,edge))
+     face('#c0b9ab',null,p(a,h,edge),p(b,k,edge),p(b,k),p(a,h))
+   }
+   for(let j=0;j<rows;j++){
+     const y=j*rise,top=y+rise,off=curve&&j%2?.5:0
+     for(let i=0;i<count+off;i++){
+       const x=l+(i-off)*dx
+       const a=Math.max(x,l),b=Math.min(x+dx,r),margin=dx*(curve?.092:.077)
+       panel(a,a+margin,y,y,top)
+       panel(b-margin,b,y,y,top)
+       for(const u of [a+margin,b-margin]){
+         face('#ddd6ca',null,p(u,y),p(u,top),p(u,top,edge),p(u,y,edge))
+       }
+       const n=curve?6:1
+       const arc=k=>curve?y+rise*(.397+.397*Math.sqrt(Math.max(0,1-(2*k/n-1)**2))):top-.029
+       const along=k=>a+margin+(b-a-2*margin)*k/n
+       for(let k=0;k<n;k++)panel(along(k),along(k+1),arc(k),arc(k+1),top)
+     }
+     face(tint,null,p(l,top),p(r,top),p(r,top,edge),p(l,top,edge))
+   }
+ }
+}
 export function localEdge(row,painter){
+ if(row.breeze)breeze(row,painter)
  const {at,grade,face,solid,block,plane}=painter
  const {wall:[high,depth]}=row
  if(row.conifers)conifers(row,painter)

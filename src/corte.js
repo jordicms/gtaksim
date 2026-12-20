@@ -1,5 +1,6 @@
 import {clamp,dist,lineX,move,segment} from './geo.js'
 import {footprint,localPoint} from './ratlla.js'
+import {surveyedReturn} from './parcelasA/retornos.js'
 import {trafficModel} from './vehicles.js'
 
 // Z decreases towards the Torreón. Positive normal offsets face the sea.
@@ -89,7 +90,7 @@ export function cortePlan(map,obstacles=[],parked=[]){
    const edge=t=>pos(t,side>0?curb(t)+1.86:inlandCurb(t)-1.81)
    const start=edge(a),end=edge(b),l=dist(start,end)
    const p=[(start[0]+end[0])/2,(start[1]+end[1])/2,Math.atan2(end[0]-start[0],end[1]-start[1])]
-   if(nearPath(p,1.52))continue
+   if(nearPath(p,1.52)||surveyedReturn(map,side,p))continue
    const style=side<0?z<240?'rail':'green':z<209?'slats':z<279?'white':z<342?'stone':'rail'
    fences.push({p,side,l,style,z})
    obstacles.push({p:footprint(p,.26,l)})

@@ -142,6 +142,7 @@ const creusStyles={
  'caliu':['marfil','none','thin','white'],
  'cristaleria-paolo-paterno':['azul','none','script','brick'],
  'azahar-1991':['mar','none','serif','white'],
+ 'sapa-nails':['marfil','none','thin','white'],
  'nou-casino':['botella','none','caps','stone'],
 }
 const salinesStyles={
@@ -423,7 +424,7 @@ export const centreSides={
  'oliver-lattice':'latelier-de-clara',
  'oliver-16':'servitrama-sl',
  'creus-2':'caliu',
- 'azahar-portal':'azahar-1991',
+ 'sapa-entrada':'sapa-nails',
  'casino-curtains':'nou-casino',
  'casino-hall':'nou-casino',
  'casino-steps':'nou-casino',
@@ -597,6 +598,10 @@ export const plazaShops=[
  'viceversa','rogesmar-gran-av-jaume-i-17','vicente-bayo','pizzeria-l-etrusquino',
  'mares-benicassim','maui-sup-surf'
 ]
+// Fronts reached through residential gardens share the promenade's
+// painting tools. Their paths and hard surfaces belong to the plot.
+const gardenShops=['cosa-mia']
+export const plazaPanels=[...plazaShops,...gardenShops]
 export const ribaltaShops=['coaliment','hula-hula-bar','thelma','b-i-ptanegra','farmacia-azulmar',
  'tele-y-salva','autoservicio-heliopolis','casa-sergio','estetica-152','prensa-152',
  'pasteleria-152','frutas-paradis','lucuma-beach']
@@ -604,7 +609,7 @@ export const upperShops=['la-lluna','piropo','la-maranya','el-tinglao-pub','ay-c
  'l-anden','st-pauli','acapulco','kaotico','la-llar',
  'el-corb','benicas-asesores']
 export const elevations=['veintiseis','la-taverna','4-bis-bistro','la-vina','antonio-mata',
- 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...centreShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops]
+ 'restaurante-azahar','intelier-bonaire','hotel-albades','camping-florida','servigroup-trinimar','hotel-sunna',...shoreShops,...townShops,...avenueShops,...centreShops,...musicShops,...summerShops,...eurosolShops,...hotelShops,...ribaltaShops,...plazaShops,...nordShops,...pinarShops,...tomasShops,...bayerShops,...gardenShops]
 // Tile slots are independent of the text-only fasciae. The extra panels
 // cover a second storey, plus two corners seen from the adjoining street.
 export const tomasSides={'mamma-side':'mamma-luisa','bazar-side':'merca-euro-sant-tomas',
@@ -883,6 +888,7 @@ const tailored={
  'la-terraza':['botella','linen','script'],
  'torreon':['marfil','linen','serif'],
  'saona':['marfil','linen','thin'],
+ 'cosa-mia':['marfil','none','serif'],
  'habanero':['botella','stripe','serif'],
  'botavara':['azulejo','linen','serif','white'],
  'pizzeria-san-luis':['negro','none','caps','white'],
