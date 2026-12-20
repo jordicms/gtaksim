@@ -77,7 +77,8 @@ export function elementos(f){
  row(m,1,.49,'lamp',[-424,-455])
  place(m,-425,2.18,'litter')
  for(const [x,z,h] of [[-239,-922,7.2],[-260,-919.6,8.2],[-294,-910,8.6],[-322,-907.1,7.1],[-344,-904,7.8]])add('pine',[x,z],z,h)
- row(v,1,.54,'lamp',[-1065,-1038,-999,-967.8,-940,-915])
+ // El eje de la puerta de Finca Los Pinos debe quedar libre.
+ row(v,1,.54,'lamp',[-1062.4,-1038,-999,-967.8,-940,-915])
  sign(v,-966.4,2.41,'cross')
  place(v,-951.7,3.04,'recycle')
  row(c,1,.46,'lamp',[-917,-951,-986,-1020,-1053])

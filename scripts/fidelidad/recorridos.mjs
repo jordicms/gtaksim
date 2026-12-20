@@ -18,6 +18,8 @@ import {simulation} from '../../src/sim.js'
 import {initialize} from '../../src/rapier.js'
 import {dist,move,yaw,segment} from '../../src/geo.js'
 import {jump} from '../../src/trips.js'
+import {pinarDoors} from '../../src/pinarlandia.js'
+import {nordDoors} from '../../src/nord.js'
 import {steer} from '../../src/pursuit.js'
 import {overlap} from '../../src/contact.js'
 import {edge,outer,opening} from '../../src/viario/curbs.js'
@@ -188,14 +190,18 @@ function walk(){
 }
 
 // Cada local del lote conserva su llegada a pie y una ruta en coche desde
-// la estación, sin saltos.
+// el origen indicado en el guion, sin saltos. En los portales con
+// aproximación prescrita se reserva el mismo radio que en el viaje rápido.
 function shops(){
  const origen=at(...guion.origen)
  let n=0,largo=0
  for(const l of locales){
    if(!dentro(...l.p))continue
    n++
-   if(l.walk)assert.ok(s.safe(l.walk,.3),'Llegada a pie ocupada en '+l.id+' '+fp(l.walk))
+   if(l.walk){
+     const radio=pinarDoors[l.id]||nordDoors[l.id] ? .6:.3
+     assert.ok(s.safe(l.walk,.3)&&s.walkable(l.walk,radio),'Llegada a pie ocupada en '+l.id+' '+fp(l.walk))
+   }
    const fin=s.net.snap(l.point??l.p,true),path=s.net.gps(fin)(origen)
    assert.ok(path.length>2,'Sin ruta a '+l.id)
    for(let i=1;i<path.length;i++)assert.ok(dist(path[i-1],path[i])<60,'Salto en la ruta a '+l.id)

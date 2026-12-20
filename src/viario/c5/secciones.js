@@ -8,6 +8,9 @@ export const enC5=(x,z)=>x>=-900&&x<180&&z>=-1080&&z< -900
 export const compartidas=[24030582,343272066]
 // La curva de Mas de Sirera entra como máximo 80 cm en C4. Un único
 // eje continuo en los dos lados de Z = −900, con sus nodos originales.
+// La misma sección continúa en C6, sin crear un destino de giro
+// intermedio en las conexiones a Vive y Finca Los Pinos.
+export const continuas=new Set([600436503,24030683])
 export const enteras=new Set([329262086])
 export const anillo=[6.62,0,0,'b1']
 export const bisbe=[3.04,4.76,2.88,'b1-ras']
@@ -46,18 +49,21 @@ export const aparcamiento=[
  [24030582,-1,-919,-977,1.93,'unpainted'],[24030582,1,-919,-978,1.93,'unpainted'],
  [24030582,-1,-981,-1000,1.93,'unpainted'],[24030582,1,-981,-1000,1.93,'unpainted'],
  [24030582,-1,-1024,-1037,1.93,'unpainted'],[24030582,1,-1022,-1055,1.93,'unpainted'],
+ // Se conserva libre la maniobra de llegada a Finca Los Pinos.
  // Mas Vell. La grava del lado de las pistas se ensancha en el norte.
- [24030683,-1,-1076,-1030,4.98,'angle'],[24030683,-1,-1013,-988,4.98,'angle'],
+ [24030683,-1,-1076,-1057.2,4.98,'angle'],[24030683,-1,-1057.2,-1050,4.98,'existing'],
+ [24030683,-1,-1050,-1030,4.98,'angle'],[24030683,-1,-1013,-988,4.98,'angle'],
  [24030683,-1,-983,-970.2,4.98,'angle'],[24030683,-1,-958,-944,4.98,'angle'],
  [24030683,-1,-941,-918,2.08,'unpainted'],
- [24030683,1,-1074,-1024,2.04,'unpainted'],[24030683,1,-1016,-970,2.04,'unpainted'],
+ [24030683,1,-1074,-1057.2,2.04,'unpainted'],[24030683,1,-1057.2,-1050,2.04,'existing'],
+ [24030683,1,-1050,-1024,2.04,'unpainted'],[24030683,1,-1016,-970,2.04,'unpainted'],
  [24030683,1,-946,-924,2.04,'unpainted'],
  // Mas de Sirera. El camino de tierra del extremo no admite coches.
  [329262086,-1,-222,-245,1.96,'unpainted'],
  [329262086,-1,-254,-272,4.98,'angle'],[329262086,-1,-283,-328,4.98,'angle'],
  [329262086,1,-255,-292,4.98,'angle'],[329262086,1,-305,-338,2,'unpainted'],
  // Bisbe Serra. El último grupo en espiga termina junto a la pista.
- [600436503,1,-222,-209,4.98,'angle'],[600436503,-1,-219,-198,1.98],
+ [600436503,1,-222.5,-217.4,4.98,'existing'],[600436503,1,-217.4,-209,4.98,'angle'],[600436503,-1,-219,-198,1.98],
  [600436503,-1,-194,-162,1.98]
 ]
 export const aceras=[

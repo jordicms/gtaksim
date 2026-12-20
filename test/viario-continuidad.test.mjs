@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,yaw} from '../src/geo.js'
+import {pinarDoors,approachPinar} from '../src/pinarlandia.js'
+import {nordDoors,approachNord} from '../src/nord.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {overlap} from '../src/contact.js'
@@ -96,6 +98,14 @@ for(const [id,data] of Object.entries(siguientes)){
      const n=Math.ceil((w-.64)/.08)
      for(let i=0;i<=n&&!free;i++)free=game.walkable(r.at(s,k*(d+.32+i*(w-.64)/n)))
      assert.ok(free,r.id+' lado '+k+' sin paso en '+r.at(s)+' ancho '+w)
+   }
+ })
+ test(lot+' · los puntos de llegada fijos del paseo y la avenida admiten el margen de viaje rápido',()=>{
+   for(const [puertas,aproxima] of [[pinarDoors,approachPinar],[nordDoors,approachNord]]){
+     for(const id of Object.keys(puertas)){
+       const p=aproxima(id)
+       if(b.inside(...p))assert.ok(game.walkable(p,.6),id+' junto a '+p)
+     }
    }
  })
  test(lot+' · plazas dentro de la reserva sin colisión con otros vehículos',()=>{

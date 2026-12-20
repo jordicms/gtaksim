@@ -188,7 +188,10 @@ export function sections(map,lot=loteA){
      // Preserve the original spacing of the navigation nodes on both
      // sides. Repartitioning a whole long segment at a sector boundary
      // would also move the fast-travel pins on neighbouring streets.
-     if((lo>0||hi<1)&&id!==24003378){
+     // En las secciones idénticas a ambos lados con llegada comercial
+     // se mantiene el punto de muestreo original de la red. La malla
+     // sigue cortada en el límite exacto.
+     if((lo>0||hi<1)&&id!==24003378&&!lot.continuous?.has(id)){
        const length=dist(a,b),steps=Math.ceil(length/18),t=lo||hi
        const cuts=[t]
        for(let j=1;j<steps;j++)if(Math.abs(j/steps-t)*length>.05)cuts.push(j/steps)
