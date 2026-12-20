@@ -130,7 +130,7 @@ test('Los tramos a pie del GPS usan las entradas medidas del Torreón',()=>{
 
 test('El calado de los bloques del paseo y la ventilación de la nave tienen cotas finitas en ambos niveles',()=>{
  const {buildings,fronts}=cityBlocks(map)
- for(const i of [73,920,921,922,928,929,930,931,932,933,934,935,939]){
+ for(const i of [73,...Array.from({length:28},(_,j)=>j+378),920,921,922,928,929,930,931,932,933,934,935,939]){
    const job=recipe([buildings[i]],0,0,h,()=>40,fronts)
    if(i===929){
      assert.equal(job.group[0].p.length,4)
@@ -192,4 +192,20 @@ test('El Pouet · dos peldaños dentro de la propiedad y casa blanca del garaje'
  assert.equal(s.walkable(p(g.recess)),false)
  around([[-106.42,-11.163],[-106.45,-13.036]])
  assert.equal(s.walkable([-106.43,-13.66]),false)
+})
+
+test('Del número 1 a la torre del restaurante · soportal, setos y vuelta por la explanada',()=>{
+ const rows=lots.rows.filter(r=>r.plot===1141)
+ assert.equal(rows.length,5)
+ geometry(rows)
+ for(const r of rows){
+   const d=r.id==='torreon-terraza'||r.id==='torreon-paso'?-2.36:-.69
+   assert.ok(lineSafe(s,r.point(.32,d),r.point(r.length-.327,d),.363),r.id)
+   assert.ok(!s.safe(r.point(.519*r.length,.121),.34),r.id)
+ }
+ around([[-70.36,-45.14],[-69.522,-41.216],[-67.831,-40.12],[-63.077,-40.337],[-56.173,-39.723],[-52.113,-39.353]])
+ for(const id of ['angelo-torre-sant-vicent','torreon','giulianis-beach','heladeria-lolin']){
+   const {trail}=shopPin(s,trips.find(t=>t.shop?.id===id))
+   for(let j=1;j<trail.length;j++)assert.ok(lineSafe(s,trail[j-1],trail[j],.38),id)
+ }
 })

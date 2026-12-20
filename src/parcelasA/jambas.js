@@ -29,6 +29,12 @@ export function joinery({quad,panel,slab,repeat},{point,at},f,tiles){
      panel('#545249',x-w/n*.427,y+j*h/m,d+.034,.011,h/m-.027)
    }
  }
+ for(const [t,w,b,h,z,pattern,frame,tint='#fff7e6']of f.panels||[]){
+   const x=at(t)
+   slab(frame,x,b,w,h,z,z-.244)
+   if(tiles)panel(tint,x,b+.141,z+.012,w-.279,h-.286,pattern)
+   slab(frame,x,b+h,w+.249,.14,z+.233,z-.352)
+ }
  // Two stacked air conditioning units at the recess between the bays.
  for(const [t,b,z,n=1]of f.machines||[]){
    const u=at(t)

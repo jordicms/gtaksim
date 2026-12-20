@@ -41,11 +41,15 @@ export function cornerSlab({quad},block,i,spec,tiles){
    const glass=covers[n]?.[j-1]
    if(glass){
      const [l,r,kind='galeria']=Array.isArray(glass)?glass:[0,1,glass]
-     part(ivory,band||.026,step-lip,.092,kind,l,r,tiles?Math.ceil(width*(r-l)/2.638):1)
+     if(spec.sill)part(colour,0,spec.sill,-.038,null,l,r)
+     part(ivory,spec.sill||band||.026,step-lip,.092,kind,l,r,tiles?Math.ceil(width*(r-l)/2.638):1)
      if(tiles)for(const e of [l,r]){
        const q=(d,z)=>pt(e,z,d)
        quad(ivory,q(.086,.004),q(.296,.004),q(.296,step-lip),q(.086,step-lip))
      }
+   }
+   for(const [which,k] of spec.mullions||[]){
+     if(j===which)part(post,.003,step-lip,.012,null,k-.039/width,k+.039/width)
    }
    if(post&&j===2&&tiles){
      part(post,.022,step-lip,.063,null,0,.079/width)
@@ -58,8 +62,9 @@ export function cornerSlab({quad},block,i,spec,tiles){
      const y=step-lip-.022,k=tiles?Math.max(2,Math.round((r-l)*width/.937)):1
      for(let m=0;m<k;m++){
        const a=l+(r-l)*m/k,b=l+(r-l)*(m+1)/k
-       face(ivory,c,pt(a,y-down,-.185),pt(b,y-down,-.185),pt(b,y,.057),pt(a,y,.057))
-       face(ivory,c,pt(a,y-down-.126,-.185),pt(b,y-down-.126,-.185),pt(b,y-down,-.185),pt(a,y-down,-.185))
+       const ink=c[0]==='#'?c:ivory,pattern=c[0]==='#'?null:c
+       face(ink,pattern,pt(a,y-down,-.185),pt(b,y-down,-.185),pt(b,y,.057),pt(a,y,.057))
+       face(ink,pattern,pt(a,y-down-.126,-.185),pt(b,y-down-.126,-.185),pt(b,y-down,-.185),pt(a,y-down,-.185))
      }
    }
  }

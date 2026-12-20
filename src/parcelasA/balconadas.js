@@ -57,6 +57,7 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
          if(tiles)strip(y,sill,rail,-.016,grille)
          strip(sill-.008,sill+.047,rail)
          if(glass){
+           if(run.sill)strip(y,y+run.sill,edge,.035)
            if(Array.isArray(glass)){
              // A sliding enclosure sometimes stops before the last room.
              const [a,b,name,tint='#f7f8f6']=glass
