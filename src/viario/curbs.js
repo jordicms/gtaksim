@@ -110,7 +110,7 @@ export function bike(r,s,k){
 export function edge(r,s,k){
  let d=r.w/2+extra(r,s,k)+bike(r,s,k)
  for(const b of r.bays)if(k===b.k&&s>b.lo-.78&&s<b.hi+.78)
-   d=Math.max(d,r.w/2+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
+   d=Math.max(d,r.w/2+(b.inset||0)+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
  // Narrow the three lanes into two before the parallel parking at Gran.
  if(r.id===467794289&&r.kind==='gran')d+=1.65*clamp((31-s)/19,0,1)
  return d
@@ -119,6 +119,8 @@ export function edge(r,s,k){
 export const opening=(r,s,k)=>r.openings.some(o=>(!o.k||o.k===k)&&o.lo<=s&&o.hi>=s)
 export function rise(r,s,k){
  if(tiled(r)||r.kind==='b1-ras')return .021
+ // En un ramal sin acera no aparece un escalón por terminar una boca.
+ if(r.kind==='b1'&&!outer(r,s,k))return .022
  let factor=1
  for(const c of r.cuts)if(!c.k||k===c.k)
    factor=Math.min(factor,clamp((Math.abs(c.s-s)-c.width/2)/.88,0,1))
@@ -149,9 +151,9 @@ export function curbs({runs,closures},map,setbacks,lot){
    const o=interval(...args)
    if(o)runs.get(args[0]).openings.push(o)
  }
- for(const [id,k,a,b,width,type='parallel'] of parking){
+ for(const [id,k,a,b,width,type='parallel',inset] of parking){
    const o=interval(id,k,a,b)
-   if(o)runs.get(id).bays.push({...o,width,type})
+   if(o)runs.get(id).bays.push({...o,width,type,...(inset?{inset}:{})})
  }
  for(const [id,n,left,right] of crossings){
    const r=runs.get(id)
@@ -220,7 +222,12 @@ export function curbs({runs,closures},map,setbacks,lot){
 export function footHeight(runs,corners=[]){
  const tiles=new Map(),median=runs.has(1075174454)&&[lotPoint(-13.8,0),lotPoint(16.24,0)]
  for(const r of runs.values()){
-   const margin=Math.max(r.left,r.right,r.w/2,r.apron?.outer||0)+1
+   // Un trasdós variable puede alcanzar la siguiente cuadrícula en
+   // una plaza o detrás de una fila de aparcamiento en batería.
+   let margin=Math.max(r.left,r.right,r.w/2,r.apron?.outer||0)+1
+   if(r.back)for(let s=0;s<=r.length;s+=.5){
+     margin=Math.max(margin,outer(r,s,-1)+1,outer(r,s,1)+1)
+   }
    for(let i=1;i<r.p.length;i++){
      const [x,z]=r.p[i-1],[u,v]=r.p[i]
      for(let j=Math.floor((Math.min(x,u)-margin)/24);j<=Math.floor((Math.max(x,u)+margin)/24);j++)

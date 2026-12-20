@@ -5,7 +5,17 @@ import {edge,opening,outer} from './curbs.js'
 
 // Algunas bocas de una misma intersección se han cartografiado como
 // nudos separados. Comparten la prioridad, conservando el grafo del GPS.
-export function joinApproaches(viario,vertices){
+export function joinApproaches(viario,vertices,edges=[]){
+ // Una misma calzada puede cambiar de nombre o de lote en mitad de
+ // un estrechamiento. Ningún nudo interior es una zona de espera.
+ const groups=new Map()
+ for(const lot of viario.lots)for(const ids of lot.singleLane||[]){
+   for(const id of ids)groups.set(Math.abs(id),{ids,reverse:id<0})
+ }
+ if(groups.size)for(const e of edges){
+   const lane=groups.get(e.r.id)
+   if(lane)e.narrow=lane
+ }
  for(const lot of viario.lots)for(const r of lot.runs.values())if(r.turn?.only){
    const node=vertices.get(r.turn.node.join(','))
    if(node)mandatoryTurn(node,r.id,r.turn.only)
@@ -18,6 +28,17 @@ export function joinApproaches(viario,vertices){
    }
    for(const node of shared)node.conflict=shared
  }
+}
+
+// La vía sigue siendo bidireccional para el GPS. El tráfico de paso
+// elige otro ramal si el carril ya está ocupado en sentido contrario.
+// La misma reserva rige al poblar la zona, antes del primer fotograma.
+export function laneAvailable(e,from,traffic){
+ const lane=e.narrow
+ if(!lane)return true
+ const forward=(edge,start)=>(start===edge.from)!==edge.narrow.reverse
+ const direction=forward(e,from)
+ return !traffic.some(v=>v.e?.narrow?.ids===lane.ids&&forward(v.e,v.from)!==direction)
 }
 
 // Giro obligatorio desde una entrada de sentido único. Para el árbol
@@ -226,7 +247,7 @@ export function pedestrianLines(runs,torreon,blocked,closures){
      let width=d
      if(outside){
        // A continuous pedestrian line, even in front of empty bays.
-       for(const b of r.bays)if(b.k===k)width=Math.max(width,r.w/2+b.width)
+       for(const b of r.bays)if(b.k===k)width=Math.max(width,r.w/2+(b.inset||0)+b.width)
        width+=clamp((outside-width)*.65,.42,2.1)
        // Between the plane trees and the municipal pool hedge.
        if(k<0&&r.kind==='high'&&s>136&&s<204)width=5.26

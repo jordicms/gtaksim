@@ -1,5 +1,5 @@
 import {axis,walking} from './motion.js'
-import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
+import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {bridgeLevels} from './comba.js'
@@ -82,7 +82,7 @@ export function network(map,blocked,roadAt){
   }
  }
  markJunctions(vertices.values())
- if(viario)joinApproaches(viario,vertices)
+ if(viario)joinApproaches(viario,vertices,edges)
  // Terminal service accesses are often split into several graph links.
  // Keep through traffic out of short dead ends and entrances whose end
  // lies inside a solid building. Longer open approaches remain usable.
@@ -684,6 +684,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   // available for the arriving driver instead of spawning a standing queue.
   const inbound=!foot&&e.r.coastal&&s.goal?.airfield
   const flip=inbound||!e.r.one&&rng()<.5,from=flip?e.to:e.from,to=flip?e.from:e.to
+  if(!foot&&e.narrow&&!laneAvailable(e,from,s.traffic))return
   const intended=!foot&&(e.r.via?.kind==='gran'||e.r.via?.turn)?rng():undefined
   const a=yaw(from.p,to.p),offset=foot?sidewalk(e,from):lane(e,from,intended)
   let p=move(from.p,a,rng()*e.l,offset)
@@ -776,6 +777,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
     if(!choices.length)choices=v.to.links
     if(!walk&&viario)choices=committedExit(v,choices.filter(l=>!l.e.r.local))
+    if(!walk&&choices.length>1&&choices.some(l=>l.e.narrow)){
+      const free=choices.filter(l=>laneAvailable(l.e,v.to,s.traffic))
+      if(free.length)choices=free
+    }
     if(!choices.length){v.p=[9999,9999];continue}
     const choose=(list,rand)=>exitLink(v,list,s.traffic,rand,obstacles)
     const l=walk?choices[Math.floor(rng()*choices.length)]:s.diversions.choice(v,choices,rng,choose)

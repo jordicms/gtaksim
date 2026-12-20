@@ -3,7 +3,7 @@ import {Surface,texture} from '../art.js'
 import {move} from '../geo.js'
 import {phase} from './traffic.js'
 
-const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft']
+const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft','straight','priority']
 const white='#fffdf1',red='#c72327',blue='#14569a'
 function drawSigns(c){
  function disk(r,ink){
@@ -51,7 +51,8 @@ function drawSigns(c){
      if(f==='closed')rect(-83,-19,166,38,white)
      else disk(86,white)
      if(f==='slow')caption('20',107,6,'#1d282c')
-   }else if(f==='left'){
+   }else if(f==='left'||f==='straight'){
+     if(f==='straight')c.rotate(Math.PI/2)
      disk(116,white);disk(110,blue)
      rect(-61,-12,138,24,white)
      c.beginPath();c.moveTo(-83,0);c.lineTo(-24,-51);c.lineTo(-24,51);c.fill()
@@ -64,6 +65,13 @@ function drawSigns(c){
      }
    }else{
      rect(-115,-115,230,230,white);rect(-107,-107,214,214,blue)
+     if(f==='priority'){
+       for(const [x,k,size,ink] of [[44,1,1,white],[-44,-1,.78,red]]){
+         c.save();c.translate(x,0);c.scale(size,k*size)
+         rect(-10,-47,20,126,ink)
+         c.beginPath();c.moveTo(0,-86);c.lineTo(39,-24);c.lineTo(-39,-24);c.fill();c.restore()
+       }
+     }
      if(f==='parking')caption('P',174,9,white)
      if(f==='end'){rect(-19,-34,38,113,white);rect(-69,-64,138,52,white);rect(-62,-57,124,37,red)}
      if(f==='bus'){
@@ -101,7 +109,7 @@ export function signFaces(scene){
  function face(p,a,y,w,h,kind){
    const id=faces.indexOf(kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft'].includes(kind)?0:2
+   const back=kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
      const u=k===1?id%4/4:.75+(back%2)/8
      const v=k===1?1-Math.floor(id/4)/4:.25-Math.floor(back/2)/8

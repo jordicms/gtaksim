@@ -26,7 +26,6 @@ for(const r of b2.runs.values()){
  const via=map.roads.find(t=>t.id===r.id)
  // Anchura de acera: mínimo y máximo a lo largo del tramo, descontando las bahías y sin contar bocas.
  const walk=k=>{
-   if(!(k<0?r.left:r.right))return '0'
    let lo=99,hi=0
    // Sin los tramos donde la fachada llega a la calzada (trasdós 0).
    for(let s=1;s<r.length-1;s+=1){const o=outer(r,s,k);if(!o||opening(r,s,k))continue;const d=o-edge(r,s,k);lo=Math.min(lo,d);hi=Math.max(hi,d)}
@@ -34,7 +33,7 @@ for(const r of b2.runs.values()){
    return hi-lo<.05?f(lo):f(lo)+'–'+f(hi)
  }
  sec.push([r.id,'"'+name(r.id)+'"',via.one?'sí':'no',f(r.length,0),r.w,via.w,walk(-1),walk(1),r.kind,otros(r.id)||'—',
-   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.type==='existing'?' · sin plazas':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
+   '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.inset?' + '+b.inset+' m de ensanche':'')+(b.type==='existing'?' · sin plazas nuevas':b.type==='pmr'?' · PMR':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
    r.marks.length,r.openings.length,b2.gates.filter(g=>g.id===r.id).length,
    b2.slots.filter(s=>s.id===r.id).length,b2.slots.filter(s=>s.id===r.id&&s.occupied).length].join(','))
 }

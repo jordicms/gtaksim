@@ -109,7 +109,7 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  plan.inside=lote.inside
  plan.draw=lote.draw
  lote.configure?.(plan,map)
- const reserved=reservations(map,obstacles,plan,[],lote.inside)
+ const reserved=reservations(map,obstacles,plan,lote.fronts??[],lote.inside)
  const coches=parked.length,solidos=obstacles.length
  park(plan,map,parked,obstacles,reserved)
  // Las pruebas de A cuentan sus propios coches por la marca `viario`.
