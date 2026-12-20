@@ -148,3 +148,26 @@ test('Villa Magna · planta baja libre entre los dos cuerpos y dos descensos cer
  }
  for(const i of [0,1,2,3,8])assert.deepEqual(keepLine(lots.cut,data.walls[203][1],i),[])
 })
+
+test('Torre y Remolins · cinco hojas verdes y tres blancas. Pasillos entre las marquesinas',()=>{
+ const rows=lots.rows.filter(t=>[1084,1087].includes(t.plot))
+ const doors=rows.flatMap(row=>(row.entries||[]).map(g=>[row,g]))
+ assert.equal(doors.length,8)
+ for(const [row,{u,recess}] of doors){
+   round(row.id,[row.point(u,-1.617),row.point(u,-.511),row.point(u,recess-.417)])
+   assert.equal(s.walkable(row.point(u,recess)),false)
+ }
+ for(const [w,steps]of [[199,[10,11,12,13,14]],[201,[1,2,3,4,5,6,7,8,9]],[203,[4,5,6,7]]])
+   for(const i of steps)assert.deepEqual(keepLine(lots.cut,data.walls[w][1],i),[])
+ for(const [id,,,,f]of surveyedFaces.filter(t=>t[4].shelter&&t[0]<=90)){
+   const {piers}=parkingPlan(data.buildings[id].p,f.shelter)
+   for(const [a,,b] of piers)
+     assert.equal(s.walkable([(a[0]+b[0])/2,(a[1]+b[1])/2]),false,'pilar '+id)
+ }
+ const lanes=[
+  [[-297.269,-57.937],[-299.429,-32.157],[-298.126,-21.547],[-285.337,-21.438],[-283.06,-56.151]],
+  [[-298.622,29.52],[-296.157,-10.07],[-221.142,-10.071],[-219.15,-7.204]],
+  [[-194.881,9.201],[-194.047,2.079],[-192.077,-8.178],[-191.22,-14.169],[-193.09,-18.502],[-218.88,-19.896]]
+ ]
+ for(const path of lanes)round('pasillo '+path[0],path,1.14)
+})

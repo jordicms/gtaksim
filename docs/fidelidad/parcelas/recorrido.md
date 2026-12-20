@@ -205,3 +205,26 @@ La primera prueba conjunta encontró un roce en la terminación de la vía 24034
 | Remolins, peatones | −330,30 / 30,89 | −328,89 / 30,98 | 3,42 / 3,40 | 1,411 | Paso al jardín |
 
 **Verificación.** Las cuatro hojas están cerradas según las imágenes. Desde fuera se alcanzan sus umbrales. Una vez dentro se camina bajo las dos plantas porticadas hasta las puertas de ambos núcleos, alrededor de la pista y entre los dos vestíbulos sin saltos (233,3 m de ida y vuelta). Los pasos exteriores de Torre y Remolins suman 218,4 m de ida y vuelta. No se movieron contenedores, árboles, espejo ni otros elementos de las aceras. Las luces, los tramos horizontales y el descenso de 2,79 m respecto del terreno del fondo en cada bajada se han estimado. Falta poder comprobar las cotas del sótano, el acceso bajo la cubierta, las caras interiores orientadas a la pista y el reparto exacto de cierres en los balcones menos visibles.
+
+### Los tablones verdes del 9 y la vuelta de las torres de Remolins · A6 y B8
+
+**Qué distingue a las dos fincas.** Desde Torre Sant Vicent se suceden un zócalo blanco, tres tablones verdes y tres portillos. Las plazas contiguas tienen dos portones distintos. En la otra finca hay piedra porosa cortada a escuadra y lamas blancas que rodean el chaflán de la Corte, un acceso cubierto en el 64 y un seto hacia el aparcamiento de Remolins. El coche accede desde Remolins. La foto F1087 se ha situado por el armario de ladrillo de Villa Magna y por la posición relativa de las torres en 6cz, 6db y 6dd.
+
+* **CP 1084 / BU 75, 76.** 6bx–6cc y 6dj, F1084. Nueve niveles sobre el bajo. Franja verde ancha más filete, vuelo corrido en L con peto metálico, galerías por pisos, toldos de rayas, paños calados y persianas. Portal del 9 tras el portillo flanqueado por un armario bajo de rejilla y la placa. Césped, dos bancos, copas y palmeras. La sucesión reciente de persianas blancas y puerta opaca sustituye a la planta de ladrillo del antiguo bar de F1084. El letrero que se ve en la foto catastral sin fecha no prueba que el local siga en activo. Queda fuera del catálogo.
+* **CP 1084 / BU 74, 77, 78.** 6bv, 6bw y 6dj. Tres marquesinas, una doble, sobre pilares azules con horquillas. Los óvalos blancos sobre el murete verde separan el jardín de la primera banda. Las dos hojas de coches quedan en los pasillos libres. La primera es de barras y la segunda de chapa.
+* **CP 1087 / BU 83, 84, 91, 92.** F1087 y 6cr–6cy, 6de, 6dh, 6di. En el bloque azul de diez plantas sobre la baja se han separado los paneles de ventilación del núcleo de escalera y la tira calada del lateral. Al pasar el seto se ve el testero de franjas arena con vuelos que giran en la esquina y barandilla blanca. Se mantienen los dos vasos y la pista que ya estaban en el mapa. En la vuelta al 64 aparecen el tejadillo entre palmas y las lamas en paños sobre pilares.
+* **CP 1087 / BU 85–90.** 6ch, 6cj, 6cx, 6cy y PNOA. Cuatro islas y dos tiras de cubierta en las plazas de coches. La cubierta en L cambia de chapa parda a gris entre la pista y el jardín. La distribución y la altura de los soportes son estimaciones visuales. Se han retirado los segmentos coincidentes de los antiguos cierres 199, 201 y 203. Se conserva una separación entre las fincas.
+* **Pendiente.** Bajo de las dos torres tras el seto, huecos que ocultan los árboles, jardinería de fondo y estado actual de las galerías privadas. Sin dibujar portales nuevos a partir del perímetro. Las profundidades de los balcones, el despiece de la piedra y el número de elementos tras las lamas son aproximaciones. Las fechas de visita y orientaciones están en [fuentes](fuentes.md), junto a los enlaces de cada vista.
+
+| Tramo | Extremo izquierdo x / z | Extremo derecho x / z | Cotas | Luz (m) | Referencia |
+|---|---|---|---|---|---|
+| Torre, junto al bajo | −226,06 / −56,72 | −227,24 / −56,78 | 2,94 / 2,96 | 1,173 | 6bz |
+| Torre, 9 | −240,16 / −57,38 | −241,41 / −57,44 | 3,12 / 3,13 | 1,245 | 6ca |
+| Torre, junto a las plazas | −270,85 / −58,82 | −272,07 / −58,87 | 3,59 / 3,61 | 1,223 | 6bp, 6cc |
+| Torre, barras | −280,83 / −59,28 | −284,68 / −59,46 | 3,77 / 3,85 | 3,850 | 6bw |
+| Torre, chapa | −295,21 / −59,96 | −299,18 / −60,14 | 4,05 / 4,13 | 3,970 | 6bv |
+| La Corte, 64 | −193,55 / 25,34 | −193,39 / 24,12 | 2,22 / 2,22 | 1,231 | 6cl |
+| Remolins, coches | −300,44 / 32,66 | −296,20 / 32,90 | 3,14 / 3,10 | 4,250 | 6cz, 6dd |
+| Remolins, a pie | −295,96 / 32,91 | −294,84 / 32,97 | 3,10 / 3,09 | 1,117 | 6dd |
+
+**Comprobación de paso.** Se ha caminado por fuera hasta las ocho hojas cerradas, por el frente de Torre, el de la Corte y frente al portón doble de Remolins. En el interior se han atravesado las bandas longitudinales entre marquesinas y la vuelta detrás de las plazas. La nueva geometría solo bloquea en los soportes. Se descarta la vista elevada `b8-mancha` por desplazamiento de la cámara. [Comparación desde Torre](comparar.html#a6-verdeblanco) y [desde Remolins](comparar.html#b8-remolinsazul).

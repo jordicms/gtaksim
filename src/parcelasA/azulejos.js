@@ -306,6 +306,55 @@ export function makeTiles(){
          rect(white,x,y,14,2)
        }
      },
+     travertino(){
+       // Sawn, open-pored limestone. Scale by the actual width of the
+       // pier so the courses on the face continue along its returns.
+       bg('#c5b7a0')
+       let i=1917
+       const rnd=()=>((i= Math.imul(1664525,i)+1013904223>>>0)/4294967296)
+       for(let j=0;j<4;j++)for(let m=-1;m<4;m++){
+         const x=64*(m+(j%2)*.5),y=64*j
+         rect(['#fff9ee','#f5ede1','#fdf7ec','#fdf8f2'][Math.floor(rnd()*4)],x+.9,y+1,63,63)
+         rect(white,x+1,y+1,62,1.9)
+         rect('#86664736',x+2,y+62.7,62,1.3)
+         for(let p=0;p<173;p++){
+           const a=x+61*rnd(),b=y+61*rnd(),w=.642+2.812*rnd()
+           rect('#94795131',a,b,w,1.125)
+           if(p%6)continue
+           rect('#8069473d',a,b+1.1,w*.718,1.651)
+           rect('#ffffffa3',a,b+2.125,w,1.696)
+         }
+       }
+     },
+     roseton(){
+       // A continuous pierced block with a cross between the petals.
+       // The cavity is set back behind the open pattern on the tower.
+       for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+         const x=(i+.5)*256/6,y=(j+.5)*256/6
+         circle(x,y,20,'#b0a994',7)
+         circle(x+.8,y-1.6,20,white,6)
+         for(const s of [-1,1])for(const t of [-1,1]){
+           line(white,6,[x,y],[x+s*8,y+t*5],[x+s*13,y+t*12])
+           rect(white,x+s*18-4,y+t*18-4,9,9)
+         }
+       }
+     },
+     lazada(){
+       // Spearheads, paired scrolls and a row of linked diamonds.
+       for(let j=0;j<12;j++){
+         const x=(j+.5)*256/12
+         rect(white,x-1.6,16,3.2,215)
+         for(const y of [81,166])circle(x,y,3.81,white)
+         for(const s of [-1,1]){
+           line(white,3,[x,2],[x+s*4,17],[x-s*4,17],[x,2])
+           line(white,2,[x,117],[x+s*5,122],[x+s*8,119],[x+s*7,115],[x+s*5,116])
+           line(white,3,[x,119],[x+s*6,130])
+           line(white,2,[x,229],[x+11*s,240],[x,251])
+         }
+         line('#d0cecb',1,[x-1,19],[x-1,226])
+       }
+       for(const y of [23,221,250])rect(white,0,y,256,5)
+     },
      sillar(){
        bg('#a79885')
        for(let y=0;y<8;y++)for(let x=-1;x<4;x++){
@@ -458,9 +507,12 @@ export function makeTiles(){
        line('#545990',2,[39,251],[48,246],[62,245],[72,251])
        line('#3a4583',3,[43,248],[49,244],[57,245],[63,248])
        for(let j=0;j<20;j++)rect('#303677',6+j*5,221,2,2)
-       // Four black-and-white repeats between the plaque and the alarm.
+       // Two awning fabrics between the plaque and the alarm.
        rect('#fffdf3',113,216,51,43)
-       for(let j=0;j<4;j++)rect('#303136',117+j*10,216,5,43)
+       for(let j=0;j<4;j++){
+         rect('#303136',117+j*10,216,5,19)
+         rect('#33674f',117+j*10,237,5,21)
+       }
        rect(white,165,184,91,72);rect('#94352e',166,187,89,19)
        c.fillStyle=white;c.font='bold 14px Arial';c.fillText('ALARMA',210,197,72)
        for(let j=0;j<5;j++)rect('#313435',177,212+j*7,57-j*5,3)

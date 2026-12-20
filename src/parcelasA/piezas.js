@@ -10,6 +10,7 @@ export const pieces=[
 // The remaining three quarters of these small repeat patterns carry
 // less frequent details. Both the worker and the painter use this layout.
 export const extras={
+ celosia:['travertino','roseton','lazada'],
  ojo:['mallorquin','gozne','talla'],
  piedra:['mamposteria','pelado','pintada'],
  sillar:['lavanda','portada','feston'],
@@ -22,7 +23,7 @@ const inserts={
  garamar:['remate',6,135,34,114],sunna:['remate',50,136,135,46],pizarra:['remate',50,192,198,58],
  jaspe:['remate',194,136,55,47],
  tejas:['tejas',6,6,244,113],mare:['tejas',6,133,117,43],tren:['tejas',6,183,152,30],
- artalia:['tejas',7,218,101,32],lona:['tejas',117,219,38.75,31],ernesto:['tejas',133,131,117,47],alarma:['tejas',169,187,78,62],
+ artalia:['tejas',7,218,101,32],lona:['tejas',117,219,38.75,12],rayas:['tejas',117,240,38.75,12],ernesto:['tejas',133,131,117,47],alarma:['tejas',169,187,78,62],
  lamas:['lamas',6,6,47,244],medioPunto:['lamas',63,6,187,244],
  liston:['liston',6,6,244,48],peces:['liston',7,65,161,139],
  diente:['liston',6,212,162,38],cuadro:['liston',177,65,73,71],

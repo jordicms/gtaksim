@@ -43,7 +43,7 @@ export function boundary(row,kit){
    }
  }
  function solid(c,pattern,l,r,lo,hi,d,t,rise=0){
-   const unit=row.bond&&pattern==='tosca'?row.bond:0
+   const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
    for(let j=0;j<rows;j++)plane(c,pattern,l,r,lo+(hi-lo)*j/rows,lo+(hi-lo)*(j+1)/rows,d,rise,n)
@@ -119,7 +119,7 @@ export function boundary(row,kit){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
    if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
-     const rows=Math.ceil((h+.163)/1.073)
+     const rows=Math.ceil((h+.163)/(row.pierFinish==='travertino'?.941:1.073))
      for(let j=0;j<rows;j++){
        const lo=y-.163+(h+.163)*j/rows
        plane(c,row.pierFinish,u-w/2,u+w/2,lo,lo+(h+.163)/rows,-.016)

@@ -1,3 +1,4 @@
+import {cornerSlab} from './voladizos.js'
 import {curvedLoggias} from './mediasLunas.js'
 import {terraceRun} from './balconadas.js'
 import {foldingGallery} from './curvas.js'
@@ -21,7 +22,7 @@ import {tile} from './piezas.js'
 
 const ivory='#fff7e7',steel='#282b2d',shadow='#796c5c',clay='#bd6543',white='#ffffff'
 const farTone={mallorquin:'#bf9361',portada:'#5b4035',gozne:'#946042',lavanda:'#eadeed',galon:'#b9b8b2',arco:'#814f37',portal:'#674532',cerrada:'#d4cebf',galeria:'#afa89c',sol:'#b8a896',lacado:'#875138',persiana:'#b7b5ac',mate:'#b6c8c8',azulejo:'#216e58',ojo:ivory,tejas:clay}
-const guards=['madera','escocia','reja','forja','barras','baranda','calado','floron','balaustre','rombos','remate','tijera','celosia']
+const guards=['roseton','lazada','madera','escocia','reja','forja','barras','baranda','calado','floron','balaustre','rombos','remate','tijera','celosia']
 const include=(level,lo=1,hi=Infinity)=>level>=lo&&level<=hi
 
 // A fractional coordinate runs from left to right AS SEEN FROM THE STREET.
@@ -162,6 +163,15 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  if(far&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
  if(finish&&!f.loggias)repeat(tone,0,ground?0:level,.013,length,height-(ground?0:level),finish,3,Math.max(1,levels-(ground?0:1)))
+ if(f.cornerSlab)cornerSlab(paint,block,i,f.cornerSlab,tiles)
+ if(f.courses){
+   const [paint,v,w=.671,second=.248,lo=1,hi=levels]=f.courses
+   for(let j=lo;j<=hi;j++){
+     const y=j*level
+     panel(paint,0,y-w,.022,length,w)
+     if(j<hi&&second)panel(paint,0,y+v,.022,length,second)
+   }
+ }
  if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
  if(f.dado){
@@ -171,7 +181,13 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  for(const [t,w,c,name,lo=1,hi=levels] of f.strips||[]){
    const h=Math.min(height,level*hi)-level*lo
-   repeat(c,at(t),level*lo,.034,w,h,name,2.6,hi-lo)
+   if(name==='roseton'){
+     for(let j=lo;j<hi;j++){
+       const y=level*j,b=f.vent?.[0]??0,span=f.vent?.[1]??level
+       panel('#747771',at(t),y+b,.032,w,span)
+       if(!far)repeat(c,at(t),y+b,.047,w,span,name,1.043,Math.max(1,Math.round(span/1.065)))
+     }
+   }else repeat(c,at(t),level*lo,.034,w,h,name,2.6,hi-lo)
  }
  // Horizontal patches on the street face, independent of storey height.
  // Stacked courses, deep stringers and overhanging jambs need real returns.
