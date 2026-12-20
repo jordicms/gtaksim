@@ -1,3 +1,4 @@
+import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
 import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
@@ -41,10 +42,13 @@ const events=[
 const recordsKey='brisa-1'
 import {diagnostics,comparison} from './mobileDiagnostics.js'
 const diagnosticParams=new URLSearchParams(location.search)
+let lost=false,ready=false,resizeTimer,restorePending=false
+const clock=frameLoop(loop)
 const compare=diagnosticParams.get('ensayo')==='comparar'
 const diagnostic=compare||diagnosticParams.has('diagnostico')?diagnostics($('view')):null
 const compareFrame=compare?comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=compare||matchMedia('(pointer:coarse)').matches
+const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 let clarity='auto'
 if(compare)clarity='original'
 else if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
@@ -439,7 +443,30 @@ function controls(){
  $('reset').onclick=()=>{repair();resume()}
  $('flat').onclick=()=>{flat=!flat;resize();resume()}
  $('audio').onclick=toggleAudio
- addEventListener('resize',()=>{touch.clear();resize()})
+ addEventListener('resize',()=>{
+   touch.clear();clearTimeout(resizeTimer)
+   resizeTimer=setTimeout(()=>{
+     if(!document.hidden&&!lost&&innerWidth&&innerHeight){
+       resize();diagnostic?.event('resize',[innerWidth,innerHeight])
+     }
+   },100)
+ })
+ const recover=$('recoverWalk')
+ recover.hidden=!savePoint?.available
+ recover.onclick=()=>{
+   const camera=savePoint.recover(s)
+   recover.hidden=true
+   if(camera==null)return notice('No se pudo recuperar el paseo')
+   resetCamera();cam=camera;shareLocation();resume();notice('Paseo recuperado')
+ }
+ const full=$('mobileFull')
+ full.hidden=!coarse||!document.fullscreenEnabled
+ full.onclick=async()=>{
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await document.documentElement.requestFullscreen()
+   }catch{notice('Pantalla completa no disponible')}
+ }
 }
 function showResolution(){
  $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
@@ -455,8 +482,10 @@ function showResolution(){
 }
 function resize(){
  $('view').hidden=flat;$('aerial').hidden=!flat
- $('aerial').width=s.photos.lens?900:innerWidth;$('aerial').height=s.photos.lens?600:innerHeight
- view?.resize(high,clarity)
+ const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
+ if($('aerial').width!==w)$('aerial').width=w
+ if($('aerial').height!==h)$('aerial').height=h
+ if(!lost)view?.resize(high,clarity)
  showResolution()
  if(s.photos.lens)pictures.redraw()
  text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
@@ -686,7 +715,44 @@ function loop(ms){
  diagnostic?.frame(now,active&&!flat,view,s,high?'Alta':'Eco')
  if(active&&!flat)compareFrame?.(now,view,s)
  if(meter)meter(now,active&&!flat)
- requestAnimationFrame(loop)
+ if(active)savePoint?.write(s,cam)
+}
+function suspendGame(){
+ clock.stop();clearTimeout(resizeTimer)
+ keys={};touch?.clear();pictures?.clear()
+ sound?.ctx.suspend().catch(()=>{})
+ if(ready)savePoint?.write(s,cam,true)
+ view?.adapt(0,false)
+}
+function wakeGame(){
+ if(!ready||document.hidden||lost)return
+ previous=performance.now();frameTime=0
+ if(restorePending){
+   restorePending=false
+   view?.restored()
+   $('contextStatus').hidden=true
+ }
+ resize()
+ if(sound?.enabled&&!paused)sound.ctx.resume().catch(()=>{})
+ clock.start()
+}
+function lifecycle(canvas){
+ document.addEventListener('visibilitychange',()=>document.hidden?suspendGame():wakeGame())
+ addEventListener('pagehide',suspendGame)
+ addEventListener('pageshow',e=>{if(e.persisted)wakeGame()})
+ document.addEventListener('freeze',suspendGame)
+ document.addEventListener('resume',wakeGame)
+ canvas.addEventListener('webglcontextlost',event=>{
+   event.preventDefault()
+   lost=true;suspendGame()
+   $('contextStatus').hidden=false
+ })
+ canvas.addEventListener('webglcontextrestored',()=>{
+   // Three restores renderer internals synchronously. Invalidate dependent
+   // targets only after its listener has also run.
+   lost=false;restorePending=true
+   queueMicrotask(wakeGame)
+ })
 }
 function decodeBase64(text){
  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(text)
@@ -740,6 +806,7 @@ async function boot(){
  // Some phones refuse the preferred context and accept a plain one.
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
    $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
+ if(!benchmarking)lifecycle($('view'))
  if(gl){
    diagnostic?.observe(gl)
    const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
@@ -814,7 +881,11 @@ async function boot(){
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
- loop(now)
+ ready=true
+ if(!lost&&!document.hidden){
+   if(restorePending)wakeGame()
+   else{loop(now);clock.start()}
+ }
  brisaLoading.done()
  keepOnDevice()
 }

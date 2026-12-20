@@ -91,10 +91,13 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  let resolution
  function buffer(high){
    const lens=s.photos.lens
-   renderer.setDrawingBufferSize(lens?900:innerWidth,lens?600:innerHeight,lens?1:graphics?.resolution??resolution.value)
+   const w=lens?900:innerWidth,h=lens?600:innerHeight,dpr=lens?1:graphics?.resolution??resolution.value
+   if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)||renderer.getPixelRatio()!==dpr)
+     renderer.setDrawingBufferSize(w,h,dpr)
    post.resize(graphics?.post?.enabled??high)
  }
  function resize(high,mode='auto'){
+   if(!high)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
    resolution=adaptiveScale(displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio}))
    buffer(high)
@@ -298,7 +301,15 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  }
  let preview
  return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
-   preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
+   restored(){
+     post.resize(false)
+     sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
+     reflectionsAt.release()
+     mirrors.reset()
+     preview?.dispose();preview=null
+     world.localShops.restore()
+   },
+   preview(...args){if(renderer.getContext().isContextLost())return;preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
 }
 

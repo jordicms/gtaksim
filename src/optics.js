@@ -77,6 +77,9 @@ export function optics(renderer,camera,controls){
  const plane=new T.Mesh(new T.PlaneGeometry(2,2),film)
  quad.add(plane)
  function resize(high){
+   renderer.getDrawingBufferSize(size)
+   if(high&&target&&target.width===size.x&&target.height===size.y&&
+      target.samples===Math.min(controls?.samples??4,renderer.capabilities.maxSamples))return
    target?.dispose();highlights?.dispose()
    target=highlights=null
    uniforms.colour.value=uniforms.depthBuffer.value=uniforms.lights.value=null

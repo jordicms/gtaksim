@@ -617,3 +617,4 @@ body{position:fixed;inset:0}
 #mobileReport{color:white;background:#10212c;border:1px solid #72938d;border-radius:16px;width:min(620px,90vw);max-height:82dvh;overflow:auto;touch-action:pan-y}
 #mobileReport pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:13px/1.4 monospace}
 #mobileReport button{min-height:44px;margin:2px}
+#contextStatus{position:fixed;inset:30% 10% auto;z-index:85;background:#10212c;padding:18px;border-radius:12px;text-align:center}
