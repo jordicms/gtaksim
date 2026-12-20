@@ -84,6 +84,19 @@ test('D1 · sin cambio de piso al salir del vehículo ni paso lateral a través 
  }
 })
 
+test('D1 · el coche y el tráfico siguen colisionando en la misma rampa antes y después de cada tablero',()=>{
+ const s=game
+ for(const [,p] of ejes)for(const k of [-1,1]){
+   const id=p===nacional?(k>0?170245647:214434078):(k>0?24030353:24277651)
+   const e=s.net.edges.find(e=>e.r.id===id)
+   for(const u of [2.67,3.04,5.51,8.6]){
+     s.car=p.at(k*(p.l/2+u),1.35);s.foot=null;s.bridge.travel(e.r)
+     const v={p:p.at(k*(p.l/2+u-.65),1.35),e}
+     assert.ok(!s.bridge.different(s,v)&&!s.bridge.different(v,s),'rampa '+id+' a '+u+' m')
+   }
+ }
+})
+
 test('D1 · desde el Desert se llega al acceso del barranco sin efectuar el giro prohibido',()=>{
  const s=game
  const at=(id,n)=>run(id).at(run(id).chain(n))

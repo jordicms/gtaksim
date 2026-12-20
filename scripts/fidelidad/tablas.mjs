@@ -13,9 +13,16 @@ const clave=([x,z])=>Math.floor(x/180)+','+Math.floor(z/180)
 const name=id=>map.roads.find(r=>r.id===id).name.replaceAll('"','""')
 const dir=process.env.FICHA?'docs/fidelidad/viario/'+process.env.FICHA+'/':`docs/fidelidad/viario-${lote}/`
 const rows=['casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m']
-for(const g of [...b2.gates].sort((a,b)=>a.id-b.id||a.s-b.s)){
+// Hay vados reconocibles desde la calle sin un portón identificado
+// en la capa privada. Medimos el bordillo y dejamos la puerta en blanco.
+const accesos=[...b2.gates]
+for(const r of b2.runs.values())for(const {k,s,width,paint} of r.cuts){
+ if(!paint||!k||accesos.some(g=>g.id===r.id&&g.k===k&&Math.abs(g.s-s)<.05))continue
+ accesos.push({id:r.id,k,s,width,p:r.at(s,k*edge(r,s,k)),drop:true})
+}
+for(const g of accesos.sort((a,b)=>a.id-b.id||a.s-b.s)){
  const r=b2.runs.get(g.id)
- rows.push(['"'+clave(r.at(g.s))+'"',g.id,'"'+name(g.id)+'"',g.plot??'',g.k<0?'izquierda':'derecha',f(g.door[0]),f(g.door[1]),f(g.p[0]),f(g.p[1]),
+ rows.push(['"'+clave(r.at(g.s))+'"',g.id,'"'+name(g.id)+'"',g.plot??'',g.k<0?'izquierda':'derecha',g.door?f(g.door[0]):'',g.door?f(g.door[1]):'',f(g.p[0]),f(g.p[1]),
    f(g.width),g.drop?'sí':'no',f(height(...g.p)),f(rise(r,g.s,g.k),3)].join(','))
 }
 writeFileSync(dir+'accesos.csv',rows.join('\n')+'\n')
@@ -34,7 +41,7 @@ for(const r of b2.runs.values()){
  }
  sec.push([r.id,'"'+name(r.id)+'"',via.one?'sí':'no',f(r.length,0),r.w,via.w,walk(-1),walk(1),r.kind,otros(r.id)||'—',
    '"'+r.bays.map(b=>(b.k<0?'izq':'der')+' '+f(b.lo,0)+'–'+f(b.hi,0)+' m · '+b.width+' m'+(b.inset?' + '+b.inset+' m de ensanche':'')+(b.type==='existing'?' · sin plazas nuevas':b.type==='pmr'?' · PMR':b.type==='across'?' · batería':b.type==='angle'?' · oblicuo':b.type==='bus'?' · bus':b.type==='unpainted'?' · sin pintar':'')).join('; ')+'"',
-   r.marks.length,r.openings.length,b2.gates.filter(g=>g.id===r.id).length,
+   r.marks.length,r.openings.length,accesos.filter(g=>g.id===r.id).length,
    b2.slots.filter(s=>s.id===r.id).length,b2.slots.filter(s=>s.id===r.id&&s.occupied).length].join(','))
 }
 writeFileSync(dir+'secciones.csv',sec.join('\n')+'\n')
@@ -54,7 +61,7 @@ for(const k of casillas){
    }
  }
  cas.push(['"'+k+'"',f(con,0),ids.size,b2.marks.filter(m=>clave(m.p)===k).length,b2.slots.filter(s=>clave(s.p)===k).length,
-   parked.filter(c=>c.lote===lote&&clave(c.p)===k).length,b2.gates.filter(g=>clave(b2.runs.get(g.id).at(g.s))===k).length,libres.size,f(sin,0),f(pie,0)].join(','))
+   parked.filter(c=>c.lote===lote&&clave(c.p)===k).length,accesos.filter(g=>clave(b2.runs.get(g.id).at(g.s))===k).length,libres.size,f(sin,0),f(pie,0)].join(','))
 }
 if(process.env.FICHA){
  if(process.env.MDT){
@@ -68,5 +75,5 @@ if(process.env.FICHA){
  writeFileSync(dir+'mobiliario.csv',objetos.join('\n')+'\n')
 }
 writeFileSync(dir+'casillas.csv',cas.join('\n')+'\n')
-console.log(b2.gates.length,'accesos',b2.runs.size,'secciones',b2.marks.length,'pasos',b2.slots.length,'plazas',parked.filter(c=>c.lote===lote).length,'coches')
+console.log(accesos.length,'accesos',b2.runs.size,'secciones',b2.marks.length,'pasos',b2.slots.length,'plazas',parked.filter(c=>c.lote===lote).length,'coches')
 console.log(cas.join('\n'))

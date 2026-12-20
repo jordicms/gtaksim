@@ -47,7 +47,13 @@ export function niveles(s,base,terreno){
  }
  function different(u,v){
    const p=zona(lugar(u))
-   return p?p===zona(lugar(v))&&high(u)!==high(v):base.different(u,v)
+   if(!p)return base.different(u,v)
+   const arriba=high(u)
+   if(p!==zona(lugar(v))||arriba===high(v))return false
+   // El tráfico aún lleva la arista de la rampa al cruzar el apoyo.
+   // Sólo se separan los dos pisos dentro de la boca inferior.
+   const q=lugar(arriba?v:u),g=portal(p,...q)
+   return g>=p.desde-1&&g<=p.hasta+1&&Math.abs(p.d(...q))<=p.semi+5.4
  }
  function heightFor(v){
    const p=zona(lugar(v))
