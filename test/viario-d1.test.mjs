@@ -200,6 +200,13 @@ test('D1 · los accesos industriales, la bodega y las dos filas del paseo siguen
  }
 })
 
+test('D1 · el giro de Antonio Puerto solo tiene la cebra de Carles Salvador',()=>{
+ const s=simulation(map)
+ const enGiro=m=>dist(m.p,[-1172,435])<12
+ assert.deepEqual(d1.marks.filter(enGiro).map(m=>m.id),[24020090])
+ assert.deepEqual(s.crossers.filter(w=>enGiro(w.mark)).map(w=>w.mark.id),[24020090])
+})
+
 test('D1 · el borde de actividad no congela a un peatón dentro del paso de Carles Salvador',()=>{
  const s=simulation(map)
  s.free();s.goldRun=true
