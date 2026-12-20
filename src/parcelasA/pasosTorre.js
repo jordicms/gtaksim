@@ -16,5 +16,7 @@ export const torreWalks={
  'el-sol-torre-sant-vicent':promenade,
  'angelo-torre-sant-vicent':[...promenade,[-64.76,-50.65]],
  'giulianis-beach':sea,
- torreon:[...sea,[-26,-49.85],[-20.89,-41.14]]
+ // Leave the car with the other seafront visits. The old straight
+ // return to La Corte led into the private gardens on El Pouet.
+ torreon:[[-67.6,148],[-35.7,60.4],[-18.1,-11.9]]
 }

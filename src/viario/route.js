@@ -59,7 +59,8 @@ export function streetWalk(plan){
  tag('La Corte','Cruzamos la Corte por el paso junto a la parada.')
  walk([-184.31,-54.24],[-183.56,-51.43])
  crossing(169409381,-49.3)
- walk([-173.41,-49.54],[-172.56,-54.9],[-171.07,-58.63])
+ // Round the measured Bon Repòs hedge outside the stone plinth.
+ walk([-175.18,-51.17],[-173.49,-54.9],[-171.07,-58.63])
  tag('Hacia el mar','El tramo arbolado hasta el paseo es peatonal.')
  along(23921073,[-168.1,-92.7,-39.55,-19.7])
  const t=plan.torreon

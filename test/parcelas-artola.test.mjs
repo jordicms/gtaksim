@@ -9,7 +9,7 @@ import {seafront,surveyedPromenade} from '../src/parcelasA/tapiasArtola.js'
 import {cityBlocks} from '../src/cityBlocks.js'
 import {recipe,shell,skyline,details} from '../src/blocks.js'
 import {dist,yaw} from '../src/geo.js'
-import {trips} from '../src/trips.js'
+import {trips,jump} from '../src/trips.js'
 import {shopPin} from '../src/shopRoutes.js'
 import {torreWalks} from '../src/parcelasA/pasosTorre.js'
 import {Surface} from '../src/art.js'
@@ -207,5 +207,25 @@ test('Del número 1 a la torre del restaurante · soportal, setos y vuelta por l
  for(const id of ['angelo-torre-sant-vicent','torreon','giulianis-beach','heladeria-lolin']){
    const {trail}=shopPin(s,trips.find(t=>t.shop?.id===id))
    for(let j=1;j<trail.length;j++)assert.ok(lineSafe(s,trail[j-1],trail[j],.38),id)
+ }
+})
+
+test('Torreón · las dos vistas y la terraza conectan con el coche por el paseo',()=>{
+ const game=simulation(map)
+ const [parking,...bends]=torreWalks.torreon
+ for(const id of ['local-torreon','paseo-del-torreon','sombrillas-torreon']){
+   const stop=trips.find(t=>t.id===id)
+   assert.deepEqual(stop.point,parking)
+   jump(game,stop)
+   assert.ok(dist(game.foot,stop.walk)<.01)
+   const end=bends[0].map((v,j)=>parking[j]+(v-parking[j])*2.78/dist(bends[0],parking))
+   const detour=id==='sombrillas-torreon'?[[-18.5,-24]]:[]
+   const path=[stop.walk,...detour,...bends.slice().reverse(),end]
+   for(let j=1;j<path.length;j++)assert.ok(lineSafe(game,path[j-1],path[j],.386),id)
+   // Each route shares the same last stretch. Check boarding once
+   // along it and run the two shorter approaches up to the join.
+   const full=id==='local-torreon'
+   walk(game,full?path:path.slice(0,detour.length+2),false)
+   if(full)assert.ok(game.rides().some(v=>v.target===game))
  }
 })

@@ -17,6 +17,7 @@ import {bayerDoors,approachBayer} from '../src/bayer.js'
 import {tomasDoors,approachTomas} from '../src/santTomas.js'
 import {pinarDoors,approachPinar} from '../src/pinarlandia.js'
 import {nordDoors,approachNord} from '../src/nord.js'
+import {torreWalks} from '../src/parcelasA/pasosTorre.js'
 import {plazaDoors,approachPlaza} from '../src/plaza.js'
 import {ribaltaDoors,approachRibalta} from '../src/ribalta.js'
 import {yardWalks,desert,peral} from '../src/naves.js'
@@ -358,6 +359,7 @@ function approach(map,used){
    return best
  }
  function park({walk,look},id){
+   if(id==='torreon'&&s.safe(torreWalks.torreon[0],2))return torreWalks.torreon[0]
    const options=[]
    for(const e of s.net.nearby(walk,2)){
      if(!e.from.main||!e.to.main)continue
