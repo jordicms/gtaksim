@@ -9,7 +9,7 @@ export function cadence(ms){
 }
 export function classify(previous,nav,discarded){
  if(discarded)return 'Descarte indicado por el navegador'
- if(nav==='reload'&&previous?.request)return 'Recarga solicitada por Brisa · '+previous.request
+ if(nav==='reload'&&previous?.request&&(!previous.requestAt||Date.now()-previous.requestAt<60000))return 'Recarga solicitada por Brisa · '+previous.request
  if(previous?.lost)return 'Contexto perdido sin restauración registrada'
  if(previous&&!previous.closed)return 'Sesión sin cierre registrado · posible interrupción, otra pestaña o terminación'
  if(nav==='reload')return 'Recarga sin petición registrada de Brisa'
@@ -22,9 +22,35 @@ export function downloadReport(data,name){
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
+export function overview(data){
+ if(!data)return 'Sin registro anterior'
+ const row=data.samples?.at(-1)
+ const mb=v=>Number.isFinite(v)?(v/1048576).toFixed(1)+' MiB':'no disponible'
+ const heading=[new Date(data.start).toLocaleString('es-ES'),data.reason,
+   'WebGL · '+data.losses+' pérdidas · '+data.restores+' recuperaciones']
+ if(row){
+   const q=row.sectors
+   heading.push(row.profile+' · '+row.size.join(' × ')+' px · DPR '+row.dpr,
+     (row.fps??'…')+' FPS · p50 / p95 / p99 en ms',
+     [row.p50,row.p95,row.p99].map(v=>v??'…').join(' / '),
+     row.calls+' llamadas · '+row.triangles+' triángulos',
+     row.geometries+' geometrías · '+row.textures+' texturas',
+     'JS '+mb(row.js)+' · WebGL estimado '+mb(row.gpu?.total),
+     'Sectores · '+q.blocks+' activos · '+q.queued+' en cola',
+     q.created+' cargados · '+q.released+' retirados',
+     'Workers '+q.worker+' · tareas '+q.pending+' · lecturas '+q.waiting,
+     'Posición '+row.position.map(n=>n.toFixed(1)).join(', '))
+ }
+ return heading.join('\n')
+}
 export function diagnostics(canvas){
  let previous,storage=true
- try{previous=JSON.parse(localStorage.getItem(key))}catch{storage=false}
+ try{
+   const stored=JSON.parse(localStorage.getItem(key))
+   previous=stored?.session??stored
+   // Keep one last useful sample through a second failed boot.
+   if(!previous?.samples?.length&&stored?.prior)previous=stored.prior
+ }catch{storage=false}
  const nav=performance.getEntriesByType('navigation')[0]?.type
  const session={start:Date.now(),nav,reason:classify(previous,nav,document.wasDiscarded),events:[],samples:[],
    standalone:matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||!!navigator.standalone,
@@ -33,7 +59,7 @@ export function diagnostics(canvas){
  const badge=document.createElement('button'),panel=document.createElement('dialog')
  badge.id='mobileMeter';badge.textContent='Diagnóstico'
  panel.id='mobileReport'
- panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><pre></pre>'
+ panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><details><summary>Registro completo</summary><pre></pre></details>'
  for(const [label,ensayo] of [['Breve','breve'],['33 min','30'],['63 min','60']]){
    const button=document.createElement('button')
    button.textContent=label
@@ -58,14 +84,17 @@ export function diagnostics(canvas){
    }catch(e){if(e.name!=='AbortError')save.click()}
  }
  badge.onclick=()=>{
-   panel.querySelector('pre').textContent=JSON.stringify({motivo:session.reason,ahora:session.samples.at(-1),anterior:previous?.samples?.at(-1),...report()},null,2)
+   const [summary,raw]=panel.querySelectorAll('pre')
+   summary.textContent='SESIÓN ACTUAL\n'+overview(session)+'\n\nSESIÓN ANTERIOR\n'+overview(previous)
+   raw.textContent=JSON.stringify(report(),null,2)
+   panel.scrollTop=0
    panel.showModal()
  }
  function persist(force=false){
    const now=Date.now()
    if(!force&&now-written<15000)return
    written=now
-   try{localStorage.setItem(key,JSON.stringify(session))}catch{storage=false}
+   try{localStorage.setItem(key,JSON.stringify({session,prior:session.samples.length?undefined:previous}))}catch{storage=false}
  }
  function event(type,detail,force=false){
    session.events.push([Date.now(),type,detail])
@@ -83,7 +112,7 @@ export function diagnostics(canvas){
  canvas.addEventListener('webglcontextlost',()=>{session.lost=true;session.losses++;reset();event('contextlost',null,true)})
  canvas.addEventListener('webglcontextrestored',()=>{session.lost=false;session.restores++;event('contextrestored',null,true)})
  document.getElementById('loadAgain')?.addEventListener('click',()=>request('Reintentar'),true)
- function request(reason){session.request=reason;event('reload',reason,true)}
+ function request(reason){session.request=reason;session.requestAt=Date.now();event('reload',reason,true)}
  event('boot',nav)
  function observe(gl){
    if(typeof WeakRef==='function')try{storageBytes=observeStorage(gl)}catch{event('gpu-unavailable')}
@@ -93,7 +122,7 @@ export function diagnostics(canvas){
    return {at:Date.now(),...cadence(frames),...session.draw,...view.renderer.info.memory,
      js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,signs:view.signs?.stats(),
      models:assets&&{active:assets.active,bytes:assets.bytes,pending:assets.pending,limit:assets.limit},
-     position:[...s.player()],profile,dpr:devicePixelRatio,size:[canvas.width,canvas.height]}
+     position:[...s.player()],profile,dpr:devicePixelRatio,viewport:[innerWidth,innerHeight],size:[canvas.width,canvas.height]}
  }
  function frame(now,active,view,s,profile){
    if(!view||!active){stamp=0;return}
