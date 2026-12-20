@@ -82,7 +82,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      }
    }else if(kind==='peg'||kind==='bollard'){
      const h=kind==='peg'?.93:detail==='stone'?.56:.78
-     const c=kind==='peg'?'#f6b92c':detail==='stone'?'#afa492':'#222c30',r=detail==='stone'?.136:.066
+     const c=kind==='peg'?(detail==='verde'?'#1f8460':'#f6b92c'):detail==='stone'?'#afa492':'#222c30',r=detail==='stone'?.136:.066
      post(c,h,r)
      ring(0,h-.121,r+.004,.07,'#deded6')
      if(kind==='peg')ring(0,h-.31,r+.004,.07,'#deded6')
@@ -119,10 +119,10 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    }else if(kind==='sign'){
      post(steel,2.29,.049)
      const d=detail==='access'?.8:.74
-     face(p,a,y+2.35,d,d,detail)
-     if(detail==='left'){
+     face(p,a,y+2.35,d,d,detail==='stopNoLeft'?'stop':detail)
+     if(detail==='left'||detail==='stopNoLeft'){
        post(steel,3.07,.044)
-       face(p,a,y+3.09,d,d,'stop')
+       face(p,a,y+3.09,d,d,detail==='left'?'stop':'noLeft')
      }
      if(detail==='access'){
        block('#edece4',0,1.85,-.055,.61,.189,.04)

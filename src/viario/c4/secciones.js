@@ -12,7 +12,7 @@ export function enC4(x,z){
 }
 
 export const deC2=[169409381,467794307,37524043,23958845]
-export const CONDE_BAU=[4.4,6.6,6.6,'b1']
+export const CONDE_BAU=[3.35,4.94,5.14,'b1']
 export const perfiles=new Map([
  ...deC2.map(id=>[id,perfilesC2.get(id)]),
  // Comín, dos bandas discontinuas al este, incluso bajo las copas.
@@ -64,7 +64,7 @@ export const aparcamiento=[
  [470381886,1,-614,-605,2,'unpainted'],[470381886,1,-584,-563,2,'unpainted'],
  [470381886,1,-552,-541,2,'unpainted'],[470381886,1,-535,-523,2,'unpainted'],
  // Conde Bau
- [24030582,-1,-766,-889,2.2,'unpainted'],[24030582,1,-836,-889,2.2,'unpainted'],
+ [24030582,-1,-766,-889,1.93,'unpainted'],[24030582,1,-836,-889,1.93,'unpainted'],
  // Gran Avinguda al norte de Colòmbia
  [343272066,-1,-833,-871,2.23],[343272066,1,-833,-895,2.2],
  // Bulevares: siguen las filas de C2 hasta Jorge Comín
@@ -75,7 +75,7 @@ export const aparcamiento=[
 // El trasdós se ciñe a los edificios que asoman a la acera.
 export const aceras=[
  [23958845,-1,(r,s)=>s>33&&s<43?6.5:8.5],
- [24030582,-1,(r,s)=>s>42&&s<55?5.6:6.6],
+ [24030582,-1,(r,s)=>s<42?5.38:4.94],
  [24031081,-1,(r,s)=>s>18&&s<42?2.8:s>173&&s<177?4.8:5],
  [71810116,-1,(r,s)=>s>62?7.6:8.8],
  // Gran Avinguda: tapias y setos que asoman

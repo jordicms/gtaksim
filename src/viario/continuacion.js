@@ -1,0 +1,5 @@
+import {loteC5} from './c5/plan.js'
+
+// Mismo orden que el levantamiento. Los lotes anteriores reservan
+// aparcamiento y mobiliario antes de comprobar los siguientes.
+export const siguientes={c5:loteC5}

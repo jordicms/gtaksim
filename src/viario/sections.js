@@ -169,13 +169,13 @@ const carPark=new Map([
 
 export function sections(map,lot=loteA){
  const {profiles,access,replaced,inside}=lot
- const runs=new Map(),edges=new Map(),overrides=new Map(),paths=new Map()
+ const runs=new Map(),edges=new Map(),overrides=new Map(),paths=new Map(),footpaths=new Map()
  for(const r of map.roads){
    const {id}=r,spec=profiles.get(id)
    if(!spec&&!access.has(id)&&!replaced.has(id))continue
    const p=[],spans=[],path=[r.p[0]]
    for(let i=1;i<r.p.length;i++){
-     const a=r.p[i-1],b=r.p[i],part=portion(a,b,lot)
+     const a=r.p[i-1],b=r.p[i],part=lot.whole?.has(id)?[0,1]:portion(a,b,lot)
      if(!part){path.push(b);continue}
      const [lo,hi]=part
      const point=u=>u===0?a:u===1?b:a.map((x,j)=>x+(b[j]-x)*u)
@@ -224,6 +224,7 @@ export function sections(map,lot=loteA){
    const aisle=lot.traces?.get(id)??carPark.get(id)
    if(aisle)p.splice(0,p.length,...aisle)
    if(!r.walk&&(aisle||path.length>r.p.length||id===24450541||id===169409381))paths.set(id,aisle??path)
+   if(r.walk&&replaced.has(id))footpaths.set(id,p)
    if(spans.length)overrides.set(id,spans)
    let run
    if(spec){
@@ -241,7 +242,7 @@ export function sections(map,lot=loteA){
       via:drawn?run:undefined,local:access.has(id)})
  }
  function road(r,a,b){
-   return edges.has(r.id)&&inside((a[0]+b[0])/2,(a[1]+b[1])/2)?edges.get(r.id):r
+   return edges.has(r.id)&&(lot.whole?.has(r.id)||inside((a[0]+b[0])/2,(a[1]+b[1])/2))?edges.get(r.id):r
  }
- return {runs,road,overrides,paths}
+ return {runs,road,overrides,paths,footpaths}
 }

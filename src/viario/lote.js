@@ -108,7 +108,7 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  plan.pavement=footHeight(plan.runs,plan.corners)
  plan.inside=lote.inside
  plan.draw=lote.draw
- lote.configure?.(plan)
+ lote.configure?.(plan,map)
  const reserved=reservations(map,obstacles,plan,[],lote.inside)
  const coches=parked.length,solidos=obstacles.length
  park(plan,map,parked,obstacles,reserved)
@@ -123,6 +123,8 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
    plan.sites=f.sites
    plan.stops=f.stops
  }
+ // Isletas no circulares. El mismo contorno que se eleva en el dibujo.
+ for(const p of lote.islands||[])obstacles.push({p,lote:nombre})
  if(lote.pedestrians){
    // La fila de aparcamiento y los alcorques se conocen tras park().
    const cerca=o=>o.p.some(q=>plan.inside(...q))

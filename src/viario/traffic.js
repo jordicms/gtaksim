@@ -6,6 +6,10 @@ import {edge,opening,outer} from './curbs.js'
 // Algunas bocas de una misma intersección se han cartografiado como
 // nudos separados. Comparten la prioridad, conservando el grafo del GPS.
 export function joinApproaches(viario,vertices){
+ for(const lot of viario.lots)for(const r of lot.runs.values())if(r.turn?.only){
+   const node=vertices.get(r.turn.node.join(','))
+   if(node)mandatoryTurn(node,r.id,r.turn.only)
+ }
  for(const lot of viario.lots)for(const points of lot.junctions||[]){
    const shared=new Set()
    for(const p of points){
@@ -13,6 +17,45 @@ export function joinApproaches(viario,vertices){
      if(n?.junction)for(const node of n.conflict)shared.add(node)
    }
    for(const node of shared)node.conflict=shared
+ }
+}
+
+// Giro obligatorio desde una entrada de sentido único. Para el árbol
+// inverso del GPS, llegar a esta boca por el ramal solo permite avanzar
+// por el tramo autorizado hasta la primera salida pública. El tráfico
+// y las colisiones conservan los mismos nodos físicos y los mismos ejes.
+// Los estados de paso comparten la posición, nunca se añaden al mapa.
+function mandatoryTurn(node,id,exit){
+ const arrival=node.incoming.find(l=>l.e.r.id===id&&l.e.r.one&&l.e.to===node)
+ if(!arrival)return
+ const path=[]
+ let from=node,previous=arrival.next
+ for(let i=0;i<60;i++){
+   const choices=from.links.filter(l=>l.next!==previous&&!l.e.r.local)
+   if(i&&choices.length!==1)break
+   const l=i?choices[0]:choices.find(l=>l.e.r.id===exit)
+   if(!l)break
+   path.push([from,l])
+   if(l.e.r.one)break
+   previous=from
+   from=l.next
+ }
+ if(!path.length)return
+ const entry={p:node.p,incoming:[]}
+ entry.incoming.push({...arrival,arrive:entry})
+ arrival.e.gpsTo=entry
+ node.gpsIncoming=(node.gpsIncoming??node.incoming).filter(l=>l!==arrival)
+ let via=entry
+ for(const [i,[at,{next,e}]] of path.entries()){
+   const end=i===path.length-1
+   const to=end?next:{p:next.p,incoming:[]}
+   const incoming={next:via,e,arrive:to}
+   if(end)(to.gpsIncoming??=[...to.incoming]).push(incoming)
+   else to.incoming.push(incoming)
+   // Un destino a mitad de la avenida también es alcanzable.
+   const entries=e.gpsEntries??=[]
+   entries.push({via,forward:at===e.from})
+   via=to
  }
 }
 
@@ -72,7 +115,7 @@ function offset(r,along,z,turn){
 export function committedExit(v,choices){
  const turn=v.e.r.via?.turn
  if(turn&&dist(v.to.p,turn.node)<.01){
-   const lane=choices.filter(l=>turn.accept(l.e.r.id,v.seed))
+   const lane=choices.filter(l=>turn.only?l.e.r.id===turn.only:turn.accept(l.e.r.id,v.seed))
    return lane.length?lane:choices
  }
  if(v.to.p[0]!==-455.3||v.to.p[1]!==-75.7)return choices

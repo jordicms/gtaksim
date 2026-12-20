@@ -46,11 +46,12 @@ test('C4 ocupa sus seis casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-780),b)
  assert.equal(lotAt(a,-150,-780),b)
  assert.equal(lotAt(a,-600,-600),a.c2)
- assert.equal(lotAt(a,-600,-960),undefined)
+ assert.ok(a.c5)
+ assert.equal(lotAt(a,-600,-960),a.c5)
 })
 
-test('Cada eje compartido conserva sus medidas al cruzar Z = −720',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deC2].sort((x,y)=>x-y))
+test('Cada eje compartido conserva sus medidas al cruzar Z = −720 y −900',()=>{
+ assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deC2,24030582,343272066].sort((x,y)=>x-y))
  for(const r of compartidas){
    const u=run(r.id)
    for(const o of lots)if(o!==b&&o.runs.has(r.id)){
@@ -96,7 +97,7 @@ test('Los nodos de navegación conservan el corte de Z = −720 y el GPS lo cruz
    }
    for(let i=1;i<path.length;i++)assert.ok(dist(path[i-1],path[i])>.049,r.id+' nodo doble en '+path[i])
    for(const parte of partes)for(const v of parte){
-     if(Math.abs(v[1]+720)<1e-6)assert.ok(path.some(q=>dist(q,v)<1e-6),r.id+' pierde el corte '+v)
+     if(Math.abs(v[1]+720)<1e-6||Math.abs(v[1]+900)<1e-6)assert.ok(path.some(q=>dist(q,v)<1e-6),r.id+' pierde el corte '+v)
    }
  }
  // De la Corte en C1 hacia el interior, por Almadrava y Ullat Salat.

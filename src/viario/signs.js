@@ -3,7 +3,7 @@ import {Surface,texture} from '../art.js'
 import {move} from '../geo.js'
 import {phase} from './traffic.js'
 
-const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle']
+const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft']
 const white='#fffdf1',red='#c72327',blue='#14569a'
 function drawSigns(c){
  function disk(r,ink){
@@ -20,14 +20,28 @@ function drawSigns(c){
    c.fillText(t,0,y,186)
  }
  for(let i=0;i<faces.length+4;i++){
-   c.save();c.translate(i%4*256+128,Math.floor(i/4)*256+128)
+   c.save()
+   const rev=i-faces.length
+   // Los cuatro dorsos lisos caben en la última celda del mismo atlas.
+   if(rev>=0){
+     c.translate(832+128*(rev%2),832+128*Math.floor(rev/2))
+     c.scale(.5,.5)
+   }else c.translate(i%4*256+128,Math.floor(i/4)*256+128)
    const f=faces[i]
    if(!f){
      const back='#a6aeaf'
-     if(i===12)disk(116,back)
-     if(i===13)polygon(8,124,back,Math.PI/8)
-     if(i===14)rect(-115,-115,230,230,back)
-     if(i===15)polygon(3,120,back,Math.PI/2)
+     if(rev===0)disk(116,back)
+     if(rev===1)polygon(8,124,back,Math.PI/8)
+     if(rev===2)rect(-115,-115,230,230,back)
+     if(rev===3)polygon(3,120,back,Math.PI/2)
+   }else if(f==='noLeft'){
+     disk(116,white);disk(111,red);disk(86,white)
+     const ink='#182226'
+     rect(19,-40,21,99,ink)
+     rect(-27,-40,56,21,ink)
+     c.fillStyle=ink;c.beginPath();c.moveTo(-61,-29)
+     c.lineTo(-21,-59);c.lineTo(-21,1);c.fill()
+     c.rotate(Math.PI/4);rect(-106,-10,212,20,red)
    }else if(f==='stop'){
      polygon(8,124,white,Math.PI/8);polygon(8,115,red,Math.PI/8);caption('STOP',81,4,white)
    }else if(f==='triangle'){
@@ -87,15 +101,17 @@ export function signFaces(scene){
  function face(p,a,y,w,h,kind){
    const id=faces.indexOf(kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=kind==='stop'?13:kind==='triangle'?15:['access','closed','slow','round','left'].includes(kind)?12:14
+   const back=kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft'].includes(kind)?0:2
    for(const k of [1,-1]){
-     const index=k===1?id:back,u=index%4/4,v=1-Math.floor(index/4)/4
+     const u=k===1?id%4/4:.75+(back%2)/8
+     const v=k===1?1-Math.floor(id/4)/4:.25-Math.floor(back/2)/8
+     const span=k===1?.25:.125
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]
      }
      const bl=point(-1,-1),br=point(1,-1),tl=point(-1,1),tr=point(1,1)
-     const uv=(x,y)=>[u+x*.25,v-y*.25]
+     const uv=(x,y)=>[u+x*span,v-y*span]
      panel.tri(bl,br,tr,white,[uv(0,1),uv(1,1),uv(1,0)])
      panel.tri(bl,tr,tl,white,[uv(0,1),uv(1,0),uv(0,0)])
    }

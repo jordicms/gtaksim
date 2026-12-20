@@ -760,7 +760,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      v.from=flip?e.to:e.from;v.to=flip?e.from:e.to;v.e=e;v.offset=lane(e,v.from,v.seed)
    }
    const schoolLane=!walk&&r.school
-   let aim=move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
+   // Un giro obligatorio puede tener su tangencia antes del centro del cruce.
+   const turn=!walk&&v.e.r.via?.turn
+   let aim=turn?.tangent&&dist(v.to.p,turn.node)<.01?turn.tangent:move(v.to.p,yaw(v.from.p,v.to.p),0,v.offset)
    if(schoolLane)aim=schoolLine(aim,schools,v.e.r)
    if(dist(v.p,aim)<.72||v.pass&&segment(...v.p,v.from.p,v.to.p).t>=.995){
     let choices=v.to.links.filter(l=>l.next!==v.from)

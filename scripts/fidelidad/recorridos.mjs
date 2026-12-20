@@ -1,6 +1,7 @@
 // Desde la raíz: node scripts/fidelidad/recorridos.mjs <lote> (conducción
 // con física), con --trafico (tráfico y peatones observados), con --pie
-// (aceras y pasos a pie) o con --comercios (rutas a los locales del lote).
+// (aceras y pasos), con --paseo (caminar con mandos simulados) o con
+// --comercios (rutas a los locales del lote).
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
 // limita los trayectos, --conocidos reproduce los fallos anteriores y
 // --huecos lista con --pie los puntos de acera ocupados. Los datos de cada lote están en
@@ -201,11 +202,40 @@ function shops(){
    assert.ok(dist(path.at(-1),l.point??l.p)<40,'La ruta no llega a '+l.id)
    largo=Math.max(largo,path.reduce((t,p,j)=>j?t+dist(p,path[j-1]):0,0))
  }
- console.log(n,'locales del lote con llegada a pie libre y ruta desde la estación. Ruta más larga',f(largo),'m')
+ console.log(n,'locales del lote con llegada a pie libre y ruta desde el origen del guion. Ruta más larga',f(largo),'m')
  assert.ok(n>=guion.locales,n)
 }
 
-if(process.argv.includes('--trafico'))observe()
+// Caminata real en la simulación, con la misma velocidad y la misma
+// prueba de colisión que el mando. El guion proporciona puntos, no
+// teletransportes entre tramos. El tráfico comparte la calle.
+function paseo(){
+ assert.ok(guion.paseos?.length,'Falta el itinerario de paseo de '+nombre)
+ for(const [name,...path] of guion.paseos){
+   s.resetTrafficClock()
+   jump(s,{point:[-272,938],walk:path[0],look:yaw(path[0],path[1]),time:943})
+   assert.ok(s.foot&&dist(s.foot,path[0])<.05&&s.walkable(s.foot),name+' · inicio en '+fp(path[0]))
+   let travelled=0,steps=0
+   for(let j=1;j<path.length;j++){
+     let stalled=0
+     const dest=path[j]
+     while(dist(s.foot,dest)>.058){
+       const p=s.foot.slice(),d=dist(p,dest)
+       s.angle=yaw(p,dest)
+       s.tick(.05,{up:true,pace:Math.min(4,d/.05)})
+       assert.ok(s.foot&&s.walkable(s.foot),name+' · contacto en '+fp(p))
+       const dl=dist(p,s.foot)
+       stalled=dist(s.foot,dest)>=d-.005?stalled+1:0
+       assert.ok(dl<=.201&&stalled<8&&++steps<30000,name+' · sin paso en '+fp(p))
+       travelled+=dl
+     }
+   }
+   console.log(name,f(travelled),'m a pie hasta',fp(s.foot))
+ }
+}
+
+if(process.argv.includes('--paseo'))paseo()
+else if(process.argv.includes('--trafico'))observe()
 else if(process.argv.includes('--pie'))walk()
 else if(process.argv.includes('--comercios'))shops()
 else{
