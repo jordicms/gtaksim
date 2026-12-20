@@ -20,7 +20,10 @@ globalThis.document={createElement(){
  return c
 }}
 globalThis.window={}
-const laps=process.argv.includes('--vueltas')
+const prefix=process.argv.find(arg=>arg.startsWith('--capturas='))?.slice(11)
+const capture=prefix?(await import('./captura-geometria.mjs')).capture:null
+const minutes=Number(process.argv.find(arg=>arg.startsWith('--minutos='))?.slice(10))
+const laps=!!prefix||minutes>0||process.argv.includes('--vueltas')
 const inspector=new Session()
 if(!laps){
  inspector.connect()
@@ -57,9 +60,12 @@ const initial={heap,children:scene.children.length,sectors:w.stream.stats().bloc
  rgbaMiB:mb(canvases.reduce((n,c)=>n+c.width*c.height*4,0))}
 canvases.length=0
 const rows=[]
-if(laps){
+if(minutes>0){
+ const {tour}=await import('./recorrido-sectores.mjs')
+ await tour(minutes,s,w,scene,canvases)
+}else if(laps){
  const ids=['centro','torreon','gran-avinguda-217','voramar']
- for(let i=0;i<ids.length*3;i++){
+ for(let i=0;i<ids.length*(capture?1:3);i++){
    const id=ids[i%ids.length]
    jump(s,trips.find(t=>t.id===id))
    w.signs?.update(...s.player(),260)
@@ -72,6 +78,7 @@ if(laps){
    assert.equal(created-released,blocks)
    assert.equal(pending+queued+waiting,0)
    canvases.length=0
+   if(capture)capture(scene,s,map.street.height,prefix+id+".png")
    const materials=new Set()
    scene.traverse(m=>{if(m.material)materials.add(m.material)})
    const record={id,blocks,created,released,materials:materials.size,
@@ -87,4 +94,4 @@ if(laps){
  const q=w.stream.stats()
  assert.equal(q.released,q.created)
 }
-console.log(JSON.stringify({initial,rows},null,2))
+if(!(minutes>0))console.log(JSON.stringify({initial,rows},null,2))

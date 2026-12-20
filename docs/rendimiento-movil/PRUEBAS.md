@@ -59,3 +59,9 @@ node --expose-gc scripts/auditar-movil.mjs --vueltas
 ```
 
 Para las capturas de referencia usar el commit `ac38153`, que añade la medición sobre `8ed4d16`. Mantener el mismo navegador, tamaño, DPR, modo autónomo o web y carga del equipo. Las capturas son del canvas 3D sin HUD. Los vehículos y peatones se siguen moviendo. Inspeccionar primero alzados, balcones, rotulación y elementos cercanos.
+
+### Geometría y resistencia sin navegador
+
+Copiar también `scripts/captura-geometria.mjs` en la carpeta de scripts de la copia temporal. Ejecutar `node --expose-gc "$base/scripts/auditar-movil.mjs" --capturas=/tmp/antes-` y `node --expose-gc scripts/auditar-movil.mjs --capturas=/tmp/despues-`. Se producen cuatro PNG por versión. La cámara, la luz y el alcance de 190 m son fijos en ambas. El rasterizador de CPU evalúa las mallas reales, instancias y colores de vértice, sin materiales transparentes, shaders, rótulos ni tráfico. Sirve para detectar desplazamientos y pérdidas de detalle geométrico. No mide la fidelidad final de las texturas.
+
+`node --expose-gc scripts/auditar-movil.mjs --minutos=30 > recorrido.json` ejecuta la simulación y el streaming con reloj real y escribe el progreso por la salida de error. Cada ciclo de 120 s combina la plaza, subir y bajar en el centro, acelerar hacia el aeroclub, saltos rápidos alternando Estable y Eco, y revisitas en Eco. Se intenta actualizar la escena cada 100 ms y se avanza la física en subpasos de hasta 1/60 s. El tiempo de simulación se limita a 100 ms por actualización como en el juego. Bajo carga pueden omitirse acciones o perderse tiempo simulado. No se incluyen renderizado, descompresión web ni workers. La prueba comprueba en cada actualización que los sectores creados menos los retirados coinciden con los activos y exige que al liberar la escena no quede ninguno.
