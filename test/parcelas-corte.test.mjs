@@ -8,7 +8,7 @@ import {keepLine,lotPlan,lineFrame} from '../src/parcelasA/parcelas.js'
 import {xy as p,origin,deck,piers} from '../src/parcelasA/plataforma.js'
 import {parkingPlan} from '../src/parcelasA/chapa.js'
 import {surveyedFaces,validCorte,elevations} from '../src/parcelasA/alzados.js'
-import {trips} from '../src/trips.js'
+import {jump,trips} from '../src/trips.js'
 import {shopPin} from '../src/shopRoutes.js'
 import {poolIndex} from '../src/pools.js'
 import {Surface} from '../src/art.js'
@@ -190,4 +190,20 @@ test('La Corte · cinco cierres enrasados y giro a pie del 62 al 62 B',()=>{
    }
  }
  assert.equal(count,5)
+})
+
+test('Remolins · la vista de la piscina queda del lado de la calle y permite volver al coche',()=>{
+ const stop=trips.find(t=>t.id==='la-piscina-de-remolins')
+ const hedge=lots.rows.find(t=>t.id==='franjas-seto')
+ jump(s,stop)
+ assert.ok(stop.overlook)
+ assert.ok(s.walkable(s.foot,.402))
+ const {a,b,length}=hedge
+ const along=((b[0]-a[0])*(s.foot[0]-a[0])+(b[1]-a[1])*(s.foot[1]-a[1]))/length
+ assert.ok(along>0&&along<length)
+ assert.ok(dist(hedge.point(along,-.793),s.foot)<.15)
+ assert.ok(!s.walkable(hedge.point(along,.051)))
+ const p=hedge.point(30.681,-.973)
+ walk(s,[stop.walk,p])
+ assert.ok(s.rides().some(v=>v.target===s))
 })
