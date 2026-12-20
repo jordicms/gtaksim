@@ -3,7 +3,8 @@ import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
 import {endpoint} from '../src/mobileAlerts.js'
-const dsn=process.env.BRISA_SENTRY_DSN?.trim()||''
+// Public client key for gtabenicassim. No account or API token is needed.
+const dsn=process.env.BRISA_SENTRY_DSN?.trim()||'https://436e1fef925278b1c3b9804669678775@o4512635074641920.ingest.de.sentry.io/4512635092336720'
 if(dsn&&!endpoint(dsn))throw Error('El DSN debe ser público y de Sentry Cloud')
 const out=resolve(process.argv[2]||'dist/avisos/prueba-102023a')
 if(!out.endsWith('/prueba-102023a'))throw Error('La prueba requiere su propio directorio prueba-102023a')

@@ -49,6 +49,13 @@ jobs:
           cmp ../principal/web/index.html ../principal/dist/index.html
           cmp ../principal/web/sw.js ../principal/dist/sw.js
           test "$(git -C ../principal rev-parse HEAD)" = "$(git ls-remote https://github.com/jordicms/gtaksim.git refs/heads/main | cut -f1)"
+      - run: node scripts/verificar-avisos.mjs ../principal/dist/prueba-102023a
+        working-directory: prueba
+      - name: Comprobar recepción al conectar el proyecto de Sentry por primera vez
+        if: github.event.before == '4f5e527fdeaeb1fa54f8838714a5471e16480853' && github.run_attempt == 1
+        working-directory: prueba
+        continue-on-error: true
+        run: node scripts/verificar-avisos.mjs ../principal/dist/prueba-102023a --enviar-prueba
       - uses: actions/upload-pages-artifact@v4
         with:
           path: principal/dist
