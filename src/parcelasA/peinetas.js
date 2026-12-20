@@ -1,3 +1,5 @@
+import {tile} from './piezas.js'
+
 // Open ceramic panels in a straight parapet, with shallow segmental heads.
 // Keep the openings when viewed from above or from the other pavement.
 export function piercedParapet({quad,slab},{point,height,length},tiles,[bays,rise,shoulder,band,trim,clay]){
@@ -25,8 +27,6 @@ export function piercedParapet({quad,slab},{point,height,length},tiles,[bays,ris
    }
  }
 }
-
-import {tile} from './piezas.js'
 
 // The roof terrace has two genuine openings. The canvas behind them
 // runs inwards, so there is no solid second floor even at a distance.

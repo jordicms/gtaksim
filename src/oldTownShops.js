@@ -514,7 +514,7 @@ export function townTrim(store,at,depth,width,h){
      at('#bcc1bc',x,198,.41,15,4,.07)
    }
  }else if(id==='hotel-canada'){
-   for(const x of [78,506]){
+   for(const x of [78,496]){
      at(coal,x,79,.213,7,4,.421)
      at(coal,x,74,.39,8,11,.055)
      at(coal,x,69,.395,24,3,.166)

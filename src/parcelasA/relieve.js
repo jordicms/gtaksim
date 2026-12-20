@@ -229,7 +229,15 @@ export function elevationWall(walls,tiles,block,i,f){
          quad(trim,p(j,0),p(j+1,0),p(j+1,.18),p(j,.18))
        }
      }
-     panel(paint,x,lo,.056,w,h,name)
+     if(name==='cuatro'){
+       // Four leaves in a single reveal, with a continuous sill. Narrow
+       // rails and the joints between the leaves share the door texture.
+       repeat(paint,x,lo,.056,w,h,'crema',w/4)
+       if(!far){
+         slab('#92745c',x,lo+h*.851,w,.061,.084,.051)
+         for(const side of [-1,1])slab(steel,x+side*.087,lo+h*.431,.041,.134,.103,.057)
+       }
+     }else panel(paint,x,lo,.056,w,h,name)
      if(!far&&metal){
        const screen=['tijera','rombos','barras','trama'].includes(metal)
        repeat(screen?steel:metal,x,lo,.149,w,h,screen?metal:'reja',1.22)
@@ -334,6 +342,19 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  if(f.displays&&tiles)shopDisplays(paint,a,f,opening)
  if(f.arcadeCap)piercedParapet(paint,a,tiles,f.arcadeCap)
+ if(f.roofFrame){
+   const [t,w,rise,d,c,beams=3]=f.roofFrame
+   const x=at(t)
+   for(const s of [-1,1]){
+     slab(c,x+s*w/2,height,.127,rise,.055,-.063)
+     slab(c,x+s*w/2,height,.127,rise,-d+.116,-d)
+     slab(c,x+s*w/2,height+rise-.122,.138,.134,.072,-d)
+   }
+   for(let j=0;j<beams;j++){
+     const v=-d*j/(beams-1)
+     slab(c,x,height+rise-.151,w,.14,v+.067,v-.064)
+   }
+ }
  if(f.skyTerrace)screenTerrace(paint,a,tiles,f.skyTerrace)
  if(f.gable)timberGable(paint,a,tiles,f.gable)
  if(f.crosses)crossGuards(paint,a,tiles,f.crosses)

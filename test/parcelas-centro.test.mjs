@@ -86,3 +86,20 @@ test('La Pau · acceso del 1, huecos abiertos y edificios salientes',()=>{
  assert.ok(around([hotel.point,...path,point(1.33),point(.62-z.d)]).metres>44)
  assert.equal(s.safe(point(-z.d),.32),false)
 })
+
+import {caminos} from '../src/parcelasA/caminos.js'
+import {aldabas} from '../src/parcelasA/aldabas.js'
+test('Quatre Camins, La Pau y Mossén Elíes · portales y medianeras',()=>{
+ check(caminos,aldabas)
+ assert.equal(edge(20077,1).loggias[0].walkIn,true)
+ for(const [b,i] of [[19955,10],[19957,1],[19958,1]])assert.deepEqual(edge(b,i).storeys,[4,12.76])
+ assert.equal(edge(20540,1).ground[2][2],'cuatro')
+ assert.equal(edge(20537,1).rails.length,3)
+ assert.equal(edge(20459,8).ground.length,2)
+ assert.ok(around([[-999.535,-3.343],[-1001.595,-3.47]]).metres>3.9)
+ for(const id of ['lavamac-benicassim','la-favorita']){
+   const shop=trips.find(t=>t.shop?.id===id)
+   assert.notEqual(shop.shop.wall[0],20459)
+   assert.ok(around(shopPin(s,shop).trail).metres>2)
+ }
+})

@@ -72,6 +72,14 @@ La prueba de A1 recorre desde el coche y de vuelta las rutas de Sapa, Azahar y N
 
 **El retorno de Lagarto Lagarto.** En Bad Salzdetfurth la copa de los árboles deja ver parte de una barandilla de madera y la puerta verde de 2dy. Las fotos 2dx, 2dz y 2eo datan de 2018. Se conserva la barbería de la ficha más reciente. Falta contraste actual del tramo bajo la copa y del acabado en las plantas superiores.
 
+### A2 · Del quiebro del Charquito a Quatre Camins
+
+La cubierta corta de [El Charquito](comparar.html#a2-arcocharquito) en 2ey y F5635 permite contar un solo piso residencial. El hastial y su estructura quedan por debajo de las dos filas de persianas del vecino. Sobre el toldo siguen los dos huecos con reja, los respiraderos y el cambio de plano de 2eh y F5634. En la casa de esquina conservo los nueve tramos de la curva y el receso transitable bajo el voladizo. El pilar, los paños salmón y las cruces de la azotea se apoyan en F5636 y 2dm. El fondo tras el pilar se estima en 87 cm en el tramo estrictamente contenido en BU. No reproduzco los grafitis.
+
+En [la esquina ocre](comparar.html#a2-largoycorto), F5597 permite compatibilizar tres volúmenes del mismo edificio con planta baja y tres plantas altas. Las dos puertas de garaje y las ventanas cortas enrejadas de Quatre Camins quedan separadas de la entrada estrecha por el vuelo del balcón. La bajada de persianas es una interpretación de un momento concreto.
+
+En [Chornet](comparar.html#a2-chornetvidrio) un solo forjado en ángulo lleva el vidrio opalino por las dos caras de CP 5562. Se conserva el cuerpo de lamas de 2ex. Enfrente, F5626 muestra un estado anterior a 2fb. Se representa la estructura metálica de la obra y la malla, sin asignar rótulo al bajo que oculta el camión. Su carpintería permanece sin confirmar. El efecto de la malla y los espesores de los forjados se han estimado.
+
 ## A3 · −5,−1 · Del casco a la casa con jardín
 
 - **Del Corb a La Pau (3a–3e, 3q–3s, 3y, 3en–3eo).** En la misma línea se distinguen los tres niveles de mallorquina sobre piedra, la casa baja con terraza, la galería a franjas y los cuatro pares balcón y ventana de la casa amarilla. Entre esta y los cajones de L’Andén se ve una pared más baja con chapa y portón en el borde de la parcela 5928. El toldo de 2017 anunciaba El Danubio. Se mantiene la ficha de La Piccolina y termina la pequeña vuelta del frente de la plaza, 21218, hasta Z = −184,3. La finca siguiente conserva su tratamiento anterior.
@@ -89,6 +97,12 @@ La prueba de A1 recorre desde el coche y de vuelta las rutas de Sapa, Azahar y N
 - **Mossén Elies (3dd–3dm, 3dv–3dw).** La casa de rombos tiene cuatro huecos altos, carpintería de madera con montante vidriado, un balcón y portón de dos hojas. La vivienda contigua es baja. La parra enlaza con la pared gastada y el acceso oscuro hasta la lavandería. Se conserva el trabajo previo de Lavamac y se retira la pared ciega que tapaba el paso. La cochera entre coches aparcados se alcanza también a pie. Más adelante se mantiene la casa de las dos puertas marrones y los huecos de la balconada. Frente al pabellón hay dos arcos mayores y dos menores, dos terrazas cerradas con vidrio y la verja delante de las palmeras. El frente 20467/1 alcanza Z = 8,5 y se continúa la valla solo hasta el poste de Z = 7 para que no cambie de material a mitad del porche. No se toca el siguiente portón.
 - **El reverso de la manzana en Peris i Segarra (3dn–3du, 3dx–3ec).** Distingo tapia con hiedra, tramos de piedra, dos huecos condenados sobre el bajo y cierre de huerto con pilastras de ladrillo. El acceso metálico queda junto al cuerpo de escalera y la pared baja cambia de altura a su lado. El pabellón pequeño del extremo tiene tejado inclinado. El fondo del huerto y las proporciones de las galerías se han aproximado a partir de las dos aceras y de la ortofoto. Se prueba el recorrido bajo los cuatro entrantes de la galería posterior y los cuatro del frente. Las puertas en las vallas cerradas siguen siendo sólidos y no se usan para esas pruebas interiores.
 
+
+### A3 · Dos casas contiguas y una falsa prolongación comercial
+
+Por [La Pau](comparar.html#a3-paralapau) se lee la diferencia entre las dos hileras de tres huecos. En CP 5746 se recuperan los arcos rebajados, el despiece blanco de los extremos y las dos ménsulas de la balconera. Se conserva el bajo de La Favorita, posterior a la foto catastral. En CP 5747 hay una puerta estrecha, dos rejas y un [portón de cuatro hojas](comparar.html#a3-persianasviejas). El respiradero circular está entre dos rectangulares. Color de la madera, profundidad de las molduras y geometría de los balaustres son aproximaciones.
+
+En [Mossén Elíes](comparar.html#a3-lavamacalto), F5717 y 3ey (noviembre de 2024) distinguen la vivienda de la lavandería. Los tres antiguos paneles auxiliares dejan paso al zaguán de madera y a los vanos de reja clara. Se respeta la puerta de Lavamac que da servicio al GPS. La copa oculta parte de la cornisa izquierda, que se estima continua. El árbol de la acera queda fuera de esta intervención. En el retorno de La Piccolina (F5918) el óculo pertenece al vecino, al otro lado del corte. Se mantiene la tienda existente y queda pendiente contrastar el interior del patio.
 
 ## A4 · −4,−1 · Del pabellón al cruce de Tramuntana
 
