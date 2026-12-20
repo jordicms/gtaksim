@@ -1,8 +1,10 @@
+import {settings} from '../mobileQuality.js'
+import {loadQueue} from '../loadQueue.js'
 import {Vector3,Vector4} from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {createView as gameView} from '../render.js'
 import {presentation} from './assets/presentation.js'
-import {modelStore,modelSource} from './assets/models.js'
+import {modelStore,modelSource,decodeModel} from './assets/models.js'
 import {library} from './assets/library.js'
 import {streetModel} from './assets/street.js'
 import {decorateStreet} from './materials/street.js'
@@ -20,12 +22,18 @@ export function createView(canvas,map,s,mobile,car,models,options){
  delete window.graphicsPack
  if(!pack)return gameView(canvas,map,s,mobile,car,models,options)
  const highAssets=library(pack.assets),ecoAssets=highAssets.replace('street.bench',pack.ecoBench)
- const cache=modelStore({source:modelSource({pack:pack.models}),codecs:{meshopt:MeshoptDecoder},async generate(kind,signal){
-   if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
-   await new Promise(resolve=>requestAnimationFrame(resolve))
-   signal.throwIfAborted()
-   return streetModel(kind)
- }})
+ const build=loadQueue(mobile?1:4)
+ const source=modelSource({pack:pack.models})
+ const cache=modelStore({
+   source:(url,signal)=>build.submit(signal,()=>source(url,signal)),
+   decode:(data,signal)=>build.submit(signal,()=>decodeModel(data,signal,{meshopt:MeshoptDecoder})),
+   generate:(kind,signal)=>build.submit(signal,async()=>{
+     if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
+     await new Promise(resolve=>requestAnimationFrame(resolve))
+     signal.throwIfAborted()
+     return streetModel(kind)
+   })
+ })
  const facade=facadeControl(options.surfaces)
  const materials=surfaceLibrary(facade.maps)
  const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()
@@ -81,15 +89,24 @@ export function createView(canvas,map,s,mobile,car,models,options){
    toggle.setAttribute('aria-pressed',String(enabled))
    canvas.dataset.graphics=enabled?'mejorados':'originales'
  }
- view.resize=(high,clarity)=>{
-   if(!quality||high!==quality.high){
-     display?.dispose()
-     showing=false
-     quality=profile(high?'alto':'eco',{width:innerWidth,height:innerHeight,mobile})
+ let previousStage
+ view.resize=(high,clarity,stage=high?0:4)=>{
+   if(stage!==previousStage){
+     previousStage=stage
+     const config=settings(stage,mobile)
+     const rebuild=!display||quality.high!==config.high
+     if(rebuild){display?.dispose();showing=false}
+     quality=profile(config.id,{width:innerWidth,height:innerHeight,mobile})
+     graphics.ground=config.ground??quality.ground
+     graphics.air=quality.air
+     graphics.reflections=config.post
+     graphics.stable=config.stable
+     graphics.shadows=!!config.shadows
+     post.samples=config.samples
      cache.setLimit(quality.assetBytes)
-     post.enabled=high
-     applyShadows(context.sun,context.renderer,quality.shadowSize)
-     display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
+     post.enabled=config.post
+     applyShadows(context.sun,context.renderer,config.shadows)
+     if(rebuild)display=presentation(view.scene,cache,{decorate,library:high?highAssets:ecoAssets,
        onError(asset){notify(asset.label+' · Modelo de reserva')}})
      configure()
    }

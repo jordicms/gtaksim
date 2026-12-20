@@ -1,0 +1,137 @@
+{
+  "initial": {
+    "heap": {
+      "map": 61.73,
+      "survey": 103.31,
+      "simulation": 129.89,
+      "scene": 212.36
+    },
+    "children": 5280,
+    "sectors": 0,
+    "geometryMiB": 110.09,
+    "canvases": 79,
+    "rgbaMiB": 137.63
+  },
+  "rows": [
+    {
+      "id": "centro",
+      "blocks": 20,
+      "created": 20,
+      "released": 0,
+      "materials": 988,
+      "geometryMiB": 141.22,
+      "cachedSigns": 36,
+      "heapMiB": 232.57
+    },
+    {
+      "id": "torreon",
+      "blocks": 18,
+      "created": 38,
+      "released": 20,
+      "materials": 948,
+      "geometryMiB": 132.43,
+      "cachedSigns": 13,
+      "heapMiB": 224.73
+    },
+    {
+      "id": "gran-avinguda-217",
+      "blocks": 22,
+      "created": 60,
+      "released": 38,
+      "materials": 992,
+      "geometryMiB": 124.47,
+      "cachedSigns": 29,
+      "heapMiB": 233.15
+    },
+    {
+      "id": "voramar",
+      "blocks": 18,
+      "created": 78,
+      "released": 60,
+      "materials": 943,
+      "geometryMiB": 117.43,
+      "cachedSigns": 13,
+      "heapMiB": 227.04
+    },
+    {
+      "id": "centro",
+      "blocks": 20,
+      "created": 98,
+      "released": 78,
+      "materials": 988,
+      "geometryMiB": 141.22,
+      "cachedSigns": 36,
+      "heapMiB": 234.45
+    },
+    {
+      "id": "torreon",
+      "blocks": 18,
+      "created": 116,
+      "released": 98,
+      "materials": 948,
+      "geometryMiB": 132.43,
+      "cachedSigns": 13,
+      "heapMiB": 227.4
+    },
+    {
+      "id": "gran-avinguda-217",
+      "blocks": 22,
+      "created": 138,
+      "released": 116,
+      "materials": 992,
+      "geometryMiB": 124.47,
+      "cachedSigns": 29,
+      "heapMiB": 235.7
+    },
+    {
+      "id": "voramar",
+      "blocks": 18,
+      "created": 156,
+      "released": 138,
+      "materials": 943,
+      "geometryMiB": 117.43,
+      "cachedSigns": 13,
+      "heapMiB": 228.99
+    },
+    {
+      "id": "centro",
+      "blocks": 20,
+      "created": 176,
+      "released": 156,
+      "materials": 988,
+      "geometryMiB": 141.22,
+      "cachedSigns": 36,
+      "heapMiB": 235.76
+    },
+    {
+      "id": "torreon",
+      "blocks": 18,
+      "created": 194,
+      "released": 176,
+      "materials": 948,
+      "geometryMiB": 132.43,
+      "cachedSigns": 13,
+      "heapMiB": 226.99
+    },
+    {
+      "id": "gran-avinguda-217",
+      "blocks": 22,
+      "created": 216,
+      "released": 194,
+      "materials": 992,
+      "geometryMiB": 124.47,
+      "cachedSigns": 29,
+      "heapMiB": 235.33
+    },
+    {
+      "id": "voramar",
+      "blocks": 18,
+      "created": 234,
+      "released": 216,
+      "materials": 943,
+      "geometryMiB": 117.43,
+      "cachedSigns": 13,
+      "heapMiB": 228.71
+    }
+  ]
+}

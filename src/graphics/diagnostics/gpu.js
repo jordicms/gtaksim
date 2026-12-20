@@ -5,6 +5,7 @@ import {mipBytes} from './metrics.js'
 export function observeStorage(gl){
  const stores=new Map(),refs=new WeakMap(),bindings=new Map(),unknown=new Set()
  let unit=0
+ gl.canvas?.addEventListener?.('webglcontextlost',()=>{stores.clear();bindings.clear();unknown.clear();unit=0})
  function hook(name,observe){
    const original=gl[name]
    gl[name]=function(...args){

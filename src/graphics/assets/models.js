@@ -1,3 +1,4 @@
+import {decodeBase64} from '../../base64.js'
 import {LoadingManager,AnimationMixer} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
@@ -13,7 +14,7 @@ export function modelSource({base=globalThis.document?.baseURI,pack,request=fetc
    check(signal)
    if(pack){
      if(!Object.hasOwn(pack,url))throw Error('Modelo fuera del paquete '+url)
-     const compressed=Uint8Array.from(atob(pack[url]),c=>c.charCodeAt(0))
+     const compressed=decodeBase64(pack[url])
      const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
      return {bytes:await new Response(stream).arrayBuffer(),path:'',offline:true}
    }

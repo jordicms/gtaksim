@@ -8,6 +8,8 @@ import {readFile,writeFile,copyFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 const read=p=>readFile(p,'utf8')
 const result=await build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
+const diagnostic=await build({entryPoints:['src/mobileTools.js'],bundle:true,minify:true,write:false,target:'es2022',globalName:'brisaTools'})
+const optional=`if(document.body.hasAttribute('data-diagnostic')||['diagnostico','ensayo'].some(k=>new URLSearchParams(location.search).has(k))){${diagnostic.outputFiles[0].text}}`
 const physics=await build({entryPoints:['src/rapier.js'],bundle:true,minify:true,write:false,format:'esm',target:'es2022',
  banner:{js:'/*! Rapier · @dimforge/rapier3d-compat · Apache-2.0\n'+await read('node_modules/@dimforge/rapier3d-compat/LICENSE')+'\n*/'}})
 const rapier=gzipSync(physics.outputFiles[0].contents,{level:9})
@@ -46,8 +48,9 @@ const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n'+await read('assets
 const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
 for(const name of app)await copyFile((name.endsWith('.png')?'assets/':'src/')+name,'web/'+name)
 const install='<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0c1a23"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisa"><link rel="apple-touch-icon" href="./icono-180.png"><link rel="icon" type="image/png" href="./icono-192.png">'
-const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}window.graphicsPack=${graphics};${script}`)+license
+const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}window.graphicsPack=${graphics};${optional};${script}`)+license
 await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('Brisa-Diagnostico.html',(await read('Brisa.html')).replace('<body>','<body data-diagnostic>'))
 await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';',install))
 console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})

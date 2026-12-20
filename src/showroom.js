@@ -11,7 +11,8 @@ export function showroom(renderer,cars){
  rim.position.set(1,3,4)
  stage.add(direction,rim,new T.HemisphereLight('#cfebff','#b8a496',.67))
  const studio=new RoomEnvironment(),gen=new T.PMREMGenerator(renderer)
- stage.environment=gen.fromScene(studio,.04,.1,100,{size:128}).texture
+ const environment=gen.fromScene(studio,.04,.1,100,{size:128})
+ stage.environment=environment.texture
  stage.environmentIntensity=.68
  studio.dispose();gen.dispose()
  const width=800,height=400
@@ -30,10 +31,10 @@ export function showroom(renderer,cars){
      if(o.name==='Body'||o.name.startsWith('Steer_'))o.rotation.set(0,0,0)
    })
    stage.add(model)
-   models.set(car,{model,paint})
+   models.set(car,{model,paint,glass})
    return {model,paint}
  }
- return (canvas,id,color,yaw)=>{
+ function draw(canvas,id,color,yaw){
    const car=cars.find(c=>c.spec.id===id)
    const {model,paint}=models.get(car)||preview(car)
    model.visible=true;paint.color.set(color)
@@ -54,4 +55,10 @@ export function showroom(renderer,cars){
      renderer.setRenderTarget(prior);renderer.setClearColor(bg,alpha);model.visible=false
    }
  }
+ draw.dispose=()=>{
+   target.dispose();environment.dispose()
+   for(const {paint,glass} of models.values()){paint.dispose();glass.dispose()}
+   models.clear()
+ }
+ return draw
 }

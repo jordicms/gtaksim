@@ -31,7 +31,7 @@ export function reflections(scene,renderer,car,world){
  world.dome.layers.enable(1)
  const last=new T.Vector3(1e6,0,0),lastSun=new T.Vector3()
  let face=6,lastDay=-1,lastTime=-1,lastRevision=-1
- return (high,day,time,walker)=>{
+ function update(high,day,time,walker){
    if(!high){strength.value=0;lastDay=-1;return}
    const pos=walker||car.root.position,d=last.distanceTo(pos)
    const state=world.stream.stats()
@@ -85,6 +85,12 @@ export function reflections(scene,renderer,car,world){
      environment.value=front.texture;strength.value=1
    }
  }
+ update.release=()=>{
+   if(!environment.value&&face===6)return
+   front.dispose();back.dispose()
+   environment.value=null;strength.value=0;lastDay=lastTime=-1;face=6
+ }
+ return update
 }
 
 export function lightsAtNight(scene,lights){

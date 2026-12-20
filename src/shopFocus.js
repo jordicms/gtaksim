@@ -82,5 +82,5 @@ export function closeShops(catalog,mobile){
    `)
    shader.fragmentShader='uniform highp sampler2DArray nearPages; varying vec3 closePage;\n'+shader.fragmentShader
  }
- return {update,bind}
+ return {update,bind,restore(){layers.clearLayerUpdates();layers.needsUpdate=true}}
 }
