@@ -1,3 +1,4 @@
+import {clubhouse} from './terrazaMar.js'
 import {boom} from './barrera.js'
 import {letterArch,grilles} from './arquivolta.js'
 import {sheetMetal} from './chapa.js'
@@ -78,6 +79,7 @@ export function boundary(row,kit){
    solid(c,null,0,length,x+h,x+h+.063,-.112,.224,rise)
  }
  if(row.beams)for(const [u,w,y,h,d,t,c]of row.beams)block(c,u,grade(u)+y,d,w,h,t)
+ if(row.walkway||row.baskets||row.dining)clubhouse(row,painter,kit)
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
  for(const [a,end] of row.segmental?[]:row.spans){

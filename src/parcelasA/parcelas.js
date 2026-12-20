@@ -1,3 +1,4 @@
+import {privateLanding} from './terrazaMar.js'
 import {parkingPlan} from './chapa.js'
 import {kerbs52} from './plataforma.js'
 import {edgeId,surveyedFaces,validCorte} from './alzados.js'
@@ -15,6 +16,10 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
+ ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
+ ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
+ ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
+ ['w',159,3,'-73,175.3/-31,200.9',0,0.167,'8cg'],
  ['w',146,0,'-216,202.2/-214.9,194.5',0,1,'8dc'],
  ['w',146,1,'-214.9,194.5/-208.8,172',0,1,'8dc'],
  ['w',146,2,'-208.8,172/-150.1,159',0,1,'8cy'],
@@ -491,6 +496,14 @@ export function lotPlan(map){
  const ramps=rows.flatMap(row=>(row.entries||[]).filter(g=>g.basement).map(g=>garagePlan(row,g)))
  for(const {lot,solids} of ramps)for(const p of solids)obstacles.push({p,lot,part:'basement'})
  const landings=[]
+ for(const row of rows){
+   if(row.walkway){
+     const ramp=privateLanding(row)
+     landings.push(ramp)
+     for(const x of ramp.sides)obstacles.push({p:row.bounds(x-.044,x+.044,row.walkway[2],ramp.end),lot:row.id,part:'rail'})
+   }
+   for(const [x,d]of row.dining||[])obstacles.push({p:row.bounds(x-.849,x+.849,d-.362,d+.362),lot:row.id,part:'dining'})
+ }
  if(rows.length)for(const [id,i,mark,,spec]of surveyedFaces){
    if(!spec.cornerPorch?.stair)continue
    const b=map.buildings[id]

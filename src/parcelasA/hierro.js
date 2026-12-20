@@ -11,6 +11,16 @@ export function ironwork(gate,{at,grade,face,block}){
  }
  const flat=(x,r,y,z,tint,t=.026)=>face(tint,null,p(x,y,t),p(r,y,t),p(r,z,t),p(x,z,t))
  const crown=i=>h+bow*4*i*(1-i)
+ if(iron==='tableros'){
+   const [n,hue,rise=.33]=gate.boards
+   for(let j=0;j<n;j++){
+     const v=h-(j+1)*rise
+     flat(0,w,v+.018,v+rise,j%2?hue:c)
+     bar(0,v,w,v,.018,.037)
+   }
+   for(const a of [.026,w/2,w-.026])bar(a,0,a,h,.029,.045)
+   return
+ }
  if(iron==='bastidor'){
    const split=w*.323
    for(const z of [.054,.475,.963,1.465,h-.025])bar(0,z,w,z,.048,.035)

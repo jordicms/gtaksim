@@ -33,7 +33,7 @@ const inserts={
  mascara:['toldo',136,52,112,134],floron:['toldo',5,192,109,58],
  balaustre:['toldo',123,193,68,57],rombos:['toldo',199,192,52,58],
  bosque:['bosque',6,6,160,244],canada:['bosque',175,6,75,244],
- azulejo:['azulejo',6,6,119,119],flor:['azulejo',134,6,116,116],
+ azulejo:['azulejo',6,6,119,66],alicatado:['azulejo',6,80,119,47],flor:['azulejo',134,6,116,116],
  letras:['azulejo',6,142,244,56],cuatro:['azulejo',6,208,38,38],
  chapa:['azulejo',57,209,40,39],rejilla:['azulejo',105,207,42,42],
  manduca:['azulejo',154,207,96,19],pizza:['azulejo',154,230,96,19]

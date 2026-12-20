@@ -104,9 +104,13 @@ import {chimenea} from './chimenea.js'
 
 import {galerias16} from './galerias16.js'
 
+import {tableros} from './tableros.js'
+
+import {habanero} from './habanero.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...casco,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }

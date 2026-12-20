@@ -99,3 +99,30 @@ test('Ferrandis Salvador 14 y 16 · portón de villa, portillo en La Corte y dos
  for(const d of [-.61,.723])assert.ok(lineSafe(s,garden.point(8,d),garden.point(29.72,d),.336))
  for(const {side,p} of map.street.corte.fences)if(side<0)assert.ok(p[1]>206.6||p[1]<164)
 })
+
+test('Ferrandis 17 y Habanero · dos portones bajo un alero y paso a ambos comedores',()=>{
+ const rows=edges(6178,6179)
+ forms(...range(22054,22062))
+ checkWalls(rows)
+ assert.equal(checkDoors(rows,{cars:true}),3)
+ const {point:p}=edges('habanero-15')[0]
+ const surface=(d)=>{
+   const q=p(9.633,d)
+   return map.street.height(...q)+map.street.pavement(q)
+ }
+ assert.ok(Math.abs(surface(10.49)-surface(3.12)-.457)<.002)
+ assert.ok(surface(13.45)<surface(13.04)&&surface(13.85)<surface(13.45))
+ assert.equal(s.walkable(p(8.516,7.53)),false)
+ const check=course=>{
+   const points=course.map(t=>p(...t))
+   for(let j=1;j<points.length;j++)assert.ok(lineSafe(s,points[j-1],points[j],.35),String(course[j]))
+   around(points)
+ }
+ check([[9.633,1.36],[9.633,15.979],[9.633,19.442],[5.828,21.384],[5.071,26.345],[4.43,43.06]])
+ check([[4.076,2.437],[4.177,15.189],[4.328,35.65],[4.881,44.639]])
+ check([[16.32,32.167],[16.32,43.781]])
+ check([[21.84,28.334],[21.84,44.021]])
+ check([[11.711,32.4],[11.711,44.59]])
+ const t=trips.find(x=>x.shop?.id==='habanero')
+ assert.ok(around(shopPin(s,t).trail).metres>16)
+})

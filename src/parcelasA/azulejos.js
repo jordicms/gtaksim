@@ -165,7 +165,7 @@ export function makeTiles(){
        line('#e9faff73',70,[0,244],[119,0])
      },
      azulejo(){
-       c.save();c.scale(.49,.49)
+       c.save();c.scale(.49,.279)
        bg('#71867a')
        for(let j=0;j<12;j++)for(let n=0;n<12;n++){
          const x=256*j/12,y=256*n/12
@@ -174,6 +174,15 @@ export function makeTiles(){
          rect('#14282055',x+17,y+2,2,18)
        }
        c.restore()
+       // Blue glazed strip tiles at the mouth of the channel. The
+       // narrow rectangles have a highlight along the glazed top edge.
+       rect('#fbf3dc',1,78,129,51)
+       for(let j=0;j<5;j++)for(let k=0;k<6;k++){
+         const x=6+k*19.83,y=80+j*9.4
+         rect(['#2667a6','#296cae','#2160a4','#376daf'][(3*j+k)%4],x,y,18.99,8.48)
+         rect('#96b5d7',x+.6,y+.37,17.2,.72)
+         rect('#154b91',x+.6,y+7.61,18.4,.74)
+       }
        c.save();c.translate(194,62)
        rect('#fbf6e8',-63,-63,126,126)
        for(let i=0;i<8;i++){

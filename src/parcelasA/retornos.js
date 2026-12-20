@@ -4,5 +4,5 @@
 export function surveyedReturn(map,side,[x,z]){
  if(side<0)return map.buildings?.[21525]?.p[1]?.join()==='-117.8,176.4'&&
   x>=-110.5&&x<=-85&&z>=164&&z<=206.6
- return false
+ return map.buildings?.[22054]?.p[2]?.join()==='-86.4,198.1'&&x>=-91&&x<=-73&&z<=205.6
 }
