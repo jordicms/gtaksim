@@ -3,7 +3,9 @@ import {parkingPlan} from './chapa.js'
 import {porticoPlan} from './galerias.js'
 import {stairCurve} from './torreta.js'
 import {dist} from '../geo.js'
-import {surveyedFaces,edgeId} from './alzados.js'
+import {balconyPosts} from './curvas.js'
+import {posts52} from './plataforma.js'
+import {surveyedFaces,edgeId,validCorte} from './alzados.js'
 
 // A BU ring can represent the outside of an upstairs gallery. Recess
 // ONLY the walkable bays of its ground floor. Return each pier to the
@@ -11,12 +13,21 @@ import {surveyedFaces,edgeId} from './alzados.js'
 export function privateGround(map){
  const buildings=map.buildings
  const replacements=new Map(),arcades=new Map()
+ const joined=validCorte(buildings),rings=new Set()
  for(const [id,i,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
    if(!b||edgeId(b,i)!==stamp)continue
+   if(f.joint==='52'){
+     if(joined)rings.add(id)
+     continue
+   }
    if(f.cornerPorch){
      const {body,pillar,step}=cornerPlan(b.p,i,f.cornerPorch)
      arcades.set(id,[body,pillar,...step?.guards??[]])
+     continue
+   }
+   if(f.stack){
+     arcades.set(id,balconyPosts(f.stack))
      continue
    }
    if(f.shelter){
@@ -42,6 +53,13 @@ export function privateGround(map){
      profile.push(point(l,0),point(l,d),point(r,d),point(r,0))
    }
    replacements.get(id)[i]=profile
+ }
+ // Each of the old solid footprints is replaced by part of the same
+ // colonnade. The remaining posts are indexed after the source buildings.
+ if(rings.size){
+   const parts=posts52()
+   for(const id of rings)arcades.set(id,[parts.shift()])
+   arcades.get(rings.values().next().value).push(...parts)
  }
  if(!replacements.size&&!arcades.size)return buildings
  const out=buildings.slice()

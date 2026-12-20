@@ -21,10 +21,12 @@ import {balaustres} from './balaustres.js'
 import {ramales} from './ramales.js'
 import {jazmin} from './jazmin.js'
 import {goya} from './goya.js'
+import {corteJardin} from './corteJardin.js'
 // Coordinates follow the outer face, from left to right with the observer
 // in the street. Positive recess lies INSIDE the lot. A plot number indexes
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
+ ...corteJardin,
  ...goya,
  ...jazmin,
  ...ramales,

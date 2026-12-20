@@ -1,4 +1,5 @@
-import {edgeId,surveyedFaces} from './alzados.js'
+import {kerbs52} from './plataforma.js'
+import {edgeId,surveyedFaces,validCorte} from './alzados.js'
 import {cornerPlan} from './esquinero.js'
 import {garagePlan} from './desnivel.js'
 import {dist} from '../geo.js'
@@ -13,6 +14,21 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
+ ['b',583,0,'-205.9,-166.1/-206.5,-161.3',0,1,'6ai'],
+ ['b',584,0,'-206.5,-161.3/-207.2,-156.5',0,1,'6ai'],
+ ['b',585,0,'-207.2,-156.5/-207.8,-151.7',0,1,'6ai'],
+ ['b',586,0,'-207.8,-151.7/-208.4,-147',0,1,'6ai'],
+ ['b',587,0,'-208.4,-147/-209,-142.2',0,1,'6ai'],
+ ['b',588,0,'-209,-142.2/-209.7,-137.4',0,1,'6ai'],
+ ['b',589,0,'-209.7,-137.4/-210.3,-132.6',0,1,'6ai'],
+ ['b',556,0,'-170.7,-163.9/-175.5,-164.2',0,1,'6ah'],
+ ['b',557,0,'-175.5,-164.2/-180.3,-164.5',0,1,'6ah'],
+ ['b',558,0,'-180.3,-164.5/-185.1,-164.8',0,1,'6ah'],
+ ['b',559,0,'-185.1,-164.8/-189.9,-165.1',0,1,'6ah'],
+ ['b',560,0,'-189.9,-165.1/-194.7,-165.4',0,1,'6ah'],
+ ['b',561,0,'-194.7,-165.4/-199.5,-165.7',0,1,'6ah'],
+ ['b',562,0,'-199.5,-165.7/-204.3,-166',0,1,'6ah'],
+ ['b',563,0,'-204.3,-166/-209.1,-166.3',0,1,'6ah'],
  ['b',465,0,'-178.2,-104.1/-178.6,-100.4',0,1,'6ag'],
  ['b',466,0,'-178.6,-100.4/-179.1,-96.8',0,1,'6ag'],
  ['b',564,0,'-195.8,-132/-191.7,-131.9',0,1,'6af'],
@@ -299,11 +315,13 @@ function layout(row,obstacles){
 }
 export function lotPlan(map){
  if(saved.has(map))return saved.get(map)
- const rows=[],obstacles=[...observedFronts(map)]
+ const rows=[],obstacles=[...observedFronts(map)],joined=validCorte(map.buildings||[])
  // Never install the real town on a small training/test map.
  if(map.buildings?.[20861]?.p[0].join()==='-1007.7,-242'){
    for(const spec of frontsA){
      const row=lineFrame(spec)
+     if(row.deck52&&!joined)row.deck52=false
+     if(row.deck52)for(const p of kerbs52())obstacles.push({p,lot:row.id,part:'guard'})
      rows.push(row)
      if(row.wall){layout(row,obstacles);continue}
      // The side opening stays walkable all the way to the existing
@@ -312,7 +330,7 @@ export function lotPlan(map){
        obstacles.push({p:row.bounds(l,r,0,.198),lot:row.id})
    }
  }
- const reserved=rows.filter(t=>t.reserve).map(t=>({p:t.bounds(0,t.length,0,t.reserve)}))
+ const reserved=rows.filter(t=>t.reserve).map(t=>({p:Array.isArray(t.reserve)?t.reserve:t.bounds(0,t.length,0,t.reserve)}))
  const ramps=rows.flatMap(row=>(row.entries||[]).filter(g=>g.basement).map(g=>garagePlan(row,g)))
  for(const {lot,solids} of ramps)for(const p of solids)obstacles.push({p,lot,part:'basement'})
  const landings=[]

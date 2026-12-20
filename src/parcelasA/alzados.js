@@ -72,17 +72,27 @@ import {tablones} from './tablones.js'
 
 import {artalia} from './artalia.js'
 
+import {corte52} from './corte52.js'
+
+import {cintas} from './cintas.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...casco,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
+// Only combine surveyed adjoining rings if every signature still matches.
+// A missing wing must never leave a floating slab or a phantom obstacle.
+export function validCorte(buildings){
+ return corte52.every(([id,i,key,,f])=>!f.joint||buildings[id]&&edgeId(buildings[id],i)===key)
+}
 export function elevations(buildings,joints){
+ const joined=validCorte(buildings)
  const map=new Map()
  for(const [id,i,mark,source,spec] of surveyedFaces){
    const b=buildings[id]
-   if(!b||edgeId(b,i)!==mark)continue
+   if(!b||edgeId(b,i)!==mark||spec.joint&&!joined)continue
    if(spec.align&&joints)joints.set(b,spec.align)
    if(!map.has(b))map.set(b,{})
    map.get(b)[i]={...spec,source}
@@ -98,7 +108,7 @@ export function fitGround(block,height){
  const faces={}
  for(const [i,spec] of Object.entries(block.elevations)){
    const a=block.p[i],b=block.p[(Number(i)+1)%block.p.length]
-   if(spec.shelter)block.shelter=true
+   if(spec.shelter||spec.joint||spec.stack)block.shelter=true
    if(spec.roofTone)block.roofTone=spec.roofTone
    const side=block.fronts?.[i]?.side??-1
    // A narrow return of an existing shop can share the section with

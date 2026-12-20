@@ -1,3 +1,5 @@
+import {foldingGallery} from './curvas.js'
+import {corteksim} from './corteksim.js'
 import {gardenPorch} from './esquinero.js'
 import {solana} from './solanas.js'
 import {curtainWall,warehouse} from './lunas.js'
@@ -128,6 +130,8 @@ export function elevationWall(walls,tiles,block,i,f){
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
  if(f.lunas)return curtainWall(paint,a,f,low,far)
  if(f.wrap)return cornerGallery(paint,a,f,low,far)
+ if(f.stack)return foldingGallery(quad,tiles,block,f.stack)
+ if(f.joint==='52'&&f.lead)return corteksim(quad,tiles,block.base)
  if(f.shelter)return sheetMetal(paint,block,f.shelter,tiles)
  if(f.porticoSide&&!f.aboveCorner)return
  if(f.colonnade){

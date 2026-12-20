@@ -1,3 +1,4 @@
+import {drawDeck} from './plataforma.js'
 import {squareRings,gardenFrame} from './alero.js'
 import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
@@ -58,6 +59,16 @@ export function boundary(row,kit){
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
    if(cap)return grade((cap[0]+cap[1])/2)+cap[2]
  }
+ if(row.deck52)drawDeck(height,{face,block:(...v)=>b.block(...v)})
+ if(row.overDivider){
+   // A narrow crown carried by an existing gardenDivider, not a second
+   // wall. Both faces meet the same sloping top of the original masonry.
+   const [sill,h,c,pattern]=row.overDivider
+   const x=grade(0)+sill,rise=grade(length)-grade(0)
+   plane(c,pattern,0,length,x,x+h,0,rise,Math.ceil(length/1.003))
+   solid(c,null,0,length,x+h,x+h+.063,-.112,.224,rise)
+ }
+ if(row.beams)for(const [u,w,y,h,d,t,c]of row.beams)block(c,u,grade(u)+y,d,w,h,t)
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
  for(const [a,end] of row.segmental?[]:row.spans){
