@@ -77,14 +77,15 @@ export function optics(renderer,camera,controls){
  const plane=new T.Mesh(new T.PlaneGeometry(2,2),film)
  quad.add(plane)
  function resize(high){
-   renderer.getDrawingBufferSize(size)
-   if(high&&target&&target.width===size.x&&target.height===size.y&&
+   // The restored context can lose float attachments at the same size.
+   const hdr=high&&renderer.extensions.has('EXT_color_buffer_float')
+   if(hdr)renderer.getDrawingBufferSize(size)
+   if(hdr&&target&&target.width===size.x&&target.height===size.y&&
       target.samples===Math.min(controls?.samples??4,renderer.capabilities.maxSamples))return
    target?.dispose();highlights?.dispose()
    target=highlights=null
    uniforms.colour.value=uniforms.depthBuffer.value=uniforms.lights.value=null
-   if(!high||!renderer.extensions.has('EXT_color_buffer_float'))return
-   renderer.getDrawingBufferSize(size)
+   if(!hdr)return
    const {x,y}=size
    target=new T.WebGLRenderTarget(x,y,{type:T.HalfFloatType,samples:Math.min(controls?.samples??4,renderer.capabilities.maxSamples),
     depthTexture:new T.DepthTexture(x,y,T.UnsignedIntType)})
