@@ -1,5 +1,5 @@
 import {axis,walking} from './motion.js'
-import {signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
+import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,walker,followWalk} from './viario/traffic.js'
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {bridgeLevels} from './comba.js'
@@ -82,6 +82,7 @@ export function network(map,blocked,roadAt){
   }
  }
  markJunctions(vertices.values())
+ if(viario)joinApproaches(viario,vertices)
  // Terminal service accesses are often split into several graph links.
  // Keep through traffic out of short dead ends and entrances whose end
  // lies inside a solid building. Longer open approaches remain usable.

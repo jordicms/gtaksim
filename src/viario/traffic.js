@@ -3,6 +3,19 @@ import {centre as turningCentre} from '../corte.js'
 import {inA,lotPoint} from './sections.js'
 import {edge,opening,outer} from './curbs.js'
 
+// Algunas bocas de una misma intersección se han cartografiado como
+// nudos separados. Comparten la prioridad, conservando el grafo del GPS.
+export function joinApproaches(viario,vertices){
+ for(const lot of viario.lots)for(const points of lot.junctions||[]){
+   const shared=new Set()
+   for(const p of points){
+     const n=vertices.get(p.join(','))
+     if(n?.junction)for(const node of n.conflict)shared.add(node)
+   }
+   for(const node of shared)node.conflict=shared
+ }
+}
+
 // Timing is simulated. The lamps, queues and walking permissions share the
 // clock. Allow time to clear the crossing before releasing the other stream.
 export function phase(group,t){
@@ -15,6 +28,19 @@ export function canCross(group,t){
  return group==='avenue'?u>=26&&u<30:u>=1&&u<13
 }
 export function signalDistance(stops,v,t){
+ // Un STOP levantado en un ramal de sentido único usa la misma línea
+ // que se pinta. No se reserva el cruce hasta detenerse detrás de ella.
+ const stop=v.e?.r.via?.stop
+ if(!stop)v.atStop=null
+ else{
+   const a=yaw(v.from.p,v.to.p)
+   const gap=(stop[0]-v.p[0])*Math.sin(a)+(v.p[1]-stop[1])*Math.cos(a)
+   if(gap>0&&gap<24){
+     if(v.atStop?.line!==stop)v.atStop={line:stop}
+     if(gap<=3.35&&v.v<.15)v.atStop.since??=t
+     if(v.atStop.since==null||t-v.atStop.since<.7)return Math.max(0,gap-2.95-v.v*.22)
+   }
+ }
  const [x,z]=v.p
  for(const {a,p,group} of stops){
    if(Math.abs(x-p[0])>46||Math.abs(z-p[1])>46)continue

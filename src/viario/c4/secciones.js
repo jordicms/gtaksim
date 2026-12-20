@@ -20,18 +20,28 @@ export const perfiles=new Map([
  [23995945,[4.4,6.4,6.6,'b1']],
  [469742615,[6.6,5.5,5.5,'b1']],
  [23958841,[6.1,6.65,5,'b1-eje']],
+ // Entradas y salidas convergentes junto a Barcelona. La banda de
+ // llegada comparte el primer metro y medio con la de sentido opuesto.
+ [71810115,[5.04,0,0,'b1']],[71810133,[3.32,0,0,'b1']],
+ [515062903,[3.44,0,0,'b1']],
  [71810116,[4.4,8.8,6.5,'b1']],
  // Colòmbia. Al este se desplaza el eje útil al norte dentro de la sección
  // existente. Se conserva el hueco de las tapias y los dos nodos extremos.
  [24031081,[4.4,5,7.5,'b1']],
  [470381886,[3.23,3.1,4.72,'b1']],
  [24030582,CONDE_BAU],
+ // Entradas al paseo, sin duplicar la loseta de villas.js.
+ [24034513,[6.92,0,0,'b1-ras']],[46261227,[6.56,0,0,'b1-ras']],
  // Gran Avinguda. Tres carriles y banda de resguardo antes de Colòmbia.
  [467794300,[...perfilesC2.get(467794307).slice(0,3),'b1-eje']],
  [343272066,[6.6,7.9,7.5,'b1-eje']]
 ])
-export const acceso=new Set()
-export const guiadas=new Set([169409381,467794307,467794300,469742615,23958841,343272066,470381886])
+// Servicio interior y destinos sin salida. El GPS sigue pudiendo
+// llegar y salir. El tráfico de paso no los utiliza como atajos.
+export const acceso=new Set([24034513,46261227,37853194,24883289,263078629,983051741,
+ // Entrada y pasillos del estacionamiento comercial entre C2 y C4.
+ 320407265,530853967,562037953,562037957,777340847,777340848])
+export const guiadas=new Set([71810115,71810133,515062903,169409381,467794307,467794300,469742615,23958841,343272066,470381886])
 export const ejes=new Map([
  [470381886,[[-627.2,-881.5],[-622.6,-879.3],[-614.4,-879.91],[-595,-880.09],[-503,-880.28],[-490,-880.14],[-477.8,-879.6]]]
 ])
@@ -75,7 +85,7 @@ export const aceras=[
 
 // Pasos mapeados sobre vías con perfil.
 export const pasos=[
- [169409381,-722.1],
+ [169409381,-722.1],[24034513,-767.8],
  [23995945,-186.1],[469742615,-462.1],[23958841,-488.5],[23958841,-677.4],
  [71810116,-721.9],[71810116,-846],[470381886,-622.6],[24030582,-896.2],
  [467794307,-754.4],[37524043,-763.8],[23958845,-758.9]

@@ -207,8 +207,12 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    }
  }
  assert.ok(con>=60,con)
- // Callejones de Albocàsser y Balma.
- assert.deepEqual([...acceso],[])
+ // Servicio de la urbanización y fondos de saco del paseo y Mas de Sirera.
+ assert.deepEqual([...acceso],[24034513,46261227,37853194,24883289,263078629,983051741,320407265,530853967,562037953,562037957,777340847,777340848])
+ for(const id of acceso){
+   const local=edges.filter(e=>e.r.id===id)
+   assert.ok(local.length&&local.every(e=>e.r.local))
+ }
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
@@ -313,6 +317,37 @@ test('Cuatro semáforos en Comín. El tráfico y los tres pasos comparten el cic
    }
  }
  assert.deepEqual(b.marks.filter(m=>m.signal).map(m=>m.id).sort(),[23958841,467794307,469742615])
+})
+
+test('Barcelona conserva sus tres bocas, con un único turno en la zona de giro',()=>{
+ const nodes=[...new Set(edges.flatMap(e=>[e.from,e.to]))]
+ const points=[[-701.3,-778.1],[-696.9,-784.2],[-690.6,-793]]
+ const area=nodes.find(n=>dist(n.p,points[0])<.001).conflict
+ assert.equal(area.size,3)
+ for(const p of points){
+   const node=nodes.find(n=>dist(n.p,p)<.001)
+   assert.ok(area.has(node))
+   assert.equal(node.conflict,area)
+ }
+})
+
+test('El STOP de Comín deja libre el carril de Barcelona y exige una detención real',()=>{
+ const e=edges.find(e=>e.r.id===71810133)
+ const {from,to}=e,angle=yaw(from.p,to.p),line=e.r.via.stop
+ assert.deepEqual(line,[-691.59,-781.89])
+ assert.ok(dist(line,to.p)>5.5)
+ const v={e,from,to,a:angle,p:move(line,angle,-3.43),v:4}
+ assert.equal(signalDistance(a.signals,v,8),0)
+ assert.equal(signalDistance(a.signals,v,10),0)
+ v.p=move(line,angle,-2.8)
+ v.v=0
+ assert.equal(signalDistance(a.signals,v,10.5),0)
+ assert.equal(signalDistance(a.signals,v,11.1),0)
+ assert.equal(signalDistance(a.signals,v,11.3),Infinity)
+ v.e=edges.find(e=>e.r.id===71810115)
+ assert.equal(signalDistance(a.signals,v,12),Infinity)
+ v.e=e
+ assert.equal(signalDistance(a.signals,v,13),0)
 })
 
 test('El tráfico y el GPS eligen el carril de su flecha al entrar en Comín',()=>{

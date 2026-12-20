@@ -15,14 +15,8 @@ export function roadArrow(line){
    }else for(const k of [-1,1])ink(q(1.54),q(.53,k*.49),.214)
  }
 }
-export function markings({viario,strip,paint,paving,asphalt,height}){
- const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
- function dashes(a,b,length,gap,w,c=ivory,y){
-   const angle=yaw(a,b),l=dist(a,b)
-   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
- }
- const arrow=roadArrow(line)
- function stop(p,a,scale=1,y=.047){
+export function roadStop(line){
+ return function stop(p,a,scale=1,y=.047){
    // Compact road stencil, oriented towards the oncoming rider/driver.
    const glyphs=[[[1,1],[0,1],[0,.5],[1,.5],[1,0],[0,0]],
      [[0,1],[1,1],[.5,1],[.5,0]],[[1,1],[0,1],[0,0],[1,0],[1,1]],
@@ -32,6 +26,15 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      for(let j=1;j<g.length;j++)line(q(g[j-1]),q(g[j]),.103*scale,ivory,y)
    })
  }
+}
+export function markings({viario,strip,paint,paving,asphalt,height}){
+ const line=(a,b,w=.115,c=ivory,y=.036)=>strip(paint,a,b,w,0,y,c)
+ function dashes(a,b,length,gap,w,c=ivory,y){
+   const angle=yaw(a,b),l=dist(a,b)
+   for(let i=0;i<l;i+=length+gap)line(move(a,angle,i),move(a,angle,Math.min(l,i+length)),w,c,y)
+ }
+ const arrow=roadArrow(line)
+ const stop=roadStop(line)
  function cycle(p,a,y){
    const q=(v,d)=>move(p,a,v,d)
    for(const v of [-.47,.47]){

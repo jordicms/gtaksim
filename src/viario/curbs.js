@@ -249,6 +249,9 @@ export function footHeight(runs,corners=[]){
        }
      }
      const {s,d,offset}=r.project(x,z),k=offset<0?-1:1
+     // Un ramal sin acera no crea un bordillo de 15 mm en el límite
+     // de su calzada. En el paseo manda la loseta de la ruta peatonal.
+     if(!outer(r,s,k)&&!tiled(r))continue
      const joined=s===0&&r.joinsStart||s===r.length&&r.joinsEnd
      if(d>Math.max(outer(r,s,k),r.w/2)||d>Math.abs(offset)+(joined?1e-10:.03))continue
      if(r.kind==='alameda'){

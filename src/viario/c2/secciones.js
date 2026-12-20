@@ -73,7 +73,10 @@ export const perfiles=new Map([
  [23977351,MOSCATELL]
 ])
 
-export const acceso=new Set([24019998,24019977])
+export const acceso=new Set([24019998,24019977,37853194,329262103,
+ // Pasillos de aparcamiento. Sigue siendo posible llegar en coche.
+ 320407265,436727243,530853970,562037954,562037955,562037956,562037957,562037958,562037959,
+ 777340848,777340849,777340850])
 
 // Glorieta de la Gran Avinguda con Carles Sarthou: centro y radios
 // leídos en la ortofoto, ±0,5 m. Isleta ajardinada, sin gorjal.

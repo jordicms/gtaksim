@@ -1,3 +1,4 @@
+import {carriles,extremos} from './extremos.js'
 import {marcasLote} from '../marcas.js'
 import {roadArrow} from '../markings.js'
 import {edge} from '../curbs.js'
@@ -12,9 +13,14 @@ const stopSur=-749.4,stopNorte=-777.3,stopEste=-459.1,stopOeste=-491.4
 
 // La pareja de flechas cambia de lado al pasar el cruce. Las dos
 // aproximaciones longitudinales tienen salida hacia poniente.
-export function configura({runs}){
+export function configura(plan){
+ const {runs}=plan
+ // Los tres giros de Barcelona comparten la misma superficie útil.
+ // El coche que está girando ocupa también parte del siguiente cruce.
+ plan.junctions=[[[-701.3,-778.1],[-696.9,-784.2],[-690.6,-793]]]
  for(const r of runs.values()){
    const {id}=r
+   carriles(r)
    if([sur,norte,alto,centro,este,oeste,24031081,24030582,corte].includes(id))r.lit=true
    if([sur,norte,alto,centro,oeste,24031081].includes(id))r.tiles=crema
    if(id===corte)r.tiles=bandas
@@ -90,6 +96,7 @@ export function elementos({run,light,row,sign,place}){
 
 export function dibuja(view){
  marcasLote(view)
+ extremos(view)
  const {viario,paint,strip}=view,run=id=>viario.runs.get(id)
  const line=(p,q,w=.12,c='#fffdf2',y=.04)=>strip(paint,p,q,w,0,y,c)
  const arrow=roadArrow(line)

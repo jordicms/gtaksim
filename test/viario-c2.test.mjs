@@ -189,7 +189,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
  }
  assert.ok(con>=90,con)
  // Callejones de Albocàsser y Balma.
- assert.deepEqual([...acceso],[24019998,24019977])
+ assert.deepEqual([...acceso],[24019998,24019977,37853194,329262103,320407265,436727243,530853970,562037954,562037955,562037956,562037957,562037958,562037959,777340848,777340849,777340850])
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
