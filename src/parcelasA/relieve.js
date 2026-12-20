@@ -1,3 +1,4 @@
+import {piercedParapet} from './peinetas.js'
 import {drum} from './cilindro.js'
 import {perforations} from './bloquesCalados.js'
 import {locksmith,streetScreen} from './cerrajeria.js'
@@ -8,7 +9,7 @@ import {foldingGallery} from './curvas.js'
 import {corteksim} from './corteksim.js'
 import {gardenPorch} from './esquinero.js'
 import {solana} from './solanas.js'
-import {curtainWall,warehouse} from './lunas.js'
+import {curtainWall,warehouse,glassReturn,shopDisplays} from './lunas.js'
 import {cornerGallery} from './miradores.js'
 import {sheetMetal} from './chapa.js'
 import {portico} from './galerias.js'
@@ -144,6 +145,7 @@ export function elevationWall(walls,tiles,block,i,f){
      quad(trim,xy(p[0]),xy(p[k]),xy(p[k+1]),xy(p[0]))
    }
  }
+ if(f.glassReturn)return glassReturn(paint,a,[f.glassReturn[0],low,...f.glassReturn.slice(1)])
  if(f.lunas)return curtainWall(paint,a,f,low,far)
  if(f.wrap)return cornerGallery(paint,a,f,low,far)
  if(f.stack)return foldingGallery(quad,tiles,block,f.stack)
@@ -330,6 +332,8 @@ export function elevationWall(walls,tiles,block,i,f){
    const p=k=>point(at(t)+r*Math.sin(k*Math.PI/9),h+r*Math.cos(k*Math.PI/9),.064)
    for(let j=0;j<18;j+=2)quad(c,p(j+2),p(j+1),p(j),point(at(t),h,.064))
  }
+ if(f.displays&&tiles)shopDisplays(paint,a,f,opening)
+ if(f.arcadeCap)piercedParapet(paint,a,tiles,f.arcadeCap)
  if(f.crest){
    // Continuous raised edge along the blind end of Villa Angelita.
    // The front and the courtyard side are both visible from Querol.
@@ -509,6 +513,17 @@ export function elevationTrim(writer,block,i,f){
      }
      if(!plants)continue
      for(const m of plants){
+       // A light planter clipped to the handrail has its own elevation
+       // and glaze. Large clay pots sit on the slab behind the guard.
+       if(Array.isArray(m)){
+         const [t,c,rise,span=.186]=m
+         const u=x+(t-.5)*w,v=d+.108,z=y+rise
+         bar(c,u,z,v,span*.827,.18,span*.796)
+         bar(c,u,z+.077,v,span,.046,span)
+         bar(steel,u,z+.065,d+.033,.019,.018,.223)
+         for(const k of [-1,0,1])bar(k?'#647545':'#648e52',u+k*span*.241,z+.168,v,.061,.155+.052*Math.abs(k),.073,0,k*.46)
+         continue
+       }
        const u=x+(m-.5)*w
        bar(clay,u,y+.25,d-.17,.303,.366,.274)
        bar('#da8758',u,y+.395,d-.17,.36,.069,.327)

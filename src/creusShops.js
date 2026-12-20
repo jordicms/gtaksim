@@ -5,7 +5,7 @@ const white='#fbfaf5',ivory='#f4ecda',honey='#dfbd82',clay='#b36747',wine='#8138
  teal='#419e9e',navy='#183241',blue='#245998',mint='#b4cbb7',green='#315946',jade='#264738'
 const pair=[-1,1]
 export const creusPanels={
- caliu,'creus-2':hall,'azahar-1991':azahar,'azahar-portal':dressDoor,
+ caliu,'creus-2':hall,'azahar-1991':azahar,'sapa-nails':sapa,'sapa-entrada':sapaEntrance,
  'cristaleria-paolo-paterno':paolo,'creus-5':houses,'creus-7':houses,
  'nou-casino':casino,'casino-curtains':curtains,'casino-hall':entrance,
  'casino-steps':returns,'casino-band':ribbon,'casino-fins':fins
@@ -143,13 +143,50 @@ function azahar(t){
  }
  for(let x of [149,490])bouquet(t,x,x<300?145:73)
 }
-function dressDoor({r,wall,sign,pane,frame,doors,tile}){
- wall('#ece3cf');tile(0,0,512,256,109,35,'#c7aa8788',false)
- r('#9d8c77',0,180,512,76)
- doors(78,66,182,178,green)
- pane(303,66,152,144,green,2,true)
- frame(ivory,293,56,172,164,9)
- sign('6',158,31,24,19,white,blue,'Georgia')
+// Bayer, 27. The two rose and orange posters flank a clear central light.
+// The three panes and the narrow door share the speckled stone surround.
+function speckle({wall,r}){
+ wall('#a49487')
+ for(let j=0;j<3900;j++){
+   const k=j*47.16
+   r(j%3?'#5c4c423b':'#fdf1da55',256+255*Math.sin(k*1.231),128+127*Math.cos(k*.316),1.6,1.58)
+ }
+ r('#6c5a51',0,238,512,18)
+}
+function sapa(t){
+ const {r,pane,frame,oval}=t
+ speckle(t)
+ for(const [x,w,i]of [[43,97,0],[180,132,1],[352,126,2]]){
+   pane(x,62,w,131,lead,1)
+   frame('#493b33',x-3,58,w+6,137,3)
+   r(ink,x,64,w,9)
+   for(let j=0;j<15;j++)r(ash,x+w*j/15,76,2,2)
+   if(i===1)continue
+   const c=i?'#d3553a':'#c84c82'
+   r(i?'#f8eadd':'#eec7e5',x+3,84,w-6,104)
+   for(let k=0;k<8;k++){
+     const a=2*Math.PI*k/8
+     oval(c,x+w*.38+12*Math.cos(a),154+13*Math.sin(a),6,9)
+   }
+   for(let k=0;k<4;k++){
+     const a=x+w*(.23+.184*k),b=131-8*Math.sin(k)
+     oval('#d59172',a,b-19,w*.085,25)
+     oval(c,a,b,w*.06,7)
+   }
+ }
+ r(white,138,9,69,41)
+ oval(lead,171,29,14,15)
+}
+function sapaEntrance(t){
+ const {r,pane,frame,write,oval}=t
+ speckle(t)
+ pane(117,71,278,178,lead,1)
+ frame(iron,108,66,295,187,8)
+ r(white,18,6,467,52)
+ write('Sapa Nails',200,26,336,31,'#af4555','Georgia','italic')
+ write('Salón de Uñas Vietnamita',200,48,343,11,'#974d52')
+ r('#754931',381,7,101,50)
+ for(let j=0;j<4;j++)oval('#ce7271',404+j*15,21+6*j,19,5)
 }
 function paolo({wall,r,frame,write,pane,diamond,leaves,tile}){
  wall('#c98b62');tile(0,0,512,256,22,10,'#e6c095a1')
@@ -371,9 +408,17 @@ export function creusTrim(id,b,depth,width,height){
    for(let j=0;j<28;j++)b(j%3?'#5c7935':'#d53167',10+j*18,9+4*Math.sin(j),.177,19,13,.258,.439*j)
    light([87,272,424])
    break
- case 'azahar-portal':
-   posts(green,[78,169,259,303,378,454],64,213,5);knob(162)
-   header(ivory,220,379,181,.176)
+ case 'sapa-nails':
+   for(const [x,w] of [[43,97],[180,132],[352,126]]){
+     posts(lead,[x,x+w],62,193,3.8)
+     header(ash,195,x+w*.5,w+5,.127)
+   }
+   b(white,173,29,.167,69,41,.322)
+   b(lead,170,28,.339,32,31,.026)
+   break
+ case 'sapa-entrada':
+   header(white,35,251,464,.123)
+   posts(lead,[117,395],71,248,9);knob(363)
    break
  case 'cristaleria-paolo-paterno':
    header(ink,35,224,431,.149)

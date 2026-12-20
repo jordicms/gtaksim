@@ -195,7 +195,7 @@ const castelloWidths={mapfre:16.51,nibu:22,'coaliment-av-castello-3':11.31,kaila
 const schoolWidths={
  'aluminios-soliva':20.45,'benimat-gamma':20.57,reformamos:22.45,'morales-air-cooled':31.05,
  'almacen-municipal':20.16,fobesa:9.06,'hielos-la-polar':11.97,'eventos-molimar':12.08,
- 'papeleria-vallejo':8.42,'azahar-1991':8.85,caliu:7.15,'cristaleria-paolo-paterno':10.83,
+ 'papeleria-vallejo':8.42,'azahar-1991':6.36,'sapa-nails':7.54,caliu:7.15,'cristaleria-paolo-paterno':10.83,
  decomadera:8.84,'cris-ela':3.82,'la-seta-azul':9.36,ofelia:14.62,'butterfly-nails':5.6,
  'hs-fincas':5.92,'inter-disseny':6.75,'els-llauradors':12.95,origen:8.64,
  'cristaleria-benicasim':5.68,kinesis:6.02,'piscinas-interlagos':3.51,

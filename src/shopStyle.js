@@ -142,6 +142,7 @@ const creusStyles={
  'caliu':['marfil','none','thin','white'],
  'cristaleria-paolo-paterno':['azul','none','script','brick'],
  'azahar-1991':['mar','none','serif','white'],
+ 'sapa-nails':['marfil','none','thin','white'],
  'nou-casino':['botella','none','caps','stone'],
 }
 const salinesStyles={
@@ -423,7 +424,7 @@ export const centreSides={
  'oliver-lattice':'latelier-de-clara',
  'oliver-16':'servitrama-sl',
  'creus-2':'caliu',
- 'azahar-portal':'azahar-1991',
+ 'sapa-entrada':'sapa-nails',
  'casino-curtains':'nou-casino',
  'casino-hall':'nou-casino',
  'casino-steps':'nou-casino',

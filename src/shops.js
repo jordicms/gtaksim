@@ -482,8 +482,10 @@ export function retailBlocks(map,solid,labels=[]){
      wing(20870,4,'oliver-16',undefined,.78)
    }else if(row.id==='caliu'){
      infill('creus-2',0,row.wall[3])
-   }else if(row.id==='azahar-1991'){
-     infill('azahar-portal',row.wall[4])
+   }else if(row.id==='sapa-nails'){
+     // The three windows are on Les Creus. The doorway is on the
+     // short turn facing Bayer. Keep one destination for both.
+     wing(21321,4,'sapa-entrada',undefined,.128)
    }else if(row.id==='nou-casino'){
      // The coffee shop opens onto the park, beyond the other end of the hall.
      wing(21237,1,'casino-curtains')

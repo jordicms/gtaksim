@@ -204,30 +204,46 @@ function wallEnd({r,wall,frame}){
  for(let j=0;j<5;j++)r(ash,373,117+j*4,72,2)
  r('#c9c1ae',0,228,512,28)
 }
+// The white bars of number 14 also appear on the narrow leaf of 16.
+// The jamb and the colour change along the plinth separate the two.
+function barredDoor({r,pane},x,w,y,foot,c){
+ r('#716963',x-4,y-6,w+8,foot+6-y)
+ pane(x,y,w,foot-y,c,1)
+ for(let j=1;j<4;j++)r(c,x+w*j/4-2,y+22,4,foot-y-35)
+ r(c,x,y+18,w,7)
+ r(c,x,foot-21,w,21)
+}
 function servitrama(t){
- const {r,wall,pane,write,tile,frame}=t
- wall('#faf1dc')
- r('#b48578',0,157,512,99);tile(0,157,512,99,51,24,'#e1c4b78f',false)
- r('#d2b69a',35,35,448,221);r('#584738',53,47,410,193)
- pane(66,57,380,179,white,3)
- for(let i=0;i<19;i++)r(white,71+20*i,59,3.4,177)
- for(let y of [91,176,224])r(white,67,y,379,4)
- frame(white,190,55,138,181,6)
- r(cream,46,236,423,11);r('#b59b84',32,247,451,9)
- plaque(t,'14',246,17)
- r(white,74,106,108,39);r('#d6a646',79,110,96,6)
- write('SERVITRAMA',128,130,99,14,slate)
- r(gold,335,116,96,22)
- write('OFICINA',383,128,84,12,bark)
- handles(t,306,162)
+ const {r,wall,pane,write,frame}=t
+ wall('#f3e7d9')
+ r('#ab735f',0,188,512,68)
+ barredDoor(t,71,82,60,243,white)
+ r('#cac7bd',195,128,62,95)
+ frame(ash,195,128,62,95,2)
+ for(let j=0;j<3;j++)r('#5e5a56',202+j*19,143,10,9)
+ r('#f3dfb9',271,87,68,31)
+ write('SERVITRAMA',305,105,63,8,'#2c3956')
+ r('#a3735e',271,124,68,28)
+ for(let j=0;j<4;j++)r(bark,279,128+5*j,51,2)
+ r('#998a78',354,30,139,220)
+ pane(368,56,88,174,white,2)
+ pane(456,54,30,176,cream,1)
+ r('#ece3d1',355,228,138,26)
+ handles(t,413,136)
+ plaque(t,'14',411,17)
 }
 function planters(t){
- const {r,tile,wall,doors,blind}=t
- wall('#bd8366');tile(0,0,512,256,37,12,'#edd3ba77')
- blind(18,44,330,199,'#d9d3c8',28)
- doors(373,57,116,178,slate)
- r('#bfb39f',369,236,128,16)
- plaque(t,'16',423,29)
+ const {r,wall,pane,frame}=t
+ wall('#d9d4da')
+ r('#bcb7b0',0,186,512,70)
+ pane(115,94,58,102,slate,1)
+ frame('#a0a4a5',111,89,66,110,4)
+ for(let i=0;i<5;i++)r('#a5a9aa',119+12*i,92,3,106)
+ frame('#ccd1d0',127,101,33,86,2)
+ r('#706861',287,53,91,201)
+ for(let i=0;i<18;i++)r('#423832',292+4.5*i,59,3,188)
+ barredDoor(t,420,65,56,244,'#bebab0')
+ plaque(t,'16',332,38)
 }
 
 export function trinquetTrim(id,b,depth){
@@ -282,18 +298,16 @@ export function trinquetTrim(id,b,depth){
    header(ash,107,409,115,.105)
    break
  case 'servitrama-sl':
-   posts(cream,[49,461],32,244,26)
-   for(let i=0;i<19;i++){
-     if([0,5,12,18].includes(i))b(white,73+i*20,147,.126,4,181,.131)
-   }
-   for(let y of [90,176,223])b(white,257,y,.109,380,4,.097)
-   header(ash,236,255,424,.241);header(cream,249,255,447,.471)
-   knob(307,160,slate);light([130,386])
+   posts(white,[71,153],60,243,4)
+   posts(cream,[356,492],29,236,4)
+   header(ash,235,422,143,.175);header(cream,248,422,147,.343)
+   knob(414,147,slate)
    break
  case 'oliver-16':
-   header(cream,43,186,355,.175)
-   posts(slate,[375,434,487],56,237,5)
-   header(cream,241,434,135,.252)
+   header('#c1bdb7',197,144,74,.124)
+   posts('#afb0ad',[115,173],92,197,3.8)
+   posts('#aaa39b',[287,377,419,486],56,243,5)
+   header(cream,247,455,81,.131)
    break
  }
 }

@@ -1,8 +1,8 @@
 # Brisa · Comercios de Benicàssim
 
-[Comer · 180](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 188](#servicios) · [Pubs · 15](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
+[Comer · 180](#comer) · [Tiendas · 168](#tiendas) · [Servicios · 189](#servicios) · [Pubs · 15](#pubs) · [Avance por calle](#avance-por-calle) · [Vistas de calle](#vistas-de-calle) · [Callejero](CALLEJERO.md)
 
-**551 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
+**552 destinos en el juego.** Abre un nombre para ver la fachada a pie. En **J → Viajes** elige el grupo o busca en **Todos**. El botón **GPS** marca la ruta desde tu posición. Al aparcar, baja con **E** para seguir a pie. **V** alterna la primera persona y **B** y **N** recorren la lista.
 
 La selección del 17 de diciembre de 2026 cruza 278 fichas de [Comercio](https://comercio.benicassim.es/item/), 132 de [Restauración](https://turismo.benicassim.es/restaurantes/), 29 de [Alojamientos](https://turismo.benicassim.es/alojamientos/) y 140 referencias de [OpenStreetMap](https://www.openstreetmap.org/copyright) con otras publicaciones. Un local puede tener varias fuentes y una marca puede tener varias sucursales. Se han agrupado las fichas duplicadas de una misma dirección y se han omitido actividades sin un frente identificable.
 
@@ -14,7 +14,7 @@ La guía municipal sitúa **Benicàssim Home** y **Zapatería Sara** en Castell�
 
 ## Avance por calle
 
-**549 fachadas dibujadas a medida** de 549 locales con pared. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
+**550 fachadas dibujadas a medida** de 550 locales con pared. Otros 2 destinos son terrazas con diseño propio. Cada destino cuenta una vez, aunque tenga dos puertas, otra grafía o un nombre antiguo.
 
 La lista cuenta los negocios y servicios de esta edición, incluidos los históricos. El número de dibujos mide el trabajo gráfico y no garantiza que el establecimiento siga abierto.
 
@@ -23,13 +23,13 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 67 | 67 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
-| Bayer | 23 | 23 | 0 | 0 |
+| Bayer | 24 | 24 | 0 | 0 |
 | Els Dolors | 17 | 17 | 0 | 0 |
 | Av. de Barcelona | 14 | 14 | 0 | 0 |
 | Gran Avinguda Jaume I | 14 | 14 | 0 | 0 |
 | Il·lustració | 14 | 14 | 0 | 0 |
 | Resto del mapa | 264 | 262 | 0 | 2 |
-| **Total del mapa** | 551 | 549 | 0 | 2 |
+| **Total del mapa** | 552 | 550 | 0 | 2 |
 
 <details><summary>Ver las 82 calles, plazas y zonas por número de destinos</summary>
 
@@ -38,7 +38,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 | Sant Tomàs | 85 | 85 | 0 | 0 |
 | Av. de Ferrandis Salvador | 67 | 67 | 0 | 0 |
 | Av. de Castelló | 53 | 53 | 0 | 0 |
-| Bayer | 23 | 23 | 0 | 0 |
+| Bayer | 24 | 24 | 0 | 0 |
 | Els Dolors | 17 | 17 | 0 | 0 |
 | Av. de Barcelona | 14 | 14 | 0 | 0 |
 | Gran Avinguda Jaume I | 14 | 14 | 0 | 0 |
@@ -208,7 +208,7 @@ La lista cuenta los negocios y servicios de esta edición, incluidos los histór
 
 ### Les Creus, Mossèn Oliver y Trinquet
 
-- **Les Creus, 2 y 6.** La ficha municipal de [Comercio](https://comercio.benicassim.es/item/caliu/) indica 1B. La foto exterior de [Caliu](https://www.google.com/maps/search/?api=1&query=Caliu%20Salud%20Benic%C3%A0ssim%20Castell%C3%B3n) de marzo de 2026 muestra dos capotas blancas, una puerta de vidrio, un olivo y el rótulo de [Caliu Psicología y Salud](https://caliusalud.com/) a pie de calle. Las dos vitrinas, las flores y la placa turquesa de [Azahar 1991](https://www.google.com/maps/search/?api=1&query=Azahar1991%20Benic%C3%A0ssim%20Castell%C3%B3n) se basan en sus fotografías de mayo de 2023. La vista 644 orienta el tramo desde Sant Tomàs.
+- **Les Creus, 2 y 6.** La ficha municipal de [Comercio](https://comercio.benicassim.es/item/caliu/) indica 1B. La foto exterior de [Caliu](https://www.google.com/maps/search/?api=1&query=Caliu%20Salud%20Benic%C3%A0ssim%20Castell%C3%B3n) de marzo de 2026 muestra dos capotas blancas, una puerta de vidrio, un olivo y el rótulo de [Caliu Psicología y Salud](https://caliusalud.com/) a pie de calle. Las dos vitrinas, las flores y la placa turquesa de [Azahar 1991](https://www.google.com/maps/search/?api=1&query=Azahar1991%20Benic%C3%A0ssim%20Castell%C3%B3n) se basan en sus fotografías de mayo de 2023. La vista 644 orienta el tramo desde Sant Tomàs. Las tres ventanas entre la boutique y la esquina corresponden a [Sapa Nail Vietnamita](https://www.top-rated.online/cities/Benic%C3%A0ssim%2B%2F%2BBenicasim/place/p/11221729/Sapa%2BNail%2BVietnamita). En la [Esquina de Bayer con Les Creus · noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054858,0.06467&heading=244.83&pitch=-4.4&fov=43) se ve su entrada al pie de las dos terrazas.
 - **Nou Casino.** El número 8 de Les Creus da a la calle. La puerta de la cafetería está en el lateral que mira al parque. Las vistas 645 a 649 y 657 a 658 y una foto de [Nou Casino](https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20Nou%20Casino%20Benic%C3%A0ssim%20Castell%C3%B3n) de septiembre de 2024 muestran la esquina verde, los paños con cortinas, las aletas de los pisos altos y las sombrillas.
 - **Plaça de l’Estació.** El [Catálogo municipal de jardines, p. 15](https://ayto.benicassim.es/wp-content/uploads/2021/12/catalogo_jardines_de_benicassim.pdf#page=15) identifica la plaza de la guitarra, el vallado, las plantas y los juegos. Para el surtidor se usa el [Fuente de la Guitarra, punto de OpenStreetMap](https://mapcarta.com/N1817382228). Las vistas 659 a 662 completan el recorrido desde Pérez Bayer. El tobogán aparece verde en 2017 y morado en 2024. Se ha tomado el color más reciente. La talla de la guitarra, los juegos y las medidas del vaso y de los pasos son aproximaciones.
 - **Las casas del 5 y el 7.** Las vistas 650 a 656 distinguen el zócalo rojo, las rejas y el balcón claro de las dos casas. El toldo azul y la banda de la cristalería de [Comercio](https://comercio.benicassim.es/item/cristaleria-paolo-paterno/) corresponden al edificio de ladrillo del 9.
@@ -375,7 +375,7 @@ La columna de referencia identifica el punto de partida para buscar la fachada. 
 | Portal | Número de la calle en [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/12/12028-BENICASIM%20BENICASSIM/A.ES.SDGC.AD.12028.zip). | 53 |
 | OSM | Punto o contorno de OpenStreetMap. | 8 |
 | Ficha | Marcador del directorio municipal. | 1 |
-| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 489 |
+| Revisada | Ubicación ajustada a mano al comparar las fuentes. | 490 |
 | Tramo | Posición aproximada en la calle o el complejo. | 0 |
 
 La referencia y el punto dibujado pueden diferir. El generador busca la pared visible más próxima compatible con la vía, los demás locales y el paso libre. Un portal puede dar a un patio, compartir número con un edificio o quedar en otro lateral de la finca. Consulta [las referencias originales](data/comercio.json), [las posiciones del juego](data/locales.json) y [el generador](scripts/comercios.mjs).
@@ -1851,6 +1851,7 @@ Estos puntos de Google Street View sirvieron para estudiar los materiales y las 
 | [Rogesmar](https://jordicms.github.io/gtaksim/index.html?vista=local-rogesmar-gran-av-jaume-i-17) | Oficina | Gran Av. Jaume I, 175 | Revisada | [Comercio](https://comercio.benicassim.es/item/rogesmar-3/) · [Vista 223](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0449618,0.0585871&heading=137&fov=88) · [Rogesmar](https://rogesmar.com/donde-estamos/) |
 | [San Miguel e Hijos · Sun Magic Home](https://jordicms.github.io/gtaksim/index.html?vista=local-san-miguel-e-hijos) | Oficina | Il·lustració, 7 | Revisada | [Comercio](https://comercio.benicassim.es/item/san-miguel-e-hijos/) · [Vista 453](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0530265,0.0584868&heading=217&fov=90) · [Vista 454](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0530265,0.0584868&heading=280.79&fov=90) · [Vista 464](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531524,0.0584351&heading=201.46&fov=45) · [San Miguel e Hijos](https://construccionessanmiguelehijos.es/contacto/) · [Comercio](https://comercio.benicassim.es/item/sun-magic-home-real-estate-agency-inmobiliaria/) · [Oficina del 7](https://www.google.com/maps/search/?api=1&query=San%20Miguel%20e%20Hijos%20reformas%20Ilustraci%C3%B3n%207%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Santa Lucía](https://jordicms.github.io/gtaksim/index.html?vista=local-santa-lucia) | Oficina | Santa Àgueda, 2 · esquina Sant Tomàs | Revisada | [Comercio](https://comercio.benicassim.es/item/santa-lucia/) · [Vista 338](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0565244,0.0656998&heading=104&fov=80) · [Vista 339](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0563914,0.0657076&heading=99&fov=75) |
+| [Sapa Nails](https://jordicms.github.io/gtaksim/index.html?vista=local-sapa-nails) | Estética | Bayer, 27 | Revisada | [Sapa Nail Vietnamita](https://www.top-rated.online/cities/Benic%C3%A0ssim%2B%2F%2BBenicasim/place/p/11221729/Sapa%2BNail%2BVietnamita) · [Esquina de Bayer con Les Creus · noviembre de 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.054858,0.06467&heading=244.83&pitch=-4.4&fov=43) |
 | [Seguros Ocaso](https://jordicms.github.io/gtaksim/index.html?vista=local-seguros-ocaso) | Oficina | Sequiota, 1 | Revisada | [Comercio](https://comercio.benicassim.es/item/seguros-ocaso/) · [Vista 493](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.053934,0.0619773&heading=148.59&fov=90&pitch=-4.96) · [Vista 494](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0538506,0.0619894&heading=148.59&fov=75&pitch=-4.96) · [Vista 495](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0538506,0.0619894&heading=97.89&fov=75&pitch=0.59) · [Ocaso](https://www.google.com/maps/search/?api=1&query=Seguros%20Ocaso%20Benicasim%20Sequiota%201%20Benic%C3%A0ssim%20Castell%C3%B3n) |
 | [Seguros Pepe Vallejo](https://jordicms.github.io/gtaksim/index.html?vista=local-pepe-vallejo) | Oficina | Paseo Pérez Bayer, 51 | Revisada | [Comercio](https://comercio.benicassim.es/item/seguros-pepe-vallejo/) · [Vista 341](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0555639,0.0664967&heading=313&fov=82) |
 | [Servigroup Trinimar](https://jordicms.github.io/gtaksim/index.html?vista=local-servigroup-trinimar) | Hotel y hostal | Av. Ferrandis Salvador, 184 | Revisada | [OSM](https://www.openstreetmap.org/node/10880951922) · [Alojamiento](https://turismo.benicassim.es/lugar/hotel-servigroup-trinimar-benicassim/) · [Guía municipal](https://turismo.benicassim.es/wp-content/uploads/2026/04/GUIA_Benicassim_2025_ES_web.pdf#page=18) · [Vista 22](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0307888,0.045573&heading=287&fov=108) · [Vista 189](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0307631,0.045535&heading=293&fov=89) · [Servigroup](https://www.servigroup.com/es/hotel-trinimar-benicasim/) · [Ubicación](https://www.google.com/maps/search/?api=1&query=Hotel%20Servigroup%20Trinimar%20Benic%C3%A0ssim) |

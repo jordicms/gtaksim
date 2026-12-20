@@ -9,7 +9,7 @@ import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
-const {around,edges,checkDoors,checkWalls,forms}=inspection(s,map)
+const {around,edges,checkDoors,checkWalls,forms,buildings,fronts}=inspection(s,map)
 const range=(i,j)=>Array.from({length:j-i+1},(_,k)=>k+i)
 test('La Corte · dos barreras en el 77 y tres hojas en Saratoga',()=>{
  const rows=edges(1073,1074)
@@ -103,6 +103,10 @@ test('Ferrandis Salvador 14 y 16 · portón de villa, portillo en La Corte y dos
 test('Ferrandis 17 y Habanero · dos portones bajo un alero y paso a ambos comedores',()=>{
  const rows=edges(6178,6179)
  forms(...range(22054,22062))
+ // The short sixth edge closes the glazed return behind the entrance.
+ const corner=fronts.elevations.get(buildings[22060])
+ assert.equal(Object.keys(corner).length,6)
+ assert.equal(corner[0].source,'8cj')
  checkWalls(rows)
  assert.equal(checkDoors(rows,{cars:true}),3)
  const {point:p}=edges('habanero-15')[0]

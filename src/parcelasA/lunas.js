@@ -51,3 +51,50 @@ export function warehouse({slab,panel,repeat},a,f,far){
    }
  }
 }
+
+ // A folded glazed return, e.g. the three offset walls of the Casino.
+ // Reflection bands use the existing glass atlas so no cubemap or extra pass.
+export function glassReturn({quad,panel,slab},{point,length,height},[columns,base,upstand,entrance]){
+ const frame='#303537',edge='#717778',sill='#44513b',w=length/columns
+ const low=entrance?2.989:upstand
+ panel(sill,0,base,0,length,low-base)
+ if(entrance){
+   const span=length-.423
+   panel('#262f29',0,.044,.024,span,2.875)
+   panel('#d4dfd9',0,.082,.046,span-.075,2.648,'vitrinas')
+   slab(edge,0,2.827,span+.269,.133,.326)
+   for(const s of [-1,1])slab(frame,s*span/2,.016,.096,2.842,.111)
+ }
+ const top=height+.525,step=(top-low)/Math.round((top-low)/1.712)
+ for(let y=low;y<top-.031;y+=step){
+   const hue=y<2.8?'#455352':y<5.4?'#6a7471':y<8.5?'#859898':'#abb9c5'
+   for(let i=0;i<columns;i++){
+     const x=-length*.5+(i+.5)*w
+     panel(hue,x,y,.022,w,step)
+     panel(i%2?'#aaa89c':'#b8bab6',x,y+.026,.041,w-.036,step-.048,'luna')
+   }
+   slab(frame,0,y-.023,length,.052,.082)
+ }
+ for(let i=0;i<=columns;i++)slab(frame,(i-columns/2)*w,low,.039,top-low,.078)
+ slab(edge,0,low-.083,length,.084,.173)
+ slab(frame,0,top-.041,length,.067,.088,-.106)
+ quad('#718ea0',point(length*.5,height,-.091),point(-length*.5,height,-.091),
+    point(-length*.5,top,-.091),point(length*.5,top,-.091))
+}
+
+// Keep the colour and proportions of the posters behind shop glass
+// without reproducing product photographs or making up text.
+export function shopDisplays({panel},axes,f,opening){
+ for(const [index,paper,accent] of f.displays){
+   const {x,y,h,w}=opening(f.ground[index],axes,0,f)
+   const left=x-w*.217,u=w*.365
+   panel(paper,left,y+h*.138,.071,u,h*.642)
+   panel(accent,left,y+h*.137,.078,u,h*.144)
+   panel('#ece5dd',left,y+h*.646,.078,u*.795,h*.084)
+   for(let j=0;j<3;j++){
+     const r=x+w*(.126+j*.124)
+     panel(j===1?paper:'#ebead0',r,y+h*.174,.073,w*.111,h*(j===1?.488:.322))
+     panel(accent,r,y+h*.294,.079,w*.101,h*.097)
+   }
+ }
+}

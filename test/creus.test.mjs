@@ -28,7 +28,7 @@ const shop=id=>rows.find(t=>t.id===id)
 const plaza=map.street.town.estacio
 
 test('Vallejo y Taina comparten esquina, las dos casas de Les Creus comparten planta y el Casino abre a la plaza',()=>{
- assert.equal(rows.length,8)
+ assert.equal(rows.length,9)
  const drawn=[]
  for(const faces of fronts.values())for(const f of Object.values(faces)){
    for(const store of f.stores||[]){
@@ -52,7 +52,8 @@ test('Vallejo y Taina comparten esquina, las dos casas de Les Creus comparten pl
  assert.deepEqual(run(21866,1),['viatges-taina'])
  assert.deepEqual(run(21702,1),['creus-5','creus-7'])
  assert.deepEqual(run(21312,2),['caliu','creus-2'])
- assert.deepEqual(run(21321,3),['azahar-portal','azahar-1991'])
+ assert.deepEqual(run(21321,3),['sapa-nails','azahar-1991'])
+ assert.deepEqual(run(21321,4),['sapa-entrada'])
  assert.deepEqual(run(21237,2),['nou-casino'])
  assert.deepEqual(run(21237,1),['casino-curtains'])
  assert.deepEqual(run(21236,5),['casino-hall'])
@@ -104,7 +105,7 @@ test('El mirador tiene dos retornos y la galería del Casino repite las ventanas
 
 test('Los nombres de las dos tiendas de Mossèn Oliver 4 y los del parque conservan su destino',()=>{
  for(const [q,id] of [['Ctrl Innova','latelier-de-clara'],['Atelier de Clara','latelier-de-clara'],
-     ['El Canario','cristaleria-el-canario'],['Paternò','cristaleria-paolo-paterno'],['Nou Casino','nou-casino']])
+     ['Sapa Nail Vietnamita','sapa-nails'],['El Canario','cristaleria-el-canario'],['Paternò','cristaleria-paolo-paterno'],['Nou Casino','nou-casino']])
    assert.equal(matchingTrips(tripGroups.Todos,q)[0],'local-'+id,q)
  assert.deepEqual(matchingTrips(tripGroups.Todos,'guitarra'),['la-fuente-de-la-guitarra','local-nou-casino'])
 })

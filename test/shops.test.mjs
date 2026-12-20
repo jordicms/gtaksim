@@ -281,7 +281,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
  assert.equal(chamfer.way==null,true)
  const across=chamfer.stores.filter(t=>!t.corner)
  assert.deepEqual(across.map(t=>t.id),['hotel-sunna'])
- assert.deepEqual([volumes.size,count,length.toFixed(2),local+across.length],[1271,1759,'12633.17',362])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local+across.length],[1271,1759,'12633.17',363])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
@@ -300,11 +300,15 @@ test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de ta
    }}
    elevationArt(c,id)
    assert.ok(rectangles>0,id)
+   // The sign is above the door facing Bayer. Only the three manicure
+   // displays face Les Creus on the longer of the two panels.
+   if(id==='sapa-entrada')assert.ok(letters>0&&glass>0,id)
    if(!doors.has(id))continue
    const ref=refs.find(t=>t.id===id)
    assert.ok(ref.sources.some(t=>/^sv\d+$|^mapa-/.test(t)),id)
    // The frontón carries its own panel on the upper part of its blue wall.
-   if(id!=='mas-dels-frares')assert.ok(letters>0,id)
+   if(id==='sapa-nails')assert.ok(letters===0&&artwork.includes('sapa-entrada'),id)
+   else if(id!=='mas-dels-frares')assert.ok(letters>0,id)
    // The paint store's former display is fully shuttered.
    if(id==='pinturas-benicassim')assert.equal(ref.note,'Cerrado')
    else assert.ok(glass||id==='nacher'||id==='mas-dels-frares'||ref.memory,id)
