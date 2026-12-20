@@ -143,6 +143,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if((s.underpass||s.bridge?.under(s.foot||s))&&!s.flight)mode=3
    const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
+   world.signs?.update(...p,highFlight?0:range)
    if(!highFlight)world.localShops.update(...p)
    world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground)
    // A stepped shopping court and the road above it have different
@@ -296,7 +297,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,
+ return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
    preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
 }

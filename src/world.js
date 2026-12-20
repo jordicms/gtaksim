@@ -1,3 +1,5 @@
+import {signCache} from './signCache.js'
+import {sceneSigns} from './art.js'
 import {tideSections} from './strand.js'
 import {publicSurfaces} from './viario/surfaces.js'
 import {markings} from './viario/markings.js'
@@ -80,6 +82,8 @@ function leaf(){
 }
 
 export function buildWorld(scene,map,height,props,options={}){
+  const signs=options.small?signCache():null
+  if(signs)sceneSigns.set(scene,signs)
   props.Bolardo=tube.clone().translate(0,.5,0)
   props.Bolardo.name='Bolardo'
   for(const name of ['Banco','Papelera','Boreal','Bolardo'])props[name].userData.furniture=options.furniture
@@ -434,6 +438,7 @@ export function buildWorld(scene,map,height,props,options={}){
       }
     }
     mountains=landform.flush(scene)
+    if(options.small)packSurface(mountains.geometry)
     mountains.material.onBeforeCompile=shader=>landscape(shader,soil,true)
   }
   // Local details. Put lamp heads and shop signs on the actual roadside.
@@ -505,5 +510,5 @@ export function buildWorld(scene,map,height,props,options={}){
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
-  return {horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
+  return {signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

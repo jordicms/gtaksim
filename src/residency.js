@@ -1,3 +1,4 @@
+import {packSurface} from './packSurface.js'
 import * as T from 'three'
 import {makeTiles} from './parcelasA/azulejos.js'
 import {Batch,box} from './art.js'
@@ -6,9 +7,10 @@ import {distantFronts} from './horizon.js'
 import {jobs} from './jobs.js'
 import {localFiles} from './files.js'
 
-function attributes(data){
+function attributes(data,small){
  const g=new T.BufferGeometry()
  for(const [name,array] of Object.entries(data))g.setAttribute(name,new T.BufferAttribute(array,name==='uv'?2:3))
+ if(small)packSurface(g)
  g.computeBoundingSphere()
  return g
 }
@@ -19,7 +21,7 @@ function drop(mesh){
  if(!mesh.material.userData.sharedBlock)mesh.material.dispose()
 }
 
-export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap,shopMap}){
+export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap,shopMap,small=false}){
  // Atlas compartido de carpinterías caladas. Se libera con la residencia.
  let tiles
  const pool=jobs(source)
@@ -48,7 +50,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
          mat.onBeforeCompile=materials.pierced
        }
        if(name==='shops')mat.onBeforeCompile=materials.retail
-       const m=new T.Mesh(attributes(data),mat)
+       const m=new T.Mesh(attributes(data,small),mat)
        m.castShadow=!far;m.receiveShadow=!far
        parts.push(m);root.add(m)
      }

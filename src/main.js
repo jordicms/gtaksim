@@ -688,8 +688,15 @@ function loop(ms){
  if(meter)meter(now,active&&!flat)
  requestAnimationFrame(loop)
 }
+function decodeBase64(text){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(text)
+ const binary=atob(text),out=new Uint8Array(binary.length)
+ for(let i=0;i<out.length;i++)out[i]=binary.charCodeAt(i)
+ return out
+}
 function unpack(key){
- const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
+ // Uint8Array.from(string, fn) can materialise millions of JS elements.
+ const bytes=decodeBase64(window[key])
  window[key]=null
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
@@ -729,7 +736,7 @@ async function boot(){
  text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
  brisaLoading.step('Preparando la costa…')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
- atlas=radar(map,s)
+ atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
    $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})

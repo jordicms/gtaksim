@@ -33,7 +33,13 @@ export function blockStream(scene,buildings,build,zones,south=false){
      // Instances share the original shapes. Wall/roof/terrain buffers belong to this block.
      if(m.isInstancedMesh)m.dispose()
      else m.geometry.dispose()
-     m.material.userData.cover?.dispose()
+     // The parcel canvas belongs solely to this sector. Release its
+     // backing store immediately, including when a render list survives.
+     const cover=m.material.userData.cover
+     if(cover){
+       cover.dispose()
+       if(cover.isCanvasTexture)cover.image.width=cover.image.height=1
+     }
      if(!m.material.userData.sharedBlock)m.material.dispose()
    })
    live.delete(c.id);released++

@@ -5,10 +5,10 @@ import {tideLine} from './strand.js'
 import {dist,lineX,bearing} from './geo.js'
 import {stopsIn,venues} from './venues.js'
 import {cos,sin,PI} from './sim.js'
-export function radar(map,s){
+export function radar(map,s,mobile=false){
  const pass=(map.street||map.inland)?.pass
  const layer=document.createElement('canvas'),g=layer.getContext('2d')
- const left=-6040,top=-4050,w=map.airfield?9270:7540,h=map.airfield?11680:9460,ratio=map.airfield?.33:.42
+ const left=-6040,top=-4050,w=map.airfield?9270:7540,h=map.airfield?11680:9460,ratio=mobile?.22:map.airfield?.33:.42
  layer.width=Math.ceil(w*ratio);layer.height=Math.ceil(h*ratio);g.scale(ratio,ratio)
  const path=(g,p)=>{g.beginPath();for(const pt of p)g.lineTo(...pt)}
  const fill=(g,p,col)=>{path(g,p);g.fillStyle=col;g.fill()}

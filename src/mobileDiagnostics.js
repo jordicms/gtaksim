@@ -81,7 +81,7 @@ export function diagnostics(canvas){
  function sample(view,s,profile){
    const q=view.stream.stats(),assets=view.graphicsStats?.()
    return {at:Date.now(),...cadence(frames),...session.draw,...view.renderer.info.memory,
-     js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,
+     js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,signs:view.signs?.stats(),
      models:assets&&{active:assets.active,bytes:assets.bytes,pending:assets.pending,limit:assets.limit},
      position:[...s.player()],profile,dpr:devicePixelRatio,size:[canvas.width,canvas.height]}
  }
