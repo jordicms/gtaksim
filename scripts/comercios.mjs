@@ -516,6 +516,10 @@ export function shopWalks(map,items){
        item.id==='motorcasim-s-l'?offset(peral,60.87,3.73).slice(0,2):
        item.id==='carmelitano'?[-1107.27,417.23]:
        item.id==='cosa-mia'?[-112.84,183.2]:
+       // Bordes de D1 con aparcamiento. Conservar el encuadre en el
+       // arcén frente al taller y en el hueco del cordón de Gual.
+       item.id==='auto-reparaciones-morales-sl'?[-1052.53,712.55]:
+       item.id==='b-travel'?[-1040.82,402.94]:
        item.id==='snap'?[-1054.91,403.39]:
        item.id==='clinica-urko-tarrega'?[-1060.63,403.58]:
        item.id==='mara-brasa'?[-996.35,417.06]:

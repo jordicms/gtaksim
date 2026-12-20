@@ -42,6 +42,33 @@ test('D1 · rasantes independientes, apoyos enrasados y continuidad de las rampa
  }
 })
 
+test('D1 · llegada a los dos lados de Estadi y encuadres de Gual y del recinto',()=>{
+ const locales=JSON.parse(readFileSync('data/locales.json'))
+ for(const id of ['templat','mara-brasa','auto-reparaciones-morales-sl','b-travel']){
+   const {walk,point,p,bends,entry}=locales.find(t=>t.id===id)
+   assert.ok(game.walkable(walk,.4)&&game.safe(point,2),id)
+   assert.ok(game.net.snap(point,true,true).d<.015,id)
+   const cerca=game.net.snap(walk,true),inicio=game.net.snap(walk,true,true)
+   // El morro de un coche aparcado no debe forzar la llegada al
+   // cruce siguiente. Comprobar la aproximación sin el coche propio.
+   assert.ok(dist(cerca.p,inicio.p)<.015,id)
+   if(bends){
+     const tramo=[game.net.snap(entry??walk,true,true).p,...bends,walk]
+     for(let i=1;i<tramo.length;i++){
+       const a=tramo[i-1],b=tramo[i],n=Math.ceil(dist(a,b)/.08)
+       for(let j=0;j<=n;j++)
+         assert.ok(game.walkable(a.map((x,k)=>x+(b[k]-x)*(j/n)),.32),id+' junto a '+a)
+     }
+   }else{
+     // Cámaras de llegada fijadas en el hueco del cordón. El
+     // encuadre del rótulo y el primer paso siguen libres de vehículos.
+     const r=run(cerca.e.r.id),h=r.project(...walk)
+     assert.ok(Math.abs(h.offset)>r.w/2&&Math.abs(h.offset)<outer(r,h.s,Math.sign(h.offset)))
+     assert.ok(game.walkable(move(walk,yaw(walk,p),.45),.32))
+   }
+ }
+})
+
 test('D1 · al bajar por Bodolz norte se aparca a la derecha y se deja el paso ciclista a la izquierda',()=>{
  const r=run(24020082),plazas=d1.slots.filter(t=>t.id===r.id)
  assert.ok(plazas.length>0&&plazas.every(t=>t.k===1&&r.project(...t.p).offset>1))
