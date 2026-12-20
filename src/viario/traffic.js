@@ -12,9 +12,16 @@ export function joinApproaches(viario,vertices,edges=[]){
  for(const lot of viario.lots)for(const ids of lot.singleLane||[]){
    for(const id of ids)groups.set(Math.abs(id),{ids,reverse:id<0})
  }
- if(groups.size)for(const e of edges){
+ for(const e of edges){
+   if(e.r.via?.turnout?.(e))e.turnout=true
    const lane=groups.get(e.r.id)
    if(lane)e.narrow=lane
+ }
+ // Un separador en una carretera de doble sentido da lugar a dos
+ // líneas de un solo sentido. No se espera en mitad de su embocadura.
+ for(const plan of viario.lots)for(const p of plan.dividers||[]){
+   const node=vertices.get(p.join(','))
+   if(node?.junction&&node.incoming.length===2&&node.links.length===2)node.junction=false
  }
  for(const lot of viario.lots)for(const r of lot.runs.values())if(r.turn?.only){
    const node=vertices.get(r.turn.node.join(','))

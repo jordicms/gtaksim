@@ -2,6 +2,7 @@
 // con física), con --trafico (tráfico y peatones observados), con --pie
 // (aceras y pasos), con --paseo (caminar con mandos simulados) o con
 // --comercios (rutas a los locales del lote).
+// --ceder=ID hace una pasada adicional cediendo el paso en la vía ID.
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
 // limita los trayectos, --conocidos reproduce los fallos anteriores y
 // --huecos lista con --pie los puntos de acera ocupados. Los datos de cada lote están en
@@ -28,6 +29,7 @@ import {edge,outer,opening} from '../../src/viario/curbs.js'
 // con el estado anterior. --solo=Nombre limita los trayectos en coche.
 const nombre=process.argv[2]
 const sinLote=process.argv.includes('--sin-lote'),solo=process.argv.find(a=>a.startsWith('--solo='))?.slice(7)
+const ceder=Number(process.argv.find(a=>a.startsWith('--ceder='))?.slice(8))
 const datos=await import(`../../src/viario/${nombre}/secciones.js`)
 const dentro=Object.entries(datos).find(([k])=>/^en[A-Z]/.test(k))[1]
 const guion=JSON.parse(readFileSync(`scripts/viario-${nombre}/recorridos.json`))
@@ -80,13 +82,24 @@ function drive([name,start,finish,target=6.9,manual],id){
  const total=path.reduce((l,p,j)=>j?l+dist(p,path[j-1]):0,0)
  let i=0,steps=0,peak=0,metres=0,roces=0
  const label=name+' '+id,lots=new Set()
+ const pasos=ceder?s.crossers.filter(w=>w.mark.id===ceder):[]
+ if(ceder)assert.ok(pasos.length,'Falta el paso solicitado')
+ let espera=0
  while(steps<60*(total/target*2+10)&&dist(s.car,path.at(-1))>.46){
    const gap=j=>segment(...s.car,path[j],path[j+1])
    while(i<path.length-2&&gap(i).d>=gap(i+1).d)i++
    const q=gap(i)
    assert.ok(s.safe(s.car,.85),label+' · sin espacio en '+fp(s.car))
    peak=Math.max(peak,q.d)
-   s.tick(1/60,steer(s,path,i,q,target))
+   // Segunda lectura opcional con los mismos vehículos, rutas,
+   // límites de tiempo, tolerancias y comprobaciones de contacto.
+   // Frenar antes de la cebra si alguien entra o está cruzando.
+   const cede=pasos.some(w=>dist(s.car,w.mark.p)<10.3&&w.until-s.t<2.8&&
+     segment(...w.p,s.car,move(s.car,s.angle,12)).d<5.7&&
+     Math.cos(yaw(s.car,w.p)-s.angle)>0)
+   if(cede)espera++
+   const mando=steer(s,path,i,q,target)
+   s.tick(1/60,cede?{...mando,up:false,brake:true}:mando)
    steps++
    metres+=Math.abs(s.speed)/60
    for(const [n,l] of Object.entries(lotes))if(l?.inside(...s.car))lots.add(n)
@@ -96,6 +109,7 @@ function drive([name,start,finish,target=6.9,manual],id){
    assert.ok(!s.crash&&!s.damage,label+' · contacto en '+fp(s.car))
  }
  assert.ok(dist(s.car,path.at(-1))<=.46,label+' · sin llegada en '+fp(s.car))
+ if(ceder)console.log('Cesión',label,ceder,f(espera/60),'s de freno')
  console.log(label,f(metres),'m',f(peak),'m de desvío máximo · lotes',[...lots].sort().join('+'),roces?'· '+roces+' roces con peatones':'')
 }
 

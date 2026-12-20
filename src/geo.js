@@ -1,3 +1,4 @@
+import {desnivel} from './viario/c9/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
 import {innLevel,montornesLevel} from './bancales.js'
 import {desertProfile} from './desert.js'
@@ -198,6 +199,7 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   if(antiguaVia&&x>18&&x<180&&z> -1851&&z< -1752)return value+desnivel(x,z)
    if(antiguaVia&&x> -498&&x< -382&&z< -1528&&z>=-1620)return value+terraplen(x,z)
    if(x< -2800&&z>2990&&z<3290)return terraces(x,z,value)
    // Level dance floor between the bar, raised terrace and sculpture.

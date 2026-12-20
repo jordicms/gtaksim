@@ -5,6 +5,7 @@ import {phase} from './traffic.js'
 
 const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft','straight','priority']
 const white='#fffdf1',red='#c72327',blue='#14569a'
+const small=['limit30','limit50','noParking','noPassing']
 function drawSigns(c){
  function disk(r,ink){
    c.fillStyle=ink;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill()
@@ -19,19 +20,37 @@ function drawSigns(c){
    c.font='900 '+size+'px Arial';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
    c.fillText(t,0,y,186)
  }
- for(let i=0;i<faces.length+6;i++){
+ for(let i=0;i<faces.length+6+small.length;i++){
    c.save()
    const rev=i-faces.length
-   // Cuatro dorsos y la señal de peligro ciclista en la última celda.
-   if(rev>=4){
+   // Dorsos, límites y peligro ciclista en la última celda.
+   if(rev>=6){
+     c.translate(800+64*(rev-6),928)
+     c.scale(.25,.25)
+   }else if(rev>=4){
      c.translate(rev===4?832:960,832)
      c.scale(.5,.5)
    }else if(rev>=0){
-     c.translate(800+64*rev,960)
+     c.translate(800+64*rev,992)
      c.scale(.25,.25)
    }else c.translate(i%4*256+128,Math.floor(i/4)*256+128)
    const f=faces[i]
-   if(rev===4||rev===5){
+   if(rev>=6){
+     disk(120,red)
+     const tipo=small[rev-6]
+     disk(96,tipo==='noParking'?blue:white)
+     if(tipo==='noParking'){
+       c.rotate(-Math.PI/4)
+       rect(-12,-106,24,212,red)
+     }else if(tipo==='noPassing'){
+       for(const k of [-1,1]){
+         const ink=k<0?red:'#212c31'
+         rect(44*k-36,-9,72,48,ink)
+         rect(44*k-26,-32,52,29,ink)
+         rect(44*k-16,-23,32,12,white)
+       }
+     }else caption(tipo.slice(-2),107,6,'#1d282c')
+   }else if(rev===4||rev===5){
      polygon(3,120,rev===5?'#a6aeaf':red,-Math.PI/2)
      if(rev===4){
        polygon(3,86,white,-Math.PI/2)
@@ -125,13 +144,15 @@ export function signFaces(scene){
  function face(p,a,y,w,h,kind){
    const flipped=kind==='noRight'
    const bike=kind==='cycleWarn'
-   const id=bike?15:faces.indexOf(flipped?'noLeft':kind)
+   const icon=small.indexOf(kind)
+   const id=bike||icon>=0?15:faces.indexOf(flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=flipped?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
+   const back=flipped||icon>=0?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
-     const u=bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
-     const v=bike?.25:k===1?1-Math.floor(id/4)/4:.09375
-     const span=bike?.125:k===1?.25:.0625
+     const compact=icon>=0&&k===1
+     const u=compact?.75+icon/16:bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
+     const v=compact?.125:bike?.25:k===1?1-Math.floor(id/4)/4:.0625
+     const span=compact?.0625:bike?.125:k===1?.25:.0625
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]

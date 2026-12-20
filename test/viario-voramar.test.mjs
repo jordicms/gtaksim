@@ -383,3 +383,108 @@ test('C8 · el pasaje entre jardines y las dos pasarelas quedan separados de la 
  assert.equal(l.pavement(...l.at(-1451,14.54)),0)
  assert.equal(l.walls.filter(t=>t.kind!=='sea').length,355)
 })
+
+test('C9 · la Vía Verde conserva sus dos bandas hasta C8 y cruza a nivel tras el estribo',()=>{
+ const b=v.c9
+ for(const id of [390463584,1217387222]){
+   const senda=b.links.find(o=>o.id===id),otra=v.c8.links.find(o=>o.id===id)
+   assert.ok(senda&&otra)
+   assert.ok([senda.p[0],senda.p.at(-1)].some(p=>[otra.p[0],otra.p.at(-1)].some(q=>dist(p,q)<.001)))
+   aPie(senda.p)
+   assert.ok(!net.edges.some(e=>e.r.id===id))
+ }
+ const bici=b.links.find(o=>o.id===390463584),pasos=b.marks.filter(m=>m.bici)
+ assert.equal(pasos.length,2)
+ assert.equal(b.marks.length-pasos.length,5)
+ for(const m of pasos){
+   assert.ok(bici.p.some(p=>dist(p,m.p)<.02))
+   assert.ok(b.repainted.has(m.p.map(x=>+x.toFixed(1)).join(',')))
+   for(const lado of [-1,1])assert.ok(rise(b.runs.get(m.id),m.s,lado)<.024)
+ }
+ const m=pasos.find(m=>m.id===71810132),espera=move(m.p,m.a,0,-m.from)
+ // Línea recorrida por el coche al salir del paso inferior.
+ assert.ok(segment(...espera,[14.75,-1797.05],[10.16,-1800.28]).d>2.21)
+ aPie([espera,m.p],.52)
+ aPie([[.41,-1778.57],[5.54,-1785.33],[12.21,-1795.79],[16.9,-1802.9]])
+})
+
+test('C9 · parada y semáforos en el acceso al hotel, batería hacia la playa y acceso peatonal entre pretiles',()=>{
+ const b=v.c9,p=b.runs.get(45561371),u=b.runs.get(24030998)
+ assert.deepEqual(p.bays.map(o=>[o.k,o.type]),[[-1,'across'],[1,'parallel']])
+ assert.ok(b.slots.some(o=>o.id===p.id&&o.k===-1&&o.occupied))
+ assert.equal(b.sites.filter(o=>o.kind==='signal').length,6)
+ assert.equal(b.marks.filter(o=>o.signal==='avenue').length,4)
+ const e=net.edges.find(t=>t.r.via===u&&segment(...u.stop,t.from.p,t.to.p).d<.01)
+ assert.ok(e.r.one&&e.r.local)
+ const {from,to}=e,actor={e,from,to,v:0,p:move(u.stop,yaw(from.p,to.p),-2.95)}
+ assert.ok(signalDistance([],actor,3)<.03)
+ assert.equal(signalDistance([],actor,3.8),Infinity)
+ assert.ok(!game.walkable([-13.03,-1682.2]))
+ // Los dos pasos permanecen abiertos al ocupar las plazas contiguas.
+ aPie([[-21.74,-1671.8],[-13,-1671]],.84)
+ aPie([[-21.08,-1689.2],[1.09,-1686.16]],.4)
+ aPie([[138.3,-1869.11],[160.4,-1878.46]],.341)
+ aPie([p.p.at(-1),[-19.69,-1667.81],[-14.28,-1667.44],[-5.48,-1666.78]],.51)
+})
+
+test('C9 · la salida alta de la bolsa no da acceso en sentido contrario',()=>{
+ const b=v.c9,p=b.runs.get(562037969),t=b.runs.get(24883771)
+ const arcos=net.edges.filter(e=>e.r.via===p)
+ assert.ok(arcos.length>=12&&arcos.every(e=>e.r.one&&e.r.local))
+ assert.ok(arcos.every(e=>!e.to.links.some(q=>q.e===e)))
+ assert.equal(p.bays.length,4)
+ assert.ok(b.slots.filter(q=>q.id===p.id).length>=30)
+ const ida=destino(p.at(23))(at(t,67))
+ const vuelta=destino(at(t,67))(p.at(23))
+ assert.ok(ida.some(q=>dist(q,p.p[0])<.001))
+ assert.ok(vuelta.some(q=>dist(q,p.p.at(-1))<.001))
+ assert.ok(!vuelta.some(q=>dist(q,p.p[0])<.001))
+})
+
+test('C9 · la puerta de Gurugú limita la red pública y se mantiene el acceso de la Pedrera',()=>{
+ const b=v.c9,calle=b.runs.get(24033835),p=b.runs.get(586081336)
+ const privados=net.edges.filter(e=>[24033475,24883717,24883718].includes(e.r.id))
+ assert.ok(privados.length>9&&privados.every(e=>!e.from.main&&!e.to.main))
+ const entrada=p.p.at(-1)
+ assert.ok(net.snap(entrada,true).d<.01)
+ const final=net.edges.filter(e=>e.r.via===calle&&e.from.p[0]<=-124.2)
+ assert.ok(final.length>=3&&final.every(e=>e.turnout&&e.from.main&&e.to.main))
+ const ruta=destino(at(calle,-151))(at(calle,-12))
+ assert.ok(ruta.some(q=>dist(q,[-91.2,-1848.2])<.01))
+ assert.ok(dist(ruta.at(-1),at(calle,-151))<.01)
+})
+
+test('C9 · el pretil retiene la carretera, la acera y sus peatones van solo por la ladera',()=>{
+ const b=v.c9,r=b.runs.get(1499723753),h=map.street.height,s=r.chain(93.7)
+ assert.ok(h(...r.at(s))-h(...r.at(s,-13))>1.3)
+ assert.ok(!game.walkable(r.at(s,-3.89)))
+ assert.ok(!game.walkable(r.at(s,4.98)))
+ assert.equal(r.walkSide,1)
+ assert.equal(outer(r,s,-1),0)
+ aPie([[24.04,-1771.24],[155.53,-1824.78],[175.4,-1834.5]])
+ for(const l of b.walks)for(const p of l){
+   const q=r.project(...p)
+   if(q.s>4&&q.s<r.length-4&&q.d<4.64)assert.ok(q.offset>r.w/2)
+ }
+})
+
+test('C9 · las curvas del GPS respetan los bordillos y las isletas del puente y de Gurugú',()=>{
+ const b=v.c9
+ const guion=JSON.parse(readFileSync('scripts/viario-c9/recorridos.json'))
+ const lugar=([nombre,id,n])=>at(v[nombre].runs.get(id),n)
+ for(const [name,desde,hasta] of guion.rutas){
+   const path=destino(lugar(hasta))(lugar(desde))
+   const guia=laneGuide(v.runs,path,v.channels)
+   for(const car of fleet){
+     const curva=bends(guia,car,game.safe)
+     for(let i=1;i<curva.length;i++){
+       const p=curva[i-1],q=curva[i]
+       for(let s=0;s<dist(p,q);s+=.36){
+         const u=move(p,yaw(p,q),s)
+         if(!b.inside(...u))continue
+         assert.ok(game.safe(u,.98)&&b.pavement(...u)<.047,name+' giro sobre obstáculo en '+u)
+       }
+     }
+   }
+ }
+})
