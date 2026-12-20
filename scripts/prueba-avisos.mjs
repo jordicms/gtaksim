@@ -5,7 +5,7 @@ import {join,resolve} from 'node:path'
 import {endpoint} from '../src/mobileAlerts.js'
 const dsn=process.env.BRISA_SENTRY_DSN?.trim()||''
 if(dsn&&!endpoint(dsn))throw Error('El DSN debe ser público y de Sentry Cloud')
-const out=resolve(process.argv[2]||'dist/prueba-102023a')
+const out=resolve(process.argv[2]||'dist/avisos/prueba-102023a')
 if(!out.endsWith('/prueba-102023a'))throw Error('La prueba requiere su propio directorio prueba-102023a')
 process.argv[2]=out
 await import('./pages.mjs')
