@@ -90,7 +90,11 @@ export function priorities(group,now,state){
      }
      if(first){first.claim.granted=true;first.claim.grantedAt=now}
    }
-   for(const v of cars)if(!v.claim.granted)v.stopAt=Math.max(0,v.claim.distance-6.5)
+   for(const v of cars)if(!v.claim.granted){
+     const via=v.e?.r.via
+     const hold=via?.hold&&v.from===v.e.from&&v.to===v.claim.node?via.hold:6.5
+     v.stopAt=Math.max(0,v.claim.distance-hold)
+   }
  }
  turningCircle(group,state)
 }

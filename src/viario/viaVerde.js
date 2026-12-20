@@ -1,3 +1,4 @@
+import {ribbon} from '../ribbon.js'
 import {dist,segment,yaw,move} from '../geo.js'
 
 // Dos trazas de la antigua explanación. Caminantes y bicicletas conservan
@@ -30,17 +31,29 @@ export function pisoSenda(plan,links){
  }
 }
 
-export function dibujaSendas({viario,strip,paving,asphalt,gravel,paint}){
- for(const {p,w,arena,bisbe,via} of viario.links)for(let i=1;i<p.length;i++){
-   const a=p[i-1],b=p[i],l=dist(a,b),n=Math.ceil(l/2.2),ang=yaw(a,b)
-   for(let j=0;j<n;j++){
-     const desde=move(a,ang,l*j/n),hasta=move(a,ang,l*(j+1)/n)
-     const color=arena?'#bea987':bisbe?'#b46b57':j%4?'#d2cabe':'#c6b59b'
-     if(via&&!arena){
-       // Bordes claros, sin inventar una línea central o preferencias.
-       strip(asphalt,desde,hasta,w,0,.02,'#dedede',.034)
-       for(const k of [-1,1])strip(paint,desde,hasta,.106,k*(w/2-.06),.033,'#e1ddc7',.01)
-     }else strip(arena?gravel:paving,desde,hasta,w,0,.02,color,via?.046:.006)
+export function dibujaSendas({viario,strip,paving,asphalt,gravel,paint,height}){
+ for(const {p,w,arena,bisbe,via} of viario.links){
+   if(via&&!arena){
+     // El mismo corte transversal cierra el asfalto y sus dos cantos.
+     // Dos rectángulos independientes abrían cuñas de arena en curva.
+     ribbon(p,w,2.18,q=>{
+       const punto=(s,d,h)=>{
+         const [x,z]=q(s,d)
+         return [x,height(x,z)+h,z]
+       }
+       const banda=(layer,a,b,y,color)=>layer.quad(punto(0,a,y),punto(1,a,y),punto(1,b,y),punto(0,b,y),color,.36,1)
+       banda(asphalt,-1,1,.02,'#dedede')
+       for(const k of [-1,1])banda(paint,k*(1-.226/w),k*(1-.014/w),.033,'#e1ddc7')
+     })
+     continue
+   }
+   for(let i=1;i<p.length;i++){
+     const a=p[i-1],b=p[i],l=dist(a,b),n=Math.ceil(l/2.2),ang=yaw(a,b)
+     for(let j=0;j<n;j++){
+       const desde=move(a,ang,l*j/n),hasta=move(a,ang,l*(j+1)/n)
+       const color=arena?'#bea987':bisbe?'#b46b57':j%4?'#d2cabe':'#c6b59b'
+       strip(arena?gravel:paving,desde,hasta,w,0,.02,color,via?.046:.006)
+     }
    }
  }
 }

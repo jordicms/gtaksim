@@ -19,16 +19,32 @@ function drawSigns(c){
    c.font='900 '+size+'px Arial';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
    c.fillText(t,0,y,186)
  }
- for(let i=0;i<faces.length+4;i++){
+ for(let i=0;i<faces.length+6;i++){
    c.save()
    const rev=i-faces.length
-   // Los cuatro dorsos lisos caben en la última celda del mismo atlas.
-   if(rev>=0){
-     c.translate(832+128*(rev%2),832+128*Math.floor(rev/2))
+   // Cuatro dorsos y la señal de peligro ciclista en la última celda.
+   if(rev>=4){
+     c.translate(rev===4?832:960,832)
      c.scale(.5,.5)
+   }else if(rev>=0){
+     c.translate(800+64*rev,960)
+     c.scale(.25,.25)
    }else c.translate(i%4*256+128,Math.floor(i/4)*256+128)
    const f=faces[i]
-   if(!f){
+   if(rev===4||rev===5){
+     polygon(3,120,rev===5?'#a6aeaf':red,-Math.PI/2)
+     if(rev===4){
+       polygon(3,86,white,-Math.PI/2)
+       c.strokeStyle='#222b2e'
+       c.lineWidth=5
+       for(const x of [-27,27]){
+         c.beginPath();c.arc(x,18,14,0,Math.PI*2);c.stroke()
+       }
+       c.beginPath()
+       for(const [x,y] of [[-27,18],[-13,-8],[17,-8],[1,18],[-27,18],[1,18],[-17,-15],[-23,-15]])c.lineTo(x,y)
+       c.moveTo(27,18);c.lineTo(13,-19);c.lineTo(23,-19);c.stroke()
+     }
+   }else if(!f){
      const back='#a6aeaf'
      if(rev===0)disk(116,back)
      if(rev===1)polygon(8,124,back,Math.PI/8)
@@ -108,13 +124,14 @@ export function signFaces(scene){
  const panel=new Surface(),bulbs=[]
  function face(p,a,y,w,h,kind){
    const flipped=kind==='noRight'
-   const id=faces.indexOf(flipped?'noLeft':kind)
+   const bike=kind==='cycleWarn'
+   const id=bike?15:faces.indexOf(flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
    const back=flipped?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
-     const u=k===1?id%4/4:.75+(back%2)/8
-     const v=k===1?1-Math.floor(id/4)/4:.25-Math.floor(back/2)/8
-     const span=k===1?.25:.125
+     const u=bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
+     const v=bike?.25:k===1?1-Math.floor(id/4)/4:.09375
+     const span=bike?.125:k===1?.25:.0625
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]

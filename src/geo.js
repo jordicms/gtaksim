@@ -1,3 +1,4 @@
+import {terraplen} from './viario/c8/terraplen.js'
 import {innLevel,montornesLevel} from './bancales.js'
 import {desertProfile} from './desert.js'
 import {suspended,openCourt,groundFoot,serraWings} from './civic.js'
@@ -175,6 +176,7 @@ export function elevation(map){
  // Aquarama's terraces follow the pools even in the raw elevation
  // model used to measure changes due to the mountain road alone.
  const parque=map.pools?.some(p=>p[0][0]===-1030.2&&p[0][1]===1148.3)
+ const antiguaVia=map.roads?.some(r=>r.id===24031304)
  const sala=map.roads?.some(r=>r.id===23945576)
  const kart=map.roads?.some(r=>r.id===26183195)
  const frares=map.pools?.some(p=>p[0][0]===-779.6&&p[0][1]===883.2)
@@ -196,6 +198,7 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   if(antiguaVia&&x> -498&&x< -382&&z< -1528&&z>=-1620)return value+terraplen(x,z)
    if(x< -2800&&z>2990&&z<3290)return terraces(x,z,value)
    // Level dance floor between the bar, raised terrace and sculpture.
    // Return to the road grade beyond the screen and service entrance.

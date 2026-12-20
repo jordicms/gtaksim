@@ -95,7 +95,8 @@ export function signalDistance(stops,v,t){
  // Un STOP levantado en un ramal de sentido único usa la misma línea
  // que se pinta. No se reserva el cruce hasta detenerse detrás de ella.
  const road=v.e?.r.via
- const stop=road?.stop&&(!road.stopFromEnd||v.from===v.e.to)&&road.stop
+ const stop=road?.stop&&(!road.stopFromEnd||v.from===v.e.to)&&
+   (!road.stopFromStart||v.from===v.e.from)&&road.stop
  if(!stop)v.atStop=null
  else{
    const a=yaw(v.from.p,v.to.p)

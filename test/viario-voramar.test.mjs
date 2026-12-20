@@ -6,7 +6,7 @@ import {fleet} from '../src/vehicles.js'
 import {bends} from '../src/guidance.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {edge,rise} from '../src/viario/curbs.js'
+import {edge,rise,outer} from '../src/viario/curbs.js'
 import {signalDistance,committedExit,laneAvailable,runningLane,phase,canCross,laneGuide} from '../src/viario/traffic.js'
 import {siguientes} from '../src/viario/continuacion.js'
 
@@ -274,4 +274,107 @@ test('C7 · los cuatro giros desde Ràdio usan el asfalto del chaflán y dejan l
      }
    }
  }
+})
+
+test('C8 · la tapia de Vistabella separa los dos fondos de saco también en el GPS',()=>{
+ const r=v.c8.runs.get(586081310),c=[-317.5,-1471.3],a=yaw(c,[-327.2,-1453])
+ assert.equal(r.w,3.95)
+ for(let d=-3.51;d<2.77;d+=.12)assert.ok(!game.walkable(move(c,a,0,d)))
+ for(const k of [-1,1])assert.ok(game.walkable(move(c,a,.86*k),.44))
+ const accesos=net.edges.filter(e=>e.r.via===r)
+ assert.ok(accesos.length>=3&&accesos.every(e=>e.r.local&&segment(...c,e.from.p,e.to.p).d>3))
+ const izquierda=at(r,-1465),derecha=at(r,-1477)
+ for(const [p,q] of [[izquierda,derecha],[derecha,izquierda]]){
+   const camino=destino(q)(p)
+   assert.ok(dist(camino.at(-1),q)<.08)
+   assert.ok(camino.reduce((m,x,j)=>m+(j?dist(x,camino[j-1]):0),0)>400)
+   for(let j=1;j<camino.length;j++)assert.ok(segment(...c,camino[j-1],camino[j]).d>3)
+ }
+})
+
+test('C8 · el giro de Guarner conserva radio, doble sentido, pista segregada y cuneta exterior',()=>{
+ const b=v.c8,j=b.runs.get(24031304),g=b.runs.get(71810113)
+ const centro=[-459.18,-1529.75]
+ assert.deepEqual(j.p.at(-1),g.p[0])
+ for(const q of [...j.p.slice(-7),...g.p.slice(0,9)])assert.ok(Math.abs(dist(q,centro)-10.34)<.01)
+ const arcos=net.edges.filter(e=>e.r.via===j||e.r.via===g)
+ assert.ok(arcos.length>24)
+ for(const e of arcos){
+   assert.ok(!e.r.one)
+   assert.ok(segment(-389.9,-1589,e.from.p,e.to.p).d>3.32)
+ }
+ const bici=b.links.find(t=>t.id===390463584),tierra=b.links.find(t=>t.id===1217387222)
+ assert.equal(bici.w,2.55)
+ aPie(bici.p,.74)
+ aPie(tierra.p,.59)
+ for(const id of [bici.id,tierra.id])assert.ok(!net.edges.some(e=>e.r.id===id))
+ for(let i=12;i<82;i+=1.3){
+   const p=j.at(i,4.87),h=map.street.height
+   assert.equal(b.pavement(...p),.02)
+   assert.ok(b.pavement(...j.at(i,6.23))>.11)
+   assert.ok(h(...j.at(i,16))-h(...j.at(i))>2)
+   assert.ok(Math.abs(h(...p)-h(...j.at(i)))<.17)
+ }
+ assert.ok(!game.walkable([-484.17,-1533.26],.15))
+ assert.ok(!game.walkable(j.p[0]))
+})
+
+test('C8 · se cede detrás de la línea solo al salir a Barcelona y se cruzan los cuatro pasos a cota rebajada',()=>{
+ const b=v.c8,r=b.runs.get(71810113)
+ const e=net.edges.find(t=>t.r.via===r&&segment(...r.stop,t.from.p,t.to.p).d<.01)
+ assert.ok(e&&r.hold>8.6)
+ for(const [from,to] of [[e.from,e.to],[e.to,e.from]]){
+   const v={from,to,e,v:0,p:move(r.stop,yaw(from.p,to.p),-2.95)}
+   assert.equal(signalDistance([],v,2)<.01,from===e.from)
+   assert.equal(signalDistance([],v,2.8),Infinity)
+ }
+ const avenida=b.runs.get(866472330)
+ for(let s=112;s<=117;s+=.2)assert.ok(outer(avenida,s,-1)<5.9)
+ assert.equal(b.marks.length,4)
+ for(const m of b.marks){
+   const via=b.runs.get(m.id)
+   for(const k of [-1,1])assert.ok(rise(via,m.s,k)<.025)
+   aPie([move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far)])
+ }
+ const curva=b.marks.find(m=>m.p[0]===-456.6)
+ assert.ok(curva.far>4.8&&curva.from>4.2)
+})
+
+test('C8 · el chaflán de Holanda enlaza con l’Alger sin barrer el cordón de la primera plaza',()=>{
+ const ruta=destino(at(v.c8.runs.get(24031275),-417))(at(v.c7.runs.get(71810130),-557))
+ const guia=laneGuide(v.runs,ruta,v.channels)
+ assert.ok(guia.some(p=>dist(p,[-483.48,-1490.67])<.04))
+ for(const coche of fleet){
+   const curva=bends(guia,coche,game.safe)
+   for(let i=1;i<curva.length;i++){
+     const a=curva[i-1],q=curva[i]
+     for(let l=0;l<dist(a,q);l+=.18){
+       const p=move(a,yaw(a,q),l)
+       assert.ok(game.safe(p,coche.size[1]),'Obstáculo en '+p)
+       assert.ok(v.c8.pavement(...p)<.034,'Bordillo en '+p)
+     }
+   }
+ }
+})
+
+test('C8 · el pasaje entre jardines y las dos pasarelas quedan separados de la escalera de Villa Elisa',()=>{
+ const pasaje=v.c8.runs.get(525637952),l=map.street.villas
+ const tramos=net.edges.filter(e=>e.r.via===pasaje)
+ assert.ok(tramos.length&&tramos.every(t=>t.r.local&&!t.gpsTo&&!t.gpsFrom))
+ aPie([...pasaje.p,l.at(-1495.5)])
+ for(const z of [-1488.67,-1578.16]){
+   const salida=l.paths.find(t=>t.id==='arena'+z)
+   assert.ok(salida?.wood)
+   aPie(salida.p,.65)
+   assert.equal(l.pavement(...l.at(z,12)),.018)
+ }
+ for(const z of [-1566.8,-1495.5])assert.ok(!l.paths.some(t=>t.id==='arena'+z))
+ const z=-1601.3
+ const d=[7.52,8.1,8.56,9.24].map(x=>l.pavement(...l.at(z,x)))
+ assert.deepEqual(d,[.326,.225,.124,.024])
+ aPie([l.at(z),l.at(z,11)],1.08)
+ assert.ok(l.pavement(...l.at(-1451,12.87))>.03)
+ assert.ok(game.walkable(l.at(-1451,12.87),.39))
+ assert.equal(l.pavement(...l.at(-1451,14.54)),0)
+ assert.equal(l.walls.filter(t=>t.kind!=='sea').length,355)
 })
