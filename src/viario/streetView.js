@@ -25,6 +25,11 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      ring(0,.52,.62,1.05,'#40824f')
      part(ball,'#589252',0,1.04,0,.62,.56,.62)
      part(tube,iron,-.56,1.14,0,.141,.182,.146,0,0,Math.PI/2)
+   }else if(kind==='planter'){
+     ring(0,.224,.269,.485,'#ddd8c6')
+     ring(0,.435,.301,.104,'#faf6e9')
+     ring(0,.489,.262,.015,'#64452f')
+     part(plants.Seto,'#91b369',0,.76,0,.81,.76,.81)
    }else if(kind==='tree'){
      const plane=detail==='plane',size=detail==='small'?.71:plane?1.12:1
      const h=(plane?3.15:2.68)+rng()*.52
@@ -70,13 +75,13 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        block('#baab95',0,.245,0,.52,.46,1.72)
        block('#ded0b8',0,.46,0,.56,.11,1.82)
      }else{
-       const side=-detail
+       const side=detail==='azul'?-1:-detail
        for(const d of [-.64,.64]){
          block(iron,0,.208,d,.46,.085,.081)
          block(iron,0,.215,d,.087,.445,.113)
          block(iron,-side*.22,.59,d,.072,.59,.069,0,0,side*.14)
        }
-       const slats=x< -1040?[iron,slate,iron,slate]:wood
+       const slats=detail==='azul'?['#40799e','#347caa','#4681a7','#458bb9']:x< -1040?[iron,slate,iron,slate]:wood
        for(let j=0;j<4;j++)block(slats[j],(j-1.5)*.136,.44,0,.12,.064,1.8)
        for(let j=0;j<3;j++)block(slats[j],-side*(.21+j*.018),.59+j*.127,0,.072,.105,1.8,0,0,side*.14)
      }

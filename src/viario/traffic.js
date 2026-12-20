@@ -94,7 +94,8 @@ export function canCross(group,t){
 export function signalDistance(stops,v,t){
  // Un STOP levantado en un ramal de sentido único usa la misma línea
  // que se pinta. No se reserva el cruce hasta detenerse detrás de ella.
- const stop=v.e?.r.via?.stop
+ const road=v.e?.r.via
+ const stop=road?.stop&&(!road.stopFromEnd||v.from===v.e.to)&&road.stop
  if(!stop)v.atStop=null
  else{
    const a=yaw(v.from.p,v.to.p)
@@ -136,7 +137,7 @@ function offset(r,along,z,turn){
 export function committedExit(v,choices){
  const turn=v.e.r.via?.turn
  if(turn&&dist(v.to.p,turn.node)<.01){
-   const lane=choices.filter(l=>turn.only?l.e.r.id===turn.only:turn.accept(l.e.r.id,v.seed))
+   const lane=choices.filter(l=>turn.only?l.e.r.id===turn.only:turn.accept(l.e.r.id,v.seed,l.next.p))
    return lane.length?lane:choices
  }
  if(v.to.p[0]!==-455.3||v.to.p[1]!==-75.7)return choices
@@ -183,7 +184,9 @@ export function laneGuide(runs,path,channels=[]){
      const forward=Math.cos((prevIn?yaw(prev,p):yaw(p,next))-r.angle(h.s))>0
      const d=r.guide(forward,path,i,h.s)
      const mix=Math.min(1,dist(path[0],p)/10,dist(path.at(-1),p)/10)
-     result.push(r.at(h.s,(forward?1:-1)*d*mix))
+     // En las bocas oblicuas la intersección de las tangentes puede
+     // desplazarse también longitudinalmente respecto al nudo.
+     result.push(Array.isArray(d)?p.map((x,j)=>x+(d[j]-x)*mix):r.at(h.s,(forward?1:-1)*d*mix))
      onLane=true
      break
    }
@@ -235,6 +238,7 @@ export function laneGuide(runs,path,channels=[]){
 export function pedestrianLines(runs,torreon,blocked,closures){
  const lines=[]
  for(const r of runs.values())for(const k of [-1,1]){
+   if(r.walkSide&&k!==r.walkSide)continue
    if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
    let strip=[]
    function finish(){
@@ -251,7 +255,7 @@ export function pedestrianLines(runs,torreon,blocked,closures){
        width+=clamp((outside-width)*.65,.42,2.1)
        // Between the plane trees and the municipal pool hedge.
        if(k<0&&r.kind==='high'&&s>136&&s<204)width=5.26
-     }else width=r.kind==='alameda'?1.2:d-.49
+     }else width=r.kind==='alameda'?1.2:d-(r.walkSide?.32:.49)
      // Un cierre medido puede entrar en la banda inferida. El peatón
      // se acerca al eje hasta librarlo. En una calle sin acera comparte
      // la calzada. Si no cabe, el itinerario se corta.

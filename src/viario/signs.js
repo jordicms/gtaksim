@@ -107,9 +107,10 @@ function drawSigns(c){
 export function signFaces(scene){
  const panel=new Surface(),bulbs=[]
  function face(p,a,y,w,h,kind){
-   const id=faces.indexOf(kind)
+   const flipped=kind==='noRight'
+   const id=faces.indexOf(flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const back=kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
+   const back=flipped?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
      const u=k===1?id%4/4:.75+(back%2)/8
      const v=k===1?1-Math.floor(id/4)/4:.25-Math.floor(back/2)/8
@@ -119,7 +120,7 @@ export function signFaces(scene){
        return [x,y+height*h/2,z]
      }
      const bl=point(-1,-1),br=point(1,-1),tl=point(-1,1),tr=point(1,1)
-     const uv=(x,y)=>[u+x*span,v-y*span]
+     const uv=(x,y)=>[u+(flipped&&k===1?1-x:x)*span,v-y*span]
      panel.tri(bl,br,tr,white,[uv(0,1),uv(1,1),uv(1,0)])
      panel.tri(bl,tr,tl,white,[uv(0,1),uv(1,0),uv(0,0)])
    }

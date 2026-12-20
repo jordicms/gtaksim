@@ -1,3 +1,4 @@
+import {corners} from './junctions.js'
 import {sections} from './sections.js'
 import {curbs,footHeight} from './curbs.js'
 import {reservations,park} from './parking.js'
@@ -103,7 +104,7 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  // La isleta de cada glorieta es un sólido: no se cruza en coche ni a pie.
  plan.rings=lote.rings||[]
  for(const g of plan.rings)if(g.isla)obstacles.push({p:contorno(g),lote:nombre})
- plan.corners=[]
+ plan.corners=lote.corners?corners(plan.runs,lote.corners):[]
  plan.sites=[]
  plan.pavement=footHeight(plan.runs,plan.corners)
  plan.inside=lote.inside

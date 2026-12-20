@@ -5,7 +5,7 @@ import {roadArrow,roadStop,roadCycle} from '../markings.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {dibujaSendas,sendas,pisoSenda} from '../viaVerde.js'
 import {edge,opening,rise} from '../curbs.js'
-import {glorietas} from './secciones.js'
+import {glorietas,compartida} from './secciones.js'
 import {medianas} from './medianas.js'
 
 const subida=866472331,bajada=751103977,alto=839714414,tirado=772875471
@@ -18,6 +18,7 @@ const blanco='#fdfbef',amarillo='#efbb34'
 const corta=(p,d)=>move(p[0],yaw(...p),d)
 export function configura(plan){
  const {runs,footpaths}=plan
+ compartida(runs.get(24883584))
  for(const r of runs.values()){
    if(![24883584,24883581,1122043821,24030819,329262092,24883526,222650001].includes(r.id))r.lit=true
    if(fuster.includes(r.id)||[juan,vuelta,751103984,751103976,tirado].includes(r.id))r.tiles=acera
@@ -58,9 +59,10 @@ export function elementos({run,add,row,place,sign}){
  for(const [x,z] of [[-748.9,-1214.8],[-742.54,-1187.1],[-734.4,-1173.27],[-750.13,-1140.2],[-782.06,-1129.4]])add('lamp',[x,z],.41)
  for(const k of [-1,0,1])add('peg',[-742+k*1.04,-1162.84],0,'verde')
  for(const x of [-751.34,-750.05])add('peg',[x,-1210.59],.7,'amarillo')
- sign(run(24031178),-1254.4,-2.14,'priority',true)
+ sign(run(24031178),-1254.4,-1.92,'priority',true)
  sign(o,-731.6,4.52,'closed',true)
- row(run(vuelta),1,.47,'lamp',[-1235.3,-1256.5])
+ row(run(vuelta),1,.47,'lamp',[-1235.3])
+ row(run(vuelta),1,.178,'lamp',[-1256.5])
  // Dos filas de arbolado joven. Los claros corresponden a pasos y vados.
  row(sub,1,.51,'tree',[-509.6,-517.2,-524.1,-532.65,-540.4,-548.9,-556.7,-565.5,-574.1,-581.57,-590.2,-598.8,-607,-615.3,-623.4,-631.6],'small')
  row(baj,1,.51,'tree',[-718,-709.63,-701.16,-692.69,-684.22,-675.9,-667.65,-648.1,-637.26,-628.42,-619.7,-611.37,-603.35,-594.54,-585.76,-576.7,-568.5,-560.16,-551.21,-542.9,-534.57,-525.62,-516.86,-508.06],'small')

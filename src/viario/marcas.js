@@ -32,11 +32,12 @@ export function marcasLote({viario,strip,paint}){
      for(const s of [lo,hi])linea(at(s,d),at(s,d+k*(b.width-.19)),.108)
    }
  }
- for(const {p,a,enter,leave} of viario.marks){
+ for(const {p,a,enter,leave,bars=a} of viario.marks){
    const span=leave-enter,n=Math.max(3,Math.round(span/.944))
    for(let i=0;i<n;i++){
      const d=enter+(i+.5)*span/n
-     linea(move(p,a,0,d-.237),move(p,a,0,d+.237),3.12,marfil,.054)
+     const centro=move(p,a,0,d)
+     linea(move(centro,bars,0,-.237),move(centro,bars,0,.237),3.12,marfil,.054)
    }
  }
 }

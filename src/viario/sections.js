@@ -232,7 +232,9 @@ export function sections(map,lot=loteA){
    let run
    if(spec){
      const [w,left,right,kind]=spec
-     run={id,w,left,right,kind,...alignment(p),cuts:[],openings:[],bays:[],marks:[]}
+     const measured=lot.refine?.(id,p)
+     run={id,w,left,right,kind,...alignment(measured??p),cuts:[],openings:[],bays:[],marks:[]}
+     if(measured)run.adjusted=true
      if(kind==='head')run.apron={centre:p[0],angle:run.angle(0),inner:6.14,outer:7.23,first:2,last:44}
      runs.set(id,run)
    }

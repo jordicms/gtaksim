@@ -3,7 +3,7 @@ import {edge} from './curbs.js'
 // Tangencies are the ends of the openings. The third point is the
 // intersection of the two kerb lines, estimated on the orthophoto.
 // Only round corners for which we have a legible public boundary.
-export function corners(runs){
+export function corners(runs,table){
  const returns=[]
  function end(id,n,k){
    const r=runs.get(id)
@@ -24,6 +24,10 @@ export function corners(runs){
    })
    const curb=arc(a,c,b),back=arc(A,C,B)
    returns.push({curb,back,inside,first:u[2],last:v[2],p:[...curb,...back.slice().reverse()]})
+ }
+ if(table){
+   for(const [a,b,c,p] of table)join(end(...a),end(...b),c,p)
+   return returns
  }
  // The diagonal continuation at Mossén Elíes, towards the old station.
  const bend=[-758.4,-92.57]

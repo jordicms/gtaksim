@@ -9,7 +9,7 @@ import {shoreSites} from './shore.js'
 // Only fixed street furniture enters the solid index. An occupied bay
 // remains a car, so it can still be hit and moved in the usual game.
 const shape={
- tree:[.27,.27],lamp:[.17,.17],lantern:[.19,.19],mast:[.26,.26],
+ tree:[.27,.27],planter:[.6,.6],lamp:[.17,.17],lantern:[.19,.19],mast:[.26,.26],
  bench:[.56,1.81],stone:[.53,1.68],sphere:[.52,.52],peg:[.124,.124],
  bollard:[.132,.132],litter:[.42,.39],container:[1.14,1.42],
  signal:[.224,.224],sign:[.105,.105],rack:[.069,1.27],panel:[.18,1.35],

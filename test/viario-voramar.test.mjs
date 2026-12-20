@@ -1,11 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {dist,move,yaw} from '../src/geo.js'
+import {dist,move,yaw,segment} from '../src/geo.js'
+import {fleet} from '../src/vehicles.js'
+import {bends} from '../src/guidance.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {edge,rise} from '../src/viario/curbs.js'
-import {signalDistance,committedExit,laneAvailable} from '../src/viario/traffic.js'
+import {signalDistance,committedExit,laneAvailable,runningLane,phase,canCross,laneGuide} from '../src/viario/traffic.js'
 import {siguientes} from '../src/viario/continuacion.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -138,5 +140,123 @@ test('C6 · paso alternativo por Juan Carlos I y Vila-roig sin anular el doble s
    assert.ok(e.r.local&&!e.r.one)
    const p=r.at(4),q=r.at(r.length-4)
    for(const [from,to] of [[p,q],[q,p]])assert.ok(dist(destino(to)(from).at(-1),to)<.08)
+ }
+})
+
+test('C7 · Estellés está cortada a pie y en coche, también en la rejilla y en los extremos del muro',()=>{
+ const b=v.c7,r=b.runs.get(24031178),centro=[-506.6,-1352.6],a=yaw(centro,[-498.4,-1380.9])
+ for(let d=-3.96;d<4.42;d+=.13)assert.ok(!game.walkable(move(centro,a,0,d)))
+ for(const k of [-1,1])for(const d of [-2.37,0,2.1])assert.ok(game.walkable(move(centro,a,k*.74,d)))
+ const tramos=net.edges.filter(e=>e.r.via===r)
+ assert.ok(tramos.length>=4)
+ for(const e of tramos){
+   assert.ok(e.r.local)
+   assert.ok(segment(...centro,e.from.p,e.to.p).d>3.03)
+ }
+ const sur=at(r,-1344),norte=at(r,-1362)
+ for(const [p,q] of [[norte,sur],[sur,norte]]){
+   const camino=destino(q)(p)
+   assert.ok(dist(camino.at(-1),q)<.08)
+   assert.ok(camino.reduce((m,x,j)=>m+(j?dist(x,camino[j-1]):0),0)>300)
+   for(let j=1;j<camino.length;j++)assert.ok(segment(...centro,camino[j-1],camino[j]).d>3)
+ }
+})
+
+test('C7 · salidas de Baladres a Barcelona, semáforos y STOP de Ràdio Castelló en un solo sentido',()=>{
+ const b=v.c7
+ const guia=destino(at(b.runs.get(866472330),-1435))(at(b.runs.get(24030904),-145))
+ for(const coche of fleet){
+   const curva=bends(laneGuide(v.runs,guia,v.channels),coche,game.safe)
+   assert.ok(curva.every(p=>game.safe(p,coche.size[1])))
+   for(const p of curva)assert.ok(b.pavement(...p)<.035,'Bordillo de Baladres en '+p)
+   assert.ok(curva.filter(([x,z])=>x<-232&&z<-1406&&z>-1418).length>6)
+ }
+ const e=net.edges.find(t=>t.r.id===498387451&&dist(t.to.p,[-246.4,-1407.1])<.01)
+ assert.ok(e?.r.one)
+ for(const seed of [.16,.75]){
+   const carril=runningLane(e,e.from,seed)
+   assert.equal(carril,seed<.5?-1.48:1.48)
+   const op=committedExit({e,to:e.to,seed},e.to.links)
+   assert.equal(op.length,1)
+   assert.equal(op[0].e.r.id,866472330)
+   assert.equal(op[0].next.p[1]>e.to.p[1],seed<.5)
+ }
+ const m=b.marks.find(t=>t.signal==='baladres')
+ assert.ok(Math.abs(m.a-m.bars)>.4&&m.leave-m.enter>8.5)
+ aPie([move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far)])
+ assert.equal(b.stops.length,3)
+ assert.equal(b.sites.filter(q=>q.kind==='signal').length,3)
+ for(const luz of b.stops){
+   const {p,a,group}=luz
+   assert.ok(b.marks.some(m=>m.signal===group))
+   const coche={p:move(p,a,-8),a,v:2}
+   for(const t of [5,28]){
+     const verde=phase(group,t)==='green'
+     assert.equal(canCross(group,t),!verde)
+     const d=signalDistance(b.stops,coche,t)
+     if(verde)assert.equal(d,Infinity)
+     else assert.ok(Math.abs(d-5.05)<.01)
+   }
+ }
+ const r=b.runs.get(519116965),tramo=net.edges.find(t=>t.r.via===r&&segment(...r.stop,t.from.p,t.to.p).d<.01)
+ for(const [from,to] of [[tramo.to,tramo.from],[tramo.from,tramo.to]]){
+   const coche={from,to,e:tramo,v:0,p:move(r.stop,yaw(from.p,to.p),-2.95)}
+   assert.equal(signalDistance([],coche,3)<.01,from===tramo.to)
+   assert.equal(signalDistance([],coche,3.8),Infinity)
+ }
+})
+
+test('C7 · Baladres conserva cinco plazas de transferencia libres y un acceso continuo hasta la playa',()=>{
+ const b=v.c7,plazas=b.slots.filter(q=>q.blue)
+ assert.equal(plazas.length,5)
+ for(const q of plazas){
+   assert.equal(q.id,24030906)
+   assert.ok(!q.occupied&&game.walkable(q.p,.6))
+   const r=b.runs.get(q.id)
+   aPie([q.p,r.at(q.s,-4.87)])
+ }
+ assert.ok(b.sites.some(t=>t.kind==='bench'&&t.detail==='azul'))
+ assert.equal(b.sites.filter(t=>t.kind==='planter').length,3)
+ aPie(map.street.villas.paths.find(t=>t.id==='arena-1392.7').p)
+})
+
+test('C7 · las vías peatonales y ciclistas enlazan con C6, sin invadir el cordón de las urbanizaciones',()=>{
+ const b=v.c7
+ for(const id of [390463584,878923041,24883678,71810110,71810137]){
+   const l=b.links.find(q=>q.id===id)
+   assert.ok(!net.edges.some(e=>e.r.id===id))
+   aPie(l.p)
+ }
+ for(const p of siguientes.c7.islands)assert.ok(!game.walkable(p[0].map((x,i)=>(x+p[2][i])/2)))
+ const r=b.runs.get(24031273),p=at(r,-522),original=map.roads.find(u=>u.id===r.id).p
+ assert.ok(Math.abs(segment(...p,...original).d-.84)<.02)
+ assert.ok(game.safe(p,1.02))
+ assert.ok(net.edges.some(e=>e.r.via===r&&segment(...p,e.from.p,e.to.p).d<.01))
+})
+
+test('C7 · los cuatro giros desde Ràdio usan el asfalto del chaflán y dejan libres las aceras',()=>{
+ const b=v.c7
+ assert.equal(b.corners.length,4)
+ for(const {curb,back} of b.corners){
+   assert.ok(curb.length>=10)
+   for(let j=0;j<curb.length;j++)assert.ok(dist(curb[j],back[j])>.54)
+ }
+ const punto=(id,n)=>at(b.runs.get(id),n)
+ for(const [a,x,c,z] of [[24031212,-388,24031178,-1360.14],[519116966,-542,71810130,-541],
+   [519116966,-512,24031273,-486],[24031212,-424,24031274,-434]]){
+   const path=destino(punto(c,z))(punto(a,x))
+   const guia=laneGuide(v.runs,path,v.channels)
+   assert.ok(guia.some((p,i)=>dist(p,path[i])>1))
+   for(const coche of fleet){
+     const curva=bends(guia,coche,game.safe)
+     for(let j=1;j<curva.length;j++){
+       const p=curva[j-1],q=curva[j]
+       for(let d=0;d<dist(p,q);d+=.22){
+         const u=move(p,yaw(p,q),d)
+         assert.ok(game.safe(u,coche.size[1]),'Obstáculo en giro a '+c+' en '+u)
+         assert.ok(b.pavement(...u)<.034,'Bordillo en giro a '+c+' en '+u)
+       }
+     }
+   }
  }
 })

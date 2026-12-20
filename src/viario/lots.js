@@ -10,7 +10,23 @@ export const lotAt=(v,x,z)=>lotsOf(v).find(l=>l.inside(x,z))
 // Nodos de navegación. Cada lote parte la línea almacenada en su borde.
 // Se conservan todos los cortes, una vez, en el orden de la vía.
 export function lotPath(v,r){
- const found=lotsOf(v).map(l=>l.paths.get(r.id)).filter(Boolean)
+ const lots=lotsOf(v)
+ const found=lots.map(l=>l.paths.get(r.id)).filter(Boolean)
+ let path=combine(found,r)
+ for(const lot of lots){
+   const run=lot.runs?.get(r.id)
+   if(!run?.adjusted)continue
+   // Solo se reemplaza el intervalo entre los cortes de este lote.
+   // Los nudos de las calles transversales se mantienen en el trazado.
+   const line=path??r.p
+   const first=line.findIndex(p=>dist(p,run.p[0])<.001)
+   const last=line.findIndex(p=>dist(p,run.p.at(-1))<.001)
+   if(first<0||last<=first)throw Error('Extremos de trazado '+r.id)
+   path=[...line.slice(0,first),...run.p,...line.slice(last+1)]
+ }
+ return path
+}
+function combine(found,r){
  const plain=p=>r.p.every(q=>p.includes(q))
  if(found.length<2)return found[0]
  if(!found.every(plain))return rectified(found)

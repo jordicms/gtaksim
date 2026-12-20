@@ -71,6 +71,10 @@ export function network(map,blocked,roadAt){
     const to=node(j===steps?b:a.map((x,k)=>x+(b[k]-x)*j/steps))
     if(r.coastal||inside(from.p,2)&&inside(to.p,2)){
      const road=lotRoad(viario,r,from.p,to.p)
+     // Los dos extremos de una calle cortada son destinos distintos.
+     // La línea de pintura y la malla siguen hasta el cierre físico.
+     const end=road.via?.blockedNode
+     if(end&&(dist(from.p,end)<.01||dist(to.p,end)<.01)){from=to;continue}
      const e={from,to,r:road,l:l/steps},key=cell(...from.p)
      if(!grid.has(key))grid.set(key,[])
      grid.get(key).push(e);edges.push(e)

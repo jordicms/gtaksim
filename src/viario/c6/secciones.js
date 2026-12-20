@@ -1,3 +1,4 @@
+import {move,yaw} from '../../geo.js'
 import {abreBocas} from '../lote.js'
 import {perfiles as c5} from '../c5/secciones.js'
 import {viaVerde} from '../viaVerde.js'
@@ -45,7 +46,7 @@ export const perfiles=new Map([
  [24030818,[2.8,2.52,4.04,'b1']],
  [329262088,[3.17,2.62,4.5,'b1']],
  [329262090,[3.36,2.39,4.74,'b1']],
- [24883584,[2.77,0,0,'b1-ras']],
+ [24883584,[3.12,0,0,'b1-ras']],
  [24883581,[3.24,0,0,'b1-ras']],
  [1122043821,[3.52,0,0,'b1-ras']],
  [24030819,[3.43,0,0,'b1-ras']],
@@ -150,3 +151,20 @@ export const ensanches=[
  [71810126,-1,-1168,-1210,1.02],
  [71810126,1,-1168,-1210,1.02]
 ]
+
+// El eje de Puig cae hacia el lindero al acercarse a C7. Se sigue el
+// hueco entre las parcelas manteniendo los nudos de ambos extremos.
+export function traza(id,p){
+ if(id!==24883584)return
+ const a=p[0],dir=yaw(a,p[1])
+ return [a,...[[4.8,-.81],[16,-.6],[23,-.33],[39,-.07],[54,.03],
+   [65,.34],[76,.31]].map(([s,d])=>move(a,dir,s,d)),p.at(-1)]
+}
+
+// Corredor de unos tres metros sin acera. Una fila de peatones
+// junto al borde y el eje útil de los vehículos en el lado opuesto.
+export function compartida(r){
+ if(!r)return
+ r.walkSide=1
+ r.guide=r.lane=ida=>ida?-.36:.36
+}
