@@ -621,3 +621,5 @@ body{position:fixed;inset:0}
 #extraProfiles button,#mobileFull,#recoverWalk,#cacheSectors{min-height:44px;flex:auto}
 #extraProfiles [aria-pressed=true]{color:#10212c;background:#89ebd0}
 #soakProgress{position:fixed;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top));z-index:91;background:#ffda64;color:#10212c;font-size:12px;min-height:44px}
+#mobileReport summary,#showMobileLog{min-height:44px;padding:12px 4px;cursor:pointer}
+#showMobileLog{width:100%}

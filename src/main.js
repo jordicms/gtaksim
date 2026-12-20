@@ -1,4 +1,3 @@
-import {endurance} from './mobileSoak.js'
 import {qualityController,stages} from './mobileQuality.js'
 import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
@@ -42,7 +41,6 @@ const events=[
  ['Amanecer en el Voramar','Domingo · 06:55 · Junto al hotel',2,9055]
 ]
 const recordsKey='brisa-1'
-import {diagnostics,comparison} from './mobileDiagnostics.js'
 const diagnosticParams=new URLSearchParams(location.search)
 let lost=false,ready=false,resizeTimer,restorePending=false
 const clock=frameLoop(loop)
@@ -50,8 +48,8 @@ const compare=diagnosticParams.get('ensayo')==='comparar'
 const soak=diagnosticParams.get('ensayo')
 const testing=['breve','30','60'].includes(soak)
 let run
-const diagnostic=testing||compare||diagnosticParams.has('diagnostico')?diagnostics($('view')):null
-const compareFrame=compare?comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
+const diagnostic=window.brisaTools?.diagnostics($('view'))
+const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
 const coarse=testing||compare||matchMedia('(pointer:coarse)').matches
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 const controller=qualityController(coarse)
@@ -446,6 +444,13 @@ function controls(){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
+ $('showMobileLog').onclick=()=>{
+   if(diagnostic)return diagnostic.open()
+   const url=new URL(location.href)
+   url.searchParams.set('diagnostico','1')
+   location.assign(url)
+ }
+ $('showMobileLog').textContent=diagnostic?'Consultar diagnóstico':'Activar diagnóstico · reinicia el juego'
  $('toDevice').onclick=()=>openTrafficTest(high)
  $('quality').onclick=()=>{high=!high;setPolicy('manual')}
  $('autoProfile').onclick=()=>setPolicy(policy==='auto'?'manual':'auto')
@@ -909,11 +914,11 @@ async function boot(){
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
- if(testing&&view){
+ if(testing&&view&&diagnostic){
    const url=new URL(location.href)
    url.searchParams.delete('ensayo');url.searchParams.set('diagnostico','1')
    try{history.replaceState(null,'',url)}catch{}
-   run=endurance({minutes:Number(soak)||0,s,view,diag:diagnostic,profile:profileName,
+   run=window.brisaTools.endurance({minutes:Number(soak)||0,s,view,diag:diagnostic,profile:profileName,
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
  ready=true

@@ -33,7 +33,17 @@ export function diagnostics(canvas){
  const badge=document.createElement('button'),panel=document.createElement('dialog')
  badge.id='mobileMeter';badge.textContent='Diagnóstico'
  panel.id='mobileReport'
- panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre>'
+ panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><pre></pre>'
+ for(const [label,ensayo] of [['Breve','breve'],['33 min','30'],['63 min','60']]){
+   const button=document.createElement('button')
+   button.textContent=label
+   button.onclick=()=>{
+     const url=new URL(location.href)
+     url.search='';url.searchParams.set('ensayo',ensayo)
+     event('test-navigation',ensayo,true);location.assign(url)
+   }
+   panel.querySelector('details').append(button)
+ }
  document.body.append(badge,panel)
  const report=()=>({session,previous,storage})
  const [close,save,share]=panel.querySelectorAll('button')
