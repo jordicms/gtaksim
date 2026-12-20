@@ -1,0 +1,19 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+24030582,"Carrer del Conde Bau",sí,181,3.35,4.4,0.90–3.27,1.53–3.46,b1,C4,"izq 19–77 m · 1.93 m · sin pintar; der 19–79 m · 1.93 m · sin pintar; izq 82–101 m · 1.93 m · sin pintar; der 82–101 m · 1.93 m · sin pintar; izq 125–138 m · 1.93 m · sin pintar; der 123–156 m · 1.93 m · sin pintar",3,2,0,30,21
+24030683,"Carrer del Mas Vell",sí,178,3.42,4.4,0,1.90–3.94,b1,—,"izq 4–23 m · 4.98 m · oblicuo; izq 23–31 m · 4.98 m · sin plazas; izq 31–51 m · 4.98 m · oblicuo; izq 69–94 m · 4.98 m · oblicuo; izq 99–113 m · 4.98 m · oblicuo; izq 125–139 m · 4.98 m · oblicuo; izq 142–166 m · 2.08 m · sin pintar; der 6–23 m · 2.04 m · sin pintar; der 23–31 m · 2.04 m · sin plazas; der 31–57 m · 2.04 m · sin pintar; der 66–113 m · 2.04 m · sin pintar; der 137–160 m · 2.04 m · sin pintar",1,2,0,49,23
+329262084,"Carrer del Mas de Sirera",sí,100,3.29,4.4,1.38,1.73,b1-ras,—,"",0,4,0,0,0
+329262086,"Carrer del Mas de Sirera",no,162,4.35,4.4,0,0,b1-ras,—,"izq 1–25 m · 1.96 m · sin pintar; izq 34–52 m · 4.98 m · oblicuo; izq 64–109 m · 4.98 m · oblicuo; der 35–73 m · 4.98 m · oblicuo; der 86–119 m · 2 m · sin pintar",0,4,0,25,14
+343272066,"Gran Avinguda Jaume I",no,30,6.6,6.6,4.60,2.00–4.20,b1-eje,C4,"der 4–21 m · 2.2 m",0,2,1,2,0
+600436503,"Carrer del Bisbe Serra",sí,78,3.04,4.4,1.26–3.24,1.07–3.43,b1-ras,—,"der 0–5 m · 4.98 m · sin plazas; der 5–14 m · 4.98 m · oblicuo; izq 3–25 m · 1.98 m; izq 29–61 m · 1.98 m",1,2,0,8,1
+625615133,"Avinguda de Barcelona",no,163,6.6,6.6,2.02–3.20,2.94,b1-eje,—,"",2,4,0,0,0
+694118969,"Carrer del Bisbe Serra",no,41,4.3,4.4,1.61,1.61,b1-ras,—,"",0,2,0,0,0
+751103980,"Benicàssim",sí,19,6.62,4.4,0,0,b1,—,"",0,4,0,0,0
+751103981,"Benicàssim",sí,12,6.62,4.4,0,0,b1,—,"",0,4,0,0,0
+751103985,"Benicàssim",sí,44,6.62,4.4,0,0,b1,—,"",0,2,0,0,0
+751103986,"Gran Avinguda Jaume I",sí,15,3.94,4.4,0,2.90,b1,—,"",0,4,0,0,0
+751103987,"Avinguda de Barcelona",sí,21,4.02,4.4,0,3.49,b1,—,"",0,4,0,0,0
+751103988,"Avinguda de Barcelona",sí,23,4.07,4.4,0,3.68,b1,—,"",0,4,0,0,0
+751103989,"Benicàssim",sí,22,6.62,4.4,0,0,b1,—,"",0,4,0,0,0
+751103990,"Gran Avinguda Jaume I",sí,19,3.9,4.4,0,3.75,b1,—,"",0,4,1,0,0
+751103991,"Benicàssim",sí,35,6.62,4.4,0,0,b1,—,"",0,2,0,0,0
+866472329,"Gran Avinguda Jaume I",no,89,6.6,6.6,2.43–4.60,2.02–4.20,b1-eje,—,"izq 14–34 m · 2.17 m; der 13–34 m · 2.18 m; izq 46–53 m · 2.17 m; der 46–58 m · 2.18 m; der 61–80 m · 2.16 m · bus",2,6,0,7,4

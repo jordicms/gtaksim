@@ -1,1 +1,10 @@
-{}
+{
+  "C5": {
+    "-5,-6": "parcial",
+    "-4,-6": "parcial",
+    "-3,-6": "parcial",
+    "-2,-6": "parcial",
+    "-1,-6": "sección",
+    "0,-6": "sin calzada"
+  }
+}
