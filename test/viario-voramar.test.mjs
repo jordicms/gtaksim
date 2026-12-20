@@ -143,6 +143,21 @@ test('C6 · paso alternativo por Juan Carlos I y Vila-roig sin anular el doble s
  }
 })
 
+test('C6–C7 · el paseo longitudinal de Vila-roig queda fuera de las tres calzadas',()=>{
+ const trinchera=[-658.9,-1246.2],eje=yaw(trinchera,[-716.2,-1283.5])
+ const aceras=new Set()
+ for(const b of [v.c6,v.c7]){
+   for(const p of b.walks.flat()){
+     const q=segment(...p,trinchera,[-716.2,-1283.5])
+     if(q.d>8||dist(p,trinchera)<9||dist(p,[-716.2,-1283.5])<15)continue
+     const d=(p[0]-trinchera[0])*Math.cos(eje)+(p[1]-trinchera[1])*Math.sin(eje)
+     assert.ok(Math.abs(d)>4.65,'Peatón sobre calzada en '+p)
+     aceras.add(Math.sign(d))
+   }
+ }
+ assert.equal(aceras.size,2)
+})
+
 test('C7 · Estellés está cortada a pie y en coche, también en la rejilla y en los extremos del muro',()=>{
  const b=v.c7,r=b.runs.get(24031178),centro=[-506.6,-1352.6],a=yaw(centro,[-498.4,-1380.9])
  for(let d=-3.96;d<4.42;d+=.13)assert.ok(!game.walkable(move(centro,a,0,d)))

@@ -238,7 +238,7 @@ export function laneGuide(runs,path,channels=[]){
 export function pedestrianLines(runs,torreon,blocked,closures){
  const lines=[]
  for(const r of runs.values())for(const k of [-1,1]){
-   if(r.walkSide&&k!==r.walkSide)continue
+   if(r.walkSide!=null&&k!==r.walkSide)continue
    if(r.kind==='lot'||r.kind==='aisle'&&k<0||r.kind==='peris'&&k<0||r.id===223025593||r.kind==='head'&&k<0)continue
    let strip=[]
    function finish(){

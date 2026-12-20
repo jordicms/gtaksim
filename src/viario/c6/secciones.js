@@ -168,3 +168,15 @@ export function compartida(r){
  r.walkSide=1
  r.guide=r.lane=ida=>ida?-.36:.36
 }
+
+// V5–V7 de C7. Al pretil central de Vila-roig dan las calzadas,
+// no los andenes. El peatón longitudinal usa las aceras exteriores.
+// El cruce de la vía central queda a cargo del paso de la Vía Verde.
+export function pretiles(runs){
+ for(const id of [71810126,1231576550,1553629396,1231576551]){
+   const r=runs.get(id)
+   if(r)r.walkSide=1
+ }
+ const centro=runs.get(443035435)
+ if(centro)centro.walkSide=0
+}

@@ -1,4 +1,4 @@
-import {compartida} from '../c6/secciones.js'
+import {compartida,pretiles} from '../c6/secciones.js'
 import {move,yaw,clamp} from '../../geo.js'
 import {sendas,pisoSenda} from '../viaVerde.js'
 import {muro} from './cierres.js'
@@ -13,6 +13,7 @@ const gris={color:'#c3bdb3'}
 const lados=(s,r)=>clamp(s/9,0,1)*clamp((r.length-s)/4.3,0,1)
 export function configura(plan){
  const {runs,footpaths}=plan
+ pretiles(runs)
  for(const id of [24883584,356914243])compartida(runs.get(id))
  for(const r of runs.values()){
    if(![24883584,24883526,24883527,24883597,356914243].includes(r.id))r.lit=true

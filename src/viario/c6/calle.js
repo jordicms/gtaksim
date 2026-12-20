@@ -5,7 +5,7 @@ import {roadArrow,roadStop,roadCycle} from '../markings.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {dibujaSendas,sendas,pisoSenda} from '../viaVerde.js'
 import {edge,opening,rise} from '../curbs.js'
-import {glorietas,compartida} from './secciones.js'
+import {glorietas,compartida,pretiles} from './secciones.js'
 import {medianas} from './medianas.js'
 
 const subida=866472331,bajada=751103977,alto=839714414,tirado=772875471
@@ -18,6 +18,7 @@ const blanco='#fdfbef',amarillo='#efbb34'
 const corta=(p,d)=>move(p[0],yaw(...p),d)
 export function configura(plan){
  const {runs,footpaths}=plan
+ pretiles(runs)
  compartida(runs.get(24883584))
  for(const r of runs.values()){
    if(![24883584,24883581,1122043821,24030819,329262092,24883526,222650001].includes(r.id))r.lit=true
