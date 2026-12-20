@@ -21,5 +21,12 @@
     "-2,-8": "sección",
     "-1,-8": "sección",
     "0,-8": "sin calzada"
+  },
+  "C8": {
+    "-4,-9": "sin calzada",
+    "-3,-9": "sección",
+    "-2,-9": "sección",
+    "-1,-9": "sección",
+    "0,-9": "sin calzada"
   }
 }

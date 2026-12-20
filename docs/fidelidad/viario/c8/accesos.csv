@@ -1,0 +1,16 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",2637,derecha,-468.52,-1511.18,-465.44,-1518.19,1.24,no,5.33,0.111
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3145,derecha,-414.26,-1506.33,-414.07,-1507.82,2.80,sí,4.20,0.022
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3166,derecha,-409.08,-1505.57,-408.89,-1507.07,2.80,sí,4.11,0.022
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3164,derecha,-396.34,-1503.73,-396.15,-1505.21,2.80,sí,3.91,0.022
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3163,derecha,-392.80,-1503.21,-392.60,-1504.69,1.28,no,3.86,0.111
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3161,derecha,-384.78,-1502.04,-384.58,-1503.53,1.28,no,3.75,0.111
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3160,derecha,-381.91,-1501.62,-381.71,-1503.11,1.28,no,3.71,0.111
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3156,derecha,-373.95,-1500.46,-373.72,-1501.93,1.28,no,3.61,0.111
+"-3,-9",71810113,"Carrer de Manuel Sanchis Guarner",3154,derecha,-366.05,-1499.29,-365.84,-1500.73,2.80,sí,3.53,0.022
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",2440,izquierda,-338.47,-1507.96,-338.64,-1506.31,1.24,no,3.28,0.111
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",2465,derecha,-339.72,-1495.29,-339.57,-1496.74,1.24,no,3.29,0.111
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",2466,derecha,-331.47,-1494.12,-331.37,-1495.50,1.24,no,3.22,0.111
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",3171,izquierda,-287.69,-1500.09,-287.84,-1498.21,1.28,no,2.82,0.111
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",3188,derecha,-280.83,-1486.65,-280.54,-1488.08,2.80,sí,2.76,0.022
+"-2,-9",71810113,"Carrer de Manuel Sanchis Guarner",2467,derecha,-259.16,-1483.36,-258.90,-1484.89,1.24,no,2.57,0.111
