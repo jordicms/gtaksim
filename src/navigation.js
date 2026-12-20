@@ -72,7 +72,7 @@ function trace(p,start,goal,tree,closures,verify=false){
    if(!verify&&hit(e,t,n===e.from?0:1))return Infinity
    return dist(n.p,start.p)+(cost.get(n)??Infinity)
  }
- let node=!e.r.one&&score(e.from)<score(e.to)?e.from:e.gpsTo??e.to
+ let node=!e.r.one&&score(e.from)<score(e.gpsTo??e.to)?e.from:e.gpsTo??e.to
  if(score(node)===Infinity)return
  if(verify){
    const wreck=hit(e,t,node===e.from?0:1)

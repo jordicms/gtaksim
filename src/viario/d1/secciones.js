@@ -1,0 +1,122 @@
+import {abreBocas} from '../lote.js'
+import {perfiles as b1} from '../b1/secciones.js'
+import {peral,galileo,desert,puente,descenso,via,bodolz,jutge,gual,
+ castello,camp,carles,puerto,querol,estadi,lateral} from './trazas.js'
+
+export const limites=[[-1620,-900,360,720]]
+export const enD1=(x,z)=>x>=-1620&&x< -900&&z>=360&&z<720
+// Firme entre bordes, trasdós izquierdo y derecho desde el eje. En el
+// enlace cuentan los arcenes. Las distancias de circulación son menores.
+const rural=w=>[w,0,0,'b1']
+export const perfiles=new Map([
+ // Ramal de la Comba, carretera del Desert y el camino de festivales.
+ [1150499669,rural(4.02)],[33181252,rural(4.19)],[24277288,[6.04,0,0,'b1-arcen']],
+ [24277651,rural(9.38)],[via,rural(10.16)],[descenso,rural(9.17)],[desert,rural(6.51)],
+ [586081318,rural(6.63)],[1553629398,b1.get(1553629398)],
+ [133524490,rural(5.56)],[133524481,rural(5.34)],[23972585,rural(4.41)],
+ [23972584,rural(3.24)],[133524476,[2.85,0,0,'b1-hormigon']],
+ // Naves. La banda de furgonetas de Isaac Peral cambia a cordón.
+ [peral,[4.4,0,8.48,'b1']],[586081322,[3.69,5.83,6.21,'b1']],
+ [586081323,[5.87,4.23,4.17,'b1']],[galileo,[3.23,2.91,1.86,'b1']],
+ [170245643,[6.48,5.09,9.23,'b1']],[170245642,rural(7.23)],
+ [23918629,rural(7.34)],[24811688,rural(5.12)],
+ // Carretera de Barcelona, carril de salida sur y cuña de aceleración norte.
+ [469217223,rural(10.26)],[1536899607,rural(10.19)],[170245645,rural(10.34)],
+ [170245646,rural(10.32)],[214434078,rural(14.98)],[puente,rural(15.06)],
+ [170245647,rural(11.04)],[170245651,rural(4.38)],[1536899606,rural(5.86)],
+ [23912687,rural(5.06)],[23912688,rural(5.33)],[23912713,rural(5.52)],
+ [23912721,rural(5.4)],[170245649,rural(4.57)],[1536899609,rural(4.41)],
+ [1536899608,rural(4.14)],[23970731,rural(3.58)],[263078643,rural(6.56)],
+ [263078645,rural(4.04)],
+ // Cruce de la Cierva y paso inferior. Tres carriles en el vano.
+ [23918627,rural(4.38)],[23918628,rural(3.94)],[23970732,rural(3.32)],
+ [373006095,rural(3.75)],[373006096,rural(3.37)],[373006097,rural(3.53)],
+ [373006098,rural(3.72)],[373006099,rural(3.27)],[373015195,rural(3.79)],
+ [24020194,rural(6.92)],[24020195,rural(4.12)],[202962503,rural(3.78)],
+ [24020227,rural(4.49)],
+ // Glorieta ovoide y acceso meridional de Castelló.
+ [23905673,rural(6.62)],[1499723838,rural(6.62)],[664892715,rural(6.62)],
+ [664892736,rural(6.62)],[664892716,rural(6.62)],[1499723752,rural(6.62)],
+ [24020226,rural(4.25)],[470381889,[3.83,0,5.44,'b1']],
+ [202962520,[4.42,0,5.11,'b1']],[586081127,[3.91,3.91,4.23,'b1']],
+ [586083763,[6.94,5.42,5.62,'b1']],[1551509163,rural(3.54)],[1551509164,rural(3.38)],
+ [1003749712,rural(5.6)],[202962513,[4.62,0,4.83,'b1']],
+ [24020177,[4.38,0,5.37,'b1']],[586081107,[4.35,0,4.81,'b1']],
+ // Acceso al puente de Farja, la plaza y los dos lados de Jutge Manuel Gual.
+ [173660884,[7.02,6.21,5.43,'b1']],[173660883,[7.02,6.21,5.43,'b1']],
+ [castello,[6.68,7.49,6.88,'b1']],[705754432,[6.6,8.48,8.63,'b1']],
+ [camp,[3.62,6.16,7.26,'b1']],[jutge,[3.54,7.42,2.61,'b1']],[gual,[3.41,2.56,7.42,'b1']],
+ [bodolz,[3.12,6.66,3.51,'b1']],[34379223,[3.31,3.53,6.21,'b1']],
+ [24020083,[3.58,7.05,6.45,'b1']],[carles,[3.38,6.78,3.53,'b1']],
+ [puerto,[4.11,9.3,9.52,'b1']],[24020081,[3.54,3.56,6.06,'b1']],
+ [563917378,[3.92,4.67,4.51,'b1']],[40850412,[3.43,7.52,6.57,'b1']],
+ // Acceso del polideportivo y lateral del barranco.
+ [estadi,[3.49,4.72,7.85,'b1']],[querol,[3.57,6.9,5.84,'b1']],
+ [lateral,[3.41,3.74,7.61,'b1']],[173660887,[5.84,4.07,0,'b1']],
+ [173660888,rural(3.98)]
+])
+// Querol se desvía unos metros al este del límite y vuelve a entrar
+// en D1 sin perder continuidad. La curva pertenece a una única ficha.
+export const completas=new Set([querol])
+export const acceso=new Set([23972584,23972585,133524476,133524481,133524490,
+ 24811688,galileo,173660888,1003749712,1551509163,1551509164])
+export const guiadas=new Set(perfiles.keys())
+export const sustituidas=new Set([23920895,24806487,192284281,577528251,577528252,577528253,
+ 577528254,577528255,577528256,577528257,577528258,677430461,1008964541])
+export const pasos=[
+ [33181252,604.35],[23918629,538.4],
+ [24020081,-1170.8],[puerto,433.04],[carles,-1164],[carles,-1099.7],
+ [bodolz,368.3],[34379223,441.5],[24020083,-1084.7],[24020083,-1042],
+ [jutge,-1077],[jutge,-1035.2],[gual,-1075.4],[gual,-1034.9],
+ [705754432,395.4],[castello,423.9],[castello,448.7],[castello,465.5],
+ [camp,-1005],[camp,-962.7],[camp,-910.5],[40850412,-1012.7],[40850412,-912.2],
+ [estadi,-1009],[estadi,-953.4],[querol,493.2]
+]
+const fila=(id,k,a,b,w=1.94)=>[id,k,a,b,w,'unpainted']
+export const aparcamiento=[
+ // navesPlan y gualPlan ya materializan estas plazas y sus ocupantes.
+ [peral,-1,-1227.88,-1374.71,5.14,'existing'],
+ fila(peral,1,-1233.79,-1299.31,2.52),fila(peral,1,-1306,-1315.5,2.59),
+ fila(peral,1,-1334.43,-1343.5,2.58),fila(peral,1,-1352.47,-1376.11,2.49),
+ fila(586081322,1,443.65,423.87,2.07),
+ fila(586081322,1,420.02,398.3,2.07),[170245643,1,426.33,360.05,3.06,'existing'],
+ // Frente de la bodega, Antonio Puerto y Bodolz.
+ [puerto,-1,428.1,367.38,5.17,'angle'],[puerto,1,421.43,379.46,4.75,'across'],
+ [puerto,1,378.7,366.1,2.34,'bus'],fila(bodolz,-1,371.06,393.18,2.09),
+ fila(34379223,1,451.34,444.42),fila(24020083,1,-1044.75,-1081.97),
+ [jutge,-1,-1073,-1038.35,2.66,'existing'],[gual,1,-1072.47,-1038.63,2.66,'existing'],
+ // La plaza ya aporta coches y el refugio de bus.
+ [705754432,-1,360.5,374.02,2.6,'bus'],[705754432,-1,374.89,389.91,2.69,'existing'],
+ [705754432,1,360.5,391.64,2.75,'existing'],fila(castello,-1,427.62,445.23),
+ fila(castello,1,429.39,445.32),
+ [camp,-1,-1001.57,-978.95,2.11],[camp,-1,-959.29,-916.34,1.98],
+ [camp,1,-999.37,-974.04,2.11],[camp,1,-958.18,-914.15,2.12],
+ fila(40850412,1,-915.88,-951.19,1.98),fila(40850412,1,-955.4,-986.7,2.06),
+ fila(40850412,1,-989,-1008.16,2.06),
+ fila(estadi,1,-1005.47,-959.71,2.04),fila(estadi,1,-950.6,-914.74,2.09),
+ [querol,-1,498,589.7,4.88,'angle'],[lateral,1,557.5,514.39,2.03],
+ fila(lateral,1,592,562.8,2.07),
+ [202962513,1,510.91,535.96,2.14,'existing'],
+ [586083763,-1,710.21,674.92,2.07,'existing']
+]
+export const aceras=[
+ [586081322,-1,(r,s)=>s<13?6.25:3.26],
+ [galileo,-1,(r,s)=>s<29.41?5.1:s<40?3.07:2.83],
+ [carles,-1,(r,s)=>s<17?5.86:s<43?6.81:5.54],
+ [carles,1,(r,s)=>s<27?2.54:s<47?2.84:3.58],
+ [querol,-1,(r,s)=>s<127.3?7.04:2.86],
+ [querol,1,(r,s)=>s<48.8?4.41:s<120?4.57:6.12]
+]
+const abre=abreBocas(perfiles,enD1)
+export function bocas(runs,map,borde,fondo){
+ // Pasan una detrás de otra la rama de batería y la del cordón.
+ const q=runs.get(querol)
+ q.bays.push({k:1,lo:157.43,hi:193.12,width:2.01,type:'parallel'})
+ abre(runs,map,borde,fondo)
+ // Prolongación del chaflán hasta la prolongación de la tangente.
+ for(const [id,k,lo,hi] of [[586081322,0,48.77,57.52],[170245643,-1,50.89,60.89],
+   [24020177,0,0,7.51],[586081107,0,5.11,14.47]]){
+   const r=runs.get(id)
+   r.openings.push({k,lo,hi:Math.min(r.length,hi)})
+ }
+}

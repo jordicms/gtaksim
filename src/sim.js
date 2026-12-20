@@ -2,6 +2,7 @@ import {axis,walking} from './motion.js'
 import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
+import {niveles} from './viario/d1/niveles.js'
 import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
 import {tideSections} from './strand.js'
@@ -152,7 +153,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const {lights,obstacles,sites}=street?{lights:[],obstacles:street.obstacles,sites:[]}:paseo(map)
  if(!street&&inland)obstacles.push(...inland.obstacles)
  let rng=random(115)
- const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...privatePools(map).obstacles,...partyWalls(map).obstacles,...lotPlan(map).obstacles,...painterGates(map).obstacles,...privateGround(map),...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
+ const terrenoPrivado=privateGround(map)
+ const buildings=buildingIndex([...obstacles.filter(o=>!o.parked),...privatePools(map).obstacles,...partyWalls(map).obstacles,...lotPlan(map).obstacles,...painterGates(map).obstacles,...(viario?.d1?.volumes?.(terrenoPrivado)??terrenoPrivado),...(map.airfield?.obstacles||[]),...stalls,...tables(map,map.storefronts??premises),{p:rect(.2,8,12.5,13)}])
  const bayDoor=inland?.rail?garageDoor():null
  const solid=(x,z,r=1.2)=>buildings(x,z,r)||!!bayDoor&&!bayDoor.clear(x,z,r)
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
@@ -199,6 +201,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // actual step prevents a trip, rescue or restart carrying the flag.
  const pass=inland?.pass
  bridge=s.bridge=withDrives(s,bridgeLevels(s,pass,inland?.height),lotPlan(map),pass?.roadHeight)
+ if(viario?.d1)bridge=s.bridge=niveles(s,bridge,inland.height)
  let lowerStep
  Object.defineProperty(s,'underpass',{get:()=>!!s.foot&&s.foot===lowerStep})
  s.physics=freePhysics(s,pass?.roadHeight||inland?.height,notify)
@@ -287,6 +290,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   s.guide=guide||null;s.route=goal?guide(player()):[]
  }
  function resetCrossing(w){
+  w.crossing=false
   w.dir=w.initialDir
   const {mark,dir}=w
   const start=mark.coast?(dir>0?-(mark.from??4.95):mark.far):-6.19*dir
@@ -617,7 +621,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   // Resolve the rolling component of gravity in the direction of travel.
   // Limit it at kerbs and keep a stopped car held on steep roads.
-  const grade=pass?.lift(...p)>0?(bridge?.heightFor(s)||pass.roadHeight):p[0]< -1800?inland?.height:null
+  const grade=pass?.lift(...p)>0?(bridge?.heightFor(s)||pass.roadHeight):bridge?.grade?.(p)??(p[0]< -1800?inland?.height:null)
   const rise=!s.lab&&grade?
     clamp((grade(...move(p,s.angle,1.5))-grade(...move(p,s.angle,-1.5)))/3,-.2,.2):0
   const gravity=rise*9.81
@@ -727,7 +731,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   if(s.crossers.length){
     for(const w of s.crossers){
-      if(dist(p,w.p)>145||react(w,s,dt,safe))continue
+      // Si el radio de actividad corta una cebra, terminar el cruce
+      // en marcha. Congelarlo dentro del carril deja retenida la cola
+      // incluso al otro lado de la calle. No iniciar otro desde lejos.
+      if(dist(p,w.p)>145&&!(w.mark.viario&&(w.crossing||w.reaction)))continue
+      if(react(w,s,dt,safe))continue
       if(w.until>s.t){w.v=0;continue}
       const {mark,axis,dir}=w,dx=w.p[0]-mark.p[0],dz=w.p[1]-mark.z
       const d=dx*cos(axis)+dz*sin(axis),error=dz*cos(axis)-dx*sin(axis)
@@ -737,9 +745,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
          dist(q,s.car)<2.78||s.traffic.some(v=>dist(q,v.p)<2.85||entering&&dist(w.mark.p,v.p)<7.3)){
         w.v=0;continue
       }
-      w.v=1.35;w.travelled+=dt*w.v;w.p=q
+      w.crossing=true;w.v=1.35;w.travelled+=dt*w.v;w.p=q
       if(dir*d>(mark.coast?(dir>0?mark.far:mark.from??4.95):6.26)){
-        w.v=0;w.dir*=-1;w.a=axis+w.dir*PI/2;w.until=s.t+18+w.seed*22
+        w.crossing=false;w.v=0;w.dir*=-1;w.a=axis+w.dir*PI/2;w.until=s.t+18+w.seed*22
       }
     }
   }

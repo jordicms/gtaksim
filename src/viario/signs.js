@@ -5,7 +5,8 @@ import {phase} from './traffic.js'
 
 const faces=['cross','stop','access','closed','bus','parking','slow','end','round','left','centre','triangle','noLeft','straight','priority']
 const white='#fffdf1',red='#c72327',blue='#14569a'
-const small=['limit30','limit50','noParking','noPassing']
+const small=['limit30','limit50','noParking','noPassing','limit80']
+const iconSize=256/small.length
 function drawSigns(c){
  function disk(r,ink){
    c.fillStyle=ink;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill()
@@ -25,8 +26,8 @@ function drawSigns(c){
    const rev=i-faces.length
    // Dorsos, límites y peligro ciclista en la última celda.
    if(rev>=6){
-     c.translate(800+64*(rev-6),928)
-     c.scale(.25,.25)
+     c.translate(768+iconSize*(rev-5.5),928)
+     c.scale(iconSize/256,iconSize/256)
    }else if(rev>=4){
      c.translate(rev===4?832:960,832)
      c.scale(.5,.5)
@@ -150,9 +151,9 @@ export function signFaces(scene){
    const back=flipped||icon>=0?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
      const compact=icon>=0&&k===1
-     const u=compact?.75+icon/16:bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
-     const v=compact?.125:bike?.25:k===1?1-Math.floor(id/4)/4:.0625
-     const span=compact?.0625:bike?.125:k===1?.25:.0625
+     const u=compact?.75+icon*iconSize/1024:bike?(k===1?.75:.875):k===1?id%4/4:.75+back/16
+     const v=compact?(96+iconSize/2)/1024:bike?.25:k===1?1-Math.floor(id/4)/4:.0625
+     const span=compact?iconSize/1024:bike?.125:k===1?.25:.0625
      function point(side,height){
        const [x,z]=move(p,a,-.072+.012*-k,side*k*w/2)
        return [x,y+height*h/2,z]

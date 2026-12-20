@@ -1,3 +1,4 @@
+import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
@@ -175,13 +176,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
     // Bisect shared edges by their midpoint, including at a sector boundary.
     const corridor=height.corridor
-    if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)){
+    if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)){
       const center=pt(u,v)
       const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
       for(let j=0;j<4;j++){
         const a=corners[j],c=corners[(j+1)%4]
         const mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2
-        if(corridor&&corridor.distance(mx,mz)<11||cercaTalud(mx,mz,3.3)||cercaPretil(mx,mz,3.3)){
+        if(corridor&&corridor.distance(mx,mz)<11||cercaTalud(mx,mz,3.3)||cercaPretil(mx,mz,3.3)||cercaDesnivel(mx,mz,3.3)){
           const mid=pt(mx,mz)
           ground.tri(center,pt(...a),mid,color)
           ground.tri(center,mid,pt(...c),color)

@@ -102,8 +102,9 @@ export function buildWorld(scene,map,height,props,options={}){
   const block=(...args)=>add(box,...args)
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
   const dome=sky(scene,rng,map.grid,soil),frond=leaf()
-  const obstacles=[...map.buildings,...stalls,{p:rect(.2,8,12.5,13)}]
   const {town,pass,viario}=map.street||map.inland||{}
+  const volumenes=viario?.d1?.volumes??(lista=>lista)
+  const obstacles=[...volumenes(map.buildings),...stalls,{p:rect(.2,8,12.5,13)}]
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
@@ -341,7 +342,8 @@ export function buildWorld(scene,map,height,props,options={}){
     }
   }
   const mapIndex=buildingIndex(obstacles)
-  const {fronts,buildings:volumes,labels,surveyed}=cityBlocks(map,mapIndex)
+  const {fronts,buildings:originales,labels,surveyed}=cityBlocks(map,mapIndex)
+  const volumes=volumenes(originales)
   // Survey coordinates only apply to the original cadastral polygons.
   for(let i=0;i<map.buildings.length;i++)if(volumes[i]!==map.buildings[i])delete volumes[i].roofRecord
   if(town)footwayEdges(surveyed,paving,strip)

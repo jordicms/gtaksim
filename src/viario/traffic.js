@@ -48,13 +48,13 @@ export function laneAvailable(e,from,traffic){
  return !traffic.some(v=>v.e?.narrow?.ids===lane.ids&&forward(v.e,v.from)!==direction)
 }
 
-// Giro obligatorio desde una entrada de sentido único. Para el árbol
+// Giro obligatorio desde una entrada en sentido de avance. Para el árbol
 // inverso del GPS, llegar a esta boca por el ramal solo permite avanzar
 // por el tramo autorizado hasta la primera salida pública. El tráfico
 // y las colisiones conservan los mismos nodos físicos y los mismos ejes.
 // Los estados de paso comparten la posición, nunca se añaden al mapa.
 function mandatoryTurn(node,id,exit){
- const arrival=node.incoming.find(l=>l.e.r.id===id&&l.e.r.one&&l.e.to===node)
+ const arrival=node.incoming.find(l=>l.e.r.id===id&&l.e.to===node)
  if(!arrival)return
  const path=[]
  let from=node,previous=arrival.next

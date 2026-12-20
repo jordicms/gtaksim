@@ -125,11 +125,13 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
    plan.stops=f.stops
  }
  // Isletas no circulares. El mismo contorno que se eleva en el dibujo.
- for(const p of lote.islands||[])obstacles.push({p,lote:nombre})
+ const islas=typeof lote.islands==='function'?lote.islands(plan):lote.islands??[]
+ for(const p of islas)obstacles.push({p,lote:nombre})
  if(lote.pedestrians){
    // La fila de aparcamiento y los alcorques se conocen tras park().
    const cerca=o=>o.p.some(q=>plan.inside(...q))
-   const solid=buildingIndex([...map.buildings.filter(cerca),...obstacles.filter(cerca)])
+   const fincas=plan.volumes?.(map.buildings)??map.buildings
+   const solid=buildingIndex([...fincas.filter(cerca),...obstacles.filter(cerca)])
    plan.walks=pedestrianLines(plan.runs,null,solid)
  }
  return plan

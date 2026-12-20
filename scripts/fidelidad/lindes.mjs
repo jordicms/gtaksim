@@ -63,7 +63,7 @@ print(json.dumps([sample(*p) for p in json.load(sys.stdin)]))
 `,tif],{input:JSON.stringify(xy)}))
  const levels=['via,m,x0,z0,x1,z1,terreno_juego_0,terreno_juego_1,mdt05_0,mdt05_1,pendiente_juego_pct,pendiente_mdt05_pct,mediana_diferencia_m,distancia_mediana_parcela_izq,distancia_mediana_parcela_der']
  for(const {r,start,points,left,right} of samples){
-   const z=points.map(p=>height(...p)),ref=dem.slice(start,start+points.length)
+   const z=points.map(p=>(r.deck??height)(...p)),ref=dem.slice(start,start+points.length)
    const slope=h=>100*(h.at(-1)-h[0])/r.length
    levels.push([r.id,...[r.length,...points[0],...points.at(-1),z[0],z.at(-1),ref[0],ref.at(-1),
      slope(z),slope(ref),median(z.map((v,j)=>v-ref[j])),left,right].map(f)].join(','))

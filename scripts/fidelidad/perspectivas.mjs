@@ -28,9 +28,11 @@ const instrument=()=>script({...options,plugins:[{name:'diagnostico',setup(b){
     contents=`import {jump} from '../../trips.js'
     const list=${JSON.stringify(cameras)}
     export function gotoScene(s,id){
-      const [,,x,z,look,lift=-1.24,time=943]=list.find(t=>t[0]===id)
+      // Si cambia la altura de un tablero, usar la misma cota de ojo
+      // en las dos versiones para evitar fotografiar el interior del puente.
+      const [,,x,z,look,lift=-1.24,time=943,eye]=list.find(t=>t[0]===id)
       s.resetTrafficClock()
-      window.fixedEye=${JSON.stringify(eyes)}[id]
+      window.fixedEye=${JSON.stringify(eyes)}[id]??eye
       jump(s,{point:[-990,0],walk:[x,z],look,time})
       return {mode:3,lift}
     }`

@@ -26,6 +26,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    for(let j=0;j<n;j++)layer.tri(ground(p,y),at(j),at(j+1),color)
  }
  for(const r of viario.runs.values()){
+   if(r.deck)continue
    const {w,at,kind,length}=r,half=w/2,steps=breaks(r)
    const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
    const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
