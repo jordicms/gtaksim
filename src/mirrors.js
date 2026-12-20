@@ -40,7 +40,7 @@ export function rearView(renderer,scene,root,sky){
  const cache=new Map()
  const eye=new T.PerspectiveCamera(33,3.2,.25,138),focus=new T.Vector3(),prior=new T.Vector3()
  let selected,last=-1,target
- return (s,car,inside,high)=>{
+ function draw(s,car,inside,high){
    if(!inside){
      if(selected)selected.group.visible=false
      selected=null;last=-1;return
@@ -83,4 +83,6 @@ export function rearView(renderer,scene,root,sky){
    }
    return true
  }
+ draw.reset=()=>{last=-1;target?.dispose()}
+ return draw
 }

@@ -1,3 +1,6 @@
+import {decodeBase64} from './base64.js'
+import {qualityController,stages} from './mobileQuality.js'
+import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
 import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
@@ -39,9 +42,32 @@ const events=[
  ['Amanecer en el Voramar','Domingo · 06:55 · Junto al hotel',2,9055]
 ]
 const recordsKey='brisa-1'
-const coarse=matchMedia('(pointer:coarse)').matches
+const diagnosticParams=new URLSearchParams(location.search)
+let lost=false,ready=false,resizeTimer,restorePending=false
+const clock=frameLoop(loop)
+const compare=diagnosticParams.get('ensayo')==='comparar'
+const soak=diagnosticParams.get('ensayo')
+const testing=['breve','30','60'].includes(soak)
+let run
+const diagnostic=window.brisaTools?.diagnostics($('view'))
+const compareFrame=compare&&diagnostic?window.brisaTools.comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
+const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
+ (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
+const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
+const controller=qualityController(coarse)
+let policy='manual'
+const stage=()=>policy==='auto'?controller.stage:policy==='stable'?5:high?0:4
+const profileName=()=>flat?'Cenital':policy==='manual'?high?'Alta':'Eco':(policy==='auto'?'Auto · ':'')+stages[stage()]
+function setPolicy(mode){
+ policy=mode
+ controller.suspend()
+ high=stage()<3
+ diagnostic?.event('profile',profileName())
+ resize()
+}
 let clarity='auto'
-if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
+if(compare)clarity='original'
+else if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 // The game owns every gesture. Safari ignores user-scalable=no, so cancel
 // its pinch here; touch-action in the style sheet covers the double tap.
@@ -420,8 +446,17 @@ function controls(){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
+ $('showMobileLog').onclick=()=>{
+   if(diagnostic)return diagnostic.open()
+   const url=new URL(location.href)
+   url.searchParams.set('diagnostico','1')
+   location.assign(url)
+ }
+ $('showMobileLog').textContent=diagnostic?'Consultar diagnóstico':'Activar diagnóstico · reinicia el juego'
  $('toDevice').onclick=()=>openTrafficTest(high)
- $('quality').onclick=()=>{high=!high;resize()}
+ $('quality').onclick=()=>{high=!high;setPolicy('manual')}
+ $('autoProfile').onclick=()=>setPolicy(policy==='auto'?'manual':'auto')
+ $('stableProfile').onclick=()=>setPolicy(policy==='stable'?'manual':'stable')
  for(const option of document.querySelectorAll('[data-clarity]'))option.onclick=()=>{
    if(!view||flat||!coarse||clarity===option.dataset.clarity)return
    clarity=option.dataset.clarity
@@ -433,7 +468,30 @@ function controls(){
  $('reset').onclick=()=>{repair();resume()}
  $('flat').onclick=()=>{flat=!flat;resize();resume()}
  $('audio').onclick=toggleAudio
- addEventListener('resize',()=>{touch.clear();resize()})
+ addEventListener('resize',()=>{
+   touch.clear();clearTimeout(resizeTimer)
+   resizeTimer=setTimeout(()=>{
+     if(!document.hidden&&(!lost||flat)&&innerWidth&&innerHeight){
+       resize();diagnostic?.event('resize',[innerWidth,innerHeight])
+     }
+   },100)
+ })
+ const recover=$('recoverWalk')
+ recover.hidden=!savePoint?.available
+ recover.onclick=()=>{
+   const camera=savePoint.recover(s)
+   recover.hidden=true
+   if(camera==null)return notice('No se pudo recuperar el paseo')
+   resetCamera();cam=camera;shareLocation();resume();notice('Paseo recuperado')
+ }
+ const full=$('mobileFull')
+ full.hidden=!coarse||!document.fullscreenEnabled
+ full.onclick=async()=>{
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await document.documentElement.requestFullscreen()
+   }catch{notice('Pantalla completa no disponible')}
+ }
 }
 function showResolution(){
  $('clarity').hidden=!coarse||flat||!view||!!s.photos.lens
@@ -449,12 +507,17 @@ function showResolution(){
 }
 function resize(){
  $('view').hidden=flat;$('aerial').hidden=!flat
- $('aerial').width=s.photos.lens?900:innerWidth;$('aerial').height=s.photos.lens?600:innerHeight
- view?.resize(high,clarity)
+ const w=flat?(s.photos.lens?900:innerWidth):1,h=flat?(s.photos.lens?600:innerHeight):1
+ if($('aerial').width!==w)$('aerial').width=w
+ if($('aerial').height!==h)$('aerial').height=h
+ if(!lost)view?.resize(high,clarity,stage())
+ $('autoProfile').setAttribute('aria-pressed',String(policy==='auto'))
+ $('stableProfile').setAttribute('aria-pressed',String(policy==='stable'))
+ $('extraProfiles').hidden=!view||flat||!!s.photos.lens
  showResolution()
  if(s.photos.lens)pictures.redraw()
- text('quality',high?'Calidad alta':'Calidad eco');text('flat',flat?'Vista 3D':'Vista cenital')
- $('quality').disabled=$('flat').disabled=!view
+ text('quality',policy==='manual'?high?'Calidad alta':'Calidad eco':profileName());text('flat',flat?'Vista 3D':'Vista cenital')
+ $('quality').disabled=$('flat').disabled=!view||lost
  $('graphicsSettings').hidden=flat||!view?.graphicsStats||!!s.photos.lens
 }
 function places(){
@@ -466,6 +529,9 @@ function places(){
 }
 function menu(id){
  paused=true;keys={};touch?.clear()
+ clock.stop();run?.suspend();controller.suspend();diagnostic?.reset()
+ view?.adapt(0,false)
+ tours?.frame(performance.now(),false)
  $('menu').hidden=false;$('hud').hidden=true
  document.querySelectorAll('.on').forEach(el=>el.classList.remove('on'))
  document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===id);$(el.dataset.tab).hidden=el.dataset.tab!==id})
@@ -524,7 +590,10 @@ function menu(id){
 }
 function resume(){
  $('menu').hidden=true;$('hud').hidden=false;paused=false;previous=performance.now();frameTime=0
- if(sound?.enabled)sound.ctx.resume()
+ if(ready&&!document.hidden&&(!lost||flat)){
+   if(sound?.enabled)sound.ctx.resume().catch(()=>{})
+   clock.start()
+ }
  document.activeElement?.blur()
 }
 function toggleAudio(){
@@ -637,15 +706,19 @@ function savePhoto(blob){
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 function loop(ms){
+ const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
- view?.adapt(ms,!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending)
+ if(lost&&!flat)return
+ const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens
+ if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
+ view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
  if(!paused&&s.photos.lens){
    pictures.tick(dt)
    if(!pictures.paint())view.draw(dt,0,0,0)
    // Capture the rendered frame synchronously, before WebGL clears it.
    pictures.finish()
  }else if(!paused){
-   const input=touch.input(keys,s.foot&&!s.flight)
+   const input=testInput??touch.input(keys,s.foot&&!s.flight)
    if(input.lookX||input.lookY){
      if(s.room)s.room.show=false
      if(!s.foot||s.flight||s.tour)orbit+=(input.lookX||0)*dt
@@ -677,11 +750,61 @@ function loop(ms){
  const active=!paused&&!document.hidden
  const now=performance.now()
  tours.frame(now,active)
+ diagnostic?.frame(now,active&&!flat,view,s,profileName())
+ if(active&&!flat)compareFrame?.(now,view,s)
  if(meter)meter(now,active&&!flat)
- requestAnimationFrame(loop)
+ if(active)savePoint?.write(s,cam)
+}
+function suspendGame(){
+ clock.stop();run?.suspend();clearTimeout(resizeTimer)
+ keys={};touch?.clear();pictures?.clear()
+ sound?.ctx.suspend().catch(()=>{})
+ if(ready)savePoint?.write(s,cam,true)
+ controller.suspend();view?.adapt(0,false)
+}
+function wakeGame(){
+ if(!ready||document.hidden||lost&&!flat)return
+ previous=performance.now();frameTime=0
+ if(restorePending){
+   restorePending=false
+   view?.restored()
+   if(coarse){policy='stable';high=false}
+   $('contextStatus').hidden=true
+ }
+ resize()
+ if(sound?.enabled&&!paused)sound.ctx.resume().catch(()=>{})
+ if(!paused)clock.start()
+}
+function lifecycle(canvas){
+ document.addEventListener('visibilitychange',()=>document.hidden?suspendGame():wakeGame())
+ addEventListener('pagehide',suspendGame)
+ addEventListener('pageshow',e=>{if(e.persisted)wakeGame()})
+ document.addEventListener('freeze',suspendGame)
+ document.addEventListener('resume',wakeGame)
+ canvas.addEventListener('webglcontextlost',event=>{
+   event.preventDefault()
+   lost=true;suspendGame()
+   $('contextStatus').hidden=flat
+   if(flat)wakeGame()
+ })
+ $('contextFlat').onclick=()=>{
+   if(!lost||!ready)return
+   flat=true;photoPending=false
+   if(s.photos.lens)pictures.close()
+   $('contextStatus').hidden=true
+   diagnostic?.event('fallback','cenital',true)
+   wakeGame()
+ }
+ canvas.addEventListener('webglcontextrestored',()=>{
+   // Three restores renderer internals synchronously. Invalidate dependent
+   // targets only after its listener has also run.
+   lost=false;restorePending=true
+   queueMicrotask(wakeGame)
+ })
 }
 function unpack(key){
- const bytes=Uint8Array.from(atob(window[key]),c=>c.charCodeAt(0))
+ // Uint8Array.from(string, fn) can materialise millions of JS elements.
+ const bytes=decodeBase64(window[key])
  window[key]=null
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
@@ -693,6 +816,7 @@ async function boot(){
  else map.street=survey(map)
  text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
  $('edition').onclick=()=>{
+   diagnostic?.request('Cambiar edición')
    location.replace(classic?'#residencial':'#terrazas')
    location.reload()
  }
@@ -720,11 +844,13 @@ async function boot(){
  text('coverage',(map.roads.length-1)+' vías y caminos de OpenStreetMap · '+map.buildings.length+' volúmenes del Catastro · '+map.pools.length+' piscinas. Relieve suavizado a partir de Mapzen. Los materiales de los edificios proceden de Poly Haven (CC0). Para recrear las fachadas se han consultado vistas de calle y los directorios de Comercio y Turismo de Benicàssim. Los nombres de los '+trips.filter(t=>t.shop).length+' locales proceden de fuentes públicas. Su aspecto y posición son aproximados y pueden haber cambiado. La variante de terrazas incluye tres locales ficticios. Las pendientes y los peraltes se han ajustado para conducir. El enlace recto entre la Ratlla y el aeródromo es una adaptación para el juego. La pista y los hangares se basan en OpenStreetMap y el entorno de la Marjaleria en el Catastro de Castelló.')
  brisaLoading.step('Preparando la costa…')
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
- atlas=radar(map,s)
+ atlas=radar(map,s,coarse)
  // Some phones refuse the preferred context and accept a plain one.
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
    $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
+ if(!benchmarking)lifecycle($('view'))
  if(gl){
+   diagnostic?.observe(gl)
    const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
    window.reliefPack=null
    const [car,models,source,grain]=await Promise.all([
@@ -743,8 +869,15 @@ async function boot(){
    window.ktx=null
    brisaLoading.step('Iluminando las calles…')
    await new Promise(resolve=>requestAnimationFrame(resolve))
-   view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
-   view.format=grain?'KTX2':'procedural'
+   // A GPU reset can also occur while decompressing the initial assets.
+   // A half-initialised renderer cannot restore its scene. Keep the 2D game.
+   if(!gl.isContextLost()){
+     try{
+       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
+       view.format=grain?'KTX2':'procedural'
+     }catch(error){if(!gl.isContextLost())throw error}
+   }
+   if(!view){flat=true;$('contextStatus').hidden=true;diagnostic?.event('fallback','arranque',true)}
  }
  else flat=true
  if(benchmarking){deviceTest(s,view,atlas,coarse,clarity);brisaLoading.done();return}
@@ -765,7 +898,9 @@ async function boot(){
  })
  document.addEventListener('visibilitychange',()=>tours.frame(0,false))
  s.onFlight=()=>{keys={};touch?.clear();resetCamera();lastTrip=-1;shareLocation()}
- controls();resize()
+ controls()
+ if(['auto','stable'].includes(diagnosticParams.get('perfil')))setPolicy(diagnosticParams.get('perfil'))
+ else resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
@@ -797,20 +932,42 @@ async function boot(){
  if(!view)notice('Este navegador no ofrece WebGL 2 · Vista cenital')
  // Keep the illustration until the first frame is submitted, including in aerial mode.
  const now=await new Promise(resolve=>requestAnimationFrame(resolve))
- loop(now)
+ if(testing&&view&&diagnostic){
+   const url=new URL(location.href)
+   url.searchParams.delete('ensayo');url.searchParams.set('diagnostico','1')
+   try{history.replaceState(null,'',url)}catch{}
+   run=window.brisaTools.endurance({minutes:Number(soak)||0,s,view,diag:diagnostic,profile:profileName,
+     quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
+ }
+ ready=true
+ if((!lost||flat)&&!document.hidden){
+   if(restorePending)wakeGame()
+   else{loop(now);if(!paused)clock.start()}
+ }
  brisaLoading.done()
  keepOnDevice()
 }
-// The hosted game stores its files for the next visit. Once the scene is
-// running it also brings the remaining sectors, unless data saving is on.
+// Local generation is available offline even without the optional sector pack.
 function keepOnDevice(){
  const sectors=window.zones&&Object.values(window.zones)
- if(!sectors||!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||new URLSearchParams(location.search).has('sincache'))return
- navigator.serviceWorker.register('./sw.js').then(async()=>{
-   const {active}=await navigator.serviceWorker.ready
-   if(navigator.connection?.saveData)return
-   setTimeout(()=>active?.postMessage({sectors}),9000)
- }).catch(()=>{})
+ if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
+ const sw=navigator.serviceWorker,button=$('cacheSectors')
+ sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
+ sw.register('./sw.js').then(()=>sw.ready).then(registration=>{
+   button.hidden=false
+   registration.active?.postMessage({prune:sectors})
+   button.onclick=()=>{
+     button.disabled=true;button.textContent='Preparando sectores…'
+     registration.active?.postMessage({sectors})
+   }
+   sw.addEventListener('message',({data})=>{
+     if(!data?.brisa)return
+     const {stored,total}=data.brisa
+     button.disabled=false
+     button.textContent='Sectores sin conexión · '+stored+' / '+total
+     diagnostic?.event('offline',data.brisa)
+   })
+ }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
 boot().catch(err=>{console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 

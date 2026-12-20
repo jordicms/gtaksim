@@ -91,18 +91,25 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  let resolution
  function buffer(high){
    const lens=s.photos.lens
-   renderer.setDrawingBufferSize(lens?900:innerWidth,lens?600:innerHeight,lens?1:graphics?.resolution??resolution.value)
+   const w=lens?900:innerWidth,h=lens?600:innerHeight,dpr=lens?1:graphics?.resolution??resolution.value
+   if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)||renderer.getPixelRatio()!==dpr)
+     renderer.setDrawingBufferSize(w,h,dpr)
    post.resize(graphics?.post?.enabled??high)
  }
  function resize(high,mode='auto'){
+   if(!high||graphics?.reflections===false)reflectionsAt.release()
    range=graphics?.ground?.draw??(high?450:260)
-   resolution=adaptiveScale(displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio}))
+   const profile=displayProfile({mobile,high,mode,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})
+   if(graphics?.stable){
+     const top=Math.min(1,devicePixelRatio,Math.sqrt(780000/Math.max(1,innerWidth*innerHeight)))
+     resolution=adaptiveScale({steps:[top*.75,top*.85,top],start:1})
+   }else resolution=adaptiveScale(profile)
    buffer(high)
    camera.aspect=s.photos.lens?1.5:innerWidth/innerHeight;camera.updateProjectionMatrix()
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active){
-   if(!mobile||!resolution?.frame(ms,active&&!s.photos.lens))return
+   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens))return
    buffer(range>300)
  }
  let lines
@@ -143,8 +150,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if((s.underpass||s.bridge?.under(s.foot||s))&&!s.flight)mode=3
    const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
+   world.updateBulbs?.(p[0],p[1],highFlight?1250:range)
+   world.signs?.update(...p,highFlight?0:range)
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground,flying?.v??s.speed,flying?.a??a)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
@@ -267,8 +276,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
    for(const m of culled){
+     if(m.isInstancedMesh&&!m.boundingSphere)m.computeBoundingSphere()
      const q=m.boundingSphere||m.geometry.boundingSphere
-     m.visible=Math.hypot(q.center.x-x,q.center.z-z)<q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
+     const radius=q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
+     m.visible=(q.center.x-x)**2+(q.center.z-z)**2<radius*radius
      if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
    }
    for(const time of world.breezes)time.value=s.t
@@ -296,8 +307,16 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,
-   preview(...args){preview??=showroom(renderer,fleet.cars);preview(...args)}
+ return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
+   restored(){
+     post.resize(false)
+     sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
+     reflectionsAt.release()
+     mirrors.reset()
+     preview?.dispose();preview=null
+     world.localShops.restore()
+   },
+   preview(...args){if(renderer.getContext().isContextLost())return;preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
 }
 

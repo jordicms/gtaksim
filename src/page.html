@@ -93,6 +93,7 @@
   <div><button id="closeFinder" title="Cerrar · Esc">Salir</button><button id="shutter" title="Disparar · Q" aria-label="Disparar"></button><button id="center" title="Alinear la cámara · F">Centrar</button></div>
  </div>
 </section>
+<div id="contextStatus" role="status" hidden>Gráficos en pausa. Esperando a que el navegador recupere WebGL… <button id="contextFlat">Seguir en vista cenital</button></div>
 <section id="menu" hidden>
  <div id="panel">
   <header><b>BRISA <span>/</span> BENICÀSSIM</b><button id="close" aria-label="Volver al juego">×</button></header>
@@ -152,6 +153,8 @@
    <article id="settings" hidden>
     <button id="toDevice">Medir este dispositivo ↗<small>Dos vueltas de tráfico · 1 min<br>Se reinicia la partida y se conservan las marcas.</small></button>
     <div class="row" id="displayQuality"><button id="quality"></button><button id="flat">Vista cenital</button></div>
+    <div class="row" id="extraProfiles"><button id="autoProfile" aria-pressed="false">Automático</button><button id="stableProfile" aria-pressed="false">Máxima estabilidad</button></div>
+    <div class="row"><button id="recoverWalk" hidden>Recuperar el paseo anterior</button><button id="mobileFull" hidden>Pantalla completa</button></div>
     <div id="graphicsSettings" class="row" hidden>
       <button id="graphicsMode" aria-pressed="true" aria-keyshortcuts="Y">Gráficos · Mejorados</button>
       <small>Pulsa Y para cambiar</small>
@@ -165,6 +168,8 @@
       </div>
       <p id="clarityDetail"></p>
     </div>
+    <div class="row"><button id="cacheSectors" hidden>Guardar todos los sectores sin conexión</button></div>
+    <div class="row"><button id="showMobileLog"></button></div>
     <h2>Controles</h2>
     <p id="gestures">Usa la palanca izquierda para moverte. A pie, llévala al borde para correr. Con la derecha miras alrededor. En Vista alta a pie, baja la palanca derecha para ver los tejados.</p>
     <p>Toca un coche parado, una puerta interactiva o una persona cercana. Con dos toques seguidos en la escena haces la acción disponible o bajas del coche parado. La P turquesa señala tu coche cuando conduces otro.</p>

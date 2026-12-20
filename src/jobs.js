@@ -30,6 +30,7 @@ export function jobs(source,makeWorker=url=>new Worker(url)){
  function pump(){
    while(!current&&queue.length){
      const j=queue.shift()
+     j.detach()
      if(j.signal.aborted){counters.cancelled++;continue}
      if(!worker){sync(j);continue}
      current=j
@@ -47,8 +48,17 @@ export function jobs(source,makeWorker=url=>new Worker(url)){
  function run(op,recipe,signal,ready,urgent=false){
    const j={id:++serial,op,recipe,signal,ready}
    if(urgent&&op==='shell')sync(j)
-   else{if(urgent)queue.unshift(j);else queue.push(j);pump()}
+   else{
+     const abort=()=>{
+       const i=queue.indexOf(j)
+       if(i>=0){queue.splice(i,1);counters.cancelled++}
+     }
+     j.detach=()=>signal.removeEventListener('abort',abort)
+     signal.addEventListener('abort',abort,{once:true})
+     if(urgent)queue.unshift(j);else queue.push(j)
+     pump()
+   }
  }
- function dispose(){stop();queue.length=0;current=null}
+ function dispose(){stop();for(const j of queue)j.detach();queue.length=0;current=null}
  return {run,counters,dispose,pending:()=>queue.length+Number(!!current)}
 }

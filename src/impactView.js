@@ -2,22 +2,22 @@ import * as T from 'three'
 import {fittings} from './contact.js'
 
 // Keep the original static batch. Move just the affected instance on impact.
+// draw is synchronous. Only decompose on impact, never allocate a pair of
+// Object3Ds (including matrices and event state) for every static prop.
+const position=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3()
+const axis=new T.Vector3(),tilt=new T.Quaternion(),pose=new T.Matrix4()
 export function bindProp(mesh,i,matrix,registry){
- const original=new T.Object3D()
- matrix.decompose(original.position,original.quaternion,original.scale)
- const {x,y,z}=original.position,pose=new T.Object3D(),axis=new T.Vector3()
+ const {12:x,14:z}=matrix.elements
  const kind=mesh.geometry.name
  const release=registry.register(kind,x,z,Math.atan2(matrix.elements[8],matrix.elements[10]),o=>{
    if(!o.hit)mesh.setMatrixAt(i,matrix)
    else{
      const lift=kind==='Boreal'?.39:kind==='Banco'?.33:kind==='Bolardo'?.08:.235
-     pose.position.set(o.p[0],y+lift*Math.sin(o.tilt),o.p[1])
-     pose.scale.copy(original.scale)
-     if(o.broken)pose.position.y=-500
+     matrix.decompose(position,rotation,scale)
+     position.set(o.p[0],o.broken?-500:position.y+lift*Math.sin(o.tilt),o.p[1])
      axis.set(-Math.cos(o.dir),0,-Math.sin(o.dir))
-     pose.quaternion.setFromAxisAngle(axis,o.tilt).multiply(original.quaternion)
-     pose.updateMatrix()
-     mesh.setMatrixAt(i,pose.matrix)
+     tilt.setFromAxisAngle(axis,o.tilt).multiply(rotation)
+     mesh.setMatrixAt(i,pose.compose(position,tilt,scale))
    }
    mesh.instanceMatrix.needsUpdate=true
    mesh.boundingSphere=null
