@@ -2,6 +2,7 @@
 // con física), con --trafico (tráfico y peatones observados), con --pie
 // (aceras y pasos), con --paseo (caminar con mandos simulados) o con
 // --comercios (rutas a los locales del lote).
+// --extra recorre solo el anexo cuando el guion lo incluye.
 // --ceder=ID hace una pasada adicional cediendo el paso en la vía ID.
 // --sin-lote vacía las tablas del lote para comparar, --solo=Nombre
 // limita los trayectos, --conocidos reproduce los fallos anteriores y
@@ -59,7 +60,9 @@ const punto=([lote,id,n,d])=>at(lote,id,n,d)
 const ruta=([n,a,b,v,eje])=>[n,punto(a),punto(b),v??undefined,eje?.map(punto)]
 // `conocidos` son fallos anteriores al lote, iguales con --sin-lote. Se
 // reproducen con --conocidos y se explican en la ficha del lote.
-const tests=(process.argv.includes('--conocidos')?guion.conocidos??[]:guion.rutas).map(ruta)
+const extra=process.argv.includes('--extra')
+if(extra)assert.ok(guion.extra?.length,'Falta el anexo del lote')
+const tests=(extra?guion.extra:process.argv.includes('--conocidos')?guion.conocidos??[]:guion.rutas).map(ruta)
 
 function drive([name,start,finish,target=6.9,manual],id){
  const snap=s.net.snap(start,true),end=s.net.snap(finish,true)
@@ -94,7 +97,12 @@ function drive([name,start,finish,target=6.9,manual],id){
    // Segunda lectura opcional con los mismos vehículos, rutas,
    // límites de tiempo, tolerancias y comprobaciones de contacto.
    // Frenar antes de la cebra si alguien entra o está cruzando.
-   const cede=pasos.some(w=>dist(s.car,w.mark.p)<10.3&&w.until-s.t<2.8&&
+   // En una cebra oblicua la prolongación recta del morro puede
+   // ver al peatón solo cuando el coche se ha metido ya en el paso.
+   // Anticipar la cesión al entrar en la curva, antes de invadirlo.
+   const cede=pasos.some(w=>w.mark.kerb?
+     dist(s.car,w.mark.p)<10.3&&w.until-s.t<5.4&&Math.cos(yaw(s.car,w.mark.p)-s.angle)>0:
+     dist(s.car,w.mark.p)<10.3&&w.until-s.t<2.8&&
      segment(...w.p,s.car,move(s.car,s.angle,12)).d<5.7&&
      Math.cos(yaw(s.car,w.p)-s.angle)>0)
    if(cede)espera++
@@ -109,6 +117,7 @@ function drive([name,start,finish,target=6.9,manual],id){
    assert.ok(!s.crash&&!s.damage,label+' · contacto en '+fp(s.car))
  }
  assert.ok(dist(s.car,path.at(-1))<=.46,label+' · sin llegada en '+fp(s.car))
+ if(extra)assert.equal(roces,0,label+' · contacto peatonal en la aproximación')
  if(ceder)console.log('Cesión',label,ceder,f(espera/60),'s de freno')
  console.log(label,f(metres),'m',f(peak),'m de desvío máximo · lotes',[...lots].sort().join('+'),roces?'· '+roces+' roces con peatones':'')
 }
