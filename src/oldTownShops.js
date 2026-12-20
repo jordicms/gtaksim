@@ -109,20 +109,19 @@ export function townElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
    for(let j=0;j<6;j++)paint(spectrum[j],68,183+j*6,85,6)
    for(const x of [75,144])paint(iron,x,219,3,37)
  }else if(id==='hotel-canada'){
-   bg('#edebe1');tiles(0,0,512,256,21,24)
-   paint('#645448',0,215,512,41)
-   for(let j=0;j<4;j++){
-     const x=27+j*75;bay(x,59,61,155,iron,1,3)
-     grille(x,61,61,151,'#242627')
-     paint(white,x-4,213,69,6)
+   // Artwork on the inner pair of doors. The canopy and sconces are
+   // fixed to the outer wall, ahead of the glass, in the surveyed plane.
+   bg('#e6e5dc')
+   paint(coal,4,0,504,256)
+   paint('#dbd9d0',15,4,482,252)
+   window(25,7,462,33)
+   text('CANADÁ',256,25,388,'bold 28px Georgia',ivory)
+   for(let j=0;j<2;j++){
+     for(let k=0;k<4;k++)window(39+j*229,52+k*44,205,38)
+     paint(iron,249+j*14,139,5,39)
    }
-   paint('#4b382d',338,32,144,224);door(354,71,112,185,'#a17a4b')
-   text('HOTEL CANADÁ',409,51,106,'bold 21px Georgia',white)
-   for(let k=0;k<2;k++)text('★',403+k*15,86,14,'bold 12px Arial',brass)
-   paint(blue,312,100,21,40);text('H',322,121,15,'bold 27px Arial',white)
-   for(const x of [344,477])oval(white,x,101,5,13)
-   paint(wine,307,2,27,90)
-   for(let j=0;j<5;j++)text('HOTEL'[j],320,14+j*17,20,'bold 17px Georgia',ivory)
+   paint(iron,255,42,2,214)
+   paint('#aaa59b',14,251,484,5)
  }else if(id==='la-manduca'){
    bg('#d9c198')
    for(let j=0;j<24;j++)paint([walnut,'#75472f','#654230','#9b6c4a'][j%4],j*22,0,21,256)
@@ -335,12 +334,24 @@ export function townElevation(id,{c,paint,window,text,oval,shade,framed,leaves})
    }
    leaves(377,240)
  }else if(id==='vin-up'){
-   bg(white);tiles(0,0,512,256,44,21)
-   sign('Vin Up',white,'#194f50','bold italic 42px Georgia')
-   door(34,68,188,188,coal);bay(239,68,243,167,coal,2)
-   for(let j=0;j<3;j++)bottles(249,139+j*35,15,14)
-   paint(white,28,139,193,5)
-   chalk(121,155,120,99,'VINOS')
+   bg('#232127')
+   paint('#353338',13,8,486,43)
+   text('v i n U p',256,29,328,'37px Georgia',white)
+   bay(86,55,339,201,coal,1,6)
+   for(let j=0;j<12;j++){
+     const x=91+27*j
+     line('#b9b3a5',x,58,x,255,3.8)
+     for(let y=59;y<246;y+=32){
+       line('#c4bcb0',x,y,x+27,y+30,2.1)
+       line('#c4bcb0',x,y+30,x+27,y,2.1)
+     }
+   }
+   for(const x of [44,467])for(let j=0;j<6;j++){
+     const side=j%2?1:-1,y=66+j*33
+     oval(white,x+side*12,y,12+j%3*3,8+j%3*2)
+     oval(white,x-side*18,y+13,5,3.5)
+     oval(white,x+side*22,y+17,3.6,2.5)
+   }
  }else if(id==='symple'){
    bg(iron)
    paint('#bb8e61',3,6,507,55)
@@ -503,11 +514,15 @@ export function townTrim(store,at,depth,width,h){
      at('#bcc1bc',x,198,.41,15,4,.07)
    }
  }else if(id==='hotel-canada'){
-   for(const x of [344,477])globe(x,101)
-   for(let j=0;j<4;j++)at(white,57+j*75,216,.167,70,6,.213)
-   at('#d1b782',320,94,.142,26,4,.216)
-   for(const x of [350,470])post(x,35,256,walnut)
-   at(walnut,409,72,.19,134,5,.31)
+   for(const x of [78,506]){
+     at(coal,x,79,.213,7,4,.421)
+     at(coal,x,74,.39,8,11,.055)
+     at(coal,x,69,.395,24,3,.166)
+     at('#ece2cc',x,61,.395,23,14,.139)
+     at(coal,x,52,.395,30,4,.183)
+     at(coal,x,48,.395,12,4,.105)
+     for(const s of [-1,1])at(coal,x+11*s,61,.474,2,14,.013)
+   }
  }else if(id==='farmacia-alfredo-garcia'){
    at('#ecfef4',45.5,34,.146,17,45,.154)
    at('#ecfef4',45.5,34,.146,54,17,.152)
@@ -548,9 +563,14 @@ export function townTrim(store,at,depth,width,h){
    if(pan)for(const x of [185,326])planter(x,237,.33,false)
  }else{
    const lip=id==='el-lipizano',dark=id==='asoko'||id==='mena'||id==='symple'
-   const wineBar=id==='vin-up',indian=id==='taste-of-india'
-   const frame=lip?wine:indian?white:id==='la-manduca'?walnut:dark||wineBar||id==='la-cullereta'?coal:'#e7dfd0'
-   const fabric=wineBar?'#235958':id==='vacachopo'?red:indian?white:id==='florencia'?'#ecc9b9':ivory
+   if(id==='vin-up'){
+     for(const x of [85,426])post(x,51,255,iron)
+     at(coal,256,9,.138,496,6,.303)
+     return
+   }
+   const indian=id==='taste-of-india'
+   const frame=lip?wine:indian?white:id==='la-manduca'?walnut:dark||id==='la-cullereta'?coal:'#e7dfd0'
+   const fabric=id==='vacachopo'?red:indian?white:id==='florencia'?'#ecc9b9':ivory
    const d=Math.min(depth,id==='la-piccolina'?1:id==='symple'?.87:1.393)
    const top=indian?87:id==='la-manduca'||id==='florencia'?71:65
    if(d>.34){

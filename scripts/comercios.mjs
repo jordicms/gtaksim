@@ -301,7 +301,7 @@ function approach(map,used){
      'columbretes':[14.6,2.1], 'il-tartufo':[19.04,.41], 'acta2':[6.5,-.51],
      'sara-tiendas':[10.46,-1.49], 'orange-costa-sl':[10.44,1.64],
      'bora-bora':[23,3.54], 'supermercado-kon-tiki':[17.95,0],
-     'biblioteca-del-mar-heliopolis':[7.56,1.22], 'hotel-canada':[5.82,-2.14],
+     'biblioteca-del-mar-heliopolis':[7.56,1.22], 'hotel-canada':[4.59,-.34],
      'el-corb':[13.75,-1.86], 'casa-vicente':[13.45,2.19], 'l-anden':[5.97,1.56],
      'naturaldea':[5.47,.65], 'casablanca':[16.13,-2.47], 'tobiko':[7.3,1.46],
      'fuit-lounge':[6.97,1.65], 'kaotico':[7.61,-2.57], 'piropo':[6.38,.69],
@@ -533,9 +533,7 @@ export function shopWalks(map,items){
      const view=fixed?{walk:pair(fixed),look:yaw(fixed,p),score:0,margin:1}:onFoot(p,[e.nx,e.nz],hi-lo,reachSign,item.id)
      if(!view){unplaced.push(item);continue}
      const {walk}=view
-     // The hotel reception occupies the far end of the long wall along
-     // La Pau. Aim at the entrance without moving the pedestrian into traffic.
-     const focus=item.id==='aquarama'?[-1078,1120.24]:item.id==='hotel-canada'?move(p,yaw(e.a,e.b),2.85*e.side):p
+     const focus=item.id==='aquarama'?[-1078,1120.24]:p
      const look=+yaw(walk,focus).toFixed(5)
      const point=park(view,item.id)
      const side=e.side

@@ -1,4 +1,4 @@
-import {piercedParapet} from './peinetas.js'
+import {piercedParapet,screenTerrace,timberGable,crossGuards} from './peinetas.js'
 import {drum} from './cilindro.js'
 import {perforations} from './bloquesCalados.js'
 import {locksmith,streetScreen} from './cerrajeria.js'
@@ -334,6 +334,9 @@ export function elevationWall(walls,tiles,block,i,f){
  }
  if(f.displays&&tiles)shopDisplays(paint,a,f,opening)
  if(f.arcadeCap)piercedParapet(paint,a,tiles,f.arcadeCap)
+ if(f.skyTerrace)screenTerrace(paint,a,tiles,f.skyTerrace)
+ if(f.gable)timberGable(paint,a,tiles,f.gable)
+ if(f.crosses)crossGuards(paint,a,tiles,f.crosses)
  if(f.crest){
    // Continuous raised edge along the blind end of Villa Angelita.
    // The front and the courtyard side are both visible from Querol.

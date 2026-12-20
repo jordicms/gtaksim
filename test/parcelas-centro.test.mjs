@@ -68,3 +68,21 @@ test('La plaza, Barberà y el cambio de plano hasta los patios del hotel',()=>{
  for(const i of [1,5,9])assert.equal(edge(19145,i).loggias.length,1)
  for(const b of [19149,19147,19142])assert.ok(edge(b,b===19142?2:3).loggias[0].incline)
 })
+
+import {tascas} from '../src/parcelasA/tascas.js'
+test('La Pau · acceso del 1, huecos abiertos y edificios salientes',()=>{
+ check(tascas)
+ const hotel=trips.find(t=>t.shop?.id==='hotel-canada')
+ assert.deepEqual(hotel.shop.wall.slice(0,2),[21259,3])
+ const z=edge(21259,3).loggias[0]
+ assert.equal(z.shop,hotel.shop.id)
+ assert.equal(edge(21261,0).crosses.length,3)
+ assert.equal(edge(20619,3).skyTerrace.open.length,2)
+ const p=buildings[21259].p,[x,y]=p[0],dx=p[3][0]-x,dz=p[3][1]-y
+ const point=d=>[x+dx*z.t-d*dz/Math.hypot(dx,dz),y+dz*z.t+d*dx/Math.hypot(dx,dz)]
+ const path=shopPin(s,hotel).trail
+ // The GPS ends on La Pau. Continue from the parked car past the
+ // street viewpoint to the inside of the measured recess, and back.
+ assert.ok(around([hotel.point,...path,point(1.33),point(.62-z.d)]).metres>44)
+ assert.equal(s.safe(point(-z.d),.32),false)
+})

@@ -144,6 +144,13 @@ export function storefront(surface,front,length,point,base,level){
    }
    if(store.elevation>=0){
      const tile=elevationTile(store.elevation)
+     // For a recessed entrance the measured cut defines both collision
+     // and the back plane of the shop tile. Leave the two jambs clear.
+     const recess=front.elevation?.loggias?.find(r=>r.shop===store.id&&r.from===0)
+     if(recess){
+       draw(recess.t*length,.014,recess.w-.056,base+level-bottom-recess.soffit-.029,.04-recess.d,tile)
+       continue
+     }
      draw(x,0,width,v.h,.056,tile)
      if(store.id==='puente-de-hierro'&&!store.corner){
        // The sign sits on a deep box over a recessed door. Crop from
@@ -176,7 +183,7 @@ export function shopTrim(front,slab,length,base,level){
    const {width,x,bottom,headroom,cols,bay,door,height,signLo,signH,shade,depth,valance,bar,h}=layout(front,store,length,base,level)
    const block=(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>slab(c,x-length*.5+u,bottom-base+y,z,w,t,d,a,roll,turn)
    if(store.elevation>=0){
-     profileTrim(store,block,width,h)
+     profileTrim(store,block,width,h,front.elevation?.loggias?.some(r=>r.shop===store.id&&r.from===0))
      if(headroom)block('#f5eee2',0,h+headroom*.5,.051,width,headroom+.008,.079)
      if(store.tables?.length)terrace(store,block,{width,h,height})
      continue
