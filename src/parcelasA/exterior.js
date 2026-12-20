@@ -8,7 +8,7 @@ import {indexPanels} from './paneles.js'
 function finish(surface,root,map=null){
  const mesh=surface.flush(root,map,true)
  if(!map)mesh.geometry.deleteAttribute('uv')
- indexPanels(mesh.geometry)
+ indexPanels(mesh.geometry,true)
  return mesh
 }
 

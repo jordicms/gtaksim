@@ -4,7 +4,7 @@ import {BufferAttribute} from 'three'
 // quads as ABC ACD, with the two flat normals computed independently.
 // Reuse A and C only when *every* attribute agrees. Keep the two faces
 // independent on a slope, at a UV seam or on a twisted panel.
-export function indexPanels(g){
+export function indexPanels(g,pack=false){
  const attributes=Object.entries(g.attributes),count=g.attributes.position.count
  if(g.index||!count||count%6)return
  const pairs=new Uint8Array(count/6)
@@ -39,13 +39,23 @@ export function indexPanels(g){
  }
  for(const [name,{array,itemSize:w}] of attributes){
    // A subarray would retain the full backing store on the phone.
-   const compact=new Float32Array(vertices*w)
+   // Only the fence batches opt into normalised RGB/normal channels.
+   // Preserve the actual float positions, indices, atlas UVs and HDR
+   // values. Pack while copying, with no second set of vertex buffers.
+   const normal=pack&&name==='normal',colour=pack&&name==='color'
+   const quantise=(normal||colour)&&array.every(v=>v>=(normal?-1:0)&&v<=1)
+   const scale=normal?32767:65535
+   const Channel=quantise?(normal?Int16Array:Uint16Array):Float32Array
+   const compact=new Channel(vertices*w)
    for(let j=0,k=0;j<count;j++){
      if(index[j]<k)continue
-     for(let i=0;i<w;i++)compact[k*w+i]=array[j*w+i]
+     for(let i=0;i<w;i++){
+       const value=array[j*w+i]
+       compact[k*w+i]=quantise?Math.round(value*scale):value
+     }
      k++
    }
-   g.setAttribute(name,new BufferAttribute(compact,w))
+   g.setAttribute(name,new BufferAttribute(compact,w,quantise))
  }
  g.setIndex(new BufferAttribute(index,1))
 }

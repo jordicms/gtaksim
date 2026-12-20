@@ -41,3 +41,30 @@ test('Cerramientos · índices completos en una tanda de más de 65.535 vértice
  const g=verify(q,Uint32Array)
  assert.equal(g.index.array.at(-1),65539)
 })
+
+test('Cerramientos · bandas normalizadas con posición y UV exactas también en el extremo de la pendiente',()=>{
+ const s=new Surface()
+ for(let j=0;j<7;j++){
+   const h=j/7
+   s.quad([j,0,0],[j,2,h],[j+1,2,-h],[j+1,0,0],'#3175a1',.437,.749,.171)
+   s.quad([j,0,0],[j+1,0,0],[j+1,2,.1],[j,2,.1],'#f4fcff',.493,.789,.051)
+ }
+ const g=s.geometry(),old={...g.attributes}
+ indexPanels(g,true)
+ const {color,normal,position,uv}=g.attributes
+ assert.ok(normal.normalized&&normal.array instanceof Int16Array)
+ assert.ok(color.normalized&&color.array instanceof Uint16Array)
+ assert.ok(!position.normalized&&!uv.normalized)
+ for(const [key,a] of Object.entries(g.attributes)){
+   const margin=key==='color'?.50001/65535:key==='normal'?.50001/32767:0
+   for(let j=0;j<g.index.count;j++)for(let k=0;k<a.itemSize;k++){
+     const delta=Math.abs(a.getComponent(g.index.getX(j),k)-old[key].getComponent(j,k))
+     assert.ok(delta<=margin,key+' '+delta)
+   }
+ }
+ const hdr=s.geometry()
+ hdr.attributes.color.setX(0,1.25)
+ indexPanels(hdr,true)
+ assert.equal(hdr.attributes.color.getX(0),1.25)
+ assert.equal(hdr.attributes.color.normalized,false)
+})
