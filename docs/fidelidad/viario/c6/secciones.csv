@@ -1,0 +1,43 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+24030500,"Benicàssim",sí,10,6.62,6.6,0,0,b1,—,"",0,4,0,0,0
+24030582,"Carrer del Conde Bau",sí,180,3.35,4.4,1.31–3.27,1.53–3.46,b1,C4+C5,"izq 11–44 m · 1.93 m · sin pintar; der 7–52 m · 1.93 m · sin pintar; izq 112–154 m · 1.93 m · sin pintar; izq 158–180 m · 1.93 m · sin pintar; der 111–180 m · 1.93 m · sin pintar",1,3,2,28,14
+24030673,"Carrer del Bisbe Serra",sí,77,3.04,4.4,0.98–2.95,1.07–6.05,b1-ras,—,"izq 15–43 m · 1.97 m; der 40–46 m · 4.98 m · oblicuo; der 46–54 m · 4.98 m · sin plazas nuevas; der 54–72 m · 5.63 m · sin plazas nuevas",1,4,0,6,3
+24030683,"Carrer del Mas Vell",sí,21,3.42,4.4,0,3.94,b1,C5,"",1,1,0,0,0
+24030818,"Carrer de la Madre María Antonia de Oviedo",sí,83,2.8,4.4,0.67–1.12,0.00–2.64,b1,—,"der 6–59 m · 1.98 m · sin pintar",0,4,0,8,5
+24030819,"Carrer de València",no,96,3.43,4.4,0,0,b1-ras,—,"",0,1,0,0,0
+24031176,"Carrer de Vilaroig",no,250,5.38,6.6,1.35,1.52,b1,—,"",0,8,1,0,0
+24031178,"Carrer de Vicent Andrés Estellés",no,49,3.53,4.4,1.11,1.31–3.32,b1,—,"der 7–49 m · 2.01 m · sin pintar",0,1,2,5,2
+24883526,"Carrer de Korinto",no,44,3.96,4.4,0.27,0.27,b1,—,"",0,1,0,0,0
+24883581,"Carrer de l'Albufera",no,76,3.24,4.4,0,0,b1-ras,—,"",0,1,0,0,0
+24883584,"Carrer del Puig",no,85,2.77,4.4,0,0,b1-ras,—,"",0,2,0,0,0
+71810120,"Avinguda de Barcelona",no,6,6.55,6.6,0,0,b1,—,"",0,4,0,0,0
+71810126,"Avinguda de Juan Carlos I",no,109,4.31,4.4,0,1.27–6.08,b1,—,"der 5–30 m · 2.08 m + 1.02 m de ensanche · sin pintar",0,1,0,4,1
+222650001,"Benicàssim",no,38,3.46,4.4,0.98–6.01,1.13,b1,—,"izq 2–29 m · 5.03 m · batería",0,1,0,10,7
+329262088,"Carrer de València",sí,72,3.17,4.4,1.04,0.92–2.92,b1,—,"der 6–28 m · 1.99 m · sin pintar; der 28–35 m · 1.99 m · sin plazas nuevas; der 35–57 m · 1.99 m · sin pintar",0,3,0,6,3
+329262090,"Carrer de València",no,50,3.36,4.4,0.71,1.09–3.06,b1,—,"der 3–39 m · 1.97 m · sin pintar",0,4,0,6,3
+329262092,"Carrer de Vilaroig",no,63,2.86,4.4,0,0,b1-ras,—,"",0,1,0,0,0
+443035435,"Camí de Vila-roig",no,25,5.38,7,0,0,b1,—,"",0,3,0,0,0
+597036556,"Carrer del Bisbe Serra",sí,100,3.04,4.4,1.05–3.01,3.69,b1-ras,—,"izq 21–26 m · 1.96 m · sin plazas nuevas; izq 26–54 m · 1.96 m; izq 70–92 m · 1.96 m",1,4,0,7,3
+600436503,"Carrer del Bisbe Serra",sí,59,3.04,4.4,1.26–3.24,1.07–6.05,b1-ras,C5,"izq 18–27 m · 1.98 m · sin plazas nuevas; izq 27–40 m · 1.98 m; izq 41–56 m · 1.98 m; der 14–43 m · 4.98 m · oblicuo; der 43–51 m · 4.98 m · sin plazas nuevas; der 51–59 m · 4.98 m · oblicuo",2,1,0,1,0
+751103976,"Carrer de Joan Fuster",sí,17,3.63,4.4,0,3.31,b1,—,"",0,4,0,0,0
+751103977,"Carrer de Joan Fuster",sí,273,3.51,4.4,0.19–2.23,3.74–5.78,b1,—,"izq 15–82 m · 2.04 m; izq 106–238 m · 2.04 m; der 15–82 m · 2.04 m; der 106–226 m · 2.04 m; der 226–239 m · 2.04 m · sin plazas nuevas",3,4,1,62,37
+751103978,"Avinguda de Barcelona",sí,9,3.67,4.4,0,3.21,b1,—,"",0,4,0,0,0
+751103982,"Avinguda de Barcelona",sí,9,3.95,4.4,0,0,b1,—,"",0,5,0,0,0
+751103984,"Gran Avinguda Jaume I",sí,32,3.49,4.4,0,3.83,b1,—,"",0,4,0,0,0
+751103985,"Benicàssim",sí,5,6.62,4.4,0,0,b1,C5,"",0,2,0,0,0
+751103991,"Benicàssim",sí,10,6.62,4.4,0,0,b1,C5,"",0,3,0,0,0
+772875471,"Carrer de Josep Pascual Tirado",sí,89,3.19,4.4,2.48,2.24,b1,—,"",2,4,2,0,0
+772875473,"Avinguda de Barcelona",sí,17,3.84,4.4,0,0,b1,—,"",0,5,0,0,0
+772875475,"Benicàssim",sí,6,3.75,4.4,0,0,b1,—,"",0,5,0,0,0
+772875476,"Benicàssim",sí,10,4.47,4.4,0,0,b1,—,"",0,4,0,0,0
+772875477,"Carrer de Joan Fuster",sí,14,3.56,4.4,0,0,b1,—,"",0,5,0,0,0
+839714413,"Carrer de Joan Fuster",no,10,4.28,4.4,0,0,b1,—,"",0,4,0,0,0
+839714414,"Carrer de Joan Fuster",sí,99,3.51,4.4,0.19–2.23,3.74–5.78,b1,—,"izq 16–83 m · 2.04 m; der 16–83 m · 2.04 m",2,4,0,16,6
+866472330,"Avinguda de Barcelona",no,172,6.55,6.6,2.90,3.14,b1-eje,—,"",2,8,0,0,0
+866472331,"Carrer de Joan Fuster",sí,165,3.51,4.4,0.19–2.23,3.59–5.78,b1,—,"izq 25–156 m · 2.04 m; der 34–156 m · 2.04 m; der 26–33 m · 2.19 m · PMR",1,5,1,29,14
+1017019713,"Avinguda de Juan Carlos I",no,75,6.06,4.4,0,4.35–6.49,b1,—,"der 2–17 m · 2.09 m · sin plazas nuevas; der 23–57 m · 2.14 m · sin pintar",0,1,0,5,3
+1017019714,"Benicàssim",sí,37,5.88,4.4,0,0,b1,—,"",0,4,0,0,0
+1122043820,"Carrer d'Espadilla",no,41,3.65,7,0,1.86,b1,—,"",0,1,0,0,0
+1122043821,"Carrer de València",no,38,3.52,4.4,0,0,b1-ras,—,"",0,3,1,0,0
+1231576550,"Carrer de Vilaroig",no,35,3.02,4.4,0,1.13,b1,—,"",0,3,0,0,0
+1553629396,"Carrer de Vilaroig",no,18,3.15,4.4,0,1.14,b1,—,"",0,3,0,0,0
