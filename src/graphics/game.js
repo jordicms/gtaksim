@@ -4,7 +4,7 @@ import {Vector3,Vector4} from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {createView as gameView} from '../render.js'
 import {presentation} from './assets/presentation.js'
-import {modelStore,modelSource} from './assets/models.js'
+import {modelStore,modelSource,decodeModel} from './assets/models.js'
 import {library} from './assets/library.js'
 import {streetModel} from './assets/street.js'
 import {decorateStreet} from './materials/street.js'
@@ -23,12 +23,17 @@ export function createView(canvas,map,s,mobile,car,models,options){
  if(!pack)return gameView(canvas,map,s,mobile,car,models,options)
  const highAssets=library(pack.assets),ecoAssets=highAssets.replace('street.bench',pack.ecoBench)
  const build=loadQueue(mobile?1:4)
- const cache=modelStore({source:modelSource({pack:pack.models}),codecs:{meshopt:MeshoptDecoder},generate:(kind,signal)=>build.submit(signal,async()=>{
-   if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
-   await new Promise(resolve=>requestAnimationFrame(resolve))
-   signal.throwIfAborted()
-   return streetModel(kind)
- })})
+ const source=modelSource({pack:pack.models})
+ const cache=modelStore({
+   source:(url,signal)=>build.submit(signal,()=>source(url,signal)),
+   decode:(data,signal)=>build.submit(signal,()=>decodeModel(data,signal,{meshopt:MeshoptDecoder})),
+   generate:(kind,signal)=>build.submit(signal,async()=>{
+     if(kind!=='coast-bin'&&kind!=='avenue-palm')return grow(kind,signal)
+     await new Promise(resolve=>requestAnimationFrame(resolve))
+     signal.throwIfAborted()
+     return streetModel(kind)
+   })
+ })
  const facade=facadeControl(options.surfaces)
  const materials=surfaceLibrary(facade.maps)
  const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()

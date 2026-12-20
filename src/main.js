@@ -1,3 +1,4 @@
+import {decodeBase64} from './base64.js'
 import {qualityController,stages} from './mobileQuality.js'
 import {checkpoint,frameLoop} from './mobileSession.js'
 import {touchControls,pickAction} from './touch.js'
@@ -801,12 +802,6 @@ function lifecycle(canvas){
    queueMicrotask(wakeGame)
  })
 }
-function decodeBase64(text){
- if(Uint8Array.fromBase64)return Uint8Array.fromBase64(text)
- const binary=atob(text),out=new Uint8Array(binary.length)
- for(let i=0;i<out.length;i++)out[i]=binary.charCodeAt(i)
- return out
-}
 function unpack(key){
  // Uint8Array.from(string, fn) can materialise millions of JS elements.
  const bytes=decodeBase64(window[key])
@@ -874,8 +869,15 @@ async function boot(){
    window.ktx=null
    brisaLoading.step('Iluminando las calles…')
    await new Promise(resolve=>requestAnimationFrame(resolve))
-   view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
-   view.format=grain?'KTX2':'procedural'
+   // A GPU reset can also occur while decompressing the initial assets.
+   // A half-initialised renderer cannot restore its scene. Keep the 2D game.
+   if(!gl.isContextLost()){
+     try{
+       view=createView($('view'),map,s,coarse,car,models,{source,grain,surfaces,manifest:window.zones,base:document.baseURI})
+       view.format=grain?'KTX2':'procedural'
+     }catch(error){if(!gl.isContextLost())throw error}
+   }
+   if(!view){flat=true;$('contextStatus').hidden=true;diagnostic?.event('fallback','arranque',true)}
  }
  else flat=true
  if(benchmarking){deviceTest(s,view,atlas,coarse,clarity);brisaLoading.done();return}
@@ -938,7 +940,7 @@ async function boot(){
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
  ready=true
- if(!lost&&!document.hidden){
+ if((!lost||flat)&&!document.hidden){
    if(restorePending)wakeGame()
    else{loop(now);if(!paused)clock.start()}
  }

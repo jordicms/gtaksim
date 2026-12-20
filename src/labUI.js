@@ -1,9 +1,10 @@
+import {decodeBase64} from './base64.js'
 import {activate,sample,runs,scenario,fleet} from './lab.js'
 
 let ready
 async function download(){
  const response=window.rapierPack?
-   new Response(Uint8Array.from(atob(window.rapierPack),c=>c.charCodeAt(0))):
+   new Response(decodeBase64(window.rapierPack)):
    await fetch('./rapier.gz?rev='+window.physicsRevision,{signal:AbortSignal.timeout(15000)})
  if(!response.ok)throw Error('Rapier '+response.status)
  const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()

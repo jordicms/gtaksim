@@ -283,3 +283,10 @@ test('Un reinicio que no sale del punto inicial conserva el último paseo útil'
    else delete globalThis.localStorage
  }
 })
+
+import {decodeBase64} from '../src/base64.js'
+test('Los paquetes autónomos conservan los 256 valores de byte sin arrays de caracteres',()=>{
+ const bytes=Buffer.alloc(65537)
+ for(let i=0;i<bytes.length;i++)bytes[i]=i%256
+ assert.deepEqual(decodeBase64(bytes.toString('base64')),new Uint8Array(bytes))
+})
