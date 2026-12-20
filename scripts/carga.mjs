@@ -50,7 +50,10 @@ async function inspect(touch,errors=false){
      const {x,y,width:w,height:h}=await page.locator(id).boundingBox()
      const msg=width+'×'+height+' '+id
      assert.ok(w>80&&x>=-1&&y>=-1&&x+w<=width+1&&y+h<=height+1,msg)
-     if(id==='#posterFrame')assert.ok(Math.abs(w/h-1122/1402)<.002,msg)
+     if(id==='#posterFrame'){
+       assert.ok(Math.abs(w/h-(height>=width?3/4:16/9))<.002,msg)
+       await page.waitForFunction(w=>document.querySelector('#brisaCover').naturalWidth===w,height>=width?1080:2240)
+     }
      for(const r of rects)assert.ok(r.x+r.w<=x+1||r.y+r.h<=y+1||x+w<=r.x+1||y+h<=r.y+1,'Solape '+msg)
      rects.push({x,y,w,h})
    }
@@ -63,9 +66,10 @@ async function inspect(touch,errors=false){
    assert.ok(await page.locator('#view').isVisible())
  }
  try{
-   await page.goto(touch?local:web)
+   // Inspect the cover while the large standalone document is still parsing.
+   await page.goto(touch?local:web,{waitUntil:'commit'})
    await cover.waitFor()
-   await page.waitForFunction(w=>document.querySelector('#brisaCover').naturalWidth===w,errors?180:1122)
+   await page.waitForFunction(w=>document.querySelector('#brisaCover').naturalWidth===w,errors?224:touch?1080:2240)
    assert.ok(await page.locator('#gameUI').evaluate(el=>el.inert))
    assert.ok(await card.isHidden())
    assert.equal(photos().length,0)

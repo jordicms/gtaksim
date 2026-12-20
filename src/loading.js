@@ -6,8 +6,15 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let slides=BRISA_SLIDES
 let timer,index=0,busy=false,paused=false,closed=false
 
-byId('posterFrame').style.backgroundImage='url("'+byId('loadLight').src+'")'
-const fallback=()=>{poster.src=byId('loadLight').src}
+const preview=byId('loadLight'),frame=byId('posterFrame')
+const previewUrl=()=>preview.currentSrc||preview.src
+const paintPreview=()=>{frame.style.backgroundImage='url("'+previewUrl()+'")'}
+preview.onload=paintPreview
+paintPreview()
+const fallback=()=>{
+ frame.querySelector('source').srcset=preview.parentElement.querySelector('source').srcset
+ poster.src=preview.src
+}
 if(poster.complete&&!poster.naturalWidth)fallback()
 else poster.addEventListener('error',fallback,{once:true})
 
@@ -68,6 +75,7 @@ export function done(){
  stop()
  root.hidden=true
  poster.removeAttribute('src')
+ frame.querySelector('source').removeAttribute('srcset')
  photo.replaceChildren()
  root.replaceChildren()
  document.getElementById('gameUI').inert=false

@@ -1,7 +1,13 @@
 <div id="load" role="region" aria-label="Carga de Brisa">
- <img id="loadLight" alt="" src="/*THUMB*/" aria-hidden="true">
+ <picture aria-hidden="true">
+  <source media="(orientation: portrait)" srcset="/*THUMB_VERTICAL*/">
+  <img id="loadLight" alt="" src="/*THUMB*/">
+ </picture>
  <div id="loadLayout">
-  <div id="posterFrame"><img id="brisaCover" alt="Brisa · Benicàssim" width="1122" height="1402" fetchpriority="high" src="/*COVER*/"></div>
+  <picture id="posterFrame">
+   <source media="(orientation: portrait)" srcset="/*COVER_VERTICAL*/" width="1080" height="1440">
+   <img id="brisaCover" alt="Grand Theft Auto · Benicàssim" width="2240" height="1260" fetchpriority="high" src="/*COVER*/">
+  </picture>
   <div id="loadCard" hidden>
    <div id="loadPhoto"></div>
    <div id="loadCaption">
