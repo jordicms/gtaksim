@@ -135,9 +135,12 @@ export const aceras=[
  [camp,1,fondo([0,7.26],[84,7.26],[119,6.99])],
  // El retranqueo de la bodega permite ensanchar el paso de 85 cm.
  [34379223,-1,fondo([0,3.2],[11.2,3.34],[21.4,3.51])],
- [carles,-1,fondo([0,6.85],[8.4,5.86],[16.8,5.86],[19.6,6.81],[42,6.81],[44.8,5.54])],
+ [carles,-1,fondo([0,6.85],[8.4,5.86],[16.8,5.86],[19.6,6.81],[42,6.81],[44.8,5.54],
+   [68.8,5.54],[75.6,6.2],[77,6.88])],
  [carles,1,fondo([0,3.34],[2.8,3.34],[5.6,8.52],[7.5,8.13],[8.4,6.91],
-   [11.2,4.54],[12.5,3.32],[13,3.14],[19.6,3.16],[28,2.93],[33.6,2.93],[47.6,3.58])],
+   [11.2,4.54],[12.5,3.32],[13,3.14],[19.6,3.16],[28,2.93],[33.6,2.93],[47.6,3.58],[65.4,3.58],[72,4.12])],
+ [puerto,-1,fondo([0,6.88],[3.6,8.52],[7.2,9.3])],
+ [puerto,1,fondo([0,4.12],[3.5,4.52],[8.6,7.23],[13.2,9.52])],
  // V65–66. La explanada lateral se estrecha entre las cancelas y el
  // talud. Acaba antes del cierre y se conserva la entrada sin peldaño.
  [202962513,1,fondo([0,4.83],[5.6,4.83],[8.4,9.21],[30.8,6.68],[42,5.48],[47.6,5.48],[56,4.83])],
@@ -168,6 +171,12 @@ export function bocas(runs,map,borde,fondo){
    const d=borde(runs.get(34379223),0,inicio?-1:1)+(inicio?.58:0)
    r.openings.push({k:1,lo:inicio?0:r.length-d,hi:inicio?d:r.length})
  }
+ // La vuelta del final de Carles no es una intersección.
+ const fin=runs.get(carles),vuelta=runs.get(puerto)
+ fin.bend=vuelta.bend=true
+ fin.joinsEnd=vuelta.joinsStart=true
+ fin.openings=fin.openings.filter(o=>o.lo<.01)
+ vuelta.openings=vuelta.openings.filter(o=>o.lo>.01)
  // Prolongación del chaflán hasta la prolongación de la tangente.
  for(const [id,k,lo,hi] of [[586081322,0,48.77,57.52],[170245643,-1,50.89,60.89],
    [24020177,0,0,7.51],[586081107,0,5.11,14.47]]){

@@ -202,6 +202,17 @@ test('D1 · los accesos industriales, la bodega y las dos filas del paseo siguen
 
 test('D1 · el giro de Antonio Puerto solo tiene la cebra de Carles Salvador',()=>{
  const s=simulation(map)
+ const a=run(24020090),b=run(24020089)
+ for(const k of [-1,1]){
+   const borde=(r,u)=>r.at(u,k*edge(r,u,k))
+   cerca(dist(borde(a,a.length),borde(b,0)),0)
+   for(let i=-9;i<=8;i+=.1){
+     const r=i<0?a:b,u=i<0?a.length+i:i
+     assert.ok(!opening(r,u,k))
+     const p=r.at(u,k*(edge(r,u,k)+1.62))
+     assert.ok(d1.pavement(...p)>.01&&s.walkable(p,.32),'Curva en '+p)
+   }
+ }
  const enGiro=m=>dist(m.p,[-1172,435])<12
  assert.deepEqual(d1.marks.filter(enGiro).map(m=>m.id),[24020090])
  assert.deepEqual(s.crossers.filter(w=>enGiro(w.mark)).map(w=>w.mark.id),[24020090])

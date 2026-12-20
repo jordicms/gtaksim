@@ -63,6 +63,10 @@ export function elementos({run,row,add,place,sign}){
  row(run(puerto),-1,.62,'tree',[420.68,410.46,395.6,382.01,371.36],'plane')
  row(run(puerto),1,.58,'tree',[416.21,400.85,384.62],'plane')
  sign(run(puerto),379,3.15,'bus')
+ // V85–87. Banco frente a la curva y alcorque junto al rebaje.
+ add('bench',[-1172.99,442.22],-1.144,-1)
+ add('lamp',[-1177.19,439.32],-1.144,1)
+ place(run(carles),-1168.09,-2.87,'tree','small')
  sign(run(bodolz),382.14,2.56,'cycleWarn')
  // V41 y V77–79. La señal norte de giro y los aparcabicis ya
  // pertenecen a la plaza. La embocadura sur se protege en diagonal.

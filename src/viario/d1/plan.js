@@ -1,5 +1,5 @@
 import {perfiles,acceso,sustituidas,limites,enD1,aparcamiento,pasos,bocas,guiadas,aceras,completas} from './secciones.js'
-import {traza,bodolz,ejes} from './trazas.js'
+import {traza,bodolz,carles,ejes} from './trazas.js'
 import {configura} from './calle.js'
 import {defensas} from './enlace.js'
 import {pretiles} from './farja.js'
@@ -16,6 +16,9 @@ export const loteD1={
  // V40 y V81–84. Calzada asimétrica. La bici va al este en el
  // brazo norte y al oeste en el sur, siempre sobre asfalto.
  wides:[[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49],
+   // La angosta calzada frente a la bodega abre hasta 4,11 m
+   // en la vuelta a Antonio Puerto, sin variar el eje de la cebra.
+   [carles,-1,-1167.46,-1171.7,.365],[carles,1,-1167.46,-1171.7,.365],
    // V88. Arcén cebreado al este del tablero, fuera del carril.
    [173660883,-1,468.2,488.9,1.68]],
  configure:configura,fittings:elementos,draw:dibuja

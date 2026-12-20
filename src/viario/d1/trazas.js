@@ -25,6 +25,9 @@ export function traza(id,p){
    [-1430.96,602.31],[-1430.24,595.38],[-1429.67,577.29],p.at(-1)
  ])
  if(id===1150499669)return [p[0],[-1616.27,615.56],[-1612.49,613.72],[-1611.33,610.86],p.at(-1)]
+ // V85–87. La misma tangente a ambos lados del cambio de nombre
+ // cierra la curva sin crear un triángulo entre las dos aceras.
+ if(id===puerto)return [p[0],move(p[0],-.636,.92),...p.slice(1)]
  const cambios=ajustes.get(id)
  if(!cambios)return
  const linea=[p[0]]
@@ -33,5 +36,6 @@ export function traza(id,p){
    for(const [s,d] of cambios[j-1]??[])if(s>0&&s<l-.08)linea.push(move(a,yaw(a,b),s,d))
    linea.push(b)
  }
+ if(id===carles)linea.splice(-1,0,move(linea.at(-1),-.636,-.92))
  return linea
 }

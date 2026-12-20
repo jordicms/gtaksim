@@ -6,7 +6,7 @@ import {dist,move,yaw} from '../../geo.js'
 const perfiles=[
  ['zocalo',[[-1431.88,563.3],[-1432.31,594.9],[-1433.26,601.5],[-1437.75,626.2],[-1440.66,638.7],
    [-1440.35,648.5],[-1436.92,693.5],[-1434.13,699.8]]],
- ['balaustre',[[-1160.36,448.44],[-1141.32,452.52],[-1115.38,457.89],[-1099.73,460.84],[-1084.78,462.14],
+ ['balaustre',[[-1183.18,437.68],[-1176.88,441.05],[-1167.94,445.12],[-1160.36,448.44],[-1141.32,452.52],[-1115.38,457.89],[-1099.73,460.84],[-1084.78,462.14],
    [-1042.83,465.76],[-1033.54,466.67]]],
  ['balaustre',[[-1015.11,467.88],[-996.55,469.34],[-984.13,468.89],[-971.72,467.28],
    [-962.61,464.61],[-946.11,457.31],[-909.03,433.26],[-900.2,426.41]]],
@@ -23,7 +23,7 @@ const lineas=perfiles.flatMap(([tipo,pts])=>pts.slice(1).map((b,i)=>{
 export const pretiles=lineas.map(({a,b,t,w})=>[
  move(a,t,0,-w/2),move(a,t,0,w/2),move(b,t,0,w/2),move(b,t,0,-w/2)
 ])
-export function margenes({viario,batch,height,palm,strip,paving,paint}){
+export function margenes({viario,batch,height,palm,strip,paving,paint,asphalt}){
  palm(-1024.99,603.53,4.36)
  for(const {a,t,l,tipo,w} of lineas){
    const balaustre=tipo==='balaustre',bajo=tipo==='zocalo',verde=tipo==='verde'
@@ -51,6 +51,11 @@ export function margenes({viario,batch,height,palm,strip,paving,paint}){
      }else for(const y of [.51,.81])pieza(0,y,.054,.062,largo+.012,c,g)
    }
  }
+ // El bordillo interpola el cambio de anchura antes del punto
+ // de apertura. Completar el firme bajo las dos pequeñas cuñas.
+ const carles=viario.runs.get(24020090),inicio=carles.wides[0].lo
+ for(const k of [-1,1])strip(asphalt,carles.at(inicio-1.6,k*1.87),
+   carles.at(inicio+.1,k*1.87),.5,0,.004,'#ffffff')
  // La vía ciclista sobre el andén sigue la curva de la balaustrada.
  const carril=[[-1095.06,458.57],[-1084.96,459.64],[-1042.37,463.36],[-1033.51,464.32]]
  const este=[[-1017.78,466.02],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-900.02,424.01]]

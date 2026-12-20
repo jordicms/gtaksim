@@ -260,7 +260,10 @@ export function footHeight(runs,corners=[]){
      // de su calzada. En el paseo manda la loseta de la ruta peatonal.
      if(!outer(r,s,k)&&!tiled(r))continue
      const joined=s===0&&r.joinsStart||s===r.length&&r.joinsEnd
-     if(d>Math.max(outer(r,s,k),r.w/2)||d>Math.abs(offset)+(joined?1e-10:.03))continue
+     if(d>Math.max(outer(r,s,k),r.w/2))continue
+     // En el exterior de una curva continua la proyección puede
+     // caer en un vértice interior. Allí la acera sigue en abanico.
+     if(d>Math.abs(offset)+(joined?1e-10:.03)&&!(r.bend&&s>0&&s<r.length))continue
      if(r.kind==='alameda'){
        if(s>5.22&&s<r.length-3.85)y=Math.max(y,.047)
        continue
