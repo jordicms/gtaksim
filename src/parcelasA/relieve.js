@@ -1,3 +1,4 @@
+import {curvedLoggias} from './mediasLunas.js'
 import {terraceRun} from './balconadas.js'
 import {foldingGallery} from './curvas.js'
 import {corteksim} from './corteksim.js'
@@ -125,6 +126,8 @@ function opening(slot,a,n,f){
 }
 
 export function elevationWall(walls,tiles,block,i,f){
+ if(f.continuation)return
+ if(f.magna)return curvedLoggias(walls,tiles,block,f.magna)
  const a=axes(block,i),{point,length,level,levels,height,bottom,at}=a
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
@@ -416,7 +419,7 @@ export function elevationWall(walls,tiles,block,i,f){
  }
 }
 export function elevationTrim(writer,block,i,f){
- if(f.hall||f.lunas)return
+ if(f.continuation||f.magna||f.hall||f.lunas)return
  const a=axes(block,i),{point,rot,length,level,levels,height,at}=a
  const {trim=ivory,cap}=f
  const bar=(c,x,y,d,w,h,t,tilt=0,roll=0)=>writer.block(c,...point(x,y,d),w,h,t,rot,tilt,roll)

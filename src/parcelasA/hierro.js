@@ -11,6 +11,20 @@ export function ironwork(gate,{at,grade,face,block}){
  }
  const flat=(x,r,y,z,tint,t=.026)=>face(tint,null,p(x,y,t),p(r,y,t),p(r,z,t),p(x,z,t))
  const crown=i=>h+bow*4*i*(1-i)
+ if(iron==='bastidor'){
+   const split=w*.323
+   for(const z of [.054,.475,.963,1.465,h-.025])bar(0,z,w,z,.048,.035)
+   bar(split,0,split,h,.08,.047)
+   flat(0,w,.055,.466,c,.019)
+   return
+ }
+ if(iron==='dosTramos'){
+   const n=Math.floor(w/.183)
+   bar(0,h*.708,w,h*.708,.055,.041)
+   for(let j=1;j<n;j++)bar(w*j/n,.076,w*j/n,h*.708,.039,.037)
+   for(let j=1;j<3*n;j++)bar(w*j/(3*n),h*.708,w*j/(3*n),h-.042,.01,.036)
+   return
+ }
  if(iron==='diamantes'){
    const n=Math.max(1,Math.round(w/.153))
    for(let j=1;j<n;j++)bar(w*j/n,.076,w*j/n,h-.045,.019,.016)

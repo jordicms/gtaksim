@@ -7,11 +7,12 @@ import {survey} from '../src/survey.js'
 import {keepLine,lotPlan} from '../src/parcelasA/parcelas.js'
 import {xy as p,origin,deck,piers} from '../src/parcelasA/plataforma.js'
 import {parkingPlan} from '../src/parcelasA/chapa.js'
-import {surveyedFaces,validCorte} from '../src/parcelasA/alzados.js'
+import {surveyedFaces,validCorte,elevations} from '../src/parcelasA/alzados.js'
 import {trips} from '../src/trips.js'
 import {shopPin} from '../src/shopRoutes.js'
 import {poolIndex} from '../src/pools.js'
 import {Surface} from '../src/art.js'
+import {privateGround} from '../src/parcelasA/porches.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {walk,lineSafe} from '../scripts/parcelas-a/pie.mjs'
 
@@ -117,4 +118,33 @@ test('cierres de Capri · lamas y rombos sin coordenadas degeneradas',()=>{
      assert.ok(g.p.every(Number.isFinite)&&g.uv.every(Number.isFinite),row.id)
    }
  }
+})
+
+test('Villa Magna · planta baja libre entre los dos cuerpos y dos descensos cerrados',()=>{
+ const doors=lots.rows.filter(t=>t.plot===1088)
+ assert.equal(doors.length,2)
+ for(const wall of doors){
+   for(const {u,w,recess,basement} of wall.entries){
+     round(wall.id,[wall.point(u,-2.36),wall.point(u,-.511),wall.point(u,recess-.417)])
+     assert.ok(!s.walkable(wall.point(u,recess)))
+     if(basement){
+       assert.ok(w>3.7)
+       assert.equal(lots.ramps.filter(t=>t.lot===wall.id).length,1)
+       assert.ok(!s.walkable(wall.point(u,4)))
+     }
+   }
+ }
+ const [a,b]=doors
+ round('paso bajo ambos edificios',[a.point(30,3.147),[-337.041,-54.316],[-338.103,-40.483],
+   [-337.563,-34.235],[-319.714,-32.793],[-319.433,-5.514],[-329.372,-3.664],
+   [-333.197,4.676],[-334.356,18.364],b.point(27.251,3.357),b.point(27.251,.712)])
+ for(const [id,,,,f]of surveyedFaces.filter(t=>t[4].magna)){
+   for(const [a,,b]of f.magna.ground)assert.ok(!s.walkable([(a[0]+b[0])/2,(a[1]+b[1])/2]))
+   const buildings=data.buildings.slice(),p=buildings[id].p.slice()
+   p[f.whole[1]]=[0,0]
+   buildings[id]={...buildings[id],p}
+   assert.ok(!elevations(buildings).has(buildings[id]))
+   assert.equal(privateGround({buildings})[id],buildings[id])
+ }
+ for(const i of [0,1,2,3,8])assert.deepEqual(keepLine(lots.cut,data.walls[203][1],i),[])
 })

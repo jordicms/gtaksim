@@ -45,6 +45,11 @@ function entrance(c,w,h){
 }
 
 export function supermarketView(view,site){
+ // Lettered tiles of the adjoining gate on the far side of the ramp.
+ // Use the two strips below the intercoms, at the actual wall plane.
+ const start=[-304.7,-60.4,-Math.atan2(-3.5,-59.6)]
+ for(const [text,u] of [['RESIDENCIAL',27.948],['VILLA MAGNA',31.959]])
+   kit(view,offset(start,u,.047)).sign(text,0,0,.664,1.584,.111,'#f8f2de','#856044')
  const {height,paving,paintedWall}=view
  const base=height(-417,-65)
  const banner=(x,z,a,w,style)=>{

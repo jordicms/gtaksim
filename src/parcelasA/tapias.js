@@ -72,10 +72,10 @@ export function boundary(row,kit){
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
  for(const [a,end] of row.segmental?[]:row.spans){
-   const parts=Math.ceil((end-a)/4.3)
+   const parts=Math.ceil((end-a)/(row.stepped||4.3))
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
-     const lo=grade(l),rise=grade(r)-lo
+     const lo=grade(row.stepped?(l+r)*.5:l),rise=row.stepped?0:grade(r)-lo
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
@@ -87,6 +87,10 @@ export function boundary(row,kit){
          plane(c,null,l,r,lo-.487,lo+h,-.007,rise)
          plane(back,null,l,r,lo-.487,lo+h,thickness+.011,rise)
        }
+     }
+     if(row.stepped){
+       // Two level soldier courses. The wall below them absorbs the grade.
+       for(const v of [-.25,-.107])solid(colour,finish,l,r,y+v,y+v+.106,-.028,thickness+.055)
      }
      if(cap){
        solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise)
@@ -130,7 +134,7 @@ export function boundary(row,kit){
    }else block(c,u,y+(h-.48)*.5,w/2,w,h+.48,w)
    if(coping){
      block(coping,u,y+h+.044,w/2,w+.067,.088,w+.067)
-     if(shape==='farol'||shape==='farolClaro')pierLamp(painter,u,y+h+.088,w/2,shape==='farolClaro'?c:undefined)
+     if(shape==='farol'||shape==='farolClaro'||shape==='farolMarfil')pierLamp(painter,u,y+h+.088,w/2,shape==='farolMarfil'?'#fffbf2':shape==='farolClaro'?c:undefined)
      if(shape==='tiesto')pierPot(kit,at,u,y+h+.088,w)
      if(shape==='bola')trim.add(ball,coping,...at(u,y+h+.211,w/2),.143,.143,.143)
      if(shape==='piña'){

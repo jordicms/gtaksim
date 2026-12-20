@@ -5,7 +5,7 @@ import {stairCurve} from './torreta.js'
 import {dist} from '../geo.js'
 import {balconyPosts} from './curvas.js'
 import {posts52} from './plataforma.js'
-import {surveyedFaces,edgeId,validCorte} from './alzados.js'
+import {surveyedFaces,matches,validCorte} from './alzados.js'
 
 // A BU ring can represent the outside of an upstairs gallery. Recess
 // ONLY the walkable bays of its ground floor. Return each pier to the
@@ -16,7 +16,11 @@ export function privateGround(map){
  const joined=validCorte(buildings),rings=new Set()
  for(const [id,i,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
-   if(!b||edgeId(b,i)!==stamp)continue
+   if(!matches(b,i,stamp,f))continue
+   if(f.magna){
+     arcades.set(id,f.magna.ground)
+     continue
+   }
    if(f.joint==='52'){
      if(joined)rings.add(id)
      continue

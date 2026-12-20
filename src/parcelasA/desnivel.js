@@ -51,6 +51,28 @@ export function driveway(row,gate,{at,grade,face,block,plane}){
  plane(gate.shutter??'#64554b','persiana',l,r,z1-.065,top,depth-.115)
  for(const x of [l-.075,r+.075])block(tint,x,z1+1.076,depth-.112,.19,2.54,.236)
  block(tint,u+sweep,top+.051,depth-.048,w+.361,.226,.41)
+ if(gate.roofed){
+   // The long sheet roof is independent of the slope of the descent.
+   const [first,high,fall,shade]=gate.roofed
+   const c='#4a4b4d',span=half+.089
+   const bar=(side,z,h=0)=>at(x(side*span,z),z0+high+fall*(z-first)/(depth-first)+h,z)
+   for(const dir of [-1,1]){
+     const p=(z,h)=>bar(dir,z,h)
+     face(c,null,p(first,0),p(depth,0),p(depth,-.137),p(first,-.137))
+     for(let i=0;i<5;i++){
+       const z=first+i*(depth-first)/4,a=x(dir*span,z),lo=grade(a,z)-.203,hi=p(z,-.019)[1]
+       block(c,a,(lo+hi)/2,z,.088,hi-lo,.102)
+     }
+   }
+   for(const [z,d]of [[first,1],[depth,-1]]){
+     face(c,null,bar(-1,z),bar(1,z),bar(1,z,-.139),bar(-1,z,-.139))
+     for(let j=0;j<21;j++){
+       const s=j/10.5-1
+       face('#b8b2a1',null,bar(s,z,.031),bar(s+.054,z,.031),bar(s+.054,z+d*.611,.031),bar(s,z+d*.611,.031))
+     }
+   }
+   for(const v of [0,-.116])face(shade,null,bar(-1,first,v),bar(1,first,v),bar(1,depth,v),bar(-1,depth,v))
+ }
  if(canopy){
    const h=top-.068
    block('#c8b49b',u+sweep,h,depth-1.026,w+.199,.111,2.084)
