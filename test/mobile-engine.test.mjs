@@ -1,0 +1,150 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {frameLoop,validCheckpoint,checkpoint} from '../src/mobileSession.js'
+import {qualityController,settings} from '../src/mobileQuality.js'
+import {loadQueue} from '../src/loadQueue.js'
+import {signCache} from '../src/signCache.js'
+import {cadence,classify} from '../src/mobileDiagnostics.js'
+import {jobs} from '../src/jobs.js'
+import {readFileSync as read} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+import {createHash} from 'node:crypto'
+import {setImmediate as tick} from 'node:timers/promises'
+
+test('Los fotogramas lentos cuentan y una sesión abierta no atribuye la causa del cierre',()=>{
+ const data=cadence([...Array(94).fill(16),40,40,40,40,70,630])
+ assert.deepEqual([data.p50,data.p95,data.p99,data.max],[16,40,70,630])
+ assert.match(classify({closed:true},'navigate'),/Navegación/)
+ assert.match(classify({},'reload'),/posible/)
+ assert.match(classify({lost:true},'navigate'),/Contexto/)
+ assert.match(classify({request:'manual'},'reload'),/solicitada/)
+ assert.match(classify({closed:true},'reload'),/sin petición/)
+ assert.match(classify(null,'navigate',true),/Descarte/)
+})
+
+test('Un solo RAF tras visibilidad, pageshow y restauraciones repetidas',()=>{
+ const pending=new Map()
+ let id=0,frames=0
+ const clock=frameLoop(()=>frames++,fn=>{pending.set(++id,fn);return id},n=>pending.delete(n))
+ for(let i=0;i<100;i++){
+   clock.start();clock.start();clock.start()
+   assert.equal(pending.size,1)
+   const fn=pending.get(id);pending.delete(id);fn(i)
+   assert.equal(pending.size,1)
+   clock.stop();clock.stop();assert.equal(pending.size,0)
+ }
+ assert.equal(frames,100)
+})
+
+test('La recuperación valida coordenadas, antigüedad y cámara y parte con velocidad cero',()=>{
+ const data={car:[12,10],foot:[1,2],at:Date.now(),cam:3,time:410,angle:0,parkAngle:1.2}
+ assert.ok(validCheckpoint(data,data.at))
+ for(const invalid of [{foot:[1,NaN]},{car:[0,Infinity]},{at:data.at-86400000},{cam:4}]){
+   assert.ok(!validCheckpoint({...data,...invalid},data.at))
+ }
+ const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+ try{
+   Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:()=>JSON.stringify(data)}})
+   const s={free(){},travel(){this.speed=0},net:{snap:()=>({e:{},d:1})},player(){return this.foot},
+     safe:()=>true,walkable:()=>true,tick(){}}
+   assert.equal(checkpoint().recover(s),3)
+   assert.deepEqual(s.foot,data.foot)
+   assert.deepEqual(s.car,data.car)
+   assert.equal(s.speed,0)
+ }finally{
+   if(old)Object.defineProperty(globalThis,'localStorage',old)
+   else delete globalThis.localStorage
+ }
+})
+
+test('Presupuesto de rótulos, reuso y expulsión sin invalidar otra copia visible',()=>{
+ const cache=signCache(10),mesh=x=>({position:{x,z:0},material:{}})
+ let disposed=0,created=0
+ const paint=()=>({image:{width:512,height:128},dispose(){disposed++},id:++created})
+ const a=mesh(0),b=mesh(155)
+ cache.add(a,'igual',paint);cache.add(b,'igual',paint)
+ cache.update(80,0,100)
+ assert.equal(a.material.map,b.material.map)
+ cache.update(155,0,100)
+ assert.equal(a.material.map,null);assert.equal(b.material.map.id,1)
+ assert.equal(disposed,0)
+ cache.update(800,0,100)
+ assert.equal(disposed,1);assert.equal(cache.stats().bytes,0)
+ cache.update(0,0,100);assert.equal(a.material.map.id,2)
+ cache.dispose();assert.equal(disposed,2)
+})
+
+test('Automático ignora pausas y 30 Hz, baja con carga sostenida y tarda más en recuperar',()=>{
+ const c=qualityController(true)
+ let now=1
+ const advance=(dt,n)=>{for(let i=0;i<n;i++)c.sample(now+=dt,true)}
+ advance(33.33,900);assert.equal(c.stage,4)
+ c.sample(now+=9000,false);advance(60,40);assert.equal(c.stage,4)
+ advance(60,110);assert.equal(c.stage,5)
+ advance(16,1900);assert.equal(c.stage,5)
+ advance(16,1300);assert.equal(c.stage,4)
+ advance(16,6000);assert.equal(c.stage,3)
+ assert.equal(settings(5,true).ground.detail,95)
+ assert.equal(settings(0,false).samples,4)
+ assert.equal(settings(1,false).post,false)
+ assert.equal(settings(2,false).shadows,1024)
+})
+
+test('Las tareas de sectores se limitan y se retiran antes de adquirir memoria',async()=>{
+ const q=loadQueue(1),cancel=new AbortController()
+ let finish
+ const first=q.submit(null,()=>new Promise(r=>finish=r))
+ const queued=q.submit(cancel.signal,()=>assert.fail('generación cancelada'))
+ const last=q.submit(null,()=>42)
+ cancel.abort()
+ await assert.rejects(queued,{name:'AbortError'})
+ assert.equal(q.stats().backlog,1)
+ finish('ok')
+ assert.deepEqual(await Promise.all([first,last]),['ok',42])
+ assert.equal(q.stats().peak,1)
+ const worker={postMessage(){},terminate(){}},pool=jobs('test',()=>worker)
+ pool.run('shell',{},new AbortController().signal,()=>{})
+ for(let n=0;n<100;n++){
+   const controller=new AbortController()
+   pool.run('shell',{},controller.signal,()=>assert.fail())
+   controller.abort()
+ }
+ assert.equal(pool.pending(),1)
+ assert.equal(pool.counters.cancelled,100)
+ pool.dispose()
+})
+
+test('PWA sin descarga masiva al visitar, caché verificada, sin duplicados y navegación sin red',async()=>{
+ const handlers={},storage=new Map(),scope='https://example.test/brisa/'
+ const bytes=new TextEncoder().encode('sector')
+ const hash=createHash('sha256').update(bytes).digest('hex')
+ const url=scope+'zones/'+hash+'.gz'
+ let downloads=0,offline=false,result
+ const self={registration:{scope},addEventListener:(k,fn)=>handlers[k]=fn}
+ const cache={keys:async()=>[...storage.keys()].map(url=>({url})),delete:async k=>storage.delete(k),
+   put:async(k,v)=>storage.set(k,v),match:async k=>storage.get(k)?.clone()}
+ runInNewContext(read('src/sw.js','utf8'),{self,crypto,caches:{open:async()=>cache},URL,Response,
+   setTimeout,clearTimeout,fetch:async()=>{if(offline)throw Error('offline');downloads++;return new Response(bytes)}})
+ const send=async data=>{
+   const pending=[]
+   handlers.message({data,source:{postMessage:v=>result=v.brisa},waitUntil:p=>pending.push(p)})
+   await Promise.all(pending)
+ }
+ storage.set('obsolete',new Response('old'))
+ await send({prune:[hash]})
+ assert.equal(downloads,0);assert.equal(storage.size,0)
+ await send({sectors:[hash]})
+ assert.equal(result.stored,1);assert.equal(downloads,1)
+ await send({sectors:[hash]})
+ assert.equal(downloads,1);assert.ok(storage.has(url))
+ offline=true
+ storage.set(scope+'index.html',new Response('juego'))
+ function get(url,mode){
+   let promise
+   handlers.fetch({request:{url,method:'GET',mode,headers:new Headers()},respondWith:p=>promise=p,waitUntil(){}})
+   return promise
+ }
+ assert.equal(await (await get(scope+'?diagnostico','navigate')).text(),'juego')
+ assert.equal(await (await get(url)).text(),'sector')
+ await tick()
+})
