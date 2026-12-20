@@ -41,7 +41,7 @@ export function solana({slab,quad,panel},{point,at,height,length},f,tiles){
      if(j===13)quad(trim,p(14,-.119,0),p(14,.119,0),p(14,.119,v),p(14,-.119,v))
    }
  }
- for(const [t,b,z,w]of f.flowers||[]){
+ for(const [t,b,z,w,foliage]of f.flowers||[]){
    const center=at(t)
    if(!tiles){slab('#557137',center,b-.154,w,.379,z+.042,z-.071);continue}
    for(let j=0;j<38;j++){
@@ -52,7 +52,7 @@ export function solana({slab,quad,panel},{point,at,height,length},f,tiles){
      for(let k=0;k<4;k++){
        const a=Math.sin(j+k*61)*.125,c=Math.cos(j*2+k)*.12
        const v=s=>point(x+a+.048*Math.sin(s),y+c+.039*Math.cos(s),d+.012+.02*Math.cos(j+s))
-       quad(k%2?'#b1316f':'#a92182',v(0),v(1.57),v(3.14),v(4.71))
+       quad(foliage??(k%2?'#b1316f':'#a92182'),v(0),v(1.57),v(3.14),v(4.71))
      }
    }
  }

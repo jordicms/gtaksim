@@ -12,13 +12,15 @@ const strokes=[
  [[.5,.505],[.14,.616],[.096,.85],[.401,1],[.834,.924],[.898,.674],[.5,.505],[.118,.391],[.053,.151],[.381,0],[.774,.054],[.951,.226],[.84,.383],[.5,.505]]
 ]
 strokes.push(strokes[6].map(([x,y])=>[1-x,1-y]))
+strokes.B=[[.036,0],[.036,1],[.596,1],[.831,.933],[.891,.76],[.81,.59],[.608,.516],
+ [.036,.516],[.68,.516],[.941,.414],[.967,.208],[.869,.056],[.591,0],[.036,0]]
 export function plates(row,{at,grade,face,block}){
  for(const [u,b,label,h=.115,ink='#2e2928',plaque,d=-.037]of row.numbers){
    const text=String(label),span=h*.698,base=grade(u)+b
    if(plaque)block(plaque,u,base+h*.5,d+.012,span*text.length+.062,h+.052,.021)
    for(let j=0;j<text.length;j++){
      const x=u+span*(j-(text.length-1)*.5)
-     const line=strokes[Number(text[j])]
+     const line=strokes[text[j]]
      const p=([u,y],tx,tz)=>at(x+h*(u-.5)*.479+tx,base+h*y+tz,d)
      for(let i=1;i<line.length;i++){
        const a=line[i-1],b=line[i],dx=(b[0]-a[0])*.479,dy=b[1]-a[1]

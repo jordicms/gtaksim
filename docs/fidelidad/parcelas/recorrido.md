@@ -228,3 +228,21 @@ La primera prueba conjunta encontró un roce en la terminación de la vía 24034
 | Remolins, a pie | −295,96 / 32,91 | −294,84 / 32,97 | 3,10 / 3,09 | 1,117 | 6dd |
 
 **Comprobación de paso.** Se ha caminado por fuera hasta las ocho hojas cerradas, por el frente de Torre, el de la Corte y frente al portón doble de Remolins. En el interior se han atravesado las bandas longitudinales entre marquesinas y la vuelta detrás de las plazas. La nueva geometría solo bloquea en los soportes. Se descarta la vista elevada `b8-mancha` por desplazamiento de la cámara. [Comparación desde Torre](comparar.html#a6-verdeblanco) y [desde Remolins](comparar.html#b8-remolinsazul).
+
+### El 62 y el 62 B de la Corte · A6 frente a A7
+
+**CP 1085 y 1086, BU 79–82.** F1085 y F1086 dan la lectura general. La placa de la puerta blanca se lee en 6ck. De izquierda a derecha desde la Corte se ve el garaje de hierro oscuro con la enredadera sobre el muro, la casa blanca con dos rejas juntas y una tercera tras el portal de piedra, y el amarillo de la finca contigua. Retícula de nudos en las rejas, dos chimeneas y seis huecos seguidos entre paños de ladrillo en el costado (6ch, 6ci, 6dg). El balcón grande del 62 B tiene dos boquillas cerámicas y un tabique bajo en el centro. Los dos pequeños tienen una boquilla cada uno y vuelven con la misma curva y moldura escalonada (6cg y 6df). El vecino 62 tiene un único faldón, baranda estrecha, rombos dorados, chapa blanca inferior y dos pequeñas placas 4 y 62 (6ce, 6cf).
+
+**Hacia Torre.** Forja de puntas, lazos y rombos sobre murete bajo, con dos hojas entre pilares rematados en punta y un frente de chapa detrás. Se ha trabajado el propio volumen 79, también en las cinco caras cortas de la vuelta. La persiana gris y el tejaroz corresponden a su extremo junto a la torre del 9 (6by y 6cd). Se han ajustado las alturas del volumen bajo y el arranque del tejado amarillo por comparación con las puertas. Pendientes el interior de la finca que oculta el portón, el BU 81 y los huecos de los patios. Quedan estimados la profundidad de los huecos y los tonos vistos en sombra.
+
+| Encuentro cerrado | Izquierda x / z | Derecha x / z | Cotas | Luz (m) | Vista |
+|---|---|---|---|---|---|
+| Persiana bajo losa | −210,38 / −55,97 | −214,26 / −56,17 | 2,79 / 2,82 | 3,883 | 6by |
+| Forja de Torre | −201,31 / −55,50 | −203,09 / −55,59 | 2,70 / 2,72 | 1,780 | 6cd |
+| Garaje de La Corte | −186,58 / −26,84 | −186,09 / −30,99 | 2,45 / 2,47 | 4,183 | 6ch |
+| Portillo del 62 B | −185,43 / −37,67 | −185,37 / −39,07 | 2,50 / 2,50 | 1,402 | 6ck |
+| Reja del 62 | −185,01 / −46,08 | −184,93 / −47,91 | 2,53 / 2,53 | 1,837 | 6cf |
+
+**Prueba.** Aproximaciones independientes a los cinco cierres y 122,8 m a pie de ida y vuelta por la esquina. La colisión se conserva en la hoja o reja exterior. Se ha corregido una persiana superior que se dibujaba delante de la puerta y comprobado de nuevo el número. [Frente de la casa](comparar.html#a6-forjapiedra) y [tramo de verja](comparar.html#a6-forjalazo).
+
+**Revisión de los extremos de A6.** A las casas ya tratadas les quedan seis caras de relleno que el inventario de frentes enumera de manera independiente. Diez muestras por lado, a 5 cm de la cara, dan contacto en 99.3 con 103, 190.0 con 189, 432.5 con 431 y 477.5 con 476. No se cuenta el encuentro cubierto como un portal, ni se afirma haber visto los paños altos. Siguen sin comprobar desde cerca los costados que miran a otros jardines de 407.2 y 431.1 y los cuerpos de servicio ocultos. CP 1166 corresponde al espacio entre conjuntos, sin edificio de vivienda asociado en BU. La marca de A6 es **parcial** hasta cotejar esos laterales. El itinerario de calle sí queda jugable.

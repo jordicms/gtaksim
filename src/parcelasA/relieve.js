@@ -1,3 +1,4 @@
+import {locksmith,streetScreen} from './cerrajeria.js'
 import {cornerSlab} from './voladizos.js'
 import {curvedLoggias} from './mediasLunas.js'
 import {terraceRun} from './balconadas.js'
@@ -145,7 +146,8 @@ export function elevationWall(walls,tiles,block,i,f){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
+ if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
  else if(!f.porticoSide)panel(tone,0,low,0,length,height-low)
  // The decorated front is sometimes higher than the roof behind it.
@@ -331,6 +333,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.station)stationDetails(paint,a,f,far)
  if(f.turret)roundStair(paint,a,f,low,far)
  if(f.sails)shades(paint,a,f)
+ if(f.rods||f.mouldings||f.numbers||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
  if(f.skirt||f.cheek||f.flowers||f.vane)solana(paint,a,f,tiles)
  if(f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
  if(f.lozenges)lozenges(paint,a,f,far)

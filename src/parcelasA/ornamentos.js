@@ -94,6 +94,41 @@ export function ornaments(c,{rect,pen,line,circle,bg}){
      rect('#abb0a8',132,0,2,256)
      for(let j=0;j<7;j++)rect('#b2839e',177,110+j*7,53-j*3,2)
    },
+   laja(){
+     bg('#afa498')
+     const rng=random(657)
+     for(let j=0;j<6;j++){
+       const y=j*42.67
+       for(let x=-44*rng();x<256;){
+         const w=30+rng()*55,corner=2+7*rng(),v=rng()*3+1
+         c.beginPath()
+         for(const [a,b] of [[.7,6],[corner,v],[w*.67,1],[w-2,v],[w-.5,24],[w-corner,40],[8,41],[1,40-v]])c.lineTo(x+a,y+b)
+         c.closePath()
+         c.fillStyle=['#e9dfd0','#fbf3e7','#f9efe0','#e8ded3','#e6dacd'][Math.floor(rng()*5)]
+         c.fill()
+         line('#ffffff89',3,[x+2,y+7],[x+corner,y+v+2],[x+w-6,y+3])
+         line('#7d6a5a51',2,[x+4,y+38],[x+w-corner-2,y+39],[x+w-2,y+26])
+         x+=w
+       }
+     }
+     wear(701,3600,'#957d642b')
+   },
+   crema(){
+     bg('#434040')
+     rect('#eee6d0',11,4,234,254)
+     rect(white,15,7,229,248)
+     for(const [a,b]of [[25,138],[151,241]]){
+       rect('#bcb7aa',30,a,196,b-a)
+       rect(cream,33,a+1,189,b-a-3)
+       rect('#d6d3c4',45,a+6,166,b-a-11)
+       rect('#fffdf3',48,a+7,159,b-a-14)
+       line(white,4,[35,b-2],[223,b-2],[223,a+3])
+     }
+     circle(128,78,3.8,ink)
+     rect('#aca89f',19,123,11,26)
+     circle(24,128,6.1,'#716c5f')
+     rect('#877356',25,125,34,4)
+   },
    portada(){
      bg('#2e3030')
      for(let x=3;x<255;x+=16)rect('#594c40',x,0,14,256)

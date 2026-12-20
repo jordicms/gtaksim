@@ -4,7 +4,7 @@ import data from '../data/benicassim.json' with {type:'json'}
 import {dist,yaw} from '../src/geo.js'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
-import {keepLine,lotPlan} from '../src/parcelasA/parcelas.js'
+import {keepLine,lotPlan,lineFrame} from '../src/parcelasA/parcelas.js'
 import {xy as p,origin,deck,piers} from '../src/parcelasA/plataforma.js'
 import {parkingPlan} from '../src/parcelasA/chapa.js'
 import {surveyedFaces,validCorte,elevations} from '../src/parcelasA/alzados.js'
@@ -170,4 +170,24 @@ test('Torre y Remolins · cinco hojas verdes y tres blancas. Pasillos entre las 
   [[-194.881,9.201],[-194.047,2.079],[-192.077,-8.178],[-191.22,-14.169],[-193.09,-18.502],[-218.88,-19.896]]
  ]
  for(const path of lanes)round('pasillo '+path[0],path,1.14)
+})
+
+test('La Corte · cinco cierres enrasados y giro a pie del 62 al 62 B',()=>{
+ const turns=[[-216.613,-56.983],[-186.354,-55.497],[-184.352,-54.214],[-183.842,-53.108],
+   [-185.155,-31.82],[-186.031,-25.698]]
+ for(let i=1;i<turns.length;i++)assert.ok(lineSafe(s,turns[i-1],turns[i]))
+ let count=0
+ for(const [id,i,,,f]of surveyedFaces.filter(t=>[79,80,82].includes(t[0]))){
+   const ring=data.buildings[id].p
+   const {point,length}=lineFrame({a:ring[(i+1)%ring.length],b:ring[i]})
+   const openings=f.screenWall?.door?[f.screenWall.door]:
+     f.loggias?.filter(t=>t.from===0&&t.wall<.275).map(t=>[t.t*length,t.w])??
+     f.ground?.map(([t,w])=>[t*length,w])??[]
+   for(const [u]of openings){
+     round(id+'.'+i,[point(u,-1.757),point(u,-.366)])
+     assert.equal(s.walkable(point(u,.032)),false)
+     count++
+   }
+ }
+ assert.equal(count,5)
 })

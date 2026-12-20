@@ -57,8 +57,8 @@ export function loggias(brush,a,f,low,far){
          if(!far)quad(tint,v(j,0,.03),v(j+1,0,.03),v(j+1,rim,.03),v(j,rim,.03))
        }
      }
-     if(box.slots)for(const [t,w,b,h,pattern,paint='#ffffff',rail] of box.slots){
-       const u=l+box.w*t
+     if(box.slots)for(const [t,w,bottom,h,pattern,paint='#ffffff',rail] of box.slots){
+       const u=l+box.w*t,b=bottom+(box.relative?y:0)
        if(box.timber&&pattern==='lacado'){
          panel('#483326',u,b-.03,-d+.018,w+.078,h+.064)
          panel(paint,u,b,-d+.026,w,h)

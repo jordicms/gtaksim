@@ -11,6 +11,7 @@ export const pieces=[
 // less frequent details. Both the worker and the painter use this layout.
 export const extras={
  celosia:['travertino','roseton','lazada'],
+ mate:['crema','laja'],
  ojo:['mallorquin','gozne','talla'],
  piedra:['mamposteria','pelado','pintada'],
  sillar:['lavanda','portada','feston'],
