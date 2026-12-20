@@ -54,7 +54,7 @@
   {"name":"Carrer de la Torre Sant Vicent","faces":13,"metres":128,"shops":3,"plates":1,"point":[-709.6,-88.74],"walk":[-724.21,-86.38],"look":-0.7661},
   {"name":"Carrer de la Torre d'en Doménec","faces":14,"metres":71,"shops":0,"plates":1,"point":[-696.16,-523.8],"walk":[-693.98,-537.11],"look":0.73},
   {"name":"Carrer de la Vinya","faces":28,"metres":201,"shops":0,"plates":2,"point":[-1020.7,-538.3],"walk":[-1027.68,-546.86],"look":-0.8612},
-  {"name":"Carrer de les Creus","faces":11,"metres":98,"shops":2,"plates":1,"point":[-973.64,-238.96],"walk":[-960.13,-235.68],"look":1.8737},
+  {"name":"Carrer de les Creus","faces":11,"metres":98,"shops":3,"plates":1,"point":[-973.64,-238.96],"walk":[-960.13,-235.68],"look":1.8737},
   {"name":"Carrer de les Oliveres","faces":32,"metres":308,"shops":3,"plates":6,"point":[-1193.57,190.41],"walk":[-1191.67,202.3],"look":2.9646},
   {"name":"Carrer del 25 d'Abril","faces":18,"metres":88,"shops":0,"plates":2,"point":[-1274.3,-117.74],"walk":[-1274.15,-132.3],"look":-0.6417},
   {"name":"Carrer del Clot","faces":13,"metres":68,"shops":1,"plates":3,"point":[-817.2,-220.87],"walk":[-806.44,-225.34],"look":0.8833},

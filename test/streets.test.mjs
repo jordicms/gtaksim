@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
+import {retailBlocks} from '../src/shops.js'
 import {streetWalks,streetGuide} from '../scripts/calles.mjs'
 import {buildingIndex,dist,nearRoad,segment} from '../src/geo.js'
 import {survey,inlandPlan} from '../src/survey.js'
@@ -28,7 +29,23 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(labels.length,79)
  assert.equal(fronts.size,1245)
  assert.equal(directory.reduce((n,r)=>n+r.faces,0),1759)
- assert.equal(directory.reduce((n,r)=>n+r.shops,0),362)
+ // La fachada principal de Sapa Nails da a Les Creus. El segundo panel
+ // hacia Bayer pertenece al mismo local y no añade otra entrada.
+ const {fronts:retail}=retailBlocks(map,solid)
+ const creus=[],ids=[]
+ for(const edges of retail.values())for(const f of Object.values(edges)){
+   for(const shop of f.stores??[]){
+     if(shop.corner||f.way==null&&shop.id!=='hotel-sunna')continue
+     ids.push(shop.id)
+     if(roads.get(f.way)?.name==='Carrer de les Creus')creus.push(shop.id)
+   }
+ }
+ assert.deepEqual(creus.sort(),['azahar-1991','caliu','sapa-nails'])
+ assert.equal(directory.find(r=>r.name==='Carrer de les Creus').shops,creus.length)
+ assert.equal(ids.filter(id=>id!=='sapa-nails').length,362)
+ assert.equal(ids.length,363)
+ assert.equal(new Set(ids).size,ids.length)
+ assert.equal(directory.reduce((n,r)=>n+r.shops,0),ids.length)
  assert.equal(directory.reduce((n,r)=>n+r.plates,0),161)
 })
 test('El buscador respeta el grupo, admite varias palabras y normaliza acentos y apóstrofos',()=>{

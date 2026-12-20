@@ -61,7 +61,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de la Torre Sant Vicent](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-sant-vicent) | 13 | 128 | 3 | 1 |
 | [Carrer de la Torre d'en Doménec](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-torre-d-en-domenec) | 14 | 71 | 0 | 1 |
 | [Carrer de la Vinya](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-vinya) | 28 | 201 | 0 | 2 |
-| [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 2 | 1 |
+| [Carrer de les Creus](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-creus) | 11 | 98 | 3 | 1 |
 | [Carrer de les Oliveres](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-les-oliveres) | 32 | 308 | 3 | 6 |
 | [Carrer del 25 d'Abril](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-25-d-abril) | 18 | 88 | 0 | 2 |
 | [Carrer del Clot](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-del-clot) | 13 | 68 | 1 | 3 |
