@@ -54,7 +54,20 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
          if(tiles)strip(lo+.018,lo+.053,ceiling,.006)
          if(top)return
          const sill=y+height
-         if(tiles)strip(y,sill,rail,-.016,grille)
+         if(run.parapet){
+           const [rise,tint=edge,parts=1]=run.parapet
+           const foot=y+rise
+           strip(y,foot,tint)
+           if(tiles){
+             strip(foot-.045,foot+.01,ceiling,.018)
+             strip((foot+sill)/2,(foot+sill)/2+.023,rail)
+             for(let k=0;k<=parts;k++){
+               const f=k/parts,U=x+(u-x)*f,Z=a+(b-a)*f-.015
+               const p=(s,v)=>from(U+(end?0:s),Z+(end?s:0),v)
+               quad(rail,p(-.016,foot),p(.016,foot),p(.016,sill),p(-.016,sill))
+             }
+           }
+         }else if(tiles)strip(y,sill,rail,-.016,grille)
          strip(sill-.008,sill+.047,rail)
          if(glass){
            if(run.sill)strip(y,y+run.sill,edge,.035)
@@ -72,7 +85,7 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
          }
          if(end)return
          if(tiles){
-           strip(y+.089,y+.119,rail)
+           if(!run.parapet)strip(y+.089,y+.119,rail)
            // Folded fabric is attached to the next soffit.
            const next=atHeight(floor+1)-lip
            const c=(X,d,h)=>from(X,d-.069,h)
@@ -89,10 +102,25 @@ export function terraceRun({quad,slab},{point,length,level,levels,at},tiles,runs
        if(!j)fascia([l,0],points[0],true)
        if(j===count-1)fascia(points.at(-1),[r,0],true)
        if(top)continue
-       if(walls&&j){
-         const [depth,tint,pattern]=walls,h=y+level-lip
-         surface(tint,pattern,from(l,.012,y),from(l,depth,y),from(l,depth,h),from(l,.012,h))
-         if(tiles)slab(tint,l,y,.126,h-y,depth+.045,depth-.011)
+       if(walls&&(j||walls[3])){
+         const [depth,tint,pattern,bevel]=walls,h=y+level-lip
+         if(bevel){
+           // A short divider finishes with a downward chamfer. Truncate
+           // it at handrail height at the front of the cantilever.
+           const [back,front,w=.19,drop=.239]=bevel
+           const rib=u=>{
+             slab(tint,u,y-lip-drop,w,lip+drop+front,depth+.071,depth-.022)
+             const kink=depth-(back-front)
+             const A=(d,v)=>from(u,d,y+v)
+             quad(tint,A(0,0),A(depth,0),A(depth,front),A(0,front))
+             quad(tint,A(0,front),A(depth,front),A(kink,back),A(0,back))
+           }
+           rib(j?l:l+w/2)
+           if(j===count-1)rib(r-w/2)
+         }else{
+           surface(tint,pattern,from(l,.012,y),from(l,depth,y),from(l,depth,h),from(l,.012,h))
+           if(tiles)slab(tint,l,y,.126,h-y,depth+.045,depth-.011)
+         }
        }
        for(const [bay,n,lower,endDepth,l0=.012,r0=.988] of shades||[]){
          if(bay!==j||floor!==n)continue

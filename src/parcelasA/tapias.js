@@ -1,3 +1,4 @@
+import {boom} from './barrera.js'
 import {letterArch,grilles} from './arquivolta.js'
 import {sheetMetal} from './chapa.js'
 import {drawDeck} from './plataforma.js'
@@ -204,7 +205,8 @@ export function boundary(row,kit){
      solid(colour,finish,l,r,end,y+high,0,thickness)
      if(cap)solid(cap,null,l,r,y+high,y+high+.086,0,thickness+.033)
    }
-   if(leaf){
+   if(gate.boom)boom(gate,painter,capHeight(u))
+   else if(leaf){
      if(!gate.pad&&!gate.basement){
        // The bed of a garden can be lower than the collision surface.
        // Join a closed leaf to its private threshold even without a path.

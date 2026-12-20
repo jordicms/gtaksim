@@ -56,7 +56,8 @@ export function ironwork(gate,{at,grade,face,block}){
    const n=Math.max(2,Math.round(w/step))
    for(let i=0;i<n;i++){
      const x=l+w*(i+.5)/n
-     block(c,x,y+(h+.045)/2,d,thick,h-.045,.049)
+     const start=gate.apron?.[0]??.045
+     block(c,x,y+(h+start)/2,d,thick,h-start,.049)
    }
    for(const a of [.125,h-cross])block(c,u,y+a,d+.04,w,.048,.045)
    if(hinge)block(c,u,y+h*.492,d+.029,w,.052,.044)

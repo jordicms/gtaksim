@@ -30,10 +30,12 @@ import {tapiasTorre} from './tapiasTorre.js'
 import {tapiasRepos} from './tapiasRepos.js'
 import {tapiasDomingo} from './tapiasDomingo.js'
 import {tapiasTorreon} from './tapiasTorreon.js'
+import {tapiasCorte77} from './tapiasCorte77.js'
 // Coordinates follow the outer face, from left to right with the observer
 // in the street. Positive recess lies INSIDE the lot. A plot number indexes
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
+ ...tapiasCorte77,
  ...tapiasTorreon,
  ...tapiasDomingo,
  ...tapiasRepos,

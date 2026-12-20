@@ -8,6 +8,25 @@ const iron='#39383b',ivory='#fff9ec',rust='#a45f42',shadow='#696365'
 const mix=(l,r,f)=>l+(r-l)*f
 export function locksmith(brush,a,f,tiles){
  const {at,point,level,length}=a,{slab,panel,quad}=brush
+ // Square concrete screens with a smaller bar alternating direction
+ // inside each of the cells. On the skyline keep just the opening.
+ for(const [t,size,y,n,salt,colour=ivory,count=3]of f.squareGrids||[]){
+   const x=at(t),w=size/count
+   for(let j=0;j<n;j++){
+     const top=y+j*salt,left=x-size/2
+     panel('#4b4945',x,top,.048,size,size)
+     if(!tiles)continue
+     for(let k=0;k<=count;k++){
+       slab(colour,left+k*w,top,.056,size,.119)
+       slab(colour,x,top+k*w-.028,size,.056,.124)
+     }
+     for(let a=0;a<count;a++)for(let b=0;b<count;b++){
+       const u=left+(a+.5)*w,v=top+(b+.5)*w
+       if((a+b)%2)slab(colour,u,v-.026,w,.052,.11)
+       else slab(colour,u,v-w/2,.052,w,.111)
+     }
+   }
+ }
  for(const [t,w,y,h,d=.041,tint=iron,step=.156,knots=[.317,.733],frame] of f.rods||[]){
    const x=at(t)
    for(const v of [0,h])slab(tint,x,y+v-.021,w,.043,d+.026,d-.025)

@@ -344,7 +344,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.station)stationDetails(paint,a,f,far)
  if(f.turret)roundStair(paint,a,f,low,far)
  if(f.sails)shades(paint,a,f)
- if(f.rods||f.mouldings||f.numbers||f.blade||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
+ if(f.squareGrids||f.rods||f.mouldings||f.numbers||f.blade||f.cords||f.diamonds)locksmith(paint,a,f,tiles)
  if(f.skirt||f.cheek||f.flowers||f.vane)solana(paint,a,f,tiles)
  if(f.panels||f.ashlar||f.paves||f.valance||f.valances||f.bonnet||f.terraceRoom||f.machines)joinery(paint,a,f,tiles)
  if(f.lozenges)lozenges(paint,a,f,far)

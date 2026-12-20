@@ -71,7 +71,7 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
    }
    return
  }
- if(kind==='suelta'){
+ if(kind==='suelta'||kind==='ciruelo'){
    const fork=point(-.164,.415*h,.082)
    twig(face,foot,fork,.161,.111,'#5d4c40')
    for(let j=0;j<6;j++){
@@ -87,7 +87,7 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
          return point(x*w+width*rad*Math.cos(a),h*v+width*[-.716,-.418,.245,.643][t]+.134*Math.sin(4*i+j),z*w+width*rad*Math.sin(a))
        }
        for(let i=0;i<6;i++){
-         const c=i%3?'#d1dca2':'#fff6b8'
+         const c=kind==='ciruelo'?(i%3?'#d278ae':'#ff90d4'):i%3?'#d1dca2':'#fff6b8'
          for(let t=0;t<3;t++)face(c,'cipres',at(i,t),at(i+1,t),at(i+1,t+1),at(i,t+1))
          if(i%2)continue
          const spray=(n,d)=>point(x*w+Math.cos(i)*width*d-Math.sin(i)*n*.535,h*v+.172+d*.683+.077*n,z*w+Math.sin(i)*width*d+Math.cos(i)*n*.535)
