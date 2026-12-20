@@ -15,3 +15,7 @@ El comparador se abre sin servidor. Se puede arrastrar la línea o pulsar **Ante
 - **Comprobado** indica un rasgo legible en una referencia o medido en el juego. **Aproximado** indica una estimación de volumen, material, color o distancia. **Pendiente** indica que falta una vista suficiente o la coordinación con viario. Una huella por sí sola no acredita una fachada.
 
 Las fotos de Catastro no traen la fecha de toma. En Street View se indica el mes que mostraba el visor. Al reabrir el enlace puede aparecer una toma más reciente. Los datos del proyecto proceden de [Catastro INSPIRE](https://www.catastro.hacienda.gob.es/webinspire/index.html) y las ortofotos de [PNOA MA](https://pnoa.ign.es/pnoa-imagen/visualizadores-y-servicios-web) del IGN, CC BY 4.0 scne.es.
+
+## B3 · Estación y ensanche
+
+- [B3.1 · −5,−2 · Plaça de l’Estació, Pérez Bayer y El Clot](b31.md) · [Fuentes](fuentes-31.md) · [Comparar](comparar.html#31-piscina)

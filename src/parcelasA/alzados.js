@@ -124,11 +124,13 @@ import {caminos} from './caminos.js'
 
 import {aldabas} from './aldabas.js'
 
+import {clot} from '../parcelasB3/clot.js'
+import {bayerB3} from '../parcelasB3/bayer.js'
 import {tamarindo} from './tamarindo.js'
 
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[...clot,...bayerB3,...casco,...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
@@ -175,7 +177,9 @@ export function fitGround(block,height){
  if(block.overhang)return
  // A suspended BU may have neither posts nor a commercial frontage.
  // Its first apertures sit one storey above the adjoining footway.
- const flight=block.elevations[0]?.cantilever
+ const first=block.elevations[0]
+ if((first?.domestic||first?.envelope?.domestic)&&!Object.values(block.fronts||{}).some(f=>f.stores?.length))delete block.fronts
+ const flight=first?.cantilever
  if(flight&&!block.fronts){
    // A separate slender BU may already be represented by the adjoining
    // building's raised slabs. Keep only the bearing at street level.
@@ -189,7 +193,10 @@ export function fitGround(block,height){
  // ring around occupied rooms. Recess the supporting walls, then bring
  // the terraces out to that outline. Keep the original survey immutable.
  const wrap=block.elevations[0]?.envelope
+ // A measured outline can replace the inferred domestic openings on
+ // fragmented edges. Never reindex an edge supporting a shop.
  if(wrap&&!block.fronts){
+   if(wrap.flat)delete block.roofRecord
    block.p=wrap.ring
    block.holes=[]
    block.elevations=wrap.faces

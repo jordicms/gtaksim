@@ -1,0 +1,113 @@
+import test from 'node:test'
+import {strict as assert} from 'node:assert'
+import data from '../data/benicassim.json' with {type:'json'}
+import {simulation} from '../src/sim.js'
+import {survey} from '../src/survey.js'
+import {privateGround} from '../src/parcelasA/porches.js'
+import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
+import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
+import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
+import {recipe} from '../src/blocks.js'
+import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
+import {inspection} from '../scripts/parcelas-a/fincas.mjs'
+
+const map={...data,street:survey(data)},s=simulation(map)
+const {checkDoors,checkWalls,forms,buildings,fronts,height,lots,around}=inspection(s,map)
+const edge=(id,i)=>fronts.elevations.get(buildings[id])[i]
+const rows=lots.rows.filter(r=>limitesB3.some(v=>v.id===r.id))
+const row=id=>rows.find(r=>r.id===id)
+const block=id=>recipe([buildings[id]],0,0,height,()=>40,fronts).group[0]
+const zone=key=>rows.filter(r=>r.source.startsWith(key))
+
+test('B3 · firmas, geometría lejana, cercana y cierres con el mismo trazado que las colisiones',()=>{
+ const ids=new Set()
+ for(const [id,i,stamp,source,spec]of surveyedFaces){
+   if(!/^3[1-4][a-z]/.test(source))continue
+   assert.equal(edge(id,i).source,source,id+'/'+i)
+   assert.ok(matches(buildings[id],i,stamp,spec))
+   if(spec.domestic||spec.envelope?.domestic)
+     assert.ok(!Object.values(fronts.get(buildings[id])||{}).some(f=>f.stores?.length),'local en '+id)
+   ids.add(id)
+ }
+ assert.ok(ids.size>=53)
+ forms(...ids)
+ assert.equal(rows.length,limitesB3.length)
+ assert.equal(new Set(lots.rows.map(r=>r.id)).size,lots.rows.length)
+ checkWalls(rows)
+ for(const r of rows){
+   assert.ok(r.plot&&r.source&&r.length>.1,r.id)
+   let last=0
+   for(const e of r.entries||[]){
+     assert.ok(e.u-e.w/2>=last-.001&&e.u+e.w/2<=r.length+.001,r.id+' '+e.u)
+     last=e.u+e.w/2
+   }
+   for(const [a,b]of r.spans){
+     if(b-a<.25)continue
+     const p=r.point((a+b)/2,r.wall[1]*.5)
+     assert.ok(!s.safe(p,.069),r.id+' franqueable en '+p)
+   }
+ }
+})
+test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
+ const once=new Set()
+ for(const [kind,id,j,signature,start,end,view]of cortesB3){
+   const key=kind+id+'/'+j,line=(kind==='b'?map.borders:map.walls)[id][1]
+   assert.ok(!once.has(key),key)
+   once.add(key)
+   assert.equal([line[j],line[j+1]].join('/'),signature,key)
+   assert.deepEqual(lots.cut.get(line).get(j),{start,end,view},key)
+   assert.equal(keepLine(lots.cut,line,j).length,Number(start>0)+Number(end<1))
+   assert.deepEqual(keepLine(lots.cut,line.slice(),j),[[line[j],line[j+1]]])
+ }
+})
+test('Pérez Bayer · el mural y cuatro plantas sustituyen la torre, el vacío y los dos cuerpos apoyados en la calle',()=>{
+ const ground=privateGround(data)
+ for(const [id,n]of [[21224,2],[21228,3],[21240,2],[21237,5],[21695,3],[21691,4],[21640,4],[21642,2],[21635,2],[21673,2]])
+   assert.equal(block(id).levels,n,String(id))
+ for(const id of [21695,21691,21685,21640,21679,21673])
+   assert.deepEqual(block(id).p,ground[id].p,String(id))
+ assert.ok(block(21640).elevations[0].unfinished)
+ assert.equal(data.buildings[21640].levels,7)
+ const other=data.buildings.slice(),p=other[21640].p.slice()
+ p[8]=[p[8][0]+.1,p[8][1]]
+ other[21640]={...other[21640],p}
+ assert.equal(privateGround({buildings:other})[21640].p,p)
+ for(const id of [21684,21680]){
+   assert.ok(block(id).shelter)
+   assert.ok(block(id).overhang)
+ }
+ const front=lineFrame({a:[-858.9,-270.2],b:[-861.3,-292.1]})
+ for(let u=.49;u<front.length-.44;u+=.321){
+   assert.ok(!s.walkable(front.point(u,.15)),'tapia '+u)
+   assert.ok(s.walkable(front.point(u,-.629)),'paseo '+u)
+ }
+ assert.ok(around([[-855.9,-266],[-857.7,-266.3]]).metres>3)
+ assert.ok(around([[-859.6,-295],[-860.8,-295]]).metres>2)
+ for(const [i,j,id]of [[21237,2,'nou-casino'],[21698,0,'cristaleria-paolo-paterno'],[21672,1,'rebost-dels-roures'],[21667,5,'meson-estafeta'],[21760,0,'solet']]){
+   assert.ok(fronts.get(buildings[i])[j].stores.some(t=>t.id===id))
+   assert.equal(edge(i,j).ground,undefined)
+ }
+})
+test('El Clot · puerta doble de la glorieta, seto alrededor del agua, torre y malla hasta Asín',()=>{
+ assert.equal(checkDoors(zone('31'),{cars:true}),9)
+ assert.ok(block(22475).h>7)
+ assert.ok(row('clot-granate').entries[0].recess>2)
+ assert.ok(s.walkable([-779.1,-222.4]))
+ assert.ok(lineSafe(s,[-761.2,-210.8],[-760,-213]))
+ for(const t of zone('31').filter(r=>r.id.startsWith('clot-jardin'))){
+   const mid=t.point(t.length/2,.287)
+   assert.ok(!s.walkable(mid))
+   assert.ok(!s.safe(mid,1.126))
+ }
+ assert.ok(lineSafe(s,[-804.3,-219.2],[-806.4,-249.3]))
+ assert.ok(lineSafe(s,[-796.3,-266.6],[-736.6,-262.44]))
+})
+test('Borriana · entrada entre las piscinas y el solar libre en toda su longitud',()=>{
+ for(let z=-330;z<=-305;z+=.163){
+   const p=[-758.5+.071*(z+330),z]
+   assert.ok(s.safe(p,1.126),p.join())
+   assert.ok(s.walkable(p))
+ }
+ assert.ok(lineSafe(s,[-816.3,-349.5],[-813.4,-330.7]))
+ assert.ok(lineSafe(s,[-804,-306.5],[-759.4,-303.76]))
+})

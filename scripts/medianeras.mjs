@@ -78,6 +78,12 @@ export function partyLines(map,land){
        if(dist(a,c)<=dist(a,b)||segment(...b,a,c).d>.052)break
        k++;last=(start+k)%n;b=c
      }
+     // CP6191 / CP6234, July 2024 orthophoto. The diagonal passes between
+     // the house and its pool. The measured hedge goes round the water
+     // (parcelasB3/pinar.js). Keep the short divider behind the garage.
+     if(yard===2809&&lot.id===6191&&peer===6234&&(
+       [a,b].join('/')==='-749.8,-192.8/-753.1,-198.9'||
+       [a,b].join('/')==='-753.1,-198.9/-784.9,-227.6'))continue
      if(dist(a,b)>=2.38)result.push({a,b,yard,first,last,other:peer,id:lot.id})
    }
  }

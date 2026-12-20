@@ -1,3 +1,5 @@
+import {sunScreens} from '../parcelasB3/celosias.js'
+import {unfinished} from '../parcelasB3/obra.js'
 import {openGallery} from './terrazasAbiertas.js'
 import {piercedParapet,screenTerrace,timberGable,crossGuards} from './peinetas.js'
 import {drum} from './cilindro.js'
@@ -138,6 +140,7 @@ export function elevationWall(walls,tiles,block,i,f){
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ if(f.unfinished)return unfinished(paint,a,low,far)
  if(f.galleryProfile)return openGallery(paint,block,i,f.galleryProfile,tiles)
  if(f.drum)return drum(paint,block,tiles,f.drum)
  if(f.cantilever){
@@ -184,6 +187,7 @@ export function elevationWall(walls,tiles,block,i,f){
      finish,glazed?1.528:3,glazed?rows*5:rows)
  }
  if(f.cornerSlab)cornerSlab(paint,block,i,f.cornerSlab,tiles)
+ if(f.sunScreens)sunScreens(paint,a,f.sunScreens,far)
  if(f.courses){
    const [paint,v,w=.671,second=.248,lo=1,hi=levels]=f.courses
    for(let j=lo;j<=hi;j++){
