@@ -1,0 +1,130 @@
+import {countPasses,distribution,geometryBytes} from './graphics/diagnostics/metrics.js'
+import {observeStorage} from './graphics/diagnostics/gpu.js'
+
+const key='brisa-diagnostico-1'
+export function cadence(ms){
+ if(!ms.length)return null
+ const {median,p95,p99,max}=distribution(ms)
+ return {fps:+(1000*ms.length/ms.reduce((a,b)=>a+b,0)).toFixed(1),p50:median,p95,p99,max,n:ms.length}
+}
+export function classify(previous,nav,discarded){
+ if(discarded)return 'Descarte indicado por el navegador'
+ if(nav==='reload'&&previous?.request)return 'Recarga solicitada por Brisa · '+previous.request
+ if(previous?.lost)return 'Contexto perdido sin restauración registrada'
+ if(previous&&!previous.closed)return 'Sesión sin cierre registrado · posible interrupción, otra pestaña o terminación'
+ if(nav==='reload')return 'Recarga sin petición registrada de Brisa'
+ return nav==='back_forward'?'Historial':'Navegación'
+}
+export function downloadReport(data,name){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+ link.download=name+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+export function diagnostics(canvas){
+ let previous,storage=true
+ try{previous=JSON.parse(localStorage.getItem(key))}catch{storage=false}
+ const nav=performance.getEntriesByType('navigation')[0]?.type
+ const session={start:Date.now(),nav,reason:classify(previous,nav,document.wasDiscarded),events:[],samples:[],
+   standalone:matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||!!navigator.standalone,
+   userAgent:navigator.userAgent,losses:0,restores:0}
+ let written=0,last=0,stamp=0,frames=[],cursor=0,passes,storageBytes,info
+ const badge=document.createElement('button'),panel=document.createElement('dialog')
+ badge.id='mobileMeter';badge.textContent='Diagnóstico'
+ panel.id='mobileReport'
+ panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre>'
+ document.body.append(badge,panel)
+ const report=()=>({session,previous,storage})
+ const [close,save,share]=panel.querySelectorAll('button')
+ close.onclick=()=>panel.close()
+ save.onclick=()=>downloadReport(report(),'Brisa-'+session.start)
+ share.hidden=!navigator.share
+ share.onclick=async()=>{
+   const file=new File([JSON.stringify(report())],'Brisa.json',{type:'application/json'})
+   try{
+     if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]})
+     else save.click()
+   }catch(e){if(e.name!=='AbortError')save.click()}
+ }
+ badge.onclick=()=>{
+   panel.querySelector('pre').textContent=JSON.stringify({motivo:session.reason,ahora:session.samples.at(-1),anterior:previous?.samples?.at(-1),...report()},null,2)
+   panel.showModal()
+ }
+ function persist(force=false){
+   const now=Date.now()
+   if(!force&&now-written<15000)return
+   written=now
+   try{localStorage.setItem(key,JSON.stringify(session))}catch{storage=false}
+ }
+ function event(type,detail,force=false){
+   session.events.push([Date.now(),type,detail])
+   if(session.events.length>48)session.events.shift()
+   persist(force)
+ }
+ function reset(){stamp=0;frames=[];cursor=0}
+ for(const type of ['pagehide','pageshow','orientationchange','error','unhandledrejection'])addEventListener(type,e=>{
+   if(type.startsWith('page')){session.closed=type==='pagehide'&&!e.persisted;reset()}
+   event(type,e.message?.slice(0,160)??e.reason?.name??e.persisted,type==='pagehide')
+ })
+ for(const type of ['visibilitychange','freeze','resume'])document.addEventListener(type,()=>{
+   reset();event(type,document.visibilityState,document.hidden)
+ })
+ canvas.addEventListener('webglcontextlost',()=>{session.lost=true;session.losses++;reset();event('contextlost',null,true)})
+ canvas.addEventListener('webglcontextrestored',()=>{session.lost=false;session.restores++;event('contextrestored',null,true)})
+ document.getElementById('loadAgain')?.addEventListener('click',()=>request('Reintentar'),true)
+ function request(reason){session.request=reason;event('reload',reason,true)}
+ event('boot',nav)
+ function observe(gl){
+   if(typeof WeakRef==='function')try{storageBytes=observeStorage(gl)}catch{event('gpu-unavailable')}
+ }
+ function sample(view,s,profile){
+   const q=view.stream.stats(),assets=view.graphicsStats?.()
+   return {at:Date.now(),...cadence(frames),...session.draw,...view.renderer.info.memory,
+     js:performance.memory?.usedJSHeapSize??null,gpu:storageBytes?.(),sectors:q,
+     models:assets&&{active:assets.active,bytes:assets.bytes,pending:assets.pending,limit:assets.limit},
+     position:[...s.player()],profile,dpr:devicePixelRatio,size:[canvas.width,canvas.height]}
+ }
+ function frame(now,active,view,s,profile){
+   if(!view||!active){stamp=0;return}
+   if(info!==view.renderer.info){
+     passes?.dispose();info=view.renderer.info;passes=countPasses(info)
+   }
+   session.draw=passes.take()
+   if(stamp&&now>stamp){frames[cursor++%300]=now-stamp}
+   stamp=now
+   if(now-last<2000)return
+   last=now
+   const row=sample(view,s,profile)
+   session.samples.push(row)
+   if(session.samples.length>18)session.samples.shift()
+   badge.textContent=(row.fps??'…')+' FPS · '+row.sectors.blocks+' sectores'+(storage?'':' · sin guardar')
+   persist()
+ }
+ return {observe,request,frame,sample,reset,event,report,open:badge.onclick}
+}
+
+// Fixed Eco comparison. Keep captures out of localStorage and out of timed frames.
+export function comparison(diag,travel){
+ const stops=['centro','torreon','gran-avinguda-217','voramar']
+ const rows=[],images={}
+ let start=0,warm=0,index=0
+ return (now,view,s)=>{
+   if(index>=12)return
+   const q=view.stream.stats()
+   if(!start){
+     if(q.pending+q.queued+q.waiting||view.graphicsStats?.().pending||warm++<18)return
+     diag.reset();start=now;return
+   }
+   if(now-start<3000)return
+   const id=stops[index%4]
+   rows.push({id,...diag.sample(view,s,'Eco'),geometryBytes:geometryBytes(view.scene)})
+   if(index<4)images[id]=view.renderer.domElement.toDataURL('image/jpeg',.94)
+   index++;warm=start=0
+   if(index<12)return travel(stops[index%4])
+   const save=document.createElement('button')
+   save.id='saveComparison';save.textContent='Descargar comparativa'
+   save.onclick=()=>downloadReport({rows,images,userAgent:navigator.userAgent},'Brisa-muestra-'+Date.now())
+   document.body.append(save)
+ }
+}

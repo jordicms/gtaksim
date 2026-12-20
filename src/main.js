@@ -39,9 +39,15 @@ const events=[
  ['Amanecer en el Voramar','Domingo · 06:55 · Junto al hotel',2,9055]
 ]
 const recordsKey='brisa-1'
-const coarse=matchMedia('(pointer:coarse)').matches
+import {diagnostics,comparison} from './mobileDiagnostics.js'
+const diagnosticParams=new URLSearchParams(location.search)
+const compare=diagnosticParams.get('ensayo')==='comparar'
+const diagnostic=compare||diagnosticParams.has('diagnostico')?diagnostics($('view')):null
+const compareFrame=compare?comparison(diagnostic,id=>quick(trips.findIndex(t=>t.id===id))):null
+const coarse=compare||matchMedia('(pointer:coarse)').matches
 let clarity='auto'
-if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
+if(compare)clarity='original'
+else if(coarse)try{clarity=preferredResolution(localStorage)}catch{}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 // The game owns every gesture. Safari ignores user-scalable=no, so cancel
 // its pinch here; touch-action in the style sheet covers the double tap.
@@ -677,6 +683,8 @@ function loop(ms){
  const active=!paused&&!document.hidden
  const now=performance.now()
  tours.frame(now,active)
+ diagnostic?.frame(now,active&&!flat,view,s,high?'Alta':'Eco')
+ if(active&&!flat)compareFrame?.(now,view,s)
  if(meter)meter(now,active&&!flat)
  requestAnimationFrame(loop)
 }
@@ -693,6 +701,7 @@ async function boot(){
  else map.street=survey(map)
  text('edition',classic?'Ver Ferrandis residencial':'Ver Ferrandis con terrazas ficticias')
  $('edition').onclick=()=>{
+   diagnostic?.request('Cambiar edición')
    location.replace(classic?'#residencial':'#terrazas')
    location.reload()
  }
@@ -725,6 +734,7 @@ async function boot(){
  const gl=$('view').getContext('webgl2',{antialias:!coarse,powerPreference:'high-performance'})||
    $('view').getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false})
  if(gl){
+   diagnostic?.observe(gl)
    const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
    window.reliefPack=null
    const [car,models,source,grain]=await Promise.all([
