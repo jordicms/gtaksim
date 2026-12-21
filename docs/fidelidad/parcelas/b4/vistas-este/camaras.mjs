@@ -15,14 +15,14 @@ const vistas=[
  ['43-jaume-116',-449.4,113,270,.05],['43-jaume-norte',-452.5,24,345,.05],['43-jaume-sur',-450,60,190,.05],
  // B4.3 · Jaume I, lado de Remolins y Gregal
  ['43-esquina-remolins',-452,34,110,.05],['43-villa-amarilla',-451,68,90,.06],['43-esquina-gregal',-450.4,88,110,.05],
- ['43-jaume-23',-449.6,113,90,.05],['43-pista-torre',-448.6,160,90,.12],
+ ['43-jaume-23',-449.6,104.5,90,.05],['43-pista-torre',-448.6,167,90,.12],
  // B4.3 · Remolins, Gregal y paseo
  ['43-remolins-hilera',-425,28.4,140,.05],['43-remolins-hilera-2',-380,31,200,.05],['43-hilera-interior',-440,53.4,95,.05],
  ['43-gregal-24',-430,84.6,180,.05],['43-gregal-26',-404,86.2,180,.05],['43-gregal-28',-377,88,180,.05],
  ['43-gregal-hilera',-377,87.8,20,.05],['43-pasaje-gregal',-391.6,90,180,.05],
  ['43-paseo-5706',-523,152.6,180,.05],['43-paseo-5707',-507,151.8,180,.05],['43-paseo-5708',-491,151,180,.05],
  ['43-paseo-solar',-472,150.6,185,.05],['43-paseo-oeste',-462,150.4,265,.05],['43-paseo-norte',-505,150,0,.05],
- ['43-barranco-este',-410,131.6,355,.05],
+ ['43-pablo-norte',-369.9,138,345,.05],
  // B4.4 · Remolins y Gregal
  ['44-remolins-hilera',-345,33.4,200,.05],['44-remolins-pareja',-303,36,180,.05],['44-remolins-fila',-268,38,180,.05],
  ['44-remolins-fila-2',-244,39.4,190,.05],['44-remolins-norte',-300,36,75,.05],['44-remolins-corte',-212,41.4,150,.05],
@@ -36,7 +36,7 @@ const vistas=[
 ]
 const time=615,rad=Math.PI/180
 // El coche queda a 26 m por la misma calle, siempre a la espalda o al costado de la cámara.
-const enZ=/tram|jaume|corte|esquina|villa|pista|ramal-sur|plaza-oeste|pasaje-gregal/
+const enZ=/tram|pablo|jaume|corte|esquina|villa|pista|ramal-sur|plaza-oeste|pasaje-gregal/
 const coche=(id,x,z,rumbo)=>enZ.test(id)?[x,z+(Math.cos(rumbo*rad)>.02?26:-26)]:[x+(Math.sin(rumbo*rad)>.02?-26:26),z]
 console.log('['+vistas.map(([id,x,z,rumbo,lift])=>JSON.stringify({id,sector:id.startsWith('43')?'B4.3':'B4.4',
  arrival:{point:coche(id,x,z,rumbo),walk:[x,z],look:+((((rumbo+180)%360)-180)*rad).toFixed(6),lift,mode:3,time}})).join(',\n')+']')

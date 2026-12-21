@@ -4,6 +4,7 @@ import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {matches} from '../src/parcelasA/alzados.js'
+import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosEste} from '../src/parcelasB4/este/alzados.js'
 import {limitesEste,cortesEste} from '../src/parcelasB4/este/cierres.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
@@ -31,6 +32,14 @@ test('B4 este · cada fachada corresponde a su BU y se puede construir',()=>{
  }
  forms(...new Set(alzadosEste.map(a=>a[0])))
 })
+test('B4 este · los acabados de las casas existen en la lámina de piezas',()=>{
+ const surface={tri(){}},known=name=>tile(surface,name,[0,0,0],[1,0,0],[1,1,0],[0,1,0])
+ assert.throws(()=>known('tosca'))
+ for(const [id,i,,,spec]of alzadosEste)
+   for(const name of [spec.finish,spec.dado?.[2],...(spec.patches||[]).map(p=>p[5]),...(spec.strips||[]).map(p=>p[3])])
+     if(name)assert.doesNotThrow(()=>known(name),id+'/'+i+' '+name)
+})
+
 test('B4 este · los cierres no atraviesan las casas ni repiten valla genérica',()=>{
  assert.equal(rows.length,limitesEste.length)
  const near=buildings.filter(b=>b.p.some(([x,z])=>x>-545&&x<-175&&z>-10&&z<195))
