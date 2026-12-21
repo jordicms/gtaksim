@@ -53,10 +53,10 @@ const instrumented=await script({...options,plugins:[{name:'d1',setup(b){
          return 1000*Math.abs(punto.y-carHeight(punto.x,punto.z))
        })`)
    }else{
-     contents="import {jump as salto} from './trips.js';import {steer} from './pursuit.js';import * as geo from './geo.js';\n"+contents
+     contents="import {jump as salto} from './trips.js';import {steer} from './pursuit.js';import * as geo from './geo.js';import {publicSurfaces} from './viario/surfaces.js';import {ensanche} from './viario/d1/comba.js';\n"+contents
      contents=replace(contents,'function loop(ms){','function loop(ms){if(window.d1)return;')
      contents=replace(contents,'brisaLoading.done()\n keepOnDevice()',
-        'window.d1={s,map,view,steer,geo,profileName,jump:salto};brisaLoading.done()\n keepOnDevice()')
+        'window.d1={s,map,view,steer,geo,profileName,jump:salto,publicSurfaces,ensanche};brisaLoading.done()\n keepOnDevice()')
    }
    return {contents,loader:'js'}
  })
@@ -91,12 +91,48 @@ async function recorrido([caso,ruta]){
  for(let i=0;i<6;i++){view.draw(0,0,0,0);await frame()}
  const gl=view.renderer.getContext()
  let i=0,anterior=0,ticks=0,apoyos=0,errorMm=0,metros=0,desvio=0,cruce=0,png
+ // Sólo en la prueba. Leer las mismas piezas de calzada que el
+ // dibujante, incluidas las cuñas a ambos lados de la línea de STOP.
+ const comba=nombre==='Mediterrania'?{lecturas:0,giro:0,margen:Infinity}:null
+ const d1=map.street.viario.d1,cv=d1.runs.get(24030353)
+ const bandas=[]
+ if(comba){
+   const omite={quad(){},tri(){}}
+   function pieza(...p){
+     const x=p.map(t=>t[0]),z=p.map(t=>t[2])
+     const x0=Math.min(...x),x1=Math.max(...x),z0=Math.min(...z),z1=Math.max(...z)
+     if(x0<-1460&&x1>-1574&&z0<554&&z1>360)
+       bandas.push({x0,x1,z0,z1,p:p.map(([x,y,z])=>[x,z])})
+   }
+   const asphalt={quad:(a,b,c,d)=>pieza(a,b,c,d),tri:(a,b,c)=>pieza(a,b,c)}
+   const datos={viario:d1,asphalt,height:map.street.height}
+   window.d1.publicSurfaces({...datos,paving:omite,paint:omite,gravel:omite,strip(){}})
+   window.d1.ensanche(datos)
+ }
+ function pisada(){
+   const [l,w]=s.vehicle.size,giro=s.car[0]>-1505&&s.car[1]>480
+   const sobre=([x,z])=>bandas.some(b=>x>=b.x0-.001&&x<=b.x1+.001&&z>=b.z0-.001&&z<=b.z1+.001&&geo.collides(b.p,x,z,.001))
+   check(sobre(s.car),'Centro fuera del asfalto')
+   check(s.near.d<s.near.e.r.w/2||map.street.pavement(s.car),'Pérdida de adherencia en el ensanche')
+   for(const a of [-l,l])for(const b of [-w,w]){
+     const p=move(s.car,s.angle,a,b)
+     check(sobre(p),'Esquina fuera del asfalto')
+     if(giro){
+       const margen=-cv.project(...p).offset
+       check(margen>0,'Invasión del sentido contrario')
+       comba.margen=Math.min(comba.margen,margen)
+     }
+   }
+   comba.lecturas+=5
+   if(giro)comba.giro++
+ }
  const calidad=profileName()
  while(dist(s.car,path.at(-1))>.46){
    const gap=j=>segment(...s.car,path[j],path[j+1])
    while(i<path.length-2&&gap(i).d>=gap(i+1).d)i++
    const q=gap(i)
    desvio=Math.max(desvio,q.d)
+   if(comba)pisada()
    s.tick(1/60,steer(s,path,i,q,ritmo))
    metros+=Math.abs(s.speed)/60
    ticks++
@@ -120,7 +156,8 @@ async function recorrido([caso,ruta]){
  check(apoyos>0,'Falta la lectura de las ruedas')
  if(centro)check(cruce&&png,'Falta el paso por el punto de control')
  check(errorMm<5,'Apoyo de rueda '+errorMm+' mm')
- return {nombre,coche,nivel,calidad,metros,desvio,ticks,cruce,apoyos,errorMm,
+ if(comba)check(comba.giro>0&&comba.lecturas===ticks*5,'Muestras del giro')
+ return {nombre,coche,nivel,calidad,metros,desvio,ticks,cruce,apoyos,errorMm,...comba&&{comba},
    buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],rapier:{...s.physics.stats},png}
 }
 
@@ -271,6 +308,7 @@ try{
  }
  for(let i=0;i<casos.length;i++){
    const [a,b]=informe.perfiles.map(p=>p.pruebas[i])
+   assert.deepEqual(a.comba,b.comba,a.nombre)
    assert.equal(a.ticks,b.ticks,a.nombre)
    assert.ok(Math.abs(a.metros-b.metros)<.001,a.nombre)
  }
