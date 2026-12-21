@@ -763,3 +763,16 @@ test('Romerets · el anexo cierra la diagonal sin comerse el paso al patio blanc
  for(let i=1;i<p.length;i++)assert.ok(lineSafe(s,p[i-1],p[i],1.091))
  assert.ok(!s.safe([-682.85,158.85],.28))
 })
+
+test('Elíes · testeros ciegos y banda de luz alta entre los campos',()=>{
+ const b=block(21071)
+ assert.equal(b.levels,1)
+ for(const i of [0,4])assert.equal(b.elevations[i].ground.length,0)
+ for(const i of [1,7]){
+   const f=b.elevations[i]
+   assert.equal(f.patches.length,9)
+   assert.ok(f.patches.every(a=>a[2]>2.5))
+ }
+ around([[-658.9,75.3],[-663.637,74.189],[-664.55,66.431],[-667.072,34.911]])
+ around([[-658.9,75.3],[-652.732,74.122],[-652.209,66.448],[-655.19,34.084]])
+})
