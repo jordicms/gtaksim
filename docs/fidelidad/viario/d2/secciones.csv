@@ -1,0 +1,70 @@
+corte,casilla,eje,s_m,x,z,banda,borde_izq_m,borde_der_m,ancho_estimado_m,margen_por_borde_m,parcela_izq_m,i_parcela_izq,parcela_der_m,i_parcela_der,huella_izq_m,i_huella_izq,huella_der_m,i_huella_der,referencia,lectura
+1,"-6,4",586083763,137,-1059.17,737.27,rodadura,-3.8,3.4,7.2,0.5,0,6451,0,6451,13,,13,,V1,Cordón entre +3.5 y +6 con interrupción en el taller. Revisar la línea que empalma en Z 720.
+2,"-6,4",586083763,85,-1065.16,788.92,rodadura,-3.8,3.6,7.4,0.5,0,6451,0,6451,13,,13,,V2,Desaparece el cordón. Separar borde blanco y bionda en la curva.
+3,"-6,4",586083763,30,-1063.6,843.68,rodadura,-3.5,3.2,6.7,0.6,0,6451,0,6451,13,,13,,V3,Cipreses a poniente y margen mineral hacia Tauro.
+4,"-6,4",23945576,480,-1063.52,883.08,rodadura,-2.7,2.8,5.5,0.5,0,6440,0,6440,13,,13,,V4–5,Dejar el paso de Frares transversal a la boca del lado mar.
+5,"-6,5",23945576,425,-1071.68,937.47,rodadura,-2.5,2.8,5.3,0.7,0,6440,0,6440,13,,13,,V6,Sin estrangular los accesos del lado de la explanada. Foto antigua.
+6,"-6,5",23945576,390,-1076.59,972.13,rodadura,-2.6,2.5,5.1,0.5,0,6440,0,6440,13,,13,,V7,Pavimento y banda de maniobra de la sala desde el margen positivo.
+7,"-7,5",23945576,348,-1082.13,1013.76,rodadura,-2.6,2.8,5.4,0.5,0,6440,0,6440,13,,13,,V8,Muro y franja estrecha a la derecha del eje almacenado.
+8,"-7,5",23945576,297,-1088.93,1064.3,rodadura,-2.5,2.6,5.1,0.5,8.12,6440,13,,13,,13,,V11,Defensa vegetal y malla. Contrastar el zócalo de la fila de árboles antes de plantar.
+9,"-6,5",26209633,6,-1079.03,1036.47,boca,-3.8,3.8,7.6,1,8.84,6440,13,,13,,13,,V9–10,Portón de personal. Medida de la boca en planta sin descontar el separador. Mantener el acceso a la espera de alternativa.
+10,"-6,5",26209634,31,-1075.82,1067.87,maniobra,-2.7,2.9,5.6,0.7,13,,13,,13,,13,,V9–11,Perpendicular en un lado y plazas oblicuas frente a la valla. Interior del parque.
+11,"-6,5",26209635,50,-1050.43,1065.03,maniobra,-2.7,3.4,6.1,0.8,13,,6.88,4602,13,,6.88,15244,V9–11,Carril de vuelta. No extender la malla del lateral sobre las plazas.
+12,"-6,5",26209636,24,-1060.65,1064.34,maniobra,-2.6,3.2,5.8,0.7,13,,13,,13,,13,,V9–11,Pasillo entre filas de coches. No usar la anchura del vial exterior.
+13,"-6,5",297971756,32,-1042.37,957.02,acceso,-3.1,2.8,5.9,0.8,0,4556,0,4556,13,,13,,PNOA,Entre recinto y explanada. Distinguir la línea de cierre junto al lado positivo.
+14,"-6,5",297971756,115,-1008.64,905.35,acceso,-2,2.2,4.2,0.9,0,4556,0,4556,13,,13,,PNOA,Estrechamiento al aproximarse a Frares. Continuidad rodada sin confirmar.
+15,"-6,4",24004567,64,-1079.8,864.94,tronco,-3.7,3.8,7.5,0.7,0,6440,0,6440,13,,13,,V15,"Control de las dos bandas centrales en la tangencia con −7,4. No interrumpir los arcenes en X −1080."
+16,"-7,5",24004567,104,-1081.52,904.9,tronco,-3.7,3.6,7.3,0.6,0,6440,0,6440,13,,13,,V14–15,Banda de servicio e incorporación sobre el lado de la gasolinera.
+17,"-7,5",469217222,10,-1083.24,921.4,tronco,-3.7,3.6,7.3,0.6,0,6440,0,6440,13,,13,,V14,Carriles centrales. Añadir solo el ancho de las canalizaciones que se puedan medir a cada lado.
+18,"-7,5",214434074,18,-1086.95,948.65,tronco,-3.6,3.6,7.2,0.5,0,6440,0,6440,13,,13,,V14,Convergencia de la incorporación. Preservar el hueco de la bionda.
+19,"-7,5",1201351792,17,-1092.1,985.62,tronco,-3.6,3.6,7.2,0.5,0,6440,0,6440,13,,13,,V16,Se estrecha el arcén tras la cuña. La vía de servicio del parque queda independiente.
+20,"-7,5",469675235,55,-1101.01,1050.91,tronco,-3.6,3.6,7.2,0.5,0,6440,0,6440,13,,13,,V16,Dos sentidos y arcenes de unos 2 a 2.5 m hasta el cambio de firme.
+21,"-7,5",46581980,86,-1123.66,996.41,pista,-3.8,3.8,7.6,1.5,0,825,0,825,13,,13,,V17,Límite difuso en terreno claro. Provisional. No deducir acera ni línea central de esta franja.
+22,"-7,5",469217220,69,-1101.77,945,marquesina,,,,,0,858,0,858,13,,13,,V17,La cubierta oculta los surtidores y la maniobra. Verificar los gálibos laterales desde dentro de la estación.
+23,"-6,4",224867479,342,-1035.38,879.28,rodadura,-3.8,3.8,7.6,0.5,8.68,4556,6.64,4930,13,,13,,V24,Acera de hormigón en el lado positivo. Margen de zahorra opuesto.
+24,"-6,4",224867479,274,-968.75,892.82,rodadura,-3.6,3.9,7.5,0.4,9.64,4557,5.84,4927,13,,13,,V24–25,Continuidad del borde claro junto a los terrenos.
+25,"-6,5",224867479,222,-917.73,902.88,rodadura,-3.5,3.8,7.3,0.5,8,4557,3.51,4926,13,,13,,V25,El lindero alcanza la línea positiva. Verificar el replanteo antes de reservar acera.
+26,"-5,5",224867479,170,-866.77,913.21,rodadura,-3.4,3.9,7.3,0.5,6.7,4558,5.4,4924,13,,13,,V25–26,Acera antes de la explanada y cuneta en el lado negativo.
+27,"-5,5",224867479,132,-829.61,921.14,rodadura,-3.5,3.8,7.3,0.6,6.08,4559,6.73,4923,13,,13,,V26,Borde discontinuo hacia Kristal. No sumar plazas nuevas a las de la escena.
+28,"-5,5",224867479,88,-786.71,930.95,rodadura,-3.4,3.5,6.9,0.5,4.42,4560,3.84,4923,13,,13,,V27,Fin de la explanada. Hay poco margen en ambos lados del parcelario.
+29,"-5,5",224867479,52,-751.51,938.41,rodadura,-3.3,3.7,7,0.5,3.83,4561,4.76,5727,13,,13,,V28–29,Dos pares de marcas transversales. No se computan como pasos.
+30,"-4,5",145411797,430,-717.06,1044.92,carril,0,3.1,3.1,0.5,7.5,5727,6.37,4835,13,,13,,V31,El eje queda junto a la línea del carril bici. Hay unos 1.8 m más al otro lado de la discontinua.
+31,"-5,5",145411797,480,-720.47,995.04,carril,0,3.2,3.2,0.5,0,4834,0,4834,13,,13,,V30,La línea discontinua guía el borde junto al campo. Conservar la bicicleta a la izquierda.
+32,"-4,5",145411797,519,-710.06,960.55,carril,-1.6,2.1,3.7,0.7,0,4834,0,4834,13,,13,,V32,Curva hacia el STOP. No unir el radio del carril verde al del coche.
+33,"-4,5",827671953,31,-710.3,932.56,bici,-1.5,1.4,2.9,0.5,13,,13,,13,,13,,V29–34,Pista de dos sentidos. Respetar curva interior y raya de detención.
+34,"-4,5",827671953,151,-719.53,1047.35,bici,-1.7,1.4,3.1,0.5,8.99,4835,5.06,5727,13,,13,,V30–31,Banda a la izquierda de la marcha rodada. Revisar la posición relativa de los dos ejes.
+35,"-4,5",24035564,20,-707.53,926.41,carril,-2.1,2,4.1,0.6,13,,13,,13,,13,,V33–34,"Tras la cebra, isla pintada hacia la izquierda y alcorques al otro lado."
+36,"-5,5",24035564,45,-727.06,911.22,carril,-1.8,2.3,4.1,0.7,13,,13,,13,,13,,V34,Flechas y marca de 30. La cebra corta sobre la bici requiere una pieza separada.
+37,"-5,5",1050525545,14,-729.15,905.06,bifurcación,,,,,8.35,5727,10.22,5049,13,,13,,V34,La isleta separa los dos ejes. No colocar una segunda sección sobre la canalización del brazo largo.
+38,"-4,5",586081270,199,-663.55,953.92,rodadura,-3,3.1,6.1,0.6,2.89,4834,10.1,5049,13,,13,,V35–36,Acera arbolada y cordón. El límite catastral del campo obliga a revisar el margen izquierdo antes de añadir plazas.
+39,"-4,5",586081270,147,-614.18,970.25,rodadura,-3.1,3,6.1,0.6,5.15,4834,13,,13,,13,,V37–38,Corte de cordón en el encuentro con Quatre Vents. Evitar la rejilla bajo la cebra.
+40,"-4,5",586081270,107,-576.44,983.49,rodadura,-3.2,3,6.2,0.5,7.25,4809,10.25,5036,13,,13,,V36–39,"Reservas laterales de 2 a 2.4 m donde hay coches, árboles y loseta detrás. No ocupar las puertas deportivas."
+41,"-3,5",586081270,48,-521.04,1003.76,rodadura,-3,3.1,6.1,0.4,10.82,4809,9.49,5035,13,,13,,V39–40,Extremos de las hileras en las pistas. Mantener el acceso a pie entre los dos frentes.
+42,"-3,5",586081270,20,-495.12,1014.34,rodadura,-3,3,6,0.6,11.3,4809,9.75,5032,13,,13,,V40–43,Aproximación al paso y desdoblamiento. No llegar aparcando hasta la mediana.
+43,"-4,5",24844159,185,-598.77,930.17,carril,-1.6,1.6,3.2,0.5,2.13,5036,4.5,5040,13,,10.69,17322,V37,Cordón de unos 2 m hacia la derecha del sentido de marcha. Márgenes peatonales pintados y cocheras discontinuas.
+44,"-3,5",586081278,61,-479.86,957.34,libre,-1.9,1.6,3.5,0.5,4.58,4998,3.18,5030,11.11,17110,8.43,17254,V41,Banda ocupada por coches a la izquierda y aceras estrechas. Comprobar el cruce de coches en el resto del vial.
+45,"-3,5",586081278,106,-474.96,1002.07,rodadura,-2.7,2.5,5.2,0.5,4.05,4999,3.9,5032,9.61,17112,13,,V41–42,Sin coches delante del ceda. La posición de la otra boca no es simétrica.
+46,"-3,5",1551509162,35,-463.32,1063.51,libre,-1.7,1.4,3.1,0.6,2.46,4913,3.73,4809,10.11,16826,13,,V44,Corto tramo de Albacete sur entre las vallas y la acera. Confirmar sentido y cabida del cordón.
+47,"-3,5",37524407,33,-455.34,1021.37,carril,-1.8,1.8,3.6,0.5,13,,10.04,4999,13,,13,,V45–46,Retorno con franja lateral junto a las viviendas y mediana en el interior. Interrumpir el cordón a la altura de la cebra.
+48,"-3,5",515062904,23,-456.08,1031.47,carril,-2.3,1.4,3.7,0.5,13,,7.51,4913,13,,13,,V43–46,"Rama de ida. Aparcamiento del lado de las pistas, con interrupción en la travesía del refugio."
+49,"-3,5",23907401,19,-400.32,1014.42,anillo,-3.6,3.8,7.4,0.7,13,,10.48,5103,13,,13,,V47–48,Asfalto del cuadrante nordeste entre anillo interior y salida. No convertir el ancho en número de carriles.
+50,"-3,5",664892738,11,-424.67,1024.03,anillo,-3.9,3.8,7.7,0.7,13,,13,,13,,13,,V45–48,Sector hacia Frares. Dejar fuera del anillo el cebreado del ramal.
+51,"-3,5",32791124,17,-414.9,906.31,rodadura,-3.1,3.1,6.2,0.5,8.09,5001,7.18,5107,13,,13,,V49,Doble raya. Cordón de unos 2 m por lado y reservas en portones.
+52,"-3,5",545878489,23,-413.09,967.81,rodadura,-3.2,3.2,6.4,0.4,7.88,4998,7.83,5096,13,,13,,V47,Continuidad antes de la cebra y ensanche en el ceda. Remate de aceras en Sant Pasqual.
+53,"-3,5",545878488,28,-410.93,1066.51,rodadura,-3.1,3.1,6.2,0.5,7.45,4913,7.56,4911,13,,13,,V48,Última zona de cordón del brazo sur. No duplicar cebra en la unión de los ejes.
+54,"-3,5",586081273,23,-390.77,949.25,libre,-2.3,2.2,4.5,0.6,3.37,5106,3.02,5096,13,,9.63,17507,V51,Ajustar el estrechamiento entre tapias y dejar maniobra. Verificar el régimen de paso.
+55,"-3,5",24018654,34,-362.78,920.26,libre,-1.9,2.1,4,0.6,8.66,5106,3.33,5097,13,,13,,V50,Fila de coches de un lado y plazas del aparcamiento del otro. No extender el carril de circulación a estas últimas.
+56,"-3,5",24018662,33,-369.92,1032.28,carril,-1.8,1.8,3.6,0.4,5.02,5103,5.02,4911,13,,13,,V52–53,Bandas de unos 2 m para aparcar. No girar a la derecha hacia Sufera.
+57,"-2,5",24018662,78,-324.92,1031.98,carril,-1.7,1.8,3.5,0.4,5.04,5103,5.05,4991,13,,13,,V55–56,Vados y jardineras. Aceras aproximadas de 1.2 a 1.4 m. Despejar el frente de Vives.
+58,"-2,5",24018662,132,-270.92,1031.6,carril,-1.8,1.7,3.5,0.4,4.86,5101,5.08,4980,13,,5.62,16943,V59–61,La línea de circulación queda entre dos bandas con estacionamiento y accesos.
+59,"-2,5",24018662,179,-223.92,1031.19,carril,-1.8,1.7,3.5,0.4,4.83,5101,5.11,4983,4.83,17581,13,,V60–61,Paso del horno. Comprobar el saliente de la terraza y el itinerario de llegada.
+60,"-1,5",24018662,245,-157.93,1030.74,carril,-1.8,1.7,3.5,0.4,4.91,5100,5.14,4982,13,,10.56,16955,V63–65,Se corta el cordón antes del STOP. Comprobar línea de detención y radio de giro.
+61,"-3,5",24018719,101,-361.2,1060.83,libre,-1.9,1.9,3.8,0.5,2.96,4911,2.93,4994,13,,11.81,17046,V54,"Acera de loseta estrecha, dos muros y cocheras. La flecha impone giro a la derecha hacia el mar."
+62,"-2,5",24018718,35,-305.41,1066.69,libre,-1.5,1.6,3.1,0.7,2.75,4980,3.19,4994,3.35,16942,13,,V57–58,"Sombra sobre media calle. Aparcamiento junto al muro, vados y poste en acera."
+63,"-1,5",23995838,944,-134.14,922.82,rodadura,-3,3.1,6.1,0.5,8.16,5098,8.23,5267,13,,13,,V69,Dos sentidos. El aparcamiento está a la izquierda del eje almacenado y la bici al lado mar.
+64,"-1,5",23995838,928,-133.2,938.79,rodadura,-3,3,6,0.5,8.21,5098,8.17,5266,13,,13,,V68–69,Plataforma en el lado positivo con balizas en las puntas. No cortar la banda ciclista.
+65,"-1,5",23995838,884,-131.77,982.76,rodadura,-3.1,3.1,6.2,0.4,8.4,5099,8.16,5266,13,,9.78,18530,V66–68,"Doble filete blanco, vía roja, acera y muros. Tierra con aparcamiento aproximado de 2 a 2.3 m."
+66,"-1,5",23995838,806,-135.64,1060.62,rodadura,-3.1,3.2,6.3,0.4,7.68,4983,8.22,5094,13,,13,,V67,Empalmar con la sección existente de Terrers sin segundo pavimento ni nuevas vallas.
+67,"-1,5",95948733,3631,-128.63,935.9,bici,-1.2,1,2.2,0.5,12.94,5098,3.47,5266,13,,13,,V68–69,Bici de doble sentido en rojo. Separar la plataforma del autobús y el paso peatonal.
+68,"-1,5",34437794,16,-112.4,1031.24,pasillo,-0.7,0.8,1.5,0.3,0.74,5265,0.83,5095,0.74,18528,5.11,17500,V70–72,"Anchura entre lindes. Verificar paredes, altura y barandilla a pie. El entablado no acredita rampa accesible."
+69,"-1,5",1585525383,129,-91.15,1032.49,madera,,,,,10.91,5095,13,,13,,13,,V71–72,Visible la dirección longitudinal. La arena y la perspectiva impiden medir el ancho con garantías.
