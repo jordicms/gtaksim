@@ -510,3 +510,21 @@ test('Tramuntana · del jardín a los porches del 8 y el 12 por sus escaleras',(
    assert.equal(new Set(group.map(id=>block(id).base)).size,1)
  }
 })
+
+test('Tramuntana · un dintel, tres paños y un portillo en la propia hoja del 18',()=>{
+ const shutter=row('tramuntana-14-0'),rings=row('tramuntana-14-1')
+ const a=row('tramuntana-pareja-0'),b=row('tramuntana-pareja-1')
+ assert.deepEqual(shutter.b,rings.a)
+ assert.deepEqual(shutter.a,b.b)
+ assert.deepEqual(b.a,a.b)
+ assert.equal(shutter.panels.filter(t=>t[4]==='lamasBlancas').length,3)
+ assert.ok(shutter.entries[0].head&&!shutter.entries[0].basement)
+ assert.ok(shutter.entries[0].pad[0]<1.4)
+ assert.ok(rings.entries.every(e=>e.arc&&e.rings))
+ assert.equal(a.entries.length,1)
+ assert.equal(b.entries.length,2)
+ const e=b.entries[1]
+ assert.ok(lineSafe(s,b.point(e.u,-1.271),b.point(e.u,.713),.331))
+ assert.ok(!s.safe(b.point(e.u,e.recess),.041))
+ assert.ok(!s.safe(b.point(e.u+e.w/2+.065,.728),.041))
+})

@@ -41,3 +41,9 @@ La calle 24003378 tiene en esta base un resalto de 0,111 m delante de los dos pr
 | 10 · 42au | −547,050 / 17,665 | 7,781 | 0,933 | Paso elevado un peldaño dentro del límite. |
 | 12 · 42ad | −546,535 / 33,451 | 7,547 | 2,860 | Entrada de coches a nivel. Mantener el tramo recto. |
 | 12 · 42ad | −546,444 / 36,140 | 7,510 | 0,951 | Puerta peatonal con umbral de piedra. |
+| 14 · 42af | −545,904 / 52,047 | 7,364 | 3,039 | Portón con paso lateral de vehículos visible en F5881. |
+| 14 · 42af | −545,814 / 54,539 | 7,346 | 1,026 | Portillo independiente. |
+| 14 · 42ag | −545,407 / 65,762 | 7,281 | 5,074 | Persiana bajo dintel, sin confirmar el uso tras ella. Conservar el umbral. Comprobar el rebaje antes de atribuir un segundo vado. |
+| 16 · 42ah | −545,228 / 71,023 | 7,300 | 3,069 | Entrada lateral retirada 1,181 m con retorno blanco. |
+| 16–18 · 42ai | −544,833 / 83,706 | 7,510 | 1,116 | Puerta peatonal entre zócalos de alturas distintas. |
+| 18 · 42aj | −544,364 / 98,746 | 7,049 | 3,449 | Los pasos de vehículo y peatón comparten hueco. |
