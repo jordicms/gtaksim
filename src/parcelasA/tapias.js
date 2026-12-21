@@ -235,6 +235,15 @@ export function boundary(row,kit){
      }
      const n=leaf==='arco'?1:Math.max(1,Math.round(w/(leaf==='tijera'?1.534:1.923)))
      if(leaf!=='calada')plane(c,leaf==='lisa'?null:leaf,l,r,start,end,d,0,gate.repeat??n)
+     // Galvanised stays on the grass side of a wire fence. Both
+     // feet are behind the wall, clear of the leaf and the pavement.
+     if(gate.brace){
+       const rise=end-.057-y-high,run=gate.brace
+       for(const side of [-1,1]){
+         const x=u+side*(w+run)/2
+         block(strut||c,x,y+high+rise/2,d+.037,Math.hypot(run,rise),.036,.039,true,-side*Math.atan2(rise,run))
+       }
+     }
      if(gate.shield){
        const [base,top,colour]=gate.shield
        plane(colour,'alambre',l,r,y+base,y+top,d+.018,n)

@@ -44,6 +44,8 @@ export const mallaVegas=[
  {id:'vegas-cochera',source:'34ea',a:f,b:g,...fence,reserve:9.125,bands:mesh(4.015,9.403),
    entries:[rods(1.953,3.339,1.529,rail,{iron:'varillas',pad:[23.167,'#b3ada3'],mid:[1.201,.094,rail]})],
    piers:piers([.219,3.843],stone,1.824,.404,edge)},
- {id:'vegas-trasera',source:'34dy',plot:1156,a:g,b:[-270.5,-213.3],...lower},
- {id:'vegas-medianera',source:'34du',plot:1156,a:[-269.9,-203.1],b:[-169.3,-197.2],...lower}
+ // The 9.7 m return is already present in divider 173. Carry the
+ // low wall past the open end of BU460 to that hedge, once.
+ {id:'vegas-trasera',source:'34dy',plot:1156,a:g,b:[-270.5,-212.9],...lower},
+ {id:'vegas-medianera',source:'34du',plot:1156,a:[-271.8,-203.2],b:[-169.3,-197.2],...lower}
 ]

@@ -1,5 +1,5 @@
 import {gate} from '../parcelasA/lindes.js'
-import {bend,wire,piers,upright,postSolid} from './perimetros.js'
+import {bend,piers,upright,postSolid} from './perimetros.js'
 
 const peach='#e1b599',green='#264737',grey='#5d656d',cream='#f7f4e7'
 const fence={wall:[.899,.236,peach],top:[1.039,'tenis',green,1.547],stiles:[2.689,green]}
@@ -43,9 +43,7 @@ export const patio=[
  ...bend('tirant-canto',6246,'32ao',[[-704.6,-255.1],[-705.2,-257],[-706.4,-258.5],[-708.1,-259.5],[-709.3,-259.8]],shade),
  {id:'tirant-junto',plot:6246,source:'32h',a:[-703.4,-247.2],b:[-704.6,-255.1],...shade,reserve:6.47,
    panels:[[.525,.712,.488,.611,'chapa','#aaa49b']],fronds:[[.978,3.258,2.742,1.201]]},
- {id:'tirant-campo',plot:6247,source:'32am',a:[-696.9,-203],b:[-703.4,-247.2],...wire,
-   wall:[.304,.159,cream,'viejo'],reserve:7.723},
- ...bend('tirant-patio',6257,'32al',[[-695,-254.1],[-694.7,-256.3],[-693.4,-258],[-692.1,-258.8],[-690.6,-259]],mesh),
+ ...bend('tirant-patio',6257,'32al',[[-690.6,-259],[-692.1,-258.8],[-693.4,-258],[-694.7,-256.3],[-695,-254.1]],mesh),
  {id:'tirant-clara1',plot:6257,source:'32al',a:[-695,-254.1],b:[-692.7,-238.1],...outer,
    entries:[door(8.468),car(13.438)],piers:piers([7.671,9.246,11.118,15.734],'#bab7b7',1.678,.428),
    beds:[[grass,[.335,.318],[7.54,.318],[7.54,8.723],[.335,8.723]]]},

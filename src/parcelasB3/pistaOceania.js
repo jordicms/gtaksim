@@ -58,8 +58,8 @@ export const pistaOceania=[
    entries:[leaf(1.073,dark,'puntas',7.346,1.465),car(7.243,3.337,9.122,dark,'puntas',1.512)],
    trees:[[3.346,2.391,4.482,'copa',1.059],[10.688,4.492,4.167,'copa',.995]]},
  // Between gardens the survey has two short end lines facing one
- // another. They belong to the same transverse strip.
- {id:'pista-paso',plot:6253,source:'33j',a:south,b:[-507.8,-251.7],wall:[1.62,.178,white,'sillar']},
+ // another. Join divider 2835 at the end of its first hedge.
+ {id:'pista-paso',plot:6253,source:'33j',a:south,b:[-507.02,-251.67],wall:[1.62,.178,white,'sillar']},
  hedge('pista-jaume-uno',6253,'33ao',[-461.75,-248.67],[-456,-248.3],1.865,.446),
  hedge('pista-jaume-dos',6253,'33x',[-466.99,-314.07],[-461.3,-313.7],1.807,.461)
 ]

@@ -12,7 +12,7 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 128 partes edi
 
 ## Vistas de calle
 
-67 orientaciones, algunas desde el mismo punto. La fecha es la que mostraba Google Street View al consultar la escena. El enlace sitúa la cámara, sin fijar una edición histórica. Los indicios de una toma antigua ceden ante datos posteriores.
+73 orientaciones, algunas desde el mismo punto. La fecha es la que mostraba Google Street View al consultar la escena. El enlace sitúa la cámara, sin fijar una edición histórica. Los indicios de una toma antigua ceden ante datos posteriores.
 
 | Vista | Toma | Desde | Lectura |
 |---|---|---|---|
@@ -83,6 +83,12 @@ Intersección con el cuadrado de 180 m incluyendo sus bordes. Hay 128 partes edi
 | [32bm](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.053646,0.0678721&heading=217&pitch=0&fov=86) | 2024-11 | Cierre de Alacant | Tablas claras sobre zócalo salmón, pilastras con contadores y portillo alto oscuro junto al seto. |
 | [32bn](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531935,0.0682928&heading=209&pitch=1&fov=84) | 2022-08 | Hacia el extremo oriental de Alacant | Vista difuminada. No se asignan detalles a la superficie tapada. |
 | [32bo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0537127,0.0677954&heading=49&pitch=0&fov=85) | 2024-11 | Desde la esquina de Alacant y Lleida | Lado de cochera abierto bajo vuelo plano, paño de ladrillo, globo y portón metálico. |
+| [32bp](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531735,0.0659594&heading=317&pitch=-6&fov=90) | 2024-11 | Tirant y los cipreses | Seto muy tupido de altura irregular sobre un zócalo blanco, sin puertas. |
+| [32bq](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0531735,0.0659594&heading=257&pitch=-4&fov=82) | 2024-11 | Hacia la junta con A | El paño se prolonga junto a los coches aparcados en la otra acera, hasta el cambio de jardín de 4ah. |
+| [32br](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0532372,0.0660442&heading=331&pitch=-7&fov=90) | 2024-11 | Tirant a la altura de Martí | Malla oscura entre cipreses y postes color óxido. El zócalo blanco continúa hasta un portillo estrecho. |
+| [32bs](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0533037,0.0661303&heading=291&pitch=-11&fov=90) | 2024-11 | Portillo junto al árbol | Una hoja de cuadrícula galvanizada con dos riostras separa la malla de las flores. Pantalla de coníferas en el lateral y muro al fondo. |
+| [32bt](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0533752,0.0662092&heading=283&pitch=-8&fov=81) | 2024-11 | Los dos armarios bajos | Contador central con dos cajas ventiladas, arranque de la medianera y copa grande a la izquierda. |
+| [32bu](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.0533752,0.0662092&heading=335&pitch=-10&fov=90) | 2024-11 | Segunda entrada al campo | Bastidor doble de malla clara, postes diagonales y zócalo encalado. Al fondo se ve la tapia baja con tela metálica y el lateral de la casa de madera. |
 
 ## Fotos catastrales
 

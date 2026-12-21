@@ -162,7 +162,13 @@ test('El Clot · puerta doble de la glorieta, seto alrededor del agua, torre y m
  assert.ok(lineSafe(s,[-796.3,-266.6],[-736.6,-262.44]))
 })
 test('Borriana · entrada entre las piscinas y el solar libre en toda su longitud',()=>{
- for(let z=-330;z<=-305;z+=.163){
+ assert.deepEqual(row('borriana-caja').b,row('borriana-este').a)
+ assert.deepEqual(row('borriana-este').b,row('borriana-escalon').a)
+ assert.deepEqual(row('borriana-escalon').b,row('borriana-retorno').a)
+ assert.deepEqual(row('borriana-retorno').b,row('borriana-palmas').b)
+ assert.deepEqual(row('borriana-palmas').a,row('borriana-testero').a)
+ assert.deepEqual(row('borriana-testero').b,row('borriana-gris').b)
+ for(let z=-336;z<=-305;z+=.163){
    const p=[-758.5+.071*(z+330),z]
    assert.ok(s.safe(p,1.126),p.join())
    assert.ok(s.walkable(p))
@@ -171,9 +177,45 @@ test('Borriana · entrada entre las piscinas y el solar libre en toda su longitu
  assert.ok(lineSafe(s,[-804,-306.5],[-759.4,-303.76]))
 })
 
+test('Continuidad de las tapias hasta los setos existentes de Oceania y Las Vegas',()=>{
+ // Walk the last metre before each previously passable joint, from
+ // the new wall into the inherited hedge. Keep both carports open.
+ for(const [a,b]of [
+   [[-508.7,-251.76],[-505.82,-251.59]],
+   [[-272,-202.81],[-271.56,-205.84]],
+   [[-271.8,-203.2],[-268.47,-203.03]],
+   [[-270.62,-212.04],[-270.3,-214.34]]
+ ]){
+   for(let j=0;j<=32;j++){
+     const p=a.map((x,k)=>x+(b[k]-x)*j/32)
+     assert.ok(!s.walkable(p),p.join())
+   }
+ }
+})
+
+test('Tirant · empalme con A, dos bastidores distintos y separación de los solares',()=>{
+ const order=['tirant-cipreses','tirant-cipreses-sur','tirant-portillo','tirant-doble','tirant-campo','tirant-junto']
+ for(let i=1;i<order.length;i++){
+   const prev=lots.rows.find(r=>r.id===order[i-1])
+   assert.deepEqual(prev.b,row(order[i]).a)
+ }
+ const wicket=row('tirant-portillo'),double=row('tirant-doble')
+ assert.equal(wicket.entries[0].sections,1)
+ assert.equal(double.entries[0].sections,2)
+ assert.deepEqual(row('tirant-cuadros').a,wicket.b)
+ assert.deepEqual(row('tirant-cipreses-fondo').a,wicket.a)
+ assert.deepEqual(row('tirant-cipreses-fondo').b,row('tirant-fondo-uno').b)
+ assert.deepEqual(row('tirant-fondo-dos').a,row('tirant-fondo-casa').b)
+ for(const x of [row('tirant-cipreses-sur'),row('tirant-cipreses-fondo')]){
+   for(let u=.16;u<x.length;u+=.287){
+     assert.ok(!s.walkable(x.point(u,.718)),x.id+' '+u)
+   }
+ }
+})
+
 test('B3.2 · los portillos se alcanzan a pie y las rampas empiezan dentro de la finca',()=>{
  const fronts32=zone('32')
- assert.equal(checkDoors(fronts32),63)
+ assert.equal(checkDoors(fronts32),65)
  let drives=0,wells=0
  for(const r of fronts32)for(const e of r.entries||[]){
    if(e.w<=2.65)continue

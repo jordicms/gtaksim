@@ -48,7 +48,12 @@ export const paralelas=[
    trees:[[7.906,3.673,3.234,'orchard',.922]],beds:[['#698d51',[5.821,.538],[10.467,.524],[10.364,9.084],[5.612,9.168]]]},
  {id:'borriana-patio',plot:6239,source:'31u',a:[-774.5,-305.9],b:[-775.297,-316.93],wall:[1.648,.162,white]},
  {id:'borriana-patio-fondo',plot:6239,source:'31u',a:[-775.54,-320.26],b:[-776.08,-327.74],wall:[1.648,.162,white]},
- {id:'borriana-este',plot:6239,source:'31u',a:[-761.1,-330],b:[-759.3,-305],wall:[1.815,.154,white]},
+ // Follow the 40 cm jog in CP6239. The thickness belongs inside
+ // the garden, including the last 4.62 m beside the open drive.
+ {id:'borriana-este',plot:6239,source:'31u',a:[-759.3,-305],b:[-761.1,-330],wall:[1.815,.154,white]},
+ {id:'borriana-escalon',plot:6239,source:'31u',a:[-761.1,-330],b:[-761.5,-330],wall:[1.815,.154,white]},
+ {id:'borriana-retorno',plot:6239,source:'31u',a:[-761.5,-330],b:[-761.9,-334.6],wall:[1.815,.154,white]},
+ {id:'borriana-testero',plot:6240,source:'31ac',a:[-790.2,-332.5],b:[-792.5,-333],wall:[1.838,.17,'#b5aea2','sillar']},
  // Do not continue the wire across the paved approach between the
  // pool and the second lot. It runs all the way to the older ensemble.
  {id:'borriana-alambre',plot:6238,source:'31r',a:[-753.89,-304.671],b:[-723.3,-302.7],...wire,
@@ -59,5 +64,5 @@ export const paralelas=[
    entries:[gate(2.481,3.86,1.708,'#aeacad','nervios',.181,{sections:2,back:grey})],
    palms:[[6.926,9.071,6.936,.995],[4.261,16.54,8.361,.926],[3.282,20.812,8.546,.889]],
    trees:[[26.427,2.307,4.151,'orchard',.92],[21.411,2.001,3.884,'orchard',.917]]},
- hedge('borriana-palmas',6231,'31q',[-790.2,-332.5],[-760.9,-334.7],1.813,.713)
+ hedge('borriana-palmas',6231,'31q',[-790.2,-332.5],[-761.9,-334.6],1.813,.713)
 ]

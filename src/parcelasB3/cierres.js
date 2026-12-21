@@ -1,4 +1,5 @@
 import {patio} from './patio.js'
+import {camposTirant} from './camposTirant.js'
 import {rampas} from './rampas.js'
 import {pasosMarti} from './pasosMarti.js'
 import {terramarSetos} from './terramarSetos.js'
@@ -42,7 +43,7 @@ export const limitesB3=[
  ...aceraTerrazas,...aceraPinos,...aceraOlivos,
  ...setoTorres,...vueltaEuropa,...caladoAfrica,...piedraEuropa,...cierresAmerica,
  ...entradasJardines,...portadasJaume,...pistaOceania,...lamasOceania,...girosOceania,
- ...lleida,...terramarSetos,...pasosMarti,...rampas,...patio,
+ ...lleida,...terramarSetos,...pasosMarti,...rampas,...patio,...camposTirant,
  // A neighbouring patio, not an alley to the rear of the restaurants.
  {id:'paseo-tapiado',plot:6050,source:'31h',a:[-863.3,-310.4],b:[-864,-316.5],reserve:3.972,
    wall:[2.91,.261,'#e2cb9e','viejo','#a9946c'],piers:[[.169,.325,3.54],[3.18,.32,3.54],[5.966,.322,3.54]],
@@ -301,6 +302,7 @@ export const cortesB3=[
  ['b',13365,0,'-632.9,-212.3/-636.4,-212.5',0,1,'32r'],
  ['b',13366,0,'-636.4,-212.5/-639.5,-212.6',0,1,'32r'],
  ['b',13367,0,'-639.5,-212.6/-642.6,-212.8',0,1,'32r'],
+ ['b',13215,0,'-696.9,-203/-696.5,-199.5',0,1,'32br'],
  ['b',13252,0,'-727.9,-260.8/-723.3,-260.6',0,1,'32ao'],
  ['b',13253,0,'-723.3,-260.6/-718.6,-260.3',0,1,'32ao'],
  ['b',13254,0,'-718.6,-260.3/-714,-260.1',0,1,'32ao'],
