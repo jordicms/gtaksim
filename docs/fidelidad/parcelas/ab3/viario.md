@@ -1,10 +1,18 @@
 # B3 · Encuentros entre fincas y viario
 
-[Volver a la guía](README.md) · [Umbrales privados](umbrales-b3.csv) · [Rampas privadas](rampas-b3.csv) · [Anchuras junto al cierre](franjas-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
+[Volver a la guía](README.md) · [Plano de los siete puntos](margenes.html) · [Umbrales privados](umbrales-b3.csv) · [Rampas privadas](rampas-b3.csv) · [Anchuras junto al cierre](franjas-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
 
 **Para el agente de viario.** Se mantienen las coordenadas de las 18 secciones, los siete pasos, las 29 plazas y las 30 referencias de entrada con sus diez rebajes en B3. Se compararon con `5d29e3a` también los 42 tramos, 29 pasos, 173 plazas y 25 referencias de A, los 1 854 vehículos estacionados del mapa y 544 obstáculos asociados al viario. No se ha movido ninguno. Los ajustes descritos afectan al lado privado.
 
 X y Z son coordenadas locales en metros. Las luces, los retranqueos y los solapes describen el juego. La cantidad de decimales permite reproducir las comprobaciones y no expresa precisión de levantamiento. Una hoja visible, una referencia de entrada heredada y un vado no son intercambiables. Las incidencias piden contrastar el uso real de cada entrada.
+
+## Comprobar el espacio en planta
+
+El [plano interactivo](margenes.html) funciona sin conexión. Elige un punto y mueve el círculo con el deslizador o toca el plano. Se pueden copiar las coordenadas del centro. Cada cuadrado mide un metro de lado y el dibujo gira con la calle. «Ver la calle» lleva a una cámara del entorno en el comparador. En la farola muestra la llegada desde B3.3, a unos 20 m del poste.
+
+- En el [pasaje norte de Escoin](margenes.html#24883332), el [giro sur](margenes.html#24883320) y el [fondo de Europa](margenes.html#24883392), alterna las guías laterales y el eje. Se comprueba un círculo de 84 cm de radio cada 5 cm como máximo, hasta los extremos del tramo. Cada guía dista 1,034 m del eje. El color indica si el círculo cabe en esa posición. El eje sirve de referencia. El [recuento de tráfico](#tráfico-en-los-tres-ramales-sin-sección) se hace por separado sobre las rutas del juego, con muestras cada 25 cm y una observación en movimiento.
+- En Jaume I, compara el [marco gris](margenes.html#jaume-marco), los [pinos](margenes.html#jaume-pinos) y las [mallorquinas](margenes.html#jaume-mallorquinas). Desplaza el ancho de prueba de 2,252 m entre las jambas. Las líneas blancas muestran la proyección perpendicular al portón. El dato «Falta como mínimo» corresponde a la posición más favorable.
+- En la [farola de A5](margenes.html#farola), cambia de 85 cm a 1,05 m desde el bordillo para ver por dónde pasó el personaje de 32 cm de radio. El plano solo comprueba el círculo contra obstáculos. La [ida y vuelta a pie](#paso-junto-a-la-farola-de-jaume-i) ensaya el trayecto completo.
 
 ## Prioridades
 
@@ -189,6 +197,13 @@ node scripts/parcelas-a/franjas-b3.mjs
 node scripts/parcelas-a/pasajes-b3.mjs --trafico
 node scripts/parcelas-a/pasajes-b3.mjs --trafico /ruta/al/juego-de-5d29e3a
 node scripts/fidelidad/recorridos.mjs b3 --pie --huecos
+```
+
+El [generador del plano](../../../../scripts/parcelas-a/margenes-b3.mjs) usa las colisiones del juego y las columnas de luz, posición y solape de [umbrales-b3.csv](umbrales-b3.csv). Verifica las tres proyecciones de los coches y el paso por detrás de la farola. Para comprobar los datos sin cambiar la entrega, desde la raíz del juego se puede ejecutar lo siguiente.
+
+```sh
+node scripts/parcelas-a/margenes-b3.mjs > /tmp/margenes-b3.js
+cmp /tmp/margenes-b3.js docs/fidelidad/parcelas/ab3/margenes.js
 ```
 
 - En [umbrales-b3.csv](umbrales-b3.csv), `X_boca` y `Z_boca` son el centro del hueco sobre la cara exterior. `X_hoja` y `Z_hoja` incorporan el retranqueo y quedan vacíos en la boca abierta. `rampa` identifica una bajada a sótano. `via_proxima` busca un eje delante del hueco, entre 1 y 16 m sobre la normal. Sirve para localizar la finca y puede faltar en patios o laterales. `BU_asociada_al_tramo` pertenece al tramo entero. `solape` y `paso_recto` solo se rellenan si un vehículo estacionado interfiere en la proyección.

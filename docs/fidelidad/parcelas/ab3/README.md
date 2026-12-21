@@ -1,6 +1,6 @@
 # Benicàssim a pie de calle · A y B3
 
-[Probar sin pistas](comparar.html#prueba) · [Ver 28 puntos seleccionados](comparar.html#a1-enlacecreus/breve) · [En coche](comparar.html#33-eu2/coche) · [Comparador completo](comparar.html#a7-tamarindosporche) · [Pruebas y coste](validacion.md) · [Entrega para viario](viario.md)
+[Probar sin pistas](comparar.html#prueba) · [Ver 28 puntos seleccionados](comparar.html#a1-enlacecreus/breve) · [En coche](comparar.html#33-eu2/coche) · [Comparador completo](comparar.html#a7-tamarindosporche) · [Pruebas y coste](validacion.md) · [Entrega para viario](viario.md) · [Plano de siete puntos de paso](margenes.html)
 
 **Ronda jugable de A y B3.** Desde Sant Tomàs hasta la torre se revisaron las nueve casillas de A. La intervención más visible está en los dos extremos de Tamarindos. Se mantienen los escaparates y accesos de la integración. En las cuatro casillas de B3 se han trabajado 1 162 caras de 491 partes de edificio y 444 tramos de lindero agrupados bajo 95 referencias de parcela. Los cierres suman 5 448 m contando curvas, laterales, divisorias y jardines. Los 209 accesos privados se indican uno a uno en el [inventario de umbrales](umbrales-b3.csv), con las cotas del terreno y una ficha aparte para las [15 rampas de garaje](rampas-b3.csv). Los recuentos se refieren a los elementos trabajados. No miden el porcentaje de fidelidad de una calle.
 
