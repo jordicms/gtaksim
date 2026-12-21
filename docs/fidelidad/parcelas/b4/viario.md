@@ -51,3 +51,15 @@ La calle 24003378 tiene en esta base un resalto de 0,111 m delante de los dos pr
 | 20 · 42aw | −541,316 / 117,804 | 6,905 | 2,807 | Acceso al final de la calle. Verificar el acabado del fondo y la continuidad de la plataforma, con el eje actual terminado en −540,3 / 111,1. |
 
 En el extremo del giro del 20, el suelo de la calle se corta en recto y queda una franja clara hasta el portón. Las vistas 42am y 42aw muestran el giro pavimentado. El camino de la parcela empieza entre las jambas. No se ha prolongado sobre el espacio público. El plano trasero del portón es el que delimita la colisión, a 0,239 m del frente.
+
+<a id="paseo"></a>
+## B4.2 y giro con B4.3 · paseo de la Sequiota
+
+La vía 515062910 figura como peatonal en la base. En 42bl y 42bn hay una plataforma adoquinada y una isleta al fondo. En la ortofoto hay vehículos junto a la alineación. Las bocas proceden de 42bh–bs y de las fotos más recientes F5704 y F5705. Mantener el paso a pie. El hecho de tener portones no permite deducir el régimen de acceso ni justifica cambiar el tipo de vía. No se asigna un bordillo de otra calle. Ver [las dos jambas y la cota de cada hoja](umbrales.csv).
+
+| Parcela y vista | X / Z de boca | Y | Luz | Observación para viario |
+| --- | --- | --- | --- | --- |
+| 5695 · 42bm | −662,272 / 130,359 | 11,472 | 3,846 | Acceso al fondo del giro, entre el seto y la malla de pista. Verificar la isleta antes de diseñar el giro. |
+| 5691 · 42bj | −658,634 / 141,583 | 11,633 | 1,040 | Malla en la curva. |
+| 5699 · 42bh | −646,027 / 145,230 | 11,099 | 1,040 | Portillo de solar. |
+| 5701 · 42bb | −620,569 / 154,464 | 10,202 | 1,040 | Portillo junto a las lamas de madera. |

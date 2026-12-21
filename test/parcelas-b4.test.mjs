@@ -567,3 +567,19 @@ test('Tramuntana · pórtico de cuatro columnas, centro accesible y luneto alto 
  }
  assert.ok(distant.length<close.length)
 })
+
+test('Paseo · giro y tres puertas de malla, sin verja entre los dos eriales',()=>{
+ const rows=Array.from({length:9},(_,i)=>row('paseo-curva-'+i))
+ const west=row('paseo-solar-oeste'),east=row('paseo-solar-centro'),drive=row('paseo-pista')
+ assert.deepEqual(west.b,rows[0].a)
+ assert.deepEqual(rows.at(-1).b,drive.a)
+ for(let j=1;j<rows.length;j++)assert.deepEqual(rows[j-1].b,rows[j].a)
+ assert.equal(rows.flatMap(r=>r.entries||[]).length,1)
+ for(const q of [west,east,rows[3]]){
+   assert.equal(q.top[1],'alambre')
+   assert.ok(q.entries[0].brace&&q.entries[0].w<1.2)
+ }
+ assert.ok(lineSafe(s,[-658.107,162.64],[-651.264,164.31],.335))
+ assert.ok(!s.safe([-665.87,147.98],.137))
+ checkDoors([drive],{cars:true})
+})
