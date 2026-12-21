@@ -1,3 +1,4 @@
+import {medallion} from '../parcelasB4/medallon.js'
 import {foldedBalconies} from '../parcelasB4/balconQuiebro.js'
 import {crown} from '../parcelasB4/remates.js'
 import {stepped,bowed,cornerRibbon,planters} from '../parcelasB4/miradores.js'
@@ -187,6 +188,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  }
  if(f.hall)return hall(paint,a,f,low,far)
  if(tiles)for(const [t,w,b,h,c,name,d=.094]of f.overlays||[])panel(c,at(t),b,d,w,h,name)
+ if(f.medallion)medallion(paint,a,f.medallion,!far)
  if(f.folded)foldedBalconies(paint,a,f,tiles)
  if(f.stairLight||f.corona||f.rosettes||f.diamante)crown(paint,a,f,!far)
  if(tiles&&f.pots)planters(a,paint,f.pots)

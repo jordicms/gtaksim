@@ -261,3 +261,11 @@ test('Querol 27 · el panel del taller sigue bajo una tribuna y la escalera tien
  assert.equal(f.stairLight[1],1.011)
  around([[-861.675,64.7],[-862.24,69.2],[-862.2,74],[-862.834,78.9]])
 })
+test('Sequiota · las cuatro rejas azules y la puerta de tijera preceden al portón gris',()=>{
+ const b=block(19626),f=b.elevations
+ assert.equal(b.levels,1)
+ assert.equal([...f[0].ground,...f[1].ground].filter(p=>p[6]==='#234f98').length,4)
+ assert.ok(f[0].medallion&&f[0].overlays[0][5]==='tijera')
+ assert.equal(f[8].ground[0][1],3.37)
+ assert.deepEqual(b.p[8],block(19624).p[1])
+})
