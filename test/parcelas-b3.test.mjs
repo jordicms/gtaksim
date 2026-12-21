@@ -6,6 +6,7 @@ import {survey} from '../src/survey.js'
 import {Surface} from '../src/art.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {privateGround} from '../src/parcelasA/porches.js'
+import {partyWalls} from '../src/partyWalls.js'
 import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
@@ -121,6 +122,29 @@ test('B3 · paso entre el bordillo y los cierres, incluso en las aceras de 60 y 
  for(const [id,n,d]of [[24003241,-600,-4],[24034796,-350,3]]){
    const r=plan.runs.get(id)
    assert.ok(s.safe(r.at(r.chain(n),d),.34),id+' observador')
+ }
+})
+test('Martí · el seto y el tabique terminan en el zócalo de las rampas y dejan libre la acera',()=>{
+ const r=map.street.viario.b3.runs.get(24003241)
+ const {runs}=partyWalls(map)
+ for(const [yard,left,right]of [[2862,'marti-14','marti-12'],[2861,'marti-12','marti-10']]){
+   const [a,b]=[row(left),row(right)]
+   assert.deepEqual(a.b,b.a)
+   const {point,p}=runs.find(e=>e.yard===yard&&e.i===1&&e.j===2)
+   const wall=lots.obstacles.filter(o=>[left,right].includes(o.lot)&&o.part==='wall')
+   assert.ok(wall.some(o=>collides(o.p,...point(0),0)),right)
+   // Test both corners of the collision shape, and the pavement at
+   // centre and heel, where the original cadastral ends protruded.
+   for(const [x,z]of [p[0],p[3]]){
+     const t=r.chain(x)
+     assert.ok(z<r.at(t,-outer(r,t,-1))[1],right)
+   }
+   for(let i=-16;i<=16;i++){
+     const t=r.chain(b.a[0])+i*.05,outerEdge=outer(r,t,-1)
+     for(const d of [outerEdge-.32,(outerEdge+kerb(r,t,-1))*.5])
+       assert.ok(s.walkable(r.at(t,-d)),right+' '+t)
+   }
+   assert.ok(!s.safe(point(.36),.08),right)
  }
 })
 test('Lleida · la curva rodea la piscina y deja girar al Pinar desde Borriana',()=>{

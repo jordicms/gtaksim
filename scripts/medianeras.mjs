@@ -4,6 +4,7 @@ import {writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {dist,segment,buildingIndex,collides} from '../src/geo.js'
 import {laneWidth} from '../src/streets.js'
+import {rampas} from '../src/parcelasB3/rampas.js'
 import {retailBlocks} from '../src/shops.js'
 import {inlandPlan} from '../src/survey.js'
 import {gardenKey} from '../src/outdoorFloors.js'
@@ -175,6 +176,11 @@ export function partition(lines,{blocked,existing,height},photo){
    const at=(u,v=0)=>[a[0]+u*dx-v*dz,a[1]+u*dz+v*dx]
    let open
    const size=Math.floor(length*10),count=Math.ceil(size/3)
+   // Martí 8–14. The CP joints project beyond the surveyed front walls.
+   // Terminate inside the plinth shared by the two ramps, in decimetres.
+   const ramp=rampas.find(r=>r.plot===id&&r.id.startsWith('marti-')&&dist(a,r.a)<.7)
+   const start=ramp&&rampas.some(r=>r.plot===other&&dist(r.b,ramp.a)<.001)
+     ?Math.round(10*(segment(...ramp.a,a,b).t*length+ramp.wall[1]/2)):0
    const keep=end=>{
      const span=end-open
      if(span<23)return
@@ -197,7 +203,7 @@ export function partition(lines,{blocked,existing,height},photo){
    for(let j=0;j<=count;j++){
      const u=Math.round(j*size/count)
      if(!blocked(...at(u/10))){
-       open??=u
+       open??=Math.max(u,start)
        if(j===count)keep(u)
      }else if(open!=null){
        keep(Math.round((j-1)*size/count));open=undefined
