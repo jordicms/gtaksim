@@ -77,7 +77,8 @@ export const aparcamiento=[
  cordon(urbana,-1,-506,-526),cordon(urbana,-1,-541,-592),
  cordon(vents,1,929.5,946,1.95,'unpainted'),
  cordon(albacete,-1,905,984,1.95,'unpainted'),
- cordon(1551509162,-1,1046,1077,1.95,'unpainted'),
+ // Más al sur los jardines quedan a 4,1 m del eje y no cabrían coche y acera.
+ cordon(1551509162,-1,1046,1051.6,1.95,'unpainted'),
  cordon(vuelta,1,-431,-441),cordon(vuelta,1,-453,-469),
  cordon(ida,1,-430,-440.5),cordon(ida,1,-452.5,-464),
  ...[-1,1].flatMap(k=>[cordon(32791124,k,902,919),cordon(1017310422,k,927,943),

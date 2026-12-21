@@ -12,9 +12,11 @@ La base de comparación es el commit `406d4a3`, anterior a D2. Las cifras salen 
 | Tráfico, 20 puestos de 95 s | 45 vías con tráfico, espera máxima de 28,35 s |
 | Pasos de peatones | 13 de 13 libres. Los peatones usaron 13 de 13 durante la muestra |
 | Paseos con los mandos | 16 de 16 llegan, 2.979 m |
-| Aceras | 1.661,5 m transitables, con 106 puntos ocupados por mobiliario o coches |
+| Aceras | 1.686,5 m transitables, con 107 puntos ocupados por mobiliario o coches |
 | Locales | 4 de 4 con llegada libre |
 | Cruces y llegadas del estudio | 78 cruces sin salto mayor de 2,5 cm, 18 guías de GPS y 10 llegadas libres |
+| Comprobación completa, `npm run check` | 1.057 de 1.057 |
+| `npm run litoral` y `npm run guiado` | Los 8 y 16 recorridos terminan, sin daños ni contactos en `litoral` |
 | Lotes A a C | El trazado y las secciones de los 15 lotes son idénticos antes y después |
 
 Detalle en [conducción](aplicado/conduccion.csv), [tráfico](aplicado/trafico.csv), [cruces](aplicado/empalmes.csv), [guías](aplicado/gps.csv) y [llegadas](aplicado/llegadas.csv).
@@ -23,14 +25,16 @@ La separación máxima respecto a la guía es de 3,14 m, en el giro de Aquarama 
 
 La espera de 28,35 s es de un coche en Jaume I ante la cebra de Z = 988,8. En los otros 19 puestos no pasa de 7,65 s.
 
+La conducción y el tráfico se midieron antes de dos retoques finales: dos balizas de la isleta más atrás y un coche aparcado menos en Albacete sur. Los cruces, las llegadas, las aceras, los paseos y las capturas son de la versión final.
+
 ## Coste
 
 Medianas de las 56 vistas, con la misma cámara antes y después.
 
 | Perfil | Llamadas | Triángulos | Geometría | Fotograma |
 |---|---:|---:|---:|---:|
-| Alta | 446 → 450,5 | 1.354.120 → 1.407.261 | 163,5 → 165,0 MiB | 16,7 → 16,7 ms |
-| Eco | 164,5 → 176,5 | 675.480 → 693.382 | 140,6 → 142,2 MiB | 16,7 → 16,7 ms |
+| Alta | 446 → 450,5 | 1.354.120 → 1.410.570 | 163,5 → 165,1 MiB | 16,7 → 16,7 ms |
+| Eco | 164,5 → 176,5 | 675.480 → 693.382 | 140,6 → 142,3 MiB | 16,7 → 16,7 ms |
 
 Medido en un Apple M4 a 1280 × 720 en Alta y 844 × 390 en Eco. El fotograma está limitado por la pantalla, así que solo indica que se mantienen los 60 por segundo. Datos en [mediciones](mediciones.csv).
 
@@ -39,6 +43,7 @@ Medido en un Apple M4 a 1280 × 720 en Alta y 844 × 390 en Eco. El fotograma es
 - **Coches parados en Frares.** La distancia de espera del STOP de Ferrandis valía para todos los cruces de la calle y los coches no volvían a arrancar. Se vieron esperas de hasta 93 s. Ahora solo cuenta en su cruce, y una prueba lo comprueba en las cuatro calles con STOP.
 - **Encuentros de frente en Albacete.** El tramo de un solo coche se alarga hasta la primera salida, al norte de la casilla.
 - **Sombras sin coche en Ferrandis.** La avenida dibujaba una sombra por cada coche aparcado con su misma Z, aunque estuviera en otra calle. Corregido en [residential.js](../../../../src/residential.js).
+- **Coche aparcado contra un jardín en Albacete sur.** Dejaba 66 cm de paso. Se ha quitado esa parte del cordón.
 - **Aceras que cruzaban la calzada.** Donde una acera acababa, su borde interior llegaba hasta el eje. Corregido en [surfaces.js](../../../../src/viario/surfaces.js).
 - **Giro de Aquarama a Frares.** La guía llegaba al eje y volvía. Ahora dobla donde se cortan los dos carriles.
 
