@@ -77,7 +77,7 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
    }
  }
  if(f.hip){
-   const [depth,rise,eave=.534,left=0,right=0,panels,run=depth/2,tint]=f.hip
+   const [depth,rise,eave=.534,left=0,right=0,panels,run=depth/2,tint,glaze='tejas']=f.hip
    const half=depth/2,w=(a.length+left+right)/2+eave,r=w-run,centre=(right-left)/2
    const low=height+.075
    const e=(s,t)=>point(centre+s*w,low,-half+t*(half+eave))
@@ -95,7 +95,7 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
        for(let i=0;i<count;i++)for(let j=0;j<rows;j++){
          const v=(l,n)=>p(l,n/rows)
          const pts=[v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1)]
-         if(tiles)tile(tiles,'tejas',...pts,tinted)
+         if(tiles)tile(tiles,glaze,...pts,tinted)
          else quad(tint??'#aa6044',...pts)
        }
        const g=(i,h)=>{const [x,v,z]=p(i,0);return [x,v+h,z]}
@@ -103,7 +103,7 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
      }
    }
    quad('#bea789',e(-1,-1),e(-1,1),e(1,1),e(1,-1))
-   slab(red,centre,low+rise-.061,r*2,.124,-half+.087,-half-.087)
+   slab(glaze==='tejas'?red:tint,centre,low+rise-.061,r*2,.124,-half+.087,-half-.087)
    // Each rank on the short hip is narrower than the preceding one.
    // Keep the frame parallel to the slope and clear of both arrises.
    if(panels){
