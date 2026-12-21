@@ -11,7 +11,8 @@ import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
 import {recipe,shell,skyline,details} from '../src/blocks.js'
-import {collides,move} from '../src/geo.js'
+import {collides,dist,move} from '../src/geo.js'
+import {overlap} from '../src/contact.js'
 import arrivals from '../data/calles.json' with {type:'json'}
 import families from '../data/familias.json' with {type:'json'}
 import {edge as kerb,outer,opening} from '../src/viario/curbs.js'
@@ -363,11 +364,7 @@ test('B3.3 · se alcanza cada hoja y las dos nuevas pendientes arrancan en la pa
    if(e.w<=2.65)continue
    drives++
    const approach=r.point(e.u,-1.36)
-   // Parking belongs to the B3 road work. If the car goes away,
-   // the approach must be available like the other 32.
-   const occupied=r.id==='jaume-marco'&&map.street.obstacles.some(o=>
-     o.parked&&collides(o.p,...approach,1.126))
-   assert.ok(occupied||s.safe(approach,1.126),r.id)
+   assert.ok(s.safe(approach,1.126),r.id)
    assert.ok(!s.safe(r.point(e.u,e.recess??0),1.126),r.id)
    if(e.basement){
      wells++
@@ -378,6 +375,48 @@ test('B3.3 · se alcanza cada hoja y las dos nuevas pendientes arrancan en la pa
  }
  assert.equal(drives,33)
  assert.equal(wells,2)
+})
+test('Jaume I · el cordón deja libres las tres bocas y el giro de la Pinar',()=>{
+ const b3=map.street.viario.b3,road=b3.runs.get(467794289)
+ const car=simulation(map)
+ car.garage.id='pinar'
+ for(const id of ['jaume-pinos','jaume-mallorquinas','jaume-marco']){
+   const front=row(id),{u,w}=front.entries.find(e=>e.w>2.65)
+   const gate=front.point(u),{s:at,offset}=road.project(...gate),k=Math.sign(offset)
+   // Toda la aproximación perpendicular, no solo el punto junto a la hoja.
+   for(let d=1.36;d<Math.abs(offset);d+=.05)assert.ok(s.safe(front.point(u,-d),1.126),id)
+   const walk=i=>road.at(at+i,k*(kerb(road,at+i,k)+.72))
+   assert.ok(lineSafe(s,walk(-6),walk(0))&&lineSafe(s,walk(0),walk(6)),id)
+
+   // Giro a la derecha a baja velocidad desde el carril propio. La hoja
+   // está cerrada. Se frena delante y se deshace el giro marcha atrás.
+   car.free()
+   car.travel(car.net.snap(gate,true))
+   assert.equal(car.vehicle.id,'pinar')
+   const [length]=car.vehicle.size,radius=1/car.vehicle.lock
+   for(const slot of b3.slots)if(slot.id===road.id&&slot.k===k)
+     assert.ok(Math.abs(slot.s-at)>w/2+length,id+' plaza en la boca')
+   const angle=road.angle(at)+(k<0?Math.PI:0)
+   car.car=road.at(at-k*(radius+3),k*1.3)
+   car.angle=angle
+   car.near=car.net.snap(car.car)
+   car.goldRun=true
+   const neighbours=car.parked.filter(v=>dist(v.p,gate)<13)
+   for(const dir of [1,-1]){
+     for(let i=0;i<600;i++){
+       const p=road.project(...car.car),turn=car.angle-angle
+       const stop=dir>0?Math.abs(offset-p.offset)<length+.28:turn<.013
+       const right=dir>0?(at-p.s)*k<radius+.17:!stop
+       car.tick(1/60,{up:!stop&&dir>0&&car.speed<1.6,down:!stop&&dir<0&&car.speed> -1.6,brake:stop,right})
+       assert.ok(!car.damage&&!car.crash&&!car.worst,id+' contacto')
+       assert.ok(!neighbours.some(v=>overlap(car.car,car.angle,v,car.vehicle.size)),id+' roce')
+       if(stop&&!car.speed)break
+     }
+     assert.ok(car.speed===0,id) // Al frenar marcha atrás el motor devuelve −0.
+     if(dir>0)assert.ok(dist(move(car.car,car.angle,length),gate)<.85,id+' llegada')
+     else assert.ok(Math.abs(car.angle-angle)<.05&&Math.abs(road.project(...car.car).offset-k*1.3)<.25,id+' salida')
+   }
+ }
 })
 test('Oceania y Jaume I · unión con A y giros a ambas calles',()=>{
  const link=(x,y)=>assert.deepEqual(row(x).b,lots.rows.find(r=>r.id===y).a)
