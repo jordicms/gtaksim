@@ -1,6 +1,7 @@
 import {accesoEscala} from './pasamanos.js'
 import {marcasLote} from '../marcas.js'
 import {roadArrow,roadStop,roadCycle} from '../markings.js'
+import {tierra} from './caminos.js'
 import {dibujaSendas} from '../viaVerde.js'
 import {margenes} from './farja.js'
 import {enlace} from './enlace.js'
@@ -14,6 +15,7 @@ export function dibuja(view){
  const {viario:r,paint,strip}=view
  if(!r.runs.has(descenso))return
  dibujaSendas(view)
+ tierra(view)
  marcasLote(view)
  puentes(view)
  accesoEscala(view)

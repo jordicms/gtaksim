@@ -1,5 +1,6 @@
 import {montemolino} from './montemolino.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from './rasante.js'
+import {caminos} from './caminos.js'
 import {pisoSenda} from '../viaVerde.js'
 import {giros,motorSur} from './giros.js'
 import {liberaCalzada} from './bodega.js'
@@ -75,8 +76,8 @@ export function configura(plan,map){
    Math.hypot(m.p[0]-x,m.p[1]-z)<2.06))plan.repainted.add(x+','+z)
  // El aparcabicis de la bodega se abre hacia la acera, a poniente del eje.
  footpaths.set(192284281,[[-1097.9,432.5],[-1098.54,423.3],[-1098.96,419.33],[-1100.43,413.78],[-1101.1,401.2]])
- const pasajes=[[192284281,2.09]]
- pisoSenda(plan,pasajes.flatMap(([id,w])=>footpaths.has(id)?[{id,w,p:footpaths.get(id)}]:[]))
+ pisoSenda(plan,[{id:192284281,w:2.09,p:footpaths.get(192284281)}])
+ caminos(plan)
  montemolino(plan)
  giros(plan)
 }

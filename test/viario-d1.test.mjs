@@ -43,6 +43,78 @@ test('D1 · rasantes independientes, apoyos enrasados y continuidad de las rampa
  }
 })
 
+test('D1 · los tres caminos rodean las naves completas y se recorren a pie en ambos sentidos',()=>{
+ const s=simulation(map),huella=buildingIndex(map.buildings)
+ const ids=[586081320,586081321,1224562142]
+ assert.ok(huella(-1506,393.72,.32),'Falta la nave de la cantera')
+ assert.ok(d1.footpaths.get(ids[1]).includes(d1.footpaths.get(ids[0])[0]))
+ s.free()
+ s.goldRun=true;s.traffic=[];s.net.nearby=()=>[]
+ s.car=[-270,938]
+ for(const id of ids){
+   const ruta=d1.footpaths.get(id),bandas=d1.tierra.filter(b=>b.id===id)
+   assert.equal(bandas.length,ruta.length-1)
+   assert.ok(!s.net.edges.some(e=>e.r.id===id))
+   for(const {l,banda:[a,b,c,d]} of bandas){
+     const n=Math.ceil(l/.1)
+     for(let j=0;j<=n;j++){
+       const lado=(p,q)=>p.map((x,k)=>x+(q[k]-x)*j/n)
+       const u=lado(a,b),v=lado(d,c),w=dist(u,v),dir=yaw(u,v)
+       assert.ok(w>=1.35&&w<=3.55)
+       for(const radio of [.01,.32,w/2,w-.32,w-.01]){
+         const t=move(u,dir,radio)
+         assert.ok(!huella(...t,.01),'Roce con un volumen en '+t)
+         assert.ok(d1.pavement(...t)>=.018,'Firme ausente en '+t)
+         if(radio>=.32&&radio<=w-.32)assert.ok(s.walkable(t,.32),'Borde interrumpido en '+t)
+       }
+     }
+   }
+   s.foot=ruta[0].slice()
+   for(const q of [...ruta.slice(1),...ruta.slice(0,-1).reverse()]){
+     const n=Math.ceil(dist(s.foot,q)/.2)
+     for(let j=0;j<n+2&&dist(s.foot,q)>.005;j++){
+       s.angle=yaw(s.foot,q)
+       s.tick(.05,{up:true,pace:Math.min(4,dist(s.foot,q)/.05)})
+       assert.ok(s.walkable(s.foot),'Choque en '+s.foot)
+     }
+     assert.ok(dist(s.foot,q)<=.005,'No se llega a '+q+' desde '+s.foot)
+   }
+ }
+ // El trozo norte continúa en la misma recta de la casilla contigua.
+ const final=d1.footpaths.get(ids[1]).at(-1)
+ cerca(final[1],360)
+ assert.deepEqual(final,d1.overrides.get(ids[1])[3][0])
+ const caseta=d1.footpaths.get(ids[2])
+ assert.deepEqual(caseta.at(-1),map.roads.find(r=>r.id===ids[2]).p[3])
+ assert.equal(d1.overrides.get(ids[2])[4],undefined)
+ for(const [id,camino,inicio] of [[1553629398,ids[0],false],[23926802,ids[1],true],[23972584,ids[2],true]]){
+   const caminoD1=d1.tierra.filter(t=>t.id===camino)
+   const {banda}=inicio?caminoD1[0]:caminoD1.at(-1)
+   const calle=run(id)
+   for(const i of inicio?[0,3]:[1,2]){
+     const p=banda[i]
+     const s=calle.project(...p).s
+     cerca(dist(p,calle.at(s)),calle.w/2,.01)
+   }
+ }
+})
+
+test('D1 · la llegada de Xiva termina en la cancela, sin abrir la parcela al GPS',()=>{
+ const id=1030950892,[a,b]=map.roads.find(r=>r.id===id).p,dir=yaw(a,b)
+ const acceso=d1.footpaths.get(id)
+ cerca(dist(acceso[0],a),1.62,.02)
+ cerca(dist(acceso[1],b),.16)
+ for(let i=0;i<32;i++)assert.ok(game.walkable(move(a,dir,i/10),.32))
+ for(const k of [-1,1]){
+   assert.ok(game.walkable(move(b,dir,k*.56),.32))
+   assert.ok(!game.walkable(move(b,dir,k*.18),.32))
+ }
+ assert.ok(!game.walkable(b,.32))
+ assert.equal(d1.overrides.get(id)[1],null)
+ assert.equal(d1.overrides.get(id)[2],undefined)
+ assert.ok(!game.net.edges.some(e=>e.r.id===id))
+})
+
 test('D1 · llegada a los dos lados de Estadi y encuadres de Gual y del recinto',()=>{
  const locales=JSON.parse(readFileSync('data/locales.json'))
  for(const id of ['templat','mara-brasa','auto-reparaciones-morales-sl','b-travel']){
