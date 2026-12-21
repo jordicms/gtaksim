@@ -1,4 +1,5 @@
 // node scripts/parcelas-a/paseos-b3.mjs [B3.1 ...] desde la raíz.
+// node scripts/parcelas-a/paseos-b3.mjs enlaces para la serie de uniones.
 // Puntos de paso en el exterior. Ida y vuelta a pie con el mismo personaje.
 import data from '../../data/benicassim.json' with {type:'json'}
 import {simulation} from '../../src/sim.js'
@@ -92,13 +93,43 @@ const paths={
   ["Àfrica • portón de la medianera",[[-351.844,-241.703],[-351.965,-236.078],[-350.81,-235.587]]]
  ]
 }
+
+// Serie independiente para comprobar los espacios entre itinerarios.
+// Las bocas de Àfrica se cruzan en el juego con tráfico. Estas líneas
+// describen el movimiento ensayado, no fijan pasos de peatones.
+const enlaces=[
+ // Clot y Pérez Bayer, continuidad de Borriana y de Asín hacia la escuela
+ ["Pérez Bayer • del paseo a Estafeta por el lado del bordillo",[[-861.3,-316.5],[-860.58,-319.64],[-857.61,-325.95],[-857.9,-328.94],[-858.56,-335.91],[-859.31,-343.86],[-859.97,-350.81],[-860.74,-358.43]]],
+ ["Clot • torre y final de la parra",[[-803.3,-211],[-804.3,-219.2]]],
+ ["Asín • del campo hacia la escuela",[[-808.857,-275.397],[-805.318,-274.131],[-738.429,-270.601],[-729.008,-268.101],[-715.403,-267.333]]],
+ ["Asín • enlace hacia Tirant",[[-744.56,-262.94],[-736.6,-262.44],[-726,-262.241],[-716.348,-261.647]]],
+ ["Clot • curva hacia Borriana y la escuela",[[-808.857,-275.397],[-809.609,-286.364],[-810.391,-298.412],[-808.989,-301.584],[-798.01,-301.006],[-761.078,-299.063],[-726.124,-297.281],[-714.14,-296.673]]],
+ ["Borriana • desde la entrada entre las casas hacia Terramar",[[-759.4,-303.76],[-745.834,-303.437],[-725.86,-302.424],[-713.876,-301.816]]],
+ // Los dos lados de Alacant, Borriana, Asín y Martí al llegar a Oceania
+ ["Alacant • norte en la junta",[[-547.703,-342.813],[-543.714,-342.518],[-541.574,-342.622],[-536.583,-342.316]]],
+ ["Alacant • sur en la junta",[[-546.646,-338.831],[-542.653,-338.59],[-541.751,-338.815],[-536.762,-338.485]]],
+ ["Borriana • chalés en la junta",[[-544.963,-296.276],[-541.867,-296.558],[-540.971,-296.031],[-536.877,-296.242]]],
+ ["Borriana • parque en la junta",[[-545.919,-290.186],[-541.925,-289.959],[-541.314,-291.597],[-536.314,-291.554]]],
+ ["Asín • acceso en la junta",[[-546.191,-251.452],[-542.2,-251.181],[-541.48,-251.642],[-536.487,-251.378]]],
+ ["Asín • segunda acera en la junta",[[-547.58,-256.838],[-543.587,-256.606],[-540.99,-255.777],[-535.999,-255.483]]],
+ ["Martí • rampas en la junta",[[-546.105,-206.227],[-542.11,-206.03],[-541.664,-207.38],[-536.67,-207.128]]],
+ ["Martí • puerta del 17 en la junta",[[-554.177,-201.591],[-550.182,-201.394],[-541.24,-200.592],[-536.246,-200.355]]],
+ // Encuentros de Amèrica, Europa y Las Vegas con Àfrica
+ ["Amèrica • lado de los arcos",[[-348.937,-345.932],[-336.578,-344.444]]],
+ ["Amèrica • lado de las galerías",[[-347.155,-338.736],[-342.728,-339.207]]],
+ ["Europa • setos",[[-348.929,-316.395],[-339.337,-312.827]]],
+ ["Europa • torres",[[-348.244,-305.385],[-339.3,-309.256]]],
+ ["Las Vegas • acera de los olivos",[[-352.006,-245.41],[-342.481,-244.474]]],
+ ["Las Vegas • boca del patio",[[-350.788,-240.201],[-340.35,-239.603]]]
+]
 const sectors=process.argv.length>2?process.argv.slice(2):Object.keys(paths)
 const map={...data,street:survey(data)},s=simulation(map)
 let count=0,total=0
 for(const key of sectors){
- if(!paths[key])throw Error('Casilla desconocida '+key)
+ const list=key==='enlaces'?enlaces:paths[key]
+ if(!list)throw Error('Casilla desconocida '+key)
  let distance=0,steps=0
- for(const [name,path]of paths[key]){
+ for(const [name,path]of list){
    const {metres,ticks}=walk(s,[...path,...path.slice(0,-1).reverse()])
    console.log(key,name,metres.toFixed(2)+' m')
    distance+=metres
@@ -106,6 +137,6 @@ for(const key of sectors){
    count++
  }
  total+=distance
- console.log(key,paths[key].length,'recorridos',distance.toFixed(2)+' m',steps,'pasos de simulación')
+ console.log(key,list.length,'recorridos',distance.toFixed(2)+' m',steps,'pasos de simulación')
 }
 console.log(count,'idas y vueltas',total.toFixed(2)+' m')
