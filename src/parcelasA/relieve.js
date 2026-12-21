@@ -1,6 +1,7 @@
 import {tiledCorner} from '../parcelasB4/alero.js'
 import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
 import {stoneGable} from '../parcelasB4/hastial.js'
+import {temple} from '../parcelasB4/templete.js'
 import {medallion} from '../parcelasB4/medallon.js'
 import {foldedBalconies} from '../parcelasB4/balconQuiebro.js'
 import {crown} from '../parcelasB4/remates.js'
@@ -190,6 +191,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.shelter)return sheetMetal(paint,block,f.shelter,tiles)
  if(f.porticoSide&&!f.aboveCorner)return
  if(f.colonnade){
+   if(f.colonnade.classic)return temple(paint,a,f.colonnade,!far)
    portico(paint,block,i,f,tiles)
    if(f.hip)roofline(paint,a,f,tiles)
    if(f.ledge)slab(trim,0,height-.051,length+.433,.152,.236,-.138)

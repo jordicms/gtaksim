@@ -528,3 +528,42 @@ test('Tramuntana · un dintel, tres paños y un portillo en la propia hoja del 1
  assert.ok(!s.safe(b.point(e.u,e.recess),.041))
  assert.ok(!s.safe(b.point(e.u+e.w/2+.065,.728),.041))
 })
+
+test('Tramuntana · tres pilastras intermedias, giro de ocho cuerdas y dos puertas distintas',()=>{
+ const arc=rows.filter(t=>t.courtBend),a=row('tramuntana-20'),b=row('tramuntana-20-cochera')
+ assert.equal(arc.length,8)
+ assert.equal(arc.flatMap(t=>t.piers).length,3)
+ assert.deepEqual(b.b,arc[0].a)
+ assert.deepEqual(arc.at(-1).b,a.a)
+ for(let i=1;i<arc.length;i++){
+   const left=arc[i-1],right=arc[i]
+   assert.deepEqual(left.b,right.a)
+   const l=left.point(left.length+left.courtBend[1]*.823,.823)
+   const r=right.point(right.courtBend[0]*.823,.823)
+   assert.ok(Math.hypot(l[0]-r[0],l[1]-r[1])<.000001)
+   assert.ok(!s.safe(right.a,.069))
+ }
+ assert.ok(a.entries[0].w<1.1&&b.entries[0].w>2.8)
+ assert.ok(s.safe(b.point(b.entries[0].u,-1.37),1.09))
+ assert.deepEqual(a.b,row('tramuntana-pareja-0').a)
+})
+
+test('Tramuntana · pórtico de cuatro columnas, centro accesible y luneto alto en ambos niveles',()=>{
+ const b=block(21084),r=row('tramuntana-20-umbral')
+ assert.ok(b.shelter&&b.elevations[1].colonnade.classic)
+ assert.ok(b.h>6.5)
+ assert.equal(b.base,block(21081).base)
+ for(const x of b.elevations[1].colonnade.centres)assert.ok(!s.safe(r.point(x*r.length,.367),.055))
+ const path=[-2.04,.38,1.94,2.623].map(d=>r.point(r.length/2,d))
+ assert.ok(lineSafe(s,path[0],path.at(-1),.334))
+ around(path)
+ assert.ok(!s.safe(r.point(r.length/2,3.34),.097))
+ const job={group:[b],seed:1}
+ assert.equal(details(job).length,0)
+ const close=shell(job).tops.position,distant=skyline(job).tops.position
+ for(const a of [close,distant]){
+   assert.ok(a.some((v,i)=>i%3===1&&v>b.base+8.64))
+   assert.ok(a.length/9<740)
+ }
+ assert.ok(distant.length<close.length)
+})

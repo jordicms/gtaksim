@@ -1,3 +1,4 @@
+import {curvaTramuntana} from './curvaTramuntana.js'
 import {tramuntanaLamas} from './tramuntanaLamas.js'
 import {tramuntanaPiedra} from './tramuntanaPiedra.js'
 import {bajaQuerol} from './cocherasQuerol.js'
@@ -14,7 +15,8 @@ export const limitesB4=[
  ...solarQuerol,
  ...bajaQuerol,
  ...tramuntanaPiedra,
- ...tramuntanaLamas
+ ...tramuntanaLamas,
+ ...curvaTramuntana
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
@@ -62,5 +64,15 @@ export const cortesB4=[
  ['w',271,3,'-544.7,69.2/-581.1,71.5',0,1,'42at'],
  ['w',270,2,'-544.7,69.2/-543.6,101.4',0,1,'42ai'],
  ['w',270,3,'-543.6,101.4/-578.9,102.5',0,1,'42aq'],
- ['w',269,13,'-543.6,101.4/-578.9,102.5',0,1,'42aq']
+ ['w',269,13,'-543.6,101.4/-578.9,102.5',0,1,'42aq'],
+ ['w',269,12,'-543.6,108.1/-543.6,101.4',0,1,'42ak'],
+ ['w',269,6,'-541.8,118.6/-543.4,117.4',0,1,'42al'],
+ ['w',269,7,'-543.4,117.4/-544.6,115.9',0,1,'42al'],
+ ['w',269,8,'-544.6,115.9/-545.3,113.9',0,1,'42al'],
+ ['w',269,9,'-545.3,113.9/-545.5,112.1',0,1,'42al'],
+ ['w',269,10,'-545.5,112.1/-545,110.2',0,1,'42al'],
+ ['w',269,11,'-545,110.2/-543.6,108.1',0,1,'42al'],
+ ['w',269,5,'-539.6,119.5/-541.8,118.6',0,1,'42aw'],
+ ['w',269,4,'-539.3,133.7/-539.6,119.5',0,1,'42am'],
+ ['w',285,0,'-539.3,133.7/-539.6,119.5',0,1,'42am']
 ]

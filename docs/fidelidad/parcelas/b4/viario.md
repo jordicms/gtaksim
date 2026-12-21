@@ -47,3 +47,7 @@ La calle 24003378 tiene en esta base un resalto de 0,111 m delante de los dos pr
 | 16 · 42ah | −545,228 / 71,023 | 7,300 | 3,069 | Entrada lateral retirada 1,181 m con retorno blanco. |
 | 16–18 · 42ai | −544,833 / 83,706 | 7,510 | 1,116 | Puerta peatonal entre zócalos de alturas distintas. |
 | 18 · 42aj | −544,364 / 98,746 | 7,049 | 3,449 | Los pasos de vehículo y peatón comparten hueco. |
+| 20 · 42ak | −544,132 / 106,253 | 7,019 | 1,030 | Portillo inmediatamente antes de la curva. |
+| 20 · 42aw | −541,316 / 117,804 | 6,905 | 2,807 | Acceso al final de la calle. Verificar el acabado del fondo y la continuidad de la plataforma, con el eje actual terminado en −540,3 / 111,1. |
+
+En el extremo del giro del 20, el suelo de la calle se corta en recto y queda una franja clara hasta el portón. Las vistas 42am y 42aw muestran el giro pavimentado. El camino de la parcela empieza entre las jambas. No se ha prolongado sobre el espacio público. El plano trasero del portón es el que delimita la colisión, a 0,239 m del frente.

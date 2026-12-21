@@ -1,3 +1,4 @@
+import {bandedPier,bentHedge} from '../parcelasB4/curvaTramuntana.js'
 import {rings,steppedStone} from '../parcelasB4/herrerias.js'
 import {corrugatedRoof} from '../parcelasB4/cocherasQuerol.js'
 import {woodland} from '../parcelasB4/arboles.js'
@@ -103,7 +104,8 @@ export function boundary(row,kit){
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
  if(row.profile)steppedStone(row,painter,garden)
- for(const [a,end] of row.segmental||row.profile?[]:row.spans){
+ if(row.courtBend)bentHedge(row,painter)
+ for(const [a,end] of row.segmental||row.profile||row.courtBend?[]:row.spans){
    const parts=Math.ceil((end-a)/(row.stepped||4.3))
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
@@ -154,6 +156,7 @@ export function boundary(row,kit){
  for(const [u,w,postHeight,c=colour,coping=cap,shape] of row.piers||[]){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
    if(shape==='anillos')ringPost(painter,u,y,w,h,c)
+   else if(shape==='filetes')bandedPier(painter,u,y,w,h,c)
    else if(shape==='talud')tapered(painter,u,w,y,h,c)
    else if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
