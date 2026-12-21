@@ -1,3 +1,4 @@
+import {traseraTramuntana} from './traseraTramuntana.js'
 import {olivar} from './olivar.js'
 import {lamasPaseo} from './lamasPaseo.js'
 import {fondoPaseo} from './fondoPaseo.js'
@@ -22,7 +23,8 @@ export const limitesB4=[
  ...curvaTramuntana,
  ...fondoPaseo,
  ...lamasPaseo,
- ...olivar
+ ...olivar,
+ ...traseraTramuntana
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
@@ -159,5 +161,8 @@ export const cortesB4=[
  ['w',206,2,'-680.9,162.2/-687.3,158.2',0,1,'F5692'],
  ['w',206,3,'-687.3,158.2/-694.5,153',0,1,'F5692'],
  ['w',206,4,'-694.5,153/-696.5,151.5',0,1,'F5692'],
- ['w',208,12,'-682.5,179.9/-696.9,179',0,1,'F5692']
+ ['w',208,12,'-682.5,179.9/-696.9,179',0,1,'F5692'],
+ ['w',269,1,'-576.9,131.3/-572.1,132.2',0,1,'42cu'],
+ ['w',269,2,'-572.1,132.2/-548.3,133.9',0,1,'42cu'],
+ ['w',269,3,'-548.3,133.9/-539.3,133.7',0,1,'42cu']
 ]

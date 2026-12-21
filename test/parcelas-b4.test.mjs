@@ -704,3 +704,13 @@ test('Romerets · alero de dos cuerpos sobre el vuelo de esquina',()=>{
  assert.equal(shed.elevations[7].ground.length,2)
  assert.ok(s.safe([-716.01,157.41],.333))
 })
+
+test('Tramuntana · lamas y balaustres desde la pasarela hasta el garaje',()=>{
+ const r=row('tramuntana-20-lamas'),g=block(21083),f=block(21081)
+ assert.equal(r.scallops,13)
+ assert.deepEqual(r.a,row('tramuntana-20-testero').b)
+ assert.deepEqual(r.b,g.p[1])
+ assert.deepEqual(g.p[3],row('tramuntana-20-costado').a)
+ assert.equal(f.elevations[16].rails[0][3],'balaustre')
+ assert.equal(f.elevations[17].upper.length,2)
+})

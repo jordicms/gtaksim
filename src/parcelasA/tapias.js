@@ -1,3 +1,4 @@
+import {scalloped} from '../parcelasB4/traseraTramuntana.js'
 import {bandedPier,bentHedge} from '../parcelasB4/curvaTramuntana.js'
 import {rings,steppedStone} from '../parcelasB4/herrerias.js'
 import {corrugatedRoof} from '../parcelasB4/cocherasQuerol.js'
@@ -102,6 +103,7 @@ export function boundary(row,kit){
  if(row.beams)for(const [u,w,y,h,d,t,c]of row.beams)block(c,u,grade(u)+y,d,w,h,t)
  if(row.walkway||row.baskets||row.dining)clubhouse(row,painter,kit)
  if(row.steps)risers(row,row,painter)
+ if(row.scallops)scalloped(row,painter)
  if(row.segmental)segmental(row,painter)
  if(row.profile)steppedStone(row,painter,garden)
  if(row.courtBend)bentHedge(row,painter)
