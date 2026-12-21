@@ -29,7 +29,7 @@ export const lamasPaseo=[
    beams:[6.165,7.497].map(u=>[u,.222,1.008,2.228,.112,.243,white]),
    reserve:[east,west,[-647.8,179.1],[-631.3,179.8]],
    beds:[bed('#729046',.162,8.898,.302,4.891),bed(pad,5.967,8.57,.412,5.082)],
-   fans:[[4.642,2.79,3.69,.759]]},
+   fans:[[3.872,2.602,3.168,.524]]},
  {id:'paseo-cochera-nogal',plot:5696,source:'42bq',a:joint,b:west,
    ...screen(1.813,nut,.757),barePiers:true,piers:[post(6.416,1.092,1.833,white)],
    entries:[leaf(4.092,3.556,1.802,nut,'lamasBlancas',{single:true,repeat:1,back:'#654738',recess:.109,

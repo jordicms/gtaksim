@@ -599,3 +599,24 @@ test('Paseo · entradas independientes desde las lamas de nogal hasta la verja v
  assert.equal(row('paseo-g-1').source,'F5704')
  assert.ok(!s.safe([-592.61,166.03],.148))
 })
+
+test('Paseo · se accede bajo la placa blanca por el lado de la piedra',()=>{
+ const b=block(20414),q=row('paseo-cochera-nogal')
+ // The projection of the two posts is offset from the centre of the
+ // gate. Keep a 2.252 m corridor through both spans, 44 cm to the right.
+ const offset=q.entries[0].u+.44
+ assert.ok(q.entries[0].w/2-.44>1.126)
+ const points=[1.54,2.7,3.8,5.6,7.53].map(z=>q.point(offset,z))
+ assert.ok(b.shelter&&b.elevations[2].flatPatio)
+ assert.equal(b.base,block(20412).base)
+ assert.equal(block(20411).h,block(20412).elevations[1].partyTop)
+ assert.ok(lineSafe(s,points[0],points.at(-1),1.126))
+ around(points)
+ for(const p of [[-636.75,152.8],[-640.11,151.88],[-634.3,155.33]]){
+   assert.ok(!s.safe(p,.094),p.join())
+ }
+ const job={group:[b],seed:1}
+ assert.ok(shell(job).tops.position.length/9<113)
+ assert.ok(skyline(job).tops.position.length/9<75)
+ assert.equal(details(job).length,0)
+})

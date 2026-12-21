@@ -1,3 +1,4 @@
+import {frameFeet} from '../parcelasB4/marquesinas.js'
 import {vestibules,recessedRing} from '../parcelasB4/zaguanes.js'
 import {bayPlan} from '../parcelasB3/miradorSalmon.js'
 import {vegasGround} from '../parcelasB3/plantaVegas.js'
@@ -77,6 +78,10 @@ export function privateGround(map){
    }
    if(f.stack){
      arcades.set(id,balconyPosts(f.stack))
+     continue
+   }
+   if(f.flatPatio){
+     arcades.set(id,frameFeet(b.p,i,f.flatPatio))
      continue
    }
    if(f.shelter){

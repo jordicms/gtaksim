@@ -1,3 +1,4 @@
+import {flatPatio} from '../parcelasB4/marquesinas.js'
 import {tiledCorner} from '../parcelasB4/alero.js'
 import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
 import {stoneGable} from '../parcelasB4/hastial.js'
@@ -161,8 +162,9 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  // A continuous cornice above sloping shopfronts follows the slab.
  // The cladding below still ends at each unit's own shop lintel.
  const shop=block.fronts?.[i]
- const low=bay?level:far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
-   f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level
+ const low=f.partyTop??(bay?level:far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
+   f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level)
+ if(f.flatPatio)return flatPatio(paint,block,i,f.flatPatio,tiles)
  if(f.raconet)return stoneGable(paint,a,block,tiles)
  if(f.vegas)return porticoVegas(paint,tiles,block,f.vegas)
  if(f.twin)return towerSkin(paint,tiles,block,f.twin)

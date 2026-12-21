@@ -1,3 +1,4 @@
+import {prismaPaseo} from './prismaPaseo.js'
 import {villaTramuntana} from './villaTramuntana.js'
 import {chaletsLamas} from './chaletsLamas.js'
 import {chaletsPiedra} from './chaletsPiedra.js'
@@ -53,5 +54,6 @@ export const alzadosB4=[
  ...marfil,
  ...chaletsPiedra,
  ...chaletsLamas,
- ...villaTramuntana
+ ...villaTramuntana,
+ ...prismaPaseo
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec,...(spec.cantilever?{roofSoffit:true}:{})}])
