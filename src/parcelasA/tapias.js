@@ -163,7 +163,7 @@ export function boundary(row,kit){
    if(coping){
      block(coping,u,y+h+.044,w/2,w+.067,.088,w+.067)
      if(shape==='farol'||shape==='farolClaro'||shape==='farolMarfil')pierLamp(painter,u,y+h+.088,w/2,shape==='farolMarfil'?'#fffbf2':shape==='farolClaro'?c:undefined)
-     if(shape==='tiesto')pierPot(kit,at,u,y+h+.088,w)
+     if(shape==='tiesto'||shape==='tiestoClaro')pierPot(kit,at,u,y+h+.088,w,shape==='tiestoClaro')
      if(shape==='bola')trim.add(ball,coping,...at(u,y+h+.211,w/2),.143,.143,.143)
      if(shape==='piña'){
        const z=w/2,tint='#f2e8d4'

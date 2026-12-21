@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {Group} from 'three'
 import {Surface} from '../src/art.js'
 import {lineFrame} from '../src/parcelasA/parcelas.js'
+import {pierPot} from '../src/parcelasA/bordes.js'
 import {exteriors} from '../src/parcelasA/exterior.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {indexPanels} from '../src/parcelasA/paneles.js'
@@ -138,6 +139,29 @@ test('Fincas · dos sectores conservan geometrías independientes y comparten el
  assert.equal(a.geometry.attributes.uv,undefined)
  a.geometry.dispose()
  b.geometry.dispose()
+})
+
+test('Fincas · todas las macetas reutilizan un perfil sin textura y sin hueco sobre el pilar',()=>{
+ const list=[]
+ const kit={b:{add(...args){list.push(args)}}}
+ for(const light of [true,false])pierPot(kit,(x,y,z)=>[x,y,z],5,2,.417,light)
+ assert.equal(list.length,2)
+ const [[g,light,x,y,z],[dark,clay]]=list
+ assert.equal(g,dark)
+ assert.notEqual(light,clay)
+ assert.deepEqual([x,y,z],[5,2,.417*.51])
+ const {position,normal,color,uv}=g.attributes
+ assert.equal(uv,undefined)
+ assert.equal(position.count,color.count)
+ assert.ok(position.count/3<400)
+ const heights=[]
+ for(let i=0;i<position.count;i++){
+   heights.push(position.getY(i))
+   assert.ok(Math.hypot(position.getX(i),position.getZ(i))<.363)
+   assert.ok(Math.hypot(normal.getX(i),normal.getY(i),normal.getZ(i))>.999)
+ }
+ assert.equal(Math.min(...heights),0)
+ assert.ok(Math.max(...heights)>.55&&Math.max(...heights)<.59)
 })
 
 test('Jardines · las palmeras comparten una copa sin textura y las ramas cortas reutilizan los bloques',()=>{

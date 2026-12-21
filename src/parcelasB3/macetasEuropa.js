@@ -5,7 +5,7 @@ const a=[-255.7,-333.3],b=[-256.9,-313.4],c=[-252.9,-308.369],d=[-226.7,-306.813
 const split=[-215.03,-306.119],e=[-193.2,-304.822],f=[-173.5,-303.652]
 const white='#fbfaf2',warm='#ebc4a8',ochre='#e0b372'
 const small={wall:[.677,.213,white],top:[.526,'ondas',white,.854],noRim:true}
-const pot=(x,h=1.414,w=.44,c=white)=>[x,w,h,c,white,'tiesto']
+const pot=(x,h=1.414,w=.44,c=white)=>[x,w,h,c,white,c===white?'tiestoClaro':'tiesto']
 const hooked={wall:[.632,.208,warm],top:[1.104,'barras','#555944',1.759],noRim:true}
 const behind=(l,r)=>['#8a9e51',[l,.72],[r,.72],[r,5.876],[l,5.876]]
 export const macetasEuropa=[
