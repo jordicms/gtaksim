@@ -1,10 +1,12 @@
+import {jardinesBulevard} from './bulevard.js'
 import {campoPuerta} from './campo.js'
 import {tapiaElies} from './tapiaElies.js'
 import {romerets} from './romerets.js'
 import {villaAzul} from './villaAzul.js'
 
 export const limitesB4=[
- ...tapiaElies,villaAzul,...romerets,...campoPuerta
+ ...tapiaElies,villaAzul,...romerets,...campoPuerta,
+ ...jardinesBulevard
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
@@ -27,5 +29,8 @@ export const cortesB4=[
  ['b',12932,0,'-758.2,41.5/-757.8,46.4',0,1,'41b'],
  ['b',12933,0,'-757.8,46.4/-757.4,51.4',0,1,'41b'],
  ['b',12934,0,'-757,56.3/-756.6,61.3',0,1,'41b'],
- ['b',12935,0,'-756.6,61.3/-756.2,66.2',0,1,'41b']
+ ['b',12935,0,'-756.6,61.3/-756.2,66.2',0,1,'41b'],
+ ['b',12825,0,'-816.4,167.5/-816,171.9',0,1,'41bn'],
+ ['b',12826,0,'-816,171.9/-815.6,176.3',0,1,'41bn'],
+ ['b',12827,0,'-815.6,176.3/-815.2,180.7',0,0.841,'41bn']
 ]

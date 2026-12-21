@@ -28,7 +28,7 @@ export const ecoPlants=[[-1035.09,-9.6],[-1036.31,-10.52]]
 export const barberaPosts=[[-863.84,-73.49],[-865.68,-73.63],[-867.51,-73.78],[-869.33,-73.92]]
 export const desertPots=[[-1053.78,223.39],[-1157.81,167.52]]
 export const workshopFence={x:-1381.09,z:402.57,yaw:-Math.PI/2,span:15.42}
-export const bulevard={x:-833.84,z:166.63,slope:.052,left:-36.45,right:17.44,opening:1.886}
+export {bulevard} from './parcelasB4/accesoBulevard.js'
 export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
   x> -1002&&x< -905&&z> -277&&z< -224||
   x> -1047&&x< -1018&&z> -290&&z< -270||x> -815&&x< -797&&z> -134&&z< -101||
@@ -197,15 +197,7 @@ export function townPlan(map,obstacles,parked,height){
  for(const pot of [...desertPots,...caminsPots])obstacles.push({p:rect(...pot,.684,.684)})
  for(const plant of ecoPlants)obstacles.push({p:rect(...plant,.502,.502)})
  for(const post of barberaPosts)obstacles.push({p:rect(...post,.14,.14)})
- const gate=bulevard
- for(const [u,v] of [[gate.left,-gate.opening],[gate.opening,gate.right]]){
-   const t=(u+v)*.5
-   obstacles.push({p:rotated(gate.x+t,gate.z+gate.slope*t,-Math.atan(gate.slope),v-u,.235)})
- }
- for(const k of [-1,1]){
-   const u=k*gate.opening
-   obstacles.push({p:rotated(gate.x+u,gate.z+gate.slope*u+.65,-Math.atan(gate.slope),.38,2.05)})
- }
+ // The hotel's private gate, jambs and hedge share the B4 lot plan.
  obstacles.push({p:station},{p:rotated(...schoolGate,8.35,.61)})
  for(const [x,z] of parterre)obstacles.push({p:rect(x,z,.55,.55)})
  for(const [x,z] of planters)obstacles.push({p:rect(x,z,.85,.85)})

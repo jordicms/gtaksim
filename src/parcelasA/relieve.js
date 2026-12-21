@@ -49,7 +49,8 @@ export function axes(block,i){
  const levels=block.levels+extra
  const a=p[i],b=p[(Number(i)+1)%p.length],length=dist(a,b),side=face?.side??-1
  const dx=(b[0]-a[0])*side/length,dz=(b[1]-a[1])*side/length
- const bottom=block.elevations?.[i]?.datum??face?.bottom??block.base
+ const datum=block.elevations?.[i]
+ const bottom=datum?.commonFloors?block.base:datum?.datum??face?.bottom??block.base
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5
  const point=(u,y,v)=>[mx+dx*u-dz*v,bottom+y,mz+dz*u+dx*v]
  const level=((face?.lintel??(block.base+block.h))-bottom)/block.levels
@@ -148,7 +149,11 @@ export function elevationWall(walls,tiles,block,i,f){
  const a=axes(block,i),{point,length,level,levels,height,bottom,at}=a
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
- const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ // A continuous cornice above sloping shopfronts follows the slab.
+ // The cladding below still ends at each unit's own shop lintel.
+ const shop=block.fronts?.[i]
+ const low=far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
+   f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level
  if(f.vegas)return porticoVegas(paint,tiles,block,f.vegas)
  if(f.twin)return towerSkin(paint,tiles,block,f.twin)
  if(f.aqua)aqua(paint,block,!far)

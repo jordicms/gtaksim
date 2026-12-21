@@ -132,3 +132,19 @@ test('B4 · aproximación a los portales en fachada desde su acera',()=>{
      .some(p=>lineSafe(s,p,last,.331)),key)
  }
 })
+test('Bulevard · dos accesos al jardín, hotel abierto y ala de Querol sin vuelos',()=>{
+ const long=row('bulevard-colon'),east=row('bulevard-peris'),west=row('bulevard-querol')
+ assert.deepEqual(east.b,long.a)
+ assert.deepEqual(long.b,west.a)
+ const b=block(18829),c=block(18831)
+ assert.deepEqual(b.p[3],west.b)
+ assert.equal(b.elevations[2].upper.length,1)
+ assert.equal(b.elevations[2].rails[0][2],.158)
+ assert.ok(Math.abs(c.base+c.h*.75-b.base-b.h)<.001)
+ for(const f of [b.fronts[3],c.fronts[5],b.fronts[9]])assert.equal(f.stores[0].id,'hotel-bulevard')
+ const {u,w}=east.entries[0]
+ assert.equal(w,1.49)
+ assert.ok(!s.safe(east.point(u-w/2-.125,.106),.079))
+ assert.ok(!s.safe(east.point(u+w/2+.125,.106),.079))
+ around([east.point(u,-.821),east.point(u,4.876),[-823.1,178.32],[-834.9,177.62],[-835.66,169.01],[-843.43,166.86]])
+})
