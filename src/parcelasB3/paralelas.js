@@ -42,7 +42,7 @@ export const paralelas=[
    beds:[['#759b58',[5.169,1.279],[10.378,1.229],[10.056,10.717],[5.062,11.169]]],
    palms:[[4.718,6.141,4.557,.773]],plainHedge:true,clipped:[[7.823,10.356,.291,1.17,.54,-.068]]},
  // Preserve the short garage/service volume (BU22481) on the east.
- {id:'borriana-caja',plot:6239,source:'31u',a:[-774.5,-305.9],b:[-759.3,-305],...ribbon,reserve:9.864,
+ {id:'borriana-caja',frontage:[22477,0],plot:6239,source:'31u',a:[-774.5,-305.9],b:[-759.3,-305],...ribbon,reserve:9.864,
    piers:[pier(.232,.442),pier(4.266),pier(5.114),pier(6.568),pier(14.989)],
    entries:[drive(2.346),foot(5.841)],panels:[[7.412,.656,.523,.577,'chapa','#d3d1c9']],
    trees:[[7.906,3.673,3.234,'orchard',.922]],beds:[['#698d51',[5.821,.538],[10.467,.524],[10.364,9.084],[5.612,9.168]]]},

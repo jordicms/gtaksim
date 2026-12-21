@@ -10,7 +10,8 @@ import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
 import {recipe,shell,skyline,details} from '../src/blocks.js'
-import {collides} from '../src/geo.js'
+import {collides,move} from '../src/geo.js'
+import arrivals from '../data/calles.json' with {type:'json'}
 import {edge as kerb,outer,opening} from '../src/viario/curbs.js'
 import plots from '../data/plots.json' with {type:'json'}
 import {cornerPlan} from '../src/parcelasA/esquinero.js'
@@ -143,6 +144,18 @@ test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
    assert.deepEqual(lots.cut.get(line).get(j),{start,end,view},key)
    assert.equal(keepLine(lots.cut,line,j).length,Number(start>0)+Number(end<1))
    assert.deepEqual(keepLine(lots.cut,line.slice(),j),[[line[j],line[j+1]]])
+ }
+})
+test('B3 · la vista de calle se acerca al cierre sin atravesar el jardín del Clot ni la cancela de Borriana',()=>{
+ for(const [id,bu,street] of [['clot-parra',22475,'Carrer del Clot'],['borriana-caja',22477,'Carrer de Borriana']]){
+   const r=row(id),t=arrivals.find(t=>t.name===street)
+   assert.deepEqual(r.frontage,[bu,0])
+   assert.ok(fronts.get(buildings[bu])[0].plate!=null)
+   assert.ok(t.walk[0]>=-900&&t.walk[0]<-720&&t.walk[1]>=-360&&t.walk[1]<-180)
+   assert.ok(s.safe(t.walk,.46)&&s.safe(t.point,2))
+   // Include the ends of the chase camera and the point the player sees.
+   const at=d=>move(t.walk,t.look,d)
+   assert.ok(lineSafe(s,at(-5.95),at(1.72),.4),street)
  }
 })
 test('Pérez Bayer · el mural y cuatro plantas sustituyen la torre, el vacío y los dos cuerpos apoyados en la calle',()=>{
