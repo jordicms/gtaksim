@@ -32,7 +32,11 @@ El ensayo proyecta el polígono del vehículo aparcado en el sistema local de la
 | Martí y Doloretes | Ejes −600,87 / −205,82 → −601,74 / −185,45 y −576,66 / −204,78 → −577,39 / −186,84 libres con radio 1,126 m. | [B3.2](b32.md#accesos-y-viario). El vestíbulo de la escuela se alcanza hasta −685,77 / −272,96. No confundir los portillos interiores de CP 6226 con bajadas a garaje. |
 | Terramar, 24739059 | Eje en Z ≈ −307,80. Borriana a Z ≈ −299,45. Separación 8,35 m. | [32bh](comparar.html#32-terr), julio de 2018. Hace falta foto actual y delimitar el espacio junto al testero de celosía. |
 
-## Los 30 puntos del viario
+## Del inventario de fincas a los 30 puntos del viario
+
+En B3 hay 31 jardines donde ha cambiado el cierre privado y se conserva la referencia previa para el bordillo. Son 31 ejes heredados, distintos de las 209 bocas modeladas en esta ronda. [rowGardens.js](../../../../src/rowGardens.js) aparta las referencias heredadas de los jardines dibujados y de las puertas medidas de A. El único cambio de conexión en [survey.js](../../../../src/survey.js) es entregar al viario la lista `streetSide` en su orden original. El agente de viario puede contrastar la linde con la tabla siguiente sin volver a generar los jardines automáticos.
+
+De las 31 referencias, 29 aparecen en los tramos públicos de B3. Quedan fuera las dos de Terramar en la vía 24739059. La de BU 22364 es (−704,629 / −341,551), de 3,21 m. La de BU 22384 es (−697,048 / −348,637), de 2,80 m. El trigésimo punto público procede de BU 22175, la curva de la Estació que continúa desde A. Por eso se comparan 30 referencias de calle, de las que diez tienen rebaje.
 
 Cada fila contrasta la puerta que recibió el juego con los huecos reconstruidos en ese tramo. La columna de partida es el punto de puerta que usó viario. El CSV público añade el centro de su proyección en el bordillo. **R** indica rebaje existente. Los números después del punto medio son anchos. Los casos con dos hojas o cambio de calle requieren revisión individual. Los identificadores en la cuarta columna sirven para encontrar las filas del CSV privado.
 
@@ -97,6 +101,12 @@ Las cotas Y son alturas locales del modelo, en metros. Las bocas van de 1,601 a 
 Las 15 bajadas a garaje comienzan entre 0,402 y 0,584 m dentro de la finca. Las puertas interiores quedan a 6,242–13,212 m del frente. La diferencia de cota del pavimento entre el arranque y el pie de la pendiente va de 1,629 a 2,187 m. Son accesos privados con cierre. El viario no se ha recortado para alojar estas rampas.
 
 ## Reproducción
+
+Para confrontar dos copias locales, [contraste-viario.mjs](../../../../scripts/parcelas-a/contraste-viario.mjs) recibe la carpeta del juego de partida con sus dependencias. Se ha probado con `5d29e3a`. Además de los ejes, los encuentros, las plazas y los vehículos, comprueba los dos bordes de cada acera como máximo cada 25 cm. Coinciden los 32 138 perfiles de A y los 21 540 de B3. Una diferencia en un registro o en la longitud de una serie detiene la comparación.
+
+```sh
+node scripts/parcelas-a/contraste-viario.mjs /ruta/al/juego-de-5d29e3a
+```
 
 Desde la raíz del worktree, la sonda de puertas solo lee los datos. La primera salida contiene los 209 umbrales de la intervención, incluida la entrada sin hoja de Las Vegas. La segunda recoge las 30 referencias del viario, entre ellas la curva de la Estació que continuaba desde A. La tercera mide el pavimento de las rampas. Los números de BU y CP son índices en este mapa.
 

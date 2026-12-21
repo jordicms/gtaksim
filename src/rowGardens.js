@@ -69,7 +69,7 @@ export function frontGardens(map,obstacles=[],families=plans){
        // B3 conserva el catálogo de rebajes integrado. La verja y el
        // paso real se corrigen dentro de la finca. Las discrepancias
        // con la acera se anotan aparte para la revisión de viario.
-       if(row?.keepKerb)measured.push({index,parcel,road,measured:row.id,gate:g*.01,width:span*.01,point})
+       if(row?.keepKerb)plots.push({index,parcel,road,kerbOnly:row.id,gate:g*.01,width:span*.01,point})
        else for(const e of row?.entries||[])measured.push({index,parcel,road,measured:row.id,gate:e.u,width:e.w,point:u=>row.point(u)})
        continue
      }
@@ -107,5 +107,8 @@ export function frontGardens(map,obstacles=[],families=plans){
      plots.push(t)
    }
  }
- return {plots,measured,fields,land:ramps.length?courtyardLand(ramps):null,reserved:buildingIndex(reserved)}
+ // Keep the original order of the street-facing references. A retained
+ // kerb is neither a surveyed gate nor a second garden to draw or collide.
+ const streetSide={plots,measured}
+ return {plots:plots.filter(p=>!p.kerbOnly),measured,streetSide,fields,land:ramps.length?courtyardLand(ramps):null,reserved:buildingIndex(reserved)}
 }

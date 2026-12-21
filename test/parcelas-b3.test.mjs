@@ -12,6 +12,7 @@ import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
 import {recipe,shell,skyline,details} from '../src/blocks.js'
 import {collides,move} from '../src/geo.js'
 import arrivals from '../data/calles.json' with {type:'json'}
+import families from '../data/familias.json' with {type:'json'}
 import {edge as kerb,outer,opening} from '../src/viario/curbs.js'
 import plots from '../data/plots.json' with {type:'json'}
 import {cornerPlan} from '../src/parcelasA/esquinero.js'
@@ -144,6 +145,25 @@ test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
    assert.deepEqual(lots.cut.get(line).get(j),{start,end,view},key)
    assert.equal(keepLine(lots.cut,line,j).length,Number(start>0)+Number(end<1))
    assert.deepEqual(keepLine(lots.cut,line.slice(),j),[[line[j],line[j+1]]])
+ }
+})
+test('B3 · las 31 referencias heredadas mantienen su eje y no duplican el jardín ni las puertas medidas',()=>{
+ const {streetSide,measured,plots}=map.street.setbacks
+ const kept=streetSide.plots.filter(t=>t.kerbOnly)
+ const original=new Map(families.yards.flatMap(([,a])=>a).map(entry=>[entry[0],entry]))
+ assert.equal(kept.length,31)
+ assert.deepEqual(new Set(kept.map(t=>t.kerbOnly)),new Set(rows.filter(r=>r.keepKerb).map(r=>r.id)))
+ for(const t of kept){
+   const r=row(t.kerbOnly)
+   assert.equal(r.yard,t.index)
+   assert.equal(r.plot,t.parcel)
+   assert.ok(!plots.some(p=>p.index===t.index))
+   assert.ok(!measured.some(p=>p.index===t.index))
+   const [,,parcel,road,x,z,X,Z,,offset,width]=original.get(t.index)
+   assert.deepEqual([t.parcel,t.road,t.width],[parcel,road,width*.01])
+   const [a,b]=t.point(t.gate),length=Math.hypot(X-x,Z-z)
+   assert.ok(Math.abs(a-(x+X)*.005-(X-x)*offset*.01/length)<1e-6,t.kerbOnly)
+   assert.ok(Math.abs(b-(z+Z)*.005-(Z-z)*offset*.01/length)<1e-6,t.kerbOnly)
  }
 })
 test('B3 · la vista de calle se acerca al cierre sin atravesar el jardín del Clot ni la cancela de Borriana',()=>{

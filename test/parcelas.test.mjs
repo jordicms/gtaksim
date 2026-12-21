@@ -35,7 +35,10 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
  const original=plans.yards.flatMap(([,series])=>series)
  assert.equal(plots.length+signed.length,original.length)
  assert.deepEqual(new Set([...byIndex.keys(),...signed.map(t=>t.yard)]),new Set(original.map(([i])=>i)))
- assert.ok(new Set([...plots,...street.setbacks.measured].map(name)).size>=185)
+ const {streetSide}=street.setbacks
+ assert.deepEqual(streetSide.plots.filter(t=>!t.kerbOnly),plots)
+ assert.equal(streetSide.measured,street.setbacks.measured)
+ assert.ok(new Set([...streetSide.plots,...streetSide.measured].map(name)).size>=185)
  assert.equal(new Set(plots.map(t=>t.site)).size,8)
  assert.ok(groups.length>=128&&groups.flatMap(t=>t[1]).length>=380)
  assert.ok(groups.some(([,g])=>g.length===15&&name(byIndex.get(g[0][0])).includes('Turina')))
