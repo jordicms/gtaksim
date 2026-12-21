@@ -340,3 +340,15 @@ test('Querol 6 y 8 · la reja queda bajo el ventanal y los miradores dejan libre
    assert.ok(!s.safe(p.point(p.u,.572),.19))
  }
 })
+test('Querol pares · dos óculos, tres balconeras y puertas contiguas con diferente dintel',()=>{
+ const a=block(19830).elevations[8],b=block(19835).elevations[7]
+ assert.deepEqual(a.friezes.map(t=>t[4]),['ojo','ojo'])
+ assert.equal(b.upper.length,3)
+ assert.equal(b.pots.length,2)
+ const e=block(19845).elevations[6]
+ assert.ok(e.ground[0][4]<e.ground[1][4])
+ assert.equal(block(19847).levels,1)
+ const p=portals(map).find(a=>a.id===19830)
+ around([p.point(p.u,-1.333),p.point(p.u,.206)])
+ assert.ok(!s.safe(p.point(p.u,.802),.127))
+})
