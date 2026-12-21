@@ -1,3 +1,4 @@
+import {raconet} from './raconet.js'
 import {rejasAzules} from './rejasAzules.js'
 import {taller} from './taller.js'
 import {querolImpares} from './querolImpares.js'
@@ -23,5 +24,6 @@ export const alzadosB4=[
  ...dosFrentes,
  ...querolImpares,
  ...taller,
- ...rejasAzules
+ ...rejasAzules,
+ ...raconet
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])

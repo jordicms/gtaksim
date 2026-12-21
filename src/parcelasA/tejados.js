@@ -193,6 +193,17 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
    const box=(c,y,w,h,depth=w,d0=d,x=u)=>{
      slab(c,x,y,w,h,depth/2-d0,-depth/2-d0)
    }
+   if(cap==='metal'){
+     // Slender extraction ducts, with no masonry finials or buried base.
+     const n=tiles?7:4
+     const rim=(i,y,s=.5)=>point(u+width*s*Math.cos(i*2*Math.PI/n),y,-d+width*s*Math.sin(i*2*Math.PI/n))
+     for(let i=0;i<n;i++){
+       quad(c,rim(i,height-.05),rim(i+1,height-.05),rim(i+1,y),rim(i,y))
+       if(tiles)quad('#716f6b',rim(i,y-.09,.57),rim(i+1,y-.09,.57),rim(i+1,y,.57),rim(i,y,.57))
+     }
+     for(let j=1;j<n-1;j+=2)quad('#5a5855',rim(0,y),rim(j,y),rim(j+1,y),rim(Math.min(j+2,n-1),y))
+     continue
+   }
    const depth=width*.825
    box(c,height-.134,width,h+.141,depth)
    // A narrow chimney has a dark half-pipe, the wider white

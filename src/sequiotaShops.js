@@ -308,37 +308,43 @@ function press(t){
  r(white,444,225,38,5)
 }
 
-function home({wall,r,pane,blind,beam,write,tile}){
- wall('#413f3c')
- tile(0,0,512,256,56,28,'#17191aad')
- blind(23,66,294,173,'#e5e3d8',22)
- pane(352,59,135,192,cream,2,true)
- beam(362,123,115,31,cream)
- write('Como en Casa',419,139,106,13,iron,'Georgia','italic')
+// Sequiota, 41fo to 41fr. The charcoal base continues past the visible
+// property line. The white garage and blue grille are further up the
+// street (BU 19626), not on the secondary panel of the commercial unit.
+function home({wall,r,pane,blind,beam,write}){
+ wall('#61605f')
+ blind(31,66,158,179,'#dad9d1',22)
+ pane(229,59,138,192,cream,2,true)
+ blind(229,57,138,55,'#dcdcd6',8)
+ beam(237,123,122,31,cream)
+ write('Como en Casa',298,138,105,14,iron,'Georgia','italic')
+ r('#86837b',376,130,9,15)
 }
-function bars({wall,r,pane,beam,blind}){
- wall(white);blind(208,51,303,197,'#a4a19e',32)
- pane(15,76,168,127,sky,2)
- for(let i=0;i<11;i++)r('#245479',17+i*16,75,4,125)
- for(let y of [83,176])r(blue,14,y,171,4)
- beam(10,203,178,5,stone)
+function mesonBars({r,pane,beam},cx,w){
+ const x=cx-w/2
+ pane(x,71,w,112,wood,2)
+ r('#57393477',x+3,75,w-6,104)
+ for(let i=0;i<11;i++)r('#18191b',x+2+i*(w-6)/10,65,w*.024,124)
+ for(const y of [69,113,152,184])r(black,x-2,y,w+4,3.8)
+ beam(x-3,189,w+6,5,'#78614d')
 }
-function meson({wall,r,pane,line,doors,write,beam,frame,lamp,shade}){
- wall(shade('#534740','#393331'))
- for(let j=0;j<3;j++){
-   const x=[15,264,390][j]
-   pane(x,71,102,115,wood,2)
-   r('#58383177',x+5,76,92,102)
-   for(let i=0;i<11;i++)r(black,x+4+i*9.5,65,2.5,124)
-   for(let y of [69,113,152,184])r(black,x-2,y,106,4)
-   beam(x-3,189,108,5,wood)
- }
- doors(151,57,72,194,oak);r('#160d08c2',154,62,66,180)
- for(let i=0;i<4;i++)r('#a36741',158+i*15,71,1.3,146)
- beam(142,31,91,22,black)
- write('El Raconet',187,41,85,13,white,'Georgia','italic')
- for(let x of [133,244])lamp(x,80)
- line('#131214',0,12,262,23);line('#131214',262,23,512,8)
+function bars(t){
+ t.wall('#605f5f')
+ mesonBars(t,261,175)
+ t.r('#666465',66,91,31,28)
+ t.r(iron,72,97,20,16)
+}
+function meson(t){
+ const {wall,r,line,doors,write,beam,lamp,shade}=t
+ wall(shade('#636264','#575659'))
+ for(const x of [153,297])mesonBars(t,x,71)
+ doors(18,57,72,194,oak)
+ r('#160d08ad',21,62,66,180)
+ for(let i=0;i<4;i++)r('#a36741',25+i*15,71,1.3,146)
+ beam(14,32,80,22,black)
+ write('El Raconet',54,42,73,13,white,'Georgia','italic')
+ for(const x of [8,101])lamp(x,80)
+ line('#252427',0,12,262,23);line('#252427',262,23,512,8)
 }
 
 // Two painted shutters. The figures share the same cold highlights and
@@ -522,18 +528,17 @@ export function sequiotaTrim(id,b,depth,width){
    header(red,35,464,88,.353);header(white,197,464,64,.15)
    break
  case 'como-en-casa':
-   header(cream,66,169,298);posts(cream,[354,487],58);knob(433);break
+   header(cream,66,110,159);posts(cream,[231,365],58);knob(311);break
  case 'sequiota-iron':
-   header('#235785',83,97,171);posts('#235785',[20,179],81,200,4)
-   header(silver,52,355,298);break
+   posts(black,[175,261,347],66,189,4)
+   header(black,69,261,183,.117);header(wood,191,261,184,.166);break
  case 'el-raconet':
-   header(wood,15)
-   for(const x of [66,315,441]){
-     posts(black,Array.from({length:11},(_,i)=>x-47+i*9.5),66,189,1.36)
-     for(let j of [69,113,152,184])header(black,j,x,104,.107)
-     header(wood,190,x,109,.164)
+   for(const x of [153,297]){
+     posts(black,[x-34,x,x+34],66,189,1.65)
+     header(black,69,x,77,.105)
+     header(wood,191,x,78,.164)
    }
-   posts(oak,[153,222],59);header(black,55,188,77,.233);knob(180,172,gold)
+   posts(oak,[20,88],59);header(black,55,54,77,.233);knob(48,172,gold)
    break
  case 'el-lavadero':
    for(const x of [184,408]){
@@ -550,24 +555,9 @@ export function sequiotaTrim(id,b,depth,width){
 export function sequiotaBalcony({id,panel},slab,length,level,floor){
  const y=floor*level
  if(id==='el-raconet'){
-   // An exposed upper party wall replaces the regular apartment windows.
-   slab('#827461',0,y+level*.5,.087,length,level,.165)
-   const colors=['#b49377','#a58a69','#947a61','#c1a68d','#a98b71']
-   const h=level/12
-   for(let j=0;j<12;j++){
-     let u=-length*.5
-     for(let i=0;u<length*.5-.041;i++){
-       const k=(i*391+j*71+i*j*113)%101
-       const w=Math.min(.325+.0049*k,length*.5-u),v=(k%3)*.008
-       slab(colors[k%5],u+w*.5,y+h*(j+.5)+v,.176,w-.016,h-.014-v,.058+v)
-       u+=w
-     }
-   }
-   for(let j=0;j<36;j++){
-     const x=length*((j+.5)/36-.5)
-     slab('#503e35',x,y+.32-.133*Math.cos(x*.94),.247,length/35,.03,.046)
-   }
-   slab(iron,0,y+.045,.186,length,.04,.038)
+   // Only the fallback without a signed plot. In the surveyed building
+   // the asymmetric roof and the two reveals belong to the elevation.
+   slab('#ab9274',0,y+level*.5,.087,length,level,.165)
  }else if(id==='valero'||id==='marhhe'&&panel||id==='seguros-ocaso'||id==='etre-jolie'){
    const n=Math.max(1,Math.round(length/3.07)),span=length/n
    for(let i=0;i<n;i++){

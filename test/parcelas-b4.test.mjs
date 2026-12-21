@@ -269,3 +269,17 @@ test('Sequiota · las cuatro rejas azules y la puerta de tijera preceden al port
  assert.equal(f[8].ground[0][1],3.37)
  assert.deepEqual(b.p[8],block(19624).p[1])
 })
+test('Sequiota 19 · hastial descentrado, puerta entre los vanos y terraza accesible',()=>{
+ const b=block(19625),p=block(19624),front=b.fronts[6]
+ assert.equal(front.stores[0].tables.length,5)
+ assert.equal(b.elevations[6].raconet,true)
+ assert.equal(b.shelter,true)
+ assert.ok(Math.abs((front.lintel+front.bottom)/2-p.base-p.h)<.001)
+ assert.equal(b.elevations[5].recesses.length,1)
+ assert.equal(p.elevations[0].flues.length,2)
+ const n=details({group:[b],seed:0}).length/STRIDE
+ assert.ok(n<235,'Revisar duplicación de la mampostería, '+n)
+ const d=portals(map).find(a=>a.id===19625&&a.index===6)
+ assert.equal(d.kind,'acceso')
+ for(const x of [-3,4.14,10.971])assert.ok(lineSafe(s,d.point(d.u+x,-.691),d.point(d.u,-.646),.335))
+})

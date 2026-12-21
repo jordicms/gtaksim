@@ -1,3 +1,4 @@
+import {stoneGable} from '../parcelasB4/hastial.js'
 import {medallion} from '../parcelasB4/medallon.js'
 import {foldedBalconies} from '../parcelasB4/balconQuiebro.js'
 import {crown} from '../parcelasB4/remates.js'
@@ -159,6 +160,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  const shop=block.fronts?.[i]
  const low=bay?level:far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
    f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level
+ if(f.raconet)return stoneGable(paint,a,block,tiles)
  if(f.vegas)return porticoVegas(paint,tiles,block,f.vegas)
  if(f.twin)return towerSkin(paint,tiles,block,f.twin)
  if(f.aqua)aqua(paint,block,!far)
