@@ -247,7 +247,10 @@ function familyModules(b,block){
  assert.equal(block.levels,storeys?.[0]??b.levels)
  assert.equal(block.h,storeys?.[1]??b.h)
  for(const [j,f] of Object.entries(raw)){
-   assert.ok(f.module&&!f.stores)
+   // CP 5313, en Romerets. Dos caras de su bloque norte nunca recibieron un
+   // módulo de familia y ahora llevan alzado medido. No se admite otro caso.
+   assert.ok(!f.stores)
+   assert.equal(Boolean(f.module),!(b===buildings[18817]&&['7','11'].includes(j)))
    assert.ok(signed[j]?.source)
    assert.equal(block.elevations[j].source,signed[j].source)
    // B4.2 añade la marquesina plana, el pórtico y los anexos cerrados por
