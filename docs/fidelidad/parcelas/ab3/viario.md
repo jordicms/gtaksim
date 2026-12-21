@@ -10,8 +10,9 @@ X y Z son coordenadas locales en metros. Las luces, los retranqueos y los solape
 
 1. **Jaume I, vía 467794289.** Tres coches interceptan la aproximación perpendicular a portones anchos. En [B3.3](b33.md#tres-aparcamientos-que-revisar-con-viario) se localizan en imagen. Entre la línea del portón y la calzada el mayor hueco lateral continuo en proyección es inferior a los 2,252 m del diámetro de prueba. En las otras siete coincidencias se trata de portillos. Se llega caminando a todas las hojas.
 2. **Europa, Amèrica y Àfrica.** En CP 1340 el rebaje asociado a BU 1249 queda a 15,22 m del acceso de coche junto a BU 1247. En CP 1183 el punto de BU 564 corresponde al lado de Àfrica, donde solo se ve un portillo. La cochera abre en Amèrica (−371,61 / −341,50, luz 3,91). Las entradas completas de BU 943 dan a Amèrica. El cierre de Las Vegas no se interrumpe en (−253,78 / −240,36). En CP 1181 la cara a Europa es continua. Hay una hoja ancha en Jaume I (−447,04 / −330,62, luz 3,91) y otra de 2,27 m junto a ella.
-3. **Escoin y Terramar.** Aclarar si siguen existiendo los cierres transversales que muestran las vistas de 2024 y 2018. Se conservan las bocas tal como circula el juego. No se instala una puerta privada sobre un eje compartido.
-4. **Entradas de varios metros sin correspondencia directa.** Las 15 rampas de garaje, los portones a patios comunes y las hojas junto a pasos interiores figuran en el CSV privado. La longitud de una puerta por sí sola no acredita el uso por vehículos ni la existencia de un rebaje.
+3. **Escoin y Europa.** El tráfico ambiental cambia de sentido antes de su objetivo en el pasaje norte de Escoin y ante las dos puertas del fondo de Europa. En el giro sur de Escoin la guía llega demasiado cerca de la linde de CP 1155. Ver [posiciones, márgenes y pruebas con tráfico](#tráfico-en-los-tres-ramales-sin-sección).
+4. **Escoin y Terramar.** Aclarar si siguen existiendo los cierres transversales que muestran las vistas de 2024 y 2018. Se conservan las bocas tal como circula el juego. No se instala una puerta privada sobre un eje compartido.
+5. **Entradas de varios metros sin correspondencia directa.** Las 15 rampas de garaje, los portones a patios comunes y las hojas junto a pasos interiores figuran en el CSV privado. La longitud de una puerta por sí sola no acredita el uso por vehículos ni la existencia de un rebaje.
 
 | Portón | Centro X / Z | Luz | Vehículo X / Z | Intersección | Mayor paso recto |
 |---|---|---:|---|---:|---:|
@@ -27,8 +28,8 @@ El ensayo proyecta el polígono del vehículo aparcado en el sistema local de la
 |---|---|---|
 | Las Vegas frente a Àfrica, 24034795 | Boca −351,75 / −239,33, luz 3,91 m. Corredera lateral −350,22 / −235,43, luz 4,21 m. | [34ev y 34ex](comparar.html#34-courtgate). El acceso es de frente. La corredera entre fincas debe quedar a un lado. El portillo con arco de poniente queda en −360,37 / −239,88. |
 | Las Vegas junto al 5, 24034631 | Centro −307,00 / −236,15. Hay 4,06 m entre las esquinas de los cierres y 3,32 m de calzada de juego. | [34em](comparar.html#34-boca), noviembre de 2024, 40.0508196 N, 0.0694113 E. Verja blanca en la foto. No se une al portillo blanco del conjunto ni al marrón del 5. Confirmar régimen de acceso y continuidad de la calle. |
-| Mossén Escoin, 24883320 y 24883332 | Giro sur −311,70 / −204,60 → −295,70 / −210,20 → −292,70 / −203,40. Pasaje al norte −317,17 / −240,68 → −314,67 / −282,26. | [Patio](comparar.html#34-ramalsur) y [pasaje](comparar.html#34-paso). Se ensaya el sur con coche y el norte a pie. No se extrapola el tráfico rodado por el paso peatonal. |
-| Europa, 24883392 | −210,61 / −302,34 → −211,50 / −280,57. Ancho de la vía 5,40 m. | En [34cr](comparar.html#34-ramal) solo se ve desde la boca. No prolongar la vía más allá de las dos hojas del fondo. |
+| Mossén Escoin, 24883320 y 24883332 | Giro sur −311,70 / −204,60 → −295,70 / −210,20 → −292,70 / −203,40. Pasaje al norte −317,17 / −240,68 → −314,67 / −282,26. | [Patio](comparar.html#34-ramalsur) y [pasaje](comparar.html#34-paso). Se prueban ambas bocas. En el norte se recorre el paso a pie y se verifica el espacio para un coche centrado, sin dar por confirmado el uso rodado. |
+| Europa, 24883392 | −210,61 / −302,34 → −211,50 / −280,57. Separación entre esquinas del fondo de 5,42 m. El juego asigna 4,40 m a la vía. | En [34cr](comparar.html#34-ramal) solo se ve desde la boca. No prolongar la vía más allá de las dos hojas del fondo. |
 | Martí y Doloretes | Ejes −600,87 / −205,82 → −601,74 / −185,45 y −576,66 / −204,78 → −577,39 / −186,84 libres con radio 1,126 m. | [B3.2](b32.md#accesos-y-viario). El vestíbulo de la escuela se alcanza hasta −685,77 / −272,96. No confundir los portillos interiores de CP 6226 con bajadas a garaje. |
 | Terramar, 24739059 | Eje en Z ≈ −307,80. Borriana a Z ≈ −299,45. Separación 8,35 m. | [32bh](comparar.html#32-terr), julio de 2018. Hace falta foto actual y delimitar el espacio junto al testero de celosía. |
 
@@ -115,9 +116,47 @@ El CSV da la progresiva en metros desde el primer punto del tramo, el lado segú
 
 En la prueba de viario con paso de 0,50 m, Martí recupera la muestra de s = 86,50 m en (−606,82 / −210,70). Los siete puntos restantes están en el lado +1 de Pérez Bayer, a 8,5 m, entre 16 y 16,5 m, entre 22,5 y 23 m y entre 30,5 y 31 m desde el inicio. Coinciden con cuatro piezas del mobiliario del paseo, identificadas por `bayer`. En esas siete secciones se puede pasar con el centro del personaje a 0,33–0,91 m del bordillo. Son distintas de las cuatro estrecheces de la acera de enfrente.
 
-Los 157 puntos se concentran en cuatro intervalos preexistentes del lado −1 de Pérez Bayer, vía 316359130. En esa banda de 60 cm no cabe el diámetro de 64 cm del personaje. Los intervalos son −849,99 / −312,36 → −849,53 / −307,64, −848,90 / −301,05 → −848,46 / −296,45, −847,21 / −283,76 → −846,72 / −278,65 y −844,02 / −250,40 → −843,58 / −245,80. En Jaume I, la prueba de empalme vuelve a detectar la ocupación ya anotada por viario al lado de A, X ≈ −446,18 y Z entre −174,28 y −173,78 sobre una acera de 1,40 m.
+Los 157 puntos se concentran en cuatro intervalos preexistentes del lado −1 de Pérez Bayer, vía 316359130. En esa banda de 60 cm no cabe el diámetro de 64 cm del personaje. Los intervalos son −849,99 / −312,36 → −849,53 / −307,64, −848,90 / −301,05 → −848,46 / −296,45, −847,21 / −283,76 → −846,72 / −278,65 y −844,02 / −250,40 → −843,58 / −245,80.
 
-En las 26 rutas de coches, el único roce contado aparte fue el del GT con un peatón en Escoin. Figura también en [la prueba del viario integrado](../../viario-b3/README.md). La prueba de tráfico registró esperas de 81,70 s cerca de (−645,94 / −293,68) en Lleida y 81,25 s cerca de (−700,47 / −256,48) en Tirant. No se han alterado las trayectorias públicas.
+### Paso junto a la farola de Jaume I
+
+Al cruzar de B3.3 a A5, la prueba de empalme señala tres muestras en X ≈ −446,18 y Z entre −174,28 y −173,78. En [el informe de viario](../../viario-b3/README.md) figura como acera oeste ocupada. Comprobada la geometría, el aviso corresponde al **lado +1, levante, junto a CP 1096**. El eje está en −451,832 / −174,260. La [farola de dos brazos](../../../../src/viario/sites.js) está en −445,957 / −174,023.
+
+La acera tiene 1,40 m, la base de colisión mide 26 cm y su centro está a 57 cm del bordillo. Quedan 70 cm por detrás. El muestreo habitual empieza a 35 cm del bordillo y avanza de 25 en 25 cm. Su último intento cae a 85 cm. Se recorrió por detrás del poste, a 1,05 m del bordillo, **sin pisar la calzada**. Con un radio de 34 cm se pasa y con 35,5 cm se produce un contacto. En el límite de 35 cm influye el redondeo de los puntos. El personaje tiene un radio de 32 cm.
+
+El [recorrido de B3.3 hacia A5](../../../../scripts/parcelas-a/paseos-b3.mjs) prolonga la llegada por −445,286 / −178,744 → −445,477 / −174,004 → −445,690 / −168,744, con regreso por los mismos puntos. En la base y en la entrega se han recorrido los 160,10 m de ida y vuelta en 1 060 pasos de simulación. El margen para maniobrar junto al poste es de apenas 3 cm a cada lado. Se conserva el aviso del programa de viario para que se pueda contrastar el ancho útil.
+
+## Tráfico en los tres ramales sin sección
+
+En [B3.4](b34.md#tramos-que-se-pueden-recorrer) quedan tres ramales con el ancho genérico de 4,40 m, señalados como pendientes en [la revisión del viario](../../viario-b3/README.md). Con las lindes reconstruidas, un coche del tráfico ambiental que siga el carril desplazado 1,034 m del eje puede quedarse sin el radio de 0,84 m de la simulación. Para esos dos carriles se necesitarían 3,748 m libres y bien centrados. El jugador puede seguir otra trayectoria.
+
+La [sonda de los ramales](../../../../scripts/parcelas-a/pasajes-b3.mjs) compara la guía de cada sentido con los obstáculos fijos cada 25 cm. En ambas copias se obtienen 18 028 muestras en 289 aristas de 46 vías. En `5d29e3a` todas tienen espacio. En la entrega siguen libres las 18 vías con sección de B3. Las 350 muestras sin margen se concentran en los tres ramales. Son puntos consecutivos de las guías, varios de ellos en los fondos de saco. La tabla separa ese recuento de las vueltas observadas con tráfico.
+
+| Ramal | Muestras sin margen | Radio libre mínimo en el eje | Observación de tráfico en la entrega |
+|---|---:|---:|---|
+| Escoin, giro sur 24883320 | 23 en un sentido | 1,320 m | Un coche, vuelta al final. No hubo inversión anticipada. |
+| Escoin, pasaje norte 24883332 | 159 y 163 | 1,343 m | 17 coches, 18 cambios de sentido antes de llegar al siguiente punto de guía. |
+| Europa, fondo 24883392 | 2 y 3 | 2,005 m | Siete coches, seis inversiones junto a las puertas del fondo. |
+
+El radio de la tabla se comprueba por el centro cada 10 cm como máximo. En los dos fondos de saco se dejan 2,60 m para la parte del coche por delante del centro. Se han probado además los cuatro modelos del juego, con física, sin tráfico de paso. En Escoin norte se ensayan por separado la entrada y la salida con el coche ya orientado. La prueba confirma el espacio para un coche centrado. Quedan por confirmar el uso real del paso y la maniobra de vuelta.
+
+- **[Giro sur de Escoin](comparar.html#34-ramalsur).** La traza lateral falla de −300,289 / −209,689 a −305,480 / −207,872. La esquina de CP 1155 en −304,50 / −208,80 queda a 1,586 m del eje. En el otro lado, la linde de CP 1152 deja más de 2,30 m a esa altura. Faltan 29 cm en la primera mano para la guía genérica. Comprobar la posición del carril antes de retranquear el muro curvo. La posible cancela de 34em en la boca de Las Vegas es otra cuestión.
+- **[Pasaje norte de Escoin](comparar.html#34-paso).** Desde −314,60 / −282,70 hasta −317,20 / −240,50. Entre CP 1167, 1168 y 1171 por un lado y CP 1175–1177 por el otro el ancho pasa de 2,95 m a 2 m del fondo a 3,02 m a mitad de camino y 3,14 m al acercarse a la boca. Se midió en las progresivas 2, 20 y 38 m. Se conservan las pantallas y el jardín de la piscina. Las [vistas 34bo a 34bs](fuentes-34.md) son de julio de 2013 y están parcialmente difuminadas. Confirmar con imagen reciente si admite vehículos. Si procede el acceso, ensayar un solo coche centrado y comprobar la prioridad en la boca. En las observaciones el vehículo invierte el sentido en torno a X −316,5 y Z −243 a −244, a 10,33–11,58 m del siguiente punto de guía.
+- **[Ramal de Europa](comparar.html#34-ramal).** Del extremo −211,50 / −279,70 a −210,60 / −302,40. Las dos puertas de CP 1285 y 1286 están en la foto de noviembre de 2024, tomada desde la boca. La anchura entre esquinas es 5,42 m en el fondo. Es distinta de los 4,40 m de la sección genérica. El problema se concentra en los últimos 75 cm de las guías. El tráfico cambia de sentido a 0,86–1,11 m de su objetivo, en torno a −212,49 / −280,70. Conviene comprobar dónde debe terminar la guía de entrada. En la prueba con el coche del jugador el destino está en −211,55 / −282,75.
+
+Para la observación dinámica se usan las siete posiciones y los 95 segundos por posición del guion de viario. Se compara la distancia al destino con su desplazamiento de carril, usando el umbral de 72 cm del juego. En `5d29e3a` se observan 1, 11 y 8 vueltas al final de las respectivas guías y ninguna anticipada. En la entrega las 24 inversiones anticipadas ocurren sin avance en ese instante. No se detectaron centros de vehículos dentro de los obstáculos con el radio de la simulación. La población cambia entre versiones. Este recuento describe una ejecución y puede variar si cambian los recorridos o el tráfico.
+
+### Esperas en los cruces
+
+La espera máxima de Tirant se repite en la referencia y en la entrega. Con el observador en −700,18 / −260,22, un coche se queda en −700,47 / −256,48 durante 81,25 s. Al comprobar obstáculos fijos con el radio del juego, hay al menos 4,35 m libres alrededor de su centro.
+
+En el cruce de Lleida y Borriana se observa una cola de cinco vehículos en la entrega. A los 90 s, el coche parado en −645,942 / −293,677 tiene otro a 4,08 m, transversal en −648,531 / −296,828. El primero tiene 7,45 m de radio libre de obstáculos fijos y espacio delante hasta 5 m en las muestras del juego. En esa visita desde Martí (−599,80 / −210,54), la espera máxima cambia de 0,95 s en la base a 81,70 s en la entrega. El máximo de la base se registró en Asín. El de la entrega se registró en Lleida. Las secuencias de tráfico difieren, sin solape del coche con el cerramiento de la piscina. Revisar la cesión en torno al nudo −646,10 / −295,70.
+
+### Dónde se produce el roce de Escoin
+
+En la secuencia completa, el GT roza a un peatón en `EscoinDestino`. Sucede en **A6**, todavía a 11,60 m del límite Z = −180. El centro del coche está en X −316,206 / Z −168,399 y el peatón en −317,053 / −168,316. El brazo de la [vía 24034631](../../../../src/viario/sections.js) tiene 3,32 m de ancho, sin acera separada en ese tramo. La distancia lateral al centro del GT es de 0,83 m y la detección de peatones usa un semiancho de 0,94 m más 0,23 m de margen. El daño registrado es cero.
+
+Para localizarlo se observaron las posiciones al activarse [la reacción del peatón](../../../../src/interaction.js), manteniendo las cuatro rutas anteriores, en el mismo orden y con los cuatro coches. En la copia de referencia y en la entrega el guion ordinario registra un roce en 70,15 m. Al ejecutar solo `--solo=EscoinDestino` en la rama de parcelas, el GT recorre 70,16 m sin el roce. Hay que mantener el orden para repetir el encuentro. Esta incidencia es distinta de la duda sobre la cancela [en la otra boca de Escoin, junto a Las Vegas](b34.md).
 
 ## Aparcamiento entre Pérez Bayer y el Clot
 
@@ -147,6 +186,8 @@ node scripts/parcelas-a/enlaces-b3.mjs --viario
 node scripts/parcelas-a/enlaces-b3.mjs --rampas
 node scripts/parcelas-a/aceras-b3.mjs
 node scripts/parcelas-a/franjas-b3.mjs
+node scripts/parcelas-a/pasajes-b3.mjs --trafico
+node scripts/parcelas-a/pasajes-b3.mjs --trafico /ruta/al/juego-de-5d29e3a
 node scripts/fidelidad/recorridos.mjs b3 --pie --huecos
 ```
 

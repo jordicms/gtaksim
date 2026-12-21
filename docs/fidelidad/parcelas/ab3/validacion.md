@@ -12,21 +12,23 @@ La cámara del comparador se coloca directamente para repetir el encuadre. Los r
 |---|---:|---:|---:|---:|
 | [B3.1](b31.md) | 10 | 775,94 | 5 130 | 9 |
 | [B3.2](b32.md) | 18 | 3 466,82 | 22 884 | 65 |
-| [B3.3](b33.md) | 23 | 2 965,06 | 19 612 | 79 |
+| [B3.3](b33.md) | 23 | 2 985,86 | 19 752 | 79 |
 | [B3.4](b34.md) | 26 | 2 956,94 | 19 596 | 56 |
-| **B3** | **77** | **10 164,76** | **67 222** | **209** |
+| **B3** | **77** | **10 185,56** | **67 362** | **209** |
 
 - **Puertas y jardines.** Se prueba el acercamiento peatonal y se comprueba que las 208 puertas cerradas detienen el movimiento. La [entrada del patio de Las Vegas](comparar.html#34-courtgate) permanece abierta. Se distinguen las 15 pendientes de sótano y el espacio disponible para maniobrar delante de las hojas. Hay [tres aproximaciones perpendiculares comprometidas por coches en Jaume I](b33.md#tres-aparcamientos-que-revisar-con-viario).
 - **Remates.** Se ensayan pequeños rodeos en U en 59 extremos que no coinciden con otro cierre medido ni con una boca abierta ni con el borde de B3. Se puede rodear la red de tenis en dos puntos, los setos interiores de los conjuntos de Las Vegas en cinco y los finales de los pasajes de garajes de Martí en cuatro. La prueba cubre ese entorno inmediato. No equivale a explorar todas las trayectorias posibles del mapa.
-- **Aceras.** La comprobación de viario da 2 081 m transitables, siete puntos ocupados, siete pasos libres y 19 aceras continuas en el límite. Se amplió a 27 564 secciones, incluidas las bandas estrechas. Persisten los mismos cuatro intervalos de Pérez Bayer y la incidencia al otro lado de la junta en Jaume I. [Posiciones, anchos y límites de la comprobación](viario.md#diferencias-de-planta-y-recorrido-a-pie).
+- **Aceras.** La comprobación de viario da 2 081 m transitables, siete puntos ocupados, siete pasos libres y 19 aceras continuas en el límite. Se amplió a 27 564 secciones, incluidas las bandas estrechas. Persisten los mismos cuatro intervalos de Pérez Bayer. En la unión de Jaume I con A, la prueba de viario indica una interrupción. Se [pasó andando en ambos sentidos por detrás de la farola](viario.md#paso-junto-a-la-farola-de-jaume-i). [Posiciones, anchos y límites de la comprobación](viario.md#diferencias-de-planta-y-recorrido-a-pie).
 - **Comercios.** El recorrido de viario llega a [los siete locales de B3](b31.md#las-siete-llegadas-comerciales-de-b3), con ruta máxima de 1 062,67 m. La comprobación de accesos de A y su junta con B3 cubre 180 aproximaciones y 18 idas y vueltas seleccionadas, entre ellas las entradas de Consum y la Estació. Los siete locales están incluidos en el ámbito de las dos comprobaciones.
-- **Coches.** Los cuatro modelos recorren el patio, el ramal de Europa y los giros de Escoin con la física del juego. Son 28 maniobras con obstáculos fijos y sin tráfico, 699,98 m en total. El recorrido de viario usa Rapier, los cuatro modelos y 26 rutas con el tráfico de paso limitado para aislar las colisiones. Son 104 trayectos y 29 053,90 m. Se mantiene el roce sin daño de un GT con un peatón en Escoin que [ya registraba la base](../../viario-b3/README.md). La [prueba aparte del fallo conocido de aparcamiento](viario.md#aparcamiento-entre-pérez-bayer-y-el-clot) reproduce el mismo contacto entre vehículos en ambas versiones. En una prueba con tráfico normal se observan 45 vías y peatones que cruzan los siete pasos. Las esperas largas y los pasos que hay que preservar están en [la ficha de viario](viario.md).
+- **Maniobras.** Los cuatro modelos recorren el patio, el ramal de Europa y los giros de Escoin con la física del juego. En Escoin norte se prueban los dos sentidos del pasaje, con un coche a la vez. Se completaron 36 trayectos con obstáculos fijos y sin tráfico, 1 008,13 m en 17 865 pasos de simulación.
+- **Rutas de viario.** Se usa Rapier con los cuatro modelos y 26 rutas, limitando el tráfico de paso para aislar las colisiones. Los 104 trayectos coinciden con la base. Las distancias impresas por trayecto, redondeadas al centímetro, suman 29 053,95 m. Se mantiene el [roce sin daño del GT con un peatón en A6](viario.md#dónde-se-produce-el-roce-de-escoin) que [ya registraba la base](../../viario-b3/README.md). La [prueba aparte del fallo conocido de aparcamiento](viario.md#aparcamiento-entre-pérez-bayer-y-el-clot) reproduce el mismo contacto entre vehículos en ambas versiones.
+- **Tráfico ambiental.** Hay tráfico en 45 vías y peatones que cruzan los siete pasos. El análisis de 18 028 posiciones de las guías detecta diferencias respecto a la base en [tres ramales con anchura genérica](viario.md#tráfico-en-los-tres-ramales-sin-sección). En dos de ellos se ven cambios de sentido anticipados al ejecutar la simulación. Se entregan las [coordenadas de las esperas largas](viario.md#esperas-en-los-cruces) para revisar las prioridades.
 - **Bordes públicos.** La comparación con la base suma 53 678 perfiles de acera entre ambos lados de la calle, 32 138 en A y 21 540 en B3. Se comprobaron los bordes de calzada y acera, los huecos, los vados, los pasos, el estacionamiento y los obstáculos de viario. Para repetirla se usa [el contraste de trazados](viario.md#reproducción).
 - **Centro y torre.** El recorrido de integración desde el centro hasta el Torreón cubre 1 791,88 m a pie y 1 744,65 m en coche. En A se mantienen el acceso de Canadá, el reparto de locales de Sapa, las cancelas de Artola y los escalones de la Corte.
 
 ## Recorridos entre casillas
 
-Para comprobar también lo que queda entre el final de una prueba y el principio de otra, [paseos-b3.mjs](../../../../scripts/parcelas-a/paseos-b3.mjs) admite la opción `enlaces`. Los 20 trayectos de esta segunda serie se recorren de ida y vuelta con el mismo personaje. Suman 974,97 m y 6 464 pasos de simulación. En total se hicieron 97 idas y vueltas, 11 139,73 m y 73 686 pasos de simulación. Las distancias cuentan los tramos compartidos cada vez que el personaje pasa por ellos.
+Para comprobar también lo que queda entre el final de una prueba y el principio de otra, [paseos-b3.mjs](../../../../scripts/parcelas-a/paseos-b3.mjs) admite la opción `enlaces`. Los 20 trayectos de esta segunda serie se recorren de ida y vuelta con el mismo personaje. Suman 974,97 m y 6 464 pasos de simulación. En total se hicieron 97 idas y vueltas, 11 160,52 m y 73 826 pasos de simulación. Se suman las distancias antes de redondearlas. Cuentan los tramos compartidos cada vez que el personaje pasa por ellos.
 
 | Dónde | Idas y vueltas | Metros | Puntos que se comprueban |
 |---|---:|---:|---|
@@ -132,13 +134,15 @@ El archivo de juego sin conexión pasa de 17 678 926 a 18 069 920 bytes. La dife
 ## Reproducción
 
 ```sh
-node --test --test-concurrency=1 test/parcelas-b3.test.mjs test/parcelas-paneles.test.mjs test/viario-b3.test.mjs
+node --test --test-concurrency=1 test/medianeras.test.mjs test/parcelas-b3.test.mjs test/parcelas-paneles.test.mjs test/viario-b3.test.mjs
 node scripts/parcelas-a/accesos.mjs
 node scripts/parcelas-a/paseos-b3.mjs
 node scripts/parcelas-a/paseos-b3.mjs enlaces
 node scripts/parcelas-a/coches-b3.mjs
 node scripts/parcelas-a/extremos-b3.mjs
 node scripts/parcelas-a/aceras-b3.mjs
+node scripts/parcelas-a/franjas-b3.mjs
+node scripts/parcelas-a/pasajes-b3.mjs --trafico
 node scripts/fidelidad/recorridos.mjs b3
 node scripts/fidelidad/recorridos.mjs b3 --comercios
 node scripts/fidelidad/recorridos.mjs b3 --pie --huecos

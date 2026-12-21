@@ -2,7 +2,7 @@
 
 [Probar sin pistas](comparar.html#prueba) · [Ver 28 puntos seleccionados](comparar.html#a1-enlacecreus/breve) · [En coche](comparar.html#33-eu2/coche) · [Comparador completo](comparar.html#a7-tamarindosporche) · [Pruebas y coste](validacion.md) · [Entrega para viario](viario.md)
 
-**Ronda jugable de A y B3.** Desde Sant Tomàs hasta la torre se revisaron las nueve casillas de A. La intervención más visible está en los dos extremos de Tamarindos. Se mantienen los escaparates y accesos de la integración. En las cuatro casillas de B3 se han trabajado 1 162 caras de 491 partes de edificio y 444 tramos de lindero en 95 parcelas. Los cierres suman 5 448 m contando curvas, laterales, divisorias y jardines. Los 209 accesos privados se indican uno a uno en el [inventario de umbrales](umbrales-b3.csv), con las cotas del terreno y una ficha aparte para las [15 rampas de garaje](rampas-b3.csv). Los recuentos se refieren a los elementos trabajados. No miden el porcentaje de fidelidad de una calle.
+**Ronda jugable de A y B3.** Desde Sant Tomàs hasta la torre se revisaron las nueve casillas de A. La intervención más visible está en los dos extremos de Tamarindos. Se mantienen los escaparates y accesos de la integración. En las cuatro casillas de B3 se han trabajado 1 162 caras de 491 partes de edificio y 444 tramos de lindero agrupados bajo 95 referencias de parcela. Los cierres suman 5 448 m contando curvas, laterales, divisorias y jardines. Los 209 accesos privados se indican uno a uno en el [inventario de umbrales](umbrales-b3.csv), con las cotas del terreno y una ficha aparte para las [15 rampas de garaje](rampas-b3.csv). Los recuentos se refieren a los elementos trabajados. No miden el porcentaje de fidelidad de una calle.
 
 | Zona | Primera comparación sugerida | Puntos | Qué mirar |
 |---|---|---:|---|
@@ -11,6 +11,12 @@
 | [B3.2 · −4,−2](b32.md) | [Doloretes](comparar.html#32-esc) y [Tirant](comparar.html#32-portillo) | 58 | Cuerpo alto, patio, portillo y giro de los cipreses |
 | [B3.3 · −3,−2](b33.md) | [Europa en coche](comparar.html#33-eu2) y [a pie](comparar.html#33-balcones) | 81 | Contraste de alturas, plantas bajas abiertas y barandas de esquina |
 | [B3.4 · −2,−2](b34.md) | [Villa salmón](comparar.html#34-mirador) y [Las Vegas 1](comparar.html#34-bandas) | 122 | Mirador curvo, terrazas, garajes, pilares y accesos |
+
+## Qué conviene comprobar en el juego
+
+- **Desde el coche.** En [Martí](comparar.html#32-co3) queda una fila de rampas detrás de las lamas y, enfrente, las dos entradas entre jardines. En [Europa](comparar.html#33-eu2) cambia la altura de los edificios al pasar de los chalés a las torres.
+- **A pie.** En [Tamarindos](comparar.html#a7-tamarindosporche) se reconoce el porche de pilares tras el jardín de Artola. En [Las Vegas frente a Àfrica](comparar.html#34-courtgate) se entra de frente al patio y la corredera queda al lado. Los otros 208 umbrales privados inventariados en B3 se alcanzan desde fuera, con las hojas cerradas.
+- **Reservas de circulación.** En [Jaume I](b33.md#tres-aparcamientos-que-revisar-con-viario) tres coches interfieren en el acceso recto. En [Pérez Bayer](viario.md#pruebas-de-paso) quedan cuatro estrecheces y persiste el [contacto de aparcamiento con el Pinar](viario.md#aparcamiento-entre-pérez-bayer-y-el-clot). En [Escoin y Europa](viario.md#tráfico-en-los-tres-ramales-sin-sección) las trayectorias del tráfico automático necesitan revisión junto a los nuevos cierres.
 
 ## Cómo revisar la ronda
 
