@@ -1,3 +1,6 @@
+import {woodland} from '../parcelasB4/arboles.js'
+import {creepers} from '../parcelasB4/enredadera.js'
+import {azotea} from '../parcelasB4/villaAzul.js'
 import {clubhouse} from './terrazaMar.js'
 import {boom} from './barrera.js'
 import {letterArch,grilles} from './arquivolta.js'
@@ -51,7 +54,7 @@ export function boundary(row,kit){
      face(c,pattern,vert(v,lo),vert(s,lo),vert(s,hi),vert(v,hi))
    }
  }
- function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends){
+ function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends,buried=false){
    const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
@@ -61,9 +64,12 @@ export function boundary(row,kit){
    face(c,null,m,k,p,q);face(c,null,e,f,q,p)
    if(!ends||ends.left)face(c,null,k,a,e,p)
    if(!ends||ends.right)face(c,null,b,m,q,f)
-   face(c,null,k,m,b,a)
+   if(!buried)face(c,null,k,m,b,a)
  }
  const painter={at,grade,face,block,solid,plane}
+ if(row.parasols||row.fans)woodland(row,painter)
+ if(row.shoots)creepers(row,painter)
+ if(row.blueVilla)azotea(row,painter)
  // A shared tile roof is level even if the road rises between its piers.
  const capHeight=u=>{
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
@@ -99,7 +105,7 @@ export function boundary(row,kit){
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
-       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends)
+       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends,row.b4)
        // A boundary can have a different render on the garden side.
        if(row.inside)plane(row.inside,null,l,r,lo-.54,y,thickness+.004,rise)
        if(row.plinth){

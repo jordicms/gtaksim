@@ -1,3 +1,4 @@
+import {limitesB4} from '../parcelasB4/cierres.js'
 import {limitesB3} from '../parcelasB3/cierres.js'
 import {curva} from './curva.js'
 import {elies} from './elies.js'
@@ -43,7 +44,7 @@ import {tapiasDolors} from './tapiasDolors.js'
 // in the street. Positive recess lies INSIDE the lot. A plot number indexes
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
- ...limitesB3,
+ ...limitesB3,...limitesB4,
  ...tapiasDolors,
  ...lindes15,
  ...lindes17,

@@ -50,6 +50,8 @@ export function tile(surface,name,a,b,c,d,shade='#ffffff',crop){
  const x0=(i%8*256+left)/2048,y0=1-(Math.floor(i/8)*256+top+h)/1024
  const x=crop?x0+w*crop[0]/2048:x0,y=crop?y0+h*crop[1]/1024:y0
  const u=x0+(crop?crop[2]:1)*w/2048,v=y0+(crop?crop[3]:1)*h/1024
+ // A hip with a single apex only uses the triangular cut of the tile.
+ if(d===null)return surface.tri(a,b,c,shade,[[x,y],[u,y],[(x+u)*.5,v]])
  surface.tri(a,b,c,shade,[[x,y],[u,y],[u,v]])
  surface.tri(a,c,d,shade,[[x,y],[u,v],[x,v]])
 }
