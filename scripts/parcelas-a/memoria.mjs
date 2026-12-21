@@ -1,6 +1,7 @@
 // node --expose-gc scripts/parcelas-a/memoria.mjs, desde la raíz.
 // Extiende la vuelta de scripts/auditar-movil.mjs con los cuatro centros
-// de observación de B3, Consum y Tamarindos. Se mide geometría, sin GPU.
+// de observación de B3, Consum y Tamarindos. Con --b4 se recorren las
+// ocho casillas de B4 en su lugar. Se mide geometría, sin GPU.
 import {readFileSync as read} from 'node:fs'
 import {Scene} from 'three'
 import {jump,trips} from '../../src/trips.js'
@@ -31,7 +32,10 @@ map.street=survey(map)
 const s=simulation(map),models=await litoral(...['Litoral','Paseo'].map(n=>read('assets/'+n+'.glb').buffer))
 const scene=new Scene()
 const w=buildWorld(scene,map,map.street.height,models.props,{small:true,furniture:s.furniture,surfaces:neutralSurfaces()})
-const probes={
+const probes=process.argv.includes('--b4')?{
+ 'B4.1':[-810.88,90.05],'B4.2':[-639.65,102.95],'B4.3':[-450.97,90.03],'B4.4':[-270.44,96.22],
+ 'B4.5':[-803.04,270.29],'B4.6':[-630.72,288.97],'B4.7':[-445.10,269.77],'B4.8':[-268.44,286.62]
+}:{
  'B3.1':[-831,-248],'B3.2':[-631,-261],'B3.3':[-458,-251],'B3.4':[-295,-250],
  Consum:[-392,-69],Tamarindos:[-29,-177]
 }
