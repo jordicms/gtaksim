@@ -188,3 +188,15 @@ test('Querol · un único mirador curvo, dos frentes de pesca y un paso continuo
  around([[-860.5,92],[-863.99,90.34],[-865.43,91.68],[-865,95.3],[-865.551,100.16],
    [-865.72,106.31],[-866.1,112],[-866.48,118.3]])
 })
+test('Querol 15 y Peris 16 · el vacío entre las dos hileras no es una calle',()=>{
+ const a=row('querol-15'),b=row('peris-16')
+ assert.equal(a.plot,b.plot)
+ for(const q of [a,b]){
+   assert.ok(q.entries[0].head&&q.entries[0].w<1.3)
+   for(let u=.02;u<q.length;u+=.057){
+     const x=q.point(u,-.529)
+     assert.ok(!lineSafe(s,x,q.point(u,.659),.11),q.id+' '+u)
+   }
+   around([q.point(.47,-.759),q.point(q.length-.47,-.759)])
+ }
+})
