@@ -80,11 +80,14 @@ test('D1 · salida de La Comba, parada obligatoria y dos destinos de la CV sin b
    // Elegir sólo el destino. El avance, la espera y la incorporación
    // los resuelve el mismo tráfico que se encuentra en la partida.
    s.diversions.choice=(v,ls,rng,choose)=>ls.find(l=>l.e.r.id===cv.id&&(l.next.p[1]>r.p[0][1])===puente)||choose(ls,rng)
-   let parada=0
+   let parada=0,espera
    for(let i=0;i<600;i++){
      s.tick(1/60,{})
      if(v.atStop?.since&&v.v<.15){
        parada++
+       espera??=v.p.slice()
+       assert.equal(v.v,0)
+       cerca(dist(v.p,espera),0)
        assert.ok(cv.project(...v.p).offset<-cv.w/2-2.44)
      }
      if(puente){

@@ -111,7 +111,11 @@ export function signalDistance(stops,v,t){
    if(gap>0&&gap<24){
      if(v.atStop?.line!==stop)v.atStop={line:stop}
      if(gap<=3.35&&v.v<.15)v.atStop.since??=t
-     if(v.atStop.since==null||t-v.atStop.since<.7)return Math.max(0,gap-2.95-v.v*.22)
+     // Una vez parado, mantener el coche quieto. Recalcular el
+     // margen de frenado al bajar la velocidad lo hacía avanzar
+     // unos centímetros durante la propia espera del STOP.
+     if(v.atStop.since==null)return Math.max(0,gap-2.95-v.v*.22)
+     if(t-v.atStop.since<.7)return 0
    }
  }
  const [x,z]=v.p

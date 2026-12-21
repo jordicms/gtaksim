@@ -48,8 +48,10 @@ export function giroComba(plan){
  // El tráfico conserva las dos salidas. Espera en la cuña y acaba
  // la aproximación antes del eje contrario, incluso al girar al sur.
  ramal.turn={node:nudo,tangent:cv.at(cv.chain(nudo[1])-2.87,-2.26),accept:id=>id===cv.id}
+ // El mismo desplazamiento rige todo el tramo de aproximación.
+ // Reservar 1,24 m hasta el borde incluso antes de la ampliación.
  const centro=ramal.lane
- ramal.lane=(ida,seed,e)=>!ida&&e?.from.p[0]===ramal.p[1][0]?2.79:centro(ida,seed,e)
+ ramal.lane=(ida,seed,e)=>!ida&&e?.from.p[0]===ramal.p[1][0]?2.075:centro(ida,seed,e)
  for(const via of [ramal,cv]){
    const anterior=via.guide
    via.guide=(ida,p,i,s)=>{
