@@ -56,3 +56,76 @@ export function bowed(paint,a,f,tiles,clad){
    }
  }
 }
+
+// Sequiota / Querol. Two catalogue panels meet at a sharp corner below
+// one curved oriel. Use the actual BU vertex and the two independent
+// chords. No post, glazed diagonal or hidden fin at the seam.
+export function cornerRibbon({quad},block,i,a,tiles,clad,spec){
+ const {level,height,bottom}=a
+ const {width,depth,sill,paint,rim,rail}=spec
+ const p=block.p,left=p[i],mid=p[(i+1)%p.length],right=p[(i+2)%p.length]
+ const unit=([x,z])=>{
+   const dx=x-mid[0],dz=z-mid[1],l=Math.hypot(dx,dz)
+   return [dx/l,dz/l]
+ }
+ const [x,z]=unit(left),[u,v]=unit(right)
+ const A=(w,t)=>[mid[0]+x*w-z*t,mid[1]+z*w+x*t]
+ const B=(w,t)=>[mid[0]+u*w+v*t,mid[1]+v*w-u*t]
+ const q=(l,r,t)=>l.map((x,j)=>x+(r[j]-x)*t)
+ const at=([x,z],y)=>[x,bottom+y,z]
+ const a0=A(width,depth),b0=B(width,depth),m=mid.map((x,j)=>x+1.231*(A(0,depth)[j]+B(0,depth)[j]-2*x))
+ const seg=(p,q,side,blind)=>{
+   const band=(l,r,c,name)=>{
+     const pts=[at(p,l),at(q,l),at(q,r),at(p,r)]
+     if(tiles&&name)clad(tiles,name,...pts,c)
+     else quad(c,...pts)
+   }
+   for(let j=1;j<block.levels;j++){
+     const y=level*j,b=y+sill,h=y+level-.176
+     band(y,b,rim)
+     if(!side)band(b,h,tiles?paint:'#722d3c',blind?'persiana':'media')
+     else band(b,h,paint)
+     band(h,y+level,rim)
+   }
+   if(rail){
+     const [pattern,,h,c]=rail
+     if(tiles)band(height,height+h,c,pattern)
+     band(height+h-.066,height+h,c)
+   }
+ }
+ const strips=(l,r,a,b)=>{
+   for(const y of [level,height])quad(rim,at(l,y),at(r,y),at(b,y),at(a,y))
+ }
+ for(const [fn,q,start] of [[A,a0,Math.hypot(left[0]-mid[0],left[1]-mid[1])],
+   [B,b0,Math.hypot(right[0]-mid[0],right[1]-mid[1])]]){
+   const f=fn(start,depth),edge=fn(start,0),b=fn(width,0)
+   strips(q,f,b,edge)
+   strips(q,b,mid,mid)
+   seg(edge,f,true)
+   const part=(width+start)/2
+   seg(q,fn(part,depth),false,true)
+   seg(fn(part,depth),f,false,fn===A)
+ }
+ const n=tiles?6:3
+ const arc=t=>q(q(a0,m,t),q(m,b0,t),t)
+ for(let j=0;j<n;j++){
+   const l=arc(j/n),r=arc((j+1)/n)
+   seg(l,r,false,true)
+   strips(l,r,mid,mid)
+ }
+}
+
+// Small pots behind a rooftop railing. Only a planter and two crossed
+// sprays at close range. At distance leave the parapet outline alone.
+export function planters({point,at,height},{quad,panel},pots){
+ for(const [t,d,w,y=height]of pots){
+   const x=at(t)
+   panel('#a7654a',x,y,-d,w,.27)
+   for(let j=0;j<2;j++){
+     const tint=j?'#5c7935':'#436636'
+     const v=(l,b)=>point(x+w*(j?l:.4*l),y+b,-d+(j?.19:.05)*l)
+     quad(tint,v(-.387,.24),v(.436,.222),v(.654,.724),v(-.616,.594))
+     quad(tint,v(-.184,.441),v(.27,.373),v(.129,.691),v(-.042,1.087))
+   }
+ }
+}

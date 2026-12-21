@@ -175,3 +175,16 @@ test('Sequiota · los cajones cambian de color al girar y la tribuna respeta El 
  const portalsHere=portals(map).filter(o=>[22799,19651,19656].includes(o.id))
  assert.equal(portalsHere.length,9)
 })
+test('Querol · un único mirador curvo, dos frentes de pesca y un paso continuo al zaguán',()=>{
+ const b=block(19644)
+ assert.ok(b.elevations[5].cornerRibbon)
+ assert.ok(b.elevations[6].groundOnly&&!b.elevations[6].cornerRibbon)
+ assert.equal(b.fronts[1].stores[0].id,'orbe')
+ assert.equal(b.fronts[5].stores[0].id,'pescalamarsala')
+ assert.equal(b.fronts[6].stores[0].panel,'cebo-side')
+ assert.equal(block(19642).levels,1)
+ const p=portals(map).find(q=>q.id===19644&&q.kind==='portal')
+ assert.ok(s.safe(p.point(p.u,.397),.337))
+ around([[-860.5,92],[-863.99,90.34],[-865.43,91.68],[-865,95.3],[-865.551,100.16],
+   [-865.72,106.31],[-866.1,112],[-866.48,118.3]])
+})

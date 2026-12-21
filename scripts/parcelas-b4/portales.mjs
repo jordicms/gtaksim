@@ -8,6 +8,8 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19644,2,'portal/41cm'],
+ [19642,0,'puerta/41cn'],
  [19656,4,'puerta/41ch'],
  [19656,5,'portal/41cf persiana/41cf'],
  [19639,0,'persiana/41ce puerta/41ce persiana/41ce portal/41ce persiana/41cg puerta/41cg portón/41cg'],
@@ -27,6 +29,7 @@ const surveys=[
 // doors. Report those thresholds to viario without painting a second leaf.
 // The graphics only imply a recess, so the survey reports the solid plane.
 const illustrated=[
+ [19644,5,'pescalamarsala',[[187,483,'persiana','41cl']]],
  [22799,0,'querol-blind',[[36,472,'persiana','41cp']]],
  [22799,0,'kilkenny-centro-de-ingles',[[42,154,'portal','41cp']]],
  [22799,0,'querol-garage',[[20,456,'cochera','41cp']]],
