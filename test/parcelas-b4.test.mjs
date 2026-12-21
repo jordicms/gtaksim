@@ -694,3 +694,13 @@ test('Romerets · hasta la cancela con un paso de 2,75 metros',()=>{
  around([[1.122,.543],[1.274,.827],[2.685,.949],[4.154,2.104],[6.413,4.889]].map(([u,d])=>white.point(u,d)))
  for(const z of [1.052,7.043,15.944])assert.ok(!s.safe(front.point(z,.412),.106))
 })
+
+test('Romerets · alero de dos cuerpos sobre el vuelo de esquina',()=>{
+ const house=block(19568),corner=block(19569),shed=block(19565)
+ assert.ok(corner.overhang&&corner.levels===1)
+ assert.equal(house.levels,2)
+ assert.ok(Math.abs(corner.base+corner.h-house.base-house.h)<.001)
+ assert.ok(corner.elevations[1].hip&&house.elevations[5].hip)
+ assert.equal(shed.elevations[7].ground.length,2)
+ assert.ok(s.safe([-716.01,157.41],.333))
+})

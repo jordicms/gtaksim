@@ -37,9 +37,18 @@ function pine({at,grade,face},u,d,h,w){
  }
 }
 
-function fan({at,grade,face},u,d,h,w){
+function fan({at,grade,face},u,d,h,w,skirt){
  const base=grade(u,d),y=base+h
  trunk(face,at(u,base-.256,d),at(u,y+.098,d),.202*w,.239*w,7)
+ // The old palms over the stream retain the skirt of dry fronds.
+ // Six folding panels share the existing masked leaf sheet.
+ if(skirt)for(let j=0;j<6;j++){
+   const a=j*Math.PI/3
+   const pt=(i,r,z)=>at(u+r*Math.sin(i),y+z,d+r*Math.cos(i))
+   const b=a+Math.PI/3,colour=j%2?'#887151':'#ad8963'
+   face(colour,'hojas',pt(a,.957*w,-skirt),pt(b,.967*w,-skirt*.883),pt(b,.771*w,0),pt(a,.771*w,0))
+   face('#aac077','hojas',pt(a,.771*w,0),pt(b,.771*w,0),pt(b,.159*w,.384*w),pt(a,.159*w,.384*w))
+ }
  for(let j=0;j<17;j++){
    const a=j*2.399,k=j/17,s=Math.sin(a),c=Math.cos(a),r=(3.45-2.37*k**3)*w
    const pt=(t,v)=>{
@@ -54,5 +63,5 @@ function fan({at,grade,face},u,d,h,w){
 }
 export function woodland(row,painter){
  for(const [u,d,h,w]of row.parasols||[])pine(painter,u,d,h,w)
- for(const [u,d,h,w=1]of row.fans||[])fan(painter,u,d,h,w)
+ for(const [u,d,h,w=1,skirt]of row.fans||[])fan(painter,u,d,h,w,skirt)
 }

@@ -7,8 +7,8 @@ const turn=[-715.6,137.6],yellow=[-725.7,165.6]
 const corner=[-698.064,152.448],farSide=[-694.96,154.653]
 const nose=[-694.875,155.99],rear=[-696.84,179],bend7=[-697.96,155.2],olive=[-699.946,180.9]
 const screenEnd=[-722.55,146.47]
-const bush=(a,b)=>screen([[0,Math.hypot(a[0]-b[0],a[1]-b[1])]],2.719,.938,.261,.557,'#a6bd79')
-const green={wall:[.777,.263,stone,'viejo']}
+const bush=(a,b)=>screen([[0,Math.hypot(a[0]-b[0],a[1]-b[1])]],2.719,.938,.261,.172,'#92a963')
+const green={wall:[.717,.263,stone,'viejo']}
 const bay=leaf(3.691,3.257,1.933,chalk,'lisa',{single:true,handle:false,pad:[2.293,'#bcaa8f']})
 const door=leaf(1.122,1.098,1.977,chalk,'lisa',{canopy:['#b56548',1.617,2.214,.829],pad:[.672,'#c7ab90']})
 const gate=leaf(1.902,3.228,1.469,'#4e3933','simple',{apron:[.313,'#513a35'],handle:false,
@@ -19,10 +19,10 @@ const gate=leaf(1.902,3.228,1.469,'#4e3933','simple',{apron:[.313,'#513a35'],han
 // No second fence in the entrance to the white house beside the bend.
 export const olivar=[
  ...bend('romerets-pool',5486,'42cc',[turn,[-719.6,139.1],[-721,141.1],screenEnd],
-   {wall:[1.448,.263,sand],top:[.708,'perforada','#e9d8b8',1.444],noRim:true}),
+   {wall:[1.037,.263,sand]}).map(r=>({...r,...bush(r.a,r.b)})),
  {id:'romerets-recorte',plot:5486,source:'42bt',a:screenEnd,b:[-725.24,162.734],...green,
-   ...bush(screenEnd,[-725.24,162.734]),fans:[[4.386,5.308,8.792,1.099]],
-   trees:[[1.795,2.977,4.608,'orchard',.8],[11.643,3.521,4.829,'orchard',.883]],
+   ...bush(screenEnd,[-725.24,162.734]),shoots:[[.23,2.706,.625,.36],[7.09,12.433,.692,.389]],fans:[[-5.048,1.963,8.312,1.031,2.067],[.727,8.807,5.017,.819,1.216]],
+   trees:[[1.795,2.977,3.911,'orchard',.668],[11.643,3.521,4.829,'orchard',.883],[14.666,5.421,6.391,'copa',1.161]],
    reserve:[turn,screenEnd,yellow,[-720.7,169.5],olive,corner]},
  {id:'romerets-testero',plot:5486,source:'42bu',a:[-725.24,162.734],b:yellow,
    wall:[1.884,.194,sand],top:[.658,'perforada','#dcaf78',1.46],noRim:true},
