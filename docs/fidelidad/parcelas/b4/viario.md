@@ -30,3 +30,14 @@ Referencia de arquitectura y de vehículos en esta rama, desde `e798151`. Los aj
 En Colón, BU 19668, revisar juntos los huecos en X −851,790, −846,602, −842,942 y −839,271. Las cuatro luces quedan reducidas a 1,735, 1,598, 0,492 y 1,076 m en la proyección sobre aparcados. Los anchos de cada hoja y sus cotas figuran en las filas 41au–aw de [portales](portales.csv).
 
 En Las Olas la franja entre el coche situado en −892,402 / 155,688 y la segunda persiana permite llegar a pie desde el portal siguiendo la fachada. Se ha probado la ida y vuelta a 0,54 m de la pared con radio de 0,334 m. Mantener el paso. La identificación como persiana no implica que se use para vehículos.
+
+## B4.2 y giro con B4.3 · Tramuntana
+
+La calle 24003378 tiene en esta base un resalto de 0,111 m delante de los dos primeros portones. El detalle de las cuatro jambas, la acera y la cota del bordillo está en [umbrales](umbrales.csv). Cada luz es una estimación a partir del ancho de la parcela y las vistas de noviembre de 2024. Las cotas son las del terreno del juego.
+
+| Puerta | X / Z de boca | Y | Luz | Observación para viario |
+| --- | --- | --- | --- | --- |
+| 10 · 42au | −547,133 / 15,137 | 7,818 | 2,918 | Portón verde, libre en alineación. La bajada empieza 0,685 m dentro. Ver [rampas](rampas.csv). |
+| 10 · 42au | −547,050 / 17,665 | 7,781 | 0,933 | Paso elevado un peldaño dentro del límite. |
+| 12 · 42ad | −546,535 / 33,451 | 7,547 | 2,860 | Entrada de coches a nivel. Mantener el tramo recto. |
+| 12 · 42ad | −546,444 / 36,140 | 7,510 | 0,951 | Puerta peatonal con umbral de piedra. |

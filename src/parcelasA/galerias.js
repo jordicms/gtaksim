@@ -36,7 +36,8 @@ export function portico({quad},block,i,f,tiles){
      const length=dist(p,q),dx=(q[0]-p[0])/length,dz=(q[1]-p[1])/length
      const point=(t,h,d=0)=>[p[0]+t*dx*length+dz*d,h,p[1]+t*dz*length-dx*d]
      const drop=colonnade.rise??Math.min(1.194,length*.394)
-     const m=tiles?16:8
+     // A straight lintel needs only one panel in either level of detail.
+     const m=drop===0?1:tiles?16:8
      const arc=(j,d,k=0)=>{
        const a=j*Math.PI/m
        return point(.5-.5*Math.cos(a),z-drop*(1-Math.sin(a))+k,d)

@@ -191,6 +191,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.porticoSide&&!f.aboveCorner)return
  if(f.colonnade){
    portico(paint,block,i,f,tiles)
+   if(f.hip)roofline(paint,a,f,tiles)
    if(f.ledge)slab(trim,0,height-.051,length+.433,.152,.236,-.138)
    return
  }

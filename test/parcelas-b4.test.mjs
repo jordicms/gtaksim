@@ -491,3 +491,22 @@ test('Tramuntana · solo una valla en el empalme, cuatro recortes y una bajada d
    assert.ok(!s.safe(t.point(c.u,c.recess),1.08))
  }
 })
+
+test('Tramuntana · del jardín a los porches del 8 y el 12 por sus escaleras',()=>{
+ for(const id of [21187,21195]){
+   const b=block(id),r=lots.landings.find(t=>t.origin===b.p[id===21187?1:7]||
+     t.origin?.join()===b.p[id===21187?1:7].join())
+   assert.ok(r)
+   const x=(r.l+r.r)/2,pts=[-4,-1,-.5,.117,1.455].map(v=>r.point(x,v))
+   assert.ok(lineSafe(s,pts[0],pts.at(-1),.334))
+   around(pts)
+   assert.ok(r.elevation(...pts[3])>r.elevation(...pts[2]))
+   assert.ok(!s.safe(r.point(.119,.092),.069))
+ }
+ assert.ok(block(21191).elevations[0].colonnade)
+ assert.ok(!s.safe([-563.15,26.67],.133))
+ assert.ok(s.safe([-563.78,24.37],.338))
+ for(const group of [[21187,21188],[21189,21190,21191,21192],[21193,21194,21195,21196]]){
+   assert.equal(new Set(group.map(id=>block(id).base)).size,1)
+ }
+})
