@@ -1,6 +1,6 @@
 # B3 · Encuentros entre fincas y viario
 
-[Volver a la guía](README.md) · [Umbrales privados](umbrales-b3.csv) · [Rampas privadas](rampas-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
+[Volver a la guía](README.md) · [Umbrales privados](umbrales-b3.csv) · [Rampas privadas](rampas-b3.csv) · [Anchuras junto al cierre](franjas-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
 
 **Para el agente de viario.** Se mantienen las coordenadas de las 18 secciones, los siete pasos, las 29 plazas y las 30 referencias de entrada con sus diez rebajes en B3. Se compararon con `5d29e3a` también los 42 tramos, 29 pasos, 173 plazas y 25 referencias de A, los 1 854 vehículos estacionados del mapa y 544 obstáculos asociados al viario. No se ha movido ninguno. Los ajustes descritos afectan al lado privado.
 
@@ -90,6 +90,27 @@ Se ha usado la línea interior del pavimento que ya estaba en el juego. Donde un
 
 **Clot, vía 71810138.** La [descripción de los dos lados de viario](../../viario-b3/README.md) invierte este y oeste respecto a la [sección del juego](../../../../src/viario/b3/secciones.js). Para identificar la acera, a 51 m desde el comienzo del eje (X −811,0 / Z −246,2) el lado +1 va de 1,60 a 6,60 m del eje. Su centro está en −806,9 / −246,5, hacia [la parra](comparar.html#31-parra). Es el costado de mayor X. El lado −1 termina en el borde de calzada, a 1,60 m hacia el [aparcamiento del mercado](comparar.html#31-coches). No hay dos aceras en esta sección. Se conserva la geometría y queda anotada la diferencia de orientación del texto.
 
+### Dónde termina la acera junto a cada finca
+
+En [franjas-b3.csv](franjas-b3.csv) se localiza el máximo de cada paño que corta la franja teórica del pavimento. El [barrido](../../../../scripts/parcelas-a/franjas-b3.mjs) recorre ambas manos cada 5 cm, fuera de las bocacalles. En cada sección toma el primer sólido de las fincas de B3 o de sus medianeras, desde el bordillo hacia el interior. Se guardan 25 máximos, seis inferiores a 5 cm. En un chaflán pueden figurar dos paños contiguos. El pavimento puede prolongarse bajo el murete sin impedir el paso por el centro.
+
+| Vía y lado | Paño de control en X / Z | Ancho de la franja | Del bordillo al cierre | Diferencia |
+|---|---|---:|---:|---:|
+| Asín 23972443, −1 | Patio de Doloretes −720,445 / −270,809 | 4,50 m | 3,406 m | 1,094 m |
+| Asín 23972443, +1 | Campo del Clot −796,800 / −264,900 | 1,50 m | 1,119 m | 0,381 m |
+| Asín 23972443, +1 | Chalé de esquina −690,598 / −259,000 | 1,50 m | 1,388 m | 0,112 m |
+| Borriana 317109207, +1 | Malla ante el solar −723,342 / −302,703 | 1,45 m | 1,131 m | 0,319 m |
+| Tirant 24002847, +1 | Giro de Martí −688,400 / −201,304 | 1,18 m | 1,016 m | 0,164 m |
+| Oceania 24003243, +1 | Palmeras −522,562 / −359,702 | 2,48 m | 2,240 m | 0,240 m |
+| Jaume I 467794289, −1 | Jardín de CP 6224 −456,700 / −225,903 | 2,19 m | 1,476 m | 0,714 m |
+| Jaume I 467794289, −1 | Paño de CP 6253 −456,700 / −265,099 | 2,19 m | 1,441 m | 0,749 m |
+
+**Primero conviene contrastar dos encuentros.** En Asín el cambio del ancho del paseo se produce en s = 92 m, aproximadamente 1,2 m después de la esquina de la escuela. Confirmar la posición del quiebro del pavimento frente a [Doloretes](comparar.html#32-esc). En Jaume I las parcelas 6203, 6223, 6224 y 6253 conservan las esquinas de Catastro y las entradas que se ven en 33x–33af. El desplazamiento llega a 75 cm en el lado de poniente. Hay que comprobar el borde real junto al aparcamiento antes de mover el murete, el seto o un portón. Los [tres portones comprometidos por vehículos](b33.md#tres-aparcamientos-que-revisar-con-viario) se midieron aparte.
+
+El CSV da la progresiva en metros desde el primer punto del tramo, el lado según su sentido, la distancia desde el bordillo hasta el primer cierre y la diferencia con el ancho de proyecto. Incluye la posición del contacto, la cota del suelo allí y la posición del borde interior teórico de la acera. Ignora los recortes menores de 1 mm y no descuenta coches ni mobiliario. La simulación peatonal sí los incluye.
+
+### Pruebas de paso
+
 **Comprobación de las aceras.** La sonda toma una muestra longitudinal cada 12,5 cm en los dos lados con acera, fuera de las bocas. Prueba el centro con el radio de colisión del jugador. Si está ocupado, busca paso dentro del mismo ancho. En las franjas de 60 cm solo ensaya la línea central. No certifica accesibilidad normativa. En 27 564 secciones hay 288 centros ocupados frente a 292 en la base. La diferencia se concentra en Martí, lado −1. En las dos versiones quedan 157 secciones sin alternativa dentro de la franja.
 
 En la prueba de viario con paso de 0,50 m, Martí recupera la muestra de s = 86,50 m en (−606,82 / −210,70). Los siete puntos restantes están en el lado +1 de Pérez Bayer, a 8,5 m, entre 16 y 16,5 m, entre 22,5 y 23 m y entre 30,5 y 31 m desde el inicio. Coinciden con cuatro piezas del mobiliario del paseo, identificadas por `bayer`. En esas siete secciones se puede pasar con el centro del personaje a 0,33–0,91 m del bordillo. Son distintas de las cuatro estrecheces de la acera de enfrente.
@@ -125,6 +146,7 @@ node scripts/parcelas-a/enlaces-b3.mjs
 node scripts/parcelas-a/enlaces-b3.mjs --viario
 node scripts/parcelas-a/enlaces-b3.mjs --rampas
 node scripts/parcelas-a/aceras-b3.mjs
+node scripts/parcelas-a/franjas-b3.mjs
 node scripts/fidelidad/recorridos.mjs b3 --pie --huecos
 ```
 
