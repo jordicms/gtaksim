@@ -31,6 +31,7 @@ En Colón, BU 19668, revisar juntos los huecos en X −851,790, −846,602, −8
 
 En Las Olas la franja entre el coche situado en −892,402 / 155,688 y la segunda persiana permite llegar a pie desde el portal siguiendo la fachada. Se ha probado la ida y vuelta a 0,54 m de la pared con radio de 0,334 m. Mantener el paso. La identificación como persiana no implica que se use para vehículos.
 
+<a id="b42"></a>
 ## B4.2 y giro con B4.3 · Tramuntana
 
 La calle 24003378 tiene en esta base un resalto de 0,111 m delante de los dos primeros portones. El detalle de las cuatro jambas, la acera y la cota del bordillo está en [umbrales](umbrales.csv). Cada luz es una estimación a partir del ancho de la parcela y las vistas de noviembre de 2024. Las cotas son las del terreno del juego.
@@ -76,6 +77,7 @@ La vía 515062910 figura como peatonal en la base. En 42bl y 42bn hay una plataf
 
 La franja del juego entre el pavimento y las hojas aún muestra terreno sin acabar. Comprobar especialmente el fondo de giro y la transición con la pasarela. Las hojas se comprueban desde el paseo con radio de peatón y de vehículo, sin forzar la circulación por una vía marcada como peatonal.
 
+<a id="romerets-paso"></a>
 ### Camí Romerets · encuentro de B4.2, B4.1 y B4.6
 
 El eje 52099246 es un paso peatonal de servicio en la base. Dejar libres los 2,75 m de anchura que lleva en el mapa hasta su extremo (−696,40 / 157,40). Ensayados 1,375 m a cada lado del eje hasta la junta con el olivar. La cancela diagonal queda más allá de ese extremo. No prolongar la acera, ni conectar a través de la pista. Los dos últimos accesos no tienen un rebaje público asociado.
@@ -88,3 +90,7 @@ El eje 52099246 es un paso peatonal de servicio en la base. Dejar libres los 2,7
 | 5695 · 42cd | −696,513 / 153,549 | 13,840 | 3,228 | Cancela visible al fondo desde el 7. Atribución, oblicuidad y posición estimadas. |
 
 Las vistas de abril de 2015 se sitúan en (−698,65 / 188,43), pero muestran como elementos por delante el garaje de CP 5694 y el portal del 7, ya al sur de ese punto. Mandan las esquinas de las parcelas y la ortofoto. Las aperturas se ajustan a los dos lados de la calzada existente dentro del margen de las fuentes. No utilizar el GPS de esa panorámica para replantear el camino. Falta foto a pie dentro del tramo estrecho para confirmar la relación entre las dos rejas negras. No se presupone que los vehículos puedan girar 90° entre setos.
+
+### Sequiota · pasarela por detrás del número 20
+
+La vía 169409389 tiene 2,00 m de ancho en la base. De (−580,500 / 131,500) a (−582,700 / 146,200) mide 14,86 m. Y de terreno 8,384 y 8,705 en los extremos, 8,591 en el centro. Son cotas del juego, no de la estructura real. En [el cruce](comparar.html#42-pasarela4) la trayectoria se lee como una franja al nivel del agua y se puede caminar fuera de ella. Faltan el canto y las protecciones laterales que se distinguen en 42cw. Comprobar la vegetación del cauce y la llegada perpendicular al paño de ladrillo. Cámara al lado del eje en −579,760 / 143,880, Y de suelo 8,588. No se toca el cauce ni se prolonga la valla de la vivienda sobre el paso.
