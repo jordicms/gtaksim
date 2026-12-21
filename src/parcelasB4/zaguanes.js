@@ -46,7 +46,11 @@ export function entryWall(paint,a,f,low,top,opening,far){
    for(const u of [l,r])quad(c,point(u,low,0),point(u,low,-d),point(u,k,-d),point(u,k,0))
    quad(c,point(l,k,-d),point(r,k,-d),point(r,k,0),point(l,k,0))
    panel('#58493e',x,low,-d,w,y-low)
-   panel(colour,x,y,-d,w,h,name==='seccional'?null:name)
+   if(name==='cuatro'){
+     panel(colour,x,y,-d,w,h)
+     if(!far)for(let j=1;j<=3;j++)panel('#706f6b',l+w*j/4,y,.012-d,.026,h)
+   }
+   else panel(colour,x,y,-d,w,h,name==='seccional'?null:name)
    if(far)continue
    if(name==='seccional')for(let j=1;j<5;j++)panel('#a29d91',x,y+h*j/5,.008-d,w,.012)
    if(metal)repeat(metal,x,y,-d+.049,w,h,'barras',1.112)

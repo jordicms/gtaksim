@@ -8,7 +8,8 @@ import {portals} from '../scripts/parcelas-b4/portales.mjs'
 import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {matches} from '../src/parcelasA/alzados.js'
 import {alzadosB4} from '../src/parcelasB4/alzados.js'
-import {recipe,details,STRIDE} from '../src/blocks.js'
+import {Color} from 'three'
+import {recipe,details,STRIDE,skyline,shell} from '../src/blocks.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {keepLine} from '../src/parcelasA/parcelas.js'
 import {limitesB4,cortesB4} from '../src/parcelasB4/cierres.js'
@@ -412,4 +413,20 @@ test('Segarra · las cuatro parejas de vuelos terminan a la misma cota y liberan
    around([point(u,-1.69),point(u,depth-.467)])
    assert.ok(!s.safe(point(u,depth+.167),.121))
  }
+})
+test('Querol · las tres casas de familia mantienen sus revocos y la celosía no cierra el portón del 38',()=>{
+ for(const [id,tone]of [[19588,'#edbda7'],[19585,'#fff9ef'],[19582,'#dfb86e']]){
+   const b=block(id),job={group:[b],seed:517}
+   assert.equal(b.elevations[0].tone,tone)
+   const pigment=new Color(tone).toArray()
+   for(const {tops}of [shell(job),skyline(job)]){
+     assert.ok(tops.color.some((c,j,m)=>!(j%3)&&pigment.every((k,n)=>Math.abs(k-m[j+n])<.0001)),id)
+     assert.equal(b.levels,2)
+     assert.ok(tops.position.some((y,j)=>j%3===1&&Math.abs(y-(b.base+b.h))<.021),id)
+   }
+ }
+ const f=block(19718).elevations[2]
+ assert.equal(f.overlays.filter(a=>a[5]==='rombos').length,10)
+ assert.equal(f.ground[f.recesses[1][0]][2],'cuatro')
+ assert.equal(block(19718).levels,1)
 })

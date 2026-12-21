@@ -8,6 +8,7 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19718,2,'puerta/41ik cochera/41ig'],
  [19706,18,'persiana/41hu'],
  [19706,19,'persiana/41hu'],
  [19706,21,'persiana/41hv persiana/41hv'],
