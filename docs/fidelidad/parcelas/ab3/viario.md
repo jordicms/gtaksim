@@ -1,6 +1,6 @@
 # B3 · Encuentros entre fincas y viario
 
-[Volver a la guía](README.md) · [Umbrales privados](umbrales-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
+[Volver a la guía](README.md) · [Umbrales privados](umbrales-b3.csv) · [Rampas privadas](rampas-b3.csv) · [Inventario público de partida](viario-b3.csv) · [Comprobaciones](#reproducción)
 
 **Para el agente de viario.** Se mantienen las coordenadas de las 18 secciones, los siete pasos, las 29 plazas y las 30 referencias de entrada con sus diez rebajes en B3. Se compararon con `5d29e3a` también los 42 tramos, 29 pasos, 173 plazas y 25 referencias de A, los 1 854 vehículos estacionados del mapa y 544 obstáculos asociados al viario. No se ha movido ninguno. Los ajustes descritos afectan al lado privado.
 
@@ -90,16 +90,25 @@ Los 157 puntos se concentran en cuatro intervalos preexistentes del lado −1 de
 
 En las 26 rutas de coches, el único roce contado aparte fue el del GT con un peatón en Escoin. Figura también en [la prueba del viario integrado](../../viario-b3/README.md). La prueba de tráfico registró esperas de 81,70 s cerca de (−645,94 / −293,68) en Lleida y 81,25 s cerca de (−700,47 / −256,48) en Tirant. No se han alterado las trayectorias públicas.
 
+## Desniveles en el límite de propiedad
+
+Las cotas Y son alturas locales del modelo, en metros. Las bocas van de 1,601 a 16,526 m. El mayor desnivel entre jambas se da en el cierre de sombra de Tirant, CP 6246, vista 32aw. La boca mide 5,715 m y se centra en X −729,488 y Z −260,926. De izquierda a derecha desde la calle, el terreno pasa de 12,360 a 12,579 m. En la de las palmeras de Borriana, CP 6231, el cambio es de 0,128 m en 3,860 m de ancho. Para cualquier ajuste del encuentro conviene comprobar los extremos, además del punto medio.
+
+Las 15 bajadas a garaje comienzan entre 0,402 y 0,584 m dentro de la finca. Las puertas interiores quedan a 6,242–13,212 m del frente. La diferencia de cota del pavimento entre el arranque y el pie de la pendiente va de 1,629 a 2,187 m. Son accesos privados con cierre. El viario no se ha recortado para alojar estas rampas.
+
 ## Reproducción
 
-Desde la raíz del worktree, la sonda de puertas solo lee los datos. La primera salida contiene los 209 umbrales de la intervención, incluida la entrada sin hoja de Las Vegas. La segunda recoge las 30 referencias del viario, entre ellas la curva de la Estació que continuaba desde A. Los números de BU y CP son índices en este mapa.
+Desde la raíz del worktree, la sonda de puertas solo lee los datos. La primera salida contiene los 209 umbrales de la intervención, incluida la entrada sin hoja de Las Vegas. La segunda recoge las 30 referencias del viario, entre ellas la curva de la Estació que continuaba desde A. La tercera mide el pavimento de las rampas. Los números de BU y CP son índices en este mapa.
 
 ```sh
 node scripts/parcelas-a/enlaces-b3.mjs
 node scripts/parcelas-a/enlaces-b3.mjs --viario
+node scripts/parcelas-a/enlaces-b3.mjs --rampas
 node scripts/parcelas-a/aceras-b3.mjs
 node scripts/fidelidad/recorridos.mjs b3 --pie --huecos
 ```
 
 - En [umbrales-b3.csv](umbrales-b3.csv), `X_boca` y `Z_boca` son el centro del hueco sobre la cara exterior. `X_hoja` y `Z_hoja` incorporan el retranqueo y quedan vacíos en la boca abierta. `rampa` identifica una bajada a sótano. `via_proxima` busca un eje delante del hueco, entre 1 y 16 m sobre la normal. Sirve para localizar la finca y puede faltar en patios o laterales. `BU_asociada_al_tramo` pertenece al tramo entero. `solape` y `paso_recto` solo se rellenan si un vehículo estacionado interfiere en la proyección.
-- En [viario-b3.csv](viario-b3.csv), `rebaje` reproduce la decisión de [curbs.js](../../../../src/viario/curbs.js). Se usa el ancho heredado de al menos 2,40 m fuera de una boca. Para las pruebas de finca se eligieron 101 huecos de más de 2,65 m. Entre ambos valores quedan el de CP 1292 en Las Vegas (2,433 m) y la doble hoja del campo de CP 6248 en Tirant (2,467 m). Las fotos de Tirant no permiten deducir un vado.
+- En la misma tabla, `Y_boca` y `Y_suelo_hoja` miden el terreno en el centro y bajo la hoja. Las ternas X, Z, Y de izquierda y derecha corresponden a los extremos del hueco visto desde fuera sobre la cara exterior.
+- En [rampas-b3.csv](rampas-b3.csv), `inicio` y `fondo` miden profundidad perpendicular al lindero. X y Z incluyen el desplazamiento lateral de las rampas oblicuas. Y se toma sobre la superficie de la primera y la última pieza del pavimento. El desnivel es positivo en sentido de bajada.
+- En [viario-b3.csv](viario-b3.csv), `rebaje` reproduce la decisión de [curbs.js](../../../../src/viario/curbs.js). Se usa el ancho heredado de al menos 2,40 m fuera de una boca. Para las pruebas de finca se eligieron 101 huecos de más de 2,65 m. Entre ambos valores quedan el de CP 1292 en Las Vegas (2,433 m) y la doble hoja del campo de CP 6248 en Tirant (2,467 m). Las fotos de Tirant no permiten deducir un vado. Las dos columnas Y de este inventario miden el suelo bajo la puerta y el bordillo. El resalto del bordillo se calcula aparte.
