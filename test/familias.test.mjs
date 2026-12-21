@@ -232,6 +232,8 @@ test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfile
 })
 
 
+const unpainted=b=>recipe([b],0,0,height,()=>0,new Map([[b,fronts.get(b)]]))
+
 // A measured domestic elevation replaces all inferred openings on this
 // house. Check the actual shell first, then exercise the family's original
 // module separately. Neither layer may mask a missing face in the other.
@@ -253,7 +255,7 @@ function familyModules(b,block){
  const job={group:[block],seed:517}
  assert.ok(!shell(job).town?.position.length)
  assert.ok(skyline(job).tops.position.length)
- const prototype=recipe([b],0,0,height,()=>0,new Map([[b,raw]])).group[0]
+ const prototype=unpainted(b).group[0]
  return prototype.fronts
 }
 
@@ -342,7 +344,10 @@ test('Un nuevo vuelo catastral invalida también las coincidencias que pasaban p
 test('La primera fila mantiene el color y el mismo número de plantas cerca y lejos',()=>{
  for(const [, , ,bays,run] of checked){
    for(const [i,j] of run){
-     const b=buildings[i],spec=measured(b),outer=skyline(spec).tops,near=shell(spec)
+     const b=buildings[i],drawn=measured(b)
+     const painted=fronts.elevations.get(b)?.[0]?.domestic
+     if(painted)familyModules(b,drawn.group[0])
+     const spec=painted?unpainted(b):drawn,outer=skyline(spec).tops,near=shell(spec)
      assert.ok(near.town)
      assert.equal(outer.position.length,skyline(recipe([b],0,0,height,()=>0)).tops.position.length)
      const uv=outer.uv.slice(j*12,j*12+12)
