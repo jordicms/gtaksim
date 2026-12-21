@@ -8,6 +8,12 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19706,18,'persiana/41hu'],
+ [19706,19,'persiana/41hu'],
+ [19706,21,'persiana/41hv persiana/41hv'],
+ [19706,22,'persiana/41hx'],
+ [19706,24,'puerta/41hx portal/41hx'],
+ [19706,26,'cochera/41hy'],
  [19850,20,'puerta/41hj'],
  [19850,21,'persiana/41hg'],
  [19830,8,'persiana/41gz puerta/41gz'],
@@ -67,6 +73,10 @@ const surveys=[
 // doors. Report those thresholds to viario without painting a second leaf.
 // The graphics only imply a recess, so the survey reports the solid plane.
 const illustrated=[
+ [19706,15,'segarra-six',[[140,372,'portal','41ie']]],
+ [19706,15,'segarra-eight',[[140,372,'portal','F5521']]],
+ [19706,15,'segarra-gates',[[18,242,'persiana','F5521'],[268,492,'persiana','F5521']]],
+ [19706,15,'segarra-corner',[[55,323,'persiana','41if']]],
  [19850,22,'portal15',[[13,198,'persiana','F5561'],[222,331,'portal','41ho']]],
  [19843,1,'asesoria-garcia-julve',[[28,213,'acceso','41hn'],[368,495,'portal','41hn']]],
  [19856,2,'fuit-lounge',[[54,172,'portón','41hh'],[266,304,'puerta','41hk'],[362,450,'persiana','41hk']]],

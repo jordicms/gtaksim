@@ -397,3 +397,19 @@ test('Querol · no queda una ranura entre la esquina y los bajos bajo el vuelo',
    assert.deepEqual(b.p[index+1],p[end])
  }
 })
+test('Segarra · las cuatro parejas de vuelos terminan a la misma cota y liberan el zaguán',()=>{
+ const b=block(19706),top=b.base+b.h
+ for(const id of [19699,19700,19701,19702,19703,19704,19705,19707]){
+   const q=block(id)
+   assert.ok(q.overhang&&q.levels===4,id)
+   assert.ok(Math.abs(q.base+q.h-top)<.033,id+' '+(q.base+q.h-top))
+ }
+ assert.equal(b.fronts[15].stores.length,7)
+ assert.equal(b.elevations[17].bays[0][2].patches.length,4)
+ const p=portals(map).filter(a=>a.id===19706&&a.index===24)
+ assert.equal(p.length,2)
+ for(const {point,u,depth}of p){
+   around([point(u,-1.69),point(u,depth-.467)])
+   assert.ok(!s.safe(point(u,depth+.167),.121))
+ }
+})

@@ -19,8 +19,12 @@ export function privateGround(map){
  const buildings=map.buildings
  const replacements=new Map(),arcades=new Map()
  const joined=validCorte(buildings),rings=new Set()
- for(const [id,i,stamp,,f] of surveyedFaces){
+ for(const [id,edge,stamp,,f] of surveyedFaces){
    const b=buildings[id],slots=f.recesses?vestibules(f):f.loggias?.filter(t=>t.from===0&&t.walkIn)
+   // Shop panels are fitted after joining short edges on the opposite
+   // street. A recess in the original ring still needs its two exact
+   // endpoints and height to match, even when its index has changed.
+   const i=f.solidEdge&&b?.p.length===f.solidEdge[0]?f.solidEdge[1]:edge
    if(!matches(b,i,stamp,f))continue
    if(f.retailBase){
      arcades.set(id,[f.retailBase.ring])
