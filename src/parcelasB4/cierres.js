@@ -1,3 +1,4 @@
+import {bajaQuerol} from './cocherasQuerol.js'
 import {solarQuerol} from './solarQuerol.js'
 import {jardinesBulevard} from './bulevard.js'
 import {campoPuerta} from './campo.js'
@@ -8,7 +9,8 @@ import {villaAzul} from './villaAzul.js'
 export const limitesB4=[
  ...tapiaElies,villaAzul,...romerets,...campoPuerta,
  ...jardinesBulevard,
- ...solarQuerol
+ ...solarQuerol,
+ ...bajaQuerol
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.

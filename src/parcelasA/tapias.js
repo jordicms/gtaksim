@@ -1,3 +1,4 @@
+import {corrugatedRoof} from '../parcelasB4/cocherasQuerol.js'
 import {woodland} from '../parcelasB4/arboles.js'
 import {creepers} from '../parcelasB4/enredadera.js'
 import {azotea} from '../parcelasB4/villaAzul.js'
@@ -69,6 +70,7 @@ export function boundary(row,kit){
  const painter={at,grade,face,block,solid,plane}
  if(row.parasols||row.fans)woodland(row,painter)
  if(row.shoots)creepers(row,painter)
+ if(row.sheetBack)corrugatedRoof(row,painter)
  if(row.blueVilla)azotea(row,painter)
  if(row.ballNet){
    const [pin,h,rise,count]=row.ballNet,foot=height(...pin)+h

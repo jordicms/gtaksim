@@ -1,3 +1,4 @@
+import {garageFootprint} from '../parcelasB4/cocherasQuerol.js'
 import {privateLanding} from './terrazaMar.js'
 import {parkingPlan} from './chapa.js'
 import {kerbs52} from './plataforma.js'
@@ -479,6 +480,7 @@ function layout(row,obstacles){
    const points=roof.points.map(([u,d])=>row.point(u,d))
    for(const p of parkingPlan(null,{...roof,points}).piers)obstacles.push({p,lot:row.id,part:'post'})
  }
+ if(row.sheetBack)obstacles.push({p:garageFootprint(row),lot:row.id,part:'garage'})
  for(const [l,r,d,v]of row.solids||[])solid(l,r,d,v,'panel')
 }
 export function lotPlan(map){

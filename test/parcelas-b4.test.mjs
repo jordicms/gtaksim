@@ -317,3 +317,13 @@ test('Peris 12 a 20 · las puertas 12, 14 y 18 siguen la alineación a ambos lad
  assert.equal(block(19604).elevations[4].cap[1],3)
  assert.equal(doors.filter(q=>q.id===19604).length,2)
 })
+test('Querol 24 y 36 · puerta y portón en el patio, nave con cubierta y fondo cerrado',()=>{
+ const front=row('querol-patio-24'),second=row('querol-36')
+ assert.deepEqual(front.a,block(19847).p[2])
+ assert.deepEqual(front.b,block(19845).p[7])
+ assert.equal(front.entries.length,2)
+ assert.equal(second.entries[0].w,3.041)
+ for(const r of [front,second])for(const e of r.entries)assert.ok(!s.safe(r.point(e.u,e.recess+.05),.067))
+ assert.equal(lots.obstacles.filter(t=>t.part==='garage'&&t.lot===second.id).length,1)
+ for(const d of [1.667,8.086,19.344])assert.ok(!s.safe(second.point(5.11,d),.079))
+})
