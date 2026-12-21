@@ -163,3 +163,15 @@ test('Peris 42 · sin brecha entre las fincas y con paso hasta la reja del zagu�
  around([[-817.45,149],[-817.59,141],portal.point(portal.u,-1.147),p,
    portal.point(portal.u,-1.147),[-818.13,131.4],[-818.7,126.31],[-819.08,119.123]])
 })
+test('Sequiota · los cajones cambian de color al girar y la tribuna respeta El Lavadero',()=>{
+ const b=block(19656),laundry=block(19651)
+ assert.deepEqual(b.elevations[4].bays.filter(([,d])=>d>.7).map(([,,f])=>f.tone),['#365497','#365497'])
+ assert.equal(b.elevations[5].bays[1][2].tone,'#c7c3bb')
+ assert.equal(laundry.elevations[1].bays[1][2].curved.panes,4)
+ assert.equal(laundry.fronts[1].stores[0].id,'el-lavadero')
+ const academy=block(22799)
+ assert.equal(academy.fronts[0].stores.length,3)
+ assert.ok(!academy.elevations)
+ const portalsHere=portals(map).filter(o=>[22799,19651,19656].includes(o.id))
+ assert.equal(portalsHere.length,9)
+})

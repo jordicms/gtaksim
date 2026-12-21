@@ -1,3 +1,4 @@
+import {sequiotaSur} from './sequiotaSur.js'
 import {arcosPeris} from './arcosPeris.js'
 import {hotelBulevard} from './bulevard.js'
 import {colonB4} from './colon.js'
@@ -9,5 +10,6 @@ import {eliesB4} from './elies.js'
 export const alzadosB4=[
  ...eliesB4,...campoB4,...colonB4,
  ...hotelBulevard,
- ...arcosPeris
+ ...arcosPeris,
+ ...sequiotaSur
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])

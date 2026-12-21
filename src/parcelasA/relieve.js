@@ -1,4 +1,4 @@
-import {stepped} from '../parcelasB4/miradores.js'
+import {stepped,bowed} from '../parcelasB4/miradores.js'
 import {entryWall} from '../parcelasB4/zaguanes.js'
 import {colonFace} from '../parcelasB4/frenteColon.js'
 import {twinGables,standFace} from '../parcelasB4/naves.js'
@@ -184,6 +184,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
+ if(f.curved)return bowed(paint,a,f,tiles,tile)
  if(f.bays)stepped(paint,a,f,(profile,local)=>elevationWall(walls,tiles,block,i,profile,local))
  const top=f.groundOnly||f.bays?level:height
  if(f.recesses)entryWall(paint,a,f,low,top,opening,far)

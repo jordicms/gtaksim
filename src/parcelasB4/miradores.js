@@ -23,3 +23,36 @@ export function stepped({quad},a,f,draw){
  }
  turn(at(1),0,last)
 }
+
+// Shallow bow window. Width is the straight chord, projection is the
+// sagitta, not a radius. The attic rail and the two sills follow the
+// very same arc. There is no flat backing behind the glazing.
+export function bowed(paint,a,f,tiles,clad){
+ const {at,point,level,levels,height}=a,{quad}=paint
+ const {rise,panes,sill=.471,frame='#e2d7bf',glass='#b5ceda',guard}=f.curved
+ const n=tiles?panes:Math.min(3,panes)
+ const p=(j,y,d=0)=>point(at(j/n),y,rise*(1-(j*2/n-1)**2)+d)
+ for(let j=0;j<n;j++){
+   const band=(l,r,c,pattern)=>{
+     const q=[p(j,l),p(j+1,l),p(j+1,r),p(j,r)]
+     if(tiles&&pattern)clad(tiles,pattern,...q,c)
+     else quad(c,...q)
+   }
+   for(let i=1;i<levels;i++){
+     const y=i*level,b=y+sill,h=y+level-.258
+     band(y,b,f.tone)
+     band(b,h,tiles?glass:'#748b91',tiles?'vidrio':null)
+     band(h,y+level,f.tone)
+     if(tiles){
+       const x=b+.35*(h-b)
+       quad(frame,p(j,x,.012),p(j+1,x,.012),p(j+1,x+.051,.012),p(j,x+.051,.012))
+       quad(frame,p(j,b,.012),p(j+.054,b,.012),p(j+.054,h,.012),p(j,h,.012))
+     }
+   }
+   for(const y of [level,height])quad(f.tone,p(j,y),p(j+1,y),point(at((j+1)/n),y,0),point(at(j/n),y,0))
+   if(guard){
+     if(tiles)band(height,height+guard,frame,'calado')
+     band(height+guard-.058,height+guard,frame)
+   }
+ }
+}

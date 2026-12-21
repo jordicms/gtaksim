@@ -8,6 +8,8 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19656,4,'puerta/41ch'],
+ [19656,5,'portal/41cf persiana/41cf'],
  [19639,0,'persiana/41ce puerta/41ce persiana/41ce portal/41ce persiana/41cg puerta/41cg portón/41cg'],
  [19660,6,'portal/41cg garaje/41cf'],
  [20469,5,'servicio/41m'],
@@ -20,6 +22,15 @@ const surveys=[
  [19668,23,'persiana/41bg'],
  [19668,24,'cochera/41at persiana/41at portal/41au persiana/41au cochera/41au portón/41av cochera/41av '+
    'portón/41aw persiana/41aw persiana/41aw portal/41ax persiana/41ax']
+]
+// Existing 512-unit retail drawings already include some non-commercial
+// doors. Report those thresholds to viario without painting a second leaf.
+// The graphics only imply a recess, so the survey reports the solid plane.
+const illustrated=[
+ [22799,0,'querol-blind',[[36,472,'persiana','41cp']]],
+ [22799,0,'kilkenny-centro-de-ingles',[[42,154,'portal','41cp']]],
+ [22799,0,'querol-garage',[[20,456,'cochera','41cp']]],
+ [19651,1,'el-lavadero',[[18,91,'portal','41ch'],[118,250,'persiana','41cj'],[342,474,'persiana','41cj']]]
 ]
 export function portals(map){
  const {buildings,fronts}=cityBlocks(map),out=[]
@@ -43,6 +54,21 @@ export function portals(map){
      out.push({id,index,kind,source,u,w,point,step:f.floors[i]+sill,depth})
    }
    assert.equal(refs.length,0,id+'/'+index)
+ }
+ for(const [id,index,panel,slots]of illustrated){
+   const b=recipe([buildings[id]],0,0,map.street.height,()=>40,fronts).group[0]
+   const {at,length,point:p}=axes(b,index)
+   const store=b.fronts[index].stores.find(r=>(r.panel??r.id)===panel)
+   assert.ok(store,panel)
+   const unit=(store.right-store.left)/512
+   const point=(u,d=0)=>{
+     const [x,,z]=p(u,0,-d)
+     return [x,z]
+   }
+   for(const [l,r,kind,source]of slots){
+     const u=at((store.left+(l+r)*unit*.5)/length),w=(r-l)*unit
+     out.push({id,index,kind,source,u,w,point,step:store.ground,depth:0})
+   }
  }
  return out
 }
