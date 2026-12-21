@@ -648,7 +648,8 @@ test('Paseo · desde el reverso de cada portón hasta el fondo de la zona cubier
  const passages=[
    ['paseo-e-3',0,[[.274,1.628],[.669,4.524],[.938,8.981],[1.274,13.871]]],
    ['paseo-f-2',1,[[0,1.566],[0,2.437],[.159,14.971]]],
-   ['paseo-g-1',1,[[.265,1.626],[.398,7.431],[.72,13.738]]]
+   ['paseo-g-1',1,[[.265,1.626],[.398,7.431],[.72,13.738]]],
+   ['paseo-antracita',1,[[.62,1.623],[1.573,7.771],[2.3,15.137],[2.596,19.22]]]
  ]
  for(const [id,index,turns] of passages){
    const r=row(id),e=r.entries[index],path=turns.map(([x,z])=>r.point(e.u+x,z))
@@ -666,4 +667,15 @@ test('Paseo · se ve la hoja de vidrio al girar hacia el retranqueo',()=>{
    assert.ok(!b.elevations[1].continuation&&b.elevations[2].continuation)
    assert.ok(b.elevations[3].continuation)
  }
+})
+
+test('Paseo · dos bastidores sin estor sobre los paños de la última casa',()=>{
+ const b=block(20433),f=b.elevations[6]
+ assert.equal(f.awningFrames.length,2)
+ const job={group:[b],seed:1}
+ assert.ok(skyline(job).tops.position.length<shell(job).tops.position.length)
+ assert.equal(details(job).length,0)
+ assert.equal(b.base,block(20432).base)
+ assert.equal(b.base,block(20434).base)
+ assert.equal(b.base,block(20435).base)
 })

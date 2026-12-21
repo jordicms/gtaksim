@@ -1,5 +1,5 @@
 import {rake} from '../parcelasB4/hastialesPaseo.js'
-import {flatPatio} from '../parcelasB4/marquesinas.js'
+import {flatPatio,steelFrames} from '../parcelasB4/marquesinas.js'
 import {tiledCorner} from '../parcelasB4/alero.js'
 import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
 import {stoneGable} from '../parcelasB4/hastial.js'
@@ -242,6 +242,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.glazedBay)glazedBay(paint,a,tiles,f.glazedBay)
  if(f.pediment)pediment(paint,a,f.pediment)
  if(f.shoulders)shoulders(paint,a,f.shoulders,tone,!far)
+ if(f.awningFrames)steelFrames(paint,a,f.awningFrames,!far)
  if(f.sunScreens)sunScreens(paint,a,f.sunScreens,far)
  if(f.courses){
    const [paint,v,w=.671,second=.248,lo=1,hi=levels]=f.courses

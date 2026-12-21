@@ -46,3 +46,28 @@ export function flatPatio({quad},{base,p},i,spec,tiles){
    else quad(c,l,r,u,v)
  }
 }
+
+// In F5705 sunlight and sky are visible through both frames. A flat
+// sheet would incorrectly darken the glass. Only the outside U remains
+// in the distant silhouette. Crosspieces share the existing wall batch.
+export function steelFrames({quad},{point,at},frames,near){
+ const iron='#46484b',bright='#63646a'
+ for(const [x,w,y,d,n] of frames){
+   const l=at(x)-w/2,r=l+w
+   const pt=(u,z,h=0)=>point(u,y+h,z)
+   const beam=(u,v)=>{
+     quad(iron,pt(u,d),pt(v,d),pt(v,d,.084),pt(u,d,.084))
+     quad(bright,pt(u,d),pt(v,d),pt(v,d-.079),pt(u,d-.079))
+   }
+   beam(l,r)
+   for(let j=0;j<=n;j++){
+     if(!near&&j&&j<n)continue
+     const a=l+(w-.066)*j/n
+     quad(iron,pt(a,.032),pt(a,d-.001),pt(a,d-.001,.088),pt(a,.032,.088))
+     if(near){
+       quad(bright,pt(a,.032),pt(a,d-.061),pt(a+.066,d-.061),pt(a+.066,.032))
+       quad(iron,pt(a+.066,.032),pt(a+.066,d-.073),pt(a+.066,d-.073,.085),pt(a+.066,.032,.085))
+     }
+   }
+ }
+}

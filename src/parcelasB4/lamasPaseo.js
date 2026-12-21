@@ -51,8 +51,9 @@ export const lamasPaseo=[
    [13.135,{wall:[1.915,.267,warm],
      entries:[leaf(.544,1.088,1.872,white,'lamasBlancas',{back:'#aba497',recess:.268,pad:[5.052,pad]})]}],
    [0,{wall:[2.194,.302,white],
-     entries:[shutter(1.971,3.348,white,.275,9.773)],
-     beds:[bed(pad,-1.147,3.871,.177,8.939)]}]]),
+     entries:[shutter(1.971,3.348,white,.275,1.379)],
+     beds:[[pad,[-1.147,.177],[3.871,.177],[4.836,15.577],[2.087,15.719],[1.579,9.099],
+       [1.207,5.048],[-1.147,4.545]]]}]]),
  // Where a garage sits on the party line it already IS the wall.
  common(5702,'42bb',[-609.3,157.3],[-611,166.1],1.683),
  common(5702,'42bb',[-612.3,172.8],[-613.7,180.3],1.78,warm,'-jardin'),
@@ -85,10 +86,10 @@ export const lamasPaseo=[
  {id:'paseo-antracita',plot:5705,source:'F5705',a:[-532.8,157.7],b:startG,
    ...screen(2.054,steel,.796,'nervios'),
    entries:[leaf(9.934,1.116,2.039,ink,'lisa',{pad:[7.572,pad],recess:.166}),
-     leaf(14.029,3.808,2.039,steel,'nervios',{single:true,handle:false,pad:[15.073,pad],recess:.129})],
+     leaf(14.029,3.808,2.039,steel,'nervios',{single:true,handle:false,pad:[1.487,pad],recess:.129})],
    reserve:[[-532.8,157.7],startG,[-549.4,182.6],[-533.3,183.4]],
    beds:[bed('#759049',.176,8.716,.217,14.53),bed(pad,8.931,11.673,.342,14.428),
-     [pad,[11.841,.243],[16.273,.229],[17.372,14.976],[14.928,14.976]]]},
+     [pad,[11.841,.243],[16.273,.229],[18.024,20.249],[15.418,20.629],[14.245,7.219],[12.23,1.389]]]},
  common(5705,'F5705',startG,[-549.3,174.3],1.986,white),
  common(5705,'F5705',[-549.2,179.9],[-549.4,182.6],1.966,white,'-jardin')
 ]
