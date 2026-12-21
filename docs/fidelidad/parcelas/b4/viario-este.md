@@ -23,3 +23,22 @@ Los cinco accesos se alcanzan a pie rodeando el coche.
 - **Paso de Z≈34.** Libre en sus dos extremos.
 - **Calle interior de la hilera.** Su portón de Jaume I queda en Z 50,45 a 54,20 y el de Gregal en X −393,00 a −389,90. Son accesos de coches en la calle real.
 - **Olimpia, entrada por Remolins.** Paso abierto de 3,8 m cerca de X −434 / Z 24,7.
+
+<a id="b44"></a>
+## B4.4 · Aparcados ante un acceso
+
+| Acceso | X / Z | Y | Luz | Coche | Libre |
+|---|---:|---:|---:|---:|---:|
+| Gregal 14 · portillo gris, CP 6187 | −307,030 / 90,534 | 2,975 | 0,701 | −309,365 / 90,748 | 0,602 |
+| Gregal 14 · portón gris, CP 6187 | −304,450 / 90,680 | 2,951 | 1,903 | −303,196 / 91,186 | 0 |
+| Gregal 12 · portón claro, CP 6186 | −300,474 / 90,914 | 2,915 | 2,755 | −303,196 / 91,186 | 1,742 |
+| Gregal 12 · portillo, CP 6186 | −296,626 / 91,136 | 2,880 | 0,651 | −297,027 / 91,624 | 0 |
+| Gregal 8 · portón de madera, CP 6185 | −274,550 / 92,604 | 2,679 | 2,005 | −272,351 / 93,376 | 0,924 |
+
+El portón claro del 12 se alcanza a pie. Los otros cuatro no, mientras el coche siga ahí. Conviene retirar o mover las plazas de X −309,4, −303,2, −297,0 y −272,4 en el lado norte de Gregal.
+
+## B4.4 · Otros encuentros
+
+- **La Corte 68.** Entrada abierta de 2,1 m en X −199,185 / Z 66,850, a cota 2,068. En la calle real sube cuatro peldaños.
+- **Tapia de Remolins 3.** Avanza 0,27 m sobre la acera entre X −200,8 / Z 44,22 y X −227,1 / Z 42,38.
+- **Obra de CP 5854.** El cierre a Gregal va de X −248,6 / Z 104,6 a X −321,4 / Z 99,6. La acera ancha de adoquín rojo y gris con arbolitos queda por delante.
