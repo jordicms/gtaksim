@@ -1,3 +1,4 @@
+import {sequiotaQuiebro} from './sequiotaQuiebro.js'
 import {localesQuerol} from './localesQuerol.js'
 import {querolPares} from './querolPares.js'
 import {trasGaramar} from './trasGaramar.js'
@@ -37,5 +38,6 @@ export const alzadosB4=[
  ...parejasPeris,
  ...trasGaramar,
  ...querolPares,
- ...localesQuerol
-].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])
+ ...localesQuerol,
+ ...sequiotaQuiebro
+].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec,...(spec.cantilever?{roofSoffit:true}:{})}])

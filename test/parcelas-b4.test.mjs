@@ -372,5 +372,28 @@ test('Querol 18 y 30 · los dos locales quedan bajo el mirador y el paso no trop
    assert.ok(!s.safe(point(center,.113),.144))
  }
  const p=portals(map).find(a=>a.id===19856&&a.kind==='puerta')
- assert.deepEqual(p.point(p.u).map(v=>+v.toFixed(3)),[-869.712,62.145])
+ assert.deepEqual(p.point(p.u).map(v=>+v.toFixed(3)),[-869.732,62.143])
+})
+test('Sequiota · la persiana y el umbral de madera quedan debajo del vuelo, no en la acera',()=>{
+ const b=block(19850)
+ const doors=portals(map)
+ for(const i of [20,21]){
+   const p=doors.find(a=>a.id===19850&&a.index===i)
+   around([p.point(p.u,-1.445),p.point(p.u,-.433)])
+   assert.ok(!s.safe(p.point(p.u,.276),.169))
+ }
+ assert.ok(b.elevations[18].returnRail&&b.elevations[21].openGallery)
+ for(const id of [19852,19853,19854,19855]){
+   const q=block(id)
+   assert.ok(q.overhang&&q.levels===3)
+   assert.ok(Math.abs(q.base+q.h-b.base-b.h)<.048)
+ }
+ assert.deepEqual(b.fronts[22].stores.map(t=>t.panel??t.id),['pizarro','kofu','portal15'])
+})
+test('Querol · no queda una ranura entre la esquina y los bajos bajo el vuelo',()=>{
+ for(const [id,index,back,start,end]of [[19843,1,19842,7,0],[19856,2,19850,13,16]]){
+   const b=block(id),p=block(back).p
+   assert.deepEqual(b.p[index],p[start])
+   assert.deepEqual(b.p[index+1],p[end])
+ }
 })

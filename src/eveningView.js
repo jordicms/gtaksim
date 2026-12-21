@@ -267,7 +267,7 @@ function doorLights({height,local,lights,letter}){
    [-994.64,-437.38,-.94,2.65],[-1012.84,189.96,1.63,2.83],
    [-1018.35,-263.24,3.11,2.64],
    // The private fitting is on the narrow door below the flight (Querol 30).
-   [-869.712,62.145,1.4677,2.47],
+   [-869.732,62.143,1.4677,2.47],
    [-939.34,-81.73,-.074,2.56],[-862.17,-139.84,1.63,2.56]
  ]
  for(const [x,z,a,h] of list){

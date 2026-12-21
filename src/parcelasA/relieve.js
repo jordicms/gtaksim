@@ -1,3 +1,4 @@
+import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
 import {stoneGable} from '../parcelasB4/hastial.js'
 import {medallion} from '../parcelasB4/medallon.js'
 import {foldedBalconies} from '../parcelasB4/balconQuiebro.js'
@@ -169,7 +170,10 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.unfinished)return unfinished(paint,a,low,far)
  if(f.galleryProfile)return openGallery(paint,block,i,f.galleryProfile,tiles)
  if(f.drum)return drum(paint,block,tiles,f.drum)
- if(f.cantilever){
+ if(f.returnRail)returnRail(paint,block,Number(i),a,tiles,tile)
+ if(f.openGallery)openGlazing(paint,a,tiles,tile)
+ // covering() already triangulates the soffit of a flat, suspended BU.
+ if(f.cantilever&&(far||!f.roofSoffit)){
    const {p,base}=block
    for(let k=1;k+1<p.length;k++){
      const xy=([x,z])=>[x,base,z]

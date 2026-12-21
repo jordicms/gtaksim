@@ -12,7 +12,7 @@ const heights=[4,13.404],step=3.351
 const recessA={...hidden,rest:hidden,whole:[4,2,-866,38.5,3,-867.2,38.4],align:agency,
  storeys:[2,7.011],enclosed:true,
  retailBase:{edge:1,id:'asesoria-garcia-julve',ring:[
-   [-866.738,34.495],[-866.685,34.502],[-867.185,38.402],[-867.238,38.395]]}}
+   [-866.738,34.495],[-866.7,34.5],[-867.2,38.4],[-867.238,38.395]]}}
 const jamb={...blank(ivory),patches:[3.335,6.821].map(y=>[.5,.602,y,.183,wine])}
 const advisor={tone:ivory,trim:wine,commonFloors:true,plain:true,
  bays:[[0,1.083,{tone:ivory,trim:wine,
@@ -25,12 +25,14 @@ const advisor={tone:ivory,trim:wine,commonFloors:true,plain:true,
 const recessB={...hidden,rest:hidden,whole:[4,1,-869.4,59.1,2,-868.4,59.2,3,-869.4,68.7],
  align:corner,storeys:heights,enclosed:true,
  retailBase:{edge:2,id:'fuit-lounge',ring:[
-   [-870.441,68.596],[-869.241,56.996],[-869.18,57.002],[-870.38,68.602]]}}
+   [-870.441,68.596],[-869.241,56.996],[-869.2,57],[-870.4,68.6]]}}
 const triple=(a,b,c)=>[pane(.16,1.446,a,.942,2.32),pane(.454,.897,b,.942,2.32),pane(.785,1.734,c,.942,2.32)]
 const floors=(w,d=.041)=>[1,2,3,4].map(n=>[.5,w,step*n-.121,.173,d,melon])
 const end={upper:[pane(.5,1.347,'vidrio',.101,2.459)],rails:[rail(.5,2.067,1.017,iron)],
   slab:melon,ledges:[[.5,2.172,13.256,.176,1.044,melon]]}
 const bar={tone:cream,trim:melon,commonFloors:true,plain:true,
+ // Return the 56 mm edge of the commercial sheet to the blind plaster.
+ ledges:[[.001,.153,-.193,step+.193,.063,'#ebdfce']],
  bays:[[0,.99,{rows:[triple('media','cerrada','vidrio'),triple('media','persiana','media'),
     triple('persiana','media','cerrada')],ledges:floors(9.559)}],
    [.82,0,end]]}
