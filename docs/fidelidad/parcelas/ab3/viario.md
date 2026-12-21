@@ -96,6 +96,12 @@ Los 157 puntos se concentran en cuatro intervalos preexistentes del lado −1 de
 
 En las 26 rutas de coches, el único roce contado aparte fue el del GT con un peatón en Escoin. Figura también en [la prueba del viario integrado](../../viario-b3/README.md). La prueba de tráfico registró esperas de 81,70 s cerca de (−645,94 / −293,68) en Lleida y 81,25 s cerca de (−700,47 / −256,48) en Tirant. No se han alterado las trayectorias públicas.
 
+## Aparcamiento entre Pérez Bayer y el Clot
+
+**Contacto heredado, fuera de las 26 rutas ordinarias.** Al ejecutar `node scripts/fidelidad/recorridos.mjs b3 --conocidos` en `5d29e3a` y en la rama de parcelas, el GT completa 101,86 m y el Pinar entra en contacto en X −837,61 / Z −286,11 en ambas versiones. El programa de reproducción se detiene en ese punto. Es el caso `AparcamientoBayerClot` del [guion de viario](../../../../scripts/viario-b3/recorridos.json).
+
+El Pinar mide 4,892 × 1,960 m en la prueba de colisión. El giro por la vía de servicio 316359140 lo acerca al Cala aparcado en −833,335 / −284,220, registro 558 contando desde cero en la lista de estacionados. La caja del Cala mide 4,112 × 1,760 m. La lectura del instante de contacto en [la simulación de vehículos](../../../../src/streetContacts.js) sitúa los centros a 4,65 m antes de la corrección de la posición. Es el único otro vehículo en un radio de 6 m. Revisar la trayectoria de giro respecto a esa plaza. Se conservan el estacionamiento y los bordillos.
+
 ## Desniveles en el límite de propiedad
 
 Las cotas Y son alturas locales del modelo, en metros. Las bocas van de 1,601 a 16,526 m. El mayor desnivel entre jambas se da en el cierre de sombra de Tirant, CP 6246, vista 32aw. La boca mide 5,715 m y se centra en X −729,488 y Z −260,926. De izquierda a derecha desde la calle, el terreno pasa de 12,360 a 12,579 m. En la de las palmeras de Borriana, CP 6231, el cambio es de 0,128 m en 3,860 m de ancho. Para cualquier ajuste del encuentro conviene comprobar los extremos, además del punto medio.

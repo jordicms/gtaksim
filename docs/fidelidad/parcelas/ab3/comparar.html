@@ -13,7 +13,14 @@ strong{font-size:18px;margin-right:auto}
 strong span{color:var(--sea);font-style:italic;letter-spacing:1px}
 button,select{font:inherit;color:var(--ink);background:#213036;border:1px solid #49595d;padding:8px 13px;border-radius:7px;cursor:pointer;min-height:44px}
 button:hover,select:hover{border-color:var(--sea)}:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
-#vista{flex:auto;min-width:0;max-width:100%}#grupo{min-width:84px}
+nav{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto 44px 44px}
+nav>*{min-width:0;max-width:100%}
+#vista{width:100%}#grupo{min-width:84px}
+#jugar{border:1px solid #68ded385;border-radius:6px;padding:8px 12px;color:var(--sea);font-size:14px;text-decoration:none}
+#jugar:hover{background:#68ded317}
+#datos{overflow-wrap:anywhere}
+#anterior,#siguiente{padding:8px 0}
+#ruta{color:var(--sea)}
 #serie{font-size:14px;color:var(--sea)}
 main{margin:14px auto 0;max-width:min(100%,117vh)}
 figure{--pos:40%;margin:0;position:relative;overflow:hidden;aspect-ratio:16/9;background:#071015;border-radius:6px;touch-action:pan-y;cursor:ew-resize}
@@ -29,27 +36,73 @@ p{margin:7px 0;font-size:17px}
 small,footer,details{font-size:14px;color:var(--dim)}
 footer{margin-top:10px;gap:6px 12px}
 a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#datos{white-space:pre-line;font-variant-numeric:tabular-nums}
-@media(max-width:750px){body{padding:10px 10px 18px}nav{gap:7px}strong{font-size:17px}#vista{order:-1;width:100%;flex-basis:100%}#grupo{flex:auto}#serie{font-size:13px}b{top:6px;font-size:11px}p,select{font-size:15px}}
+@media(max-width:900px){
+ nav{gap:7px;grid-template-columns:auto auto minmax(82px,1fr) 44px 44px}
+ #vista{grid-row:1;grid-column:1/-1}
+ select{font-size:15px;padding:8px}
+}
+@media(max-width:615px){
+ body{padding:10px 10px 18px}header{gap:4px;padding-bottom:7px;margin-bottom:8px}strong{font-size:17px}
+ nav{grid-template-columns:minmax(0,1fr) minmax(68px,.72fr) 44px 44px}
+ #grupo{min-width:0}#ruta{grid-column:1/3}#perfil{grid-row:3;grid-column:1/3}
+ #grupo{grid-row:2;grid-column:3/5}
+ #serie{font-size:13px}b{top:6px;font-size:11px}p{font-size:15px}main{margin-top:8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body{padding-top:4px}header{margin-bottom:4px;padding-bottom:4px}nav{gap:4px}
+ nav select,nav button{min-height:36px;font-size:14px;padding-block:4px}
+ main{margin-top:5px}
+}
+.prueba nav{grid-template-columns: minmax(0,1.3fr) minmax(78px,1fr) 44px 44px;max-width:540px;margin:auto}
+.prueba #ruta,.prueba #perfil{grid-area:auto}
+#reto:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 9px}
+#lugar{font-size:clamp(15px,2.4vw,19px);font-weight:600;line-height:1.28}
+#revelar{color:var(--bg);background:var(--sea);border:0;font-weight:650;flex-shrink:0}
+#revelar[aria-expanded=true]{background:#213036;color:var(--sea)}
+.sinRespuesta #par{cursor:default;touch-action:auto}
+.sinRespuesta #par :is(#antes,b,i){display:none}
+@media(max-width:400px){
+ .prueba nav{gap:5px;grid-template-columns:minmax(0,1fr) 68px 44px 44px}
+ .prueba select{font-size:14px;padding:5px 3px}
+ #revelar{font-size:14px;padding:6px 9px}
+}
+#guia{display:none}
+.sinRespuesta #guia{display:block;color:var(--dim);margin-top:9px}
+@media(max-height:500px) and (orientation:landscape){
+ .prueba #revelar{min-height:36px;font-size:14px;padding-block:4px}
+ .prueba #reto{margin-bottom:5px}
+ .prueba main{max-width:min(100%,calc((100vh - 130px)*16/9))}
+ .sinRespuesta #guia{display:none}
+}
 </style>
 <header><strong><span>BRISA</span> &nbsp; Parcelas · A y B3</strong><small id="serie"></small></header>
 <nav aria-label="Puntos de observación">
+ <select id="ruta" aria-label="Recorrido"></select>
  <select id="grupo" aria-label="Casilla"></select>
  <select id="vista" aria-label="Punto de observación"></select>
  <select id="perfil" aria-label="Calidad"><option>Alta</option><option>Eco</option></select>
  <button id="anterior" aria-label="Vista anterior">←</button><button id="siguiente" aria-label="Vista siguiente">→</button>
 </nav>
 <main>
+ <div id="reto" hidden>
+  <span id="lugar" aria-live="polite"></span>
+  <button id="revelar" aria-controls="lectura" aria-expanded="false">Ver lugar</button>
+ </div>
  <figure id="par">
   <img id="despues" alt="Después"><img id="antes" alt="Antes">
   <i></i><b id="izq">Antes</b><b id="der">Después</b>
  </figure>
+ <small id="guia">Di la calle o el cruce antes de comprobarlo. Avanza con las flechas para ver otra imagen.</small>
+ <div id="lectura">
  <div class="row"><button id="soloA">Antes</button>
  <input id="corte" type="range" min="0" max="100" value="40" aria-label="Porcentaje de la imagen anterior">
  <button id="soloD">Después</button></div>
- <small id="estado" aria-live="polite"></small>
+ <div class="row"><small id="estado" aria-live="polite"></small>
+  <a id="jugar" hidden>Conducir desde aquí ↗</a></div>
  <p id="nota"></p>
  <footer id="enlaces"></footer>
  <details><summary>Posición de la cámara y carga gráfica</summary><div id="datos"></div></details>
+ </div>
 </main>
 <script src="vistas.js"></script>
 <script>
@@ -58,8 +111,53 @@ const controls=['grupo','vista','perfil','corte','par','antes','despues']
 const [group,view,quality,divider,pair,left,right]=controls.map(el)
 const sectors=[...new Set(pares.map(a=>a.sector))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))
 const add=(list,label,value)=>list.add(new Option(label,value))
-sectors.forEach(s=>add(group,s,s))
-const order=sectors.flatMap(s=>pares.filter(a=>a.sector===s))
+const route=el('ruta'),all=sectors.flatMap(s=>pares.filter(a=>a.sector===s))
+const highlights=[
+ 'a1-enlacecreus','a2-coche2','a3-norte','a5-entradaaltura','a7-ponent','a7-tamarindosporche','a7-setosur','a9-torre',
+ '31-piscina','31-canton','31-borriana',
+ '32-celosia','32-esc','32-portillo','32-ala3',
+ '33-tenis','33-vidrio','33-eu2','33-balcones','33-gradas','33-lasdos',
+ '34-curva','34-casa8','34-mirador','34-ocre','34-bandas','34-flancos2','34-courtgate'
+].map(id=>pares.find(item=>item.id===id))
+// The order is fixed so two people can compare their answers by number.
+const places=new Map([
+ ["32-esc","José Asín Osés · escuela Doloretes"],
+ ["33-co1","Oceania · tramo junto a la pista"],
+ ["a7-tamarindosporche","Passeig Marítim de Bernat Artola · Tamarindos"],
+ ["31-encoche","Borriana · acceso entre las dos casas blancas"],
+ ["34-mirador","Amèrica · villa salmón junto a Las Vegas"],
+ ["32-co3","Francisco Ramón Martí · hilera de rampas"],
+ ["33-co4","Gran Avinguda Jaume I · cruce con Europa"],
+ ["a3-norte","Plaça de l’Estació · antiguo pabellón"],
+ ["34-courtgate","Las Vegas · patio frente a Àfrica"],
+ ["31-piscina","Passeig de Pérez Bayer · número 13"],
+ ["33-balcones","Europa · las dos torres junto a Àfrica"],
+ ["32-portillo","Tirant lo Blanc · portillo del campo"],
+ ["34-africac","Àfrica · desde Europa hacia Las Vegas"],
+ ["31-coches","El Clot · frente al mercado"],
+ ["34-bandas","Las Vegas · número 1, junto a Amèrica"],
+ ["a9-torre","Paseo · torre de Sant Vicent"]
+])
+const lists={
+ todas:all,breve:highlights,
+ prueba:[...places.keys()].map(id=>pares.find(item=>item.id===id)),
+ coche:all.filter(p=>p.views.Alta.cam===0),
+ pie:all.filter(p=>p.views.Alta.cam>=2),
+ control:all.filter(p=>p.kind==='control')
+}
+const labels={todas:'Todas',breve:'Selección',prueba:'Sin pistas',coche:'En coche',pie:'A pie',control:'Controles'}
+for(const [id,list]of Object.entries(lists))if(list.length)add(route,labels[id]+' · '+list.length,id)
+let order=all,answer=null
+function filter(){
+ order=lists[route.value]
+ const quiz=route.value==='prueba'
+ document.body.classList.toggle('prueba',quiz)
+ group.hidden=view.hidden=quiz
+ el('reto').hidden=!quiz
+ if(!quiz)answer=null
+ group.replaceChildren()
+ for(const s of new Set(order.map(p=>p.sector)))add(group,s,s)
+}
 const set=t=>{
  divider.value=t
  pair.style.setProperty('--pos',divider.value+'%')
@@ -71,11 +169,25 @@ function show(){
  const file='vistas/'+id+(q==='Eco'?'-eco':'')
  const d=entry.views[q]
  const label=entry.kind==='control'?'Vista de control':'Intervención en parcela'
- el('serie').textContent=entry.sector+' · '+(order.indexOf(entry)+1)+' / '+order.length+' · '+q
- left.src=file+'-0.webp';right.src=file+'-1.webp'
- left.alt=entry.title+' antes';right.alt=entry.title+' después'
+ const quiz=route.value==='prueba',number=order.indexOf(entry)+1
+ const hidden=quiz&&answer!==id
+ document.body.classList.toggle('sinRespuesta',hidden)
+ el('lectura').hidden=hidden
+ el('lugar').textContent=hidden?'¿Dónde estás?':places.get(id)||''
+ el('revelar').textContent=hidden?'Ver lugar':'Ocultar'
+ el('revelar').setAttribute('aria-expanded',String(!hidden))
+ el('serie').textContent=(quiz?'':entry.sector+' · ')+number+' / '+order.length+' · '+q
+ if(hidden)left.removeAttribute('src')
+ else left.src=file+'-0.webp'
+ right.src=file+'-1.webp'
+ left.alt=hidden?'':entry.title+' antes'
+ right.alt=hidden?'Vista de Benicàssim '+number:entry.title+' después'
  el('nota').textContent=entry.desc
  el('estado').textContent=label+' · Base '+entry.base+' · '+['Coche','Vista elevada','A pie','A la altura de los ojos'][d.cam]
+ const play=el('jugar')
+ play.hidden=!entry.pin
+ if(entry.pin)play.href='../../../../Brisa.html?punto='+entry.pin.join(',')
+ else play.removeAttribute('href')
  el('enlaces').replaceChildren()
  for(const [code,title,url]of entry.links){
    const a=document.createElement('a')
@@ -91,24 +203,47 @@ function show(){
    ...d.stats.map(([tris,calls,blocks],i)=>(i?'Después  ':'Antes  ')+tris.toLocaleString('es')+' triángulos · '+calls+' llamadas de dibujo · '+blocks+' sectores'),
    'Misma posición, giro, hora, campo y calidad dentro de cada par. Los recuentos corresponden al fotograma completo.'
  ].join('\n')
- if(location.hash!=='#'+file.slice(7))location.replace('#'+file.slice(7))
+ const address=quiz?'#prueba/'+number+(q==='Eco'?'-eco':'')
+   :'#'+file.slice(7)+(route.value==='todas'?'':'/'+route.value)
+ if(location.hash!==address)location.replace(address)
 }
 function go(item){
+ if(item.id!==answer)answer=null
  group.value=item.sector;view.replaceChildren()
  order.filter(t=>t.sector===item.sector).forEach(t=>add(view,t.title,t.id))
  view.value=item.id;show()
 }
 function hash(){
- const s=location.hash.slice(1)
+ const [s,mode]=location.hash.slice(1).split('/')
+ if(s==='prueba'){
+   quality.value=mode?.endsWith('-eco')?'Eco':'Alta'
+   route.value='prueba'
+   filter()
+   go(order[parseInt(mode,10)-1]||order[0])
+   return
+ }
  quality.value=s.endsWith('-eco')?'Eco':'Alta'
- go(order.find(a=>a.id===s.replace(/-eco$/,''))||pares[0])
+ route.value=mode!=='prueba'&&Object.hasOwn(lists,mode)&&lists[mode].length?mode:'todas'
+ filter()
+ go(order.find(a=>a.id===s.replace(/-eco$/,''))||order[0])
 }
 const step=dir=>go(order[(order.findIndex(p=>p.id===view.value)+dir+order.length)%order.length])
+route.onchange=()=>{
+ const sector=group.value,id=view.value
+ filter()
+ const same=order.find(p=>p.id===id)
+ go(['breve','prueba'].includes(route.value)?order[0]:same||order.find(p=>p.sector===sector)||order[0])
+}
+el('revelar').onclick=()=>{
+ answer=answer===view.value?null:view.value
+ if(answer)set(0)
+ show()
+}
 group.onchange=()=>go(order.find(a=>a.sector===group.value))
 view.onchange=quality.onchange=show
 el('anterior').onclick=()=>step(-1);el('siguiente').onclick=()=>step(1)
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,button,a,summary'))return
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,a,summary'))return
  if(e.key==='ArrowRight')step(1)
  if(e.key==='ArrowLeft')step(-1)
 })
@@ -118,7 +253,11 @@ function slide(e){
  const r=pair.getBoundingClientRect()
  set(100*(e.clientX-r.left)/r.width)
 }
-pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);slide(e)}
+pair.onpointerdown=e=>{
+ if(el('lectura').hidden)return
+ pair.setPointerCapture(e.pointerId)
+ slide(e)
+}
 pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))slide(e)}
 window.addEventListener('hashchange',hash)
 hash()

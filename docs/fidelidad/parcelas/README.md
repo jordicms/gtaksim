@@ -1,6 +1,6 @@
 # Brisa · Parcelas y edificios de Benicàssim
 
-**Ronda desde `5d29e3a`** · [Estado y reservas por casilla](ab3/README.md) · [Comparador de A y B3](ab3/comparar.html#a7-tamarindosporche) · [Cierre selectivo de A](ab3/a.md)
+**Ronda desde `5d29e3a`** · [Estado y reservas por casilla](ab3/README.md) · [Reconocer 16 lugares sin pistas](ab3/comparar.html#prueba) · [Ver 28 puntos de A y B3](ab3/comparar.html#a1-enlacecreus/breve) · [Cierre selectivo de A](ab3/a.md) · [Pruebas](ab3/validacion.md) · [Avisos para viario](ab3/viario.md)
 
 ## Archivo de la ronda anterior
 
