@@ -1,3 +1,5 @@
+import {vineOver} from '../parcelasB3/parra.js'
+
 // The steel frames along the two approaches to Oceania sit on the
 // garden side. Take the support heights from the actual sloping yard.
 export function gardenFrame(row,{at,grade,face,block,solid}){
@@ -16,7 +18,7 @@ export function gardenFrame(row,{at,grade,face,block,solid}){
      face('#756659',null,rib(j,0,-.045),rib(j,1,-.028),rib(j),rib(j,0))
    }
  }
- for(const [x,z,width,depth,top,c=white,step=.427]of row.trellises||[]){
+ for(const [x,z,width,depth,top,c=white,step=.427,covered]of row.trellises||[]){
    const l=x-width/2,r=x+width/2,a=z-depth/2,b=z+depth/2,y=grade(x,z)+top
    for(const u of [l,r]){
      for(const v of [a,b])post(u,v,y,.117,c)
@@ -24,6 +26,7 @@ export function gardenFrame(row,{at,grade,face,block,solid}){
    }
    for(const v of [a,b])block(c,x,y,v,width,.191,.132)
    const n=Math.max(2,Math.round(width/step))
+   if(covered)vineOver(at,face,l,r,a,b,y)
    for(let j=1;j<n;j++)block(c,l+width*j/n,y+.021,z,.036,.091,depth+.039,true)
  }
  for(const [u,z,h,c='#585955']of row.crooks||[]){

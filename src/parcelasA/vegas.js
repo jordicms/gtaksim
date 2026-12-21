@@ -30,6 +30,9 @@ const stair={...town,loggias:[
    guard:.907,rail:iron,kind:'barras',flight:iron,slots:[]},
  {from:4,to:4,t:.5,w:1.773,d:1.514,inside:'#bbb5a8',wall:.173,guard:.917,rail:iron,blind:'media'}
 ]}
+// The same 4+1 stair blocks stand on opposite sides of the
+// courtyard of CP 1097. Each side has its own survey and datum.
+export const vegasProfiles={town,brick,side,slits,stair}
 export const vegas=[
  [132,1,'-353.7,-145.7/-352.6,-152.7/2','6m',end],[173,1,'-352.6,-152.7/-352.2,-155.6/2','6n',end],
  [132,0,'-350.2,-145.2/-353.7,-145.7/2','6p',house(.397,'cerrada',true)],

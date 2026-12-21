@@ -16,13 +16,30 @@ import {setoTorres} from './setoTorres.js'
 import {aceraOlivos} from './aceraOlivos.js'
 import {aceraPinos} from './aceraPinos.js'
 import {aceraTerrazas} from './aceraTerrazas.js'
+import {lamasAmerica} from './lamasAmerica.js'
+import {zocaloEuropa} from './zocaloEuropa.js'
+import {macetasEuropa} from './macetasEuropa.js'
+import {arcoAfrica} from './arcoAfrica.js'
+import {fondoEscoin} from './fondoEscoin.js'
+import {anillos} from './anillos.js'
+import {hiedra} from './hiedra.js'
+import {pasoEuropa} from './pasoEuropa.js'
+import {hojasVegas} from './hojasVegas.js'
+import {mallaVegas} from './mallaVegas.js'
+import {pasoAdosadas} from './pasoAdosadas.js'
+import {lindesVegas} from './lindesVegas.js'
+import {ramalEscoin} from './ramalEscoin.js'
 import {pinar} from './pinar.js'
 import {paralelas} from './paralelas.js'
 import {gate} from '../parcelasA/lindes.js'
 
 // Distance from left to right, looking in from the street.
 export const limitesB3=[
- ...pinar,...paralelas,...aceraTerrazas,...aceraPinos,...aceraOlivos,
+ ...pinar,...paralelas,
+ ...ramalEscoin,...lindesVegas,...pasoAdosadas,...mallaVegas,...hojasVegas,
+ ...pasoEuropa,...hiedra,...anillos,...fondoEscoin,...arcoAfrica,
+ ...macetasEuropa,...zocaloEuropa,...lamasAmerica,
+ ...aceraTerrazas,...aceraPinos,...aceraOlivos,
  ...setoTorres,...vueltaEuropa,...caladoAfrica,...piedraEuropa,...cierresAmerica,
  ...entradasJardines,...portadasJaume,...pistaOceania,...lamasOceania,...girosOceania,
  ...lleida,...terramarSetos,...pasosMarti,...rampas,...patio,
@@ -31,8 +48,38 @@ export const limitesB3=[
    wall:[2.91,.261,'#e2cb9e','viejo','#a9946c'],piers:[[.169,.325,3.54],[3.18,.32,3.54],[5.966,.322,3.54]],
    entries:[gate(1.812,1.91,2.117,'#b09976','liston',.077,{head:true,back:'#84694c'})],
    panels:[.17,3.18,5.96].map(u=>[u,.147,3,.415,'rejilla','#37507b',-.014])}
-]
+].map(r=>r.piers&&!r.pierFinish&&r.wall?.[0]?{...r,pierLip:.014}:r)
 export const cortesB3=[
+ ['b',541,0,'-288.2,-210.9/-289.8,-215.1',0,1,'F1153'],
+ ['b',542,0,'-289.8,-215.1/-292.8,-213.8',0,1,'F1153'],
+ ['b',543,0,'-300.5,-235.5/-296,-235.3',0,1,'34ej'],
+ ['b',514,0,'-350.8,-230.2/-350.3,-234.7',0,1,'34ex'],
+ ['b',515,0,'-350.3,-234.7/-349.8,-239.2',0,1,'34ex'],
+ ['b',519,0,'-349.8,-239.2/-350.3,-234.7',0,1,'34ex'],
+ ['b',520,0,'-350.3,-234.7/-350.8,-230.2',0,1,'34ex'],
+ ['b',946,0,'-176.1,-234.8/-180.8,-235',0,1,'34dm'],
+ ['b',947,0,'-180.8,-235/-185.4,-235.3',0,1,'34dm'],
+ ['b',948,0,'-188.8,-235.5/-192.2,-235.7',0,1,'34dl'],
+ ['b',949,0,'-192.2,-235.7/-195.6,-235.9',0,1,'34dl'],
+ ['b',590,0,'-346,-253.4/-345.9,-257.2',0,1,'34az'],
+ ['b',591,0,'-345.9,-257.2/-345.7,-260.9',0,1,'34az'],
+ ['b',592,0,'-345.7,-260.9/-345.6,-264.7',0,1,'34az'],
+ ['b',593,0,'-345.2,-274.2/-345,-279',0,1,'34ax'],
+ ['b',594,0,'-344.8,-283/-344.5,-286.9',0,1,'34aw'],
+ ['b',595,0,'-325.5,-285.7/-325.8,-281.5',0,1,'34bh'],
+ ['b',596,0,'-325.8,-281.5/-326.1,-277.4',0,1,'34bh'],
+ ['b',597,0,'-325.8,-281.5/-325.5,-285.7',0,1,'34bh'],
+ ['b',598,0,'-313.4,-293.6/-313.7,-290.1',0,1,'34bp'],
+ ['b',599,0,'-313.7,-290.1/-314,-286.5',0,1,'34bp'],
+ ['b',600,0,'-313.7,-290.1/-313.4,-293.6',0,1,'34bp'],
+ ['b',1249,0,'-256.6,-318.4/-256.3,-323.3',0,1,'34ac'],
+ ['b',1250,0,'-256.3,-323.3/-256,-328.3',0,1,'34ac'],
+ ['b',1251,0,'-256,-328.3/-255.7,-333.3',0,1,'34ac'],
+ ['b',1252,0,'-255.1,-333/-252,-332.7',0,1,'34ac'],
+ ['b',1253,0,'-248.9,-332.5/-248.8,-335.3',0,1,'34ac'],
+ ['b',950,0,'-335.2,-313.5/-339.5,-313.8',0,1,'34m'],
+ ['b',1262,0,'-340.2,-358.8/-340,-363.3',0,0.26667,'34k'],
+ ['b',1276,0,'-255.4,-340.3/-260.2,-340.5',0,1,'34h'],
  ['b',601,0,'-441.7,-259.5/-441.9,-263.8',0,1,'33dp'],
  ['b',602,0,'-441.9,-263.8/-442.1,-268',0,1,'33dp'],
  ['b',603,0,'-442.1,-268/-442.4,-271.4',0,1,'33dp'],

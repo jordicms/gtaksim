@@ -1,3 +1,4 @@
+import {cornerArches} from '../parcelasB3/perfiles.js'
 import {dist} from '../geo.js'
 import {tile} from './piezas.js'
 
@@ -129,6 +130,7 @@ export function gardenPorch({quad},block,i,a,f,low,tiles){
    }
  }
  quad('#cec2b1',v(0,0,k),v(w,0,k),v(w,d,k),v(0,d,k))
+ if(spec.arches)cornerArches(quad,v,w,d,post,k,tone,spec.arches,!!tiles)
  const [finish,shade=trim]=spec.pier||[]
  for(const [u,r,s,t]of [[0,0,post,0],[post,0,post,post],[post,post,0,post],[0,post,0,0]]){
    wall(shade,u,r,s,t)

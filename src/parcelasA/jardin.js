@@ -389,6 +389,12 @@ function breezeblocks(ctx,line,ink){
 export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  const slots=name==='aparejo'
  if(slots)name='perforada'
+ // The square garden grille uses the same cut-out for the uprights
+ // and the rails. No new tile or material for the Las Vegas corner.
+ if(name==='cuadricula'){
+   gardenTile(sheet,'simple',d,a,b,c,shade)
+   return gardenTile(sheet,'simple',a,b,c,d,shade)
+ }
  if(name==='nervios')return gardenTile(sheet,'lamasBlancas',d,a,b,c,shade)
  const mould=moulds.indexOf(name)
  if(mould>=0)name='esparto'

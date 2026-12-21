@@ -8,6 +8,7 @@ import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
 import {gardenStructures} from './cenador.js'
 import {segmental,pierLamp,hardware,louvres} from './portones.js'
+import {ringPost} from '../parcelasB3/miradorSalmon.js'
 import {tapered} from '../parcelasB3/perimetros.js'
 import {doubleLoops} from '../parcelasB3/terramarSetos.js'
 import {gardenTree} from '../parcelasB3/copa.js'
@@ -133,7 +134,8 @@ export function boundary(row,kit){
  }
  for(const [u,w,postHeight,c=colour,coping=cap,shape] of row.piers||[]){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
-   if(shape==='talud')tapered(painter,u,w,y,h,c)
+   if(shape==='anillos')ringPost(painter,u,y,w,h,c)
+   else if(shape==='talud')tapered(painter,u,w,y,h,c)
    else if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
      const rows=Math.ceil((h+.163)/(row.pierFinish==='travertino'?.941:1.073))
@@ -148,7 +150,12 @@ export function boundary(row,kit){
          face(c,row.pierFinish,at(x,a,0),at(x,a,w),at(x,b,w),at(x,b,0))
        }
      }
-   }else block(c,u,y+(h-.48)*.5,w/2,w,h+.48,w)
+   }else{
+     // A flush post and a differently coloured plinth would share a
+     // face at d=0. Keep the rear edge fixed under the coping.
+     const lip=row.pierLip||0
+     block(c,u,y+(h-.48)*.5,(w-lip)/2,w,h+.48,w+lip)
+   }
    if(coping){
      block(coping,u,y+h+.044,w/2,w+.067,.088,w+.067)
      if(shape==='farol'||shape==='farolClaro'||shape==='farolMarfil')pierLamp(painter,u,y+h+.088,w/2,shape==='farolMarfil'?'#fffbf2':shape==='farolClaro'?c:undefined)
@@ -249,6 +256,7 @@ export function boundary(row,kit){
        const [rise,tint]=gate.arc
        for(let j=0;j<10;j++){
          const arch=(j,offset)=>at(l+w*j/10,end+rise*(1-(j/5-1)**2)+offset,d)
+         if(gate.filledArc)face(c,null,at(l+w*j/10,end-.023,d),at(l+w*(j+1)/10,end-.023,d),arch(j+1,.002),arch(j,.002))
          face(tint,null,arch(j,-.024),arch(j+1,-.024),arch(j+1,.022),arch(j,.022))
        }
      }
@@ -350,10 +358,10 @@ export function boundary(row,kit){
      }
    }
  }
- for(const [u,d,h,w=1] of row.fronds||[])gardenTree(kit,...point(u,d),h,w,true)
+ for(const [u,d,h,w=1,kind=true] of row.fronds||[])gardenTree(kit,...point(u,d),h,w,kind)
  for(const [u,d,h,kind,s=1] of row.trees||[]){
    const [x,z]=point(u,d),y=height(x,z)-.262
-   if(kind==='copa')gardenTree(kit,x,z,h,s,false)
+   if(kind==='copa'||kind==='poda')gardenTree(kit,x,z,h,s,false,kind==='poda')
    else forest.add(x,y,z,h,kind,s)
  }
  for(const [l,r,d,h,width=.77] of row.hedges||[]){

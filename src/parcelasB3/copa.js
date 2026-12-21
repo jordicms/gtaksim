@@ -38,7 +38,7 @@ function fan(){
  fronds.name='Fincas · palmera baja'
  return fronds
 }
-export function gardenTree({b,garden,height},x,z,h,width,palm){
+export function gardenTree({b,garden,height},x,z,h,width,palm,round=false){
  const y=height(x,z)-.245
  const rng=random((Math.round(x*53)^Math.round(z*279))>>>0)
  const wood=palm?'#836748':'#62513f',radius=palm?.172*width:Math.min(.161,h*.024)
@@ -46,9 +46,17 @@ export function gardenTree({b,garden,height},x,z,h,width,palm){
  b.add(tube,wood,x,y+stem/2,z,radius,stem,radius)
  const ring=(angle,d,v,w,t)=>[x+Math.cos(angle)*d+Math.sin(angle)*w,y+v+t,z+Math.sin(angle)*d-Math.cos(angle)*w]
  if(palm){
+   if(palm==='cut'){
+     b.add(tube,'#765941',x,y+stem-.303,z,.255*width,.671,.255*width)
+     b.add(tube,'#ceb287',x,y+stem+.032,z,.225*width,.031,.225*width)
+     return
+   }
    b.add(ball,'#775131',x,y+stem-.198,z,.374*width,.465*width,.374*width)
    b.add(fan(),'#f8ffed',x,y+stem,z,width,width,width,6.284*rng())
  }else{
+   // The pruned trees in front of the Las Vegas lobbies have a
+   // rounded crown at the end of a clear trunk, with short lateral
+   // shoots. Keep the same number of quads as the spreading crowns.
    const span=h*width*.379
    for(let j=0;j<8;j++){
      const a=j*2.398+x,r=(.55+.47*rng())*span,top=h*(.627+.189*rng()+.231*j/8)
@@ -59,9 +67,12 @@ export function gardenTree({b,garden,height},x,z,h,width,palm){
      b.block(wood,...centre,.09,Math.hypot(d,dy),.101,-a,0,-Math.atan2(d,dy))
      for(let k=0;k<3;k++){
        const dir=a+k*1.047,start=ring(a,d,.397*h,0,dy-.183*h)
-       const end=ring(a,r*.854,top,0,0),w=span*(.625+.541*rng())
+       const end=round?ring(a,k===2?r*.339:r*.812,k===2?h*(.931+.076*rng()):h*(.735+.107*rng()),0,0):
+         ring(a,r*.854,top,0,0)
+       const w=round?span*(k===2?.616:.707):span*(.625+.541*rng())
        const p=(at,v,t)=>[at[0]+Math.sin(dir)*w*v,at[1]+t,at[2]-Math.cos(dir)*w*v]
-       gardenTile(garden,'brotes',p(start,-.829,0),p(start,.829,0),p(end,1,r*.177),p(end,-1,r*.059),leaf[(k+j)%5])
+       if(round)gardenTile(garden,'brotes',p(start,-1,.213),p(start,1,.093),p(end,.762,r*.037),p(end,-.824,r*.024),leaf[(k+j)%5])
+       else gardenTile(garden,'brotes',p(start,-.829,0),p(start,.829,0),p(end,1,r*.177),p(end,-1,r*.059),leaf[(k+j)%5])
      }
    }
  }

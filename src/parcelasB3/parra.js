@@ -30,3 +30,24 @@ export function cornerBoard({at,grade,face},u){
    for(let j=0;j<6;j++)face(c,null,p(j,-1),p(j+1,-1),p(j+1,1),p(j,1))
  }
 }
+
+// In F1154 the vine runs over the wooden joists, with green shoots
+// dropping in front of the lintel. Reuse the same leaf cutout, two
+// triangles per tuft, and the precise height of the supporting timber.
+export function vineOver(at,face,l,r,a,b,y){
+ const rng=random(1154),n=Math.ceil((r-l)/.59)
+ const leaf=()=>['#9aba72','#698559','#77a357','#b3bd5a'][Math.floor(rng()*4)]
+ const u=j=>l+(r-l)*j/n
+ for(let j=0;j<n;j++){
+   const x=u(j),w=u(j+1),height=y+.086+rng()*.213
+   const hang=(i,z)=>at(i,z,a-.063+.089*Math.sin(i*3))
+   face(leaf(),'brotes',hang(x-.12,y-.291-rng()*.372),hang(w+.141,y-.224-rng()*.533),
+     hang(w+.093,height+.106),hang(x-.101,height))
+   const m=3+Math.floor(rng()*2)
+   for(let k=0;k<m;k++){
+     const d=a+(b-a)*k/m,t=a+(b-a)*(k+1)/m
+     face(leaf(),'brotes',at(x-.122,height,d-.176),at(w+.173,y+.114,d-.116),
+       at(w+.102,height,t+.158),at(x-.124,y+.127,t+.21))
+   }
+ }
+}

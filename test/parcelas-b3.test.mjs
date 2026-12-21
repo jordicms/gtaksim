@@ -9,7 +9,10 @@ import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
 import {recipe,shell} from '../src/blocks.js'
 import {collides} from '../src/geo.js'
+import {edge as kerb,outer,opening} from '../src/viario/curbs.js'
 import plots from '../data/plots.json' with {type:'json'}
+import {cornerPlan} from '../src/parcelasA/esquinero.js'
+import {vegasGround} from '../src/parcelasB3/plantaVegas.js'
 import {towerBase} from '../src/parcelasB3/pilaresVegas.js'
 import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
@@ -21,18 +24,19 @@ const rows=lots.rows.filter(r=>limitesB3.some(v=>v.id===r.id))
 const row=id=>rows.find(r=>r.id===id)
 const block=id=>recipe([buildings[id]],0,0,height,()=>40,fronts).group[0]
 const zone=key=>rows.filter(r=>r.source.startsWith(key))
+const catastro=/^F(6221|6226|115[0-5]|1289|1290|1291|1337)$/
 
 test('B3 · firmas, geometría lejana, cercana y cierres con el mismo trazado que las colisiones',()=>{
  const ids=new Set()
  for(const [id,i,stamp,source,spec]of surveyedFaces){
-   if(!/^3[1-4][a-z]/.test(source)&&!['F6221','F6226'].includes(source))continue
+   if(!/^3[1-4][a-z]/.test(source)&&!catastro.test(source))continue
    assert.equal(edge(id,i).source,source,id+'/'+i)
    assert.ok(matches(buildings[id],i,stamp,spec))
    if(spec.domestic||spec.envelope?.domestic)
      assert.ok(!Object.values(fronts.get(buildings[id])||{}).some(f=>f.stores?.length),'local en '+id)
    ids.add(id)
  }
- assert.ok(ids.size>=53)
+ assert.ok(ids.size>=480)
  forms(...ids)
  assert.equal(rows.length,limitesB3.length)
  assert.equal(new Set(lots.rows.map(r=>r.id)).size,lots.rows.length)
@@ -67,6 +71,40 @@ test('B3 · los huecos de las terrazas superiores se sitúan en su planta',()=>{
    }
  }
  for(const id of [22423,22429,22441,22541,22543])assert.ok(seen.has(id))
+})
+
+test('B3 · paso entre el bordillo y los cierres, incluso en las aceras de 60 y 70 cm',()=>{
+ const plan=map.street.viario.b3
+ for(const [id,k]of [[317109207,-1],[317109207,1],[24003241,-1],[24034795,1],[24034796,-1],[24034796,1],[23995891,1]]){
+   const r=plan.runs.get(id)
+   let length=0
+   for(let t=.125;t<r.length;t+=.125){
+     const a=kerb(r,t,k),b=outer(r,t,k)
+     if(b<=a||opening(r,t,k))continue
+     length+=.125
+     const p=r.at(t,k*(a+b)/2)
+     if(s.walkable(p))continue
+     // A bin or a parked car can occupy the middle of Martí. The
+     // alternative must fit within this pavement, on the same side.
+     assert.ok(b-a>=.664&&(s.walkable(r.at(t,k*(a+.332)))||s.walkable(r.at(t,k*(b-.332)))),id+' '+k+' en '+p)
+   }
+   assert.ok(length>90,id)
+ }
+ for(const [id,n,d]of [[24003241,-600,-4],[24034796,-350,3]]){
+   const r=plan.runs.get(id)
+   assert.ok(s.safe(r.at(r.chain(n),d),.34),id+' observador')
+ }
+})
+test('Lleida · la curva rodea la piscina y deja girar al Pinar desde Borriana',()=>{
+ // Front sweep from the physics run EstacioEuropa at 5d29e3a.
+ const path=[[-642.85,-303.261],[-643.112,-304.173],[-643.507,-305.038],[-644.019,-305.837],
+   [-644.565,-306.596],[-645.131,-307.335],[-645.674,-308.084]]
+ for(let i=1;i<path.length;i++)assert.ok(lineSafe(s,path[i-1],path[i],1.04))
+ const pool=map.pools.find(p=>p.some(([x,z])=>x===-640&&z===-305.2))
+ assert.ok(pool)
+ const bend=lots.obstacles.filter(o=>o.lot?.startsWith('lleida-sureste-'))
+ assert.ok(bend.length>=4)
+ for(const o of bend)for(const p of pool)assert.ok(!collides(o.p,...p,.025))
 })
 
 test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
@@ -285,4 +323,106 @@ test('Oceania y Amèrica · malla de la pista, patio libre y peldaños tras el p
  assert.deepEqual(row('america-arcos').steps.slice(4,6),[3,.161])
  assert.equal(edge(1010,12).loggias.filter(l=>l.arc).length,2)
  assert.equal(edge(22288,0).cantilever[0],2.986)
+})
+
+test('B3.4 · se llega a los 56 umbrales, dos rampas y un paso sin hoja',()=>{
+ const fronts34=rows.filter(r=>r.source.startsWith('34')||/^F115[1-5]$/.test(r.source))
+ assert.equal(checkDoors(fronts34),56)
+ const open=[],ramps=[]
+ let cars=0
+ for(const r of fronts34)for(const e of r.entries||[]){
+   if(e.w<=2.65)continue
+   cars++
+   assert.ok(s.safe(r.point(e.u,-1.36),1.126),r.id)
+   assert.equal(s.safe(r.point(e.u,e.recess??0),1.126),!e.leaf,r.id)
+   if(!e.leaf)open.push(r.id)
+   if(e.basement){
+     ramps.push(r.id)
+     const a=lots.ramps.find(g=>g.lot===r.id&&g.u===e.u)
+     assert.ok(a.start>0&&a.depth>a.start)
+     assert.ok(!s.walkable(r.point(e.u,1.228)),r.id)
+   }
+ }
+ assert.equal(cars,27)
+ assert.deepEqual(open,['vegas-patio-abierto'])
+ assert.deepEqual(ramps.sort(),['america-bajada','america-ondas'])
+ assert.equal(row('vegas-dos').entries[0].w,2.433)
+})
+test('Europa · los dos pórticos se pueden cruzar bajo ambos arcos, sin atravesar el pilar',()=>{
+ for(const [id,i]of [[507,2],[513,1]]){
+   const spec=edge(id,i).cornerPorch
+   assert.equal(spec.arches.length,2)
+   assert.ok(spec.arches.every(h=>h>1))
+   const {at}=cornerPlan(block(id).p,i,spec)
+   assert.ok(!s.walkable(at(.12,.12)))
+   assert.ok(lineSafe(s,at(1.34,-.61),at(1.34,1.42)))
+   assert.ok(lineSafe(s,at(1.34,1.42),at(-.61,1.42)))
+   assert.ok(!s.walkable(at(1.34,spec.depth+.06)))
+ }
+ const left=row('ramal-patio'),right=row('ramal-listones')
+ assert.deepEqual(left.a,right.b)
+ assert.ok(lineSafe(s,[-211.504,-280.571],[-210.61,-302.343]))
+ assert.equal(row('europa-ramal-palma').plot,1284)
+})
+test('Amèrica · el mirador curvo ocupa el jardín y las lamas dejan el hueco de la cochera',()=>{
+ const [t,,d]=edge(519,0).glazedBay
+ const [b,a]=block(519).p,frame=lineFrame({a,b})
+ const u=t*frame.length
+ assert.ok(!s.walkable(frame.point(u,-d+.082)))
+ assert.ok(s.walkable(frame.point(u,-d-.537)))
+ const gate=row('america-antracita')
+ assert.equal(gate.entries.length,2)
+ assert.equal(row('vegas-antracita').entries,undefined)
+ assert.equal(edge(942,1).loggias[0].d,.424)
+ assert.equal(block(1225).levels,1)
+ assert.equal(row('america-balaustres').plot,1174)
+ for(const id of ['america-anillos','europa-anillos','escoin-seto']){
+   const hedge=row(id)
+   assert.ok(!s.walkable(hedge.point(hedge.length*.46,.2)))
+ }
+})
+test('Las Vegas 1 · planta baja diáfana, nueve cuerpos, dos cajas de escalera y vestíbulo',()=>{
+ let piers=0
+ for(const id of [447,449,450,451,452,455,456,457,458]){
+   assert.equal(block(id).levels,11)
+   const profile=edge(id,0).vegas
+   piers+=profile.piers.length
+   for(const ring of vegasGround(profile)){
+     const centre=[0,1].map(k=>ring.reduce((n,p)=>n+p[k],0)/ring.length)
+     assert.ok(!s.walkable(centre))
+     assert.ok(!s.safe(centre,.05))
+   }
+ }
+ assert.equal(piers,34)
+ for(const id of [448,454])assert.equal(block(id).levels,12)
+ for(const p of [[-215,-214],[-196,-214],[-211.151,-214.483]])assert.ok(!s.walkable(p))
+ // A straight path at X=-205.384 brushes the offset pier by 5 cm.
+ // Pass between that rear pier and the metal post at the front.
+ assert.ok(!s.walkable([-205.384,-209.877],.334))
+ for(const x of [-222.173,(-205.883-204.146)/2,-200.318,-189.675,-179.215]){
+   assert.ok(lineSafe(s,[x,-221.452],[x,-207.908]),'paso '+x)
+ }
+ assert.deepEqual(row('vegas-azul').a,row('vegas-cochera').b)
+})
+test('Las Vegas y Àfrica · puerta en la medianera, patio abierto y calado de la esquina',()=>{
+ const r=row('vegas-patio-abierto'),lateral=row('vegas-patio-medianera')
+ assert.equal(r.entries[0].w,3.91)
+ assert.deepEqual(lateral.a,r.a)
+ assert.ok(lineSafe(s,r.point(1.95,-3.117),r.point(1.95,12.803)))
+ assert.ok(!s.walkable(lateral.point(3.795,.108)))
+ assert.equal(lateral.entries[0].w,4.212)
+ assert.deepEqual(row('vegas-calado').a,r.b)
+ assert.equal(row('vegas-hilera-0').entries.length,1)
+})
+test('Mossén Escoin · bocas norte y sur, giro y remate con la obra de A',()=>{
+ assert.ok(lineSafe(s,[-317.174,-240.683],[-314.665,-282.261]))
+ assert.ok(lineSafe(s,[-307.4,-239.8],[-311.7,-204.6]))
+ assert.ok(lineSafe(s,[-311.7,-204.6],[-295.7,-210.2]))
+ assert.ok(lineSafe(s,[-295.7,-210.2],[-292.7,-203.4]))
+ assert.equal(row('vegas-cinco-3').entries.length,1)
+ assert.deepEqual(row('escoin-palilleria-fin').b,lots.rows.find(r=>r.id==='escoin-palilleria-larga').a)
+ assert.deepEqual(row('escoin-patio-piscina').b,row('escoin-palilleria-fin').a)
+ const passage=row('vegas-cinco-3').b,opposite=row('vegas-hilera-0').a
+ assert.ok(Math.hypot(...passage.map((v,k)=>v-opposite[k]))>4)
+ for(const p of [[-307.579,-237.044],[-307.71,-236.498],[-308.654,-229.325]])assert.ok(s.safe(p,1.126))
 })

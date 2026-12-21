@@ -142,6 +142,23 @@ import {torresVegas} from '../parcelasB3/torresVegas.js'
 import {olivosVegas} from '../parcelasB3/olivosVegas.js'
 import {testerosVegas} from '../parcelasB3/testerosVegas.js'
 import {terrazasVegas} from '../parcelasB3/terrazasVegas.js'
+import {frontonesAfrica} from '../parcelasB3/frontonesAfrica.js'
+import {porcheEuropa} from '../parcelasB3/porcheEuropa.js'
+import {linterna} from '../parcelasB3/linterna.js'
+import {parejaAfrica} from '../parcelasB3/parejaAfrica.js'
+import {calEuropa} from '../parcelasB3/calEuropa.js'
+import {patiosEscoin} from '../parcelasB3/patiosEscoin.js'
+import {salmonVegas} from '../parcelasB3/salmonVegas.js'
+import {amarreAmerica} from '../parcelasB3/amarreAmerica.js'
+import {patiosEuropa} from '../parcelasB3/patiosEuropa.js'
+import {balaustres} from '../parcelasB3/balaustres.js'
+import {pareadasVegas} from '../parcelasB3/pareadasVegas.js'
+import {testerosLimite} from '../parcelasB3/testerosLimite.js'
+import {bloqueVegas} from '../parcelasB3/bloqueVegas.js'
+import {cocherasVegas} from '../parcelasB3/cocherasVegas.js'
+import {filaVegas} from '../parcelasB3/filaVegas.js'
+import {porchesVegas} from '../parcelasB3/porchesVegas.js'
+import {patioRamal} from '../parcelasB3/patioRamal.js'
 import {clot} from '../parcelasB3/clot.js'
 import {bayerB3} from '../parcelasB3/bayer.js'
 import {tamarindo} from './tamarindo.js'
@@ -149,6 +166,9 @@ import {tamarindo} from './tamarindo.js'
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
 export const surveyedFaces=[
+ ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
+ ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
+ ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
  ...terrazasVegas,...testerosVegas,...olivosVegas,...torresVegas,...villaEuropa,...parejaEuropa,...plantaAmerica,
  ...jardinesLargos,...parejasPista,...villasPlanas,...cruceOceania,...alacant,...terramar,...pinones,
  ...ediculo,...casasSalmon,...tirantB3,...aulas,...clot,...bayerB3,...casco,

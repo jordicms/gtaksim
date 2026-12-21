@@ -1,3 +1,5 @@
+import {bayPlan} from '../parcelasB3/miradorSalmon.js'
+import {vegasGround} from '../parcelasB3/plantaVegas.js'
 import {towerBase} from '../parcelasB3/pilaresVegas.js'
 import {galleryPlan} from './terrazasAbiertas.js'
 import {cornerPlan} from './esquinero.js'
@@ -36,6 +38,10 @@ export function privateGround(map){
      arcades.set(id,[ring,...piers])
      continue
    }
+   if(f.vegas){
+     arcades.set(id,vegasGround(f.vegas))
+     continue
+   }
    if(f.twin){
      arcades.set(id,towerBase(b.p))
      continue
@@ -65,11 +71,15 @@ export function privateGround(map){
      arcades.set(id,porticoPlan(b.p,i,f.colonnade).piers)
      continue
    }
-   if(!slots?.length&&!f.turret)continue
+   if(!slots?.length&&!f.turret&&!f.glazedBay)continue
    const a=b.p[i],end=b.p[(i+1)%b.p.length],len=dist(a,end)
    const dx=(end[0]-a[0])/len,dz=(end[1]-a[1])/len
    const point=(u,d)=>[a[0]+u*dx-dz*d,a[1]+u*dz+dx*d]
    if(!replacements.has(id))replacements.set(id,[])
+   if(f.glazedBay){
+     replacements.get(id)[i]=bayPlan(len,f.glazedBay).reverse().map(([u,d])=>point(len-u,-d))
+     continue
+   }
    if(f.turret){
      replacements.get(id)[i]=stairCurve(len,f.turret).reverse().map(([u,d])=>point(len-u,-d))
      continue
