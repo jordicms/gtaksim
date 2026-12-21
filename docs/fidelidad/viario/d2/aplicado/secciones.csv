@@ -1,0 +1,33 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,tambien_en,bahias,pasos,bocas,vados,plazas,plazas_ocupadas
+23910343,"Gran Avinguda Jaume I",sí,20,4,4.4,0,2.40,b1,—,"",0,3,0,0,0
+23945576,"Benicàssim",no,208,5.3,6.6,0,1.47,b1,—,"",0,4,0,0,0
+24004567,"Benicàssim",no,50,11.7,9.899999999999999,0,0,b1,—,"",0,2,0,0,0
+24018654,"Carrer de Sant Pasqual",no,55,4,4.4,1.53–3.48,1.20,b1,—,"izq 11–53 m · 1.95 m · sin pintar",0,1,0,7,2
+24018662,"Carrer dels Frares",sí,270,2.9,4.4,0.68–3.55,1.05–3.00,b1,—,"izq 23–39 m · 1.95 m; izq 52–94 m · 1.95 m; izq 108–158 m · 1.95 m; izq 188–246 m · 1.95 m; der 23–37 m · 1.95 m + 0.5 m de ensanche; der 107–167 m · 1.95 m + 0.5 m de ensanche; der 189–246 m · 1.95 m + 0.5 m de ensanche",2,5,1,44,24
+24018718,"Carrer de Lluís Vives",sí,48,3.1,4.4,1.15,0.60–1.91,b1,—,"der 15–40 m · 1.95 m · sin pintar",0,1,0,4,1
+24018719,"Carrer del Castell Sufera",sí,48,3.8,4.4,0.85,0.85,b1,—,"",0,1,0,0,0
+24035564,"Avinguda del Ferrocarril",sí,62,4.1,4.4,0,0.23–1.83,b1,—,"",1,5,0,0,0
+24844159,"Carrer dels Quatre Vents",sí,73,3.2,4.4,0.70,0.07–1.94,b1-ras,—,"der 30–47 m · 1.95 m · sin pintar",0,1,0,2,1
+26209633,"Benicàssim",no,14,7.6,4.4,0,0,b1,—,"",0,3,0,0,0
+32791124,"Gran Avinguda Jaume I",no,23,6.2,6.6,1.80–3.85,1.87–3.92,b1,—,"izq 8–21 m · 2.05 m; der 8–21 m · 2.05 m",0,1,0,4,1
+37524407,"Carrer dels Frares",sí,54,3.6,4.4,1.12,1.65–3.70,b1,—,"der 8–19 m · 2.05 m; der 31–46 m · 2.05 m",1,5,0,3,2
+37524408,"Gran Avinguda Jaume I",sí,21,4,4.4,0,2.40,b1,—,"",0,4,0,0,0
+145411797,"Avinguda del Ferrocarril",sí,143,3.7,4.4,0,0,b1,—,"",0,3,0,0,0
+214434074,"Benicàssim",no,38,11.6,9.899999999999999,0,0,b1,—,"",0,3,0,0,0
+224867479,"Carrer dels Frares",no,369,6.6,6.6,0,1.52,b1,—,"",2,8,0,0,0
+297971756,"Benicàssim",no,135,4.2,4.4,0,0,b1,—,"",0,2,0,0,0
+469217222,"Benicàssim",no,20,11.7,13.2,0,0,b1,—,"",0,3,0,0,0
+469675235,"Benicàssim",no,84,11.2,6.6,0,0,b1,—,"",0,1,0,0,0
+511552764,"Gran Avinguda Jaume I",sí,19,4,4.4,0,2.40,b1,—,"",0,4,0,0,0
+511552765,"Gran Avinguda Jaume I",sí,22,4,4.4,0,2.40,b1,—,"",0,4,0,0,0
+515062904,"Carrer dels Frares",sí,61,3.7,4.4,1.07,1.60–3.65,b1,—,"der 39–49 m · 2.05 m; der 20–27 m · 2.05 m",1,7,1,1,1
+545878488,"Gran Avinguda Jaume I",no,28,6.2,6.6,1.80–3.85,1.87–3.92,b1,—,"izq 2–20 m · 2.05 m; der 2–20 m · 2.05 m",1,2,0,6,5
+545878489,"Gran Avinguda Jaume I",no,43,6.4,6.6,1.77–3.82,1.87–3.92,b1,—,"izq 12–35 m · 2.05 m; der 12–35 m · 2.05 m",1,4,0,8,5
+586081270,"Carrer dels Frares",no,237,6.1,6.6,1.55–3.60,2.02–4.07,b1,—,"der 23–48 m · 2.05 m; der 68–126 m · 2.05 m; der 153–208 m · 2.05 m; izq 32–53 m · 2.05 m; izq 69–124 m · 2.05 m",3,7,0,33,16
+586081273,"Carrer de Sant Pasqual",no,50,4.5,4.4,0,0,b1,—,"",0,3,0,0,0
+586081278,"Carrer d'Albacete",no,123,3.5,4.4,0.51–3.30,0.51–0.84,b1,—,"izq 5–85 m · 1.95 m · sin pintar",0,3,0,13,7
+586083763,"Benicàssim",no,154,6.94,6.6,0.75–2.48,1.05–3.92,b1-ras,D1,"der 130–154 m · 3.01 m · sin pintar",0,2,0,4,2
+1017310422,"Gran Avinguda Jaume I",no,24,6.2,6.6,1.80–3.74,1.87–3.81,b1,—,"izq 8–16 m · 2.05 m; der 8–16 m · 2.05 m",0,3,0,2,0
+1050525545,"Avinguda del Ferrocarril",sí,20,3.9,4.4,0,0,b1,—,"",0,1,0,0,0
+1201351792,"Benicàssim",no,28,11.2,9.899999999999999,0,0,b1,—,"",0,3,0,0,0
+1551509162,"Carrer d'Albacete",sí,52,3.1,4.4,0.35–2.30,1.55,b1,—,"izq 17–49 m · 1.95 m · sin pintar",1,1,2,3,2

@@ -47,7 +47,7 @@ function openView(){
  $('alta').setAttribute('aria-pressed',mode==='Alta')
  $('eco').setAttribute('aria-pressed',mode==='Eco')
  $('frame').alt=label+' · '+mode+' · vista de partida'
- const src='antes/'+mode+'-'+name+'.webp'
+ const src='partida/'+mode+'-'+name+'.webp'
  if($('frame').getAttribute('src')!==src)$('frame').src=$('full').href=src
  $('source').textContent=source?'Foto V'+source+' · '+date:'Cámara complementaria'
  $('note').textContent=note||'No hay fotografía equivalente desde este punto. Contrastar el trazado con la ortofoto y los límites de las parcelas.'

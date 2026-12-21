@@ -1,60 +1,99 @@
-# D2 · Del recinto a Els Terrers por el carrer dels Frares
+# Viario D2 · Del recinto a Els Terrers por el carrer dels Frares
 
-**Propuesta para después de integrar D1.** Ocho casillas contiguas de D. El juego conserva el viario que había aquí. Los estudios, las medidas y las imágenes de esta carpeta quedan fuera de la compilación. El [inventario de avance](../avance.json) se mantiene en **98 de 167** en la candidata. Siguen pendientes 42 de D y 27 de E.
+[Comparar en el juego](comparar.html) · [Pruebas](pruebas.md) · [Fotos de calle](calle.md) · [Fuentes y método](lecturas.md) · [Estudio previo](estudio.md) · [Aquarama y la bajada a la playa](accesos.md)
 
-[Abrir las 56 vistas en Alta y Eco](vistas.html) · [Fotos de calle](calle.md) · [Fuentes y método](lecturas.md) · [Aquarama y la bajada a la playa](accesos.md) · [Probar D1](../d1/jugar.html)
+D2 enlaza el lateral del recinto, donde acababa [D1](../d1/README.md), con la playa. Baja de la T de Tauro a Ferrandis por Frares y sigue por el lateral hasta la puerta de Aquarama. Las ocho casillas del [estudio](estudio.md) están aplicadas. El [inventario](../avance.json) pasa de 98 a **106 de 167**.
 
-[![Plano de la propuesta con los recorridos actuales entre D1, Aquarama y Els Terrers](corredor.png)](corredor.png)
+Son 32 ejes con sección propia, 13 pasos de peatones, 134 plazas estimadas con 69 coches y 121 elementos colocados. Los datos de lo aplicado son las [secciones](aplicado/secciones.csv), el [mobiliario](aplicado/mobiliario.csv), las [rasantes](aplicado/rasantes.csv), los [cruces](aplicado/empalmes.csv) y las [llegadas](aplicado/llegadas.csv). Las tablas que no están en la carpeta `aplicado` son las del estudio.
 
-## Por qué este bloque
+## Casillas
 
-Propongo enlazar **−6,4** con **−7,5 · −6,5 · −5,5 · −4,5 · −3,5 · −2,5 · −1,5**. El primer tramo prolonga el lateral del recinto de D1 hasta la T de Tauro. Por la derecha del plano se llega al paseo y por el lateral se sigue hasta el acceso de Aquarama. La selección cubre el cruce ciclista completo, la glorieta de Jaume I y la salida a pie a la playa. Las ocho casillas figuran en la selección de Jordi y se tocan por lados.
+| Casilla | Estado | Eje con sección (m) | Sin sección (m) | Pasos | Plazas | Coches | Vistas |
+|---|---|---:|---:|---:|---:|---:|---|
+| `-6,4` | sección | 336 | 0 | 1 | 4 | 2 | [empalme](comparar.html#empalme), [curva](comparar.html#curva), [tauro](comparar.html#tauro), [stop-frares](comparar.html#stop-frares), [cebra-tauro](comparar.html#cebra-tauro), [margen](comparar.html#margen) |
+| `-7,5` | parcial | 270 | 342 | 0 | 0 | 0 | [repsol](comparar.html#repsol), [surtidores](comparar.html#surtidores), [pista](comparar.html#pista), [nacional](comparar.html#nacional), [cipreses](comparar.html#cipreses), [puerta](comparar.html#puerta), [separacion](comparar.html#separacion) |
+| `-6,5` | parcial | 261 | 152 | 0 | 0 | 0 | [explanada](comparar.html#explanada), [buddha](comparar.html#buddha), [aparcamiento](comparar.html#aparcamiento) |
+| `-5,5` | parcial | 260 | 18 | 0 | 0 | 0 | [bolera](comparar.html#bolera), [kristal](comparar.html#kristal), [barko](comparar.html#barko), [bandas](comparar.html#bandas), [paso-bici](comparar.html#paso-bici), [ciclo](comparar.html#ciclo) |
+| `-4,5` | sección | 411 | 0 | 4 | 28 | 15 | [ferrocarril](comparar.html#ferrocarril), [stop-bici](comparar.html#stop-bici), [isleta](comparar.html#isleta), [campo](comparar.html#campo), [chales](comparar.html#chales), [quatre-vents](comparar.html#quatre-vents), [rejilla](comparar.html#rejilla), [pistas](comparar.html#pistas) |
+| `-3,5` | sección | 725 | 84 | 7 | 57 | 27 | [mas-frares](comparar.html#mas-frares), [albacete](comparar.html#albacete), [nariz](comparar.html#nariz), [sur](comparar.html#sur), [ida](comparar.html#ida), [mediana](comparar.html#mediana), [jaume-norte](comparar.html#jaume-norte), [jaume-sur](comparar.html#jaume-sur), [glorieta](comparar.html#glorieta), [sant-pasqual](comparar.html#sant-pasqual), [callejon](comparar.html#callejon), [giro](comparar.html#giro), [sufera](comparar.html#sufera) |
+| `-2,5` | sección | 257 | 0 | 1 | 37 | 20 | [vados](comparar.html#vados), [vives](comparar.html#vives), [forn](comparar.html#forn), [garajes](comparar.html#garajes) |
+| `-1,5` | sección | 47 | 180 | 0 | 8 | 5 | [frares-mar](comparar.html#frares-mar), [parada](comparar.html#parada), [marquesina](comparar.html#marquesina), [cruce](comparar.html#cruce), [terrers](comparar.html#terrers), [espejo](comparar.html#espejo), [estrecho](comparar.html#estrecho), [escalera](comparar.html#escalera), [madera](comparar.html#madera) |
+| **Total** | | **2.567** | **776** | **13** | **134** | **69** | |
 
-Se compararon [cuatro grupos de ocho casillas](controles.json) sobre [18 rutas del GPS](gps.csv). La tabla cuenta los metros **dentro de cada propuesta** desde la salida 12 de D1. Los trayectos completos son de 1.086,61 m hasta Frares junto al mar y 413,67 m hasta el coche en Aquarama. Desde la avenida de Castelló se recorren 1.392,65 y 719,72 m, con los mismos metros cubiertos que en la tabla para cada opción.
+«Parcial» quiere decir que quedan vías rodadas sin sección, incluidas las privadas. En −1,5 los metros sin sección de D2 son los de Ferrandis, que ya tenía la suya. En −3,5 son los arcos de la glorieta, que se dibujan como anillo.
 
-| Selección | Hacia la playa | Hacia Aquarama | Qué deja fuera |
-|---|---:|---:|---|
-| **Frares** | **1.079,96 m** | **375,29 m** | La parte interior del aparcamiento en la fila 6 y el primer tramo ya en D1. |
-| Casco | 183,68 m | 0 m | Tauro, el acceso norte del parque y la conexión final con Ferrandis. |
-| Enlace y aparcamiento | 692,00 m | 407,03 m | La glorieta de Jaume I, la calle de sentido único y la salida al mar. |
-| Ferrocarril | 405,22 m | 209,48 m | La continuidad por el lateral al salir de D1 y el último tramo de Frares. |
+## Rasantes, antes que pintura
 
-Hay otras prioridades posibles. Desde la N-340 hasta el parque, la opción del enlace cubre 785,44 m frente a 407,46 m. Desde Ferrocarril hacia la playa, la opción del casco cubre 622,14 m frente a 396,95 m. La elección de Frares conserva el recorrido largo desde Castelló y la bifurcación de Tauro en el mismo bloque.
+El estudio encontró pendientes del 21 % en Ferrocarril y en la pista ciclista. No venían del relieve. El juego calcula la altura según la distancia a la costa, y la línea de costa salta mar adentro al seguir el espigón de Els Terrers. Ese salto levantaba una loma transversal, con hasta 2,6 m de más junto a la isleta de Ferrocarril.
 
-La referencia de coche junto al mar es (−161,02, 1030,74), en el eje 24018662 antes del STOP. Los **1.427,53 m del regreso** a la salida 12 incluyen 989,59 m dentro de la propuesta. Desde Jaume I, Frares es de sentido único hacia la playa. La vuelta sale a Ferrandis y usa el carrer els Terrers por −1,6, −2,6 y −3,6. Mantener ese rodeo como control externo. La aproximación desde la N-340 también sale del bloque por −7,4.
+- **Loma del espigón.** [sinEspigon](../../../../src/viario/d2/rasante.js) descuenta ese salto solo en su franja. No se ha usado la cota bruta del MDT ni se ha tocado el bancal de la bolera.
+- **Puerta de Aquarama.** El terreno de la sala y el del parque se cortaban en Z = 1049, con un escalón de 21,2 cm. Ahora la cota continúa de uno a otro.
+- **Resultado.** La pendiente máxima en los ejes de D2 pasa del 21,7 al 8,8 %. El mayor salto en 10 cm pasa de 21,4 a 0,9 cm. Ver [antes](aplicado/rasantes-antes.csv) y [después](aplicado/rasantes.csv).
 
 ## Ficha de cada casilla
 
-La [tabla de casillas](casillas.csv) suma **6.006,41 m de ejes**, incluidos los auxiliares e interiores. Los 95 ejes se dividen en [123 fragmentos](ejes.csv). El total de cada casilla coincide al metro con `sectores.json`. Se suma antes de redondear las ocho longitudes, lo que explica un centímetro de diferencia con la tabla. En las fichas, las referencias V remiten a [fotos fechadas](calle.md) y los números de corte a [las 69 secciones](secciones.csv). Los anchos son estimaciones en planta de la banda indicada. Las fotos documentan el aspecto y los encuentros. Las pendientes del apartado siguiente proceden del motor.
+Los anchos son estimaciones en planta sobre la ortofoto y las fotos de calle. No son un levantamiento.
 
-| Casilla · longitud | Referencias y escenas de partida | Intervención que se propone comprobar |
-|---|---|---|
-| **−6,4** · 336,60 m | V1–5, V15, V24–25 · cortes 1–4, 15, 23–24 · [empalme](vistas.html#empalme) y [Tauro](vistas.html#stop-frares) | Pasar de cordón a bionda en la curva, con rodadura de 7,2 a 7,4 m y luego 6,7 m. Despejar Morales y Caravanas. El STOP y la cebra cortan la boca de Frares. No hay paso recto a Repsol. |
-| **−7,5** · 939,29 m | V8–17 · cortes 7–8, 16–22 · [gasolinera](vistas.html#repsol), [N-340](vistas.html#nacional) y [puerta](vistas.html#puerta) | Separar los 7,2–7,3 m del tronco, arcenes y cuñas de incorporación del lateral de 5,1–5,4 m. Mantener ceda, flechas, malla y cipreses. Verificar los surtidores y el camino oculto antes de abrir accesos. |
-| **−6,5** · 640,24 m | V6–11, V25 · cortes 5–6, 9–14, 25 · [Buddha](vistas.html#buddha) y [aparcamiento](vistas.html#aparcamiento) | Distinguir la acera que termina junto al poste, la maniobra de la sala y el vial de la explanada, que pasa de 5,9 a 4,2 m. Conservar ambas llegadas al parque. Corroborar el cierre de 297971756 y la vista de 2018. |
-| **−5,5** · 610,03 m | V25–34 · cortes 26–29, 31, 36–37 · [bolera](vistas.html#bolera), [bandas](vistas.html#bandas) y [paso bici](vistas.html#paso-bici) | Calzada de 6,9–7,3 m. Dar continuidad a la acera de hormigón en el lado de los locales y a la cuneta opuesta. Distinguir la explanada de grava y los dos pares de bandas blancas de los pasos de peatones. |
-| **−4,5** · 771,46 m | V29–40 · cortes 30, 32–35, 38–40, 43 · [STOP ciclista](vistas.html#stop-bici), [isleta](vistas.html#isleta) y [rejilla](vistas.html#rejilla) | Resolver el carril de coche de 3,1–3,7 m y la bici verde de doble sentido de 2,9–3,1 m con radios distintos. Conservar las dos detenciones, la marca de 30, balizas e isleta. Tras el cruce hay 6,1–6,2 m de rodadura, alcorques y cordones. El ceda de Quatre Vents y la rejilla preceden a la cebra. |
-| **−3,5** · 1.115,74 m | V39–54 · cortes 41–42, 44–56, 61 · [Albacete](vistas.html#albacete), [mediana](vistas.html#mediana), [glorieta](vistas.html#glorieta) y [Sufera](vistas.html#sufera) | Mantener el desfase entre bocas de Albacete, el refugio, los dos ramales de 3,6 y 3,7 m, el seto de la glorieta y las cebras de Jaume I. El anillo de 7,4–7,7 m requiere comprobar las marcas. Confirmar sentido de Albacete sur y prioridad del callejón de Sant Pasqual. Sufera sale hacia el mar. |
-| **−2,5** · 901,19 m | V54–62 · cortes 57–59, 62 · [Lluís Vives](vistas.html#vives), [horno](vistas.html#forn) y [garajes](vistas.html#garajes) | Carril de unos 3,5 m entre dos bandas de estacionamiento. Cortar el cordón en vados, jardineras, accesos y la cebra del horno. Verificar aceras de 1,2–1,4 m y puertas frente a Vives. Los ejes interiores requieren contraste con arquitectura. |
-| **−1,5** · 691,85 m | V63–72 · cortes 60, 63–69 · [STOP](vistas.html#frares-mar), [parada](vistas.html#parada) y [bajada](vistas.html#escalera) | Encajar el giro en T, la plataforma del autobús y el paso desplazado. Rodadura de 6,0–6,3 m en Ferrandis y bici roja de unos 2,2 m por detrás de la parada. Enlazar la acera del mar con el pasillo estrecho, la escalera y la pasarela existente. |
+### −6,4 · Empalme con D1 y T de Tauro
 
-## Punto de integración previo
+El lateral sigue con los 6,94 m, las aceras a ras y el cordón de D1. El cordón y la acera interior se cierran en curva. En la boca de Frares hay raya de detención, STOP pintado y en poste, y la cebra detrás. Se conservan la loseta roja, las caravanas y el taller. El árbol genérico de la esquina de Tauro desaparece, porque no figura en V4 ni en V5.
 
-Antes de sustituir las imágenes de partida, repetir la [comprobación de continuidad](../../../../scripts/viario-d1/continuidad-abc.mjs) con la nueva base. El 21 de diciembre se amplió la [comparación de D1](../d1/integracion.md#comparación-con-el-trabajo-paralelo) a una copia aislada de arquitectura B4 `cf0bc47`. El resultado coincide byte a byte con [el control de A–C](../d1/continuidad-abc.csv) en los 15 bloques, con 331 tramos y 250.396 muestras laterales. El único fichero común de código de las dos ramas sigue siendo [survey.js](../../../../src/survey.js). Mantener las referencias de arquitectura a `streetSide` y los ajustes de acera y aproximación de D1.
+Vistas: [empalme](comparar.html#empalme), [curva](comparar.html#curva), [stop-frares](comparar.html#stop-frares).
 
-La revisión móvil `540eed8` comparte [main.js](../../../../src/main.js) con D1. Comparando cada rama desde su base, los avisos móviles modifican el registro en `keepOnDevice` y la gestión de errores de `boot`. D1 solo consulta el nombre del paso inferior en `hud`. Conservar las tres intervenciones. Se han cotejado revisiones separadas. Queda por probar su ejecución conjunta en el siguiente punto de integración.
+### −7,5 · N-340, Repsol y puerta del parque
 
-## Orden propuesto tras la integración
+La Nacional tiene dos carriles de 3,6 m, arcenes de unos 2 m y 1,75 m más ante la gasolinera, que terminan en cuña. El lateral queda en 5,3 m sin raya central. No se tocan la marquesina, los surtidores, los cipreses ni la tapia. La pista del oeste (46581980) y los viales de Repsol conservan su dibujo.
 
-1. **Fijar los encuentros.** Volver a medir los [27 cruces internos y 51 exteriores](empalmes.csv) sobre el código que se vaya a integrar. Arrancar en 586083763, (−1057,17, 720,00), a 28,288 m en el juego. D1 llega con 6,94 m de [calzada](../d1/secciones.csv) y ya están probados [los dos lados](../d1/empalmes.csv). Enlazar hacia el corte 1 sin escalón. Usar el reparto por posición de [los lotes](../../../../src/viario/lots.js), en particular en 24004567, que sale y vuelve a entrar, y en los tres cruces de la pista ciclista por X = −720.
-2. **Resolver las rasantes antes de pintar.** Mantener el lateral y la N-340 independientes. En la puerta del parque estudiar los [tres saltos de terreno](lecturas.md#relieve). En Frares prever cotas comunes para boca, cebra, bici y aceras. Las [lecturas de la candidata](cotas.csv) detectan un 21,44 % longitudinal local en 24035564 junto a (−703,29, 933,80) y un −22,05 % en 827671953 junto a (−710,07, 933,95). En la bolera aparece un 14,69 % transversal sobre 3,30 m en (−779,82, 932,53). Son puntos concretos del relieve **actual del juego**. Contrastar cada desnivel con los puntos próximos del MDT, los accesos y una medición local antes de decidir una rasante. No elevar el paseo al valor bruto del MDT ni desplazar el bancal de la bolera.
-3. **Probar el cruce entero de Ferrocarril y la glorieta.** Comparar la posición de las ruedas y la trayectoria de los coches con la pista 827671953 y las líneas de detención. La bicicleta y la calzada cambian de dirección en puntos distintos. La [futura ampliación y el anuncio de un badén](lecturas.md#fuentes-y-vigencia) requieren una comprobación de obra terminada. Verificar el giro prohibido de Frares a Sufera y el obligatorio a la derecha desde Sufera. El retorno por Els Terrers se ensaya también fuera del bloque.
-4. **Proteger los destinos y las fincas.** Los [diez controles comerciales](llegadas.csv) suman 264,13 m a pie desde las paradas del GPS. El espacio de Kristal y El Barko ya tiene 15 posiciones en [ocio.js](../../../../src/ocio.js). Reservar las entradas de ambos sin duplicar plazas. Mas dels Frares y Gorilla Box comparten parada de coche en (−530,77, 999,79). Este último continúa 146,55 m a pie y sale del bloque. En Forn García, la ficha en (−222,60, 1026,35) y el encuadre de llegada en (−223,96, 1034,88) están en aceras opuestas. Verificar la cebra y ambas aceras antes de reservar mobiliario. Tratar con arquitectura los [diez tramos auxiliares con contacto](contactos.csv) y dejar fuera de la calle pública los interiores sin acceso acreditado.
-5. **Terminar la transición de Ferrandis.** La [sección urbana](../../../../src/survey.js) ya conoce la boca en Z = 1030,7 y la cebra en 1039,3. [Els Terrers](../../../../src/terrers.js) reconoce tramos de la avenida desde esa cebra y toma 1045 como inicio del ámbito. Comprobar la [superficie de la avenida](../../../../src/terrersRoad.js) y la [madera](../../../../src/boardwalks.js) antes de colocar ninguna pieza. Medir el quiebro, las alturas y el pasamanos de [la salida a la playa](accesos.md#del-stop-de-frares-a-la-madera). Mantener un solo paso, una sola superficie transitable y los cerramientos reales.
+Vistas: [repsol](comparar.html#repsol), [nacional](comparar.html#nacional), [puerta](comparar.html#puerta).
 
-## Qué repetir antes de dar D2 por bueno
+### −6,5 · Buddha, aparcamiento y vial de la explanada
 
-- Usar las [56 cámaras](camaras.json) y la [posición real de cada captura](capturas.json) para registrar de nuevo la base tras la integración y después comparar a la misma hora, con Alta y Eco. Conservar por separado estas 112 imágenes de referencia de `02aa7ef`.
-- Verificar las 18 trazas GPS, conducción con los cuatro vehículos y física activa en los cambios de rasante, las detenciones en cada brazo, el tráfico cruzado, el paso en ambos sentidos por las cebras y los regresos. Las 33.527 muestras libres en ejes de coche solo comprueban un disco centrado. Falta ensayar cada giro con el coche completo.
-- Repetir las diez llegadas, los 25 destinos que comparten aparcamiento y la [prueba del corte de Aquarama](accesos.md#qué-ocurre-al-cerrar-el-acceso). Verificar vados, aceras, los 62,10 m a pie hasta la madera y el regreso, con todos los obstáculos. Medir los tres cortes sin ancho fiable y documentar lo que siga sin poder acreditarse.
-- Repetir las [pruebas de D1](../d1/pruebas.md), controles A–C y `npm run check` en la futura candidata. No sumar casillas por haber medido la geometría. **D2 termina aquí como estudio.**
+El tramo de loseta con bordillo acaba antes de la tapia, como en V7. El vial de la explanada baja de 5,9 a 4,2 m. El interior de Aquarama se deja como estaba.
+
+Vistas: [buddha](comparar.html#buddha), [explanada](comparar.html#explanada), [aparcamiento](comparar.html#aparcamiento).
+
+### −5,5 · Frares junto a la bolera
+
+Calzada de 7,3 m, acera de hormigón del lado de los locales y tierra enfrente. La acera se interrumpe en la explanada de Kristal y El Barko, que conserva su pavimento y sus 15 plazas de [ocio.js](../../../../src/ocio.js). Los dos pares de bandas blancas cerca de X = −750 son de aviso y no cebras. Se añade la señal que prohíbe girar a la derecha. La entrada de servicio sin salida (26181776) queda sin tráfico de paso, porque los coches se atascaban al dar la vuelta y ocupaban Frares.
+
+Vistas: [bolera](comparar.html#bolera), [kristal](comparar.html#kristal), [bandas](comparar.html#bandas).
+
+### −4,5 · Cruce de Ferrocarril y chalés
+
+La pista ciclista mide 3 m, es verde en el cruce y teja en el tramo recto, y tiene su propio STOP a cada lado de Frares. El coche circula por un carril aparte, con otro radio. En la bifurcación están la isleta en cuña, con balizas, y la marca de 30. Tras el cruce hay 6,1 m de calzada, cordones, alcorques y loseta de dos tonos. En Quatre Vents, la rejilla y el ceda quedan antes de la cebra.
+
+Vistas: [ciclo](comparar.html#ciclo), [stop-bici](comparar.html#stop-bici), [isleta](comparar.html#isleta), [chales](comparar.html#chales), [rejilla](comparar.html#rejilla).
+
+En `isleta` la cámara mantiene la altura de la imagen anterior y por eso mira desde unos 4,3 m sobre el suelo nuevo. Hay una [segunda toma a la altura de los ojos](isleta-a-pie.webp).
+
+### −3,5 · Mediana, glorieta de Jaume I y Sufera
+
+Frares se separa en dos ramales de 3,6 y 3,7 m con mediana plantada y un paso con refugio. La glorieta tiene isleta con seto, gorjal y un anillo de 7,5 m. En Jaume I hay doble línea continua. Albacete y Sant Pasqual admiten un coche a la vez. Desde Frares no se gira a Sufera, y al salir de Sufera se gira a la derecha.
+
+Vistas: [mediana](comparar.html#mediana), [glorieta](comparar.html#glorieta), [jaume-sur](comparar.html#jaume-sur), [sufera](comparar.html#sufera).
+
+### −2,5 · Frares de sentido único
+
+Un carril de 3,4 m entre dos cordones que se cortan en las bocas, los vados y la cebra del horno. Donde el muro de los chalés queda a 4 m del eje, entre X = −350 y −313, no se aparca en ese lado. Los cordones se cortan antes de la parada del horno para que el coche quepa al llegar.
+
+Vistas: [vados](comparar.html#vados), [forn](comparar.html#forn), [vives](comparar.html#vives).
+
+### −1,5 · STOP de Ferrandis y salida al mar
+
+D2 llega hasta la avenida con el STOP y dos aceras. Ferrandis, su bici roja, la parada, la cebra y la madera ya estaban hechas en [survey.js](../../../../src/survey.js), [terrersRoad.js](../../../../src/terrersRoad.js) y [boardwalks.js](../../../../src/boardwalks.js), y no se redibujan. El pasillo entre las dos fincas mide 1,55 m y empieza detrás de la acera de la avenida.
+
+Vistas: [frares-mar](comparar.html#frares-mar), [cruce](comparar.html#cruce), [estrecho](comparar.html#estrecho).
+
+## Qué se ha dejado fuera
+
+- **Avinguda de Ferrandis Salvador** (23995838 y su bici 95948733) y la **madera** (1585525383). Ya las dibuja otro módulo.
+- **Interiores de Aquarama** (26209634, 26209635 y 26209636), **Repsol** (469217220, 469217221 y sus viales) y la **pista del oeste** (46581980).
+- **Caminos interiores de las manzanas** de −2,5. Falta acreditar que sean de paso público.
+- **Árboles genéricos.** El generador ponía árboles y farolas repetidos junto a las vías sin sección. En las vías de D2 se sustituyen por los que muestran las fotos. Los árboles colocados a mano siguen en su sitio.
+
+## Pendiente de confirmar en la calle
+
+- La ampliación anunciada y el posible badén de Ferrocarril. No se han dibujado.
+- El desnivel, los peldaños y el pasamanos de la bajada a la playa. No se afirma que sea accesible.
+- El sentido de Albacete sur, la prioridad del callejón de Sant Pasqual y el régimen de las cancelas de Aquarama.
+- Los anchos de las aceras frente a Vives, de 1,2 a 1,4 m en la foto.
