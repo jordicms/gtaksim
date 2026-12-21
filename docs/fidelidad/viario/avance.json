@@ -38,5 +38,15 @@
     "-2,-11": "parcial",
     "-1,-11": "parcial",
     "0,-11": "sección"
+  },
+  "D1": {
+    "-9,2": "sección",
+    "-8,2": "sección",
+    "-7,2": "sección",
+    "-6,2": "sección",
+    "-9,3": "sección",
+    "-8,3": "sección",
+    "-7,3": "sección",
+    "-6,3": "sección"
   }
 }

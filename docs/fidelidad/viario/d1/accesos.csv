@@ -1,14 +1,8 @@
 casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
-"-6,2",23920893,"Carrer del Camp de Farja",,derecha,,,-991.11,410.98,3.49,sí,25.33,0.022
-"-6,2",23920893,"Carrer del Camp de Farja",,derecha,,,-968.75,407.02,3.94,sí,24.51,0.022
-"-7,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1239.02,428.21,4.07,sí,31.33,0.022
-"-7,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1253.22,429.79,4.26,sí,31.63,0.022
-"-8,2",23972494,"Carrer d'Isaac Peral",,izquierda,,,-1280.74,445.00,3.98,sí,32.12,0.022
-"-8,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1302.94,437.88,5.75,sí,32.38,0.022
-"-8,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1348.95,443.02,5.12,sí,32.94,0.022
-"-7,2",24020083,"Carrer de Carles Salvador",,derecha,,,-1088.55,452.73,3.37,sí,27.25,0.022
-"-8,2",24883036,"Carrer de Galileo",,izquierda,,,-1295.38,386.37,5.33,sí,31.77,0.022
-"-7,2",24883036,"Carrer de Galileo",,derecha,,,-1255.45,384.41,3.76,sí,31.41,0.022
-"-6,2",202962513,"Avinguda de Castelló",16856,derecha,-1040.50,504.83,-1034.23,506.23,1.24,no,25.62,0.111
-"-6,2",202962513,"Avinguda de Castelló",16854,derecha,-1041.23,511.48,-1037.78,512.16,1.24,no,25.65,0.111
-"-8,2",586081322,"Carrer d'Isaac Peral",,derecha,,,-1383.23,421.69,3.63,sí,33.00,0.022
+"-7,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1255.04,430.00,4.12,sí,31.65,0.022
+"-8,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1306.34,438.26,5.33,sí,32.42,0.022
+"-8,2",23972494,"Carrer d'Isaac Peral",,derecha,,,-1353.42,443.52,4.22,sí,32.99,0.022
+"-8,2",24883036,"Carrer de Galileo",,izquierda,,,-1295.35,386.12,4.98,sí,31.76,0.022
+"-6,2",202962513,"Avinguda de Castelló",16856,derecha,-1040.50,504.83,-1034.23,506.23,1.24,no,25.62,0.021
+"-6,2",202962513,"Avinguda de Castelló",16854,derecha,-1041.23,511.48,-1035.71,512.69,1.24,no,25.62,0.021
+"-8,2",586081323,"Carrer de la Font Tallada",,derecha,,,-1360.26,366.41,5.92,sí,31.98,0.022
