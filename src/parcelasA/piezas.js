@@ -43,6 +43,7 @@ for(const [slot,names] of Object.entries(extras)){
    inserts[key]=[slot,j%2?134:6,j>=2?134:6,116,116]
 }
 export function tile(surface,name,a,b,c,d,shade='#ffffff',crop){
+ if(name==='chapaVertical')return tile(surface,'persiana',b,c,d,a,shade,[.048,.119,.951,.985])
  if(name==='vertical')return tile(surface,'ladrillo',b,c,d,a,shade)
  const [slot,left,top,w,h]=inserts[name]||[name,6,6,244,244]
  const i=pieces.indexOf(slot)

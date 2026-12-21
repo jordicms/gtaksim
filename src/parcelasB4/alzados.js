@@ -1,8 +1,9 @@
+import {colonB4} from './colon.js'
 import {campoB4} from './campo.js'
 import {eliesB4} from './elies.js'
 
 // Detail is in the existing elevation and carpentry batches. Do not add a
 // separate set of instanced rails or trim behind the projecting reveals.
 export const alzadosB4=[
- ...eliesB4,...campoB4
+ ...eliesB4,...campoB4,...colonB4
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])

@@ -1,3 +1,4 @@
+import {colonFace} from '../parcelasB4/frenteColon.js'
 import {twinGables,standFace} from '../parcelasB4/naves.js'
 import {reveal} from '../parcelasB4/carpinteria.js'
 import {porticoVegas} from '../parcelasB3/plantaVegas.js'
@@ -176,7 +177,8 @@ export function elevationWall(walls,tiles,block,i,f){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.stand)standFace(paint,a,tone,low,tiles)
+ if(f.colon)colonFace(paint,a,f,low,tiles)
+ else if(f.stand)standFace(paint,a,tone,low,tiles)
  else if(f.screenWall)streetScreen(paint,a,f,low,tiles)
  else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
@@ -253,7 +255,10 @@ export function elevationWall(walls,tiles,block,i,f){
          quad(trim,p(j,0),p(j+1,0),p(j+1,.18),p(j,.18))
        }
      }
-     if(name==='cuatro'){
+     if(name==='seccional'){
+       panel(paint,x,lo,.056,w,h)
+       if(!far)for(let k=1;k<5;k++)panel('#a29d91',x,lo+h*k/5,.064,w,.012)
+     }else if(name==='cuatro'){
        // Four leaves in a single reveal, with a continuous sill. Narrow
        // rails and the joints between the leaves share the door texture.
        repeat(paint,x,lo,.056,w,h,'crema',w/4)
@@ -262,7 +267,7 @@ export function elevationWall(walls,tiles,block,i,f){
          for(const side of [-1,1])slab(steel,x+side*.087,lo+h*.431,.041,.134,.103,.057)
        }
      }else panel(paint,x,lo,.056,w,h,name)
-     if(!far&&f.lightJoinery&&name!=='arco')reveal({quad,panel},a,x,lo,w,h,sill,border??trim,n===0)
+     if(!far&&f.lightJoinery&&name!=='arco'&&w>.525&&h>.352)reveal({quad,panel},a,x,lo,w,h,sill,border??trim,n===0)
      if(!far&&metal){
        const screen=['tijera','rombos','barras','trama'].includes(metal)
        repeat(screen?steel:metal,x,lo,.149,w,h,screen?metal:'reja',1.22)

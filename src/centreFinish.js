@@ -206,13 +206,17 @@ const groups=[
    '-1155.9,140.2/-1153.1,126.7/9','-1141.7,130.3/-1142.2,132.9/7'
  ]],
  ['#e7e1d4','#b4a694',4,'stone',['-1185.7,160.8/-1185.7,160.1/12']],
- // A grey row and a sand-coloured row face the hotel garden.
+ // Surveyed suspended bays. Their soffits remain separate BU rings.
+ // The Colón elevations carry the continuous bands and fabric instead
+ // of placing a generic balcony and awning on each glass panel.
  ['#eeeae1','#a69584',3,'slate',['-869.4,154.8/-868.3,144.2/51'],{garages:true}],
- ['#c4c8ca','#8d8985',3,'slate',[
+ ['#c4c8ca','#b88472',3,'slate',[
+   '-867.6,155.9/-867.6,154.9/5','-858.7,156.4/-858.7,155.4/5'
+ ],{parapet:{consoles:'#92989f'}}],
+ ['#e7d6c3','#b88472',3,'sand',[
    '-843.4,157.1/-843.4,156.1/5','-836.8,157.4/-836.7,156.4/5','-824.4,158/-824.3,157/4',
    '-817.6,152.8/-818,147.9/5'
- ],{parapet:'#9097a1'}],
- ['#e7d6c3','#b7ab9a',3,'sand',['-867.6,155.9/-867.6,154.9/5','-858.7,156.4/-858.7,155.4/5'],{parapet:'#cbb49e'}],
+ ],{parapet:{consoles:'#d5b9a2'}}],
  // The corner shop, return wall and projecting bay share one finish.
  ['#d87b4c','#b5653f',2,'terra',['-961.9,74.4/-961.7,71.4/7']],
  ['#edd1ac','#b77648',9,'sand',['-938.6,75.6/-950.6,75/4']],
@@ -326,6 +330,16 @@ export function projectedRails(writer,p,base,h,levels,parapet){
  const rot=-Math.atan2(dz,dx),phase=Math.abs(Math.round(a[0]*10))
  const put=(color,x,y,z,w,t,d,tilt=0)=>writer.block(color,
    (a[0]+b[0])/2+dx*x-dz*z,base+y,(a[1]+b[1])/2+dz*x+dx*z,w,t,d,rot,tilt)
+ // Colón has continuous measured fascia, including the spans between
+ // these six rings. Retain the structural returns of each BU in the
+ // retail-only plan as well. The awning stripes share the opening sheet.
+ if(parapet.consoles){
+   for(const x of [-.429*len,.429*len]){
+     put(parapet.consoles,x,.043,-.489,.269,.271,1.067)
+     put('#a99179',x,.097,-.894,.293,.386,.26)
+   }
+   return
+ }
  const white='#edece4',shade='#665452',level=h/levels
  for(let j=0;j<levels;j++){
    const y=level*j

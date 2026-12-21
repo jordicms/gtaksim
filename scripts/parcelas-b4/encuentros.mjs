@@ -1,4 +1,4 @@
-// node scripts/parcelas-b4/encuentros.mjs [--locales | --viario | --rampas]
+// node scripts/parcelas-b4/encuentros.mjs [--locales | --viario | --rampas | --portales]
 // X, Z and heights in metres. Only inspect the survey, never edit the street.
 import assert from 'node:assert/strict'
 import data from '../../data/benicassim.json' with {type:'json'}
@@ -9,7 +9,7 @@ import {lotPlan} from '../../src/parcelasA/parcelas.js'
 import {garagePlan,driveway} from '../../src/parcelasA/desnivel.js'
 import {edge,outer,opening,rise} from '../../src/viario/curbs.js'
 
-const {height,viario,obstacles}=survey(data)
+const street=survey(data),{height,viario,obstacles}=street
 const inside=([x,z])=>x>=-900&&x< -180&&z>=0&&z<360
 const sector=([x,z])=>inside([x,z])?'B4.'+(6+Math.floor(x/180)+4*Math.floor(z/180)):'junta'
 const xyz=p=>[...p,height(...p)]
@@ -63,18 +63,39 @@ function facing(p,row,e){
 
 // Intersections are projections along the normal, not simulated turns.
 function parking({local,road},p,width){
- const out=[]
+ const out=[],spans=[]
  for(const {centre,p:corners}of parked){
    if(dist(centre,p)>19)continue
    const points=corners.map(local),z=points.map(v=>v[1])
    if(Math.max(...z)<Math.max(-10,(road?.h??-5)-.28)||Math.min(...z)>-.1)continue
    const x=points.map(v=>v[0]),w=width/2
    const l=Math.max(-w,Math.min(...x)),r=Math.min(w,Math.max(...x))
-   if(r-l>.025)out.push([...centre,r-l,Math.max(w+l,w-r)])
+   if(r-l>.025){
+     out.push([...centre,r-l,Math.max(w+l,w-r)])
+     spans.push([l,r])
+   }
  }
- return out.length?out:[['','','','']]
+ // A gate may lie between two vehicles. The maximum continuous
+ // passage is the complement of the union, clipped to the opening.
+ let cursor=-width/2,gap=0
+ for(const [a,b] of spans.sort((a,b)=>a[0]-b[0])){
+   gap=Math.max(gap,a-cursor)
+   cursor=Math.max(cursor,b)
+ }
+ const joint=Math.max(gap,width/2-cursor)
+ return out.length?out.map(v=>[...v,joint]):[['','','','',width]]
 }
-if(process.argv.includes('--locales')){
+if(process.argv.includes('--portales')){
+ const {portals}=await import('./portales.mjs')
+ print('casilla','BU','cara','uso','vista','X_boca','Z_boca','Y_boca','luz','Y_hoja',
+   'X_izq','Z_izq','Y_izq','X_der','Z_der','Y_der','via_proxima','lado','X_borde','Z_borde','Y_borde',
+   'X_trasdos','Z_trasdos','Y_trasdos','resalto','bocacalle','X_aparcado','Z_aparcado','solape','paso_recto','paso_conjunto')
+ for(const e of portals({...data,street})){
+   const {id,index,kind,source,u,w,point,step}=e,p=point(u),ref=facing(p,e,e)
+   for(const hit of parking(ref,p,w))print(sector(p),id,index,kind,source,...xyz(p),w,step,
+     ...xyz(point(u-w/2)),...xyz(point(u+w/2)),...ref.profile,...hit)
+ }
+}else if(process.argv.includes('--locales')){
  print('local','fachada','llegada','BU','arista','ancho_frente_comercial','X_frente','Z_frente','Y_frente','X_llegada','Z_llegada','Y_llegada')
  for(const {id,p,walk,wall}of shops)if(inside(p)||inside(walk)){
    const [bu,j,,l,r]=wall
@@ -98,7 +119,7 @@ if(process.argv.includes('--locales')){
 }else{
  print('casilla','tramo','CP','vista','X_boca','Z_boca','Y_boca','luz','retranqueo','X_hoja','Z_hoja','Y_suelo_hoja',
    'rampa','X_izq','Z_izq','Y_izq','X_der','Z_der','Y_der','via_proxima','lado','X_borde','Z_borde','Y_borde',
-   'X_trasdos','Z_trasdos','Y_trasdos','resalto','bocacalle','X_aparcado','Z_aparcado','solape','paso_recto')
+   'X_trasdos','Z_trasdos','Y_trasdos','resalto','bocacalle','X_aparcado','Z_aparcado','solape','paso_recto','paso_conjunto')
  for(const {cell,p,row:r,e,left,right}of entries){
    const ref=facing(p,r,e)
    const leaf=e.leaf?xyz(r.point(e.u,e.recess||0)):none

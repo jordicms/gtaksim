@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict'
+import {cityBlocks} from '../../src/cityBlocks.js'
+import {recipe} from '../../src/blocks.js'
+import {axes} from '../../src/parcelasA/relieve.js'
+import {alzadosB4} from '../../src/parcelasB4/alzados.js'
+
+// A wide opening is not necessarily a licensed crossing. Identify the
+// observed function independently of the size and rendering material.
+// The face index is on the signed, *rendered* perimeter after assembly.
+const surveys=[
+ [20469,5,'servicio/41m'],
+ [20471,6,'portal/41n portal/41n'],
+ [20470,4,'portal/F5723'],
+ [20475,8,'puerta/41q portal/41q'],
+ [19564,1,'cochera/41f'],
+ [21065,1,'servicio/41s'],
+ [19668,0,'persiana/41bh'],
+ [19668,23,'persiana/41bg'],
+ [19668,24,'cochera/41at persiana/41at portal/41au persiana/41au cochera/41au portón/41av cochera/41av '+
+   'portón/41aw persiana/41aw persiana/41aw portal/41ax persiana/41ax']
+]
+export function portals(map){
+ const {buildings,fronts}=cityBlocks(map),out=[]
+ const active=new Set(alzadosB4.map(a=>a[0]))
+ for(const [id,index,marks] of surveys){
+   assert.ok(active.has(id),id)
+   const b=recipe([buildings[id]],0,0,map.street.height,()=>40,fronts).group[0]
+   const f=b.elevations[index],a=axes(b,index)
+   assert.ok(!b.overhang&&f.ground&&f.floors,id+'/'+index)
+   const refs=marks.split(' ')
+   for(const [i,[t,clear,,sill]]of f.ground.entries()){
+     if(sill!==.06)continue
+     const [kind,source]=refs.shift().split('/')
+     const u=a.at(t),w=f.continuous?clear:Math.min(clear,a.length-2*Math.abs(u)-.018)
+     assert.ok(w>0&&source,id+'/'+index)
+     const point=(v,d=0)=>{
+       const [x,,z]=a.point(v,0,-d)
+       return [x,z]
+     }
+     out.push({id,index,kind,source,u,w,point,step:f.floors[i]+sill})
+   }
+   assert.equal(refs.length,0,id+'/'+index)
+ }
+ return out
+}

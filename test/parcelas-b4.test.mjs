@@ -4,9 +4,11 @@ import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {Surface} from '../src/art.js'
+import {portals} from '../scripts/parcelas-b4/portales.mjs'
+import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {matches} from '../src/parcelasA/alzados.js'
 import {alzadosB4} from '../src/parcelasB4/alzados.js'
-import {recipe} from '../src/blocks.js'
+import {recipe,details,STRIDE} from '../src/blocks.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {keepLine} from '../src/parcelasA/parcelas.js'
 import {limitesB4,cortesB4} from '../src/parcelasB4/cierres.js'
@@ -99,4 +101,34 @@ test('Elíes · callejón del 30, paso bajo el vuelo y continuidad junto al barr
  assert.ok(!s.safe([-739,16.3],.157))
  const bed=row('romerets-hierba')
  for(const [u,d] of bed.beds[0].slice(1))assert.ok(bed.point(u,d)[1]>104.7)
+})
+test('Colón · seis vuelos alineados, sin bajar a la acera ni repetir las galerías',()=>{
+ const house=block(19668),top=house.base+house.h
+ assert.equal(house.levels,4)
+ assert.ok(!house.fronts)
+ let count=0
+ for(const i of [19662,19663,19664,19665,19666,19667]){
+   const b=block(i)
+   assert.ok(b.overhang&&b.levels===3)
+   assert.ok(Math.abs(b.base+b.h-top)<.011)
+   count+=details({group:[b],seed:0}).length/STRIDE
+ }
+ assert.equal(count,24)
+ const {ground,floors}=house.elevations[24]
+ const doors=ground.filter(a=>a[3]===.06)
+ assert.equal(doors.length,12)
+ assert.deepEqual(doors.filter(r=>r[1]<2).map(a=>a[1]),[1.125,1.173])
+ assert.ok(floors[0]-floors.at(-1)>1.8)
+})
+test('B4 · aproximación a los portales en fachada desde su acera',()=>{
+ const doors=portals(map)
+ assert.ok(doors.length>=22)
+ for(const {point,id,index,u,w,step} of doors){
+   const key=id+'/'+index+' '+point(u).join('/')
+   const last=point(u,-.457)
+   assert.ok(w>0&&Number.isFinite(step),key)
+   assert.ok(!s.safe(point(u,.107),.19),key)
+   assert.ok([point(u,-1.554),point(u,-1.049),point(u+1.512,-.73),point(u-1.512,-.73)]
+     .some(p=>lineSafe(s,p,last,.331)),key)
+ }
 })
