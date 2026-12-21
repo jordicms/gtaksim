@@ -445,7 +445,9 @@ function layout(row,obstacles){
    // In that case the wall and louvres end at the first doorway.
    if(row.barePiers&&row.piers?.some(([u,w])=>u-w*.5<=l+.03&&u+w*.5>=r-.03))return
    if(row.wall[0]||row.top||row.canvas){
-     solid(l,r,0,t,'wall')
+     // The existing Bulevard frontage also drives shop routing in town.
+     // Only its returns and the depth of the hedge need new obstacles.
+     if(!row.townWall)solid(l,r,0,t,'wall')
      spans.push([l,r])
    }
  }

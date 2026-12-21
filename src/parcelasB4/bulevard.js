@@ -18,8 +18,7 @@ export const jardinesBulevard=[
  // and jamb width as the dedicated entrance define the clear passage.
  {id:'bulevard-colon',plot:5315,source:'41ao',a:east,b:west,wall,
    top:[.753,'cuadricula','#8b8f89',1.542],stiles:[2.194,'#5d686a',.046],
-   ...front,entries:[entry],solids:[...front.solids,
-     [main-.38,main,-.352,1.731],[entry.u+entry.w/2,entry.u+entry.w/2+.38,-.352,1.731]]},
+   ...front,townWall:true,entries:[entry]},
  {id:'bulevard-querol',plot:5315,source:'41bm',a:west,b:[-870.8,169.6],wall,
    top:[1.241,'cuadricula','#7f8982',1.499],mesh:['brezo','#937152',.055,1.221,2],stiles:[2.454,grey,.045]},
  {id:'bulevard-peris',plot:5316,source:'41bn',a:[-815.261,180],b:east,
