@@ -7,7 +7,7 @@ import {privateGround} from '../src/parcelasA/porches.js'
 import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
 import {limitesB3,cortesB3} from '../src/parcelasB3/cierres.js'
-import {recipe,shell} from '../src/blocks.js'
+import {recipe,shell,skyline,details} from '../src/blocks.js'
 import {collides} from '../src/geo.js'
 import {edge as kerb,outer,opening} from '../src/viario/curbs.js'
 import plots from '../data/plots.json' with {type:'json'}
@@ -446,6 +446,44 @@ test('Las Vegas 1 · planta baja diáfana, nueve cuerpos, dos cajas de escalera 
  }
  assert.deepEqual(row('vegas-azul').a,row('vegas-cochera').b)
 })
+test('Las Vegas 1 · un solo frente de terrazas con el mismo forjado y vidrio de cerca y de lejos',()=>{
+ // These are the three bay faces that previously borrowed a balcony
+ // from BU 10524. The custom slab meets the side returns at each end.
+ const ids=[452,456,457]
+ const sample=list=>recipe(list.map(k=>buildings[k]),0,0,height,()=>40,fronts)
+ const together=sample(ids).group
+ for(const [j,id]of ids.entries()){
+   const job=sample([id]),b=job.group[0],i=[3,2,3][j]
+   assert.equal(fronts.high.has(buildings[id]),false)
+   assert.deepEqual(together[j],b)
+   assert.equal(b.balcony,undefined)
+   assert.equal(details(job).length,0,id+' · no debe haber un segundo toldo ni otra baranda')
+   assert.equal(b.levels,11)
+   assert.equal(b.h,33.968)
+   const {edges,closed}=b.elevations[0].vegas.terrace
+   assert.ok(edges.includes(i))
+   const a=b.p[i],end=b.p[(i+1)%b.p.length],dx=end[0]-a[0],dz=end[1]-a[1],w=Math.hypot(dx,dz)
+   const near=shell(job),far=skyline(job)
+   const has=(mesh,p,h,d)=>{
+     const {position:v}=mesh,x=p[0]-dz*d/w,z=p[1]+dx*d/w
+     for(let k=0;k<v.length;k+=3)
+       if(Math.abs(v[k]-x)<.0005&&Math.abs(v[k+1]-b.base-h)<.0005&&Math.abs(v[k+2]-z)<.0005)return true
+     return false
+   }
+   for(let n=1;n<=b.levels;n++){
+     const y=n*b.h/b.levels
+     for(const m of [near,far]){
+       assert.ok(has(m.tops,a,y,-.011),id+' · frente '+n)
+       assert.ok(has(m.tops,end,y-.267,-.011),id+' · canto '+n)
+     }
+     if(n===b.levels)continue
+     for(const m of [near.carpentry,far.tops]){
+       assert.equal(has(m,a,y+.012,.085),closed.includes(n),id+' · vidrio '+n)
+     }
+   }
+ }
+})
+
 test('Las Vegas y Àfrica · puerta en la medianera, patio abierto y calado de la esquina',()=>{
  const r=row('vegas-patio-abierto'),lateral=row('vegas-patio-medianera')
  assert.equal(r.entries[0].w,3.91)
