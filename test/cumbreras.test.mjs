@@ -8,7 +8,7 @@ import {covering} from '../src/roofs.js'
 import {recipe,skyline,shell} from '../src/blocks.js'
 import {rowStamp,roofFamilies} from '../src/roofFamilies.js'
 import {floorPoint,worldPoint,installSurvey,roofFrame,roofSheet,sampleStep} from '../src/roofPlan.js'
-import {evidence,collections} from '../scripts/cumbreras.mjs'
+import {evidence,collections,classify} from '../scripts/cumbreras.mjs'
 import map from '../data/benicassim.json' with {type:'json'}
 import records from '../data/cubiertas.json' with {type:'json'}
 import designs from '../data/cumbreras.json' with {type:'json'}
@@ -107,7 +107,9 @@ test('Las cubiertas inferidas se apartan de locales, patios, villas y edificios 
      assert.equal(profile.lift,rise/100)
      const [block]=recipe([b],0,0,height,()=>0,fronts).group
      assert.equal(block.p,b.p)
-     assert.equal(block.h,b.h)
+     const measured=Object.values(fronts.elevations.get(b)||{}).find(f=>f.storeys)
+     assert.equal(block.h,measured?.storeys[1]??b.h)
+     assert.equal(block.levels,measured?.storeys[0]??b.levels)
      // The downhill end can have a lower datum than the entrance.
      // Preserve the original adjustment of the entire street elevation.
      const {profile:applied,...walls}=block
@@ -125,7 +127,7 @@ test('Cada faldón reparte la planta una vez y conserva las coordenadas del PNOA
    totals[profile.kind]++
    const spec=recipe([b],0,0,height,()=>0,fronts)
    const [block]=spec.group
-   const frame=roofFrame(b.p),roof=block.base+b.h
+   const frame=roofFrame(b.p),roof=block.base+block.h
    const a=b.roofRecord>>>5&2047,c=b.roofRecord>>>16&2047
    const expected=surfaceArea(b.p)
    for(const far of [false,true]){
@@ -167,6 +169,37 @@ test('Cada faldón reparte la planta una vez y conserva las coordenadas del PNOA
    }
  }
  assert.ok(totals.gable>0&&totals.hip>0&&totals.terrace>0)
+})
+
+test('A pie de calle solo queda una cubierta en las siete casas de Europa, Amèrica y Las Vegas',()=>{
+ const scanned=new Set()
+ classify(input,records,{rows:[],pairs:[],yards:[]},i=>{scanned.add(i)})
+ for(const i of [944,945,959,966,980,981,983]){
+   const b=buildings[i],job=recipe([b],0,0,height,()=>0,fronts)
+   const [block]=job.group
+   assert.equal(scanned.has(i),false)
+   assert.equal(fronts.roofFamilies.has(b),false)
+   assert.ok(Object.values(block.elevations).some(f=>f.hip||f.pitch))
+   assert.equal(block.p,b.p)
+   assert.equal(block.profile,undefined)
+   // The PNOA base stays level and the signed eaves are visible in
+   // both meshes. No other gable can poke up through that roof.
+   for(const far of [false,true]){
+     const skin=new Surface(),base=block.base+block.h
+     covering(skin,block,null,'#ffffff',far)
+     for(let k=1;k<skin.p.length;k+=3)assert.ok(Math.abs(skin.p[k]-base)<.0001)
+     const parts=far?skyline(job):shell(job)
+     const y=Math.max(...Object.values(parts).flatMap(g=>g?[...g.position].filter((v,k)=>k%3===1):[]))
+     assert.ok(y>base+.39&&y<base+2.01,i+' · '+(y-base))
+   }
+ }
+ // The low parapets are still useful where only the cornice moves.
+ for(const i of [499,512,524,943,21685,22291,22310,22504,22545]){
+   const b=buildings[i]
+   assert.ok(scanned.has(i),i)
+   assert.equal(fronts.roofFamilies.get(b).kind,'terrace')
+   assert.equal(recipe([b],0,0,height,()=>0,fronts).group[0].p,b.p)
+ }
 })
 
 test('El faldón respeta el retranqueo en el borde y deja el patio vecino al descubierto',()=>{

@@ -124,9 +124,64 @@ import {caminos} from './caminos.js'
 
 import {aldabas} from './aldabas.js'
 
+import {aulas} from '../parcelasB3/aulas.js'
+import {tirantB3} from '../parcelasB3/tirant.js'
+import {casasSalmon} from '../parcelasB3/salmon.js'
+import {ediculo} from '../parcelasB3/ediculo.js'
+import {pinones} from '../parcelasB3/pinones.js'
+import {terramar} from '../parcelasB3/terramar.js'
+import {alacant} from '../parcelasB3/alacant.js'
+import {bocacalle as cruceOceania} from '../parcelasB3/bocacalle.js'
+import {villasPlanas} from '../parcelasB3/villasPlanas.js'
+import {parejasPista} from '../parcelasB3/parejasPista.js'
+import {jardinesLargos} from '../parcelasB3/jardinesLargos.js'
+import {plantaAmerica} from '../parcelasB3/plantaAmerica.js'
+import {parejaEuropa} from '../parcelasB3/parejaEuropa.js'
+import {villaEuropa} from '../parcelasB3/villaEuropa.js'
+import {torresVegas} from '../parcelasB3/torresVegas.js'
+import {olivosVegas} from '../parcelasB3/olivosVegas.js'
+import {testerosVegas} from '../parcelasB3/testerosVegas.js'
+import {terrazasVegas} from '../parcelasB3/terrazasVegas.js'
+import {frontonesAfrica} from '../parcelasB3/frontonesAfrica.js'
+import {porcheEuropa} from '../parcelasB3/porcheEuropa.js'
+import {linterna} from '../parcelasB3/linterna.js'
+import {parejaAfrica} from '../parcelasB3/parejaAfrica.js'
+import {calEuropa} from '../parcelasB3/calEuropa.js'
+import {patiosEscoin} from '../parcelasB3/patiosEscoin.js'
+import {salmonVegas} from '../parcelasB3/salmonVegas.js'
+import {amarreAmerica} from '../parcelasB3/amarreAmerica.js'
+import {patiosEuropa} from '../parcelasB3/patiosEuropa.js'
+import {balaustres} from '../parcelasB3/balaustres.js'
+import {pareadasVegas} from '../parcelasB3/pareadasVegas.js'
+import {testerosLimite} from '../parcelasB3/testerosLimite.js'
+import {bloqueVegas} from '../parcelasB3/bloqueVegas.js'
+import {cocherasVegas} from '../parcelasB3/cocherasVegas.js'
+import {filaVegas} from '../parcelasB3/filaVegas.js'
+import {porchesVegas} from '../parcelasB3/porchesVegas.js'
+import {patioRamal} from '../parcelasB3/patioRamal.js'
+import {clot} from '../parcelasB3/clot.js'
+import {bayerB3} from '../parcelasB3/bayer.js'
+import {tamarindo} from './tamarindo.js'
+
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
-export const surveyedFaces=[...casco,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors]
+export const surveyedFaces=[
+ ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
+ ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
+ ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
+ ...terrazasVegas,...testerosVegas,...olivosVegas,...torresVegas,...villaEuropa,...parejaEuropa,...plantaAmerica,
+ ...jardinesLargos,...parejasPista,...villasPlanas,...cruceOceania,...alacant,...terramar,...pinones,
+ ...ediculo,...casasSalmon,...tirantB3,...aulas,...clot,...bayerB3,...casco,
+ ...tamarindo,...aldabas,...caminos,...tascas,...alcobas,...pechos,...placeta,
+ ...bocacalle,...escalones,...habanero,...tableros,...galerias16,...chimenea,...parque,
+ ...pouet,...corte77,...torreon,...domingo,...repos,...santVicent,...artola,
+ ...portal62,...franjas,...magna,...capri,...cintas,...corte52,...artalia,
+ ...tablones,...luceros,...veleta,...vegas,...escoin,...dobles,...nave,
+ ...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,
+ ...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,
+ ...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,
+ ...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors
+]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')
 }
@@ -173,7 +228,9 @@ export function fitGround(block,height){
  if(block.overhang)return
  // A suspended BU may have neither posts nor a commercial frontage.
  // Its first apertures sit one storey above the adjoining footway.
- const flight=block.elevations[0]?.cantilever
+ const first=block.elevations[0]
+ if((first?.domestic||first?.envelope?.domestic)&&!Object.values(block.fronts||{}).some(f=>f.stores?.length))delete block.fronts
+ const flight=first?.cantilever
  if(flight&&!block.fronts){
    // A separate slender BU may already be represented by the adjoining
    // building's raised slabs. Keep only the bearing at street level.
@@ -187,7 +244,10 @@ export function fitGround(block,height){
  // ring around occupied rooms. Recess the supporting walls, then bring
  // the terraces out to that outline. Keep the original survey immutable.
  const wrap=block.elevations[0]?.envelope
+ // A measured outline can replace the inferred domestic openings on
+ // fragmented edges. Never reindex an edge supporting a shop.
  if(wrap&&!block.fronts){
+   if(wrap.flat)delete block.roofRecord
    block.p=wrap.ring
    block.holes=[]
    block.elevations=wrap.faces

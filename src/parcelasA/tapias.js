@@ -8,6 +8,11 @@ import {plates} from './placas.js'
 import {driveway,risers} from './desnivel.js'
 import {gardenStructures} from './cenador.js'
 import {segmental,pierLamp,hardware,louvres} from './portones.js'
+import {ringPost} from '../parcelasB3/miradorSalmon.js'
+import {tapered} from '../parcelasB3/perimetros.js'
+import {doubleLoops} from '../parcelasB3/terramarSetos.js'
+import {gardenTree} from '../parcelasB3/copa.js'
+import {vine,cornerBoard} from '../parcelasB3/parra.js'
 import {planting} from './plantas.js'
 import {ironwork,tiledHead} from './hierro.js'
 import {pointed,pierPot,localEdge} from './bordes.js'
@@ -46,7 +51,7 @@ export function boundary(row,kit){
      face(c,pattern,vert(v,lo),vert(s,lo),vert(s,hi),vert(v,hi))
    }
  }
- function solid(c,pattern,l,r,lo,hi,d,t,rise=0){
+ function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends){
    const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
@@ -54,7 +59,8 @@ export function boundary(row,kit){
    const a=at(l,lo,d),b=at(r,lo+rise,d),e=at(l,hi,d),f=at(r,hi+rise,d)
    const k=at(l,lo,d+t),m=at(r,lo+rise,d+t),p=at(l,hi,d+t),q=at(r,hi+rise,d+t)
    face(c,null,m,k,p,q);face(c,null,e,f,q,p)
-   face(c,null,k,a,e,p);face(c,null,b,m,q,f)
+   if(!ends||ends.left)face(c,null,k,a,e,p)
+   if(!ends||ends.right)face(c,null,b,m,q,f)
    face(c,null,k,m,b,a)
  }
  const painter={at,grade,face,block,solid,plane}
@@ -87,10 +93,13 @@ export function boundary(row,kit){
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
      const lo=grade(row.stepped?(l+r)*.5:l),rise=row.stepped?0:grade(r)-lo
+     // Adjacent panels on the same slope share the full section.
+     // Keep both ends at a step and the exposed jamb at every opening.
+     const ends=!row.stepped&&parts>1?{left:j===0,right:j+1===parts}:undefined
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
-       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise)
+       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends)
        // A boundary can have a different render on the garden side.
        if(row.inside)plane(row.inside,null,l,r,lo-.54,y,thickness+.004,rise)
        if(row.plinth){
@@ -104,14 +113,15 @@ export function boundary(row,kit){
        for(const v of [-.25,-.107])solid(colour,finish,l,r,y+v,y+v+.106,-.028,thickness+.055)
      }
      if(cap){
-       solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise)
+       solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise,ends)
        y+=.086
      }
      if(row.louvres)louvres(row,l,r,painter)
      if(top){
        const [h,pattern,c=steel,unit=1.723]=top
        const n=Math.max(1,Math.round((r-l)/unit))
-       plane(c,pattern,l,r,y,y+h,thickness*.46,rise,n)
+       if(row.doubleLoops)doubleLoops(row,painter,l,r)
+       else plane(c,pattern,l,r,y,y+h,thickness*.46,rise,n)
        if(row.mesh){
          const [name,fill,lo,hi,meshWidth]=row.mesh
          const wires=meshWidth?Math.max(1,Math.round((r-l)/meshWidth)):n
@@ -122,13 +132,15 @@ export function boundary(row,kit){
          const count=Math.max(1,Math.round((r-l)/unit))
          for(let j=0;j<count;j++)block(c,l+(r-l)*j/count,y+rise*j/count+h/2,thickness*.47,w,h+.042,.069)
        }
-       if(!row.noRim)for(const y0 of [y,y+h-.049])solid(c,null,l,r,y0,y0+.054,thickness*.46-.036,.072,rise)
+       if(!row.noRim)for(const y0 of [y,y+h-.049])solid(c,null,l,r,y0,y0+.054,thickness*.46-.036,.072,rise,ends)
      }
    }
  }
  for(const [u,w,postHeight,c=colour,coping=cap,shape] of row.piers||[]){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
-   if(row.pierFinish){
+   if(shape==='anillos')ringPost(painter,u,y,w,h,c)
+   else if(shape==='talud')tapered(painter,u,w,y,h,c)
+   else if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
      const rows=Math.ceil((h+.163)/(row.pierFinish==='travertino'?.941:1.073))
      for(let j=0;j<rows;j++){
@@ -142,11 +154,16 @@ export function boundary(row,kit){
          face(c,row.pierFinish,at(x,a,0),at(x,a,w),at(x,b,w),at(x,b,0))
        }
      }
-   }else block(c,u,y+(h-.48)*.5,w/2,w,h+.48,w)
+   }else{
+     // A flush post and a differently coloured plinth would share a
+     // face at d=0. Keep the rear edge fixed under the coping.
+     const lip=row.pierLip||0
+     block(c,u,y+(h-.48)*.5,(w-lip)/2,w,h+.48,w+lip)
+   }
    if(coping){
      block(coping,u,y+h+.044,w/2,w+.067,.088,w+.067)
      if(shape==='farol'||shape==='farolClaro'||shape==='farolMarfil')pierLamp(painter,u,y+h+.088,w/2,shape==='farolMarfil'?'#fffbf2':shape==='farolClaro'?c:undefined)
-     if(shape==='tiesto')pierPot(kit,at,u,y+h+.088,w)
+     if(shape==='tiesto'||shape==='tiestoClaro')pierPot(kit,at,u,y+h+.088,w,shape==='tiestoClaro')
      if(shape==='bola')trim.add(ball,coping,...at(u,y+h+.211,w/2),.143,.143,.143)
      if(shape==='piña'){
        const z=w/2,tint='#f2e8d4'
@@ -222,6 +239,15 @@ export function boundary(row,kit){
      }
      const n=leaf==='arco'?1:Math.max(1,Math.round(w/(leaf==='tijera'?1.534:1.923)))
      if(leaf!=='calada')plane(c,leaf==='lisa'?null:leaf,l,r,start,end,d,0,gate.repeat??n)
+     // Galvanised stays on the grass side of a wire fence. Both
+     // feet are behind the wall, clear of the leaf and the pavement.
+     if(gate.brace){
+       const rise=end-.057-y-high,run=gate.brace
+       for(const side of [-1,1]){
+         const x=u+side*(w+run)/2
+         block(strut||c,x,y+high+rise/2,d+.037,Math.hypot(run,rise),.036,.039,true,-side*Math.atan2(rise,run))
+       }
+     }
      if(gate.shield){
        const [base,top,colour]=gate.shield
        plane(colour,'alambre',l,r,y+base,y+top,d+.018,n)
@@ -243,6 +269,7 @@ export function boundary(row,kit){
        const [rise,tint]=gate.arc
        for(let j=0;j<10;j++){
          const arch=(j,offset)=>at(l+w*j/10,end+rise*(1-(j/5-1)**2)+offset,d)
+         if(gate.filledArc)face(c,null,at(l+w*j/10,end-.023,d),at(l+w*(j+1)/10,end-.023,d),arch(j+1,.002),arch(j,.002))
          face(tint,null,arch(j,-.024),arch(j+1,-.024),arch(j+1,.022),arch(j,.022))
        }
      }
@@ -304,6 +331,8 @@ export function boundary(row,kit){
  if(row.umbrellas||row.trellises||row.crooks||row.carports||row.huts)gardenFrame(row,painter)
  if(row.numbers)plates(row,painter)
  if(row.seats||row.swing||row.springs||row.parking||row.hippedGate||row.hearth||row.shelters||row.spikes||row.slide||row.rusticHat)gardenStructures(row,painter)
+ if(row.board)cornerBoard(painter,row.board)
+ if(row.vine)vine(row,painter)
  if(row.specimens||row.climbers)planting(row,painter)
  for(const [l,r,h,t,c,d=0,w=thickness] of row.bands||[]){
    const y=grade(l)+h
@@ -330,7 +359,7 @@ export function boundary(row,kit){
      if(j===0)face(tint,'cipres',p,a,e,t)
      if(j===n-1)face(tint,'cipres',b,q,s,c)
      const delta=(r-l)/n
-     if(width>1.82||delta<.19)continue
+     if(row.plainHedge||width>1.82||delta<.19)continue
      for(let m=0;m<5;m++){
        const u=l+delta*(j+(m+.5)/5)
        const top=ground(u)+h,k=.021*Math.sin(u*47),span=Math.min(.29,delta*.376)
@@ -342,9 +371,11 @@ export function boundary(row,kit){
      }
    }
  }
+ for(const [u,d,h,w=1,kind=true] of row.fronds||[])gardenTree(kit,...point(u,d),h,w,kind)
  for(const [u,d,h,kind,s=1] of row.trees||[]){
    const [x,z]=point(u,d),y=height(x,z)-.262
-   forest.add(x,y,z,h,kind,s)
+   if(kind==='copa'||kind==='poda')gardenTree(kit,x,z,h,s,false,kind==='poda')
+   else forest.add(x,y,z,h,kind,s)
  }
  for(const [l,r,d,h,width=.77] of row.hedges||[]){
    const n=Math.max(1,Math.ceil((r-l)/(width*.815)))

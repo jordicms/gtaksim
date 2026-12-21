@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
+import {galleryPlan} from '../src/parcelasA/terrazasAbiertas.js'
+import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {seafront,surveyedPromenade} from '../src/parcelasA/tapiasArtola.js'
@@ -227,5 +229,50 @@ test('Torreón · las dos vistas y la terraza conectan con el coche por el paseo
    const full=id==='local-torreon'
    walk(game,full?path:path.slice(0,detour.length+2),false)
    if(full)assert.ok(game.rides().some(v=>v.target===game))
+ }
+})
+
+test('Tamarindos · bajo las diez terrazas solo cierran los fustes y el núcleo',()=>{
+ const {forms,fronts,buildings}=inspection(s,map)
+ forms(407,431,894)
+ const b=buildings[894],f=fronts.elevations.get(b)
+ assert.equal(b.levels,11)
+ const profile=f[2].galleryProfile
+ assert.equal(profile.posts.length,3)
+ const {point}=galleryPlan(b.p,2,profile)
+ for(const [t,d] of profile.posts){
+   assert.ok(!s.walkable(point(t,d),.076))
+   assert.ok(s.walkable(point(t,d+1.12),.338))
+ }
+ assert.ok(!s.walkable(point(.491,profile.foot+.58),.297))
+ const path=[point(-.123,2.047),point(.492,2.047),point(.492,profile.foot-.537),
+   point(.492,2.047),point(1.11,2.047)]
+ around(path)
+ assert.ok(s.safe(point(.48,2.721),1.122))
+})
+
+test('Tamarindos · dos testeros distintos, sin atajo de finca a finca ni muro entre torres',()=>{
+ const {edges,forms,buildings,fronts}=inspection(s,map)
+ forms(938,937)
+ const west=fronts.elevations.get(buildings[938])
+ assert.equal(west[11].finish,'ladrillo')
+ assert.deepEqual(west[11].upper,[])
+ assert.ok(west[9].loggias[0].wall>1)
+ const side=edges('tamarindos-pinos','tamarindos-camino','tamarindos-piscina','tamarindos-villa')
+ assert.equal(side.length,4)
+ geometry(side)
+ const [a,b,c,d]=side
+ const [beach,drive]=edges('artola-tamarindos','tamarindos-61')
+ assert.deepEqual([a.a,a.b,b.b,c.a,c.b,d.b],[beach.b,b.a,drive.a,drive.b,d.a,beach.a])
+ for(const row of side){
+   for(let u=.07;u<row.length;u+=.412){
+     const q=row.point(u,row.wall[1]*.5)
+     assert.ok(!s.walkable(q,.089)&&!s.safe(q,1.04),row.id+' '+u)
+   }
+ }
+ // The CP seam between 1280 and 1273 belongs to one shared garden.
+ around([[-128,-184.8],[-102,-186.5],[-84,-187.7],[-84,-168.7],[-94,-168.7]])
+ for(const t of [beach,drive])for(const gate of t.entries){
+   assert.ok(!s.walkable(t.point(gate.u,gate.recess??0),.146))
  }
 })

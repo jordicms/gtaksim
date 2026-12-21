@@ -1,4 +1,4 @@
-import {ball,tube} from '../art.js'
+import {Surface} from '../art.js'
 import {random} from '../geo.js'
 
 // Extra profiles appearing on Torre Sant Vicent. These helpers get the
@@ -29,16 +29,46 @@ export function pointed(gate,{at,grade,face,block}){
  }
 }
 
-export function pierPot({trim,b,foliage},at,u,y,w){
- const clay='#bc7051',soil='#5e4330',z=w*.51
- for(const [h,r,t,c]of [[.046,.189,.087,clay],[.124,.126,.069,'#9b5031'],[.184,.244,.092,clay],[.26,.287,.087,clay],[.325,.332,.062,clay],[.361,.298,.012,soil]]){
-   b.add(tube,c,...at(u,y+h,z),r,t,r)
+// One profile shared by the pots on the gateposts. Only the outside
+// of the clay, the rolled rim and the soil are visible. A folded leaf
+// has a raised midrib and a tip curving towards the rim.
+let pot
+function planter(){
+ if(pot)return pot
+ const g=new Surface(),n=14,step=Math.PI*2/n
+ const profile=[
+   [0,.187,'#eee2d5'],[.084,.188,'#a08e80'],[.101,.132,'#cdb8a6'],
+   [.147,.126,'#b39d8b'],[.168,.232,'#eee6df'],[.292,.298,'#c4b5aa'],
+   [.298,.331,'#fdfaf7'],[.356,.331,'#fffdf9'],[.356,.299,'#a19582'],
+   [.34,.283,'#756151']
+ ]
+ const p=(j,h,r)=>[Math.sin(j*step)*r,h,Math.cos(j*step)*r]
+ for(let j=0;j<n;j++){
+   const k=(j+1)%n
+   for(let i=1;i<profile.length;i++){
+     const [a,r,c]=profile[i-1],[b,s]=profile[i]
+     g.quad(p(j,a,r),p(k,a,r),p(k,b,s),p(j,b,s),c)
+   }
+   g.tri([0,.34,0],p(j,.34,.283),p(k,.34,.283),'#6b5442')
+   for(const layer of [0,1]){
+     const u=j+.5*layer,y=.422+.046*Math.cos(j*11)+layer*.056
+     const root=p(u,.338,.138-layer*.09),ridge=p(u,y+.056,.274-layer*.11)
+     const tip=p(u+.13,y-.051+layer*.038,.362-layer*.111)
+     const c=['#659b3b','#82ae4a','#5ead47'][(j+layer)%3]
+     for(const side of [-.751,.751]){
+       const edge=p(u+side,y,.261-layer*.085)
+       g.tri(root,ridge,edge,c)
+       g.tri(tip,edge,ridge,c)
+     }
+   }
  }
- for(let k=0;k<14;k++){
-   const a=k*Math.PI/7,h=.392+.049*Math.cos(k*11)
-   trim.add(ball,'#d89165',...at(u+.265*Math.sin(a),y+.24,z+.265*Math.cos(a)),.043,.089,.043)
-   foliage.add(ball,k%3?'#5c793b':'#819b4e',...at(u+.226*Math.cos(a),y+h,z+.22*Math.sin(a)),.131,.134,.112)
- }
+ pot=g.geometry()
+ pot.deleteAttribute('uv')
+ pot.name='Maceta de pilar'
+ return pot
+}
+export function pierPot({b},at,u,y,w,light=false){
+ b.add(planter(),light?'#fdf9ea':'#d18a63',...at(u,y,w*.51),1,1,1,u)
 }
 
 // Uneven crowns, a visible chain-link fence and occasional gaps. The

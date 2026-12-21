@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {partyLines,partition,material,surveys,wallPieces} from '../scripts/medianeras.mjs'
+import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {partyWalls,dividers} from '../src/partyWalls.js'
 import {gardenDivider} from '../src/dividerView.js'
 import {gardenKey} from '../src/outdoorFloors.js'
@@ -195,7 +196,19 @@ test('Las separaciones siguen la pendiente y conservan la forma en la malla leja
 test('Queda libre el trayecto entre cada portón y su porche, también en las esquinas',()=>{
  const {setbacks}=inlandPlan(map)
  const walls=buildingIndex(partyWalls(map).obstacles)
- assert.ok(setbacks.plots.length>1000)
+ // Las 1.020 fincas de familias incluyen las ya levantadas a mano.
+ // Una sin portón puede faltar en setbacks.measured. Verificar por
+ // finca y por paso impide contar dos veces el mismo patio.
+ const measured=lotPlan(map).rows.filter(r=>r.yard!=null)
+ const homes=[...setbacks.plots.map(r=>r.index),...measured.map(r=>r.yard)]
+ assert.equal(new Set(homes).size,homes.length)
+ assert.equal(homes.length,1020)
+ for(const row of measured)for(const e of row.entries||[]){
+   const length=e.pad?.[0]??e.basement?.[0]??1.4
+   for(let d=-1;d<length-.31;d+=.22){
+     assert.ok(!walls(...row.point(e.u,d),.46),row.id+' · '+d)
+   }
+ }
  for(const t of setbacks.plots){
    for(let d=-1;d<t.depth-.31;d+=.22){
      assert.ok(!walls(...t.point(t.gate,-d),.46),t.index+' · '+d)

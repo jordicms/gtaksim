@@ -183,7 +183,7 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  // The cadastral prepass supplies unfinished rows, before any front
  // gates exist. Model parking and ramps only after that pass, otherwise
  // a parked car can decide whether its own neighbouring fence exists.
- const viario=families?undefined:viarioPlan(map,setbacks,obstacles,parked,torreon,corte)
+ const viario=families?undefined:viarioPlan(map,setbacks.streetSide,obstacles,parked,torreon,corte)
  const northPavement=(x,z)=>lotPavement(viario,x,z)||corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
    const z=v.p[1]

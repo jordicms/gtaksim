@@ -232,6 +232,31 @@ test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfile
 })
 
 
+// A measured domestic elevation replaces all inferred openings on this
+// house. Check the actual shell first, then exercise the family's original
+// module separately. Neither layer may mask a missing face in the other.
+function familyModules(b,block){
+ const signed=fronts.elevations.get(b)
+ if(!signed?.[0]?.domestic)return block.fronts
+ const raw=fronts.get(b)
+ assert.equal(block.fronts,undefined)
+ assert.equal(block.p,b.p)
+ const storeys=Object.values(signed).find(t=>t.storeys)?.storeys
+ assert.equal(block.levels,storeys?.[0]??b.levels)
+ assert.equal(block.h,storeys?.[1]??b.h)
+ for(const [j,f] of Object.entries(raw)){
+   assert.ok(f.module&&!f.stores)
+   assert.ok(signed[j]?.source)
+   assert.equal(block.elevations[j].source,signed[j].source)
+   if(signed[j].continuation)assert.ok(signed[0].shelter||signed[0].vegas||signed[0].curvedTerrace)
+ }
+ const job={group:[block],seed:517}
+ assert.ok(!shell(job).town?.position.length)
+ assert.ok(skyline(job).tops.position.length)
+ const prototype=recipe([b],0,0,height,()=>0,new Map([[b,raw]])).group[0]
+ return prototype.fronts
+}
+
 test('Los porches comparten material con la casa contigua y no se añaden portales a los anexos',()=>{
  const seen=new Set(),above=buildingIndex(buildings.filter(b=>b.levels>=2)),solid=buildingIndex(buildings),water=poolIndex(map)
  const joins=(a,b)=>a.p.some((p,i)=>b.p.some((q,j)=>dist(p,b.p[(j+1)%b.p.length])<.001&&dist(a.p[(i+1)%a.p.length],q)<.001))
@@ -257,9 +282,10 @@ test('Los porches comparten material con la casa contigua y no se añaden portal
    assert.equal(block.base,height(...(fronts.joints.get(b)??b.p[0])))
    assert.equal(block.home.tint,(parent.home||parent.family).tint)
    assert.equal(block.home.band,(parent.home||parent.family).band)
-   assert.equal(Object.keys(block.fronts).length,walls.length)
+   const modules=familyModules(b,block)
+   assert.equal(Object.keys(modules).length,walls.length)
    for(const [j,mark,reach,bays,blocked] of walls){
-     const f=block.fronts[j],a=b.p[j],end=b.p[(j+1)%b.p.length]
+     const f=modules[j],a=b.p[j],end=b.p[(j+1)%b.p.length]
      assert.equal(edgeMark(b,j),mark)
      assert.equal(f.module.wing,b.levels)
      assert.equal(f.style,'side')
@@ -331,7 +357,8 @@ test('La primera fila mantiene el color y el mismo número de plantas cerca y le
  const data=details(blocks)
  assert.ok(data.every(Number.isFinite))
  for(let i=0;i<data.length;i+=STRIDE)assert.ok(data[i+5]>0&&data[i+6]>0&&data[i+7]>0)
- for(const b of blocks.group)for(const t of Object.values(b.fronts)){
+ const homes=new Map(sample.map(b=>[b.p,b]))
+ for(const b of blocks.group)for(const t of Object.values(familyModules(homes.get(b.p),b))){
    if(!t.module)continue
    const first=t.bottom+(t.lintel-t.bottom)/t.levels
    assert.ok(first-Math.max(...(t.sills||[t.bottom]))>2.549)

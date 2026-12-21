@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url'
 import {collides,dist,buildingIndex} from '../src/geo.js'
 import {parkWing,parkFacade,twinWing,twinFacade} from '../src/parkFacade.js'
 import {towerStamp} from '../src/highBalconies.js'
+import {elevations} from '../src/parcelasA/alzados.js'
 import {roofFrame} from '../src/roofPlan.js'
 import {terraceParts,apartmentBand} from '../src/promenadeFlats.js'
 import {fixed} from './familias.mjs'
@@ -170,6 +171,7 @@ export function matchFinish(rows,buildings){
 export function records(map){
  const {buildings,fronts:surveyed}=retailBlocks(map)
  const fronts=residentialFronts(buildings,surveyed,plans),refs=samples(buildings)
+ const measured=elevations(buildings)
  const high=buildings.filter(b=>b.levels>=5)
  const solid=buildingIndex(high)
  const steps=new Map(),edges=new Map()
@@ -183,6 +185,10 @@ export function records(map){
    const {p}=v.b
    v.adjacent=p.map((a,i)=>edges.get(edge(p[(i+1)%p.length],a)))
    const q=balcony(v.id,buildings,v.adjacent,solid)
+   // Las Vegas 1. Its signed ring already supplies the slabs, rails and
+   // alternate glazed floors. Keep the BU in the adjacency graph but
+   // never put a second, inferred balcony on one of those edges.
+   if(q&&measured.get(v.b)?.[0]?.vegas?.terrace?.edges.includes(q.i))continue
    if(q&&q.behind.every(id=>!fixed(buildings[id],surveyed.get(buildings[id]),19))){
      const ref=match(q,refs)
      if(ref)v.unit={...q,...ref,depth:ref.band===3?Math.min(q.depth,clean(twinFacade.depth)):q.depth}

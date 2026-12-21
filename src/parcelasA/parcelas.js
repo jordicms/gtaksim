@@ -5,6 +5,7 @@ import {edgeId,surveyedFaces,validCorte} from './alzados.js'
 import {cornerPlan} from './esquinero.js'
 import {garagePlan} from './desnivel.js'
 import {dist} from '../geo.js'
+import {cortesB3} from '../parcelasB3/cierres.js'
 import {observedFronts} from './frentes.js'
 import {frontsA} from './cierres.js'
 
@@ -16,6 +17,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
+ ...cortesB3,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
@@ -285,7 +287,8 @@ const seams=[
  ['b',13069,0,'-527.3,-164/-526.7,-168.8',0,1,'5be'],
  ['b',13070,0,'-526.7,-168.8/-526.1,-173.5',0,1,'5be'],
  ['b',13071,0,'-526.1,-173.5/-525.5,-178.2',0,1,'5be'],
- ['b',13072,0,'-525.5,-178.2/-524.9,-182.9',0,0.832,'5bg'],
+ // 5bg stops at 0.832. oceania-cana (33o) now covers the remaining 0.8 m.
+ ['b',13072,0,'-525.5,-178.2/-524.9,-182.9',0,1,'5bg'],
  ['b',13118,0,'-463,-101.4/-463.2,-97.3',0,1,'5bl'],
  ['b',13119,0,'-463.2,-97.3/-463.5,-93.1',0,1,'5bl'],
  ['b',13120,0,'-463.5,-93.1/-463.7,-89',0,1,'5bl'],

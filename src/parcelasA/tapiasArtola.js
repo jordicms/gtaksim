@@ -1,4 +1,4 @@
-import {gate,planks,posts,rods} from './lindes.js'
+import {gate,hedge,planks,posts,rods} from './lindes.js'
 
 // Four long, narrow sites connect La Corte to the sea. They do not have
 // interchangeable ends. The paths in the garden run along the old lot
@@ -78,8 +78,13 @@ const tamarindos={id:'artola-tamarindos',plot:1273,source:'7r',a:[-32.4,-164.2],
  palms:[[5.673,9.729,11.754,.994],[17.11,9.341,9.415,1.113],[23.923,7.764,10.965,.977]],
  araucarias:[[19.269,6.876,13.511,2.578]],
  specimens:[bush(2.449,3.446,3.211,1.484),bush(8.145,3.47,2.114,.944)],
- beds:[['#99a86d',[.112,.248],[31.78,.273],[33.488,17.119],[2.372,17.712]],
-  ['#cab69a',[5.024,.11],[7.667,.11],[11.717,17.117],[9.513,17.317]]],reserve:13.9}
+ // PNOA shows pale transverse paving up to the shaded gallery. Follow
+ // the real ground triangles around the tower rather than floating a slab.
+ beds:[['#99a86d',[.112,.248],[31.78,.273],[36.124,52.176],[7.352,54.697]],
+   ['#d3c9b0',[5.024,.11],[7.667,.11],[10.897,18.922],[8.459,19.065]],
+   ['#c5b495',[8.143,16.934],[24.372,16.063],[24.763,23.259],[8.729,24.126]],
+   ...Array.from({length:7},(_,i)=>['#eee8d8',[5.264+.455*i,.836+i*2.351],[7.778+.439*i,.836+i*2.351],
+    [7.985+.439*i,2.411+i*2.351],[5.515+.455*i,2.411+i*2.351]])],reserve:13.9}
 const lattice={id:'artola-celosia',plot:1274,source:'7aa',a:[-29.7,-147.3],b:tamarindos.a,
  wall:[1.188,.192,white],breeze:[3,.179,.116,white,false],
  vines:[[.685,6.943,1.677,'#dc6995',1.744]],piers:[[.21,.418,1.518,white],[14.163,.226,1.493,cap],[16.912,.385,1.538,white]],
@@ -137,6 +142,21 @@ export function surveyedPromenade(map){
  return z=>z>=lo&&z<=hi
 }
 
-export const tapiasArtola=[...seafront,door61,gate63,
+// Outer boundaries, not the cadastral seam between the two towers.
+// The straight strip on the pool side follows the gate towards the shade.
+// The tree crowns hide the material of the long garden returns in PNOA.
+const gardens=[
+ hedge('tamarindos-pinos',1273,'7r',tamarindos.b,[-89.5,-192.7],1.39),
+ {...hedge('tamarindos-camino',1280,'7a',[-89.5,-192.7],door61.a,1.61,.62),
+   trees:[[15.33,4.85,10.06,'pine',.678],[41.39,4.21,11.02,'pine',.816]]},
+ {...hedge('tamarindos-piscina',1280,'F1280',door61.b,[-87.9,-163.4],1.67,.68),
+   beds:[['#91a562',[.59,.18],[72.78,.18],[71.53,28.96],[3.32,25.9]],
+     ['#c4b9a6',[2.27,17.41],[48.31,20.33],[48.11,25.98],[2.99,23.18]]],
+   trees:[[24.602,3.241,9.626,'pine',.661],[32.633,10.428,9.875,'pine',.703],
+     [43.214,4.832,9.27,'pine',.611]]},
+ hedge('tamarindos-villa',1273,'7r',[-87.9,-163.4],tamarindos.a,1.614,.61)
+]
+
+export const tapiasArtola=[...seafront,...gardens,door61,gate63,
  {id:'corte-65-encuentro',plot:1275,source:'7c',a:gate63.b,b:gate65.a,wall:[1.684,.227,white,'viejo']},
  gate65,gate67,gate69]
