@@ -48,8 +48,10 @@ const instrumented=await script({...options,plugins:[{name:'d1',setup(b){
      const place='car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)'
      contents=replace(contents,place,place+`
        car.root.updateWorldMatrix(true,true)
+       window.huellas=[]
        window.apoyos=['FL','FR','RL','RR'].map(k=>{
          punto.set(0,-radios.get(car),0).applyMatrix4(car.root.getObjectByName('Suspension_'+k).matrixWorld)
+         window.huellas.push([punto.x,punto.z])
          return 1000*Math.abs(punto.y-carHeight(punto.x,punto.z))
        })`)
    }else{
@@ -94,24 +96,49 @@ async function recorrido([caso,ruta]){
  // Sólo en la prueba. Leer las mismas piezas de calzada que el
  // dibujante, incluidas las cuñas a ambos lados de la línea de STOP.
  const comba=nombre==='Mediterrania'?{lecturas:0,giro:0,margen:Infinity}:null
+ const camp=nombre==='Bodolz'?{lecturas:0,ruedas:0,banda:0,holgura:Infinity}:null
+ const enCamp=()=>s.car[0]>-1031&&s.car[0]<-1011
+ const bici=map.street.viario.d1.runs.get(24020082)
  const d1=map.street.viario.d1,cv=d1.runs.get(24030353)
  const bandas=[]
- if(comba){
+ if(comba||camp){
    const omite={quad(){},tri(){}}
    function pieza(...p){
      const x=p.map(t=>t[0]),z=p.map(t=>t[2])
      const x0=Math.min(...x),x1=Math.max(...x),z0=Math.min(...z),z1=Math.max(...z)
-     if(x0<-1460&&x1>-1574&&z0<554&&z1>360)
+     if(camp?x0<-990&&x1>-1040&&z0<425&&z1>390:x0<-1460&&x1>-1574&&z0<554&&z1>360)
        bandas.push({x0,x1,z0,z1,p:p.map(([x,y,z])=>[x,z])})
    }
    const asphalt={quad:(a,b,c,d)=>pieza(a,b,c,d),tri:(a,b,c)=>pieza(a,b,c)}
    const datos={viario:d1,asphalt,height:map.street.height}
    window.d1.publicSurfaces({...datos,paving:omite,paint:omite,gravel:omite,strip(){}})
-   window.d1.ensanche(datos)
+   if(comba)window.d1.ensanche(datos)
+ }
+ const sobre=([x,z])=>bandas.some(b=>x>=b.x0-.001&&x<=b.x1+.001&&z>=b.z0-.001&&z<=b.z1+.001&&geo.collides(b.p,x,z,.001))
+ function giroCamp(){
+   if(!enCamp()&&s.car[0]>=-1090)return
+   const [l,w]=s.vehicle.size
+   for(const a of [-l,l])for(const b of [-w,w]){
+     const p=move(s.car,s.angle,a,b)
+     if(enCamp())check(sobre(p),'Esquina fuera del asfalto en Camp')
+     else {
+       // Hasta la línea transversal. A continuación el giro cruza
+       // la bicicleta por las dos hileras de cuadrados de Gual.
+       const k=bici.project(...p)
+       if(k.s<.1||k.s>bici.chain(396.48))continue
+       const margen=k.offset-(-2.61+.182+.048)
+       check(margen>0,'Invasión de la línea ciclista antes del giro')
+       camp.holgura=Math.min(camp.holgura,margen)
+       camp.banda++
+     }
+   }
+   if(enCamp()){
+     check(sobre(s.car),'Centro fuera del asfalto en Camp')
+     camp.lecturas+=5
+   }
  }
  function pisada(){
    const [l,w]=s.vehicle.size,giro=s.car[0]>-1505&&s.car[1]>480
-   const sobre=([x,z])=>bandas.some(b=>x>=b.x0-.001&&x<=b.x1+.001&&z>=b.z0-.001&&z<=b.z1+.001&&geo.collides(b.p,x,z,.001))
    check(sobre(s.car),'Centro fuera del asfalto')
    check(s.near.d<s.near.e.r.w/2||map.street.pavement(s.car),'Pérdida de adherencia en el ensanche')
    for(const a of [-l,l])for(const b of [-w,w]){
@@ -133,6 +160,7 @@ async function recorrido([caso,ruta]){
    const q=gap(i)
    desvio=Math.max(desvio,q.d)
    if(comba)pisada()
+   if(camp)giroCamp()
    s.tick(1/60,steer(s,path,i,q,ritmo))
    metros+=Math.abs(s.speed)/60
    ticks++
@@ -147,6 +175,10 @@ async function recorrido([caso,ruta]){
    if(ticks%6&&!centroVano)continue
    view.draw((ticks-anterior)/60,0,0,0);anterior=ticks
    check(!gl.isContextLost()&&profileName()===calidad,'WebGL o cambio de perfil')
+   if(camp&&enCamp()){
+     check(window.huellas.length===4&&window.huellas.every(sobre),'Rueda fuera del asfalto en Camp')
+     camp.ruedas+=4
+   }
    apoyos+=window.apoyos.length
    errorMm=Math.max(errorMm,...window.apoyos)
    if(centroVano&&!png&&dist(s.car,centro)<3.7)png=gl.canvas.toDataURL('image/png')
@@ -157,7 +189,8 @@ async function recorrido([caso,ruta]){
  if(centro)check(cruce&&png,'Falta el paso por el punto de control')
  check(errorMm<5,'Apoyo de rueda '+errorMm+' mm')
  if(comba)check(comba.giro>0&&comba.lecturas===ticks*5,'Muestras del giro')
- return {nombre,coche,nivel,calidad,metros,desvio,ticks,cruce,apoyos,errorMm,...comba&&{comba},
+ if(camp)check(camp.lecturas>0&&camp.ruedas>0&&camp.banda>0,'Falta el doble giro hacia Camp')
+ return {nombre,coche,nivel,calidad,metros,desvio,ticks,cruce,apoyos,errorMm,...comba&&{comba},...camp&&{camp},
    buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],rapier:{...s.physics.stats},png}
 }
 
@@ -309,6 +342,7 @@ try{
  for(let i=0;i<casos.length;i++){
    const [a,b]=informe.perfiles.map(p=>p.pruebas[i])
    assert.deepEqual(a.comba,b.comba,a.nombre)
+   assert.deepEqual(a.camp,b.camp,a.nombre)
    assert.equal(a.ticks,b.ticks,a.nombre)
    assert.ok(Math.abs(a.metros-b.metros)<.001,a.nombre)
  }

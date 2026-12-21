@@ -90,7 +90,8 @@ export function gualPlan(map,obstacles,parked){
    add([x,z,.09],'olive',0,0,.592,.611)
  add([-1011.47,429.68,1.469],'bench',0,0,1.98,.61)
  add([-1011.39,432.09,1.469],'bin',0,0,.41,.42)
- for(const [x,z] of [[-1016,413.32],[-1016.5,417.81],[-1016.9,421.03],[-1009,411.37],[-1001.85,410.85]])
+ // El primer bolardo público quedaba 31 cm dentro del asfalto de la curva.
+ for(const [x,z] of [[-1015.39,413.94],[-1016.5,417.81],[-1016.9,421.03],[-1009,411.37],[-1001.85,410.85]])
    add([x,z,.091],'bollard',0,0,.191,.191)
  // Service aisle alongside the house and a straight path from the
  // gate to the door. The awning ends before the two lattice panels.

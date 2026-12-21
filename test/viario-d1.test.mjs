@@ -418,6 +418,41 @@ test('D1 · los dos andenes de Gual y los salientes de Bodolz quedan fuera de la
  assert.equal(liberaCalzada(lista),lista,'No recortar una huella revisada por arquitectura')
 })
 
+test('D1 · los dos bordillos de Camp enlazan la acera de Castelló y la cebra sin cerrar el radio del giro',()=>{
+ const solido=buildingIndex(d1.volumes(map.buildings))
+ const esquinas=d1.corners.filter(c=>dist(c.inside,[-1020.7,409.5])<.01)
+ assert.equal(esquinas.length,2)
+ // Único bolardo público que caía dentro del arco de asfalto.
+ const tramo=esquinas.find(c=>c.anden)
+ assert.ok(tramo)
+ const postes=map.street.town.gual.items.filter(t=>t.type==='bollard'&&t.p[0]>-1019&&t.p[0]<-1008.3&&t.p[1]>410&&t.p[1]<420)
+ assert.equal(postes.length,3)
+ for(const {p} of postes){
+   const margen=Math.min(...tramo.curb.slice(1).map((b,j)=>segment(p[0],p[1],tramo.curb[j],b).d))
+   assert.ok(margen>.45&&d1.pavement(p[0],p[1])>.015,'Bolardo dentro de la calzada en '+p)
+ }
+ for(const p of [[-1012.3,415.14],[-1014.3,417.48],[-1010.02,416.95]]){
+   cerca(d1.pavement(...p),.022)
+   assert.ok(game.walkable(p))
+ }
+ const camp=run(23920893)
+ for(const [i,{curb,back}] of esquinas.entries()){
+   const avenida=run(i?23911006:705754432),lado=i?1:-1
+   const a=avenida.chain(i?419.68:398.47),b=camp.chain(-1008.46)
+   cerca(dist(avenida.at(a,-avenida.w/2),curb[0]),0)
+   cerca(dist(camp.at(b,lado*camp.w/2),curb.at(-1)),0)
+   assert.ok(!opening(avenida,a+(i?.1:-.1),-1)&&!opening(camp,b+.1,lado))
+   for(let j=0;j<curb.length;j++){
+     const p=curb[j],q=back[j],medio=p.map((x,k)=>(q[k]+x)/2)
+     assert.ok(!solido(...q,.01)&&dist(p,q)>2.1&&game.walkable(medio))
+     cerca(map.street.pavement(medio),.022)
+     const giro=p.map((x,k)=>x+(x-q[k])*.19)
+     assert.equal(d1.pavement(...giro),0)
+     assert.ok(game.safe(giro,.2))
+   }
+ }
+})
+
 test('D1 · el andén de Farja continúa por la T de Bodolz y la boca queda abierta al giro',()=>{
  const a=run(24020083),b=run(24020090)
  cerca(dist(a.p.at(-1),b.p[0]),0)

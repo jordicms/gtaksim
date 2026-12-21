@@ -58,16 +58,19 @@ function tiles(view){
  floor(cream,24.161,12.363,10.681,3.542,.025)
  floor(cream,23.003,-11.064,10.728,2.899,.027)
  floor(rose,23.2,-10.98,10.829,.374,.043)
- // The old Estadi crossing has square red and cream tiles all the way
- // around the corner, then two narrow bands beside the olive trees.
- const v=kit(view,[-1005,408.2,.083])
- v.floor(cream,8.32,4.809,39.83,5.156,.027)
- for(const z of [2.993,5.579])v.floor(rose,8.32,z,39.83,.501,.049)
- for(let j=0;j<12;j++)v.floor(rose,-10.751+j*3.438,4.819,.372,5.052,.049)
- const west=kit(view,[-1021.2,415.6,1.479])
- west.floor(sand,-7.123,8.149,24.76,9.43,.023)
- for(const z of [4.582,8.748,11.99])west.floor(rose,-7.123,z,24.76,.551,.041)
- for(let j=0;j<7;j++)west.floor(rose,2.54-j*3.523,8.182,.422,9.361,.042)
+ // El andén público acaba en las tangencias del bordillo de Estadi.
+ // Las losetas rectangulares antiguas se metían hasta 2 m en la curva.
+ // Conservar los extremos alejados y la fase de las franjas existentes.
+ const v=kit(view,[-1005,408.2,.083]),oeste=kit(view,[-1021.2,415.6,1.479])
+ function anden(m,a,b,c,z,d,h){
+   m.floor(c,(a+b)/2,z,b-a,d,h)
+ }
+ anden(v,-3.48,28.235,cream,4.809,5.156,.027)
+ for(const z of [2.993,5.579])anden(v,-3.48,28.235,rose,z,.501,.049)
+ for(let j=3;j<12;j++)v.floor(rose,-10.751+j*3.438,4.819,.372,5.052,.049)
+ anden(oeste,-19.503,-4.05,sand,8.149,9.43,.023)
+ for(const z of [4.582,8.748,11.99])anden(oeste,-19.503,-4.05,rose,z,.551,.041)
+ for(let j=2;j<7;j++)oeste.floor(rose,2.54-j*3.523,8.182,.422,9.361,.042)
  const yard=kit(view,house)
  yard.floor('#c5a685',-6.257,2.875,27.292,7.89,.051,'#c7ab8e')
  yard.floor('#c6aa89',9.635,-4.511,3.586,10.94,.054)

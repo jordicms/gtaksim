@@ -87,6 +87,19 @@ export function dibuja(view){
  const amarillo='#ecbb47'
  for(const x of [-1252.21,-1250.36])linea(p(x,4.52),p(x,2.77),.097,amarillo,.056)
  linea(p(-1252.21,2.77),p(-1250.36,2.77),.097,amarillo,.056)
+ // Línea amarilla en el bordillo de la esquina de Marabrasa.
+ // Desplazarla hacia la calzada, sin pintar sobre la propia baldosa.
+ for(const {curb,back,anden} of r.corners){
+   if(!anden)continue
+   const losa=([x,z])=>[x,view.height(x,z)+.022,z]
+   const fin=losa(anden.at(-2))
+   for(let j=0;j<anden.length;j++){
+     if(j===anden.length-3||j===anden.length-2)continue
+     view.paving.tri(losa(anden[j]),fin,losa(anden[(j+1)%anden.length]),'#f3e7d2')
+   }
+   const banda=curb.map((p,i)=>p.map((x,j)=>x+(x-back[i][j])*.082))
+   for(let i=1;i<banda.length;i++)linea(banda[i-1],banda[i],.115,'#d7ad4c')
+ }
  // V68–70. Reserva sin coches y borde amarillo en el frente sanitario.
  const centro=run(camp),q=(x,d)=>centro.at(centro.chain(x),d)
  for(let i=0;i<5;i++){

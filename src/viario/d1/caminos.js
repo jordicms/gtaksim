@@ -45,10 +45,20 @@ export function caminos(plan){
  pista(caseta,[este(0),[-1424.5,561.1],[-1416.1,560.58],fin],
    [3.18,3.2,3.2,3.2],este,d=>move(fin,rumbo,0,1.6*d))
  pista(puerta,[acceso(0),move(tope,yaw(pie,tope),-.16)],[3.2,3.2],acceso)
+ // Al sur de la plaza el andén sigue hasta las dos bandas de
+ // loseta de Gual. Evitar la losa rectangular a través del giro.
+ const sur=plan.corners.find(c=>c.curb[0][1]>409.5)
+ if(sur){
+   const fondo=[[-1007.83,415.87],[-1007.61,420.91],[-1008.73,420.99]]
+   sur.anden=[...sur.back,...fondo]
+ }
  const anterior=plan.pavement
  plan.pavement=(x,z)=>{
    const y=anterior(x,z)
    if(y)return y
+   // Las vueltas de Castelló están fuera del rectángulo de
+   // chaflanes de A. Apoyar el pie sobre la misma loseta rebajada.
+   if(x>-1019&&x< -1007&&z>397&&z<421&&plan.corners.some(c=>collides(c.p,x,z,.001)||c.anden&&collides(c.anden,x,z,.001)))return .022
    for(const t of tramos)if(x>=t.x0&&x<=t.x1&&z>=t.z0&&z<=t.z1&&collides(t.banda,x,z,.001))return .02
    return 0
  }

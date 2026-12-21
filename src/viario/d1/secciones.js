@@ -168,6 +168,13 @@ export const aceras=[
  [586083763,-1,fondo([0,6.27],[47.6,6.27],[56,4.94],[84,4.94])],
  [586083763,1,fondo([0,7.53],[50.4,7.53],[67.2,6.91],[72.8,5.62])]
 ]
+// PNOA y las dos vistas del cruce con la plaza. La embocadura de
+// Camp se abre a ambos lados hasta las tres líneas de paso. El
+// vértice de las tangentes se estima con los dos bordes de calzada.
+export const chaflanes=[
+ [[705754432,398.47,-1],[camp,-1008.46,-1],[-1017.19,407.39],[-1020.7,409.5]],
+ [[castello,419.68,-1],[camp,-1008.46,1],[-1017.49,411.05],[-1020.7,409.5]]
+]
 const abre=abreBocas(perfiles,enD1)
 export function bocas(runs,map,borde,fondo){
  // Pasan una detrás de otra la rama de batería y la del cordón.
@@ -179,6 +186,13 @@ export function bocas(runs,map,borde,fondo){
  for(const id of [castello,173660883]){
    const r=runs.get(id)
    r.openings=r.openings.filter(o=>o.k||id===castello&&o.lo<.01)
+ }
+ // Los lados de la avenida que dan a Gual conservan las aberturas
+ // medidas. Al este las tangencias delimitan dos vueltas distintas.
+ for(const [[id,z,k],[via,x,lado]] of chaflanes){
+   const a=runs.get(id),b=runs.get(via),s=a.chain(z)
+   a.openings.push({k,lo:id===castello?0:s,hi:id===castello?s:a.length})
+   b.openings.push({k:lado,lo:0,hi:b.chain(x)})
  }
  // Carles Salvador es una T. La única bocacalle está al norte. Al
  // otro lado el andén del barranco no se interrumpe bajo la cebra.
