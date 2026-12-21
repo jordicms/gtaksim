@@ -2,7 +2,7 @@
 
 Consultadas el 21 de diciembre de 2026. **72 vistas, 65 panorámicas distintas**. Los enlaces abren Google Maps. No se incluyen las imágenes de terceros. Las fotos V6 (2018), V60 (2022) y V71–72 (2020) son históricas. Las otras son de noviembre de 2024 o julio de 2025. El firme, las señales y la explotación de accesos pueden haber cambiado.
 
-[Ver las 56 cámaras en Alta y Eco](vistas.html) · [Coordenadas y cota del ojo](camaras.json) · [Datos de captura](capturas.json).
+[Propuesta de D2](README.md) · [Ver las 56 cámaras en Alta y Eco](vistas.html) · [Coordenadas y cota del ojo](camaras.json) · [Datos de captura](capturas.json).
 
 **Cómo localizar cada foto.** La primera pareja X, Z es la consulta, la segunda la posición que publicó el visor al abrirla, expresada en metros del juego. Un guion indica que no se pudo fijar la segunda posición. En esos casos se ha conservado el identificador de la panorámica y la posición solicitada. El rumbo parte del norte geográfico. En V45 el visor situó la cámara en la calzada opuesta. En V71 y V72 se enlaza por posición porque el enlace por identificador de la foto de colaborador no cargó de forma fiable. Su referencia es `CIHM0ogKEICAgICCsZetMA`. Si el visor cambia la foto, comprobar la fecha antes de usarla.
 
