@@ -250,7 +250,10 @@ function familyModules(b,block){
    assert.ok(f.module&&!f.stores)
    assert.ok(signed[j]?.source)
    assert.equal(block.elevations[j].source,signed[j].source)
-   if(signed[j].continuation)assert.ok(signed[0].shelter||signed[0].vegas||signed[0].curvedTerrace)
+   // B4.2 añade la marquesina plana, el pórtico y los anexos cerrados por
+   // completo, cuyo primer paño ya es una continuación.
+   if(signed[j].continuation)assert.ok(signed[0].shelter||signed[0].vegas||signed[0].curvedTerrace||
+     signed[0].flatPatio||signed[0].colonnade||signed[0].continuation)
  }
  const job={group:[block],seed:517}
  assert.ok(!shell(job).town?.position.length)
