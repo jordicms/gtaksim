@@ -379,7 +379,10 @@ export function boundary(row,kit){
      for(let m=0;m<5;m++){
        const u=l+delta*(j+(m+.5)/5)
        const top=ground(u)+h,k=.021*Math.sin(u*47),span=Math.min(.29,delta*.376)
-       trim.add(ball,m%2?green:'#537b39',...at(u,top-.012,d+width*.5),span,.074+k,width*.485,angle)
+       // Keep all five pairs of leaf cards. The three overlapping
+       // crowns share the same end points, colour range and LOD batch.
+       if(!(m%2))trim.add(ball,m===2?green:'#537b39',...at(u,top-.012,d+width*.5),
+         m===2?Math.max(span,delta*.235):span,.074+k,width*.485,angle)
        const tip=(s,t)=>at(u+s*span,top+(t-.624)*(.22+3*k),d+.044+width*(.03+t*.104)+k+s*.058)
        face(tint,'brotes',tip(-1,0),tip(1,0),tip(1,1),tip(-1,1))
        const blade=(s,t)=>at(u+s*span*.8,top-(.471+8*k)*(1-t)-.316,d-.009+t*(.069+3*k)-.026*s)
