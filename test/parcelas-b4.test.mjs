@@ -721,3 +721,13 @@ test('B4 · ni carpintería inferida ni paños comerciales ficticios en las casa
    if(b.fronts)assert.ok(Object.values(b.fronts).some(t=>t.stores?.length),'BU '+id)
  }
 })
+
+test('Romerets · la pista es privada y la casa de aperos cierra el arco',()=>{
+ const gate=row('paseo-pista'),net=row('pista-red-romerets'),low=row('pista-seto-bajo')
+ assert.deepEqual(gate.b,net.a)
+ assert.deepEqual(row('pista-curva-2').b,block(20410).p[1])
+ assert.deepEqual(low.a,block(20410).p[5])
+ assert.equal(net.beds[1][0],'#be7466')
+ assert.ok(!s.safe(net.point(2.755,.067),.075))
+ assert.ok(lineSafe(s,net.point(6.6,4.015),net.point(6.6,26.095),.342))
+})
