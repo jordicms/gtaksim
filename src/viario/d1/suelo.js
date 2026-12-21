@@ -1,3 +1,4 @@
+import {marcasComba} from './comba.js'
 import {accesoEscala} from './pasamanos.js'
 import {marcasLote} from '../marcas.js'
 import {roadArrow,roadStop,roadCycle} from '../markings.js'
@@ -64,12 +65,13 @@ export function dibuja(view){
      flecha(a.at(n,e(n)-1.78),a.angle(n)+Math.PI,0,1.19)
    }else marca(a,s=>e(s)+3.58,.143)
  }
- for(const id of [24277651,descenso,desert,586081318,23918629,170245642,170245643,586083763]){
-   const a=run(id),curva=id===586081318||id===descenso||id===desert||id===24277651
+ marcasComba(view,linea,marca,alto)
+ for(const id of [24277651,descenso,desert,23918629,170245642,170245643,586083763]){
+   const a=run(id),curva=id===descenso||id===desert||id===24277651
    if(id===descenso||id===24277651)marca(a,0,.089)
    else if(curva)marca(a,0,.116,2.39,6.2)
    else marca(a,0)
-   if(curva||id===23918629)for(const k of [-1,1])marca(a,k*Math.min(3.3,a.w/2-.146))
+   if(curva||id===23918629)for(const k of [-1,1])if(id!==descenso||k>0)marca(a,k*Math.min(3.3,a.w/2-.146))
  }
  for(const [id,n,d,turn=0] of [
    [170245643,410,1.57],[170245643,404,-1.49],[23918629,513,1.68],[23918629,511,-1.63],

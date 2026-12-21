@@ -1,3 +1,4 @@
+import {senalesComba} from './comba.js'
 import {peral,galileo,descenso,bodolz,
  castello,camp,carles,puerto,querol,estadi,lateral} from './trazas.js'
 import {nacional} from './rasante.js'
@@ -6,8 +7,15 @@ import {detenciones} from './calle.js'
 export function elementos({run,row,add,place,sign}){
  // V1–12. La línea de farolas de la rampa continúa sobre el tablero.
  sign(run(descenso),501.1,4.89,'noRight')
- sign(run(586081318),-1495.88,3.83,'limit30')
+ senalesComba({run,add,place,sign})
  row(run(descenso),1,.61,'lamp',[566.31,544.96,523.51])
+ // PNOA, V129 y V135–136. Copas del arcén interior y del talud.
+ // Dejar libre la parcela detrás del vallado industrial.
+ for(const [x,z,h] of [[-1557.1,433.2,6.65],[-1556.54,439.21,6.31],
+   [-1553.2,447.01,6.48],[-1556.6,451.55,5.75],[-1555.01,463.36,7.17],
+   [-1553.44,472.15,5.6],[-1514.45,486.9,7.92],[-1513.83,493.2,7.23],
+   [-1520.73,497.13,8.36],[-1521.24,486.6,7.95],[-1524.23,503.22,7.94]])
+    add('pine',[x,z],x,h)
  // La masa de pinos continúa entre la vía y el talud (V1–4).
  for(const [x,z,h] of [[-1568.44,565.03,7.71],[-1564.28,560.58,8.48],
    [-1556.54,552.63,7.3],[-1548.62,542.13,8.05],[-1542.13,539.84,6.62],

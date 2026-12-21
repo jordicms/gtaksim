@@ -1,3 +1,4 @@
+import {giroComba} from './comba.js'
 import {clamp,dist} from '../../geo.js'
 import {bodolz,puente,descenso,desert,via,ovalo,galileo} from './trazas.js'
 
@@ -73,6 +74,7 @@ export function giros(plan){
  r(373006099).hold=10.14
  // Reservar el radio de giro de Mediterrània hacia el puente
  // y formar la cola antes del ensanchamiento, en ambas aproximaciones.
+ giroComba(plan)
  r(descenso).hold=8.33
  r(586081318).turnout=e=>e.from.p[0]===-1484.3
  // Los dos sentidos de Antonio Puerto solo se encuentran al girar

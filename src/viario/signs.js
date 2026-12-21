@@ -162,13 +162,13 @@ function drawSigns(c){
 export function signFaces(scene){
  const panel=new Surface(),bulbs=[]
  function face(p,a,y,w,h,kind){
-   const flipped=kind==='noRight'||kind==='right'
+   const flipped=kind==='noRight'||kind==='right'||kind==='leftBend'
    const bike=kind==='cycleWarn'
    const icon=small.indexOf(kind)
-   const slot=branch.indexOf(kind)
+   const slot=branch.indexOf(kind==='leftBend'?'rightBend':kind)
    const id=bike||icon>=0||slot>=0?15:faces.indexOf(kind==='right'?'left':flipped?'noLeft':kind)
    if(id<0)throw Error('Missing road sign '+kind)
-   const warning=bike||kind==='rightBend'
+   const warning=bike||kind==='rightBend'||kind==='leftBend'
    const back=warning?3:flipped||icon>=0||kind.startsWith('limit')?0:kind==='stop'?1:kind==='triangle'?3:['access','closed','slow','round','left','noLeft','straight'].includes(kind)?0:2
    for(const k of [1,-1]){
      const compact=icon>=0

@@ -43,6 +43,64 @@ test('D1 · rasantes independientes, apoyos enrasados y continuidad de las rampa
  }
 })
 
+test('D1 · La Comba conserva asfalto bajo el STOP y avisa de ambas curvas a 20',()=>{
+ const ramal=run(586081318),cv=run(24030353)
+ for(const p of [[-1494.2,491.72],[-1490.9,493.49],[-1490.83,493.72],[-1490.1,480.61]]){
+   assert.ok(map.street.pavement(p)>0&&map.street.pavement(p)<.01,'Firme en '+p)
+   assert.ok(game.walkable(p,.32))
+ }
+ for(const p of [[-1498,495.4],[-1490,476.5]])assert.equal(map.street.pavement(p),0,'Sin asfaltar '+p)
+ const poste=d1.sites.find(t=>t.detail==='stop'&&dist(t.p,ramal.stop)<6)
+ assert.ok(poste&&Math.cos(poste.a-ramal.angle(4.65))<-.97)
+ assert.ok(cv.project(...poste.p).offset<-cv.w/2)
+ for(const [detalle,r,k] of [['bend20R',ramal,1],['bend20L',run(1553629398),-1]]){
+   const f=d1.sites.filter(t=>t.detail===detalle)
+   assert.equal(f.length,1,detalle)
+   const {p,a}=f[0],u=r.project(...p)
+   assert.ok(k*u.offset>r.w/2&&k*Math.cos(a-r.angle(u.s))>.98)
+ }
+ for(const d of ['chevronR','chevronL'])assert.ok(d1.sites.some(t=>t.kind==='panel'&&t.detail===d))
+ const defensa=d1.defensas.filter(t=>t.baranda).at(-1)
+ assert.ok(dist(defensa.q,poste.p)>2&&dist(defensa.q,poste.p)<4)
+})
+
+test('D1 · salida de La Comba, parada obligatoria y dos destinos de la CV sin bloquear la entrada',()=>{
+ const s=simulation(map),r=run(586081318),cv=run(24030353)
+ const e=s.net.edges.find(t=>t.r.id===r.id&&dist(t.to.p,r.p[3])<.01)
+ const from=e.to,to=e.from,a=yaw(from.p,to.p),offset=runningLane(e,from,.39)
+ const entrada=s.net.edges.find(t=>t.r.id===r.id&&dist(t.from.p,r.p[0])<.01)
+ assert.equal(signalDistance([],{e:entrada,from:entrada.from,to:entrada.to,p:entrada.from.p,v:1},0),Infinity)
+ s.net.nearby=()=>[]
+ for(const puente of [true,false]){
+   s.garage.id='pinar'
+   s.free()
+   s.travel(s.net.snap([-1543.4,479.14],true))
+   const v={p:move(from.p,a,.4,offset),e,a,from,to,offset,v:6,pace:9,seed:.39}
+   s.traffic=[v]
+   // Elegir sólo el destino. El avance, la espera y la incorporación
+   // los resuelve el mismo tráfico que se encuentra en la partida.
+   s.diversions.choice=(v,ls,rng,choose)=>ls.find(l=>l.e.r.id===cv.id&&(l.next.p[1]>r.p[0][1])===puente)||choose(ls,rng)
+   let parada=0
+   for(let i=0;i<600;i++){
+     s.tick(1/60,{})
+     if(v.atStop?.since&&v.v<.15){
+       parada++
+       assert.ok(cv.project(...v.p).offset<-cv.w/2-2.44)
+     }
+     if(puente){
+       const [l,w]=s.vehicle.size
+       for(const u of [-l,l])for(const d of [-w,w])
+         assert.ok(cv.project(...move(v.p,v.a,u,d)).offset<0,'Invade el contrario en '+v.p)
+     }
+     if(v.e.r.id===cv.id&&dist(v.p,r.p[0])>9)break
+   }
+   assert.ok(parada>=42,'Detención de '+parada+' pasos')
+   assert.equal(v.e.r.id,cv.id)
+   assert.ok(dist(v.p,r.p[0])>9&&v.v>1)
+   assert.equal(v.p[1]>r.p[0][1],puente)
+ }
+})
+
 test('D1 · los tres caminos rodean las naves completas y se recorren a pie en ambos sentidos',()=>{
  const s=simulation(map),huella=buildingIndex(map.buildings)
  const ids=[586081320,586081321,1224562142]

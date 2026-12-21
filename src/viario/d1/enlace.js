@@ -178,7 +178,8 @@ export function defensas(viario){
  // V2. La barandilla se prolonga junto al arcén norte. El paso
  // libre junto al quitamiedos continúa a la misma distancia que arriba.
  const cv=r(24030353)
- for(let i=0;i<29;i++){
+ // V130. Fin del pretil al llegar a La Comba.
+ for(let i=0;i<38;i++){
    const at=n=>cv.at(n*2.7,-4.78)
    tramo(at(i),at(i+1))
    viario.defensas.at(-1).baranda=true

@@ -57,6 +57,10 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      bulb(0,4.062,'tomas')
    }else if(kind==='mast'||kind==='lamp'){
      const mast=kind==='mast',h=mast?8.21:5.86,towards=typeof detail==='number'?detail:(x<-461&&x>-766||x>-447&&x<-183?1:-1)
+     if(detail==='bend20R'){
+       face(p,a,y+2.35,.74,.74,'slow')
+       face(p,a,y+3.16,.94,.94,'rightBend')
+     }
      if(detail==='station')for(let j=0;j<20;j++){
        const t=j*2.39,r=1.18*Math.sqrt(j+1)
        part(plants.Seto,j%3?'#aab97b':'#9cb16c',r*Math.sin(t),.27,r*Math.cos(t),2.3,.99,2.4,t)
@@ -117,6 +121,13 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      for(const d of [-.57,.57])post(c,h,.036,0,d)
      block(c,0,h,0,.08,.075,1.23)
      if(kind==='rail')for(const v of [.33,.68])block(c,0,v,0,.033,.038,1.39)
+   }else if(kind==='panel'&&(detail==='chevronR'||detail==='chevronL')){
+     const k=detail==='chevronR'?1:-1
+     for(const d of [-.52,.52])post(steel,1.31,.044,0,d)
+     block(steel,0,1.28,0,.074,.474,1.35)
+     block('#164389',.039,1.28,0,.012,.444,1.32)
+     for(const d of [-.48,-.16,.16,.48])for(const h of [-1,1])
+       block('#f5f5ec',.048,1.28+h*.086,d,.014,.249,.09,0,h*k*.82)
    }else if(kind==='panel'){
      for(const d of [-.57,.57])post(iron,2.38,.05,0,d)
      block(iron,0,1.68,0,.132,1.5,1.384)
@@ -126,7 +137,11 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      const d=detail==='access'?.8:.74
      const salida=detail==='exit80'||detail==='exit60'||detail==='exit40'
      const cara=detail==='stopNoLeft'?'stop':detail==='turnLeft'?'left':detail
-     if(salida){
+     if(detail==='bend20L'){
+       post(steel,3.15,.044)
+       face(p,a,y+2.35,d,d,'slow')
+       face(p,a,y+3.16,.94,.94,'leftBend')
+     }else if(salida){
        face(p,a,y+2.35,.95,.95,'limit'+detail.slice(-2))
        face(p,a,y+1.66,.86,.46,'exitPanel')
        if(detail==='exit40'){
