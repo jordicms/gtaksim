@@ -13,6 +13,13 @@ const map=JSON.parse(readFileSync('data/benicassim.json'))
 linkAirport(map)
 const {viario:{d1},pavement}=map.street=survey(map)
 const s=simulation(map)
+// Conservar las nueve parejas de aceras y el borde en Querol.
+// El andén de Montemolino suma un lado en X = −1620. Un empalme
+// repetido, un cambio de orilla o una pérdida deben fallar por separado.
+const dobles=[23920893,24020081,24020082,40850412,170245643,
+ 563917378,586081323,586083763,705754432]
+const pendientes=new Set([...dobles.flatMap(id=>[-1,1].map(k=>id+' / '+k)),
+ '173660887 / -1','1150499669 / 1'])
 let n=0,metros=0,salto=0
 for(const r of d1.runs.values())for(const i of [0,r.length]){
  const q=r.at(i),[x,z]=q
@@ -30,6 +37,7 @@ for(const r of d1.runs.values())for(const i of [0,r.length]){
      if(valido)pasos.push(d)
    }
    const id=r.id+' / '+k
+   assert.ok(pendientes.delete(id),'Empalme imprevisto o duplicado en '+id)
    assert.ok(pasos.length,'Sin enlace transitable en '+id)
    const d=pasos[Math.floor(pasos.length/2)],a=linea(-6,d),b=linea(6,d)
    s.resetTrafficClock()
@@ -53,5 +61,6 @@ for(const r of d1.runs.values())for(const i of [0,r.length]){
    salto=Math.max(pico,salto)
  }
 }
-assert.equal(n,19)
+assert.deepEqual([...pendientes],[],'Faltan empalmes de acera')
+assert.equal(n,20)
 console.log(n,'lados ·',metros.toFixed(2),'m · salto de acera máximo por paso de 10 cm',salto.toFixed(3),'m')

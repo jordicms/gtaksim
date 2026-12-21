@@ -1,6 +1,8 @@
 // Tras npm run build, desde la raíz. Copia temporal sin red. Conduce
 // con los mandos del juego y lee las cuatro ruedas tras dibujar.
-// DIR=/tmp/prueba node scripts/viario-d1/conduccion.mjs
+// DIR=/tmp/prueba node scripts/viario-d1/conduccion.mjs [--serie]
+// Sin --serie recorre las siete rutas de control. Con --serie prueba
+// los 25 pares con cada uno de los cuatro coches y también sale a pie.
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'
 import {build} from 'esbuild'
@@ -9,7 +11,7 @@ import {pathToFileURL} from 'node:url'
 import {launch,watch} from '../graphics/browser.mjs'
 import assert from 'node:assert/strict'
 
-const casos=[
+const controles=[
  ['PuenteDelTren','gt','sobre',[-1578.3,595.35]],
  ['HaciaElDesert','serra','sobre',[-1578.3,595.35]],
  ['ACastello','pinar','sobre',[-1151.1,619.45]],
@@ -18,7 +20,12 @@ const casos=[
  ['VueltaDelPoligono','serra','bajo',[-1151.1,619.45]],
  ['SobreFarja','cala','calle',[-1025.2,460]]
 ]
-const {rutas}=JSON.parse(await readFile('scripts/viario-d1/recorridos.json','utf8'))
+const {rutas,paseos,visitas}=JSON.parse(await readFile('scripts/viario-d1/recorridos.json','utf8'))
+const serie=process.argv.includes('--serie')
+const casos=serie?rutas.flatMap(([n])=>{
+ const nivel=controles.find(([nombre])=>n===nombre)?.slice(2)??[null,null]
+ return ['gt','pinar','cala','serra'].map(coche=>[n,coche,...nivel])
+}):controles
 const dir=process.env.DIR
 if(!dir)throw Error('Indica DIR fuera del juego')
 await mkdir(dir,{recursive:true})
@@ -46,10 +53,10 @@ const instrumented=await script({...options,plugins:[{name:'d1',setup(b){
          return 1000*Math.abs(punto.y-carHeight(punto.x,punto.z))
        })`)
    }else{
-     contents="import {steer} from './pursuit.js';import * as geo from './geo.js';\n"+contents
+     contents="import {jump as salto} from './trips.js';import {steer} from './pursuit.js';import * as geo from './geo.js';\n"+contents
      contents=replace(contents,'function loop(ms){','function loop(ms){if(window.d1)return;')
      contents=replace(contents,'brisaLoading.done()\n keepOnDevice()',
-        'window.d1={s,map,view,steer,geo,profileName};brisaLoading.done()\n keepOnDevice()')
+        'window.d1={s,map,view,steer,geo,profileName,jump:salto};brisaLoading.done()\n keepOnDevice()')
    }
    return {contents,loader:'js'}
  })
@@ -95,7 +102,7 @@ async function recorrido([caso,ruta]){
    ticks++
    check(!s.crash&&!s.damage&&s.safe(s.car,.85),'Contacto o pérdida de espacio')
    check(ticks<60*(2*total/ritmo+10),'Sin llegada')
-   const centroVano=dist(s.car,centro)<5.4
+   const centroVano=centro&&dist(s.car,centro)<5.4
    if(centroVano){
      const sobre=!!s.bridge.high(s),debajo=!!s.bridge.under(s)
      check((nivel==='sobre')===sobre&&(nivel==='bajo')===debajo,'Nivel de la calzada')
@@ -110,7 +117,8 @@ async function recorrido([caso,ruta]){
    await frame()
  }
  check(s.physics.driving()&&s.physics.selected&&s.physics.stats,'Rapier inactivo')
- check(cruce&&png&&apoyos,'Falta el paso por el punto de control')
+ check(apoyos>0,'Falta la lectura de las ruedas')
+ if(centro)check(cruce&&png,'Falta el paso por el punto de control')
  check(errorMm<5,'Apoyo de rueda '+errorMm+' mm')
  return {nombre,coche,nivel,calidad,metros,desvio,ticks,cruce,apoyos,errorMm,
    buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],rapier:{...s.physics.stats},png}
@@ -152,6 +160,64 @@ async function bajadas(){
  return puntos
 }
 
+// Con --serie se dibuja también cada paseo y el tráfico desde las
+// coordenadas exactas del guion, antes de aislar la prueba del conductor.
+// El censo de pasos y la prueba de solapes se ejecutan en recorridos.mjs.
+async function enCalle([modo,paseos,visitas]){
+ const {s,map,geo:{dist,yaw},view,jump,profileName}=window.d1
+ const gl=view.renderer.getContext()
+ function situar(walk,look){
+   s.resetTrafficClock()
+   jump(s,{point:[-272,938],walk,look,time:943})
+   if(!s.foot||dist(s.foot,walk)>=.05||!s.walkable(s.foot))throw Error('Inicio de paseo '+walk)
+ }
+ async function dibujar(dt){
+   view.draw(dt,3,0,0)
+   if(gl.isContextLost()||profileName()!==modo)throw Error('WebGL o cambio de perfil a pie')
+   await new Promise(requestAnimationFrame)
+ }
+ const aPie=[],puestos=[]
+ for(const [nombre,...path] of paseos){
+   situar(path[0],yaw(path[0],path[1]))
+   let metros=0,ticks=0
+   for(const dest of path.slice(1)){
+     let bloqueos=0
+     for(let d;(d=dist(s.foot,dest))>.058;){
+       const p=s.foot.slice()
+       s.angle=yaw(p,dest)
+       s.tick(.05,{up:true,pace:Math.min(4,d/.05)})
+       if(!s.foot||!s.walkable(s.foot))throw Error(nombre+' · contacto en '+p)
+       const dl=dist(p,s.foot)
+       bloqueos=dist(s.foot,dest)>=d-.005?bloqueos+1:0
+       if(dl>.201||bloqueos>=8||++ticks>=30000)throw Error(nombre+' · sin paso en '+p)
+       metros+=dl
+       if(ticks%2===0)await dibujar(.1)
+     }
+   }
+   if(ticks%2)await dibujar(.05)
+   aPie.push({nombre,metros,ticks,fin:s.foot.slice()})
+ }
+ const lote=map.street.viario.d1
+ for(const [id,n,d] of visitas){
+   const r=lote.runs.get(id),pos=r.at(r.chain(n),d)
+   situar(pos,1)
+   const calles=new Set()
+   let espera=0
+   for(let i=1;i<=1900;i++){
+     s.tick(.05,{})
+     for(const v of s.traffic)if(v.e&&lote.inside(...v.p)){
+       if(v.e.r.local||v.e.r.one&&v.to!==v.e.to)throw Error('Sentido de '+v.e.r.id)
+       calles.add(v.e.r.id)
+       espera=Math.max(espera,v.held||0)
+     }
+     if(i%4===0)await dibujar(.2)
+   }
+   if(!calles.size||!s.foot||dist(s.foot,pos)>.05)throw Error('Puesto sin tráfico o desplazado '+pos)
+   puestos.push({id,pos,espera,calles:[...calles]})
+ }
+ return {aPie,puestos}
+}
+
 const html=await readFile('Brisa.html','utf8')
 const informe={sha256:createHash('sha256').update(html).digest('hex'),perfiles:[]}
 const archivo=join(dir,'local-'+process.pid+'.html')
@@ -169,7 +235,14 @@ try{
    await page.goto(pathToFileURL(archivo).href+'?fisica=rapier',{waitUntil:'domcontentloaded',timeout:90000})
    await page.waitForFunction(()=>window.d1||document.querySelector('#loadAgain')?.hidden===false,null,{timeout:90000})
    check()
-   const perfil={modo,viewport,bajadas:await page.evaluate(bajadas),pruebas:[]}
+   const peatones=serie?await page.evaluate(enCalle,[modo,paseos,visitas]):{}
+   if(serie){
+     check()
+     assert.equal(peatones.aPie.length,13)
+     assert.equal(peatones.puestos.length,19)
+     console.log(modo,'13 paseos y 19 puestos con tráfico')
+   }
+   const perfil={modo,viewport,...peatones,bajadas:await page.evaluate(bajadas),pruebas:[]}
    check()
    console.log(modo,perfil.bajadas.length,'salidas y vueltas al vehículo')
    informe.perfiles.push(perfil)
@@ -181,13 +254,20 @@ try{
      assert.equal(fila.calidad,modo)
      assert.equal(fila.rapier.hits,0)
      assert.equal(fila.apoyos%4,0)
-     await writeFile(join(dir,modo+'-'+fila.nombre+'.png'),Buffer.from(png.split(',')[1],'base64'))
+     if(png){
+       const sufijo=serie?'-'+fila.coche:''
+       await writeFile(join(dir,modo+'-'+fila.nombre+sufijo+'.png'),Buffer.from(png.split(',')[1],'base64'))
+     }
      perfil.pruebas.push(fila)
      console.log(modo,fila.nombre,fila.coche,fila.metros.toFixed(2),'m',fila.apoyos,'apoyos',fila.errorMm.toFixed(3),'mm',fila.rapier.steps,'pasos de contacto')
      await writeFile(join(dir,'conduccion.json'),JSON.stringify(informe,null,2)+'\n')
    }
    assert.ok(perfil.pruebas.some(r=>r.rapier.steps>0),'No se ejercitó el solucionador')
    await page.close()
+ }
+ if(serie){
+   assert.equal(casos.length,100)
+   assert.deepEqual(informe.perfiles[0].aPie,informe.perfiles[1].aPie)
  }
  for(let i=0;i<casos.length;i++){
    const [a,b]=informe.perfiles.map(p=>p.pruebas[i])
