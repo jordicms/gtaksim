@@ -42,6 +42,7 @@ test('B4 este · los acabados de las casas existen en la lámina de piezas',()=>
 
 test('B4 este · los cierres no atraviesan las casas ni repiten valla genérica',()=>{
  assert.equal(rows.length,limitesEste.length)
+ assert.equal(new Set(lots.rows.map(r=>r.id)).size,lots.rows.length)
  const near=buildings.filter(b=>b.p.some(([x,z])=>x>-545&&x<-175&&z>-10&&z<195))
  for(const r of rows)for(let u=.05;u<r.length;u+=.31)for(const d of [.02,r.wall[1]]){
    const [x,z]=r.point(u,d)
@@ -49,26 +50,10 @@ test('B4 este · los cierres no atraviesan las casas ni repiten valla genérica'
  }
  assert.equal(new Set(cortesEste.map(c=>c.slice(0,3).join())).size,cortesEste.length)
 })
-// Gregal 14 (dos), 12 y 8 tienen hoy un coche aparcado justo delante. Está anotado
-// para viario; aquí se comprueba el acceso sin ese coche.
-const tapados=[['gregal-14-1',0],['gregal-14-1',1],['gregal-12-1',0],['gregal-8-0',0]]
 test('B4 este · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
  const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(count,80)
- const aparte=tapados.map(([id,k])=>{const r=row(id);return {...r,point:r.point,entries:[r.entries[k]]}})
- const libres=rows.map(r=>{
-   const fuera=tapados.filter(([id])=>id===r.id).map(t=>t[1])
-   return fuera.length?{...r,point:r.point,entries:r.entries.filter((_,i)=>!fuera.includes(i))}:r
- })
- assert.equal(checkDoors(libres),count-tapados.length)
- const coches=[...s.parked]
- for(const r of aparte){
-   const [x,z]=r.point(r.entries[0].u,-1)
-   const quedan=coches.filter(v=>Math.hypot(v.p[0]-x,v.p[1]-z)>3.2)
-   assert.ok(coches.length-quedan.length<=1,r.id)
-   s.parked.splice(0,s.parked.length,...quedan)
-   try{assert.equal(checkDoors([r]),1)}finally{s.parked.splice(0,s.parked.length,...coches)}
- }
+ assert.equal(count,78)
+ assert.equal(checkDoors(rows),count)
 })
 test('B4.3 · los dos pasos peatonales y los ramales de Tramuntana quedan libres',()=>{
  around([[-542.4,34.95],[-538.8,34.9],[-511.6,34.2],[-486,33.3],[-460.6,32.55],[-456.5,32.6]])

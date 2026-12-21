@@ -27,15 +27,21 @@ Los cinco accesos se alcanzan a pie rodeando el coche.
 <a id="b44"></a>
 ## B4.4 · Aparcados ante un acceso
 
+Dos accesos quedan tapados en todo su ancho. Hoy son una reja fija y no cuentan como acceso:
+
+| Acceso real | X / Z del centro | Luz | Coche que lo tapa |
+|---|---:|---:|---:|
+| Gregal 14 · portón gris, CP 6187 | −304,40 / 90,69 | 2,0 | −303,196 / 91,186 |
+| Gregal 12 · portillo gris, CP 6186 | −296,59 / 91,14 | 0,8 | −297,027 / 91,624 |
+
+Al retirar esas dos plazas, los tramos `gregal-14-2` y `gregal-12-2` pueden recuperar su hoja.
+
+Otros dos se alcanzan a pie, con la salida recta reducida:
+
 | Acceso | X / Z | Y | Luz | Coche | Libre |
 |---|---:|---:|---:|---:|---:|
-| Gregal 14 · portillo gris, CP 6187 | −307,030 / 90,534 | 2,975 | 0,701 | −309,365 / 90,748 | 0,602 |
-| Gregal 14 · portón gris, CP 6187 | −304,450 / 90,680 | 2,951 | 1,903 | −303,196 / 91,186 | 0 |
 | Gregal 12 · portón claro, CP 6186 | −300,474 / 90,914 | 2,915 | 2,755 | −303,196 / 91,186 | 1,742 |
-| Gregal 12 · portillo, CP 6186 | −296,626 / 91,136 | 2,880 | 0,651 | −297,027 / 91,624 | 0 |
-| Gregal 8 · portón de madera, CP 6185 | −274,550 / 92,604 | 2,679 | 2,005 | −272,351 / 93,376 | 0,924 |
-
-El portón claro del 12 se alcanza a pie. Los otros cuatro no, mientras el coche siga ahí. Conviene retirar o mover las plazas de X −309,4, −303,2, −297,0 y −272,4 en el lado norte de Gregal.
+| Gregal 8 · portón de madera, CP 6185 | −275,100 / 92,564 | 2,684 | 1,724 | −272,351 / 93,376 | 1,335 |
 
 ## B4.4 · Otros encuentros
 
