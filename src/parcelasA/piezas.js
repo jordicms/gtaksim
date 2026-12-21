@@ -43,6 +43,7 @@ for(const [slot,names] of Object.entries(extras)){
    inserts[key]=[slot,j%2?134:6,j>=2?134:6,116,116]
 }
 export function tile(surface,name,a,b,c,d,shade='#ffffff',crop){
+ if(name==='chapaVertical')return tile(surface,'persiana',b,c,d,a,shade,[.048,.119,.951,.985])
  if(name==='vertical')return tile(surface,'ladrillo',b,c,d,a,shade)
  const [slot,left,top,w,h]=inserts[name]||[name,6,6,244,244]
  const i=pieces.indexOf(slot)
@@ -50,6 +51,8 @@ export function tile(surface,name,a,b,c,d,shade='#ffffff',crop){
  const x0=(i%8*256+left)/2048,y0=1-(Math.floor(i/8)*256+top+h)/1024
  const x=crop?x0+w*crop[0]/2048:x0,y=crop?y0+h*crop[1]/1024:y0
  const u=x0+(crop?crop[2]:1)*w/2048,v=y0+(crop?crop[3]:1)*h/1024
+ // A hip with a single apex only uses the triangular cut of the tile.
+ if(d===null)return surface.tri(a,b,c,shade,[[x,y],[u,y],[(x+u)*.5,v]])
  surface.tri(a,b,c,shade,[[x,y],[u,y],[u,v]])
  surface.tri(a,c,d,shade,[[x,y],[u,v],[x,v]])
 }

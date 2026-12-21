@@ -47,33 +47,14 @@ function bicycle(batch,height,stamp,[x,z,a,color,flowers]){
 }
 
 function garden({batch,plants,height,stamp,paving,strip,letters,lights}){
- const {x,z,slope,left,right,opening}=bulevard,a=-Math.atan(slope)
+ const {x,z,slope,opening}=bulevard,a=-Math.atan(slope)
  const at=(u,d)=>[x+u,z+slope*u+d]
  const put=(shape,col,u,y,d,w,h,b,ry=a,rx=0,rz=0)=>{
    const [px,pz]=at(u,d)
    batch.add(shape,col,px,height(px,pz)+y,pz,w,h,b,ry,rx,rz)
  }
  const iron='#555f61',wall='#bcb0a2',plant='#3f693f',cream='#eee6d8'
- // Follow the garden boundary. A low stone base carries welded mesh
- // on the hotel side, and a clipped hedge on the other side of the gate.
- for(const [u,v] of [[left,-opening],[opening,right]]){
-   const n=Math.ceil((v-u)/2.16),w=(v-u)/n
-   for(let j=0;j<n;j++){
-     const t=u+(j+.5)*w
-     const grade=Math.atan2(height(...at(t+w/2,0))-height(...at(t-w/2,0)),w)
-     const bar=(col,y,h,d)=>put(box,col,t,y,0,w+.022,h,d,a,0,grade)
-     bar(wall,.327,.82,.239);bar(cream,.735,.076,.287)
-     if(t>0){
-       put(box,plant,t,1.14,.11,w+.048,.817,.64)
-       for(let j=0;j<3;j++)
-         put(plants.Seto,'#91a06c',t+(j-1)*.66,1.455,.1,.94,.464,.681)
-     }else{
-       put(box,iron,t-w/2,1.076,0,.066,.671,.075)
-       for(let h of [.851,1.076,1.312])bar('#7e8985',h,.021,.036)
-       for(let i=0;i<6;i++)put(box,iron,t+w*(i/6-.5),1.062,0,.017,.599,.027)
-     }
-   }
- }
+ // Both returns and the sloping wire fence are in parcelasB4/bulevard.
  // Open swing gates sit against the two sides of the paved path.
  const path=at(.1,0),end=at(-3.1,10.3)
  strip(paving,path,end,3.54,0,-.015,'#dbccc3',.063)

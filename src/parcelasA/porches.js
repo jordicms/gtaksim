@@ -1,3 +1,6 @@
+import {porticoFoot} from '../parcelasB4/arqueria.js'
+import {frameFeet} from '../parcelasB4/marquesinas.js'
+import {vestibules,recessedRing} from '../parcelasB4/zaguanes.js'
 import {bayPlan} from '../parcelasB3/miradorSalmon.js'
 import {vegasGround} from '../parcelasB3/plantaVegas.js'
 import {towerBase} from '../parcelasB3/pilaresVegas.js'
@@ -18,19 +21,34 @@ export function privateGround(map){
  const buildings=map.buildings
  const replacements=new Map(),arcades=new Map()
  const joined=validCorte(buildings),rings=new Set()
- for(const [id,i,stamp,,f] of surveyedFaces){
-   const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
+ for(const [id,edge,stamp,,f] of surveyedFaces){
+   const b=buildings[id],slots=f.recesses?vestibules(f):f.loggias?.filter(t=>t.from===0&&t.walkIn)
+   // Shop panels are fitted after joining short edges on the opposite
+   // street. A recess in the original ring still needs its two exact
+   // endpoints and height to match, even when its index has changed.
+   const i=f.solidEdge&&b?.p.length===f.solidEdge[0]?f.solidEdge[1]:edge
    if(!matches(b,i,stamp,f))continue
+   if(f.retailBase){
+     arcades.set(id,[f.retailBase.ring])
+     continue
+   }
    if(f.cantilever){
      // The supporting wall belongs to the neighbouring building. Keep
      // only a narrow bearing strip behind it at pedestrian level.
      const [,j]=f.cantilever,n=b.p.length,a=b.p[j],c=b.p[(j+1)%n]
      const from=(v,d)=>v.map((q,k)=>q+.064*(q-d[k])/dist(v,d))
-     arcades.set(id,[[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]])
+     const strip=[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]
+     // Clip a bearing to solid masonry when the adjacent wall has a door
+     // recessed under this flight. Never leave a strip across the doorway.
+     if(f.bearing){
+       const [l,r]=f.bearing
+       const at=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
+       arcades.set(id,[[at(a,c,l),at(a,c,r),at(strip[3],strip[2],r),at(strip[3],strip[2],l)]])
+     }else arcades.set(id,[strip])
      continue
    }
    if(f.envelope){
-     arcades.set(id,[f.envelope.ring])
+     arcades.set(id,[recessedRing(f.envelope)])
      continue
    }
    if(f.galleryProfile){
@@ -54,6 +72,10 @@ export function privateGround(map){
      if(joined)rings.add(id)
      continue
    }
+   if(f.whiteArcade){
+     arcades.set(id,porticoFoot(b.p,i,f.whiteArcade))
+     continue
+   }
    if(f.cornerPorch){
      const {body,pillar,step}=cornerPlan(b.p,i,f.cornerPorch)
      arcades.set(id,[body,pillar,...step?.guards??[]])
@@ -61,6 +83,10 @@ export function privateGround(map){
    }
    if(f.stack){
      arcades.set(id,balconyPosts(f.stack))
+     continue
+   }
+   if(f.flatPatio){
+     arcades.set(id,frameFeet(b.p,i,f.flatPatio))
      continue
    }
    if(f.shelter){

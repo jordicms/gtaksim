@@ -117,38 +117,36 @@ function motor({wall,r,beam,bright,write,oval,glass,tile,blind,line,leaves}){
  leaves(68,207);leaves(61,242)
 }
 
-function angler({wall,r,blind,pane,write,bright,oval,line,beam}){
- wall(red)
- r(cream,0,52,512,17);r('#661d23',0,225,512,31)
- beam(8,8,493,42,'#9b1d20')
- bright('LA MAR SALÀ',269,27,321,30,white)
- oval(gold,58,29,25,7)
- for(const k of pair)line(cream,34,28,20,28+k*9,4)
- oval(iron,72,28,2)
- pane(25,77,290,173,silver,2)
- blind(25,76,290,70,'#a4aaa9',10)
- for(let j=0;j<7;j++){
-   const x=46+j*36
-   line(j%2?gold:white,x,231,x+11,149,2)
-   oval(iron,x+3,210,6,6);r(red,x+11,153,4,8)
+// 41ck–cm. On Querol the bait machine is on the left of the metal
+// shutter. The barred window and yellow panel turn onto Sequiota.
+function angler({wall,r,pane,write,frame,blind,bright}){
+ wall('#ab4e3e')
+ r('#ddd5cd',0,0,512,73)
+ r(gold,162,20,333,37)
+ bright('pescalamarsalà.com',330,38,311,23,wine)
+ blind(187,79,296,177,'#84786d',23)
+ r(iron,17,85,154,166);r('#e1dfd3',24,91,141,153)
+ pane(31,118,92,98,coal)
+ for(let j=0;j<6;j++){
+   const y=128+j*14
+   for(let k=0;k<4;k++)r([gold,white,green,red][(j+k)%4],36+k*21,y-5,16,6)
+   r(zinc,35,y+3,84,2)
  }
- blind(339,76,147,172,silver)
- r('#e5b72d',364,121,96,39)
- write('PESCA',412,141,81,18,iron)
+ frame(coal,129,117,25,42,6);r(blue,136,135,9,7)
+ r(iron,38,220,82,13)
+ write('24h CEBO 24h',92,104,121,15,red)
 }
 
-function bait({wall,r,pane,write,oval,frame,blind}){
- wall(red);r(cream,0,52,512,17);r('#641e21',0,225,512,31)
- blind(18,75,273,171,zinc)
- r(iron,315,68,175,184);r('#e1dfd3',319,72,167,174)
- pane(328,101,110,114,coal)
- for(let j=0;j<6;j++){
-   const y=114+j*16
-   for(let k=0;k<4;k++)r([gold,white,green,red][(j+k)%4],336+k*24,y-5,19,7)
-   r(zinc,334,y+3,97,2)
- }
- frame(coal,448,114,28,45);oval(blue,462,135,6);r(iron,335,220,95,16)
- write('CEBO',400,88,124,21,red)
+function bait({wall,r,pane,bright}){
+ wall('#ab4e3e')
+ r('#ddd5cd',0,0,512,69)
+ r(cream,0,203,512,4)
+ pane(161,96,189,102,'#dbd7c9')
+ for(let x=162;x<353;x+=14)r(iron,x,96,2,103)
+ for(const y of [106,176])r(iron,161,y,189,2)
+ r(gold,104,6,347,55)
+ bright('ARTÍCULOS DE PESCA',277,20,307,19,wine)
+ bright('La Mar Salà',277,44,201,22,wine)
 }
 
 function english({wall,r,pane,doors,frame,tile,write,bright,diamond,beam}){
@@ -505,11 +503,12 @@ export function centreTrim(store,b,depth,width,height){
    flag(462,49,red,coal,.698);header(iron,66,259,428,.27)
    light([128,371],6);break
  case 'pescalamarsala':
-   header(cream,59,256,512,.126);flag(28,48,gold,wine)
-   posts(red,[15,326,495],74,252,11);light([125,394]);break
+   header(gold,22,329,334,.092);flag(466,49,gold,wine)
+   posts(iron,[19,169],85,252,6);header(iron,85,92,156,.259)
+   b(iron,81,224,.15,88,3,.18);break
  case 'cebo-side':
-   header(cream,59);posts(iron,[317,489],67,253,8);header(iron,70,402,173,.259)
-   b(iron,380,215,.15,102,3,.18);break
+   header(gold,8,277,348,.119)
+   posts(iron,[162,253,349],96,199,3);header(cream,200,256,198,.091);break
  case 'kilkenny-centro-de-ingles':
    header(coal,14,316,239,.233);flag(446,39,cream)
    posts(stone,[34,163],54,254,7);posts(white,[207,327,353,422],69,186,3)

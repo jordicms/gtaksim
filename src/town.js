@@ -1,3 +1,4 @@
+import {bulevard} from './parcelasB4/accesoBulevard.js'
 import {montornesPlan} from './montornes.js'
 import {miradorPlan} from './miradores.js'
 import {parquePlan} from './parque.js'
@@ -28,7 +29,7 @@ export const ecoPlants=[[-1035.09,-9.6],[-1036.31,-10.52]]
 export const barberaPosts=[[-863.84,-73.49],[-865.68,-73.63],[-867.51,-73.78],[-869.33,-73.92]]
 export const desertPots=[[-1053.78,223.39],[-1157.81,167.52]]
 export const workshopFence={x:-1381.09,z:402.57,yaw:-Math.PI/2,span:15.42}
-export const bulevard={x:-833.84,z:166.63,slope:.052,left:-36.45,right:17.44,opening:1.886}
+export {bulevard}
 export const core=(x,z)=>x> -871&&x< -816&&z>164&&z<170||
   x> -1002&&x< -905&&z> -277&&z< -224||
   x> -1047&&x< -1018&&z> -290&&z< -270||x> -815&&x< -797&&z> -134&&z< -101||

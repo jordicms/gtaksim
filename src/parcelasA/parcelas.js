@@ -1,3 +1,4 @@
+import {garageFootprint} from '../parcelasB4/cocherasQuerol.js'
 import {privateLanding} from './terrazaMar.js'
 import {parkingPlan} from './chapa.js'
 import {kerbs52} from './plataforma.js'
@@ -5,6 +6,7 @@ import {edgeId,surveyedFaces,validCorte} from './alzados.js'
 import {cornerPlan} from './esquinero.js'
 import {garagePlan} from './desnivel.js'
 import {dist} from '../geo.js'
+import {cortesB4} from '../parcelasB4/cierres.js'
 import {cortesB3} from '../parcelasB3/cierres.js'
 import {observedFronts} from './frentes.js'
 import {frontsA} from './cierres.js'
@@ -17,7 +19,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
- ...cortesB3,
+ ...cortesB3,...cortesB4,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
@@ -379,7 +381,7 @@ const seams=[
  ['w',275,2,'-547.8,-4.9/-548.3,-22.6',0,1,'4ax'],
  ['w',274,1,'-587.3,-3.4/-547.8,-4.9',0,1,'4az'],
  ['w',274,0,'-585.6,13.8/-587.3,-3.4',0.8023255814,1,'4az'],
- ['w',274,2,'-547.8,-4.9/-547.3,13.4',0,0.519125683,'4az'],
+ // w274/2 now has both halves measured. See cortesB4 (4az + 42ab).
  ['b',13116,0,'-689.6,-122.3/-689.5,-125',0,1,'4t'],
  ['b',13117,0,'-688.5,-140.9/-688.4,-143.6',0,1,'4t'],
  ['b',13170,0,'-687.1,-172/-687.2,-176.4',0,1,'4ag'],
@@ -444,7 +446,9 @@ function layout(row,obstacles){
    // In that case the wall and louvres end at the first doorway.
    if(row.barePiers&&row.piers?.some(([u,w])=>u-w*.5<=l+.03&&u+w*.5>=r-.03))return
    if(row.wall[0]||row.top||row.canvas){
-     solid(l,r,0,t,'wall')
+     // The existing Bulevard frontage also drives shop routing in town.
+     // Only its returns and the depth of the hedge need new obstacles.
+     if(!row.townWall)solid(l,r,0,t,'wall')
      spans.push([l,r])
    }
  }
@@ -476,6 +480,7 @@ function layout(row,obstacles){
    const points=roof.points.map(([u,d])=>row.point(u,d))
    for(const p of parkingPlan(null,{...roof,points}).piers)obstacles.push({p,lot:row.id,part:'post'})
  }
+ if(row.sheetBack)obstacles.push({p:garageFootprint(row),lot:row.id,part:'garage'})
  for(const [l,r,d,v]of row.solids||[])solid(l,r,d,v,'panel')
 }
 export function lotPlan(map){

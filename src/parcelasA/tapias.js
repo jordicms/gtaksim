@@ -1,3 +1,11 @@
+import {marbleSteps} from '../parcelasB4/escalinata.js'
+import {scalloped} from '../parcelasB4/traseraTramuntana.js'
+import {bandedPier,bentHedge} from '../parcelasB4/curvaTramuntana.js'
+import {rings,steppedStone} from '../parcelasB4/herrerias.js'
+import {corrugatedRoof} from '../parcelasB4/cocherasQuerol.js'
+import {woodland} from '../parcelasB4/arboles.js'
+import {creepers} from '../parcelasB4/enredadera.js'
+import {azotea} from '../parcelasB4/villaAzul.js'
 import {clubhouse} from './terrazaMar.js'
 import {boom} from './barrera.js'
 import {letterArch,grilles} from './arquivolta.js'
@@ -51,7 +59,7 @@ export function boundary(row,kit){
      face(c,pattern,vert(v,lo),vert(s,lo),vert(s,hi),vert(v,hi))
    }
  }
- function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends){
+ function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends,buried=false){
    const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
@@ -61,9 +69,18 @@ export function boundary(row,kit){
    face(c,null,m,k,p,q);face(c,null,e,f,q,p)
    if(!ends||ends.left)face(c,null,k,a,e,p)
    if(!ends||ends.right)face(c,null,b,m,q,f)
-   face(c,null,k,m,b,a)
+   if(!buried)face(c,null,k,m,b,a)
  }
  const painter={at,grade,face,block,solid,plane}
+ if(row.parasols||row.fans)woodland(row,painter)
+ if(row.shoots)creepers(row,painter)
+ if(row.sheetBack)corrugatedRoof(row,painter)
+ if(row.blueVilla)azotea(row,painter)
+ if(row.ballNet){
+   const [pin,h,rise,count]=row.ballNet,foot=height(...pin)+h
+   plane('#716d64','tenis',0,length,foot-.163,foot+rise,0,0,count*2)
+   for(let j=0;j<=count;j++)plane('#726d62',null,length*j/count-.037,length*j/count+.037,foot-.163,foot+rise,.019)
+ }
  // A shared tile roof is level even if the road rises between its piers.
  const capHeight=u=>{
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
@@ -86,9 +103,13 @@ export function boundary(row,kit){
  }
  if(row.beams)for(const [u,w,y,h,d,t,c]of row.beams)block(c,u,grade(u)+y,d,w,h,t)
  if(row.walkway||row.baskets||row.dining)clubhouse(row,painter,kit)
- if(row.steps)risers(row,row,painter)
+ if(row.poolFlight)marbleSteps(row,painter)
+ else if(row.steps)risers(row,row,painter)
+ if(row.scallops)scalloped(row,painter)
  if(row.segmental)segmental(row,painter)
- for(const [a,end] of row.segmental?[]:row.spans){
+ if(row.profile)steppedStone(row,painter,garden)
+ if(row.courtBend)bentHedge(row,painter)
+ for(const [a,end] of row.segmental||row.profile||row.courtBend?[]:row.spans){
    const parts=Math.ceil((end-a)/(row.stepped||4.3))
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
@@ -99,7 +120,7 @@ export function boundary(row,kit){
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
-       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends)
+       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends,row.b4)
        // A boundary can have a different render on the garden side.
        if(row.inside)plane(row.inside,null,l,r,lo-.54,y,thickness+.004,rise)
        if(row.plinth){
@@ -139,6 +160,7 @@ export function boundary(row,kit){
  for(const [u,w,postHeight,c=colour,coping=cap,shape] of row.piers||[]){
    const y=grade(u),h=capHeight(u)===undefined?postHeight:capHeight(u)-y-.039
    if(shape==='anillos')ringPost(painter,u,y,w,h,c)
+   else if(shape==='filetes')bandedPier(painter,u,y,w,h,c)
    else if(shape==='talud')tapered(painter,u,w,y,h,c)
    else if(row.pierFinish){
      solid(c,null,u-w/2,u+w/2,y-.48,y+h,-.009,w)
@@ -253,12 +275,16 @@ export function boundary(row,kit){
        plane(colour,'alambre',l,r,y+base,y+top,d+.018,n)
      }
      if(gate.pull||gate.lattice||gate.carport||gate.hinge)hardware({...gate,h},painter)
-     if(gate.apron)block(gate.apron[1],u,y+gate.apron[0]/2,d+.024,w,gate.apron[0],.053)
+     if(gate.apron){
+       const [high,shade]=gate.apron,drop=gate.scribed?y-bottom:0
+       block(shade,u,y+(high-drop)/2,d+.024,w,high+drop,.053)
+     }
      if(gate.mid){
        const [bottom,h,c]=gate.mid
        block(c,u,y+bottom+h/2,d+.026,w,h,.043)
      }
      if(gate.archText)letterArch({...gate,h},painter)
+     if(gate.rings)rings(gate,painter)
      if(gate.iron)ironwork({...gate,h},painter)
      if(gate.lanterns)for(const x of [u-gate.lanterns,u+gate.lanterns]){
        block('#4b4238',x,y+1.768,-.123,.067,.042,.261)
@@ -363,7 +389,10 @@ export function boundary(row,kit){
      for(let m=0;m<5;m++){
        const u=l+delta*(j+(m+.5)/5)
        const top=ground(u)+h,k=.021*Math.sin(u*47),span=Math.min(.29,delta*.376)
-       trim.add(ball,m%2?green:'#537b39',...at(u,top-.012,d+width*.5),span,.074+k,width*.485,angle)
+       // Keep all five pairs of leaf cards. The three overlapping
+       // crowns share the same end points, colour range and LOD batch.
+       if(!(m%2))trim.add(ball,m===2?green:'#537b39',...at(u,top-.012,d+width*.5),
+         m===2?Math.max(span,delta*.235):span,.074+k,width*.485,angle)
        const tip=(s,t)=>at(u+s*span,top+(t-.624)*(.22+3*k),d+.044+width*(.03+t*.104)+k+s*.058)
        face(tint,'brotes',tip(-1,0),tip(1,0),tip(1,1),tip(-1,1))
        const blade=(s,t)=>at(u+s*span*.8,top-(.471+8*k)*(1-t)-.316,d-.009+t*(.069+3*k)-.026*s)

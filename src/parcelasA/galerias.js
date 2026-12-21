@@ -4,12 +4,12 @@ import {tile} from './piezas.js'
 // The BU is the outside outline of a gallery. Use the actual four
 // points, including the slight skew, so that one can see (and walk)
 // through from either side. The three front piers support both levels.
-export function porticoPlan(p,i,{n=2,width=.41,depth=.436}){
+export function porticoPlan(p,i,{n=2,width=.41,depth=.436,centres}){
  const l=p[(i+1)%4],r=p[i],a=p[(i+2)%4],b=p[(i+3)%4]
  const along=(x,y,t)=>x.map((v,k)=>v+(y[k]-v)*t)
  const w=dist(l,r)
  const supports=Array.from({length:n+1},(_,j)=>{
-   const u=width*.5/w+j*(1-width/w)/n
+   const u=centres?.[j]??(width*.5/w+j*(1-width/w)/n)
    return [u-width*.5/w,u+width*.5/w]
  })
  const d=depth/Math.min(dist(l,a),dist(r,b))
@@ -36,7 +36,8 @@ export function portico({quad},block,i,f,tiles){
      const length=dist(p,q),dx=(q[0]-p[0])/length,dz=(q[1]-p[1])/length
      const point=(t,h,d=0)=>[p[0]+t*dx*length+dz*d,h,p[1]+t*dz*length-dx*d]
      const drop=colonnade.rise??Math.min(1.194,length*.394)
-     const m=tiles?16:8
+     // A straight lintel needs only one panel in either level of detail.
+     const m=drop===0?1:tiles?16:8
      const arc=(j,d,k=0)=>{
        const a=j*Math.PI/m
        return point(.5-.5*Math.cos(a),z-drop*(1-Math.sin(a))+k,d)

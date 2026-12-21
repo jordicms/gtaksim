@@ -386,7 +386,9 @@ function breezeblocks(ctx,line,ink){
    }
  }
 }
-export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
+export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff',crop){
+ const rings=name==='anillasB4'
+ if(rings)name='aros'
  const slots=name==='aparejo'
  if(slots)name='perforada'
  // The square garden grille uses the same cut-out for the uprights
@@ -404,6 +406,7 @@ export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  let x=(i%4*256+5.25)/1024,y=1-(Math.floor(i/4)*256+250.75)/1024
  let l=name==='tenis'||name==='ovalos'||name==='corazones'||name==='flores'||name==='perforada'?x+128/1024:x
  let u=x+(name==='alambre'||name==='puntas'||name==='aros'||name==='simple'||name==='cuarteron'?118:245.5)/1024,v=y+245.5/1024
+ if(rings)y=v-43/1024
  if(slots)v=y+97/1024
  else if(name==='perforada')y=v-128/1024
  if(name==='cana'||name==='esparto'&&mould<0)v=y+116/1024
@@ -414,6 +417,13 @@ export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff'){
  if(k>=0){
    l=x+86*k*(248/256)/1024;u=l+74.4/1024
    y=v-(name==='aspaDoble'?77.6:116.4)/1024
+ }
+ // Partial repeats keep a uniform stone size on a raking coping.
+ if(crop){
+   const [s,t,h,k]=crop,w=u-l,z=v-y
+   sheet.tri(a,b,c,shade,[[l+s*w,y],[l+t*w,y],[l+t*w,y+k*z]])
+   sheet.tri(a,c,d,shade,[[l+s*w,y],[l+t*w,y+k*z],[l+s*w,y+h*z]])
+   return true
  }
  sheet.tri(a,b,c,shade,[[l,y],[u,y],[u,v]])
  sheet.tri(a,c,d,shade,[[l,y],[u,v],[l,v]])

@@ -124,6 +124,7 @@ import {caminos} from './caminos.js'
 
 import {aldabas} from './aldabas.js'
 
+import {alzadosB4} from '../parcelasB4/alzados.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -166,6 +167,7 @@ import {tamarindo} from './tamarindo.js'
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
 export const surveyedFaces=[
+ ...alzadosB4,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
@@ -230,6 +232,20 @@ export function fitGround(block,height){
  // Its first apertures sit one storey above the adjoining footway.
  const first=block.elevations[0]
  if((first?.domestic||first?.envelope?.domestic)&&!Object.values(block.fronts||{}).some(f=>f.stores?.length))delete block.fronts
+ // A shop may have been fitted to the OUTER face of a cadastral
+ // oriel. Keep its catalogue entry and panel index. Only the rendered
+ // sheet and its sill follow the surveyed ground line, as do collisions.
+ if(first?.retailBase){
+   const {edge,id,ring}=first.retailBase,f=block.fronts?.[edge]
+   if(f?.stores?.length===1&&f.stores[0].id===id){
+     block.p=ring
+     const [x,z]=ring[edge],[u,v]=ring[(edge+1)%ring.length]
+     const ground=height((x+u)/2,(z+v)/2)-.08
+     f.bottom=ground
+     f.stores=[{...f.stores[0],left:0,right:Math.hypot(u-x,v-z),ground}]
+     f.lintel=block.base+block.h
+   }
+ }
  const flight=first?.cantilever
  if(flight&&!block.fronts){
    // A separate slender BU may already be represented by the adjoining
@@ -249,7 +265,7 @@ export function fitGround(block,height){
  if(wrap&&!block.fronts){
    if(wrap.flat)delete block.roofRecord
    block.p=wrap.ring
-   block.holes=[]
+   if(!wrap.keepCourts)block.holes=[]
    block.elevations=wrap.faces
  }
  const faces={}

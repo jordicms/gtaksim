@@ -156,15 +156,20 @@ function blinds(t){
  }
 }
 function olas({wall,r,pane,frame,write,tile,blind}){
- wall('#c9bfb1');tile(0,0,512,256,39,16,'#514f4a36')
- pane(47,32,233,220,dark,2)
- for(let j=0;j<16;j++)r(dark,49+15*j,32,3,213)
- for(let y of [41,123,136,212,227])r(dark,50,y,226,5)
- frame('#59514b',41,27,245,226,7)
- r('#563b30',301,94,83,29)
- write('Las Olas',342,108,76,12,ivory,'Georgia','italic')
- write('5',318,79,34,19,iron)
- blind(400,42,109,203,'#dfdcd4')
+ // 41it, 41ix. The two shutters belong to this return. The ground
+ // continues towards two metal service doors on the next BU edge.
+ wall('#ebcfad');r('#cd9880',0,188,512,68)
+ r('#b5a99d',4,19,152,237)
+ tile(4,19,152,237,19,32,'#514f4a26')
+ pane(22,39,116,216,dark,2)
+ for(let j=0;j<13;j++)r(dark,24+9*j,39,2,214)
+ for(const y of [48,127,141,214,228])r(dark,22,y,116,4)
+ frame('#59514b',18,34,124,222,4)
+ r(ivory,44,4,71,14)
+ write('LAS OLAS',79,11,67,11,iron)
+ write('5',80,53,24,16,ivory)
+ blind(183,46,133,209,'#ad8b71')
+ blind(347,46,150,209,'#ad8b71')
 }
 function blocks(t){
  const {wall,r,pane,tile,frame}=t
@@ -246,8 +251,8 @@ export function colonTrim(id,b,depth){
    header(stone,221,157,271);knob(361)
    break
  case 'colon-olas':
-   posts('#716964',[41,287,402],32)
-   header(dark,31,163,248);knob(157)
+   posts('#716964',[18,142],34)
+   header(dark,36,80,124);knob(81)
    break
  case 'colon-blinds':case 'colon-blocks':
    header(stone,62)

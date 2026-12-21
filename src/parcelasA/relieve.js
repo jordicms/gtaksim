@@ -1,3 +1,18 @@
+import {rake} from '../parcelasB4/hastialesPaseo.js'
+import {whiteArcade} from '../parcelasB4/arqueria.js'
+import {flatPatio,steelFrames} from '../parcelasB4/marquesinas.js'
+import {tiledCorner} from '../parcelasB4/alero.js'
+import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
+import {stoneGable} from '../parcelasB4/hastial.js'
+import {temple} from '../parcelasB4/templete.js'
+import {medallion} from '../parcelasB4/medallon.js'
+import {foldedBalconies} from '../parcelasB4/balconQuiebro.js'
+import {crown} from '../parcelasB4/remates.js'
+import {stepped,bowed,cornerRibbon,planters} from '../parcelasB4/miradores.js'
+import {entryWall} from '../parcelasB4/zaguanes.js'
+import {colonFace} from '../parcelasB4/frenteColon.js'
+import {twinGables,standFace} from '../parcelasB4/naves.js'
+import {reveal,fanlight} from '../parcelasB4/carpinteria.js'
 import {porticoVegas} from '../parcelasB3/plantaVegas.js'
 import {towerSkin} from '../parcelasB3/pilaresVegas.js'
 import {glazedBay,pediment} from '../parcelasB3/miradorSalmon.js'
@@ -46,7 +61,8 @@ export function axes(block,i){
  const levels=block.levels+extra
  const a=p[i],b=p[(Number(i)+1)%p.length],length=dist(a,b),side=face?.side??-1
  const dx=(b[0]-a[0])*side/length,dz=(b[1]-a[1])*side/length
- const bottom=block.elevations?.[i]?.datum??face?.bottom??block.base
+ const datum=block.elevations?.[i]
+ const bottom=(datum?.commonFloors?block.base:datum?.datum??face?.bottom??block.base)+(datum?.tallShop??0)
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5
  const point=(u,y,v)=>[mx+dx*u-dz*v,bottom+y,mz+dz*u+dx*v]
  const level=((face?.lintel??(block.base+block.h))-bottom)/block.levels
@@ -131,7 +147,7 @@ function opening(slot,a,n,f){
  const {length,level,levels,at}=a
  const bal=(f.rails||[]).concat(f.bows||[]).some(([x,w,,,,lo,hi])=>include(n,lo,hi)&&Math.abs(at(t)-at(x))<(w??length)/2)
  const bottom=sill??(bal?.12:.87)
- const high=Math.min(level-.12,head??(bal?2.45:2.28))
+ const high=Math.min(level-.12+(n?0:f.tallShop??0),head??(bal?2.45:2.28))
  // A straight garage door can cross a vertex on a segmented wall.
  const w=f.continuous?width:Math.min(width,2*length*Math.min(t,1-t)-.018)
  const step=n===0&&f.floors?f.floors[f.ground.indexOf(slot)]-a.bottom:0
@@ -139,13 +155,20 @@ function opening(slot,a,n,f){
  return {w,y,h:Math.max(.1,Math.min(high-bottom,level-.045-bottom-step)),x:at(t),name,paint:paint??white,metal,sill:bottom,top:n===levels-1}
 }
 
-export function elevationWall(walls,tiles,block,i,f){
+export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.continuation)return
  if(f.magna)return curvedLoggias(walls,tiles,block,f.magna)
- const a=axes(block,i),{point,length,level,levels,height,bottom,at}=a
+ const a=bay??axes(block,i),{point,length,level,levels,height,bottom,at}=a
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
- const low=far||ground||!block.fronts?.[i]?(block.overhang?0:(block.foot??block.base-3)-bottom):level
+ // A continuous cornice above sloping shopfronts follows the slab.
+ // The cladding below still ends at each unit's own shop lintel.
+ const shop=block.fronts?.[i]
+ const low=f.partyTop??(bay?level:far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
+   f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level)
+ if(f.rake)return rake(walls,a,f.rake,low,tiles)
+ if(f.flatPatio)return flatPatio(paint,block,i,f.flatPatio,tiles)
+ if(f.raconet)return stoneGable(paint,a,block,tiles)
  if(f.vegas)return porticoVegas(paint,tiles,block,f.vegas)
  if(f.twin)return towerSkin(paint,tiles,block,f.twin)
  if(f.aqua)aqua(paint,block,!far)
@@ -154,7 +177,11 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.unfinished)return unfinished(paint,a,low,far)
  if(f.galleryProfile)return openGallery(paint,block,i,f.galleryProfile,tiles)
  if(f.drum)return drum(paint,block,tiles,f.drum)
- if(f.cantilever){
+ if(f.tiledCorner)tiledCorner(paint,block,tiles,f.tiledCorner)
+ if(f.returnRail)returnRail(paint,block,Number(i),a,tiles,tile)
+ if(f.openGallery)openGlazing(paint,a,tiles,tile)
+ // covering() already triangulates the soffit of a flat, suspended BU.
+ if(f.cantilever&&(far||!f.roofSoffit)){
    const {p,base}=block
    for(let k=1;k+1<p.length;k++){
      const xy=([x,z])=>[x,base,z]
@@ -169,15 +196,31 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.shelter)return sheetMetal(paint,block,f.shelter,tiles)
  if(f.porticoSide&&!f.aboveCorner)return
  if(f.colonnade){
+   if(f.colonnade.classic)return temple(paint,a,f.colonnade,!far)
    portico(paint,block,i,f,tiles)
+   if(f.hip)roofline(paint,a,f,tiles)
    if(f.ledge)slab(trim,0,height-.051,length+.433,.152,.236,-.138)
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ if(tiles)for(const [t,w,b,h,c,name,d=.094]of f.overlays||[])panel(c,at(t),b,d,w,h,name)
+ if(f.medallion)medallion(paint,a,f.medallion,!far)
+ if(f.folded)foldedBalconies(paint,a,f,tiles)
+ if(f.stairLight||f.corona||f.rosettes||f.diamante)crown(paint,a,f,!far)
+ if(tiles&&f.pots)planters(a,paint,f.pots)
+ if(f.cornerRibbon)cornerRibbon(paint,block,Number(i),a,tiles,tile,f.cornerRibbon)
+ if(f.curved)return bowed(paint,a,f,tiles,tile)
+ if(f.bays)stepped(paint,a,f,(profile,local)=>elevationWall(walls,tiles,block,i,profile,local))
+ const top=f.groundOnly||f.bays?level:height
+ if(f.recesses)entryWall(paint,a,f,low,top,opening,far)
+ else if(f.colon)colonFace(paint,a,f,low,tiles)
+ else if(f.stand)standFace(paint,a,tone,low,tiles)
+ else if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ else if(f.whiteArcade)whiteArcade(paint,block,Number(i),f,low,tiles)
  else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
- else if(!f.porticoSide)panel(tone,0,low,0,length,height-low)
+ else if(!f.porticoSide&&top-low>.001)panel(tone,0,low,0,length,top-low)
+ if(f.twinGable)twinGables(paint,a,tone,f.twinGable,tiles)
  // The decorated front is sometimes higher than the roof behind it.
  // Give the extra courses side returns, coping and a solid reverse,
  // without raising the BU roof over the entire plot.
@@ -191,7 +234,7 @@ export function elevationWall(walls,tiles,block,i,f){
      quad(tone,point(x,lo,a),point(x,lo,b),point(x,height,b),point(x,height,a))
    }
  }
- if(far&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
+ if(far&&!bay&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
  if(finish&&!f.loggias){
    const rows=Math.max(1,levels-(ground?0:1)),glazed=finish==='alicatado'
    repeat(glazed&&tiles?white:tone,0,ground?0:level,.013,length,height-(ground?0:level),
@@ -201,6 +244,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.glazedBay)glazedBay(paint,a,tiles,f.glazedBay)
  if(f.pediment)pediment(paint,a,f.pediment)
  if(f.shoulders)shoulders(paint,a,f.shoulders,tone,!far)
+ if(f.awningFrames)steelFrames(paint,a,f.awningFrames,!far)
  if(f.sunScreens)sunScreens(paint,a,f.sunScreens,far)
  if(f.courses){
    const [paint,v,w=.671,second=.248,lo=1,hi=levels]=f.courses
@@ -213,7 +257,7 @@ export function elevationWall(walls,tiles,block,i,f){
  if(f.pierced)perforations(paint,a,f.pierced,far)
  if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
- if(f.dado){
+ if(f.dado&&!f.recesses){
    const [c,y,name]=f.dado
    repeat(c,0,-.59,.029,length,y+.59,name,2.7)
    if(!far)panel(trim,0,y,.031,length,.052)
@@ -236,7 +280,12 @@ export function elevationWall(walls,tiles,block,i,f){
    const y=n*level,slots=n===0?ground||[]:rows(f,n)
    if(n&&f.belt)panel(f.belt,0,y-.06,.04,length,.17)
    for(const item of slots){
+     if(!n&&f.recesses?.some(([i])=>ground[i]===item))continue
      const {x,w,y:lo,h,name,paint,metal,sill}=opening(item,a,n,f)
+     if(name==='luneta'){
+       fanlight({panel,quad},a,x,w,lo,h,paint,far)
+       continue
+     }
      const border=n?f.frame:f.surround
      if(!far&&border){
        panel(border,x,lo-.047,.042,w+.27,h+.163)
@@ -249,7 +298,10 @@ export function elevationWall(walls,tiles,block,i,f){
          quad(trim,p(j,0),p(j+1,0),p(j+1,.18),p(j,.18))
        }
      }
-     if(name==='cuatro'){
+     if(name==='seccional'){
+       panel(paint,x,lo,.056,w,h)
+       if(!far)for(let k=1;k<5;k++)panel('#a29d91',x,lo+h*k/5,.064,w,.012)
+     }else if(name==='cuatro'){
        // Four leaves in a single reveal, with a continuous sill. Narrow
        // rails and the joints between the leaves share the door texture.
        repeat(paint,x,lo,.056,w,h,'crema',w/4)
@@ -258,6 +310,7 @@ export function elevationWall(walls,tiles,block,i,f){
          for(const side of [-1,1])slab(steel,x+side*.087,lo+h*.431,.041,.134,.103,.057)
        }
      }else panel(paint,x,lo,.056,w,h,name)
+     if(!far&&f.lightJoinery&&name!=='arco'&&w>.525&&h>.352)reveal({quad,panel},a,x,lo,w,h,sill,border??trim,n===0)
      if(!far&&metal){
        const screen=['tijera','rombos','barras','trama'].includes(metal)
        repeat(screen?steel:metal,x,lo,.149,w,h,screen?metal:'reja',1.22)
@@ -502,7 +555,7 @@ export function elevationWall(walls,tiles,block,i,f){
  }
 }
 export function elevationTrim(writer,block,i,f){
- if(f.continuation||f.magna||f.hall||f.lunas)return
+ if(f.continuation||f.magna||f.hall||f.lunas||f.lightJoinery)return
  const a=axes(block,i),{point,rot,length,level,levels,height,at}=a
  const {trim=ivory,cap}=f
  const bar=(c,x,y,d,w,h,t,tilt=0,roll=0)=>writer.block(c,...point(x,y,d),w,h,t,rot,tilt,roll)

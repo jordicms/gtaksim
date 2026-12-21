@@ -17,6 +17,8 @@ const suites={tone:'#fcf8f2',trim:white,dado:cladding,plain:true}
 const vents=(t,w=.707)=>[t,w,'liston',.353,.934,'#654f4a']
 const room=t=>[t,1.355,'vidrio',.861,2.247]
 const grille='#3d424f'
+// 41fd. Five low vents continue under the Sunna ceramic rainscreen.
+const cellar=(t,w)=>[t,w,'carbon',.141,.487,'#a49179','barras']
 export const chornet=[
  [20519,0,'-900,-22.5/-904,-22.8/3','3by',{...grey,ground:[[.472,1.421,'nogal',.478,2.57,white,iron]],upper:[[.47,1.126,'nogal',.336,2.432]],
    rails:[[.47,1.223,.116,'barras',iron]],brow:sand,sign:[.483,6.005,.34,.353,'rejilla']}],
@@ -78,7 +80,12 @@ export const chornet=[
  [19823,5,'-862.4,-9.1/-863.1,-1.2/5','3bi',{...garamar,ground:[[.259,1.748,'vidrio',1.196,2.658],[.766,1.906,'vidrio',1.118,2.688]],
    dado:['#d9b795',1.036,'sillar'],upper:[[.753,1.328,'cerrada']],pipes:[.97],
    strips:[[.5,7.919,white]],belt:'#be6e59',flag:[.772,3.443,.721,2.946,'garamar',white]}],
- [19823,6,'-863.1,-1.2/-864.1,9.9/5','3bh',{...garamar,ground:[[.148,1.61,'vidrio',1.228,2.633],[.425,2.471,'media',1.192,2.648],[.829,2.348,'vidrio',1.138,2.722]],
+ [19823,6,'-863.1,-1.2/-864.1,9.9/5','3bh',{...garamar,
+   // B4 · 41ha/c. Recessed service gate below the first window on Querol.
+   ground:[[.094,.982,'carbon',.06,1.994,'#8e775e',white],[.148,1.61,'vidrio',2.093,3.012],
+     [.425,2.471,'media',1.294,2.781],[.829,2.348,'vidrio',1.258,2.761],
+     ...[.386,.606,.82].map(t=>[t,1.099,'carbon',.147,.923,'#aa9480',white])],
+   recesses:[[0,.32,'#99523b']],
    dado:['#e2c29f',1.11,'sillar'],upper:[[.135,1.38,'media'],[.368,1.327,'cerrada'],[.639,1.339,'media'],[.868,1.451,'cerrada']],
    dividers:[.23,.494,.745].map(division),rails:[[.506,10.793,1.157,'barras',white]],units:[.527,.422]}],
  // Sunna. The service leaf on Querol and the entrance below the rolled
@@ -93,8 +100,12 @@ export const chornet=[
    ledges:[[.283,1.957,3.185,.173,.389,white]]}],
  [19603,4,'-841.4,-7.4/-829.8,-6.4/4','3cb',{...suites,ground:[[.413,1.161,'vidrio',.754,2.225],[.645,1.102,'vidrio',.712,2.244],[.928,1.057,'vidrio',.804,2.288]],
    upper:[.133,.383,.548,.801].map(room),sign:[.175,1.255,2.738,1.164,'sunna'],ledges:[[.46,10.605,3.128,.175,.479,white]]}],
- [19603,5,'-829.8,-6.4/-829.4,-0.6/4','3bs',{...suites,datum:19.224,ground:[[.46,1.239,'vidrio',.871,2.248],[.854,.694,'vidrio',1.54,2.316]],
+ [19603,5,'-829.8,-6.4/-829.4,-0.6/4','3bs',{...suites,datum:19.224,lightJoinery:true,
+   ground:[cellar(.086,.924),cellar(.24,.383),cellar(.558,1.169),cellar(.84,1.159),
+     [.299,.68,'vidrio',2.026,2.794],[.645,1.22,'vidrio',1.447,2.788]],
    upper:[[.421,1.422,'vidrio'],[.797,.922,'vidrio']],rails:[[.5,5.743,.984,'trama',grille]],dividers:[[.943,.968,1.782,iron]]}],
- [19600,6,'-829.4,-0.6/-829.1,3.5/5','3bv',{...suites,datum:19.222,ground:[[.52,1.242,'vidrio',.876,2.243]],upper:[[.615,1.391,'vidrio']],
+ [19600,6,'-829.4,-0.6/-829.1,3.5/5','3bv',{...suites,datum:19.222,lightJoinery:true,farPlinth:'#655b56',
+   ground:[[.229,1.037,'carbon',.06,2.775,'#383532'],cellar(.588,1.178),[.588,1.243,'vidrio',1.491,2.81]],
+   recesses:[[0,.913,'#514842']],upper:[[.615,1.391,'vidrio']],
    rows:[null,null,null,[]],rails:[[.506,4.044,.984,'trama',grille,1,3],[.506,4.066,1.028,'peto',white,4,4]]}]
 ]
