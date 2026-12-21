@@ -250,3 +250,14 @@ test('Querol 5, 15 y 21 · volumen junto al hostal, medianeras ciegas y dos umbr
  assert.equal(yellow.recesses.length,2)
  assert.equal(yellow.folded[0].edge.length,6)
 })
+test('Querol 27 · el panel del taller sigue bajo una tribuna y la escalera tiene su propia puerta',()=>{
+ const b=block(19573),c=block(19572),f=block(19577).elevations[0]
+ assert.equal(b.fronts[0].stores[0].id,'dizmotors')
+ assert.equal(b.elevations[0].bays[1][2].rows.length,2)
+ assert.equal(c.elevations[3].patches[0][5],'chapaVertical')
+ assert.deepEqual(c.p[3],block(19574).p[0])
+ assert.deepEqual(c.p[0],block(19626).p[2])
+ assert.deepEqual(block(19574).elevations[12].upper,[])
+ assert.equal(f.stairLight[1],1.011)
+ around([[-861.675,64.7],[-862.24,69.2],[-862.2,74],[-862.834,78.9]])
+})

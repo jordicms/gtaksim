@@ -188,7 +188,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.hall)return hall(paint,a,f,low,far)
  if(tiles)for(const [t,w,b,h,c,name,d=.094]of f.overlays||[])panel(c,at(t),b,d,w,h,name)
  if(f.folded)foldedBalconies(paint,a,f,tiles)
- if(f.corona||f.rosettes||f.diamante)crown(paint,a,f,!far)
+ if(f.stairLight||f.corona||f.rosettes||f.diamante)crown(paint,a,f,!far)
  if(tiles&&f.pots)planters(a,paint,f.pots)
  if(f.cornerRibbon)cornerRibbon(paint,block,Number(i),a,tiles,tile,f.cornerRibbon)
  if(f.curved)return bowed(paint,a,f,tiles,tile)

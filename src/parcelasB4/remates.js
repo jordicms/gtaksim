@@ -2,6 +2,19 @@
 // bays. The two mosaic bands use the existing ceramic rosette. Use a
 // single pale strip in the skyline and keep the silhouette of the arch.
 export function crown({quad,panel,repeat,slab},{point,at,height},f,near){
+ if(f.stairLight){
+   const [t,width,l,h,tint]=f.stairLight,x=at(t)
+   panel('#f7f6ef',x,l,.069,width+.113,h-l+.071)
+   panel(tint,x,l+.037,.091,width,h-l,'vidrio')
+   if(near){
+     const n=2
+     for(let j=0;j<n;j++){
+       const y=l+j*(h-l)/n+.16
+       for(let k=0;k<4;k++)panel('#a8aaa4',x+width*((k+.5)/4-.5),y+.66+.155*k,.12,width/4,.342)
+       for(const y0 of [y+.031,y+1.934])panel('#c8c8be',x,y0,.134,width,.056)
+     }
+   }
+ }
  for(const [t,w,b,h,z=.036]of f.rosettes||[]){
    const u=at(t)
    if(near)repeat('#c4d2ff',u,b,z,w,h,'flor',.365,Math.max(1,Math.round(h/.359)))
