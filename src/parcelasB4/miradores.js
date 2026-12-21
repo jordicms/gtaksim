@@ -1,24 +1,28 @@
 // Consecutive storey-high bays, viewed from the street. Cross sections
 // meet at the nearer depth, so there is no wall behind a projection or
 // duplicate slab between inhabited floors. Keep the same outline far away.
-export function stepped({quad},a,f,draw){
- const {level,height,at,point}=a
+export function stepped({quad,panel},a,f,draw){
+ const {level,at,point}=a
+ const height=a.height-(f.aboveBays??0)
+ if(f.aboveBays)panel(f.tone,0,height,0,a.length,f.aboveBays)
  let prev=0,last
  const turn=(u,d,c)=>{
    if(Math.abs(prev-d)>.001)quad(c,point(u,level,prev),point(u,level,d),point(u,height,d),point(u,height,prev))
  }
- for(const [j,[t,d,spec]]of f.bays.entries()){
-   const l=at(t),r=at(f.bays[j+1]?.[0]??1),length=r-l
+ // An optional fourth value is the depth at the right jamb. Take width
+ // on the actual facet so that the sill and its rail turn with it.
+ for(const [j,[t,d,spec,end=d]]of f.bays.entries()){
+   const l=at(t),r=at(f.bays[j+1]?.[0]??1),length=Math.hypot(r-l,end-d)
    const colour=spec.trim??spec.tone??f.tone
    turn(l,d,prev>d?last:colour)
-   if(d>.001){
-     for(const y of [level,height])quad(colour,point(l,y,0),point(r,y,0),point(r,y,d),point(l,y,d))
+   if(Math.max(d,end)>.001){
+     for(const y of [level,height])quad(colour,point(l,y,0),point(r,y,0),point(r,y,end),point(l,y,d))
    }
-   const mid=(l+r)/2
+   const mid=(l+r)/2,s=(end-d)/length,c=(r-l)/length
    draw({plain:true,tone:f.tone,trim:f.trim,lightJoinery:true,...spec},{
-     ...a,point:(u,y,v)=>point(u+mid,y,v+d),at:t=>(t-.5)*length,length
+     ...a,height,point:(u,y,v=0)=>point(mid+u*c-v*s,y,(d+end)/2+u*s+v*c),at:t=>(t-.5)*length,length
    })
-   prev=d
+   prev=end
    last=colour
  }
  turn(at(1),0,last)

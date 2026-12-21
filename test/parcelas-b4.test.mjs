@@ -200,3 +200,14 @@ test('Querol 15 y Peris 16 · el vacío entre las dos hileras no es una calle',(
    around([q.point(.47,-.759),q.point(q.length-.47,-.759)])
  }
 })
+test('Peris 4 · tres paños de tribuna, dos óculos y azotea sobre el garaje de una planta',()=>{
+ const b=block(19599),f=b.elevations[4],garage=block(19598)
+ assert.deepEqual(b.p[4],garage.p[3])
+ assert.equal(garage.levels,1)
+ assert.equal(b.levels,2)
+ assert.equal(f.rosettes.length,2)
+ assert.equal(f.friezes.filter(a=>a[4]==='ojo').length,2)
+ assert.deepEqual(f.bays.map(([,d,,end=d])=>[d,end]),[[0,0],[0,.571],[.571,.571],[.571,0],[0,0]])
+ assert.ok(f.corona[0][2]>1.8)
+ around([[-827.9,1.8],[-827.74,4.8],[-827.3,8.48],[-827.16,12.451],[-826.743,13.8]])
+})
