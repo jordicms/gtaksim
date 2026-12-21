@@ -46,7 +46,14 @@ export const olivar=[
    top:[1.067,'cuadricula',chalk,2.246],stiles:[2.33,chalk,.052],noRim:true,
    reserve:[nose,rear,[-667.9,182.1],[-667.3,172.3]],
    beds:[['#d7bea0',[.351,.084],[14.153,28.65],[22.707,28.368],[23.029,.066]]]},
- hedge('romerets-diagonal',5695,'F5692',farSide,[-670.2,169],2.313,.818),
+ // The garden sheds meet the boundary. The small shed 20408 closes
+ // the middle 6.91 m itself and the narrow strip stays on the patio side.
+ hedge('romerets-diagonal',5695,'F5692',farSide,[-692.781,153.468],2.313,1.017),
+ hedge('romerets-aperos',5695,'F5692',[-692.781,153.468],[-685.7,156.9],2.421,1.416),
+ hedge('romerets-salida',5695,'F5692',[-680,160.8],[-670.2,167.6],1.934,.851),
+ ...bend('romerets-retranqueo',5692,'F5692',[[-670.2,167.6],[-670.2,169],[-670.6,170.3],[-666.8,171.6]],
+   {wall:[1.842,.184,chalk]}),
+ hedge('romerets-retorno',5692,'F5692',[-666.8,171.6],[-667.5,178.3],2.213,.768),
  hedge('romerets-separa',5486,'42bv',turn,corner,2.342,.748),
  {id:'romerets-patio-fondo',plot:5692,source:'F5692',a:rear,b:[-682.5,179.9],wall:[1.887,.196,'#eae5da']}
 ]

@@ -752,3 +752,14 @@ test('Romerets · la galería tiene paso en escuadra y el pilar intermedio lo de
  around([[-681.736,171.264],[-683.061,171.258],[-683.061,168.985]])
  for(const x of [-680.149,-681.971])assert.ok(!s.safe([x,169.838],.17))
 })
+
+test('Romerets · el anexo cierra la diagonal sin comerse el paso al patio blanco',()=>{
+ const b=block(20408)
+ assert.deepEqual(row('romerets-aperos').b,b.p[1])
+ assert.deepEqual(row('romerets-salida').a,b.p[0])
+ assert.deepEqual(row('romerets-retranqueo-0').b,row('paseo-seto').a)
+ const p=[[-692.382,157.41],[-685.854,158.462],[-680.529,162.038],[-673.574,166.771],[-674.2,170.467],[-676.5,174.823]]
+ around(p)
+ for(let i=1;i<p.length;i++)assert.ok(lineSafe(s,p[i-1],p[i],1.091))
+ assert.ok(!s.safe([-682.85,158.85],.28))
+})
