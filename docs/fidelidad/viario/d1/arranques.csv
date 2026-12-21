@@ -1,0 +1,13 @@
+salida,casilla,prueba,via_objetivo,via_de_inicio,x,z,rumbo_geografico,desplazamiento_m,contacto,acceso_a_pie
+1,"-9,3",PuenteDelTren,24277651,24277651,-1615.9,634,93.07,8.03,ninguno,
+2,"-9,3",EscaleraDesdeElSur,1150499669,1150499669,-1619.71,617.57,118.7,9.85,ninguno,
+3,"-9,2",Desert,24030353,24030353,-1518.42,531,90.62,9.97,ninguno,
+4,"-8,2",Galileo,24883036,24883036,-1295,387.73,134.57,8.8,ninguno,calle-carrer-de-galileo
+5,"-8,3",MasDeXiva,23972584,23972584,-1424.4,709,22.43,8.8,ninguno,
+6,"-7,2",Bodolz,24020082,24020082,-1104.73,367,223.29,8.8,ninguno,el-paseo-del-jutge
+7,"-7,2",Bodega,24020090,24020090,-1106.4,453.04,322.08,8.8,ninguno,
+8,"-7,3",Variante,214434078,214434078,-1163.77,581,212.05,8.75,ninguno,
+9,"-6,3",BajoLaVariante,24020195,24020195,-1078,591.37,288.43,8.88,ninguno,
+10,"-6,2",Polideportivo,23911006,23911006,-1023.52,441,234.07,8.81,ninguno,local-centre-de-salut
+11,"-6,3",HaciaElOvalo,24736330,24736330,-1003.5,615,42.29,8.8,ninguno,
+12,"-6,3",Recinto,586083763,586083763,-1056.4,713.4,55.62,8.8,ninguno,local-auto-reparaciones-morales-sl

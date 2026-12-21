@@ -1,0 +1,15 @@
+{
+  "candidata": "02aa7ef3e9ce719d59da3401a976338b76109eaa",
+  "base": "5d29e3a323cd78f4d80b11a47eefd1f868196501",
+  "d1Conservado": "0c9d0586b0c040e4c1f1c08144602ec5fc13a955",
+  "cierreC": "0808b541d0aed1eee8c83a08ebbe4a8a78fa7888",
+  "src": "c3bed4bbb2a040a20cff53c41fa79ea3d5394ccc",
+  "scripts": "bbbe9d878b2deaf52f9e7d497d3ebb667212a09b",
+  "test": "df6e99595516346dd8c55c84edea05ca0c9f945a",
+  "data": "bfa1986d0dd42b4179aca14e911d7fc8e3bde799",
+  "assets": "ae15d705f1366a67e636d2a7328356a3bc8063e7",
+  "autonoma": "4326a0879f9487b6982c8b30e12fd88b1c524cb263f4f936b55b656cf8a64ee6",
+  "camaras": "e7e6b62e6ed5a8ff5b6c2ed664a0410a355d0625e0e048979f5716d626e9570d",
+  "itinerarios": "5eec0f34b2e1fcaf5d2e749e8d043cef92cf01bf044ea7eab8bd95cece199edb",
+  "sectores": "8ba8a79df2ee9128b2a2ce6d6b1e75e93fef676e7db70020fd5df193b5669bf7"
+}
