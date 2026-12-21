@@ -17,3 +17,21 @@ export function reveal({quad,panel},{point},x,y,w,h,sill,c,ground){
  panel(c,x,top,.129,w,.066)
  if(sill<=.32)panel('#a99d88',x,y-.08,.136,w+.147,.115)
 }
+
+// Contemporary white aluminium window, with a glazed semicircle over
+// the two opening leaves. Reuse the ordinary glazing below the spring.
+export function fanlight({panel,quad},{point},x,w,y,h,c,far){
+ const k=y+h-w*.5,r=w*.5,n=far?4:8
+ const outside=(j,s=0)=>point(x-(r+s)*Math.cos(j*Math.PI/n),k+(r+s)*Math.sin(j*Math.PI/n),.074)
+ const glass=far?'#77868a':'#95b0c1'
+ panel(far?glass:c,x,y,.059,w,k-y,'vidrio')
+ for(let j=0;j<n;j++){
+   const sill=t=>point(x-r*Math.cos(t*Math.PI/n),k,.074)
+   quad(glass,sill(j),sill(j+1),outside(j+1),outside(j))
+   if(!far)quad(c,outside(j),outside(j+1),outside(j+1,.067),outside(j,.067))
+ }
+ if(!far){
+   panel(c,x,k-.05,.081,w+.128,.078)
+   panel(c,x,y-.085,.087,w+.131,.081)
+ }
+}

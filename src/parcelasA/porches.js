@@ -1,3 +1,4 @@
+import {vestibules,recessedRing} from '../parcelasB4/zaguanes.js'
 import {bayPlan} from '../parcelasB3/miradorSalmon.js'
 import {vegasGround} from '../parcelasB3/plantaVegas.js'
 import {towerBase} from '../parcelasB3/pilaresVegas.js'
@@ -19,7 +20,7 @@ export function privateGround(map){
  const replacements=new Map(),arcades=new Map()
  const joined=validCorte(buildings),rings=new Set()
  for(const [id,i,stamp,,f] of surveyedFaces){
-   const b=buildings[id],slots=f.loggias?.filter(t=>t.from===0&&t.walkIn)
+   const b=buildings[id],slots=f.recesses?vestibules(f):f.loggias?.filter(t=>t.from===0&&t.walkIn)
    if(!matches(b,i,stamp,f))continue
    if(f.cantilever){
      // The supporting wall belongs to the neighbouring building. Keep
@@ -30,7 +31,7 @@ export function privateGround(map){
      continue
    }
    if(f.envelope){
-     arcades.set(id,[f.envelope.ring])
+     arcades.set(id,[recessedRing(f.envelope)])
      continue
    }
    if(f.galleryProfile){

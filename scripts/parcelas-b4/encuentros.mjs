@@ -89,11 +89,12 @@ if(process.argv.includes('--portales')){
  const {portals}=await import('./portales.mjs')
  print('casilla','BU','cara','uso','vista','X_boca','Z_boca','Y_boca','luz','Y_hoja',
    'X_izq','Z_izq','Y_izq','X_der','Z_der','Y_der','via_proxima','lado','X_borde','Z_borde','Y_borde',
-   'X_trasdos','Z_trasdos','Y_trasdos','resalto','bocacalle','X_aparcado','Z_aparcado','solape','paso_recto','paso_conjunto')
+   'X_trasdos','Z_trasdos','Y_trasdos','resalto','bocacalle','X_aparcado','Z_aparcado','solape','paso_recto','paso_conjunto',
+   'retranqueo','X_hoja','Z_hoja')
  for(const e of portals({...data,street})){
    const {id,index,kind,source,u,w,point,step}=e,p=point(u),ref=facing(p,e,e)
    for(const hit of parking(ref,p,w))print(sector(p),id,index,kind,source,...xyz(p),w,step,
-     ...xyz(point(u-w/2)),...xyz(point(u+w/2)),...ref.profile,...hit)
+     ...xyz(point(u-w/2)),...xyz(point(u+w/2)),...ref.profile,...hit,e.depth,...point(u,e.depth))
  }
 }else if(process.argv.includes('--locales')){
  print('local','fachada','llegada','BU','arista','ancho_frente_comercial','X_frente','Z_frente','Y_frente','X_llegada','Z_llegada','Y_llegada')

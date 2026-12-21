@@ -8,6 +8,8 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19639,0,'persiana/41ce puerta/41ce persiana/41ce portal/41ce persiana/41cg puerta/41cg portón/41cg'],
+ [19660,6,'portal/41cg garaje/41cf'],
  [20469,5,'servicio/41m'],
  [20471,6,'portal/41n portal/41n'],
  [20470,4,'portal/F5723'],
@@ -37,7 +39,8 @@ export function portals(map){
        const [x,,z]=a.point(v,0,-d)
        return [x,z]
      }
-     out.push({id,index,kind,source,u,w,point,step:f.floors[i]+sill})
+     const depth=f.recesses?.find(a=>a[0]===i)?.[1]??0
+     out.push({id,index,kind,source,u,w,point,step:f.floors[i]+sill,depth})
    }
    assert.equal(refs.length,0,id+'/'+index)
  }

@@ -123,13 +123,13 @@ test('Colón · seis vuelos alineados, sin bajar a la acera ni repetir las galer
 test('B4 · aproximación a los portales en fachada desde su acera',()=>{
  const doors=portals(map)
  assert.ok(doors.length>=22)
- for(const {point,id,index,u,w,step} of doors){
+ for(const {point,id,index,u,w,step,depth} of doors){
    const key=id+'/'+index+' '+point(u).join('/')
-   const last=point(u,-.457)
+   const last=point(u,depth-.457)
    assert.ok(w>0&&Number.isFinite(step),key)
-   assert.ok(!s.safe(point(u,.107),.19),key)
+   assert.ok(!s.safe(point(u,depth+.107),.19),key)
    assert.ok([point(u,-1.554),point(u,-1.049),point(u+1.512,-.73),point(u-1.512,-.73)]
-     .some(p=>lineSafe(s,p,last,.331)),key)
+     .some(p=>lineSafe(s,p,point(u,-.457),.331)&&lineSafe(s,point(u,-.457),last,.331)),key)
  }
 })
 test('Bulevard · dos accesos al jardín, hotel abierto y ala de Querol sin vuelos',()=>{
@@ -147,4 +147,19 @@ test('Bulevard · dos accesos al jardín, hotel abierto y ala de Querol sin vuel
  assert.ok(!s.safe(east.point(u-w/2-.125,.106),.079))
  assert.ok(!s.safe(east.point(u+w/2+.125,.106),.079))
  around([east.point(u,-.821),east.point(u,4.876),[-823.1,178.32],[-834.9,177.62],[-835.66,169.01],[-843.43,166.86]])
+})
+test('Peris 42 · sin brecha entre las fincas y con paso hasta la reja del zaguán',()=>{
+ const b=block(19639),doors=portals(map).filter(o=>o.id===19639)
+ assert.equal(doors.length,7)
+ assert.deepEqual(b.p[0],block(19660).p[7])
+ assert.equal(b.levels,3)
+ const arches=b.elevations[0].bays.flatMap(([,,f])=>f.rows[1]).filter(slot=>slot[2]==='luneta')
+ assert.equal(arches.length,4)
+ for(let z=128.1;z<147.3;z+=.163)assert.ok(!s.safe([-820.713,z],.081),z)
+ const portal=doors.find(q=>q.kind==='portal')
+ const p=portal.point(portal.u,.568)
+ assert.ok(s.safe(p,.335))
+ assert.ok(!s.safe(portal.point(portal.u,1.128),.061))
+ around([[-817.45,149],[-817.59,141],portal.point(portal.u,-1.147),p,
+   portal.point(portal.u,-1.147),[-818.13,131.4],[-818.7,126.31],[-819.08,119.123]])
 })

@@ -1,6 +1,8 @@
+import {stepped} from '../parcelasB4/miradores.js'
+import {entryWall} from '../parcelasB4/zaguanes.js'
 import {colonFace} from '../parcelasB4/frenteColon.js'
 import {twinGables,standFace} from '../parcelasB4/naves.js'
-import {reveal} from '../parcelasB4/carpinteria.js'
+import {reveal,fanlight} from '../parcelasB4/carpinteria.js'
 import {porticoVegas} from '../parcelasB3/plantaVegas.js'
 import {towerSkin} from '../parcelasB3/pilaresVegas.js'
 import {glazedBay,pediment} from '../parcelasB3/miradorSalmon.js'
@@ -50,7 +52,7 @@ export function axes(block,i){
  const a=p[i],b=p[(Number(i)+1)%p.length],length=dist(a,b),side=face?.side??-1
  const dx=(b[0]-a[0])*side/length,dz=(b[1]-a[1])*side/length
  const datum=block.elevations?.[i]
- const bottom=datum?.commonFloors?block.base:datum?.datum??face?.bottom??block.base
+ const bottom=(datum?.commonFloors?block.base:datum?.datum??face?.bottom??block.base)+(datum?.tallShop??0)
  const mx=(a[0]+b[0])*.5,mz=(a[1]+b[1])*.5
  const point=(u,y,v)=>[mx+dx*u-dz*v,bottom+y,mz+dz*u+dx*v]
  const level=((face?.lintel??(block.base+block.h))-bottom)/block.levels
@@ -135,7 +137,7 @@ function opening(slot,a,n,f){
  const {length,level,levels,at}=a
  const bal=(f.rails||[]).concat(f.bows||[]).some(([x,w,,,,lo,hi])=>include(n,lo,hi)&&Math.abs(at(t)-at(x))<(w??length)/2)
  const bottom=sill??(bal?.12:.87)
- const high=Math.min(level-.12,head??(bal?2.45:2.28))
+ const high=Math.min(level-.12+(n?0:f.tallShop??0),head??(bal?2.45:2.28))
  // A straight garage door can cross a vertex on a segmented wall.
  const w=f.continuous?width:Math.min(width,2*length*Math.min(t,1-t)-.018)
  const step=n===0&&f.floors?f.floors[f.ground.indexOf(slot)]-a.bottom:0
@@ -143,16 +145,16 @@ function opening(slot,a,n,f){
  return {w,y,h:Math.max(.1,Math.min(high-bottom,level-.045-bottom-step)),x:at(t),name,paint:paint??white,metal,sill:bottom,top:n===levels-1}
 }
 
-export function elevationWall(walls,tiles,block,i,f){
+export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.continuation)return
  if(f.magna)return curvedLoggias(walls,tiles,block,f.magna)
- const a=axes(block,i),{point,length,level,levels,height,bottom,at}=a
+ const a=bay??axes(block,i),{point,length,level,levels,height,bottom,at}=a
  const paint=brush(walls,tiles,point),{slab,quad,repeat,panel}=paint,far=!tiles
  const {tone,trim=ivory,ground,cap,finish}=f
  // A continuous cornice above sloping shopfronts follows the slab.
  // The cladding below still ends at each unit's own shop lintel.
  const shop=block.fronts?.[i]
- const low=far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
+ const low=bay?level:far||ground||!shop?(block.overhang?0:(block.foot??block.base-3)-bottom):
    f.commonFloors?shop.bottom+(shop.lintel-shop.bottom)/levels-bottom:level
  if(f.vegas)return porticoVegas(paint,tiles,block,f.vegas)
  if(f.twin)return towerSkin(paint,tiles,block,f.twin)
@@ -182,12 +184,15 @@ export function elevationWall(walls,tiles,block,i,f){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.colon)colonFace(paint,a,f,low,tiles)
+ if(f.bays)stepped(paint,a,f,(profile,local)=>elevationWall(walls,tiles,block,i,profile,local))
+ const top=f.groundOnly||f.bays?level:height
+ if(f.recesses)entryWall(paint,a,f,low,top,opening,far)
+ else if(f.colon)colonFace(paint,a,f,low,tiles)
  else if(f.stand)standFace(paint,a,tone,low,tiles)
  else if(f.screenWall)streetScreen(paint,a,f,low,tiles)
  else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
- else if(!f.porticoSide)panel(tone,0,low,0,length,(f.groundOnly?level:height)-low)
+ else if(!f.porticoSide&&top-low>.001)panel(tone,0,low,0,length,top-low)
  if(f.twinGable)twinGables(paint,a,tone,f.twinGable,tiles)
  // The decorated front is sometimes higher than the roof behind it.
  // Give the extra courses side returns, coping and a solid reverse,
@@ -202,7 +207,7 @@ export function elevationWall(walls,tiles,block,i,f){
      quad(tone,point(x,lo,a),point(x,lo,b),point(x,height,b),point(x,height,a))
    }
  }
- if(far&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
+ if(far&&!bay&&!ground&&block.fronts?.[i]?.stores)panel('#6a6862',0,.1,.049,length*.95,level*.74)
  if(finish&&!f.loggias){
    const rows=Math.max(1,levels-(ground?0:1)),glazed=finish==='alicatado'
    repeat(glazed&&tiles?white:tone,0,ground?0:level,.013,length,height-(ground?0:level),
@@ -247,7 +252,12 @@ export function elevationWall(walls,tiles,block,i,f){
    const y=n*level,slots=n===0?ground||[]:rows(f,n)
    if(n&&f.belt)panel(f.belt,0,y-.06,.04,length,.17)
    for(const item of slots){
+     if(!n&&f.recesses?.some(([i])=>ground[i]===item))continue
      const {x,w,y:lo,h,name,paint,metal,sill}=opening(item,a,n,f)
+     if(name==='luneta'){
+       fanlight({panel,quad},a,x,w,lo,h,paint,far)
+       continue
+     }
      const border=n?f.frame:f.surround
      if(!far&&border){
        panel(border,x,lo-.047,.042,w+.27,h+.163)
