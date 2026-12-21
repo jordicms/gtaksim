@@ -6,8 +6,9 @@ import {jaumeOeste} from './jaumeOeste.js'
 import {paseoEste} from './paseoEste.js'
 import {gregalEste} from './gregalEste.js'
 import {hileraRemolins} from './hileraRemolins.js'
+import {corteEste} from './corteEste.js'
 
 export const alzadosEste=[
  ...tramuntanaEste,...interiorTramuntana,...jaumeOeste,
- ...paseoEste,...gregalEste,...hileraRemolins
+ ...paseoEste,...gregalEste,...hileraRemolins,...corteEste
 ]
