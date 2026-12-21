@@ -37,7 +37,7 @@ const probes={
 }
 const initial={geometryMiB:mb(geometryBytes(scene)),canvases:canvases.length,
  rgbaMiB:mb(canvases.reduce((n,c)=>n+c.width*c.height*4,0))}
-const first=new Map()
+const first=new Map(),finishes=new Map()
 for(let lap=0;lap<2;lap++)for(const id of ['centro','torreon','gran-avinguda-217','voramar',...Object.keys(probes)]){
  if(probes[id])s.foot=probes[id]
  else jump(s,trips.find(t=>t.id===id))
@@ -54,6 +54,15 @@ for(let lap=0;lap<2;lap++)for(const id of ['centro','torreon','gran-avinguda-217
  scene.traverse(m=>{
    if(m.material)materials.add(m.material)
    if(!m.geometry||!m.name?.startsWith('Fincas'))return
+   if(process.argv.includes('--compartidos')){
+     const name=m.name
+     if(!finishes.has(name)){
+       assert.ok(m.material.userData.sharedBlock,name)
+       m.material.addEventListener('dispose',()=>assert.fail('Se retiró un material compartido de '+name))
+       finishes.set(name,m.material)
+     }
+     assert.ok(m.material===finishes.get(name),name)
+   }
    const g=m.geometry
    const size=Object.values(g.attributes).reduce((s,a)=>s+a.array.byteLength,0)+(g.index?.array.byteLength??0)
    parts[m.name]=(parts[m.name]??0)+size
@@ -67,4 +76,9 @@ for(let lap=0;lap<2;lap++)for(const id of ['centro','torreon','gran-avinguda-217
 w.stream.dispose()
 const {created,released}=w.stream.stats()
 assert.equal(created,released)
+if(process.argv.includes('--compartidos')){
+ assert.equal(finishes.size,3)
+ assert.equal(new Set(finishes.values()).size,3)
+ assert.deepEqual([...finishes.values()].map(m=>m.alphaTest).sort(),[0,.2,.321])
+}
 console.log(JSON.stringify({initial,rows:[...first.values()],created,released},null,2))

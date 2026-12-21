@@ -51,7 +51,7 @@ export function boundary(row,kit){
      face(c,pattern,vert(v,lo),vert(s,lo),vert(s,hi),vert(v,hi))
    }
  }
- function solid(c,pattern,l,r,lo,hi,d,t,rise=0){
+ function solid(c,pattern,l,r,lo,hi,d,t,rise=0,ends){
    const unit=row.bond&&(pattern==='tosca'||pattern==='travertino')?row.bond:0
    const n=pattern?Math.max(1,Math.round((r-l)/(unit||2.28))):1
    const rows=unit?Math.max(1,Math.round((hi-lo)/unit)):1
@@ -59,7 +59,8 @@ export function boundary(row,kit){
    const a=at(l,lo,d),b=at(r,lo+rise,d),e=at(l,hi,d),f=at(r,hi+rise,d)
    const k=at(l,lo,d+t),m=at(r,lo+rise,d+t),p=at(l,hi,d+t),q=at(r,hi+rise,d+t)
    face(c,null,m,k,p,q);face(c,null,e,f,q,p)
-   face(c,null,k,a,e,p);face(c,null,b,m,q,f)
+   if(!ends||ends.left)face(c,null,k,a,e,p)
+   if(!ends||ends.right)face(c,null,b,m,q,f)
    face(c,null,k,m,b,a)
  }
  const painter={at,grade,face,block,solid,plane}
@@ -92,10 +93,13 @@ export function boundary(row,kit){
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
      const lo=grade(row.stepped?(l+r)*.5:l),rise=row.stepped?0:grade(r)-lo
+     // Adjacent panels on the same slope share the full section.
+     // Keep both ends at a step and the exposed jamb at every opening.
+     const ends=!row.stepped&&parts>1?{left:j===0,right:j+1===parts}:undefined
      let y=lo+high
      if(row.squares)squareRings(row,l,r,painter)
      else if(high>0){
-       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise)
+       solid(colour,finish,l,r,lo-.54,y,0,thickness,rise,ends)
        // A boundary can have a different render on the garden side.
        if(row.inside)plane(row.inside,null,l,r,lo-.54,y,thickness+.004,rise)
        if(row.plinth){
@@ -109,7 +113,7 @@ export function boundary(row,kit){
        for(const v of [-.25,-.107])solid(colour,finish,l,r,y+v,y+v+.106,-.028,thickness+.055)
      }
      if(cap){
-       solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise)
+       solid(cap,null,l,r,y,y+.086,0,thickness+.033,rise,ends)
        y+=.086
      }
      if(row.louvres)louvres(row,l,r,painter)
@@ -128,7 +132,7 @@ export function boundary(row,kit){
          const count=Math.max(1,Math.round((r-l)/unit))
          for(let j=0;j<count;j++)block(c,l+(r-l)*j/count,y+rise*j/count+h/2,thickness*.47,w,h+.042,.069)
        }
-       if(!row.noRim)for(const y0 of [y,y+h-.049])solid(c,null,l,r,y0,y0+.054,thickness*.46-.036,.072,rise)
+       if(!row.noRim)for(const y0 of [y,y+h-.049])solid(c,null,l,r,y0,y0+.054,thickness*.46-.036,.072,rise,ends)
      }
    }
  }

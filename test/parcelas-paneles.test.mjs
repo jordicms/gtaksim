@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {Group} from 'three'
 import {Surface} from '../src/art.js'
+import {lineFrame} from '../src/parcelasA/parcelas.js'
+import {exteriors} from '../src/parcelasA/exterior.js'
+import {boundary} from '../src/parcelasA/tapias.js'
 import {indexPanels} from '../src/parcelasA/paneles.js'
 import {gardenTree} from '../src/parcelasB3/copa.js'
 
@@ -91,6 +95,51 @@ test('Cerramientos · conservan las caras alabeadas cuando un índice ocuparía 
  }
 })
 
+test('Tapias · se conservan las jambas y escalones, sin caras duplicadas dentro del tramo',()=>{
+ const batch={add(){},block(){}}
+ const height=x=>.05*x
+ function endFaces(stepped){
+   const row=lineFrame({a:[0,0],b:[19,0],spans:[[0,9],[10,19]],stepped,
+     wall:[1,.19,'#dab98a',null,'#ffffff'],top:[1,'simple','#333333']})
+   const stone=new Surface()
+   boundary(row,{b:batch,trim:batch,height,stone,tiles:new Surface(),garden:new Surface()})
+   const {p}=stone,ends=new Map()
+   for(let j=0;j<p.length;j+=9){
+     const x=p[j]
+     if(p[j+3]===x&&p[j+6]===x)ends.set(x,(ends.get(x)||0)+1)
+   }
+   return ends
+ }
+ const ramp=endFaces(0),steps=endFaces(3)
+ for(const x of [0,9,10,19]){
+   assert.equal(ramp.get(x),8) // wall, coping and two rails
+   assert.equal(steps.get(x),12) // plus the two soldier courses
+ }
+ for(const x of [3,6,13,16]){
+   assert.ok(!ramp.has(x))
+   assert.equal(steps.get(x),24)
+ }
+})
+
+test('Fincas · dos sectores conservan geometrías independientes y comparten el material de fábrica',()=>{
+ function build(x){
+   const root=new Group()
+   const row=lineFrame({a:[x,0],b:[x+8,0],spans:[[0,8]],wall:[.8,.22,'#f1ece2']})
+   exteriors([row],null,null,()=>2,root)
+   assert.equal(root.children.length,1)
+   return root.children[0]
+ }
+ const a=build(0),b=build(34)
+ assert.ok(a.geometry!==b.geometry)
+ assert.ok(a.material===b.material)
+ assert.ok(a.receiveShadow&&a.castShadow)
+ assert.ok(a.material.vertexColors&&a.material.userData.sharedBlock)
+ assert.equal(a.material.map,null)
+ assert.equal(a.geometry.attributes.uv,undefined)
+ a.geometry.dispose()
+ b.geometry.dispose()
+})
+
 test('Jardines · las palmeras comparten una copa sin textura y las ramas cortas reutilizan los bloques',()=>{
  const crowns=[],stems=[],branches=[],garden=new Surface()
  const b={add(g){(g.name==='Fincas · palmera baja'?crowns:stems).push(g)},block(...p){branches.push(p)}}
@@ -99,8 +148,16 @@ test('Jardines · las palmeras comparten una copa sin textura y las ramas cortas
  assert.equal(crowns.length,2)
  assert.equal(crowns[0],crowns[1])
  assert.equal(crowns[0].attributes.uv,undefined)
- assert.equal(crowns[0].attributes.position.count/3,798)
- assert.ok(crowns[0].attributes.position.array.every(Number.isFinite))
+ const {position,normal}=crowns[0].attributes
+ assert.equal(position.count/3,19*14*2)
+ assert.ok(position.array.every(Number.isFinite))
+ const xyz=i=>position.array.slice(i*3,i*3+3)
+ for(let i=0;i<position.count;i+=6){
+   assert.deepEqual(xyz(i),xyz(i+3))
+   assert.deepEqual(xyz(i+1),xyz(i+4))
+   if(i%(14*6))assert.deepEqual(xyz(i),xyz(i-5))
+   for(const j of [i,i+3])assert.ok(Math.hypot(normal.getX(j),normal.getY(j),normal.getZ(j))>.999)
+ }
  assert.equal(garden.p.length,0)
  gardenTree(kit,2,7,3,1,false)
  assert.equal(stems.length,5)

@@ -1,3 +1,4 @@
+import {DoubleSide,Mesh,MeshLambertMaterial} from 'three'
 import {avenue} from '../avenue.js'
 import {box,Surface} from '../art.js'
 import {makeTiles} from './azulejos.js'
@@ -5,10 +6,22 @@ import {gardenSheet} from './jardin.js'
 import {boundary} from './tapias.js'
 import {indexPanels} from './paneles.js'
 
-function finish(surface,root,map=null){
- const mesh=surface.flush(root,map,true)
- if(!map)mesh.geometry.deleteAttribute('uv')
- indexPanels(mesh.geometry,true)
+// Three finishes for all streamed parcels. Each of the two garden
+// atlases, and the untextured stone, always has the same alpha cut.
+const finishes=new Map()
+function finish(surface,root,map=null,alphaTest=0){
+ let material=finishes.get(map)
+ if(!material){
+   material=new MeshLambertMaterial({map,vertexColors:true,side:DoubleSide,alphaTest})
+   material.userData.sharedBlock=true
+   finishes.set(map,material)
+ }
+ const geometry=surface.geometry()
+ if(!map)geometry.deleteAttribute('uv')
+ indexPanels(geometry,true)
+ const mesh=new Mesh(geometry,material)
+ mesh.receiveShadow=mesh.castShadow=true
+ root.add(mesh)
  return mesh
 }
 
@@ -61,14 +74,6 @@ export function exteriors(rows,b,trim,height,root,forest,foliage,props){
    else boundary(row,{b,trim,height,forest,foliage,props,tiles,stone,garden})
  }
  if(stone.p.length)finish(stone,root).name='Fincas · fábrica'
- if(garden.p.length){
-   const mesh=finish(garden,root,gardenSheet())
-   mesh.material.alphaTest=.321
-   mesh.name='Fincas · jardín'
- }
- if(tiles.p.length){
-   const mesh=finish(tiles,root,makeTiles())
-   mesh.material.alphaTest=.2
-   mesh.name='Fincas · aparejos, verjas y puertas'
- }
+ if(garden.p.length)finish(garden,root,gardenSheet(),.321).name='Fincas · jardín'
+ if(tiles.p.length)finish(tiles,root,makeTiles(),.2).name='Fincas · aparejos, verjas y puertas'
 }
