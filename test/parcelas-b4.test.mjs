@@ -283,3 +283,16 @@ test('Sequiota 19 · hastial descentrado, puerta entre los vanos y terraza acces
  assert.equal(d.kind,'acceso')
  for(const x of [-3,4.14,10.971])assert.ok(lineSafe(s,d.point(d.u+x,-.691),d.point(d.u,-.646),.335))
 })
+test('Peris 26 a 30 · el zaguán común no tiene una pared entre las dos hojas',()=>{
+ const doors=portals(map)
+ const [p,q]=doors.filter(e=>e.id===19618)
+ const outer=block(19622).elevations[2]
+ assert.equal(outer.rails.length,3)
+ assert.equal(doors.filter(e=>e.id===19622).length,2)
+ assert.equal(block(19618).elevations[11].diamante.length,3)
+ assert.equal(block(19616).levels,1)
+ assert.equal(p.depth,q.depth)
+ const project=e=>e.point(e.u,.403)
+ around([p.point(p.u,-1.041),project(p),project(q),q.point(q.u,-1.041)])
+ assert.ok(!s.safe(q.point(q.u,p.depth+.15),.137))
+})

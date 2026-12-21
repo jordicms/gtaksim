@@ -8,6 +8,9 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19622,2,'puerta/41fv puerta/41fv'],
+ [19618,11,'puerta/41fx puerta/41fx'],
+ [19616,8,'puerta/41fz'],
  [19625,5,'servicio/41fq'],
  [19626,0,'puerta/41fn'],
  [19626,8,'portón/41fo'],
@@ -76,6 +79,21 @@ export function portals(map){
      }
      const depth=f.recesses?.find(a=>a[0]===i)?.[1]??0
      out.push({id,index,kind,source,u,w,point,step:f.floors[i]+sill,depth})
+   }
+   for(const box of f.loggias||[]){
+     if(!box.walkIn||box.from!==0)continue
+     // Two or more doors sheltered by the same porch. Take the widths
+     // and axes from the drawn slots, not the width of the whole opening.
+     for(const [t,w,bottom]of box.slots){
+       if(bottom>.201)continue
+       const [kind,source]=refs.shift().split('/')
+       const u=a.at(box.t)+box.w*(t-.5),depth=box.d
+       const point=(v,d=0)=>{
+         const [x,,z]=a.point(v,0,-d)
+         return [x,z]
+       }
+       out.push({id,index,kind,source,u,w,point,step:a.bottom+bottom,depth})
+     }
    }
    assert.equal(refs.length,0,id+'/'+index)
  }
