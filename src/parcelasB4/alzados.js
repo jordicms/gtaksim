@@ -1,3 +1,4 @@
+import {parejasPeris} from './parejasPeris.js'
 import {miradorPeris} from './miradorPeris.js'
 import {rombosPeris} from './rombosPeris.js'
 import {raconet} from './raconet.js'
@@ -29,5 +30,6 @@ export const alzadosB4=[
  ...rejasAzules,
  ...raconet,
  ...rombosPeris,
- ...miradorPeris
+ ...miradorPeris,
+ ...parejasPeris
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])

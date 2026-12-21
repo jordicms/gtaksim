@@ -307,3 +307,13 @@ test('Peris 22 y 24 · forjados y cochera alineados con los dos tramos de la tri
  assert.equal(block(19610).levels,1)
  assert.equal(block(19610).elevations[5].recesses.length,1)
 })
+test('Peris 12 a 20 · las puertas 12, 14 y 18 siguen la alineación a ambos lados del solar',()=>{
+ const doors=portals(map)
+ const p=doors.find(d=>d.id===19608&&d.kind==='cochera')
+ assert.ok(p.w>2.91)
+ assert.ok(s.safe(p.point(p.u,.367),.089))
+ assert.equal(block(19609).elevations[10].bays[2][2].teja,true)
+ assert.equal(block(19605).elevations[10].bays[3][2].folded[0].bulge,.104)
+ assert.equal(block(19604).elevations[4].cap[1],3)
+ assert.equal(doors.filter(q=>q.id===19604).length,2)
+})
