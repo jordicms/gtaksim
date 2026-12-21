@@ -129,8 +129,14 @@ test('B4 · aproximación a los portales en fachada desde su acera',()=>{
    const last=point(u,depth-.457)
    assert.ok(w>0&&Number.isFinite(step),key)
    assert.ok(!s.safe(point(u,depth+.107),.19),key)
-   assert.ok([point(u,-1.554),point(u,-1.049),point(u+1.512,-.73),point(u-1.512,-.73)]
-     .some(p=>lineSafe(s,p,point(u,-.457),.331)&&lineSafe(s,point(u,-.457),last,.331)),key)
+   const straight=[point(u,-1.554),point(u,-1.049),point(u+1.512,-.73),point(u-1.512,-.73)]
+   if(straight.some(p=>lineSafe(s,p,point(u,-.457),.331)&&lineSafe(s,point(u,-.457),last,.331)))continue
+   // The car in front of Las Olas rules out a diagonal from the kerb.
+   // Test a real approach alongside it from the portal in both directions.
+   assert.ok(id===19675&&index===18,key)
+   const side=[point(u-3.68,-1.247),point(u-3.68,-.54),point(u,-.54),last]
+   for(let j=1;j<side.length;j++)assert.ok(lineSafe(s,side[j-1],side[j],.334),key)
+   around(side)
  }
 })
 test('Bulevard · dos accesos al jardín, hotel abierto y ala de Querol sin vuelos',()=>{
@@ -429,4 +435,18 @@ test('Querol · las tres casas de familia mantienen sus revocos y la celosía no
  assert.equal(f.overlays.filter(a=>a[5]==='rombos').length,10)
  assert.equal(f.ground[f.recesses[1][0]][2],'cuatro')
  assert.equal(block(19718).levels,1)
+})
+test('Las Olas · los dos vuelos arrancan sobre el bajo y las persianas y puertas quedan en su plano',()=>{
+ const b=block(19675),portal=portals(map).filter(a=>a.id===19675)
+ for(const id of [19673,19674]){
+   const box=block(id)
+   assert.ok(box.overhang&&box.levels===4)
+   assert.ok(Math.abs((box.base+box.h)-(b.base+b.h))<.021)
+ }
+ assert.equal(b.fronts[18].stores[0].panel,'colon-olas')
+ assert.equal(b.fronts[19].stores[0].id,'peluqueria-oclock')
+ assert.equal(portal.filter(p=>p.kind==='persiana').length,2)
+ const e=portal.find(p=>p.index===16)
+ around([e.point(e.u,-1.333),e.point(e.u,e.depth-.419)])
+ assert.ok(!s.safe(e.point(e.u,e.depth+.094),.119))
 })

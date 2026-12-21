@@ -1,3 +1,4 @@
+import {olasColon} from './olasColon.js'
 import {rombosQuerol} from './rombosQuerol.js'
 import {plieguesSegarra} from './plieguesSegarra.js'
 import {sequiotaQuiebro} from './sequiotaQuiebro.js'
@@ -43,5 +44,6 @@ export const alzadosB4=[
  ...localesQuerol,
  ...sequiotaQuiebro,
  ...plieguesSegarra,
- ...rombosQuerol
+ ...rombosQuerol,
+ ...olasColon
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec,...(spec.cantilever?{roofSoffit:true}:{})}])
