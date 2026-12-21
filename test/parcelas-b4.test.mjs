@@ -744,3 +744,11 @@ test('Romerets · la escalera del jardín llega al arco sobre la piscina',()=>{
  around([r.point(u,start-1),r.point(u,-.529)])
  for(const sign of [-1,1])assert.ok(!s.safe(r.point(u+w/2*sign,start+2),.12))
 })
+
+test('Romerets · la galería tiene paso en escuadra y el pilar intermedio lo detiene',()=>{
+ const b=block(20396),opening=b.elevations[6].whiteArcade
+ assert.equal(opening.depth,3.968)
+ around([[-678.821,171.437],[-681.43,171.437],[-681.43,168.493]])
+ around([[-681.736,171.264],[-683.061,171.258],[-683.061,168.985]])
+ for(const x of [-680.149,-681.971])assert.ok(!s.safe([x,169.838],.17))
+})

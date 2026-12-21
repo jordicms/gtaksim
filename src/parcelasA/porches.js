@@ -1,3 +1,4 @@
+import {porticoFoot} from '../parcelasB4/arqueria.js'
 import {frameFeet} from '../parcelasB4/marquesinas.js'
 import {vestibules,recessedRing} from '../parcelasB4/zaguanes.js'
 import {bayPlan} from '../parcelasB3/miradorSalmon.js'
@@ -69,6 +70,10 @@ export function privateGround(map){
    }
    if(f.joint==='52'){
      if(joined)rings.add(id)
+     continue
+   }
+   if(f.whiteArcade){
+     arcades.set(id,porticoFoot(b.p,i,f.whiteArcade))
      continue
    }
    if(f.cornerPorch){

@@ -1,4 +1,5 @@
 import {rake} from '../parcelasB4/hastialesPaseo.js'
+import {whiteArcade} from '../parcelasB4/arqueria.js'
 import {flatPatio,steelFrames} from '../parcelasB4/marquesinas.js'
 import {tiledCorner} from '../parcelasB4/alero.js'
 import {returnRail,openGlazing} from '../parcelasB4/balconSequiota.js'
@@ -215,6 +216,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  else if(f.colon)colonFace(paint,a,f,low,tiles)
  else if(f.stand)standFace(paint,a,tone,low,tiles)
  else if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ else if(f.whiteArcade)whiteArcade(paint,block,Number(i),f,low,tiles)
  else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
  else if(!f.porticoSide&&top-low>.001)panel(tone,0,low,0,length,top-low)
