@@ -14,9 +14,9 @@ const car=(u,w,d,c=grey,leaf='lisa')=>gate(u,w,1.645,c,leaf,.144,
  {sections:2,single:true,back:c,pad:[d,'#c7aea2'],scribed:true})
 const ramp=(u,w,d,c,leaf='puntas')=>gate(u,w,1.703,c,leaf,.166,
  {sections:2,single:true,basement:[d,1.911,.091,cream],shutter:white,apron:[.236,c],scribed:true})
-const link=(id,p,src,points,rail=ironwork,h=2.012)=>bend(id,p,src,points,rail).map(row=>{
+const link=(id,p,src,points,rail=ironwork,h=2.012,width=.448)=>bend(id,p,src,points,rail).map(row=>{
  const len=Math.hypot(row.a[0]-row.b[0],row.a[1]-row.b[1])
- return {...row,...screen([[0,len]],h,.448,.195)}
+ return {...row,...screen([[0,len]],h,width,.195)}
 })
 const post2=(u,w,c=cream)=>[pier(u-w*.5-.227,true,c),pier(u+w*.5+.227,false,c)]
 const westTop=[-652.4,-340.7],westFoot=[-649.812,-307.823]
@@ -71,7 +71,10 @@ export const lleida=[
    entries:[car(9.281,3.163,8.918,iron,'puntas')],piers:pair(9.281,3.163,rose),
    ...screen([[0,7.294],[11.279,16.121]],1.836),trees:[[12.258,4.886,5.647,'copa',.817]]},
 
- ...link('lleida-sureste',6196,'32z',[eastFoot,[-643.7,-306.4],[-642.6,-304.9],[-641.2,-304],bend2]),
+ // Clear the swept nose of the Pinar turning from Borriana without
+ // cutting through the kidney pool. Only the hedge in the bend thins.
+ ...link('lleida-sureste',6196,'32z',[eastFoot,[-643.069,-306.577],[-642.206,-305.217],[-641.021,-304.139],bend2],
+   ironwork,2.012,.219),
  {id:'lleida-este',plot:6196,source:'32bk',a:eastTop,b:eastFoot,...ironwork,reserve:5.241,
    entries:[door(11.57,8.338),door(22.773,7.821)],piers:[...pair(11.57,1.068),...pair(22.773,1.068)],
    panels:[counter(23.508),counter(10.811)],...screen([[.068,10.578],[12.495,21.812,1.836],[23.687,31.132]],2.271,.552,.179)},

@@ -2,8 +2,8 @@ import {gate,posts} from '../parcelasA/lindes.js'
 import {bend,screen,piers} from './perimetros.js'
 
 const pink='#e39181',wood='#925d3e',white='#fbf9ed',green='#364636',sand='#d6b79a',straw='#d1b084'
-const start=[-449.756,-360],a=[-444.7,-353.6],b=[-420.4,-351.9],c=[-394.8,-350.1]
-const d=[-393.7,-350],e=[-370.2,-348.3],f=[-349.5,-346.9]
+const start=[-449.756,-360],a=[-444.7,-353.6],b=[-420.4,-351.94],c=[-394.8,-350.213]
+const d=[-393.7,-350.139],e=[-370.2,-348.554],f=[-349.5,-347.158]
 const rose={wall:[.834,.229,pink,undefined,white],top:[.693,'liston',wood,2.104],noRim:true}
 const door=(u,w,c,z=.194,t='lamasBlancas',p={})=>gate(u,w,1.812,c,t,z,{single:true,...p})
 const chop=(u,w,c,depth)=>door(u,w,c,.173,'lamasBlancas',{pad:[depth,'#d7cdbf'],pull:[.198,white],scribed:true})

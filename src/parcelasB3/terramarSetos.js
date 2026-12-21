@@ -6,12 +6,12 @@ const stone={wall:[.461,.179,sand,'viejo'],top:[1.271,'tenis','#505645',1.291],n
 const gateA=(u,w,depth)=>gate(u,w,1.703,leaf,'simple',.129,
  {back:'#686b5c',single:true,pad:[depth,'#d7c6b5'],mid:[.551,.099,leaf]})
 const pair=(u,w)=>[u-w/2-.192,u+w/2+.192].map(x=>[x,.364,1.812,'#e1c4a0',ivory])
-const corner=[-706.1,-301.7],west=[-706.4,-306.1],east=[-695.4,-314.9],join=[-689.2,-312.7]
+const corner=[-706.1,-302.208],west=[-706.4,-306.1],east=[-695.4,-314.9],join=[-689.2,-312.7]
 export const terramarSetos=[
  // 32bh is dated 2018 and shows a transverse screen. Model the
  // private frontage only. Its continuation across the right of way
  // needs a current photograph and a decision by the street survey.
- {id:'terramar-calado',source:'32b',plot:6220,a:[-723.3,-302.7],b:corner,
+ {id:'terramar-calado',source:'32b',plot:6220,a:[-723.3,-303.08],b:corner,
    wall:[1.019,.228,ivory],top:[1.058,null,ivory],doubleLoops:true,piers:posts(.121,17.101,4,.258,2.185,ivory,ivory),
    bands:[[.105,17.12,1.516,.066,ivory,.019,.19]],reserve:11.264,
    trees:[[5.844,4.271,5.673,'copa',1.041],[9.787,5.296,5.681,'copa',1.213]]},
@@ -33,7 +33,7 @@ export const terramarSetos=[
    trees:[[40.427,3.421,6.123,'copa',1.312],[20.358,3.893,4.348,'copa',1.162]]},
  ...bend('terramar-este',6221,'32bf',[east,[-695.1,-313.9],[-694.2,-312.9],[-692.9,-312.4],join],stone),
  {...hedge('terramar-piscina',6221,'32c',join,[-688.4,-303.3],2.425,.672),reserve:2.748},
- {...hedge('terramar-frente',6221,'32bg',[-687.4,-300.5],[-669.6,-299.3],2.558,1.133),reserve:16.465,
+ {...hedge('terramar-frente',6221,'32bg',[-687.45,-301.261],[-669.675,-300.359],2.558,1.133),reserve:16.465,
    trees:[[1.292,14.438,5.083,'copa',.932],[12.521,14.451,4.886,'copa',1.035]]}
 ]
 

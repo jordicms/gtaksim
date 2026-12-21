@@ -30,9 +30,9 @@ export const patio=[
     [24.87,12.482,3.495,.136,12.581,1.193,roof]],
    solids:legs.map(([u,d])=>postSolid(u,d,.155))},
  {id:'aula-entrada',plot:6254,source:'32g',a:[-689.5,-269.116],b:[-689.5,-274.2],...fence},
- {id:'aula-mercado',plot:6254,source:'32b',a:[-722.185,-296.951],b:[-721.63,-270.874],...fence},
- {id:'aula-borriana',plot:6254,source:'32b',a:[-689.956,-295.118],b:[-722.185,-296.951],...fence},
- {id:'aula-curva',plot:6254,source:'32b',a:[-688.6,-289.7],b:[-689.956,-295.118],...fence},
+ {id:'aula-mercado',plot:6254,source:'32b',a:[-722.185,-296.505],b:[-721.63,-270.874],...fence},
+ {id:'aula-borriana',plot:6254,source:'32b',a:[-689.956,-294.871],b:[-722.185,-296.505],...fence},
+ {id:'aula-curva',plot:6254,source:'32b',a:[-688.6,-289.7],b:[-689.956,-294.871],...fence},
  // House across the crossing. CP 6246 has a dark slatted bend,
  // distinct from the very fine, lighter enclosure opposite.
  {id:'tirant-sombra',plot:6246,source:'32aw',a:[-709.3,-259.8],b:[-732.6,-261.1],...shade,reserve:5.279,
@@ -53,11 +53,11 @@ export const patio=[
    entries:[car(2.92),door(10.278)],piers:piers([.621,5.236,9.506,11.058],'#b3b0bb',1.68,.417),
    beds:[[grass,[11.259,.482],[20.304,.482],[20.304,9.317],[11.259,8.462]]],
    araucarias:[[18.38,4.497,9.218,1.909]]},
- ...bend('tirant-ramon',6256,'32p',[[-689.7,-217.7],[-689.3,-216.3],[-688.3,-215.4],[-687.5,-215.1]],mesh),
+ ...bend('tirant-ramon',6256,'32p',[[-689.7,-217.7],[-689.3,-216.3],[-688.3,-215.939],[-687.5,-215.641]],mesh),
  {id:'tirant-corrida1',plot:6257,source:'32j',a:[-642.3,-255.9],b:[-690.6,-259],...outer,
    reserve:14.33,mesh:['brezo','#456056',.043,.796],
    beds:[[grass,[.465,.352],[21.803,.354],[21.803,17.361],[.576,17.361]]]},
- {id:'tirant-corrida2',plot:6256,source:'32p',a:[-687.5,-215.1],b:[-644.5,-212.9],...outer,reserve:13.33,
+ {id:'tirant-corrida2',plot:6256,source:'32p',a:[-687.5,-215.641],b:[-644.5,-213.452],...outer,reserve:13.33,
    beds:[[grass,[.323,.31],[43,.31],[43,18.972],[31.755,18.972],[21.306,6.777],[.323,6.777]]]},
  {id:'tirant-divisoria',plot:6257,source:'32j',a:[-643.3,-235.6],b:[-642.3,-255.9],wall:[1.652,.178,cream]}
 ]

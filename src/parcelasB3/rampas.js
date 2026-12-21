@@ -14,7 +14,9 @@ const drive=(u,depth,shift,c=light,w=3.485)=>gate(u,w,1.804,c,'lamasBlancas',.12
 const pier=(x,c,h=1.85,w=.418,decor)=>[x,w,h,c,light,decor]
 const border={plainHedge:true,reserve:9.77}
 const r1=[-623.6,-254.7],r2=[-604.8,-253.5],r3=[-586,-252.3],r4=[-567.1,-251.2]
-const s1=[-625.8,-212],s2=[-607,-211],s3=[-588.2,-210.1],s4=[-569.2,-209.1]
+// Martí runs 0.45–0.52 m into the parcel lines. Keep the four ramps
+// against the garages while moving the surface leaves behind the tiles.
+const s1=[-625.8,-212.5],s2=[-607,-211.543],s3=[-588.2,-210.587],s4=[-569.2,-209.619]
 export const field={...wire,wall:[.144,.125,'#9b9883'],stiles:[2.167,'#72503c',.042]}
 const ochre='#b48866',iron='#343334'
 export const rampas=[
@@ -36,22 +38,22 @@ export const rampas=[
    pierFinish:'ladrillo',entries:[gate(12.608,1.112,1.908,iron,'puntas',.266,{back:'#4b4542',pad:[6.871,'#b3a68e']}),
      {...drive(15.681,6.503,-.27,iron,3.674),leaf:'puntas',back:'#4b4542'}],
    trees:[[4.365,5.659,4.341,'copa',1.466]],climbers:[[7.31,9.583,2.232]]},
- {id:'marti-14',plot:6266,source:'32r',a:[-644.5,-212.9],b:s1,...slats(.609,pearl,2.189),...border,
-   entries:[drive(4.244,7.148,-.158),pedestrian(7.379)],
+ {id:'marti-14',plot:6266,source:'32r',a:[-644.5,-213.452],b:s1,...slats(.609,pearl,2.189),...border,
+   entries:[drive(4.244,6.608,-.158),pedestrian(7.379)],
    piers:[pier(2.025,pearl,1.489),pier(6.387,pearl,1.616),pier(8.359,pearl,1.729)],
    trees:[[13.116,5.561,3.897,'copa',1.126]]},
  {id:'marti-12',plot:6265,source:'32s',a:s1,b:s2,...slats(.931,pink,1.655),...border,
-   entries:[drive(3.736,7.314,.034),pedestrian(6.732)],
+   entries:[drive(3.736,6.805,.034),pedestrian(6.732)],
    piers:[pier(1.682,pink,1.748),pier(5.894,pink,1.743),pier(7.534,pink,1.739)],
    clipped:[[16.967,17.832,4.871,1.276,.612]],fronds:[[8.769,5.976,1.826,.803]],
    beds:[['#7c9056',[7.684,.489],[10.938,.489],[10.735,5.323],[15.65,5.355],[15.61,8.145],[7.812,8.145]]]},
  {id:'marti-10',plot:6264,source:'32t',a:s2,b:s3,...slats(.859,pink,1.644),...border,
-   entries:[drive(4.373,6.944,-.026),pedestrian(7.39)],piers:[pier(2.311,pink,1.714),pier(6.474,pink,1.748),pier(8.207,pink,1.675)],
+   entries:[drive(4.373,6.414,-.026),pedestrian(7.39)],piers:[pier(2.311,pink,1.714),pier(6.474,pink,1.748),pier(8.207,pink,1.675)],
    fronds:[[12.179,6.343,1.993,.745]]},
  {id:'marti-8',plot:6263,source:'32u',a:s3,b:s4,...slats(.914,apricot,2.181),...border,
-   entries:[drive(4.03,6.932,.182),pedestrian(7.157)],piers:[pier(2.012,apricot,1.975),pier(6.276,apricot),pier(8.081,apricot)]},
+   entries:[drive(4.03,6.438,.182),pedestrian(7.157)],piers:[pier(2.012,apricot,1.975),pier(6.276,apricot),pier(8.081,apricot)]},
  // The vacant plot continues to Oceania. Stop on the sector line.
- {id:'marti-campo',plot:6262,source:'32o',a:s4,b:[-540,-207.638],...field,reserve:10.831},
+ {id:'marti-campo',plot:6262,source:'32o',a:s4,b:[-540,-208.133],...field,reserve:10.831},
  {id:'asin-campo',plot:6262,source:'32o',a:[-540,-249.613],b:r4,...field,reserve:12.053,
    entries:[gate(24.382,3.973,1.595,'#766851','tenis',.172,{strut:'#67534a',sections:2})],
    trees:[[7.794,4.945,3.432,'copa',1.193]]},
