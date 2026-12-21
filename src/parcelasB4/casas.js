@@ -13,7 +13,7 @@ export function house(whole,tone,storeys,align,front={},rest=blank(tone)){
 }
 // Contiguous collinear BU edges across one lintel can share a profile.
 // privateGround uses exactly the same polygon for the corresponding solid.
-export function joined(whole,tone,storeys,align,ring,patches,flat=true){
+export function joined(whole,tone,storeys,align,ring,patches,flat=true,{keepCourts=false}={}){
  const faces=Object.fromEntries(ring.map((_,i)=>[i,{...blank(tone),...patches[i],lightJoinery:true}]))
- return {...house(whole,tone,storeys,align),envelope:{ring,faces,flat,domestic:true}}
+ return {...house(whole,tone,storeys,align),envelope:{ring,faces,flat,keepCourts,domestic:true}}
 }

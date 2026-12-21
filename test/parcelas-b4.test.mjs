@@ -222,3 +222,17 @@ test('Sunna · continúa la celosía original de A con el paso de servicio junto
  around([p.point(p.u,-1.7),p.point(p.u,.511)])
  assert.ok(!s.safe(p.point(p.u,1.19),.19))
 })
+test('Querol y Peris · dos miradores en vuelo en una sola BU, con el patio y las puertas bajo ellos',()=>{
+ const b=block(19591)
+ assert.deepEqual(b.holes,buildings[19591].holes)
+ for(const id of [19592,19596]){
+   const q=block(id)
+   assert.ok(q.overhang)
+   assert.ok(Math.abs(q.base+q.h-b.base-b.h)<.001)
+ }
+ const p=portals(map).find(q=>q.id===19591&&q.index===0&&q.kind==='puerta')
+ assert.ok(s.safe(p.point(p.u,.137),.129))
+ assert.ok(!s.safe(p.point(p.u,.511),.091))
+ around([[-856.22,16.9],[-856.68,22.09]])
+ around([[-826.64,13.2],[-826.74,17.7]])
+})

@@ -251,7 +251,7 @@ export function fitGround(block,height){
  if(wrap&&!block.fronts){
    if(wrap.flat)delete block.roofRecord
    block.p=wrap.ring
-   block.holes=[]
+   if(!wrap.keepCourts)block.holes=[]
    block.elevations=wrap.faces
  }
  const faces={}

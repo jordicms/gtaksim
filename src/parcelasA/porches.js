@@ -27,7 +27,14 @@ export function privateGround(map){
      // only a narrow bearing strip behind it at pedestrian level.
      const [,j]=f.cantilever,n=b.p.length,a=b.p[j],c=b.p[(j+1)%n]
      const from=(v,d)=>v.map((q,k)=>q+.064*(q-d[k])/dist(v,d))
-     arcades.set(id,[[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]])
+     const strip=[a,c,from(c,b.p[(j+2)%n]),from(a,b.p[(j+n-1)%n])]
+     // Clip a bearing to solid masonry when the adjacent wall has a door
+     // recessed under this flight. Never leave a strip across the doorway.
+     if(f.bearing){
+       const [l,r]=f.bearing
+       const at=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
+       arcades.set(id,[[at(a,c,l),at(a,c,r),at(strip[3],strip[2],r),at(strip[3],strip[2],l)]])
+     }else arcades.set(id,[strip])
      continue
    }
    if(f.envelope){
