@@ -327,3 +327,16 @@ test('Querol 24 y 36 · puerta y portón en el patio, nave con cubierta y fondo 
  assert.equal(lots.obstacles.filter(t=>t.part==='garage'&&t.lot===second.id).length,1)
  for(const d of [1.667,8.086,19.344])assert.ok(!s.safe(second.point(5.11,d),.079))
 })
+test('Querol 6 y 8 · la reja queda bajo el ventanal y los miradores dejan libre el acceso',()=>{
+ const a=block(19823).elevations[6],b=block(19825),q=block(19827)
+ assert.ok(a.ground[0][4]<a.ground[1][3])
+ assert.equal(a.upper.length,4)
+ assert.equal(a.ground.filter(p=>p[4]<1).length,3)
+ assert.ok(b.overhang)
+ assert.ok(Math.abs(b.base+b.h-q.base-q.h)<.001)
+ assert.equal(b.elevations[1].ground.length,3)
+ for(const p of portals(map).filter(a=>a.id===19827||a.id===19823)){
+   around([p.point(p.u,-1.62),p.point(p.u,-.411)])
+   assert.ok(!s.safe(p.point(p.u,.572),.19))
+ }
+})

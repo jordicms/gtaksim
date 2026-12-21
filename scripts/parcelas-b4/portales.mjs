@@ -8,6 +8,8 @@ import {alzadosB4} from '../../src/parcelasB4/alzados.js'
 // observed function independently of the size and rendering material.
 // The face index is on the signed, *rendered* perimeter after assembly.
 const surveys=[
+ [19823,6,'servicio/41ha'],
+ [19827,10,'portal/41gy cochera/41gy'],
  [19609,10,'puerta/41gb'],
  [19608,3,'cochera/41gb puerta/41gb'],
  [19605,10,'puerta/41gf'],
@@ -70,7 +72,7 @@ export function portals(map){
  const {buildings,fronts}=cityBlocks(map),out=[]
  const active=new Set(alzadosB4.map(a=>a[0]))
  for(const [id,index,marks] of surveys){
-   assert.ok(active.has(id)||(id===19600&&index===6),id)
+   assert.ok(active.has(id)||([19600,19823].includes(id)&&index===6),id)
    const b=recipe([buildings[id]],0,0,map.street.height,()=>40,fronts).group[0]
    const f=b.elevations[index],a=axes(b,index)
    assert.ok(!b.overhang&&f.ground&&f.floors,id+'/'+index)

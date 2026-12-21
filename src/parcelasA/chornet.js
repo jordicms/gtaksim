@@ -80,7 +80,12 @@ export const chornet=[
  [19823,5,'-862.4,-9.1/-863.1,-1.2/5','3bi',{...garamar,ground:[[.259,1.748,'vidrio',1.196,2.658],[.766,1.906,'vidrio',1.118,2.688]],
    dado:['#d9b795',1.036,'sillar'],upper:[[.753,1.328,'cerrada']],pipes:[.97],
    strips:[[.5,7.919,white]],belt:'#be6e59',flag:[.772,3.443,.721,2.946,'garamar',white]}],
- [19823,6,'-863.1,-1.2/-864.1,9.9/5','3bh',{...garamar,ground:[[.148,1.61,'vidrio',1.228,2.633],[.425,2.471,'media',1.192,2.648],[.829,2.348,'vidrio',1.138,2.722]],
+ [19823,6,'-863.1,-1.2/-864.1,9.9/5','3bh',{...garamar,
+   // B4 · 41ha/c. Recessed service gate below the first window on Querol.
+   ground:[[.094,.982,'carbon',.06,1.994,'#8e775e',white],[.148,1.61,'vidrio',2.093,3.012],
+     [.425,2.471,'media',1.294,2.781],[.829,2.348,'vidrio',1.258,2.761],
+     ...[.386,.606,.82].map(t=>[t,1.099,'carbon',.147,.923,'#aa9480',white])],
+   recesses:[[0,.32,'#99523b']],
    dado:['#e2c29f',1.11,'sillar'],upper:[[.135,1.38,'media'],[.368,1.327,'cerrada'],[.639,1.339,'media'],[.868,1.451,'cerrada']],
    dividers:[.23,.494,.745].map(division),rails:[[.506,10.793,1.157,'barras',white]],units:[.527,.422]}],
  // Sunna. The service leaf on Querol and the entrance below the rolled
