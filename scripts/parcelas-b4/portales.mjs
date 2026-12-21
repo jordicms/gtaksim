@@ -65,6 +65,8 @@ const surveys=[
 // doors. Report those thresholds to viario without painting a second leaf.
 // The graphics only imply a recess, so the survey reports the solid plane.
 const illustrated=[
+ [19843,1,'asesoria-garcia-julve',[[28,213,'acceso','41hn'],[368,495,'portal','41hn']]],
+ [19856,2,'fuit-lounge',[[54,172,'portón','41hh'],[266,304,'puerta','41hk'],[362,450,'persiana','41hk']]],
  [19624,0,'como-en-casa',[[31,189,'persiana','41fo'],[229,367,'puerta','41fo']]],
  [19625,6,'el-raconet',[[18,90,'acceso','41fp']]],
  [19644,5,'pescalamarsala',[[187,483,'persiana','41cl']]],

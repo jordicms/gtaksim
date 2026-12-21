@@ -1,3 +1,4 @@
+import {localesQuerol} from './localesQuerol.js'
 import {querolPares} from './querolPares.js'
 import {trasGaramar} from './trasGaramar.js'
 import {parejasPeris} from './parejasPeris.js'
@@ -35,5 +36,6 @@ export const alzadosB4=[
  ...miradorPeris,
  ...parejasPeris,
  ...trasGaramar,
- ...querolPares
+ ...querolPares,
+ ...localesQuerol
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])

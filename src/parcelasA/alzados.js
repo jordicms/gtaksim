@@ -232,6 +232,20 @@ export function fitGround(block,height){
  // Its first apertures sit one storey above the adjoining footway.
  const first=block.elevations[0]
  if((first?.domestic||first?.envelope?.domestic)&&!Object.values(block.fronts||{}).some(f=>f.stores?.length))delete block.fronts
+ // A shop may have been fitted to the OUTER face of a cadastral
+ // oriel. Keep its catalogue entry and panel index. Only the rendered
+ // sheet and its sill follow the surveyed ground line, as do collisions.
+ if(first?.retailBase){
+   const {edge,id,ring}=first.retailBase,f=block.fronts?.[edge]
+   if(f?.stores?.length===1&&f.stores[0].id===id){
+     block.p=ring
+     const [x,z]=ring[edge],[u,v]=ring[(edge+1)%ring.length]
+     const ground=height((x+u)/2,(z+v)/2)-.08
+     f.bottom=ground
+     f.stores=[{...f.stores[0],left:0,right:Math.hypot(u-x,v-z),ground}]
+     f.lintel=block.base+block.h
+   }
+ }
  const flight=first?.cantilever
  if(flight&&!block.fronts){
    // A separate slender BU may already be represented by the adjoining

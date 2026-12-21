@@ -560,25 +560,31 @@ export function musicElevation(id,{c,paint,window,text,oval,shade,framed,leaves}
    pull(313)
  }else if(id==='fuit-lounge'){
    bg('#ede1c7')
-   stripe('#bd7757',0,24)
-   metal(14,86,67,171,'#977559')
-   gate(115,133,61,57,wood)
-   panel(180,111,43,145,'#7c5e46')
-   paint('#292727',237,25,275,232)
-   slab(237,91,67,164,'#443933','#9685727a',27,8,1)
-   paint('#8c3d39',420,88,83,168)
-   bay(306,94,113,163,slate);metal(311,96,103,133,'#a9a8a2')
-   for(const x of [291,337,383])metal(x,58,37,29,'#494341',4)
-   for(const x of [242,447]){
-     paint('#cccabb',x,35,49,53)
-     oval('#7b8079',x+21,60,16,19);gate(x+5,41,33,38)
+   // Querol 30 · 41hh/k. The white garage next door starts only
+   // after the red panel. The window between the two doors is glass block.
+   metal(54,73,118,184,'#977559')
+   paint('#766457',209,122,50,73)
+   for(let j=0;j<7;j++)for(let k=0;k<6;k++){
+     const x=210+7*j,y=123+k*12
+     paint('#393b38',x,y,6,11);paint('#d3c7b064',x+1,y+1,4,3)
    }
-   lit('FUIT',271,112,54,21,'#e7c68b')
-   type('LOUNGE',270,133,54,13,'#edcc92')
-   oval(brass,271,151,15,7)
-   type('pub',271,152,20,7,black)
-   plaque(28,432,102,14)
-   for(let j=0;j<4;j++)paint('#55483e',429,200+j*13,23+j*18,53)
+   bay(266,108,38,148,'#765339',3)
+   for(const x of [272,279,286,293,300])paint('#79533c',x,122,2,134)
+   paint('#292727',309,0,203,256)
+   slab(309,80,54,176,'#443933','#9685727a',19,7,1)
+   paint('#8c3d39',450,78,62,178)
+   bay(362,80,88,176,slate);metal(366,82,80,151,'#a9a8a2')
+   for(const x of [348,382,416])metal(x,38,29,25,'#494341',4)
+   for(const x of [311,459]){
+     paint('#cccabb',x,19,43,53)
+     oval('#7b8079',x+18,45,15,19);gate(x+5,25,32,38)
+   }
+   lit('FUIT',336,104,43,20,'#e7c68b')
+   type('LOUNGE',336,124,44,12,'#edcc92')
+   oval(brass,336,141,13,7)
+   type('pub',336,142,17,7,black)
+   plaque(28,462,92,12)
+   for(let j=0;j<4;j++)paint('#55483e',451,200+j*13,18+j*14,53)
  }else if(id==='casablanca'){
    bg('#f4f1de')
    stripe('#fffff2',19,14);stripe('#c5bca6',33,6)
@@ -756,10 +762,10 @@ export function musicTrim(store,at,depth,width){
    for(const x of [26,181,330])rim(x,82,144,172,'#dcdaca')
    break
  case 'fuit-lounge':
-   rim(306,94,113,161)
-   for(const x of [242,447]){
-     at('#e3daca',x+24,60,.225,48,53,.33)
-     for(let v=42;v<85;v+=5)at('#6f746a',x+21,v,.397,32,2,.025)
+   rim(362,80,88,175)
+   for(const x of [311,459]){
+     at('#e3daca',x+21,45,.225,43,53,.33)
+     for(let v=27;v<70;v+=8)at('#6f746a',x+20,v,.397,30,2,.025)
    }
    projecting(492,80,11,34,.5)
    break

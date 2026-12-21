@@ -352,3 +352,25 @@ test('Querol pares · dos óculos, tres balconeras y puertas contiguas con difer
  around([p.point(p.u,-1.333),p.point(p.u,.206)])
  assert.ok(!s.safe(p.point(p.u,.802),.127))
 })
+test('Querol 18 y 30 · los dos locales quedan bajo el mirador y el paso no tropieza en el vuelo',()=>{
+ for(const [id,index,name,back,edge]of [[19843,1,'asesoria-garcia-julve',19842,7],[19856,2,'fuit-lounge',19850,15]]){
+   const b=block(id),carrier=block(back),f=b.fronts[index],original=buildings[id].p
+   assert.equal(f.stores[0].id,name)
+   assert.ok(b.shelter&&b.elevations[index].bays)
+   assert.equal(carrier.levels,b.levels)
+   assert.ok(carrier.elevations[edge].continuation)
+   assert.ok(Math.abs(carrier.base+carrier.h-b.base-b.h)<.005)
+   // Compare along the normal. The skin of the bar extends past the
+   // jamb of the oriel and covers the wall up to the neighbouring garage.
+   const [x,z]=original[index],[u,v]=original[index+1]
+   for(const [a,c]of b.p.slice(index,index+2)){
+     const clearance=((x-a)*(v-z)-(z-c)*(u-x))/Math.hypot(u-x,v-z)
+     assert.ok(clearance>.953&&clearance<1.216,id+' '+clearance)
+   }
+   const {point,u:center}=portals(map).find(a=>a.id===id)
+   around([point(center,-1.546),point(center,-.495)])
+   assert.ok(!s.safe(point(center,.113),.144))
+ }
+ const p=portals(map).find(a=>a.id===19856&&a.kind==='puerta')
+ assert.deepEqual(p.point(p.u).map(v=>+v.toFixed(3)),[-869.712,62.145])
+})
