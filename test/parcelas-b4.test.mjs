@@ -583,3 +583,19 @@ test('Paseo · giro y tres puertas de malla, sin verja entre los dos eriales',()
  assert.ok(!s.safe([-665.87,147.98],.137))
  checkDoors([drive],{cars:true})
 })
+
+test('Paseo · entradas independientes desde las lamas de nogal hasta la verja vertical',()=>{
+ const fronts=[5696,5702,5703,5704,5705].map(plot=>rows.filter(r=>r.plot===plot&&r.entries?.length))
+ for(const group of fronts){
+   const entries=group.flatMap(r=>r.entries)
+   assert.equal(entries.length,2)
+   assert.ok(entries[0].w<1.2&&entries[1].w>3.18)
+   checkDoors(group,{cars:true})
+ }
+ assert.ok(row('paseo-nogal').entries[0].recess>.5)
+ assert.deepEqual(row('paseo-e-3').b,row('paseo-solar-centro').a)
+ assert.equal(row('paseo-f-2').entries.filter(e=>e.head).length,2)
+ assert.equal(row('paseo-antracita').top[1],'nervios')
+ assert.equal(row('paseo-g-1').source,'F5704')
+ assert.ok(!s.safe([-592.61,166.03],.148))
+})

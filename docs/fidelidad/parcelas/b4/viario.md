@@ -63,3 +63,15 @@ La vía 515062910 figura como peatonal en la base. En 42bl y 42bn hay una plataf
 | 5691 · 42bj | −658,634 / 141,583 | 11,633 | 1,040 | Malla en la curva. |
 | 5699 · 42bh | −646,027 / 145,230 | 11,099 | 1,040 | Portillo de solar. |
 | 5701 · 42bb | −620,569 / 154,464 | 10,202 | 1,040 | Portillo junto a las lamas de madera. |
+| 5696 · 42bq | −636,419 / 149,231 | 10,766 | 3,556 | Portón bajo marquesina. |
+| 5696 · 42bs | −630,473 / 151,417 | 10,557 | 1,116 | Peatonal con jambas blancas, retranqueo de 0,538. |
+| 5702 · 42bi | −607,391 / 157,537 | 9,714 | 3,348 | Chapa blanca ranurada. |
+| 5702 · 42bi | −604,890 / 157,848 | 9,618 | 1,088 | Hoja peatonal independiente. |
+| 5703 · 42br | −589,796 / 159,486 | 9,079 | 3,863 | Portón antracita al final de las lamas. |
+| 5703 · 42br | −586,959 / 159,579 | 8,979 | 1,052 | Puerta peatonal bajo el mismo dintel. |
+| 5704 · F5704 | −567,666 / 159,942 | 8,308 | 3,916 | Portón blanco junto al armario. |
+| 5704 · F5704 | −564,761 / 159,809 | 8,207 | 1,064 | Portillo contiguo. |
+| 5705 · F5705 | −546,779 / 158,886 | 7,597 | 3,808 | Chapa vertical. Posición estimada respecto de la banda pavimentada de la ortofoto. |
+| 5705 · F5705 | −542,698 / 158,540 | 7,462 | 1,116 | Puerta entre dos paños de lamas sobre zócalo blanco. |
+
+La franja del juego entre el pavimento y las hojas aún muestra terreno sin acabar. Comprobar especialmente el fondo de giro y la transición con la pasarela. Las hojas se comprueban desde el paseo con radio de peatón y de vehículo, sin forzar la circulación por una vía marcada como peatonal.
