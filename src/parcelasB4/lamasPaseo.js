@@ -1,7 +1,7 @@
 import {runs} from '../parcelasA/lindes.js'
 import {bed,leaf,post} from './huecos.js'
 
-const white='#fbfaf5',warm='#f6f1e7',steel='#626978',ink='#51545c',nut='#b08268'
+const white='#fbfaf5',warm='#f6f1e7',steel='#707788',ink='#5b5e66',nut='#b08268'
 const pad='#dfd8cc',zinc='#a69f95',ash='#76756f'
 const vent=(u,h)=>[[u,.478,.217,h,null,ash,-.018],[u,.476,.213,h+.004,'cuadricula',white,-.023]]
 const meter=(u,h)=>[[u,.538,.536,h,null,zinc,-.027],[u,.482,.48,h+.027,null,'#d7d4cb',-.033]]
@@ -46,7 +46,7 @@ export const lamasPaseo=[
    [9.581,{...screen(1.873,white,.202),
      reserve:[startE,[-609.3,157.3],[-613.7,180.3],[-593.4,181.3]],
      beds:[['#7fa250',[.267,.237],[9.425,.247],[8.195,17.245],[1.458,19.372]],
-       bed(pad,3.583,9.331,4.748,11.346)],fans:[[5.816,2.394,4.751,.741],[2.329,4.507,3.031,.528]]}],
+       bed(pad,3.583,9.331,4.748,11.346)],fans:[[4.296,2.284,3.669,.475],[2.194,3.722,2.731,.403]]}],
    [12.042,{wall:[1.893,.278,warm],panels:[...meter(1.078,.727),...meter(1.078,.167),...bell(2.139)]}],
    [13.135,{wall:[1.915,.267,warm],
      entries:[leaf(.544,1.088,1.872,white,'lamasBlancas',{back:'#aba497',recess:.268,pad:[5.052,pad]})]}],
@@ -60,8 +60,8 @@ export const lamasPaseo=[
    [1.357,{wall:[1.998,.311,white],panels:[...meter(.442,.581),...vent(.988,.288)]}],
    [15.158,{...screen(1.998,steel,.212),reserve:[startF,startE,[-593.4,181.3],[-571,182]],
      beds:[bed('#679848',-1.159,12.886,.216,19.974),bed(pad,5.236,8.791,4.897,14.831)],
-     trees:[[1.668,1.904,2.419,'copa',.697],[4.074,2.09,2.567,'copa',.797],
-       [6.199,2.154,2.363,'copa',.668],[10.913,2.14,2.448,'copa',.731]]}],
+     trees:[[1.668,1.904,2.812,'copa',.921],[4.074,2.09,3.041,'copa',.91],
+       [6.199,2.154,2.816,'copa',.988],[10.913,2.14,2.957,'copa',.951]]}],
    [0,{wall:[2.245,.294,ink],entries:[shutter(.71,1.052,ink,.178,6.327),
        shutter(3.548,3.863,ink,.193,10.871)],
      piers:[post(.086,.172,2.239,white)],

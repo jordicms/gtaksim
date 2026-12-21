@@ -1,3 +1,4 @@
+import {patiosPaseo} from './patiosPaseo.js'
 import {prismaPaseo} from './prismaPaseo.js'
 import {villaTramuntana} from './villaTramuntana.js'
 import {chaletsLamas} from './chaletsLamas.js'
@@ -55,5 +56,14 @@ export const alzadosB4=[
  ...chaletsPiedra,
  ...chaletsLamas,
  ...villaTramuntana,
- ...prismaPaseo
-].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec,...(spec.cantilever?{roofSoffit:true}:{})}])
+ ...prismaPaseo,
+ ...patiosPaseo
+].map(([id,i,key,source,spec])=>{
+ // A continuation is already closed by the adjoining BU, or is a
+ // completely open side of a porch. Don't draw a foundation across it.
+ const f={lightJoinery:true,...spec}
+ if(f.cantilever)f.roofSoffit=true
+ if(f.continuation)f.ground=[]
+ if(f.rest?.continuation)f.rest={...f.rest,ground:[]}
+ return [id,i,key,source,f]
+})

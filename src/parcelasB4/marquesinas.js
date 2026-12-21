@@ -10,12 +10,12 @@ function grid(ring,i){
  return (x,z)=>[a[0]+x*u+z*v,a[1]+x*v-z*u]
 }
 const corners=(xy,[l,r,a,b])=>[xy(l,a),xy(r,a),xy(r,b),xy(l,b)]
-export const frameFeet=(ring,i,{feet})=>{
+export const frameFeet=(ring,i,{feet,barriers=[]})=>{
  const xy=grid(ring,i)
- return feet.map(piece=>corners(xy,piece))
+ return feet.concat(barriers).map(piece=>corners(xy,piece))
 }
-export function frame({feet,plates=[],panes=[]}){
- return {rest:{continuation:true},enclosed:true,flatPatio:{feet,plates,panes}}
+export function frame({feet,plates=[],panes=[],barriers}){
+ return {rest:{continuation:true},enclosed:true,flatPatio:{feet,plates,panes,barriers}}
 }
 export const post=(x,z,w,top,c)=>[x-w/2,x+w/2,z-w/2,z+w/2,top,c]
 

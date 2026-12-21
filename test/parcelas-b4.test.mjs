@@ -620,3 +620,50 @@ test('Paseo · se accede bajo la placa blanca por el lado de la piedra',()=>{
  assert.ok(skyline(job).tops.position.length/9<75)
  assert.equal(details(job).length,0)
 })
+
+test('Paseo · un testero de peto en pendiente y un patio de doble altura en cada finca',()=>{
+ for(const [house,front,id,u,d] of [[20420,7,20421,.98,4.987],[20423,8,20425,.96,5.627],[20428,10,20429,1.14,5.64]]){
+   const b=block(house),g=block(id),profile=b.elevations[front].rake
+   assert.equal(b.base,g.base)
+   assert.equal(g.levels,1)
+   assert.equal(g.h,b.h)
+   assert.ok(g.shelter&&profile?.rise>1.2)
+   for(const render of [shell,skyline]){
+     const y=render({group:[b],seed:1}).tops.position
+     assert.ok(y.some((v,i)=>i%3===1&&v>b.base+b.h+1.2))
+   }
+   assert.ok(Object.values(g.elevations).every(f=>f.ground))
+   const a=g.p[1],v=g.p[0],len=Math.hypot(v[0]-a[0],v[1]-a[1])
+   const x=(v[0]-a[0])/len,z=(v[1]-a[1])/len
+   const point=(u,d)=>[a[0]+u*x+d*z,a[1]+u*z-d*x]
+   assert.ok(!s.safe(point(.71,.104),.082))
+   const [l,r,q,t]=g.elevations[0].flatPatio.feet[0]
+   assert.ok(!s.safe(point((l+r)/2,(q+t)/2),.052))
+   const path=[point(-2.01,2.159),point(u,2.159),point(u,d),point(-1.781,d)]
+   around(path)
+ }
+})
+
+test('Paseo · desde el reverso de cada portón hasta el fondo de la zona cubierta',()=>{
+ const passages=[
+   ['paseo-e-3',0,[[.274,1.628],[.669,4.524],[.938,8.981],[1.274,13.871]]],
+   ['paseo-f-2',1,[[0,1.566],[0,2.437],[.159,14.971]]],
+   ['paseo-g-1',1,[[.265,1.626],[.398,7.431],[.72,13.738]]]
+ ]
+ for(const [id,index,turns] of passages){
+   const r=row(id),e=r.entries[index],path=turns.map(([x,z])=>r.point(e.u+x,z))
+   assert.ok(Math.abs(turns[0][0])+1.126<e.w/2)
+   for(let j=1;j<path.length;j++)assert.ok(lineSafe(s,path[j-1],path[j],1.126),id+' / '+j)
+   around(path)
+ }
+})
+
+test('Paseo · se ve la hoja de vidrio al girar hacia el retranqueo',()=>{
+ for(const id of [20426,20431]){
+   const b=block(id),first=b.elevations[0],p=b.p
+   const len=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])
+   assert.ok(first.ground[0][1]>2&&first.patches[0][1]<len)
+   assert.ok(!b.elevations[1].continuation&&b.elevations[2].continuation)
+   assert.ok(b.elevations[3].continuation)
+ }
+})
