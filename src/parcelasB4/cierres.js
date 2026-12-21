@@ -1,3 +1,5 @@
+import {limitesEste,cortesEste} from './este/cierres.js'
+import {limitesOeste,cortesOeste} from './oeste/cierres.js'
 import {escalinata} from './escalinata.js'
 import {pistaJardin} from './pistaJardin.js'
 import {traseraTramuntana} from './traseraTramuntana.js'
@@ -28,12 +30,15 @@ export const limitesB4=[
  ...olivar,
  ...traseraTramuntana,
  ...pistaJardin,
- escalinata
+ escalinata,
+ ...limitesEste,
+ ...limitesOeste
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
 // Do not carry on to the adjacent CP or remove a complete OSM way by id.
 export const cortesB4=[
+ ...cortesEste,...cortesOeste,
  ['b',12901,0,'-790.1,115.7/-790.3,112.6',0,1,'41h'],
  ['b',12900,0,'-786.6,118.1/-790.1,115.7',0,1,'41h'],
  ['b',12899,0,'-783.2,120.4/-786.6,118.1',0,1,'41h'],

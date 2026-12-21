@@ -1,3 +1,5 @@
+import {alzadosEste} from './este/alzados.js'
+import {alzadosOeste} from './oeste/alzados.js'
 import {vestuarios} from './vestuarios.js'
 import {galeriaRomerets} from './galeriaRomerets.js'
 import {casaPista} from './casaPista.js'
@@ -67,7 +69,9 @@ export const alzadosB4=[
  ...amarilla,
  ...casaPista,
  ...galeriaRomerets,
- ...vestuarios
+ ...vestuarios,
+ ...alzadosEste,
+ ...alzadosOeste
 ].map(([id,i,key,source,spec])=>{
  // A continuation is already closed by the adjoining BU, or is a
  // completely open side of a porch. Don't draw a foundation across it.
