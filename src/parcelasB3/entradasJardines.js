@@ -22,7 +22,7 @@ export const entradasJardines=[
  {id:'oceania-caduco',plot:6223,a:b,b:c,source:'33r',reserve:12.761,...wires,
    piers:piers([11.901,13.728,18.232],white,1.684,.456),
    entries:[gate(12.841,1.241,1.509,steel,'simple',.192,{mid:[.183,.056,steel]}),
-     gate(15.996,3.949,1.543,steel,'simple',.188,{handle:false,mid:[.182,.044,steel],pad:[17.176,'#d9bfb1']})],
+     gate(15.996,3.949,1.543,steel,'simple',.188,{scribed:true,handle:false,mid:[.182,.044,steel],pad:[17.176,'#d9bfb1']})],
    fronds:[[20.438,2.768,5.581,.929]],
    trees:[[5.412,6.267,5.623,'copa',1.144],[10.082,3.759,4.729,'copa',.859],[20.33,9.163,4.666,'copa',1.013]],
    beds:[grass(.245,13.408,10.935),['#c78c71',[12.2,.356],[13.497,.355],[8.156,8.305],[6.654,8.155]],

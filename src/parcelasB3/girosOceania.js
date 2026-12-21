@@ -21,7 +21,7 @@ export const girosOceania=[
  {id:'oceania-madera',plot:6194,source:'33au',a:[-542.8,-343.5],b:upper,reserve:6.115,
    wall:[.278,.181,ochre],top:[1.21,'lamasBlancas',elm,1.737],noRim:true,
    piers:piers([.263,3.951,5.495,8.981],ash,1.643,.289),
-   entries:[gate(2.104,3.362,1.517,elm,'lamasBlancas',.15,{pad:[5.944,'#ccbaa5'],back:'#7c5642'}),
+   entries:[gate(2.104,3.362,1.517,elm,'lamasBlancas',.15,{scribed:true,pad:[5.944,'#ccbaa5'],back:'#7c5642'}),
      gate(4.713,1.197,1.54,ash,'lisa',.151,{pad:[5.727,'#cfbca3']})],
    ...screen([[9.088,17.114]],2.244,.571,.213,.228),
    beams:[[2.196,4.089,2.447,.214,3.291,4.865,pearl],[.297,.257,1.179,2.524,1.042,.257,pearl],[4.028,.257,1.179,2.524,1.042,.257,pearl]],
@@ -32,7 +32,7 @@ export const girosOceania=[
 
  {id:'oceania-borriana',plot:6196,source:'33aw',a:[-540.1,-297.4],b:lower,reserve:6.391,...hedge,
    piers:piers([.224,3.938,5.496],pearl,1.773,.431),
-   entries:[gate(2.04,3.164,1.693,white,'lisa',.179,{pad:[7.383,'#ddc9ae']}),
+   entries:[gate(2.04,3.164,1.693,white,'lisa',.179,{scribed:true,pad:[7.383,'#ddc9ae']}),
      gate(4.72,1.072,1.718,pearl,'lisa',.248,{pad:[7.011,'#e1ceba']})],
    ...screen([[5.638,14.516]],2.587,.681,.093,.259)},
  ...line([lower,[-524.4,-296.6],[-523.4,-297],[-522.1,-298],[-521.1,-299.4],[-520.7,-301.7],[-519.6,-316.5]],
@@ -45,7 +45,7 @@ export const girosOceania=[
    piers:piers([11.755,13.418,17.433],rock,2.026,.498,pearl),
    beams:[[14.589,6.226,2.141,.288,.339,.777,pearl]],
    entries:[gate(12.594,1.109,1.881,elm,'liston',.263,{pad:[7.658,'#d7c3a9']}),
-     gate(15.416,3.428,1.89,'#6b4739','liston',.267,{pad:[8.856,'#d9bfa9']})]},
+     gate(15.416,3.428,1.89,'#6b4739','liston',.267,{scribed:true,pad:[8.856,'#d9bfa9']})]},
 
  // Match the exact endpoints of the mesh on Asín and the wall on
  // Martí. A ends at the thick post beyond the bend on Oceania.

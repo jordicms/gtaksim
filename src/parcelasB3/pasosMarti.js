@@ -33,7 +33,7 @@ export const pasosMarti=[
    piers:[finial(.264),finial(7.107,.561),finial(11.401,.567),...[16.493,22.17,27.827,33.463,39.088].map(u=>finial(u)),
      [43.02,.715,2.573,sand,ivory],[44.87,.715,2.573,sand,ivory],finial(51.041),finial(57.417)],
    bands:[cover(0,6.99),cover(11.473,42.721),cover(45.172,57.675)],
-   entries:[gate(9.252,3.719,2.149,white,'lamasBlancas',.293,{sections:3,single:true,back:'#b4b1a4',pad:[20.743,'#d0c7b9']}),
+   entries:[gate(9.252,3.719,2.149,white,'lamasBlancas',.293,{scribed:true,sections:3,single:true,back:'#b4b1a4',pad:[20.743,'#d0c7b9']}),
      gate(43.945,1.131,2.135,'#71563d','liston',1.323,{cheeks:2.41,pad:[8.317,'#deceb1'],pull:[.644,'#e3ce9f']})],
    hippedGate:[43.945,2.994,2.68,1.567,.579],numbers:[[43.061,1.814,17,.122,'#f9eee2','#344467',-.026]],
    vines:[[40.103,42.866,2.393,'#8c994a',.429],[45.262,47.139,2.579,'#b7655f',.474]],

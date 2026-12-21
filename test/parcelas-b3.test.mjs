@@ -3,6 +3,8 @@ import {strict as assert} from 'node:assert'
 import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
+import {Surface} from '../src/art.js'
+import {boundary} from '../src/parcelasA/tapias.js'
 import {privateGround} from '../src/parcelasA/porches.js'
 import {lineFrame,keepLine} from '../src/parcelasA/parcelas.js'
 import {surveyedFaces,matches} from '../src/parcelasA/alzados.js'
@@ -54,6 +56,30 @@ test('B3 · firmas, geometría lejana, cercana y cierres con el mismo trazado qu
      assert.ok(!s.safe(p,.069),r.id+' franqueable en '+p)
    }
  }
+})
+test('B3 · en pendiente, ambos lados de la hoja llegan al pavimento y el dintel queda a nivel',()=>{
+ const batch={add(){},block(){}}
+ const tested=new Set()
+ for(const r of rows)for(const e of r.entries||[]){
+   if(!e.pad||!e.leaf)continue
+   const ends=[-1,1].map(side=>r.point(e.u+side*e.w/2,e.recess||0))
+   const grade=ends.map(p=>height(...p))
+   if(Math.abs(grade[1]-grade[0])<.046)continue
+   const stone=new Surface(),tiles=new Surface(),garden=new Surface()
+   boundary(r,{b:batch,trim:batch,forest:batch,foliage:batch,props:batch,height,stone,tiles,garden})
+   const top=ends.map(([x,z],k)=>{
+     const ys=[]
+     for(const {p} of [stone,tiles,garden])for(let i=0;i<p.length;i+=3)
+       if(Math.hypot(p[i]-x,p[i+2]-z)<1e-6)ys.push(p[i+1])
+     assert.ok(Math.min(...ys)<=grade[k]+.026,r.id+' pie '+k)
+     assert.ok(Math.max(...ys)>grade[k]+1,r.id+' cabeza '+k)
+     return Math.max(...ys)
+   })
+   assert.ok(Math.abs(top[0]-top[1])<1e-5,r.id)
+   tested.add(r.id)
+ }
+ for(const id of ['borriana-doble','borriana-caja','marti-17','tirant-sombra',
+     'oceania-madera','oceania-borriana','oceania-ultima','oceania-caduco'])assert.ok(tested.has(id),id)
 })
 test('B3 · los huecos de las terrazas superiores se sitúan en su planta',()=>{
  const seen=new Set()

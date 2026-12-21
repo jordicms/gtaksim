@@ -36,8 +36,8 @@ export const patio=[
  // House across the crossing. CP 6246 has a dark slatted bend,
  // distinct from the very fine, lighter enclosure opposite.
  {id:'tirant-sombra',plot:6246,source:'32aw',a:[-709.3,-259.8],b:[-732.6,-261.1],...shade,reserve:5.279,
-   entries:[gate(15.508,1.237,1.961,'#46474b','lisa',.148,{pull:[.367,'#cececb'],back:grey,pad:[5.842,'#d8cfc0']}),
-     gate(20.219,5.715,1.828,grey,'lamasBlancas',.116,{back:grey,pad:[6.327,'#d8cfc0'],single:true})],
+   entries:[gate(15.508,1.237,1.961,'#46474b','lisa',.148,{scribed:true,pull:[.367,'#cececb'],back:grey,pad:[5.842,'#d8cfc0']}),
+     gate(20.219,5.715,1.828,grey,'lamasBlancas',.116,{scribed:true,back:grey,pad:[6.327,'#d8cfc0'],single:true})],
    piers:[[23.215,.146,.847,cream],[14.749,.139,2.079,grey],[16.249,.137,2.079,grey]],
    trees:[[16.853,2.195,3.764,'copa',1.019]]},
  ...bend('tirant-canto',6246,'32ao',[[-704.6,-255.1],[-705.2,-257],[-706.4,-258.5],[-708.1,-259.5],[-709.3,-259.8]],shade),

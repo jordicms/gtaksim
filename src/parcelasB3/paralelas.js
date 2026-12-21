@@ -9,7 +9,7 @@ const pier=(x,w=.342,h=2.128)=>[x,w,h,white,cap]
 const foot=x=>gate(x,1.119,1.928,brown,'nervios',.647,
  {back:'#342e2a',canopy:[white,1.753,2.095,.862],pull:[.331,black],pad:[5.133,'#c4beb0']})
 const drive=x=>gate(x,3.664,1.875,grey,'lamasBlancas',.202,
- {back:black,single:true,drain:.372,pad:[9.435,'#c7c0b3']})
+ {scribed:true,back:black,single:true,drain:.372,pad:[9.435,'#c7c0b3']})
 const wire={wall:[.429,.165,'#d7c6ad','viejo'],top:[1.262,'tenis','#425448',1.734],noRim:true,stiles:[2.217,'#374f37']}
 const lath='#797574'
 export const paralelas=[
