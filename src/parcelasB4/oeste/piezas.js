@@ -32,3 +32,7 @@ export function aboveShop({loggias,finish,upper,rows,...f},low,length,level){
  return {...f,patches:[...(f.patches??[]),...(finish&&level-low>.06?[[.5,length-.008,low+.004,level-low,tone,finish]]:[])],
    bays:[[0,0,{tone,trim,plain,frame,loggias,finish,upper,rows}]]}
 }
+// Roofs over a rectangular footprint. The box is [depth, extra width to
+// the left, extra width to the right, length] behind the signed edge.
+export const fourPitch=([d,l,r,w],rise,tint,eave=.413)=>[d,rise,eave,l,r,undefined,Math.min(d,w+l+r)/2+eave,tint]
+export const twoPitch=([d,l,r],rise,tint,eave=.337,apex=d/2)=>[d,rise,apex,eave,tint,undefined,l,r]

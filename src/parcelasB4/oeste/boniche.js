@@ -4,9 +4,9 @@ import {house} from '../casas.js'
 // Residential blocks behind the long cypress hedge. The west faces are
 // photographed from the avenue; the garden and Cremallera faces repeat
 // the same opening sizes and are marked as estimates in the record.
-const beige='#dcc7a4',cream='#efe3cb',tile='#b8693f',white='#f3f1ea'
-const step=3.152,five=[4,4*step],six=[4,4*step+.931]
-const skin={tone:beige,trim:cream,plain:false,teja:true,eave:.413}
+export const beige='#dcc7a4',cream='#efe3cb',tile='#b8693f',white='#f3f1ea'
+export const step=3.152,five=[4,4*step],six=[4,4*step+.931]
+export const skin={tone:beige,trim:cream,plain:false,teja:true,eave:.413}
 const small=(t,j=0)=>pane(t,.913,j%2?'media':'persiana',.913,2.271,white)
 const wide=(t,j=0)=>pane(t,1.587,j%2?'media':'persiana',.913,2.271,white)
 const pipe=t=>[t,.087,white,null,0,4]
@@ -14,13 +14,13 @@ const line=w=>[1,2,3].map(n=>[.5,w,n*step-.071,.057,.031,cream])
 const porch=(t,w)=>({t,w,d:1.413,wall:.931,guard:1.094,kind:'barras',rail:'#8c6f54',lining:beige,inside:'#cdb691',soffit:.187,relative:true,
  slots:[[.31,w*.37,.063,2.231,'cerrada','#d8d2c4'],[.77,w*.21,.911,1.361,'media',white]]})
 const awning=(t,w)=>[1,2,3].map(n=>[t,w,n*step+2.779,.121,.271,tile])
-const pair=L=>({...skin,ground:[small(.317),small(.683,1)],upper:[small(.317),small(.683,1)],ledges:line(L),strips:[pipe(.043)]})
+export const pair=L=>({...skin,ground:[small(.317),small(.683,1)],upper:[small(.317),small(.683,1)],ledges:line(L),strips:[pipe(.043)]})
 const tower={...skin,plain:true,teja:false,cap:['ático',0,.413,beige],ground:[],upper:[],overlays:[1,2,3].map(n=>[.5,1.413,n*step+.173,step-.347,white,'celosia',.052]),
  patches:[1,2,3].map(n=>[.5,1.413,n*step+.173,step-.347,'#938877'])}
-const long=(L,from=.13)=>({...skin,ground:[small(from),wide(.5,1),small(1-from,1)],upper:[small(from),wide(.5,1),small(1-from,1)],ledges:line(L),strips:[pipe(.047)]})
-const terrace=(L,t=.24)=>({...skin,ground:[wide(.71)],upper:[wide(.71),small(.92,1)],loggias:[porch(t,Math.min(3.387,L*.42))],
+export const long=(L,from=.13)=>({...skin,ground:[small(from),wide(.5,1),small(1-from,1)],upper:[small(from),wide(.5,1),small(1-from,1)],ledges:line(L),strips:[pipe(.047)]})
+export const terrace=(L,t=.24)=>({...skin,ground:[wide(.71)],upper:[wide(.71),small(.92,1)],loggias:[porch(t,Math.min(3.387,L*.42))],
  ledges:[...line(L),...awning(t,Math.min(3.587,L*.44))]})
-const run=L=>({...skin,ground:[.09,.37,.63,.91].map(wide),upper:[small(.07),small(.413),small(.587,1),small(.93,1)],
+export const run=L=>({...skin,ground:[.09,.37,.63,.91].map(wide),upper:[small(.07),small(.413),small(.587,1),small(.93,1)],
  loggias:[porch(.24,3.387),porch(.76,3.387)],ledges:[...line(L),...awning(.24,3.587),...awning(.76,3.587)]})
 const garage={tone:beige,trim:cream,plain:false,teja:true,eave:.347,ground:[.19,.5,.81].map(t=>pane(t,1.187,'media',.911,2.187,white))}
 const shed=(L)=>({tone:beige,trim:cream,plain:false,teja:true,eave:.347,ground:L>3?[pane(.5,Math.min(1.613,L-1),'media',.911,2.187,white)]:[]})
