@@ -211,3 +211,14 @@ test('Peris 4 · tres paños de tribuna, dos óculos y azotea sobre el garaje de
  assert.ok(f.corona[0][2]>1.8)
  around([[-827.9,1.8],[-827.74,4.8],[-827.3,8.48],[-827.16,12.451],[-826.743,13.8]])
 })
+test('Sunna · continúa la celosía original de A con el paso de servicio junto al garaje',()=>{
+ const b=block(19600),q=block(19603),f=b.elevations[6]
+ assert.equal(f.source,'3bv')
+ assert.equal(q.elevations[5].source,'3bs')
+ assert.equal(f.rails[0][3],'trama')
+ assert.deepEqual(b.p[7],block(19598).p[2])
+ assert.equal([...f.ground,...q.elevations[5].ground].filter(p=>p[3]>.06&&p[4]<.7&&p[6]==='barras').length,5)
+ const p=portals(map).find(a=>a.id===19600)
+ around([p.point(p.u,-1.7),p.point(p.u,.511)])
+ assert.ok(!s.safe(p.point(p.u,1.19),.19))
+})

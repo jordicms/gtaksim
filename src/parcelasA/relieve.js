@@ -234,7 +234,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.pierced)perforations(paint,a,f.pierced,far)
  if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
- if(f.dado){
+ if(f.dado&&!f.recesses){
    const [c,y,name]=f.dado
    repeat(c,0,-.59,.029,length,y+.59,name,2.7)
    if(!far)panel(trim,0,y,.031,length,.052)

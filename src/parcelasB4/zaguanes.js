@@ -24,7 +24,17 @@ export function recessedRing({ring,faces}){
 
 export function entryWall(paint,a,f,low,top,opening,far){
  const {panel,quad,repeat}=paint,{point,at}=a,{tone,trim=tone}=f
- const span=(l,r,b,k)=>{if(r-l>.001&&k>b)repeat(tone,(l+r)/2,b,0,r-l,k-b,f.wallFinish,2.822,2)}
+ // Cut the plinth at the jambs too. A single overlaid stone strip would
+ // cover a perfectly accessible, recessed entrance at street level.
+ const span=(l,r,b,k)=>{
+   if(r-l<=.001||k<=b)return
+   if(f.dado&&b<f.dado[1]){
+     const [tint,h,name]=f.dado,end=Math.min(k,h),depth=end-b
+     repeat(far&&f.farPlinth||tint,(l+r)/2,b,0,r-l,depth,name,2.56,Math.max(1,Math.round(depth/1.29)))
+     b=end
+   }
+   if(k>b)repeat(tone,(l+r)/2,b,0,r-l,k-b,f.wallFinish,2.822,2)
+ }
  let left=at(0)
  for(const {i,d,c=trim}of vestibules(f)){
    const slot=f.ground[i]

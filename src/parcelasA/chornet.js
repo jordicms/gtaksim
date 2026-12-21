@@ -17,6 +17,8 @@ const suites={tone:'#fcf8f2',trim:white,dado:cladding,plain:true}
 const vents=(t,w=.707)=>[t,w,'liston',.353,.934,'#654f4a']
 const room=t=>[t,1.355,'vidrio',.861,2.247]
 const grille='#3d424f'
+// 41fd. Five low vents continue under the Sunna ceramic rainscreen.
+const cellar=(t,w)=>[t,w,'carbon',.141,.487,'#a49179','barras']
 export const chornet=[
  [20519,0,'-900,-22.5/-904,-22.8/3','3by',{...grey,ground:[[.472,1.421,'nogal',.478,2.57,white,iron]],upper:[[.47,1.126,'nogal',.336,2.432]],
    rails:[[.47,1.223,.116,'barras',iron]],brow:sand,sign:[.483,6.005,.34,.353,'rejilla']}],
@@ -93,8 +95,12 @@ export const chornet=[
    ledges:[[.283,1.957,3.185,.173,.389,white]]}],
  [19603,4,'-841.4,-7.4/-829.8,-6.4/4','3cb',{...suites,ground:[[.413,1.161,'vidrio',.754,2.225],[.645,1.102,'vidrio',.712,2.244],[.928,1.057,'vidrio',.804,2.288]],
    upper:[.133,.383,.548,.801].map(room),sign:[.175,1.255,2.738,1.164,'sunna'],ledges:[[.46,10.605,3.128,.175,.479,white]]}],
- [19603,5,'-829.8,-6.4/-829.4,-0.6/4','3bs',{...suites,datum:19.224,ground:[[.46,1.239,'vidrio',.871,2.248],[.854,.694,'vidrio',1.54,2.316]],
+ [19603,5,'-829.8,-6.4/-829.4,-0.6/4','3bs',{...suites,datum:19.224,lightJoinery:true,
+   ground:[cellar(.086,.924),cellar(.24,.383),cellar(.558,1.169),cellar(.84,1.159),
+     [.299,.68,'vidrio',2.026,2.794],[.645,1.22,'vidrio',1.447,2.788]],
    upper:[[.421,1.422,'vidrio'],[.797,.922,'vidrio']],rails:[[.5,5.743,.984,'trama',grille]],dividers:[[.943,.968,1.782,iron]]}],
- [19600,6,'-829.4,-0.6/-829.1,3.5/5','3bv',{...suites,datum:19.222,ground:[[.52,1.242,'vidrio',.876,2.243]],upper:[[.615,1.391,'vidrio']],
+ [19600,6,'-829.4,-0.6/-829.1,3.5/5','3bv',{...suites,datum:19.222,lightJoinery:true,farPlinth:'#655b56',
+   ground:[[.229,1.037,'carbon',.06,2.775,'#383532'],cellar(.588,1.178),[.588,1.243,'vidrio',1.491,2.81]],
+   recesses:[[0,.913,'#514842']],upper:[[.615,1.391,'vidrio']],
    rows:[null,null,null,[]],rails:[[.506,4.044,.984,'trama',grille,1,3],[.506,4.066,1.028,'peto',white,4,4]]}]
 ]
