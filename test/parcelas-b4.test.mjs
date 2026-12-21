@@ -450,3 +450,20 @@ test('Las Olas · los dos vuelos arrancan sobre el bajo y las persianas y puerta
  around([e.point(e.u,-1.333),e.point(e.u,e.depth-.419)])
  assert.ok(!s.safe(e.point(e.u,e.depth+.094),.119))
 })
+test('Querol con Colón · seis miradores suspendidos y acceso entre los dos del lado sur',()=>{
+ const b=block(18911),all=portals(map).filter(a=>a.id===18911)
+ for(const id of [18923,18924,18925,18926,18927,18928]){
+   const q=block(id)
+   assert.ok(q.overhang&&q.levels===2&&!q.fronts,id)
+   assert.ok(Math.abs((q.base+q.h)-(b.base+b.h))<.021,id)
+ }
+ assert.equal(b.fronts[6].stores[0].id,'itinerantur-estatut')
+ const e=all.find(p=>p.index===25)
+ around([e.point(e.u,-1.112),e.point(e.u,e.depth-.45)])
+ assert.ok(!s.safe(e.point(e.u,e.depth+.091),.115))
+ for(const n of [22,26]){
+   const p=all.find(p=>p.index===n)
+   assert.ok(p.w>2&&s.safe(p.point(p.u,.07),.098))
+   assert.ok(!s.safe(p.point(p.u,p.depth+.07),.098))
+ }
+})
