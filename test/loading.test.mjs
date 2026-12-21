@@ -13,6 +13,8 @@ test('La portada y su indicador aparecen en el HTML antes del mapa y de las cole
    assert.ok(pos>0&&pos<html.indexOf('id="gameUI"'),name)
    assert.ok(html.indexOf('role="status"')<html.indexOf('<script>'),name)
    assert.ok(html.includes(url('miniportada.webp')),name)
+   assert.ok(html.includes(url('miniportada-vertical.webp')),name)
+   assert.ok(html.includes('media="(orientation: portrait)" srcset="'+(name.startsWith('web')?'./portada-vertical.webp':url('portada-vertical.webp'))+'"'),name)
    assert.ok(html.includes(name.startsWith('web')?'src="./'+cover+'"':url(cover)),name)
    assert.equal(html.includes('<!--LOADING-->'),false)
    assert.ok(html.includes('brisaLoading.done()'))
@@ -20,7 +22,7 @@ test('La portada y su indicador aparecen en el HTML antes del mapa y de las cole
 })
 test('Las fotos son opcionales en la web y viajan dentro del juego autónomo',()=>{
  const web=file('web/index.html'),local=file('Brisa.html')
- assert.equal(new Set(artwork).size,scenes.length+1)
+ assert.equal(new Set(artwork).size,scenes.length+2)
  assert.ok(scenes.length>=4)
  for(const name of artwork){
    const image=read('web/'+name)

@@ -232,11 +232,11 @@ El álbum contiene la última toma de cada lugar. El juego no solicita acceso a 
 
 ### Portada y esperas
 
-Al abrir el juego aparece la portada **Brisa · Benicàssim** facilitada para el proyecto. Se ve completa en vertical y en horizontal. El indicador acompaña a la preparación del mapa y de las luces. La portada desaparece al dibujar el primer fotograma. Por el camino se preparan los sectores sin interrumpir la partida.
+Al abrir el juego aparece una de las dos ilustraciones facilitadas para el proyecto. En vertical se ve el cartel de viñetas y en horizontal la panorámica del litoral. Al girar el dispositivo cambia la ilustración y el título se mantiene completo. El indicador acompaña a la preparación del mapa y de las luces. La portada desaparece al dibujar el primer fotograma. Por el camino se preparan los sectores sin interrumpir la partida.
 
 Si el arranque supera los seis segundos aparece una fotografía del juego junto a la portada. Las siguientes muestran el Torreón, Villa El Barco, la galería del 152, el Trinimar y Red Burger Company. Se puede pausar la secuencia. Con el ajuste del sistema de reducir movimiento se conserva una sola imagen fija. Las vistas de **Litoral.html** y **Paseo.html** también abren con la ilustración.
 
-La web incluye una copia ligera en el HTML y solicita las fotografías adicionales una a una. **Brisa.html** incluye tanto la portada como las seis capturas. Con el servidor local activo, `npm run carga` prueba en Chrome la espera larga, el primer fotograma, las orientaciones táctiles, el funcionamiento sin red, la pérdida de imágenes y el reintento tras un error.
+La web incluye miniaturas de ambas portadas en el HTML. Descarga la ilustración grande que corresponde a la orientación actual y solicita las fotografías adicionales una a una. **Brisa.html** incluye ambas portadas y las seis capturas. Con el servidor local activo, `npm run carga` prueba en Chrome la espera larga, el primer fotograma, las orientaciones táctiles, el funcionamiento sin red, la pérdida de imágenes y el reintento tras un error.
 
 ### Instalar y jugar sin conexión
 

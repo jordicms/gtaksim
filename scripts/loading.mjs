@@ -10,7 +10,7 @@ export const scenes=[
  ['carga-trinimar.webp','Hotel Trinimar','Heliòpolis'],
  ['carga-centro.webp','Red Burger Company','Carrer dels Dolors']
 ]
-export const artwork=['portada.webp',...scenes.map(([name])=>name)]
+export const artwork=['portada.webp','portada-vertical.webp',...scenes.map(([name])=>name)]
 export async function loading(){
  await mkdir('web',{recursive:true})
  const data=async name=>'data:image/webp;base64,'+(await readFile('assets/'+name)).toString('base64')
@@ -20,13 +20,17 @@ export async function loading(){
    images.set(name,await data(name))
  }
  const css=await readFile('src/loading.css','utf8')
- const layout=(await readFile('src/loading.html','utf8')).replace('/*THUMB*/',await data('miniportada.webp'))
+ const layout=(await readFile('src/loading.html','utf8'))
+   .replace('/*THUMB*/',await data('miniportada.webp'))
+   .replace('/*THUMB_VERTICAL*/',await data('miniportada-vertical.webp'))
  const screen=async(offline,collection=false)=>{
    const path=name=>offline?images.get(name):'./'+name
    const cards=collection?[]:scenes.map(([name,...caption])=>[path(name),...caption])
    const code=await build({entryPoints:['src/loading.js'],bundle:true,write:false,globalName:'brisaLoading',
      target:'es2022',minify:true,define:{BRISA_SLIDES:JSON.stringify(cards)}})
-   const markup=layout.replace('/*COVER*/',path('portada.webp')).replace('/*INTRO*/',()=>code.outputFiles[0].text)
+   const markup=layout.replace('/*COVER*/',path('portada.webp'))
+     .replace('/*COVER_VERTICAL*/',path('portada-vertical.webp'))
+     .replace('/*INTRO*/',()=>code.outputFiles[0].text)
    return collection?markup.replace('Preparando Benicàssim…','Abriendo la colección…'):markup
  }
  return {css,online:await screen(false),offline:await screen(true),collection:await screen(true,true)}
