@@ -1,0 +1,23 @@
+{
+  "A": {
+    "-6,-2": "revisada",
+    "-6,-1": "revisada",
+    "-5,-1": "revisada",
+    "-4,-1": "revisada",
+    "-3,-1": "revisada",
+    "-2,-1": "revisada",
+    "-1,-1": "revisada",
+    "-1,0": "revisada",
+    "0,0": "revisada"
+  },
+  "B3": {
+    "-5,-2": "revisada",
+    "-4,-2": "revisada",
+    "-3,-2": "revisada",
+    "-2,-2": "revisada"
+  },
+  "B4": {
+    "-5,0": "sin comparador",
+    "-4,0": "sin comparador"
+  }
+}

@@ -1,6 +1,8 @@
 # Mapa del alcance de la fase de fidelidad por casillas de 180 m.
 # Desde la raíz: python3 scripts/fidelidad/alcance.py <sectores.json> [salida.png]
 # Las revisiones C5 en adelante se registran en docs/fidelidad/viario/avance.json.
+# El color es el viario. La casa es la arquitectura, que avanza aparte y se
+# registra en docs/fidelidad/parcelas/avance.json. Un estudio no suma casillas.
 import sys,json,math
 from PIL import Image,ImageDraw,ImageFont
 sect=json.load(open(sys.argv[1]))['sectores']
@@ -42,6 +44,16 @@ for nombre,datos in lotes.items():
         assert seleccion[celda]==nombre[0] and estado in ('sección','parcial','sin calzada'),celda
         registro[celda]=nombre
 
+fincas={}
+for nombre,datos in json.load(open('docs/fidelidad/parcelas/avance.json')).items():
+    for celda,estado in datos.items():
+        assert celda in seleccion and celda not in fincas and estado in ('revisada','sin comparador'),celda
+        fincas[celda]=estado
+# Propuestos y medidos, sin cambios en el juego.
+ESTUDIO={'D2':{'-6,4','-7,5','-6,5','-5,5','-4,5','-3,5','-2,5','-1,5'}}
+estudio={c:n for n,celdas in ESTUDIO.items() for c in celdas if c not in registro}
+assert set(estudio)<=set(seleccion)
+
 def grupo(s):
     if s['id'] in registro:return {'sección':'nueva','parcial':'parcial','sin calzada':'costa'}[lotes[registro[s['id']]][s['id']]]
     if s['lote']=='A':return 'A'
@@ -53,7 +65,7 @@ def grupo(s):
     if s['id'] in C1:return 'C1p' if s['id'] in C1P else 'C1n' if s['id'] in C1N else 'C1'
     return s['lote']
 ESTADO={ # clave: (relleno, borde, texto de leyenda)
- 'A':('#22b573','#7df0b8','Lote A · viario y parcelas'),
+ 'A':('#22b573','#7df0b8','Lote A · viario'),
  'B1':('#2f8fe6','#9cd0ff','B1 · viario, dos pasadas'),
  'B2':('#7b61ff','#c9bcff','B2 · viario con sección medida'),
  'B2p':('#5a4a9e','#a99be0','B2 · viario revisado, parcial'),
@@ -72,6 +84,11 @@ ESTADO={ # clave: (relleno, borde, texto de leyenda)
  'D':('#3a2f1c','#c79a55','Lote D · pendiente'),
  'E':('#303033','#77777c','Lote E · pendiente')}
 S=2;W,H=1440*S,1220*S
+def casa(g,x,y,llena):
+    # Icono de 14 × 14 con el origen arriba a la izquierda.
+    q=[(x+a*S,y+b*S) for a,b in ((7,0),(14,6),(12,6),(12,14),(2,14),(2,6),(0,6))]
+    g.polygon(q,fill='#ffffff' if llena else '#161617')
+    g.line(q+[q[0],q[1]],fill='#161617' if llena else '#ffffff',width=S if llena else S*3//2)
 b=math.radians(49);c,s_=math.cos(b),math.sin(b)
 en=lambda x,z:(x*c-z*s_,-x*s_-z*c)
 pts=[en(180*(s['x']+i),180*(s['z']+j)) for s in sect for i in (0,1) for j in (0,1)]
@@ -107,6 +124,10 @@ for s in sect:
     if s['id'] in registro:
         px,py=P(x+90,z+90)
         g.text((px,py),registro[s['id']],font=fuente(10,True),anchor='mm',fill='#ffffff')
+    elif s['id'] in estudio:
+        g.text(P(x+90,z+90),estudio[s['id']],font=fuente(10,True),anchor='mm',fill=bd)
+    if s['id'] in fincas:
+        px,py=P(x+90,z+90);casa(g,px-7*S,py+4*S,fincas[s['id']]=='revisada')
 # Límites de los lotes hechos, en blanco, para leer el empalme.
 mask=Image.new('L',(W,H),0);ImageDraw.Draw(mask).rounded_rectangle(mapa,24*S,fill=255)
 im.paste(capa,(0,0),Image.composite(capa.split()[3],Image.new('L',(W,H),0),mask))
@@ -121,7 +142,7 @@ def rotulo(txt,x,z,dx=14,dy=-10):
     d.ellipse([px-3*S,py-3*S,px+3*S,py+3*S],fill='#ffffff')
     d.rounded_rectangle(bx,6*S,fill='#111112ee');d.text((bx[0]+8*S,bx[1]+4*S),txt,font=f,fill='#f2f2f2')
 for txt,x,z,dx,dy in (('Torre de Sant Vicent',0,8,40,30),('Estació',-1500,-60,-150,-95),('Casco · Sant Tomàs',-990,-300,90,-120),
-   ('Ausiàs March',-1190,60,-240,40),('Plaça de les Corts Valencianes',-955,348,-330,70)):
+   ('Ausiàs March',-1190,60,-240,40),('Plaça de les Corts Valencianes',-955,348,-530,70)):
     rotulo(txt,x,z,dx,dy)
 # Norte y escala.
 nx,ny=mapa[2]-46*S,mapa[1]+34*S
@@ -132,7 +153,7 @@ d.text((sx+k*250-22*S,sy-34*S),'500 m',font=fuente(15),fill='#f2f2f2');d.line([s
 # Cabecera.
 hechas=sum(cuenta.get(q,0) for q in HECHAS)
 d.text((40*S,34*S),'Brisa · Fidelidad de las 167 casillas',font=fuente(30,True),fill='#f5f5f5')
-d.text((40*S,78*S),f'{hechas} de {len(sect)} casillas con viario revisado · {len(sect)-hechas} pendientes · El código identifica el sublote de la ficha',font=fuente(18),fill='#b9b9be')
+d.text((40*S,78*S),f'Viario: {hechas} de {len(sect)} casillas revisadas · Arquitectura: {len(fincas)} de {len(sect)} · El código identifica el sublote de la ficha',font=fuente(18),fill='#b9b9be')
 # Leyenda.
 x,y=40*S,H-239*S
 for q in ESTADO:
@@ -142,6 +163,18 @@ for q in ESTADO:
     d.rounded_rectangle([x,y,x+20*S,y+20*S],4*S,fill=f,outline=bd,width=S)
     d.text((x+30*S,y-1*S),str(n),font=fuente(18,True),fill='#f2f2f2');tx=x+30*S+d.textlength(str(n)+' ',font=fuente(18,True))
     d.text((tx,y-1*S),t,font=fuente(18),fill='#d6d6da');x=tx+d.textlength(t,font=fuente(18))+34*S
+
+x=40*S;y+=29*S
+def entrada(marca,ancho,t):
+    global x
+    marca(x)
+    d.text((x+ancho,y-1*S),t,font=fuente(18),fill='#d6d6da')
+    x+=ancho+d.textlength(t,font=fuente(18))+34*S
+for estado,t in (('revisada','arquitectura revisada'),('sin comparador','arquitectura jugable, falta el comparador')):
+    n=sum(v==estado for v in fincas.values())
+    if n:entrada(lambda x:casa(d,x+3*S,y+3*S,estado=='revisada'),30*S,f'{n} · {t}')
+for n in sorted(set(estudio.values())):
+    entrada(lambda x:d.text((x,y-1*S),n,font=fuente(18,True),fill=ESTADO['D'][1]),32*S,'estudio de viario, sin aplicar')
 
 # Evolución.
 y=H-70*S;x=40*S
