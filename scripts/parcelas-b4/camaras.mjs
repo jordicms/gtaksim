@@ -56,6 +56,8 @@ const inspect=profile?`
    original=renderer.renderBufferDirect
    renderer.renderBufferDirect=function(camera,scene,g,m,o,group){
      const before=this.info.render.triangles
+     // Three resets its counters between a shadow update and the view.
+     if(before===0)draws.length=0
      const result=original.call(this,camera,scene,g,m,o,group)
      const name=o.name||o.parent?.name||g.name||m.name||(o.isInstancedMesh?'instancias '+(g.index?.count??g.attributes.position.count)/3:m.type)
      draws.push([name,this.info.render.triangles-before])
