@@ -61,6 +61,16 @@ export function montemolino(plan){
    const coche=u.project(...car.p)
    return coche.offset>0&&acera.offset-Math.max(car.offset,coche.offset)>margen
  }
+ const resguardo=7.34
+ // El giro desde el norte necesita la boca entera. Un coche a la
+ // espera no cabe entre la cebra y la horquilla. Reservar la Y antes
+ // de franquear el paso y medir hasta el mismo punto que al ceder.
+ u.queue=(car,node,state)=>{
+   if(car.from!==car.e.from||node.p[0]!==-1612.1||node.p[1]!==596.7)return
+   const distance=u.length-u.project(...car.p).s+m.s-resguardo
+   const blocked=state?.crossers?.some(w=>w.mark===m&&w.crossing&&Number.isFinite(m.approach(car,[w.p])))
+   return {distance,blocked}
+ }
  // El sentido de las franjas oblicuas no es la tangente de la
  // calzada. Se frena por la distancia recorrida en cada brazo, sin
  // medir en línea recta a través del talud o de la esquina de la finca.
@@ -78,6 +88,6 @@ export function montemolino(plan){
    })
    // El morro del que sube desde el sur queda antes de la
    // prolongación del vado oriental, no delante del desembarco.
-   return cruza?Math.max(0,distancia-(dir>0?7.34:6.42)):Infinity
+   return cruza?Math.max(0,distancia-(dir>0?resguardo:6.42)):Infinity
  }
 }

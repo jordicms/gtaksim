@@ -8,6 +8,7 @@ import {dist,move,yaw} from '../../src/geo.js'
 import {survey} from '../../src/survey.js'
 import {linkAirport} from '../../src/airfield.js'
 import {simulation} from '../../src/sim.js'
+import {jump} from '../../src/trips.js'
 import {runningLane} from '../../src/viario/traffic.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -107,3 +108,31 @@ for(const dt of [.05,1/60])for(const inv of [false,true])for(const dir of [-1,1]
 }
 console.log(cruces,'cruces completados, distancia mínima al centro del coche',separacion.toFixed(2),'m, máxima espera',retencion.toFixed(2),'s')
 assert.ok(separacion>1.38&&retencion<9)
+
+// Los dos primeros puestos del guion, con el tráfico de partida.
+// Mantener el segundo veinte segundos más. Una cola observada al
+// final de sus 95 s siguió atascada después de terminar la muestra.
+const calle=simulation(map)
+const {visitas}=JSON.parse(readFileSync('scripts/viario-d1/recorridos.json','utf8'))
+const boca=[-1612.1,596.7]
+for(const [i,[id,n,d]] of visitas.slice(0,2).entries()){
+ const tramo=d1.runs.get(id),pos=tramo.at(tramo.chain(n),d)
+ calle.resetTrafficClock()
+ jump(calle,{point:[-272,938],walk:pos,look:1,time:943})
+ const entran=new Set(),salen=new Set()
+ let max=0,anterior=0
+ for(let j=0;j<(i?2300:1900);j++){
+   calle.tick(.05,{})
+   const cerca=calle.traffic.filter(v=>v.e&&dist(v.p,boca)<18)
+   for(const [k,v] of cerca.entries()){
+     max=Math.max(max,v.held||0)
+     if(dist(v.p,boca)<3)entran.add(v)
+     if(entran.has(v)&&dist(v.p,boca)>9)salen.add(v)
+     for(let l=k+1;l<cerca.length;l++)
+       assert.ok(!overlap(v.p,v.a,cerca[l],body(v)),'Solape en la Y de Montemolino, puesto '+(i+1))
+   }
+   if(j===1899)anterior=max
+ }
+ console.log('Horquilla, puesto',i+1,'a los 95 s',anterior.toFixed(2),'s de espera máxima, al terminar',max.toFixed(2),'s y',salen.size,'salidas')
+ assert.ok(max<10&&salen.size>=2,'Cola o falta de circulación en el puesto '+(i+1))
+}

@@ -63,8 +63,12 @@ export function priorities(group,now,state){
    const next=nextIntersection(v)
    if(!next){v.claim=null;continue}
    const {node,d}=next
+   // Una cebra antes del nudo puede adelantar la espera varios
+   // segmentos. Mientras esté ocupada, dejar libre el cruce.
+   const queue=v.e?.r.via?.queue?.(v,node,state)
+   if(queue?.blocked){v.stopAt=Math.max(0,queue.distance);v.claim=null;continue}
    const c=v.claim=v.claim?.node===node?v.claim:{node,since:now,granted:false}
-   c.distance=d;c.approach=next.approach
+   c.distance=d;c.approach=next.approach;c.queue=queue?.distance
    c.player=approachesPlayer(v,node,d,state)
    if(c.player)c.granted=false
    if(c.granted&&now-c.grantedAt>7&&v.v<.33){
@@ -80,7 +84,9 @@ export function priorities(group,now,state){
      let first,score=Infinity
      for(const v of cars){
        const c=v.claim
-       if(c.player||c.distance>12.5||c.defer>now)continue
+       if(c.player||c.defer>now)continue
+       // Una espera adelantada debe poder solicitar turno desde su línea.
+       if(c.distance>12.5&&(c.queue??Infinity)>.6)continue
        // The next car in a queue may have more speed or a longer wait.
        // Give the crossing to the head of its lane, even after a timeout.
        if(cars.some(u=>u.claim.node===c.node&&u.claim.approach===c.approach&&u.claim.distance<c.distance))continue
@@ -98,7 +104,7 @@ export function priorities(group,now,state){
    for(const v of cars)if(!v.claim.granted){
      const via=v.e?.r.via
      const hold=via?.hold&&v.from===v.e.from&&v.to===v.claim.node?via.hold:6.5
-     v.stopAt=Math.max(0,v.claim.distance-hold)
+     v.stopAt=Math.max(0,v.claim.queue??v.claim.distance-hold)
    }
  }
  turningCircle(group,state)

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {dist,move,segment,buildingIndex,yaw} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {initialize} from '../src/rapier.js'
-import {contacts} from '../src/contact.js'
+import {body,contacts,overlap} from '../src/contact.js'
 import {following,sweptClear,priorities} from '../src/traffic.js'
 import {simulation} from '../src/sim.js'
 import {nacional,ferrocarril,cotaN,cotaCV} from '../src/viario/d1/rasante.js'
@@ -834,6 +834,61 @@ test('D1 · los dos sentidos de Montemolino ceden en la curva y mantienen fuera 
      assert.ok(!m.misses({...v,recover:1},este,1.55))
    }
  }
+})
+
+test('D1 · los dos sentidos liberan la Y de Montemolino y la espera queda antes de la cebra',()=>{
+ const s=simulation(map),sur=run(1150499669),norte=run(33181252),cebra=norte.marks[0]
+ s.free();s.goldRun=true;s.foot=[-1523.84,544.87];s.car=[-272,938];s.net.nearby=()=>[]
+ s.crossers=[]
+ // Estado 79,05 s después de situarse en el segundo puesto del guion.
+ // La furgoneta se quedaba a 78 cm de su giro, frente al compacto.
+ function coche(r,inverso,p,a,v,pace,seed){
+   const e=s.net.edges.find(t=>t.r.id===r.id&&t.from.p[0]===-1620)
+   const [from,to]=inverso?[e.to,e.from]:[e.from,e.to]
+   return {e,from,to,offset:runningLane(e,from,seed)??e.r.w*.235,p,a,v,pace,seed}
+ }
+ let esperan=0
+ for(const dt of [.05,1/60])for(const primero of [true,false])for(const pronto of [false,true]){
+   s.resetTrafficClock();s.people=[]
+   const x=coche(sur,false,[-1616.998,618.028],1.18347,11.042,11.043,.09433)
+   const y=coche(norte,true,[-1623.807,581.608],2.3758,2.964,11.567,.95484)
+   if(pronto){x.v=x.pace=8.04;y.v=11.2;y.pace=13}
+   s.traffic=primero?[x,y]:[y,x]
+   const nudo=[-1612.1,596.7]
+   const libres=()=>x.p[1]<590&&dist(x.p,nudo)>11&&dist(y.p,nudo)>11&&(y.p[0]>-1608||y.p[1]>606)
+   let espera=false
+   for(let i=0;i<10/dt;i++){
+     s.tick(dt,{})
+     assert.ok(!overlap(x.p,x.a,y,body(x)))
+     assert.ok((x.held||0)<4&&(y.held||0)<4,'Bloqueo en '+x.p+' y '+y.p)
+     if(x.held>.12&&x.from===x.e.from&&(x.e.r.via===sur||x.e.r.via===norte)){
+       assert.equal(x.e.r.id,sur.id,'Cola dentro de la bifurcación')
+       assert.ok(sur.length-sur.project(...x.p).s+cebra.s>7.1,'Cebra ocupada '+x.p)
+       espera=true
+     }
+     if(libres())break
+   }
+   if(espera)esperan++
+   assert.ok(libres())
+ }
+ assert.ok(esperan>=4,'Falta la espera antes de la cebra')
+})
+
+test('D1 · el coche que cede en la escalera deja disponible el cruce hasta que sale el peatón',()=>{
+ const r=run(1150499669),m=run(33181252).marks[0]
+ const e=game.net.edges.find(t=>t.r.via===r&&t.to.p[1]===609.23)
+ const coche={e,from:e.from,to:e.to,p:[-1609.4768,611.4727],a:.052,v:0}
+ const w={mark:m,p:m.p,crossing:true}
+ const estado={foot:[-1615.79,595.71],crossers:[w]}
+ priorities([coche],0,estado)
+ assert.ok(coche.stopAt<.001&&!coche.claim)
+ // Una cesión larga no consume el turno de la Y ni genera la
+ // penalización por bloquearla durante siete segundos.
+ priorities([coche],7.4,estado)
+ assert.ok(coche.stopAt<.001&&!coche.claim)
+ w.p=move(m.p,m.a,0,m.far);w.crossing=false
+ priorities([coche],7.45,estado)
+ assert.ok(coche.claim?.granted&&coche.stopAt===Infinity)
 })
 
 test('D1 · subir y bajar la escalera desde la cebra hasta el tablero con el mismo peatón',()=>{
