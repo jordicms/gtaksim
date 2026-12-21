@@ -295,6 +295,9 @@ function eligible(b,f,blocks){
  const {buildings,fronts,surveyed}=blocks
  if(buildings[f]!==b||surveyed.has(b)||fronts.covers.has(b)||fronts.verandas.has(b)||
    b.h>10.9||b.levels>3||fixed(b))return false
+ // A full roof modelled on a signed facade takes precedence over a
+ // ridge inferred from colour. Keep terraces and unrelated roof details.
+ if(Object.values(fronts.elevations.get(b)||{}).some(f=>f.hip||f.pitch||f.ridge))return false
  return !Object.values(fronts.get(b)||{}).some(t=>t.stores||!t.module||t.plate!=null||t.module.type==='salines')
 }
 

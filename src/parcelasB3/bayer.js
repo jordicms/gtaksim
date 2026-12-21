@@ -100,12 +100,16 @@ export const bayerB3=[
  [21688,2,'-858.2,-264.1/-857.7,-259.6/2','31e',{tone:white,teja:true,trim:white,frame:white,ground:[door(.262,.952,'#634337','nogal'),[.69,1.576,'mate',.09,2.557,white,'#ddd7c2']],
    patches:[[.494,3.061,-.237,2.893,'#b6b3ae','sillar']],upper:[tall(.54,1.01,white,'vidrio')],rails:[balcony(.54,1.036,'#d7d2c8',.104,'barras')]}],
  [21684,0,'-858.3,-264.5/-858.8,-269.8/2','31e',upstairs([4,3,-857.6,-264.5],0)],
- [21685,0,'-876.9,-262.7/-877.6,-268.8/3','31e',span([15,4,-866.9,-267.5,8,-858.9,-270.2,11,-858.2,-264.1],
-   [[-876.9,-262.7],[-877.6,-268.8],[-869.9,-269.4],[-869.7,-267.3],[-866.9,-267.5],[-862.5,-267.8],[-862.6,-269.9],[-858.9,-270.2],[-858.2,-264.1]],7,
-   {tone:'#d6af87',trim:ivory,frame:ivory,dado:['#d9cab0',.849,'sillar'],
-    ground:[roller(.371,2.91,'#cf9861'),door(.857,.94,'#423e3b','liston')],
-    upper:[[.256,1.64,'cerrada',.83,2.517,'#906043'],[.737,1.662,'cerrada',.83,2.517,'#8c5941']],
-    ledges:[[.5,6.136,3.011,.292,.333],[.5,5.946,6.159,.279,.155]]},[3,9.489])],
+ // Preserve all 15 BU vertices for the aerial UV frame and the two
+ // missing parapet edges on the party wall. The door axes stay in place
+ // on the long centre segment of the three-piece front.
+ [21685,9,'-858.8,-269.8/-858.3,-264.5/3','31e',{
+   whole:[15,0,-876.9,-262.7,4,-866.9,-267.5,8,-858.9,-270.2,11,-858.2,-264.1],
+   rest:{...side('#d6af87'),domestic:true},storeys:[3,9.489],continuous:true,
+   tone:'#d6af87',trim:ivory,frame:ivory,dado:['#d9cab0',.849,'sillar'],
+   ground:[roller(.351,2.91,'#cf9861'),door(.911,.94,'#423e3b','liston')],
+   upper:[[.218,1.64,'cerrada',.83,2.517,'#906043'],[.774,1.662,'cerrada',.83,2.517,'#8c5941']],
+   ledges:[[.5,6.136,3.011,.292,.333],[.5,5.946,6.159,.279,.155]]}],
  [21682,1,'-867,-269.6/-862.6,-269.9/4','31e',{...side('#cda580'),storeys:[3,9.486]}],
  // PNOA shows a second, deeper roof on this side of CP6036. Keep the
  // two-storey frame and its mural facing the *other* street in A1.
