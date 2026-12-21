@@ -1,0 +1,32 @@
+# B4 · Accesos compartidos con viario
+
+[Datos de partida](base.md) · [Límites](umbrales.csv) · [Fachadas](portales.csv) · [Rampas](rampas.csv) · [Locales](locales.csv)
+
+X y Z sitúan el centro de la luz exterior. Y es la cota del terreno allí. Las tres medidas y la luz se expresan en metros del juego. Las tablas dan también las jambas y la posición retranqueada de la hoja. Si afectan varios aparcados, hay una línea por contacto y **paso_conjunto** da la mayor franja continua que queda tras descontar todos los solapes. La proyección perpendicular sirve para encontrar conflictos. No describe una maniobra ni acredita una reserva de vado. Un cero en la prolongación de una puerta peatonal puede coexistir con un itinerario lateral libre por la acera.
+
+Referencia de arquitectura y de vehículos en esta rama, desde `e798151`. Los ajustes de D1 y las incidencias de [A y B3](../ab3/viario.md) quedan separados. No se han cambiado trazas, señales, bordillos, pasos ni coches.
+
+<a id="b41"></a>
+## B4.1 · Querol, Peris, Elíes, Segarra y Colón
+
+| Boca y respaldo | X / Z | Y | Luz | Observación para viario |
+|---|---:|---:|---:|---|
+| Elíes, CP 5719 · 41l | −760,507 / 13,058 | 16,141 | 3,126 | Quedan 0,804 m ante el portón de las arcadas. |
+| Elíes, CP 5720 · 41l | −760,143 / 17,692 | 16,125 | 3,291 | La chapa tiene 2,736 m libres en proyección. |
+| Elíes, CP 5720 · 41m | −759,019 / 30,987 | 16,063 | 3,949 | Dos contactos. La franja continua queda en 1,091 m. |
+| Elíes, CP 5721 · 41b | −757,973 / 44,255 | 16,034 | 2,411 | Dejar libre también el portillo de 1,024 en −757,385 / 51,540, Y 16,033. |
+| Elíes, CP 5722 · 41e | −756,001 / 68,612 | 16,131 | 3,865 | Dos coches dejan 0,787 m. Acceso de obra, uso actual por verificar. |
+| Peris, BU 19608 · 41gb | −825,482 / 48,452 | 19,733 | 2,947 | Proyección cerrada en la cochera de madera. |
+| Peris, BU 19610 · 41ga | −824,684 / 59,041 | 19,877 | 2,741 | Dos estacionamientos ocupan toda la proyección. |
+| Peris, BU 19639 · 41cg | −819,348 / 129,859 | 21,171 | 2,871 | Sin paso recto ante el portón. Los peatones sí llegan al portal de los arcos. |
+| Querol, CP 5559 · 41gg | −868,311 / 49,007 | 21,202 | 2,786 | El coche junto al patio cubre toda la luz. Hay otra puerta de 0,994 m en −868,057 / 46,588. |
+| Querol, BU 19706 · 41hy | −875,826 / 119,961 | 23,227 | 2,694 | Sin paso recto. Revisar también el acceso estrecho en Z 117,286 sin cerrar el zaguán próximo. |
+| Querol, CP 5522 · 41gh | −876,589 / 127,640 | 23,510 | 3,041 | La nave tiene su propia puerta. Evitar confundirla con la anterior. |
+| Querol, BU 18911 · 41iw | −881,752 / 177,117 | 25,075 | 1,298 | El portal queda 1,357 m al fondo, bajo el dintel de ladrillo. |
+| Junta con B4.5, BU 18911 · 41iw | −882,100 / 180,103 | 25,162 | 2,379 | El portón cruza Z 180. La tabla lo cuenta por su centro una sola vez. |
+| Hotel, Colón · 41ao | −833,840 / 166,630 | 23,090 | 3,397 | Mantener el cruce al jardín y la ruta hasta recepción. |
+| Hotel, Peris · 41bn | −815,430 / 178,147 | 22,393 | 1,490 | Entrada peatonal abierta. Los dos coches cortan la normal. Conservar la aproximación por la acera. |
+
+En Colón, BU 19668, revisar juntos los huecos en X −851,790, −846,602, −842,942 y −839,271. Las cuatro luces quedan reducidas a 1,735, 1,598, 0,492 y 1,076 m en la proyección sobre aparcados. Los anchos de cada hoja y sus cotas figuran en las filas 41au–aw de [portales](portales.csv).
+
+En Las Olas la franja entre el coche situado en −892,402 / 155,688 y la segunda persiana permite llegar a pie desde el portal siguiendo la fachada. Se ha probado la ida y vuelta a 0,54 m de la pared con radio de 0,334 m. Mantener el paso. La identificación como persiana no implica que se use para vehículos.
