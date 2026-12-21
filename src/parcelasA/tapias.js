@@ -1,3 +1,4 @@
+import {rings,steppedStone} from '../parcelasB4/herrerias.js'
 import {corrugatedRoof} from '../parcelasB4/cocherasQuerol.js'
 import {woodland} from '../parcelasB4/arboles.js'
 import {creepers} from '../parcelasB4/enredadera.js'
@@ -101,7 +102,8 @@ export function boundary(row,kit){
  if(row.walkway||row.baskets||row.dining)clubhouse(row,painter,kit)
  if(row.steps)risers(row,row,painter)
  if(row.segmental)segmental(row,painter)
- for(const [a,end] of row.segmental?[]:row.spans){
+ if(row.profile)steppedStone(row,painter,garden)
+ for(const [a,end] of row.segmental||row.profile?[]:row.spans){
    const parts=Math.ceil((end-a)/(row.stepped||4.3))
    for(let j=0;j<parts;j++){
      const l=a+(end-a)*j/parts,r=a+(end-a)*(j+1)/parts
@@ -275,6 +277,7 @@ export function boundary(row,kit){
        block(c,u,y+bottom+h/2,d+.026,w,h,.043)
      }
      if(gate.archText)letterArch({...gate,h},painter)
+     if(gate.rings)rings(gate,painter)
      if(gate.iron)ironwork({...gate,h},painter)
      if(gate.lanterns)for(const x of [u-gate.lanterns,u+gate.lanterns]){
        block('#4b4238',x,y+1.768,-.123,.067,.042,.261)

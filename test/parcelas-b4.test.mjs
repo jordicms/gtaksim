@@ -467,3 +467,27 @@ test('Querol con Colón · seis miradores suspendidos y acceso entre los dos del
    assert.ok(!s.safe(p.point(p.u,p.depth+.07),.098))
  }
 })
+
+test('Tramuntana · solo una valla en el empalme, cuatro recortes y una bajada dentro del 10',()=>{
+ const one=row('tramuntana-8'),wall=row('tramuntana-10-puntas')
+ assert.deepEqual(one.b,row('tramuntana-empalme').a)
+ assert.deepEqual(keepLine(lots.cut,map.walls[274][1],2),[])
+ assert.equal(wall.profile.points.filter(([,h])=>h<2).length,8)
+ const ten=row('tramuntana-10-verde'),twelve=row('tramuntana-12')
+ assert.deepEqual(twelve.b,wall.a)
+ assert.deepEqual(wall.b,ten.a)
+ assert.deepEqual(ten.b,one.a)
+ assert.ok(Math.abs(wall.profile.points.at(-1)[0]-wall.length)<.001)
+ const well=lots.ramps.find(g=>g.lot===ten.id)
+ assert.equal(well.depth,16.224)
+ assert.ok(well.start>ten.entries[1].recess)
+ assert.ok(!lots.ramps.some(g=>g.lot===twelve.id))
+ assert.ok(!s.safe(ten.point(well.u,7),.226))
+ for(const t of [ten,twelve]){
+   const [e,c]=t.entries
+   assert.equal(e.steps[4],1)
+   assert.ok(c.w>2.8)
+   assert.ok(s.safe(t.point(c.u,-1.34),1.08))
+   assert.ok(!s.safe(t.point(c.u,c.recess),1.08))
+ }
+})
