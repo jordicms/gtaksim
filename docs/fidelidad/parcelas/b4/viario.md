@@ -75,3 +75,16 @@ La vía 515062910 figura como peatonal en la base. En 42bl y 42bn hay una plataf
 | 5705 · F5705 | −542,698 / 158,540 | 7,462 | 1,116 | Puerta entre dos paños de lamas sobre zócalo blanco. |
 
 La franja del juego entre el pavimento y las hojas aún muestra terreno sin acabar. Comprobar especialmente el fondo de giro y la transición con la pasarela. Las hojas se comprueban desde el paseo con radio de peatón y de vehículo, sin forzar la circulación por una vía marcada como peatonal.
+
+### Camí Romerets · encuentro de B4.2, B4.1 y B4.6
+
+El eje 52099246 es un paso peatonal de servicio en la base. Dejar libres los 2,75 m de anchura que lleva en el mapa hasta su extremo (−696,40 / 157,40). Ensayados 1,375 m a cada lado del eje hasta la junta con el olivar. La cancela diagonal queda más allá de ese extremo. No prolongar la acera, ni conectar a través de la pista. Los dos últimos accesos no tienen un rebaje público asociado.
+
+| CP y vista | X / Z boca | Y | Luz | Correspondencia |
+|---|---|---|---|---|
+| 5486 · 42cf | −699,832 / 179,784 | 14,618 | 1,098 | Portillo con teja, en el quiebro del olivar. El pilar sur cruza Z 180. |
+| 5486 · 42cf | −699,572 / 177,228 | 14,555 | 3,257 | Chapa blanca, acceso por el mismo lado del portillo. |
+| 5692 · F5692 | −695,213 / 159,948 | 13,929 | 3,681 | Reja de puntas. Posición lateral estimada por la explanada, la dirección de la foto y el coche de la ortofoto. |
+| 5695 · 42cd | −696,513 / 153,549 | 13,840 | 3,228 | Cancela visible al fondo desde el 7. Atribución, oblicuidad y posición estimadas. |
+
+Las vistas de abril de 2015 se sitúan en (−698,65 / 188,43), pero muestran como elementos por delante el garaje de CP 5694 y el portal del 7, ya al sur de ese punto. Mandan las esquinas de las parcelas y la ortofoto. Las aperturas se ajustan a los dos lados de la calzada existente dentro del margen de las fuentes. No utilizar el GPS de esa panorámica para replantear el camino. Falta foto a pie dentro del tramo estrecho para confirmar la relación entre las dos rejas negras. No se presupone que los vehículos puedan girar 90° entre setos.

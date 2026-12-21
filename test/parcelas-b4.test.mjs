@@ -679,3 +679,18 @@ test('Paseo · dos bastidores sin estor sobre los paños de la última casa',()=
  assert.equal(b.base,block(20434).base)
  assert.equal(b.base,block(20435).base)
 })
+
+test('Romerets · hasta la cancela con un paso de 2,75 metros',()=>{
+ const road=map.roads.find(r=>r.id==52099246),[a,b]=road.p
+ assert.ok(road.walk&&road.w===2.75)
+ const start=[a[0]+(b[0]-a[0])*(180.9-a[1])/(b[1]-a[1]),180.9]
+ const last=row('romerets-fondo')
+ around([start,a,last.point(1.902,-.55)])
+ assert.ok(lineSafe(s,start,a,road.w/2))
+ assert.ok(!s.safe(last.point(1.902,.156),.086))
+ const white=row('romerets-blanca'),front=row('romerets-seto')
+ assert.deepEqual(white.b,front.a)
+ assert.deepEqual(white.entries.map(e=>e.w),[1.098,3.257])
+ around([[1.122,.543],[1.274,.827],[2.685,.949],[4.154,2.104],[6.413,4.889]].map(([u,d])=>white.point(u,d)))
+ for(const z of [1.052,7.043,15.944])assert.ok(!s.safe(front.point(z,.412),.106))
+})
