@@ -731,3 +731,16 @@ test('Romerets · la pista es privada y la casa de aperos cierra el arco',()=>{
  assert.ok(!s.safe(net.point(2.755,.067),.075))
  assert.ok(lineSafe(s,net.point(6.6,4.015),net.point(6.6,26.095),.342))
 })
+
+test('Romerets · la escalera del jardín llega al arco sobre la piscina',()=>{
+ const b=block(20409),r=row('romerets-escalera'),[u,w,start,t,n,rise]=r.steps
+ assert.deepEqual(b.p[4],r.a)
+ assert.deepEqual(b.p[3],r.b)
+ const side=b.elevations[3].loggias
+ assert.equal(side.length,3)
+ assert.ok(Math.abs(r.length*side[0].t-u)<.015)
+ const top=b.base+b.h/2+side[0].wall
+ assert.ok(Math.abs(height(...r.point(u,start))+.024+n*rise-top)<.02)
+ around([r.point(u,start-1),r.point(u,-.529)])
+ for(const sign of [-1,1])assert.ok(!s.safe(r.point(u+w/2*sign,start+2),.12))
+})

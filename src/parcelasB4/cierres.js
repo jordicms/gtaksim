@@ -1,3 +1,4 @@
+import {escalinata} from './escalinata.js'
 import {pistaJardin} from './pistaJardin.js'
 import {traseraTramuntana} from './traseraTramuntana.js'
 import {olivar} from './olivar.js'
@@ -26,7 +27,8 @@ export const limitesB4=[
  ...lamasPaseo,
  ...olivar,
  ...traseraTramuntana,
- ...pistaJardin
+ ...pistaJardin,
+ escalinata
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
