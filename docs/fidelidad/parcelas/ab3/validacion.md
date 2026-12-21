@@ -2,7 +2,7 @@
 
 [Guía de la ronda](README.md) · [Sin pistas](comparar.html#prueba) · [Selección de vistas](comparar.html#a1-enlacecreus/breve) · [Accesos y avisos para viario](viario.md)
 
-Base local `5d29e3a`. El [cierre selectivo de A](a.md) quedó separado en `4b6507e`. La versión jugable de A y B3 empleada en las comparaciones es `8d72bd6`. Los controles se ejecutan desde la raíz de esta copia con las dependencias de la versión integrada.
+Base local `5d29e3a`. El [cierre selectivo de A](a.md) quedó separado en `4b6507e`. La versión jugable de A y B3 empleada en las comparaciones es `7257222`. Los controles se ejecutan desde la raíz de esta copia con las dependencias de la versión integrada.
 
 ## Qué se recorrió
 
@@ -76,6 +76,8 @@ Para una comprobación independiente se repitieron ocho cámaras desde las dos c
 
 Se repitió la serie de B3.1 desde ambas copias. Para [la Estació](comparar.html#31-estacio), [Pérez Bayer 13](comparar.html#31-piscina) y [Borriana desde el coche](comparar.html#31-encoche) coincidieron los sectores, las llamadas y los triángulos. Los 12 JPEG obtenidos resultaron idénticos byte a byte a las capturas correspondientes antes de convertirlas a WebP. Es una comprobación en el mismo equipo.
 
+Tras el ajuste de [las dos medianeras de Martí](b32.md#accesos-y-viario) se volvieron a tomar las 321 vistas de la entrega en ambas calidades siguiendo todas las series. Las 642 reprodujeron la cámara guardada. Frente a la revisión anterior `8d72bd6` coincidieron los sectores, las llamadas y los triángulos en cada toma. Se conservaron los 628 archivos cuya captura JPEG era idéntica y se actualizaron los 14 restantes. En la [vista desde el coche](comparar.html#32-co3) se puede seguir la línea de las lamas junto a la acera, a la izquierda.
+
 ### Coste por encuadre
 
 Los recuentos se refieren a la escena completa. Cada cifra es la diferencia entre final y base, medida por pareja. La última columna es la mediana de los porcentajes individuales. Una misma finca puede aparecer desde varios puntos. Estas medidas describen el coste de dibujo en esos encuadres y no equivalen a fotogramas por segundo.
@@ -125,7 +127,7 @@ Medición de los búferes de geometría en MiB con la escena pequeña de Node en
 
 ## Tamaño del juego local
 
-El archivo de juego sin conexión pasa de 17 678 926 a 18 069 920 bytes. La diferencia es de 381,83 KiB, un 2,21 %. Al comprimir ambos archivos en local con gzip de nivel 6 se obtienen 11 048 158 y 11 225 751 bytes, respectivamente. Esta segunda cifra sirve como referencia de compresión, sin medir una descarga. El juego no incluye las imágenes, los enlaces ni los metadatos de la galería.
+El archivo de juego sin conexión pasa de 17 678 926 a 18 069 920 bytes. La diferencia es de 381,83 KiB, un 2,21 %. Al comprimir ambos archivos en local con gzip de nivel 6 se obtienen 11 048 158 y 11 225 752 bytes, respectivamente. Esta segunda cifra sirve como referencia de compresión, sin medir una descarga. El juego no incluye las imágenes, los enlaces ni los metadatos de la galería.
 
 ## Reproducción
 
