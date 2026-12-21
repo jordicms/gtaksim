@@ -39,7 +39,7 @@ const seventeen={trim:bronze,slab:bronze,surround:bronze,frame:bronze,
  patches:[[.5,6.024,6.254,.147,bronze],[.5,6.024,3.109,.117,bronze]]}
 const green='#33594b',pale='#fff7e2'
 const nineteen={
- ground:[entry(.094,1.01),pane(.708,2.412,'chapaVertical',.06,2.566,'#467456','barras')],
+ ground:[entry(.094,1.01),pane(.708,2.412,'chapaVertical',.06,2.566,'#467456',iron)],
  recesses:[[0,.509,'#837f76'],[1,.201,grey]],
  bays:[[0,0,{tone:cream,trim:'#cbb29d',
    loggias:[{t:.497,w:4.863,d:1.776,wall:.157,soffit:.176,relative:true,
