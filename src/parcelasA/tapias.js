@@ -70,6 +70,11 @@ export function boundary(row,kit){
  if(row.parasols||row.fans)woodland(row,painter)
  if(row.shoots)creepers(row,painter)
  if(row.blueVilla)azotea(row,painter)
+ if(row.ballNet){
+   const [pin,h,rise,count]=row.ballNet,foot=height(...pin)+h
+   plane('#716d64','tenis',0,length,foot-.163,foot+rise,0,0,count*2)
+   for(let j=0;j<=count;j++)plane('#726d62',null,length*j/count-.037,length*j/count+.037,foot-.163,foot+rise,.019)
+ }
  // A shared tile roof is level even if the road rises between its piers.
  const capHeight=u=>{
    const cap=row.tileCaps?.find(([l,r])=>u>=l&&u<=r)
@@ -259,7 +264,10 @@ export function boundary(row,kit){
        plane(colour,'alambre',l,r,y+base,y+top,d+.018,n)
      }
      if(gate.pull||gate.lattice||gate.carport||gate.hinge)hardware({...gate,h},painter)
-     if(gate.apron)block(gate.apron[1],u,y+gate.apron[0]/2,d+.024,w,gate.apron[0],.053)
+     if(gate.apron){
+       const [high,shade]=gate.apron,drop=gate.scribed?y-bottom:0
+       block(shade,u,y+(high-drop)/2,d+.024,w,high+drop,.053)
+     }
      if(gate.mid){
        const [bottom,h,c]=gate.mid
        block(c,u,y+bottom+h/2,d+.026,w,h,.043)

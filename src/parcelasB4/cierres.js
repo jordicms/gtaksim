@@ -1,13 +1,25 @@
+import {campoPuerta} from './campo.js'
 import {tapiaElies} from './tapiaElies.js'
+import {romerets} from './romerets.js'
 import {villaAzul} from './villaAzul.js'
 
 export const limitesB4=[
- ...tapiaElies,villaAzul
+ ...tapiaElies,villaAzul,...romerets,...campoPuerta
 ].map(row=>({b4:true,pierLip:.014,...row}))
 
 // Remove the stamped portion only, in both the drawing and collision map.
 // Do not carry on to the adjacent CP or remove a complete OSM way by id.
 export const cortesB4=[
+ ['b',12901,0,'-790.1,115.7/-790.3,112.6',0,1,'41h'],
+ ['b',12900,0,'-786.6,118.1/-790.1,115.7',0,1,'41h'],
+ ['b',12899,0,'-783.2,120.4/-786.6,118.1',0,1,'41h'],
+ ['b',12903,0,'-775.7,125.6/-779.7,122.8',0,1,'41j'],
+ ['b',12902,0,'-771.6,128.4/-775.7,125.6',0,1,'41j'],
+ ['w',282,0,'-743.6,-15.9/-743.1,-9.4',.766,1,'41k'],
+ ['w',282,1,'-743.1,-9.4/-734.6,88.9',0,1,'41k'],
+ ['w',282,2,'-734.6,88.9/-734.1,94.7',0,1,'41p'],
+ ['w',282,3,'-734.1,94.7/-733.3,104.1',0,1,'41p'],
+ ['w',282,4,'-733.3,104.1/-727.3,103.6',0,1,'41p'],
  ['b',12928,0,'-761,7/-760.6,11.3',0,1,'41l'],
  ['b',12929,0,'-760.6,11.3/-760.3,15.6',0,1,'41l'],
  ['b',12930,0,'-789.4,65.7/-789.2,62.2',0,1,'41c'],

@@ -4,13 +4,17 @@ import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {Surface} from '../src/art.js'
+import {matches} from '../src/parcelasA/alzados.js'
+import {alzadosB4} from '../src/parcelasB4/alzados.js'
+import {recipe} from '../src/blocks.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {keepLine} from '../src/parcelasA/parcelas.js'
 import {limitesB4,cortesB4} from '../src/parcelasB4/cierres.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
-const {checkDoors,checkWalls,lots,around,height}=inspection(s,map)
+const {checkDoors,checkWalls,lots,around,height,forms,buildings,fronts}=inspection(s,map)
+const block=id=>recipe([buildings[id]],0,0,height,()=>40,fronts).group[0]
 const rows=lots.rows.filter(r=>r.b4),row=id=>lots.rows.find(r=>r.id===id)
 
 test('B4 · dibujos válidos y cierres físicos entre jambas',()=>{
@@ -70,4 +74,29 @@ test('Peris · solar sin vivienda ni paso transversal al jardín',()=>{
  assert.deepEqual(row('elies-azul').a,b.b)
  assert.ok(s.safe([-774.4,78.61],1.28))
  assert.ok(!s.safe(row('elies-fondo-solar').point(21.3,.11),.072))
+})
+test('B4 · todas las firmas BU coinciden y las dos siluetas se pueden construir',()=>{
+ const keys=new Set()
+ for(const [id,i,k,src,f] of alzadosB4){
+   const key=id+'/'+i
+   assert.ok(!keys.has(key)&&src,key)
+   keys.add(key)
+   assert.ok(matches(buildings[id],i,k,f),key)
+ }
+ forms(...new Set(alzadosB4.map(a=>a[0])))
+})
+test('Elíes · callejón del 30, paso bajo el vuelo y continuidad junto al barranco',()=>{
+ const b=block(20471),c=block(20472)
+ assert.equal(b.levels,5)
+ assert.equal(block(20475).levels,2)
+ assert.ok(c.overhang&&Math.abs(c.base-b.base-3.111)<.001)
+ assert.ok(Math.abs(c.base+c.h-b.base-b.h)<.001)
+ around([[-793,101.26],[-784,101.9],[-776,102.2],[-756,103.72],[-749,104]])
+ around([[-740.3,118.84],[-731.5,111.4],[-723.82,106.27]])
+ const gate=row('campo-puerta')
+ assert.deepEqual(gate.a,block(21065).p[1])
+ assert.deepEqual(gate.b,block(21072).p[0])
+ assert.ok(!s.safe([-739,16.3],.157))
+ const bed=row('romerets-hierba')
+ for(const [u,d] of bed.beds[0].slice(1))assert.ok(bed.point(u,d)[1]>104.7)
 })

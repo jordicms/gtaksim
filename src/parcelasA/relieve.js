@@ -1,3 +1,5 @@
+import {twinGables,standFace} from '../parcelasB4/naves.js'
+import {reveal} from '../parcelasB4/carpinteria.js'
 import {porticoVegas} from '../parcelasB3/plantaVegas.js'
 import {towerSkin} from '../parcelasB3/pilaresVegas.js'
 import {glazedBay,pediment} from '../parcelasB3/miradorSalmon.js'
@@ -174,10 +176,12 @@ export function elevationWall(walls,tiles,block,i,f){
    return
  }
  if(f.hall)return hall(paint,a,f,low,far)
- if(f.screenWall)streetScreen(paint,a,f,low,tiles)
+ if(f.stand)standFace(paint,a,tone,low,tiles)
+ else if(f.screenWall)streetScreen(paint,a,f,low,tiles)
  else if(f.cornerPorch)gardenPorch(paint,block,i,a,f,low,tiles)
  else if(f.loggias)loggias(paint,a,f,low,far)
- else if(!f.porticoSide)panel(tone,0,low,0,length,height-low)
+ else if(!f.porticoSide)panel(tone,0,low,0,length,(f.groundOnly?level:height)-low)
+ if(f.twinGable)twinGables(paint,a,tone,f.twinGable,tiles)
  // The decorated front is sometimes higher than the roof behind it.
  // Give the extra courses side returns, coping and a solid reverse,
  // without raising the BU roof over the entire plot.
@@ -258,6 +262,7 @@ export function elevationWall(walls,tiles,block,i,f){
          for(const side of [-1,1])slab(steel,x+side*.087,lo+h*.431,.041,.134,.103,.057)
        }
      }else panel(paint,x,lo,.056,w,h,name)
+     if(!far&&f.lightJoinery&&name!=='arco')reveal({quad,panel},a,x,lo,w,h,sill,border??trim,n===0)
      if(!far&&metal){
        const screen=['tijera','rombos','barras','trama'].includes(metal)
        repeat(screen?steel:metal,x,lo,.149,w,h,screen?metal:'reja',1.22)
@@ -502,7 +507,7 @@ export function elevationWall(walls,tiles,block,i,f){
  }
 }
 export function elevationTrim(writer,block,i,f){
- if(f.continuation||f.magna||f.hall||f.lunas)return
+ if(f.continuation||f.magna||f.hall||f.lunas||f.lightJoinery)return
  const a=axes(block,i),{point,rot,length,level,levels,height,at}=a
  const {trim=ivory,cap}=f
  const bar=(c,x,y,d,w,h,t,tilt=0,roll=0)=>writer.block(c,...point(x,y,d),w,h,t,rot,tilt,roll)
