@@ -236,3 +236,17 @@ test('Querol y Peris · dos miradores en vuelo en una sola BU, con el patio y la
  around([[-856.22,16.9],[-856.68,22.09]])
  around([[-826.64,13.2],[-826.74,17.7]])
 })
+test('Querol 5, 15 y 21 · volumen junto al hostal, medianeras ciegas y dos umbrales en la casa amarilla',()=>{
+ const house=block(19632),flight=block(19633)
+ assert.ok(flight.overhang)
+ assert.ok(Math.abs(flight.base+flight.h-house.base-house.h)<.001)
+ assert.equal(flight.elevations[1].ground.length,2)
+ const bay=portals(map).find(a=>a.id===19632&&a.kind==='cochera')
+ assert.ok(s.safe(bay.point(bay.u,-.39),.34))
+ assert.ok(!s.safe(bay.point(bay.u,.321),.08))
+ assert.equal(block(19590).elevations[5].finish,'mamposteria')
+ assert.deepEqual(block(19588).elevations[1].upper,[])
+ const yellow=block(19582).elevations[0]
+ assert.equal(yellow.recesses.length,2)
+ assert.equal(yellow.folded[0].edge.length,6)
+})

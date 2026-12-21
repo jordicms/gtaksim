@@ -1,3 +1,4 @@
+import {querolImpares} from './querolImpares.js'
 import {dosFrentes} from './dosFrentes.js'
 import {mosaicoPeris} from './perisMosaico.js'
 import {salada,casaQuerol} from './salada.js'
@@ -17,5 +18,6 @@ export const alzadosB4=[
  ...sequiotaSur,
  ...salada,...casaQuerol,
  ...mosaicoPeris,
- ...dosFrentes
+ ...dosFrentes,
+ ...querolImpares
 ].map(([id,i,key,source,spec])=>[id,i,key,source,{lightJoinery:true,...spec}])
