@@ -68,6 +68,12 @@ export const alzadosB4=[
  const f={lightJoinery:true,...spec}
  if(f.cantilever)f.roofSoffit=true
  if(f.continuation)f.ground=[]
- if(f.rest?.continuation)f.rest={...f.rest,ground:[]}
+ if(f.rest?.continuation)f.rest={domestic:!!f.domestic,...f.rest,ground:[]}
  return [id,i,key,source,f]
 })
+
+// A second panel on edge zero must not reinstate the inferred domestic
+// front when the signed whole-house specification is on another edge.
+// The existing store check in fitGround still owns every retail panel.
+const homes=new Set(alzadosB4.filter(r=>r[4].whole&&r[4].domestic).map(r=>r[0]))
+for(const [id,i,,,f]of alzadosB4)if(i===0&&homes.has(id))f.domestic=true

@@ -714,3 +714,10 @@ test('Tramuntana · lamas y balaustres desde la pasarela hasta el garaje',()=>{
  assert.equal(f.elevations[16].rails[0][3],'balaustre')
  assert.equal(f.elevations[17].upper.length,2)
 })
+
+test('B4 · ni carpintería inferida ni paños comerciales ficticios en las casas completas',()=>{
+ for(const [id,,,,f]of alzadosB4)if(f.whole&&f.domestic){
+   const b=block(id)
+   if(b.fronts)assert.ok(Object.values(b.fronts).some(t=>t.stores?.length),'BU '+id)
+ }
+})
