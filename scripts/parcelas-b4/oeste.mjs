@@ -33,7 +33,24 @@ const puntos=[
  // Peris y avenida del Ferrocarril
  ['45-peris-hotel',-806.8,186,-88,11],['45-peris-torre',-806.6,199.6,-72,16],['45-peris-bloque',-804.6,234,-62,16],
  ['45-peris-corretgera',-804.2,262,-70,13],['45-ferro-tapia',-779.8,328,62,9],['45-ferro-tapia2',-776.6,349,48,9],
- ['45-solar',-788.4,262,92,4]
+ ['45-solar',-788.4,262,92,4],
+ // B4.6 · Romerets y el camino al Passeig
+ ['46-palmeras',-712,206,130,7],['46-camino',-701,205,65,8],['46-verja',-699,187,75,8],
+ ['46-bloque-n',-686,229,222,12],['46-bloque-e',-671,249,236,13],['46-bloque-s',-655,276,250,12],
+ ['46-romerets-pinos',-634,301,232,6],['46-romerets-chalet',-611.6,337,-62,5],
+ ['46-romerets-esquina',-645,287.6,104,6],['46-romerets-15',-621.6,316,68,8],['46-romerets-23',-608.6,342,52,8],
+ // Cremaller y Nou d'Octubre
+ ['46-cremaller-n',-663,301,-48,12],['46-cremaller-n2',-688,326,-42,13],['46-cremaller-pinos',-664,299,140,7],
+ ['46-cremaller-3',-688,325,132,4],['46-cremaller-solar',-706,352,72,3],
+ ['46-octubre',-641,355.8,8,5],['46-octubre-e',-622,354.8,-18,5],
+ // Magnòlia
+ ['46-magnolia-15',-622,289.2,168,8],['46-magnolia-9',-588,290.4,188,8],['46-magnolia-7',-566.4,291.2,168,6],
+ ['46-magnolia-pista',-590,292,-10,5],['46-magnolia-torre',-628,290,-8,6],['46-magnolia-e',-556,292.4,28,4],
+ // Farja, las dos aceras, y el camino peatonal
+ ['46-farja-34',-662,226.4,-22,6],['46-farja-solar',-633,228,8,3],['46-farja-22',-608,229.6,2,5],
+ ['46-farja-20',-585,230.8,4,10],['46-farja-verja',-570,233,0,7],['46-farja-20e',-556.6,232.6,6,10],
+ ['46-farja-ladrillo',-664,225,160,6],['46-farja-torre',-631,227,172,7],['46-farja-ocre',-588,228.8,182,7],
+ ['46-farja-obra',-557,230.2,176,8],['46-camino-farja',-648.9,214,-62,6]
 ]
 const file=fileURLToPath(new URL('../../docs/fidelidad/parcelas/b4/camaras-oeste.json',import.meta.url))
 const saved=existsSync(file)?JSON.parse(read(file,'utf8')):[]
