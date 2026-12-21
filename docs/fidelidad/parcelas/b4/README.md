@@ -28,7 +28,7 @@ Para repetirlas, desde la raíz de una copia del juego ya compilada:
 BRISA_SALIDA=/ruta/a/carpeta node scripts/parcelas-b4/camaras.mjs --todas
 ```
 
-La carpeta debe existir. Con Google Chrome 159 la carga no terminó en esta máquina. Con el Chromium de Playwright, indicado en `BRISA_CHROME`, sí. Para la versión anterior se ejecuta este mismo guion desde aquella copia.
+La carpeta debe existir. En un Mac con Apple Silicon y un Node de Intel, Chrome arranca traducido con Rosetta y la carga no termina. Se evita indicando en `BRISA_CHROME` un guion que lance Chrome con `arch -arm64`, o el Chromium arm64 de Playwright, que es el usado aquí. Para la versión anterior se ejecuta este mismo guion desde aquella copia.
 
 ## Balance de la ronda
 
