@@ -22,6 +22,8 @@ La casilla `−9,8` no está en el encargo. Se ha hecho porque por ella pasan la
 
 **Vía del tren.** Va hundida en su zanja hasta Z 1550, como en el modelo del terreno. El [puente de Seixa](../d8/puente/README.md) la cruza por encima.
 
+**Pasarela sobre la N-340.** La senda de Z 1479 cruza por arriba, con [ficha y parejas propias](pasarela/README.md).
+
 ## Estimado
 
 - **Contorno de las explanadas** del recinto y color de su asfalto viejo, solo por ortofoto.
@@ -29,7 +31,6 @@ La casilla `−9,8` no está en el encargo. Se ha hecho porque por ella pasan la
 
 ## Pendiente
 
-- **Pasarela a pie sobre la N-340** (133524482, Z 1478). En el juego se sigue cruzando a nivel.
 - Al sur de Z 1620 las calles siguen con su sección general.
 
 ## Comprobado
