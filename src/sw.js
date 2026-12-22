@@ -9,7 +9,7 @@ const home=new URL('index.html',scope).href
 const sector=/\/zones\/([a-f0-9]{64})\.gz$/
 // Cache the selected poster on demand, without fetching the other orientation.
 // Both small previews are inline even on the first disconnected launch.
-const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png','relieve.webp','cubiertas.webp','huerta.webp','detalle.ktx2',
+const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png','relieve.webp','cubiertas.webp','huerta.webp','detalle.ktx2','llegada.gz',
  'carga-vuelo.webp','carga-torreon.webp','carga-villa.webp','carga-galeria.webp','carga-trinimar.webp','carga-centro.webp']
 
 self.addEventListener('install',event=>{

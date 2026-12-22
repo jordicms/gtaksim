@@ -33,6 +33,7 @@ import {createView} from './graphics/game.js'
 import {radar} from './radar.js'
 import {bike} from './bici.js'
 import {phoneTilt,gamepad,blend} from './bikeControls.js'
+import {descent} from './llegada/bajada.js'
 import {bikeTips,bikeGear,bikeSound,chime} from './bikeUI.js'
 
 const $=id=>document.getElementById(id)
@@ -738,7 +739,7 @@ function loop(ms){
  const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
  if(lost&&!flat)return
- const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens
+ const measuring=!flat&&!paused&&!document.hidden&&!!frameTime&&!photoPending&&!s.photos.lens&&!view?.arrival
  if(policy==='auto'&&controller.sample(ms,measuring))setPolicy('auto')
  view?.adapt(ms,measuring&&(policy!=='auto'||stage()===5))
  if(!paused&&s.photos.lens){
@@ -845,6 +846,7 @@ function unpack(key){
  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
 }
 async function boot(){
+ await brisaLoading.begun()
  map=await unpack('pack').json()
  linkAirport(map)
  const classic=location.hash==='#terrazas'
@@ -980,6 +982,7 @@ async function boot(){
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
  ready=true
+ descent(!lost&&view,brisaLoading.flight(),$('hud'))
  if((!lost||flat)&&!document.hidden){
    if(restorePending)wakeGame()
    else{loop(now);if(!paused)clock.start()}
