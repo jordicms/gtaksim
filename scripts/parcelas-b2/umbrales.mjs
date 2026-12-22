@@ -42,21 +42,40 @@ for(const r of lotPlan(data).rows)if(own.has(r.id))for(const e of r.entries??[])
    flat:(v,d=0)=>r.point(e.u+v,-d),step:height(...r.point(e.u)),depth:e.recess??0})
 
 // Flood a 0.3 m grid with the walker's own radius up to the public road.
-function walk(p,goal,reach=26){
- const key=(i,j)=>i+'/'+j,seen=new Set([key(0,0)]),queue=[[0,0,0]]
+// The grid is shared: a yard found closed is not explored again from the
+// other doors that open onto it.
+const free=new Map(),closed=new Set(),key=(i,j)=>i+'/'+j
+const clear=(i,j)=>{
+ const k=key(i,j)
+ if(!free.has(k))free.set(k,s.safe([i*.3,j*.3],.334))
+ return free.get(k)
+}
+function walk(p,goal,reach=26,shared=true){
+ const a=Math.round(p[0]/.3),b=Math.round(p[1]/.3),seen=new Set(),queue=[]
+ for(const [i,j]of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])if(!seen.size&&clear(a+i,b+j)){seen.add(key(a+i,b+j));queue.push([a+i,b+j,0])}
+ if(!queue.length||shared&&closed.has(key(queue[0][0],queue[0][1])))return
+ let cropped=false
  for(let k=0;k<queue.length;k++){
-   const [i,j,n]=queue[k],q=[p[0]+i*.3,p[1]+j*.3]
-   if(goal(q))return n*.3
-   for(const [a,b]of [[1,0],[-1,0],[0,1],[0,-1]]){
-     const id=key(i+a,j+b),to=[q[0]+a*.3,q[1]+b*.3]
-     if(seen.has(id)||dist(to,p)>reach||!s.safe(to,.334))continue
-     seen.add(id);queue.push([i+a,j+b,n+1])
+   const [i,j,n]=queue[k]
+   if(goal([i*.3,j*.3]))return n*.3
+   for(const [u,v]of [[1,0],[-1,0],[0,1],[0,-1]]){
+     const id=key(i+u,j+v)
+     if(seen.has(id))continue
+     if(Math.max(Math.abs(i+u-a),Math.abs(j+v-b))*.3>(shared?110:reach)){cropped=true;continue}
+     if(!clear(i+u,j+v))continue
+     seen.add(id);queue.push([i+u,j+v,n+1])
    }
  }
+ if(shared&&!cropped)for(const id of seen)closed.add(id)
 }
 const roads=data.roads.filter(r=>r.p?.length>1&&!r.walk)
 const legs=roads.flatMap(r=>r.p.slice(1).map((b,i)=>[r.p[i],b])).filter(([a,b])=>segment(x0+20,z0+90,a,b).d<260)
-const onRoad=q=>legs.some(([a,b])=>segment(...q,a,b).d<.9)
+const roadAt=new Map()
+const onRoad=q=>{
+ const k=q[0].toFixed(1)+'/'+q[1].toFixed(1)
+ if(!roadAt.has(k))roadAt.set(k,legs.some(([a,b])=>segment(...q,a,b).d<.9))
+ return roadAt.get(k)
+}
 // The first free spot in front of the leaf, without crossing any wall.
 function front(e){
  for(let d=.42;d<1.7;d+=.08)for(const v of [0,.18,-.18])if(s.safe(e.flat(v,d),.334))return e.flat(v,d)
@@ -92,7 +111,7 @@ const local=shops.filter(t=>inside(t.p)).map(t=>{
  const n=[t.walk[0]-t.p[0],t.walk[1]-t.p[1]],m=Math.hypot(...n)
  let p
  for(let d=.45;d<m&&!p;d+=.1){const q=[t.p[0]+n[0]*d/m,t.p[1]+n[1]*d/m];if(s.safe(q,.334))p=q}
- const go=p&&walk(p,q=>dist(q,t.walk)<.45)
+ const go=p&&walk(p,q=>dist(q,t.walk)<.45,26,false)
  return {id:t.id,go,road:walk(t.walk,onRoad)}
 })
 if(process.argv.includes('--resumen')){
@@ -100,6 +119,6 @@ if(process.argv.includes('--resumen')){
  console.log(rows.length,'umbrales ·',rows.filter(r=>r.line.at(-1)!=='cerrado').length,'alcanzados a pie')
  for(const t of local)console.log(t.id,t.go===undefined?'SIN PASO':fix(t.go)+' m hasta la puerta',t.road===undefined?'SIN CALLE':'')
 }else{
- console.log('casilla,BU_o_tramo,cara,uso,vista,X_boca,Z_boca,Y_acera,luz,alto,Y_hoja,retranqueo,X_izq,Z_izq,Y_izq,X_der,Z_der,Y_der,via_proxima,aparcados,paso_conjunto,m_a_pie_hasta_calzada')
+ console.log('casilla,BU_o_tramo,cara,uso,codigo,X_boca,Z_boca,Y_acera,luz,alto,Y_hoja,retranqueo,X_izq,Z_izq,Y_izq,X_der,Z_der,Y_der,via_proxima,aparcados,paso_conjunto,m_a_pie_hasta_calzada')
  for(const r of rows)console.log(r.line.map(fix).join(','))
 }
