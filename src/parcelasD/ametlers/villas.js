@@ -40,7 +40,7 @@ finca(5011,F,{tone:'#dcc79a',trim:'#c9ae7c',obra:'ladrillo',teja:'hip',tejas:[17
 finca(5012,F,{tone:'#f6f5f1',trim:'#e3e2dd',teja:'hip',tejas:[17199],caida:.16,barro:'#dc9d7a',v:'#3f4448',hoja:'persiana',lados:casa('V1.5','s',{porche:'W3.2'}),
  vol:{17200:{azotea:'#dedcd5',lados:{e:{b:'V1.6 V.7x.9'},s:{b:'H1.8#3f4448'},n:{b:'V1'}}},17201:{azotea:'#dedcd5',lados:{s:{b:'P1#gris'},n:{b:''},e:{b:''},o:{b:''}}}}})
 finca(5013,F,{tone:'#dfe2c8',trim:'#ece9d8',teja:'hip',tejas:[17202,17203,17204],caida:.18,barro:'#cf8f72',v:'granate',hoja:'mallorquina',lados:casa('V1.4','s',{porche:'W3'})})
-finca(5015,F,{tone:'#d8a53f',trim:'#e6bd62',teja:'ridge',caida:.2,barro:'#d2b48e',v:NOGAL,hoja:'media',lados:casa('V1.4','s',{porche:'W3.4',alta:'V1.3'})})
+finca(5015,F,{tone:'#dfbf7c',trim:'#ecd39a',teja:'ridge',caida:.2,barro:'#d2b48e',v:NOGAL,hoja:'media',lados:casa('V1.4','s',{porche:'W3.4',alta:'V1.3'})})
 finca(5016,F,{tone:BLANCO,trim:'#e9e5d8',teja:'ridge',tejas:[17209],caida:.2,barro:'#d99f7a',v:NOGAL,lados:casa('V1.4','s',{alta:'V1.2'}),
  vol:{17206:{teja:undefined,lados:{s:{b:'W2.4'},e:{b:'N2.6'}}},17207:{lados:{s:{b:'P1'},n:{b:''},e:{b:''},o:{b:''}}}},salta:[17208]})
 marquesina(5016,F,[17208],{losa:'#8a8d8b',poste:'#5d625f'})

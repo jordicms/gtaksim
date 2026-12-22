@@ -19,6 +19,9 @@ const cortesManzana=[
  ['w',455,2,'-464.6,765.3/-458.2,771.2',0,.8285,'F5002'],
  ['w',456,2,'-457.9,785.3/-457.3,805.6',0,1,'F5002']
 ]
+// Cervantes 16: el medidor deja el chaflán sobre la acera al retirar solo un
+// lado. Va recto de un frente al otro.
+const recta=([cp,[lines,gates,yards]])=>cp!==5182?[cp,[lines,gates,yards]]:[cp,[[lines[0],[lines[4][1],lines[0][0]],lines[4]],gates,yards]]
 // Los frentes a Ferrandis Salvador ya tienen su tapia medida en src/survey.js.
 const alPaseo=([a,b])=>Math.min(a[0],b[0])>-165&&Math.abs(b[1]-a[1])>Math.abs(b[0]-a[0])*.7
 const enPaseo=p=>{const [a,b]=p.split('/').map(q=>q.split(',').map(Number));return alPaseo([a,b])}
@@ -26,5 +29,5 @@ const enPaseo=p=>{const [a,b]=p.split('/').map(q=>q.split(',').map(Number));retu
 // Pilares de los porches en esquina: tramos cortos y altos, con su choque.
 const pies=pilares.map(([cp,x,z,w,h,c],i)=>({id:`ametlers-${cp}-pilar${i}`,plot:cp,source:'F'+cp,a:[+(x-w/2).toFixed(3),+(z-w/2).toFixed(3)],b:[+(x+w/2).toFixed(3),+(z-w/2).toFixed(3)],wall:[h,w,c],b4:true}))
 
-export const limitesDAmetlers=[...lindes,manzana].filter(([,[lines]])=>lines.length).flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>alPaseo(line)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j],'ametlers')])).concat(pies)
+export const limitesDAmetlers=[...lindes,manzana].map(recta).filter(([,[lines]])=>lines.length).flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>alPaseo(line)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j],'ametlers')])).concat(pies)
 export const cortesDAmetlers=[...cortesLindes.filter(c=>!enPaseo(c[3])),...cortesManzana]

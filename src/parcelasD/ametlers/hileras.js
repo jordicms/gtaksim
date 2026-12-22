@@ -22,7 +22,7 @@ finca(5170,F,{tone:'#f1f0ea',trim:'#e4e1d6',teja:'hip',caida:.12,barro:'#c98d6a'
 finca(5171,F,{tone:'#f1f0ea',trim:'#e4e1d6',azotea:'#b8b3a8',lados:{s:{b:'P1.6#8f9593 _2',a:'L1#8f9593'},o:{b:'P1#blanco',a:''},n:{b:''},e:{b:'',a:''}}})
 
 // Vila-real 16D: bloque tostado con mallorquinas blancas
-finca(5163,F,{tone:'#c79a6c',trim:'#b98c60',azotea:'#a9835e',liso:true,v:'blanco',hoja:'mallorquina',baranda:'mate',hierro:'#f4f2ea',puerta:'mallorquina',bw:2.4,
+finca(5163,F,{tone:'#d8b792',trim:'#c7a27a',azotea:'#a9835e',liso:true,v:'blanco',hoja:'mallorquina',baranda:'mate',hierro:'#f4f2ea',puerta:'mallorquina',bw:2.4,
  lados:{n:{b:'~V1.1 V.7x.9',a:'~V1.1 V.7x.9'},s:{b:'~V1.1 P1.1#blanco V.7x.9',a:'~V1.1 V.7x.9'},o:{b:'V1 V1 V1',a:'V1 V.8x1.1 V1'},e:r=>({b:'~N3',a:vanos('B',r,5)})},
  vol:Object.fromEntries([18040,18041,18042].map(b=>[b,{lados:{n:'',s:'P.9#gris',e:'',o:''}}]))})
 
