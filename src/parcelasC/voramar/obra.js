@@ -97,12 +97,42 @@ export function casa(cp,id,source,style){
  })
  return rows
 }
+const within=(p,x,z)=>{
+ let c=false
+ for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c
+ return c
+}
+const middle=ps=>[0,1].map(k=>(Math.min(...ps.map(q=>q[k]))+Math.max(...ps.map(q=>q[k])))/2)
+// Ground level of each house. Adjoining main bodies share one, and every
+// lower annexe follows the main body it touches. A long sloping property
+// steps down house by house instead of taking the level of its first one.
+export function suelos(lot){
+ const all=Object.entries(lot).map(([id,b])=>({id,b,c:middle(b.p),r:Math.max(...b.p.map(q=>Math.hypot(q[0]-b.p[0][0],q[1]-b.p[0][1])))}))
+ const beside=(a,o)=>Math.hypot(a.c[0]-o.c[0],a.c[1]-o.c[1])<a.r+o.r&&a.b.faces.some(f=>f.party&&[.15,.5,.85].some(t=>within(o.b.p,f.a[0]+(f.b[0]-f.a[0])*t+f.n[0]*.3,f.a[1]+(f.b[1]-f.a[1])*t+f.n[1]*.3)))
+ const next=all.map(a=>all.filter(o=>o!==a&&(beside(a,o)||beside(o,a)))),home=new Map()
+ const spread=(a,h,ok)=>{
+   const line=[a]
+   for(const v of line){home.set(v,h);h.push(v);for(const o of next[all.indexOf(v)])if(!home.has(o)&&!line.includes(o)&&ok(o))line.push(o)}
+ }
+ // Main bodies first. A property of single-storey volumes is one house.
+ const main=a=>a.b.levels>1
+ for(const a of all)if(main(a)&&!home.has(a))spread(a,[],main)
+ for(let left=true;left;){
+   left=false
+   for(const a of all)if(!home.has(a)){
+     const near=next[all.indexOf(a)].filter(o=>home.has(o)).sort((u,v)=>Math.hypot(u.c[0]-a.c[0],u.c[1]-a.c[1])-Math.hypot(v.c[0]-a.c[0],v.c[1]-a.c[1]))[0]
+     if(near){home.set(a,home.get(near));left=true}
+   }
+ }
+ for(const a of all)if(!home.has(a))spread(a,[],()=>true)
+ return Object.fromEntries(all.map(a=>[a.id,middle(home.get(a).flatMap(v=>v.b.p)).map(round)]))
+}
 // One property: a shared style and the volumes that depart from it.
 export function obra(cp,source,style,volumes={}){
  const lot=finca(cp),ids=Object.keys(lot)
  for(const id of Object.keys(volumes))if(!lot[id])throw Error(`CP ${cp}: falta el BU ${id}`)
- const suelo=style.suelo??lot[ids[0]].p[0]
- return ids.filter(id=>volumes[id]!==null).flatMap(id=>casa(cp,id,source,{suelo,...style,...volumes[id]}))
+ const suelo=suelos(lot)
+ return ids.filter(id=>volumes[id]!==null).flatMap(id=>casa(cp,id,source,{suelo:suelo[id],...style,...volumes[id]}))
 }
 // Repeated houses: fn(volume, id) returns the volume style, null to skip it.
 export const conjunto=(cp,source,style,fn)=>obra(cp,source,style,Object.fromEntries(Object.entries(finca(cp)).map(([id,b])=>[id,fn(b,Number(id))])))
