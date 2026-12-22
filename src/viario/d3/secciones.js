@@ -62,10 +62,10 @@ const cordon=(id,k,a,b,w=1.95,tipo='parallel',inset=0)=>[id,k,a,b,w,tipo,inset]
 const fila=(id,k,a,b,w=1.85,inset=0)=>cordon(id,k,a,b,w,'unpainted',inset)
 export const aparcamiento=[
  cordon(farja,1,361,379,1.97),cordon(farja,-1,362,379),
- fila(cremaller,-1,368,424,1.6),fila(cremaller,-1,446,463,1.6),
+ fila(cremaller,-1,372.5,424,1.85,-.25),fila(cremaller,-1,446,463,1.85,-.25),
  // La valla del juego deja sitio para aparcar solo en la mitad norte.
  fila(servicio,1,426,408,1.6,-.35),
- [bateria,1,540,506,4,'angle'],
+ [bateria,1,540,506,4.9,'angle',-.9],
  cordon(boniche,1,-752,-728),
  // Sin coche frente a Cremaller: el que gira hacia el mar abre la curva.
  cordon(boniche,1,-714,-706.5),cordon(boniche,1,-696.5,-690),cordon(boniche,1,-678,-650),
@@ -74,7 +74,7 @@ export const aparcamiento=[
  cordon(boniche,-1,-560,-554.5,1.95,'pmr'),cordon(boniche,-1,-554.5,-470),
  fila(romerets,-1,362,369),fila(romerets,-1,378,407),fila(romerets,-1,416,438),
  fila(romerets,-1,478,538),
- fila(norte,1,414,393,1.85,-.2),fila(norte,1,389,383,1.85,-.2),fila(norte,1,378,363,1.85,-.2),
+ fila(norte,1,414,393,1.9,-.25),fila(norte,1,389,383,1.9,-.25),fila(norte,1,378,363,1.9,-.25),
  cordon(avenida,1,364,404,2.01),cordon(sur,-1,538,472,2),
  fila(mar,1,-404,-385),fila(mar,1,-372,-327),fila(mar,1,-306,-213),
  // Al este de X = −260 la valla deja medio metro de acera. No se aparca.

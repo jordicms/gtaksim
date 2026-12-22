@@ -35,12 +35,12 @@ export function dibuja(view){
  rumbo(tren,478,1.5);rumbo(tren,478,-1.5,0,true)
  mediana({run,gravel,height,batch,plants})
  // Batería junto a la vía: arcén a poniente y tres bandas de aviso.
- for(const d of [-2.15,2.05])marca(bateria,d,{a:540,b:499,trazo:1.8,paso:4.2})
- for(const z of [519.5,516,512.5])barra(bateria,z,-2,1.95,.5)
+ for(const d of [-2.15,1.12])marca(bateria,d,{a:540,b:499,trazo:1.8,paso:4.2})
+ for(const z of [519.5,516,512.5])barra(bateria,z,-2,1.02,.5)
  rumbo(bateria,502,-.5)
  // Isla cebreada donde acaba la batería.
  const q=run(bateria)
- for(let i=0;i<4;i++){const s=q.chain(503-i*1.5);linea(q.at(s,2.25),q.at(s+.9,3.6-i*.3),.22)}
+ for(let i=0;i<4;i++){const s=q.chain(503-i*1.5);linea(q.at(s,1.35),q.at(s+.9,2.9-i*.3),.22)}
 
  // Boniche. Isla cebreada antes de Romerets y zigzag de los dos garajes.
  const b=run(boniche)

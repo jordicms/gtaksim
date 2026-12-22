@@ -33,7 +33,7 @@ export function configura(plan,map){
  carril(bateria,-.5)
  carril(cruce,0)
  // Dos sentidos sobre calzadas que no están centradas en el eje.
- carril(nou,1.55,1.2)
+ carril(nou,1.42,1.2)
  carril(tren,1.55)
  carril(sur,1.75,1.6)
  carril(ensanche,1.75)
