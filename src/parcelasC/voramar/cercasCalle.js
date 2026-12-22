@@ -35,7 +35,8 @@ const monte=[
  ...cerca(1543,0,'F1543',{id:'n',desde:20.6,...verde(1.95),pilar:dos(),huecos:[porton(30,3.6,1.85,'#e8e6df','lamasBlancas')]}),
  ...cerca(1542,0,'E',{...verde(1.95),pilar:dos(),huecos:[porton(14,3.6,1.85,hierro,'barras'),hoja(38,1.2,1.8)]}),
  ...cerca(1610,0,'F1610',{wall:[1.05,.26,'#efe8d8','viejo',canto],...barrotes(.75),seto:[1.7,.7,.4,.9],pilar:[6,.42,1.9,'#efe8d8',canto],huecos:[porton(13,3.6,1.85,'#6d2f2a','liston'),hoja(33,1.2,1.8,'#6d2f2a','liston')]}),
- ...cerca(1540,0,'F1540',{wall:[1,.28,piedra,'mamposteria',canto],...barrotes(.85),seto:[1.75,.7,.4,.8],pilar:[7.6,.45,1.95,piedra,canto],pierFinish:'mamposteria',huecos:[porton(20,3.6,1.9,nogal,'liston'),hoja(41,1.2,1.85,nogal,'liston')]})
+ ...cerca(1540,0,'F1540',{hasta:30.65,wall:[1,.28,piedra,'mamposteria',canto],...barrotes(.85),seto:[1.75,.7,.4,.8],pilar:[7.6,.45,1.95,piedra,canto],pierFinish:'mamposteria',huecos:[porton(20,3.6,1.9,nogal,'liston')]}),
+ ...cerca(1540,0,'F1540',{desde:30.65,id:'b',wall:[1,.28,piedra,'mamposteria',canto],...barrotes(.85),seto:[1.75,.7,.4,.8],pilar:[7.6,.45,1.95,piedra,canto],pierFinish:'mamposteria',huecos:[hoja(41,1.2,1.85,nogal,'liston')]})
 ]
 // Baladres y Conde Bau.
 const conde=[

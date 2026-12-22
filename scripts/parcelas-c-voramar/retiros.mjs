@@ -3,6 +3,7 @@
 //   node scripts/parcelas-c-voramar/retiros.mjs
 import {readFile,writeFile} from 'node:fs/promises'
 import {survey} from '../../src/survey.js'
+import {edge,outer} from '../../src/viario/curbs.js'
 import {lados} from '../../src/parcelasC/voramar/huellas.js'
 
 // Retranqueo que necesita cada tramo para no pisar la acera medida en C7–C9:
@@ -34,6 +35,23 @@ function dibujada(a,x,u){
  }
  return far
 }
+// Las calles estrechas de C7 no tienen canal: su línea catastral va a veces por
+// la calzada. Cada cierre deja libre el bordillo y el paso mínimo de una acera.
+const secciones=Object.values(street.viario).filter(v=>v?.runs?.values&&v.gates).flatMap(v=>[...v.runs.values()])
+ .filter(r=>r.p?.some?.(([x,z])=>x>-820&&x<260&&z>-2060&&z<-1160)??true)
+function seccion(q,x){
+ let need=0
+ for(const r of secciones){
+   const {s,d}=r.project(...q)
+   if(!(Math.abs(d)<7)||s<.3||s>r.length-.3)continue
+   const c=r.at(s,0),e=r.at(s,1),n=[-x[1],x[0]].map(v=>-v),k=Math.sign((e[0]-c[0])*n[0]+(e[1]-c[1])*n[1])
+   if(Math.abs((e[0]-c[0])*n[0]+(e[1]-c[1])*n[1])<.8)continue
+   const b=edge(r,s,k),w=outer(r,s,k)-b,here=(q[0]-c[0])*n[0]+(q[1]-c[1])*n[1]
+   const limit=b+(w<.65?.2:Math.min(w+.06,.86))
+   if(here>-2.6&&here<limit)need=Math.max(need,limit-here)
+ }
+ return need
+}
 const retiros={}
 for(const cp of Object.keys(lados))lados[cp].map(t=>t.split(' ').map(q=>q.split(',').map(Number))).forEach((p,n)=>{
  const row=p.slice(1).map((b,j)=>{
@@ -44,7 +62,8 @@ for(const cp of Object.keys(lados))lados[cp].map(t=>t.split(' ').map(q=>q.split(
      need=Math.max(need,.06-acera([a[0]+x[0]*u,a[1]+x[1]*u],cp<1628))
      if(cp<1628)need=Math.max(need,dibujada(a,x,u)+.12)
    }
-   return Math.min(2.2,Math.round(need*100)/100)
+   for(let u=.1;u<l;u+=.5)need=Math.max(need,seccion([a[0]+x[0]*u,a[1]+x[1]*u],x))
+   return Math.min(3.2,Math.round(need*100)/100)
  })
  // Los chaflanes cortos siguen a los tramos largos de los lados.
  if(cp<1628){

@@ -41,7 +41,9 @@ const estelles=[
  ...cerca(1565,0,'E',{...verde(1.9),pilar:dos(),huecos:[porton(8,3.6,1.85,hierro,'barras')]}),
  // La Sardana: muro blanco que baja en medias lunas con reja verde.
  ...cerca(1566,0,'F1566',{wall:[.8,.32,blanco,'viejo'],top:[.85,'barras',verdes,1.75],noRim:true,pilar:[3.3,.75,1.75,blanco,blanco],huecos:[hoja(6.6,1.2,1.7,verdes),porton(42.5,3.4,1.75,verdes,'barras')],numeros:[[12,.5,'LA SARDANA',.14,'#4b4945',blanco]]}),
- ...cerca(1567,1,'F1567',{id:'e',...muro(1.7,crema),pilar:dos(crema),casas:[15,[porton(0,3.6,1.9,'#4b5052','barras'),hoja(0,1.1,1.85,'#4b5052','lisa')],[3]]}),
+ // La línea catastral da aquí un quiebro sobre la calzada: se cierra en recto.
+ ...cerca(1567,1,'E',{id:'q',puntos:[[-470.7,-1327.35],[-464.8,-1327.45]],...muro(1.7,crema)}),
+ ...cerca(1567,1,'F1567',{id:'e',desde:7.15,...muro(1.7,crema),pilar:dos(crema),casas:[15,[porton(0,3.6,1.9,'#4b5052','barras'),hoja(0,1.1,1.85,'#4b5052','lisa')],[3]]}),
  ...cerca(1567,0,'F1567',{...muro(1.7,crema),pilar:dos(crema),huecos:[porton(9.4,4,1.95,'#4b5052','puntas')],numeros:[[13.2,1.35,'RESIDENCIAL ZEUS',.15,'#8a6b1c','#f3dc6a']]}),
  ...cerca(1573,0,'F1573',{wall:[.55,.26,'#c9a78e','viejo'],top:[1,'celosia','#b5563c',1.6],noRim:true,pilar:[5,.42,1.7,'#c9a78e',canto],huecos:[porton(15.6,3.4,1.75,'#8b9298','barras')]}),
  ...cerca(1611,0,'E',{...verde(1.95),pilar:dos(),huecos:[porton(12,3.6,1.85,hierro,'barras'),hoja(46,1.2,1.8)]}),
