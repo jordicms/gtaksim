@@ -2,6 +2,8 @@
 
 [B4.3](b43.md) · [Todos los accesos con sus cotas](umbrales-este.csv)
 
+**Respuesta.** Las plazas de estas tablas ya están resueltas en viario, con la hoja de Gregal 14 y del portillo del 12 repuesta. Las medidas de abajo son las de antes. [Decisiones](../../viario-b4/portones.md#b43-a-b46--resueltos).
+
 No se ha cambiado ninguna traza, bordillo, paso ni aparcamiento. X, Z e Y van en metros del juego. «Libre» es la mayor franja recta que queda ante el acceso al descontar los coches aparcados.
 
 <a id="b43"></a>
