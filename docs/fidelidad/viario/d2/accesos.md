@@ -1,6 +1,6 @@
 # D2 · Dos llegadas a Aquarama y el paso a Els Terrers
 
-[Volver a la propuesta](README.md) · [Mediciones](lecturas.md) · [Fotos de calle](calle.md) · [Trazas y controles](controles.json)
+[Volver a la ficha de D2](README.md) · [Estudio previo](estudio.md) · [Mediciones](lecturas.md) · [Fotos de calle](calle.md) · [Trazas y controles](controles.json)
 
 Pruebas sobre `02aa7ef`, con D1 y sin modificar el motor para D2. Origen de los trayectos en coche en la [salida 12 de D1](../d1/jugar.html), X = −1056,40 y Z = 713,40. Las distancias siguen la red. Los puntos entre paréntesis indican X y Z locales en metros.
 

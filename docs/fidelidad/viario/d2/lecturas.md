@@ -1,6 +1,6 @@
 # D2 · Cómo repetir el estudio
 
-[Propuesta del corredor](README.md) · [Encuentros con el parque y la playa](accesos.md)
+[Ficha de D2](README.md) · [Estudio previo](estudio.md) · [Encuentros con el parque y la playa](accesos.md)
 
 La base jugable es `02aa7ef` en la rama `fidelidad/viario-d1-167`. La revisión `2603a3c` cambió documentación y alcance hasta D1. No hay un plan de D2 activo en el motor. Las mediciones sirven para preparar y repetir la comparación tras integrar D1.
 

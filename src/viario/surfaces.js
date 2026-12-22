@@ -103,7 +103,9 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
        const h=rise(r,a,k),j=rise(r,b,k)
        // The kerb face is a real vertical surface. Its top follows the ramp.
        const walk=(l,u,c,lift=0,layer=paving)=>{
-         const inner=(s,e,y,f)=>q(s,k*(e+(outer(r,s,k)-e)*f),y+lift)
+         // Donde la acera acaba, su trasdós muere en el bordillo y no
+         // cruza la calzada hasta el eje.
+         const inner=(s,e,y,f)=>q(s,k*(e+Math.max(0,outer(r,s,k)-e)*f),y+lift)
          layer.quad(inner(a,x,h,l),inner(b,z,j,l),inner(b,z,j,u),inner(a,x,h,u),c)
        }
        if(!shared){

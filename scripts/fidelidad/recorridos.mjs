@@ -128,7 +128,7 @@ function observe(){
  for(const pos of visits){
    assert.ok(s.safe(pos,.34),'Observador sin espacio en '+fp(pos))
    s.resetTrafficClock()
-   jump(s,{point:[-272,938],walk:pos,look:1,time:943})
+   jump(s,{point:guion.coche??[-272,938],walk:pos,look:1,time:943})
    assert.ok(dist(pos,s.car)>240)
    const walkers=new Set(),cars=new Set()
    let wait=0,slow=''

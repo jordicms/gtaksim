@@ -1,5 +1,6 @@
 import {rasante} from './viario/d1/rasante.js'
 import {desnivel} from './viario/c9/rasante.js'
+import {sinEspigon} from './viario/d2/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
 import {innLevel,montornesLevel} from './bancales.js'
 import {desertProfile} from './desert.js'
@@ -195,12 +196,12 @@ export function elevation(map){
      const u=clamp(1-Math.hypot(x-peak[0],z-peak[1])/440,0,1)
      h=Math.min(730,h+lift*u*u*(3-2*u))
    }
-   const inland=Math.max(0,lineX(map.shore,z)-x-24)
+   const inland=Math.max(0,lineX(map.shore,z)-x-24-(frares?sinEspigon(x,z):0))
    // Keep the seafront grade modest despite rooftops in the coarse surface model.
    const transition=clamp((inland-380)/510,0,1)
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
-   const value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
+   let value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
    if(enlace&&x< -1067&&z>466&&z<720)return rasante(x,z,value)
    if(antiguaVia&&x>18&&x<180&&z> -1851&&z< -1752)return value+desnivel(x,z)
    if(antiguaVia&&x> -498&&x< -382&&z< -1528&&z>=-1620)return value+terraplen(x,z)
@@ -209,7 +210,10 @@ export function elevation(map){
    // Return to the road grade beyond the screen and service entrance.
    if(sala&&x> -1086&&x< -1028&&z>977&&z<1049){
      const u=clamp(Math.min((x+1086)/11,(-1028-x)/16,(z-977)/14,(1049-z)/15),0,1)
-     return value+(30.51-value)*u*u*(3-2*u)
+     // The park starts twelve metres before this bed ends. Carry the
+     // level on to its decks, or the road jumps at the shared corner.
+     value+=(30.51-value)*u*u*(3-2*u)
+     if(!parque||z<=1037)return value
    }
    // The park has three decks. The pools, hedges and flumes meet on
    // level ground. Keep the two descents between their surveyed rims.

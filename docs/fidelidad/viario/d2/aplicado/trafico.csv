@@ -1,0 +1,21 @@
+x,z,coches,peatones,espera_max_s,x_espera,z_espera,via
+-1060.84,800.27,39,27,4.20,-1053.17,873.70,Carrer dels Frares
+-1070.37,904.48,55,26,0.75,-1050.52,1039.07,Benicàssim
+-1034.54,955.60,55,29,2.95,-1053.17,873.70,Carrer dels Frares
+-959.13,890.24,51,30,0.75,-1050.05,874.36,Carrer dels Frares
+-770.85,939.30,28,29,2.15,-689.27,947.69,Carrer dels Frares
+-705.91,923.00,33,29,4.20,-606.33,973.67,Carrer dels Frares
+-648.14,952.82,33,25,3.25,-700.75,940.02,Avinguda del Ferrocarril
+-577.02,989.55,54,25,3.70,-606.33,973.67,Carrer dels Frares
+-512.85,1000.73,49,26,6.05,-606.35,973.73,Carrer dels Frares
+-597.62,935.49,32,27,3.75,-708.69,941.87,Carrer dels Frares
+-458.26,1017.02,40,25,2.15,-493.45,1016.65,Carrer dels Frares
+-445.83,1029.54,45,26,1.75,-415.43,941.23,Gran Avinguda Jaume I
+-408.75,914.83,40,27,3.90,-412.04,1049.47,Gran Avinguda Jaume I
+-419.17,965.18,38,25,3.70,-412.04,1049.47,Gran Avinguda Jaume I
+-404.94,1065.89,41,27,3.50,-409.53,1058.52,Gran Avinguda Jaume I
+-366.47,925.93,42,27,1.25,-475.06,1015.63,Carrer d'Albacete
+-330.02,1027.72,35,27,28.35,-414.15,984.30,Gran Avinguda Jaume I
+-259.96,1035.82,34,25,3.85,-132.47,1043.81,Avinguda de Ferrandis Salvador
+-190.02,1026.98,29,29,7.65,-132.48,1043.85,Avinguda de Ferrandis Salvador
+-308.29,1054.71,34,25,3.30,-414.15,984.30,Gran Avinguda Jaume I

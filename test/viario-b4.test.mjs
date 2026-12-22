@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {collides,dist,move,yaw} from '../src/geo.js'
+import {collides,dist,move,segment,yaw} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
 import {overlap} from '../src/contact.js'
-import {trafficModel} from '../src/vehicles.js'
+import {fleet,trafficModel} from '../src/vehicles.js'
 import {inA,profileA} from '../src/viario/sections.js'
 import {edge,outer,opening} from '../src/viario/curbs.js'
 import {runningLane} from '../src/viario/traffic.js'
@@ -14,6 +14,8 @@ import {enB1} from '../src/viario/b1/secciones.js'
 import {enB2} from '../src/viario/b2/secciones.js'
 import {enB3} from '../src/viario/b3/secciones.js'
 import {enB5} from '../src/viario/b5/secciones.js'
+import {bocas as medidas,maniobra} from '../scripts/viario-b4/portones.mjs'
+import {portones,despejadas} from '../src/viario/b4/plan.js'
 import {enB4,perfiles,acceso,aparcamiento,pasos,limites,deA} from '../src/viario/b4/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -275,4 +277,54 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
  assert.equal(conEje.length,9)
  const eje=lineas.filter(([p,q,w])=>w===.112)
  assert.ok(eje.length>=30&&eje.every(([p])=>conEje.some(r=>r.project(...p).d<.01)))
+})
+
+// Portones de B4.1 en docs/fidelidad/parcelas/b4/viario.md. El portillo
+// de la villa se comprueba a pie. Los cuatro coches, en el script.
+test('Elíes, Peris y Querol · cada portón queda libre en toda su luz, sin quitar las plazas del resto',()=>{
+ for(const p of portones){
+   assert.ok(!b.slots.some(t=>[0,1.52,-1.52].some(d=>collides(p.p,...move(t.p,t.a,d),.9))),'plaza ante '+p.p[0])
+   assert.ok(!parked.some(c=>collides(p.p,...c.p,.9)),'coche ante '+p.p[0])
+ }
+ for(const [n,[id,p,luz]] of Object.entries(medidas)){
+   const r=run(id),{s,offset}=r.project(...p),k=Math.sign(offset)
+   // De la calzada a la hoja en toda la luz, con el radio de un peatón.
+   for(let u=-luz/2+.35;u<=luz/2-.35;u+=.3)for(let d=r.w/2;d<Math.abs(offset)-.72;d+=.2)
+     assert.ok(game.walkable(r.at(s+u,k*d)),n+' a '+d.toFixed(2))
+   // La acera sigue de largo por delante de la boca.
+   for(let u=-6;u<=6;u+=.25)assert.ok(game.walkable(r.at(s+u,k*(edge(r,s+u,k)+.72))),n+' acera')
+ }
+ // Tramos largos de Elíes y Peris siguen con sus coches.
+ const plazas=id=>b.slots.filter(t=>t.id===id).length
+ assert.ok(plazas(23957917)>=20&&plazas(246433480)>=14&&plazas(223025596)>=18)
+ // Uso sin confirmar: Elíes 18 (obra) y el patio de Querol 24 no se reservan.
+ for(const p of [[-756.001,68.612],[-868.311,49.007]])assert.ok(!portones.some(t=>dist(t.p[0],p)<9))
+})
+test('Colón · las cuatro bocas del 7 y el 9 quedan sin coches delante',()=>{
+ const via=way(23957571),i=via.p.findIndex(p=>p[0]===-873.8)
+ for(const [x,z] of [[-851.79,155.679],[-846.602,155.938],[-842.942,156.12],[-839.271,156.304]]){
+   const h=segment(x,z,via.p[i],via.p[i+1])
+   assert.ok(h.t>0&&h.t<1&&h.d<6)
+   for(let t=.18;t<=1;t+=.02)assert.ok(game.walkable([x+(h.x-x)*t,z+(h.z-z)*t]),x)
+ }
+ for(const p of despejadas){
+   assert.ok(!parked.some(c=>dist(c.p,p)<3))
+   assert.ok(game.safe(p,1.02))
+ }
+ // El resto de la fila de Colón, en ambas aceras, no se ha movido.
+ assert.equal(parked.filter(c=>c.p[0]>-873&&c.p[0]<-812&&segment(...c.p,via.p[i],via.p[i+1]).d<4).length,4)
+})
+test('Portones de B4.1 · la furgoneta entra, se detiene ante la hoja y sale marcha atrás sin roces',()=>{
+ const car=simulation(map),[pinar,cala]=['pinar','cala'].map(id=>fleet.find(c=>c.id===id))
+ // La Cala barre más atrás en el hueco más estrecho de la batería.
+ for(const [n,coche] of [...Object.keys(medidas).map(n=>[n,pinar]),['elies-azul',cala]]){
+   const m=maniobra(map,car,n,coche),caso=n+' '+JSON.stringify(m)
+   assert.equal(m.coche,coche.id)
+   assert.equal(m.roces,0,caso)
+   assert.equal(m.velocidad,0,caso)
+   assert.ok(m.llegada<.85&&m.giro>1.3,caso)
+   assert.ok(m.salida<.05,caso)
+   // Termina sobre la calzada, sin subir a la acera ni a la mediana.
+   assert.ok(Math.abs(m.carril)+coche.size[1]<=run(medidas[n][0]).w/2+.2,caso)
+ }
 })

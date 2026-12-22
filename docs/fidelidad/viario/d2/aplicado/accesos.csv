@@ -1,0 +1,5 @@
+casilla_del_eje,via,nombre,parcela,lado,x_puerta,z_puerta,x_bordillo,z_bordillo,ancho_m,rebaje,cota_terreno_m,resalto_bordillo_m
+"-3,5",24018662,"Carrer dels Frares",16817,derecha,-372.27,1037.43,-372.45,1036.20,1.28,no,2.69,0.111
+"-3,5",515062904,"Carrer dels Frares",16825,derecha,-432.21,1041.78,-431.52,1037.06,1.24,no,3.22,0.111
+"-3,5",1551509162,"Carrer d'Albacete",16826,izquierda,-459.80,1054.69,-462.38,1054.87,1.24,no,3.44,0.111
+"-3,5",1551509162,"Carrer d'Albacete",16827,izquierda,-458.34,1075.46,-460.91,1075.65,1.24,no,3.39,0.111

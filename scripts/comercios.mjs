@@ -383,6 +383,8 @@ function approach(map,used){
      // Avoid blocking the nose-in row in front of the long wall
      // in Mossén Elíes, including when leaving in a borrowed car.
      if(id==='lavamac-benicassim'&&p[1]< -48.6)continue
+     // Do not stop across the garage at Querol 34, now clear of parked cars.
+     if(id==='kilkenny-centro-de-ingles'&&p[1]<125)continue
      // Leave space to swing out of all six bays when arriving at the 7.
      if(id==='33studio'&&p[0]> -884&&p[0]< -826&&p[1]>359)continue
      if(!s.safe(p,2))continue
