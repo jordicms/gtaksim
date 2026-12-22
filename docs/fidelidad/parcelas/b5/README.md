@@ -55,6 +55,7 @@ Los recuentos son del fotograma completo. No miden fluidez ni memoria en un tel�
 | `src/blocks.js` | Un paño de balcones deducido cede si la cara declara `ownTerraces`. Hoy solo lo hace la cara de Venecia (BU 1205), donde se dibujaban dos terrazas superpuestas. |
 | `test/balconadas.test.mjs` | Comprueba que ese paño, y solo ese, queda sustituido. |
 | `test/parcelas-b3.test.mjs` | La cuenta de 31 vados heredados se limita a las fincas de B3. La Corte 38 y 40 usan el mismo mecanismo y suman dos. |
+| `test/parcelas-b4.test.mjs` | Las filas de B4 se eligen por identificador. Antes se elegían por la marca `b4`, que B5 también usa porque abarata el dibujo de los muros. |
 
 ## Qué queda abierto
 
