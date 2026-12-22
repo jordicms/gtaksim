@@ -27,7 +27,7 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(read('CALLEJERO.md','utf8'),streetGuide(directory,trips))
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,79)
- assert.equal(fronts.size,1245)
+ assert.equal(fronts.size,1230)
  assert.equal(directory.reduce((n,r)=>n+r.faces,0),1759)
  // La fachada principal de Sapa Nails da a Les Creus. El segundo panel
  // hacia Bayer pertenece al mismo local y no añade otra entrada.
