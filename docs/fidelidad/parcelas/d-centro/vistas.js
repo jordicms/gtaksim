@@ -38,7 +38,7 @@ const vistas=[
 {"id": "64-tauro", "cell": "−6,4", "title": "Caravanes Tauro, frente", "solo": true},
 {"id": "74-karts", "cell": "−7,4", "title": "Karts del Mas dels Frares", "solo": true},
 {"id": "84-frares-tossalet", "cell": "−8,4", "title": "Frares y Tossalet", "solo": true},
-{"id": "94-camp", "cell": "−9,4", "title": "Campo junto a la autopista", "solo": true},
+{"id": "94-camp", "cell": "−9,4", "title": "Campo junto al camino", "solo": true},
 {"id": "95-camp", "cell": "−9,5", "title": "Campo", "solo": true},
 {"id": "03-mar", "cell": "0,3", "title": "Playa y mar", "solo": true}
 ]

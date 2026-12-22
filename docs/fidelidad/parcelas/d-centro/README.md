@@ -14,7 +14,7 @@ Doce casillas: X de −5 a 0 en Z 3, X de −9 a −6 en Z 4, y X −9 y −8 en
 | −6,4 | La nave de Caravanes Tauro. El frente ya estaba hecho. Se rehacen las otras caras, que tenían ventanas de vivienda. | [Desde el campo](comparar.html#64-nacional) | 1 y vista |
 | −7,4 | Los karts del Mas dels Frares ya estaban hechos a mano y se conservan. | [Karts](comparar.html#74-karts) | vista |
 | −8,4 | Campo y pista de karts. Sin edificios por hacer. | [Frares y Tossalet](comparar.html#84-frares-tossalet) | vista |
-| −9,4 | Campo junto a la autopista. Sin edificios. | [Campo](comparar.html#94-camp) | vista |
+| −9,4 | Campo junto al camino. Sin edificios. | [Campo](comparar.html#94-camp) | vista |
 | −8,5 | Una caseta de hormigón de 8 m². Pasa de casa con ventanas a cubo ciego. La pintada real no se copia. | [Caseta](comparar.html#85-tossalet) | 1 |
 | −9,5 | Campo. Sin edificios. | [Campo](comparar.html#95-camp) | vista |
 | 0,3 | Playa y mar. Sin edificios. | [Orilla](comparar.html#03-mar) | vista |
