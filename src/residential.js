@@ -2,6 +2,7 @@ import * as T from 'three'
 import {Batch,Surface,box,ball,tube,texture,grain,contactPatch,label,PI} from './art.js'
 import {access,dropped,junctions,lo,hi,returns} from './survey.js'
 import {random} from './geo.js'
+import {medidoDSur} from './parcelasD/sur/ferrandis.js'
 import {bark,plume,planar} from './materials.js'
 import {streetFinish} from './pbr.js'
 
@@ -199,6 +200,8 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
       [798.8,16.7,8.9,10.8,6.5],[762,16.57,10.86,49,6.5],[687,14.44,11,9.7,6.5]]){
    const base=height(...pos(z,d))+y-.04
    const pt=(u,v,h=0)=>{const a=angle(z);return [street.x(z)+d+Math.cos(a)*u-Math.sin(a)*v,base+h,z+Math.sin(a)*u+Math.cos(a)*v]}
+   // Measured villas already carry their own roof.
+   if(medidoDSur(1,z))continue
    const ridge=Math.max(.31,l/2-w*.32)
    for(const k of [-1,1]){
      roofs.quad(pt(w/2*k,-l/2),pt(w/2*k,l/2),pt(0,ridge,1.31),pt(0,-ridge,1.31),'#bd7149',w*2,l*4)
