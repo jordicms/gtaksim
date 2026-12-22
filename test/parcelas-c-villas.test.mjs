@@ -31,7 +31,9 @@ test('C villas · cada fachada corresponde a su BU y se puede construir',()=>{
    seen.add(id+'/'+i)
    assert.ok(matches(buildings[id],i,key,spec),id+'/'+i)
  }
- forms(...new Set(alzadosCVillas.map(a=>a[0])))
+ // Los edificios con locales reparten su receta en dos y los cubre shops.test.
+ const locales=new Set([1455,1527,1955,1966,2112,2193,2202,2284,2286,3312])
+ forms(...new Set(alzadosCVillas.map(a=>a[0]).filter(i=>!locales.has(i))))
 })
 test('C villas · los acabados existen en la lámina de piezas',()=>{
  const surface={tri(){}},names=new Set()
