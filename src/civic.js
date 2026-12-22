@@ -133,6 +133,9 @@ export function openCourt(b){
  // footprint with the shops and upper terraces of the two-level court.
  const [x,z]=b.p[0]
  if(x===-151.3&&z===2276.3&&b.p.length===37||x===-150.8&&z===2271.1&&b.p.length===34)return true
+ // Two strips along the service lane behind Vicent Fuentes (24037148) are
+ // its paving, as the PNOA orthophoto shows. Cars drive over both.
+ if(b.levels===1&&(x===-743.4&&z===1956.9&&b.p.length===8||x===-775.6&&z===2056.3&&b.p.length===7))return true
  // The Santa Àgueda school plot and its two ball courts are open ground
  // in the PNOA orthophoto. Only the buildings inside them stand up.
  if(b.levels===1&&(x===-1395.4&&z===-245.1&&b.p.length===67||schoolCourts.has(b.p[0]+'/'+b.p.length)))return true
