@@ -1,6 +1,7 @@
 import test from 'node:test'
 import {paseoMedido} from '../src/parcelasB5/norte/tapiasPaseo.js'
 import {paseoCasco} from '../src/parcelasC/casco/paseo.js'
+import {paseoVillas} from '../src/parcelasC/villas/tapiasFrente.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,yaw,segment} from '../src/geo.js'
@@ -412,8 +413,9 @@ test('Artola · las cinco tapias sustituyen exactamente los dos grupos de jardí
  assert.deepEqual(extremos(garden.filter(replaced)),tramosJardin([[-195.45,16],[-129.9,6]]))
  // B5 mide el tramo contiguo de Bernat Artola, de La Corte 23 a Ordesa, y
  // el casco, las villas de Artola 3 a 22 que cierran hacia el mar.
- const b5=paseoMedido(map),casco=paseoCasco(map)
- const retained=base.filter(t=>!replaced(t)&&!(t.kind!=='sea'&&(b5(t.p[1])||casco(t.p[1]))))
+ // C mide además el paseo de les Vil·les, de Pilar Coloma a las torres.
+ const b5=paseoMedido(map),casco=paseoCasco(map),villasC=paseoVillas(map)
+ const retained=base.filter(t=>!replaced(t)&&!(t.kind!=='sea'&&(b5(t.p[1])||casco(t.p[1])||villasC(t.p[1]))))
  // Se conserva cada muro restante, incluido el pretil.
  assert.deepEqual(villas,retained)
  // La tapia de Ordesa arranca en la esquina de Tamarindos, sin hueco.

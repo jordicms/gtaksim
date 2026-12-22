@@ -101,8 +101,9 @@ test('Un lindero se construye una vez y la acera, las placas y los comercios sig
      assert.ok(hit(...point(u,-length/2),.03))
    }
  }
- // Cada cierre medido retira su jardín deducido: se exige por jardín, no en total.
- assert.ok(plots.length>800&&ends.size>1.6*plots.length)
+ // Un jardín medido sustituye los dos laterales del deducido.
+ const medidos=lotPlan(data).rows.filter(t=>t.yard!=null).length
+ assert.ok(ends.size+2*medidos>1700)
  const above=buildingIndex(obstacles.filter(t=>t.setback||t.party))
  for(const t of trips){
    if(t.walk)assert.ok(!above(...t.walk,.46),t.id)
