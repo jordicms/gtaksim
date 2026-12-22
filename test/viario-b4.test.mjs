@@ -45,11 +45,14 @@ test('B4 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,100),b)
  assert.equal(lotAt(a,-600,-100),a)
  assert.equal(lotAt(a,-150,270),a.b5)
- assert.equal(lotAt(a,-600,400),undefined)
+ assert.equal(lotAt(a,-600,400),a.d3)
+ assert.equal(lotAt(a,-600,600),undefined)
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = 0',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA].sort((x,y)=>x-y))
+ // Los que siguen hacia el sur se comprueban en viario-d3.test.mjs.
+ const alNorte=compartidas.filter(r=>lots.some(l=>l!==b&&l!==a.d3&&l.runs.has(r.id)))
+ assert.deepEqual(alNorte.map(r=>r.id).sort((x,y)=>x-y),[...deA].sort((x,y)=>x-y))
  assert.equal(deA.length,8)
  for(const r of compartidas.filter(r=>a.runs.has(r.id))){
    const [w,left,right]=profileA(r.id),u=run(r.id),o=a.runs.get(r.id)

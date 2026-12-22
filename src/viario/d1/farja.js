@@ -58,7 +58,7 @@ export function margenes({viario,batch,height,palm,strip,paving,paint,asphalt}){
    carles.at(inicio+.1,k*1.87),.5,0,.004,'#ffffff')
  // La vía ciclista sobre el andén sigue la curva de la balaustrada.
  const carril=[[-1095.06,458.57],[-1084.96,459.64],[-1042.37,463.36],[-1033.51,464.32]]
- const este=[[-1017.78,466.02],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-900.02,424.01]]
+ const este=[[-1017.78,466.02],[-995.69,466.78],[-971.24,465.27],[-947.03,455.17],[-910.06,431.24],[-904.6,427.31]]
  // Muestrear la misma transición que utiliza el peatón, tanto al
  // subir desde Bodolz como en los dos rebajes del puente de Farja.
  function rampa(a,b){
@@ -87,6 +87,8 @@ export function margenes({viario,batch,height,palm,strip,paving,paint,asphalt}){
  }
  rampa(carril.at(-1),oeste)
  rampa(oriente,este[0])
+ // Baja hasta la calzada del puente, donde empieza D3.
+ rampa(este.at(-1),[-901.6,425.15])
  for(const linea of [carril,este])for(const [i,p] of linea.slice(1).entries()){
    const q=linea[i]
    strip(paving,q,p,2.24,0,.117,'#dfcdb0',.068)
