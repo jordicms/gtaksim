@@ -4,7 +4,6 @@
 {"id":"17-mar-4871s","sector":"E.norte","group":"17","arrival":{"walk":[-168,1322],"point":[-170.87,1313.82],"look":1.837048,"lift":0.0639,"time":655,"mode":3,"first":true}},
 {"id":"17-mar-4880","sector":"E.norte","group":"17","arrival":{"walk":[-177,1430],"point":[-174.76,1438.36],"look":1.34732,"lift":0.0639,"time":655,"mode":3,"first":true}},
 {"id":"17-playa-4871","sector":"E.norte","group":"17","arrival":{"walk":[-92,1330],"point":[-163.72,1334.44],"look":-1.249046,"lift":-0.1126,"time":655,"mode":3,"first":true}},
-{"id":"27-faro-4885","sector":"E.norte","group":"27","arrival":{"walk":[-242,1261],"point":[-250.48,1262.71],"look":1.978945,"lift":0.8837,"time":655,"mode":3,"first":true}},
 {"id":"27-faro-4886","sector":"E.norte","group":"27","arrival":{"walk":[-232,1262],"point":[-223.45,1263.86],"look":-3.058451,"lift":0.0639,"time":655,"mode":3,"first":true}},
 {"id":"27-faro-4891","sector":"E.norte","group":"27","arrival":{"walk":[-330,1258],"point":[-321.06,1259.71],"look":-2.71183,"lift":0.0639,"time":655,"mode":3,"first":true}},
 {"id":"27-cid-4887","sector":"E.norte","group":"27","arrival":{"walk":[-268,1304],"point":[-276.92,1304.92],"look":0.665969,"lift":0.0639,"time":655,"mode":3,"first":true}},
@@ -42,5 +41,6 @@
 {"id":"47-xarq-4845","sector":"E.norte","group":"47","arrival":{"walk":[-648.4,1358],"point":[-647.61,1349.44],"look":-2.140837,"lift":0.1527,"time":655,"mode":3,"first":true}},
 {"id":"47-xarq-4838","sector":"E.norte","group":"47","arrival":{"walk":[-653,1392],"point":[-652.76,1383.18],"look":-1.969319,"lift":0.1527,"time":655,"mode":3,"first":true}},
 {"id":"47-xarq-4833","sector":"E.norte","group":"47","arrival":{"walk":[-658,1396],"point":[-653.59,1388.62],"look":1.989021,"lift":0.2419,"time":655,"mode":3,"first":true}},
-{"id":"47-jordi-4836","sector":"E.norte","group":"47","arrival":{"walk":[-575.5,1345],"point":[-576.26,1335.87],"look":-1.886412,"lift":0.2419,"time":655,"mode":3,"first":true}}
+{"id":"47-jordi-4836","sector":"E.norte","group":"47","arrival":{"walk":[-575.5,1345],"point":[-576.26,1335.87],"look":-1.886412,"lift":0.2419,"time":655,"mode":3,"first":true}},
+{"id":"27-ferrandis-4885","sector":"E.norte","group":"27","arrival":{"walk":[-158,1316],"point":[-162.56,1323.5],"look":-0.974597,"lift":0.6966,"time":655,"mode":3,"first":true}}
 ]

@@ -8,7 +8,7 @@ Nueve casillas: X de −9 a −1 en Z 7. Cuatro concentran los edificios.
 |---|---|---:|
 | −1,7 | [Ferrandis Salvador](c17.md) | 7 |
 | −2,7 | [El Faro, el Cid, Felip II y Eivissa](c27.md) | 8 |
-| −3,7 | [Gran Avinguda, el Cid, Felip II y José Tárrega](c37.md) | 8 |
+| −3,7 | [Gran Avinguda, el Cid, Felip II y José Tárrega](c37.md) | 7 |
 | −4,7 | [Matilde Salvador, Xarq Al-Andalus y Jordi de Sant Jordi](c47.md) | 8 |
 | −6,7 | [Gimeno Tomás](c67.md) | 3 |
 | −5,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#57-campo) |
@@ -21,7 +21,7 @@ Nueve casillas: X de −9 a −1 en Z 7. Cuatro concentran los edificios.
 ## Cómo se ha hecho
 
 - **Fachadas.** `src/parcelasE/norte/` tiene un archivo por zona. Cada finca se describe con los huecos de su fachada y los reparte el compositor del casco. `torres.js` añade las terrazas de los bloques. `plano.js` sale de `scripts/parcelas-e-norte/plano.mjs`.
-- **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-e-norte/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son @@F fincas y @@P puertas.
+- **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-e-norte/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son 41 fincas y 131 puertas.
 - **Pasajes.** `pasajes.js` quita de los edificios cuatro huellas que son suelo pavimentado: las tres entradas de Matilde Salvador y un patio de Gimeno Tomás.
 - **Ferrandis Salvador.** La tapia supuesta de la avenida desaparece también aquí donde hay cierre medido.
 - **Límites.** Las CP 4812 y 4877, que D sur dejó fuera, están hechas aquí enteras.
