@@ -31,7 +31,7 @@ export const perfiles=new Map([
 export const ensanches=[
  [ferro,-1,1981,1799,.9],[jaumeNorte,-1,1808,1799,.9],[punta,1,-514,-748,.5],[gimenoMar,-1,-242,-378,1.1],
  [almenaraNorte,1,1811,1716,1.2],[columbretes,1,-823,-552,.6],[columbretesMar,1,-440,-483,2.9],
- [vicent,1,1981,1855,.7],[xivert,1,1981,1885,.6],[almenara,1,1911,1809,.95],[almenaraSur,1,1967,1910,2.6],
+ [vicent,1,1981,1855,.7],[xivert,1,1981,1885,.6],[almenara,1,1911,1809,.95],[almenaraSur,1,1967,1915.3,2.6],
  [torreblanca,-1,1981,1932,1.1],[puntaMar,1,-369,-341,2.4],[gimenoSur,-1,1862.5,1838,.9]
 ]
 export const guiadas=new Set(perfiles.keys())
@@ -62,8 +62,8 @@ export const aceras=[
  [jaumeNorte,-1,fondo([1787,7.95],[1816,7.7])],[jaumeNorte,1,fondo([1787,6.35],[1804,6.35],[1816,6.4])],
  [puntaMar,1,fondo([-512,2.45],[-370,2.45],[-369,5.3],[-341,5.3],[-340,2.45],[-323,2.45],[-320,1.95],[-314,1.95],[-312,2.45],[-204,2.45])],
  [almenaraNorte,-1,()=>4.55],
- [gimenoMar,-1,()=>6.6],[gimenoMar,1,()=>4.75],
- [columbretesMar,-1,fondo([-481,2.8],[-479,2.8],[-476,2.3],[-473,2.8],[-440,2.8])]
+ [gimenoMar,-1,()=>6.6],[gimenoMar,1,fondo([-300,4.8],[-237,4.75])],
+ [columbretesMar,-1,fondo([-481,2.8],[-479,2.8],[-478.3,2.3],[-473.6,2.3],[-472.9,2.8],[-440,2.8])]
 ]
 const abre=abreBocas(perfiles,enE4)
 export function bocas(runs,map,borde,trasdos){

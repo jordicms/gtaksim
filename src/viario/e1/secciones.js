@@ -11,8 +11,9 @@ export const ferro=145411797,senda=827671953,matilde=24035710,xarq=24035711,jord
  jaumeNorte=467797014,jaumeCuna=1017310420,jaumeGiro=467797011,jaumeSur=467797013
 
 // Ferrocarril cruza X = −720 en oblicuo y Eivissa cruza Z = 1440. Los dos se
-// resuelven aquí, con la senda hasta que se aparta bajo Gimeno Tomás.
-export const limites=[[-735,0,1260,1440],[-760,-735,1415,1440],[-262,-170,1440,1452]]
+// resuelven aquí, con la senda hasta que se aparta bajo Gimeno Tomás. La franja
+// del Faro, hasta Z 1272, es de D6.
+export const limites=[[-735,-407,1260,1440],[-407,-156.4,1272,1440],[-156.4,0,1260,1440],[-760,-735,1415,1440],[-262,-170,1440,1452]]
 export const enteras=new Set([eivissaMar])
 export const enE1=(x,z)=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d)
 

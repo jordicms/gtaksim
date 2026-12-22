@@ -116,7 +116,7 @@ export function lodgingPlan(map,obstacles=[],parked=[]){
  rail('senia',7.75,[[-9.15,-3.36],[3.43,8.78]],'hedge',2.47)
 
  area('bonaire',10.47,18,64,57)
- rail('bonaire',43.43,[[-4.35,7.64],[16.54,27.71]],'russet',.85)
+ rail('bonaire',43.43,[[-.95,7.64],[16.54,27.71]],'russet',.85)
  for(let i=0;i<5;i++){
    for(const k of [-1,1]){
      pot('bonaire',12.018+k*3.282,5.35+8.02*i,.391)

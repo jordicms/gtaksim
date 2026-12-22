@@ -43,7 +43,7 @@ export const sustituidas=new Set([senda,pista])
 export const glorietas=[{c:[-461.4,1699.4],isla:4.6,gorjal:6.4,fuera:12.3,verde:true}]
 
 export const pasos=[[jaumeNorte,1663.6],[jaumeSur,1731.8],[gimenoHotel,-549.5],[gimenoHotel,-483],
- [llegaEste,-436.6,5.45,1.95,saleEste]]
+ [llegaEste,-436.6,5.29,1.95,saleEste]]
 const fila=filas(perfiles)
 export const aparcamiento=[
  fila(severo,1,1682,1676.3,3.3),fila(severo,1,1654,1648,3.3),fila(severo,1,1638,1624.5,3.3),
@@ -58,7 +58,7 @@ export const aparcamiento=[
  [losa,-1,1652,1668,5.2,'across'],
  // Frente a los adosados, dos grupos de plazas en batería.
  fila(punta,1,-529,-536,2.85),fila(punta,1,-666,-673,2.85),
- [punta,-1,-682,-700.5,5.5,'across'],[punta,-1,-711,-728.5,5.5,'across'],
+ [punta,-1,-683.85,-700.5,5.5,'across'],[punta,-1,-711,-728.5,5.5,'across'],
  fila(almenara,1,1781,1774.5,3.25),fila(almenara,1,1766,1758.5,3.25),fila(almenara,1,1749.5,1742.5,3.25),fila(almenara,1,1729.5,1722.5,3.25),
  fila(gimenoMar,-1,-243.5,-251,4.55),fila(gimenoMar,-1,-257,-270.5,4.55),fila(gimenoMar,-1,-274,-304,4.55),
  fila(gimenoMar,-1,-313,-323.5,4.55),fila(gimenoMar,-1,-326.5,-338,4.55),fila(gimenoMar,-1,-360,-377,4.55),

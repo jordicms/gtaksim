@@ -11,8 +11,9 @@ export const ferro=145411797,senda=827671953,pista=878923039,xarq=24035711,jordi
  azahar=24035715,astoria=586081265,astoriaMar=24018935
 
 // Severo Ochoa y Gimeno Tomás a levante de X −710 empiezan en Z 1608 y se
-// resuelven con el lote siguiente, como la avenida desde Z 1608. Eivissa entera es de E1.
-export const limites=[[-900,-760,1260,1620],[-760,-735,1440,1620],[-735,-710,1440,1607.4],[-710,-600,1440,1606],[-600,-462,1440,1620],[-462,-424,1440,1608.4],[-424,-180,1440,1620],[-760,-735,1260,1415]]
+// resuelven con el lote siguiente, como la avenida desde Z 1608. Eivissa entera es
+// de E1, con su franja hasta Z 1452.
+export const limites=[[-900,-760,1260,1620],[-760,-735,1440,1620],[-735,-710,1440,1607.4],[-710,-600,1440,1606],[-600,-462,1440,1620],[-462,-424,1440,1608.4],[-424,-262,1440,1620],[-262,-180,1452,1620],[-760,-735,1260,1415]]
 export const enteras=new Set()
 export const enE2=(x,z)=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d)
 

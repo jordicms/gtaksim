@@ -65,9 +65,14 @@ for(const [id,data] of Object.entries(siguientes)){
      for(const from of e.r.one?[e.from]:[e.from,e.to]){
        const a=yaw(from.p,(from===e.from?e.to:e.from).p)
        const lane=runningLane(e,from,.75)
-       assert.ok(Math.abs(lane)+.88<=u.w/2+.011,u.id+' ancho de carril')
+       const cabe=Math.abs(lane)+.88<=u.w/2+.011
        for(let i=0;i<e.l;i+=.42){
          const p=move(from.p,a,i,lane)
+         // Un carril más abierto solo vale dentro del ensanche de su bordillo.
+         if(!cabe){
+           const {s,offset}=u.project(...p),k=Math.sign(offset)
+           assert.ok(opening(u,s,k)||Math.abs(offset)+.88<=edge(u,s,k)+.011,u.id+' ancho de carril en '+p)
+         }
          assert.ok(game.safe(p,1.02),u.id+' obstáculo en '+p)
          assert.ok(b.pavement(...p)<.031,u.id+' bordillo en '+p)
        }
@@ -78,9 +83,19 @@ for(const [id,data] of Object.entries(siguientes)){
  test(lot+' · pasos, vados, aceras y mobiliario dejan espacio de paso',()=>{
    assert.equal(b.marks.length,data.crossings.length)
    for(const m of b.marks){
-     const r=b.runs.get(m.id)
-     assert.equal(m.enter,-edge(r,m.s,-1))
-     assert.equal(m.leave,edge(r,m.s,1))
+     const r=b.runs.get(m.id),fila=data.crossings.find(c=>c[0]===m.id&&c[4]&&Math.abs(r.chain(c[1])-m.s)<.01)
+     if(fila){
+       // Una cebra para dos vías gemelas: va del bordillo de una al de la otra.
+       const otra=b.runs.get(fila[4])
+       for(const [d,k] of [[m.enter,-1],[m.leave,1]]){
+         const p=move(m.p,m.a,0,d)
+         const margen=[r,otra].map(q=>{const {s,offset}=q.project(...p);return Math.abs(Math.abs(offset)-edge(q,s,Math.sign(offset)))})
+         assert.ok(Math.min(...margen)<.06,m.id+' cebra sin llegar al bordillo, lado '+k+': '+margen)
+       }
+     }else{
+       assert.equal(m.enter,-edge(r,m.s,-1))
+       assert.equal(m.leave,edge(r,m.s,1))
+     }
      assert.ok(r.cuts.some(c=>Math.abs(c.s-m.s)<.01&&c.width>=3.2))
      assert.equal(lots.flatMap(l=>l.marks).filter(u=>dist(u.p,m.p)<.7).length,1)
      for(const k of [-1,1])assert.ok(rise(r,m.s,k)<.03,'Rebaje '+m.id)

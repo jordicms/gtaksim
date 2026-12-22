@@ -22,7 +22,7 @@ En la glorieta, quien entra cede a quien ya gira. Los coches que salen y los que
 
 ## Pendiente
 
-- Entre X −345 y −340 una tapia del juego llega casi a la calle y la acera de Gimeno Tomás baja a 1 m.
+- Entre X −345 y −340 la acera de Gimeno Tomás baja a 1 m. La valla del Bonaire, colocada a ojo, llegaba al bordillo y se ha recortado 3,4 m hasta el fondo de la acera.
 - Los accesos interiores de los aparcamientos siguen el trazado del mapa.
 
 ## Comprobado
