@@ -1,0 +1,105 @@
+import {huellas} from './huellas.js'
+import {pane} from '../../parcelasB3/casas.js'
+
+// Constructor de las fincas de Voramar. Cada fachada se escribe por el lado
+// al que mira y no por su clave: el contorno, la clave de cada cara y la
+// altura de los vecinos salen de huellas.js. x crece hacia el mar (E) y
+// z hacia el sur (S).
+export const hueco=pane
+const round=v=>Math.round(v*1000)/1000
+function parse(text){
+ const [head,path]=text.split('|'),[levels,h,code]=head.split(' ')
+ let q=[0,0]
+ const p=path.split(' ').map(t=>{const [x,z]=t.split(',').map(Number);q=[q[0]+x,q[1]+z];return q.map(v=>v/10)})
+ const marks=code.match(/.\*?/g)
+ const area=p.reduce((s,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*z},0)
+ const faces=p.map((a,i)=>{
+   const b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),s=Math.sign(area)/(l||1)
+   const n=[(b[1]-a[1])*s,-(b[0]-a[0])*s]
+   return {i,a,b,l,n,side:Math.abs(n[0])>Math.abs(n[1])?n[0]>0?'E':'O':n[1]>0?'S':'N',party:parseInt(marks[i],36),partial:marks[i].length>1}
+ })
+ return {levels:Number(levels),h:Number(h),p,faces}
+}
+const lots={}
+export const finca=cp=>lots[cp]??=Object.fromEntries(Object.entries(huellas[cp]).map(([k,t])=>[k,parse(t)]))
+export const key=({p,levels},i)=>[p[i],p[(i+1)%p.length],levels].join('/')
+
+// 'E' is the longest exposed face on that side, 'E2' the second one.
+export function face(b,name){
+ if(!/[A-Z]/.test(name))return b.faces[name]
+ const n=Number(name.slice(1)||1)-1
+ const open=f=>f.party<b.levels||f.partial
+ return b.faces.filter(f=>f.side===name[0]).sort((a,c)=>open(c)-open(a)||c.l-a.l)[n]
+}
+// Openings at a regular pitch, never closer than 40 cm to a corner.
+export function ritmo(l,[w,...rest],pitch=3.1){
+ const n=l<w+.7?l>1.5?1:0:Math.max(1,Math.round((l-.4)/pitch))
+ return Array.from({length:n},(_,j)=>pane(round((j+.5)/n),Math.min(w,l/n-.6),...rest))
+}
+function frame(b,f){
+ // u runs from left to right seen from the street, v into the house.
+ const x=[(f.a[0]-f.b[0])/f.l,(f.a[1]-f.b[1])/f.l],m=[(f.a[0]+f.b[0])/2,(f.a[1]+f.b[1])/2]
+ const us=b.p.map(q=>(q[0]-m[0])*x[0]+(q[1]-m[1])*x[1]),vs=b.p.map(q=>-((q[0]-m[0])*f.n[0]+(q[1]-m[1])*f.n[1]))
+ return [round(Math.max(...vs)),round(-Math.min(...us)-f.l/2),round(Math.max(...us)-f.l/2)]
+}
+// ['cuatro'|'dos', cara, subida, alero, color]. The depth comes from the ring.
+function roof(b,[kind,name,rise,eave=.413,tint]){
+ const f=face(b,name)
+ if(!f)throw Error('No hay cara '+name+' para la cubierta')
+ const [d,l,r]=frame(b,f)
+ return kind==='cuatro'?[f.i,{hip:[d,rise,eave,l,r,undefined,round(Math.min(d,f.l+l+r)/2+eave),tint]}]:
+   [f.i,{ridge:[d,rise,round(d/2),eave,tint,undefined,l,r]}]
+}
+const known=new Set(['plantas','caras','techo','hueco','bajo','paso','ciega','suelo'])
+const clean=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!known.has(k)))
+// estilo: any relief field plus
+//  hueco / bajo  window by default upstairs / on the ground floor
+//  paso          pitch of those windows
+//  plantas       [levels, height] of the built volume
+//  suelo         vertex that fixes the ground level
+// Every declared face replaces the default one; the rest keep sober openings.
+export function casa(cp,id,source,style){
+ const b=finca(cp)[id],levels=style.plantas?.[0]??b.levels,h=style.plantas?.[1]??b.h,step=h/levels
+ const {hueco:win,bajo:low=win,paso,ciega,caras={},techo}=style,common=clean(style)
+ const own=new Map()
+ for(const [name,spec]of Object.entries(caras)){
+   const f=face(b,name)
+   if(!f)throw Error(`CP ${cp} BU ${id}: no hay cara ${name}`)
+   own.set(f.i,typeof spec==='function'?spec(f.l,f):spec)
+ }
+ const roofs=(techo?(Array.isArray(techo[0])?techo:[techo]):[]).map(t=>roof(b,t))
+ const specs=b.faces.map(f=>{
+   const mine=own.get(f.i),k=Math.min(f.party,levels)
+   const covered=k>=levels&&!f.partial&&!mine
+   const base={...common,lightJoinery:true,ground:[],upper:[]}
+   const extra=Object.assign({},...roofs.filter(([i])=>i===f.i).map(r=>r[1]))
+   if(covered)return Object.keys(extra).length?{...base,...extra,plain:true,partyTop:round(h-.05)}:null
+   if(!k||f.partial){
+     // A face half hidden by a neighbour stays blind unless it is signed.
+     const plain=ciega||f.partial||f.l<1.2
+     return {...base,...(plain||mine?.loggias?{}:{ground:low?ritmo(f.l,low,paso):[],upper:win?ritmo(f.l,win,paso):[]}),...mine,...extra}
+   }
+   const slots=!ciega&&win&&f.l>1.2&&!mine?.loggias?ritmo(f.l,win,paso):[]
+   return {...base,rows:Array.from({length:levels-1},(_,n)=>n+1<k?[]:slots),dado:undefined,...mine,...extra,ground:[],partyTop:round(k*step-.3)}
+ })
+ const shop=specs.some((s,i)=>own.get(i)?.local)
+ const align=style.suelo??b.p[0],storeys=[levels,h],rows=[]
+ const mid=Math.floor(b.p.length/2)
+ specs.forEach((s,i)=>{
+   if(shop){
+     if(!s)s={continuation:true,ground:[],upper:[],plain:true}
+     if(own.get(i)?.local){const {local,ground,...rest}=s;s=rest}
+     rows.push([Number(id),i,key(b,i),source,{...s,align,storeys}])
+   }else if(i===0)rows.push([Number(id),0,key(b,0),source,{...(s??{continuation:true,ground:[],upper:[],plain:true}),
+     whole:[b.p.length,0,...b.p[0],mid,...b.p[mid]],domestic:true,roofTone:style.roofTone??style.tone,align,storeys}])
+   else if(s)rows.push([Number(id),i,key(b,i),source,s])
+ })
+ return rows
+}
+// One property: a shared style and the volumes that depart from it.
+export function obra(cp,source,style,volumes={}){
+ const lot=finca(cp),ids=Object.keys(lot)
+ for(const id of Object.keys(volumes))if(!lot[id])throw Error(`CP ${cp}: falta el BU ${id}`)
+ const suelo=style.suelo??lot[ids[0]].p[0]
+ return ids.filter(id=>volumes[id]!==null).flatMap(id=>casa(cp,id,source,{suelo,...style,...volumes[id]}))
+}
