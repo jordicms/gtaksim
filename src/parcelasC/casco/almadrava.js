@@ -8,7 +8,8 @@ finca(1362,F,{mira:88,tone:'#f2efe8',trim:'#dcd5c7',b:'~H1.8#blanco P1.2#blanco'
 finca(1363,F,{mira:88,tone:'#e9cf6d',trim:'#f0dc8f',b:'W3.4 W3.4',bb:'~V1.2',a:'T4 T4',aa:'~V1.2',bp:'~V1.3 P1',ap:'~V1.2',porche:1.9,hondo:1.9,baranda:'mate',hierro:'#c9d6d3',dentro:'#c99a63',hoja:'persiana',azotea:'#a7a7a3'})
 finca(1364,F,{mira:88,tone:'#f3f1ea',trim:'#dfd6c3',b:'W10',bb:'~R1.4#ocre',bp:'~V1.3 P1',porche:2,v:'ocre',p:'negro',...teja,caida:.12,bajos:{b:'W5 W5'}})
 finca(1365,F,{mira:88,tone:'#cda55b',trim:'#b88f48',b:'W7',a:'~V1.1#verde',bb:'~V1.2#verde',aa:'~V1.1#verde',bp:'~V1.2#verde P1',ap:'~V1.1#verde',hoja:'mallorquina',v:'verde',...teja,bajos:{b:'W7',teja:'lean',caida:.1,porche:2}})
-finca(1366,F,{tone:'#f2f0ea',trim:'#dddacf',b:'~N2.6 V1.4',bb:'~V1.4',a:'~T5',aa:'~V1.3 T3.4',bp:'~V1.4',ap:'~V1.3 T3.2',baranda:'barras',hierro:'claro',dentro:'#e6e2d8',hondo:1.6,aire:.7,hueco:1.5,azotea:'#b3674f',liso:true})
+// Sus terrazas medidas sustituyen a las deducidas de data/balconadas.json.
+finca(1366,F,{tone:'#f2f0ea',trim:'#dddacf',b:'~N2.6 V1.4',bb:'~V1.4',a:'~T5',aa:'~V1.3 T3.4',bp:'~V1.4',ap:'~V1.3 T3.2',baranda:'barras',hierro:'claro',dentro:'#e6e2d8',hondo:1.6,aire:.7,hueco:1.5,azotea:'#b3674f',liso:true,extra:{ownTerraces:true},caras:{'1343/2':{extra:{ownTerraces:true}}}})
 finca(1368,F,{mira:88,tone:'#e6d3a5',trim:'#51424b',b:'~A1.9#pardo',bb:'~A1.9#pardo',a:'~L1.7#5b4a53',aa:'~L1.7#5b4a53',bp:'~A1.8#pardo',ap:'~L1.6#5b4a53',aire:.5,hueco:.7,...teja,alero:.7,extra:{},bajos:{teja:'hip',caida:.12,b:'~A1.9#pardo'}})
 finca(1369,F,{tone:'#e6d3a5',trim:'#d3bf8d',b:'~V1.2 P1',liso:true})
 finca(1367,F,{mira:88,tone:'#ece8dd',trim:'#f4f2ec',b:'H2.6 P1 H2.6',a:'T5 T5',bb:'~V1.4 P1',aa:'~V1.3',bp:'~V1.4 P1',ap:'~V1.3',hondo:1.8,peto:.75,hierro:'pardo',dentro:'#a5684a',hoja:'vidrio',...teja,caida:.1,bajos:{b:'W3.6 W3.6',teja:'lean',caida:.08}})

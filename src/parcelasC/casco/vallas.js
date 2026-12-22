@@ -88,7 +88,8 @@ pon(1348,'F','Corte|Artola',{muro:[.913,.213,'#dccbb0'],reja:[.787,'alambre','#5
 pon(1403,'F','Corte|Artola',{muro:[.913,.213,cal],reja:[.687,'ovalos',cal,1.213],jamba:[.413,1.787,cal],seto:seto(1.813),hoja:[cal,'lamasBlancas',1.687]},'p G')
 pon(1404,'F','Corte|Artola',{muro:[1.413,.213,cal],jamba:[.413,1.887,cal],seto:seto(1.913),hoja:['#7e93a3','lisa',1.787]},'p G')
 pon(1405,'F','Corte|Artola',{muro:[1.213,.213,crema],jamba:[.413,1.887,crema],seto:seto(1.913),hoja:[negro,'lamas',1.787]},'p G')
-pon([1324,1396],'E','Corte',{muro:[.813,.213,cal],reja:[.787,'barras',negro,1.613],pilar:[.387,1.713,cal,tapa,undefined,5],hoja:[negro,'barras',1.613]})
+// Artola 2 es la Biblioteca del Mar: está en una plaza abierta, sin cierre.
+pon(1324,'E','Corte',{muro:[.813,.213,cal],reja:[.787,'barras',negro,1.613],pilar:[.387,1.713,cal,tapa,undefined,5],hoja:[negro,'barras',1.613]})
 // Villas entre Bernat Artola y el paseo: cierre a la calle y puerta al mar.
 const villa=(cps,source,st,o)=>pon(cps,source,'Corte',st,'p C',{mar:'p',...o})
 const paseo={muro:[.713,.213,cal],reja:[.787,'barras',negro,1.613],pilar:[.387,1.613,cal,tapa,undefined,4.8],hoja:[negro,'barras',1.513]}

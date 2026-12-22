@@ -310,6 +310,7 @@ export function finca(cp,source,s){
      }else{
        spec.lightJoinery=true
        if(own.obraPatio)spec.finish=own.obraPatio
+       Object.assign(spec,cara.extra)
      }
      if(f.shop)delete spec.ground
      else spec.ground=f.ground

@@ -37,6 +37,19 @@ function plain(p,t=.3){
  p.forEach((q,i)=>{const d=Math.abs((q[0]-a[0])*(b[1]-a[1])-(q[1]-a[1])*(b[0]-a[0]))/l;if(d>far){far=d;k=i}})
  return far<t?[a,b]:[...plain(p.slice(0,k+1),t).slice(0,-1),...plain(p.slice(k),t)]
 }
+// Footpaths between villas run right along the plots: keep their clear width.
+// The first one bends as src/villas.js draws it.
+const passages=[[[-119.4,-550],[-110,-550.98],[-96,-551.51],[-52,-552.2]],[[-137.8,-397.5],[-46.9,-398.1]]].map(p=>[p,1.21])
+const clear=(q,core)=>{
+ for(const [p,need]of passages)for(let i=1;i<p.length;i++){
+   const [a,b]=[p[i-1],p[i]],l=dist(a,b),u=((q[0]-a[0])*(b[0]-a[0])+(q[1]-a[1])*(b[1]-a[1]))/l,off=([x,z])=>((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/l
+   const side=Math.sign(off(core)),d=off(q)*side
+   if(u<0||u>l||Math.abs(d)>=need)continue
+   const m=(need-d)*side
+   q=[q[0]+(b[1]-a[1])/l*m,q[1]-(b[0]-a[0])/l*m]
+ }
+ return q
+}
 const taken=new Set([...limitesB3,...limitesB5].map(r=>r.plot))
 const old=new Set([...cortesB3,...cortesB5].map(c=>c.slice(0,3).join()))
 const party=new Map(),rows=[],cuts=[],seen=new Set()
@@ -44,6 +57,8 @@ for(const cp of fincas){
  if(taken.has(cp)){console.log('ya tiene cierre medido',cp);continue}
  let ring=plots[cp]
  if(area(ring)<0)ring=[...ring].reverse()
+ const core=[0,1].map(k=>ring.reduce((t,q)=>t+q[k],0)/ring.length)
+ ring=ring.map(q=>clear(q,core))
  const zone=box(ring),others=plots.map((p,i)=>i).filter(i=>i!==cp&&near(plots[i],zone,3)),built=buildings.filter(b=>near(b.p,zone,2))
  const n=ring.length,open=ring.map((a,i)=>{
    const b=ring[(i+1)%n],l=dist(a,b),nx=(b[1]-a[1])/l,nz=-(b[0]-a[0])/l
@@ -122,7 +137,19 @@ ${cuts.map(c=>' '+JSON.stringify(c)).join(',\n')}
 // The gates are tried on the town without the new walls but also without the
 // generic ones, so that only trees, lamps and houses rule a place out.
 // A garden deduced from the same plot gives way to its measured front.
-const yards=new Map()
+// Two gardens on one front split it where they meet, each half with its gate.
+const yards=new Map(),halves=new Map()
+for(const [,series]of families.yards??[])for(const [k,t]of series.entries()){
+ const n=series[k+1],own=rows.find(r=>r[0]===t[2])?.[1]
+ if(!n||n[2]!==t[2]||!own)continue
+ const ends=[[t[4],t[5]],[t[6],t[7]]].map(p=>p.map(v=>v/100)),next=[[n[4],n[5]],[n[6],n[7]]].map(p=>p.map(v=>v/100))
+ const m=ends.sort((p,q)=>Math.min(...next.map(v=>dist(v,p)))-Math.min(...next.map(v=>dist(v,q))))[0]
+ const j=own.map(([a,b],j)=>[segment(m,a,b),j]).sort((p,q)=>p[0]-q[0])[0][1],[a,b]=own[j],l=dist(a,b)
+ const u=((m[0]-a[0])*(b[0]-a[0])+(m[1]-a[1])*(b[1]-a[1]))/l,cut=[0,1].map(k=>+(a[k]+(b[k]-a[k])*u/l).toFixed(2))
+ if(u<2||u>l-2)continue
+ own.splice(j,1,[a,cut],[cut,b])
+ halves.set(t[2],[j,j+1])
+}
 for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]of series)if(vallas.has(parcel)){
  const m=[(x1+x2)/200,(z1+z2)/200],lines=rows.find(r=>r[0]===parcel)?.[1]??[]
  const [d,j]=lines.map(([a,b],j)=>[Math.abs((m[0]-a[0])*(b[1]-a[1])-(m[1]-a[1])*(b[0]-a[0]))/dist(a,b)+Math.max(0,dist(m,[(a[0]+b[0])/2,(a[1]+b[1])/2])-dist(a,b)/2),j]).sort((p,q)=>p[0]-q[0])[0]??[99]
@@ -169,6 +196,7 @@ for(const [cp,lines]of rows){
      return place(f,w,span[span.length>>1]??f.L/2)
    })))console.log('sin sitio',cp,kind,frames.map(f=>f.name+' '+f.L.toFixed(1)).join(' | '))
  }
+ for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
  if(v.mar&&!v.ciega){const f=fit.filter(f=>/Passeig/.test(f.name)).sort((p,q)=>q.L-p.L)[0];if(!f||!place(f,wide.p,f.L/2))console.log('sin puerta al mar',cp,frames.map(f=>f.heading.toFixed(0)+' '+f.name+' '+f.L.toFixed(1)).join(' | '))}
  if(!street.length)console.log('sin calle',cp,v.calle,frames.map(f=>f.name+' '+f.way.toFixed(1)+' '+f.L.toFixed(1)).join(' | '))
  result.push([cp,[lines,gates,patio(cp),...(v.mar?[frames.flatMap((f,j)=>/Passeig/.test(f.name)?[j]:[]),party.get(cp)]:[])]])
