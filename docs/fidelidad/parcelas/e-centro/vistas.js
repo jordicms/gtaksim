@@ -14,7 +14,7 @@ const vistas=[
 {"id": "28-barraques-4678", "cell": "−2,8", "title": "Les Barraques, villa de teja", "solo": false},
 {"id": "28-eivissa-4796", "cell": "−2,8", "title": "Eivissa, bloque amarillo", "solo": false},
 {"id": "29-ferrandis-4682", "cell": "−2,9", "title": "Ferrandis Salvador, Esmeralda", "solo": false},
-{"id": "29-ferrandis-4680", "cell": "−2,9", "title": "Ferrandis Salvador, torres beis", "solo": false},
+{"id": "29-ferrandis-4680", "cell": "−2,9", "title": "Ferrandis Salvador, torres de arcos", "solo": false},
 {"id": "29-ferrandis-4683", "cell": "−2,9", "title": "Ferrandis Salvador, balcones de madera", "solo": false},
 {"id": "29-ferrandis-4669", "cell": "−2,9", "title": "Ferrandis Salvador, casa de losa blanca", "solo": false},
 {"id": "29-ferrandis-4671", "cell": "−2,9", "title": "Ferrandis Salvador, celosía parda", "solo": false},
