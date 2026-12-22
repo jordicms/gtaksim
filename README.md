@@ -1888,7 +1888,7 @@ Con `npm run measure` puedes repetir la ruta de carga y descarga. El campo `mb` 
 
 ## Historial
 
-Usa `main` para la versión integrada. La etiqueta `v0.11.0` conserva la entrega de partida. Para recuperar el proyecto en una carpeta nueva desde la copia de Git usa `git clone Brisa.bundle juego-recuperado`. Entra en esa carpeta y ejecuta `npm ci` y `npm run check`. El archivo de respaldo contiene el historial hasta el momento en que se generó.
+Usa `main` para la versión integrada. La etiqueta `v0.11.0` conserva la entrega de partida. Para recuperar el proyecto en una carpeta nueva usa `git clone https://github.com/jordicms/gtaksim.git juego-recuperado`. Entra en esa carpeta y ejecuta `npm ci` y `npm run check`.
 
 ## Cambios de la 0.11
 
