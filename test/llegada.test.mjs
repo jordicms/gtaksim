@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
-import {welcome} from '../src/llegada/portada.js'
+import {welcome,overture} from '../src/llegada/portada.js'
 import {flight,advance,arrived,hover,descend,spot,stages} from '../src/llegada/ruta.js'
 import {pack,unpack,columns,leaves} from '../src/llegada/paquete.js'
 import {frame,patch} from '../src/llegada/marco.js'
@@ -22,6 +22,26 @@ test('La llegada solo aparece en la visita normal',()=>{
  for(const no of [{reduced:true},{webdriver:true},{saveData:true},{offscreen:false},{memory:2},{hash:'#terrazas'}])assert.equal(welcome(no),false,JSON.stringify(no))
  assert.ok(welcome({webdriver:true,search:'?llegada=1'}),'Los guiones pueden pedirla')
  assert.equal(welcome({reduced:true,search:'?llegada=1'}),false)
+})
+test('La página no espera al vuelo si ya ha arrancado',async()=>{
+ const before={},noop=()=>{},fakes={
+   HTMLCanvasElement:class{transferControlToOffscreen(){}},Worker:class{constructor(){worker=this}postMessage(){}},
+   matchMedia:()=>({matches:false}),location:{search:'?llegada=1',hash:''},innerWidth:800,innerHeight:600,devicePixelRatio:1,
+   document:{baseURI:'http://localhost/',createElement:()=>({setAttribute:noop,remove:noop,transferControlToOffscreen:()=>({})})},
+   addEventListener:noop,removeEventListener:noop,requestAnimationFrame:f=>setTimeout(f)
+ }
+ let worker
+ for(const k in fakes){before[k]=Object.getOwnPropertyDescriptor(globalThis,k);Object.defineProperty(globalThis,k,{value:fakes[k],configurable:true,writable:true})}
+ try{
+   const root={insertBefore:noop,querySelector:noop,classList:{add:noop,remove:noop}}
+   const open=()=>overture(root,{code:'',url:'./llegada.gz'},noop)
+   const early=open();worker.onmessage({data:{vivo:true}})
+   assert.equal(early.begun(),undefined)
+   const late=open(),wait=late.begun(),from=performance.now()
+   assert.ok(wait instanceof Promise);worker.onmessage({data:{vivo:true}});await wait
+   assert.ok(performance.now()-from<200,'Sigue en cuanto arranca')
+   const gone=open();gone.end();assert.equal(gone.begun(),undefined)
+ }finally{for(const k in fakes)before[k]?Object.defineProperty(globalThis,k,before[k]):delete globalThis[k]}
 })
 test('El vuelo viene del mar, baja siempre y espera sobre la bici',()=>{
  const start=flight(0).eye

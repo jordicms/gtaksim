@@ -18,8 +18,7 @@ for(let turn=0;turn<Number(rounds);turn++)for(const target of targets.length?tar
    const page=await context.newPage(),cdp=await context.newCDPSession(page)
    await cdp.send('Network.enable');if(profile!=='local')await cdp.send('Network.emulateNetworkConditions',{offline:false,...net})
    if(phone)await cdp.send('Emulation.setCPUThrottlingRate',{rate:2})
-   let bytes=0,peak=0,failed=[]
-   cdp.on('Network.loadingFinished',e=>{bytes+=e.encodedDataLength})
+   let peak=0,failed=[]
    page.on('pageerror',e=>failed.push(e.message))
    await page.addInitScript(()=>{
      const look=()=>{const ui=document.getElementById('gameUI');if(ui&&!ui.inert){window.jugable=performance.now();window.despues=[];let last=window.jugable;const run=t=>{window.despues.push(t-last);last=t;if(t-window.jugable<6000)requestAnimationFrame(run)};requestAnimationFrame(run)}else setTimeout(look,30)};look()
@@ -47,7 +46,8 @@ for(let turn=0;turn<Number(rounds);turn++)for(const target of targets.length?tar
    }
    await page.goto(server.url+(query?'?'+query:''),{waitUntil:'commit',timeout:60000})
    await page.waitForFunction(()=>window.jugable,null,{timeout:180000,polling:100})
-   const before=bytes
+   // Se cuenta en el servidor: la página no ve lo que descarga el vuelo.
+   const before=server.sent
    await page.waitForFunction(()=>document.getElementById('load')?.hidden,null,{timeout:30000,polling:100})
    const got=await page.evaluate(()=>({portada:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,aire:performance.getEntriesByName('brisa-llegada')[0]?.startTime,calle:performance.getEntriesByName('brisa-suelo')[0]?.startTime,jugable:window.jugable,html:performance.getEntriesByType('navigation')[0].responseEnd}))
    await page.waitForTimeout(3000)
