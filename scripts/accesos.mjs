@@ -1,6 +1,7 @@
 // A car route ends on the main road network. Find a pedestrian continuation
 // to the actual viewpoint, with room for a pedestrian beside obstacles.
 // Build once so changing a destination never runs a grid search on the phone.
+import {lotPlan} from '../src/parcelasA/parcelas.js'
 import {dist,move,inside,buildingIndex,lineX,rect} from '../src/geo.js'
 import {torreWalks} from '../src/parcelasA/pasosTorre.js'
 import {pharmacyWalk} from '../src/parcelasA/farmacia.js'
@@ -71,7 +72,8 @@ const passages={
 
 export function connections(map,rows,net){
  const {obstacles,parked}=map.street
- const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...parked.map(parking),...map.buildings,
+ // Los cierres medidos de las fincas también cortan el paso en el juego.
+ const solid=buildingIndex([...obstacles.filter(o=>!o.parked),...lotPlan(map).obstacles,...parked.map(parking),...map.buildings,
    ...stalls,...tables(map,rows),...map.pools.map(p=>({p})),{p:rect(.2,8,12.5,13)}])
  const hit=(x,z)=>!inside([x,z],1)||x>=lineX(map.shore,z)-1||solid(x,z,.389)
  const missing=[]

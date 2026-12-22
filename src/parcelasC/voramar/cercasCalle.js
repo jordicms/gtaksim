@@ -1,4 +1,4 @@
-import {cerca,hoja,porton} from './cercas.js'
+import {paso,cerca,hoja,porton} from './cercas.js'
 
 // Cierres a la avenida de Barcelona, Baladres, Conde Bau, Gurugú, la Pedrera y
 // el Pontazgo. F… = fotografía catastral; E = tipo corriente en la calle, sin
@@ -74,7 +74,8 @@ const pontazgo=[
  ...cerca(1730,0,'F1730',{wall:[.9,.3,piedra,'mamposteria',canto],top:[.9,'barras','#efece4',1.8],noRim:true,pilar:dos(piedra),huecos:[porton(18.6,3.6,1.8,'#efece4','barras'),hoja(6,1.2,1.75,'#efece4')]}),
  ...cerca(1738,1,'E',{wall:[1.2,.32,piedra,'mamposteria',canto]}),
  ...cerca(1729,0,'F1729',{id:'o',hasta:38.6,...verde(2,.7,piedra),pilar:dos('#c39a6c')}),
- ...cerca(1729,0,'F1729',{id:'e',desde:64,hasta:97,...verde(2,.7,piedra),pilar:dos('#c39a6c')})
+ // El pretil de la carretera se interrumpe aquí: es el paso a pie al hotel.
+ ...cerca(1729,0,'F1729',{id:'e',desde:64,hasta:97,...verde(2,.7,piedra),pilar:dos('#c39a6c'),huecos:[paso(73,2)]})
 ]
 function granate(){return '#8e3b34'}
 export const limitesCalle=[...mar,...monte,...conde,...pedrera,...pontazgo]
