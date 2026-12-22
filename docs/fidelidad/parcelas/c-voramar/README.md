@@ -29,7 +29,7 @@ Dieciocho casillas, de les Vil·les (Z = −1260) al Palasiet. Quince tienen edi
 
 - **Fachadas.** `src/parcelasC/voramar/` tiene un archivo por tramo. Cada finca se describe por el lado al que mira (`E`, `S`…) y `obra.js` reparte huecos, medianeras y cubiertas. Son 1033 volúmenes. `huellas.js` sale del Catastro con `scripts/parcelas-c-voramar/huellas.mjs`.
 - **Alturas.** Cada casa toma la cota de su propio suelo. Los anejos siguen al cuerpo principal que tocan.
-- **Cierres.** 633 paños y 396 puertas. `retiros.mjs` los aparta hasta el borde de la acera que dibuja el juego y anota coches, farolas y árboles para que las puertas los esquiven. `cortes.mjs` quita las vallas genéricas que sustituyen. Si cambia un cierre o una acera hay que repetir `huellas`, `retiros` y `cortes`, por ese orden.
+- **Cierres.** 632 paños y 396 puertas. `retiros.mjs` los aparta hasta el borde de la acera que dibuja el juego y anota coches, farolas y árboles para que las puertas los esquiven. `cortes.mjs` quita las vallas genéricas que sustituyen. Si cambia un cierre o una acera hay que repetir `huellas`, `retiros` y `cortes`, por ese orden.
 - **Límites.** Las CP 1575, 1578, 1581, 1583, 1584, 1585, 1586, 1594, 1595, 1626, 1634, 1637, 1653, 1654 y 1656 cruzan Z = −1260 o la tocan y se hacen aquí. La CP 1635 es de la sesión de les Vil·les. Cruzadas las dos ramas, no hay ningún volumen ni cierre repetido.
 - **Se conservan** los locales comerciales de las CP 1564, 1567, 1586, 1679, 1721 y 1729, y el módulo del Hotel Voramar, corregido.
 
