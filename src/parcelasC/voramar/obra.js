@@ -42,13 +42,14 @@ function frame(b,f){
  const us=b.p.map(q=>(q[0]-m[0])*x[0]+(q[1]-m[1])*x[1]),vs=b.p.map(q=>-((q[0]-m[0])*f.n[0]+(q[1]-m[1])*f.n[1]))
  return [round(Math.max(...vs)),round(-Math.min(...us)-f.l/2),round(Math.max(...us)-f.l/2)]
 }
-// ['cuatro'|'dos', cara, subida, alero, color]. The depth comes from the ring.
+// ['cuatro'|'dos'|'una', cara, subida, alero, color]. 'una' is a single slope
+// that falls towards that face. The depth comes from the ring.
 function roof(b,[kind,name,rise,eave=.413,tint]){
  const f=face(b,name)
  if(!f)throw Error('No hay cara '+name+' para la cubierta')
  const [d,l,r]=frame(b,f)
  return kind==='cuatro'?[f.i,{hip:[d,rise,eave,l,r,undefined,round(Math.min(d,f.l+l+r)/2+eave),tint]}]:
-   [f.i,{ridge:[d,rise,round(d/2),eave,tint,undefined,l,r]}]
+   [f.i,{ridge:[d,rise,round(kind==='una'?d-.2:d/2),eave,tint,undefined,l,r]}]
 }
 const known=new Set(['plantas','caras','techo','hueco','bajo','paso','ciega','suelo'])
 const clean=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!known.has(k)))
@@ -103,3 +104,7 @@ export function obra(cp,source,style,volumes={}){
  const suelo=style.suelo??lot[ids[0]].p[0]
  return ids.filter(id=>volumes[id]!==null).flatMap(id=>casa(cp,id,source,{suelo,...style,...volumes[id]}))
 }
+// Repeated houses: fn(volume, id) returns the volume style, null to skip it.
+export const conjunto=(cp,source,style,fn)=>obra(cp,source,style,Object.fromEntries(Object.entries(finca(cp)).map(([id,b])=>[id,fn(b,Number(id))])))
+// Exposed faces of a volume, longest first.
+export const libre=(b,min=1.2,side='')=>b.faces.filter(f=>!f.party&&!f.partial&&f.l>=min&&(!side||side.includes(f.side))).sort((a,c)=>c.l-a.l||a.i-c.i)

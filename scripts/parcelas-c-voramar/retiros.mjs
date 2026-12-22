@@ -9,8 +9,15 @@ import {lados} from '../../src/parcelasC/voramar/huellas.js'
 // la línea catastral queda a veces unos decímetros dentro de ella.
 const map=JSON.parse(await readFile('data/benicassim.json','utf8')),street=survey(map)
 const canales=street.viario.channels.filter(c=>c.p.some(([x,z])=>x>-820&&x<260&&z>-2060&&z<-1160))
-function acera(q){
+// Las calles interiores no tienen sección medida: ahí manda la calzada del plano.
+const medidas=new Set(canales.map(c=>String(c.id)))
+const sueltas=map.roads.filter(r=>!medidas.has(String(r.id))&&r.p.some(([x,z])=>x>-820&&x<-180&&z>-1620&&z<-1200))
+function acera(q,interior){
  let m=99
+ if(interior)for(const r of sueltas)for(let i=1;i<r.p.length;i++){
+   const a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dz)/(dx*dx+dz*dz||1)))
+   m=Math.min(m,Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dz)-(r.w??4)/2-.2)
+ }
  for(const c of canales)for(let i=1;i<c.p.length;i++){
    const a=c.p[i-1],b=c.p[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dz)/(dx*dx+dz*dz||1)))
    const d=Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dz),side=(q[0]-a[0])*dz-(q[1]-a[1])*dx>0?c.left:c.right
@@ -18,19 +25,75 @@ function acera(q){
  }
  return m
 }
+// Hasta dónde entra en la finca la acera dibujada, medida sobre el terreno.
+function dibujada(a,x,u){
+ let far=-1
+ for(let d=-.6;d<2.3;d+=.1){
+   if(street.pavement([a[0]+x[0]*u+x[1]*d,a[1]+x[1]*u-x[0]*d])>0)far=d
+   else if(d-far>.25&&(far>-1||d>.2))break
+ }
+ return far
+}
 const retiros={}
 for(const cp of Object.keys(lados))lados[cp].map(t=>t.split(' ').map(q=>q.split(',').map(Number))).forEach((p,n)=>{
  const row=p.slice(1).map((b,j)=>{
-   const a=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]),skip=Math.min(3,l*.3),d=[]
-   for(let u=skip;u<=l-skip+.01;u+=1)d.push(acera([a[0]+(b[0]-a[0])*u/l,a[1]+(b[1]-a[1])*u/l]))
-   return l<3?0:Math.min(1.2,Math.max(0,Math.round((.06-Math.min(...d))*100)/100))
+   const a=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]),x=[(b[0]-a[0])/(l||1),(b[1]-a[1])/(l||1)],skip=Math.min(3,l*.3)
+   if(l<(cp<1628?.8:3))return 0
+   let need=0
+   for(let u=skip;u<=l-skip+.01;u+=1){
+     need=Math.max(need,.06-acera([a[0]+x[0]*u,a[1]+x[1]*u],cp<1628))
+     if(cp<1628)need=Math.max(need,dibujada(a,x,u)+.12)
+   }
+   return Math.min(2.2,Math.round(need*100)/100)
  })
+ // Los chaflanes cortos siguen a los tramos largos de los lados.
+ if(cp<1628){
+   const long=p.slice(1).map((b,j)=>Math.hypot(b[0]-p[j][0],b[1]-p[j][1])>=6),ring=Math.hypot(p[0][0]-p.at(-1)[0],p[0][1]-p.at(-1)[1])<.5
+   row.forEach((_,j)=>{
+     if(long[j])return
+     const near=[-1,1].map(s=>{for(let k=1;k<row.length;k++){const i=ring?(j+s*k+row.length*2)%row.length:j+s*k;if(long[i])return row[i]}}).filter(v=>v!==undefined)
+     if(near.length)row[j]=Math.max(...near)
+   })
+ }
  if(row.some(v=>v>0))retiros[cp+'/'+n]=row
+})
+// Metros del lado con un coche, un árbol o una farola justo delante: ahí no se
+// coloca ninguna puerta de las hileras.
+const cosas=street.obstacles.filter(o=>o.p&&(o.parked||o.fitting)&&o.p.some(([x,z])=>x>-820&&x<-180&&z>-1620&&z<-1200))
+const borde=(q,p)=>Math.min(...p.map((a,i)=>{
+ const b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dz)/(dx*dx+dz*dz||1)))
+ return Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dz)
+}))
+const dentro=([x,z],p)=>{
+ let c=false
+ for(let i=0,j=p.length-1;i<p.length;j=i++){
+   const [a,b]=p[i],[e,f]=p[j]
+   if((b>z)!==(f>z)&&x<(e-a)*(z-b)/(f-b)+a)c=!c
+ }
+ return c
+}
+const ocupado={}
+for(const cp of Object.keys(lados).filter(k=>k<1628))lados[cp].map(t=>t.split(' ').map(q=>q.split(',').map(Number))).forEach((p,n)=>{
+ p.slice(1).forEach((b,j)=>{
+   const a=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]),r=retiros[cp+'/'+n]?.[j]??0,x=[(b[0]-a[0])/(l||1),(b[1]-a[1])/(l||1)],out=[]
+   for(let u=-2;u<l+2;u+=.25){
+     const near=[.45,.75,1.05,1.4].some(v=>{const q=[a[0]+x[0]*u+x[1]*(r-v),a[1]+x[1]*u-x[0]*(r-v)];return cosas.some(o=>Math.abs(o.p[0][0]-q[0])<8&&Math.abs(o.p[0][1]-q[1])<8&&(borde(q,o.p)<.45||dentro(q,o.p)))})
+     if(!near)continue
+     const last=out.at(-1)
+     if(last&&u-last[1]<.3)last[1]=u
+     else out.push([u,u])
+   }
+   if(out.length)ocupado[cp+'/'+n+'/'+j]=out.map(v=>v.map(q=>Math.round(q*10)/10))
+ })
 })
 await writeFile('src/parcelasC/voramar/retiros.js',`// Archivo generado: node scripts/parcelas-c-voramar/retiros.mjs
 // 'CP/lado': metros hacia dentro de cada tramo para respetar la acera medida.
 export const retiros={
 ${Object.entries(retiros).map(([k,v])=>` '${k}':${JSON.stringify(v)}`).join(',\n')}
+}
+// 'CP/lado/tramo': metros con un coche aparcado, un árbol o una farola delante.
+export const ocupado={
+${Object.entries(ocupado).map(([k,v])=>` '${k}':${JSON.stringify(v)}`).join(',\n')}
 }
 `)
 console.log(Object.keys(retiros).length,'lados con retranqueo')

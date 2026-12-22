@@ -70,7 +70,7 @@ function fronts(cp){
  })
  for(let j=0;j<n;j++)open[j]??=open[(j+n-1)%n]
  const runs=[],start=open.findIndex((o,j)=>o&&!open[(j+n-1)%n])
- if(start<0)return open[0]?[thin([...p,p[0]])]:[]
+ if(start<0)return open[0]?[thin(s>0?[...p,p[0]].reverse():[...p,p[0]])]:[]
  for(let k=0,run;k<n;k++){
    const j=(start+k)%n
    if(!open[j]){run=undefined;continue}
