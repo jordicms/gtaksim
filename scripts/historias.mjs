@@ -5,11 +5,40 @@ import assert from 'node:assert/strict'
 import {keepRight} from './carril.mjs'
 import {simulation,yaw,diff,jobs} from '../src/sim.js'
 import {survey,inlandPlan} from '../src/survey.js'
-import {segment,dist,clamp} from '../src/geo.js'
+import {move,segment,dist,clamp} from '../src/geo.js'
 import {steeringGain} from '../src/vehicles.js'
+import {overlap} from '../src/contact.js'
 
 const data=JSON.parse(await readFile('data/benicassim.json'))
 const dt=1/60
+
+// Al salir de un sentido único a una calle de doble sentido, colocarse ya a
+// la derecha en la boca. Por el centro se corta el paso a quien gira en ella.
+function mouths(s,path){
+ const middle=(a,b)=>s.net.snap(a.map((n,j)=>(n+b[j])/2)).e.r
+ for(let i=1;i<path.length-1;i++){
+   const {e,d}=s.net.snap(path[i])
+   if(d>.05||Math.min(dist(path[i-1],path[i]),dist(path[i],path[i+1]))<3)continue
+   const before=middle(path[i-1],path[i]),after=middle(path[i],path[i+1])
+   if(!before.one||after.one||after.w<5.4)continue
+   const q=move(path[i],yaw(path[i-1],path[i]),0,Math.min(1.66,e.r.w*.24))
+   if(s.safe(q,s.vehicle.size[1]+.28))path[i]=q
+ }
+}
+
+// Dos coches parados de cara pueden cederse el paso para siempre. Como al
+// volante, se sigue despacio si la carrocería entera, con 12 cm de margen a
+// cada lado, libra al otro a lo largo de los próximos 9 m de la ruta.
+function roomToPass(s,other,path,i,from){
+ const [length,width]=s.vehicle.size,size=[length,width+.12]
+ let p=from
+ for(let k=i+1,left=9;k<path.length&&left>0;k++){
+   const a=yaw(p,path[k]),d=Math.min(left,dist(p,path[k]))
+   for(let j=0;j<=d;j+=.3)if(overlap(move(p,a,j),a,other,size))return false
+   left-=d;p=path[k]
+ }
+ return true
+}
 function play(map,car,traffic=false){
  const records={},s=simulation(map,()=>{},records,{id:car}),stamps=s.culture.pass
  if(!traffic)s.net.nearby=()=>[]
@@ -47,7 +76,7 @@ function play(map,car,traffic=false){
  }
  function drive(){
    const path=s.route.filter((v,j,arr)=>!j||dist(v,arr[j-1])>.05)
-   if(traffic)keepRight(s,path)
+   if(traffic){keepRight(s,path);mouths(s,path)}
    const start=s.step,end=path.at(-1),v=s.vehicle
    let i=0
    assert.ok(!s.foot&&path.length>2)
@@ -74,6 +103,9 @@ function play(map,car,traffic=false){
        const a=diff(yaw(s.car,other.p),s.angle)
        const along=gap*Math.cos(a),across=gap*Math.sin(a)
        if(along<=1||Math.abs(across)>2.04)continue
+       if(s.speed<1.6&&other.v<.1&&Math.cos(other.a-s.angle)<-.85&&roomToPass(s,other,path,i,[q.x,q.z])){
+         target=Math.min(target,1.25);continue
+       }
        const pace=Math.max(0,other.v*Math.cos(other.a-s.angle))
        const wanted=pace+(along-6.65)*1.21
        target=Math.min(target,Math.max(0,wanted))
