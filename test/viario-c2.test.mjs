@@ -16,7 +16,7 @@ import {enB3} from '../src/viario/b3/secciones.js'
 import {enB5} from '../src/viario/b5/secciones.js'
 import {enB4} from '../src/viario/b4/secciones.js'
 import {enC1} from '../src/viario/c1/secciones.js'
-import {enC2,perfiles,acceso,aparcamiento,pasos,limites,deA,deC1,glorietas} from '../src/viario/c2/secciones.js'
+import {enC2,perfiles,acceso,aparcamiento,pasos,limites,deA,deC1,glorietas,guiadas} from '../src/viario/c2/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
@@ -171,7 +171,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    assert.equal(!!e.r.one,unico.has(e.r.id),e.r.name)
    if(!profile)continue
    con++
-   const guiada=false
+   const guiada=guiadas.has(e.r.id)
    assert.equal(e.r.via,guiada?profile:undefined)
    assert.equal(e.r.w,guiada?profile.w:way(e.r.id).w)
    assert.ok(profile.project(...middle(e.from.p,e.to.p)).d<.01,e.r.name)

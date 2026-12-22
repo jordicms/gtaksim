@@ -33,7 +33,9 @@ export const perfiles=new Map([
  // Gran Avinguda y casi borradas al este.
  [24000816,[3.6,6.5,5,'b1']],
  [23911759,[3.6,5.6,5.4,'b1']],
- [24883391,[4.4,0,0,'b1']],
+ // Ramal sin salida de cuatro casas. Las tapias catastrales dejan de
+ // 2,5 a 3 m: asfalto de pared a pared, así que hay un solo carril y nadie pasa de largo.
+ [24883391,[3,0,0,'b1']],
  // Gran Avinguda al norte de Violant: abocinado del cruce y luego dos
  // carriles con eje pintado y cordón a ambos lados, como en A y B3.
  [467794296,[9.9,6.5,6.5,'b1']],
@@ -58,7 +60,10 @@ export const perfiles=new Map([
 ])
 
 // Carta Pobla este es un callejón de 3,4 m entre tapias: solo destino.
-export const acceso=new Set([24883258,43941624])
+export const acceso=new Set([24883258,43941624,24883391])
+export const guiadas=new Set([24883391])
+// El eje del mapa roza la tapia este del ramal: se lleva al centro del hueco.
+export const ejes=new Map([[24883391,[[-198.86,-427.6],[-199.69,-421.16],[-202.2,-405.34],[-202.29,-403.33],[-202.1,-398.2]]]])
 
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales.

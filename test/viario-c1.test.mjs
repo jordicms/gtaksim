@@ -15,7 +15,7 @@ import {enB2} from '../src/viario/b2/secciones.js'
 import {enB3} from '../src/viario/b3/secciones.js'
 import {enB5} from '../src/viario/b5/secciones.js'
 import {enB4} from '../src/viario/b4/secciones.js'
-import {enC1,perfiles,acceso,aparcamiento,pasos,limites,deA,deB3} from '../src/viario/c1/secciones.js'
+import {enC1,perfiles,acceso,aparcamiento,pasos,limites,deA,deB3,guiadas} from '../src/viario/c1/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 map.street=survey(map)
@@ -171,7 +171,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
    assert.equal(!!e.r.one,unico.has(e.r.id),e.r.name)
    if(!profile)continue
    con++
-   const guiada=false
+   const guiada=guiadas.has(e.r.id)
    assert.equal(e.r.via,guiada?profile:undefined)
    assert.equal(e.r.w,guiada?profile.w:way(e.r.id).w)
    assert.ok(profile.project(...middle(e.from.p,e.to.p)).d<.01,e.r.name)
@@ -189,7 +189,7 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
  }
  assert.ok(con>=90,con)
  // Callejón de Carta Pobla este.
- assert.deepEqual([...acceso],[24883258,43941624])
+ assert.deepEqual([...acceso],[24883258,43941624,24883391])
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{

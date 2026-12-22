@@ -2,11 +2,11 @@ import {planLote} from '../lote.js'
 import {marcasLote} from '../marcas.js'
 import {enlaces} from './enlaces.js'
 import {dibujaGlorietas} from '../glorieta.js'
-import {perfiles,acceso,sustituidas,limites,enC2,aparcamiento,pasos,bocas,aceras,ensanches,glorietas} from './secciones.js'
+import {perfiles,acceso,sustituidas,limites,enC2,aparcamiento,pasos,bocas,aceras,ensanches,glorietas,ejes,guiadas} from './secciones.js'
 
 // El lote C2 es un plan aparte con la misma forma que los anteriores.
 export const loteC2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enC2,
- parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,wides:ensanches,rings:glorietas,
+ parking:aparcamiento,crossings:pasos,mouths:bocas,walks:aceras,wides:ensanches,rings:glorietas,traces:ejes,guided:guiadas,
  configure({runs}){
    const previo=runs.get(597036557),sur=runs.get(467794307),corte=runs.get(169409381)
    if(previo)previo.divider=true

@@ -46,7 +46,7 @@ test('B4 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,-100),a)
  assert.equal(lotAt(a,-150,270),a.b5)
  assert.equal(lotAt(a,-600,400),a.d3)
- assert.equal(lotAt(a,-600,600),undefined)
+ assert.equal(lotAt(a,-600,600),a.d4)
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = 0',()=>{

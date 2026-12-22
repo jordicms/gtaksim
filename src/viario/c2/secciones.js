@@ -73,6 +73,10 @@ export const perfiles=new Map([
  [23977351,MOSCATELL]
 ])
 
+// Balma: el callejón mide 4,8 m entre tapias y el eje del mapa va 36 cm
+// más cerca de las del este. Se centra, con los nudos en su sitio.
+export const guiadas=new Set([24019977])
+export const ejes=new Map([[24019977,[[-638,-535.5],[-638.78,-540.03],[-638.67,-541.47],[-648.2,-596.66],[-648.98,-599.06],[-649.9,-604.4]]]])
 export const acceso=new Set([24019998,24019977,37853194,329262103,
  // Pasillos de aparcamiento. Sigue siendo posible llegar en coche.
  320407265,436727243,530853970,562037954,562037955,562037956,562037957,562037958,562037959,
