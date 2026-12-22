@@ -5,7 +5,8 @@ const norte=[14,20,29,36,42,50,57,64,71,78,86,92,99,107,114,120,128,134,141,148,
 const sur=[13,20,29,36,64,71,80,92,99,112,120,128,134,142,149,156,163,169,176,191,198,206,212,219,235,240,249]
 export function elementos({run,row,place,sign}){
  const v=run(vallet)
- for(const [k,lista,d] of [[-1,sur,-2.75],[1,norte,2.95]])
+ // La hilera sur va 22 cm hacia el eje: deja 1,34 m libres ante las verjas.
+ for(const [k,lista,d] of [[-1,sur,-2.53],[1,norte,2.95]])
    for(const s of lista)place(v,v.at(s)[0],d,'palm',7.4+1.1*Math.sin(s*k))
  // Pinos del Faro, a los dos lados: se ven en las vistas de 2022 y su
  // posición a lo largo de la calle es estimada.

@@ -7,14 +7,14 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | Calle o plaza | Frentes | Longitud (m) | Locales | Placas |
 |---|---:|---:|---:|---:|
 | [Avinguda de Castelló](https://jordicms.github.io/gtaksim/index.html?vista=calle-avinguda-de-castello) | 54 | 395 | 41 | 3 |
-| [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 5 | 36 | 0 | 1 |
+| [Calle del Castillo](https://jordicms.github.io/gtaksim/index.html?vista=calle-calle-del-castillo) | 6 | 33 | 0 | 1 |
 | [Carrer Albéniz](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-albeniz) | 11 | 96 | 3 | 1 |
-| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 451 | 24 | 4 |
+| [Carrer Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-bayer) | 82 | 452 | 24 | 4 |
 | [Carrer Mestre Cubells](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-mestre-cubells) | 13 | 79 | 0 | 1 |
-| [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 185 | 1 | 2 |
+| [Carrer Moscatell](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-moscatell) | 25 | 181 | 1 | 2 |
 | [Carrer Quatre Camins](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-quatre-camins) | 26 | 242 | 4 | 2 |
 | [Carrer Ramón Muntaner](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-ramon-muntaner) | 9 | 44 | 0 | 3 |
-| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 131 | 754 | 78 | 7 |
+| [Carrer Sant Tomàs](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-sant-tomas) | 130 | 751 | 78 | 7 |
 | [Carrer d'Antonio Puerto](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-antonio-puerto) | 3 | 43 | 0 | 1 |
 | [Carrer d'Encarnación Marzá](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-encarnacion-marza) | 6 | 52 | 0 | 1 |
 | [Carrer d'Evian-les-Bains](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-d-evian-les-bains) | 29 | 179 | 3 | 3 |
@@ -37,9 +37,9 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de Mossén Oliver](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-mossen-oliver) | 31 | 196 | 2 | 2 |
 | [Carrer de Pere el Ceremoniós](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-pere-el-ceremonios) | 18 | 156 | 4 | 2 |
 | [Carrer de Ricardo de la Cierva](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-ricardo-de-la-cierva) | 5 | 132 | 2 | 2 |
-| [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 42 | 268 | 3 | 2 |
-| [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 23 | 191 | 0 | 2 |
-| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 49 | 325 | 9 | 4 |
+| [Carrer de Sant Antoni](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-sant-antoni) | 42 | 266 | 3 | 2 |
+| [Carrer de Santa Rita](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-rita) | 22 | 188 | 0 | 2 |
+| [Carrer de Santa Àgueda](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-santa-agueda) | 49 | 326 | 9 | 4 |
 | [Carrer de Teresa Tárrega García](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-teresa-tarrega-garcia) | 1 | 5 | 0 | 1 |
 | [Carrer de Terramar](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-terramar) | 28 | 142 | 0 | 2 |
 | [Carrer de Tirant lo Blanc](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-tirant-lo-blanc) | 7 | 45 | 0 | 2 |
@@ -48,7 +48,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer de l'Estatut](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-l-estatut) | 88 | 564 | 11 | 5 |
 | [Carrer de la Baronia](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-baronia) | 4 | 25 | 0 | 1 |
 | [Carrer de la Carta Pobla](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-carta-pobla) | 5 | 31 | 0 | 1 |
-| [Carrer de la Comba](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-comba) | 27 | 224 | 0 | 2 |
+| [Carrer de la Comba](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-comba) | 22 | 141 | 0 | 2 |
 | [Carrer de la Font Tallada](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-tallada) | 9 | 146 | 5 | 1 |
 | [Carrer de la Font de Sant Josep](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-sant-josep) | 14 | 110 | 0 | 1 |
 | [Carrer de la Font de la Teula](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-de-la-font-de-la-teula) | 3 | 17 | 0 | 1 |
@@ -81,7 +81,7 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Carrer dels Romerets](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-dels-romerets) | 7 | 52 | 0 | 2 |
 | [Carrer el Trinquet](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrer-el-trinquet) | 5 | 72 | 1 | 1 |
 | [Carrerassa del Mas dels Frares](https://jordicms.github.io/gtaksim/index.html?vista=calle-carrerassa-del-mas-dels-frares) | 2 | 19 | 1 | 1 |
-| [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 216 | 7 | 4 |
+| [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 215 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 5 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
 | [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 15 | 225 | 1 | 2 |
