@@ -11,6 +11,8 @@ const paseo='P2018/2024',bau='V2024'
 const adelfas={muro:[.913,.213,cal],reja:[.813,'barras',negro,1.813],seto:[2.013,.913,'#c3b8a0',.387]}
 const torres=[
  cerca('coloma-torres',1655,paseo,[-31.6,-1175.9],[-37.3,-1244.5],adelfas,[[34.3,1.313,1.813,negro]],{fans:[palma(12,5,8),palma(27,6,9),palma(46,5,8.4),palma(60,6,8)]}),
+ // Vuelta corta hasta el cierre de la 1654, que lleva Voramar.
+ tapia('coloma-torres-rincon',1655,paseo,[-37.3,-1244.5],[-38.65,-1244.45],1.587),
  cerca('bau-torres-norte',1655,bau,[-136.74,-1254.7],[-137.39,-1229.01],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[],{yard:3361}),
  cerca('bau-torres',1655,bau,[-137.39,-1229.01],[-134.6,-1192.9],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[[9,3.613,1.713,'#4b4f50','lisa'],[13,1.187,1.713,'#4b4f50','lisa']]),
  cerca('bau-torres-sur',1655,bau,[-134.6,-1192.9],[-133.9,-1186.1],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]})

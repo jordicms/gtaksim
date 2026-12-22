@@ -27,6 +27,8 @@ Son dieciocho casillas: X de −5 a 0 y Z de −7 a −5. Quince tienen edificio
 
 Las casillas de X = −5 tienen entre dos y siete volúmenes, y por eso llevan menos parejas. Algunas fincas pasan de una casilla a otra. Cada una se cuenta en la casilla donde cae el centro de su volumen.
 
+**Fincas de Voramar.** 31 volúmenes de la fila Z = −7 están en fincas que cruzan la linde norte y se hacen en la entrega de Voramar: 1581, 1586 (hotel Vista Alegre), 1594, 1595, 1626, 1637, 1654 y 1656. En esta rama siguen genéricos hasta unir las dos.
+
 ## Qué cambia
 
 - Cada volumen tiene color, plantas, huecos, balcones, remate y cubierta propios en lugar de la fachada genérica.
@@ -42,6 +44,7 @@ Las casillas de X = −5 tienen entre dos y siete volúmenes, y por eso llevan m
 | Entrada de Mercadona, terraza del Mesón del Pollo, soportales de Bisbe Serra y lavadero | Forman parte de locales visitables. |
 | Quince casas de Jorge Comín (finca 1373) y sus jardines | Coinciden con la fotografía. |
 | Lidl y Burger King (finca 1271) | Tienen modelo propio. |
+| Villa Ana (finca 1486) | Tiene modelo propio. |
 
 ## Cómo leer las fichas
 
