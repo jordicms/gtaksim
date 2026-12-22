@@ -23,10 +23,9 @@ finca(4667,F,{...blanca,mira:270,b:'S2.6#4a2a28',bb:'~H2.6#4a2a28',bp:'~V1.6#4a2
 const beis=(n)=>Array.from({length:n-2},(_,i)=>i%3===1?'~H3.6#humo':'~T4').concat('~A1.3#humo')
 const terraza=n=>({b:'~N3',a:beis(n)}),lateral=n=>({b:'~N2.6',a:Array.from({length:n-2},()=>'~V1.3#claro Q2.4').concat('~V1.3#claro A1.3#humo')})
 finca(4680,F,{tone:'#d8cbb4',trim:'#e6dcc8',mira:90,liso:true,v:'claro',hoja:'persiana',baranda:'barras',hierro:'#6d6a62',dentro:'#cbbfa8',hondo:1.3,franja:'#e6dcc8',azotea:'#b98468',
- salta:[15731,22771,22772,22773,22774],suelos:[15718,15719,15720,15723],cocheras:{15717:{chapa:'#b9bbb8',postes:'#8b8d8c',paso:5}},
- vol:{15726:{rumbos:{S:lateral(9),N:lateral(9),O:terraza(9)}},15730:{rumbos:{E:terraza(9),S:{b:'',a:''}}},15727:{ap:'~v.6'},15732:{ap:'~v.6'},15725:{ap:'~v.6'},
-  15729:{rumbos:{O:terraza(8),N:lateral(8),S:lateral(8),E:{b:'~N2.4',a:'~T3.4'}}},15722:{rumbos:{O:terraza(8),N:lateral(8),S:lateral(8),E:{b:'~N2.4',a:'~T3.4'}}},
-  15733:{rumbos:{E:terraza(7)}},15735:{rumbos:{E:terraza(7)}}}})
+ // Las dos torres de galerías ya están hechas a mano en coastalEnds.js.
+ salta:[15721,15722,15724,15725,15735,15728,15729,15732,15733,15734,15731,22771,22772,22773,22774],suelos:[15718,15719,15720,15723],cocheras:{15717:{chapa:'#b9bbb8',postes:'#8b8d8c',paso:5}},
+ vol:{15726:{rumbos:{S:lateral(9),N:lateral(9),O:terraza(9)}},15730:{rumbos:{E:terraza(9),S:{b:'',a:''}}},15727:{ap:'~v.6'}}})
 // Esmeralda: dos bloques y una torre con paños de ladrillo claro enmarcados
 // en amarillo y balcones blancos de barrotes.
 const paja={extra:{finish:'ladrillo'},tone:'#d8c69c'},amarillo={b:'~V1.2#blanco',a:'~V1.2#blanco v.6',...paja}
@@ -36,20 +35,17 @@ finca(4682,F,{tone:'#e6d27c',trim:'#e3c94a',mira:90,liso:true,v:'blanco',hoja:'p
 // Dos bloques blancos de hastial bajo, terrazas con techo de madera y
 // contraventanas pardas.
 const madera={tone:'#f4f2ec',trim:'#8a5a40',liso:true,v:'nogal',hoja:'mallorquina',baranda:'barras',dentro:'#a8694a',hondo:1.7,azotea:'#b98a6c',teja:'ridge',caida:.12,alero:.62,barro:'#b9a592'}
-finca(4683,F,{...madera,mira:90,hierro:'negro',tejas:[15747,15750,15751],b:'~N3',a:'~T3.9',
+// 15748 es la torre trasera, que no sale en las fotos: conserva sus balcones.
+finca(4683,F,{...madera,salta:[15748],mira:90,hierro:'negro',tejas:[15747,15750,15751],b:'~N3',a:'~T3.9',
  rumbos:{E:{b:'~N2.6',a:'~T3.8'},N:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal Q1.9#nogal'},S:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal Q1.9#nogal'},O:{b:'~V1.2#nogal P1.2#nogal',a:'~T2.8'}},
- vol:{15751:{hilera:90,rumbos:{E:{a:''},O:{a:''},N:{b:'N2.4',a:'V1.2x1.4#nogal'},S:{b:'N2.4',a:'V1.2x1.4#nogal'}}},15748:{rumbos:{O:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal'},E:{a:''}}},
+ vol:{15751:{hilera:90,rumbos:{E:{a:''},O:{a:''},N:{b:'N2.4',a:'V1.2x1.4#nogal'},S:{b:'N2.4',a:'V1.2x1.4#nogal'}}},
   15746:{rumbos:{E:{b:'N3'},N:{b:'N1.8'},S:{b:'N1.8'}},teja:undefined},15749:{rumbos:{E:{b:'N3'},N:{b:'N1.8'},S:{b:'N1.8'}},teja:undefined}}})
 finca(4694,F,{...madera,mira:90,hierro:'#8a4a38',tejas:[15776],b:'~N3',a:'~T3.8',
  rumbos:{E:{b:'~N2.8',a:'~T3.8'},S:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal Q1.9#nogal'},N:{b:'~V1.2#nogal P1.2#nogal',a:'~V1.2x1.4#nogal Q1.9#nogal'},O:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal'}},
  vol:{15777:{rumbos:{O:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal'},E:{a:''},N:{a:'',b:''},S:{a:'',b:''}}}},suelos:[15778,15779]})
-// Bayrén: once plantas verde menta con impostas blancas y terrazas oscuras
-// en los dos testeros.
-const menta={b:'~V1.4#blanco P1.2#carbon',a:'~V1.2x1.3#blanco'}
-finca(4677,F,{tone:'#a9d3b4',trim:'#f3f6f1',mira:180,liso:true,v:'blanco',hoja:'persiana',baranda:'barras',hierro:'#38524f',dentro:'#a9d3b4',hondo:1.4,franja:'#f3f6f1',azotea:'#c48a6c',b:menta.b,a:menta.a,bp:menta.b,ap:menta.a,
- rumbos:{N:menta,S:menta,E:{b:'~N2.4',a:'~T3'},O:{b:'~N2.4',a:'~T3'}},
- vol:{15690:{rumbos:undefined,ap:'v.6',franja:undefined},15694:{rumbos:{S:{b:'~N2.4',a:'~T3.8'}}},...Object.fromEntries([15692,15695,15696,15697].map(bu=>[bu,{rumbos:{E:{b:'N2.6',a:'~T4'},O:{b:'N2.4',a:'T2.8'},N:{b:'N2.4',a:'T2.8'},S:{b:'N2.4',a:'T2.8'}},tone:'#f3f6f1'}]))},
- cocheras:{15689:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2},15691:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2}}})
+// Bayrén: las siete piezas de la torre ya están hechas a mano en
+// coastalEnds.js, con sus terrazas de esquina. Aquí solo van las marquesinas.
+finca(4677,F,{tone:'#d4e5bb',salta:[15690,15692,15693,15694,15695,15696,15697],cocheras:{15689:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2},15691:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2}}})
 
 // ─── Sant Roc: ocho casas pareadas de hastial común ───
 // Cada pareja comparte cubierta: el agua baja desde la medianera.
