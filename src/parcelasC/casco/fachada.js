@@ -27,7 +27,8 @@ const luz={ladrillo:.3,mamposteria:.7,laja:.3,pelado:.3,piedra:.3}
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
 const mira=(a,b)=>(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+360)%360
 const span=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
-export const lotes=new Map()
+function leer(plano){
+const lotes=new Map()
 for(const line of plano.split('\n')){
  const [cp,bu,levels,start,steps,faces,hecho]=line.split(':')
  const at=start.split(',').map(Number),d=steps.match(/-?\d+/g).map(Number),ring=[at.map(v=>v/10)]
@@ -36,6 +37,8 @@ for(const line of plano.split('\n')){
  const volume={cp:+cp,bu:+bu,levels:+levels,ring,kinds,hecho:hecho==='1',volado:hecho==='2',area:Math.abs(area(ring))}
  if(!lotes.has(+cp))lotes.set(+cp,[])
  lotes.get(+cp).push(volume)
+}
+return lotes
 }
 
 // Consecutive edges of one kind on nearly the same line make one façade.
@@ -232,9 +235,8 @@ function tejado(v,kind,opt={}){
  return roofs
 }
 
-const salida=[]
 // One plot. s describes what is seen; volumes and edges come from the plan.
-export function finca(cp,source,s){
+function componer(lotes,salida,cp,source,s){
  const volumes=lotes.get(cp)
  if(!volumes)throw Error('Parcela fuera del plano '+cp)
  const tone=aclara(color(s.tone),luz[s.obra]??0),trim=color(s.trim??tinta.hueso),wall=color(s.pared??tone)
@@ -349,4 +351,9 @@ export function finca(cp,source,s){
    }
  }
 }
-export const filas=()=>salida
+// Each district brings its own plan and keeps its own rows.
+export function taller(plano){
+ const lotes=leer(plano),salida=[]
+ return {lotes,finca:(cp,source,s)=>componer(lotes,salida,cp,source,s),filas:()=>salida}
+}
+export const {lotes,finca,filas}=taller(plano)
