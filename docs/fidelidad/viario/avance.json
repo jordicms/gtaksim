@@ -132,5 +132,14 @@
     "-3,10": "sección",
     "-2,10": "sección",
     "-1,10": "sin calzada"
+  },
+  "E5": {
+    "-9,7": "sección",
+    "-8,7": "sección",
+    "-7,7": "sección",
+    "-6,7": "sección",
+    "-8,8": "sección",
+    "-7,8": "sección",
+    "-6,8": "sin calzada"
   }
 }

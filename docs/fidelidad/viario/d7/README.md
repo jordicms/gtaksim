@@ -18,7 +18,6 @@ D7 es la zona rural a poniente de la N-340, entre [D1](../d1/README.md) y [D2](.
 
 ## Pendiente
 
-- La N-340 vuelve a 11,7 m donde empieza D2, en Z 861. En la realidad sigue abierta hasta la gasolinera.
 - La acera general del acceso a la gasolinera sigue al sur de Z 900, en casillas de D2.
 
 ## Comprobado

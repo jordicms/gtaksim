@@ -30,10 +30,10 @@ export const perfiles=new Map([
  [parque,rural(5.2,'b1')],[parqueOeste,rural(5.2,'b1')]
 ])
 export const ensanches=[
- [aquarama,-1,1083,1259,.4],
+ [aquarama,-1,1083,1261,.4],
  // Explanada entre el seto del parque y el del camping.
  [parque,-1,-1046,-962,2.2],[parque,1,-1062,-962,1.3],
- [borde,-1,1083,1147,.9],[borde,1,1083,1147,.9],[bordeSur,-1,1151,1258,.9],[bordeSur,1,1151,1258,.9]
+ [borde,-1,1083,1147,.9],[borde,1,1083,1147,.9],[bordeSur,-1,1151,1261,.9],[bordeSur,1,1151,1261,.9]
 ]
 export const guiadas=new Set(perfiles.keys())
 export const acceso=new Set([parque,parqueOeste,borde,bordeSur,ramalBorde,entrada,lateral,recinto,cruce,cruceNorte,sur])

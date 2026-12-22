@@ -53,6 +53,10 @@ export const ensanches=[
  [tren,1,1080,978,3],[tren,1,978,972,1.5],[tren,1,972,944.7,.25],
  // Carril de acceso a la gasolinera, a poniente de la Nacional.
  [469217222,1,911.5,930.8,1.75],
+ // Los cuatro carriles de D7 llegan a la gasolinera. A levante se cierran en Z 945.
+ [24004567,1,860,870,2.2],[24004567,1,870.05,912,1.75],
+ [24004567,-1,860,895,2.35],[24004567,-1,895.05,912,1.9],
+ [469217222,-1,911.4,921,1.9],[469217222,-1,921.05,931,1.4],[214434074,-1,930.7,943,.7],
  // De 5,9 m junto al lateral a 4,2 m al acercarse a Frares.
  [explanada,-1,-1073.5,-1017,.85],[explanada,1,-1073.5,-1017,.85]
 ]

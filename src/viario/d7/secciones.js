@@ -29,7 +29,7 @@ export const perfiles=new Map([
 export const ensanches=[
  // La Nacional se abre a cuatro carriles y arcenes: de −8,2 a +8,1 m.
  [norte,1,742,770,1],[norte,1,770.05,801,2.2],[norte,-1,786,801,2.4],
- [nacional,1,801.5,858,2.2],[nacional,-1,801.5,858,2.35],
+ [nacional,1,801.5,862,2.2],[nacional,-1,801.5,862,2.35],
  [pista,-1,868,722,.9],[pista,1,868,722,.4],
  [frares,-1,-1110,-1360,.4],
  [xiva,-1,842,745,.9],[xiva,1,842,745,.9],[xiva,-1,744.9,726,.4],[xiva,1,744.9,726,.4]

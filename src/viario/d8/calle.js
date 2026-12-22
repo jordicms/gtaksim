@@ -7,7 +7,9 @@ export function configura(plan){
  for(const id of [seixa,puente,poniente])carril(id,1.2)
  carril(tossalet,0);carril(caserio,1.1)
  // Es un mismo camino estrecho: en su codo no caben dos coches de frente.
- plan.singleLane=[[tossalet,seixa]]
+ plan.singleLane=[[tossalet,seixa],[caserio]]
+ // Los dos nudos del codo son un solo cruce: nadie espera entre ellos.
+ plan.junctions=[[[-1456.2,1222.8],[-1451.1,1215.5]]]
  for(const id of [parque,parqueOeste])carril(id,1.3)
  for(const id of [tossalet,borde,bordeSur,ramalBorde])r(id).ground='#c9b99d'
 }
