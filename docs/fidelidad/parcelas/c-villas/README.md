@@ -61,3 +61,4 @@ BRISA_PUNTOS=docs/fidelidad/parcelas/c-villas/camaras.json BRISA_SALIDA=/ruta/a/
 | `test/balconadas.test.mjs` | La lista de balcones sustituidos incluye los BU 1734, 1738, 1747, 1749, 1751, 1753, 1760, 2144, 2314, 2320 y 2321. |
 | `test/viario-voramar.test.mjs` | La prueba del pretil descuenta también el tramo del paseo medido aquí. |
 | `data/medianeras.json` | La medianera de la 1419 con la 1420 empieza 30 cm antes, según el nuevo cierre. |
+| `test/parcelas.test.mjs` | El recuento de laterales suma los jardines deducidos y los medidos. Aquí pasan a medidos 23. |
