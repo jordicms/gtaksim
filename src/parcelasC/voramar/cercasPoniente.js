@@ -1,4 +1,4 @@
-import {cerca,hoja,porton} from './cercas.js'
+import {cerca,hoja,paso,porton} from './cercas.js'
 
 // Cierres de las calles entre Manuel Sanchis Guarner, Vistabella, Dinamarca,
 // Suècia y la avenida. F… = fotografía catastral; E = tipo corriente.
@@ -77,6 +77,6 @@ const club=[
  ...cerca(1627,0,'F1627',{...verde(1.7,.5),pilar:dos(),huecos:[porton(22,4,1.75,hierro,'barras'),hoja(32,1.2,1.7)]}),
  ...cerca(1637,0,'F1637',{wall:[.4,.24,'#d8d0bf'],top:[2.1,'tenis','#4f7a5a',2.4],noRim:true,seto:[1.6,.7,.4,.3],huecos:[porton(30,3.6,1.9,'#4f7a5a','barras'),hoja(60,1.3,1.9,'#4f7a5a')]}),
  ...cerca(1637,1,'F1637',{wall:[.4,.24,'#d8d0bf'],top:[2.1,'tenis','#4f7a5a',2.4],noRim:true,seto:[1.6,.7,.4,.3],huecos:[porton(48,3.6,1.9,'#4f7a5a','barras')]}),
- ...cerca(1679,0,'E',{...verde(1.8,.45),pilar:dos(),huecos:[porton(9,3.6,1.8,hierro,'barras'),hoja(77,1.2,1.75)]})
+ ...cerca(1679,0,'E',{...verde(1.8,.45),pilar:dos(),huecos:[paso(12.25,5.2),hoja(77,1.2,1.75)]})
 ]
 export const limitesPoniente=[...hileras,...guarner,...pistas,...estelles,...poniente,...club]

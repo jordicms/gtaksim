@@ -9,7 +9,7 @@ const pardo='#c6ab7f',marfil='#f3ead0'
 const curvo=[[0,.12],[.29,.12],[.3,.62],[.34,.7],[.38,1.05],[.44,1.27],[.5,1.33],[.56,1.27],[.62,1.05],[.66,.7],[.7,.62],[.71,.12],[1,.12]]
 const sillares=obra(1649,'F1649',{tone:marfil,trim:marfil,hueco:blancas,bajo:rejas,plain:true},{
  3325:{plantas:[1,3.9],tone:pardo,finish:'sillar',caras:{0:l=>({finish:undefined,tone:marfil,plain:false,eave:.5,loggias:[porche(l,0,2.4,[[.2,1.1,.75,1.75,'arco',cal],[.5,1.5,.06,2.65,'arco',nogal],[.8,1.1,.75,1.75,'arco',cal]],{n:4,post:.1,inside:pardo,lining:marfil,guard:0})],ledges:[[.5,l,3.05,.13,.55,'#efe9dc']]})}},
- 3326:{plantas:[1,4.7],caras:{3:l=>({partyTop:3.7,crest:curvo,cap:undefined})}},
+ 3326:{plantas:[1,4.7],caras:{1:{ground:[],upper:[],plain:true},3:l=>({partyTop:3.7,crest:curvo,cap:undefined})}},
  3324:{plain:false,teja:true}
 })
 // CP 1650 · piedra vista, tres machones de ladrillo y terraza de verja blanca.

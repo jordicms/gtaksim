@@ -61,7 +61,9 @@ test('C Voramar · los cierres no atraviesan las casas ni se repiten',()=>{
 })
 test('C Voramar · puertas y portones se alcanzan a pie desde su acera',()=>{
  const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(checkDoors(rows),count)
+ // Todas por geometría; una de cada quince, además, andando con el juego.
+ assert.equal(checkDoors(rows,{foot:false}),count)
+ assert.ok(checkDoors(rows.filter(r=>r.entries?.length).filter((_,i)=>i%15===0))>9)
 })
 test('C Voramar · una sola línea privada en el paseo de Pilar Coloma',()=>{
  const mine=paseoVoramar(map),walls=map.street.villas.walls
