@@ -2,6 +2,8 @@
 
 La visita normal empieza en Carrer Sant Tomàs montado en una bici, en primera persona. Se puede bajar, caminar, coger un coche de la calle y volver a la bici.
 
+Mientras carga, la cámara llega desde el mar: [la llegada desde el aire](llegada.md).
+
 ![Primera persona girando en Sant Tomàs](sant-tomas.jpg)
 
 ## Controles

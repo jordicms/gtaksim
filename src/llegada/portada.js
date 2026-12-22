@@ -22,7 +22,7 @@ export function overture(root,{code,url},hush){
    const k=Math.min(devicePixelRatio||1,2,Math.sqrt((small?9e5:2.1e6)/Math.max(1,innerWidth*innerHeight)))
    return [Math.max(2,Math.round(innerWidth*k)),Math.max(2,Math.round(innerHeight*k))]
  }
- let worker,alive,flying=false,ended=false,stage=0,waiting,after,hurry=false
+ let worker,alive,started=false,flying=false,ended=false,stage=0,waiting,after,hurry=false
  const press=e=>{if(!e.repeat)hurry=true}
  const resized=()=>worker?.postMessage({size:size()})
  function end(){
@@ -37,7 +37,7 @@ export function overture(root,{code,url},hush){
    const link=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
    worker=new Worker(link)
    worker.onmessage=({data})=>{
-     if(data.vivo)alive?.()
+     if(data.vivo){started=true;alive?.()}
      if(data.primero){
        flying=true;hush();root.classList.add('vuelo')
        performance.mark('brisa-llegada',{startTime:Math.max(0,data.primero-performance.timeOrigin)})
@@ -62,8 +62,9 @@ export function overture(root,{code,url},hush){
  return {
    get flying(){return flying},
    end,
-   // El dibujo aparte necesita un respiro de la página para arrancar.
-   begun:()=>new Promise(resolve=>{alive=resolve;setTimeout(resolve,250)}).then(()=>new Promise(r=>requestAnimationFrame(r))),
+   // El dibujo aparte necesita un respiro de la página para arrancar. Si ya
+   // está en marcha o se ha retirado, no hay nada que esperar.
+   begun:()=>started||ended?undefined:new Promise(resolve=>{alive=resolve;setTimeout(resolve,250)}).then(()=>new Promise(r=>requestAnimationFrame(r))),
    stage(){worker?.postMessage({stage:Math.min(2,++stage)})},
    onEnd(fn){if(ended)fn();else after=fn},
    // El juego ya puede dibujar. Devuelve el relevo, o nada si no se ve el vuelo.

@@ -16,12 +16,14 @@ vec3 air(vec3 c,vec3 p){
  vec3 tint=mix(haze,vec3(1.,.93,.8),pow(max(dot(v,normalize(vec3(sun.x,.12,sun.z))),0.),6.)*.5);
  return mix(c,tint,f);
 }`
+// El azar sale de una imagen pequeña: una lectura en vez de cuatro cálculos.
+const grain=`uniform sampler2D dust;
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);return textureLod(dust,(i+f*f*(3.-2.*f)+.5)/256.,0.).r;}
+`
 const shaders={
  sky:[common+`out vec2 at;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);at=p;gl_Position=vec4(p,.99999,1.);}`,
  common+`in vec2 at;uniform mat4 back;out vec4 color;
-float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-void main(){
+${grain}void main(){
  vec4 q=back*vec4(at,1.,1.);vec3 v=normalize(q.xyz/q.w-eye);
  float h=max(v.y,0.);
  vec3 c=mix(haze,vec3(.16,.42,.70),pow(smoothstep(0.,.62,h),.55));
@@ -33,22 +35,23 @@ void main(){
 }`],
  land:[common+`layout(location=0) in vec3 p;out vec3 at;void main(){at=p;gl_Position=view*vec4(p,1.);}`,
  common+`in vec3 at;uniform sampler2D soil,near,coast;uniform vec4 wide,close;out vec4 color;
-float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-void main(){
+${grain}void main(){
  float row=clamp((at.z+9000.)/20.,0.,899.99);
  float shore=mix(texelFetch(coast,ivec2(int(row),0),0).r,texelFetch(coast,ivec2(int(row)+1,0),0).r,fract(row)),out_=at.x-shore;
  vec3 n=normalize(cross(dFdy(at),dFdx(at)));if(n.y<0.)n=-n;
  vec2 u=(at.xz-wide.xy)/(wide.zw-wide.xy);
+ vec2 ux=dFdx(u),uy=dFdy(u),w=(at.xz-close.xy)/(close.zw-close.xy),wx=dFdx(w),wy=dFdy(w);
+ vec3 c=vec3(.90,.83,.69);
+ if(out_<-14.){
  float m=noise(at.xz*.012)*.6+noise(at.xz*.05)*.4;
  vec3 wild=mix(vec3(.30,.38,.24),vec3(.50,.50,.34),m);
  wild=mix(wild,vec3(.60,.55,.47),smoothstep(.5,.78,m)*smoothstep(.12,.36,1.-n.y));
  float inside=smoothstep(0.,.16,u.x+(m-.5)*.07)*smoothstep(0.,.03,u.y)*smoothstep(0.,.03,1.-u.y)*step(u.x,1.);
- vec3 c=mix(wild,texture(soil,u).rgb,inside);
- vec2 w=(at.xz-close.xy)/(close.zw-close.xy);
+ c=mix(wild,textureGrad(soil,u,ux,uy).rgb,inside);
  float detail=smoothstep(0.,.1,w.x)*smoothstep(0.,.1,w.y)*smoothstep(0.,.1,1.-w.x)*smoothstep(0.,.1,1.-w.y)*(1.-smoothstep(420.,900.,distance(at,eye)));
- if(detail>0.)c=mix(c,texture(near,w).rgb,detail);
+ if(detail>0.)c=mix(c,textureGrad(near,w,wx,wy).rgb,detail);
  c*=.52+.62*max(dot(n,sun),0.);
+ }
  if(out_>-26.){
   float beach=smoothstep(-26.,-14.,out_);
   c=mix(c,vec3(.90,.83,.69),beach);
@@ -224,6 +227,10 @@ export async function scene(gl,city,images){
  // Un punto cada 20 m. El sombreado interpola: no todos los teléfonos
  // filtran texturas de coma flotante.
  texture(2,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,city.shore.length,1,0,gl.RED,gl.FLOAT,new Float32Array(city.shore)))
+ const dust=new Uint8Array(65536)
+ for(let i=0,n=1;i<dust.length;i++){n=Math.imul(n,1664525)+1013904223>>>0;dust[i]=n>>>24}
+ texture(3,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,256,256,0,gl.RED,gl.UNSIGNED_BYTE,dust))
+ for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE)
  let mist=0
  function use(name,{view,back},eye,time){
@@ -237,24 +244,27 @@ export async function scene(gl,city,images){
      mist=near
      const lens=camera(eye,look,w/h,angle(w/h))
      gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT)
+     // Primero lo que tapa: así el suelo y el mar no se pintan debajo.
+     gl.bindVertexArray(town)
+     let u=use('box',lens,eye,time)
+     gl.uniform4f(u.bounds,frame.x0,frame.z0,frame.x1,frame.z1)
+     gl.uniform1f(u.shade,0);gl.drawArraysInstanced(gl.TRIANGLES,0,30,count)
+     gl.bindVertexArray(wood)
+     u=use('tree',lens,eye,time);gl.uniform4f(u.bounds,frame.x0,frame.z0,frame.x1,frame.z1)
+     gl.drawArraysInstanced(gl.TRIANGLES,0,crown.length/3,grove)
      gl.bindVertexArray(land)
-     let u=use('land',lens,eye,time)
-     gl.uniform1i(u.soil,0);gl.uniform1i(u.near,1);gl.uniform1i(u.coast,2)
+     u=use('land',lens,eye,time)
+     gl.uniform1i(u.soil,0);gl.uniform1i(u.near,1);gl.uniform1i(u.coast,2);gl.uniform1i(u.dust,3)
      gl.uniform4fv(u.wide,ground.box);gl.uniform4fv(u.close,patch.box)
      gl.drawElements(gl.TRIANGLES,index.length,gl.UNSIGNED_INT,0)
      gl.bindVertexArray(town)
      u=use('box',lens,eye,time)
-     gl.uniform4f(u.bounds,frame.x0,frame.z0,frame.x1,frame.z1)
-     gl.uniform1f(u.shade,0);gl.drawArraysInstanced(gl.TRIANGLES,0,30,count)
      // Cada punto del suelo se oscurece una sola vez.
      gl.uniform1f(u.shade,1);gl.enable(gl.BLEND);gl.enable(gl.STENCIL_TEST);gl.disable(gl.CULL_FACE);gl.depthMask(false)
      gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR)
      gl.drawArraysInstanced(gl.TRIANGLES,0,30,count)
      gl.depthMask(true);gl.enable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);gl.disable(gl.BLEND)
-     gl.bindVertexArray(wood)
-     u=use('tree',lens,eye,time);gl.uniform4f(u.bounds,frame.x0,frame.z0,frame.x1,frame.z1)
-     gl.drawArraysInstanced(gl.TRIANGLES,0,crown.length/3,grove)
-     use('sky',lens,eye,time);gl.depthFunc(gl.LEQUAL);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS)
+     u=use('sky',lens,eye,time);gl.uniform1i(u.dust,3);gl.depthFunc(gl.LEQUAL);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS)
      if(seen<1){
        // Entrada gradual sobre la portada: se atenúa todo lo dibujado.
        gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ZERO,gl.CONSTANT_ALPHA);gl.blendColor(0,0,0,seen)

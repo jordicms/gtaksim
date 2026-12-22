@@ -19,9 +19,12 @@ async function start(data){
  let last,time=0,frames=0
  const tick=now=>{
    if(closed||gl.isContextLost())return closed||stop('Contexto perdido')
+   // Mientras se construye la ciudad, la tarjeta gráfica es para el juego:
+   // la mitad de imágenes y algo menos de detalle. En el relevo, todo.
+   if(!landing&&last!=null&&now-last<30)return requestAnimationFrame(tick)
    const dt=Math.min(.1,last==null?0:(now-last)/1000);last=now;time+=dt
    advance(state,dt,stage,landing)
-   const [w,h]=size
+   const k=landing?1:Math.min(1,Math.sqrt((data.small?4e5:6e5)/(size[0]*size[1]))),w=Math.round(size[0]*k),h=Math.round(size[1]*k)
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    view.draw(w,h,landing&&arrived(state)?hover:flight(state.s),time,smooth(.72,1,state.s)*.8,smooth(0,.5,time))
    // La imagen aparece sola: la página puede estar ocupada y no enterarse.
