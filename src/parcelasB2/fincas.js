@@ -74,3 +74,9 @@ export function catalogo(plantas){
    })
  }
 }
+
+// A row of n equal openings, and the two usual projecting strips: glazed bay and open balcony.
+export const fila=(n,w=1.2,g=hueco,c=blanco)=>Array.from({length:n},(_,k)=>g((k+.5)/n,w,c))
+export const vano=(w,c=blanco)=>[[.3,w*.36,.13,2.25,'cerrada',c],[.72,w*.36,.13,2.25,'media',c]]
+export const cierre=(w,c=blanco,q={})=>({ground:[pane(.5,w-.35,'galeria',.75,2.55,c)],upper:[pane(.5,w-.35,'galeria',.75,2.55,c)],...q})
+export const balcon=(w,tone,rail=negro,q={})=>{const l=[{...terraza(.5,w-.3,.8,{tone,rail}),from:0,slots:vano(w-.6)}];return {loggias:l,...q}}

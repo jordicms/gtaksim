@@ -41,7 +41,7 @@ test('B2 · los cierres no atraviesan las casas ni repiten valla genérica',()=>
  assert.equal(rows.length,limitesB2.length)
  assert.equal(new Set(lots.rows.map(r=>r.id)).size,lots.rows.length)
  checkWalls(rows)
- const near=buildings.filter(b=>b.p.some(([x,z])=>x>-1405&&x<-1055&&z>-365&&z<40))
+ const near=buildings.filter(b=>b.p.some(([x,z])=>x>-1405&&x<-905&&z>-365&&z<365))
  for(const r of rows)for(let u=.05;u<r.length;u+=.31)for(const d of [.02,r.wall[1]]){
    const [x,z]=r.point(u,d)
    for(const b of near)assert.ok(!inside(b.p,x,z),r.id+' dentro de la casa en '+u.toFixed(1))
@@ -50,6 +50,6 @@ test('B2 · los cierres no atraviesan las casas ni repiten valla genérica',()=>
 })
 test('B2 · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
  const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(count,24)
+ assert.equal(count,28)
  assert.equal(checkDoors(rows),count)
 })
