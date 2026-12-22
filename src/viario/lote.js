@@ -4,7 +4,7 @@ import {curbs,footHeight} from './curbs.js'
 import {reservations,park} from './parking.js'
 import {fixtures} from './sites.js'
 import {pedestrianLines} from './traffic.js'
-import {buildingIndex,clamp} from '../geo.js'
+import {buildingIndex,clamp,dist} from '../geo.js'
 import {contorno} from './glorieta.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
@@ -54,6 +54,19 @@ export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
        if(!k)break
      }
    })
+ }
+}
+
+// Retira coches ya colocados que tapan accesos observados. Se quitan del
+// final de la serie, sin repetirla: así el resto de la ciudad conserva
+// su orden y su pintura.
+export function despeja(puntos,obstacles,parked){
+ const centro=o=>[0,1].map(j=>o.p.reduce((v,q)=>v+q[j],0)/o.p.length)
+ for(const p of puntos){
+   const coche=parked.findIndex(v=>dist(v.p,p)<.01)
+   if(coche<0)continue
+   parked.splice(coche,1)
+   obstacles.splice(obstacles.findIndex(o=>o.parked&&dist(centro(o),p)<.01),1)
  }
 }
 

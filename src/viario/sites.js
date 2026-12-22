@@ -150,7 +150,9 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
  light(southArm,-55.9,1,'avenue',[2.33,5.63])
  light(northArm,-83.7,-1,'avenue',[2.33,5.63])
  light(lower,-445.85,1,'torre',[])
- sign(lower,-446.92,-4.18,'closed',true)
+ // En la calle comparte poste con el STOP, en la esquina norte (nov 2024).
+ // En la sur cortaba el giro verde del carril bici.
+ sign(lower,-439.77,2.03,'closed',true)
  sign(lower,-439.25,2.03,'stop')
  sign(southArm,-53.97,5.58,'stop')
  sign(northArm,-86.05,-5.58,'stop',true)
