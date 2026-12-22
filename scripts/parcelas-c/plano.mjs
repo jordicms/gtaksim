@@ -2,18 +2,24 @@
 // src/parcelasC/casco/plano.js. No decide acabados: solo dice qué da a la
 // calle, qué a un jardín o patio y qué queda tapado por el vecino.
 //   node scripts/parcelas-c/plano.mjs
+// Con la ruta de un ámbito (nombre, carpeta, sufijo, caja y fincas) mide otra zona:
+//   node scripts/parcelas-c/plano.mjs scripts/parcelas-d-ametlers/zona.mjs
 import {writeFileSync as write} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
 import data from '../../data/benicassim.json' with {type:'json'}
 import plots from '../../data/plots.json' with {type:'json'}
 import {cityBlocks} from '../../src/cityBlocks.js'
 import {surveyedFaces} from '../../src/parcelasA/alzados.js'
-import {alzadosCCasco} from '../../src/parcelasC/casco/alzados.js'
 
+const {nombre,carpeta,sufijo,caja,fincas,vistas=[]}=process.argv[2]?(await import(pathToFileURL(resolve(process.argv[2])))).default:
+ {nombre:'C · casco',carpeta:'parcelasC/casco',sufijo:'CCasco',caja:[-1180,60,-800,-280]}
+const {['alzados'+sufijo]:propias}=await import(`../../src/${carpeta}/alzados.js`)
 const casillas=[-6,-5,-4,-3,-2,-1].flatMap(x=>[-3,-4].map(z=>x+','+z))
 const ajenas=[1271,1318,1400,1401,1402]
 // Shops keep their own front, and so do the volumes another sector measured.
 // The drawn city, where a few shopfronts already join their short edges.
-const {buildings,fronts}=cityBlocks(data),own=new Set(alzadosCCasco)
+const {buildings,fronts}=cityBlocks(data),own=new Set(propias)
 const done=new Set(surveyedFaces.filter(r=>!own.has(r)).map(r=>r[0]))
 // The petrol station keeps the hand-cut footprint of its shop (civic.js).
 buildings.forEach((b,i)=>{if(b.p.some(q=>q.some(v=>Math.abs(v*10-Math.round(v*10))>1e-6)))done.add(i)})
@@ -36,7 +42,7 @@ function finder(rings){
  const grid=new Map()
  rings.forEach((p,i)=>{
    const [l,r,t,b]=box(p)
-   if(r< -1180||l>60||b< -800||t> -280)return
+   if(r<caja[0]||l>caja[1]||b<caja[2]||t>caja[3])return
    for(let x=Math.floor(l/20);x<=r/20;x++)for(let z=Math.floor(t/20);z<=b/20;z++){
      const k=x+','+z
      if(!grid.has(k))grid.set(k,[])
@@ -47,7 +53,7 @@ function finder(rings){
 }
 const volumesAt=finder(buildings.map(b=>b.p)),plotsAt=finder(plots)
 const home=new Map()
-const wide=data.buildings.map((b,i)=>i).filter(i=>{const [l,r,t,b]=box(buildings[i].p);return l>-1120&&r<20&&t>-760&&b<-320})
+const wide=data.buildings.map((b,i)=>i).filter(i=>{const [l,r,t,b]=box(buildings[i].p);return l>caja[0]+60&&r<caja[1]-40&&t>caja[2]+40&&b<caja[3]-40})
 for(const i of wide){
  const votes=new Map(),[l,r,t,b]=box(buildings[i].p)
  for(let u=.5;u<10;u++)for(let v=.5;v<10;v++){
@@ -86,7 +92,7 @@ for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
  // Of an estate centred on the finished row to the south, only the volumes that
  // stand north of Z=-360 and nobody has measured yet are drawn here.
  // Plots that cross Z=-720 are drawn whole by the villas session.
- const mine=ajenas.includes(k)?[]:casillas.includes(cell)?ids:!cell.endsWith(',-2')?[]:ids.filter(i=>{
+ const mine=fincas?fincas.includes(k)?ids:[]:ajenas.includes(k)?[]:casillas.includes(cell)?ids:!cell.endsWith(',-2')?[]:ids.filter(i=>{
    const [x,z]=middle(buildings[i].p)
    return !done.has(i)&&casillas.includes(Math.floor(x/180)+','+Math.floor(z/180))
  })
@@ -115,6 +121,8 @@ for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
      }
      return from?(other?'l':'q')+from:'p'
    })
+   // A tower standing free in its garden shows its four sides, not just the street.
+   if(vistas.includes(k))faces.forEach((f,j)=>{faces[j]=f.replace('p','f').replace('q','t')})
    for(const j of store)faces[j]='S'
    let [x,z]=p[0].map(v=>Math.round(v*10))
    const start=[x,z],steps=[]
@@ -123,7 +131,7 @@ for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
    if(volados.has(i)&&!done.has(i))arriba.push(`${p[0]}/${p[1]}`)
  }
 }
-write(new URL('../../src/parcelasC/casco/plano.js',import.meta.url),`// Generado por scripts/parcelas-c/plano.mjs a partir del inventario. No editar.
+write(new URL(`../../src/${carpeta}/plano.js`,import.meta.url),`// Generado por scripts/parcelas-c/plano.mjs a partir del inventario. No editar.
 // parcela : BU : plantas : primer vértice : pasos (decímetros) : caras
 // s calle · t calle por encima de un cuerpo bajo · f fachada tras jardín
 // S comercio con fachada propia · un 1 final: ya medido por otro sector
@@ -131,9 +139,9 @@ write(new URL('../../src/parcelasC/casco/plano.js',import.meta.url),`// Generado
 // p patio · q patio por encima de un cuerpo propio · l sobre un vecino · m tapada
 export default \`${rows.join('\n')}\`
 `)
-write(new URL('../../src/parcelasC/casco/vuelos.js',import.meta.url),`// Generado por scripts/parcelas-c/plano.mjs. Miradores y terrazas voladas de
-// C · casco: el Catastro los dibuja sobre la acera y empiezan en la primera planta.
-export const vuelosCCasco=new Set(${JSON.stringify(arriba).replaceAll('"',"'").replaceAll("','","',\n '")})
+if(arriba.length)write(new URL(`../../src/${carpeta}/vuelos.js`,import.meta.url),`// Generado por scripts/parcelas-c/plano.mjs. Miradores y terrazas voladas de
+// ${nombre}: el Catastro los dibuja sobre la acera y empiezan en la primera planta.
+export const vuelos${sufijo}=new Set(${JSON.stringify(arriba).replaceAll('"',"'").replaceAll("','","',\n '")})
 `)
 console.log(arriba.length,'cuerpos volados')
 console.log(count,rows.length,'volúmenes',(rows.join('\n').length/1024).toFixed(0)+' KB')

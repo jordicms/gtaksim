@@ -231,7 +231,7 @@ function tejado(v,kind,opt={}){
    const {i,w,d,left,right}=side,rise=round(Math.min(2.6,Math.min(w,d)*(opt.caida??.17)*(kind==='ridge'||w>=d?1:.8)))
    taken.add(i)
    roofs.push([i,kind==='ridge'&&(w>=d*.8||opt.rumbo!==undefined)?{ridge:[round(d),rise,round(d/2),eave,opt.barro??'#d7ad87',undefined,round(left),round(right)]}:
-     {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87']}])
+     {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87',...(opt.cubre?[opt.cubre]:[])]}])
  }
  return roofs
 }
@@ -345,6 +345,8 @@ function componer(lotes,salida,cp,source,s){
        const near=datum&&span(datum,v.ring[0])<(own.lejos??30)?datum:(done.find(r=>r.c==='f'||r.c==='s')??done[0])?.mid
        Object.assign(spec,{whole:signature,rest:{...blank(look),lightJoinery:true},domestic:true})
        if(near)spec.align=near
+       // The roof described here replaces the one inferred from the plan.
+       if(own.cubierta)spec.ownRoof=true
        first=false
      }
      spec.roofTone=color(own.azotea??(own.teja&&own.teja!=='alero'?'#b5734f':body))
