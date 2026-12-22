@@ -1,0 +1,19 @@
+import {finca} from './fachada.js'
+// Casillas -2,-4 y -1,-4 · Agulles 14, La Corte y las villas de Bernat Artola.
+const F='Catastro, foto de fachada, y ortofoto PNOA'
+const teja={teja:'hip',caida:.16,alero:.5}
+
+finca(1407,F,{tone:'#ddd6c8',trim:'#a3927f',b:'~N2.8 V1.3',bb:'~N2.4',a:'~V1.3x1.4#claro',aa:'~T3.4 V1.3#claro',bp:'~V1.3x1.4#claro',ap:'~T3.2 V1.3x1.4#claro',baranda:'barras',hierro:'claro',dentro:'#c9bca8',hondo:1.4,aire:.9,hueco:1.3,peto:.6,hoja:'media',liso:true,azotea:'#b4a48f'})
+for(const [cp,tone]of [[1403,'#ebdcae'],[1404,'#ecd793']])finca(cp,F,{tone,trim:'#d8c58a',b:'~N2.6 V1.3',bb:'~V1.3 N2.4',a:'~T4 V1.3#claro',aa:'~T3.6 V1.3#claro',bp:'~V1.3 N2.2',ap:'~V1.3#claro T3.4',baranda:'barras',hierro:'blanco',dentro:'#f0e3bd',hondo:1.5,aire:.8,hueco:1.3,hoja:'persiana',liso:true,azotea:'#bfa987'})
+finca(1405,F,{tone:'#efe6cd',trim:'#c98f4d',b:'~N2.8 V1.3',bb:'~V1.3 N2.4',a:'~T4.4',aa:'~T3.8 V1.3#claro',bp:'~V1.3 N2.2',ap:'~T3.6 V1.3#claro',baranda:'forja',hierro:'#6b5341',dentro:'#e6d5b0',hondo:1.5,aire:.45,hueco:1.1,franja:'#c98f4d',hoja:'persiana',liso:true,azotea:'#c2aa88'})
+finca(1396,F,{tone:'#d9cba6',trim:'#5d4034',b:'V1.1x1.6#8f9fc6 O1.5#pardo V1.1x1.6#8f9fc6',bb:'~V1.1x1.6#8f9fc6',bp:'~V1x1.4#8f9fc6',marco:'#5d4034',franja:'#5d4034',zocalo:['#a79bc0',.6],teja:'ridge',barro:'#e09a8c',caida:.24,alero:.6})
+finca(1388,F,{mira:88,tone:'#dc9a6c',trim:'#e8b88f',b:'R1.4x1.7#negro D2#nogal R1.4x1.7#negro',a:'T7',bb:'~V1.3',aa:'~V1.2',bp:'~V1.3 P1',ap:'~V1.2',hondo:2,hierro:'negro',dentro:'#d28e62',hoja:'mallorquina',v:'#6b4536',...teja,alero:.7,bajos:{b:'W4',porche:2,teja:undefined,remate:['celosia',.85,1,'#e8b88f']}})
+// La casa grande del 4, con su torreón y su entramado, ya estaba hecha a mano.
+finca(1389,F,{salta:[1590,1592,1594,1595,1596,1597],tone:'#e9dcb6',trim:'#7e2f33',b:'V1.3 D1.3#granate V1.3',a:['V1 V1 V1','V1 V1 V1','V.9 V.9'],bb:'~V1.2',aa:'~V1',bp:'~V1.1 P1',ap:'~V1',hoja:'mallorquina',v:'#7e2f33',marco:'#e9dcb6',franja:'#7e2f33',teja:'ridge',caida:.3,alero:.7,bajos:{b:'~V1.3',bp:'~V1.2',teja:'lean',caida:.14,alero:.35},extra:{}})
+finca(1390,F,{tone:'#e8dcb0',trim:'#d4c48e',b:'V1.3 A2.2#negro V1.3',a:'V1.2x1.6 T3.6 V1.2x1.6',bb:'~V1.2',aa:'~V1.1',bp:'~V1.2 P1',ap:'~V1.1',hoja:'mallorquina',v:'#5e7a5a',baranda:'madera',hierro:'#6b4a36',dentro:'#d9c995',teja:'hip',caida:.16,alero:.35,bajos:{b:'~V1.2',teja:undefined,remate:['ático',.6]}})
+finca(1391,F,{mira:88,tone:'#efece4',trim:'#8a5743',b:'R1.4 P1.2#blanco R1.4 V1.3',a:'T8',bb:'~V1.3',aa:'~V1.2',bp:'~V1.3 P1',ap:'~V1.2',hondo:2,baranda:'madera',hierro:'#8a5743',dentro:'#8f5b46',azotea:'#8a5743',hoja:'media',bajos:{b:'W5',porche:2}})
+finca(1392,F,{mira:88,tone:'#ece1b6',trim:'#cf9f3a',b:'W3.2 W3.2',a:'T3 T3',bb:'~V1.4#nogal',aa:'~V1.2#nogal',bp:'~V1.3#nogal P1',ap:'~V1.2#nogal',porche:2.1,hondo:2.1,hierro:'negro',dentro:'#ece1b6',franja:'#cf9f3a',zocalo:['#cf9f3a',.5],hoja:'mallorquina',remate:['ático',.7,2],bajos:{b:'W3',porche:2}})
+finca(1393,F,{mira:88,tone:'#dcae85',trim:'#e9c8a6',b:'H1.8#blanco P1 H1.8#blanco',a:'T3.4 T3.4',bb:'~V1.3',aa:'~V1.2',bp:'~V1.3 P1',ap:'~V1.2',hierro:'negro',dentro:'#dcae85',azotea:'#b98f6c',bajos:{b:'W4',porche:2,remate:['barras',.9,1,'negro']}})
+finca(1394,F,{mira:88,tone:'#ddd0b3',trim:'#f1efe9',obra:'sillar',b:'W3.4 W3.4',a:'T3.6 T3.6',bb:'~V1.3',aa:'~V1.2',bp:'~V1.3 P1',ap:'~V1.2',porche:2,hondo:2,hierro:'blanco',dentro:'#8a4f3b',remate:['ático',.5,2,'#f1efe9'],azotea:'#cfcac0'})
+finca(1395,F,{mira:88,tone:'#e4b067',trim:'#d59b4e',b:'W3 W3 W3',a:'M2.8x1.9#blanco M2.8x1.9#blanco M2.8x1.9#blanco',bb:'~V1.3#blanco',aa:'~V1.2#blanco',bp:'~V1.3#blanco P1',ap:'~V1.2#blanco',porche:1.8,mirador:'#e4b067',v:'blanco',...teja,bajos:{b:'~V1.4#blanco',teja:'hip',caida:.13}})
+finca(1360,F,{mira:88,tone:'#f0eee7',trim:'#dcd8cc',b:'W8',bb:'~R1.3x1.8',bp:'~V1.3 P1',porche:2.2,remate:['balaustre',.8,1,'blanco'],azotea:'#c7b8a5'})

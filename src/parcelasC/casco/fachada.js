@@ -22,9 +22,10 @@ export const color=c=>tinta[c]??(/^[0-9a-f]{6}$/.test(c)?'#'+c:c)
 
 // Brick and stone plates darken the paint laid over them.
 const aclara=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-k)+255*k).toString(16).padStart(2,'0')).join('')
-const luz={ladrillo:.3,mamposteria:.55,laja:.3,pelado:.3,piedra:.3}
+const luz={ladrillo:.3,mamposteria:.7,laja:.3,pelado:.3,piedra:.3}
 
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
+const mira=(a,b)=>(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+360)%360
 const span=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
 export const lotes=new Map()
 for(const line of plano.split('\n')){
@@ -159,25 +160,76 @@ function floor(face,run,text,n,s,last){
 }
 const part=(run,i)=>run.parts.find(p=>p.i===i)
 
-// Tiled roof over one volume, squared to the edge that follows its length.
-function tejado(v,kind,opt={}){
- const {ring}=v,n=ring.length
- let best
- for(let i=0;i<n;i++){
-   const a=ring[i],b=ring[(i+1)%n],l=span(a,b)
-   if(l<1.2)continue
-   const dx=(a[0]-b[0])/l,dz=(a[1]-b[1])/l,mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2
-   const us=ring.map(([x,z])=>(x-mx)*dx+(z-mz)*dz),vs=ring.map(([x,z])=>(x-mx)*dz-(z-mz)*dx)
-   const w=Math.max(...us)-Math.min(...us),d=Math.max(...vs)-Math.min(...vs)
-   if(Math.max(...vs)>.35)continue
-   const score=l*(w>=d*.98?1:.25)
-   if(!best||score>best.score)best={i,l,w,d,score,left:-Math.min(...us)-l/2,right:Math.max(...us)-l/2}
+// Tiled roofs over one volume. The plan is cut into the largest rectangles it
+// holds, so an L gets two crossing roofs instead of one that overhangs a yard.
+const within=(ring,x,z)=>{
+ let odd=false
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const [a,b]=ring[i],[c,d]=ring[j]
+   if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)odd=!odd
  }
- if(!best||v.area/(best.w*best.d)<(opt.minimo??.7))return
- const {i,w,d,left,right}=best,round=x=>+x.toFixed(3),eave=opt.alero??.38
- const rise=round(Math.min(2.6,d*(opt.caida??.17)))
- return [i,kind==='ridge'?{ridge:[round(d),rise,round(d/2),eave,'#f2d5b5',undefined,round(left),round(right)]}:
-   kind==='lean'?{lean:[round(d),rise]}:{hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2))]}]
+ return odd
+}
+const cortes=list=>list.sort((a,b)=>a-b).reduce((out,x)=>{if(!out.length||x-out.at(-1)>.45)out.push(x);return out},[])
+function rectangulos(ring){
+ const edges=ring.map((a,i)=>{const b=ring[(i+1)%ring.length];return {i,a,b,l:span(a,b)}})
+ const long=edges.reduce((m,e)=>e.l>m.l?e:m),ux=(long.b[0]-long.a[0])/long.l,uz=(long.b[1]-long.a[1])/long.l
+ const local=([x,z])=>[x*ux+z*uz,z*ux-x*uz],plan=ring.map(local)
+ const us=cortes(plan.map(p=>p[0])),vs=cortes(plan.map(p=>p[1])),n=us.length-1,m=vs.length-1
+ const full=(i,j)=>within(plan,(us[i]+us[i+1])/2,(vs[j]+vs[j+1])/2)
+ const free=Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>full(i,j)))
+ const open=free.map(c=>[...c]),out=[]
+ for(let turn=0;turn<3;turn++){
+   let best
+   for(let i=0;i<n;i++)for(let j=0;j<m;j++)for(let k=i+1;k<=n;k++)for(let q=j+1;q<=m;q++){
+     let fresh=0,ok=true
+     for(let a=i;a<k&&ok;a++)for(let b=j;b<q;b++){
+       if(!free[a][b]){ok=false;break}
+       if(open[a][b])fresh+=(us[a+1]-us[a])*(vs[b+1]-vs[b])
+     }
+     const w=us[k]-us[i],d=vs[q]-vs[j]
+     if(ok&&Math.min(w,d)>2.1&&fresh>(turn?Math.max(7,w*d*.22):10)&&(!best||fresh+w*d*.01>best.fresh))best={i,j,k,q,w,d,fresh:fresh+w*d*.01}
+   }
+   if(!best)break
+   for(let a=best.i;a<best.k;a++)for(let b=best.j;b<best.q;b++)open[a][b]=false
+   out.push({u:[us[best.i],us[best.k]],v:[vs[best.j],vs[best.q]],w:best.w,d:best.d})
+ }
+ return {out,edges:edges.map(e=>({...e,p:local(e.a),q:local(e.b)}))}
+}
+function tejado(v,kind,opt={}){
+ const round=x=>+x.toFixed(3),eave=opt.alero??.38,taken=new Set(),roofs=[]
+ if(kind==='lean'){
+   // A shed roof leans on the wall of the house and falls towards the yard.
+   const {ring}=v,wall=ring.map((a,i)=>{
+     const b=ring[(i+1)%ring.length],l=span(a,b),nx=(a[1]-b[1])/l,nz=(b[0]-a[0])/l
+     const d=ring.map(([x,z])=>(x-a[0])*nx+(z-a[1])*nz)
+     return {i,l,d:Math.max(...d),low:Math.min(...d),m:v.kinds[i].c==='m'}
+   }).filter(e=>e.m&&e.low>-.35&&e.d>.8).sort((a,b)=>b.l-a.l)[0]
+   if(wall&&v.area/(wall.l*wall.d)>.74&&v.area/(wall.l*wall.d)<1.2)return [[wall.i,{lean:[round(wall.d),round(Math.min(1.3,wall.d*(opt.caida??.17))),undefined,opt.barro??'#d7ad87']}]]
+   kind='hip'
+ }
+ const {out,edges}=rectangulos(v.ring)
+ for(const r of out){
+   // Hang the roof from an edge lying on one of its sides, the long one first.
+   const side=edges.flatMap(e=>{
+     const along=Math.abs(e.p[1]-e.q[1])<Math.abs(e.p[0]-e.q[0])?0:1,mid=(e.p[1-along]+e.q[1-along])/2
+     const range=along?r.v:r.u,off=along?r.u:r.v,w=range[1]-range[0],d=off[1]-off[0]
+     if(e.l<.9||taken.has(e.i)||Math.min(Math.abs(mid-off[0]),Math.abs(mid-off[1]))>.5)return []
+     const way=Math.sign(e.q[along]-e.p[along]),inner=along?-way:way
+     if((Math.abs(mid-off[0])<Math.abs(mid-off[1])?1:-1)!==inner)return []
+     const c=(e.p[along]+e.q[along])/2,over=Math.min(range[1],Math.max(e.p[along],e.q[along]))-Math.max(range[0],Math.min(e.p[along],e.q[along]))
+     if(over<.6)return []
+     // Seen from outside, the end of the edge is on the left.
+     const [lo,hi]=way>0?[range[1]-c,c-range[0]]:[c-range[0],range[1]-c]
+     return [{i:e.i,w,d,left:lo-e.l/2,right:hi-e.l/2,score:over*(opt.rumbo===undefined?w>=d*.98?1:.05:Math.abs(Math.cos((mira(e.a,e.b)-opt.rumbo)*Math.PI/180))>.8?1:.05)}]
+   }).sort((a,b)=>b.score-a.score)[0]
+   if(!side)continue
+   const {i,w,d,left,right}=side,rise=round(Math.min(2.6,Math.min(w,d)*(opt.caida??.17)*(kind==='ridge'||w>=d?1:.8)))
+   taken.add(i)
+   roofs.push([i,kind==='ridge'&&(w>=d*.8||opt.rumbo!==undefined)?{ridge:[round(d),rise,round(d/2),eave,opt.barro??'#d7ad87',undefined,round(left),round(right)]}:
+     {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87']}])
+ }
+ return roofs
 }
 
 const salida=[]
@@ -190,7 +242,9 @@ export function finca(cp,source,s){
  const scenes=volumes.map(v=>({v,runs:lienzos(v)}))
  const street=scenes.flatMap(({v,runs})=>runs.filter(r=>'sStf'.includes(r.c)).map(r=>({v,r})))
  const weight=({v,r})=>(r.c==='f'?.6:r.c==='t'?.8:1)*r.length*(1+.15*v.levels)
- const main=street.filter(o=>o.r.c!=='t'&&!o.v.volado).sort((a,b)=>weight(b)-weight(a))[0]??street[0]
+ // A villa may keep its best face for the promenade: mira says which way it looks.
+ const looks=o=>s.mira===undefined||Math.abs((o.r.mira-s.mira+540)%360-180)<30
+ const main=street.filter(o=>o.r.c!=='t'&&!o.v.volado&&looks(o)).sort((a,b)=>weight(b)-weight(a))[0]??street[0]
  const datum=s.cota??main?.r.mid
  const front=main?.r.mira,alto=Math.max(...volumes.map(v=>v.levels))
  for(const {runs}of scenes)for(const r of runs)if(r.c==='q'&&front!==undefined&&Math.abs((r.mira-front+540)%360-180)<38)r.c='t'
@@ -226,9 +280,9 @@ export function finca(cp,source,s){
    }
    // Stories that repeat share one entry, so rails and bays do not multiply.
    const rows=[],n=v.ring.length,far=Math.floor(n/2),far2=Math.floor(n/4)
-   const roof=own.teja&&(own.tejas?own.tejas.includes(v.bu):v.area>14)?tejado(v,own.teja,own):undefined
+   const roof=own.teja&&own.teja!=='alero'&&(own.tejas?own.tejas.includes(v.bu):v.area>14)?tejado(v,own.teja,{...own,rumbo:own.hilera?front:undefined}):[]
    const keys=new Set(Object.keys(faces).map(Number))
-   if(roof)keys.add(roof[0])
+   for(const [i] of roof)keys.add(i)
    if(!keys.size)keys.add(0)
    const signature=[n,...[...new Set([0,far2,far])].flatMap(j=>[j,...v.ring[j]])]
    let first=true
@@ -282,7 +336,7 @@ export function finca(cp,source,s){
        }
        spec.loggias=merged.sort((a,b)=>a.t-b.t)
      }
-     if(roof?.[0]===i)Object.assign(spec,roof[1])
+     for(const [e,piece]of roof)if(e===i)Object.assign(spec,piece)
      if(first){
        const near=datum&&span(datum,v.ring[0])<(own.lejos??30)?datum:(done.find(r=>r.c==='f'||r.c==='s')??done[0])?.mid
        Object.assign(spec,{whole:signature,rest:{...blank(look),lightJoinery:true},domestic:true})

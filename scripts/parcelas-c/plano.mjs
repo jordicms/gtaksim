@@ -10,6 +10,7 @@ import {surveyedFaces} from '../../src/parcelasA/alzados.js'
 import {alzadosCCasco} from '../../src/parcelasC/casco/alzados.js'
 
 const casillas=[-6,-5,-4,-3,-2,-1].flatMap(x=>[-3,-4].map(z=>x+','+z))
+const ajenas=[1271,1318,1400,1401,1402]
 // Shops keep their own front, and so do the volumes another sector measured.
 // The drawn city, where a few shopfronts already join their short edges.
 const {buildings,fronts}=cityBlocks(data),own=new Set(alzadosCCasco)
@@ -82,9 +83,16 @@ for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
  let w=0,x=0,z=0
  for(const i of ids){const a=Math.abs(area(buildings[i].p)),c=middle(buildings[i].p);w+=a;x+=c[0]*a;z+=c[1]*a}
  const cell=Math.floor(x/w/180)+','+Math.floor(z/w/180)
- if(!casillas.includes(cell))continue
- count[cell]=(count[cell]||0)+ids.length
- for(const i of ids.sort((a,b)=>a-b)){
+ // Of an estate centred on the finished row to the south, only the volumes that
+ // stand north of Z=-360 and nobody has measured yet are drawn here.
+ // Plots that cross Z=-720 are drawn whole by the villas session.
+ const mine=ajenas.includes(k)?[]:casillas.includes(cell)?ids:!cell.endsWith(',-2')?[]:ids.filter(i=>{
+   const [x,z]=middle(buildings[i].p)
+   return !done.has(i)&&casillas.includes(Math.floor(x/180)+','+Math.floor(z/180))
+ })
+ if(!mine.length)continue
+ count[cell]=(count[cell]||0)+mine.length
+ for(const i of mine.sort((a,b)=>a-b)){
    const {p,levels}=buildings[i],n=p.length,s=area(p)>0?1:-1,store=shops(buildings[i])
    const faces=p.map((a,j)=>{
      const b=p[(j+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=s*(b[1]-a[1])/l,nz=-s*(b[0]-a[0])/l
