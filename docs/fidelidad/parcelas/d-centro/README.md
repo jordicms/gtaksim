@@ -36,4 +36,4 @@ BRISA_PUNTOS=$PWD/docs/fidelidad/parcelas/d-centro/camaras.json BRISA_SALIDA=/ru
 
 ## Pruebas
 
-`node --test test/parcelas-d-centro.test.mjs` comprueba que cada fachada caiga en su edificio, que ningún cierre atraviese una casa, que se llegue a pie a todas las puertas, que en Ferrandis no haya dos vallas y que el albergue siga abierto.
+`node --test test/parcelas-d-centro.test.mjs` comprueba que cada fachada caiga en su edificio, que ningún cierre atraviese una casa, que se llegue a pie a todas las puertas, que los muros dejen un coche y un metro a cada lado, que en Ferrandis no haya dos vallas y que el albergue siga abierto.

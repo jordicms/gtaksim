@@ -3,6 +3,7 @@ import {strict as assert} from 'node:assert'
 import data from '../data/benicassim.json' with {type:'json'}
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
+import {segment} from '../src/geo.js'
 import {suspended} from '../src/civic.js'
 import {matches} from '../src/parcelasA/alzados.js'
 import {tile} from '../src/parcelasA/piezas.js'
@@ -71,4 +72,11 @@ test('D centro · Ferrandis no conserva la valla deducida junto a la medida y el
  for(const {a,b,k}of map.street.runs)assert.ok(!tramos[k].some(([l,r])=>(a+b)/2>l&&(a+b)/2<r),k+' '+a)
  const {walk}=locales.find(l=>l.id==='albergue-argentina')
  assert.ok(s.safe(walk,.42))
+})
+test('D centro · los muros dejan sitio a un coche y un metro a cada lado',()=>{
+ for(const r of rows)for(const {walk,name,p}of data.roads)if(!walk)for(let i=1;i<p.length;i++){
+   const [a,b]=[p[i-1],p[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1])
+   if(Math.min(...[a,b].map(q=>Math.hypot(q[0]-r.a[0],q[1]-r.a[1])))>r.length+l+5)continue
+   for(let u=0;u<=r.length;u+=.5)assert.ok(segment(...r.point(u),a,b).d>1.96,r.id+' estrecha '+name)
+ }
 })

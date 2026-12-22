@@ -87,6 +87,7 @@ pon(5007,'F','Alcal',{muro:[1.413,.213,cal],jamba:jamba('#dcc7a4'),hoja:[cal,'li
 pon(5190,'F','Octubre',{muro:[1.113,.313,'#cbbfae','mamposteria'],reja:[.513,'lamasBlancas',cal,1.813],pilar:[.513,1.713,'#cbbfae','#c9c2b2',undefined,4.4],hoja:[cal,'lamasBlancas',1.713]},'C C p')
 pon(5121,'F','Octubre',{muro:[1.187,.313,'#e6d5b3','mamposteria'],reja:[.713,'chapa',grafito,2.413],pilar:[.513,1.987,'#e6d5b3',undefined,undefined,3.6],hoja:[grafito,'lisa',1.887]})
 pon(5119,'F','Octubre',{muro:[.987,.213,cal],reja:[.813,'lamasBlancas',cal,2.413],jamba:jamba(cal,1.987),hoja:[cal,'lisa',1.813]})
-pon(5017,'E','Ferrocarril|Martorell|Joanot',{muro:[.987,.213,crema],seto:seto(1.913),jamba:jamba(crema),hoja:[pardo,'liston',1.813]})
+// La parcela 5017 cruza la calle por el oeste: el muro acaba antes de la calzada.
+pon(5017,'E','Ferrocarril|Martorell|Joanot',{muro:[.987,.213,crema],seto:seto(1.913),jamba:jamba(crema),hoja:[pardo,'liston',1.813]},'p C',{abierto:[[0,.67,1]]})
 
 export const fincas=[...vallas.keys()]

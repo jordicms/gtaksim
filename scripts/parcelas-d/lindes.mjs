@@ -41,10 +41,11 @@ const box=p=>[0,1].flatMap(k=>[Math.min(...p.map(v=>v[k])),Math.max(...p.map(v=>
 const {survey}=await import('../../src/survey.js'),town={...data,street:survey(data)}
 const near0=([x,z],m=0)=>x>LIM[0]-m&&x<LIM[1]+m&&z>LIM[2]-m&&z<LIM[3]+m
 const sections=lotsOf(town.street.viario).flatMap(l=>[...l.runs.values()]).filter(r=>Array.from({length:Math.ceil(r.length/8)+1},(_,i)=>r.at(Math.min(r.length,i*8))).some(q=>near0(q)))
+const carriles=data.roads.filter(r=>!r.walk&&r.p?.length>1).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q])).filter(([p,q])=>Math.min(p[0],q[0])<LIM[1]&&Math.max(p[0],q[0])>LIM[0]&&Math.min(p[1],q[1])<LIM[3]&&Math.max(p[1],q[1])>LIM[2])
 // How far the drawn pavement reaches past the cadastral line a-b, inwards.
 function retiro(a,b){
  const l=dist(a,b),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
- let need=0
+ let need=0,lane=0
  for(let u=Math.min(.6,l/2);u<=l-Math.min(.6,l/2)+.01;u+=.5){
    const at=d=>[a[0]+u*dx+d*dz,a[1]+u*dz-d*dx]
    let far=-1
@@ -53,6 +54,13 @@ function retiro(a,b){
      else if(d-far>.3&&(far>-1||d>.2))break
    }
    if(far>-.05)need=Math.max(need,far+.1)
+   // A car, a metre on each side and the thickness of a pier fit in the lane.
+   for(const [p,q]of carriles){
+     if(Math.abs((q[0]-p[0])*dx+(q[1]-p[1])*dz)<.8*dist(p,q))continue
+     let d=0
+     while(d<3&&segment(at(d),p,q)<2.17)d+=.05
+     lane=Math.max(lane,d)
+   }
    for(const r of sections){
      const {s,d}=r.project(...at(0))
      if(!(Math.abs(d)<13)||s<.3||s>r.length-.3)continue
@@ -62,7 +70,7 @@ function retiro(a,b){
      if(here>-1&&here<limit+.05)need=Math.max(need,limit+.05-here)
    }
  }
- return Math.min(2.4,need)
+ return Math.max(lane,Math.min(2.4,need))
 }
 const near=(p,[l,r,t,b],m)=>{const [a,c,d,e]=box(p);return c>l-m&&a<r+m&&e>t-m&&d<b+m}
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
