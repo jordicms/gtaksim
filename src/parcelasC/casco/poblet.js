@@ -22,7 +22,7 @@ for(const cp of [1225,1226])chale(cp,'#e2bf62','blanco',{hoja:'persiana',puerta:
 chale(1211,'#e6c08c','#6a4433',{trim:'#eacfa4',b:'W5 V1.5',bb:'W5 V1.5 V1.5',dentro:'#dfae74',teja:'hip',caida:.13,alero:.6,bajos:{b:'V1.5 P1',teja:'hip'}})
 chale(1245,'#f1eee6','#5b3727',{bajos:{b:'V2.2x1.3#aluminio V1.2',teja:'lean',caida:.12,alero:.3}})
 // Adosados de Violant 56 a 66: la misma hilera que sigue en la casilla vecina.
-const fila=(cp,tone,madera)=>finca(cp,F,{tone,trim:madera?'#4a3329':'#a75a45',a:'Q1.4#blanco V1.3#blanco',puerta:'media',hierro:'blanco',hilera:true,teja:'ridge',caida:.2,alero:.42,
+const fila=(cp,tone,madera)=>finca(cp,F,{tone,trim:madera?'#4a3329':'#a75a45',a:'Q1.4#blanco V1.3#blanco',puerta:'media',hierro:'blanco',hilera:168,teja:'ridge',caida:.2,alero:.42,
  bajos:{b:'W4',porche:1,teja:undefined,remate:['barras',.85,1,'blanco']},bp:'V1.6 P1',ap:'~V1.3'})
 fila(1246,'#b2574a',true)
 fila(1247,'#d4937b');fila(1248,'#cf8078');fila(1249,'#c7776c');fila(1250,'#d99a8d');fila(1251,'#a8463f')

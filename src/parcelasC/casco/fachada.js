@@ -280,7 +280,7 @@ export function finca(cp,source,s){
    }
    // Stories that repeat share one entry, so rails and bays do not multiply.
    const rows=[],n=v.ring.length,far=Math.floor(n/2),far2=Math.floor(n/4)
-   const roof=own.teja&&own.teja!=='alero'&&(own.tejas?own.tejas.includes(v.bu):v.area>14)?tejado(v,own.teja,{...own,rumbo:own.hilera?front:undefined}):[]
+   const roof=own.teja&&own.teja!=='alero'&&(own.tejas?own.tejas.includes(v.bu):v.area>14)?tejado(v,own.teja,{...own,rumbo:own.hilera}):[]
    const keys=new Set(Object.keys(faces).map(Number))
    for(const [i] of roof)keys.add(i)
    if(!keys.size)keys.add(0)

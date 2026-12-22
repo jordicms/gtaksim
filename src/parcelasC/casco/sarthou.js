@@ -4,14 +4,14 @@ const F='Catastro, foto de fachada de abril de 2017, y ortofoto PNOA'
 const teja={teja:'hip',caida:.17,alero:.5}
 
 // Albocàsser 2 a 18: adosados con porche hondo y dos aleros de teja.
-const albo=(cp,tone,more={})=>finca(cp,F,{tone,trim:tone,b:'W4.4',a:'V1.6x.9 V1.4x.9',bp:'V1.6#nogal P1#nogal',ap:'~V1.2',porche:1.9,hoja:'mallorquina',v:'#7d4a30',dentro:tone,extra:{ledges:[[.5,5.2,3.6,.3,.22,'#c58b6a']]},hilera:true,teja:'ridge',caida:.17,alero:.35,bajos:{b:'W4.2',teja:'lean',caida:.12,alero:.3,porche:2},...more})
+const albo=(cp,tone,more={})=>finca(cp,F,{tone,trim:tone,b:'W4.4',a:'V1.6x.9 V1.4x.9',bp:'V1.6#nogal P1#nogal',ap:'~V1.2',porche:1.9,hoja:'mallorquina',v:'#7d4a30',dentro:tone,extra:{ledges:[[.5,5.2,3.6,.3,.22,'#c58b6a']]},hilera:269,teja:'ridge',caida:.17,alero:.35,bajos:{b:'W4.2',teja:'lean',caida:.12,alero:.3,porche:2},...more})
 albo(1227,'#f1eee5');albo(1228,'#d79a22');albo(1229,'#a9d6a3');albo(1230,'#f2f0e8');albo(1231,'#ead9b4');albo(1232,'#f3f1ea')
 albo(1233,'#f3f1ea',{b:'H4.4#blanco',bajos:{b:'H4.2#blanco',teja:'lean',caida:.12,alero:.3}})
 albo(1234,'#ece9e8',{b:'R1.8x2.2#blanco R1.8x2.2#blanco',reja:'blanco',bajos:{b:'H1.8#blanco H1.8#blanco',teja:'lean',caida:.12,alero:.3}})
 albo(1235,'#f1efea',{bb:'~V1.4 P1#nogal',vol:{768:{b:'W5',teja:undefined,liso:true,azotea:'#dfe4e4'}}})
 
 // Mare de Déu de la Balma: hilera de 1984 con terraza corrida en la primera.
-const balma=(cp,tone,more={})=>finca(cp,F,{tone,trim:'#f1ece2',b:'V2.4#blanco P1#nogal',a:'V1.5x1.2 V1.5x1.2',bp:'V1.6 P1',ap:'~V1.2',hoja:'mallorquina',puerta:'mallorquina',v:'blanco',hilera:true,teja:'ridge',caida:.16,alero:.35,
+const balma=(cp,tone,more={})=>finca(cp,F,{tone,trim:'#f1ece2',b:'V2.4#blanco P1#nogal',a:'V1.5x1.2 V1.5x1.2',bp:'V1.6 P1',ap:'~V1.2',hoja:'mallorquina',puerta:'mallorquina',v:'blanco',hilera:269,teja:'ridge',caida:.16,alero:.35,
  bajos:{b:'W4',porche:1.5,teja:undefined,remate:['barras',.75,1,'blanco']},...more})
 balma(1210,'#f2f0e9',{b:'V1.8#nogal P1#nogal',v:'#8a6238',bb:'~V1.3',aa:'~V1.3'})
 balma(1209,'#f1eee7',{v:'#8a5a3a'})

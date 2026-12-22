@@ -28,10 +28,10 @@ finca(6280,F,{tone:'#b7ab98',trim:'#d9cdb8',b:'S2.4#pardo P1#nogal',a:'V2.1x1.2 
 finca(6281,F,{tone:'#edeae2',trim:'#dcd8cd',b:'~E1.6',bb:'~E1.8 P1.1',a:'~B1.9#azul',aa:'~B1.9#azul',puerta:'vidrio',hierro:'claro',vuelo:.4,bajo:['#8f8f8d',3,'sillar'],teja:'alero',aire:1.35})
 finca(1111,F,{tone:'#e7e0d0',trim:'#cdb7a3',a:['~V1.3','~V1.3','~V1.3','~V1.3','~H1.7'],aa:['~H1.9','~H1.9','~H1.9','~H1.9','~H2.2'],b:'~E1.8',bajo:['#e6dc90'],hoja:['persiana','vidrio'],hierro:'negro',teja:'alero',aire:1.5})
 // Violant de Casalduch 68 a 90. Terraza arriba y porche sobre el garaje.
-const fila=(cp,tone,madera,more={})=>finca(cp,F,{tone,trim:'#a75a45',a:'Q1.4#blanco V1.3#blanco',puerta:'media',v:'blanco',hierro:'blanco',hilera:true,teja:'ridge',caida:.2,alero:.42,
+const fila=(cp,tone,madera,more={})=>finca(cp,F,{tone,trim:'#a75a45',a:'Q1.4#blanco V1.3#blanco',puerta:'media',v:'blanco',hierro:'blanco',hilera:168,teja:'ridge',caida:.2,alero:.42,
  bajos:{b:'W4',porche:1,teja:undefined,remate:[more.balaustre?'balaustre':'barras',.85,1,'blanco']},bp:'V1.6 P1',ap:'~V1.3',
  ...(madera?{extra:{ledges:[[.5,4.6,5.75,.14,.95]]},trim:'#4a3329'}:{}),...more})
-finca(1252,F,{tone:'#d58b79',trim:'#f4efe6',a:'Q1.4#blanco V1.3#blanco',puerta:'media',hilera:true,teja:'ridge',caida:.2,bajos:{b:'W4',teja:undefined,remate:['barras',.85,1,'blanco']},bp:'V1.6 P1',ap:'~V1.3'})
+finca(1252,F,{tone:'#d58b79',trim:'#f4efe6',a:'Q1.4#blanco V1.3#blanco',puerta:'media',hilera:168,teja:'ridge',caida:.2,bajos:{b:'W4',teja:undefined,remate:['barras',.85,1,'blanco']},bp:'V1.6 P1',ap:'~V1.3'})
 fila(1253,'#da8b86',false,{balaustre:true})
 fila(1254,'#9c4b41',true)
 fila(1255,'#cf7c66',false)
