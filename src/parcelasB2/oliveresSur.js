@@ -33,8 +33,8 @@ const vuelta=(t,w=2.813)=>rail(t,w,.913,verde,'mate')
 const abierta=(t,w=2.013)=>pane(t,w,'galeria',.063,2.213,chalk)
 const cincoTrece=[
  [19224,2,'-1116.5,-49.1/-1096.7,-41.3/3','71i',house([4,0,-1097.2,-37.2,2,-1116.5,-49.1],marfil,[3,9.613],datum,{trim:'#d9cdaf',plain:true,
-   ground:[mouth(.063,2.013,'#a5a7a6',2.613),mouth(.187,2.013,'#a5a7a6',2.613),pane(.313,1.413,'reja',.06,2.613,iron),mouth(.447,2.413,'#a5a7a6',2.613),mouth(.587,2.413,'#a5a7a6',2.613),door(.713,1.213,iron,'reja',2.613),mouth(.813,1.713,'#a5a7a6',2.613),mouth(.927,1.913,'#a5a7a6',2.613)],
-   recesses:[[2,.413,granito],[5,.413,granito]],patches:[[.5,21.267,-.1,3.187,granito]],
+   ground:[mouth(.063,2.013,'#a5a7a6',2.613),mouth(.175,2.013,'#a5a7a6',2.613),mouth(.287,2.013,'#a5a7a6',2.613),pane(.387,1.413,'reja',.06,2.613,iron),mouth(.487,2.213,'#a5a7a6',2.613),mouth(.599,2.213,'#a5a7a6',2.613),door(.713,1.213,iron,'reja',2.613),mouth(.813,1.713,'#a5a7a6',2.613),mouth(.927,1.913,'#a5a7a6',2.613)],
+   recesses:[[3,.413,granito],[6,.413,granito]],patches:[[.5,21.267,-.1,3.187,granito]],
    upper:[abierta(.087),alto(.213,1.013),abierta(.347),alto(.473,1.013),abierta(.613),alto(.747,1.013),abierta(.887)],
    rails:[vuelta(.087),vuelta(.347),vuelta(.613),vuelta(.887)],slab:'#f6f0df',cap:['ático',0,.413,marfil]},blank(marfil))],
  [19223,2,'-1122.9,-51.6/-1116.5,-49.1/4','71i',house([4,0,-1117.5,-45.1,2,-1122.9,-51.6],marfil,[4,12.813],datum,{trim:'#d9cdaf',plain:true,

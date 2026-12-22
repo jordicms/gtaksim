@@ -12,6 +12,8 @@ function style({levels,length,normal:[x]}){
  if(length<3.9)return
  // Only the ends of a row are long and blind but for one tall window.
  if(Math.abs(x)<.5)return length>6&&{upper:[win(.713,.687,.613,2.387)],cap:['ático',0,.313,blanco]}
+ // The west side of a wing is the wall it shares with its own house.
+ if(x<0&&levels===2)return
  if(x<0)return {ground:[pane(.5,2.813,'galeria',.063,2.287,gris)],upper:[win(.287,1.413),win(.747,1.413)],cap:['ático',0,.313,blanco]}
  return levels===2?{ground:[pane(.287,1.013,'liston',.06,2.187,pizarra),win(.713,1.313,1.013,2.187)],upper:[win(.5,2.413,1.013,2.087)],cap:['ático',0,.287,blanco]}
    :{rows:[[],[win(.5,3.213,1.113,1.987)]],cap:['ático',0,.313,blanco]}

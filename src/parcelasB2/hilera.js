@@ -10,6 +10,8 @@ const alto=n=>n===1?[1,3.013]:[n,n*3.113]
 const rail=['barras',0,.913,'#8c9296']
 function style({levels,length}){
  if(levels===1)return length>4&&{ground:[pane(.5,1.413,'chapaVertical',.06,2.187,plomo)],cap:['ático',0,.213,blanco]}
+ // The long inner side of a wing is the wall it shares with the body.
+ if(levels===2&&length>9)return
  if(levels===2)return length>3.8?{ground:[pane(.273,1.013,'liston',.06,2.213,plomo),win(.713,1.413)],upper:[win(.613,1.713)],
    patches:[[.233,.813,4.013,1.313,tabaco,'liston']],cap:rail}:length>2.5&&{cap:rail}
  // Above the wings only the top storey is in view; the ends are blind.

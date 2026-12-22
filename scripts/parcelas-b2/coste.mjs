@@ -8,7 +8,7 @@ const [before,after,prefix='7']=process.argv.slice(2)
 assert.ok(before&&after,'node scripts/parcelas-b2/coste.mjs antes despues [71]')
 const views=new Map()
 for(const file of ls(after).sort()){
- const [,key,eco]=file.match(/^(4[1-8])-[\w-]+?(-eco)?\.json$/)||[]
+ const [,key,eco]=file.match(/^(7[12])-[\w-]+?(-eco)?\.json$/)||[]
  if(!key||!file.startsWith(prefix))continue
  const capture=dir=>JSON.parse(read(join(dir,file),'utf8'))
  const {stats:a,...first}=capture(before),{stats:b,...second}=capture(after)
