@@ -55,6 +55,11 @@ function walk(p,goal,reach=26){
 const roads=data.roads.filter(r=>r.p?.length>1&&!r.walk)
 const legs=roads.flatMap(r=>r.p.slice(1).map((b,i)=>[r.p[i],b])).filter(([a,b])=>segment(x0+90,z0+90,a,b).d<190)
 const onRoad=q=>legs.some(([a,b])=>segment(...q,a,b).d<.9)
+// Gates on the promenade have no carriageway nearby: a public footway counts.
+const paths=data.roads.filter(r=>r.p?.length>1&&r.walk)
+ .flatMap(r=>r.p.slice(1).map((b,i)=>[r.p[i],b])).filter(([a,b])=>segment(x0+90,z0+90,a,b).d<190)
+const onPath=q=>paths.some(([a,b])=>segment(...q,a,b).d<.9)
+const footway=(e,p)=>{if(e.face!=='')return;const d=walk(p,onPath);return d===undefined?d:'peatonal '+fix(d)}
 // The first free spot in front of the leaf, without crossing any wall.
 function front(e){
  for(let d=.42;d<1.7;d+=.08)for(const v of [0,.18,-.18])if(s.safe(e.flat(v,d),.334))return e.flat(v,d)
@@ -81,10 +86,11 @@ const near=p=>{
  return best
 }
 const fix=v=>typeof v==='number'?+v.toFixed(3):v??''
-const rows=out.filter(e=>inside(e.flat(0),14)).map(e=>{
+// --cierres leaves out the doors of the houses, which take most of the time.
+const rows=out.filter(e=>inside(e.flat(0),14)&&(e.face===''||!process.argv.includes('--cierres'))).map(e=>{
  const c=e.flat(0),l=e.flat(-e.w/2),r=e.flat(e.w/2),p=front(e),way=near(c),[free,cars]=gap(e,Math.min(7.2,way.d))
  return {e,c,free,cars,line:[inside(c)?cell.replace(',','/'):'junta',e.row,e.face,e.kind,e.source,...c,height(...c),e.w,e.head,e.step,e.depth,
-   ...l,height(...l),...r,height(...r),way.id,cars.length,free,p?walk(p,onRoad)??'cerrado':'cerrado']}
+   ...l,height(...l),...r,height(...r),way.id,cars.length,free,p?walk(p,onRoad)??footway(e,p)??'cerrado':'cerrado']}
 }).sort((a,b)=>a.c[0]-b.c[0]||a.c[1]-b.c[1])
 const local=shops.filter(t=>inside(t.p)).map(t=>{
  const n=[t.walk[0]-t.p[0],t.walk[1]-t.p[1]],m=Math.hypot(...n)
