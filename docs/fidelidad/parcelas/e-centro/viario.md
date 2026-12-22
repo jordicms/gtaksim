@@ -2,7 +2,7 @@
 
 [Índice](README.md)
 
-No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento. Los cierres se han medido con las calles de E de `b6daf0ac`.
+No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento. Los cierres se han medido con las calles de E de `bec91ac2`.
 
 - **Portones con un coche aparcado delante.** Son 4 de 58. Se repite con `node scripts/parcelas-e-centro/umbrales.mjs centro`.
 

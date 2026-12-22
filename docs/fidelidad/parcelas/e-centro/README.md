@@ -31,7 +31,7 @@ Trece casillas: X de −8 a −1 en Z 8, y X de −5 a −1 en Z 9.
 
 **Antes** es `10c1d20c`. **Después** es esta rama. Las dos usan la misma cámara, en Alta. Eco se ha mirado en doce vistas y no se archiva. Las posiciones están en [camaras.json](camaras.json).
 
-**La calle de las imágenes es la anterior al viario E.** Los cierres ya están colocados con las calles de E (`b6daf0ac`), así que alguno queda algo separado de la acera antigua.
+**La calle de las imágenes es la anterior al viario E.** Los cierres ya están colocados con las calles de E (`bec91ac2`), así que alguno queda algo separado de la acera antigua.
 
 ```bash
 BRISA_PUNTOS=$PWD/docs/fidelidad/parcelas/e-centro/camaras.json BRISA_SALIDA=/ruta/a/carpeta node scripts/parcelas-b4/camaras.mjs --todas
