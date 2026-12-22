@@ -11,6 +11,9 @@ import {surveyedFaces} from '../../src/parcelasA/alzados.js'
 import {alzadosDNorte} from '../../src/parcelasD/norte/alzados.js'
 
 const casillas=['-6,2','-7,2','-8,2','-9,2','-1,2','-2,2','-3,2','-4,2','-5,2','-6,3','-7,3','-8,3','-9,3','0,2']
+// Reparto con D centro por superficie de parcela: la 805 es de aquí aunque su
+// caseta quede al sur de Z = 720, y la 5286 es de centro.
+const propias=new Set([805]),ajenas=new Set([5286])
 // Shops keep their own front, and so do the volumes another sector measured.
 // The drawn city, where a few shopfronts already join their short edges.
 const {buildings,fronts}=cityBlocks(data),own=new Set(alzadosDNorte)
@@ -86,7 +89,7 @@ for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
  // Of an estate centred on the finished row to the north, only the volumes that
  // stand south of Z=360 and nobody has measured yet are drawn here. Plots that
  // cross Z=540 are drawn whole by the session holding most of them.
- const mine=casillas.includes(cell)?ids:!cell.endsWith(',1')?[]:ids.filter(i=>{
+ const mine=propias.has(k)?ids:ajenas.has(k)?[]:casillas.includes(cell)?ids:!cell.endsWith(',1')?[]:ids.filter(i=>{
    const [x,z]=middle(buildings[i].p)
    return !done.has(i)&&casillas.includes(Math.floor(x/180)+','+Math.floor(z/180))
  })

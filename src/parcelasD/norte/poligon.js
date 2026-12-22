@@ -28,3 +28,10 @@ finca(532,F,{tone:'#3b6254',trim:'#345749',b:'P1.4#345749',bp:'v1',liso:true,azo
 finca(536,F,{tone:'#dcd3c0',trim:'#c8bea9',b:'S3#blanco V1.2x1#gris',bp:'v1',liso:true,azotea:'#b7a78f'})
 finca(803,F,{tone:'#a18a6c',trim:'#8c775d',b:'N2 N1.2',bp:'N1.6',obra:'pelado',liso:true,azotea:'#94836c'})
 finca(4935,F,{tone:'#bdb8ae',trim:'#4a3b34',b:'P1.5#gris',bb:'',liso:true,franja:'#4a3b34',azotea:'#8f8b83'})
+
+// 805 · Masía de piedra rojiza en medio del campo: tejado a dos aguas con el
+// hastial a poniente, anexo revocado delante y porche con terraza a levante.
+finca(805,F,{tone:'#ab9085',trim:'#8f6a59',pared:'#ab9085',obra:'pelado',obraPatio:'pelado',bp:'R1x2.1#carbon',ap:'',tejas:[3692],teja:'ridge',hilera:0,caida:.3,alero:.18,
+ caras:{'3692/1':{a:'v.4#carbon V1x1.2#8a4a38 v.4#carbon'}},
+ vol:{3691:{tone:'#c9bfae',pared:'#c9bfae',obra:undefined,obraPatio:undefined,bp:'W2.6',liso:true,azotea:'#b9b3a6'},
+  3693:{tone:'#ddd2ba',pared:'#ddd2ba',obra:undefined,obraPatio:undefined,bp:'v.5',liso:true,azotea:'#b9a98c'}}})

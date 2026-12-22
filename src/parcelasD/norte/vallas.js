@@ -52,8 +52,6 @@ pon(5282,'F','Boniche|Martorell|Passeig',lamas(terracota),'p C p C p p')
 pon(5283,'E','Boniche|Jaume',{muro:[.813,.213,cal],reja:[.787,'barras','#8d9190',1.613],pilar:[.387,1.713,cal,tapa,undefined,4.8],seto:seto(1.713),hoja:['#8d9190','barras',1.687]})
 const cipres={muro:[.413,.213,gris],seto:seto(2.213,.813),jamba:[.387,1.913,crema,tapa],hoja:[pardo,'liston',1.813]}
 pon(5285,'F','Jaume|Passeig',cipres)
-// 5286 solo asoma tres metros al paseo.
-pon(5286,'F','Passeig',cipres,'p')
 pon(5462,'F','Gladiol',{muro:[1.213,.213,cal],seto:seto(1.913),jamba:[.513,2.013,cal,ladrillo],hoja:['#8a3338','lamas',1.913]})
 pon(5465,'F','Gladiol',{muro:[.413,.213,ladrillo,'ladrillo'],reja:[1.387,'tenis','#3f6b52',2.213],jamba:[.513,2.013,cal],hoja:['#3f6b52','lamas',1.813]})
 pon(5467,'F','Jaume|Boniche',{muro:[.413,.213,cal],reja:[1.387,'alambre','#a5aaa8',2.013],jamba:[.413,1.987,cal],seto:seto(1.813),hoja:['#4b5053','lamas',1.813]})

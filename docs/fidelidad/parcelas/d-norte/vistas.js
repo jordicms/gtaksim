@@ -59,6 +59,7 @@ const vistas=[
 {"id": "63-institut-sud", "cell": "−6,3", "title": "El institut por el sur", "solo": false},
 {"id": "73-vista", "cell": "−7,3", "title": "Campo", "solo": true},
 {"id": "83-caseta", "cell": "−8,3", "title": "La caseta", "solo": false},
+{"id": "83-masia", "cell": "−8,3", "title": "La masía de piedra", "solo": false},
 {"id": "93-vista", "cell": "−9,3", "title": "Campo", "solo": true},
 {"id": "02-vista", "cell": "0,2", "title": "La playa", "solo": true}
 ]

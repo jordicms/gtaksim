@@ -36,5 +36,6 @@ function fila(cp,{source,st},[a,b],j,gates,yard){
  }
  return row
 }
-export const limitesDNorte=[...lindes].flatMap(([cp,[lines,gates,yards]])=>lines.map((line,j)=>fila(cp,vallas.get(cp),line,j,gates,yards[j])))
+// lindes.mjs lee la pasada anterior: una finca retirada puede seguir ahí.
+export const limitesDNorte=[...lindes].filter(([cp])=>vallas.has(cp)).flatMap(([cp,[lines,gates,yards]])=>lines.map((line,j)=>fila(cp,vallas.get(cp),line,j,gates,yards[j])))
 export const cortesDNorte=cortesLindes
