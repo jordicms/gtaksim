@@ -22,7 +22,7 @@ Azahar es un fondo de saco con un solo carril: ya no entra tráfico de paso, que
 
 ## Pendiente
 
-- **Puente de Gimeno Tomás.** En la realidad la senda pasa por debajo, en X −751. El mapa cruza las dos a la misma cota y así se queda.
+- **Puente de Gimeno Tomás.** En la realidad la senda pasa por debajo, en X −751. El modelo del terreno muestra que es la calle la que sube, hasta 25,8 m en X −790, y que la senda sigue llana. Corregirlo pide rehacer unos 200 m de calle entre E2 y E3.
 - Los accesos privados entre villas (1209620058, −59 y −60) siguen con la sección general.
 
 ## Comprobado

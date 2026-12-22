@@ -9,7 +9,7 @@ D7 es la zona rural a poniente de la N-340, entre [D1](../d1/README.md) y [D2](.
 | `−7,4` | sección | N-340 con cuatro carriles, línea gruesa del carril de salida, mástiles y bionda. Enlace desde Castelló, pista asfaltada del kart y anillo de tierra al sur. |
 | `−8,4` | sección | Mas dels Frares sin aceras, con cuneta de grava al sur. Conserva el aparcamiento que ya dibuja el kart. Arranque del Camí del Mas de Xiva. |
 | `−8,5` | sección | Camí del Tossalet, de tierra apisonada. Dos coches se cruzan despacio, salvo en los codos. |
-| `−9,4` y `−9,5` | sin calzada | Vía del tren y sendas a pie. |
+| `−9,4` y `−9,5` | sin calzada | Vía del tren, hundida en su [zanja](../d8/puente/README.md), y sendas a pie. |
 
 ## Estimado
 

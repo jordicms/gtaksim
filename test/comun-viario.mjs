@@ -42,7 +42,7 @@ export function empalmes({run},otro,ids,{acera=.06}={}){
 
 export function rasantes({lote,height},tope=.1){
  for(const r of lote.runs.values())for(let i=0;i<r.length-.5;i+=.5){
-   const u=r.at(i),v=r.at(i+.5),g=2*Math.abs(height(...u)-height(...v))
+   const u=r.at(i),v=r.at(i+.5),y=r.deck??height,g=2*Math.abs(y(...u)-y(...v))
    assert.ok(g<tope,r.id+' en '+u+' pendiente '+g)
  }
 }
@@ -130,10 +130,14 @@ export function losetas({lote,height}){
  assert.deepEqual(mal,[])
 }
 
+export function junto(game,p){
+ game.resetTrafficClock()
+ jump(game,{point:[-1000,300],walk:p,look:1,time:943})
+}
+
 // Tráfico con la semilla de siempre: nadie se queda de morro.
 export function fluye({game},jugador,centro,{segundos=40,tope=20,radio=45}={}){
- game.resetTrafficClock()
- jump(game,{point:[-1000,300],walk:jugador,look:1,time:943})
+ junto(game,jugador)
  const vistos=new Set()
  for(let i=0;i<segundos*20;i++){
    game.tick(.05,{})

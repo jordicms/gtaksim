@@ -1,7 +1,9 @@
+import {paso,cotaPaso} from './rasante.js'
 import {nacional,aquarama,tossalet,seixa,puente,poniente,caserio,borde,bordeSur,ramalBorde,parque,parqueOeste} from './secciones.js'
 
 export function configura(plan){
  const r=id=>plan.runs.get(id)
+ r(puente).deck=(x,z)=>cotaPaso(paso.s(x,z))
  const carril=(id,d)=>{r(id).lane=r(id).guide=()=>d}
  carril(nacional,1.8);carril(aquarama,1.32)
  for(const id of [seixa,puente,poniente])carril(id,1.2)

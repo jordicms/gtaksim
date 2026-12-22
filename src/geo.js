@@ -1,4 +1,5 @@
 import {rasante} from './viario/d1/rasante.js'
+import {trinchera,enTrinchera} from './viario/d8/rasante.js'
 import {desnivel} from './viario/c9/rasante.js'
 import {sinEspigon} from './viario/d2/rasante.js'
 import {sinEntrante} from './viario/d5/rasante.js'
@@ -181,6 +182,7 @@ export function elevation(map){
  // model used to measure changes due to the mountain road alone.
  const parque=map.pools?.some(p=>p[0][0]===-1030.2&&p[0][1]===1148.3)
  const enlace=map.roads?.some(r=>r.id===170245644)
+ const via=map.roads?.some(r=>r.id===23972586)
  const antiguaVia=map.roads?.some(r=>r.id===24031304)
  const sala=map.roads?.some(r=>r.id===23945576)
  const kart=map.roads?.some(r=>r.id===26183195)
@@ -204,7 +206,9 @@ export function elevation(map){
    const beachBlend=clamp(inland/42,0,1)
    const grade=Math.max(0,lineX(profile,z)-x-24)*.009*beachBlend*beachBlend*(3-2*beachBlend)
    let value=grade+terrersRise(x,z)+(Math.min(h,inland*.035+Math.max(0,inland-1500)*.235)-grade)*transition*transition*(3-2*transition)
-   if(enlace&&x< -1067&&z>466&&z<720)return rasante(x,z,value)
+   if(enlace&&x< -1067&&z>466&&z<720)value=rasante(x,z,value)
+   if(via&&enTrinchera(x,z))return trinchera(x,z,value)
+   if(enlace&&x< -1067&&z>466&&z<720)return value
    if(antiguaVia&&x>18&&x<180&&z> -1851&&z< -1752)return value+desnivel(x,z)
    if(antiguaVia&&x> -498&&x< -382&&z< -1528&&z>=-1620)return value+terraplen(x,z)
    if(x< -2800&&z>2990&&z<3290)return terraces(x,z,value)

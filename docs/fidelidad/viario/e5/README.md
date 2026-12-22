@@ -20,6 +20,8 @@ La casilla `−9,8` no está en el encargo. Se ha hecho porque por ella pasan la
 
 **N-340 ante la gasolinera** (`−7,4` y `−7,5`, de D7 y D2). Los cuatro carriles siguen hasta allí y el de levante se cierra en Z 945. Antes la calzada se estrechaba de golpe en Z 861.
 
+**Vía del tren.** Va hundida en su zanja hasta Z 1550, como en el modelo del terreno. El [puente de Seixa](../d8/puente/README.md) la cruza por encima.
+
 ## Estimado
 
 - **Contorno de las explanadas** del recinto y color de su asfalto viejo, solo por ortofoto.
@@ -28,7 +30,6 @@ La casilla `−9,8` no está en el encargo. Se ha hecho porque por ella pasan la
 ## Pendiente
 
 - **Pasarela a pie sobre la N-340** (133524482, Z 1478). En el juego se sigue cruzando a nivel.
-- **Puente de Seixa sobre la vía** (23972586, Z 1224). El juego la cruza a nivel. Hace falta un tercer paso a dos alturas, como los dos de D1, dos rampas (calculo unos 7 m de subida en cien metros, sin medir) y mover el encuentro con la Pastora.
 - Al sur de Z 1620 las calles siguen con su sección general.
 
 ## Comprobado
