@@ -175,7 +175,7 @@ const within=(ring,x,z)=>{
  return odd
 }
 const cortes=list=>list.sort((a,b)=>a-b).reduce((out,x)=>{if(!out.length||x-out.at(-1)>.45)out.push(x);return out},[])
-function rectangulos(ring){
+export function rectangulos(ring){
  const edges=ring.map((a,i)=>{const b=ring[(i+1)%ring.length];return {i,a,b,l:span(a,b)}})
  const long=edges.reduce((m,e)=>e.l>m.l?e:m),ux=(long.b[0]-long.a[0])/long.l,uz=(long.b[1]-long.a[1])/long.l
  const local=([x,z])=>[x*ux+z*uz,z*ux-x*uz],plan=ring.map(local)
