@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · E4 · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,34px);margin:0 auto 0 0;font-weight:600}
+a{color:#89dfd1}button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.5em .8em;font:inherit;max-width:100%}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.4em 0 .6em}figure{margin:0}
+img{display:block;width:100%;border-radius:4px}@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>E4 · E4 · Columbretes, la Punta y las calles de villas</h1><button id="p" aria-label="Vista anterior">←</button><select id="s" aria-label="Vista"></select><button id="n" aria-label="Vista siguiente">→</button></header>
+<main><figure><figcaption>Antes</figcaption><img id="a" alt="Antes"></figure><figure><figcaption>Después</figcaption><img id="d" alt="Después"></figure></main>
+<p id="t" aria-live="polite"></p><p><a href="README.md">Ficha del lote</a></p>
+<script>
+const v=[["columbretes-o", "-5,10", "Columbretes desde Ferrocarril", -811.8, 1819.8], ["columbretes-v", "-5,10", "Acera, farolas y dirección única", -744.8, 1850.0], ["vicent-n", "-5,10", "Vicent Fuentes hacia el sur", -738.8, 1867.7], ["vicent-coches", "-5,10", "Coches a la derecha en Vicent Fuentes", -774.6, 1944.8], ["ferro-e4", "-5,10", "Ferrocarril y la senda separadas por el bordillo", -827.7, 1829.6], ["ferro-e4s", "-5,10", "Ferrocarril junto a las villas", -858.4, 1949.6], ["senda-e4", "-5,10", "Senda gris con bordillos claros", -844.1, 1880], ["columbretes-m", "-4,10", "Columbretes bajo los árboles", -659.8, 1887.9], ["columbretes-stop", "-4,10", "Llegada a la Gran Avinguda", -579.8, 1923.6], ["xivert-n", "-4,10", "Alcalà de Xivert", -672.5, 1899.8], ["roig", "-4,10", "Jaume Roig, sin bordillo", -545, 1874.3], ["roig-fondo", "-4,10", "El fondo de Jaume Roig", -660, 1826.4], ["fondo", "-4,10", "Ramal corto de Columbretes", -628.7, 1950], ["jaume-sur4", "-4,10", "Gran Avinguda con la línea del cordón", -563.0, 1972.7], ["jaume-cebra1", "-3,10", "Cebra de la avenida en la Punta", -517.9, 1840.7], ["jaume-cebra2", "-4,10", "Cebra de Columbretes y vado amarillo", -547.6, 1914.3], ["medio", "-3,10", "Columbretes entre Almenara y la avenida", -490, 1962.9], ["punta-o4", "-3,10", "La Punta hacia el mar", -505, 1826.2], ["punta-centro", "-3,10", "La Punta entre villas", -430, 1856.9], ["almenara-n4", "-3,10", "Almenara con coches a la derecha", -425.0, 1821.7], ["almenara-coches", "-3,10", "Almenara junto a las torres", -478.0, 1955.1], ["punta-torres2", "-2,10", "Hueco de aparcamiento de las torres", -335, 1895.7], ["punta-mar", "-2,10", "La Punta cerca del mar", -260, 1926.2], ["punta-stop", "-2,10", "STOP en Ferrandis Salvador", -235, 1936.5], ["torreblanca", "-2,10", "Torreblanca con acera a un lado", -253.6, 1949.8], ["alfondeguilla", "-2,10", "Alfondeguilla, un carril entre fincas", -337.9, 1910], ["sagunt", "-2,10", "Sagunt, paso a pie de hormigón gris", -330, 1841.6], ["gimeno-isla", "-2,10", "Gimeno Tomás y su cebra", -261.8, 1817.5], ["gimeno-sur4", "-2,10", "Los dos ramales y la isleta", -221.7, 1858]],e=id=>document.getElementById(id),s=e('s')
+v.forEach(([n,c],i)=>s.add(new Option(c+' · '+n.replaceAll('-',' '),i)))
+function ver(i){i=(i+v.length)%v.length;s.value=i;const [n,c,t,x,z]=v[i];e('a').src='antes/'+n+'.jpg';e('d').src='despues/'+n+'.jpg';e('t').textContent='Casilla '+c+' · X '+x+', Z '+z+' · '+t}
+s.onchange=()=>ver(+s.value);e('p').onclick=()=>ver(+s.value-1);e('n').onclick=()=>ver(+s.value+1)
+onkeydown=k=>{if(k.target!==s&&/Arrow(Left|Right)/.test(k.key))ver(+s.value+(k.key==='ArrowRight'?1:-1))}
+ver(Math.max(0,v.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>

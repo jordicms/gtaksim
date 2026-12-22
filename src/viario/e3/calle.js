@@ -31,8 +31,6 @@ export function configura(plan,map){
  // Quien entra cede a quien ya gira y espera sin asomar el morro al anillo.
  for(const [id,anillo] of [[norteBaja,690922365],[entrada,690922367],[surSube,690922366],[llegaEste,690922372]])Object.assign(r(id),{yieldTo:anillo,hold:8.2})
  carril(callejon,-.12);carril(losa,.5);carril(losaSur,.5);carril(santRoc,.1,-.1);carril(almenara,0)
- // Al sur de Z 1800 siguen calles sin sección propia todavía.
- for(const id of [ferro,jaumeSur,almenara,gimenoMar])r(id).cuts.push({s:0,width:.44,joined:true})
  // Sant Roc es un fondo de saco con un solo carril para los dos sentidos.
  plan.singleLane=[[santRoc]]
  pisoSenda(plan,[senda,pista].filter(id=>footpaths.get(id)).map(id=>({id,w:id===senda?2.6:3,p:footpaths.get(id)})))
