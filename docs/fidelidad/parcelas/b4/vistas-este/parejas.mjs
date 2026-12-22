@@ -7,7 +7,7 @@ import {fuentes,catastro,calle} from './fuentes.mjs'
 import {titulos} from './titulos.mjs'
 const [antes,despues]=process.argv.slice(2),aqui=new URL('./',import.meta.url),salida=new URL('../vistas-este.js',import.meta.url)
 const camaras=JSON.parse(readFileSync(new URL('camaras.json',aqui)))
-const previas=existsSync(salida)?JSON.parse(readFileSync(salida,'utf8').replace(/^[\s\S]*?const pares=/,'')):[]
+const previas=existsSync(salida)?JSON.parse(readFileSync(salida,'utf8').replace(/^[\s\S]*?const paresEste=/,'')):[]
 const pares=new Map(previas.map(p=>[p.id,p]))
 let hechas=0
 for(const {id,sector,arrival}of camaras){
@@ -28,5 +28,5 @@ for(const {id,sector,arrival}of camaras){
  hechas++
 }
 const orden=camaras.map(c=>pares.get(c.id)).filter(Boolean)
-writeFileSync(salida,'// XZ en metros, hora en minutos, giro [x,y,z,w] y recuentos [triángulos, llamadas, sectores].\nconst pares=[\n'+orden.map(p=>JSON.stringify(p)).join(',\n')+'\n]\n')
+writeFileSync(salida,'// XZ en metros, hora en minutos, giro [x,y,z,w] y recuentos [triángulos, llamadas, sectores].\nconst paresEste=[\n'+orden.map(p=>JSON.stringify(p)).join(',\n')+'\n]\n')
 console.log(hechas+' parejas nuevas, '+orden.length+' en total')

@@ -58,7 +58,7 @@ a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{marg
 @media(max-height:500px) and (orientation:landscape){
 }
 </style>
-<header><strong><span>BRISA</span> &nbsp; Parcelas · B4.1 y B4.2</strong><small id="serie"></small></header>
+<header><strong><span>BRISA</span> &nbsp; Parcelas · B4.1 a B4.6</strong><small id="serie"></small></header>
 <nav aria-label="Puntos de observación">
  <select id="ruta" aria-label="Recorrido"></select>
  <select id="grupo" aria-label="Casilla"></select>
@@ -83,13 +83,18 @@ a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{marg
  </div>
 </main>
 <script src="vistas.js"></script>
+<script src="vistas-este.js"></script>
+<script src="vistas-oeste.js"></script>
 <script>
 const el=k=>document.getElementById(k)
 const controls=['grupo','vista','perfil','corte','par','antes','despues']
 const [group,view,quality,divider,pair,left,right]=controls.map(el)
-const sectors=[...new Set(pares.map(a=>a.sector))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))
+// Cada entrega guarda sus imágenes en su propia carpeta.
+const series={'vistas':pares,'vistas-este':paresEste,'vistas-oeste':paresOeste}
+const vistas=Object.entries(series).flatMap(([dir,list])=>list.map(p=>({...p,dir})))
+const sectors=[...new Set(vistas.map(a=>a.sector))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))
 const add=(list,label,value)=>list.add(new Option(label,value))
-const route=el('ruta'),all=sectors.flatMap(s=>pares.filter(a=>a.sector===s))
+const route=el('ruta'),all=sectors.flatMap(s=>vistas.filter(a=>a.sector===s))
 const lists={
  todas:all,
  calle:all.filter(p=>p.kind!=='interior'),
@@ -110,8 +115,8 @@ const set=t=>{
  el('der').hidden=+divider.value>82
 }
 function show(){
- const q=quality.value,id=view.value,entry=pares.find(p=>p.id===id)
- const file='vistas/'+id+(q==='Eco'?'-eco':'')
+ const q=quality.value,id=view.value,entry=vistas.find(p=>p.id===id)
+ const name=id+(q==='Eco'?'-eco':''),file=entry.dir+'/'+name
  const d=entry.views[q]
  const label=entry.kind==='interior'?'Vista interior':'Intervención en parcela'
  const number=order.indexOf(entry)+1
@@ -141,7 +146,7 @@ function show(){
    ...d.stats.map(([tris,calls,blocks],i)=>(i?'Después  ':'Antes  ')+tris.toLocaleString('es')+' triángulos · '+calls+' llamadas de dibujo · '+blocks+' sectores'),
    'Misma posición, giro, hora, campo y calidad dentro de cada par. Los recuentos corresponden al fotograma completo.'
  ].join('\n')
- const address='#'+file.slice(7)+(route.value==='todas'?'':'/'+route.value)
+ const address='#'+name+(route.value==='todas'?'':'/'+route.value)
  if(location.hash!==address)location.replace(address)
 }
 function go(item){
