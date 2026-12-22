@@ -82,5 +82,13 @@
     "-2,4": "sección",
     "-1,4": "sección",
     "0,4": "sin calzada"
+  },
+  "D6": {
+    "-4,6": "sección",
+    "-3,6": "sección",
+    "-2,6": "sección",
+    "-1,6": "sección",
+    "0,6": "sin calzada",
+    "0,5": "sin calzada"
   }
 }

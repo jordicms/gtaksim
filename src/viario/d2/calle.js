@@ -20,7 +20,7 @@ export function configura(plan,map){
    runs.get(id).tiles=losa
  runs.get(frares).tiles={color:'#bdb9ae'}
  // Al otro lado de cada límite la acera general está a ras de tierra.
- for(const [id,z] of [[lateral,720],[urbana,0],[vents,900],[1551509162,1080],[545878488,1080],[sufera,1080],[vives,1080]]){
+ for(const [id,z] of [[lateral,720],[urbana,0],[vents,900]]){
    if(!z)continue
    const r=runs.get(id)
    r.cuts.push({s:Math.abs(r.p[0][1]-z)<.01?0:r.length,width:.44,joined:true})
