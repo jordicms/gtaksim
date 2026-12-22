@@ -13,7 +13,7 @@ villa(4527,{tone:BLANCO,teja:'ridge',tejas:[15171,15177,15176],barro:'#c4a48c',a
 villa(4529,{tone:'#ead9ae',teja:'hip',tejas:[15185,15180],barro:'#c79274',azotea:'#c9a184',reja:'#2f3030',lados:casa('R1.2','eo',{alta:'V1.2',porche:'W3'}),
  vol:{15182:cuarto('s','P1 v.6',{tone:'#ead9ae'}),15181:{lados:porche('N1.8')}}})
 villa(4530,{tone:'#ecdfbf',trim:'#f2ead6',teja:'hip',tejas:[15187],barro:'#4c535c',cubre:'pizarra',caida:.36,bajo:['#a5654a',2.7,'ladrillo'],azotea:'#c7b39b',v:'blanco',hoja:'media',
- lados:casa('V1.3','so',{alta:'V1.1'}),vol:{15186:{bajo:undefined,remate:['barras',.9,undefined,'blanco'],lados:porche('~N2.6')},15188:{bajo:undefined,lados:porche('N1.6')},15189:{bajo:undefined,teja:'hip',tejas:[15189],lados:{s:{b:'G2.6#6b4a36 G2.6#6b4a36'},n:{b:''},e:{b:'P1'},o:{b:''}}}}})
+ lados:casa('V1.3','so',{alta:'V1.1'}),vol:{15187:{tone:'#70767c'},15186:{bajo:undefined,remate:['barras',.9,undefined,'blanco'],lados:porche('~N2.6')},15188:{bajo:undefined,lados:porche('N1.6')},15189:{bajo:undefined,teja:'hip',tejas:[15189],lados:{s:{b:'G2.6#6b4a36 G2.6#6b4a36'},n:{b:''},e:{b:'P1'},o:{b:''}}}}})
 villa(4531,{tone:BLANCO,trim:BLANCO,liso:true,teja:'hip',tejas:[15192,15190,15191],barro:'#8c8f90',azotea:'#d4d3cd',v:'#3b3f43',hoja:'vidrio',p:'#3b3f43',
  lados:casa('V1.5','oe',{alta:'V1.4'}),vol:{15193:{lados:porche('~W3.4')},15194:{lados:CIEGO}}})
 villa(4532,{tone:BLANCO,teja:'ridge',tejas:[15196],hilera:290,barro:'#c4a48c',azotea:'#d9c6ae',v:PARDO,hoja:'mallorquina',lados:casa('V1.3','n',{alta:'V1.2'}),
