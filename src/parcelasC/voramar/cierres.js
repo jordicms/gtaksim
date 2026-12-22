@@ -2,6 +2,7 @@ import {cortes} from './cortes.js'
 import {limitesPaseo} from './cercasPaseo.js'
 import {limitesCalle} from './cercasCalle.js'
 import {limitesPoniente} from './cercasPoniente.js'
+import {limitesLinde} from './linde.js'
 import {limitesLindes} from './lindes.js'
 
 // Jardines delanteros deducidos (BU) que sustituyen estos cierres. Cada fila
@@ -16,5 +17,5 @@ function conJardines(rows){
 }
 // C, Voramar · dieciocho casillas: X de -4 a 0, Z de -11 a -8.
 // Mismas filas que limitesB4 y cortesB4.
-export const limitesCVoramar=conJardines([...limitesPaseo,...limitesCalle,...limitesPoniente,...limitesLindes])
+export const limitesCVoramar=conJardines([...limitesPaseo,...limitesCalle,...limitesPoniente,...limitesLinde,...limitesLindes])
 export const cortesCVoramar=cortes

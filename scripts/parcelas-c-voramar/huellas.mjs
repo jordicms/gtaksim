@@ -9,7 +9,7 @@ const {buildings}=JSON.parse(await readFile('data/benicassim.json','utf8'))
 const plots=JSON.parse(await readFile('data/plots.json','utf8'))
 const cells=new Set(['0,-10','-1,-10','-1,-9','-1,-8','0,-11','-1,-11','-2,-8','-3,-8','-4,-8','-2,-9','-3,-9','-4,-9','-2,-10','-2,-11','-3,-11'])
 // Las fincas que lleva la sesión de les Vil·les aunque crucen Z = -1260.
-const ajenas=new Set([1586,1594,1635,1654])
+const ajenas=new Set([1635])
 const inside=(p,x,z)=>{
  let c=false
  for(let i=0,j=p.length-1;i<p.length;j=i++){
@@ -34,7 +34,7 @@ const out=[]
 for(const b of zone){
  const [x,z,area]=centre(b.p),plot=lots.find(l=>hit(l,x,z))?.i??-1
  const cell=Math.floor(x/180)+','+Math.floor(z/180)
- if(ajenas.has(plot)||!cells.has(cell)&&![1575,1578,1581,1583,1584,1585,1595,1626,1634,1637,1653,1656].includes(plot))continue
+ if(ajenas.has(plot)||!cells.has(cell)&&![1575,1578,1581,1583,1584,1585,1586,1594,1595,1626,1634,1637,1653,1654,1656].includes(plot))continue
  const s=Math.sign(area),near=zone.filter(o=>o!==b&&o.box[0]<b.box[1]+1&&o.box[1]>b.box[0]-1&&o.box[2]<b.box[3]+1&&o.box[3]>b.box[2]-1)
  const party=b.p.map((a,j)=>{
    const c=b.p[(j+1)%b.p.length],l=Math.hypot(c[0]-a[0],c[1]-a[1])||1
