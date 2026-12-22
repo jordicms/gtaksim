@@ -1,4 +1,5 @@
 import {vuelosCCasco} from './parcelasC/casco/vuelos.js'
+import {pasaje} from './parcelasE/norte/pasajes.js'
 // The existing cadastral volumes still supply the roofs, side walls,
 // distant silhouettes and collision shapes for these public buildings.
 // Keys are first vertices in the municipal dataset, as for the villas.
@@ -114,7 +115,7 @@ const schoolCourts=new Set(['-1451.5,-221/4','-1429.6,-204.8/6'])
 // The circular outline between 139 and 141 is an open palm court in the
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
- if(railGarage(b))return true
+ if(railGarage(b)||pasaje(b))return true
  // These three 90 cm projections now travel with the upper storeys of
  // the Gual shopfronts. Their measured footprints start above the doors.
  if(b.levels===3&&b.p[0][1]>400&&b.p[0][1]<403&&(

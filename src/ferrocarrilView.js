@@ -55,6 +55,7 @@ function residences({b,t,wall,seto,q,y0},view,home){
    b('#584738',x,-6.124,1.386,1.298,2.752,.205)
    b(steel,x+s*.384,-5.991,1.231,.046,.74,.071)
    for(let i=0;i<4;i++)seto(i%2?'#adce89':'#bfd988',x+s*(1.507+i*1.75),-1.153,.87,2.04,2.284,1.094)
+   jardin(b,centre,s)
  }
  // Garage at street level. The second bay is part of the neighbouring unit.
  wall(1.84,-3.117,2.998,7.427,.541,6.246)
@@ -92,6 +93,24 @@ function residences({b,t,wall,seto,q,y0},view,home){
  b(seam,1.838,.049,.908,.531,1.492,.033)
  b('#f0efea',1.838,.071,.907,.493,1.456,.029)
  for(const x of [1.731,1.945])b(bronze,x,.097,1.496,.104,.072,.036)
+}
+
+// Cara al jardín común, según la foto del Catastro: hojas de suelo a techo,
+// persianas oscuras y una terraza volada con baranda de vidrio en la esquina.
+function jardin(b,centre,s){
+ const z=-16.27
+ for(const [x,w,y,h,shut] of [[s*.9,1.5,1.42,2.5,0],[s*2.6,1.5,1.42,2.5,0],[-s*.95,1.6,1.32,2.3,1],[-s*3.3,1.6,1.32,2.3,1],
+   [s*.9,1.5,4.98,2.3,0],[s*2.6,1.5,4.98,2.3,0],[-s*.95,1.6,4.98,2.3,.55],[-s*3.3,1.6,4.98,2.3,1]]){
+   b(ink,centre+x,z,y,w+.12,h+.1,.09)
+   b(glass,centre+x,z-.05,y,w,h,.05)
+   if(shut)b(shadow,centre+x,z-.075,y+h*(1-shut)/2,w,h*shut,.05)
+ }
+ b(cap,centre+s*2.35,z-.85,3.33,5.2,.24,1.7)
+ b(cap,centre+s*2.35,z-.85,6.42,5.2,.2,1.7)
+ b(concrete,centre+s*4.72,z-1.5,1.6,.26,3.3,.26)
+ b(concrete,centre+s*4.72,z-1.5,4.9,.26,2.9,.26)
+ b('#a9c4c9',centre+s*2.35,z-1.62,3.95,5.1,.92,.035)
+ b(metal,centre+s*2.35,z-1.62,4.44,5.16,.05,.06)
 }
 
 function gardens(garden,view,home){
