@@ -1,4 +1,5 @@
 import {box,tube,ball,cone} from '../art.js'
+import {bark,plume} from '../materials.js'
 import {move,random} from '../geo.js'
 import {lotsOf} from './lots.js'
 import {signFaces} from './signs.js'
@@ -8,6 +9,7 @@ const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
  const {face,bulbs,finish}=signFaces(scene)
  const rng=random(6576)
+ let tronco,hoja
  for(const lot of lotsOf(viario))for(const {kind,p,a,detail} of lot.sites){
    const [x,z]=p,y=height(x,z)+lot.pavement(x,z)
    const pos=(u,d)=>move(p,a,d,u)
@@ -19,7 +21,19 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    const post=(c,h,r,u=0,d=0)=>part(tube,c,u,h/2-.06,d,r,h+.12,r)
    const ring=(u,v,r,h,c=iron)=>part(tube,c,u,v,0,r,h,r)
    const bulb=(u,h,style)=>{const [x,z]=pos(u,0);lights.push([x,y+h,z,style])}
-   if(kind==='pine'){
+   if(kind==='palm'){
+     // Palmera datilera de calle, sin tocar la serie aleatoria de los árboles.
+     if(!tronco){tronco=bark();hoja=plume();hoja.userData.sway=true}
+     const h=detail||7.5,giro=x*1.7+z
+     part(tronco,0xffffff,0,h/2-.1,0,.2,h+.2,.2,giro)
+     part(ball,'#6b5a35',0,h-.2,0,.34,.5,.34)
+     for(let i=0;i<14;i++){
+       const t=.74+.13*Math.sin(i*1.9+giro)
+       part(hoja,['#5d7a38','#6d8740','#7f9447'][i%3],0,h,0,t,t,t,i*2.4+giro,0,i/13*1.5-.5)
+     }
+     // Alcorque enrasado con el pavimento.
+     strip(paving,pos(0,-.42),pos(0,.42),.84,0,lot.pavement(x,z)+.02,'#8a7356')
+   }else if(kind==='pine'){
      part(props.Pino,0xffffff,0,-.041,0,detail,detail,detail)
    }else if(kind==='recycle'){
      ring(0,.52,.62,1.05,'#40824f')
@@ -117,7 +131,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        for(const j of [-1,1])block(iron,k*.397,.1,j*.48,.156,.18,.115)
      }
    }else if(kind==='rail'||kind==='rack'){
-     const h=kind==='rail'?.95:.72,c=kind==='rail'?iron:ash
+     const h=kind==='rail'?.95:.72,c=detail==='madera'?'#7d6147':detail==='bionda'?'#a7adae':kind==='rail'?iron:ash
      for(const d of [-.57,.57])post(c,h,.036,0,d)
      block(c,0,h,0,.08,.075,1.23)
      if(kind==='rail')for(const v of [.33,.68])block(c,0,v,0,.033,.038,1.39)

@@ -13,11 +13,6 @@ export function configura(plan,map){
  r(tren).tiles={color:'#cdbb96'}
  r(anna).tiles={color:'#bdb7aa'}
  for(const id of [farja,plaza,puente,barranco,...deD1])r(id).tiles={color:'#d6b9a0'}
- // Al otro lado de cada límite la acera general está a ras de tierra.
- for(const [id,z] of [[romerets,540],[nou,540],[bateria,540],[sur,540]]){
-   const t=r(id)
-   t.cuts.push({s:Math.abs(t.p[0][1]-z)<.01?0:t.length,width:.44,joined:true})
- }
  // D1 baja la acera de la rampa del barranco en este mismo límite.
  {const t=r(rampa);t.cuts.push({s:Math.abs(t.p[0][0]+900)<.01?0:t.length,width:.44,joined:true})}
  // Las cebras desplazadas al borde de calzada sustituyen a las del mapa.

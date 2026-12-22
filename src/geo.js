@@ -1,6 +1,7 @@
 import {rasante} from './viario/d1/rasante.js'
 import {desnivel} from './viario/c9/rasante.js'
 import {sinEspigon} from './viario/d2/rasante.js'
+import {sinEntrante} from './viario/d5/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
 import {innLevel,montornesLevel} from './bancales.js'
 import {desertProfile} from './desert.js'
@@ -196,7 +197,8 @@ export function elevation(map){
      const u=clamp(1-Math.hypot(x-peak[0],z-peak[1])/440,0,1)
      h=Math.min(730,h+lift*u*u*(3-2*u))
    }
-   const inland=Math.max(0,lineX(map.shore,z)-x-24-(frares?sinEspigon(x,z):0))
+   const costa=lineX(map.shore,z)
+   const inland=Math.max(0,costa-x-24-(frares?sinEspigon(x,z)+sinEntrante(x,z,costa):0))
    // Keep the seafront grade modest despite rooftops in the coarse surface model.
    const transition=clamp((inland-380)/510,0,1)
    const beachBlend=clamp(inland/42,0,1)
@@ -235,8 +237,9 @@ export function elevation(map){
    }
    // The lanes, veranda and pool sit on the same garden terrace.
    // Return to the road grade before the entrance on Carrer dels Frares.
-   if(frares&&x> -843&&x< -748&&z>822&&z<922){
-     const u=clamp(Math.min((x+843)/12,(-748-x)/21,(z-822)/21,(922-z)/19),0,1)
+   // A levante el bancal acaba antes de la senda de Ferrocarril.
+   if(frares&&x> -843&&x< -753.5&&z>822&&z<922){
+     const u=clamp(Math.min((x+843)/12,(-753.5-x)/14,(z-822)/21,(922-z)/19),0,1)
      return value+(21.82-value)*u*u*(3-2*u)
    }
    // Three rows of courts share the terrace below the pool. Without

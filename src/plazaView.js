@@ -255,22 +255,23 @@ function jaumeI(view){
  }
  {
    const p=sites.rogesmar,{b,sign,floor}=kit(view,p)
-   floor('#c7a380',.214,3.54,8.682,7.239,.061,'#d7b79a')
-   for(const x of [-2.808,2.586])b(blue,x,4.975,1.636,.083,3.279,.088)
-   b(blue,-.092,4.994,3.085,5.653,.515,.133)
-   sign('ROGESMAR',-.85,5.072,3.092,3.913,.484,white,blue)
-   sign('Inmobiliaria',1.936,5.072,3.092,1.591,.484,blue,white)
-   b(white,5.486,5.558,2.125,4.673,2.673,.129)
-   sign('VIVIENDAS UNIFAMILIARES',5.486,5.648,3.024,4.548,.566,white,slate)
-   b('#8eb2bc',5.486,5.64,1.898,4.533,1.556,.056)
-   b('#5d893e',5.486,5.707,1.303,4.533,.538,.065)
+   // El cartel y los paneles van en la línea de fachada, no en la avenida.
+   floor('#c7a380',.214,.36,8.682,.88,.061,'#d7b79a')
+   for(const x of [-2.808,2.586])b(blue,x,0.425,1.636,.083,3.279,.088)
+   b(blue,-.092,0.444,3.085,5.653,.515,.133)
+   sign('ROGESMAR',-.85,0.522,3.092,3.913,.484,white,blue)
+   sign('Inmobiliaria',1.936,0.522,3.092,1.591,.484,blue,white)
+   b(white,5.486,0.428,2.125,4.673,2.673,.129)
+   sign('VIVIENDAS UNIFAMILIARES',5.486,0.518,3.024,4.548,.566,white,slate)
+   b('#8eb2bc',5.486,0.51,1.898,4.533,1.556,.056)
+   b('#5d893e',5.486,0.577,1.303,4.533,.538,.065)
    for(let j=0;j<3;j++){
      const x=4.018+j*1.445
-     b(white,x,5.781,1.991,1.386,.893,.115)
-     b(dusk,x,5.844,1.918,1.046,.511,.088)
-     b(sand,x,5.938,2.407,1.427,.126,.213)
+     b(white,x,0.651,1.991,1.386,.893,.115)
+     b(dusk,x,0.714,1.918,1.046,.511,.088)
+     b(sand,x,0.808,2.407,1.427,.126,.213)
    }
-   sign('ROGESMAR',4.456,5.745,1.083,2.41,.349,white,blue)
+   sign('ROGESMAR',4.456,0.615,1.083,2.41,.349,white,blue)
  }
 }
 function south(view){
