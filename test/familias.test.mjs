@@ -242,7 +242,10 @@ const unmoduled=new Set(['18817/7','18817/11','20122/2','20124/3','20124/4',
  '17856/3','17867/16','18270/3','18404/0','18905/0','18905/32','19015/3','19015/5','19023/11',
  '19775/4','19775/5','19775/6','19775/7',
  // B1: el cuartel, CP 5438.
- '19360/1'])
+ '19360/1',
+ // C casco: segunda cara de casas en esquina, visible al levantar los volados.
+ '21895/5','22710/0','344/3','341/0','786/16','21931/1','21845/0','22701/2',
+ '21971/3','22698/6','22698/7','22698/8','22698/9','22517/1'])
 function familyModules(b,block){
  const signed=fronts.elevations.get(b)
  if(!signed?.[0]?.domestic)return block.fronts
@@ -255,7 +258,8 @@ function familyModules(b,block){
  for(const [j,f] of Object.entries(raw)){
    // CP 5313, en Romerets. Dos caras de su bloque norte nunca recibieron un
    // módulo de familia y ahora llevan alzado medido. En B2 pasa lo mismo con
-   // CP 5652, en Montevideo, y con CP 5654, en Uruguay. La lista va cara a cara: no se admite otro caso.
+   // CP 5652, en Montevideo, y con CP 5654, en Uruguay, y en el casco norte
+   // con las esquinas de la lista. No se admite otro caso.
    assert.ok(!f.stores)
    assert.equal(Boolean(f.module),!unmoduled.has(buildings.indexOf(b)+'/'+j))
    assert.ok(signed[j]?.source)
