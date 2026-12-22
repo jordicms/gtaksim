@@ -1,5 +1,6 @@
 import {buildingIndex,clamp,lineX,segment} from './geo.js'
 import {footprint,localPoint,offset} from './ratlla.js'
+import {medidoDSur} from './parcelasD/sur/ferrandis.js'
 
 export const start=1045,end=2805.5
 export const eurosolTower=[1919,66]
@@ -87,7 +88,7 @@ export function terrersPlan(map,obstacles=[],parked=[]){
    const b=Math.min(a+2.72,end),z=(a+b)*.5
    if(side<0&&(z>1618&&z<1659||z>1880&&z<1941||z>1949&&z<2049||z>2240&&z<2275||z>2335&&z<2363||z>2443&&z<2459||z>2486&&z<2507||z>2530&&z<2563||z>2730&&z<2754||z>2764&&z<2779||z>2786&&z<2807))continue
    if(side>0&&z>1823&&z<1849)continue
-   if(openings(z,side)||j%13===5||j%13===6)continue
+   if(medidoDSur(side,z)||openings(z,side)||j%13===5||j%13===6)continue
    const d=side>0?7.48:z<2036?-7.46:-6.14
    const [x,t]=at(z,d)
    if(buildings(x,t,.9)||nearest(other,x,t,1.77)||nearest(paths,x,t,1.81))continue

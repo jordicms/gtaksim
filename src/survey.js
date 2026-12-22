@@ -30,6 +30,7 @@ import {torreonPlan} from './torreon.js'
 import {terrersPlan,inTerrers} from './terrers.js'
 import {viarioPlan} from './viario/plan.js'
 import {lotPavement} from './viario/lots.js'
+import {bordesDSur,medidoDSur} from './parcelasD/sur/ferrandis.js'
 
 // Local northward chainage is decreasing Z. Dimensions are visual estimates in metres.
 // OSM 23995838 (road), 95948733 (cycle path), and the four crossing ways.
@@ -63,13 +64,13 @@ export function survey(map){
    obstacles.push({parked,p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>pos(z+i*l/2,d+j*w/2))})
  }
  for(const k of [-1,1]){
-   const cuts=[lo,hi,...frontage[k].map(a=>a[0]),...line.map(p=>p[1])]
+   const cuts=[lo,hi,...bordesDSur(k),...frontage[k].map(a=>a[0]),...line.map(p=>p[1])]
    for(const c of (k<0?junctions:gaps))for(const j of [-1,1])cuts.push(c+j*(k<0?3.35:1.55))
    for(let z=lo;z<hi;z+=.25)if(gate(z,k)!==gate(z-.25,k))cuts.push(z-.125)
    const sorted=[...new Set(cuts.filter(c=>c>=lo&&c<=hi))].sort((a,b)=>a-b)
    for(let i=1;i<sorted.length;i++){
      const a=sorted[i-1],b=sorted[i],z=(a+b)/2
-     if(access(z,k))continue
+     if(access(z,k)||medidoDSur(k,z))continue
      const style=gate(z,k)?'gate':frontage[k].find(([end])=>z<end)[1]
      runs.push({a,b,k,style})
      if(!['park','shops'].includes(style))area(z,k*7.42,.23,b-a)
