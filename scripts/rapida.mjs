@@ -74,6 +74,8 @@ const run=(name,command,list,summary)=>new Promise(done=>{
  child.on('error',e=>{out+=e.message;done(false)})
  child.on('close',code=>{
    console.log(`${code?'✖':'✔'} ${name} · ${clock()}${code?'':' · '+summary(out)}`)
+   // Primero la lista completa: un fallo largo recortaba los siguientes.
+   if(code)console.log([...new Set(out.match(/^✖ (?!failing tests).+$/gm))].join('\n'))
    if(code)console.log(out.slice(out.includes('✖ failing tests')?out.indexOf('✖ failing tests'):-4000).slice(0,8000))
    done(code===0)
  })

@@ -27,3 +27,5 @@ Primero se completan las 167 casillas de Benicàssim con fidelidad a la ciudad r
 
 - Cada agente trabaja en su copia y su rama. No se fusiona en `main` ni se publica sin permiso.
 - Al terminar: commit final, qué se ha pasado, archivos compartidos tocados y pendientes.
+- Quien une rehace lo generado antes de probar: `npm run comercios` (incluye calles y familias) y `node scripts/rellanos.mjs`. Si falla `medianeras`, corrige en `data/medianeras.json` la fila que diga.
+- Un cierre nuevo no puede cortar la llegada a un local: pasa también `test/shops.test.mjs` y `test/nord.test.mjs` si tu zona tiene comercios o visitas.
