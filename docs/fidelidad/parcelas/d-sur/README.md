@@ -29,7 +29,7 @@ Dieciocho casillas: X de −7 a 0 en Z 5 y toda la fila Z 6. Siete concentran lo
 
 - **Fachadas.** `src/parcelasD/sur/` tiene un archivo por zona. Cada finca se describe con los huecos de su fachada y los reparte el compositor del casco. `torres.js` añade las terrazas de los bloques. `plano.js` sale de `scripts/parcelas-d-sur/plano.mjs`.
 - **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-d-sur/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son 69 fincas y 143 puertas.
-- **Ferrandis Salvador.** La avenida dibujaba una tapia supuesta detrás de cada acera. `ferrandis.js` la quita solo donde hay un cierre medido.
+- **Ferrandis Salvador.** La avenida dibujaba una tapia supuesta detrás de cada acera. `ferrandis.js` la quita solo donde hay un cierre medido. En las CP 5265, 5266 y 5267 había además cuatro tejados puestos a ojo encima de las casas. Ya no se dibujan: la ortofoto enseña dos azoteas planas y, en la 5266, la teja que lleva ahora.
 - **Límites.** Al norte, los CP 5040, 5049, 5097, 5098 y 5107 cruzan Z = 900 y se han hecho aquí enteros.
 
 ## Cómo mirar las parejas
