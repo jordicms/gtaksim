@@ -756,7 +756,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
       // Si el radio de actividad corta una cebra, terminar el cruce
       // en marcha. Congelarlo dentro del carril deja retenida la cola
       // incluso al otro lado de la calle. No iniciar otro desde lejos.
-      if(dist(p,w.p)>145&&!(w.mark.viario&&(w.crossing||w.reaction)))continue
+      if(dist(p,w.p)>145&&!w.crossing&&!w.reaction)continue
       if(react(w,s,dt,safe))continue
       if(w.until>s.t){w.v=0;continue}
       const {mark,axis,dir}=w,dx=w.p[0]-mark.p[0],dz=w.p[1]-mark.z

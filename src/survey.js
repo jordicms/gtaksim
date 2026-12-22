@@ -186,10 +186,10 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
  const viario=families?undefined:viarioPlan(map,setbacks.streetSide,obstacles,parked,torreon,corte)
  const northPavement=(x,z)=>lotPavement(viario,x,z)||corte?.pavement(x,z)||torreon?.pavement(x,z)||pinar?.pavement(x,z)||nord?.pavement(x,z)||villas?.pavement(x,z)||0
  function yieldDistance(v,pedestrians){
-   const z=v.p[1]
-   if(z>1100&&z<2840)return coastalYield(terrers.marks,v,pedestrians)
+   const z=v.p[1],lot=viario?.lots.find(l=>l.inside(...v.p))
+   // Al sur conviven los pasos de Ferrandis y los de cada lote de viario.
+   if(z>1100&&z<2840)return Math.min(coastalYield(terrers.marks,v,pedestrians),lot?coastalYield(lot.marks,v,pedestrians):Infinity)
    if(corte&&z>246&&z<313)return coastalYield(corte.marks,v,pedestrians)
-   const lot=viario?.lots.find(l=>l.inside(...v.p))
    if(lot)return coastalYield(lot.marks,v,pedestrians)
    if(viario&&z>-395&&z<33&&v.p[0]>-1115&&v.p[0]<-121)return coastalYield(viario.marks,v,pedestrians)
    return Infinity

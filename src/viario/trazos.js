@@ -123,3 +123,13 @@ export function margenes({viario:v,gravel,height},bandas,color='#c4b190'){
    }
  }
 }
+
+// Calzada de adoquín gris sobre el firme, entre las dos aceras a ras.
+export function adoquin({paving,height},r,desde,hasta,izq,der,color){
+ const en=(s,d)=>{const [x,z]=r.at(s,d);return [x,height(x,z)+.03,z]}
+ const [a,b]=[r.chain(desde),r.chain(hasta)].sort((x,y)=>x-y),n=Math.ceil((b-a)/2)
+ for(let i=0;i<n;i++){
+   const [s,t]=[a+(b-a)*i/n,a+(b-a)*(i+1)/n]
+   paving.quad(en(s,izq),en(t,izq),en(t,der),en(s,der),color)
+ }
+}
