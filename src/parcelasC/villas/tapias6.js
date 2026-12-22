@@ -8,17 +8,18 @@ const palma=(u,d,h,s=.913)=>[u,d,h,s],pino=(u,d,h,w=5.4)=>[u,d,h,w]
 // CP 1377. Green railing on a cream base around the car park; the shop and
 // its forecourt on Barcelona stay open.
 const parking={muro:[.613,.213,crema],reja:[1.187,'barras','#3f6a50',1.813],montantes:[2.613,'#3f6a50',.053]}
-const mercado=[cerca('jaume-1377',1377,'F1377',[-484.1,-948.3],[-479.2,-998.6],parking,[[4,1.813,2,negro,'abierta'],[27,5.013,2,negro,'abierta'],[45,1.813,2,negro,'abierta']])]
+const mercado=[cerca('jaume-1377',1377,'F1377',[-484.1,-948.3],[-479.2,-998.6],parking,[[4,1.813,2,negro,'abierta'],[39,5.013,2,negro,'abierta'],[45,1.813,2,negro,'abierta']])]
 // CP 1422. The entrance, its hedges, the long pierced wall and the pool were
 // modelled before from photographs and stay. White wall, dark slats and palms
-// close the southern stretch; wire and hedges the other two sides.
+// close the southern stretch; wire and hedges the other two sides. West of
+// (-817.7,-1043.5) an inner lane runs on the boundary: no fence there.
 const camping={muro:[.813,.213,cal],reja:[1.013,'lamas','#5b6166',2.313],seto:[2.213,.787,verde,.313],jamba:[.487,2.187,cal,tapa]}
 const bonterra=[
- cerca('barcelona-1422-sur',1422,'O',[-628.9,-889.6],[-588.2,-946.6],camping,[],{fans:[palma(14,3,7.6),palma(38,3,8),palma(58,3,8.4)]}),
+ cerca('barcelona-1422-sur',1422,'O',[-628.9,-889.6],[-588.2,-946.6],camping,[[66,6.013,2,negro,'abierta']],{fans:[palma(14,3,7.6),palma(38,3,8),palma(58,3,8.4)]}),
  ...contorno('colombia-1422',1422,'O',[[-808.9,-899.98],[-777.9,-898.2],[-676.4,-892.37]],{muro:[.587,.213,'#e3ddcc'],reja:[1.413,'alambre','#6e8a6a',2.313],seto:[2.213,.787,verde,.313]}),
  cerca('colombia-1422-este',1422,'O',[-664.9,-891.7],[-628.9,-889.6],{muro:[.587,.213,'#e3ddcc'],reja:[1.413,'alambre','#6e8a6a',2.313],seto:[2.213,.787,verde,.313]}),
  cerca('colombia-1422-oeste',1422,'O',[-850.5,-902.4],[-829.3,-901.25],{muro:[1.587,.213,cal]}),
- ...contorno('cami-1422',1422,'O',[[-796.4,-1107.9],[-817.7,-1043.5],[-822.3,-1027.7],[-840.8,-956],[-843.5,-943.6],[-850.5,-902.4]],{muro:[.387,.213,'#e3ddcc'],reja:[1.613,'alambre','#6e8a6a',2.313],seto:[2.113,.787,verde,.313]})
+ ...contorno('cami-1422',1422,'O',[[-796.4,-1107.9],[-817.7,-1043.5]],{muro:[.387,.213,'#e3ddcc'],reja:[1.613,'alambre','#6e8a6a',2.313],seto:[2.113,.787,verde,.313]})
 ]
 // CP 1471. White base and hedge, piers with globe lamps at the gate.
 const globos={muro:[.813,.213,cal],seto:[1.687,.687,verde],jamba:[.487,1.787,cal,tapa,'bola']}

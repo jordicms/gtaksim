@@ -119,8 +119,8 @@ const comin=[
 // CP 1509 and 1510. White walls with a dark hedge above.
 const encalada={muro:[.787,.213,cal],seto:[2.013,.713,'#a0bd88',.213],jamba:[.387,1.713,cal]}
 const blancas=[
- cerca('valencia-1509',1509,'F1509',[-143.8,-1182.8],[-165.8,-1184.7],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']]),
- cerca('bau-1509',1509,'V2024',[-143.6,-1173.4],[-143.8,-1182.8],encalada),
+ cerca('valencia-1509',1509,'F1509',[-143.93,-1181.42],[-165.87,-1183.95],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']]),
+ cerca('bau-1509',1509,'V2024',[-143.6,-1173.4],[-143.93,-1181.42],encalada),
  cerca('bau-1510',1510,'V2024',[-143.2,-1158],[-143.6,-1173.4],encalada,[[4.6,2.813,1.613,'#7a5a44','lisa'],[7.6,1.087,1.613,'#7a5a44','lisa']],{yard:2276})
 ]
 // Party lines, read from the aerial view: low hedges between gardens. They

@@ -22,7 +22,7 @@ const bungalow={tone:cal,trim:cal,h:2.787,teja:{gable:true,eave:.387,rise:.913,t
 const servicios={tone:'#efd58d',trim:cal,h:3.313,teja:{eave:.587,rise:1.413,lleno:.7,tint:'#d9a27f'},frente:huecos({paso:3.4,w:1.213,s:1.213,h:2.313,c:cal,puerta:[.5,1.013,'portal','#8a5a3c',2.187]})}
 const bonterra=[
  ...finca(1422,F(1422),[[[1955,1966],null],[[1950],{tone:cal,trim:'#efd58d',h:6.313,teja:{eave:.487,rise:1.313,tint:'#d9a27f'},frente:huecos({paso:3.2,w:1.213,c:'#5d7f8c'})}],
-  [[1949],{tone:'#e3e1d8',h:4.213,cap:[.287,'#c9ccca'],techo:'#c9ccca',frente:e=>e.L>12?{ground:[[.3,3.613,'chapa',.05,3.187,'#a9b0ae'],[.7,3.613,'chapa',.05,3.187,'#a9b0ae']]}:liso(e)}],
+  [[1949],{tone:'#e3e1d8',h:4.213,cap:[.287,'#c9ccca'],techo:'#c9ccca',frente:e=>e.L>12?{ground:[[.3,3.613,'seccional',.05,3.187,'#a9b0ae'],[.7,3.613,'seccional',.05,3.187,'#a9b0ae']]}:liso(e)}],
   [v=>v.area>80,servicios],['*',bungalow]]),
  ...conLocal(1422,1955,F(1422),{tone:cal,trim:cal,frente:huecos({paso:3.6,w:1.313,c:'#5d7f8c'})},[1]),
  ...conLocal(1422,1966,F(1422),{tone:cal,trim:cal,frente:huecos({paso:4,w:2.213,tipo:'galeria',s:.087,h:2.513,c:'#5d7f8c'})},[8])
@@ -77,7 +77,7 @@ const meson=[
 ]
 // CP 1490. Not houses: metal canopies over a yard of parked cars, with a low
 // stone wall on the pavement line.
-const lonas=finca(1490,F(1490),[['*',{tone:'#cbc6b8',h:2.687,techo:'#d5d6d2',frente:e=>e.L>5?{ground:[],loggias:[{t:.5,w:round(e.L-.213),d:4.413,from:0,to:0,wall:e.frente?.987:.05,guard:0,inside:'#b9b4a8',lining:'#5b5f5e',soffit:.147,slots:[],posts:Array.from({length:Math.max(1,Math.round(e.L/4.6)-1)},(_,j,n=Math.max(1,Math.round(e.L/4.6)-1))=>[round((j+1)/(n+1)),.087])}],patches:e.frente?[[.5,round(e.L-.013),0,.987,'#cbb48f','mamposteria']]:[]}:liso(e)}]])
+const lonas=finca(1490,F(1490),[['*',{tone:'#cbc6b8',h:2.687,techo:'#d5d6d2',frente:e=>e.L>5?{ground:[],loggias:[{t:.5,w:round(e.L-.213),d:4.413,from:0,to:0,wall:e.frente?.987:.05,guard:0,inside:'#cbc6b8',lining:'#cbc6b8',soffit:.147,slots:[],posts:Array.from({length:Math.max(1,Math.round(e.L/4.6)-1)},(_,j,n=Math.max(1,Math.round(e.L/4.6)-1))=>[round((j+1)/(n+1)),.087])}],patches:e.frente?[[.5,round(e.L-.013),0,.987,'#cbb48f','mamposteria']]:[]}:liso(e)}]])
 // CP 1491. Brown brick, cream slab bands and a pale pilaster.
 const tostado='#c69a76'
 const granito=finca(1491,F(1491),[['*',{tone:tostado,finish:'ladrillo',trim:'#efe3cb',alto:2.987,cap:[.687,'#efe3cb'],techo:'#c39a80',frente:e=>e.L>9?tramos([1,con(terrazas({d:1.387,wall:.813,rail:'#6b5548',paso:4,cierre:cal}),bandas('#efe3cb',.213,.147))],[.16,con(liso,s=>({patches:[[.5,round(s.L-.1),0,round(s.alto-.1),'#efe3cb']]}))],[1,con(terrazas({d:1.387,wall:.813,rail:'#6b5548',paso:4,cierre:cal}),bandas('#efe3cb',.213,.147))])(e):e.L>3?con(terrazas({d:1.387,wall:.813,rail:'#6b5548',paso:4,cierre:cal}),bandas('#efe3cb',.213,.147))(e):huecos({paso:3,w:1.187})(e),lado:con(huecos({paso:3,w:1.187}),bandas('#efe3cb',.213,.087)),tras:con(huecos({paso:3,w:1.187}),bandas('#efe3cb',.213,.087))}]])

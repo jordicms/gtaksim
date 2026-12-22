@@ -34,7 +34,7 @@ const escalera=finca(1500,F(1500),[['*',{tone:ladrillo,finish:'ladrillo',trim:ca
 // strips; tiled arcades with shops below, on Bisbe Serra.
 const beige='#e3cba4'
 const escalonada=con(terrazas({d:1.513,kind:'barras',rail:'#f3ead8',guard:.987,wall:.413,paso:3.9,margen:.187,cristal:.14,soffit:.313,cierre:cal}),cantos('#f0e4cb',.313,.087))
-const arcada={tone:'#ecd9ae',trim:cal,h:3.613,teja:{eave:.813,rise:1.013,lleno:.5,tint:'#d9ab8a'},frente:e=>e.L>5?{ground:[],loggias:[{t:.5,w:round(e.L-.313),d:2.013,from:0,to:0,wall:.05,guard:0,inside:'#ecd9ae',lining:'#ecd9ae',soffit:.413,slots:Array.from({length:Math.max(1,Math.round(e.L/4.6))},(_,j,n=Math.max(1,Math.round(e.L/4.6)))=>[round((j+.5)/n),2.213,.07,2.487,'galeria',negro]),posts:Array.from({length:Math.max(1,Math.round(e.L/4.6))-1},(_,j,n=Math.max(1,Math.round(e.L/4.6)))=>[round((j+1)/n),.287])}]}:liso(e)}
+const arcada={tone:'#ecd9ae',trim:cal,h:3.613,techo:'#cf9a78',teja:{eave:.813,tint:'#d9ab8a'},frente:e=>e.L>5?{ground:[],loggias:[{t:.5,w:round(e.L-.313),d:2.013,from:0,to:0,wall:.05,guard:0,inside:'#ecd9ae',lining:'#ecd9ae',soffit:.413,slots:Array.from({length:Math.max(1,Math.round(e.L/4.6))},(_,j,n=Math.max(1,Math.round(e.L/4.6)))=>[round((j+.5)/n),2.213,.07,2.487,'galeria',negro]),posts:Array.from({length:Math.max(1,Math.round(e.L/4.6))-1},(_,j,n=Math.max(1,Math.round(e.L/4.6)))=>[round((j+1)/n),.287])}]}:liso(e)}
 const bisbe=[
  ...finca(1511,F(1511),[[[2284,2286],null],
   [v=>v.n>8,{tone:beige,trim:'#f0e4cb',alto:2.963,cap:[.813,'#f0e4cb'],techo:'#c08a6e',frente:e=>e.L>3.4?escalonada(e):huecos({paso:2.4,w:.913})(e),lado:e=>e.L>12?tramos([1,escalonada],[.7,huecos({paso:2.7,w:1.187})],[1,escalonada])(e):huecos({paso:2.7,w:1.087})(e)}],
@@ -47,7 +47,7 @@ const bisbe=[
 // grey windows and a glazed stair on the corner.
 const crema='#ecd6a4'
 const residencia=finca(1512,F(1512),[
- [v=>v.n>2,{tone:crema,trim:'#f3e6c4',alto:3.187,teja:{eave:.713,rise:1.913,lleno:.5,tint:'#dcaa88'},frente:e=>e.L>18?tramos([1,huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})],[.16,con(liso,s=>({patches:[[.5,round(s.L*.5),.313,round(s.alto-1.013),'#b9c4c6','vidrio']]}))],[1,huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})])(e):huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})(e),tras:huecos({paso:2.9,w:1.213,c:'#8f9698',persiana:null})}],
+ [v=>v.n>2,{tone:crema,trim:'#f3e6c4',alto:3.187,techo:'#cf9a78',teja:{eave:.713,tint:'#dcaa88'},frente:e=>e.L>18?tramos([1,huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})],[.16,con(liso,s=>({patches:[[.5,round(s.L*.5),.313,round(s.alto-1.013),'#b9c4c6','vidrio']]}))],[1,huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})])(e):huecos({paso:2.9,w:1.413,c:'#8f9698',persiana:null})(e),tras:huecos({paso:2.9,w:1.213,c:'#8f9698',persiana:null})}],
  ['*',{tone:crema,trim:'#f3e6c4',h:3.613,cap:[.413,'#f3e6c4'],techo:'#cfa58a',frente:huecos({paso:3.4,w:1.813,s:.987,h:2.487,c:'#8f9698',persiana:null})}]
 ])
 // CP 1635. White Ibizan rows: bare parapets, black balconies, brown louvres
@@ -83,7 +83,7 @@ const lavado=[...finca(1418,F(1418),[[[1944],null],['*',{...boxes,tras:boxes.fre
 const fuster=[
  ...finca(1419,F(1419),[['*',{tone:cal,trim:cal,h:2.987,teja:{eave:.513,rise:1.113,tint:'#c9beb2'},frente:e=>e.L>6?{ground:[],loggias:[{t:.5,w:round(e.L-.413),d:1.913,from:0,to:0,wall:.05,guard:0,inside:cal,lining:cal,soffit:.313,slots:[[.25,1.213,.913,2.187,'reja',cal],[.7,1.013,.07,2.187,'portal',pardo]],posts:[[.03,.387],[.5,.387],[.97,.387]]}]}:huecos({paso:3,w:1.213,tipo:'reja'})(e)}]]),
  ...finca(1420,F(1420),[[v=>v.area>40,{tone:cal,trim:'#efcb6e',h:3.013,teja:{eave:.487,rise:1.313,lleno:.5,tint:teja},dado:['#b59a78',.987,'mamposteria'],frente:huecos({paso:3.2,w:1.413,tipo:'reja',metal:cal,puerta:[.5,1.087,'portal',pardo]})}],['*',anejo('#c9855f',2.413)]]),
- ...finca(1421,F(1421),[['*',{tone:'#bdb9b0',h:3.213,cap:[.187,'#a9a59c'],techo:'#e4e4df',frente:e=>e.L>7?{ground:[[.3,3.013,'chapa',.05,2.587,'#6f7678'],[.72,3.013,'chapa',.05,2.587,'#6f7678']]}:liso(e),lado:liso,tras:liso}]])
+ ...finca(1421,F(1421),[['*',{tone:'#bdb9b0',h:3.213,cap:[.187,'#a9a59c'],techo:'#e4e4df',frente:e=>e.L>7?{ground:[[.3,3.013,'seccional',.05,2.587,'#6f7678'],[.72,3.013,'seccional',.05,2.587,'#6f7678']]}:liso(e),lado:liso,tras:liso}]])
 ]
 // CP 1423. Cream houses in a row, garage porches with a round column.
 const cochera=e=>e.L>3?{ground:[],loggias:[{t:.5,w:round(e.L-.313),d:2.413,from:0,to:0,wall:.05,guard:0,inside:'#ecdab4',lining:'#ecdab4',soffit:.313,slots:[],posts:e.L>5?[[.72,.287]]:[]}]}:liso(e)
@@ -105,7 +105,7 @@ const modernas=[
  ...finca(1432,F(1432),[[v=>v.n>1,{tone:cal,trim:cal,alto:3.013,teja:{gable:true,eave:.087,rise:2.187,tint:'#8d9092'},frente:con(huecos({paso:3.4,w:1.513,tipo:'persiana',c:'#6b4a38',s:1.013,h:2.013}),s=>({patches:[[.4,round(s.L*.56),0,round(s.alto-.3),'#c3a582','ladrillo']]})),lado:huecos({...cristales,paso:4})}],['*',bajoNuevo]]),
  ...finca(1434,F(1434),[[v=>v.n>1,nueva('#8b9092',{tone:'#f0f1f0',tras:huecos({...cristales,paso:3.4,w:2.413})})],['*',bajoNuevo]]),
  ...finca(1435,F(1435),[[[2069],{tone:cal,trim:cal,alto:3.213,teja:{eave:.313,rise:1.713,lleno:.5,tint:'#6d7072'},frente:huecos({...cristales,paso:3,w:1.613})}],[[2065,2066],{tone:cal,trim:cal,alto:3.013,teja:{gable:true,eave:.187,rise:1.013,tint:'#6d7072'},frente:huecos({...cristales,paso:3,w:1.613})}],['*',bajoNuevo]]),
- ...finca(1436,F(1436),[[v=>v.n>1,{...nueva('#5a4c44'),frente:con(e=>e.L>4?huecos({...cristales,paso:4.4,w:1.413})(e):liso(e),e=>e.L>9?{patches:[[.6,round(e.L*.6),round(e.step+.613),1.913,'#5a4c44','lamas']]}:{})}],[[2075],{...bajoNuevo,frente:e=>e.L>4.5?{ground:[[.5,3.013,'chapa',.05,2.387,'#6e7376']]}:liso(e)}],['*',bajoNuevo]]),
+ ...finca(1436,F(1436),[[v=>v.n>1,{...nueva('#5a4c44'),frente:con(e=>e.L>4?huecos({...cristales,paso:4.4,w:1.413})(e):liso(e),e=>e.L>9?{patches:[[.6,round(e.L*.6),round(e.step+.613),1.913,'#5a4c44','lamas']]}:{})}],[[2075],{...bajoNuevo,frente:e=>e.L>4.5?{ground:[[.5,3.013,'seccional',.05,2.387,'#6e7376']]}:liso(e)}],['*',bajoNuevo]]),
  ...finca(1437,F(1437),[[v=>v.n>1,nueva('#54585a')],['*',bajoNuevo]])
 ]
 // CP 1433. Pool garden of a private club. The aerial view of 2023 shows the

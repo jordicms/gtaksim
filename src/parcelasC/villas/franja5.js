@@ -115,10 +115,14 @@ const jaume=finca(1408,F(1408),[
 // CP 1409. Nineteen-storey slab: olive tiles on the blind strips and ends,
 // a grid of white kitchens to the north and glazed terraces to the south.
 const oliva='#6e7a56'
+// North side, between the two blind cores: white galleries and strips of
+// paired windows, as in the photograph.
+const galeriaT=e=>terrazas({d:1.213,kind:'barras',rail:'#dfe2df',paso:3.4,margen:.05,cristal:.1,inside:'#e3e1d8',lining:'#e3e1d8',cierre:'#8b9194',soffit:.287})(e)
+const ventanasT=huecos({paso:2.1,w:.913,c:blancoR})
 const torre=finca(1409,F(1409),[
  [[1764],{tone:oliva,finish:'cuadro',trim:'#e8e6dd',alto:2.913,cap:[1.013,oliva],techo:'#b9705a',
-   caras:Object.fromEntries([0,1,2,3].map(i=>[i,e=>e.L<16?tramos([1,liso],[.55,con(huecos({paso:2.4,w:.913,c:blancoR}),{})],[1,liso])(e)
-     :tramos(...Array.from({length:7},(_,j)=>[j%2?1:.32,j%2?con(terrazas({d:1.213,kind:'barras',rail:'#dfe2df',paso:3.4,margen:.05,cristal:.55,inside:'#e3e1d8',lining:'#e3e1d8',cierre:'#8b9194',soffit:.287}),{}):liso]))(e)]))}],
+   caras:{...Object.fromEntries([1,2,3,4].map(i=>[i,e=>e.L<16?tramos([1,liso],[.55,con(huecos({paso:2.4,w:.913,c:blancoR}),{})],[1,liso])(e)
+     :tramos(...Array.from({length:7},(_,j)=>[j%2?1:.32,j%2?con(terrazas({d:1.213,kind:'barras',rail:'#dfe2df',paso:3.4,margen:.05,cristal:.55,inside:'#e3e1d8',lining:'#e3e1d8',cierre:'#8b9194',soffit:.287}),{}):liso]))(e)])),0:tramos([1.2,ventanasT],[1,galeriaT]),7:tramos([1,galeriaT],[1.1,ventanasT],[1,galeriaT]),5:tramos([1,galeriaT],[1.2,ventanasT])},frente:liso}],
  [[1762,1763],{tone:oliva,finish:'cuadro',trim:'#e8e6dd',alto:2.913,cap:[1.813,oliva],techo:'#b9705a',frente:liso}],
  // Rows of covered parking places, open on their long sides.
  ['*',{tone:'#d9d6cb',h:2.413,techo:'#c9c5b6',frente:e=>e.L>12?{ground:[],loggias:[{t:.5,w:round(e.L-.213),d:2.213,from:0,to:0,wall:.05,guard:0,inside:'#a8a598',lining:'#c9c5b6',soffit:.187,slots:[],posts:Array.from({length:Math.max(1,Math.round(e.L/5)-1)},(_,j,n=Math.max(1,Math.round(e.L/5)-1))=>[round((j+1)/(n+1)),.113])}]}:liso(e),tras:e=>e.L>12?{ground:[],loggias:[{t:.5,w:round(e.L-.213),d:2.213,from:0,to:0,wall:.05,guard:0,inside:'#a8a598',lining:'#c9c5b6',soffit:.187,slots:[],posts:Array.from({length:Math.max(1,Math.round(e.L/5)-1)},(_,j,n=Math.max(1,Math.round(e.L/5)-1))=>[round((j+1)/(n+1)),.113])}]}:liso(e)}]
