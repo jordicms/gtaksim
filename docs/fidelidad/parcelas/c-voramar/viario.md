@@ -47,6 +47,7 @@ En estos tramos la acera o la calzada del juego entra en la finca del Catastro. 
 | 1578 | Carrer de Vicent Andrés Estellés (24031178) | −529,0 / −1290,2 | −540,6 / −1272,3 | 21,4 | 0,62 |
 | 1579 | Carrer de Vicent Andrés Estellés (24031178) | −524,6 / −1296,5 | −529,0 / −1290,2 | 7,7 | 0,92 |
 | 1582 | Carrer de Korinto (24883527) | −496,2 / −1280,0 | −501,3 / −1264,0 | 16,8 | 1,22 |
+| 1594 | Carrer de Vilaroig (24031176) | −654,6 / −1252,1 | −628,0 / −1237,2 | 32,6 | 1,02 |
 | 1596 | Carrer d'Holanda (24031272) | −594,5 / −1381,3 | −601,4 / −1382,7 | 7,0 | 2,15 |
 | 1596 | Carrer de Vicent Andrés Estellés (24031178) | −515,7 / −1335,2 | −508,2 / −1362,0 | 27,8 | 1,42 |
 | 1607 | Carrer de Manuel Sanchis Guarner (71810113) | −363,6 / −1499,7 | −480,8 / −1516,6 | 118,4 | 0,72 |
