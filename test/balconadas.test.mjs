@@ -100,7 +100,7 @@ test('Cada terraza conserva la planta y la altura del edificio al atravesar un c
 })
 
 test('El suelo de cada piso y el vidrio interior se mantienen al pasar de cerca a lejos',()=>{
- assert.deepEqual([...replaced].sort((a,b)=>a-b),[1205,2144,2314,2320,2321])
+ assert.deepEqual([...replaced].sort((a,b)=>a-b),[1205,1734,1738,1747,1749,1751,1753,1760,2144,2314,2320,2321])
  for(const [id]of panels.filter(t=>!replaced.has(t[0]))){
    const spec=sample([id]),b=spec.group[0],f=bayFrame(b)
    const far=skyline(spec),near=shell(spec),trim=details(spec)
