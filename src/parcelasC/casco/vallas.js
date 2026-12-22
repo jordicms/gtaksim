@@ -25,6 +25,8 @@ pon([1241,1243,1213,1216,1190,1223,1226],'F','Carta Pobla|Violant',rustico)
 pon([1242,1244,1212,1215,1221,1224],'F','Carta Pobla|Violant',liso)
 pon([1214,1217,1222,1225],'E','Carta Pobla|Violant',{...liso,muro:[1.013,.213,cal],pilar:undefined,jamba:[.387,1.787,cal,tapa],hoja:[cal,'lamasBlancas',1.687]})
 pon(1218,'F','Carta Pobla',{...rustico,hoja:[pardo,'liston',1.787]})
+// 1219 y 1220 son dos viviendas sobre la misma parcela: se cierra una vez.
+pon(1220,'E','Carta Pobla',rustico)
 pon(1245,'E','Violant',rustico)
 pon(1211,'F','Violant',{muro:[.613,.213,crema],reja:[1.013,'lamas',pardo,2.013],jamba:[.387,1.787,crema],seto:seto(1.713),hoja:[pardo,'lamas',1.713]})
 // Terramar. Una sola comunidad por parcela, muro bajo y seto continuo.
@@ -71,7 +73,7 @@ pon(1306,'F','Violant',{muro:[1.013,.213,'#a9a8a3'],reja:[.687,'alambre',cal,1.4
 pon([1307,1308],'E','Violant',{muro:[1.013,.213,crema],seto:seto(1.987),jamba:[.387,1.787,crema,tapa],hoja:[negro,'barras',1.687]})
 pon(1310,'F','Ullat|Salat',{muro:[.813,.213,'#dccbb0'],reja:[.887,'lamas','#4e4944',2.013],jamba:[.413,1.887,'#dccbb0'],seto:seto(1.787),hoja:['#4e4944','lamas',1.787]},'p G')
 pon(1311,'F','Agulles',{muro:[.713,.213,hormigon],reja:[1.013,'barras',negro,1.613],jamba:[.413,1.887,hormigon],seto:seto(1.787),hoja:['#c39a4e','lisa',1.787]},'p G')
-pon(1407,'F','Agulles',{muro:[.713,.213,hormigon],reja:[1.187,'rejilla','#8b9092',1.613],jamba:[.387,1.987,hormigon],seto:seto(1.913),hoja:['#8b9092','barras',1.813]},'p G')
+pon(1407,'F','Agulles',{muro:[.713,.213,hormigon],reja:[1.187,'tenis','#b4b9b8',1.613],jamba:[.387,1.987,hormigon],seto:seto(1.913),hoja:['#8b9092','barras',1.813]},'p G')
 pon(1372,'E','Agulles',{muro:[.813,.213,crema],reja:[.787,'barras',negro,1.613],jamba:[.387,1.713,crema,tapa],seto:seto(1.813),hoja:[negro,'barras',1.613]},'p G')
 pon([1334,1338],'E','Violant',{muro:[.987,.213,crema],seto:seto(1.913),jamba:[.387,1.787,crema,tapa],hoja:[negro,'barras',1.687]})
 pon([1336],'E','Violant|Am',{muro:[1.013,.213,cal],seto:seto(1.913),jamba:[.387,1.787,cal,tapa],hoja:[cal,'lamasBlancas',1.687]})
