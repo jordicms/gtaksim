@@ -40,6 +40,19 @@ Se obtiene con `scripts/parcelas-b2/coste.mjs`, que compara dos carpetas de capt
 
 `test/parcelas-b2.test.mjs` comprueba contornos, huecos, cierres y accesos de las dos casillas. `scripts/parcelas-b2/umbrales.mjs` recorre a pie cada puerta y cada comercio, con los coches en su sitio.
 
+## Llegadas a las calles
+
+Cuatro calles tenían la placa en una casa que ahora queda tras un cierre. Cada placa se ha ligado a su valla con `frontage` y el generador vuelve a encontrar sitio en las 79 calles. Al ejecutar `npm run calles` cambian cuatro filas de `data/calles.json`, que no se ha tocado en esta rama:
+
+| Calle | A pie, antes → después | Mirada | En coche, antes → después |
+|---|---|---|---|
+| Germà Colom | −1308,91 / −228,40 → −1311,20 / −219,02 | 2,3461 → 0,8066 | −1311,43 / −242,01 → −1316,62 / −209,92 |
+| Montevideo | −1258,30 / −278,17 → −1259,34 / −275,34 | −0,1956 → 0,3397 | −1263,87 / −269,51 → −1265,66 / −263,76 |
+| Teresa Tárrega García | −1384,77 / −65,09 → −1384,72 / −65,07 | −0,2417 → −0,6724 | sin cambio |
+| 25 d'Abril | −1274,15 / −132,30 → −1255,61 / −213,16 | −0,6417 → 0,1718 | −1274,30 / −117,74 → −1255,83 / −198,30 |
+
+Montevideo no tiene aceras. Su llegada usa el arcén junto al seto de Uruguay 11.
+
 ## Pendiente
 
 - Cinco persianas de Quatre Camins 24 sin acceso a pie, y seis huecos más con un coche delante. Detalle en [viario.md](viario.md).
@@ -58,4 +71,4 @@ Se obtiene con `scripts/parcelas-b2/coste.mjs`, que compara dos carpetas de capt
 | `piezas.js` | Hileras de casas iguales: guarda el contorno completo y reparte los huecos según la orientación de cada cara. |
 | `scripts/parcelas-b2/` | Puntos de cámara, umbrales y coste. |
 
-Fuera de estas carpetas solo cambian `alzados.js`, `cierres.js` y `parcelas.js` de `src/parcelasA/`: los enganches y dos cortes de valla (segmentos 12937 y 12943) que dejaban un muñón junto al centro municipal.
+Fuera de estas carpetas, en `src/` solo cambian `alzados.js`, `cierres.js` y `parcelas.js` de `src/parcelasA/`: los enganches y dos cortes de valla (segmentos 12937 y 12943) que dejaban un muñón junto al centro municipal. En `test/`, B3 y B4 dejan de contar como suyas las filas de B2, y `familias.test.mjs` admite tres caras sin módulo previo: 20122/2, 20124/3 y 20124/4.
