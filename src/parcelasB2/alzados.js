@@ -1,3 +1,22 @@
+import {comba} from './comba.js'
+import {villas} from './villas.js'
+import {municipal} from './municipal.js'
+import {salzNorte} from './salzNorte.js'
+import {abril} from './abril.js'
+
 // B2 · casillas -7,-2 y -7,-1.
 // Mismas filas que alzadosB4: [BU, cara, posición, fuente, tratamiento].
-export const alzadosB2=[]
+export const alzadosB2=[
+ ...comba,...villas,...municipal,...salzNorte,...abril
+].map(([id,i,key,source,spec])=>{
+ // A continuation is already closed by the adjoining BU: no foundation.
+ const f={lightJoinery:true,...spec}
+ if(f.cantilever)f.roofSoffit=true
+ if(f.continuation)f.ground=[]
+ if(f.rest?.continuation)f.rest={domestic:!!f.domestic,...f.rest,ground:[]}
+ return [id,i,key,source,f]
+})
+// A panel on edge zero must not bring the inferred domestic front back when
+// the signed specification of the whole house sits on another edge.
+const homes=new Set(alzadosB2.filter(r=>r[4].whole&&r[4].domestic).map(r=>r[0]))
+for(const [id,i,,,f]of alzadosB2)if(i===0&&homes.has(id))f.domestic=true
