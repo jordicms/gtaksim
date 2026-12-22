@@ -7,7 +7,7 @@ Ninguna foto se guarda en el repositorio ni en el juego.
 | Fuente | Para qué | Fecha |
 |---|---|---|
 | [Catastro, foto de fachada](https://www.sedecatastro.gob.es/) de cada finca | Plantas, huecos, colores, balcones, bajos, remates y cierres | 42, de mayo de 2017. Cuatro, entre 2021 y 2023 (CP 4813, 4843, 4845 y 4851). La de la CP 4836, sin fecha en el archivo |
-| Viario medido de E (`b6daf0ac`) | Ancho de calzada y acera ante cada cierre. No se ha traído a esta rama | Diciembre de 2026 |
+| Viario medido de E (`bec91ac2`) | Ancho de calzada y acera ante cada cierre. No se ha traído a esta rama | Diciembre de 2026 |
 | Catastro, parcelas y edificios (`data/plots.json`, `data/benicassim.json`) | Planta, alturas y línea de cada finca | La del juego |
 | [Ortofoto PNOA](https://www.ign.es/wms-inspire/pnoa-ma) | Tejados, azoteas, patios y setos | La publicada en diciembre de 2026 |
 

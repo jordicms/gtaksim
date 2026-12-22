@@ -16,7 +16,7 @@ Nueve casillas: X de −9 a −1 en Z 7. Cuatro concentran los edificios.
 | −8,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#87-campo) |
 | −9,7 | Sin edificios: campo. No se añade nada. | [vista](comparar.html#97-campo) |
 
-**La calle de las imágenes es la anterior al viario nuevo de E.** Los cierres sí se han medido con las calles nuevas (`b6daf0ac`), en una copia aparte. Por eso en alguna imagen sobra sitio entre la acera y la tapia.
+**La calle de las imágenes es la anterior al viario nuevo de E.** Los cierres sí se han medido con las calles nuevas (`bec91ac2`), en una copia aparte. Por eso en alguna imagen sobra sitio entre la acera y la tapia.
 
 ## Cómo se ha hecho
 

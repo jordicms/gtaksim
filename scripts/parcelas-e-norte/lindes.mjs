@@ -3,7 +3,7 @@
 // hasta quedar detrás de la acera, busca las vallas genéricas que sustituye y
 // coloca las puertas donde se puede pasar. Escribe src/parcelasE/norte/lindes.js.
 //   node scripts/parcelas-e-norte/lindes.mjs
-// La línea se midió con las calles de E (b6daf0ac) en una copia aparte.
+// La línea se midió con las calles de E (bec91ac2) en una copia aparte.
 import {writeFileSync as write,readFileSync as read,existsSync,unlinkSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
