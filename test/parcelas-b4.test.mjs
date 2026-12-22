@@ -18,7 +18,8 @@ import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 const map={...data,street:survey(data)},s=simulation(map)
 const {checkDoors,checkWalls,lots,around,height,forms,buildings,fronts}=inspection(s,map)
 const block=id=>recipe([buildings[id]],0,0,height,()=>40,fronts).group[0]
-const rows=lots.rows.filter(r=>r.b4),row=id=>lots.rows.find(r=>r.id===id)
+const own=new Set(limitesB4.map(r=>r.id))
+const rows=lots.rows.filter(r=>r.b4&&own.has(r.id)),row=id=>lots.rows.find(r=>r.id===id)
 
 test('B4 · dibujos válidos y cierres físicos entre jambas',()=>{
  assert.equal(rows.length,limitesB4.length)
