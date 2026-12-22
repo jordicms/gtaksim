@@ -4,6 +4,11 @@ const el=id=>document.getElementById(id)
 export function garageUI(s,view,apply){
  const preview=el('preview'),back=el('recoverCar')
  back.onclick=()=>{if(s.recoverCar())apply(s.vehicle)}
+ const cycle=el('takeBike')
+ cycle.onclick=()=>{
+   if(!s.equip('bici'))return apply(s.vehicle)
+   el('garageHint').textContent=s.garageReason('bici')
+ }
  let model,shade,yaw=-.96,drag=null,queued=false
  function render(){
    queued=false
@@ -63,8 +68,13 @@ export function garageUI(s,view,apply){
    if(s.personal){
      const reason=s.recoverReason()
      back.disabled=!!reason
-     back.textContent=reason||'Volver a mi '+s.personal.model.name
+     back.textContent=reason||(s.personal.model.bike?'Volver a mi bici':'Volver a mi '+s.personal.model.name)
    }
-   choose(s.personal?.model||s.vehicle)
+   // La bici no tiene ficha aquí: el garaje sigue enseñando tu coche.
+   cycle.hidden=s.riding()||!!s.personal
+   const reason=cycle.hidden?'':s.garageReason('bici')
+   cycle.disabled=!!reason;cycle.textContent=reason||'Dejar el coche y coger la bici'
+   const shown=s.personal?.model||s.vehicle
+   choose(shown.bike?s.garage.id&&fleet.find(v=>v.id===s.garage.id):shown)
  }
 }

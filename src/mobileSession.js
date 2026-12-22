@@ -27,7 +27,7 @@ export function checkpoint(){
    let pt
    try{pt=s.net.snap(saved.car,true,true)}catch{return}
    if(!pt?.e||pt.d>150)return
-   s.free();s.travel(pt)
+   s.free();s.own?.(saved.vehicle==='bici');s.travel(pt)
    if(s.safe(saved.car,1.05))s.car=saved.car.slice()
    s.parkAngle=saved.parkAngle
    if(saved.foot&&s.walkable(saved.foot))s.foot=saved.foot.slice()

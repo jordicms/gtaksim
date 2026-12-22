@@ -31,6 +31,9 @@ import {litoral} from './litoral.js'
 import {levante} from './levante.js'
 import {createView} from './graphics/game.js'
 import {radar} from './radar.js'
+import {bike} from './bici.js'
+import {phoneTilt,gamepad,blend} from './bikeControls.js'
+import {bikeTips,bikeGear,bikeSound,chime} from './bikeUI.js'
 
 const $=id=>document.getElementById(id)
 const text=(id,t)=>{if($(id).textContent!==String(t))$(id).textContent=t}
@@ -100,7 +103,9 @@ function button(parent,label,fn,detail='',badge=''){
  el.onclick=fn;$(parent).append(el);return el
 }
 const benchmarkStart=params=>['prueba','fisica','motor','caso'].some(name=>params.has(name))
-function resetCamera(){cam=orbit=lift=0;frameTime=0}
+// La bici se conduce en primera persona salvo que se cambie la cámara.
+function resetCamera(){cam=s?.riding()&&!s.foot&&!s.flight?3:0;orbit=lift=0;frameTime=0}
+let pad,tips,tilt
 let lastTrip=-1,tripGroup='Todos',labUI,garagePanel,tours,pictures
 const tripButtons=new Map()
 function routeShop(t){
@@ -143,7 +148,7 @@ function shareLocation(key,value){
    if(value!=='impactos'){url.searchParams.delete('prueba');url.searchParams.delete('motor');url.searchParams.delete('caso')}
    if(key)url.searchParams.set(key,value)
    if(key==='mision'&&s.goldRun)url.searchParams.set('reto','oro')
-   if(url.searchParams.has('coche'))url.searchParams.set('coche',s.garage.id)
+   if(url.searchParams.has('coche'))url.searchParams.set('coche',s.riding()?bike.id:s.garage.id)
    history.replaceState(null,'',url)
  }catch{}
 }
@@ -180,7 +185,7 @@ function quick(i,auto=false){
  }
  if(t.airport)return notice('Aeroclub · Sigue la recta del litoral y aparca junto a la entrada')
  if(t.shop)return notice((t.shop.sign||t.name)+' · '+t.shop.address)
- notice(t.name+' · '+(s.foot?'A pie':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
+ notice(t.name+' · '+(s.foot?'A pie':s.riding()?'En bici':'En coche')+' · '+(ids.indexOf(t.id)+1)+' / '+ids.length)
 }
 const cycleTrip=dir=>quick(nextTripIndex(lastTrip,dir,tripGroup))
 function streetEvent(){
@@ -299,7 +304,7 @@ function controls(){
   if(code==='KeyV'&&!flat&&!s.room){cam=cam===3?0:3;orbit=lift=0}
   if(code==='KeyI'&&!flat&&!s.foot&&Math.abs(s.speed)<.3){
     const show=cam!==0||Math.abs(orbit)<.01
-    resetCamera()
+    cam=orbit=lift=0;frameTime=0
     if(show){orbit=.78;lift=-.32}
   }
   if(code==='KeyK'&&!flat)photoPending=true
@@ -313,8 +318,10 @@ function controls(){
     if(room!==s.room){touch.clear(true);resetCamera()}
     dialogue()
   }
+  if(code==='KeyH'&&s.riding()&&!s.foot)ringBell()
   if(code==='KeyT')menu('world')
  }
+ pad=gamepad(command)
  addEventListener('keydown',e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||paused&&e.target.matches('input,select')&&e.code!=='Escape')return
    if(s.photos.lens)return pictures.key(e)
@@ -345,6 +352,7 @@ function controls(){
  touch=touchControls($,{
    active:()=>!paused&&!s.dialog&&!s.photos.lens,
    depart(){if(s.flight)s.pilot.depart()},
+   cycling:()=>s.riding()&&!s.foot&&!s.flight&&!s.room,
    look(dx,dy){
      if(s.room)s.room.show=false
      if(coarse&&s.foot&&!s.flight&&!s.tour)s.angle+=dx
@@ -371,6 +379,14 @@ function controls(){
  $('openAlbum').onclick=openAlbum
  $('startAlbum').onclick=()=>story(jobs.findIndex(j=>j.photos))
  $('carKey').onclick=()=>menu('garage')
+ $('bell').onclick=()=>command('KeyH')
+ tilt=phoneTilt();tips=bikeTips($('bikeTip'),coarse)
+ $('tilt').hidden=!coarse||!globalThis.DeviceOrientationEvent
+ $('tilt').onclick=async()=>{
+   const problem=await tilt.toggle()
+   $('tilt').setAttribute('aria-pressed',String(tilt.on))
+   if(problem)$('tilt').textContent=problem
+ }
  $('exit').onclick=()=>command(s.race?'KeyR':'KeyE');$('cam').onclick=()=>command('KeyC')
  $('pause').onclick=()=>menu('jobs')
  $('objective').onclick=()=>s.flight?s.pilot.tour():s.tour?tours.pause():menu('jobs')
@@ -442,7 +458,7 @@ function controls(){
  for(const [title,detail,id,time] of events)button('times',title,()=>{s.free();s.time=time;s.travel(id);shareLocation();resetCamera();resume();notice(title)},detail,'Ir ▸')
  days.forEach((v,i)=>$('choose').add(new Option(v,i)))
  for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>menu(el.dataset.tab)
- for(const [name,key] of [['Conducir o caminar','WASD / Flechas'],['Frenar / correr a pie','Espacio / Mayús'],['Subir al coche más cercano o bajar','E / F'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor o de la cabina','V'],['Avioneta desde la Ratlla','T · Ciudad'],['Despegar / paseo guiado','W / G'],['Girar / subir o bajar en vuelo','A D / W S'],['Volver al aeródromo','R'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
+ for(const [name,key] of [['Conducir, pedalear o caminar','WASD / Flechas'],['Bici: de pie / timbre','Mayús / H'],['Bici: derrapar','Espacio y girar'],['Frenar / correr a pie','Espacio / Mayús'],['Subir al coche más cercano o bajar','E / F'],['Abrir el garaje','L'],['Hablar, entrar o interactuar a pie','Q'],['Salir de una sala','E'],['Responder en un diálogo','1, 2, 3'],['Cámara / mirar','C / Arrastrar'],['Vista del conductor o de la cabina','V'],['Avioneta desde la Ratlla','T · Ciudad'],['Despegar / paseo guiado','W / G'],['Girar / subir o bajar en vuelo','A D / W S'],['Volver al aeródromo','R'],['Abrir cámara y disparar en el álbum','Q'],['Centrar, zoom e ilustración','F / Z / V'],['Ver coche en parado / foto 3D','I / K'],['Viajes rápidos','J / 1–9'],['Prueba de impactos / ensayo','0 / G'],['Cambiar de ensayo','Z'],['Motor o variante / límites físicos','X / H'],['Vista anterior / siguiente','B / N'],['Mapa / día y hora','M / T'],['Recolocar coche / rescate en la subida','R'],['Misiones y pausa','Esc']]){
    const row=document.createElement('div'),b=document.createElement('b');row.textContent=name;b.textContent=key;row.append(b);$('controls').append(row)
  }
  $('contacts').onclick=()=>setContacts(!s.physics.selected)
@@ -530,6 +546,7 @@ function places(){
 function menu(id){
  paused=true;keys={};touch?.clear()
  clock.stop();run?.suspend();controller.suspend();diagnostic?.reset()
+ if(padWatch==null)padWatch=setInterval(()=>pad?.read(false,false),90)
  view?.adapt(0,false)
  tours?.frame(performance.now(),false)
  $('menu').hidden=false;$('hud').hidden=true
@@ -588,7 +605,15 @@ function menu(id){
    text('count',done+' / '+jobs.length+' completadas');text('cash',total+' €')
  }
 }
+let padWatch
+function ringBell(){
+ s.ring()
+ // Tocarlo es pedir sonido, salvo que ya se haya silenciado el juego.
+ if(!sound)toggleAudio()
+ if(sound.enabled)chime(sound.ctx)
+}
 function resume(){
+ clearInterval(padWatch);padWatch=null;tilt?.recentre()
  $('menu').hidden=true;$('hud').hidden=false;paused=false;previous=performance.now();frameTime=0
  if(ready&&!document.hidden&&(!lost||flat)){
    if(sound?.enabled)sound.ctx.resume().catch(()=>{})
@@ -602,7 +627,7 @@ function toggleAudio(){
   function tone(type,freq){
     const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=0;o.connect(g).connect(ctx.destination);o.start();return {o,g:g.gain}
   }
-  sound={ctx,motor:tone('triangle',48),bass:tone('sine',82),horn:tone('sine',368)}
+  sound={ctx,motor:tone('triangle',48),bass:tone('sine',82),horn:tone('sine',368),bike:bikeSound(ctx)}
  }
  sound.enabled=!sound.enabled
  if(sound.enabled)sound.ctx.resume();else sound.ctx.suspend()
@@ -618,15 +643,19 @@ function audio(){
    o.connect(gain).connect(ctx.destination);o.start(t);o.stop(t+.28)
  }
  sound.lastCrash=s.crash
+ sound.bike(s)
  const electric=s.vehicle.electric&&!s.flight
  motor.o.frequency.setTargetAtTime(s.flight?53+s.flight.engine*77+Math.sin(s.flight.t*17)*.8:electric?s.vehicle.tone+v*7.7:s.vehicle.tone+(v%8)*6+v,t,.065)
- motor.g.setTargetAtTime(s.flight?.engine*.062||(s.foot?0:electric?Math.min(.021,v*.002):.038+v*.001),t,.06)
+ motor.g.setTargetAtTime(s.flight?.engine*.062||(s.foot||s.riding()?0:electric?Math.min(.021,v*.002):.038+v*.001),t,.06)
  bass.g.setTargetAtTime(s.event.startsWith('Verbena')?.18*Math.exp(-10*(s.t%.48)):0,t,.02)
  horn.g.setTargetAtTime(s.event.startsWith('Hora')&&s.t%6<.27?.03:0,t,.01)
 }
 function hud(){
  labUI.hud(flat)
  $('hud').classList.toggle('flying',!!s.flight)
+ const cycling=s.riding()&&!s.foot&&!s.flight&&!s.room
+ $('hud').classList.toggle('cycling',cycling)
+ $('bell').hidden=!cycling
  $('tourRun').hidden=!s.tour?.walk
  if(!s.lab){
    $('hand').hidden=!s.foot||!!s.tour
@@ -685,10 +714,10 @@ function hud(){
  text('tip',taking?'':room?(coarse?'':'E · Salir'):s.lab?'':cue||(s.hold?'Espera…':s.event))
  text('km',String(Math.round(v*3.6)).padStart(3,'0'))
  $('carKey').hidden=!!(s.lab||s.foot&&(!s.personal||s.recoverReason()))
- text('carKey',(s.foot&&s.personal?'Garaje':s.vehicle.name)+(coarse?'  ▾':'  ·  L'))
+ text('carKey',(s.foot&&s.personal?'Garaje':s.riding()?'Bici':s.vehicle.name)+(coarse?'  ▾':'  ·  L'))
  const {loss,pull}=faults(s)
  text('damage',s.foot||s.damage<.01?'':(loss?'Motor':pull?'Dirección':'Daño')+' '+Math.round(s.damage*100)+' % · '+(coarse?'Reparar':'R reparar'))
- text('gear',s.foot?(v>5?'Corriendo':'A pie'):v<.14?'Punto muerto':s.speed<0?'Marcha atrás':s.vehicle.electric?'Eléctrico':'Marcha 0'+(1+Math.floor(v/8)))
+ text('gear',s.foot?(v>5?'Corriendo':'A pie'):s.riding()?bikeGear(s):v<.14?'Punto muerto':s.speed<0?'Marcha atrás':s.vehicle.electric?'Eléctrico':'Marcha 0'+(1+Math.floor(v/8)))
  const pct=Math.min(100,v*100/(s.foot?sprintSpeed:s.vehicle.limit))
  $('gauge').style.background='linear-gradient(90deg,#ffda56 '+pct+'%,#ffffff66 '+pct+'%)'
  $('hud').classList.toggle('guided',!!s.tour)
@@ -718,7 +747,14 @@ function loop(ms){
    // Capture the rendered frame synchronously, before WebGL clears it.
    pictures.finish()
  }else if(!paused){
-   const input=testInput??touch.input(keys,s.foot&&!s.flight)
+   let input=testInput??touch.input(keys,s.foot&&!s.flight)
+   const cycling=s.riding()&&!s.foot&&!s.flight&&!s.room
+   if(!testInput&&(cycling||s.foot&&!s.flight&&!s.tour))input=blend(input,pad.read(cycling))
+   if(cycling&&tilt.on){
+     const turn=tilt.turn()
+     input=blend(input,{left:Math.max(0,-turn),right:Math.max(0,turn)})
+   }
+   tips.update(s,dt,input,pad.used,!!s.dialog||s.goldRun)
    if(input.lookX||input.lookY){
      if(s.room)s.room.show=false
      if(!s.foot||s.flight||s.tour)orbit+=(input.lookX||0)*dt
@@ -823,6 +859,7 @@ async function boot(){
  let garage={}
  try{garage=JSON.parse(localStorage.getItem(profileKey))||{}}catch{}
  const selectedCar=byId(new URLSearchParams(location.search).get('coche'))
+ const onBike=new URLSearchParams(location.search).get('coche')===bike.id
  if(selectedCar)garage={...garage,id:selectedCar.id}
  const benchmarking=new URLSearchParams(location.search).get('medir')==='trafico'
  s=benchmarking?simulation(map):simulation(map,notice,records,garage)
@@ -903,6 +940,7 @@ async function boot(){
  else resize()
  const initial=tripIndex(location.search),pin=mapLink(new URLSearchParams(location.search),s)
  const params=new URLSearchParams(location.search)
+ if(onBike)s.own(true)
  const mission=jobs.findIndex(j=>j.id===params.get('mision')),place=venue(params.get('interior'))
  if(mission>=0)story(mission,params.get('reto')==='oro')
  else if(place)indoors(place)
@@ -921,6 +959,8 @@ async function boot(){
  else if(pin!=null){selected=pin;mapTravel()}
  else if(!benchmarkStart(params)){
    // A plain visit opens on Carrer Sant Tomàs. Missions wait in the menu.
+   // La bici es el primer vehículo, salvo que el enlace pida un coche.
+   if(!selectedCar)s.own(true)
    jump(s,trips.find(t=>t.id==='centro'));resetCamera()
  }
  if(params.get('fisica')==='rapier'){

@@ -24,6 +24,7 @@ import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
+import {bike,cycling,cycleways} from './bici.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {boarding} from './flight.js'
@@ -240,20 +241,36 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    return safe(p,r,s.foot)&&(!parkedAt({p:s.car,a:s.parkAngle},x,z,r,s.vehicle.size)||bridge?.different(s,s.foot)===true)
  }
  const streetCars=rides(s,clear)
+ const surface=street?.pavement
+ const bici=cycling(s,{
+   open:(p,r)=>drivingSpace(p,r)&&!s.furniture.blocks(p,r),
+   height:()=>bridge?.heightFor(s)||inland?.height,
+   kerb:p=>surface?.(p)||0,
+   sand:p=>edge(p[1])-p[0]<25,
+   path:cycleways(map.roads)
+ })
+ const riding=()=>s.vehicle===bike
+ const mine=()=>(s.personal?.model||s.vehicle)===bike?'bici':'coche'
+ // Cambiar en el sitio el vehículo propio. Lo usan la visita normal y la
+ // recuperación del paseo, donde no hay nada que comprobar.
+ function own(cycle){
+   s.physics.clear();s.vehicle=cycle?bike:byId(garageState.id)
+   s.speed=0;repair();bici.reset()
+ }
  function repair(){
   s.skid=s.yawKick=s.damage=s.worst=s.dentX=s.dentZ=s.crash=s.steer=0
   s.panels=null;s.dentVersion=0;s.detached=0
   s.braking=false
  }
  function garageReason(id){
-   const model=byId(id)
+   const model=id===bike.id?bike:byId(id)
    if(!model)return 'Modelo desconocido'
    if(s.lab)return 'En Mohino se ensaya con el GT de serie'
    if(s.race?.running)return 'Cambia de coche antes de iniciar la subida'
    if(s.room)return 'Sal a la calle para cambiar de coche'
-   if(s.borrowed)return 'Tu coche está marcado con una P turquesa. Vuelve a él para cambiar el modelo o la pintura.'
-   if(s.underpass||s.foot&&(dist(s.car,s.foot)>5||bridge?.different(s,s.foot)))return 'Acércate a tu coche para cambiarlo'
-   if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return 'Detén el coche para usar el garaje'
+   if(s.borrowed)return 'Tu '+mine()+' está marcad'+(mine()==='bici'?'a':'o')+' con una P turquesa. Vuelve a él para cambiar el modelo o la pintura.'
+   if(s.underpass||s.foot&&(dist(s.car,s.foot)>5||bridge?.different(s,s.foot)))return riding()?'Acércate a tu bici para cambiarla':'Acércate a tu coche para cambiarlo'
+   if(!s.foot&&(Math.abs(s.speed)>.15||Math.abs(s.skid)>.2))return riding()?'Detén la bici para usar el garaje':'Detén el coche para usar el garaje'
    if(model===s.vehicle)return ''
    const a=s.foot?s.parkAngle:s.angle,[l,w]=model.size
    for(const d of [w-l,0,l-w]){
@@ -266,6 +283,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  function equip(id,color=garageState.colors[id]){
    const reason=garageReason(id)
    if(reason)return reason
+   if(id===bike.id){if(!riding())own(true);return ''}
    if(!Number.isInteger(color)||!paints[color])return 'Color desconocido'
    const model=byId(id)
    if(s.vehicle!==model){
@@ -304,7 +322,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.flight)s.pilot.leave(true)
   s.photos.close();s.tour=null
   s.culture.reset();repair();s.physics.clear();s.incidents.reset();s.diversions.clear();s.furniture.reset();s.parked=parking=parked()
-  streetCars.reset();bayDoor?.reset();s.extras=[];endTrial();s.vehicle=byId(garageState.id)
+  const cycle=s.job<0&&mine()==='bici'
+  streetCars.reset();bayDoor?.reset();s.extras=[];endTrial();s.vehicle=cycle?bike:byId(garageState.id);bici.reset()
   for(const w of s.crossers)resetCrossing(w)
   // A map pin can bring the player to La Ratlla but never beyond it.
   const pt=coastalStop(i)?{...net.snap(beachPoint(2),true,true),yaw:coastAngle}:i.p?i:stops[i]
@@ -427,13 +446,14 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    streetCars.change(v)
    s.foot=null;s.angle=s.parkAngle;s.speed=s.steer=0;s.speaker=null
    s.near=net.snap(s.car);refresh=0
-   if(changed)notify(s.vehicle.name+(s.borrowed?' · Coche de la calle':' · Tu coche'))
+   if(changed)notify(s.vehicle.name+(s.borrowed?' · Coche de la calle':riding()?' · Es la tuya':' · Tu coche'))
+   if(riding())bici.reset()
  }
  function recoverReason(){
-   if(!s.personal)return 'Ya tienes tu coche'
+   if(!s.personal)return 'Ya tienes tu '+mine()
    if(s.room||s.flight||s.tour||s.lab||s.job>=0)return 'Disponible en paseo libre'
-   if(!s.foot&&Math.abs(s.speed)>.15)return 'Detén el coche para volver'
-   if(s.personal.slide)return 'Espera a que tu coche se detenga'
+   if(!s.foot&&Math.abs(s.speed)>.15)return 'Detente para volver'
+   if(s.personal.slide)return 'Espera a que tu '+mine()+' se detenga'
    return ''
  }
  function recoverCar(){
@@ -453,16 +473,16 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.foot){
    const options=streetCars.choices()
    const ride=target?options.find(o=>o.target===target):options[0]
-   if(!ride)return notify('Acércate a la puerta de un coche parado')
+   if(!ride)return notify('Acércate a tu bici o a la puerta de un coche parado')
    boardCar(ride.target)
   }else{
-   if(Math.abs(s.speed)>2.5)return notify('Frena para bajar del coche')
+   if(Math.abs(s.speed)>2.5)return notify(riding()?'Frena para bajar de la bici':'Frena para bajar del coche')
    const postcards=jobs[s.job]?.tower
    // In the narrow garage, step into the space beside the door or walk
    // around the nose. A normal two-metre exit would cross a party wall.
    const positions=bayDoor&&inBay(s.car,.66)?
      [-1,1].flatMap(sign=>[move(s.car,s.angle,0,sign*(s.vehicle.size[1]+.36)),move(s.car,s.angle,sign*(s.vehicle.size[0]+.44))]):
-     (postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
+     (riding()?[-.86,.86,-1.3,1.3]:postcards?[2,3,-2,-3]:[-2,2,-3,3]).map(r=>move(s.car,s.angle,0,r))
    const step=s.culture.active()
    if(step||s.goal?.trail){
      const dest=step?venue(step[2]).door:s.goal.trail[1]
@@ -514,7 +534,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   s.car=a.p;s.angle=a.yaw;s.speed=0;s.foot=null;s.traffic=[];s.near=a;bridge?.travel(a.e.r);repair()
   if(s.culture.active())stage()
-  notify('Coche reparado · De vuelta a la calzada')
+  bici.reset()
+  notify(riding()?'De vuelta a la calzada':'Coche reparado · De vuelta a la calzada')
  }
  function sprintEnd(i,time,prize){
   const j=jobs[i]
@@ -544,11 +565,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const below=s.underpass&&pass.lift(...s.goal.p)>0||s.goal.e&&bridge?.different(player(),s.goal)
   const gap=below?Infinity:dist(player(),s.goal.p)
   if(s.entrance){
-    s.hint=gap<12&&!s.foot?'Aparca y baja del coche · E':null
+    s.hint=gap<12&&!s.foot?riding()?'Para y baja de la bici · E':'Aparca y baja del coche · E':null
     return
   }
   if(s.goal.trail){
-    s.hint=gap<12&&!s.foot?'Baja del coche · E':null
+    s.hint=gap<12&&!s.foot?riding()?'Baja de la bici · E':'Baja del coche · E':null
     if(s.foot&&!s.tour&&dist(s.foot,s.goal.walk)<1.86){
       const {label,airfield}=s.goal
       free();notify(airfield?'Sube a la avioneta · E':'Has llegado a '+label)
@@ -604,6 +625,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(pass&&p!==s.foot)lowerStep=pass.inside(p,s.foot,p===lowerStep)?s.foot:undefined
    return
   }
+  if(riding())return bici.step(dt,keys,onRoad)
   const accel=axis(keys.up,keys.down),turn=axis(keys.right,keys.left)
   s.steer+=(turn-s.steer)*Math.min(1,dt*10)
   const sand=!onRoad&&edge(p[1])-p[0]<25
@@ -896,6 +918,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(s.race)return s.race.tick(dt,keys)
   if(!s.tour)population(dt)
   if(!s.lab?.engine)contacts(s,drivingSpace,s.physics.after(dt,drivingSpace))
+  if(riding())bici.settle()
   s.furniture.tick(s,dt,clear);finish(dt)
   if(update)s.neighbours()
   s.tour?.after()
@@ -903,7 +926,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // Used only immediately before starting the traffic comparison.
  // travel() resets the population and schedules the crossings at s.t.
  s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
- Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
+ Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,own,ring:bici.ring,riding,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...lotMarks(inland?.viario)].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i
    const initialDir=(index%2?1:-1)*(mark.coast?-1:1)

@@ -2,6 +2,7 @@ import {stick,pedals,fromSticks} from './motion.js'
 import {dist,move} from './geo.js'
 import {atPlane} from './flight.js'
 import {planeStand} from './airfield.js'
+import {bikeThumb} from './bikeControls.js'
 
 // Return the projected bounds of each nearby target. Coordinates are CSS
 // pixels, independent of the canvas resolution and the adaptive Eco scale.
@@ -59,9 +60,10 @@ export function tapSequence(){
  }
 }
 
-export function touchControls(get,{active,context,look,action,depart}){
+export function touchControls(get,{active,context,look,action,depart,cycling=()=>false}){
  const pointers=new Map(),buttons={},sticks={},taps=tapSequence()
- let drag
+ const thumb=bikeThumb(get('thumb'))
+ let drag,press
  function hold(el,fn,release){
    let owner=null
    el.onpointerdown=e=>{
@@ -119,11 +121,21 @@ export function touchControls(get,{active,context,look,action,depart}){
  for(const canvas of [get('view'),get('aerial')]){
    canvas.onpointerdown=e=>{
      if(!active()||e.button!==0)return
+     // En bici el primer dedo conduce y el segundo mira.
+     if(cycling()&&e.pointerType!=='mouse'&&thumb.id==null){
+       canvas.setPointerCapture(e.pointerId);thumb.start(e)
+       press={x:e.clientX,y:e.clientY,time:e.timeStamp,moved:false}
+       return
+     }
      if(drag){drag.moved=true;taps.clear();return}
      canvas.setPointerCapture(e.pointerId)
      drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,moved:false}
    }
    canvas.onpointermove=e=>{
+     if(thumb.id===e.pointerId){
+       if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)press.moved=true
+       return thumb.move(e)
+     }
      if(!drag||drag.id!==e.pointerId)return
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
      if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?3:9))return
@@ -131,8 +143,11 @@ export function touchControls(get,{active,context,look,action,depart}){
      if(active())look(-dx*.008,dy*.016)
    }
    canvas.onpointerup=e=>{
-     if(!drag||drag.id!==e.pointerId)return
-     const start=drag;drag=null
+     const driving=thumb.id===e.pointerId
+     if(!driving&&(!drag||drag.id!==e.pointerId))return
+     const start=driving?press:drag
+     if(driving)thumb.end()
+     else drag=null
      if(!active()||start.moved||e.timeStamp-start.time>395||
         Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)return
      const x=e.clientX,y=e.clientY
@@ -140,12 +155,13 @@ export function touchControls(get,{active,context,look,action,depart}){
      if(hit)action(hit)
    }
    canvas.onlostpointercapture=canvas.onpointercancel=e=>{
+     if(thumb.id===e.pointerId)thumb.end()
      if(drag?.id===e.pointerId){drag=null;taps.clear()}
    }
    canvas.oncontextmenu=e=>e.preventDefault()
  }
  function clear(keepTap=false){
-   drag=null
+   drag=null;thumb.end()
    if(!keepTap)taps.clear()
    for(const [id,el] of pointers){
      ends.get(el)({pointerId:id})
@@ -158,6 +174,7 @@ export function touchControls(get,{active,context,look,action,depart}){
    get turn(){return sticks.move?.x||0},
    clear,
    input(keys,onFoot){
+     if(cycling())return {...keys,...buttons,...thumb.input()}
      if(!pointers.size)return keys
      return fromSticks({...keys,...buttons},sticks.move,sticks.look,onFoot,sticks.wheel)
    }

@@ -623,3 +623,25 @@ body{position:fixed;inset:0}
 #soakProgress{position:fixed;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top));z-index:91;background:#ffda64;color:#10212c;font-size:12px;min-height:44px}
 #mobileReport summary,#showMobileLog{min-height:44px;padding:12px 4px;cursor:pointer}
 #showMobileLog{width:100%}
+
+/* En bici la escena entera es el mando: sin palancas y con tres botones. */
+#bikeTip{position:absolute;left:50%;top:max(17%,96px);transform:translateX(-50%);width:max-content;max-width:min(440px,86vw);
+ text-align:center;font-size:16px;line-height:1.45;pointer-events:none;z-index:2;text-shadow:0 1px 3px #000}
+#bikeTip span{display:inline-block;background:#0c1a23c9;padding:9px 16px;border-radius:14px}
+#bikeTip b{color:var(--gold)}
+#thumb{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;border:2px solid #ffffff6b;
+ background:#0b17221f;pointer-events:none;z-index:2}
+#thumb i{position:absolute;inset:32px;border-radius:50%;background:#ffda64b0;border:2px solid #fff9}
+#thumb[data-mode=freno] i{background:#f48f77c9}#thumb[data-mode=pie] i{background:#85eadcc9}
+#hud.cycling #help{display:none}
+#hud.cycling .stick{visibility:hidden;pointer-events:none}
+#hud.cycling #hand,#hud.cycling #pedal{display:none!important}
+#bell svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#touch #actions #bell span{font-size:10px}
+#takeBike{width:100%;margin-top:10px}
+#tilt[aria-pressed=true]{color:#10212c;background:#89ebd0}
+@media(max-width:930px),(pointer:coarse){
+ #hud.cycling #mapKey,#hud.cycling #speed{bottom:var(--base)}
+}
+@media(max-height:500px){#bikeTip{left:calc((var(--safe-left,0px) + 206px + 100vw - 300px)/2);top:14px;font-size:13px;line-height:1.3;max-width:calc(100vw - 526px)}#hud.cycling #mapKey{left:var(--safe-left)}}
+@media(max-width:467px){#bikeTip{font-size:14px}}

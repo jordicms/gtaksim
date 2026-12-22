@@ -3,6 +3,7 @@ import {contactShadow} from './actors.js'
 import {bodyDamage} from './impactView.js'
 import {tyreContact} from './levante.js'
 import {fastback,alloy} from './polestar.js'
+import {bicycle} from './bikeView.js'
 import {polestar,paints,fleet,steeringGain,streetColor} from './vehicles.js'
 
 // The traffic batches are shared by every NPC. Give the player independent
@@ -206,6 +207,10 @@ export function playerCars(gt,models){
      car.stand=tyreContact(car.root,space)
    }
  }
+ const cycle=bicycle(models),stand=new T.Group()
+ cycle.place=cycle.placeIn(root);cycle.stand=cycle.standIn(stand)
+ cycle.space=stand;stand.visible=false;cycle.root.visible=false
+ root.add(cycle.root);parked.add(stand);cars.push(cycle)
  let active
  function select(s,height){
    const car=cars.find(c=>c.spec===s.vehicle)
@@ -227,5 +232,5 @@ export function playerCars(gt,models){
    }
    return car
  }
- return {root,parked,cars,select}
+ return {root,parked,cars,cycle,select}
 }

@@ -115,7 +115,9 @@ function resolve(s,lead,v,safe){
  const {normal:n,us,them,size}=c
  const fixed=player&&!!s.foot,u=dot(n,us[0])
  const closing=(player?(fixed?0:s.speed*u):dot(velocity(lead,us[0]),n))-dot(velocity(v,them[0]),n)
- const locked=stationary(v)&&!v.slide&&closing<6
+ // La bici rebota contra un coche. No lo arrastra ni lo deja sin motor.
+ const light=player&&!!s.vehicle?.bike
+ const locked=stationary(v)&&!v.slide&&(light||closing<6)
  if(closing>0&&!fixed){
    const impulse=closing/((player?Math.max(.18,u*u):1)/first[2]+(locked?0:1/size[2]))
    const delta=[v.p[0]-p[0],v.p[1]-p[1]]
@@ -133,12 +135,12 @@ function resolve(s,lead,v,safe){
      }
      dent(s,closing,side+.28*offset,-u)
    }else kick(lead,us,[-n[0],-n[1]],[-delta[0],-delta[1]],impulse/first[2],closing)
-   if(!locked)kick(v,them,n,delta,impulse/size[2],closing)
+   if(!locked)kick(v,them,n,delta,impulse/size[2],light?closing*.35:closing)
  }else if(fixed&&closing>0){
    v.v=0;v.slide=null
  }
  const depth=c.depth+.0005,q=add(p,n,-depth),r=add(v.p,n,depth)
- const canMove=!fixed&&safe(q,player?1.12:.84,lead||s)
+ const canMove=!fixed&&safe(q,light?.36:player?1.12:.84,lead||s)
  if(!locked&&(!canMove||player&&(u*s.speed<0||Math.abs(u)<.45))&&safe(r,.84,v))v.p=r
  else if(canMove){
    if(player)s.car=q
