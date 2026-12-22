@@ -24,7 +24,7 @@ Todos se alcanzan a pie. Los más claros son los del 55 y el 49, con un coche ju
 ### Otras notas
 
 
-- **Paso entre Ordesa y La Corte 55 (vía 24034297).** El juego le da 2,75 m de ancho. Entre las lindes catastrales hay de 1,4 a 1,5 m. Los cierres siguen las lindes, así que parte del pavimento queda debajo de los setos y del murete. Se recorre a pie de la Corte (−154,6 / −226) al paseo (−44 / −234). Conviene dejar la vía en 1,45 m y llevar su extremo este de Z −235,4 a −234,0.
+- **Paso entre Ordesa y La Corte 55 (vía 24034297).** Va de −157,8 / −225,4 a −36,9 / −235,4 con 2,75 m de ancho. Entre las lindes catastrales hay de 1,4 a 1,5 m. Para que siga transitable, los cierres se separan 1,1 m del eje: hasta 0,5 m en Ordesa y La Corte 55 y hasta 1,3 m en el extremo de Venecia que da al paseo. Conviene dejar la vía en 1,45 m y llevar su extremo este de Z −235,4 a −234,0. Entonces los cierres pueden volver a la linde en `src/parcelasB5/norte/lindes.js`.
 - **La Corte 38 y 40.** Conservan el vado que ya tenían, en su sitio.
 
 <a id="b58"></a>

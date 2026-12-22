@@ -40,7 +40,7 @@ Mediana del cambio de cada cámara entre las dos versiones. Un valor negativo es
 | −1,1 | 22 | −1,92 % | −1,27 % | −3,41 % | −1,22 % |
 | 0,−1 | 3 | −0,14 % | −0,98 % | +0,38 % | 0,00 % |
 | 0,−2 | 3 | **+4,22 %** | +0,32 % | +2,82 % | 0,00 % |
-| 0,1 | 3 | −1,43 % | +1,88 % | −0,35 % | 0,00 % |
+| 0,1 | 3 | −1,44 % | +1,88 % | −0,35 % | 0,00 % |
 
 La casilla 0,−2 es la única que supera el 3 %, y solo en Alta. No tiene geometría nueva propia: desde la arena se ven las torres y los cierres de −1,−2. Suman entre 48 000 y 65 000 triángulos en escenas que, mirando al mar, parten de 1,0 a 1,5 millones.
 
@@ -54,6 +54,7 @@ Los recuentos son del fotograma completo. No miden fluidez ni memoria en un tel�
 | `src/corte.js` | La valla deducida de la avenida se omite entre el 18 y el 27. |
 | `src/blocks.js` | Un paño de balcones deducido cede si la cara declara `ownTerraces`. Hoy solo lo hace la cara de Venecia (BU 1205), donde se dibujaban dos terrazas superpuestas. |
 | `test/balconadas.test.mjs` | Comprueba que ese paño, y solo ese, queda sustituido. |
+| `test/viario-voramar.test.mjs` | El paño que unía Tamarindos con la valla deducida lo sustituye la tapia de Ordesa. La prueba exige que la unión siga cerrada y que el resto de muros no cambie. |
 | `test/parcelas-b3.test.mjs` | La cuenta de 31 vados heredados se limita a las fincas de B3. La Corte 38 y 40 usan el mismo mecanismo y suman dos. |
 | `test/parcelas-b4.test.mjs` | Las filas de B4 se eligen por identificador. Antes se elegían por la marca `b4`, que B5 también usa porque abarata el dibujo de los muros. |
 
@@ -61,6 +62,7 @@ Los recuentos son del fotograma completo. No miden fluidez ni memoria en un tel�
 
 - **Frentes a la playa de Ferrandis Salvador.** No hay vistas desde la arena. Alturas, material y huecos son estimados.
 - **Cierre del 21 y pasarela.** El trazado de la pasarela pisa la esquina de la finca. El cierre se ha retirado y hay que reponerlo cuando se corrija la traza. [Detalle](viario.md#bajada).
+- **Paso de Ordesa a La Corte 55.** El juego lo dibuja más ancho que el hueco entre lindes. Los cierres se separan hasta 1,3 m. [Detalle](viario.md#b51).
 - **Bordillos de la avenida.** Dejan entre 0,3 y 1,3 m hasta la linde catastral. Los cierres se han retranqueado hasta 1,2 m. [Detalle](viario.md#bordillos).
 - **Solar al norte de Europa 2.** En 2024 tenía una malla metálica. No se ha dibujado.
 - **Traseras y patios** sin vista de calle: aproximaciones sobrias. Cada ficha dice cuáles.
