@@ -71,7 +71,7 @@
   {"name":"Carrer del Secretari Chornet","faces":33,"metres":254,"shops":11,"plates":2,"point":[-848.97,-12.28],"walk":[-863.02,-10.94],"look":-1.5419},
   {"name":"Carrer dels Dolors","faces":118,"metres":686,"shops":17,"plates":5,"point":[-1105.78,155.79],"walk":[-1106.8,143.87],"look":-0.0357},
   {"name":"Carrer dels Frares","faces":22,"metres":216,"shops":6,"plates":2,"point":[-238.02,1031.36],"walk":[-227.35,1027.76],"look":1.5216},
-  {"name":"Carrer dels Romerets","faces":7,"metres":52,"shops":0,"plates":2,"point":[-669.15,226.8],"walk":[-683.12,229.29],"look":-1.7865},
+  {"name":"Carrer dels Romerets","faces":7,"metres":52,"shops":0,"plates":2,"point":[-677.02,242.75],"walk":[-688,232.8],"look":-0.6563},
   {"name":"Carrer el Trinquet","faces":5,"metres":72,"shops":1,"plates":1,"point":[-914.08,-337.48],"walk":[-917.25,-325.61],"look":-1.66},
   {"name":"Carrerassa del Mas dels Frares","faces":2,"metres":19,"shops":1,"plates":1,"point":[-1220.65,839.13],"walk":[-1234.42,836.56],"look":-0.5182},
   {"name":"Passeig de Pérez Bayer","faces":40,"metres":216,"shops":7,"plates":4,"point":[-851.68,-287.22],"walk":[-853.5,-273.73],"look":-2.6165},
