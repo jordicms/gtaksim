@@ -9,6 +9,8 @@ import {pathToFileURL} from 'node:url'
 import {launch,watch} from '../graphics/browser.mjs'
 const cameras=JSON.parse(await readFile(process.env.FRAMES,'utf8'))
 const dir=process.env.DIR
+// ANCHO=1376 para las parejas que se archivan.
+const ANCHO=Number(process.env.ANCHO||1280)
 const eyes=process.env.BEFORE?Object.fromEntries(JSON.parse(await readFile(process.env.BEFORE+'/data.json','utf8')).profiles[0].rows.map(r=>[r.id,r.camera[13]])):{}
 await mkdir(dir,{recursive:true})
 function replace(s,match,value){
@@ -62,7 +64,7 @@ const browser=await launch()
 try{
  const report={date:new Date(),cpu:os.cpus()[0].model,sha256:createHash('sha256').update(html).digest('hex'),chrome:browser.version(),profiles:[]}
  for(const mode of (process.env.MODES||'Alta,Eco').split(',')){
-  const touch=mode==='Eco',viewport=touch?{width:844,height:390}:{width:1280,height:720}
+  const touch=mode==='Eco',viewport=touch?{width:844,height:390}:{width:ANCHO,height:Math.round(ANCHO*9/16)}
   const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,deviceScaleFactor:1})
   const check=watch(page)
   await page.context().setOffline(true)

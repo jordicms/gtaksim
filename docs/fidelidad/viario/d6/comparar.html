@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · D6 · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,34px);margin:0 auto 0 0;font-weight:600}
+a{color:#89dfd1}button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.5em .8em;font:inherit;max-width:100%}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.4em 0 .6em}figure{margin:0}
+img{display:block;width:100%;border-radius:4px}@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>D6 · Els Terrers, Vallet Chornet y el Faro</h1><button id="p" aria-label="Vista anterior">←</button><select id="s" aria-label="Vista"></select><button id="n" aria-label="Vista siguiente">→</button></header>
+<main><figure><figcaption>Antes</figcaption><img id="a" alt="Antes"></figure><figure><figcaption>Después</figcaption><img id="d" alt="Después"></figure></main>
+<p id="t" aria-live="polite"></p><p><a href="README.md">Ficha del lote</a></p>
+<script>
+const v=[["ferro-norte", "-4,6", "Un carril, aparcamiento a la derecha y senda gris tras el separador claro", -713.2, 1092.0], ["ferro-fila", "-4,6", "Fila aparcada y separador entre la senda y la calzada", -709.3, 1196.0], ["ferro-loma", "-4,6", "Donde había una cuesta falsa del 47 %", -709.8, 1250.0], ["ferro-senda", "-4,6", "La senda hacia el sur", -713.9, 1130.2], ["albacete-fin", "-3,6", "Albacete junto al parque", -461.7, 1086], ["albacete-baja", "-3,6", "Final de Albacete hacia Els Terrers", -459.2, 1122], ["terrers-oeste", "-3,6", "Els Terrers entre Albacete y la avenida", -449.0, 1159.7], ["jaume-norte", "-3,6", "Gran Avinguda con doble raya y cordones", -408.4, 1108.0], ["jaume-cebra", "-3,6", "Cebra frente a Vallet Chornet", -408.6, 1232.0], ["jaume-loma", "-3,6", "La avenida, ya sin la cuesta del 18 %", -409.1, 1252.0], ["vallet-fin", "-3,6", "Vallet Chornet al llegar a la avenida", -385, 1212.4], ["faro-fin", "-3,6", "El Faro al llegar a la avenida", -398, 1256.4], ["terrers-vives", "-2,6", "Els Terrers, un sentido y coches a la derecha", -290, 1163.6], ["terrers-sufera", "-2,6", "Boca de Castell Sufera", -340, 1162.3], ["terrers-centro", "-2,6", "Els Terrers entre tapias", -215, 1165.8], ["vallet-centro", "-2,6", "Palmeras y adoquín en Vallet Chornet", -225, 1217.5], ["vallet-oeste", "-2,6", "Vallet Chornet hacia la avenida", -300, 1215.1], ["faro-centro", "-2,6", "El Faro, adoquín y pinos", -235, 1263.4], ["vives", "-2,6", "Lluís Vives llega desde D2", -307.1, 1088], ["sufera", "-2,6", "Castell Sufera sale hacia el norte", -368.9, 1156], ["terrers-mar", "-1,6", "Els Terrers al salir de Ferrandis", -160, 1167.3], ["vallet-mar", "-1,6", "Vallet Chornet al salir de Ferrandis", -160, 1219.5], ["faro-mar", "-1,6", "El Faro al salir de Ferrandis", -164, 1266.4]],e=id=>document.getElementById(id),s=e('s')
+v.forEach(([n,c],i)=>s.add(new Option(c+' · '+n.replaceAll('-',' '),i)))
+function ver(i){i=(i+v.length)%v.length;s.value=i;const [n,c,t,x,z]=v[i];e('a').src='antes/'+n+'.jpg';e('d').src='despues/'+n+'.jpg';e('t').textContent='Casilla '+c+' · X '+x+', Z '+z+' · '+t}
+s.onchange=()=>ver(+s.value);e('p').onclick=()=>ver(+s.value-1);e('n').onclick=()=>ver(+s.value+1)
+onkeydown=k=>{if(k.target!==s&&/Arrow(Left|Right)/.test(k.key))ver(+s.value+(k.key==='ArrowRight'?1:-1))}
+ver(Math.max(0,v.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>

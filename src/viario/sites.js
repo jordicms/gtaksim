@@ -2,7 +2,7 @@ import {dist} from '../geo.js'
 import {footprint} from '../ratlla.js'
 import {parkedAt} from '../contact.js'
 import {lotAngle,lotPoint} from './sections.js'
-import {edge,opening} from './curbs.js'
+import {edge,opening,outer} from './curbs.js'
 import {storefrontView} from '../shopPaths.js'
 import {shoreSites} from './shore.js'
 
@@ -13,7 +13,7 @@ const shape={
  bench:[.56,1.81],stone:[.53,1.68],sphere:[.52,.52],peg:[.124,.124],
  bollard:[.132,.132],litter:[.42,.39],container:[1.14,1.42],
  signal:[.224,.224],sign:[.105,.105],rack:[.069,1.27],panel:[.18,1.35],
- rail:[.073,1.38],recycle:[1.26,1.26],pine:[.55,.55]
+ rail:[.073,1.38],recycle:[1.26,1.26],pine:[.55,.55],palm:[.3,.3]
 }
 
 export function fixtures(plan,parked,obstacles,reserved,lote){
@@ -41,7 +41,9 @@ export function fixtures(plan,parked,obstacles,reserved,lote){
    for(const n of coords){
      const s=r.chain(n)
      if(opening(r,s,k)||lote&&r.cuts.some(c=>(!c.k||c.k===k)&&Math.abs(s-c.s)<c.width/2+.64))continue
-     place(r,n,k*(edge(r,s,k)+extra),kind,detail,reverse)
+     // En una acera estrecha la farola va pegada a la tapia, no al bordillo.
+     const fondo=outer(r,s,k),libre=fondo-edge(r,s,k)
+     place(r,n,k*(extra==='tapia'?fondo+Math.max(-.1,.78-libre):edge(r,s,k)+extra),kind,detail,reverse)
    }
  }
  const sign=(r,n,d,detail,reverse=false)=>place(r,n,d,'sign',detail,reverse)
@@ -150,7 +152,9 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
  light(southArm,-55.9,1,'avenue',[2.33,5.63])
  light(northArm,-83.7,-1,'avenue',[2.33,5.63])
  light(lower,-445.85,1,'torre',[])
- sign(lower,-446.92,-4.18,'closed',true)
+ // En la calle comparte poste con el STOP, en la esquina norte (nov 2024).
+ // En la sur cortaba el giro verde del carril bici.
+ sign(lower,-439.77,2.03,'closed',true)
  sign(lower,-439.25,2.03,'stop')
  sign(southArm,-53.97,5.58,'stop')
  sign(northArm,-86.05,-5.58,'stop',true)

@@ -1,0 +1,13 @@
+import {nacional,aquarama,tossalet,seixa,puente,poniente,caserio,borde,bordeSur,ramalBorde,parque,parqueOeste} from './secciones.js'
+
+export function configura(plan){
+ const r=id=>plan.runs.get(id)
+ const carril=(id,d)=>{r(id).lane=r(id).guide=()=>d}
+ carril(nacional,1.8);carril(aquarama,1.32)
+ for(const id of [seixa,puente,poniente])carril(id,1.2)
+ carril(tossalet,0);carril(caserio,1.1)
+ // Es un mismo camino estrecho: en su codo no caben dos coches de frente.
+ plan.singleLane=[[tossalet,seixa]]
+ for(const id of [parque,parqueOeste])carril(id,1.3)
+ for(const id of [tossalet,borde,bordeSur,ramalBorde])r(id).ground='#c9b99d'
+}

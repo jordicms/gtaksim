@@ -27,8 +27,10 @@ for(const [id,data] of Object.entries(siguientes)){
    assert.deepEqual([...b.runs.keys()].sort(),[...data.profiles.keys()].sort())
    for(const [x0,x1,z0,z1] of data.bounds)for(let x=x0;x<x1;x+=180)for(let z=z0;z<z1;z+=180){
      for(const d of [0,.001,179.999]){
-       assert.deepEqual(lots.filter(l=>l.inside(x+d,z+d)).map(l=>l===b),[true],at(x,z))
-       assert.equal(lotAt(v,x+d,z+d),b)
+       // Una franja más estrecha que una casilla se prueba dentro de ella.
+       const [u,w]=[Math.min(x+d,x1-.001),Math.min(z+d,z1-.001)]
+       assert.deepEqual(lots.filter(l=>l.inside(u,w)).map(l=>l===b),[true],at(x,z))
+       assert.equal(lotAt(v,u,w),b)
      }
    }
    for(const r of b.runs.values()){

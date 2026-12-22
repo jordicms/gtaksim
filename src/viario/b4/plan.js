@@ -1,7 +1,7 @@
-import {planLote} from '../lote.js'
+import {planLote,despeja} from '../lote.js'
 import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
-import {dist,move} from '../../geo.js'
+import {move} from '../../geo.js'
 import {cierre,verja} from './pasaje.js'
 import {perfiles,acceso,sustituidas,limites,enB4,aparcamiento,pasos,bocas,aceras,carriles,glorietas} from './secciones.js'
 
@@ -41,7 +41,26 @@ export const portones=[
  // B4.4. Gregal. La tapia da directamente a la fila de coches.
  frente(-304.4,90.69,-3.071,0,1.41,2), // gregal-14
  frente(-300.474,90.914,-3.071,0,1.46,2.755), // gregal-12
- frente(-296.59,91.14,-3.071,0,1.51,.8) // gregal-12-pie
+ frente(-296.59,91.14,-3.071,0,1.51,.8), // gregal-12-pie
+ // B4.7. Portones de Jaume I entre Farja y Boniche.
+ frente(-452.412,267.699,1.523,1.74,2.17,3.1), // jaume-134
+ frente(-452.2,272.8,1.523,1.77,2.17,3), // jaume-136
+ frente(-450.947,292.997,1.523,1.48,2.17,2.7), // jaume-140
+ frente(-450.424,302.601,1.523,1.42,2.17,3), // jaume-142
+ frente(-449.282,323.999,1.51,1.57,2.17,2.9), // jaume-146
+ frente(-448.469,339.001,1.509,1.67,2.17,2.8), // jaume-148
+ frente(-433.734,340.981,-1.633,2.13,2.01,3.4), // jaume-este
+ // B4.7 y B4.8. Hilera de Farja: una puerta de 1 m por vivienda, con la
+ // batería enfrente. Se deja libre el ancho de cada puerta.
+ frente(-418.655,221.822,3.096,3.08,4.5,1), // farja-esquina
+ frente(-380.572,220.21,3.096,2.95,4.5,1), // farja-centro
+ frente(-369.146,219.763,3.096,2.88,4.5,1), // farja-1
+ frente(-363.229,219.513,3.096,2.86,4.5,1), // farja-2
+ frente(-357.312,219.262,3.096,2.84,4.5,1), // farja-3
+ frente(-351.396,219.012,3.096,2.82,4.5,1), // farja-4
+ frente(-345.479,218.762,3.096,2.8,4.5,1), // farja-5
+ frente(-339.562,218.512,3.096,2.78,4.5,1), // farja-6
+ frente(-329.84,218.301,3.096,2.55,4.5,1) // farja-7
 ]
 
 // Colón se dibuja en ../../town.js. Sus cuatro bocas del 7 y el 9, entre
@@ -54,15 +73,6 @@ export const portones=[
 // persianas, y la ortofoto no recoge ningún coche.
 export const despejadas=[[-849.098,157.909],[-841.508,158.294],
  [-868.44,214.03],[-861.53,214.05],[-833.27,219.32],[-827.11,219.33],[-815.11,219.37]]
-function despeja(obstacles,parked){
- const centro=o=>[0,1].map(j=>o.p.reduce((v,q)=>v+q[j],0)/o.p.length)
- for(const p of despejadas){
-   const coche=parked.findIndex(v=>dist(v.p,p)<.01)
-   if(coche<0)continue
-   parked.splice(coche,1)
-   obstacles.splice(obstacles.findIndex(o=>o.parked&&dist(centro(o),p)<.01),1)
- }
-}
 
 // El lote B4 es un plan aparte con la misma forma que los anteriores.
 export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enB4,
@@ -74,6 +84,6 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
  },islands:[cierre],mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
- despeja(obstacles,parked)
+ despeja(despejadas,obstacles,parked)
  return planLote(loteB4,'b4',map,setbacks,obstacles,parked)
 }

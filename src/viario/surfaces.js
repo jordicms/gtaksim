@@ -31,7 +31,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
    const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
    const lane=shared?paving:concrete?gravel:asphalt
-   const color=rosy?'#d9b8ab':shared?'#bbbec2':concrete?'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
+   const color=rosy?'#d9b8ab':shared?'#bbbec2':concrete?r.ground??'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
    const tile=r.tiles?.color??(old?'#f4e3cd':rosy?'#e6cbbf':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
      high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6')
    const q=(s,d,y)=>ground(at(s,d),y)

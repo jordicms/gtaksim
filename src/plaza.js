@@ -58,7 +58,7 @@ export const plazaDoors={
  'habanero':['habanero',6.85,-0.269,6.994],
  'hanei-kibin':['mas',7.01,-3.629,7.282],
  'viceversa':['geminis',5.8,1.392,7.667],
- 'rogesmar-gran-av-jaume-i-17':['rogesmar',6.21,-0.552,12.595],
+ 'rogesmar-gran-av-jaume-i-17':['rogesmar',6.21,-0.552,1.15],
  'vicente-bayo':['bayo',5.8,-1.155,3.535],
  'pizzeria-l-etrusquino':['etrusquino',12.404,0.17,7.19],
  'mares-benicassim':['mares',8,0.815,11.9],
@@ -198,16 +198,17 @@ export function plazaPlan(map,obstacles,surf,height){
    }
  }
  {
+   // La valla y el seto van a los lados del local, en la línea de fachada.
+   // La acera y la avenida las dibuja el viario.
    const {area,element,hedge}=focus('rogesmar')
-   area(-1.67,4.483,23.5,11.842)
-   for(const [x,w] of [[-6.123,6.55],[5.872,6.38]]){
-     element('latticeWall',x,5.258,w,.253,.853)
-     hedge(x,4.789,w-.432,.639,.847)
+   area(-1.67,-.05,23.5,.9)
+   for(const [x,w] of [[-6.45,5.9],[6.2,5.6]]){
+     element('latticeWall',x,.2,w,.253,.853)
+     hedge(x,-.3,w-.432,.639,.847)
    }
-   element('gate',4.938,2.535,.147,4.817,1.529)
-   element('pier',-2.788,5.339,.317,.312,1.254)
-   element('pier',2.674,5.339,.317,.312,1.254)
-   element('pine',-5.198,2.921,.55,.55,8.733)
+   element('gate',10.75,.2,2.9,.147,1.529)
+   for(const x of [-3.62,3.54])element('pier',x,.2,.317,.312,1.254)
+   element('pine',-5.198,-2.7,.55,.55,8.733)
  }
  {
    const {area,element}=focus('bayo')

@@ -1,4 +1,4 @@
-import {planLote} from '../lote.js'
+import {planLote,despeja} from '../lote.js'
 import {marcasLote,carrilSobreAcera} from '../marcas.js'
 import {perfiles,acceso,sustituidas,limites,enB2,aparcamiento,pasos,bocas,aceras} from './secciones.js'
 
@@ -15,4 +15,11 @@ export const loteB2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
  // Dolors pasa de una franja de casillas a la otra dentro del lote.
  merge:true}
 
-export const planB2=(map,setbacks,obstacles,parked)=>planLote(loteB2,'b2',map,setbacks,obstacles,parked)
+// Quatre Camins 24 (town.js). La fila es real, pero en noviembre de 2024 se
+// corta ante las persianas de los garajes, con el bordillo amarillo.
+export const despejadas=[[-1106.61,-47.06],[-1100.95,-44.7],[-1095.55,-42.45]]
+
+export const planB2=(map,setbacks,obstacles,parked)=>{
+ despeja(despejadas,obstacles,parked)
+ return planLote(loteB2,'b2',map,setbacks,obstacles,parked)
+}
