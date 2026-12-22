@@ -1,5 +1,5 @@
-// node scripts/parcelas-b2/umbrales.mjs [-7,-2|-7,-1] [--resumen]
-// Thresholds drawn by src/parcelasB2, with their pavement level, the
+// node scripts/parcelas-b2/umbrales.mjs [casilla] [--resumen]
+// Thresholds drawn by src/parcelasB2 and src/parcelasB1, with their pavement level, the
 // parked vehicles in front and a walk from the street to each door and shop.
 // It only reads the survey. Metres, X and Z in the game's frame.
 import data from '../../data/benicassim.json' with {type:'json'}
@@ -13,17 +13,20 @@ import {axes} from '../../src/parcelasA/relieve.js'
 import {lotPlan} from '../../src/parcelasA/parcelas.js'
 import {alzadosB2} from '../../src/parcelasB2/alzados.js'
 import {limitesB2} from '../../src/parcelasB2/cierres.js'
+import {alzadosB1} from '../../src/parcelasB1/alzados.js'
+import {limitesB1} from '../../src/parcelasB1/cierres.js'
 
 const [cell='-7,-2']=process.argv.slice(2).filter(a=>!a.startsWith('--'))
 const street=survey(data),map={...data,street},s=simulation(map),{height}=street
-const x0=-1260,z0=cell==='-7,-2'?-360:-180
-// The plots that cross into B1 or -7,0 are finished here: the sheet lists
-// all of them under the square that signs them.
+const [x0,z0]=cell.split(',').map(n=>n*180)
 const inside=([x,z],m=0)=>x>=x0-m&&x<x0+180+m&&z>=z0-m&&z<z0+180+m
-const mine=source=>source.slice(0,2)===(cell==='-7,-2'?'72':'71')
+// The first two squares sign their plots whole, even across the edge.
+// The others list whatever threshold falls inside.
+const firma={'-7,-2':'72','-7,-1':'71'}[cell]
+const mine=e=>firma?e.source.slice(0,2)===firma:e.source[0]==='F'&&inside(e.flat(0))
 const out=[]
 const {buildings,fronts}=cityBlocks(map),blocks=new Map()
-for(const [id,i,,source]of alzadosB2){
+for(const [id,i,,source]of [...alzadosB2,...alzadosB1]){
  if(!blocks.has(id))blocks.set(id,recipe([buildings[id]],0,0,height,()=>40,fronts).group[0])
  const b=blocks.get(id),f=b.elevations?.[i]
  if(b.overhang||!f?.ground||f.continuation)continue
@@ -36,7 +39,7 @@ for(const [id,i,,source]of alzadosB2){
      step:(f.floors?.[j]??a.bottom)+sill,depth:f.recesses?.find(r=>r[0]===j)?.[1]??0})
  }
 }
-const own=new Set(limitesB2.map(r=>r.id))
+const own=new Set([...limitesB2,...limitesB1].map(r=>r.id))
 for(const r of lotPlan(data).rows)if(own.has(r.id))for(const e of r.entries??[])
  out.push({row:r.id,face:'',source:r.source,kind:e.w>1.96?'portón':'portillo',w:e.w,head:'',
    flat:(v,d=0)=>r.point(e.u+v,-d),step:height(...r.point(e.u)),depth:e.recess??0})
@@ -102,7 +105,7 @@ const near=p=>{
  return best
 }
 const fix=v=>typeof v==='number'?+v.toFixed(3):v??''
-const rows=out.filter(e=>mine(e.source)).map(e=>{
+const rows=out.filter(mine).map(e=>{
  const c=e.flat(0),l=e.flat(-e.w/2),r=e.flat(e.w/2),p=front(e),way=near(c),[free,cars]=gap(e,Math.min(7.2,way.d))
  return {e,c,free,cars,line:['"'+cell+'"',e.row,e.face,e.kind,e.source,...c,height(...c),e.w,e.head,e.step,e.depth,
    ...l,height(...l),...r,height(...r),way.id,cars.length,free,p?walk(p,onRoad)??'cerrado':'cerrado']}

@@ -68,7 +68,7 @@ export function catalogo(plantas){
      const whole=[ring.length,...ring.flatMap(([x,z],j)=>[j,x,z])]
      Object.assign(rows[0][4],{whole,domestic:true,rest:{...rest,domestic:true},align,storeys})
      if(kind[0]==='v')for(const r of rows)if(r[1]===0)r[4].cantilever=[paso,Number(kind.slice(1))]
-     if(kind[0]==='v'&&rows[0][1]!==0)rows.push([id,0,[ring[0],ring[1],levels].join('/'),'F'+cp,{...rest,cantilever:[paso,Number(kind.slice(1))]}])
+     if(kind[0]==='v'&&rows[0][1]!==0)rows.push([id,0,[ring[0],ring[1],levels].join('/'),'F'+cp,{...rest,domestic:true,cantilever:[paso,Number(kind.slice(1))]}])
      for(const r of rows)r[4].ground??=[]
      return rows
    })
