@@ -6,6 +6,7 @@ import {inlandPlan} from '../src/survey.js'
 import {storefrontView} from '../src/shopPaths.js'
 import {porchPlots,porchCatalog,porchGate,rampGate} from '../src/porchRows.js'
 import {patioRows} from '../src/patioRows.js'
+import {frenteDSur} from '../src/parcelasD/sur/ferrandis.js'
 import parcels from '../data/plots.json' with {type:'json'}
 
 const cell=x=>Math.floor(x/32)
@@ -128,7 +129,7 @@ function select(plans,g){
    const p=g.urban.at(...center).find(q=>collides(q.p,...center,0))
    if(!p)continue
    const q=facing(i,b,p,center,g)
-   if(q)result.push({...q,extra:!indices.has(i)})
+   if(q&&!frenteDSur(q.point(q.c)))result.push({...q,extra:!indices.has(i)})
  }
  // A stepped or mirrored extension can spoil the match by floor plan.
  // Only recover it when a measured peer ends beside it on the same road.
