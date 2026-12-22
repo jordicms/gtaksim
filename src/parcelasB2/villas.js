@@ -9,7 +9,7 @@ const roof='#c98a5e',grana='#8f2f33',ivory='#f4f0e6'
 const side=(tone,extra={})=>({...blank(tone),...extra})
 
 // CP 5652 · Montevideo 2.
-const rosa='#c98a86',one=[1,3.187],baja=[-1253.3,-257.7]
+const rosa='#d5a9a2',one=[1,3.187],baja=[-1253.3,-257.7]
 const reja=(t,w=1.313)=>grill(t,w,chalk,.913,2.187)
 const montevideo=[
  [20122,2,'-1256.7,-247.4/-1264.8,-250/1','72j',house([8,0,-1246.7,-255.6,4,-1260.7,-262.4],rosa,one,baja,{trim:ivory,ground:[reja(.293),reja(.713)],hip:fourPitch([12.813,0,0,8.51],1.587,roof)})],
@@ -20,7 +20,7 @@ const montevideo=[
 
 // CP 5641 · Uruguay 11. A glazed porch over the garden, its yellow awning,
 // and the orange annex with a chimney of its own.
-const naranja='#d07a45',teja2=[2,5.913],patio=[-1249.7,-270]
+const naranja='#d9a27c',teja2=[2,5.913],patio=[-1249.7,-270]
 const uruguay11=[
  [20090,0,'-1244.8,-269.6/-1249.7,-270/2','72k',house([4,0,-1244.8,-269.6,2,-1249.3,-276.5],rosa,teja2,patio,{trim:ivory,ground:[],upper:[pane(.5,4.213,'galeria',.613,2.387,'#e9e8e2')],
    rails:[rail(.5,4.813,.913,chalk)],shades:[[.5,4.413,1.013,'#dcc169',1,1]],ridge:twoPitch([6.513,.013,.013],1.013,roof,.413),flues:[[.313,3.613,1.913,.613,'#b8653d','#c98a5e']]})],

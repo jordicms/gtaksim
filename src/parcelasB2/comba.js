@@ -38,7 +38,7 @@ const vuelo10={trim:salmon,plain:true,ground:[pane(.493,2.787,'galeria',.987,2.3
  patches:[[.5,3.987,.012,.287,salmon],[.5,3.987,2.713,.213,salmon]],teja:true,cap:['remate',0,.413,'#f1f0ec']}
 
 // CP 5647 · no. 12. Balconies to the west, a box to the east.
-const tostado='#c9966a',claro='#e3cba4'
+const tostado='#d0aa8a',claro='#e3cba4'
 const bajo12={trim:claro,plain:true,groundOnly:true,dado:['#8c4631',.513],patches:[[.5,6.087,-.05,3.087,'#e8dfbd']],
  ground:[mouth(.223,2.087,'#3f3f41',2.487,'chapaVertical'),pane(.571,1.113,'persiana',.987,2.187,'#7a5142'),door(.867,1.187,'#7b4e30','liston',2.387)]}
 const caja12={trim:claro,plain:true,ground:[pane(.5,2.413,'galeria',.913,2.387,'#6a4b3a')],upper:[pane(.5,2.413,'galeria',.913,2.387,'#6a4b3a')],
@@ -58,11 +58,11 @@ const balcon14={trim:cal,plain:true,loggias:[{from:0,t:.5,w:2.587,d:.893,wall:.7
  relative:true,slots:[[.363,1.287,.063,2.187,'galeria','#8a6a52'],[.827,.687,.913,1.213,'media','#e9e6de']]}],patches:bandas(2.83),cap:['ático',0,.413,cal]}
 
 // CP 5649 · no. 16. Rounded terraces at both ends and paired windows.
-const arena='#c3a873',verde='#6f7f6c',porton='#1f4a3c'
+const arena='#cbb894',verde='#6f7f6c',porton='#1f4a3c'
 const bajo16={trim:verde,plain:true,dado:['#c9b7a0',.887,'laja'],groundOnly:true,
  ground:[mouth(.187,1.887,porton,2.413,'chapaVertical'),door(.593,.987,'#2c4a3c','portal',2.413),pane(.787,.613,'liston',.413,1.313,porton)]}
 const faja=(L,n)=>Array.from({length:n},(_,k)=>[.5,L-.013,k*3.087+.012,.213,verde])
-const corredor=(w,n=0)=>({from:n,t:.5,w,d:.547,wall:.247,guard:.787,kind:'balaustre',rail:'#f2efe4',lining:arena,inside:'#a98f63',soffit:.287,
+const corredor=(w,n=0)=>({from:n,t:.5,w,d:.547,wall:.247,guard:.787,kind:'balaustre',rail:'#f2efe4',lining:arena,inside:'#b8a482',soffit:.287,
  relative:true,slots:[[.413,1.213,.063,2.187,'cerrada','#e7e3d7'],[.847,.513,.913,1.187,'media','#e9e6de']]})
 const par=[[.147,.947],[.313,.947],[.687,.947],[.853,.947]].map(([t,w])=>pane(t,w,'persiana',.587,2.187,chalk))
 const centro16={trim:verde,plain:true,ground:par,upper:par,patches:faja(7.15,2),rails:[],
@@ -72,13 +72,13 @@ const este16={trim:verde,plain:true,ground:[mouth(.553,2.587,porton,2.713,'chapa
  loggias:[corredor(2.987,1)],patches:[1,2].map(k=>[.5,3.507,k*3.087+.012,.213,verde]),shades:[[.5,2.787,.613,'#d9d6c4',2,2,8]],teja:true}
 
 // CP 5650 · no. 20, six storeys and the dark sheet on the party wall.
-const melocoton='#e4bd90',losa='#f3efe4',chapa='#7b7d80',baranda20='#2f5a4a'
+const melocoton='#e6cbae',losa='#f3efe4',chapa='#7b7d80',baranda20='#2f5a4a'
 const bajo20={trim:losa,plain:true,dado:['#a39b91',.813,'sillar'],groundOnly:true}
 const shut=(t,b=.887,m='persiana')=>pane(t,1.187,m,b,2.213,chalk)
 const cintas=(L,n)=>Array.from({length:n},(_,k)=>[.5,L-.013,k*3.053+.012,.247,losa])
 const ventanas20={trim:losa,plain:true,ground:[shut(.327),shut(.873)],upper:[shut(.327),shut(.873)],patches:cintas(4.03,4)}
 const balcon20={trim:losa,plain:true,patches:cintas(3.82,4),
- loggias:[{from:0,t:.687,w:2.113,d:.953,wall:.247,guard:.887,kind:'barras',rail:baranda20,lining:melocoton,inside:'#cda679',soffit:.213,
+ loggias:[{from:0,t:.687,w:2.113,d:.953,wall:.247,guard:.887,kind:'barras',rail:baranda20,lining:melocoton,inside:'#d6b998',soffit:.213,
   relative:true,slots:[[.5,1.413,.063,2.187,'cerrada','#dcd8cc']]}]}
 const esquina20={trim:losa,plain:true,rows:[...[1,2,3,4].map(()=>[pane(.5,1.187,'galeria',.063,2.187,chalk)])],
  rails:[rail(.5,1.813,1.187,baranda20)],slab:losa}

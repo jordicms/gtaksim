@@ -36,8 +36,8 @@ const puntos=[
  ['71-olivers-solar',-1150,-27,82,5],['71-olivers-27',-1153,-15,88,14],['71-olivers-29',-1158,-4,102,13],
  ['71-olivers-29s',-1160,17,70,12],
  ['71-dolors-90',-1076,-9,-86,8],['71-dolors-94',-1076,1,-80,8],
- ['71-muntaner-taller',-1236,-95.6,146,4],['71-tarrega-taller',-1218,-28,-28,4],
- ['71-tarrega-hilera',-1282,-40,-42,6],['71-muntaner-hilera',-1256,-101,-142,6],['71-hilera-puerta',-1246,-97,-150,4]
+ ['71-muntaner-taller',-1237,-93.2,118,4],['71-tarrega-taller',-1218,-28,-28,4],
+ ['71-tarrega-hilera',-1284,-44.4,-60,6],['71-muntaner-hilera',-1262,-99.4,-102,6],['71-hilera-puerta',-1246,-97,-150,4]
 ]
 const file=fileURLToPath(new URL('../../docs/fidelidad/parcelas/b2/camaras.json',import.meta.url))
 const saved=existsSync(file)?JSON.parse(read(file,'utf8')):[]

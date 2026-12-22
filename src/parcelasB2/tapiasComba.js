@@ -4,7 +4,7 @@ import {leaf,post} from '../parcelasB4/huecos.js'
 // -7,-2. Chords run left to right as seen from the street. The open plot
 // beside Ausiàs March, the pine slope and the park have no fence in the
 // dated views, so none is drawn there.
-const cal='#f2efe8',grana='#8f2f33',rosa='#c98a86',piedra='#cbb591',bloque='#c2bcae',seto='#5b7a4a'
+const cal='#f2efe8',grana='#8f2f33',rosa='#d5a9a2',piedra='#cbb591',bloque='#c2bcae',seto='#5b7a4a'
 
 // CP 5652 · la Comba and Montevideo. Stone footing, white railing and the
 // little tiled porch over the gate, close to the east end.

@@ -3,11 +3,16 @@ import {villas} from './villas.js'
 import {municipal} from './municipal.js'
 import {salzNorte} from './salzNorte.js'
 import {abril} from './abril.js'
+import {terracota} from './terracota.js'
+import {oliveresSur} from './oliveresSur.js'
+import {dolors} from './dolors.js'
+import {hilera} from './hilera.js'
 
 // B2 · casillas -7,-2 y -7,-1.
 // Mismas filas que alzadosB4: [BU, cara, posición, fuente, tratamiento].
 export const alzadosB2=[
- ...comba,...villas,...municipal,...salzNorte,...abril
+ ...comba,...villas,...municipal,...salzNorte,...abril,
+ ...terracota,...oliveresSur,...dolors,...hilera
 ].map(([id,i,key,source,spec])=>{
  // A continuation is already closed by the adjoining BU: no foundation.
  const f={lightJoinery:true,...spec}
