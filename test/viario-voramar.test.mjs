@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {paseoMedido} from '../src/parcelasB5/norte/tapiasPaseo.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,yaw,segment} from '../src/geo.js'
@@ -408,23 +409,16 @@ test('Artola · las cinco tapias sustituyen exactamente los dos grupos de jardí
  assert.equal(garden.length,355)
  const replaced=t=>t.kind!=='sea'&&t.p[1]>=-195.9&&t.p[1]<=-100.1
  assert.deepEqual(extremos(garden.filter(replaced)),tramosJardin([[-195.45,16],[-129.9,6]]))
- const retained=base.filter(t=>!replaced(t))
- const seam=retained.findIndex(t=>t.kind!=='sea'&&Math.abs(t.p[1]+197.175)<1e-5)
- assert.ok(seam>=0)
- // Salvo la junta de Tamarindos, se conserva cada muro, incluido el pretil.
- assert.deepEqual(villas.slice(0,seam),retained.slice(0,seam))
- assert.deepEqual(villas.slice(seam+1),retained.slice(seam+1))
- const joint=villas[seam]
- assert.equal(joint.kind,retained[seam].kind)
- assert.equal(joint.w,retained[seam].w)
- const begin=map.street.villas.at(-198.9,-5.27)
- const end=[-37,-195.9]
- const offset=[Math.sin(joint.p[2])*joint.l/2,Math.cos(joint.p[2])*joint.l/2]
- for(const [k,p] of [[-1,begin],[1,end]]){
-   assert.ok(dist(p,offset.map((d,i)=>joint.p[i]+k*d))<1e-6,'Junta abierta en '+p)
- }
- for(let d=0;d<=dist(begin,end);d+=.05){
-   const [x,z]=move(begin,yaw(begin,end),d)
+ // B5 mide el tramo contiguo de Bernat Artola, de La Corte 23 a Ordesa.
+ const b5=paseoMedido(map)
+ const retained=base.filter(t=>!replaced(t)&&!(t.kind!=='sea'&&b5(t.p[1])))
+ // Se conserva cada muro restante, incluido el pretil.
+ assert.deepEqual(villas,retained)
+ // La tapia de Ordesa arranca en la esquina de Tamarindos, sin hueco.
+ const ordesa=lotPlan(map).rows.find(t=>t.id==='artola-ordesa')
+ assert.deepEqual(ordesa.a,[-37,-195.9])
+ for(let u=.05;u<2.4;u+=.05){
+   const [x,z]=ordesa.point(u,ordesa.wall[1]/2)
    assert.ok(game.blocked(x,z,.01),'Hueco en la unión con Tamarindos')
  }
 
