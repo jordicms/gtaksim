@@ -1862,6 +1862,8 @@ Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml`
 
 Para generar el juego ejecuta `npm ci` una vez en la raíz del repositorio y después `npm run check`. El comando compila el juego y ejecuta las pruebas. Usa `npm start` para probar la carga progresiva por HTTP. Consulta [la hoja de ruta](ROADMAP.md) para retomar el trabajo.
 
+En el día a día basta `npm run rapida`: compila, pasa las pruebas básicas y las de lo tocado, y arranca el juego en un navegador. Antes de publicar se pasa `npm run check` completo. Las normas de trabajo están en [AGENTS.md](AGENTS.md).
+
 Tras cambiar las calles, las huellas o los puntos de observación, ejecuta `npm run comercios` y vuelve a compilar. El comando `npm run map` incluye ese paso. Con el servidor local de `npm start` activo, ejecuta `npm run callejero` en otra terminal para recorrer las 69 calles con teclado en la web y con táctil emulado en el HTML sin conexión. `npm run interior` prueba los recorridos de Centro, Montaña y Luz. Ambos admiten `BRISA_URL` para indicar otra web y `BRISA_CAPTURAS` para guardar imágenes.
 
 Abre **Brisa.html** en un navegador de escritorio con WebGL 2. El HTML incluye los cuatro coches, las salas, las calles, el relieve, las texturas, los personajes y los modelos. Funciona sin servidor. Los controles táctiles están disponibles si lo sirves por HTTP en un teléfono. Para equipos sin WebGL 2 hay una vista cenital.

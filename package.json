@@ -8,6 +8,7 @@
     "build": "node scripts/monuments.mjs && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "node --test",
+    "rapida": "node scripts/rapida.mjs",
     "check": "npm run build && npm test",
     "measure": "node scripts/medir.mjs",
     "graphics": "npm run build && node scripts/graphics/build.mjs",
