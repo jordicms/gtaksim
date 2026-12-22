@@ -3,13 +3,14 @@ import {finca,marquesina,cuerpos,lotes,lienzos,F,E} from './taller.js'
 // de Boniche con Ferrandis Salvador.
 
 // En estas torres el plano separa cada pila de terrazas como un cuerpo
-// pequeño. Sus frentes van abiertos de lado a lado.
+// pequeño. Sus frentes van abiertos de lado a lado y sustituyen al panel de
+// terrazas deducido de balconadas.json.
 const pilas=(cp,test)=>lotes.get(cp).filter(v=>v.levels>5&&test(v))
 const terrazas=(cp,test,spec)=>{
  const caras={},vol={}
  for(const v of pilas(cp,test)){
    vol[v.bu]={azotea:spec.azotea??spec.tone,liso:true,...spec}
-   for(const r of lienzos(v))if(r.c!=='m'&&r.length>1.2)caras[v.bu+'/'+r.edges[0]]={a:'T'+(r.length-.3).toFixed(1),b:'T'+(r.length-.3).toFixed(1),tone:spec.tone}
+   for(const r of lienzos(v))if(r.c!=='m'&&r.length>1.2)caras[v.bu+'/'+r.edges[0]]={a:'T'+(r.length-.3).toFixed(1),b:'T'+(r.length-.3).toFixed(1),tone:spec.tone,extra:{ownTerraces:true}}
  }
  return {vol,caras}
 }

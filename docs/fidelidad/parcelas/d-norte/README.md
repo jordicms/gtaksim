@@ -14,7 +14,7 @@ Catorce casillas al sur de B4 y B5: X de −9 a 0, Z 2 y 3.
 | −2,2 | [Torres de Boniche y el conjunto rojizo](d22.md) | [El conjunto rojizo desde el paseo](comparar.html#22-ladrillo) | 8 |
 | −3,2 | [Jaume I, Boniche y Gladiol](d32.md) | [Torres crema de Jaume I](comparar.html#32-jaume-torres) | 8 |
 | −4,2 | [Riu Anna, Nou d’Octubre y Romerets](d42.md) | [Riu Anna, casa rojiza](comparar.html#42-riu-anna) | 8 |
-| −5,2 | [Martos, Ferrocarril y Guillén](d52.md) | [Esquina de Carles Salvador y Farja](comparar.html#52-carbo) | 7 |
+| −5,2 | [Martos, Ferrocarril y Guillén](d52.md) | [La esquina de La Masia](comparar.html#52-carbo) | 6 |
 | −6,3 | La parte sur del institut, con su malla, y un taller con vivienda (CP 43) estimado con la ortofoto. | [El institut por el sur](comparar.html#63-institut-sud) | 1 |
 | −7,3 | Sin edificios: campo. No se añade nada. | [Campo](comparar.html#73-vista) | vista |
 | −8,3 | Una sola caseta. | [La caseta](comparar.html#83-caseta) | 1 |
@@ -26,7 +26,7 @@ Catorce casillas al sur de B4 y B5: X de −9 a 0, Z 2 y 3.
 - **Fachadas.** `src/parcelasD/norte/` tiene un archivo por calle o grupo. Se describen con el mismo sistema que C casco. `plano.js` y `vuelos.js` salen de `scripts/parcelas-d-norte/plano.mjs`.
 - **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-d-norte/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son 39 fincas y 105 puertas. Si la acera del juego entra en la parcela, el cierre se retira detrás de ella.
 - **Límites.** Lo que ya midió B4 junto a Z = 360 no se rehace. Las fincas que pasan de Z = 540 y tienen aquí la mayor parte se hacen enteras.
-- **Hecho a mano antes.** Se conservan los frentes de Gual, el convent, las naves con rótulo, Marabrasa, el acristalado de las torres de Jaume I, los patios de Cremaller y las tapias de Ferrandis Salvador.
+- **Hecho a mano antes.** Se conservan los frentes de Gual, el convent, las naves con rótulo, Marabrasa, el acristalado de las torres de Jaume I, los miradores de La Masia, las casas de Cremaller y las tapias de Ferrandis Salvador.
 
 ## Cómo mirar las parejas
 
