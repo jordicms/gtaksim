@@ -72,6 +72,14 @@ function retiro(a,b){
  }
  return Math.max(lane,Math.min(2.4,need))
 }
+// A plot can ask for a deeper setback on one street, where the verge is used.
+function mete(cp,a,b){
+ const ask=Object.entries(vallas.get(cp).mete??{})
+ if(!ask.length)return 0
+ const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],way=r=>Math.min(...r.p.slice(1).map((q,i)=>segment(m,r.p[i],q)))
+ const name=data.roads.filter(r=>r.name&&!r.walk&&r.p?.length>1).reduce((t,r)=>{const d=way(r);return d<t[0]?[d,r.name]:t},[16,''])[1]
+ return Math.max(0,...ask.filter(([k])=>name.includes(k)).map(([,d])=>d))
+}
 const near=(p,[l,r,t,b],m)=>{const [a,c,d,e]=box(p);return c>l-m&&a<r+m&&e>t-m&&d<b+m}
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
 const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
@@ -122,7 +130,7 @@ for(const cp of estado?[]:fincas){
  const strips=(runs,retira)=>{
   const lines=[]
  for(const run of runs){
-    const p=plain(run),off=p.slice(1).map((q,i)=>retira&&dist(q,p[i])>2.5?+retiro(q,p[i]).toFixed(2):0)
+    const p=plain(run),off=p.slice(1).map((q,i)=>retira&&dist(q,p[i])>2.5?+Math.max(retiro(q,p[i]),mete(cp,q,p[i])).toFixed(2):0)
     off.forEach((v,i)=>{if(dist(p[i],p[i+1])<=2.5)off[i]=Math.max(off[i-1]??0,off[i+1]??0)})
     off.forEach((v,i)=>{if(v>.25)console.log('retranqueo',cp,v,p[i].join(),p[i+1].join())})
     moved=Math.max(moved,...off)
@@ -204,19 +212,29 @@ ${cuts.map(c=>' '+JSON.stringify(c)).join(',\n')}
 // The gates are tried on the town without the new walls but also without the
 // generic ones, so that only trees, lamps and houses rule a place out.
 // A garden deduced from the same plot gives way to its measured front.
-// Two gardens on one front split it where they meet, each half with its gate.
+// Several gardens on one front split it between them, each part with its gate.
 const yards=new Map(estado?.yards),halves=new Map(estado?.halves)
 if(!estado){
-for(const [,series]of families.yards??[])for(const [k,t]of series.entries()){
- const n=series[k+1],own=rows.find(r=>r[0]===t[2])?.[1]
- if(!n||n[2]!==t[2]||!own)continue
- const ends=[[t[4],t[5]],[t[6],t[7]]].map(p=>p.map(v=>v/100)),next=[[n[4],n[5]],[n[6],n[7]]].map(p=>p.map(v=>v/100))
- const m=ends.sort((p,q)=>Math.min(...next.map(v=>dist(v,p)))-Math.min(...next.map(v=>dist(v,q))))[0]
- const j=own.map(([a,b],j)=>[segment(m,a,b),j]).sort((p,q)=>p[0]-q[0])[0][1],[a,b]=own[j],l=dist(a,b)
- const u=((m[0]-a[0])*(b[0]-a[0])+(m[1]-a[1])*(b[1]-a[1]))/l,cut=[0,1].map(k=>+(a[k]+(b[k]-a[k])*u/l).toFixed(2))
- if(u<2||u>l-2)continue
- own.splice(j,1,[a,cut],[cut,b])
- halves.set(t[2],[j,j+1])
+const gardens=Map.groupBy((families.yards??[]).flatMap(([,series])=>series),t=>t[2])
+for(const [cp,own]of rows){
+ const fronts=new Map()
+ for(const t of gardens.get(cp)??[]){
+   const m=[(t[4]+t[6])/200,(t[5]+t[7])/200]
+   const [d,j]=own.map(([a,b],j)=>[segment(m,a,b),j]).sort((p,q)=>p[0]-q[0])[0]??[99]
+   if(d>4)continue
+   const [a,b]=own[j],u=((m[0]-a[0])*(b[0]-a[0])+(m[1]-a[1])*(b[1]-a[1]))/dist(a,b)
+   ;(fronts.get(j)??fronts.set(j,[]).get(j)).push(u)
+ }
+ const parts=[]
+ for(const [j,us]of [...fronts].sort((p,q)=>q[0]-p[0])){
+   if(us.length<2)continue
+   us.sort((p,q)=>p-q)
+   const [a,b]=own[j],l=dist(a,b),at=u=>[0,1].map(k=>+(a[k]+(b[k]-a[k])*u/l).toFixed(2))
+   const cuts=us.slice(1).map((u,k)=>(u+us[k])/2),ends=[0,...cuts,l],split=cuts.map((_,k)=>[at(ends[k]),at(ends[k+1])])
+   split.push([at(ends.at(-2)),b]);split[0][0]=a
+   own.splice(j,1,...split);parts.push(...split)
+ }
+ if(parts.length)halves.set(cp,parts.map(p=>own.indexOf(p)))
 }
 for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]of series)if(vallas.has(parcel)){
  const m=[(x1+x2)/200,(z1+z2)/200],lines=rows.find(r=>r[0]===parcel)?.[1]??[]

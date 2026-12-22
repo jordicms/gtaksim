@@ -4,7 +4,7 @@
 
 No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento. Los cierres se han medido con las calles de E de `b6daf0ac`.
 
-- **Portones con un coche aparcado delante.** Son 4 de 63. Se repite con `node scripts/parcelas-e-centro/umbrales.mjs centro`.
+- **Portones con un coche aparcado delante.** Son 4 de 58. Se repite con `node scripts/parcelas-e-centro/umbrales.mjs centro`.
 
 | Casilla | Finca y calle | X / Z del portón | Paso libre | Coche en |
 |---|---|---:|---:|---|
@@ -28,3 +28,4 @@ No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento. Los cierres s
 - **Les Barraques (−390 / 1625).** La calzada cruza la CP 4677. Esa finca no lleva cierre.
 - **Final de Sant Roc (−298 / 1700).** La calle acaba en la puerta de la CP 4685. Su verja no se pone porque cerraría el giro.
 - **Calzadas de servicio que entran en una finca:** CP 4678 (−381 / 1602) y CP 4659 (−552 / 1510). El cierre deja ahí un paso abierto.
+- **Sant Roc, acera del club.** La malla de la CP 4684 va 3,5 m dentro de su linde. En ese margen paran cinco vistas a pie que miran a las casas de enfrente.

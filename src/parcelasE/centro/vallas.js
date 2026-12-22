@@ -7,7 +7,7 @@
 // Sin entrada aquí: 4793 (mirador municipal), 4676 y 4679 (los hoteles y el
 // restaurante ya tienen su jardín y su llegada), 4651 (aparcamiento abierto del
 // Consum), 4821 (frente del estudio, ya hecho), 4677 (su parcela pisa la calzada
-// de Les Barraques), 4685 (su verja es el final de Sant Roc y cerraría el giro)
+// de Les Barraques), 4687 a 4691 (muros y pérgolas de src/rocGardens.js), 4685 (su verja es el final de Sant Roc y cerraría el giro)
 // y los solares y campos sin valla.
 const cal='#f3f1ea',crema='#e9dcc2',arena='#dccbab',gris='#c6c5c0',negro='#34383a',grafito='#666c70',pardo='#4d3a30',tapa='#e9e6dd',verde='#94ad7c',cipres='#7f9c62'
 const piedra='#e2d1ad',roca='#fff1d8',rojiza='#c99a82',teja='#b9704e'
@@ -59,8 +59,8 @@ pon(4841,'F','Azahar',{muro:[.613,.313,roca,'mamposteria'],pilar:[.213,1.713,cal
 pon(4842,'F','Azahar',{muro:[.713,.213,cal],seto:seto(1.813,.713,cipres),jamba:[.613,1.913,teja,'#b9704e'],hoja:['#565b60','liston',1.813]},'G@.6 p',{lados:{Barraques:{muro:[.713,.213,cal],seto:seto(1.813,.713,cipres),hoja:['#565b60','liston',1.813]}}})
 pon(4825,'F','Jaume',{muro:[.413,.213,cal],reja:[1.413,'barras',negro,2.413],jamba:[.387,1.913,cal],hoja:[negro,'barras',1.813]},'G p')
 pon(4660,'F','Barraques',{muro:[1.113,.213,'#ecd3c6'],reja:[.813,'lamasBlancas',cal,2.413],jamba:[.513,2.213,'#ecd3c6','#a98672'],hoja:[cal,'lisa',1.813]},'p@.75 C@.88')
-// Serviverd: murete de piedra con el paso del lavadero y del vivero abierto.
-pon(4661,'F','Barraques',{muro:[.613,.313,roca,'mamposteria'],hoja:['#8d9390','barras',1.613]},'',{abierto:[[0,.08,.34],[0,.78,1]],lados:{Jaume:{muro:[.387,.313,roca,'mamposteria'],hoja:[negro,'barras',1.613]}}})
+// Serviverd: murete de piedra con el paso del lavadero, del vivero y de la tienda abierto.
+pon(4661,'F','Barraques',{muro:[.613,.313,roca,'mamposteria'],hoja:['#8d9390','barras',1.613]},'',{abierto:[[0,.08,.34],[0,.78,1],[7,.4,1]],lados:{Jaume:{muro:[.387,.313,roca,'mamposteria'],hoja:[negro,'barras',1.613]}}})
 
 // URBANIZACIONES DE JORDI DE SANT JORDI Y XARQ AL-ANDALUS.
 pon(4657,'F','Barraques',{muro:[.913,.213,cal,undefined,'#b07350'],reja:[.713,'barras',negro,1.813],pilar:[.313,1.713,'#b07350',undefined,undefined,3.9],jamba:[.513,2.213,cal,'#a98672'],hoja:[negro,'puntas',1.713]},'C@.45 p',{lados:{Gimeno:{muro:[.913,.213,cal,undefined,'#b07350'],reja:[.713,'barras',negro,1.813],pilar:[.313,1.713,'#b07350',undefined,undefined,3.9],hoja:[negro,'puntas',1.713]}}})
@@ -71,17 +71,13 @@ pon(4831,'F','Barraques',{muro:[.913,.213,'#ecdca6'],reja:[.913,'lamasBlancas',c
 pon(4400,'F','Severo',{muro:[.187,.187,gris],reja:[1.813,'simple','#a9b0ac',3.013],jamba:[.187,1.987,'#a9b0ac'],hoja:['#a9b0ac','simple',1.813]},'C')
 
 // LA PUNTA, acera de tierra.
-pon(4680,'F','Ferrandis',{muro:[.713,.213,cal],reja:[.713,'barras','#b9bdbc',1.813],jamba:[.413,1.613,cal],hoja:['#b9bdbc','barras',1.513]},'',{abierto:[[2,.2,1]],lados:{Barraques:{muro:[1.013,.213,cal],hoja:[cal,'barras',1.513]}}})
+pon(4680,'F','Ferrandis',{muro:[.713,.213,cal],reja:[.713,'barras','#b9bdbc',1.813],jamba:[.413,1.613,cal],hoja:['#b9bdbc','barras',1.513]},'',{abierto:[[0,0,1],[1,0,1],[2,.2,1]],lados:{Barraques:{muro:[1.013,.213,cal],hoja:[cal,'barras',1.513]}}})
 pon(4682,'F','Ferrandis',{muro:[.613,.313,roca,'mamposteria'],reja:[.713,'barras',cal,1.813],jamba:[.413,1.613,cal],hoja:['#8d9390','barras',1.513]},'G@.12 p@.6 G@.93')
 const bloque={muro:[.613,.313,roca,'mamposteria'],seto:seto(1.913,.813,cipres),jamba:[.413,1.413,cal,tapa],hoja:[cal,'liston',1.313]}
 pon(4683,'F','Ferrandis',bloque,'C@.85 p')
-pon(4684,'F','Gimeno',{muro:[.713,.313,roca,'mamposteria'],reja:[1.013,'tenis','#3f6b52',2.413],pilar:[.387,1.613,teja,undefined,undefined,6.2],jamba:[.613,2.213,piedra],hoja:[pardo,'liston',1.913]},'p C',{lados:{Roc:{muro:[.413,.213,gris],reja:[1.813,'tenis','#3f6b52',2.413],hoja:['#3f6b52','tenis',1.813]}}})
+// La malla de Sant Roc va 3,5 m adentro: en ese margen paran cinco vistas a pie.
+pon(4684,'F','Gimeno',{muro:[.713,.313,roca,'mamposteria'],reja:[1.013,'tenis','#3f6b52',2.413],pilar:[.387,1.613,teja,undefined,undefined,6.2],jamba:[.613,2.213,piedra],hoja:[pardo,'liston',1.913]},'p C',{lados:{Roc:{muro:[.413,.213,gris],reja:[1.813,'tenis','#3f6b52',2.413],hoja:['#3f6b52','tenis',1.813]}},mete:{'Sant Roc':3.5}})
 pon(4686,'F','Roc',{muro:[1.213,.213,cal],reja:[.413,'lamasBlancas',cal,2.013],jamba:[.387,1.713,cal,teja],hoja:[cal,'barras',1.613]},'C')
-pon(4687,'F','Roc',{muro:[1.313,.213,cal],jamba:[.387,1.713,cal,teja],hoja:[cal,'lisa',1.613]},'C')
-pon(4688,'F','Roc',{muro:[.913,.213,cal],reja:[.513,'ovalos',cal,1.213],jamba:[.387,1.713,cal],hoja:[cal,'barras',1.613]},'C')
-pon(4689,'F','Roc',{muro:[.913,.213,crema],reja:[.513,'ovalos',crema,1.213],jamba:[.387,1.713,crema],hoja:[negro,'puntas',1.613]},'C')
-pon(4690,'F','Roc',{muro:[1.313,.213,cal],jamba:[.387,1.713,cal],hoja:[cal,'lamasBlancas',1.613]},'C')
-pon(4691,'F','Roc',{muro:[.713,.213,arena],reja:[.913,'lamasBlancas',cal,2.013],jamba:[.387,1.713,cal],hoja:[cal,'lamasBlancas',1.613]},'C')
 pon(4692,'F','Roc',{muro:[.713,.213,cal],seto:seto(2.213,.713,cipres),jamba:[.387,1.813,cal],hoja:[cal,'barras',1.613]},'C',{lados:{Barraques:{muro:[.713,.213,cal],seto:seto(2.213,.713,cipres),hoja:[cal,'barras',1.613]}}})
 pon(4696,'E','Ferrandis',{muro:[.613,.313,roca,'mamposteria'],seto:seto(1.713,.713,cipres),jamba:[.413,1.613,piedra],hoja:[cal,'barras',1.513]},'p C',{lados:{Gimeno:{muro:[.613,.313,roca,'mamposteria'],reja:[1.013,'tenis','#3f6b52',2.413],hoja:['#3f6b52','tenis',1.613]}}})
 

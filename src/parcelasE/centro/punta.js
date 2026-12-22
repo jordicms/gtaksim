@@ -57,14 +57,16 @@ const pareada={mira:180,b:'O2.6#nogal _1 V1.3#blanco D1.1#nogal',a:'T2.7 V1.2#bl
 const porche={b:'~N2.6',bp:'~N2.6',teja:'lean',caida:.17,barro:'#d49a7c'}
 finca(4686,F,{...pareada,tone:'#f3f1ec',trim:'#dedcd4',b:'N2.8 v.8 D1.1#blanco _1 V1.4#blanco'})
 finca(4685,F,{...pareada,tone:'#f3f1ec',trim:'#dedcd4',b:'V1.4#blanco _1 D1.1#nogal N2.8',a:'V1.2#blanco V1.2#blanco T2.7',bajos:porche,vol:{15758:{tone:'#efece4',b:'S2.8#blanco',bp:'~v.6',teja:'lean'}}})
-const rosada={...pareada,tone:'#ecd6cd',trim:'#a4553f',bajos:porche}
+// El caballete común de cada pareja ya lo pone src/roofFamilies.js.
+const comun={teja:undefined,azotea:'#b5734f'}
+const rosada={...pareada,...comun,tone:'#ecd6cd',trim:'#a4553f',bajos:porche}
 finca(4687,F,{...rosada,b:'~V1.4#carbon D1.1#nogal',a:'V1.3#carbon V1.3#carbon T2.6'})
 finca(4688,F,{...rosada,b:'O2.6#e9e2d4 D1.1#nogal',baranda:'balaustre',hierro:'blanco'})
-const rosa={...pareada,tone:'#efc3bd',trim:'#a4553f',bajos:porche}
+const rosa={...pareada,...comun,tone:'#efc3bd',trim:'#a4553f',bajos:porche}
 finca(4689,F,{...rosa,b:'V1.4#blanco D1.1#negro',a:'V1.2#blanco V1.2#blanco T2.6',baranda:'balaustre',hierro:'blanco'})
 finca(4690,F,{...rosa,b:'L4#blanco D1.1#blanco',a:'V1.7x1.1#blanco _1 V1.2#blanco V1.2#blanco'})
 finca(4691,F,{...rosa,b:'L4.2#ece6d4 _1 V1.6#pardo',a:'R1.5#pardo R1.4#pardo V2.2#pardo',reja:'nogal'})
-finca(4692,F,{...rosa,b:'L2.2#blanco L2.2#blanco',a:'T2.6 V1.4#blanco V1.4#blanco',vol:{15769:{tone:'#efece4',b:'O2.4#nogal',bb:'~v.6',bp:'~v.6',teja:'hip'}}})
+finca(4692,F,{...rosa,b:'L2.2#blanco L2.2#blanco',a:'T2.6 V1.4#blanco V1.4#blanco',vol:{15769:{tone:'#efece4',b:'O2.4#nogal',bb:'~v.6',bp:'~v.6',teja:'hip',azotea:undefined}}})
 finca(4695,F,{...blanca,tone:'#a9a6a0',b:'D.9#gris',bp:'D.9#gris',teja:'lean',barro:'#d49a7c'})
 // Club: cuerpo bajo blanco de teja, umbráculo de madera y muro largo.
 finca(4684,F,{...blanca,mira:225,b:'~V1.5#nogal P1.2#nogal',bb:'~V1.4#nogal',bp:'~V1.4#nogal',hoja:'mallorquina',v:'nogal',teja:'hip',caida:.13,alero:.4,barro:'#d9a585',

@@ -7,4 +7,10 @@ import {casetaElectrica} from './urbanizaciones.js'
 import './punta.js'
 import './gimeno.js'
 
-export const alzadosECentro=[...filas(),...casetaElectrica]
+// Las seis casas de Sant Roc con caballete común toman la cota de su pareja.
+const parejas=new Set([15761,15763,15765,15767,15768,15771])
+export const alzadosECentro=[...filas().map(r=>{
+ if(!parejas.has(r[0]))return r
+ const {align,...spec}=r[4]
+ return [...r.slice(0,4),spec]
+}),...casetaElectrica]

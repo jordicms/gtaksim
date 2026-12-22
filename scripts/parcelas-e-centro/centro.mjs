@@ -27,7 +27,7 @@ const puntos=[
  ['28-barraques-4804',4804,'Barraques',7,-16,14],['28-barraques-4678',4678,'Barraques',4,-9,9],
  // -2,9
  ['29-ferrandis-4669',4669,'Ferrandis',9,9,8],['29-ferrandis-4671',4671,'Ferrandis',9,7,8],['29-ferrandis-4682',4682,'Ferrandis',12,-14,20],
- ['29-ferrandis-4680',4680,'Ferrandis',12,6,20],['29-ferrandis-4683',4683,'Ferrandis',10,8,14],['29-roc-4688',4688,'Roc',3.6,6,9],
+ ['29-ferrandis-4680',4680,'Ferrandis',12,6,20],['29-ferrandis-4683',4683,'Ferrandis',10,8,14],
  ['29-gimeno-4684',4684,'Gimeno',8,-12,9],
  // -3,8
  ['38-jaume-4795',4795,'Jaume',11,-16,16],['38-barraques-4806',4806,'Barraques',7,9,12],['38-barraques-4794',4794,'Barraques',7,-11,12],
@@ -35,7 +35,7 @@ const puntos=[
  ['38-barraques-4660',4660,'Barraques',7,-14,14],['38-barraques-4661',4661,'Barraques',7,10,8],
  // -3,9
  ['39-jaume-4675',4675,'Jaume',12,-16,18],['39-gimeno-4675',4675,'Gimeno',9,12,18],['39-jaume-4825',4825,'Jaume',11,9,16],
- ['39-jaume-4650',4650,'Jaume',10,5,9],['39-jaume-4693',4693,'Jaume',10,-5,9],['39-roc-4691',4691,'Roc',3.6,5,9],
+ ['39-jaume-4650',4650,'Jaume',10,5,9],['39-jaume-4693',4693,'Jaume',10,-5,9],
  // -4,8
  ['48-barraques-4657',4657,'Barraques',7,-13,10],['48-gimeno-4657',4657,'Gimeno',9,14,10],['48-barraques-4658',4658,'Barraques',7,11,11],
  ['48-barraques-4659',4659,'Barraques',7,-11,11],['48-barraques-4831',4831,'Barraques',7,9,10],['48-jordi-4816',4816,'Jordi',7,9,11],
@@ -50,6 +50,7 @@ const puntos=[
 // Fincas sin cierre propio y casillas de campo: punto a pie, punto al que mira
 // e inclinación.
 const campo=[
+ ['29-roc-4688',[-332.55,1695.2],[-326.7,1691.4],9],['39-roc-4691',[-373.17,1687.04],[-366.8,1684.1],9],
  ['49-severo-4400',[-712,1622],[-730,1625],7],
  ['58-caseta-4400',[-747,1558],[-762,1541],7],['68-camp',[-985,1545],[-960,1520],3],['78-camp',[-1100,1509],[-1120,1535],3],
  ['88-camp',[-1262,1440],[-1300,1460],3]

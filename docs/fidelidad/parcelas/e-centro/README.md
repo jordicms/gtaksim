@@ -23,7 +23,7 @@ Trece casillas: X de −8 a −1 en Z 8, y X de −5 a −1 en Z 9.
 ## Cómo se ha hecho
 
 - **Fachadas.** `src/parcelasE/centro/` tiene un archivo por grupo de calles. Usa el compositor de D centro a través de `obra.js`. `plano.js` sale de `node scripts/parcelas-e-centro/plano.mjs centro`.
-- **Cierres.** `vallas.js` dice cómo es el de cada finca. `node scripts/parcelas-e-centro/lindes.mjs centro` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son 73 fincas y 124 puertas.
+- **Cierres.** `vallas.js` dice cómo es el de cada finca. `node scripts/parcelas-e-centro/lindes.mjs centro` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta. Son 68 fincas y 125 puertas.
 - **Ferrandis Salvador.** El juego deducía una valla por tramo entre Z 1045 y Z 2805. `avenida.js` la retira donde ya hay un cierre medido.
 - **Suelos.** Catastro cuenta como edificio algunas calles interiores, piscinas y pistas. Aquí son suelo y se puede andar por ellas.
 
