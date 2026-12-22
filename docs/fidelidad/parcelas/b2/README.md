@@ -2,7 +2,7 @@
 
 [Comparador](comparar.html#72-comba-bar) · [Fuentes](fuentes.md) · [Accesos para viario](viario.md) · [Umbrales](umbrales.csv)
 
-B2 son seis casillas entre Mediterrània y el casco. Este índice cubre las dos pegadas a A. Faltan `-7,0`, `-7,1`, `-6,0` y `-6,1`.
+B2 son seis casillas entre Mediterrània y el casco, todas con fachada. Este índice detalla las dos pegadas a A. Las otras cuatro, `-6,0`, `-7,0`, `-6,1` y `-7,1`, tienen su [ficha](casco.md) y su [comparador](casco.html).
 
 | Casilla | Primera comparación sugerida | Vistas | Ficha |
 |---|---|---:|---|
@@ -38,7 +38,7 @@ Se obtiene con `scripts/parcelas-b2/coste.mjs`, que compara dos carpetas de capt
 
 ## Pruebas
 
-`test/parcelas-b2.test.mjs` comprueba contornos, huecos, cierres y accesos de las dos casillas. `scripts/parcelas-b2/umbrales.mjs` recorre a pie cada puerta y cada comercio, con los coches en su sitio.
+`test/parcelas-b2.test.mjs` comprueba contornos, huecos, cierres y accesos de las seis casillas. `scripts/parcelas-b2/umbrales.mjs` recorre a pie cada puerta y cada comercio, con los coches en su sitio.
 
 ## Llegadas a las calles
 
