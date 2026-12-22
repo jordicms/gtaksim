@@ -7,6 +7,7 @@ import {matches} from '../src/parcelasA/alzados.js'
 import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosCVoramar} from '../src/parcelasC/voramar/alzados.js'
 import {limitesCVoramar,cortesCVoramar} from '../src/parcelasC/voramar/cierres.js'
+import {paseoVillas} from '../src/parcelasC/villas/tapiasFrente.js'
 import {paseoVoramar} from '../src/parcelasC/voramar/tramo.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
@@ -70,7 +71,10 @@ test('C Voramar · una sola línea privada en el paseo de Pilar Coloma',()=>{
  assert.ok(!paseoVoramar({})(-1400))
  assert.ok(!walls.some(t=>t.kind!=='sea'&&mine(t.p[1])))
  assert.ok(walls.some(t=>t.kind==='sea'&&mine(t.p[1])))
- assert.ok(walls.some(t=>t.kind!=='sea'&&t.p[1]>-1250&&t.p[1]<-1100))
+ // Al sur sigue, sin hueco, el cierre medido de les Vil·les.
+ const villas=paseoVillas(map)
+ for(let z=-1260;z<-1100;z+=.5)assert.ok(mine(z)||villas(z),z)
+ assert.ok(!walls.some(t=>t.kind!=='sea'&&t.p[1]>-1250&&t.p[1]<-1100))
 })
 test('C Voramar · los pasos públicos siguen abiertos',()=>{
  // Paso peatonal entre las CP 1668 y 1669, y calle Baladres junto al paseo.

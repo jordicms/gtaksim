@@ -38,5 +38,8 @@ function fila(cp,{source,st},[a,b],j,gates,yard){
 }
 // Tapia lisa entre villas del paseo. No se ve desde la calle: estimada.
 const medianera={source:'E',st:{muro:[1.587,.187,'#ebe5d8']}}
-export const limitesCCasco=[...lindes].flatMap(([cp,[lines,gates,yards,,sides=[]]])=>[...lines.map((line,j)=>fila(cp,vallas.get(cp),line,j,gates,yards[j])),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
+// El frente al paseo de Villa Dávalos, con portal, seto y rótulo, ya lo dibuja
+// nordView.js dos metros más afuera. Otra tapia cortaría la visita a las gradas.
+const resueltos=new Set(['1389/0'])
+export const limitesCCasco=[...lindes].flatMap(([cp,[lines,gates,yards,,sides=[]]])=>[...lines.flatMap((line,j)=>resueltos.has(cp+'/'+j)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j])]),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
 export const cortesCCasco=cortesLindes
