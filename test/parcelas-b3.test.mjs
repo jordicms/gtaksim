@@ -174,7 +174,7 @@ test('B3 · solo se retira el tramo firmado del muro genérico',()=>{
 })
 test('B3 · las 31 referencias heredadas mantienen su eje y no duplican el jardín ni las puertas medidas',()=>{
  const {streetSide,measured,plots}=map.street.setbacks
- const kept=streetSide.plots.filter(t=>t.kerbOnly)
+ const kept=streetSide.plots.filter(t=>t.kerbOnly&&row(t.kerbOnly))
  const original=new Map(families.yards.flatMap(([,a])=>a).map(entry=>[entry[0],entry]))
  assert.equal(kept.length,31)
  assert.deepEqual(new Set(kept.map(t=>t.kerbOnly)),new Set(rows.filter(r=>r.keepKerb).map(r=>r.id)))

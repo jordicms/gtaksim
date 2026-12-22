@@ -8,6 +8,7 @@ import {garagePlan} from './desnivel.js'
 import {dist} from '../geo.js'
 import {cortesB4} from '../parcelasB4/cierres.js'
 import {cortesB5} from '../parcelasB5/cierres.js'
+import {cortesB2} from '../parcelasB2/cierres.js'
 import {cortesB3} from '../parcelasB3/cierres.js'
 import {observedFronts} from './frentes.js'
 import {frontsA} from './cierres.js'
@@ -20,7 +21,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
- ...cortesB3,...cortesB4,...cortesB5,
+ ...cortesB3,...cortesB4,...cortesB5,...cortesB2,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
@@ -406,8 +407,8 @@ const seams=[
  ['b',12982,0,'-791.2,-175.3/-792.5,-179.5',0,1,'3ce'],
  ['b',12983,0,'-792.5,-179.5/-793.8,-183.6',0,1,'3ce'],
  // FPA · Metge Segarra and Mossén Oliver. No private wall on the steps.
- ['b',12936,0,'-1073.2,-231.3/-1077.4,-230.8',0,1,'1z'],['b',12937,0,'-1077.4,-230.8/-1081.7,-230.4',0,.605,'1z'],
- ['b',12943,0,'-1082.4,-264.4/-1077.5,-264.1',.49,1,'1y'],['b',12944,0,'-1077.5,-264.1/-1072.6,-263.7',0,1,'1y'],
+ ['b',12936,0,'-1073.2,-231.3/-1077.4,-230.8',0,1,'1z'],['b',12937,0,'-1077.4,-230.8/-1081.7,-230.4',0,1,'1z'],
+ ['b',12943,0,'-1082.4,-264.4/-1077.5,-264.1',0,1,'1y'],['b',12944,0,'-1077.5,-264.1/-1072.6,-263.7',0,1,'1y'],
  ['b',12945,0,'-1072.6,-263.7/-1067.7,-263.4',0,1,'1y'],['b',12946,0,'-1067.7,-263.4/-1062.8,-263.1',0,1,'1y'],
  ['b',12912,0,'-1063.7,-36.9/-1067.3,-39',0,1,'2m']
 ]
