@@ -4,6 +4,7 @@
 import './playa.js'
 import './frares.js'
 import './vallet.js'
+import './jaume.js'
 import {filas} from './taller.js'
 
 export const alzadosDSur=filas()
