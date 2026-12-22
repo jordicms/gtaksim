@@ -33,7 +33,7 @@ const hilera=[
  {id:'hilera-chaflan',a:[-1381.5,-124.3],b:[-1390.1,-119.1]},
  {id:'hilera-oeste',a:[-1390.1,-119.1],b:[-1400.6,-81.4]},
  {id:'hilera-suroeste',a:[-1400.6,-81.4],b:[-1395.6,-73.1]},
- {id:'tarrega-oeste',a:[-1395.6,-73.1],b:[-1381.2,-69.8],piers:boca(14.554)},
+ {id:'tarrega-oeste',frontage:[18441,1],a:[-1395.6,-73.1],b:[-1381.2,-69.8],piers:boca(14.554)},
  {id:'tarrega-hilera',a:[-1371.6,-67.6],b:[-1266.3,-43.7],piers:boca(.219,107.758)},
  {id:'tarrega-este',a:[-1257.2,-41.6],b:[-1252.6,-40.6],piers:boca(.219)}
 ].map(row=>({plot:5263,source:'71a',...valla,...row}))

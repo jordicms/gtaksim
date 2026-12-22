@@ -22,7 +22,9 @@ const blanca={wall:[.713,.213,cal],top:[.813,'barras',cal,1.813],noRim:true}
 const uruguay11=[
  {id:'uruguay-11',plot:5641,source:'72k',a:[-1239.3,-277.2],b:[-1256.9,-278.3],...blanca,
    entries:[leaf(2.813,2.813,1.713,cal,'barras',{recess:.187})],piers:[post(1.187,.387,1.813,cal),post(4.439,.387,1.813,cal)],...screen([[5.013,17.213]],1.613,.613,.287,.713,seto)},
- {id:'montevideo-seto',plot:5641,source:'72k',a:[-1257.6,-278.2],b:[-1263,-262.7],...blanca,...screen([[.413,16.013]],1.713,.713,.287,.713,seto)}
+ // Montevideo has no pavement and the wall of number 3 stands at the lane.
+ // Its arrival uses the wider verge along this hedge.
+ {id:'montevideo-seto',plot:5641,source:'72k',frontage:[20126,0],a:[-1257.6,-278.2],b:[-1263,-262.7],...blanca,...screen([[.413,16.013]],1.713,.713,.287,.713,seto)}
 ]
 // CP 5654 · Uruguay 13. Dark red ceramic lattice between white piers.
 const celosia={wall:[.913,.287,cal],top:[.613,'perforada',grana,1.213]}
@@ -47,9 +49,11 @@ const inicio=[-1276,-125.8],largo=97.871,punto=u=>[-1276+20.5*u/largo,-125.8-95.
 const cortes=[0,14.245,19.112,23.99,28.863,33.698,38.591,43.465,48.338,53.158,58.031,65.388,72.672,77.492,97.871]
 const jardines=[undefined,19300,19304,19308,19312,19316,19319,19322,19326,19330,19334,19342,19346,undefined]
 const puertas=Array.from({length:18},(_,k)=>10.573+4.877*k)
+// Houses whose street plate is approached at the fence.
+const placas={0:[19299,0],13:[19357,3]}
 const este=jardines.map((yard,k)=>{
  const l=cortes[k],r=cortes[k+1],own=puertas.filter(u=>u>l&&u<r).map(u=>u-l)
- return {id:'abril-este-'+(k+1),plot:5436,source:'72q',a:k?punto(l):inicio,b:k<jardines.length-1?punto(r):[-1255.5,-221.5],...malla,...yard&&{yard,keepKerb:true},
+ return {id:'abril-este-'+(k+1),plot:5436,source:'72q',a:k?punto(l):inicio,b:k<jardines.length-1?punto(r):[-1255.5,-221.5],...malla,...yard&&{yard,keepKerb:true},...placas[k]&&{frontage:placas[k]},
    entries:own.map(u=>leaf(u,1.013,1.713,'#767f84','chapaVertical',{recess:.113})),piers:own.flatMap(u=>[post(u-.687,.287,1.813,'#e6dcc8'),post(u+.687,.287,1.813,'#e6dcc8')])}
 })
 const abril=[
@@ -58,7 +62,7 @@ const abril=[
  {id:'abril-comba',plot:5436,source:'72q',a:[-1261,-229],b:[-1282.8,-231.298],...malla},
  {id:'abril-comba-2',plot:5436,source:'72q',a:[-1282.8,-231.298],b:[-1296.1,-232.7],...malla,yard:19350,keepKerb:true},
  {id:'abril-noroeste',plot:5436,source:'72q',a:[-1296.1,-232.7],b:[-1304.6,-226.6],...malla},
- {id:'abril-oeste',plot:5436,source:'72q',a:[-1304.6,-226.6],b:[-1325.4,-137],...malla},
+ {id:'abril-oeste',plot:5436,source:'72q',frontage:[19345,1],a:[-1304.6,-226.6],b:[-1325.4,-137],...malla},
  {id:'abril-suroeste',plot:5436,source:'72q',a:[-1325.4,-137],b:[-1320.1,-128.7],...malla},
  // The pool house of the plot stands on this edge and closes the gap.
  {id:'abril-sur',plot:5436,source:'72q',a:[-1320.1,-128.7],b:[-1304.5,-125.143],...malla},
