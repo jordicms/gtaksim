@@ -14,8 +14,9 @@ import {enB1} from '../src/viario/b1/secciones.js'
 import {enB2} from '../src/viario/b2/secciones.js'
 import {enB3} from '../src/viario/b3/secciones.js'
 import {enB5} from '../src/viario/b5/secciones.js'
-import {bocas as medidas,maniobra} from '../scripts/viario-b4/portones.mjs'
+import {bocas as medidas,estrechas,maniobra} from '../scripts/viario-b4/portones.mjs'
 import {portones,despejadas} from '../src/viario/b4/plan.js'
+import {cierre} from '../src/viario/b4/pasaje.js'
 import {enB4,perfiles,acceso,aparcamiento,pasos,limites,deA} from '../src/viario/b4/secciones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
@@ -44,11 +45,14 @@ test('B4 ocupa sus cuatro casillas y no pisa los lotes anteriores',()=>{
  assert.equal(lotAt(a,-600,100),b)
  assert.equal(lotAt(a,-600,-100),a)
  assert.equal(lotAt(a,-150,270),a.b5)
- assert.equal(lotAt(a,-600,400),undefined)
+ assert.equal(lotAt(a,-600,400),a.d3)
+ assert.equal(lotAt(a,-600,600),undefined)
 })
 
 test('Cada eje de A conserva sus medidas al cruzar Z = 0',()=>{
- assert.deepEqual(compartidas.map(r=>r.id).sort((x,y)=>x-y),[...deA].sort((x,y)=>x-y))
+ // Los que siguen hacia el sur se comprueban en viario-d3.test.mjs.
+ const alNorte=compartidas.filter(r=>lots.some(l=>l!==b&&l!==a.d3&&l.runs.has(r.id)))
+ assert.deepEqual(alNorte.map(r=>r.id).sort((x,y)=>x-y),[...deA].sort((x,y)=>x-y))
  assert.equal(deA.length,8)
  for(const r of compartidas.filter(r=>a.runs.has(r.id))){
    const [w,left,right]=profileA(r.id),u=run(r.id),o=a.runs.get(r.id)
@@ -187,7 +191,8 @@ test('Sentidos y carriles de la red coinciden con los perfiles',()=>{
  }
  assert.ok(con>=90,con)
  // Callejones vecinales de 3,3 m: Magnòlia, Gladiol y su ramal.
- assert.deepEqual([...acceso].sort(),[1553629400,24884002,24884003,24884004].sort())
+ assert.deepEqual([...acceso].sort(),[1553629400,24884002,24884003,24884004,563917379].sort())
+ // El último es el patio entre Peris y Albéniz, cerrado con portón.
 })
 
 test('Cada paso mapeado sobre un tramo tiene cebra, rebaje y travesía de bordillo a bordillo',()=>{
@@ -263,15 +268,18 @@ test('La acera eleva al peatón y la calzada queda a cota de rodadura',()=>{
 
 test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
  const lineas=[]
- const caras=[]
+ const caras=[],piezas=[]
+ const batch={add:(forma,color,...v)=>piezas.push(v)}
  const capa={quad:(...v)=>caras.push(v.slice(0,4)),tri:(...v)=>caras.push(v.slice(0,3))}
- b.draw({viario:b,map,paint:capa,asphalt:capa,paving:capa,gravel:capa,height:()=>0,strip:(layer,p,q,w,o,y,c)=>{
+ b.draw({viario:b,map,batch,paint:capa,asphalt:capa,paving:capa,gravel:capa,height:()=>0,strip:(layer,p,q,w,o,y,c)=>{
    assert.ok([...p,...q,w,y].every(Number.isFinite))
    lineas.push([p,q,w,y])
  }})
  // Las glorietas dibujan calzada anular, gorjal e isleta con vértices válidos.
  assert.ok(caras.length>300&&caras.every(v=>v.every(q=>q.length===3&&q.every(Number.isFinite))))
  assert.ok(lineas.length>b.marks.length*3)
+ // Las dos hojas del pasaje de Peris quedan dentro del cierre sólido.
+ assert.ok(piezas.length>20&&piezas.every(v=>v.every(Number.isFinite)&&collides(cierre,v[0],v[2],.06)))
  // Eje discontinuo solo en Elíes, Ferrocarril y los tramos de dos carriles de la Gran Avinguda.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,9)
@@ -281,26 +289,30 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
 
 // Portones de B4.1 en docs/fidelidad/parcelas/b4/viario.md. El portillo
 // de la villa se comprueba a pie. Los cuatro coches, en el script.
-test('Elíes, Peris y Querol · cada portón queda libre en toda su luz, sin quitar las plazas del resto',()=>{
+test('Elíes, Peris, Querol, Jaume I y Gregal · cada portón queda libre en toda su luz, sin quitar las plazas del resto',()=>{
  for(const p of portones){
    assert.ok(!b.slots.some(t=>[0,1.52,-1.52].some(d=>collides(p.p,...move(t.p,t.a,d),.9))),'plaza ante '+p.p[0])
    assert.ok(!parked.some(c=>collides(p.p,...c.p,.9)),'coche ante '+p.p[0])
  }
- for(const [n,[id,p,luz]] of Object.entries(medidas)){
+ for(const [n,[id,p,luz]] of Object.entries({...medidas,...estrechas})){
    const r=run(id),{s,offset}=r.project(...p),k=Math.sign(offset)
    // De la calzada a la hoja en toda la luz, con el radio de un peatón.
    for(let u=-luz/2+.35;u<=luz/2-.35;u+=.3)for(let d=r.w/2;d<Math.abs(offset)-.72;d+=.2)
      assert.ok(game.walkable(r.at(s+u,k*d)),n+' a '+d.toFixed(2))
+   // En Gregal la tapia pisa la fila de coches y no hay acera entre medias.
+   if(id===24019527)continue
    // La acera sigue de largo por delante de la boca.
    for(let u=-6;u<=6;u+=.25)assert.ok(game.walkable(r.at(s+u,k*(edge(r,s+u,k)+.72))),n+' acera')
  }
  // Tramos largos de Elíes y Peris siguen con sus coches.
  const plazas=id=>b.slots.filter(t=>t.id===id).length
  assert.ok(plazas(23957917)>=20&&plazas(246433480)>=14&&plazas(223025596)>=18)
+ // Cada calle conserva el resto de su fila.
+ assert.ok(plazas(24011190)===24&&plazas(169409386)===5&&plazas(24019527)===29)
  // Uso sin confirmar: Elíes 18 (obra) y el patio de Querol 24 no se reservan.
  for(const p of [[-756.001,68.612],[-868.311,49.007]])assert.ok(!portones.some(t=>dist(t.p[0],p)<9))
 })
-test('Colón · las cuatro bocas del 7 y el 9 quedan sin coches delante',()=>{
+test('Colón y Tárrega · bocas y portales quedan sin coches delante',()=>{
  const via=way(23957571),i=via.p.findIndex(p=>p[0]===-873.8)
  for(const [x,z] of [[-851.79,155.679],[-846.602,155.938],[-842.942,156.12],[-839.271,156.304]]){
    const h=segment(x,z,via.p[i],via.p[i+1])
@@ -314,7 +326,7 @@ test('Colón · las cuatro bocas del 7 y el 9 quedan sin coches delante',()=>{
  // El resto de la fila de Colón, en ambas aceras, no se ha movido.
  assert.equal(parked.filter(c=>c.p[0]>-873&&c.p[0]<-812&&segment(...c.p,via.p[i],via.p[i+1]).d<4).length,4)
 })
-test('Portones de B4.1 · la furgoneta entra, se detiene ante la hoja y sale marcha atrás sin roces',()=>{
+test('Portones de B4 · la furgoneta entra, se detiene ante la hoja y sale marcha atrás sin roces',()=>{
  const car=simulation(map),[pinar,cala]=['pinar','cala'].map(id=>fleet.find(c=>c.id===id))
  // La Cala barre más atrás en el hueco más estrecho de la batería.
  for(const [n,coche] of [...Object.keys(medidas).map(n=>[n,pinar]),['elies-azul',cala]]){
@@ -322,7 +334,10 @@ test('Portones de B4.1 · la furgoneta entra, se detiene ante la hoja y sale mar
    assert.equal(m.coche,coche.id)
    assert.equal(m.roces,0,caso)
    assert.equal(m.velocidad,0,caso)
-   assert.ok(m.llegada<.85&&m.giro>1.3,caso)
+   // Jaume I y Gregal no dejan enderezar del todo la furgoneta con la hoja
+   // cerrada. En Gregal hay 3,2 m del eje a la tapia.
+   const [llegada,giro]=n==='gregal-12'?[1.25,.6]:n.startsWith('jaume')?[.95,1.2]:[.85,1.3]
+   assert.ok(m.llegada<llegada&&m.giro>giro,caso)
    assert.ok(m.salida<.05,caso)
    // Termina sobre la calzada, sin subir a la acera ni a la mediana.
    assert.ok(Math.abs(m.carril)+coche.size[1]<=run(medidas[n][0]).w/2+.2,caso)

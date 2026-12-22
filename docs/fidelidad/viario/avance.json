@@ -58,5 +58,13 @@
     "-3,5": "sección",
     "-2,5": "sección",
     "-1,5": "sección"
+  },
+  "D3": {
+    "-5,2": "sección",
+    "-4,2": "sección",
+    "-3,2": "sección",
+    "-2,2": "sección",
+    "-1,2": "sección",
+    "0,2": "sin calzada"
   }
 }

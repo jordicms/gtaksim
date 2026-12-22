@@ -1,0 +1,24 @@
+{
+ "antes": {
+  "date": "2026-12-22T07:45:30.611Z",
+  "cpu": "Apple M4",
+  "sha256": "51ce8a45488ddbd7bd4054b77ce29f258d8462c8dede0ec73c0d2a0d8dd406f6",
+  "chrome": "151.0.7922.34"
+ },
+ "despues": {
+  "date": "2026-12-22T12:17:53.199Z",
+  "cpu": "Apple M4",
+  "sha256": "fb5d312e120713ada0f4d7e1189ec3612219bf874b322c5fd1d3f4ce935d3c8c",
+  "chrome": "151.0.7922.34"
+ },
+ "sistema": {
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "samples": 4,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "dpr": 1,
+  "coarse": false,
+  "format": "KTX2",
+  "hdr": true
+ }
+}

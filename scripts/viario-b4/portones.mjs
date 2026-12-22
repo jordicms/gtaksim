@@ -1,6 +1,6 @@
 // node scripts/viario-b4/portones.mjs [boca …] > portones.csv
 // Entra con cada coche desde su carril, frena ante la hoja cerrada y
-// deshace el giro marcha atrás. Sin argumentos ensaya las ocho bocas.
+// deshace el giro marcha atrás. Sin argumentos ensaya todas las bocas.
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {survey} from '../../src/survey.js'
@@ -14,7 +14,18 @@ export const bocas={
  'elies-arcadas':[23957917,[-760.507,13.058],3.126],'elies-chapa':[23957917,[-760.143,17.692],3.291],
  'elies-festival':[23957917,[-759.019,30.987],3.949],'elies-azul':[23957917,[-757.973,44.255],2.411],
  'peris-19608':[246433480,[-825.482,48.452],2.947],'peris-19610':[246433480,[-824.684,59.041],2.741],
- 'peris-19639':[223025596,[-819.348,129.859],2.871],'querol-19706':[24011190,[-875.826,119.961],2.694]
+ 'peris-19639':[223025596,[-819.348,129.859],2.871],'querol-19706':[24011190,[-875.826,119.961],2.694],
+ // Tablas de viario-este.md y viario-oeste.md.
+ 'querol-46':[24011190,[-883.794,195.905],2.978],'querol-52':[24011190,[-888.223,241.332],2.613],
+ 'jaume-108':[169409386,[-460.015,47.65],3.401],'jaume-112':[169409386,[-458.78,84.725],2.551],
+ 'jaume-23':[169409386,[-443.077,110.175],2.652],'jaume-torre':[467794277,[-440.539,180.1],3.6],
+ 'gregal-12':[24019527,[-300.474,90.914],2.755]
+}
+// Luz inferior a 2,1 m. La furgoneta mide 1,96 m de ancho. Se comprueba el
+// paso recto, a pie y en toda la luz.
+export const estrechas={
+ 'jaume-114':[169409386,[-458.618,88.3],2.001],'gregal-14':[24019527,[-304.4,90.69],2],
+ 'gregal-12-pie':[24019527,[-296.59,91.14],.8],'paso-69':[169409386,[-459.2,68.95],2.75]
 }
 export function maniobra(map,car,boca,coche){
  const [id,gate]=bocas[boca],{size:[largo],lock}=coche

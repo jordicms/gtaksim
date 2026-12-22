@@ -207,6 +207,10 @@ export function bocas(runs,map,borde,fondo){
  fin.joinsEnd=vuelta.joinsStart=true
  fin.openings=fin.openings.filter(o=>o.lo<.01)
  vuelta.openings=vuelta.openings.filter(o=>o.lo>.01)
+ // El corte en X = −900 deja el final de estas dos aceras sobre la calzada
+ // de Querol y del puente de Farja, que son de D3. Allí se abren a su cota.
+ runs.get(40850412).openings.push({k:-1,lo:0,hi:5.6})
+ {const r=runs.get(camp);r.openings.push({k:0,lo:r.length-1.5,hi:r.length})}
  // Prolongación del chaflán hasta la prolongación de la tangente.
  for(const [id,k,lo,hi] of [[586081322,0,48.77,57.52],[170245643,-1,50.89,60.89],
    [24020177,0,0,7.51],[586081107,0,5.11,14.47]]){

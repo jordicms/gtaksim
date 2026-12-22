@@ -2,6 +2,8 @@
 
 [Todos los umbrales](umbrales-oeste.csv) · [Datos de B4.1 y B4.2](viario.md)
 
+**Respuesta.** Resuelto o justificado en viario, uno por uno. Las tablas de abajo recogen el estado anterior. `umbrales-oeste.csv` ya es el actual. [Decisiones](../../viario-b4/portones.md#b43-a-b46--resueltos).
+
 X y Z sitúan el centro del hueco. Y es la cota del terreno del juego. Las medidas van en metros. **Paso** es la mayor franja continua frente al hueco tras descontar los aparcados del mismo lado, en línea recta. No describe una maniobra ni acredita un vado. No se han cambiado bordillos, señales, pasos ni coches.
 
 `umbrales-oeste.csv` se genera con `scripts/parcelas-b4/umbralesOeste.mjs`. Su última columna es el recorrido a pie hasta la calzada.

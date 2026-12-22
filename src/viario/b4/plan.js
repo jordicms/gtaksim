@@ -2,6 +2,7 @@ import {planLote} from '../lote.js'
 import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {dist,move} from '../../geo.js'
+import {cierre,verja} from './pasaje.js'
 import {perfiles,acceso,sustituidas,limites,enB4,aparcamiento,pasos,bocas,aceras,carriles,glorietas} from './secciones.js'
 
 // Banda de estacionamiento frente a cada portón medido de B4.1, a lo
@@ -24,14 +25,35 @@ export const portones=[
  frente(-824.684,59.041,1.515,2.13,4.65,2.741), // peris-19610
  frente(-819.348,129.859,1.41,1.46,4.5,2.871), // peris-19639
  // Querol, la cochera del 34.
- frente(-875.826,119.961,1.67,2.24,1.97,2.694) // querol-19706
+ frente(-875.826,119.961,1.67,2.24,1.97,2.694), // querol-19706
+ // B4.5. Cocheras de Querol 46 y 52. En 2024 no había nadie delante.
+ frente(-883.794,195.905,1.673,2.52,1.97,2.978), // querol-46
+ frente(-888.223,241.332,1.665,2.52,1.97,2.613), // querol-52
+ // B4.3. Portones de Jaume I. En el 112, el 114 y el 23 la fila pintada
+ // se interrumpe en 2024. En el 108 y la torre no hay plaza marcada.
+ frente(-460.015,47.65,1.53,2.04,2.17,3.401), // jaume-108
+ frente(-458.78,84.725,1.536,2.15,2.17,2.551), // jaume-112
+ frente(-458.618,88.3,1.536,2.12,2.17,2.001), // jaume-114
+ frente(-443.077,110.175,-1.606,1.87,2.01,2.652), // jaume-23
+ frente(-440.539,180.1,-1.594,2.36,2.01,3.6), // jaume-torre
+ // Salida del paso peatonal 24883923, de Z = 67,5 a 70,3.
+ frente(-459.2,68.95,1.536,1.93,2.17,2.75), // paso-69
+ // B4.4. Gregal. La tapia da directamente a la fila de coches.
+ frente(-304.4,90.69,-3.071,0,1.41,2), // gregal-14
+ frente(-300.474,90.914,-3.071,0,1.46,2.755), // gregal-12
+ frente(-296.59,91.14,-3.071,0,1.51,.8) // gregal-12-pie
 ]
 
 // Colón se dibuja en ../../town.js. Sus cuatro bocas del 7 y el 9, entre
 // X = −853 y −838, no dejan entre ellas sitio para un coche. Se retiran
 // los dos que las tapaban ya colocados: así la serie que da la pintura
 // al resto de la ciudad conserva su orden.
-export const despejadas=[[-849.098,157.909],[-841.508,158.294]]
+// Tárrega es del mismo módulo. En el juego la acera norte mide unos 0,6 m y
+// no se llegaba a los portales 13 y 15. Al sur, al este de X = −837, las
+// fotos de 2024 muestran bordillo amarillo, bolardos y placas ante las
+// persianas, y la ortofoto no recoge ningún coche.
+export const despejadas=[[-849.098,157.909],[-841.508,158.294],
+ [-868.44,214.03],[-861.53,214.05],[-833.27,219.32],[-827.11,219.33],[-815.11,219.37]]
 function despeja(obstacles,parked){
  const centro=o=>[0,1].map(j=>o.p.reduce((v,q)=>v+q[j],0)/o.p.length)
  for(const p of despejadas){
@@ -48,7 +70,8 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
  draw(vista){
    marcasLote(vista)
    dibujaGlorietas(glorietas,vista)
- },mapped:true}
+   verja(vista)
+ },islands:[cierre],mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
  despeja(obstacles,parked)

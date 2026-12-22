@@ -84,8 +84,9 @@ export const perfiles=new Map([
 
 // Callejones de unos 3,3 m con doble sentido en el mapa: dos coches no se
 // cruzan. Quedan como acceso vecinal, sin tráfico de paso, igual que los
-// accesos laterales de A.
-export const acceso=new Set([1553629400,24884002,24884003,24884004])
+// accesos laterales de A. El vial 563917379, entre Peris y Albéniz, es un
+// patio sin salida con portón y placa de vado (pasaje.js).
+export const acceso=new Set([1553629400,24884002,24884003,24884004,563917379])
 
 // Glorietas: centro y radios leídos en la ortofoto, ±0,5 m. La de Mossén
 // Elíes es una explanada de asfalto con solo la base de la farola central.

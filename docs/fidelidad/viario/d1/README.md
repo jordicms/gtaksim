@@ -81,6 +81,8 @@ En V11 se leyó inicialmente 30 desde lejos. Se ha dado prioridad a las vistas m
 
 **Aplicado y comprobado.** Acera de loseta a ambos lados del puente, baranda, bandas de aproximación, STOP antes de Castelló y prohibición de giro. Las dos manos de Gual mantienen los bancos, palmeras y portales. La fila ante el centro de salud deja unos 3,96 m libres entre bandas y se retrae junto al banco y la reserva azul. En la [boca de Estadi](cruce.md) se comprueban el giro completo entre las dos curvas de bordillo y la loseta de la esquina de Marabrasa. Se comprueban los recorridos al ambulatorio y a las cancelas de Castelló. Ver `corts`, `ambulatorio`, `farja-desde-sur`, `alto-carles`, `instituto` y `reserva-bus`. Faltan medidas de las cancelas reales y del espacio de transferencia de la reserva.
 
+**Ajuste al unir D3.** El corte en X = −900 dejaba el final de las aceras de Camp de Farja y de Carles Salvador dentro de la calzada del puente, 11 cm por encima. Se ha abierto la boca que faltaba en cada una y la pista ciclista baja a la calzada. El trazado y los anchos no cambian. Está en la [ficha de D3](../d3/README.md#uniones-con-los-lotes-vecinos).
+
 ### −6,3 · glorieta, recinto y pabellón
 
 **Observado.** V25, V32–36, V51–53 y V94–99. El óvalo tiene talud, letras recortadas en seto y pieza vertical. Se distingue el cordón informal, el STOP del aparcamiento, las dos isletas pintadas y las balizas verdes.
