@@ -196,7 +196,7 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
  const roofs=new Surface()
  for(const [z,d,w,l,y] of [[975.2,14.4,6.31,16.9,6.5],[980.5,24.3,6.53,7.23,6.5],
       [1019,19,15,12,3.5],[917,22.4,12.6,13.2,6.5],[884.3,16,8.7,21,6.5],
-      [798.8,16.7,8.9,10.8,6.5],[762,16.57,10.86,49,6.5],[687,14.44,11,9.7,6.5]]){
+      [798.8,16.7,8.9,10.8,6.5],[762,16.57,10.86,49,6.5]]){
    const base=height(...pos(z,d))+y-.04
    const pt=(u,v,h=0)=>{const a=angle(z);return [street.x(z)+d+Math.cos(a)*u-Math.sin(a)*v,base+h,z+Math.sin(a)*u+Math.cos(a)*v]}
    const ridge=Math.max(.31,l/2-w*.32)
