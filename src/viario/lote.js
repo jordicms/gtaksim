@@ -6,6 +6,7 @@ import {fixtures} from './sites.js'
 import {pedestrianLines} from './traffic.js'
 import {buildingIndex,clamp,dist} from '../geo.js'
 import {contorno} from './glorieta.js'
+import {tapias} from './tapias.js'
 
 // Maquinaria común de los lotes posteriores al A (B1, B2…). Cada lote
 // aporta solo sus tablas. Ver ./b1 y ./b2.
@@ -70,6 +71,15 @@ export function despeja(puntos,obstacles,parked){
  }
 }
 
+// Distancia del eje a la tapia, interpolada en su tramo.
+function hasta(filas,s,k){
+ for(const [,lado,...q] of filas)if(lado===k&&s>=q[0]&&s<=q.at(-2)){
+   let i=2
+   while(i<q.length-2&&q[i]<s)i+=2
+   return q[i-1]+(q[i+1]-q[i-1])*(s-q[i-2])/(q[i]-q[i-2]||1)
+ }
+}
+
 // Un lote es un plan aparte con la misma forma que el de A. Así el plan
 // de A conserva sus tramos, pasos, vados, plazas y recuentos. `aceras`
 // fija el trasdós de la acera: [vía, lado, anchura] la mantiene constante
@@ -113,6 +123,11 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
      for(const b of r.bays)if(b.k===k)d=Math.max(d,fijo+b.width*clamp(Math.min(s-b.lo+.78,b.hi+.78-s)/.78,0,1))
      return d
    }
+ }
+ // Las tapias se conocen por tramos: fuera de ellos vale la sección.
+ for(const r of plan.runs.values()){
+   const filas=(tapias[nombre]??[]).filter(f=>f[0]===r.id)
+   if(filas.length)r.tapia=(s,k)=>hasta(filas,s,k)
  }
  // La isleta de cada glorieta es un sólido: no se cruza en coche ni a pie.
  plan.rings=lote.rings||[]
