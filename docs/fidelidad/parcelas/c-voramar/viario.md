@@ -4,6 +4,8 @@
 
 No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento. X y Z en metros del juego.
 
+> **Actualizado.** Las aceras acaban ya en la linde donde cabe el mínimo de 0,86 m. Los retiros de esta tabla son los de antes: los cierres no se han vuelto a generar. [Portones y aceras](../../viario-portones/README.md)
+
 ## La acera pisa la finca
 
 En estos tramos la acera o la calzada del juego entra en la finca del Catastro. El cierre se ha retirado hacia dentro lo que indica la última columna. Si se corrige la calle, basta repetir `scripts/parcelas-c-voramar/retiros.mjs` y `cortes.mjs` para que vuelva a la linde. El retiro máximo es de 2,20 m: donde aparece ese valor puede faltar más. Solo se listan los de medio metro o más.

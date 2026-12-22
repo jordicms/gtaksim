@@ -2,6 +2,8 @@
 
 Lo que afecta a aceras, bordillos, paseo o coches aparcados. En esta entrega no se ha tocado `src/viario/`. Las coordenadas son X y Z del juego; los anchos, en metros.
 
+> **Actualizado.** Las aceras acaban ya en la linde donde cabe el mínimo de 0,86 m. Los vados, las calzadas anchas y las plazas de Mas Vell siguen pendientes. [Portones y aceras](../../viario-portones/README.md)
+
 ## Paseo de Pilar Coloma
 
 - **Franja de arena entre el pavimento y las villas.** El suelo del paseo acaba a 5,3 m de su eje y las tapias están entre 7,2 y 9,9 m. Queda una banda de arena de 2 a 3,5 m de ancho entre Z −1180 y −835, y entre −815 y −796. En la ortofoto el pavimento llega hasta los muros. Habría que ensancharlo.
