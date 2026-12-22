@@ -79,6 +79,6 @@ function giros(plan){
  // El mapa une los dos ramales en un punto y los coches se quedaban de morro.
  for(const id of ramales){
    const t=r(id),bocas=[[-412.4,990.8],[-411.2,1052]]
-   t.lane=(al,semilla,e)=>e&&[e.from.p,e.to.p].some(p=>bocas.some(q=>dist(p,q)<.1))?1.3:0
+   t.lane=(al,semilla,e)=>e&&[e.from.p,e.to.p].some(p=>bocas.some(q=>dist(p,q)<.1))?1.12:0
  }
 }

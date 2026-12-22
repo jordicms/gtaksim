@@ -16,6 +16,8 @@ D8 cubre Z 1080 a 1260 desde la vía del tren hasta [D6](../d6/README.md). Los a
 
 **Aparcamiento.** El asfalto general asomaba a través del pavimento de Aquarama. Ya no se dibuja debajo.
 
+**Tráfico.** El camino estrecho del Tossalet a Seixa se bloqueaba junto a (−1420, 1100) hasta 157 s. Ahora se cruzan dos coches en las rectas y los codos se pasan por turno: 5 s de espera máxima.
+
 ## Estimado
 
 - **Firme de Seixa, del recinto y de las pistas.** No hay vista de calle. El color y los bordes salen de la ortofoto.
