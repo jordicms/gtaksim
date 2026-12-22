@@ -6,10 +6,10 @@ import {lindes,cortesLindes} from './lindes.js'
 const redondo=v=>+v.toFixed(3)
 // Hojas a ras de terreno por abajo y a nivel por arriba.
 const puerta=([,u,w,abierta],[c,leaf,h])=>abierta?{u,w}:({u,w,h,c,leaf:leaf==='barras'?'calada':leaf,recess:.113,scribed:true,...(leaf==='barras'&&{iron:'varillas'})})
-function fila(cp,{source,st},[a,b],j,gates,yard){
+export function fila(cp,{source,st},[a,b],j,gates,yard,zona='casco'){
  const L=Math.hypot(b[0]-a[0],b[1]-a[1]),{muro,reja,pilar,seto,jamba}=st
  const entries=gates.filter(g=>g[0]===j).sort((p,q)=>p[1]-q[1]).map(g=>puerta(g,st.hoja))
- const row={id:`casco-${cp}-${j}`,plot:cp,source:'F'+cp+(source==='E'?' · E':''),a,b,wall:muro,b4:true,pierLip:.014}
+ const row={id:`${zona}-${cp}-${j}`,plot:cp,source:'F'+cp+(source==='E'?' · E':''),a,b,wall:muro,b4:true,pierLip:.014}
  if(reja){row.top=reja;row.noRim=['lamas','lamasBlancas','liston','rejilla'].includes(reja[1])}
  if(yard!==undefined)row.yard=yard
  if(entries.length)row.entries=entries
