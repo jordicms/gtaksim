@@ -7,6 +7,7 @@ import {cornerPlan} from './esquinero.js'
 import {garagePlan} from './desnivel.js'
 import {dist} from '../geo.js'
 import {cortesB4} from '../parcelasB4/cierres.js'
+import {cortesB5} from '../parcelasB5/cierres.js'
 import {cortesB3} from '../parcelasB3/cierres.js'
 import {observedFronts} from './frentes.js'
 import {frontsA} from './cierres.js'
@@ -19,7 +20,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // Limit corrections to the indicated segment and to the documented
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
- ...cortesB3,...cortesB4,
+ ...cortesB3,...cortesB4,...cortesB5,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],

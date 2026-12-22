@@ -125,6 +125,7 @@ import {caminos} from './caminos.js'
 import {aldabas} from './aldabas.js'
 
 import {alzadosB4} from '../parcelasB4/alzados.js'
+import {alzadosB5} from '../parcelasB5/alzados.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -168,6 +169,7 @@ import {tamarindo} from './tamarindo.js'
 // shifted building index must never send a shop or a gate to its neighbour.
 export const surveyedFaces=[
  ...alzadosB4,
+ ...alzadosB5,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
