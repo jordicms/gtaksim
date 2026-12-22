@@ -32,7 +32,7 @@ const alternas=r=>{const n=Math.round(r.length/5.9);return Array.from({length:n>
 const fila=(r,v)=>r.length<9?{b:'',a:r.length>3?'V1.1#blanco':''}:
  v.levels>2?{b:'',a:['','~V1.4#blanco H1.1#blanco'],extra:{strips:alternas(r)}}:
  {b:'~P1#blanco R1.9#blanco',a:'~V1.9#4b5a57 Q1.6#blanco',extra:{strips:alternas(r)}}
-finca(5172,F,{tone:'#ecc877',trim:'blanco',marco:'blanco',azotea:'#b9795c',baranda:'balaustre',hierro:'blanco',hoja:'persiana',teja:'ridge',caida:.13,alero:.3,barro:'#c69a74',tejas:[18073,18076],aire:.9,bw:1.2,vuelo:.4,
+finca(5172,F,{tone:'#ecd69c',trim:'blanco',marco:'blanco',azotea:'#b9795c',baranda:'balaustre',hierro:'blanco',hoja:'persiana',teja:'ridge',caida:.13,alero:.3,barro:'#c69a74',tejas:[18073,18076],aire:.9,bw:1.2,vuelo:.4,
  lados:{n:fila,s:fila,e:fila,o:fila},salta:[18065,18066],
  vol:{...Object.fromEntries([18071,18072,18074,18075].map(b=>[b,{teja:undefined,remate:['barras',.9,2,'blanco']}])),
   ...Object.fromEntries([18067,18068,18069,18070].map(b=>[b,{tone:'#f3ead0',teja:'hip',tejas:[18067,18068,18069,18070],lados:{o:{b:'P1.1#gris'},n:{b:''},s:{b:''},e:{b:'v.6'}}}]))}})
@@ -51,5 +51,5 @@ promo(4995,'#7d8c99',N)
 promo(5002,'#4a4d4f',[])
 
 // Jaume I 200: dúplex mostaza con molduras blancas y cubierta plana
-finca(5000,F,{tone:'#c88a34',trim:'blanco',marco:'blanco',azotea:'#b9674b',zocalo:['#f4f2ea',.35],remate:['ático',.5,undefined,'#c88a34'],v:'blanco',hoja:'persiana',d:'#d9dad8',
+finca(5000,F,{tone:'#cf9f5c',trim:'blanco',marco:'blanco',azotea:'#b9674b',zocalo:['#f4f2ea',.35],remate:['ático',.5,undefined,'#cf9f5c'],v:'blanco',hoja:'persiana',d:'#d9dad8',
  lados:Object.fromEntries('neso'.split('').map(k=>[k,(r,v)=>r.length<2.4?{b:'',a:''}:v.levels>1?{b:r.length>5?'P1.1#blanco V2':'V1.6',a:r.length>5?'V1.5x.8 V1.7x.9':'V1.4x.8'}:{b:r.length>4?'S2.6#blanco P.9#blanco':'S2.4#blanco'}]))})
