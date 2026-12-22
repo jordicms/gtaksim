@@ -1856,7 +1856,7 @@ Abre `Brisa-Centro-Montana.html`. Hay 26 pares de capturas a 1440 × 810 con el 
 
 ## Publicación
 
-Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml` instala las dependencias, ejecuta las pruebas y publica solo la carpeta `dist/` en GitHub Pages. Se puede ejecutar a mano desde Actions. Para reproducir la entrega en local usa `npm ci` y `npm run pages`. Los 440 paquetes de zona se verifican antes de publicar. La rama `gh-pages` conserva la compilación inicial como respaldo y no interviene en las actualizaciones automáticas.
+Cada push a `main` activa GitHub Actions. El flujo `.github/workflows/pages.yml` instala las dependencias, ejecuta las pruebas y los recorridos en trabajos paralelos y, si pasan todos, publica solo la carpeta `dist/` en GitHub Pages. Se puede ejecutar a mano desde Actions. Para reproducir la entrega en local usa `npm ci` y `npm run pages`. Los 440 paquetes de zona se verifican antes de publicar. La rama `gh-pages` conserva la compilación inicial como respaldo y no interviene en las actualizaciones automáticas.
 
 ## Desarrollo local
 
