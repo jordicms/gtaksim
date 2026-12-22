@@ -4,6 +4,7 @@ import {beachStrip,offset} from './ratlla.js'
 import {crossBike,split,curb,inlandCurb,cycle,entrance,zebra} from './corte.js'
 import {streetFrame,curvedLight} from './coastProps.js'
 import {ribbon} from './ribbon.js'
+import {lotPlan} from './parcelasA/parcelas.js'
 
 const ivory='#f9f4e3',metal='#475452',blue='#21639b',yellow='#f8c74a'
 
@@ -106,8 +107,19 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
 
 function gardens({plan,plants,pine,palm,local,map}){
  const solid=buildingIndex(map.buildings.filter(b=>b.p.some(([x,z])=>x>-235&&x< -43&&z>133&&z<430)))
+ const walls=buildingIndex(lotPlan(map).obstacles)
  const rng=random(783)
- for(const [i,{p,l,style,side,z}] of plan.fences.entries()){
+ const plant=(i,{p,side,z})=>{
+   if(i%4)return
+   const [x,t]=offset(p,side*(3+rng()*1.7),0)
+   if(!solid(x,t,1.9)&&!walls(x,t,.6)&&!entrance(z,5.4)&&!plan.nearPath([x,t],2.42)){
+     const tree=side<0||rng()<.22?pine:palm
+     tree(x,t,6.32+rng()*3.92)
+   }
+ }
+ for(const [i,row] of plan.gardens.entries()){
+   const {p,l,style,side,measured}=row
+   if(measured){plant(i,row);continue}
    const stone=style==='stone',green=style==='green',slats=style==='slats'
    const cap=stone?.87:green?.48:slats?1.13:.77
    const c=stone?'#b57e63':slats?'#ae624e':'#f6ead6'
@@ -131,13 +143,7 @@ function gardens({plan,plants,pine,palm,local,map}){
      b(c,0,-l/2,.84,.325,1.85,.325)
      b(ivory,0,-l/2,1.77,.4,.109,.389)
    }
-   if(i%4===0){
-     const [x,t]=offset(p,side*(3+rng()*1.7),0)
-     if(!solid(x,t,1.9)&&!entrance(z,5.4)&&!plan.nearPath([x,t],2.42)){
-       const tree=side<0||rng()<.22?pine:palm
-       tree(x,t,6.32+rng()*3.92)
-     }
-   }
+   plant(i,row)
  }
 }
 

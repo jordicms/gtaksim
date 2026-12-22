@@ -111,7 +111,11 @@ test('Firme, vados, arena y farolas se generan sin coordenadas inválidas',()=>{
  corteBeach(sand,map,height)
  for(const surface of [paving,asphalt,paint,sand])assert.ok(surface.p.length&&surface.p.every(Number.isFinite))
  assert.equal(lights.length,8)
- assert.ok(trees.length>12)
+ // Los cierres medidos de B4.8 y B5 quitan la valla supuesta, no su arbolado.
+ assert.ok(trees.length>24)
+ const {gardens,fences}=map.street.corte
+ for(const side of [-1,1])assert.ok(gardens.some(t=>t.measured&&t.side===side))
+ assert.deepEqual(fences,gardens.filter(t=>!t.measured))
  for(const m of scene.children)assert.ok(m.instanceMatrix.array.every(Number.isFinite))
  for(const d of [-6.19,8.77])assert.equal(map.street.pavement(pos(279.8,d)),.033)
 })

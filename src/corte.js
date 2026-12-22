@@ -1,6 +1,6 @@
 import {clamp,dist,lineX,move,segment} from './geo.js'
 import {footprint,localPoint} from './ratlla.js'
-import {surveyedReturn} from './parcelasA/retornos.js'
+import {jardinesSur,surveyedReturn} from './parcelasA/retornos.js'
 import {avenidaMedida} from './parcelasB5/sur/avenida.js'
 import {trafficModel} from './vehicles.js'
 
@@ -85,15 +85,20 @@ export function cortePlan(map,obstacles=[],parked=[]){
  add('back',277.32,-5.59,.098)
  add('end',377.5,curb(377.5)+.22,.11)
  // Keep return walls out of both public passages and the service lanes.
+ // A surveyed fence replaces the inferred one, not the trees behind it.
+ const gardens=[]
  for(const side of [-1,1])for(let a=side<0?168:170.5;a<join;a+=2.35){
    const b=Math.min(join,a+2.35),z=(a+b)/2
    if(side<0&&(entrance(z,2)||z>338&&z<388))continue
    const edge=t=>pos(t,side>0?curb(t)+1.86:inlandCurb(t)-1.81)
    const start=edge(a),end=edge(b),l=dist(start,end)
    const p=[(start[0]+end[0])/2,(start[1]+end[1])/2,Math.atan2(end[0]-start[0],end[1]-start[1])]
-   if(nearPath(p,1.52)||surveyedReturn(map,side,p)||avenidaMedida(map,side,p))continue
+   if(nearPath(p,1.52)||surveyedReturn(map,side,p))continue
    const style=side<0?z<240?'rail':'green':z<209?'slats':z<279?'white':z<342?'stone':'rail'
-   fences.push({p,side,l,style,z})
+   const measured=jardinesSur(map,side,p)||avenidaMedida(map,side,p)
+   gardens.push({p,side,l,style,z,measured})
+   if(measured)continue
+   fences.push(gardens.at(-1))
    obstacles.push({p:footprint(p,.26,l)})
  }
  const island=[-197.25,365.5,-.136]
@@ -107,5 +112,5 @@ export function cortePlan(map,obstacles=[],parked=[]){
      d>right&&d<right+1.68)return zebra(t)||Math.abs(t-370)<2?.033:.115
    return 0
  }
- return {at,pos,cuts,marks,bays,paths,nearPath,fixtures,fences,pavement,island}
+ return {at,pos,cuts,marks,bays,paths,nearPath,fixtures,fences,gardens,pavement,island}
 }
