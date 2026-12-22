@@ -204,10 +204,17 @@ ${cuts.map(c=>' '+JSON.stringify(c)).join(',\n')}
 // Two gardens on one front split it where they meet, each half with its gate.
 const yards=new Map(estado?.yards),halves=new Map(estado?.halves)
 if(!estado){
-for(const [,series]of families.yards??[])for(const [k,t]of series.entries()){
- const n=series[k+1],own=rows.find(r=>r[0]===t[2])?.[1]
- if(!n||n[2]!==t[2]||!own)continue
- const ends=[[t[4],t[5]],[t[6],t[7]]].map(p=>p.map(v=>v/100)),next=[[n[4],n[5]],[n[6],n[7]]].map(p=>p.map(v=>v/100))
+// Los dos pueden venir de familias distintas si se tocan en la línea.
+const orilla=t=>[[t[4],t[5]],[t[6],t[7]]].map(p=>p.map(v=>v/100)),series=(families.yards??[]).map(([,g])=>g)
+const parejas=[
+ ...series.flatMap(g=>g.slice(1).map((n,k)=>[g[k],n])),
+ ...series.flatMap((g,k)=>series.slice(k+1).flatMap(h=>g.flatMap(t=>h.filter(n=>n[2]===t[2]&&orilla(t).some(p=>orilla(n).some(q=>dist(p,q)<.5))).map(n=>[t,n]))))
+]
+for(const [t,n]of parejas){
+ if(n[2]!==t[2])continue
+ const own=rows.find(r=>r[0]===t[2])?.[1]
+ if(!own)continue
+ const ends=orilla(t),next=orilla(n)
  const m=ends.sort((p,q)=>Math.min(...next.map(v=>dist(v,p)))-Math.min(...next.map(v=>dist(v,q))))[0]
  const j=own.map(([a,b],j)=>[segment(m,a,b),j]).sort((p,q)=>p[0]-q[0])[0][1],[a,b]=own[j],l=dist(a,b)
  const u=((m[0]-a[0])*(b[0]-a[0])+(m[1]-a[1])*(b[1]-a[1]))/l,cut=[0,1].map(k=>+(a[k]+(b[k]-a[k])*u/l).toFixed(2))
@@ -271,7 +278,8 @@ for(const [cp,lines]of rows){
      return place(f,w,span[span.length>>1]??f.L/2)
    })))console.log('sin sitio',cp,kind,frames.map(f=>f.name+' '+f.L.toFixed(1)).join(' | '))
  }
- for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
+ // Cada jardín deducido que se sustituye conserva su propia puerta.
+ for(const j of new Set([...halves.get(cp)??[],...Object.keys(patio(cp)).map(Number)]))if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
  if(v.mar&&!v.ciega){const f=fit.filter(f=>/Passeig/.test(f.name)).sort((p,q)=>q.L-p.L)[0];if(!f||!place(f,wide.p,f.L/2))console.log('sin puerta al mar',cp,frames.map(f=>f.heading.toFixed(0)+' '+f.name+' '+f.L.toFixed(1)).join(' | '))}
  if(!street.length)console.log('sin calle',cp,v.calle,frames.map(f=>f.name+' '+f.way.toFixed(1)+' '+f.L.toFixed(1)).join(' | '))
  result.push([cp,[lines,gates,patio(cp),...(v.mar?[frames.flatMap((f,j)=>/Passeig/.test(f.name)?[j]:[]),party.get(cp)]:[])]])

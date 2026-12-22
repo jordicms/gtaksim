@@ -4,7 +4,7 @@
 // vistas de calle fechadas. E: estimado por las casas iguales de la calle.
 // Los locales, el hotel y la obra del paseo conservan los suyos.
 //
-// `abierto` deja el hueco de un camino que entra en la finca: [frente, desde, hasta].
+// `abierto` deja el hueco de un camino o de una visita que entra en la finca: [frente, desde, hasta].
 //
 // Mismas piezas que parcelasC/casco/vallas.js.
 const cal='#f8f6f0',crema='#ece0c8',arena='#ddcfb4',hormigon='#b9b8b2',negro='#34383a',pardo='#4a3a30',nogal='#8a6040',gris='#8d9193',verde='#a9c492',tapa='#e9e6dd',piedra='#dcc8a2',ladrillo='#b67a63'
@@ -45,7 +45,7 @@ pon(4530,'E','Jaume',{muro:[.813,.213,ladrillo,'ladrillo'],reja:[.713,'barras',n
 pon(4531,'F','Jaume',{muro:[1.013,.213,cal],reja:[.687,'lamas','#4a4f53',2.013],jamba:[.387,1.787,cal],hoja:['#4a4f53','lamas',1.687]})
 pon(4532,'F','Jaume',{muro:[.987,.213,cal],jamba:[.387,1.713,cal,tapa],seto:seto(1.913),hoja:[cal,'lamasBlancas',1.613]})
 pon(4533,'E','Almenara',{muro:[.713,.213,crema],reja:[.713,'balaustre',cal,1.413],pilar:[.387,1.613,crema,tapa,undefined,5],seto:seto(1.787),hoja:[cal,'barras',1.587]})
-pon(4534,'E','Almenara',{muro:[.813,.313,piedra,'laja'],reja:[.713,'barras',negro,1.613],pilar:[.413,1.713,cal,tapa,undefined,5],seto:seto(1.787),hoja:[negro,'barras',1.613]})
+pon(4534,'E','Almenara',{muro:[.813,.313,piedra,'laja'],reja:[.713,'barras',negro,1.613],pilar:[.413,1.713,cal,tapa,undefined,5],seto:seto(1.787),hoja:[negro,'barras',1.613]},'p C',{abierto:[[1,.35,.61]]})
 pon(4535,'E','Almenara',{muro:[.813,.213,ladrillo,'ladrillo'],jamba:[.387,1.713,ladrillo,tapa],seto:seto(1.913),hoja:[pardo,'liston',1.613]})
 pon(4536,'E','Almenara|Columbretes',{muro:[.913,.213,cal],reja:[.687,'barras',negro,1.613],pilar:[.387,1.713,cal,tapa,undefined,5],seto:seto(1.787),hoja:[negro,'barras',1.613]})
 pon(4606,'F','Columbretes|Almenara|Algimia',{muro:[.813,.213,'#cfae7c'],reja:[.787,'barras','#7d2b34',1.613],pilar:[.387,1.713,'#cfae7c',tapa,undefined,5],seto:seto(1.813),hoja:['#7d2b34','barras',1.613]},'p p G')
