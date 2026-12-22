@@ -11,8 +11,10 @@ concurrency:
   group: brisa-pages
   cancel-in-progress: false
 
+# Las mismas comprobaciones que `npm run pages`, repartidas en paralelo. En un
+# solo trabajo rozaban el límite de tiempo. No se publica si falla alguna.
 jobs:
-  build:
+  pruebas:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -24,7 +26,42 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run pages
+      - run: npm run check
+
+  recorridos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        recorrido: [conduccion, historias, bartolo, litoral, guiado, desvio, recados, aeroclub]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run ${{ matrix.recorrido }}
+
+  build:
+    needs: [pruebas, recorridos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/pages.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
