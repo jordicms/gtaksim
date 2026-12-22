@@ -19,7 +19,8 @@ Seis casillas: X de −5 a 0, Z 4. Cinco tienen edificios.
 - **Bloques exentos.** `taller.js` deja describir cada lado de un edificio por su orientación. También dibuja marquesinas con paso por debajo y las casitas a dos aguas con porche en esquina.
 - **Cierres.** `vallas.js` dice cómo es el de cada finca y `node scripts/parcelas-d/lindes.mjs ametlers` mide por dónde pasa. Son 56 fincas y 120 puertas y portones.
 - **Lo que ya estaba.** Se conservan las tapias de Ferrandis Salvador, la bolera, El Barko, Rogesmar, Itinerantur, El Rincón de Paco y Bélgica.
-- **Límites.** Las fincas que cruzan Z 720 o Z 900 son de quien tiene más suelo. Norte hace 5017, 5184, 5007 a 5010, 5278, 5279 y 5662. Sur hace 5040, 5049, 5097, 5098 y 5107.
+- **Límites.** Las fincas que cruzan Z 720 o Z 900 son de quien tiene más suelo. Centro hace 4922, 5007 a 5010, 5017, 5178, 5184, 5278, 5279 y 5662. Sur hace 5040, 5049, 5097, 5098 y 5107.
+- **Fincas sin edificios.** 4924, 4925, 5014, 5043, 5052, 5105 y 5109 no tienen volúmenes en el Catastro. No se les ha añadido nada.
 
 ## Cómo mirar las parejas
 
