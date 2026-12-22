@@ -97,5 +97,12 @@
     "-9,4": "sin calzada",
     "-8,5": "sección",
     "-9,5": "sin calzada"
+  },
+  "D8": {
+    "-9,6": "sección",
+    "-8,6": "sección",
+    "-7,6": "sección",
+    "-6,6": "sección",
+    "-5,6": "sin calzada"
   }
 }

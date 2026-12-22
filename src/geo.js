@@ -222,7 +222,10 @@ export function elevation(map){
    if(parque&&x> -1104&&x< -824&&z>1037&&z<1284){
      const u=clamp(Math.min((x+1104)/17,(-824-x)/26,(z-1037)/25,(1284-z)/43),0,1)
      const a=clamp((x+1049)/15,0,1),b=clamp((x+910)/41,0,1)
-     const bed=29.97-1.48*a*a*(3-2*a)-5.29*b*b*(3-2*b)
+     // Fuera del seto del parque, el camino del sur baja en 95 m y no en 15.
+     const e=clamp((z-1229.5-(x+1053)*.273)/3,0,1),l=clamp((x+1085)/95,0,1)
+     const salto=1.48*((1-e)*a*a*(3-2*a)+e*l*l*(3-2*l))
+     const bed=29.97-salto-5.29*b*b*(3-2*b)
      const park=value+(bed-value)*u*u*(3-2*u)
      // The changing rooms stand on a short level shelf, parallel to
      // the service road, below the path that leads to the picnic area.
