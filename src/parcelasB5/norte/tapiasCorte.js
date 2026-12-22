@@ -42,22 +42,22 @@ const corte53={id:'corte-53',plot:1329,source:'51ad',a:[-145.2,-292.7],b:[-148.2
  ...screen([[5.613,21.413]],1.713,.713,.187,.813,'#6f8f55'),numbers:[[21.813,1.387,'APARTAMENTOS',.087,'#34466b',white,.013]],
  araucarias:[[15.613,5.813,11.413,3.613]],specimens:[[12.013,2.613,3.013,'copa',1.813]]}
 // CP 1331 · number 55. Long low wall under two old pepper trees.
-const corte55={id:'corte-55',plot:1331,source:'51ac',a:[-148.2,-267.8],b:[-153.1,-226.8],wall:[1.013,.213,white,'viejo',cap],
+const corte55={id:'corte-55',plot:1331,source:'51ac',a:[-148.2,-267.8],b:[-153.08,-227],wall:[1.013,.213,white,'viejo',cap],
  entries:[leaf(2.613,3.413,1.087,white,'lamasBlancas',{single:true,back:'#d4d2ca'}),leaf(36.713,4.013,1.087,white,'lamasBlancas',{single:true,back:'#d4d2ca'})],
- piers:[post(.613,.387,1.213,white,cap),post(4.613,.387,1.213,white,cap),post(34.413,.413,1.213,white,cap),post(39.013,.413,1.213,white,cap),post(41.013,.387,1.213,white,cap)],
+ piers:[post(.613,.387,1.213,white,cap),post(4.613,.387,1.213,white,cap),post(34.413,.413,1.213,white,cap),post(39.013,.413,1.213,white,cap),post(40.787,.387,1.213,white,cap)],
  boxes:[box(6.013,.713,.313,.413)],trees:[[10.013,3.413,5.613,'copa',1.228],[25.613,3.413,5.813,'copa',1.277],[31.613,3.213,5.213,'copa',1.221]]}
 
 // CP 1272 · Ordesa. White piers and two dark timber rails, two ochre
 // sliding gates and three rows of metal car shelters behind them.
 const rails=(...spans)=>spans.flatMap(([l,r])=>planks(l,r,.487,2,.387,.147,wood,.067,.071))
 const ribs={wall:[.213,.213,white,'viejo']}
-const A=[-153.3,-225.1],B=[-154.1,-217.8],C=[-155.6,-205.2],D=[-157.5,-188.6]
+const A=[-153.35,-224.62],B=[-154.1,-217.8],C=[-155.6,-205.2],D=[-157.5,-188.6]
 const inA=local(A,B),inB=local(B,C)
 const shed=(points,n,tilt)=>({points,n,tilt,top:2.387,colour:'#a5604a',metal:'#6e4238'})
 const ochreGate=u=>leaf(u,3.887,1.213,ochre,'lisa',{single:true})
 const ordesa=[
- {id:'corte-ordesa-norte',plot:1272,source:'51ab',a:A,b:B,...ribs,bands:rails([.213,2.013]),entries:[ochreGate(5.087)],
-   piers:[post(.187,.287,1.213,white,cap),post(2.487,.913,1.387,white,cap),post(7.147,.213,1.387,white,cap)],boxes:[box(2.487,.587,.187,.987)],
+ {id:'corte-ordesa-norte',plot:1272,source:'51ab',a:A,b:B,...ribs,bands:rails([.213,1.587]),entries:[ochreGate(4.613)],
+   piers:[post(.187,.287,1.213,white,cap),post(2.013,.913,1.387,white,cap),post(6.687,.213,1.387,white,cap)],boxes:[box(2.013,.587,.187,.987)],
    canopies:[shed([[-152.913,-224.413],[-152.513,-222.213],[-106.387,-225.587],[-106.587,-227.787]].map(inA),6,-.287)]},
  {id:'corte-ordesa',plot:1272,source:'51aa',a:B,b:C,...ribs,bands:rails([.413,3.613],[3.913,7.113],[8.387,12.387]),
    piers:[post(.213,.387,1.387,white,cap),post(3.763,.287,1.213,white,cap),post(7.747,1.213,1.387,white,cap),post(12.487,.387,1.387,white,cap)],numbers:[[7.747,1.087,'ORDESA',.147,'#4b4945',white,.031]],

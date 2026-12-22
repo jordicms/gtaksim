@@ -24,10 +24,10 @@ const ordesa=[
 // CP 1330 · Venecia. Pale rubble plinth, stone piers, white bars.
 const rubble=(h,c=stone)=>({wall:[h,.293,c,'mamposteria'],pierFinish:'mamposteria',noRim:true})
 const pot=u=>post(u,.413,.513,'#efece4',cap,'tiestoClaro')
-const venecia={id:'artola-venecia',plot:1330,source:'51ba',a:[-43.3,-234.7],b:[-46.8,-270.6],...rubble(.813),top:[.787,'barras',white,1.813],
- entries:[leaf(18.387,1.413,1.487,white,'barras',{iron:'varillas'}),leaf(33.013,3.013,1.513,white,'lisa',{back:'#d9d7cf'})],
- piers:[.313,4.813,9.313,13.413,17.287,19.487,23.187,27.187,31.113,34.913].map(u=>post(u,.587,1.687,stone,'#a99a83')),
- numbers:[[19.487,1.487,'VENECIA',.087,'#34509a',white,.013]],...screen([[.713,17.013],[19.813,31.013]],1.513,.913,.413,.113,green),fronds:[palm(6.813,3.813,8.813,1.087)],fans:[palm(12.413,5.813,9.213,.987),palm(26.813,4.613,8.213,.887)]}
+const venecia={id:'artola-venecia',plot:1330,source:'51ba',a:[-43.43,-236.03],b:[-46.8,-270.6],...rubble(.813),top:[.787,'barras',white,1.813],
+ entries:[leaf(17.05,1.413,1.487,white,'barras',{iron:'varillas'}),leaf(31.676,3.013,1.513,white,'lisa',{back:'#d9d7cf'})],
+ piers:[.313,3.476,7.976,12.076,15.95,18.15,21.85,25.85,29.776,33.576].map(u=>post(u,.587,1.687,stone,'#a99a83')),
+ numbers:[[18.15,1.487,'VENECIA',.087,'#34509a',white,.013]],...screen([[.713,15.676],[18.476,29.676]],1.513,.913,.413,.113,green),fronds:[palm(5.476,3.813,8.813,1.087)],fans:[palm(11.076,5.813,9.213,.987),palm(25.476,4.613,8.213,.887)]}
 // CP 1329 · Artola 27. The same rubble under one continuous hedge.
 const artola27={id:'artola-27',plot:1329,source:'51bb',a:[-46.8,-270.6],b:[-47.4,-283.5],...rubble(.813),entries:[leaf(2.013,1.187,1.613,wood,'barras',{iron:'varillas'}),leaf(11.213,1.187,1.687,white,'lisa')],
  piers:[.313,3.113,7.013,10.213,12.387].map(u=>post(u,.513,1.713,stone,'#a99a83')),...screen([[3.413,9.913]],1.687,.913,.347,.113,green)}
