@@ -60,7 +60,7 @@ const reciente=(r,v)=>{
  if(r.length>9&&(m==='n'||m==='s'))return {tone:'#f1f1ee',b:'~N2.6 V1.4x1.4#negro',a:'~V1.5x1.5#negro',aire:1.6}
  return r.length>5?{b:vanos('N',r,4,.5),a:'T3.2 V1.4',hondo:1.4}:r.length>1.8?{b:'',a:r.length>3?'H2':'V1.1'}:{b:'',a:''}
 }
-finca(4626,F,{tone:'#565a5e',trim:'#6a6e72',azotea:'#a9a49a',liso:true,baranda:'barras',hierro:'#2f3336',dentro:'#6a6e72',v:'#3a3e42',hoja:'vidrio',puerta:'vidrio',vuelo:.6,remate:['barras',.95,4,'#3a3e42'],
+finca(4626,F,{tone:'#6e7276',trim:'#83878a',azotea:'#a9a49a',liso:true,baranda:'barras',hierro:'#2f3336',dentro:'#83878a',v:'#3a3e42',hoja:'vidrio',puerta:'vidrio',vuelo:.6,remate:['barras',.95,4,'#3a3e42'],
  lados:lados(reciente),vol:cada([15382,15387,15391,15392,15386,15381].filter(b=>[15382,15387,15392].includes(b)),{tone:'#e9e8e3',remate:undefined,teja:'hip',caida:.2,barro:'#55606e',cubre:'pizarra',lados:lados(reciente)})})
 
 // Ferrandis Salvador 134: amarillo pálido, forjados verdes y barandas blancas.
