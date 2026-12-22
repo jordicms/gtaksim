@@ -29,7 +29,8 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(labels.length,79)
  // El solar del colegio Santa Àgueda es patio abierto: sus cinco lados a la
  // Comba dejan de contar como fachada.
- assert.equal(fronts.size,1229)
+ // Dos cuerpos volados de Castelló y Bodolz tampoco cuentan.
+ assert.equal(fronts.size,1227)
  assert.equal(directory.reduce((n,r)=>n+r.faces,0),1753)
  // La fachada principal de Sapa Nails da a Les Creus. El segundo panel
  // hacia Bayer pertenece al mismo local y no añade otra entrada.

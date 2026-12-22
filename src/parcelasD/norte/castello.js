@@ -35,6 +35,6 @@ finca(4934,F,{tone:'#ecdfbd',trim:'#f2ead2',b:'~V1.2x1.6#pardo',bb:'~V1.2x1.6#pa
  vol:{16859:{teja:'ridge',caida:.2,alero:.4},16858:{teja:'hip',caida:.17,alero:.4}}})
 conserva(16857)
 
-// 43 · taller y vivienda junto a Corts, casilla -7,3. Sin foto útil.
+// 43 · taller y vivienda junto a Corts, casilla -6,3. Sin foto útil.
 finca(43,E,{tone:'#e4ddcd',trim:'#cfc6b3',b:'~V1.3#gris',bb:'~V1.3#gris',a:'~V1.3#gris',bp:'~V1.4x1#gris',ap:'~V1.2#gris',hueco:2.8,hoja:'media',azotea:'#a9a69c'})
 for(const bu of [13871,13872,13874])conserva(bu)
