@@ -126,6 +126,7 @@ import {aldabas} from './aldabas.js'
 
 import {alzadosB4} from '../parcelasB4/alzados.js'
 import {alzadosB5} from '../parcelasB5/alzados.js'
+import {alzadosB2} from '../parcelasB2/alzados.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -170,6 +171,7 @@ import {tamarindo} from './tamarindo.js'
 export const surveyedFaces=[
  ...alzadosB4,
  ...alzadosB5,
+ ...alzadosB2,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
