@@ -58,7 +58,7 @@ a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{marg
 @media(max-height:500px) and (orientation:landscape){
 }
 </style>
-<header><strong><span>BRISA</span> &nbsp; Parcelas · B4.1 a B4.6</strong><small id="serie"></small></header>
+<header><strong><span>BRISA</span> &nbsp; Parcelas · B4</strong><small id="serie"></small></header>
 <nav aria-label="Puntos de observación">
  <select id="ruta" aria-label="Recorrido"></select>
  <select id="grupo" aria-label="Casilla"></select>
@@ -85,12 +85,13 @@ a{color:var(--sea);text-underline-offset:3px}summary{cursor:pointer}details{marg
 <script src="vistas.js"></script>
 <script src="vistas-este.js"></script>
 <script src="vistas-oeste.js"></script>
+<script src="vistas-sur.js"></script>
 <script>
 const el=k=>document.getElementById(k)
 const controls=['grupo','vista','perfil','corte','par','antes','despues']
 const [group,view,quality,divider,pair,left,right]=controls.map(el)
 // Cada entrega guarda sus imágenes en su propia carpeta.
-const series={'vistas':pares,'vistas-este':paresEste,'vistas-oeste':paresOeste}
+const series={'vistas':pares,'vistas-este':paresEste,'vistas-oeste':paresOeste,'vistas-sur':paresSur}
 const vistas=Object.entries(series).flatMap(([dir,list])=>list.map(p=>({...p,dir})))
 const sectors=[...new Set(vistas.map(a=>a.sector))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))
 const add=(list,label,value)=>list.add(new Option(label,value))
