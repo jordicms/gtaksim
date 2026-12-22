@@ -8,6 +8,7 @@ import {suspended} from '../src/civic.js'
 import {matches} from '../src/parcelasA/alzados.js'
 import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosECentro} from '../src/parcelasE/centro/alzados.js'
+import {avenidaECentro} from '../src/parcelasE/centro/avenida.js'
 import {limitesECentro,cortesECentro} from '../src/parcelasE/centro/cierres.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
@@ -73,4 +74,11 @@ test('E centro · los muros dejan sitio a un coche y un metro a cada lado',()=>{
    if(Math.min(...[a,b].map(q=>Math.hypot(q[0]-r.a[0],q[1]-r.a[1])))>r.length+l+5)continue
    for(let u=0;u<=r.length;u+=.5)assert.ok(segment(...r.point(u),a,b).d>1.96,r.id+' estrecha '+name)
  }
+})
+test('E centro · los cierres dejan libres los caminos a pie y Ferrandis no repite valla',()=>{
+ for(const r of rows)for(const {walk,id,p}of data.roads)if(walk)for(let i=1;i<p.length;i++){
+   if(Math.hypot(p[i][0]-r.a[0],p[i][1]-r.a[1])>r.length+400)continue
+   for(let u=0;u<=r.length;u+=.5)assert.ok(segment(...r.point(u),p[i-1],p[i]).d>.95,r.id+' corta el camino '+id)
+ }
+ for(const {side,z}of map.street.terrers.fences)assert.ok(!avenidaECentro(map,side,z),side+' '+z)
 })

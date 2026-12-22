@@ -1,5 +1,5 @@
 import {finca} from './obra.js'
-// Casilla -3,8 · Jaume I, l'Azahar, Xarq Al-Andalus y el arranque de Severo Ochoa.
+// Casilla -3,8 · Jaume I, l'Azahar, Xarq Al-Andalus y el arranque de les Barraques.
 const F='Catastro, foto de abril de 2017, y ortofoto PNOA de 2024'
 const blanca={tone:'#f3f1ea',trim:'#dedcd4',v:'blanco',hoja:'persiana'}
 // La teja vieja de esta zona es parda: tinte frío sobre la teja del juego.
@@ -49,7 +49,7 @@ finca(4841,F,{...blanca,mira:0,b:'~R1.3#blanco',bb:'~R1.6#blanco',a:'R1.4x1.2#al
  bajos:{b:'~R1.4#blanco',bb:'~H2.2#aluminio',teja:'lean',caida:.17,alero:.42}})
 finca(4842,F,{...blanca,mira:0,b:'V1.6#blanco P1.2#nogal V1.6#blanco V1.6#blanco',bb:'~H2.2#aluminio',bp:'~V1.6#blanco',teja:'hip',caida:.17,alero:.62,barro:'#d48a72',zocalo:['#b9704e',.6,'ladrillo']})
 
-// ─── Severo Ochoa, acera de tierra ───
+// ─── les Barraques, acera de tierra ───
 // Villa rosada de teja parda con frontón sobre la entrada.
 finca(4660,F,{tone:'#eed9cb',trim:'#f6f1ea',mira:0,b:'V1.6#nogal _1 A1.9#nogal _1 V1.6#nogal',bp:'~V1.6#nogal H2.2#nogal',v:'nogal',hoja:'media',teja:'hip',caida:.2,alero:.66,barro:parda,
  bajos:{},vol:{15632:{b:'~N2.4',bp:'~N2.6'},15631:{bp:'~H2.4#nogal'}}})

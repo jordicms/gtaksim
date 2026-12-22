@@ -1,6 +1,6 @@
 import {finca} from './obra.js'
 // Casillas -1,9 y -2,9 · La Punta: frente de mar de Ferrandis, las torres de
-// la acera de tierra y las casas pareadas de Severo Ochoa.
+// la acera de tierra y las casas pareadas de Sant Roc.
 const F='Catastro, foto de abril de 2017, y ortofoto PNOA de 2024'
 const blanca={tone:'#f3f1ea',trim:'#dedcd4',v:'blanco',hoja:'persiana'}
 const parda='#a9a7a4'
@@ -51,7 +51,7 @@ finca(4677,F,{tone:'#a9d3b4',trim:'#f3f6f1',mira:180,liso:true,v:'blanco',hoja:'
  vol:{15690:{rumbos:undefined,ap:'v.6',franja:undefined},15694:{rumbos:{S:{b:'~N2.4',a:'~T3.8'}}},...Object.fromEntries([15692,15695,15696,15697].map(bu=>[bu,{rumbos:{E:{b:'N2.6',a:'~T4'},O:{b:'N2.4',a:'T2.8'},N:{b:'N2.4',a:'T2.8'},S:{b:'N2.4',a:'T2.8'}},tone:'#f3f6f1'}]))},
  cocheras:{15689:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2},15691:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2}}})
 
-// ─── Severo Ochoa: ocho casas pareadas de hastial común ───
+// ─── Sant Roc: ocho casas pareadas de hastial común ───
 // Cada pareja comparte cubierta: el agua baja desde la medianera.
 const pareada={mira:180,b:'O2.6#nogal _1 V1.3#blanco D1.1#nogal',a:'T2.7 V1.2#blanco V1.2#blanco',bp:'~V1.2#blanco',ap:'~V1.1#blanco',v:'blanco',hoja:'persiana',baranda:'barras',hierro:'negro',hondo:1.5,teja:'lean',caida:.15,alero:.3,barro:'#d49a7c',hueco:1.7}
 const porche={b:'~N2.6',bp:'~N2.6',teja:'lean',caida:.17,barro:'#d49a7c'}
@@ -69,5 +69,5 @@ finca(4695,F,{...blanca,tone:'#a9a6a0',b:'D.9#gris',bp:'D.9#gris',teja:'lean',ba
 // Club: cuerpo bajo blanco de teja, umbráculo de madera y muro largo.
 finca(4684,F,{...blanca,mira:225,b:'~V1.5#nogal P1.2#nogal',bb:'~V1.4#nogal',bp:'~V1.4#nogal',hoja:'mallorquina',v:'nogal',teja:'hip',caida:.13,alero:.4,barro:'#d9a585',
  vol:{15754:{b:'',bb:'',bp:'D1#nogal',teja:'hip'}},cocheras:{15753:{vigas:14,chapa:'#b07f52',postes:'#8a5a3a',paso:5,top:2.7}},suelos:[15755]})
-// Pinar con piscina ovalada: cubierta ligera junto a Severo Ochoa, estimada.
+// Pinar con piscina ovalada: cubierta ligera junto a Ferrandis, estimada.
 finca(4696,F,{...blanca,cocheras:{15781:{chapa:'#b9bbb4',postes:'#8b8d8c',paso:5}}})

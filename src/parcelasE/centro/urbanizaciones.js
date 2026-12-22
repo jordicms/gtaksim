@@ -1,6 +1,6 @@
 import {finca} from './obra.js'
 // Casillas -4,8 y -5,8 · Las cuatro urbanizaciones entre Jordi de Sant Jordi,
-// Xarq Al-Andalus y Severo Ochoa, y la caseta del camino.
+// Xarq Al-Andalus y les Barraques, y la caseta del camino.
 const F='Catastro, foto de abril de 2017, y ortofoto PNOA de 2024'
 const blanca={tone:'#f3f1ea',trim:'#dedcd4',v:'blanco',hoja:'persiana'}
 const parda='#a9a7a4'
@@ -33,3 +33,8 @@ finca(4831,F,{tone:'#f0dfa8',trim:'#f6eed6',mira:180,b:'~H1.8#blanco V1.3#blanco
 // Caseta blanca abandonada entre eucaliptos, cubierta plana y hiedra. La
 // pintada de la foto no se copia.
 finca(4400,F,{tone:'#e3e0d8',trim:'#cfcbc1',mira:45,b:'V1.7x.7#humo _2 v.6#humo _3 v.6#humo',bb:'v.6#humo _2 N1.2',bp:'~v.6#humo',v:'humo',hoja:'carbon',visera:[.2,.24,'#8f9a72'],azotea:'#7f8a5f'})
+// CP 4829. Caseta eléctrica en el jardín común: ciega, con dos puertas
+// metálicas y remate granate. Su parcela es la propia planta de la caseta y el
+// plano la reparte a la finca que la rodea, por eso se escribe a mano.
+const caseta=[[-616.6,1445.8],[-613.9,1446.4],[-614.7,1450.3],[-617.5,1449.8]]
+export const casetaElectrica=caseta.map((p,i)=>[16314,i,p+'/'+caseta[(i+1)%4]+'/1','Catastro, foto de abril de 2017',{tone:'#eceae2',trim:'#8d5a50',roofTone:'#a89c94',ground:i===1?[[.3,1.2,'lacado',.06,2.25,'#c9cdcd',null],[.78,.8,'lacado',.06,2.1,'#c9cdcd',null]]:[],upper:[],plain:true,lightJoinery:true}])

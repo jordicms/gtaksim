@@ -157,9 +157,14 @@ for(const cp of estado?[]:fincas){
  }
  // A stretch left open to the street splits its front in two.
  const whole=[...lines]
- for(const [j,from,to]of vallas.get(cp).abierto??[]){
-   const [a,b]=lines[j],at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
-   lines.splice(j,1,...[[0,from],[to,1]].filter(([l,r])=>(r-l)*dist(a,b)>.9).map(([l,r])=>[at(l),at(r)]))
+ // Positions refer to the measured fronts, whatever else is opened.
+ const gaps=Map.groupBy(vallas.get(cp).abierto??[],g=>g[0])
+ for(const j of [...gaps.keys()].sort((p,q)=>q-p)){
+   if(!lines[j])throw Error('frente '+j+' inexistente en '+cp)
+   const [a,b]=lines[j],at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],keep=[]
+   let u=0
+   for(const [,from,to]of gaps.get(j).toSorted((p,q)=>p[1]-q[1])){keep.push([u,from]);u=to}
+   lines.splice(j,1,...[...keep,[u,1]].filter(([l,r])=>(r-l)*dist(a,b)>.9).map(([l,r])=>[at(l),at(r)]))
  }
  rows.push([cp,lines.map(s=>s.map(v=>v.map(x=>+x.toFixed(2))))])
  for(const [a,b]of [...whole,...party.get(cp)??[]]){

@@ -52,7 +52,7 @@ finca(4804,F,{tone:'#eadfc4',trim:'#ddcfae',mira:180,liso:true,v:'claro',hoja:'p
 finca(4805,F,{...blanca,tone:'#f5f3ee',trim:'#f5f3ee',mira:180,b:'V.7x.8#pardo _2 V.7x.8#pardo',a:'V.7x.8#pardo',bp:'~v.6#pardo D1#pardo V.9x1#pardo',ap:'~V.8x1#pardo _1 V.8x1#pardo',hoja:'mallorquina',v:'pardo',azotea:'#e4e2dc',hueco:1.4,remate:['ático',.55,2],
  bajos:{bp:'~D.95#pardo V.9x1#pardo O2.2#pardo',remate:undefined}})
 
-// ─── Eivissa y la Punta ───
+// ─── Eivissa ───
 // Cinco plantas amarillo crema: terrazas corridas con barandilla blanca.
 finca(4796,F,{tone:'#f1e7bf',trim:'#d9b7a2',mira:0,liso:true,v:'blanco',hoja:'persiana',baranda:'barras',hierro:'blanco',vuelo:1.15,azotea:'#b05a4a',visera:[.3,1.05,'#e7dcb6'],franja:'#d9b7a2',
  rumbos:{N:{b:'~V1.5#blanco P1.2#carbon',a:'B7.6 B7.6'},S:{b:'~V1.5#blanco',a:'B7.6 B7.6'},E:{b:'~V1.3#blanco',a:'~V1.3#blanco V1.3#blanco'},O:{b:'~V1.3#blanco',a:'~V1.3#nogal V1.3#blanco'}},vol:{16049:{rumbos:undefined,ap:'~v.6',visera:undefined,franja:undefined}}})
@@ -62,7 +62,7 @@ finca(4797,F,{tone:'#dcd9d0',trim:'#ece9e1',mira:90,liso:true,v:'blanco',hoja:'p
  rumbos:{N:{b:'~V1.4#blanco',a:'~V1.3#blanco V1#blanco'},S:{b:'~V1.4#blanco',a:'~V1.3#blanco V1#blanco'},E:{b:'~V1.4#blanco P1.3#carbon',a:'~V1.3#blanco V1.1#blanco'},O:{b:'~V1.3#blanco',a:'~Q2.6 V1.1#blanco'}},
  vol:{...galeria,16054:{rumbos:{N:{b:'N2.4',a:'~T3.4'},NE:{b:'',a:'T1'}}},16061:{rumbos:{S:{b:'N2.4',a:'~T3.4'},O:{b:'',a:'T2.4'}}},16051:{rumbos:undefined,ap:'',b:''},16056:{rumbos:undefined,ap:'~v.6'},16060:{rumbos:undefined,ap:'~v.6'}}})
 
-// ─── Astoria, acera de tierra ───
+// ─── Les Barraques ───
 // Hotel Montreal: el ala de balcones, la entrada y los letreros ya estaban
 // hechos. Se completan los testeros, los cuerpos altos y los salones bajos.
 finca(4679,F,{tone:'#e9b877',trim:'#efe3c6',mira:0,b:'~H2.6#carbon',a:'~V1.2#blanco',bb:'~H2.4#carbon',bp:'~H2.4#carbon',ap:'~V1.2#blanco',hoja:'persiana',v:'blanco',liso:true,azotea:'#e8e6df',

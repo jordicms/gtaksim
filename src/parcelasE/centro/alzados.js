@@ -3,8 +3,8 @@
 import {filas} from './obra.js'
 import './ferrandis.js'
 import './jaume.js'
-import './urbanizaciones.js'
+import {casetaElectrica} from './urbanizaciones.js'
 import './punta.js'
 import './gimeno.js'
 
-export const alzadosECentro=filas()
+export const alzadosECentro=[...filas(),...casetaElectrica]
