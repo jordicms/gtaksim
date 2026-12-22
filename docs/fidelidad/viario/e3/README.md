@@ -1,0 +1,30 @@
+# Viario E3 · La glorieta de la Gran Avinguda, Gimeno Tomás y la Punta
+
+[Antes y después](comparar.html) · [Fuentes](fuentes.md)
+
+E3 cubre Z 1620 a 1800 entre [E2](../e2/README.md), [E4](../e4/README.md) y Ferrandis Salvador. Los anchos son lecturas en planta con ±0,5 m, no un levantamiento.
+
+| Casilla | Estado | Qué hay ahora |
+|---|---|---|
+| `−5,9` | sección | Severo Ochoa, la Punta y Ferrocarril con acera, coches y farolas. La senda pasa a gris y sigue paralela a la calle. |
+| `−4,9` | sección | Gimeno Tomás de doble sentido con su hilera de pinos. Los dos aparcamientos públicos, antes de tierra, están asfaltados y pintados. |
+| `−3,9` | sección | Glorieta con isleta, cedas, cuñas y bandas verdes. Gran Avinguda, los dos carriles del supermercado, Almenara y la losa de les Barraques. |
+| `−2,9` | sección | Gimeno Tomás de dirección única con cordón a la izquierda. Sant Roc, fondo de saco de un carril. |
+| `−1,9` | sin calzada | Paseo y playa. |
+
+En la glorieta, quien entra cede a quien ya gira. Los coches que salen y los que entran por el mismo lado van cada uno por su derecha: antes se quedaban de morro y la cola pasaba de un minuto.
+
+## Estimado
+
+- **Forma de las cuñas verdes** a poniente y a levante de la glorieta.
+- **Plazas pintadas** de los aparcamientos: la dirección es la de la ortofoto; el número es aproximado. Los coches de dentro no se dibujan.
+- **Farolas** leídas por su sombra.
+
+## Pendiente
+
+- Entre X −345 y −340 una tapia del juego llega casi a la calle y la acera de Gimeno Tomás baja a 1 m.
+- Los accesos interiores de los aparcamientos siguen el trazado del mapa.
+
+## Comprobado
+
+[Pruebas](../../../../test/viario-e3.test.mjs) de empalmes con E2, pendientes, aceras, carriles, cebras y anillo. Doce rutas en coche sin contacto, tráfico, recorrido a pie y llegada a los ocho comercios. Datos en [recorridos.json](../../../../scripts/viario-e3/recorridos.json).

@@ -155,12 +155,13 @@ export function curbs({runs,closures},map,setbacks,lot){
    const o=interval(id,k,a,b)
    if(o)runs.get(id).bays.push({...o,width,type,...(inset?{inset}:{})})
  }
- for(const [id,n,left,right] of crossings){
+ // `par`: vía gemela de sentido contrario que cruza la misma cebra.
+ for(const [id,n,left,right,par] of crossings){
    const r=runs.get(id)
    if(!r)continue
    const s=r.chain(n),p=r.at(s),station=id===105892228&&runs.get(69908686)
    const end=station&&station.at(station.chain(-153.1))
-   const a=end?yaw(p,end)-Math.PI/2:left?Math.PI:r.angle(s)
+   const a=end?yaw(p,end)-Math.PI/2:left&&!par?Math.PI:r.angle(s)
    const l=left??edge(r,s,-1),h=right??edge(r,s,1)
    // The long zebra is a single crossing in the orthophoto. The mapped
    // nodes at either end are intersections, not separate crossings.
@@ -172,12 +173,14 @@ export function curbs({runs,closures},map,setbacks,lot){
    if(closures)for(const [key,k] of [['from',-1],['far',1]])
      while(mark[key]>1&&closures(...move(p,a,0,k*mark[key]),.42))mark[key]-=.02
    marks.push(mark);r.marks.push(mark);r.cuts.push({s,width:3.26})
+   const gemela=par&&runs.get(par)
+   if(gemela)gemela.cuts.push({s:gemela.project(...p).s,width:3.26})
    if(end)station.cuts.push({s:station.chain(-153.1),width:3.93})
    if(id===586081313){
      const adjoining=runs.get(23920891)
      if(adjoining)adjoining.cuts.push({s:adjoining.length,width:3.26})
    }
-   if(left)for(const other of [223025593,246433481]){
+   if(left&&!par)for(const other of [223025593,246433481]){
      const arm=runs.get(other)
      if(arm)arm.cuts.push({s:arm.chain(n),width:3.26})
    }

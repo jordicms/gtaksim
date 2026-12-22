@@ -13,8 +13,6 @@ export function configura(plan,map){
  for(const id of [jaume,jaumeSur])r(id).tiles={color:'#d3c0ae'}
  for(const id of [gimenoPuente,gimenoCurva,gimenoRecta])r(id).tiles={color:'#b9b5ab'}
  r(astoria).tiles={color:'#cba798'}
- // Al sur de Z 1620 siguen calles sin sección propia todavía.
- for(const [id,z] of [[jaume,1608.4],[callejon,1620],[gimenoPinos,1607.4]]){const t=r(id);t.cuts.push({s:t.chain(z)<t.length/2?0:t.length,width:.44,joined:true})}
  for(const [x,z] of map.crossings)if(enE2(x,z)&&marks.some(m=>dist(m.p,[x,z])<3.6))repainted.add(x+','+z)
  const carril=(id,ida,vuelta=ida)=>{
    r(id).lane=al=>al?ida:vuelta

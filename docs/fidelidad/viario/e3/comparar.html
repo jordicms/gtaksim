@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · E3 · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,34px);margin:0 auto 0 0;font-weight:600}
+a{color:#89dfd1}button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.5em .8em;font:inherit;max-width:100%}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.4em 0 .6em}figure{margin:0}
+img{display:block;width:100%;border-radius:4px}@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>E3 · E3 · La glorieta de la Gran Avinguda, Gimeno Tomás y la Punta</h1><button id="p" aria-label="Vista anterior">←</button><select id="s" aria-label="Vista"></select><button id="n" aria-label="Vista siguiente">→</button></header>
+<main><figure><figcaption>Antes</figcaption><img id="a" alt="Antes"></figure><figure><figcaption>Después</figcaption><img id="d" alt="Después"></figure></main>
+<p id="t" aria-live="polite"></p><p><a href="README.md">Ficha del lote</a></p>
+<script>
+const v=[["severo-sur", "-5,9", "Severo Ochoa con acera a los dos lados", -742.7, 1714.9], ["severo-coches", "-5,9", "Coches a la derecha en Severo Ochoa", -726.3, 1659.9], ["punta-oeste", "-5,9", "La Punta hacia Severo Ochoa", -785, 1709.9], ["punta-villas", "-5,9", "Plazas en batería delante de los adosados", -730, 1733.0], ["senda-e3", "-5,9", "Senda gris con bordillos claros", -801.1, 1650], ["senda-e3s", "-5,9", "Cruce de la senda con la pista de tierra", -810.7, 1690], ["ferro-e3", "-5,9", "Ferrocarril pegado a la senda", -814.9, 1779.6], ["ferro-e3b", "-5,9", "Ferrocarril hacia el norte", -801.9, 1719.0], ["gimeno-filas2", "-4,9", "Gimeno Tomás con la hilera de pinos", -619.6, 1641], ["gimeno-hotel", "-4,9", "Gimeno Tomás junto al hotel", -589.4, 1653.2], ["parking", "-4,9", "Aparcamiento público asfaltado, antes tierra", -588, 1640], ["parking2", "-4,9", "Plazas pintadas en el segundo aparcamiento", -556, 1660], ["punta-villas2", "-4,9", "Coches en batería en la Punta", -690, 1749.7], ["punta-pinar", "-4,9", "La Punta junto al pinar", -590, 1791.5], ["punta-pista", "-4,9", "La Punta entre jardines", -660, 1762.2], ["gimeno-glorieta", "-3,9", "Doble línea y flechas antes de la glorieta", -505.4, 1688.1], ["glorieta-oeste", "-3,9", "Glorieta con isleta, ceda y cuña verde", -479, 1694.7], ["glorieta-norte", "-3,9", "Banda verde pintada en la entrada norte", -458.2, 1672], ["glorieta-sur", "-3,9", "Entrada desde el sur de la avenida", -475.1, 1724], ["glorieta-este", "-3,9", "Entrada desde el mar", -440, 1702.0], ["gimeno-super", "-3,9", "Los dos carriles junto al supermercado", -425, 1709.6], ["jaume-e3s", "-3,9", "Gran Avinguda al sur de la glorieta", -488.9, 1749.3], ["callejon-losa", "-3,9", "Losa de hormigón y plazas en les Barraques", -394.6, 1648.1], ["santroc", "-2,9", "Sant Roc, un solo carril", -330, 1694.2], ["santroc2", "-2,9", "El fondo de Sant Roc", -305, 1699.1], ["gimeno-e", "-2,9", "Gimeno Tomás desde Ferrandis Salvador", -244.7, 1831], ["gimeno-e2", "-2,9", "Gimeno Tomás de dirección única", -284.7, 1799.1], ["gimeno-e3", "-2,9", "Eje y acera de levante", -329.7, 1763.2], ["gimeno-e5", "-2,9", "Cordón junto al solar", -303.6, 1792.0]],e=id=>document.getElementById(id),s=e('s')
+v.forEach(([n,c],i)=>s.add(new Option(c+' · '+n.replaceAll('-',' '),i)))
+function ver(i){i=(i+v.length)%v.length;s.value=i;const [n,c,t,x,z]=v[i];e('a').src='antes/'+n+'.jpg';e('d').src='despues/'+n+'.jpg';e('t').textContent='Casilla '+c+' · X '+x+', Z '+z+' · '+t}
+s.onchange=()=>ver(+s.value);e('p').onclick=()=>ver(+s.value-1);e('n').onclick=()=>ver(+s.value+1)
+onkeydown=k=>{if(k.target!==s&&/Arrow(Left|Right)/.test(k.key))ver(+s.value+(k.key==='ArrowRight'?1:-1))}
+ver(Math.max(0,v.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>
