@@ -1,4 +1,6 @@
-// C, les Vil·les · dieciocho casillas: X de -5 a 0, Z de -7 a -5.
+import {tapiasFrente} from './tapiasFrente.js'
+import {cortes} from './cortes.js'
+
 // Mismas filas que limitesB4 y cortesB4.
-export const limitesCVillas=[]
-export const cortesCVillas=[]
+export const limitesCVillas=[...tapiasFrente]
+export const cortesCVillas=cortes
