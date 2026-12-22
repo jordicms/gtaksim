@@ -10,7 +10,7 @@
 // abierto: [frente, desde, hasta] sin valla, en partes del largo. lados: otro
 // cierre en la calle que diga. frentes: otro cierre en el
 // frente de ese número. calla: calles que ya tienen su cierre a mano.
-const cal='#f5f3ed',crema='#ece0c8',gris='#c9c8c2',hormigon='#c4c3bd',negro='#34383a',antracita='#474c50',pardo='#4a3a30',nogal='#6e4a35',verde='#8fae78',tapa='#e9e6dd',ladrillo='#b5714f',piedra='#c9b594'
+const cal='#f5f3ed',crema='#ece0c8',gris='#c9c8c2',hormigon='#c4c3bd',negro='#34383a',antracita='#474c50',pardo='#4a3a30',nogal='#6e4a35',verde='#8fae78',tapa='#e9e6dd',ladrillo='#b5714f',piedra='#e4d3b2'
 export const vallas=new Map()
 const pon=(cps,source,calle,st,puertas='p C',extra={})=>{for(const cp of [cps].flat()){if(vallas.has(cp))throw Error('valla repetida '+cp);vallas.set(cp,{source,calle,st,puertas,...extra})}}
 const seto=(h=1.9,w=.613,c=verde)=>[h,w,c]
@@ -36,11 +36,11 @@ pon(4891,'E','Faro',{muro:[.713,.213,cal],seto:seto(1.913),jamba:jamba(),hoja:[c
 const pareada={muro:[.887,.213,'#b0775b','ladrillo'],reja:[.913,'lamas','#8d8358',2.013],pilar:[.413,1.913,'#b0775b',tapa,undefined,4.2],hoja:['#8d8358','lamas',1.787]}
 pon(4883,'F','Faro',pareada)
 pon(4884,'E','Faro',{...pareada,reja:undefined,seto:seto(1.913),hoja:[pardo,'liston',1.787]})
-pon(4893,'F','Cid',{muro:[.887,.213,'#a56d4d','ladrillo'],reja:[.887,'lamasBlancas',cal,2.013],pilar:[.413,1.987,'#a56d4d','#7c2f35',undefined,4.2],hoja:[cal,'lamasBlancas',1.813]})
-pon(4892,'E','Cid',{muro:[.887,.213,'#a56d4d','ladrillo'],pilar:[.413,1.913,'#a56d4d',tapa,undefined,4.2],seto:seto(1.813),hoja:[pardo,'liston',1.787]})
+pon(4893,'F','Cid',{muro:[.887,.213,'#a9775e','ladrillo'],reja:[.887,'lamasBlancas',cal,2.013],pilar:[.413,1.987,'#a9775e','#7c2f35',undefined,4.2],hoja:[cal,'lamasBlancas',1.813]})
+pon(4892,'E','Cid',{muro:[.887,.213,'#a9775e','ladrillo'],pilar:[.413,1.913,'#a9775e',tapa,undefined,4.2],seto:seto(1.813),hoja:[pardo,'liston',1.787]})
 
 // FELIP II Y EIVISSA
-pon(4847,'F','Felip',{muro:[.887,.213,'#bfa984','mamposteria'],reja:[.913,'lamasBlancas',cal,2.013],pilar:[.413,1.913,'#c9a86c','#d08a60',undefined,4.4],hoja:[cal,'lamasBlancas',1.813]})
+pon(4847,'F','Felip',{muro:[.887,.213,'#dcc9a6','mamposteria'],reja:[.913,'lamasBlancas',cal,2.013],pilar:[.413,1.913,'#c9a86c','#d08a60',undefined,4.4],hoja:[cal,'lamasBlancas',1.813]})
 pon(4848,'F','Felip',{muro:[.987,.213,'#d9a83f'],reja:[.813,'lamasBlancas',cal,2.013],pilar:[.387,1.887,'#d9a83f','#d08a60',undefined,4.4],hoja:[cal,'lamasBlancas',1.813]})
 pon(4849,'E','.',{muro:[1.187,.213,cal],reja:[.587,'barras',negro,1.613],jamba:jamba(),hoja:[negro,'barras',1.787]},'p')
 pon(4850,'E','Felip',{muro:[1.087,.213,cal],reja:[.687,'barras','#6b4d3d',1.613],jamba:jamba(),hoja:['#6b4d3d','barras',1.787]})
@@ -67,7 +67,7 @@ pon(4818,'F','.',{muro:[1.113,.213,piedra,'mamposteria'],reja:[.687,'lamasBlanca
 // La mitad de poniente, crema con lamas blancas; el resto, ocre con seto y machones
 const lamas={muro:[.987,.213,crema],reja:[.813,'lamasBlancas',cal,2.013],pilar:[.387,1.887,crema,tapa,undefined,4.4],hoja:[cal,'lamasBlancas',1.787]}
 pon(4812,'F','Matilde',{muro:[.987,.213,'#d3a878'],pilar:[.387,1.587,'#d3a878',undefined,undefined,4],seto:seto(1.987,.613,'#7f9a5e'),hoja:[cal,'lamasBlancas',1.687]},'p@0/.5 p@1/.1 C@1/.2 p@1/.42 C@1/.52 p@1/.74 C@1/.84 p@2/.3 C@2/.65 p@3/.3 C@3/.65 p@4/.12 C@4/.22 p@4/.45 C@4/.55 p@4/.78 C@4/.88 p@5/.3 C@5/.65',{calla:'Ferrocarril',frentes:{3:lamas,4:lamas}})
-pon(4813,'E','Matilde|Xarq',{muro:[1.013,.213,'#c99e63','mamposteria'],reja:[.787,'liston',antracita,2.013],jamba:[.387,1.913,cal],hoja:[antracita,'liston',1.813]},'p@1/.3 p@2/.15 p@2/.4 p@2/.65 p@2/.9 p@7/.5',{calla:'Ferrocarril'})
+pon(4813,'E','Matilde|Xarq',{muro:[1.013,.213,'#dcb984','mamposteria'],reja:[.787,'liston',antracita,2.013],jamba:[.387,1.913,cal],hoja:[antracita,'liston',1.813]},'p@1/.3 p@2/.15 p@2/.4 p@2/.65 p@2/.9 p@7/.5',{calla:'Ferrocarril'})
 pon(4836,'F','Xarq|Jordi|Matilde',{muro:[1.013,.213,cal],reja:[.787,'liston',antracita,2.013],jamba:[.387,1.913,cal],hoja:[antracita,'liston',1.813]},'p@0/.35 C@0/.7 p@1/.25 C@1/.6 p@2/.3 C@2/.65 p@6/.15 C@6/.3 p@6/.6 C@6/.75 p@11/.2 C@11/.35 p@11/.65 C@11/.8 p@12/.3 C@12/.6')
 pon(4845,'E','Xarq',{muro:[.713,.213,cal],seto:seto(1.913),jamba:jamba(cal,1.913),hoja:[antracita,'liston',1.813]})
 pon(4837,'E','Xarq',{muro:[1.113,.213,'#c9b08c'],seto:seto(1.813),jamba:jamba('#9c3d3a'),hoja:[pardo,'liston',1.787]})
