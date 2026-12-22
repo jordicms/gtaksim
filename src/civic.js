@@ -1,4 +1,5 @@
 import {vuelosCCasco} from './parcelasC/casco/vuelos.js'
+import {vuelosDNorte} from './parcelasD/norte/vuelos.js'
 // The existing cadastral volumes still supply the roofs, side walls,
 // distant silhouettes and collision shapes for these public buildings.
 // Keys are first vertices in the municipal dataset, as for the villas.
@@ -196,7 +197,7 @@ export function groundFoot({p,levels}){
 export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
- if(vuelosCCasco.has(b.p[0]+'/'+b.p[1]))return true
+ if(vuelosCCasco.has(b.p[0]+'/'+b.p[1])||vuelosDNorte.has(b.p[0]+'/'+b.p[1]))return true
  // Three volumes in Correus start at the same corner. Check the edge.
  return x> -1200&&x< -805&&z> -434&&z<390&&projections.has(b.p[0]+'/'+b.p[1])
 }
