@@ -24,7 +24,7 @@ Catorce casillas al norte de lo ya hecho: X de −6 a 0, Z −3 y −4. Doce tie
 ## Cómo se ha hecho
 
 - **Fachadas.** `src/parcelasC/casco/` tiene un archivo por calle o grupo. Cada finca se describe con los huecos de su fachada, y `fachada.js` los reparte por plantas. `plano.js` sale de `scripts/parcelas-c/plano.mjs`.
-- **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-c/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta sin chocar con árboles, farolas o coches. Son 137 fincas y 260 puertas.
+- **Cierres.** `vallas.js` dice cómo es el de cada finca. `scripts/parcelas-c/lindes.mjs` mide por dónde pasa, qué valla genérica sustituye y dónde cabe cada puerta sin chocar con árboles, farolas o coches. Son 136 fincas y 262 puertas.
 - **Límites.** Las fincas que cruzan Z = −720 (CP 1271, 1318, 1400, 1401 y 1402) las hace la sesión de las Villas. Al sur se empalma con A, B3 y B5 sin rehacer nada.
 
 ## Cómo mirar las parejas

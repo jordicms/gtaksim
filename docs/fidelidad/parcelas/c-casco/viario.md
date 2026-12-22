@@ -6,7 +6,7 @@ No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento.
 
 ## Coches aparcados ante un portón
 
-Medidas en metros del juego. «Libre» es la mayor franja recta que queda delante. Son 12 de 129 portones, y a todos se llega a pie. La posición del portón es aproximada, así que se puede mover el coche o el portón. Se repite con `node scripts/parcelas-c/umbrales.mjs`.
+Medidas en metros del juego. «Libre» es la mayor franja recta que queda delante. Son 12 de 128 portones, y a todos se llega a pie. La posición del portón es aproximada, así que se puede mover el coche o el portón. Se repite con `node scripts/parcelas-c/umbrales.mjs`.
 
 | Casilla | Finca y calle | X / Z del portón | Luz | Libre | Coches en |
 |---|---|---:|---:|---:|---|
@@ -30,7 +30,7 @@ Medidas en metros del juego. «Libre» es la mayor franja recta que queda delant
 
 ## `data/calles.json`
 
-Al levantar los volados a su planta cambian las caras que dan a algunas calles. Con `npm run calles` cambiarían estas filas:
+Al levantar los volados a su planta cambian las caras que dan a algunas calles. Con `npm run calles`, que también rehace `data/familias.json`, cambiarían estas filas:
 
 | Calle | Caras | Metros |
 |---|---:|---:|
@@ -43,4 +43,4 @@ Al levantar los volados a su planta cambian las caras que dan a algunas calles. 
 | Carrer de Santa Àgueda | 49 | 325 → 326 |
 | Passeig de Pérez Bayer | 40 | 216 → 215 |
 
-El total de caras pasa de 1759 a 1758, y ese número está escrito en `test/streets.test.mjs`. Tiendas y placas no cambian. Hasta entonces falla la primera prueba de ese archivo, que compara con el callejero publicado.
+El total de caras pasa de 1759 a 1758, y ese número está escrito en `test/streets.test.mjs`. Tiendas y placas no cambian. Hasta entonces fallan la primera prueba de ese archivo y tres de `test/familias.test.mjs`, que comparan con los datos publicados. Con los datos rehechos y 1758 en la prueba pasan todas.
