@@ -49,7 +49,8 @@ try{
    finger={
      async down(id,x,y){points.set(id,[x,y]);await send('touchStart')},
      async move(id,x,y){points.set(id,[x,y]);await send('touchMove')},
-     async up(id){points.delete(id);await send('touchEnd')}
+     // Chrome suelta los dedos que aparecen en la orden, no los que faltan.
+     async up(id){const [x,y]=points.get(id);points.delete(id);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[{id,x,y}]})}
    }
    // Los botones de la bici no se pisan ni salen de la pantalla.
    const boxes=await page.evaluate(()=>['bell','exit','cam','pause','speed','location'].map(id=>{const e=document.getElementById(id);if(!e||e.hidden)return;const r=e.getBoundingClientRect();return r.width?{id,l:r.left,t:r.top,r:r.right,b:r.bottom}:null}).filter(Boolean))
@@ -63,7 +64,8 @@ try{
    await finger.move(1,x-60,y);await play(.45);await shot('giro')
    const g=await read();console.log('dedo a la izquierda',JSON.stringify(g));assert.ok(g.lean<-.02||g.lean>.02)
    await finger.down(2,viewport.width*.25,y);await finger.move(2,viewport.width*.25+50,y);await play(.2);await shot('mirada');await finger.up(2)
-   await finger.move(1,x,y+75);await play(2.6)
+   await finger.move(1,x,y+75);await play(.2)
+   assert.ok(await page.evaluate(()=>ensayo.s.braking),'El dedo abajo frena');await play(2.2)
    const b=await read();console.log('dedo abajo',JSON.stringify(b));assert.ok(b.kmh<1);await finger.up(1)
    await page.evaluate(()=>ensayo.jump('centro'));await page.touchscreen.tap(...await page.evaluate(()=>{const r=document.getElementById('bell').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}))
    assert.ok(await page.evaluate(()=>ensayo.s.t-ensayo.s.ride.bell<3),'El botón del timbre suena')
