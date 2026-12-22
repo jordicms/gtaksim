@@ -10,7 +10,7 @@ Ninguna foto se guarda en el repositorio ni en el juego.
 | Catastro, parcelas y edificios (`data/plots.json`, `data/volumes.json`) | Planta, alturas y línea de cada finca | La del juego |
 | [Ortofoto PNOA](https://www.ign.es/wms-inspire/pnoa-ma) | Tejados, azoteas y la calle trasera de Vicent Fuentes | La publicada en diciembre de 2026 |
 | Google Street View | Contraste de 21 frentes de calle | Noviembre de 2024. La página solo mostró la fecha en tres; el resto son del mismo recorrido, por lo que se ve |
-| Viario medido de E (`b6daf0ac`) | Aceras y calzadas para situar los cierres | La de esa rama |
+| Viario medido de E (`bec91ac2`, en `main`) | Aceras y calzadas para situar los cierres | La de esa rama |
 
 ## Cómo se citan en el código
 

@@ -12,7 +12,7 @@ Cinco casillas: X de −5 a −1, Z 10. Cuatro tienen edificios.
 | −2,10 | [La Punta y Ferrandis Salvador](e210.md) | [La Punta 17](comparar.html#210-punta-17) | 8 |
 | −1,10 | Sin edificios: arena, palmeras y mar. No se añade nada. | [Playa](comparar.html#110-playa) | vista |
 
-**La calle de las imágenes es la anterior al viario de E.** Los cierres se han medido con las calles nuevas, que entran al unir las ramas.
+**La calle de las imágenes es la anterior al viario de E.** Los cierres se han medido con las calles nuevas, que ya están en `main` (`bec91ac2`).
 
 ## Cómo se ha hecho
 

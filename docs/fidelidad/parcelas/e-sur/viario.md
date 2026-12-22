@@ -15,7 +15,7 @@ Ninguno de los 49 portones tiene un coche delante. Se repite con `node scripts/p
 
 ## Aceras que entran en una finca
 
-Medidas en metros del juego, con el viario de E. La acera dibujada pasa la línea del Catastro en estos frentes. El cierre se ha retirado hasta quedar detrás. Si la acera se ajusta, basta con repetir `node scripts/parcelas-e-sur/lindes.mjs`.
+Medidas en metros del juego, con el viario de E que está en `main` (`bec91ac2`). La acera dibujada pasa la línea del Catastro en estos frentes. El cierre se ha retirado hasta quedar detrás. Si la acera se ajusta, basta con repetir `node scripts/parcelas-e-sur/lindes.mjs`.
 
 | Finca | Frente | Entra |
 |---|---|---:|
