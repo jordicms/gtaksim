@@ -9,4 +9,7 @@ import './romerets.js'
 import './ferrocarril.js'
 import './frares.js'
 
-export const alzadosDCentro=filas()
+// Ocho bloques de CP 5279 miden en la foto las terrazas de la cara donde
+// data/balconadas.json deducía otras. La marca retira las deducidas.
+const medidas=new Set(['18605/0','18606/3','18609/3','18610/3','18613/3','18614/3','18617/0','18618/3'])
+export const alzadosDCentro=filas().map(r=>medidas.has(r[0]+'/'+r[1])?[...r.slice(0,4),{...r[4],ownTerraces:true}]:r)

@@ -101,7 +101,8 @@ test('Cada terraza conserva la planta y la altura del edificio al atravesar un c
 
 test('El suelo de cada piso y el vidrio interior se mantienen al pasar de cerca a lejos',()=>{
  // C Voramar mide las terrazas de las torres de Pilar Coloma y de los bloques de la avenida.
- assert.deepEqual([...replaced].sort((a,b)=>a-b),[1205,1340,1341,1343,1734,1738,1747,1749,1751,1753,1760,2144,2314,2320,2321,3193,3196,3200,3202,3344,3348,3349,3354])
+ // D centro mide las de ocho bloques de la CP 5279.
+ assert.deepEqual([...replaced].sort((a,b)=>a-b),[1205,1340,1341,1343,1734,1738,1747,1749,1751,1753,1760,2144,2314,2320,2321,3193,3196,3200,3202,3344,3348,3349,3354,18605,18606,18609,18610,18613,18614,18617,18618])
  for(const [id]of panels.filter(t=>!replaced.has(t[0]))){
    const spec=sample([id]),b=spec.group[0],f=bayFrame(b)
    const far=skyline(spec),near=shell(spec),trim=details(spec)
