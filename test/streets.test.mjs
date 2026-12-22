@@ -27,8 +27,10 @@ test('El callejero se reproduce con las plantas, las placas y la red de la edici
  assert.equal(read('CALLEJERO.md','utf8'),streetGuide(directory,trips))
  assert.deepEqual(new Set(labels),new Set(directory.map(row=>row.name)))
  assert.equal(labels.length,79)
- assert.equal(fronts.size,1245)
- assert.equal(directory.reduce((n,r)=>n+r.faces,0),1759)
+ // El solar del colegio Santa Àgueda es patio abierto: sus cinco lados a la
+ // Comba dejan de contar como fachada.
+ assert.equal(fronts.size,1244)
+ assert.equal(directory.reduce((n,r)=>n+r.faces,0),1754)
  // La fachada principal de Sapa Nails da a Les Creus. El segundo panel
  // hacia Bayer pertenece al mismo local y no añade otra entrada.
  const {fronts:retail}=retailBlocks(map,solid)
@@ -93,7 +95,7 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
  }
  assert.equal(signs,161)
  assert.equal(stepped,438)
- assert.equal(metres.toFixed(2),'12047.26')
+ assert.equal(metres.toFixed(2),'11963.93')
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{
  const blocks=map.buildings.filter(civicBlock),upper=map.buildings.filter(suspended)
