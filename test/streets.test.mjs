@@ -95,13 +95,13 @@ test('Cada placa da a su calle y cada hueco escalonado conserva la altura de pas
  }
  assert.equal(signs,161)
  assert.equal(stepped,437)
- assert.equal(metres.toFixed(2),'11947.12')
+ assert.equal(metres.toFixed(2),'11946.31')
 })
 test('La base del teatro, el ayuntamiento y el Moll sigue siendo sólida y los voladizos quedan elevados',()=>{
  const blocks=map.buildings.filter(civicBlock),upper=map.buildings.filter(suspended)
  assert.equal(blocks.filter(b=>b.p[0][1]<0).length,21)
  assert.equal(blocks.filter(b=>b.p[0][1]>0).length,8)
- assert.equal(upper.length,166)
+ assert.equal(upper.length,170)
  for(const b of [...blocks,...upper])assert.ok(!fronts.has(b))
  for(const b of blocks)assert.ok(solid(...b.p[0],.05))
  const corner=map.buildings.filter(b=>b.p[0].join(',')==='-869.7,-358.2')

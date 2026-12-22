@@ -1,10 +1,7 @@
 // Generado por scripts/parcelas-d-norte/plano.mjs. Miradores y terrazas voladas de
 // D norte: el Catastro los dibuja sobre la acera y empiezan en la primera planta.
 export const vuelosDNorte=new Set(['-1093.8,394.8/-1094,395.5',
- '-1077.3,402.1/-1077.2,403',
- '-1072.7,401.7/-1072.7,402.6',
  '-1096.1,381.8/-1097,381.9',
- '-1064.7,400.9/-1064.6,401.8',
  '-1097.3,371.5/-1098,371.5',
  '-1092.6,360.2/-1092.9,360.6',
  '-1034.1,390/-1033.2,390.1',
