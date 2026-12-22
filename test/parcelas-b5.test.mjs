@@ -10,6 +10,7 @@ import {alzadosB5} from '../src/parcelasB5/alzados.js'
 import {limitesB5,cortesB5} from '../src/parcelasB5/cierres.js'
 import {paseoMedido} from '../src/parcelasB5/norte/tapiasPaseo.js'
 import {avenidaMedida} from '../src/parcelasB5/sur/avenida.js'
+import {jardinesSur} from '../src/parcelasA/retornos.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
@@ -68,10 +69,17 @@ test('B5 · una sola línea privada en el paseo de Bernat Artola',()=>{
  for(let z=-376;z<-127;z+=1)assert.ok(mine(z)||south(z),String(z))
 })
 test('B5 · la avenida pierde la valla deducida solo donde hay cierre medido',()=>{
- const {fences}=map.street.corte
+ const {fences,gardens}=map.street.corte
  assert.ok(!avenidaMedida({},1,[-120,250]))
  assert.ok(!fences.some(f=>avenidaMedida(map,f.side,f.p)))
- assert.ok(fences.some(f=>f.side<0&&f.p[1]>229.4&&f.p[1]<330))
+ // Del 22 al 24 la acera de la montaña ya lleva los cierres medidos de B4.8.
+ for(const {side,p,measured} of gardens){
+   const b5=avenidaMedida(map,side,p),sur=jardinesSur(map,side,p)
+   assert.ok(!(b5&&sur),'Tramo con dos dueños en '+p)
+   assert.equal(Boolean(measured),b5||sur)
+ }
+ const sur=gardens.filter(f=>f.side<0&&f.p[1]>229.4&&f.p[1]<330)
+ assert.ok(sur.length>40&&sur.every(f=>jardinesSur(map,f.side,f.p)))
  assert.ok(fences.some(f=>f.side>0&&f.p[1]>370.2))
 })
 test('B5 · los pasos públicos siguen abiertos',()=>{
