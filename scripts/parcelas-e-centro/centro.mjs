@@ -51,7 +51,7 @@ const puntos=[
 // e inclinación.
 const campo=[
  ['49-severo-4400',[-712,1622],[-730,1625],7],
- ['58-camp',[-738,1500],[-800,1480],4],['68-camp',[-985,1545],[-960,1520],3],['78-camp',[-1100,1509],[-1120,1535],3],
+ ['58-caseta-4400',[-747,1558],[-762,1541],7],['68-camp',[-985,1545],[-960,1520],3],['78-camp',[-1100,1509],[-1120,1535],3],
  ['88-camp',[-1262,1440],[-1300,1460],3]
 ]
 const file=fileURLToPath(new URL('../../docs/fidelidad/parcelas/e-centro/camaras.json',import.meta.url))
