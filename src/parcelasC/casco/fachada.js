@@ -27,22 +27,20 @@ const luz={ladrillo:.3,mamposteria:.7,laja:.3,pelado:.3,piedra:.3}
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
 const mira=(a,b)=>(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+360)%360
 const span=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
-// Reads a measured plan. Other zones pass their own plan and their own list
-// of rows as the last argument of finca().
+// Reads the measured plan of one zone: plot number to its volumes.
 export function leer(plano){
-const lotes=new Map()
-for(const line of plano.split('\n')){
- const [cp,bu,levels,start,steps,faces,hecho]=line.split(':')
- const at=start.split(',').map(Number),d=steps.match(/-?\d+/g).map(Number),ring=[at.map(v=>v/10)]
- for(let i=0;i<d.length;i+=2){at[0]+=d[i];at[1]+=d[i+1];ring.push(at.map(v=>v/10))}
- const kinds=[...faces.matchAll(/([a-zS])(\d*)/g)].map(([,c,k])=>c==='v'?{c:'s',from:0,tapa:+k}:{c,from:+k||0})
- const volume={cp:+cp,bu:+bu,levels:+levels,ring,kinds,hecho:hecho==='1',volado:hecho==='2',area:Math.abs(area(ring))}
- if(!lotes.has(+cp))lotes.set(+cp,[])
- lotes.get(+cp).push(volume)
+ const lotes=new Map()
+ for(const line of plano.split('\n')){
+  const [cp,bu,levels,start,steps,faces,hecho]=line.split(':')
+  const at=start.split(',').map(Number),d=steps.match(/-?\d+/g).map(Number),ring=[at.map(v=>v/10)]
+  for(let i=0;i<d.length;i+=2){at[0]+=d[i];at[1]+=d[i+1];ring.push(at.map(v=>v/10))}
+  const kinds=[...faces.matchAll(/([a-zS])(\d*)/g)].map(([,c,k])=>c==='v'?{c:'s',from:0,tapa:+k}:{c,from:+k||0})
+  const volume={cp:+cp,bu:+bu,levels:+levels,ring,kinds,hecho:hecho==='1',volado:hecho==='2',area:Math.abs(area(ring))}
+  if(!lotes.has(+cp))lotes.set(+cp,[])
+  lotes.get(+cp).push(volume)
+ }
+ return lotes
 }
-return lotes
-}
-export const lotes=leer(plano)
 
 // Consecutive edges of one kind on nearly the same line make one façade.
 export function lienzos({ring,kinds}){
@@ -177,7 +175,7 @@ const within=(ring,x,z)=>{
  return odd
 }
 const cortes=list=>list.sort((a,b)=>a-b).reduce((out,x)=>{if(!out.length||x-out.at(-1)>.45)out.push(x);return out},[])
-function rectangulos(ring){
+export function rectangulos(ring){
  const edges=ring.map((a,i)=>{const b=ring[(i+1)%ring.length];return {i,a,b,l:span(a,b)}})
  const long=edges.reduce((m,e)=>e.l>m.l?e:m),ux=(long.b[0]-long.a[0])/long.l,uz=(long.b[1]-long.a[1])/long.l
  const local=([x,z])=>[x*ux+z*uz,z*ux-x*uz],plan=ring.map(local)
@@ -233,15 +231,14 @@ function tejado(v,kind,opt={}){
    const {i,w,d,left,right}=side,rise=round(Math.min(2.6,Math.min(w,d)*(opt.caida??.17)*(kind==='ridge'||w>=d?1:.8)))
    taken.add(i)
    roofs.push([i,kind==='ridge'&&(w>=d*.8||opt.rumbo!==undefined)?{ridge:[round(d),rise,round(d/2),eave,opt.barro??'#d7ad87',undefined,round(left),round(right)]}:
-     {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87']}])
+     {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87',...(opt.cubre?[opt.cubre]:[])]}])
  }
  return roofs
 }
 
-const salida=[]
 // One plot. s describes what is seen; volumes and edges come from the plan.
-export function finca(cp,source,s,taller={lotes,salida}){
- const volumes=taller.lotes.get(cp)
+function componer(lotes,salida,cp,source,s){
+ const volumes=lotes.get(cp)
  if(!volumes)throw Error('Parcela fuera del plano '+cp)
  const tone=aclara(color(s.tone),luz[s.obra]??0),trim=color(s.trim??tinta.hueso),wall=color(s.pared??tone)
  s={...s,tone,mirador:s.mirador&&color(s.mirador)}
@@ -348,11 +345,21 @@ export function finca(cp,source,s,taller={lotes,salida}){
        const near=datum&&span(datum,v.ring[0])<(own.lejos??30)?datum:(done.find(r=>r.c==='f'||r.c==='s')??done[0])?.mid
        Object.assign(spec,{whole:signature,rest:{...blank(look),lightJoinery:true},domestic:true})
        if(near)spec.align=near
+       // The roof described here replaces the one inferred from the plan.
+       if(own.cubierta)spec.ownRoof=true
        first=false
      }
      spec.roofTone=color(own.azotea??(own.teja&&own.teja!=='alero'?'#b5734f':body))
-     taller.salida.push([v.bu,i,[v.ring[i],v.ring[(i+1)%n],v.levels].join('/'),source,spec])
+     salida.push([v.bu,i,[v.ring[i],v.ring[(i+1)%n],v.levels].join('/'),source,spec])
    }
  }
 }
-export const filas=()=>salida
+// Each zone brings its own plan and collects its own rows.
+export function taller(plano){
+ const lotes=leer(plano),salida=[]
+ return {lotes,finca:(cp,source,s)=>componer(lotes,salida,cp,source,s),filas:()=>salida}
+}
+const casco=taller(plano)
+export const {lotes,filas}=casco
+// A zone may also pass its own {lotes,salida} as the last argument.
+export const finca=(cp,source,s,zona)=>zona?componer(zona.lotes,zona.salida,cp,source,s):casco.finca(cp,source,s)
