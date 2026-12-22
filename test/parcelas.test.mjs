@@ -13,6 +13,8 @@ import {gardenScreen} from '../src/patioView.js'
 import {species} from '../src/forest.js'
 import {storefrontView} from '../src/shopPaths.js'
 import {simulation} from '../src/sim.js'
+import {lotsOf} from '../src/viario/lots.js'
+import {edge,outer} from '../src/viario/curbs.js'
 import {jump,trips,tripGroups} from '../src/trips.js'
 import plans from '../data/familias.json' with {type:'json'}
 import land from '../data/plots.json' with {type:'json'}
@@ -76,6 +78,16 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
  }
 })
 
+// Donde la acera medida junto a los coches no llega a 65 cm, se exige el paso
+// de una persona entre el coche y la tapia, no el metro y medio general.
+const parkedCars=buildingIndex(obstacles.filter(t=>t.parked)),others=buildingIndex(obstacles.filter(t=>!t.parked))
+const estrecha=(id,p)=>lotsOf(street.viario).some(l=>{
+ const r=l.runs.get(id)
+ if(!r||!l.inside(...p))return false
+ const {s,offset}=r.project(...p),k=Math.sign(offset)
+ return outer(r,s,k)-edge(r,s,k)<.65&&r.bays.some(b=>b.k===k&&s>b.lo-3&&s<b.hi+3)
+})
+
 test('Un lindero se construye una vez y la acera, las placas y los comercios siguen libres',()=>{
  const ends=new Set(),clear=(p,i,r)=>{
    assert.ok(!walls(...p,r)&&!pool(...p,r)&&!fixed(...p,r),i)
@@ -87,7 +99,9 @@ test('Un lindero se construye una vez y la acera, las placas y los comercios sig
      const u=w*(j/Math.ceil(w/.33)-.5)
      const p=point(u,0)
      clear(p,index,.307)
-     assert.ok(!hit(...point(u,.914),.428),index)
+     assert.ok(!others(...point(u,.914),.428),index)
+     if(parkedCars(...point(u,.914),.428))
+       assert.ok(estrecha(t.road,p)&&[.34,.36,.38,.4,.42,.44,.46,.48].some(d=>!hit(...point(u,d),.32)),index)
      assert.ok(!storefrontView(...p,.58),index)
      for(let k=1;k<road.p.length;k++)
        assert.ok(segment(...p,road.p[k-1],road.p[k]).d>curb+1.36,index)

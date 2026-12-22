@@ -46,7 +46,7 @@ export const pasos=[[jaumeNorte,1663.6],[jaumeSur,1731.8],[gimenoHotel,-549.5],[
  [llegaEste,-436.6,5.29,1.95,saleEste]]
 const fila=filas(perfiles)
 export const aparcamiento=[
- fila(severo,1,1682,1676.3,3.3),fila(severo,1,1654,1648,3.3),fila(severo,1,1638,1624.5,3.3),
+ fila(severo,1,1682,1676.3,3.3),fila(severo,1,1654,1648,3.3),fila(severo,1,1638,1624.5,3.2),
  fila(gimeno,1,-703,-675,3.15),fila(gimeno,1,-669,-635,3.15),fila(gimeno,1,-633,-612,3.15),
  fila(gimenoHotel,1,-582,-560.5,4),fila(gimenoHotel,1,-557,-552,4),fila(gimenoHotel,1,-545,-529,4),
  fila(jaumeNorte,-1,1663,1636,5.3),fila(jaumeNorte,-1,1626,1614.5,5.3),

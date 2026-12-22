@@ -6,14 +6,16 @@ export function elementos({run,row,place,sign}){
  const c=run(cid),n=s=>c.at(s)[0]
  for(const s of [8,17,31,44,56,67,79,92,104,118,131,144])place(c,n(s),2.6,'pine',8+Math.sin(s))
  for(const s of [37,52,63,77,88,101,112])place(c,n(s),-2.7,'pine',8+Math.cos(s))
- for(const s of [23,47,72,96,121,142,167,193,217,237])place(c,n(s),-3.3,'lamp')
+ for(const s of [23,47,72,96,121,142,167,193,217,237])place(c,n(s),-2.7,'lamp')
  for(const s of [84,107])place(c,n(s),-3.35,'bench')
  // Matilde Salvador: arbolado joven ante el hotel y farolas.
  row(run(matilde),-1,.6,'tree',[-546,-540,-533,-527,-520.5,-515.5,-509,-491,-485,-479,-473,-463,-456,-448,-443,-436],'small')
  row(run(matilde),-1,.6,'lamp',[-536,-505.5,-476,-446])
  row(run(matilde),-1,'tapia','lamp',[-694,-672,-630,-590,-564])
  row(run(xarq),-1,.5,'lamp',[1424,1395,1366,1338,1312])
- row(run(jordi),-1,.45,'lamp',[1424,1396,1368,1333])
+ row(run(jordi),-1,.45,'lamp',[1424,1396])
+ // Ante los jardines, junto al bordillo: deja libre el paso ante la tapia.
+ row(run(jordi),-1,.24,'lamp',[1368,1333])
  row(run(tarrega),1,'tapia','lamp',[1401,1383,1365,1347])
  row(run(eivissa),-1,.5,'lamp',[-440,-470,-500])
  for(const x of [-434.5,-450,-456,-459.5,-470])place(run(eivissa),x,5,'palm',3.4+.4*Math.sin(x))

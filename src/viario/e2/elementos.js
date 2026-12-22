@@ -21,7 +21,7 @@ export function elementos({run,row,place,sign}){
  row(run(callejon),1,'tapia','lamp',[1572,1603])
  row(run(azahar),1,'tapia','lamp',[-482,-458,-433])
  // Tárrega pasa bajo un pinar que ya dibuja el juego dentro de la parcela.
- row(run(tarregaSur),1,'tapia','lamp',[1449,1470,1492])
+ row(run(tarregaSur),1,.2,'lamp',[1449]);row(run(tarregaSur),1,.4,'lamp',[1470]);row(run(tarregaSur),1,'tapia','lamp',[1492])
  // Astoria: un árbol en cada orejeta, entre los coches.
  for(const z of [1453.8,1464.5,1487.5])place(run(astoria),z,3.4,'tree','small')
  row(run(astoria),1,.4,'lamp',[1470])
