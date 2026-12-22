@@ -83,3 +83,9 @@ finca(5042,F,{tone:'#c3a196',trim:'#efe6da',teja:'hip',caida:.17,barro:'#b99478'
 finca(5050,F,{tone:'#c4a570',trim:'#efe0b8',marco:'#efe0b8',franja:'#efe0b8',teja:'hip',tejas:[17372,17375,17378,17381,17385,17389],caida:.2,barro:'#8f9194',cubre:'pizarra',v:'blanco',hoja:'persiana',zocalo:['#6d6a66',.6],
  azotea:'#a9a49a',baranda:'balaustre',hierro:'#efe0b8',lados:casa('V1.4','s',{d:'D1#blanco',alta:'V1.2'}),
  vol:cada([17374,17377,17380,17383,17387,17388],{teja:'alero',lados:{s:{b:'N2.6'},e:{b:'~N2.4'},n:{b:''},o:{b:'N2.4'}}})})
+
+// Ferrandis Salvador 52. La casa de 2017 ya no está en la ortofoto actual: es un
+// solar. Sigue en el plano del Catastro y retirarla toca datos comunes.
+finca(5277,F,{tone:'#f4f1e8',trim:'#e9e5d8',teja:'ridge',tejas:[18578],caida:.15,barro:'#c9a07e',v:NOGAL,hoja:'mallorquina',azotea:'#c9c5ba',lados:casa('V1.5','s'),
+ vol:{18577:{lados:{s:{b:'G2.4'},n:{b:''},e:{b:'P1'},o:{b:''}}},18580:{teja:'alero',lados:casa('')},18581:{teja:'alero',lados:casa('V1.2','e')}},salta:[18579]})
+marquesina(5277,F,[18579],{losa:'#b9b8b2',poste:'#c9c8c2'})

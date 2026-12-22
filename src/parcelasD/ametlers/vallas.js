@@ -21,6 +21,8 @@ pon(5157,'F','Cervantes',{muro:[.813,.213,cal],reja:[.787,'celosia','#efe2c8',1.
 pon(5158,'F','Cervantes',{muro:[.813,.213,cal],reja:[.787,'celosia','#efe2c8',1.213],pilar:[.387,1.713,gris,tapa,undefined,4.6],hoja:[negro,'lamas',1.687]},'p G')
 pon(5104,'F','Vila',{muro:[.813,.213,cal],reja:[.887,'lamas','#6b5140',2.013],jamba:[.413,1.813,cal],hoja:['#6b5140','lamas',1.713]},'p G')
 
+pon(5277,'F','Cervantes',{muro:[.713,.213,cal],reja:[.813,'liston','#8d7d6b',1.813],jamba:[.387,1.713,cal],seto:seto(1.913),hoja:['#8d7d6b','liston',1.687]})
+
 // VILA-REAL 16 a 26 · hilera de tapias blancas con verja verde.
 const hilera={muro:[.987,.187,cal],reja:[.613,'barras','#3f6b52',1.613],jamba:[.313,1.713,cal,tapa],hoja:['#3f6b52','barras',1.587]}
 pon([5164,5165,5166,5167,5168,5169],'F','Vila',hilera,'p')
