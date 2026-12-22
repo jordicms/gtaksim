@@ -2,6 +2,8 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
+**Ahora mismo** la prioridad es cerrar la [primera versión jugable](docs/primera-version.md). Hasta entonces no se abren zonas nuevas.
+
 ## Prioridades de desarrollo
 
 La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 7 y 8 corresponden al casco urbano, la montaña y los gráficos.** Se trabajaron juntos en la [iteración 5](#iteración-5--centro-montaña-y-gráficos--14-de-diciembre-de-2026). Las iteraciones identifican entregas sucesivas. Una entrega puede avanzar varias prioridades.
