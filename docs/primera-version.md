@@ -2,7 +2,7 @@
 
 22 de diciembre de 2026. Lista corta de lo que falta para que alguien abra Brisa en el móvil, entienda qué hacer y juegue unos 20 minutos seguidos sin ayuda.
 
-**Regla hasta cerrarla:** no se abren calles ni fachadas nuevas. Solo se arregla lo que estorbe en estos recorridos.
+**Cuándo:** después de completar las 167 casillas de la ciudad, decidido el 22 de diciembre de 2026. Probar en un teléfono real no espera.
 
 ## Qué se juega
 
@@ -40,7 +40,6 @@ El dinero se suma, pero no compra nada. Para esta versión basta con mostrar las
 
 ## Fuera de esta versión
 
-- El resto de calles y fachadas, B1, B2, D4 y las zonas D y E.
 - WebGPU, el salto de la bici y el mando físico.
 - Una tienda o cualquier uso del dinero.
 - Nuevas misiones, personajes o vehículos.

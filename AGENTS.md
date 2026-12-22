@@ -1,6 +1,6 @@
 # Cómo trabajar en Brisa
 
-Estamos construyendo hacia una primera versión jugable. Se prueba lo justo en cada paso y todo antes de publicar.
+Primero se completan las 167 casillas de Benicàssim con fidelidad a la ciudad real y después se cierra la primera versión jugable. Se prueba lo justo en cada paso y todo antes de publicar.
 
 ## Pruebas
 

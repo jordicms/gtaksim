@@ -2,7 +2,7 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-**Ahora mismo** la prioridad es cerrar la [primera versión jugable](docs/primera-version.md). Hasta entonces no se abren zonas nuevas.
+**Ahora mismo** la prioridad es completar las 167 casillas de Benicàssim con fidelidad a la ciudad real. Después viene la [primera versión jugable](docs/primera-version.md).
 
 ## Prioridades de desarrollo
 
