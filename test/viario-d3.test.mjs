@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,yaw} from '../src/geo.js'
+import {overlap} from '../src/contact.js'
+import {fleet} from '../src/vehicles.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
@@ -141,4 +143,30 @@ test('D3 · donde una acera termina, la loseta no cruza la calzada',()=>{
    if(opening(r,q.s,1)&&opening(r,q.s,-1))continue
    assert.ok(Math.abs(q.offset)>r.w/2-.02,r.id+' con loseta en el carril en '+[x,z])
  }
+})
+
+test('D3 · el giro a la derecha hacia Boniche sale del carril y no del centro del cruce',()=>{
+ for(const [via,x,entra] of [[sur,-432.6,530],[nou,-642.9,530]]){
+   const u=run(via),fin=run(via===sur?mar:boniche)
+   const meta=fin.at(fin.chain(via===sur?-300:-600))
+   const guia=game.net.gps(game.net.snap(meta,true))(u.at(u.chain(entra)))
+   const nudo=[u.p[0],u.p.at(-1)].sort((p,q)=>p[1]-q[1])[0]
+   const i=guia.findIndex(p=>dist(p,nudo)<.01)
+   assert.ok(i>0,via)
+   const s=u.project(...nudo).s,ida=s>u.length/2
+   const p=fin.guide(true,guia,i,fin.project(...nudo).s)
+   assert.ok(Array.isArray(p)&&Math.abs(p[0]-x)<.6,via+' gira en '+p)
+   assert.ok(Math.abs(dist(p,nudo)-Math.abs(u.lane(ida)))<.01)
+ }
+})
+
+test('D3 · la avenida y la vía de servicio esperan donde aún caben dos coches',()=>{
+ const u=run(tren),v=run(servicio),node={p:u.p.at(-1)}
+ assert.deepEqual(v.p.at(-1),u.p.at(-1))
+ assert.equal(v.yieldTo,tren)
+ const coche=(r,s)=>({p:r.at(s,r.lane(true)),a:r.angle(s)})
+ const espera=r=>{for(let s=r.length-20;s<r.length;s+=.05)if(!r.queue(coche(r,s),node).distance)return coche(r,s)}
+ const [a,b]=[espera(u),espera(v)]
+ for(const {size} of fleet)assert.ok(!overlap(a.p,a.a,b,[size[0]+.3,size[1]+.3]),'Se tocan al esperar')
+ assert.equal(u.queue(a,{p:u.p[0]}),undefined)
 })

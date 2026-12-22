@@ -13,7 +13,11 @@ export function elementos({run,row,place,sign}){
  row(run(boniche),1,.45,'lamp',[-640.8,-572.5])
  row(run(mar),1,.45,'lamp',[-411,-378,-345,-312,-279,-246,-216])
  for(const [id,x] of [[boniche,-637.7],[boniche,-563.4],[cruce,-444.6],[mar,-424.5],[mar,-203.7]])
-   for(const k of [-1,1])place(run(id),x-2.7,k*(id===cruce?3.95:4.15),'sign','cross')
+   for(const k of [-1,1]){
+     // En la esquina de Jaume I la señal se mete para no estorbar el giro.
+     const esquina=x===-424.5&&k<0
+     place(run(id),x-(esquina?1.5:2.7),k*(id===cruce?3.95:esquina?4.5:4.15),'sign','cross')
+   }
  for(const x of [-727.3,-725.6])place(run(boniche),x,2.9,'container')
  place(run(mar),-208.4,2.85,'container')
  // Calles de casas: farolas en la acera más ancha.

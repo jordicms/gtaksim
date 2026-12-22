@@ -38,6 +38,26 @@ export function configura(plan,map){
  carril(sur,1.75,1.6)
  carril(ensanche,1.75)
  for(const id of [plaza,barranco])carril(id,1.6)
- // La baranda del barranco (D1) termina a 2,2 m del eje. El coche se ciñe.
- carril(puente,1.15)
+ // La baranda del barranco (D1) termina a 2,2 m del eje, por poniente. Quien
+ // baja se ciñe al eje y quien sube se aparta lo mismo hacia su acera.
+ carril(puente,.75,1.55)
+ // El giro a Boniche empieza en el carril propio, sin pasar antes por el
+ // centro del cruce.
+ for(const [via,entra] of [[mar,sur],[boniche,nou]]){
+   const u=r(entra),recto=r(via).guide
+   r(via).guide=(al,camino,i,s)=>{
+     const h=u.project(...camino[i])
+     if(h.d>.01||u.project(...camino[i-1]).d>.03)return recto(al,camino,i,s)
+     const ida=h.s>u.length/2
+     return u.at(h.s,(ida?1:-1)*u.lane(ida))
+   }
+ }
+ // La vía de servicio y la avenida se juntan en ángulo muy cerrado. Los dos
+ // esperan 11 m antes, donde aún caben uno junto a otro, y pasa primero la
+ // avenida. Con la espera general se cerraban el paso.
+ for(const id of [servicio,tren]){
+   const u=r(id),fin=u.p.at(-1)
+   u.queue=(v,node)=>dist(node.p,fin)<.1?{distance:Math.max(0,u.length-u.project(...v.p).s-11)}:undefined
+ }
+ r(servicio).yieldTo=tren
 }
