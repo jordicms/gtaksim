@@ -7,12 +7,19 @@ import {terracota} from './terracota.js'
 import {oliveresSur} from './oliveresSur.js'
 import {dolors} from './dolors.js'
 import {hilera} from './hilera.js'
+import {castelloOest} from './castelloOest.js'
+import {castelloEst} from './castelloEst.js'
+import {segarra,estatutPonent} from './segarra.js'
+import {sanguesa,cubells} from './sanguesaCubells.js'
+import {dolorsNord} from './dolorsNord.js'
+import {interiores} from './interiores.js'
 
-// B2 · casillas -7,-2 y -7,-1.
+// B2 · las seis casillas entre Mediterrània y el casco.
 // Mismas filas que alzadosB4: [BU, cara, posición, fuente, tratamiento].
 export const alzadosB2=[
  ...comba,...villas,...municipal,...salzNorte,...abril,
- ...terracota,...oliveresSur,...dolors,...hilera
+ ...terracota,...oliveresSur,...dolors,...hilera,
+ ...castelloOest,...castelloEst,...segarra,...estatutPonent,...sanguesa,...cubells,...dolorsNord,...interiores
 ].map(([id,i,key,source,spec])=>{
  // A continuation is already closed by the adjoining BU: no foundation.
  const f={lightJoinery:true,...spec}
