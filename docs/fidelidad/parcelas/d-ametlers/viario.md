@@ -26,3 +26,9 @@ La acera dibujada pasa la línea del Catastro en estos frentes. El cierre se ha 
 | CP 5172 | Cervantes 25, X −409 a −345 / Z 752 | 1,77 m |
 | CP 5042 | Quatre Vents 9, X −671 a −625 / Z 876 | 1,46 m |
 | CP 4995 | Albacete, X −488 / Z 814 a 879 | 1,00 m |
+
+## Carriles junto a los cierres
+
+Se han recorrido los carriles de X −900 a −100 y Z 700 a 930 cada 0,42 m, con un radio de 1,02 m. Son 9.024 puntos y ninguno queda bloqueado.
+
+El más justo es el ramal norte-sur de Ametlers, entre X −719 / Z 766 y X −719 / Z 811. De tapia a tapia hay unos 3,9 m, pero el eje va más cerca de la del este: 1,2 m a un lado y 2,7 m al otro. Llevar el eje unos 0,7 m al oeste lo dejaría centrado.
