@@ -98,7 +98,7 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  const supermarket=v=>bays.some(t=>dist(t.q,v.p)<.02)
  const common=map.street.parked.filter(v=>v.p[0]<-800||inTerrers(...v.p)||inCorte(...v.p)||supermarket(v)||v.camping||v.avenida||v.elies||v.ocio||v.patio||v.viario||v.lote||v.consum||v.model===polestar)
  // Los coches de los lotes de viario (B1, B2, B3, B5) siguen en la variante.
- assert.deepEqual([...new Set(common.filter(v=>v.lote).map(v=>v.lote))].sort(),['b1','b2','b3','b4','b5','c1','c2','c3','c4','c5','c6','c7','c8','c9','d1','d2','d3','d4','d5','d6'])
+ assert.deepEqual([...new Set(common.filter(v=>v.lote).map(v=>v.lote))].sort(),['b1','b2','b3','b4','b5','c1','c2','c3','c4','c5','c6','c7','c8','c9','d1','d2','d3','d4','d5','d6','e1','e2','e3','e4'])
  assert.equal(common.filter(v=>v.model===polestar).length,1)
  assert.equal(common.filter(supermarket).length,9)
  // Las trece plazas ocupadas del aparcamiento de Consum, medidas en el lote A.
@@ -109,7 +109,8 @@ test('La variante con terrazas conserva la estación, la cruz, los aparcamientos
  assert.equal(common.filter(v=>v.ocio).length,7)
  assert.equal(common.filter(v=>v.patio==='delibes').length,4)
  assert.equal(common.filter(v=>v.patio==='sarasate').length,6)
- assert.equal(common.filter(v=>inTerrers(...v.p)).length,70)
+ // Els Terrers cuenta los suyos; la fila de Eivissa que asoma allí es de E1.
+ assert.equal(common.filter(v=>!v.lote&&inTerrers(...v.p)).length,70)
  assert.equal(common.filter(v=>inCorte(...v.p)).length,41)
  assert.deepEqual(s.parked.map(v=>v.p),common.map(v=>v.p))
  assert.ok(inland.obstacles.filter(o=>o.p[0][0]<-2400).length>100)

@@ -104,5 +104,42 @@
     "-7,6": "sección",
     "-6,6": "sección",
     "-5,6": "sin calzada"
+  },
+  "E1": {
+    "-4,7": "sección",
+    "-3,7": "sección",
+    "-2,7": "sección",
+    "-1,7": "sección"
+  },
+  "E2": {
+    "-5,7": "sección",
+    "-5,8": "sección",
+    "-4,8": "sección",
+    "-3,8": "sección",
+    "-2,8": "sección",
+    "-1,8": "sin calzada"
+  },
+  "E3": {
+    "-5,9": "sección",
+    "-4,9": "sección",
+    "-3,9": "sección",
+    "-2,9": "sección",
+    "-1,9": "sin calzada"
+  },
+  "E4": {
+    "-5,10": "sección",
+    "-4,10": "sección",
+    "-3,10": "sección",
+    "-2,10": "sección",
+    "-1,10": "sin calzada"
+  },
+  "E5": {
+    "-9,7": "sección",
+    "-8,7": "sección",
+    "-7,7": "sección",
+    "-6,7": "sección",
+    "-8,8": "sección",
+    "-7,8": "sección",
+    "-6,8": "sin calzada"
   }
 }

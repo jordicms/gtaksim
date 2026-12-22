@@ -22,9 +22,8 @@ D8 cubre Z 1080 a 1260 desde la vía del tren hasta [D6](../d6/README.md). Los a
 
 ## Pendiente
 
-- **Paso sobre la vía.** En la realidad Seixa cruza por un puente. El juego la cruza a nivel, como antes.
+- **Paso sobre la vía.** En la realidad Seixa cruza por un puente. El juego la cruza a nivel, como antes. [E5](../e5/README.md) describe lo que hace falta.
 - **Acera de franjas al sur de Aquarama.** En el juego, el parque ocupa unos 20 m más hacia el sur que en la ortofoto y no deja sitio.
-- La N-340, el acceso a Aquarama y las explanadas siguen al sur de Z 1260, en E.
 
 ## Comprobado
 

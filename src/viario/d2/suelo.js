@@ -33,12 +33,21 @@ export function dibuja(view){
  }
 
  // V14–16. N-340: eje discontinuo y borde a 3,6 m, arcén por fuera.
- for(const id of nacional){
+ const [ante,surtidor,tras]=nacional,corta={w:.3,trazo:1,paso:2}
+ for(const id of nacional.slice(3)){
    marca(id,0,{trazo:3.4,paso:8.6})
    for(const k of [-1,1])marca(id,k*3.6,{w:.15})
  }
- // V15. Raya corta que separa el acceso a la gasolinera.
- marca(469217222,5.72,{trazo:1.2,paso:2.6,w:.2})
+ // Ante la gasolinera hay cuatro carriles. El de levante se cierra en Z 945 y
+ // el de poniente sirve de entrada y de salida.
+ for(const id of [ante,surtidor,tras])marca(id,0,{w:.15})
+ marca(ante,3.6,{w:.15,a:861,b:880});marca(ante,3.4,{...corta,a:880,b:911.4})
+ marca(ante,-3.9,{...corta,a:861,b:911.4});marca(ante,-7.7,{w:.15,a:861,b:895});marca(ante,-7.2,{w:.15,a:895,b:911.4})
+ marca(ante,7.1,{w:.15,a:861,b:869})
+ marca(surtidor,-3.9,corta);marca(surtidor,3.4,corta);marca(surtidor,-6.2,{w:.15});marca(surtidor,6.2,{w:.15})
+ const cierre=run(tras)
+ linea(cierre.at(0,-6.1),cierre.at(cierre.chain(945),-3.8),.15)
+ marca(tras,-3.7,{w:.15,a:945,b:968.8});marca(tras,3.4,corta);marca(tras,6.2,{w:.15,a:930.9,b:940})
 
  // V1–5. Prolongación del lateral de D1. El eje se borra junto a la T.
  marca(lateral,0,{a:848,b:720})
@@ -114,7 +123,7 @@ export function dibuja(view){
    }
  }
  for(const [id,n,d,giro=0] of [[tren,966,.55],[salida,921,0],[sufera,1047.5,0,1],
-   [mar,-360,.25],[mar,-262,.25],[vuelta,-458,0],[ida,-440,0],[469217222,921,1.8],[469217222,921,-1.8]]){
+   [mar,-360,.25],[mar,-262,.25],[vuelta,-458,0],[ida,-440,0],[469217222,921,1.8],[469217222,921,-1.8],[24004567,864,1.7],[24004567,864,5.2],[24004567,864,-2],[24004567,864,-5.8]]){
    const r=run(id),s=r.chain(n)
    flecha(r.at(s,d),r.angle(s)+(d<0?Math.PI:0),giro,.95)
  }
@@ -138,10 +147,10 @@ function firme({run,asphalt,height}){
    for(let i=0;i<n;i++)asphalt.quad(p(i,0),p(i+1,0),p(i+1,1),p(i,1),'#ffffff')
  }
  for(const [id,k,a,b,m] of ensanches)
-   if([tren,explanada,469217222].includes(id))franja(id,k,a,m,b,m)
+   if([tren,explanada,...nacional].includes(id))franja(id,k,a,m,b,m)
  franja(tren,1,978,3,973,1.5)
  franja(tren,1,972,1.5,966,.25)
- franja(214434074,1,930.9,1.8,941,0)
+ franja(214434074,1,930.9,1.8,941,0);franja(214434074,-1,943,.7,949,0)
  for(const k of [-1,1]){
    franja(explanada,k,-1017,.85,-1012,0)
    franja(aquarama,k,874,.82,884,0)

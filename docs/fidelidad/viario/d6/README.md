@@ -24,7 +24,7 @@ D6 cubre Z 1080 a 1260 entre [D2](../d2/README.md), [D5](../d5/README.md) y el m
 
 - Al norte de Z 1080, D2 dibuja la senda de color teja. La ortofoto de 2024 la muestra gris. D2 no se ha tocado.
 - No se han puesto los coches sueltos de Castell Sufera.
-- Jaume I y Ferrocarril acaban en Z 1260 con un rebaje provisional hasta que se haga E.
+- Jaume I y Ferrocarril siguen en [E1](../e1/README.md).
 
 ## Comprobado
 

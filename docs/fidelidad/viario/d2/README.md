@@ -42,7 +42,7 @@ Vistas: [empalme](comparar.html#empalme), [curva](comparar.html#curva), [stop-fr
 
 ### −7,5 · N-340, Repsol y puerta del parque
 
-La Nacional tiene dos carriles de 3,6 m, arcenes de unos 2 m y 1,75 m más ante la gasolinera, que terminan en cuña. El lateral queda en 5,3 m sin raya central. No se tocan la marquesina, los surtidores, los cipreses ni la tapia. La pista del oeste (46581980) y los viales de Repsol conservan su dibujo.
+La Nacional llega con cuatro carriles hasta la gasolinera y el de levante se cierra en Z 945. Después tiene dos carriles de 3,6 m y arcenes de unos 2 m. Se amplió con [E5](../e5/README.md), que guarda sus vistas. El lateral queda en 5,3 m sin raya central. No se tocan la marquesina, los surtidores, los cipreses ni la tapia. La pista del oeste (46581980) y los viales de Repsol conservan su dibujo.
 
 Vistas: [repsol](comparar.html#repsol), [nacional](comparar.html#nacional), [puerta](comparar.html#puerta).
 

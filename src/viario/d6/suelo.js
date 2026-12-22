@@ -1,5 +1,5 @@
 import {marcasLote} from '../marcas.js'
-import {trazos,firmeSinAcera,plataforma} from '../trazos.js'
+import {trazos,firmeSinAcera,plataforma,adoquin} from '../trazos.js'
 import {terrers,terrersOeste,vallet,faro,jaumeNorte,jaume,jaumeSur,vives,ferro} from './secciones.js'
 
 export function dibuja(view){
@@ -44,14 +44,4 @@ function cicloFerrocarril({asphalt,paving,paint,height},r){
  plataforma(filas.map(z=>{const [a,b]=en(z);return [z,a,b]}),asphalt,height,'#ffffff',.03)
  plataforma(filas.map(z=>{const [,b,c]=en(z);return [z,b,c]}),paving,height,'#e2ded2',.05)
  plataforma(filas.map(z=>{const [a]=en(z);return [z,a-.12,a]}),paint,height,'#e6e1cf',.04)
-}
-
-// Calzada de adoquín gris sobre el firme, entre las dos aceras a ras.
-function adoquin({paving,height},r,desde,hasta,izq,der,color){
- const en=(s,d)=>{const [x,z]=r.at(s,d);return [x,height(x,z)+.03,z]}
- const [a,b]=[r.chain(desde),r.chain(hasta)].sort((x,y)=>x-y),n=Math.ceil((b-a)/2)
- for(let i=0;i<n;i++){
-   const [s,t]=[a+(b-a)*i/n,a+(b-a)*(i+1)/n]
-   paving.quad(en(s,izq),en(t,izq),en(t,der),en(s,der),color)
- }
 }
