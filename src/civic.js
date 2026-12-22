@@ -109,6 +109,7 @@ export function railBlock({p}){
 export function railGarage({p,levels}){
  return levels===1&&p.length===4&&p[0][0]===-707.3&&p[0][1]===1338.9&&p[1][0]===-713.4
 }
+const schoolCourts=new Set(['-1451.5,-221/4','-1429.6,-204.8/6'])
 // The circular outline between 139 and 141 is an open palm court in the
 // street view. Both this and the terraced mirador get custom geometry.
 export function openCourt(b){
@@ -131,6 +132,9 @@ export function openCourt(b){
  // footprint with the shops and upper terraces of the two-level court.
  const [x,z]=b.p[0]
  if(x===-151.3&&z===2276.3&&b.p.length===37||x===-150.8&&z===2271.1&&b.p.length===34)return true
+ // The Santa Àgueda school plot and its two ball courts are open ground
+ // in the PNOA orthophoto. Only the buildings inside them stand up.
+ if(b.levels===1&&(x===-1395.4&&z===-245.1&&b.p.length===67||schoolCourts.has(b.p[0]+'/'+b.p.length)))return true
  return underMirador(b)||b.levels===1&&b.p.length===18&&b.p[0][0]===-169.3&&b.p[0][1]===1997.5
 }
 // The single roof in the land register covers two separate shop runs.

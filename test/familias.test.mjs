@@ -237,7 +237,12 @@ const unpainted=b=>recipe([b],0,0,height,()=>0,new Map([[b,fronts.get(b)]]))
 // A measured domestic elevation replaces all inferred openings on this
 // house. Check the actual shell first, then exercise the family's original
 // module separately. Neither layer may mask a missing face in the other.
-const unmoduled=new Set(['18817/7','18817/11','20122/2','20124/3','20124/4'])
+const unmoduled=new Set(['18817/7','18817/11','20122/2','20124/3','20124/4',
+ // Casillas del casco de B2: CP 5142, 5145, 5209, 5250, 5327, 5352, 5353 y 5537.
+ '17856/3','17867/16','18270/3','18404/0','18905/0','18905/32','19015/3','19015/5','19023/11',
+ '19775/4','19775/5','19775/6','19775/7',
+ // B1: el cuartel, CP 5438.
+ '19360/1'])
 function familyModules(b,block){
  const signed=fronts.elevations.get(b)
  if(!signed?.[0]?.domestic)return block.fronts
@@ -250,7 +255,7 @@ function familyModules(b,block){
  for(const [j,f] of Object.entries(raw)){
    // CP 5313, en Romerets. Dos caras de su bloque norte nunca recibieron un
    // módulo de familia y ahora llevan alzado medido. En B2 pasa lo mismo con
-   // CP 5652, en Montevideo, y con CP 5654, en Uruguay. No se admite otro caso.
+   // CP 5652, en Montevideo, y con CP 5654, en Uruguay. La lista va cara a cara: no se admite otro caso.
    assert.ok(!f.stores)
    assert.equal(Boolean(f.module),!unmoduled.has(buildings.indexOf(b)+'/'+j))
    assert.ok(signed[j]?.source)
@@ -289,7 +294,9 @@ test('Los porches comparten material con la casa contigua y no se añaden portal
    if(storeys)observed++
    assert.equal(block.h,storeys?.[1]??b.h)
    // Un alzado observado puede fijar la cota en otra esquina de la planta.
-   assert.equal(block.base,height(...(fronts.joints.get(b)??b.p[0])))
+   // Un cuerpo volado, como el de CP 4969, arranca a la altura de su forjado.
+   const flight=Object.values(fronts.elevations.get(b)||{})[0]?.cantilever?.[0]??0
+   assert.equal(block.base,height(...(fronts.joints.get(b)??b.p[0]))+flight)
    assert.equal(block.home.tint,(parent.home||parent.family).tint)
    assert.equal(block.home.band,(parent.home||parent.family).band)
    const modules=familyModules(b,block)
@@ -409,7 +416,8 @@ test('La silueta lejana respeta cada planta de los bajos, los patios y las torre
      assert.ok(uv[1]<0)
    }
  }
- assert.equal(plain,3)
+ // Solo queda la academia Kilkenny: las otras cinco ya llevan alzado medido.
+ assert.equal(plain,1)
 })
 test('Las piezas de una misma finca en Estatut comparten acabado a los dos lados de la esquina',()=>{
  for(const group of [[19706,19695,19696,19697,19692],[19675,19679],[18911,18913,18914,18917]]){

@@ -106,3 +106,27 @@ CP 5263 conserva abiertas cuatro bocas de servicio. Solo se dibujan los pilares.
 ## Puertas dentro de un cierre
 
 72 puertas de 275 dan a un patio o jardín cerrado y constan como «cerrado» en la tabla. A la calle da su portón o su portillo.
+
+# Casillas −6,0, −7,0, −6,1 y −7,1
+
+[Ficha](casco.md) · [Todos los umbrales](umbrales-casco.csv)
+
+## Persianas sin acceso a pie por un coche aparcado
+
+El hueco está donde se ve en la foto. El coche deja menos paso del que necesita una persona. Tres portales vecinos se han corrido entre 0,4 y 0,9 m hasta el hueco entre coches y se alcanzan: los de CP 5379, 5251 y 5143.
+
+| Finca | Uso | X / Z | Luz |
+|---|---|---:|---:|
+| CP 5358 | Cochera | −1078,5 / 138,4 | 2,8 |
+| CP 5383 | Cochera | −1060,8 / 145,3 | 2,0 |
+| CP 5380 | Portón en arco, única entrada | −1043,3 / 146,1 | 1,9 |
+| CP 5379 | Cochera | −1038,0 / 146,4 | 2,8 |
+| CP 5379 | Cochera | −1020,9 / 147,3 | 3,0 |
+| CP 5400 | Cochera | −1026,5 / 72,3 | 3,0 |
+| CP 5400 | Cochera | −1019,9 / 72,7 | 2,7 |
+| CP 5251 | Cochera | −1163,6 / 139,8 | 2,7 |
+| CP 5143 | Cochera | −1133,5 / 166,0 | 2,7 |
+| CP 5256 | Cochera | −1123,4 / 142,0 | 2,3 |
+| CP 5144 | Cochera | −1136,2 / 180,1 | 2,7 |
+
+Casi todas están en Mestre Cubells, entre X −1168 y −1020. Conviene revisar esa fila de aparcamiento: hay una cochera cada pocos metros y los coches las tapan.
