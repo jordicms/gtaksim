@@ -33,3 +33,5 @@ test('D7 · Frares respeta la batería del kart y los caminos van sin acera',()=
  assert.ok(lote.sites.filter(t=>t.detail==='bionda').length>25)
  for(const {p} of lote.sites)assert.ok(!game.safe(p,.1))
 })
+
+test('D7 · Frares y el Tossalet se cruzan por turno en el codo',()=>comun.fluye(c,[-1393.78,778.78],[-1363,845]))

@@ -5,9 +5,11 @@ export function configura(plan){
  const carril=(id,d)=>{r(id).lane=r(id).guide=()=>d}
  carril(nacional,1.8);carril(aquarama,1.32)
  for(const id of [seixa,puente,poniente])carril(id,1.2)
- carril(tossalet,0);carril(caserio,1.1)
- // Es un mismo camino estrecho: en su codo no caben dos coches de frente.
- plan.singleLane=[[tossalet,seixa],[caserio]]
+ carril(tossalet,1.1);carril(caserio,1.1)
+ // En la Pastora no caben dos coches de frente. Del Tossalet a Seixa sí, salvo
+ // en la esquina, que se pasa por turno.
+ plan.singleLane=[[caserio]]
+ plan.elbows=[[[-1438.4,1100.7]],[[-1373.4,1107]]]
  // Los dos nudos del codo son un solo cruce: nadie espera entre ellos.
  plan.junctions=[[[-1456.2,1222.8],[-1451.1,1215.5]]]
  for(const id of [parque,parqueOeste])carril(id,1.3)

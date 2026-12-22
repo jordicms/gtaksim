@@ -27,6 +27,24 @@ export function joinApproaches(viario,vertices,edges=[]){
    const node=vertices.get(r.turn.node.join(','))
    if(node)mandatoryTurn(node,r.id,r.turn.only)
  }
+ // En un codo de una vía estrecha no caben dos coches de frente. Se pasa por
+ // turno, como en un cruce, y cada grupo de codos es una sola zona.
+ for(const lot of viario.lots)for(const points of lot.elbows||[]){
+   const shared=new Set()
+   for(const p of points){
+     const n=vertices.get(p.join(','))
+     if(!n)continue
+     n.junction=true
+     for(const node of n.conflict||[n])shared.add(node)
+   }
+   // El turno dura hasta salir del último codo, y se espera más atrás para
+   // que quien sale pueda enderezarse.
+   shared.track=points
+   for(const node of shared)node.conflict=shared
+ }
+ // Espera más atrás en una incorporación de ángulo cerrado sin perfil propio.
+ const holds=new Map(viario.lots.flatMap(lot=>lot.holds||[]))
+ for(const e of edges)if(holds.has(e.r.id))e.hold=holds.get(e.r.id)
  for(const lot of viario.lots)for(const points of lot.junctions||[]){
    const shared=new Set()
    for(const p of points){

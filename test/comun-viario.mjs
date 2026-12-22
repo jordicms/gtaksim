@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 import {dist,move,yaw} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
+import {jump} from '../src/trips.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
 import {runningLane} from '../src/viario/traffic.js'
 import {publicSurfaces} from '../src/viario/surfaces.js'
@@ -127,4 +128,19 @@ export function losetas({lote,height}){
    }
  }
  assert.deepEqual(mal,[])
+}
+
+// Tráfico con la semilla de siempre: nadie se queda de morro.
+export function fluye({game},jugador,centro,{segundos=40,tope=20,radio=45}={}){
+ game.resetTrafficClock()
+ jump(game,{point:[-1000,300],walk:jugador,look:1,time:943})
+ const vistos=new Set()
+ for(let i=0;i<segundos*20;i++){
+   game.tick(.05,{})
+   for(const v of game.traffic)if(v.e&&dist(v.p,centro)<radio){
+     vistos.add(v)
+     assert.ok(!(v.held>tope),v.e.r.id+' parado en '+v.p)
+   }
+ }
+ assert.ok(vistos.size>8,'Pasan '+vistos.size)
 }

@@ -71,4 +71,14 @@ function giros(plan){
  // Calles de doble sentido donde no caben dos coches a la vez.
  // Albacete sigue estrecha hacia el norte hasta la primera salida.
  plan.singleLane=[[586081277,albacete],[pasqual,torres],[explanada]]
+ // La pista de poniente dobla a doce metros de la salida de la gasolinera.
+ plan.elbows=[[[-1127.5,912.5],[-1120.7,922.9]]]
+ // Quien sale de Repsol espera sin meter el morro en el carril de la N-340.
+ plan.holds=[[469217220,10]]
+ // En el lado norte y sur de la glorieta, la isleta separa entrar de salir.
+ // El mapa une los dos ramales en un punto y los coches se quedaban de morro.
+ for(const id of ramales){
+   const t=r(id),bocas=[[-412.4,990.8],[-411.2,1052]]
+   t.lane=(al,semilla,e)=>e&&[e.from.p,e.to.p].some(p=>bocas.some(q=>dist(p,q)<.1))?1.3:0
+ }
 }

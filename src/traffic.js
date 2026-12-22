@@ -34,6 +34,8 @@ function nextIntersection(v){
  }
 }
 
+const alongBends=(p,track)=>track.some((q,i)=>i?segment(...p,track[i-1],q).d<5.22:dist(p,q)<5.22)
+
 // One grant per approach group. Keep the grant through the turn until
 // the rear has cleared the conflict area. A queued vehicle must not win
 // over the vehicle immediately in front of it.
@@ -54,7 +56,8 @@ export function priorities(group,now,state){
    const prev=v.claim
    if(prev?.granted&&prev.passed){
      const area=prev.node.conflict
-     if((area?[...area].some(node=>dist(v.p,node.p)<5.22):dist(v.p,prev.node.p)<5.22)&&now-prev.grantedAt<9){
+     const dentro=area?.track?alongBends(v.p,area.track):area?[...area].some(node=>dist(v.p,node.p)<5.22):dist(v.p,prev.node.p)<5.22
+     if(dentro&&now-prev.grantedAt<(area?.track?20:9)){
        busy.add(area||prev.node)
        continue
      }
@@ -80,11 +83,14 @@ export function priorities(group,now,state){
    requests.get(area).push(v)
  }
  for(const [area,cars] of requests){
-   if(!busy.has(area)){
+   // En un codo por turnos pasan seguidos los que van en el mismo sentido,
+   // hasta diez segundos si alguien espera enfrente.
+   const paso=area.track&&busy.has(area)?area.flow:undefined
+   if(!busy.has(area)||paso&&(now-paso.since<10||cars.every(v=>v.claim.node===paso.node))){
      let first,score=Infinity
      for(const v of cars){
        const c=v.claim
-       if(c.player||c.defer>now)continue
+       if(c.player||c.defer>now||c.granted||paso&&(c.node!==paso.node||c.approach!==paso.approach))continue
        // Una espera adelantada debe poder solicitar turno desde su línea.
        if(c.distance>12.5&&(c.queue??Infinity)>.6)continue
        // The next car in a queue may have more speed or a longer wait.
@@ -99,11 +105,14 @@ export function priorities(group,now,state){
        const cost=c.distance/Math.max(3.1,v.v)-priority-Math.min(6,(now-c.since)*.61)
        if(cost<score){score=cost;first=v}
      }
-     if(first){first.claim.granted=true;first.claim.grantedAt=now}
+     if(first){
+       first.claim.granted=true;first.claim.grantedAt=now
+       if(area.track&&!paso)area.flow={node:first.claim.node,approach:first.claim.approach,since:now}
+     }
    }
    for(const v of cars)if(!v.claim.granted){
-     const via=v.e?.r.via
-     const hold=via?.hold&&v.from===v.e.from&&v.to===v.claim.node?via.hold:6.5
+     const atras=v.e?.hold??v.e?.r.via?.hold,codo=v.claim.node.conflict?.track
+     const hold=codo?9:atras&&v.from===v.e.from&&v.to===v.claim.node?atras:6.5
      v.stopAt=Math.max(0,v.claim.queue??v.claim.distance-hold)
    }
  }
