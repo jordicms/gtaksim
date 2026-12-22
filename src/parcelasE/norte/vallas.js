@@ -26,7 +26,8 @@ playa(4878,'F',{muro:[1.013,.213,cal],seto:seto(1.687),jamba:jamba(cal,1.687),ho
 playa(4880,'F',{muro:[1.013,.213,'#dedcd6'],reja:[.813,'lamas',antracita,2.013],jamba:[.187,1.913,antracita],hoja:[antracita,'lamas',1.813]})
 
 // EL FARO Y EL CID
-pon(4885,'F','Cid|Faro',{muro:[.687,.213,piedra,'mamposteria'],reja:[.813,'celosia',cal,1.213],pilar:[.387,1.687,piedra,'#efece4','bola',4.4],hoja:['#c9a45c','barras',1.587]},'p G')
+// La farmacia de Ferrandis 94 queda abierta a la acera hasta la esquina con el Cid
+pon(4885,'F','Cid|Faro',{muro:[.687,.213,piedra,'mamposteria'],reja:[.813,'celosia',cal,1.213],pilar:[.387,1.687,piedra,'#efece4','bola',4.4],hoja:['#c9a45c','barras',1.587]},'p G',{abierto:[[2,.94,1],[1,0,.39]]})
 pon(4886,'E','Cid|Faro',{muro:[.713,.213,cal],seto:seto(1.913),jamba:jamba(),hoja:[cal,'barras',1.787]},'p G')
 pon(4887,'F','Faro',{muro:[1.013,.213,cal],seto:seto(1.713),jamba:jamba(cal,1.713),hoja:[cal,'barras',1.613]})
 pon(4888,'E','Cid',{muro:[.813,.213,cal],seto:seto(1.913),jamba:jamba(),hoja:['#9c5a3e','barras',1.787]})
