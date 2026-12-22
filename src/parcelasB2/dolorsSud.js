@@ -49,7 +49,7 @@ export const dolorsSud=[
     15:{trim:'#e6b08c',ground:[puerta(.5,1)],upper:[persiana(.5,1.2)],cap:antepecho('#cf9478',.45)},
     14:{trim:'#ecd394',loggias:[{...terraza(.25,5.1,1.05,{tone:'#e8ca82',rail:'#cfd3d3'}),slots:[[.27,1.5,.13,2.25,'cerrada',blanco],[.73,1.5,.13,2.25,'media',blanco]]},{...terraza(.75,5.1,1.05,{tone:'#e8ca82',rail:'#cfd3d3'}),slots:[[.27,1.5,.13,2.25,'cerrada',blanco],[.73,1.5,.13,2.25,'media',blanco]]}],cap:antepecho('#e8ca82',.45)},
     13:{trim:'#e6b08c',ground:[garaje(.5,2.7,'#c9cbc9')],upper:[persiana(.5,1.2)],cap:antepecho('#cf9478',.45)},
-    2:{trim:'#e6b08c',ground:[puerta(.5,1)],upper:[persiana(.5,1.2)],cap:antepecho('#cf9478',.45)},
+    2:{trim:'#e6b08c',ground:[puerta(.34,1)],upper:[persiana(.5,1.2)],cap:antepecho('#cf9478',.45)},
     1:{trim:'#ecd394',ground:[garaje(.2,2.7),garaje(.55,2.7),puerta(.85,1.1,humo,'luna')],upper:[hueco(.12,1.2),balconera(.37,1.4),balconera(.63,1.4),hueco(.88,1.2)],rails:[baranda(.5,4.8,.8,'#cfd3d3')],cap:antepecho('#cf9478',.45)},
     0:{trim:'#e6b08c',ground:[garaje(.5,2.8)],upper:[persiana(.5,1.2)],cap:antepecho('#cf9478',.45)}}},{paso:3.05}),
  ...f(5144,'#e8d6b0',{17863:{

@@ -51,7 +51,7 @@ export const oliveresNord=[
  ...f(5251,pajizo,{
    18406:{5:{...p5251,ground:[garaje(.3,2.7),puerta(.72,1.2,humo,'luna')],dado:zocalo,upper:fila(2,hueco,1.3)},4:{...p5251,ground:[],dado:zocalo,upper:[]},3:{...p5251,ground:[garaje(.5,2.8)],dado:zocalo,upper:fila(2,hueco,1.1)},2:{...p5251,ground:[],dado:zocalo,upper:[]},
     1:{...p5251,ground:[pane(.2,1.6,'celosia',1.9,2.5,'#8a5542'),garaje(.6,2.8)],dado:zocalo,upper:[hueco(.18,1.2)]},0:{...p5251,ground:[pane(.5,1.9,'celosia',1.9,2.5,'#8a5542')],dado:zocalo,upper:[]},
-    23:{...p5251,ground:[garaje(.2,2.7),puerta(.5,1.1,humo,'luna'),garaje(.8,2.7)],dado:zocalo,upper:fila(4,hueco,1.2),...alero},22:{...p5251,ground:[],dado:zocalo,upper:[]},21:{...p5251,ground:[puerta(.5,1)],dado:zocalo,upper:[hueco(.5,1.2)],...alero}},
+    23:{...p5251,ground:[garaje(.2,2.7),puerta(.43,1.1,humo,'luna'),garaje(.8,2.7)],dado:zocalo,upper:fila(4,hueco,1.2),...alero},22:{...p5251,ground:[],dado:zocalo,upper:[]},21:{...p5251,ground:[puerta(.5,1)],dado:zocalo,upper:[hueco(.5,1.2)],...alero}},
    18405:{1:cierre(3.8),2:{...p5251}},18408:{1:cierre(3.8)},18410:{1:cierre(3.8)}},{paso:3.05}),
  ...f(5257,'#e6dfcf',{
    18422:{7:{tone:'#ecdfb0',trim:'#f6eecf',ground:[puerta(.2,.95,negro),reja(.55,1,blanco,'#e9e7df'),reja(.85,.7,blanco,'#e9e7df')],dado:['#c9a398',.75],overlays:[1,2].flatMap(n=>[[.32,.75,n*3.15+.9,1.2,'#e9dfb9','celosia'],[.72,.75,n*3.15+.9,1.2,'#e9dfb9','celosia']]),cap:antepecho('#ecdfb0',.4)},5:{upper:[]}},

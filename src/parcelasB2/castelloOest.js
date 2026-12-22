@@ -42,7 +42,7 @@ export const castelloOest=[
    3:{ground:[luna(.5,2.4)],loggias:[hondo(.5)]},2:{loggias:[hondo(.53)]}}},{paso:3.1}),
  ...f(5379,'#f1f2f1',{
    19113:{9:{trim:blanco,upper:[pane(.5,5.9,'cerrada',.55,2.75,'#fafaf7')],cap:celosia('#eceae2',.7)},
-    10:{trim:blanco,ground:[garaje(.17,2.7),puerta(.33,1),garaje(.52,3,'#a7abad'),garaje(.83,3.2,'#a7abad')],dado:['#8d8f8e',2.95,'laja'],upper:[pane(.72,8.6,'cerrada',.55,2.75,'#fafaf7'),hueco(.12,1.3),hueco(.27,1.3),persiana(.4,1.3)],cap:celosia('#eceae2',.7)}},
+    10:{trim:blanco,ground:[garaje(.17,2.7),puerta(.31,1),garaje(.52,3,'#a7abad'),garaje(.83,3.2,'#a7abad')],dado:['#8d8f8e',2.95,'laja'],upper:[pane(.72,8.6,'cerrada',.55,2.75,'#fafaf7'),hueco(.12,1.3),hueco(.27,1.3),persiana(.4,1.3)],cap:celosia('#eceae2',.7)}},
    19111:{3:{tone:'#e5e3dc',ground:[garaje(.35,2.8),garaje(.75,2.6)],cap:antepecho('#d9d5ca',.3)}}},{paso:3.25}),
  ...f(5393,'#efe6d2',{19155:{5:{trim:'#f6f1e2',upper:[persiana(.25,1.25)],boxes:[mirador(.72,2.65,.55,ladrillo,1,1,'cerrada',1.85,ladrillo)],teja:true,eave:.22}}},{paso:3.3}),
  ...f(5394,'#c4cfd6',{19158:{3:{trim:'#dfe5e8',ground:[puerta(.36,1.05,'#6f2b26'),garaje(.76,1.9,'#8b9195','tijera')],dado:['#4f5558',1.05],upper:[balconera(.27,1.35,blanco,'cerrada'),balconera(.72,1.35,blanco,'cerrada')],
