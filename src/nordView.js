@@ -197,7 +197,7 @@ function balcony(k,x,z,y,w,a=0){
  }
 }
 function voramar(view){
- const k=kit(view,sites.voramar)
+ const k=kit(view,sites.voramar),pardo='#6d4937',tinta='#2f4f7d'
  const {b,t,o,sign,seto,floor}=k
  floor('#e7cdb5',1.693,22.633,34.232,5.539,.038,'#e3bea1')
  floor('#efd7b8',15.11,11.417,5.834,17.713,.039,'#e6c6a9')
@@ -210,9 +210,9 @@ function voramar(view){
  }
  section(-16.073,-5.911,11.803,edge)
  section(-8.826,-5.911,edge,17.733)
- b('#754b3a',-13.905,11.84,2.127,4.478,4.327,.272)
+ b('#f4e7c6',-13.905,11.84,2.127,4.478,4.327,.272)
  for(const x of [-15.327,-13.968,-12.631]){
-   b(teal,x,12.044,2.817,1.274,2.956,.178)
+   b(pardo,x,12.044,2.817,1.274,2.956,.178)
    b(white,x,12.161,2.835,.082,3.021,.069)
  }
  for(const {x,w,rise} of stairs){
@@ -242,7 +242,7 @@ function voramar(view){
    t(white,x,14.995,2.864,.097,3.221,.096)
  }
  b(white,-8.478,15.07,4.218,4.986,.522,.172)
- sign('VORAMAR',-8.478,15.181,4.218,4.874,.47,white,teal)
+ sign('VORAMAR',-8.478,15.181,4.218,4.874,.47,ivory,tinta)
  // Dos brazos alrededor de la palmera. Los remates se disponen a lo
  // largo de las tangentes para no facetectar las curvas de los pasamanos.
  for(let i=0;i<12;i++){
@@ -262,8 +262,8 @@ function voramar(view){
    const x=13.173+i*1.182
    b(i%2?toldo:white,x,11.39,3.09,1.186,.071,16.369,0,0,-.116)
  }
- for(const s of [-1,1])b(teal,15.169,11.376+s*8.109,2.881,4.865,.243,.122)
- b(teal,17.55,11.396,2.799,.148,.269,16.342)
+ for(const s of [-1,1])b(pardo,15.169,11.376+s*8.109,2.881,4.865,.243,.122)
+ b(pardo,17.55,11.396,2.799,.148,.269,16.342)
  for(const z of [-20.98,-14.873,-8.173,-1.827,4.794]){
    for(const y of [3.63,6.848,10.031]){
      const x=z<-12&&y<8?-11.91:-10.533
@@ -274,7 +274,10 @@ function voramar(view){
      }
    }
  }
- sign('HOTEL VORAMAR',-11.897,-6.356,3.073,6.472,.661,ivory,teal,-half)
+ sign('HOTEL VORAMAR',-11.897,-6.356,3.073,6.472,.661,'#f4e7c6',tinta,-half)
+ // Rótulo del costado norte, el que se lee desde la playa y desde la Pedrera.
+ sign('HOTEL',3.75,-24.62,8.35,2.5,.78,'#f4e7c6',white,half*2)
+ sign('voramar',3.75,-24.62,7.55,3.7,.72,'#f4e7c6',tinta,half*2)
  for(const x of [-7.644,-4.467]){
    b('#cf784e',x,10.928,7.143,1.899,.312,.519)
    for(let j=-2;j<=2;j++){

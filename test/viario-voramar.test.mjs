@@ -2,6 +2,7 @@ import test from 'node:test'
 import {paseoMedido} from '../src/parcelasB5/norte/tapiasPaseo.js'
 import {paseoCasco} from '../src/parcelasC/casco/paseo.js'
 import {paseoVillas} from '../src/parcelasC/villas/tapiasFrente.js'
+import {paseoVoramar} from '../src/parcelasC/voramar/tramo.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dist,move,yaw,segment} from '../src/geo.js'
@@ -170,8 +171,11 @@ test('C7 · Estellés está cortada a pie y en coche, también en la rejilla y e
  const pared=[-506.48,-1353.01],a=yaw([-510.52,-1353.6],[-502,-1352.36])-Math.PI/2
  for(let d=-4.09;d<=4.54;d+=.052)assert.ok(!game.walkable(move(pared,a,0,d)))
  for(const k of [-1,1])for(const d of [-2.37,0,2.1])assert.ok(game.walkable(move(pared,a,k*.74,d)))
- const frente=map.street.setbacks.plots.find(t=>t.index===2875)
- for(let u=-frente.w/2;u<frente.w/2;u+=.12)assert.ok(game.walkable(frente.point(u,.914),.428))
+ // El cierre medido de la CP 1567 sustituye al jardín deducido de la BU 2875.
+ assert.ok(!map.street.setbacks.plots.some(t=>t.index===2875))
+ const frente=lotPlan(map).rows.find(t=>t.id==='vo-1567-0-1'),ancho=dist(frente.a,frente.b)
+ assert.ok(ancho>18)
+ for(let u=.1;u<ancho;u+=.12)assert.ok(game.walkable(frente.point(u,-.914),.428))
  const tramos=net.edges.filter(e=>e.r.via===r)
  assert.ok(tramos.length>=4)
  for(const e of tramos){
@@ -387,9 +391,17 @@ test('C8 · el pasaje entre jardines y las dos pasarelas quedan separados de la 
  assert.ok(game.walkable(l.at(-1451,12.87),.39))
  assert.equal(l.pavement(...l.at(-1451,14.54)),0)
  // Sólo C8, con la partición de jardín anterior a la rectificación del lado de mar.
- const jardin=l.walls.filter(t=>t.kind!=='sea'&&v.c8.inside(t.p[0],t.p[1]))
- assert.deepEqual(extremos(jardin),tramosJardin([[-1620.3,1],[-1585.8,4],[-1561.65,18],[-1489.2,14]]))
- for(const t of jardin)assert.ok(game.blocked(...t.p.slice(0,2),.012))
+ const base=villasPlan({...map,buildings:[]}).walls,privado=t=>t.kind!=='sea'&&v.c8.inside(t.p[0],t.p[1])
+ assert.deepEqual(extremos(base.filter(privado)),tramosJardin([[-1620.3,1],[-1585.8,4],[-1561.65,18],[-1489.2,14]]))
+ // Las fincas llevan ahora su cierre medido: ni un paño deducido, y todos sólidos.
+ assert.ok(!l.walls.some(privado))
+ const cierres=lotPlan(map).rows.filter(t=>t.id.startsWith('vo-')&&[t.a,t.b].every(([x,z])=>x>-62&&v.c8.inside(x,z)))
+ assert.ok(cierres.length>9)
+ for(const t of cierres){
+   const w=dist(t.a,t.b)
+   for(let u=.3;u<w-.2;u+=.25)if(!(t.entries||[]).some(e=>Math.abs(e.u-u)<e.w/2+.3))
+     assert.ok(game.blocked(...t.point(u,t.wall[1]/2),.012),t.id+' abierto en '+u)
+ }
 })
 
 function extremos(walls){
@@ -413,9 +425,10 @@ test('Artola · las cinco tapias sustituyen exactamente los dos grupos de jardí
  assert.deepEqual(extremos(garden.filter(replaced)),tramosJardin([[-195.45,16],[-129.9,6]]))
  // B5 mide el tramo contiguo de Bernat Artola, de La Corte 23 a Ordesa, y
  // el casco, las villas de Artola 3 a 22 que cierran hacia el mar.
- // C mide además el paseo de les Vil·les, de Pilar Coloma a las torres.
- const b5=paseoMedido(map),casco=paseoCasco(map),villasC=paseoVillas(map)
- const retained=base.filter(t=>!replaced(t)&&!(t.kind!=='sea'&&(b5(t.p[1])||casco(t.p[1])||villasC(t.p[1]))))
+ // C mide además el paseo de les Vil·les, de Pilar Coloma a las torres, y el
+ // de Voramar, hasta el hotel.
+ const b5=paseoMedido(map),casco=paseoCasco(map),villasC=paseoVillas(map),voramar=paseoVoramar(map)
+ const retained=base.filter(t=>!replaced(t)&&!(t.kind!=='sea'&&(b5(t.p[1])||casco(t.p[1])||villasC(t.p[1])||voramar(t.p[1]))))
  // Se conserva cada muro restante, incluido el pretil.
  assert.deepEqual(villas,retained)
  // La tapia de Ordesa arranca en la esquina de Tamarindos, sin hueco.

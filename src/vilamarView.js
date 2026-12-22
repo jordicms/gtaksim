@@ -65,8 +65,8 @@ function vista(view){
      const y=i*3.176
      b(copper,x,z,y-.125,4.652,.192,.527)
      b(white,x,z+.046,y,4.714,.123,.588)
-     for(const j of [0,1])b(iron,x,z+.328,y+.205+.788*j,4.62,.056,.073)
-     for(let j=-13;j<=13;j++)b(iron,x+j*.174,z+.326,y+.539,.029,.942,.052)
+     for(const j of [0,1])b(white,x,z+.328,y+.205+.788*j,4.62,.056,.073)
+     for(let j=-13;j<=13;j++)b(white,x+j*.174,z+.326,y+.539,.029,.942,.052)
      b('#d19a73',x,z+.288,y+.792,4.614,.126,.066)
    }
    for(const s of [-1,1])b(cream,x+s*2.166,z,6.503,.184,12.557,.294)
@@ -94,10 +94,7 @@ function vista(view){
  b(white,-2.219,4.242,3.159,6.192,.535,.266)
  sign('VISTA ALEGRE',-2.226,4.387,3.176,4.811,.486,white,teal)
  for(const x of [-4.412,-1.128])t(ivory,x,3.247,3.136,.193,.07,.186)
- for(const [x,w] of [[-8.728,6.514],[3.268,5.582]]){
-   for(const y of [.275,.793,1.106])b(white,x,10.342,y,w,.073,.072)
-   for(let j=0;j<=4;j++)b(white,x+(j/4-.5)*w,10.342,.589,.086,1.181,.088)
- }
+ // La valla de la calle está en src/parcelasC/voramar/linde.js.
 }
 
 function selma(view,awning){
