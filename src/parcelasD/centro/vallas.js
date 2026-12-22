@@ -27,7 +27,7 @@ pon(5665,'F','Ferrandis',{muro:[.587,.213,cal],pilar:[.387,1.313,cal,tapa,undefi
 pon(5666,'F','Ferrandis',{muro:[.187,.213,gris],reja:[1.513,'barras','#a9adad',1.813],jamba:[.187,1.713,'#8d9192'],hoja:['#9ea3a4','barras',1.687]},'',{abierto:[[0,.45,.75]]})
 // Lado de tierra.
 pon(5276,'F','Ferrandis',{muro:[.413,.213,cal],pilar:[.213,.987,cal,undefined,undefined,3.4],seto:seto(1.713,.713,'#86a268'),jamba:[.413,1.413,cal,tapa],hoja:['#8d9395','puntas',1.413]},'C p')
-pon(5275,'F','Ferrandis',{muro:[.587,.313,piedra,'mamposteria'],reja:[.813,'liston','#8a5638',2.413],jamba:[.513,1.613,piedra,tapa],hoja:['#8a5638','liston',1.513]})
+pon(5275,'F','Ferrandis',{muro:[.587,.313,piedra,'mamposteria'],reja:[.813,'liston','#8a5638',2.413],jamba:[.513,1.613,piedra,tapa],hoja:['#8a5638','liston',1.513]},'C@.35 p')
 pon(5451,'F','Ferrandis',{muro:[.587,.313,piedra,'mamposteria'],reja:[.987,'lamas','#8f9797',2.213],pilar:[.513,1.713,piedra,tapa,undefined,6.2],seto:seto(2.313,.713),hoja:['#8f9797','lamas',1.613]})
 pon(5450,'F','Argentina',{muro:[.713,.213,crema],seto:seto(1.887,.813,'#7f9c62'),jamba:jamba(crema,1.813),hoja:[cal,'barras',1.713]},'G p',{lados:{Argentina:{muro:[1.213,.213,'#d6c9ab',undefined,'#efe8d6'],jamba:jamba('#d6c9ab',1.713),hoja:[cal,'barras',1.613]}}})
 
@@ -42,7 +42,7 @@ pon(5671,'F','Argentina',{muro:[.213,.187,gris],reja:[2.187,'alambre','#9aa09c',
 // GRAN AVINGUDA JAUME I.
 pon(5446,'F','Jaume',{muro:[.413,.213,cal],reja:[.587,'ovalos',cal,1.213],pilar:[.387,1.313,cal,tapa,undefined,3.6],seto:seto(1.913,.713,'#7f9c62'),hoja:[cal,'lamasBlancas',1.413]},'p@.5 C')
 pon(5270,'F','Jaume',{muro:[.713,.313,piedra,'sillar'],reja:[.713,'lamasBlancas',cal,2.413],jamba:[.613,1.813,piedra,tapa],hoja:[cal,'puntas',1.713]},'p C')
-pon(5279,'F','Jaume',{muro:[.513,.213,'#ddcfb2'],reja:[.587,'calado',cal,1.413],pilar:[.387,1.313,'#ddcfb2',tapa,undefined,4.2],jamba:[.413,1.613,'#ddcfb2',tapa],hoja:['#8b8f88','barras',1.513]},'G G p')
+pon(5279,'F','Jaume',{muro:[.513,.213,'#ddcfb2'],reja:[.587,'calado',cal,1.413],pilar:[.387,1.313,'#ddcfb2',tapa,undefined,4.2],jamba:[.413,1.613,'#ddcfb2',tapa],hoja:['#8b8f88','barras',1.513]},'G@.72 G@.32 p@.13')
 pon(5176,'F','Jaume',{muro:[.787,.213,cal],reja:[.813,'lamasBlancas',cal,2.413],jamba:jamba(cal,1.813),seto:seto(1.813,.513),hoja:[cal,'lamasBlancas',1.713]},'C p')
 pon(5177,'F','Jaume',{muro:[.713,.213,'#e7cfa4'],reja:[1.013,'barras','#51685a',1.813],seto:seto(1.713,.713,'#86a268'),jamba:[.513,1.987,'#e2b98b',tapa],hoja:['#8a5a3c','liston',1.887]},'p C',{lados:{Romerets:{muro:[1.313,.213,'#dcae82'],reja:[.387,'barras','#80523d',1.813],seto:seto(1.913,.713,'#86a268'),jamba:[.513,1.987,'#dcae82',tapa],hoja:['#8a5a3c','liston',1.887]}}})
 pon(5178,'F','Jaume',{muro:[.887,.213,cal],reja:[.787,'lamasBlancas',cal,2.413],jamba:[.613,1.813,cal],hoja:[cal,'lisa',1.713]},'C p')
