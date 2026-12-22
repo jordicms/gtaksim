@@ -2,7 +2,11 @@
 // hasta quedar detrás de la acera, busca las vallas genéricas que sustituye y
 // coloca las puertas donde se puede pasar. Escribe src/parcelasD/<zona>/lindes.js.
 //   node scripts/parcelas-d/lindes.mjs centro
-import {writeFileSync as write,existsSync} from 'node:fs'
+import {writeFileSync as write,readFileSync as read,existsSync,unlinkSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {join as path} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import data from '../../data/benicassim.json' with {type:'json'}
 import plots from '../../data/plots.json' with {type:'json'}
 import families from '../../data/familias.json' with {type:'json'}
@@ -13,10 +17,12 @@ import {outer} from '../../src/viario/curbs.js'
 import {lineSafe} from '../parcelas-a/pie.mjs'
 import {casillasD} from './zonas.mjs'
 
+// Second process: a fresh game, with the new fronts open, tries the gates.
+const estado=process.argv[3]&&JSON.parse(read(process.argv[3],'utf8'))
 const zona=process.argv[2],zone=casillasD[zona]?.map(k=>k.split(',').map(Number))
 if(!zone)throw Error('Zona: '+Object.keys(casillasD))
 const out=new URL('../../src/parcelasD/'+zona+'/lindes.js',import.meta.url)
-if(!existsSync(out))write(out,'export const lindes=new Map()\nexport const cortesLindes=[]\n')
+if(!existsSync(out))write(out,'export const lindes=new Map()\nexport const calles=new Map()\nexport const cortesLindes=[]\n')
 const {fincas,vallas}=await import('../../src/parcelasD/'+zona+'/vallas.js')
 const {frontsA}=await import('../../src/parcelasA/cierres.js')
 const others=[...['B3/cierres.js','B4/cierres.js','B5/cierres.js'].map(f=>'../../src/parcelas'+f),...Object.keys(casillasD).filter(z=>z!==zona).map(z=>'../../src/parcelasD/'+z+'/cierres.js')]
@@ -87,8 +93,8 @@ function plain(p,t=.3){
 }
 const taken=new Set(frontsA.filter(r=>!r.id.startsWith(zona+'-')).map(r=>r.plot))
 const old=new Set(foreign.map(c=>c.slice(0,3).join()))
-const party=new Map(),rows=[],cuts=[],seen=new Set()
-for(const cp of fincas){
+const party=new Map(estado?.party),rows=estado?.rows??[],cuts=estado?.cuts??[],seen=new Set()
+for(const cp of estado?[]:fincas){
  if(taken.has(cp)){console.log('ya tiene cierre medido',cp);continue}
  let ring=plots[cp]
  if(area(ring)<0)ring=[...ring].reverse()
@@ -141,14 +147,20 @@ for(const cp of fincas){
    })))
    party.set(cp,sides.map(s=>s.map(v=>v.map(x=>+x.toFixed(2)))))
  }
+ // A stretch left open to the street splits its front in two.
+ const whole=[...lines]
+ for(const [j,from,to]of vallas.get(cp).abierto??[]){
+   const [a,b]=lines[j],at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]
+   lines.splice(j,1,...[[0,from],[to,1]].filter(([l,r])=>(r-l)*dist(a,b)>.9).map(([l,r])=>[at(l),at(r)]))
+ }
  rows.push([cp,lines.map(s=>s.map(v=>v.map(x=>+x.toFixed(2))))])
- for(const [a,b]of [...lines,...party.get(cp)??[]]){
+ for(const [a,b]of [...whole,...party.get(cp)??[]]){
    const l=dist(a,b),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
    for(const [kind,list]of [['w',data.walls],['b',data.borders]])list.forEach(([,p],id)=>{
-     if(!near(p,[Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])],1.2+moved))return
+     if(!near(p,[Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])],Math.max(2.05,1.2+moved)))return
      for(let j=0;j<p.length-1;j++){
        const [q,r]=[p[j],p[j+1]].map(([x,z])=>[(x-a[0])*dx+(z-a[1])*dz,(x-a[0])*dz-(z-a[1])*dx]),m=dist(p[j],p[j+1]),key=[kind,id,j].join()
-       if(m<.05||Math.abs(q[1]-r[1])/m>.3||Math.abs(q[1]+r[1])/2>1.1+moved||old.has(key))continue
+       if(m<.05||Math.abs(q[1]-r[1])/m>.3||Math.abs(q[1]+r[1])/2>Math.max(1.95,1.1+moved)||old.has(key))continue
        const u=t=>q[0]+(r[0]-q[0])*t,inside=[0,1].map(v=>(v*l-q[0])/(r[0]-q[0])).sort((x,y)=>x-y)
        const lo=Math.max(0,inside[0]),hi=Math.min(1,inside[1])
        if((hi-lo)*m<.4)continue
@@ -159,12 +171,17 @@ for(const cp of fincas){
    })
  }
 }
+const names=new Map()
 const save=rows=>write(out,`// Generado por scripts/parcelas-d/lindes.mjs. No editar.
 // Por finca: frentes de calle, de izquierda a derecha desde la acera, y
 // puertas [frente, centro, ancho], qué jardín deducido sustituye cada frente y,
 // en las villas, qué frentes dan al paseo.
 export const lindes=new Map([
 ${rows.map(r=>' '+JSON.stringify(r)).join(',\n')}
+])
+// Calle a la que da cada frente.
+export const calles=new Map([
+${[...names].map(r=>' '+JSON.stringify(r)).join(',\n')}
 ])
 // Tramos de valla genérica que esos frentes sustituyen.
 export const cortesLindes=[
@@ -175,7 +192,8 @@ ${cuts.map(c=>' '+JSON.stringify(c)).join(',\n')}
 // generic ones, so that only trees, lamps and houses rule a place out.
 // A garden deduced from the same plot gives way to its measured front.
 // Two gardens on one front split it where they meet, each half with its gate.
-const yards=new Map(),halves=new Map()
+const yards=new Map(estado?.yards),halves=new Map(estado?.halves)
+if(!estado){
 for(const [,series]of families.yards??[])for(const [k,t]of series.entries()){
  const n=series[k+1],own=rows.find(r=>r[0]===t[2])?.[1]
  if(!n||n[2]!==t[2]||!own)continue
@@ -195,8 +213,16 @@ for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]o
  if(own[j]!==undefined)console.log('dos jardines deducidos en un frente',parcel,own[j],index)
  else own[j]=index
 }
+}
 const patio=cp=>yards.get(cp)??{}
 save(rows.map(([cp,lines])=>[cp,[lines,lines.map(([a,b],j)=>[j,dist(a,b)/2,dist(a,b),1]),patio(cp)]]))
+if(!estado){
+ const file=path(tmpdir(),`lindes-${zona}-${process.pid}.json`)
+ write(file,JSON.stringify({rows,cuts,party:[...party],yards:[...yards],halves:[...halves]}))
+ const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),zona,file],{stdio:'inherit'})
+ unlinkSync(file)
+ process.exit(status)
+}
 const {simulation}=await import('../../src/sim.js')
 const map=town,s=simulation(map)
 console.log('plano',Date.now()-t0)
@@ -208,6 +234,7 @@ for(const [cp,lines]of rows){
    const road=roads.map(r=>[Math.min(...r.p.slice(1).map((q,i)=>segment(at(L/2,-4),r.p[i],q))),r.name]).sort((p,q)=>p[0]-q[0])[0]
    return {L,at,heading:(Math.atan2(dz,dx)*180/Math.PI+360)%360,name:road[0]<16?road[1]:'',way:road[0]}
  })
+ names.set(cp,frames.map(f=>f.name))
  const house=buildings.filter(b=>near(b.p,box(plots[cp]),1)&&inside(plots[cp],b.p.reduce((t,q)=>t+q[0],0)/b.p.length,b.p.reduce((t,q)=>t+q[1],0)/b.p.length))
  const deep=(f,u)=>{for(let d=.5;d<16;d+=.5)if(house.some(b=>inside(b.p,...f.at(u,d))))return d;return 16}
  const good=(f,u,w)=>{
