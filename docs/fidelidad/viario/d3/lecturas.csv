@@ -1,0 +1,26 @@
+casilla,via,calle,x,z,izquierda_m,derecha_m,que_limita,fuente,estado
+"-5,2",24011190,"Carrer de Leopoldo Querol",-894.5,370,3.7,3.7,"bordillo tras el cordón","PNOA 2024-07",estimado
+"-5,2",40850413,"Puente de Farja",-897.9,423.3,3.3,3.3,"bordillo, con cebra en el puente","PNOA 2024-07",estimado
+"-5,2",173660886,"Benicàssim",-898.5,436,3.3,3.3,"bordillo, con zigzag amarillo al este","PNOA 2024-07",estimado
+"-5,2",1008964550,"Camino al solar",-890,447,1.8,1.8,"borde de tierra compacta","PNOA 2024-07",estimado
+"-5,2",563917394,"Avinguda del Ferrocarril",-770,445,3.3,3.3,"raya de borde y bordillo","PNOA 2024-07",estimado
+"-5,2",563917394,"Avinguda del Ferrocarril",-770,445,5.2,4.5,"fondo del andén de tierra y de la mediana verde","PNOA 2024-07",estimado
+"-5,2",563917387,"Vía de servicio del Ferrocarril",-762.5,455,2.2,2.8,"bordillo y fila de coches","PNOA 2024-07",estimado
+"-5,2",971135155,"Avinguda del Ferrocarril",-763.5,512,4,7,"arcén a la izquierda y fondo de la batería","PNOA 2024-07 y calle 2024-11",estimado
+"-5,2",24035206,"Carrer de Boniche",-735,487,3.8,4.5,"bordillos","PNOA 2024-07",estimado
+"-4,2",24035206,"Carrer de Boniche",-655,479,3.7,3.8,"bordillos","PNOA 2024-07 y calle 2024-11",estimado
+"-4,2",24035206,"Carrer de Boniche",-600,473,4.9,5,"cierres de parcela","Catastro",medido en plano
+"-4,2",24035207,"Carrer del Cremaller",-705,420,3.4,2.1,"fila sin marcar a la izquierda","PNOA 2024-07",estimado
+"-4,2",24884038,"Joanot Martorell",-719.5,515,2.1,2.1,"encintado rojo","PNOA 2024-07 y calle 2024-11",estimado
+"-4,2",406759120,"Carrer del Riu Anna",-683,515,1.7,1.7,"losa a un nivel, con la tapia a 2,8 m","PNOA 2024-07 y calle 2024-11",estimado
+"-4,2",364305072,"Carrer del 9 d'Octubre",-646,430,3,3,"bordillos con la fila de coches","PNOA 2024-07 y calle 2024-11",estimado
+"-4,2",24035208,"Carrer del 9 d'Octubre",-642.6,515,3.3,2.3,"bordillos","PNOA 2024-07",estimado
+"-4,2",52099244,"Carrer dels Romerets",-579,405,3.7,3.3,"bordillos al norte de Boniche","PNOA 2024-07 y calle 2024-11",estimado
+"-4,2",52099244,"Carrer dels Romerets",-565,505,3,3,"bordillos al sur de Boniche","PNOA 2024-07",estimado
+"-3,2",24035206,"Carrer de Boniche",-520,464,3.8,3.8,"bordillos con cordón a cada lado","PNOA 2024-07",estimado
+"-3,2",467794269,"Gran Avinguda Jaume I",-436,430,4.5,4,"bordillos con carril de giro","PNOA 2024-07",estimado
+"-3,2",845714684,"Gran Avinguda Jaume I",-431,500,5,4.5,"bordillos con fila a la izquierda","PNOA 2024-07",estimado
+"-3,2",24884003,"Carrer del Gladiol",-485.5,390,1.5,1.5,"setos","PNOA 2024-07 y Catastro",estimado
+"-3,2",24018475,"Carrer de Josep García",-405,363,2.8,2.6,"tapias","Catastro",medido en plano
+"-2,2",24018350,"Carrer de Boniche",-330,443,4.2,3.8,"bordillos","PNOA 2024-07",estimado
+"-2,2",24018350,"Carrer de Boniche",-330,443,5,5,"cierres de parcela","Catastro",medido en plano

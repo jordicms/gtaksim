@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · D3 · Antes y después</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2.4vw;max-width:2100px;background:#10292e;color:#f8f2de;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.03em;margin:0 auto 0 0;font-weight:600}
+small,a{color:#89dfd1}small{font-size:.77rem;letter-spacing:.11em}
+button,select{background:#1b3c41;color:#faf8ee;border:1px solid #729093;border-radius:6px;padding:.53em .8em;cursor:pointer;font:inherit;max-width:100%}
+button[aria-pressed=true]{color:#10292e;background:#a4ecdc}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1.6em 0 .65em}
+figure{margin:0}figcaption{font-size:.92em;letter-spacing:.065em;margin-bottom:.6em}
+img{display:block;width:100%;height:auto;border-radius:4px}p{margin:.5em 0 0;color:#d4e5e3;font-variant-numeric:tabular-nums}
+footer{padding-top:.8em}footer a{font-size:.9em}footer span{flex:1}
+@media(max-width:850px){main{grid-template-columns:1fr;margin-top:1em}h1{width:100%}body{padding:16px}nav{gap:6px}}
+</style>
+<header><h1><small>BRISA &nbsp; / &nbsp; D3</small><br>De Farja a la playa por Boniche</h1>
+<nav aria-label="Cámara"><button id="prev" aria-label="Vista anterior">←</button><select id="where" aria-label="Punto de vista"></select><button id="next" aria-label="Vista siguiente">→</button></nav>
+<nav aria-label="Perfil"><button id="alta">Alta</button><button id="eco">Eco</button></nav></header>
+<main><figure><figcaption>01 &nbsp; ANTES</figcaption><a id="left"><img alt="Antes de intervenir"></a></figure>
+<figure><figcaption>02 &nbsp; DESPUÉS</figcaption><a id="right"><img alt="Después de intervenir"></a></figure></main>
+<p id="info" aria-live="polite"></p>
+<footer><a href="mediciones.csv">Mediciones por vista</a><a href="README.md">Fuentes y límites</a><span></span><small>CAMBIA DE VISTA CON ← →</small></footer>
+<script>
+const frames=[["querol", "-5,2", "24011190", -893.6, 366, 222, 23.13], ["farja-carles", "-5,2", "40850414", -899.5, 409, 69, 22.71], ["puente-farja", "-5,2", "173660886", -897.3, 428, 52, 22.625], ["solar", "-5,2", "1008964550", -896, 447, 132, 22.719], ["carles", "-5,2", "23946286", -857, 380.5, 105, 20.608], ["ferrocarril-norte", "-5,2", "563917383", -771.5, 366, 227, 16.013], ["ferrocarril-boca", "-5,2", "563917394", -774.6, 398, 224, 15.647], ["ferrocarril", "-5,2", "563917394", -770.5, 440, 224, 15.629], ["via-servicio", "-5,2", "563917387", -762, 462, 44, 15.691], ["ferrocarril-boniche", "-5,2", "971135155", -766.5, 487, 51, 17.205], ["bateria", "-5,2", "971135155", -763.5, 512, 224, 18.744], ["boniche-inicio", "-5,2", "24035206", -752, 489, 145, 16.615], ["martos", "-5,2", "24884038", -720.5, 497, 234, 15.676], ["boniche-cremaller", "-4,2", "24035206", -713, 485.4, 145, 14.438], ["cremaller-norte", "-4,2", "24035207", -707.2, 366, 226, 12.442], ["cremaller-sur", "-4,2", "24035207", -703, 452, 52, 12.511], ["riu-anna", "-4,2", "406759120", -683.4, 497, 227, 13.841], ["boniche-nou", "-4,2", "24035206", -655, 479.2, 145, 11.187], ["nou-norte", "-4,2", "364305072", -646.8, 392, 227, 9.229], ["nou-esquina", "-4,2", "364305072", -647.5, 372, 60, 9.388], ["nou-sur", "-4,2", "24035208", -642.6, 520, 227, 13.485], ["boniche-romerets", "-4,2", "24035206", -588, 471.8, 145, 8.019], ["romerets-norte", "-4,2", "52099244", -590, 378, 201, 7.146], ["romerets-paso", "-4,2", "52099244", -572.3, 426, 221, 6.723], ["romerets-sur", "-4,2", "52099244", -566, 494, 223, 8.247], ["boniche-jaume", "-3,2", "24035206", -478, 459.8, 145, 5.301], ["gladiol", "-3,2", "24884003", -485.6, 385, 226, 5.128], ["gladiol-jaume", "-3,2", "24884067", -470, 371.6, 145, 5.0], ["josep", "-3,2", "24018475", -396, 361.3, 328, 4.357], ["jaume-norte", "-3,2", "467794271", -437.6, 392, 225, 4.697], ["jaume-cruce", "-3,2", "467794269", -435.3, 440, 225, 4.811], ["jaume-sur", "-3,2", "845714684", -431, 500, 52, 5.127], ["boniche-este", "-3,2", "24018350", -418, 452.8, 145, 4.721], ["boniche-pinos", "-2,2", "24018350", -330, 442.9, 145, 3.878], ["boniche-mar", "-2,2", "24018350", -250, 433.9, 145, 3.117], ["ferrandis", "-2,2", "664892729", -206, 429.6, 141, 2.703], ["corte", "-2,2", "586081282", -200.6, 378, 52, 2.566], ["paseo", "-1,2", "34437785", -128, 440, 221, 1.861]]
+const el=id=>document.getElementById(id)
+const select=el('where')
+let profile='Alta'
+frames.forEach(([name,cell],i)=>select.add(new Option(String(i+1).padStart(2,'0')+'  ·  '+name.replaceAll('-',' ')+'  ('+cell+')',i)))
+function show(i,mode=profile){
+ i=(i+frames.length)%frames.length
+ select.value=i
+ profile=mode
+ const [name,cell,id,x,z,heading,eye]=frames[i]
+ for(const q of ['Alta','Eco'])el(q.toLowerCase()).setAttribute('aria-pressed',mode===q)
+ for(const [a,dir] of [['left','antes'],['right','despues']]){
+   const src=dir+'/'+mode+'-'+name+'.webp'
+   el(a).href=src
+   el(a).firstElementChild.src=src
+ }
+ el('info').textContent='Casilla '+cell+'   ·   X '+x+' m   ·   Z '+z+' m   ·   '+heading+'°   ·   Cota de cámara '+eye+' m   ·   '+(mode==='Alta'?'1280 × 720':'844 × 390')
+}
+select.onchange=()=>show(+select.value)
+el('prev').onclick=()=>show(+select.value-1)
+el('next').onclick=()=>show(+select.value+1)
+el('alta').onclick=()=>show(+select.value,'Alta')
+el('eco').onclick=()=>show(+select.value,'Eco')
+onkeydown=e=>{
+ if(e.target!==select&&['ArrowLeft','ArrowRight'].includes(e.key))show(+select.value+(e.key==='ArrowRight'?1:-1))
+}
+show(Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1))))
+</script></html>

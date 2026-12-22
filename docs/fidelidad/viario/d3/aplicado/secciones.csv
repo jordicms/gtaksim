@@ -1,0 +1,30 @@
+via,nombre,sentido_unico,longitud_en_el_lote_m,calzada_m,calzada_cartografica_m,acera_izquierda_m,acera_derecha_m,tipo,bahias,plazas,plazas_ocupadas
+23920893,"Carrer del Camp de Farja",sí,3,3.62,4.4,,,b1,"",0,0
+24011190,"Carrer de Leopoldo Querol",sí,39,3.52,4.4,3.34–5.29,1.12–3.09,b1,"der 1–19 m · 1.97 m · parallel; izq 2–19 m · 1.95 m · parallel",5,4
+24018350,"Carrer de Boniche",sí,240,3.60,4.4,1.03–2.74,1.15–3.10,b1,"der 30–50 m · 1.85 m · unpainted; der 63–108 m · 1.85 m · unpainted; der 129–223 m · 1.85 m · unpainted; izq 30–43 m · 1.75 m · unpainted; izq 53–64 m · 1.75 m · unpainted; izq 72–93 m · 1.75 m · unpainted; izq 145–171 m · 1.75 m · unpainted",34,9
+24018475,"Carrer de Josep García",sí,53,5.00,4.4,0.00,0.00,b1,"",0,0
+24035206,"Carrer de Boniche",sí,303,3.60,4.4,0.68–3.10,1.15–3.10,b1,"der 8–32 m · 1.95 m · parallel; der 46–53 m · 1.95 m · parallel; der 63–70 m · 1.95 m · parallel; der 82–110 m · 1.95 m · parallel; der 128–184 m · 1.95 m · parallel; der 205–293 m · 1.95 m · parallel; izq 42–53 m · 1.95 m · parallel; izq 65–108 m · 1.95 m · parallel; izq 136–168 m · 1.95 m · parallel; izq 201–206 m · 1.95 m · pmr; izq 206–291 m · 1.95 m · parallel",61,34
+24035207,"Carrer del Cremaller",sí,125,4.20,4.4,0.03–2.54,1.05–1.60,b1,"izq 13–64 m · 1.85 m · unpainted; izq 86–103 m · 1.85 m · unpainted",8,6
+24035208,"Carrer del Nou d'octubre",no,62,4.60,6.6,0.53–0.99,1.20,b1,"",0,0
+24884003,"Carrer del Gladiol",no,62,3.30,4.4,0.00,0.00,b1,"",0,0
+24884038,"Carrer de Martos",no,54,4.20,4.4,0.00,0.00,b1,"",0,0
+24884067,"Carrer del Gladiol",no,46,3.30,4.4,0.00,0.00,b1,"",0,0
+40850412,"Carrer de Carles Salvador",sí,3,3.43,4.4,,,b1,"",0,0
+40850413,"Benicàssim",no,11,6.60,6.6,1.40,1.70,b1,"",0,0
+40850414,"Carrer de Leopoldo Querol",no,18,6.60,4.4,1.30,1.90,b1,"",0,0
+52099244,"Carrer dels Romerets",sí,186,4.00,4.4,0.26–2.50,1.01–2.40,b1,"izq 2–10 m · 1.85 m · unpainted; izq 20–52 m · 1.85 m · unpainted; izq 61–84 m · 1.85 m · unpainted; izq 124–184 m · 1.85 m · unpainted",19,14
+173660886,"Benicàssim",no,15,6.60,6.6,1.30,0.70,b1,"",0,0
+173660887,"Benicàssim",no,8,5.84,6.6,1.15,0.00,b1,"",0,0
+173660888,"Benicàssim",no,1,3.98,4.4,,,b1,"",0,0
+364305072,"Carrer del Nou d'octubre",sí,118,3.80,4.4,0.90–1.50,0.06–1.84,b1,"der 64–85 m · 1.90 m · unpainted; der 89–95 m · 1.90 m · unpainted; der 100–115 m · 1.90 m · unpainted",6,3
+406759120,"Carrer del Riu Anna",no,58,3.40,4.4,0.00,1.60,b1-adoquin,"",0,0
+467794269,"Gran Avinguda Jaume I",no,44,9.90,9.9,1.75–2.03,2.65,b1,"",0,0
+467794271,"Gran Avinguda Jaume I",no,51,6.60,6.6,1.89–3.78,1.40–3.41,b1-eje,"der 8–39 m · 2.01 m · parallel",5,2
+563917383,"Avinguda del Ferrocarril",no,37,6.60,6.6,2.30,1.90,b1-eje,"",0,0
+563917387,"Avinguda del Ferrocarril",sí,95,3.60,4.4,0.00,0.00–1.85,b1,"der 64–82 m · 1.60 m · unpainted",3,0
+563917394,"Avinguda del Ferrocarril",no,92,6.60,6.6,1.70,1.10,b1,"",0,0
+844249013,"Carrer de Boniche",sí,24,7.00,6.6,1.40,1.20,b1,"",0,0
+844249014,"Carrer Boniche",sí,6,4.40,4.4,0.00,2.20,b1,"",0,0
+845714684,"Gran Avinguda Jaume I",no,86,6.60,6.6,0.86–2.85,2.70–4.20,b1,"izq 2–68 m · 2.00 m · parallel",11,10
+971135155,"Avinguda del Ferrocarril",sí,52,4.20,4.4,0.00,0.00–3.94,b1,"der 0–34 m · 4.90 m · angle",11,7
+1008964550,"Benicàssim",no,22,3.60,4.4,0.00,0.00,b1-hormigon,"",0,0
