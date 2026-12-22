@@ -290,7 +290,7 @@ function approach(map,used){
      kinesis:[11.77,0],'cristaleria-benicasim':[11.77,0],'peluqueria-xaro':[11.97,-1],
      'inmuebles-benicasim':[12,0],'barbacoa-cafe':[12,0],'els-llauradors':[8.64,-.38],
      aqua:[13.11,-.84],benivet:[9.19,.28],roger:[6.06,.22],'clam-zapateros':[5.5,.04],
-     'cafe-rebeca':[7.37,-2.36],'motorcasim-albeniz':[10,0],
+     'cafe-rebeca':[7.37,-2.36],'casa-celia':[8.4,-.6],'motorcasim-albeniz':[10,0],
      'papeleria-aida':[12.08,.12],'oficina-de-correos':[11.92,-.1],
      'villa-angelita':[7.3,-1.13],'casa-del-gallo':[6.97,.3],'pescalamarsala':[6.81,2.25],
      'kilkenny-centro-de-ingles':[8.5,.74],'el-gauchito':[9.4,.9],
