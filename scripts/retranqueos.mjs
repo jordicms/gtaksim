@@ -421,6 +421,8 @@ export function setbacks(map,plans,index,known){
  const g={...index,...geography(map),fixtures,protectedArea}
  const skip=new Set(plans.rows.filter(r=>r[5]).flatMap(r=>r[4].map(t=>t[0])))
  for(const row of patioRows)for(const [i] of row.homes)skip.add(i)
+ // CP 4671 has its own measured fence on Ferrandis (E centro).
+ skip.add(15654)
  const candidates=select(plans,g)
  const checked=[]
  for(const q of porchPlots(map)){
