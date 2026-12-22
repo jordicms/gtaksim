@@ -1,5 +1,5 @@
 import {finca} from './taller.js'
-// Casilla -3,7 · Gran Avinguda, el Cid, el Faro, Eivissa, Astoria y José
+// Casilla -3,7 · Gran Avinguda, el Faro, el Cid, Felip II, Eivissa y José
 // Tárrega. La Ópera conserva la fachada y el cierre que ya tenía.
 const F='Catastro, foto de fachada, y ortofoto PNOA'
 const varios=(ids,o)=>Object.fromEntries(ids.map(i=>[i,o]))
@@ -18,7 +18,7 @@ finca(4859,F,{mira:0,tone:'#f2f1ed',trim:'#e6e2d9',b:'V1.3x1.9#6a3f2d V1.3x1.9#6
 // Casa beige con esquinas de piedra y el garaje bajo a la avenida
 finca(4858,F,{mira:270,tone:'#d5ad83',trim:'#8d6a4a',b:'P1#pardo V1.6x1.4#pardo',bb:'~V1.4x1.4#pardo',bp:'~V1.4x1.3#pardo',a:'V1.6x1.6#pardo V.8x1.1#pardo V1.4x1.3#pardo',aa:'~V1.3x1.3#pardo',ap:'~V1.2x1.2#pardo',zocalo:['#a28f74',.3,'mamposteria'],hoja:'persiana',teja:'ridge',caida:.17,alero:.5,barro:'#c3aa96',
  bajos:{teja:'lean',caida:.16},vol:{16499:{b:'S3#blanco V1.2x1.3#blanco',teja:'lean',caida:.18},16503:{b:'~N3.4#5f5245',bb:'~N2.2#5f5245',bp:'~N3.4#5f5245',teja:'lean'}}})
-// La blanca de la avenida y la naranja de Eivissa
+// La blanca de la avenida y la naranja de Felip II
 finca(4846,F,{mira:0,tone:'#f3f2ee',trim:'#e6e1d6',b:'P1.1#nogal V1.6x1.2#blanco',bb:'~V1.5x1.2#blanco',bp:'~V1.5x1.3#blanco',a:'V1.4x1.2#blanco V1.4x1.2#blanco',aa:'~V1.4x1.2#blanco',ap:'~V1.2x1.2#blanco',hoja:'persiana',teja:'ridge',caida:.17,alero:.45,barro:'#cbae9b',
  vol:{16391:{b:'~N2.6#7b7366',bb:'~N2.6#7b7366',teja:'lean'},16392:{tone:'#c9743a',trim:'#a45a2c',b:'P1.1#nogal V1.4x1.2#nogal',bp:'~V1.4x1.2#nogal',a:'V1.4x1#nogal V1.4x1#nogal',ap:'~V1.3x1.1#nogal',hoja:'mallorquina'},...varios([16390,16393,16394],{tone:'#c9743a',trim:'#a45a2c',b:'~V1.4x1.2#nogal',bp:'~V1.3x1.2#nogal',hoja:'mallorquina',teja:'lean'})}})
 

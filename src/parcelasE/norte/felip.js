@@ -1,6 +1,6 @@
 import {finca} from './taller.js'
 import {torre,marquesina} from './torres.js'
-// Casilla -2,7 · Felip II, el Cid, el Faro, Eivissa y Astoria.
+// Casilla -2,7 · el Faro, el Cid, Felip II y Eivissa.
 const F='Catastro, foto de fachada, y ortofoto PNOA'
 const varios=(ids,o)=>Object.fromEntries(ids.map(i=>[i,o]))
 const tira=(t,w,c,name,lo,hi)=>[t,w,c,name,lo,hi]
@@ -38,13 +38,13 @@ torre(4862,F,{tone:'#b5633f',trim:'#eadfc4',obra:'ladrillo',b:'~V1.6x1.1#blanco'
  cada:(v,r,m)=>v.bu===16573?(m==='E'||m==='O')?{a:Array.from({length:6},(_,k)=>k%3===2?'V4.6x1.5#blanco V1x1.1#blanco T4.6':'T4.7 V1x1.1#blanco T4.7')}:
   {a:r.length>20?'T5 '+'V1.15x1.1#blanco '.repeat(6)+'T5':'~V1.15x1.1#blanco'}:undefined})
 
-// Eivissa: el bloque largo de nueve plantas con las terrazas crema
+// Felip II: el bloque largo de nueve plantas con las terrazas crema
 torre(4860,F,{tone:'#ddc79c',trim:'#efe2c2',obra:'ladrillo',b:'~V1.4x1.2#blanco P1#pardo',a:'~T4.6',aire:.55,hoja:['persiana','media'],bandas:['#efe2c2',.03,.26,.12],hierro:'#c9b89a',baranda:'barras',hondo:1.7,peto:.3,dentro:'#e6d4ac',azotea:'#c98f6d',cerradas:[3,6,8],
  marquesinas:{16514:marquesina('#d6d4cd'),16515:marquesina('#d6d4cd'),16517:marquesina('#d6d4cd'),16543:marquesina('#d6d4cd'),16546:marquesina('#d2cfc6')},
  caras:{'16546/0':{b:'',tone:'#d3bd92',obra:'ladrillo',extra:{patches:Array.from({length:19},(_,k)=>[(k+.5)/19,4.5,2.24,.62,'#4c4841']).concat(Array.from({length:19},(_,k)=>[(k+.5)/19,4.05,1.34,.86,'#8d6f54','rejilla']))}}},
  vol:{16516:{b:'P1#pardo',bandas:undefined},16528:{a:''},16542:{a:''},...varios([16518,16538,16545],{b:'~V1.6#blanco',a:'~T4.4',azotea:'#cda383'})},
  cada:(v,r,m)=>[16519,16533].includes(v.bu)&&r.length>4.9&&r.length<6.2?{a:Array.from({length:9},(_,k)=>[3,6,7].includes(k)?'V'+(r.length-.6).toFixed(1)+'x1.45#blanco':'T'+(r.length-.4).toFixed(1))}:undefined})
-// Villas entre Eivissa y Astoria
+// Villas entre Felip II y Eivissa
 finca(4847,F,{mira:0,tone:'#c9a86c',trim:'#efe7d3',obra:'ladrillo',b:'V2x1.3#blanco P1.2#nogal V2x1.3#blanco',bb:'~V1.6x1.3#blanco',bp:'~V1.5x1.3#blanco P1#blanco',a:'B4.6#blanco V1.8x1.3#blanco',aa:'~V1.5x1.3#blanco',ap:'~V1.4x1.2#blanco T3.4',hoja:'persiana',hierro:'#8a7a5c',vuelo:1.1,hondo:1.5,bandas:['#efe7d3',.02,.32,.06],remate:['ático',.5,2,'#efe7d3'],liso:false,azotea:'#cdb79a',
  bajos:{remate:['barras',.9,1,'#8a7a5c'],azotea:'#cbb294',b:'S2.4#blanco',bb:'~V1.2#blanco'}})
 finca(4848,F,{mira:0,tone:'#d9a83f',trim:'#f1e6c8',b:'V1.5x1.3#blanco P1.1#nogal V1.4x1.3#blanco',bb:'~V1.4x1.3#blanco',bp:'~V1.4x1.2#blanco P1#blanco',a:'V1.3x1.2#blanco B2.2#blanco',aa:'~V1.2x1.2#blanco',ap:'~V1.2x1.2#blanco',baranda:'balaustre',hierro:'#f1e6c8',hoja:'persiana',marco:'#f1e6c8',teja:'ridge',caida:.19,alero:.45,barro:'#e2ad8c',
@@ -55,7 +55,7 @@ finca(4850,F,{mira:0,tone:'#f2f1ed',trim:'#7c2f33',b:'V1.8x1.3#pardo P1.1#pardo'
  bajos:{b:'S2.6#pardo',bb:'S2.6#pardo',bp:'~V1.1#pardo',teja:'lean',caida:.12}})
 finca(4851,F,{mira:0,tone:'#f3f3f0',trim:'#e2e2de',b:'~H2.6#carbon',bb:'~H3#carbon',bp:'~H2.8#carbon P1#carbon',a:'~H2.6x2#carbon',aa:'~H3x2#carbon',ap:'V3x1.9#carbon V3x1.9#carbon',hoja:'vidrio',v:'carbon',liso:true,azotea:'#d9d7d0',remate:['ático',.4,2],
  bajos:{b:'~H2.4#carbon',bb:'~H2.4#carbon',bp:'~H2.2#carbon',remate:['mate',.95,1,'#cfe0e2'],azotea:'#cdcac1'}})
-// Astoria: torre arenosa sobre la terraza de ladrillo, con los dos arcos arriba
+// Eivissa: torre arenosa sobre la terraza de ladrillo, con los dos arcos arriba
 torre(4854,F,{tone:'#cfa07f',trim:'#d9ae8e',b:'~N2.4#5f463c',a:'~V1.1x1.2#4a3a34',aire:1.2,hoja:['persiana','media'],hierro:'#33302f',baranda:'barras',hondo:1.7,peto:.36,dentro:'#d5a886',azotea:'#c3a68c',remate:['ático',.7,6,'#cfa07f'],cerradas:[1,5],
  marquesinas:{16419:marquesina('#d9d6cd'),16428:marquesina('#d9d6cd'),16420:marquesina('#d9d6cd'),16421:{tone:'#a85f43',obra:'ladrillo',b:'~N2.6#5b3d33 P1.1#pardo',bb:'~N2.6#5b3d33 P1.1#pardo',bp:'~N2.6#5b3d33',a:'',azotea:'#c9a184',remate:['barras',.9,1,'#33302f']},16424:{tone:'#a85f43',obra:'ladrillo',b:'~V1.4x.7#carbon',bb:'~V1.4x.7#carbon',remate:['barras',.9,1,'#33302f'],azotea:'#c9a184'}},
  terrazas:Object.fromEntries([16427,16429].map(i=>[i,{}])),
