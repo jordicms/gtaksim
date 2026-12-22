@@ -32,7 +32,7 @@ Las casillas de X = −5 tienen entre dos y siete volúmenes, y por eso llevan m
 - Cada volumen tiene color, plantas, huecos, balcones, remate y cubierta propios en lugar de la fachada genérica.
 - Cada finca con frente a la calle tiene su cierre: muro, reja, seto, pilares y puertas. Se quita la valla deducida donde hay cierre propio.
 - Los comercios, sus rótulos y sus llegadas siguen en su sitio.
-- Los cierres se han metido hacia la finca donde la calzada del juego pisa la linde. Casi siempre es menos de un metro y el máximo es 2,1 m. [Detalle](viario.md#calzada-mas-ancha-que-la-calle).
+- Los cierres se han metido hacia la finca donde la calzada o la acera del juego pisan la linde. Casi siempre es menos de un metro. En la esquina más afectada, en Font de la Parreta, son 3,2 m. [Detalle](viario.md#aceras-medidas-que-entran-en-la-finca).
 
 ## Qué se conserva de antes
 
@@ -59,3 +59,5 @@ BRISA_PUNTOS=docs/fidelidad/parcelas/c-villas/camaras.json BRISA_SALIDA=/ruta/a/
 |---|---|
 | `src/villas.js` | El muro deducido del paseo no se dibuja entre Z −1246 y −833, donde hay cierres medidos. |
 | `test/balconadas.test.mjs` | La lista de balcones sustituidos incluye los BU 1734, 1738, 1747, 1749, 1751, 1753, 1760, 2144, 2314, 2320 y 2321. |
+| `test/viario-voramar.test.mjs` | La prueba del pretil descuenta también el tramo del paseo medido aquí. |
+| `data/medianeras.json` | La medianera de la 1419 con la 1420 empieza 30 cm antes, según el nuevo cierre. |

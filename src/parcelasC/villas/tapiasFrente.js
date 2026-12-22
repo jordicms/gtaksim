@@ -11,8 +11,8 @@ const paseo='P2018/2024',bau='V2024'
 const adelfas={muro:[.913,.213,cal],reja:[.813,'barras',negro,1.813],seto:[2.013,.913,'#c3b8a0',.387]}
 const torres=[
  cerca('coloma-torres',1655,paseo,[-31.6,-1175.9],[-37.3,-1244.5],adelfas,[[34.3,1.313,1.813,negro]],{fans:[palma(12,5,8),palma(27,6,9),palma(46,5,8.4),palma(60,6,8)]}),
- cerca('bau-torres-norte',1655,bau,[-136.9,-1254.7],[-138,-1229],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[],{yard:3361}),
- cerca('bau-torres',1655,bau,[-138,-1229],[-134.6,-1192.9],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[[9,3.613,1.713,'#4b4f50','lisa'],[13,1.187,1.713,'#4b4f50','lisa']]),
+ cerca('bau-torres-norte',1655,bau,[-136.74,-1254.7],[-137.39,-1229.01],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[],{yard:3361}),
+ cerca('bau-torres',1655,bau,[-137.39,-1229.01],[-134.6,-1192.9],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]},[[9,3.613,1.713,'#4b4f50','lisa'],[13,1.187,1.713,'#4b4f50','lisa']]),
  cerca('bau-torres-sur',1655,bau,[-134.6,-1192.9],[-133.9,-1186.1],{muro:[.387,.213,cal],reja:[1.187,'brezo','#8b745a',2.213],seto:[1.913,.687,verde,.287]})
 ]
 // CP 1530. White piers with a moulded head, dark mesh and an open gate to
@@ -24,26 +24,26 @@ const capilla=[
 // CP 1531 · Villa Isabel. Pink plinth, dark railing and clipped hedge.
 const isabel=[
  cerca('coloma-isabel',1531,paseo,[-35.8,-1131.7],[-34.5,-1145.9],{muro:[.387,.213,'#dba48b'],reja:[1.113,'barras','#33413a',1.813],seto:[1.513,.613,verde]},[[7.2,1.287,1.587,'#33413a']],{fans:[palma(2.6,4,7.6),palma(11.4,5,8.6)]}),
- cerca('bau-isabel',1531,bau,[-132.7,-1156.7],[-133.9,-1143.5],{muro:[.713,.213,'#ead9b2'],reja:[.713,'forja','#4a4d4d',1.613],pilar:[.387,1.587,'#d9a878',undefined,undefined,3.3],seto:[1.787,.613,verde]},[[10.6,2.613,1.487,'#4d6b69']])
+ cerca('bau-isabel',1531,bau,[-132.7,-1156.7],[-133.67,-1143.49],{muro:[.713,.213,'#ead9b2'],reja:[.713,'forja','#4a4d4d',1.613],pilar:[.387,1.587,'#d9a878',undefined,undefined,3.3],seto:[1.787,.613,verde]},[[10.6,2.613,1.487,'#4d6b69']])
 ]
 // CP 1532. Stone plinth and dark green gates between hedges.
 const verdin=[
  cerca('coloma-1532',1532,paseo,[-36.7,-1121.9],[-35.8,-1131.7],{muro:[.387,.213,'#cfc5b0','piedra'],reja:[1.187,'trama','#3c4f42',1.813],seto:[1.687,.613,verde]},[[5.7,1.387,1.687,'#33463b']],{fans:[palma(2.4,5,9.4)]}),
- cerca('bau-1532',1532,bau,[-133.9,-1143.5],[-134.6,-1132.1],{muro:[.613,.213,'#ead9b2'],jamba:[.413,1.413,'#d9a878'],seto:[2.013,.713,verde]},[[2.7,2.513,1.413,'#4d6b69']])
+ cerca('bau-1532',1532,bau,[-133.67,-1143.49],[-134.32,-1132.08],{muro:[.613,.213,'#ead9b2'],jamba:[.413,1.413,'#d9a878'],seto:[2.013,.713,verde]},[[2.7,2.513,1.413,'#4d6b69']])
 ]
 // CP 1533 and 1534. White piers and wall, black railing, one gate each.
 const pilares={muro:[.587,.213,cal],reja:[.913,'barras',negro,1.813],pilar:[.387,1.587,cal,tapa,'pico',2.6]}
 const gemelas=[
  cerca('coloma-1533',1533,paseo,[-37.8,-1111.9],[-36.9,-1120.2],pilares,[[4.1,1.313,1.487,negro]],{numbers:[[3.2,1.187,10,.113,'#3c4a6b',cal]]}),
  cerca('coloma-1534',1534,paseo,[-38.7,-1104.2],[-37.8,-1111.9],pilares,[[3.9,1.313,1.487,negro]],{numbers:[[3,1.187,11,.113,'#3c4a6b',cal]]}),
- cerca('bau-1533',1533,bau,[-134.6,-1132.1],[-135.1,-1125.2],{muro:[1.187,.213,cal],jamba:[.387,1.587,cal],seto:[1.913,.613,verde]},[[3.4,2.413,1.513,'#8a8f8d','lisa']]),
- cerca('bau-1534',1534,bau,[-135.1,-1125.2],[-135.7,-1117.6],{muro:[1.187,.213,cal],jamba:[.387,1.587,cal],seto:[1.913,.613,verde]},[[3.8,2.413,1.513,'#8a8f8d','lisa']])
+ cerca('bau-1533',1533,bau,[-134.32,-1132.08],[-134.64,-1125.17],{muro:[1.187,.213,cal],jamba:[.387,1.587,cal],seto:[1.913,.613,verde]},[[3.4,2.413,1.513,'#8a8f8d','lisa']]),
+ cerca('bau-1534',1534,bau,[-134.64,-1125.17],[-135.36,-1117.57],{muro:[1.187,.213,cal],jamba:[.387,1.587,cal],seto:[1.913,.613,verde]},[[3.8,2.413,1.513,'#8a8f8d','lisa']])
 ]
 // CP 1535. Building plot without houses (2024): white wall, heather and a
 // black sheet gate.
 const obra={muro:[.687,.213,cal],reja:[.987,'brezo','#6e5b48',2.213],pilar:[.387,1.713,cal,undefined,undefined,3.1]}
 const solar=[
- ...contorno('bau-1535',1535,bau,[[-135.6,-1116.9],[-136.3,-1107],[-136.7,-1102.3]],obra),
+ ...contorno('bau-1535',1535,bau,[[-135.46,-1116.89],[-136.3,-1107],[-136.7,-1102.3]],obra),
  cerca('bau-1535-sur',1535,bau,[-136.7,-1102.3],[-139.6,-1070.7],obra,[[6.4,3.987,1.713,'#34373a','lisa']]),
  cerca('serra-1535',1535,'V2024',[-139.6,-1070.7],[-89.7,-1062.1],{muro:[1.387,.213,'#ece6d8']})
 ]
@@ -89,14 +89,14 @@ const lamas={muro:[.387,.213,'#ecebe6'],reja:[1.413,'chapaVertical','#66737c',2.
 const vila=[
  cerca('coloma-1484',1484,paseo,[-69.7,-835.1],[-64.3,-883.3],{muro:[.313,.213,cal],reja:[1.513,'barras',negro,1.413],montantes:[2.413,negro,.053],jamba:[.487,1.913,cal,tapa]},[[8.3,1.613,1.813,negro],[34.4,3.413,1.813,negro]],{fans:[palma(5,5,8.4),palma(15.4,4.4,7.6),palma(21,5,9),palma(29.5,6,8)]}),
  cerca('bau-1484',1484,bau,[-159.9,-893.5],[-163.3,-862.4],lamas),
- cerca('bau-1484-sur',1484,bau,[-163.3,-862.4],[-167.3,-825.9],lamas,[[4.8,1.613,1.813,'#66737c','chapaVertical'],[33.4,3.613,1.813,'#66737c','chapaVertical']])
+ cerca('bau-1484-sur',1484,bau,[-163.3,-862.4],[-167.08,-825.88],lamas,[[4.8,1.613,1.813,'#66737c','chapaVertical'],[33.4,3.613,1.813,'#66737c','chapaVertical']])
 ]
 // CP 1481. Cane over a white base; piers with blue tiles and a ball.
 const cana={muro:[.413,.213,cal],reja:[1.413,'cana','#8d7758',2.013]}
 const pareja=[cerca('coloma-1481',1481,'V2024',[-73.9,-796.3],[-71.9,-815.4],{...cana,jamba:[.513,2.013,cal,'#8f8a7c','bola']},[[9.4,3.013,1.787,'#a08a6b','cana']],{panels:[[7.63,.187,1.287,.413,'azulejo','#ffffff',-.013],[11.17,.187,1.287,.413,'azulejo','#ffffff',-.013]],fans:[palma(4.4,4,6.6),palma(13.4,3.6,8.8,.987)]})]
 // CP 1482.
 const estrecho=[cerca('coloma-1482',1482,'V2024',[-75,-786.3],[-73.9,-796.3],{muro:[.887,.213,cal],seto:[1.813,.613,verde],jamba:[.387,1.713,cal,tapa]},[[6.6,2.613,1.613,cal,'lamasBlancas']],{araucarias:[[3,4.6,13,1]]}),
- cerca('bau-1482',1482,bau,[-170.3,-799],[-170.7,-793.9],{muro:[.913,.213,cal],jamba:[.387,1.713,cal]},[[2.6,2.813,1.613,'#5a6a5f','lisa']])]
+ cerca('bau-1482',1482,bau,[-169.84,-798.95],[-170.31,-793.86],{muro:[.913,.213,cal],jamba:[.387,1.713,cal]},[[2.6,2.813,1.613,'#5a6a5f','lisa']])]
 // CP 1483 · Los Príncipes. White base, two brown boards and a hedge that
 // follow the bend; black gates on Jorge Comín, a rusty car port by the wall
 // of Conde Bau.
@@ -106,22 +106,22 @@ const principes=[
  ...contorno('principes-curva',1483,'V2024',curva.slice(1),{muro:[.613,.213,cal],seto:[1.287,.587,verde,.313]},{},Object.fromEntries(curva.slice(2).map((b,j)=>[j,{bands:tablas(.05,Math.hypot(b[0]-curva[j+1][0],b[1]-curva[j+1][1])-.05),...(j%4===1?{fans:[palma(2,3.4,8.6)]}:{})}]))),
  cerca('comin-principes',1483,'F1483',[-136.6,-755.2],[-109.1,-753.7],{muro:[.487,.213,'#d7cdb6'],reja:[.913,'barras',negro,1.813],pilar:[.387,1.513,'#d7cdb6','#c3b99f',undefined,5.4],seto:[1.313,.587,verde,.313]}),
  cerca('comin-principes-oeste',1483,'F1483',[-164.6,-756.7],[-136.6,-755.2],{muro:[.487,.213,'#d7cdb6'],reja:[.913,'barras',negro,1.813],pilar:[.387,1.513,'#d7cdb6','#c3b99f',undefined,5.4]},[[5.4,3.613,1.413,negro],[9.2,1.187,1.413,negro]],{numbers:[[14.3,1.013,'LOS PRINCIPES',.187,'#e9e4d6','#2f3234']]}),
- cerca('bau-principes',1483,bau,[-170.9,-791.3],[-174.2,-761.5],{muro:[.913,.213,cal]},[[25,3.413,1.413,negro]],{bands:[...tablas(.1,22.9).map(t=>[t[0],t[1],t[2]+.34,...t.slice(3)])],beams:[[11.5,21.5,2.213,.087,2.7,4.6,'#a86f52'],[2,.087,1.1,2.2,1.2,.087,'#5a4a40'],[11.5,.087,1.1,2.2,1.2,.087,'#5a4a40'],[21,.087,1.1,2.2,1.2,.087,'#5a4a40']]})
+ cerca('bau-principes',1483,bau,[-170.61,-791.27],[-173.67,-761.45],{muro:[.913,.213,cal]},[[25,3.413,1.413,negro]],{bands:[...tablas(.1,22.9).map(t=>[t[0],t[1],t[2]+.34,...t.slice(3)])],beams:[[11.5,21.5,2.213,.087,2.7,4.6,'#a86f52'],[2,.087,1.1,2.2,1.2,.087,'#5a4a40'],[11.5,.087,1.1,2.2,1.2,.087,'#5a4a40'],[21,.087,1.1,2.2,1.2,.087,'#5a4a40']]})
 ]
 // CP 1477. Cream wall topped with pierced blocks, green gate.
-const cremaVerde=[cerca('bau-1477',1477,bau,[-167.3,-825.9],[-170.2,-799.8],{muro:[.813,.213,'#e6d5a8'],reja:[.413,'calado','#efe4c6',1.213],pilar:[.387,1.413,'#e6d5a8','#d5c08c',undefined,4.6]},[[14.4,3.613,1.413,'#47765a'],[18.2,1.187,1.413,'#47765a']])]
+const cremaVerde=[cerca('bau-1477',1477,bau,[-167.08,-825.88],[-169.74,-799.75],{muro:[.813,.213,'#e6d5a8'],reja:[.413,'calado','#efe4c6',1.213],pilar:[.387,1.413,'#e6d5a8','#d5c08c',undefined,4.6]},[[14.4,3.613,1.413,'#47765a'],[18.2,1.187,1.413,'#47765a']])]
 // CP 1402. Tall clipped hedge behind a white kerb wall.
 const andamio={muro:[.313,.213,cal],seto:[1.987,.813,'#a0bd88',.187]}
 const comin=[
- cerca('comin-1402',1402,'F1402',[-111.4,-740.7],[-177.1,-744.4],andamio,[[21,3.813,1.613,'#5b4a40'],[25,1.187,1.613,'#5b4a40']]),
+ cerca('comin-1402',1402,'F1402',[-111.39,-740.03],[-177.12,-743.63],andamio,[[21,3.813,1.613,'#5b4a40'],[25,1.187,1.613,'#5b4a40']]),
  cerca('corte-1402',1402,'F1402',[-106.1,-695.2],[-101.4,-732.6],andamio)
 ]
 // CP 1509 and 1510. White walls with a dark hedge above.
 const encalada={muro:[.787,.213,cal],seto:[2.013,.713,'#a0bd88',.213],jamba:[.387,1.713,cal]}
 const blancas=[
- cerca('valencia-1509',1509,'F1509',[-143.93,-1181.42],[-165.87,-1183.95],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']]),
- cerca('bau-1509',1509,'V2024',[-143.6,-1173.4],[-143.93,-1181.42],encalada),
- cerca('bau-1510',1510,'V2024',[-143.2,-1158],[-143.6,-1173.4],encalada,[[4.6,2.813,1.613,'#7a5a44','lisa'],[7.6,1.087,1.613,'#7a5a44','lisa']],{yard:2276})
+ cerca('valencia-1509',1509,'F1509',[-144.22,-1181.41],[-165.87,-1183.95],encalada,[[14,1.187,1.613,cal,'lamasBlancas'],[18.4,2.813,1.613,cal,'lamasBlancas']]),
+ cerca('bau-1509',1509,'V2024',[-144.06,-1173.39],[-144.22,-1181.41],encalada),
+ cerca('bau-1510',1510,'V2024',[-143.78,-1158],[-144.06,-1173.39],encalada,[[4.6,2.813,1.613,'#7a5a44','lisa'],[7.6,1.087,1.613,'#7a5a44','lisa']],{yard:2276})
 ]
 // Party lines, read from the aerial view: low hedges between gardens. They
 // stop before every house and away from the street fences.

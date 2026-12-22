@@ -8,6 +8,8 @@ import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosCVillas} from '../src/parcelasC/villas/alzados.js'
 import {limitesCVillas,cortesCVillas} from '../src/parcelasC/villas/cierres.js'
 import {paseoVillas} from '../src/parcelasC/villas/tapiasFrente.js'
+import {lotsOf} from '../src/viario/lots.js'
+import {outer,opening} from '../src/viario/curbs.js'
 import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
@@ -58,6 +60,24 @@ test('C villas · los cierres no atraviesan las casas ni repiten valla genérica
  }
  assert.deepEqual(bad,[])
  assert.equal(new Set(cortesCVillas.map(c=>c.slice(0,3).join())).size,cortesCVillas.length)
+})
+test('C villas · los cierres quedan detrás de la acera medida',()=>{
+ const bad=new Set()
+ for(const lot of lotsOf(map.street.viario))for(const r of lot.runs.values())for(const k of [-1,1])for(let u=0;u<=r.length;u+=1){
+   const [x,z]=r.at(u)
+   if(x<-900||x>40||z<-1290||z>-700||opening(r,u,k))continue
+   const [X,Z]=r.at(u,k*outer(r,u,k)),dx=X-x,dz=Z-z
+   for(const f of rows){
+     // Las lindes interiores no dan a ninguna calle.
+     if(f.id.startsWith('linde')||Math.hypot(f.a[0]-x,f.a[1]-z)>f.length+12)continue
+     const ex=f.b[0]-f.a[0],ez=f.b[1]-f.a[1],D=ex*dz-ez*dx
+     if(!D)continue
+     const at=((x-f.a[0])*dz-(z-f.a[1])*dx)/D,v=((x-f.a[0])*ez-(z-f.a[1])*ex)/D
+     if(at<0||at>1||v<0||v>1||(f.entries||[]).some(g=>!g.leaf&&Math.abs(g.u-at*f.length)<g.w/2))continue
+     bad.add(f.id+' · '+r.id)
+   }
+ }
+ assert.deepEqual([...bad],[])
 })
 test('C villas · todas las puertas se alcanzan a pie desde su acera',()=>{
  const failed=[];let count=0

@@ -31,6 +31,25 @@ La calzada del juego tiene un ancho tipo de 4,4 m, o 6,6 m en Vilaroig, y no sie
 - **Vial interno del camping**, de (−849, −919) a (−821, −1033): corre sobre la linde oeste. No se ha puesto cierre en ese lado.
 - **Pasos abiertos** donde un vial de servicio cruza la linde: Barcelona, en (−586, −949), y Jaume I, en (−480, −987).
 
+## Aceras medidas que entran en la finca
+
+En estas calles la acera ya está medida en `src/viario/` y su borde interior queda dentro de la línea de Catastro. Los cierres se han puesto justo detrás de la acera. Puede sobrar acera o faltar precisión en Catastro: conviene mirarlo donde pasa de un metro.
+
+| Calle | Dónde | Lo que entra |
+|---|---|---:|
+| Colòmbia, tramo del camping | De (−850, −902) a (−778, −898) | hasta 2,4 m |
+| Font de la Parreta | De (−551, −757) a (−551, −705) y (−565, −758) | hasta 1,7 m |
+| Font de la Bartola | De (−660, −762) a (−658, −625) | hasta 1,5 m |
+| Oviedo | (−331, −1169) | hasta 1,5 m |
+| Bisbe Serra | De (−344, −1105) a (−303, −1098) | hasta 1,3 m |
+| Bisbe Serra, residencia 1512 | De (−442, −1122) a (−388, −1113) | hasta 1,2 m |
+| València, junto a la 1638 | De (−389, −1194) a (−358, −1191) | hasta 1,1 m |
+| Jaume I, junto a la 1377 | De (−484, −948) a (−479, −999) | hasta 0,9 m |
+| Jorge Comín | De (−334, −765) a (−111, −741) | hasta 0,8 m |
+| Conde Bau, los dos lados | De Z −1220 a −750 | hasta 0,7 m |
+| Barcelona, Vilaroig, Colòmbia este | Varios tramos | hasta 0,6 m |
+| Mas de Sirera, Pascual Tirado, Joan Fuster, Estellés | Varios tramos | hasta 0,3 m |
+
 ## Aparcamientos
 
 - **Mas Vell**, de (−337, −1093) a (−373, −918): las plazas en batería entran 2,7 m en la finca 1488. El seto se ha puesto detrás, a 2,85 m de la linde.
