@@ -51,6 +51,8 @@ for(const b of zone){
 const groups=Map.groupBy(out,r=>r[1])
 // Lados de cada finca que dan a la calle: la línea catastral, de izquierda a
 // derecha vista desde fuera, sin vértices que se aparten menos de 12 cm.
+// Fincas que son calle: las de la Pedrera, el Gurugú alto y Juan Carlos I.
+const viales=new Set([1603,1718,1719])
 const thin=(p,e=.12)=>{
  if(p.length<3)return p
  const [a,b]=[p[0],p.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])
@@ -64,7 +66,7 @@ function fronts(cp){
    const b=p[(j+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])
    if(l<.05)return
    const nx=(b[1]-a[1])/l*s*.9,nz=-(b[0]-a[0])/l*s*.9
-   return [.2,.5,.8].filter(t=>!lots.some(o=>o.i!==cp&&hit(o,a[0]+(b[0]-a[0])*t+nx,a[1]+(b[1]-a[1])*t+nz))).length>1
+   return [.2,.5,.8].filter(t=>!lots.some(o=>o.i!==cp&&!viales.has(o.i)&&hit(o,a[0]+(b[0]-a[0])*t+nx,a[1]+(b[1]-a[1])*t+nz))).length>1
  })
  for(let j=0;j<n;j++)open[j]??=open[(j+n-1)%n]
  const runs=[],start=open.findIndex((o,j)=>o&&!open[(j+n-1)%n])
@@ -98,7 +100,7 @@ for(const cp of [...groups.keys()].filter(k=>k>=0&&!propias.has(k)).sort((a,b)=>
    const nx=(b[1]-a[1])/l*s*.5,nz=-(b[0]-a[0])/l*s*.5,m=[a[0]+(b[0]-a[0])/2,a[1]+(b[1]-a[1])/2]
    const o=lots.find(o=>o.i!==cp&&hit(o,m[0]+nx,m[1]+nz))?.i
    const way=[.1,.3,.5,.7,.9].some(t=>ruta([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]))
-   if(o===undefined||propias.has(o)||way||done.has(o)){run=undefined;continue}
+   if(o===undefined||viales.has(o)||propias.has(o)||way||done.has(o)){run=undefined;continue}
    if(run?.[1]!==o)shared.push(run=[cp,o,[a]])
    run[2].push(b)
  }

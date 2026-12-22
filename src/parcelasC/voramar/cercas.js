@@ -1,4 +1,5 @@
 import {huellas,lados} from './huellas.js'
+import {retiros} from './retiros.js'
 import {finca} from './obra.js'
 import {screen} from '../../parcelasB3/perimetros.js'
 import {leaf,post} from '../../parcelasB5/huecos.js'
@@ -27,7 +28,7 @@ export function libres(cps,at,lo,hi,depth=.4){
    if(!busy)start??=u>lo?v+.35:v
    else if(start!==undefined){if(v-start>.7)out.push([start,v-.2]);start=undefined}
  }
- if(start!==undefined)out.push([start,hi])
+ if(start!==undefined&&hi-start>.3)out.push([start,hi])
  return out
 }
 // estilo: campos de limites (wall, top, noRim…) y además
@@ -35,22 +36,38 @@ export function libres(cps,at,lo,hi,depth=.4){
 //  seto   [alto, grueso, retiro, base, color] detrás de la valla
 //  huecos puertas y portones; numero [u, y, texto, alto, tinta, placa]
 //  desde/hasta  tramo del lado que se cierra; retiro: metros hacia dentro
+// Línea paralela hacia dentro, con cada tramo a su distancia y las esquinas en
+// el cruce de los tramos desplazados.
+function paralela(p,off){
+ if(!off.some(v=>v>0))return p
+ const dir=p.slice(1).map((b,j)=>{const a=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [(b[0]-a[0])/l,(b[1]-a[1])/l]})
+ const at=(q,j)=>[q[0]-dir[j][1]*off[j],q[1]+dir[j][0]*off[j]]
+ return p.map((q,k)=>{
+   if(!k)return at(q,0)
+   if(k===p.length-1)return at(q,k-1)
+   const a=at(q,k-1),b=at(q,k),[ux,uz]=dir[k-1],[vx,vz]=dir[k],d=ux*vz-uz*vx
+   if(Math.abs(d)<.2)return [(a[0]+b[0])/2,(a[1]+b[1])/2]
+   const t=((b[0]-a[0])*vz-(b[1]-a[1])*vx)/d
+   return Math.abs(t)>3?[(a[0]+b[0])/2,(a[1]+b[1])/2]:[a[0]+ux*t,a[1]+uz*t]
+ }).map(q=>q.map(round))
+}
 export function cerca(cp,n,source,{pilar,seto,huecos=[],numeros=[],desde=0,hasta=Infinity,retiro=0,frontage,palmeras=[],id='',puntos,...spec}){
- const p=puntos??lado(cp,n),rows=[]
+ const line=puntos??lado(cp,n),rows=[]
+ const p=paralela(line,line.slice(1).map((_,j)=>retiro+(puntos?0:retiros[cp+'/'+n]?.[j]??0)))
  let from=0
  p.slice(1).forEach((b,j)=>{
    const a=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]),first=Math.max(desde-from,0),last=Math.min(hasta-from,l),base=from
    from+=l
    if(last-first<.3)return
-   const x=[(b[0]-a[0])/l,(b[1]-a[1])/l],at=(u,d=0)=>[round(a[0]+x[0]*u-x[1]*(retiro+d)),round(a[1]+x[1]*u+x[0]*(retiro+d))]
+   const x=[(b[0]-a[0])/l,(b[1]-a[1])/l],at=(u,d=0)=>[round(a[0]+x[0]*u-x[1]*d),round(a[1]+x[1]*u+x[0]*d)]
    libres([cp],at,first,last).forEach(([lo,hi],k)=>{
    if(hi-lo<.3)return
-   const size=hi-lo,mine=huecos.filter(e=>e.u-base>=lo&&e.u-base<hi).map(e=>({...e,u:round(e.u-base-lo)}))
+   const size=hi-lo,mine=huecos.filter(e=>e.u-base>=lo&&e.u-base<hi).map(e=>({...e,u:round(e.u-base-lo)})).sort((s,t)=>s.u-t.u)
    for(const e of mine)if(e.u-e.w/2<.05||e.u+e.w/2>size-.05)throw Error(`CP ${cp}/${n}: el hueco ${round(e.u+base+lo)} no cabe en su tramo (${round(base+lo)}–${round(base+hi)})`)
    const gaps=mine.map(e=>[e.u-e.w/2,e.u+e.w/2]).sort((s,t)=>s[0]-t[0]),spans=[]
    let l0=0
    for(const [s,t]of [...gaps,[size,size]]){if(s-l0>.3)spans.push([l0,s]);l0=t}
-   const row={id:`vo-${cp}-${n}${id}-${j}${k||''}`,plot:cp,source,a:lo||retiro?at(lo):a,b:hi<l||retiro?at(hi):b,...spec}
+   const row={id:`vo-${cp}-${n}${id}-${j}${k||''}`,plot:cp,source,a:lo?at(lo):a,b:hi<l?at(hi):b,...spec}
    if(mine.length)row.entries=mine.map(({abierto,...e})=>e)
    if(pilar){
      const [step,w,h,c,cap,shape]=pilar,us=[]

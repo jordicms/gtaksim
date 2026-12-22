@@ -42,7 +42,7 @@ const manzana=[
  ...cerca(1710,0,'F1710',{id:'calle',hasta:13.3,wall:[.75,.26,blanco,'viejo',canto],top:[.55,'barras',hierro,1.75],noRim:true,pilar:[3.2,.6,1.6,blanco,canto],huecos:[hoja(6.2,1.1,1.65,hierro),porton(11.2,3.3,1.65,hierro,'barras')]}),
  ...cerca(1709,1,'P7',{...estacas,wall:[.6,.3,'#f0db94',null,'#c98a68'],pilar:[3.1,.42,1.95,'#f0db94','#c98a68'],huecos:[hoja(8.1,1.4,1.75,madera,'liston')]}),
  ...cerca(1708,1,'P7',{...estacas,pilar:[0,.4,2,crema,barro,'bola'],huecos:[hoja(2.4,1.2,1.8,madera,'liston')]}),
- ...cerca(1707,0,'P7',{hasta:38.6,yard:3870,...estacas,pilar:[3.4,.46,2.1,crema,barro,'bola'],huecos:[porton(7.3,2.5,1.95,madera,'liston',{single:false})],numeros:[[5.5,1.6,'2',.14,'#2e4f8f',blanco]]}),
+ ...cerca(1707,0,'P7',{hasta:38.6,...estacas,pilar:[3.4,.46,2.1,crema,barro,'bola'],huecos:[porton(7.3,2.5,1.95,madera,'liston',{single:false})],numeros:[[5.5,1.6,'2',.14,'#2e4f8f',blanco]]}),
  ...cerca(1707,0,'F1707',{id:'calle',desde:38.6,wall:[1,.28,'#e2bd8d',null,'#c98a68'],top:[1,'liston',madera,1.9],noRim:true,pilar:[4.6,.44,2.05,'#e2bd8d',barro,'bola'],huecos:[hoja(68,1.2,1.85,madera,'liston')]})
 ]
 export const limitesPaseo=[...torres,...villas,...norte,...manzana]
