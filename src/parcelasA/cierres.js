@@ -1,6 +1,10 @@
 import {limitesB4} from '../parcelasB4/cierres.js'
 import {limitesB5} from '../parcelasB5/cierres.js'
 import {limitesB2} from '../parcelasB2/cierres.js'
+import {limitesB1} from '../parcelasB1/cierres.js'
+import {limitesCCasco} from '../parcelasC/casco/cierres.js'
+import {limitesCVillas} from '../parcelasC/villas/cierres.js'
+import {limitesCVoramar} from '../parcelasC/voramar/cierres.js'
 import {limitesB3} from '../parcelasB3/cierres.js'
 import {curva} from './curva.js'
 import {elies} from './elies.js'
@@ -47,6 +51,7 @@ import {tapiasDolors} from './tapiasDolors.js'
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
  ...limitesB3,...limitesB4,...limitesB5,...limitesB2,
+ ...limitesB1,...limitesCCasco,...limitesCVillas,...limitesCVoramar,
  ...tapiasDolors,
  ...lindes15,
  ...lindes17,

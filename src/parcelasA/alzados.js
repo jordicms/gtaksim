@@ -127,6 +127,10 @@ import {aldabas} from './aldabas.js'
 import {alzadosB4} from '../parcelasB4/alzados.js'
 import {alzadosB5} from '../parcelasB5/alzados.js'
 import {alzadosB2} from '../parcelasB2/alzados.js'
+import {alzadosB1} from '../parcelasB1/alzados.js'
+import {alzadosCCasco} from '../parcelasC/casco/alzados.js'
+import {alzadosCVillas} from '../parcelasC/villas/alzados.js'
+import {alzadosCVoramar} from '../parcelasC/voramar/alzados.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -172,6 +176,10 @@ export const surveyedFaces=[
  ...alzadosB4,
  ...alzadosB5,
  ...alzadosB2,
+ ...alzadosB1,
+ ...alzadosCCasco,
+ ...alzadosCVillas,
+ ...alzadosCVoramar,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
