@@ -52,7 +52,7 @@ test('B4 este · los cierres no atraviesan las casas ni repiten valla genérica'
 })
 test('B4 este · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
  const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(count,78)
+ assert.equal(count,80)
  assert.equal(checkDoors(rows),count)
 })
 test('B4.3 · los dos pasos peatonales y los ramales de Tramuntana quedan libres',()=>{
