@@ -233,7 +233,8 @@ export function recipe(group,cx,cz,height,edge,survey){
    const high=survey?.high?.get(b)
    if(high?.datum)base=block.base=height(...high.datum)
    if(high?.endWall)block.endWall=high.endWall
-   if(high?.balcony)block.balcony=high.balcony
+   // A face that measures its own terraces replaces the inferred ones.
+   if(high?.balcony&&!elevations?.[high.balcony.index]?.ownTerraces)block.balcony=high.balcony
    const family=high?.finish??survey?.finishes?.get(b)
    if(family)block.family=family
    const veranda=survey?.verandas?.get(b)

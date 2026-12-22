@@ -14,6 +14,8 @@ const {buildings,fronts,surveyed}=cityBlocks(map)
 const height=elevation(map)
 const carried=inventory.rows.flatMap(t=>t[1]),panels=inventory.rows.flatMap(t=>t[2])
 const sample=ids=>recipe(ids.map(i=>buildings[i]),0,0,height,()=>0,fronts)
+// A measured face with its own terraces replaces the inferred panel.
+const replaced=new Set(panels.filter(([id,i])=>fronts.elevations.get(buildings[id])?.[i]?.ownTerraces).map(t=>t[0]))
 
 test('Una pared corta, una esquina o un garaje bajo no sirven de respaldo a las balconadas',()=>{
  const tower={levels:10,h:31.4,p:rect(0,0,9,2)}
@@ -72,6 +74,7 @@ test('Cada terraza conserva la planta y la altura del edificio al atravesar un c
    for(const block of spec)assert.equal(block.family.band,band)
    for(const [id,index,l,r,d,source,j,count]of parts){
      const b=byId.get(id),actual=buildings[id]
+     if(replaced.has(id)){assert.equal(b.balcony,undefined);continue}
      const f=bayFrame(b)
      assert.equal(b.p,actual.p)
      assert.equal(b.h,actual.h)
@@ -97,7 +100,8 @@ test('Cada terraza conserva la planta y la altura del edificio al atravesar un c
 })
 
 test('El suelo de cada piso y el vidrio interior se mantienen al pasar de cerca a lejos',()=>{
- for(const [id]of panels){
+ assert.deepEqual([...replaced],[1205])
+ for(const [id]of panels.filter(t=>!replaced.has(t[0]))){
    const spec=sample([id]),b=spec.group[0],f=bayFrame(b)
    const far=skyline(spec),near=shell(spec),trim=details(spec)
    assert.ok(near.skin&&near.tops&&!near.town&&!near.shops)
