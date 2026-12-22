@@ -21,6 +21,6 @@ No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento.
 
 Si esas aceras se estrechan, los muros pueden volver a su linde repitiendo `node scripts/parcelas-d/lindes.mjs centro`.
 
-- **Castell de Miravet (−285 / 657).** El eje de la calle va pegado a la finca CP 5453. Con el eje 0,7 m hacia Z mayor, su muro podría quedar casi en la linde.
+- **Castell de Miravet (−285 / 657).** Entre las lindes de Catastro de la CP 5453 y la CP 5273 hay solo unos 2 m, así que el camino entra en la 5453 y su muro va casi 3 m más adentro. Conviene confirmar el trazado con una visita.
 - **Ferrocarril (−760 / 640).** La calzada cruza la esquina oeste de la CP 5017. Su muro acaba en X −755,1 para no cortarla.
 - **Tramos que ya eran estrechos en la base y no cambian:** Argentina (−299 / 594), Joanot Martorell (−596 / 605 y −475 / 590) y Ferrocarril (−757 / 586). Desde el eje no llega a haber 1,96 m libres.
