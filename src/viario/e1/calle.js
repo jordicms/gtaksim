@@ -12,8 +12,6 @@ export function configura(plan,map){
  }
  for(const id of [jaumeNorte,jaumeCuna,jaumeGiro,jaumeSur])r(id).tiles={color:'#d3c0ae'}
  r(cid).tiles={color:'#c9a794'}
- // Al sur de Z 1440 siguen calles sin sección propia todavía.
- for(const id of [ferro,xarq,jordi,tarregaSur,jaumeSur])r(id).cuts.push({s:0,width:.44,joined:true})
  for(const [x,z] of map.crossings)if(enE1(x,z)&&marks.some(m=>dist(m.p,[x,z])<3.6))repainted.add(x+','+z)
  const carril=(id,d)=>{r(id).lane=()=>d;r(id).guide=()=>d}
  // Un sentido, con los coches a un lado. El carril va junto al otro bordillo.

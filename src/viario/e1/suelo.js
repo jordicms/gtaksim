@@ -51,11 +51,16 @@ function sendaGris({asphalt,paving,paint,height},r,p){
  plataforma(filas.map(z=>[z,x(z,-5),x(z,-2.25)]),asphalt,height,'#ffffff',.03)
  plataforma(filas.map(z=>[z,x(z,-2.25),x(z,-1.9)]),paving,height,'#e2ded2',.05)
  plataforma(filas.map(z=>[z,x(z,-5.12),x(z,-5)]),paint,height,'#e6e1cf',.04)
- if(p)gris({asphalt,height},p.filter(q=>q[1]>1416),2.6)
+ if(p)gris({asphalt,paint,height},p.filter(q=>q[1]>1416),2.6,true)
 }
-export function gris({asphalt,height},p,w){
+// Con `canto` lleva los dos bordillos claros enrasados que separan la bici.
+export function gris({asphalt,paint,height},p,w,canto){
  if(p.length>1)ribbon(p,w,2.2,q=>{
-   const en=(s,d)=>{const [x,z]=q(s,d);return [x,height(x,z)+.028,z]}
-   asphalt.quad(en(0,-1),en(1,-1),en(1,1),en(0,1),'#ffffff',.36,1)
+   const banda=(capa,a,b,y,c)=>{
+     const en=(s,d)=>{const [x,z]=q(s,d);return [x,height(x,z)+y,z]}
+     capa.quad(en(0,a),en(1,a),en(1,b),en(0,b),c,.36,1)
+   }
+   banda(asphalt,-1,1,.028,'#ffffff')
+   if(canto)for(const [a,b] of [[-1,-1+.5/w],[1-.5/w,1]])banda(paint,a,b,.036,'#d8d2c1')
  })
 }
