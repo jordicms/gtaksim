@@ -53,3 +53,33 @@ El eje del juego no va por el centro del hueco entre fincas de Catastro. Para no
 | Magnòlia 24884002 | −494,3 / 294,2 | 1,60 | 1,00 | 0,3 m hacia −Z |
 
 El ramal 24884004 va por dentro de CP 5478 y 5479 entre X −519,7 y −522,9. En el juego es un callejón abierto y se ha dejado así.
+
+<a id="b48"></a>
+## B4.8
+
+Todas las puertas de los cierres se alcanzan a pie con los coches en su sitio. Ningún portón de vehículos tiene un aparcado delante.
+
+### Puertas de la hilera de Farja con coche delante
+
+Es la continuación hacia el mar de la tabla de B4.7. CP 6020 tiene una puerta de 1 m por vivienda sobre la acera. Por la acera se pasa; para cruzar hay que buscar el hueco entre coches.
+
+| Puerta | X / Z | Y | Paso recto | A pie hasta la calzada | Coche |
+|---|---:|---:|---:|---:|---|
+| Este 5 | −345,479 / 218,762 | 3,062 | 0 | 14,0 | −344,491 / 223,774 |
+| Este 6 | −339,562 / 218,512 | 3,010 | 0,643 | 8,4 | −341,366 / 223,631 |
+| Este 7 | −329,840 / 218,301 | 2,923 | 0 | 10,5 | −331,990 / 223,204 y −328,865 / 223,061 |
+
+### Acera de tierra de Ferrandis Salvador
+
+El lindero de Catastro cae dentro de la acera dibujada, que tiene 1,76 m de ancho. Los cierres se han metido hasta el borde interior. Si se corrige la acera, pueden volver al lindero.
+
+| Finca | X / Z del lindero | Entra en la acera | Retirada del cierre |
+|---|---:|---:|---:|
+| CP 6015 con 6016 | −158,2 / 283,6 | 0 | 0,10 |
+| CP 6014 con 6015 | −149,6 / 269,8 | 0,08 | 0,26 |
+| CP 6013 con 6014 | −139,0 / 252,7 | 0,26 | 0,44 |
+| CP 6012 con 6013 | −124,5 / 229,2 | 0,43 | 0,60 |
+
+### Senda de las adosadas
+
+La senda 1154586447, entre CP 5870 y 5871, roza la casa BU 20996. Ya pasaba en la base. Se puede recorrer a pie entre (−285,3, 235,6) y (−284,6, 256,2), un poco al lado de su eje.

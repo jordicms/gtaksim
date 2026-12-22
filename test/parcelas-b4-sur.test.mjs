@@ -7,6 +7,8 @@ import {matches} from '../src/parcelasA/alzados.js'
 import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosSur} from '../src/parcelasB4/sur/alzados.js'
 import {limitesSur,cortesSur} from '../src/parcelasB4/sur/cierres.js'
+import {limites47} from '../src/parcelasB4/sur/limites47.js'
+import {limites48} from '../src/parcelasB4/sur/limites48.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {lineSafe} from '../scripts/parcelas-a/pie.mjs'
 
@@ -58,10 +60,10 @@ test('B4 sur · los cierres no atraviesan las casas ni repiten valla genérica',
  }
  assert.equal(new Set(cortesSur.map(c=>c.slice(0,3).join())).size,cortesSur.length)
 })
-test('B4 sur · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
- const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(count,108)
- assert.equal(checkDoors(rows),count)
+for(const [cell,own,doors]of [['B4.7',limites47,108],['B4.8',limites48,86]])test(cell+' · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
+ const names=new Set(own.map(r=>r.id)),part=rows.filter(r=>names.has(r.id))
+ assert.equal(part.reduce((n,r)=>n+(r.entries?.length??0),0),doors)
+ assert.equal(checkDoors(part),doors)
 })
 test('B4.7 · las calles y el callejón quedan libres',()=>{
  clear([[-448.2,183],[-447.8,195.7],[-446.9,232.5],[-445.7,257.2],[-443.5,303.1],[-441.7,332.8],[-439.5,368.1]])
@@ -70,4 +72,14 @@ test('B4.7 · las calles y el callejón quedan libres',()=>{
  clear([[-446.9,232.5],[-362,228.7]])
  clear([[-443.5,303.1],[-362,295.4]])
  clear([[-439.5,368.1],[-368.4,357]])
+})
+test('B4.8 · las calles, la senda de las adosadas y las aceras quedan libres',()=>{
+ clear([[-446.9,232.5],[-308.8,226.2],[-285.9,225.4],[-224.1,222.7]])
+ clear([[-362,295.4],[-238.5,283.8],[-228.6,283.3]])
+ clear([[-368.4,357],[-325,350.2],[-290.8,345.9],[-211.7,336]])
+ clear([[-221.3,192.9],[-223.2,205.5],[-224.1,222.7],[-228.8,273.6],[-228.6,283.3],[-211.7,336],[-209.2,343.7]])
+ clear([[-185.1,341.5],[-147.4,279.8]])
+ clear([[-285.9,225.4],[-285.3,235.6],[-284.6,256.2],[-301.4,257.2],[-323.1,259.1]])
+ clear([[-304,226],[-305.1,204]])
+ clear([[-219.7,204.9],[-220.6,222.6],[-225.6,274.1],[-224.8,284.1],[-208.1,335.7]])
 })
