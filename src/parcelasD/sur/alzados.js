@@ -2,6 +2,8 @@
 // Mismas filas que alzadosB4: [BU, cara, posición, fuente, tratamiento].
 // Las parcelas se describen por calles; taller.js las reparte en sus caras.
 import './playa.js'
+import './frares.js'
+import './vallet.js'
 import {filas} from './taller.js'
 
 export const alzadosDSur=filas()
