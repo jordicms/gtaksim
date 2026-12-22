@@ -1,8 +1,9 @@
 import {alzadosNorte} from './norte/alzados.js'
+import {alzadosSur} from './sur/alzados.js'
 
 // B5 · casillas -1,-2, 0,-2, 0,-1, -1,1 y 0,1.
 // Mismas filas que alzadosB4: [BU, cara, posición, fuente, tratamiento].
-export const alzadosB5=alzadosNorte.map(([id,i,key,source,spec])=>{
+export const alzadosB5=[...alzadosNorte,...alzadosSur].map(([id,i,key,source,spec])=>{
  // A continuation is already closed by the adjoining BU.
  const f={lightJoinery:true,...spec}
  if(f.cantilever)f.roofSoffit=true
