@@ -135,6 +135,9 @@ import {alzadosDNorte} from '../parcelasD/norte/alzados.js'
 import {alzadosDCentro} from '../parcelasD/centro/alzados.js'
 import {alzadosDAmetlers} from '../parcelasD/ametlers/alzados.js'
 import {alzadosDSur} from '../parcelasD/sur/alzados.js'
+import {alzadosENorte} from '../parcelasE/norte/alzados.js'
+import {alzadosECentro} from '../parcelasE/centro/alzados.js'
+import {alzadosESur} from '../parcelasE/sur/alzados.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -188,6 +191,9 @@ export const surveyedFaces=[
  ...alzadosDCentro,
  ...alzadosDAmetlers,
  ...alzadosDSur,
+ ...alzadosENorte,
+ ...alzadosECentro,
+ ...alzadosESur,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,
