@@ -953,7 +953,9 @@ function keepOnDevice(){
  if(!sectors||!navigator.serviceWorker||!/^https?:$/.test(location.protocol)||diagnosticParams.has('sincache'))return
  const sw=navigator.serviceWorker,button=$('cacheSectors')
  sw.addEventListener('controllerchange',()=>diagnostic?.event('controllerchange'))
- sw.register('./sw.js').then(()=>sw.ready).then(registration=>{
+ sw.register('./sw.js').then(async registered=>{
+   const registration=await sw.ready
+   if(registration.scope!==registered.scope)return
    button.hidden=false
    registration.active?.postMessage({prune:sectors})
    button.onclick=()=>{
@@ -969,7 +971,7 @@ function keepOnDevice(){
    })
  }).catch(()=>diagnostic?.event('sw-unavailable'))
 }
-boot().catch(err=>{console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
+boot().catch(err=>{diagnostic?.event('startup-error',err?.name,true);console.error(err);brisaLoading.fail('No se pudo iniciar el juego.')})
 
 // Optional performance check for the current browser and display.
 let meter
