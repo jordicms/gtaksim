@@ -46,6 +46,10 @@ La casilla 0,−2 es la única que supera el 3 %, y solo en Alta. No tiene geome
 
 Los recuentos son del fotograma completo. No miden fluidez ni memoria en un teléfono. Se repiten con `node scripts/parcelas-b5/coste.mjs antes despues`.
 
+## Comprobación
+
+`npm run check` completo sobre el código final: 1075 pruebas, ningún fallo. Las siete de B5 están en `test/parcelas-b5.test.mjs`.
+
 ## Archivos compartidos
 
 | Archivo | Cambio |
