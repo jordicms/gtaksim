@@ -11,7 +11,8 @@ export const scenes=[
  ['carga-centro.webp','Red Burger Company','Carrer dels Dolors']
 ]
 export const artwork=['portada.webp','portada-vertical.webp',...scenes.map(([name])=>name)]
-export async function loading(){
+export async function loading(arrival){
+ const pilot=arrival&&(await build({entryPoints:['src/llegada/trabajador.js'],bundle:true,write:false,target:'es2022',minify:true})).outputFiles[0].text
  await mkdir('web',{recursive:true})
  const data=async name=>'data:image/webp;base64,'+(await readFile('assets/'+name)).toString('base64')
  const images=new Map()
@@ -27,10 +28,13 @@ export async function loading(){
    const path=name=>offline?images.get(name):'./'+name
    const cards=collection?[]:scenes.map(([name,...caption])=>[path(name),...caption])
    const code=await build({entryPoints:['src/loading.js'],bundle:true,write:false,globalName:'brisaLoading',
-     target:'es2022',minify:true,define:{BRISA_SLIDES:JSON.stringify(cards)}})
+     target:'es2022',minify:true,define:{BRISA_SLIDES:JSON.stringify(cards),
+     BRISA_ARRIVAL:JSON.stringify(collection||!arrival?null:{code:pilot,url:offline?'':'./llegada.gz'})}})
+   // La copia autónoma lleva dentro la ciudad ligera, antes que lo demás.
+   const inline=offline&&!collection&&arrival?'window.arrivalPack="'+arrival.toString('base64')+'";':''
    const markup=layout.replace('/*COVER*/',path('portada.webp'))
      .replace('/*COVER_VERTICAL*/',path('portada-vertical.webp'))
-     .replace('/*INTRO*/',()=>code.outputFiles[0].text)
+     .replace('/*INTRO*/',()=>inline+code.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
    return collection?markup.replace('Preparando Benicàssim…','Abriendo la colección…'):markup
  }
  return {css,online:await screen(false),offline:await screen(true),collection:await screen(true,true)}

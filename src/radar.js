@@ -172,7 +172,8 @@ export function radar(map,s,mobile=false){
     if(s.bridge?.different(s.foot||s,active?s:v))continue
     if(s.underpass&&Math.abs(pass.station(...p))<4.35&&pass.lift(...p)>0)continue
     c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':model?.paint||(active?'#ff7538':'#152532')
-    c.fillRect(-1.1,-2.2,2.2,4.4)
+    if(model?.bike)c.fillRect(-.5,-1.1,1,2.2)
+    else c.fillRect(-1.1,-2.2,2.2,4.4)
     if(flat&&model?.electric){
       c.fillStyle='#213648';c.fillRect(-.82,-.97,1.64,2.55)
       c.fillStyle='#db3042';c.fillRect(-.89,1.81,1.78,.26)

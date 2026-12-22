@@ -1,4 +1,5 @@
 import {fittings,brokenAt} from './contact.js'
+import {rung} from './bici.js'
 
 function local(p,car,a){
  const x=p[0]-car[0],z=p[1]-car[1],c=Math.cos(a),s=Math.sin(a)
@@ -25,18 +26,18 @@ export function react(w,s,dt,safe){
  }
  if(s.t<w.untilSafe)return false
  let nearest
- function approach(p,a,speed,[l,width]=[2.27,.94],traffic){
+ function approach(p,a,speed,[l,width]=[2.27,.94],traffic,warned=0){
    if(Math.abs(speed)<.5||Math.abs(w.p[0]-p[0])>21||Math.abs(w.p[1]-p[1])>21)return
    const [f,d]=local(w.p,p,a),ahead=f*Math.sign(speed)
    const contact=Math.abs(f)<l+.3&&Math.abs(d)<width+.23
-   if(!contact&&(ahead<1.6||ahead>l+.38+.42*Math.abs(speed)||Math.abs(d)>width+.61))return
+   if(!contact&&(ahead<1.6||ahead>l+.38+.42*Math.abs(speed)+warned||Math.abs(d)>width+.61))return
    // En una curva, la tangente puede apuntar a la acera aunque
    // el coche siga su carril. Solo rectificar la anticipación.
    if(!contact&&traffic&&w.mark?.misses?.(traffic,w.p,width+.61))return
    const time=contact?0:Math.max(0,ahead-l-.3)/Math.abs(speed)
    if(!nearest||time<nearest.time)nearest={p,a,speed,d,contact,time}
  }
- if(!s.foot&&!s.bridge?.different(w,s))approach(s.car,s.angle,s.speed,s.vehicle?.size)
+ if(!s.foot&&!s.bridge?.different(w,s))approach(s.car,s.angle,s.speed,s.vehicle?.size,undefined,rung(s)?8:0)
  for(const v of s.traffic){
    if(s.bridge?.different(w,v))continue
    if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
@@ -50,7 +51,7 @@ export function react(w,s,dt,safe){
  if(!safe([w.p[0]+Math.sin(a)*.6,w.p[1]-Math.cos(a)*.6],.23))a=angle+(speed<0?Math.PI:0)
  w.reaction={left:contact?1.55:.88,distance:(contact?2.85:2.28)-Math.abs(d),contact,a:w.a,v:w.v}
  w.a=a;w.flinch=contact?1:.48
- if(contact&&p===s.car){slow(s,.96);s.crash=Math.max(s.crash,.16)}
+ if(contact&&p===s.car){slow(s,s.vehicle?.bike?.4:.96);s.crash=Math.max(s.crash,.16)}
  return true
 }
 
@@ -110,6 +111,20 @@ export function furniture(){
    o.draw?.(o)
    return true
  }
+ // En bici los bancos y las papeleras paran o desvían, no vuelan.
+ function blocks(p,r){
+   const k=key(...p)
+   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+     const cell=grid.get(k+i+10000*j)
+     if(cell)for(const o of cell){
+       if(o.hit||!o.draw)continue
+       const x=p[0]-o.x,z=p[1]-o.z,bench=o.kind==='Banco'
+       const along=Math.abs(x*Math.cos(o.a)-z*Math.sin(o.a)),across=Math.abs(x*Math.sin(o.a)+z*Math.cos(o.a))
+       if(Math.hypot(Math.max(0,along-(bench?.76:0)),across)<r+(bench?.26:.16))return true
+     }
+   }
+   return false
+ }
  function test(car,a,speed,size){
    if(Math.abs(speed)<.8)return 0
    const k=key(...car)
@@ -130,7 +145,7 @@ export function furniture(){
      scraps.push({face,model:s.vehicle?.id,x:s.car[0]+x*c-z*r,z:s.car[1]+x*r+z*c,y,
        dx:forward*r+side*c,dz:-forward*c+side*r,vy:1.75,age:0,a:-a,spin:side*2.7,roll:0})
    }
-   if(!s.foot&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed,s.vehicle?.size)){
+   if(!s.foot&&!s.vehicle?.bike&&(!s.lab?.pose||s.lab.pose.y-s.lab.height(...s.car)<1)&&test(s.car,s.angle,s.speed,s.vehicle?.size)){
      s.crash=Math.max(s.crash,Math.min(.55,Math.abs(s.speed)*.03))
      slow(s,.93)
    }
@@ -168,5 +183,5 @@ export function furniture(){
    }
    moving.clear();changed.clear();pieces.length=scraps.length=0
  }
- return {register,tick,reset,pieces,scraps}
+ return {register,tick,reset,blocks,pieces,scraps}
 }

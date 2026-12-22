@@ -21,6 +21,7 @@ for(const hash of hashes){
 for(const name of artwork)await copyFile(join('web',name),join(out,name))
 for(const name of ['relieve','cubiertas','huerta'])await copyFile('web/'+name+'.webp',join(out,name+'.webp'))
 await copyFile('web/rapier.gz',join(out,'rapier.gz'))
+await copyFile('web/llegada.gz',join(out,'llegada.gz'))
 await copyFile('web/detalle.ktx2',join(out,'detalle.ktx2'))
 for(const name of app)await copyFile(join('web',name),join(out,name))
 await writeFile(join(out,'.nojekyll'),'')

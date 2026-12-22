@@ -49,6 +49,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const aircraft=map.airfield?aircraftView(scene,upper):null
  const impacts=effects(scene,(x,z)=>playerHeight()(x,z)),tracks=skidMarks(scene)
  const fleet=playerCars(gt,models)
+ fleet.cycle.surface=footSurface
  scene.add(fleet.root,fleet.parked)
  const shadow=contactShadow(fleet.root),showRamp=trialRamp(scene)
  const nightLights=lightsAtNight(scene,world.lights)
@@ -161,13 +162,14 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const {dome,clubs}=world
    if(world.mountains)world.mountains.material.color.setScalar(.68+light*.32)
    updateSky(atmosphere,h,light,s.t)
-   const spread=flightLight(sun,flying,ground)
+   const arrival=api.arrival
+   const spread=flightLight(sun,flying||arrival?.plane,ground)
    const shift=spread*131,shadowHeading=flying?.a||0
    sunlight(atmosphere,sun,fill,p[0]+Math.sin(shadowHeading)*shift,
      flying?T.MathUtils.lerp(flying.h,ground+19,spread):ground,p[1]-Math.cos(shadowHeading)*shift)
    aircraft?.update(s,dt,mode)
    const mountains=T.MathUtils.smoothstep(ground,38,132)
-   const air=flying?T.MathUtils.smoothstep(flying.h,1,44):0
+   const air=flying?T.MathUtils.smoothstep(flying.h,1,44):arrival?.air||0
    world.horizon(flying,range>300)
    world.farView(flying,(graphics?.air??(range>300?airborne.high:airborne.eco)).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
    const coastHaze=map.airfield?T.MathUtils.smoothstep(p[1],5200,5950):0
@@ -175,10 +177,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
    const car=fleet.select(s,carHeight)
-   head.intensity=s.foot?0:(1-light)*96*((s.detached&1?0:1)+(s.detached&16?0:1))
+   const cycling=!!s.vehicle.bike&&!s.foot
+   fleet.cycle.shadows=range>300
+   head.intensity=s.foot?0:(1-light)*(cycling?38:96)*((s.detached&1?0:1)+(s.detached&16?0:1))
    const first=mode===3&&!!s.foot&&!s.photos?.lens
    const inside=mode===3&&!s.foot
-   car.update(dt,s,light,inside)
+   car.update(dt,s,light,inside&&!arrival?.outside)
    car.fragments(scene,s,carHeight)
    world.windows.value=1-light
    world.signals(s.t,light)
@@ -193,7 +197,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    })
    const pose=s.lab?.pose
    car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)
-   shadow.visible=!pose||(pose.up>.96&&pose.y-ground<.18)
+   shadow.visible=!s.vehicle.bike&&(!pose||(pose.up>.96&&pose.y-ground<.18))
    showRamp(s.lab?.engine&&s.lab.ramp)
    actors(s,dt,range>300,first||!!flying);impacts(s,inside)
    parcel.visible=s.job===0&&s.step===1
@@ -229,7 +233,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    heading+=diff(a,heading)*Math.min(1,dt*6.8)
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
-   const fov=flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?76:59-17*inspect
+   const fov=flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?cycling?camera.aspect<1?86:70:76:59-17*inspect
    if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
@@ -243,7 +247,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const angle=heading+orbit,[x,z]=move(p,angle,5)
      camera.position.set(p[0],ground+1.66,p[1])
      camera.lookAt(x,ground+2.21+lift,z)
-   }else if(inside)car.cockpit(camera,orbit,lift)
+   }else if(inside)car.cockpit(camera,orbit,lift,s,dt)
    else{
      const ramp=s.lab?.ramp
      const jump=pose?Math.max(0,pose.y-ground):0
@@ -252,10 +256,10 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      // Pull back farther to take in the next few rows of houses. The
      // existing obstruction test still keeps walls behind the camera.
      const raised=mode===1&&s.foot&&!s.tour&&!s.lab?T.MathUtils.smoothstep(lift,1.35,6):0
-     let back=mode===1?14+raised*4:mode===2?3.4:s.foot?4.7:7.45+Math.min(.86,Math.abs(s.speed)*.024)
-     let y=(mode===1?10+raised*15:mode===2?2.3:s.foot?2.3:2.74+s.vehicle.roof-1.35)+lift
+     let back=mode===1?14+raised*4:mode===2?cycling?2.7:3.4:s.foot?4.7:cycling?4.5+Math.min(.7,Math.abs(s.speed)*.06):7.45+Math.min(.86,Math.abs(s.speed)*.024)
+     let y=(mode===1?10+raised*15:mode===2?2.3:s.foot||cycling?2.3:2.74+s.vehicle.roof-1.35)+lift
      if(ramp&&mode===0){back+=2.6;y+=.9}
-     back=T.MathUtils.lerp(back,5.25,inspect)
+     back=T.MathUtils.lerp(back,cycling?3:5.25,inspect)
      y-=.97*inspect
      if(camera.aspect<1)back*=Math.max(1.24,inspect*1.25/camera.aspect)
      // Stay inside the esplanade while turning towards the tower.
@@ -271,6 +275,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33
      camera.lookAt(tx,ground+jump*.85+grade*ahead+(mode===2?1.1:mode===1?raised*2.4:eyeLevel),tz)
    }
+   arrival?.place(camera,dt)
    graphics?.camera?.(camera)
    const {x,z}=camera.position
    dome.position.copy(camera.position)
@@ -289,7 +294,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    reflectionsAt(graphics?.reflections??range>300,light,s.t,s.foot?walker.set(p[0],ground,p[1]):null)
    tracks(s.lab)
    drawColliders(s.lab)
-   const rear=mirrors(s,car,inside,range>300)
+   const rear=mirrors(s,car,inside&&!cycling,range>300)
    graphics?.present?.()
    // Stagger the extra rear pass and the 2048² sun map. Reuse a single
    // recent shadow for one frame only, never on a camera cut or fast jump.
@@ -307,7 +312,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- return {draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
+ const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
@@ -318,6 +323,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    },
    preview(...args){if(renderer.getContext().isContextLost())return;preview??=showroom(renderer,fleet.cars);preview(...args)}
  }
+ return api
 }
 
 // A removable, one-sided wedge. Its local dimensions match the convex hull.

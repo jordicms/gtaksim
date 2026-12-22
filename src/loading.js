@@ -1,4 +1,5 @@
 // Runs before the world data arrives. Only a genuinely slow start requests a photo.
+import {overture} from './llegada/portada.js'
 const byId=id=>document.getElementById(id)
 const root=byId('load'),poster=byId('brisaCover'),status=root.querySelector('[role=status]')
 const gallery=byId('loadCard'),photo=byId('loadPhoto'),hold=byId('holdSlides')
@@ -68,21 +69,32 @@ function stop(){
  motion.removeEventListener('change',changed)
  slides=[]
 }
+// La visita normal se ve desde el aire en cuanto llegan sus datos ligeros.
+// Si algo falla, la portada y las fotografías siguen como estaban.
+const aloft=BRISA_ARRIVAL&&overture(root,BRISA_ARRIVAL,stop)
+export const begun=()=>aloft?.begun()
+export const flight=()=>aloft?.takeOver()||null
 export function step(message){
- if(!closed)status.textContent=message
+ if(!closed||aloft?.flying)status.textContent=message
+ aloft?.stage()
 }
 export function done(){
  stop()
+ document.getElementById('gameUI').inert=false
+ if(aloft?.flying)return aloft.onEnd(clear)
+ aloft?.end()
+ clear()
+}
+function clear(){
  root.hidden=true
  poster.removeAttribute('src')
  frame.querySelector('source').removeAttribute('srcset')
  photo.replaceChildren()
  root.replaceChildren()
- document.getElementById('gameUI').inert=false
 }
 export function fail(message){
- if(closed)return
- stop()
+ if(closed&&!aloft?.flying)return
+ stop();aloft?.end()
  status.textContent=message
  root.classList.remove('showing')
  root.classList.add('failed')

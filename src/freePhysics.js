@@ -2,7 +2,7 @@
 // uses its fixed clock. Missions, walking and Mohino keep their own clocks.
 export function freePhysics(s,height,notice){
  let factory,engine,version=0,remainder=0,pending=false
- const driving=()=>s.job<0&&!s.foot&&!s.room&&!s.lab&&!s.race
+ const driving=()=>s.job<0&&!s.vehicle.bike&&!s.foot&&!s.room&&!s.lab&&!s.race
  function clear(){
    const current=engine
    engine=null;remainder=0

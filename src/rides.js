@@ -5,7 +5,7 @@ import {parkedAt} from './contact.js'
 // Keep the selected garage model independent of vehicles picked up on the street.
 // The active vehicle is always absent from both dynamic collision lists.
 const wear=['damage','worst','dentX','dentZ','panels','dentVersion','detached']
-const seedFor={gt:1,cala:.25,serra:.6,pinar:.91}
+const seedFor={gt:1,cala:.25,serra:.6,pinar:.91,bici:0}
 export function rides(s,clear){
  function choices(){
    if(!s.foot||s.underpass||s.room||s.tour||s.race||s.dialog||s.lab||s.flight||s.photos.active())return []
@@ -47,7 +47,7 @@ export function rides(s,clear){
    const model=streetModel(v),paint=streetColor(v)
    const left={p:s.car.slice(),a:s.foot?s.parkAngle:s.angle,parked:true,left:true,v:0,model:s.vehicle,
      own:!s.borrowed,seed:s.borrowed?.seed??seedFor[s.vehicle.id],
-     paint:s.borrowed?.paint??paints[s.garage.colors[s.vehicle.id]][1]}
+     paint:s.borrowed?.paint??s.vehicle.paint??paints[s.garage.colors[s.vehicle.id]][1]}
    if(s.bridge?.high(s))left.onBridge=true
    for(const field of wear){
      left[field]=s[field]

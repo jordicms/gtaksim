@@ -30,6 +30,8 @@
  <div id="location"><strong id="street"></strong><small id="district"></small></div>
  <div id="speed"><button id="carKey" title="Garaje · L" aria-label="Abrir garaje"></button><div><em id="km"></em> <span id="unit">KM/H</span></div><div id="gauge"></div><small id="gear"></small><button id="damage" title="Reparar y recolocar el coche"></button></div>
  <div id="help"><kbd>W A S D</kbd> Conducir <kbd>E</kbd> Bajar <kbd>C</kbd> Cámara <kbd>V</kbd> Interior <kbd>J</kbd> Viajes <kbd>L</kbd> Garaje <kbd>M</kbd> Mapa <kbd>Esc</kbd> Menú</div>
+ <div id="bikeTip" role="status" hidden></div>
+ <div id="thumb" aria-hidden="true" hidden><i></i></div>
  <section id="touch" aria-label="Mandos táctiles">
    <div id="moveStick" class="stick" role="group" aria-label="Movimiento y dirección. Desliza desde el centro.">
      <i class="knob"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></i>
@@ -38,6 +40,7 @@
    <div id="actions">
      <button id="tourRun" hidden>Correr</button><button data-key="run" id="hand" hidden>Mano</button>
      <button data-key="brake" id="pedal" hidden>Freno</button>
+     <button id="bell" hidden aria-label="Tocar el timbre"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0ZM2.5 17h19M12 9V6.5M9.5 6h5M10 20h4"/></svg><span>Timbre</span></button>
      <button id="exit">A pie</button>
      <button id="cam" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h3l2-2h4l2 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Vista</span></button>
    </div>
@@ -142,6 +145,7 @@
    <article id="garage" hidden>
     <div class="garageBar"><h2>Garaje</h2><span id="garageCurrent"></span></div>
     <button id="recoverCar" class="action" hidden></button>
+    <button id="takeBike" class="action" hidden></button>
     <div id="models" role="group" aria-label="Modelo"></div>
     <figure id="studio"><canvas id="preview" width="800" height="400" tabindex="0" aria-label="Modelo en 3D. Arrastra o usa las flechas para girar"></canvas><figcaption>↔ Girar</figcaption></figure>
     <div class="garageBar"><h3 id="modelName"></h3><span id="colorName"></span></div>
@@ -168,10 +172,12 @@
       </div>
       <p id="clarityDetail"></p>
     </div>
+    <div class="row"><button id="tilt" aria-pressed="false" hidden>Inclinar el teléfono para girar la bici</button></div>
     <div class="row"><button id="cacheSectors" hidden>Guardar todos los sectores sin conexión</button></div>
     <div class="row"><button id="showMobileLog"></button></div>
     <h2>Controles</h2>
     <p id="gestures">Usa la palanca izquierda para moverte. A pie, llévala al borde para correr. Con la derecha miras alrededor. En Vista alta a pie, baja la palanca derecha para ver los tejados.</p>
+    <p>En bici, mantén un dedo en la escena para pedalear. Deslízalo a los lados para girar, hacia abajo para frenar y hacia arriba para ponerte de pie. Con el segundo miras alrededor. También puedes usar un mando.</p>
     <p>Toca un coche parado, una puerta interactiva o una persona cercana. Con dos toques seguidos en la escena haces la acción disponible o bajas del coche parado. La P turquesa señala tu coche cuando conduces otro.</p>
     <div id="controls"></div>
     <div class="row"><button id="edition"></button><small>Reinicia la partida</small></div>
