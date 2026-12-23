@@ -385,7 +385,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const glow=streetGlow(lights),roadSurface=tarmac(glow)
   asphalt.flush(scene,null,roadSurface)
   if(corridor)mountainPass(scene,buildings,height,roadSurface)
-  paint.flush(scene,grain('#e5e1d7',58),m=>planar(m,3))
+  paint.flush(scene,grain('#e5e1d7',58),m=>{m.name='Marcas viales';planar(m,3)})
   const tile=slabs(),pave=streetFinish(tile,'pavers',3.3,glow)
   elevated.flush(scene,tile,m=>{
     const {uv,color}=m.geometry.attributes

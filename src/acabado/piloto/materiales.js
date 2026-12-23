@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {random} from '../../geo.js'
 import {extend,inject} from '../../graphics/materials/shader.js'
-import {zona,zonaGLSL} from './zona.js'
+import {zona,zonaGLSL,vivero} from './zona.js'
+import {firmes,uniformesSuelo} from '../suelo/firmes.js'
 
 // Ruido repetible de cuatro escalas, generado al arrancar. Sin fotografías.
 // R, manchas grandes · G, medianas · B, grano fino · A, chorreo vertical.
@@ -89,60 +90,11 @@ export function materiales(altura){
    `)
    return shader
  }
- function calzada(material){
-   extend(material,'acabado-calzada',shader=>{
-     sumar(shader)
-     shader.vertexShader='varying vec2 pisada;\n'+inject(shader.vertexShader,'#include <begin_vertex>','pisada=position.xz;')
-     shader.fragmentShader='varying vec2 pisada;\n'+inject(shader.fragmentShader,'#include <color_fragment>',`
-       float pc=pesoAcabado(pisada);
-       float mate=0.;
-       if(pc>.001){
-         vec4 g=texture2D(acabadoRuido,pisada*.0173),m=texture2D(acabadoRuido,pisada*.113+.4),f=texture2D(acabadoRuido,pisada*.83);
-         vec3 c=templar(diffuseColor.rgb,.55);
-         c*=.9;
-         c*=1.+(g.r-.5)*.62+(m.g-.5)*.3+(f.b-.5)*.24;
-         // Parches: rectángulos de otra tirada, con la junta sellada.
-         vec2 celda=floor(pisada/vec2(11.,17.)),d=fract(pisada/vec2(11.,17.))-.5;
-         vec4 azar=fract(sin(vec4(dot(celda,vec2(127.1,311.7)),dot(celda,vec2(269.5,183.3)),dot(celda,vec2(419.2,371.9)),dot(celda,vec2(83.7,57.3))))*43758.5453);
-         vec2 caja=abs((d-(azar.xy-.5)*.45)*vec2(11.,17.))-vec2(.45+azar.z*1.1,.7+azar.w*2.6);
-         float borde=max(caja.x,caja.y)+(m.b-.5)*.08,hay=step(.58,azar.w);
-         c=mix(c,c*(.74+.2*azar.x)+(f.b-.5)*.03,hay*(1.-smoothstep(-.02,.02,borde)));
-         c*=1.-.42*hay*(1.-smoothstep(.025,.06,abs(borde)));
-         // Grietas finas: la línea de nivel de un ruido ancho.
-         float n1=texture2D(acabadoRuido,pisada*.061+.17).g-.5+(m.g-.5)*.16;
-         float grieta=1.-smoothstep(.0,.005+fwidth(n1),abs(n1));
-         c*=1.-.3*grieta*smoothstep(.62,.72,g.g)*smoothstep(.4,.6,f.g);
-         // Goteo de los coches.
-         float gota=smoothstep(.66,.79,m.r);
-         c*=1.-.34*gota;mate=gota;
-         diffuseColor.rgb=mix(diffuseColor.rgb,c,pc);
-       }
-     `)
-     shader.fragmentShader=inject(shader.fragmentShader,'#include <roughnessmap_fragment>','roughnessFactor=mix(roughnessFactor,clamp(roughnessFactor+.07-.3*mate,.42,1.),pc);')
-   })
- }
- function acera(material){
-   extend(material,'acabado-acera',shader=>{
-     sumar(shader)
-     shader.vertexShader='varying vec2 pisada;\n'+inject(shader.vertexShader,'#include <begin_vertex>','pisada=position.xz;')
-     shader.fragmentShader='varying vec2 pisada;\n'+inject(shader.fragmentShader,'#include <color_fragment>',`
-       float pc=pesoAcabado(pisada);
-       if(pc>.001){
-         vec4 g=texture2D(acabadoRuido,pisada*.021),m=texture2D(acabadoRuido,pisada*.16+.2),f=texture2D(acabadoRuido,pisada*1.3);
-         // Una losa de 41 cm, la misma cuadrícula que ya dibuja la textura.
-         vec2 losa=floor(pisada/.4125);
-         float azar=fract(sin(dot(losa,vec2(12.9898,78.233)))*43758.5453);
-         vec3 c=templar(diffuseColor.rgb,.74)*vec3(.95,.945,.93);
-         c*=.93+.15*azar+(g.r-.5)*.38+(m.g-.5)*.26+(f.b-.5)*.13;
-         c*=1.-.3*smoothstep(.62,.78,m.r);
-         vec2 u=fract(pisada/.4125),j=min(u,1.-u);
-         c*=1.-.24*(1.-smoothstep(.0,.045,min(j.x,j.y)))*(1.-smoothstep(.02,.2,fwidth(pisada.x)));
-         float chicle=smoothstep(.83,.87,texture2D(acabadoRuido,pisada*2.3).b);
-         c*=1.-.32*chicle;
-         diffuseColor.rgb=mix(diffuseColor.rgb,c,pc);
-       }
-     `)
-   })
+ // Calzada, acera, marcas y tierra, en src/acabado/suelo/.
+ let calzada,acera,marcas
+ function suelo(small){
+   Object.assign(uniforms,uniformesSuelo(small))
+   const f=firmes(sumar,small);({calzada,acera,marcas}=f);vivero.tierra=f.tierra
  }
  // Bancos, marcos y piezas sueltas de un solo color: apagar el tinte puro.
  function pieza(material){
@@ -180,9 +132,10 @@ export function materiales(altura){
        if(!clave)continue
        if(/^road/.test(clave))calzada(m)
        else if(/^pavers/.test(clave))acera(m)
+       else if(o.name==='Marcas viales')marcas(m)
        else if(m.isMeshLambertMaterial&&!m.map&&!m.transparent&&/^onBeforeCompile\(\)\s*\{\s*\}/.test(clave))pieza(m)
      }
    })
  }
- return {uniforms,pared,repasar}
+ return {uniforms,pared,suelo,repasar}
 }

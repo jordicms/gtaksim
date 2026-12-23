@@ -7,8 +7,9 @@ export function peso(x,z,{x0,x1,z0,z1,margen}=zona){
 }
 // Árboles de calle del tramo. centre.js los aparta aquí para poder alternarlos;
 // sin la prueba, `huerto` vale null y se montan con el resto como siempre.
+// `tierra` añade su sombreado al terreno por sectores.
 // `levantar` recibe los edificios de cada sector con sus medidas ya resueltas.
-export const vivero={huerto:null,levantar:null}
+export const vivero={huerto:null,levantar:null,tierra:null}
 export const zonaGLSL=`
  uniform float acabado;
  uniform vec4 acabadoZona;
