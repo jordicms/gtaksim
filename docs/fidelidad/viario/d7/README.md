@@ -18,7 +18,7 @@ D7 es la zona rural a poniente de la N-340, entre [D1](../d1/README.md) y [D2](.
 
 ## Tráfico
 
-En el encuentro de Frares con el Tossalet, (−1357, 843), los coches se quedaban de frente sin salida. Ahora el codo se pasa por turno y cada turno deja pasar a varios seguidos. La curva de Frares en (−1217, 839) tampoco admite dos coches a la vez y se pasa igual. En diez tandas, la espera máxima baja de 177 s a 16 s. Las semillas que no se bloqueaban pasan de menos de 1 s a entre 5 y 13 s, porque ahora se respeta el turno.
+En el encuentro de Frares con el Tossalet, (−1357, 843), los coches se quedaban de frente sin salida. Ahora el codo se pasa por turno y cada turno deja pasar a varios seguidos. La curva de Frares en (−1217, 839) tampoco admite dos coches a la vez y se pasa igual. En diez tandas, la espera máxima baja de 177 s a 16 s. Las semillas que no se bloqueaban pasan de menos de 1 s a entre 5 y 16 s, porque ahora se respeta el turno.
 
 ## Pendiente
 

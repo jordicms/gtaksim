@@ -86,7 +86,7 @@ Vistas: [frares-mar](comparar.html#frares-mar), [cruce](comparar.html#cruce), [e
 
 ## Tráfico
 
-Dos atascos no se deshacían solos y ya no se forman. Medidos con las mismas seis semillas, tres minutos cada una:
+Dos atascos no se deshacían solos y ya no se forman. Medidos con las mismas diez semillas, tres minutos cada una:
 
 | Sitio | Causa | Espera máxima antes | Ahora |
 |---|---|---:|---:|
