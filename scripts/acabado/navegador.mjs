@@ -1,0 +1,40 @@
+// Arranca el juego con ?acabado en un navegador sin ventana y lo deja listo.
+// La página lleva un gancho de cámara que no está en el juego.
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {existsSync,readdirSync} from 'node:fs'
+import {homedir,tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {build} from 'esbuild'
+import {chromium} from 'playwright-core'
+
+process.chdir(fileURLToPath(new URL('../..',import.meta.url)))
+export const salida=process.env.BRISA_CAPTURAS||join(tmpdir(),'brisa-acabado')
+const raiz=join(homedir(),'Library/Caches/ms-playwright')
+const exe=process.env.BRISA_CHROME||(existsSync(raiz)?readdirSync(raiz):[]).filter(n=>n.startsWith('chromium_headless_shell-')).sort().reverse()
+ .map(n=>join(raiz,n,'chrome-headless-shell-mac-arm64/chrome-headless-shell')).find(existsSync)
+const base={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline',logLevel:'error'}
+const guion=async o=>(await build({...base,...o})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:(await readFile(a.path,'utf8'))
+ .replace('luz(rhythm,s){','luz(rhythm,s){window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
+export async function abrir({movil=false,libre=false,ancho=1200,alto=750}={}){
+ const html=await readFile('Brisa.html','utf8'),actual=await guion({entryPoints:['src/main.js']})
+ if(!html.includes(actual))throw Error('Pasa antes npm run build: Brisa.html no corresponde al código')
+ const fuente=await readFile('src/main.js','utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})"
+ const nuevo=await guion({plugins:[gancho],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
+ await mkdir(salida,{recursive:true})
+ const file=join(salida,'pagina-'+process.pid+'.html')
+ await writeFile(file,html.replace(actual,()=>nuevo))
+ const b=await chromium.launch({executablePath:exe,headless:true,args:['--enable-gpu','--use-angle=metal',...(libre?['--disable-gpu-vsync','--disable-frame-rate-limit']:[])]})
+ const ctx=await b.newContext(movil?{viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true}:{viewport:{width:ancho,height:alto}})
+ const p=await ctx.newPage(),avisos=new Set()
+ let listo=false
+ p.on('pageerror',e=>{avisos.add(e.message);if(!listo){console.error('ERROR',e.message);process.exit(1)}})
+ p.on('console',m=>/error|warn/.test(m.type())&&!/willReadFrequently/.test(m.text())&&avisos.add(m.text().slice(0,1500)))
+ await p.goto('file://'+file+'?acabado',{waitUntil:'commit'})
+ await p.waitForFunction(()=>window.ensayo?.ready&&document.querySelector('#load')?.hidden,null,{timeout:150000,polling:200})
+ listo=true
+ await p.addStyleTag({content:'#hud,#acabadoKey{visibility:hidden!important}'})
+ await p.waitForTimeout(3500)
+ return {p,avisos:()=>[...avisos],cerrar:()=>b.close()}
+}

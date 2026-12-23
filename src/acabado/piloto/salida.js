@@ -6,6 +6,9 @@ import {materiales} from './materiales.js'
 import {arboles} from './arbol.js'
 import {tramo} from '../fachada/tramo.js'
 import {pantallaLimpia} from './pantalla.js'
+import {montar as locales} from '../locales/indice.js'
+import {montar as suelo} from '../suelo/indice.js'
+import {montar as gente} from '../gente/indice.js'
 
 // Prueba de acabado en la salida. Solo existe con ?acabado en la dirección:
 // sin él, el juego no carga nada de esto ni cambia un solo material.
@@ -19,7 +22,7 @@ export function piloto(map,maps){
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
  const grupos=[]
  vivero.levantar=g=>casas?casas.levantar(g):grupos.push(g)
- let casas,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
+ let casas,partes=[],on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[]
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
  // de unos metros, 20 bastan: pagan de sobra los árboles y la sombra nueva.
@@ -38,6 +41,7 @@ export function piloto(map,maps){
    renderer.toneMapping=on?T.CustomToneMapping:T.NeutralToneMapping
    sun.shadow.radius=on?2.1:1.4
    sun.shadow.needsUpdate=true
+   for(const p of partes)p.activar(on)
    pantalla.activar(on)
  }
  return {
@@ -49,9 +53,10 @@ export function piloto(map,maps){
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
+     partes=[locales,suelo,gente].map(f=>f({...ctx,map,maps,mat,s,small}))
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,partes:Object.fromEntries(['locales','suelo','gente'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
@@ -60,6 +65,7 @@ export function piloto(map,maps){
      copas.actualizar(s.t,camera)
      sombras.actualizar(camera,!!q,s.speed>1)
      casas.actualizar(camera,!!q,rhythm)
+     for(const p of partes)p.actualizar(rhythm,!!q)
      if(!q){renderer.toneMappingExposure=1.065;return}
      const dia=rhythm.light
      // El borde más suave lee más lejos en el mapa: con sol rasante, sin este

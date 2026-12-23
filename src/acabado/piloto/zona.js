@@ -1,6 +1,5 @@
-// Tramo de prueba del acabado: la salida en bici y Carrer Sant Tomàs, por
-// delante. Son las casillas -6,-1 y -6,-2, con un margen para entrar poco a poco.
-export const zona={x0:-1085,x1:-895,z0:-375,z1:5,margen:24}
+// Zona del acabado: Carrer Sant Tomàs entero, con un margen para entrar poco a poco.
+export const zona={x0:-1085,x1:-865,z0:-535,z1:22,margen:24}
 export function peso(x,z,{x0,x1,z0,z1,margen}=zona){
  const d=Math.max(x0-x,x-x1,z0-z,z-z1)
  const t=Math.min(1,Math.max(0,1-d/margen))
