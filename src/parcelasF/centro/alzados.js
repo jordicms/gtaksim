@@ -1,5 +1,6 @@
 import './f1.js'
 import './f2.js'
+import './f3.js'
 import {filas} from './taller.js'
 export {pilares as pilaresFCentro} from './taller.js'
 

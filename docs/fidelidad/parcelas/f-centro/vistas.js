@@ -15,5 +15,13 @@ const vistas=[
 {"id":"f2-pobla","cell":"Grupo 2","title":"La Pobla Tornesa, las casas naranjas","solo":false},
 {"id":"f2-mohino","cell":"Grupo 2","title":"Avinguda de Mohino","solo":false},
 {"id":"f2-apostol","cell":"Grupo 2","title":"Apòstol Santiago, hacia el mar","solo":false},
-{"id":"f2-ramon","cell":"Grupo 2","title":"Ramón y Cajal","solo":false}
+{"id":"f2-ramon","cell":"Grupo 2","title":"Ramón y Cajal","solo":false},
+{"id":"f3-traiguera","cell":"Grupo 3","title":"Traiguera, hacia dentro","solo":false},
+{"id":"f3-alcora","cell":"Grupo 3","title":"L'Alcora","solo":false},
+{"id":"f3-florida","cell":"Grupo 3","title":"Florida","solo":false},
+{"id":"f3-vilanova","cell":"Grupo 3","title":"La Vilanova d'Alcolea","solo":false},
+{"id":"f3-pobla","cell":"Grupo 3","title":"La Pobla Tornesa, las casas ibicencas","solo":false},
+{"id":"f3-viver","cell":"Grupo 3","title":"Viver","solo":false},
+{"id":"f3-polpis","cell":"Grupo 3","title":"Castell de Polpís","solo":false},
+{"id":"f3-rotonda","cell":"Grupo 3","title":"Rotonda de Mohíno","solo":false}
 ]

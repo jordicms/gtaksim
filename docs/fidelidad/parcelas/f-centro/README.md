@@ -8,12 +8,12 @@
 |---|---|---|
 | 1. Ribalta, Apòstol, Delicias y Xert | 0,15 · 0,16 · 1,16 · 0,17 · 1,17 · −1,15 | [Hecho](g1.md) |
 | 2. Benlliure, Fleming, El Palmeral y Mohíno | −1,16 · −1,17 · −2,15 · −2,16 · −2,17 | [Hecho](g2.md) |
-| 3 | −3 y −4, Z de 15 a 17 | Sin empezar |
+| 3. Florida, l'Alcora, Traiguera y la Vilanova | −3 y −4, Z de 15 a 17 | [Hecho](g3.md) |
 | 4 | −5,15 · −5,16 · −6,15 · −6,16 · −7,16 | Sin empezar |
 
 ## Cómo se ha hecho
 
-- **Fachadas.** `src/parcelasF/centro/` usa el lenguaje del casco. `f1.js` y `f2.js` describen cada finca con las recetas de `taller.js`, `bloque`, `villa` e `hilera`, que reparten solas cuerpo, terrazas, casetón, porches y cocheras. `plano.js` sale de `node scripts/parcelas-c/plano.mjs scripts/parcelas-f-centro/zona.mjs`.
+- **Fachadas.** `src/parcelasF/centro/` usa el lenguaje del casco. `f1.js`, `f2.js` y `f3.js` describen cada finca con las recetas de `taller.js`, `bloque`, `villa` e `hilera`, que reparten solas cuerpo, terrazas, casetón, porches y cocheras. `plano.js` sale de `node scripts/parcelas-c/plano.mjs scripts/parcelas-f-centro/zona.mjs`.
 - **Cierres.** `vallas.js` dice cómo es el de cada finca. `node scripts/parcelas-f-centro/lindes.mjs` mide por dónde pasa y coloca las puertas.
 - **Imágenes.** Antes es `e8bb2692`. [camaras.json](camaras.json) guarda cada cámara, con la altura contada desde el suelo. `node scripts/parcelas-f-centro/camaras.mjs <salida>` las repite.
 - **Fuentes.** Catastro (planos, alturas y foto de fachada), ortofoto PNOA y OpenStreetMap. Las fotos solo se han mirado: no hay ninguna en el repositorio.

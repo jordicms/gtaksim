@@ -127,6 +127,12 @@ for(const cp of estado?[]:fincas){
    if(!run)runs.push(run=[ring[i]])
    run.push(ring[(i+1)%n])
  }
+ // Una manzana de un solo dueño no tiene vecinos: su contorno cerrado se parte
+ // por el vértice más lejano para que quede en dos tramos.
+ if(start<0){
+   const [r]=runs.splice(0),m=r.reduce((m,p,i)=>dist(p,r[0])>dist(r[m],r[0])?i:m,0)
+   runs.push(r.slice(0,m+1),r.slice(m))
+ }
  const strips=(runs,retira)=>{
   const lines=[]
  for(const run of runs){
