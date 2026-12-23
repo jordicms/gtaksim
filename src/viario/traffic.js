@@ -1,3 +1,4 @@
+import {maniobra} from './maniobras.js'
 import {clamp,dist,move,segment,yaw} from '../geo.js'
 import {centre as turningCentre} from '../corte.js'
 import {inA,lotPoint} from './sections.js'
@@ -193,6 +194,7 @@ export function runningLane(e,from,seed=1){
 // Keep the guide's start, final pin and every unrelated road untouched.
 export function laneGuide(runs,path,channels=[]){
  if(path.length<3)return path
+ path=maniobra(path)
  const wide=[...runs.values()].filter(r=>r.w>=4&&r.kind!=='alameda')
  const exit=runs.get(1075174455)
  const result=[path[0]]

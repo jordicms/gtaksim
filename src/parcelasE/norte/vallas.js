@@ -67,7 +67,7 @@ pon(4818,'F','.',{muro:[1.113,.213,piedra,'mamposteria'],reja:[.687,'lamasBlanca
 // MATILDE SALVADOR, XARQ AL-ANDALUS Y JORDI DE SANT JORDI
 // La mitad de poniente, crema con lamas blancas; el resto, ocre con seto y machones
 const lamas={muro:[.987,.213,crema],reja:[.813,'lamasBlancas',cal,2.013],pilar:[.387,1.887,crema,tapa,undefined,4.4],hoja:[cal,'lamasBlancas',1.787]}
-pon(4812,'F','Matilde',{muro:[.987,.213,'#d3a878'],pilar:[.387,1.587,'#d3a878',undefined,undefined,4],seto:seto(1.987,.613,'#7f9a5e'),hoja:[cal,'lamasBlancas',1.687]},'p@0/.5 p@1/.1 C@1/.2 p@1/.42 C@1/.52 p@1/.74 C@1/.84 p@2/.3 C@2/.65 p@3/.3 C@3/.65 p@4/.12 p@4/.45 p@4/.78 C@4/.88 p@5/.3 C@5/.65',{calla:'Ferrocarril',frentes:{3:lamas,4:lamas}})
+pon(4812,'F','Matilde',{muro:[.987,.213,'#d3a878'],pilar:[.387,1.587,'#d3a878',undefined,undefined,4],seto:seto(1.987,.613,'#7f9a5e'),hoja:[cal,'lamasBlancas',1.687]},'p@0/.5 p@1/.1 C@1/.2 p@1/.42 C@1/.52 p@1/.74 C@1/.84 p@2/.3 C@2/.65 p@3/.3 C@3/.65 C@4/.247 p@4/.45 p@4/.78 C@4/.88 p@5/.3 C@5/.65',{calla:'Ferrocarril',frentes:{3:lamas,4:lamas}})
 pon(4813,'E','Matilde|Xarq',{muro:[1.013,.213,'#dcb984','mamposteria'],reja:[.787,'liston',antracita,2.013],jamba:[.387,1.913,cal],hoja:[antracita,'liston',1.813]},'p@1/.3 p@2/.15 p@2/.4 p@2/.65 p@2/.9 p@7/.5',{calla:'Ferrocarril'})
 pon(4836,'F','Xarq|Jordi|Matilde',{muro:[1.013,.213,cal],reja:[.787,'liston',antracita,2.013],jamba:[.387,1.913,cal],hoja:[antracita,'liston',1.813]},'p@0/.35 C@0/.7 p@1/.25 C@1/.6 p@2/.3 C@2/.65 p@6/.15 C@6/.3 p@6/.6 C@6/.75 p@11/.2 C@11/.35 p@11/.65 C@11/.8 p@12/.3 C@12/.6')
 pon(4845,'E','Xarq',{muro:[.713,.213,cal],seto:seto(1.913),jamba:jamba(cal,1.913),hoja:[antracita,'liston',1.813]})

@@ -58,7 +58,10 @@ export function railPlan(map,obstacles,parked){
    [offset(villaEdge,4.32,0),4.88,'low'],
    [offset(villaEdge,15.46,0),17.4,'hedge'],
    [[-705.99,1284.45,Math.atan2(-2.17,4.21)],4.743,'hedge'],
-   [[-696.08,1286.54,Math.atan2(-2.4,15.6)],15.78,'hedge'],
+   // Entrada de coches de la CP 4812, en X −700…−696,5 (PNOA 2024-07): muro bajo
+   // hasta el portón y seto desde ahí.
+   [[-702.1,1285.61,Math.atan2(-2.4,15.6)],3.4,'low'],
+   [[-692.4,1287.11,Math.atan2(-2.4,15.6)],8.32,'hedge'],
    [[-711.86,1322.73,-1.581],2.22,'link'],
    [offset(verge,4.441,0),8.882,'fence'],
    [offset(bend,12.042,0),24.084,'fence']

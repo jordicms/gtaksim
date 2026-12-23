@@ -35,7 +35,7 @@ export const pinarSites={
  azalea:[-653.4,-833.2,4.096092],
  burger:[-827.635,-680.33,0.0449697],
  euro:[-831.65,-552.95,4.6217291],
- lidl:[-828,-745.25,6.2298379]
+ lidl:[-770.7,-742.23,6.2306]
 }
 export const pinarDoors={
  'super-princi':['princi',20.49,-4.537,12.453],
@@ -64,7 +64,7 @@ export const pinarDoors={
  azalea:['azalea',5.754,2.997,12.631],
  'burger-king':['burger',19.922,-2.296,8.943],
  'merca-euro-av-de-barcelona':['euro',5.49,1.313,9.816],
- lidl:['lidl',20.51,0.921,6.126]
+ lidl:['lidl',8.5,.41,4.17]
 }
 export function approachPinar(id){
  const line=pinarDoors[id]
@@ -334,9 +334,11 @@ export function pinarPlan(map,obstacles,parked,height){
  }
  {
    const {area,element}=focus('lidl')
-   area(0,1.724,21.48,5.711)
-   for(const x of [-8.592,-6.451,-4.326,4.473,6.57,8.763])element('bollard',x,3.737,.142,.144,.827)
-   element('rack',-7.141,1.881,3.171,.953,.874)
+   // Puerta en la esquina acristalada, con el paso de cebra al lado. Las bicis
+   // se dejan al otro lado del vial, como en la foto del Catastro.
+   area(0,2.1,9.2,4.2)
+   for(const x of [-3.88,-2.31,2.94,4.13])element('bollard',x,4.41,.142,.144,.827)
+   element('rack',-10.3,12.71,3.171,.953,.874)
  }
  {
    const {area,element}=focus('euro')

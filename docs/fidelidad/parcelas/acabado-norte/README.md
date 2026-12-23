@@ -36,7 +36,7 @@ Repaso de los encuentros entre zonas con Z menor de 720: A, B1 a B5, casco, Vil�
 
 ## Pendiente
 
-- Lidl: la puerta de la tienda sale en la esquina suroeste; en la foto está en la sureste. Depende de `data/locales.json`. Faltan los rótulos de la esquina.
+- Lidl: resuelto en [fallos-mapa](../../fallos-mapa/README.md). La puerta y los rótulos ya están en la esquina sureste.
 - Teatro (BU 21392 y 21394): la pared trasera sigue muy lisa. Sin foto.
 - Siete cuerpos pequeños siguen con color genérico: no está claro de qué casa son.
 - Cuatro copas aún rozan una pared, entre 0,7 y 1,5 m: su tronco está pegado a la casa.
