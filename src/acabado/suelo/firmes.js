@@ -34,6 +34,51 @@ const comun=small=>`
    bisel=sign(dentro)*(1.-smoothstep(vec2(g*.6),vec2(g*2.8),d));
    return (1.-smoothstep(max(0.,g-px*.6),g+px*.6,min(d.x,d.y)))*min(1.,4.2*g/px);
  }
+ // Adoquín de 20 × 10 en espiga, a 45° de la calle. Cada pieza ocupa dos
+ // casillas: tumbada en unas y de pie en las otras.
+ float espiga(vec2 p,float px,out vec2 id,out vec2 bisel){
+   vec2 u=mat2(.7071,-.7071,.7071,.7071)*p/.1,c=floor(u);
+   float k=mod(c.x-c.y,4.);
+   id=k<.5?c:k<1.5?c-vec2(1.,0.):k<2.5?c-vec2(0.,1.):c;
+   vec2 t=k<1.5?vec2(2.,1.):vec2(1.,2.),m=(u-id-.5*t)*.1,d=.05*t-abs(m);
+   bisel=mat2(.7071,.7071,-.7071,.7071)*(sign(m)*(1.-smoothstep(vec2(.002),vec2(.009),d)));
+   return (1.-smoothstep(max(0.,.0022-px*.6),.0022+px*.6,min(d.x,d.y)))*min(1.,.0092/px);
+ }
+ // Calzada de adoquín enrasada: e es la distancia a su orilla y \`franjas\`,
+ // cada cuántos metros la cruza una cinta clara. Deja el relieve en n.
+ vec3 adoquinado(vec2 q,float e,float franjas,float px,float fino,vec4 m,vec4 g,out vec2 n,out float rug){
+   vec2 id,bis;
+   float jn=espiga(q,px,id,bis),r1=azar(id),r2=azar(id+31.);
+   vec4 h=capa(q+id*.37,1.);
+   vec3 c=vec3(.262,.258,.25)*(.8+.38*r1)*(1.+(r2-.5)*vec3(.09,.02,-.07))*(.6+.8*h.b);
+   n=(h.rg*2.-1.)*.36+(vec2(r1,r2)-.5)*.07*fino+bis*.42*fino;
+   float orilla=step(-.2,e)*step(.5,franjas),reja=0.;
+   if(franjas>.5){
+     // Cinta de hormigón a lo largo de la orilla y otra igual que cruza.
+     float t=abs(fract(q.x/franjas+.5)-.5)*franjas-.17,cinta=max(orilla,1.-smoothstep(-px*.5,px*.5,t));
+     vec2 id2,dentro,bis2;
+     float j2=orilla>.5?junta(vec2(q.x,.5),vec2(.8,8.),.003,px,id2,dentro,bis2):junta(vec2(q.y,.5),vec2(.8,8.),.003,px,id2,dentro,bis2);
+     j2=max(j2,(1.-smoothstep(.002,.005+px,min(abs(t),abs(e+.2))))*min(1.,.01/px));
+     c=mix(c,vec3(.41,.39,.35)*(.88+.2*azar(id2+5.))*(.6+.8*h.b),cinta);jn=mix(jn,j2,cinta);n=mix(n,(h.rg*2.-1.)*.3,cinta);
+     // Rejilla corrida de desagüe pegada a la cinta.
+     float ra=abs(e+.285)-.075;
+     reja=(1.-smoothstep(-px*.5,px*.5,ra))*(1.-cinta*(1.-orilla));
+     if(reja>.001){
+       float barra=abs(fract(q.x/.032)-.5)*2.,llena=smoothstep(.42-px*22.,.42+px*22.,barra),marco=smoothstep(-.013,-.009,ra),pieza=1.-smoothstep(.002,.004+px,abs(fract(q.x)-.5)*1.-.496);
+       llena=mix(llena,.56,smoothstep(.006,.02,px));
+       c=mix(c,mix(vec3(.012),vec3(.105,.1,.095)*(.8+.4*m.g),max(llena,marco)),reja);jn*=1.-reja;n=mix(n,vec2((fract(q.x/.032)-.5)*.5*fino,0.),reja);
+     }
+   }
+   c*=1.-.6*jn;
+   // Las ruedas pulen dos carriles y en medio gotean los coches.
+   float ad=abs(q.y),rueda=exp(-pow((ad-.78)/.24,2.));
+   c*=1.+rueda*.07-exp(-pow(ad/.3,2.))*(.06+.4*max(0.,m.r-.42));
+   c*=1.+(g.r-.5)*.3+(m.g-.5)*.26;
+   float mancha=smoothstep(.62,.8,m.r*.7+g.g*.35);
+   c*=1.-.3*mancha;
+   rug=mix(.86-.1*mancha-.08*rueda,.55,reja);
+   return c;
+ }
  vec3 asfalto(vec2 p,vec4 grano){
    float ancho=texture2D(acabadoRuido,p*.019).r-.5,medio=texture2D(acabadoRuido,p*.13+.4).g-.5;
    return sueloTinte[0]*(.42+1.16*grano.b)*(1.-.55*grano.a)*(1.+.42*ancho+.24*medio);
@@ -62,7 +107,13 @@ export function firmes(sumar,small){
      shader.fragmentShader=inject(shader.fragmentShader,'#include <color_fragment>',`
        float pc=pesoAcabado(pisada)*acabadoSuelo*step(.5,calleV.z),rugoso=.9;
        vec2 relieve=vec2(0.);vec3 caraSuelo=vec3(0.,1.,0.);
-       if(pc>.001){
+       if(pc>.001&&calleV.z>6.5){
+         float px=max(length(fwidth(pisada)),.0008),fino=1.-smoothstep(.01,.05,px);
+         vec2 n,largo=vec2(cos(calleV.w),sin(calleV.w));
+         vec3 c=adoquinado(vec2(calleV.x,bordeV.x),abs(bordeV.x)-(bordeV.x>0.?bordeV.y:calleV.y),9.,px,fino,texture2D(acabadoRuido,pisada*.16+.2),texture2D(acabadoRuido,pisada*.021),n,rugoso);
+         relieve=(largo*n.x+vec2(-largo.y,largo.x)*n.y)*(.35+.65*fino);
+         diffuseColor.rgb=mix(diffuseColor.rgb,c,pc);
+       }else if(pc>.001){
          float s=calleV.x,d=bordeV.x,ad=abs(d),e=ad-(d>0.?bordeV.y:calleV.y),en=step(ad,50.);
          float px=max(length(fwidth(pisada)),.0008),fino=1.-smoothstep(.012,.06,px);
          vec4 grano=capa(pisada,0.),m=texture2D(acabadoRuido,pisada*.113+.4),g=texture2D(acabadoRuido,pisada*.0173);
@@ -143,6 +194,7 @@ export function firmes(sumar,small){
          // Una banda o un bordillo de la calle no pasan por encima de otra calzada.
          bool cruce=u.a>.82;
          if((tipo==2||tipo==4)&&u.a>.54)discard;
+         if(tipo==7)cruce=false;
          vec2 largo=vec2(cos(calleV.w),sin(calleV.w)),n=vec2(0.);
          float jn=0.,hueco=0.;
          if(tipo==3){
@@ -172,6 +224,17 @@ export function firmes(sumar,small){
            n=(grano.rg*2.-1.)*.36+(vec2(r1,r2)-.5)*.05+bis*.4*fino;
            float b=min(bordeV.x,bordeV.y);
            jn=max(jn,(1.-smoothstep(.004,.007+px,b))*min(1.,.012/px));
+         }else if(tipo==7){
+           // bordeV lleva cada cuánto cruza la cinta y media calzada.
+           q.y+=bordeV.y;grano=vec4(0.);
+           c=adoquinado(q,abs(q.y)-bordeV.y,bordeV.x,px,fino,m,g,n,rugoso);
+         }else if(tipo==8){
+           // Cinta clara enrasada, en piezas de 80 cm.
+           jn=junta(vec2(q.x,.5),vec2(.8,8.),.003,px,id,dentro,bis);
+           grano=capa(q+id*.3,1.);
+           c=vec3(.41,.39,.35)*(.88+.2*azar(id+5.))*(.6+.8*grano.b);
+           n=(grano.rg*2.-1.)*.3+vec2(bis.x*.3,0.)*fino;
+           jn=max(jn,(1.-smoothstep(.002,.005+px,min(bordeV.x,bordeV.y)))*min(1.,.01/px));
          }else if(tipo>=4){
            // Bordillo de granito en piezas de un metro, con el canto gastado.
            vec2 p=tipo==4?q:vec2(q.x,bordeV.x);
@@ -199,7 +262,10 @@ export function firmes(sumar,small){
          }else{
            // Losa de 40 cm alineada con el bordillo.
            q.y-=.157;
-           jn=junta(q,vec2(.4),.0028,px,id,dentro,bis);
+           vec2 pieza=vec2(.4);
+           // 10 · losa de 60 × 40 a rompejuntas · 11 · la rojiza de Els Dolors.
+           if(bordeV.x>9.5){pieza=bordeV.x<10.5?vec2(.6,.4):vec2(.3,.2);q.x+=.5*pieza.x*mod(floor(q.y/pieza.y),2.);}
+           jn=junta(q,pieza,.0028,px,id,dentro,bis);
            float r1=azar(id),r2=azar(id+57.),r3=azar(id+113.);
            grano=capa(q+vec2(r1,r2)*1.7,1.);
            c*=(.89+.21*r1)*(1.+(r2-.5)*vec3(.05,0.,-.07));
@@ -217,8 +283,8 @@ export function firmes(sumar,small){
          c*=1.-.5*hueco;
          c*=1.-.62*jn;
          // La calle se pisa: tono desigual, mugre en las juntas y al pie de los muros.
-         c*=1.+(g.r-.5)*.3+(m.g-.5)*.2;
-         float sombra=smoothstep(.5,.78,m.r);
+         if(tipo!=7)c*=1.+(g.r-.5)*.3+(m.g-.5)*.2;
+         float sombra=tipo==7?0.:smoothstep(.5,.78,m.r);
          c*=1.-.16*sombra;
          if(tipo!=5){
            float pie=u.r*u.r*(.55+.9*m.g);

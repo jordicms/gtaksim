@@ -23,13 +23,14 @@ export function toca(geometry){
 export function ejesDe({viario,town}){
  const lista=[],medidos=new Set(),puestos=new Set()
  const lotes=lotsOf(viario).flatMap(l=>[...l.runs.values()])
- const de=(kind,...ps)=>calles.find(c=>c.suelo?.kind===kind&&ps.some(p=>enTramo(c,p)))
+ // Por la clase de vía o, si los datos la parten en varias, por su número.
+ const de=(kind,id,...ps)=>calles.find(c=>(c.suelo?.kind===kind||c.suelo?.vias?.includes(id))&&ps.some(p=>enTramo(c,p)))
  // Una calle detrás de otra: así registrar una nueva no cambia el dibujo de las anteriores.
  for(const calle of calles){
    const enZona=(x,z)=>falta(x,z,calle.marco)<margen
    for(const r of lotes){
      if(r.deck||medidos.has(r)||!r.p.some(p=>enZona(...p)))continue
-     lista.push({id:r.id,dueno:de(r.kind,...r.p),p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
+     lista.push({id:r.id,dueno:de(r.kind,r.id,...r.p),p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
        proyectar:(x,z)=>r.project(x,z),en:(s,d)=>r.at(s,d),
        borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),abierto:(s,k)=>opening(r,s,k)})
      medidos.add(r)
@@ -39,7 +40,7 @@ export function ejesDe({viario,town}){
      const {r,a,b,l,kind}=t,m=[(a[0]+b[0])/2,(a[1]+b[1])/2]
      if(puestos.has(t)||!enZona(...m)||lotes.some(q=>q.id===r.id&&medidos.has(q)&&q.project(...m).d<.5))continue
      puestos.add(t)
-     const u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,dueno=de(kind,m),paso=dueno?.suelo.acera??2.2
+     const u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,dueno=de(kind,r.id,m),paso=dueno?.suelo.acera??2.2
      const borde=(s,k)=>r.w/2+bayWidth(r,m[1],k)
      lista.push({id:r.id,dueno,ras:true,p:[a,b],w:r.w,largo:l,suma:lista.length*37.3,
        proyectar(x,z){const h=segment(x,z,a,b);return {...h,s:h.t*l,offset:(x-h.x)*-v+(z-h.z)*u}},
@@ -65,8 +66,15 @@ export function ejesDe({viario,town}){
 const lineal=c=>new T.Color(c).toArray()
 const igual=(c,q)=>Math.abs(c[0]-q[0])+Math.abs(c[1]-q[1])+Math.abs(c[2]-q[2])<.004
 const discos=['#c27b68','#f4e3cb'].map(lineal),lomos=['#f3f0de','#dedcd0',...calles.flatMap(c=>c.suelo?.bordillos??[])].map(lineal),caras=['#8f918c'].map(lineal)
-export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6}
+// Calzadas de adoquín en espiga y cintas enrasadas de las calles que las tienen.
+const adoquines=calles.flatMap(c=>c.suelo?.adoquin??[]).map(lineal),cintas=calles.flatMap(c=>c.suelo?.cintas??[]).map(lineal)
+export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6,adoquin:7,cinta:8}
+// Despiece de la acera: 9, la losa de 40 cm de Sant Tomàs. Va en `borde`, que en
+// las losas no lleva nada más.
+export const despieces={tomas:9,grande:10,rojiza:11}
 export function tipoDe(c){
+ if(adoquines.some(q=>igual(c,q)))return tipos.adoquin
+ if(cintas.some(q=>igual(c,q)))return tipos.cinta
  if(discos.some(q=>igual(c,q)))return tipos.disco
  if(lomos.some(q=>igual(c,q)))return tipos.bordillo
  if(caras.some(q=>igual(c,q)))return tipos.cara
@@ -78,7 +86,7 @@ export function tipoDe(c){
 // En la calzada, borde lleva la distancia al eje y el bordillo de la derecha.
 // Se guardan en 12 bytes: `calle` son los metros a lo largo y `borde` lo demás en
 // tramos de 3 mm, con el tipo y el rumbo juntos. El sombreado los deshace.
-export const paso=327,junta=292
+export const paso=327,junta=230
 export function orientar(...a){const g=orientando(...a);while(!g.next().done);}
 // Por pasos, para hacerlo al acercarse sin que se note.
 export function* orientando(geometry,ejes,calzada=false){
@@ -101,7 +109,9 @@ export function* orientando(geometry,ejes,calzada=false){
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
    const c=[color.getX(q[0]),color.getY(q[0]),color.getZ(q[0])]
-   const tipo=calzada?tipos.calzada:tipoDe(c)
+   const suelo=mejor?.e.dueno?.suelo,tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)
+   // La espiga sigue de lado a lado y de un tramo al siguiente.
+   if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1
    // Las cuatro esquinas de una tira: ABC ACD.
    const igualA=(a,b)=>a===b||p.getX(a)===p.getX(b)&&p.getZ(a)===p.getZ(b)&&p.getY(a)===p.getY(b)
    let cuadro
@@ -133,9 +143,10 @@ export function* orientando(geometry,ejes,calzada=false){
      }else calle.set(calzada?[s,99,tipo,0]:[s,d,tipo,0],j*4)
      if(calzada)borde.set([99,99],j*2)
      else if(tipo===tipos.disco)borde.set([x-p.getX(q[0]),z-p.getZ(q[0])],j*2)
-     else borde.set([9,9],j*2)
+     else if(tipo===tipos.adoquin)borde.set([suelo?.franjas??0,mejor?mejor.e.borde(mejor.h.s,1):2],j*2)
+     else borde.set([tipo===tipos.losa?despieces[suelo?.losa]??9:9,9],j*2)
    }
-   if(cuadro&&!calzada&&tipo!==tipos.losa){
+   if(cuadro&&!calzada&&tipo!==tipos.losa&&tipo!==tipos.adoquin){
      const [a,b,c,d]=cuadro,lado=(m,o)=>Math.hypot(p.getX(m)-p.getX(o),p.getY(m)-p.getY(o),p.getZ(m)-p.getZ(o))
      const ab=lado(a,b),bc=lado(b,c),l=Math.min(ab,bc),primero=ab<bc?[a,d]:[a,b],segundo=ab<bc?[b,c]:[c,d]
      for(const j of primero)borde.set([0,l],j*2)
@@ -155,21 +166,23 @@ export function* orientando(geometry,ejes,calzada=false){
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
 export function rellenos(ejes,calle,tapado,height){
- const pos=[],color=[],c=new T.Color('#ddd3c1')
+ const pos=[],color=[],{suelo={}}=calle,c=new T.Color(suelo.tono??'#ddd3c1')
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
    const n=Math.max(1,Math.round(e.largo/1.6)),filas=[]
    for(let i=0;i<=n;i++){
-     const s=e.largo*i/n,f=e.fuera(s,k),en=d=>e.en(s,k*d)
+     // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
+     const s=e.largo*i/n,sin=suelo.vias&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
-     if(!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+13;d+=.3){
+     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+13;d+=.3){
        const [x,z]=en(d)
        if(invade(x,z))break
        if(tapado(x,z,0)){D=d+.2;break}
+       if(sin&&d<f+suelo.acera)D=d
      }
      if(D<f+.1){filas.push(null);continue}
      const y=(d,q)=>{const [x,z]=en(d);return [x,height(x,z)+q,z]}
-     const a=y(f-.08,-.006),m=Math.min(D,f+.75),b=y(m,-.034),z=y(D,-.034)
+     const a=y(f-.08,sin?.004:-.006),m=Math.min(D,f+.75),b=y(m,sin?.02:-.034),z=y(D,sin?.02:-.034)
      filas.push([a,b,z])
    }
    for(let i=1;i<=n;i++){
