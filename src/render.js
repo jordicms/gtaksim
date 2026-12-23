@@ -7,6 +7,7 @@ import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {keepPrograms} from './programs.js'
+import {quieto} from './quieto.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
 import {inBay} from './ferrocarril.js'
@@ -91,6 +92,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera,graphics?.post),walker=new T.Vector3()
  graphics?.attach?.({scene,camera,renderer,sun,fill,world})
+ const sitios=quieto(scene)
  let resolution
  function buffer(high){
    const lens=s.photos.lens
@@ -318,7 +320,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
+ const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true

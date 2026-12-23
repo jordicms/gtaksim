@@ -1,5 +1,6 @@
 // Arranca el juego con ?acabado en un navegador sin ventana y lo deja listo.
-// La página lleva un gancho de cámara que no está en el juego.
+// La página lleva un gancho de cámara que no está en el juego. Con `legible` las
+// funciones conservan su nombre, para mirar en qué se va el tiempo.
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {existsSync,readdirSync} from 'node:fs'
 import {homedir,tmpdir} from 'node:os'
@@ -17,11 +18,11 @@ const base={bundle:true,minify:true,write:false,target:'es2022',legalComments:'i
 const guion=async o=>(await build({...base,...o})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:(await readFile(a.path,'utf8'))
  .replace('luz(rhythm,s){','luz(rhythm,s){window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
-export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra=''}={}){
+export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='',legible=false}={}){
  const html=await readFile('Brisa.html','utf8'),actual=await guion({entryPoints:['src/main.js']})
  if(!html.includes(actual))throw Error('Pasa antes npm run build: Brisa.html no corresponde al código')
  const fuente=await readFile('src/main.js','utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})\n"+extra
- const nuevo=await guion({plugins:[gancho],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
+ const nuevo=await guion({minify:!legible,plugins:[gancho],stdin:{contents:fuente,resolveDir:'src',loader:'js'}})
  await mkdir(salida,{recursive:true})
  const file=join(salida,'pagina-'+process.pid+'.html')
  await writeFile(file,html.replace(actual,()=>nuevo))
@@ -36,5 +37,5 @@ export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='
  listo=true
  await p.addStyleTag({content:'#hud,#acabadoKey{visibility:hidden!important}'})
  await p.waitForTimeout(3500)
- return {p,avisos:()=>[...avisos],cerrar:()=>b.close()}
+ return {p,ctx,avisos:()=>[...avisos],cerrar:()=>b.close()}
 }
