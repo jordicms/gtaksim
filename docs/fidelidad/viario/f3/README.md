@@ -1,0 +1,18 @@
+# Viario F3 · Heliòpolis sur y la Ratlla
+
+[Edificios y vallas](../../parcelas/f-sur/README.md) · [Antes y después](../../parcelas/f-sur/comparar.html#g1-01)
+
+F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: ya está hecho en `heliopolis.js`, `bassot.js` y `ratlla.js`.
+
+| Tramo | Qué hay ahora |
+|---|---|
+| Doctor Fleming, de Mohíno a Z 3960 | Dos sentidos, línea central, coches a los dos lados, pasos en el Bassot, el Tasio y Balaguer |
+| Apòstol Santiago | Un sentido, una fila de coches, ensanche con coches en batería junto a Mohíno |
+| El Bassot, Pintor Tasio, Rafael Balaguer | Dos sentidos, coches a los dos lados, pasos en las bocas |
+| Isla del Hierro, el Serradal | Calzada estrecha y acera solo donde la hay |
+
+**Bordillo.** Sale de la distancia medida entre fincas menos la acera, cada 3 m. `node scripts/viario-f3/linderos.mjs` rehace esa medida en `src/viario/f3/linderos.js`.
+
+**Estimado.** Anchos de acera (±0,3 m), sitio de cada farola y lado de los coches a la sombra de las torres.
+
+**Comprobado.** `node --test test/viario-f3.test.mjs`: anchos, sentidos, carril libre junto a los aparcados, loseta fuera de la calzada, cebras y pendientes.

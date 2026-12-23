@@ -336,7 +336,19 @@ export function pedestrianLines(runs,torreon,blocked,closures){
  }
  return clear
 }
-export function walker(lines,p,rng,safe){
+// Un lote grande reparte cientos de aceras. Se sortea solo entre las que
+// pasan cerca, o la mayoría de los intentos caen fuera del alcance.
+const cercanas=new WeakMap()
+function alcance(lines,p){
+ if(lines.length<=120)return lines
+ const key=Math.round(p[0]/40)+','+Math.round(p[1]/40),last=cercanas.get(lines)
+ if(last?.key===key)return last.rows
+ const rows=lines.filter(l=>l.some(q=>Math.abs(q[0]-p[0])<150&&Math.abs(q[1]-p[1])<150))
+ cercanas.set(lines,{key,rows})
+ return rows
+}
+export function walker(all,p,rng,safe){
+ const lines=alcance(all,p)
  const line=lines[Math.floor(rng()*lines.length)]
  if(!line)return
  const i=Math.floor(rng()*(line.length-2))+1,q=line[i]
