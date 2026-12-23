@@ -1,7 +1,69 @@
-// Peatones, terrazas y brazos del ciclista. Solo con ?acabado.
+import * as T from 'three'
+import {elevation} from '../../geo.js'
+import {footHeight} from '../../paseo.js'
+import {seatedAt} from '../../evening.js'
+import {contactPatch} from '../../art.js'
+import {Lote,triangulos} from './lote.js'
+import {jugador,ciclista} from './ciclista.js'
+import {peatones} from './peatones.js'
+import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
+
+// Peatones, terrazas y ciclista. Solo con ?acabado.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small} una
-// vez; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada cuadro
-// y `dentro` dice si el acabado se está viendo.
-export function montar(ctx){
- return {activar(on){},actualizar(rhythm,dentro){}}
+// vez; activar(on) alterna con lo de antes; actualizar(rhythm,dentro) va en cada
+// cuadro, después de colocar la bici y a la gente de siempre y antes de dibujar.
+
+// Donde se cambia a toda la gente: la calle y lo que se alcanza a ver.
+const ZONA=[-1215,-735,-665,150]
+export const enZona=([x,z],m=0)=>x>ZONA[0]-m&&x<ZONA[1]+m&&z>ZONA[2]-m&&z<ZONA[3]+m
+export function montar({scene,renderer,camera,map,s,small}){
+ const survey=map.street||map.inland,suelo=survey?.height||elevation(map),alto=survey?.pass?.roadHeight||suelo
+ const acera=map.street?.pavement||footHeight(map,suelo),plan=survey?.tomas
+ const lote=new Lote(small?64:112,small?300:640);lote.principal=camera;lote.layers.enable(2);scene.add(lote)
+ const nivel=(x,z)=>alto(x,z),vecinos=peatones(lote,{camera,suelo:acera,nivel,small}),yo=jugador(),monta=ciclista(scene,lote,yo)
+ const mesas=plan&&terrazas(scene,map,plan,s.tomasGuests||[],alto,acera,small)
+ const parche=contactPatch(),huellas=new T.InstancedMesh(parche,parche.userData.finishMaterial,96),hm=new T.Matrix4()
+ huellas.name='Contacto de la gente';huellas.frustumCulled=false;huellas.count=0;scene.add(huellas)
+ const grupos=['bayerGuests','tomasGuests','guests','patioGuests','clotGuests','plazaGuests','nordGuests','pinarGuests'].map(n=>s[n]).filter(Boolean)
+ if(mesas)grupos.push(mesas.gente)
+ const avatar={type:'avatar',seed:.4242,p:[0,0],a:0}
+ let viejas,contacto,on=true,antes=s.t,dentroZona=false,capado=0
+ const oculta=()=>{
+   if(viejas)return
+   viejas=scene.children.filter(o=>o.isInstancedMesh&&/^(Alex|Ona)/.test(o.name));contacto=scene.children.find(o=>o.name==='Contacto')
+ }
+ const sitio={piso:0,cadera:0,mesa:TABLERO,taburete:false,borde:.36}
+ function sentar(w,s,dt,d){
+   const t=mesas?.asiento.get(w),alto2=!t&&w.sitting>.7,base=alto(...w.origin)
+   sitio.taburete=alto2
+   if(t){sitio.piso=t.suelo;sitio.cadera=ASIENTO+.092;sitio.mesa=TABLERO;sitio.borde=t.local?.29:.36}
+   else{sitio.piso=base+(w.sitting?PISO:.0);sitio.cadera=w.sitting?w.sitting-PISO+(alto2?.07:.095):.565;sitio.mesa=alto2?1.09:w.sitting?.83:.79;sitio.borde=alto2?.375:.33}
+   vecinos.sentado(w,s,dt,d,sitio)
+ }
+ return {
+   lote,vecinos,mesas,yo,
+   get triangulos(){return triangulos(lote)},
+   activar(v){on=v;if(!v){lote.visible=huellas.visible=false;mesas?.actualizar(camera,false,0);if(contacto)contacto.visible=true}},
+   actualizar(rhythm,dentro){
+     oculta()
+     const dt=Math.min(.1,Math.max(0,s.t-antes));antes=s.t
+     if(!on||!dentro||!lote.listo||s.room){lote.visible=huellas.visible=false;if(contacto)contacto.visible=true;mesas?.actualizar(camera,false,rhythm.h);return}
+     lote.empieza();vecinos.pies.length=0;vecinos.empieza()
+     monta.actualizar(s,dt,small?1:0)
+     const p=s.player();dentroZona=enZona(p,dentroZona?25:0)
+     mesas?.actualizar(camera,dentroZona,rhythm.h)
+     const alcance=small?62:112,sillas=small?42:70
+     if(dentroZona){
+       for(const o of viejas)o.visible=false
+       if(contacto)contacto.visible=false
+       for(const l of [s.people,s.extras])for(const w of l){const d=Math.hypot(w.p[0]-p[0],w.p[1]-p[1]);if(d<alcance)vecinos.enPie(w,s,dt,d)}
+       for(const l of grupos)for(const w of l){const d=Math.hypot(w.p[0]-p[0],w.p[1]-p[1]);if(d<sillas&&seatedAt(w,rhythm.h)&&w.type==='diner')sentar(w,s,dt,d)}
+     }else if(contacto)contacto.visible=true
+     lote.acaba(s.t)
+     const l=vecinos.pies,n=Math.min(huellas.instanceMatrix.count,l.length/6);huellas.count=n;huellas.visible=n>0
+     for(let i=0;i<n;i++){
+       const j=i*6,e=l[j+4];hm.makeRotationY(-l[j+3]);hm.scale({x:.60*e,y:1,z:.72*e});hm.setPosition(l[j],l[j+1]+.014,l[j+2]);huellas.setMatrixAt(i,hm)
+     }
+     huellas.instanceMatrix.needsUpdate=true
+   }}
 }
