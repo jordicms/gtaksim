@@ -39,7 +39,17 @@ export const guiadas=new Set(perfiles.keys())
 // Sant Roc es un fondo de saco: solo entra quien va a una de sus casas.
 export const acceso=new Set([santRoc,562037962,562037963,562037964,562037965,562037966,562037967,340598786,702038485,887292877,887292879,
  887292881,971135159,971135160,1207121863,1207121864,1206043513,1218595108,1218080111])
-export const sustituidas=new Set([senda,pista])
+// El lazo 971135160 es el pasillo del garaje, dentro del supermercado. El
+// edificio es cerrado y el carril no puede atravesarlo: se da la vuelta en el
+// patio, delante de las dos puertas.
+export const garaje=971135160
+export const sustituidas=new Set([senda,pista,garaje])
+const puerta=[-423.6,1786.2],salidaGaraje=[-423.9,1788.6]
+export const ejes=new Map([
+ [1207121863,[[-416.9,1758.3],[-422.7,1782.7],puerta]],
+ [garaje,[puerta,salidaGaraje]],
+ [1207121864,[salidaGaraje,[-422.7,1788.2],[-421.7,1784.9],[-414.3,1759.9],[-410.4,1758.8]]]
+])
 export const glorietas=[{c:[-461.4,1699.4],isla:4.6,gorjal:6.4,fuera:12.3,verde:true}]
 
 export const pasos=[[jaumeNorte,1663.6],[jaumeSur,1731.8],[gimenoHotel,-549.5],[gimenoHotel,-483],

@@ -4,12 +4,17 @@
 
 No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento.
 
-## Matilde Salvador: el eje pasa pegado a las fincas del norte
+## Matilde Salvador: la calle está bien y la línea del Catastro no
+
+**Revisado en `claude/acabado-calles`.** En la ortofoto de 2024 la linde norte del Catastro pasa por encima de los coches aparcados. La valla real está unos 2 m más al norte, a unos 4,1 m del eje, y entre vallas hay unos 8 m. El eje no se mueve y los cierres se quedan retirados: así caen a unos 4,3 m, casi en su sitio real. Centrar la calle entre las líneas del Catastro la alejaría de la ortofoto.
+
+Los dos portones de X −686 y −682 están mal situados: ahí hay un seto y una piscina. La entrada de vehículos se ve en X −703…−696.
+
+Lo que sigue es la medida anterior, tomada contra las líneas del Catastro.
 
 De X −700 a X −553, la linde norte del Catastro (CP 4812) queda a 1,3–2,6 m del eje y la linde sur (CP 4813 y 4836), a 3,9–4,1 m. Entre fincas hay solo de 5,2 a 6,5 m. La calzada de 4,4 m con dos aceras no cabe.
 
-- **El eje:** iría mejor 1,2 m más al sur, con una sola acera estrecha. No lo he tocado.
-- **Mientras tanto:** los cierres de la CP 4812 se han metido en la finca de 2,1 a 3,0 m para dejar libres la calzada y la acera que dibuja E1. Si se mueve el eje, se rehacen con `node scripts/parcelas-e-norte/lindes.mjs`.
+- **Los cierres** de la CP 4812 se han metido en la finca de 2,1 a 3,0 m para dejar libres la calzada y la acera que dibuja E1.
 
 | Frente de la CP 4812 | X / Z del centro | Retirada |
 |---|---:|---:|

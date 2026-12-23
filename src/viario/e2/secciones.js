@@ -32,6 +32,8 @@ export const perfiles=new Map([
 export const ensanches=[
  [ferro,1,1439.5,1464,1.6],[xarq,1,1439.5,1475,1.2],[jordi,-1,1439.5,1490,1.2],
  [gimenoPuente,1,-845.5,-833,.5],[gimenoPuente,-1,-845.5,-833,.7],
+ // La calzada se estrecha poco a poco hasta el puente.
+ ...[-833,-831.5,-830,-828.5,-827].flatMap((x,i)=>[[1,.5],[-1,.7]].map(([k,w])=>[gimenoPuente,k,x,x+1.5,+(w*(5-i)/6).toFixed(2)])),
  [gimenoRecta,-1,1451,1456,.35],[gimenoRecta,-1,1456.05,1461,.7],[gimenoRecta,-1,1461.05,1466,1.1],[gimenoRecta,-1,1466.05,1550,1.45],
  [azahar,-1,-500.5,-420,.8],[astoria,1,1438,1508,1.5],[barraquesMar,1,-423.5,-190,.5],[callejon,1,1549,1621,.95]
 ]

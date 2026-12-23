@@ -24,6 +24,7 @@ En la glorieta, quien entra cede a quien ya gira. Los coches que salen y los que
 
 - Entre X −345 y −340 la acera de Gimeno Tomás baja a 1 m. La valla del Bonaire, colocada a ojo, llegaba al bordillo y se ha recortado 3,4 m hasta el fondo de la acera.
 - Los accesos interiores de los aparcamientos siguen el trazado del mapa.
+- **Garaje del supermercado.** El mapa mete un pasillo dentro del edificio, y el juego no tiene interior. El carril da ahora la vuelta en el patio, junto a la fachada. Faltan las puertas, que tocan a fachadas; su sitio exacto es estimado.
 
 ## Comprobado
 

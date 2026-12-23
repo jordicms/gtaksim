@@ -2,11 +2,11 @@ import {ferro,jordi,xarq,tarregaSur,jaume,jaumeSur,gimeno,gimenoPuente,gimenoRec
  azahar,astoria,astoriaMar,gimenoPinos} from './secciones.js'
 
 export function elementos({run,row,place,sign}){
- // Gimeno Tomás: farolas entre la calzada y el paseo, y árboles del campo.
+ // Gimeno Tomás: farolas sobre el muro del lado del mar y árboles del campo.
  const g=run(gimeno)
  for(const x of [-898,-893,-879.5,-873,-867,-861,-853,-848])place(g,x,-5.75,'tree','small')
- for(const x of [-821,-782])place(run(gimenoPuente),x,2.55,'lamp')
- for(const z of [1468,1506,1545])place(run(gimenoRecta),z,2.45,'lamp')
+ for(const x of [-821,-782])place(run(gimenoPuente),x,-3.18,'lamp')
+ for(const z of [1471,1506,1545])place(run(gimenoRecta),z,-3.88,'lamp')
  for(const z of [1572,1578,1588])place(run(gimenoPinos),z,-3.4,'pine',8+Math.sin(z))
  // Farolas de la senda, cada veinte metros en la franja entre las dos bandas.
  const p=run(gimenoRecta)

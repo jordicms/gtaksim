@@ -26,7 +26,9 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    for(let j=0;j<n;j++)layer.tri(ground(p,y),at(j),at(j+1),color)
  }
  for(const r of viario.runs.values()){
-   if(r.deck)continue
+   // Un viaducto entre muros lleva la sección normal a su propia cota.
+   if(r.deck&&!r.viaducto)continue
+   const alto=r.viaducto?r.deck:height
    const {w,at,kind,length}=r,half=w/2,steps=breaks(r)
    const high=kind==='high',gran=kind==='gran',old=kind==='tomas',shared=tiled(r)
    const rosy=kind==='b1-adoquin',concrete=kind==='concrete'||kind==='b1-hormigon'
@@ -34,7 +36,7 @@ export function publicSurfaces({viario,asphalt,paving,paint,gravel,height,strip}
    const color=rosy?'#d9b8ab':shared?'#bbbec2':concrete?r.ground??'#bab7ae':kind==='lane'?'#e1e2dd':'#ffffff'
    const tile=r.tiles?.color??(old?'#f4e3cd':rosy?'#e6cbbf':shared?'#e7b5a2':kind==='corte'?'#f6efe3':gran?'#e3dbca':
      high?'#eecfae':kind==='low'?'#d8dce2':'#dfdcd6')
-   const q=(s,d,y)=>ground(at(s,d),y)
+   const q=(s,d,y)=>{const [x,z]=at(s,d);return [x,alto(x,z)+y,z]}
    const band=(layer,a,b,d,e,h,c)=>layer.quad(q(a,d,h),q(b,d,h),q(b,e,h),q(a,e,h),c)
    if(kind==='head'){
      // The circular apron is part of the street, clear of the last
