@@ -86,7 +86,15 @@ export const extra=(r,s,k)=>wide(r,s,k)?.extra??0
 // Distance to the back of the footway. In Joaquín Ibáñez the parcel
 // line steps in by the sports hall. The east walk at the Moll widens
 // between its corners. Do not pave all the way to an inset fence.
+// La tapia medida manda sobre el trasdós de la sección. Nunca deja menos acera
+// que la que pide un peatón, salvo donde la propia sección ya era más estrecha.
+export const aceraMinima=.86
 export function outer(r,s,k){
+ const d=trasdos(r,s,k),tapia=r.tapia?.(s,k)
+ if(tapia===undefined||tapia>=d)return d
+ return Math.min(d,Math.max(tapia,edge(r,s,k)+aceraMinima))
+}
+export function trasdos(r,s,k){
  const w=wide(r,s,k)
  if(w?.back)return w.back
  // A later lot may keep a constant walk behind a kerb that steps out.

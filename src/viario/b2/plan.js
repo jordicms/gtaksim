@@ -1,4 +1,5 @@
 import {planLote,despeja} from '../lote.js'
+import {despejadas as cocheras,corridas,corre} from '../portones.js'
 import {marcasLote,carrilSobreAcera} from '../marcas.js'
 import {perfiles,acceso,sustituidas,limites,enB2,aparcamiento,pasos,bocas,aceras} from './secciones.js'
 
@@ -20,6 +21,7 @@ export const loteB2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
 export const despejadas=[[-1106.61,-47.06],[-1100.95,-44.7],[-1095.55,-42.45]]
 
 export const planB2=(map,setbacks,obstacles,parked)=>{
- despeja(despejadas,obstacles,parked)
+ despeja([...despejadas,...cocheras],obstacles,parked)
+ corre(corridas,obstacles,parked)
  return planLote(loteB2,'b2',map,setbacks,obstacles,parked)
 }

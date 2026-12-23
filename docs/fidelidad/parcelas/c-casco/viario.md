@@ -4,6 +4,8 @@
 
 No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento.
 
+> **Actualizado.** Los coches ante portones se han revisado. De los doce, solo se conservan los de CP 1262, 1347 y 1389. [Portones y aceras](../../viario-portones/README.md)
+
 ## Coches aparcados ante un portón
 
 Medidas en metros del juego. «Libre» es la mayor franja recta que queda delante. Son 12 de 128 portones, y a todos se llega a pie. La posición del portón es aproximada, así que se puede mover el coche o el portón. Se repite con `node scripts/parcelas-c/umbrales.mjs`.

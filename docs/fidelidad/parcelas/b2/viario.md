@@ -6,6 +6,8 @@ X y Z sitúan el centro del hueco. Y es la cota del terreno del juego. Las medid
 
 La tabla se genera con `scripts/parcelas-b2/umbrales.mjs`. Su última columna es el recorrido a pie hasta la calzada. «Cochera» y «portón» solo indican un hueco de más de 1,96 m: en el 25 d'Abril son las cristaleras al jardín. El código remite a la tabla final de [Fuentes](fuentes.md).
 
+> **Actualizado.** Los coches ante cocheras se han revisado. Qué se ha quitado y qué se conserva está en la ficha. [Portones y aceras](../../viario-portones/README.md)
+
 ## Persianas de Quatre Camins 24 sin acceso a pie
 
 En BU 19224, los tres coches de este lado dejan unos 0,5 a 0,7 m de acera libre. Los dos portales se han situado en los huecos entre coches y se alcanzan. Las cinco persianas no.

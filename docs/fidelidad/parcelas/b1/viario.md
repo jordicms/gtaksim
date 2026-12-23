@@ -4,6 +4,8 @@
 
 X y Z en metros, en el marco del juego. La tabla completa sale de `scripts/parcelas-b2/umbrales.mjs`, que ya admite cualquier casilla de B1 y B2.
 
+> **Actualizado.** Los coches ante portillos se han revisado: el de Ramón Muntaner es real y el de Teresa Tárrega queda oculto por un árbol. Se conservan. Los vados siguen pendientes. [Portones y aceras](../../viario-portones/README.md)
+
 ## Portones que piden vado
 
 | Acceso | X / Z | Ancho | Origen |
