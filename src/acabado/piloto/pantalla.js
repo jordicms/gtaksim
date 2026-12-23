@@ -20,13 +20,13 @@ const css=`
   #acabadoKey{top:auto;left:max(12px,env(safe-area-inset-left));transform:none;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 122px);padding:7px 12px;font-size:12px}
  }
 `
-export function pantallaLimpia(cambiar,activo){
+export function pantallaLimpia(cambiar,activo,comparar){
  const hud=document.getElementById('hud'),hoja=document.createElement('style'),boton=document.createElement('button')
  hoja.textContent=css;document.head.append(hoja)
- boton.id='acabadoKey';boton.type='button';document.body.append(boton)
+ boton.id='acabadoKey';boton.type='button';if(comparar)document.body.append(boton)
  const rotulo=()=>boton.textContent='Acabado · '+(activo()?'nuevo':'antes')
  boton.onclick=()=>{cambiar();rotulo();boton.blur()}
- addEventListener('keydown',e=>{
+ if(comparar)addEventListener('keydown',e=>{
    if(e.code!=='KeyU'||e.repeat||e.metaKey||e.altKey||e.ctrlKey||e.target?.matches?.('input,textarea,select'))return
    boton.click()
  })

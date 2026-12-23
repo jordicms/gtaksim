@@ -10,7 +10,7 @@ import {calles} from '../calles/indice.js'
 import {enAlguna} from '../piloto/zona.js'
 import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
 
-// Peatones, terrazas y ciclista. Solo con ?acabado.
+// Peatones, terrazas y ciclista. Se quita con ?acabado=no.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small} una
 // vez; activar(on) alterna con lo de antes; actualizar(rhythm,dentro) va en cada
 // cuadro, después de colocar la bici y a la gente de siempre y antes de dibujar.

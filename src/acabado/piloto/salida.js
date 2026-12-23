@@ -20,11 +20,14 @@ import {montar as propio} from '../propio.js'
 import {recorte} from '../vista/oculto.js'
 import {sombrasFijas} from '../vista/sombras.js'
 
-// Acabado de las calles registradas en src/acabado/calles/. Solo existe con ?acabado en la dirección:
-// sin él, el juego no carga nada de esto ni cambia un solo material.
+// Acabado de las calles registradas en src/acabado/calles/. Viene puesto.
+// Con ?acabado=no en la dirección el juego no carga nada de esto ni cambia un solo material.
 // Lo propio de cada calle se levanta y se suelta a estos metros de su marco.
 const ENTRA=230,SALE=300
-export const pedido=()=>new URLSearchParams(location.search).has('acabado')
+const pide=()=>new URLSearchParams(globalThis.location?.search).get('acabado')
+export const pedido=()=>pide()!=='no'
+// Con `?acabado` salen el botón y las teclas para comparar.
+const comparar=()=>pide()!==null
 export function piloto(map,maps){
  prepararSombras();prepararFarolas()
  const huerto=vivero.huerto={puestos:[],raiz:new T.Group(),grupo(scene){scene.add(this.raiz);return this.raiz}}
@@ -77,7 +80,7 @@ export function piloto(map,maps){
      casas=tramo(ctx,maps,small)
      if(!small)fijas=sombrasFijas(ctx.scene,ctx.renderer,ctx.sun)
      oculto=recorte(ctx.scene,altura,ctx.renderer)
-     addEventListener('keydown',e=>{
+     if(comparar())addEventListener('keydown',e=>{
        if(e.code!=='KeyO'||e.repeat||e.metaKey||e.altKey||e.ctrlKey||e.target?.matches?.('input,textarea,select'))return
        recorta=!recorta;pantalla.aviso('Recorte · '+(recorta?'sí':'no'))
      })
@@ -87,7 +90,7 @@ export function piloto(map,maps){
      // Al arrancar se acaba de golpe lo que rodea al jugador, antes de jugar.
      const [x,z]=s.player()
      terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
-     pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
+     pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
      aplicar()
      window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },

@@ -6,7 +6,7 @@ import {cabecera} from './modelos.js'
 import {Flota,TEXELES} from './flota.js'
 
 // Coches aparcados, tráfico y el que conduce el jugador, con modelos realistas.
-// Solo con ?acabado. El choque, las rutas y el tamaño son los de siempre.
+// Se quita con ?acabado=no. El choque, las rutas y el tamaño son los de siempre.
 // montar, activar y actualizar siguen el mismo trato que las demás partes.
 const gama={cala:['compacto','utilitario'],serra:['berlina','familiar'],pinar:['furgoneta','furgoneta','monovolumen']}
 // Reparto de colores de una calle española: manda el blanco y casi no hay vivos.

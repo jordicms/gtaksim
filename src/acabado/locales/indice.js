@@ -12,7 +12,7 @@ import {falta} from '../piloto/zona.js'
 import {RANURAS} from './ranuras.js'
 export {RANURAS}
 
-// Bajos comerciales con volumen: marcos, puertas, toldos, rótulos e interiores. Solo con ?acabado.
+// Bajos comerciales con volumen: marcos, puertas, toldos, rótulos e interiores. Se quita con ?acabado=no.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small,bloques}
 // una vez; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada
 // cuadro y `dentro` dice si el acabado se está viendo.

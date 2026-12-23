@@ -1,4 +1,4 @@
-// Vida de la calle: vencejos, palomas que se apartan y sonido. Solo con ?acabado.
+// Vida de la calle: vencejos, palomas que se apartan y sonido. Se quita con ?acabado=no.
 import {Vector3} from 'three'
 import {segment} from '../../geo.js'
 import {peso,enAlguna,lejania} from '../piloto/zona.js'

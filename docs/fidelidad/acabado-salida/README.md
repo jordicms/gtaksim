@@ -1,5 +1,7 @@
 # Prueba de acabado en la salida
 
+> Desde el 23 de diciembre de 2026 el acabado viene puesto. `?acabado` añade el botón y las teclas U y O para comparar, y `?acabado=no` arranca sin él. Donde estas fichas digan «sin `?acabado`», léase `?acabado=no`.
+
 Carrer Sant Tomàs, casillas `-6,-1` y `-6,-2`. Se ve con `Brisa.html?acabado`. El botón «Acabado» o la tecla U pasan de lo nuevo a lo de antes en el mismo sitio. Sin `?acabado` el juego no cambia.
 
 ## Hecho

@@ -2,7 +2,7 @@ import {ejesDe,toca,orientando,rellenando,lamina,edificios} from './plano.js'
 import {mobiliario} from './mobiliario.js'
 import * as T from 'three'
 
-// Suelo, bordillos, mobiliario y solares. Solo con ?acabado.
+// Suelo, bordillos, mobiliario y solares. Se quita con ?acabado=no.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small,obra}
 // una vez; entrar(calle) y salir(calle) levantan y sueltan lo propio de cada
 // calle; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada

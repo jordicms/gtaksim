@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises'
 import * as T from 'three'
 import santTomas from '../src/acabado/calles/sant-tomas/calle.js'
 import {peso,margen,vivero} from '../src/acabado/piloto/zona.js'
+import {pedido} from '../src/acabado/piloto/salida.js'
 import {formas} from '../src/acabado/piloto/arbol.js'
 import {pixelesRuido} from '../src/acabado/piloto/materiales.js'
 import {prepararSombras} from '../src/acabado/piloto/luz.js'
@@ -15,7 +16,7 @@ test('la prueba cubre la salida y Sant Tomàs y se apaga fuera',()=>{
  assert.equal(peso(x1+margen,-170),0)
  const borde=peso(x1+margen/2,-170)
  assert.ok(borde>.4&&borde<.6)
- // Sin ?acabado nadie aparta los árboles: se montan como siempre.
+ // Con ?acabado=no nadie aparta los árboles: se montan como siempre.
  assert.equal(vivero.huerto,null)
 })
 test('los árboles nuevos ocupan lo mismo que los de antes y los lejanos pesan menos',()=>{
@@ -44,7 +45,11 @@ test('las dos capas de sombra y la curva de color encajan en la versión de Thre
  assert.match(luces,/NUM_DIR_LIGHT_SHADOWS != 2 && \( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS \)/)
  assert.match(T.ShaderChunk.tonemapping_pars_fragment,/AgXToneMapping\(color\)/)
 })
-test('sin ?acabado el juego no toca luces ni materiales',async()=>{
+test('el acabado viene puesto y con ?acabado=no el juego no toca luces ni materiales',async()=>{
+ const antes=Object.getOwnPropertyDescriptor(globalThis,'location')
+ const con=search=>{Object.defineProperty(globalThis,'location',{value:{search},configurable:true});return pedido()}
+ try{assert.deepEqual(['','?acabado','?acabado=antes','?acabado=no'].map(con),[true,true,true,false])}
+ finally{if(antes)Object.defineProperty(globalThis,'location',antes);else delete globalThis.location}
  const juego=await readFile('src/graphics/game.js','utf8')
  assert.match(juego,/const acabado=pedido\(\)\?piloto\(map,facade\.maps\):null/)
 })

@@ -83,7 +83,7 @@ function streets({plan,paving,asphalt,paint,height,strip}){
 
 function avenueTree({local,aparte,height,plants,rng},frame,{size,grass}){
  const h=size*.56,rad=size*.31
- // Con ?acabado, estos árboles se apartan para poder cambiarlos por los nuevos.
+ // Con el acabado puesto, estos árboles se apartan para poder cambiarlos por los nuevos.
  const cambia=aparte&&peso(frame[0],frame[1])>.5,copa=cambia?aparte:local
  const p=(shape,c,...args)=>(shape===box?local:copa)(frame,shape,c,...args)
  if(cambia)vivero.huerto.puestos.push({p:[frame[0],height(frame[0],frame[1]),frame[1]],kind:'castello',ancho:1,alto:size*.2,claro:1.5})

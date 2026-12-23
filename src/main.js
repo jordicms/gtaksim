@@ -629,7 +629,7 @@ function toggleAudio(){
     const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=0;o.connect(g).connect(ctx.destination);o.start();return {o,g:g.gain}
   }
   sound={ctx,motor:tone('triangle',48),bass:tone('sine',82),horn:tone('sine',368),bike:bikeSound(ctx)}
-  // Solo existe con ?acabado.
+  // No existe con ?acabado=no.
   window.acabadoPiloto?.partes.vida.sonar?.(ctx)
  }
  sound.enabled=!sound.enabled
