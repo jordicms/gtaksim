@@ -148,5 +148,54 @@
     "-2,6": "revisada",
     "-1,6": "revisada",
     "0,6": "revisada"
+  },
+  "D1": {
+    "-9,2": "revisada",
+    "-8,2": "revisada",
+    "-7,2": "revisada",
+    "-6,2": "revisada",
+    "-5,2": "revisada",
+    "-4,2": "revisada",
+    "-3,2": "revisada",
+    "-2,2": "revisada",
+    "-1,2": "revisada",
+    "0,2": "revisada",
+    "-9,3": "revisada",
+    "-8,3": "revisada",
+    "-7,3": "revisada",
+    "-6,3": "revisada"
+  },
+  "E1": {
+    "-9,7": "revisada",
+    "-8,7": "revisada",
+    "-7,7": "revisada",
+    "-6,7": "revisada",
+    "-5,7": "revisada",
+    "-4,7": "revisada",
+    "-3,7": "revisada",
+    "-2,7": "revisada",
+    "-1,7": "revisada"
+  },
+  "E2": {
+    "-8,8": "revisada",
+    "-7,8": "revisada",
+    "-6,8": "revisada",
+    "-5,8": "revisada",
+    "-4,8": "revisada",
+    "-3,8": "revisada",
+    "-2,8": "revisada",
+    "-1,8": "revisada",
+    "-5,9": "revisada",
+    "-4,9": "revisada",
+    "-3,9": "revisada",
+    "-2,9": "revisada",
+    "-1,9": "revisada"
+  },
+  "E3": {
+    "-5,10": "revisada",
+    "-4,10": "revisada",
+    "-3,10": "revisada",
+    "-2,10": "revisada",
+    "-1,10": "revisada"
   }
 }
