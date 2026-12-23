@@ -1,5 +1,6 @@
 import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPaso} from './viario/d8/rasante.js'
+import {sueloN340} from './viario/n340/terreno.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
@@ -178,7 +179,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
     // Bisect shared edges by their midpoint, including at a sector boundary.
     const corridor=height.corridor
-    if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)||cercaPaso(u,v,6.3)){
+    if(sueloN340(ground,x,z,color,height)){
+      // Terreno ajustado a los taludes y muros del enlace de Heliòpolis.
+    }else if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)||cercaPaso(u,v,6.3)){
       const center=pt(u,v)
       const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
       for(let j=0;j<4;j++){

@@ -4,6 +4,8 @@ import {nacional,ferrocarril,cotaN,cotaCV,cercaDesnivel,defensasBajas} from './r
 import {paso,cotaPaso,cercaPaso} from '../d8/rasante.js'
 import {pilares} from '../d8/puente.js'
 import {paso as gimeno,calzada} from '../e2/rasante.js'
+import {paso as parreta,cotaPuente,cercaObra} from '../n340/nivel.js'
+import {puente,bajoPuente,norteTronco,surTronco} from '../n340/trazas.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
 // de la ciudad conserva las reglas de la Comba y de las rampas privadas.
@@ -23,7 +25,11 @@ const c={...paso,id:23972586,cota:cotaPaso,pretil:.34,
 const d={...gimeno,id:101972181,suelo:calzada,pretil:.41,
  rampas:new Set([23945574,101972176]),inferiores:new Set(),nombre:'Pont de Gimeno Tomàs',
  caja:[-771,-738,1428,1462],acera:(t,d)=>d>1.4&&d<3.55?.12:0,bionda:1.63}
-const pasos=[a,b,c,d]
+// Enlace de Heliòpolis: la nacional sobre la Carrerassa de la Parreta.
+const e={...parreta,id:puente,cota:cotaPuente,pretil:.55,
+ rampas:new Set([norteTronco,surTronco]),inferiores:new Set([bajoPuente]),nombre:'Enllaç d’Heliòpolis',
+ caja:[-1360,-1340,3076,3122]}
+const pasos=[a,b,c,d,e]
 
 const zona=p=>p&&pasos.find(({caja:[x,u,z,v]})=>p[0]>x&&p[0]<u&&p[1]>=z&&p[1]<=v)
 const superior=(p,r)=>r?.id===p.id
@@ -140,7 +146,7 @@ export function niveles(s,base,terreno){
      if(!p)return base.pavement?.(q)??0
      return p.acera&&Math.abs(p.s(...q))<=p.l/2?p.acera(p.s(...q),p.d(...q)):0
    },
-   grade(q){if(cercaDesnivel(...q,0)||cercaPaso(...q,0))return heightFor(s)},
+   grade(q){if(cercaDesnivel(...q,0)||cercaPaso(...q,0)||cercaObra(...q))return heightFor(s)},
    travel(r){base.travel(r);coche=pasos.some(p=>superior(p,r));pie=false;update()},
    exit(){base.exit();pie=coche},
    board(v){base.board(v);coche=high(v);pie=false;update()}}
