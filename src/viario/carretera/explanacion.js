@@ -11,11 +11,13 @@
 //   fuerza   (s) → 0 deja el terreno como está, 1 impone la cota.
 //   manda    la plataforma gana a cualquier otra que se le cruce.
 //   vale     (x, z) → false donde no hay plataforma (el vano de un puente).
-// `llano(x, z)` marca las isletas entre ramales: allí la tierra apenas sube.
+// `llano(x, z)`, de 0 a 1, marca las isletas entre ramales: allí la tierra apenas sube.
 const CELDA=12,ALCANCE=30
 const num=f=>typeof f==='function'?f:()=>f
 
-export function explanacion(corredores,{llano=()=>false}={}){
+// Pasado el extremo de un eje ya no hay calzada, solo tierra a su cota.
+const firme=({s,c})=>s>.01&&s<c.eje.length-.01
+export function explanacion(corredores,{llano=()=>0}={}){
  const lista=corredores.map(c=>({talud:.5,...c,izq:num(c.semi[0]),der:num(c.semi[1]),fuerza:c.fuerza??(()=>1)}))
  const rejilla=new Map(),clave=(x,z)=>Math.floor(x/CELDA)*10000+Math.floor(z/CELDA)
  let caja=[Infinity,-Infinity,Infinity,-Infinity]
@@ -50,7 +52,7 @@ export function explanacion(corredores,{llano=()=>false}={}){
  function nivel(x,z,natural,fuera=false){
    const r=cerca(x,z)
    if(!r)return natural
-   const suave=llano(x,z)?.12:1
+   const suave=1-.88*llano(x,z)
    let suma=0,peso=0,L=-Infinity,U=Infinity,a,b
    for(const {c,s,lado,e:real} of r){
      const y=natural+(c.cota(s)-natural)*c.fuerza(s)
@@ -69,7 +71,7 @@ export function explanacion(corredores,{llano=()=>false}={}){
    const d=a.e+b.e
    return d<1e-6?(a.y+b.y)/2:(a.y*b.e+b.y*a.e)/d
  }
- return {lista,cerca,nivel,dentro:(x,z)=>!!cerca(x,z)?.some(h=>h.e<=0)}
+ return {lista,cerca,nivel,dentro:(x,z)=>!!cerca(x,z)?.some(h=>h.e<=0&&firme(h))}
 }
 
 // Malla del terreno ajustada a los bordes de las plataformas. Una rejilla
@@ -114,7 +116,11 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
      // Bajo el firme la tierra no estorba y evita rendijas en las cuñas. Junto a
      // un muro sí taparía la calzada: allí se corta en el mismo borde.
      const [m,o]=[(a[0]+b[0]+c[0])/3,(a[2]+b[2]+c[2])/3],r=obra.cerca(m,o)
-     if(!r?.some(({c,s,lado,e})=>e<((c.pie?.(s,lado)??0)>.05||(c.muro?.(m,o)??0)>.05?0:-1.3)))capa.tri(a,b,c,color)
+     if(!r?.some(({c,s,lado,e})=>firme({c,s})&&e<((c.pie?.(s,lado)??0)>.05||(c.muro?.(m,o)??0)>.05?0:-1.3))){
+       // Al llevar un vértice al borde, un triángulo puede darse la vuelta.
+       if((b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])<=0)capa.tri(a,b,c,color)
+       else capa.tri(a,c,b,color)
+     }
    }
    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
      const [a,b,c,d]=[vertice(i0+i,j0+j),vertice(i0+i,j0+j+1),vertice(i0+i+1,j0+j+1),vertice(i0+i+1,j0+j)]

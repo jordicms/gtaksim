@@ -9,7 +9,7 @@ import {trazado} from '../src/viario/carretera/trazado.js'
 import {encadena,calzadas,libres} from '../src/viario/carretera/tronco.js'
 import {bionda,barrera,barandilla,solidoLineal} from '../src/viario/carretera/barreras.js'
 import {vista as alta} from '../src/viario/carretera/vista.js'
-import {paso,cotaPuente,cercaParreta,obra,enVano} from '../src/viario/n340/nivel.js'
+import {paso,cotaPuente,cercaParreta,obra,enVano,muretes} from '../src/viario/n340/nivel.js'
 import {sueloN340} from '../src/viario/n340/terreno.js'
 import {puente,bajoPuente,norteTronco,surTronco,ramales} from '../src/viario/n340/trazas.js'
 import {ramalesH,ramalesMenores,anilloH,anilloP,brazosH,brazosP} from '../src/viario/n340/secciones.js'
@@ -116,6 +116,7 @@ test('N-340 · la malla fina del terreno cierra con las celdas de seis metros',(
    }else finas+=caras.length>antes
  }
  assert.ok(finas>200)
+ assert.ok(caras.every(([a,b,c])=>(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])<=0),'Triángulo del revés')
  // Sin huecos: fuera de las plataformas, todo punto tiene suelo encima o debajo.
  const celdas=new Map()
  for(const t of caras){
@@ -134,6 +135,13 @@ test('N-340 · el terreno ajustado queda dentro del enlace y se une al natural s
    if(cercaParreta(x,z)&&cercaParreta(x-5,z)&&cercaParreta(x+5,z)&&cercaParreta(x,z-5)&&cercaParreta(x,z+5))continue
    if(!cercaParreta(x,z))continue
    assert.ok(Math.abs(height(x,z)-height.natural(x,z))<.25,x+','+z+': '+(height(x,z)-height.natural(x,z)))
+ }
+ // Donde no hay muro, la tierra arranca a ras de la carretera.
+ const e=obra.lista.find(c=>c.nombre==='Parreta').eje
+ for(let t=30;t<330;t+=2)for(const k of [-1,1]){
+   const [x]=e.at(t);if(muretes.some(([l,a,b])=>l===k&&x<a+1.5&&x>b-1.5)||x<-1341&&x>-1361)continue
+   const [p,q]=[4.8,5.05].map(d=>height(...e.at(t,k*d)))
+   assert.ok(Math.abs(p-q)<.2,'Resalte sin muro en '+e.at(t,k*5)+': '+(q-p))
  }
  for(const {eje,z} of ramales)assert.ok(Math.abs(height(...eje.at(eje.length/2))-z(eje.at(eje.length/2)[1]))<.6)
  assert.ok(cotaPuente(0)>25)

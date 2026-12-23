@@ -38,8 +38,8 @@ const piso=tabla([[-1500,0],[-1470,1.1],[-1412,1.4],[-1392,1.5],[-1366,1.5],[-13
 // Tramos de muro de cada margen, [lado, X inicial, X final]. Entre ellos se abren
 // los ramales. El muro nace y muere a ras de tierra en sus tres últimos metros.
 export const muretes=[[1,-1199,-1291],[1,-1326,-1343],[1,-1358,-1366],[1,-1405.5,-1492],[-1,-1199,-1289],[-1,-1329,-1343],[-1,-1359,-1371],[-1,-1418,-1492]]
-const bajoVano=x=>x<-1343&&x>-1359
-const tapia=(x,k)=>bajoVano(x)?1:Math.max(0,...muretes.filter(m=>m[0]===k).map(([,a,b])=>Math.min(1,(a===-1358||a===-1359?9:a-x)/3,(b===-1343?9:x-b)/3)))
+// Junto al vano no mueren: siguen por debajo del puente hasta el estribo.
+const tapia=(x,k)=>Math.max(0,...muretes.filter(m=>m[0]===k).map(([,a,b])=>Math.min(1,((a< -1350&&a> -1360?-1340:a)-x)/3,(x-(b===-1343?-1362:b))/3)))
 
 // Isletas entre ramales, con algo de holgura: la tierra queda casi llana.
 const dentroDe=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [[a,b],[u,v]]=[p[i],p[j]];if((b>z)!==(v>z)&&x<(u-a)*(z-b)/(v-b)+a)c=!c}return c}
@@ -61,6 +61,16 @@ const enlazada=r=>{
    return v
  }
 }
+// 1 dentro de la isleta y 0 a cinco metros, para que el césped no haga escalón.
+const holgura=(p,x,z)=>{
+ if(dentroDe(p,x,z))return 1
+ let d=Infinity
+ for(let i=0;i<p.length;i++){
+   const [a,b]=[p[i],p[(i+1)%p.length]],u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(z-a[1])*v)/(u*u+v*v)))
+   d=Math.min(d,Math.hypot(x-a[0]-u*t,z-a[1]-v*t))
+ }
+ return 1-suave(0,5)(d)
+}
 export const obra=explanacion([
  {nombre:'N-340',eje:ejeTronco,semi:[enZ(mar),enZ(monte)],talud:.42,manda:true,
    cota:s=>cotaTronco(ejeTronco.at(s)[1]),fuerza:s=>{const z=ejeTronco.at(s)[1];return norte(z)*sur(z)},
@@ -76,7 +86,7 @@ export const obra=explanacion([
  ...ramales.map(r=>({nombre:r.nombre,eje:r.eje,semi:[3.1,3.1],talud:.45,cota:enlazada(r),
    // Muro de contención por fuera del ramal que baja de la nacional al este.
    pie:r.nombre==='salida este'?(s,k)=>{const z=r.eje.at(s)[1];return k>0&&z<3127?Math.min(2,(3127-z)*.2,(z-3068)*.25):0}:undefined}))
-],{llano:(x,z)=>x<-1296&&x>-1404&&z>3063&&z<3138&&llanos.some(p=>dentroDe(p,x,z))})
+],{llano:(x,z)=>x<-1290&&x>-1410&&z>3057&&z<3144?Math.max(...llanos.map(p=>holgura(p,x,z))):0})
 export const cercaParreta=(x,z,r=0)=>x> -1605-r&&x< -1190+r&&z>2888-r&&z<3400+r
 // Desmonte de la N-340 al norte (Z −2650…−2440). El relieve general tenía allí
 // escalones de hasta 6 m en plena calzada. La rasante es estimada.
