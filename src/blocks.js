@@ -20,6 +20,7 @@ import {pinarFinish} from './pinarFinish.js'
 import {nordFinish} from './nordFinish.js'
 import {plazaFinish} from './plazaFinish.js'
 import {ribaltaFinish} from './ribaltaFinish.js'
+import {tonoDeCasa} from './costuras/tonos.js'
 import {hotelFinish} from './hotelBlocks.js'
 import {skinStyle,courses} from './housing.js'
 import {inTown} from './streets.js'
@@ -235,7 +236,7 @@ export function recipe(group,cx,cz,height,edge,survey){
    if(high?.endWall)block.endWall=high.endWall
    // A face that measures its own terraces replaces the inferred ones.
    if(high?.balcony&&!elevations?.[high.balcony.index]?.ownTerraces)block.balcony=high.balcony
-   const family=high?.finish??survey?.finishes?.get(b)
+   const family=high?.finish??survey?.finishes?.get(b)??tonoDeCasa(b)
    if(family)block.family=family
    const veranda=survey?.verandas?.get(b)
    if(veranda)block.veranda=veranda

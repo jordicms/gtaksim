@@ -138,6 +138,8 @@ import {alzadosDSur} from '../parcelasD/sur/alzados.js'
 import {alzadosENorte} from '../parcelasE/norte/alzados.js'
 import {alzadosECentro} from '../parcelasE/centro/alzados.js'
 import {alzadosESur} from '../parcelasE/sur/alzados.js'
+import {lidl} from '../costuras/lidl.js'
+import {carasCosturas} from '../costuras/caras.js'
 import {aulas} from '../parcelasB3/aulas.js'
 import {tirantB3} from '../parcelasB3/tirant.js'
 import {casasSalmon} from '../parcelasB3/salmon.js'
@@ -210,7 +212,9 @@ export const surveyedFaces=[
  ...mirador,...hileras,...porche,...canalon,...vidriera,...gran,...capotas,
  ...palmitos,...escalera,...aljibe,...alicatado,...postigos,...via,...arqueria,
  ...historica,...villas,...peris,...chornet,...travesia,...angelita,...estacion,
- ...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors
+ ...estatut,...union,...oliver,...bayer,...laterales,...tomas,...dolors,
+ // Always last: they complete buildings already measured above.
+ ...lidl,...carasCosturas
 ]
 export function edgeId({p,levels},i){
  return [p[i],p[(i+1)%p.length],levels].join('/')

@@ -45,7 +45,7 @@ finca(4694,F,{...madera,mira:90,hierro:'#8a4a38',tejas:[15776],b:'~N3',a:'~T3.8'
  vol:{15777:{rumbos:{O:{b:'~V1.2#nogal',a:'~V1.2x1.4#nogal'},E:{a:''},N:{a:'',b:''},S:{a:'',b:''}}}},suelos:[15778,15779]})
 // Bayrén: las siete piezas de la torre ya están hechas a mano en
 // coastalEnds.js, con sus terrazas de esquina. Aquí solo van las marquesinas.
-finca(4677,F,{tone:'#d4e5bb',salta:[15690,15692,15693,15694,15695,15696,15697],cocheras:{15689:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2},15691:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2}}})
+finca(4677,F,{tone:'#a9cba8',salta:[15690,15692,15693,15694,15695,15696,15697],cocheras:{15689:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2},15691:{chapa:'#c9c5b9',postes:'#e6e4dc',paso:5.2}}})
 
 // ─── Sant Roc: ocho casas pareadas de hastial común ───
 // Cada pareja comparte cubierta: el agua baja desde la medianera.

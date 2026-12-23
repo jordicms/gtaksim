@@ -5,7 +5,11 @@ import {ShapeUtils,Vector2} from 'three'
 import {dist} from './geo.js'
 import {stripedCanopy} from './rowHomes.js'
 
-const ivory='#fffdf2',jade='#2b5546',mint='#d4e5bb',steel='#817d73'
+// Mint and sand follow the 2017 cadastral photographs of both plots. Sant Roc
+// keeps its white slabs; on les Barraques parapets and arches share the sand.
+const ivory='#fffdf2',jade='#2b5546',mint='#a9cba8',steel='#817d73'
+const sand='#d8cbb4',rim='#e6dcc8'
+const slabOf=site=>site==='barraques'?rim:ivory
 const roc={
  15690:{bands:[11]},
  15692:{corner:[0,1]},
@@ -22,8 +26,8 @@ const barraques={
 }
 const sites={
  '2a9bd1ff-b45c38a2':{site:'roc',tint:mint,datum:[-363.4,1638.9],ends:roc},
- 'd6b9fa3b-de147e44':{site:'barraques',tint:ivory,datum:[-269.5,1658.5],ends:barraques},
- 'b6ac4e3d-de147e44':{site:'barraques',tint:ivory,datum:[-264.3,1614.8],ends:barraques}
+ 'd6b9fa3b-de147e44':{site:'barraques',tint:sand,datum:[-269.5,1658.5],ends:barraques},
+ 'b6ac4e3d-de147e44':{site:'barraques',tint:sand,datum:[-264.3,1614.8],ends:barraques}
 }
 export const checkedTower=signature=>sites[signature]
 
@@ -39,7 +43,7 @@ export function parapetRails(front,site,left,end,y,far){
      }
    }
  }else{
-   front(ivory,left,end,y,y+.703)
+   front(rim,left,end,y,y+.703)
    front(steel,left,end,y+1.016,y+1.072,.053)
    if(!far){
      for(const h of [.756,.893])front(steel,left,end,y+h,y+h+.038,.053)
@@ -91,7 +95,7 @@ export function endWall(surface,block,i,far,outside){
    front(tint,0,w,0,step-.166)
    for(let k=1;k<=levels;k++){
      const y=k*step
-     front(ivory,0,w,y-.166,y)
+     front(slabOf(site),0,w,y-.166,y)
      if(k===levels)break
      parapetRails(front,site,0,w,y,far)
      if(site==='roc'&&enclosed(k,salt)){
@@ -101,9 +105,8 @@ export function endWall(surface,block,i,far,outside){
    }
    return true
  }
- const body=site==='roc'&&[0,2,5,34,36].includes(i)?'#e5e6bd':tint
- outside(surface,pt(0,0),pt(w,0),pt(w,h),pt(0,h),body,far?Math.round(w/3.15):0,far?levels:0)
- if(!returns)for(let k=1;k<=levels;k++)front(ivory,0,w,k*step-.178,k*step,-.027)
+ outside(surface,pt(0,0),pt(w,0),pt(w,h),pt(0,h),tint,far?Math.round(w/3.15):0,far?levels:0)
+ if(!returns)for(let k=1;k<=levels;k++)front(slabOf(site),0,w,k*step-.178,k*step,-.027)
  return true
 }
 
@@ -147,7 +150,7 @@ export function endTrim(writer,block){
  }
 }
 
-// The top storey of the white blocks has a pair of arched openings.
+// The top storey of the sand blocks has a pair of arched openings.
 // The wall's base may be several metres above zero. Project the top
 // edge with the same local datum as the arch to keep its opening clear.
 export function archedOpening(tops,pt,l,r,spring,crown,top,far){
@@ -158,7 +161,7 @@ export function archedOpening(tops,pt,l,r,spring,crown,top,far){
  }
  for(let i=0;i<n;i++){
    const a=at(i,0),b=at(i+1,0)
-   tops.quad(a,[a[0],lintel,a[2]],[b[0],lintel,b[2]],b,ivory,0,0)
+   tops.quad(a,[a[0],lintel,a[2]],[b[0],lintel,b[2]],b,rim,0,0)
    if(!far)tops.quad(a,b,at(i+1,.159),at(i,.159),'#ddcfb6',0,0)
  }
 }

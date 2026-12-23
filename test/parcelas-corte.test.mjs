@@ -182,7 +182,8 @@ test('La Corte · cinco cierres enrasados y giro a pie del 62 al 62 B',()=>{
    const {point,length}=lineFrame({a:ring[(i+1)%ring.length],b:ring[i]})
    const openings=f.screenWall?.door?[f.screenWall.door]:
      f.loggias?.filter(t=>t.from===0&&t.wall<.275).map(t=>[t.t*length,t.w])??
-     f.ground?.map(([t,w])=>[t*length,w])??[]
+     // A closure reaches the floor; the patio windows have a sill.
+     f.ground?.filter(([,,,sill])=>sill<.1).map(([t,w])=>[t*length,w])??[]
    for(const [u]of openings){
      round(id+'.'+i,[point(u,-1.757),point(u,-.366)])
      assert.equal(s.walkable(point(u,.032)),false)

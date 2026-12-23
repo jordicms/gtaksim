@@ -5,6 +5,7 @@ import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
 import {lotColours} from './parcelasA/suelo.js'
 import {exteriors} from './parcelasA/exterior.js'
+import {besideWalls} from './costuras/copas.js'
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
 import {numberTiles} from './enamel.js'
 import {limestone} from './limestone.js'
@@ -304,7 +305,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
   const trim=cell.plots.length||cell.entrances.length||cell.lots.length?fenceDetails(root):null
-  if(cell.lots.length)exteriors(cell.lots,b,trim,height,root,forest,foliage,props)
+  if(cell.lots.length)exteriors(cell.lots,b,trim,height,root,besideWalls(forest,solid),foliage,props)
   const masonry=cell.entrances.length||cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
   if(cell.entrances.length){
     const row=cell.entrances.find(t=>t.j===1)
