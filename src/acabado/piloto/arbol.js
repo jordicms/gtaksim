@@ -155,12 +155,12 @@ export function arboles(scene,sol,huerto,small){
      `)
  }
  const tmp=new T.Object3D(),n=huerto.puestos.length
- const puestos=huerto.puestos.map(({p,ancho})=>{
+ const puestos=huerto.puestos.map(({p,ancho,alto=4.5,claro=1})=>{
    // Alrededor de la altura y anchura del árbol al que sustituye.
-   const r=random(Math.round(p[0]*31)*193+Math.round(p[2]*17)>>>0),h=4.5+1.05*r(),w=h*(.66+.2*ancho)*(.88+.2*r())
+   const r=random(Math.round(p[0]*31)*193+Math.round(p[2]*17)>>>0),h=alto+1.05*r()*alto/4.5,w=h*(.66+.2*ancho)*(.88+.2*r())
    tmp.position.set(...p);tmp.rotation.set((r()-.5)*.07,r()*2*PI,(r()-.5)*.07);tmp.scale.set(w,h,w*(.93+.14*r()));tmp.updateMatrix()
    const t=.82+.26*r()
-   return {p,k:casillaDe(p[0],p[2]).join(),porte:r()*portes.length|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar(.85+.28*r()),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
+   return {p,k:casillaDe(p[0],p[2]).join(),porte:r()*portes.length|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar((.85+.28*r())*claro),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
  })
  // Dos lotes, madera y hojas, con todos los portes y distancias dentro: dos
  // llamadas de dibujo sea cual sea el reparto.

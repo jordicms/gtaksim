@@ -6,7 +6,7 @@ import {random} from '../../geo.js'
 // aspereza: así todo el mobiliario comparte un solo material.
 const {PI,cos,sin,hypot,round,max,min}=Math
 const V=(x,y,z)=>new T.Vector3(x,y,z)
-class Pieza{
+export class Pieza{
  p=[];n=[];c=[];i=[]
  vert(p,n,c){this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.c.push(...c);return this.p.length/3-1}
  cara(q,n,c){const k=q.map(p=>this.vert(p,n,c));for(let j=2;j<k.length;j++)this.i.push(k[0],k[j-1],k[j])}
@@ -72,7 +72,7 @@ class Pieza{
    return g
  }
 }
-const tinta=(hex,rug,f=1)=>{const c=new T.Color(hex);return [c.r*f,c.g*f,c.b*f,rug]}
+export const tinta=(hex,rug,f=1)=>{const c=new T.Color(hex);return [c.r*f,c.g*f,c.b*f,rug]}
 const hierro=tinta('#22332f',.5),hierroClaro=tinta('#2c403b',.46),junta=tinta('#17211f',.7)
 const zinc=tinta('#8d9596',.5),zincOscuro=tinta('#6b7374',.6)
 

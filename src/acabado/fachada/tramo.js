@@ -227,11 +227,13 @@ export function tramo({scene,renderer,world},maps,small){
  // La fachada antigua está fundida con las vecinas. Se aplastan solo sus
  // triángulos, y las piezas sueltas a escala cero; al volver se restauran.
  // Los bajos comerciales conservan su escaparate: ahí se empieza en la imposta.
- function dentro(c,x,margen){
+ // `alto` es para los paños que suben por encima del bajo: algunos arrancan un
+ // palmo por debajo de la imposta y se quedaban puestos delante de la nueva.
+ function dentro(c,x,margen,alto){
    p.copy(x).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),{mitad,height,level,tienda,fondo,arriba,atras,falso,nichos}=c.marco
    if(c.marco.fajas.some(([t,w,a,b])=>v>.02&&v<.06&&p.y>a&&p.y<b&&Math.abs(u-t)<w))return !(tienda&&p.y<level-.13)
-   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-.13:-4))return false
+   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?.65:.13):-4))return false
    if(v<(falso&&p.y>height-falso[0]*level-.1?-falso[1]-.12:p.y>height-.06?-atras:-.03)&&!nichos.some(([l,r,b,t,d])=>u>l&&u<r&&p.y>b&&p.y<t&&v>-d))return false
    return !(v>.06&&c.salvo.some(([a,y,w,h])=>Math.abs(u-a)<w&&p.y>y-.07&&p.y<y+h+.07))
  }
@@ -250,7 +252,7 @@ export function tramo({scene,renderer,world},maps,small){
      if(o.isInstancedMesh){o.getMatrixAt(i,m);q.setFromMatrixPosition(m)}
      else v.forEach((x,h)=>x.fromBufferAttribute(pos,ind?ind.array[j+h]:j+h))
      for(const c of cerca){
-       if(!(o.isInstancedMesh?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03))))continue
+       if(!(o.isInstancedMesh?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03,Math.max(v[0].y,v[1].y,v[2].y)>c.o.y+c.marco.level+.6))))continue
        if(!nuevos.has(c))nuevos.set(c,o.isInstancedMesh?[]:Object.assign([],{pos,ind}))
        nuevos.get(c).push(o.isInstancedMesh?[i,m.clone()]:ind?[j,[0,1,2].map(h=>ind.array[j+h])]:[j,v.map(x=>x.toArray())])
        break

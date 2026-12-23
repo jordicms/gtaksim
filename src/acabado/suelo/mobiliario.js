@@ -7,6 +7,7 @@ import {farola,vidrioFarola,banco,alcorque,bolardo,hito,poste,mata,canto} from '
 import {calcos,celda} from './calcos.js'
 import {enTramo} from './plano.js'
 import {calles} from '../calles/indice.js'
+import {formasAvenida,sitiosAvenida,eraDeAvenida,vidrioBrazo} from './avenida.js'
 
 const {PI,cos,sin,hypot,abs,round,max}=Math
 const junto=(lista,x,z,d)=>lista.some(t=>abs(t.p[0]-x)<d&&abs(t.p[1]-z)<d)
@@ -24,9 +25,10 @@ export function sitios(survey,ejes,calle){
      if(quiere.bolardos&&t.kind==='bollard'&&t.detail!=='stone')bolardos.push({p:t.p,a:t.a})
      if(quiere.bolardos&&t.kind==='peg'&&t.detail!=='verde')hitos.push({p:t.p,a:t.a})
    }
-   return {senales,bolardos,hitos,
+   const {alcorques,...avenida}=sitiosAvenida(survey,quiere,dentro)
+   return {senales,bolardos,hitos,...avenida,
      farolas:[...quiere.farolas?fixtures.filter(f=>f.type==='lamp'&&f.kind===quiere.farolas).map(({p,yaw})=>({p,a:yaw})):[],...quiere.plaza?plaza.lamps.map(p=>({p,a:.09})):[]],
-     arboles:quiere.alcorques?fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)})):[]}
+     arboles:quiere.alcorques?fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)})).concat(alcorques.map(t=>({...t,lado:1.39}))):[]}
  }
  // En un cruce, cada pieza es de la primera calle registrada que la pide.
  const suyo=de(calle)
@@ -89,12 +91,12 @@ function almacen(){
 }
 
 // Las formas y el material valen para todas las calles: se hacen una vez.
-let formas,material,vidrio,gv
+let formas,material,vidrio,gv,gvBrazo
 function preparar(mat){
  if(formas)return
  // Cada tipo tiene versión de cerca y ligera.
  formas={banco:[banco(),banco(true)],farola:[farola(),farola(true)],alcorque:[alcorque(),alcorque(true)],bolardo:[bolardo()],hito:[hito()],
-   disco:[poste('disco',.74)],discoG:[poste('disco',.8)],cuadro:[poste('cuadro',.74)],mata0:[mata(0)],mata1:[mata(1)],mata2:[mata(2)],piedra0:[canto(0)],piedra1:[canto(1)]}
+   disco:[poste('disco',.74)],discoG:[poste('disco',.8)],cuadro:[poste('cuadro',.74)],mata0:[mata(0)],mata1:[mata(1)],mata2:[mata(2)],piedra0:[canto(0)],piedra1:[canto(1)],...formasAvenida()}
  material=new T.MeshStandardMaterial({vertexColors:true,metalness:0,side:T.DoubleSide})
  material.customProgramCacheKey=()=>'suelo-mobiliario'
  material.onBeforeCompile=shader=>{
@@ -113,7 +115,7 @@ function preparar(mat){
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.17,.13),pie*.3);
      `).replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(vColor.a+am*.25+pie*.2,.25,1.);')
  }
- gv=vidrioFarola();vidrio=new T.MeshStandardMaterial({color:'#d9d5c6',roughness:.32,emissive:'#ffc98a',emissiveIntensity:0,side:T.DoubleSide})
+ gv=vidrioFarola();gvBrazo=vidrioBrazo();vidrio=new T.MeshStandardMaterial({color:'#d9d5c6',roughness:.32,emissive:'#ffc98a',emissiveIntensity:0,side:T.DoubleSide})
 }
 // El mobiliario de una calle. Se levanta por pasos al acercarse y se suelta al irse.
 export function* mobiliario(ctx,survey,ejes,tapado,calle){
@@ -127,7 +129,10 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const filas=[]
  const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
  for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
- for(const {p,a} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12})
+ for(const {p,a,lado=1} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12,e:lado,e2:1})
+ for(const {p,a} of S.brazos)poner('brazo',p,a,{tono:.92+.16*r(),pasa:20})
+ for(const {p,a} of S.listones)poner('listones',p,a,{tono:.88+.2*r(),pasa:13})
+ for(const {p,a} of S.corros)poner('corro',p,a)
  for(const {p,a} of S.bolardos)poner('bolardo',p,a)
  for(const {p,a} of S.hitos)poner('hito',p,a,{tono:.86+.14*r()})
  for(const {p,a,forma,lado} of S.senales)poner(forma==='disco'&&lado>.75?'discoG':forma,p,a)
@@ -174,11 +179,13 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  // Una calle puede no traer muebles nuevos: un lote vacío no tiene ni color y no compila.
  if(filas.length)scene.add(lote)
  // Vidrio de los faroles: de noche se enciende con la calle.
- const cristales=new T.InstancedMesh(gv,vidrio,Math.max(1,S.farolas.length))
- cristales.count=S.farolas.length
- filas.filter(f=>f.tipo==='farola').forEach((f,i)=>cristales.setMatrixAt(i,f.m))
+ const cristales=[['farola',gv],['brazo',gvBrazo]].map(([tipo,g])=>{
+   const suyas=filas.filter(f=>f.tipo===tipo),v=new T.InstancedMesh(g,vidrio,Math.max(1,suyas.length))
+   v.count=suyas.length;suyas.forEach((f,i)=>v.setMatrixAt(i,f.m))
+   v.name='Vidrio de farolas';v.computeBoundingSphere();return v
+ }).filter(v=>v.count)
  yield
- cristales.name='Vidrio de farolas';cristales.computeBoundingSphere();scene.add(cristales)
+ if(cristales.length)scene.add(...cristales)
 
  const K=[]
  const anadir=(n,[x,z],giro,w,d,y,otro)=>suelo.cruces?.some(c=>collides(c,x,z,0))||K.push({celda:n,p:[x,cota(x,z)+y,z],giro,w,d,...otro})
@@ -215,15 +222,16 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
 
  // Lo de antes, que se aparta pieza a pieza.
  const guardado=almacen()
- const piezas=new Set([tube,box,cone,ball]),moviles=[]
+ const piezas=new Set([tube,box,cone,ball]),moviles=[],focos=[...S.farolas,...S.brazos.map(b=>({p:b.foco}))],deAvenida=eraDeAvenida({...S,alcorques:S.arboles.filter(t=>t.lado)},{box,tube},junto)
  yield* guardado.apartar(scene,dentro,(o,x,y,z,e,k)=>{
    const g=o.geometry
    if(o.material.isMeshBasicMaterial){
      if(g.type!=='IcosahedronGeometry')return false
-     if(small&&!o.frustumCulled){if(!moviles.some(m=>m.o===o))moviles.push({o,...reordenadas(o,(x,z)=>junto(S.farolas,x,z,.02))});return false}
-     return junto(S.farolas,x,z,.02)
+     if(small&&!o.frustumCulled){if(!moviles.some(m=>m.o===o))moviles.push({o,...reordenadas(o,(x,z)=>junto(focos,x,z,.02))});return false}
+     return junto(focos,x,z,.02)
    }
    if(!piezas.has(g))return false
+   if(deAvenida(g,x,y,z,e,k))return true
    if(junto(S.farolas,x,z,.17))return true
    if(g===tube&&(junto(S.bolardos,x,z,.03)||junto(S.hitos,x,z,.03)||junto(S.senales,x,z,.03)))return true
    return g===box&&junto(S.arboles,x,z,.02)&&e[k+5]<.12
@@ -232,12 +240,12 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  return {lote,tapas,bancos,filas,guardado,
    soltar(){
      this.activar(false)
-     for(const m of [lote,cristales,tapas]){scene.remove(m);m.dispose()}
+     for(const m of [lote,...cristales,tapas]){scene.remove(m);m.dispose()}
      // El vidrio y las formas son de todas las calles.
      tapas.geometry.dispose();vacio.dispose()
    },
    activar(on){
-     for(const m of [lote,cristales,tapas])m.visible=on
+     for(const m of [lote,...cristales,tapas])m.visible=on
      guardado.poner(!on);for(const m of moviles)m.poner(!on)
      for(const {o,g} of bancos){const f=on?vacio:g;if(o.geometry!==f){scene.remove(o);o.geometry=f;o.boundingSphere=null;scene.add(o)}}
    },
