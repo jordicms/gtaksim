@@ -74,30 +74,37 @@ function theatre({batch,glass,letters,height,lights,square}){
 }
 
 function townHall({batch,glass,letters,height,lights,palm,square,plants}){
- const base=height(-1032.8,-282.85)
- const {w,p,pane,label,slab}=facade(batch,glass,letters,[-1042.7,-287],[-1022.9,-278.7],base)
- const mid=w*.5,ochre='#c7ae87'
+ const base=height(-1032.8,-282.85),ochre='#c7ae87'
  // A recessed ground floor under two glazed storeys. The curtain wall
  // continues over the step in the original three-part cadastral profile.
- slab(sand,mid,6.45,.055,w+.07,6.39,.24)
- slab(ochre,mid,1.31,.025,w,4.24,.148)
- for(let row=0;row<3;row++){
-   const y=1.94+row*3.01
-   for(let j=0;j<12;j++){
-     const x=.94+j*(w-1.88)/11
-     pane(x,y,.205,1.61,row?1.87:2.79,row?'#455663':'#283a42')
-     slab(ivory,x,y,.245,.044,row?1.93:2.91,.083)
-     slab('#d7bc91',x,y+(row?1:0),.32,1.73,row?.193:.07,.49)
+ // The Catastro photo shows the same bands turning the corner; the spacing
+ // on the sides and the back is estimated from the front.
+ const ring=[[-1042.7,-287],[-1022.9,-278.7],[-1013.2,-301.8],[-1032.9,-310.1]]
+ const [front]=ring.map((a,side)=>{
+   const f=facade(batch,glass,letters,a,ring[(side+1)%4],base),{w,pane,slab}=f,mid=w*.5
+   const bays=side?Math.round((w-1.88)/4.9)*3:12
+   slab(sand,mid,6.45,.055,w+.07,6.39,.24)
+   slab(ochre,mid,1.31,.025,w,4.24,.148)
+   for(let row=0;row<3;row++){
+     const y=1.94+row*3.01
+     for(let j=0;j<bays;j++){
+       const x=.94+j*(w-1.88)/(bays-1)
+       pane(x,y,.205,1.61,row?1.87:2.79,row?'#455663':'#283a42')
+       slab(ivory,x,y,.245,.044,row?1.93:2.91,.083)
+       slab('#d7bc91',x,y+(row?1:0),.32,1.73,row?.193:.07,.49)
+     }
+     for(let j=0;j<=bays;j++){
+       const x=.033+j*(w-.066)/bays,large=j%3===0
+       slab(large?sand:ochre,x,y,.35,large?.32:.173,3.05,large?.68:.49)
+     }
+     slab(sand,mid,y+1.41,.379,w+.41,.87,.82)
+     slab('#ad9369',mid,y+1.01,.433,w+.46,.083,.9)
    }
-   for(let j=0;j<=12;j++){
-     const x=.033+j*(w-.066)/12,large=j%3===0
-     slab(large?sand:ochre,x,y,.35,large?.32:.173,3.05,large?.68:.49)
-   }
-   slab(sand,mid,y+1.41,.379,w+.41,.87,.82)
-   slab('#ad9369',mid,y+1.01,.433,w+.46,.083,.9)
- }
- slab('#735f4a',mid,9.92,-.17,w+1,.24,2.77)
- slab(ivory,mid,10.05,-.17,w+1.18,.106,2.94)
+   slab('#735f4a',mid,9.92,-.17,w+1,.24,2.77)
+   slab(ivory,mid,10.05,-.17,w+1.18,.106,2.94)
+   return f
+ })
+ const {w,p,label,slab}=front,mid=w*.5
  slab('#dcc39a',mid,3.44,.94,7.53,.61,1.11)
  label('AJUNTAMENT',mid,3.42,1.519,5.63,.69,null,'#3b3b37')
  for(const k of [-1,1]){
