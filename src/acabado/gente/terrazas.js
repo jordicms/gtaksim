@@ -8,7 +8,8 @@ import {tablePoints,stalls} from '../../shopStands.js'
 import {geometrias,material} from './muebles.js'
 import {dado} from './elenco.js'
 
-// Muebles de las terrazas de Sant Tomàs, cada uno donde estaba el antiguo.
+// Muebles de las terrazas de cada calle, cada uno donde estaba el antiguo.
+// La ficha de la calle dice de qué plan salen y qué locales sacan mesas.
 // Los antiguos van en lotes compartidos: se encogen a cero solo esas piezas y
 // se devuelven al alternar.
 export const PISO=.088,ASIENTO=.45,TABLERO=.74,HOLGURA=.747
@@ -17,10 +18,10 @@ export const mesasDe=plan=>plan.dining.map(({q,origin,palette,y},i)=>({p:q,orige
 // Mesas de los locales, pegadas a la fachada y con las sillas a lo largo.
 // Hoy están vacías: se sientan vecinos según la hora, dentro de su hueco.
 const TURNOS=[[8.6,11.9],[12.4,16.2],[17.1,19.6],[19.9,23.6]]
-export function mesasDeLocal(map){
+export function mesasDeLocal(map,q){
  const out=[]
  for(const row of catalog){
-   if(!row.tables?.length||!row.wall||row.p[0]>-960||row.p[0]< -1012||row.p[1]< -470||row.p[1]>30)continue
+   if(!row.tables?.length||!row.wall||row.p[0]>q.x1||row.p[0]<q.x0||row.p[1]<q.z0||row.p[1]>q.z1)continue
    if(!map.buildings[row.wall[0]]&&!stalls[row.wall[0]-map.buildings.length])continue
    row.tables.forEach((u,j)=>{
      const c=tablePoints(map,row,u),x=(c[0][0]+c[2][0])/2,z=(c[0][1]+c[2][1])/2,a=Math.atan2(c[1][0]-c[0][0],c[1][1]-c[0][1])
@@ -33,11 +34,13 @@ export function mesasDeLocal(map){
  return out
 }
 const CERCA=19,LEJOS=150
-export function terrazas(scene,map,plan,guests,nivel,acera,small){
+// De qué plan sale cada sitio de sombrilla.
+const sitios={tomas:tomasSites}
+export function terrazas(scene,map,suyas,nivel,acera,small){
  const raiz=new T.Group();raiz.name='Terrazas';raiz.visible=false;scene.add(raiz)
- const mesas=[...mesasDe(plan),...mesasDeLocal(map)],g=geometrias(),piezas=[],m=new T.Matrix4(),q=new T.Vector3()
+ const mesas=suyas.flatMap(c=>[...c.plan?mesasDe(c.plan):[],...c.locales?mesasDeLocal(map,c.locales):[]].map(t=>({...t,de:c}))),g=geometrias(),piezas=[],m=new T.Matrix4(),q=new T.Vector3()
  const total=Object.values(g).flat().filter((x,i)=>!small||i%2)
- const malla=new T.BatchedMesh(mesas.length*8+plan.shades.length*2,total.reduce((s,x)=>s+x.attributes.position.count,0),total.reduce((s,x)=>s+x.index.count,0),material())
+ const malla=new T.BatchedMesh(mesas.length*8+suyas.reduce((t,c)=>t+(c.plan?.shades.length??0),0)*2,total.reduce((s,x)=>s+x.attributes.position.count,0),total.reduce((s,x)=>s+x.index.count,0),material())
  malla.name='Muebles de terraza';malla.castShadow=malla.receiveShadow=true;malla.sortObjects=false;raiz.add(malla)
  const ids=Object.fromEntries(Object.entries(g).map(([n,[a,b]])=>[n,[small?-1:malla.addGeometry(a),malla.addGeometry(b)]]))
  for(const x of Object.values(g).flat())x.dispose()
@@ -56,10 +59,10 @@ export function terrazas(scene,map,plan,guests,nivel,acera,small){
    }
    t.servicio=[0,1,2,3].map(i=>pon('servicio-'+i,x,y,z,a+(i&&r()<.5?Math.PI:0),t,e))
    for(const s of t.servicio)s.si=false
-   t.gente??=guests.filter(w=>Math.hypot(w.p[0]-x,w.p[1]-z)<1.1)
+   t.gente??=t.de.gente.filter(w=>Math.hypot(w.p[0]-x,w.p[1]-z)<1.1)
    t.menu=1+Math.floor(r()*3)
  }
- const sombras=plan.shades.map(({name,x,z})=>{const p=offset(tomasSites[name],x,z);pon('sombrilla',p[0],nivel(p[0],p[1]),p[1],p[2],null);return p})
+ const sombras=suyas.flatMap(c=>(c.plan?.shades??[]).map(q=>({...q,de:c}))).map(({name,x,z,de})=>{const p=offset(sitios[de.sitios][name],x,z);p.de=de;pon('sombrilla',p[0],nivel(p[0],p[1]),p[1],p[2],null);return p})
  // Piezas viejas que caen dentro de cada mesa o sombrilla.
  const tapados=new Map(),vistos=new WeakSet(),cola=[],cero=new T.Matrix4().makeScale(0,0,0)
  function vieja(x,y,z){
@@ -72,6 +75,8 @@ export function terrazas(scene,map,plan,guests,nivel,acera,small){
    return false
  }
  function tapar(o,lista,si){for(const [i,a] of lista)o.setMatrixAt(i,si?cero:a);o.instanceMatrix.needsUpdate=true}
+ // Un cuadro por calle con sus mesas y sombrillas: el resto ni se mira.
+ const marcos=suyas.map(c=>{const l=[...mesas.filter(t=>t.de===c).map(t=>t.p),...sombras.filter(p=>p.de===c)];return [Math.min(...l.map(p=>p[0]))-4,Math.max(...l.map(p=>p[0]))+4,Math.min(...l.map(p=>p[1]))-4,Math.max(...l.map(p=>p[1]))+4]})
  let activa=false,cuadro=0
  function repasa(){
    if(!(cuadro%24)){
@@ -83,7 +88,7 @@ export function terrazas(scene,map,plan,guests,nivel,acera,small){
      const o=cola.pop(),lista=[];n+=o.count+40
      for(let i=0;i<o.instanceMatrix.count;i++){
        const e=o.instanceMatrix.array,j=i*16;q.set(e[j+12],e[j+13],e[j+14])
-       if(q.x>-1010&&q.x<-940&&q.z>-460&&q.z<30&&vieja(q.x,q.y,q.z)){o.getMatrixAt(i,m);lista.push([i,m.clone()])}
+       if(marcos.some(([a,b,c,d])=>q.x>a&&q.x<b&&q.z>c&&q.z<d)&&vieja(q.x,q.y,q.z)){o.getMatrixAt(i,m);lista.push([i,m.clone()])}
      }
      if(lista.length){tapados.set(o,lista);if(activa)tapar(o,lista,true)}
    }

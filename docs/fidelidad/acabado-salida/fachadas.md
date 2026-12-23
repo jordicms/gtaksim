@@ -46,14 +46,14 @@ Sale del registro de cada casa: ancho, alturas, sitio y tamaño de los huecos, b
 | Llamadas | 15 | 14 | 5 | 5 |
 | Por cuadro | 1,5 ms | sin confirmar: +1 a +7 ms | 0,3 ms | sin confirmar: +0,5 a +3,5 ms |
 | Construir toda la calle | 0,5 s | 0,15 a 0,5 s, repartidos | 0,5 s | no medido aparte |
-| Memoria gráfica | 10 MB | unos 50 MB | 10 MB | unos 19 MB |
+| Memoria gráfica | 10 MB | 14,9 MB (antes, unos 50) | 10 MB | 5,7 MB (antes, unos 19) |
 
 - **Los tiempos por cuadro no valen como dato.** Se midieron con el ordenador muy cargado por otras tareas. Hay que repetirlos con el equipo libre: `node scripts/acabado/medir.mjs fachadas` y `node scripts/acabado/medir.mjs fachadas movil`.
-- **La memoria pasa de 10 MB** si ese límite incluye la de la tarjeta gráfica. No hay descargas: el archivo nuevo de datos pesa 28 KB.
+- **La memoria no crece con las calles:** solo se guarda lo que rodea al jugador. En ordenador se queda en 14,9 MB: 7,9 de vértices, 2,6 de índices y 4,4 de huellas de luz y desgaste. Bajar a 10 obligaría a acortar la vista detallada o a quitar resolución a los muros. No hay descargas.
 - Se construye por pasos de hasta 10 ms al llegar de golpe y de 1 ms de camino. En ordenador hay un tope de triángulos a la vista: las casas más próximas llevan el detalle completo.
 
 ## Pendiente
 
 - Medir los tiempos con el ordenador libre y probarlo en un teléfono de verdad.
 - Sin `?acabado` siguen las franjas amarillas que vuelan en Z −460. Vienen del registro de ese edificio, que repite la faja de los bajos una planta más arriba.
-- Si cambian los registros de la calle: `node scripts/acabado/fachadas.mjs` rehace la lista de caras. Si solo cambian las piezas, basta `node scripts/acabado/reserva.mjs`.
+- Si cambian los registros de la calle: `node scripts/acabado/fachadas.mjs sant-tomas` rehace la lista de caras. Si solo cambian las piezas, basta `node scripts/acabado/reserva.mjs`, que dice si cabe todo.

@@ -96,7 +96,7 @@ export function alzado(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
 }
 export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
  const {a,mitad,bajo,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
- const semilla=semillaDe(block,i),r=random(semilla),capa=vida.capa??-1
+ const semilla=semillaDe(block,i),r=random(semilla),hoja=vida.hoja
  const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
@@ -106,6 +106,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    const [c,v,w=.671,second=.248,lo=1,hi=levels]=spec.courses
    for(let j=lo;j<=hi;j++)for(const [y,h] of [[j*level-w,w],...j<hi&&second?[[j*level+v,second]]:[]])bandas.push({l:-mitad,r:mitad,b:y,t:Math.min(height,y+h),c,m:REVOCO,de:[0,0]})
  }
+ // Dónde cae cada punto del muro en la lámina de huellas; sin sitio, ninguna.
+ const marca=hoja?([u,y])=>[hoja.u+hoja.du*Math.min(1,Math.max(0,(u+mitad)/length)),hoja.v+hoja.dv*Math.min(1,Math.max(0,(y-bajo)/(height-bajo)))]:()=>[-1,-1]
  // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
  const agujeros=[...huecos,...logias],corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
  const ys=corta([bajo,zocalo,height,...[...agujeros,...bandas].flatMap(h=>[h.b,h.t])],bajo,height)
@@ -117,10 +119,10 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
      if(agujeros.some(h=>x>h.l&&x<h.r&&y>h.b&&y<h.t))continue
      const p=[[us[q-1],ys[j-1],0],[us[q],ys[j-1],0],[us[q],ys[j],0],[us[q-1],ys[j],0]]
      const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared
-     k.cara(s.m,p,{c:s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono),de:s.de,uv:capa<0?liso.uv:p.map(([u,y])=>[2*capa+.01+.98*(u+mitad)/length,(y-bajo)/(height-bajo)]),a:1})
+     k.cara(s.m,p,{c:s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono),de:s.de,uv:p.map(marca),a:1})
    }
  }
- for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:capa<0?liso.uv:(u,y)=>[2*capa+.01+.98*(u+mitad)/length,(y-bajo)/(height-bajo)]},cal)
+ for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:(u,y)=>marca([u,y])},cal)
  for(const h of huecos){
    const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
    const w=ps=>k.cara(REVOCO,ps,o)
@@ -185,7 +187,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  detalles(k,m,vida,r,spec)
  const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso}
  return {geometrias:k.geometrias(),triangulos:k.triangulos,marco,huecos,logias,balcones,curvos,miradores,
-   get huella(){return huella(m,random(semilla+7),height,spec)}}
+   huella(w,h){return huella(m,random(semilla+7),height,spec,w,h)}}
 }
 export {medidas}
 function medallon(k,u,y,c){
@@ -348,10 +350,9 @@ function clima(k,u,y){
 // Un mapa pequeño del muro: luz ambiente (R), churretes y polvo (G), humedad
 // del arranque (B) y dónde está sano el enlucido (A). Los churretes salen de
 // dónde están los vuelos; los desconchones, de la humedad y de cada casa.
-export const HUELLA=[48,72]
 const BASTO=[16,26]
-function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,spec){
- const [W,H]=HUELLA,[w,h]=BASTO,px=new Uint8Array(W*H*4),alto=height-bajo,L=2*mitad,suma=new Float32Array(W*H),roto=new Float32Array(W*H)
+function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,spec,W=48,H=72){
+ const [w,h]=BASTO,px=new Uint8Array(W*H*4),alto=height-bajo,L=2*mitad,suma=new Float32Array(W*H),roto=new Float32Array(W*H)
  const grueso=new Float32Array(w*h)
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)grueso[j*w+i]=luz(-mitad+i/(w-1)*L,bajo+j/(h-1)*alto,.002,0,0,1)
  const sitio=(u,y,radioU,abajo,arriba,f)=>{

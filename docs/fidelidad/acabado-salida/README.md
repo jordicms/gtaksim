@@ -57,3 +57,18 @@ Fachadas, locales, suelo, gente y vida en una sola rama. Con el ordenador casi l
 | Carga hasta poder jugar | 6,5 s | 6,8 s |
 
 Los triángulos y las llamadas de dibujo quedan parecidos o por debajo. En ordenador, el 5 % de cuadros más lentos ronda los 16 a 22 ms. Falta un teléfono de verdad.
+
+## Base para más calles (23 de diciembre de 2026)
+
+El acabado se activa calle a calle con una ficha: [cómo añadir una](anadir-una-calle.md). La primera prueba es [Carrer Bayer](bayer.md). Sant Tomàs se ve igual.
+
+Coste del acabado sobre el juego sin él, alternando las dos versiones tres veces con otras tareas en marcha:
+
+| | Antes de la base | Con la base |
+|---|---|---|
+| Ordenador, por cuadro | +3,1 a +3,9 ms | +3,6 a +4,3 ms |
+| Móvil simulado, por cuadro | +0,5 a +0,7 ms | +0,5 a +0,8 ms |
+| Memoria de fachadas, ordenador | unos 50 MB | 14,9 MB |
+| Memoria de fachadas, móvil | unos 19 MB | 5,7 MB |
+
+La diferencia por cuadro es menor que lo que varía cada medida.

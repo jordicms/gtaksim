@@ -1,0 +1,69 @@
+# Añadir una calle al acabado
+
+El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `src/acabado/calles/<id>/`. Lo demás de `src/acabado/` es común y no hace falta tocarlo.
+
+## Pasos
+
+1. **Crea la ficha:** `src/acabado/calles/<id>/calle.js`. Copia la de [Bayer](../../../src/acabado/calles/bayer-sur/calle.js), que es la más corta. La de [Sant Tomàs](../../../src/acabado/calles/sant-tomas/calle.js) usa todas las opciones.
+2. **Genera sus caras:** `node scripts/acabado/fachadas.mjs <id>` (unos 25 s). Mira desde la calzada qué paredes se ven y escribe `caras.js` al lado. Repítelo si cambian las casas.
+3. **Regístrala:** una línea en `src/acabado/calles/indice.js`. Es el único archivo que comparten todas las zonas. Añádela al final: el orden decide de quién es una pieza cuando dos calles se tocan.
+4. **Comprueba que cabe:** `node scripts/acabado/reserva.mjs <id>` dice cuánto se usa de lo reservado.
+5. **Míralo:** `npm run build` y `node scripts/acabado/foto.mjs tus-vistas.json 01`. Repite con `movil`.
+6. **Pasa** `node --test test/acabado-calles.test.mjs test/fachada.test.mjs test/acabado-suelo.test.mjs`.
+
+## Qué lleva la ficha
+
+| Campo | Para qué |
+|---|---|
+| `marco` | Rectángulo donde manda el acabado. Se apaga en 24 m alrededor. También enciende la luz de sus farolas |
+| `fachadas` | `mirar` (nombre de la vía y tramo), `marco` de las casas y `propias`, para lo que se elija a mano en una |
+| `suelo` | `kind` de la vía, `tramo` y ancho de `acera`. `bordillos`, si los suyos son de otro color |
+| `suelo.cruces`, `suelo.limpiar` | Zonas todo asfalto, y bandas, bordillos o rigolas sueltas que se quitan |
+| `mobiliario` | Qué piezas nuevas quiere: farolas, bancos, bolardos, señales, alcorques, tapas |
+| `locales` | `direccion`, para reconocer los suyos. `vueltas`, los que doblan la esquina |
+| `terrazas`, `vida` | Mesas, palomas y vencejos. Se pueden dejar fuera |
+
+Lo que no se pone no se cambia: queda como en el juego de siempre.
+
+## Archivos de cada zona
+
+- **Propios:** su carpeta en `calles/`, sus vistas para las fotos y su ficha en `docs/fidelidad/`.
+- **Comunes, solo para añadir:** los retoques por local de `locales/fichas.js` y una línea en `calles/indice.js`.
+- **Piezas nuevas** (otra farola, otro banco): la forma, en un archivo de su zona. Apuntarla en `suelo/mobiliario.js` es un cambio pequeño en un archivo común: dilo en la entrega.
+- **No dupliques** luz, materiales ni mapas: todas las calles usan los mismos.
+
+## Cómo se carga
+
+| Qué | Entra | Se suelta |
+|---|---|---|
+| Suelo y mobiliario de la calle | 230 m | 300 m |
+| Fachada lejana, sin piezas menudas | 258 m | 274 m |
+| Fachada ligera | 124 m | 136 m |
+| Fachada completa | 41 m | 50 m |
+| Local ligero | 150 m | 185 m |
+| Luz de farolas, cotas y usos del suelo | mapas fijos que siguen al jugador | |
+
+Se construye a ratos de 1 ms por cuadro, o de 8 a 9 ms si se llega de golpe, y se sube a la tarjeta por tandas. Lejos de las calles registradas no se construye ni se dibuja nada.
+
+## Presupuestos
+
+Son para **todo lo que se tiene cerca a la vez**, no por calle.
+
+| | Ordenador | Móvil |
+|---|---|---|
+| Vértices de fachada | 396.000 | 116.000 |
+| Memoria de fachadas | 15 MB | 6 MB |
+| Triángulos de fachada a la vista | 72.000 | 25.000 |
+| Locales ligeros a la vez | 90 | 90 |
+| Texturas por material | 16 como máximo; hoy, 12 | 16; hoy, 10 |
+| Tiempo por cuadro | 1,5 ms por parte | 0,3 ms por parte |
+
+- Si `reserva.mjs` dice «no cabe todo», no falla nada: lo más lejano se queda en una versión más sencilla. Para subirlo está `RESERVA`, en `src/acabado/fachada/tramo.js`.
+- Tiempo: `node scripts/acabado/medir.mjs todo` y `todo movil`, con el ordenador libre.
+
+## Cuidado con
+
+- Texturas de datos que cambian en marcha: súbelas con `piloto/recorte.js`. La subida parcial de Three para el juego de 5 a 10 ms.
+- Una calle que cruza a otra: `manda` decide a cuál se pega la acera del medio.
+- Las caras sin registro medido salen estimadas y sobrias. Medirlas mejora más que cualquier retoque.
+- No hay modelos nuevos para las farolas redondas de Bayer: conservan la suya, pero alumbran como las demás.

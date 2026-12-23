@@ -6,6 +6,8 @@ import {contactPatch} from '../../art.js'
 import {Lote,triangulos} from './lote.js'
 import {jugador,ciclista} from './ciclista.js'
 import {peatones} from './peatones.js'
+import {calles} from '../calles/indice.js'
+import {enAlguna} from '../piloto/zona.js'
 import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
 
 // Peatones, terrazas y ciclista. Solo con ?acabado.
@@ -13,15 +15,14 @@ import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
 // vez; activar(on) alterna con lo de antes; actualizar(rhythm,dentro) va en cada
 // cuadro, después de colocar la bici y a la gente de siempre y antes de dibujar.
 
-// Donde se cambia a toda la gente: la calle y lo que se alcanza a ver.
-const ZONA=[-1215,-735,-665,150]
-export const enZona=([x,z],m=0)=>x>ZONA[0]-m&&x<ZONA[1]+m&&z>ZONA[2]-m&&z<ZONA[3]+m
+// Donde se cambia a toda la gente: las calles y lo que se alcanza a ver.
+export const enZona=([x,z],m=0)=>enAlguna(x,z,130+m)
 export function montar({scene,renderer,camera,map,s,small}){
  const survey=map.street||map.inland,suelo=survey?.height||elevation(map),alto=survey?.pass?.roadHeight||suelo
- const acera=map.street?.pavement||footHeight(map,suelo),plan=survey?.tomas
+ const acera=map.street?.pavement||footHeight(map,suelo),suyas=calles.filter(c=>c.terrazas)
  const lote=new Lote(small?64:112,small?300:640);lote.principal=camera;lote.layers.enable(2);scene.add(lote)
  const nivel=(x,z)=>alto(x,z),vecinos=peatones(lote,{camera,suelo:acera,nivel,small}),yo=jugador(),monta=ciclista(scene,lote,yo)
- const mesas=plan&&terrazas(scene,map,plan,s.tomasGuests||[],alto,acera,small)
+ const mesas=suyas.length&&survey?terrazas(scene,map,suyas.map(c=>({...c.terrazas,sitios:c.terrazas.plan,plan:survey[c.terrazas.plan],gente:s[c.terrazas.gente]??[]})),alto,acera,small):null
  const parche=contactPatch(),huellas=new T.InstancedMesh(parche,parche.userData.finishMaterial,160),hm=new T.Matrix4(),ve=new T.Vector3()
  huellas.name='Contacto de la gente';huellas.frustumCulled=false;huellas.count=0;scene.add(huellas)
  const grupos=['bayerGuests','tomasGuests','guests','patioGuests','clotGuests','plazaGuests','nordGuests','pinarGuests'].map(n=>s[n]).filter(Boolean)

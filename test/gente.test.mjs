@@ -6,6 +6,7 @@ import {persona,esq} from '../src/acabado/gente/elenco.js'
 import {postura,resuelve,raizDe,andar,zancada} from '../src/acabado/gente/figura.js'
 import {jugador} from '../src/acabado/gente/ciclista.js'
 import {mesasDeLocal} from '../src/acabado/gente/terrazas.js'
+import santTomas from '../src/acabado/calles/sant-tomas/calle.js'
 import {geometrias} from '../src/acabado/gente/muebles.js'
 
 const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url)))
@@ -39,7 +40,7 @@ test('Las personas salen siempre iguales, con piezas que existen y variedad',()=
  for(const f of readdirSync(new URL('../src/acabado/gente/',import.meta.url)))if(f!=='modelos.js')assert.ok(!readFileSync(new URL('../src/acabado/gente/'+f,import.meta.url),'utf8').includes('Math.random'),f)
 })
 test('Las mesas de los locales y su gente caben en el hueco que ya tenían',()=>{
- const mesas=mesasDeLocal(map);assert.equal(mesas.length,16)
+ const mesas=mesasDeLocal(map,santTomas.terrazas.locales);assert.equal(mesas.length,16)
  const dentro=([x,z],c)=>c.every((a,i)=>{const b=c[(i+1)%4],k=c[(i+2)%4],s=(p,q)=>(b[0]-a[0])*(q-a[1])-(b[1]-a[1])*(p-a[0]);return s(x,z)*s(...k)>=0})
  for(const t of mesas)for(const w of t.gente){
    const c=t.hueco;assert.ok(dentro(w.p,c),t.local)

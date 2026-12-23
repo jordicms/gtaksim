@@ -8,13 +8,13 @@ import {paso,junta} from './plano.js'
 // el atributo `calle` que pone plano.js; el grano sale de texturas.js.
 const vacia=()=>{const t=new T.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;return t}
 export function uniformesSuelo(small){
- return {acabadoSuelo:{value:1},sueloCapas:{value:texturasSuelo(small)},sueloPlano:{value:vacia()},sueloMarco:{value:new T.Vector4(0,0,0,0)},
+ return {acabadoSuelo:{value:1},sueloCapas:{value:texturasSuelo(small)},sueloPlano:{value:vacia()},sueloSitio:{value:new T.Vector4(0,0,0,0)},
    sueloMetros:{value:new T.Vector3(...Object.values(capas).map(c=>c.metros))},
    sueloTinte:{value:Object.values(capas).map(c=>new T.Color(c.tinte))}}
 }
 const comun=small=>`
  uniform float acabadoSuelo;uniform highp sampler2DArray sueloCapas;uniform sampler2D sueloPlano;
- uniform vec4 sueloMarco;uniform vec3 sueloMetros,sueloTinte[3];
+ uniform vec4 sueloSitio;uniform vec3 sueloMetros,sueloTinte[3];
  vec4 capa(vec2 p,float n){
    p/=n<.5?sueloMetros.x:n<1.5?sueloMetros.y:sueloMetros.z;
    vec4 a=texture(sueloCapas,vec3(p,n));
@@ -23,8 +23,8 @@ const comun=small=>`
    return mix(a,b,smoothstep(.42,.58,texture2D(acabadoRuido,p*.31+.1).g));`}
  }
  vec4 usos(vec2 p){
-   vec2 u=(p-sueloMarco.xy)*sueloMarco.zw,d=step(vec2(0.),u)*step(u,vec2(1.));
-   return texture2D(sueloPlano,u)*d.x*d.y;
+   vec2 q=abs(p-sueloSitio.xy);
+   return texture2D(sueloPlano,p*sueloSitio.z)*step(max(q.x,q.y),sueloSitio.w);
  }
  float azar(vec2 c){vec3 q=fract(vec3(c.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  // Junta de una cuadrícula de piezas de t metros. bisel es la caída del canto.
@@ -107,7 +107,7 @@ export function firmes(sumar,small){
          // Rigola de hormigón junto al bordillo, con la tierra que arrastra el agua.
          float polvo=smoothstep(-1.5,-.28,e)*step(e,.3)*(.35+.65*smoothstep(.35,.65,m.g));
          c=mix(c,vec3(.255,.215,.165),polvo*.3);
-         float rigola=smoothstep(-.302-px,-.302+px,e)*step(e,.3)*step(usos(pisada).a,.82);
+         float rigola=smoothstep(-.302-px,-.302+px,e)*step(e,.3)*step(usos(pisada).a,.76);
          if(rigola>.001){
            vec2 id,dentro,bis;
            float j=junta(vec2(s,e+.3),vec2(.6,.3),.003,px,id,dentro,bis);
@@ -142,7 +142,7 @@ export function firmes(sumar,small){
          vec3 c=vColor.rgb*vec3(.6,.565,.5);
          // Una banda o un bordillo de la calle no pasan por encima de otra calzada.
          bool cruce=u.a>.82;
-         if((tipo==2||tipo==4)&&pisada.y<-359.&&u.a>.54)discard;
+         if((tipo==2||tipo==4)&&u.a>.54)discard;
          vec2 largo=vec2(cos(calleV.w),sin(calleV.w)),n=vec2(0.);
          float jn=0.,hueco=0.;
          if(tipo==3){

@@ -2,7 +2,7 @@
 
 Solo con `?acabado`, en `src/acabado/piloto/horas.js`. A mediodía no cambia nada.
 
-- **Farolas:** todas las de la calle alumbran a la vez el suelo, las fachadas, los coches y la gente. Antes solo lo hacían las cuatro más cercanas. La luz sale de un mapa en planta (75 cm por punto) que se calcula una vez, así que añadir farolas no cuesta nada.
+- **Farolas:** todas las de la calle alumbran a la vez el suelo, las fachadas, los coches y la gente. Antes solo lo hacían las cuatro más cercanas. La luz sale de un mapa en planta (75 cm por punto, 2 MB) que sigue al jugador y conoce la altura del suelo. Sirve para cualquier calle registrada y pesa lo mismo con una que con veinte.
 - **Escaparates:** cada local abierto echa luz a su acera; al cerrar, casi se apaga. Sigue el horario de cada uno.
 - **Atardecer:** sol anaranjado y más fuerte, borde del cielo dorado y azul limpio arriba.
 - **Hora azul:** el cielo conserva luz hasta las diez, más o menos.

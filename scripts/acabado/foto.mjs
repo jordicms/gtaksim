@@ -20,6 +20,9 @@ for(const n of nombres)for(const m of modos){
    s.car[0]=v[8]??-977.3;s.car[1]=v[9]??Math.min(-172,Math.max(-300,v[2]));s.speed=0
  },[v,m])
  await p.waitForTimeout(v[8]!==undefined?7000:2300)
+ // Que esté todo montado: con el ordenador cargado tarda más.
+ await p.waitForFunction(m=>m==='0'||!(acabadoPiloto.pendientes>0),m,{timeout:40000,polling:200}).catch(()=>console.log(n+': quedaba algo por montar'))
+ await p.waitForTimeout(300)
  const file=join(salida,`${n}-${m}.jpg`)
  await p.screenshot({path:file,type:'jpeg',quality:88});console.log(file)
 }

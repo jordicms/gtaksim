@@ -29,10 +29,12 @@ function maderas(){
 }
 // La luz ambiente de cada vértice solo apaga lo indirecto: el sol directo ya
 // lleva su propia sombra.
-const cabeza='attribute vec4 tono;attribute vec2 oficio;varying vec4 vTono;varying vec2 vOficio;varying vec3 vSitio;\n'
+// La posición llega en el marco de su pieza y con la rugosidad y el metal en
+// la cuarta cifra: malla.js explica cómo se guarda.
+const cabeza='attribute vec4 tono,sitio;varying vec4 vTono;varying vec2 vOficio;varying vec3 vSitio;\n'
 const cabezaF='#define RELLENO .5\nvarying vec4 vTono;varying vec2 vOficio;varying vec3 vSitio;\n'
 function base(s){
- s.vertexShader=cabeza+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vOficio=oficio;vTono=tono;vSitio=position;')
+ s.vertexShader=cabeza+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float junto=sitio.w+32768.;vOficio=vec2(mod(junto,256.),floor(junto/256.))/255.;vTono=tono;vSitio=(batchingMatrix*vec4(position,1.)).xyz;')
  // La luz de relleno del juego es igual en todas direcciones. Aquí la mitad
  // la decide lo que cada cara tiene delante: cielo, acera o casas de enfrente.
  s.fragmentShader=cabezaF+s.fragmentShader
@@ -158,12 +160,12 @@ export function oficios(maps){
  `
  const muro=(capa,fuerza,dibujo='')=>s=>{
    s.uniforms.rastro=rastro
-   s.vertexShader='varying vec2 vMuro;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMuro=uv;')
-   s.fragmentShader='uniform highp sampler2DArray rastro;varying vec2 vMuro;\n'+azares+s.fragmentShader
+   s.vertexShader='varying vec2 vMuro;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMuro=uv/32767.;')
+   s.fragmentShader='uniform sampler2D rastro;varying vec2 vMuro;\n'+azares+s.fragmentShader
      .replace('#include <color_fragment>',`
        #include <color_fragment>
        float pulido=-1.;
-       vec4 marca=vMuro.x<-.5?vec4(1.,0.,0.,1.):texture(rastro,vec3((vMuro.x-2.*floor(vMuro.x*.5)-.01)/.98,vMuro.y,floor(vMuro.x*.5)));
+       vec4 marca=vMuro.x<0.?vec4(1.,0.,0.,1.):texture2D(rastro,vMuro);
        ${dibujo}
        diffuseColor.rgb*=1.-marca.g*vec3(.34,.36,.39);
        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.7,.66),marca.b*.6);
@@ -178,7 +180,7 @@ export function oficios(maps){
      #include <roughnessmap_fragment>
      roughnessFactor=clamp(roughnessFactor+(.8-dot(diffuseColor.rgb,vec3(.6)))*.12,.4,.95);`)
  })
- for(const t of [vetas.color,vetas.normal])t.repeat.set(1.1,2.6)
+ for(const t of [vetas.color,vetas.normal])t.repeat.set(.0011,.0026)
  // Lamas de persiana, libretes de mallorquina y pliegues de cortina: relieve y
  // ranura en un solo plano, que se apagan cuando ya no caben en la pantalla.
  const lamas=`
@@ -199,7 +201,7 @@ export function oficios(maps){
    }`
  const vario=nuevo('vario',{side:T.DoubleSide,roughness:1,metalness:1},s=>{
    s.uniforms.noche=noche
-   s.vertexShader='varying vec2 vLama;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLama=uv;')
+   s.vertexShader='varying vec2 vLama;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLama=uv*vec2(1.,.01);')
    s.fragmentShader='uniform float noche;varying vec2 vLama;\n'+azares+s.fragmentShader
      .replace('#include <color_fragment>',`
        #include <color_fragment>
@@ -236,7 +238,7 @@ export function oficios(maps){
  // él tapa cada barrote, así que ni parpadean ni se pierden de lejos. El
  // radio crece al mirar de lado porque el barrote es redondo, no una lámina.
  const hierro=nuevo('hierro',{roughness:1,metalness:1,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},s=>{
-   s.vertexShader='varying vec2 vMalla;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv;')
+   s.vertexShader='varying vec2 vMalla;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv*.001;')
    s.fragmentShader='varying vec2 vMalla;\n'+azares+dibujos+s.fragmentShader
      .replace('#include <color_fragment>',`
        #include <color_fragment>
@@ -253,7 +255,7 @@ export function oficios(maps){
  // La sombra de una barandilla es una trama, no un tablero.
  const sombra=new T.MeshDepthMaterial({side:T.DoubleSide})
  sombra.onBeforeCompile=s=>{
-   s.vertexShader='attribute vec2 oficio;varying vec2 vMalla;varying vec2 vOficio;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv;vOficio=oficio;')
+   s.vertexShader='attribute vec4 sitio;varying vec2 vMalla;varying vec2 vOficio;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv*.001;float junto=sitio.w+32768.;vOficio=vec2(mod(junto,256.),floor(junto/256.))/255.;')
    s.fragmentShader='varying vec2 vMalla;varying vec2 vOficio;\n'+azares+dibujos+s.fragmentShader.replace('#include <map_fragment>',`
      #include <map_fragment>
      float lado=0.;

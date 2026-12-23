@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import * as T from 'three'
-import {peso,zona,vivero} from '../src/acabado/piloto/zona.js'
+import santTomas from '../src/acabado/calles/sant-tomas/calle.js'
+import {peso,margen,vivero} from '../src/acabado/piloto/zona.js'
 import {formas} from '../src/acabado/piloto/arbol.js'
 import {pixelesRuido} from '../src/acabado/piloto/materiales.js'
 import {prepararSombras} from '../src/acabado/piloto/luz.js'
@@ -10,8 +11,9 @@ import {prepararSombras} from '../src/acabado/piloto/luz.js'
 test('la prueba cubre la salida y Sant Tomàs y se apaga fuera',()=>{
  assert.equal(peso(-977.3,-169.9),1)
  assert.equal(peso(-960,-330),1)
- assert.equal(peso(zona.x1+zona.margen,-170),0)
- const borde=peso(zona.x1+zona.margen/2,-170)
+ const {x1}=santTomas.marco
+ assert.equal(peso(x1+margen,-170),0)
+ const borde=peso(x1+margen/2,-170)
  assert.ok(borde>.4&&borde<.6)
  // Sin ?acabado nadie aparta los árboles: se montan como siempre.
  assert.equal(vivero.huerto,null)

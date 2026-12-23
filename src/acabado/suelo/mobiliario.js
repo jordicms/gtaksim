@@ -5,24 +5,38 @@ import {plaza} from '../../town.js'
 import {lotsOf} from '../../viario/lots.js'
 import {farola,vidrioFarola,banco,alcorque,bolardo,hito,poste,mata,canto} from './piezas.js'
 import {calcos,celda} from './calcos.js'
-import {tramo,cruceSur} from './plano.js'
+import {enTramo} from './plano.js'
+import {calles} from '../calles/indice.js'
 
 const {PI,cos,sin,hypot,abs,round,max}=Math
-const dentro=([x,z])=>x>tramo.x0&&x<tramo.x1&&z>tramo.z0&&z<tramo.z1
-export function sitios(survey,ejes){
- const tomas=ejes.filter(e=>e.tomas),cerca=([x,z],d)=>tomas.some(e=>e.p.some((p,i)=>i&&segment(x,z,e.p[i-1],p).d<d))
- // El marco del alcorque sigue la línea del bordillo.
- const giro=p=>{const {e,h}=tomas.map(e=>({e,h:e.proyectar(...p)})).sort((a,b)=>a.h.d-b.h.d)[0],a=e.en(h.s-.2,0),b=e.en(h.s+.2,0);return Math.atan2(b[1]-a[1],b[0]-a[0])}
- const {fixtures}=survey.town,senales=[],bolardos=[],hitos=[]
- for(const lot of lotsOf(survey.viario))for(const t of lot.sites){
-   if(!dentro(t.p)||!cerca(t.p,15))continue
-   if(t.kind==='sign'&&['cross','bus','closed','access'].includes(t.detail))senales.push({p:t.p,a:t.a,forma:t.detail==='closed'||t.detail==='access'?'disco':'cuadro',lado:t.detail==='access'?.8:.74})
-   if(t.kind==='bollard'&&t.detail!=='stone')bolardos.push({p:t.p,a:t.a})
-   if(t.kind==='peg'&&t.detail!=='verde')hitos.push({p:t.p,a:t.a})
+const junto=(lista,x,z,d)=>lista.some(t=>abs(t.p[0]-x)<d&&abs(t.p[1]-z)<d)
+// Dónde va cada pieza de una calle. Qué clases cambia lo dice su ficha; las
+// demás siguen siendo las del juego.
+export function sitios(survey,ejes,calle){
+ const de=calle=>{
+   const quiere=calle.mobiliario??{},suyos=ejes.filter(e=>e.dueno===calle),dentro=p=>enTramo(calle,p),cerca=([x,z],d)=>suyos.some(e=>e.p.some((p,i)=>i&&segment(x,z,e.p[i-1],p).d<d))
+   // El marco del alcorque sigue la línea del bordillo.
+   const giro=p=>{const {e,h}=suyos.map(e=>({e,h:e.proyectar(...p)})).sort((a,b)=>a.h.d-b.h.d)[0],a=e.en(h.s-.2,0),b=e.en(h.s+.2,0);return Math.atan2(b[1]-a[1],b[0]-a[0])}
+   const {fixtures}=survey.town,senales=[],bolardos=[],hitos=[]
+   for(const lot of lotsOf(survey.viario))for(const t of lot.sites){
+     if(!dentro(t.p)||!cerca(t.p,15))continue
+     if(quiere.senales&&t.kind==='sign'&&['cross','bus','closed','access'].includes(t.detail))senales.push({p:t.p,a:t.a,forma:t.detail==='closed'||t.detail==='access'?'disco':'cuadro',lado:t.detail==='access'?.8:.74})
+     if(quiere.bolardos&&t.kind==='bollard'&&t.detail!=='stone')bolardos.push({p:t.p,a:t.a})
+     if(quiere.bolardos&&t.kind==='peg'&&t.detail!=='verde')hitos.push({p:t.p,a:t.a})
+   }
+   return {senales,bolardos,hitos,
+     farolas:[...quiere.farolas?fixtures.filter(f=>f.type==='lamp'&&f.kind===quiere.farolas).map(({p,yaw})=>({p,a:yaw})):[],...quiere.plaza?plaza.lamps.map(p=>({p,a:.09})):[]],
+     arboles:quiere.alcorques?fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)})):[]}
  }
- return {senales,bolardos,hitos,
-   farolas:[...fixtures.filter(f=>f.type==='lamp'&&f.kind==='tomas').map(({p,yaw})=>({p,a:yaw})),...plaza.lamps.map(p=>({p,a:.09}))],
-   arboles:fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)}))}
+ // En un cruce, cada pieza es de la primera calle registrada que la pide.
+ const suyo=de(calle)
+ for(const otra of calles.slice(0,calles.indexOf(calle))){
+   const {tramo:a}=otra.suelo??{},{tramo:b}=calle.suelo
+   if(!a||a.x1<b.x0||a.x0>b.x1||a.z1<b.z0||a.z0>b.z1)continue
+   const antes=de(otra)
+   for(const n in suyo)suyo[n]=suyo[n].filter(t=>!junto(antes[n],...t.p,.02))
+ }
+ return suyo
 }
 
 // En el móvil el juego rehace la lista de bombillas al moverse (localLights.js):
@@ -52,72 +66,36 @@ export function reordenadas(mesh,es){
 function almacen(){
  const lista=[]
  return {
-   apartar(scene,prueba){
-     scene.traverse(o=>{
-       if(!o.isInstancedMesh||!o.instanceMatrix||o.parent?.name==='Árboles de calle · antes')return
+   *apartar(scene,dentro,prueba){
+     const mallas=[]
+     let vistas=0
+     scene.traverse(o=>{if(o.isInstancedMesh&&o.instanceMatrix&&o.parent?.name!=='Árboles de calle · antes')mallas.push(o)})
+     for(const o of mallas){
        const e=o.instanceMatrix.array
        let fila
+       vistas+=o.count+20
+       if(vistas>6000){vistas=0;yield}
        for(let i=0;i<o.count;i++){
          const k=i*16,x=e[k+12],z=e[k+14]
-         if(!dentro([x,z])||!prueba(o,x,e[k+13],z,e,k))continue
+         if(!dentro(x,z)||!prueba(o,x,e[k+13],z,e,k))continue
          fila??={o,i:[],m:[]};fila.i.push(i);fila.m.push(e.slice(k,k+16))
        }
        if(fila)lista.push(fila)
-     })
+     }
    },
    poner(ver){for(const {o,i,m} of lista){i.forEach((n,j)=>ver?o.instanceMatrix.array.set(m[j],n*16):o.instanceMatrix.array.fill(0,n*16,n*16+15));o.instanceMatrix.needsUpdate=true}},
    get piezas(){return lista.reduce((t,f)=>t+f.i.length,0)}
  }
 }
 
-export function mobiliario(ctx,survey,ejes,tapado){
- const {scene,mat,small}=ctx,{height}=survey,r=random(61873)
- const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes)
- // En el móvil lo menudo deja de dibujarse antes.
- const lejano=small?{alcorque:42,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
- // Un solo lote para todo: cada tipo tiene versión de cerca y ligera.
- const formas={banco:[banco(),banco(true)],farola:[farola(),farola(true)],alcorque:[alcorque(),alcorque(true)],bolardo:[bolardo()],hito:[hito()],
+// Las formas y el material valen para todas las calles: se hacen una vez.
+let formas,material,vidrio,gv
+function preparar(mat){
+ if(formas)return
+ // Cada tipo tiene versión de cerca y ligera.
+ formas={banco:[banco(),banco(true)],farola:[farola(),farola(true)],alcorque:[alcorque(),alcorque(true)],bolardo:[bolardo()],hito:[hito()],
    disco:[poste('disco',.74)],discoG:[poste('disco',.8)],cuadro:[poste('cuadro',.74)],mata0:[mata(0)],mata1:[mata(1)],mata2:[mata(2)],piedra0:[canto(0)],piedra1:[canto(1)]}
- const filas=[]
- const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
- for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
- for(const {p,a} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12})
- for(const {p,a} of S.bolardos)poner('bolardo',p,a)
- for(const {p,a} of S.hitos)poner('hito',p,a,{tono:.86+.14*r()})
- for(const {p,a,forma,lado} of S.senales)poner(forma==='disco'&&lado>.75?'discoG':forma,p,a)
- const suelto=[]
- if(!small){
-   // Matas y piedras solo donde el suelo es tierra de verdad.
-   const libre=(x,z)=>!tapado(x,z,.35)&&!(x>-901&&x<-884&&z>-528&&z<-517)&&!ejes.cerca(x,z).some(e=>{const h=e.proyectar(x,z),k=h.offset<0?-1:1;return h.d<max(e.fuera(h.s,k),e.borde(h.s,k)+1.6)+(e.tomas?1.2:2.4)})
-   const zonas=[[-930,-866,-540,-486,430],[-1008,-930,-540,-430,150]]
-   for(const [x0,x1,z0,z1,n] of zonas)for(let i=0,c=0;i<n*6&&c<n;i++){
-     const x=x0+(x1-x0)*r(),z=z0+(z1-z0)*r()
-     if(!libre(x,z))continue
-     c++
-     const piedra=r()<.3,e=piedra?.035+.1*r()**2:.75+.8*r()
-     poner((piedra?'piedra':'mata')+(r()*(piedra?2:3)|0),[x,z],r()*6.3,{y:-.235+(piedra?e*.2:0),e,ver:piedra?34:46,tono:.75+.4*r()})
-   }
- }
- // Los bancos se pueden derribar. El juego sigue moviendo los suyos, que quedan
- // sin forma y con otro nombre (en Alta, src/graphics cambia los que se llaman
- // «Banco»), y aquí se copia su sitio cada vez que cambia.
- const junto=(lista,x,z,d)=>lista.some(t=>abs(t.p[0]-x)<d&&abs(t.p[1]-z)<d)
- const vacio=new T.BufferGeometry(),bancos=[],asientos=survey.town.fixtures.filter(f=>f.type==='bench'&&f.kind==='tomas')
- vacio.name='Banco de Sant Tomàs';for(const k of ['position','normal','color'])vacio.setAttribute(k,new T.Float32BufferAttribute([],3))
- scene.traverse(o=>{
-   if(!o.isInstancedMesh||o.geometry.name!=='Banco'||!o.geometry.userData.furniture)return
-   const e=o.instanceMatrix.array
-   if(!Array.from({length:o.count},(_,i)=>i*16).some(k=>junto(asientos,e[k+12],e[k+14],.05)))return
-   const b={o,g:o.geometry,version:o.instanceMatrix.version,filas:[]}
-   for(let i=0;i<o.count;i++){
-     const m=new T.Matrix4().fromArray(e,i*16),f={tipo:'banco',x:e[i*16+12],z:e[i*16+14],ver:1e3,pasa:13,tono:.88+.2*r(),m}
-     filas.push(f);b.filas.push(f)
-   }
-   bancos.push(b)
- })
- let nv=0,ni=0
- for(const l of Object.values(formas))for(const g of l){nv+=g.attributes.position.count;ni+=g.index.count}
- const material=new T.MeshStandardMaterial({vertexColors:true,metalness:0,side:T.DoubleSide})
+ material=new T.MeshStandardMaterial({vertexColors:true,metalness:0,side:T.DoubleSide})
  material.customProgramCacheKey=()=>'suelo-mobiliario'
  material.onBeforeCompile=shader=>{
    shader.uniforms.acabadoRuido=mat.uniforms.acabadoRuido
@@ -135,26 +113,83 @@ export function mobiliario(ctx,survey,ejes,tapado){
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.17,.13),pie*.3);
      `).replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(vColor.a+am*.25+pie*.2,.25,1.);')
  }
- const lote=new T.BatchedMesh(filas.length,nv,ni,material),ids={}
- for(const k in formas)ids[k]=formas[k].map(g=>lote.addGeometry(g))
+ gv=vidrioFarola();vidrio=new T.MeshStandardMaterial({color:'#d9d5c6',roughness:.32,emissive:'#ffc98a',emissiveIntensity:0,side:T.DoubleSide})
+}
+// El mobiliario de una calle. Se levanta por pasos al acercarse y se suelta al irse.
+export function* mobiliario(ctx,survey,ejes,tapado,calle){
+ const {scene,mat,small}=ctx,{height}=survey,r=random(61873),quiere=calle.mobiliario??{},suelo=calle.suelo
+ const dentro=(x,z)=>enTramo(calle,[x,z]),suyos=ejes.filter(e=>e.dueno===calle)
+ preparar(mat)
+ yield
+ const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes,calle)
+ // En el móvil lo menudo deja de dibujarse antes.
+ const lejano=small?{alcorque:42,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
+ const filas=[]
+ const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
+ for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
+ for(const {p,a} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12})
+ for(const {p,a} of S.bolardos)poner('bolardo',p,a)
+ for(const {p,a} of S.hitos)poner('hito',p,a,{tono:.86+.14*r()})
+ for(const {p,a,forma,lado} of S.senales)poner(forma==='disco'&&lado>.75?'discoG':forma,p,a)
+ const suelto=[]
+ if(!small&&suelo.matas){
+   // Matas y piedras solo donde el suelo es tierra de verdad.
+   const libre=(x,z)=>!tapado(x,z,.35)&&!suelo.sinMatas?.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)&&!ejes.cerca(x,z).some(e=>{const h=e.proyectar(x,z),k=h.offset<0?-1:1;return h.d<max(e.fuera(h.s,k),e.borde(h.s,k)+1.6)+(e.dueno===calle?1.2:2.4)})
+   for(const [x0,x1,z0,z1,n] of suelo.matas)for(let i=0,c=0;i<n*6&&c<n;i++){
+     if(i%200===199)yield
+     const x=x0+(x1-x0)*r(),z=z0+(z1-z0)*r()
+     if(!libre(x,z))continue
+     c++
+     const piedra=r()<.3,e=piedra?.035+.1*r()**2:.75+.8*r()
+     poner((piedra?'piedra':'mata')+(r()*(piedra?2:3)|0),[x,z],r()*6.3,{y:-.235+(piedra?e*.2:0),e,ver:piedra?34:46,tono:.75+.4*r()})
+   }
+ }
+ // Los bancos se pueden derribar. El juego sigue moviendo los suyos, que quedan
+ // sin forma y con otro nombre (en Alta, src/graphics cambia los que se llaman
+ // «Banco»), y aquí se copia su sitio cada vez que cambia.
+ const vacio=new T.BufferGeometry(),bancos=[],asientos=quiere.bancos?survey.town.fixtures.filter(f=>f.type==='bench'&&f.kind===quiere.bancos):[]
+ vacio.name='Banco apartado';for(const k of ['position','normal','color'])vacio.setAttribute(k,new T.Float32BufferAttribute([],3))
+ yield
+ if(asientos.length)scene.traverse(o=>{
+   // Las copias de cerca que hace src/graphics llevan el mismo nombre: no son suyos.
+   if(!o.isInstancedMesh||/^Gráficos/.test(o.parent?.name)||o.geometry.name!=='Banco'||!o.geometry.userData.furniture)return
+   const e=o.instanceMatrix.array
+   if(!Array.from({length:o.count},(_,i)=>i*16).some(k=>junto(asientos,e[k+12],e[k+14],.05)))return
+   const b={o,g:o.geometry,version:o.instanceMatrix.version,filas:[]}
+   for(let i=0;i<o.count;i++){
+     const m=new T.Matrix4().fromArray(e,i*16),f={tipo:'banco',x:e[i*16+12],z:e[i*16+14],ver:1e3,pasa:13,tono:.88+.2*r(),m}
+     filas.push(f);b.filas.push(f)
+   }
+   bancos.push(b)
+ })
+ if(!filas.length&&!quiere.tapas)return null
+ let nv=0,ni=0
+ const usadas=new Set(filas.map(f=>f.tipo))
+ for(const k of usadas)for(const g of formas[k]){nv+=g.attributes.position.count;ni+=g.index.count}
+ const lote=new T.BatchedMesh(Math.max(1,filas.length),Math.max(3,nv),Math.max(3,ni),material),ids={}
+ for(const k of usadas)ids[k]=formas[k].map(g=>lote.addGeometry(g))
  const c=new T.Color()
  for(const f of filas){f.ver=lejano[f.tipo]??f.ver;f.nivel=ids[f.tipo].length-1;f.id=lote.addInstance(ids[f.tipo][f.nivel]);lote.setMatrixAt(f.id,f.m);lote.setColorAt(f.id,c.setScalar(f.tono))}
- lote.name='Mobiliario de Sant Tomàs';lote.castShadow=lote.receiveShadow=true;scene.add(lote)
+ lote.name='Mobiliario · '+calle.id;lote.castShadow=lote.receiveShadow=true
+ // Una calle puede no traer muebles nuevos: un lote vacío no tiene ni color y no compila.
+ if(filas.length)scene.add(lote)
  // Vidrio de los faroles: de noche se enciende con la calle.
- const gv=vidrioFarola(),vidrio=new T.MeshStandardMaterial({color:'#d9d5c6',roughness:.32,emissive:'#ffc98a',emissiveIntensity:0,side:T.DoubleSide})
- const cristales=new T.InstancedMesh(gv,vidrio,S.farolas.length)
+ const cristales=new T.InstancedMesh(gv,vidrio,Math.max(1,S.farolas.length))
+ cristales.count=S.farolas.length
  filas.filter(f=>f.tipo==='farola').forEach((f,i)=>cristales.setMatrixAt(i,f.m))
+ yield
  cristales.name='Vidrio de farolas';cristales.computeBoundingSphere();scene.add(cristales)
 
  const K=[]
- const anadir=(n,[x,z],giro,w,d,y,otro)=>collides(cruceSur,x,z,0)||K.push({celda:n,p:[x,cota(x,z)+y,z],giro,w,d,...otro})
+ const anadir=(n,[x,z],giro,w,d,y,otro)=>suelo.cruces?.some(c=>collides(c,x,z,0))||K.push({celda:n,p:[x,cota(x,z)+y,z],giro,w,d,...otro})
  const rumbo=(e,s)=>{const a=e.en(s-.3,0),b=e.en(s+.3,0);return -Math.atan2(b[1]-a[1],b[0]-a[0])}
  let D=0
  const paso=(cada,desde)=>{const a=Math.ceil((D-desde)/cada)*cada+desde-D;return a}
  const cebras=survey.viario.marks||[],libreCebra=p=>!cebras.some(m=>hypot(m.p[0]-p[0],m.p[1]-p[1])<6.5)
- const ajeno=(e,p,m)=>ejes.cerca(...p).some(o=>o!==e&&!o.tomas&&o.proyectar(...p).d<o.w/2+m)
+ const ajeno=(e,p,m)=>ejes.cerca(...p).some(o=>o!==e&&o.dueno!==calle&&o.proyectar(...p).d<o.w/2+m)
  const alcorques=(p,d)=>S.arboles.some(t=>hypot(t.p[0]-p[0],t.p[1]-p[1])<d)
- for(const e of ejes.filter(e=>e.tomas)){
+ if(quiere.tapas)for(const e of suyos){
+   yield
    const g=s=>rumbo(e,Math.min(e.largo-.31,max(.31,s)))
    for(let s=paso(31,9);s<e.largo-.6;s+=31){const p=e.en(s,(round((D+s)/31)%2?1:-1)*1.62+.12);if(!ajeno(e,p,.8))anadir(celda.redonda,p,r()*6,.72,.72,.015,{tono:.85+.2*r()})}
    for(const k of [-1,1]){
@@ -175,12 +210,13 @@ export function mobiliario(ctx,survey,ejes,tapado){
    const a=r()*2*PI,d=.25+2.9*r()**.8,q=[p[0]+d*cos(a),p[1]+d*sin(a)],l=.045+.05*r()
    anadir(celda.hoja+(r()*4|0),q,r()*6.3,l*1.25,l,(d<.55?.05:.024)+.014*r(),{vuelco:(r()-.5)*.45,tono:.6+.65*r()})
  }
+ yield
  const tapas=calcos(K,small);scene.add(tapas)
 
  // Lo de antes, que se aparta pieza a pieza.
  const guardado=almacen()
  const piezas=new Set([tube,box,cone,ball]),moviles=[]
- guardado.apartar(scene,(o,x,y,z,e,k)=>{
+ yield* guardado.apartar(scene,dentro,(o,x,y,z,e,k)=>{
    const g=o.geometry
    if(o.material.isMeshBasicMaterial){
      if(g.type!=='IcosahedronGeometry')return false
@@ -194,6 +230,12 @@ export function mobiliario(ctx,survey,ejes,tapado){
  })
  const sitio=new T.Vector3(1e6,0,0)
  return {lote,tapas,bancos,filas,guardado,
+   soltar(){
+     this.activar(false)
+     for(const m of [lote,cristales,tapas]){scene.remove(m);m.dispose()}
+     // El vidrio y las formas son de todas las calles.
+     tapas.geometry.dispose();vacio.dispose()
+   },
    activar(on){
      for(const m of [lote,cristales,tapas])m.visible=on
      guardado.poner(!on);for(const m of moviles)m.poner(!on)

@@ -1,6 +1,10 @@
 import * as T from 'three'
 import {elevation} from '../../geo.js'
-import {peso,vivero} from './zona.js'
+import {peso,lejania,enAlguna,vivero} from './zona.js'
+import {calles} from '../calles/indice.js'
+import {terreno} from './terreno.js'
+import {obras} from './obra.js'
+import {tarjeta} from './recorte.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
 import {prepararFarolas,horas,farolas} from './horas.js'
 import {materiales} from './materiales.js'
@@ -13,8 +17,10 @@ import {montar as gente} from '../gente/indice.js'
 import {montar as vida} from '../vida/indice.js'
 import {montar as coches} from '../coches/indice.js'
 
-// Prueba de acabado en la salida. Solo existe con ?acabado en la dirección:
+// Acabado de las calles registradas en src/acabado/calles/. Solo existe con ?acabado en la dirección:
 // sin él, el juego no carga nada de esto ni cambia un solo material.
+// Lo propio de cada calle se levanta y se suelta a estos metros de su marco.
+const ENTRA=230,SALE=300
 export const pedido=()=>new URLSearchParams(location.search).has('acabado')
 export function piloto(map,maps){
  prepararSombras();prepararFarolas()
@@ -26,7 +32,15 @@ export function piloto(map,maps){
  const grupos=[],bloques=[]
  vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
  let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
- const fuera={},bombillas=[]
+ const fuera={},bombillas=[],obra=obras(),dentro=new Set()
+ let turno=0,ligero=false
+ function residencia({x,z}){
+   for(const c of calles){
+     const d=lejania(x,z,c.marco)
+     if(d<ENTRA&&!dentro.has(c)){dentro.add(c);for(const p of partes)if(p.entrar)obra.poner(p.entrar(c))}
+     else if(d>SALE&&dentro.delete(c))for(const p of partes)p.salir?.(c)
+   }
+ }
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
  // de unos metros, 20 bastan: pagan de sobra los árboles y la sombra nueva.
  function buscarBombillas(scene){
@@ -49,7 +63,7 @@ export function piloto(map,maps){
  }
  return {
    conectar(context,s,small){
-     ctx=context
+     ctx=context;ligero=small;tarjeta.renderer=ctx.renderer
      sombras=sombrasLejanas(ctx.scene,ctx.renderer,ctx.sun,small)
      mat.suelo(small)
      mat.repasar(ctx.scene)
@@ -57,17 +71,27 @@ export function piloto(map,maps){
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
-     partes=[locales,suelo,gente,vida,coches].map(f=>f({...ctx,map,maps,mat,s,small,bloques}))
+     partes=[locales,suelo,gente,vida,coches].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
+     // Al arrancar se acaba de golpe lo que rodea al jugador, antes de jugar.
+     const [x,z]=s.player()
+     terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,partes:Object.fromEntries(['locales','suelo','gente','vida','coches'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
      const {sun,fill,renderer,camera}=ctx
      const p=s.player(),q=on&&!s.flight?1:0
      copas.actualizar(s.t,camera)
+     if(q){
+       const {x,z}=camera.position
+       terreno.ventana.seguir(x,z,.6)
+       if(turno++%20===0)residencia(camera.position)
+       // De camino, a ratos; si se llega de golpe, deprisa.
+       if(obra.pendientes)obra.trabajar(performance.now()+(enAlguna(x,z,60)?8:ligero?.8:1.2))
+     }
      sombras.actualizar(camera,!!q,s.speed>1)
      casas.actualizar(camera,!!q,rhythm)
      for(const p of partes)p.actualizar(rhythm,!!q)

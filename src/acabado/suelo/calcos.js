@@ -59,8 +59,10 @@ function normales(){
  const t=new T.DataTexture(d,w,h);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true
  return t
 }
-// filas: {celda, p:[x,y,z], giro, w, d, vuelco, tono}
-export function calcos(filas,small){
+// Una lámina y un material para todas las calles.
+let comun
+function material(small){
+ if(comun)return comun
  const mapa=texture((c,w,h)=>dibujo(c,w,h),small?512:640,small?256:320)
  mapa.wrapS=mapa.wrapT=T.ClampToEdgeWrapping;mapa.anisotropy=small?2:8
  const mat=new T.MeshStandardMaterial({map:mapa,normalMap:small?null:normales(),alphaTest:.5,roughness:.68,metalness:0,side:T.DoubleSide,
@@ -73,6 +75,11 @@ export function calcos(filas,small){
        vNormalMapUv=vMapUv;
      #endif`)
  }
+ return comun=mat
+}
+// filas: {celda, p:[x,y,z], giro, w, d, vuelco, tono}
+export function calcos(filas,small){
+ const mat=material(small)
  const g=new T.PlaneGeometry(1,1).rotateX(-PI/2),m=new T.InstancedMesh(g,mat,filas.length),o=new T.Object3D(),c=new T.Color()
  const q=new Float32Array(filas.length*2)
  filas.forEach((f,i)=>{
