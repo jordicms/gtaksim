@@ -173,7 +173,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  for(const [j,h] of huecos.entries()){
    if(spec.brow&&h.n)ceja(k,h,spec.brow)
    if(spec.eyes&&h.n&&h.sill<.5)medallon(k,h.x,h.n*level+level-.36,cal)
-   hueco(k,h,{cal,r,balcon:balcones.find(b=>b.n===h.n&&Math.abs(b.x-h.x)<b.w/2),vida,spec,encendida:Array.isArray(vida.encendidas)?vida.encendidas.includes(h.n):encendidas[j]})
+   hueco(k,h,{cal,r,mitad,balcon:balcones.find(b=>b.n===h.n&&Math.abs(b.x-h.x)<b.w/2),vida,spec,encendida:Array.isArray(vida.encendidas)?vida.encendidas.includes(h.n):encendidas[j]})
    if(j%3===2)yield
  }
  for(const g of logias){logia(k,g,r,r()<.38);yield}
@@ -252,7 +252,7 @@ function enjutas(k,h,{m,de,c,uv},cal){
  }
 }
 
-function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
+function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  const {l,r:d,b,t,x,w,h:alto,name,n,metal,paint,puerta}=h,v=-hondo(h)
  const borde=n?spec.frame??(vida.recerco&&cal):spec.surround??cal
  if(borde){
@@ -266,9 +266,11 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
  const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||tipos[name]?.baja>=.99
  if(!ciego&&k.fino){
    const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
-   q([[l-.2,b,f],[d+.2,b,f],[d+.2,t+.1,f],[l-.2,t+.1,f]])
-   q([[l-.02,b,f],[l-.02,b,v-.05],[l-.02,t,v-.05],[l-.02,t,f]]);q([[d+.02,b,v-.05],[d+.02,b,f],[d+.02,t,f],[d+.02,t,v-.05]])
-   k.cara(VARIO,[[l,b+.01,v-.05],[d,b+.01,v-.05],[d,b+.01,f],[l,b+.01,f]],{...o,c:'#4a3b2e'})
+   // Junto a una esquina el fondo se recoge: si no, asoma por la fachada de al lado.
+   const i=Math.min(x,Math.max(l-.02,-mitad+.35)),e=Math.max(x,Math.min(d+.02,mitad-.35)),i2=Math.min(i,Math.max(l-.2,-mitad+.35)),e2=Math.max(e,Math.min(d+.2,mitad-.35))
+   q([[i2,b,f],[e2,b,f],[e2,t+.1,f],[i2,t+.1,f]])
+   q([[i,b,f],[l-.02,b,v-.05],[l-.02,t,v-.05],[i,t,f]]);q([[d+.02,b,v-.05],[e,b,f],[e,t,f],[d+.02,t,v-.05]])
+   k.cara(VARIO,[[l,b+.01,v-.05],[d,b+.01,v-.05],[Math.min(d,e),b+.01,f],[Math.max(l,i),b+.01,f]],{...o,c:'#4a3b2e'})
  }else if(name==='barras')k.cara(VARIO,[[l,b,v-.12],[d,b,v-.12],[d,t,v-.12],[l,t,v-.12]],{c:encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.3})
  const q={x,w,b,h:alto,v,name,paint,puerta,r,encendida,...!n&&puerta?{cortina:false}:{}}
  if(name==='portal'||name==='arco'&&puerta)portal(k,q)
