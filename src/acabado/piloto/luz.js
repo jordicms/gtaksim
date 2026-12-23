@@ -26,9 +26,9 @@ const capas=`#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS == 2 && ( UNR
 // contraste, calidez y color, que AgX por sí sola deja demasiado apagados.
 const revelado=`vec3 CustomToneMapping( vec3 color ) {
 	vec3 c=clamp(AgXToneMapping(color),0.,1.);
-	c=pow(c,vec3(1.36));
+	c=pow(c,vec3(1.42));
 	float l=dot(c,vec3(.2126,.7152,.0722));
-	c=max(vec3(0.),mix(vec3(l),c,1.3));
+	c=max(vec3(0.),mix(vec3(l),c,1.46));
 	return c*mix(vec3(.985,1.,1.03),vec3(1.035,1.005,.96),smoothstep(.05,.6,l));
 }`
 // Antes de compilar el primer material.
@@ -50,7 +50,7 @@ export function sombrasLejanas(scene,renderer,sun,small){
  luz.shadow.mapSize.set(small?1024:2048,small?1024:2048)
  Object.assign(luz.shadow.camera,{left:-radio,right:radio,top:radio,bottom:-radio,near:1,far:620})
  luz.shadow.camera.updateProjectionMatrix()
- luz.shadow.bias=-.00022;luz.shadow.normalBias=.11;luz.shadow.radius=1.1
+ luz.shadow.bias=-.00022;luz.shadow.normalBias=.3;luz.shadow.radius=1.1
  luz.shadow.autoUpdate=false
  scene.add(luz,luz.target)
  const centro=new T.Vector3(1e6,0,0),rumbo=new T.Vector3(),visto=new T.Vector3(),mira=new T.Vector3()

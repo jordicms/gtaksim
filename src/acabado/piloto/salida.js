@@ -4,7 +4,7 @@ import {peso,vivero} from './zona.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
 import {materiales} from './materiales.js'
 import {arboles} from './arbol.js'
-import {fachadaMuestra} from '../fachada/muestra.js'
+import {tramo} from '../fachada/tramo.js'
 import {pantallaLimpia} from './pantalla.js'
 
 // Prueba de acabado en la salida. Solo existe con ?acabado en la dirección:
@@ -18,8 +18,8 @@ export function piloto(map,maps){
  const mat=materiales(altura),previo=maps.extendRelief
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
  const grupos=[]
- vivero.levantar=g=>casa?casa.levantar(g):grupos.push(g)
- let casa,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
+ vivero.levantar=g=>casas?casas.levantar(g):grupos.push(g)
+ let casas,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[]
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
  // de unos metros, 20 bastan: pagan de sobra los árboles y la sombra nueva.
@@ -47,11 +47,11 @@ export function piloto(map,maps){
      mat.repasar(ctx.scene)
      buscarBombillas(ctx.scene)
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
-     casa=fachadaMuestra(ctx,maps,small)
-     for(const g of grupos.splice(0))casa.levantar(g)
+     casas=tramo(ctx,maps,small)
+     for(const g of grupos.splice(0))casas.levantar(g)
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casa}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
@@ -59,9 +59,12 @@ export function piloto(map,maps){
      const p=s.player(),q=on&&!s.flight?1:0
      copas.actualizar(s.t,camera)
      sombras.actualizar(camera,!!q,s.speed>1)
-     casa.actualizar(camera,!!q,rhythm)
+     casas.actualizar(camera,!!q,rhythm)
      if(!q){renderer.toneMappingExposure=1.065;return}
      const dia=rhythm.light
+     // El borde más suave lee más lejos en el mapa: con sol rasante, sin este
+     // margen los muros se rayan con su propia sombra.
+     sun.shadow.normalBias=Math.max(sun.shadow.normalBias,.075)
      // Más diferencia entre sol y sombra, con la sombra algo azul.
      sun.intensity*=1+.6*dia
      sun.color.lerp(fuera.sol??=new T.Color('#ffe2b8'),.35*dia)

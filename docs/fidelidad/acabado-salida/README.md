@@ -33,14 +33,16 @@ Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
 - Rejuntar con la rama de rendimiento, que puede tocar los mismos archivos.
 - Pasos 5 y 6: interiores tras los escaparates, detalle de suelo, coches y brazos.
 
-# Fachada de muestra
+# Fachadas en volumen en Sant Tomàs
 
-Casa beis junto a Decor y Reformas (registro 1ca). `src/acabado/fachada/` levanta en volumen el mismo registro medido que antes se pintaba como láminas. Solo se ve con `?acabado` y a menos de unos 90 m; más lejos queda la fachada de siempre.
+34 fachadas de las dos aceras, de Z −118 a −262. `src/acabado/fachada/` levanta en volumen el mismo registro medido que antes se pintaba como láminas. Solo se ve con `?acabado`. Hasta 34 m se dibuja la versión completa, hasta 135 m una ligera y más lejos la de siempre.
 
-![Puerta](fachada-puerta.jpg) ![Balcón](fachada-balcon.jpg) ![Frente](fachada-frente.jpg) ![Cerca](fachada-cerca.jpg) ![Calle](fachada-calle.jpg) ![Noche](fachada-noche.jpg)
+![Izquierda](tramo-izquierda.jpg) ![Derecha](tramo-derecha.jpg) ![Casas](tramo-casas.jpg) ![Balcones](tramo-balcones.jpg) ![Manduca](tramo-manduca.jpg) ![Noche](tramo-noche.jpg) ![Puerta](tramo-puerta.jpg) ![Balcon](tramo-balcon.jpg)
 
-- **Hecho:** huecos abiertos con 19 cm de fondo, carpintería, balcones de barrotes, sillares, cornisa y tejas; materiales propios para revoco, piedra, madera, cristal y piezas de metal, plástico, barro y tela; luz en sombra según lo que cada punto tiene delante; reflejo de la calle real; un balcón encendido de noche.
-- **Medido:** ancho, alturas, sitio y tamaño de los huecos, balcones, zócalo, bajante y colores.
-- **Estimado:** molduras, despiece de la piedra, dibujo del hierro, cuarterones de la puerta, cables, aire acondicionado, contador, portero, macetas, antena y suciedad.
-- **Coste:** 17.300 triángulos. Por cuadro (media de 3): ordenador 18,9 ms sin ella y 17,5 con ella; perfil móvil 7,7 y 7,3. La diferencia es ruido. Al anochecer el reflejo se rehace varias veces, con cuadros sueltos de unos 40 ms (uno de 89) frente a 28 (uno de 47) sin ella.
-- **Pendiente antes de extenderlo:** versión intermedia más ligera, compartir materiales entre casas, un reflejo por tramo de calle repartido en varios cuadros, y probarlo en un teléfono. A esa hora la calle está en sombra: no se ha visto con sol directo.
+- **Hecho:** huecos abiertos, carpintería por tipo de ventana, persianas de lamas, balcones rectos y curvos, barandillas de hierro y de cristal, miradores, sillares, impostas, cornisas y tejas. Siete materiales compartidos por todas las casas. Luz en sombra según lo que cada punto tiene delante y reflejo de la calle, que aprovecha el que ya se calcula para los escaparates.
+- **Medido:** ancho, alturas, sitio y tamaño de los huecos, balcones, miradores, zócalos, bajantes y colores.
+- **Estimado:** molduras, despiece de la piedra, dibujo del hierro, cuarterones, cortinas, qué ventanas se encienden, cables, aire acondicionado, porteros y suciedad.
+- **Coste:** por cuadro (media de 3), ordenador 16,2 ms sin ellas y 17,1 con ellas; perfil móvil 9,2 y 9,1. Triángulos en ordenador, 2.095.000 y 2.162.000; llamadas de dibujo, 547 y 557. En móvil solo se usa la versión ligera.
+- **Corregido de paso:** con sol rasante, la sombra nueva rayaba los muros claros. La curva de color lleva algo más de contraste y color que en la primera prueba.
+- **Pendiente:** los bajos comerciales siguen como estaban. Quedan fuera la casa 21310, que necesita un porche que el constructor aún no hace, y las que no tienen registro, como la 20661. Falta probarlo en un teléfono.
+- **Al unir con `claude/acabado-rendimiento`:** allí las fachadas iguales comparten datos. `tramo.js` aplasta triángulos de la fachada antigua, así que antes tiene que copiar esa geometría.
