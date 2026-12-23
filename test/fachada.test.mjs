@@ -7,17 +7,18 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe} from '../src/acabado/fachada/tramo.js'
-import {caras,RESERVA} from '../src/acabado/fachada/caras.js'
+import {fachadasDe,claveDe,RESERVA} from '../src/acabado/fachada/tramo.js'
+import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
 const puntas=new Set(Object.keys(caras).flatMap(k=>k.split('/').slice(0,2)))
 const cerca=buildings.filter(b=>b?.p?.some(([x,z])=>puntas.has(x.toFixed(1)+','+z.toFixed(1))))
 const grupo=recipe(cerca,0,0,height,()=>40,fronts).group,todas=fachadasDe(grupo)
 // Se levanta un tramo de muestra; la lista de caras sí se comprueba entera.
+const hoja={u:0,v:0,du:1,dv:1}
 const casas=todas.filter(f=>{const [,z]=f.block.p[f.i];return z>-240&&z<-150||z>-290&&z<-262}).map(f=>{
  const m=medidas(f.block,f.i,f.spec,f)
- return {...f,cerca:alzado(f.block,f.i,f.spec,{capa:0},true,m),lejos:alzado(f.block,f.i,f.spec,{capa:0},false,m)}
+ return {...f,cerca:alzado(f.block,f.i,f.spec,{hoja},true,m),lejos:alzado(f.block,f.i,f.spec,{hoja},false,m)}
 })
 
 test('La lista de caras está al día y cubre toda la calle, en las dos aceras',()=>{
@@ -30,6 +31,9 @@ test('La lista de caras está al día y cubre toda la calle, en las dos aceras',
  }
  assert.ok(todas.filter(f=>f.block.p[f.i][1]<-390&&!f.spec.estimado).length>60)
  assert.ok(RESERVA.ordenador.revoco[0]>50000&&RESERVA.movil.vario[0]>50000)
+ // Lo que se tiene a la vez cabe en unos 15 MB, haya las calles que haya.
+ const mb=r=>Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?4096*(v[0]*72+v[1]*36):Array.isArray(v)?v[0]*20+v[1]*4:0),0)/1e6
+ assert.ok(mb(RESERVA.ordenador)<15&&mb(RESERVA.movil)<6)
 })
 test('Cada casa conserva lo medido y lo que no lo está se marca como estimado',()=>{
  assert.ok(casas.length>60,'casas: '+casas.length)

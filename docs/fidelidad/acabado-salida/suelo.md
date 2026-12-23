@@ -11,6 +11,7 @@ Toda la calle, de Z 11 a Z −520. Solo se ve con `?acabado`; sin él el juego n
 | CaixaBank | ![](suelo-caixa-antes.jpg) | ![](suelo-caixa-nuevo.jpg) |
 | Tramo sur | ![](suelo-sur-antes.jpg) | ![](suelo-sur-nuevo.jpg) |
 | Cruce sur | ![](suelo-cruce-antes.jpg) | ![](suelo-cruce-nuevo.jpg) |
+| Cruce sur, sin los trozos claros | ![](suelo-rigolas-antes.jpg) | ![](suelo-rigolas-despues.jpg) |
 | Solar de la rotonda | ![](suelo-solar-antes.jpg) | ![](suelo-solar-nuevo.jpg) |
 
 ## Hecho
@@ -21,7 +22,7 @@ Toda la calle, de Z 11 a Z −520. Solo se ve con `?acabado`; sin él el juego n
 - **Mobiliario:** 42 farolas, bancos, 17 bolardos e hitos, 13 postes de señal y 39 alcorques, con versión ligera de lejos. Los bancos se siguen derribando.
 - **Árboles:** tres portes, más variedad de tamaño y color, hojas más pequeñas de cerca y hojas caídas.
 - **Solares:** tierra con piedras, hierba seca y matas sin choque.
-- **Cruce sur:** se quitan las bandas y bordillos que cruzaban el asfalto.
+- **Cruce sur:** se quitan las bandas y bordillos que cruzaban el asfalto, y los tres trozos claros que quedaban. Eran rigola pintada en la calzada, no bordillo.
 
 ## De dónde sale
 
@@ -50,4 +51,3 @@ Medido con el ordenador muy cargado por otras tareas: sirve para comparar. Con l
 
 - Repetir la medida con el ordenador libre: la primera pasó el límite y la segunda no.
 - Probarlo en un teléfono de verdad.
-- En el cruce sur quedan tres trozos cortos de bordillo claro sobre el asfalto.

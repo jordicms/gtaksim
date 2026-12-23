@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {random} from '../../geo.js'
 import {extend,inject} from '../../graphics/materials/shader.js'
-import {zona,zonaGLSL,vivero} from './zona.js'
+import {vivero} from './zona.js'
+import {terreno,terrenoGLSL,pesoGLSL} from './terreno.js'
 import {firmes,uniformesSuelo} from '../suelo/firmes.js'
 
 // Ruido repetible de cuatro escalas, generado al arrancar. Sin fotografías.
@@ -35,28 +36,14 @@ function ruido(){
  t.needsUpdate=true
  return t
 }
-// Cota de la calle, para saber dónde empieza cada pared.
-function cotas(altura){
- const n=48,m={x0:zona.x0-zona.margen,z0:zona.z0-zona.margen,w:zona.x1-zona.x0+2*zona.margen,d:zona.z1-zona.z0+2*zona.margen}
- const v=new Uint16Array(n*n)
- for(let j=0;j<n;j++)for(let i=0;i<n;i++)
-   v[j*n+i]=T.DataUtils.toHalfFloat(altura(m.x0+(i+.5)/n*m.w,m.z0+(j+.5)/n*m.d))
- const t=new T.DataTexture(v,n,n,T.RedFormat,T.HalfFloatType)
- t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true
- return {t,marco:new T.Vector4(m.x0,m.z0,1/m.w,1/m.d)}
-}
-
-const cabecera=zonaGLSL+`
- uniform sampler2D acabadoRuido,acabadoCota;
- uniform vec4 acabadoMarco;
- float suelo(vec2 p){return texture2D(acabadoCota,(p-acabadoMarco.xy)*acabadoMarco.zw).r;}
+const cabecera=terrenoGLSL+pesoGLSL+`
+ uniform sampler2D acabadoRuido;
  vec3 templar(vec3 c,float f){return mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,f);}
 `
 
 export function materiales(altura){
- const cota=cotas(altura)
- const uniforms={acabado:{value:1},acabadoZona:{value:new T.Vector4(zona.x0,zona.z0,zona.x1,zona.z1)},
-   acabadoRuido:{value:ruido()},acabadoCota:{value:cota.t},acabadoMarco:{value:cota.marco}}
+ terreno.altura=altura
+ const uniforms={acabado:{value:1},acabadoRuido:{value:ruido()},terrenoMapa:terreno.terrenoMapa,terrenoSitio:terreno.terrenoSitio}
  const sumar=shader=>{
    Object.assign(shader.uniforms,uniforms)
    if(!shader.fragmentShader.includes('acabadoRuido'))shader.fragmentShader=cabecera+shader.fragmentShader

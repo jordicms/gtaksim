@@ -1,14 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Scene,Vector3} from 'three'
-import {aves} from '../src/acabado/vida/aves.js'
+import {aves as todas} from '../src/acabado/vida/aves.js'
+import santTomas from '../src/acabado/calles/sant-tomas/calle.js'
 import {murmullo,reparto,campanadas} from '../src/acabado/vida/sonido.js'
 
+const aves=(scene,o)=>todas(scene,{corros:santTomas.vida.palomas,...o})
 test('las palomas se apartan antes de que llegue la bici y vuelven cuando se va',()=>{
  const a=aves(new Scene(),{suelo:()=>20,small:false}),cam=new Vector3(-977,22,-252)
  const lejos=[-977,-100],p=a.palomas[0]
  let t=0
- const pasa=(s,donde,v)=>{let n=0;for(const fin=t+s;t<fin;t+=1/20)n+=a.actualizar(t,cam,donde,v,1);return n}
+ const pasa=(s,donde,v)=>{let n=0;for(const fin=t+s;t<fin;t+=1/20)n+=a.actualizar(t,cam,donde,v,1,[],santTomas.vida.vencejos);return n}
  assert.equal(pasa(2,lejos,5),0)
  assert.ok(pasa(.2,[p.x+1.5,p.z],5)>=1)
  pasa(3,[p.casa[0]+1.5,p.casa[1]],5)
@@ -16,6 +18,7 @@ test('las palomas se apartan antes de que llegue la bici y vuelven cuando se va'
  pasa(48,lejos,5)
  assert.ok(p.t<0&&Math.hypot(p.x-p.casa[0],p.z-p.casa[1])<1.4)
  assert.ok(Array.from(a.colomar.instanceMatrix.array).every(Number.isFinite))
+ assert.ok(Array.from(a.vencejos.instanceMatrix.array).every(Number.isFinite)&&a.vencejos.visible)
 })
 test('parado al lado, las palomas no se asustan',()=>{
  const a=aves(new Scene(),{suelo:()=>0,small:true}),p=a.palomas[0]

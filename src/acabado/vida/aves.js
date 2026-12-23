@@ -49,10 +49,8 @@ function bandada(scene,geo,n,envergadura){
  return {m,estado}
 }
 
-// Sitios donde se posan las palomas: la plaza, junto a los bancos y ante la
-// iglesia. No son obstáculos: levantan el vuelo antes de que llegues.
-const corros=[[-987,-260.5,7],[-968.4,-241,4],[-984.8,-205,4],[-969.8,-176,4],[-990.4,-96,4],[-977.5,-318,5],[-962.8,-352,4]]
-export function aves(scene,{suelo,small,libre=()=>true}){
+// corros: dónde se posan las palomas y cuántas, [x,z,n], de la ficha de cada calle.
+export function aves(scene,{corros,suelo,small,libre=()=>true}){
  const r=random(8123),o=new T.Object3D()
  const nv=small?8:22
  const vencejos=bandada(scene,pajaro({largo:.23,ancho:.034,cuerpo:'#2a2422',ala:'#221d1c',punta:'#191514',panza:'#332c29',envergadura:.56,cuerda:.068,flecha:.17}),nv,.56)
@@ -70,16 +68,16 @@ export function aves(scene,{suelo,small,libre=()=>true}){
  return {palomas,vencejos:vencejos.m,colomar:colomar.m,
    activar(si){visible=si;vencejos.m.visible=colomar.m.visible=si},
    // Devuelve cuántas palomas acaban de levantar el vuelo, para que suene.
-   actualizar(t,camara,jugador,rapidez,luz,coches=[]){
+   actualizar(t,camara,jugador,rapidez,luz,coches=[],eje){
      if(!visible)return 0
      const dt=min(.1,max(0,t-(ultimo??t)));ultimo=t
      let salen=0
-     vencejos.m.visible=luz>.25
-     if(luz>.25){
-       const base=suelo(-977,camara.z)
+     const vuelan=vencejos.m.visible=luz>.25&&eje!==undefined
+     if(vuelan){
+       const base=suelo(eje,camara.z)
        ruta.forEach((v,k)=>{
-         const u=v.a+t*v.v*v.s,x=-977+sin(u)*v.rx+sin(u*2.3+v.g)*5,z=camara.z-18+cos(u)*v.rz,h=.05*v.s
-         const x2=-977+sin(u+h)*v.rx+sin((u+h)*2.3+v.g)*5,z2=camara.z-18+cos(u+h)*v.rz
+         const u=v.a+t*v.v*v.s,x=eje+sin(u)*v.rx+sin(u*2.3+v.g)*5,z=camara.z-18+cos(u)*v.rz,h=.05*v.s
+         const x2=eje+sin(u+h)*v.rx+sin((u+h)*2.3+v.g)*5,z2=camara.z-18+cos(u+h)*v.rz
          const giro=atan2(x2-x,-(z2-z)),planea=sin(t*.9+v.g*5)>.1
          o.position.set(x,base+v.y+sin(u*3+v.g)*2.2,z);o.rotation.set(0,-giro,v.s*-.42,'YXZ')
          pon(vencejos,k,planea?.35:t*46+v.g,1)

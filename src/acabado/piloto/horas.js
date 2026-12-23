@@ -1,33 +1,21 @@
 import * as T from 'three'
-import {zona,peso} from './zona.js'
+import {Ventana} from './ventana.js'
+import {peso,enAlguna,rozan,falta} from './zona.js'
+import {terreno,terrenoGLSL,prepararTerreno,BORDE} from './terreno.js'
 import {abierto} from '../locales/bajo.js'
 
-// Tarde y noche del acabado. Todas las farolas de la calle alumbran a la vez
-// desde un mapa visto en planta, y los locales abiertos echan luz a la acera.
-// Sustituye en la zona a las cuatro luces que seguían a la cámara.
+// Tarde y noche del acabado. Todas las farolas de las calles registradas
+// alumbran a la vez desde un mapa visto en planta que sigue al jugador, y los
+// locales abiertos echan luz a la acera. Sustituye ahí a las cuatro luces que
+// seguían a la cámara.
 const {smoothstep,clamp}=T.MathUtils
-export const plano={x:zona.x0-45,z:zona.z0-45,paso:.75}
-plano.w=Math.ceil((zona.x1+45-plano.x)/plano.paso);plano.h=Math.ceil((zona.z1+45-plano.z)/plano.paso)
-const ALTO=4,ALCANCE=16,DESVIO=16,FUERZA=2
-const mitad=[plano.x+plano.w*plano.paso/2,plano.z+plano.h*plano.paso/2]
-const dentro=(x,z)=>x>plano.x&&z>plano.z&&x<plano.x+plano.w*plano.paso&&z<plano.z+plano.h*plano.paso
+const PASO=.75,PUNTOS=64,ALTO=4,ALCANCE=16,DESVIO=16,FUERZA=2,BOMBILLA=4.07
 
-// Suelo aproximado de la calle, y=a+b·x+c·z, por mínimos cuadrados.
-export function rasante(puntos){
- const m=new T.Matrix3(),v=new T.Vector3(),s=[0,0,0,0,0,0,0,0,0]
- for(const [x0,y,z0] of puntos){
-   const x=x0-mitad[0],z=z0-mitad[1]
-   ;[1,x,z,x,x*x,x*z,z,x*z,z*z].forEach((n,i)=>s[i]+=n)
-   v.x+=y;v.y+=x*y;v.z+=z*y
- }
- m.fromArray(s)
- return Math.abs(m.determinant())<1e-3?new T.Vector3(v.x/Math.max(1,s[0]),0,0):v.applyMatrix3(m.invert())
-}
-// Por texel: fuerza de las farolas, hacia dónde queda la luz y luz de escaparate.
-export function hornear(datos,farolas){
- const {x:X,z:Z,paso,w,h}=plano,suma=new Float32Array(w*h*3)
+// Un trozo del mapa, {x,z,paso,w,h}. Por punto: fuerza de las farolas, hacia
+// dónde queda la luz y luz de escaparate.
+export function hornear(datos,farolas,{x:X,z:Z,paso,w,h}){
+ const suma=new Float32Array(w*h*3)
  for(const [x,,z,tipo] of farolas){
-   if(!dentro(x,z))continue
    const corta=tipo==='terrace',R=corta?6:ALCANCE,f=corta?.3:1,u=(x-X)/paso,v=(z-Z)/paso,r=R/paso
    for(let j=Math.max(0,Math.floor(v-r));j<Math.min(h,v+r);j++)for(let i=Math.max(0,Math.floor(u-r));i<Math.min(w,u+r);i++){
      const dx=(u-i-.5)*paso,dz=(v-j-.5)*paso,d=dx*dx+dz*dz
@@ -42,12 +30,12 @@ export function hornear(datos,farolas){
    for(const n of [1,2])datos[i*4+n]=Math.round(127.5+127.5*clamp(e?suma[i*3+n]/e/DESVIO:0,-1,1))
  }
 }
-export function escaparates(datos,locales,h){
- const {x:X,z:Z,paso,w,h:alto}=plano
- for(let i=3;i<datos.length;i+=4)datos[i]=0
+// Hasta dónde llega la luz de un local, en metros desde su centro.
+const abarca=l=>l.W/2+7
+export function escaparates(datos,locales,hora,{x:X,z:Z,paso,w,h}){
  for(const l of locales){
-   const fuerza=abierto(l.horas,h)?1:.16,R=l.W/2+7,[ox,,oz]=l.o
-   for(let j=Math.max(0,Math.floor((oz-R-Z)/paso));j<Math.min(alto,(oz+R-Z)/paso);j++)for(let i=Math.max(0,Math.floor((ox-R-X)/paso));i<Math.min(w,(ox+R-X)/paso);i++){
+   const fuerza=abierto(l.horas,hora)?1:.16,R=abarca(l),[ox,,oz]=l.o
+   for(let j=Math.max(0,Math.floor((oz-R-Z)/paso));j<Math.min(h,(oz+R-Z)/paso);j++)for(let i=Math.max(0,Math.floor((ox-R-X)/paso));i<Math.min(w,(ox+R-X)/paso);i++){
      const dx=X+(i+.5)*paso-ox,dz=Z+(j+.5)*paso-oz,u=Math.abs(dx*l.u[0]+dz*l.u[2]),v=dx*l.v[0]+dz*l.v[2]
      if(v<=0||v>7)continue
      const e=fuerza*smoothstep(v,-.1,.9)*(1-v/7)**1.7*(1-smoothstep(u,l.W*.32,l.W/2+.6+v*.7)),k=(i+j*w)*4+3
@@ -61,35 +49,47 @@ export function escaparates(datos,locales,h){
 const unico=o=>(o.clone=()=>o,o)
 export const farolas={
  farolasMapa:{value:null},
- farolasSitio:{value:unico(new T.Vector4(plano.x,plano.z,1/(plano.w*plano.paso),1/(plano.h*plano.paso)))},
- farolasSuelo:{value:unico(new T.Vector3())},
- farolasMitad:{value:unico(new T.Vector2(...mitad))},
+ farolasSitio:{value:null},
  farolasLuz:{value:unico(new T.Color(0,0,0))},
  farolasTienda:{value:unico(new T.Color(0,0,0))}
 }
+// Lo que hace falta para rellenar el mapa; lo pone `horas`.
+const fuente={cerca:()=>[],locales:[],hora:0}
+let mapa
 const bucle='#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )'
 export function prepararFarolas(){
  const c=T.ShaderChunk
  if(c.lights_pars_begin.includes('farolasMapa'))return
  if(c.lights_fragment_begin.split(bucle).length!==2)throw Error('Ha cambiado el bucle de luces de Three')
- const datos=new Uint8Array(plano.w*plano.h*4),mapa=unico(new T.DataTexture(datos,plano.w,plano.h))
- mapa.minFilter=mapa.magFilter=T.LinearFilter;mapa.needsUpdate=true
- farolas.farolasMapa.value=mapa
- for(const n of ['standard','physical','lambert','phong','toon'])Object.assign(T.ShaderLib[n].uniforms,Object.fromEntries(Object.entries(farolas).map(([k,{value}])=>[k,{value}])))
- c.lights_pars_begin+=`
+ const lado=PASO*PUNTOS
+ mapa=new Ventana({paso:PASO,puntos:PUNTOS,losas:11,nombre:'Luz de farolas',llenar(d,x,z){
+   const suyas=rozan(x,z,lado,BORDE)
+   if(!suyas.length)return false
+   const trozo={x,z,paso:PASO,w:PUNTOS,h:PUNTOS}
+   hornear(d,fuente.cerca(x,z,lado),trozo)
+   escaparates(d,fuente.locales.filter(l=>falta(l.o[0],l.o[2],{x0:x,x1:x+lado,z0:z,z1:z+lado})<abarca(l)),fuente.hora,trozo)
+   // La luz se corta a la misma distancia de la calle por todos los lados.
+   if(!suyas.some(({marco:m})=>x>=m.x0-BORDE&&x+lado<=m.x1+BORDE&&z>=m.z0-BORDE&&z+lado<=m.z1+BORDE))
+     for(let j=0,k=0;j<PUNTOS;j++)for(let i=0;i<PUNTOS;i++,k+=4)if(!suyas.some(c=>falta(x+(i+.5)*PASO,z+(j+.5)*PASO,c.marco)<BORDE))d[k]=d[k+3]=0
+ }})
+ farolas.farolasMapa.value=unico(mapa.textura);farolas.farolasSitio.value=unico(mapa.sitio)
+ prepararTerreno()
+ for(const n of ['standard','physical','lambert','phong','toon'])Object.assign(T.ShaderLib[n].uniforms,Object.fromEntries([...Object.entries(farolas),...['terrenoMapa','terrenoSitio'].map(k=>[k,terreno[k]])].map(([k,{value}])=>[k,{value}])))
+ c.lights_pars_begin+=terrenoGLSL+`
  uniform sampler2D farolasMapa;
  uniform vec4 farolasSitio;
- uniform vec3 farolasSuelo,farolasLuz,farolasTienda;
- uniform vec2 farolasMitad;
+ uniform vec3 farolasLuz,farolasTienda;
  `
  c.lights_fragment_begin=c.lights_fragment_begin.replace(bucle,()=>`#if defined( RE_Direct )
 	if(farolasLuz.r>0.){
 		vec3 fp=(vec4(geometryPosition,0.)*viewMatrix).xyz+cameraPosition,fn=(vec4(geometryNormal,0.)*viewMatrix).xyz;
 		// Un paso hacia fuera: la fachada lee la acera y no el interior de la casa.
-		vec2 fq=(fp.xz+fn.xz*.6-farolasSitio.xy)*farolasSitio.zw;
-		if(all(greaterThan(fq,vec2(0.)))&&all(lessThan(fq,vec2(1.)))){
-			vec4 fm=texture2D(farolasMapa,fq);
-			float suelo=farolasSuelo.x+dot(farolasSuelo.yz,fp.xz-farolasMitad),alto=fp.y-suelo;
+		vec2 fq=fp.xz+fn.xz*.6,fd=abs(fp.xz-farolasSitio.xy);
+		float lejos=1.-smoothstep(farolasSitio.w-40.,farolasSitio.w,max(fd.x,fd.y));
+		if(lejos>0.){
+			vec4 fm=texture2D(farolasMapa,fq*farolasSitio.z);
+			fm.ra*=lejos;
+			float alto=fp.y-suelo(fp.xz)-${(BOMBILLA-ALTO).toFixed(2)};
 			vec3 hacia=vec3(0.,${ALTO.toFixed(1)}-alto,0.);
 			hacia.xz=(fm.gb*2.-1.)*${DESVIO.toFixed(1)};
 			float llano=dot(hacia.xz,hacia.xz);
@@ -123,19 +123,28 @@ const tono={
  sueloDorado:c('#c08a5c'),sueloNoche:c('#6a5a4c'),
  farola:c('#ffb466'),tienda:c('#ffd8a2')
 }
-export function horas({scene,sun,fill,renderer,world,camera},locales){
+export function horas({scene,sun,fill,world,camera},locales){
  const luces=scene.children.filter(o=>o.isPointLight&&o.distance===15),cielo=world.dome.material.uniforms
- let hecho=false,firma=''
- function mapa(h){
-   const m=farolas.farolasMapa.value,datos=m.image.data
-   if(!hecho){
-     const cerca=world.lights.filter(([x,,z])=>dentro(x,z))
-     hornear(datos,cerca)
-     farolas.farolasSuelo.value.copy(rasante(cerca.filter(l=>l[3]==='tomas'))).x-=ALTO
-     hecho=true;m.needsUpdate=true
+ // Farolas por casillas del tamaño de una losa: solo las que pueden importar.
+ const lado=PASO*PUNTOS,casillas=new Map(),abiertos=new Map()
+ for(const l of world.lights)if(enAlguna(l[0],l[2],BORDE)){
+   const k=Math.floor(l[0]/lado)+','+Math.floor(l[2]/lado)
+   casillas.has(k)?casillas.get(k).push(l):casillas.set(k,[l])
+ }
+ fuente.locales=locales
+ fuente.cerca=(x,z)=>{
+   const out=[],i=Math.round(x/lado),j=Math.round(z/lado)
+   for(let b=j-1;b<=j+1;b++)for(let a=i-1;a<=i+1;a++)out.push(...casillas.get(a+','+b)??[])
+   return out
+ }
+ // Un local que abre, cierra o acaba de cargarse rehace solo su trozo.
+ function horarios(h){
+   fuente.hora=h
+   for(const l of locales){
+     const a=abierto(l.horas,h),R=abarca(l),[x,,z]=l.o
+     if(abiertos.get(l)===a)continue
+     abiertos.set(l,a);mapa.rehacer({x0:x-R,x1:x+R,z0:z-R,z1:z+R})
    }
-   const f=locales.map(l=>abierto(l.horas,h)?1:0).join('')
-   if(f!==firma){firma=f;escaparates(datos,locales,h);m.needsUpdate=true}
  }
  let turno=0
  return {
@@ -143,10 +152,10 @@ export function horas({scene,sun,fill,renderer,world,camera},locales){
    actualizar(rhythm){
      const {noche,dorado,crepusculo}=momento(cielo.sunDir.value.y,rhythm.light)
      const encendida=smoothstep(noche,.06,.6)
-     if(encendida>0&&(!hecho||turno++%30===0))mapa(rhythm.h)
+     if(encendida>0){if(turno++%30===0)horarios(rhythm.h);mapa.seguir(camera.position.x,camera.position.z,turno===1?200:1)}
      farolas.farolasLuz.value.copy(tono.farola).multiplyScalar(4.6*encendida)
      farolas.farolasTienda.value.copy(tono.tienda).multiplyScalar(5*encendida)
-     for(const l of luces)if(dentro(l.position.x,l.position.z))l.intensity=0
+     for(const l of luces)if(enAlguna(l.position.x,l.position.z,BORDE))l.intensity=0
      world.glow.uniforms.lampStrength.value*=1-peso(camera.position.x,camera.position.z)
      if(dorado+crepusculo+noche<.01)return 1
      // Cielo: brasa en el borde y azul limpio arriba; de noche, azul casi negro.

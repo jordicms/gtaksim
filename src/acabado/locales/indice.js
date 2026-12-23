@@ -5,29 +5,38 @@ import {profileTrim} from '../../profileTrim.js'
 import {levantar,horario,abierto,azarDe} from './bajo.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
+import {calles} from '../calles/indice.js'
+import {MallaViva} from '../fachada/malla.js'
+import {falta} from '../piloto/zona.js'
 
 // Bajos comerciales con volumen: marcos, puertas, toldos, rótulos e interiores. Solo con ?acabado.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small,bloques}
 // una vez; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada
 // cuadro y `dentro` dice si el acabado se está viendo.
-const CERCA=24,LEJOS=125,PLANO_VIEJO=.03,PREPARA=36
+const CERCA=24,LEJOS=125,ENTRA=150,SALE=185,PLANO_VIEJO=.03,PREPARA=36
 // Lejos y cerca van en mallas aparte. Las de cerca tienen ranuras fijas: cuántas
 // y de qué tamaño, [vértices, índices], sale de los locales que coinciden cerca.
 const NIVELES=[['obra','fondo','vidrio','letras'],['obraCerca','fondoCerca','vidrio','letras']],CLASES=['obra','fondo','vidrio','letras']
 export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[5600,8800],[6750,20100]],[3,[2800,4800],[10400,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
-const deLaCalle=new Set(catalogo.filter(r=>/Sant Tom|Santo Tom/.test(r.address||'')).map(r=>r.id))
-const vueltas=new Set(['charquito-side','mamma-side','bazar-side','sabadell-side','seguros-side','marhhe-side','marhhe-return','chornet-tobacco'])
+// Locales ligeros a la vez, como mucho: los que hay en SALE metros a la redonda.
+export const CABEN=90
+// De quién es cada local lo dice la ficha de su calle, por la dirección. Las
+// caras que dan la vuelta a la esquina solo entran si la ficha las nombra.
+const suyas=calles.filter(c=>c.locales),duenos=new Map(catalogo.map(r=>[r.id,suyas.filter(c=>c.locales.direccion.test(r.address||''))]).filter(([,l])=>l.length))
+const vueltas=new Set(suyas.flatMap(c=>c.locales.vueltas??[])),esquinas=new Set(suyas.flatMap(c=>c.locales.esquinas??[]))
+const enMarco=(id,[x,,z])=>duenos.get(id).some(c=>falta(x,z,c.marco)<20)
 
 // Marco y medidas de cada local de la calle, tal como los pone el juego.
 export function localesDe(bloque){
  const out=[]
  for(const [i,front] of Object.entries(bloque.fronts??{}))for(const store of front.stores??[]){
-   if(!deLaCalle.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&store.id!=='fotoestudi-marti')continue
+   if(!duenos.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id))continue
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
    const W=store.right-store.left,H=top-bottom-headroom,x=(store.left+store.right)/2-a.length/2
    if(W<1||H<2)continue
    const y=bottom-a.bottom,o=a.point(x,y,0),e=a.point(x+1,y,0),v=a.point(x,y,1)
+   if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,H,false)
    out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.id,W,H,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
@@ -50,18 +59,17 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const azar=azarDe(l.panel+'h'),k=locales.length
      Object.assign(l,{k,O:new T.Vector3(...l.o),U:new T.Vector3(...l.u),V:new T.Vector3(...l.v),horas:horario(l.store.trade,azar),ids:[{},{}],nivel:-1,tapados:new Map(),estado:null,ficha:new T.Vector4(l.W/2,l.H,1,1)})
      l.matriz=new T.Matrix4().makeBasis(l.U,new T.Vector3(0,1,0),l.V).scale(new T.Vector3(.001,.001,.001)).setPosition(l.O)
-     locales.push(l);cola.push(k)
+     locales.push(l)
    }
  }
- // Seis mallas para toda la calle (cuatro en el móvil). La versión ligera de
- // cada local entra una vez y se queda; la de cerca se levanta al acercarse y
- // ocupa una ranura que luego sirve para otro: la memoria no crece con la calle.
+ // Seis mallas para todas las calles (cuatro en el móvil). La versión ligera
+ // de cada local entra al acercarse y se suelta al irse; la de cerca ocupa una
+ // ranura que luego sirve para otro: la memoria no crece con las calles.
  function preparar(){
    mallas={}
-   // La calle se carga por partes: se reserva ya para los 96 locales.
-   const n=Math.max(96,locales.length),f=small?0:RANURAS.length,suma=(i,k)=>small?0:RANURAS.reduce((t,r)=>t+r.sitio[i][k],0)
+   const n=CABEN,f=small?0:RANURAS.length,suma=(i,k)=>small?0:RANURAS.reduce((t,r)=>t+r.sitio[i][k],0)
    const pon=(nombre,clase,cuantos,v,i)=>{
-     const g=new T.BatchedMesh(cuantos,v,i,mat.lote[clase])
+     const g=new MallaViva(cuantos,v,i,mat.lote[clase])
      g.name='Locales · '+nombre;g.sortObjects=false
      g.castShadow=clase==='obra';g.receiveShadow=clase!=='letras'
      g.renderOrder={obra:0,fondo:0,vidrio:2,letras:4}[clase]
@@ -73,13 +81,27 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(f){pon('obraCerca','obra',f,suma(0,0),suma(0,1));pon('fondoCerca','fondo',f,suma(1,0),suma(1,1))}
    pon('vidrio','vidrio',n+f,15*n+suma(2,0),23*n+suma(2,1));pon('letras','letras',n+f,15*n+suma(3,0),23*n+suma(3,1))
  }
- // Si la calle crece, la malla se amplía en vez de fallar.
- function ensanchar(f,v,i){if(f.instanceCount>=f.maxInstanceCount)f.setInstanceCount(f.maxInstanceCount+24);if(f.unusedVertexCount<v||f.unusedIndexCount<i)f.setGeometrySize(Math.round(f._maxVertexCount*1.1)+v,Math.round(f._maxIndexCount*1.1)+i)}
+ // Lo que rodea al jugador, con margen para no ir y venir. Se mira cada pocos
+ // cuadros y solo entran y salen los del borde.
+ function residencia(){
+   const c=camera.position
+   for(const l of locales){
+     const d=Math.hypot(l.O.x-c.x,l.O.z-c.z)
+     if(!l.pedido&&d<ENTRA&&!(l.espera>cuadro)){l.pedido=true;cola.push(l.k)}
+     else if(l.pedido&&d>SALE)despedir(l)
+   }
+ }
+ function despedir(l){
+   if(l.nivel>=0)mostrar(l,-1)
+   if(obra?.l===l)obra=null
+   if(l.ranura){for(const n in l.ranura.ids)mallas[n].setVisibleAt(l.ranura.ids[n],false);l.ranura.l=null;l.ranura=null;l.ids[1]={}}
+   for(const [n,id] of Object.entries(l.ids[0]))mallas[n].quitar(id)
+   if(l.cierre!==undefined){mallas.obra.quitar(l.cierre);l.cierre=undefined}
+   l.ids[0]={};l.pedido=false;cola=cola.filter(k=>k!==l.k)
+ }
  function meter(nombre,g,l){
-   const f=mallas[nombre],v=g.attributes.position.count,i=g.index.count
-   ensanchar(f,v,i)
-   const id=f.addInstance(f.addGeometry(g))
-   f.setMatrixAt(id,l.matriz);f.setColorAt(id,l.ficha);f.setVisibleAt(id,false)
+   const f=mallas[nombre],id=f.poner(g,l.matriz)
+   if(id>=0)f.setColorAt(id,l.ficha)
    return id
  }
  function construir(limite){
@@ -89,9 +111,11 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position,t=performance.now()
    cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
    do{
-     const l=locales[cola.shift()],r=levantar(l,letra,false,{lejos:!small})
-     for(const [n,g] of Object.entries(r.geometrias))l.ids[0][n]=meter(n,g,l)
-     if(r.cierre)l.cierre=meter('obra',r.cierre,l)
+     const l=locales[cola.shift()],r=levantar(l,letra,false,{lejos:!small});let lleno=false
+     for(const [n,g] of Object.entries(r.geometrias)){const id=meter(n,g,l);if(id<0){lleno=true;break}l.ids[0][n]=id}
+     if(r.cierre&&!lleno){const id=meter('obra',r.cierre,l);if(id<0)lleno=true;else l.cierre=id}
+     // Si no cabe, se queda como antes y se vuelve a probar más adelante.
+     if(lleno){despedir(l);l.espera=cuadro+240;continue}
      l.cierra=r.cierra;l.enciende=r.enciende;l.estado=null
      if(l.nivel>=0){const n=l.nivel;l.nivel=-2;mostrar(l,n)}
    }while(cola.length&&performance.now()-t<limite)
@@ -121,7 +145,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      let mejor=null,cerca=PREPARA*PREPARA
      for(const l of locales){
        const d=l.O.distanceToSquared(camera.position)
-       if(d<cerca&&!l.ranura&&!(l.talla&&!ranura(l))){cerca=d;mejor=l}
+       if(d<cerca&&l.pedido&&!l.ranura&&!(l.talla&&!ranura(l))){cerca=d;mejor=l}
      }
      if(!mejor)return false
      obra={l:mejor,r:levantar(mejor,letra,true,{aparte:true})}
@@ -137,7 +161,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    for(const [i,n] of NIVELES[1].entries()){
      const g=r.geometrias[CLASES[i]],f=mallas[n]
      if(!g)continue
-     if(q.ids[n]===undefined){ensanchar(f,...q.sitio[i]);q.ids[n]=f.addInstance(f.addGeometry(g,...q.sitio[i]))}
+     if(q.ids[n]===undefined)q.ids[n]=f.poner(g,l.matriz,...q.sitio[i])
      else f.setGeometryAt(f.getGeometryIdAt(q.ids[n]),g)
      f.setMatrixAt(q.ids[n],l.matriz);f.setColorAt(q.ids[n],l.ficha);f.setVisibleAt(q.ids[n],false)
      l.ids[1][n]=q.ids[n]
@@ -249,8 +273,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const si=on&&viendo
      if(leidos<bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
-     if(si&&cola.length)construir(cuadro<4?40:6)
-     if(!mallas)return
+     if(si&&cuadro%8===0)residencia()
+     if(si&&cola.length)construir(cuadro<4?60:asentado?1.5:6)
+     if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
      if(cuadro%20===0){

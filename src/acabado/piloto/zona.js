@@ -1,20 +1,25 @@
-// Zona del acabado: Carrer Sant Tomàs entero, con un margen para entrar poco a poco.
-export const zona={x0:-1085,x1:-865,z0:-535,z1:22,margen:24}
-export function peso(x,z,{x0,x1,z0,z1,margen}=zona){
- const d=Math.max(x0-x,x-x1,z0-z,z-z1)
- const t=Math.min(1,Math.max(0,1-d/margen))
+import {calles} from '../calles/indice.js'
+
+// Dónde manda el acabado: los marcos de las calles registradas, con un margen
+// para entrar poco a poco. El sombreado lo lee del mapa de terreno.js.
+export const margen=24
+// Metros que faltan para entrar en el marco; negativo, si ya se está dentro.
+export const falta=(x,z,{x0,x1,z0,z1})=>Math.max(x0-x,x-x1,z0-z,z-z1)
+export const lejania=(x,z,{x0,x1,z0,z1})=>Math.hypot(Math.max(0,x0-x,x-x1),Math.max(0,z0-z,z-z1))
+export function pesoEn(x,z,marco,m=margen){
+ const t=Math.min(1,Math.max(0,1-falta(x,z,marco)/m))
  return t*t*(3-2*t)
 }
+export function peso(x,z,m=margen){
+ let p=0
+ for(const c of calles)p=Math.max(p,pesoEn(x,z,c.marco,m))
+ return p
+}
+export const enAlguna=(x,z,m=0)=>calles.some(c=>falta(x,z,c.marco)<m)
+// Marcos que tocan un cuadrado de lado l.
+export const rozan=(x,z,l,m=0,de=c=>c.marco)=>calles.filter(c=>{const q=de(c);return q&&x<q.x1+m&&x+l>q.x0-m&&z<q.z1+m&&z+l>q.z0-m})
 // Árboles de calle del tramo. centre.js los aparta aquí para poder alternarlos;
 // sin la prueba, `huerto` vale null y se montan con el resto como siempre.
 // `tierra` añade su sombreado al terreno por sectores.
 // `levantar` recibe los edificios de cada sector con sus medidas ya resueltas.
 export const vivero={huerto:null,levantar:null,tierra:null}
-export const zonaGLSL=`
- uniform float acabado;
- uniform vec4 acabadoZona;
- float pesoAcabado(vec2 p){
-   vec2 q=max(acabadoZona.xy-p,p-acabadoZona.zw);
-   return acabado*(1.-smoothstep(0.,${zona.margen.toFixed(1)},max(q.x,q.y)));
- }
-`

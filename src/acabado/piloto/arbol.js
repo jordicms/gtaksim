@@ -120,6 +120,10 @@ export function formas(porRacimo=56,semilla=3307){
  return {madera:madera.geometria('Árbol piloto · madera'),hojas:hojas.geometria('Árbol piloto · hojas')}
 }
 
+// Más allá, los árboles se quedan como antes: el coste no crece con las calles.
+// Se cambia por casillas, las mismas en que centre.js agrupa los suyos.
+const CASILLA=112,ALCANCE=420
+const casillaDe=(x,z)=>[Math.floor(x/CASILLA),Math.floor(z/CASILLA)]
 export function arboles(scene,sol,huerto,small){
  const portes=small?[3307,811]:[3307,811,5209],niveles=small?[16,11]:[56,26,11],alcances=small?[18]:[15,38]
  const corteza=mapaCorteza(),viento={value:0}
@@ -156,7 +160,7 @@ export function arboles(scene,sol,huerto,small){
    const r=random(Math.round(p[0]*31)*193+Math.round(p[2]*17)>>>0),h=4.5+1.05*r(),w=h*(.66+.2*ancho)*(.88+.2*r())
    tmp.position.set(...p);tmp.rotation.set((r()-.5)*.07,r()*2*PI,(r()-.5)*.07);tmp.scale.set(w,h,w*(.93+.14*r()));tmp.updateMatrix()
    const t=.82+.26*r()
-   return {p,porte:r()*portes.length|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar(.85+.28*r()),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
+   return {p,k:casillaDe(p[0],p[2]).join(),porte:r()*portes.length|0,m:tmp.matrix.clone(),tronco:new T.Color().setScalar(.85+.28*r()),copa:new T.Color(t*(.94+.2*r()),t,t*(.88+.14*r()))}
  })
  // Dos lotes, madera y hojas, con todos los portes y distancias dentro: dos
  // llamadas de dibujo sea cual sea el reparto.
@@ -169,11 +173,26 @@ export function arboles(scene,sol,huerto,small){
    malla.castShadow=malla.receiveShadow=true;malla.name='Árbol piloto · '+parte;malla.computeBoundingSphere();scene.add(malla)
    return malla
  })
- const sitio=new T.Vector3(1e6,0,0)
+ const sitio=new T.Vector3(1e6,0,0),casillas=new Map(puestos.map(q=>[q.k,{viejos:[],cerca:null}]))
+ for(const o of huerto.raiz.children){
+   const e=o.instanceMatrix.array,k=casillaDe(e[12],e[14]).join()
+   if(!casillas.has(k))casillas.set(k,{viejos:[],cerca:null})
+   casillas.get(k).viejos.push(o)
+ }
+ let puesto=false
+ function alternar(){for(const c of casillas.values())for(const o of c.viejos)o.visible=!(puesto&&c.cerca)}
  function repartir(camera){
    if(sitio.distanceTo(camera.position)<2.5)return
    sitio.copy(camera.position)
+   for(const [k,c] of casillas){
+     const [i,j]=k.split(','),x=i*CASILLA,z=j*CASILLA,d=Math.hypot(Math.max(0,x-sitio.x,sitio.x-x-CASILLA),Math.max(0,z-sitio.z,sitio.z-z-CASILLA)),cerca=d<ALCANCE+(c.cerca?30:0)
+     if(cerca===c.cerca)continue
+     c.cerca=cerca
+     for(const o of c.viejos)o.visible=!(puesto&&cerca)
+     puestos.forEach((q,i)=>{if(q.k===k)for(const malla of mallas)malla.setVisibleAt(i,cerca)})
+   }
    puestos.forEach((q,i)=>{
+     if(!casillas.get(q.k).cerca)return
      const d=Math.hypot(q.p[0]-sitio.x,q.p[2]-sitio.z)
      let k=alcances.findIndex(a=>d<a);if(k<0)k=niveles.length-1
      if(k===q.nivel)return
@@ -184,7 +203,7 @@ export function arboles(scene,sol,huerto,small){
  return {cuantos:n,mallas,
    activar(si){
      for(const malla of mallas)malla.visible=si
-     huerto.raiz.visible=!si
+     puesto=si;alternar()
    },
    actualizar(t,camera){
      viento.value=t;repartir(camera)

@@ -784,5 +784,3 @@ export const caras={"-879.2,-544.4/-881.9,-540.6/2":0,
 "-888.1,-504.6/-887.4,-504.6/4":0,
 "-885.2,-504.8/-884.5,-504.9/4":0,
 "-987.4,-213.3/-986.9,-213.1/1":3}
-// Vértices e índices de la calle entera, por material, con un margen.
-export const RESERVA={"ordenador":{"revoco":[123000,185000],"piedra":[405000,607000],"madera":[40000,60000],"vidrio":[23000,34000],"hierro":[13000,19000],"vario":[494000,974000],"mate":[2000,2000],"ladrillo":[22000,33000]},"movil":{"revoco":[56000,84000],"vario":[198000,297000],"vidrio":[12000,18000],"hierro":[6000,9000],"ladrillo":[10000,15000]}}

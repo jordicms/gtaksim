@@ -1,34 +1,68 @@
-import * as T from 'three'
-import {ejesDe,toca,orientar,rellenos,lamina,edificios} from './plano.js'
+import {ejesDe,toca,orientando,rellenos,lamina,edificios} from './plano.js'
 import {mobiliario} from './mobiliario.js'
+import * as T from 'three'
 
 // Suelo, bordillos, mobiliario y solares. Solo con ?acabado.
-// montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small} una
-// vez; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada cuadro
-// y `dentro` dice si el acabado se está viendo.
+// montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small,obra}
+// una vez; entrar(calle) y salir(calle) levantan y sueltan lo propio de cada
+// calle; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada
+// cuadro y `dentro` dice si el acabado se está viendo.
+// Medir los firmes de un sector pesa 12 bytes por vértice: solo los de cerca.
+const MIDE=260,SUELTA=560
 export function montar(ctx){
- const {scene,map,mat,small}=ctx,survey=map.street||map.inland,{uniforms}=mat
- if(!survey?.town)return {activar(){},actualizar(){}}
- const ejes=ejesDe(survey),height=survey.height
- let losas
+ const {scene,map,mat,small,obra,camera}=ctx,survey=map.street||map.inland,{uniforms}=mat
+ if(!survey?.town)return {activar(){},actualizar(){},entrar(){},salir(){}}
+ const ejes=ejesDe(survey),height=survey.height,sectores=[],puestas=new Map()
+ let losas,on=true,cuadro=0
  const claves=new Map(),claveDe=m=>claves.get(m)??claves.set(m,m.customProgramCacheKey()).get(m)
  scene.traverse(o=>{
    if(!o.isMesh||o.isInstancedMesh||!o.material.isMeshStandardMaterial)return
-   const clave=claveDe(o.material)
-   if(/suelo-calzada/.test(clave)){if(toca(o.geometry))orientar(o.geometry,ejes,true)}
-   else if(/suelo-acera/.test(clave)){if(toca(o.geometry))orientar(o.geometry,ejes);losas??=o.material}
+   const clave=claveDe(o.material),calzada=/suelo-calzada/.test(clave)
+   if(!calzada&&!/suelo-acera/.test(clave))return
+   if(!calzada)losas??=o.material
+   if(toca(o.geometry))sectores.push({g:o.geometry,calzada,caja:o.geometry.boundingBox,medido:false})
  })
- const arboles=survey.town.fixtures.filter(f=>f.type==='tree').map(f=>f.p)
- const {textura,marco}=lamina(map,ejes,arboles,small)
- uniforms.sueloPlano.value=textura;uniforms.sueloMarco.value.copy(marco)
- const tapado=edificios(map),cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0)
- const firme=rellenos(ejes,tapado,cota)
- orientar(firme,ejes)
- const acera=new T.Mesh(firme,losas)
- acera.name=firme.name;acera.receiveShadow=true;scene.add(acera)
- const muebles=mobiliario(ctx,survey,ejes,tapado)
- return {ejes,muebles,
-   activar(on){uniforms.acabadoSuelo.value=on?1:0;acera.visible=on;muebles.activar(on)},
-   actualizar(rhythm,dentro){if(dentro)muebles.actualizar(rhythm,ctx.camera)}
+ const usos=lamina(map,ejes,small)
+ uniforms.sueloPlano.value=usos.textura;uniforms.sueloSitio.value=usos.sitio
+ const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0)
+ function* medir(q){yield* orientando(q.g,ejes,q.calzada);if(!q.medido)soltar(q)}
+ function soltar({g}){
+   // Al tirarla, Three libera también lo añadido; lo demás vuelve a subir solo.
+   g.dispose();g.deleteAttribute('calle');g.deleteAttribute('borde')
  }
+ function sectoresCerca(){
+   const {x,z}=camera.position
+   for(const q of sectores){
+     const {min,max}=q.caja,d=Math.hypot(Math.max(0,min.x-x,x-max.x),Math.max(0,min.z-z,z-max.z))
+     if(!q.medido&&d<MIDE){q.medido=true;obra.poner(medir(q))}
+     else if(q.medido&&d>SUELTA){q.medido=false;if(q.g.attributes.calle)soltar(q)}
+   }
+ }
+ return {ejes,puestas,usos,
+   *entrar(calle){
+     if(!calle.suelo||puestas.has(calle))return
+     const cosas={};puestas.set(calle,cosas)
+     const tapado=edificios(map,calle)
+     yield
+     const firme=rellenos(ejes,calle,tapado,cota)
+     yield
+     yield* orientando(firme,ejes)
+     const acera=cosas.acera=new T.Mesh(firme,losas)
+     acera.name=firme.name;acera.receiveShadow=true;acera.visible=on;scene.add(acera)
+     yield
+     cosas.muebles=yield* mobiliario(ctx,survey,ejes,tapado,calle)
+     cosas.muebles?.activar(on)
+     // Se fue antes de acabar.
+     if(puestas.get(calle)!==cosas)quitar(cosas)
+   },
+   salir(calle){const cosas=puestas.get(calle);puestas.delete(calle);if(cosas?.muebles!==undefined)quitar(cosas)},
+   activar(si){on=si;uniforms.acabadoSuelo.value=si?1:0;for(const c of puestas.values()){if(c.acera)c.acera.visible=si;c.muebles?.activar(si)}},
+   actualizar(rhythm,dentro){
+     if(!dentro)return
+     if(!(cuadro++%30))sectoresCerca()
+     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:1)
+     for(const c of puestas.values())c.muebles?.actualizar(rhythm,camera)
+   }
+ }
+ function quitar({acera,muebles}){scene.remove(acera);acera.geometry.dispose();muebles?.soltar()}
 }

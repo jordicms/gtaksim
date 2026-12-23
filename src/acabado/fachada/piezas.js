@@ -47,6 +47,8 @@ export class Taller{
  }
  // Cuatro puntos en sentido antihorario vistos desde fuera.
  cara(m,[A,B,C,D],{c='#ffffff',de='piedra',uv,veta='u',a}={}){
+   // Un trozo de muro que no diga dónde está su huella no lleva ninguna.
+   if(!uv&&(m==='revoco'||m==='ladrillo'))uv=[[-1,-1],[-1,-1],[-1,-1],[-1,-1]]
    let ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],wx=D[0]-A[0],wy=D[1]-A[1],wz=D[2]-A[2]
    if(ux*ux+uy*uy+uz*uz<1e-10){ux=C[0]-D[0];uy=C[1]-D[1];uz=C[2]-D[2]}
    if(wx*wx+wy*wy+wz*wz<1e-10){wx=C[0]-B[0];wy=C[1]-B[1];wz=C[2]-B[2]}

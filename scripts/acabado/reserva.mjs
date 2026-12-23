@@ -1,29 +1,49 @@
-// Levanta la calle entera y apunta en caras.js cuántos vértices e índices
-// ocupa cada material. Lo llama fachadas.mjs; suelto sirve para ver el coste.
-import {readFileSync,writeFileSync} from 'node:fs'
+// Cuánto sitio piden las fachadas alrededor del jugador. Recorre cada calle
+// registrada cada 12 m y dice, por material, el máximo que coincide a la vez
+// frente a lo reservado en RESERVA (src/acabado/fachada/tramo.js).
+//   node scripts/acabado/reserva.mjs [id de la calle]
+import {readFileSync} from 'node:fs'
 import {simulation} from '../../src/sim.js'
 import {survey} from '../../src/survey.js'
 import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
-import {fachadasDe,calle,funde} from '../../src/acabado/fachada/tramo.js'
+import {compactar} from '../../src/acabado/fachada/malla.js'
+import {fachadasDe,funde,alcance,HOLGURA,MENUDO,RESERVA} from '../../src/acabado/fachada/tramo.js'
+import {calles} from '../../src/acabado/calles/indice.js'
 
-const data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
-const dentro=buildings.filter(b=>b?.p?.some(([x,z])=>x>calle.x0&&x<calle.x1&&z>calle.z0&&z<calle.z1))
-const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),cuenta={ordenador:{},movil:{}},tri=[0,0],ms=[0,0,0],lista=[]
+const id=process.argv[2],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
+const dentro=buildings.filter(b=>b?.p?.some(([x,z])=>suyas.some(({fachadas:{marco:q}})=>x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1)))
+const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
- const m=medidas(f.block,f.i,f.spec,f),fila=[]
- for(const [n,donde,fino,vida] of [[0,'movil',false,{funde}],[0,'ordenador',false,{}],[1,'ordenador',true,{}]]){
-   let t=performance.now()
-   const c=alzado(f.block,f.i,f.spec,{...vida,capa:1},fino,m)
-   if(donde==='ordenador'){ms[n]+=performance.now()-t;tri[n]+=c.triangulos;fila[n]=c.triangulos}
-   else{t=performance.now();c.huella;ms[2]+=performance.now()-t}
-   for(const [k,g] of Object.entries(c.geometrias)){const q=cuenta[donde][k]??=[0,0];q[0]+=g.attributes.position.count;q[1]+=g.index.count}
+ const m=medidas(f.block,f.i,f.spec,f);f.o=m.a.point(0,0,0);f.u=m.a.point(1,0,0).map((v,i)=>v-f.o[i]);f.mitad=m.mitad;f.largo=2*m.mitad;f.alto=m.a.height-m.bajo
+ const cuenta=(fino,vida,menudo)=>{
+   const t=performance.now(),c=alzado(f.block,f.i,f.spec,{...vida,hoja:{u:0,v:0,du:1,dv:1}},fino,m);ms[+fino]+=performance.now()-t
+   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
  }
- lista.push([f.block.p[f.i].map(Math.round).join(),f.spec.source,...fila])
+ f.ordenador=[cuenta(false,{},MENUDO),cuenta(false,{},0),cuenta(true,{},0)];f.movil=[null,cuenta(false,{funde},0)]
+ f.ordenador.forEach((n,k)=>{for(const q of Object.values(n))tri[k]+=q[1]/3})
 }
-const reserva=Object.fromEntries(Object.entries(cuenta).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([m,q])=>[m,q.map(x=>Math.ceil(x*1.06/1000)*1000)]))]))
-const file='src/acabado/fachada/caras.js',antes=readFileSync(file,'utf8')
-writeFileSync(file,antes.replace(/export const RESERVA=.*/,'export const RESERVA='+JSON.stringify(reserva)))
-console.log(`${casas.length} fachadas (${casas.filter(f=>f.spec.estimado).length} estimadas) · triángulos: ligera ${tri[0]}, completa ${tri[1]} · ms: ${ms.map(x=>x.toFixed(0)).join(' / ')} (ligera, completa, huella)`)
-if(process.argv[2])for(const l of lista.sort((a,b)=>b[3]-a[3]).slice(0,+process.argv[2]))console.log(l.join(' '))
+console.log(`${casas.length} fachadas (${casas.filter(f=>f.spec.estimado).length} estimadas) · triángulos en total: lejana ${tri[0]}, ligera ${tri[1]}, completa ${tri[2]} · ms: ligera ${ms[0].toFixed(0)}, completa ${ms[1].toFixed(0)}`)
+const lejosDe=(f,x,z)=>{const a=(x-f.o[0])*f.u[0]+(z-f.o[2])*f.u[2],b=(x-f.o[0])*f.u[2]-(z-f.o[2])*f.u[0];return Math.hypot(Math.max(0,Math.abs(a)-f.mitad),b)}
+for(const donde of ['ordenador','movil']){
+ const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]]
+ let piezas=0
+ for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=6)for(let z=c.marco.z0;z<=c.marco.z1;z+=6){
+   // Solo desde donde se puede estar: con casas de la lista a menos de 9 m.
+   if(!casas.some(f=>lejosDe(f,x,z)<9))continue
+   const q={},w=[0,0];let n=0
+   for(const f of casas){
+     const d=lejosDe(f,x,z),van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
+     van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0];p[0]+=l[0];p[1]+=l[1]}n=Math.max(n,0)+1;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
+   }
+   piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))
+   for(const m in q){const p=pico[m]??=[0,0];p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1])}
+ }
+ const r=RESERVA[donde],k=v=>(v/1000).toFixed(1)
+ let bytes=0
+ console.log(`\n${donde}: ${piezas} casas y versiones a la vez (reserva ${r.piezas})`)
+ for(const [m,[v,i]] of Object.entries(pico)){const s=r[m]??[0,0];bytes+=s[0]*20+s[1]*4;console.log(`  ${m.padEnd(9)} vértices ${k(v)}k de ${k(s[0])}k · índices ${k(i)}k de ${k(s[1])}k${v>s[0]||i>s[1]?'  ← no cabe todo':''}`)}
+ const tiras=hojas.map(l=>Math.ceil(Math.max(...l)/1024));bytes+=1024*4*(r.huellas[0]*72+r.huellas[1]*36)
+ console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')}\n  memoria reservada: ${(bytes/1e6).toFixed(1)} MB`)
+}

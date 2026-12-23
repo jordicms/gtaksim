@@ -2,6 +2,8 @@
 
 Objetivo: que la calle entera (580 m, de Z 10 a Z −520) parezca un juego profesional vista desde la bici y a pie, sin perder el parecido con la real. Todo se ve solo con `?acabado`; sin él, el juego no cambia en nada. La tecla U alterna antes y después.
 
+Para llevarlo a otra calle: [añadir una calle](anadir-una-calle.md).
+
 ## Quién toca qué
 
 | Parte | Carpeta propia | También puede tocar |

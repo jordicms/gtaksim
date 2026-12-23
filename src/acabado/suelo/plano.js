@@ -4,52 +4,57 @@ import {lotsOf} from '../../viario/lots.js'
 import {edge,opening,outer} from '../../viario/curbs.js'
 import {bayWidth} from '../../town.js'
 import {stalls,tables} from '../../shopStands.js'
-import {zona} from '../piloto/zona.js'
+import {margen,falta,rozan} from '../piloto/zona.js'
+import {Ventana} from '../piloto/ventana.js'
+import {calles} from '../calles/indice.js'
 
-// Medidas de la calle para dibujar el suelo: qué hay en cada punto, a cuánto
+// Medidas de las calles para dibujar el suelo: qué hay en cada punto, a cuánto
 // queda el bordillo y hacia dónde corre la acera. Todo sale de los mismos ejes
 // que usa el juego; aquí no se mueve nada.
-export const tramo={x0:-1012,x1:-866,z0:-541,z1:23}
-const enTramo=([x,z],m=0)=>x>tramo.x0-m&&x<tramo.x1+m&&z>tramo.z0-m&&z<tramo.z1+m
-const enZona=(x,z)=>x>zona.x0-zona.margen&&x<zona.x1+zona.margen&&z>zona.z0-zona.margen&&z<zona.z1+zona.margen
-// Centro del cruce sur, donde se pisan los trazados de cuatro calles: todo asfalto.
-export const cruceSur=[[-897.7,-513.3],[-895.7,-511.3],[-890.9,-509.4],[-879,-512.8],[-879.8,-515.0],[-880.7,-517.0],[-881.6,-519.1],[-882.7,-519.3],[-888.4,-518.0],[-888.8,-518.4],[-890.2,-520.1],[-890.9,-520.2]]
-
-// Un sector fuera de la zona, o que solo roza su margen a 60 m de la calle, no
-// necesita saber nada de ella.
+export const enTramo=(calle,[x,z],m=0)=>!!calle.suelo&&falta(x,z,calle.suelo.tramo)<m
+const alcance=c=>c.suelo?.alcance??{x0:c.marco.x0-margen,x1:c.marco.x1+margen,z0:c.marco.z0-margen,z1:c.marco.z1+margen}
+// Un sector fuera de todas las calles no necesita saber nada de ellas.
 export function toca(geometry){
  if(!geometry.boundingBox)geometry.computeBoundingBox()
- const {min,max}=geometry.boundingBox,m=zona.margen
- return max.x>zona.x0+14&&min.x<zona.x1+m&&max.z>zona.z0-m&&min.z<zona.z1+m
+ const {min,max}=geometry.boundingBox
+ return calles.some(c=>{const q=alcance(c);return max.x>q.x0&&min.x<q.x1&&max.z>q.z0&&min.z<q.z1})
 }
+// `dueno` es la calle registrada a la que pertenece cada eje, si la hay.
 export function ejesDe({viario,town}){
- const lista=[],medidos=[]
- for(const lot of lotsOf(viario))for(const r of lot.runs.values()){
-   if(r.deck||!r.p.some(p=>enZona(...p)))continue
-   lista.push({id:r.id,tomas:r.kind==='tomas',p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
-     proyectar:(x,z)=>r.project(x,z),en:(s,d)=>r.at(s,d),
-     borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),abierto:(s,k)=>opening(r,s,k)})
-   medidos.push(r)
- }
- // Lo que aún dibuja la calle sin medir: el tramo sur de Sant Tomàs y otras.
- for(const {r,a,b,l,kind} of town?.streets||[]){
-   const m=[(a[0]+b[0])/2,(a[1]+b[1])/2]
-   if(!enZona(...m)||medidos.some(q=>q.id===r.id&&q.project(...m).d<.5))continue
-   const u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,paso=kind==='tomas'?3.31:2.2
-   const borde=(s,k)=>r.w/2+bayWidth(r,m[1],k)
-   lista.push({id:r.id,tomas:kind==='tomas',ras:true,p:[a,b],w:r.w,largo:l,suma:lista.length*37.3,
-     proyectar(x,z){const h=segment(x,z,a,b);return {...h,s:h.t*l,offset:(x-h.x)*-v+(z-h.z)*u}},
-     en:(s,d)=>[a[0]+u*s-v*d,a[1]+v*s+u*d],
-     borde,fuera:(s,k)=>borde(s,k)+paso,abierto:()=>false})
+ const lista=[],medidos=new Set(),puestos=new Set()
+ const lotes=lotsOf(viario).flatMap(l=>[...l.runs.values()])
+ const de=(kind,...ps)=>calles.find(c=>c.suelo?.kind===kind&&ps.some(p=>enTramo(c,p)))
+ // Una calle detrás de otra: así registrar una nueva no cambia el dibujo de las anteriores.
+ for(const calle of calles){
+   const enZona=(x,z)=>falta(x,z,calle.marco)<margen
+   for(const r of lotes){
+     if(r.deck||medidos.has(r)||!r.p.some(p=>enZona(...p)))continue
+     lista.push({id:r.id,dueno:de(r.kind,...r.p),p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
+       proyectar:(x,z)=>r.project(x,z),en:(s,d)=>r.at(s,d),
+       borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),abierto:(s,k)=>opening(r,s,k)})
+     medidos.add(r)
+   }
+   // Lo que aún dibuja la calle sin medir: el tramo sur de Sant Tomàs y otras.
+   for(const t of town?.streets||[]){
+     const {r,a,b,l,kind}=t,m=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+     if(puestos.has(t)||!enZona(...m)||lotes.some(q=>q.id===r.id&&medidos.has(q)&&q.project(...m).d<.5))continue
+     puestos.add(t)
+     const u=(b[0]-a[0])/l,v=(b[1]-a[1])/l,dueno=de(kind,m),paso=dueno?.suelo.acera??2.2
+     const borde=(s,k)=>r.w/2+bayWidth(r,m[1],k)
+     lista.push({id:r.id,dueno,ras:true,p:[a,b],w:r.w,largo:l,suma:lista.length*37.3,
+       proyectar(x,z){const h=segment(x,z,a,b);return {...h,s:h.t*l,offset:(x-h.x)*-v+(z-h.z)*u}},
+       en:(s,d)=>[a[0]+u*s-v*d,a[1]+v*s+u*d],
+       borde,fuera:(s,k)=>borde(s,k)+paso,abierto:()=>false})
+   }
  }
  // Casillas de 10 m con los ejes que pasan cerca.
- const casillas=new Map()
+ const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
  lista.cerca=(x,z)=>{
    const i=Math.floor(x/10),j=Math.floor(z/10),k=i*4096+j
    if(!casillas.has(k)){
      const c=[i*10+5,j*10+5]
      // Solo los ejes que pueden ser el más próximo a algún punto de la casilla.
-     const d=lista.map(e=>e.p.reduce((m,p,n)=>n?Math.min(m,segment(...c,e.p[n-1],p).d):m,1e9)),tope=Math.min(26,Math.min(...d)+21)
+     const d=lista.map((e,n)=>caja[n].some(([a,b],q)=>c[q]<a-26||c[q]>b+26)?1e9:e.p.reduce((m,p,n)=>n?Math.min(m,segment(...c,e.p[n-1],p).d):m,1e9)),tope=Math.min(26,Math.min(...d)+21)
      casillas.set(k,lista.filter((_,n)=>d[n]<tope))
    }
    return casillas.get(k)
@@ -59,7 +64,7 @@ export function ejesDe({viario,town}){
 
 const lineal=c=>new T.Color(c).toArray()
 const igual=(c,q)=>Math.abs(c[0]-q[0])+Math.abs(c[1]-q[1])+Math.abs(c[2]-q[2])<.004
-const discos=['#c27b68','#f4e3cb'].map(lineal),lomos=['#f3f0de','#dedcd0'].map(lineal),caras=['#8f918c'].map(lineal)
+const discos=['#c27b68','#f4e3cb'].map(lineal),lomos=['#f3f0de','#dedcd0',...calles.flatMap(c=>c.suelo?.bordillos??[])].map(lineal),caras=['#8f918c'].map(lineal)
 export const tipos={losa:1,banda:2,disco:3,bordillo:4,cara:5,calzada:6}
 export function tipoDe(c){
  if(discos.some(q=>igual(c,q)))return tipos.disco
@@ -74,20 +79,25 @@ export function tipoDe(c){
 // Se guardan en 12 bytes: `calle` son los metros a lo largo y `borde` lo demás en
 // tramos de 3 mm, con el tipo y el rumbo juntos. El sombreado los deshace.
 export const paso=327,junta=292
-export function orientar(geometry,ejes,calzada=false){
+export function orientar(...a){const g=orientando(...a);while(!g.next().done);}
+// Por pasos, para hacerlo al acercarse sin que se note.
+export function* orientando(geometry,ejes,calzada=false){
+ if(!geometry.boundingBox)geometry.computeBoundingBox()
+ const {min,max}=geometry.boundingBox,marcos=calles.map(c=>c.marco).filter(m=>max.x>m.x0-margen&&min.x<m.x1+margen&&max.z>m.z0-margen&&min.z<m.z1+margen)
  const {position:p,color,index}={...geometry.attributes,index:geometry.index},n=index?index.count:p.count
  const calle=new Float32Array(p.count*4),borde=new Float32Array(p.count*2)
  const v=i=>index?index.getX(i):i
- for(let i=0;i<n;i+=3){
+ for(let i=0,vuelta=1;i<n;i+=3){
+   if(!(vuelta++%250))yield
    const q=[v(i),v(i+1),v(i+2)]
    let cx=0,cz=0
    for(const j of q){cx+=p.getX(j)/3;cz+=p.getZ(j)/3}
-   if(!enZona(cx,cz))continue
+   if(!marcos.some(m=>falta(cx,cz,m)<margen))continue
    let mejor,menor=1e9
    for(const e of ejes.cerca(cx,cz)){
      const h=e.proyectar(cx,cz),k=h.offset<0?-1:1,m=calzada?h.d-e.w/2:h.d-e.borde(h.s,k)
      // En la acera manda el bordillo más próximo que queda delante.
-     const peso=(calzada||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.tomas?.6:0)
+     const peso=(calzada||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
    const c=[color.getX(q[0]),color.getY(q[0]),color.getZ(q[0])]
@@ -114,7 +124,7 @@ export function orientar(geometry,ejes,calzada=false){
        const recta=-(x-a[0])*Math.sin(rumbo)+(z-a[1])*Math.cos(rumbo),dentro=Math.abs(g.d-Math.abs(g.offset))<.03
        const largo=(dentro?g.s:h.s+t)+e.suma,ancho=dentro?g.offset:recta
        if(calzada){
-         const lado=q=>!e.tomas||e.abierto(h.s,q)?99:e.borde(dentro?g.s:h.s,q)
+         const lado=q=>!e.dueno||e.abierto(h.s,q)?99:e.borde(dentro?g.s:h.s,q)
          calle.set([largo,lado(-1),tipo,rumbo],j*4);borde.set([ancho,lado(1)],j*2)
          continue
        }
@@ -144,10 +154,10 @@ export function orientar(geometry,ejes,calzada=false){
 
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
-export function rellenos(ejes,tapado,height){
+export function rellenos(ejes,calle,tapado,height){
  const pos=[],color=[],c=new T.Color('#ddd3c1')
- const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.tomas)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
- for(const e of ejes)if(e.tomas)for(const k of [-1,1]){
+ const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
+ for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
    const n=Math.max(1,Math.round(e.largo/1.6)),filas=[]
    for(let i=0;i<=n;i++){
      const s=e.largo*i/n,f=e.fuera(s,k),en=d=>e.en(s,k*d)
@@ -181,44 +191,67 @@ export function rellenos(ejes,tapado,height){
 }
 
 // Lámina de usos: R, pie de las casas · G, manchas · B, árboles y hojas ·
-// A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en el cruce sur).
-export function lamina(map,ejes,arboles,small){
- const {x0,x1,z0,z1}=tramo,q=small?1.3:1.6,w=Math.round((x1-x0)*q),h=Math.round((z1-z0)*q)
- const lienzo=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.fillRect(0,0,w,h);g.setTransform(q,0,0,q,-x0*q,-z0*q);g.globalCompositeOperation='lighten';g.lineJoin=g.lineCap='round';return g}
- const a=lienzo(),b=lienzo()
- const trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
- const cerca=map.buildings.filter(e=>e.p.some(p=>enTramo(p,4)))
- for(let i=0;i<6;i++){
-   a.strokeStyle=`rgb(${Math.round(255*((i+1)/6)**1.4)},0,0)`;a.lineWidth=2*(1.9*(1-i/6)+.12)
-   for(const e of cerca){trazo(a,e.p,true);a.stroke()}
+// A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en los cruces).
+// Por encima de 138 las bandas y bordillos que la cruzan no se dibujan.
+export function lamina(map,ejes,small){
+ const q=small?1.3:1.6,lado=40,w=lado*q,cosas=new Map()
+ for(const calle of calles)if(calle.suelo){
+   const dentro=(p,m)=>enTramo(calle,p,m),{fixtures}=(map.street||map.inland)?.town||{fixtures:[]},medio=p=>[0,1].map(i=>p.reduce((s,v)=>s+v[i],0)/p.length)
+   const caja=p=>[Math.min(...p.map(v=>v[0])),Math.max(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[1]))]
+   cosas.set(calle,{casas:map.buildings.filter(e=>e.p.some(p=>dentro(p,4))).map(e=>({p:e.p,c:caja(e.p)})),
+     nubes:[...[...tables(map,map.storefronts||[]),...stalls].map(t=>[medio(t.p),Math.min(4,1+dist(t.p[0],t.p[2])*.7),'g',.85]).filter(([m])=>dentro(m)),
+       ...fixtures.filter(f=>dentro(f.p)&&(f.type==='bench'||f.type==='lamp')).map(({type,p})=>[p,type==='bench'?1.9:.9,'g',type==='bench'?.8:.65]),
+       ...fixtures.filter(f=>f.type==='tree'&&dentro(f.p,4)).flatMap(({p})=>[[p,3.4,'b',1],[p,1.7,'g',.6]])]})
  }
- a.fillStyle='#f00';for(const e of cerca){trazo(a,e.p,true);a.fill()}
- const nube=(x,z,r,canal,fuerza)=>{
-   const g=a.createRadialGradient(x,z,0,x,z,r),c=v=>canal==='g'?`rgb(0,${Math.round(v*255)},0)`:`rgb(0,0,${Math.round(v*255)})`
-   g.addColorStop(0,c(fuerza));g.addColorStop(.45,c(fuerza*.7));g.addColorStop(1,c(0));a.fillStyle=g;a.fillRect(x-r,z-r,2*r,2*r)
- }
- for(const t of [...tables(map,map.storefronts||[]),...stalls]){
-   const m=[0,1].map(i=>t.p.reduce((s,v)=>s+v[i],0)/t.p.length)
-   if(enTramo(m))nube(...m,Math.min(4,1+dist(t.p[0],t.p[2])*.7),'g',.85)
- }
- for(const {type,p} of map.street?.town?.fixtures||[])if(enTramo(p)&&(type==='bench'||type==='lamp'))nube(...p,type==='bench'?1.9:.9,'g',type==='bench'?.8:.65)
- for(const [x,z] of arboles){nube(x,z,3.4,'b',1);nube(x,z,1.7,'g',.6)}
- for(const d of [4,3.3,2.6,1.9,1.2,.6,.2,-.1,-.34,-.6,-1]){
-   const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
-   for(const e of ejes){
-     const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
-     if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
+ const lienzo=()=>{const c=document.createElement('canvas');c.width=c.height=w;return c.getContext('2d',{willReadFrequently:true})}
+ const a=lienzo(),b=lienzo(),trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
+ return new Ventana({paso:1/q,puntos:w,losas:small?9:11,nombre:'Suelo · usos',llenar(datos,x,z){
+   const suyas=rozan(x,z,lado,0,c=>c.suelo?.tramo)
+   if(!suyas.length)return false
+   const roza=([x0,x1,z0,z1],m)=>x0<x+lado+m&&x1>x-m&&z0<z+lado+m&&z1>z-m
+   for(const g of [a,b]){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,w,w);g.globalCompositeOperation='lighten';g.lineJoin=g.lineCap='round'}
+   for(const calle of suyas){
+     const {tramo:{x0,x1,z0,z1},cruces=[],limpiar}=calle.suelo,{casas,nubes}=cosas.get(calle),cerca=casas.filter(e=>roza(e.c,3))
+     const marco=(g,z0,z1)=>{g.save();g.setTransform(q,0,0,q,-x*q,-z*q);g.beginPath();g.rect(x0,z0,x1-x0,z1-z0);g.clip()}
+     marco(a,z0,z1)
+     for(let i=0;i<6;i++){
+       a.strokeStyle=`rgb(${Math.round(255*((i+1)/6)**1.4)},0,0)`;a.lineWidth=2*(1.9*(1-i/6)+.12)
+       for(const e of cerca){trazo(a,e.p,true);a.stroke()}
+     }
+     a.fillStyle='#f00';for(const e of cerca){trazo(a,e.p,true);a.fill()}
+     for(const [[u,v],r,canal,fuerza] of nubes){
+       if(!roza([u,u,v,v],r))continue
+       const g=a.createRadialGradient(u,v,0,u,v,r),c=v=>canal==='g'?`rgb(0,${Math.round(v*255)},0)`:`rgb(0,0,${Math.round(v*255)})`
+       g.addColorStop(0,c(fuerza));g.addColorStop(.45,c(fuerza*.7));g.addColorStop(1,c(0));a.fillStyle=g;a.fillRect(u-r,v-r,2*r,2*r)
+     }
+     a.restore()
+     const proximos=ejes.filter(e=>e.p.some((p,i)=>i&&segment(x+lado/2,z+lado/2,e.p[i-1],p).d<lado*.71+16))
+     const calzadas=(z0,z1,ds)=>{
+       if(z1<=z0)return
+       marco(b,z0,z1)
+       for(const d of ds){
+         const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
+         for(const e of proximos){
+           const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
+           if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
+         }
+       }
+       b.restore()
+     }
+     const corte=Math.max(z0,Math.min(z1,limpiar?.z1??z0)),fuera=[4,3.3,2.6,1.9,1.2,.6,.2,-.1]
+     calzadas(corte,z1,fuera);calzadas(z0,corte,[...fuera,-.34,-.6,-1])
+     marco(b,z0,z1)
+     b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6
+     for(const p of cruces){trazo(b,p,true);b.stroke();b.fill()}
+     b.fillStyle='#b80000';for(const p of limpiar?.areas??[]){trazo(b,p,true);b.fill()}
+     b.lineCap='butt';for(const {p,ancho} of limpiar?.lineas??[]){b.lineWidth=ancho;trazo(b,p);b.stroke()}
+     // Entre .76 y .82 solo se quita la rigola; la acera no se entera.
+     b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}
+     b.restore()
    }
- }
- b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6;trazo(b,cruceSur,true);b.stroke();b.fill()
- // Restos de banda sobre la acera de la rotonda.
- b.fillStyle='#b80000';trazo(b,[[-881,-511.4],[-876.6,-511.4],[-877.2,-514.6],[-878.1,-517.8],[-879.6,-521],[-883,-521]],true);b.fill()
- // Bordillo que cruza la boca de la calle que sale hacia el sur.
- b.lineWidth=1.5;b.lineCap='butt';trazo(b,[[-883.2,-522.4],[-875.6,-528.5]]);b.stroke()
- const u=a.getImageData(0,0,w,h).data,v=b.getImageData(0,0,w,h).data
- for(let i=0;i<v.length;i+=4)u[i+3]=v[i]
- const t=new T.DataTexture(new Uint8Array(u.buffer),w,h)
- t.minFilter=t.magFilter=T.LinearFilter;t.name='Suelo · usos';t.needsUpdate=true
- return {textura:t,marco:new T.Vector4(x0,z0,1/(x1-x0),1/(z1-z0))}
+   const u=a.getImageData(0,0,w,w).data,v=b.getImageData(0,0,w,w).data
+   for(let i=0;i<v.length;i+=4)u[i+3]=v[i]
+   datos.set(u)
+ }})
 }
-export const edificios=map=>buildingIndex(map.buildings.filter(b=>b.p.some(p=>enTramo(p,30))))
+export const edificios=(map,calle)=>buildingIndex(map.buildings.filter(b=>b.p.some(p=>enTramo(calle,p,30))))
