@@ -20,8 +20,8 @@ export function piloto(map,maps){
  const survey=map.street||map.inland,altura=survey?.height||elevation(map)
  const mat=materiales(altura),previo=maps.extendRelief
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
- const grupos=[]
- vivero.levantar=g=>casas?casas.levantar(g):grupos.push(g)
+ const grupos=[],bloques=[]
+ vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
  let casas,partes=[],on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[]
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
@@ -53,7 +53,7 @@ export function piloto(map,maps){
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
-     partes=[locales,suelo,gente].map(f=>f({...ctx,map,maps,mat,s,small}))
+     partes=[locales,suelo,gente].map(f=>f({...ctx,map,maps,mat,s,small,bloques}))
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
      window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,partes:Object.fromEntries(['locales','suelo','gente'].map((n,i)=>[n,partes[i]]))}
