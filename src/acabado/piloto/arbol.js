@@ -12,7 +12,7 @@ function mapaHojas(){
    c.clearRect(0,0,w,w);c.lineCap='round'
    const hoja=(x,y,a,l,g)=>{
      const u=cos(a)*l,v=sin(a)*l,n=g*l
-     const verde=r()<.1?[56,24]:[80+r()*24,17+r()*13],luz=17+r()*20
+     const verde=r()<.1?[57,27]:[84+r()*25,22+r()*14],luz=19+r()*20
      c.fillStyle=`hsl(${verde[0]} ${verde[1]}% ${luz}%)`
      c.beginPath();c.moveTo(x,y)
      c.quadraticCurveTo(x+u*.45-sin(a)*n,y+v*.45+cos(a)*n,x+u,y+v)

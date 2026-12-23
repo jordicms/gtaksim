@@ -3,7 +3,7 @@ import * as T from 'three'
 // Piezas de un local en su propio marco: u a la derecha, y hacia arriba, v
 // hacia la calle, en metros. Se guardan en milímetros enteros para que quepa
 // toda la calle en unos pocos megas; la matriz de cada local las devuelve.
-export const clases={pintura:0,ladrillo:1,losa:2,madera:3,lamas:4,liso:5,tela:6,granito:7,luz:8,hoja:9,producto:10,suelo:11,ropa:12,pantalla:13}
+export const clases={pintura:0,ladrillo:1,losa:2,madera:3,lamas:4,liso:5,tela:6,granito:7,luz:8,hoja:9,producto:10,suelo:11,ropa:12,pantalla:13,envase:14}
 export const oficio={ // rugosidad, metal
  pintura:[.9,0],ladrillo:[.92,0],losa:[.72,0],madera:[.55,0],lamas:[.5,.25],liso:[.36,0],tela:[.95,0],granito:[.5,0],luz:[.6,0],producto:[.8,0],suelo:[.7,0],ropa:[.9,0],pantalla:[.3,0],hoja:[.75,0],
  inox:[.28,.92],hierro:[.5,.6],goma:[.8,0]
@@ -58,7 +58,7 @@ export class Taller{
    const l=this.lote(m),c=rgbDe(o.c??'#ffffff'),f=this.mano(m,o),e=Math.abs(nz)>.6?0:Math.abs(nx)>.6?1:2,esc=o.uv?1:400,id=[]
    const N=o.n
    for(let i=0;i<4;i++){
-     const p=q[i],s=o.uv?o.uv[i][0]:(e===1?p[2]:p[0]),t=o.uv?o.uv[i][1]:(e===2?p[2]:p[1])
+     const p=q[i],s=o.uv?o.uv[i][0]:(e===1?p[2]:p[0]),t=o.uv?o.uv[i][1]:(e===2?p[2]:p[1]-(o.base||0))
      const [mx,my,mz]=N?N[i]:[nx,ny,nz]
      const luz=m==='fondo'?1:o.a===undefined?this.ambiente(p[0],p[1],p[2],mx,my,mz,m,o):typeof o.a==='number'?o.a:o.a[i]
      id.push(this.vertice(l,p[0],p[1],p[2],mx,my,mz,Math.round(s*esc),Math.round(t*esc),c,this.bano(m,f,p[0],p[1],p[2],mx,my,mz),m==='fondo'?o.a??1:luz))

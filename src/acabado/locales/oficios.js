@@ -178,6 +178,18 @@ export function oficios(maps,small){
          float franja=fract(m.y*5.3+a*3.);
          diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.8,.76,.66),diffuseColor.rgb*1.5,step(.5,fract(a*7.))),step(.5,fract(a*13.))*step(.32,franja)*step(franja,.62)*smoothstep(.12,.2,f)*smoothstep(.12,.2,1.-f)*nitido*cerca*.8);
          diffuseColor.rgb*=mix(.8,(.55+.6*smoothstep(0.,.16,f)*smoothstep(0.,.16,1.-f))*(.8+.4*azar(vec2(n,9.))),nitido);
+       }else if(clase>13.5){
+         // Botes, cajas y paquetes: cada uno con su alto; por encima se ve la balda.
+         float ancho=.085+dato*.0011,n=floor(m.x/ancho),f=fract(m.x/ancho),a=azar(vec2(n,dato+3.)),b=azar(vec2(n,dato+17.)),w=fwidth(m.x/ancho),nitido=1.-smoothstep(.35,1.1,w);
+         float alto=.1+.17*b,redondo=step(.55,a),borde=redondo*.02*pow(abs(f-.5)*2.,4.);
+         vec3 c=diffuseColor.rgb;
+         c=mix(c,mix(vec3(.6,.42,.24),vec3(.72,.72,.68),step(.5,fract(a*11.))),step(.5,fract(b*7.)));
+         float y=m.y/alto,etiqueta=step(.28,y)*step(y,.72)*smoothstep(.06,.12,f)*smoothstep(.06,.12,1.-f);
+         c=mix(c,mix(vec3(.82,.79,.7),diffuseColor.rgb*.5,step(.6,fract(b*13.))),etiqueta*.8*cerca);
+         c=mix(c,c*.45,redondo*step(.86,y)*cerca);
+         c*=mix(1.,.62+.5*sin(3.14159*clamp(f,0.,1.)),redondo);
+         float fuera=max(step(alto-borde,m.y),step(.47,abs(f-.5)));
+         diffuseColor.rgb=mix(mix(c,vec3(.16,.125,.09),fuera),mix(diffuseColor.rgb,vec3(.42,.36,.28),.5)*.62,1.-nitido);
        }else if(clase>10.5&&clase<11.5){
          vec2 t=m/(dato>.5?vec2(1.1,.16):vec2(.6)),w=fwidth(t),q=abs(fract(t)-.5);
          float junta=max(smoothstep(.48-w.x,.5,q.x),smoothstep(.48-w.y,.5,q.y))*(1.-smoothstep(.1,.5,max(w.x,w.y)));

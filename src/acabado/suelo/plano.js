@@ -212,7 +212,9 @@ export function lamina(map,ejes,arboles,small){
  }
  b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6;trazo(b,cruceSur,true);b.stroke();b.fill()
  // Restos de banda sobre la acera de la rotonda.
- b.fillStyle='#b80000';trazo(b,[[-881,-512],[-877.4,-512],[-878.2,-514.5],[-879.3,-517.8],[-880.6,-521],[-883,-521]],true);b.fill()
+ b.fillStyle='#b80000';trazo(b,[[-881,-511.4],[-876.6,-511.4],[-877.2,-514.6],[-878.1,-517.8],[-879.6,-521],[-883,-521]],true);b.fill()
+ // Bordillo que cruza la boca de la calle que sale hacia el sur.
+ b.lineWidth=1.5;b.lineCap='butt';trazo(b,[[-883.2,-522.4],[-875.6,-528.5]]);b.stroke()
  const u=a.getImageData(0,0,w,h).data,v=b.getImageData(0,0,w,h).data
  for(let i=0;i<v.length;i+=4)u[i+3]=v[i]
  const t=new T.DataTexture(new Uint8Array(u.buffer),w,h)

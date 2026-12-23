@@ -71,16 +71,13 @@ function almacen(){
 }
 
 export function mobiliario(ctx,survey,ejes,tapado){
- let t0=performance.now();const KK=n=>{const t=performance.now();window.__p.push(n+' '+Math.round(t-t0));t0=t}
  const {scene,mat,small}=ctx,{height}=survey,r=random(61873)
  const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes)
  // En el móvil lo menudo deja de dibujarse antes.
  const lejano=small?{alcorque:42,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
  // Un solo lote para todo: cada tipo tiene versión de cerca y ligera.
- KK('m.sitios')
  const formas={banco:[banco(),banco(true)],farola:[farola(),farola(true)],alcorque:[alcorque(),alcorque(true)],bolardo:[bolardo()],hito:[hito()],
    disco:[poste('disco',.74)],discoG:[poste('disco',.8)],cuadro:[poste('cuadro',.74)],mata0:[mata(0)],mata1:[mata(1)],mata2:[mata(2)],piedra0:[canto(0)],piedra1:[canto(1)]}
- KK('m.formas')
  const filas=[]
  const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
  for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
@@ -101,7 +98,6 @@ export function mobiliario(ctx,survey,ejes,tapado){
      poner((piedra?'piedra':'mata')+(r()*(piedra?2:3)|0),[x,z],r()*6.3,{y:-.235+(piedra?e*.2:0),e,ver:piedra?34:46,tono:.75+.4*r()})
    }
  }
- KK('m.poner y matas')
  // Los bancos se pueden derribar. El juego sigue moviendo los suyos, que quedan
  // sin forma y con otro nombre (en Alta, src/graphics cambia los que se llaman
  // «Banco»), y aquí se copia su sitio cada vez que cambia.
@@ -119,7 +115,6 @@ export function mobiliario(ctx,survey,ejes,tapado){
    }
    bancos.push(b)
  })
- KK('m.bancos')
  let nv=0,ni=0
  for(const l of Object.values(formas))for(const g of l){nv+=g.attributes.position.count;ni+=g.index.count}
  const material=new T.MeshStandardMaterial({vertexColors:true,metalness:0,side:T.DoubleSide})
@@ -145,8 +140,6 @@ export function mobiliario(ctx,survey,ejes,tapado){
  const c=new T.Color()
  for(const f of filas){f.ver=lejano[f.tipo]??f.ver;f.nivel=ids[f.tipo].length-1;f.id=lote.addInstance(ids[f.tipo][f.nivel]);lote.setMatrixAt(f.id,f.m);lote.setColorAt(f.id,c.setScalar(f.tono))}
  lote.name='Mobiliario de Sant Tomàs';lote.castShadow=lote.receiveShadow=true;scene.add(lote)
-
- KK('m.lote')
  // Vidrio de los faroles: de noche se enciende con la calle.
  const gv=vidrioFarola(),vidrio=new T.MeshStandardMaterial({color:'#d9d5c6',roughness:.32,emissive:'#ffc98a',emissiveIntensity:0,side:T.DoubleSide})
  const cristales=new T.InstancedMesh(gv,vidrio,S.farolas.length)
@@ -182,11 +175,9 @@ export function mobiliario(ctx,survey,ejes,tapado){
    const a=r()*2*PI,d=.25+2.9*r()**.8,q=[p[0]+d*cos(a),p[1]+d*sin(a)],l=.045+.05*r()
    anadir(celda.hoja+(r()*4|0),q,r()*6.3,l*1.25,l,(d<.55?.05:.024)+.014*r(),{vuelco:(r()-.5)*.45,tono:.6+.65*r()})
  }
- KK('m.sitios calcos')
  const tapas=calcos(K,small);scene.add(tapas)
 
  // Lo de antes, que se aparta pieza a pieza.
- KK('m.calcos')
  const guardado=almacen()
  const piezas=new Set([tube,box,cone,ball]),moviles=[]
  guardado.apartar(scene,(o,x,y,z,e,k)=>{
@@ -201,7 +192,6 @@ export function mobiliario(ctx,survey,ejes,tapado){
    if(g===tube&&(junto(S.bolardos,x,z,.03)||junto(S.hitos,x,z,.03)||junto(S.senales,x,z,.03)))return true
    return g===box&&junto(S.arboles,x,z,.02)&&e[k+5]<.12
  })
- KK('m.guardar')
  const sitio=new T.Vector3(1e6,0,0)
  return {lote,tapas,bancos,filas,guardado,
    activar(on){

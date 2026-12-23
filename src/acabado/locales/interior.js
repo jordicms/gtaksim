@@ -59,12 +59,15 @@ export function interior(t,sala){
  }
 
  // Muebles.
+ // Solo donde hay libros, revistas, carpetas o ropa doblada va el género de
+ // canto; en lo demás son botes, cajas y paquetes.
+ const genero2=['libreria','prensa'].includes(oficio)||['ropa','oficina','arte','foto'].includes(tipo)?'producto':'envase'
  // Fila de género mirando a la calle, con alturas desiguales.
  const fila=(u,y,v,w,h,d,dato=48)=>{
    const n=fino?Math.max(1,Math.round(w/.42)):1
    for(let i=0;i<n;i++){
      const k=h*(.62+.38*azar()),p=w/n
-     caja(u-w/2+p*(i+.5),y,v,p*.94,k,d,color(),'producto',{dato:Math.round(dato*(.6+azar())),sin:'blr'})
+     caja(u-w/2+p*(i+.5),y,v,p*.94,k,d,color(),genero2,{dato:Math.round(dato*(.6+azar())),sin:'blr',base:y0+y})
    }
  }
  const estante=(u,w,{h=2.15,n=5,v=B+.18,d=.32,c='#d9d2c5',dato=48,zoc=.12,luz=true}={})=>{
@@ -86,7 +89,7 @@ export function interior(t,sala){
    for(let i=0;i<n;i++){
      const y=.12+(h-.12)*i/n,p=(h-.12)/n,q=fino?Math.max(1,Math.round(L/.6)):1
      caja(u,y,cv,d,.025,L,c)
-     for(let j=0;j<q;j++)caja(u+k*.03,y+.025,Math.min(v0,v1)+L*(j+.5)/q,d-.08,p*.78*(.65+.35*azar()),L/q*.95,color(),'producto',{dato})
+     for(let j=0;j<q;j++)caja(u+k*.03,y+.025,Math.min(v0,v1)+L*(j+.5)/q,d-.08,p*.78*(.65+.35*azar()),L/q*.95,color(),genero2,{dato,base:y0+y+.025})
    }
  }
  const mostrador=(u,v,w,{h=1.02,d=.6,c='#b49772',tapa='#e6e1d6',clase='madera',caja:maq=true}={})=>{
@@ -220,6 +223,19 @@ export function interior(t,sala){
      mostrador(libre,B+1.15,Math.min(1.6,W*.36))
      if(W>4)caja(l+W/2,0,-D*.5,.9,.85,.55,'#cdbb9c','madera'),fila(l+W/2,.85,-D*.5,.85,.28,.45)
      escaparate((u,w,b)=>{const h=Math.max(.3,b+.06);caja(u,0,-.48,w,h,.42,'#d8ccb4','madera');muestras(u,-.46,w*.9,h,.2);if(fino&&w>1.2)muestras(u+.05,-.6,w*.8,h+.02,.3)})
+   },
+   ferreteria(){
+     // Panel de herramienta colgada sobre las baldas bajas.
+     estante(l+W/2,W-.3,{h:1,n:3,c:'#c9ccca',dato:70,luz:false});caja(l+W/2,1.05,B+.04,W-.3,1.3,.03,'#cfc7b4')
+     const n=Math.max(4,Math.floor((W-.5)/.17))
+     for(let i=0;i<n;i++){
+       const x=l+.25+(W-.5)*(i+.5)/n,y=1.2+.5*(i%2),h=.24+.16*azar(),k=i%4,c=de('#b8342b','#2f6d9a','#d8a22e','#2d2f31','#3f7a4c')
+       if(k===3)caja(x,y,B+.08,.12,.17,.04,'#ece8dc'),caja(x,y+.03,B+.105,.08,.09,.02,c)
+       else{caja(x,y,B+.08,.032,h*.45,.03,c);caja(x,y+h*.45,B+.075,.014,h*.4,.014,'#a4a8aa');k?caja(x,y+h*.85,B+.08,.05+.05*k,.04,.03,'#8f9496'):0}
+     }
+     lateral(-lado,F-1,B+.5,{c:'#c9ccca',dato:70});if(W>3.6)lateral(lado,F-1.1,B+.5,{c:'#c9ccca',dato:90})
+     mostrador(libre,B+1.15,Math.min(1.6,W*.36))
+     escaparate((u,w,b)=>{const h=Math.max(.3,b+.06);caja(u,0,-.48,w,h,.42,'#c9ccca');for(let i=0,q=Math.max(2,Math.round(w/.3));i<q;i++){const x=u-w/2+w*(i+.5)/q,k=.12+.16*azar();i%3?caja(x,h,-.46,.2,k,.2,de('#b8342b','#2f6d9a','#d8a22e','#ddd8cb')):t.torno(m,x,-.46,[[.08,y0+h],[.085,y0+h+.17],[.09,y0+h+.18],[0,y0+h+.185]],{c:de('#dcdfde','#2f6d9a','#c8c2b2')},10)}})
    },
    belleza(){
      estante(l+W/2,W-.3,{h:2.25,n:6,c:'#f1edea',dato:8});lateral(-lado,F-.9,B+.5,{c:'#f1edea',dato:8,n:6})
@@ -367,7 +383,17 @@ export function interior(t,sala){
      const banca=(u,v,w)=>{const n=Math.max(1,Math.round(w/.48));for(let i=0;i<n;i++)for(let j=0;j<2;j++){
        const x=u-w/2+w*(i+.5)/n,y=.45+j*.24,z=v-.2-j*.38,c=de('#d8842c','#b8332b','#6d9440','#e3c23f','#8a3f5a','#c9d07a','#b5502f'),a=w/n*.46
        caja(x,0,z,a*2,y,.36,'#a67c4c','madera');if(fino)for(let p=0;p<4;p++)for(let q=0;q<3;q++)t.torno(m,x-a*.75+a*.5*p,z-.12+q*.12,[[.05,y0+y-.01],[.056,y0+y+.035],[0,y0+y+.085]],{c},6);else caja(x,y,z,a*1.8,.06,.32,c)}}
-     estante(l+W/2,W-.3,{h:2,n:4,c:'#b98f5c',dato:40});mostrador(libre,B+1.1,1.1)
+     // Cajones de fruta en tres alturas contra el fondo.
+     for(let i=0;i<3;i++){
+       const y=.55+i*.52,z=B+.24;caja(l+W/2,y,z,W-.3,.03,.44,'#a67c4c','madera')
+       const q=Math.max(2,Math.floor((W-.3)/.5)),p=(W-.3)/q
+       for(let j=0;j<q;j++){
+         const x=l+.15+p*(j+.5),c=de('#d8842c','#b8332b','#6d9440','#e3c23f','#8a3f5a','#c9d07a','#b5502f','#e8dcb8')
+         caja(x,y+.03,z,p*.92,.12,.36,'#c39a63','madera')
+         if(fino)for(let k=0;k<5;k++)for(const s of [0,1])t.torno(m,x-p*.36+p*.18*k,z+.02+.12*s,[[.045,y0+y+.13],[.052,y0+y+.18],[0,y0+y+.225]],{c},5);else caja(x,y+.13,z,p*.84,.07,.3,c)
+       }
+     }
+     mostrador(libre,B+1.1,1.1)
      escaparate((u,w)=>banca(u,-.45,w));if(W>3)banca(l+W/2-lado*W*.2,-1.9,1.5)
    },
    plantas(){
@@ -415,7 +441,7 @@ export function interior(t,sala){
    }
  }
  function maniquiEn(u,v,y){const a=t.lote(m),i=a.total;maniqui(u,v);for(let k=i;k<a.total;k++)a.p[k*4+1]+=Math.round(y*1000)}
- kits[sala.kit??tipo]()
+ kits[sala.kit??(oficio==='ferreteria'?'ferreteria':tipo)]()
  // El suelo va al final: se oscurece al pie de cada mueble y junto a las paredes.
  const lampara=t.lamparas,sx=fino?Math.round(W/.36):1,sz=fino?Math.round(D/.36):1
  t.lamparas=(x,y,z,...n)=>{
