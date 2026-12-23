@@ -12,7 +12,7 @@ Ocho casillas al oeste del casco. BU es el índice de una parte edificada y CP e
 
 **Estimado.** El orden de puerta y ventana, igual en todas las casas. Las caras al jardín interior. El portón del cuartel en Cuarter, situado donde queda hueco entre los dos bloques.
 
-**Pendiente.** Los caminos y el jardín común entre hileras.
+**Pendiente.** Los caminos y el jardín común entre hileras. En la ortofoto de julio de 2024 ese espacio estaba en obras, así que no hay de dónde copiarlos.
 
 ## −8,−2 y −9,−2 · CEIP Santa Àgueda y Montevideo
 
@@ -22,7 +22,7 @@ Ocho casillas al oeste del casco. BU es el índice de una parte edificada y CP e
 
 **Estimado.** El reparto de ventanas, los portones secundarios de la verja y las caras interiores.
 
-**Pendiente.** Las pistas no tienen pintura propia. La pérgola de CP 5656 no está.
+**Acabado.** Las dos pistas ya tienen suelo y líneas, y CP 5656 su lona blanca: [acabado de la zona B](../acabado-zona-b/README.md).
 
 ## −8,1 · Font Tallada, Font d'Arrufat, Font de la Teula y las naves
 
@@ -38,7 +38,7 @@ Ocho casillas al oeste del casco. BU es el índice de una parte edificada y CP e
 
 **Estimado.** Las naves de la granja solo se ven desde arriba. Sus puertas y ventanas son supuestas.
 
-**Pendiente.** La valla de CP 655 y 656. La línea de Catastro cae dentro de la calzada, así que no se ha puesto.
+**Acabado.** CP 655 y 656 ya tienen valla, 0,75 m por detrás de la línea de Catastro, que cae en la calzada: [acabado de la zona B](../acabado-zona-b/README.md).
 
 ## −9,0 · La casa del Molinàs
 

@@ -10,6 +10,8 @@ La tabla se genera con `scripts/parcelas-b2/umbrales.mjs`. Su última columna es
 
 ## Persianas de Quatre Camins 24 sin acceso a pie
 
+> **Resuelto.** Las cinco están libres y se alcanzan a pie desde que viario retiró los coches. La tabla es el estado anterior.
+
 En BU 19224, los tres coches de este lado dejan unos 0,5 a 0,7 m de acera libre. Los dos portales se han situado en los huecos entre coches y se alcanzan. Las cinco persianas no.
 
 | Acceso | X / Z | Y | Luz | Paso |
@@ -38,6 +40,8 @@ Todos se alcanzan a pie. Lo que queda tapado es la salida recta de un vehículo.
 Una persiana no acredita por sí sola un garaje ni un vado.
 
 ## Portillos del 25 d'Abril
+
+> **Resuelto.** Los rebajes heredados se han quitado y el acceso de coches está en La Comba: [acabado de la zona B](../acabado-zona-b/README.md). Lo que sigue describe el estado anterior.
 
 El cierre nuevo lleva un portillo por casa. Los rebajes del bordillo siguen donde los ponían los jardines deducidos de la base (`keepKerb`), así que ya no coinciden con las puertas. Son portillos de peatones: no se ha acreditado ningún vado.
 

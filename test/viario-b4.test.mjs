@@ -278,8 +278,12 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
  // Las glorietas dibujan calzada anular, gorjal e isleta con vértices válidos.
  assert.ok(caras.length>300&&caras.every(v=>v.every(q=>q.length===3&&q.every(Number.isFinite))))
  assert.ok(lineas.length>b.marks.length*3)
- // Las dos hojas del pasaje de Peris quedan dentro del cierre sólido.
- assert.ok(piezas.length>20&&piezas.every(v=>v.every(Number.isFinite)&&collides(cierre,v[0],v[2],.06)))
+ // Las dos hojas del pasaje de Peris quedan dentro del cierre sólido. Las
+ // demás piezas son de la plaza de la CP 5855 o de la pasarela del barranco.
+ assert.ok(piezas.every(v=>v.every(Number.isFinite)))
+ const plaza=([x,,z])=>x>-245&&x<-211&&z>105&&z<164,pasarela=([x,,z])=>x>-585&&x<-579&&z>128.9&&z<149.7
+ const hojas=piezas.filter(v=>!plaza(v)&&!pasarela(v))
+ assert.ok(hojas.length>20&&hojas.every(v=>collides(cierre,v[0],v[2],.06)))
  // Eje discontinuo solo en Elíes, Ferrocarril y los tramos de dos carriles de la Gran Avinguda.
  const conEje=[...b.runs.values()].filter(r=>r.kind==='b1-eje')
  assert.equal(conEje.length,9)

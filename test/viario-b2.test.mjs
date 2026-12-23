@@ -329,7 +329,8 @@ test('La acera eleva al peatón y la calzada queda a cota de rodadura',()=>{
 test('Las marcas de cada lote se pintan sin errores, con la batería y las cebras',()=>{
  for(const lot of [b1,b]){
    const lineas=[]
-   const view={viario:lot,map,paint:'paint',strip:(layer,p,q,w,o,y,c)=>{
+   const pieza=(...v)=>assert.ok(v.flat().every(x=>typeof x!=='number'||Number.isFinite(x)))
+   const view={viario:lot,map,paint:'paint',height:()=>0,paving:{quad:pieza,tri:pieza},batch:{add:pieza},strip:(layer,p,q,w,o,y,c)=>{
      assert.ok([...p,...q,w,y].every(Number.isFinite))
      lineas.push([p,q,w,y])
    }}

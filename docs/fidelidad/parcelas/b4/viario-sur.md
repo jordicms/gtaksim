@@ -6,6 +6,8 @@ X y Z sitúan el centro del hueco. Y es la cota del terreno del juego. Las medid
 
 `umbrales-sur.csv` se genera con `scripts/parcelas-b4/umbralesSur.mjs`. Su última columna es el recorrido a pie hasta la calzada.
 
+> **Actualizado.** En el juego actual los siete portones de Jaume I y las puertas de Farja están libres y se alcanzan a pie. Las dos tablas de coches describen el estado anterior.
+
 <a id="b47"></a>
 ## B4.7
 
