@@ -55,6 +55,7 @@ import {streetFinish} from './pbr.js'
 import {isSection} from './survey.js'
 import {residential} from './residential.js'
 import {vegetation,umbrella} from './botany.js'
+import {troncoOlivo,troncoCipres} from './flora/follaje.js'
 import {residency} from './residency.js'
 import {finishes} from './finishes.js'
 import {serradal} from './serradal.js'
@@ -69,7 +70,7 @@ import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
-import {Batch,Surface,ball,box,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
+import {Batch,Surface,ball,box,seto,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
 import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
 
 export function buildWorld(scene,map,height,props,options={}){
@@ -81,12 +82,13 @@ export function buildWorld(scene,map,height,props,options={}){
   const plants=vegetation(),soil=soilMap()
   const survey=aerialSurvey(map,options.small,options.canvas)
   const farView=longView(map,soil,options.small,survey)
-  props.Pino=umbrella(plants.Pino,soil)
+  props.Pino=umbrella(plants.Pino)
   const palms=props.palmeral=palmeral(scene,options.small)
   const breezes=[palms.reloj,...Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)]
-  for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
   const localShops=closeShops(catalog,options.small)
   const materials=finishes(props,options.grain,catalog.length,options.surfaces,survey,localShops)
+  props.Olivo=troncoOlivo();props.Cipres=troncoCipres()
+  for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
   const batch=new Batch(scene),promenade=avenue(scene,height,{...props,Seto:plants.Seto,Flor:plants.Flor})
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
@@ -297,7 +299,7 @@ export function buildWorld(scene,map,height,props,options={}){
            const ux=x-k*dz/l*(side+1.3),uz=z+k*dx/l*(side+1.3)
            const rot=-Math.atan2(dz,dx)
            block('#e8dfbf',ux,.23,uz,9,.72,.44,rot)
-           block('#61803b',ux,.77,uz,8.9,.61,.66,rot)
+           add(seto,'#61803b',ux,.77,uz,8.9,.61,.66,rot)
            if(k===1&&d%26===5){
             block('#6f493a',px,.42,pz+2,1.9,.12,.55,rot)
             block('#344547',px,.2,pz+2,1.15,.42,.31,rot)

@@ -1,4 +1,4 @@
-import {box,tube,ball} from './art.js'
+import {box,seto,tube,ball} from './art.js'
 import {offset} from './ratlla.js'
 
 const white='#fbfaf3',iron='#42403c',sky='#245489',bronze='#764638'
@@ -204,7 +204,7 @@ function italian(v){
    local(o,box,i%2?'#b07651':'#b87852',3.42-i*.711,0,h*.5-.035,.723,h+.08,5.51)
  }
  for(const k of [-1,1]){
-   local(o,box,'#82a665',0,k*2.844,.881,7.83,1.768,.226)
+   local(o,seto,'#82a665',0,k*2.844,.881,7.83,1.768,.226)
    local(o,box,white,0,k*2.844,1.79,7.886,.112,.257)
    local(o,tube,bronze,-1.652,k*2.692,2.013,.064,4.027,.064)
    for(const j of [-1,1]){

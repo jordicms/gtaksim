@@ -1,5 +1,6 @@
 import {box,tube,texture} from '../art.js'
 import {random} from '../geo.js'
+import {ramo} from '../flora/follaje.js'
 
 // Shared, original small repeats for the parts of private fences that
 // need holes or texture. Painted onto ONE surface per streaming cell.
@@ -65,35 +66,8 @@ export function gardenSheet(){
        ctx.clearRect(-3,-3,262,134)
        rosettes(ctx,line,ink)
      }else if(name==='brotes'){
-       // Transparent hand-drawn sprays. The branchlets fork towards
-       // the tip. Several overlapping sprays break a clipped silhouette.
-       const r=random(51300)
-       function twig(x,y,u,v,size,value){
-         line('#647541',Math.max(1,size*.041),x,y,u,v)
-         const n=Math.floor(size*.47)
-         const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)
-         for(let j=0;j<n;j++){
-           const p=j/n,side=j%2?1:-1
-           const d=Math.min(19,len*(.26+r()*.13))*(1-p*.642)
-           const vx=(dx-side*.583*dy)*d/len,vy=(dy+side*.583*dx)*d/len
-           const ox=x+dx*p,oy=y+dy*p
-           const a=value*(.54+r()*.512+.106*p)
-           const c=k=>'rgb('+[a*.566*k,a*.662*k,a*.411*k].join(',')+')'
-           leaf(ox,oy,vx,vy,.329,c(.916))
-           leaf(ox,oy-.842,vx*.83,vy*1.04,.186,c(1.149))
-         }
-       }
-       for(let stem=0;stem<17;stem++){
-         const x=115+r()*26,y=258,u=28+r()*200,v=16+r()*38+Math.abs(u-128)*.534
-         const light=145+r()*84
-         line('#493e23',2.4,x,y,u,v)
-         for(let j=0;j<20;j++){
-           const p=j*.049,s=j%2?1:-1
-           const ox=x+(u-x)*p,oy=y+(v-y)*p,d=(1-p*.79)*(.672+r()*.45)
-           twig(ox,oy,ox+s*(24+r()*40)*d,oy-(34+r()*39)*d,44*d,light*(.74+.28*p))
-         }
-         twig(u+(x-u)*.3,v+(y-v)*.3,u,v,61,light)
-       }
+       // La misma ramilla que las copas del resto de la ciudad.
+       ramo(ctx,256,256,'Seto')
      }else if(name==='lamasBlancas'){
        for(let y=0;y<256;y+=16){
          ink('#7c7165',0,y-.2,256,1.66)

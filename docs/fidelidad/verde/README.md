@@ -18,3 +18,18 @@ Parejas de antes y después en Alta, con el acabado puesto. «Antes» es `e7c2c8
 El tiempo por cuadro sale igual en Alta.
 
 **Estimado.** Qué palmera es canaria y cuál datilera se decide por la altura (datilera por encima de 8,4 m); no hay inventario municipal en el proyecto.
+
+## Árboles y setos (`arboles/`)
+
+**Hecho.** Pinos, cipreses, olivos, naranjos, matas y setos comparten hojas dibujadas por especie (`src/flora/follaje.js`), con luz de volumen en la copa y troncos pardo-grises en vez de rojizos. Los setos recortados son macizos con textura de hoja (`src/flora/seto.js`). Las siluetas lejanas salen de las mismas hojas y tienen el tono de los árboles de cerca. Mismo sitio, altura y anchura.
+
+**Coste.** Miles de caras por cuadro, antes → ahora. El tiempo sale igual o menor en Alta; en móvil, igual (±0,6 ms).
+
+| Vista | Alta | Móvil |
+|---|---|---|
+| Bosque | 627 → 574 | 281 → 258 |
+| Huerto | 1.178 → 830 | 465 → 286 |
+| Seto de Heliòpolis | 1.033 → 952 | 453 → 436 |
+| Castelló | 1.523 → 1.447 | 695 → 611 |
+
+**Estimado.** El tono de cada especie. La especie de cada árbol es la que ya tenía el juego.

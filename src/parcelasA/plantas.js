@@ -14,6 +14,22 @@ function twig(face,a,b,r,t,c='#655142',n=5){
  if(t>.026)for(let j=0;j<n;j++)face('#978063',null,p(b,t,j),p(b,t,j+1),b,b)
 }
 
+// Una nube de hojas: láminas tendidas sobre un óvalo, que asoman un poco por el
+// borde. Miran hacia fuera, así que el sol las modela como un volumen.
+export function nubeDeHojas(face,punto,[x,y,z],[rx,ry,rz],tonos,semilla=0,n=14){
+ for(let i=0;i<n;i++){
+   const v=.94-1.66*(i+.5)/n,a=semilla+i*2.39996,s=Math.sqrt(1-v*v),c=Math.cos(a),q=Math.sin(a)
+   const ancho=.62+.1*Math.sin(5*i+semilla),alto=.6+.09*Math.cos(3*i+semilla)
+   // Tangente que sube por la ladera del óvalo, algo abierta hacia fuera.
+   const sube=[-v*c*.8+c*s*.42,s*.95+.1,-v*q*.8+q*s*.42],gira=.5*Math.sin(7*i+semilla)
+   const p=(u,t)=>{
+     const w=u*ancho+gira*t*.4
+     return punto(x+rx*(c*s*.86-q*w+sube[0]*t*alto),y+ry*(v*.86+sube[1]*t*alto),z+rz*(q*s*.86+c*w+sube[2]*t*alto))
+   }
+   face(tonos[i%tonos.length],'brotes',p(-1,-.9),p(1,-.9),p(1,1),p(-1,1))
+ }
+}
+
 function leafFan(face,pt,h,rng,wide){
  const count=wide?10:48
  for(let j=0;j<count;j++){
@@ -74,22 +90,18 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
  }
  if(kind==='suelta'||kind==='ciruelo'){
    const fork=point(-.164,.415*h,.082)
-   twig(face,foot,fork,.161,.111,'#5d4c40')
+   twig(face,foot,fork,.161,.111,'#73675b')
    for(let j=0;j<6;j++){
      const a=j*2.39,rho=r*(.532+rng()*.329),x=rho*Math.sin(a),z=rho*Math.cos(a)
      const mid=point(x*.582,h*(.587+j*.027),z*.645)
-     twig(face,fork,mid,.102,.061,'#665044')
+     twig(face,fork,mid,.102,.061,'#786a5d')
      for(let k=0;k<3;k++){
        const w=.686+.251*k,v=.618+.299*rng(),m=point(x*w,h*v,z*w)
-       twig(face,mid,m,.045,.02,'#5b5146')
+       twig(face,mid,m,.045,.02,'#6f665a')
        const width=(.221+rng()*.141)*r
-       const at=(i,t)=>{
-         const a=i*tau/6,rad=[.144,1,.837,.086][t]*(1+.173*Math.sin(5.74*i+3.45*k))
-         return point(x*w+width*rad*Math.cos(a),h*v+width*[-.716,-.418,.245,.643][t]+.134*Math.sin(4*i+j),z*w+width*rad*Math.sin(a))
-       }
+       nubeDeHojas(face,point,[x*w,h*v,z*w],[width*1.1,width*.74,width*1.1],kind==='ciruelo'?['#d278ae','#ff90d4','#b9608f']:['#c4cf97','#e9e2a8','#a9b884'],3.45*k+j,12)
        for(let i=0;i<6;i++){
          const c=kind==='ciruelo'?(i%3?'#d278ae':'#ff90d4'):i%3?'#d1dca2':'#fff6b8'
-         for(let t=0;t<3;t++)face(c,'cipres',at(i,t),at(i+1,t),at(i+1,t+1),at(i,t+1))
          if(i%2)continue
          const spray=(n,d)=>point(x*w+Math.cos(i)*width*d-Math.sin(i)*n*.535,h*v+.172+d*.683+.077*n,z*w+Math.sin(i)*width*d+Math.cos(i)*n*.535)
          face(c,'brotes',spray(-1,.334),spray(1,.334),spray(1,1.128),spray(-1,1.128))
@@ -102,22 +114,18 @@ function tree([u,d,h,kind,r=1.84],{at,grade,face}){
    // An open, silvery canopy above a short, forked trunk. The leaves
    // turn up at the end of the branches, clear of the arch of the gate.
    const fork=point(-.211,.361*h,.094)
-   twig(face,foot,fork,.341,.28,'#635348',8)
-   twig(face,point(.208,-.259,0),fork,.202,.171,'#826655',6)
+   twig(face,foot,fork,.341,.28,'#7a7063',8)
+   twig(face,point(.208,-.259,0),fork,.202,.171,'#857767',6)
    for(let j=0;j<7;j++){
      const a=j*2.39,rho=r*(.712+rng()*.345),x=rho*Math.sin(a),z=rho*Math.cos(a)
      const mid=point(x*.408,h*.482,z*.498)
-     twig(face,fork,mid,.161,.122,'#5b5146')
+     twig(face,fork,mid,.161,.122,'#6f665a')
      for(let k=0;k<3;k++){
        const w=.567+.329*k,v=.71+.159*rng(),m=point(x*w,h*v,z*w)
        twig(face,mid,m,.072,.036,'#65564b')
-       const at=(i,t)=>{
-         const a=i*tau/7,rad=[.59,1,.827,.07][t]*(1+.124*Math.sin(5.74*i+3.45*k))
-         return point(x*w+.991*rad*Math.cos(a),h*v+[-.425,-.174,.241,.614][t]+.11*Math.sin(4*i+j),z*w+.839*rad*Math.sin(a))
-       }
+       nubeDeHojas(face,point,[x*w,h*v+.06,z*w],[1.02,.5,.88],['#a9c4bb','#c3cabc','#8fb0a4'],3.45*k+j,13)
        for(let i=0;i<7;i++){
          const c=i%3?'#98c6ba':'#c3cabc'
-         for(let t=0;t<3;t++)face(c,'cipres',at(i,t),at(i+1,t),at(i+1,t+1),at(i,t+1))
          const spray=(n,d)=>point(x*w+Math.cos(i)*(.831+.251*d)-Math.sin(i)*n*.384,
            h*v+.163+d*.486+.072*n,z*w+Math.sin(i)*(.743+.079*d)+Math.cos(i)*n*.364)
          face(c,'brotes',spray(-1,0),spray(1,0),spray(1,1),spray(-1,1))

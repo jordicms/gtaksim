@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {Batch,Surface,box,ball,tube,texture,grain,contactPatch,label,PI} from './art.js'
+import {Batch,Surface,box,seto,ball,tube,texture,grain,contactPatch,label,PI} from './art.js'
 import {access,dropped,junctions,lo,hi,returns} from './survey.js'
 import {random} from './geo.js'
 import {medidoDSur} from './parcelasD/sur/ferrandis.js'
@@ -172,7 +172,7 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
    const d=k*(7.34+l/2)
    block(white,z,d,.45,l,1.36,.18)
    block('#d5c9ad',z,d,1.16,l,.083,.25)
-   block('#476131',z+.21,d,1.64,l-.11,.96,.59)
+   place(seto,'#476131',z+.21,d,1.64,l-.11,.96,.59)
  }
  for(const z of [923,849,690]){
    for(const j of [0,1]){

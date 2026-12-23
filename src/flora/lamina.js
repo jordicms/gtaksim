@@ -50,6 +50,12 @@ export function hojas(material,clave,viento,{lado=512,fleco=0}={}){
        sitio=instanceMatrix[3].xyz;talla=length(instanceMatrix[1].xyz);
      #endif
      ${viento}`)
+   luzDeHoja(s,lado,fleco)
+ }
+ return material
+}
+// La parte de color, para quien ya trae su propio movimiento.
+export function luzDeHoja(s,lado=512,fleco=0){
    s.fragmentShader=s.fragmentShader
      .replace('#include <map_fragment>',`#include <map_fragment>
        vec2 pasoH=vMapUv*${lado.toFixed(1)};
@@ -61,9 +67,7 @@ export function hojas(material,clave,viento,{lado=512,fleco=0}={}){
      .replace('#include <opaque_fragment>',`
        #if NUM_DIR_LIGHTS > 0
          float contraH=pow(max(0.,dot(normalize(-vViewPosition),directionalLights[0].direction)),3.);
-         outgoingLight+=diffuseColor.rgb*vec3(1.1,1.13,.58)*directionalLights[0].color*(.04+.28*contraH)*RECIPROCAL_PI;
+         outgoingLight+=diffuseColor.rgb*vec3(1.1,1.13,.58)*directionalLights[0].color*(.04+.2*contraH)*RECIPROCAL_PI;
        #endif
        #include <opaque_fragment>`)
- }
- return material
 }

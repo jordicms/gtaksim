@@ -1,9 +1,11 @@
+import {nubeDeHojas} from '../parcelasA/plantas.js'
+
 // Landmark trees. All visible surfaces share the boundary batches.
 // Tapered open sections meet at a fork or vanish inside a crown. Neither
 // trunks nor pinnae need an individual mesh, pot, cap or back face.
 function trunk(face,p,q,r,t,n=5){
  const ring=([x,y,z],ra,j)=>[x+ra*Math.cos(j*2*Math.PI/n),y,z+ra*Math.sin(j*2*Math.PI/n)]
- for(let j=0;j<n;j++)face(j%3?'#76503a':'#61432f',null,
+ for(let j=0;j<n;j++)face(j%3?'#8a7767':'#74665a',null,
    ring(p,r,j),ring(p,r,j+1),ring(q,t,j+1),ring(q,t,j))
 }
 
@@ -18,15 +20,7 @@ function pine({at,grade,face},u,d,h,w){
    const top=.741+.061*j,root=p(x*.67-.064,.494+.023*j,z*.593),branch=p(x,top-.074,z)
    trunk(face,fork,root,.157,.109,4)
    trunk(face,root,branch,.109,.064,4)
-   const ring=(i,k)=>{
-     const ang=i*Math.PI/3+1.655*j
-     const f=(.562+.058*Math.sin(ang*2+j)+.041*Math.sin(j*7.51+ang))*[.083,.69,1,.738,.097][k]
-     return p(x+f*Math.cos(ang),top+[-.17,-.124,-.023,.08,.134][k]+.023*Math.sin(ang*2-j),z+f*Math.sin(ang))
-   }
-   for(let i=0;i<6;i++)for(let k=0;k<4;k++){
-     const tint=['#97ab78','#a3c27b','#b2ca85','#c5d587'][k]
-     face(tint,'cipres',ring(i,k),ring(i+1,k),ring(i+1,k+1),ring(i,k+1))
-   }
+   nubeDeHojas(face,p,[x,top-.03,z],[.6,.15,.6],['#97ab78','#b2ca85','#7f9563'],1.655*j,18)
    for(let k=0;k<6;k++){
      const c=Math.cos(k*1.047+.417*j),s=Math.sin(k*1.047+.417*j)
      const spray=(v,t)=>p(x+c*.49-s*v,top-.125+t*.239,z+s*.49+c*v)

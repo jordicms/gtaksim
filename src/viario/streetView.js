@@ -49,13 +49,13 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      const base=lot.pavement(x,z)
      for(const [w,c,lift] of [[b+.18,'#b0a290',.014],[b,'#67533d',.026]])
        strip(paving,pos(0,-w/2),pos(0,w/2),w,0,base+lift,c)
-     post(plane?'#93806a':'#71513d',h,.13*size)
+     post(plane?'#93887a':'#6f6256',h,.13*size)
      const color=plane?['#a7c185','#b9ce89','#8ca76d']:['#c2c386','#9db476','#88a46e']
      const n=plane?6:4,turn=rng()*6
      for(let j=0;j<n;j++){
        const t=turn+j*2.39,u=Math.sin(t)*size,d=-Math.cos(t)*size
        const scale=size*(plane?2.89:2.16)*(.87+.22*rng())
-       part(tube,j%2?'#7b6953':'#84674c',u*.46,h-.08,d*.46,.058*size,1.9*size,.058*size,t,.737)
+       part(tube,j%2?'#7b6e60':'#7f7061',u*.46,h-.08,d*.46,.058*size,1.9*size,.058*size,t,.737)
        part(plants.Seto,color[j%3],u*(plane?1.23:.86),h+size*(.81+rng()),d*(plane?1.23:.86),scale,scale*.93,scale,t)
      }
      lote=batch

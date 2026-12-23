@@ -136,7 +136,11 @@ test('Un cambio en una casa retira su grupo de tapias sin tocar los demás',()=>
 })
 
 test('Los jardines reutilizan las tres celosías y cada árbol cabe entre el porche y el portón',()=>{
- const screens=new Set(),props={Seto:new BoxGeometry()}
+ let palmeras=0
+ const screens=new Set(),props={Seto:new BoxGeometry(),palmeral:{suelta(b,{x,y,z,h,grueso,talla,giro}){
+   assert.ok(h>0&&grueso>0&&talla>0&&[x,y,z,giro].every(Number.isFinite))
+   assert.ok(!pool(x,z,.35)&&!walls(x,z,.39));palmeras++
+ }}}
  const instances={add(shape,c,x,y,z,w,h,d,a,b=0,r=0){
    if(shape.attributes.uv&&shape.type!=='BoxGeometry')screens.add(shape)
    assert.ok(w>0&&h>0&&d>0&&[x,y,z,a,b,r,w,h,d].every(Number.isFinite))
@@ -152,7 +156,7 @@ test('Los jardines reutilizan las tres celosías y cada árbol cabe entre el por
    }}
    setbackView(t,instances,instances,props,street.height,pool,walls,forest)
  }
- assert.ok(trees>540)
+ assert.ok(trees>540&&palmeras>0)
  for(const site of ['sarasate','cremaller','delibes'])assert.ok(screens.has(gardenScreen(site)))
 })
 
