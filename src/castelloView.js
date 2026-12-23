@@ -1,9 +1,10 @@
-import {box,tube,ball,contactPatch} from './art.js'
+import {box,tube,ball,contactPatch,Batch} from './art.js'
 import {offset} from './ratlla.js'
 import {streetFrame} from './coastProps.js'
 import {random} from './geo.js'
 import {laneHalf,pavements,plaza,playPads} from './castello.js'
 import {plazaFountain,playground} from './corts.js'
+import {vivero,peso} from './acabado/piloto/zona.js'
 
 const iron='#394344',aluminium='#a6aeab',stone='#cbbba3',milk='#f7f3e5',brick='#ac7260'
 const walk='#e3d6c3',ash='#a39888',wood='#925634',teal='#146a72',glass='#35505c'
@@ -80,9 +81,12 @@ function streets({plan,paving,asphalt,paint,height,strip}){
  apron([-1058.4,874.44],[-1020,882.5],3.36,5)
 }
 
-function avenueTree({local,plants,rng},frame,{size,grass}){
+function avenueTree({local,aparte,height,plants,rng},frame,{size,grass}){
  const h=size*.56,rad=size*.31
- const p=(shape,c,...args)=>local(frame,shape,c,...args)
+ // Con ?acabado, estos árboles se apartan para poder cambiarlos por los nuevos.
+ const cambia=aparte&&peso(frame[0],frame[1])>.5,copa=cambia?aparte:local
+ const p=(shape,c,...args)=>(shape===box?local:copa)(frame,shape,c,...args)
+ if(cambia)vivero.huerto.puestos.push({p:[frame[0],height(frame[0],frame[1]),frame[1]],kind:'castello',ancho:1,alto:size*.2,claro:1.5})
  if(!grass){
    p(box,ash,0,0,.005,1.39,.075,1.39)
    p(box,'#795738',0,0,.029,1.13,.061,1.13)
@@ -417,8 +421,11 @@ export function castelloView(view){
  const plan=(view.map.street||view.map.inland)?.castello
  if(!plan)return
  const setup=streetFrame({...view,plan,rng:random(821),shadow:contactPatch()})
+ const huerto=vivero.huerto,arbolado=huerto&&new Batch(huerto.grupo(view.scene),112)
+ if(huerto)setup.aparte=streetFrame({...view,batch:arbolado}).local
  streets(setup)
  for(const item of plan.fixtures)avenueProps(setup,item,[...item.p,item.a])
+ arbolado?.flush()
  hotelBlade(setup)
  clinic(setup)
 }

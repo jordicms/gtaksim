@@ -1,3 +1,4 @@
+import {artwork} from '../../shopStyle.js'
 import * as T from 'three'
 import catalogo from '../../../data/locales.json' with {type:'json'}
 import {axes} from '../../parcelasA/relieve.js'
@@ -17,7 +18,7 @@ const CERCA=24,LEJOS=125,ENTRA=150,SALE=185,PLANO_VIEJO=.03,PREPARA=36
 // Lejos y cerca van en mallas aparte. Las de cerca tienen ranuras fijas: cuántas
 // y de qué tamaño, [vértices, índices], sale de los locales que coinciden cerca.
 const NIVELES=[['obra','fondo','vidrio','letras'],['obraCerca','fondoCerca','vidrio','letras']],CLASES=['obra','fondo','vidrio','letras']
-export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[7100,13000],[7400,21600]],[2,[2900,5000],[10400,34600]],[1,[4100,6200],[12100,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
+export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[7100,13000],[7400,21600]],[2,[2900,5000],[10400,34600]],[1,[6400,10200],[12100,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
 // Locales ligeros a la vez, como mucho: los que hay en SALE metros a la redonda.
 export const CABEN=90
 // De quién es cada local lo dice la ficha de su calle, por la dirección. Las
@@ -26,6 +27,15 @@ const suyas=calles.filter(c=>c.locales),duenos=new Map(catalogo.map(r=>[r.id,suy
 const vueltas=new Set(suyas.flatMap(c=>c.locales.vueltas??[])),esquinas=new Set(suyas.flatMap(c=>c.locales.esquinas??[]))
 const enMarco=(id,[x,,z])=>duenos.get(id).some(c=>falta(x,z,c.marco)<20)
 
+// Donde el pie de la fachada no es el de la planta (calles en cuesta), el dibujo
+// del bajo mide lo que le da fronts.js, no la altura de planta. Solo en las
+// calles que lo piden con `locales.escaparate`.
+function escaparate(bloque,i,store,bottom,headroom){
+ const cara=bloque.fronts[i]
+ if(!duenos.get(store.id).some(c=>c.locales.escaparate)||cara.bottom==null)return
+ const h=cara.bottom+((cara.lintel??bloque.base+bloque.h)-cara.bottom)/(cara.levels??bloque.levels)-bottom-headroom
+ return h>2?h:undefined
+}
 // Marco y medidas de cada local de la calle, tal como los pone el juego.
 export function localesDe(bloque){
  const out=[]
@@ -33,13 +43,13 @@ export function localesDe(bloque){
    if(!duenos.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id))continue
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
-   const W=store.right-store.left,H=top-bottom-headroom,x=(store.left+store.right)/2-a.length/2
+   const W=store.right-store.left,planta=top-bottom-headroom,alto=escaparate(bloque,i,store,bottom,headroom)??planta,H=Math.max(planta,alto),x=(store.left+store.right)/2-a.length/2
    if(W<1||H<2)continue
    const y=bottom-a.bottom,o=a.point(x,y,0),e=a.point(x+1,y,0),v=a.point(x,y,1)
    if(!enMarco(store.id,o))continue
    const vuelos=[]
-   profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,H,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.id,W,H,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -278,6 +288,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
+     letra.subir()
      if(cuadro%20===0){
        for(const l of locales)for(const o of l.tapados.keys())if(!o.parent)l.tapados.delete(o)
        for(const o of scene.children)if(o.name.startsWith('Sector ')&&o.children.length)buscar(o)

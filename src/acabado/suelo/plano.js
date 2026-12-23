@@ -7,6 +7,7 @@ import {stalls,tables} from '../../shopStands.js'
 import {margen,falta,rozan} from '../piloto/zona.js'
 import {Ventana} from '../piloto/ventana.js'
 import {calles} from '../calles/indice.js'
+import {pavements,laneHalf} from '../../castello.js'
 
 // Medidas de las calles para dibujar el suelo: qué hay en cada punto, a cuánto
 // queda el bordillo y hacia dónde corre la acera. Todo sale de los mismos ejes
@@ -20,7 +21,7 @@ export function toca(geometry){
  return calles.some(c=>{const q=alcance(c);return max.x>q.x0&&min.x<q.x1&&max.z>q.z0&&min.z<q.z1})
 }
 // `dueno` es la calle registrada a la que pertenece cada eje, si la hay.
-export function ejesDe({viario,town}){
+export function ejesDe({viario,town,castello}){
  const lista=[],medidos=new Set(),puestos=new Set()
  const lotes=lotsOf(viario).flatMap(l=>[...l.runs.values()])
  // Por la clase de vía o, si los datos la parten en varias, por su número.
@@ -47,6 +48,14 @@ export function ejesDe({viario,town}){
        en:(s,d)=>[a[0]+u*s-v*d,a[1]+v*s+u*d],
        borde,fuera:(s,k)=>borde(s,k)+paso,abierto:()=>false})
    }
+   // La avenida de Castelló va por su plano: un eje por manzana, con el
+   // aparcamiento de los tramos anchos dentro de la calzada.
+   for(const fila of castello?pavements:[]){
+     const [a,b]=fila,medio=castello.at((a+b)/2)
+     if(puestos.has(fila)||!enZona(...medio))continue
+     puestos.add(fila)
+     lista.push(ejeCastello(castello,fila,de('castello',null,medio),lista.length*37.3))
+   }
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
@@ -61,6 +70,23 @@ export function ejesDe({viario,town}){
    return casillas.get(k)
  }
  return lista
+}
+
+function ejeCastello(plan,[a,b,izquierda,derecha],dueno,suma){
+ const p=[plan.at(a),...plan.axis.filter(([,z])=>z>a+.1&&z<b-.1),plan.at(b)].map(q=>q.slice(0,2)),largos=[0]
+ for(let i=1;i<p.length;i++)largos.push(largos[i-1]+dist(p[i-1],p[i]))
+ const largo=largos.at(-1),media=laneHalf((a+b)/2),w=media*2
+ const de=s=>{let i=1;while(i<p.length-1&&largos[i]<s)i++;const l=largos[i]-largos[i-1];return {i,t:(s-largos[i-1])/l,u:(p[i][0]-p[i-1][0])/l,v:(p[i][1]-p[i-1][1])/l,l}}
+ const borde=(s,k)=>media+(a>=287&&!(a>=349&&k<0)?2.75:0)
+ return {id:'castello-'+a,dueno,ras:true,p,w,largo,suma,
+   proyectar(x,z){
+     let mejor
+     for(let i=1;i<p.length;i++){const h=segment(x,z,p[i-1],p[i]);if(!mejor||h.d<mejor.d-1e-6)mejor={...h,i}}
+     const {i,t}=mejor,l=largos[i]-largos[i-1],u=(p[i][0]-p[i-1][0])/l,v=(p[i][1]-p[i-1][1])/l
+     return {...mejor,s:largos[i-1]+t*l,offset:(x-mejor.x)*-v+(z-mejor.z)*u}
+   },
+   en(s,d){const {i,t,u,v,l}=de(s);return [p[i-1][0]+u*t*l-v*d,p[i-1][1]+v*t*l+u*d]},
+   borde,fuera:(s,k)=>Math.max(borde(s,k)+.3,k>0?izquierda:derecha),abierto:(s,k)=>!(k>0?izquierda:derecha)}
 }
 
 const lineal=c=>new T.Color(c).toArray()
@@ -165,13 +191,16 @@ export function* orientando(geometry,ejes,calzada=false){
 
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
-export function rellenos(ejes,calle,tapado,height){
+export function rellenos(...a){const g=rellenando(...a);for(;;){const r=g.next();if(r.done)return r.value}}
+// Lo mismo por pasos cortos, para levantarlo en marcha.
+export function* rellenando(ejes,calle,tapado,height){
  const pos=[],color=[],{suelo={}}=calle,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  const deOtra=(x,z)=>ejes.cerca(x,z).some(e=>{if(!e.dueno||e.dueno===calle)return false;const h=e.proyectar(x,z),k=h.offset<0?-1:1;return Math.abs(h.offset)>h.d-.05&&h.d<e.fuera(h.s,k)})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
    const n=Math.max(1,Math.round(e.largo/1.6)),filas=[]
    for(let i=0;i<=n;i++){
+     if(i%8===7)yield
      // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
      const s=e.largo*i/n,sin=suelo.vias&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
@@ -274,6 +303,8 @@ export function lamina(map,ejes,small){
      b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6
      for(const p of cruces){trazo(b,p,true);b.stroke();b.fill()}
      b.fillStyle='#b80000';for(const p of limpiar?.areas??[]){trazo(b,p,true);b.fill()}
+     // Con .92 se quitan además las marcas viales: rayas de borde que cruzaban una boca.
+     b.fillStyle='#eb0000';for(const p of limpiar?.pintura??[]){trazo(b,p,true);b.fill()}
      b.lineCap='butt';for(const {p,ancho} of limpiar?.lineas??[]){b.lineWidth=ancho;trazo(b,p);b.stroke()}
      // Entre .76 y .82 solo se quita la rigola; la acera no se entera.
      b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}

@@ -33,10 +33,12 @@ function ingletes(block,i,vecinas){
 }
 function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  const a=axes(block,i),{length,level,levels,height,at}=a,shop=block.fronts?.[i],mitad=length/2
+ // Un hueco de bajo que cae sobre un local sobra: ahí manda el dibujo del local.
+ const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
  const bajo=tienda?level:block.overhang?0:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
  const huecos=[],vuelos=[],logias=[]
- for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):spec.ground||[]){
+ for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
    if(o.w<.12||o.h<.12||o.name==='luneta')continue
    huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32})

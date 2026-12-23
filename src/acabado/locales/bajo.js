@@ -50,15 +50,15 @@ function resta(r,huecos){
 
 // `aparte` deja el interior para otro momento: lo devuelve en `sala`. `lejos`
 // quita del interior las caras tumbadas, que a más de 20 m no se ven.
-export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
- const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*H,px=W/512,py=H/256
+export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
+ const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[]
  const t=new Taller({fino,W,H,ambiente:null}),dibujo=[]
  const mira=(u,y)=>{let v=MURO;for(const [l,r,b,s,z] of salientes)if(u>l&&u<r&&y>b&&y<s&&z>v)v=z;return v}
 
  // Toldo y rótulos hacen sombra: se conocen antes de dar luz a cada vértice.
- const toldos=leeToldos(piezas,W,H)
+ const toldos=m.toldos===false?[]:leeToldos(piezas,W,alto)
  for(const q of toldos)vuelos.push([q.u-q.w/2,q.u+q.w/2,q.y0-.18,q.y1,.1,q.v])
  const planos=m.planos.map(q=>({q,l:Math.max(-W/2,X(q.x)),r:Math.min(W/2,X(q.x+q.w)),b:Math.max(0,Y(q.y+q.h)),t:Math.min(H,Y(q.y))})).filter(o=>o.r>o.l&&o.t>o.b)
  // Un texto pintado sobre el cristal puede estar en un rótulo que lo cruza.
@@ -240,7 +240,7 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
  // Dibujos del rótulo: óvalos, trazos y siluetas en chapa fina.
  let trazos=0
  for(const f of m.figuras){
-   if(f.a<.5||++trazos>(fino?90:14))continue
+   if(f.a<.5||++trazos>(m.trazos?.[fino?0:1]??(fino?90:14)))continue
    const c=mate(f.c,.9)
    // El lienzo recortaba lo que se salía; aquí se ciñe al ancho del local.
    if(f.p)f.p=f.p.map(q=>[Math.max(1,Math.min(511,q[0])),Math.max(1,Math.min(255,q[1]))])
@@ -407,7 +407,9 @@ function piezasSueltas(t,P,toldos,fino,W,H){
      continue
    }
    if(P.some(q=>q.c==='#fff4bb'&&Math.abs(q.u-o.u)<.03&&Math.abs(q.y-o.y)<.12&&o.w<.2))continue
-   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
+   const menuda=o.w<.45&&o.t<.25
+   if(menuda&&!fino)continue
+   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:menuda?0:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
  }
 }
 function maceta(t,u,y,v,azar){

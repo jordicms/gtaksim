@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {recortar} from '../piloto/recorte.js'
 
 // Todos los textos de los rótulos en un solo mapa de distancias: con poca
 // letra dibujada salen bordes limpios a cualquier distancia, y de ahí también
@@ -21,8 +22,8 @@ function edt(a,w,h,b){
 export function abecedario(small){
  const fichas=new Map(),alto=24
  const lienzo=document.createElement('canvas'),c=lienzo.getContext('2d',{willReadFrequently:true})
- const H=832,px=new Uint8Array(ANCHO*H)
- let x=0,y=0,fila=0
+ const H=2048,px=new Uint8Array(ANCHO*H)
+ let x=0,y=0,fila=0,sucio=null
  const textura=new T.DataTexture(px,ANCHO,H,T.RedFormat)
  Object.assign(textura,{minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:8,unpackAlignment:1})
  // Devuelve su sitio en el mapa y sus medidas en unidades de cuerpo de letra.
@@ -59,9 +60,15 @@ export function abecedario(small){
    c.font=font;c.textBaseline='middle'
    const q=c.measureText(s);f.centro=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2/z;c.textBaseline='alphabetic'
    fichas.set(clave,f);x+=w;fila=Math.max(fila,h)
-   textura.needsUpdate=true
+   sucio=sucio?[Math.min(sucio[0],f.y),Math.max(sucio[1],f.y+h)]:[f.y,f.y+h]
    return f
  }
- return {pide,textura,get alto(){return y+fila},get cuantos(){return fichas.size},
+ // Sube solo las filas nuevas: el mapa entero son cuatro megas por rótulo.
+ function subir(){
+   if(!sucio)return
+   const [a,b]=sucio;sucio=null
+   recortar(textura,0,a,ANCHO,b-a,px.subarray(a*ANCHO,b*ANCHO))
+ }
+ return {pide,subir,textura,get alto(){return y+fila},get cuantos(){return fichas.size},
    uv:f=>[f.x/ANCHO,f.y/H,(f.x+f.w)/ANCHO,(f.y+f.h)/H]}
 }
