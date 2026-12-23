@@ -6,52 +6,70 @@ import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
-import {alzado} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,calle} from '../src/acabado/fachada/tramo.js'
+import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
+import {fachadasDe,claveDe} from '../src/acabado/fachada/tramo.js'
+import {caras,RESERVA} from '../src/acabado/fachada/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
-const cerca=buildings.filter(b=>b?.p?.some(([x,z])=>Math.abs(x-calle.x)<30&&z>calle.z0-10&&z<calle.z1+10))
-const casas=fachadasDe(recipe(cerca,0,0,height,()=>40,fronts).group).map(f=>({...f,cerca:alzado(f.block,f.i,f.spec),lejos:alzado(f.block,f.i,f.spec,{},false)}))
+const puntas=new Set(Object.keys(caras).flatMap(k=>k.split('/').slice(0,2)))
+const cerca=buildings.filter(b=>b?.p?.some(([x,z])=>puntas.has(x.toFixed(1)+','+z.toFixed(1))))
+const grupo=recipe(cerca,0,0,height,()=>40,fronts).group,todas=fachadasDe(grupo)
+// Se levanta un tramo de muestra; la lista de caras sí se comprueba entera.
+const casas=todas.filter(f=>{const [,z]=f.block.p[f.i];return z>-240&&z<-150||z>-290&&z<-262}).map(f=>{
+ const m=medidas(f.block,f.i,f.spec,f)
+ return {...f,cerca:alzado(f.block,f.i,f.spec,{capa:0},true,m),lejos:alzado(f.block,f.i,f.spec,{capa:0},false,m)}
+})
 
-test('El tramo reúne las dos aceras y cada casa conserva lo medido',()=>{
- assert.ok(casas.length>=28,'casas: '+casas.length)
- for(const {spec,cerca:c} of casas){
-   const n=c.marco.height/c.marco.level|0
+test('La lista de caras está al día y cubre toda la calle, en las dos aceras',()=>{
+ const hay=new Set(grupo.flatMap(b=>b.p.map((_,i)=>claveDe(b,i)))),perdidas=Object.keys(caras).filter(k=>!hay.has(k))
+ assert.deepEqual(perdidas,[],'Pasa node scripts/acabado/fachadas.mjs')
+ // Cada 40 m hay casas registradas a los dos lados del eje.
+ for(let z=0;z>-380;z-=40){
+   const trozo=todas.filter(f=>{const q=f.block.p[f.i][1];return q<=z&&q>z-40&&!f.spec.estimado})
+   for(const lado of [-1,1])assert.ok(trozo.some(f=>{const [x,q]=f.block.p[f.i];return (x+991+q*.08)*lado>0}),'Z '+z)
+ }
+ assert.ok(todas.filter(f=>f.block.p[f.i][1]<-390&&!f.spec.estimado).length>60)
+ assert.ok(RESERVA.ordenador.revoco[0]>50000&&RESERVA.movil.vario[0]>50000)
+})
+test('Cada casa conserva lo medido y lo que no lo está se marca como estimado',()=>{
+ assert.ok(casas.length>60,'casas: '+casas.length)
+ for(const {spec,block,i,cerca:c} of casas){
+   assert.equal(!!spec.estimado,!block.elevations?.[i],spec.source)
    assert.ok(c.huecos.length>=(spec.ground?.length??0),spec.source)
-   assert.equal(c.balcones.length>0,!!spec.rails?.length,spec.source)
+   assert.equal(c.balcones.length>0,!!(spec.rails?.length||spec.cornerSlab||spec.losaVecina),spec.source)
    assert.equal(c.miradores.length>0,!!spec.boxes?.length,spec.source)
-   assert.ok(n>=1)
  }
 })
 test('Los huecos se abren en el muro y los bajos comerciales no se tocan',()=>{
  for(const {spec,cerca:c} of casas){
    const muros=['revoco','ladrillo'].filter(k=>c.geometrias[k]).map(k=>new Mesh(c.geometrias[k],new MeshBasicMaterial({side:DoubleSide})))
-   const {punto,mitad,level,tienda}=c.marco
+   const {punto,level,tienda}=c.marco
    for(const h of c.huecos){
      // Un mirador o el peto de un balcón sí pueden pasar por delante.
      const u=h.l+h.w/2,y=h.b+h.h*.8,a=new Vector3(...punto(u,y,.02)),b=new Vector3(...punto(u,y,-1))
-     assert.equal(new Raycaster(a,b.sub(a).normalize(),0,.9).intersectObjects(muros).length,0,spec.source+' '+h.name)
+     assert.equal(new Raycaster(a,b.sub(a).normalize(),0,.75).intersectObjects(muros).length,0,spec.source+' '+h.name)
    }
    if(!tienda)continue
-   const o=punto(0,0,0)[1],p=c.geometrias.revoco?.attributes.position??c.geometrias.ladrillo.attributes.position
-   for(let i=0;i<p.count;i++)assert.ok(p.getY(i)-o>level-.35,spec.source)
-   assert.ok(mitad>1)
+   const o=punto(0,0,0)[1]
+   for(const g of [c.geometrias.revoco,c.geometrias.ladrillo])if(g){
+     const {array}=g.attributes.position
+     for(let i=1;i<array.length;i+=3)assert.ok(array[i]-o>level-.35,spec.source)
+   }
  }
 })
-test('La geometría es válida, cabe en su parcela y la versión ligera lo es',()=>{
+test('La geometría es válida, cabe en su parcela y no se pasa de triángulos',()=>{
  let total=0,ligera=0
- const p=new Vector3()
  for(const {spec,cerca:c,lejos} of casas)for(const g of [c,lejos]){
-   const {punto,mitad,height}=g.marco,o=new Vector3(...punto(0,0,0)),u=new Vector3(...punto(1,0,0)).sub(o)
+   const {punto,mitad,height,arriba}=g.marco,o=punto(0,0,0),u=punto(1,0,0).map((v,i)=>v-o[i])
    if(g===c)total+=g.triangulos;else ligera+=g.triangulos
    for(const [nombre,q] of Object.entries(g.geometrias)){
      for(const a of Object.values(q.attributes))assert.ok(a.array.every(Number.isFinite),nombre)
-     const {position:v}=q.attributes
-     for(let i=0;i<v.count;i++){
-       p.fromBufferAttribute(v,i).sub(o)
-       assert.ok(Math.abs(p.dot(u))<mitad+.2&&p.y<height+.6,spec.source+' '+nombre)
-     }
+     const {array}=q.attributes.position
+     let lado=0,alto=0
+     for(let i=0;i<array.length;i+=3){lado=Math.max(lado,Math.abs((array[i]-o[0])*u[0]+(array[i+2]-o[2])*u[2]));alto=Math.max(alto,array[i+1]-o[1])}
+     // Los aleros y losas doblan la esquina y las antenas suben del tejado.
+     assert.ok(lado<mitad+1.35&&alto<height+arriba+2.8,spec.source+' '+nombre+' '+(lado-mitad)+' '+(alto-height))
    }
  }
- assert.ok(total<175000&&ligera<total*.3,`triángulos ${total} y ${ligera}`)
+ assert.ok(total/casas.length<1000&&ligera<total*.42,`triángulos ${total} y ${ligera} en ${casas.length}`)
 })

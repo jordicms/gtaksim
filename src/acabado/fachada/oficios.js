@@ -49,6 +49,67 @@ function base(s){
      reflectedLight.indirectSpecular*=vTono.a;
    `)
 }
+const azares=`
+ float azar(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*17.13);}
+ float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(azar(i),azar(i+vec2(1.,0.)),f.x),mix(azar(i+vec2(0.,1.)),azar(i+1.),f.x),f.y);}
+`
+const dibujos=`
+ float franja(float d,float r,float w){return clamp((r+w*.5-abs(d))/w,0.,min(1.,2.*r/w));}
+ // Barrotes cada p metros; si ya no se distinguen, su media.
+ float serie(float x,float p,float r,float w){float d=(fract(x/p+.5)-.5)*p;return mix(franja(d,r,w),min(1.,2.*r/p),smoothstep(.35,.9,w/p));}
+ float suma(float a,float b){return 1.-(1.-a)*(1.-b);}
+ float anillo(vec2 p,float R,float r,float w){return franja(length(p)-R,r,w);}
+ float malla(vec2 q,float h,float clase,float k,out float lado){
+   float wx=length(vec2(dFdx(q.x),dFdy(q.x)))+1e-5,wy=length(vec2(dFdx(q.y),dFdy(q.y)))+1e-5,w=max(wx,wy),a=0.;
+   float paso=clase<1.5?.115:clase<2.5?.16:clase<3.5?.125:clase<4.5?.42:clase<5.5?.95:clase<6.5?.9:clase<7.5?.14:clase<8.5?.66:clase<9.5?.4:.5;
+   float d=(fract(q.x/paso+.5)-.5)*paso,m=(fract(q.x/paso)-.5)*paso,r=.0072;
+   if(clase<.5)a=suma(serie(q.x,paso,r*k,wx),franja(q.y-h+.09,.008,wy));
+   else if(clase<1.5){
+     r=mix(.0068,.013,1.-smoothstep(.012,.026,abs(q.y-h*.53)));
+     a=serie(q.x,paso,r*k,wx);
+     a=suma(a,suma(franja(q.y-h+.115,.007,wy),franja(q.y-.115,.007,wy)));
+     a=suma(a,suma(anillo(vec2(m,q.y-h+.06),.04,.0055,w),anillo(vec2(m,q.y-.058),.04,.0055,w)));
+     vec2 e=vec2(abs(d),q.y-h*.3);
+     a=suma(a,anillo(e-vec2(.03,0.),.024,.005,w)*step(.004,e.x));
+   }else if(clase<2.5){
+     float s=.7071;a=suma(serie((q.x+q.y)*s,paso*s,.0065,w),serie((q.x-q.y)*s,paso*s,.0065,w));
+   }else if(clase<3.5){r=.0085;a=serie(q.x,paso,r*k,wx);}
+   else if(clase<4.5){
+     a=serie(q.x,paso,.008*k,wx);
+     float R=min(.17,h*.22);
+     for(float j=.25;j<1.;j+=.5)a=suma(a,suma(anillo(vec2(m,q.y-h*j),R,.0065,w),anillo(vec2(m,q.y-h*j),R*.5,.0055,w)));
+     a=suma(a,franja(q.y-h*.5,.006,wy));
+   }else if(clase<5.5){r=.016;a=suma(serie(q.x,paso,r*k,wx),serie(q.y+.02,.16,.0085,wy));}
+   else if(clase<6.5){r=.045;a=suma(serie(q.x,paso,r,wx),serie(q.y+.1,.26,.055,wy));}
+   else if(clase<7.5){
+     r=.008;a=serie(q.x,paso,r*k,wx);
+     a=suma(a,suma(anillo(vec2(m,q.y-h*.62),.05,.006,w),anillo(vec2(m,q.y-h*.62+.115),.05,.006,w)));
+     a=suma(a,suma(franja(q.y-h*.62-.06,.007,wy),franja(q.y-h*.62+.175,.007,wy)));
+   }else if(clase<8.5){
+     // Rosetas con lazos, como el antepecho del banco.
+     r=.03;float R=min(.17,h*.24),y=q.y-h*.55;
+     a=anillo(vec2(m,y),R,.03,w);
+     a=suma(a,suma(franja(m,.02,wx)*step(abs(y),R),franja(y,.02,wy)*step(abs(m),R)));
+     for(float s=-1.;s<2.;s+=2.){vec2 e=abs(vec2(m,y-s*(R+h*.17)));a=suma(a,franja((e.x*1.7+e.y-h*.15)*.507,.024,w));}
+     a=suma(a,serie(q.x,paso,.026,wx));
+     a=suma(a,suma(franja(q.y,.035,wy),franja(q.y-h,.035,wy)));
+   }else if(clase<9.5){
+     float t=paso*.5;vec2 e=(fract(q/t)-.5)*t;
+     a=suma(anillo(e,t*.4,.014,w),suma(serie(q.x,t,.011,wx),serie(q.y,t,.011,wy)));
+   }else{
+     // Crestería: lanza, volutas y hoja.
+     r=.008;float punta=h*(.72+.28*(1.-smoothstep(0.,.06,abs(m))));
+     a=franja(m,.008,wx)*step(q.y,h*.96);
+     vec2 e=vec2(abs(m),q.y);
+     a=suma(a,franja((e.x*1.9+abs(q.y-h*.86)-h*.1)*.466,.011,w)*step(h*.7,q.y));
+     a=suma(a,suma(anillo(e-vec2(.085,h*.26),min(.075,h*.2),.007,w),anillo(e-vec2(.06,h*.56),min(.05,h*.13),.006,w)));
+     a=suma(a,anillo(e-vec2(.19,h*.18),min(.05,h*.14),.006,w));
+     a=suma(a,franja(q.y-.02,.009,wy));
+   }
+   if(clase<7.5&&wx<paso*.3)lado=clamp(d/(r*k),-.95,.95)*step(abs(d),r*k);
+   return a;
+ }
+`
 // Un juego de materiales para todas las casas. `huellas` es una pila de mapas,
 // uno por fachada; cada muro lleva escrito el número del suyo.
 export function oficios(maps){
@@ -60,34 +121,57 @@ export function oficios(maps){
    m.customProgramCacheKey=()=>'fachada-'+nombre
    return m
  }
- // Aparejo a soga: hiladas de 6,8 cm con su junta y cada ladrillo de un tono.
- // De lejos se funde en el color medio para que no parpadee.
+ // Aparejos por el número que lleva cada muro: 0 ladrillo a soga, 1 sillar,
+ // 2 travertino, 3 azulejo, 4 laja, 5 alicatado. Cada pieza sale de un tono y
+ // de lejos todo se funde en el color medio para que no parpadee.
  const aparejo=`
    vec3 cara=inverseTransformDirection(normalize(vNormal),viewMatrix);
-   vec2 hilada=vec2(dot(vSitio.xz,normalize(vec2(cara.z,-cara.x)+1e-5))/.25,vSitio.y/.068);
-   vec2 ancho=fwidth(hilada);
-   hilada.x+=.5*mod(floor(hilada.y),2.);
+   float clase=floor((vOficio.y*2.-1.)*10.+.5);
+   vec2 pieza=clase<.5?vec2(.25,.068):clase<1.5?vec2(.74,.37):clase<2.5?vec2(.6,.4):clase<3.5?vec2(.2,.2):clase<4.5?vec2(.38,.16):vec2(.15,.15);
+   vec2 hilada=vec2(dot(vSitio.xz,normalize(vec2(cara.z,-cara.x)+1e-5)),vSitio.y);
+   if(abs(cara.y)>.7)hilada=vSitio.xz;
+   if(clase>3.5&&clase<4.5)hilada+=.03*vec2(sin(hilada.y*17.+hilada.x*5.),sin(hilada.x*13.));
+   hilada/=pieza;
+   vec2 ancho=fwidth(hilada),llaga=(clase<.5?vec2(.0045,.0052):clase<2.5?vec2(.004):clase<3.5?vec2(.0018):vec2(.006,.007))/pieza;
+   if(clase<2.5||(clase>3.5&&clase<4.5))hilada.x+=.5*mod(floor(hilada.y),2.);
    vec2 celda=floor(hilada),trozo=abs(fract(hilada)-.5);
-   float junta=max(smoothstep(.47-ancho.x,.485+ancho.x,trozo.x),smoothstep(.4-ancho.y,.445+ancho.y,trozo.y));
-   float cocido=fract(sin(dot(celda,vec2(12.99,78.23)))*43758.55);
-   float nitido=1.-smoothstep(.25,.8,ancho.y);
-   diffuseColor.rgb*=mix(1.,.8+.36*cocido,nitido);
-   diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(.56,.5,.43),.62),mix(.2,junta,nitido));
+   vec2 filo=smoothstep(.5-llaga-ancho,.5-llaga+ancho,trozo);
+   float junta=max(filo.x,filo.y),suerte=azar(celda),nitido=1.-smoothstep(.22,.6,max(ancho.x,ancho.y));
+   float vario=clase<.5?.36:clase<1.5?.16:clase<2.5?.12:clase<3.5?.3:.3;
+   diffuseColor.rgb*=mix(1.,1.-vario*.5+vario*suerte,nitido);
+   vec3 mortero=clase>2.5&&clase<3.5?diffuseColor.rgb*.55:clase<.5?mix(diffuseColor.rgb,vec3(.56,.5,.43),.62):diffuseColor.rgb*.62;
+   diffuseColor.rgb=mix(diffuseColor.rgb,mortero,mix(.15,junta,nitido));
+   if(clase>2.5&&clase<3.5||clase>4.5)pulido=mix(.24+.1*suerte,.8,junta*nitido);
+   if(clase>1.5&&clase<2.5)diffuseColor.rgb*=.95+.08*ruido(vec2(hilada.x*3.,hilada.y*22.));
+ `
+ // Enlucido caído: bordes rotos, el mortero de debajo y una línea de sombra.
+ const desconchon=`
+   float falta=1.-marca.a;
+   if(falta>.02){
+     vec3 caraD=inverseTransformDirection(normalize(vNormal),viewMatrix);
+     vec2 q=vec2(dot(vSitio.xz,normalize(vec2(caraD.z,-caraD.x)+1e-5)),vSitio.y);
+     float roto=falta+(ruido(q*5.)-.5)*.75+(ruido(q*19.)-.5)*.3-.42,ribete=fwidth(roto)+.03;
+     float sana=smoothstep(-ribete,ribete,roto);
+     vec3 debajo=mix(diffuseColor.rgb*.62,vec3(.42,.35,.27),.5)*(.82+.36*ruido(q*42.));
+     diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.12*smoothstep(-.28,0.,roto)),debajo,sana);
+   }
  `
  const muro=(capa,fuerza,dibujo='')=>s=>{
    s.uniforms.rastro=rastro
    s.vertexShader='varying vec2 vMuro;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMuro=uv;')
-   s.fragmentShader='uniform highp sampler2DArray rastro;varying vec2 vMuro;\n'+s.fragmentShader
+   s.fragmentShader='uniform highp sampler2DArray rastro;varying vec2 vMuro;\n'+azares+s.fragmentShader
      .replace('#include <color_fragment>',`
        #include <color_fragment>
-       vec4 marca=vMuro.x<-.5?vec4(1.,0.,0.,1.):texture(rastro,vec3(vMuro,floor(vOficio.x*255.+.5)));
+       float pulido=-1.;
+       vec4 marca=vMuro.x<-.5?vec4(1.,0.,0.,1.):texture(rastro,vec3((vMuro.x-2.*floor(vMuro.x*.5)-.01)/.98,vMuro.y,floor(vMuro.x*.5)));
        ${dibujo}
        diffuseColor.rgb*=1.-marca.g*vec3(.34,.36,.39);
        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.7,.66),marca.b*.6);
-     `).replace('reflectedLight.indirectDiffuse*=vTono.a;','reflectedLight.indirectDiffuse*=vTono.a*marca.r;')
+     `).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n if(pulido>0.)roughnessFactor=pulido;')
+     .replace('reflectedLight.indirectDiffuse*=vTono.a;','reflectedLight.indirectDiffuse*=vTono.a*marca.r;')
    relief(s,maps,'vSitio',capa,fuerza)
  }
- const revoco=nuevo('revoco',{},muro('0.','1.')),ladrillo=nuevo('ladrillo',{},muro('0.','.8',aparejo))
+ const revoco=nuevo('revoco',{},muro('0.','.6',desconchon)),ladrillo=nuevo('ladrillo',{},muro('0.','.5',aparejo))
  const piedra=nuevo('piedra',{roughness:.84},s=>relief(s,maps,'vSitio','5.','.5'))
  const madera=nuevo('madera',{roughness:.62,map:vetas.color,normalMap:vetas.normal,normalScale:new T.Vector2(.55,.55),side:T.DoubleSide},s=>{
    s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`
@@ -95,9 +179,40 @@ export function oficios(maps){
      roughnessFactor=clamp(roughnessFactor+(.8-dot(diffuseColor.rgb,vec3(.6)))*.12,.4,.95);`)
  })
  for(const t of [vetas.color,vetas.normal])t.repeat.set(1.1,2.6)
+ // Lamas de persiana, libretes de mallorquina y pliegues de cortina: relieve y
+ // ranura en un solo plano, que se apagan cuando ya no caben en la pantalla.
+ const lamas=`
+   if(vLama.x>999.){
+     float f=fract(vLama.y),w=fwidth(vLama.y),cabe=1.-smoothstep(.2,.5,w),n=floor(vLama.y);
+     float tono=.95+.1*azar(vec2(n,floor(vLama.x)));
+     if(vLama.x<1999.){
+       float ranura=1.-smoothstep(.05,.11+w,min(f,1.-f));
+       pendiente=.016*cos(f*3.1416)*cabe+1e-6;
+       diffuseColor.rgb*=mix(.93,tono*(1.-.5*ranura),cabe);
+     }else{
+       pendiente=-.028*cabe+1e-6;
+       diffuseColor.rgb*=mix(.72,tono*mix(.28,1.,smoothstep(.02,.34+w,f)),cabe);
+     }
+   }else if(vLama.x<-999.){
+     pendiente=.016*cos(vLama.y)*(1.-smoothstep(.5,1.4,fwidth(vLama.y)))+1e-6;
+     diffuseColor.rgb*=.88+.12*sin(vLama.y+.6);
+   }`
  const vario=nuevo('vario',{side:T.DoubleSide,roughness:1,metalness:1},s=>{
    s.uniforms.noche=noche
-   s.fragmentShader='uniform float noche;\n'+s.fragmentShader
+   s.vertexShader='varying vec2 vLama;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLama=uv;')
+   s.fragmentShader='uniform float noche;varying vec2 vLama;\n'+azares+s.fragmentShader
+     .replace('#include <color_fragment>',`
+       #include <color_fragment>
+       float pendiente=0.;
+       ${lamas}`)
+     .replace('#include <normal_fragment_maps>',`
+       #include <normal_fragment_maps>
+       if(pendiente!=0.){
+         // Relieve a partir de la pendiente, sin mapa ni tangentes.
+         vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);
+         float det=dot(px,r1);
+         normal=normalize(abs(det)*normal-sign(det)*pendiente*(dFdx(vLama.y)*r1+dFdy(vLama.y)*r2));
+       }`)
      .replace('#include <emissivemap_fragment>',`
        #include <emissivemap_fragment>
        totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.68,.36)*max(0.,1.-vOficio.y*2.)*noche*1.5;`)
@@ -115,10 +230,38 @@ export function oficios(maps){
      #include <opaque_fragment>
    `)
  }
- const vidrio=nuevo('vidrio',{color:'#050809',roughness:0,transparent:true,depthWrite:false,side:T.DoubleSide},cristal('.3','4.6'))
- const mate=nuevo('mate',{roughness:.12,transparent:true,depthWrite:false,side:T.DoubleSide},cristal('.62','1.6'))
- const lote={revoco,ladrillo,piedra,madera,vario,vidrio,mate}
- return {lote,noche,rastro,ambiente(textura){for(const [k,m] of Object.entries(lote)){
+ const vidrio=nuevo('vidrio',{color:'#050809',roughness:0,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},cristal('.3','4.6'))
+ const mate=nuevo('mate',{roughness:.12,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},cristal('.62','1.6'))
+ // Hierro y calados: el plano lleva el patrón y cada píxel calcula cuánto de
+ // él tapa cada barrote, así que ni parpadean ni se pierden de lejos. El
+ // radio crece al mirar de lado porque el barrote es redondo, no una lámina.
+ const hierro=nuevo('hierro',{roughness:1,metalness:1,transparent:true,forceSinglePass:true,depthWrite:false,side:T.DoubleSide},s=>{
+   s.vertexShader='varying vec2 vMalla;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv;')
+   s.fragmentShader='varying vec2 vMalla;\n'+azares+dibujos+s.fragmentShader
+     .replace('#include <color_fragment>',`
+       #include <color_fragment>
+       vec3 mira=normalize(vViewPosition),plano=normalize(vNormal),alza=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+       float lado=0.,clase=floor(vOficio.x*15.+.5),yeso=step(7.5,clase)*step(clase,9.5);
+       float oblicuo=min(5.,length(mira-alza*dot(mira,alza))/max(.05,abs(dot(mira,plano))));
+       float tapa=malla(vMalla,vOficio.y*2.,clase,oblicuo,lado);
+       if(tapa<.01)discard;
+       diffuseColor.a=tapa;`)
+     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.46,.9,yeso);')
+     .replace('#include <metalnessmap_fragment>','float metalnessFactor=mix(.5,0.,yeso);')
+     .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal*sqrt(max(.05,1.-lado*lado))+cross(alza,normal)*lado);')
+ })
+ // La sombra de una barandilla es una trama, no un tablero.
+ const sombra=new T.MeshDepthMaterial({side:T.DoubleSide})
+ sombra.onBeforeCompile=s=>{
+   s.vertexShader='attribute vec2 oficio;varying vec2 vMalla;varying vec2 vOficio;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vMalla=uv;vOficio=oficio;')
+   s.fragmentShader='varying vec2 vMalla;varying vec2 vOficio;\n'+azares+dibujos+s.fragmentShader.replace('#include <map_fragment>',`
+     #include <map_fragment>
+     float lado=0.;
+     if(malla(vMalla,vOficio.y*2.,floor(vOficio.x*15.+.5),1.,lado)<azar(floor(vMalla*55.)))discard;`)
+ }
+ sombra.customProgramCacheKey=()=>'fachada-sombra-hierro'
+ const lote={revoco,ladrillo,piedra,madera,vario,vidrio,mate,hierro}
+ return {lote,noche,rastro,sombra,ambiente(textura){for(const [k,m] of Object.entries(lote)){
    if(m.envMap!==textura){if(!m.envMap!==!textura)m.needsUpdate=true;m.envMap=textura}
    m.envMapIntensity=k==='vidrio'?1.7:1
  }}}
