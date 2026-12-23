@@ -4,5 +4,6 @@
 import santTomas from './sant-tomas/calle.js'
 import bayerSur from './bayer-sur/calle.js'
 import bayerNord from './bayer-nord/calle.js'
+import dolors from './dolors/calle.js'
 
-export const calles=[santTomas,bayerSur,bayerNord]
+export const calles=[santTomas,bayerSur,bayerNord,dolors]

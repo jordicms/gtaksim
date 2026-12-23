@@ -9,7 +9,8 @@ import {enTramo} from './plano.js'
 import {calles} from '../calles/indice.js'
 
 const {PI,cos,sin,hypot,abs,round,max,min}=Math
-const junto=(lista,x,z,d)=>lista.some(t=>abs(t.p[0]-x)<d&&abs(t.p[1]-z)<d)
+// `quita` agranda el sitio de lo que se aparta, si la pieza vieja es más ancha.
+const junto=(lista,x,z,d,ancho)=>lista.some(t=>{const q=ancho&&t.quita||d;return abs(t.p[0]-x)<q&&abs(t.p[1]-z)<q})
 // Dónde va cada pieza de una calle. Qué clases cambia lo dice su ficha; las
 // demás siguen siendo las del juego.
 export function sitios(survey,ejes,calle){
@@ -133,7 +134,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const filas=[]
  const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
  for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
- for(const {tipo,p,a} of S.propias)poner(tipo,p,a,{tono:.92+.14*r()})
+ for(const {tipo,p,a,y=0} of S.propias)poner(tipo,p,a,{y,tono:.92+.14*r()})
  for(const {p,a} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12})
  for(const {p,a} of S.bolardos)poner('bolardo',p,a)
  for(const {p,a} of S.hitos)poner('hito',p,a,{tono:.86+.14*r()})
@@ -235,7 +236,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
      return junto(luces,x,z,.02)
    }
    if(!piezas.has(g))return false
-   if(junto(luces,x,z,.17))return true
+   if(junto(luces,x,z,.17,true))return true
    if(g===tube&&(junto(S.bolardos,x,z,.03)||junto(S.hitos,x,z,.03)||junto(S.senales,x,z,.03)||junto(postes,x,z,.03)))return true
    return g===box&&junto(hoyos,x,z,.02)&&e[k+5]<.12
  })

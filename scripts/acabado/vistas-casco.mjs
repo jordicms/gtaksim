@@ -12,7 +12,16 @@ export const puntos={
  'bayer-sud':[-899.8,-140,-905,-215,700,68],
  'bayer-suelo':[-901,-168,-903.5,-182,700,60,1.6,.1],
  'bayer-noche':[-905.7,-214,-900.5,-150,1290,68],
- 'bayer-tarde':[-919,-392,-912,-310,1130,68]
+ 'bayer-tarde':[-919,-392,-912,-310,1130,68],
+ 'bayer-esquina':[-923.6,-446,-925.5,-474,700,70],
+ 'dolors-boca':[-981,-226,-1012,-197,700,68],
+ 'dolors-mig':[-1009,-199,-1034,-170,700,68],
+ 'dolors-placeta':[-1037,-166,-1056,-122,700,70],
+ 'dolors-vuelta':[-1054,-126,-1037,-170,700,70],
+ 'dolors-sud':[-1057.5,-113,-1070,-38,700,68],
+ 'dolors-55':[-1066,-60,-1077,0,700,68],
+ 'dolors-noche':[-1037,-166,-1056,-122,1290,70],
+ 'dolors-tarde':[-1066.5,-58,-1057,-112,1130,68]
 }
 export function vistas(lista=puntos){
  const {height}=survey(JSON.parse(readFileSync('data/benicassim.json'))),n=v=>+v.toFixed(2)

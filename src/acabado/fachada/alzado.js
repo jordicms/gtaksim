@@ -208,7 +208,7 @@ function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
  const [c,,name]=spec.dado,recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
-   return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y]]
+   return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
  }).filter(([l,t,b,y])=>t-l>min&&y-b>.05);return q}
  if(!name||!k.fino||!['sillar','piedra'].includes(name)){
    const {m,...de}=name in aparejos?aplica(name):{m:PIEDRA}

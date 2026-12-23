@@ -168,6 +168,7 @@ export function* orientando(geometry,ejes,calzada=false){
 export function rellenos(ejes,calle,tapado,height){
  const pos=[],color=[],{suelo={}}=calle,c=new T.Color(suelo.tono??'#ddd3c1')
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
+ const deOtra=(x,z)=>ejes.cerca(x,z).some(e=>{if(!e.dueno||e.dueno===calle)return false;const h=e.proyectar(x,z),k=h.offset<0?-1:1;return Math.abs(h.offset)>h.d-.05&&h.d<e.fuera(h.s,k)})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
    const n=Math.max(1,Math.round(e.largo/1.6)),filas=[]
    for(let i=0;i<=n;i++){
@@ -178,7 +179,8 @@ export function rellenos(ejes,calle,tapado,height){
        const [x,z]=en(d)
        if(invade(x,z))break
        if(tapado(x,z,0)){D=d+.2;break}
-       if(sin&&d<f+suelo.acera)D=d
+       // Sin casa delante, hasta la acera de la calle que cruza.
+       if(sin&&(d<f+suelo.acera||deOtra(x,z)))D=d
      }
      if(D<f+.1){filas.push(null);continue}
      const y=(d,q)=>{const [x,z]=en(d);return [x,height(x,z)+q,z]}

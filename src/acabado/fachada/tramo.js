@@ -383,7 +383,7 @@ export function tramo({scene,renderer,world},maps,small){
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]).length+cola.length+listas.length},
+   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!(c.falla[0]>cuadro)).length+cola.length+listas.length},
    get bytes(){return Object.values(lotes).reduce((t,l)=>t+l.bytes,lamina.bytes)},
    actualizar(camera,activa,rhythm){
      if(!casas.length)return
