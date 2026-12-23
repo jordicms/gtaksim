@@ -35,7 +35,7 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{piezas:1050,revoco:[66e3,1e5],piedra:[142e3,213e3],madera:[21e3,315e2],vidrio:[14e3,21e3],hierro:[8e3,12e3],vario:[136e3,25e4],mate:[3600,5400],ladrillo:[15e3,22e3],huellas:[10,10]},
+ ordenador:{piezas:1050,revoco:[66e3,1e5],piedra:[14e4,21e4],madera:[212e2,318e2],vidrio:[136e2,204e2],hierro:[75e2,112e2],vario:[1325e2,2455e2],mate:[3200,4800],ladrillo:[14e3,21e3],huellas:[10,10]},
  movil:{piezas:430,revoco:[23e3,345e2],vario:[78e3,117e3],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
 }
 

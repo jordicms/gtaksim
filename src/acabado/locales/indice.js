@@ -8,6 +8,8 @@ import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
 import {MallaViva} from '../fachada/malla.js'
 import {falta} from '../piloto/zona.js'
+import {RANURAS} from './ranuras.js'
+export {RANURAS}
 
 // Bajos comerciales con volumen: marcos, puertas, toldos, rótulos e interiores. Solo con ?acabado.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small,bloques}
@@ -17,7 +19,6 @@ const CERCA=24,LEJOS=125,ENTRA=150,SALE=185,PLANO_VIEJO=.03,PREPARA=36
 // Lejos y cerca van en mallas aparte. Las de cerca tienen ranuras fijas: cuántas
 // y de qué tamaño, [vértices, índices], sale de los locales que coinciden cerca.
 const NIVELES=[['obra','fondo','vidrio','letras'],['obraCerca','fondoCerca','vidrio','letras']],CLASES=['obra','fondo','vidrio','letras']
-export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[5600,8800],[6750,20100]],[3,[2800,4800],[10400,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
 // Locales ligeros a la vez, como mucho: los que hay en SALE metros a la redonda.
 export const CABEN=90
 // De quién es cada local lo dice la ficha de su calle, por la dirección. Las
@@ -278,6 +279,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
+     letra.subir()
      if(cuadro%20===0){
        for(const l of locales)for(const o of l.tapados.keys())if(!o.parent)l.tapados.delete(o)
        for(const o of scene.children)if(o.name.startsWith('Sector ')&&o.children.length)buscar(o)
