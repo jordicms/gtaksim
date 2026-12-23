@@ -32,3 +32,15 @@ Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
 - Probarlo en un teléfono de verdad. El perfil móvil ligero no dibuja sombras, ni antes ni ahora.
 - Rejuntar con la rama de rendimiento, que puede tocar los mismos archivos.
 - Pasos 5 y 6: interiores tras los escaparates, detalle de suelo, coches y brazos.
+
+# Fachada de muestra
+
+Casa beis junto a Decor y Reformas (registro 1ca). `src/acabado/fachada/` levanta en volumen el mismo registro medido que antes se pintaba como láminas. Solo se ve con `?acabado` y a menos de unos 90 m; más lejos queda la fachada de siempre.
+
+![Puerta](fachada-puerta.jpg) ![Balcón](fachada-balcon.jpg) ![Frente](fachada-frente.jpg) ![Cerca](fachada-cerca.jpg) ![Calle](fachada-calle.jpg) ![Noche](fachada-noche.jpg)
+
+- **Hecho:** huecos abiertos con 19 cm de fondo, carpintería, balcones de barrotes, sillares, cornisa y tejas; materiales propios para revoco, piedra, madera, cristal y piezas de metal, plástico, barro y tela; luz en sombra según lo que cada punto tiene delante; reflejo de la calle real; un balcón encendido de noche.
+- **Medido:** ancho, alturas, sitio y tamaño de los huecos, balcones, zócalo, bajante y colores.
+- **Estimado:** molduras, despiece de la piedra, dibujo del hierro, cuarterones de la puerta, cables, aire acondicionado, contador, portero, macetas, antena y suciedad.
+- **Coste:** 17.300 triángulos. Por cuadro (media de 3): ordenador 18,9 ms sin ella y 17,5 con ella; perfil móvil 7,7 y 7,3. La diferencia es ruido. Al anochecer el reflejo se rehace varias veces, con cuadros sueltos de unos 40 ms (uno de 89) frente a 28 (uno de 47) sin ella.
+- **Pendiente antes de extenderlo:** versión intermedia más ligera, compartir materiales entre casas, un reflejo por tramo de calle repartido en varios cuadros, y probarlo en un teléfono. A esa hora la calle está en sombra: no se ha visto con sol directo.

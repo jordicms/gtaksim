@@ -77,7 +77,7 @@ export function materiales(altura){
        rgb*=mix(vec3(1.),vec3(1.035,1.,.94),pa*clamp((gran.g-.42)*3.,0.,1.));
        // Chorreo: más arriba, donde escurren cornisas y repisas.
        float sucio=smoothstep(.02,.3,gota)*vertical*smoothstep(1.2,4.,alto);
-       rgb*=1.-pa*sucio*vec3(.24,.255,.27);
+       rgb*=1.-pa*sucio*vec3(.085,.09,.1);
        // Salpicaduras y humedad en el arranque del muro.
        float pie=vertical*(1.-smoothstep(.05,.62+.75*med.r,alto));
        rgb=mix(rgb,rgb*vec3(.62,.595,.56),pa*pie*(.62+.5*(med.g-.5)));

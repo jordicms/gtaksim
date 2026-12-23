@@ -141,8 +141,8 @@ function bow(brush,tiles,point,x,y,w,d,curve,kind,c,trim,level){
    else {side(rise,1.042,c,kind==='ciego'?null:guard);side(1.042,1.106,c)}
  }
 }
-function rows(spec,n){return spec.rows?.[n-1]??spec.upper??[]}
-function opening(slot,a,n,f){
+export function rows(spec,n){return spec.rows?.[n-1]??spec.upper??[]}
+export function opening(slot,a,n,f){
  const [t,width,name,sill,head,paint,metal]=slot
  const {length,level,levels,at}=a
  const bal=(f.rails||[]).concat(f.bows||[]).some(([x,w,,,,lo,hi])=>include(n,lo,hi)&&Math.abs(at(t)-at(x))<(w??length)/2)
