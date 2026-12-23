@@ -1,3 +1,4 @@
+import {vivero} from './acabado/piloto/zona.js'
 import {packSurface} from './packSurface.js'
 import * as T from 'three'
 import {makeTiles} from './parcelasA/azulejos.js'
@@ -51,6 +52,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  const states=new Set()
  function sector(root,group,x,z,id){
    const spec=recipe(group,x,z,height,edge,fronts)
+   vivero.levantar?.(spec.group)
    const state={lod:-1}
    states.add(state)
    let shellJob,detailJob,level,parts=[],extra=[],hasDetail=false

@@ -14,6 +14,7 @@ import {grow} from './vegetation/grove.js'
 import {applyShadows,profile} from './quality/profiles.js'
 import {daylight} from './lighting/daylight.js'
 import {filmControls} from './postprocessing/film.js'
+import {pedido,piloto} from '../acabado/piloto/salida.js'
 
 // Use the original game view for the city, controls, simulation and cameras.
 // Only the visual presentation of existing batches changes.
@@ -36,6 +37,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
  })
  const facade=facadeControl(options.surfaces)
  const materials=surfaceLibrary(facade.maps)
+ const acabado=pedido()?piloto(map,facade.maps):null
  const air=wind(),trim={value:new Vector4()},post=filmControls(),direction=new Vector3()
  const light={bounce:true,haze:true}
  const useOriginalInEco=new Set(['tree.pine','tree.cypress','plant.hedge','plant.shrub','plant.grass'])
@@ -58,9 +60,10 @@ export function createView(canvas,map,s,mobile,car,models,options){
  }
  const graphics={
    post,
-   attach(value){context=value},
-   light(rhythm){if(enabled)daylight(context,rhythm,light)},
+   attach(value){context=value;acabado?.conectar(value,s,mobile)},
+   light(rhythm){if(enabled)daylight(context,rhythm,light);acabado?.luz(rhythm,s)},
    present(){
+     acabado?.cuadro(s)
      if(!enabled||s.flight)return
      air.update(s.t,true)
      display.before(context.camera,canvas.height,{
