@@ -12,7 +12,9 @@ const delPaseo=(cp,j,[a,b])=>calles.get(cp)?.[j]?.includes('Ferrandis')&&((a[1]+
 const abiertos=new Set(['4238/0','4161/2','3847/0','3850/0'])
 // Calles interiores y pasos que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[[3763,-523.4,2978.4,3.3],[3767,-669,2885.9,3.4],[3629,-374,3202.6,3.3],[4008,-328.4,2772.2,1.7],[3860,-344.9,2921.1,1.8],
- [3639,-781.4,3011.8,3],[3639,-748,2905.9,3],[3428,-940.1,2924.6,2.9],[3439,-946.1,2954.6,2.5]]
+ [3639,-781.4,3011.8,3],[3639,-748,2905.9,3],[3428,-940.1,2924.6,2.9],[3439,-946.1,2954.6,2.5],
+ // El jardín del 206 de Ferrandis Salvador, entre sus dos celosías.
+ [4041,250.95,3110.85,1.42]]
 // Un frente con un paso se parte en los trozos que quedan a cada lado.
 function trozos(cp,[a,b],gates){
  const l=Math.hypot(b[0]-a[0],b[1]-a[1]),en=u=>a.map((v,i)=>+(v+(b[i]-v)*u/l).toFixed(2))

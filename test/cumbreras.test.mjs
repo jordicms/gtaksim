@@ -240,8 +240,9 @@ test('Las hileras repiten el tipo y la altura sin mover las viviendas ni las ins
      }
    }
  }
- // Cada cubierta medida retira la suya de esta lista: D y E se llevan dos hileras.
- assert.ok(rows.length>=65&&repeated>=195&&marks>=35)
+ // Cada cubierta medida retira la suya de esta lista: D y E se llevan dos
+ // hileras y F centro, nueve.
+ assert.ok(rows.length>=60&&repeated>=183&&marks>=35)
  const profile=i=>fronts.roofFamilies.get(buildings[i])
  const abril=designs.rows.find(r=>r[3][0][0]===19296)
  assert.equal(abril[3].length,17)

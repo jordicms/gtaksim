@@ -49,7 +49,6 @@ villa(3848,F,{tone:BLANCO,teja:'ridge',caida:.16,barro:'#a98268',v:'#4a5a78',pue
 villa(3851,F,{tone:'#ecd28a',trim:'#a85c48',teja:'ridge',tejas:[10703,10708],barro:'#a86a50',azotea:'#a86a50',baranda:'chapa',hierro:'blanco',v:PARDO,puerta:'n',w:'V1.2',alta:'B2.4 V1.1'})
 villa(3853,F,{tone:BLANCO,teja:'hip',barro:'#b5674d',v:'#a9743f',hoja:'mallorquina',puerta:'e',porche:'G2.6#8c4a35',w:'V1.3'})
 // Adosados blancos de petos escalonados.
-villa(3854,F,{tone:'#f3f1ea',azotea:'#d9cfc0',v:'#8a5a3a',puerta:'o',w:'V1.2',alta:'V1.1 V1.1',remate:['peto',.7,7,'#f3f1ea']})
 villa(3855,F,{tone:BLANCO,teja:'ridge',barro:TEJA,puerta:'e',porche:'W3'})
 villa(3965,F,{tone:'#c9925f',obra:'ladrillo',bajo:['#f3f1ea',2.8],teja:'hip',alero:.8,barro:'#a86a50',v:'#7a8f7c',hierro:'#8fae9a',puerta:'n',w:'N2.6',alta:'B3 V1.2'})
 bloque(3966,F,{tone:'#f3f1ea',trim:'#c9d3da',teja:'ridge',tejas:[11638],caida:.2,barro:TEJA,azotea:TEJA,hierro:'#8fa9ba',dentro:'#a86a50',

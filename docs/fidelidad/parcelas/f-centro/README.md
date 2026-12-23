@@ -17,3 +17,9 @@
 - **Cierres.** `vallas.js` dice cómo es el de cada finca. `node scripts/parcelas-f-centro/lindes.mjs` mide por dónde pasa y coloca las puertas.
 - **Imágenes.** Antes es `e8bb2692`. [camaras.json](camaras.json) guarda cada cámara, con la altura contada desde el suelo. `node scripts/parcelas-f-centro/camaras.mjs <salida>` las repite.
 - **Fuentes.** Catastro (planos, alturas y foto de fachada), ortofoto PNOA y OpenStreetMap. Las fotos solo se han mirado: no hay ninguna en el repositorio.
+
+## Hecho a mano antes, y conservado
+
+- Las nueve casas de Ramón y Cajal (finca 3854) siguen con el diseño, los porches y las rampas de `src/porchRows.js`. No llevan ficha en `f2.js` ni en `vallas.js`.
+- El jardín del 206 de Ferrandis Salvador mantiene su paso entre las dos celosías.
+- 103 cubiertas deducidas por color dejan su sitio a la medida: sus filas salen de `data/cumbreras.json`.
