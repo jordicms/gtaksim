@@ -13,13 +13,13 @@ import {aceraMinima,edge,opening,trasdos} from '../src/viario/curbs.js'
 const enteros=['c4','c5','c6','c7','c8','c9'],holgura=.2,paso=1
 // En D la linde no siempre es el muro: a menudo cruza una acera o un aparcamiento
 // que en la ortofoto existen (Romerets de D3, la Punta 25, Torreblanca, Cervantes).
-// Solo se recorta donde la PNOA de 2024-07 enseña el muro sobre la linde:
-// lote → [vía, lado, desde, hasta].
+// Solo se recorta donde la PNOA de 2024-07 enseña el muro sobre la linde y el
+// cierre puede volver a ella. Donde una fila de coches lo impide quedaría una
+// franja de tierra: lote → [vía, lado, desde, hasta].
 const medidas={
- d2:[[1551509162,-1]],
- d4:[[52099244,-1],[428252174,-1,38],[586081104,-1],[586081291,-1]],
- d5:[[24018653,-1,0,238],[24844159,1],[586081277,-1,0,69],[586081291,-1]],
- d6:[[24018719,1],[1551509162,-1]],
+ d4:[[428252174,-1,38],[586081104,-1]],
+ d5:[[24018653,-1,0,238]],
+ d6:[[1551509162,-1]],
 }
 const lotes=[...enteros,...Object.keys(medidas)]
 const vale=(lote,id,k,s)=>enteros.includes(lote)||medidas[lote]?.some(([v,l,a=0,b=1e9])=>v===id&&l===k&&s>=a&&s<=b)
@@ -93,7 +93,17 @@ for(const lote of lotes){
  const filas=[]
  for(const r of viario[lote].runs.values())for(const k of [-1,1]){
    let puntos=[],entra=0,limite=false
+   // En D la tapia sigue por la boca vecina: el cierre de la finca va recto.
+   const sigue=()=>{
+     if(enteros.includes(lote)||puntos.length<2)return
+     const w=s=>trasdos(r,Math.min(s,r.length),k)
+     if(puntos[0][0]<14&&puntos[0][1]>=w(puntos[0][0])-.05)puntos.shift()
+     const [a,b]=[puntos[0],puntos.at(-1)]
+     if(a[0]<15&&a[1]<w(a[0])-.05)puntos.unshift([0,a[1]])
+     if(b[0]>r.length-7&&b[1]<w(b[0])-.05&&b[0]<r.length)puntos.push([r.length,b[1]])
+   }
    const cierra=()=>{
+     sigue()
      // En el límite de un lote se guarda siempre: la acera sigue en el otro.
      if(entra>2||limite){tramos++;metros+=entra*paso;filas.push(`  [${r.id},${k},${simple(puntos).map(([s,d])=>(s===r.length?Math.ceil(s*1e3)/1e3:+s.toFixed(2))+','+ +d.toFixed(3)).join(',')}]`)}
      puntos=[];entra=0;limite=false
