@@ -77,5 +77,5 @@
   {"name":"Passeig de Pérez Bayer","faces":40,"metres":215,"shops":7,"plates":4,"point":[-851.68,-287.22],"walk":[-853.5,-273.73],"look":-2.6165},
   {"name":"Plaça de l'Estació","faces":23,"metres":151,"shops":5,"plates":2,"point":[-851.85,-97.75],"walk":[-854.31,-85.27],"look":-2.4358},
   {"name":"Plaça de la Font del Senyor","faces":2,"metres":15,"shops":0,"plates":1,"point":[-991.8,-252.37],"walk":[-1003.95,-246.23],"look":-1.9823},
-  {"name":"Strasse Bodolz","faces":15,"metres":225,"shops":1,"plates":2,"point":[-1105.72,357.1],"walk":[-1101.38,369.13],"look":2.5987}
+  {"name":"Strasse Bodolz","faces":15,"metres":224,"shops":1,"plates":2,"point":[-1105.72,357.1],"walk":[-1101.38,369.13],"look":2.5987}
 ]

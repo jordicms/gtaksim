@@ -84,4 +84,4 @@ La longitud suma los tramos de fachada recreados en cada calle y se redondea al 
 | [Passeig de Pérez Bayer](https://jordicms.github.io/gtaksim/index.html?vista=calle-passeig-de-perez-bayer) | 40 | 215 | 7 | 4 |
 | [Plaça de l'Estació](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-l-estacio) | 23 | 151 | 5 | 2 |
 | [Plaça de la Font del Senyor](https://jordicms.github.io/gtaksim/index.html?vista=calle-placa-de-la-font-del-senyor) | 2 | 15 | 0 | 1 |
-| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 15 | 225 | 1 | 2 |
+| [Strasse Bodolz](https://jordicms.github.io/gtaksim/index.html?vista=calle-strasse-bodolz) | 15 | 224 | 1 | 2 |
