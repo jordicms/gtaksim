@@ -21,7 +21,14 @@ export const puntos={
  'dolors-sud':[-1057.5,-113,-1070,-38,700,68],
  'dolors-55':[-1066,-60,-1077,0,700,68],
  'dolors-noche':[-1037,-166,-1056,-122,1290,70],
- 'dolors-tarde':[-1066.5,-58,-1057,-112,1130,68]
+ 'dolors-tarde':[-1066.5,-58,-1057,-112,1130,68],
+ 'segarra-boca':[-977,-264.8,-1010,-266.5,700,70],
+ 'segarra-font':[-1012,-266,-996,-250,700,72],
+ 'segarra-mig':[-1026,-267.3,-1060,-269.2,700,70],
+ 'segarra-vuelta':[-1056,-269,-1015,-266.5,700,70],
+ 'esglesia':[-930,-244,-905,-236,700,72],
+ 'esglesia-bayer':[-906,-232,-935,-243,700,72],
+ 'creus':[-958,-240,-920,-236,700,72]
 }
 export function vistas(lista=puntos){
  const {height}=survey(JSON.parse(readFileSync('data/benicassim.json'))),n=v=>+v.toFixed(2)

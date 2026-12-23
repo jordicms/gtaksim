@@ -3,6 +3,7 @@ import {random} from '../../geo.js'
 import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
 import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
 // Levanta en volumen el mismo registro medido que hoy se pinta como láminas:
@@ -69,10 +70,11 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const [t,w,y,h,d] of spec.ledges||[])if(d>.2)vuelos.push([at(t)-w/2,at(t)+w/2,y,y+h,d])
  for(const [t,w,d,,lo,hi] of spec.shades||[])for(let n=0;n<levels;n++)if(entre(n,lo,hi)&&!(tienda&&!n))vuelos.push([at(t)-w/2,at(t)+w/2,n*level+level-.26-d*.38,n*level+level-.26,d])
  // Cuánto hay que apartar de lo antiguo por delante, por arriba y por detrás.
- const fondo=Math.max(.5,...vuelos.map(v=>v[4]),(spec.fins?.[5]??0),...(spec.panels||[]).map(q=>q[4]+.24),...(spec.ledges||[]).map(q=>q[4]),...(spec.crosses||[]).map(q=>q[5]??.106),...(spec.brackets||[]).map(q=>q[2]))+.14
+ const fondo=Math.max(.5,...vuelos.map(v=>v[4]),(spec.fins?.[5]??0),...(spec.panels||[]).map(q=>q[4]+.24),...(spec.ledges||[]).map(q=>q[4]),...(spec.crosses||[]).map(q=>q[5]??.106),...(spec.brackets||[]).map(q=>q[2]),fondoDe(spec))+.14
  let arriba=.045,atras=.03
  const sube=(h,d)=>{arriba=Math.max(arriba,h);atras=Math.max(atras,d)}
  if(spec.cap)sube((spec.cap[2]??.78)+.62,.45)
+ if(sobreDe(spec))sube(sobreDe(spec),.1)
  if(spec.wave)sube(1.2,.3)
  if(spec.arcadeCap)sube(spec.arcadeCap[1]+.3,.4)
  if(spec.terrace)sube(1.15,.1)
@@ -176,12 +178,13 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  for(const b of balcones)balcon(k,b,r)
  yield
  for(const b of curvos)curvo(k,b)
- for(const b of miradores){mirador(k,b,r,r()<.45);yield}
+ for(const b of miradores){(b.kind==='solana'?solana:mirador)(k,b,r,r()<.45);yield}
  if(spec.wave)onda(k,{mitad,height,tono,trim:cal})
  if(spec.arcadeCap)arcada(k,{spec:spec.arcadeCap,mitad,height})
  if(spec.cap)remate(k,{cap:spec.cap,mitad,height,trim:cal,esq})
  if(spec.gable)hastial(k,{spec:spec.gable,mitad,height})
  sueltas(k,spec,m,r)
+ anadidos(k,spec,m)
  yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
@@ -249,7 +252,7 @@ function enjutas(k,h,{m,de,c,uv},cal){
 
 function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
  const {l,r:d,b,t,x,w,h:alto,name,n,metal,paint,puerta}=h,v=-hondo(h)
- const borde=n?spec.frame??(vida.recerco&&cal):cal
+ const borde=n?spec.frame??(vida.recerco&&cal):spec.surround??cal
  if(borde){
    const g=n?.098:.13,sale=n?.034:.05,o={c:borde}
    for(const s of [-1,1])k.caja(PIEDRA,{u:x+s*(w/2+g/2),y:b,w:g,h:name==='arco'?curva(h)(0)-b+.13:alto,v1:sale,b:.012,o,sin:name==='arco'?'a':'at'})

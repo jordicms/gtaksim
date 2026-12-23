@@ -130,7 +130,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  yield
  const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes,calle)
  // En el móvil lo menudo deja de dibujarse antes.
- const lejano=small?{alcorque:42,alcorqueRas:42,papelera:50,maceta:50,macetaNegra:50,esfera:60,bancoPiedra:64,bolardoNegro:60,bolardoPiedra:60,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
+ const lejano=small?{alcorque:42,alcorqueRas:42,papelera:50,maceta:50,macetaNegra:50,macetaPalma:50,esfera:60,bancoPiedra:64,bolardoNegro:60,bolardoPiedra:60,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
  const filas=[]
  const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
  for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})

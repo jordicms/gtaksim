@@ -101,8 +101,26 @@ export function maceta(barro,lejos){
  }
  return p.geometria('Maceta')
 }
+// Tiesto de barro ancho con una palma de hojas largas.
+export function macetaPalma(lejos){
+ const p=new Pieza(),r=random(811),L=lejos?9:26,barro=tinta('#a8653f',.85),tronco=tinta('#5f4a35',.95)
+ p.torno([[.27,0],[.36,.5],[.375,.505],[.385,.58],[.37,.61],[.335,.61],[.325,.56]],L,barro)
+ p.torno([[.33,.57],[0,.575]],L,tinta('#3d2f22',.98));p.torno([[.07,.55],[.055,.8],[.06,1],[0,1.05]],lejos?6:10,tronco)
+ const hojas=lejos?9:17,n=lejos?4:9
+ for(let i=0;i<hojas;i++){
+   const a=i*2.39996,l=.62+.25*r(),sube=.55+.75*(1-i/hojas),c=tinta(i%3?'#4a6b31':'#5f7d3a',.6,.75+.4*r()),eje=t=>[cos(a)*l*t,1+sube*l*t-.95*l*t*t,sin(a)*l*t]
+   // Cada hoja: nervio y dos filas de foliolos que se estrechan hacia la punta.
+   for(let j=0;j<n;j++)for(const k of [-1,1]){
+     const t=.16+.84*j/n,o=eje(t),q=eje(Math.min(1,t+.9/n)),w=.2*Math.sin(Math.min(1,t*1.1+.12)*PI)*(lejos?1.1:1)+.02,base=p.p.length/3
+     const f=[(o[0]+q[0])/2-sin(a)*k*w+cos(a)*.07,(o[1]+q[1])/2-.05-.35*w,(o[2]+q[2])/2+cos(a)*k*w+sin(a)*.07]
+     for(const v of [o,q,f]){p.p.push(...v);p.n.push(cos(a)*.25,.95,sin(a)*.25);p.c.push(...c)}
+     p.i.push(base,base+1,base+2)
+   }
+ }
+ return p.geometria('Maceta con palma')
+}
 // Las que trae el plan de locales de src/bayer.js dentro de una calle.
-export const macetas=(bayer,dentro)=>(bayer?.props??[]).filter(t=>t.kind==='planter'&&dentro(t.p)).map(({p:[x,z,a],w,name})=>({tipo:['solea','atras','esquina','dispensa'].includes(name)?'macetaNegra':'maceta',p:[x,z],a:-a,e:w/.507,quita:.32}))
+export const macetas=(bayer,dentro)=>(bayer?.props??[]).filter(t=>(t.kind==='planter'||t.kind==='potPalm')&&dentro(t.p)).map(({kind,p:[x,z,a],w,name})=>kind==='potPalm'?{tipo:'macetaPalma',p:[x,z],a:-a,quita:.4}:({tipo:['solea','atras','esquina','dispensa'].includes(name)?'macetaNegra':'maceta',p:[x,z],a:-a,e:w/.507,quita:.32}))
 // Hoyo del árbol a ras de suelo: pletina de acero y tierra.
 export function alcorqueRas(lejos){
  const p=new Pieza(),r=random(733),t=.44,a=tinta('#6d6a62',.7),n=lejos?2:6
@@ -114,5 +132,5 @@ export function alcorqueRas(lejos){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)p.i.push(v(i,j),v(i,j+1),v(i+1,j+1),v(i,j),v(i+1,j+1),v(i+1,j))
  return p.geometria('Alcorque enrasado')
 }
-export const formas={globo:[()=>globo(),()=>globo(true)],papelera:[()=>papelera(),()=>papelera(true)],columna:[()=>columna(),()=>columna(true)],esfera:[()=>esfera(),()=>esfera(true)],bancoPiedra:[bancoPiedra],maceta:[()=>maceta('#a39c90'),()=>maceta('#a39c90',true)],macetaNegra:[()=>maceta('#2b2f31'),()=>maceta('#2b2f31',true)],alcorqueRas:[()=>alcorqueRas(),()=>alcorqueRas(true)],bolardoNegro:[bolardoNegro],bolardoPiedra:[bolardoPiedra]}
+export const formas={globo:[()=>globo(),()=>globo(true)],papelera:[()=>papelera(),()=>papelera(true)],columna:[()=>columna(),()=>columna(true)],esfera:[()=>esfera(),()=>esfera(true)],bancoPiedra:[bancoPiedra],macetaPalma:[()=>macetaPalma(),()=>macetaPalma(true)],maceta:[()=>maceta('#a39c90'),()=>maceta('#a39c90',true)],macetaNegra:[()=>maceta('#2b2f31'),()=>maceta('#2b2f31',true)],alcorqueRas:[()=>alcorqueRas(),()=>alcorqueRas(true)],bolardoNegro:[bolardoNegro],bolardoPiedra:[bolardoPiedra]}
 export const vidrios={globo:vidrioGlobo,columna:vidrioColumna}

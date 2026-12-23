@@ -12,6 +12,8 @@ import {calles} from '../calles/indice.js'
 // genera scripts/acabado/fachadas.mjs mirando desde la calzada. Solo se tienen
 // hechas las de alrededor: al alejarse se sueltan y su sitio sirve para otras.
 const suyas=calles.filter(c=>c.fachadas),caras={},propias=Object.assign({},...suyas.map(c=>c.fachadas.propias))
+// Alzados que el registro no tiene y la ficha de la calle apunta a mano.
+const alzados=Object.assign({},...suyas.map(c=>c.fachadas.alzados))
 const calleDe=new Map()
 for(const c of suyas)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
 // Dos calles paralelas a un paso no caben enteras a la vez, ni hace falta: la
@@ -74,7 +76,7 @@ export function fachadasDe(grupo){
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
      if(medido?!apta(medido,a):a.length<.12)continue
-     suyas.push({block,i,spec:medido??estimado(block,i,desde/10),desde:desde/10})
+     suyas.push({block,i,spec:medido??{...estimado(block,i,desde/10),...alzados[claveDe(block,i)]},desde:desde/10})
    }
    const vecinas=new Set(suyas.map(f=>f.i)),n=block.p.length
    redondear(block,suyas)
