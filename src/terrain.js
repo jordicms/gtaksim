@@ -70,6 +70,13 @@ export function landscape(shader,soil,backdrop=false){
     float forest=canopy*remote*(1.-rock*.79);
     ridge=mix(ridge,vec3(.034,.083,.045)*(1.+.83*(stand.b-.5)),forest);
     float shade=1.-.28*forest;
+    // Taludes y laderas bajas: tierra con regueros y manchas de hierba seca y mata.
+    float ladera=smoothstep(.17,.36,incline+.1*(clumps.g-.5))*(1.-upland);
+    float reguero=texture2D(soilDetail,vec2(field.x*.53+field.y*.47,locationM.y*.16)*.31).g;
+    vec3 tierra=mix(vec3(.265,.178,.104),vec3(.47,.36,.235),chips.r*.55+clumps.r*.45)*(.72+.56*reguero);
+    vec3 mata=mix(vec3(.088,.118,.04),vec3(.285,.262,.115),smoothstep(.3,.7,clumps.g*.6+chips.b*.4));
+    float cubre=smoothstep(.43,.57,clumps.r*.5+chips.g*.36+grove.g*.14+.07-.12*smoothstep(.4,.7,incline));
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(tierra,mata,cubre)*(.8+.42*chips.g),ladera*.86);
     diffuseColor.rgb=mix(diffuseColor.rgb,ridge*detail*shade,upland*${backdrop?'1.':'.79'});
     if(flightExtent.y>.001){
       float distanceXZ=distance(field,cameraPosition.xz);

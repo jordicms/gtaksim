@@ -109,27 +109,46 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
    vertices.set(k,v)
    return v
  }
+ // La luz de cada vértice sale de sus vecinos de la rejilla, también de los de la
+ // celda y el sector de al lado: la ladera se ve lisa y sin costuras. Un salto
+ // de muro no cuenta: se toma solo el lado que sigue siendo tierra.
+ function normal(i,j){
+   const v=vertice(i,j)
+   if(v.normal)return v.normal
+   const cae=(p,q,k)=>{
+     const s=(a,b)=>{const d=b[k]-a[k];return d>.3?(b[1]-a[1])/d:NaN},t=[s(p,v),s(v,q)].filter(g=>Math.abs(g)<1.3)
+     return t.length?t.reduce((a,b)=>a+b)/t.length:0
+   }
+   const u=cae(vertice(i-1,j),vertice(i+1,j),0),w=cae(vertice(i,j-1),vertice(i,j+1),2),l=Math.hypot(u,1,w)
+   return v.normal=[-u/l,1/l,-w/l]
+ }
+ // `color` puede ser una función (x, z). Si la capa trae `luces`, se apuntan ahí
+ // las normales de cada cara: primer vértice y sus tres valores.
  return function celda(capa,x,z,color){
    if(!finas(x+lado/2,z+lado/2))return false
    const i0=Math.round(x/paso),j0=Math.round(z/paso)
-   const tri=(a,b,c)=>{
+   const tono=typeof color==='function'?color:()=>color
+   const tri=(p,q,s)=>{
+     const [a,b,c]=[vertice(...p),vertice(...q),vertice(...s)]
      // Bajo el firme la tierra no estorba y evita rendijas en las cuñas. Junto a
      // un muro sí taparía la calzada: allí se corta en el mismo borde.
      const [m,o]=[(a[0]+b[0]+c[0])/3,(a[2]+b[2]+c[2])/3],r=obra.cerca(m,o)
      if(!r?.some(({c,s,lado,e})=>firme({c,s})&&e<((c.pie?.(s,lado)??0)>.05||(c.muro?.(m,o)??0)>.05?0:-1.3))){
        // Al llevar un vértice al borde, un triángulo puede darse la vuelta.
-       if((b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])<=0)capa.tri(a,b,c,color)
-       else capa.tri(a,c,b,color)
+       const bien=(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])<=0
+       capa.luces?.push([capa.p.length/3,normal(...p),normal(...bien?q:s),normal(...bien?s:q)])
+       if(bien)capa.tri(a,b,c,tono(m,o))
+       else capa.tri(a,c,b,tono(m,o))
      }
    }
    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-     const [a,b,c,d]=[vertice(i0+i,j0+j),vertice(i0+i,j0+j+1),vertice(i0+i+1,j0+j+1),vertice(i0+i+1,j0+j)]
+     const [a,b,c,d]=[[i0+i,j0+j],[i0+i,j0+j+1],[i0+i+1,j0+j+1],[i0+i+1,j0+j]]
      if((i+j)%2){tri(a,b,c);tri(a,c,d)}else{tri(a,b,d);tri(b,c,d)}
    }
    // Faldón hacia las celdas gruesas: tapa la diferencia entre las dos mallas.
    const falda=(p,q)=>{
      const f=v=>[v[0],v[1]-.8,v[2]]
-     capa.quad(p,q,f(q),f(p),color)
+     capa.quad(p,q,f(q),f(p),tono(p[0],p[2]))
    }
    for(let i=0;i<n;i++){
      if(!finas(x-lado/2,z+lado/2))falda(vertice(i0,j0+i),vertice(i0,j0+i+1))

@@ -33,3 +33,9 @@ El tiempo por cuadro sale igual en Alta.
 | Castelló | 1.523 → 1.447 | 695 → 611 |
 
 **Estimado.** El tono de cada especie. La especie de cada árbol es la que ya tenía el juego.
+
+## Taludes de la N-340 (`taludes/`)
+
+**Hecho.** La luz de cada vértice sale de sus vecinos, así que la ladera se ve lisa y sin dientes de sierra. Donde la tierra cae hay tierra con regueros, hierba seca y matas; arriba y en lo llano sigue el césped. Sirve para cualquier obra hecha con las piezas de `src/viario/carretera/explanacion.js`, y las laderas bajas del resto de la ciudad reciben la misma tierra.
+
+**Estimado.** Cuánta tierra asoma y el sitio de cada mata.
