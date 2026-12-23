@@ -1,12 +1,13 @@
 import {caras} from './caras.js'
 import {firme,muebles} from '../casco/bayer.js'
+import vista from './vista.js'
 
 // Carrer Bayer, de Correus a la esquina con Sant Tomàs. En los datos este tramo
 // no trae acera ni casa con la clase de vía del resto: se le reconoce por su
 // número y la acera la pone el suelo nuevo.
 export default {
  id:'bayer-sur',nombre:'Carrer Bayer, tramo sur',
- marco:{x0:-931,x1:-908,z0:-468,z1:-358},
+ marco:{x0:-931,x1:-908,z0:-468,z1:-358},vista,
  fachadas:{caras,marco:{x0:-945,x1:-892,z0:-480,z1:-345},mirar:{nombre:'Carrer Bayer',z0:-468,z1:-345}},
  suelo:{...firme,tramo:{x0:-945,x1:-900,z0:-468,z1:-359.5},
    // Bandas de Sant Tomàs que asomaban por encima del adoquín en la esquina.

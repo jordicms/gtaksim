@@ -80,9 +80,20 @@ Son para **todo lo que se tiene cerca a la vez**, no por calle.
 
 ## Recorte de lo que no se ve
 
-Con la calle terminada, `node scripts/acabado/oculto.mjs <calle>` apunta qué piezas no asoman desde cada casilla de 8 m y lo guarda en `vista.js`. Se enlaza en `calle.js` con `vista`. Hoy lo tiene Sant Tomàs.
+Con la calle terminada, `node scripts/acabado/oculto.mjs <calle>` apunta qué piezas no asoman desde cada casilla de 8 m y lo guarda en `vista.js`. Se enlaza en `calle.js` con `vista`. La llevan todas menos el sur de Castelló.
 
-- Una pieza nueva o cambiada se dibuja siempre. Si se quita o se abre una casa, hay que repetir la lista: lo que tapaba seguiría sin verse.
+- Una pieza nueva o cambiada se dibuja siempre. Si se quita o se abre una casa, hay que repetir la lista de las calles desde las que se veía: lo que tapaba seguiría sin verse.
 - Vale desde la bici, a pie y en coche. Con la cámara a más de 5,5 m del suelo se dibuja todo.
 - Además, en el ordenador la sombra de lo que no se mueve se guarda y se reutiliza.
+- Para saber si falta algo: `node scripts/acabado/faltas.mjs [pc|movil] [calle]` compara fotos del mismo instante en bici, a pie, de noche, desde la cabina y desde el aire. Hay que pasarlo después de repetir una lista.
 - Para comparar: tecla O, `?acabado&recorte=no` o `node scripts/acabado/recorte.mjs [pc|movil] [sitio]`.
+
+## Fluidez en toda la ciudad
+
+Cada mejora se puede quitar desde la dirección para comparar, y `node scripts/acabado/ritmo.mjs [pc|movil] [mejora] [sitio]` mide el antes y el después alternando.
+
+| Quitar con | Qué hace |
+|---|---|
+| `quieto=no` | Lo que no se mueve no recalcula su sitio en cada cuadro (`src/quieto.js`). Una pieza en el origen que lleva medio segundo quieta se mira por turnos: si va a moverse, mejor dentro de un grupo colocado. |
+| `reparto=no` | El repaso del recorte y la búsqueda de sombras van a trozos entre varios cuadros. |
+| `antelar=no` | Los sombreadores se preparan antes de verse (`src/programs.js`). Se mide con `scripts/acabado/estrenos.mjs`. |

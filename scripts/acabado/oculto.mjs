@@ -23,7 +23,7 @@ console.log(casillas.length+' casillas de '+LADO+' m')
 const {p,avisos,cerrar}=await abrir({libre:true,ancho:1200,alto:750,extra:"import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nObject.assign(window,{T3,F3,terreno})\n"})
 await p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
- acabadoPiloto.recorte.poner(false);ensayo.s.time=708
+ acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
  const rt=new T.WebGLRenderTarget(L,L,{samples:4}),cam=new T.PerspectiveCamera(90.5,1,.1,11500)
  const caras=[[0,0,-1],[0,0,1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]]
  // Con su propio material, para que cuente lo que mueve o recorta su sombreado.
@@ -83,7 +83,9 @@ for(const [i,j] of casillas){
  }
  tapa.set(i+','+j,l)
 }
-const orden=new Map([...usadas].sort().map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
+// Juntas las que se tapan en los mismos sitios: así la lista se comprime mejor.
+const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
+const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
 const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return ` '${k}':'${escribe(b)}'`})
 writeFileSync(dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${[...orden.keys()].join(' ')}',casillas:{\n${filas.join(',\n')}\n}}\n`)
 const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
