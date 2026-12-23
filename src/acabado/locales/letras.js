@@ -21,7 +21,7 @@ function edt(a,w,h,b){
 export function abecedario(small){
  const fichas=new Map(),alto=24
  const lienzo=document.createElement('canvas'),c=lienzo.getContext('2d',{willReadFrequently:true})
- const H=832,px=new Uint8Array(ANCHO*H)
+ const H=2048,px=new Uint8Array(ANCHO*H)
  let x=0,y=0,fila=0
  const textura=new T.DataTexture(px,ANCHO,H,T.RedFormat)
  Object.assign(textura,{minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:8,unpackAlignment:1})

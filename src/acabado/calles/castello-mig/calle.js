@@ -8,7 +8,7 @@ export default {
  fachadas:{caras,marco:{x0:-1060,x1:-955,z0:128,z1:310},mirar:{nombre:'Avinguda de Castelló',z0:146,z1:286}},
  suelo:{kind:'castello',tramo:{x0:-1024,x1:-982,z0:152,z1:286},acera:5,bordillos:['#a39888'],limpiar:{pintura:[bocas.colon,bocas.desert,bocas.albeniz]}},
  mobiliario:{farolas:'castello',bancos:'castello',alcorques:true,tapas:true,bolardos:true,senales:true},
- locales:{direccion:/Castell[oó],? (19|2[135]|31|46|5\d)(?!\d)|Castell[oó], esquina con Il|^Desert, 2$|T[àa]rrega, 2[BC]$/},
+ locales:{escaparate:true,direccion:/Castell[oó],? (19|2[135]|31|46|5\d)(?!\d)|Castell[oó], esquina con Il|^Desert, 2$|T[àa]rrega, 2[BC]$/},
  terrazas:{locales:{x0:-1024,x1:-982,z0:152,z1:286}},
  vida:{palomas:[[-1008,172,4],[-1003,265,4]],calzadas:{x0:-1024,x1:-982,z0:152,z1:286},vencejos:-1004}
 }

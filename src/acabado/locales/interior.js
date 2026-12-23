@@ -1,4 +1,5 @@
 import {tono,mezcla,viveza,claridad} from './taller.js'
+import {propias} from './fichas.js'
 
 // Lo que se ve tras el cristal: una sala con fondo y los muebles de cada
 // oficio. Todo son cajas ligeras; el género de las baldas lo dibuja el material.
@@ -441,6 +442,7 @@ export function interior(t,sala){
    }
  }
  function maniquiEn(u,v,y){const a=t.lote(m),i=a.total;maniqui(u,v);for(let k=i;k<a.total;k++)a.p[k*4+1]+=Math.round(y*1000)}
+ for(const f of propias.generos)Object.assign(kits,f({t,m,l,r,W,D,B,y0,fino,lado,libre,de,caja,estante,lateral,mostrador,escaparate,cuadro}))
  kits[sala.kit??(oficio==='ferreteria'?'ferreteria':tipo)]()
  // El suelo va al final: se oscurece al pie de cada mueble y junto a las paredes.
  const lampara=t.lamparas,sx=fino?Math.round(W/.36):1,sz=fino?Math.round(D/.36):1
