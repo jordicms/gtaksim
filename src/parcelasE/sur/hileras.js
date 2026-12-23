@@ -28,7 +28,7 @@ pareja(4653,{tone:BLANCO,tejas:[15524],vol:{15525:cuarto('n','G2.4#blanco',{azot
 pareja(4656,{tone:BLANCO,tejas:[15544]})
 pareja(4654,{tone:'#c27763',v:'#eadfc4',trim:'#eadfc4',tejas:[15527],vol:{15529:{tone:'#f3f1ea'},15526:cuarto('s','G2.6#blanco',{azotea:'#d9d3c4'})}})
 pareja(4655,{tone:BLANCO,tejas:[15532],bajas:[],vol:{15530:cuarto('s','G2.6#blanco',{azotea:'#e6e4de'})}})
-marquesina(4653,F,[15520],{losa:'#e4e4df',poste:'blanco'})
+marquesina(4653,F,[15520],{losa:'#e4e4df',poste:BLANCO})
 
 // La Punta 53: tres hileras blancas con porche y terraza corrida a un lado.
 const corrida=(r,v)=>v.levels===1?r.length>6?{b:vanos('W',r,5.2,.35)}:{b:''}:r.from?{a:vanos('H',r,5.2,3.4)}:r.length>20?{b:'~V1.1 P.95#7a5138',a:'~V1.2 V.7x.8'}:{b:'V1.1',a:'V1.1 V1.1'}
