@@ -67,7 +67,7 @@ export const tirant=[
  {id:'tirant-seis-lamas',plot:6215,source:'4t',a:[-688.312,-141.864],b:[-689.425,-128.168],
    wall:[.917,.22,'#adaea9'],top:[.917,'lamasBlancas',milk,1.269],reserve:6.389,
    boxes:[[2.071,.241,.694,.454,iron,-.022,'rejilla']],
-   trees:[[2.862,2.957,3.016,'orchard',.656],[11.72,2.414,3.453,'orchard',.614],[13.041,2.293,2.954,'orchard',.64]]},
+   trees:[[2.862,2.957,3.016,'orchard',.656],[11.72,3.3,3.453,'orchard',.614],[13.041,2.293,2.954,'orchard',.64]]},
  {id:'tirant-seis-puertas',plot:6215,source:'4af',a:[-689.425,-128.168],b:[-689.8,-119.7],
    wall:rampWall,reserve:7.887,boxes:[[2.479,1.402,.204,.172,'#c3ab84'],[6.211,1.361,.201,.25,'#ddd7c8']],
    panels:[[7.393,.847,.888,.815,'galon',milk]],
