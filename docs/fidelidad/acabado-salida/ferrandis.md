@@ -1,0 +1,46 @@
+# Avinguda de Ferrandis Salvador y su paseo
+
+Hecho de Z 1600 a Z 2300, unos 700 m seguidos: del 124 a la galería del 152, con la playa que tienen delante. Son tres tramos, cada uno con su ficha, y solo se carga lo cercano.
+
+| Tramo | Carpeta | Acabado |
+|---|---|---|
+| Eurosol, 134 a 141 | `ferrandis-eurosol` | Completo, mirado de cerca |
+| Galería del 124 | `ferrandis-124` | Con las piezas comunes. Falta detalle propio |
+| Palmeral y galería del 152 | `ferrandis-152` | Con las piezas comunes. Falta detalle propio |
+
+Vistas: `node scripts/acabado/foto.mjs scripts/acabado/vistas-ferrandis.json 01`.
+
+| Antes | Después |
+|---|---|
+| ![Villalmar](ferrandis-villalmar-antes.jpg) | ![Villalmar](ferrandis-villalmar-despues.jpg) |
+| ![Patio del 140](ferrandis-patio-antes.jpg) | ![Patio del 140](ferrandis-patio-despues.jpg) |
+| ![Heladería Angelo](ferrandis-helados-antes.jpg) | ![Heladería Angelo](ferrandis-helados-despues.jpg) |
+| ![Terraza de Villalmar, de noche](ferrandis-mesas-antes.jpg) | ![Terraza de Villalmar, de noche](ferrandis-mesas-despues.jpg) |
+| ![Tablas y arena](ferrandis-arena-antes.jpg) | ![Tablas y arena](ferrandis-arena-despues.jpg) |
+| ![Galería del 124](ferrandis-galeria-124-antes.jpg) | ![Galería del 124](ferrandis-galeria-124-despues.jpg) |
+| ![El Palmeral](ferrandis-palmeral-antes.jpg) | ![El Palmeral](ferrandis-palmeral-despues.jpg) |
+| ![Belumar, al atardecer](ferrandis-belumar-tarde-antes.jpg) | ![Belumar, al atardecer](ferrandis-belumar-tarde-despues.jpg) |
+
+## Hecho
+
+- **Suelo:** aceras de loseta gris y granate, bordillos, carril bici gastado, pasos con botones y patios hundidos solados.
+- **Paseo y playa:** arena suelta que se amontona en los muros y se mete en las tablas. Palmeras nuevas donde estaban las del juego.
+- **Fachadas:** 634 caras en volumen, también las que solo se ven desde la arena.
+- **Locales:** interiores y rótulos. Villalmar, Belumar, Boca Pez y el Pingüin's tienen toldos, muretes y vallas propios.
+- **Noche:** farolas nuevas y bombillas en las terrazas de Villalmar y Belumar.
+
+## Estimado
+
+- Ancho y sitio de ventanas y terrazas en las casas sin registro medido, y sus colores exactos.
+- Medidas de toldos, muretes, vallas y rótulos.
+- Dibujo de la acera, desgaste, especie de las palmeras y bombillas de las terrazas.
+- La valla de obra del 135 es la que había en noviembre de 2024.
+
+## Pendiente
+
+- **Resto de la avenida:** al norte de Z 1600 y al sur de Z 2300. En esos dos cortes se nota el cambio de color del carril bici.
+- **124 y 152:** escaleras, barandillas y toldos siguen siendo los del juego. También los muros de piedra de las villas.
+- **Paradas de bus, pinos y grúa:** siguen siendo los de siempre.
+- **Escalera del patio del 140:** en el móvil parpadean los peldaños. Ya pasaba antes.
+- **Una villa de playa (X −177, Z 1819):** se queda con su aspecto anterior, porque su porche se pisaba con el nuevo.
+- **Rendimiento:** medir con el ordenador libre. Con otros agentes trabajando, el cuadro tarda entre un 10 y un 28 % más que sin acabado, y dibuja menos triángulos.

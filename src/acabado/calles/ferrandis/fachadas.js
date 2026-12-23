@@ -30,6 +30,7 @@ const punta=torre({tone:'#e3c79f',franja:'#8a6a4c',rail:'#3c3a37',muro:.52,venta
 const ambassador=torre({tone:'#ead9be',franja:'#8fb3a9',rail:'#8fa39c',muro:.78,fondo:.62,guard:.8,ventana:'vidrio',chica:['carbon','media','carbon']})
 const onAir=torre({tone:'#e8cf8c',franja:'#f1ead8',rail:'#f3eee0',muro:.12,ventana:'galeria',chica:['vidrio','media','cerrada']})
 const claro=torre({tone:'#eadfca',franja:'#f4eee0',rail:'#6d7472',muro:.2,ventana:'media'})
+const ladrilloRojo=torre({tone:'#b4644a',franja:'#efe6d6',rail:'#dfe3e0',muro:.24,ventana:'carbon',chica:['carbon','media','carbon']})
 const ladrillo=torre({tone:'#c98f6c',franja:'#f0e6d3',rail:'#f0ebdf',muro:.3,ventana:'media'})
 
 // Villas y casas de una o dos plantas: enlucido claro, reja y persiana.
@@ -58,6 +59,9 @@ const zonas=[
  [[-172,-156,2012,2068],0,playa('#f4f1e8',['#6fa6c8',.66],3.1)],
  [[-203,-186,1825,1862],0,playa('#f3efe6',['#4b4a4a',.5],3.4,'carbon')],
  [[-229,-211,1926,1944],0,playa('#f3efe5',undefined,3,'carbon')],
+ // Muros ciegos de la galería del 124.
+ [[-227,-211,1624,1644],0,()=>({tone:'#efe9da',trim:'#f7f2e6',source:'estimado',plain:true,ground:[],upper:[],eave:.08})],
+ [[-186,-168,2150,2170],4,ladrilloRojo],[[-186,-168,2172,2192],4,claro],[[-160,-124,2284,2324],4,claro],
  // Al norte y al sur se ven de lejos: bloques de vacaciones claros y de ladrillo.
  [[-246,-216,1623,1640],4,claro],[[-242,-222,1660,1722],4,ladrillo],[[-246,-222,1735,1752],4,claro],[[-225,-205,1565,1606],4,claro]
 ]

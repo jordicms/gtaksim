@@ -117,14 +117,14 @@ export function avenida({z0,z1,arena:playa,especie,propio}){
      q.getMatrixAt(i,m);m.decompose(p,g,e);if(p.z<z0-30||p.z>z1+30||e.y<2)continue
      const pie=new T.Vector3(0,-.5,0).applyMatrix4(m),[t,d]=tz(pie.x,pie.z);if(!en(t)||d<-60||d>70)continue
      const k=pie.x.toFixed(1)+pie.z.toFixed(1);if(vistas.has(k))continue;vistas.add(k)
-     palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],especie:especie?.(t,d,e.y,r)??(e.y>8.6?'washingtonia':d>25?'datilera':'canaria')})
+     palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],especie:especie?.(t,d,e.y,r)??(e.y>8.6||d>25?'datilera':'canaria')})
    }
    yield
    // Las de la playa son de otra hechura: tronco liso de 20 cm.
    for(const q of lisas)for(let i=0,a=q.instanceMatrix.array;i<q.count;i++){
      const z=a[i*16+14],x=a[i*16+12];if(z<z0-20||z>z1+20||x<plan.at(z,0)[0]||x>plan.at(z,130)[0])continue
      q.getMatrixAt(i,m);m.decompose(p,g,e);if(Math.abs(e.x-.2)>.002||Math.abs(e.z-.2)>.002||e.y<3.8)continue
-     const pie=new T.Vector3(0,-.5,0).applyMatrix4(m),[t]=tz(pie.x,pie.z);if(en(t))palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],lisa:true,especie:r()<.6?'datilera':'washingtonia'})
+     const pie=new T.Vector3(0,-.5,0).applyMatrix4(m),[t]=tz(pie.x,pie.z);if(en(t))palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],lisa:true,especie:'datilera'})
    }
    // Matas de bola del juego: ramas de verdad en el mismo sitio y talla.
    const seto=q=>q.geometry.name==='Seto.Copa',maceta=new Set()

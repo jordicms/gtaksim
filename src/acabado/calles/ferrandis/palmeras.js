@@ -2,17 +2,17 @@ import * as T from 'three'
 import {random} from '../../../geo.js'
 import {texture} from '../../../art.js'
 
-// Palmera canaria, datilera y washingtonia. Ocupan el sitio y la altura de las
+// Palmera canaria y datilera. Ocupan el sitio y la altura de las
 // del juego: aquí solo cambia cómo están hechas. Sin fotos ni modelos.
 const {cos,sin,PI,min,max,sqrt,hypot,round}=Math
 const V=(x,y,z)=>new T.Vector3(x,y,z)
 
-// Lámina de hojas: arriba, una palma de pluma; abajo, un abanico.
+// Lámina con una palma de pluma.
 function mapaPalma(){
  const r=random(7741)
  const t=texture((c,w,h)=>{
    c.clearRect(0,0,w,h);c.lineCap='round'
-   const M=h/2,y0=M/2
+   const M=h,y0=M/2
    // Pluma: folíolos finos a los dos lados del nervio, más cortos en las puntas.
    for(let i=0;i<150;i++){
      const f=i/150,x=w*(.03+.95*f),l=M*.47*min(1,.34+f*3.4)*sqrt(max(0,1-f**3.4))*(.9+r()*.13)
@@ -25,16 +25,7 @@ function mapaPalma(){
    }
    c.strokeStyle='#8d9160';c.lineWidth=5;c.beginPath();c.moveTo(0,y0);c.lineTo(w*.6,y0);c.stroke()
    c.lineWidth=2.4;c.beginPath();c.moveTo(w*.55,y0);c.lineTo(w*.97,y0);c.stroke()
-   // Abanico: segmentos plegados que salen del final del pecíolo.
-   const cx=w*.2,cy=M+M/2
-   c.strokeStyle='#83874f';c.lineWidth=6;c.beginPath();c.moveTo(0,cy);c.lineTo(cx,cy);c.stroke()
-   for(let i=0;i<46;i++){
-     const a=(i/45-.5)*3.5+(r()-.5)*.03,l=(a>-1.1&&a<1.1?w*.76:w*.5)*(.86+r()*.13)*(.72+.28*cos(a*.8)),e=min(l,abs(M*.485/(sin(a)||1e-6)))
-     const u=cx+cos(a)*e,v=cy+sin(a)*e,n=5.5
-     c.fillStyle=`hsl(${76+r()*16} ${26+r()*14}% ${25+r()*16}%)`
-     c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+(u-cx)*.62-sin(a)*n,cy+(v-cy)*.62+cos(a)*n);c.lineTo(u,v);c.lineTo(cx+(u-cx)*.62+sin(a)*n,cy+(v-cy)*.62-cos(a)*n);c.fill()
-   }
- },1024,512)
+ },1024,256)
  t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.name='Palma · Ferrandis'
  return t
 }
@@ -70,8 +61,7 @@ class Malla{
 // mide 1 de alto, para estirarlo a la altura de cada una.
 const clases={
  canaria:{palmas:[74,40,20],largo:3.35,ancho:.66,cae:1.25,alza:1.42,baja:-.78,radio:.34,seca:9},
- datilera:{palmas:[46,28,15],largo:2.9,ancho:.58,cae:1.0,alza:1.35,baja:-.6,radio:.2,seca:6},
- washingtonia:{palmas:[62,36,20],largo:1.9,ancho:1.75,cae:.8,alza:1.4,baja:-.85,radio:.17,seca:16,abanico:true}
+ datilera:{palmas:[46,28,15],largo:2.9,ancho:.58,cae:1.0,alza:1.35,baja:-.6,radio:.2,seca:6}
 }
 export const especies=Object.keys(clases)
 function copa(e,nivel,semilla){
@@ -79,19 +69,18 @@ function copa(e,nivel,semilla){
  const palma=(az,el,largo,cae,tono,seca)=>{
    const d=V(cos(az),0,sin(az)),lado=V(-sin(az),0,cos(az)),filas=[]
    let p=V(cos(az)*q.radio*.5,.05+el*.16,sin(az)*q.radio*.5),a=el
-   const torsion=(r()-.5)*(q.abanico?2.6:.5)
+   const torsion=(r()-.5)*.5
    for(let i=0;i<=pasos;i++){
      const f=i/pasos,t=d.clone().multiplyScalar(cos(a)).add(V(0,sin(a),0)),sube=d.clone().multiplyScalar(-sin(a)).add(V(0,cos(a),0))
-     const w=q.ancho*ensancha*(q.abanico?.5:.5),g=torsion*f,L=lado.clone().multiplyScalar(cos(g)).addScaledVector(sube,sin(g))
+     const w=q.ancho*ensancha*.5,g=torsion*f,L=lado.clone().multiplyScalar(cos(g)).addScaledVector(sube,sin(g))
      filas.push({p:p.clone(),L,sube,w,f})
-     p=p.clone().addScaledVector(t,largo/pasos);a-=cae*(q.abanico?(f>.3?1.5:.3):.45+1.15*f)/pasos
+     p=p.clone().addScaledVector(t,largo/pasos);a-=cae*(.45+1.15*f)/pasos
    }
-   const [v0,v1]=q.abanico?[0,.5]:[.5,1]
    // Quilla: los dos lados de la pluma caen en V desde el nervio.
    for(let i=1;i<=pasos;i++)for(const s of nivel===2?[0]:[-1,1]){
-     const A=filas[i-1],B=filas[i],quilla=q.abanico?.3:.42
+     const A=filas[i-1],B=filas[i],quilla=.42
      const e=(F,k)=>F.p.clone().addScaledVector(F.L,k*F.w).addScaledVector(F.sube,-Math.abs(k)*F.w*quilla)
-     const [k0,k1]=s?[0,s]:[-1,1],u=k=>v0+(v1-v0)*(.5+.5*k)
+     const [k0,k1]=s?[0,s]:[-1,1],u=k=>.5+.5*k
      const n=F=>F.p.clone().sub(centro).normalize().multiplyScalar(.75).add(F.sube).normalize()
      const tn=F=>tono.map(c=>c*(.55+.45*min(1,F.f*2.2+.12)))
      for(const [F,k] of [[A,k0],[A,k1],[B,k1],[A,k0],[B,k1],[B,k0]])hojas.punto(e(F,k),n(F),F.f*.985+.004,u(k),tn(F))
@@ -99,7 +88,7 @@ function copa(e,nivel,semilla){
  }
  for(let i=0;i<N;i++){
    const f=(i+.5)/N,el=q.alza-(q.alza-q.baja)*f**.8,t=.78+r()*.3-(f>.8?.12:0),viejo=f>.86?.16:0
-   palma(i*2.39996+r()*.3,el+(r()-.5)*(q.abanico?.5:.14),q.largo*(q.abanico?.5+.6*r():1)*(.8+.24*sin(PI*min(1,f+.22)))*(.92+r()*.16),q.cae*(.75+r()*.4),[t*(1+viejo*1.6),t,t*(1-viejo)])
+   palma(i*2.39996+r()*.3,el+(r()-.5)*.14,q.largo*(.8+.24*sin(PI*min(1,f+.22)))*(.92+r()*.16),q.cae*(.75+r()*.4),[t*(1+viejo*1.6),t,t*(1-viejo)])
  }
  // Faldón de palmas secas pegado al tronco.
  const S=round(q.seca*[1,.7,.45][nivel])
@@ -109,9 +98,8 @@ function copa(e,nivel,semilla){
 function tronco(e,nivel){
  const lados=[14,9,6][nivel],pasos=[12,5,2][nivel],m=new Malla(),R=clases[e].radio
  // Radio a lo largo: pie ensanchado, caña y, en la canaria, la piña de arriba.
- const radio=f=>e==='canaria'?R*(1+.42*(1-f)**9+.3*T.MathUtils.smoothstep(f,.86,.97)-.34*T.MathUtils.smoothstep(f,.975,1)):e==='washingtonia'?R*(1.05+1.0*(1-f)**11-.16*f):R*(1+.5*(1-f)**12+.24*T.MathUtils.smoothstep(f,.93,1))
- const u0=e==='washingtonia'?.5:0,vueltas=1
- const P=(i,j)=>{const f=i/pasos,a=j/lados*2*PI,n=V(cos(a),0,sin(a)),ro=radio(f)*(1+.02*sin(5*a+f*9));return [V(n.x*ro,f,n.z*ro),n,u0+.5*(j/lados)*vueltas*.998+.001,f,.62+.38*min(1,f*14)]}
+ const radio=f=>e==='canaria'?R*(1+.42*(1-f)**9+.3*T.MathUtils.smoothstep(f,.86,.97)-.34*T.MathUtils.smoothstep(f,.975,1)):R*(1+.5*(1-f)**12+.24*T.MathUtils.smoothstep(f,.93,1))
+ const P=(i,j)=>{const f=i/pasos,a=j/lados*2*PI,n=V(cos(a),0,sin(a)),ro=radio(f)*(1+.02*sin(5*a+f*9));return [V(n.x*ro,f,n.z*ro),n,.5*(j/lados)*.998+.001,f,.62+.38*min(1,f*14)]}
  for(let i=1;i<=pasos;i++)for(let j=0;j<lados;j++)for(const [a,b] of [[i-1,j],[i,j],[i,j+1],[i-1,j],[i,j+1],[i-1,j+1]])m.punto(...P(a,b))
  return m.geometria('Tronco '+e+' '+nivel)
 }
