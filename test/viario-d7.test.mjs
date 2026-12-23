@@ -35,3 +35,15 @@ test('D7 · Frares respeta la batería del kart y los caminos van sin acera',()=
 })
 
 test('D7 · Frares y el Tossalet se cruzan por turno en el codo',()=>comun.fluye(c,[-1393.78,778.78],[-1363,845]))
+// Dos coches girados no caben en una vía de 4,4 m con dos sentidos.
+test('D7 y D8 · en las vías estrechas las curvas cerradas se pasan por turno',()=>{
+ for(const l of ['d7','d8'])for(const e of game.net.edges)for(const n of [e.from,e.to]){
+   const r=c.viario[l].runs.get(e.r.id)
+   if(!r?.lane||e.r.one||e.narrow||e.r.local||e.r.w>5||n.p[1]>1620)continue
+   // Con tres vías o más es un cruce, que ya se pasa por turno.
+   if(new Set([...n.links,...n.incoming].map(k=>k.next)).size!==2||n.links.length!==2)continue
+   const [a,b]=n.links.map(k=>Math.atan2(k.next.p[0]-n.p[0],n.p[1]-k.next.p[1]))
+   const giro=Math.PI-Math.acos(Math.cos(a-b))
+   assert.ok(giro<.3||n.conflict?.track,e.r.id+' en '+n.p)
+ }
+})

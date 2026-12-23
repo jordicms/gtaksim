@@ -9,9 +9,9 @@ export function configura(plan){
  // En la Pastora no caben dos coches de frente. Del Tossalet a Seixa sí, salvo
  // en la esquina, que se pasa por turno.
  plan.singleLane=[[caserio]]
- plan.elbows=[[[-1438.4,1100.7]],[[-1373.4,1107]]]
- // Los dos nudos del codo son un solo cruce: nadie espera entre ellos.
- plan.junctions=[[[-1456.2,1222.8],[-1451.1,1215.5]]]
+ // El encuentro con Seixa son dos nudos seguidos y cuenta como un solo codo:
+ // quien sale necesita sitio para enderezarse y se le espera más atrás.
+ plan.elbows=[[[-1438.4,1100.7]],[[-1373.4,1107]],[[-1456.2,1222.8],[-1451.1,1215.5]]]
  for(const id of [parque,parqueOeste])carril(id,1.3)
  for(const id of [tossalet,borde,bordeSur,ramalBorde])r(id).ground='#c9b99d'
 }

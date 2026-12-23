@@ -31,3 +31,4 @@ test('D8 · los caminos van sin acera y el parque tiene explanada',()=>{
  assert.ok(edge(r,s,-1)+edge(r,s,1)>8.5)
  assert.ok(!lote.slots.length)
 })
+test('D8 · en el encuentro del Tossalet con Seixa nadie se queda de frente',()=>comun.fluye(c,[-1440.48,1339.37],[-1463,1224]))

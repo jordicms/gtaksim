@@ -90,8 +90,8 @@ Dos atascos no se deshacían solos y ya no se forman. Medidos con las mismas sei
 
 | Sitio | Causa | Espera máxima antes | Ahora |
 |---|---|---:|---:|
-| Pista de poniente, (−1120, 928) | Dos coches de frente en un codo estrecho junto a la salida de Repsol, y quien sale de Repsol metía el morro en la N-340. | 176 s | 13 s |
-| Glorieta de Jaume I, (−414, 988) | El mapa une la entrada y la salida en un punto y los coches se cruzaban de morro. Ahora cada uno va por su lado de la isleta. | 130 s | 5 s |
+| Pista de poniente, (−1120, 928) | Dos coches de frente en un codo estrecho junto a la salida de Repsol, y quien sale de Repsol metía el morro en la N-340. | 176 s | 15 s |
+| Glorieta de Jaume I, (−414, 988) | El mapa une la entrada y la salida en un punto y los coches se cruzaban de morro. Ahora cada uno va por su lado de la isleta. | 130 s | 6 s |
 
 ## Qué se ha dejado fuera
 
