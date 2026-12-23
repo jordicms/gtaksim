@@ -61,3 +61,12 @@ export function villa(cp,fuente,{w='V1.2',puerta='n',alta,porche,cocheras=[],por
 }
 // Hilera: casas iguales de una misma promoción, con un diseño compartido.
 export const hilera=(lista,fuente,comun,cambios={})=>{for(const cp of lista)villa(cp,fuente,{...comun,...cambios[cp]})}
+
+// Lienzos cortos y torres de la playa, comunes a los grupos del mar.
+export const corto=r=>r.length>1.8?{b:'',a:'V1x1.1'}:{b:'',a:''}
+export const mar=r=>'es'.includes(rumbo(r.mira))
+// Cara de torre: terrazas hacia el mar y el sur, ventanas hacia tierra.
+export const torre=(terrazas,ventanas='V1.2 V.7x.9',{b='~N2.6',hondo=1.4,extra,desde=6.5}={})=>r=>r.length>desde
+ ?mar(r)?{b,a:entre(r,terrazas,ventanas,4.4),hondo,extra}:{b:'~R1.1',a:entre(r,'V1.2',ventanas,4.4),extra}
+ :r.length>3.4?{b:'R1.1',a:mar(r)?terrazas:'V1.2 v.6',hondo}:corto(r)
+export const por=(cp,f)=>lotes.get(cp).filter(f).map(v=>v.bu)

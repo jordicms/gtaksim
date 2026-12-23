@@ -1,13 +1,6 @@
-import {bloque,villa,vanos,entre,lados,ciego,rumbo,lotes,F} from './taller.js'
+import {bloque,villa,vanos,entre,lados,corto,mar,torre,por,F} from './taller.js'
 // Grupo 1 · franja del mar, de la avenida de Mohíno a Rafael Balaguer.
 const BLANCO='#f5f3ec',CREMA='#ecdfc0',HUESO='#efe8d6',PARDO='#6b4430',MARRON='#8a5f48',ROJO='#a8463c'
-const corto=r=>r.length>1.8?{b:'',a:'V1x1.1'}:{b:'',a:''}
-const mar=r=>'es'.includes(rumbo(r.mira))
-// Cara de torre: terrazas hacia el mar y el sur, ventanas hacia tierra.
-const torre=(terrazas,ventanas='V1.2 V.7x.9',{b='~N2.6',hondo=1.4,extra,desde=6.5}={})=>r=>r.length>desde
- ?mar(r)?{b,a:entre(r,terrazas,ventanas,4.4),hondo,extra}:{b:'~R1.1',a:entre(r,'V1.2',ventanas,4.4),extra}
- :r.length>3.4?{b:'R1.1',a:mar(r)?terrazas:'V1.2 v.6',hondo}:corto(r)
-const por=(cp,f)=>lotes.get(cp).filter(f).map(v=>v.bu)
 
 // ── Mohíno y el Serradal (casillas 1,18 y 2,18)
 // Adosados blancos de aire ibicenco: cubos escalonados y viseras de teja.
@@ -24,7 +17,7 @@ bloque(3954,F,{tone:'#f0e3b6',trim:MARRON,franja:MARRON,azotea:'#b08a72',hierro:
 bloque(3955,F,{tone:'#e6e2d6',trim:'#d3cebf',azotea:'#cfcdc6',hierro:'#c9b277',tapia:BLANCO,
  cara:torre('K2.8','V1.2 V.7x.9',{desde:5.5}),terraza:{letra:'K',mirador:'#c9b277',slab:'#d3cebf'}})
 // Villa con porche de arcos y balaustre.
-villa(4036,F,{tone:BLANCO,teja:'hip',barro:'#c4835e',baranda:'balaustre',puerta:'e',w:'V1.2',alta:'B1.6 V1',cocheras:[11988],vol:{11990:{baranda:'balaustre',lados:lados(r=>r.length>2.5?{b:'~A2',a:vanos('T',r,3.4,.3),hondo:1.6}:{b:'',a:''})}}})
+villa(4036,F,{tone:BLANCO,teja:'hip',barro:'#cfa78c',baranda:'balaustre',puerta:'e',w:'V1.2',alta:'B1.6 V1',cocheras:[11988],vol:{11990:{baranda:'balaustre',lados:lados(r=>r.length>2.5?{b:'~A2',a:vanos('T',r,3.4,.3),hondo:1.6}:{b:'',a:''})}}})
 // La Choza en los bajos; terrazas curvas y persianas verdes.
 bloque(4037,F,{tone:'#f6f5f0',trim:'#f6f5f0',azotea:'#a8614d',v:'#4f7a5c',hoja:'persiana',baranda:'balaustre',hierro:'blanco',tapia:BLANCO,
  cara:torre('T3','V1.2 V.7x.9',{desde:5.5}),terraza:{baranda:'balaustre',slab:'#f6f5f0'},locales:[12000,12004,11996],anejo:{tone:'#f6f5f0',hueco:'~N2.6'}})
@@ -39,7 +32,7 @@ bloque(4039,F,{tone:'#ece0c4',trim:'#d9c9a4',azotea:'#ad7f6c',hierro:'#3b3a38',d
 // ── El Bassot y Pintor Tasio (casillas 1,19 y 2,19)
 // Cuatro hileras crema con teja, persianas oscuras y puertas negras.
 const casas=por(3604,v=>v.levels>=3&&v.area>30)
-villa(3604,F,{tone:'#efe2c2',trim:BLANCO,teja:'ridge',tejas:casas,caida:.3,barro:'#a98876',v:'#4a4038',hoja:'persiana',hierro:'#3b3a38',
+villa(3604,F,{tone:'#efe2c2',trim:BLANCO,teja:'ridge',tejas:casas,caida:.3,barro:'#c4b0a4',v:'#4a4038',hoja:'persiana',hierro:'#3b3a38',
  lados:lados(r=>r.length>4?{b:'P1#2f2e2c R1.3',a:'B1.6 V1'}:r.length>2.6?{b:'R1',a:'V1'}:{b:'',a:''})})
 // Apartamentos Viena.
 bloque(3951,F,{tone:'#eee0c2',trim:'#b98672',franja:'#b98672',azotea:'#c39a7d',baranda:'balaustre',hierro:'blanco',dentro:'#eee0c2',tapia:CREMA,remate:['ático',.6,6,'#c4835e'],

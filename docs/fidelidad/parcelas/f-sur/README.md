@@ -7,6 +7,7 @@
 | Grupo | Casillas | Estado |
 |---|---|---|
 | 1. De Mohíno a Rafael Balaguer | 1,18 · 2,18 · 1,19 · 2,19 · 2,20 · 3,20 · 3,21 · 4,21 | [Hecho](g1.md) |
+| 2. De Rafael Balaguer a la Ratlla | 2,22 · 3,22 · 4,22 · 2,23 · 3,23 · 4,23 | [Hecho](g2.md) |
 
 ## Cómo se ha hecho
 
@@ -19,3 +20,4 @@
 
 - Todo el frente del paseo de Ferrandis Salvador: vallas, puertas, aceras y pasos de `heliopolis.js`, `bassot.js` y `ratlla.js`. Ninguna finca repite ahí su cierre.
 - Los bajos comerciales con su rótulo.
+- Las catorce casas de José Serrano que ya tenían su diseño.

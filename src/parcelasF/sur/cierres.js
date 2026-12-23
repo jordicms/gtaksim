@@ -5,6 +5,12 @@ import {lindes,cortesLindes,calles} from './lindes.js'
 // F sur · Heliòpolis sur y la Ratlla. vallas.js dice cómo es cada cierre y
 // lindes.js, por dónde pasa y dónde abre. Al paseo de Ferrandis Salvador ya le
 // ponen su valla heliopolis.js, bassot.js y ratlla.js: ese frente no se repite.
-const delPaseo=(cp,j)=>calles.get(cp)?.[j]?.includes('Ferrandis')
-export const limitesFSur=[...lindes].flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>delPaseo(cp,j)?[]:[fila(cp,vallas.get(cp),line,j,gates.filter(g=>g[0]===j),yards[j],'f-sur')]))
+// Los pasos de servicio que salen de él se llaman en el mapa como el pueblo.
+const delPaseo=(cp,j)=>/Ferrandis|^Benicàssim$/.test(calles.get(cp)?.[j]??'')
+// Óscar Esplá, Fortea e Iturbi acaban en fondo de saco dentro del linde de 3593:
+// por el oeste el cierre va junto a las casas, no por el linde.
+const fondo=(cp,[a,b])=>cp===3593&&(a[0]+b[0])/2<426
+export const limitesFSur=[...lindes].flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>delPaseo(cp,j)||fondo(cp,line)?[]:[fila(cp,vallas.get(cp),line,j,gates.filter(g=>g[0]===j),yards[j],'f-sur')]))
+const interiores=[[3593,[[417.2,3951],[420.6,3982]]],[3593,[[423.6,4000.5],[427,4030.5]]]]
+for(const [i,[cp,l]]of interiores.entries())limitesFSur.push(fila(cp,vallas.get(cp),l,90+i,[],undefined,'f-sur'))
 export const cortesFSur=cortesLindes

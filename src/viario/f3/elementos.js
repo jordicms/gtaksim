@@ -9,7 +9,10 @@ export function elementos({run,row,sign}){
  farolas(v.bassot,1,478,345,33,.5);farolas(v.tasio,-1,552,462,30,.5);farolas(v.balaguer,1,664,548,29,.5)
  farolas(v.hierro,1,300,185,38,.5);farolas(v.serradal,1,3438,3345,31,.5);farolas(v.mohinoB,1,240,196,22,.5)
  farolas(v.apostol,-1,3300,3480,30);farolas(v.apostol,-1,3520,3640,30);farolas(v.apostol,-1,3664,3782,30);farolas(v.apostol,-1,3812,3954,28)
+ farolas(v.flemingS,1,4310,3975,48,.5);farolas(v.apostol,-1,3975,4040,28);farolas(v.curva,-1,815,705,28);farolas(v.senillar,1,855,712,29,.5)
+ for(const id of [v.serrano,v.fortea,v.espla,v.iturbi])farolas(id,-1,440,id===v.espla?565:600,32)
+ farolas(v.asensio,1,595,695,33);farolas(v.rodrigo,-1,598,700,34)
  const poste=(r,n)=>{const q=r.chain(n),b=edge(r,q,1),f=outer(r,q,1);return f-b<1.3?f+Math.max(-.05,.85-f+b):b+.24}
  // En las bocas del paseo la señal va del lado de tierra.
- for(const [id,n]of v.pasos){const r=run(id);if(!r)continue;const boca=id===v.bassot&&n>490||id===v.tasio&&n>560,c=n+(boca||r.at(1)[r.axis]>r.at(0)[r.axis]?-3:3);sign(r,c,poste(r,c),'cross')}
+ for(const [id,n]of v.pasos){const r=run(id);if(!r)continue;const boca=id===v.bassot&&n>490||id===v.tasio&&n>560||id===v.curva,c=n+(boca||r.at(1)[r.axis]>r.at(0)[r.axis]?-3:3);sign(r,c,poste(r,c),'cross')}
 }

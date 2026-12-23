@@ -6,9 +6,11 @@ F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: y
 
 | Tramo | Qué hay ahora |
 |---|---|
-| Doctor Fleming, de Mohíno a Z 3960 | Dos sentidos, línea central, coches a los dos lados, pasos en el Bassot, el Tasio y Balaguer |
+| Doctor Fleming, de Mohíno a la Ratlla | Dos sentidos, línea central, coches a los dos lados, pasos en el Bassot, el Tasio y Balaguer |
 | Apòstol Santiago | Un sentido, una fila de coches, ensanche con coches en batería junto a Mohíno |
 | El Bassot, Pintor Tasio, Rafael Balaguer | Dos sentidos, coches a los dos lados, pasos en las bocas |
+| La Curva, el Senillar | Un sentido, coches a uno o dos lados, paso en la boca del paseo |
+| Esplá, Fortea, Iturbi, Serrano, Chapí, Asensio, Rodrigo | Dos sentidos sin acera, de tapia a tapia |
 | Isla del Hierro, el Serradal | Calzada estrecha y acera solo donde la hay |
 
 **Bordillo.** Sale de la distancia medida entre fincas menos la acera, cada 3 m. `node scripts/viario-f3/linderos.mjs` rehace esa medida en `src/viario/f3/linderos.js`.
