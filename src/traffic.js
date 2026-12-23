@@ -24,6 +24,17 @@ export function markJunctions(nodes){
    }
  }
 }
+// Metros que le faltan a un coche de la vía r para llegar a ese nudo.
+function reach(v,node,r){
+ if(v.e?.r.id!==r||!v.to)return Infinity
+ let from=v.from,at=v.to,d=dist(v.p,at.p)
+ while(at!==node&&d<21){
+   const link=at.links.find(l=>l.e.r.id===r&&l.next!==from)
+   if(!link)return Infinity
+   from=at;at=link.next;d+=link.e.l
+ }
+ return at===node?d:Infinity
+}
 function nextIntersection(v){
  let from=v.from,node=v.to,d=dist(v.p,node.p)
  for(let i=0;i<8&&d<21;i++){
@@ -92,9 +103,10 @@ export function priorities(group,now,state){
        if(cars.some(u=>u.claim.node===c.node&&u.claim.approach===c.approach&&u.claim.distance<c.distance))continue
        // En una fusión señalizada se concede primero el carril que
        // continúa, siempre que el otro coche ya pueda entrar al nudo.
+       // Cuenta aunque aún rebase el nudo anterior y no haya pedido este.
        const preferente=v.e.r.via?.yieldTo
-       if(preferente&&cars.some(u=>u.e.r.id===preferente&&!u.claim.player&&
-         u.claim.distance<=12.5&&!(u.claim.defer>now)))continue
+       if(preferente&&group.some(u=>!u.claim?.player&&!(u.claim?.defer>now)&&
+         !(u.waiting||u.damage>=1)&&reach(u,c.node,preferente)<=12.5))continue
        const priority=(v.e.r.w>=6.2?.48:0)+(v.e.r.kind==='primary'?.58:0)
        const cost=c.distance/Math.max(3.1,v.v)-priority-Math.min(6,(now-c.since)*.61)
        if(cost<score){score=cost;first=v}

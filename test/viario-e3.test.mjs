@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as comun from './comun-viario.mjs'
+import {jump} from '../src/trips.js'
+import {dist} from '../src/geo.js'
 import {perfiles,deE2,enE3,senda,jaumeNorte,jaumeSur,gimeno,gimenoHotel,gimenoMar,severo,almenara,losa,santRoc,ramales,glorietas} from '../src/viario/e3/secciones.js'
 
 const c=comun.ciudad('e3',enE3),{viario,run,lote,height,sim}=c
@@ -39,4 +41,15 @@ test('E3 · cada fila de coches está en su lado',()=>{
    assert.ok(l.length&&l.every(t=>t.k===k),id)
  }
  assert.ok(!lote.slots.some(t=>t.id===santRoc))
+})
+// Con la semilla 3, un coche entraba delante del que ya venía por el anillo
+// a los 29 s y la glorieta no volvía a moverse.
+test('E3 · la glorieta no se bloquea',()=>{
+ const {game}=c,{c:centro}=glorietas[0]
+ game.resetTrafficClock(3)
+ jump(game,{point:[-1000,300],walk:[-424,1703],look:1,time:943})
+ for(let i=0;i<1000;i++){
+   game.tick(.05,{})
+   for(const v of game.traffic)assert.ok(!(v.e&&v.held>15&&dist(v.p,centro)<45),`${v.e?.r.id} parado en ${v.p}`)
+ }
 })

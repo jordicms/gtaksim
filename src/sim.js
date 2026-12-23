@@ -925,7 +925,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  }
  // Used only immediately before starting the traffic comparison.
  // travel() resets the population and schedules the crossings at s.t.
- s.resetTrafficClock=()=>{s.t=0;rng=random(115)}
+ s.resetTrafficClock=(semilla=115)=>{s.t=0;rng=random(semilla)}
  Object.assign(s,{rides:streetCars.choices,recoverReason,recoverCar,own,ring:bici.ring,riding,choose,toVenue,nearStart,coastalStop,player,safe,walkable,garageReason,equip,impactTrial,start,visit,travel,free,toggle,rescue,tick,edge})
  s.crossers=[...(street?.marks||[]),...(street?.coastMarks||[]),...(inland?.terrers?.marks||[]),...(inland?.corte?.marks||[]),...lotMarks(inland?.viario)].map((mark,i)=>{
    const index=mark.coast?i-(street?.marks.length||0):i

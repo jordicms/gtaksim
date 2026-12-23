@@ -41,6 +41,19 @@ test('Dos nodos de la Comba comparten el turno hasta que sale la trasera',()=>{
  priorities(group,3)
  assert.ok(side.claim.granted)
 })
+test('Quien entra a la glorieta de Gimeno Tomás cede al que ya viene por el anillo, aunque aún rebase la salida anterior',()=>{
+ const s=simulation(data),find=(x,z)=>s.net.main.find(n=>n.p[0]===x&&n.p[1]===z)
+ const salida=find(-453.4,1705.4),medio=find(-452,1701.6),entrada=find(-452.2,1697.6)
+ const coche=(from,to,p)=>({seed:.1,v:5,a:0,p,from,to,e:from.links.find(l=>l.next===to).e})
+ const anillo={...coche(salida,medio,[-452.6,1703.2]),claim:{node:salida,granted:true,passed:true,grantedAt:0}}
+ const entra=coche(find(-443.4,1700.9),entrada,[-444.5,1700.5])
+ priorities([entra,anillo],1)
+ assert.ok(!entra.claim.granted&&entra.stopAt<.3)
+ // Rebasada la entrada, ya no estorba.
+ Object.assign(anillo,coche(entrada,find(-454.1,1694),[-455,1692]),{claim:null})
+ priorities([entra,anillo],2)
+ assert.ok(entra.claim.granted)
+})
 test('El cruce espera al jugador en circulación y se libera cuando se detiene o ya ha pasado',()=>{
  const node={p:[0,0],junction:true},car=link(node,[8,0],-Math.PI/2)
  const s={car:[0,11],angle:0,speed:9}
