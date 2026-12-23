@@ -21,7 +21,9 @@ const dentro=(p,x,z)=>{
 }
 // Tramos libres de un segmento: donde la casa ya ocupa la línea no hay valla.
 export function libres(cps,at,lo,hi,depth=.4){
- const rings=cps.flatMap(cp=>huellas[cp]?Object.values(finca(cp)).map(b=>b.p):[]),out=[]
+ // Solo cuentan las casas cuya caja toca la del tramo, con un metro de más.
+ const [a,b]=[at(lo),at(hi)],toca=(p,k)=>Math.max(...p.map(q=>q[k]))>Math.min(a[k],b[k])-depth-1&&Math.min(...p.map(q=>q[k]))<Math.max(a[k],b[k])+depth+1
+ const rings=cps.flatMap(cp=>huellas[cp]?Object.values(finca(cp)).map(b=>b.p):[]).filter(p=>toca(p,0)&&toca(p,1)),out=[]
  let start
  for(let u=lo;u<=hi+.001;u+=.1){
    const v=Math.min(u,hi),busy=[-.12,.02,depth].some(d=>rings.some(p=>dentro(p,...at(v,d))))
