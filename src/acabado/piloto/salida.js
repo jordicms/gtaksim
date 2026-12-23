@@ -16,6 +16,7 @@ import {montar as suelo} from '../suelo/indice.js'
 import {montar as gente} from '../gente/indice.js'
 import {montar as vida} from '../vida/indice.js'
 import {montar as coches} from '../coches/indice.js'
+import {montar as propio} from '../propio.js'
 
 // Acabado de las calles registradas en src/acabado/calles/. Solo existe con ?acabado en la dirección:
 // sin él, el juego no carga nada de esto ni cambia un solo material.
@@ -71,14 +72,14 @@ export function piloto(map,maps){
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
-     partes=[locales,suelo,gente,vida,coches].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
+     partes=[locales,suelo,gente,vida,coches,propio].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
      // Al arrancar se acaba de golpe lo que rodea al jugador, antes de jugar.
      const [x,z]=s.player()
      terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){

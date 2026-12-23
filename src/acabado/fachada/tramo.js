@@ -13,6 +13,8 @@ import {calles} from '../calles/indice.js'
 // hechas las de alrededor: al alejarse se sueltan y su sitio sirve para otras.
 const suyas=calles.filter(c=>c.fachadas),caras={},propias=Object.assign({},...suyas.map(c=>c.fachadas.propias))
 for(const c of suyas)for(const [k,v] of Object.entries(c.fachadas.caras))caras[k]=Math.min(v,caras[k]??1e9)
+// Caras que una calle describe por su cuenta, sin estar en el registro medido.
+const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
 // Versiones de una casa: 0 lejana, sin lo menudo; 1 ligera; 2 completa.
 // Hasta dónde llega cada una, en metros desde la cámara a la fachada.
@@ -33,8 +35,8 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{piezas:1050,revoco:[66e3,1e5],piedra:[142e3,213e3],madera:[13e3,195e2],vidrio:[14e3,21e3],hierro:[8e3,12e3],vario:[136e3,25e4],mate:[1500,2200],ladrillo:[15e3,22e3],huellas:[10,10]},
- movil:{piezas:430,revoco:[23e3,345e2],vario:[78e3,117e3],vidrio:[5e3,75e2],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
+ ordenador:{piezas:1050,revoco:[66e3,1e5],piedra:[142e3,213e3],madera:[13e3,195e2],vidrio:[14e3,21e3],hierro:[8e3,12e3],vario:[136e3,25e4],mate:[3600,5400],ladrillo:[15e3,22e3],huellas:[10,10]},
+ movil:{piezas:430,revoco:[23e3,345e2],vario:[78e3,117e3],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
 }
 
 export function claveDe(block,i){
@@ -62,7 +64,7 @@ export function fachadasDe(grupo){
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
      if(medido?!apta(medido,a):a.length<.12)continue
-     suyas.push({block,i,spec:medido??estimado(block,i,desde/10),desde:desde/10})
+     suyas.push({block,i,spec:medido??descrita(block,i,desde/10)??estimado(block,i,desde/10),desde:desde/10})
    }
    const vecinas=new Set(suyas.map(f=>f.i)),n=block.p.length
    redondear(block,suyas)

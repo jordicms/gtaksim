@@ -3,6 +3,7 @@ import {Ventana} from './ventana.js'
 import {peso,enAlguna,rozan,falta} from './zona.js'
 import {terreno,terrenoGLSL,prepararTerreno,BORDE} from './terreno.js'
 import {abierto} from '../locales/bajo.js'
+import {calles} from '../calles/indice.js'
 
 // Tarde y noche del acabado. Todas las farolas de las calles registradas
 // alumbran a la vez desde un mapa visto en planta que sigue al jugador, y los
@@ -127,7 +128,8 @@ export function horas({scene,sun,fill,world,camera},locales){
  const luces=scene.children.filter(o=>o.isPointLight&&o.distance===15),cielo=world.dome.material.uniforms
  // Farolas por casillas del tamaño de una losa: solo las que pueden importar.
  const lado=PASO*PUNTOS,casillas=new Map(),abiertos=new Map()
- for(const l of world.lights)if(enAlguna(l[0],l[2],BORDE)){
+ // Y las que una calle añade por su cuenta: guirnaldas y toldos de terraza.
+ for(const l of [...world.lights,...calles.flatMap(c=>c.luces?.()??[])])if(enAlguna(l[0],l[2],BORDE)){
    const k=Math.floor(l[0]/lado)+','+Math.floor(l[2]/lado)
    casillas.has(k)?casillas.get(k).push(l):casillas.set(k,[l])
  }

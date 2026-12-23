@@ -3,5 +3,6 @@
 // ficha: docs/fidelidad/acabado-salida/anadir-una-calle.md
 import santTomas from './sant-tomas/calle.js'
 import bayerSur from './bayer-sur/calle.js'
+import ferrandisEurosol from './ferrandis-eurosol/calle.js'
 
-export const calles=[santTomas,bayerSur]
+export const calles=[santTomas,bayerSur,ferrandisEurosol]

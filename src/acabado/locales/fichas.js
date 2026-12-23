@@ -3,7 +3,10 @@
 export const propias={
  modelo:{
    // Dos hojas de madera con sus cuarterones: la de la derecha es la entrada.
-   'el-tinglao-pub'(m){const q=m.planos.find(q=>q.x===279&&q.h>150);if(q)q.entrada=true}
+   'el-tinglao-pub'(m){const q=m.planos.find(q=>q.x===279&&q.h>150);if(q)q.entrada=true},
+   // Letras corridas y a su tamaño: separadas a mano se quedaban en hormigas.
+   'angelo-eurosol'(m){for(const t of m.textos)if(t.z>20){t.s=t.s.replaceAll(' ','');t.z=46;t.max=205;t.fuente='900 46px Arial'}},
+   'los-jijonencos-ferrandis-salvador'(m){const t=m.textos.find(t=>t.s==='JIJONENCOS');if(t){t.z=42;t.max=262;t.fuente='bold 42px Georgia'}}
  },
  acento:{caixabank:'#1d7fb8','banco-santander':'#c4242b',cajamar:'#1f7f8c','banco-sabadell':'#2277b0',bbva:'#1b3f77'},
  kits:{'el-sol-sant-tomas-60':'sombreros','carniceria-26':'carne','mone-co':'horno'}
