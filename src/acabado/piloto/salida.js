@@ -9,6 +9,7 @@ import {pantallaLimpia} from './pantalla.js'
 import {montar as locales} from '../locales/indice.js'
 import {montar as suelo} from '../suelo/indice.js'
 import {montar as gente} from '../gente/indice.js'
+import {montar as vida} from '../vida/indice.js'
 
 // Prueba de acabado en la salida. Solo existe con ?acabado en la dirección:
 // sin él, el juego no carga nada de esto ni cambia un solo material.
@@ -53,10 +54,10 @@ export function piloto(map,maps){
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
-     partes=[locales,suelo,gente].map(f=>f({...ctx,map,maps,mat,s,small}))
+     partes=[locales,suelo,gente,vida].map(f=>f({...ctx,map,maps,mat,s,small}))
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,partes:Object.fromEntries(['locales','suelo','gente'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,partes:Object.fromEntries(['locales','suelo','gente','vida'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){

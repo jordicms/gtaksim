@@ -3,6 +3,10 @@
 const css=`
  #hud.limpia #brand,#hud.limpia #objective:not(.mission):not(.incident),#hud.limpia nav,#hud.limpia #actions,#hud.limpia #tip,#hud.limpia #carKey,#hud.limpia #gauge,#hud.limpia #gear,#hud.limpia #bikeTip{opacity:0!important;pointer-events:none!important}
  #hud.sobria :is(#brand,#objective,nav,#actions,#tip,#carKey,#gauge,#gear,#bikeTip){transition:opacity .45s ease}
+ /* El velo que oscurece arriba y abajo solo hace falta para leer los paneles. */
+ #shade{transition:opacity .45s ease}
+ body:has(#hud.sobria) #shade{opacity:.4}
+ body:has(#hud.limpia) #shade{opacity:.1}
  #hud.sobria #location{background:none;border:0;box-shadow:none;padding:0;text-shadow:0 1px 6px #0009}
  #hud.sobria #street{font:650 19px/1.2 system-ui;letter-spacing:-.2px}
  #hud.sobria #district{font:500 13px/1.3 system-ui;letter-spacing:0;text-transform:none;opacity:.82}
