@@ -23,5 +23,13 @@ const vistas=[
 {"id":"f3-pobla","cell":"Grupo 3","title":"La Pobla Tornesa, las casas ibicencas","solo":false},
 {"id":"f3-viver","cell":"Grupo 3","title":"Viver","solo":false},
 {"id":"f3-polpis","cell":"Grupo 3","title":"Castell de Polpís","solo":false},
-{"id":"f3-rotonda","cell":"Grupo 3","title":"Rotonda de Mohíno","solo":false}
+{"id":"f3-rotonda","cell":"Grupo 3","title":"Rotonda de Mohíno","solo":false},
+{"id":"f4-jaume","cell":"Grupo 4","title":"Gran Avinguda Jaume I, hacia la montaña","solo":false},
+{"id":"f4-elena","cell":"Grupo 4","title":"Santa Elena","solo":false},
+{"id":"f4-llucia","cell":"Grupo 4","title":"Santa Llúcia","solo":false},
+{"id":"f4-lledo","cell":"Grupo 4","title":"La Mare de Déu del Lledó","solo":false},
+{"id":"f4-azuebar","cell":"Grupo 4","title":"Azuébar","solo":false},
+{"id":"f4-ports","cell":"Grupo 4","title":"Els Ports","solo":false},
+{"id":"f4-ferro","cell":"Grupo 4","title":"Avinguda del Ferrocarril","solo":false},
+{"id":"f4-rotonda","cell":"Grupo 4","title":"Segunda rotonda de Mohíno","solo":false}
 ]

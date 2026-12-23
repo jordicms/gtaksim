@@ -799,7 +799,7 @@ export const trips=[
  {id:'la-esquina-de-sirio',name:'La esquina de Sirio',detail:'Los jardines de la esquina de Sirio',point:[-3111.953,3415.083],walk:[-3108.68,3429.032],look:1.94242,time:925,overlook:true,lift:5.72},
  {id:'patios-de-carta-pobla',name:'Patios de Carta Pobla',detail:'El encuentro de los tres jardines tras los portones',point:[-653.698,-463.948],walk:[-659.734,-475.859],look:0.53146,time:686,overlook:true,lift:5.72},
  {id:'el-seto-de-esparreguera',name:'El seto de Esparreguera',detail:'El seto que separa las dos parcelas junto a la piscina',point:[-2710.274,2429.374],walk:[-2727.244,2441.705],look:1.88945,time:792,overlook:true,lift:5.72},
- {id:'las-rejas-del-lledo',name:'Las rejas del Lledó',detail:'Las dos rejas perpendiculares a la calle',point:[-999.167,2844.375],walk:[-1018.335,2841.505],look:3.1252,time:792,overlook:true,lift:4.8},
+ {id:'las-rejas-del-lledo',name:'Las rejas del Lledó',detail:'Las dos rejas perpendiculares a la calle',point:[-999.38,2844.83],walk:[-1018.19,2841.03],look:3.1252,time:792,overlook:true,lift:4.8},
  {id:'las-tapias-de-borriol',name:'Las tapias de Borriol',detail:'Los diferentes colores del muro entre chalés de Borriol',point:[-510.814,2334.744],walk:[-514.964,2355.526],look:1.42544,time:938,overlook:true,lift:5.72},
  {id:'tras-los-arboles-del-jardi',name:'Tras los árboles del Jardí',detail:'El lateral del patio y las terrazas del Jardí',point:[-118.032,3402.072],walk:[-137.027,3409.252],look:-0.11977,time:925,overlook:true,lift:4.8},
  {id:'los-patios-de-cabanes',name:'Los patios de Cabanes',detail:'Los setos de Cabanes entre patios de piedra',point:[-632.769,2494.429],walk:[-635.714,2514.514],look:1.25633,time:792,overlook:true,lift:5.72},
