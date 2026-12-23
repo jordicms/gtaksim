@@ -15,9 +15,14 @@ const simple=(p,t)=>{
  p.forEach(([n,d],i)=>{const e=Math.abs(d-a[1]-(b[1]-a[1])*(n-a[0])/(b[0]-a[0]||1));if(e>far){far=e;k=i}})
  return far<t?[a,b]:[...simple(p.slice(0,k+1),t).slice(0,-1),...simple(p.slice(k),t)]
 }
+// El lado largo se mira en el tramo que cae dentro del ámbito, como hace el lote.
+const extremos=p=>{
+ const l=p.slice(1).flatMap((b,i)=>{const a=p[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));return Array.from({length:n+1},(_,j)=>[a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}).filter(([x,z])=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d))
+ return [l[0]??p[0],l.at(-1)??p.at(-1)]
+}
 const filas=[]
 for(const [id,[w]]of perfiles){
- const via=data.roads.find(r=>r.id===id),p=ejes.get(id)??via.p,eje=Math.abs(p[0][0]-p.at(-1)[0])>Math.abs(p[0][1]-p.at(-1)[1])?0:1
+ const via=data.roads.find(r=>r.id===id),p=ejes.get(id)??via.p,[ini,fin]=extremos(p),eje=Math.abs(ini[0]-fin[0])>Math.abs(ini[1]-fin[1])?0:1
  const cerca=plots.map((_,i)=>i).filter(i=>{const [l,r,t,b]=cajas[i];return p.some((q,j)=>j&&r>Math.min(q[0],p[j-1][0])-12&&l<Math.max(q[0],p[j-1][0])+12&&b>Math.min(q[1],p[j-1][1])-12&&t<Math.max(q[1],p[j-1][1])+12)})
  const lados=[-1,1].map(k=>{
    const out=[]

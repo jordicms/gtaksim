@@ -1,6 +1,6 @@
 {
  "grupo1":{"casillas":["0,15","0,16","1,16","0,17","1,17","-1,15"],"fincas":55,"estado":"hecho"},
- "grupo2":{"casillas":["-1,16","-1,17","-2,15","-2,16","-2,17"],"estado":"calles de -1,16 y -1,17"},
+ "grupo2":{"casillas":["-1,16","-1,17","-2,15","-2,16","-2,17"],"fincas":119,"estado":"hecho"},
  "grupo3":{"casillas":["-3,15","-3,16","-3,17","-4,15","-4,16","-4,17"],"estado":"sin empezar"},
  "grupo4":{"casillas":["-5,15","-5,16","-6,15","-6,16","-7,16"],"estado":"sin empezar"}
 }

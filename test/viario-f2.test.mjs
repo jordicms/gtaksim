@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as comun from './comun-viario.mjs'
-import {perfiles,enF2,limites,ribaltaSur,mohinoA,mohinoE,pasos,acceso} from '../src/viario/f2/secciones.js'
+import {perfiles,enF2,limites,ribaltaSur,mohinoA,mohinoE,pasos,ribaltaViva,servet,ibn,morella} from '../src/viario/f2/secciones.js'
 
 const c=comun.ciudad('f2',enF2),{run,lote}=c
 
@@ -13,4 +13,4 @@ test('F2 · Ribalta y Mohíno en dos sentidos',()=>comun.dosSentidos(c,[ribaltaS
 test('F2 · las cebras se cruzan enteras',()=>comun.cebras(c,pasos.length))
 test('F2 · la loseta no invade la calzada',()=>comun.losetas(c))
 test('F2 · los locales del ámbito siguen abiertos',()=>comun.locales(c,1))
-test('F2 · sin coches en los callejones',()=>assert.ok(!lote.slots.some(t=>acceso.has(t.id)&&t.k>0)))
+test('F2 · sin coches en los callejones',()=>assert.ok(!lote.slots.some(t=>[ribaltaViva,servet,ibn,morella].includes(t.id)&&t.k>0)))

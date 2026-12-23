@@ -5,9 +5,11 @@ import * as v from './secciones.js'
 const carriles=[
  [v.ribaltaSur,1.55],[v.ribalta,0],[v.apostol,-.8],[v.fleming,-.05],[v.pobla,-.6],[v.xert,.7],[v.xertMar,.3],
  [v.delicias,.1],[v.benlliure,-.9],[v.ramon,.45],[v.ramonSur,-.2],[v.forcall,.4],[v.toll,.9],[v.mohinoMar,.3],
- [v.ribaltaViva,0],[v.servet,0],[v.morella,.4,-.4],[v.ibn,1,-1]
+ [v.ribaltaViva,0],[v.servet,0],[v.morella,.4,-.4],[v.ibn,1,-1],
+ [v.palmeral,0],[v.poblaO,.4],[v.benlliureO,.6],[v.moro,0],[v.nino,-.6],[v.polpis,.1],[v.xivert,.2],[v.traiguera,0],[v.castro,.6],
+ [v.useres,-.4],[v.andreus,0]
 ]
-export const estrechas=[v.ribaltaViva,v.servet,v.ibn,v.morella]
+export const estrechas=[v.ribaltaViva,v.servet,v.ibn,v.morella,v.useres]
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){

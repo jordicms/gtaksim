@@ -2,7 +2,7 @@
 
 [Edificios y vallas](../../parcelas/f-centro/README.md) · [Antes y después](../../parcelas/f-centro/comparar.html#f1-ribalta-norte)
 
-F2 empieza en Z 2700 y sigue hacia dentro desde el paseo. Por ahora llega a X −180.
+F2 empieza en Z 2700 y sigue hacia dentro desde el paseo. Por ahora llega a X −360.
 
 | Casillas | Estado | Qué hay ahora |
 |---|---|---|
@@ -10,6 +10,7 @@ F2 empieza en Z 2700 y sigue hacia dentro desde el paseo. Por ahora llega a X �
 | 0,16 · 1,16 | sección | Apòstol Santiago y Delicias, de un sentido, con coches a un lado. |
 | 0,17 · 1,17 | sección | Xert, Fleming, la Pobla Tornesa y Mohíno. |
 | −1,16 · −1,17 | sección | Benlliure, Morella, Ramón y Cajal, Forcall, Miguel Servet, Ibn al-Abbar y el Toll. |
+| −2,15 · −2,16 · −2,17 | sección | El Palmeral, Mas dels Andreus, les Useres, Moro, Nino, Els Polpis, Xivert, Traiguera y Castro. |
 
 **Bordillo.** Sale de la distancia medida entre las fincas de cada lado menos la acera, cada 3 m. Así ninguna calle se mete en un jardín. `node scripts/viario-f2/linderos.mjs` rehace esa medida en `src/viario/f2/linderos.js`.
 
@@ -22,7 +23,7 @@ F2 empieza en Z 2700 y sigue hacia dentro desde el paseo. Por ahora llega a X �
 
 ## Pendiente
 
-- Al oeste de X −180 las calles siguen con su sección general.
+- Al oeste de X −360 las calles siguen con su sección general.
 - Las rotondas de la carretera y el enlace con la N-340 son de otra rama.
 
 ## Comprobado

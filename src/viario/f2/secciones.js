@@ -3,13 +3,16 @@ import {medidas} from './medidas.js'
 
 // Heliòpolis centro y El Palmerar, X −1260 a 360 y Z 2700 a 3240. Lecturas
 // sobre la ortofoto del PNOA (±0,5 m) y linderos del Catastro. Ver
-// docs/fidelidad/viario/f2.
+// docs/fidelidad/viario/f2. Las cotas van en X o en Z según el lado largo de la
+// calle dentro del ámbito: Apòstol Santiago, en X.
 export const ribaltaSur=23970765,ribalta=24037641,ribaltaViva=378014997,apostol=24037703,fleming=24872963,pobla=24038106,
  xert=24038107,xertMar=586081223,delicias=24038240,benlliure=586081231,morella=24038351,ramon=24038317,ramonSur=24038318,
  forcall=24038350,servet=24884324,ibn=24884328,toll=24748424,mohinoMar=23970962,
- mohinoA=23936283,mohinoB=467797846,mohinoC=467797851,mohinoD=467797841,mohinoE=467797854
+ mohinoA=23936283,mohinoB=467797846,mohinoC=467797851,mohinoD=467797841,mohinoE=467797854,
+ palmeral=37523637,poblaO=1553629406,benlliureO=1553629405,moro=24748293,nino=24748297,polpis=24038582,xivert=24038631,
+ traiguera=24038555,castro=24038632,useres=24884298,andreus=24038526
 
-export const limites=[[-180,180,2700,2880],[-180,360,2880,3240]]
+export const limites=[[-360,180,2700,2880],[-360,360,2880,3240]]
 export const enteras=new Set()
 export const enF2=(x,z)=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d)
 export const ejes=new Map()
@@ -18,24 +21,33 @@ const avenida=[10.6,2.05,2.05,'b1-eje',[5.5,5.5]]
 export const calles=new Map([
  // Del mar hacia dentro.
  [ribaltaSur,[6.2,.9,1.05,'b1-eje']],[ribalta,[7.2,1.55,.85,'b1']],[ribaltaViva,[3,.4,.6,'b1-ras']],
- [apostol,[3.4,.9,.45,'b1']],[fleming,[6.4,1.45,.85,'b1']],
- [pobla,[4.6,[[-107,2.3],[-92,.75]],[[-107,1.6],[-90,.42]],'b1']],
+ [apostol,[3.4,.9,.45,'b1']],[fleming,[6.4,[[-330,.85],[-250,1.1],[-185,1.2],[-150,1.45]],[[-330,1.9],[-280,1.5],[-220,1.05],[-180,.85]],'b1']],
+ [pobla,[4,[[-215,.9],[-205,.5],[-194,.5],[-191,1.5],[-107,2.3],[-92,.75]],[[-183,.3],[-176,1.2],[-107,1.6],[-90,.42]],'b1']],
  [xert,[3.4,.32,.9,'b1']],[xertMar,[3.6,.55,.85,'b1']],
  [delicias,[6.6,[[3006,2],[3012,1.65]],.7,'b1']],[benlliure,[3.2,.95,0,'b1']],
  [morella,[3.4,.5,.6,'b1-ras']],[ramon,[3.4,1,.42,'b1']],
  [ramonSur,[3.8,1.5,[[3045,.42],[3048,3.1]],'b1']],[forcall,[3.4,.38,1,'b1']],
  [servet,[3.2,.5,.6,'b1-ras']],[ibn,[3.6,1,.8,'b1-ras']],[toll,[4.4,.15,.75,'b1']],
  [mohinoMar,[7,1.45,1.5,'b1',[3.7,3.9]]],
- [mohinoA,avenida],[mohinoB,avenida],[mohinoC,avenida],[mohinoD,avenida],[mohinoE,avenida]
+ [mohinoA,avenida],[mohinoB,avenida],[mohinoC,avenida],[mohinoD,avenida],[mohinoE,[9,[[-345,3.9],[-303,3.9],[-297,2.05]],2.05,'b1-eje',[5.5,5.5]]],
+ // El Palmerar.
+ [palmeral,[6.2,[[2880,1],[2937,1.2]],[[2770,1.8],[2778,5],[2876,5],[2890,1.9],[2925,1.9],[2937,2.1]],'b1',[3.8,6.1]]],
+ [poblaO,[3.6,[[-303,.3],[-297,.6]],[[-350,1.1],[-256,.65]],'b1']],[benlliureO,[3.4,[[-310,1.4],[-235,.9]],.5,'b1']],
+ [moro,[6.8,3.2,4.1,'b1']],[nino,[4.8,.95,2.6,'b1']],[polpis,[7.6,1.6,2.4,'b1',[4.2,4.1]]],
+ [xivert,[8,0,3.2,'b1',[7.1,4.2]]],[traiguera,[7.4,1.9,2.6,'b1',[4,4]]],[castro,[6.6,3.6,.6,'b1',[4.2,3.7]]],
+ [useres,[4.6,.3,.5,'b1-ras']],[andreus,[4.4,.8,.75,'b1']]
 ])
 const m=medidas(calles),{fila}=m
 export const {perfiles,ensanches,aceras,bordillo,paso,fondo}=m
 export const guiadas=new Set(perfiles.keys())
-export const acceso=new Set([ribaltaViva,servet,ibn,morella])
+export const acceso=new Set([ribaltaViva,servet,ibn,morella,useres])
 export const sustituidas=new Set()
 
 export const pasos=[[ribaltaSur,2839],[ribalta,2854.4],[ribalta,3001.5],[ribalta,3209],[fleming,63],[fleming,-81.5],
- [xertMar,236],[delicias,2968.5],[apostol,2909.6],[apostol,3001.5],[mohinoMar,313.8]]
+ [xertMar,236],[delicias,2968.5],[apostol,38.5],[apostol,96.6],[mohinoMar,313.8],
+ [palmeral,2765.4],[palmeral,2785],[palmeral,2873.1],[palmeral,2920.4],[palmeral,3023.4],[fleming,-328.5],
+ [polpis,-305.4],[xivert,2770.6],[traiguera,-336.8],[castro,-346],[moro,3200.7],[nino,3177.2],
+ [mohinoE,-197.4],[mohinoE,-305.8]]
 export const aparcamiento=[
  fila(ribaltaSur,-1,2708,2729),fila(ribaltaSur,-1,2735,2752),fila(ribaltaSur,-1,2757,2769),fila(ribaltaSur,-1,2776,2798),
  fila(ribaltaSur,-1,2803,2810),fila(ribaltaSur,-1,2823.5,2830),
@@ -44,11 +56,11 @@ export const aparcamiento=[
  fila(ribalta,1,3194,3176),fila(ribalta,1,3150,3130),fila(ribalta,1,3107,3095),fila(ribalta,1,3079,3066),fila(ribalta,1,3047,3027),
  fila(ribalta,1,2999,2978),fila(ribalta,1,2971,2965),fila(ribalta,1,2953,2934),fila(ribalta,1,2928,2922),fila(ribalta,1,2906,2900),
  fila(ribalta,1,2893,2877),fila(ribalta,1,2867,2861),
- fila(apostol,1,2816,2842),fila(apostol,1,2849,2867),fila(apostol,1,2873,2888),fila(apostol,1,2894,2900),fila(apostol,1,2926,2945),
- fila(apostol,1,2955,2971),fila(apostol,1,2980,2992),fila(apostol,1,3018,3036),fila(apostol,1,3044,3074),fila(apostol,1,3079,3085),
- fila(apostol,1,3099,3117),fila(apostol,1,3134,3140),fila(apostol,1,3151,3184),fila(apostol,1,3207,3234),
+ fila(apostol,1,-153.4,-57.6),fila(apostol,1,-32.9,0.6),fila(apostol,1,8.2,22.8),fila(apostol,1,27.7,31.9),fila(apostol,1,49.2,61.7),
+ fila(apostol,1,68.2,78.3),fila(apostol,1,84,91.6),fila(apostol,1,108.1,119.4),fila(apostol,1,124.4,143.3),fila(apostol,1,146.4,150.2),
+ fila(apostol,1,159,170.3),fila(apostol,1,181,184.8),fila(apostol,1,191.7,212.5),fila(apostol,1,227,244),
  fila(fleming,1,160,140),fila(fleming,1,129,108),fila(fleming,1,94,74),fila(fleming,1,26,14),fila(fleming,1,-21,-35),
- fila(fleming,1,-40,-56),fila(fleming,1,-88,-100),fila(fleming,1,-163,-171),
+ fila(fleming,1,-40,-56),fila(fleming,1,-88,-108),fila(fleming,1,-128,-136),fila(fleming,1,-163,-171),
  fila(fleming,-1,150,127),fila(fleming,-1,116,108),fila(fleming,-1,84,72),fila(fleming,-1,48,30),fila(fleming,-1,26,20),
  fila(fleming,-1,12,5),fila(fleming,-1,-3,-11),fila(fleming,-1,-34,-56),fila(fleming,-1,-108,-117),fila(fleming,-1,-150,-157),
  fila(pobla,-1,-153,-136),fila(pobla,-1,-127,-116),fila(pobla,1,-45,-33),fila(pobla,1,-20,-13),fila(pobla,1,-4,19),fila(pobla,1,30,44),
@@ -64,7 +76,20 @@ export const aparcamiento=[
  fila(ramonSur,1,3082,3068),fila(ramonSur,1,3061,3054),
  fila(ibn,-1,-28,-42,{borde:2.3}),fila(ibn,-1,-51,-65,{borde:2.5}),fila(ibn,-1,-88,-95,{borde:2.9}),
  fila(toll,-1,-125,-138),fila(mohinoMar,-1,299,288,{borde:3.3}),
- fila(mohinoA,-1,-43,-57),fila(mohinoA,1,-60,-81),fila(mohinoE,1,-156,-176)
+ fila(mohinoA,-1,-43,-57),fila(mohinoA,1,-60,-81),fila(mohinoE,1,-156,-176),
+ fila(mohinoE,1,-230,-245),fila(mohinoE,1,-250,-256),fila(mohinoE,1,-287,-295),fila(mohinoE,1,-318,-336),
+ fila(fleming,-1,-182,-188),fila(fleming,-1,-196,-202),fila(fleming,-1,-211,-218),fila(fleming,-1,-236,-246),fila(fleming,-1,-250,-260),
+ fila(fleming,-1,-299,-306),fila(fleming,-1,-313,-319),fila(fleming,1,-190,-196),fila(fleming,1,-208,-221),fila(fleming,1,-277,-290),
+ fila(palmeral,-1,2703,2723),fila(palmeral,-1,2738,2746),fila(palmeral,-1,2817,2826),fila(palmeral,-1,2847,2853),
+ fila(palmeral,1,2706,2720),fila(palmeral,1,2742,2758),fila(palmeral,1,2844,2856),fila(palmeral,1,2954,2982),fila(palmeral,1,2994,3017),
+ fila(pobla,1,-248,-236),fila(pobla,1,-218,-207),fila(poblaO,-1,-349,-333),fila(poblaO,-1,-309,-303),fila(poblaO,-1,-294,-284),fila(poblaO,-1,-272,-266),
+ fila(benlliureO,-1,-243,-260),fila(benlliureO,-1,-263,-279),fila(benlliureO,-1,-291,-297),fila(benlliureO,-1,-305,-311),
+ fila(apostol,1,-242.5,-222.5),
+ fila(moro,-1,3207,3239),fila(moro,1,3205,3222),fila(moro,1,3230,3236),fila(nino,1,3186,3204),fila(nino,1,3208,3236),
+ fila(polpis,-1,-336,-326),fila(polpis,-1,-323,-310),fila(polpis,1,-321,-311),
+ fila(xivert,-1,2774,2797,{ancho:4.7,tipo:'across',borde:7}),fila(xivert,-1,2801,2836,{ancho:4.7,tipo:'across',borde:7}),
+ fila(xivert,1,2792,2815),fila(xivert,1,2822,2829),fila(castro,-1,-349,-359),
+ fila(useres,1,-323,-329,{borde:3.1}),fila(useres,1,-341,-347,{borde:3.1})
 ]
 const abre=abreBocas(perfiles,enF2)
 // En los cruces oblicuos la acera entra en la otra calzada antes de la boca

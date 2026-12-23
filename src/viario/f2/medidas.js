@@ -24,7 +24,7 @@ export function medidas(calles){
  }
  const perfiles=new Map(),ensanches=[],aceras=[]
  for(const [id,[w,izq,der,tipo,tope]]of calles){
-   const medio=(k,a)=>{const l=linderos.get(id)?.[lado(k)];return a===0?0:+(l?.length?l[l.length>>1][1]:w/2+lee(a,0)).toFixed(2)}
+   const medio=(k,a)=>{const l=linderos.get(id)?.[lado(k)]?.map(q=>q[1]).sort((a,b)=>a-b);return a===0?0:+(l?.length?l[Math.floor(l.length*.35)]:w/2+lee(a,0)).toFixed(2)}
    perfiles.set(id,[w,medio(-1,izq),medio(1,der),tipo])
    for(const [k,a]of [[-1,izq],[1,der]]){
      const l=linderos.get(id)?.[lado(k)]
