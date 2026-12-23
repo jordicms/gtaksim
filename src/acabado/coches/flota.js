@@ -52,7 +52,7 @@ export class Flota{
    this.chapa=new Tanda(this,chapa,fondo);this.lunas=new Tanda(this,luna)
    this.chapa.name='Coches';this.lunas.name='Lunas de coche';this.chapa.castShadow=this.chapa.receiveShadow=this.lunas.receiveShadow=true;this.lunas.renderOrder=2
    scene.add(this.chapa,this.lunas);this.usadas=0;this.listo=false
-   if(typeof createImageBitmap!=='undefined')Promise.all([geometria(),lamina(lam,small)]).then(([g])=>{this.chapa.geometry=this.lunas.geometry=g;this.ancho=g.index.array.BYTES_PER_ELEMENT;this.listo=true})
+   if(typeof createImageBitmap!=='undefined')Promise.all([geometria(),lamina(lam,small)]).then(([g])=>{this.chapa.geometry=this.lunas.geometry=g;this.ancho=g.index.array.BYTES_PER_ELEMENT;this.listo=true;this.alListo?.()})
  }
  set capa(n){this.chapa.layers.enable(n);this.lunas.layers.enable(n)}
  empieza(){this.usadas=0;for(const t of [this.chapa,this.lunas])for(const l of t.listas)l.n=0}

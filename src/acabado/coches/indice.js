@@ -22,11 +22,13 @@ export function aspecto(v,id=streetModel(v).id){
  if(!(modelo==='furgoneta'&&azar(s,3)<.72))for(const [c,p] of colores){color=c;if((n-=p)<0)break}
  return {modelo,color:pintado(v)?new T.Color(v.paint):color,placa:Math.floor(azar(s,4)*4)}
 }
-export function montar({scene,camera,map,world,s,small}){
+export function montar({scene,camera,renderer,map,world,s,small}){
  const survey=map.street||map.inland,suelo=survey?.height||elevation(map),alto=survey?.pass?.roadHeight||suelo
  const cielo=world.dome.material.uniforms,{cube,strength,night}=world.environment
  const flota=new Flota(scene,{street:cube,sheen:strength,night,skyTop:cielo.skyTop,skyEdge:cielo.skyEdge},{piezas:small?320:720,small})
  flota.principal=camera;flota.capa=2
+ // Las lunas solo salen de cerca: se preparan en la carga y no al cruzarse el primer coche.
+ flota.alListo=()=>renderer?.compileAsync(flota.lunas,camera,scene).catch(()=>{})
  const origen=new T.Object3D(),apoyo={}
  for(const [n,c] of Object.entries(cabecera.coches)){const ejes=c.ejes.map(e=>new T.Vector3(...e));apoyo[n]={ejes,radio:ejes[0].y,pisa:suspension(origen,ejes),piezas:c.piezas}}
  const CERCA=small?9:20,MEDIO=small?26:55,memoria=new WeakMap(),nivel=new WeakMap()

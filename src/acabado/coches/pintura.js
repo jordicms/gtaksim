@@ -36,7 +36,7 @@ export function materialCoches(uniforms){
      .replace('#include <begin_vertex>','#include <begin_vertex>\n'+golpes)
  }
  const hacer=luna=>{
-   const mat=new T.MeshStandardMaterial({color:0xffffff,roughness:.4,metalness:0,side:T.DoubleSide,transparent:luna,depthWrite:!luna})
+   const mat=new T.MeshStandardMaterial({color:0xffffff,roughness:.4,metalness:0,side:T.DoubleSide,transparent:luna,depthWrite:!luna,forceSinglePass:true})
    mat.name=luna?'Lunas de coche':'Coches'
    mat.onBeforeCompile=shader=>{
      comun(shader)

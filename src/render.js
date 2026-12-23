@@ -6,6 +6,7 @@ import {effects,skidMarks} from './impactView.js'
 import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
+import {keepPrograms} from './programs.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
 import {inBay} from './ferrocarril.js'
@@ -26,6 +27,7 @@ import {clamp,dist,elevation} from './geo.js'
 export function createView(canvas,map,s,mobile,gt,models,options){
  const graphics=options?.graphics
  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})
+ const holdPrograms=keepPrograms(renderer)
  const camera=new T.PerspectiveCamera(59,1,.12,11500),scene=new T.Scene()
  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.065
  const sun=new T.DirectionalLight('#fff0cc',2.24),fill=new T.HemisphereLight('#fffaff','#e9c3aa',1.72)
@@ -306,6 +308,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      renderer.shadowMap.autoUpdate=false
      try{post.render(scene)}finally{renderer.shadowMap.autoUpdate=old}
    }else post.render(scene)
+   holdPrograms()
  }
  const point=new T.Vector3()
  function project(p,h){
