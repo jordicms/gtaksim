@@ -25,7 +25,7 @@ import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,parkedGrid,dent,overlap} from './contact.js'
-import {bike,cycling,cycleways} from './bici.js'
+import {bike,cycling,cycleways,roadSurface} from './bici.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
 import {boarding} from './flight.js'
@@ -257,7 +257,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    height:()=>bridge?.heightFor(s)||inland?.height,
    kerb:p=>surface?.(p)||0,
    sand:p=>edge(p[1])-p[0]<25,
-   path:cycleways(map.roads)
+   path:cycleways(map.roads),
+   street:()=>roadSurface(s.near?.e.r)
  })
  const riding=()=>s.vehicle===bike
  const mine=()=>(s.personal?.model||s.vehicle)===bike?'bici':'coche'
