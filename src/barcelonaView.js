@@ -125,9 +125,15 @@ function parking(view){
    for(const u of [-2.791,0,2.791])cell.floor(white,u,0,.089,5.458,.089)
  }
  const shop=kit(view,sites.lidl)
- shop.floor('#c9c4b8',0,2.241,19.079,4.521,.084,'#d7d1c6')
- shop.b('#606c76',0,.253,3.613,20.78,.208,.864)
- shop.b(silver,0,.715,3.706,20.811,.146,.119)
+ shop.floor('#c9c4b8',0,2.081,9.079,4.161,.084,'#d7d1c6')
+ // Un rótulo cuadrado en cada cara de la esquina, a la altura de la foto
+ for(const [x,z,a] of [[-.2,.21,0],[4.51,-3.1,Math.PI/2]]){
+   const face=kit(view,shop.q(x,z,a)),y=5.76+shop.y0-face.y0
+   face.b('#17489a',0,0,y,3.04,3.04,.22)
+   face.o('#d8232a',0,.09,y,1.36,1.36,.065)
+   face.o('#ffe01e',0,.12,y,1.25,1.25,.07)
+   face.sign('LIDL',0,.21,y,1.86,.68,'#ffe01e','#17489a')
+ }
  const king=kit(view,sites.burger)
  king.floor('#86a94a',7.992,6.811,10.491,5.028,.051)
  king.floor('#c5a68d',8.247,6.811,9.192,4.316,.081,'#d6b69b')

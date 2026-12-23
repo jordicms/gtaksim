@@ -77,6 +77,8 @@ function drive([name,start,finish,target=6.9,manual],id){
  s.angle=snap.yaw+(along?0:Math.PI)
  const d=snap.e.r.one&&snap.e.r.w<=4.6?0:Math.min(2.2,snap.e.r.w*.235)
  s.car=move(snap.p,s.angle,0,d)
+ // Como travel(): donde el carril no cabe, el coche sale por el centro.
+ if(!s.safe(s.car,1.35))s.car=snap.p.slice()
  // Cada trayecto sale parado: no hereda la velocidad del anterior.
  s.speed=s.steer=s.skid=s.yawKick=0
  s.near=s.net.snap(s.car)

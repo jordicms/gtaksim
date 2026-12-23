@@ -3,7 +3,8 @@
 // La foto de fachada enseña una sola nave: chapa gris arriba, zócalo blanco con
 // ventana corrida abajo y la esquina del aparcamiento acristalada. La ortofoto
 // da la cubierta clara y corrida. Estimado: la altura, el reparto de la
-// carpintería y las caras norte y oeste, que siguen a la del aparcamiento.
+// carpintería y las caras norte y oeste, que siguen a la del aparcamiento. El
+// cartel, las rejillas y las dos puertas del sur se han situado por perspectiva.
 const chapa='#99a3ae',blanco='#f0f0eb',perfil='#6b7681',vidrio='#ffffff',cubierta='#dedfdb'
 // The ground drops 3.8 m from the avenue to the car park. The cornice and the
 // top of the white band stay level; the glazed faces start at the lower floor.
@@ -18,6 +19,9 @@ const luna=(t,w)=>[0,1,2].map(j=>[t,w,.08+2.62*j,2.6,vidrio,'vidrio'])
 const travesanos=(t,w)=>[1,2].map(j=>[t,w,.03+2.62*j,.1,.09,perfil])
 const fila=(bu,i,pos,spec,fuente='deducida')=>[bu,i,pos+(bu===877?'/1':'/2'),fuente,spec]
 const sur=51.4,vuelta=8.6,resto=sur-vuelta
+// Lienzo sur: [metros desde el cristal, ancho, base, alto, relieve, color]
+const alsur=[[22.4,40.4,5.96,.72,.05,'#3d4a55'],[5,4.9,2.43,2.95,.05,'#f3ead8'],[5,4.5,2.1,1.7,.08,'#a8673a'],[14,7.6,2.78,.85,.05,'#3d4a55'],[24.6,1.2,1.13,2.2,.05,'#5b6670'],[28.3,1.05,1.13,2.2,.05,'#5b6670']]
+ .map(([s,...v])=>[(resto-s)/sur,...v])
 export const lidl=[
  fila(877,0,'-817.7,-744.7/-817.2,-754.7',nave),
  fila(877,1,'-817.2,-754.7/-837.7,-755.7',nave),
@@ -34,9 +38,9 @@ export const lidl=[
  fila(877,12,'-764.6,-774.7/-766.4,-742',{...patio,patches:luna(.5,32.6),
    ledges:[remate(32.75,alto+baja),...travesanos(.5,32.6),...Array.from({length:14},(_,j)=>[(j+.5)/14,.09,.08,7.86,.1,perfil])]},'F1271'),
  fila(877,13,'-766.4,-742/-817.7,-744.7',{...patio,
-   patches:[...panos(sur,resto/2/sur,resto,baja),[.45,17,3.7,.62,'#3d4a55'],...luna(1-vuelta/2/sur,vuelta-.1)],
-   ledges:[remate(sur,alto+baja),...travesanos(1-vuelta/2/sur,vuelta),...[0,2.8,5.7].map(d=>[1-(vuelta-d)/sur,.12,.08,7.86,.12,perfil])]},'F1271'),
- fila(878,0,'-817.7,-744.7/-838.3,-745.8',{tone:chapa,trim:perfil,roofTone:cubierta,plain:true,storeys:[1,alto],align:nave.align,ledges:[remate(20.63)]},'F1271'),
+   patches:[...panos(sur,resto/2/sur,resto,baja),...luna(1-vuelta/2/sur,vuelta-.1)],
+   ledges:[remate(sur,alto+baja),...alsur,...travesanos(1-vuelta/2/sur,vuelta),...[0,2.8,5.7].map(d=>[1-(vuelta-d)/sur,.12,.08,7.86,.12,perfil])]},'F1271'),
+ fila(878,0,'-817.7,-744.7/-838.3,-745.8',{tone:chapa,trim:perfil,roofTone:cubierta,plain:true,ground:[],storeys:[1,alto],align:nave.align,patches:panos(20.63),ledges:[remate(20.63),[.5,20.4,3.8,.72,.05,'#3d4a55']]},'F1271'),
  fila(878,1,'-838.3,-745.8/-837.7,-755.7',ciega(9.9)),
  fila(878,2,'-837.7,-755.7/-817.2,-754.7',nave),
  fila(878,3,'-817.2,-754.7/-817.7,-744.7',nave)

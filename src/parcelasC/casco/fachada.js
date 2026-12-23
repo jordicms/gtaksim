@@ -309,7 +309,11 @@ function componer(lotes,salida,cp,source,s){
          const [type,h,,c]=own.remate
          spec.cap=[type,Math.max(2,Math.round(l/2.6)),h??.8,color(c??(type==='ático'?f.tone:trim))]
        }
-       Object.assign(spec,own.extra,cara.extra)
+       Object.assign(spec,own.extra)
+       // Las franjas de la finca se miden desde la acera y no pasan de su cara:
+       // un cuerpo volado las repetiría una planta más arriba.
+       if(own.extra?.patches)spec.patches=v.volado?[]:own.extra.patches.map(([t,w,...r])=>[t,Math.min(w,+l.toFixed(2)),...r])
+       Object.assign(spec,cara.extra)
      }else{
        spec.lightJoinery=true
        if(own.obraPatio)spec.finish=own.obraPatio

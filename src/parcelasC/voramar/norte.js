@@ -12,7 +12,7 @@ const torre=l=>({trim:barro,strips:cantos(l),ground:l>2.5?[lama(.5,.75,1,2.3,nog
  ledges:[[.5,l+.34,6.55,.22,.3,barro],[.5,l+.5,10.35,.3,.42,barro],[.5,l+.5,11.45,.12,.42,barro]],rails:l>2.5?[[.5,l+.1,.42,'peto',marfil,2,2]]:[],crest:almenas(5,.72)})
 const castillo=obra(1707,'F1707',{tone:marfil,trim:barro,hueco:oscuro,bajo:oscuro,plain:true,paso:3.4},{
  3871:{plantas:[4,14.4],caras:{0:torre,1:torre,2:torre,3:torre,4:torre},techo:['cuatro','E',1.5,.1,'#5d4a40']},
- 3870:{plantas:[2,7.2],caras:{4:l=>({plain:false,trim:nogal,eave:.4,trim:marfil,loggias:[
+ 3870:{plantas:[2,7.2],caras:{4:l=>({plain:false,eave:.4,trim:marfil,loggias:[
      porche(l,0,2.3,[[.17,2.2,.06,2.5,'arco',nogal],[.5,2.2,.06,2.5,'arco',nogal],[.83,2.2,.06,2.5,'arco',nogal]],{n:4,post:.36,inside:marfil,lining:marfil,guard:0,arc:[.3,barro]}),
      porche(l,1,2.3,[[.25,1.1,.06,2.3,'mallorquina',nogal],[.6,1.1,.06,2.3,'mallorquina',nogal]],{n:4,post:.36,inside:marfil,lining:marfil,kind:'celosia',rail:barro})],crest:almenas(12,.55)}),
    3:{ground:[lama(.5)],upper:[lama(.5)]}}},

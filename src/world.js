@@ -3,6 +3,7 @@ import {signCache} from './signCache.js'
 import {sceneSigns} from './art.js'
 import {tideSections} from './strand.js'
 import {publicSurfaces} from './viario/surfaces.js'
+import {sueloCosturas} from './costuras/suelo.js'
 import {markings} from './viario/markings.js'
 import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
@@ -367,6 +368,7 @@ export function buildWorld(scene,map,height,props,options={}){
       publicSurfaces(lotView)
       lot.draw?.(lotView)
     }
+    sueloCosturas(streetView,map.roads)
   }
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})

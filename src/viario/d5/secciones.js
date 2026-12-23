@@ -40,7 +40,8 @@ export const ensanches=[
  [cervantesPlaza,1,-421,-428,.75],[cervantesPlaza,1,-428.05,-438,.05],[cervantesPlaza,1,-438.05,-500,.6],
  [cervantes,1,-502,-524,1.6],
  [santes,-1,756,808,1.2],[albaceteNorte,-1,759,808,.6],
- [albacete,-1,811,889,1.75],[albacete,1,811,896,.85],
+ // El borde de levante sigue recto hasta la fila de coches de D2 (PNOA 2024-07).
+ [albacete,-1,811,897,1.75],[albaceteSur,-1,896,900,1.75],[albacete,1,811,896,.85],
  [romeretsFin,1,721.5,757,.4],
  // El medio metro que D4 da al bordillo de poniente llega a Cervantes.
  [jaume,-1,720,751,.4]
@@ -49,7 +50,7 @@ export const ensanches=[
 const ensanchesS=[
  [ametlers,1,1,50,.85],[ametlers,1,54.5,275,.9],[ametlers,-1,54.5,113,1.4],[ametlers,-1,113.05,237,1],
  [ametlers,-1,237.05,274,.6],
- [vents,-1,1,88,.4],[vents,1,1,146,1.05],[vents,-1,113,144,.6]
+ [vents,-1,1,88,.4],[vents,1,1,155,1.05],[vents,-1,113,155,.6]
 ]
 export const guiadas=new Set(perfiles.keys())
 export const acceso=new Set([servicio])

@@ -1,9 +1,10 @@
+import {pinarOpera} from '../../costuras/cierres.js'
 import {terrers,terrersOeste,vallet,faro,jaumeNorte,jaume,jaumeSur,vives,albaceteFin,ferro} from './secciones.js'
 
 // Palmeras y farolas leídas por copa y sombra en la ortofoto de 2024-07.
 const norte=[14,20,29,36,42,50,57,64,71,78,86,92,99,107,114,120,128,134,141,148,156,164,170,177,185,192,200,213,226,233,248]
 const sur=[13,20,29,36,64,71,80,92,99,112,120,128,134,142,149,156,163,169,176,191,198,206,212,219,235,240,249]
-export function elementos({run,row,place,sign}){
+export function elementos({run,row,place,sign,add}){
  const v=run(vallet)
  // La hilera sur va 22 cm hacia el eje: deja 1,34 m libres ante las verjas.
  for(const [k,lista,d] of [[-1,sur,-2.53],[1,norte,2.95]])
@@ -33,4 +34,6 @@ export function elementos({run,row,place,sign}){
  // Valla de madera entre la senda y la calzada, junto al campo de fútbol.
  for(let z=1084;z<1112;z+=1.6)place(run(ferro),z,-1.35,'rail','madera')
  row(run(vives),-1,'tapia','lamp',[1100])
+ // Pinar de la CP 4810, detrás del jardín de palmeras de la Òpera.
+ pinarOpera.forEach((p,i)=>add('pine',p,i*1.9,7.6+1.1*Math.sin(i*2.3)))
 }

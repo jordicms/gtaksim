@@ -372,17 +372,13 @@ export function pinarElevation(id,tools){
    bright('KING',105,86,80,24,red)
    break
  case 'lidl':
-   wall('#e1e2e4')
-   for(let i=0;i<9;i++)r('#b6bfc7',0,i*8,512,1)
-   pane(6,79,501,174,'#4c5561',14);doors(138,86,121,170,'#8e949c')
-   r('#fbfaf596',6,161,497,9)
-   beam(3,60,508,17,'#485062')
-   beam(155,4,86,81,'#184596');oval('#fae355',198,44,38);frame(red,158,6,80,77,2)
-   bright('LIDL',198,46,62,24,'#1d4571');oval(red,192,36,4)
-   for(let x of [75,343,434]){
-     r(white,x-21,126,42,65);r(red,x-21,126,42,12);oval(gold,x,155,15)
-     write('OFERTA',x,178,38,10,blue)
-   }
+   // Esquina acristalada con la puerta bajo el travesaño. El rótulo cuadrado va
+   // más arriba, en barcelonaView.js.
+   wall('#3c4854')
+   pane(5,5,502,72,'#485460',5);pane(5,86,502,168,'#485460',5)
+   doors(268,94,176,162,'#59646f')
+   beam(0,76,512,12,'#485062')
+   r('#dfe9e2',150,172,34,49);write('HORARIO',167,178,28,9,'#2f5e44');r('#4f7f63',154,186,26,2);r('#4f7f63',154,192,19,2)
    break
  case 'merca-euro-av-de-barcelona':
    wall('#c0b1a3')
@@ -446,7 +442,7 @@ export function pinarTrim({id},b,depth){
  case 'restaurante-bonterra':posts(white,46,255,[4,115,202,312,404,507]);canopy(cream,54,.96);break
  case 'azalea':posts('#e9e9de',36,253,[43,467],10,.27);ledge(brick,38,.32);break
  case 'burger-king':posts(white,61,251,[206,345,508]);ledge(white,54,.539,357,308);break
- case 'lidl':posts(iron,78,251,[8,137,261,385,504]);ledge('#465361',74,.558);break
+ case 'lidl':posts(iron,6,251,[4,268,444,508],6,.16);ledge('#465361',81,.22);break
  case 'merca-euro-av-de-barcelona':posts(white,51,255,[6,179,379,506]);ledge(red,3,.367);break
  default:throw Error('Missing trim in Pinarlandia '+id)
  }
