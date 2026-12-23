@@ -51,6 +51,6 @@ test('B1 · los cierres no atraviesan las casas ni repiten valla genérica',()=>
 })
 test('B1 · todas las puertas y portones se alcanzan a pie desde su acera',()=>{
  const count=rows.reduce((n,r)=>n+(r.entries?.length??0),0)
- assert.equal(count,46)
+ assert.equal(count,48)
  assert.equal(checkDoors(rows),count)
 })

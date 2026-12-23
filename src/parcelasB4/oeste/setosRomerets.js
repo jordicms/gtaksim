@@ -28,7 +28,7 @@ const setos=chain('cremaller-seto',5313,'46ab',bloc,(L,j)=>j===5?
  j<3?{source:'46ac',...seto(L),panels:L>1.5?[[L/2,L-.213,.913,1.013,'lamasBlancas',white,.113]]:[]}:{source:'46aa',...seto(L)})
 
 // The curve west of Cremaller is the same hedge, up to the cell line.
-const curva=[[-711,357.4],[-711.1,353.9],[-710.6,350.2],[-708.9,345],[-706,340.2]]
+const curva=[[-711,357.4],[-711.35,353.9],[-710.85,350.2],[-708.9,345],[-706,340.2]]
 const giro=chain('cremaller-curva',5313,'46ay',curva,L=>seto(L))
 
 // CP 5301. White wall in four bays, brown timber between white piers on

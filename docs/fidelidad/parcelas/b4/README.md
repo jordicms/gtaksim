@@ -58,8 +58,8 @@ En B4.1 y B4.2, la vista donde más suben las llamadas en Eco es [Querol 24 · E
 ## Qué queda abierto
 
 - Los patios y traseras sin referencia frontal siguen siendo aproximaciones. Cada ficha indica lo estimado.
-- La pasarela del barranco sigue [a nivel del agua](comparar.html#42-pasarela4), sin canto ni protecciones.
+- La pasarela del barranco ya tiene tablero, largueros y pasamanos: [acabado de la zona B](../acabado-zona-b/README.md). El cauce sigue sin hundirse.
 - Los portones de B4.1 que dan a una acera sin rebaje están descritos en la [entrega a viario](viario.md#b41--querol-peris-elíes-segarra-y-colón).
-- La plaza de B4.4 (CP 5855) y la obra contigua (CP 5854) siguen sin edificios ni mobiliario propios. El detalle está en su [ficha](b44.md#pendiente).
-- Los accesos tapados de B4.3 a B4.6 están [resueltos en el viario](../../viario-b4/portones.md#b43-a-b46--resueltos). Quedan los de B4.7 y B4.8: siete portones de Jaume I y nueve puertas de Farja con un coche delante, en las [notas para viario](viario-sur.md).
-- CP 5688, 5711, 5712, 5713 y 5866 no tienen casa en la planta del juego y solo llevan cierre.
+- La plaza de B4.4 (CP 5855) y la obra contigua (CP 5854) ya están hechas: [acabado de la zona B](../acabado-zona-b/README.md).
+- Los accesos tapados de B4.3 a B4.8 están resueltos en el viario: [B4.3 a B4.6](../../viario-b4/portones.md#b43-a-b46--resueltos), y los siete portones de Jaume I y las puertas de Farja, sin coches delante. Se conservan los de Elíes 68 y Querol 24, donde el coche es real.
+- CP 5711, 5712 y 5713 solo llevan cierre: en julio de 2024 no había casa. CP 5688, 5866 y 5477 ya la tienen: [acabado de la zona B](../acabado-zona-b/README.md).

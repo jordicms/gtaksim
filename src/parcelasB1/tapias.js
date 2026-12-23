@@ -92,4 +92,12 @@ const fonts=[
  {id:'tallada-seto',plot:5090,source:'F5090',a:[-1310.6,300],b:[-1300.9,289.9],wall:[.413,.213,'#c9c5bb'],noRim:true,entries:[leaf(7.013,1.413,1.513,plomo,'barras',{recess:.113})],piers:[post(6.087,.313,1.613,'#c9c5bb'),post(7.939,.313,1.613,'#c9c5bb')],...screen([[.413,5.713],[8.313,13.613]],1.513,.613,.313,.413,seto)},
  {id:'masia-estacas',plot:5075,source:'F5075',a:[-1335.6,227.1],b:[-1336.1,221.3],wall:[.313,.187,'#a89b86','mamposteria'],top:[.813,'liston','#8a7357',1.113],noRim:true}
 ]
-export const tapias=[...fonts,...muntaner,...escola,...cuartel,...montevideo,...molinas,...villa,...fobesa]
+
+// CP 655 and 656 · white sheeting on a wire fence and a grey double gate, from
+// the undated Catastro photos. The parcel line falls inside the track, so the
+// fence stands just behind it. The gate of 656 and both positions are estimated.
+const casetes=[
+ {id:'casetes-655',plot:655,source:'F655',a:[-1399.4,139.9],b:[-1385.2,141.35],entries:[leaf(10.213,4.813,1.513,'#8b9a90','barras',{recess:.086})],piers:[post(7.613,.147,1.713,'#8d9293'),post(12.813,.147,1.713,'#8d9293')]},
+ {id:'casetes-656',plot:656,source:'F656',a:[-1385.2,141.35],b:[-1371.4,142.9],entries:[leaf(11.713,3.213,1.513,'#8b9a90','barras',{recess:.086})],piers:[post(9.913,.147,1.713,'#8d9293'),post(13.513,.147,1.713,'#8d9293')]}
+].map(r=>({wall:[1.313,.113,'#ecebe6'],top:[.413,'cuadricula','#8d9293',1.713],noRim:true,...r}))
+export const tapias=[...casetes,...fonts,...muntaner,...escola,...cuartel,...montevideo,...molinas,...villa,...fobesa]

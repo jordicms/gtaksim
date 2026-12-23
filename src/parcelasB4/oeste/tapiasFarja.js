@@ -91,8 +91,9 @@ const treinta=[
    entries:[leaf(2.313,3.013,1.913,'#94683f','chapaVertical',{recess:.147,head:true,canopy:['#b8694a',4.013,2.287,.713],...patio})]},
  {id:'farja-30-retranqueo-oeste',plot:5482,source:'46an',a:[-599.3,236.2],b:[-599.9,234.2],wall:[1.813,.313,coral,'rustico']}
 ]
-// CP 5477. Site fence of a house that is not in the supplied map.
-const obra={id:'farja-obra',plot:5477,source:'46ao',a:[-522.6,236.6],b:[-568.3,234.8],wall:[.187,.187,'#bdb8ad','viejo'],top:[1.713,'alambre','#9a9d9b',2.413],noRim:true,stiles:[2.513,'#c9c5bb',.113],
+// CP 5477. Site fence of a house that is not in the supplied map. The parcel
+// line runs up to 1 m inside the carriageway; the fence of the 2024 photo does not.
+const obra={id:'farja-obra',plot:5477,source:'46ao',a:[-522.71,237.63],b:[-568.3,234.95],wall:[.187,.187,'#bdb8ad','viejo'],top:[1.713,'alambre','#9a9d9b',2.413],noRim:true,stiles:[2.513,'#c9c5bb',.113],
  entries:[leaf(27.413,3.813,1.813,'#8f9290','alambre',{recess:.113})]}
 export const tapiasFarja=[...camino,...portal,...senda,...solar,veintidos,...veinte,...punta,largo,...treinta,obra]
 const cut=(id,seg,key,source)=>['w',id,seg,key,0,1,source]

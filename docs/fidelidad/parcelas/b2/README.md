@@ -55,9 +55,9 @@ Montevideo no tiene aceras. Su llegada usa el arcén junto al seto de Uruguay 11
 
 ## Pendiente
 
-- Cinco persianas de Quatre Camins 24 sin acceso a pie, y seis huecos más con un coche delante. Detalle en [viario.md](viario.md).
-- Los rebajes del bordillo del 25 d'Abril no coinciden con los portillos nuevos.
-- El acceso de vehículos del 25 d'Abril, sin localizar.
+- Las cinco persianas de Quatre Camins 24 ya están libres y se alcanzan a pie. Detalle en [viario.md](viario.md).
+- El 25 d'Abril ya no tiene los rebajes heredados: los portillos son de peatones.
+- El acceso de vehículos del 25 d'Abril se ha situado en La Comba por la ortofoto. Falta confirmarlo con una foto de calle: [acabado de la zona B](../acabado-zona-b/README.md).
 - Traseras de La Comba y caras a los jardines, sin vista desde la calle.
 - Un bar cerrado en La Comba 4, y un bar y una tienda en CP 5830, que aparecen en las fotos y no en `locales.json`.
 

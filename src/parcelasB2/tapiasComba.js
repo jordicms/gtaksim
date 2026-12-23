@@ -44,7 +44,8 @@ const oeste=[
 // CP 5436 · 25 d'Abril. Beige footing and green mesh, one grey leaf a house.
 const malla={wall:[.613,.213,'#d9cdb6'],top:[1.187,'simple','#5d6b60',2.013],mesh:['cana','#5c7359',.021,1.113,1.813],noRim:true,stiles:[2.438,'#5d6b60',.047]}
 // Twelve inferred gardens stood behind this edge. One row replaces each of
-// them, so their panel and their collider go together; the kerb stays.
+// them, so their panel and their collider go together. The 2024 orthophoto
+// shows one unbroken pavement: these are doors for people, with no dropped kerb.
 const inicio=[-1276,-125.8],largo=97.871,punto=u=>[-1276+20.5*u/largo,-125.8-95.7*u/largo]
 const cortes=[0,14.245,19.112,23.99,28.863,33.698,38.591,43.465,48.338,53.158,58.031,65.388,72.672,77.492,97.871]
 const jardines=[undefined,19300,19304,19308,19312,19316,19319,19322,19326,19330,19334,19342,19346,undefined]
@@ -53,14 +54,16 @@ const puertas=Array.from({length:18},(_,k)=>10.573+4.877*k)
 const placas={0:[19299,0],13:[19357,3]}
 const este=jardines.map((yard,k)=>{
  const l=cortes[k],r=cortes[k+1],own=puertas.filter(u=>u>l&&u<r).map(u=>u-l)
- return {id:'abril-este-'+(k+1),plot:5436,source:'72q',a:k?punto(l):inicio,b:k<jardines.length-1?punto(r):[-1255.5,-221.5],...malla,...yard&&{yard,keepKerb:true},...placas[k]&&{frontage:placas[k]},
+ return {id:'abril-este-'+(k+1),plot:5436,source:'72q',a:k?punto(l):inicio,b:k<jardines.length-1?punto(r):[-1255.5,-221.5],...malla,...yard&&{yard},...placas[k]&&{frontage:placas[k]},
    entries:own.map(u=>leaf(u,1.013,1.713,'#767f84','chapaVertical',{recess:.113})),piers:own.flatMap(u=>[post(u-.687,.287,1.813,'#e6dcc8'),post(u+.687,.287,1.813,'#e6dcc8')])}
 })
 const abril=[
  ...este,
  {id:'abril-chaflan',plot:5436,source:'72q',a:[-1255.5,-221.5],b:[-1261,-229],...malla},
- {id:'abril-comba',plot:5436,source:'72q',a:[-1261,-229],b:[-1282.8,-231.298],...malla},
- {id:'abril-comba-2',plot:5436,source:'72q',a:[-1282.8,-231.298],b:[-1296.1,-232.7],...malla,yard:19350,keepKerb:true},
+ // The 2024 orthophoto shows a flat roof flush with the pavement here, cut off
+ // from the garden: read as the car entrance. Its door is estimated.
+ {id:'abril-comba',plot:5436,source:'72q',a:[-1261,-229],b:[-1296.1,-232.7],...malla,yard:19350,
+   entries:[leaf(17.013,4.213,1.813,'#767f84','chapaVertical',{recess:.113})],piers:[post(14.613,.287,1.913,'#e6dcc8'),post(19.413,.287,1.913,'#e6dcc8')]},
  {id:'abril-noroeste',plot:5436,source:'72q',a:[-1296.1,-232.7],b:[-1304.6,-226.6],...malla},
  {id:'abril-oeste',plot:5436,source:'72q',frontage:[19345,1],a:[-1304.6,-226.6],b:[-1325.4,-137],...malla},
  {id:'abril-suroeste',plot:5436,source:'72q',a:[-1325.4,-137],b:[-1320.1,-128.7],...malla},

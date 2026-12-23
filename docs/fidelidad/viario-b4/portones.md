@@ -41,7 +41,7 @@ Sin cambios, a falta de una prueba de calle:
 - **Bordillo de Tramuntana.** Sigue a 0,111 m ante las bocas. No se rebaja ningún tramo, tampoco ante la persiana del 14.
 - **Fondo del giro del 20 y transición del paseo.** Falta documentar el acabado del suelo. El eje de Tramuntana termina en (−540,3, 111,1).
 - **Paseo de la Sequiota (515062910).** Sigue siendo peatonal.
-- **Pasarela 169409389.** Faltan el canto y las protecciones laterales.
+- **Pasarela 169409389.** Hecha en el [acabado de la zona B](../parcelas/acabado-zona-b/README.md).
 - **Romerets (52099246).** Se conservan los 2,75 m del paso. No se prolonga la acera ni se supone el giro de un coche entre los setos.
 
 ## B4.3 a B4.6 · resueltos

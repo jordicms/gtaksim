@@ -93,4 +93,6 @@ Las vistas de abril de 2015 se sitúan en (−698,65 / 188,43), pero muestran co
 
 ### Sequiota · pasarela por detrás del número 20
 
+> **Actualizado.** La pasarela ya tiene tablero, largueros y pasamanos doble: [acabado de la zona B](../acabado-zona-b/README.md). Lo que sigue describe el estado anterior.
+
 La vía 169409389 tiene 2,00 m de ancho en la base. De (−580,500 / 131,500) a (−582,700 / 146,200) mide 14,86 m. Y de terreno 8,384 y 8,705 en los extremos, 8,591 en el centro. Son cotas del juego, no de la estructura real. En [el cruce](comparar.html#42-pasarela4) la trayectoria se lee como una franja al nivel del agua y se puede caminar fuera de ella. Faltan el canto y las protecciones laterales que se distinguen en 42cw. Comprobar la vegetación del cauce y la llegada perpendicular al paño de ladrillo. Cámara al lado del eje en −579,760 / 143,880, Y de suelo 8,588. No se toca el cauce ni se prolonga la valla de la vivienda sobre el paso.

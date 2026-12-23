@@ -40,15 +40,16 @@ export const perfiles=new Map([
  [223025594,[4,4.7,7.6,'b1']],
  comoA(23957917,'b1-eje'),
  // Romerets: entre tapias, con acera solo al lado de las casas
- [223025597,[4.6,0,4.6,'b1']],
- [586081294,[5,0,3.6,'b1']],
+ [223025597,[4.4,0,4.6,'b1']],
+ [586081294,[3.6,0,3.5,'b1']],
  [586081293,[5,0,0,'b1']],
  // Ferrocarril: dos carriles con eje pintado. La pista roja queda fuera.
  [563917383,[6.6,5.6,5.2,'b1-eje']],
  // Cremaller: un carril y una fila en línea junto a la tapia
  [24035207,[4.2,4.7,4.2,'b1']],
- // Farja oeste: calzada de 6 m con coches en línea sin marcar dentro
- [24018422,[6.2,4.6,0,'b1']],
+ // Farja oeste: calzada con coches en línea sin marcar dentro. La acera
+ // cambia de lado y falta donde la tapia da a la calzada.
+ [24018422,[4.8,4.4,3.7,'b1']],
  // Segunda parte · columnas −3 y −2
  // Farja este: un carril y batería bajo los árboles al sur
  [1154856032,[3.6,7.6,3.2,'b1']],
@@ -62,8 +63,9 @@ export const perfiles=new Map([
  // Ensanche ante Farja, con carril de giro. Se pinta solo el eje.
  [467794275,[8,7,6.7,'b1-eje']],
  [467794274,[8,7,6.7,'b1-eje']],
- // Remolins: tapia al norte de la calzada, acera estrecha al sur
- [24019529,[4.8,3.4,0,'b1']],
+ // Remolins: la tapia de Olímpia está a 3 m del eje. Con la calzada del
+ // mapa queda entre ambas la acera estrecha que se ve en la ortofoto.
+ [24019529,[4.4,3.25,0,'b1']],
  // Gregal: un carril, fila en línea sin marcar y paseo de palmeras
  [24019527,[3.4,3.2,4.3,'b1']],
  comoA(CORTE),comoA(169409383,'b1',CORTE),comoA(24842278,'b1',CORTE),
@@ -80,6 +82,15 @@ export const perfiles=new Map([
  [24884002,[3.3,0,0,'b1-hormigon']],
  [24884003,[3.3,0,0,'b1']],
  [24884004,[3.2,0,0,'b1']]
+])
+
+// Romerets, a los dos lados de Farja: el eje del mapa va pegado a las casas.
+// La calzada real queda entre 0,5 y 0,8 m al norte, y junto a los setos hay
+// una acera de 1,6 m. Los nudos no se mueven (PNOA 2024-07). El primer punto
+// tras Farja queda a 14 m del nudo: más cerca, la ruta no redondea el giro.
+export const ejes=new Map([
+ [586081294,[[-689.8,225.5],[-680.9,236.58],[-651.85,275.79],[-647.2,283],[-643.1,288.5]]],
+ [223025597,[[-751.3,165.3],[-745.5,177.5],[-741.3,184.4],[-731,195],[-726.4,199.7],[-721.82,201.96],[-714.72,205.68],[-709.49,208.59],[-703.5,213]]]
 ])
 
 // Callejones de unos 3,3 m con doble sentido en el mapa: dos coches no se
@@ -127,6 +138,14 @@ export const aparcamiento=[
  [24019527,1,-440,-376,2,'unpainted'],[24019527,1,-362,-251,2,'unpainted'],[24019527,1,-231,-205,2,'unpainted']
 ]
 
+// Trasdós por puntos: metros por la vía y metros desde el eje.
+const fondo=(...q)=>(r,s)=>{
+ let i=1
+ while(i<q.length-1&&q[i][0]<s)i++
+ const [a,u]=q[i-1],[b,v]=q[i]
+ return u+(v-u)*Math.min(1,Math.max(0,(s-a)/(b-a)))
+}
+
 // Gregal: el paseo norte mide unos 6 m entre X ≈ −240 y −350.
 // La calzada este de Miquel Peris y su pasillo forman una sola banda de
 // asfalto: no hay acera entre ambos.
@@ -141,6 +160,15 @@ export const aceras=[[24019527,-1,(r,s)=>s>40&&s<150?8:3.2],[223025593,1,()=>0],
  [169409381,-1,(r,s)=>s>146?3.1:3.74],
  [24003378,1,(r,s)=>s>100&&s<109?3.7:3.86],
  [467794277,-1,()=>7.4],
+ // Farja oeste: hasta la tapia de cada tramo, y nada donde no hay acera
+ // ni ante la puerta de Farja 20, que sale hasta el bordillo
+ [24018422,-1,fondo([0,4.4],[11,4.4],[33,3.65],[34.9,3.65],[35,0],[139.9,0],[140,3.3],[148,3.55],[176,3.5],[205,3.3],[244,3.3])],
+ [24018422,1,fondo([0,3.4],[27,3.45],[47.9,3.65],[48,0],[96.9,0],[97,3.7],[120.8,3.15],[120.9,0],[126.2,0],[126.3,3.15],[171,3.2],[196,3.7],[204.9,3.7],[205,0])],
+ // Remolins: la tapia se acerca 0,2 m en Olímpia
+ [24019529,-1,fondo([100,3.05],[160,3.2],[262,3.25])],
+ // Romerets: hasta el seto
+ [223025597,1,fondo([50,4.6],[53,4.6],[57,3.95],[62,3.2],[70,2.5])],
+ [586081294,1,fondo([0,3.5],[20,3.6],[62,3.25],[68,3.6])],
  [1154856032,1,()=>2.9]]
 
 // La Corte: sigue el carril bici rojo de A, al este y a cota de calzada.

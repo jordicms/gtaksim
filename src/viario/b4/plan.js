@@ -3,7 +3,9 @@ import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {move} from '../../geo.js'
 import {cierre,verja} from './pasaje.js'
-import {perfiles,acceso,sustituidas,limites,enB4,aparcamiento,pasos,bocas,aceras,carriles,glorietas} from './secciones.js'
+import {plaza,mobiliarioPlaza,juegosPlaza} from './plaza.js'
+import {puente,barandas,pisaPuente} from './puente.js'
+import {perfiles,acceso,sustituidas,limites,enB4,aparcamiento,pasos,bocas,aceras,carriles,glorietas,ejes} from './secciones.js'
 
 // Banda de estacionamiento frente a cada portón medido de B4.1, a lo
 // ancho de la hoja: X, Z de la boca, giro hacia la calle, retiro del
@@ -76,12 +78,14 @@ export const despejadas=[[-849.098,157.909],[-841.508,158.294],
 
 // El lote B4 es un plan aparte con la misma forma que los anteriores.
 export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enB4,
- parking:aparcamiento,fronts:portones,crossings:pasos,mouths:bocas,walks:aceras,cycles:carriles,rings:glorietas,
+ parking:aparcamiento,fronts:portones,crossings:pasos,mouths:bocas,walks:aceras,cycles:carriles,rings:glorietas,traces:ejes,
  draw(vista){
    marcasLote(vista)
    dibujaGlorietas(glorietas,vista)
    verja(vista)
- },islands:[cierre],mapped:true}
+   plaza(vista)
+   puente(vista)
+ },islands:[cierre,...juegosPlaza,...barandas],configure:pisaPuente,fittings:mobiliarioPlaza,mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
  despeja(despejadas,obstacles,parked)
