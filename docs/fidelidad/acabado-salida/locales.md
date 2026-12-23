@@ -22,9 +22,9 @@ Se ven con `Brisa.html?acabado`; la tecla U vuelve a lo de antes. Sin `?acabado`
 | Triángulos propios | 150.000 / 25.000 | 22.000 a 47.000 | 11.000 a 19.000 |
 | Llamadas propias | 15 / 5 | 8 | 4 |
 | Tiempo por cuadro | 1,5 / 0,3 ms | unos 0,5 ms | unos 0,3 ms |
-| Memoria | 10 MB | 9,8 MB | 7,2 MB |
+| Memoria | 10 MB | 9,8 MB | 7,3 MB |
 
-El tiempo se ha medido alternando con y sin locales, con el ordenador ocupado por otras tareas: es orientativo, y en móvil queda justo en el límite. El perfil móvil es simulado; no se ha probado en un teléfono. La versión ligera se levanta poco a poco al entrar y la completa, de local en local al acercarse.
+El tiempo se ha medido alternando con y sin locales, con el ordenador ocupado por otras tareas: es orientativo, y en móvil queda justo en el límite. El perfil móvil es simulado; no se ha probado en un teléfono. La versión ligera de los 96 cuesta unos 0,3 s y se levanta poco a poco al entrar; la completa, de local en local al acercarse.
 
 ## Pendiente
 
