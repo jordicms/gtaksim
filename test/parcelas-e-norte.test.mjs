@@ -78,3 +78,11 @@ test('E norte · todas las puertas y portones se alcanzan a pie desde su acera',
  // Todas por geometría; andando de verdad, una finca de cada ocho.
  checkDoors(rows.filter(r=>r.entries).filter((r,i)=>i%8===0))
 })
+
+test('La Òpera queda cerrada por Jaume I y abre a los coches al norte',()=>{
+ const [sur,jaume]=['o0','o1'].map(j=>limitesENorte.find(r=>r.id==='enorte-4811-'+j))
+ assert.deepEqual(sur.b,jaume.a)
+ assert.equal(jaume.entries.length,1)
+ for(const z of [1290,1305,1320])assert.ok(s.blocked(-420,z,.4),'abierto en Z '+z)
+ for(const z of [1283,1290,1305,1320])assert.ok(!s.blocked(-418.6,z,.32),'acera cortada en Z '+z)
+})

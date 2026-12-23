@@ -126,14 +126,19 @@ En C1, C2, C3 y B5 había aceras donde no cabía una persona de 0,32 m de radio.
 | CP 5035, Frares | −553,15 / 980,89 | Libre. **Estimado:** lo tapan los árboles. |
 | CP 4812, Matilde Salvador | −685,81 y −681,99 / 1287 | Se quitan los dos portones: ahí hay un seto y una piscina. |
 
-### Cierre nuevo
+### Cierres nuevos
 
 Frares, CP 4991: faltaban los lados de Lluís Vives y Castell Sufera. El muro crema y el portón verde de Lluís Vives salen de la foto del Catastro que cita la sesión de costuras. La altura, el seto, el sitio del portón y todo el lado de Castell Sufera son **estimados**.
+
+La Òpera, CP 4811: faltaba el lado de Jaume I y el final de Matilde Salvador, desde X −452 hasta la esquina. El muro gris con chapa perforada sale de la foto de Matilde Salvador que cita la sesión de costuras. El seto y la entrada de coches de Jaume I (Z 1281…1285) se ven en la ortofoto. La altura y la hoja del portón son **estimadas**. El cierre va por la línea del Catastro; en la ortofoto el seto acaba cerca de 1 m más adentro.
+
+Gimeno Tomás, CP 4400: se quitan los siete primeros frentes. Los sustituye el muro de contención de la rama `claude/acabado-calles`.
 
 | | |
 |---|---|
 | Albacete, CP 4913 | ![](comparativas/albacete-4913.jpg) |
 | Lluís Vives, CP 4991 | ![](comparativas/vives-4991.jpg) |
 | Castell Sufera, CP 4991 | ![](comparativas/sufera-4991.jpg) |
+| Jaume I, CP 4811 | ![](comparativas/opera-4811.jpg) |
 | Jaume I, CP 4910 | ![](comparativas/jaume-4910.jpg) |
 | Girona, C1 | ![](comparativas/girona-c1.jpg) |
