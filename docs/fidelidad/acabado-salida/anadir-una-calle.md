@@ -77,3 +77,12 @@ Son para **todo lo que se tiene cerca a la vez**, no por calle.
 - Las caras sin registro medido salen estimadas y sobrias. Medirlas mejora más que cualquier retoque.
 - Dos calles paralelas muy juntas no caben enteras. La que da la espalda y la calle en la que no se está piden sitio como si quedasen a más del doble (`relego`, en `tramo.js`).
 - Si una fachada nueva pierde algo que la antigua tenía, mira si su registro lleva una pieza que falta en `fachada/anadidos.js`.
+
+## Recorte de lo que no se ve
+
+Con la calle terminada, `node scripts/acabado/oculto.mjs <calle>` apunta qué piezas no asoman desde cada casilla de 8 m y lo guarda en `vista.js`. Se enlaza en `calle.js` con `vista`. Hoy lo tiene Sant Tomàs.
+
+- Una pieza nueva o cambiada se dibuja siempre. Si se quita o se abre una casa, hay que repetir la lista: lo que tapaba seguiría sin verse.
+- Vale desde la bici, a pie y en coche. Con la cámara a más de 5,5 m del suelo se dibuja todo.
+- Además, en el ordenador la sombra de lo que no se mueve se guarda y se reutiliza.
+- Para comparar: tecla O, `?acabado&recorte=no` o `node scripts/acabado/recorte.mjs [pc|movil] [sitio]`.

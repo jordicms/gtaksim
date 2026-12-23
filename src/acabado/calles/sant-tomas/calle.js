@@ -1,10 +1,13 @@
 import {caras} from './caras.js'
+import vista from './vista.js'
 
 // Carrer Sant Tomàs entero, de la salida al cruce sur.
 export default {
  id:'sant-tomas',nombre:'Carrer Sant Tomàs',
  // Donde manda el acabado. Fuera se apaga poco a poco en 24 m.
  marco:{x0:-1085,x1:-865,z0:-535,z1:22},
+ // Qué piezas no se ven desde cada trozo: scripts/acabado/oculto.mjs.
+ vista,
  fachadas:{
    caras,marco:{x0:-1055,x1:-835,z0:-565,z1:50},
    // Desde dónde mira scripts/acabado/fachadas.mjs para hacer la lista.

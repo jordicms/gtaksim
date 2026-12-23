@@ -33,8 +33,11 @@ export function pantallaLimpia(cambiar,activo){
  let quieto=0,toque=-1e9,texto=''
  // El pulgar que pedalea va abajo: solo cuenta tocar la mitad de arriba.
  addEventListener('pointerdown',e=>{if(e.clientY<innerHeight*.45)toque=performance.now()},true)
+ let vuelve
  return {
    dentro:true,
+   // Un texto breve en el propio botón.
+   aviso(t){boton.textContent=t;clearTimeout(vuelve);vuelve=setTimeout(rotulo,1600)},
    activar(si){hud.classList.toggle('sobria',si);if(!si)hud.classList.remove('limpia');rotulo()},
    cuadro(s){
      const rueda=s.riding()&&!s.foot&&!s.flight&&!s.room&&!s.dialog

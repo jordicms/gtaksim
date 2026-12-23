@@ -17,6 +17,8 @@ import {montar as gente} from '../gente/indice.js'
 import {montar as vida} from '../vida/indice.js'
 import {montar as coches} from '../coches/indice.js'
 import {montar as propio} from '../propio.js'
+import {recorte} from '../vista/oculto.js'
+import {sombrasFijas} from '../vista/sombras.js'
 
 // Acabado de las calles registradas en src/acabado/calles/. Solo existe con ?acabado en la dirección:
 // sin él, el juego no carga nada de esto ni cambia un solo material.
@@ -32,6 +34,8 @@ export function piloto(map,maps){
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
  const grupos=[],bloques=[]
  vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
+ // La tecla O, o `recorte=no` en la dirección, vuelven a dibujarlo todo para comparar.
+ let recorta=new URLSearchParams(location.search).get('recorte')!=='no',oculto,fijas
  let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[],obra=obras(),dentro=new Set()
  let turno=0,ligero=false
@@ -71,6 +75,12 @@ export function piloto(map,maps){
      buscarBombillas(ctx.scene)
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
      casas=tramo(ctx,maps,small)
+     if(!small)fijas=sombrasFijas(ctx.scene,ctx.renderer,ctx.sun)
+     oculto=recorte(ctx.scene,altura,ctx.renderer)
+     addEventListener('keydown',e=>{
+       if(e.code!=='KeyO'||e.repeat||e.metaKey||e.altKey||e.ctrlKey||e.target?.matches?.('input,textarea,select'))return
+       recorta=!recorta;pantalla.aviso('Recorte · '+(recorta?'sí':'no'))
+     })
      for(const g of grupos.splice(0))casas.levantar(g)
      partes=[locales,suelo,gente,vida,coches,propio].map(f=>f({...ctx,map,maps,mat,s,small,bloques,obra}))
      reloj=horas(ctx,partes[0].locales)
@@ -79,7 +89,7 @@ export function piloto(map,maps){
      terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
@@ -93,7 +103,9 @@ export function piloto(map,maps){
        // De camino, a ratos; si se llega de golpe, deprisa.
        if(obra.pendientes)obra.trabajar(performance.now()+(enAlguna(x,z,60)?8:ligero?.8:1.2))
      }
+     fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)
+     oculto.actualizar(camera,!!q&&recorta&&!s.room)
      casas.actualizar(camera,!!q,rhythm)
      for(const p of partes)p.actualizar(rhythm,!!q)
      if(!q){reloj.apagar();renderer.toneMappingExposure=1.065;return}
