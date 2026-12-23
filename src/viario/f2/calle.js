@@ -1,0 +1,35 @@
+import {dist} from '../../geo.js'
+import * as v from './secciones.js'
+
+// Carril por el que se circula, desde el eje y a la derecha de la marcha.
+const carriles=[
+ [v.ribaltaSur,1.55],[v.ribalta,0],[v.apostol,-.8],[v.fleming,-.05],[v.pobla,-.6],[v.xert,.7],[v.xertMar,.3],
+ [v.delicias,.1],[v.benlliure,-.9],[v.ramon,.45],[v.ramonSur,-.2],[v.forcall,.4],[v.toll,.9],[v.mohinoMar,.3],
+ [v.ribaltaViva,0],[v.servet,0],[v.morella,.4,-.4],[v.ibn,1,-1]
+]
+export const estrechas=[v.ribaltaViva,v.servet,v.ibn,v.morella]
+export function configura(plan,map){
+ const {runs,repainted,marks}=plan
+ for(const t of runs.values()){
+   t.lit=true
+   t.tiles={color:'#cfc9bc'}
+   if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
+   // Donde el eje sale del ámbito el bordillo baja hasta la calle general.
+   for(const s of [0,t.length]){
+     const q=t.at(s),via=map.roads.find(r=>r.id===t.id)
+     if(![via.p[0],via.p.at(-1)].some(p=>dist(p,q)<.3))t.cuts.push({s,width:.44,joined:true})
+   }
+ }
+ for(const [x,z]of map.crossings)if(v.enF2(x,z)&&marks.some(m=>dist(m.p,[x,z])<4.5))repainted.add(x+','+z)
+ const carril=(id,ida,vuelta=ida)=>{
+   const r=runs.get(id)
+   if(!r)return
+   const en=(al,a,b)=>al?v.paso(id,a,b,ida):-v.paso(id,a,b,-vuelta)
+   r.lane=(al,_,e)=>e?en(al,e.from.p[r.axis],e.to.p[r.axis]):al?ida:vuelta
+   r.guide=(al,_,i,s)=>{const n=r.at(s)[r.axis];return en(al,n-9,n+9)}
+ }
+ for(const c of carriles)carril(...c)
+ for(const id of [v.mohinoA,v.mohinoB,v.mohinoC,v.mohinoD,v.mohinoE])carril(id,1.75)
+ for(const id of [v.mohinoA,v.mohinoB,v.mohinoC,v.mohinoD,v.mohinoE])if(runs.get(id))runs.get(id).tiles={color:'#d9c3b1'}
+ plan.singleLane=estrechas.filter(id=>runs.has(id)).map(id=>[id])
+}

@@ -1,0 +1,10 @@
+[
+{"id":"f1-ribalta-norte","camara":[-55,3.2,2893],"mira":[-85,3,3010]},
+{"id":"f1-ribalta-sur","camara":[-22,4,2722],"mira":[-36,4,2810]},
+{"id":"f1-fleming","camara":[86,3.2,3149],"mira":[56,5,3104]},
+{"id":"f1-apostol","camara":[30,3.2,2897],"mira":[66,6,2952]},
+{"id":"f1-delicias","camara":[78,3.2,3060],"mira":[104,5,3004]},
+{"id":"f1-pobla","camara":[-60,3.4,3131],"mira":[10,3,3140]},
+{"id":"f1-xert","camara":[160,3,3131],"mira":[60,3,3200]},
+{"id":"f1-torres","camara":[215,5,3085],"mira":[215,14,3140]}
+]
