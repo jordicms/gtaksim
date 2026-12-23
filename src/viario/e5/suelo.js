@@ -1,3 +1,4 @@
+import {dibujaPasarela} from './pasarela.js'
 import {marcasLote} from '../marcas.js'
 import {trazos,firmeSinAcera,margenes,plataforma} from '../trazos.js'
 import {nacional,nacionalSalida,nacionalTres,nacionalCierre,nacionalSur,salida,gimeno,aquarama,caserio,perimetro,recinto} from './secciones.js'
@@ -15,6 +16,7 @@ export function dibuja(view){
  marcasLote(view)
  firmeSinAcera(view)
  for(const filas of explanadas)plataforma(filas,gravel,height,'#b6b3aa',.01)
+ dibujaPasarela(view)
  const {marca,barra,rumbo,cebreado}=trazos(view)
  // N-340: eje, arcenes y el tercer carril que recoge a los que salen.
  marca(nacional,0,{trazo:3.4,paso:8.6});marca(nacionalSur,0,{trazo:3.4,paso:8.6});marca(nacionalSalida,0,{trazo:3.4,paso:8.6})

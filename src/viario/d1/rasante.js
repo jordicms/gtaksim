@@ -3,7 +3,7 @@ import {taludEscala} from './escalera.js'
 // Los dos perfiles cruzan a distinta altura. Las referencias de los
 // tableros son los extremos de los tramos centrales, en metros de juego.
 // El MDT05 no distingue en una misma celda el carril inferior del superior.
-function tramo(x,z,u,v,semi,desde,hasta,corte){
+export function tramo(x,z,u,v,semi,desde,hasta,corte){
  const l=Math.hypot(u-x,v-z),dx=(u-x)/l,dz=(v-z)/l
  const centro=[(x+u)/2,(z+v)/2]
  const s=(a,b)=>(a-centro[0])*dx+(b-centro[1])*dz
@@ -28,7 +28,7 @@ const viaTren=(x,z)=>x+1578.18-(z-595.35)*.04
 export const nacional=tramo(-1156.3,605.5,-1145.9,633.4,7.53,-4.98,8.48)
 export const ferrocarril=tramo(-1594.7,612.1,-1562,578.6,5.08,-11.12,11.12,viaTren)
 export const defensasBajas=[nacional.desde+.62,nacional.hasta-.62]
-const mezcla=(h,c,f)=>{
+export const mezcla=(h,c,f)=>{
  if(f<=0)return h
  if(f>=1)return c
  return h+(c-h)*f*f*(3-2*f)

@@ -14,7 +14,11 @@ D8 cubre Z 1080 a 1260 desde la vía del tren hasta [D6](../d6/README.md). Los a
 
 **Rasantes.** El camino al sur de Aquarama bajaba 1,5 m en 15 m. Ahora los baja en 95 m, con menos del 3 %. Las plataformas del parque no cambian de cota.
 
+**Paso sobre la vía.** Seixa cruza el tren por un puente y la vía va hundida en su zanja. Tiene [ficha y parejas propias](puente/README.md).
+
 **Aparcamiento.** El asfalto general asomaba a través del pavimento de Aquarama. Ya no se dibuja debajo.
+
+**Tráfico.** El camino estrecho del Tossalet a Seixa se bloqueaba junto a (−1420, 1100) hasta 157 s. Ahora se cruzan dos coches en las rectas y los codos se pasan por turno, también el encuentro con Seixa: 8 s de espera máxima en diez tandas.
 
 ## Estimado
 
@@ -22,7 +26,6 @@ D8 cubre Z 1080 a 1260 desde la vía del tren hasta [D6](../d6/README.md). Los a
 
 ## Pendiente
 
-- **Paso sobre la vía.** En la realidad Seixa cruza por un puente. El juego la cruza a nivel, como antes. [E5](../e5/README.md) describe lo que hace falta.
 - **Acera de franjas al sur de Aquarama.** En el juego, el parque ocupa unos 20 m más hacia el sur que en la ortofoto y no deja sitio.
 
 ## Comprobado

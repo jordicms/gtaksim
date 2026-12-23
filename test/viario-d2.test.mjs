@@ -7,6 +7,7 @@ import {simulation} from '../src/sim.js'
 import {edge,outer,opening,rise} from '../src/viario/curbs.js'
 import {runningLane} from '../src/viario/traffic.js'
 import {priorities} from '../src/traffic.js'
+import {fluye} from './comun-viario.mjs'
 import {sinEspigon} from '../src/viario/d2/rasante.js'
 import {lateral,aquarama,frares,urbana,mar,tren,salida,bici,albacete,pasqual,torres,sufera,
  vents,explanada,nacional,perfiles,enD2,glorietas} from '../src/viario/d2/secciones.js'
@@ -179,4 +180,9 @@ test('D2 · donde una acera termina, la loseta no cruza la calzada',()=>{
    for(const [x,,z] of puntos)if(dist(p,[x,z])<6)
      assert.ok(Math.abs(r.project(x,z).offset)>r.w/2-.02,id+' con loseta en el carril en '+[x,z])
  }
+})
+
+test('D2 · la pista de poniente y la glorieta de Jaume I no se bloquean',()=>{
+ fluye({game},[-959.13,890.24],[-1121,925])
+ fluye({game},[-330.02,1027.72],[-412,990],{segundos:75})
 })

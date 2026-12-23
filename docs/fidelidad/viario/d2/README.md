@@ -84,6 +84,15 @@ D2 llega hasta la avenida con el STOP y dos aceras. Ferrandis, su bici roja, la 
 
 Vistas: [frares-mar](comparar.html#frares-mar), [cruce](comparar.html#cruce), [estrecho](comparar.html#estrecho).
 
+## Tráfico
+
+Dos atascos no se deshacían solos y ya no se forman. Medidos con las mismas diez semillas, tres minutos cada una:
+
+| Sitio | Causa | Espera máxima antes | Ahora |
+|---|---|---:|---:|
+| Pista de poniente, (−1120, 928) | Dos coches de frente en un codo estrecho junto a la salida de Repsol, y quien sale de Repsol metía el morro en la N-340. | 176 s | 15 s |
+| Glorieta de Jaume I, (−414, 988) | El mapa une la entrada y la salida en un punto y los coches se cruzaban de morro. Ahora cada uno va por su lado de la isleta. | 130 s | 6 s |
+
 ## Qué se ha dejado fuera
 
 - **Avinguda de Ferrandis Salvador** (23995838 y su bici 95948733) y la **madera** (1585525383). Ya las dibuja otro módulo.

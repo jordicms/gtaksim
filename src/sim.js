@@ -3,6 +3,7 @@ import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedEx
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
 import {garageDoor,inBay} from './ferrocarril.js'
 import {niveles} from './viario/d1/niveles.js'
+import {pasarela} from './viario/e5/pasarela.js'
 import {bridgeLevels} from './comba.js'
 import {rides} from './rides.js'
 import {tideSections} from './strand.js'
@@ -202,7 +203,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // actual step prevents a trip, rescue or restart carrying the flag.
  const pass=inland?.pass
  bridge=s.bridge=withDrives(s,bridgeLevels(s,pass,inland?.height),lotPlan(map),pass?.roadHeight)
- if(viario?.d1)bridge=s.bridge=niveles(s,bridge,inland.height)
+ if(viario?.d1)bridge=s.bridge=pasarela(s,niveles(s,bridge,inland.height),inland.height)
  let lowerStep
  Object.defineProperty(s,'underpass',{get:()=>!!s.foot&&s.foot===lowerStep})
  s.physics=freePhysics(s,pass?.roadHeight||inland?.height,notify)

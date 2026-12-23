@@ -1,33 +1,38 @@
 import {collides,segment} from '../../geo.js'
 import {nacional,ferrocarril,cotaN,cotaCV,cercaDesnivel,defensasBajas} from './rasante.js'
 
-// Los dos cortes se resuelven sin obstáculos 2D entre pisos. El resto
+import {paso,cotaPaso,cercaPaso} from '../d8/rasante.js'
+import {pilares} from '../d8/puente.js'
+
+// Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
 // de la ciudad conserva las reglas de la Comba y de las rampas privadas.
 const a={...nacional,id:170245644,cota:cotaN,pretil:.425,
  rampas:new Set([214434078,170245647,170245651,1536899606]),
- inferiores:new Set([373006095,373006099,373015195]),nombre:'Enlace de la N-340'}
+ inferiores:new Set([373006095,373006099,373015195]),nombre:'Enlace de la N-340',
+ caja:[-1183,-1115,563,646]}
 const b={...ferrocarril,id:23926801,cota:cotaCV,pretil:.37,
- rampas:new Set([24277651,24030353]),inferiores:new Set(),nombre:'Pont del ferrocarril'}
+ rampas:new Set([24277651,24030353]),inferiores:new Set(),nombre:'Pont del ferrocarril',
+ caja:[-1615,-1539,563,646]}
+// Seixa, sobre la misma vía. Las dos sendas verdes salen de sus extremos.
+const c={...paso,id:23972586,cota:cotaPaso,pretil:.34,
+ rampas:new Set([24260216,671904213,133524498,586081122]),inferiores:new Set(),nombre:'Pont de Seixa',
+ caja:[-1592,-1516,1190,1258],muros:[...paso.estribos,...pilares.map(t=>t.p)]}
+const pasos=[a,b,c]
 
-const zona=p=>{
- if(!p||p[1]<563||p[1]>646)return
- const x=p[0]
- if(x> -1183&&x< -1115)return a
- if(x> -1615&&x< -1539)return b
-}
+const zona=p=>p&&pasos.find(({caja:[x,u,z,v]})=>p[0]>x&&p[0]<u&&p[1]>=z&&p[1]<=v)
 const superior=(p,r)=>r?.id===p.id
 
 export function niveles(s,base,terreno){
  if(!base)return base
- const enlaces=s.net.edges.filter(e=>superior(a,e.r)||superior(b,e.r)||a.inferiores.has(e.r.id))
+ const enlaces=s.net.edges.filter(e=>pasos.some(p=>superior(p,e.r)||p.inferiores.has(e.r.id)))
  // Consultar la cota en la rueda, no la del centro del vehículo.
  // Al pasar una junta, el otro eje aún puede estar sobre el vano.
  const tablero=p=>(x,z)=>{
    const t=p.s(x,z)
    return Math.abs(t)<=p.l/2?p.cota(t):terreno(x,z)
  }
- const n340=tablero(a),cv147=tablero(b)
- const superiorEn=p=>p===a?n340:cv147
+ const tableros=new Map(pasos.map(p=>[p,tablero(p)]))
+ const superiorEn=p=>tableros.get(p)
  const lugar=v=>!v||v===s?s.car:v.p||v
  let coche=false,pie=false
  const llega=(pos,arriba)=>{
@@ -113,13 +118,13 @@ export function niveles(s,base,terreno){
      const u=Math.max(0,Math.min(g-defensasBajas[0],defensasBajas[1]-g)-.071)
      if(u*u+Math.max(0,w-p.ancho)**2<r*r)return false
    }
-   if(g>p.desde+r*1.001&&g<p.hasta-r*1.001)return true
-   return !p.estribos.some(m=>collides(m,...q,r))
+   if(!p.muros&&g>p.desde+r*1.001&&g<p.hasta-r*1.001)return true
+   return !(p.muros??p.estribos).some(m=>collides(m,...q,r))
  }
  return {...base,update,high,under,different,heightFor,routeHeight,matches,linkFor,allows,
    passage(q){return zona(q)?.nombre},
-   grade(q){if(cercaDesnivel(...q,0))return heightFor(s)},
-   travel(r){base.travel(r);coche=superior(a,r)||superior(b,r);pie=false;update()},
+   grade(q){if(cercaDesnivel(...q,0)||cercaPaso(...q,0))return heightFor(s)},
+   travel(r){base.travel(r);coche=pasos.some(p=>superior(p,r));pie=false;update()},
    exit(){base.exit();pie=coche},
    board(v){base.board(v);coche=high(v);pie=false;update()}}
 }

@@ -1,3 +1,4 @@
+import {puenteSeixa} from './puente.js'
 import {marcasLote} from '../marcas.js'
 import {trazos,firmeSinAcera,margenes,plataforma} from '../trazos.js'
 import {nacional,aquarama,seixa,poniente,borde,bordeSur} from './secciones.js'
@@ -16,6 +17,7 @@ export function dibuja(view){
  marcasLote(view)
  firmeSinAcera(view)
  for(const filas of explanadas)plataforma(filas,gravel,height,'#b6b3aa',.01)
+ puenteSeixa(view)
  const {marca}=trazos(view)
  // N-340 y acceso a Aquarama con la pintura de D2.
  marca(nacional,0,{trazo:3.4,paso:8.6})
