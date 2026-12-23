@@ -3,6 +3,7 @@ import {nacional,ferrocarril,cotaN,cotaCV,cercaDesnivel,defensasBajas} from './r
 
 import {paso,cotaPaso,cercaPaso} from '../d8/rasante.js'
 import {pilares} from '../d8/puente.js'
+import {paso as gimeno,calzada} from '../e2/rasante.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
 // de la ciudad conserva las reglas de la Comba y de las rampas privadas.
@@ -17,7 +18,12 @@ const b={...ferrocarril,id:23926801,cota:cotaCV,pretil:.37,
 const c={...paso,id:23972586,cota:cotaPaso,pretil:.34,
  rampas:new Set([24260216,671904213,133524498,586081122]),inferiores:new Set(),nombre:'Pont de Seixa',
  caja:[-1592,-1516,1190,1258],muros:[...paso.estribos,...pilares.map(t=>t.p)]}
-const pasos=[a,b,c]
+// Gimeno Tomás, sobre la senda del antiguo ferrocarril. La acera sigue por
+// arriba. `acera` es su resalte, `bionda` la separa y `suelo` da la cota en los dos ejes.
+const d={...gimeno,id:101972181,suelo:calzada,pretil:.41,
+ rampas:new Set([23945574,101972176]),inferiores:new Set(),nombre:'Pont de Gimeno Tomàs',
+ caja:[-771,-738,1428,1462],acera:(t,d)=>d>1.4&&d<3.55?.12:0,bionda:1.63}
+const pasos=[a,b,c,d]
 
 const zona=p=>p&&pasos.find(({caja:[x,u,z,v]})=>p[0]>x&&p[0]<u&&p[1]>=z&&p[1]<=v)
 const superior=(p,r)=>r?.id===p.id
@@ -29,6 +35,7 @@ export function niveles(s,base,terreno){
  // Al pasar una junta, el otro eje aún puede estar sobre el vano.
  const tablero=p=>(x,z)=>{
    const t=p.s(x,z)
+   if(p.suelo)return Math.abs(t)<=p.l/2?p.suelo(x,z):terreno(x,z)
    return Math.abs(t)<=p.l/2?p.cota(t):terreno(x,z)
  }
  const tableros=new Map(pasos.map(p=>[p,tablero(p)]))
@@ -51,6 +58,8 @@ export function niveles(s,base,terreno){
    if(!p)return base.high(v)
    if(!v||v===s||v===s.car)return coche
    if(v===s.foot)return pie
+   // Quien pasea por la acera de un viaducto no lleva arista.
+   if(v.line&&p.suelo)return Math.abs(p.d(...v.p))<=p.semi
    // El centro del coche ya cambia de arista cuando el otro eje
    // sigue sobre el tablero. La rampa pertenece al mismo nivel.
    return v.onBridge??(superior(p,v.e?.r)||p.rampas.has(v.e?.r.id))
@@ -105,15 +114,18 @@ export function niveles(s,base,terreno){
  function allows(q,r,v=s){
    const p=zona(q)
    if(!p)return base.allows(q,r,v)
-   const w=Math.abs(p.d(...q)),t=p.s(...q)
+   const w=Math.abs(p.d(...q)),t=p.s(...q),g=p.portal(...q)
    if(w>p.ancho+r||Math.abs(t)>p.l/2+r)return true
    if(high(v)){
-     const u=Math.max(0,Math.abs(t)-p.l/2)
+     if(p.bionda&&g>p.desde&&g<p.hasta&&Math.abs(p.d(...q)-p.bionda)<r+.08)return false
+   const u=Math.max(0,Math.abs(t)-p.l/2)
      return w+Math.sqrt(Math.max(0,r*r-u*u))<=p.semi-p.pretil
    }
    // Los aleros de la boca y los extremos de las defensas no son
    // paredes invisibles más allá del último poste.
-   const g=p.portal(...q)
+   // Entre muros, el terreno ya está a la cota de la calle fuera del vano. Desde
+   // la senda solo se tocan las dos caras del vano.
+   if(p.suelo)return w>p.semi+r||g<=p.desde||g>=p.hasta||g>p.desde+r&&g<p.hasta-r
    if(p===a&&g>=p.desde&&g<=p.hasta){
      const u=Math.max(0,Math.min(g-defensasBajas[0],defensasBajas[1]-g)-.071)
      if(u*u+Math.max(0,w-p.ancho)**2<r*r)return false
@@ -123,6 +135,11 @@ export function niveles(s,base,terreno){
  }
  return {...base,update,high,under,different,heightFor,routeHeight,matches,linkFor,allows,
    passage(q){return zona(q)?.nombre},
+   pavement(q){
+     const p=zona(q)
+     if(!p)return base.pavement?.(q)??0
+     return p.acera&&Math.abs(p.s(...q))<=p.l/2?p.acera(p.s(...q),p.d(...q)):0
+   },
    grade(q){if(cercaDesnivel(...q,0)||cercaPaso(...q,0))return heightFor(s)},
    travel(r){base.travel(r);coche=pasos.some(p=>superior(p,r));pie=false;update()},
    exit(){base.exit();pie=coche},

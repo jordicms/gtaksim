@@ -28,12 +28,14 @@ Medidas en metros del juego, con el viario de E que está en `main` (`bec91ac2`)
 | CP 4535 | Almenara, X −475 a −467 / Z 1907 a 1936 | 1,51 m |
 | CP 4430 | Aín, X −665 a −660 / Z 1963 a 1981 | 1,50 m |
 
+**CP 4606, Almenara:** revisado con la ortofoto de 2024. El eje y los coches aparcados están bien. La línea del Catastro pasa por delante de los coches, a 1,5–2,5 m del eje, y el seto real está detrás, a 5,7–6,1 m. El muro se queda detrás de la acera.
+
 Otras siete fincas ceden 1 m o menos: 4536, 4608, 4609, 4610, 4611, 4614 y un segundo frente de 4607.
 
 ## Paso de los coches
 
 Ningún cierre pisa una acera ni estrecha una calle, ni con las calles actuales ni con las de E. Se han recorrido los carriles de X −900 a −150 y Z 1780 a 2020 cada 0,42 m, con un radio de 1,02 m. Son 10.187 puntos en 33 vías. La calle trasera de Vicent Fuentes tenía 317 puntos cortados y ahora ninguno.
 
-Solo quedan 167 puntos cortados, y ya lo estaban antes: la vía 971135160 y sus dos enlaces, X −476 a −425 / Z 1772 a 1792. Está al norte de Z 1800, en la zona de E centro. No se ha tocado.
+Quedaban 167 puntos cortados en la vía 971135160 y sus dos enlaces, X −476 a −425 / Z 1772 a 1792: el mapa la metía dentro del supermercado. Corregido en `claude/acabado-calles`; el carril da la vuelta en el patio.
 
 La vía 1188, entre Columbretes y Alcalà de Xivert, entra por la línea de la finca 4430. El muro se abre ahí.

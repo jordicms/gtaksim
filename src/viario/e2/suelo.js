@@ -1,6 +1,7 @@
 import {marcasLote} from '../marcas.js'
 import {trazos,firmeSinAcera} from '../trazos.js'
 import {gris} from '../e1/suelo.js'
+import {muros} from './muros.js'
 import {senda,pista,jaume,jaumeSur,gimeno,azahar,astoriaMar,callejon,barraques,barraquesMar} from './secciones.js'
 
 export function dibuja(view){
@@ -8,6 +9,7 @@ export function dibuja(view){
  if(!v.runs.get(jaume))return
  marcasLote(view)
  firmeSinAcera(view)
+ muros(view)
  const {marca,barra,rumbo,alto,treinta,zigzag}=trazos(view)
  // Gran Avinguda: eje discontinuo y vados amarillos junto al restaurante.
  marca(jaumeSur,0,{a:1467,b:1452,trazo:2,paso:5});for(const d of [-1.5,1.5])marca(jaumeSur,d,{a:1440,b:1452,trazo:1.8,paso:3})

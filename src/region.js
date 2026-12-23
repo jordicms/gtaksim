@@ -141,7 +141,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     let p=grid.get(key)
     if(!p){
       x=Math.min(x,edge(z)-21)
-      p=[x,height(x,z)-.23,z]
+      p=[x,(height.lecho??height)(x,z)-.23,z]
       grid.set(key,p)
     }
     return p

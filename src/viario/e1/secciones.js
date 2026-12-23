@@ -52,7 +52,7 @@ export const aparcamiento=[
  cordon(jaumeNorte,1,1322,1307),
  fila(matilde,-1,-691,-679,3.1),fila(matilde,-1,-657,-644.5,3.1),fila(matilde,-1,-636,-624,3.1),
  fila(matilde,-1,-618.5,-582,3.1),fila(matilde,-1,-543,-502.5,2.95),fila(matilde,-1,-483,-436,2.95),
- fila(xarq,1,1427,1409,3.3),fila(xarq,1,1393,1386.5,3.3),fila(xarq,1,1381,1368,3.3),
+ fila(xarq,1,1421,1409,3.3),fila(xarq,1,1393,1386.5,3.3),fila(xarq,1,1381,1368,3.3),
  fila(xarq,1,1344,1331,3.3),fila(xarq,1,1324,1316,3.3),
  fila(jordi,-1,1363,1337,3.6),fila(jordi,-1,1329,1317,3.6),
  fila(eivissaMar,-1,-395,-382,4.5),fila(eivissaMar,-1,-370,-344,4.5),fila(eivissaMar,-1,-337.5,-329,4.5),

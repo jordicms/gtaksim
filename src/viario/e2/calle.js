@@ -1,4 +1,5 @@
 import {dist} from '../../geo.js'
+import {calzada,paso} from './rasante.js'
 import {pisoSenda} from '../viaVerde.js'
 import {ferro,senda,pista,xarq,jordi,tarregaSur,jaume,jaumeSur,gimeno,gimenoPuente,gimenoCurva,gimenoRecta,gimenoPinos,
  barraques,barraquesMar,callejon,azahar,astoria,astoriaMar,enE2} from './secciones.js'
@@ -23,6 +24,10 @@ export function configura(plan,map){
  carril(gimenoPuente,0);carril(gimenoCurva,0);carril(gimenoRecta,-.25);carril(gimenoPinos,0)
  carril(barraques,-.95);carril(barraquesMar,-.3);carril(callejon,-.12)
  carril(azahar,-.3,.3);carril(astoria,-.2);carril(astoriaMar,0)
+ // El tramo del puente se dibuja a la cota de la calle, no a la de la senda.
+ Object.assign(r(gimenoCurva),{deck:calzada,viaducto:true})
+ const piso=plan.pavement
+ plan.pavement=(x,z)=>x> -757&&x< -744&&z>1436&&z<1450&&paso.s(x,z)>paso.desde&&paso.s(x,z)<paso.hasta?0:piso(x,z)
  // Azahar es un fondo de saco con un solo carril para los dos sentidos.
  plan.singleLane=[[azahar]]
  pisoSenda(plan,[senda,pista].filter(id=>footpaths.get(id)).map(id=>({id,w:id===senda?2.6:3,p:footpaths.get(id)})))

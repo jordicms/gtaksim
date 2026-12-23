@@ -53,3 +53,11 @@ test('E3 · la glorieta no se bloquea',()=>{
    for(const v of game.traffic)assert.ok(!(v.e&&v.held>15&&dist(v.p,centro)<45),`${v.e?.r.id} parado en ${v.p}`)
  }
 })
+test('E3 · el garaje del supermercado se entra y se sale por el patio, sin atravesar el edificio',()=>{
+ const ids=new Set([971135160,1207121863,1207121864]),l=c.game.net.edges.filter(e=>ids.has(e.r.id))
+ assert.equal(new Set(l.map(e=>e.r.id)).size,3)
+ for(const e of l)for(let i=0;i<=10;i++){
+   const q=[0,1].map(k=>e.from.p[k]+(e.to.p[k]-e.from.p[k])*i/10)
+   assert.ok(c.game.walkable(q,.84),e.r.id+' cortada en '+q)
+ }
+})
