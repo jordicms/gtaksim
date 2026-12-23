@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {contactShadow} from './actors.js'
-import {bike} from './bici.js'
+import {bike,buzz} from './bici.js'
 
 // Bici de paseo modelada aquí, sin archivos nuevos. Delante es -z y el
 // suelo es y=0. Todo lo que no gira se une en una sola malla por material.
@@ -217,12 +217,14 @@ function cyclist(models,skin){
  const shoulder=v3(),elbow=v3(),reach=v3(),pole=v3(),aim=v3()
  const thighLength=.379,shinLength=.47,armLength=.303,foreLength=.31
  return {root,meshes(material){root.traverse(o=>{if(o.isMesh)o.material=material})},
-   pose({crank,standing,hands,lean,look,foot}){
+   pose({crank,standing,hands,lean,look,foot,arms=0,seat=0,nod=0,effort=0}){
      const bob=standing*.012*Math.sin(crank*2)
-     const px=standing*.028*Math.sin(crank),py=hip.y+standing*.105+bob,pz=hip.z-standing*.17
+     const px=standing*.028*Math.sin(crank),py=hip.y+standing*.105+bob-seat*.5-arms*standing*.6,pz=hip.z-standing*.17-nod*.4
      torso.position.set(px,py,pz)
-     torso.rotation.set(-.33-.2*standing,0,-px*1.2)
-     head.rotation.set(.25+.2*standing,-look*.55,lean*.5)
+     // Los codos ceden en un bordillo: el pecho baja hacia el manillar.
+     const bow=arms*2.4+nod*1.3+effort*.07
+     torso.rotation.set(-.33-.2*standing-bow,0,-px*1.2)
+     head.rotation.set(.25+.2*standing+bow*.8,-look*.55,lean*.5)
      torso.updateMatrix()
      sides.forEach(({thigh,shin,arm,forearm},i)=>{
        const k=i?1:-1,a=crank+(i?0:Math.PI)
@@ -252,6 +254,10 @@ function cyclist(models,skin){
 }
 
 export const eyeHeight=1.5
+const follow=(x,goal,dt,k)=>dt?goal+(x-goal)*Math.exp(-dt*k):goal
+// Cuánto se mueve la mirada. Todo va en metros y radianes, es pequeño y se
+// queda en cero si el sistema pide reducir el movimiento.
+export const gaze={roll:.3,mostRoll:.15,kerb:.3,nod:.7,shake:.0022,chaseRoll:.075,wide:5.5}
 export function bicycle(models){
  const root=new T.Group(),body=new T.Group()
  root.name=bike.name;body.name='Body';root.add(body)
@@ -303,19 +309,27 @@ export function bicycle(models){
  let contact
  if(typeof document!=='undefined'){contact=contactShadow(root);contact.scale.set(.21,.25,1);contact.position.y=.02}
  const points=[v3(),v3()],spare=v3(),target=v3()
- let eye=0,view=0,settled=false,ghost=false,tall=[null,null],turn=0
+ let eye=0,view=0,settled=false,ghost=false,turn=0,wide=0
+ // Por separado, la cuesta y lo que añade un bordillo: la cabeza sigue la
+ // primera y amortigua lo segundo.
+ const base={a:0,grade:0,kerb:0,lift:0},head={grade:0,kerb:0,lift:0}
+ const tip=new T.Euler(0,0,0,'YXZ'),stance=new T.Quaternion()
  function update(dt,s,day,inside){
    const r=s.foot?null:s.ride,quiet=calm.matches
    const v=r?s.speed:0
    const standing=r?.standing||0,spin=r?.crank??2.1
-   const sway=r&&!quiet?standing*.055*Math.sin(spin):0
+   const effort=(r?.effort||0)*(1-standing),nod=r&&!quiet?r.nod||0:0,trill=r&&!quiet?buzz(r):0
+   const sway=r&&!quiet?(standing*.055+effort*.02)*Math.sin(spin):0
    // Parada y sola se apoya en la pata de cabra.
    body.rotation.z=r?-r.lean+sway:.13
    body.rotation.y=r?-r.slip*.35:0
+   // Al frenar carga la rueda de delante, que no se despega del suelo.
+   body.rotation.x=-nod*.25
+   body.position.y=nod*.25*-front.z+trill*.0022
    const wobble=r&&!quiet?Math.sin(spin)*.024*Math.max(0,1-Math.abs(v)/4)*Math.min(1,Math.abs(v)):0
    const wanted=r?T.MathUtils.clamp(-Math.atan(1.05*r.curve)-s.steer*.05+wobble-sway*.5+r.slip*.5,-.62,.62):-.42
-   turn=dt?turn+(wanted-turn)*Math.min(1,dt*16):wanted
-   bar.rotation.y=turn
+   turn=follow(turn,wanted,dt,11)
+   bar.rotation.y=turn+trill*.005
    for(const w of wheels)w.rotation.x=r?-r.rolled/R:0
    crank.rotation.x=-spin
    pedals.forEach((p,i)=>{
@@ -331,7 +345,7 @@ export function bicycle(models){
      column.updateMatrix();bar.updateMatrix()
      forearms.forEach((m,i)=>{
        points[i].copy(wrists[i]).applyMatrix4(bar.matrix).applyMatrix4(column.matrix)
-       spare.copy(elbows[i]);spare.y+=standing*.06
+       spare.copy(elbows[i]);spare.y+=standing*.06-(quiet?0:(r.arms||0)*1.3);spare.x*=1+(r.arms||0)*3
        spare.sub(points[i])
        m.position.copy(points[i]);m.scale.set(1,spare.length(),1)
        m.quaternion.setFromUnitVectors(up,spare.normalize())
@@ -345,54 +359,78 @@ export function bicycle(models){
        column.updateMatrix();bar.updateMatrix()
        for(let i=0;i<2;i++)points[i].copy(holds[i]).applyMatrix4(bar.matrix).applyMatrix4(column.matrix)
        const foot=Math.abs(v)<.35&&!r.pedalling?1:0
-       api.foot+=(foot-api.foot)*(dt?Math.min(1,dt*7):1)
-       rider.pose({crank:spin,standing,hands:points,lean:r.lean,look:T.MathUtils.clamp(r.curve*1.4,-.5,.5),foot:api.foot})
+       api.foot=follow(api.foot,foot,dt,7)
+       rider.pose({crank:spin,standing,hands:points,lean:r.lean,look:T.MathUtils.clamp(r.curve*1.4,-.5,.5),foot:api.foot,
+         arms:r.arms,seat:r.seat,nod:r.nod,effort})
      }
    }
-   const target=(quiet?0:standing*(.085+.014*Math.sin(spin*2))+Math.min(1,Math.abs(v)/3)*.0055*Math.sin(spin*2)*(r?.pedalling?1:0)-(r?.jolt||0)*.035)
-   eye=dt?eye+(target-eye)*Math.min(1,dt*15):target
+   const target=quiet?0:standing*(.085+.014*Math.sin(spin*2))+Math.min(1,Math.abs(v)/3)*.0055*Math.sin(spin*2)*(r?.pedalling?1:0)
+   eye=follow(eye,target,dt,15)
  }
  // Dos apoyos bajo las ruedas. El bordillo se sube en unas centésimas.
- function put(space,p,a,height,dt,heights){
+ function put(space,p,a,height,dt,heights,own){
    const s=Math.sin(a),c=Math.cos(a),level=z=>{
      const x=p[0]-s*z,y=p[1]+c*z
      return [height(x,y),api.surface?.([x,y])||0]
    }
-   const ends=[level(front.z),level(rear.z)].map(([ground,kerb],i)=>{
+   const pair=[level(front.z),level(rear.z)].map(([ground,kerb],i)=>{
      const old=heights[i]
      heights[i]=old==null||!dt||Math.abs(kerb-old)>.6?kerb:old+(kerb-old)*(1-Math.exp(-dt*17))
-     return ground+heights[i]
-   })
-   const pitch=Math.atan2(ends[0]-ends[1],rear.z-front.z)
+     return [ground+heights[i],heights[i]]
+   }),[[f,fk],[b,bk]]=pair,mid=rear.z/(rear.z-front.z)
+   const pitch=Math.atan2(f-b,rear.z-front.z)
    space.rotation.set(pitch,-a,0,'YXZ')
-   space.position.set(p[0],ends[1]+(ends[0]-ends[1])*rear.z/(rear.z-front.z)+.004,p[1])
+   space.position.set(p[0],b+(f-b)*mid+.004,p[1])
+   if(!own)return
+   own.a=a;own.grade=Math.atan2(f-fk-b+bk,rear.z-front.z);own.kerb=pitch-own.grade;own.lift=bk+(fk-bk)*mid
  }
  let clock=0
  const api={root,body,paint,glass,spec:bike,surface:null,shadows:false,foot:1,
    update(dt,...rest){clock=dt;update(dt,...rest)},
    placeIn:space=>{
      const heights=[null,null]
-     return (p,a,height)=>put(space,p,a,height,clock,heights)
+     return (p,a,height)=>put(space,p,a,height,clock,heights,base)
    },
    standIn:space=>(p,a,height)=>put(space,p,a,height,0,[null,null]),
    fragments(){},
    reset(){settled=false},
    cockpit(camera,orbit,lift,s,dt){
      const quiet=calm.matches,r=s.ride
+     const step=settled?dt:0,nod=quiet?0:r.nod||0,trill=quiet?0:buzz(r)
      // El cuello corrige parte de la inclinación y suaviza los tirones.
-     const roll=quiet?0:-r.lean*.42
-     root.updateMatrixWorld()
+     const roll=quiet?0:T.MathUtils.clamp(-r.lean*gaze.roll,-gaze.mostRoll,gaze.mostRoll)+trill*gaze.shake*.4
+     head.grade=follow(head.grade,base.grade,step,12)
+     head.kerb=follow(head.kerb,quiet?0:base.kerb*gaze.kerb,step,9)
+     head.lift=follow(head.lift,base.lift,step,quiet?6:9)
+     // Con sus padres: si no, los ojos irían un fotograma por detrás.
+     root.updateWorldMatrix(true,true)
+     tip.set(head.grade+head.kerb-nod*gaze.nod+trill*gaze.shake,-base.a,0);stance.setFromEuler(tip)
      const x=quiet?0:Math.sin(r.lean)*eyeHeight*.62
-     camera.position.set(x,eyeHeight+eye,.33-r.standing*.07)
-     root.localToWorld(camera.position)
+     const dip=quiet?0:T.MathUtils.clamp((r.arms||0)*.5+(r.seat||0)*.9,-.03,.03)
+     camera.position.set(x,eyeHeight+eye-dip,.33-r.standing*.07-nod*1.1).applyQuaternion(stance)
+     camera.position.add(spare.setFromMatrixPosition(root.matrixWorld));camera.position.y+=head.lift-base.lift
      const ahead=quiet?0:T.MathUtils.clamp(r.curve*Math.min(3.2,Math.abs(s.speed)*.55),-.22,.22)
-     view=dt&&settled?view+(ahead-view)*Math.min(1,dt*5):ahead
+     view=follow(view,ahead,step,5)
      settled=true
      const yaw=orbit+view,pitch=T.MathUtils.clamp(.2-lift*.19,-.7,.72)
      target.set(Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
-     target.transformDirection(root.matrixWorld).add(camera.position)
+     target.applyQuaternion(stance).add(camera.position)
      camera.up.set(0,1,0);camera.lookAt(target)
      if(roll)camera.rotateZ(roll)
+   },
+   // Desde atrás la cámara acompaña una pizca la inclinación y la frenada.
+   chase(camera,s){
+     const r=s.ride
+     if(calm.matches)return
+     camera.position.y-=(r.arms||0)*.3+(r.seat||0)*.4
+     camera.rotateX(-(r.nod||0)*.3+buzz(r)*gaze.shake*.4)
+     camera.rotateZ(-r.lean*gaze.chaseRoll)
+   },
+   get calm(){return calm.matches},
+   // Grados que se abre el campo de visión con la velocidad.
+   widen(s,dt){
+     const v=Math.min(1,Math.max(0,Math.abs(s.speed)-3)/9)
+     return wide=calm.matches?0:follow(wide,v*v*(3-2*v)*gaze.wide,dt,2.5)
    }}
  return api
 }

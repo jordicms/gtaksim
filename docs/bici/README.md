@@ -39,6 +39,8 @@ Mientras carga, la cámara llega desde el mar: [la llegada desde el aire](llegad
 | De 16 a 0 km/h | cerca de 1 s | cerca de 1 s |
 | De pie, a fondo | sin dato | unos 48 km/h |
 
+Qué se nota en cada suelo, en los bordillos y en las curvas, con sus valores: [cómo se siente la bici](sensacion.md).
+
 - **Al soltar**, rueda y pierde velocidad poco a poco. Baja más deprisa en arena o tierra.
 - **Al girar**, el radio se abre con la velocidad y la bici se inclina lo que corresponde a esa curva.
 - **Las cuestas** suman o restan velocidad. En la más dura del término todavía se avanza.

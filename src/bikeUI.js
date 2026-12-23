@@ -50,22 +50,59 @@ export function chime(ctx,at=ctx.currentTime){
    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+fall+.05)
  }
 }
-// Rueda libre, roce del neumático y aire. Un bucle de ruido de un segundo.
+// Cómo suena cada suelo: tono y anchura del ruido, volumen, y golpes por
+// metro que marcan juntas o adoquines, con su profundidad.
+const rolling={
+ asfalto:{hz:330,q:.5,level:.03,joints:0,depth:0},hormigon:{hz:440,q:.6,level:.042,joints:.28,depth:.3},
+ baldosa:{hz:620,q:.8,level:.07,joints:2.5,depth:.75},adoquin:{hz:270,q:.7,level:.24,joints:7.5,depth:.85},
+ tierra:{hz:1150,q:.45,level:.05,joints:1.3,depth:.3},arena:{hz:1900,q:.4,level:.034,joints:0,depth:0},
+ escalera:{hz:240,q:.9,level:.2,joints:3,depth:.9}
+}
+// Rueda libre, rodadura, frenos y aire. Un bucle de ruido de un segundo.
 export function bikeSound(ctx){
  const noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),data=noise.getChannelData(0)
  for(let i=0,seed=7;i<data.length;i++){seed=seed*16807%2147483647;data[i]=seed/1073741823.5-1}
- const source=ctx.createBufferSource(),air=ctx.createBiquadFilter(),wind=ctx.createGain()
- source.buffer=noise;source.loop=true;air.type='bandpass';air.Q.value=.6
- wind.gain.value=0;source.connect(air).connect(wind).connect(ctx.destination);source.start()
+ const source=ctx.createBufferSource();source.buffer=noise;source.loop=true;source.start()
+ const band=(type,q)=>{
+   const filter=ctx.createBiquadFilter(),gain=ctx.createGain()
+   filter.type=type;filter.Q.value=q;gain.gain.value=0
+   source.connect(filter).connect(gain);return {filter,gain}
+ }
+ const air=band('bandpass',.6),road=band('bandpass',.6),pads=band('bandpass',5)
+ air.gain.connect(ctx.destination);pads.gain.connect(ctx.destination);pads.filter.frequency.value=2350
+ // Las juntas suben y bajan el volumen de la rodadura.
+ const beat=ctx.createGain(),joint=ctx.createOscillator(),depth=ctx.createGain()
+ joint.type='triangle';depth.gain.value=0;joint.connect(depth).connect(beat.gain);joint.start()
+ road.gain.connect(beat).connect(ctx.destination)
  const ratchet=ctx.createOscillator(),clip=ctx.createBiquadFilter(),click=ctx.createGain()
  ratchet.type='sawtooth';clip.type='highpass';clip.frequency.value=2100;click.gain.value=0
  ratchet.connect(clip).connect(click).connect(ctx.destination);ratchet.start()
+ // Golpe seco de la rueda y tintineo de la cadena.
+ function thud(force,t){
+   const o=ctx.createOscillator(),g=ctx.createGain(),chain=ctx.createBufferSource(),f=ctx.createBiquadFilter(),c=ctx.createGain()
+   o.frequency.setValueAtTime(118,t);o.frequency.exponentialRampToValueAtTime(52,t+.09)
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05+.17*force,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.14)
+   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.16)
+   chain.buffer=noise;f.type='bandpass';f.frequency.value=3100;f.Q.value=2.5
+   c.gain.setValueAtTime(.0001,t);c.gain.exponentialRampToValueAtTime(.012+.05*force,t+.012);c.gain.exponentialRampToValueAtTime(.0001,t+.1)
+   chain.connect(f).connect(c).connect(ctx.destination);chain.start(t,force*.7,.12)
+ }
+ let hits=null,last=-1
  return s=>{
-   const t=ctx.currentTime,on=s.riding()&&!s.foot&&!s.flight,v=on?Math.abs(s.speed):0
-   const skid=on?s.ride.drift*Math.min(1,v/4):0
-   air.frequency.setTargetAtTime(skid>.2?1500:260+v*52,t,.05)
-   wind.gain.setTargetAtTime(v<.2?0:.004+.0011*v+skid*.05,t,.07)
+   const t=ctx.currentTime,on=s.riding()&&!s.foot&&!s.flight,v=on?Math.abs(s.speed):0,r=s.ride
+   const skid=on?r.drift*Math.min(1,v/4):0,floor=rolling[r.ground]||rolling.asfalto
+   air.filter.frequency.setTargetAtTime(skid>.2?1500:260+v*52,t,.05)
+   air.gain.gain.setTargetAtTime(v<.2?0:.003+.00012*v*v+skid*.05,t,.07)
+   const pace=Math.min(1,v/7)
+   road.filter.frequency.setTargetAtTime(floor.hz*(.75+.35*pace),t,.06);road.filter.Q.setTargetAtTime(floor.q,t,.06)
+   road.gain.gain.setTargetAtTime(v<.15?0:floor.level*(.15+.85*pace),t,.06)
+   beat.gain.setTargetAtTime(1-floor.depth*.5,t,.06)
+   depth.gain.setTargetAtTime(floor.joints?floor.depth*.5:0,t,.06)
+   joint.frequency.setTargetAtTime(Math.max(.5,v*floor.joints),t,.04)
+   pads.gain.gain.setTargetAtTime(on&&s.braking&&v>.3?.012*r.brake*Math.min(1,v/3):0,t,.04)
    ratchet.frequency.setTargetAtTime(Math.max(6,v*11),t,.03)
-   click.gain.setTargetAtTime(on&&v>.6&&!s.ride.pedalling?.028:0,t,.03)
+   click.gain.setTargetAtTime(on&&v>.6&&!r.pedalling?.028:0,t,.03)
+   if(on&&hits!==null&&r.hits>hits&&t-last>.045){thud(r.hit,t);last=t}
+   hits=r.hits
  }
 }

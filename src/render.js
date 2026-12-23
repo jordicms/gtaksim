@@ -230,10 +230,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    }
    path.instanceMatrix.needsUpdate=true
    if(!dt)heading=a
-   heading+=diff(a,heading)*Math.min(1,dt*6.8)
+   heading+=diff(a,heading)*(cycling?1-Math.exp(-dt*6.8):Math.min(1,dt*6.8))
    // While parked, dragging the chase camera brings the car into close-up.
    const inspect=mode===0&&!s.foot?T.MathUtils.smoothstep(Math.abs(orbit),0,.5)*(1-T.MathUtils.smoothstep(Math.abs(s.speed),0,5)):0
-   const fov=flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?cycling?camera.aspect<1?86:70:76:59-17*inspect
+   // La bici abre un poco el campo de visión al correr.
+   const wide=cycling&&!flying&&!lens?fleet.cycle.widen(s,dt):0
+   const fov=wide+(flying?(mode===3?camera.aspect<1?94:78:mode===2?60:63):shot?shot.fov:first?(camera.aspect<1?88:69):inside?cycling?camera.aspect<1?86:70:76:59-17*inspect)
    if(camera.fov!==fov||camera.near!==(inside?.045:.12)){
      camera.fov=fov;camera.near=inside?.045:.12;camera.updateProjectionMatrix()
    }
@@ -269,11 +271,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      const onRamp=s.foot&&p[1]>1400&&p[1]<1742&&p[0]>-216&&p[0]<-119
      const grade=s.foot&&!onRamp?0:clamp((height(...move(p,ang,3))-height(...move(p,ang,-3)))/6,-.19,.19)
      const eye=Math.max(ground+Math.max(1.2,y)-back*grade,height(x,z)+(pavement?.([x,z])||0)+1.04)
-     camera.position.set(x,eye+jump*.66+s.crash*sin(s.t*70)*.12,z)
+     camera.position.set(x,eye+jump*.66+(cycling?fleet.cycle.calm?0:.4:1)*s.crash*sin(s.t*70)*.12,z)
      const ahead=mode===2?9:mode===1?4+raised*10:5*(1-inspect)
      const [tx,tz]=move(p,ang,ahead)
      const eyeLevel=s.foot?walkingAim(p):.92+(s.vehicle.roof-1.35)*.33
      camera.lookAt(tx,ground+jump*.85+grade*ahead+(mode===2?1.1:mode===1?raised*2.4:eyeLevel),tz)
+     if(cycling)fleet.cycle.chase(camera,s)
    }
    arrival?.place(camera,dt)
    graphics?.camera?.(camera)

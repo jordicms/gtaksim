@@ -4,11 +4,13 @@ import {readFileSync as read} from 'node:fs'
 import {simulation} from '../src/sim.js'
 import {survey} from '../src/survey.js'
 import {jump,trips} from '../src/trips.js'
-import {bike,curvature,cycling,cycleways,leanFor} from '../src/bici.js'
+import {bike,curvature,cycling,cycleways,firmes,leanFor,mostLean,roadSurface} from '../src/bici.js'
+import {bicycle} from '../src/bikeView.js'
 import {thumbInput,tiltTurn,padInput,blend} from '../src/bikeControls.js'
 import {fleet,preferences,byId} from '../src/vehicles.js'
 import {react} from '../src/interaction.js'
 import {dist,move} from '../src/geo.js'
+import {PerspectiveCamera,Group} from 'three'
 
 // Una sola ciudad para todo el archivo: cada viaje la deja como nueva.
 let s
@@ -22,9 +24,9 @@ function rider(){
  s.free();s.own(true);visit('centro')
  return s
 }
-function flat({height=()=>()=>0,open=()=>true,kerb=()=>0,sand=()=>false}={}){
+function flat({height=()=>()=>0,open=()=>true,kerb=()=>0,sand=()=>false,street}={}){
  const s={car:[0,0],angle:0,speed:0,steer:0,skid:0,yawKick:0,crash:0,t:0,vehicle:bike}
- const bici=cycling(s,{open,height,kerb,sand})
+ const bici=cycling(s,{open,height,kerb,sand,street})
  const run=(seconds,keys={},road=true)=>{
    for(let i=0;i<Math.round(seconds*60);i++){bici.step(1/60,keys,road);s.t+=1/60;s.crash=Math.max(0,s.crash-.05)}
    return s.speed*3.6
@@ -125,6 +127,95 @@ test('El derrape cierra la curva y frena menos que en recto',()=>{
  assert.ok(drift.angle>normal.angle*1.15)
  assert.ok(drift.ride.slip>.1&&normal.ride.slip===0)
  assert.ok(drift.speed>straight.speed)
+})
+
+test('Va igual a 30, 60 y 120 fotogramas por segundo',()=>{
+ // Los mismos trozos que hace el bucle del juego: 1/60 como mucho.
+ const lap=fps=>{
+   const {s,bici}=flat({kerb:([,z])=>z<-12&&z>-40?.111:0,street:()=>'adoquin'}),peak={lean:0,arms:0,nod:0}
+   for(const [seconds,keys] of [[4,{up:true}],[1.5,{up:true,right:true}],[1,{up:true,left:true}],[1,{down:true}]])
+     for(let i=0;i<Math.round(seconds*fps);i++){
+       for(let left=1/fps;left>1e-9;left-=1/60)bici.step(Math.min(left,1/60),keys,true)
+       for(const k in peak)peak[k]=Math.max(peak[k],Math.abs(s.ride[k]))
+     }
+   return {s,peak}
+ }
+ const [a,b,c]=[30,60,120].map(lap)
+ for(const o of [a,c]){
+   assert.ok(dist(o.s.car,b.s.car)<.12,'Acaba en el mismo sitio')
+   assert.ok(Math.abs(o.s.speed-b.s.speed)<.05&&Math.abs(o.s.angle-b.s.angle)<.005)
+   assert.equal(o.s.ride.hits,b.s.ride.hits)
+   for(const k in b.peak)assert.ok(Math.abs(o.peak[k]-b.peak[k])<.004,k)
+ }
+})
+test('Un bordillo da dos golpes cortos y no atasca ni al paso',()=>{
+ for(const start of [.5,1.2,4,10]){
+   const b=flat({kerb:([,z])=>z<-1.5?.115:0}),same=flat()
+   for(const o of [b,same])o.s.speed=start
+   let slowest=9,arms=0
+   for(let i=0;i<150;i++){
+     b.run(1/60,{up:true});slowest=Math.min(slowest,b.s.speed);arms=Math.max(arms,b.s.ride.arms)
+   }
+   same.run(2.5,{up:true})
+   assert.equal(b.s.ride.hits,2,'Una rueda y luego la otra')
+   assert.ok(slowest>Math.min(start,3)*.68&&b.s.speed>same.s.speed*.75,start+': '+slowest)
+   assert.ok(b.s.car[1]<-3&&arms>.005&&arms<.05,'Los brazos ceden unos centímetros')
+   assert.ok(Math.abs(b.s.ride.arms)<.002,'Y vuelven a su sitio')
+ }
+ // Una rampa de vado se nota en la cuesta, no como un golpe.
+ const ramp=flat({kerb:([,z])=>Math.max(0,Math.min(.115,(-z-12)*.16))});ramp.run(6,{up:true})
+ assert.equal(ramp.s.ride.hits,0)
+})
+test('Pegada a una pared sale girando también a 120 fotogramas',()=>{
+ for(const fps of [30,120]){
+   const {s,bici}=flat({open:([,z],r)=>z-r>-3})
+   s.car=[0,-2.2]
+   for(let i=0;i<3*fps;i++)for(let left=1/fps;left>1e-9;left-=1/60)bici.step(Math.min(left,1/60),{up:true,right:true},true)
+   assert.ok(s.car[0]>1.5,fps+': '+s.car)
+ }
+})
+test('Se inclina poco a poco, con un tope, y se endereza sin pasarse',()=>{
+ const {s,run}=flat({});run(7,{up:true,run:true})
+ let before=0,fastest=0,most=0
+ for(let i=0;i<150;i++){
+   run(1/60,{up:true,run:true,right:true,brake:i>100})
+   fastest=Math.max(fastest,Math.abs(s.ride.lean-before));before=s.ride.lean;most=Math.max(most,before)
+   if(i===2)assert.ok(before<.03,'No salta al pulsar')
+ }
+ assert.ok(most>.4&&most<=mostLean&&fastest<.045,[most,fastest].join())
+ let least=1
+ for(let i=0;i<150;i++){run(1/60,{up:true});least=Math.min(least,s.ride.lean)}
+ assert.ok(least>-.01&&s.ride.lean<.01)
+})
+test('Las piernas siguen a la velocidad y paran al soltar',()=>{
+ const {s,run}=flat(),rpm=()=>s.ride.cadence*30/Math.PI
+ run(.5,{up:true});const start=rpm();run(8,{up:true})
+ assert.ok(start<45&&rpm()>70&&rpm()<95,[start,rpm()].join())
+ run(.5);assert.ok(rpm()<1&&s.speed>9)
+})
+test('Cada suelo se nota distinto y con movimiento reducido la cámara no tiembla',()=>{
+ assert.deepEqual([{surface:'asphalt'},{surface:'sett'},{via:{kind:'b1-adoquin'}},{surface:'dirt'},{surface:'dirt',via:{kind:'b1'}}].map(roadSurface),['asfalto','adoquin','adoquin','tierra','asfalto'])
+ const rough=street=>{const b=flat({street:()=>street});b.run(4,{up:true});return b.s.ride.rough}
+ assert.ok(rough('asfalto')<rough('baldosa')&&rough('baldosa')<rough('tierra')&&rough('tierra')<rough('adoquin'))
+ const shake=quiet=>{
+   globalThis.matchMedia=()=>({matches:quiet})
+   const b=flat({street:()=>'adoquin'}),view=bicycle(),space=new Group(),camera=new PerspectiveCamera()
+   space.add(view.root);const place=view.placeIn(space);b.run(4,{up:true})
+   let low=9,high=-9,fov=0
+   for(let i=0;i<60;i++){
+     b.run(1/60,{up:true});view.update(1/60,b.s,1,true);place(b.s.car,b.s.angle,()=>0);view.cockpit(camera,0,0,b.s,1/60)
+     fov=view.widen(b.s,1/60)
+     // Los ojos van sobre la bici de este fotograma, no sobre la del anterior.
+     assert.ok(Math.abs(b.s.car[1]+.33-camera.position.z)<.06,String(camera.position.z-b.s.car[1]))
+     if(i>5){low=Math.min(low,camera.quaternion.x);high=Math.max(high,camera.quaternion.x)}
+   }
+   delete globalThis.matchMedia
+   return [high-low,fov]
+ }
+ const [moving,wide]=shake(false),[still,narrow]=shake(true)
+ assert.ok(moving>.0003&&moving<.004,String(moving));assert.ok(wide>1&&wide<6)
+ assert.ok(still<1e-9&&narrow===0,String(still))
+ assert.equal(Object.keys(firmes).length,7)
 })
 
 test('La bici es propia y no altera el garaje, sus modelos ni la partida guardada',()=>{
