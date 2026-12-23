@@ -232,7 +232,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  // Lo de antes, que se aparta pieza a pieza.
  const guardado=almacen()
  const piezas=new Set([tube,box,cone,ball]),moviles=[],deAvenida=eraDeAvenida({...S,alcorques:S.arboles.filter(t=>t.lado)},{box,tube},junto)
- const luces=[...S.farolas,...S.propias.filter(t=>t.luz)],focos=[...luces,...S.brazos.map(b=>({p:b.foco}))],hoyos=[...S.arboles,...S.propias.filter(t=>t.arbol)],postes=S.propias.filter(t=>!t.luz&&!t.arbol&&!t.nuevo),anchas=postes.filter(t=>t.quita)
+ const luces=[...S.farolas,...S.propias.filter(t=>t.luz)],focos=[...luces,...S.brazos.map(b=>({p:b.foco})),...S.propias.filter(t=>t.foco).map(t=>({p:t.foco}))],hoyos=[...S.arboles,...S.propias.filter(t=>t.arbol)],postes=S.propias.filter(t=>!t.luz&&!t.arbol&&!t.nuevo),anchas=postes.filter(t=>t.quita)
  yield* guardado.apartar(scene,dentro,(o,x,y,z,e,k)=>{
    const g=o.geometry
    if(o.material.isMeshBasicMaterial){

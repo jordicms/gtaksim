@@ -20,12 +20,26 @@ La avenida entera, de la salida de Sant Tomàs (Z 8) hasta el final de las casas
 | ![Atardecer](castello-tarde-antes.jpg) | ![Atardecer](castello-tarde-despues.jpg) |
 | ![Noche](castello-noche-antes.jpg) | ![Noche](castello-noche-despues.jpg) |
 
+El final sur y Claudio, añadidos después. En Claudio el «antes» es sin acabado: con él, el poste no salía. (Vistas `sud-*` y `claudio` de `scripts/acabado/vistas-calles-2.mjs`.)
+
+| Antes | Después |
+|---|---|
+| ![Desde Z 478](castello-sud-492-antes.jpg) | ![Desde Z 478](castello-sud-492-despues.jpg) |
+| ![Hacia la rotonda](castello-sud-final-antes.jpg) | ![Hacia la rotonda](castello-sud-final-despues.jpg) |
+| ![De vuelta](castello-sud-vuelta-antes.jpg) | ![De vuelta](castello-sud-vuelta-despues.jpg) |
+| ![Atardecer](castello-sud-tarde-antes.jpg) | ![Atardecer](castello-sud-tarde-despues.jpg) |
+| ![Noche](castello-sud-noche-antes.jpg) | ![Noche](castello-sud-noche-despues.jpg) |
+| ![Noche, de vuelta](castello-sud-noche-2-antes.jpg) | ![Noche, de vuelta](castello-sud-noche-2-despues.jpg) |
+| ![Claudio](castello-claudio-antes.jpg) | ![Claudio](castello-claudio-despues.jpg) |
+
 ## Hecho
 
 - **Fachadas:** en volumen, con los huecos, colores y remates que ya estaban medidos. Vuelven ventanas que tapaba el muro viejo en los cuerpos salientes.
 - **Locales:** los de los cuatro tramos, uno por uno, y los laterales de los que hacen esquina. Género propio en zapatería, joyería, colchones, electrodomésticos, aire acondicionado y telas.
 - **Suelo:** calzada, bordillos y acera de losa con su retícula roja. Las rayas de borde ya no cruzan las bocas de las calles.
 - **Mobiliario:** farolas de brazo, bancos de listones, alcorques y el corro de la escultura. De noche las farolas alumbran acera y fachadas.
+- **Final sur, de Z 492 a la rotonda:** calzada, bordillos y acera como en el resto, tapas y nueve farolas. De noche ya se ve por dónde se va.
+- **Claudio:** poste de barbero que gira y se enciende de noche.
 - **Árboles:** los de la avenida, con su sitio y su tamaño de antes.
 
 ## Coste
@@ -49,14 +63,15 @@ Con el ordenador más cargado hubo tandas peores: hasta 46 ms de media con acaba
 - Interiores y género concreto: siguen el oficio de cada local, no una foto.
 - Laterales y traseras sin medir, y la esquina alta del bloque de colores del sur.
 - Especie de los árboles.
+- Siete de las nueve farolas del sur: sitio, número y modelo. Las otras dos, las del lateral, están en los datos.
+- Medidas y giro del poste de Claudio.
 - Embaldosado del camino de Kids&Us: antes era rojizo y ahora sigue la acera. Sin contrastar.
 
 ## Pendiente
 
-- **Sur:** el suelo nuevo acaba en Z 492; de ahí a la rotonda sigue el de antes. No tiene farolas nuevas y de noche queda oscuro. Los árboles y la fachada de paneles de colores son los del juego.
+- **Sur:** los árboles y la fachada de paneles de colores son los del juego.
 - **Neutral y Silvia Guirado:** su entrada no sale en el dibujo del juego ni se distingue en las vistas. No se ha inventado.
 - **Palmeras del inicio:** siguen siendo las del juego.
-- **Claudio:** falta el poste de barbero.
 - Calles laterales: locales y fachadas de las bocacalles, fuera de los marcos.
 - Probar en un teléfono de verdad.
 

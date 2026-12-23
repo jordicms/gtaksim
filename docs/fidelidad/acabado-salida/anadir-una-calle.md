@@ -20,6 +20,7 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `suelo` | `kind` de la vía, `tramo` y ancho de `acera`. `bordillos`, si los suyos son de otro color |
 | `suelo.cruces`, `suelo.limpiar` | Zonas todo asfalto, y bandas, bordillos o rigolas sueltas que se quitan |
 | `suelo.vias` | Ids de las vías que son suyas, si `kind` no basta para distinguirlas |
+| `suelo.soloAceras` | Con `vias`: donde los datos no traen acera, no se inventa. Para bifurcaciones y medianas |
 | `suelo.adoquin`, `cintas`, `franjas`, `losa`, `tono` | Calzada de adoquín en espiga, cintas claras, bandas que cruzan, despiece de la acera y color de lo que se rellena |
 | `suelo.tonoEn`, `suelo.explanadas` | Otro color de relleno según el sitio, y paños de losa donde los datos dejan tierra |
 | `fachadas.alzados` | Alzado apuntado a mano para una cara sin registro. La clave es la de `caras.js` |

@@ -31,9 +31,13 @@ export function ejesDe({viario,town,castello}){
    const enZona=(x,z)=>falta(x,z,calle.marco)<margen
    for(const r of lotes){
      if(r.deck||medidos.has(r)||!r.p.some(p=>enZona(...p)))continue
-     lista.push({id:r.id,dueno:de(r.kind,r.id,...r.p),p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
+     const dueno=de(r.kind,r.id,...r.p),solo=dueno?.suelo.soloAceras
+     lista.push({id:r.id,dueno,p:r.p,w:r.w,largo:r.length,suma:lista.length*37.3,
        proyectar:(x,z)=>r.project(x,z),en:(s,d)=>r.at(s,d),
-       borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),abierto:(s,k)=>opening(r,s,k)})
+       borde:(s,k)=>edge(r,s,k),fuera:(s,k)=>outer(r,s,k),
+       // `soloAceras`: donde los datos no traen acera no hay ni bordillo ni relleno,
+       // como en una bifurcación o contra una mediana.
+       abierto:(s,k)=>opening(r,s,k)||!!solo&&outer(r,s,k)<=r.w/2+.5})
      medidos.add(r)
    }
    // Lo que aún dibuja la calle sin medir: el tramo sur de Sant Tomàs y otras.
@@ -202,7 +206,7 @@ export function* rellenando(ejes,calle,tapado,height){
    for(let i=0;i<=n;i++){
      if(i%8===7)yield
      // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
-     const s=e.largo*i/n,sin=suelo.vias&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
+     const s=e.largo*i/n,sin=suelo.vias&&!suelo.soloAceras&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
      if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+13;d+=.3){
        const [x,z]=en(d)
