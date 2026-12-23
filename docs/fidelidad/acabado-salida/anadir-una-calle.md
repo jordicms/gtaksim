@@ -19,9 +19,14 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `fachadas` | `mirar` (nombre de la vía y tramo), `marco` de las casas y `propias`, para lo que se elija a mano en una |
 | `suelo` | `kind` de la vía, `tramo` y ancho de `acera`. `bordillos`, si los suyos son de otro color |
 | `suelo.cruces`, `suelo.limpiar` | Zonas todo asfalto, y bandas, bordillos o rigolas sueltas que se quitan |
+| `suelo.vias` | Ids de las vías que son suyas, si `kind` no basta para distinguirlas |
+| `suelo.adoquin`, `cintas`, `franjas`, `losa`, `tono` | Calzada de adoquín en espiga, cintas claras, bandas que cruzan, despiece de la acera y color de lo que se rellena |
+| `suelo.tonoEn`, `suelo.explanadas` | Otro color de relleno según el sitio, y paños de losa donde los datos dejan tierra |
+| `fachadas.alzados` | Alzado apuntado a mano para una cara sin registro. La clave es la de `caras.js` |
+| `mobiliario.propias` | Piezas de la calle: `formas`, `vidrios` y `sitios(survey,dentro)`. Con `quita` se retira la antigua de alrededor |
 | `mobiliario` | Qué piezas nuevas quiere: farolas, bancos, bolardos, señales, alcorques, tapas |
 | `locales` | `direccion`, para reconocer los suyos. `vueltas`, los que doblan la esquina |
-| `terrazas`, `vida` | Mesas, palomas y vencejos. Se pueden dejar fuera |
+| `terrazas`, `vida` | Mesas, palomas y vencejos. `terrazas.muebles` coloca mesas y sillas propias. Se pueden dejar fuera |
 
 Lo que no se pone no se cambia: queda como en el juego de siempre.
 
@@ -66,4 +71,5 @@ Son para **todo lo que se tiene cerca a la vez**, no por calle.
 - Texturas de datos que cambian en marcha: súbelas con `piloto/recorte.js`. La subida parcial de Three para el juego de 5 a 10 ms.
 - Una calle que cruza a otra: `manda` decide a cuál se pega la acera del medio.
 - Las caras sin registro medido salen estimadas y sobrias. Medirlas mejora más que cualquier retoque.
-- No hay modelos nuevos para las farolas redondas de Bayer: conservan la suya, pero alumbran como las demás.
+- Dos calles paralelas muy juntas no caben enteras. La que da la espalda y la calle en la que no se está piden sitio como si quedasen a más del doble (`relego`, en `tramo.js`).
+- Si una fachada nueva pierde algo que la antigua tenía, mira si su registro lleva una pieza que falta en `fachada/anadidos.js`.

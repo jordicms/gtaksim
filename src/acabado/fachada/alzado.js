@@ -184,7 +184,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  if(spec.cap)remate(k,{cap:spec.cap,mitad,height,trim:cal,esq})
  if(spec.gable)hastial(k,{spec:spec.gable,mitad,height})
  sueltas(k,spec,m,r)
- anadidos(k,spec,m)
+ anadidos(k,spec,m,r)
  yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
@@ -300,7 +300,7 @@ function detalles(k,m,vida,r,spec){
  const {a:{at,level,levels},mitad,huecos,vuelos,bajo,tienda}=m
  const libre=(u,w,y,h)=>Math.abs(u)+w/2<mitad-.12&&![...huecos,...m.logias].some(q=>u+w/2>q.l-.16&&u-w/2<q.r+.16&&y+h>q.b-.1&&y<q.t+.12)&&
    !vuelos.some(([l,d,b,t])=>u+w/2>l-.1&&u-w/2<d+.1&&y+h>b-.1&&y<t+1.05)
- const y=level+.16,sin=k.fino&&!spec.liso
+ const y=level+.16,sin=k.fino&&!spec.liso&&!spec.glassReturn
  // Los cables corren sobre la imposta y se cortan en cada vuelo.
  if(vida.cables!==false&&sin&&mitad>1.2&&m.desde<1&&!m.volado){
    const cortes=vuelos.filter(([,,b,t])=>y>b-.05&&y<t+.05).map(([l,d])=>[l-.04,d+.04])
@@ -325,7 +325,7 @@ function detalles(k,m,vida,r,spec){
    if(sin)for(let j=0;j<3;j++)k.caja(VARIO,{u:u+.02,y:h.b+1.34+j*.05,w:.03,h:.018,v0:.05,v1:.056,o:{c:'#3b3a37',de:'plastico'}})
  }
  const sitios=vida.clima?[vida.clima]:[]
- if(!vida.clima&&vida.clima!==false&&!spec.liso&&r()<.5)for(let j=0;j<24&&!sitios.length;j++){
+ if(!vida.clima&&vida.clima!==false&&!spec.liso&&!spec.glassReturn&&r()<.5)for(let j=0;j<24&&!sitios.length;j++){
    const n=1+Math.floor(r()*(levels-1)),t=.12+r()*.76
    if(levels>1&&libre(at(t),1.1,n*level+.35,1))sitios.push([t,n])
  }

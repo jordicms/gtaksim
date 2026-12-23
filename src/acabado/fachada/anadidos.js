@@ -1,13 +1,13 @@
 import {opening,rows} from '../../parcelasA/relieve.js'
-import {PIEDRA,REVOCO,VARIO,MADERA,VIDRIO} from './carpinteria.js'
+import {PIEDRA,REVOCO,VARIO,MADERA,VIDRIO,ventana} from './carpinteria.js'
 import {mezcla} from './piezas.js'
 
 // Piezas sueltas del registro que solo lleva alguna casa: remates de azulejo,
 // tejadillos sobre la puerta, pérgolas, pavés, aparatos y el mirador de madera.
 // Las medidas son las del registro; el despiece fino es estimado.
 const barro=['#b5673f','#a85a38','#c27a4f','#9c5a3d']
-export const fondoDe=spec=>Math.max(0,...(spec.hoods||[]).map(q=>q[3]),spec.units?spec.units[1]+.2:0,spec.pergola?spec.pergola[2]:0,spec.gate?.32:0,spec.tiles?.32:0)
-export const sobreDe=spec=>spec.pergola?.4:spec.crown?spec.crown[1]+.12:0
+export const fondoDe=spec=>Math.max(0,...(spec.hoods||[]).map(q=>q[3]),spec.units?spec.units[1]+.2:0,spec.pergola?spec.pergola[2]:0,spec.gate?.32:0,spec.tiles?.32:0,spec.glassReturn?.33:0)
+export const sobreDe=spec=>spec.glassReturn?.6:spec.pergola?.4:spec.crown?spec.crown[1]+.12:0
 
 // Tejas árabes a lo largo de una faja, con caída hacia la calle.
 function tejas(k,l,r,y,sube,d){
@@ -24,7 +24,7 @@ function tejas(k,l,r,y,sube,d){
  }
 }
 
-export function anadidos(k,spec,m){
+export function anadidos(k,spec,m,r){
  const {a,mitad}=m,{at,level,levels,height}=a,trim=spec.trim??'#fff7e7',caja=(mat,u,y,w,h,v1,c,de,v0=0)=>k.caja(mat,{u,y,w,h,v0,v1,b:k.fino?.008:0,o:{c,...de?{de}:{}},fondo:v0>.05})
  // Azulejo sobre los huecos, con dos piezas a cada lado y una hilada de teja.
  if(spec.tiles)for(let n=m.tienda?1:0;n<levels;n++)for(const s of n?rows(spec,n):spec.ground||[]){
@@ -37,9 +37,9 @@ export function anadidos(k,spec,m){
    }
    tejas(k,x-w/2-.146,x+w/2+.146,t+.14,.075,.27)
  }
- for(const [t,w,y,d,r=.331,c='#50342c',tirantes=true] of spec.hoods||[]){
+ for(const [t,w,y,d,sube=.331,c='#50342c',tirantes=true] of spec.hoods||[]){
    const x=at(t),o={c,de:'lacado',veta:'y'}
-   tejas(k,x-w/2,x+w/2,y,r,d)
+   tejas(k,x-w/2,x+w/2,y,sube,d)
    k.caja(MADERA,{u:x,y:y-.08,w,h:.08,v0:d-.17,v1:d,b:.006,o:{c,de:'lacado'},fondo:true})
    if(tirantes)for(const s of [-1,1]){
      const u=x+s*(w/2-.185)
@@ -69,6 +69,25 @@ export function anadidos(k,spec,m){
    k.cara(VARIO,[[x-w/2,y,.012],[x+w/2,y,.012],[x+w/2,y+h,.012],[x-w/2,y+h,.012]],{c:'#b9b8b0',de:'yeso'})
    if(k.fino)for(let j=0;j<ny;j++)for(let q=0;q<nx;q++)
      k.caja(VARIO,{u:x+w*((q+.5)/nx-.5),y:y+j*h/ny+.01,w:w/nx-.02,h:h/ny-.02,v1:.04,b:.014,o:{c:['#8fa3a1','#a9b7b3','#7d908e','#98a8a2'][(j+q*3+j*q)%4],de:'lacado'}})
+ }
+ // Muro cortina: paños de vidrio de suelo a cubierta entre montantes.
+ if(spec.glassReturn){
+   const [columnas,peto,entrada]=spec.glassReturn,L=2*mitad,b=entrada?2.99:Math.max(m.bajo,0)+peto,t=height+.52,filas=Math.max(1,Math.round((t-b)/1.71)),alto=(t-b)/filas,an=L/columnas,marco={c:'#303537',de:'lacado'}
+   k.cara(VARIO,[[-mitad,b,.02],[mitad,b,.02],[mitad,t,.02],[-mitad,t,.02]],{c:'#39434a',de:'yeso',a:.5})
+   k.cara(VIDRIO,[[-mitad,b,.055],[mitad,b,.055],[mitad,t,.055],[-mitad,t,.055]],{a:1})
+   k.cara(VARIO,[[mitad,height-.1,-.1],[-mitad,height-.1,-.1],[-mitad,t,-.1],[mitad,t,-.1]],{c:'#718ea0',de:'lacado'})
+   if(b>m.bajo+.1&&!entrada)k.caja(VARIO,{u:0,y:m.bajo,w:L,h:b-m.bajo-.03,v1:.03,b:0,o:{c:'#44513b',de:'lacado'}})
+   // Estores a distinta altura detrás de algunos paños.
+   if(k.fino)for(let j=0;j<filas;j++)for(let i=0;i<columnas;i++)if(r()<.45){
+     const u=-mitad+an*i+.04,h=alto*(.25+r()*.5),y=b+alto*(j+1)-.03
+     k.cara(VARIO,[[u,y-h,.035],[u+an-.08,y-h,.035],[u+an-.08,y,.035],[u,y,.035]],{c:'#b8b6aa',de:'tela'})
+   }
+   for(let j=0;j<=filas;j++)k.caja(VARIO,{u:0,y:b+alto*j-.03,w:L,h:.055,v1:.085,b:0,o:marco})
+   for(let i=0;i<=columnas;i++)k.caja(VARIO,{u:Math.max(-mitad+.02,Math.min(mitad-.02,-mitad+an*i)),y:b,w:.04,h:t-b,v1:.08,b:0,o:{...marco,veta:'y'}})
+   if(entrada){
+     k.caja(VARIO,{u:0,y:2.83,w:L-.16,h:.13,v1:.33,b:.01,o:{c:'#717778',de:'lacado'}})
+     ventana(k,{x:0,w:L-.42,b:.04,h:2.74,v:.06,name:'vitrinas',puerta:true,r,cortina:false})
+   }
  }
  if(spec.gate){
    const [t,w,h,c]=spec.gate,x=at(t),n=Math.round(w/.13),b=m.bajo
