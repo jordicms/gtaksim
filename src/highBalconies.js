@@ -62,7 +62,7 @@ export function bayFrame({p,base,h,levels,balcony,family}){
  if(style===3)Object.assign(parts,{frame:twinFacade.slab,rail:twinFacade.rail,trim:twinFacade.wall,stripe:'#857663',fabric:twinFacade.cloth,hem:twinFacade.cloth})
  if(style===0)Object.assign(parts,{frame:'#f6f7ee',rail:parkFacade.rail,trim:parkFacade.wall,stripe:'#857663',fabric:parkFacade.cloth,hem:parkFacade.cloth})
  const site=family?.site
- if(site)Object.assign(parts,{frame:'#fffdf4',rail:site==='roc'?'#305145':'#817d73',trim:'#f9f9ee',stripe:'#e5ded2'})
+ if(site)Object.assign(parts,site==='roc'?{frame:'#fffdf4',rail:'#305145',trim:'#f9f9ee',stripe:'#e5ded2'}:{frame:'#e6dcc8',rail:'#817d73',trim:'#e6dcc8',stripe:'#e5ded2'})
  return {pt,w,yaw:-Math.atan2(z,x),left,end,step,rock,parts,style,bay,bays,salt,depth,site}
 }
 

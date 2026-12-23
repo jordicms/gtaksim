@@ -146,7 +146,7 @@ test('La fila verde de Sant Roc dobla las cuatro esquinas y conserva la cota de 
  assert.equal(blocks.filter(b=>b.endWall?.corner).length,4)
  for(const [j,block] of blocks.entries()){
    assert.equal(block.family.site,'roc')
-   assert.equal(block.family.tint,'#d4e5bb')
+   assert.equal(block.family.tint,'#a9cba8')
    const spec=sample([ids[j]])
    assert.deepEqual(block,spec.group[0])
    const trim=details(spec)
@@ -207,7 +207,7 @@ test('En les Barraques se repiten los extremos curvos y los arcos sobre las dos 
  for(const group of [[15721,15722,15724,15725,15735],[15728,15729,15734,15732,15733]]){
    const blocks=sample(group).group
    assert.equal(new Set(blocks.map(t=>t.base)).size,1)
-   assert.ok(blocks.every(b=>b.family.site==='barraques'))
+   assert.ok(blocks.every(b=>b.family.site==='barraques'&&b.family.tint==='#d8cbb4'))
    assert.equal(blocks.filter(b=>b.endWall?.corner).length,2)
    const main=blocks[1]
    assert.equal(main.endWall.returns.length,2)
