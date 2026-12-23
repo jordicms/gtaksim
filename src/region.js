@@ -8,6 +8,7 @@ import {lotColours} from './parcelasA/suelo.js'
 import {exteriors} from './parcelasA/exterior.js'
 import {besideWalls} from './costuras/copas.js'
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {labra} from './suelo.js'
 import {numberTiles} from './enamel.js'
 import {limestone} from './limestone.js'
 import {brickwork} from './brickwork.js'
@@ -366,7 +367,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     ctx.closePath()
     const plan=floor.get(p)
     if(plan)paintCourt(ctx,plan)
-    else ctx.fill()
+    else{ctx.fill();labra(ctx,k,p,[cx-2,cz-2,cx+SIZE+2,cz+SIZE+2])}
    }
    lotColours(ctx,cell.beds)
    // Carry hedge lines and canopy contact to the low-poly view even

@@ -19,14 +19,17 @@ function hojarasca(c,w,h){
    }
  }
 }
-let material
+let material,cesped,hoja
+const laHoja=()=>{
+ if(!hoja){hoja=lamina(hojarasca,LADO);hoja.wrapS=hoja.wrapT=T.RepeatWrapping}
+ return hoja
+}
 function materialDeSeto(){
  if(material)return material
- const hoja=lamina(hojarasca,LADO);hoja.wrapS=hoja.wrapT=T.RepeatWrapping
  material=new T.MeshLambertMaterial();material.name='Seto macizo';material.userData.sharedBlock=true
  material.customProgramCacheKey=()=>'flora-seto'
  material.onBeforeCompile=s=>{
-   s.uniforms.hojaS={value:hoja}
+   s.uniforms.hojaS={value:laHoja()}
    s.vertexShader='varying vec3 lugarS,rumboS;\n'+s.vertexShader.replace('#include <begin_vertex>',`
      #include <begin_vertex>
      mat4 posS=modelMatrix;
@@ -46,6 +49,36 @@ function materialDeSeto(){
      normal=normalize(normal+(viewMatrix*vec4(verdeS-.33,0.)).xyz*.9);`)
  }
  return material
+}
+// Césped sobre una losa lisa: brizna de cerca y rodales más secos de lejos.
+function materialDeCesped(){
+ if(cesped)return cesped
+ cesped=new T.MeshLambertMaterial();cesped.name='Césped';cesped.userData.sharedBlock=true
+ cesped.customProgramCacheKey=()=>'flora-cesped'
+ cesped.onBeforeCompile=s=>{
+   s.uniforms.hojaS={value:laHoja()}
+   s.vertexShader='varying vec3 lugarS;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+     #include <begin_vertex>
+     mat4 posS=modelMatrix;
+     #ifdef USE_INSTANCING
+       posS=modelMatrix*instanceMatrix;
+     #endif
+     lugarS=(posS*vec4(position,1.)).xyz;`)
+   s.fragmentShader='varying vec3 lugarS;uniform sampler2D hojaS;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+     #include <color_fragment>
+     vec2 enC=lugarS.xz+lugarS.y*.7;
+     float brizna=texture2D(hojaS,enC*2.9).g+texture2D(hojaS,enC.yx*1.7+.31).g;
+     float rodal=.5+.25*(sin(enC.x*.83+1.9*sin(enC.y*.41))+sin(enC.y*1.07+1.6*sin(enC.x*.33)));
+     diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.32,.56,.12))),diffuseColor.rgb,.8)*(.42+.88*brizna);
+     diffuseColor.rgb*=mix(vec3(.9,.95,.92),vec3(1.17,1.04,.96),rodal)*(.93+.14*texture2D(hojaS,enC*.31).g);`)
+ }
+ return cesped
+}
+export const losaVerde=(w,h,d,color)=>h<.4&&w>2.4&&d>2.4&&esVerde(color)
+export function pradera(forma){
+ const g=forma.clone();g.name='Césped';g.userData={}
+ Object.defineProperty(g.userData,'finishMaterial',{enumerable:true,configurable:true,get:materialDeCesped})
+ return g
 }
 export function maciza(forma,nombre,redonda=false){
  const g=forma.clone();g.name=nombre;g.userData={} // clone() comparte el de la original

@@ -47,3 +47,13 @@ El tiempo por cuadro sale igual en Alta.
 **Estimado.** Las cotas: el relieve del juego no separa los dos niveles, así que la nacional sube medio metro y la calle baja unos cuatro. Quedan 3,8 m libres y pendientes por debajo del 8 %. También son estimados el vano y las defensas.
 
 **Pendiente.** Contrastar altura libre y muros con una foto a pie de calle.
+
+## Solares y campos (`suelo/`)
+
+**Hecho.** El terreno llano deja de ser un color liso: la hierba amarillea y clarea a rodales, y la tierra lleva grano, guijarros y matas ralas (`src/terrain.js`). En cada parcela se dibujan las calles labradas entre los naranjos, los surcos de los campos y, en los solares, zahorra y rodadas (`src/suelo.js`). Las losas verdes de los jardines tienen césped (`pradera`, en `src/flora/seto.js`).
+
+**Coste.** En ordenador, unos 0,6 ms más por cuadro cuando casi toda la pantalla es suelo (7,7 → 8,4 ms ante el hospital); en móvil, igual.
+
+**Estimado.** El dibujo de surcos y rodadas: sigue el lado más largo de cada parcela, no una foto.
+
+**Pendiente.** Los céspedes hechos con baldosa pintada (Vilamar, Ribalta, algún hotel) siguen como estaban.

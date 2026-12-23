@@ -2,12 +2,12 @@ import {bindProp} from './impactView.js'
 import {skyDome} from './sky.js'
 import * as T from 'three'
 import {random} from './geo.js'
-import {maciza,esVerde} from './flora/seto.js'
+import {maciza,pradera,losaVerde,esVerde} from './flora/seto.js'
 export const {sin,cos,PI}=Math
 export const tau=PI*2
 export const box=new T.BoxGeometry(),cone=new T.ConeGeometry(1,1,10),tube=new T.CylinderGeometry(1,1,1,12),ball=new T.IcosahedronGeometry(1,1)
 // Los arbustos redondos y los setos recortados, con hojas en vez de color liso.
-export const matojo=maciza(ball,'Matojo',true),seto=maciza(box,'Seto macizo')
+export const matojo=maciza(ball,'Matojo',true),seto=maciza(box,'Seto macizo'),hierba=pradera(box)
 const triangle=new T.Shape()
 triangle.moveTo(-.5,0);triangle.lineTo(.5,0);triangle.lineTo(0,1);triangle.lineTo(-.5,0)
 export const gable=new T.ExtrudeGeometry(triangle,{depth:.052,bevelEnabled:false})
@@ -61,6 +61,7 @@ export class Batch {
   constructor(scene,size=320){this.size=size;this.scene=scene;this.list=new Map();this.tmp=new T.Object3D()}
   add(shape,color,x,y,z,w,h,d,ry=0,rx=0,rz=0){
     if(shape===ball&&h>.25&&esVerde(color))shape=matojo
+    else if(shape===box&&losaVerde(w,h,d,color))shape=hierba
     if(shape.userData.crown)this.add(shape.userData.crown,0xffffff,x,y,z,w,h,d,ry,rx,rz)
     const key=[shape.id,Math.floor(x/this.size),Math.floor(z/this.size)].join('/')
     if(!this.list.has(key))this.list.set(key,{shape,items:[]})

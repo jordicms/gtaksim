@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {forma,postura,especies} from '../src/flora/palmera.js'
 import {palmeral} from '../src/flora/palmeral.js'
+import {losaVerde} from '../src/flora/seto.js'
+import {labra} from '../src/suelo.js'
 
 const caras=g=>g.attributes.position.count/3
 const sinLienzo=f=>{
@@ -42,3 +44,22 @@ test('Palmeral · dos lotes para todas, y cada una con el detalle de su distanci
  assert.deepEqual(p.puestas.map(q=>q.ver?q.nivel:-1),[-1,-1,-1,0])
  for(const m of scene.children)assert.deepEqual([0,1,2,3].map(i=>m.getVisibleAt(i)),[false,false,false,true])
 }))
+
+test('El suelo labrado se queda en su parcela y coincide entre sectores vecinos',()=>{
+ const p=[[100,100],[190,110],[180,170],[95,160]]
+ const dibujo=(k,cota)=>{
+   const pasos=[];let recorte=0
+   const ctx=new Proxy({},{get:(o,n)=>o[n]??((...a)=>{if(n==='clip')recorte++;if(n==='ellipse')pasos.push(a.map(v=>v.toFixed(4)).join());assert.ok(a.every(Number.isFinite))}),set:(o,n,v)=>(o[n]=v,true)})
+   labra(ctx,k,p,cota);return {pasos,recorte}
+ }
+ for(const k of ['orchard','farmland','allotments','construction','scrub'])assert.equal(dibujo(k,[80,80,200,200]).recorte,1)
+ assert.equal(dibujo('lawn',[80,80,200,200]).recorte,0)
+ assert.equal(dibujo('orchard',[300,300,400,400]).recorte,0)
+ const todo=new Set(dibujo('construction',[80,80,200,200]).pasos)
+ assert.ok(todo.size>10&&dibujo('construction',[80,80,140,200]).pasos.every(q=>todo.has(q)))
+})
+
+test('Solo las losas verdes, bajas y anchas llevan césped',()=>{
+ assert.ok(losaVerde(6,.18,40,'#7b934b'))
+ for(const q of [[6,.18,40,'#a58770'],[1,.18,40,'#7b934b'],[6,1.2,40,'#7b934b']])assert.ok(!losaVerde(...q))
+})
