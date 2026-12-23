@@ -3,7 +3,7 @@ import * as T from 'three'
 // Todos los textos de los rótulos en un solo mapa de distancias: con poca
 // letra dibujada salen bordes limpios a cualquier distancia, y de ahí también
 // el canto, la sombra y el halo.
-const ANCHO=2048,RADIO=9,INF=1e20
+const ANCHO=2048,RADIO=7,INF=1e20
 function edt1d(f,o,s,n,v,z,g){
  v[0]=0;z[0]=-INF;z[1]=INF;g[0]=f[o]
  for(let q=1,k=0,x=0;q<n;q++){
@@ -19,9 +19,9 @@ function edt(a,w,h,b){
  for(let y=0;y<h;y++)edt1d(a,y*w,1,w,...b)
 }
 export function abecedario(small){
- const fichas=new Map(),alto=small?26:38
+ const fichas=new Map(),alto=24
  const lienzo=document.createElement('canvas'),c=lienzo.getContext('2d',{willReadFrequently:true})
- const H=small?1024:2048,px=new Uint8Array(ANCHO*H)
+ const H=832,px=new Uint8Array(ANCHO*H)
  let x=0,y=0,fila=0
  const textura=new T.DataTexture(px,ANCHO,H,T.RedFormat)
  Object.assign(textura,{minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:8,unpackAlignment:1})

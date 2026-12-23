@@ -15,7 +15,7 @@ const paredes={ropa:'#e9e2d6',joyas:'#d9d2c6',optica:'#9db9b8',farmacia:'#f0f3ef
 const suelos={bar:['#8d6a4c',1],comedor:['#9a7450',1],pub:['#4f3b30',1],cafe:['#a57f58',1],ropa:['#b39470',1],hogar:['#a5855f',1],hotel:['#c6b69c',0],arte:['#a89a86',1],peluqueria:['#8e8780',0],deporte:['#c2a57c',1],oficina:['#a9a39a',0]}
 
 export function interior(t,sala){
- const {l,r,H,D,tipo,oficio,azar,tonos,acento,puerta,bajo=0,fino}=sala
+ const {l,r,H,D,tipo,oficio,azar,tonos,acento,puerta,bajo=0,fino,lejos}=sala
  const W=r-l,y0=.02+bajo,yc=Math.min(H-.22,3.25),B=-D,F=-.2,m='fondo'
  const pared=tono(mezcla(paredes[tipo],acento,.12),.9),[suelo,madera]=suelos[tipo]??['#c3bbad',0]
  const de=(...l)=>l[Math.floor(azar()*l.length)]
@@ -38,7 +38,7 @@ export function interior(t,sala){
    return [(.03+.62*cerca*(.5+.5*Math.max(0,c*.7+b*.3)))*pie,Math.min(1,s*.42*calida*pie)]
  }
  const huellas=[]
- const caja=(u,y,v,w,h,d,c,clase='liso',o={})=>{if(y<.25&&h>.12)huellas.push([u-w/2,u+w/2,v-d/2,v+d/2,Math.min(1,h/.5)]);return t.caja(m,{u,y:y0+y,w,h,v0:v-d/2,v1:v+d/2,o:{c,clase,...o},sin:o.sin??'b'})}
+ const caja=(u,y,v,w,h,d,c,clase='liso',o={})=>{if(y<.25&&h>.12)huellas.push([u-w/2,u+w/2,v-d/2,v+d/2,Math.min(1,h/.5)]);return t.caja(m,{u,y:y0+y,w,h,v0:v-d/2,v1:v+d/2,o:{c,clase,...o},sin:(o.sin??'b')+(lejos?'ab':'')})}
  const plano=(q,c,clase='liso',o={})=>t.cara(m,q,{c,clase,...o})
 
  // Sala: se teje en paños para que la luz haga manchas en paredes y suelo.
@@ -205,7 +205,7 @@ export function interior(t,sala){
  const kits={
    sombreros(){
      for(let i=0;i<5;i++){const y=.55+i*.38;caja(l+W/2,y,B+.18,W-.4,.03,.32,'#a87a4c','madera');if(!fino){fila(l+W/2,y+.03,B+.2,W-.5,.16,.2,90);continue}const n=Math.floor((W-.5)/.4);for(let j=0;j<n;j++)sombrero(l+.3+(W-.6)*(j+.5)/n,y+.03,B+.2,paja())}
-     mostrador(libre,B+1.2,1.3);lateral(-lado,F-1.2,B+.6,{n:4,c:'#b98c5c',dato:60});if(W>4)perchero(l+W*.5,-D*.5,1.2)
+     mostrador(libre,B+1.2,1.3);for(const k of [-1,1])lateral(k,F-1,B+.6,{n:4,c:'#b98c5c',dato:60});if(W>4)perchero(l+W*.5,-D*.5,1.2)
      escaparate((u,w,b)=>{
        caja(u,0,-.58,w,b+.1,.6,'#a87a4c','madera')
        const n=Math.max(2,Math.round(w/.42));for(let k=0;k<(fino?3:1);k++)for(let i=0;i<n;i++){

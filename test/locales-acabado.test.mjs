@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {retailBlocks} from '../src/shops.js'
 import {disponer} from '../src/acabado/locales/trazo.js'
-import {localesDe} from '../src/acabado/locales/indice.js'
+import {localesDe,RANURAS} from '../src/acabado/locales/indice.js'
 import {levantar,modelo,abierto,horario} from '../src/acabado/locales/bajo.js'
 
 const letra={pide:()=>({ancho:3,alto:.8,margen:.2,centro:0}),uv:()=>[0,0,1,1]}
@@ -39,6 +39,8 @@ test('cada local cabe en su coste, sin invadir la acera ni a los vecinos',()=>{
  for(const l of locales)for(const fino of [false,true]){
    const r=levantar(l,letra,fino)
    if(!fino)ligero+=r.triangulos
+   // Un local que no cupiera en ninguna ranura se vería siempre en versión ligera.
+   else assert.ok(RANURAS.some(({sitio})=>['obra','fondo','vidrio','letras'].every((n,i)=>!r.geometrias[n]||r.geometrias[n].attributes.position.count<=sitio[i][0]&&r.geometrias[n].index.count<=sitio[i][1])),l.panel+' no cabe en ninguna ranura')
    assert.ok(r.triangulos<(fino?14000:1900),l.panel+' '+r.triangulos)
    const {position:p}=r.geometrias.obra.attributes
    // Los pies de toldo que el juego ya tenía siguen en su sitio.

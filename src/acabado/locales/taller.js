@@ -20,8 +20,8 @@ export const claridad=c=>{const [r,g,b]=rgbDe(c);return (r*.3+g*.59+b*.11)/255}
 export const viveza=c=>{const q=rgbDe(c);return (Math.max(...q)-Math.min(...q))/255}
 
 export class Taller{
- constructor({fino=true,ambiente,W,H}){
-   Object.assign(this,{fino,ambiente,W,H});this.lotes=new Map();this.triangulos=0;this.vano=[0,0,0,0]
+ constructor({fino=true,lejos,ambiente,W,H}){
+   Object.assign(this,{fino,lejos,ambiente,W,H});this.lotes=new Map();this.triangulos=0;this.vano=[0,0,0,0]
  }
  lote(m){
    let l=this.lotes.get(m)
@@ -123,7 +123,7 @@ export class Taller{
  }
  // Cuerpo de revolución de eje vertical: perfil [radio,y].
  torno(m,u,v,perfil,o={},lados=10,sx=1,sz=1){
-   if(!this.fino)lados=Math.min(lados,5)
+   if(!this.fino)lados=Math.min(lados,this.lejos?4:5)
    const l=this.lote(m),c=rgbDe(o.c??'#ffffff'),f=this.mano(m,o),base=l.total,n=perfil.length
    for(let i=0;i<n;i++){
      const [r,y]=perfil[i],[r0,y0]=perfil[Math.max(0,i-1)],[r1,y1]=perfil[Math.min(n-1,i+1)]

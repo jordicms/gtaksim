@@ -48,7 +48,9 @@ function resta(r,huecos){
  return l.filter(([a,b,c,d])=>b-a>.004&&d-c>.004)
 }
 
-export function levantar({store,panel,W,H,vuelos:piezas},letra,fino){
+// `aparte` deja el interior para otro momento: lo devuelve en `sala`. `lejos`
+// quita del interior las caras tumbadas, que a más de 20 m no se ven.
+export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
  const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*H,px=W/512,py=H/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[]
@@ -181,16 +183,15 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino){
  }
 
  // Interior: una sola sala tras todos los cristales.
- const grandes=huecos.filter(o=>o.t-o.b>.6)
- if(grandes.length){
-   const l=Math.max(-W/2+.06,Math.min(...grandes.map(o=>o.l))-.35),r=Math.min(W/2-.06,Math.max(...grandes.map(o=>o.r))+.35),tipo=familia(store.trade)
-   const sol=grandes.reduce((q,o)=>o.r-o.l>q.r-q.l?o:q)
-   t.hueco(sol.l,sol.r,sol.b,sol.t)
-   if(grandes.length>1)t.hueco(Math.min(...grandes.map(o=>o.l)),Math.max(...grandes.map(o=>o.r)),Math.min(...grandes.map(o=>o.b)),Math.max(...grandes.map(o=>o.t)))
-   interior(t,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo,oficio:store.trade,azar,fino,puerta:entrada,
+ const grandes=huecos.filter(o=>o.t-o.b>.6),ti=new Taller({fino,lejos,W,H})
+ const sala=()=>{
+   if(!grandes.length)return null
+   const azar=azarDe(panel+'sala'),l=Math.max(-W/2+.06,Math.min(...grandes.map(o=>o.l))-.35),r=Math.min(W/2-.06,Math.max(...grandes.map(o=>o.r))+.35)
+   ti.hueco(Math.min(...grandes.map(o=>o.l)),Math.max(...grandes.map(o=>o.r)),Math.min(...grandes.map(o=>o.b)),Math.max(...grandes.map(o=>o.t)))
+   interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:familia(store.trade),oficio:store.trade,azar,fino,lejos,puerta:entrada,
      tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62'),
      ventanas:ventanas.filter(v=>v[1]>.45)})
-   t.hueco()
+   return ti.geometrias().fondo
  }
 
  // Piezas pintadas que ahora sobresalen: pilastras, tablas, placas y rótulos.
@@ -211,6 +212,8 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino){
      continue
    }
    if(!fino&&(w<.12||h<.06||cuantos>24&&w<.3))continue
+   // Señal en bandera: si la pieza volada está, sobra su dibujo en la pared.
+   if(w<1&&h<1&&piezas.some(o=>o.z>.5&&o.w<.5&&o.t>.1&&o.y>1.9&&Math.abs(o.u-u)<.14&&Math.abs(o.y-(p.b+p.t)/2)<.4&&Math.abs(o.a)<.05))continue
    if(q.hoja){
      t.caja('obra',{u,y:.02,w,h:s-.02,v0:0,v1:MURO+.02,b:.008,o:{c,de,dato:1}})
      for(let i=0;i<3&&fino;i++)t.caja('obra',{u,y:.16+(s-.3)*i/3,w:w*.72,h:(s-.3)/3-.1,v0:MURO+.02,v1:MURO+.034,b:.012,o:{c:tono(c,1.05),de,dato:1}})
@@ -273,7 +276,9 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino){
  }
  // Luz que sale a la acera.
  if(fino&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
- return {geometrias:t.geometrias(),triangulos:t.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:m.textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
+ const geometrias=t.geometrias()
+ if(!aparte){const f=sala();if(f)geometrias.fondo=f}
+ return {geometrias,sala:aparte&&grandes.length?sala:null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:m.textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
 }
 
 // Los colores del dibujo son de tinta: en obra pierden un poco de fuerza.
