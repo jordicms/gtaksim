@@ -27,6 +27,10 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `mobiliario` | Qué piezas nuevas quiere: farolas, bancos, bolardos, señales, alcorques, tapas |
 | `locales` | `direccion`, para reconocer los suyos. `vueltas`, los que doblan la esquina |
 | `terrazas`, `vida` | Mesas, palomas y vencejos. `terrazas.muebles` coloca mesas y sillas propias. Se pueden dejar fuera |
+| `fachadas.medir` | Función que describe una cara sin registro medido: `(block,i,desde)`. Si no devuelve nada, vale la estimación general |
+| `terrazas.plan` como función | Recibe `survey` y devuelve `{shades,dining}`, para elegir solo las mesas del tramo |
+| `montar` | Generador para lo que la calle dibuja por su cuenta: palmeras, toldos, arena. Ejemplo: [Ferrandis](../../../src/acabado/calles/ferrandis/montar.js) |
+| `luces` | Luces propias, `[x,y,z,'terrace']`, que se suman al mapa de farolas |
 
 Lo que no se pone no se cambia: queda como en el juego de siempre.
 

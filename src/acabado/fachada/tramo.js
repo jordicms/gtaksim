@@ -27,6 +27,8 @@ export function presentes(cerca){
  return new Set([...n].filter(([,v])=>v>max*.6).map(([c])=>c))
 }
 export const relegada=(suyas,aqui,espalda)=>espalda||!suyas.some(c=>aqui.has(c))
+// Caras que una calle describe por su cuenta, sin estar en el registro medido.
+const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
 // Versiones de una casa: 0 lejana, sin lo menudo; 1 ligera; 2 completa.
 // Hasta dónde llega cada una, en metros desde la cámara a la fachada.
@@ -49,8 +51,8 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{piezas:1250,revoco:[7e4,105e3],piedra:[137e3,206e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[118e3,212e3],mate:[1e3,1500],ladrillo:[11e3,165e2],huellas:[10,10]},
- movil:{piezas:430,revoco:[23e3,345e2],vario:[78e3,117e3],vidrio:[5e3,75e2],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
+ ordenador:{piezas:1250,revoco:[7e4,105e3],piedra:[137e3,206e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[1165e2,2095e2],mate:[3200,4800],ladrillo:[11e3,165e2],huellas:[10,10]},
+ movil:{piezas:430,revoco:[23e3,345e2],vario:[78e3,117e3],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
 }
 
 export function claveDe(block,i){
@@ -79,7 +81,7 @@ export function fachadasDe(grupo){
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
      // También los paneles corredizos de Manuel Gual (gualHomes.js).
      if(medido?!apta(medido,a):a.length<.12||block.fronts?.[i]?.module?.type==='screens')continue
-     suyas.push({block,i,spec:medido??{...estimado(block,i,desde/10),...alzados[claveDe(block,i)]},desde:desde/10})
+     suyas.push({block,i,spec:medido??descrita(block,i,desde/10)??{...estimado(block,i,desde/10),...alzados[claveDe(block,i)]},desde:desde/10})
    }
    const vecinas=new Set(suyas.map(f=>f.i)),n=block.p.length
    redondear(block,suyas)

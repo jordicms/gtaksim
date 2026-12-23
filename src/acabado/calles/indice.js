@@ -10,5 +10,8 @@ import castelloNord from './castello-nord/calle.js'
 import castelloMig from './castello-mig/calle.js'
 import castelloCorts from './castello-corts/calle.js'
 import castelloSud from './castello-sud/calle.js'
+import ferrandisEurosol from './ferrandis-eurosol/calle.js'
+import ferrandis124 from './ferrandis-124/calle.js'
+import ferrandis152 from './ferrandis-152/calle.js'
 
-export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud]
+export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152]

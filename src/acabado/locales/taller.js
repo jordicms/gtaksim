@@ -67,6 +67,7 @@ export class Taller{
  }
  // Prisma de v0 a v1 con las aristas de delante matadas. `sin` quita caras: a arriba, b abajo, l y r.
  caja(m,{u,y,w,h,v0=0,v1,b=0,o={},sin='',fondo=false}){
+   if(this.poda&&m==='fondo'&&Math.max(w,h,v1-v0)<this.poda)return
    if(!this.fino)b=0
    const l=u-w/2,r=u+w/2,t=y+h,k=v1-b
    if(b){
@@ -123,6 +124,7 @@ export class Taller{
  }
  // Cuerpo de revolución de eje vertical: perfil [radio,y].
  torno(m,u,v,perfil,o={},lados=10,sx=1,sz=1){
+   if(this.poda&&m==='fondo'&&Math.max(...perfil.map(q=>2*q[0]),perfil.at(-1)[1]-perfil[0][1])<this.poda)return
    if(!this.fino)lados=Math.min(lados,this.lejos?4:5)
    const l=this.lote(m),c=rgbDe(o.c??'#ffffff'),f=this.mano(m,o),base=l.total,n=perfil.length
    for(let i=0;i<n;i++){

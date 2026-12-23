@@ -1,6 +1,7 @@
 import {Taller,luzAmbiente,mezcla,tono,claridad,viveza} from './taller.js'
 import {disponer} from './trazo.js'
 import {interior,familia} from './interior.js'
+import {LIGERO,cabeEn} from './ranuras.js'
 import {propias} from './fichas.js'
 
 // Levanta un bajo comercial a partir de su dibujo y de sus medidas.
@@ -194,15 +195,26 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  }
 
  // Interior: una sola sala tras todos los cristales.
- const grandes=huecos.filter(o=>o.t-o.b>.6),ti=new Taller({fino,lejos,W,H})
- const sala=()=>{
-   if(!grandes.length)return null
+ const grandes=huecos.filter(o=>o.t-o.b>.6)
+ let ti=new Taller({fino,lejos,W,H})
+ const amueblar=()=>{
    const azar=azarDe(panel+'sala'),l=Math.max(-W/2+.06,Math.min(...grandes.map(o=>o.l))-.35),r=Math.min(W/2-.06,Math.max(...grandes.map(o=>o.r))+.35)
    ti.hueco(Math.min(...grandes.map(o=>o.l)),Math.max(...grandes.map(o=>o.r)),Math.min(...grandes.map(o=>o.b)),Math.max(...grandes.map(o=>o.t)))
    interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:familia(store.trade),oficio:store.trade,azar,fino,lejos,puerta:entrada,
      tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62'),
      ventanas:ventanas.filter(v=>v[1]>.45)})
    return ti.geometrias().fondo
+ }
+ // Un local muy ancho no cabe con todo su género: se quitan primero las piezas
+ // más menudas, hasta que entra en una ranura o en lo que pesa la versión ligera.
+ const sala=(obra,otros=0)=>{
+   if(!grandes.length)return null
+   for(const poda of [0,.16,.24,.32,.42,.55,.75]){
+     ti=new Taller({fino,lejos,W,H});ti.poda=poda
+     const l=ti.lote('fondo'),f=amueblar()
+     if(fino?cabeEn(l.total,l.i.length,obra):ti.triangulos+otros<=LIGERO)return f
+     if(poda===.75)return f
+   }
  }
 
  // Piezas pintadas que ahora sobresalen: pilastras, tablas, placas y rótulos.
@@ -288,8 +300,8 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  // Luz que sale a la acera.
  if(fino&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
  const geometrias=t.geometrias()
- if(!aparte){const f=sala();if(f)geometrias.fondo=f}
- return {geometrias,sala:aparte&&grandes.length?sala:null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
+ if(!aparte){const f=sala(geometrias.obra,t.triangulos);if(f)geometrias.fondo=f}
+ return {geometrias,sala:aparte&&grandes.length?()=>sala(geometrias.obra):null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
 }
 
 // Los colores del dibujo son de tinta: en obra pierden un poco de fuerza.
@@ -356,9 +368,11 @@ function leeToldos(P,W,H){
    const k=o.d/2*Math.cos(o.a),dy=o.d/2*Math.sin(Math.abs(o.a)),v=o.z+k
    if(v<.55)continue
    const frente=P.find(q=>q!==o&&Math.abs(q.z-v)<.12&&Math.abs(q.w-o.w)<.2&&q.y<o.y+.05&&q.d<.12&&q.t<.35)
-   const y1=Math.min(H-.03,o.y+dy+(Math.abs(o.a)<.05?.12:.02))
+   let y1=Math.min(H-.03,o.y+dy+(Math.abs(o.a)<.05?.12:.02))
    let y0=Math.min(o.y-dy,y1-.24)
    if(Math.abs(o.a)<.05)y0=Math.max(2.2,o.y-.24)
+   // En los patios bajos el faldón queda por encima de la cabeza.
+   if(v>.6){y0=Math.max(y0,1.99+(Math.abs(o.a)>.05?.13:.19));y1=Math.max(y1,Math.min(H-.03,y0+.1))}
    out.push({u:o.u,w:Math.min(o.w,W-.04),y1,y0,v,c:o.c,borde:frente?.c??o.c,pieza:o})
  }
  return out.slice(0,3)

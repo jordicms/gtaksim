@@ -68,7 +68,7 @@ export function reordenadas(mesh,es){
    }}
 }
 // Esconde piezas sueltas de los lotes del juego y las devuelve al apagar.
-function almacen(){
+export function almacen(){
  const lista=[]
  return {
    *apartar(scene,dentro,prueba){
