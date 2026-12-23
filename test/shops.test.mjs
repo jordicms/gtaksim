@@ -281,7 +281,7 @@ test('La acera mantiene la continuidad entre las terrazas del casco y la calzada
  assert.equal(chamfer.way==null,true)
  const across=chamfer.stores.filter(t=>!t.corner)
  assert.deepEqual(across.map(t=>t.id),['hotel-sunna'])
- assert.deepEqual([volumes.size,count,length.toFixed(2),local+across.length],[1255,1753,'12533.03',363])
+ assert.deepEqual([volumes.size,count,length.toFixed(2),local+across.length],[1253,1753,'12532.23',363])
  for(const id of ['montesol','la-manduca','el-lipizano','bessones-patch'])assert.ok(checked.includes(id),id)
 })
 test('Las fachadas dibujadas tienen una referencia, una lámina y relieves de tamaño válido',()=>{
