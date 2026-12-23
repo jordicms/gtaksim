@@ -50,4 +50,4 @@ Medido con el ordenador muy cargado por otras tareas: sirve para comparar. Con l
 
 - Repetir la medida con el ordenador libre: la primera pasó el límite y la segunda no.
 - Probarlo en un teléfono de verdad.
-- En el cruce sur quedan unas líneas finas y dos restos rojos de banda junto a la rotonda.
+- En el cruce sur quedan tres trozos cortos de bordillo claro sobre el asfalto.

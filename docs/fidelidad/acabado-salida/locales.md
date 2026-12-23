@@ -29,7 +29,6 @@ El tiempo se ha medido alternando con y sin locales, con el ordenador ocupado po
 ## Pendiente
 
 - Probar en un teléfono de verdad.
-- En Symple, el acabado de fachadas esconde los tableros y asientos de su terraza (`src/acabado/fachada/alzado.js`, condición `tienda`). No es de esta parte.
 - En el cruce más denso (hacia Z −300), dos o tres locales a más de 20 m se quedan en versión ligera.
 
 ## Antes y después

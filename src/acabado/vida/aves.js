@@ -42,6 +42,7 @@ function bandada(scene,geo,n,envergadura){
      transformed.x=mix(transformed.x*mix(1.,.3,lejos),transformed.x,estado.y);
      transformed.z+=lejos*(1.-estado.y)*${(envergadura*.2).toFixed(3)};`)
  }
+ mat.customProgramCacheKey=()=>'aves-'+envergadura
  const m=new T.InstancedMesh(g,mat,n)
  m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.frustumCulled=false;m.castShadow=false
  scene.add(m)

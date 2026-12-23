@@ -390,7 +390,7 @@ export function interior(t,sala){
        for(let j=0;j<q;j++){
          const x=l+.15+p*(j+.5),c=de('#d8842c','#b8332b','#6d9440','#e3c23f','#8a3f5a','#c9d07a','#b5502f','#e8dcb8')
          caja(x,y+.03,z,p*.92,.12,.36,'#c39a63','madera')
-         if(fino)for(let k=0;k<5;k++)for(const s of [0,1])t.torno(m,x-p*.36+p*.18*k,z+.02+.12*s,[[.045,y0+y+.13],[.052,y0+y+.18],[0,y0+y+.225]],{c},5);else caja(x,y+.13,z,p*.84,.07,.3,c)
+         if(fino){caja(x,y+.13,z-.05,p*.84,.04,.2,tono(c,.8));for(let k=0;k<4;k++)t.torno(m,x-p*.33+p*.22*k,z+.12,[[.052,y0+y+.14],[0,y0+y+.23]],{c},6)}else caja(x,y+.13,z,p*.84,.07,.3,c)
        }
      }
      mostrador(libre,B+1.1,1.1)

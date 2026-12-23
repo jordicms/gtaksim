@@ -46,3 +46,14 @@ Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
 - **Corregido de paso:** con sol rasante, la sombra nueva rayaba los muros claros. La curva de color lleva algo más de contraste y color que en la primera prueba.
 - **Ampliado después** a toda la calle, con la casa 21310 y las que no tienen registro: [ficha de las fachadas](fachadas.md). Las cifras de este apartado son las del primer tramo.
 
+## Todo junto (23 de diciembre de 2026)
+
+Fachadas, locales, suelo, gente y vida en una sola rama. Con el ordenador casi libre, a 1440 × 900 y sin límite de cuadros:
+
+| | Sin acabado | Con acabado |
+|---|---|---|
+| Ordenador, por cuadro | 7,9 a 10,6 ms | 11,6 a 13,7 ms |
+| Móvil simulado, por cuadro | 3,0 ms | 3,5 ms |
+| Carga hasta poder jugar | 6,5 s | 6,8 s |
+
+Los triángulos y las llamadas de dibujo quedan parecidos o por debajo. En ordenador, el 5 % de cuadros más lentos ronda los 16 a 22 ms. Falta un teléfono de verdad.
