@@ -1,7 +1,6 @@
 import * as T from 'three'
 import {cabecera,datos} from './modelos.js'
 import {materialGente} from './pintura.js'
-import {HUESOS} from './figura.js'
 
 // Todas las piezas de todas las personas en una sola llamada de dibujo.
 async function abrir(){

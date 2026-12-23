@@ -139,7 +139,7 @@ def camisola(c,torso,manga,bajo,fin,cuello_,holgura=.03,cuadros=40,rigidez=8.,fl
     if manga is not None:
         for l in 'ID':p,q=recorta(p,q,lambda P,l=l:np.where((ejeBrazo(P,c,l)<.092*k)&(P[:,0]*(1 if l=='D' else -1)>.165*k),largo(P,c,l)-fin,-1))
     o=limpia(objeto('prenda',p,q))
-    return tela(o,colisor,fijo or (lambda P:.9*rampa(1.43*k,1.465*k,P[:,1])*(np.abs(P[:,0])<.1)),cuadros,holgura,rigidez,.25,flexion)
+    return orla(tela(o,colisor,fijo or (lambda P:.9*rampa(1.43*k,1.465*k,P[:,1])*(np.abs(P[:,0])<.1)),cuadros,holgura,rigidez,.25,flexion),12 if manga is LARGA_M or bajo<.6 else 40)
 def redondo(c,delante,detras,ancho):
     """Escote ovalado alrededor del cuello, inclinado hacia delante."""
     def g(P):
@@ -185,17 +185,43 @@ def piernas(c,desde,pies,h=.008):
         if not pies:p,q=recorta(p,q,lambda P:.062*c.k-P[:,1])
         out.append((p,q))
     return out
-def plancha(o,k,vueltas=30):
+def orla(o,vueltas=40):
+    """Alisa los bordes: la tela los deja en zigzag."""
+    p,q=datos(o.data);n={}
+    for c in q:
+        for a,b in zip(c,c[1:]+c[:1]):h=(min(a,b),max(a,b));n[h]=n.get(h,0)+1
+    e=np.array([h for h,v in n.items() if v==1]);g=np.bincount(e.ravel(),minlength=len(p))[:,None];b=np.unique(e)
+    # y un par de filas hacia dentro acompañan al borde
+    e2=np.array(list(n));w=np.zeros(len(p));w[b]=1
+    for _ in range(3):
+        m=np.zeros(len(p));np.maximum.at(m,e2[:,0],w[e2[:,1]]*.62);np.maximum.at(m,e2[:,1],w[e2[:,0]]*.62);w=np.maximum(w,m)
+    w[b]=0;g2=np.bincount(e2.ravel(),minlength=len(p))[:,None]
+    for i in range(vueltas):
+        m=np.zeros_like(p);np.add.at(m,e[:,0],p[e[:,1]]);np.add.at(m,e[:,1],p[e[:,0]]);r=p.copy();r[b]+=((m/np.maximum(g,1))-p)[b]*.6
+        if i%4==0:m=np.zeros_like(p);np.add.at(m,e2[:,0],p[e2[:,1]]);np.add.at(m,e2[:,1],p[e2[:,0]]);r+=(m/g2-p)*w[:,None]*.7
+        p=r
+    o.data.vertices.foreach_set('co',p.ravel());o.data.update();return o
+def plancha(o,k,vueltas=160):
     """Quita los pliegues que la tela amontona en la entrepierna."""
-    p,q=datos(o.data);w=rampa(.125,.06,np.abs(p[:,0]/k))*rampa(.70,.77,p[:,1]/k)*rampa(.965,.90,p[:,1]/k)*.6
+    p,q=datos(o.data);w=rampa(.150,.085,np.abs(p[:,0]/k))*rampa(.70,.76,p[:,1]/k)*rampa(.975,.91,p[:,1]/k)*.8
     e=np.array(sorted({(min(a,b),max(a,b)) for c in q for a,b in zip(c,c[1:]+c[:1])}));n=np.bincount(e.ravel(),minlength=len(p))[:,None]
     for _ in range(vueltas):
         m=np.zeros_like(p);np.add.at(m,e[:,0],p[e[:,1]]);np.add.at(m,e[:,1],p[e[:,0]]);p=p+(m/n-p)*w[:,None]
     o.data.vertices.foreach_set('co',p.ravel());o.data.update();return o
+def talle(o,c,vueltas=260):
+    """Deshace el rollo que la camiseta ceñida forma sobre la cadera, sin mover el bajo."""
+    k=c.k;p,q=datos(o.data);n={}
+    for a in q:
+        for u,v in zip(a,a[1:]+a[:1]):h=(min(u,v),max(u,v));n[h]=n.get(h,0)+1
+    e=np.array(list(n));g=np.bincount(e.ravel(),minlength=len(p))[:,None];w=rampa(1.10,1.02,p[:,1]/k)*.85;w[np.unique(np.array([h for h,v in n.items() if v==1]))]=0
+    for _ in range(vueltas):
+        m=np.zeros_like(p);np.add.at(m,e[:,0],p[e[:,1]]);np.add.at(m,e[:,1],p[e[:,0]]);p=p+(m/g-p)*w[:,None]
+        d=np.clip(.013-c.tronco(p),0,.02)*(p[:,1]<1.12*k);r=p*V(1,0,1);p=p+r/np.maximum(norm(r)[:,None],1e-6)*d[:,None]
+    o.data.vertices.foreach_set('co',p.ravel());o.data.update();return o
 def pantalon(c,cadera,curva,fin,cintura=1.005,holgura=.03,cuadros=40,rigidez=15,flexion=1.5,union=.022,colisor=None):
     k=c.k;g=abajo(c,cadera,curva,union=union);p,q=malla(g,(-.34,-.02,-.24),(.34,1.13*k,.27),.0105)
     p,q=recorta(p,q,lambda P:P[:,1]-cintura*k);p,q=recorta(p,q,fin)
-    o=limpia(objeto('pantalon',p,q));return plancha(tela(o,colisor,lambda P:rampa((cintura-.06)*k,(cintura-.03)*k,P[:,1]),cuadros,holgura,rigidez,.4,flexion),k)
+    o=limpia(objeto('pantalon',p,q));return orla(plancha(tela(o,colisor,lambda P:rampa((cintura-.06)*k,(cintura-.03)*k,P[:,1]),cuadros,holgura,rigidez,.4,flexion),k),30)
 def cinturon(c,y=.985,alto=.017):
     k=c.k;f=lambda P:smax(np.abs(c.tronco(P)-.0125)-.0028,np.abs(P[:,1]/k-y)-alto,.002);return malla(f,(-.24,(y-.04)*k,-.2),(.24,(y+.04)*k,.22),.005)
 
@@ -211,7 +237,7 @@ CADERA_H=Curva([[.78,.168,.10,.113,0],[.88,.176,.110,.125,0],[.96,.174,.112,.118
 CADERA_M=Curva([[.78,.172,.096,.118,0],[.87,.182,.104,.126,0],[.95,.180,.106,.116,0],[1.02,.158,.106,.094,0],[1.08,.145,.10,.086,0]])
 FALDA=Curva([[.34,.250,.190,.205,0],[.60,.226,.158,.178,0],[.80,.200,.126,.148,0],[.90,.186,.114,.132,0],[.97,.172,.110,.114,0],[1.03,.153,.106,.092,0],[1.08,.145,.10,.086,0]])
 RECTO=Curva([[-.05,.088],[0,.095],[.4,.086],[1,.072],[1.5,.069],[2.3,.068]]);PITILLO=Curva([[-.05,.085],[0,.09],[.4,.078],[1,.058],[1.35,.057],[1.7,.045],[2.3,.042]])
-AMPLIO=Curva([[-.05,.092],[0,.100],[.5,.096],[1,.094],[2.3,.09]]);CORTO_M=Curva([[-.05,.09],[0,.098],[.5,.094],[1,.09],[2.3,.09]])
+AMPLIO=Curva([[-.05,.090],[0,.096],[.22,.088],[.5,.081],[1,.080],[2.3,.08]]);CORTO_M=Curva([[-.05,.09],[0,.098],[.5,.094],[1,.09],[2.3,.09]])
 tobillo=lambda c,y=.045:lambda P:y*c.k-P[:,1]
 def rodilla(c,t):return lambda P:np.where(P[:,0]>0,largo(P,c,'D','pierna'),largo(P,c,'I','pierna'))-t
 
@@ -278,7 +304,7 @@ def h_sudadera(d):
     m=maniqui(H);top(H,'h_sudadera',d,camisola(H,TORSO_HL,Curva([[-.25,.064],[0,.074],[.5,.070],[1,.066],[1.6,.058],[1.9,.046],[2,.036],[2.4,.034]]),.87,1.97,redondo(H,.080,.072,.076),.05,colisor=m,rigidez=10,flexion=3.),1500,1.8,[parte(*capucha(H),TELA,'arriba',420,bordes=False)],420)
 @pieza
 def m_camiseta(d):
-    m=maniqui(M);top(M,'m_camiseta',d,camisola(M,TORSO_M,CORTA_M,.90,.45,redondo(M,.112,.074,.092),.015,colisor=m,rigidez=9),1000,.33,torso=1.33)
+    m=maniqui(M);top(M,'m_camiseta',d,talle(camisola(M,TORSO_M,CORTA_M,.90,.45,redondo(M,.112,.074,.092),.015,colisor=m,rigidez=9),M),1000,.33,torso=1.33)
 @pieza
 def m_blusa(d):
     m=maniqui(M);top(M,'m_blusa',d,camisola(M,TORSO_ML,LARGA_M,.85,1.45,redondo(M,.120,.074,.080),.05,colisor=m,rigidez=5,flexion=.15),1500,1.3,torso=1.33)
@@ -294,14 +320,14 @@ def _tirantes(c,bajo_=1.2):
 def m_tirantes(d):
     m=maniqui(M);k=M.k
     o=camisola(M,TORSO_M,None,.90,0,_tirantes(M),.01,colisor=m,rigidez=12,fijo=lambda P:rampa(1.36*k,1.40*k,P[:,1]))
-    top(M,'m_tirantes',d,o,800,.40,torso=1.24)
+    top(M,'m_tirantes',d,talle(o,M),800,.40,torso=1.24)
 @pieza
 def m_vestido(d):
     m=maniqui(M);k=M.k
     o=camisola(M,VESTIDO,CORTA_M,.47,.30,redondo(M,.125,.080,.094),.03,45,colisor=m,rigidez=5,flexion=.2,h=.0115)
     p,q=datos(o.data);L=[parte(p,q,TELA,'falda',1500)]
     for a in piel_brazos(M,.18):L.append(parte(*a,PIEL,'arriba',520,bordes=False))
-    L.append(parte(*piel_torso(M,1.33),PIEL,'arriba',420,bordes=False));termina(M,'m_vestido',L,d)
+    L.append(parte(*piel_torso(M,1.27),PIEL,'arriba',420,bordes=False));termina(M,'m_vestido',L,d)
 @pieza
 def h_vaquero(d):bajo(H,'h_vaquero',d,pantalon(H,CADERA_H,RECTO,tobillo(H,.030),colisor=maniqui(H,0),holgura=.035),1100,'zapatilla')
 @pieza
@@ -336,10 +362,22 @@ def x_mochila(d):
     for s in (-1,1):
         f=lambda P:np.maximum(smax(np.abs(H.tronco(P)-.0165)-.0045,np.abs(P[:,0]-s*(.098+.02*rampa(1.35,1.2,P[:,1])))-.024,.004),1.17-P[:,1]);p,q=malla(f,(-.2,1.12,-.2),(.2,1.55,.18),.0055);L.append(parte(p,q,COMPLE,'arriba',170,bordes=False))
     termina(H,'x_mochila',L,d)
+def posada(c,p,q,sep,carpeta,prendas,tope=.055):
+    """Levanta una correa hasta que descansa sobre la más ancha de las prendas ya hechas."""
+    cu=lambda P:smin(smin(c.tronco(P),c.brazo(P,'I'),.035),c.brazo(P,'D'),.035)
+    e=.004;g=np.stack([cu(p+np.eye(3)[i]*e)-cu(p-np.eye(3)[i]*e) for i in range(3)],1);g/=np.maximum(norm(g)[:,None],1e-9);t=cu(p);b=p-g*t[:,None];alto=np.full(len(p),sep)
+    for n in prendas:
+        z=np.load(os.path.join(carpeta,n+'.npz'));T_=z['tri0'];v=z['pos0'];m=np.rint(z['ex0'][:,0])[T_[:,0]];T_=T_[(m==TELA)|(m==TELA2)]
+        o=BVHTree.FromPolygons([tuple(x) for x in v],[tuple(int(i) for i in x) for x in T_])
+        for i in range(len(p)):
+            r=o.ray_cast(Vector(b[i]+g[i]*tope),Vector(-g[i]),tope+.02)
+            if r[0] is not None:alto[i]=max(alto[i],tope-r[3]+.006)
+    k=slice(None,None,max(1,len(p)//2500));B=b[k];cima=np.array([alto[norm(b-x)<.018].max() for x in B]);w=np.array([np.exp(-(norm(B-x)/.03)**2) for x in b]);cima=(w@cima)/w.sum(1)
+    return b+g*(np.maximum(cima,alto)+t-sep)[:,None],q
 @pieza
 def x_bandolera(d):
     c=M;L=[];n=(.62,.62,.0);pt=(.0,1.19*c.k,0)
-    f=correa(c,(.80,.60,0),(.0,1.20*c.k,0),.0125,.017);p,q=malla(f,(-.26,.80,-.2),(.26,1.52,.22),.0036);p,q=recorta(p,q,lambda P:.93*c.k-P[:,1]);L.append(parte(p,q,COMPLE,'arriba',300,bordes=False))
+    f=correa(c,(.80,.60,0),(.0,1.20*c.k,0),.0125,.017);p,q=malla(f,(-.26,.80,-.2),(.26,1.52,.22),.0036);p,q=recorta(p,q,lambda P:.93*c.k-P[:,1]);p,q=posada(c,p,q,.017,d,('m_blusa','m_vestido','m_camiseta','m_tirantes'));L.append(parte(p,q,COMPLE,'arriba',300,bordes=False))
     b=lambda P:np.minimum(caja(P,(.205*c.k,.885*c.k,-.015),(.042,.075,.105),.026,giro(0,0,.10)),caja(P,(.238*c.k,.905*c.k,-.015),(.018,.052,.106),.014,giro(0,0,.10)));p,q=malla(b,(.12,.74,-.16),(.29,.98,.13),.005);L.append(parte(p,q,COMPLE,'arriba',260,bordes=False))
     termina(M,'x_bandolera',L,d)
 @pieza

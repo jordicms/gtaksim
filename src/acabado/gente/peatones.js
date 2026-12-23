@@ -10,7 +10,7 @@ const CERCA=11,MEDIO=30
 
 export function oficio(w){
  const r=dado(floor((w.seed??.5)*9973)+7),a=r(),b=r()
- return w.type==='local'?'charla':w.type==='diner'?'mesa':a<.17?'movil':a<.3?'bolsillo':b<.5?'mira':'pasea'
+ return w.type==='avatar'?'pasea':w.type==='local'?'charla':w.type==='diner'?'mesa':a<.17?'movil':a<.3?'bolsillo':b<.5?'mira':'pasea'
 }
 export function peatones(lote,{camera,suelo,nivel,small}){
  const fichas=new WeakMap(),pies=[]
@@ -19,7 +19,7 @@ export function peatones(lote,{camera,suelo,nivel,small}){
    let f=fichas.get(w)
    if(!f){
      const hace=oficio(w),seed=w.seed??.5
-     f={q:persona(seed,{hace:hace==='movil'?'movil':null,...w.type==='diner'&&{sin:true}}),hace,fase:seed*7%1,x:w.p[0],z:w.p[1],v:0,f:0,a:w.a,t:seed*60,nivel:2}
+     f={q:w.q||persona(seed,{hace:hace==='movil'?'movil':null,...w.type==='diner'&&{sin:true}}),hace,fase:seed*7%1,x:w.p[0],z:w.p[1],v:0,f:0,a:w.a,t:seed*60,nivel:2}
      fichas.set(w,f)
    }
    return f
@@ -35,12 +35,12 @@ export function peatones(lote,{camera,suelo,nivel,small}){
  const seVe=(x,z)=>{const a=x-cx,b=z-cz,d=hypot(a,b);return d<3.5||(a*dx+b*dz+1.2)/d>lado}
  function elige(f,d){
    // Holgura para que nadie cambie de versión a cada paso.
-   const k=small?.55:1,h=f.nivel===0?1.12:1,m=f.nivel<=1?1.08:1
-   return f.nivel=d<CERCA*k*h?0:d<MEDIO*k*m?1:2
+   const h=f.nivel===0?1.12:1,m=f.nivel<=1?1.08:1
+   return f.nivel=!small&&d<CERCA*h?0:d<(small?9:MEDIO)*m?1:2
  }
- function dibuja(f,x,y,z,a,visto,d,manos){
-   d=hypot(d=aCamara(x,z),cy-y-1);const {q}=f,n=elige(f,d),sombra=!small&&d<34?(d<9?1:2):-1
-   if(!visto&&sombra<0)return false
+ function dibuja(f,x,y,z,a,visto,d,oculto){
+   d=hypot(d=aCamara(x,z),cy-y-1);const {q}=f,n=oculto?-1:elige(f,d),sombra=!small&&d<34?(d<9?1:2):-1
+   if((!visto||n<0)&&sombra<0)return false
    const fila=lote.fila();if(fila<0)return false
    resuelve(q.e,q.S,P,lote.matrices,fila*256,raizDe(raiz,x,y,z,a,q.alto))
    for(const [nombre,k] of q.piezas){
@@ -75,9 +75,9 @@ export function peatones(lote,{camera,suelo,nivel,small}){
    const va=max(v,.45)/q.alto
    f.fase=(f.fase+paso/(2*zancada(va,q.e)*q.alto))%1
    if(dt)f.a+=vuelta(w.a-f.a)*min(1,dt*9);else f.a=w.a
-   const visto=seVe(x,z);if(!visto&&d>34)return
+   const visto=jugador===2||seVe(x,z);if(!visto&&d>34)return
    gestos(f,t,q)
-   const lejosDe=d>55&&!jugador
+   const lejosDe=aCamara(x,z)>60&&!jugador
    andar(q.e,P,f.fase,va,sube(0,1,f.f),q.modo)
    // Respirar, sin parar nunca.
    P.pecho[0]+=.010*sin(t*1.7+f.t);P.brazos[0].separa+=.006*sin(t*1.7+f.t);P.brazos[1].separa+=.006*sin(t*1.7+f.t)
@@ -96,7 +96,7 @@ export function peatones(lote,{camera,suelo,nivel,small}){
      for(const A of P.brazos){A.fijo=null;A.adelante=mezcla(A.adelante,.95,susto);A.separa=mezcla(A.separa,.42,susto);A.codo=mezcla(A.codo,1.75,susto);A.dentro=mezcla(A.dentro,-.1,susto)}
    }
    const y=nivel(x,z)+(w.type==='beach'?0:suelo(w.p))
-   if(dibuja(f,x,y,z,f.a,visto,d)&&visto&&d<48)pies.push(x,y,z,f.a,q.alto,1)
+   if(dibuja(f,x,y,z,f.a,visto,d,jugador===2)&&visto&&d<48)pies.push(x,y,z,f.a,q.alto,1)
  }
  function danza(q,t,f){
    const b=t*2*PI*.95,c=.5+.5*sin(b);P.y-=.035*c;P.x+=.035*sin(b*.5);P.pelvis[2]+=.08*sin(b*.5);P.pecho[2]-=.06*sin(b*.5);P.pecho[1]+=.14*sin(b*.5);P.cabeza[0]+=.06*c
@@ -134,7 +134,7 @@ export function peatones(lote,{camera,suelo,nivel,small}){
    }
    // De vez en cuando bebe o acompaña lo que dice con la mano.
    const i=w.seed<.5?1:0,B=P.brazos[i],l=i?1:-1,ciclo=(t*.071+k*.37)%1,bebe=sube(.02,.09,ciclo)*(1-sube(.17,.25,ciclo)),habla=sube(.1,.4,sin(t*.41+k*2))*(1-bebe)
-   if(habla>0){B.fijo[0]+=l*(.05+.04*sin(t*2.3+k))*habla;B.fijo[1]+=(.13+.06*sin(t*3.1+k))*habla;B.fijo[2]+=.05*habla;B.vuelta=mezcla(.5,1.2,habla)}
+   if(habla>0){B.fijo[0]=mezcla(B.fijo[0],l*(.17+.05*sin(t*2.3+k)),habla);B.fijo[1]=mezcla(B.fijo[1],h+.33+.05*sin(t*3.1+k),habla);B.fijo[2]=mezcla(B.fijo[2],-.36+.03*sin(t*1.9+k),habla);B.vuelta=mezcla(.5,1.2,habla)}
    if(bebe>0){B.fijo[0]=mezcla(B.fijo[0],l*.05,bebe);B.fijo[1]=mezcla(B.fijo[1],h+.555,bebe);B.fijo[2]=mezcla(B.fijo[2],-.235,bebe);B.codoHacia[0]=l*1.2;P.cabeza[0]-=.10*bebe}
    dibuja(f,x,piso,z,w.a,visto,d)
  }

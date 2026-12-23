@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {postura,resuelve,HUESOS} from './figura.js'
+import {postura,resuelve,complexion} from './figura.js'
 import {persona,lineal} from './elenco.js'
 
 // Quien lleva el jugador. Misma ropa a pie y en bici.
@@ -12,7 +12,7 @@ export function jugador(){
  q.piezas[0][1][7]=.22
  const alta=q.piezas.find(([n])=>n==='h_camiseta')[1]
  q.piezas.push(['x_mochila',new Float32Array([0,.42,6,0,...color('#5b5444'),0,...color('#c9c4b4'),0,...piel,1])])
- q.alto=1;q.modo.brio=1;q.modo.encorva=.03
+ q.alto=1;q.S=complexion(q.e,{barriga:.95,caderas:.92});q.modo.brio=1;q.modo.encorva=.03
  q.montado=q.piezas.map(([n,f])=>[n==='h_camiseta'?'c_torso':n,f])
  q.brazos=[['c_brazos',alta]]
  return q

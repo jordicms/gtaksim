@@ -41,9 +41,9 @@ export function materialGente(uniforms){
      varying vec3 vReposo;varying vec2 vExtra;flat varying float vMat;flat varying vec4 vF0;flat varying vec4 vF1;flat varying vec4 vF2;flat varying vec4 vF3;`)
      .replace('#include <begin_vertex>',`#include <begin_vertex>
      // La cintura queda por dentro de la camisa.
-     if(abs(materia-4.)<.5)transformed-=objectNormal*(fichaG.z>3.5?.020*smoothstep(.74,.84,position.y):.013*smoothstep(.86,.94,position.y));
+     if(abs(materia-4.)<.5)transformed-=objectNormal*(fichaG.z>3.5?.020*smoothstep(.74,.84,position.y):.022*smoothstep(.85,.94,position.y));
      // Bajo la falda, el muslo no llega a asomar por la tela.
-     if(materia<.5&&fichaG.z>3.5&&fichaG.z<4.5)transformed-=objectNormal*.034*smoothstep(.45,.54,position.y)*step(position.y,1.);
+     if(materia<.5&&fichaG.z>3.5&&fichaG.z<4.5)transformed-=objectNormal*.042*smoothstep(.41,.48,position.y)*step(position.y,1.);
      vReposo=position;vExtra=extra;vMat=materia;vF0=fichaG;vF1=fichaGente(piezaG,1);vF2=fichaGente(piezaG,2);vF3=fichaGente(piezaG,3);`)
      .replace('attribute vec2 extra;','attribute vec2 extra;attribute float materia;')
    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\n'+pintar)

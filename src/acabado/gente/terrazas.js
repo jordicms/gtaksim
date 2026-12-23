@@ -99,7 +99,7 @@ export function terrazas(scene,map,plan,guests,nivel,acera,small){
        t.servicio.forEach((s,i)=>s.si=i===cual)
      }
      for(const p of piezas){
-       const d=Math.hypot(p.x-x,p.z-z),n=!p.si||d>(p.nombre[0]==='s'&&p.nombre[1]==='e'?45:LEJOS)?-1:!small&&d<CERCA+(p.n===0?1.5:0)?0:1
+       const d=Math.hypot(p.x-x,p.z-z),n=!p.si||d>(p.nombre[0]==='s'&&p.nombre[1]==='e'?small?13:45:small?48:LEJOS)?-1:!small&&d<CERCA+(p.n===0?1.5:0)?0:1
        if(n===p.n)continue
        malla.setVisibleAt(p.id,n>=0);if(n>=0)malla.setGeometryIdAt(p.id,ids[p.nombre][n]);p.n=n
      }

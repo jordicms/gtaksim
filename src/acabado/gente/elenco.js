@@ -31,7 +31,7 @@ export function persona(semilla,o={}){
    :nino?'h_camiseta':mayor?de(['h_polo','h_camisa','h_polo']):de(['h_camiseta','h_camiseta','h_polo','h_camisa','h_camiseta','h_sudadera']))
  const dibujo=/camisa/.test(alta)?de([0,2,3,0]):/polo/.test(alta)?de([0,0,1]):/sudadera/.test(alta)?de([5,0]):/vestido|blusa/.test(alta)?de([4,0,4,0]):/tirantes/.test(alta)?de([0,1]):de([0,0,1,5,6,0])
  pon(alta,0,o.dibujo??dibujo,o.color?lineal(o.color):base,0,/polo|camisa/.test(alta)&&!dibujo?base:otro,0)
- const baja=o.abajo??(alta==='m_vestido'?'m_piernas':mujer?(mayor?de(['m_falda','m_vaquero']):de(['m_vaquero','m_falda','m_short','m_vaquero','m_short'])):nino?'h_bermuda':mayor?de(['h_chino','h_chino','h_vaquero']):de(['h_vaquero','h_bermuda','h_bermuda','h_chino','h_vaquero']))
+ const baja=o.abajo??(alta==='m_vestido'?'m_piernas':mujer?(mayor?de(['m_falda','m_vaquero']):de(['m_vaquero','m_falda',alta==='m_blusa'?'m_vaquero':'m_short','m_vaquero',alta==='m_blusa'?'m_falda':'m_short'])):nino?'h_bermuda':mayor?de(['h_chino','h_chino','h_vaquero']):de(['h_vaquero','h_bermuda','h_bermuda','h_chino','h_vaquero']))
  const vaq=/vaquero/.test(baja)||/short/.test(baja)&&si(.6),pie=/chino/.test(baja)?3:/falda|piernas/.test(baja)?4:2
  pon(baja,pie,vaq?1:0,lineal(o.colorBajo??(vaq?de(VAQUERO):/falda/.test(baja)?de(FALDA):de(LONA))),0,lineal(o.zapato??de(pie===3?ZAPATO:pie===4?SANDALIA:ZAPATILLA)),1)
  const hace=o.hace??null,bolsa=o.sin?null:nino?null:mujer?(si(.45)?'x_bandolera':si(.22)?'x_tote':null):si(.16)&&!/sudadera/.test(alta)?'x_mochila':null
