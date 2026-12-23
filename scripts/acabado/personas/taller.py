@@ -406,15 +406,47 @@ for n_,c_ in (('h_gafas',H),('m_gafas',M)):P[n_]=lambda d,n_=n_,c_=c_:_gafas(c_,
 PUNO=(.92,1.32,.70)
 @pieza
 def c_torso(d):
-    m=maniqui(H);top(H,'c_torso',d,camisola(H,TORSO_H,CORTA,.86,.66,redondo(H,.086,.070,.076),colisor=m),1700,.50,nmano=1100,cierre=PUNO,pulgar=1.)
+    m=maniqui(H);top(H,'c_torso',d,camisola(H,TORSO_H,CORTA,.86,.90,redondo(H,.086,.070,.076),colisor=m),1700,.50,nmano=1100,cierre=PUNO,pulgar=1.)
 @pieza
 def c_brazos(d):
     """Brazos de la vista en primera persona: más finos y sin tronco."""
-    m=maniqui(H);o=camisola(H,TORSO_H,CORTA,.86,.66,redondo(H,.086,.070,.076),colisor=m,h=.008,cuadros=32);p,q=datos(o.data);L=[]
+    m=maniqui(H);o=camisola(H,TORSO_H,CORTA,.86,.90,redondo(H,.086,.070,.076),colisor=m,h=.008,cuadros=32);p,q=datos(o.data);L=[]
     for l in 'ID':
         s=1 if l=='D' else -1;a,b=recorta(p,q,lambda P:np.where(P[:,0]*s>.12,.16-largo(P,H,l),1));L.append(parte(a,b,TELA,'arriba',900))
     for p,q in piel_brazos(H,.40,PUNO,h=.0026,pulgar=1.):L.append(parte(p,q,PIEL,'arriba',4200,bordes=False))
     termina(H,'c_brazos',L,d,None,(1,.35,.1))
+def guanteLocal(Q,cierre,pulgar,lado):
+    """Corte del guante sin dedos: positivo donde ya va la piel. Mitad de la primera falange y base del pulgar."""
+    from cuerpo import DEDOS,capsula
+    Q=np.stack([Q[:,0]*lado,Q[:,1],Q[:,2]],1);d=caja(Q,(.0,.042,.0),(.040,.046,.0135),.013);c=np.full(len(Q),-.02)
+    def mira(e,v):
+        nonlocal d,c
+        m=e<d;c=np.where(m,v,c);d=np.minimum(d,e)
+    for i,(u,v,fal,r) in enumerate(DEDOS):
+        p=V(u,v-.012,.001);a=0.;ab=(u/.03)*.05
+        for m,(l,z) in enumerate(zip(fal,cierre)):
+            a+=z*(1+.1*i);w=V(np.sin(ab)*np.cos(a),np.cos(a)*np.cos(ab),-np.sin(a));q=p+w*(l+(.012 if m==0 else 0))
+            mira(capsula(Q,p,q,r,r),(Q-p)@w-(.012+l*.60) if m==0 else np.full(len(Q),.02));p=q
+    a=V(-.03,.022,-.006);b=a+V(-.024,.034,-.012-.008*pulgar);e=b+V(-.006+.016*pulgar,.030,-.006-.012*pulgar);g=e+V(.002+.012*pulgar,.022,-.002-.006*pulgar);w=unit(e-b)
+    mira(capsula(Q,a,b,.0135,.0112),np.full(len(Q),-.02));mira(capsula(Q,b,e,.0108,.0098),(Q-b)@w-.008);mira(capsula(Q,e,g,.0098,.0078),np.full(len(Q),.02))
+    return c
+@pieza
+def h_guantes(d):
+    """Guantes de ciclista sin dedos, con ribetes y refuerzo en el dorso."""
+    c=H;L=[]
+    for l in 'ID':
+        s=1 if l=='D' else -1;j=c.j;mk=c.k*1.06;a=j['mano'+l];R=base(a,j['fin'+l],(s,.0,0));lado=1 if (R[:,0]@V(0,0,-1))<0 else -1
+        piel=lambda P:smin(c.ante(P,l),manoSuelta(P,j,l,mk,cierre=PUNO,pulgar=1.),.010);loc=lambda P:(P-a)@R/mk
+        corte=lambda P:guanteLocal(loc(P),PUNO,1.,lado);puno=lambda P:(1.90-largo(P,c,l))*.25
+        def f(P):
+            t=.0024+.0013*np.exp(-((corte(P)+.0022)/.0026)**2)+.0015*rampa(-.016,-.012,puno(P));return piel(P)-t
+        o,b=np.minimum(a,j['fin'+l])-.11,np.maximum(a,j['fin'+l])+.11
+        p,q=malla(f,o,b,.0026);p,q=recorta(p,q,puno);p,q=recorta(p,q,corte);L.append(parte(p,q,COMPLE,'arriba',1500))
+        def g(P):
+            Q=loc(P);u=np.hypot(np.maximum(np.abs(Q[:,0])-.021,0),np.maximum(np.abs(Q[:,1]-.050)-.012,0))-.009
+            return smax(smax(np.abs(piel(P)-.0040)-.0014,u*mk,.0015),-Q[:,2]*mk,.001)
+        p,q=malla(g,o,b,.0026);L.append(parte(p,q,CUERO,'arriba',180,bordes=False))
+    termina(H,'h_guantes',L,d,None,(1,.3,.09))
 def _mano_modo(viejo):
     def f(c,P_,modo):
         if modo=='mano':W=np.zeros((len(P_),19));W[:,10]=1;return W

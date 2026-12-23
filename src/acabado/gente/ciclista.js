@@ -12,9 +12,10 @@ export function jugador(){
  q.piezas[0][1][7]=.22
  const alta=q.piezas.find(([n])=>n==='h_camiseta')[1]
  q.piezas.push(['x_mochila',new Float32Array([0,.42,6,0,...color('#5b5444'),0,...color('#c9c4b4'),0,...piel,1])])
+ const guantes=['h_guantes',new Float32Array([0,.42,7,0,...color('#2f3a41'),0,...color('#80693d'),0,...piel,1])]
  q.alto=1;q.S=complexion(q.e,{barriga:.95,caderas:.92});q.modo.brio=1;q.modo.encorva=.03
- q.montado=q.piezas.map(([n,f])=>[n==='h_camiseta'?'c_torso':n,f])
- q.brazos=[['c_brazos',alta]]
+ q.montado=[...q.piezas.map(([n,f])=>[n==='h_camiseta'?'c_torso':n,f]),guantes]
+ q.brazos=[['c_brazos',alta],guantes]
  return q
 }
 const v3=(x,y,z)=>new T.Vector3(x,y,z),mezcla=T.MathUtils.lerp,sube=T.MathUtils.smoothstep
@@ -60,7 +61,8 @@ export function ciclista(scene,lote,q){
      pie+=(quieto-pie)*k;cad+=((r.pedalling?1:0)-cad)*(dt?Math.min(1,dt*4):1)
      const pp=sube(pie,0,1),de=r.standing,giraC=r.crank
      // Parado, la bici se vence un poco hacia el pie que apoya.
-     body.rotation.z+=.085*pp
+     // Desde los ojos no: movería el manillar en la pantalla.
+     if(!primera)body.rotation.z+=.085*pp
      body.updateMatrix();bici.updateWorldMatrix(true,true)
      dir.copy(columna.matrix).multiply(barra.matrix).multiply(aColumna)
      filas(body.matrixWorld,raiz)
@@ -95,7 +97,7 @@ export function ciclista(scene,lote,q){
      P.y=.955-.150+t;P.z=.29
      for(let i=0;i<2;i++){codo[i][0]=(i?1:-1)*.9;codo[i][1]=-.75;codo[i][2]=.15}
      resuelve(e,q.S,P,lote.matrices,h*256,raiz)
-     for(const [m,k] of q.brazos)lote.pieza(h,m,k,0,-1)
+     for(const [m,k] of q.brazos)lote.pieza(h,m,k,nivel,-1)
      return true
    }}
 }

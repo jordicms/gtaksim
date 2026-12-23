@@ -146,6 +146,18 @@ const pintar=`
        float cu=smoothstep(-.005,.009,q.z-lineaPelo(q.y)+.010*(ruidoG(vec3(q.x*260.,q.y*260.,q.z*60.))-.5)-.012*exp(-pow((a.x-.050)/.016,2.))*smoothstep(.14,.16,q.y))*smoothstep(.024,.036,q.y)*step(vF0.w,.5);
        c=mix(c,pelo*.75,cu);luz*=1.-cu;
      }else{
+       if(lejos<2.6){
+         // De cerca: moteado, venas, poros y vello del antebrazo.
+         float ce=smoothstep(2.6,1.2,lejos),al=.581*abs(p.x)-.814*p.y,tr=.814*abs(p.x)+.581*p.y;
+         float mo=ruidoG(p*vec3(95.,70.,95.)),gr=ruidoG(p*20.+5.);
+         c*=mix(vec3(1.),mix(vec3(1.03,.96,.93),vec3(.98,1.01,1.),smoothstep(.25,.75,mo)),.75*ce);
+         c*=1.+.16*ce*(gr-.5);
+         float ve=1.-smoothstep(.0,.17,abs(ruidoG(vec3(tr*62.,al*13.,p.z*62.)+2.)-.5));
+         ve*=smoothstep(.45,.65,ruidoG(p*17.+8.))*ce;ve*=ve*step(p.y,1.27)*smoothstep(.72,.80,p.y);h+=.0005*ve;c*=mix(vec3(1.),vec3(.94,.98,1.),ve*.6);
+         float po=ruidoG(p*1150.);h+=(po-.5)*.00016*ce;c*=1.+.05*(po-.5)*ce;asp-=.06*ce*ruidoG(p*420.);
+         float ve2=ruidoG(vec3(tr*1500.+al*260.,al*150.,p.z*1500.));
+         c*=1.-.13*ce*smoothstep(.55,.95,ve2)*smoothstep(1.27,1.15,p.y)*smoothstep(.86,.93,p.y);
+       }
        // Uñas y nudillos quedan en la luz propia; un poco más rojiza la mano.
        c=mix(c,c*vec3(1.05,.90,.86),.35*smoothstep(1.02,.86,p.y)*step(.3,abs(p.x)));
      }
@@ -200,7 +212,12 @@ const pintar=`
      float t=vF0.z;c=t<2.5?vec3(.66,.65,.62):t<3.5?vec3(.045,.035,.03):vec3(.30,.19,.11);asp=.8;
      c*=.86+.2*ruidoG(p*90.);if(t<2.5)c*=1.-.25*rayaG(p.y-.017,.0012)*cerca;c=mix(c,vec3(.16,.14,.12),.35*smoothstep(.012,.0,p.y));
    }else if(m==7){
-     if(vF0.z>4.5){c=vF1.rgb;float n=ruidoG(p*70.);c*=.88+.2*n;asp=.78;h+=(ruidoG(p*600.)-.5)*.0004*cerca+(n-.5)*.0015;
+     if(vF0.z>6.5){ // guante: punto elástico, ribete y costura
+       c=vF1.rgb;float b=vExtra.y*.05,t=ruidoG(p*vec3(1300.,1000.,1300.)),n=ruidoG(p*60.);asp=.88;
+       c*=.82+.22*n+.26*(t-.5)*cerca;h+=(t-.5)*.00022*cerca+(n-.5)*.0008;
+       c=mix(c,c*1.55+.008,.55*zonaG(.0034-b));c*=1.-.45*rayaG(b-.0042,.0007)*cerca;h-=.0006*rayaG(b-.0042,.001)*cerca;
+       c*=mix(.72,1.,smoothstep(.25,.85,ao));
+     }else if(vF0.z>4.5){c=vF1.rgb;float n=ruidoG(p*70.);c*=.88+.2*n;asp=.78;h+=(ruidoG(p*600.)-.5)*.0004*cerca+(n-.5)*.0015;
        if(vF0.z>5.5){c*=1.-.35*rayaG(p.y-1.30,.0016)*cerca;c*=1.-.35*rayaG(p.y-1.215,.0014)*step(.24,p.z)*cerca;c=mix(c,vF2.rgb,.8*zonaG(.018-abs(p.y-1.10))*zonaG(.032-abs(p.x))*step(.27,p.z));}
      }else{c=vec3(.10,.055,.032);asp=.5;c=mix(c,vec3(.62,.6,.55),zonaG(.017-abs(p.x))*zonaG(abs(p.x)-.011+.02*zonaG(abs(p.y-.985)-.011))*step(p.z,0.)*step(abs(p.y-.985),.015));}
    }else if(m==8){c=vF1.rgb;asp=.14;}
