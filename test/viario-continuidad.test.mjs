@@ -113,7 +113,9 @@ for(const [id,data] of Object.entries(siguientes)){
      if(opening(r,s,k)||w<.65)continue
      let free=false
      const n=Math.ceil((w-.64)/.08)
-     for(let i=0;i<=n&&!free;i++)free=game.walkable(r.at(s,k*(d+.32+i*(w-.64)/n)))
+     // En un viaducto se pregunta por quien va por arriba, no por la senda.
+     const cabe=p=>r.viaducto?game.safe(p,.32)&&game.bridge.allows(p,.32,{p,onBridge:true}):game.walkable(p)
+     for(let i=0;i<=n&&!free;i++)free=cabe(r.at(s,k*(d+.32+i*(w-.64)/n)))
      assert.ok(free,r.id+' lado '+k+' sin paso en '+r.at(s)+' ancho '+w)
    }
  })

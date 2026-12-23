@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as comun from './comun-viario.mjs'
 import {dist,yaw} from '../src/geo.js'
-import {enE2,gimenoPuente,gimenoCurva,gimenoRecta,senda} from '../src/viario/e2/secciones.js'
+import {enE2,gimenoPuente,gimenoCurva,gimenoRecta,gimenoPinos,senda} from '../src/viario/e2/secciones.js'
 import {paso,en,cota,largo,calzada,izquierda,derecha} from '../src/viario/e2/rasante.js'
 import {solidos} from '../src/viario/e2/muros.js'
 
@@ -76,4 +76,9 @@ test('Gimeno Tomás · los muros paran a los dos lados y el tráfico y los peato
    for(const v of g.traffic)if([gimenoPuente,gimenoCurva,gimenoRecta].includes(v.e?.r.id)&&Math.abs(paso.s(...v.p))<2){n++;cerca(g.bridge.heightFor(v)(...v.p),calzada(...v.p),.02)}
  }
  assert.ok(n,'No pasa ningún coche')
+})
+test('Gimeno Tomás · llega entera al cruce de Severo Ochoa',()=>{
+ // Un resto de 20 cm sin sección echaba el coche a un lado y cerraba el cruce.
+ const l=s.net.edges.filter(e=>e.r.id===gimenoPinos)
+ assert.ok(l.length&&l.every(e=>e.r.via&&e.l>1))
 })

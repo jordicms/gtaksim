@@ -14,6 +14,8 @@ E3 cubre Z 1620 a 1800 entre [E2](../e2/README.md), [E4](../e4/README.md) y Ferr
 
 En la glorieta, quien entra cede a quien ya gira. Los coches que salen y los que entran por el mismo lado van cada uno por su derecha: antes se quedaban de morro y la cola pasaba de un minuto. Quien entra cuenta también con el coche que aún rebasa la salida anterior. Sin eso, la glorieta se bloqueaba en cinco de diez tandas, hasta 161 s. Ahora, en treinta tandas desde tres puntos, la espera máxima es de 11 s.
 
+En el cruce de Severo Ochoa con Gimeno Tomás, los coches podían quedarse de morro. Un resto de vía de 20 cm sin sección los echaba a un lado justo antes de girar. La vía llega ahora entera al cruce. En diez tandas, la espera máxima pasa de 173 s a 4,2 s.
+
 ## Estimado
 
 - **Forma de las cuñas verdes** a poniente y a levante de la glorieta.
