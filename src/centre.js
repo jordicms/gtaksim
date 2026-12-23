@@ -115,8 +115,8 @@ export function centreRoad(road,kind,a,b,{asphalt,paving,strip,paint}){
  if(!road.one&&w>=6)for(let i=2;i<l-.5;i+=7.5)strip(paint,point(i),point(Math.min(l,i+3.1)),.108,0,.022,'#fff6df')
 }
 function brick(){
- const rng=random(33)
  return texture((c,w,h)=>{
+   const rng=random(33)
    c.fillStyle='#cca083';c.fillRect(0,0,w,h)
    for(let j=0;j<40;j++)for(let i=-1;i<14;i++){
      c.fillStyle='hsl('+(18+rng()*6)+' 44% '+(46+rng()*11)+'%)'

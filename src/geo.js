@@ -60,11 +60,14 @@ export function buildingIndex(buildings){
   const grid=new Map()
   function insert(p,holes){
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
-    for(let i=Math.floor(Math.min(...xs)/40);i<=Math.floor(Math.max(...xs)/40);i++)
-      for(let j=Math.floor(Math.min(...zs)/40);j<=Math.floor(Math.max(...zs)/40);j++){
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs)
+    // Caja por exceso, en metros enteros: ocupa mucho menos que con decimales.
+    const item={p,holes,left:Math.floor(left),right:Math.ceil(right),top:Math.floor(top),bottom:Math.ceil(bottom)}
+    for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
+      for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++){
         const key=i+10000*j
         if(!grid.has(key))grid.set(key,[])
-        grid.get(key).push({p,holes})
+        grid.get(key).push(item)
       }
   }
   for(const building of buildings){
@@ -74,9 +77,11 @@ export function buildingIndex(buildings){
     else insert(groundFoot(building),building.holes)
   }
   return (x,z,r=1.2)=>{
+    // Lo que queda más lejos que el radio no puede tocar. El margen absorbe el redondeo.
+    const reach=r+1e-6
     for(let i=Math.floor((x-r)/40);i<=Math.floor((x+r)/40);i++)
       for(let j=Math.floor((z-r)/40);j<=Math.floor((z+r)/40);j++)
-        if(grid.get(i+10000*j)?.some(({p,holes})=>collides(p,x,z,r)&&!holes?.some(h=>collides(h,x,z,0)&&h.every((v,k)=>segment(x,z,v,h[(k+1)%h.length]).d>r))))return true
+        if(grid.get(i+10000*j)?.some(({p,holes,left,right,top,bottom})=>x>=left-reach&&x<=right+reach&&z>=top-reach&&z<=bottom+reach&&collides(p,x,z,r)&&!holes?.some(h=>collides(h,x,z,0)&&h.every((v,k)=>segment(x,z,v,h[(k+1)%h.length]).d>r))))return true
     return false
   }
 }

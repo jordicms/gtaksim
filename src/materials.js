@@ -17,8 +17,8 @@ function noise(c,w,h,r,amount){
  c.putImageData(data,0,0)
 }
 export function slabs(){
- const r=random(84)
  return texture((c,w,h)=>{
+   const r=random(84)
    c.fillStyle='#867863';c.fillRect(0,0,w,h)
    for(let i=0;i<8;i++)for(let j=0;j<8;j++){
     c.fillStyle='hsl('+(31+6*r())+' 25% '+(73+r()*9)+'%)'
@@ -35,8 +35,8 @@ export function slabs(){
  })
 }
 export function tarmac(glow){
- const r=random(638)
  const map=texture((c,w,h)=>{
+   const r=random(638)
    c.fillStyle='#585a60';c.fillRect(0,0,w,h)
    for(let i=0;i<3200;i++){
     const x=r()*w,y=r()*h,size=1+r()**4*115

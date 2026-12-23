@@ -21,8 +21,8 @@ export function terrersBeach(surface,map,height){
 }
 
 export function deckTexture(){
- const rng=random(273)
  return texture((c,w,h)=>{
+   const rng=random(273)
    c.fillStyle='#72503c'
    c.fillRect(0,0,w,h)
    for(let i=0;i<16;i++){

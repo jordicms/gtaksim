@@ -24,7 +24,7 @@ import {stages,venue} from './venues.js'
 import {advance} from './lab.js'
 import {react,furniture} from './interaction.js'
 import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
-import {contacts,glide,parkedAt,dent,overlap} from './contact.js'
+import {contacts,glide,parkedAt,parkedGrid,dent,overlap} from './contact.js'
 import {bike,cycling,cycleways} from './bici.js'
 import {paseo,stopDistance} from './paseo.js'
 import {neighbours} from './neighbours.js'
@@ -212,13 +212,21 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const edge=z=>lineX(map.shore,z)
  const tide=tideSections(map.shore)
  function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&(p[0]<edge(p[1])-1||tide.land(p[0],p[1],Math.max(1,r)))&&!solid(...p,r)}
+ // Solo mientras nadie mueve un aparcado: al preparar los carriles y dentro
+ // de population. Fuera de ahí se recorre la lista viva.
+ const quiet=parkedGrid()
+ let still=false
  function safe(p,r=1.2,actor){
-   return clear(p,r)&&!parking.some(v=>parkedAt(v,...p,r)&&(!actor||!bridge?.different(actor,v)))
+   if(!clear(p,r))return false
+   const [x,z]=p,list=still&&r<=2?quiet.near(x,z):parking
+   for(const v of list)if(parkedAt(v,x,z,r)&&(!actor||!bridge?.different(actor,v)))return false
+   return true
  }
  function drivingSpace(q,r,v=s){return clear(q,r)&&(!bridge||bridge.allows(q,r,v))}
  // Un cierre medido puede quedar más cerca del eje de un carril estrecho
  // que el cuerpo de un coche. El eje no se mueve: el carril se arrima al
  // lado libre, sin salir de la calzada. Solo donde el centro no pasa.
+ quiet.sync(parking);still=true
  for(const e of net.edges){
    if(!e.r.via||runningLane(e,e.from)!==0)continue
    const a=yaw(e.from.p,e.to.p),limit=e.r.via.w/2-.9
@@ -232,6 +240,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
      if(side){e.bias=side;break}
    }
  }
+ still=false
  function walkable(p,r=.32){
    const [x,z]=p
    if(pass&&s.foot){
@@ -775,7 +784,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
-  for(const v of parking)if(v.slide)glide(v,dt,drivingSpace)
+  let slid=false
+  for(const v of parking)if(v.slide){glide(v,dt,drivingSpace);slid=true}
+  if(slid)quiet.sync(parking)
   const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
@@ -917,7 +928,10 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   drive(dt,keys)
   bridge?.update()
   if(s.race)return s.race.tick(dt,keys)
-  if(!s.tour)population(dt)
+  if(!s.tour){
+    quiet.sync(parking);still=true
+    try{population(dt)}finally{still=false}
+  }
   if(!s.lab?.engine)contacts(s,drivingSpace,s.physics.after(dt,drivingSpace))
   if(riding())bici.settle()
   s.furniture.tick(s,dt,clear);finish(dt)

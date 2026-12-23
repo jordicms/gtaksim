@@ -76,8 +76,8 @@ export function print(c,w,h,kind){
 }
 
 function floorMap(v){
- const rng=random(273)
  return texture((c,w,h)=>{
+   const rng=random(273)
    const [x,z]=v.half,stage=v.id==='teatre',hall=v.id==='estacion'
    c.translate(w*.5,h*.5);c.scale(w/(2*x),h/(2*z))
    c.fillStyle=stage?'#682c25':hall?'#918675':'#90624d';c.fillRect(-x,-z,x*2,z*2)

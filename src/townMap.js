@@ -5,8 +5,8 @@ import {atlasHeight,atlasWidth,plateTile,wallTile} from './streets.js'
 // Portals, shutters and enamel street signs share the same texture.
 // Alpha holds the glazing mask for reflections, including the small panes.
 export function townMap(labels=[]){
- const rng=random(1159)
  return texture((c,w,h)=>{
+   const rng=random(1159)
    const fill=(color,...rect)=>{c.fillStyle=color;c.fillRect(...rect)}
    const grad=(y,b,a,d)=>{
      const g=c.createLinearGradient(0,y,0,b)
