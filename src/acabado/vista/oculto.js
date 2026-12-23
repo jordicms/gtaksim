@@ -7,8 +7,8 @@ import {vale,firma,estado} from './firma.js'
 // Lo que no sale en ella, o ha cambiado, se dibuja. Las tapadas pasan de la capa
 // 0 a esta: su sombra se sigue calculando.
 export const TAPADA=7
-// Cada cuántos cuadros se buscan piezas recién cargadas.
-const CADA=20
+// Cada cuántos cuadros se buscan piezas recién cargadas, y en cuántos trozos.
+const CADA=20,TROZOS=12
 export function recorte(scene,altura,renderer){
  const mapa=renderer.shadowMap,sombrear=mapa.render
  mapa.render=(luces,escena,camera)=>{
@@ -17,7 +17,7 @@ export function recorte(scene,altura,renderer){
    try{sombrear.call(mapa,luces,escena,camera)}finally{camera.layers.mask=capas}
  }
  const listas=calles.filter(c=>c.vista).map(c=>abre(c.vista)),fichas=new WeakMap(),tapadas=new Set()
- let cual=null,espera=0
+ let cual=null,espera=0,cola=[],trozo=0,reparte=new URLSearchParams(globalThis.location?.search).get('reparto')!=='no'
  function nombre(o){
    const e=estado(o),f=fichas.get(o)
    if(f?.e===e&&f.x===o.matrixWorld.elements[12]&&f.y===o.matrixWorld.elements[13]&&f.z===o.matrixWorld.elements[14])return f.n
@@ -26,16 +26,24 @@ export function recorte(scene,altura,renderer){
    return n
  }
  const ver=o=>{o.layers.disable(TAPADA);o.layers.enable(0);tapadas.delete(o)}
- function todo(){for(const o of tapadas)ver(o);cual=null}
- function repasa(){
+ function todo(){for(const o of tapadas)ver(o);cual=null;cola=[]}
+ // Al cambiar de casilla, lo que ya asoma se enseña en el acto. Buscar qué más
+ // se puede tapar no corre prisa y se reparte entre varios cuadros.
+ function repasa(otra){
+   if(otra)for(const o of tapadas)if(!cual.tapa(nombre(o)))ver(o)
+   cola=[]
+   scene.traverse(o=>{if(o.isMesh)cola.push(o)})
    for(const o of tapadas)if(!o.parent)ver(o)
-   scene.traverse(o=>{
-     if(!vale(o))return
-     const ya=tapadas.has(o)
-     if(!ya&&!o.layers.isEnabled(0))return
-     if(cual.tapa(nombre(o))){if(!ya){o.layers.disable(0);o.layers.enable(TAPADA);tapadas.add(o)}}
-     else if(ya)ver(o)
-   })
+   trozo=reparte?Math.ceil(cola.length/TROZOS):cola.length
+   sigue()
+ }
+ function sigue(){
+   for(let n=trozo;n&&cola.length;n--){
+     const o=cola.pop(),ya=tapadas.has(o)
+     if(!ya&&!o.layers.isEnabled(0)||!vale(o))continue
+     if(!cual.tapa(nombre(o))){if(ya)ver(o)}
+     else if(!ya){o.layers.disable(0);o.layers.enable(TAPADA);tapadas.add(o)}
+   }
  }
  return {
    get tapadas(){return tapadas.size},
@@ -48,9 +56,11 @@ export function recorte(scene,altura,renderer){
        if(hay=l.en(x,z))break
      }
      if(!hay){if(cual)todo();return}
-     if(hay.k===cual?.k&&espera++<CADA)return
-     cual=hay;espera=0;repasa()
+     if(hay.k===cual?.k&&espera++<CADA){if(cola.length)sigue();return}
+     const otra=hay.k!==cual?.k
+     cual=hay;espera=0;repasa(otra)
    },
-   todo
+   todo,
+   repartir(v){reparte=v}
  }
 }

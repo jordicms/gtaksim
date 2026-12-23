@@ -92,7 +92,7 @@ export function piloto(map,maps){
      terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){

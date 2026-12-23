@@ -5,7 +5,7 @@
 import {abrir} from './navegador.mjs'
 const movil=process.argv[2]==='movil',mejora=process.argv[3]||'quieto'
 // Dónde empieza y hacia dónde va: x, z, rumbo.
-const sitios={tomas:[-977,-60,.073+Math.PI],bayer:[-1040,-150,1.6],castello:[-640,-200,.1],mar:[700,900,2.6],lejos:[-300,500,.4]}
+const sitios={tomas:[-966,-420,.043+Math.PI],dolors:[-1060,-90,-.23+Math.PI],bayer:[-920,-440,.07],castello:[-994,30,.05+Math.PI],mar:[-196,1870,Math.PI-.1],lejos:[-300,500,.4]}
 const sitio=process.argv[4]||'tomas',[x,z,a]=sitios[sitio]
 const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1440,alto:900})
 const r=await p.evaluate(async({x,z,a,mejora})=>{
