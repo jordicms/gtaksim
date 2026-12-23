@@ -38,7 +38,7 @@ export function piloto(map,maps){
  const grupos=[],bloques=[]
  vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
  // La tecla O, o `recorte=no` en la dirección, vuelven a dibujarlo todo para comparar.
- let recorta=new URLSearchParams(location.search).get('recorte')!=='no',oculto,fijas
+ let recorta=new URLSearchParams(location.search).get('recorte')!=='no',tapa=true,oculto,fijas
  let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[],obra=obras(),dentro=new Set()
  let turno=0,ligero=false
@@ -92,7 +92,7 @@ export function piloto(map,maps){
      terreno.ventana.seguir(x,z,1e4);residencia({x,z});obra.acabar()
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on,comparar())
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},recorte:{get activo(){return recorta},poner(v){recorta=v},tapar(v){tapa=v},repartir(v){oculto.repartir(v);fijas?.repartir(v)},get estado(){return {tapadas:oculto.tapadas,...fijas?.estado}}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,calles,dentro,obra,get pendientes(){return obra.pendientes+casas.pendientes+partes[0].pendientes},partes:Object.fromEntries(['locales','suelo','gente','vida','coches','propio'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
@@ -108,7 +108,7 @@ export function piloto(map,maps){
      }
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)
-     oculto.actualizar(camera,!!q&&recorta&&!s.room)
+     oculto.actualizar(camera,!!q&&recorta&&tapa&&!s.room)
      casas.actualizar(camera,!!q,rhythm)
      for(const p of partes)p.actualizar(rhythm,!!q)
      if(!q){reloj.apagar();renderer.toneMappingExposure=1.065;return}
