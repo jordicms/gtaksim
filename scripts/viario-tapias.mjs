@@ -1,5 +1,6 @@
 // Vuelve a escribir src/viario/tapias.js: hasta dónde llega cada acera de C4 a
-// C9 cuando la linde del Catastro queda por delante de su trasdós dibujado.
+// C9, y de las calles de D que se listan, cuando la linde del Catastro queda por
+// delante de su trasdós dibujado.
 //   node scripts/viario-tapias.mjs
 import {writeFileSync} from 'node:fs'
 import data from '../data/benicassim.json' with {type:'json'}
@@ -9,7 +10,19 @@ import {simulation} from '../src/sim.js'
 import {dist} from '../src/geo.js'
 import {aceraMinima,edge,opening,trasdos} from '../src/viario/curbs.js'
 
-const lotes=['c4','c5','c6','c7','c8','c9'],holgura=.2,paso=1
+const enteros=['c4','c5','c6','c7','c8','c9'],holgura=.2,paso=1
+// En D la linde no siempre es el muro: a menudo cruza una acera o un aparcamiento
+// que en la ortofoto existen (Romerets de D3, la Punta 25, Torreblanca, Cervantes).
+// Solo se recorta donde la PNOA de 2024-07 enseña el muro sobre la linde:
+// lote → [vía, lado, desde, hasta].
+const medidas={
+ d2:[[1551509162,-1]],
+ d4:[[52099244,-1],[428252174,-1,38],[586081104,-1],[586081291,-1]],
+ d5:[[24018653,-1,0,238],[24844159,1],[586081277,-1,0,69],[586081291,-1]],
+ d6:[[24018719,1],[1551509162,-1]],
+}
+const lotes=[...enteros,...Object.keys(medidas)]
+const vale=(lote,id,k,s)=>enteros.includes(lote)||medidas[lote]?.some(([v,l,a=0,b=1e9])=>v===id&&l===k&&s>=a&&s<=b)
 // Suelo público dibujado como parcela: el paseo, la avenida y su enlace.
 const publicas=new Set([23,5729,5730])
 const street=survey(data),{viario}=street,game=simulation({...data,street}),grid=new Map(),celda=20
@@ -57,7 +70,7 @@ function enLimite(r,s,k,d,w){
  for(const [n,otro] of Object.entries(viario)){
    const u=otro?.runs?.get?.(r.id)
    if(!u||u===r)continue
-   for(const t of [0,u.length])if(dist(r.at(s),u.at(t))<.001)return lotes.includes(n)?Math.max(d,hasta(u,t,k)):w
+   for(const t of [0,u.length])if(dist(r.at(s),u.at(t))<.001)return vale(n,r.id,k,t)?Math.max(d,hasta(u,t,k)):w
  }
  return d
 }
@@ -91,7 +104,7 @@ for(const lote of lotes){
      if(opening(r,s,k)||w<b+.05){cierra();continue}
      const d=hasta(r,s,k)
      // Más de tres metros es otra cosa: un quiebro o una linde que cruza.
-     if(w-d>holgura&&w-d<3){
+     if(w-d>holgura&&w-d<3&&vale(lote,r.id,k,s)){
        const borde=!s||s===r.length
        puntos.push([s,borde?enLimite(r,s,k,d,w):conPaso(r,s,k,d,w)]);entra++
        if(borde)limite=true
