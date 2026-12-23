@@ -39,3 +39,11 @@ El tiempo por cuadro sale igual en Alta.
 **Hecho.** La luz de cada vértice sale de sus vecinos, así que la ladera se ve lisa y sin dientes de sierra. Donde la tierra cae hay tierra con regueros, hierba seca y matas; arriba y en lo llano sigue el césped. Sirve para cualquier obra hecha con las piezas de `src/viario/carretera/explanacion.js`, y las laderas bajas del resto de la ciudad reciben la misma tierra.
 
 **Estimado.** Cuánta tierra asoma y el sitio de cada mata.
+
+## Paso inferior junto al hospital (`paso-hospital/`)
+
+**Hecho.** El Carrer de Santa Àgueda pasa bajo la N-340 en (−1107, −808) por un vano en esviaje de 9,4 m, con estribos, aletas, barandilla, biondas y taludes. Antes se cruzaban a nivel. Coches, peatones y GPS distinguen los dos pisos (`src/viario/n340/hospital.js`, alta en `src/viario/d1/niveles.js`). La Comba no cambia.
+
+**Estimado.** Las cotas: el relieve del juego no separa los dos niveles, así que la nacional sube medio metro y la calle baja unos cuatro. Quedan 3,8 m libres y pendientes por debajo del 8 %. También son estimados el vano y las defensas.
+
+**Pendiente.** Contrastar altura libre y muros con una foto a pie de calle.

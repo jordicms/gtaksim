@@ -1,6 +1,7 @@
 import * as s from './secciones.js'
 import {puente,norteTronco,surTronco,parretaO} from './trazas.js'
 import {cotaPuente,paso} from './nivel.js'
+import * as hospital from './hospital.js'
 
 export function configura(plan){
  const r=id=>plan.runs.get(id),carril=(id,d)=>{r(id).lane=()=>d;r(id).guide=()=>d}
@@ -17,6 +18,8 @@ export function configura(plan){
  // El puente y sus dos tramos vecinos se dibujan aparte: el vano va en esviaje y
  // pisa los tres. `deck` los quita del dibujo general, que iría por abajo.
  for(const id of [norteTronco,puente,surTronco])r(id).deck=(x,z)=>cotaPuente(paso.s(x,z))
+ for(const id of hospital.calleHospital)carril(id,1.5)
+ r(hospital.puenteHospital).deck=(x,z)=>hospital.cotaPuente(hospital.paso.s(x,z))
  // Quien entra a una rotonda cede a quien ya gira.
  for(const [id,anillo] of [[s.llegaParreta,991415870],[s.llegaFerrocarril,991415871],[s.llegaMohino,991415869],[s.llegaSur,911735411],
    [s.finPaella,23944918],[s.llegaCostera,664892708],[s.llegaCastello,664892707]])Object.assign(r(id),{yieldTo:anillo,hold:7})

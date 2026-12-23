@@ -1,5 +1,6 @@
 import {tramo} from '../d1/rasante.js'
 import {explanacion} from '../carretera/explanacion.js'
+import {obra as obraHospital,cercaHospital} from './hospital.js'
 import {ejeTronco,ejeParreta,cotaTronco,cotaParreta,ramales,camino,cotaCamino,boca,servicio,ejeNorte,cotaNorte,ejeNorte2,cotaNorte2} from './trazas.js'
 
 // La N-340 pasa por encima de la Carrerassa de la Parreta. El vano mide 13,5 m
@@ -94,13 +95,13 @@ export const obraNorte=explanacion([{nombre:'N-340 norte',eje:ejeNorte,semi:[6.8
  fuerza:s=>Math.min(suave(30,75)(s),suave(530,490)(s))},
  {nombre:'N-340 norte, segundo resalte',eje:ejeNorte2,semi:[6.8,6.8],talud:.8,cota:cotaNorte2,fuerza:s=>Math.min(suave(158,185)(s),suave(286,262)(s))}])
 const cercaNorte=(x,z,r=0)=>x> -930-r&&x< -480+r&&z> -2740-r&&z< -2090+r
-export const cercaObra=(x,z,r=0)=>cercaParreta(x,z,r)||cercaNorte(x,z,r)
+export const cercaObra=(x,z,r=0)=>cercaParreta(x,z,r)||cercaNorte(x,z,r)||cercaHospital(x,z,r)
 export const nivelParreta=(x,z,h)=>obraDe(z).nivel(x,z,h)
 // Jardín del enlace: el césped entre los ramales y la nacional.
 export const jardin=[[-1339,3012],[-1351,3022],[-1387,3098],[-1402,3124],[-1383,3146],[-1366,3178],[-1358,3180],[-1352,3180],[-1321,3133],[-1304,3105],[-1299,3073],[-1320,3055],[-1332,3006]]
 // Celdas con malla fina: las que tocan el borde de una plataforma o el jardín.
 export const enJardin=(x,z)=>dentroDe(jardin,x,z)
-export const obraDe=z=>z<0?obraNorte:obra
+export const obraDe=z=>z< -2000?obraNorte:z<0?obraHospital:obra
 const marca=new Map()
 export function mallaFina(x,z,natural){
  if(!cercaObra(x,z,-6))return false
