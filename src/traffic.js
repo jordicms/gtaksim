@@ -123,8 +123,10 @@ export function priorities(group,now,state){
      }
    }
    for(const v of cars)if(!v.claim.granted){
-     const atras=v.e?.hold??v.e?.r.via?.hold,codo=v.claim.node.conflict?.track
-     const hold=codo?9:atras&&v.from===v.e.from&&v.to===v.claim.node?atras:6.5
+     const alFinal=v.from===v.e?.from,codo=v.claim.node.conflict?.track
+     const atras=alFinal?v.e?.hold??v.e?.r.via?.hold:v.e?.holdStart
+     const nudo=v.claim.node,suyo=alFinal?v.to===nudo:atras&&dist(nudo.p,v.e.r.p[0])<.01
+     const hold=codo?9:atras&&suyo?atras:6.5
      v.stopAt=Math.max(0,v.claim.queue??v.claim.distance-hold)
    }
  }

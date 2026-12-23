@@ -13,6 +13,7 @@ import {terrersView} from '../src/terrersView.js'
 import {coastalRoute,distance} from '../src/coastRoute.js'
 import {localPoint} from '../src/ratlla.js'
 import {trips,tripGroups,jump} from '../src/trips.js'
+import {corridas,despejadas} from '../src/viario/portones.js'
 
 const map=JSON.parse(readFileSync('data/benicassim.json'))
 const street=map.street=survey(map)
@@ -55,7 +56,16 @@ test('Ambas aceras, los carriles de circulación y el carril bici quedan libres'
  const s=simulation(map)
  const occupied=plan.bays.filter(t=>t.occupied)
  assert.equal(occupied.length,70)
- for(const {z,d} of occupied)assert.ok(s.parked.some(v=>dist(v.p,point(z,d))<.05))
+ // Dos tapaban un portón: uno se quitó y el otro se corrió dentro de su hueco.
+ const hay=p=>s.parked.some(v=>dist(v.p,p)<.05),movidos=[]
+ for(const {z,d} of occupied){
+   const p=point(z,d)
+   if(hay(p))continue
+   movidos.push(p)
+   const nuevo=corridas.find(([de])=>dist(de,p)<.05)?.[1]
+   assert.ok(nuevo?hay(nuevo):despejadas.some(q=>dist(q,p)<.05),'Falta el coche de '+p)
+ }
+ assert.equal(movidos.length,2)
  for(let t=start+.01;t<end;t+=.25){
    assert.ok(s.safe(point(t),2),'Eje en '+t)
    if(t<2035.8)for(const d of [-1.52,1.52])assert.ok(s.safe(point(t,d),1.22))

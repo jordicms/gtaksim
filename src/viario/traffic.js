@@ -44,7 +44,11 @@ export function joinApproaches(viario,vertices,edges=[]){
  }
  // Espera más atrás en una incorporación de ángulo cerrado sin perfil propio.
  const holds=new Map(viario.lots.flatMap(lot=>lot.holds||[]))
- for(const e of edges)if(holds.has(e.r.id))e.hold=holds.get(e.r.id)
+ // Un id negativo retrasa la espera de quien llega al principio de la vía.
+ for(const e of edges){
+   if(holds.has(e.r.id))e.hold=holds.get(e.r.id)
+   if(holds.has(-e.r.id))e.holdStart=holds.get(-e.r.id)
+ }
  for(const lot of viario.lots)for(const points of lot.junctions||[]){
    const shared=new Set()
    for(const p of points){

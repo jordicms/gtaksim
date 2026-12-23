@@ -23,5 +23,10 @@ export const despejadas=[[-1106.61,-47.06],[-1100.95,-44.7],[-1095.55,-42.45]]
 export const planB2=(map,setbacks,obstacles,parked)=>{
  despeja([...despejadas,...cocheras],obstacles,parked)
  corre(corridas,obstacles,parked)
- return planLote(loteB2,'b2',map,setbacks,obstacles,parked)
+ const plan=planLote(loteB2,'b2',map,setbacks,obstacles,parked)
+ // La Comba, Uruguay y Ausiàs March se juntan en 3 m. Quien gira barre las
+ // bocas vecinas: se espera a 9 m, y Uruguay (4,4 m) se pasa por turnos.
+ plan.holds=[[-455253324,9],[-34379224,9],[-215621394,9]]
+ plan.singleLane=[[215621394]]
+ return plan
 }

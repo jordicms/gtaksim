@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {collides,dist,move,yaw} from '../src/geo.js'
 import {survey} from '../src/survey.js'
 import {simulation} from '../src/sim.js'
+import {jump} from '../src/trips.js'
 import {overlap} from '../src/contact.js'
 import {trafficModel} from '../src/vehicles.js'
 import {inA,profileA} from '../src/viario/sections.js'
@@ -343,5 +344,18 @@ test('Las marcas de cada lote se pintan sin errores, con la batería y las cebra
    // Una línea por plaza de batería, de 5 m menos el resguardo.
    const fondo=lineas.filter(([p,q,w])=>w===.1&&Math.abs(dist(p,q)-4.75)<.01)
    assert.ok(fondo.length>=80,fondo.length)
+ }
+})
+// Con las semillas 8 y 10, dos coches quedaban de morro en la esquina de la
+// Comba con Ausiàs March en el primer minuto y el cruce no volvía a moverse.
+test('La Comba con Ausiàs March y Uruguay no se bloquea',()=>{
+ const s=simulation(map)
+ for(const semilla of [8,10]){
+   s.traffic=[];s.resetTrafficClock(semilla)
+   jump(s,{point:[-1000,300],walk:[-1158,-236],look:1,time:943})
+   for(let i=0;i<1200;i++){
+     s.tick(.05,{})
+     for(const v of s.traffic)assert.ok(!(v.e&&v.held>18&&dist(v.p,[-1147,-224])<30),`Semilla ${semilla}: ${v.e?.r.id} parado en ${v.p}`)
+   }
  }
 })
