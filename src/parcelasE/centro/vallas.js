@@ -102,6 +102,7 @@ pon(4401,'E','Severo',{muro:[.713,.213,cal],seto:seto(1.913,.813,cipres),jamba:[
 pon(4402,'E','Severo',{muro:[.613,.213,cal],seto:seto(2.013,.813,cipres),jamba:[.413,1.713,cal],hoja:['#5d6b5c','barras',1.613]},'C')
 pon(4392,'F','Punta',{muro:[1.113,.213,'#b9b4a8'],reja:[.813,'lamas','#8b9094',2.413],jamba:[.413,1.987,'#b9b4a8'],hoja:['#8b9094','lamas',1.887]},'C@.4 p C@.75',{lados:{Ferrocarril:{muro:[1.113,.213,'#b9b4a8'],reja:[.813,'lamas','#8b9094',2.413],hoja:['#8b9094','lamas',1.887]}}})
 pon(4407,'F','Columbretes',{muro:[.813,.313,'#f0cd9e','mamposteria'],reja:[.613,'balaustre',cal,1.313],pilar:[.513,1.613,'#c9a678',undefined,undefined,4.4],seto:seto(2.213,.613,cipres),jamba:[.413,1.813,cal,tapa],hoja:['#565b60','puntas',1.713]},'C@.3 p C@.75',{lados:{Ferrocarril:{muro:[.913,.313,'#f0cd9e','mamposteria'],reja:[.613,'balaustre',cal,1.313],seto:seto(2.213,.613,cipres),hoja:['#565b60','puntas',1.713]}}})
-pon(4409,'F','Punta',{muro:[.813,.213,cal],reja:[.487,'ovalos',cal,1.213],seto:seto(1.913,.713,cipres),jamba:[.413,1.713,cal],hoja:[cal,'barras',1.613]},'p@.3 p@.75',{lados:{Columbretes:{muro:[.813,.213,cal],reja:[.487,'ovalos',cal,1.213],seto:seto(1.913,.713,cipres),hoja:[cal,'barras',1.613]}},abierto:[[0,.44,.56]]})
+// 4409 va detrás de las plazas en batería de la Punta y de su acera.
+pon(4409,'F','Punta',{muro:[.813,.213,cal],reja:[.487,'ovalos',cal,1.213],seto:seto(1.913,.713,cipres),jamba:[.413,1.713,cal],hoja:[cal,'barras',1.613]},'p@.3 p@.75',{mete:{Punta:5.6},lados:{Columbretes:{muro:[.813,.213,cal],reja:[.487,'ovalos',cal,1.213],seto:seto(1.913,.713,cipres),hoja:[cal,'barras',1.613]}},abierto:[[0,.44,.56]]})
 
 export const fincas=[...vallas.keys()]
