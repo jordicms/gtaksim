@@ -180,12 +180,15 @@ export function* orientando(geometry,ejes,calzada=false){
 
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
-export function rellenos(ejes,calle,tapado,height){
+export function rellenos(...a){const g=rellenando(...a);for(;;){const r=g.next();if(r.done)return r.value}}
+// Lo mismo por pasos cortos, para levantarlo en marcha.
+export function* rellenando(ejes,calle,tapado,height){
  const pos=[],color=[],c=new T.Color('#ddd3c1')
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
    const n=Math.max(1,Math.round(e.largo/1.6)),filas=[]
    for(let i=0;i<=n;i++){
+     if(i%8===7)yield
      const s=e.largo*i/n,f=e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
      if(!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+13;d+=.3){

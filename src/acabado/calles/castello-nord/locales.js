@@ -8,6 +8,11 @@ const medios=m=>{m.figuras=m.figuras.map(o=>{
  const p=Array.from({length:19},(_,i)=>{const a=Math.PI*i/18;return [o.x-o.rx*Math.cos(a),o.y-o.ry*Math.sin(a)]})
  return {...o,t:'poli',p,oval:undefined}
 })}
+const lajas=m=>{
+ let n=0
+ const fuera=new Set(['#50453d','#50433a','#655548','#6f6155'])
+ m.planos=m.planos.filter(q=>!(q.h<6.5&&q.w<44&&(fuera.has(q.c)||q.y<50||m.huecos.some(h=>q.x>=h.x-2&&q.x+q.w<=h.x+h.w+2&&q.y>=h.y-1&&q.y+q.h<=h.y+h.h+1)||n++%2<1)))
+}
 const poli=(c,p)=>({t:'poli',c,a:1,i:0,p})
 export const modelo={
  // Pérgola: tablas verticales, celosía roja sobre el murete y la puerta en arco.
@@ -16,10 +21,10 @@ export const modelo={
    for(const q of m.planos)if(q.hoja){q.hoja=q.c==='#956849';q.entrada=q.hoja}
    const obra=[]
    for(const [x,w] of [[5,69],[171,205]]){
-     for(let u=x+2,i=0;u<x+w-6;u+=11.6,i++)obra.push(poli(i%2?'#8a5f41':'#c79f6d',[[u,54],[u+6.6,54],[u+6.6,163],[u,163]]))
+     for(let u=x+2,i=0;u<x+w-9;u+=16,i++)obra.push(poli(i%2?'#8a5f41':'#c79f6d',[[u,54],[u+9,54],[u+9,163],[u,163]]))
      for(let u=x+1;u<x+w-11;u+=12.6)obra.push(poli(ladrillo,[[u,186],[u+6.1,168],[u+12.2,186],[u+6.1,204]]))
    }
-   m.figuras=[...obra,...m.figuras];m.trazos=[150,64]
+   m.figuras=[...obra,...m.figuras];m.trazos=[110,12]
    // La viga de la pérgola cortaba el nombre.
    for(const o of m.textos)if(o.y<30){o.y=33;o.z=17}
  },
@@ -31,10 +36,14 @@ export const modelo={
    }
    // De cada flor, una hoja, un botón blanco y el centro.
    let n=0
-   m.figuras=m.figuras.filter(o=>o.rx!==3.7||n++%5===0).map(o=>o.rx===3.7?{...o,rx:6.4,ry:6.6}:o);m.trazos=[260,40]
+   m.figuras=m.figuras.filter(o=>o.rx!==3.7||n++%5===0).map(o=>o.rx===3.7?{...o,rx:6.4,ry:6.6}:o);m.trazos=[76,24]
  },
  // Dos molduras rojas se leían como toldos y tapaban el rótulo.
  mapfre(m){m.toldos=false},
+ // Aplacado de lajas: las del color del fondo ya las pone el muro.
+ kinesis:lajas,'kinesis-stone':lajas,
+ // Las pizzas llevan menos trocitos: así entran todas las fotos del rótulo.
+ istanbul(m){let n=0;m.figuras=m.figuras.filter(o=>!(o.rx<5)||n++%2===0);m.trazos=[84,14]},
  // El toldo tapaba las letras.
  abella(m){for(const o of m.textos)o.y-=15}
 }
@@ -43,6 +52,7 @@ export const kits={'joyeria-alvaro':'collares','soul-feet':'zapatos','atmosfera-
 // Géneros que no había en interior.js. Reciben sus herramientas.
 export const generos=({t,m,l,r,W,D,B,y0,fino,lado,libre,de,caja,estante,lateral,mostrador,escaparate,cuadro})=>{
  const zapato=(u,y,v,c)=>{
+   if(!fino)return caja(u,y,v,.25,.08,.085,c)
    caja(u,y,v,.25,.022,.085,'#e9e2d4');caja(u+.07,y+.022,v,.1,.085,.075,c);caja(u-.05,y+.022,v,.15,.045,.08,c)
  }
  const bolso=(u,y,v,c)=>{

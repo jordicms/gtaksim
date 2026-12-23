@@ -407,7 +407,9 @@ function piezasSueltas(t,P,toldos,fino,W,H){
      continue
    }
    if(P.some(q=>q.c==='#fff4bb'&&Math.abs(q.u-o.u)<.03&&Math.abs(q.y-o.y)<.12&&o.w<.2))continue
-   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
+   const menuda=o.w<.45&&o.t<.25
+   if(menuda&&!fino)continue
+   t.caja('obra',{u:o.u,y:o.y-o.t/2,w:o.w,h:o.t,v0:Math.max(.05,o.z-o.d/2),v1:o.z+o.d/2,b:menuda?0:Math.min(.006,o.w/5,o.t/5),o:{c:mate(o.c),de:'liso'},fondo:true})
  }
 }
 function maceta(t,u,y,v,azar){

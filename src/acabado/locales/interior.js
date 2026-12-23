@@ -31,7 +31,10 @@ export function interior(t,sala){
  t.lamparas=(x,y,z,a,b,c)=>{
    let s=.09
    for(const [u,h,v] of focos){
-     const p=u-x,q=h-y,w=v-z,d=p*p+q*q+w*w+.35,k=Math.sqrt(d)
+     const p=u-x
+     // En una sala ancha, los focos del otro extremo no se notan.
+     if(p*p>42)continue
+     const q=h-y,w=v-z,d=p*p+q*q+w*w+.35,k=Math.sqrt(d)
      s+=(Math.max(0,(p*a+q*b+w*c)/k)*.78+.22)*Math.max(.12,q/k)/d*1.5
    }
    const cerca=Math.exp(z*.52)
@@ -110,7 +113,7 @@ export function interior(t,sala){
    if(fino)for(const p of [-.17,.17])for(const q of [-.17,.17])caja(u+p,0,v+q,.03,h-.03,.03,tono(c,.7),'liso',{sin:'ab'})
    else caja(u,0,v,.3,h,.3,tono(c,.5))
  }
- const taburete=(u,v,c='#4a3328')=>{t.torno(m,u,v,[[.17,y0+.7],[.18,y0+.74],[.16,y0+.78],[0,y0+.785]],{c},8);caja(u,0,v,.045,.7,.045,'#8f9294');if(fino)t.torno(m,u,v,[[.19,y0],[.17,y0+.03],[0,y0+.035]],{c:'#7c7f82'},8)}
+ const taburete=(u,v,c='#4a3328')=>{if(!fino){caja(u,.7,v,.32,.07,.32,c);caja(u,0,v,.05,.7,.05,'#8f9294');return}t.torno(m,u,v,[[.17,y0+.7],[.18,y0+.74],[.16,y0+.78],[0,y0+.785]],{c},8);caja(u,0,v,.045,.7,.045,'#8f9294');t.torno(m,u,v,[[.19,y0],[.17,y0+.03],[0,y0+.035]],{c:'#7c7f82'},8)}
  const colgante=(u,v,y=2,c='#2f3234',R=.16)=>{
    t.tubo(m,[[u,yc,v],[u,y0+y+.14,v]],.007,{c:'#222'},3)
    t.torno(m,u,v,[[R,y0+y],[R*.86,y0+y+.09],[R*.25,y0+y+.18],[.02,y0+y+.2]],{c},10)
@@ -324,7 +327,7 @@ export function interior(t,sala){
    },
    barra(tam=.62){
      // Barra al fondo con botellero iluminado.
-     const w=W*tam,u=lado>0?r-w/2-.1:l+w/2+.1
+     const w=Math.min(6,W*tam),u=lado>0?r-w/2-.1:l+w/2+.1
      caja(u,0,B+.25,w,.9,.42,'#4c3527','madera');caja(u,.95,B+.03,w,1.35,.03,'#2f2723')
      for(let i=0;i<3;i++){const y=1.12+i*.42;caja(u,y,B+.16,w-.1,.03,.24,'#6b4a31','madera');botellas(u,y+.03,B+.17,w-.2)
        plano([[u-w/2+.08,y0+y-.002,B+.06],[u+w/2-.08,y0+y-.002,B+.06],[u+w/2-.08,y0+y-.002,B+.1],[u-w/2+.08,y0+y-.002,B+.1]],'#ffd08a','luz')}
@@ -341,7 +344,7 @@ export function interior(t,sala){
    },
    comedor(){
      if(W>4.4)kits.barra(.45);else{caja(l+W/2,0,B+.25,W*.7,.95,.4,'#5a3d2a','madera');botellas(l+W/2,.95,B+.25,W*.6);for(let i=0;i<2;i++)cuadro(l+W*(.3+.4*i),1.55,.6,.45,de('#a5532f','#c6a15a','#6f8250'))}
-     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.floor(W/1.75)),nv=W>4.4?1:2
+     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.min(fino?8:4,Math.floor(W/1.75))),nv=W>4.4?1:2
      for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=l+W*(i+.5)/nu,v=-.95-j*1.55;if(puerta!=null&&Math.abs(u-puerta)<.75&&!j)continue;mesa(u,v,{mantel:c});silla(u-.56,v,-Math.PI/2);silla(u+.56,v,Math.PI/2);colgante(u,v,1.85,mezcla(acento,'#3a332d',.5),.18)}
    },
    pub(){
@@ -391,7 +394,7 @@ export function interior(t,sala){
        for(let j=0;j<q;j++){
          const x=l+.15+p*(j+.5),c=de('#d8842c','#b8332b','#6d9440','#e3c23f','#8a3f5a','#c9d07a','#b5502f','#e8dcb8')
          caja(x,y+.03,z,p*.92,.12,.36,'#c39a63','madera')
-         if(fino){caja(x,y+.13,z-.05,p*.84,.04,.2,tono(c,.8));for(let k=0;k<4;k++)t.torno(m,x-p*.33+p*.22*k,z+.12,[[.052,y0+y+.14],[0,y0+y+.23]],{c},6)}else caja(x,y+.13,z,p*.84,.07,.3,c)
+         if(fino){caja(x,y+.13,z-.05,p*.84,.04,.2,tono(c,.8));for(let k=0,n=W>7?3:4;k<n;k++)t.torno(m,x-p*.33+p*.66*k/(n-1),z+.12,[[.052,y0+y+.14],[0,y0+y+.23]],{c},6)}else caja(x,y+.13,z,p*.84,.07,.3,c)
        }
      }
      mostrador(libre,B+1.1,1.1)
@@ -445,7 +448,7 @@ export function interior(t,sala){
  for(const f of propias.generos)Object.assign(kits,f({t,m,l,r,W,D,B,y0,fino,lado,libre,de,caja,estante,lateral,mostrador,escaparate,cuadro}))
  kits[sala.kit??(oficio==='ferreteria'?'ferreteria':tipo)]()
  // El suelo va al final: se oscurece al pie de cada mueble y junto a las paredes.
- const lampara=t.lamparas,sx=fino?Math.round(W/.36):1,sz=fino?Math.round(D/.36):1
+ const lampara=t.lamparas,sx=fino?Math.min(28,Math.round(W/.36)):1,sz=fino?Math.round(D/.36):1
  t.lamparas=(x,y,z,...n)=>{
    let k=1-.3*Math.exp(-Math.min(x-l,r-x,z-B)/.22)
    for(const [a,b,c,d,f] of huellas){const p=Math.max(a-x,0,x-b),q=Math.max(c-z,0,z-d);k*=1-.6*f*Math.exp(-Math.hypot(p,q)/.16)}

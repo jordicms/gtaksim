@@ -1,4 +1,4 @@
-import {ejesDe,toca,orientando,rellenos,lamina,edificios} from './plano.js'
+import {ejesDe,toca,orientando,rellenando,lamina,edificios} from './plano.js'
 import {mobiliario} from './mobiliario.js'
 import * as T from 'three'
 
@@ -44,7 +44,7 @@ export function montar(ctx){
      const cosas={};puestas.set(calle,cosas)
      const tapado=edificios(map,calle)
      yield
-     const firme=rellenos(ejes,calle,tapado,cota)
+     const firme=yield* rellenando(ejes,calle,tapado,cota)
      yield
      yield* orientando(firme,ejes)
      const acera=cosas.acera=new T.Mesh(firme,losas)

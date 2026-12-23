@@ -17,7 +17,7 @@ const CERCA=24,LEJOS=125,ENTRA=150,SALE=185,PLANO_VIEJO=.03,PREPARA=36
 // Lejos y cerca van en mallas aparte. Las de cerca tienen ranuras fijas: cuántas
 // y de qué tamaño, [vértices, índices], sale de los locales que coinciden cerca.
 const NIVELES=[['obra','fondo','vidrio','letras'],['obraCerca','fondoCerca','vidrio','letras']],CLASES=['obra','fondo','vidrio','letras']
-export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[5600,8800],[6750,20100]],[3,[2800,4800],[10400,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
+export const RANURAS=[[2,[2300,3800],[2900,7500]],[3,[3400,5600],[5000,14000]],[2,[5600,8800],[6750,20100]],[3,[2800,4800],[10400,34600]],[1,[6400,10200],[10800,34600]]].flatMap(([n,a,b],clase)=>Array(n).fill({clase,sitio:[a,b,[28,42],[60,90]]}))
 // Locales ligeros a la vez, como mucho: los que hay en SALE metros a la redonda.
 export const CABEN=90
 // De quién es cada local lo dice la ficha de su calle, por la dirección. Las
