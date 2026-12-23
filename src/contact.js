@@ -37,6 +37,32 @@ export function parkedAt(v,x,z,r,size){
  return Math.max(0,Math.abs(dx*c+dz*s)-w)**2+Math.max(0,Math.abs(dx*s-dz*c)-l)**2<=r*r
 }
 
+// Los aparcados, repartidos en casillas de 16 m. Buscar entre los dos mil de
+// la ciudad por cada paso de cada peatón se llevaba media simulación.
+// sync() recoloca los que se han movido. Entre un sync y el siguiente nadie
+// puede moverlos. near() devuelve los que podrían tocar un círculo de hasta 2 m.
+export function parkedGrid(){
+ const size=16,reach=5+1e-6,none=[]
+ let grid=new Map(),known=[],xs=[],zs=[]
+ const cells=(x,z,use)=>{
+   for(let i=Math.floor((x-reach)/size);i<=Math.floor((x+reach)/size);i++)
+     for(let j=Math.floor((z-reach)/size);j<=Math.floor((z+reach)/size);j++)use(i+100000*j)
+ }
+ function insert(v,x,z){cells(x,z,k=>{const l=grid.get(k);if(l)l.push(v);else grid.set(k,[v])})}
+ function remove(v,x,z){cells(x,z,k=>{const l=grid.get(k);l.splice(l.indexOf(v),1)})}
+ function sync(list){
+   let same=list.length===known.length
+   for(let i=0;same&&i<list.length;i++)same=list[i]===known[i]
+   if(!same){grid=new Map();known=list.slice();xs=[];zs=[];for(const v of known){const [x,z]=v.p;xs.push(x);zs.push(z);insert(v,x,z)}return}
+   for(let i=0;i<known.length;i++){
+     const v=known[i],p=v.p
+     if(p[0]===xs[i]&&p[1]===zs[i])continue
+     remove(v,xs[i],zs[i]);xs[i]=p[0];zs[i]=p[1];insert(v,p[0],p[1])
+   }
+ }
+ return {sync,near:(x,z)=>grid.get(Math.floor(x/size)+100000*Math.floor(z/size))??none}
+}
+
 // Four independent panels in model space, front, rear, left and right.
 // Keep a weighted contact centre per face, even after the total reaches 100%.
 export const fittings=fleet[0].fittings
