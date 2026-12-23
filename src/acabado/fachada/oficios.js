@@ -133,7 +133,7 @@ export function oficios(maps){
    vec2 pieza=clase<.5?vec2(.25,.068):clase<1.5?vec2(.74,.37):clase<2.5?vec2(.6,.4):clase<3.5?vec2(.2,.2):clase<4.5?vec2(.38,.16):vec2(.15,.15);
    vec2 hilada=vec2(dot(vSitio.xz,normalize(vec2(cara.z,-cara.x)+1e-5)),vSitio.y);
    if(abs(cara.y)>.7)hilada=vSitio.xz;
-   if(clase>3.5&&clase<4.5)hilada+=.03*vec2(sin(hilada.y*17.+hilada.x*5.),sin(hilada.x*13.));
+   if(clase>3.5&&clase<4.5)hilada+=.075*(vec2(ruido(hilada*2.3),ruido(hilada*2.3+41.))-.5)+.022*(vec2(ruido(hilada*9.),ruido(hilada*9.+17.))-.5);
    hilada/=pieza;
    vec2 ancho=fwidth(hilada),llaga=(clase<.5?vec2(.0045,.0052):clase<2.5?vec2(.004):clase<3.5?vec2(.0018):vec2(.006,.007))/pieza;
    if(clase<2.5||(clase>3.5&&clase<4.5))hilada.x+=.5*mod(floor(hilada.y),2.);

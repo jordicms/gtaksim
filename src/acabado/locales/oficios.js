@@ -139,6 +139,23 @@ export function oficios(maps,small){
          float v=ruido(m*150.)*.5+ruido(m*61.+9.)*.5;
          diffuseColor.rgb*=mix(1.,.72+.56*v,1.-smoothstep(5.,18.,lejos));
          diffuseColor.rgb*=1.-.2*(1.-smoothstep(0.,.25,vL.y));
+       }else if(clase>14.5){
+         // Mampostería de laja: piedras de lados rectos, cada una con su tono.
+         vec2 q=m/vec2(.4,.27),b=floor(q),f=q-b,mr=vec2(0.),mg=vec2(0.);float md=9.,bd=9.;
+         for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){
+           vec2 g=vec2(i,j),r=g+.12+.76*vec2(azar(b+g),azar(b+g+31.7))-f;float d=dot(r,r);
+           if(d<md){md=d;mr=r;mg=g;}
+         }
+         for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){
+           if(i==0&&j==0)continue;
+           vec2 g=mg+vec2(i,j),r=g+.12+.76*vec2(azar(b+g),azar(b+g+31.7))-f;
+           bd=min(bd,dot(.5*(mr+r),normalize(r-mr)));
+         }
+         vec2 px=fwidth(q);float borde=max(px.x,px.y),nitido=1.-smoothstep(.22,.6,borde);
+         hendidura=(1.-smoothstep(.02-borde*.5,.05+borde,bd))*nitido;
+         diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.12,1.,.84),vec3(.9,.97,1.04),azar(b+mg+7.1))*(.72+.5*azar(b+mg))*(.88+.24*ruido(q*6.)),nitido);
+         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.45,.36),.7*hendidura);
+         relieveMapa=.6;
        }else if(clase>8.5&&clase<9.5)diffuseColor.rgb*=.75+.5*ruido(vSitio.xz*31.+vSitio.y*17.);`)
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(vOficio.x+hendidura*.2,.08,1.);')
      .replace('#include <metalnessmap_fragment>','float metalnessFactor=vOficio.y;')

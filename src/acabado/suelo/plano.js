@@ -166,7 +166,7 @@ export function* orientando(geometry,ejes,calzada=false){
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
 export function rellenos(ejes,calle,tapado,height){
- const pos=[],color=[],{suelo={}}=calle,c=new T.Color(suelo.tono??'#ddd3c1')
+ const pos=[],color=[],{suelo={}}=calle,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  const deOtra=(x,z)=>ejes.cerca(x,z).some(e=>{if(!e.dueno||e.dueno===calle)return false;const h=e.proyectar(x,z),k=h.offset<0?-1:1;return Math.abs(h.offset)>h.d-.05&&h.d<e.fuera(h.s,k)})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
@@ -192,8 +192,23 @@ export function rellenos(ejes,calle,tapado,height){
      if(!a||!b)continue
      for(const j of [0,1]){
        const q=[a[j],b[j],b[j+1],a[j+1]]
+       const c=tinta(suelo.tonoEn?.((q[0][0]+q[2][0])/2,(q[0][2]+q[2][2])/2)??suelo.tono??'#ddd3c1')
        for(const t of [0,1,2,0,2,3]){pos.push(...q[t]);color.push(c.r,c.g,c.b)}
      }
+   }
+ }
+ // Explanadas que los datos dejan en tierra: un paño a ras, partido para que
+ // siga la pendiente.
+ for(const {p,tono,alto=.03} of suelo.explanadas??[]){
+   const c=tinta(tono??suelo.tono??'#ddd3c1'),v=p.map(([x,z])=>new T.Vector2(x,z))
+   const pon=(a,b,d,n)=>{
+     const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],l=[[a,b],[b,d],[d,a]].map(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1])),i=l.indexOf(Math.max(...l))
+     if(n&&l[i]>2.2){const [p,q,r]=[[a,b,d],[b,d,a],[d,a,b]][i],h=m(p,q);pon(p,h,r,n-1);pon(h,q,r,n-1);return}
+     for(const [x,z] of [a,b,d]){pos.push(x,height(x,z)+alto,z);color.push(c.r,c.g,c.b)}
+   }
+   for(const t of T.ShapeUtils.triangulateShape(v,[])){
+     const q=t.map(i=>p[i]),giro=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0])
+     pon(...giro>0?[q[0],q[2],q[1]]:q,14)
    }
  }
  const g=new T.BufferGeometry()
