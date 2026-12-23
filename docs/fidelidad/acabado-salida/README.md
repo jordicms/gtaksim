@@ -1,0 +1,34 @@
+# Prueba de acabado en la salida
+
+Carrer Sant Tomàs, casillas `-6,-1` y `-6,-2`. Se ve con `Brisa.html?acabado`. El botón «Acabado» o la tecla U pasan de lo nuevo a lo de antes en el mismo sitio. Sin `?acabado` el juego no cambia.
+
+## Hecho
+
+- **Luz y sombras:** segunda capa de sombras hasta 150 m (antes 36 m), borde más suave y curva de color de película con más calidez al sol. Afecta a toda la vista.
+- **Materiales:** variación de tono, chorreo, humedad y desconchones en paredes; parches, grietas y manchas en la calzada; losas desiguales y juntas en las aceras. Todo se genera al arrancar, sin fotos ni descargas.
+- **Árboles:** 42 árboles con tronco de corteza, ramas y copa de hojas. Los lejanos usan una versión ligera.
+- **Pantalla:** en marcha quedan mapa, calle y velocidad. Al parar, o al tocar la mitad de arriba, vuelve lo demás.
+
+## Coste
+
+Medido con la bici recorriendo 60 m de la calle, con el ordenador muy cargado por otras tareas: sirve para comparar, no como dato absoluto.
+
+| | Antes | Nuevo |
+|---|---|---|
+| Ordenador, por cuadro (media de 3) | 46,8 ms | 42,2 ms |
+| Ordenador, triángulos | 2.087.000 | 2.084.000 |
+| Perfil móvil, por cuadro (media de 3) | 22,9 ms | 22,2 ms |
+| Perfil móvil, triángulos | 777.000 | 818.000 |
+
+Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
+
+## Estimado
+
+- La suciedad y el desgaste son inventados: no salen de fotos de cada fachada.
+- Los árboles conservan sitio, altura y anchura de los de antes. La especie no se ha comprobado.
+
+## Pendiente
+
+- Probarlo en un teléfono de verdad. El perfil móvil ligero no dibuja sombras, ni antes ni ahora.
+- Rejuntar con la rama de rendimiento, que puede tocar los mismos archivos.
+- Pasos 5 y 6: interiores tras los escaparates, detalle de suelo, coches y brazos.

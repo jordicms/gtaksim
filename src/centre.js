@@ -19,6 +19,7 @@ import {caminsDetails,oliveresMarks} from './caminsDetails.js'
 import {desertDetails} from './desertDetails.js'
 import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
+import {vivero,peso} from './acabado/piloto/zona.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
@@ -124,6 +125,7 @@ function brick(){
    }
  })
 }
+const treeScale=kind=>({desert:.745,segarra:.57,albeniz:.65,sequiota:.63,bodolz:.69,shared:.59,bayer:.67,comba:.83})[kind]??1
 export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,palm,materials,buildings,paving,strip,paint,asphalt}){
  const batch=new Batch(scene,112),rng=random(5198),stamp=contactPatch()
  const iron='#263636',white='#fffae8',bronze='#776956'
@@ -157,10 +159,16 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    }else if(!round)block('#595b5e',x,z,h+.061,.65,.124,.36)
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
+ const huerto=vivero.huerto,aparte=huerto&&new Batch(huerto.grupo(scene),112)
  function tree(x,z,kind){
-   const scale=kind==='desert'?.745:kind==='segarra'?.57:kind==='albeniz'?.65:kind==='sequiota'?.63:kind==='bodolz'?.69:kind==='shared'?.59:kind==='bayer'?.67:kind==='comba'?.83:1
+   if(huerto&&peso(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)});return plantar(aparte,x,z,kind)}
+   plantar(batch,x,z,kind)
+ }
+ function plantar(arbolado,x,z,kind){
+   const copa=(g,c,x,z,y,...args)=>arbolado.add(g,c,...pt(x,z,y),...args)
+   const scale=treeScale(kind)
    const h=2.58+.47*rng()
-   add(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
+   copa(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
    if(kind==='segarra'){
      add(tube,'#7c7772',x,z,.026,.577,.046,.577)
@@ -168,8 +176,8 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    }else block('#7f6d54',x,z,-.022,.88,.084,.88)
    for(let i=0;i<5;i++){
      const a=i*2.39+z,dx=Math.sin(a)*scale,dz=Math.cos(a)*scale
-     add(tube,'#755842',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)
-     add(plants.Seto,i%2?'#cfcd9f':'#a2b896',x+dx*.82,z+dz*.82,h+.95+rng()*.46,1.8*scale,1.63*scale,1.89*scale,a)
+     copa(tube,'#755842',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)
+     copa(plants.Seto,i%2?'#cfcd9f':'#a2b896',x+dx*.82,z+dz*.82,h+.95+rng()*.46,1.8*scale,1.63*scale,1.89*scale,a)
    }
  }
  for(const {type,p:[x,z],kind,yaw,k} of plan.fixtures){
@@ -325,5 +333,5 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  const masonry=brickwork.flush(scene,brick(),true),windows=glass.flush(scene,null,true)
  windows.material.onBeforeCompile=materials.shop
  for(const mesh of [masonry,windows,roof.flush(scene,null,true)]){mesh.geometry.computeBoundingSphere();buildings.push(mesh)}
- batch.flush()
+ batch.flush();aparte?.flush()
 }
