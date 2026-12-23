@@ -29,7 +29,7 @@ test('Las aceras de Voramar y las villas se paran en la tapia sin bajar del paso
 test('En C1, C2, C3 y B5 una persona cabe en cada acera dibujada',()=>{
  map.street=street
  const game=simulation(map)
- for(const lote of ['b5','c1','c2','c3'])for(const r of viario[lote].runs.values())for(const k of [-1,1])for(let s=1;s<r.length-.2;s+=.5){
+ for(const lote of ['b5','c1','c2','c3'])for(const r of viario[lote].runs.values())for(const k of [-1,1])for(let s=1;s<r.length-.2;s++){
    const d=edge(r,s,k),w=outer(r,s,k)-d,n=Math.ceil((w-.64)/.08)
    if(opening(r,s,k)||w<.65)continue
    let pasa=false
