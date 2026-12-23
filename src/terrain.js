@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {random} from './geo.js'
+import {vivero} from './acabado/piloto/zona.js'
 
 // Periodic noise sampled in map metres. Both meshes evaluate identical fields
 // at a sector boundary. No per-sector texture allocation for material variation.
@@ -89,6 +90,7 @@ export function landscape(shader,soil,backdrop=false){
     vec3 scatter=fogColor*vec3(.78,.89,.98);
     gl_FragColor.rgb=mix(gl_FragColor.rgb,scatter,mist*.93);
    `)
+ if(!backdrop)vivero.tierra?.(shader)
 }
 
 // Sample the rendered facets, not the underlying height function. On steep

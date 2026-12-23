@@ -49,6 +49,7 @@ export function piloto(map,maps){
    conectar(context,s,small){
      ctx=context
      sombras=sombrasLejanas(ctx.scene,ctx.renderer,ctx.sun,small)
+     mat.suelo(small)
      mat.repasar(ctx.scene)
      buscarBombillas(ctx.scene)
      copas=arboles(ctx.scene,ctx.sun,huerto,small)
