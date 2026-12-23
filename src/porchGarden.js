@@ -1,5 +1,4 @@
 import {enamel} from './enamel.js'
-import {bark,plume} from './materials.js'
 import {box,tube,ball} from './art.js'
 import {offset} from './ratlla.js'
 import {gardenScreen} from './patioView.js'
@@ -217,7 +216,6 @@ function face(view){
  }
 }
 
-let trunk,frond
 function planting(view){
  const {t,height,forest,solid,pool,props,slab,add,b,detail}=view
  const {home:{site,order},point,seed,width,gate,w,depth}=t
@@ -240,15 +238,8 @@ function planting(view){
  function palm(u,v,h,scale){
    const [x,z]=point(u,v)
    if(pool(x,z,.35)||solid(x,z,.39))return
-   if(!trunk){trunk=bark();frond=plume();frond.userData.sway=true}
    const a=t.p[2]
-   const y=height(x,z)
-   b.add(trunk,0xffffff,x,y+h*.5-.127,z,.192,h+.254,.192,a)
-   b.add(ball,'#65432a',x,y+h-.161,z,.478,.66,.478,a)
-   for(let i=0;i<16;i++){
-     const radius=scale*(.86+.125*Math.sin(i*1.711+order))
-     b.add(frond,greens[(i+seed)%4],x,y+h,z,radius,radius,radius,i*2.4+a,0,i/15*1.56-.55)
-   }
+   props.palmeral.suelta(b,{x,y:height(x,z)-.127,z,h:h+.127,grueso:.192,talla:scale,giro:a})
  }
  function tree(u,v,kind,h,s=.802){
    const [x,z]=point(u,v),r=species[kind].radius*h*s

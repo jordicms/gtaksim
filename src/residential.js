@@ -3,7 +3,7 @@ import {Batch,Surface,box,ball,tube,texture,grain,contactPatch,label,PI} from '.
 import {access,dropped,junctions,lo,hi,returns} from './survey.js'
 import {random} from './geo.js'
 import {medidoDSur} from './parcelasD/sur/ferrandis.js'
-import {bark,plume,planar} from './materials.js'
+import {planar} from './materials.js'
 import {streetFinish} from './pbr.js'
 
 function crossingSign(){
@@ -183,18 +183,10 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
      for(const side of [-1,1])place(ball,iron,v+side*.49,-4.34,.127,.106,.106,.106)
    }
  }
- const palm=bark(),leaf=plume()
- leaf.userData.sway=true
  for(const [z,d] of [[669,10],[678,11],[694,12],[702,10],[725,-12],[748,11],[785,-14],[817,-14],[859,11],[869,13],[921,10],[931,-11],[938,12],[965,-14],[997,11],[1020,10]]){
    const h=5.8+rng()*4.6,crece=libre(z,d)
-   if(crece){
-     place(palm,0xffffff,z,d,h/2,.22,h,.22)
-     place(ball,'#5d4735',z,d,h-.22,.52,.73,.52)
-   }
-   for(let j=0;j<19;j++){
-     const size=.68+.41*rng()
-     if(crece)place(leaf,j%3?'#5c7935':'#829449',z,d,h,size,size,size,j*2.4,0,j/18*1.52-.58)
-   }
+   for(let j=0;j<19;j++)rng()
+   if(crece){const [x,y,v]=point(z,d,0);props.palmeral.planta({x,y,z:v,h,grueso:.22})}
  }
  for(const z of [674,681,756,812,840,853,933,946,971,1015,1024]){
    if(libre(z,9.5,.9))place(props.Cipres,0xffffff,z,9.5,-.05,1.39,1.32,1.39)

@@ -12,5 +12,5 @@ export default {
  locales:{direccion:/Ferrandis Salvador, 152\b/},
  terrazas:{gente:'ribaltaGuests',plan:({ribalta:r})=>({shades:[],dining:r.dining.filter(({q})=>q[0]>-225&&q[1]>2076&&q[1]<2300)})},
  vida:{palomas:[[-140,2262,5],[-150,2140,4]],calzadas:{x0:-200,x1:-80,z0:2076,z1:2300},vencejos:-150},
- montar:avenida({z0:2076,z1:2300,arena:true,especie:(t,d)=>d<0?'canaria':'datilera'})
+ montar:avenida({z0:2076,z1:2300,arena:true})
 }

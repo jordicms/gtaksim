@@ -293,6 +293,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
    }
    for(const time of world.breezes)time.value=s.t
+   world.palms.actualizar(x,z,range)
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
    graphics?.light?.(s.rhythm)

@@ -1,46 +1,24 @@
-import {tube,ball,Surface} from '../art.js'
+import {tube} from '../art.js'
 import {random} from '../geo.js'
+import {forma} from '../flora/palmera.js'
 import {gardenTile} from '../parcelasA/jardin.js'
 
 // Keep the existing detailed tree for isolated specimens. For the
 // smaller trees behind hedges use the cut-outs already present in
 // the garden sheet. No separate texture, billboard or per-tree mesh.
 const leaf=['#fffcd7','#ecf5de','#e4e6d3','#cbdead','#fff4d3']
-let fronds
-// One folded frond fan shared by the low palms. Each blade has its
-// own tip and its own orientation. No transparent stack on the mobile.
-function fan(){
- if(fronds)return fronds
- const group=new Surface(),rng=random(18261)
- const colours=['#71973b','#7a993e','#9caf50','#728942','#628033','#99a452']
- for(let j=0;j<19;j++){
-   const k=j/18,a=2.399*j,dx=Math.sin(a),dz=Math.cos(a),r=.787+.323*rng()
-   const span=r*(3.46-k**4*1.841),h=r*(.995+1.754*k),droop=r*(2.658-k*1.87)
-   const p=(u,v=0,t=0)=>[dx*span*u+dz*v,h*u+3.031*r*u*(1-u)-droop*u*u+t,dz*span*u-dx*v]
-   const n=14
-   // The two blades share the central crease, point for point.
-   // Its end is precisely the start of the next pair. No third strip.
-   for(let i=0;i<n;i++){
-     const l=i/n,u=(i+.94)/n,d=.475*(l+u)
-     const a=p(l),b=p((i+1)/n)
-     for(const side of [-1,1]){
-       const tip=(.183+.389*Math.sin(Math.PI*l))*(.823+.42*rng())*side*r
-       const q=p(d+.083+rng()*.042,tip,-Math.abs(tip)*(.917+rng()*.337))
-       group.tri(a,b,q,colours[Math.floor(rng()*6)])
-     }
-   }
- }
- fronds=group.geometry()
- fronds.deleteAttribute('uv')
- fronds.name='Fincas · palmera baja'
- return fronds
+// La misma palmera del resto de la ciudad, a la talla de la parcela.
+export function palmeraDeFinca(b,x,y,z,h,talla,giro){
+ const [tronco,copa]=forma('canaria',1),grueso=.72*talla
+ b.add(tronco,'#ddd6cd',x,y,z,grueso,h,grueso,giro)
+ b.add(copa,'#e6ebe0',x,y+h,z,.95*talla,.95*talla,.95*talla,giro)
 }
 export function gardenTree({b,garden,height},x,z,h,width,palm,round=false){
  const y=height(x,z)-.245
  const rng=random((Math.round(x*53)^Math.round(z*279))>>>0)
  const wood=palm?'#836748':'#62513f',radius=palm?.172*width:Math.min(.161,h*.024)
  const stem=palm?h+.215:h*.567
- b.add(tube,wood,x,y+stem/2,z,radius,stem,radius)
+ if(palm!==true)b.add(tube,wood,x,y+stem/2,z,radius,stem,radius)
  const ring=(angle,d,v,w,t)=>[x+Math.cos(angle)*d+Math.sin(angle)*w,y+v+t,z+Math.sin(angle)*d-Math.cos(angle)*w]
  if(palm){
    if(palm==='cut'){
@@ -48,8 +26,7 @@ export function gardenTree({b,garden,height},x,z,h,width,palm,round=false){
      b.add(tube,'#ceb287',x,y+stem+.032,z,.225*width,.031,.225*width)
      return
    }
-   b.add(ball,'#775131',x,y+stem-.198,z,.374*width,.465*width,.374*width)
-   b.add(fan(),'#f8ffed',x,y+stem,z,width,width,width,6.284*rng())
+   palmeraDeFinca(b,x,y,z,stem,width,6.284*rng())
  }else{
    // The pruned trees in front of the Las Vegas lobbies have a
    // rounded crown at the end of a clear trunk, with short lateral

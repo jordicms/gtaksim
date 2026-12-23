@@ -1,5 +1,4 @@
 import {box,tube,ball,cone} from '../art.js'
-import {bark,plume} from '../materials.js'
 import {move,random} from '../geo.js'
 import {lotsOf} from './lots.js'
 import {signFaces} from './signs.js'
@@ -11,7 +10,6 @@ const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
  const {face,bulbs,finish}=signFaces(scene)
  const rng=random(6576)
- let tronco,hoja
  // Con el acabado, los árboles de sus calles van aparte para poder cambiarlos.
  const {huerto}=vivero,aparte=huerto&&new Batch(huerto.grupo(scene),112)
  let lote=batch
@@ -28,14 +26,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
    const bulb=(u,h,style)=>{const [x,z]=pos(u,0);lights.push([x,y+h,z,style])}
    if(kind==='palm'){
      // Palmera datilera de calle, sin tocar la serie aleatoria de los árboles.
-     if(!tronco){tronco=bark();hoja=plume();hoja.userData.sway=true}
-     const h=detail||7.5,giro=x*1.7+z
-     part(tronco,0xffffff,0,h/2-.1,0,.2,h+.2,.2,giro)
-     part(ball,'#6b5a35',0,h-.2,0,.34,.5,.34)
-     for(let i=0;i<14;i++){
-       const t=.74+.13*Math.sin(i*1.9+giro)
-       part(hoja,['#5d7a38','#6d8740','#7f9447'][i%3],0,h,0,t,t,t,i*2.4+giro,0,i/13*1.5-.5)
-     }
+     props.palmeral.planta({x,y,z,h:detail||7.5,grueso:.2,talla:.85,giro:x*1.7+z})
      // Alcorque enrasado con el pavimento.
      strip(paving,pos(0,-.42),pos(0,.42),.84,0,lot.pavement(x,z)+.02,'#8a7356')
    }else if(kind==='pine'){

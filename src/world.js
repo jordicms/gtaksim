@@ -64,25 +64,13 @@ import {longView} from './longView.js'
 import {marjaleria} from './marjaleria.js'
 import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
+import {palmeral} from './flora/palmeral.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
 import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
-
-function leaf(){
-  const s=new Surface()
-  function pt(t,side){
-    const w=(.05+.33*sin(PI*t))*(side===0?0:1)
-    return [t*3.65,2.95*t-4.1*t*t-Math.abs(side)*w*.6,w*side]
-  }
-  for(let i=0;i<8;i++){
-    const a=i/8,b=a+.118
-    for(const k of [-1,1])s.quad(pt(a,0),pt(b,0),pt(b,k),pt(a,k),'#ffffff')
-  }
-  return s.geometry()
-}
 
 export function buildWorld(scene,map,height,props,options={}){
   const signs=options.small?signCache():null
@@ -94,7 +82,8 @@ export function buildWorld(scene,map,height,props,options={}){
   const survey=aerialSurvey(map,options.small,options.canvas)
   const farView=longView(map,soil,options.small,survey)
   props.Pino=umbrella(plants.Pino,soil)
-  const breezes=Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)
+  const palms=props.palmeral=palmeral(scene,options.small)
+  const breezes=[palms.reloj,...Object.values(plants).map(g=>g.userData.finishMaterial.userData.breeze)]
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
   const localShops=closeShops(catalog,options.small)
   const materials=finishes(props,options.grain,catalog.length,options.surfaces,survey,localShops)
@@ -103,22 +92,16 @@ export function buildWorld(scene,map,height,props,options={}){
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
   const block=(...args)=>add(box,...args)
   const sign=(scene,text,x,y,z,...rest)=>label(scene,text,x,y+height(x,z),z,...rest)
-  const dome=sky(scene,rng,map.grid,soil),frond=leaf()
+  const dome=sky(scene,rng,map.grid,soil)
   const {town,pass,viario}=map.street||map.inland||{}
   const volumenes=viario?.d1?.volumes??(lista=>lista)
   const obstacles=[...volumenes(map.buildings),...stalls,{p:rect(.2,8,12.5,13)}]
   if(town)obstacles.push({p:station})
   const stone='#edc89b',white='#fffaeb',dark='#243644'
   function palm(x,z,h){
-    const lean=rng()*.095-.042
-    add(tube,'#937054',x,h/2,z,.2,h,.2,0,0,lean)
-    x-=h*lean
-    add(ball,'#785436',x,h-.14,z,.44,.74,.44)
-    const phase=rng()*tau
-    for(let i=0;i<13;i++){
-      const s=.68+rng()*.4
-      add(frond,pick(['#387739','#4e8439','#608f37','#82a544','#326731']),x,h,z,s,s,s,i*2.39+phase,0,i/12*1.05-.35)
-    }
+    const lean=rng()*.095-.042,giro=rng()*tau
+    for(let i=0;i<26;i++)rng()
+    palms.planta({x,y:height(x,z),z,h,talla:.9,vence:lean,giro,especie:'datilera'})
   }
   function pine(x,z,h){
     const scale=.87+.24*rng()
@@ -514,9 +497,9 @@ export function buildWorld(scene,map,height,props,options={}){
   scene.add(bulbs)
   const updateBulbs=options.small?localBulbs(bulbs,lights):null
   flat.flush(scene)
-  promenade.flush();batch.flush()
+  promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
-  return {updateBulbs,signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
+  return {palms,updateBulbs,signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

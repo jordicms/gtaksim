@@ -64,6 +64,12 @@ export class Batch {
     this.list.get(key).items.push([t.matrix.clone(),new T.Color(color)])
   }
   block(...a){this.add(box,...a)}
+  // Con la postura ya hecha, cuando la forma tiene más de un giro.
+  matriz(shape,color,m){
+    const e=m.elements,key=[shape.id,Math.floor(e[12]/this.size),Math.floor(e[14]/this.size)].join('/')
+    if(!this.list.has(key))this.list.set(key,{shape,items:[]})
+    this.list.get(key).items.push([m.clone(),new T.Color(color)])
+  }
   flush(){
     const mat=new T.MeshLambertMaterial({side:T.DoubleSide})
     const tinted=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})

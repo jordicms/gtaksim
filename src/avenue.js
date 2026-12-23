@@ -5,7 +5,7 @@ import {bark,plume,foliage} from './materials.js'
 
 // Local axes along the road and outwards from the centre line.
 export function avenue(scene,height,props,facadeRng,writer){
- const batch=writer||new Batch(scene,64),r=facadeRng||random(514),leaf=facadeRng?null:plume(),trunk=facadeRng?null:bark(),sprig=facadeRng?null:props.Seto||foliage()
+ const batch=writer||new Batch(scene,64),r=facadeRng||random(514),suelta=facadeRng||props.palmeral,leaf=suelta?null:plume(),trunk=suelta?null:bark(),sprig=facadeRng?null:props.Seto||foliage()
  if(leaf)leaf.userData.sway=true
  const green=['#668432','#75983a','#457243','#385e2d','#94a744']
  const pick=a=>a[Math.floor(r()*a.length)]
@@ -23,6 +23,13 @@ export function avenue(scene,height,props,facadeRng,writer){
  function palm(x,z,h,growth=1,dice=r){
    const b=height(x,z),lean=(dice()-.5)*.11,a=dice()*6
    const size=(.178+dice()*.085)*growth
+   if(props.palmeral){
+     // Las tiradas que gastaban las veinte hojas de antes, para no mover el resto de la calle.
+     for(let i=0;i<40;i++)dice()
+     const q={x,y:b,z,h,grueso:size,talla:growth*.95,vence:lean,giro:a}
+     if(writer)props.palmeral.suelta(batch,q);else props.palmeral.planta(q)
+     return
+   }
    batch.add(trunk,0xffffff,x-h*lean/2,b+h*.5,z,size,h,size,0,0,lean)
    x-=h*lean
    batch.add(ball,'#65432a',x,b+h-.23,z,.55*growth,.92*growth,.55*growth)
