@@ -23,9 +23,9 @@ test('los locales de Sant Tomàs conservan su nombre, sus huecos y una entrada',
  assert.match(texto('la-manduca'),/La Manduca/)
  assert.match(texto('optica-ana-marti'),/ÓPTICO/)
  assert.match(texto('florencia'),/F L O R E N C I A/)
- // Los dos comercios que se ven cerrados no tienen vidrio; el resto sí.
+ // Los tres comercios que se ven cerrados no tienen vidrio; el resto sí.
  const sin=locales.filter(l=>!disponer(l.panel).huecos.length).map(l=>l.panel)
- assert.deepEqual(sin.sort(),['muebles-bellido','nacher'])
+ assert.deepEqual(sin.sort(),['muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)
    // La aseguradora entra por la esquina: basta con una puerta por comercio.
