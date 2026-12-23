@@ -1,0 +1,9 @@
+{"fecha":"23 de diciembre de 2026",
+"nota":"El acabado (fachadas en volumen, locales, suelo, luz) se ve con ?acabado. Los coches nuevos, también, en toda la ciudad.",
+"acabado":[["Sant Tomàs",-521,10]],
+"marcha":[["Carrer Bayer",-468,-112],["Carrer dels Dolors",-234,4],["Carrer de Sant Antoni",-621,-510],["Carrer del Metge Segarra",-271,-265],["Avinguda de Castelló",0,572],["Avinguda de Ferrandis Salvador",1822,2076]],
+"rotulos":[["Sant Tomàs","terminada",-940,-300,-190,-150,"acabado"],
+["Casco y Bayer","agente trabajando",-912,-250,70,-130,"marcha"],
+["Avinguda de Castelló","agente trabajando",-1020,300,-300,-30,"marcha"],
+["Ferrandis Salvador · Eurosol","agente trabajando",-200,1950,90,-60,"marcha"],
+["Las 167 casillas","del centro a Voramar y Aquarama",-500,900,130,-60,"revisada"]]}
