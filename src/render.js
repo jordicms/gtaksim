@@ -6,7 +6,7 @@ import {effects,skidMarks} from './impactView.js'
 import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
-import {keepPrograms} from './programs.js'
+import {keepPrograms,warmPrograms} from './programs.js'
 import {quieto} from './quieto.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
@@ -92,7 +92,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera,graphics?.post),walker=new T.Vector3()
  graphics?.attach?.({scene,camera,renderer,sun,fill,world})
- const sitios=quieto(scene)
+ const sitios=quieto(scene),antelar=warmPrograms(renderer,scene,camera)
  let resolution
  function buffer(high){
    const lens=s.photos.lens
@@ -308,8 +308,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if(rear&&range>300&&dt>0&&dt<.04&&Math.abs(s.speed)*dt<.55&&sun.shadow.map){
      const old=renderer.shadowMap.autoUpdate
      renderer.shadowMap.autoUpdate=false
-     try{post.render(scene)}finally{renderer.shadowMap.autoUpdate=old}
-   }else post.render(scene)
+     try{post.render(scene,antelar.paso)}finally{renderer.shadowMap.autoUpdate=old}
+   }else post.render(scene,antelar.paso)
    holdPrograms()
  }
  const point=new T.Vector3()
@@ -320,7 +320,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,
+ const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
