@@ -57,6 +57,8 @@ for(const [id,data] of Object.entries(siguientes)){
      const u=b.runs.get(e.r.id)
      if(!u||!b.inside(...midpoint(e.from.p,e.to.p))&&!data.whole?.has(u.id))continue
      ids.add(u.id)
+     // Las lleva otra pieza del juego. La Comba se conduce en test/comba.test.mjs.
+     if(data.propias?.has(u.id)){assert.equal(e.r,way(u.id),u.id);continue}
      assert.equal(e.r.one,way(u.id).one,u.id)
      assert.equal(e.r.local,data.access.has(u.id),u.id)
      if(!data.guided?.has(u.id))continue

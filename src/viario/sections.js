@@ -243,7 +243,8 @@ export function sections(map,lot=loteA){
    // `guided` lista las vías de un lote cartográfico cuyo tráfico sí sigue
    // la sección dibujada, como en A: callejones más estrechos que el mapa.
    const drawn=!lot.mapped||lot.guided?.has(id)
-   if(!r.walk)edges.set(id,{...r,w:drawn?run?.w??r.w:r.w,one:r.one||id===24034632,
+   // `propias`: las lleva otra pieza del juego, que las reconoce por el objeto.
+   if(!r.walk&&!lot.propias?.has(id))edges.set(id,{...r,w:drawn?run?.w??r.w:r.w,one:r.one||id===24034632,
       via:drawn?run:undefined,local:access.has(id)})
  }
  function road(r,a,b){

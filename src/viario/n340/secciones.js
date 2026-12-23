@@ -50,6 +50,9 @@ export const perfiles=new Map([
 ])
 export const enteras=new Set([...perfiles.keys(),biciRotonda,biciCastello,...caminos])
 export const guiadas=new Set(perfiles.keys())
+// El puente sobre la Comba (src/comba.js) distingue sus dos alturas por la vía
+// de siempre: se dibuja aquí, pero el tráfico no cambia de vía.
+export const propias=new Set([170564759])
 export const acceso=new Set([servicio])
 export const sustituidas=new Set([biciRotonda,biciCastello,biciPaella,...caminos])
 export const ejesMedidos=new Map(Object.entries(t.ejes).map(([id,p])=>[+id,p]))
