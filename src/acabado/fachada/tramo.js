@@ -35,6 +35,8 @@ export const alcance=small=>small?{lejos:70,media:70,cerca:0}:{lejos:240,media:1
 export const MENUDO=.18
 // Metros de más con que se levanta y con que se suelta cada versión.
 export const HOLGURA={levanta:[18,14,9],suelta:[34,26,18]}
+// Y los que hay que andar para volver a pedir sitio si no lo hubo.
+export const ANDADO=9
 // Triángulos a la vista como mucho; con su sombra se dibujan dos veces. Cuando
 // hay muchas casas delante, el detalle completo se queda en las más próximas.
 const TOPE=72000
@@ -126,7 +128,7 @@ export function tramo({scene,renderer,world},maps,small){
      const f1=block.fronts?.[i]
      if(f1?.plate!=null)salvo.push([(platePosition(f1,2*mitad).t-.5)*2*mitad,level+.08,.69,.75])
      const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined}
-     const c={f,block,i,spec,vida,m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
+     const c={f,block,i,spec,vida,m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
        marco:{mitad,height,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso,
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
@@ -178,6 +180,10 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Y si aún no cabe, lo más lejano cede su sitio a lo más próximo: vuelve a la
  // versión sencilla que tenga. El margen evita que se turnen.
+ // Lo que no cupo o cedió su sitio no lo vuelve a pedir hasta que se ha andado
+ // un poco: quieto, el resultado sería el mismo y las casas irían y vendrían.
+ const espere=(c,n,cuadros)=>{c.falla[n]=cuadro+cuadros;c.donde[n]=[ojo.x,ojo.z]}
+ const vetada=(c,n)=>c.falla[n]>cuadro||!!c.donde[n]&&Math.hypot(ojo.x-c.donde[n][0],ojo.z-c.donde[n][1])<ANDADO
  const turno=(c,n)=>c.q+(n===2?28:0)
  function echar(malla,c,n){
    let mejor=null,nota=turno(c,n)+12
@@ -185,7 +191,7 @@ export function tramo({scene,renderer,world},maps,small){
    if(!mejor)return false
    const [x,k]=mejor
    if(x.nivel===k)mostrar(x,-1)
-   soltar(x,k);x.falla[k]=cuadro+400
+   soltar(x,k);espere(x,k,400)
    return true
  }
  // Construcción por pasos: primero lo más próximo. Cada paso dura menos de un
@@ -225,11 +231,12 @@ export function tramo({scene,renderer,world},maps,small){
      }
      // Sin sitio, mejor la versión que ya haya que una casa a medias.
      if(!cabe){
-       soltar(c,n);c.falla[n]=cuadro+(apurar()?1:90)
+       soltar(c,n)
+       if(apurar())c.falla[n]=cuadro+1;else espere(c,n,90)
        continue
      }
      if(hoja)lamina.pintar(hoja,huella)
-     c.hecho[n]=1;c.falla[n]=0
+     c.hecho[n]=1;c.falla[n]=0;c.donde[n]=null
    }
  }
  function trabajar(hasta){
@@ -237,7 +244,7 @@ export function tramo({scene,renderer,world},maps,small){
      if(!obra){
        let mejor=null,nota=1e9
        for(const c of alrededor())for(const n of niveles){
-         if(c.hecho[n]||c.lista[n]||c.falla[n]>cuadro||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media))continue
+         if(c.hecho[n]||c.lista[n]||vetada(c,n)||c.q>tope[n]+HOLGURA.levanta[n]||n===2&&!c.hecho[1]&&!c.lista[1]||!n&&(c.hecho[1]||c.q<media&&!vetada(c,1)))continue
          const v=c.q+(n===2?28:0)
          if(v<nota){nota=v;mejor=[c,n]}
        }
@@ -385,7 +392,7 @@ export function tramo({scene,renderer,world},maps,small){
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!(c.falla[0]>cuadro)).length+cola.length+listas.length},
+   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length},
    get bytes(){return Object.values(lotes).reduce((t,l)=>t+l.bytes,lamina.bytes)},
    actualizar(camera,activa,rhythm){
      if(!casas.length)return

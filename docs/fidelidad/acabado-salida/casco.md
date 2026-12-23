@@ -46,4 +46,5 @@ Las vistas están en `scripts/acabado/vistas-casco.mjs`, también las de atardec
 
 - **Reserva de fachadas:** la misma, 14,8 MB en ordenador y 5,7 MB en móvil.
 - **Els Dolors no cabe entera** junto a Sant Tomàs: en el peor punto pide 537.000 vértices de 394.500, y 139.000 de 115.400 en móvil. Tienen sitio primero las casas cercanas de la calle en la que se está; las lejanas quedan en una versión más sencilla o en la de siempre.
+- **Sin vaivén:** la fachada que no cupo no vuelve a pedir sitio hasta que se han andado 9 m. Antes, unas 40 casas lejanas entraban y salían en la placeta aunque se estuviera quieto.
 - **Metge Segarra** se pasa por poco en piedra, vidrio y hierro. Bayer cabe.
