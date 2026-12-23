@@ -167,21 +167,22 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    for(const o of root.children){
      if(vistos.has(o)||!o.isMesh)continue
      vistos.add(o)
-     const pos=o.geometry.attributes.position
-     if(o.isInstancedMesh?!o.userData.detail:o.geometry.index||!pos)continue
-     const a=o.isInstancedMesh?o.instanceMatrix.array:pos.array,n=o.isInstancedMesh?o.count:pos.count/3,cerca=[]
+     // En el móvil el juego junta los vértices repetidos: allí se quita del índice.
+     const pos=o.geometry.attributes.position,indice=o.isInstancedMesh?null:o.geometry.index
+     if(o.isInstancedMesh?!o.userData.detail:indice&&!small||!pos)continue
+     const a=o.isInstancedMesh?o.instanceMatrix.array:pos.array,n=o.isInstancedMesh?o.count:(indice??pos).count/3,ind=indice?.array
      o.geometry.boundingSphere??o.geometry.computeBoundingSphere()
      const [salto,ix,iz]=o.isInstancedMesh?[16,12,14]:[9,0,2]
      // Por casillas de 8 m: cada triángulo solo mira los locales de su lado.
      for(let i=0;i<n;i++){
-       const lista=rejilla.get(Math.floor(a[i*salto+ix]/8)*4096+Math.floor(a[i*salto+iz]/8))
+       const lista=rejilla.get(Math.floor(a[(ind?ind[i*3]*3:i*salto)+ix]/8)*4096+Math.floor(a[(ind?ind[i*3]*3:i*salto)+iz]/8))
        if(!lista)continue
        if(o.isInstancedMesh){o.getMatrixAt(i,m4);q.setFromMatrixPosition(m4)}
-       else{for(let j=0;j<3;j++)v[j].fromArray(a,i*9+j*3);if(v[0].equals(v[1])&&v[1].equals(v[2]))continue}
+       else{for(let j=0;j<3;j++)v[j].fromArray(a,ind?ind[i*3+j]*3:i*9+j*3);if(v[0].equals(v[1])&&v[1].equals(v[2]))continue}
        for(const l of lista){
          if(!(o.isInstancedMesh?dentro(l,q,true):v.every(x=>dentro(l,x,false))))continue
-         if(!l.tapados.has(o))l.tapados.set(o,o.isInstancedMesh?[]:Object.assign([],{pos}))
-         l.tapados.get(o).push(o.isInstancedMesh?[i,m4.clone()]:[i*3,v.map(x=>x.toArray())])
+         if(!l.tapados.has(o))l.tapados.set(o,o.isInstancedMesh?[]:Object.assign([],{pos,indice}))
+         l.tapados.get(o).push(o.isInstancedMesh?[i,m4.clone()]:[i*3,ind?[ind[i*3],ind[i*3+1],ind[i*3+2]]:v.map(x=>x.toArray())])
          break
        }
      }
@@ -198,7 +199,12 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  }
  const cero=new T.Matrix4().makeScale(0,0,0)
  function tapar(o,lista,si){
-   if(lista.pos){
+   if(lista.indice){
+     const {indice}=lista
+     let lo=Infinity,hi=0
+     for(const [i,x] of lista){x.forEach((v,j)=>indice.array[i+j]=si?x[0]:v);lo=Math.min(lo,i);hi=Math.max(hi,i+3)}
+     indice.addUpdateRange(lo,hi-lo);indice.needsUpdate=true
+   }else if(lista.pos){
      let lo=Infinity,hi=0
      for(const [i,x] of lista){x.forEach((v,j)=>lista.pos.setXYZ(i+j,...si?x[0]:v));lo=Math.min(lo,i);hi=Math.max(hi,i+3)}
      lista.pos.addUpdateRange(lo*3,(hi-lo)*3);lista.pos.needsUpdate=true

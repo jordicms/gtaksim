@@ -61,10 +61,13 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
  const toldos=leeToldos(piezas,W,H)
  for(const q of toldos)vuelos.push([q.u-q.w/2,q.u+q.w/2,q.y0-.18,q.y1,.1,q.v])
  const planos=m.planos.map(q=>({q,l:Math.max(-W/2,X(q.x)),r:Math.min(W/2,X(q.x+q.w)),b:Math.max(0,Y(q.y+q.h)),t:Math.min(H,Y(q.y))})).filter(o=>o.r>o.l&&o.t>o.b)
+ // Un texto pintado sobre el cristal puede estar en un rótulo que lo cruza.
+ const enRotulo=x=>m.planos.some(q=>q.w>40&&q.h>14&&q.h<60&&x.x>q.x&&x.x<q.x+q.w&&x.y>q.y&&x.y<q.y+q.h)
+ const textos=[...m.textos,...m.huecos.flatMap(h=>(h.vinilos??[]).filter(enRotulo))]
  for(const p of planos){
    const {q}=p,ancho=p.r-p.l,alto=p.t-p.b
    p.corta=huecos.filter(o=>o.h.i>q.i&&o.l<p.r-.02&&o.r>p.l+.02&&o.b<p.t-.02&&o.t>p.b+.02)
-   p.rotulo=!p.corta.length&&ancho>.32*W&&alto>.22&&alto<1&&p.b>H*.6&&(q.relieve||m.textos.some(o=>o.x>q.x&&o.x<q.x+q.w&&o.y>q.y&&o.y<q.y+q.h))
+   p.rotulo=!p.corta.length&&ancho>.32*W&&alto>.22&&alto<1&&p.b>H*.6&&(q.relieve||textos.some(o=>o.x>q.x&&o.x<q.x+q.w&&o.y>q.y&&o.y<q.y+q.h))
    if(p.rotulo)vuelos.push([p.l,p.r,p.b,p.t,MURO,MURO+.11])
  }
  // Una banda pintada de lado a lado con el nombre también es un rótulo.
@@ -177,7 +180,15 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
      t.caja('obra',{u:cu,y:cy-ch/2,w:cw,h:ch,v0:VIDRIO-.035,v1:VIDRIO-.022,o:{c:mate(k.c),de:'liso',a:1}})
      for(const x of k.textos)dibujo.push({...x,X:cu+(X(x.x)-(a+e)/2)*cw/(e-a),y:cy+(Y(x.y)-(lo+hi)/2)*ch/(hi-lo),v:VIDRIO-.02,ancho:cw*.88,plano:true})
    }
-   for(const x of h.vinilos??[])dibujo.push({...x,X:X(x.x),y:Math.min(s-g-x.z*py*.62-.03,Math.max(y0+x.z*py*.6,Y(x.y))),v:VIDRIO+.006,ancho:Math.min(x.max*px,(r-l)*.9),plano:true})
+   // Vinilos: caben enteros bajo el marco, bajan juntos y esquivan el larguero de la puerta.
+   const vinilos=(h.vinilos??[]).filter(x=>!enRotulo(x)),medio=x=>x.z*py*.5,techo=s-g-.03
+   const baja=Math.max(0,...vinilos.map(x=>Y(x.y)+medio(x)*1.2-techo))
+   for(const x of vinilos){
+     const cruza=y=>hojas.length&&fijo&&Math.abs(y-altoP-.02)<medio(x)+.03
+     let y=Math.max(y0+medio(x)*1.2,Y(x.y)-(Y(x.y)>(y0+s)/2?baja:0))
+     if(cruza(y))y=Math.min(techo-medio(x),altoP+.05+medio(x))
+     dibujo.push({...x,X:X(x.x),y,v:VIDRIO+(cruza(y)?.055:.006),ancho:Math.min(x.max*px,(r-l)*.9),plano:true})
+   }
    cierres.push({l,r,b:y0,t:s-.03})
    t.hueco()
  }
@@ -259,7 +270,7 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
  }
 
  // Rótulos: cada texto a su tamaño, sin deformar la letra.
- for(const x of m.textos)dibujo.push({...x,X:X(x.x),y:Y(x.y),v:mira(X(x.x),Y(x.y)),ancho:x.max*px})
+ for(const x of textos)dibujo.push({...x,X:X(x.x),y:Y(x.y),v:mira(X(x.x),Y(x.y)),ancho:x.max*px})
  // Los textos de una misma línea no se pisan entre sí.
  for(const x of dibujo){
    if(!fino&&(x.plano||x.z*py<.09))continue
@@ -278,7 +289,7 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
  if(fino&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
  const geometrias=t.geometrias()
  if(!aparte){const f=sala();if(f)geometrias.fondo=f}
- return {geometrias,sala:aparte&&grandes.length?sala:null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:m.textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
+ return {geometrias,sala:aparte&&grandes.length?sala:null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
 }
 
 // Los colores del dibujo son de tinta: en obra pierden un poco de fuerza.
