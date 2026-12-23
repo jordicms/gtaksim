@@ -20,7 +20,7 @@ export function texture(draw,w=512,h=w){
 // Una lámina grande ocupa lo mismo en su lienzo que en la gráfica. Tras subirla
 // se suelta el lienzo. Si hay que volver a subirla (contexto perdido), se pinta
 // otra vez: draw debe dar siempre el mismo dibujo, con su azar dentro.
-export const lentPixels=512*1024
+export const lentPixels=512*512
 function lend(t,paint){
   let sheet=t.source.data
   Object.defineProperty(t.source,'data',{configurable:true,enumerable:true,
@@ -28,8 +28,8 @@ function lend(t,paint){
   t.onUpdate=()=>{if(sheet)sheet.width=sheet.height=1;sheet=null}
 }
 export function grain(base,amount){
-  const rng=random()
   return texture((c,w,h)=>{
+    const rng=random()
     c.fillStyle=base;c.fillRect(0,0,w,h)
     const img=c.getImageData(0,0,w,h),a=img.data
     for(let i=0;i<a.length;i+=4){

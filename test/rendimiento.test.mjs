@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
+import {Mesh,PlaneGeometry} from 'three'
 import {parkedAt,parkedGrid} from '../src/contact.js'
 import {buildingIndex,collides,random,rect} from '../src/geo.js'
 import {compartir} from '../src/parcelasA/compartir.js'
@@ -57,4 +58,37 @@ test('El trabajador recibe la receta hecha y no carga las tablas de fachadas',as
  const [out]=Object.values(metafile.outputs)
  assert.ok(!out.inputs['src/parcelasA/alzados.js'],'alzados.js vuelve al trabajador')
  assert.ok(out.bytes<1.4*1024**2,'El trabajador pesa '+out.bytes)
+})
+
+test('Una lámina grande suelta su lienzo al subir y se repinta igual si hace falta',async()=>{
+ const before=globalThis.document,made=[]
+ // Lienzo de mentira que apunta cada orden de dibujo.
+ globalThis.document={createElement(){
+   const log=[],grad=()=>({addColorStop:(...a)=>log.push(a)}),bits=(w,h)=>({data:new Uint8ClampedArray(4*w*h)})
+   const own={measureText:()=>({width:30}),createLinearGradient:grad,createRadialGradient:grad,
+     createImageData:bits,getImageData:(x,y,w,h)=>bits(w,h),putImageData:i=>log.push(['put',i.data.reduce((n,v)=>(n*31+v)%1e9,7)])}
+   const ctx=new Proxy(own,{get:(t,k)=>t[k]??((...a)=>{log.push([k,...a.map(v=>typeof v==='object'?'o':v)])}),
+     set(t,k,v){log.push([k,typeof v==='object'?'o':v]);return true}})
+   const c={log,getContext:()=>ctx};made.push(c);return c
+ }}
+ try{
+   const {texture,grain,lentPixels}=await import('../src/art.js'),{slabs,tarmac}=await import('../src/materials.js')
+   const {townMap}=await import('../src/townMap.js'),{residentialAtlas}=await import('../src/residentialAtlas.js')
+   const {treeAtlas}=await import('../src/forest.js'),{deckTexture}=await import('../src/boardwalks.js')
+   const {storefrontAtlas}=await import('../src/windowArt.js'),{catalog}=await import('../src/shops.js')
+   const small=texture(()=>{},256,128),keep=small.image
+   small.onUpdate?.(small);assert.equal(small.image,keep);assert.equal(keep.width,256)
+   for(const [name,make] of Object.entries({grain:()=>grain('#abcdef',40),slabs,tarmac:()=>{const m=new Mesh(new PlaneGeometry());tarmac({value:0})(m);return m.material.map},townMap,
+     treeAtlas,deckTexture,residentialAtlas,storefrontAtlas:()=>storefrontAtlas(catalog,true)})){
+     const map=make(),sheet=map.image,{width,height,log}=sheet
+     assert.ok(width*height>=lentPixels,name)
+     const orders=JSON.stringify(log),n=made.length
+     map.onUpdate(map);assert.equal(sheet.width*sheet.height,1,name)
+     assert.equal(made.length,n,'No se repinta hasta que alguien lo pide')
+     const again=map.image
+     assert.notEqual(again,sheet);assert.deepEqual([again.width,again.height],[width,height],name)
+     assert.ok(JSON.stringify(again.log)===orders,name+' no se repinta igual')
+     assert.equal(map.image,again);assert.equal(made.length,n+1)
+   }
+ }finally{globalThis.document=before}
 })

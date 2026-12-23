@@ -5,8 +5,9 @@ import shoots from '../assets/shoots.json' with {type:'json'}
 
 // Paint a cutout branch once per species. Only the twig tips move in the wind.
 function foliageMap(kind){
- const r=random(837),needle=kind==='Cipres',olive=kind==='Olivo',pine=kind==='Pino'
+ const needle=kind==='Cipres',olive=kind==='Olivo',pine=kind==='Pino'
  const map=texture(c=>{
+   const r=random(837)
    const line=(x,y,u,v,size)=>{
      c.lineWidth=size;c.strokeStyle=olive?'#907857':'#536038'
      c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
