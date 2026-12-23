@@ -176,6 +176,7 @@ import {patioRamal} from '../parcelasB3/patioRamal.js'
 import {clot} from '../parcelasB3/clot.js'
 import {bayerB3} from '../parcelasB3/bayer.js'
 import {tamarindo} from './tamarindo.js'
+import {alzadosAcabadoSur} from '../acabado/sur.js'
 
 // Confirm both ends and the level count. After a footprint refresh, a
 // shifted building index must never send a shop or a gate to its neighbour.
@@ -194,6 +195,7 @@ export const surveyedFaces=[
  ...alzadosENorte,
  ...alzadosECentro,
  ...alzadosESur,
+ ...alzadosAcabadoSur,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,
  ...testerosLimite,...pareadasVegas,...balaustres,...patiosEuropa,...amarreAmerica,...salmonVegas,
  ...patiosEscoin,...calEuropa,...parejaAfrica,...linterna,...porcheEuropa,...frontonesAfrica,

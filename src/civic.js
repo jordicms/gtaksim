@@ -115,8 +115,11 @@ export function railGarage({p,levels}){
 const schoolCourts=new Set(['-1451.5,-221/4','-1429.6,-204.8/6'])
 // The circular outline between 139 and 141 is an open palm court in the
 // street view. Both this and the terraced mirador get custom geometry.
+// Ferrandis Salvador 52: the house of 2017 is gone. PNOA 2024 shows bare
+// earth inside the old fence, so its five volumes stay out of the city.
+const solares=new Set(['-210.7,727.8/4','-184.2,725.3/11','-172,720.3/4','-197.4,717.9/4','-184.2,725.3/5'])
 export function openCourt(b){
- if(railGarage(b)||pasaje(b))return true
+ if(railGarage(b)||pasaje(b)||b.levels===1&&solares.has(b.p[0]+'/'+b.p.length))return true
  // These three 90 cm projections now travel with the upper storeys of
  // the Gual shopfronts. Their measured footprints start above the doors.
  if(b.levels===3&&b.p[0][1]>400&&b.p[0][1]<403&&(

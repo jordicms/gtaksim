@@ -21,6 +21,7 @@ import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
 import {catalog} from './shops.js'
 import {cityBlocks} from './cityBlocks.js'
+import {solares} from './acabado/solar.js'
 import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
 import {courtyards,footwayEdges} from './courtyards.js'
@@ -355,6 +356,7 @@ export function buildWorld(scene,map,height,props,options={}){
   let localSignals
   if(viario){
     const streetView={...shoreView,viario,gravel,batch}
+    solares(streetView)
     publicSurfaces(streetView)
     markings(streetView)
     parkingLines(streetView)
@@ -446,7 +448,7 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   // Local details. Put lamp heads and shop signs on the actual roadside.
   gardens(scene,props,plants,height,promenade,map,mapIndex)
-  if(map.street)residential({scene,street:map.street,height,props,plants,pave,lights,materials})
+  if(map.street)residential({scene,street:map.street,built:mapIndex,height,props,plants,pave,lights,materials})
   for(const [i,name] of [[3,'SANT TOMÀS'],[12,'ELS DOLORS'],[5,'DOLORETES'],[8,'EL PALMERAR'],[4,'SANTA ÀGUEDA'],[6,'ESTACIÓ']]){
     if(town&&(i===4||i===6))continue
     const a=nearRoad(map.roads,...map.sites[i][1],r=>!r.walk)
