@@ -1,14 +1,15 @@
 // Coste del acabado con la bici avanzando 60 m. Necesita npm run build antes.
-//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|todo] [movil]
+//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|vida|farolas|todo] [movil]
 // Compara el juego con y sin la parte indicada: ms por cuadro, triángulos y
-// llamadas. Tres pares alternos; con el ordenador cargado solo sirve comparar.
+// llamadas. «farolas» se mide de noche. Tres pares alternos; con el ordenador cargado solo sirve comparar.
 import {abrir} from './navegador.mjs'
 
 const [,,que='todo',movil]=process.argv
 const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900})
 const r=await p.evaluate(async que=>{
  const {s}=ensayo,{renderer}=__ctx,out=[],pausa=ms=>new Promise(f=>setTimeout(f,ms)),cuadro=()=>new Promise(requestAnimationFrame)
- const poner=v=>{if(que==='todo')acabadoPiloto.poner(v);else (que==='fachadas'?acabadoPiloto.casas:acabadoPiloto.partes[que]).activar(v)}
+ const luz=acabadoPiloto.farolas?.farolasLuz.value,por=luz?.multiplyScalar
+ const poner=v=>{if(que==='farolas')luz.multiplyScalar=function(k){return por.call(this,v?k:0)};else if(que==='todo')acabadoPiloto.poner(v);else (que==='fachadas'?acabadoPiloto.casas:acabadoPiloto.partes[que]).activar(v)}
  async function tramo(ms){
    const t=[],i=performance.now()
    let a=i
@@ -28,7 +29,7 @@ const r=await p.evaluate(async que=>{
    renderer.info.update=u
    return [Math.round(t/60),Math.round(c/60)]
  }
- s.time=708
+ s.time=que==='farolas'?1330:708
  for(const v of [false,true]){poner(v);await tramo(1000)}
  for(const v of [false,true,true,false,false,true]){poner(v);await pausa(400);out.push([v?'con':'sin',...await tramo(3500)])}
  const cuenta=[]

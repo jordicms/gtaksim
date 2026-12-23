@@ -2,6 +2,7 @@ import * as T from 'three'
 import {elevation} from '../../geo.js'
 import {peso,vivero} from './zona.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
+import {prepararFarolas,horas,farolas} from './horas.js'
 import {materiales} from './materiales.js'
 import {arboles} from './arbol.js'
 import {tramo} from '../fachada/tramo.js'
@@ -15,7 +16,7 @@ import {montar as vida} from '../vida/indice.js'
 // sin él, el juego no carga nada de esto ni cambia un solo material.
 export const pedido=()=>new URLSearchParams(location.search).has('acabado')
 export function piloto(map,maps){
- prepararSombras()
+ prepararSombras();prepararFarolas()
  const huerto=vivero.huerto={puestos:[],raiz:new T.Group(),grupo(scene){scene.add(this.raiz);return this.raiz}}
  huerto.raiz.name='Árboles de calle · antes'
  const survey=map.street||map.inland,altura=survey?.height||elevation(map)
@@ -23,7 +24,7 @@ export function piloto(map,maps){
  maps.extendRelief=shader=>{previo?.(shader);mat.pared(shader)}
  const grupos=[],bloques=[]
  vivero.levantar=g=>{bloques.push(g);casas?casas.levantar(g):grupos.push(g)}
- let casas,partes=[],on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
+ let casas,partes=[],reloj,on=new URLSearchParams(location.search).get('acabado')!=='antes',sombras,copas,ctx,pantalla
  const fuera={},bombillas=[]
  // Miles de bombillas de 80 caras repartidas por toda la ciudad. De día y a más
  // de unos metros, 20 bastan: pagan de sobra los árboles y la sombra nueva.
@@ -56,9 +57,10 @@ export function piloto(map,maps){
      casas=tramo(ctx,maps,small)
      for(const g of grupos.splice(0))casas.levantar(g)
      partes=[locales,suelo,gente,vida].map(f=>f({...ctx,map,maps,mat,s,small,bloques}))
+     reloj=horas(ctx,partes[0].locales)
      pantalla=pantallaLimpia(()=>{on=!on;aplicar();return on},()=>on)
      aplicar()
-     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,partes:Object.fromEntries(['locales','suelo','gente','vida'].map((n,i)=>[n,partes[i]]))}
+     window.acabadoPiloto={get activo(){return on},poner(v){if(v!==on){on=v;aplicar()}},arboles:copas.cuantos,sombras:sombras.luz,casas,farolas,partes:Object.fromEntries(['locales','suelo','gente','vida'].map((n,i)=>[n,partes[i]]))}
    },
    // Después de que el juego fije la luz de la hora y antes de dibujar.
    luz(rhythm,s){
@@ -68,7 +70,7 @@ export function piloto(map,maps){
      sombras.actualizar(camera,!!q,s.speed>1)
      casas.actualizar(camera,!!q,rhythm)
      for(const p of partes)p.actualizar(rhythm,!!q)
-     if(!q){renderer.toneMappingExposure=1.065;return}
+     if(!q){reloj.apagar();renderer.toneMappingExposure=1.065;return}
      const dia=rhythm.light
      // El borde más suave lee más lejos en el mapa: con sol rasante, sin este
      // margen los muros se rayan con su propia sombra.
@@ -79,7 +81,7 @@ export function piloto(map,maps){
      fill.intensity*=1-.16*dia
      fill.color.lerp(fuera.cielo??=new T.Color('#a9c4e4'),.3*dia)
      fill.groundColor.lerp(fuera.suelo??=new T.Color('#8d8375'),.4*dia)
-     renderer.toneMappingExposure=1.065+.78*dia
+     renderer.toneMappingExposure=(1.065+.78*dia)*reloj.actualizar(rhythm)
      mat.uniforms.acabado.value=1
      pantalla.dentro=peso(...p)>.5
    },
