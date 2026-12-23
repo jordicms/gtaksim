@@ -34,6 +34,7 @@ export function cityBlocks(map,solid){
  const observed=observedFronts(map)
  buildings.push(...observed)
  fronts.elevations=elevations(buildings,fronts.joints)
+ for(const b of observed)if(b.faces)fronts.elevations.set(b,b.faces)
  fronts.buried=clearBuried(fronts,observed,fronts.elevations)
  return {buildings,labels,fronts,surveyed}
 }

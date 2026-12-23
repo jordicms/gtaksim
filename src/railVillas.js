@@ -20,7 +20,7 @@ export function pricklyPear({t,o},x,z,y,size){
 }
 
 function chalet(view,{p,width:w,depth:d},south){
- const {b,t,seto,floor}=kit(view,p),body=south?'#dda277':'#efb487'
+ const {b,t,seto,floor,q,y0}=kit(view,p),frente=b,body=south?'#dda277':'#efb487'
  const y=5.986,rise=1.437,run=w/2+.55,l=Math.hypot(run,rise),a=Math.atan2(rise,run)
  // All elevations start from the same datum. A deeper base follows the
  // falling terrain without changing the level of the window sills.
@@ -48,7 +48,7 @@ function chalet(view,{p,width:w,depth:d},south){
  // Rear wing and its terrace.
  b(body,0,-d-1.947,.821,w-.29,3.951,4.027)
  b(cream,0,-d-1.947,2.787,w-.115,.22,4.151)
- function window(x,h,width,height,open=true){
+ function window(x,h,width,height,open=true,b=frente){
    b(cream,x,.026,h,width+.258,height+.241,.114)
    b(ink,x,.117,h,width+.032,height+.096,.101)
    b(glass,x,.177,h,width-.074,height-.02,.046)
@@ -66,6 +66,13 @@ function chalet(view,{p,width:w,depth:d},south){
  window(-w*.227,4.616,1.439,1.652,!south)
  window(w*.23,4.616,1.276,1.478)
  window(w*.236,1.746,1.208,1.341)
+ // The other three walls had no opening. White blinds, as in the cadastral
+ // photograph of the group from Matilde Salvador. Their position is estimated.
+ for(const [x,z,turn,places] of [[w/2,-d/2,Math.PI/2,[[-d*.24,4.6],[d*.2,4.6],[-d*.24,1.75],[d*.2,1.75]]],
+     [-w/2,-d/2,-Math.PI/2,[[-d*.2,4.6],[d*.24,4.6],[-d*.2,1.75],[d*.24,1.75]]],[0,-d,Math.PI,[[-w*.24,4.6],[w*.24,4.6]]]]){
+   const cara=kit(view,q(x,z,turn)),dy=y0-cara.y0
+   for(const [u,h] of places)window(u,h,1.12,1.18,false,(c,x,z,y,...rest)=>cara.b(c,x,z,y+dy,...rest))
+ }
  b(wood,0,.094,1.27,1.223,2.61,.14)
  for(let j=0;j<7;j++)b('#a6714c',-.455+j*.148,.182,1.27,.119,2.363,.045)
  b('#bfad75',.353,.232,1.253,.043,.436,.091)

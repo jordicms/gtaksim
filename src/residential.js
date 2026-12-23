@@ -23,10 +23,13 @@ function crossingSign(){
  return g
 }
 
-export function residential({scene,street,height,props,plants,pave,lights,materials}){
+export function residential({scene,street,built,height,props,plants,pave,lights,materials}){
  const {pos,angle,runs,marks}=street,b=new Batch(scene,102),rng=random(109)
  const shops=new Surface(),walk=new Surface(),red=new Surface(),parking=new Surface(),lines=new Surface(),earth=new Surface()
  const point=(z,d,h)=>{const [x,v]=pos(z,d);return [x,height(x,v)+h,v]}
+ // The planting was laid out before the villas were measured. A trunk that
+ // now falls inside a house, or against its wall, is left out.
+ const libre=(z,d,r=.55)=>!built||!built(...pos(z,d),r)
  const place=(g,c,z,d,y,w,h,l,rot=0,rx=0,rz=0)=>b.add(g,c,...point(z,d,y),w,h,l,-angle(z)+rot,rx,rz)
  const block=(...args)=>place(box,...args)
  const quad=(s,a,e,d1,d2,h,c)=>{
@@ -165,10 +168,11 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
  }
  for(const z of [883,913])place(props.Banco,0xffffff,z,-8.61,-.04,1,1,1,-PI/2)
  // Whitewashed side returns at the ends of the properties.
- for(const [z,k] of returns){
-   block(white,z,k*11.41,.45,8.14,1.36,.18)
-   block('#d5c9ad',z,k*11.41,1.16,8.14,.083,.25)
-   block('#476131',z+.21,k*11.46,1.64,8.03,.96,.59)
+ for(const [z,k,l=8.14] of returns){
+   const d=k*(7.34+l/2)
+   block(white,z,d,.45,l,1.36,.18)
+   block('#d5c9ad',z,d,1.16,l,.083,.25)
+   block('#476131',z+.21,d,1.64,l-.11,.96,.59)
  }
  for(const z of [923,849,690]){
    for(const j of [0,1]){
@@ -182,16 +186,18 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
  const palm=bark(),leaf=plume()
  leaf.userData.sway=true
  for(const [z,d] of [[669,10],[678,11],[694,12],[702,10],[725,-12],[748,11],[785,-14],[817,-14],[859,11],[869,13],[921,10],[931,-11],[938,12],[965,-14],[997,11],[1020,10]]){
-   const h=5.8+rng()*4.6
-   place(palm,0xffffff,z,d,h/2,.22,h,.22)
-   place(ball,'#5d4735',z,d,h-.22,.52,.73,.52)
+   const h=5.8+rng()*4.6,crece=libre(z,d)
+   if(crece){
+     place(palm,0xffffff,z,d,h/2,.22,h,.22)
+     place(ball,'#5d4735',z,d,h-.22,.52,.73,.52)
+   }
    for(let j=0;j<19;j++){
      const size=.68+.41*rng()
-     place(leaf,j%3?'#5c7935':'#829449',z,d,h,size,size,size,j*2.4,0,j/18*1.52-.58)
+     if(crece)place(leaf,j%3?'#5c7935':'#829449',z,d,h,size,size,size,j*2.4,0,j/18*1.52-.58)
    }
  }
  for(const z of [674,681,756,812,840,853,933,946,971,1015,1024]){
-   place(props.Cipres,0xffffff,z,9.5,-.05,1.39,1.32,1.39)
+   if(libre(z,9.5,.9))place(props.Cipres,0xffffff,z,9.5,-.05,1.39,1.32,1.39)
  }
  // Distinct silhouettes on the villa side. Approximate hipped clay roofs on low volumes.
  // Numbers 61 to 73 have their own surveyed roofs (parcelasD/ametlers).
@@ -214,6 +220,7 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
  flush(roofs,clay)
  // The tall, sparse conifer at the bus stop and umbrella pine crowns in gardens.
  for(const [z,d,h] of [[936,-11,15.8],[719,-12,12.5],[952,12,10.1]]){
+   if(!libre(z,d))continue
    place(tube,'#765639',z,d,h/2,.176,h,.176)
    for(let q=0;q<14;q++){
      const r=(1-q/14)*2.34+.44,y=h*(.28+q*.051)
@@ -225,9 +232,12 @@ export function residential({scene,street,height,props,plants,pave,lights,materi
    }
  }
  for(const [z,d,h] of [[679,-12,8],[712,-14,8],[734,-13,7],[814,-12,10],[845,-14,11],[947,11,6],[985,10.5,7],[996,11,8],[1017,-14,9]]){
-   place(tube,'#674933',z,d,h*.46,.216,h*.91,.216)
+   const crece=libre(z,d,1.1)
+   if(crece)place(tube,'#674933',z,d,h*.46,.216,h*.91,.216)
    for(let q=0;q<10;q++){
      const a=q*2.39,v=z+1.79*Math.cos(a),u=d+1.79*Math.sin(a),y=h-1.11+rng()*1.14
+     // Low crowns keep clear of the walls beside them.
+     if(!crece||h<8.5&&!libre(v,u,.9))continue
      place(ball,'#435f30',v,u,y,1.93,1.21,1.89)
      for(let n=0;n<6;n++)place(plants.Seto,'#819957',v+1.35*Math.cos(n),u+1.35*Math.sin(n),y+.48,1.37,1.19,1.38,a+n)
    }

@@ -39,7 +39,9 @@ export const crossings=[
  [586081048,1039.3],[586081049,871.3],[586081050,833.1],[586081051,723.1],[586081052,548.3],[586081053,415.9]
 ]
 export const junctions=[1030.7,866.4,732.7,653.4,577.2,521.6,427.7]
-export const returns=[[862.94,-1],[839.4,1],[835.65,1],[788.61,1],[785.22,1],[727.2,1],[723.46,1],[1027,-1],[1034.3,-1]]
+// Height on the avenue, side and length. Two of them stop at the wall of the
+// villa they used to run into.
+export const returns=[[862.94,-1],[839.4,1],[835.65,1],[788.61,1,5.42],[785.22,1,2.92],[727.2,1],[723.46,1],[1027,-1],[1034.3,-1]]
 export const gaps=[1030.7,837.5,787,725.3,528.15]
 export const lo=396.6,hi=1045
 export const isSection=(r,a,b)=>!r.walk&&r.name.includes('Ferrandis')&&
@@ -83,7 +85,7 @@ export function survey(map){
    parked.push({p,a:angle(z)+Math.PI,v:0,parked:true,seed:((i*37+13)%101)/101})
    area(z,-4.43,1.88,4.52,true)
  }
- for(const [z,k] of returns)area(z,k*11.41,8.14,.2)
+ for(const [z,k,l=8.14] of returns)area(z,k*(7.34+l/2),l,.2)
  area(960,-7.07,.23,3.8)
  area(962.98,-6.14,.28,1.33)
  for(const z of [923,849,690])area(z+.75,-4.66,.99,2.9)

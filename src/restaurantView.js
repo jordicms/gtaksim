@@ -105,6 +105,20 @@ function market(view){
  side('#ea761e',-14.311,.092,7.143,6.262,2.739,.15)
  brand('consum',-3.61,.271,7.42,10.114,1.959,'#e76822',white)
  for(const x of [-6.91,-.373])side('#515660',x,0,6.91,.094,1.284,.141)
+ // The same panels on the two sides without a photograph: les Barraques
+ // and the yard behind. The loading doors and the high windows are estimated.
+ for(const [at,w,doors] of [[[-424.1,1779.1,1.3078],43,[]],[[-455,1790.85,-.3436],53.6,[-14.2,3.6]]]){
+   const {b:wall}=kit(view,at),n=Math.round(w/3.4)
+   for(let j=0;j<=n;j++)wall('#b0b4b1',(j/n-.5)*(w-.1),.038,3.101,.075,6.14,.14)
+   for(let j=2;j<n-1;j+=2){
+     const x=((j+.5)/n-.5)*w
+     if(!doors.some(d=>Math.abs(d-x)<3.2))wall('#565d62',x,.089,4.108,1.359,.636,.066)
+   }
+   for(const x of doors){
+     wall('#8f9698',x,.07,1.75,3.5,3.5,.1)
+     for(let k=1;k<7;k++)wall('#767d80',x,.125,k*.5,3.4,.035,.03)
+   }
+ }
 }
 
 function domestic(view){
