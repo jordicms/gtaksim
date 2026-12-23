@@ -50,7 +50,7 @@ export const perfiles=new Map([
  [24019945,[7,4.5,4.5,'b1']],
  [24019978,[5.3,3.5,3.8,'b1']],
  [24883258,[3.4,0,0,'b1']],
- [24003244,[3.4,2.7,4.7,'b1']],
+ [24003244,[3.4,2.35,3.5,'b1']],
  [297971727,[5,3.4,3.4,'b1']],
  [563917399,[5,3.3,3.3,'b1']],
  [24739059,[4.7,3.2,3.2,'b1']],
@@ -63,7 +63,16 @@ export const perfiles=new Map([
 export const acceso=new Set([24883258,43941624,24883391])
 export const guiadas=new Set([24883391])
 // El eje del mapa roza la tapia este del ramal: se lleva al centro del hueco.
-export const ejes=new Map([[24883391,[[-198.86,-427.6],[-199.69,-421.16],[-202.2,-405.34],[-202.29,-403.33],[-202.1,-398.2]]]])
+// Girona y Carta Pobla: el eje del mapa se aparta hasta 0,6 m del centro de la
+// calzada que enseña la ortofoto, y el bordillo quedaba bajo las tapias. Se
+// centra entre las lindes, con los nudos en su sitio y la misma anchura.
+export const ejes=new Map([
+ [24883391,[[-198.86,-427.6],[-199.69,-421.16],[-202.2,-405.34],[-202.29,-403.33],[-202.1,-398.2]]],
+ [24003244,[[-520.5,-382.7],[-527.48,-383.17],[-534,-383.19],[-565.43,-385.32],[-605.33,-388.02],[-644.25,-390.65],[-651.2,-391.54],[-653.5,-391.7]]],
+ [24019945,[[-755.3,-525.2],[-747.33,-524.54],[-736.4,-523.16],[-716.57,-521.52],[-701.95,-522.81],[-693.9,-524],
+  [-669.7,-529.7],[-664.2,-531.9],[-655.69,-533.07],[-642.16,-534.51],[-638,-535.5],[-636.1,-534.9],[-632.29,-534.74],
+  [-628.37,-534.93],[-622.86,-534.96],[-620.65,-535.07],[-618.86,-534.82],[-615.89,-534.29],[-612.7,-534]]]
+])
 
 // [vía, lado, desde, hasta, ancho, tipo]. Coordenada X en las vías
 // transversales y Z en las longitudinales.
@@ -79,7 +88,7 @@ export const aparcamiento=[
  // Violant este, a ambos lados. Al sur se interrumpe ante tres tapias que
  // quedan a 4,5 m del eje: allí la acera ocupa el ancho de la fila.
  [23911759,-1,-448,-150,2.2,'unpainted'],
- [23911759,1,-394,-262,2,'unpainted'],[23911759,1,-239,-207,2,'unpainted'],[23911759,1,-193,-150,2,'unpainted'],
+ [23911759,1,-390,-262,2,'unpainted'],[23911759,1,-239,-207,2,'unpainted'],[23911759,1,-193,-150,2,'unpainted'],
  // Gran Avinguda norte: los cordones de A
  [467794293,-1,-480,-538,2.17],[467794293,1,-480,-538,2.01],
  // Font Pollosa, Agulles y Bonet: fila a cada lado
@@ -103,6 +112,10 @@ export const aceras=[[316359130,-1,0],
  [24000884,-1,(r,s)=>s>58&&s<66?6.8:8.5],
  [169409381,1,(r,s)=>(s>30&&s<39)||(s>61&&s<66)?4.9:5.36],
  // Violant este: tres tapias del lado sur quedan a 4,5 m del eje.
+ // Girona: la fila norte aparca pegada a la tapia, sin acera detrás.
+ [24003244,1,(r,s)=>s>r.chain(-533.5)&&s<r.chain(-646.5)?0:3.5],
+ // Carta Pobla: entre el bordillo norte y la tapia solo hay unos 0,6 m.
+ [24019945,-1,(r,s)=>s>16&&s<57?4.1:4.5],
  [23911759,1,(r,s)=>(s>19&&s<37)||(s>47&&s<66)||(s>200&&s<221)?4.5:5.4]]
 
 // Pasos mapeados sobre vías con perfil.
