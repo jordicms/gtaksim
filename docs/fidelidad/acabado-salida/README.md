@@ -60,7 +60,7 @@ Los triángulos y las llamadas de dibujo quedan parecidos o por debajo. En orden
 
 ## Base para más calles (23 de diciembre de 2026)
 
-El acabado se activa calle a calle con una ficha: [cómo añadir una](anadir-una-calle.md). La primera prueba es [Carrer Bayer](bayer.md). Sant Tomàs se ve igual.
+El acabado se activa calle a calle con una ficha: [cómo añadir una](anadir-una-calle.md). Ya están [Carrer Bayer, Els Dolors y Metge Segarra](casco.md); la primera prueba fue [el sur de Bayer](bayer.md). Sant Tomàs se ve igual.
 
 Coste del acabado sobre el juego sin él, alternando las dos versiones tres veces con otras tareas en marcha:
 

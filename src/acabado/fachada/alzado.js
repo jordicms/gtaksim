@@ -3,6 +3,7 @@ import {random} from '../../geo.js'
 import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
 import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
 // Levanta en volumen el mismo registro medido que hoy se pinta como láminas:
@@ -13,7 +14,7 @@ const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=
 const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
-const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:4,piedra:4,mamposteria:4,alicatado:5,flor:5}
+const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}
 const hondo=h=>h.n?.17:.19
 
 // Encuentro con la fachada de al lado: cuánto se alarga cada vuelo para
@@ -69,10 +70,11 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const [t,w,y,h,d] of spec.ledges||[])if(d>.2)vuelos.push([at(t)-w/2,at(t)+w/2,y,y+h,d])
  for(const [t,w,d,,lo,hi] of spec.shades||[])for(let n=0;n<levels;n++)if(entre(n,lo,hi)&&!(tienda&&!n))vuelos.push([at(t)-w/2,at(t)+w/2,n*level+level-.26-d*.38,n*level+level-.26,d])
  // Cuánto hay que apartar de lo antiguo por delante, por arriba y por detrás.
- const fondo=Math.max(.5,...vuelos.map(v=>v[4]),(spec.fins?.[5]??0),...(spec.panels||[]).map(q=>q[4]+.24),...(spec.ledges||[]).map(q=>q[4]),...(spec.crosses||[]).map(q=>q[5]??.106),...(spec.brackets||[]).map(q=>q[2]))+.14
+ const fondo=Math.max(.5,...vuelos.map(v=>v[4]),(spec.fins?.[5]??0),...(spec.panels||[]).map(q=>q[4]+.24),...(spec.ledges||[]).map(q=>q[4]),...(spec.crosses||[]).map(q=>q[5]??.106),...(spec.brackets||[]).map(q=>q[2]),fondoDe(spec))+.14
  let arriba=.045,atras=.03
  const sube=(h,d)=>{arriba=Math.max(arriba,h);atras=Math.max(atras,d)}
  if(spec.cap)sube((spec.cap[2]??.78)+.62,.45)
+ if(sobreDe(spec))sube(sobreDe(spec),.1)
  if(spec.wave)sube(1.2,.3)
  if(spec.arcadeCap)sube(spec.arcadeCap[1]+.3,.4)
  if(spec.terrace)sube(1.15,.1)
@@ -176,12 +178,13 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  for(const b of balcones)balcon(k,b,r)
  yield
  for(const b of curvos)curvo(k,b)
- for(const b of miradores){mirador(k,b,r,r()<.45);yield}
+ for(const b of miradores){(b.kind==='solana'?solana:mirador)(k,b,r,r()<.45);yield}
  if(spec.wave)onda(k,{mitad,height,tono,trim:cal})
  if(spec.arcadeCap)arcada(k,{spec:spec.arcadeCap,mitad,height})
  if(spec.cap)remate(k,{cap:spec.cap,mitad,height,trim:cal,esq})
  if(spec.gable)hastial(k,{spec:spec.gable,mitad,height})
  sueltas(k,spec,m,r)
+ anadidos(k,spec,m,r)
  yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
@@ -208,7 +211,7 @@ function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
  const [c,,name]=spec.dado,recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
-   return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y]]
+   return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
  }).filter(([l,t,b,y])=>t-l>min&&y-b>.05);return q}
  if(!name||!k.fino||!['sillar','piedra'].includes(name)){
    const {m,...de}=name in aparejos?aplica(name):{m:PIEDRA}
@@ -249,7 +252,7 @@ function enjutas(k,h,{m,de,c,uv},cal){
 
 function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
  const {l,r:d,b,t,x,w,h:alto,name,n,metal,paint,puerta}=h,v=-hondo(h)
- const borde=n?spec.frame??(vida.recerco&&cal):cal
+ const borde=n?spec.frame??(vida.recerco&&cal):spec.surround??cal
  if(borde){
    const g=n?.098:.13,sale=n?.034:.05,o={c:borde}
    for(const s of [-1,1])k.caja(PIEDRA,{u:x+s*(w/2+g/2),y:b,w:g,h:name==='arco'?curva(h)(0)-b+.13:alto,v1:sale,b:.012,o,sin:name==='arco'?'a':'at'})
@@ -297,7 +300,7 @@ function detalles(k,m,vida,r,spec){
  const {a:{at,level,levels},mitad,huecos,vuelos,bajo,tienda}=m
  const libre=(u,w,y,h)=>Math.abs(u)+w/2<mitad-.12&&![...huecos,...m.logias].some(q=>u+w/2>q.l-.16&&u-w/2<q.r+.16&&y+h>q.b-.1&&y<q.t+.12)&&
    !vuelos.some(([l,d,b,t])=>u+w/2>l-.1&&u-w/2<d+.1&&y+h>b-.1&&y<t+1.05)
- const y=level+.16,sin=k.fino&&!spec.liso
+ const y=level+.16,sin=k.fino&&!spec.liso&&!spec.glassReturn
  // Los cables corren sobre la imposta y se cortan en cada vuelo.
  if(vida.cables!==false&&sin&&mitad>1.2&&m.desde<1&&!m.volado){
    const cortes=vuelos.filter(([,,b,t])=>y>b-.05&&y<t+.05).map(([l,d])=>[l-.04,d+.04])
@@ -322,7 +325,7 @@ function detalles(k,m,vida,r,spec){
    if(sin)for(let j=0;j<3;j++)k.caja(VARIO,{u:u+.02,y:h.b+1.34+j*.05,w:.03,h:.018,v0:.05,v1:.056,o:{c:'#3b3a37',de:'plastico'}})
  }
  const sitios=vida.clima?[vida.clima]:[]
- if(!vida.clima&&vida.clima!==false&&!spec.liso&&r()<.5)for(let j=0;j<24&&!sitios.length;j++){
+ if(!vida.clima&&vida.clima!==false&&!spec.liso&&!spec.glassReturn&&r()<.5)for(let j=0;j<24&&!sitios.length;j++){
    const n=1+Math.floor(r()*(levels-1)),t=.12+r()*.76
    if(levels>1&&libre(at(t),1.1,n*level+.35,1))sitios.push([t,n])
  }

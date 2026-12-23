@@ -3,9 +3,9 @@ import * as T from 'three'
 // Piezas de un local en su propio marco: u a la derecha, y hacia arriba, v
 // hacia la calle, en metros. Se guardan en milímetros enteros para que quepa
 // toda la calle en unos pocos megas; la matriz de cada local las devuelve.
-export const clases={pintura:0,ladrillo:1,losa:2,madera:3,lamas:4,liso:5,tela:6,granito:7,luz:8,hoja:9,producto:10,suelo:11,ropa:12,pantalla:13,envase:14}
+export const clases={pintura:0,ladrillo:1,losa:2,madera:3,lamas:4,liso:5,tela:6,granito:7,luz:8,hoja:9,producto:10,suelo:11,ropa:12,pantalla:13,envase:14,laja:15}
 export const oficio={ // rugosidad, metal
- pintura:[.9,0],ladrillo:[.92,0],losa:[.72,0],madera:[.55,0],lamas:[.5,.25],liso:[.36,0],tela:[.95,0],granito:[.5,0],luz:[.6,0],producto:[.8,0],suelo:[.7,0],ropa:[.9,0],pantalla:[.3,0],hoja:[.75,0],
+ pintura:[.9,0],ladrillo:[.92,0],laja:[.9,0],losa:[.72,0],madera:[.55,0],lamas:[.5,.25],liso:[.36,0],tela:[.95,0],granito:[.5,0],luz:[.6,0],producto:[.8,0],suelo:[.7,0],ropa:[.9,0],pantalla:[.3,0],hoja:[.75,0],
  inox:[.28,.92],hierro:[.5,.6],goma:[.8,0]
 }
 const rgb=new Map()

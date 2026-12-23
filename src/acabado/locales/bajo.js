@@ -85,7 +85,7 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
    }
  }
  const despiece=m.trama&&(m.trama.dy<15?'ladrillo':m.trama.dy>=18&&m.trama.dx?'losa':null),muroC=mate(m.muro[0]?.c??store.palette[0])
- const claseMuro=despiece??(claridad(muroC)<.3?'liso':'pintura')
+ const claseMuro=m.laja?'laja':despiece??(claridad(muroC)<.3?'liso':'pintura')
  const conTrama=(r,v,c,de)=>{
    if(de!=='losa')return pano(r,v,{c,de})
    // La celda del aplacado sigue el despiece dibujado.
@@ -111,7 +111,7 @@ export function levantar({store,panel,W,H,vuelos:piezas},letra,fino,{aparte,lejo
    const {h,l,r,b,t:s}=o,w=r-l,u=(l+r)/2
    const c=marcoDe(h.marco,store),metal=!['madera'].includes(c.de),mc={c:c.c,de:c.de,dato:1}
    t.hueco(l,r,b,s)
-   const jamba={c:mezcla(muroC,'#8f877b',.12),de:claseMuro==='ladrillo'?'pintura':claseMuro==='losa'?'liso':claseMuro}
+   const jamba={c:mezcla(muroC,'#8f877b',.12),de:claseMuro==='ladrillo'||claseMuro==='laja'?'pintura':claseMuro==='losa'?'liso':claseMuro}
    t.cara('obra',[[l,b,MURO],[l,b,VIDRIO-.05],[l,s,VIDRIO-.05],[l,s,MURO]],jamba);t.cara('obra',[[r,b,VIDRIO-.05],[r,b,MURO],[r,s,MURO],[r,s,VIDRIO-.05]],jamba)
    t.cara('obra',[[l,s,VIDRIO-.05],[r,s,VIDRIO-.05],[r,s,MURO],[l,s,MURO]],jamba)
    if(b>.04)t.caja('obra',{u,y:b-.035,w:w+.05,h:.04,v0:VIDRIO-.03,v1:MURO+.035,b:.006,o:{c:mezcla(muroC,'#d8d2c6',.5),de:'losa'}})

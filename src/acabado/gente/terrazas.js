@@ -14,7 +14,7 @@ import {dado} from './elenco.js'
 // se devuelven al alternar.
 export const PISO=.088,ASIENTO=.45,TABLERO=.74,HOLGURA=.747
 const colores={'#efe0cb':'marfil','#aea995':'metal','#c89f7a':'tostado','#554445':'tinta'}
-export const mesasDe=plan=>plan.dining.map(({q,origin,palette,y},i)=>({p:q,origen:origin,y,estilo:colores[palette[0]]??'marfil',i}))
+export const mesasDe=plan=>plan.dining.map(({q,origin,palette,y,sillas,estilo},i)=>({p:q,origen:origin,y,sillas,estilo:estilo??colores[palette[0]]??'marfil',i}))
 // Mesas de los locales, pegadas a la fachada y con las sillas a lo largo.
 // Hoy están vacías: se sientan vecinos según la hora, dentro de su hueco.
 const TURNOS=[[8.6,11.9],[12.4,16.2],[17.1,19.6],[19.9,23.6]]
@@ -50,11 +50,12 @@ export function terrazas(scene,map,suyas,nivel,acera,small){
    return piezas.at(-1)
  }
  for(const t of mesas){
-   const r=dado(t.i*131+17),[x,z,a]=t.p,y=t.suelo=nivel(...t.origen)+(t.local?acera(t.p):t.y),e=t.local?.84:1,lejos=t.local?.60:HOLGURA
+   const r=dado(t.i*131+17),[x,z,a]=t.p,y=t.suelo=nivel(...t.origen)+(t.local?acera(t.p):t.y),e=t.local||t.sillas?.84:1,lejos=t.local?.60:t.sillas?.58:HOLGURA
    pon('mesa-'+t.estilo,x,y,z,a+(r()-.5)*.03,t,e)
-   for(const k of [1,-1]){
+   // Giro de cada silla alrededor de la mesa: dos enfrentadas si no se dice.
+   for(const k of t.sillas??[0,Math.PI]){
      // Silla libre: algo girada y apenas metida bajo la mesa.
-     const [u,v]=offset(t.p,0,k*lejos),s=pon('silla-'+t.estilo,u,y,v,a+(k>0?0:Math.PI)+(r()-.5)*.16,t)
+     const [u,v]=offset(t.p,Math.sin(k)*lejos,Math.cos(k)*lejos),s=pon('silla-'+t.estilo,u,y,v,a+k+(r()-.5)*.16,t)
      s.lugar=[u,v]
    }
    t.servicio=[0,1,2,3].map(i=>pon('servicio-'+i,x,y,z,a+(i&&r()<.5?Math.PI:0),t,e))
@@ -62,14 +63,14 @@ export function terrazas(scene,map,suyas,nivel,acera,small){
    t.gente??=t.de.gente.filter(w=>Math.hypot(w.p[0]-x,w.p[1]-z)<1.1)
    t.menu=1+Math.floor(r()*3)
  }
- const sombras=suyas.flatMap(c=>(c.plan?.shades??[]).map(q=>({...q,de:c}))).map(({name,x,z,de})=>{const p=offset(sitios[de.sitios][name],x,z);p.de=de;pon('sombrilla',p[0],nivel(p[0],p[1]),p[1],p[2],null);return p})
+ const sombras=suyas.flatMap(c=>(c.plan?.shades??[]).map(q=>({...q,de:c}))).map(({name,x,z,de})=>{const p=name?offset(sitios[de.sitios][name],x,z):[x,z,0];p.de=de;pon('sombrilla',p[0],nivel(p[0],p[1]),p[1],p[2],null);return p})
  // Piezas viejas que caen dentro de cada mesa o sombrilla.
  const tapados=new Map(),vistos=new WeakSet(),cola=[],cero=new T.Matrix4().makeScale(0,0,0)
  function vieja(x,y,z){
    for(const t of mesas){
      const u=x-t.p[0],v=z-t.p[1];if(u*u+v*v>1.35)continue
      const c=Math.cos(t.p[2]),s=Math.sin(t.p[2]),a=u*c-v*s,b=u*s+v*c,h=y-t.suelo
-     if(Math.abs(a)<(t.local?.35:.47)&&Math.abs(b)<(t.local?.86:1.09)&&h>.03&&h<1.3)return true
+     if(Math.abs(a)<(t.local?.35:t.sillas?.86:.47)&&Math.abs(b)<(t.local||t.sillas?.86:1.09)&&h>.03&&h<1.3)return true
    }
    for(const p of sombras){const u=x-p[0],v=z-p[1];if(u*u+v*v<4.6&&(y-nivel(p[0],p[1])>2.2||u*u+v*v<.01&&y-nivel(p[0],p[1])>.6))return y-nivel(p[0],p[1])<3.1}
    return false

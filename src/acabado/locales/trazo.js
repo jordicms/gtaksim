@@ -145,6 +145,13 @@ export function disponer(id){
    }else if(o.t==='linea'&&o.clip&&!o.clip.curva)m.ballesta=true // reja plegable: de día está recogida
    else m.figuras.push(o)
  }
+ // Un muro dibujado piedra a piedra se hace con el aparejo de laja, no con
+ // cien siluetas sueltas.
+ const lajas=m.figuras.filter(o=>o.t==='poli'&&o.a>.9&&o.p.length>5)
+ if(lajas.length>60){
+   const suyas=new Set(lajas)
+   m.figuras=m.figuras.filter(o=>!suyas.has(o)&&(o.t!=='linea'||o.a>.5));m.laja=true
+ }
  // Despiece del muro: juntas horizontales y verticales repetidas.
  const hz=rayas.filter(o=>o.w>300&&o.h<3).map(o=>o.y).sort((a,b)=>a-b),pasos=hz.slice(1).map((y,i)=>y-hz[i]).filter(d=>d>4)
  if(pasos.length>3){

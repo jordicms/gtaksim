@@ -3,6 +3,8 @@ import {bark,plume} from '../materials.js'
 import {move,random} from '../geo.js'
 import {lotsOf} from './lots.js'
 import {signFaces} from './signs.js'
+import {Batch} from '../art.js'
+import {vivero,peso} from '../acabado/piloto/zona.js'
 
 const iron='#28383b',steel='#858f91',ash='#a7adab',light='#ede5ca',slate='#3c494d'
 const wood=['#925a36','#a36b40','#af794d','#98613b']
@@ -10,12 +12,15 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
  const {face,bulbs,finish}=signFaces(scene)
  const rng=random(6576)
  let tronco,hoja
+ // Con el acabado, los árboles de sus calles van aparte para poder cambiarlos.
+ const {huerto}=vivero,aparte=huerto&&new Batch(huerto.grupo(scene),112)
+ let lote=batch
  for(const lot of lotsOf(viario))for(const {kind,p,a,detail} of lot.sites){
    const [x,z]=p,y=height(x,z)+lot.pavement(x,z)
    const pos=(u,d)=>move(p,a,d,u)
    function part(g,c,u,v,d,w,h,l,ry=0,rx=0,rz=0){
      const [x,z]=pos(u,d)
-     batch.add(g,c,x,y+v,z,w,h,l,ry-a,rx,rz)
+     lote.add(g,c,x,y+v,z,w,h,l,ry-a,rx,rz)
    }
    const block=(...args)=>part(box,...args)
    const post=(c,h,r,u=0,d=0)=>part(tube,c,u,h/2-.06,d,r,h+.12,r)
@@ -45,6 +50,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      ring(0,.489,.262,.015,'#64452f')
      part(plants.Seto,'#91b369',0,.76,0,.81,.76,.81)
    }else if(kind==='tree'){
+     if(huerto&&peso(x,z)>.5){lote=aparte;huerto.puestos.push({p:[x,y,z],kind,ancho:detail==='small'?.7:1.25,alto:detail==='small'?.86:1.45})}
      const plane=detail==='plane',size=detail==='small'?.71:plane?1.12:1
      const h=(plane?3.15:2.68)+rng()*.52
      // Alcorques estrechos de los ensanches. No invadir el cordón.
@@ -61,6 +67,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        part(tube,j%2?'#7b6953':'#84674c',u*.46,h-.08,d*.46,.058*size,1.9*size,.058*size,t,.737)
        part(plants.Seto,color[j%3],u*(plane?1.23:.86),h+size*(.81+rng()),d*(plane?1.23:.86),scale,scale*.93,scale,t)
      }
+     lote=batch
    }else if(kind==='lantern'){
      post(iron,3.8,.065)
      post(iron,1.04,.105)
@@ -192,5 +199,6 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
      }
    }
  }
+ aparte?.flush()
  return finish()
 }
