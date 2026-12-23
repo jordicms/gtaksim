@@ -7,4 +7,6 @@ import './matilde.js'
 import './campo.js'
 import {filas} from './taller.js'
 
-export const alzadosENorte=filas()
+// La caseta eléctrica 16314 cae en el patio de la 4817, pero está en Z 8: la
+// describe E centro con su foto.
+export const alzadosENorte=filas().filter(([bu])=>bu!==16314)

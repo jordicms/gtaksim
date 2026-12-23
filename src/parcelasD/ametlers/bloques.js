@@ -53,7 +53,7 @@ finca(5162,F,{tone:'#b9babb',trim:'#efe5cd',azotea:'#a65b4b',baranda:'barras',hi
 marquesina(5162,F,[18035,18036,18037,18038],{losa:'#f1efe8',poste:'#e8e4da'})
 
 // Cervantes 21, Santa Eulalia: amarillo crema con cuerpos curvos y óculos
-const curva=(r,v)=>v.levels<3?undefined:r.length>9?{b:'~W3 R1.2',a:'~V1.2 T3.2',hondo:1.2}:r.length>2?{b:vanos(fino(r,v)?'N':'W',r,3.6),a:vanos(fino(r,v)?'Q':'T',r,3.8,.3),hondo:1.4,extra:{belt:'blanco'}}:{b:'',a:''}
+const curva=(r,v)=>v.levels<3?undefined:r.length>9?{b:'~W3 R1.2',a:'~V1.2 T3.2',hondo:1.2}:r.length>2?{b:vanos(fino(r,v)?'N':'W',r,3.6),a:vanos(fino(r,v)?'Q':'T',r,3.8,.3),hondo:1.4,extra:{belt:'#f8f6ee'}}:{b:'',a:''}
 finca(5157,F,{tone:'#f0dda8',trim:'#f7efd6',azotea:'#d8c69a',baranda:'barras',hierro:'blanco',dentro:'#f0dda8',v:'blanco',hoja:'persiana',bw:3.2,
  remate:['ático',.7,6,'#f0dda8'],
  lados:{n:curva,s:curva,e:curva,o:curva},

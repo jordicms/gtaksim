@@ -41,5 +41,16 @@ const medianera={source:'E',st:{muro:[1.587,.187,'#ebe5d8']}}
 // El frente al paseo de Villa Dávalos, con portal, seto y rótulo, ya lo dibuja
 // nordView.js dos metros más afuera. Otra tapia cortaría la visita a las gradas.
 const resueltos=new Set(['1389/0'])
-export const limitesCCasco=[...lindes].flatMap(([cp,[lines,gates,yards,,sides=[]]])=>[...lines.flatMap((line,j)=>resueltos.has(cp+'/'+j)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j])]),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
+// El frente de Santa Rita, con verja, portillo, mamparas y seto, ya lo dibuja
+// clot.js entre X -838,38 / Z -530,21 y X -833,63 / Z -481,41.
+const dibujados={'1236/4':[2.6,51.7]}
+const lineas=(cp,line,j,gates)=>{
+ const hueco=dibujados[cp+'/'+j]
+ if(!hueco)return [fila(cp,vallas.get(cp),line,j,gates)]
+ const [a,b]=line,L=Math.hypot(b[0]-a[0],b[1]-a[1]),at=u=>[0,1].map(i=>a[i]+(b[i]-a[i])*u/L)
+ return [[0,hueco[0]],[hueco[1],L]].map(([l,r],n)=>({
+  ...fila(cp,vallas.get(cp),[at(l),at(r)],j,gates.filter(g=>g[0]===j&&g[1]>l&&g[1]<r).map(([k,u,...g])=>[k,u-l,...g])),
+  id:`casco-${cp}-${j}${n?'b':''}`}))
+}
+export const limitesCCasco=[...lindes].flatMap(([cp,[lines,gates,yards,,sides=[]]])=>[...lines.flatMap((line,j)=>resueltos.has(cp+'/'+j)?[]:dibujados[cp+'/'+j]?lineas(cp,line,j,gates):[fila(cp,vallas.get(cp),line,j,gates,yards[j])]),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
 export const cortesCCasco=cortesLindes

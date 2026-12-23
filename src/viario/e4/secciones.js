@@ -51,7 +51,7 @@ export const aparcamiento=[
  fila(columbretesMar,1,-456,-462.5,4.7),fila(columbretesMar,1,-464,-470,4.7),
  fila(vicent,1,1973.5,1968,3.1),fila(vicent,1,1966,1957,3.1),fila(vicent,1,1952,1941,3.1),fila(vicent,1,1940,1934,3.1),
  fila(vicent,1,1929,1923,3.1),fila(vicent,1,1919,1913.5,3.1),fila(vicent,1,1904,1898.5,3.1),fila(vicent,1,1896.5,1891,3.1),
- fila(xivert,1,1979.5,1974,3),fila(xivert,1,1966.5,1961,3),fila(xivert,1,1950,1944.5,3),fila(xivert,1,1938,1932.5,3),fila(xivert,1,1925,1914.5,3),
+ fila(xivert,1,1979.5,1974,3),fila(xivert,1,1966.5,1961,3),fila(xivert,1,1950,1944.5,3),fila(xivert,1,1938,1932.5,3),fila(xivert,1,1925,1919.4,3),fila(xivert,1,1919.2,1913.4,3),
  fila(almenara,1,1904,1898.5,3.05),fila(almenara,1,1872,1866.5,3.05),fila(almenara,1,1845,1832,3.05),
  fila(almenara,1,1831,1825.5,3.05),fila(almenara,1,1824.5,1819,3.05),
  fila(almenaraSur,1,1953,1944.5,5.3),fila(almenaraSur,1,1940,1925,5.3),fila(almenaraSur,1,1921.5,1916,5.3),

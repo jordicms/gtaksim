@@ -37,5 +37,4 @@ finca(4843,F,{mira:90,tone:'#ece8dd',trim:'#dcd8cc',b:'H4.2#blanco',bb:'~V1.6x1.
 finca(4833,F,{mira:270,tone:'#8d4b39',trim:'#e6cf8d',obra:'ladrillo',b:'V1.6x1.3#blanco P1.1#blanco',bb:'~V1.5x1.3#blanco',bp:'~V1.4x1.3#blanco P1#blanco',a:'V1.7x1.2#blanco V1.4x1.2#blanco',aa:'~V1.5x1.2#blanco',ap:'~V1.3x1.2#blanco',hoja:'mallorquina',v:'blanco',franja:'#e6cf8d',teja:'hip',caida:.17,alero:.5,barro:'#e0b495',
  bajos:{tone:'#e2c987',obra:undefined,b:'~V2.4x1.7#blanco',bb:'~V1.4#blanco',bp:'~V1.6x1.3#blanco',franja:undefined,teja:'hip',caida:.17,alero:.35}})
 // Jordi de Sant Jordi: blancas de revoco áspero con contraventanas de madera
-finca(4817,F,{mira:90,tone:'#f3f2ee',trim:'#e3ded2',b:'V1.6x1.2#8a5a3a P1#8a5a3a',bb:'~V1.4x1.2#8a5a3a',bp:'~V1.4x1.2#8a5a3a P1#8a5a3a',a:'V1.6x1.2#8a5a3a V1.6x1.2#8a5a3a',aa:'~V1.4x1.2#8a5a3a',ap:'~V1.3x1.2#8a5a3a',hoja:'mallorquina',v:'#8a5a3a',azotea:'#b98a70',remate:['ático',.4,1],
- vol:{16314:{b:'P1#gris',bp:'v.5',azotea:'#b9b3a7'}}})
+finca(4817,F,{mira:90,tone:'#f3f2ee',trim:'#e3ded2',b:'V1.6x1.2#8a5a3a P1#8a5a3a',bb:'~V1.4x1.2#8a5a3a',bp:'~V1.4x1.2#8a5a3a P1#8a5a3a',a:'V1.6x1.2#8a5a3a V1.6x1.2#8a5a3a',aa:'~V1.4x1.2#8a5a3a',ap:'~V1.3x1.2#8a5a3a',hoja:'mallorquina',v:'#8a5a3a',azotea:'#b98a70',remate:['ático',.4,1]})

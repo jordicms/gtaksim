@@ -164,7 +164,10 @@ test('La cara exterior de la acera queda antes del lindero en los portones compa
  // Los 14 primeros jardines siguen aportando sus 23 entradas, una de
  // ellas en B3. En el que faltaba, La Corte, el portón y el portillo
  // comparten parcela. Solo el primero lleva rebaje.
- const {plots,measured}=map.street.setbacks
+ // Los demás lotes suman ahora las suyas: aquí solo cuentan A y B3.
+ const enB3=([x,z])=>x>-900&&x<-180&&z>-360&&z<-180
+ const {plots,measured:todas}=map.street.setbacks
+ const measured=todas.filter(t=>{const p=t.point(t.gate);return inA(...p)||enB3(p)})
  const corte=gates.filter(g=>g.plot===912)
  assert.equal(measured.filter(t=>t.index!==912).length,23)
  assert.equal(measured.filter(t=>t.index===912&&t.parcel===1276).length,2)

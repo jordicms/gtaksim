@@ -29,7 +29,7 @@ export const lodgings={
  'gorilla-box-benicassim':['box',9,-.35,7.56],
  'forn-garcia':['forn',14.58,-1.42,8.52],
  'farmacia-m-luz-guimera':['guimera',7.31,1.32,9.33],
- 'art-on-you':['azahar',5.04,2.566,11.21],
+ 'art-on-you':['azahar',5.04,2.566,11.12],
  'dinamedia':['senia',5.51,.833,15.77],
  'serviverd':['serviverd',14.86,-1.96,9.12]
 }

@@ -51,7 +51,7 @@ function retiro(a,b){
  for(let u=Math.min(.6,l/2);u<=l-Math.min(.6,l/2)+.01;u+=.5){
    const at=d=>[a[0]+u*dx+d*dz,a[1]+u*dz-d*dx]
    let far=-1
-   for(let d=-.5;d<2.4;d+=.05){
+   for(let d=-.5;d<3.3;d+=.05){
      if(town.street.pavement(at(d))>0)far=d
      else if(d-far>.3&&(far>-1||d>.2))break
    }
@@ -72,7 +72,7 @@ function retiro(a,b){
      if(here>-1&&here<limit+.05)need=Math.max(need,limit+.05-here)
    }
  }
- return Math.max(lane,Math.min(2.4,need))
+ return Math.max(lane,Math.min(3.3,need))
 }
 const near=(p,[l,r,t,b],m)=>{const [a,c,d,e]=box(p);return c>l-m&&a<r+m&&e>t-m&&d<b+m}
 const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2

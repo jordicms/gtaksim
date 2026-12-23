@@ -83,7 +83,7 @@ const rosa='#dba890',villa=[
 ].map(r=>({plot:4869,source:'F4869',wall:[1.013,.227,rosa],top:[.713,'barras','#5f8470',1.713],mesh:['cana','#5f8470',.021,1.013,.613],noRim:true,...r}))
 
 // CP 4941 · Fobesa keeps its mouth open to the works yard.
-const fobesa=[{id:'fobesa-reixa',plot:4941,source:'F4941',a:[-1279.7,287.367],b:[-1286.8,294.6],wall:[.913,.247,'#ddd6c6'],top:[.987,'barras','#41597f',1.913],noRim:true,piers:[post(.213,.427,2.013,'#ddd6c6'),post(9.913,.427,2.013,'#ddd6c6')]}]
+const fobesa=[{id:'fobesa-reixa',plot:4941,source:'F4941',a:[-1279.7,287.367],b:[-1283.97,291.72],wall:[.913,.247,'#ddd6c6'],top:[.987,'barras','#41597f',1.913],noRim:true,piers:[post(.213,.427,2.013,'#ddd6c6'),post(5.87,.427,2.013,'#ddd6c6')]}]
 
 // Font d'Arrufat and Font Tallada: the white yard gate of CP 4963, the
 // clipped hedge of CP 5090 and the paling along the track to CP 5080.
