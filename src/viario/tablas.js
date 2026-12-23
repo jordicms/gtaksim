@@ -12,4 +12,4 @@ const tabla=(p,n)=>{
 export const fondo=(...p)=>(r,s)=>tabla(p,r.at(s)[r.axis])
 export const solo=(a,b,f)=>(r,s)=>{const n=r.at(s)[r.axis];return n<a||n>b?0:f(r,s)}
 export const cordon=(id,k,a,b,w=2.1)=>[id,k,a,b,w,'parallel',0]
-export const filas=perfiles=>(id,k,a,b,borde,w=1.9)=>[id,k,a,b,w,'unpainted',+(borde-perfiles.get(id)[0]/2-w).toFixed(2)]
+export const filas=perfiles=>(id,k,a,b,borde,w=1.9,tipo='unpainted')=>[id,k,a,b,w,tipo,+(borde-perfiles.get(id)[0]/2-w).toFixed(2)]
