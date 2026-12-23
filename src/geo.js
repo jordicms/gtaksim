@@ -2,6 +2,7 @@ import {rasante} from './viario/d1/rasante.js'
 import {trinchera,enTrinchera} from './viario/d8/rasante.js'
 import {desnivel} from './viario/c9/rasante.js'
 import {subida,cercaGimeno} from './viario/e2/rasante.js'
+import {nivelParreta,cercaObra} from './viario/n340/nivel.js'
 import {sinEspigon} from './viario/d2/rasante.js'
 import {sinEntrante} from './viario/d5/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
@@ -285,6 +286,6 @@ export function elevation(map){
  // `lecho` es el terreno al pie de los muros. Lo usa la malla del suelo.
  return Object.assign((x,z)=>{
    const h=suelo(x,z)
-   return cercaGimeno(x,z,0)?subida(x,z,h):h
- },suelo,{lecho:suelo})
+   return cercaGimeno(x,z,0)?subida(x,z,h):cercaObra(x,z)?nivelParreta(x,z,h):h
+ },suelo,{lecho:(x,z)=>cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):suelo(x,z),natural:suelo})
 }
