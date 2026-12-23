@@ -45,4 +45,4 @@ Se compensa con bombillas lejanas más sencillas (de 80 a 20 caras).
 - **Coste:** por cuadro (media de 3), ordenador 16,2 ms sin ellas y 17,1 con ellas; perfil móvil 9,2 y 9,1. Triángulos en ordenador, 2.095.000 y 2.162.000; llamadas de dibujo, 547 y 557. En móvil solo se usa la versión ligera.
 - **Corregido de paso:** con sol rasante, la sombra nueva rayaba los muros claros. La curva de color lleva algo más de contraste y color que en la primera prueba.
 - **Pendiente:** los bajos comerciales siguen como estaban. Quedan fuera la casa 21310, que necesita un porche que el constructor aún no hace, y las que no tienen registro, como la 20661. Falta probarlo en un teléfono.
-- **Al unir con `claude/acabado-rendimiento`:** allí las fachadas iguales comparten datos. `tramo.js` aplasta triángulos de la fachada antigua, así que antes tiene que copiar esa geometría.
+
