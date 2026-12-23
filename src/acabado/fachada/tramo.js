@@ -242,7 +242,9 @@ export function tramo({scene,renderer,world},maps,small){
      c.hecho[n]=1;c.falla[n]=0;c.donde[n]=null
    }
  }
+ let descansa=0
  function trabajar(hasta){
+   if(!obra&&cuadro<descansa)return
    while(performance.now()<hasta){
      if(!obra){
        let mejor=null,nota=1e9
@@ -251,7 +253,8 @@ export function tramo({scene,renderer,world},maps,small){
          const v=c.q+(n===2?28:0)
          if(v<nota){nota=v;mejor=[c,n]}
        }
-       if(!mejor)return
+       // Si no hay nada que hacer, se vuelve a mirar dentro de unos cuadros.
+       if(!mejor){descansa=cuadro+8;return}
        const [c,n]=mejor
        obra={c,n,pasos:construir(c,n)}
      }

@@ -82,6 +82,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
+ const rounds=new Float64Array(culled.length*4),sways=new Set()
+ culled.forEach((m,i)=>{
+   const {center,radius}=m.boundingSphere||m.geometry.boundingSphere
+   rounds.set([center.x,center.z,radius,m.userData.detail?1:0],i*4)
+   if(m.material.userData.breeze)sways.add(m.material.userData.breeze)
+ })
  // Static batches above store world-space bounds. The articulated doors
  // have local bounds, which Three transforms with their parent at draw time.
  const shutter=s.bayDoor&&shutters(scene,upper)
@@ -287,13 +293,13 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const {x,z}=camera.position
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
-   for(const m of culled){
-     if(m.isInstancedMesh&&!m.boundingSphere)m.computeBoundingSphere()
-     const q=m.boundingSphere||m.geometry.boundingSphere
-     const radius=q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
-     m.visible=(q.center.x-x)**2+(q.center.z-z)**2<radius*radius
-     if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
+   // Los centros van en una tabla seguida: son miles, y mirar pieza por pieza
+   // costaba más que la cuenta.
+   for(let i=0,j=0;i<culled.length;i++,j+=4){
+     const radius=rounds[j+2]+(rounds[j+3]?(range>300?149:88):range+air*(range>300?639:472))
+     culled[i].visible=(rounds[j]-x)**2+(rounds[j+1]-z)**2<radius*radius
    }
+   for(const sway of sways)sway.value=s.t
    for(const time of world.breezes)time.value=s.t
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)

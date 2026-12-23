@@ -10,7 +10,7 @@ const sitio=process.argv[4]||'tomas',[x,z,a]=sitios[sitio]
 const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1440,alto:900})
 const r=await p.evaluate(async({x,z,a,mejora})=>{
  const {s,view}=ensayo,cuad=()=>new Promise(requestAnimationFrame),P=acabadoPiloto
- const pon={quieto:v=>view.sitios.poner(v),recorte:v=>P.recorte.poner(v),reparto:v=>P.recorte.repartir(v),todo:v=>{view.sitios.poner(v);P.recorte.repartir(v)}}[mejora]
+ const pon={quieto:v=>view.sitios.poner(v),recorte:v=>P.recorte.poner(v),reparto:v=>P.recorte.repartir(v),todo:v=>{view.sitios.poner(v);P.recorte.repartir(v);P.recorte.poner(v)}}[mejora]
  let cpu=0;const pinta=view.draw;view.draw=function(...q){const t=performance.now();pinta.apply(this,q);cpu=performance.now()-t}
  const paso=async(d,v)=>{s.time=708;s.car[0]=x+Math.sin(a)*d;s.car[1]=z-Math.cos(a)*d;s.angle=a;s.speed=v;await cuad();return cpu}
  for(let i=0;i<60;i++)await paso(0,0)
