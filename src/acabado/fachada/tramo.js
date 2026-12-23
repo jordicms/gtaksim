@@ -61,7 +61,8 @@ export function fachadasDe(grupo){
      if(desde===undefined)continue
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
-     if(medido?!apta(medido,a):a.length<.12)continue
+     // También los paneles corredizos de Manuel Gual (gualHomes.js).
+     if(medido?!apta(medido,a):a.length<.12||block.fronts?.[i]?.module?.type==='screens')continue
      suyas.push({block,i,spec:medido??estimado(block,i,desde/10),desde:desde/10})
    }
    const vecinas=new Set(suyas.map(f=>f.i)),n=block.p.length
@@ -233,7 +234,7 @@ export function tramo({scene,renderer,world},maps,small){
    p.copy(x).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),{mitad,height,level,tienda,fondo,arriba,atras,falso,nichos}=c.marco
    if(c.marco.fajas.some(([t,w,a,b])=>v>.02&&v<.06&&p.y>a&&p.y<b&&Math.abs(u-t)<w))return !(tienda&&p.y<level-.13)
-   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?.65:.13):-4))return false
+   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?1.1:.13):-4))return false
    if(v<(falso&&p.y>height-falso[0]*level-.1?-falso[1]-.12:p.y>height-.06?-atras:-.03)&&!nichos.some(([l,r,b,t,d])=>u>l&&u<r&&p.y>b&&p.y<t&&v>-d))return false
    return !(v>.06&&c.salvo.some(([a,y,w,h])=>Math.abs(u-a)<w&&p.y>y-.07&&p.y<y+h+.07))
  }

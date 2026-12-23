@@ -270,6 +270,8 @@ export function lamina(map,ejes,small){
      b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6
      for(const p of cruces){trazo(b,p,true);b.stroke();b.fill()}
      b.fillStyle='#b80000';for(const p of limpiar?.areas??[]){trazo(b,p,true);b.fill()}
+     // Con .92 se quitan además las marcas viales: rayas de borde que cruzaban una boca.
+     b.fillStyle='#eb0000';for(const p of limpiar?.pintura??[]){trazo(b,p,true);b.fill()}
      b.lineCap='butt';for(const {p,ancho} of limpiar?.lineas??[]){b.lineWidth=ancho;trazo(b,p);b.stroke()}
      // Entre .76 y .82 solo se quita la rigola; la acera no se entera.
      b.strokeStyle='#cc0000';b.lineWidth=1.5;for(const p of limpiar?.rigolas??[]){trazo(b,p);b.stroke()}

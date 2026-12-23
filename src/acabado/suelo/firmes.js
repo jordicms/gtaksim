@@ -249,6 +249,7 @@ export function firmes(sumar,small){
      shader.fragmentShader=inject(shader.fragmentShader,'#include <color_fragment>',`
        float pc=pesoAcabado(pisada)*acabadoSuelo;
        if(pc>.001){
+         float raya=usos(pisada).a;if(raya>.875&&raya<.965)discard;
          float px=max(length(fwidth(pisada)),.0008);
          vec4 grano=capa(pisada,0.),m=texture2D(acabadoRuido,pisada*.17+.1),g=texture2D(acabadoRuido,pisada*.9+.6);
          vec3 c=diffuseColor.rgb*vec3(.74,.73,.7)*(.86+.28*grano.b)*(1.+.3*(m.g-.5));
