@@ -1,6 +1,6 @@
 import {dist} from '../geo.js'
 
-// Portones y cocheras de B y C con un coche del juego delante. Cada uno se ha
+// Portones y cocheras de B, C y D con un coche del juego delante. Cada uno se ha
 // mirado en la ortofoto del PNOA (vuelo 2024-07). Se libera el que allí no
 // tiene coche, o donde los árboles o la sombra no dejan verlo. Donde se ve un
 // coche aparcado de verdad, se conserva.
@@ -54,6 +54,18 @@ export const portones={
  ],
  c8:[
   frente(-325.77,-1506.12,-0.15,6.95,3.4), // vo-1545-1-8
+ ],
+ d2:[
+  frente(-553.15,980.89,-0.32,8.5,2.4), // CP 5035, bajo los árboles
+ ],
+ d5:[
+  // CP 5000: el coche del norte se ve en la ortofoto. Solo se quita el del sur.
+  frente(-423.9,870.7,1.57,7,1.8),
+  frente(-222.8,862.72,0,9.5,4.41), // CP 5161, bajo un árbol
+ ],
+ d6:[
+  frente(-402.59,1101.11,-1.57,5.5,3.41), // CP 4910
+  frente(-417.21,1129.14,1.57,5.5,3.41), // CP 4915
  ]
 }
 

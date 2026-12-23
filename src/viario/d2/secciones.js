@@ -81,8 +81,7 @@ export const aparcamiento=[
  cordon(urbana,-1,-506,-526),cordon(urbana,-1,-541,-592),
  cordon(vents,1,929.5,946,1.95,'unpainted'),
  cordon(albacete,-1,905,984,1.95,'unpainted'),
- // Más al sur los jardines quedan a 4,1 m del eje y no cabrían coche y acera.
- cordon(1551509162,-1,1046,1051.6,1.95,'unpainted'),
+ // Al sur de Frares el muro queda a 2,3 m del eje: no se aparca (PNOA 2024-07).
  cordon(vuelta,1,-431,-441),cordon(vuelta,1,-453,-469),
  cordon(ida,1,-430,-440.5),cordon(ida,1,-452.5,-464),
  ...[-1,1].flatMap(k=>[cordon(32791124,k,902,919),cordon(1017310422,k,927,943),
@@ -123,6 +122,8 @@ export const aceras=[
  [vents,1,fondo([900,3.3],[917,3.2],[928,3.3],[929.5,3.62],[946,3.62],[950,3.35],[972,3.35])],
  [albacete,-1,fondo([900,5.05],[935,4.95],[984,4.2],[1022,4.3])],
  [albacete,1,solo(935,1022,fondo([935,2.25],[956,2.55],[1022,2.6]))],
+ // El muro de la CP 4913 va recto a 3,1 m del eje (en la ortofoto, a 2,3).
+ [1551509162,-1,fondo([1028,3.1],[1076,3.1],[1080,2.587])],
  [vives,1,fondo([1031,2.95],[1045,2.95],[1047,4.1],[1072,4.1],[1074,2.95],[1080,2.95])],
  [mar,-1,fondo([-402.7,5],[-306,5],[-301,4.3],[-228,4.3],[-224,4.08],[-151,4.08],[-148.8,3.3],[-133,3.3])],
  [mar,1,fondo([-402.7,4.95],[-352,4.95],[-350,3.88],[-312,3.88],[-309,4.95],[-151,4.95],[-148.8,3.3],[-133,3.3])]

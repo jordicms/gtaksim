@@ -332,7 +332,8 @@ export function townPlan(map,obstacles,parked,height){
        continue
      }
      for(let t=k>0?7:13;t<l-2;t+=28){
-       add('lamp',t,kind==='bayer'?.36:.71,.34)
+       // En Santa Àgueda las farolas van contra el trasdós y dejan pasar.
+       add('lamp',t,kind==='bayer'?.36:r.id===46581987&&k>0?.98:.71,.34)
        if(kind!=='agueda'||k===1)add('tree',t+5.1,.94,kind==='bayer'?1.09:1.55)
        if(kind==='tomas')add('bench',t+8.8,.99,1.05)
      }

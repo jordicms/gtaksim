@@ -30,7 +30,9 @@ export const perfiles=new Map([
  // oeste. Se conserva el carril cartográfico y la fila de 1,99 m que ya
  // usaba el casco (src/town.js), con sus coches. El eje queda 0,6 m al
  // este del centro real: al oeste no cabe acera.
- [46581987,[4.4,0,3,'b1']],
+ // Al este las tapias quedan a más de 5 m: la acera llega a 3,3 m, detrás de
+ // las farolas (estimado, a la sombra en la ortofoto).
+ [46581987,[4.4,0,3.3,'b1']],
  // Santa Àgueda al norte del casco: dos carriles y acera a cada lado
  [67497958,[6.6,5.2,0,'b1']],
  [586081329,[6.6,5.2,5,'b1']],

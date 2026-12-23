@@ -2,6 +2,8 @@
 
 [Índice](README.md)
 
+**Actualizado:** las aceras y los portones de esta nota se han revisado con la ortofoto. Lo que ha cambiado y lo que queda está en [viario-portones](../../viario-portones/README.md#d-e4-y-e5).
+
 No se ha cambiado ninguna calzada, bordillo, paso ni aparcamiento.
 
 ## Los dos avisos del viario de E

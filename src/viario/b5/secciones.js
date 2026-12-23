@@ -40,7 +40,11 @@ export const aparcamiento=[
 // los últimos metros de A: bordillo a 3,1 m del eje y tapias a 4,6 m.
 export const ensanches=[[169409381,-1,-360,-180,1.5,4.6]]
 
-export const aceras=[]
+// Europa: junto a la Corte, la tapia norte sigue al bordillo y no hay acera. Las
+// Vegas: el arranque del chaflán deja 0,6 m.
+export const aceras=[
+ [23995891,1,(r,s)=>s>4&&s<21?0:3.4],
+ [24034795,1,(r,s)=>s>11&&s<13.2?3:3.4]]
 
 // Los dos pasos mapeados de la Corte, a cada lado de la boca de Las Vegas.
 export const pasos=[[169409381,-225.4],[169409381,-238.4]]
