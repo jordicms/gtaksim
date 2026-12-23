@@ -1,0 +1,32 @@
+import {fila} from '../../parcelasC/casco/cierres.js'
+import {vallas} from './vallas.js'
+import {lindes,cortesLindes,calles} from './lindes.js'
+
+// F norte · Heliòpolis norte. vallas.js dice cómo es cada cierre y lindes.js,
+// por dónde pasa y dónde abre. A la avenida de Ferrandis Salvador ya le pone
+// su valla terrers.js: esos frentes no se repiten.
+const delPaseo=(cp,j)=>calles.get(cp)?.[j]==='(avenida)'
+// Frentes por los que se entra a un local o que ya cierra otra pieza.
+// La línea catastral de la 4305 cruza la calzada de la avenida y la 4188,
+// la boca del callejón de Mas dels Andreus.
+const abiertos=new Set(['4305/0','4188/0'])
+// Pasos y calles interiores que cruzan el linde: [finca, x, z, medio ancho].
+const pasos=[
+ // Tele y Salva: se entra desde Ribalta.
+ [4246,-16.6,2687.2,2.3],
+ // Boca del callejón del Sigalero.
+ [4176,-294.9,2573.7,2.6],
+]
+// Un frente con un paso se parte en los trozos que quedan a cada lado.
+function trozos(cp,[a,b],gates){
+ const l=Math.hypot(b[0]-a[0],b[1]-a[1]),en=u=>a.map((v,i)=>+(v+(b[i]-v)*u/l).toFixed(2))
+ let q=[[0,l]]
+ for(const [c,x,z,r]of pasos){
+   if(c!==cp)continue
+   const u=((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l,d=Math.abs((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/l
+   if(d<r){const m=Math.sqrt(r*r-d*d);q=q.flatMap(([s,t])=>[[s,Math.min(t,u-m)],[Math.max(s,u+m),t]]).filter(([s,t])=>t-s>.6)}
+ }
+ return q.map(([s,t])=>[s||t<l?[en(s),en(t)]:[a,b],gates.filter(g=>g[1]>s&&g[1]<t).map(g=>[g[0],+(g[1]-s).toFixed(2),g[2]])])
+}
+export const limitesFNorte=[...lindes].flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>delPaseo(cp,j)||abiertos.has(cp+'/'+j)?[]:trozos(cp,line,gates.filter(g=>g[0]===j)).map(([l,g],n)=>{const r=fila(cp,vallas.get(cp),l,j,g,n?undefined:yards[j],'f-norte');return n?{...r,id:r.id+'b'}:r})))
+export const cortesFNorte=cortesLindes

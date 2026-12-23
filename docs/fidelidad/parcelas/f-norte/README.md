@@ -1,0 +1,24 @@
+# Heliòpolis norte
+
+[Comparador](comparar.html) · [Calles](../../viario/f1/README.md) · [Avance](avance.json)
+
+25 casillas de 180 m: X de −7 a −1, Z de 11 a 14. Se hacen en cuatro grupos, del mar hacia dentro.
+
+| Grupo | Casillas | Estado |
+|---|---|---|
+| 1. El frente de mar y Mas dels Andreus | −1,11 · −1,12 · −1,13 · −1,14 · −2,13 · −2,14 | [Hecho](g1.md) |
+| 2. Columbretes, la Sénia y Florida | −2,11 · −2,12 · −3, Z de 11 a 14 | Pendiente |
+| 3. L'Albors, Borriol y Culla | −4, Z de 11 a 14 · −5,13 · −5,14 | Pendiente |
+| 4. La Gran Avinguda, Pou dels Andreus y Ferrocarril | −5,11 · −5,12 · −6, Z de 12 a 14 · −7,12 · −7,13 | Pendiente |
+
+## Cómo se ha hecho
+
+- **Fachadas.** `src/parcelasF/norte/` usa el lenguaje del casco. `g1.js` a `g4.js` describen cada finca con las recetas de `taller.js`: `bloque`, `villa` e `hilera`. `plano.js` sale de `node scripts/parcelas-c/plano.mjs scripts/parcelas-f-norte/zona.mjs`.
+- **Cierres.** `vallas.js` dice cómo es el de cada finca. `node scripts/parcelas-f-norte/lindes.mjs` mide por dónde pasa y coloca las puertas.
+- **Imágenes.** Antes es `e7c2c81e`. [camaras.json](camaras.json) guarda cada cámara, con la altura contada desde el suelo. `node scripts/parcelas-f-norte/camaras.mjs <salida>` las repite.
+- **Fuentes.** Catastro (planos, alturas y foto de fachada), ortofoto PNOA y OpenStreetMap. Las fotos solo se han mirado: no hay ninguna en el repositorio.
+
+## Hecho a mano antes, y conservado
+
+- Les Salines, el camping de Ribalta, el Eurosol, el hotel y los soportales siguen con su propio modelo.
+- La valla de la avenida de Ferrandis Salvador es la de `terrers.js`: no se repite.
