@@ -1,111 +1,217 @@
 import {axes,opening,rows} from '../../parcelasA/relieve.js'
 import {random} from '../../geo.js'
-import {Taller,luzAmbiente,mezcla,aro} from './piezas.js'
-import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,tipos} from './carpinteria.js'
+import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
+import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
 // Levanta en volumen el mismo registro medido que hoy se pinta como láminas:
 // huecos, zócalo, impostas, balcones, miradores, bajantes y alero. Lo que no
 // está en el registro (molduras finas, cables, aparatos) es estimado.
 const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=>n>=a&&n<=b
-// Elementos del registro que este constructor todavía no sabe hacer.
-const ajenos=['screen','storefront','colonnade','loggias','terraces','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas']
-export const apta=(spec,a)=>a.length>2.2&&!ajenos.some(k=>spec[k])
+// Elementos del registro que este constructor no sabe hacer.
+const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
+export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
+// Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
+const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:4,piedra:4,mamposteria:4,alicatado:5,flor:5}
+const hondo=h=>h.n?.17:.19
 
-function medidas(block,i,spec){
- const a=axes(block,i),{length,level,levels,height,at}=a,shop=block.fronts?.[i]
- const bajo=spec.ground||!shop?Math.max(-.75,(block.foot??block.base-3)-a.bottom):level
- const huecos=[],vuelos=[]
+// Encuentro con la fachada de al lado: cuánto se alarga cada vuelo para
+// cerrar la esquina a inglete. Solo en esquinas hacia fuera.
+function ingletes(block,i,vecinas){
+ const {p,fronts}=block,n=p.length,q=Number(i),A=p[q],B=p[(q+1)%n],side=fronts?.[q]?.side??-1
+ const u=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/L,(b[1]-a[1])/L]}
+ const e=u(A,B),normal=[-e[1]*side,e[0]*side],punta=(o,otro,j)=>{
+   const w=u(o,otro),s=w[0]*normal[0]+w[1]*normal[1],c=w[0]*e[0]+w[1]*e[1]
+   if(s>-.12||!vecinas.has((j+n)%n))return 0
+   const giro=Math.atan2(-s,o===A?-c:c)
+   return Math.min(1.25,Math.tan(giro/2))
+ }
+ const enA=punta(A,p[(q+n-1)%n],q-1),enB=punta(B,p[(q+2)%n],q+1)
+ return side<0?[enB,enA]:[enA,enB]
+}
+function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
+ const a=axes(block,i),{length,level,levels,height,at}=a,shop=block.fronts?.[i],mitad=length/2
+ const tienda=!spec.ground&&!!shop
+ const bajo=tienda?level:block.overhang?0:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ const huecos=[],vuelos=[],logias=[]
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):spec.ground||[]){
    const o=opening(slot,a,n,spec)
-   huecos.push({...o,n,l:o.x-o.w/2,r:o.x+o.w/2,b:o.y,t:o.y+o.h,puerta:o.sill<.32})
+   if(o.w<.12||o.h<.12||o.name==='luneta')continue
+   huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32})
  }
+ for(const g of spec.loggias||[])for(let n=g.from??1;n<=(g.to??levels-1);n++){
+   if(tienda&&!n)continue
+   const y=n*level,x=at(g.t),fin=n===levels-1?height:y+level,l=Math.max(-mitad+.03,x-g.w/2),r=Math.min(mitad-.03,x+g.w/2)
+   logias.push({...g,n,y,x:(l+r)/2,w:r-l,l,r,b:g.walkIn&&!n?bajo:y+(g.wall??.13),t:fin-(g.soffit??.195),trim:spec.trim??blanco})
+ }
+ // Dos terrazas que se juntan en la esquina: el hueco del fondo se aparta de
+ // la otra para que las persianas no se crucen.
+ const esq=ingletes(block,i,vecinas),N=block.p.length,lados=(block.fronts?.[i]?.side??-1)<0?[1,-1]:[-1,1]
+ for(const g of logias)[0,1].forEach(j=>{
+   const otra=block.elevations?.[(Number(i)+lados[j]+N)%N]?.loggias,cerca=j?mitad-g.r:g.l+mitad
+   if(esq[j]>.2&&otra&&cerca<g.d)g['corta'+j]=Math.min(g.w*.42,Math.max(...otra.map(q=>q.d))-cerca+.12)
+ })
  const balcones=[],curvos=[],miradores=[],h=(spec.guard??.96)+.04,losa=spec.slab??spec.trim??blanco
- for(let n=0;n<levels;n++){
+ for(let n=tienda?1:0;n<levels;n++){
    const y=n*level
-   for(const [t,w,d,kind='barras',c=acero,lo,hi,plantas] of spec.rails||[])if(entre(n,lo,hi))balcones.push({x:at(t),w,d:d+.036,y,kind,c,n,h,losa,plantas})
-   for(const [t,w,d,curve,kind,lo,hi,c=acero] of spec.bows||[])if(entre(n,lo,hi))curvos.push({x:at(t),w,d,curve,kind,c,y,n,losa})
+   for(const [t,w,d,kind='barras',c=acero,lo,hi,plantas] of spec.rails||[])if(entre(n,lo,hi))balcones.push({x:at(t),w:Math.min(w,2*mitad+.3),d:d+.036,y,kind,c,n,h,losa,plantas})
+   for(const [t,w,d,curve,kind,lo,hi,c=acero] of spec.bows||[])if(entre(n,lo,hi))curvos.push({x:at(t),w,d,curve,kind,c,y,n,losa,level})
    for(const [t,w,d,c=spec.trim??blanco,lo,hi,kind,span,border] of spec.boxes||[])if(entre(n,lo,hi))miradores.push({x:at(t),w,d,c,y,n,level,kind,span,border,trim:spec.trim??blanco})
+   // Losa corrida que dobla la esquina: un tramo en cada fachada.
+   for(const [lado,g] of [['a',spec.cornerSlab],['b',spec.losaVecina]])if(g&&n>=(g.first??1)){
+     const w=g.size[lado==='a'?1:0],d=g.depth[lado==='a'?1:0],o=g.depth[lado==='a'?0:1],abre=lado==='a'?'d':'i',s=abre==='d'?1:-1
+     balcones.push({x:s*(mitad-w/2+o/2),w:w+o,d,y,kind:g.guard??'barras',c:g.rail??acero,n,h:.95,losa:g.colour??losa,abre})
+   }
  }
- for(const b of [...balcones,...curvos])vuelos.push([b.x-b.w/2,b.x+b.w/2,b.y-.13,b.y+(b.kind==='peto'||b.kind==='ladrillo'?.7:.04),b.d])
+ for(const b of [...balcones,...curvos])vuelos.push([b.x-b.w/2,b.x+b.w/2,b.y-.13,b.y+(b.kind==='peto'||b.kind==='ladrillo'?.7:b.kind==='oriel'?level-.1:.04),b.d])
  for(const b of miradores)vuelos.push([b.x-b.w/2,b.x+b.w/2,b.y-.09,b.y+level-.09,b.d])
- const mitad=length/2
+ for(const [t,w,y,h,d] of spec.ledges||[])if(d>.2)vuelos.push([at(t)-w/2,at(t)+w/2,y,y+h,d])
+ for(const [t,w,d,,lo,hi] of spec.shades||[])for(let n=0;n<levels;n++)if(entre(n,lo,hi)&&!(tienda&&!n))vuelos.push([at(t)-w/2,at(t)+w/2,n*level+level-.26-d*.38,n*level+level-.26,d])
+ // Cuánto hay que apartar de lo antiguo por delante, por arriba y por detrás.
+ const fondo=Math.max(.5,...vuelos.map(v=>v[4]),(spec.fins?.[5]??0),...(spec.panels||[]).map(q=>q[4]+.24),...(spec.ledges||[]).map(q=>q[4]),...(spec.crosses||[]).map(q=>q[5]??.106),...(spec.brackets||[]).map(q=>q[2]))+.14
+ let arriba=.045,atras=.03
+ const sube=(h,d)=>{arriba=Math.max(arriba,h);atras=Math.max(atras,d)}
+ if(spec.cap)sube((spec.cap[2]??.78)+.62,.45)
+ if(spec.wave)sube(1.2,.3)
+ if(spec.arcadeCap)sube(spec.arcadeCap[1]+.3,.4)
+ if(spec.terrace)sube(1.15,.1)
+ if(spec.roofFrame)sube(spec.roofFrame[2]+.2,spec.roofFrame[3]+.2)
+ if(spec.gable)sube(spec.gable[0]+.4,spec.gable[1]+.2)
+ if(spec.teja&&!spec.plain)sube(.3,.45)
+ for(const q of spec.crosses||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.2)
+ for(const q of spec.ledges||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.4)
  vuelos.push([-mitad-.3,mitad+.3,height-.17,height+.2,(spec.plain?.1:(spec.eave??.23)+.08)])
- return {a,mitad,bajo,huecos,balcones,curvos,miradores,vuelos,tienda:!spec.ground&&!!shop}
+ return {a,mitad,bajo,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
+export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
+const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
+// Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
 export function alzado(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
- const {a,mitad,bajo,huecos,balcones,curvos,miradores,vuelos}=m,{length,level,levels,height,at}=a
- const semilla=Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13)),r=random(semilla)
- const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4',ladrillo=spec.finish==='ladrillo'
- const luz=m.luz??=luzAmbiente(huecos,vuelos),k=new Taller(a.point,luz,fino)
- const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c,ladrillo:name==='ladrillo'}))
-
- // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
- const corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
- const us=corta([-mitad,mitad,...[...huecos,...bandas].flatMap(h=>[h.l,h.r])],-mitad,mitad)
- const ys=corta([bajo,zocalo,height,...[...huecos,...bandas].flatMap(h=>[h.b,h.t])],bajo,height)
- for(let j=1;j<ys.length;j++)for(let q=1;q<us.length;q++){
-   const x=(us[q]+us[q-1])/2,y=(ys[j]+ys[j-1])/2
-   if(huecos.some(h=>x>h.l&&x<h.r&&y>h.b&&y<h.t))continue
-   const p=[[us[q-1],ys[j-1],0],[us[q],ys[j-1],0],[us[q],ys[j],0],[us[q-1],ys[j],0]]
-   const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)
-   k.cara((s?s.ladrillo:ladrillo)?LADRILLO:REVOCO,p,{c:s?s.c:y<zocalo&&spec.dado?.[2]?'#8f897d':tono,de:[(vida.capa??0)/255,0],uv:p.map(([u,y])=>[(u+mitad)/length,(y-bajo)/(height-bajo)]),a:1})
+ const pasos=porPasos(block,i,spec,vida,fino,m)
+ let q=pasos.next()
+ while(!q.done)q=pasos.next()
+ return q.value
+}
+export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
+ const {a,mitad,bajo,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
+ const semilla=semillaDe(block,i),r=random(semilla),capa=vida.capa??-1
+ const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
+ const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
+ const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
+ const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c,...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
+ // Fajas corridas a la altura de cada forjado.
+ if(spec.courses){
+   const [c,v,w=.671,second=.248,lo=1,hi=levels]=spec.courses
+   for(let j=lo;j<=hi;j++)for(const [y,h] of [[j*level-w,w],...j<hi&&second?[[j*level+v,second]]:[]])bandas.push({l:-mitad,r:mitad,b:y,t:Math.min(height,y+h),c,m:REVOCO,de:[0,0]})
  }
+ // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
+ const agujeros=[...huecos,...logias],corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
+ const ys=corta([bajo,zocalo,height,...[...agujeros,...bandas].flatMap(h=>[h.b,h.t])],bajo,height)
+ for(let j=1;j<ys.length;j++){
+   const y=(ys[j]+ys[j-1])/2,tocan=[...agujeros,...bandas].filter(h=>y>h.b&&y<h.t)
+   const us=corta([-mitad,mitad,...tocan.flatMap(h=>[h.l,h.r])],-mitad,mitad)
+   for(let q=1;q<us.length;q++){
+     const x=(us[q]+us[q-1])/2
+     if(agujeros.some(h=>x>h.l&&x<h.r&&y>h.b&&y<h.t))continue
+     const p=[[us[q-1],ys[j-1],0],[us[q],ys[j-1],0],[us[q],ys[j],0],[us[q-1],ys[j],0]]
+     const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared
+     k.cara(s.m,p,{c:s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono),de:s.de,uv:capa<0?liso.uv:p.map(([u,y])=>[2*capa+.01+.98*(u+mitad)/length,(y-bajo)/(height-bajo)]),a:1})
+   }
+ }
+ for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:capa<0?liso.uv:(u,y)=>[2*capa+.01+.98*(u+mitad)/length,(y-bajo)/(height-bajo)]},cal)
  for(const h of huecos){
-   const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:tono:cal,de:[(vida.capa??0)/255,0],...liso}
+   const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
    const w=ps=>k.cara(REVOCO,ps,o)
    w([[h.l,h.b,0],[h.l,h.b,d],[h.l,h.t,d],[h.l,h.t,0]]);w([[h.r,h.b,d],[h.r,h.b,0],[h.r,h.t,0],[h.r,h.t,d]])
-   w([[h.l,h.t,d],[h.r,h.t,d],[h.r,h.t,0],[h.l,h.t,0]]);w([[h.l,h.b,0],[h.r,h.b,0],[h.r,h.b,d],[h.l,h.b,d]])
+   w([[h.l,h.t,d],[h.r,h.t,d],[h.r,h.t,0],[h.l,h.t,0]])
+   if(fino)w([[h.l,h.b,0],[h.r,h.b,0],[h.r,h.b,d],[h.l,h.b,d]])
  }
- if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo})
+ yield
+ if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq})
+ // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
+ else if(bajo<.3&&!m.volado&&spec.ground&&!spec.liso&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
- for(const [t,w,y,h,c] of spec.patches||[]){
+ for(const [t,w,y,h,c,name] of spec.patches||[]){
+   if(m.tienda&&y+h<level)continue
+   // Un vuelo repite a veces la faja de los bajos de su casa, una planta más arriba.
+   if(m.volado&&w>2*mitad+.4)continue
    let trozos=[[Math.max(-mitad,at(t)-w/2),Math.min(mitad,at(t)+w/2)]]
-   for(const q of huecos)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
-   for(const [l,d] of trozos)k.caja(PIEDRA,{u:(l+d)/2,y,w:d-l,h,v1:.04,b:.01,o:{c}})
+   for(const q of agujeros)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
+   const {m:mat,...de}=name in aparejos?aplica(name):{m:PIEDRA}
+   for(const [l,d] of trozos){
+     k.caja(mat,{u:(l+d)/2,y,w:d-l,h,v1:.04,b:mat===PIEDRA?.01:0,o:{c:name==='calado'?mezcla(c,.72):c,...de}})
+     if(name==='calado')pano(k,[l,y+.02,.07],[d,y+.02,.07],h-.04,'calado',c)
+   }
  }
-
  // Impostas en cada forjado y cornisa de coronación, con perfil de verdad.
  if(spec.belt)for(let n=1;n<levels;n++){
    const y=n*level-.06
    if(y<bajo-.1||Math.abs(y-zocalo)<.25&&zocalo>y)continue
-   k.moldura(PIEDRA,-mitad,mitad,[[0,y],[.026,y+.006],[.03,y+.05],[.052,y+.075],[.055,y+.125],[.012,y+.16],[0,y+.165]],{c:mezcla(spec.belt,1.06)})
+   k.moldura(PIEDRA,-mitad,mitad,[[0,y],[.026,y+.006],[.03,y+.05],[.052,y+.075],[.055,y+.125],[.012,y+.16],[0,y+.165]],{c:mezcla(spec.belt,1.06)},esq)
  }
  if(!spec.plain){
    const e=spec.eave??.23
-   k.moldura(PIEDRA,-mitad,mitad,[[0,height-.36],[.028,height-.35],[.03,height-.27],[.075,height-.235],[.085,height-.175],[e*.65,height-.12],[e*.72,height-.05],[e*.72,height-.02]],{c:cal})
-   if(spec.teja)alero(k,mitad,height,e+.08,r)
-   else k.caja(PIEDRA,{u:0,y:height-.07,w:length,h:.085,v1:e+.02,b:.012,o:{c:cal},fondo:true})
-   for(let j=0;j<(spec.dentils??0);j++)k.caja(PIEDRA,{u:at((j+.5)/spec.dentils),y:height-.4,w:.145,h:.215,v1:.2,b:.012,o:{c:cal}})
- }
+   if(e>.12)k.moldura(PIEDRA,-mitad,mitad,[[0,height-.36],[.028,height-.35],[.03,height-.27],[.075,height-.235],[.085,height-.175],[e*.65,height-.12],[e*.72,height-.05],[e*.72,height-.02]],{c:cal},esq)
+   if(spec.teja)alero(k,mitad,height,e+.08,r,esq)
+   else k.moldura(PIEDRA,-mitad,mitad,[[0,height-.07],[e+.008,height-.07],[e+.02,height-.055],[e+.02,height+.005],[e+.008,height+.017],[-.12,height+.02]],{c:cal},esq)
+   for(let j=0;j<(spec.dentils??0);j++)k.caja(PIEDRA,{u:at((j+.5)/spec.dentils),y:height-.4,w:.145,h:.215,v1:.2,b:.012,o:{c:cal},sin:'t'})
+ }else k.moldura(PIEDRA,-mitad,mitad,[[0,height-.05],[.03,height-.05],[.035,height+.012],[-.1,height+.02]],{c:mezcla(spec.trim??tono,.94)},esq)
  for(const t of spec.piers||[]){
-   k.caja(REVOCO,{u:at(t),y:bajo,w:.186,h:height-bajo-.1,v1:.1,b:.01,o:{c:cal,...liso}})
+   k.caja(REVOCO,{u:at(t),y:bajo,w:.186,h:height-bajo-.1,v1:.1,b:.01,o:{c:cal,...liso},sin:'at'})
    for(let n=1;n<=levels;n++)if(n*level-.35>bajo)k.caja(PIEDRA,{u:at(t),y:n*level-.35,w:.31,h:.16,v1:.2,b:.014,o:{c:cal}})
  }
-
- const encendidas=vida.encendidas??huecos.map(()=>r()<.38)
- huecos.forEach((h,j)=>hueco(k,h,{cal,r,balcon:balcones.find(b=>b.n===h.n&&Math.abs(b.x-h.x)<b.w/2),vida,spec,encendida:Array.isArray(vida.encendidas)?vida.encendidas.includes(h.n):encendidas[j]}))
- for(const b of balcones)balcon(k,{...b,kind:b.kind},r)
+ yield
+ const encendidas=huecos.map(()=>r()<.38)
+ for(const [j,h] of huecos.entries()){
+   if(spec.brow&&h.n)ceja(k,h,spec.brow)
+   if(spec.eyes&&h.n&&h.sill<.5)medallon(k,h.x,h.n*level+level-.36,cal)
+   hueco(k,h,{cal,r,balcon:balcones.find(b=>b.n===h.n&&Math.abs(b.x-h.x)<b.w/2),vida,spec,encendida:Array.isArray(vida.encendidas)?vida.encendidas.includes(h.n):encendidas[j]})
+   if(j%3===2)yield
+ }
+ for(const g of logias){logia(k,g,r,r()<.38);yield}
+ for(const b of balcones)balcon(k,b,r)
+ yield
  for(const b of curvos)curvo(k,b)
- for(const b of miradores)mirador(k,b,r,r()<.45)
+ for(const b of miradores){mirador(k,b,r,r()<.45);yield}
+ if(spec.wave)onda(k,{mitad,height,tono,trim:cal})
+ if(spec.arcadeCap)arcada(k,{spec:spec.arcadeCap,mitad,height})
+ if(spec.cap)remate(k,{cap:spec.cap,mitad,height,trim:cal,esq})
+ if(spec.gable)hastial(k,{spec:spec.gable,mitad,height})
+ sueltas(k,spec,m,r)
+ yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
- detalles(k,m,vida,r)
- const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:Math.max(.5,...vuelos.map(v=>v[4]))+.14}
- return {geometrias:k.geometrias(),triangulos:k.triangulos,marco,huecos,balcones,curvos,miradores,
-   get huella(){return huella(m,random(semilla+7),height)}}
+ detalles(k,m,vida,r,spec)
+ const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso}
+ return {geometrias:k.geometrias(),triangulos:k.triangulos,marco,huecos,logias,balcones,curvos,miradores,
+   get huella(){return huella(m,random(semilla+7),height,spec)}}
 }
 export {medidas}
-const hondo=h=>h.n?.17:.19
+function medallon(k,u,y,c){
+ const p=(j,ra,v)=>[u+Math.cos(j*Math.PI/6)*ra,y+Math.sin(j*Math.PI/6)*ra,v]
+ for(let j=0;j<12;j++){
+   k.cara(PIEDRA,[p(j,.15,.03),p(j,.23,.03),p(j+1,.23,.03),p(j+1,.15,.03)],{c})
+   k.cara(PIEDRA,[p(j,0,.045),p(j,.12,.03),p(j+1,.12,.03),p(j+1,0,.045)],{c})
+ }
+}
+function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
+ let q=[[-mitad,mitad]]
+ for(const g of [...huecos.filter(g=>g.b<h),...logias.filter(g=>g.b<h)])q=q.flatMap(([l,d])=>d<=g.l-.14||l>=g.r+.14?[[l,d]]:[[l,g.l-.14],[g.r+.14,d]]).filter(([l,d])=>d-l>.05)
+ for(const [l,d] of q)k.caja(PIEDRA,{u:(l+d)/2,y:bajo,w:d-l,h:h-bajo,v1:.018,b:.007,o:{c},sin:'a'})
+}
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
-function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo}){
+function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
  const [c,,name]=spec.dado,recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y]]
  }).filter(([l,t,b,y])=>t-l>min&&y-b>.05);return q}
- if(!name||!k.fino)for(const [l,t,b,y] of libres([[-mitad,mitad,bajo,zocalo]],.03))k.caja(PIEDRA,{u:(l+t)/2,y:b,w:t-l,h:y-b,v1:.034,b:.008,o:{c}})
+ if(!name||!k.fino||!['sillar','piedra'].includes(name)){
+   const {m,...de}=name in aparejos?aplica(name):{m:PIEDRA}
+   for(const [l,t,b,y] of libres([[-mitad,mitad,bajo,zocalo]],.03))k.caja(m,{u:(l+t)/2,y:b,w:t-l,h:y-b,v1:.034,b:.008,o:{c,...de}})
+ }
  else{
    const filas=Math.max(2,Math.round((zocalo+.1)/.37)),alto=(zocalo+.1)/filas
    for(let f=-1;f<filas;f++){
@@ -120,7 +226,23 @@ function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo}){
    }
  }
  for(const [l,t] of libres([[-mitad,mitad,zocalo-.02,zocalo+.08]],.03))
-   k.moldura(PIEDRA,l,t,[[0,zocalo-.01],[.046,zocalo-.01],[.052,zocalo+.035],[.022,zocalo+.07],[0,zocalo+.075]],{c:cal})
+   k.moldura(PIEDRA,l,t,[[0,zocalo-.01],[.046,zocalo-.01],[.052,zocalo+.035],[.022,zocalo+.07],[0,zocalo+.075]],{c:cal},[l<=-mitad+.01?esq[0]:0,t>=mitad-.01?esq[1]:0])
+}
+
+// Dintel en arco rebajado: el muro baja por los lados del hueco y una moldura
+// sigue la curva.
+const curva=h=>q=>h.t-h.h*.543*(q-.5)**2
+function enjutas(k,h,{m,de,c,uv},cal){
+ const n=k.fino?12:6,y=curva(h),d=-hondo(h)-.05,o={c,de,a:1},v=.05,g=.15
+ for(let j=0;j<n;j++){
+   const [p,q]=[j/n,(j+1)/n],[l,r]=[h.l+h.w*p,h.l+h.w*q],[a,b]=[y(p),y(q)]
+   const muro=[[l,a,0],[r,b,0],[r,h.t,0],[l,h.t,0]]
+   k.cara(m,muro,{...o,uv:typeof uv==='function'?muro.map(([u,y])=>uv(u,y)):uv})
+   k.cara(REVOCO,[[l,a,d],[r,b,d],[r,b,0],[l,a,0]],{c,de:[0,0],...liso})
+   k.cara(PIEDRA,[[l,a,v],[r,b,v],[r,b+g,v],[l,a+g,v]],{c:cal})
+   k.cara(PIEDRA,[[l,a+g,v],[r,b+g,v],[r,b+g,0],[l,a+g,0]],{c:cal})
+   k.cara(PIEDRA,[[l,a,0],[r,b,0],[r,b,v],[l,a,v]],{c:cal})
+ }
 }
 
 function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
@@ -128,29 +250,32 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida}){
  const borde=n?spec.frame??(vida.recerco&&cal):cal
  if(borde){
    const g=n?.098:.13,sale=n?.034:.05,o={c:borde}
-   for(const s of [-1,1])k.caja(PIEDRA,{u:x+s*(w/2+g/2),y:b,w:g,h:alto,v1:sale,b:.012,o})
-   k.caja(PIEDRA,{u:x,y:t,w:w+2*g+(n?0:.03),h:g,v1:sale+(n?0:.012),b:.012,o})
+   for(const s of [-1,1])k.caja(PIEDRA,{u:x+s*(w/2+g/2),y:b,w:g,h:name==='arco'?curva(h)(0)-b+.13:alto,v1:sale,b:.012,o,sin:name==='arco'?'a':'at'})
+   if(name!=='arco')k.caja(PIEDRA,{u:x,y:t,w:w+2*g+(n?0:.03),h:g,v1:sale+(n?0:.012),b:.012,o})
  }
  if(!n&&puerta)k.caja(PIEDRA,{u:x,y:b-.13,w:w+.2,h:.13,v0:v,v1:.1,b:.014,o:{c:'#b9b2a4'}})
  else if(!puerta||!balcon)k.caja(PIEDRA,{u:x,y:b-.055,w:w+.17,h:.055,v0:v,v1:.1,b:.01,o:{c:borde||cal}})
  // La habitación: paredes en penumbra detrás del cristal.
- const ciego=name==='persiana'||name==='mallorquina'||tipos[name]?.baja>=.99
+ const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||tipos[name]?.baja>=.99
  if(!ciego&&k.fino){
-   const f=v-(n?1.3:1.1),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
+   const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
    q([[l-.2,b,f],[d+.2,b,f],[d+.2,t+.1,f],[l-.2,t+.1,f]])
    q([[l-.02,b,f],[l-.02,b,v-.05],[l-.02,t,v-.05],[l-.02,t,f]]);q([[d+.02,b,v-.05],[d+.02,b,f],[d+.02,t,f],[d+.02,t,v-.05]])
    k.cara(VARIO,[[l,b+.01,v-.05],[d,b+.01,v-.05],[d,b+.01,f],[l,b+.01,f]],{...o,c:'#4a3b2e'})
- }else if(!ciego)k.cara(VARIO,[[l,b,v-.12],[d,b,v-.12],[d,t,v-.12],[l,t,v-.12]],{c:encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.3})
+ }else if(name==='barras')k.cara(VARIO,[[l,b,v-.12],[d,b,v-.12],[d,t,v-.12],[l,t,v-.12]],{c:encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.3})
  const q={x,w,b,h:alto,v,name,paint,puerta,r,encendida,...!n&&puerta?{cortina:false}:{}}
- if(name==='portal'||name==='arco')portal(k,q)
+ if(name==='portal'||name==='arco'&&puerta)portal(k,q)
+ else if(name==='arco'){ventana(k,{...q,name:'nogal'});if(metal)reja(k,h,metal[0]==='#'?metal:undefined)}
  else if(name==='persiana'){
-   enrollable(k,x,w-.05,t-.01,v+.05,alto-.03,paint,r,VARIO,.075)
+   enrollable(k,x,w-.05,t-.01,v+.05,alto-.03,paint==='#ffffff'?'#ddd8cb':paint,r,VARIO,n?.05:.075)
    for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'}})
- }else if(name==='mallorquina')mallorquina(k,{...q,v:v+.09})
+ }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
+ else if(name==='barras')reja(k,h)
+ else if(name==='mallorquina')mallorquina(k,{...q,v:v+.09})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)
-   if(metal)reja(k,h)
+   if(metal)reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja')
    if(tipos[name]?.estera)alicantina(k,h,balcon,r)
  }
 }
@@ -166,20 +291,21 @@ function bajante(k,u,height,bajo){
 
 // Lo que se acumula en cualquier fachada con años. Todo estimado, y solo donde
 // queda pared libre: nada tapa un hueco, un balcón ni un rótulo.
-function detalles(k,m,vida,r){
+function detalles(k,m,vida,r,spec){
  const {a:{at,level,levels},mitad,huecos,vuelos,bajo,tienda}=m
- const libre=(u,w,y,h)=>Math.abs(u)+w/2<mitad-.12&&!huecos.some(q=>u+w/2>q.l-.16&&u-w/2<q.r+.16&&y+h>q.b-.1&&y<q.t+.12)&&
+ const libre=(u,w,y,h)=>Math.abs(u)+w/2<mitad-.12&&![...huecos,...m.logias].some(q=>u+w/2>q.l-.16&&u-w/2<q.r+.16&&y+h>q.b-.1&&y<q.t+.12)&&
    !vuelos.some(([l,d,b,t])=>u+w/2>l-.1&&u-w/2<d+.1&&y+h>b-.1&&y<t+1.05)
- const y=Math.max(m.zocaloCable??0,level)+.16,sin=k.fino
+ const y=level+.16,sin=k.fino&&!spec.liso
  // Los cables corren sobre la imposta y se cortan en cada vuelo.
- if(vida.cables!==false&&sin){
+ if(vida.cables!==false&&sin&&mitad>1.2&&m.desde<1&&!m.volado){
    const cortes=vuelos.filter(([,,b,t])=>y>b-.05&&y<t+.05).map(([l,d])=>[l-.04,d+.04])
    let tramos=[[-mitad,mitad]]
-   for(const [l,d] of [...cortes,...huecos.filter(h=>y>h.b-.1&&y<h.t+.1).map(h=>[h.l-.1,h.r+.1])])tramos=tramos.flatMap(([a,b])=>d<=a||l>=b?[[a,b]]:[[a,l],[d,b]]).filter(([a,b])=>b-a>.5)
-   for(const [l,d] of tramos)for(const [dy,ra,c] of [[0,.012,cable],[.028,.008,'#4a4845']]){
-     const n=Math.max(3,Math.round((d-l)/.4)),p=[]
-     for(let j=0;j<=n;j++)p.push([l+(d-l)*j/n,y+dy-.016*Math.abs(Math.sin(j/n*Math.PI*n/4)),.03+ra])
-     k.tubo(VARIO,p,ra,{lados:4,c,de:'goma'})
+   for(const [l,d] of [...cortes,...[...huecos,...m.logias].filter(h=>y>h.b-.1&&y<h.t+.1).map(h=>[h.l-.1,h.r+.1])])tramos=tramos.flatMap(([a,b])=>d<=a||l>=b?[[a,b]]:[[a,l],[d,b]]).filter(([a,b])=>b-a>.5)
+   // Un trozo suelto de cable no viene de ningún sitio.
+   if(tramos.some(([a,b])=>b-a>1.6))for(const [l,d] of tramos)for(const [dy,ra,c] of [[0,.012,cable],[.028,.008,'#4a4845']]){
+     const n=Math.max(3,Math.round((d-l)/.8)),p=[]
+     for(let j=0;j<=n;j++)p.push([l+(d-l)*j/n,y+dy-.016*Math.abs(Math.sin(j*.9)),.03+ra])
+     k.tubo(VARIO,p,ra,{lados:3,c,de:'goma'})
    }
  }
  if(vida.contador){
@@ -194,11 +320,19 @@ function detalles(k,m,vida,r){
    if(sin)for(let j=0;j<3;j++)k.caja(VARIO,{u:u+.02,y:h.b+1.34+j*.05,w:.03,h:.018,v0:.05,v1:.056,o:{c:'#3b3a37',de:'plastico'}})
  }
  const sitios=vida.clima?[vida.clima]:[]
- if(!vida.clima&&vida.clima!==false&&r()<.55)for(let j=0;j<24&&!sitios.length;j++){
+ if(!vida.clima&&vida.clima!==false&&!spec.liso&&r()<.5)for(let j=0;j<24&&!sitios.length;j++){
    const n=1+Math.floor(r()*(levels-1)),t=.12+r()*.76
    if(levels>1&&libre(at(t),1.1,n*level+.35,1))sitios.push([t,n])
  }
  for(const [t,n] of sitios)clima(k,at(t),n*level+.72)
+ if(!spec.liso&&mitad>1.8&&r()<.34)antena(k,(r()-.5)*mitad,m.a.height+m.arriba,r)
+}
+// Antena de televisión en el borde del tejado.
+function antena(k,u,y,r){
+ const o={c:'#8f908d',de:'zinc',lados:3},v=-.9-r()*.8,h=1.5+r()*.9,g=(r()-.5)*1.6,co=Math.cos(g),si=Math.sin(g)
+ k.tubo(VARIO,[[u,y-.6,v],[u,y+h,v]],.02,o)
+ k.tubo(VARIO,[[u-co*.6,y+h-.12,v-si*.6],[u+co*.7,y+h-.12,v+si*.7]],.012,o)
+ for(let j=0;j<6;j++){const f=-.5+j*.22,e=.3-j*.025;k.tubo(VARIO,[[u+co*f-si*e,y+h-.1,v+si*f+co*e],[u+co*f+si*e,y+h-.1,v+si*f-co*e]],.007,o)}
 }
 function clima(k,u,y){
  const v=.4,o={c:'#dedbd1',de:'plastico'}
@@ -206,27 +340,42 @@ function clima(k,u,y){
  k.cara(VARIO,[[u-.29,y+.11,v+.002],[u+.05,y+.11,v+.002],[u+.05,y+.45,v+.002],[u-.29,y+.45,v+.002]],{c:'#3a3a38',de:'plastico'})
  for(const s of [-1,1])k.tubo(VARIO,[[u+s*.27,y-.02,.38],[u+s*.27,y-.33,.02]],.012,{c:'#8d8a83',de:'zinc'})
  if(!k.fino)return
- for(let j=0;j<7;j++)k.tubo(VARIO,aro(u-.12,y+.28,v+.006,.03+j*.03,.03+j*.03,14),.0035,{lados:3,c:'#8f8c85',de:'plastico',cerrado:true})
+ for(let j=1;j<5;j++)k.tubo(VARIO,aro(u-.12,y+.28,v+.006,j*.05,j*.05,10),.0035,{lados:3,c:'#8f8c85',de:'plastico',cerrado:true})
  for(const s of [-1,1])k.caja(VARIO,{u:u+s*.27,y:y-.035,w:.035,h:.035,v1:.42,o:{c:'#8d8a83',de:'zinc'}})
  k.tubo(VARIO,[[u+.4,y+.14,.24],[u+.47,y+.13,.2],[u+.47,y+.3,.05],[u+.47,y+.62,.04]],.018,{c:'#e4e0d3',de:'goma'})
 }
 
-// Un mapa pequeño del muro: luz ambiente (R), churretes y polvo (G) y
-// humedad del arranque (B). Sale de dónde están los vuelos, no del azar.
-export const HUELLA=[40,64]
-function huella({a:{level},mitad,bajo,huecos,vuelos,luz},r,height){
- const [W,H]=HUELLA,px=new Uint8Array(W*H*4),marcas=[]
- for(const [l,d,b,,v] of vuelos.slice(0,-1))for(const u of [l+.03,d-.03,l+.3,d-.35])marcas.push([u,b,.5+r()*.9,.03+r()*.04,v>.2?.75:.4])
- for(const h of huecos)if(h.n)for(const u of [h.l-.04,h.r+.04])marcas.push([u,h.b,.5+r()*.8,.035,.55])
- for(let j=0;j<16;j++)marcas.push([-mitad+r()*2*mitad,height-.34,.3+r()*1.3,.03+r()*.05,.2+r()*.35])
+// Un mapa pequeño del muro: luz ambiente (R), churretes y polvo (G), humedad
+// del arranque (B) y dónde está sano el enlucido (A). Los churretes salen de
+// dónde están los vuelos; los desconchones, de la humedad y de cada casa.
+export const HUELLA=[48,72]
+const BASTO=[16,26]
+function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,spec){
+ const [W,H]=HUELLA,[w,h]=BASTO,px=new Uint8Array(W*H*4),alto=height-bajo,L=2*mitad,suma=new Float32Array(W*H),roto=new Float32Array(W*H)
+ const grueso=new Float32Array(w*h)
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++)grueso[j*w+i]=luz(-mitad+i/(w-1)*L,bajo+j/(h-1)*alto,.002,0,0,1)
+ const sitio=(u,y,radioU,abajo,arriba,f)=>{
+   const i0=Math.max(0,Math.floor((u-radioU+mitad)/L*W)),i1=Math.min(W-1,Math.ceil((u+radioU+mitad)/L*W))
+   const j0=Math.max(0,Math.floor((y-abajo-bajo)/alto*H)),j1=Math.min(H-1,Math.ceil((y+arriba-bajo)/alto*H))
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(j*W+i,-mitad+(i+.5)/W*L,bajo+(j+.5)/H*alto)
+ }
+ const marca=(cu,cy,largo,ancho,f)=>sitio(cu,cy,Math.max(ancho*4,L/W),largo,0,(q,u,y)=>{
+   const d=cy-y
+   if(d>=0&&d<=largo)suma[q]=Math.max(suma[q],f*(1-d/largo)*Math.exp(-(((u-cu)/Math.max(ancho*(1+d*.5),L/W*.6))**2)))
+ })
+ const desconcha=(cu,cy,ra,f)=>sitio(cu,cy,ra*1.6,ra*1.3,ra*1.3,(q,u,y)=>{roto[q]=Math.max(roto[q],f*(1-Math.hypot((u-cu)/(ra*1.5),(y-cy)/ra)))})
+ for(const [l,d,b,,v] of vuelos.slice(0,-1))for(const u of [l+.03,d-.03,l+.3,d-.35])marca(u,b,.5+r()*.9,.03+r()*.04,v>.2?.75:.4)
+ for(const g of huecos)if(g.n)for(const u of [g.l-.04,g.r+.04])marca(u,g.b,.5+r()*.8,.035,.55)
+ for(let j=0;j<Math.min(40,6+L*2);j++)marca(-mitad+r()*L,height-.34,.3+r()*1.3,.03+r()*.05,.2+r()*.35)
+ // Muchas casas están recién pintadas; unas pocas, muy castigadas.
+ const estado=r(),pocos=estado<.5?0:estado<.86?1+Math.floor(r()*2):4+Math.floor(r()*4)
+ if(bajo<1&&!volado&&!spec.liso)for(let j=0;j<pocos;j++)desconcha(-mitad+r()*L,.15+r()*r()*1.3,.25+r()*.55,.7+r()*.3)
+ if(estado>.8)for(const [l,d,b] of vuelos.slice(0,-1))if(r()<.3)desconcha(r()<.5?l:d,b-.1,.2+r()*.3,.75)
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
-   const u=-mitad+(i+.5)/W*2*mitad,y=bajo+(j+.5)/H*(height-bajo),q=(j*W+i)*4
-   let s=0
-   for(const [cu,cy,largo,ancho,f] of marcas){
-     const d=cy-y
-     if(d>=0&&d<=largo)s=Math.max(s,f*(1-d/largo)*Math.exp(-(((u-cu)/(ancho*(1+d*.5)))**2)))
-   }
-   px[q]=255*luz(u,y,.002,0,0,1);px[q+1]=255*Math.min(1,s);px[q+2]=bajo<1?255*Math.max(0,1-Math.max(0,y)/.7):0;px[q+3]=255
+   const y=bajo+(j+.5)/H*alto,q=(j*W+i)*4,a=(i+.5)/W*(w-1),b=(j+.5)/H*(h-1),i0=Math.min(w-2,a|0),j0=Math.min(h-2,b|0),f=a-i0,g=b-j0
+   const e=(grueso[j0*w+i0]*(1-f)+grueso[j0*w+i0+1]*f)*(1-g)+(grueso[(j0+1)*w+i0]*(1-f)+grueso[(j0+1)*w+i0+1]*f)*g
+   const pie=bajo<1&&!volado?Math.max(0,y):9
+   px[q]=255*e*(1-.42*Math.exp(-pie/.28));px[q+1]=255*Math.min(1,suma[j*W+i]);px[q+2]=255*Math.max(0,1-pie/.7);px[q+3]=255*(1-Math.min(1,roto[j*W+i]))
  }
  return px
 }

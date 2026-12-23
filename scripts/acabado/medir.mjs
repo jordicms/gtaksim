@@ -1,5 +1,5 @@
 // Coste del acabado con la bici avanzando 60 m. Necesita npm run build antes.
-//   node scripts/acabado/medir.mjs [locales|suelo|gente|todo] [movil]
+//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|todo] [movil]
 // Compara el juego con y sin la parte indicada: ms por cuadro, triángulos y
 // llamadas. Tres pares alternos; con el ordenador cargado solo sirve comparar.
 import {abrir} from './navegador.mjs'
@@ -8,7 +8,7 @@ const [,,que='todo',movil]=process.argv
 const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900})
 const r=await p.evaluate(async que=>{
  const {s}=ensayo,{renderer}=__ctx,out=[],pausa=ms=>new Promise(f=>setTimeout(f,ms)),cuadro=()=>new Promise(requestAnimationFrame)
- const poner=v=>{if(que==='todo')acabadoPiloto.poner(v);else acabadoPiloto.partes[que].activar(v)}
+ const poner=v=>{if(que==='todo')acabadoPiloto.poner(v);else (que==='fachadas'?acabadoPiloto.casas:acabadoPiloto.partes[que]).activar(v)}
  async function tramo(ms){
    const t=[],i=performance.now()
    let a=i
