@@ -60,7 +60,8 @@ export function buildingIndex(buildings){
   function insert(p,holes){
     const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs)
-    const item={p,holes,left,right,top,bottom}
+    // Caja por exceso, en metros enteros: ocupa mucho menos que con decimales.
+    const item={p,holes,left:Math.floor(left),right:Math.ceil(right),top:Math.floor(top),bottom:Math.ceil(bottom)}
     for(let i=Math.floor(left/40);i<=Math.floor(right/40);i++)
       for(let j=Math.floor(top/40);j<=Math.floor(bottom/40);j++){
         const key=i+10000*j

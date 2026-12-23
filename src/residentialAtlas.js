@@ -5,8 +5,9 @@ import {random} from './geo.js'
 // Each row is two bays wide, one storey high. Keep the boundaries
 // tileable vertically. The alpha mask is used for glazing in finishes.
 export function residentialAtlas(small=false){
- const scale=small?.5:1,rng=random(1249)
+ const scale=small?.5:1
  return texture(c=>{
+   const rng=random(1249)
    c.scale(scale,scale)
    function r(color,x,y,w,h){c.fillStyle=color;c.fillRect(x,y,w,h)}
    function grad(top,base,y=0,z=256){

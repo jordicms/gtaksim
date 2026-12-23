@@ -35,8 +35,8 @@ export function slabs(){
  })
 }
 export function tarmac(glow){
- const r=random(638)
  const map=texture((c,w,h)=>{
+   const r=random(638)
    c.fillStyle='#585a60';c.fillRect(0,0,w,h)
    for(let i=0;i<3200;i++){
     const x=r()*w,y=r()*h,size=1+r()**4*115
