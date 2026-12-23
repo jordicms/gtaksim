@@ -22,7 +22,7 @@ export function montar({scene,renderer,camera,map,s,small}){
  const acera=map.street?.pavement||footHeight(map,suelo),suyas=calles.filter(c=>c.terrazas)
  const lote=new Lote(small?64:112,small?300:640);lote.principal=camera;lote.layers.enable(2);scene.add(lote)
  const nivel=(x,z)=>alto(x,z),vecinos=peatones(lote,{camera,suelo:acera,nivel,small}),yo=jugador(),monta=ciclista(scene,lote,yo)
- const mesas=suyas.length&&survey?terrazas(scene,map,suyas.map(c=>({...c.terrazas,sitios:c.terrazas.plan,plan:survey[c.terrazas.plan],gente:s[c.terrazas.gente]??[]})),alto,acera,small):null
+ const mesas=suyas.length&&survey?terrazas(scene,map,suyas.map(c=>({...c.terrazas,sitios:c.terrazas.plan,plan:c.terrazas.muebles?.(survey)??survey[c.terrazas.plan],gente:[c.terrazas.gente,...c.terrazas.otros??[]].flatMap(n=>s[n]??[])})),alto,acera,small):null
  const parche=contactPatch(),huellas=new T.InstancedMesh(parche,parche.userData.finishMaterial,160),hm=new T.Matrix4(),ve=new T.Vector3()
  huellas.name='Contacto de la gente';huellas.frustumCulled=false;huellas.count=0;scene.add(huellas)
  const grupos=['bayerGuests','tomasGuests','guests','patioGuests','clotGuests','plazaGuests','nordGuests','pinarGuests'].map(n=>s[n]).filter(Boolean)
@@ -44,7 +44,7 @@ export function montar({scene,renderer,camera,map,s,small}){
  function sentar(w,s,dt,d){
    const t=mesas?.asiento.get(w),alto2=!t&&w.sitting>.7,base=alto(...w.origin)
    sitio.taburete=alto2
-   if(t){sitio.piso=t.suelo;sitio.cadera=ASIENTO+.092;sitio.mesa=TABLERO;sitio.borde=t.local?.29:.36}
+   if(t){sitio.piso=t.suelo;sitio.cadera=ASIENTO+.092;sitio.mesa=TABLERO;sitio.borde=t.local||t.sillas?.29:.36}
    else{sitio.piso=base+(w.sitting?PISO:.0);sitio.cadera=w.sitting?w.sitting-PISO+(alto2?.07:.095):.565;sitio.mesa=alto2?1.09:w.sitting?.83:.79;sitio.borde=alto2?.375:.33}
    vecinos.sentado(w,s,dt,d,sitio)
  }

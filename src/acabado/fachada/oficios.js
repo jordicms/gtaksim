@@ -124,7 +124,8 @@ export function oficios(maps){
    return m
  }
  // Aparejos por el número que lleva cada muro: 0 ladrillo a soga, 1 sillar,
- // 2 travertino, 3 azulejo, 4 laja, 5 alicatado. Cada pieza sale de un tono y
+ // 2 travertino, 3 azulejo, 4 mampostería, 5 alicatado,
+ // 6 laja irregular. Cada pieza sale de un tono y
  // de lejos todo se funde en el color medio para que no parpadee.
  const aparejo=`
    vec3 cara=inverseTransformDirection(normalize(vNormal),viewMatrix);
@@ -139,11 +140,30 @@ export function oficios(maps){
    vec2 celda=floor(hilada),trozo=abs(fract(hilada)-.5);
    vec2 filo=smoothstep(.5-llaga-ancho,.5-llaga+ancho,trozo);
    float junta=max(filo.x,filo.y),suerte=azar(celda),nitido=1.-smoothstep(.22,.6,max(ancho.x,ancho.y));
+   // Laja: piedras de lados rectos y tamaños distintos, cada una con su tono.
+   if(clase>5.5){
+     vec2 q=vec2(dot(vSitio.xz,normalize(vec2(cara.z,-cara.x)+1e-5)),vSitio.y);
+     if(abs(cara.y)>.7)q=vSitio.xz;
+     q/=vec2(.37,.27);
+     vec2 b=floor(q),f=q-b,mr=vec2(0.),mg=vec2(0.);float md=9.,bd=9.;
+     for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){
+       vec2 g=vec2(i,j),r=g+.12+.76*vec2(azar(b+g),azar(b+g+31.7))-f;float d=dot(r,r);
+       if(d<md){md=d;mr=r;mg=g;}
+     }
+     for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){
+       if(i==0&&j==0)continue;
+       vec2 g=mg+vec2(i,j),r=g+.12+.76*vec2(azar(b+g),azar(b+g+31.7))-f;
+       bd=min(bd,dot(.5*(mr+r),normalize(r-mr)));
+     }
+     vec2 px=fwidth(q);float borde=max(px.x,px.y);
+     junta=1.-smoothstep(.02-borde*.5,.034+borde,bd);suerte=azar(b+mg);nitido=1.-smoothstep(.22,.6,borde);
+     diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.04,.99,.9),vec3(.95,1.,1.03),azar(b+mg+7.1))*(.93+.14*ruido(q*5.)),nitido);
+   }
    float vario=clase<.5?.36:clase<1.5?.16:clase<2.5?.12:clase<3.5?.3:.3;
    diffuseColor.rgb*=mix(1.,1.-vario*.5+vario*suerte,nitido);
    vec3 mortero=clase>2.5&&clase<3.5?diffuseColor.rgb*.55:clase<.5?mix(diffuseColor.rgb,vec3(.56,.5,.43),.62):diffuseColor.rgb*.62;
    diffuseColor.rgb=mix(diffuseColor.rgb,mortero,mix(.15,junta,nitido));
-   if(clase>2.5&&clase<3.5||clase>4.5)pulido=mix(.24+.1*suerte,.8,junta*nitido);
+   if(clase>2.5&&clase<3.5||clase>4.5&&clase<5.5)pulido=mix(.24+.1*suerte,.8,junta*nitido);
    if(clase>1.5&&clase<2.5)diffuseColor.rgb*=.95+.08*ruido(vec2(hilada.x*3.,hilada.y*22.));
  `
  // Enlucido caído: bordes rotos, el mortero de debajo y una línea de sombra.

@@ -1,5 +1,6 @@
 import {SphereGeometry,CylinderGeometry} from 'three'
-import {box,tube,ball,contactPatch} from './art.js'
+import {Batch,box,tube,ball,contactPatch} from './art.js'
+import {vivero,peso} from './acabado/piloto/zona.js'
 import {dist,random} from './geo.js'
 import {offset} from './ratlla.js'
 import {streetFrame} from './coastProps.js'
@@ -144,18 +145,23 @@ function fixtures(view,{p,type,w,span,h,base,chairs,dark}){
    b(silver,0,0,.07,.155,.224,.157)
    break
  }
- case 'tree':
+ case 'tree':{
    b('#807464',0,0,.038,.97,.072,.92)
    b('#554531',0,0,.079,.812,.025,.79)
-   t('#755f47',0,0,h*.32,.147,h*.64,.141)
+   // Con el acabado, el árbol va aparte para poder cambiarlo.
+   const {huerto}=vivero,suyo=huerto&&peso(p[0],p[1])>.5
+   if(suyo)huerto.puestos.push({p:[p[0],height(p[0],p[1]),p[1]],kind:'evening',ancho:1.2,alto:h/5})
+   const arbol=suyo?view.aparte:local
+   arbol(p,tube,'#755f47',0,0,h*.32,.147,h*.64,.141)
    for(let j=0;j<5;j++){
      const a=j*2.39,x=Math.cos(a)*h*.131,z=Math.sin(a)*h*.131
-     local(p,tube,'#75614b',x*.5,z*.5,h*.54,.067,h*.304,.067,-a,0,-.473)
-     local(p,ball,j%2?'#49773e':'#688046',x,z,h*(.78+.086*rng()),h*.207,h*.182,h*.204)
-     local(p,plants.Seto,0xffffff,x+.14,z-.19,h*.846,h*.372,h*.393,h*.377)
+     arbol(p,tube,'#75614b',x*.5,z*.5,h*.54,.067,h*.304,.067,-a,0,-.473)
+     arbol(p,ball,j%2?'#49773e':'#688046',x,z,h*(.78+.086*rng()),h*.207,h*.182,h*.204)
+     arbol(p,plants.Seto,0xffffff,x+.14,z-.19,h*.846,h*.372,h*.393,h*.377)
    }
    local(p,shadow,0xffffff,0,0,.047,3.8,1,3.26)
    break
+ }
  case 'bench':
    b('#c4bcb0',0,0,.388,1.92,.166,.518)
    for(const x of [-.69,.69])b('#ada397',x,0,.177,.242,.356,.475)
@@ -283,9 +289,12 @@ export function eveningView(view){
  const plan=(view.map.street||view.map.inland)?.evening
  if(!plan)return
  const setup=streetFrame({...view,shadow:contactPatch(),rng:random(8207)})
+ const lote=vivero.huerto&&new Batch(vivero.huerto.grupo(view.scene),112)
+ if(lote)setup.aparte=streetFrame({...view,batch:lote}).local
  squares(setup)
  for(const awning of canopies)porch(setup,awning)
  for(const item of plan.items)fixtures(setup,item)
  garden(setup)
  doorLights(setup)
+ lote?.flush()
 }

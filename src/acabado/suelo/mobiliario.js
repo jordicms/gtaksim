@@ -130,11 +130,11 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  yield
  const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes,calle)
  // En el móvil lo menudo deja de dibujarse antes.
- const lejano=small?{alcorque:42,alcorqueRas:42,papelera:50,bolardoNegro:60,bolardoPiedra:60,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
+ const lejano=small?{alcorque:42,alcorqueRas:42,papelera:50,maceta:50,macetaNegra:50,esfera:60,bancoPiedra:64,bolardoNegro:60,bolardoPiedra:60,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
  const filas=[]
  const poner=(tipo,[x,z],a,{y=0,e=1,e2=e,ver=1e3,tono=1,pasa=17}={})=>filas.push({tipo,x,z,ver,pasa,tono,m:new T.Matrix4().compose(new T.Vector3(x,cota(x,z)+y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-a),new T.Vector3(e,e2,e))})
  for(const {p,a} of S.farolas)poner('farola',p,a,{tono:.92+.16*r()})
- for(const {tipo,p,a,y=0} of S.propias)poner(tipo,p,a,{y,tono:.92+.14*r()})
+ for(const {tipo,p,a,y=0,e=1} of S.propias)poner(tipo,p,a,{y,e,tono:.92+.14*r()})
  for(const {p,a} of S.arboles)poner('alcorque',p,a,{tono:.92+.14*r(),pasa:12})
  for(const {p,a} of S.bolardos)poner('bolardo',p,a)
  for(const {p,a} of S.hitos)poner('hito',p,a,{tono:.86+.14*r()})
@@ -227,16 +227,16 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  // Lo de antes, que se aparta pieza a pieza.
  const guardado=almacen()
  const piezas=new Set([tube,box,cone,ball]),moviles=[]
- const luces=[...S.farolas,...S.propias.filter(t=>t.luz)],hoyos=[...S.arboles,...S.propias.filter(t=>t.arbol)],postes=S.propias.filter(t=>!t.luz&&!t.arbol&&!t.nuevo)
+ const luces=[...S.farolas,...S.propias.filter(t=>t.luz)],hoyos=[...S.arboles,...S.propias.filter(t=>t.arbol)],postes=S.propias.filter(t=>!t.luz&&!t.arbol&&!t.nuevo),anchas=postes.filter(t=>t.quita)
  yield* guardado.apartar(scene,dentro,(o,x,y,z,e,k)=>{
    const g=o.geometry
    if(o.material.isMeshBasicMaterial){
      if(g.type!=='IcosahedronGeometry')return false
      if(small&&!o.frustumCulled){if(!moviles.some(m=>m.o===o))moviles.push({o,...reordenadas(o,(x,z)=>junto(luces,x,z,.02))});return false}
-     return junto(luces,x,z,.02)
+     return junto(luces,x,z,.02)||junto(anchas,x,z,0,true)
    }
    if(!piezas.has(g))return false
-   if(junto(luces,x,z,.17,true))return true
+   if(junto(luces,x,z,.17,true)||junto(anchas,x,z,0,true))return true
    if(g===tube&&(junto(S.bolardos,x,z,.03)||junto(S.hitos,x,z,.03)||junto(S.senales,x,z,.03)||junto(postes,x,z,.03)))return true
    return g===box&&junto(hoyos,x,z,.02)&&e[k+5]<.12
  })

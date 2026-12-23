@@ -1,5 +1,6 @@
 import {caras} from './caras.js'
 import {firme,muebles} from '../casco/bayer.js'
+import {terraza} from '../casco/terrazas.js'
 
 // Carrer Bayer, de la Pau a Correus, con la plaza de la iglesia y el teatro.
 export default {
@@ -8,5 +9,6 @@ export default {
  fachadas:{caras,marco:{x0:-935,x1:-882,z0:-370,z1:-112},mirar:{nombre:'Carrer Bayer',z0:-345,z1:-124}},
  suelo:{...firme,tramo:{x0:-930,x1:-890,z0:-359.5,z1:-124}},
  mobiliario:{propias:muebles,tapas:true,senales:true},
+ terrazas:terraza({x0:-930,x1:-886,z0:-262,z1:-122}),
  locales:{direccion:/(Bayer|Baier), ([1-5]?\d|6\d)(\D|$)|Les Creus, 6/}
 }

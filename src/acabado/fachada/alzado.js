@@ -13,7 +13,7 @@ const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=
 const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
-const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:4,piedra:4,mamposteria:4,alicatado:5,flor:5}
+const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}
 const hondo=h=>h.n?.17:.19
 
 // Encuentro con la fachada de al lado: cuánto se alarga cada vuelo para
