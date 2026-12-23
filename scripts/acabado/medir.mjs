@@ -1,5 +1,5 @@
 // Coste del acabado con la bici avanzando 60 m. Necesita npm run build antes.
-//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|vida|farolas|todo] [movil]
+//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|vida|coches|farolas|todo] [movil]
 // Compara el juego con y sin la parte indicada: ms por cuadro, triángulos y
 // llamadas. «farolas» se mide de noche. Tres pares alternos; con el ordenador cargado solo sirve comparar.
 import {abrir} from './navegador.mjs'
