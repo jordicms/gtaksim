@@ -66,7 +66,7 @@ test('Una lámina grande suelta su lienzo al subir y se repinta igual si hace fa
  globalThis.document={createElement(){
    const log=[],grad=()=>({addColorStop:(...a)=>log.push(a)}),bits=(w,h)=>({data:new Uint8ClampedArray(4*w*h)})
    const own={measureText:()=>({width:30}),createLinearGradient:grad,createRadialGradient:grad,
-     createImageData:bits,getImageData:(x,y,w,h)=>bits(w,h),putImageData:i=>log.push(['put',i.data.reduce((n,v)=>(n*31+v)%1e9,7)])}
+     createImageData:bits,getImageData:(x,y,w,h)=>bits(w,h),putImageData:i=>{let n=7;for(let j=0;j<i.data.length;j+=997)n=(n*31+i.data[j])%1e9;log.push(['put',n])}}
    const ctx=new Proxy(own,{get:(t,k)=>t[k]??((...a)=>{log.push([k,...a.map(v=>typeof v==='object'?'o':v)])}),
      set(t,k,v){log.push([k,typeof v==='object'?'o':v]);return true}})
    const c={log,getContext:()=>ctx};made.push(c);return c

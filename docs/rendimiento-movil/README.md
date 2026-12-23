@@ -1,5 +1,7 @@
 # Estabilidad móvil de Brisa
 
+> Medidas más recientes, con la ciudad completa: [23 de diciembre](2026-12-23/README.md).
+
 **Diagnóstico a 20 de diciembre de 2026.** El reinicio observado en el teléfono sigue sin causa demostrada. Se redujo la memoria de partida y el trabajo en segundo plano, se añadió recuperación del contexto WebGL y se hizo observable la sesión anterior. Las pruebas sin GPU muestran estabilidad de los recursos de escena en tres vueltas. No permiten certificar que iOS o Android dejen de terminar la pestaña.
 
 Rama local `motor/estabilidad-movil`, desde `main` en `8ed4d16`. La [guía de pruebas](PRUEBAS.md) explica cómo reproducir, recuperar el paseo y exportar el informe desde el móvil. La compilación genera `Brisa-Diagnostico.html` junto a `Brisa.html`. La carpeta `web/` es la versión instalable. Ninguna se publica con este trabajo.
