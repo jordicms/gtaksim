@@ -3,6 +3,7 @@ import {gable} from './art.js'
 import {kit,ink,white,wood} from './hotelGardens.js'
 import {villas,villaEdge,verge} from './ferrocarril.js'
 import {lineX,random} from './geo.js'
+import {pasajes} from './parcelasE/norte/pasajes.js'
 
 const iron='#47494a',clay='#b26242',cream='#faebd2',glass='#38545d',ochre='#de9967'
 const sides=[-1,1]
@@ -177,6 +178,7 @@ function vergeGrass(view){
 }
 
 export function villaStreet(view){
+ pasajes(view)
  vergeGrass(view)
  const {map}=view
  const plan=(map.street||map.inland).rail

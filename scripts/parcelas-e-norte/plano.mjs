@@ -1,0 +1,120 @@
+// Mide las caras de los edificios de E norte y escribe
+// src/parcelasE/norte/plano.js. No decide acabados: solo dice qué da a la
+// calle, qué a un jardín o patio y qué queda tapado por el vecino.
+//   node scripts/parcelas-e-norte/plano.mjs
+import {writeFileSync as write} from 'node:fs'
+import data from '../../data/benicassim.json' with {type:'json'}
+import plots from '../../data/plots.json' with {type:'json'}
+import {cityBlocks} from '../../src/cityBlocks.js'
+import {surveyedFaces} from '../../src/parcelasA/alzados.js'
+import {alzadosENorte} from '../../src/parcelasE/norte/alzados.js'
+import {repartoE} from '../parcelas-e/zonas.mjs'
+
+const mias=repartoE(plots,'norte')
+// Shops keep their own front, and so do the volumes another sector measured.
+// The drawn city, where a few shopfronts already join their short edges.
+const {buildings,fronts}=cityBlocks(data),own=new Set(alzadosENorte)
+const done=new Set(surveyedFaces.filter(r=>!own.has(r)).map(r=>r[0]))
+const shops=b=>new Set(Object.entries(fronts.get(b)||{}).filter(([,f])=>f.stores?.length).map(([i])=>+i))
+const box=p=>[0,1].flatMap(k=>[Math.min(...p.map(v=>v[k])),Math.max(...p.map(v=>v[k]))])
+const inside=(p,x,z)=>{
+ let hit=false
+ for(let i=0,j=p.length-1;i<p.length;j=i++){
+   const [a,b]=p[i],[c,d]=p[j]
+   if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit
+ }
+ return hit
+}
+const area=p=>p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2
+function finder(rings){
+ const grid=new Map()
+ rings.forEach((p,i)=>{
+   const [l,r,t,b]=box(p)
+   if(r< -1750||l>40||b<1200||t>1520)return
+   for(let x=Math.floor(l/20);x<=r/20;x++)for(let z=Math.floor(t/20);z<=b/20;z++){
+     const k=x+','+z
+     if(!grid.has(k))grid.set(k,[])
+     grid.get(k).push(i)
+   }
+ })
+ return (x,z)=>(grid.get(Math.floor(x/20)+','+Math.floor(z/20))||[]).filter(i=>inside(rings[i],x,z))
+}
+const volumesAt=finder(buildings.map(b=>b.p)),plotsAt=finder(plots)
+const home=new Map()
+const wide=data.buildings.map((b,i)=>i).filter(i=>{const [l,r,t,b]=box(buildings[i].p);return l>-1700&&r<20&&t>1180&&b<1520})
+for(const i of wide){
+ const votes=new Map(),[l,r,t,b]=box(buildings[i].p)
+ for(let u=.5;u<10;u++)for(let v=.5;v<10;v++){
+   const x=l+(r-l)*u/10,z=t+(b-t)*v/10
+   if(!inside(buildings[i].p,x,z))continue
+   for(const k of plotsAt(x,z))votes.set(k,(votes.get(k)||0)+1)
+ }
+ const best=[...votes].sort((a,b)=>b[1]-a[1])[0]
+ if(best)home.set(i,best[0])
+}
+// Bays and balconies that the land register draws over the pavement have no
+// plot below. They belong to the house they touch and start on its first floor,
+// unless the game already keeps a shop on their outer face.
+const volados=new Map()
+for(const i of wide)if(!home.has(i)&&Math.abs(area(buildings[i].p))<60){
+ const {p}=buildings[i],votes=new Map(),s=area(p)>0?1:-1
+ p.forEach((a,j)=>{
+   const b=p[(j+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1])
+   if(!l)return
+   for(const r of [.3,.9])for(const q of volumesAt((a[0]+b[0])/2+s*(b[1]-a[1])/l*r,(a[1]+b[1])/2-s*(b[0]-a[0])/l*r))
+     if(home.has(q)&&!volados.has(q))votes.set(home.get(q),(votes.get(home.get(q))||0)+l)
+ })
+ const best=[...votes].sort((a,b)=>b[1]-a[1])[0]
+ if(!best)continue
+ home.set(i,best[0])
+ if(!shops(buildings[i]).size)volados.set(i,best[0])
+}
+// scripts/parcelas-e/zonas.mjs says which plots are ours and in which square.
+const lots=new Map()
+for(const [i,k]of home)(lots.get(k)||lots.set(k,[]).get(k)).push(i)
+const rows=[],count={}
+for(const [k,ids]of [...lots].sort((a,b)=>a[0]-b[0])){
+ const cell=mias.get(k),mine=cell?ids:[]
+ if(!mine.length)continue
+ count[cell]=(count[cell]||0)+mine.length
+ for(const i of mine.sort((a,b)=>a-b)){
+   const {p,levels}=buildings[i],n=p.length,s=area(p)>0?1:-1,store=shops(buildings[i])
+   const faces=p.map((a,j)=>{
+     const b=p[(j+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=s*(b[1]-a[1])/l,nz=-s*(b[0]-a[0])/l
+     const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2
+     let from=0,other=false,roofs=0
+     if(volados.has(i)){
+       const u=mx+nx*.35,v=mz+nz*.35
+       return plotsAt(u,v).length||volumesAt(u,v).some(q=>q!==i&&buildings[q].levels>=levels)?'m':'s'
+     }
+     for(let r=.35;r<26;r+=r<1?.3:.5){
+       const u=mx+nx*r,v=mz+nz*r,all=volumesAt(u,v).filter(q=>q!==i),hit=all.filter(q=>!volados.has(q))
+       if(r<.5&&!hit.length){const bay=all.find(q=>volados.get(q)===k);if(bay!==undefined)return 'v'+buildings[bay].levels}
+       const tall=Math.max(0,...hit.map(q=>buildings[q].levels))
+       if(tall>=levels)return r<.5?'m':from?(other?'l':'q')+from:'p'
+       if(r<.5){from=tall;other=hit.some(q=>home.get(q)!==k)}
+       if(tall){roofs=r;continue}
+       const land=plotsAt(u,v)
+       if(!land.length)return from?(other?'l'+from:r<8?'t'+from:'q'+from):r<2.2?'s':roofs&&r<8?'s':'f'
+       if(!land.includes(k))return from?(other?'l':'q')+from:'p'
+     }
+     return from?(other?'l':'q')+from:'p'
+   })
+   for(const j of store)faces[j]='S'
+   let [x,z]=p[0].map(v=>Math.round(v*10))
+   const start=[x,z],steps=[]
+   for(const q of p.slice(1)){const [u,v]=q.map(v=>Math.round(v*10));steps.push(u-x,v-z);x=u;z=v}
+   rows.push(`${k}:${i}:${levels}:${start}:${steps.join(' ').replace(/ -/g,'-')}:${faces.join('')}${done.has(i)?':1':volados.has(i)?':2':''}`)
+ }
+}
+write(new URL('../../src/parcelasE/norte/plano.js',import.meta.url),`// Generado por scripts/parcelas-e-norte/plano.mjs a partir del inventario. No editar.
+// parcela : BU : plantas : primer vértice : pasos (decímetros) : caras
+// s calle · t calle por encima de un cuerpo bajo · f fachada tras jardín
+// S comercio con fachada propia · un 1 final: ya medido por otro sector
+// v calle con un cuerpo volado delante, y sus plantas · un 2 final: cuerpo volado
+// p patio · q patio por encima de un cuerpo propio · l sobre un vecino · m tapada
+export default \`${rows.join('\n')}\`
+`)
+console.log(count,rows.length,'volúmenes',(rows.join('\n').length/1024).toFixed(0)+' KB')
+const t={};for(const r of rows)for(const [c]of r.split(':')[5].matchAll(/[a-zS]/g))t[c]=(t[c]||0)+1
+console.log(t)
