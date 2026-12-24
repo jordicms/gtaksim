@@ -5,7 +5,7 @@ import * as v from './secciones.js'
 
 const dobles=[v.parreta,v.cruce,v.parretaO,v.palmes,v.rampa,v.carrerassa,v.barranquet,v.palmesEntra]
 export function configura(plan,map){
- const {runs,repainted,marks}=plan,campo=new Set([...v.caminos,v.autopista,v.autopistaN,v.puente])
+ const {runs,repainted,marks}=plan,campo=new Set([...v.caminos,v.puente])
  for(const t of runs.values()){
    t.lit=true
    t.tiles={color:'#cfcac0'}

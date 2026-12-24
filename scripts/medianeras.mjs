@@ -1,5 +1,6 @@
 // Obra derivada de la cartografía parcelaria del Catastro y de
 // PNOA MA · CC BY 4.0 scne.es. The data retains no addresses or owners.
+import {limitesHSueltas} from '../src/parcelasH/sueltas/cierres.js'
 import {writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {dist,segment,buildingIndex,collides} from '../src/geo.js'
@@ -113,7 +114,9 @@ export function surveys(map){
  const fixtures=buildingIndex([...inland.obstacles,...plots.obstacles]),ways=crossings(map)
  const {fronts,buildings}=retailBlocks(map,buildingIndex(map.buildings))
  const plates=plateAccess(map,fronts),solid=buildingIndex(buildings.map(b=>({p:b.p})))
- const blocked=(x,z)=>solid(x,z,.365)||water(x,z,.289)||fixtures(x,z,.448)||ways(x,z)||
+ // En el campo el cierre medido va por el mismo lindero: no se levanta otro debajo.
+ const medidos=(x,z)=>limitesHSueltas.some(r=>Math.abs(x-r.a[0])<90&&Math.abs(z-r.a[1])<90&&segment(x,z,r.a,r.b).d<.3)
+ const blocked=(x,z)=>medidos(x,z)||solid(x,z,.365)||water(x,z,.289)||fixtures(x,z,.448)||ways(x,z)||
    inland.gardens.reserved(x,z,.38)||inland.setbacks.reserved(x,z,.38)||
    protect(x,z)||storefrontView(x,z,1.27)||plates(x,z,.876)
  const existing=new Map()

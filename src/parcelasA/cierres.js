@@ -22,6 +22,7 @@ import {limitesHBartola} from '../parcelasH/bartola/cierres.js'
 import {limitesHMontornes} from '../parcelasH/montornes/cierres.js'
 import {limitesHCentro} from '../parcelasH/centro/cierres.js'
 import {limitesHEste} from '../parcelasH/este/cierres.js'
+import {limitesHSueltas} from '../parcelasH/sueltas/cierres.js'
 import {limitesCosturas} from '../costuras/cierres.js'
 import {limitesB3} from '../parcelasB3/cierres.js'
 import {curva} from './curva.js'
@@ -69,7 +70,8 @@ import {tapiasDolors} from './tapiasDolors.js'
 // data/plots.json for audit only, never a guess at a cadastral reference.
 export const frontsA=[
  ...limitesB3,...limitesB4,...limitesB5,...limitesB2,
- ...limitesB1,...limitesCCasco,...limitesCVillas,...limitesCVoramar,...limitesDNorte,...limitesDCentro,...limitesDAmetlers,...limitesDSur,...limitesENorte,...limitesECentro,...limitesESur,...limitesFCentro,...limitesFNorte,...limitesFSur,...limitesGMontemolino,...limitesGTermalisme,...limitesHRefugi,...limitesHBartola,...limitesHMontornes,...limitesHEste,...limitesCosturas,
+ ...limitesB1,...limitesCCasco,...limitesCVillas,...limitesCVoramar,...limitesDNorte,...limitesDCentro,...limitesDAmetlers,...limitesDSur,...limitesENorte,...limitesECentro,...limitesESur,...limitesFCentro,...limitesFNorte,...limitesFSur,...limitesGMontemolino,...limitesGTermalisme,...limitesHRefugi,...limitesHBartola,...limitesHMontornes,...limitesHEste,
+ ...limitesHSueltas,...limitesCosturas,
  ...limitesHCentro,
  ...tapiasDolors,
  ...lindes15,

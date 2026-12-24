@@ -4,11 +4,12 @@ const num=f=>typeof f==='function'?f:()=>f
 // Franja entre dos distancias al eje (positivas a la derecha), números o funciones
 // de s. Se parte a lo ancho y a lo largo para seguir el terreno.
 // `tope(s)` es la distancia desde la que la altura ya no se toma: junto a un muro, el
-// borde de la berma no debe subirse a la tierra de detrás.
-export function franja(v,capa,eje,{desde=0,hasta=eje.length,de,a,y=.006,color='#ffffff',paso=3,tope=Infinity}){
+// borde de la berma no debe subirse a la tierra de detrás. `ancho` es el corte a lo
+// ancho: una plataforma llana se cubre de una vez.
+export function franja(v,capa,eje,{desde=0,hasta=eje.length,de,a,y=.006,color='#ffffff',paso=3,tope=Infinity,ancho=3}){
  const [p,q]=[num(de),num(a)],e=cortes(desde,hasta,paso)
  for(let i=1;i<e.length;i++){
-   const [s,t]=[e[i-1],e[i]],n=Math.max(1,Math.ceil(Math.max(Math.abs(q(s)-p(s)),Math.abs(q(t)-p(t)))/3))
+   const [s,t]=[e[i-1],e[i]],n=Math.max(1,Math.ceil(Math.max(Math.abs(q(s)-p(s)),Math.abs(q(t)-p(t)))/ancho))
    const m=(s,j)=>{const d=p(s)+(q(s)-p(s))*j/n,[x,,z]=v.en(eje.at(s,d)),k=num(tope)(s);return [x,v.en(eje.at(s,Math.max(-k,Math.min(k,d))),y)[1],z]}
    for(let j=0;j<n;j++)capa.quad(m(s,j),m(t,j),m(t,j+1),m(s,j+1),color)
  }

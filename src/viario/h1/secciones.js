@@ -7,7 +7,7 @@ import {linderos} from './linderos.js'
 // docs/fidelidad/viario/h1. Las cotas van en metros desde el comienzo de cada vía
 // dentro del ámbito. La Carrerassa hasta la autopista es del lote n340.
 export const parreta=586081138,cruce=690922398,parretaO=23997106,palmes=23997153,palmesEntra=23997152,palmesSale=586081241,
- puente=32790520,rampa=586081108,carrerassa=23926841,autopista=24278432,autopistaN=116614659,
+ puente=32790520,rampa=586081108,carrerassa=23926841,
  huertos=317109199,sierra=232225057,sigalero=671904193,granja=25924429,lazo=219103142,
  barranquet=24272306,llimeres=24272284,tarongers=24272285,mirador=24272366,acacies=24272328,pobla=24272871,poblaE=586081141,poblaP=451565773,
  hayas=24272296,olivos=24881631,olivosO=24881632,xops=262436388,cerves=24272884,cervesE=24272885,cervesN=449571710,
@@ -40,9 +40,6 @@ export const calles=new Map([
  via(palmes,2.6,[[0,1.3],[230,1.3],[240,1.9]],3.3,[[0,1.3],[56,1.3],[62,.5]]),
  via(palmesEntra,2.6,0,4,1.5),via(palmesSale,2.6,0,[[0,3.3],[6,4.4],[18,4]],0),
  via(rampa,3.3,0,3.4,0),via(carrerassa,[[0,3.3],[2,4],[8,4],[16,2.6]],0,3.6,.5),via(puente,3.3,0,3.3,0),
- // La autopista: dos carriles, arcén de 1 m a la izquierda y de 2,5 a la derecha.
- via(autopista,[[0,3.3],[14,3.6],[1254,3.6],[1268.7,3.3]],0,[[0,3.3],[20,6.4],[1248,6.4],[1268.7,3.3]],0),
- via(autopistaN,[[0,3.3],[20,4.2],[1248,4.2],[1268.6,3.3]],0,[[0,3.3],[20,5.4],[1248,5.4],[1268.6,3.3]],0),
  // Caminos de los dos lados de la autopista y del llano.
  via(huertos,[[0,3.4],[26,3.4],[34,2],[470,2],[482,3.4],[575,4.2],[690,4.2],[702,2.2],[1008,2.2],[1017,3.5]],0,[[0,2.4],[560,2.4],[575,3],[690,3],[702,1.9],[1008,1.9],[1017,3.5]],0),
  via(sierra,[[0,3.5],[9,1.8],[380,1.8],[400,2.4]],0,[[0,3.5],[9,2.5]],0),via(sigalero,sale(2.1,949.5,2.2),0,2.1,0),
@@ -70,7 +67,7 @@ const lejos=[[0,14],[1300,14]]
 const linde=new Map([...calles.keys()].map(id=>[id,[0,1].map(k=>linderos.get(id)?.[k]?.length?linderos.get(id)[k]:lejos)]))
 const m=medidas(calles,linde),{fila}=m
 export const {perfiles,aceras,ensanches,bordillo,paso,fondo:trasdos}=m
-export const guiadas=new Set([...perfiles.keys()].filter(id=>![autopista,autopistaN,puente].includes(id)))
+export const guiadas=new Set([...perfiles.keys()].filter(id=>id!==puente))
 export const acceso=new Set([lazo,bancales,pinar1,pinar2,pinar3,finca1,finca2])
 export const sustituidas=new Set()
 export const estrechas=[tarongers,hayas,matissa,arbocers,mino,coscoll,parretaB,parretaC,granja,sigalero,cervesN,esparreguera,...tierra]

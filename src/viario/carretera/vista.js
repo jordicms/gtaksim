@@ -32,3 +32,10 @@ export function cortes(a,b,paso){
  const n=Math.max(1,Math.ceil((b-a)/paso-1e-6))
  return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)
 }
+
+// Obra de varios kilómetros: una lámina por sector, para que la cámara descarte los
+// que no ve. Se usa igual que una `Surface`.
+export function obraLarga(lado=360){
+ const celdas=new Map(),en=a=>{const k=Math.floor(a[0]/lado)*1000+Math.floor(a[2]/lado);if(!celdas.has(k))celdas.set(k,new Surface());return celdas.get(k)}
+ return {quad(a,...r){en(a).quad(a,...r)},tri(a,...r){en(a).tri(a,...r)},cierra(view){for(const c of celdas.values()){const m=c.flush(view.scene,null,true);m?.geometry.computeBoundingSphere()}}}
+}

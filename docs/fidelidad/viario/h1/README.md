@@ -21,8 +21,7 @@ H1 va de X −2700 a −1620 y de Z 2340 a 3600. Son 49 vías. La Carrerassa al 
 
 ## Pendiente
 
-- Dos pasos pequeños por debajo de la autopista, en Z 2675 y 3378. En el juego la autopista va a ras del suelo y no caben.
-- Al norte de Z 2650 el relieve del juego está hasta 8 m por encima del real. No se ha cambiado.
+- Nada propio. La autopista, sus dos pasos pequeños y el relieve al norte de Z 2650 están en la [ficha de la AP-7](../ap7/README.md).
 
 ## Comprobado
 

@@ -7,6 +7,7 @@ import {paso as gimeno,calzada} from '../e2/rasante.js'
 import {paso as parreta,cotaPuente,cercaObra} from '../n340/nivel.js'
 import * as hospital from '../n340/hospital.js'
 import {paso as parretaAP,cotaPuente as cotaAP} from '../h1/nivel.js'
+import {niveles as pasosAP} from '../ap7/nivel.js'
 import {puente,bajoPuente,norteTronco,surTronco} from '../n340/trazas.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
@@ -39,16 +40,18 @@ const f={...hospital.paso,id:hospital.puenteHospital,cota:hospital.cotaPuente,pr
 const g={...parretaAP,id:32790520,cota:cotaAP,pretil:.36,
  rampas:new Set([1017018022,586081108]),inferiores:new Set([24278432,116614659]),nombre:'Pont de la Parreta',
  caja:[-2174,-2094,3228,3268]}
-const pasos=[a,b,c,d,e,f,g]
+// Los de la autopista: catorce cruces entre Z −2365 y 4593. `ids` son las vías que van
+// por arriba y `bandas`, las calzadas de un tablero con hueco en medio.
+const pasos=[a,b,c,d,e,f,g,...pasosAP]
 
 // Se pregunta miles de veces por cuadro: sin listas ni funciones de paso.
 function zona(p){
- if(p)for(let i=0;i<pasos.length;i++){
+ if(p&&p[0]< -580)for(let i=0;i<pasos.length;i++){
    const c=pasos[i].caja
    if(p[0]>c[0]&&p[0]<c[1]&&p[1]>=c[2]&&p[1]<=c[3])return pasos[i]
  }
 }
-const superior=(p,r)=>r?.id===p.id
+const superior=(p,r)=>!!r&&(p.ids?p.ids.has(r.id):r.id===p.id)
 
 export function niveles(s,base,terreno){
  if(!base)return base
@@ -139,7 +142,8 @@ export function niveles(s,base,terreno){
    const w=Math.abs(p.d(...q)),t=p.s(...q),g=p.portal(...q)
    if(w>p.ancho+r||Math.abs(t)>p.l/2+r)return true
    if(high(v)){
-     if(p.bionda&&g>p.desde&&g<p.hasta&&Math.abs(p.d(...q)-p.bionda)<r+.08)return false
+     if(p.bandas&&!p.bandas.some(([a,b])=>p.d(...q)-r>=a&&p.d(...q)+r<=b)&&g>p.desde&&g<p.hasta)return false
+   if(p.bionda&&g>p.desde&&g<p.hasta&&Math.abs(p.d(...q)-p.bionda)<r+.08)return false
    const u=Math.max(0,Math.abs(t)-p.l/2)
      return w+Math.sqrt(Math.max(0,r*r-u*u))<=p.semi-p.pretil
    }

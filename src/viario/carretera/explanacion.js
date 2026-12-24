@@ -6,6 +6,8 @@
 //   cota     cota de la plataforma a `s` metros del inicio.
 //   semi     media anchura [izquierda, derecha], números o funciones de s.
 //   talud    pendiente de las tierras, vertical entre horizontal (.5).
+//   desmonte pendiente del corte si no es la del terraplén: la roca aguanta más.
+//   alcance  metros desde el eje hasta los que llegan sus tierras (30).
 //   pie      (s, lado) → alto del muro al pie del desmonte, en metros.
 //   muro     (x, z) → caída que retiene un muro al borde del terraplén.
 //   fuerza   (s) → 0 deja el terreno como está, 1 impone la cota.
@@ -22,7 +24,7 @@ export function explanacion(corredores,{llano=()=>0}={}){
  const rejilla=new Map(),clave=(x,z)=>Math.floor(x/CELDA)*10000+Math.floor(z/CELDA)
  let caja=[Infinity,-Infinity,Infinity,-Infinity]
  lista.forEach((c,n)=>c.eje.tramos.forEach((t,i)=>{
-   const x=[t.a[0],t.b[0]],z=[t.a[1],t.b[1]],lim=[Math.min(...x)-ALCANCE,Math.max(...x)+ALCANCE,Math.min(...z)-ALCANCE,Math.max(...z)+ALCANCE]
+   const m=c.alcance??ALCANCE,x=[t.a[0],t.b[0]],z=[t.a[1],t.b[1]],lim=[Math.min(...x)-m,Math.max(...x)+m,Math.min(...z)-m,Math.max(...z)+m]
    caja=[Math.min(caja[0],lim[0]),Math.max(caja[1],lim[1]),Math.min(caja[2],lim[2]),Math.max(caja[3],lim[3])]
    for(let a=Math.floor(lim[0]/CELDA);a<=Math.floor(lim[1]/CELDA);a++)for(let b=Math.floor(lim[2]/CELDA);b<=Math.floor(lim[3]/CELDA);b++){
      const k=a*10000+b
@@ -35,16 +37,17 @@ export function explanacion(corredores,{llano=()=>0}={}){
    if(x<caja[0]||x>caja[1]||z<caja[2]||z>caja[3])return
    const celda=rejilla.get(clave(x,z))
    if(!celda)return
-   const m=new Map()
-   for(const [n,{a,l,u,v,s}] of celda){
-     const p=x-a[0],q=z-a[1],e=Math.max(0,Math.min(l,p*u+q*v)),d=Math.hypot(p-e*u,q-e*v),o=m.get(n)
-     if(!o||d<o.d)m.set(n,{d,s:s+e,lado:q*u-p*v<0?-1:1})
-   }
+   // Cada casilla guarda seguidos los tramos de un mismo corredor.
    const r=[]
-   for(const [n,h] of m){
-     const c=lista[n]
+   for(let i=0;i<celda.length;){
+     const n=celda[i][0],c=lista[n];let m=Infinity,k,g
+     for(;i<celda.length&&celda[i][0]===n;i++){
+       const {a,l,u,v}=celda[i][1],p=x-a[0],q=z-a[1],e=Math.max(0,Math.min(l,p*u+q*v)),dx=p-e*u,dz=q-e*v,d=dx*dx+dz*dz
+       if(d<m){m=d;k=celda[i][1];g=e}
+     }
      if(c.vale&&!c.vale(x,z))continue
-     r.push({...h,c,e:h.d-(h.lado<0?c.izq:c.der)(h.s)})
+     const s=k.s+g,d=Math.sqrt(m),lado=(z-k.a[1])*k.u-(x-k.a[0])*k.v<0?-1:1
+     r.push({d,s,lado,c,e:d-(lado<0?c.izq:c.der)(s)})
    }
    return r.length?r:undefined
  }
@@ -61,9 +64,9 @@ export function explanacion(corredores,{llano=()=>0}={}){
        const w=.01-real;suma+=w*y;peso+=w
        continue
      }
-     const e=Math.max(0,real),t=c.talud*suave,u=y+(c.pie?.(s,lado)??0)+t*e,l=y-(c.muro?.(x,z)??0)-t*e
+     const e=Math.max(0,real),t=c.talud*suave,w=(c.desmonte??c.talud)*suave,u=y+(c.pie?.(s,lado)??0)+w*e,l=y-(c.muro?.(x,z)??0)-t*e
      // Cota de partida de cada constreñimiento, para repartir si chocan.
-     if(u<U){U=u;b={e,y:u-t*e}}
+     if(u<U){U=u;b={e,y:u-w*e}}
      if(l>L){L=l;a={e,y:l+t*e}}
    }
    if(peso)return suma/peso
@@ -71,16 +74,19 @@ export function explanacion(corredores,{llano=()=>0}={}){
    const d=a.e+b.e
    return d<1e-6?(a.y+b.y)/2:(a.y*b.e+b.y*a.e)/d
  }
- return {lista,cerca,nivel,dentro:(x,z)=>!!cerca(x,z)?.some(h=>h.e<=0&&firme(h))}
+ return {lista,cerca,nivel,toca:(x,z)=>rejilla.has(clave(x,z)),dentro:(x,z)=>!!cerca(x,z)?.some(h=>h.e<=0&&firme(h))}
 }
 
 // Malla del terreno ajustada a los bordes de las plataformas. Una rejilla
 // general de 3 o 6 m tapa el pie de un muro o deja ver un hueco; aquí cada
 // vértice cercano a un borde se coloca encima de él. `celda` dibuja un
 // cuadrado de lado `lado` con esquina en (x, z) y devuelve false si no le toca.
-export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
+// `medias(x, z)` marca, entre las finas, las celdas que pueden ir a doble paso: el
+// borde recto de una carretera larga gasta así la cuarta parte.
+export function tapiz(obra,natural,{finas,medias=()=>false,paso=1.5,baja=.23,lado=6}){
  const vertices=new Map(),n=Math.round(lado/paso)
  const gruesa=(a,b)=>!finas((a+.5)*lado,(b+.5)*lado)
+ const media=(a,b)=>medias((a+.5)*lado,(b+.5)*lado)
  const esquina=(a,b)=>{const [x,z]=[a*lado,b*lado];return [x,obra.nivel(x,z,natural(x,z))-baja,z]}
  const entre=(p,q,t)=>p.map((v,k)=>v+(q[k]-v)*t)
  function costura(i,j){
@@ -88,6 +94,14 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
    if(u===a&&w===b)return gruesa(a,b)||gruesa(a-1,b)||gruesa(a,b-1)||gruesa(a-1,b-1)?esquina(a,b):undefined
    if(u===a)return gruesa(a,b)||gruesa(a-1,b)?entre(esquina(a,b),esquina(a,b+1),w-b):undefined
    if(w===b)return gruesa(a,b)||gruesa(a,b-1)?entre(esquina(a,b),esquina(a+1,b),u-a):undefined
+ }
+ // Un vértice que toca una celda media se ajusta con su paso. El que cae a mitad de
+ // una arista de esa celda va en la recta de sus dos vecinos.
+ function doble(i,j){
+   const [u,w]=[i/n,j/n],[a,b]=[Math.floor(u),Math.floor(w)],bordeU=u===a,bordeW=w===b
+   const toca=media(a,b)||bordeU&&media(a-1,b)||bordeW&&media(a,b-1)||bordeU&&bordeW&&media(a-1,b-1)
+   if(!toca)return [1]
+   return [2,bordeU&&j%2?[[i,j-1],[i,j+1]]:bordeW&&i%2?[[i-1,j],[i+1,j]]:undefined]
  }
  function vertice(i,j){
    const k=i*100000+j
@@ -97,9 +111,11 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
    // En el borde con una celda gruesa el vértice va sobre su arista recta.
    const recto=costura(i,j)
    if(recto){vertices.set(k,recto);return recto}
+   const [ancho,cose]=doble(i,j)
+   if(cose){const m=entre(vertice(...cose[0]),vertice(...cose[1]),.5);vertices.set(k,m);return m}
    const r=obra.cerca(x,z)
    // El borde más próximo. Un vértice metido en otra plataforma no se mueve.
-   const h=r?.filter(h=>Math.abs(h.e)<paso*.72).sort((p,q)=>Math.abs(p.e)-Math.abs(q.e))[0]
+   const h=r?.filter(h=>Math.abs(h.e)<paso*ancho*.72).sort((p,q)=>Math.abs(p.e)-Math.abs(q.e))[0]
    if(h&&!r.some(q=>q!==h&&q.e<-.3)){
      const [a,b]=h.c.eje.at(h.s),f=h.d>.01?(h.d-h.e+.015)/h.d:1
      x=a+(x-a)*f;z=b+(z-b)*f
@@ -115,11 +131,12 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
  function normal(i,j){
    const v=vertice(i,j)
    if(v.normal)return v.normal
+   const g=doble(i,j)[0]
    const cae=(p,q,k)=>{
      const s=(a,b)=>{const d=b[k]-a[k];return d>.3?(b[1]-a[1])/d:NaN},t=[s(p,v),s(v,q)].filter(g=>Math.abs(g)<1.3)
      return t.length?t.reduce((a,b)=>a+b)/t.length:0
    }
-   const u=cae(vertice(i-1,j),vertice(i+1,j),0),w=cae(vertice(i,j-1),vertice(i,j+1),2),l=Math.hypot(u,1,w)
+   const u=cae(vertice(i-g,j),vertice(i+g,j),0),w=cae(vertice(i,j-g),vertice(i,j+g),2),l=Math.hypot(u,1,w)
    return v.normal=[-u/l,1/l,-w/l]
  }
  // `color` puede ser una función (x, z). Si la capa trae `luces`, se apuntan ahí
@@ -141,20 +158,21 @@ export function tapiz(obra,natural,{finas,paso=1.5,baja=.23,lado=6}){
        else capa.tri(a,c,b,tono(m,o))
      }
    }
-   for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-     const [a,b,c,d]=[[i0+i,j0+j],[i0+i,j0+j+1],[i0+i+1,j0+j+1],[i0+i+1,j0+j]]
-     if((i+j)%2){tri(a,b,c);tri(a,c,d)}else{tri(a,b,d);tri(b,c,d)}
+   const m=media(Math.round(x/lado),Math.round(z/lado))?2:1
+   for(let i=0;i<n;i+=m)for(let j=0;j<n;j+=m){
+     const [a,b,c,d]=[[i0+i,j0+j],[i0+i,j0+j+m],[i0+i+m,j0+j+m],[i0+i+m,j0+j]]
+     if((i+j)/m%2){tri(a,b,c);tri(a,c,d)}else{tri(a,b,d);tri(b,c,d)}
    }
    // Faldón hacia las celdas gruesas: tapa la diferencia entre las dos mallas.
    const falda=(p,q)=>{
      const f=v=>[v[0],v[1]-.8,v[2]]
      capa.quad(p,q,f(q),f(p),tono(p[0],p[2]))
    }
-   for(let i=0;i<n;i++){
-     if(!finas(x-lado/2,z+lado/2))falda(vertice(i0,j0+i),vertice(i0,j0+i+1))
-     if(!finas(x+lado*1.5,z+lado/2))falda(vertice(i0+n,j0+i),vertice(i0+n,j0+i+1))
-     if(!finas(x+lado/2,z-lado/2))falda(vertice(i0+i,j0),vertice(i0+i+1,j0))
-     if(!finas(x+lado/2,z+lado*1.5))falda(vertice(i0+i,j0+n),vertice(i0+i+1,j0+n))
+   for(let i=0;i<n;i+=m){
+     if(!finas(x-lado/2,z+lado/2))falda(vertice(i0,j0+i),vertice(i0,j0+i+m))
+     if(!finas(x+lado*1.5,z+lado/2))falda(vertice(i0+n,j0+i),vertice(i0+n,j0+i+m))
+     if(!finas(x+lado/2,z-lado/2))falda(vertice(i0+i,j0),vertice(i0+i+m,j0))
+     if(!finas(x+lado/2,z+lado*1.5))falda(vertice(i0+i,j0+n),vertice(i0+i+m,j0+n))
    }
    return true
  }
