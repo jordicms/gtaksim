@@ -16,6 +16,10 @@ Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casil
 
 89 fincas. Las casas iguales con cochera de teja de Pi Gros, las de ladrillo de Gavines, las de mampostería del Timonet y las de Riu Sil. [Parejas m-01 a m-08](comparar.html#m-01).
 
+## Lo alto y el norte: −20,16 · −20,17 · −19,16 · −19,17 · −18,17 · −17,16
+
+74 fincas. Andròmeda, con las casas de madera y la de piedra en la cuesta; Ferradura, la vuelta de la Costa de les Perdius y Xúquer. [Parejas m-11 a m-17](comparar.html#m-11).
+
 ## Estimado
 
 - La fachada de las fincas 1951, 2034, 2073, 2180, 2183 y 2308, sin foto útil, y la de la 1823, cuya foto solo enseña el muro.
