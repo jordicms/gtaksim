@@ -124,7 +124,7 @@ export function covering(surface,block,preferred,fallback,far,body='#ede2d1'){
  const sloped=profile&&profile.kind!=='terrace'
  const {gable,ridges,hip:corners}=design||{}
  const hip=!ridges&&!corners&&!!(key&134217728)&&p.length===4&&!holes.length
- const shade=profile?.grey?'#98948d':block.cover?.roof??preferred??roofPalette[key&31]??fallback
+ const shade=profile?.grey?'#98948d':block.cover?.roof??preferred??roofPalette[key&31]??block.losa??fallback
  const uv=far?null:photo(frame,key,shade,sloped||hip||!!gable||!!ridges||!!corners)
  // Earcut returns CCW in XZ. That normal points down in the 3D world,
  // which pushes the shadow query inside the roof even with DoubleSide.

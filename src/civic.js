@@ -1,5 +1,6 @@
 import {vuelosCCasco} from './parcelasC/casco/vuelos.js'
 import {vuelosDNorte} from './parcelasD/norte/vuelos.js'
+import {vuelosHEste} from './parcelasH/este/vuelos.js'
 import {pasaje} from './parcelasE/norte/pasajes.js'
 // The existing cadastral volumes still supply the roofs, side walls,
 // distant silhouettes and collision shapes for these public buildings.
@@ -121,8 +122,10 @@ const solares=new Set(['-210.7,727.8/4','-184.2,725.3/11','-172,720.3/4','-197.4
 // Montemolino: la era de la masía del Molinàs y el jardín de los depósitos de agua
 // vienen en el mapa como edificios de cinco plantas. La ortofoto enseña el suelo.
 const terrenos=new Set(['-1685,58.3/7','-1643.8,602.9/8'])
+// La Parreta: piscinas que el mapa da como edificios de una planta.
+const piscinas=new Set(['-2675.4,3015/4'])
 export function openCourt(b){
- if(railGarage(b)||pasaje(b)||b.levels===5&&terrenos.has(b.p[0]+'/'+b.p.length)||b.levels===1&&solares.has(b.p[0]+'/'+b.p.length))return true
+ if(railGarage(b)||pasaje(b)||b.levels===5&&terrenos.has(b.p[0]+'/'+b.p.length)||b.levels===1&&solares.has(b.p[0]+'/'+b.p.length)||b.levels===1&&piscinas.has(b.p[0]+'/'+b.p.length))return true
  // These three 90 cm projections now travel with the upper storeys of
  // the Gual shopfronts. Their measured footprints start above the doors.
  if(b.levels===3&&b.p[0][1]>400&&b.p[0][1]<403&&(
@@ -207,7 +210,7 @@ export function groundFoot({p,levels}){
 export function suspended(b){
  if(!b.levels)return !!b.overhang
  const [x,z]=b.p[0]
- if(vuelosCCasco.has(b.p[0]+'/'+b.p[1])||vuelosDNorte.has(b.p[0]+'/'+b.p[1]))return true
+ if(vuelosCCasco.has(b.p[0]+'/'+b.p[1])||vuelosDNorte.has(b.p[0]+'/'+b.p[1])||vuelosHEste.has(b.p[0]+'/'+b.p[1]))return true
  // Three volumes in Correus start at the same corner. Check the edge.
  return x> -1200&&x< -805&&z> -434&&z<390&&projections.has(b.p[0]+'/'+b.p[1])
 }
