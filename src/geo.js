@@ -31,11 +31,11 @@ export function lineX(points,z){
   }
   if(i===points.length)return points.at(-1)[0]
   if(!i)return points[0][0]
-  const [x0,z0]=points[i-1],[x1,z1]=points[i]
-  return x0+(x1-x0)*(z-z0)/(z1-z0)
+  const a=points[i-1],b=points[i],x0=a[0],z0=a[1]
+  return x0+(b[0]-x0)*(z-z0)/(b[1]-z0)
 }
-export function segment(x,z,[ax,az],[bx,bz]){
-  const dx=bx-ax,dz=bz-az
+export function segment(x,z,a,b){
+  const ax=a[0],az=a[1],dx=b[0]-ax,dz=b[1]-az
   const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
   const px=ax+dx*t,pz=az+dz*t
   return {x:px,z:pz,t,d:Math.hypot(x-px,z-pz),yaw:Math.atan2(dx,-dz)}

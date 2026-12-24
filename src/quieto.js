@@ -45,7 +45,7 @@ function cambia(o,a){
 export function quieto(scene){
  // Todas cuelgan de la escena o de un grupo que está en el origen.
  const quietas=new Set(),sueltas=new Map(),vivas=new Set(),grupos=new Set(),nuevas=new Map()
- let activo=new URLSearchParams(globalThis.location?.search).get('quieto')!=='no',ronda=quietas.values(),turno=0
+ let activo=new URLSearchParams(globalThis.location?.search).get('quieto')!=='no',ronda=[],va=0,turno=0
  const llega=e=>entra(e.child),marcha=e=>sale(e.child)
  function entra(o){vivas.add(o);nuevas.set(o,turno+ESPERA)}
  function sale(o){
@@ -62,12 +62,16 @@ export function quieto(scene){
    else if(o.isGroup&&normal(o)&&origen(o)){vivas.delete(o);grupos.add(o);abre(o)}
  }
  function despierta(o){sale(o);vivas.add(o)}
+ function suelta(a,o){
+   if(o.children.length||!normal(o))despierta(o)
+   else if(cambia(o,a)){o.updateMatrix();o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix);o.matrixWorldNeedsUpdate=false}
+ }
  function repasa(){
    let n=Math.ceil(quietas.size/VUELTA)
-   while(n--){
-     const {value:o,done}=ronda.next()
-     if(done){ronda=quietas.values();return}
-     if(!origen(o)||!pieza(o))despierta(o)
+   if(va>=ronda.length){ronda=[...quietas];va=0}
+   while(n--&&va<ronda.length){
+     const o=ronda[va++]
+     if(quietas.has(o)&&(!origen(o)||!pieza(o)))despierta(o)
    }
  }
  abre(scene)
@@ -77,10 +81,7 @@ export function quieto(scene){
    for(const [o,cuando] of nuevas){if(cuando>turno)break;reparte(o)}
    repasa()
    for(const o of grupos)if(!origen(o)||!normal(o))despierta(o)
-   for(const [o,a] of sueltas){
-     if(o.children.length||!normal(o))despierta(o)
-     else if(cambia(o,a)){o.updateMatrix();o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix);o.matrixWorldNeedsUpdate=false}
-   }
+   sueltas.forEach(suelta)
    for(const o of vivas)mueve(o,false)
  }
  return {get activo(){return activo},poner(v){activo=v},

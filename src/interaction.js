@@ -1,6 +1,7 @@
 import {fittings,brokenAt} from './contact.js'
 import {rung} from './bici.js'
 
+const medidas=[2.27,.94]
 function local(p,car,a){
  const x=p[0]-car[0],z=p[1]-car[1],c=Math.cos(a),s=Math.sin(a)
  return [x*s-z*c,x*c+z*s]
@@ -39,7 +40,8 @@ export function react(w,s,dt,safe){
  }
  if(!s.foot&&!s.bridge?.different(w,s))approach(s.car,s.angle,s.speed,s.vehicle?.size,undefined,rung(s)?8:0)
  for(const v of s.traffic){
-   if(s.bridge?.different(w,v))continue
+   // Lo mismo que mira approach antes de nada; casi todos quedan lejos.
+   if(Math.abs(w.p[0]-v.p[0])>21||Math.abs(w.p[1]-v.p[1])>21||s.bridge?.different(w,v))continue
    if(v.slide)approach(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
    else approach(v.p,v.a,v.v,undefined,v)
  }
@@ -90,10 +92,11 @@ export function furniture(){
    if(i>=0)cell.splice(i,1)
    if(!cell.length)grid.delete(k)
  }
- function strike(o,car,a,speed,[length,width]=[2.27,.94]){
-   const [f,d]=local(o.p,car,a)
-   const bench=o.kind==='Banco',radius=bench?.32:o.kind==='Boreal'?.65:.24
-   const w=bench?.76:0
+ function strike(o,car,a,speed,size=medidas){
+   const length=size[0],width=size[1],bench=o.kind==='Banco',radius=bench?.32:o.kind==='Boreal'?.65:.24
+   const w=bench?.76:0,x=o.p[0]-car[0],z=o.p[1]-car[1],reach=length+width+2*(radius+w)
+   if(Math.abs(x)>reach||Math.abs(z)>reach)return false
+   const c=Math.cos(a),r=Math.sin(a),f=x*r-z*c,d=x*c+z*r
    if(Math.abs(f)>length+radius+w*Math.abs(Math.sin(a+o.a))||
       Math.abs(d)>width+radius+w*Math.abs(Math.cos(a+o.a)))return false
    o.hit=true;changed.add(o)

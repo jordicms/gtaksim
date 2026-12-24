@@ -1,7 +1,7 @@
 // Arranca el juego con ?acabado en un navegador sin ventana y lo deja listo.
 // La página lleva un gancho de cámara que no está en el juego. Con `legible` las
 // funciones conservan su nombre, para mirar en qué se va el tiempo.
-import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {mkdir,readFile,unlink,writeFile} from 'node:fs/promises'
 import {existsSync,readdirSync} from 'node:fs'
 import {homedir,tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -41,5 +41,5 @@ export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='
  listo=true
  await p.addStyleTag({content:'#hud,#acabadoKey{visibility:hidden!important}'})
  await p.waitForTimeout(3500)
- return {p,ctx,avisos:()=>[...avisos],cerrar:()=>b.close()}
+ return {p,ctx,avisos:()=>[...avisos],cerrar:async()=>{await b.close();await unlink(file).catch(()=>{})}}
 }

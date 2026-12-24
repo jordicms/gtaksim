@@ -62,8 +62,8 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  }
  function calle(v,p,noche){
    if(v.model?.solo)return
+   if(v.parked){const x=p[0]-v.p[0],z=p[1]-v.p[1],r=small?89:155;if(x*x+z*z>r*r)return}
    const d=Math.hypot(camera.position.x-v.p[0],camera.position.z-v.p[1])
-   if(v.parked&&Math.hypot(p[0]-v.p[0],p[1]-v.p[1])>(small?89:155))return
    let r=memoria.get(v)
    const id=streetModel(v).id
    if(!r||r.id!==id||r.paint!==v.paint){const a=aspecto(v,id);if(!a)return;memoria.set(v,r={id,paint:v.paint,a,m:new T.Matrix4(),alza:[0,0,0,0],x:NaN})}
@@ -110,7 +110,8 @@ export function montar({scene,camera,renderer,map,world,s,small}){
      const p=s.player(),noche=1-rhythm.light
      flota.empieza();propio(p,noche)
      // Los de cerca primero, por si no caben todos.
-     for(const l of [s.parked||[],s.traffic])for(const v of l)calle(v,p,noche)
+     if(s.parked)for(let i=0;i<s.parked.length;i++)calle(s.parked[i],p,noche)
+     for(const v of s.traffic)calle(v,p,noche)
      flota.acaba()
    }}
 }

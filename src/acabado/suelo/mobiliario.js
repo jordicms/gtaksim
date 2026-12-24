@@ -5,7 +5,7 @@ import {plaza} from '../../town.js'
 import {lotsOf} from '../../viario/lots.js'
 import {farola,vidrioFarola,banco,alcorque,bolardo,hito,poste,mata,canto} from './piezas.js'
 import {calcos,celda} from './calcos.js'
-import {enTramo} from './plano.js'
+import {enPunto,enTramo} from './plano.js'
 import {calles} from '../calles/indice.js'
 import {formasAvenida,sitiosAvenida,eraDeAvenida,vidrioBrazo} from './avenida.js'
 
@@ -127,7 +127,7 @@ function comunes(mat){
 // El mobiliario de una calle. Se levanta por pasos al acercarse y se suelta al irse.
 export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const {scene,mat,small}=ctx,{height}=survey,r=random(61873),quiere=calle.mobiliario??{},suelo=calle.suelo
- const dentro=(x,z)=>enTramo(calle,[x,z]),suyos=ejes.filter(e=>e.dueno===calle)
+ const dentro=(x,z)=>enPunto(calle,x,z),suyos=ejes.filter(e=>e.dueno===calle)
  preparar(mat,quiere.propias)
  yield
  const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes,calle)

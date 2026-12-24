@@ -36,7 +36,13 @@ const f={...hospital.paso,id:hospital.puenteHospital,cota:hospital.cotaPuente,pr
  caja:[-1117,-1095,-820,-793.9]}
 const pasos=[a,b,c,d,e,f]
 
-const zona=p=>p&&pasos.find(({caja:[x,u,z,v]})=>p[0]>x&&p[0]<u&&p[1]>=z&&p[1]<=v)
+// Se pregunta miles de veces por cuadro: sin listas ni funciones de paso.
+function zona(p){
+ if(p)for(let i=0;i<pasos.length;i++){
+   const c=pasos[i].caja
+   if(p[0]>c[0]&&p[0]<c[1]&&p[1]>=c[2]&&p[1]<=c[3])return pasos[i]
+ }
+}
 const superior=(p,r)=>r?.id===p.id
 
 export function niveles(s,base,terreno){
