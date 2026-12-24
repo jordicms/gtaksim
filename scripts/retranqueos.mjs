@@ -5,6 +5,7 @@ import {edgeMark,residentialFronts} from '../src/rowHomes.js'
 import {inlandPlan} from '../src/survey.js'
 import {storefrontView} from '../src/shopPaths.js'
 import {porchPlots,porchCatalog,porchGate,rampGate} from '../src/porchRows.js'
+import {limitesHEste} from '../src/parcelasH/este/cierres.js'
 import {patioRows} from '../src/patioRows.js'
 import {frenteDSur} from '../src/parcelasD/sur/ferrandis.js'
 import parcels from '../data/plots.json' with {type:'json'}
@@ -424,6 +425,13 @@ export function setbacks(map,plans,index,known){
  for(const row of patioRows)for(const [i] of row.homes)skip.add(i)
  // CP 4671 has its own measured fence on Ferrandis (E centro).
  skip.add(15654)
+ // En la Parreta este cada finca tiene su cierre medido. La casa enlazada
+ // con él sigue en la lista aunque su calle tenga pendiente, porque la verja
+ // deducida no se dibuja. Las demás no reciben otra delante.
+ const enlazadas=Map.groupBy(limitesHEste,r=>r.plot)
+ const medida=t=>enlazadas.get(t.parcel)?.some(r=>r.yard===t.index)
+ const duplicada=t=>enlazadas.has(t.parcel)&&!medida(t)
+ const llano={...g,height:()=>0}
  const candidates=select(plans,g)
  const checked=[]
  for(const q of porchPlots(map)){
@@ -436,7 +444,7 @@ export function setbacks(map,plans,index,known){
  // Subdivide the entire cadastral edge before substituting the measured
  // ends. Omitting the last bay would grant its frontage to its neighbour.
  const plots=groups(candidates,skip).filter(t=>!checked.some(q=>q.index===t.index))
-   .map(t=>rowPlot(t,g)).filter(t=>typeof t!=='string')
+   .filter(t=>!duplicada(t)).map(t=>rowPlot(t,medida(t)?llano:g)).filter(t=>typeof t!=='string')
  plots.push(...checked)
  alignPlots(plots)
  const library=[...gardens.plots,...patios.plots]
