@@ -14,12 +14,21 @@ export const apostol=24037703,flemingN=24872963,flemingC=468909341,flemingB1=468
  marjal=24748433,jardi=134576167,jardiMar=24748881,arrossars=24748882,jardiA=24884405,jardiB=24749003,jardiC=24884404,
  millars=24757063,porcar=134576169,porcarMar=24884467,sorolla=24757467,toll=24748424,mohinoC=23936283,mohinoD=467797840,
  moro=24748293,moroB=586081224,moroC=134636760,machado=24748296,delibes=24748363,nino=24748297,villahermosa=24757064,castellfort=24756977,castellnovo=24756979,
- bellido=24757469,enlace=24757567,ribera=24757562,riberaMar=586081118,vega=586081214,vegaMar=24758225,calderon=24758224,calderonMar=1553629388,blaumar=24758050,palmeral=24746931
+ bellido=24757469,enlace=24757567,ribera=24757562,riberaMar=586081118,vega=586081214,vegaMar=24758225,calderon=24758224,calderonMar=1553629388,blaumar=24758050,palmeral=24746931,
+ // Hacia la Ratlla, por el lado de tierra del Serradal.
+ serradalS=55378194,turina=24870548,sarasate=586081203,falla=586081198,granados=586081194,maza=586081200,torroba=223151941,tenerife=586081205,servicio=586081204,
+ murillo=24869434,soler=24869436,zuloaga=24869437,cati=24870817,calig=24870820,orpesa=24870821,montanejos=24870823,costur=24870825,sorita=400292210,
+ // Alrededor de Blaumar y los Tamarits.
+ blaumarN=586081212,calderonE=1185849410,tamaritsN=24748734,tamarits=1553629394,tamaritsS=24757468,camaron=24757565,riberaN=24884458,moroD=586081213,
+ peman=24758051,pemanO=1553629392,blasco=24758052,neruda=24758053,azorin=24758221,azorinE=1553629391,miro=24758222,miroE=1553629390,
+ benavente=24758223,benaventeE=1553629389,balaguerO=1553629393,balaguerT=55378197,villamalur=223151943,zucaina=223151944,alcudia=223151940,torralba=586081210,
+ arrossarsN=24748937,arrossarsE=24748936
 
-export const limites=[[140,900,3240,3530],[-395,140,3240,3600],[-170,0,3600,3660],[330,900,3530,3960],[396,900,3960,4330]]
+export const limites=[[-760,900,3240,4580]]
 export const enteras=new Set()
 export const enF3=(x,z)=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d)
-export const ejes=new Map()
+// El quiebro de Blaumar, redondeado como en la ortofoto.
+export const ejes=new Map([[blaumarN,[[-185,3543.9],[-187.2,3545.6],[-188.6,3547.8],[-189.1,3550.9],[-192.2,3580.2]]]])
 
 const fleming=[10,[[3500,2.7],[3960,2.3]],1.6,'b1-eje',[5.1,5.5]]
 const avenida=[10.6,2.05,2.05,'b1-eje',[5.5,5.5]]
@@ -49,13 +58,28 @@ export const calles=new Map([
  [villahermosa,[4.6,0,0,'b1',[3.7,2.5]]],[castellfort,[3.6,0,0,'b1',[2.2,2]]],[castellnovo,[4.2,0,0,'b1',[2.5,2.1]]],
  [bellido,[5.6,0,0,'b1',[2.9,3.1]]],[enlace,[5,0,0,'b1',[3,2.7]]],[ribera,[5.6,0,0,'b1',[2.9,3]]],[riberaMar,[5.6,.8,0,'b1',[3.4,2.6]]],
  [vega,[4.4,0,0,'b1',[2.3,2.3]]],[vegaMar,[5.2,0,0,'b1',[3.1,2.6]]],[calderon,[5,0,0,'b1',[2.8,2.5]]],[calderonMar,[5.4,0,0,'b1',[2.9,3.1]]],
- [blaumar,[4.8,0,.8,'b1',[2.4,2.4]]],[palmeral,[7.2,0,0,'b1-eje',[3.7,3.7]]],
+ [blaumar,[4.2,0,.9,'b1',[2.4,2.1]]],[palmeral,[7.2,0,0,'b1-eje',[3.7,3.7]]],
+ // El Serradal hacia el sur: dos carriles con línea de borde y arcén de 2 m a la derecha.
+ [serradalS,[5.2,0,0,'b1',[2.7,5.2]]],[turina,[4.8,0,0,'b1',[2.4,3.2]]],[sarasate,[4.2,0,.9,'b1',[2.1,2.7]]],[falla,[5,0,0,'b1',[2.5,3.2]]],
+ [granados,[4.6,0,0,'b1',[2.3,2.6]]],[maza,[4.4,0,0,'b1',[2.2,2.5]]],[torroba,[3.2,0,0,'b1',[1.6,2]]],[tenerife,[2,0,0,'b1',[2.3,1]]],[servicio,[3,0,0,'b1',[1.5,1.5]]],
+ [murillo,[4.4,0,0,'b1',[2.6,2.4]]],[soler,[3.4,0,0,'b1',[2.2,1.8]]],[zuloaga,[3.6,0,0,'b1',[2.8,2]]],[cati,[4.2,0,0,'b1',[2.4,2.1]]],[calig,[3.2,0,0,'b1',[2.3,1.6]]],
+ [orpesa,[2.8,0,0,'b1',[1.4,1.9]]],[montanejos,[5,0,0,'b1',[2.6,2.5]]],[costur,[2.6,0,0,'b1',[2.3,1.3]]],[sorita,[2.4,0,0,'b1',[1.8,1.2]]],
+ // Las de tierra llevan el firme de grava.
+ [blaumarN,[4.6,0,1,'b1',[2.3,2.6]]],[calderonE,[4,0,0,'b1',[2,2]]],[tamaritsN,[3,0,0,'b1',[2,1.5]]],[tamarits,[4.2,0,0,'b1',[2.6,2.1]]],[tamaritsS,[3.6,0,0,'b1-hormigon',[2.1,1.8]]],
+ [camaron,[5.2,0,0,'b1',[2.6,3.2]]],[riberaN,[5.2,0,0,'b1',[3.1,2.6]]],[moroD,[7,0,0,'b1',[4.5,4.5]]],
+ [peman,[5.6,0,0,'b1',[2.8,2.8]]],[pemanO,[3,0,0,'b1-hormigon',[1.5,2.5]]],[blasco,[4.4,0,0,'b1',[2.2,2.5]]],[neruda,[3.4,0,0,'b1-hormigon',[1.7,2.2]]],
+ [azorin,[3,0,0,'b1',[2.4,1.7]]],[azorinE,[4.8,0,0,'b1',[2.9,2.4]]],[miro,[4.4,0,0,'b1-hormigon',[2.2,2.8]]],[miroE,[4.8,0,0,'b1',[2.7,2.4]]],
+ [benavente,[3.6,0,0,'b1-hormigon',[1.8,2.5]]],[benaventeE,[5.2,0,.6,'b1',[2.6,2.6]]],[balaguerO,[4,0,0,'b1',[2,3]]],[balaguerT,[3.6,0,0,'b1',[2.2,2.4]]],
+ [villamalur,[3.4,0,0,'b1',[1.7,1.7]]],[zucaina,[3,0,0,'b1',[1.7,1.5]]],[alcudia,[2,0,0,'b1',[1,1]]],[torralba,[2,0,0,'b1-hormigon',[2,1]]],
+ [arrossarsN,[4,0,0,'b1',[3,2]]],[arrossarsE,[2.4,0,0,'b1',[1.2,2]]],
  // La avenida de Mohíno sigue igual que en Heliòpolis centro.
  [mohinoC,avenida],[mohinoD,avenida]
 ])
 export const ramales=[subeFleming,bajaFleming,entraMohino,cruzaFleming,rodea,mohinoO,mohinoE,giraBalaguer,serradalV]
 // Bahías que apartan el bordillo de la línea: los coches en ángulo.
-const bahias=[[apostol,1,3261,3292,5.2],[mohinoB,-1,190,243,7.3]]
+const bahias=[[apostol,1,3261,3292,5.2],[mohinoB,-1,190,243,7.3],[serradalS,1,3515,4571,5.2],
+ // Donde la calle da al campo no hay linde que medir.
+ [zuloaga,-1,79,174,2.7],[camaron,1,-138,-4,3.2],[azorin,-1,-409,-272,2.4],[cati,-1,51,185,2.4],[granados,1,197,406,2.6],[balaguerO,1,-420,-282,3]]
 // En el límite, la misma sección que Heliòpolis centro: Z, X, bordillo y trasdós
 // de la izquierda y de la derecha.
 fijos.push([mohinoC,3240,-38.9,5.41,7.46,5.45,7.47],[apostol,3240,247.7,3,3.9,2.75,3.2],[moro,3240,-215.8,4.43,7.62,3.4,7.31],
@@ -77,7 +101,7 @@ export const cunas=[
  [[154,3297],[168,3297.5],[183,3291],[195,3311],[213,3343],[180,3309]]
 ]
 export const pasos=[[flemingC,3658.5],[flemingC,3500.5],[flemingS,3898],[tasio,566.5],[tasio,449.8],[balaguer,537],[bassot,497.2],[bassot,326],
- [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826],[mohinoC,5.7],[mohinoD,133],[moro,3341.3],[machado,-368.5],[nino,3317.5]]
+ [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826],[mohinoC,5.7],[mohinoD,133],[moro,3341.3],[machado,-368.5],[nino,3317.5],[serradalS,4120]]
 const F=(id,k,...l)=>l.map(([a,b])=>fila(id,k,a,b))
 export const aparcamiento=[
  ...F(flemingC,-1,[3711,3705.5],[3684,3678.5],[3631.5,3626],[3573.5,3568],[3542,3536.5],[3517,3511.5],[3496,3490.5],[3467.5,3445.5],[3438,3432.5],[3400,3394.5],[3383,3377.5],[3362,3356.5],[3353,3347.5]),
@@ -117,6 +141,14 @@ export const aparcamiento=[
  ...F(villahermosa,-1,[-77.5,-83],[-93,-98.5],[-142.5,-148],[-155.5,-161]),...F(bellido,-1,[-55,-60.5],[-65,-85],[-109.5,-115],[-119.5,-125],[-128.5,-134]),
  ...F(enlace,1,[3515.5,3521]),...F(ribera,-1,[-101.5,-107],[-71.5,-77],[-50,-61.5]),
  ...F(mohinoC,-1,[71,65.5],[58.5,53]),...F(mohinoC,1,[70.5,65],[54.5,49]),
+ ...F(turina,1,[314,310],[298,293.5],[280,274.5],[266,261.5],[261,256.5],[256,251.5],[244.5,240.5],[239.5,235],[234.5,230.5],[222,216.5]),
+ ...F(sarasate,1,[307,302.5],[288,284],[269,265],[258,254],[246,241.5]),
+ ...F(falla,-1,[333.5,329],[320,315.5],[257.5,253],[238,232.5],[226,221.5],[215,210]),
+ ...F(camaron,-1,[-122.5,-120],[-104.5,-100.5],[-55.5,-51.5],[-37,-32.5]),...F(tamarits,-1,[3618,3622.5]),
+ ...F(murillo,1,[-53.5,-50],[-37,-33.5]),...F(zuloaga,1,[106,109.5]),...F(cati,1,[84,87],[130,133]),...F(montanejos,1,[70.5,74.5]),
+ // Este coche deja la calzada y se mete en el margen.
+ fila(orpesa,1,126,129,{borde:2.9}),
+ ...F(azorinE,-1,[-233.5,-228.5],[-222,-218.5]),...F(benaventeE,-1,[-246,-242.5],[-237,-233.5],[-213.5,-210],[-209,-205]),
  ...F(fortea,1,[471.5,482],[494.5,511],[529.5,535],[546.5,571])
 ]
 // Dentro de un cruce, o donde la tapia del chaflán llega al bordillo, no hay acera: [vía, lado (0, los dos), desde, hasta].
