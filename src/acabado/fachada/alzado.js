@@ -3,6 +3,7 @@ import {random} from '../../geo.js'
 import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
 import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {heredado} from './heredado.js'
 import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
@@ -10,8 +11,9 @@ import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 // huecos, zócalo, impostas, balcones, miradores, bajantes y alero. Lo que no
 // está en el registro (molduras finas, cables, aparatos) es estimado.
 const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=>n>=a&&n<=b
-// Elementos del registro que este constructor no sabe hacer.
-const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
+// Elementos del registro que este constructor no sabe hacer. Los dos últimos son
+// porches abiertos: ahí no hay muro.
+const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack','shelter','porticoSide']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
 const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}
@@ -189,6 +191,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  if(spec.gable)hastial(k,{spec:spec.gable,mitad,height})
  sueltas(k,spec,m,r)
  anadidos(k,spec,m,r)
+ yield
+ heredado(k,spec,m)
  yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)

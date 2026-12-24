@@ -206,6 +206,8 @@ export function* orientando(geometry,ejes,calzada=false){
 
 // Lo que hay entre el fondo de la acera y las casas, que era tierra lisa: un
 // firme que baja sin escalón desde la acera hasta la cota donde ya se pisaba.
+// `hondo` lo acorta en las calles con jardines: solo llega a la casa que esté a
+// esos metros, y no pavimenta lo que hay detrás de una valla.
 export function rellenos(...a){const g=rellenando(...a);for(;;){const r=g.next();if(r.done)return r.value}}
 // Lo mismo por pasos cortos, para levantarlo en marcha.
 export function* rellenando(ejes,calle,tapado,height){
@@ -219,7 +221,7 @@ export function* rellenando(ejes,calle,tapado,height){
      // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
      const s=e.largo*i/n,sin=suelo.vias&&!suelo.soloAceras&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
-     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+13;d+=.3){
+     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+(suelo.hondo??13);d+=.3){
        const [x,z]=en(d)
        if(invade(x,z))break
        if(tapado(x,z,0)){D=d+.2;break}
@@ -267,6 +269,7 @@ export function* rellenando(ejes,calle,tapado,height){
 // Lámina de usos: R, pie de las casas · G, manchas · B, árboles y hojas ·
 // A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en los cruces).
 // Por encima de 138 las bandas y bordillos que la cruzan no se dibujan.
+// `tierra` de la ficha, [x0,x1,lado]: tramos de su eje que dan a un solar abierto.
 export function lamina(map,ejes,small){
  // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
  const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
@@ -315,6 +318,16 @@ export function lamina(map,ejes,small){
      }
      const corte=Math.max(z0,Math.min(z1,limpiar?.z1??z0)),fuera=[4,3.3,2.6,1.9,1.2,.6,.2,-.1]
      calzadas(corte,z1,fuera);calzadas(z0,corte,[...fuera,-.34,-.6,-1])
+     const {tierra=[]}=calle.suelo
+     if(tierra.length){
+       // Solares sin valla: junto a la acera sigue habiendo tierra, no solera.
+       marco(b,z0,z1);b.globalCompositeOperation='source-over';b.fillStyle='#1a0000'
+       for(const [u0,u1,k] of tierra)for(const e of proximos)if(e.dueno===calle){
+         const n=Math.max(2,Math.ceil(e.largo/3)),l=Array.from({length:n+1},(_,i)=>e.largo*i/n).filter(s=>{const [u]=e.en(s,0);return u>u0&&u<u1})
+         if(l.length>1){trazo(b,[...l.map(s=>e.en(s,k*(e.fuera(s,k)+.1))),...l.reverse().map(s=>e.en(s,k*(e.fuera(s,k)+7)))],true);b.fill()}
+       }
+       b.restore()
+     }
      marco(b,z0,z1)
      b.fillStyle='#f00';b.strokeStyle='#b80000';b.lineWidth=2.6
      for(const p of cruces){trazo(b,p,true);b.stroke();b.fill()}

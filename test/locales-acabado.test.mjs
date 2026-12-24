@@ -26,9 +26,10 @@ test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=
  assert.match(texto('la-manduca'),/La Manduca/)
  assert.match(texto('optica-ana-marti'),/ÓPTICO/)
  assert.match(texto('florencia'),/F L O R E N C I A/)
- // Los tres comercios que se ven cerrados no tienen vidrio; el resto sí.
+ // Los que se ven cerrados no tienen vidrio; el resto sí. El quiosco de
+ // Giuliani's sale en las fotos con la persiana metálica echada.
  const sin=locales.filter(l=>!disponer(l.panel).huecos.length).map(l=>l.panel)
- assert.deepEqual(sin.sort(),['muebles-bellido','nacher','pinturas-benicassim'])
+ assert.deepEqual(sin.sort(),['giulianis-beach','muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)
    // La aseguradora entra por la esquina: basta con una puerta por comercio.
