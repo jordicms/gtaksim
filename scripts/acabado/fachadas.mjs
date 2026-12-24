@@ -2,7 +2,7 @@
 // calzada. La calle es una ficha de src/acabado/calles/ y su lista se guarda al lado. Mira desde la altura de la bici cada 7 m y guarda, por cada cara,
 // desde qué altura asoma. Al final dice si cabe en la memoria reservada.
 //   node scripts/acabado/fachadas.mjs sant-tomas   (unos 25 s; hay que
-//   repetirlo si cambian las casas de la calle)
+//   repetirlo si cambian las casas de la calle). Admite varias a la vez.
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {simulation} from '../../src/sim.js'
@@ -11,12 +11,18 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {axes} from '../../src/parcelasA/relieve.js'
 
-const id=process.argv[2],dir='src/acabado/calles/'+id+'/',file=dir+'caras.js'
-if(!id||!existsSync(dir+'calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
-if(!existsSync(file))writeFileSync(file,'export const caras={}\n')
-const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,z0=-1e9,z1=1e9,x0=-1e9,x1=1e9}=calle.fachadas.mirar
+const ids=process.argv.slice(2)
+for(const id of ids.length?ids:[''])if(!id||!existsSync('src/acabado/calles/'+id+'/calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
+for(const id of ids)if(!existsSync('src/acabado/calles/'+id+'/caras.js'))writeFileSync('src/acabado/calles/'+id+'/caras.js','export const caras={}\n')
 const data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
-const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q])).filter(([a])=>a[1]<z1&&a[1]>z0&&a[0]<x1&&a[0]>x0)
+const {claveDe}=await import('../../src/acabado/fachada/tramo.js')
+for(const id of ids)await mirar(id)
+async function mirar(id){
+const dir='src/acabado/calles/'+id+'/',file=dir+'caras.js'
+const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,z0=-1e9,z1=1e9,x0=-1e9,x1=1e9}=calle.fachadas.mirar
+// Con `trozos` una vía larga que empieza fuera del tramo entra solo en lo que cae dentro.
+const partir=([a,b])=>{const n=trozos?Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7):1,q=t=>[0,1].map(i=>a[i]+(b[i]-a[i])*t/n);return n<2?[[a,b]]:Array.from({length:n},(_,i)=>[q(i),q(i+1)])}
+const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).flatMap((q,i)=>partir([r.p[i],q]))).filter(([a])=>a[1]<z1&&a[1]>z0&&a[0]<x1&&a[0]>x0)
 if(!segs.length)throw Error('Ninguna vía se llama «'+nombre+'» en ese tramo')
 function eje(x,z){
  let b=1e9
@@ -36,7 +42,6 @@ for(const b of grupo)for(let i=0;i<b.p.length;i++){
  if(a.length>=1&&eje(x,z)<42)caras.push({b,i,a,m,x,z})
 }
 const vecinos=ojos.map(e=>muros.filter(m=>Math.min(Math.hypot(m.ax-e[0],m.az-e[2]),Math.hypot(m.bx-e[0],m.bz-e[2]),Math.hypot((m.ax+m.bx)/2-e[0],(m.az+m.bz)/2-e[2]))<62)),visibles={}
-const {claveDe}=await import('../../src/acabado/fachada/tramo.js')
 let n=0
 for(const {b,i,a,m,x,z} of caras){
  const q=a.point(0,0,1),nx=q[0]-x,nz=q[2]-z
@@ -74,6 +79,7 @@ writeFileSync(file,`// Generado por scripts/acabado/fachadas.mjs. No se edita a 
 // Cara (sus dos puntas y sus plantas): desde qué altura se ve, en decímetros.
 export const caras=${JSON.stringify(visibles).replace(/,"/g,',\n"')}
 `)
-console.log(n+' caras')
+console.log(id+': '+n+' caras')
+}
 // Con la lista ya escrita se cuentan los vértices en un proceso limpio.
-if(calle.fachadas&&readFileSync('src/acabado/calles/indice.js','utf8').includes('./'+id+'/'))process.stdout.write(execFileSync(process.execPath,['scripts/acabado/reserva.mjs',id]))
+if(ids.length===1&&readFileSync('src/acabado/calles/indice.js','utf8').includes('./'+ids[0]+'/'))process.stdout.write(execFileSync(process.execPath,['scripts/acabado/reserva.mjs',ids[0]]))

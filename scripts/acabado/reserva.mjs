@@ -13,7 +13,9 @@ import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,R
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
-const dentro=buildings.filter(b=>b?.p?.some(([x,z])=>suyas.some(({fachadas:{marco:q}})=>x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1)))
+// Más allá de lo que alcanza la versión lejana, una casa no pide sitio.
+const mia=suyas.find(c=>c.id===id)?.marco,LEJOS=300,llega=([x,z])=>!mia||x>mia.x0-LEJOS&&x<mia.x1+LEJOS&&z>mia.z0-LEJOS&&z<mia.z1+LEJOS
+const dentro=buildings.filter(b=>b?.p?.some(p=>llega(p)&&suyas.some(({fachadas:{marco:q}})=>p[0]>q.x0&&p[0]<q.x1&&p[1]>q.z0&&p[1]<q.z1)))
 const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
  const m=medidas(f.block,f.i,f.spec,f);f.o=m.a.point(0,0,0);f.u=m.a.point(1,0,0).map((v,i)=>v-f.o[i]);f.v=m.a.point(0,0,1).map((v,i)=>v-f.o[i]);f.mitad=m.mitad;f.largo=2*m.mitad;f.alto=m.a.height-m.bajo

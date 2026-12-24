@@ -16,5 +16,6 @@ import ferrandis152 from './ferrandis-152/calle.js'
 import santAntoni from './sant-antoni/calle.js'
 import esglesia from './esglesia/calle.js'
 import ajuntament from './ajuntament/calle.js'
+import creus from './creus/calle.js'
 
-export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament]
+export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus]

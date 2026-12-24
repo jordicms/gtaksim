@@ -38,6 +38,10 @@ export const sitios=[
  [-895.36,-525.34,2.151],[-913.62,-525.75,-.983],[-924.47,-532.91,-.987,2],[-940.92,-555.64,2.185,2],[-954.4,-552.33,-.983],
  [-918.67,-545.4,2.198,2],[-937.17,-557.69,2.226,2],
  [-960.61,-568.46,2.144],[-983.47,-571.41,-.992],[-998.78,-593.62,2.159],[-1017.11,-593.93,-.975],[-1024.61,-610.77,2.163],[-1043.32,-611.41,-.983]]
-export const muebles={formas:{aplique:[()=>aplique(),()=>aplique(true)]},vidrios:{aplique:vidrioAplique},
- sitios:(_,dentro)=>sitios.map(([x,z,a])=>({tipo:'aplique',p:[x,z],a,luz:true})).filter(t=>dentro(t.p))}
-export const luces=()=>sitios.flatMap(([x,z,a,n=1])=>Array(n).fill([x+X*cos(a),4,z+X*sin(a),'farol']))
+// Para cualquier calle sin farolas: los sitios los busca scripts/acabado/faroles.mjs.
+export const faroles=lista=>({
+ muebles:{formas:{aplique:[()=>aplique(),()=>aplique(true)]},vidrios:{aplique:vidrioAplique},
+   sitios:(_,dentro)=>lista.map(([x,z,a])=>({tipo:'aplique',p:[x,z],a,luz:true})).filter(t=>dentro(t.p))},
+ luces:()=>lista.flatMap(([x,z,a,n=1])=>Array(n).fill([x+X*cos(a),4,z+X*sin(a),'farol']))
+})
+export const {muebles,luces}=faroles(sitios)
