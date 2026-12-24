@@ -781,7 +781,10 @@ function pasa(ms){
    }
    // With one thumb the view comes round towards the side you walk to.
    if(input.stick&&!touch.looking&&!s.room&&!s.tour&&!s.dialog)s.angle+=touch.turn*1.45*dt
-   for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),input)
+   // Pasos iguales de un sesentavo, más o menos. Un cuadro de 16,7 ms daba dos:
+   // el segundo, de una fracción de milisegundo, costaba lo mismo que el primero.
+   const pasos=dt?Math.max(1,Math.ceil(dt*60-.3)):0
+   for(let i=0;i<pasos;i++)s.tick(dt/pasos,input)
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
      const scenic=s.tour?.walk&&!s.tour.airport&&!s.tour.streets&&!reduceMotion.matches&&(cam===0||glance&&cam===3)

@@ -167,8 +167,11 @@ export function radar(map,s,mobile=false){
      stroke(c,[fromDoor(-1.62,0),fromDoor(1.62,0)],s.bayDoor.open>.85?'#51e5b3':'#29323d',.54)
    }
    if(flat)for(const v of s.people)if(!s.bridge?.different(s.foot||s,v))dot(c,v.p,.5,'#fff')
-   for(const v of [...(s.parked||[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true,model:s.vehicle}]:[])]){
+   // En pequeño solo caben los de alrededor: el resto de la ciudad no se pinta.
+   const cabe=(Math.hypot(W,H)/2+(flat?H*.16:0))/k+4
+   for(const v of [...(s.cerca??s.parked??[]),...s.traffic,...(s.foot?[{p:s.car,a:s.parkAngle,active:true,model:s.vehicle}]:[])]){
     const {p,a,own,active,model}=v
+    if(Math.abs(p[0]-x)>cabe||Math.abs(p[1]-z)>cabe)continue
     if(s.bridge?.different(s.foot||s,active?s:v))continue
     if(s.underpass&&Math.abs(pass.station(...p))<4.35&&pass.lift(...p)>0)continue
     c.save();c.translate(...p);c.rotate(a);c.fillStyle=own?'#67fadc':model?.paint||(active?'#ff7538':'#152532')

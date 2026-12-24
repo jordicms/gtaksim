@@ -9,6 +9,7 @@ import {peatones} from './peatones.js'
 import {calles} from '../calles/indice.js'
 import {enAlguna} from '../piloto/zona.js'
 import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
+import {relevo,sube} from '../../relevo.js'
 
 // Peatones, terrazas y ciclista. Se quita con ?acabado=no.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small} una
@@ -51,14 +52,15 @@ export function montar({scene,renderer,camera,map,s,small}){
  return {
    lote,vecinos,mesas,yo,altura:(x,z)=>alto(x,z)+acera([x,z]),
    get triangulos(){return triangulos(lote)},
-   activar(v){on=v;if(!v){lote.visible=huellas.visible=false;mesas?.actualizar(camera,false,0);if(contacto)contacto.visible=true}},
+   activar(v){on=v;relevo.gente=false;if(!v){lote.visible=huellas.visible=false;mesas?.actualizar(camera,false,0);if(contacto)contacto.visible=true}},
    actualizar(rhythm,dentro){
      oculta()
      const dt=Math.min(.1,Math.max(0,s.t-antes));antes=s.t
-     if(!on||!dentro||!lote.listo||s.room){lote.visible=huellas.visible=false;if(contacto)contacto.visible=true;mesas?.actualizar(camera,false,rhythm.h);return}
+     if(!on||!dentro||!lote.listo||s.room){relevo.gente=lote.visible=huellas.visible=false;if(contacto)contacto.visible=true;mesas?.actualizar(camera,false,rhythm.h);return}
      lote.empieza();vecinos.pies.length=0;vecinos.empieza()
      monta.actualizar(s,dt,small?1:0)
-     const p=s.player();dentroZona=enZona(p,dentroZona?25:0)
+     // Al salir de la zona, este cuadro todavía es nuestro: el juego no los ha puesto.
+     const p=s.player(),era=relevo.gente;relevo.gente=enZona(p,dentroZona?25:0);dentroZona=relevo.gente||era
      mesas?.actualizar(camera,dentroZona,rhythm.h)
      const alcance=small?62:112,sillas=small?42:70
      const seVe=aPie(p)
@@ -79,6 +81,6 @@ export function montar({scene,renderer,camera,map,s,small}){
      for(let i=0;i<n;i++){
        const j=i*6,e=l[j+4];hm.makeRotationY(-l[j+3]);hm.scale(ve.set(.60*e*l[j+5],1,.72*e));hm.setPosition(l[j],l[j+1]+.014,l[j+2]);huellas.setMatrixAt(i,hm)
      }
-     huellas.instanceMatrix.needsUpdate=true
+     sube(huellas.instanceMatrix,n)
    }}
 }

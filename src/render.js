@@ -49,7 +49,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const level=poolDeck(p)
    return level==null?paving(p):level-upper(...p)
  }
- const actors=crowd(scene,upper,models,footSurface)
+ const actors=crowd(scene,upper,models,footSurface,false,true)
  const playerHeight=()=>s.bridge?.heightFor(s.foot||s)||upper
  const aircraft=map.airfield?aircraftView(scene,upper):null
  const impacts=effects(scene,(x,z)=>playerHeight()(x,z)),tracks=skidMarks(scene)

@@ -3,6 +3,7 @@
 //   npm run build && node scripts/acabado/movil.mjs [freno] [sitio,sitio] [segundos] [funciones]
 // Con `funciones` saca además las que más pesan, solo lo suyo y con lo que llaman.
 // Con el ordenador ocupado los tiempos suben: compara siempre antes y después.
+import {readFile} from 'node:fs/promises'
 import {abrir} from './navegador.mjs'
 const [,,freno='4',cuales='todos',segundos='6']=process.argv,funciones=process.argv.includes('funciones')
 // x, z, rumbo y metros por segundo.
@@ -11,6 +12,10 @@ const lista=(cuales==='todos'?Object.keys(sitios):cuales.split(',')).filter(k=>s
 const {p,ctx,avisos,cerrar}=await abrir({movil:true,legible:funciones,mas:'&diagnostico=1'+(process.env.BRISA_MAS||''),extra:"window.medidor=()=>diagnostic.crono\n"})
 const cdp=await ctx.newCDPSession(p)
 if(funciones){await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:500})}
+// De la línea de la página al archivo de donde sale.
+const lineas=funciones?(await readFile(new URL(p.url()),'utf8')).split('\n'):[],origen=[]
+let quien='';for(const [i,l] of lineas.entries()){const m=l.match(/^\s*\/\/ (?:src|node_modules)\/(.+\.js)$/);if(m)quien=m[1].split('/').slice(-2).join('/');origen[i]=quien}
+const de=i=>(origen[i]??'')+':'+(i+1)
 const frena=rate=>cdp.send('Emulation.setCPUThrottlingRate',{rate})
 for(const k of lista){
  const [x,z,a,v]=sitios[k]
@@ -39,15 +44,15 @@ for(const k of lista){
  if(r.parones)console.log('   '+r.quien.join(' | '))
  if(!funciones)continue
  const {profile}=await cdp.send('Profiler.stop')
- const nodos=new Map(profile.nodes.map(n=>[n.id,n])),propio=new Map(),total=new Map(),nom=c=>(c.functionName||'·')+':'+(c.lineNumber+1)
- const tiempo=new Map();profile.samples.forEach((id,i)=>tiempo.set(id,(tiempo.get(id)||0)+(profile.timeDeltas[i]||0)))
- ;(function baja(n,arriba){
-   const q=nom(n.callFrame),camino=arriba.includes(q)?arriba:[...arriba,q],t=(tiempo.get(n.id)||0)/1000/r.n
-   if(t){propio.set(q,(propio.get(q)||0)+t);for(const c of camino)total.set(c,(total.get(c)||0)+t)}
-   for(const h of n.children||[])baja(nodos.get(h),camino)
- })(profile.nodes[0],[])
- const top=(m,n)=>[...m].filter(([k])=>!/^\((root|program|idle)/.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>k+' '+v.toFixed(2)).join(' · ')
- console.log('   propio:',top(propio,30));console.log('   con lo que llama:',top(total,80))
+ const nodos=new Map(profile.nodes.map(n=>[n.id,n])),tiempo=new Map()
+ profile.samples.forEach((id,i)=>tiempo.set(id,(tiempo.get(id)||0)+(profile.timeDeltas[i]||0)/1000/r.n))
+ // Árbol de llamadas: junta las ramas iguales y calla lo que pesa poco.
+ const nombre=c=>(c.functionName||'·')+(c.url?' '+de(c.lineNumber):''),propio=new Map()
+ const junta=ids=>{const m=new Map();for(const id of ids){const n=nodos.get(id),q=nombre(n.callFrame),e=m.get(q)||{propio:0,hijos:[]};e.propio+=tiempo.get(id)||0;e.hijos.push(...n.children||[]);m.set(q,e)}
+   return [...m].map(([q,e])=>{const h=junta(e.hijos);propio.set(q,(propio.get(q)||0)+e.propio);return {q,propio:e.propio,h,total:e.propio+h.reduce((a,x)=>a+x.total,0)}}).sort((a,b)=>b.total-a.total)}
+ const saca=(l,n)=>{for(const x of l)if(x.total>=.12&&n<13&&!/^\((idle|program)/.test(x.q)){console.log('  '+' '.repeat(n)+x.total.toFixed(2)+(x.propio>.1&&x.h.length?' ('+x.propio.toFixed(2)+')':'')+' '+x.q);saca(x.h,n+1)}}
+ saca(junta(nodos.get(profile.nodes[0].id).children),0)
+ console.log('   propio: '+[...propio].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([q,v])=>q+' '+v.toFixed(2)).join(' · '))
 }
 if(process.argv.includes('informe')){await frena(1);await p.click('#mobileMeter',{force:true});await p.waitForTimeout(200);console.log(await p.evaluate(()=>document.querySelector('#mobileReport pre').textContent));await p.click('#mobileReport button');await p.waitForTimeout(300);console.log('botón:',await p.evaluate(()=>document.querySelector('#mobileReport button').textContent))}
 if(avisos().length)console.log(avisos().join('\n').slice(0,800))
