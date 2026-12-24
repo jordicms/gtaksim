@@ -1,6 +1,8 @@
 // Paredes sin acabado que se ven desde las calles terminadas, de más a menos vistas.
 //   node scripts/acabado/costados.mjs [calle…]     (sin nombres, todas)
-import {readFileSync} from 'node:fs'
+// Con GUARDA=2.2 escribe además las que pesan eso o más en caras-torres.js de
+// cada calle, con la altura desde la que asoman. Mismo formato que caras.js.
+import {readFileSync,writeFileSync} from 'node:fs'
 import {simulation} from '../../src/sim.js'
 import {survey} from '../../src/survey.js'
 import {recipe} from '../../src/blocks.js'
@@ -25,7 +27,7 @@ for(const calle of calles){
  for(const m of muros){
    const k=claveDe(m.b,m.i);if(hechas.has(k))continue
    const a=axes(m.b,m.i);if(a.length<1.5)continue
-   const o=a.point(0,0,0),v=a.point(0,0,1),nx=v[0]-o[0],nz=v[2]-o[2];let peso=0
+   const o=a.point(0,0,0),v=a.point(0,0,1),nx=v[0]-o[0],nz=v[2]-o[2];let peso=0,asoma=1e9
    ojos.forEach((e,j)=>{
      const d=Math.hypot(e[0]-o[0],e[2]-o[2]),cos=((e[0]-o[0])*nx+(e[2]-o[2])*nz)/d
      if(d>LEJOS||cos<.1)return
@@ -37,12 +39,18 @@ for(const calle of calles){
          const gx=w.ax-e[0],gz=w.az-e[2],t=(gx*ez-gz*ex)/den,s=(gx*dz-gz*dx)/den
          if(t>0&&t<.9992&&s>=0&&s<=1&&w.base<a.bottom+1.5)y=Math.max(y,e[1]+(w.top-e[1])/t)
        }
+       if(y<a.bottom+a.height-.1)asoma=Math.min(asoma,y-a.bottom)
        peso=Math.max(peso,(a.bottom+a.height-y)*a.length*cos/d**2*100)
      }
    })
-   if(peso>1.5&&!(total[k]?.peso>peso))total[k]={peso,calle:calle.id,donde:[o[0],o[2]].map(Math.round).join(),L:+a.length.toFixed(1),h:+a.height.toFixed(1),medida:!!m.b.elevations?.[m.i]}
+   if(peso>1.5&&!(total[k]?.peso>peso))total[k]={peso,asoma,calle:calle.id,donde:[o[0],o[2]].map(Math.round).join(),L:+a.length.toFixed(1),h:+a.height.toFixed(1),medida:!!m.b.elevations?.[m.i]}
  }
 }
 const l=Object.entries(total).sort((a,b)=>b[1].peso-a[1].peso)
 console.log(l.length+' paredes');const por={};for(const [,t] of l)por[t.calle]=(por[t.calle]??0)+1;console.log(por)
 for(const [k,t] of l.slice(0,+(process.env.CUANTAS??60)))console.log(t.peso.toFixed(1),t.calle,t.donde,'largo',t.L,'alto',t.h,t.medida?'medida':'',k)
+if(process.env.GUARDA)for(const id of new Set(l.map(([,t])=>t.calle))){
+ const suyas=l.filter(([,t])=>t.calle===id&&t.peso>=+process.env.GUARDA).map(([k,t])=>JSON.stringify(k)+':'+Math.max(0,Math.floor(t.asoma*10-3)))
+ writeFileSync(`src/acabado/calles/${id}/caras-torres.js`,'// Torres y traseras que asoman por encima de lo de delante. Sale de costados.mjs.\nexport const torres={'+suyas.join(',\n')+'}\n')
+ console.log(id,suyas.length)
+}
