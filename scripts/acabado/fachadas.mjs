@@ -19,7 +19,7 @@ const {claveDe}=await import('../../src/acabado/fachada/tramo.js')
 for(const id of ids)await mirar(id)
 async function mirar(id){
 const dir='src/acabado/calles/'+id+'/',file=dir+'caras.js'
-const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,tambien={},z0=-1e9,z1=1e9,x0=-1e9,x1=1e9}=calle.fachadas.mirar
+const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,tambien={},z0=-1e9,z1=1e9,x0=-1e9,x1=1e9,fondo=42}=calle.fachadas.mirar
 // Con `trozos` una vía larga que empieza fuera del tramo entra solo en lo que cae dentro.
 const partir=([a,b])=>{const n=trozos?Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7):1,q=t=>[0,1].map(i=>a[i]+(b[i]-a[i])*t/n);return n<2?[[a,b]]:Array.from({length:n},(_,i)=>[q(i),q(i+1)])}
 const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).flatMap((q,i)=>partir([r.p[i],q]))).filter(([a])=>a[1]<z1&&a[1]>z0&&a[0]<x1&&a[0]>x0)
@@ -29,7 +29,7 @@ function eje(x,z){
  for(const [[a,c],[d,e]] of segs){const L=(d-a)**2+(e-c)**2,t=Math.max(0,Math.min(1,((x-a)*(d-a)+(z-c)*(e-c))/L));b=Math.min(b,Math.hypot(x-a-(d-a)*t,z-c-(e-c)*t))}
  return b
 }
-const juntas=buildings.filter(b=>b?.p?.some(([x,z])=>eje(x,z)<60))
+const juntas=buildings.filter(b=>b?.p?.some(([x,z])=>eje(x,z)<fondo+18))
 const dentro=(x,z)=>juntas.some(({p})=>{let si=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if(p[i][1]>z!==p[j][1]>z&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])si=!si;return si})
 const ojos=[]
 for(const [a,b] of segs){
@@ -46,16 +46,16 @@ for(const b of grupo)for(let i=0;i<b.p.length;i++){
  const p=b.p[i],q=b.p[(i+1)%b.p.length],m={ax:p[0],az:p[1],bx:q[0],bz:q[1],top:b.base+b.h,base:b.base}
  muros.push(m)
  const a=axes(b,i),[x,,z]=a.point(0,0,0)
- if(a.length>=1&&eje(x,z)<42)caras.push({b,i,a,m,x,z})
+ if(a.length>=1&&eje(x,z)<fondo)caras.push({b,i,a,m,x,z})
 }
-const vecinos=ojos.map(e=>muros.filter(m=>Math.min(Math.hypot(m.ax-e[0],m.az-e[2]),Math.hypot(m.bx-e[0],m.bz-e[2]),Math.hypot((m.ax+m.bx)/2-e[0],(m.az+m.bz)/2-e[2]))<62)),visibles={}
+const vecinos=ojos.map(e=>muros.filter(m=>Math.min(Math.hypot(m.ax-e[0],m.az-e[2]),Math.hypot(m.bx-e[0],m.bz-e[2]),Math.hypot((m.ax+m.bx)/2-e[0],(m.az+m.bz)/2-e[2]))<fondo+20)),visibles={}
 let n=0
 for(const {b,i,a,m,x,z} of caras){
  const q=a.point(0,0,1),nx=q[0]-x,nz=q[2]-z
  let min=99,peso=0
  ojos.forEach((e,k)=>{
    const d=Math.hypot(e[0]-x,e[2]-z),cos=((e[0]-x)*nx+(e[2]-z)*nz)/d
-   if(d>60||cos<.08)return
+   if(d>fondo+18||cos<.08)return
    for(const f of [-.42,0,.42]){
      const p=a.point(f*a.length,0,.03),dx=p[0]-e[0],dz=p[2]-e[2]
      const tapan=[]

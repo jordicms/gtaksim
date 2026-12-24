@@ -38,6 +38,7 @@ const turquesa66=obra(1666,'F1666',{tone:'#ead0a6',trim:cal,hueco:arriba,bajo:ab
  3819:{plantas:[2,6.7],trim:turquesa,caras:{3:l=>({plain:false,eave:.55,trim:turquesa,
    loggias:[porche(l,0,2.7,[[.17,1.5,.8,1.65,'media','#ffffff',ferro],[.5,1.35,.06,2.75,'arco',nogal],[.83,1.5,.8,1.65,'media','#ffffff',ferro]],{n:4,post:.1,inside:'#ead0a6',lining:turquesa,guard:0}),
      porche(l,1,2.7,[[.17,1.3,.06,2.4,'persiana',cal],[.5,1.3,.06,2.4,'media'],[.83,1.3,.06,2.4,'persiana',cal]],{n:4,post:.1,inside:'#ead0a6',lining:turquesa,kind:'rombos',rail:turquesa})],
+   crestTone:'#efece3',crest:[[.27,.1],[.28,.92],[.32,.92],[.33,.5],[.42,.62],[.5,1.12],[.58,.62],[.67,.5],[.68,.92],[.72,.92],[.73,.1]],
    shades:[[.5,l-.5,.34,turquesa,0,0]]}),
    4:{ground:[reja(.5)],upper:[persiana(.5)]}}},
  3823:{teja:true,plain:false},3822:{teja:true,plain:false}
@@ -53,8 +54,8 @@ const paquita=obra(1667,'F1667',{tone:cal,trim:'#eee9dd',hueco:abajo,plain:true,
 const ocre='#e6bd4e'
 const pilares68=obra(1668,'F1668',{tone:cal,trim:cal,hueco:arriba,bajo:abajo,plain:true,paso:3.6},{
  3830:{plantas:[2,7],caras:{2:l=>({plain:false,eave:.5,
-   loggias:[porche(l,0,2.6,[[.16,1.9,.7,1.9,'arco',ocre],[.5,1.7,.06,2.7,'arco',ocre],[.84,1.9,.7,1.9,'arco',ocre]],{n:4,post:.12,inside:cal,lining:cal,guard:0}),
-     porche(l,1,2.6,[[.16,1.5,.06,2.4,'mallorquina',ocre],[.5,1.5,.06,2.4,'mallorquina',ocre],[.84,1.5,.06,2.4,'mallorquina',ocre]],{n:5,post:.1,inside:cal,lining:cal,kind:'forja',rail:ferro})]}),
+   loggias:[porche(l,0,2.6,[[.16,1.9,.7,1.9,'arco',ocre],[.5,1.7,.06,2.7,'arco',ocre],[.84,1.9,.7,1.9,'arco',ocre]],{n:4,post:.12,poste:'#1f2224',inside:cal,lining:cal,guard:0}),
+     porche(l,1,2.6,[[.16,1.5,.06,2.4,'arco',ocre],[.5,1.5,.06,2.4,'arco',ocre],[.84,1.5,.06,2.4,'arco',ocre]],{n:5,post:.1,poste:'#1f2224',inside:cal,lining:cal,kind:'forja',rail:ferro})]}),
    3:{ground:[],upper:[]},1:{ground:[reja(.5)],upper:[persiana(.5)]}}},
  3829:{plantas:[2,7.4],caras:{8:{ground:[reja(.2,.8),reja(.5,.8),reja(.8,.8)],upper:[persiana(.2,.9),persiana(.5,.9),persiana(.8,.9)]}}},
  3828:{teja:true,plain:false}
@@ -76,7 +77,7 @@ const fronton71=obra(1671,'F1671',{tone:'#ab9a7f',trim:cal,hueco:[1.1,'mallorqui
    loggias:[porche(l,0,2.7,[[.17,1.7,.7,2,'arco',cal],[.5,1.7,.06,2.75,'arco',cal],[.83,1.7,.7,2,'arco',cal]],{n:4,post:.12,inside:pardo,lining:turquesa,guard:0}),
      porche(l,1,2.7,[[.17,1.5,.06,2.6,'arco',cal],[.5,1.5,.06,2.6,'arco',cal],[.83,1.5,.06,2.6,'arco',cal]],{n:4,post:.12,inside:pardo,lining:turquesa,kind:'balaustre',rail:'#dfe8e2'})],
    shades:[[.5,l-.4,.4,turquesa,0,1]],
-   crest:[[.33,.1],[.36,.62],[.4,1.02],[.45,1.36],[.5,1.5],[.55,1.36],[.6,1.02],[.64,.62],[.67,.1]]})}},
+   crestTone:'#efece3',crest:[[.33,.1],[.36,.62],[.4,1.02],[.45,1.36],[.5,1.5],[.55,1.36],[.6,1.02],[.64,.62],[.67,.1]]})}},
  3838:{plantas:[2,7.6]},
  3836:{tone:cal,teja:true,plain:false},3837:{tone:cal,teja:true,plain:false}
 })

@@ -1,5 +1,5 @@
 import {mezcla,pano} from './piezas.js'
-import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,ventana} from './carpinteria.js'
+import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,ventana,portal,mallorquina,hojaLisa,reja} from './carpinteria.js'
 import {baranda,balcon,liso} from './vuelos.js'
 
 // Lo que corona o cuelga de una fachada fuera de sus huecos: antepechos,
@@ -159,6 +159,23 @@ export function sueltas(k,spec,m,r){
    k.caja(PIEDRA,{u:0,y:height-.01,w:2*mitad+.06,h:.07,v0:-d-.03,v1:.03,b:.01,o:{c:trim}})
  }
 }
+// El color de un hueco en arco es el de su madera o, si es claro, el del recerco.
+const esMadera=c=>{if(!c||c[0]!=='#')return false;const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return r>b*1.3&&r+g+b<400}
+// Arco rebajado sobre un hueco de galería: enjutas del muro y moldura con salmer.
+function arqueado(k,u,w,b,h,v,c,muro){
+ const n=k.fino?10:4,y=f=>b+h-h*.09-w*.62*(f-.5)**2,g=.13,z=v+.05,x=f=>u-w/2+w*f
+ for(let j=0;j<n;j++){
+   const p=j/n,q=(j+1)/n
+   k.cara(REVOCO,[[x(p),y(p),v],[x(q),y(q),v],[x(q),b+h,v],[x(p),b+h,v]],{c:muro,...liso,de:[0,0]})
+   k.cara(PIEDRA,[[x(p),y(p),z],[x(q),y(q),z],[x(q),y(q)+g,z],[x(p),y(p)+g,z]],{c})
+   k.cara(PIEDRA,[[x(p),y(p)+g,z],[x(q),y(q)+g,z],[x(q),y(q)+g,v-.05],[x(p),y(p)+g,v-.05]],{c})
+   k.cara(PIEDRA,[[x(p),y(p),v-.05],[x(q),y(q),v-.05],[x(q),y(q),z],[x(p),y(p),z]],{c})
+ }
+ for(const s of [-1,1]){
+   k.caja(PIEDRA,{u:u+s*(w/2+g/2),y:b,w:g,h:y(0)-b+.05,v0:v-.1,v1:z,o:{c}})
+   k.caja(PIEDRA,{u:u+s*(w/2+g/2+.02),y:y(0)+.03,w:g+.09,h:.09,v0:v-.1,v1:z+.03,o:{c}})
+ }
+}
 // Terrazas metidas en la fachada: suelo, techo, costados, fondo y barandilla.
 export function logia(k,g,r,encendida){
  const {l,r:d,b,t,x,w,d:hondo,inside='#957662',lining='#b29480',kind='barras',rail='#353837',guard=1.02,wall=.13,trim,y,n}=g,o=c=>({c,...liso,de:[0,0]})
@@ -168,12 +185,25 @@ export function logia(k,g,r,encendida){
  k.cara(PIEDRA,[[l,b,0],[d,b,0],[d,b,-hondo],[l,b,-hondo]],{c:'#a88672'})
  q([[l,b,-hondo],[d,b,-hondo],[d,t,-hondo],[l,t,-hondo]],inside)
  const c0=g.corta0??0,c1=g.corta1??0,X=x+(c0-c1)/2,A=w-c0-c1
- const v=-hondo+.05,hay=g.slots?g.slots.map(([f,a,yy,h,name,paint])=>[l+w*f,a,yy+(g.relative?y:0),h,name,paint]):
+ const v=-hondo+.05,hay=g.slots?g.slots.map(([f,a,yy,h,name,paint,metal])=>[l+w*f,a,yy+(g.relative?y:0),h,name,paint,metal]):
    Array.from({length:g.bay??1},(_,j)=>[X+((j+.5)/(g.bay??1)-.5)*A,A/(g.bay??1)*.72,b+.05,t-b-.32,g.blinds?.[n-(g.from??1)]?.[j]??g.blind??'media'])
- for(const [u,a,yy,h,name,paint] of hay){
+ for(const [u,a,yy,h,name,paint,metal] of hay){
    k.cara(VARIO,[[u-a/2,yy,-hondo+.004],[u+a/2,yy,-hondo+.004],[u+a/2,yy+h,-hondo+.004],[u-a/2,yy+h,-hondo+.004]],{c:encendida?'#8a7a66':'#3b3936',de:encendida?'encendido':'yeso',a:.3})
-   ventana(k,{x:u,w:a,b:yy,h,v,name:name==='persiana'?'cerrada':name,paint,r,encendida,puerta:h>1.7})
+   const q={x:u,w:a,b:yy,h,v,name:name==='persiana'?'cerrada':name,paint,r,encendida,puerta:yy-y<.32},madera=esMadera(paint)
+   if(name==='portal')portal(k,q)
+   else if(name==='arco'){
+     madera&&q.puerta?portal(k,q):ventana(k,{...q,name:madera?'nogal':'oscura',cortina:false})
+     arqueado(k,u,a,yy,h,v+.05,madera?trim:paint??trim,inside)
+   }else if(name==='mallorquina')mallorquina(k,{...q,v:v+.04})
+   else if(name==='liston'||name==='seccional')hojaLisa(k,q)
+   else ventana(k,q)
+   // Recerco de obra en las casas bajas; en los bloques va enrasado.
+   if(g.casa&&name!=='arco'){
+     for(const s of [-1,1])k.caja(PIEDRA,{u:u+s*(a/2+.045),y:yy,w:.09,h,v0:-hondo,v1:v+.055,o:{c:trim},sin:'at'})
+     k.caja(PIEDRA,{u,y:yy+h,w:a+.18,h:.09,v0:-hondo,v1:v+.06,o:{c:trim}})
+   }
+   if(metal)reja(k,{x:u,w:a,b:yy,t:yy+h},metal[0]==='#'?metal:undefined,'reja',v+.05)
  }
- for(const [f,p] of g.posts||[])k.caja(REVOCO,{u:l+w*f,y:b,w:p,h:t-b,v0:-p-.03,v1:-.03,o:{c:trim,...liso},fondo:true})
+ for(const [f,p] of g.posts||[])k.caja(REVOCO,{u:l+w*f,y:b,w:p,h:t-b,v0:-p-.03,v1:-.03,o:{c:g.poste??trim,...liso},fondo:true})
  if(guard>wall)baranda(k,[[l+.01,-.06],[d-.01,-.06]],b+.02,y+guard-b-.02,kind,rail)
 }

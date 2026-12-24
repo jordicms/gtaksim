@@ -46,7 +46,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const g of spec.loggias||[])for(let n=g.from??1;n<=(g.to??levels-1);n++){
    if(tienda&&!n)continue
    const y=n*level,x=at(g.t),fin=n===levels-1?height:y+level,l=Math.max(-mitad+.03,x-g.w/2),r=Math.min(mitad-.03,x+g.w/2)
-   logias.push({...g,n,y,x:(l+r)/2,w:r-l,l,r,b:g.walkIn&&!n?bajo:y+(g.wall??.13),t:fin-(g.soffit??.195),trim:spec.trim??blanco})
+   logias.push({...g,n,y,x:(l+r)/2,w:r-l,l,r,b:g.walkIn&&!n?bajo:y+(g.wall??.13),t:fin-(g.soffit??.195),trim:spec.trim??blanco,casa:levels<3})
  }
  // Dos terrazas que se juntan en la esquina: el hueco del fondo se aparta de
  // la otra para que las persianas no se crucen.
@@ -104,6 +104,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
+ // La mampostería vista es más oscura que el color que se apuntó para el muro.
+ if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c,...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){

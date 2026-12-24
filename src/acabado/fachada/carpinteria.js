@@ -9,7 +9,7 @@ export const tipos={
  carbon:{marco:'#34373b',baja:.22,lama:'#efe8d8'},cerrada:{marco:'#4a4643',baja:1,lama:'#ece5d5'},
  galeria:{marco:'#e6e1d5',baja:.7,lama:'#efe8d8',hojas:4},nogal:{marco:'#6f4a34',baja:.28,lama:'#d08a5e',madera:true},
  lacado:{marco:'#4a3a31',baja:.8,lama:'#a06a48'},sol:{marco:'#5e554a',baja:.97,lama:'#d7c5aa'},
- mallorquin:{marco:'#80593f',baja:0,madera:true,estera:true},vitrinas:{marco:'#3b403f',baja:0,lama:'#efe8d8',lisa:true}
+ oscura:{marco:'#4a4038',baja:0},mallorquin:{marco:'#80593f',baja:0,madera:true,estera:true},vitrinas:{marco:'#3b403f',baja:0,lama:'#efe8d8',lisa:true}
 }
 // Ventana o balconera en un plano: marco, hojas, cristal, visillo y persiana.
 export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.62}){
@@ -130,11 +130,11 @@ export function cancela(k,h,v,r){
  k.tubo(VARIO,[[x+w/2-.1,b+1.1,z+.025],[x+w/2-.1,b+1.1,z+.06],[x+w/2-.2,b+1.1,z+.06]],.009,{c:'#c0a05c',de:'laton'})
 }
 // Reja fija delante de una ventana de la planta baja.
-export function reja(k,h,c=forja,kind='reja'){
- const {x,w,b,t}=h,z=.045,o={c,de:'hierro'}
+export function reja(k,h,c=forja,kind='reja',pared=0){
+ const {x,w,b,t}=h,z=pared+.045,o={c,de:'hierro'}
  for(const y of [b+.04,(b+t)/2,t-.06])k.caja(VARIO,{u:x,y,w:w+.08,h:.03,v0:z-.006,v1:z+.006,o})
  pano(k,[x-w/2,b+.01,z],[x+w/2,b+.01,z],t-b-.02,kind,c)
- if(k.fino)for(const s of [-1,1])for(const y of [b+.055,t-.045])k.caja(VARIO,{u:x+s*(w/2+.03),y:y-.012,w:.024,h:.024,v1:z,o})
+ if(k.fino)for(const s of [-1,1])for(const y of [b+.055,t-.045])k.caja(VARIO,{u:x+s*(w/2+.03),y:y-.012,w:.024,h:.024,v0:pared,v1:z,o})
 }
 // Puerta de garaje de paños horizontales y puertas de tabla vertical.
 export function hojaLisa(k,{x,w,b,h,v,name,paint}){
