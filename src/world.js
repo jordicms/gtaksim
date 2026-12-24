@@ -403,9 +403,11 @@ export function buildWorld(scene,map,height,props,options={}){
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt,survey.trees,scene,options.small)
-  const stream=blockStream(scene,volumes,(root,group,cx,cz,size)=>{
+  const stream=blockStream(scene,volumes,function* (root,group,cx,cz,size){
     landmarks(root,cx,cz,size,height,materials)
-    const land=area(root,cx,cz)
+    yield
+    const land=yield* area.pasos(root,cx,cz)
+    yield
     if(land.p.length)land.paint(root,groundMap)
   },zones,!!map.airfield)
   for(let j=0;j<3;j++)pine(-8,-12-j*4,5+rng()*2)

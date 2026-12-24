@@ -67,6 +67,7 @@ export function warmPrograms(renderer,scene,camera){
    if(o.material!==m&&!Array.isArray(o.material))return
    uno.o=o;renderer.compile(uno,camera,scene);cuenta.pedidos++
    f.programa=renderer.properties.get(m).currentProgram
+   m.map?.userData.adelanta?.()
  }
  // Se llama con el destino del dibujo ya puesto: el sombreador depende de él.
  function paso(){

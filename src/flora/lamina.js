@@ -3,9 +3,10 @@ import * as T from 'three'
 // Láminas recortadas de hojas. Un lienzo pierde el color de lo transparente y
 // de lejos los bordes salen negros; aquí lo vacío lleva el tono medio de la hoja.
 // `draw` debe dar siempre el mismo dibujo: si se pierde la gráfica se repite.
-export function lamina(draw,w=512,h=w){
- const pinta=()=>{
-   const c=document.createElement('canvas');c.width=w;c.height=h
+// Con `receta` se puede pintar antes en el trabajador: allí no para el juego.
+export const pintor={pide:null}
+export function pintaLamina(draw,w,h,c=document.createElement('canvas')){
+   c.width=w;c.height=h
    const x=c.getContext('2d',{willReadFrequently:true});draw(x,w,h)
    const a=x.getImageData?.(0,0,w,h)?.data,b=new Uint8Array(w*h*4)
    c.width=c.height=1
@@ -20,11 +21,18 @@ export function lamina(draw,w=512,h=w){
      b[j+3]=a[i+3]
    }
    return b
- }
- let datos
+}
+export function lamina(draw,w=512,h=w,receta=null){
+ const pinta=()=>pintaLamina(draw,w,h)
+ let datos,pedida=!receta,subida=false
  const t=new T.DataTexture(null,w,h)
  Object.defineProperty(t.image,'data',{configurable:true,enumerable:true,get:()=>datos??=pinta(),set(v){datos=v}})
- t.onUpdate=()=>{datos=null}
+ t.onUpdate=()=>{datos=null;pedida=subida=true}
+ // Si el dibujo se necesita antes de que vuelva, se pinta aquí como siempre.
+ t.userData.adelanta=()=>{
+   if(pedida||!pintor.pide)return
+   pedida=true;pintor.pide(receta,d=>{if(d&&!subida)datos??=d})
+ }
  t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=true;t.anisotropy=4
  t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter
  t.needsUpdate=true
