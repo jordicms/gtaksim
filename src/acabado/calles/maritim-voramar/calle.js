@@ -1,5 +1,6 @@
 import {caras} from './caras.js'
 import {montar,luces} from './hotel.js'
+import vista from './vista.js'
 
 // Extremo norte del paseo: la plaza del hotel Voramar, con su aparcamiento, el
 // arranque de la Avinguda de Barcelona y la terraza. El hotel va aparte, en
@@ -7,7 +8,7 @@ import {montar,luces} from './hotel.js'
 const vias=[45561371,24030997,24030998,839714417,866472330,586081338]
 export default {
  id:'maritim-voramar',nombre:'Passeig Marítim, plaza del Voramar',
- marco:{x0:-110,x1:22,z0:-1775,z1:-1670},
+ marco:{x0:-110,x1:22,z0:-1775,z1:-1670},vista,
  fachadas:{caras,marco:{x0:-150,x1:40,z0:-1800,z1:-1655},mirar:{nombre:'Pilar Coloma',trozos:true,z0:-1760,z1:-1662,fondo:75}},
  suelo:{vias,tramo:{x0:-110,x1:22,z0:-1775,z1:-1668.6},soloAceras:true,
    // Isleta entre las dos calles y rincón junto a la tapia: en la ortofoto son losa.
