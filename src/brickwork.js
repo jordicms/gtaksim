@@ -22,7 +22,7 @@ function facing(scene,color){
        c.fillStyle='#80b0f6';c.fillRect(x+1,y+1,u-2,1.35)
        c.fillStyle='#8050f6';c.fillRect(x+1,y+v-2,u-2,1.35)
      }
-   },512,384)
+   },512,384,false)
    if(normal)map.colorSpace=T.NoColorSpace
    return map
  }

@@ -7,8 +7,8 @@ const V=(x,y,z)=>new T.Vector3(x,y,z)
 
 // Una rama con hojas pequeñas de verdad: bordes finos y huecos entre ellas.
 function mapaHojas(){
- const r=random(4411)
  const t=texture((c,w)=>{
+   const r=random(4411)
    c.clearRect(0,0,w,w);c.lineCap='round'
    const hoja=(x,y,a,l,g)=>{
      const u=cos(a)*l,v=sin(a)*l,n=g*l
@@ -39,8 +39,8 @@ function mapaHojas(){
  return t
 }
 function mapaCorteza(){
- const r=random(612)
  return texture((c,w,h)=>{
+   const r=random(612)
    c.fillStyle='#6d5f51';c.fillRect(0,0,w,h)
    for(let i=0;i<900;i++){
      let x=r()*w,y=r()*h;const l=18+r()*70,oscuro=r()<.56

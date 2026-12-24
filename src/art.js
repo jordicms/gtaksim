@@ -11,19 +11,20 @@ export const matojo=maciza(ball,'Matojo',true),seto=maciza(box,'Seto macizo'),hi
 const triangle=new T.Shape()
 triangle.moveTo(-.5,0);triangle.lineTo(.5,0);triangle.lineTo(0,1);triangle.lineTo(-.5,0)
 export const gable=new T.ExtrudeGeometry(triangle,{depth:.052,bevelEnabled:false})
-export function texture(draw,w=512,h=w){
+export function texture(draw,w=512,h=w,suelta=true){
   function paint(){
     const c=document.createElement('canvas');c.width=w;c.height=h
     draw(c.getContext('2d'),w,h);return c
   }
   const t=new T.CanvasTexture(paint());t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
-  if(w*h>=lentPixels)lend(t,paint)
+  if(suelta&&w*h>=lentPixels){t.userData.puntos=w*h;lend(t,paint)}
   return t
 }
 // Una lámina grande ocupa lo mismo en su lienzo que en la gráfica. Tras subirla
 // se suelta el lienzo. Si hay que volver a subirla (contexto perdido), se pinta
 // otra vez: draw debe dar siempre el mismo dibujo, con su azar dentro.
-export const lentPixels=512*512
+// Quien siga pintando en su lienzo (el cuadro del avión) pide que no se suelte.
+export const lentPixels=384*256
 function lend(t,paint){
   let sheet=t.source.data
   Object.defineProperty(t.source,'data',{configurable:true,enumerable:true,

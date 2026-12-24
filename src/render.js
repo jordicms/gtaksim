@@ -104,7 +104,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  graphics?.attach?.({scene,camera,renderer,sun,fill,world})
  const sitios=quieto(scene),antelar=warmPrograms(renderer,scene,camera)
  lucesApagadas()
- const envio=llamadas(renderer,scene)
+ const envio=llamadas(renderer,scene,{movil:mobile})
  let resolution
  function buffer(high){
    const lens=s.photos.lens

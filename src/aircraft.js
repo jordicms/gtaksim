@@ -143,7 +143,7 @@ export function clubAircraft(b,height,stands){
 }
 
 function panel(root){
- const strip=texture(()=>{},1024,224)
+ const strip=texture(()=>{},1024,224,false)
  const dial=new T.Mesh(new T.PlaneGeometry(1.13,.238),new T.MeshBasicMaterial({map:strip}))
  dial.position.set(0,1.373,-1.011);root.add(dial)
  const ctx=strip.image.getContext('2d')

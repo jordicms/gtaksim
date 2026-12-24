@@ -7,8 +7,8 @@ import {stoneMaterial} from './pbr.js'
 // Each floor gets its own metre-aligned UVs, not a texture per table.
 // Use the same relief shader as the streets on the other side of town.
 function flagstones(regular){
- const rng=random(8471)
  const map=texture((c,w)=>{
+   const rng=random(8471)
    const n=regular?9:7,span=w/n,r=(regular?0:.46)*span
    const pts=Array.from({length:n*n},()=>[(rng()-.5)*r,(rng()-.5)*r])
    const vertex=(x,y)=>{

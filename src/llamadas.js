@@ -1,3 +1,4 @@
+import {desalojo} from './desalojo.js'
 import {BufferGeometry,ShaderChunk,Vector3} from 'three'
 
 // Three manda en cada cuadro mucho que no cambia nada en pantalla, y en un
@@ -70,14 +71,15 @@ export function fichas(){
  }
 }
 
-export function llamadas(renderer,scene){
+export function llamadas(renderer,scene,{movil=false}={}){
  if(quitado())return
- const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas()
+ const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo()
  let mirar=true
  renderer.renderBufferDirect=function(camera,de,g,m,o,grupo){
    // Un lote sin nada a la vista no dibuja, pero se preparaba igual.
    if(activo&&(o.isInstancedMesh?o.count===0:o.isBatchedMesh&&o._multiDrawCount===0))return
    if(o.isInstancedMesh)g=activo?suya(o,g):g.madre??g
+   if(sale)sale.visto(o,g)
    const r=directo.call(renderer,camera,de,g,m,o,grupo),p=renderer.properties.get(m)
    m.turno=p.currentProgram?.id
    if(mirar&&p.uniforms?.pointLights&&m.lights!==false){
@@ -92,6 +94,7 @@ export function llamadas(renderer,scene){
    mirar=true
    if(!activo||sc!==scene||scene.children===vistas)return render.call(renderer,sc,camera)
    conLoVisto(()=>render.call(renderer,sc,camera))
+   if(sale)sale.cuadro()
  }
  // Preparar un sombreador recorre la escena en busca de las luces.
  renderer.compile=function(que,camera,de=null){
