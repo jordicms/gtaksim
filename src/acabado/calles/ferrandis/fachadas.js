@@ -8,7 +8,7 @@ const reparte=(L,paso,min=1)=>{const n=Math.max(min,Math.round(L/paso));return A
 const filas=(ts,w,tipos,a,b)=>ts.map((t,j)=>[t,w,tipos[j%tipos.length],a,b])
 
 // Terrazas corridas con antepecho de color y cristal al fondo.
-function torre({tone,franja,trim='#f3ead9',rail='#4a3a30',fondo=1.15,muro=.6,soffit,guard=1.02,ventana='vidrio',chica=['media','vidrio','cerrada'],blanca}){
+export function torre({tone,franja,trim='#f3ead9',rail='#4a3a30',fondo=1.15,muro=.6,soffit,guard=1.02,ventana='vidrio',chica=['media','vidrio','cerrada'],blanca}){
  return ({L,mar,levels,desde})=>{
    const base={trim,tone,source:'estimado',plain:true,ground:[],upper:[],eave:.1}
    if(L<1.7)return base
@@ -35,7 +35,7 @@ const ladrillo=torre({tone:'#c98f6c',franja:'#f0e6d3',rail:'#f0ebdf',muro:.3,ven
 
 // Villas y casas de una o dos plantas: enlucido claro, reja y persiana.
 const cales=['#f4efe2','#f1e6cf','#ece0c8','#f6f1e6','#efd9bd']
-function villa({L,levels,desde,r}){
+export function villa({L,levels,desde,r}){
  const tone=cales[Math.floor(r*cales.length)],base={tone,trim:'#fbf7ec',source:'estimado',teja:true,eave:.32,plain:false,dado:['#c9b698',.62]}
  if(desde>.9)return {...base,dado:undefined,ground:[],rows:Array.from({length:levels-1},()=>[])}
  if(L<2)return {...base,ground:[],upper:[]}

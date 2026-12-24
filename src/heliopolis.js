@@ -8,7 +8,7 @@ import {crossingSign} from './coastProps.js'
 
 // Local chainage follows the CV-1502 centre line. Positive offsets face the sea.
 export const endPromenade=endRatlla
-const access=z=>junction(z)||[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
+export const access=z=>junction(z)||[2846.7,2964.6,3077.5,3201.4].some(t=>Math.abs(t-z)<4.4)
 export const inPromenade=(x,z)=>z<=endBassot?z>=2805.5&&Math.abs(x-185.2-.627*(z-2987.34))<16:inRatlla(x,z)
 const avenue=id=>id===55378185||id===664892697
 export const isPromenade=(id,a,b)=>avenue(id)&&Math.min(a[1],b[1])>=2805.5&&Math.max(a[1],b[1])<=endPromenade
@@ -35,7 +35,7 @@ export function mohinoFrontage(){
  }
  return runs
 }
-const crossings=map=>map.crossings.filter(p=>isCoastCrossing(...p)).map(p=>p[1])
+export const crossings=map=>map.crossings.filter(p=>isCoastCrossing(...p)).map(p=>p[1])
 export function coastCrossings(map){
  const at=crossSection(map)
  return crossings(map).filter(z=>z>=startBassot).sort((a,b)=>a-b).map(z=>{

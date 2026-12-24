@@ -40,18 +40,20 @@ function calentar({scene,renderer,camera},mallas){
  }))
  renderer.compileAsync(g,camera,scene).catch(()=>{})
 }
-export function avenida({z0,z1,arena:playa,propio}){
+// `perfil` da otro plano con su suelo y sus piezas: lo usan los dos extremos.
+export function avenida({z0,z1,arena:playa,propio,perfil}){
  return function* montar(ctx){
-   const {scene,map,mat,small,camera,s,almacen}=ctx,survey=map.street||map.inland,{height,terrers:plan,eurosol}=survey,r=random(Math.round(z0*7))
+   const {scene,map,mat,small,camera,s,almacen}=ctx,survey=map.street||map.inland,{height}=survey,plan=perfil?perfil(ctx,[z0,z1]):survey.terrers,eurosol=perfil?undefined:survey.eurosol,r=random(Math.round(z0*7))
    obraMat??=materialObra(mat.uniforms,small);arenaMat??=materialArena(mat.uniforms,small)
    calentar(ctx,[[obraMat,{position:3,normal:3,uv:2,color:4,obra:2}],...playa?[[arenaMat,{position:3,normal:3,uv:2,cubre:1}]]:[]])
-   const o=new Obra(height),rotulos=new Letreros(),plantas={lista:[],r},fuera=[],tz=(x,z)=>localPoint(plan.at,x,z),en=z=>z>=z0&&z<z1
+   const o=new Obra(height),rotulos=new Letreros(),plantas={lista:[],r},fuera=[],tz=plan.tz??((x,z)=>localPoint(plan.at,x,z)),en=z=>z>=z0&&z<z1
    // Hueco orientado del que se quitan las piezas sueltas del juego.
    const quita=(q,w,l,y0=.02,y1=3,{rotulo=true}={})=>fuera.push({x:q[0],z:q[1],c:Math.cos(q[2]||0),s:Math.sin(q[2]||0),w:w/2,l:l/2,y0,y1,rotulo,R:Math.hypot(w,l)/2})
-   yield* firme(o,plan,height,[z0,z1])
+   if(perfil)yield* plan.hacer({o,quita,plantas,height,r,small,tz,luces:ctx.world.lights})
+   else yield* firme(o,plan,height,[z0,z1])
    yield
    // BUS en la calzada: pintura plana donde el juego pone listones.
-   for(const f of plan.features)if(f.kind==='bus_stop'&&en(f.z)&&f.z<2410){
+   for(const f of plan.features??[])if(f.kind==='bus_stop'&&en(f.z)&&f.z<2410){
      const k=Math.sign(f.d),z=f.z+4*k,d=.84*k
      quita(plan.at(z+k*.5,d+k*.78),2.3,1.9,-.02,.06)
      ;['111101110101111','101101101101111','111100111001111'].forEach((g,j)=>{for(let i=0;i<15;i++)if(g[i]==='1'){
@@ -61,7 +63,7 @@ export function avenida({z0,z1,arena:playa,propio}){
    }
    // Farolas: báculo gris con brazo corto, donde ya alumbran las del juego.
    const farolas=[]
-   for(const [x,y,z] of ctx.world.lights){
+   if(!perfil)for(const [x,y,z] of ctx.world.lights){
      if(z<z0-6||z>z1+6||Math.abs(y-height(x,z)-6.151)>.02)continue
      const [t,d]=tz(x,z);if(!en(t)||Math.abs(d-inland(t)-1.03)>.15)continue
      const q=plan.at(t,d-1.34);farolas.push(q);quita(q,1.1,.6,.02,6.6);quita(plan.at(t,d-.3),2.6,.6,6,6.6)
@@ -73,7 +75,7 @@ export function avenida({z0,z1,arena:playa,propio}){
    }
    yield
    // Cierres de parcela a los dos lados.
-   if(!propio?.cierres)for(const f of plan.fences){
+   if(!propio?.cierres&&!perfil)for(const f of plan.fences){
      if(!en(f.z))continue
      const q=plan.at(f.z,f.d),l=Math.hypot(...[0,1].map(i=>plan.at(f.a,f.d)[i]-plan.at(f.b,f.d)[i]))+.02
      quita(q,.62,l+.5,.02,2.35);cierre(o,q,l,f.side,f.type,plantas)

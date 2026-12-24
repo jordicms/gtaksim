@@ -42,9 +42,17 @@ import maritimVoramar from './maritim-voramar/calle.js'
 import maritimJimena from './maritim-jimena/calle.js'
 import maritimBaladres from './maritim-baladres/calle.js'
 import maritim1495 from './maritim-1495/calle.js'
+import ferrandisZ560 from './ferrandis-z560/calle.js'
+import ferrandisZ880 from './ferrandis-z880/calle.js'
+import ferrandisZ2980 from './ferrandis-z2980/calle.js'
+import ferrandisZ3250 from './ferrandis-z3250/calle.js'
+import ferrandisZ3530 from './ferrandis-z3530/calle.js'
+import ferrandisZ3820 from './ferrandis-z3820/calle.js'
+import ferrandisZ4130 from './ferrandis-z4130/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
  ferrandis94,ferrandis110,ferrandis170,ferrandis186,
  maritimArtolaSud,maritimArtolaNord,maritimColoma955,maritimColoma1195,maritimColoma1430,maritimColoma1670,maritimVoramar,
- maritimJimena,maritimBaladres,maritim1495]
+ maritimJimena,maritimBaladres,maritim1495,
+ ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130]
