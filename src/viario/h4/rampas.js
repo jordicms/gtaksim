@@ -10,7 +10,7 @@ const hastaElBancal=[[-4554.5,608.3],[-4523.6,594.9],[-4504.8,583.1],[-4496.9,57
 export const rampas=[
  via([v.monasterio,v.bajada],.2,[ejes.get(v.monasterio),hastaElBancal],true),via([v.plaza],.08),via([v.jardin,v.entrada],.2),via([v.explanada],.08),via([v.atajo],.12),
  via([v.empedrado],.24),via([v.huerta],.2),via([v.levante],.12),via([v.cuadra],.14),
- via([v.alta],.2),via([v.altaFondo],.2),
+ {...via([v.alta],.2),cede:1},via([v.altaFondo],.2),
  via([v.centro],.17),via([v.centroNorte],.15),via([v.deposito],.12),via([v.centroCoches],.12),
  via([v.bartola],.2),via([v.albercas],.16),via([v.masia],.2),
  sendero(525967534,1.6,[[-4664.1,1234],[-4658.9,1232],[-4653.8,1223.7],[-4653,1212.1],[-4662,1201],[-4673.1,1195.4],[-4677.2,1190.8]],true),

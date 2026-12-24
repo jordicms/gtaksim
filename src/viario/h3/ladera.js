@@ -101,8 +101,8 @@ export function ladera(roads,base){
    }
    return {y:t/w,peso,d:Math.min(...v.map(o=>o.d-o.r.llano)),v}
  }
- for(const {ids,ejes,w,tope=.2,fija} of filas){
-   const r={orden:perfiles.length,llano:w/2+arcen,radio:w/2+arcen+talud}
+ for(const {ids,ejes,w,tope=.2,fija,cede=.2} of filas){
+   const r={orden:perfiles.length,llano:w/2+arcen,radio:w/2+arcen+talud,cede}
    const p=r.puntos=estaciones(ids.map((id,i)=>ejes?.[i]??vias.get(id).p)),fijos=new Set()
    p.forEach((q,i)=>{
      q.y=base(q.x,q.z)
@@ -130,7 +130,10 @@ export function ladera(roads,base){
    if(!c)return h
    const fuera=Math.max(0,c.d)
    let cede=1
-   for(const p of carretera)cede=Math.min(cede,suave((p.distance(x,z)-p.half-.2)/(2.1+fuera)))
+   // `cede`: metros que un camino que llega en alto deja libres junto a la carretera. El
+   // suelo va en triángulos de tres metros y asomaría por el borde del asfalto.
+   const deja=c.y>h?Math.max(...c.v.map(o=>o.r.cede)):.2
+   for(const p of carretera)cede=Math.min(cede,suave((p.distance(x,z)-p.half-deja)/(2.1+fuera)))
    return h+(c.y-h)*c.peso*cede
  }
  // El suelo pintado va en triángulos de tres metros. Al pie del talud de arriba baja
