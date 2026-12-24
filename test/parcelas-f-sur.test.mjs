@@ -10,6 +10,9 @@ import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosFSur} from '../src/parcelasF/sur/alzados.js'
 import {limitesFSur,cortesFSur} from '../src/parcelasF/sur/cierres.js'
 import {enF3} from '../src/viario/f3/secciones.js'
+import {porchRows} from '../src/porchRows.js'
+import {patioRows} from '../src/patioRows.js'
+import {painterGates} from '../src/painterGates.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
@@ -46,6 +49,18 @@ test('F sur · las piezas de rejas, hojas y barandas existen en la lámina',()=>
  for(const [,,,,spec]of alzadosFSur)JSON.stringify(spec,(k,v)=>{if(['rail','kind'].includes(k))names.add(Array.isArray(v)?v[0]:v);return v})
  const propias=['calada','lisa','puntas']
  for(const name of names)if(typeof name==='string'&&!propias.includes(name)&&/^[a-zA-Z]+$/.test(name)&&!known.has(name))assert.doesNotThrow(()=>tile(surface,name,[0,0,0],[1,0,0],[1,1,0],[0,1,0]),name)
+})
+test('F sur · no se tapan los edificios ni las tapias con diseño propio',()=>{
+ const casas=new Set([...porchRows,...patioRows].flatMap(t=>t.homes.flatMap(([b,,...partes])=>[b,...(porchRows.includes(t)?partes:[])])))
+ for(const [bu]of alzadosFSur)assert.ok(!casas.has(bu),'Tapado '+bu)
+ // Los patios de Sarasate, Delibes y los pintores ya traen su tapia.
+ const tapias=[...map.street.obstacles.filter(o=>o.patio==='front'),...painterGates(map).obstacles].map(o=>o.p)
+ assert.ok(tapias.length>40)
+ // Las hileras de porches (Turina y Machado) tienen jardín, tapia y portón.
+ const jardines=map.street.setbacks.plots.filter(t=>t.home&&enF3(...t.fence[0]))
+ assert.ok(jardines.length>=28)
+ for(const r of rows)for(let u=.15;u<r.length;u+=.3)for(const v of [0,.1,.2])for(const t of jardines)assert.ok(!inside(t.fence,...r.point(u,v)),'Tapia doble '+r.id)
+ for(const r of rows)for(let u=.3;u<r.length;u+=.6)for(const p of tapias)assert.ok(!inside(p,...r.point(u,.1)),'Tapia doble '+r.id)
 })
 test('F sur · los cierres no atraviesan las casas ni repiten valla genérica',()=>{
  assert.equal(rows.length,limitesFSur.length)

@@ -33,9 +33,9 @@ window.foto=async t=>{
 }
 `
 const camara={name:'aire',setup(b){b.onLoad({filter:/\/src\/render\.js$/},async({path})=>{
- const c=await readFile(path,'utf8'),n=c.split('post.render(scene)').length-1
+ const c=await readFile(path,'utf8'),dibujo=/post\.render\((scene(?:,[\w.]+)?)\)/g,n=c.match(dibujo)?.length
  if(!n)throw Error('Punto de dibujo ausente')
- return {loader:'js',contents:c.replaceAll('post.render(scene)','(window.aire&&(()=>{const {camara:[x,y,z],mira:[u,v,w],campo=62}=window.aire;camera.fov=campo;camera.near=.12;camera.position.set(x,height(x,z)+y,z);camera.lookAt(u,height(u,w)+v,w);camera.updateProjectionMatrix();camera.updateMatrixWorld()})(),post.render(scene))')}
+ return {loader:'js',contents:c.replace(dibujo,(_,v)=>'(window.aire&&(()=>{const {camara:[x,y,z],mira:[u,v,w],campo=62}=window.aire;camera.fov=campo;camera.near=.12;camera.position.set(x,height(x,z)+y,z);camera.lookAt(u,height(u,w)+v,w);camera.updateProjectionMatrix();camera.updateMatrixWorld()})(),post.render('+v+'))')}
 })}}
 const guion=await texto({stdin:{contents:main,resolveDir:src,loader:'js'},plugins:[camara]})
 await mkdir(salida,{recursive:true})

@@ -2,5 +2,10 @@
  "grupo1":{"casillas":["1,18","2,18","1,19","2,19","2,20","3,20","3,21","4,21"],"fincas":25,"estado":"hecho"},
  "grupo2":{"casillas":["2,22","3,22","4,22","2,23","3,23","4,23"],"fincas":42,"estado":"hecho"},
  "grupo3":{"casillas":["-1,18","0,18","0,19"],"fincas":65,"estado":"hecho"},
- "grupo4":{"casillas":["-2,18","-1,19","-2,19"],"fincas":88,"estado":"hecho"}
+ "grupo4":{"casillas":["-2,18","-1,19","-2,19"],"fincas":88,"estado":"hecho"},
+ "grupo5":{"casillas":["1,22"],"fincas":59,"estado":"hecho"},
+ "grupo6":{"casillas":["-2,20","-1,20","-1,21","-2,21"],"fincas":35,"estado":"hecho"},
+ "grupo7":{"casillas":["0,20","0,21","1,21","2,21","-1,22","0,22","-1,23","0,23","1,23","0,24","1,24","2,24"],"fincas":63,"estado":"hecho"},
+ "grupo8":{"casillas":["-4,18","-3,19","-3,20","-7,20","-6,20","-7,21","-6,21","-6,22","-5,22","-4,22","-3,22","-5,23","-4,23","-3,23","-7,24","-5,24","-4,24","-3,24","-2,24"],"fincas":30,"estado":"hecho"},
+ "grupo9":{"calles":["Carrer de la Ratlla","rotonda del Pirulí","Camí de la Ratlla"],"estado":"hecho"}
 }
