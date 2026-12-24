@@ -2,10 +2,12 @@
 // terreno que tenga la cota de su planta baja: los cuerpos que se tocan comparten suelo
 // y, si la cuesta es mucha, bajan escalonados. Escribe src/parcelasH/<zona>/cotas.js.
 //   node scripts/parcelas-h/cotas.mjs refugi
+// En la Parreta (`este`) solo entran las casas del relieve corregido (viario/ap7/relieve.js).
 import {writeFileSync as write} from 'node:fs'
 import data from '../../data/benicassim.json' with {type:'json'}
 import {elevation} from '../../src/geo.js'
 import {leer} from '../../src/parcelasC/casco/fachada.js'
+import {enParreta} from '../../src/viario/ap7/relieve.js'
 
 const zona=process.argv[2],h=elevation(data)
 const {default:plano}=await import(`../../src/parcelasH/${zona}/plano.js`)
@@ -31,7 +33,7 @@ function punto(v,cota){
 const filas=[]
 let sueltos=0
 for(const [,vs]of leer(plano)){
- const quedan=vs.filter(v=>!v.hecho)
+ const quedan=vs.filter(v=>!v.hecho&&(zona!=='este'||enParreta(...v.ring[0])))
  for(const v of quedan){v.pts=contorno(v);const y=v.pts.map(p=>h(...p));v.lo=Math.min(...y);v.hi=Math.max(...y)}
  while(quedan.length){
    const grupo=[quedan.shift()]

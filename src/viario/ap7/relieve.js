@@ -1,5 +1,6 @@
 import {trazado,perfil} from '../carretera/trazado.js'
 import {eje,cota} from './trazas.js'
+import {origen,lado,cotas} from './cotas-parreta.js'
 
 // La autopista corta dos montes que el relieve general aplana para dejar suave la
 // llanura: el de Termalisme (Z −960…−560), con trincheras de más de treinta metros,
@@ -26,3 +27,18 @@ export function conSierra(suelo,rejilla){
  }
  return Object.assign(altura(suelo),suelo,suelo.lecho&&{lecho:altura(suelo.lecho)})
 }
+
+// Al norte de Z 2650, entre Montornés y la autopista, la rejilla de altitudes deja las
+// casas de la Parreta entre ocho metros por encima y once por debajo de su sitio. Se le
+// suma lo que falta, leído del IGN cada 40 m, y se funde con lo de alrededor en los bordes.
+const [PX,PZ]=origen,filas=cotas.length,columnas=cotas[0].length
+const oeste=suave(-2715,-2640),este=suave(-2165,-2235),arriba=suave(2240,2345),debajo=suave(2745,2640)
+const cubica=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
+const celda=(i,j)=>cotas[Math.max(0,Math.min(filas-1,j))][Math.max(0,Math.min(columnas-1,i))]/10
+export const enParreta=(x,z)=>x>-2715&&x<-2165&&z>2240&&z<2745
+export function faltaParreta(x,z){
+ if(!enParreta(x,z))return 0
+ const u=(x-PX)/lado,v=(z-PZ)/lado,i=Math.floor(u),j=Math.floor(v),fila=k=>cubica(celda(i-1,k),celda(i,k),celda(i+1,k),celda(i+2,k),u-i)
+ return oeste(x)*este(x)*arriba(z)*debajo(z)*cubica(fila(j-1),fila(j),fila(j+1),fila(j+2),v-j)
+}
+export const conParreta=suelo=>Object.assign((x,z)=>suelo(x,z)+faltaParreta(x,z),suelo,suelo.lecho&&{lecho:(x,z)=>suelo.lecho(x,z)+faltaParreta(x,z)})

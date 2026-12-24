@@ -23,6 +23,14 @@ Las dos calzadas, de Z −2930 a 4940: 8,7 km y 24 vías del mapa, más los dos 
 | Doce pasos por debajo | Dos puentes de vigas (N-340 y Camí de Juvellús) y diez marcos de hormigón con sus aletas. Se cruzan a pie, en bici y en coche. |
 | Tres por encima | La Carrerassa de la Parreta, que ya estaba, el camino del Desert y la Ratlla. |
 
+## Relieve de la Parreta
+
+Al norte de Z 2650, de X −2700 a −2180. La rejilla de alturas dejaba las casas entre 9,7 m por encima y 11,7 m por debajo de su sitio.
+
+- **Hecho:** se suma lo que falta según el IGN, cada 40 m, y se funde en los bordes con lo de alrededor. El error mediano baja de 4,8 a 0,8 m.
+- **Hecho:** las casas de `parcelasH/este` se apoyan de nuevo, volumen a volumen, en su punto de la ladera.
+- **Pendiente:** no se toca al este de X −2180, donde está el paso de la autopista, ni al norte de Z 2240, que es de Montornés centro. En esos bordes quedan hasta 8 m de diferencia.
+
 ## Medido y estimado
 
 - **Medido** en la ortofoto del PNOA: ejes, anchos, líneas, bocas de los pasos, puentes y bionda.
