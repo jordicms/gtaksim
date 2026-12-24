@@ -33,6 +33,7 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `terrazas.plan` como función | Recibe `survey` y devuelve `{shades,dining}`, para elegir solo las mesas del tramo |
 | `montar` | Generador para lo que la calle dibuja por su cuenta: palmeras, toldos, arena. Ejemplo: [Ferrandis](../../../src/acabado/calles/ferrandis/montar.js) |
 | `fachadas.mirar.trozos` | Parte una vía larga que empieza fuera del tramo |
+| `fachadas.mirar.fondo` | Hasta qué distancia del eje se buscan casas; 42 m si no se dice. El paseo usa 75 por los jardines |
 | `fachadas.mirar.tambien` | `{clave:altura}`: caras que entran siempre, aunque el guion no las vea. Sirve para pisos altos lejanos |
 | `luces` | Luces propias, `[x,y,z,'terrace']`, que se suman al mapa de farolas |
 

@@ -1,0 +1,5 @@
+import {caras} from './caras.js'
+import {tramo} from '../maritim/tramo.js'
+
+// De la plaza de la torre a Artola 13.
+export default tramo({id:'maritim-artola-sud',nombre:'Passeig Marítim de Bernat Artola, del 13 al 28',via:'Bernat Artola',z0:-430,z1:-132,caras})
