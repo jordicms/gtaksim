@@ -194,7 +194,8 @@ test('Un volumen bajo oculta solo los huecos de abajo y las medianeras quedan li
 test('Las hileras de Cremaller, Sarasate y Delibes conservan sus suelos, perfiles y balcones al alejarse',()=>{
  const before=residentialFronts(buildings,surveyed,{rows:plans.rows,pairs:plans.pairs})
  let railing=0
- for(const [first,count] of [[18759,14],[7830,16],[8580,12],[9000,9]]){
+ // La hilera 9000, en CP 3604, ya tiene fachada medida: su sitio lo ocupa 7809.
+ for(const [first,count] of [[18759,14],[7830,16],[8580,12],[7809,9]]){
    const row=plans.pairs.find(q=>q[0][0]===first)
    assert.equal(row.length,count)
    const trims=new Set()
