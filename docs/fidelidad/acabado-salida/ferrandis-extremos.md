@@ -1,6 +1,6 @@
 # Avinguda de Ferrandis Salvador · los dos extremos
 
-La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2806 a la rotonda, en Z 4279. Son siete tramos nuevos, unos 2.100 m, y ya no se nota dónde empezaba lo hecho.
+La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2806 a la rotonda, en Z 4279. Son siete tramos nuevos, unos 2.350 m, y ya no se nota dónde empezaba lo hecho.
 
 | Antes | Después |
 |---|---|
@@ -23,7 +23,7 @@ La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2
 
 - **Suelo:** aceras, bordillos, carril y pasos con botones. El paseo del sur lleva losa grande con cintas claras, como en la ortofoto.
 - **Muro de la arena, farolas y cierres:** vallas, celosías, balaustres, tapias y setos en volumen, en los mismos sitios que los del juego. No se mueve ningún cierre, acceso ni obstáculo.
-- **Fachadas:** unas 1.300 caras.
+- **Fachadas:** unas 1.500 caras, con las 200 que solo se ven desde la playa.
 - **Locales:** tienen interior los que ya estaban en los datos con dirección en la avenida (40 a 62, 194 a 308). No se añade ninguno.
 
 ## Estimado
@@ -36,6 +36,20 @@ La avenida entera con el mismo acabado: al norte de Z 397 a 1045 y al sur de Z 2
 - **De La Corte a Z 397 y más allá de la rotonda:** siguen con el suelo del juego.
 - **Paradas, señales, bancos, palmeras y pinos:** son los de siempre.
 - **`vista.js`:** las listas de estos tramos se hacen al unir.
+
+## Coste
+
+Alternando con y sin acabado, 30 s por sitio y versión, con otros agentes trabajando. Milisegundos de más por cuadro en la tarjeta, por la media:
+
+| Sitio | Móvil, partida | Móvil, ahora | Ordenador, partida | Ordenador, ahora |
+|---|---:|---:|---:|---:|
+| Norte, el 60 (Z 870) | 0,70 ± 0,08 | 0,98 ± 0,12 | 1,8 ± 0,2 | 2,0 ± 0,6 |
+| Bora Bora (Z 2925) | 0,94 ± 0,09 | 1,32 ± 0,11 | 1,2 ± 0,3 | 1,2 ± 0,2 |
+| La Ratlla (Z 3900) | 0,67 ± 0,10 | 1,21 ± 0,12 | 1,9 ± 0,3 | 3,4 ± 0,3 |
+
+- **Se pasa del tope en La Ratlla:** unos 0,5 ms más en móvil (tope, 0,3) y 1,5 ms en ordenador (tope, 1). En Bora Bora, 0,4 ms más en móvil. En el norte se cumple.
+- **De qué es, en La Ratlla:** la obra y las fachadas de estos tramos son 0,29 ± 0,11 ms en móvil y nada medible en ordenador. El asfalto común del acabado, que antes no llegaba allí, son otros 0,33 ± 0,14 ms en móvil. En ordenador no se ha encontrado una sola parte que lo explique.
+- **Procesador:** entre −0,4 y +0,6 ms en móvil respecto a la partida, dentro del ruido.
 
 ## Fuentes
 

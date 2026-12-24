@@ -106,10 +106,10 @@ function* cierres({o,quita,plantas,height,small},{at,cierres}){
      if(e.base){const [h,tipo,c]=e.base;murete(o,q,l,h,{tipo,c,w:.24,tapa:tipo===O.mamposteria?'#ded2ba':'#f1ebdc',vuelo:.045})}
      if(e.barras){const [y0,y1,c]=e.barras;tubos(o,q,l,y0,y1,c,{barras:small?.22:.13})}
      if(e.tablas){const [y0,y1,c]=e.tablas,m=round(l/.16);for(let k=0;k<m;k++)o.caja(q,O.liso,c,0,((k+.5)/m-.5)*l,(y0+y1)/2,.026,y1-y0,.09,{sin:'b'});for(const y of [y0+.16,y1-.25])o.caja(q,O.liso,c,.03,0,y,.03,.08,l)}
-     if(e.listones){const [m,y,p,c]=e.listones;for(let k=0;k<m;k++)o.caja(q,O.madera,c,0,0,y+k*p,.03,p*.8,l,small?{sin:'b'}:{bisel:.006});for(const z of [-l/2+.05,l/2-.05])o.caja(q,O.metal,'#5b544b',lado*.04,z,y+(m-1)*p/2,.05,m*p+.12,.05)}
+     if(e.listones){const [m,y,p,c]=e.listones;for(let k=0;k<m;k++)o.caja(q,O.madera,c,0,0,y+k*p,.03,p*.8,l,{sin:'b'});for(const z of [-l/2+.05,l/2-.05])o.caja(q,O.metal,'#5b544b',lado*.04,z,y+(m-1)*p/2,.05,m*p+.12,.05)}
      if(e.panel){const [y0,y1,c]=e.panel;o.caja(q,O.chapa,c,0,0,(y0+y1)/2,.08,y1-y0,l);o.caja(q,O.granito,'#bdbab2',0,0,y1+.03,.16,.07,l+.02,{bisel:.012})}
      if(e.rejilla){const c=e.rejilla;for(let k=0;k<5;k++)o.caja(q,O.madera,c,0,0,1.12+k*.2,.03,.05,l,{sin:'b'});const m=round(l/.2);for(let k=0;k<=m;k++)o.caja(q,O.madera,c,.02,(k/m-.5)*l,1.53,.02,.95,.045,{sin:'b'})}
-     if(e.balaustres){const m=round(l/(small?.36:.24)),y1=e.balaustres,[X]=[0];for(let k=0;k<m;k++){const z=((k+.5)/m-.5)*l,[x,v]=offset(q,X,z),y=height(q[0],q[1]);o.tubo([.89,.97,1.06,1.2,1.34,1.38].map(h=>[x,y+h,v]),[.055,.042,.075,.04,.036,.055],O.liso,'#f5f1e6',small?4:7,false)}o.caja(q,O.granito,'#f3eee0',0,0,y1,.26,.11,l+.02,{bisel:.02})}
+     if(e.balaustres){const m=round(l/(small?.4:.26)),y1=e.balaustres,[H,R]=small?[[.89,1.06,1.38],[.045,.08,.04]]:[[.89,.96,1.07,1.22,1.38],[.055,.045,.077,.038,.052]];for(let k=0;k<m;k++){const z=((k+.5)/m-.5)*l,[x,v]=offset(q,0,z),y=height(q[0],q[1]);o.tubo(H.map(h=>[x,y+h,v]),R,O.liso,'#f5f1e6',small?4:6,false)}o.caja(q,O.granito,'#f3eee0',0,0,y1,.26,.11,l+.02,{bisel:.02})}
      if(e.chapa){o.caja(q,O.chapa,e.chapa,0,0,1.03,.07,1.86,l-.1);for(const z of [-l/2+.05,l/2-.05])o.caja(q,O.metal,'#3c4043',0,z,1.04,.1,2.02,.1)}
      // Machón donde empieza cada paño corrido.
      if(e.base&&antes!==estilo){o.caja(q,O.liso,e.base[1]===O.plaqueta?'#b06a50':cal,0,-l/2,.95,.32,1.96,.32,{bisel:.015});o.caja(q,O.granito,'#e3d9c4',0,-l/2,1.96,.42,.08,.42,{bisel:.02})}
