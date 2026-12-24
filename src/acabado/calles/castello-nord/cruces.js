@@ -12,3 +12,9 @@ export const bocas={
 export const aparcamiento={
  albeniz:franja(287.5,292,3.5,5.95),pere:franja(337,343.4,3.5,5.95),gual:franja(395.5,401.5,3.5,5.95),pereMar:franja(338,343.4,-5.95,-3.5)
 }
+// Bandas de la acera que pisaban la calzada de tres bocacalles, en metros del mapa.
+export const bandas={
+ sanguesa:[[-1007.4,74.4],[-998.8,74.4],[-998.8,75.5],[-1007.4,75.5]],
+ ilustracio:[[-1030,289],[-1015.9,289.1],[-1015.9,290.4],[-1030,290.4]],
+ pere:[[-1032,350.6],[-1018.6,350.6],[-1018.6,351.8],[-1032,351.8]]
+}

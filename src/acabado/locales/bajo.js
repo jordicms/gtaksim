@@ -225,7 +225,9 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
    if(q.a<.6)continue
    const c=mate(q.c),de=q.lamas?'lamas':esMadera(c)?'madera':'liso'
    if(p.rotulo){
-     caja_rotulo(t,l,r,b,s,MURO,MURO+.11,c,de,fino);salientes.push([l,r,b,s,MURO+.11]);continue
+     // Marco y panel del mismo rótulo: el de encima, un poco por delante.
+     const v=MURO+.11+.012*planos.filter(o=>o.rotulo&&o.q.i<p.q.i&&o.l<r&&o.r>l&&o.b<s&&o.t>b).length
+     caja_rotulo(t,l,r,b,s,MURO,v,c,de,fino);salientes.push([l,r,b,s,v]);continue
    }
    const base=mira(u,y+h/2)
    if(corta.length||w>.8*W&&h>1||h>1.9&&w>.5&&!q.hoja&&!q.lamas){
@@ -407,7 +409,9 @@ function toldo(t,q,store,fino){
 }
 // Apliques, cruces y banderolas: lo que ya colgaba de la fachada.
 function piezasSueltas(t,P,toldos,fino,W,H){
- const lejos=P.filter(o=>!toldos.some(q=>q.pieza===o||Math.abs(o.z+o.d/2-q.v)<.2&&o.w>.8||Math.abs(o.a)>.05&&Math.abs(o.d-q.pieza.d)<.35))
+ // Las ondas del faldón antiguo se van con su toldo: el nuevo trae las suyas.
+ const onda=(o,q)=>o.w<.5&&o.t<.06&&o.d<.06&&Math.abs(o.z-q.v)<.2&&Math.abs(o.y-q.pieza.y)<.3
+ const lejos=P.filter(o=>!toldos.some(q=>q.pieza===o||onda(o,q)||Math.abs(o.z+o.d/2-q.v)<.2&&o.w>.8||Math.abs(o.a)>.05&&Math.abs(o.d-q.pieza.d)<.35))
  for(const o of lejos){
    if(o.z+o.d/2<.36||Math.abs(o.a)>.05)continue
    if(o.c==='#fff4bb'){

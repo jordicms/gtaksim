@@ -44,4 +44,3 @@ En el móvil, las fachadas reflejan una captura de la calle. Una sola cara sin n
 ## Pendiente
 
 - Las palmeras son las del juego: las lleva otro agente.
-- Las casas de enfrente de la iglesia, por el lado de Les Creus, son las de siempre.

@@ -72,7 +72,7 @@ Con el ordenador más cargado hubo tandas peores: hasta 46 ms de media con acaba
 - **Sur:** los árboles y la fachada de paneles de colores son los del juego.
 - **Neutral y Silvia Guirado:** su entrada no sale en el dibujo del juego ni se distingue en las vistas. No se ha inventado.
 - **Palmeras del inicio:** siguen siendo las del juego.
-- Calles laterales: locales y fachadas de las bocacalles, fuera de los marcos.
+- Las bocacalles están en [su ficha](bocacalles.md). El resto de esas calles sigue como estaba.
 - Probar en un teléfono de verdad.
 
 ## Archivos comunes tocados

@@ -5,7 +5,7 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 ## Pasos
 
 1. **Crea la ficha:** `src/acabado/calles/<id>/calle.js`. Copia la de [Bayer](../../../src/acabado/calles/bayer-sur/calle.js), que es la más corta. La de [Sant Tomàs](../../../src/acabado/calles/sant-tomas/calle.js) usa todas las opciones.
-2. **Genera sus caras:** `node scripts/acabado/fachadas.mjs <id>` (unos 25 s). Mira desde la calzada qué paredes se ven y escribe `caras.js` al lado. Repítelo si cambian las casas.
+2. **Genera sus caras:** `node scripts/acabado/fachadas.mjs <id>` (admite varias a la vez). Mira desde la calzada qué paredes se ven y escribe `caras.js` al lado. Repítelo si cambian las casas.
 3. **Regístrala:** una línea en `src/acabado/calles/indice.js`. Es el único archivo que comparten todas las zonas. Añádela al final: el orden decide de quién es una pieza cuando dos calles se tocan.
 4. **Comprueba que cabe:** `node scripts/acabado/reserva.mjs <id>` dice cuánto se usa de lo reservado.
 5. **Míralo:** `npm run build` y `node scripts/acabado/foto.mjs tus-vistas.json 01`. Repite con `movil`.
@@ -22,6 +22,7 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `suelo.vias` | Ids de las vías que son suyas, si `kind` no basta para distinguirlas |
 | `suelo.soloAceras` | Con `vias`: donde los datos no traen acera, no se inventa. Para bifurcaciones y medianas |
 | `suelo.adoquin`, `cintas`, `franjas`, `losa`, `tono` | Calzada de adoquín en espiga, cintas claras, bandas que cruzan, despiece de la acera y color de lo que se rellena |
+| `suelo.ejes` | `[{id,p,w,acera}]`: el eje de una vía que el juego pinta sin medir. Sin él, la losa y el adoquín no saben hacia dónde van. Ejemplo: [Les Creus](../../../src/acabado/calles/creus/calle.js) |
 | `suelo.tonoEn`, `suelo.explanadas` | Otro color de relleno según el sitio, y paños de losa donde los datos dejan tierra |
 | `fachadas.alzados` | Alzado apuntado a mano para una cara sin registro. La clave es la de `caras.js` |
 | `mobiliario.propias` | Piezas de la calle: `formas`, `vidrios` y `sitios(survey,dentro)`. Con `quita` se retira la antigua de alrededor |
@@ -31,9 +32,18 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `fachadas.medir` | Función que describe una cara sin registro medido: `(block,i,desde)`. Si no devuelve nada, vale la estimación general |
 | `terrazas.plan` como función | Recibe `survey` y devuelve `{shades,dining}`, para elegir solo las mesas del tramo |
 | `montar` | Generador para lo que la calle dibuja por su cuenta: palmeras, toldos, arena. Ejemplo: [Ferrandis](../../../src/acabado/calles/ferrandis/montar.js) |
+| `fachadas.mirar.trozos` | Parte una vía larga que empieza fuera del tramo |
+| `fachadas.mirar.tambien` | `{clave:altura}`: caras que entran siempre, aunque el guion no las vea. Sirve para pisos altos lejanos |
 | `luces` | Luces propias, `[x,y,z,'terrace']`, que se suman al mapa de farolas |
 
 Lo que no se pone no se cambia: queda como en el juego de siempre.
+
+- **Una bocacalle** se escribe en pocas líneas con [`bocas/boca.js`](../../../src/acabado/calles/bocas/boca.js).
+- **En `vueltas` no van portales ni viviendas:** saldrían con el interior del comercio de al lado.
+- **Faroles de pared:** `node scripts/acabado/faroles.mjs <id>` propone sitios. Solo donde los datos no traen farolas, y como estimados.
+- **Fotos para las fichas:** `BRISA_ANCHO=1376` con `foto.mjs`.
+- **Paredes que faltan:** `node scripts/acabado/costados.mjs [calles]` ordena las que se ven sin acabado (unos 45 s).
+- **Coste por sitio:** `node scripts/acabado/medir.mjs todo pc|movil <sitio>`. Los sitios están en `RUTAS`, dentro del guion.
 
 ## Archivos de cada zona
 

@@ -35,7 +35,9 @@ const muebles={
 export default {
  id:'dolors',nombre:'Carrer dels Dolors y su placeta',
  marco:{x0:-1092,x1:-975,z0:-234,z1:4},vista,
- fachadas:{caras,marco:{x0:-1108,x1:-965,z0:-245,z1:16},mirar:{nombre:'Carrer dels Dolors',z0:-232,z1:-1}},
+ fachadas:{caras,marco:{x0:-1108,x1:-965,z0:-245,z1:16},mirar:{nombre:'Carrer dels Dolors',z0:-232,z1:-1,
+   // Pisos altos que asoman de lejos y el guion no alcanza a ver.
+   tambien:{'-1066.3,-105.3/-1067.8,-97.4/5':0,'-987.2,-235.4/-990.2,-235.8/4':72,'-1027.4,-191.1/-1030.1,-188.1/3':0}}},
  suelo:{kind:'dolors',tramo:{x0:-1095,x1:-982,z0:-232,z1:3},acera:3.5,adoquin:['#bbbec2'],cintas:['#faf1dc'],losa:'rojiza',tono:'#e7b5a2',
    // Del lado de poniente, la placeta es de losa gris hasta las casas.
    tonoEn:(x,z)=>z>-172&&z<-118&&x< -1040-(z+166)*.43?'#e0d3be':undefined,

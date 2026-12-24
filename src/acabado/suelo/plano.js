@@ -61,6 +61,9 @@ export function ejesDe({viario,town,castello}){
      puestos.add(fila)
      lista.push(ejeCastello(castello,fila,de('castello',null,medio),lista.length*37.3))
    }
+   // Vías que el juego pinta de corrido y sin medir: su eje lo trae la ficha.
+   for(const {id,p,w,acera=0} of calle.suelo?.ejes??[])
+     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>false}))
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
@@ -78,20 +81,24 @@ export function ejesDe({viario,town,castello}){
 }
 
 function ejeCastello(plan,[a,b,izquierda,derecha],dueno,suma){
- const p=[plan.at(a),...plan.axis.filter(([,z])=>z>a+.1&&z<b-.1),plan.at(b)].map(q=>q.slice(0,2)),largos=[0]
- for(let i=1;i<p.length;i++)largos.push(largos[i-1]+dist(p[i-1],p[i]))
- const largo=largos.at(-1),media=laneHalf((a+b)/2),w=media*2
- const de=s=>{let i=1;while(i<p.length-1&&largos[i]<s)i++;const l=largos[i]-largos[i-1];return {i,t:(s-largos[i-1])/l,u:(p[i][0]-p[i-1][0])/l,v:(p[i][1]-p[i-1][1])/l,l}}
+ const p=[plan.at(a),...plan.axis.filter(([,z])=>z>a+.1&&z<b-.1),plan.at(b)].map(q=>q.slice(0,2)),media=laneHalf((a+b)/2)
  const borde=(s,k)=>media+(a>=287&&!(a>=349&&k<0)?2.75:0)
- return {id:'castello-'+a,dueno,ras:true,p,w,largo,suma,
+ return ejeSeguido(p,{id:'castello-'+a,dueno,w:media*2,suma,borde,fuera:(s,k)=>Math.max(borde(s,k)+.3,k>0?izquierda:derecha),abierto:(s,k)=>!(k>0?izquierda:derecha)})
+}
+// Un eje quebrado de punta a punta, para que el dibujo no se corte en cada codo.
+function ejeSeguido(p,datos){
+ const largos=[0]
+ for(let i=1;i<p.length;i++)largos.push(largos[i-1]+dist(p[i-1],p[i]))
+ const largo=largos.at(-1)
+ const de=s=>{let i=1;while(i<p.length-1&&largos[i]<s)i++;const l=largos[i]-largos[i-1];return {i,t:(s-largos[i-1])/l,u:(p[i][0]-p[i-1][0])/l,v:(p[i][1]-p[i-1][1])/l,l}}
+ return {ras:true,p,largo,...datos,
    proyectar(x,z){
      let mejor
      for(let i=1;i<p.length;i++){const h=segment(x,z,p[i-1],p[i]);if(!mejor||h.d<mejor.d-1e-6)mejor={...h,i}}
      const {i,t}=mejor,l=largos[i]-largos[i-1],u=(p[i][0]-p[i-1][0])/l,v=(p[i][1]-p[i-1][1])/l
      return {...mejor,s:largos[i-1]+t*l,offset:(x-mejor.x)*-v+(z-mejor.z)*u}
    },
-   en(s,d){const {i,t,u,v,l}=de(s);return [p[i-1][0]+u*t*l-v*d,p[i-1][1]+v*t*l+u*d]},
-   borde,fuera:(s,k)=>Math.max(borde(s,k)+.3,k>0?izquierda:derecha),abierto:(s,k)=>!(k>0?izquierda:derecha)}
+   en(s,d){const {i,t,u,v,l}=de(s);return [p[i-1][0]+u*t*l-v*d,p[i-1][1]+v*t*l+u*d]}}
 }
 
 const lineal=c=>new T.Color(c).toArray()
@@ -132,14 +139,17 @@ export function* orientando(geometry,ejes,calzada=false){
    let cx=0,cz=0
    for(const j of q){cx+=p.getX(j)/3;cz+=p.getZ(j)/3}
    if(!marcos.some(m=>falta(cx,cz,m)<margen))continue
+   const c=[color.getX(q[0]),color.getY(q[0]),color.getZ(q[0])]
+   // El adoquín también es calzada, aunque vaya con las aceras: si no, en un
+   // cruce se lo quedaba la acera de la calle de al lado.
+   const rodado=calzada||adoquines.some(a=>igual(c,a))
    let mejor,menor=1e9
    for(const e of ejes.cerca(cx,cz)){
-     const h=e.proyectar(cx,cz),k=h.offset<0?-1:1,m=calzada?h.d-e.w/2:h.d-e.borde(h.s,k)
+     const h=e.proyectar(cx,cz),k=h.offset<0?-1:1,m=rodado?h.d-e.w/2:h.d-e.borde(h.s,k)
      // En la acera manda el bordillo más próximo que queda delante.
-     const peso=(calzada||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)
+     const peso=(rodado||m>-.4?Math.max(m,0):6-m)+(Math.abs(h.offset)<h.d-.05?3:0)-(e.dueno?.suelo.manda??0)
      if(peso<menor){menor=peso;mejor={e,k,h}}
    }
-   const c=[color.getX(q[0]),color.getY(q[0]),color.getZ(q[0])]
    const suelo=mejor?.e.dueno?.suelo,tipo=calzada?suelo?.adoquin?tipos.adoquin:tipos.calzada:tipoDe(c)
    // La espiga sigue de lado a lado y de un tramo al siguiente.
    if(tipo===tipos.adoquin&&!calzada&&mejor)mejor.k=1
