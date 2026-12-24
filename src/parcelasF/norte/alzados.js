@@ -1,9 +1,10 @@
 import './g1.js'
+import './g2.js'
 import {filas} from './taller.js'
 export {pilares as pilaresFNorte} from './taller.js'
 
 // Caras a las que el juego deducía una balconada entera: ya tienen las suyas.
-const propias=new Set(['13475/1','13481/2','13486/1','13499/2','13504/3','13589/0','13694/1','13702/2','13917/1','13924/1','13986/1'])
+const propias=new Set(['13475/1','13481/2','13486/1','13499/2','13504/3','13589/0','13694/1','13702/2','13917/1','13924/1','13986/1','15045/1','15048/4','15104/1','15102/1','15108/0','15110/3'])
 // La lámina de teja ya es anaranjada: el tono visto en la ortofoto se mezcla
 // con gris para que la cubierta no salga más viva que la real.
 const SITIO={ridge:4,hip:7,lean:3}

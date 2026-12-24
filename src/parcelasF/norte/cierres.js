@@ -7,15 +7,21 @@ import {lindes,cortesLindes,calles} from './lindes.js'
 // su valla terrers.js: esos frentes no se repiten.
 const delPaseo=(cp,j)=>calles.get(cp)?.[j]==='(avenida)'
 // Frentes por los que se entra a un local o que ya cierra otra pieza.
-// La línea catastral de la 4305 cruza la calzada de la avenida y la 4188,
-// la boca del callejón de Mas dels Andreus.
-const abiertos=new Set(['4305/0','4188/0'])
+// La línea catastral de la 4305 cruza la calzada de la avenida. Las demás tapan
+// la boca de un callejón.
+const abiertos=new Set(['4305/0','4188/0','4501/0','4513/0','4496/2','4211/0'])
 // Pasos y calles interiores que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[
  // Tele y Salva: se entra desde Ribalta.
  [4246,-16.6,2687.2,2.3],
+ // Coaliment, en el patio de los bloques del Palmeral.
+ [4506,-203.6,2123.4,2.3],
  // Boca del callejón del Sigalero.
  [4176,-294.9,2573.7,2.6],
+ // Almassora y Moncofa, donde acaban contra las fincas.
+ [4516,-327.1,2111,2.6],[4386,-480.6,2079.6,2.6],[4386,-481.9,2079.4,2.6],
+ // Calles interiores de las dos urbanizaciones.
+ [4321,-411.6,2168.8,2.6],[4269,-348.7,2344.4,2.6],
 ]
 // Un frente con un paso se parte en los trozos que quedan a cada lado.
 function trozos(cp,[a,b],gates){

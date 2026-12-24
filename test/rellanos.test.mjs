@@ -61,7 +61,8 @@ const live=cityBlocks(survey.source).fronts
 
 test('Al calcular la vista de cada ventana se cuenta la altura de los tejados sin modificar la cartografía',()=>{
  // Eran 798 cubiertas deducidas. Las que ya tienen la suya medida salen de aquí.
- assert.ok(before.roofFamilies.size>=750)
+ // Quedan 715 al medir los dos primeros grupos de Heliòpolis norte.
+ assert.ok(before.roofFamilies.size>=715)
  assert.ok(before.joints.size>=6)
  assert.ok(buildings.some(b=>b.roofRecord))
  assert.ok(!map.buildings.some(b=>b.roofRecord))

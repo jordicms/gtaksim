@@ -22,7 +22,7 @@ export const ribaltaDoors={
  'servigroup-trinimar':['trinimar',15.2,3.8,13.49],
  'tele-y-salva':['tele',5.98,0.51,8.96],
  'autoservicio-heliopolis':['autoservicio',4.25,0.25,6.17],
- 'camping-florida':['florida',13.7,-2.61,11.67]
+ 'camping-florida':['florida',13.7,-2.61,10.92]
 }
 export function approachRibalta(id){
  const row=ribaltaDoors[id]

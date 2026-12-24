@@ -6,5 +6,13 @@
 {"id":"n1-fondo","camara":[-222,16,2362],"mira":[-165,9,2430]},
 {"id":"n1-sigalero","camara":[-260,30,2690],"mira":[-300,0,2600]},
 {"id":"n1-argelita","camara":[-215,30,2430],"mira":[-300,0,2400]},
-{"id":"n1-ribalta","camara":[-146,3.2,2577],"mira":[-60,8,2592]}
+{"id":"n1-ribalta","camara":[-146,3.2,2577],"mira":[-60,8,2592]},
+{"id":"n2-columbretes","camara":[-262,20,2034],"mira":[-300,4,2090]},
+{"id":"n2-palmeral","camara":[-190,22,2110],"mira":[-240,8,2180]},
+{"id":"n2-senia","camara":[-408,3.2,2166],"mira":[-330,4,2188]},
+{"id":"n2-almedijar","camara":[-345,26,2215],"mira":[-280,4,2280]},
+{"id":"n2-almenara","camara":[-520,24,2130],"mira":[-460,3,2050]},
+{"id":"n2-albors","camara":[-520,28,2260],"mira":[-440,2,2200]},
+{"id":"n2-vinaros","camara":[-520,28,2700],"mira":[-440,2,2590]},
+{"id":"n2-alcora","camara":[-330,24,2500],"mira":[-420,3,2570]}
 ]
