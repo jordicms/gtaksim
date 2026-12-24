@@ -193,7 +193,6 @@ pon(3379,'F','Calder',{...balaustre(piedra),muro:[1.013,.213,roca,'mamposteria']
 pon(3380,'E','Calder',balaustre())
 pon(3360,'F','Calder',{...tapia('#d8c29a',1.813,[negro,'barras',1.813])})
 pon(3361,'F','Calder',{...tapia(piedra,1.713,['#7a4a34','lamas',1.813]),muro:[1.713,.213,roca,'mamposteria']})
-// 3362 lleva la misma valla que 3363 a 3365, de la casilla −2,20: se hará con ellas.
 pon(3395,'E','Delibes|Moró',seta(cal),'p p G')
 pon(3540,'F','Jard|Moró|Castellnovo',barras('#8d9193','#8d9193'),'p p G')
 pon(3626,'E','Jard',seta(cal))
@@ -213,7 +212,7 @@ pon([3238,3239,3240,3241,3242,3244,3245,3246],'E','Falla',{...lamas(crema,cal),h
 pon(3243,'F','Falla',{...lamas(),hoja:[gris,'lamas',1.713]})
 // La hilera blanca de Turina: zócalo distinto en cada casa y celosía encima.
 // La de Sarasate, 3323 a 3338, ya tiene su tapia en patioRows.js.
-const obra=(muro,hoja,tipo=celosia)=>({...tipo(cal,cal,hoja),muro})
+const verdoso='#3f5f4c',obra=(muro,hoja,tipo=celosia)=>({...tipo(cal,cal,hoja),muro})
 const bl=[cal,'lamasBlancas',1.713],rubia=[.813,.213,roca,'mamposteria'],gres=[.813,.213,'#c9c0b2','mamposteria'],rasilla=[.813,.213,'#c98a6a','ladrillo'],bloque=[.813,.213,'#b9bcbc']
 pon(3306,'F','Turina',con(obra(rasilla,bl)),'p C')
 pon([3307,3308,3309],'F','Turina',obra(gres,bl,(c,r,h)=>balaustre(c,h)))
@@ -233,5 +232,44 @@ pon([3351,3352,3353],'F','Turina',obra(rubia,bl))
 pon(3354,'F','Turina',celosia(cal,cal,bl))
 pon(3355,'F','Turina',obra(rubia,[madera,'lamas',1.713]))
 pon(3356,'F','Turina',obra(rubia,bl),'p C')
+
+// ── GRUPO 6 · Blaumar, Benavente, Miró, Azorín y Pemán, y las casas sueltas.
+const muroOcre=[.813,.213,'#e0b878','mamposteria'],ocre='#dcb06c'
+pon(3362,'F','Blaumar|Calder',balaustre(ocre,[cal,'lisa',1.713]),'p p G')
+pon(3363,'F','Blaumar',{...lamas(cal,cal),muro:muroOcre},'p G')
+pon(3364,'F','Blaumar',{...barras(piedra,negro),muro:muroOcre},'p G')
+pon(3365,'F','Blaumar|Benavente',{...balaustre(piedra),muro:muroOcre},'p p G')
+pon(3366,'F','Benavente',celosia())
+pon(3367,'F','Benavente',balaustre(cal))
+pon([3193,3194],'F','Benavente',balaustre())
+pon(3195,'F','Benavente|Blaumar',{...balaustre(piedra),muro:[.813,.213,'#cdb48e','ladrillo']},'p p G')
+pon(3196,'F','Blaumar',tapia(crema,1.513,bl))
+pon(3197,'F','Blaumar',{...tapia(piedra,1.613,['#5b86b8','lisa',1.813]),muro:[1.613,.213,roca,'mamposteria']})
+pon(3198,'F','Blaumar|Mir',celosia(),'p p G')
+pon(3199,'F','Mir',seta(cal))
+pon(3200,'F','Mir',{...barras(cal),pilar:pilar(ladrillo,4.2)})
+pon(3136,'F','Mir',{...tapia(piedra,1.413),muro:[1.413,.213,roca,'mamposteria']})
+pon(3137,'F','Mir',{...barras(cal,cal),pilar:pilar(ladrillo,4.2)})
+// La pista de tenis: malla verde sobre un murete.
+pon(3138,'F','Mir|Blaumar|Azor',{muro:[.413,.213,'#b9bcbc'],reja:[2.413,'barras',verdoso,2.813],pilar:[.113,2.813,verdoso,verdoso,undefined,3],hoja:[verdoso,'barras',1.913]},'p')
+pon(3139,'F','Azor',balaustre())
+pon(3140,'F','Azor',{...tapia(cal,1.513,bl),muro:[1.513,.213,'#a9acad','mamposteria']})
+pon(3130,'F','Azor',tapia('#e8d2a0',1.413))
+pon(3131,'F','Azor',balaustre())
+pon(3132,'F','Azor|Blaumar',{...barras(crema,negro),muro:[.813,.213,roca,'mamposteria']},'p p G')
+pon(3133,'F','Blaumar|Pem',balaustre('#e2d3b6'),'p p G')
+pon(3134,'F','Pem',barras('#dcb878',negro))
+pon(3135,'F','Pem',tapia('#e2d3b6',1.513))
+pon(3126,'F','Pem',barras(cal,'#5b86b8'))
+pon(3127,'F','Pem|Blaumar',con(balaustre()),'p p G')
+pon(3128,'F','Balaguer|Blaumar',con(balaustre(crema)),'p p G')
+pon(3129,'F','Balaguer',balaustre())
+pon(3004,'F','Azor',tapia(crema,1.013,[negro,'barras',1.413]))
+pon(3539,'F','Tamarits|Ribera|Bellido',seta(cal),'p p G')
+pon(3039,'F','Villamalur',con(balaustre()))
+// Los lindes de estas dos fincas llegan hasta el eje de Blasco Ibáñez: allí no hay tapia.
+pon(3171,'F','Tamarits',{...balaustre(ocre),hoja:[cal,'lisa',1.713]},'p C',{abierto:[[0,0,.1],[0,.8,1]]})
+pon(3172,'F','Blasco|Balaguer',tapia(cal,1.713,['#8a3d42','lisa',1.813]),'p C',{abierto:[[0,0,.18],[0,.93,1]]})
+pon(3262,'F','Soler',seta(cal))
 
 export const fincas=[...vallas.keys()]

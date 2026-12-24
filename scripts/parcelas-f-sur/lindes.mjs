@@ -3,6 +3,9 @@
 // las puertas donde se puede pasar. Escribe src/parcelasF/sur/lindes.js.
 // Es el medidor de scripts/parcelas-e-centro/lindes.mjs.
 //   node scripts/parcelas-f-sur/lindes.mjs
+// Mientras se trabaja se pueden rehacer solo unas fincas. Las demás se quedan como
+// están. Antes de entregar, y si cambia una calle, se pasa entero.
+//   node scripts/parcelas-f-sur/lindes.mjs --solo 3362 3363
 import {writeFileSync as write,readFileSync as read,existsSync,unlinkSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
@@ -19,11 +22,13 @@ import {lineSafe} from '../parcelas-a/pie.mjs'
 import {celdas} from './reparto.mjs'
 
 // Second process: a fresh game, with the new fronts open, tries the gates.
-const zona='f-sur',estado=process.argv[2]&&JSON.parse(read(process.argv[2],'utf8'))
+const zona='f-sur',suelto=process.argv[2]==='--solo',estado=!suelto&&process.argv[2]&&JSON.parse(read(process.argv[2],'utf8'))
+const solo=suelto?new Set(process.argv.slice(3).map(Number)):estado?.solo&&new Set(estado.solo)
 const zone=[...new Set(celdas.values())].map(k=>k.split(',').map(Number))
 const out=new URL('../../src/parcelasF/sur/lindes.js',import.meta.url)
 if(!existsSync(out))write(out,'export const lindes=new Map()\nexport const calles=new Map()\nexport const cortesLindes=[]\n')
 const {fincas,vallas}=await import('../../src/parcelasF/sur/vallas.js')
+const antes=await import(out)
 const {frontsA}=await import('../../src/parcelasA/cierres.js')
 const others=['../../src/parcelasB3/cierres.js','../../src/parcelasB4/cierres.js','../../src/parcelasB5/cierres.js',...['norte','centro','sur'].map(z=>'../../src/parcelasE/'+z+'/cierres.js')]
 const foreign=(await Promise.all(others.map(f=>import(f)))).flatMap(m=>Object.entries(m).filter(([k])=>k.startsWith('cortes')).flatMap(([,v])=>v))
@@ -109,8 +114,9 @@ function plain(p,t=.3){
 }
 const taken=new Set(frontsA.filter(r=>!r.id.startsWith(zona+'-')).map(r=>r.plot))
 const old=new Set(foreign.map(c=>c.slice(0,3).join()))
-const party=new Map(estado?.party),rows=estado?.rows??[],cuts=estado?.cuts??[],seen=new Set()
+const party=new Map(estado?.party),rows=estado?.rows??[],cuts=estado?.cuts??(solo?antes.cortesLindes.filter(c=>!solo.has(+c[6].slice(1))):[]),seen=new Set()
 for(const cp of estado?[]:fincas){
+ if(solo&&!solo.has(cp))continue
  if(taken.has(cp)){console.log('ya tiene cierre medido',cp);continue}
  let ring=plots[cp]
  if(area(ring)<0)ring=[...ring].reverse()
@@ -199,16 +205,18 @@ for(const cp of estado?[]:fincas){
  }
 }
 const names=new Map()
+// Con --solo, las fincas que no se rehacen conservan lo que tenían.
+const todas=(hechas,previas)=>solo?fincas.filter(cp=>hechas.has(cp)||!solo.has(cp)&&previas.has(cp)).map(cp=>[cp,hechas.get(cp)??previas.get(cp)]):[...hechas]
 const save=rows=>write(out,`// Generado por scripts/parcelas-f-sur/lindes.mjs. No editar.
 // Por finca: frentes de calle, de izquierda a derecha desde la acera, y
 // puertas [frente, centro, ancho], qué jardín deducido sustituye cada frente y,
 // en las villas, qué frentes dan al paseo.
 export const lindes=new Map([
-${rows.map(r=>' '+JSON.stringify(r)).join(',\n')}
+${todas(new Map(rows),antes.lindes).map(r=>' '+JSON.stringify(r)).join(',\n')}
 ])
 // Calle a la que da cada frente.
 export const calles=new Map([
-${[...names].map(r=>' '+JSON.stringify(r)).join(',\n')}
+${todas(names,antes.calles).map(r=>' '+JSON.stringify(r)).join(',\n')}
 ])
 // Tramos de valla genérica que esos frentes sustituyen.
 export const cortesLindes=[
@@ -242,7 +250,7 @@ for(const [cp,own]of rows){
  }
  if(parts.length)halves.set(cp,parts.map(p=>own.indexOf(p)))
 }
-for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]of series)if(vallas.has(parcel)){
+for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]of series)if(vallas.has(parcel)&&(!solo||solo.has(parcel))){
  const m=[(x1+x2)/200,(z1+z2)/200],lines=rows.find(r=>r[0]===parcel)?.[1]??[]
  const [d,j]=lines.map(([a,b],j)=>[Math.abs((m[0]-a[0])*(b[1]-a[1])-(m[1]-a[1])*(b[0]-a[0]))/dist(a,b)+Math.max(0,dist(m,[(a[0]+b[0])/2,(a[1]+b[1])/2])-dist(a,b)/2),j]).sort((p,q)=>p[0]-q[0])[0]??[99]
  if(d>4){console.log('jardín deducido sin frente',parcel,index,d.toFixed(1));continue}
@@ -255,7 +263,7 @@ const patio=cp=>yards.get(cp)??{}
 save(rows.map(([cp,lines])=>[cp,[lines,lines.map(([a,b],j)=>[j,dist(a,b)/2,dist(a,b),1]),patio(cp)]]))
 if(!estado){
  const file=path(tmpdir(),`lindes-${zona}-${process.pid}.json`)
- write(file,JSON.stringify({rows,cuts,party:[...party],yards:[...yards],halves:[...halves]}))
+ write(file,JSON.stringify({solo:solo&&[...solo],rows,cuts,party:[...party],yards:[...yards],halves:[...halves]}))
  const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),file],{stdio:'inherit'})
  unlinkSync(file)
  process.exit(status)
