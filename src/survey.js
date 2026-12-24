@@ -1,3 +1,4 @@
+import {laderas} from './laderas/plan.js'
 import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
@@ -200,5 +201,7 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
    if(viario&&z>-395&&z<33&&v.p[0]>-1115&&v.p[0]<-121)return coastalYield(viario.marks,v,pedestrians)
    return Infinity
  }
+ // Bancales: solo con la ciudad terminada, nunca en los planos previos de cierres.
+ if(!families)obstacles.push(...laderas(map).solidos)
  return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,viario,northPavement,yieldDistance}
 }

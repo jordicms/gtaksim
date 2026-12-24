@@ -1,0 +1,13 @@
+// Casillas de 180 m de cada zona. `muros`: lleva bancales y sendas, no solo árboles.
+const casillas=(x0,x1,z0,z1)=>{const l=[];for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++)l.push(i+','+j);return l}
+export const zonas={
+ montornes:{casillas:casillas(-20,-17,16,19),muros:true},
+ parreta:{casillas:casillas(-15,-10,13,19),muros:true},
+ refugi:{casillas:casillas(-27,-24,9,14),muros:true},
+ bartola:{casillas:casillas(-26,-25,3,6)},
+ montemolino:{casillas:casillas(-11,-10,0,3),muros:true},
+ // Jardines comunes. La costa queda fuera: es de la zona del mar.
+ heliopolis:{casillas:[...casillas(-3,-1,11,16),...casillas(0,2,15,16),...casillas(-2,0,17,20),...casillas(1,3,18,23)]},
+ termalisme:{casillas:casillas(-7,-5,-11,-10),muros:true}
+}
+export const casilla=(x,z)=>Math.floor(x/180)+','+Math.floor(z/180)

@@ -153,15 +153,15 @@ export function terrainBed(x,z,point,corridor){
 
 // Smooth the normals shared by terrain triangles while keeping parcel colors
 // and UV seams independent. Only inland sectors have an appreciable grade.
-export function smoothSlope(g,x,z,size){
+export function smoothSlope(g,x,z,size,hasta=g.attributes.position.count){
  const {position,normal}=g.attributes,n=size/3+1
  const sums=new Float32Array(n*n*3)
  const index=i=>3*(Math.round((position.getX(i)-x)/3)+n*Math.round((position.getZ(i)-z)/3))
- for(let i=0;i<position.count;i++){
+ for(let i=0;i<hasta;i++){
    const j=index(i)
    sums[j]+=normal.getX(i);sums[j+1]+=normal.getY(i);sums[j+2]+=normal.getZ(i)
  }
- for(let i=0;i<position.count;i++){
+ for(let i=0;i<hasta;i++){
    const j=index(i),u=sums[j],v=sums[j+1],w=sums[j+2]
    const l=Math.sqrt(u*u+v*v+w*w)||1
    normal.setXYZ(i,u/l,v/l,w/l)

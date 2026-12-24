@@ -402,7 +402,7 @@ export function buildWorld(scene,map,height,props,options={}){
   materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
-  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt,survey.trees,scene)
+  const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt,survey.trees,scene,options.small)
   const stream=blockStream(scene,volumes,(root,group,cx,cz,size)=>{
     landmarks(root,cx,cz,size,height,materials)
     const land=area(root,cx,cz)

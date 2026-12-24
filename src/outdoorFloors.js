@@ -85,9 +85,17 @@ export function terraceOutline(ring,width){
  return points
 }
 
+// Cara vertical de un vaso en cuesta. La alta va de mampostería, como los bancales.
+export function faldon(piedra,surface,a,b,pie,liso){
+ const c=[b[0],pie,b[2]],d=[a[0],pie,a[2]],alto=a[1]-pie
+ if(!piedra||alto<.7){surface.quad(a,b,c,d,liso);return}
+ const w=Math.hypot(b[0]-a[0],b[2]-a[2])*.475,h=alto*.475,o=(a[0]+a[2])*.13
+ piedra.tri(a,b,c,'#f1ebe0',[[o,h],[o+w,h],[o+w,0]]);piedra.tri(a,c,d,'#f1ebe0',[[o,h],[o+w,0],[o,0]])
+}
+
 // UV.x greater than 2 selects the tile finish in the existing basin
 // shader. Ground and submerged walls keep their original UV range.
-export function pavingMesh(surface,ring,rim,terrace,top,bed){
+export function pavingMesh(surface,ring,rim,terrace,top,bed,piedra){
  const {outer,colour}=terrace
  const frame=roofFrame(ring)
  const coord=([x,,z])=>{
@@ -102,7 +110,7 @@ export function pavingMesh(surface,ring,rim,terrace,top,bed){
    const j=(i+1)%rim.length
    const a=at(rim[i]),b=at(rim[j]),c=at(outer[j]),d=at(outer[i])
    face(a,b,c);face(a,c,d)
-   surface.quad(d,c,at(outer[j],bed-.1),at(outer[i],bed-.1),'#b6a086')
+   faldon(piedra,surface,d,c,bed-.1,'#b6a086')
  }
  return y
 }

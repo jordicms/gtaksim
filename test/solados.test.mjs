@@ -137,9 +137,9 @@ test('Las tumbonas de la playa y las escaleras caben en las terrazas y no ocupan
    if(shade)assert.ok(calls.some(t=>t[1]>2.7&&t[4]===.94))
  }
  assert.ok(open>0)
- assert.equal(obstacles.filter(t=>t.sunbed).length,210)
- assert.equal(obstacles.filter(t=>t.ladder).length,579)
- assert.equal(obstacles.filter(t=>t.shade).length,39)
+ assert.equal(obstacles.filter(t=>t.sunbed).length,238)
+ assert.equal(obstacles.filter(t=>t.ladder).length,610)
+ assert.equal(obstacles.filter(t=>t.shade).length,38)
  assert.equal(floor.size,2694)
  for(const trip of trips){
    if(trip.walk)assert.ok(!marker(...trip.walk,.65),trip.id)
@@ -156,7 +156,7 @@ test('Incluso dos piscinas contiguas dejan pavimento entre sus terrazas y no hay
    const xs=outer.map(a=>a[0])
    ranges.push([Math.min(...xs),Math.max(...xs),outer])
  }
- assert.equal(ranges.length,584)
+ assert.equal(ranges.length,633)
  ranges.sort((a,b)=>a[0]-b[0])
  for(let i=0;i<ranges.length;i++){
    for(let j=i+1;j<ranges.length&&ranges[j][0]<=ranges[i][1];j++)

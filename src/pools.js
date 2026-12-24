@@ -1,10 +1,11 @@
 import {ShapeUtils,Vector2} from 'three'
 import {Surface} from './art.js'
-import {pavingMesh} from './outdoorFloors.js'
+import {pavingMesh,faldon} from './outdoorFloors.js'
 import {buildingIndex,dist,segment} from './geo.js'
+import {piscinas} from './laderas/piscinas.js'
 import {aguaGLSL,contornoInterior,vaso} from './costa/piscina.js'
 
-export const poolIndex=map=>buildingIndex((map.pools||[]).map(p=>({p})))
+export const poolIndex=map=>buildingIndex(piscinas(map).aros.map(p=>({p})))
 
 // The wave machine sends its crests across a single basin. Interpolate
 // a smooth falloff at its rim so the moving water never washes over the
@@ -61,7 +62,7 @@ export function poolOutline(ring){
 
 // Keep the water horizontal even on terraced parcels. Sample the rendered
 // ground along long sides and close the downhill edge with a retaining wall.
-export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
+export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish,piedra){
  const surface=new Surface()
  for(const ring of pools){
    const shape=poolOutline(ring)
@@ -80,7 +81,7 @@ export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
    const level=Math.max(high,deck??high)+.046,top=level+.085
    const terrace=terraces?.get(ring)
    if(terrace?.outer&&deck==null){
-     const y=pavingMesh(surface,ring,rim,terrace,top,low)
+     const y=pavingMesh(surface,ring,rim,terrace,top,low,piedra)
      terrace.level=y
      furnish?.(terrace,y)
    }
@@ -104,7 +105,7 @@ export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
      const largo=8+Math.max(1,Math.round(dist(a,b)/.5))
      surface.tri(at(a,top),at(b,top),at(v,top),'#f1e4cd',[[8.5,.02],[largo+.5,.02],[largo+.5,.42]])
      surface.tri(at(a,top),at(v,top),at(u,top),'#f1e4cd',[[8.5,.02],[largo+.5,.42],[8.5,.42]])
-     surface.quad(at(u,top),at(v,top),at(v,low-.18),at(u,low-.18),'#d0b795')
+     faldon(piedra,surface,at(u,top),at(v,top),low-.18,'#d0b795')
    }
  }
  return surface

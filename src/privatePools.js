@@ -1,5 +1,6 @@
 import {dist,collides} from './geo.js'
-import {outdoorFloors} from './outdoorFloors.js'
+import {outdoorFloors,terraceOutline} from './outdoorFloors.js'
+import {piscinas} from './laderas/piscinas.js'
 import sheet from '../data/solados.json' with {type:'json'}
 
 // Frames run along the rim, positive Z out of the water. Use a straight
@@ -46,6 +47,17 @@ const cache=new WeakMap()
 export function privatePools(map){
  if(cache.has(map))return cache.get(map)
  const {floor,edges}=outdoorFloors(map,sheet)
+ // Lo corregido con la ortofoto hereda su solado, recortado a lo que cabe.
+ const {aros,cambio,nuevas}=piscinas(map)
+ const vaso=(p,width,colour)=>({p,width,colour,outer:width>=.5?terraceOutline(p,width):null})
+ if(floor.size){
+   for(const [viejo,nuevo] of cambio){
+     const q=edges.get(viejo),puesto=nuevo&&vaso(nuevo.p,Math.min(q?.width??1,nuevo.ancho),q?.colour??1)
+     edges.delete(viejo);if(puesto)edges.set(nuevo.p,puesto)
+     for(const plan of floor.values())if(plan.pools.includes(q))plan.pools=plan.pools.flatMap(a=>a!==q?[a]:puesto?[puesto]:[])
+   }
+   for(const [ancho,p] of nuevas)edges.set(p,vaso(p,ancho,1))
+ }
  const obstacles=[],tiles=new Map()
  const cell=x=>Math.floor(x/28)
  for(const q of edges.values())if(q.outer){
@@ -62,7 +74,7 @@ export function privatePools(map){
    const all=tiles.get(cell(x)*1e4+cell(z))
    if(all)for(const q of all)if(q.level!=null&&collides(q.outer,x,z,0))return q.level
  }
- const result={floor,edges,obstacles,level}
+ const result={floor,edges,obstacles,level,aros}
  cache.set(map,result)
  return result
 }

@@ -110,7 +110,7 @@ function crossings(map){
 export function surveys(map){
  const inland=inlandPlan(map),protect=protectedLand({...map,inland})
  const plots=privatePools(map)
- const water=buildingIndex(map.pools.map(p=>({p:plots.edges.get(p)?.outer??poolOutline(p)?.rim??p})))
+ const water=buildingIndex(plots.aros.map(p=>({p:plots.edges.get(p)?.outer??poolOutline(p)?.rim??p})))
  const fixtures=buildingIndex([...inland.obstacles,...plots.obstacles]),ways=crossings(map)
  const {fronts,buildings}=retailBlocks(map,buildingIndex(map.buildings))
  const plates=plateAccess(map,fronts),solid=buildingIndex(buildings.map(b=>({p:b.p})))
