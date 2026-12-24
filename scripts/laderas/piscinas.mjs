@@ -24,7 +24,9 @@ for(const [i,dx,dz] of R.movidas){
  const p=data.pools[i].map(([x,z])=>[x+dx,z+dz]),h=holgura(p);di('movida '+i,p,h)
  if(cabe(h))movidas.push([i,dx,dz,solado(h)])
 }
-for(const p of vasos){const h=holgura(p);di('nueva',p,h);if(cabe(h))nuevas.push([solado(h),p])}
+// Están en la ortofoto, pero el juego deduce la valla de esa casa y la quitaría entera.
+const trasValla=p=>R.trasValla.some(([x,z])=>Math.hypot(p.reduce((t,a)=>t+a[0],0)/p.length-x,p.reduce((t,a)=>t+a[1],0)/p.length-z)<1.5)
+for(const p of vasos){const h=holgura(p);h.mal||=trasValla(p);di('nueva',p,h);if(cabe(h))nuevas.push([solado(h),p])}
 const j=v=>JSON.stringify(v)
 writeFileSync(new URL('../../src/laderas/piscinasDatos.js',import.meta.url),`// Generado por scripts/laderas/piscinas.mjs. No editar.
 export const quitadas=${j(R.quitadas)}

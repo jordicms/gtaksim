@@ -11,5 +11,6 @@
 
 **Pendiente**
 - Las piscinas 1463 y 933 y ocho vasos nuevos, que caen sobre una casa, un cierre o una zona ya hecha a mano.
+- Seis piscinas pegadas a la calle, detrás de una valla que el juego deduce y que se perdería al ponerlas. Están en `trasValla`, en `scripts/laderas/piscinas.json`.
 - Z 11 a 14 al este de X 0 y la primera línea, sin medir.
 - Las palmeras de los jardines privados: se plantan como pino u olivo.
