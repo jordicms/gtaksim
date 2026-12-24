@@ -1,7 +1,10 @@
 // Qué piezas fijas no se ven desde cada trozo de una calle. Coloca la cámara a
 // lo largo de la calle, mira en todas direcciones y pregunta a la tarjeta gráfica
 // si de cada pieza asoma algún punto. Escribe src/acabado/calles/<calle>/vista.js.
-//   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (menos de 1 min)
+//   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (de 1 a 6 min)
+// Se recorre dos veces. Las fachadas nuevas de lejos van con cupo: al ponerse,
+// borran la antigua dentro de su misma pieza, y si no caben la devuelven. Por eso
+// la segunda vuelta va sin ellas y cuenta lo que asoma a más de 55 m.
 // Hay que repetirlo al cambiar casas o piezas de la calle: lo cambiado se dibuja
 // siempre, pero lo que antes tapaba una casa quitada seguiría sin verse.
 // Para hacer varias a la vez, BRISA_LISTAS=<carpeta> las deja aparte: escribirlas
@@ -31,9 +34,12 @@ await p.evaluate(()=>{
  // Con su propio material, para que cuente lo que mueve o recorta su sombreado.
  const pon={colorWrite:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-40}
  const con=(m,f)=>{const a={};for(const k in pon){a[k]=m[k];m[k]=pon[k]}f();Object.assign(m,a)}
- window.__mira=(puntos,LADO)=>{
+ window.__mira=(puntos,LADO,lejos=0)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
    scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
+   const e=new T.Sphere()
+   if(lejos)for(const o of lista){F3.firma(o);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-puntos[0][0],e.center.z-puntos[0][2])-e.radius<lejos)lista.delete(o)}
+   // Solo lo que se pregunta: si no, lo cercano saldría como presente y sin ver.
    const nombres=new Map([...lista].map(o=>[o,F3.firma(o)]))
    shadowMap.autoUpdate=false
    // Lo que pasa por delante un momento no tapa nada.
@@ -52,22 +58,24 @@ await p.evaluate(()=>{
  }
 })
 const datos=new Map(),veces=new Map(),t0=Date.now()
-for(const [n,[i,j]] of casillas.entries()){
- const r=await p.evaluate(async({i,j,LADO,primera})=>{
-   const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),cuadro=()=>new Promise(requestAnimationFrame),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+acabadoPiloto.pendientes}
+for(const sin of [false,true])for(const [n,[i,j]] of casillas.entries()){
+ if(sin&&!n)await p.evaluate(()=>acabadoPiloto.casas.activar(false))
+ const r=await p.evaluate(async({i,j,LADO,primera,lejos})=>{
+   const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),cuadro=()=>new Promise(requestAnimationFrame),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+(lejos?acabadoPiloto.obra:acabadoPiloto).pendientes}
    s.car[0]=x;s.car[1]=z;s.speed=0;s.time=708
    for(let k=0;k<(primera?240:6);k++)await cuadro()
    for(let k=0;k<160&&st();k++)await cuadro()
    const y=terreno.altura(x,z),d=LADO*.3
    window.__Q=[]
-   const {visto,nombres}=__mira([[x-d,y+1.3,z-d],[x+d,y+1.6,z+d],[x+d,y+3.2,z-d],[x-d,y+5.2,z+d]],LADO)
+   const {visto,nombres}=__mira([[x-d,y+1.3,z-d],[x+d,y+1.6,z+d],[x+d,y+3.2,z-d],[x-d,y+5.2,z+d]],LADO,lejos)
    for(let k=0;k<200;k++){await cuadro();const Q=__Q.at(-1)[0];if(!Q.length||gl.getQueryParameter(Q.at(-1)[0],gl.QUERY_RESULT_AVAILABLE))break}
    for(const [Q] of __Q)for(const [q,o] of Q){if(gl.getQueryParameter(q,gl.QUERY_RESULT))visto.add(o);gl.deleteQuery(q)}
    return {hay:[...nombres.values()],ve:[...visto].map(o=>nombres.get(o)).filter(Boolean)}
- },{i,j,LADO,primera:!n})
- datos.set(i+','+j,{hay:new Set(r.hay),ve:new Set(r.ve)})
- for(const q of new Set(r.hay))veces.set(q,(veces.get(q)||0)+1)
- if(n%20===0)console.log(`${n} · ${r.hay.length} piezas, ${r.ve.length} a la vista · ${((Date.now()-t0)/1000).toFixed(0)} s`)
+ },{i,j,LADO,primera:!n,lejos:sin?55:0})
+ const c=datos.get(i+','+j)??{hay:new Set(),ve:new Set()};datos.set(i+','+j,c)
+ for(const q of r.ve)c.ve.add(q)
+ for(const q of new Set(r.hay))if(!c.hay.has(q)){c.hay.add(q);veces.set(q,(veces.get(q)||0)+1)}
+ if(n%20===0)console.log(`${sin?'sin fachadas ':''}${n} · ${r.hay.length} piezas, ${r.ve.length} a la vista · ${((Date.now()-t0)/1000).toFixed(0)} s`)
 }
 if(avisos().length)console.log(avisos().join('\n').slice(0,800))
 await cerrar()

@@ -45,6 +45,8 @@ export function reflections(scene,renderer,car,world){
      world.stream.reflections(pos)
      for(const m of candidates){
        const sphere=m.boundingSphere||m.geometry.boundingSphere
+       // Un banco recién escondido aún no la tiene.
+       if(!sphere)continue
        if(sphere.center.distanceTo(pos)<sphere.radius+65)m.layers.enable(1)
        else m.layers.disable(1)
      }
