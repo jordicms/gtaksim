@@ -15,18 +15,25 @@ export const lee=(t,n)=>{
  return t.at(-1)[1]
 }
 const lado=k=>k<0?0:1
+// Secciones del límite con otro lote. La cota puede ser la X o la Z.
+export const fijos=[]
+const fijo=(id,k,n)=>{const f=fijos.find(f=>f[0]===id&&(Math.abs(f[1]-n)<3||Math.abs(f[2]-n)<3));return f&&f.slice(k<0?3:5,k<0?5:7)}
 export const tapia=(id,k,n)=>{const l=linderos.get(id)?.[lado(k)];return l?.length?lee(l,n):undefined}
 
-// calles: vía → [calzada mínima, acera izquierda, acera derecha, tipo, tope].
+// calles: vía → [calzada, acera izquierda, acera derecha, tipo, tope, mínimo si no
+// es la propia calzada].
 // extra: [vía, lado, desde, hasta, bordillo] donde una bahía aparta el bordillo.
 export function medidas(calles,extra=[]){
  const bordillo=(id,k,n)=>{
-   const [w,izq,der,,tope]=calles.get(id),t=tapia(id,k,n),bahia=extra.find(e=>e[0]===id&&e[1]===k&&n>=e[2]&&n<=e[3])
+   const [w,izq,der,,tope,minimo=w]=calles.get(id),t=tapia(id,k,n),bahia=extra.find(e=>e[0]===id&&e[1]===k&&n>=e[2]&&n<=e[3]),f=fijo(id,k,n)
+   if(f)return f[0]
    if(bahia)return bahia[4]
-   return Math.min(Math.max(w/2,t===undefined?0:t-lee(k<0?izq:der,n)),tope?.[lado(k)]??9)
+   return Math.min(Math.max(minimo/2,t===undefined?0:t-lee(k<0?izq:der,n)),tope?.[lado(k)]??9)
  }
  const fondo=(r,s,k)=>{
-   const n=r.at(s)[r.axis],b=edge(r,s,k),[,izq,der,,tope]=calles.get(r.id),t=tapia(r.id,k,n)??0
+   const n=r.at(s)[r.axis],f=fijo(r.id,k,n)
+   if(f)return f[1]
+   const b=edge(r,s,k),[,izq,der,,tope]=calles.get(r.id),t=tapia(r.id,k,n)??0
    return Math.max(tope?Math.min(t,b+lee(k<0?izq:der,n)):t,b+.12)
  }
  const perfiles=new Map(),ensanches=[],aceras=[]
@@ -43,7 +50,7 @@ export function medidas(calles,extra=[]){
      let previo
      for(let i=0;i<n;i++){
        const u=n0+i*(n1-n0)/n,v=n0+(i+1)*(n1-n0)/n,e=+(bordillo(id,k,(u+v)/2)-w/2).toFixed(2)
-       if(previo&&Math.abs(previo[4]-e)<.035)previo[3]=v
+       if(previo&&Math.abs(previo[4]-e)<(fijo(id,k,(u+v)/2)?.006:.035))previo[3]=v
        else ensanches.push(previo=[id,k,u,v,e])
      }
    }

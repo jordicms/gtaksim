@@ -1,5 +1,5 @@
 import {abreBocas} from '../lote.js'
-import {medidas} from './medidas.js'
+import {fijos,medidas} from './medidas.js'
 
 // Heliòpolis sur, de la avenida de Mohíno a la Ratlla, por el lado del mar. Lecturas sobre la
 // ortofoto del PNOA (±0,3 m) y linderos del Catastro. Ver
@@ -24,7 +24,8 @@ export const ejes=new Map()
 const fleming=[10,[[3500,2.7],[3960,2.3]],1.6,'b1-eje',[5.1,5.5]]
 const avenida=[10.6,2.05,2.05,'b1-eje',[5.5,5.5]]
 export const calles=new Map([
- [apostol,[4,1.3,.7,'b1',[2.2,2.7]]],
+ // Mismo perfil que en Heliòpolis centro, pero aquí nunca baja de 4 m.
+ [apostol,[3.4,1.3,.7,'b1',[2.2,2.7],4]],
  [flemingN,[6.4,.6,.9,'b1',[4,4.2]]],[flemingC,fleming],[flemingB1,fleming],[flemingB2,fleming],[flemingB3,fleming],[flemingB4,fleming],[flemingS,fleming],
  // El nudo de Mohíno: isleta y rayas blancas a la izquierda de cada ramal.
  [subeFleming,[4.4,0,1.9,'b1',[2.2,3.2]]],[bajaFleming,[4.4,0,1.5,'b1',[2.2,5]]],[entraMohino,[4.4,0,1.6,'b1']],[cruzaFleming,[4,0,0,'b1']],
@@ -55,6 +56,10 @@ export const calles=new Map([
 export const ramales=[subeFleming,bajaFleming,entraMohino,cruzaFleming,rodea,mohinoO,mohinoE,giraBalaguer,serradalV]
 // Bahías que apartan el bordillo de la línea: los coches en ángulo.
 const bahias=[[apostol,1,3261,3292,5.2],[mohinoB,-1,190,243,7.3]]
+// En el límite, la misma sección que Heliòpolis centro: Z, X, bordillo y trasdós
+// de la izquierda y de la derecha.
+fijos.push([mohinoC,3240,-38.9,5.41,7.46,5.45,7.47],[apostol,3240,247.7,3,3.9,2.75,3.2],[moro,3240,-215.8,4.43,7.62,3.4,7.31],
+ [nino,3240,-300.8,2.52,3.49,3.92,6.51],[toll,3240,-146,2.34,2.5,2.8,3.53],[flemingN,3240,145.8,3.76,5.22,4.15,5])
 const m=medidas(calles,bahias),{fila}=m
 export const {perfiles,ensanches,aceras,bordillo,paso,fondo}=m
 export const guiadas=new Set(perfiles.keys())
