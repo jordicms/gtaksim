@@ -1,0 +1,9 @@
+[
+{"id":"t-01","titulo":"El masset, partido en tres casas","casilla":"−5,−10","camara":[-752,6,-1702],"mira":[-772,4,-1716]},
+{"id":"t-02","titulo":"El masset desde el norte","casilla":"−5,−10","camara":[-756,7,-1742],"mira":[-772,3,-1722]},
+{"id":"t-03","titulo":"La villa blanca del camí de Vila-roig","casilla":"−5,−10","camara":[-820,6,-1652],"mira":[-802,4,-1645]},
+{"id":"t-04","titulo":"La casa de las esquinas de piedra","casilla":"−5,−11","camara":[-838,5,-1794],"mira":[-828,3,-1808]},
+{"id":"t-05","titulo":"El camino de las dos casas del pinar","casilla":"−6,−11","camara":[-1012,9,-1862],"mira":[-1022,3,-1888]},
+{"id":"t-06","titulo":"El vado de la Senda del Retor","casilla":"−6,−10","camara":[-1012,14,-1668],"mira":[-1030,0,-1700]},
+{"id":"t-07","titulo":"Las casas de monte arriba de la autopista","casilla":"−7,−11","camara":[-1225,8,-1925],"mira":[-1212,2,-1908]}
+]
