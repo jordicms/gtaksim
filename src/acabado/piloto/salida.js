@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {lucesApagadas} from '../../llamadas.js'
 import {elevation} from '../../geo.js'
 import {peso,lejania,enAlguna,vivero} from './zona.js'
 import {calles} from '../calles/indice.js'
@@ -29,7 +30,7 @@ export const pedido=()=>pide()!=='no'
 // Con `?acabado` salen el botón y las teclas para comparar.
 const comparar=()=>pide()!==null
 export function piloto(map,maps){
- prepararSombras();prepararFarolas()
+ prepararSombras();prepararFarolas();lucesApagadas()
  const huerto=vivero.huerto={puestos:[],raiz:new T.Group(),grupo(scene){scene.add(this.raiz);return this.raiz}}
  huerto.raiz.name='Árboles de calle · antes'
  const survey=map.street||map.inland,altura=survey?.height||elevation(map)
@@ -104,7 +105,7 @@ export function piloto(map,maps){
        terreno.ventana.seguir(x,z,ritmo.prisa||.6)
        if(turno++%20===0||ritmo.prisa)residencia(camera.position)
        // De camino, a ratos; si se llega de golpe, deprisa.
-       if(obra.pendientes)obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?8:ligero?.8:1.2)))
+       if(obra.pendientes)obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?ligero?4:8:ligero?.8:1.2)))
      }
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)

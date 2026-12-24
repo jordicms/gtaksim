@@ -51,7 +51,13 @@ function resta(r,huecos){
 
 // `aparte` deja el interior para otro momento: lo devuelve en `sala`. `lejos`
 // quita del interior las caras tumbadas, que a más de 20 m no se ven.
-export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
+export function levantar(...todo){
+ const pasos=levantando(...todo)
+ let r;do r=pasos.next();while(!r.done)
+ return r.value
+}
+// Lo mismo, a pasos cortos.
+export function* levantando({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
  const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[]
@@ -109,6 +115,7 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  const cierres=[],ventanas=[]
  let entrada=null
  for(const o of huecos){
+   yield
    const {h,l,r,b,t:s}=o,w=r-l,u=(l+r)/2
    const c=marcoDe(h.marco,store),metal=!['madera'].includes(c.de),mc={c:c.c,de:c.de,dato:1}
    t.hueco(l,r,b,s)
@@ -207,20 +214,23 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  }
  // Un local muy ancho no cabe con todo su género: se quitan primero las piezas
  // más menudas, hasta que entra en una ranura o en lo que pesa la versión ligera.
- const sala=(obra,otros=0)=>{
+ const salas=function*(obra,otros=0){
    if(!grandes.length)return null
    for(const poda of [0,.16,.24,.32,.42,.55,.75]){
+     yield
      ti=new Taller({fino,lejos,W,H});ti.poda=poda
      const l=ti.lote('fondo'),f=amueblar()
      if(fino?cabeEn(l.total,l.i.length,obra):ti.triangulos+otros<=LIGERO)return f
      if(poda===.75)return f
    }
  }
+ const sala=obra=>{const pasos=salas(obra);let r;do r=pasos.next();while(!r.done);return r.value}
 
  // Piezas pintadas que ahora sobresalen: pilastras, tablas, placas y rótulos.
  let capa=0
  const cuantos=planos.length
  for(const p of planos){
+   yield
    const {q,l,r,b,t:s,corta}=p,w=r-l,h=s-b,u=(l+r)/2,y=b
    if(q.a<.6)continue
    const c=mate(q.c),de=q.lamas?'lamas':esMadera(c)?'madera':'liso'
@@ -288,9 +298,11 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  // Los textos de una misma línea no se pisan entre sí.
  for(const x of dibujo){
    if(!fino&&(x.plano||x.z*py<.09))continue
+   yield
    rotula(t,x,letra,py,W,fino,dibujo)
  }
 
+ yield
  for(const q of toldos)toldo(t,q,store,fino)
  piezasSueltas(t,piezas,toldos,fino,W,H)
  const cierre=new Taller({fino,W,H,ambiente:()=>.75}),perfora=azar()<.5
@@ -301,8 +313,9 @@ export function levantar({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{apar
  }
  // Luz que sale a la acera.
  if(fino&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
+ yield
  const geometrias=t.geometrias()
- if(!aparte){const f=sala(geometrias.obra,t.triangulos);if(f)geometrias.fondo=f}
+ if(!aparte){const f=yield* salas(geometrias.obra,t.triangulos);if(f)geometrias.fondo=f}
  return {geometrias,sala:aparte&&grandes.length?()=>sala(geometrias.obra):null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
 }
 

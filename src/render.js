@@ -8,6 +8,7 @@ import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {keepPrograms,warmPrograms} from './programs.js'
 import {quieto} from './quieto.js'
+import {llamadas,lucesApagadas} from './llamadas.js'
 import {reloj} from './reloj.js'
 import {ritmo} from './acabado/piloto/obra.js'
 import {showroom} from './showroom.js'
@@ -101,6 +102,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const post=optics(renderer,camera,graphics?.post),walker=new T.Vector3()
  graphics?.attach?.({scene,camera,renderer,sun,fill,world})
  const sitios=quieto(scene),antelar=warmPrograms(renderer,scene,camera)
+ lucesApagadas()
+ const envio=llamadas(renderer,scene)
  let resolution
  function buffer(high){
    const lens=s.photos.lens
@@ -361,7 +364,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,
+ const api={draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
