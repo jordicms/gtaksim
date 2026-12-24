@@ -15,7 +15,7 @@ const mendezVigo=obra(1664,'F1664',{tone:rosa,trim:cal,hueco:arriba,bajo:abajo,p
      strips:[[.04,.34,cal,null,0,2],[.96,.34,cal,null,0,2]],courses:[cal,0,.34,0],numbers:[[.42,3.42,'MENDEZ VIGO',.24,'#5d5148']],cap:['ático',0,1.15,cal],dado:['#dfae8e',.5]},
    7:l=>({loggias:[porche(l,0,2.6,[[.3,1.7,.06,2.75,'media','#ffffff',ferro],[.72,1.5,.8,2.05,'media','#ffffff',ferro]],{n:3,post:.42,inside:rosa,lining:cal,guard:0}),
       porche(l,1,2.6,[[.14,1.1,.06,2.45,'persiana',cal],[.36,1.1,.06,2.45,'persiana',cal],[.62,1.1,.06,2.45,'persiana',cal],[.86,1.1,.06,2.45,'persiana',cal]],{n:3,post:.42,inside:rosa,lining:cal,rail:ferro})],
-      shades:[[.26,3.7,.36,turquesa,0,1],[.75,3.7,.36,turquesa,0,1]],plain:false,eave:.35,teja:true,dado:['#dfae8e',.5]}),
+      plain:false,eave:.35,teja:true,dado:['#dfae8e',.5]}),
    2:{tone:'#efe6d3',ground:[reja(.8,1.1,.9,2.8),reja(.92,1.1,.9,2.8)],upper:[persiana(.8,1.1,1,2.7),persiana(.92,1.1,1,2.7)]},
    5:l=>({ground:[puerta(.12,1.5,nogal,'arco',2.9),reja(.45),reja(.75)],upper:[persiana(.2),persiana(.5),persiana(.8)]})}},
  3811:{tone:cal,techo:['dos','S',.8,.3,teja]},3812:{tone:cal,techo:['dos','N',.9,.3,teja]},
@@ -75,7 +75,7 @@ const pardo='#93805f'
 const fronton71=obra(1671,'F1671',{tone:'#ab9a7f',trim:cal,hueco:[1.1,'mallorquina',.9,2.4,'#5f7f76'],bajo:[1.1,'media',.9,2.4,'#ffffff',ferro],plain:true,paso:3.8},{
  3839:{plantas:[2,7.2],trim:turquesa,caras:{0:l=>({plain:false,eave:.55,trim:turquesa,
    loggias:[porche(l,0,2.7,[[.17,1.7,.7,2,'arco',cal],[.5,1.7,.06,2.75,'arco',cal],[.83,1.7,.7,2,'arco',cal]],{n:4,post:.12,inside:pardo,lining:turquesa,guard:0}),
-     porche(l,1,2.7,[[.17,1.5,.06,2.6,'arco',cal],[.5,1.5,.06,2.6,'arco',cal],[.83,1.5,.06,2.6,'arco',cal]],{n:4,post:.12,inside:pardo,lining:turquesa,kind:'balaustre',rail:'#dfe8e2'})],
+     porche(l,1,2.7,[[.17,1.5,.06,2.6,'arco',cal],[.5,1.5,.06,2.6,'arco',cal],[.83,1.5,.06,2.6,'arco',cal]],{n:4,post:.12,inside:pardo,lining:turquesa,kind:'forja',rail:'#a9d3c8'})],
    shades:[[.5,l-.4,.4,turquesa,0,1]],
    crestTone:'#efece3',crest:[[.33,.1],[.36,.62],[.4,1.02],[.45,1.36],[.5,1.5],[.55,1.36],[.6,1.02],[.64,.62],[.67,.1]]})}},
  3838:{plantas:[2,7.6]},

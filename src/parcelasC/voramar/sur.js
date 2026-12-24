@@ -20,8 +20,8 @@ const piedra50=obra(1650,'F1650',{tone:roca,finish:'mamposteria',trim:cal,hueco:
 })
 // CP 1651 · mirador poligonal de dos plantas en el centro, molduras salmón.
 const teja51='#c98563',lados=n=>({tone:marfil,trim:teja51,plain:false,eave:.3})
-const hueco51=(l,c)=>({...lados(),loggias:[porche(l,0,2.2,c?[[.32,1,.06,2.4,'cerrada','#7d4027'],[.68,1,.06,2.4,'cerrada','#7d4027']]:[[.5,1.2,.7,1.7,'media','#ffffff',cal]],{n:2,post:.5,w:l-.05,inside:marfil,lining:marfil,guard:0}),
- porche(l,1,2.2,c?[[.5,1.6,.06,2.3,'nogal']]:[[.5,1.2,.06,2.3,'nogal']],{n:2,post:.5,w:l-.05,inside:'#d8c79f',lining:marfil,kind:'balaustre',rail:'#efe2bd'})],shades:[[.5,l-1,.45,'#3f7d5c',1,1]]})
+const hueco51=(l,c)=>({...lados(),loggias:[porche(l,0,1.3,c?[[.32,1,.06,2.75,'cerrada','#7d4027'],[.68,1,.06,2.75,'cerrada','#7d4027']]:[[.5,1.2,.7,1.7,'media','#ffffff',cal]],{n:2,post:.5,poste:marfil,w:l-.05,inside:marfil,lining:marfil,guard:0}),
+ porche(l,1,1.3,c?[[.5,1.6,.06,2.3,'nogal']]:[[.5,1.2,.06,2.3,'nogal']],{n:2,post:.5,poste:marfil,w:l-.05,inside:'#d8c79f',lining:marfil,kind:'balaustre',rail:'#efe2bd'})]})
 const mirador51=obra(1651,'F1651',{tone:marfil,trim:teja51,hueco:[1,'mallorquina',.9,2.4,'#4a3a30'],bajo:[1.1,'media',.9,2.3,'#ffffff',cal],belt:teja51,plain:false,teja:true,eave:.4},{
  3331:{plantas:[2,7.4],teja:undefined,belt:undefined,caras:{0:l=>({...hueco51(l),teja:undefined}),1:l=>hueco51(l),2:l=>hueco51(l,true),3:l=>hueco51(l),4:l=>hueco51(l)}},
  3332:{plantas:[2,7.4],techo:['cuatro','O',1.5,.5,teja]},3330:{belt:undefined,tone:cal,caras:{E:{ground:[garaje(.2),garaje(.45),garaje(.7)]}}}
