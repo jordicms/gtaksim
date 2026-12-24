@@ -2,6 +2,7 @@ import {autopista,desert,ratlla,inferiores} from './trazas.js'
 import {cotaAP,superiores} from './nivel.js'
 import {solidosAP} from './defensas.js'
 import {dibuja} from './autopista.js'
+import {dibujaSendas} from '../../parcelasH/sueltas/sendas.js'
 
 // Lote de la autopista: las 24 vías de sus dos calzadas y los dos puentes que la
 // cruzan sin lote. No ocupa casillas: cada vía es suya entera y lo demás sigue en
@@ -18,5 +19,5 @@ export const loteAP7={
    for(const id of autopista){const r=plan.runs.get(id);if(r){r.deck=cotaAP;r.lane=r.guide=()=>1.7}}
    for(const p of superiores){const r=plan.runs.get(p.id);if(r)r.deck=(x,z)=>p.cota(p.paso.s(x,z))}
  },
- draw:dibuja
+ draw(view){dibuja(view);if(view.viario.runs.size)dibujaSendas(view)}
 }
