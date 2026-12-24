@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import shops from '../data/locales.json' with {type:'json'}
-import {displayProfile,adaptiveScale,preferredResolution,resolutionKey} from '../src/resolution.js'
+import {displayProfile,adaptiveScale,pageZoom,preferredResolution,resolutionKey} from '../src/resolution.js'
 import {shopPositions,nearby,paintQueue,slots} from '../src/shopFocus.js'
 import {thumbnailLayout,artwork,elevations,gallerySize,elevationTile,atlasSize,catalogueStyles,signTile} from '../src/shopStyle.js'
 
@@ -53,7 +53,8 @@ test('Auto sube por etapas, baja al perder fluidez y espera después de una caí
  const run=simulate()
  assert.equal(run(215,1000/60),1.2)
  assert.equal(run(65,1000/60),1.35)
- assert.equal(run(900,1000/60),1.75)
+ // El último paso deja de estar a prueba a los pocos segundos.
+ assert.equal(run(1300,1000/60),1.75)
  assert.equal(run(63,40),1.65)
  assert.equal(run(600,1000/60),1.65)
  assert.equal(run(750,1000/60),1.75)
@@ -70,6 +71,40 @@ test('un límite estable de 30 Hz, el menú y una pestaña dormida no degradan l
    const fixed=simulate({mode})
    assert.equal(fixed(250,50),fixed(1500,16))
  }
+})
+test('no sube si no va a 60, si se está aligerando el juego o si al subir se pierde fluidez',()=>{
+ // Lo medido en un iPhone: unas 50 imágenes por segundo.
+ assert.equal(simulate()(1500,20),1.2)
+ assert.equal(simulate()(1500,18.5),1.2)
+ let time=6000
+ const scale=adaptiveScale(profile());scale.frame(time)
+ for(let i=0;i<1500;i++)scale.frame(time+=1000/60,true,false)
+ assert.equal(scale.value,1.2)
+ // A 1,35 la gráfica ya no llega: vuelve a 1,2 y no se queda probando.
+ let arriba=0,subidas=0,antes=scale.value
+ for(let i=0;i<18000;i++){
+   scale.frame(time+=scale.value>1.2?20:1000/60)
+   if(scale.value>antes)subidas++
+   if(scale.value>1.2)arriba++
+   assert.ok(scale.value<=1.35);antes=scale.value
+ }
+ assert.equal(scale.value,1.2)
+ assert.ok(subidas>=1&&subidas<=4,'sube '+subidas);assert.ok(arriba/18000<.05,'arriba '+arriba)
+})
+test('con la página al 75 % se pintan los mismos puntos que al 100 %',()=>{
+ const screen={width:430,height:932},zoom=pageZoom({width:573,height:1033,screen})
+ assert.ok(Math.abs(zoom-.75)<.001)
+ for(const high of [true,false])for(const mode of ['auto','sharp','original']){
+   const lejos=displayProfile({width:573,height:1033,dpr:3,mobile:true,high,mode,zoom}),cerca=displayProfile({width:573*zoom,height:1033*zoom,dpr:3,mobile:true,high,mode})
+   assert.equal(lejos.start,cerca.start)
+   lejos.steps.forEach((x,i)=>assert.ok(Math.abs(x*573-cerca.steps[i]*573*zoom)<1e-6))
+ }
+ // Tumbado cuenta el lado largo. Media pantalla, teclado o sin dato: como estaba.
+ assert.ok(Math.abs(pageZoom({width:1242,height:500,screen})-.75)<.01)
+ assert.equal(pageZoom({width:430,height:775,screen}),1)
+ assert.equal(pageZoom({width:430,height:300,screen}),1)
+ assert.equal(pageZoom({width:300,height:775,screen}),1)
+ assert.equal(pageZoom({width:573,height:1033}),1)
 })
 test('la nitidez recupera solo valores conocidos y funciona con almacenamiento bloqueado',()=>{
  for(const mode of ['sharp','original','auto','constructor','__proto__',null]){
