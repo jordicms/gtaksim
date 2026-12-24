@@ -4,6 +4,7 @@ import {beachStrip,offset} from './ratlla.js'
 import {ribbon} from './ribbon.js'
 import {deckTexture} from './boardwalks.js'
 import {streetFrame} from './coastProps.js'
+import {tarima,vestir} from './costa/playa.js'
 
 const white='#fbfaf1',iron='#42524f',steel='#bbc1b7',teal='#1e676e'
 
@@ -41,7 +42,7 @@ function deck({scene,batch,plan,height,paving}){
      }
    })
  }
- for(const s of boards.values())s.flush(scene,texture)
+ for(const s of boards.values())tarima(s.flush(scene,texture))
 }
 
 function schoolGate({map,local,letter,plants,palm,lights,height}){
@@ -196,6 +197,7 @@ export function schoolView(view){
  if(!plan)return
  const batch=new Batch(scene,172)
  const frame=streetFrame({...view,batch,shadow:contactPatch(),plan})
+ frame.local=vestir(frame.local)
  deck(frame)
  schoolGate(frame)
  fleet(frame)

@@ -2,9 +2,9 @@ import {ShapeUtils,Vector2} from 'three'
 import {Surface} from './art.js'
 import {pavingMesh} from './outdoorFloors.js'
 import {buildingIndex,dist,segment} from './geo.js'
+import {aguaGLSL,contornoInterior,vaso} from './costa/piscina.js'
 
 export const poolIndex=map=>buildingIndex((map.pools||[]).map(p=>({p})))
-const waterUV=[[-1,0],[-1,0],[-1,0]]
 
 // The wave machine sends its crests across a single basin. Interpolate
 // a smooth falloff at its rim so the moving water never washes over the
@@ -56,7 +56,7 @@ export function poolOutline(ring){
    const k=.195/Math.max(.67,1+a[0]*b[0]+a[1]*b[1])
    return [x+k*(a[0]+b[0]),z+k*(a[1]+b[1])]
  })
- return {p,outline,rim}
+ return {p,outline,rim,sign}
 }
 
 // Keep the water horizontal even on terraced parcels. Sample the rendered
@@ -66,7 +66,7 @@ export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
  for(const ring of pools){
    const shape=poolOutline(ring)
    if(!shape)continue
-   const {p,outline,rim}=shape
+   const {p,outline,rim,sign}=shape,{tono,focos}=vaso(p),dentro=contornoInterior(p,sign)
    let high=-Infinity,low=Infinity
    for(const [i,a] of rim.entries()){
      const b=rim[(i+1)%p.length],n=Math.max(1,Math.ceil(dist(a,b)/2.5))
@@ -87,12 +87,23 @@ export function poolGeometry(pools,bed,poolFloor,wavePool,terraces,furnish){
    const at=([x,z],y)=>[x,y,z]
    const triangles=ShapeUtils.triangulateShape(outline,[])
    if(ring===wavePool)waveSheet(surface,p,level,triangles)
-   else for(const tri of triangles)
-     surface.tri(...tri.map(i=>at(p[i],level)),'#41929e',waterUV)
+   else{
+     // uv.y dice lo que falta para la pared, y con 10 de más, que hay focos.
+     const {q,k}=dentro||{q:p,k:1.5}
+     for(const tri of triangles)surface.tri(...tri.map(i=>at(q[i],level)),tono,tri.map(()=>[-1,k+focos]))
+     if(dentro)for(let i=0;i<p.length;i++){
+       const j=(i+1)%p.length
+       surface.tri(at(p[i],level),at(p[j],level),at(q[j],level),tono,[[-1,focos],[-1,focos],[-1,k+focos]])
+       surface.tri(at(p[i],level),at(q[j],level),at(q[i],level),tono,[[-1,focos],[-1,k+focos],[-1,k+focos]])
+     }
+   }
    for(let i=0;i<p.length;i++){
      const j=(i+1)%p.length,a=p[i],b=p[j],u=rim[i],v=rim[j]
-     surface.quad(at(a,level),at(b,level),at(b,top),at(a,top),'#508295')
-     surface.quad(at(a,top),at(b,top),at(v,top),at(u,top),'#f4e4c9')
+     surface.quad(at(a,level),at(b,level),at(b,top),at(a,top),'#5c97ad')
+     // Piedra de coronación en piezas de medio metro.
+     const largo=8+Math.max(1,Math.round(dist(a,b)/.5))
+     surface.tri(at(a,top),at(b,top),at(v,top),'#f1e4cd',[[8.5,.02],[largo+.5,.02],[largo+.5,.42]])
+     surface.tri(at(a,top),at(v,top),at(u,top),'#f1e4cd',[[8.5,.02],[largo+.5,.42],[8.5,.42]])
      surface.quad(at(u,top),at(v,top),at(v,low-.18),at(u,low-.18),'#d0b795')
    }
  }
@@ -106,8 +117,10 @@ export function poolFinish(shader,sea){
  shader.uniforms.poolWaves=sea.waves
  shader.uniforms.poolLight=sea.sunDir
  shader.uniforms.poolSky=sea.skyEdge
- shader.vertexShader='varying vec4 basin; uniform float poolTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+ Object.assign(shader.uniforms,{poolTop:sea.skyTop,poolSun:sea.sunTint,poolDay:sea.day})
+ shader.vertexShader='varying vec4 basin; varying float faltaP; uniform float poolTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
    #include <begin_vertex>
+   faltaP=uv.y;
    basin=uv.x>2. ? vec4(uv,0.,2.) : vec4(position,uv.x);
    if(uv.x< -1.5){
      float pulse=.5+.5*cos((position.x+987.+(position.z-1132.)*.13)*.554+poolTime*1.72);
@@ -115,9 +128,10 @@ export function poolFinish(shader,sea){
      basin=vec4(transformed,-2.-uv.y);
    }
  `)
- shader.fragmentShader='varying vec4 basin; uniform float poolTime; uniform sampler2D poolWaves; uniform vec3 poolLight,poolSky;\n'+
+ shader.fragmentShader='varying vec4 basin; varying float faltaP; uniform float poolTime,poolDay; uniform sampler2D poolWaves; uniform vec3 poolLight,poolSky,poolTop,poolSun;\n'+
    shader.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
+   vec3 reflejoP=vec3(0.);
    if(basin.w>1.5){
      vec2 grid=basin.xy;
      vec2 span=clamp(fwidth(grid),.002,.42);
@@ -128,21 +142,7 @@ export function poolFinish(shader,sea){
      float range=1.-smoothstep(8.,34.,length(vViewPosition));
      diffuseColor.rgb*=1.+range*(pigment-.27*max(seam.x,seam.y));
    }else if(basin.w<-.5){
-     vec3 eye=normalize(cameraPosition-basin.xyz);
-     vec3 smallWave=texture2D(poolWaves,basin.xz*.19+vec2(.018,-.015)*poolTime).rgb-.5;
-     vec3 waterNormal=normalize(vec3(smallWave.x*.3,1.,smallWave.y*.3));
-     float foam=0.;
-     if(basin.w< -1.5){
-       float bank=-2.-basin.w;
-       float phase=(basin.x+987.+(basin.z-1132.)*.13)*.554+poolTime*1.72;
-       float pulse=.5+.5*cos(phase);
-       waterNormal=normalize(waterNormal+vec3(1.,0.,.13)*(.127*bank*pulse*sin(phase)));
-       foam=smoothstep(.77,1.08,pulse+smallWave.r*.34)*bank;
-     }
-     float fresnel=pow(1.-clamp(dot(waterNormal,eye),0.,1.),4.);
-     float glitter=pow(max(0.,dot(reflect(-eye,waterNormal),poolLight)),100.);
-     diffuseColor.rgb=mix(diffuseColor.rgb*(1.+smallWave.z*.58),poolSky,.6*fresnel)+vec3(.78,.87,.82)*glitter;
-     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.96,1.),foam*.51);
+     ${aguaGLSL(sea.waves.value.userData.sencillo)}
    }
- `)
+ `).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=reflejoP;')
 }

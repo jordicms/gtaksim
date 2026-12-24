@@ -1,3 +1,4 @@
+import {vestir,vestirSitio} from './costa/playa.js'
 import {box,tube,ball} from './art.js'
 import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
 import {dist,random} from './geo.js'
@@ -146,6 +147,6 @@ export function ratlla(view){
  ground(frame)
  furnishings(frame)
  shelter(frame)
- beach(frame)
+ beach({...frame,local:vestir(frame.local),place:vestirSitio(frame.place)})
  roundabout(frame)
 }

@@ -4,6 +4,7 @@ import {random,lineX} from './geo.js'
 import {beachStrip} from './ratlla.js'
 import {ribbon} from './ribbon.js'
 import {streetFrame} from './coastProps.js'
+import {vestir} from './costa/playa.js'
 import {hotelEnd,lawn,shoreWall,villasPlan} from './villas.js'
 import {summer} from './villasSummer.js'
 
@@ -168,7 +169,7 @@ export function coast(view){
  pavement(frame)
  walls(streetFrame({...view,batch:boundary,plan}))
  boundary.flush()
- furniture(frame)
+ furniture({...frame,local:vestir(frame.local)})
  const [x,z]=[3.04,-1692.61]
  if(typeof document!=='undefined')frame.letter('TERRAZA VORAMAR',[x,z,-.294],3.62,5.82,.79,0,'#14676e')
  batch.flush()

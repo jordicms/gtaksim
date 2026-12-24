@@ -56,4 +56,4 @@ El tiempo por cuadro sale igual en Alta.
 
 **Estimado.** El dibujo de surcos y rodadas: sigue el lado más largo de cada parcela, no una foto.
 
-**Pendiente.** Los céspedes hechos con baldosa pintada (Vilamar, Ribalta, algún hotel) siguen como estaban.
+Los céspedes que aún eran baldosa pintada (Vilamar, Ribalta, algún hotel) se cambian en [la costa](../costa/README.md).

@@ -1,8 +1,9 @@
 import {box,tube,ball,contactPatch,Surface} from './art.js'
-import {summerShade,sunbed} from './sunbed.js'
+import {sunbed} from './sunbed.js'
 import {deckTexture} from './boardwalks.js'
 import {ribbon} from './ribbon.js'
 import {streetFrame} from './coastProps.js'
+import {tarima,vestir,sombrilla,toalla} from './costa/playa.js'
 import {watchtower} from './senillar.js'
 import {offset} from './ratlla.js'
 import {beachBusinessView} from './beachBusinessView.js'
@@ -26,11 +27,11 @@ function walks({height,scene,plan}){
        end?'#4baddb':j%7?'#fff8e6':'#f1e7df',1,w/2.5)
    })
  }
- for(const s of boards.values())s.flush(scene,texture)
+ for(const s of boards.values())tarima(s.flush(scene,texture))
 }
 
 function loungers({plan,local,letter,shadow}){
- const cover=summerShade()
+ const cover=sombrilla('#ffd050')
  for(const {hut,parasols} of plan.shade){
    const b=(...args)=>local(hut,box,...args)
    b('#e5d8bb',0,0,.108,4,.265,4)
@@ -55,7 +56,7 @@ function loungers({plan,local,letter,shadow}){
 }
 function privateBeaches({plan,local,shadow}){
  const fabric=['#f17857','#58b6bc','#d8516c','#466fa8']
- const covers=fabric.map(color=>summerShade(color))
+ const covers=fabric.map(color=>sombrilla(color))
  for(const [i,{p,two,colour}] of plan.picnics.entries()){
    local(p,shadow,0xffffff,0,0,.033,2.652,1,3.294)
    local(p,tube,'#f1deb2',0,0,.898,.027,1.874,.027)
@@ -63,10 +64,7 @@ function privateBeaches({plan,local,shadow}){
    for(const k of two?[-1,1]:[1]){
      const z=.625*k
      const color=fabric[(i+2+k)%4]
-     local(p,box,color,.305,z,.028,1.83,.031,.841)
-     for(const edge of [-1,1]){
-       for(let j=0;j<3;j++)local(p,box,white,.305+edge*(.714+j*.064),z,.046,j===0?.054:.026,.011,.833)
-     }
+     local(p,toalla(),color,.305,z,.024,1.83,.06,.86)
      if(i%4===0)local(p,ball,cream,-.342,z,.117,.164,.113,.349)
    }
    if(i%3===0){
@@ -126,13 +124,25 @@ function amenities(v){
  const {plan,local,letter}=v
  for(const {p} of plan.showers){
    for(let j=-5;j<=5;j++)local(p,box,j%2?'#d1b186':'#c3a576',j*.204,0,.034,.2,.08,2.26)
-   local(p,tube,steel,0,0,1.196,.128,2.322,.128)
-   local(p,tube,blue,0,0,2.368,.159,.119,.159)
+   // Columna de acero sobre su placa, dos brazos con alcachofa inclinada,
+   // pulsadores y el grifo bajo para los pies.
+   local(p,box,steel,0,0,.085,.36,.022,.36)
+   for(const u of [-1,1])for(const k of [-1,1])local(p,tube,'#8f9a9b',u*.135,k*.135,.104,.013,.02,.013)
+   local(p,tube,steel,0,0,1.15,.084,2.14,.084)
+   local(p,tube,'#8f9a9b',0,0,.2,.097,.05,.097)
+   local(p,ball,steel,0,0,2.22,.086,.05,.086)
+   local(p,tube,blue,0,0,1.72,.0865,.13,.0865)
    for(const k of [-1,1]){
-     local(p,box,steel,0,k*.253,2.255,.124,.092,.489)
-     local(p,tube,steel,0,k*.469,2.192,.146,.072,.146)
-     local(p,box,teal,0,k*.141,1.249,.097,.122,.062)
-     local(p,box,steel,0,k*.206,.529,.116,.093,.203)
+     for(let j=0;j<4;j++){
+       const a=(j+.5)*Math.PI/8,r=.3
+       local(p,tube,steel,0,k*(.05+r*(1-Math.cos(a))),2.02+r*Math.sin(a),.02,.125,.02,0,k*(a))
+     }
+     local(p,tube,steel,0,k*.41,2.325,.02,.14,.02,0,Math.PI/2)
+     local(p,tube,steel,0,k*.49,2.283,.062,.05,.062,0,-k*.42)
+     local(p,tube,'#5d6a6c',0,k*.503,2.255,.056,.012,.056,0,-k*.42)
+     local(p,tube,'#8f9a9b',0,k*.092,1.12,.03,.045,.03,0,Math.PI/2)
+     local(p,tube,steel,k*.12,0,.42,.016,.16,.016,0,0,Math.PI/2)
+     local(p,tube,steel,k*.2,0,.392,.02,.07,.02)
    }
  }
  for(const [,p] of plan.toilets){
@@ -212,6 +222,7 @@ function inflatable({plan:{waterPark:p,locker:s},letter,local}){
 }
 export function summerView(view){
  const v=streetFrame({...view,at:view.plan.at,shadow:contactPatch()})
+ v.local=vestir(v.local)
  walks(v)
  loungers(v)
  privateBeaches(v)

@@ -18,6 +18,8 @@ import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
 import {coastline,sailboat} from './water.js'
+import {bloques} from './costa/roca.js'
+import {puesto} from './costa/playa.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
 import {catalog} from './shops.js'
@@ -55,6 +57,7 @@ import {streetFinish} from './pbr.js'
 import {isSection} from './survey.js'
 import {residential} from './residential.js'
 import {vegetation,umbrella} from './botany.js'
+import {cespedDeSuelo,esCesped} from './flora/seto.js'
 import {troncoOlivo,troncoCipres} from './flora/follaje.js'
 import {residency} from './residency.js'
 import {finishes} from './finishes.js'
@@ -141,7 +144,7 @@ export function buildWorld(scene,map,height,props,options={}){
     villasBeach(sand,map,height)
     corteBeach(sand,map,height)
     schoolBeach(sand,map,height)
-  })
+  },options.small)
   const {villas,corte,school,summer}=map.street||map.inland||{}
   const beachLink=(x,z)=>summer?.reserved(x,z)||z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)||z>=405&&z<=903&&school?.near([x,z],2.08)
   for(let z=-1800;z<4250;z+=22){
@@ -150,9 +153,7 @@ export function buildWorld(scene,map,height,props,options={}){
       const x=edge(z)-7-rng()*8,a=z+j*5
       const fabric=pick(['#ef8259','#f4bd43','#eee6d0','#58bfc2'])
       if(nearStone(x,a,5)||beachLink(x,a)||beachLink(x+2,a))continue
-      add(tube,'#9b7955',x,.92,a,.044,2.27,.044)
-      add(cone,fabric,x,2.13,a,1.46,.75,1.46)
-      block(white,x+2,.16,a,.78,.18,1.78)
+      puesto(add,fabric,x,a,Math.abs(Math.round(z/22)*3+j))
     }
   }
   const hull=sailboat(dome.material.uniforms.time),wake=contactPatch()
@@ -177,9 +178,15 @@ export function buildWorld(scene,map,height,props,options={}){
     boat(edge(z)+118+67*Math.sin(i*3.47),z,1.32*i,.93+.14*Math.cos(i))
   }
   fleet.flush()
-  riprap(scene,edge,weatheredStone(soil,0))
+  riprap(scene,edge,bloques(soil))
   // Road widths, shoulder, centre lines and crossings.
-  const elevated=new Sectors(),gravel=new Sectors(),asphalt=new Sectors(),paving=new Sectors(),paint=new Sectors()
+  const cesped=new Sectors()
+  // Las losas verdes de aceras y jardines van a una capa de césped.
+  class ConCesped extends Sectors {
+    quad(a,b,c,d,color,...rest){if(esCesped(color))cesped.quad(a,b,c,d,color,...rest);else super.quad(a,b,c,d,color,...rest)}
+    tri(a,b,c,color,...rest){if(esCesped(color))cesped.tri(a,b,c,color,...rest);else super.tri(a,b,c,color,...rest)}
+  }
+  const elevated=new Sectors(),gravel=new ConCesped(),asphalt=new Sectors(),paving=new ConCesped(),paint=new Sectors()
   function strip(s,a,b,w,offset,y,color,extend=0){
     const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)
     if(l<.01)return
@@ -389,6 +396,7 @@ export function buildWorld(scene,map,height,props,options={}){
   const windows=materials.env.night
   const groundMap=grain('#eeeade',59)
   gravel.flush(scene,groundMap,m=>planar(m,2.4))
+  cesped.flush(scene,null,m=>{m.name='Césped';m.material=cespedDeSuelo()})
   const shopMap=storefrontAtlas(catalog,options.small)
   materials.extraFacades.value=storefrontAtlas(catalog,options.small,1)
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
