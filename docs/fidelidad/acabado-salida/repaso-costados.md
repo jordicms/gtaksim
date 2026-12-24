@@ -19,7 +19,7 @@ Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`antoni-pas`, `cos-*
 - **Fachadas que faltaban:** el guion que decide qué se ve tenía dos fallos.
   - Creía que un mirador llega al suelo y daba por tapada la fachada de debajo.
   - En las calles estrechas miraba desde dentro de las casas.
-- **Listas rehechas** en las calles ya terminadas. Entran las fachadas que faltaban y salen unas 390 caras que no se ven desde la calle. Con eso, todo cabe en la memoria del móvil.
+- **Listas rehechas** en las calles ya terminadas. Entran las fachadas que faltaban y salen unas 390 caras que no se ven desde la calle.
 - **Para comprobarlo:** `node scripts/acabado/costados.mjs` ordena las paredes sin acabado por lo que ocupan a la vista.
 
 ## Estimado
@@ -29,4 +29,5 @@ Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`antoni-pas`, `cos-*
 
 ## Pendiente
 
+- **Memoria reservada:** en el móvil falta algo de sitio para el revoco en Sant Antoni y en Ferrandis del 184 al 188. Las casas más lejanas quedan ahí en la versión sencilla.
 - Quedan torres y traseras lejanas, sobre todo en Ferrandis. Ninguna está en primera línea.

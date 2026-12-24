@@ -33,6 +33,7 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `terrazas.plan` como función | Recibe `survey` y devuelve `{shades,dining}`, para elegir solo las mesas del tramo |
 | `montar` | Generador para lo que la calle dibuja por su cuenta: palmeras, toldos, arena. Ejemplo: [Ferrandis](../../../src/acabado/calles/ferrandis/montar.js) |
 | `fachadas.mirar.trozos` | Parte una vía larga que empieza fuera del tramo |
+| `fachadas.mirar.tambien` | `{clave:altura}`: caras que entran siempre, aunque el guion no las vea. Sirve para pisos altos lejanos |
 | `luces` | Luces propias, `[x,y,z,'terrace']`, que se suman al mapa de farolas |
 
 Lo que no se pone no se cambia: queda como en el juego de siempre.
@@ -41,6 +42,8 @@ Lo que no se pone no se cambia: queda como en el juego de siempre.
 - **En `vueltas` no van portales ni viviendas:** saldrían con el interior del comercio de al lado.
 - **Faroles de pared:** `node scripts/acabado/faroles.mjs <id>` propone sitios. Solo donde los datos no traen farolas, y como estimados.
 - **Fotos para las fichas:** `BRISA_ANCHO=1376` con `foto.mjs`.
+- **Paredes que faltan:** `node scripts/acabado/costados.mjs [calles]` ordena las que se ven sin acabado (unos 45 s).
+- **Coste por sitio:** `node scripts/acabado/medir.mjs todo pc|movil <sitio>`. Los sitios están en `RUTAS`, dentro del guion.
 
 ## Archivos de cada zona
 

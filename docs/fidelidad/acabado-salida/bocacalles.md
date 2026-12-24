@@ -37,3 +37,4 @@ Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`boca-*`, `local-*`,
 
 - Portales, garajes y viviendas entre locales conservan el dibujo del juego. El acabado de locales les pondría el interior del comercio de al lado.
 - El resto de cada calle, más allá de la primera manzana.
+- **Coste en ordenador:** sin lista `vista.js`, Colón cuesta 1,3 ms más por cuadro que la versión anterior e Il·lustració, de 1,9 a 3,1. Con una lista de prueba, Colón baja de lo que costaba e Il·lustració queda en 1,0 a 1,9 más. En el perfil móvil no se nota.
