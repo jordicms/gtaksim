@@ -33,11 +33,11 @@ export const traza=(id,p)=>{
 const menor=t=>typeof t==='number'?t:Math.min(...t.map(q=>q[1]))
 const via=(id,izq,ai,der,ad,tipo='b1')=>[id,[+(2*Math.min(menor(izq),menor(der))).toFixed(2),ai,ad,tipo,[izq,der]]]
 // Hacia una calle que nadie ha medido, el ancho del mapa en los últimos metros.
-const sale=(v,l,mapa,m=8)=>[[0,v],[l-m,v],[l,mapa]],llega=(v,mapa,m=8)=>[[0,mapa],[m,v]]
+const sale=(v,l,mapa,m=8)=>[[0,v],[l-m,v],[l,mapa]]
 export const calles=new Map([
  // Avenidas de entrada.
  via(parreta,2.5,1,3.4,0),via(cruce,2.6,1,3.6,0),via(parretaO,[[0,2.5],[6,2],[113,2],[121.3,3.3]],1.3,3.3,0),
- via(palmes,sale(2.6,394.4,3.3),[[0,1.3],[230,1.3],[240,1.9]],3.3,[[0,1.3],[56,1.3],[62,.5]]),
+ via(palmes,2.6,[[0,1.3],[230,1.3],[240,1.9]],3.3,[[0,1.3],[56,1.3],[62,.5]]),
  via(palmesEntra,2.6,0,4,1.5),via(palmesSale,2.6,0,[[0,3.3],[6,4.4],[18,4]],0),
  via(rampa,3.3,0,3.4,0),via(carrerassa,[[0,3.3],[2,4],[8,4],[16,2.6]],0,3.6,.5),via(puente,3.3,0,3.3,0),
  // La autopista: dos carriles, arcén de 1 m a la izquierda y de 2,5 a la derecha.
@@ -53,10 +53,10 @@ export const calles=new Map([
  via(barranquet,[[0,3.2],[238,3.2],[250,4]],[[0,2.3],[226,2.3],[246,.5]],3.4,[[0,2.4],[240,2.4],[262,1.5]]),via(romeral,2.6,0,2.6,.5),
  via(xops,2.4,.9,2.3,.9),via(salzes,1.8,.8,3,.8),via(mirador,2.7,.5,2.8,.5),via(acacies,2.6,[[0,1.6],[105,1.6],[109,.3]],2.1,.6),
  // La Pobla y Cerves.
- via(pobla,llega(3.2,2.2),1,llega(4,2.2),.6),via(poblaE,2.5,0,3,.6),via(poblaP,3,0,3,0),
+ via(pobla,3.2,1,4,.6),via(poblaE,2.5,0,3,.6),via(poblaP,3,0,3,0),
  via(cerves,2.6,.7,2.4,[[0,.12],[33,.12],[36,.7],[153,.7],[156,.5],[165,.5],[168,.7],[373,.7],[376,.5],[383,.5],[386,.7]]),via(cervesE,2.5,.5,2.5,.5),via(cervesN,2.4,0,2.4,0),
  via(piteres,2,.4,[[0,4.4],[78,4.4],[90,2.5]],.5),via(matissa,2,.3,2,.4),
- via(coscoll,2,.4,2,.4),via(carrasca,2.4,.6,2.6,.6),via(esparreguera,2.2,.4,2.2,.4),
+ via(coscoll,2.5,.7,2.4,.7),via(carrasca,2.4,.6,2.6,.6),via(esparreguera,2.5,.7,2.4,.7),
  // Al oeste de la avenida y en el pinar.
  via(mino,sale(1.8,87.2,2.2),.8,sale(2.6,87.2,2.2),.8),via(parretaB,2.4,.5,2,.5),via(parretaC,2.3,.5,2,.5),
  via(bancales,1.6,0,1.6,0,'b1-hormigon'),via(pinar1,1.6,0,1.8,0,'b1-hormigon'),via(pinar2,1.7,0,1.7,0,'b1-hormigon'),

@@ -1,8 +1,8 @@
-// Mide los frentes de calle de las fincas de Montornés, retira cada línea hasta
+// Mide los frentes de calle de las fincas de Montornés o del centro, retira cada línea hasta
 // quedar detrás de la acera, busca las vallas genéricas que sustituye y coloca
-// las puertas donde se puede pasar. Escribe src/parcelasH/montornes/lindes.js.
+// las puertas donde se puede pasar. Escribe el lindes.js de esa zona.
 // Es el medidor de scripts/parcelas-g/lindes.mjs.
-//   node scripts/parcelas-h-montornes/lindes.mjs
+//   node scripts/parcelas-h-montornes/lindes.mjs [montornes|centro]
 import {writeFileSync as write,readFileSync as read,existsSync,unlinkSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
@@ -16,15 +16,17 @@ import {cityBlocks} from '../../src/cityBlocks.js'
 import {lotsOf} from '../../src/viario/lots.js'
 import {outer} from '../../src/viario/curbs.js'
 import {lineSafe} from '../parcelas-a/pie.mjs'
-import {centrados} from '../../src/viario/h2/ejes.js'
+import {centrados as oeste} from '../../src/viario/h2/ejes.js'
+import {centrados as centro} from '../../src/viario/h5/ejes.js'
 
 // Second process: a fresh game, with the new fronts open, tries the gates.
-const zona='h-montornes',estado=process.argv[2]&&JSON.parse(read(process.argv[2],'utf8'))
-const {celdas}=await import('./zona.mjs')
+const [carpeta='montornes',paso]=process.argv.slice(2),zona='h-'+carpeta,estado=paso&&JSON.parse(read(paso,'utf8'))
+const centrados=new Map([...oeste,...centro])
+const {celdas}=await import(`../parcelas-${zona}/zona.mjs`)
 const zone=[...new Set(celdas.values())].map(k=>k.split(',').map(Number))
-const out=new URL(`../../src/parcelasH/montornes/lindes.js`,import.meta.url)
+const out=new URL(`../../src/parcelasH/${carpeta}/lindes.js`,import.meta.url)
 if(!existsSync(out))write(out,'export const lindes=new Map()\nexport const calles=new Map()\nexport const cortesLindes=[]\n')
-const {fincas,vallas}=await import(`../../src/parcelasH/montornes/vallas.js`)
+const {fincas,vallas}=await import(`../../src/parcelasH/${carpeta}/vallas.js`)
 const {frontsA}=await import('../../src/parcelasA/cierres.js')
 const others=['../../src/parcelasB3/cierres.js','../../src/parcelasB4/cierres.js','../../src/parcelasB5/cierres.js',...['norte','centro','sur'].map(z=>'../../src/parcelasE/'+z+'/cierres.js')]
 const foreign=(await Promise.all(others.map(f=>import(f)))).flatMap(m=>Object.entries(m).filter(([k])=>k.startsWith('cortes')).flatMap(([,v])=>v))
@@ -43,9 +45,13 @@ const {survey}=await import('../../src/survey.js'),town={...data,street:survey(d
 const near0=([x,z],m=0)=>x>LIM[0]-m&&x<LIM[1]+m&&z>LIM[2]-m&&z<LIM[3]+m
 const sections=lotsOf(town.street.viario).flatMap(l=>[...l.runs.values()]).filter(r=>Array.from({length:Math.ceil(r.length/8)+1},(_,i)=>r.at(Math.min(r.length,i*8))).some(q=>near0(q)))
 const carriles=data.roads.filter(r=>!r.walk&&r.p?.length>1).map(r=>centrados.get(r.id)??r.p).flatMap(p=>p.slice(1).map((q,i)=>[p[i],q])).filter(([p,q])=>Math.min(p[0],q[0])<LIM[1]&&Math.max(p[0],q[0])>LIM[0]&&Math.min(p[1],q[1])<LIM[3]&&Math.max(p[1],q[1])>LIM[2])
+// Solo cuentan las calles que pasan a menos de 16 m de la linde.
+const cajas=new Map(sections.map(r=>{const q=Array.from({length:Math.ceil(r.length)+1},(_,i)=>r.at(Math.min(r.length,i)));return [r,[0,1].flatMap(k=>[Math.min(...q.map(v=>v[k])),Math.max(...q.map(v=>v[k]))])]}))
+const junto=(a,b)=>sections.filter(r=>{const c=cajas.get(r);return [0,1].every(k=>Math.max(a[k],b[k])+16>c[2*k]&&Math.min(a[k],b[k])-16<c[2*k+1])})
 // How far the drawn pavement reaches past the cadastral line a-b, inwards.
 function retiro(a,b){
  const l=dist(a,b),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
+ const proximas=junto(a,b),carril=carriles.filter(([p,q])=>[0,1].every(k=>Math.max(a[k],b[k])+8>Math.min(p[k],q[k])&&Math.min(a[k],b[k])-8<Math.max(p[k],q[k])))
  let need=0,lane=0
  for(let u=Math.min(.6,l/2);u<=l-Math.min(.6,l/2)+.01;u+=.5){
    const at=d=>[a[0]+u*dx+d*dz,a[1]+u*dz-d*dx]
@@ -56,13 +62,13 @@ function retiro(a,b){
    }
    if(far>-.05)need=Math.max(need,far+.1)
    // A car, a metre on each side and the thickness of a pier fit in the lane.
-   for(const [p,q]of carriles){
+   for(const [p,q]of carril){
      if(Math.abs((q[0]-p[0])*dx+(q[1]-p[1])*dz)<.8*dist(p,q))continue
      let d=0
      while(d<3&&segment(at(d),p,q)<2.17)d+=.05
      lane=Math.max(lane,d)
    }
-   for(const r of sections){
+   for(const r of proximas){
      const {s,d}=r.project(...at(0))
      if(!(Math.abs(d)<13)||s<.3||s>r.length-.3)continue
      const c=r.at(s,0),e=r.at(s,1),n=[dz,-dx],k=Math.sign((e[0]-c[0])*n[0]+(e[1]-c[1])*n[1])
@@ -87,8 +93,9 @@ function saca(cp,a,b){
  const ask=vallas.get(cp).saca??0
  if(!ask)return 0
  const l=dist(a,b),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
+ const proximas=junto(a,b)
  let libre=ask
- for(let u=0;u<=l;u+=.5)for(const r of sections){
+ for(let u=0;u<=l;u+=.5)for(const r of proximas){
    const p=[a[0]+u*dx,a[1]+u*dz],{s,d}=r.project(...p)
    if(s<.3||s>r.length-.3||Math.abs(d)>13)continue
    const c=r.at(s,0),e=r.at(s,1),k=Math.sign((e[0]-c[0])*(p[0]-c[0])+(e[1]-c[1])*(p[1]-c[1]))||1
@@ -215,7 +222,7 @@ for(const cp of estado?[]:fincas){
  }
 }
 const names=new Map()
-const save=rows=>write(out,`// Generado por scripts/parcelas-h-montornes/lindes.mjs. No editar.
+const save=rows=>write(out,`// Generado por scripts/parcelas-h-montornes/lindes.mjs${carpeta==='montornes'?'':' '+carpeta}. No editar.
 // Por finca: frentes de calle, de izquierda a derecha desde la acera, y
 // puertas [frente, centro, ancho], qué jardín deducido sustituye cada frente y,
 // en las villas, qué frentes dan al paseo.
@@ -273,7 +280,7 @@ save(rows.map(([cp,lines])=>[cp,[lines,lines.map(([a,b],j)=>[j,dist(a,b)/2,dist(
 if(!estado){
  const file=path(tmpdir(),`lindes-${zona}-${process.pid}.json`)
  write(file,JSON.stringify({rows,cuts,party:[...party],yards:[...yards],halves:[...halves]}))
- const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),file],{stdio:'inherit'})
+ const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),carpeta,file],{stdio:'inherit'})
  unlinkSync(file)
  process.exit(status)
 }

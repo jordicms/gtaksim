@@ -44,7 +44,11 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
  // Las calles cuyos jardines ya tienen todos su cierre propio siguen contando.
  const propias=lotPlan(data).rows.filter(t=>t.yard!=null).map(t=>roads.get(calleDe.get(t.yard))?.name)
  assert.ok(new Set([...[...streetSide.plots,...streetSide.measured].map(name),...propias]).size>=185)
- assert.equal(new Set(plots.map(t=>t.site)).size,8)
+ // Los ocho modelos se cuentan en todo el inventario: los jardines de arcilla y los de
+ // rombos que quedaban por deducir ya tienen su cierre medido.
+ const modelos=new Set(plans.yards.map(([style])=>style))
+ assert.equal(modelos.size,8)
+ assert.ok(plots.every(t=>modelos.has(t.site)))
  assert.ok(groups.length>=128&&groups.flatMap(t=>t[1]).length>=380)
  assert.ok(groups.some(([,g])=>g.length===15&&name(byIndex.get(g[0][0])).includes('Turina')))
  for(const [style,series] of groups){

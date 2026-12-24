@@ -274,21 +274,6 @@ function cut(profile,parent){
 function barriers(profile,raw,sample){
  const {points,kind,half}=profile
  const edges=[]
- // Keep gates and drives open on the unfenced side of the Riu Tajo.
- if(kind==='tajo'){
-   const at=a=>{
-     const x=a.x+a.nx*(half+1.87),z=a.z+a.nz*(half+1.87)
-     return [x,sample(x,z),z]
-   }
-   for(const [from,to] of [[53,66],[71,82],[87,104],[109,123],[128,146],[151,158]]){
-     const first=Math.round(from/profile.step),end=Math.round(to/profile.step)
-     for(let k=first;k<end;k++){
-       if(!points[k+1]||!profile.clear(points[k])||!profile.clear(points[k+1]))continue
-       edges.push({a:at(points[k]),b:at(points[k+1]),k,type:'garden',sign:1,start:k===first,end:k+1===end})
-     }
-   }
-   return edges
- }
  if(kind!=='desert'&&kind!=='refugi'&&kind!=='bartolo')return edges
  for(const sign of [-1,1]){
    const offset=sign*(half+.64)

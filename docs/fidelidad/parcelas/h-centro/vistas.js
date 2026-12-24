@@ -1,0 +1,26 @@
+// Imagen 0: base bdc66b44. Imagen 1: esta entrega. Misma cámara, en Alta.
+const vistas=[
+{"id":"c-01","cell":"−17,14","title":"La Carrasca, els Pins i els Geranis, juntos","solo":false},
+{"id":"c-02","cell":"−16,13","title":"Esparreguera baja desde les Sureres","solo":false},
+{"id":"c-03","cell":"−18,15","title":"Riu Jabalón, con sus dos aceras","solo":false},
+{"id":"c-04","cell":"−16,14","title":"El carrer del Bosc, junto a los Àlbers","solo":false},
+{"id":"c-05","cell":"−16,17","title":"Riu Tajo sigue igual al pasar de una zona a otra","solo":false},
+{"id":"c-06","cell":"−17,19","title":"La Melodia, sin quiebro entre las dos zonas","solo":false},
+{"id":"c-07","cell":"−19,15","title":"Riu Guadiana, cuesta arriba","solo":false},
+{"id":"c-08","cell":"−16,16","title":"La avenida de la Parreta, donde se juntan las dos zonas","solo":false},
+{"id":"n-01","cell":"−16,14","title":"El Bosc y la Esparreguera","solo":false},
+{"id":"n-02","cell":"−17,14","title":"La Carrasca y els Geranis","solo":false},
+{"id":"n-03","cell":"−18,15","title":"Riu Jabalón y Riu Sénia","solo":false},
+{"id":"n-04","cell":"−16,15","title":"Ladrillo oscuro y zócalo de piedra","solo":false},
+{"id":"n-05","cell":"−17,14","title":"La casa alta de la terraza de cristal","solo":false},
+{"id":"n-06","cell":"−18,14","title":"Una casa blanca en lo alto del pinar","solo":false},
+{"id":"n-07","cell":"−18,15","title":"La esquina de Riu Jabalón","solo":false},
+{"id":"n-08","cell":"−17,15","title":"La casa de la parcela grande","solo":false},
+{"id":"s-01","cell":"−16,17","title":"Riu Tajo, Riu Miño y Riu Duero","solo":false},
+{"id":"s-03","cell":"−16,19","title":"Las Mimosas y la Melodia","solo":false},
+{"id":"s-04","cell":"−16,18","title":"Alero de madera negra","solo":false},
+{"id":"s-05","cell":"−16,18","title":"Balaustres y cochera","solo":false},
+{"id":"s-06","cell":"−16,19","title":"Una de las que asomaban desde Montornés","solo":false},
+{"id":"s-07","cell":"−16,18","title":"La casa junto a Riu Tajo","solo":false},
+{"id":"s-08","cell":"−16,17","title":"Zócalo de piedra y seto en Riu Tajo","solo":false}
+]

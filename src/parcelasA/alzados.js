@@ -146,6 +146,7 @@ import {alzadosGTermalisme} from '../parcelasG/termalisme/alzados.js'
 import {alzadosHRefugi} from '../parcelasH/refugi/alzados.js'
 import {alzadosHBartola} from '../parcelasH/bartola/alzados.js'
 import {alzadosHMontornes} from '../parcelasH/montornes/alzados.js'
+import {alzadosHCentro} from '../parcelasH/centro/alzados.js'
 import {alzadosHEste} from '../parcelasH/este/alzados.js'
 import {lidl} from '../costuras/lidl.js'
 import {carasCosturas} from '../costuras/caras.js'
@@ -212,6 +213,7 @@ export const surveyedFaces=[
  ...alzadosFSur,
  ...alzadosGMontemolino,...alzadosGTermalisme,...alzadosHRefugi,...alzadosHBartola,
  ...alzadosHMontornes,
+ ...alzadosHCentro,
  ...alzadosHEste,
  ...alzadosAcabadoSur,
  ...patioRamal,...porchesVegas,...filaVegas,...cocherasVegas,...bloqueVegas,

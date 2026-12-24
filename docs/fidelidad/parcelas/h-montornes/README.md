@@ -33,7 +33,7 @@ Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casil
 
 ## Pendiente
 
-- Las fincas 1767, 1815, 1820, 2188, 2311, 2359 y 2362 asoman a la zona, pero su casa está en X −16 o Z 15. Van en la ronda siguiente.
+- Las fincas 1767, 1815, 1820, 2188, 2311, 2359 y 2362 asoman a la zona, pero su casa está en X −16 o Z 15. Están hechas en la [franja central](../h-centro/README.md).
 - Los muros de contención, las escaleras exteriores y los pinos de los jardines.
 - A la finca 1894 solo le cabe el portón.
 

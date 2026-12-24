@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · Montornés, franja central</title>
+<style>
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#14181b;color:#f2efe8}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px}
+header strong{margin-right:auto}
+select,button{font:inherit;color:inherit;background:#262c31;border:1px solid #48525a;border-radius:8px;padding:8px 12px;min-height:44px}
+button[aria-pressed=true]{background:#f2efe8;color:#14181b}
+figure{margin:0 auto;max-width:1376px;position:relative;touch-action:pan-y;cursor:ew-resize}
+img{display:block;width:100%;aspect-ratio:1376/774}
+#ahora{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+figure i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff}
+.solo #antes{visibility:hidden}.solo i{display:none}
+p{max-width:1376px;margin:12px auto;padding:0 18px}
+a{color:#9fd3e6}
+</style>
+<header><strong>Montornés, franja central</strong>
+<label>Vista <select id="lista"></select></label>
+<button id="b0">Antes</button><button id="b5">Las dos</button><button id="b1">Después</button></header>
+<figure id="marco"><img id="antes" alt="Antes"><img id="ahora" alt="Después"><i></i></figure>
+<p>Arrastra sobre la imagen para mover la línea. Las flechas cambian de vista. <a href="README.md">Índice</a></p>
+<script src="vistas.js"></script>
+<script>
+const el=id=>document.getElementById(id),marco=el('marco'),lista=el('lista')
+for(const v of vistas){
+ let g=[...lista.children].find(g=>g.label===v.cell)
+ if(!g){g=document.createElement('optgroup');g.label=v.cell;lista.append(g)}
+ g.append(new Option(v.title,v.id))
+}
+let corte=50
+function linea(x){corte=Math.max(0,Math.min(100,x));marco.style.setProperty('--x',corte+'%');for(const [b,v]of [['b0',100],['b5',50],['b1',0]])el(b).setAttribute('aria-pressed',corte===v)}
+function ver(id){
+ const v=vistas.find(v=>v.id===id)??vistas[0]
+ lista.value=v.id;marco.classList.toggle('solo',v.solo)
+ if(!v.solo)el('antes').src='vistas/'+v.id+'-0.jpg'
+ el('ahora').src='vistas/'+v.id+'-1.jpg';linea(v.solo?0:corte)
+ if(location.hash.slice(1)!==v.id)history.replaceState(null,'','#'+v.id)
+}
+const paso=n=>ver(vistas[(vistas.findIndex(v=>v.id===lista.value)+n+vistas.length)%vistas.length].id)
+lista.onchange=()=>ver(lista.value)
+el('b0').onclick=()=>linea(100);el('b5').onclick=()=>linea(50);el('b1').onclick=()=>linea(0)
+const mueve=e=>{const r=marco.getBoundingClientRect();linea((e.clientX-r.left)/r.width*100)}
+marco.onpointerdown=e=>{marco.setPointerCapture(e.pointerId);e.preventDefault();mueve(e)}
+marco.onpointermove=e=>{if(e.buttons)mueve(e)}
+addEventListener('keydown',e=>{if(e.target===lista)return;if(e.key==='ArrowRight')paso(1);if(e.key==='ArrowLeft')paso(-1)})
+addEventListener('hashchange',()=>ver(location.hash.slice(1)))
+ver(location.hash.slice(1))
+</script></html>

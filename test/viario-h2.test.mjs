@@ -20,12 +20,4 @@ test('H2 · la calzada va llana de lado a lado',()=>{
  }
  assert.deepEqual(mal,[])
 })
-test('H2 · Mimosas y la Melodia acaban en el límite con la sección del mapa',()=>{
- for(const id of [v.mimosas,v.melodia]){
-   const r=run(id)
-   for(const k of [-1,1]){
-     assert.ok(Math.abs(edge(r,r.length-.1,k)-2.2)<.2,id+' '+edge(r,r.length-.1,k))
-     assert.ok(Math.abs(outer(r,r.length-.1,k)-3.75)<.25,id+' '+outer(r,r.length-.1,k))
-   }
- }
-})
+test('H2 · Mimosas, la Melodia y las avenidas siguen igual en la franja central',()=>comun.empalmes(c,c.viario.h5,[v.mimosas,v.melodia,v.parreta,v.tajo],{acera:.12}))
