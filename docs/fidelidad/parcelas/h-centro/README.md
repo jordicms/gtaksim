@@ -7,8 +7,9 @@ Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuer
 ## Hecho en toda la zona
 
 - **Fachadas.** Cada casa con el color, la teja, los huecos y las terrazas de su foto.
-- **Cierres.** 198 fincas con su muro, reja, seto o malla y su puerta.
+- **Cierres.** 197 fincas con su muro, reja, seto o malla y su puerta.
 - **Ladera.** Cada cuerpo se apoya en su punto del terreno.
+- **Visita.** «El seto de Esparreguera» se mira ahora 70 cm más hacia la calle: su sitio lo ocupa la tapia medida.
 - **Se conserva** lo de las zonas vecinas y lo hecho a mano.
 - **Fincas partidas.** Entran las que asomaban a Montornés oeste (1767, 1815, 1820, 2188, 2311, 2359 y 2362) y la casa de la 2733.
 
@@ -18,7 +19,7 @@ Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuer
 
 ## Entre las avenidas: −16,16 a −16,19
 
-65 fincas: la Pobla, Riu Tajo, Riu Miño, Riu Duero, Mimosas y Melodia. [Parejas s-01 a s-08](comparar.html#s-01).
+65 fincas: la Pobla, Riu Tajo, Riu Miño, Riu Duero, Mimosas y Melodia. [Parejas s-01 y s-03 a s-08](comparar.html#s-01).
 
 ## Estimado
 
@@ -29,7 +30,8 @@ Casillas X −16, Z 13 a 19, y X −20 a −17, Z 13 a 15: 200 fincas y 942 cuer
 ## Pendiente
 
 - Los muros de contención, las escaleras exteriores y los pinos de los jardines.
-- Las fincas 70 y 2527 no llevan cierre: la primera no lo tiene y la segunda es un transformador.
+- La 2726, de la Parreta este, queda con 3 m de esquina sin muro.
+- Tres fincas van sin cierre: la 70 no lo tiene, la 2527 es un transformador y en la 248 la linde cae dentro del camino.
 
 ## Cómo se repite
 

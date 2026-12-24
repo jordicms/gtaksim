@@ -12,7 +12,7 @@ H5 cose los dos lados de Montornés: X −16, Z 13 a 19, y X −20 a −17, Z 13
 | Riu Tajo, Riu Miño y Riu Duero | Igual, con la acera de Tajo a su ancho en los dos lotes. |
 | Avenidas de la Pobla y de la Parreta | Siguen con la sección de la Parreta este. |
 | Mimosas y Melodia | Un solo eje con el lado oeste. Ya no se estrechan en X −2880. |
-| Ample, Terrerola, Riu Ebre, Riu Tajo y la Parreta | Tenían el ancho del mapa. Ahora llevan calzada y aceras medidas. |
+| Ample, Terrerola, Riu Ebre, Riu Tajo y la Parreta | Tenían el ancho del mapa. Ahora llevan calzada y aceras medidas. En Riu Ebre los coches aparcados quedan en la calzada, y las farolas de Ebre y Terrerola, contra la tapia. |
 
 **Ladera.** Las calles nuevas entran en `src/viario/h2/rasante.js`, en la misma red que el lado oeste, para que los cruces casen.
 
@@ -30,4 +30,4 @@ H5 cose los dos lados de Montornés: X −16, Z 13 a 19, y X −20 a −17, Z 13
 
 ## Comprobado
 
-`node --test test/viario-h5.test.mjs test/viario-h2.test.mjs test/viario-h1.test.mjs`: anchos, eje, paso de coches y a pie, pendientes, calzada llana y la misma sección a los dos lados de cada límite.
+`node --test test/viario-h5.test.mjs test/viario-h2.test.mjs test/viario-h1.test.mjs test/viario-continuidad.test.mjs`: anchos, eje, paso de coches y a pie, pendientes, calzada llana y la misma sección a los dos lados de cada límite.
