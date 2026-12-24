@@ -1,0 +1,15 @@
+import {villa,finca,F,E,lados,ciego,TEJA,ROJA,PARDA,CLARA,OSCURA,BLANCO,CREMA,AMARILLO,OCRE,NEGRO,PARDO,GRIS,PIEDRA,LADRILLO,roca} from './taller.js'
+// Teuladins y lo alto de Ample, al pie del monte (casillas −19,18 y −19,19).
+villa(1890,F,{tone:BLANCO,teja:'ridge',barro:ROJA,w:'V1.1',porche:'W3 V1.1',alta:'V1 V1',planas:[4362],tejas:[4361,4365],cocheras:[4369],ciegos:[4363,4368],vol:{4362:{azotea:'#c98f6c',lados:lados(r=>({b:r.length>4?'V1.1 V1.1':''})),remate:'#b5654c'}}})
+villa(1896,F,{tone:'#d6c25a',teja:'ridge',barro:ROJA,w:'V1.4#4a2f2a',porche:'V1.6#4a2f2a P1.1#4a2f2a',tejas:[4395,4396,4397,4398]})
+villa(1898,F,{tone:'#e2bd6e',trim:'#c98a5a',teja:'ridge',barro:ROJA,w:'V1.2#6b4a3c',porche:'W4 V1.2#6b4a3c',alta:'V1.2#6b4a3c V1.2#6b4a3c',tejas:[4405,4407,4408]})
+villa(1920,F,{tone:BLANCO,teja:'hip',barro:CLARA,w:'V1.4',porche:'P1.1#4a332a V1.4',alta:'L4#a9632f L3#a9632f',hierro:NEGRO,bajo:['#a59c88',3.05,'mamposteria'],tejas:[4468,4470]})
+villa(1952,F,{tone:BLANCO,teja:'hip',barro:ROJA,w:'V1.4#5b4038',porche:'W4',tejas:[4590,4591,4592]})
+villa(1798,F,{tone:'#e0ab76',azotea:'#c9b79f',w:'V1#5b3a2c',porche:'H2.4 V1#5b3a2c',alta:'V1#5b3a2c',cocheras:[4038],tejas:[],vol:{4041:{azotea:'#efeeea'}}})
+villa(1799,F,{tone:'#e6cf98',teja:'hip',barro:PARDA,w:'V1.1#5b3a2c',porche:'V1.1#5b3a2c N2',alta:'V1.1#5b3a2c B1.4#5b3a2c',hierro:'#6b4436',zocalo:roca(.8),tejas:[4042,4044]})
+villa(1800,F,{tone:BLANCO,azotea:'#d3d1ca',liso:true,w:'V2',porche:'H3 H3',alta:'M2.6 V3',v:'azul',baranda:'vidrio',hierro:GRIS,cocheras:[4047],g:'#7a4a30'})
+villa(1801,F,{tone:'#b9a084',trim:'#8a6a4c',teja:'hip',barro:PARDA,w:'V1.6#4a4644',porche:'V1.6#4a4644 N3',alta:'V1.6#4a4644 T3',hierro:NEGRO,tejas:[4050,4051],cocheras:[4048],zocalo:roca(1)})
+villa(1803,F,{tone:BLANCO,teja:'ridge',barro:CLARA,w:'V1.6#7a4a34',porche:'G2.4 N3',alta:'V2.2#7a4a34 T3',hoja:'lamas',hierro:NEGRO,tejas:[4052],cocheras:[4054],zocalo:roca(1.2)})
+villa(1804,F,{tone:'#e9dcc0',trim:BLANCO,teja:'ridge',barro:CLARA,liso:true,w:'H2.2',porche:'W5 H3 H3',v:'negro',tejas:[4057,4058,4059,4060],vol:{4055:{azotea:'#d7d5cd'},4056:{azotea:'#d7d5cd'}}})
+villa(1889,F,{tone:BLANCO,teja:'hip',barro:ROJA,w:'R1.4#5b3a2c',porche:'S2.8#7a3a2c N2',alta:'V2.6 V1.2#5b3a2c',franja:'#c98f72',tejas:[4360]})
+villa(1897,F,{tone:'#a3a29d',trim:BLANCO,teja:'ridge',barro:CLARA,w:'V1.2',porche:'W3 V1.4',alta:'V1.4 V.7',tejas:[4400,4401],zocalo:roca(.6),cocheras:[4404]})

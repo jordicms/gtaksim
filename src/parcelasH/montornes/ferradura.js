@@ -1,0 +1,21 @@
+import {villa,finca,F,E,lados,ciego,TEJA,ROJA,PARDA,CLARA,OSCURA,BLANCO,CREMA,AMARILLO,OCRE,NEGRO,PARDO,GRIS,PIEDRA,LADRILLO,roca} from './taller.js'
+// La Ferradura y la ladera de Andròmeda (casilla −19,16).
+// Depósito de agua, verde y sin huecos.
+finca(176,F,{tone:'#6f9474',trim:'#5d8163',azotea:'#b9c4b4',lados:ciego})
+villa(1935,F,{tone:BLANCO,teja:'ridge',barro:CLARA,w:'V2#7a4a30',alta:'V2#7a4a30',hoja:'lamas',tejas:[4518,4519]})
+finca(1936,F,{tone:'#d6cbb6',teja:'ridge',barro:TEJA,lados:{n:'',e:{b:'P1.8#b9aa94'},s:'',o:{b:'P1.8#b9aa94'}}})
+villa(1966,F,{tone:BLANCO,teja:'hip',barro:CLARA,w:'V1.4#6b4436',porche:'A3 A3',alta:'V1.2',zocalo:roca(1.1),tejas:[4660,4661]})
+villa(1967,F,{tone:BLANCO,teja:'ridge',barro:TEJA,w:'V1.4',porche:'N3 V1.4',alta:'T4 K3',tejas:[4664,4667,4668]})
+villa(2042,F,{tone:'#ead6c6',trim:BLANCO,teja:'hip',barro:ROJA,w:'V1.2#4f5a4c',alta:'V1.4#4f5a4c T2.8',hierro:BLANCO,tejas:[4806]})
+villa(2043,F,{tone:'#c7a184',trim:BLANCO,obra:'ladrillo',teja:'ridge',barro:CLARA,w:'V1.4#6b4a36',porche:'W4',alta:'V1.4#6b4a36',tejas:[4809]})
+villa(2044,F,{tone:'#b98d63',trim:'#6b4a36',obra:'ladrillo',teja:'hip',barro:ROJA,w:'V1.4#5b4038',porche:'W4 W4',tejas:[4814]})
+villa(2045,F,{tone:'#a5a39a',azotea:'#8f8d86',liso:true,w:'V1.8',porche:'S2.8 V1.4 D1#b98443',alta:'V2 H1.4 V2',v:'claro',g:'blanco',vol:{4815:{},4818:{}}})
+villa(2046,F,{tone:BLANCO,teja:'hip',barro:CLARA,w:'V1.4#a9713f',porche:'N3 S2.8 N2',alta:'T4 T4',hierro:NEGRO,zocalo:roca(2.6,'#b3a892'),tejas:[4819,4820,4823]})
+villa(2047,F,{tone:'#d9b98c',trim:NEGRO,teja:'hip',barro:TEJA,w:'V1.4#6b4436',porche:'H3#5b4038 N2',alta:'T4 T4',hierro:NEGRO,zocalo:roca(2.6,'#c3a878'),tejas:[4825,4829],cocheras:[4824]})
+villa(2071,F,{tone:'#dfd6b8',teja:'ridge',barro:CLARA,w:'V1.2#5b4038',alta:'V1.1#5b4038 V1.1#5b4038',hoja:'lamas',tejas:[4886,4888],cocheras:[4885]})
+villa(2072,F,{tone:BLANCO,teja:'ridge',barro:TEJA,w:'V1.2#6d8a6a',porche:'G2.8#3f4a44 V1.2#6d8a6a',alta:'T2.4 V1.1#6d8a6a',tejas:[4890]})
+villa(2073,E,{tone:BLANCO,teja:'ridge',barro:ROJA,w:'V1.4',porche:'W5',alta:'V1.4 T3',tejas:[4896,4897]})
+villa(2074,F,{tone:BLANCO,teja:'ridge',barro:CLARA,w:'V1.4#8a5a3a',porche:'O2.6#7a4a30 V1.4',alta:'T4 V1.4#8a5a3a',hierro:'#c2a27c',zocalo:roca(1.6),tejas:[4898]})
+villa(2075,F,{tone:'#d6bd74',trim:'#9a6f45',teja:'hip',barro:ROJA,w:'V1.8#8a5f42',porche:'N3 V1.8#8a5f42',alta:'V1.4#8a5f42 V1.4#8a5f42',alero:.6,tejas:[4901],zocalo:roca(1.8,'#c5b89c'),cocheras:[4903]})
+const guadiana=(cp,baja,extra)=>villa(cp,F,{tone:'#ead9c0',trim:'#a08a72',teja:'hip',barro:ROJA,w:'V1.4',porche:'P1 V1.6',alta:'V1.8 B2.4',hierro:BLANCO,vol:{[baja]:{tone:'#b3a58f',obra:'mamposteria'}},...extra})
+guadiana(2240,5458,{tejas:[5458,5463]});guadiana(2242,5473,{tejas:[5473,5472],hierro:NEGRO})

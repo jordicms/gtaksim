@@ -119,6 +119,8 @@ const schoolCourts=new Set(['-1451.5,-221/4','-1429.6,-204.8/6'])
 // Ferrandis Salvador 52: the house of 2017 is gone. PNOA 2024 shows bare
 // earth inside the old fence, so its five volumes stay out of the city.
 const solares=new Set(['-210.7,727.8/4','-184.2,725.3/11','-172,720.3/4','-197.4,717.9/4','-184.2,725.3/5'])
+// Montornés: las piscinas de tres villas, que el Catastro da como volumen de una planta.
+for(const k of ['-3230.5,3540/4','-3053.4,3149/4','-3135.5,2897.8/41'])solares.add(k)
 // Montemolino: la era de la masía del Molinàs y el jardín de los depósitos de agua
 // vienen en el mapa como edificios de cinco plantas. La ortofoto enseña el suelo.
 const terrenos=new Set(['-1685,58.3/7','-1643.8,602.9/8'])

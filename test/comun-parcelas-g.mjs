@@ -20,7 +20,8 @@ const dentroDe=(p,x,z)=>{
  return c
 }
 // `abiertos`: volúmenes del mapa que no son edificios. `celdas`: finca a casilla.
-export function zona(nombre,{alzados,limites,cortes,dentro,celdas,abiertos=[],ajenos=[]}){
+// `ejes`: calles cuyo eje medido no es el del mapa.
+export function zona(nombre,{alzados,limites,cortes,dentro,celdas,abiertos=[],ajenos=[],ejes=new Map()}){
  const map={...data,street:survey(data)},s=simulation(map)
  const {checkDoors,lots,forms,buildings}=inspection(s,map)
  const ids=new Set(limites.map(r=>r.id)),rows=lots.rows.filter(r=>ids.has(r.id))
@@ -75,7 +76,7 @@ export function zona(nombre,{alzados,limites,cortes,dentro,celdas,abiertos=[],aj
  })
  test(nombre+' · los muros dejan sitio a un coche y un metro a cada lado',()=>{
    const mal=new Set()
-   for(const r of rows)for(const {id,walk,name,p}of data.roads)if(!walk)for(let i=1;i<p.length;i++){
+   for(const r of rows)for(const {id,walk,name,p:mapa}of data.roads)if(!walk)for(let p=ejes.get(id)??mapa,i=1;i<p.length;i++){
      const [a,b]=[p[i-1],p[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1])
      if(Math.min(...[a,b].map(q=>Math.hypot(q[0]-r.a[0],q[1]-r.a[1])))>r.length+l+5)continue
      for(let u=0;u<=r.length;u+=.5)if(!(segment(...r.point(u),a,b).d>1.96))mal.add(r.id+' estrecha '+name+' '+id+' en '+r.point(u).map(v=>v.toFixed(1)))
