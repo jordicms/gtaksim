@@ -12,6 +12,8 @@ import {limitesFNorte,cortesFNorte} from '../src/parcelasF/norte/cierres.js'
 import {enF1} from '../src/viario/f1/secciones.js'
 import {ribaltaFinish} from '../src/ribaltaFinish.js'
 import {centreFinish} from '../src/centreFinish.js'
+import {porchRows} from '../src/porchRows.js'
+import {salinesRows} from '../src/salines.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
@@ -50,7 +52,8 @@ test('F norte · las piezas de rejas, hojas y barandas existen en la lámina',()
  for(const name of names)if(typeof name==='string'&&!propias.includes(name)&&/^[a-zA-Z]+$/.test(name)&&!known.has(name))assert.doesNotThrow(()=>tile(surface,name,[0,0,0],[1,0,0],[1,1,0],[0,1,0]),name)
 })
 test('F norte · los edificios con modelo propio no se vuelven a vestir',()=>{
- for(const [bu]of alzadosFNorte)assert.ok(!ribaltaFinish(data.buildings[bu])&&!centreFinish(data.buildings[bu]),'Tapado '+bu)
+ const casas=new Set([...porchRows.flatMap(t=>t.homes.flatMap(([b,,...partes])=>[b,...partes])),...salinesRows.map(t=>t[0])])
+ for(const [bu]of alzadosFNorte)assert.ok(!casas.has(bu)&&!ribaltaFinish(data.buildings[bu])&&!centreFinish(data.buildings[bu]),'Tapado '+bu)
 })
 test('F norte · los cierres no atraviesan las casas ni repiten valla genérica',()=>{
  assert.equal(rows.length,limitesFNorte.length)
@@ -78,4 +81,8 @@ test('F norte · los muros dejan sitio a un coche y un metro a cada lado',()=>{
 })
 test('F norte · los comercios del ámbito conservan su llegada',()=>{
  for(const {id,walk}of locales.filter(l=>l.walk&&enF1(...l.walk)))assert.ok(s.safe(walk,.32),id)
+ // Un muro nuevo no se cruza entre el punto de llegada y la puerta del local.
+ const lado=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+ for(const {id,walk:a,p:b}of locales.filter(l=>l.walk&&l.p&&enF1(...l.walk)))for(const r of limitesFNorte)
+   assert.ok(lado(a,b,r.a)*lado(a,b,r.b)>=0||lado(r.a,r.b,a)*lado(r.a,r.b,b)>=0,id+' detrás de '+r.id)
 })

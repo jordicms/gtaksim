@@ -6,7 +6,7 @@ export function elementos({run,row,sign}){
  const farolas=(id,k,a,b,paso=26,d='tapia')=>row(run(id),k,d,'lamp',cada(a,b,paso))
  // La sombra de cada farola se ve en la ortofoto. Donde la tapan los árboles
  // se sigue la separación de la calle.
- farolas(v.ferro,1,2374,1979,19.4);farolas(v.ferroAncho,-1,2530,2576,46,.6)
+ farolas(v.ferro,1,2374,2216,19.75);farolas(v.ferro,1,2117.25,1979,19.75);farolas(v.ferroAncho,-1,2530,2576,46,.6)
  farolas(v.senia,-1,-586,-232,24);farolas(v.senia,-1,-180,-152,28);farolas(v.seniaOeste,-1,-627,-868,24)
  farolas(v.sigaleroMar,1,-60,-206,27);farolas(v.sigalero,-1,-266,-436,28);farolas(v.sigaleroAlto,1,-458,-698,24,.5);farolas(v.sigaleroOeste,-1,-742,-912,25)
  farolas(v.fondo,-1,-620,-222,25);farolas(v.fondo,1,-181,-104,27)

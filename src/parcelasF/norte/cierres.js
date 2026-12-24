@@ -9,16 +9,20 @@ const delPaseo=(cp,j)=>calles.get(cp)?.[j]==='(avenida)'
 // Frentes por los que se entra a un local o que ya cierra otra pieza.
 // La línea catastral de la 4305 cruza la calzada de la avenida. Las demás tapan
 // la boca de un callejón. El de la 4474 al Ferrocarril va en serie con el jardín
-// de la 4447, que es de la zona E, y conserva la valla de los dos.
-const abiertos=new Set(['4305/0','4188/0','4501/0','4513/0','4496/2','4211/0','4141/0','3583/12','4474/5'])
+// de la 4447, que es de la zona E, y conserva la valla de los dos. Los de la 4152
+// ya tenían su muro a mano: las seis casas del Ferrocarril.
+const abiertos=new Set(['4305/0','4188/0','4501/0','4513/0','4496/2','4211/0','4141/0','3583/12','4474/5',
+ '4152/2','4152/3','4152/4','4152/5','4152/6','4152/7','4152/8'])
 // Pasos y calles interiores que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[
+ // Dinamedia, Agemar, las hileras de Salines y el camping Gran Avenida ya tienen
+ // su muro a mano en parte del frente.
+ [4337,-524.5,2138.35,8.2],[3918,-818.13,2482.93,10.2],[3947,-913.68,2690.7,32.4],[3933,-880.67,2684.14,34.4],[3933,-846.1,2688.2,5.3],
+ [4224,-673.76,2310.18,20.6],
  // Tele y Salva: se entra desde Ribalta.
  [4246,-16.6,2687.2,2.3],
  // Coaliment, en el patio de los bloques del Palmeral.
  [4506,-203.6,2123.4,2.3],
- // Entrada del camping Gran Avenida.
- [4224,-672.9,2307.6,3],
  // Boca del callejón del Sigalero.
  [4176,-294.9,2573.7,2.6],
  // Almassora y Moncofa, donde acaban contra las fincas.

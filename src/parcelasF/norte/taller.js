@@ -8,11 +8,14 @@ import {lienzos} from '../../parcelasC/casco/fachada.js'
 export {vanos,casa,tinta} from '../../parcelasD/exentos.js'
 const zona=exentos(plano)
 export const {lotes,filas,finca,marquesina,casita,pilares}=zona
-// Edificios con modelo propio en ribaltaFinish.js y centreFinish.js: Tele y Salva,
-// Azulmar, Lúcuma, Montemar, los campings Florida, Gran Avenida y Tauro, La Cabaña
-// y Agemar. El plano no los toca.
+// Edificios con modelo propio en ribaltaFinish.js, centreFinish.js, porchRows.js y
+// salines.js: Tele y Salva, Azulmar, Lúcuma, Montemar, los campings Florida, Gran
+// Avenida y Tauro, La Cabaña, Agemar, Ferrocarril 125 a 135 y las hileras de
+// Salines. El plano no los toca.
 const aMano=new Set([13513,13514,13516,13708,13709,13964,13965,13966,13967,13968,13969,13970,13971,14290,14291,14292,14297,14298,14299,14300,14301,14302,14303,14304,14305,14306,14307,14308,
- 15091,15092,15093,15094,15095,15096,15097,11245,11246,11942,11943,11946,12750,12751,12752,13284,13285,13286])
+ 15091,15092,15093,15094,15095,15096,15097,11245,11246,11942,11943,11946,12750,12751,12752,13284,13285,13286,
+ 12920,12919,12926,12921,12913,12917,12911,12915,12900,12899,12906,12901,12893,12897,12892,12895,12880,12879,12887,12881,12875,12877,12874,12876,
+ 11502,11501,11515,11499,11514,11498,11513,11496,11512,11494,11493,11511,11289,11285,11286,11283,11405,11400,11397,11393,11422,11392,11390,11419,11359])
 for(const l of lotes.values())for(const v of l)if(aMano.has(v.bu))v.hecho=true
 export const F='Catastro, foto de fachada, y ortofoto PNOA'
 export const E='Ortofoto PNOA y casas iguales de la calle. Fachada estimada'
