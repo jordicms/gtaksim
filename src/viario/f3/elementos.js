@@ -16,7 +16,7 @@ export function elementos({run,row,sign}){
  farolas(v.mohinoC,1,80,-10,30,.5);farolas(v.mohinoD,1,128,100,28,.5)
  farolas(v.moro,-1,3245,3330,28,.5);farolas(v.machado,1,-245,-355,30,.5);farolas(v.nino,1,3248,3310,31,.5)
  farolas(v.serradalS,-1,4540,3538,38)
- for(const [id,k,a,b]of [[v.turina,-1,365,205],[v.sarasate,-1,318,205],[v.falla,1,365,210],[v.granados,1,392,212],[v.maza,-1,335,200],[v.torroba,1,385,222],
+ for(const [id,k,a,b]of [[v.turina,1,365,205],[v.sarasate,-1,318,205],[v.falla,1,365,210],[v.granados,1,392,212],[v.maza,-1,335,200],[v.torroba,1,385,222],
   [v.murillo,-1,-75,150],[v.soler,-1,5,158],[v.zuloaga,-1,90,150],[v.cati,-1,62,172],[v.calig,-1,82,176],[v.montanejos,-1,68,184],
   [v.camaron,1,-125,-18],[v.peman,1,-262,-226],[v.blasco,1,3812,3865],[v.azorin,-1,-398,-284],[v.azorinE,1,-265,-222],[v.miroE,1,-254,-215],[v.benaventeE,1,-248,-208],
   [v.blaumar,1,3592,3862],[v.tamarits,1,3592,3672],[v.balaguerO,1,-292,-410],[v.balaguerT,1,-85,-270],[v.villamalur,1,-205,-60]])farolas(id,k,a,b,36)

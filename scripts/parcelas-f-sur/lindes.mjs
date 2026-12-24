@@ -272,6 +272,7 @@ const {simulation}=await import('../../src/sim.js')
 const map=town,s=simulation(map)
 console.log('plano',Date.now()-t0)
 const roads=data.roads.filter(r=>r.name&&near(r.p,LIM,0)),wide={p:1.113,C:3.413,G:4.413}
+const hileras=new Set((families.yards??[]).filter(([,series])=>series.length>1).flatMap(([,series])=>series.map(r=>r[0])))
 const result=[]
 for(const [cp,lines]of rows){
  const v=vallas.get(cp),gates=[],frames=lines.map(([a,b])=>{
@@ -305,6 +306,13 @@ for(const [cp,lines]of rows){
      const span=Array.from({length:Math.ceil(f.L)},(_,i)=>i+.5).filter(u=>deep(f,u)<=mid+1)
      return place(f,w,span[span.length>>1]??f.L/2)
    })))console.log('sin sitio',cp,kind,frames.map(f=>f.name+' '+f.L.toFixed(1)).join(' | '))
+ }
+ // En una hilera con jardines iguales, cada jardín se abre por su propio frente:
+ // la casa de la esquina pasa ahí una de las puertas de la otra calle.
+ for(const [j,index]of Object.entries(patio(cp)).map(([j,i])=>[+j,i]))if(hileras.has(index)&&!gates.some(g=>g[0]===j)){
+   const otra=gates.findLastIndex(g=>g[2]<2)
+   if(otra>=0&&gates.length>1)gates.splice(otra,1)
+   if(!place(frames[j],wide.p,frames[j].L/2)&&!place(frames[j],.94,frames[j].L/2))console.log('jardín sin puerta',cp,j)
  }
  for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
  if(v.mar&&!v.ciega){const f=fit.filter(f=>/Passeig/.test(f.name)).sort((p,q)=>q.L-p.L)[0];if(!f||!place(f,wide.p,f.L/2))console.log('sin puerta al mar',cp,frames.map(f=>f.heading.toFixed(0)+' '+f.name+' '+f.L.toFixed(1)).join(' | '))}
