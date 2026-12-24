@@ -3,6 +3,8 @@
 // las puertas donde se puede pasar. Escribe src/parcelasG/<zona>/lindes.js.
 // Es el medidor de scripts/parcelas-e-centro/lindes.mjs.
 //   node scripts/parcelas-g/lindes.mjs montemolino
+// Para una zona de otra letra, con su ámbito en scripts/parcelas-<letra>/:
+//   node scripts/parcelas-g/lindes.mjs refugi:H
 import {writeFileSync as write,readFileSync as read,existsSync,unlinkSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
@@ -18,12 +20,12 @@ import {outer} from '../../src/viario/curbs.js'
 import {lineSafe} from '../parcelas-a/pie.mjs'
 
 // Second process: a fresh game, with the new fronts open, tries the gates.
-const lugar=process.argv[2],zona='g-'+lugar,estado=process.argv[3]&&JSON.parse(read(process.argv[3],'utf8'))
-const {celdas}=await import(`./${lugar}.mjs`)
+const [lugar,letra='G']=process.argv[2].split(':'),zona=letra.toLowerCase()+'-'+lugar,estado=process.argv[3]&&JSON.parse(read(process.argv[3],'utf8'))
+const {celdas}=await import(`../parcelas-${letra.toLowerCase()}/${lugar}.mjs`)
 const zone=[...new Set(celdas.values())].map(k=>k.split(',').map(Number))
-const out=new URL(`../../src/parcelasG/${lugar}/lindes.js`,import.meta.url)
+const out=new URL(`../../src/parcelas${letra}/${lugar}/lindes.js`,import.meta.url)
 if(!existsSync(out))write(out,'export const lindes=new Map()\nexport const calles=new Map()\nexport const cortesLindes=[]\n')
-const {fincas,vallas}=await import(`../../src/parcelasG/${lugar}/vallas.js`)
+const {fincas,vallas}=await import(`../../src/parcelas${letra}/${lugar}/vallas.js`)
 const {frontsA}=await import('../../src/parcelasA/cierres.js')
 const others=['../../src/parcelasB3/cierres.js','../../src/parcelasB4/cierres.js','../../src/parcelasB5/cierres.js',...['norte','centro','sur'].map(z=>'../../src/parcelasE/'+z+'/cierres.js')]
 const foreign=(await Promise.all(others.map(f=>import(f)))).flatMap(m=>Object.entries(m).filter(([k])=>k.startsWith('cortes')).flatMap(([,v])=>v))
@@ -272,7 +274,7 @@ save(rows.map(([cp,lines])=>[cp,[lines,lines.map(([a,b],j)=>[j,dist(a,b)/2,dist(
 if(!estado){
  const file=path(tmpdir(),`lindes-${zona}-${process.pid}.json`)
  write(file,JSON.stringify({rows,cuts,party:[...party],yards:[...yards],halves:[...halves]}))
- const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),lugar,file],{stdio:'inherit'})
+ const {status}=spawnSync(process.execPath,[fileURLToPath(import.meta.url),process.argv[2],file],{stdio:'inherit'})
  unlinkSync(file)
  process.exit(status)
 }
