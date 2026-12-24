@@ -14,6 +14,10 @@ F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: y
 | Marjal Blanca, el Jardí, Riu Millars | Un sentido sin acera, coches a un lado |
 | Pintor Porcar, Pintor Sorolla | Dos sentidos, acera estrecha solo junto a las casas de Porcar |
 | Avenida de Mohíno, de X −20 a 145 | Dos sentidos, igual que en F2 |
+| Sant Joan de Moró | Aceras anchas hasta Miguel Delibes; después, dos sentidos entre tapia y campo |
+| Antonio Machado, Niño Perdido, Miguel Delibes | Un sentido, con coches a los lados |
+| Villahermosa, Bellido Mor, Ribera, Castellfort, Castellnovo | Sin acera, de tapia a tapia |
+| Lope de Vega, Calderón, Blaumar, Camí del Palmeral hasta Z 3600 | Dos sentidos entre campos y tapias |
 | Isla del Hierro, el Serradal | Calzada estrecha y acera solo donde la hay |
 
 **Bordillo.** Sale de la distancia medida entre fincas menos la acera, cada 3 m. `node scripts/viario-f3/linderos.mjs` rehace esa medida en `src/viario/f3/linderos.js`.

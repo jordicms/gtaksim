@@ -2,9 +2,9 @@ import {dist} from '../../geo.js'
 import * as v from './secciones.js'
 
 // Carril por el que se circula, desde el eje y a la derecha de la marcha.
-const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.curva,.05],[v.senillar,-.35],[v.chapi,1.1],[v.asensio,1],[v.rodrigo,1],[v.serrano,1.1],[v.iturbi,1.3],[v.fortea,1.2],[v.espla,1.3],[v.marjal,1],[v.jardi,-.8],[v.millars,-.8],[v.jardiA,0],[v.jardiB,0],[v.jardiC,0],[v.porcar,-1],[v.porcarMar,1.1],[v.sorolla,1.1],[v.jardiMar,.6],[v.arrossars,-.4],[v.toll,.5],...v.ramales.map(id=>[id,0])]
-export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,v.fortea,v.espla,v.jardiA,v.jardiB,v.jardiC,v.porcar,v.porcarMar,v.sorolla]
-export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD]
+const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.curva,.05],[v.senillar,-.35],[v.chapi,1.1],[v.asensio,1],[v.rodrigo,1],[v.serrano,1.1],[v.iturbi,1.3],[v.fortea,1.2],[v.espla,1.3],[v.marjal,1],[v.jardi,-.8],[v.millars,-.8],[v.jardiA,0],[v.jardiB,0],[v.jardiC,0],[v.porcar,-1],[v.porcarMar,1.1],[v.sorolla,1.1],[v.jardiMar,.6],[v.arrossars,-.4],[v.toll,.5],[v.moro,0],[v.machado,.3],[v.delibes,-1],[v.nino,-.6],[v.villahermosa,.7],[v.castellfort,0],[v.castellnovo,0],[v.bellido,1],[v.enlace,-.8],[v.ribera,1],[v.riberaMar,1],[v.vega,.6],[v.vegaMar,1.1],[v.calderon,1],[v.calderonMar,1.2],[v.blaumar,1],...v.ramales.map(id=>[id,0])]
+export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,v.fortea,v.espla,v.jardiA,v.jardiB,v.jardiC,v.porcar,v.porcarMar,v.sorolla,v.castellfort,v.castellnovo,v.ribera,v.riberaMar,v.vega,v.vegaMar,v.calderon,v.calderonMar,v.blaumar]
+export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD,v.moroB,v.moroC,v.palmeral]
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){

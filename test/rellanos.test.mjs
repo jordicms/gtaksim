@@ -61,8 +61,8 @@ const live=cityBlocks(survey.source).fronts
 
 test('Al calcular la vista de cada ventana se cuenta la altura de los tejados sin modificar la cartografía',()=>{
  // Eran 798 cubiertas deducidas. Las que ya tienen la suya medida salen de aquí.
- // F sur ya ha medido 39 cubiertas, que salen de la lista deducida.
- assert.ok(before.roofFamilies.size>=725)
+ // F sur ya ha medido 69 cubiertas, que salen de la lista deducida.
+ assert.ok(before.roofFamilies.size>=695)
  assert.ok(before.joints.size>=6)
  assert.ok(buildings.some(b=>b.roofRecord))
  assert.ok(!map.buildings.some(b=>b.roofRecord))

@@ -3,7 +3,7 @@ import {linderos as catastro} from './linderos.js'
 
 // Donde la tapia de verdad no sigue el lindero del Catastro se lee en la
 // ortofoto: [vía, lado, metros del eje a la tapia].
-const reales=[[24870443,1,5.4],[24870442,-1,3.6],[24870442,1,4.6]]
+const reales=[[24870443,1,5.4],[24870442,-1,3.6],[24870442,1,4.6],[134636760,-1,5]]
 const linderos=new Map([...catastro].map(([id,l])=>[id,l.map((q,i)=>{const r=reales.find(v=>v[0]===id&&(v[1]<0?0:1)===i);return r?q.map(([n])=>[n,r[2]]):q})]))
 
 // En estas calles la acera sigue a la tapia. Se lee el ancho de la acera y el

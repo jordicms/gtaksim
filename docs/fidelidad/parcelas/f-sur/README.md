@@ -9,6 +9,7 @@
 | 1. De Mohíno a Rafael Balaguer | 1,18 · 2,18 · 1,19 · 2,19 · 2,20 · 3,20 · 3,21 · 4,21 | [Hecho](g1.md) |
 | 2. De Rafael Balaguer a la Ratlla | 2,22 · 3,22 · 4,22 · 2,23 · 3,23 · 4,23 | [Hecho](g2.md) |
 | 3. De Mohíno a Pintor Porcar, hacia dentro | −1,18 · 0,18 · 0,19 | [Hecho](g3.md) |
+| 4. Alrededor de Sant Joan de Moró | −2,18 · −1,19 · −2,19 | [Hecho](g4.md) |
 
 ## Cómo se ha hecho
 
@@ -21,4 +22,4 @@
 
 - Todo el frente del paseo de Ferrandis Salvador: vallas, puertas, aceras y pasos de `heliopolis.js`, `bassot.js` y `ratlla.js`. Ninguna finca repite ahí su cierre.
 - Los bajos comerciales con su rótulo.
-- Las catorce casas de José Serrano que ya tenían su diseño.
+- Las catorce casas de José Serrano, las 24 de Antonio Machado y las siete de Riu Millars (3522 a 3528) que ya tenían su diseño.

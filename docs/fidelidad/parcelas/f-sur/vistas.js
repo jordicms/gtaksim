@@ -23,5 +23,13 @@ const vistas=[
 {"id":"g3-05","cell":"Grupo 3","title":"Avenida de Mohíno","solo":false},
 {"id":"g3-06","cell":"Grupo 3","title":"Riu Millars","solo":false},
 {"id":"g3-07","cell":"Grupo 3","title":"Pintor Porcar, desde el aire","solo":false},
-{"id":"g3-08","cell":"Grupo 3","title":"El Jardí, hacia Sant Joan de Moró","solo":false}
+{"id":"g3-08","cell":"Grupo 3","title":"El Jardí, hacia Sant Joan de Moró","solo":false},
+{"id":"g4-01","cell":"Grupo 4","title":"Sant Joan de Moró, desde el aire","solo":false},
+{"id":"g4-02","cell":"Grupo 4","title":"Sant Joan de Moró","solo":false},
+{"id":"g4-03","cell":"Grupo 4","title":"Riu Millars, junto a Villahermosa","solo":false},
+{"id":"g4-04","cell":"Grupo 4","title":"Las hileras de Millars y Bellido Mor","solo":false},
+{"id":"g4-05","cell":"Grupo 4","title":"José Bellido Mor","solo":false},
+{"id":"g4-06","cell":"Grupo 4","title":"Castellfort y Castellnovo","solo":false},
+{"id":"g4-07","cell":"Grupo 4","title":"Lope de Vega y Calderón de la Barca, desde el aire","solo":false},
+{"id":"g4-08","cell":"Grupo 4","title":"Sant Joan de Moró, hacia el paseo","solo":false}
 ]
