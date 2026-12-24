@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {survey} from '../src/survey.js'
 import {lawn,shoreWall} from '../src/villas.js'
-import {VERDES,fachadaEn,fajas,firme,fondos} from '../src/acabado/calles/maritim/firme.js'
+import {PASOS,VERDES,fachadaEn,fajas,firme,fondos} from '../src/acabado/calles/maritim/firme.js'
 import {NOMBRES} from '../src/acabado/calles/maritim/rotulos.js'
 import {calles} from '../src/acabado/calles/indice.js'
 
@@ -60,4 +60,19 @@ test('los jardines salen del suelo que se pisa y no entran en las casas',()=>{
 
 test('cada nombre de villa cae sobre una fachada medida',()=>{
  for(const [texto,a,b] of NOMBRES)assert.ok(map.buildings.some(({p})=>[a,b].every(q=>p.some(c=>Math.hypot(c[0]-q[0],c[1]-q[1])<.25))),texto)
+})
+
+test('los pasos a pie llevan la losa del paseo hasta cuarenta metros adentro',()=>{
+ const mios=plan.paths.filter(p=>PASOS.includes(p.id))
+ assert.equal(mios.length,PASOS.length)
+ const g=saca(firme({plan,height:pueblo.height,small:false},[-560,-540],0)),p=g.attributes.position,ix=g.index
+ let hondo=0
+ for(let i=0;i<p.count;i++)hondo=Math.max(hondo,plan.road(p.getZ(i))-p.getX(i))
+ assert.ok(hondo>40&&hondo<56,`${hondo}`)
+ // Todos los triángulos miran arriba: si no, el suelo no se ve.
+ for(let i=0;i<ix.count;i+=3){
+   const [a,b,c]=[0,1,2].map(k=>[p.getX(ix.getX(i+k)),p.getZ(ix.getX(i+k))])
+   assert.ok((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<1e-4,`del revés en ${a}`)
+ }
+ g.dispose()
 })

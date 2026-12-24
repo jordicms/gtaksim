@@ -94,6 +94,30 @@ function* jardines({plan,height,edificios},z0,z1,pon){
    }
  }
 }
+// Pasos a pie entre fincas que salen al paseo: la misma losa, 48 m hacia dentro.
+export const PASOS=[24034297,414546042,414546041,222650545,24034433,24034434,28422886]
+export function* pasos({plan,height},z0,z1,fondo,pon){
+ for(const {id,p,w} of plan.paths){
+   if(!PASOS.includes(id))continue
+   const boca=p.at(-1)
+   if(boca[1]<z0||boca[1]>=z1)continue
+   const r=[...p].reverse(),lado=Math.min(w,2.77)/2,filas=[]
+   let s=0
+   for(let i=1;i<r.length;i++){
+     const [a,b]=[r[i-1],r[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/1.5)),u=[(b[0]-a[0])/L,(b[1]-a[1])/L]
+     for(let j=i>1?1:0;j<=n;j++){
+       const t=s+L*j/n,x=a[0]+(b[0]-a[0])*j/n,z=a[1]+(b[1]-a[1])*j/n
+       if(t<=48&&plan.road(z)-x>Math.max(5.2,fondo(z)-.1)-1.5)filas.push([x,z,-u[1],u[0],t])
+     }
+     s+=L
+   }
+   for(let i=1;i<filas.length;i++){
+     const [a,b]=[filas[i-1],filas[i]],q=(f,d)=>[f[0]+f[2]*d,f[1]+f[3]*d,f[4],d]
+     pon([q(a,-lado),q(b,-lado),q(b,lado),q(a,lado)])
+   }
+   yield
+ }
+}
 export function* firme({plan,height,small,edificios=[]},[z0,z1],cada){
  const fondo=yield* fondos({plan},z0,z1),{at,points}=plan,medio=CREMA/2,cortes=[z0,z1],C=fajas(points,z0,z1,cada)
  for(const z of C)cortes.push(z-medio-ADOQUIN,z-medio,z+medio,z+medio+ADOQUIN)
@@ -129,6 +153,12 @@ export function* firme({plan,height,small,edificios=[]},[z0,z1],cada){
    const j=p.length/3
    for(const [x,z] of q){p.push(x,height(x,z)+.045,z);uv.push(z,x-at(z)[0]);dato.push(clase,99)}
    ind.push(j,j+2,j+1,j,j+3,j+2)
+ })
+ yield* pasos({plan,height},z0,z1,fondo,q=>{
+   const j=p.length/3
+   for(const [x,z,t,d] of q){p.push(x,height(x,z)+.062,z);uv.push(t,d);dato.push(0,99)}
+   const giro=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0])
+   ind.push(...giro<0?[j,j+1,j+2,j,j+2,j+3]:[j,j+2,j+1,j,j+3,j+2])
  })
  const g=new T.BufferGeometry(),n=p.length/3
  g.setAttribute('position',new T.Float32BufferAttribute(p,3))
