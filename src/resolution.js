@@ -9,7 +9,22 @@ export function preferredResolution(storage){
  }catch{}
  return 'auto'
 }
-export function displayProfile({width,height,dpr,high,mobile,mode='auto'}){
+// Con la página al 75 %, Safari dice que la pantalla mide 573 puntos cuando mide
+// 430: a igual paso se pintarían 1,78 veces más. Nunca pasa de 1: una ventana
+// partida o el teclado abierto no son zoom.
+export function pageZoom({width,height,screen}){
+ const a=Number(screen?.width),b=Number(screen?.height)
+ if(!(a>0&&b>0&&width>0&&height>0))return 1
+ const zoom=(width>height?Math.max(a,b):Math.min(a,b))/width
+ return zoom>.97||zoom<.3?1:zoom
+}
+// Los pasos se eligen sobre el tamaño real y se devuelven para el de la página.
+export function displayProfile({zoom=1,...o}){
+ if(!o.mobile||zoom===1)return profileFor(o)
+ const {steps,start}=profileFor({...o,width:o.width*zoom,height:o.height*zoom})
+ return {steps:steps.map(x=>x*zoom),start}
+}
+function profileFor({width,height,dpr,high,mobile,mode='auto'}){
  const native=Math.max(.5,Math.min(4,Number(dpr)||1))
  const original=Math.min(native,high?1.35:.85)
  const fixed=scale=>({steps:[scale],start:0})
@@ -31,15 +46,18 @@ export function displayProfile({width,height,dpr,high,mobile,mode='auto'}){
 // Evaluate full time windows, not the instantaneous FPS. A slow tablet can
 // step down in one window. Improvements must persist for two. A recent drop
 // caps the next climb temporarily, to avoid hunting near the GPU limit.
+// Solo sube si va a 60 y nadie está aligerando el juego (`sobra`). Si al subir
+// deja de ir a 60, vuelve atrás y espera cada vez más para probar otra vez.
+const FLUIDO=17.6,PEOR=18.4
 export function adaptiveScale(profile){
  const {steps,start}=profile
- let index=start,stamp=0,elapsed=0,frames=0,slow=0,capped=0,good=0,hold=0,warm=1100
+ let index=start,stamp=0,elapsed=0,frames=0,slow=0,capped=0,good=0,hold=0,warm=1100,prueba=0,castigo=60000
  const clear=()=>{elapsed=frames=slow=capped=0}
  const suspend=()=>{
    stamp=good=0;warm=1100
    clear()
  }
- function frame(now,active=true){
+ function frame(now,active=true,sobra=true){
    if(steps.length===1)return false
    if(!active){suspend();return false}
    const previous=stamp,dt=now-previous
@@ -64,9 +82,12 @@ export function adaptiveScale(profile){
    if(locked)good=0
    else if(typical>34||share>.41){
      next=Math.max(0,index-(typical>48?2:1))
-     good=0;hold=18000
-   }else if(!hold&&typical<19.9&&share<.08){
-     if(++good>=2){next=Math.min(steps.length-1,index+1);good=0}
+     good=prueba=0;hold=18000
+   }else if(prueba&&typical>PEOR){
+     next=index-1;good=prueba=0;hold=castigo;castigo=Math.min(480000,castigo*2)
+   }else if(!hold&&sobra&&typical<FLUIDO&&share<.04){
+     if(prueba)prueba--
+     if(++good>=2){next=Math.min(steps.length-1,index+1);good=0;if(next>index)prueba=3}
    }else good=0
    if(next===index)return false
    index=next;warm=610
@@ -75,7 +96,7 @@ export function adaptiveScale(profile){
  // Un paso menos cuando lo pide el vigía (alivio.js); no vuelve a subir en un minuto.
  function baja(){
    if(!index)return false
-   index--;good=0;hold=60000;warm=610;clear()
+   index--;good=prueba=0;hold=60000;warm=610;clear()
    return true
  }
  return {get value(){return steps[index]},frame,suspend,baja}
