@@ -3,6 +3,7 @@ import {box,tube,ball} from '../../../art.js'
 import {lawn} from '../../../villas.js'
 import {Obra,OBRA as O,materialObra,encendido} from '../ferrandis/obra.js'
 import {firme,materialFirme} from './firme.js'
+import {rotulos} from './rotulos.js'
 import {murete,farol,cabeza,banco,fuente,papelera,cubo,bordillo} from './piezas.js'
 
 // Lo común a todo el paseo: pavimento, murete, bordillos del césped, farolas,
@@ -19,7 +20,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
    // Una malla cada cien metros, para no dibujar lo que queda a la espalda.
    const obra=z=>{const k=Math.floor((z-z0)/TROZO);if(!trozos.has(k))trozos.set(k,new Obra(height));return trozos.get(k)}
    const quita=(q,w,l,y0=-.3,y1=3)=>fuera.push({x:q[0],z:q[1],c:Math.cos(q[2]||0),s:Math.sin(q[2]||0),w:w/2,l:l/2,y0,y1,R:Math.hypot(w,l)/2})
-   const suelo=yield* firme({plan,height,small},[z0,z1],cada)
+   const suelo=yield* firme({plan,height,small,edificios:map.buildings??[]},[z0,z1],cada)
    yield
    for(const {kind,p,l,w} of plan.walls)if(kind==='sea'&&en(p[1])){murete(obra(p[1]),p,l);quita(p,w+.1,l+.1,.0,.8)}
    yield
@@ -60,6 +61,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
    piso.name='Paseo · suelo '+z0;piso.receiveShadow=true;piso.renderOrder=-1
    nuevas.push(piso)
    for(const [k,o] of trozos){const m=o.malla(obraMat,'Paseo · obra '+z0+'/'+k);if(m)nuevas.push(m);yield}
+   nuevas.push(...rotulos(height,z0,z1))
    for(const q of nuevas)scene.add(q)
    yield
    const guardado=almacen(),casillas=new Map(),formas=new Set([box,tube,ball])
@@ -69,6 +71,6 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
    return {nuevas,guardado,
      activar(si){for(const q of nuevas)q.visible=si;guardado.poner(!si)},
      actualizar(rhythm){encendido.value=1-rhythm.light},
-     soltar(){this.activar(false);for(const q of nuevas){scene.remove(q);q.geometry.dispose()}}}
+     soltar(){this.activar(false);for(const q of nuevas){scene.remove(q);q.geometry.dispose();q.userData.suelta?.()}}}
  }
 }

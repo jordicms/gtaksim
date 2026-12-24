@@ -438,10 +438,10 @@ export function elevationWall(walls,tiles,block,i,f,bay){
      const [t,y]=f.crest[j-1],[u,z]=f.crest[j],l=at(t),r=at(u)
      const face=(c,hi,lo,d)=>quad(c,point(l,height+y+lo,d),point(r,height+z+lo,d),
         point(r,height+z+hi,d),point(l,height+y+hi,d))
-     for(const d of [.013,-.254])quad(tone,point(l,height-.033,d),point(r,height-.033,d),
+     for(const d of [.013,-.254])quad(f.crestTone??tone,point(l,height-.033,d),point(r,height-.033,d),
        point(r,height+z,d),point(l,height+y,d))
-     face(trim,.064,0,.032)
-     quad(trim,point(l,height+y+.064,.032),point(r,height+z+.064,.032),
+     face(f.crestTone??trim,.064,0,.032)
+     quad(f.crestTone??trim,point(l,height+y+.064,.032),point(r,height+z+.064,.032),
        point(r,height+z+.064,-.254),point(l,height+y+.064,-.254))
    }
  }

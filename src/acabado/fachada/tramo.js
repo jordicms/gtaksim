@@ -135,7 +135,7 @@ export function tramo({scene,renderer,world},maps,small){
      const c={f,block,i,spec,vida,m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
        // En una calle con mucha cuesta el muro viejo baja varios metros más que la casa.
        marco:{mitad,height,level,pie:Math.min(-4,(block.foot??block.base-3)-a.bottom-.5),tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso,
-         nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.y-.2,g.t+.25,g.d+.15])}}
+         nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
      casas.push(c);proximas=null

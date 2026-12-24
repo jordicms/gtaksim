@@ -31,7 +31,7 @@ const tramos=[.17,.5,.83]
 const escalonada=obra(1709,'F1709',{tone:palido,trim:'#fbf3d6',hueco:blancas,bajo:blancas,plain:true},{
  3877:{plantas:[2,6.6],caras:{5:l=>({plain:false,eave:.2,dado:['#b9a184',.5,'mamposteria'],
    loggias:[porche(l,0,3,tramos.map((t,j)=>[t,j===1?1.7:1.4,j===1?.06:.7,j===1?2.4:1.7,'galeria']),{n:4,post:.34,inside:palido,lining:'#f6ecc8',guard:0}),
-     porche(l,1,3,tramos.map(t=>[t,1.9,.06,2.4,'galeria']),{n:4,post:.34,inside:palido,lining:'#f6ecc8',kind:'liston',rail:cal})],
+     porche(l,1,3,tramos.map(t=>[t,1.9,.06,2.4,'galeria']),{n:4,post:.34,inside:palido,lining:'#f6ecc8',kind:'rombos',rail:'#fbf8ef'})],
    cap:['trama',4,.95,'#f3ecd8']}),4:{ground:[],upper:[]},1:{patches:[[.5,1.2,.7,2,cal,'calado']]}}},
  3876:{caras:{7:{rows:[[],[],[persiana(.17,1.7,.1),persiana(.5,1.7,.1),persiana(.83,1.7,.1)]],rails:[[.5,12.4,.75,'trama','#f3ecd8',2,3]],cap:['ático',0,.5,'#fbf3d6']},
    3:{tone:cal,ground:[puerta(.2,1.2),persiana(.6),persiana(.85)],upper:[persiana(.2,1),persiana(.6),persiana(.85)],strips:[[.4,1.1,'#d9d6cc','calado',0,4]]}}}

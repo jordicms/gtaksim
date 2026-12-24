@@ -16,6 +16,19 @@ export function baranda(k,camino,y,h,kind,c){
    k.tubo(VARIO,camino.map(([u,v])=>[u,y+h,v]),.024,{c:'#8b9294',de:'zinc',lados:6})
    return k.tubo(VARIO,camino.map(([u,v])=>[u,y+.07,v]),.014,{c:'#8b9294',de:'zinc'})
  }
+ if(kind==='balaustre'){
+   // Pasamanos y zócalo de obra; tres láminas dan grueso a cada balaustre.
+   for(let i=1;i<camino.length;i++){
+     const [a,b]=[camino[i-1],camino[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L
+     for(const [y0,al,m] of [[y,.09,.075],[y+h-.08,.09,.1]]){
+       const p=(q,s,yy)=>[q[0]+nx*m*s,yy,q[1]+nz*m*s]
+       for(const [q,e,s] of [[a,b,1],[b,a,-1]])k.cara(PIEDRA,[p(q,s,y0),p(e,s,y0),p(e,s,y0+al),p(q,s,y0+al)],{c})
+       k.cara(PIEDRA,[p(a,1,y0+al),p(b,1,y0+al),p(b,-1,y0+al),p(a,-1,y0+al)],{c})
+     }
+     for(const v of k.fino?[-.03,0,.03]:[0])pano(k,[a[0]+nx*v,y+.09,a[1]+nz*v],[b[0]+nx*v,y+.09,b[1]+nz*v],h-.17,kind,c)
+   }
+   return
+ }
  linea(y+h,.021);linea(y+.05,.012)
  for(let i=1;i<camino.length;i++){
    const [a,b]=[camino[i-1],camino[i]]

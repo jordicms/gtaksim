@@ -63,7 +63,7 @@ const dibujos=`
  float anillo(vec2 p,float R,float r,float w){return franja(length(p)-R,r,w);}
  float malla(vec2 q,float h,float clase,float k,out float lado){
    float wx=length(vec2(dFdx(q.x),dFdy(q.x)))+1e-5,wy=length(vec2(dFdx(q.y),dFdy(q.y)))+1e-5,w=max(wx,wy),a=0.;
-   float paso=clase<1.5?.115:clase<2.5?.16:clase<3.5?.125:clase<4.5?.42:clase<5.5?.95:clase<6.5?.9:clase<7.5?.14:clase<8.5?.66:clase<9.5?.4:.5;
+   float paso=clase<1.5?.115:clase<2.5?.16:clase<3.5?.125:clase<4.5?.42:clase<5.5?.95:clase<6.5?.9:clase<7.5?.14:clase<8.5?.66:clase<9.5?.4:clase<10.5?.5:clase<11.5?.2:.34;
    float d=(fract(q.x/paso+.5)-.5)*paso,m=(fract(q.x/paso)-.5)*paso,r=.0072;
    if(clase<.5)a=suma(serie(q.x,paso,r*k,wx),franja(q.y-h+.09,.008,wy));
    else if(clase<1.5){
@@ -98,6 +98,18 @@ const dibujos=`
    }else if(clase<9.5){
      float t=paso*.5;vec2 e=(fract(q/t)-.5)*t;
      a=suma(anillo(e,t*.4,.014,w),suma(serie(q.x,t,.011,wx),serie(q.y,t,.011,wy)));
+   }else if(clase>11.5){
+     // Rombos entre montantes, con un aro en el cruce.
+     vec2 e=vec2(m,(fract(q.y/(h*.5))-.5)*h*.5);
+     float s=paso/(h*.5),n=inversesqrt(1.+s*s);
+     a=suma(franja((abs(e.x)+abs(e.y)*s-paso*.5)*n,.008,w),serie(q.x,paso,.009,wx));
+     a=suma(a,anillo(vec2(m,q.y-h*.5),.045,.007,w));
+   }else if(clase>10.5){
+     // Balaustre torneado: basa, panza, cuello y capitel.
+     float f=q.y/h;
+     r=.026+.034*exp(-pow((f-.33)/.15,2.))+.012*exp(-pow((f-.76)/.03,2.));
+     r=mix(r,.062,max(step(f,.08),step(.9,f)));
+     a=serie(q.x,paso,r,wx);k=1.;
    }else{
      // Crestería: lanza, volutas y hoja.
      r=.008;float punta=h*(.72+.28*(1.-smoothstep(0.,.06,abs(m))));
@@ -108,7 +120,7 @@ const dibujos=`
      a=suma(a,anillo(e-vec2(.19,h*.18),min(.05,h*.14),.006,w));
      a=suma(a,franja(q.y-.02,.009,wy));
    }
-   if(clase<7.5&&wx<paso*.3)lado=clamp(d/(r*k),-.95,.95)*step(abs(d),r*k);
+   if((clase<7.5||clase>10.5&&clase<11.5)&&wx<paso*.3)lado=clamp(d/(r*k),-.95,.95)*step(abs(d),r*k);
    return a;
  }
 `
@@ -263,7 +275,7 @@ export function oficios(maps){
      .replace('#include <color_fragment>',`
        #include <color_fragment>
        vec3 mira=normalize(vViewPosition),plano=normalize(vNormal),alza=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
-       float lado=0.,clase=floor(vOficio.x*15.+.5),yeso=step(7.5,clase)*step(clase,9.5);
+       float lado=0.,clase=floor(vOficio.x*15.+.5),yeso=step(7.5,clase)*step(clase,9.5)+step(10.5,clase)*step(clase,11.5);
        float oblicuo=min(5.,length(mira-alza*dot(mira,alza))/max(.05,abs(dot(mira,plano))));
        float tapa=malla(vMalla,vOficio.y*2.,clase,oblicuo,lado);
        if(tapa<.01)discard;

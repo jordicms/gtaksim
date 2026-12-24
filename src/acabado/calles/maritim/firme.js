@@ -48,7 +48,53 @@ export function* fondos({plan},z0,z1){
  })
  return z=>{const u=Math.max(0,Math.min(n-.001,(z-z0+6)/paso)),i=Math.floor(u);return lleno[i]+(lleno[i+1]-lleno[i])*(u-i)}
 }
-export function* firme({plan,height,small},[z0,z1],cada){
+// Jardines de delante de las casas, de la tapia a la fachada, con el camino de
+// laja que sale de cada puerta. Solo donde la ortofoto enseña césped.
+export const VERDES=[[-290,-190],[-470,-437],[-504,-487],[-1158,-1056],[-1425,-1331],[-1560,-1440]]
+export function fachadaEn(casas,z,x0){
+ let r
+ for(const p of casas)for(let i=0;i<p.length;i++){
+   const [a,b]=[p[i],p[(i+1)%p.length]]
+   if((a[1]>z)===(b[1]>z))continue
+   const x=a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])
+   if(x<x0&&(r===undefined||x>r))r=x
+ }
+ return r
+}
+function* jardines({plan,height,edificios},z0,z1,pon){
+ for(const [v0,v1] of VERDES){
+   const lo=Math.max(z0,v0),hi=Math.min(z1,v1)
+   if(lo>=hi)continue
+   const muros=limites.filter(({a,b})=>a&&b&&Math.max(a[1],b[1])>lo-2&&Math.min(a[1],b[1])<hi+2&&[a,b].every(([x,z])=>x>plan.road(z)-11&&x<plan.road(z)-4.6)&&Math.abs(b[1]-a[1])>1)
+   const casas=edificios.map(b=>b.p).filter(p=>p.some(([x,z])=>z>lo-30&&z<hi+30&&x>-110&&x<0))
+   for(const {a,b,entries=[]} of muros){
+     const L=Math.hypot(b[0]-a[0],b[1]-a[1]),en=u=>a[1]+(b[1]-a[1])*u/L,linea=z=>a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])
+     const pasos=entries.filter(e=>e.w<2.3).map(e=>[en(e.u)-.72,en(e.u)+.72]),ini=Math.max(lo,Math.min(a[1],b[1])),fin=Math.min(hi,Math.max(a[1],b[1]))
+     if(ini>=fin)continue
+     const cortes=[ini,fin,...pasos.flat()];for(let z=Math.ceil(ini);z<fin;z++)cortes.push(z)
+     const filas=[...new Set(cortes)].filter(z=>z>=ini&&z<=fin).sort((p,q)=>p-q)
+     // Junto al lindero no hay casa enfrente: sigue la línea de la más cercana.
+     const frente=filas.slice(1).map((q,i)=>{const m=(filas[i]+q)/2,x=fachadaEn(casas,m,linea(m)-1.5);return linea(m)-x<26?x:undefined})
+     const junto=i=>{for(let k=0;k<8;k++)for(const j of [i-k,i+k])if(frente[j]!==undefined)return frente[j]}
+     for(let i=1;i<filas.length;i++){
+       const p=filas[i-1],q=filas[i],m=(p+q)/2
+       if(q-p<.02)continue
+       const casa=junto(i-1)
+       if(casa===undefined||linea(m)-casa<2.2)continue
+       // Cada extremo busca su fachada; si salta de casa a casa, manda el centro.
+       const borde=z=>{const x=fachadaEn(casas,z,linea(z)-1.5);return x!==undefined&&Math.abs(x-casa)<.6?x:casa}
+       const fila=z=>{
+         const dentro=linea(z)-.3,terraza=borde(z)+1.7,n=Math.max(1,Math.round((linea(m)-casa-2)/1.3))
+         return [...Array.from({length:n+1},(_,j)=>dentro+(terraza-dentro)*j/n),borde(z)-.1]
+       }
+       const A=fila(p+.01),B=fila(q-.01),camino=pasos.some(([s,t])=>m>s&&m<t)
+       for(let j=1;j<A.length;j++)pon([[A[j-1],p],[B[j-1],q],[B[j],q],[A[j],p]],camino||j===A.length-1?8:3)
+     }
+     yield
+   }
+ }
+}
+export function* firme({plan,height,small,edificios=[]},[z0,z1],cada){
  const fondo=yield* fondos({plan},z0,z1),{at,points}=plan,medio=CREMA/2,cortes=[z0,z1],C=fajas(points,z0,z1,cada)
  for(const z of C)cortes.push(z-medio-ADOQUIN,z-medio,z+medio,z+medio+ADOQUIN)
  for(const z of points)if(z>z0&&z<z1&&!junta(z,cortes))cortes.push(z)
@@ -79,6 +125,11 @@ export function* firme({plan,height,small},[z0,z1],cada){
    if(elisa&&nivel(4,m)!==undefined)banda(1.9,3.04)
    else{banda(1.9,3.2);banda(3.2,'muro')}
  }
+ yield* jardines({plan,height,edificios},z0,z1,(q,clase)=>{
+   const j=p.length/3
+   for(const [x,z] of q){p.push(x,height(x,z)+.045,z);uv.push(z,x-at(z)[0]);dato.push(clase,99)}
+   ind.push(j,j+2,j+1,j,j+3,j+2)
+ })
  const g=new T.BufferGeometry(),n=p.length/3
  g.setAttribute('position',new T.Float32BufferAttribute(p,3))
  g.setAttribute('normal',new T.BufferAttribute(Int8Array.from({length:n*3},(_,i)=>i%3===1?127:0),3,true))
@@ -107,7 +158,7 @@ export function materialFirme({acabadoRuido},small){
      float brilloP=0.,alzaP=0.;`)
      .replace('#include <color_fragment>',`
        vec2 q=vPaseo.xy,px=max(fwidth(q),vec2(1e-4));
-       float suelta=step(3.5,vPaseo.z),t=floor(vPaseo.z-4.*suelta+.5),muro=vPaseo.w,e=abs(q.y);
+       float laja=step(7.5,vPaseo.z),suelta=step(3.5,vPaseo.z)*(1.-laja),t=(1.-laja)*floor(vPaseo.z-4.*suelta+.5),muro=vPaseo.w,e=abs(q.y);
        vec4 gP=texture2D(acabadoRuido,vSitioP*.043),mP=texture2D(acabadoRuido,vSitioP*.29),fP=texture2D(acabadoRuido,vSitioP*2.1);
        // Qué pieza toca: cintas a lo largo, fajas que cruzan y losa gris.
        float hierba=step(2.5,t);t*=1.-hierba;
@@ -145,8 +196,17 @@ export function materialFirme({acabadoRuido},small){
          // Césped pisado: briznas, calvas de tierra y el borde más seco.
          vec4 h1=texture2D(acabadoRuido,vSitioP*vec2(3.1,2.3)),h2=texture2D(acabadoRuido,vSitioP.yx*vec2(.83,.71));
          float hoja=h1.b*.6+h1.a*.4,calva=smoothstep(.55,.74,h2.g*.5+gP.g*.5+.09*smoothstep(-3.75,-3.35,q.y));
-         c=mix(tintaP(84.,108.,48.),tintaP(138.,152.,78.),hoja*.75+gP.r*.25)*(.62+.72*hoja);
+         c=mix(tintaP(62.,80.,42.),tintaP(104.,116.,66.),hoja*.75+gP.r*.25)*(.62+.72*hoja);
          c=mix(c,tintaP(160.,136.,98.)*(.75+.5*h1.b),calva*.7);alzaP=hoja*.02;brilloP=0.;
+       }
+       if(laja>.5){
+         // Laja irregular rojiza con junta clara, como los caminos de las villas.
+         vec2 l=vSitioP/vec2(.62,.5),b=floor(l),f=l-b,mr=vec2(0.),mg=vec2(0.);float md=9.,md2=9.,bd=9.;
+         for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=vec2(i,j),r=g+.14+.72*vec2(azarP(b+g),azarP(b+g+31.7))-f;float d=dot(r,r);if(d<md){md2=md;md=d;mr=r;mg=g;}else md2=min(md2,d);}
+         ${small?'bd=.5*(sqrt(md2)-sqrt(md));':'for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){if(i==0&&j==0)continue;vec2 g=mg+vec2(i,j),r=g+.14+.72*vec2(azarP(b+g),azarP(b+g+31.7))-f;bd=min(bd,dot(.5*(mr+r),normalize(r-mr)));}'}
+         float w=max(fwidth(l.x),fwidth(l.y)),j=(1.-smoothstep(.03,.05+w,bd))*clamp(1.4-w*2.5,0.,1.),n=azarP(b+mg);
+         c=mix(tintaP(142.,116.,108.),tintaP(168.,146.,136.),n)*(.9+.2*fP.b)*(1.+(gP.r-.5)*.16);
+         c=mix(c,tintaP(178.,170.,156.),j*.8);alzaP=-.004*j;brilloP=.05;
        }
        diffuseColor.rgb=c;`)
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(.9-brilloP+(mP.g-.5)*.12,.4,1.);')
