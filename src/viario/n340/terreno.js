@@ -5,7 +5,7 @@ import {obraDe,mallaFina,enJardin,cercaObra} from './nivel.js'
 const mallas=new WeakMap()
 export function sueloN340(capa,x,z,color,height){
  if(!height.natural||!cercaObra(x+3,z+3,6))return false
- const obra=obraDe(z)
+ const obra=obraDe(z,x)
  if(!mallas.has(height))mallas.set(height,new Map())
  const m=mallas.get(height)
  if(!m.has(obra))m.set(obra,tapiz(obra,height.natural,{finas:(a,b)=>mallaFina(a,b,height.natural)}))
@@ -17,7 +17,7 @@ export function sueloN340(capa,x,z,color,height){
 
 // Matas de los taludes: donde la tierra cae, fuera de calzadas y muros.
 export function matorral(x,z,height,rng,planta){
- const obra=obraDe(z),alto=(a,b)=>obra.nivel(a,b,height.natural(a,b))
+ const obra=obraDe(z,x),alto=(a,b)=>obra.nivel(a,b,height.natural(a,b))
  for(let i=0;i<3;i++){
    const u=x+6*rng(),v=z+6*rng(),h=.45+.85*rng()**1.6,ancho=.95+.5*rng()
    if(rng()>.55||obra.cerca(u,v)?.some(q=>q.e<h*.95+.35))continue

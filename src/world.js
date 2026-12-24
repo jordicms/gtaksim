@@ -475,7 +475,7 @@ export function buildWorld(scene,map,height,props,options={}){
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
         if(inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||mapIndex(x,z,.15))continue
-        const replaced=viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit
+        const replaced=viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
         // Los caminos rurales no llevan farolas, tampoco al cruzar la franja de la N-340.
         if(!replaced&&!viario?.lots?.some(l=>l.runs.get(r.id)?.sinFarolas)){
           add(tube,'#374857',x,2.62,z,.072,5.24,.072)

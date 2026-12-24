@@ -6,6 +6,7 @@ import {pilares} from '../d8/puente.js'
 import {paso as gimeno,calzada} from '../e2/rasante.js'
 import {paso as parreta,cotaPuente,cercaObra} from '../n340/nivel.js'
 import * as hospital from '../n340/hospital.js'
+import {paso as parretaAP,cotaPuente as cotaAP} from '../h1/nivel.js'
 import {puente,bajoPuente,norteTronco,surTronco} from '../n340/trazas.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
@@ -34,7 +35,11 @@ const e={...parreta,id:puente,cota:cotaPuente,pretil:.55,
 const f={...hospital.paso,id:hospital.puenteHospital,cota:hospital.cotaPuente,pretil:.55,
  rampas:new Set(hospital.rampasHospital),inferiores:new Set([hospital.bajoHospital]),nombre:'Pas inferior de Santa Àgueda',
  caja:[-1117,-1095,-820,-793.9]}
-const pasos=[a,b,c,d,e,f]
+// La Carrerassa de la Parreta sobre la autopista.
+const g={...parretaAP,id:32790520,cota:cotaAP,pretil:.36,
+ rampas:new Set([1017018022,586081108]),inferiores:new Set([24278432,116614659]),nombre:'Pont de la Parreta',
+ caja:[-2174,-2094,3228,3268]}
+const pasos=[a,b,c,d,e,f,g]
 
 // Se pregunta miles de veces por cuadro: sin listas ni funciones de paso.
 function zona(p){

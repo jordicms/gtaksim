@@ -1,0 +1,32 @@
+# La Parreta y les Palmes, lado este
+
+[Comparador](comparar.html) · [Calles](../../viario/h1/README.md)
+
+Casillas de 180 m: X −15 a −10, Z 13 a 19. Se entrega por grupos.
+
+## Grupo 1 · Avenidas de entrada
+
+Casillas −15,16 a −15,18, −14,17 a −14,19 y −13,17 a −13,19.
+
+**Hecho**
+
+- **Fachadas** de 27 fincas: el hotel Oasis en almagre, la casa de los Misioneros de África, El Refugi, la casa roja y la blanca moderna de la Parreta, las de la calle que baja al pinar y las casas de campo entre naranjos.
+- **Cierres** de 21 fincas, con su muro, reja, celosía, malla o seto y sus puertas.
+- **La piscina** de la finca 2357 venía en el mapa como un edificio. Ya no se levanta.
+- **Se conserva** el frente de El Refugi, con su muro, su terraza y su aparcamiento, que ya estaban hechos.
+
+**Estimado**
+
+- Los cierres de las fincas 2384, 2385, 2465 y 2476, que no salen en la foto.
+- Las caras que no se ven en la foto y el sitio exacto de cada puerta.
+
+**Pendiente**
+
+- El letrero del hotel Oasis y el logotipo de los Misioneros.
+- Las fincas 25, 36, 89, 99, 100, 103, 114 y 2475 quedan sin cierre: son campos abiertos o dan a un camino privado.
+
+## Cómo se repite
+
+- `node scripts/parcelas-c/plano.mjs scripts/parcelas-h-este/este.mjs` rehace el plano y `node scripts/parcelas-h-este/lindes.mjs este`, los cierres.
+- `node scripts/parcelas-g/camaras.mjs <salida> docs/fidelidad/parcelas/h-este/camaras.json` repite las imágenes. Antes es `bfff037e`.
+- Fuentes: Catastro, ortofoto PNOA y OpenStreetMap. Las fotos solo se han mirado: no hay ninguna en el repositorio.
