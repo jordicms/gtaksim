@@ -19,7 +19,7 @@ Las vistas están en `scripts/acabado/vistas-calles-3.mjs` (`creus-*`).
 
 ## Hecho
 
-- **Fachadas:** 190 caras en volumen, con los huecos, colores y balcones del registro medido.
+- **Fachadas:** 178 caras en volumen, con los huecos, colores y balcones del registro medido.
 - **Locales:** Caliu, el Nou Casino con su galería y la cristalería Paolo Paternò, con interior.
 - **Suelo:** losa seguida delante de la iglesia, donde había tierra; adoquín en espiga de Bayer al Casino, y asfalto con acera hasta la plaza. El cambio de adoquín a asfalto está donde lo ponen los datos.
 - **Noche:** cinco faroles de pared.
@@ -36,4 +36,4 @@ Vale para todas las calles: una ficha puede traer el eje de una vía que el jueg
 
 - Las casas 5 y 7 conservan en la planta baja el dibujo del juego: son viviendas y el acabado de locales las convertía en tienda.
 - La plaça de l'Estació, su parque y su aparcamiento siguen como estaban.
-- Junto a Sant Tomàs y Bayer no cabe todo a la vez en la memoria reservada: las casas más lejanas quedan en la versión sencilla, igual que en Els Dolors.
+- En el ordenador, junto a Sant Tomàs y Bayer no cabe todo a la vez en la memoria reservada: las casas más lejanas quedan en la versión sencilla. En el móvil cabe todo.

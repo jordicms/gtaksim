@@ -4,7 +4,7 @@ import {propias} from './fichas.js'
 // Lo que se ve tras el cristal: una sala con fondo y los muebles de cada
 // oficio. Todo son cajas ligeras; el género de las baldas lo dibuja el material.
 const familias={
- moda:'ropa',joyeria:'joyas',optica:'optica',farmacia:'farmacia',banco:'banco',oficina:'oficina',servicio:'oficina',clinica:'clinica',
+ moda:'ropa',joyeria:'joyas',optica:'optica',farmacia:'farmacia',banco:'banco',oficina:'oficina',servicio:'oficina',academia:'oficina',clinica:'clinica',veterinaria:'clinica',
  peluqueria:'peluqueria',bar:'bar',restaurante:'comedor',pub:'pub',pizza:'comedor',cafe:'cafe',panaderia:'horno',helados:'helados',
  fruta:'fruta',plantas:'plantas',hotel:'hotel',arte:'arte',estudio:'arte',foto:'foto',tecnologia:'movil',hogar:'hogar',
  tienda:'tienda',souvenir:'tienda',drogueria:'tienda',prensa:'tienda',ferreteria:'tienda',mascotas:'tienda',belleza:'belleza',deporte:'deporte'

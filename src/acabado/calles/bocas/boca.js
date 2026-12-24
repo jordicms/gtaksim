@@ -1,0 +1,20 @@
+import {faroles} from '../sant-antoni/aplique.js'
+
+// Una bocacalle de la Avinguda de Castelló: la manzana que se ve desde la
+// avenida, con el firme, las fachadas y los locales de siempre. Todas comparten
+// ficha; cada una da su vía, sus límites y sus locales.
+//   zona      [x0,x1,z0,z1] de la calzada y sus aceras
+//   vueltas   costados del propio comercio; los portales, garajes y viviendas no
+//             van, porque saldrían con el interior del comercio de al lado
+//   apliques  faroles de pared estimados, donde los datos no traen farolas
+export const boca=({id,nombre,via,caras,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,apliques=[]})=>{
+ const {muebles,luces}=faroles(apliques),fondo=14
+ return {
+   id,nombre,marco:{x0,x1,z0,z1},
+   fachadas:{caras,marco:{x0:x0-fondo,x1:x1+fondo,z0:z0-fondo,z1:z1+fondo},mirar:{nombre:via??nombre,trozos:true,x0:x0-2,x1:x1+2,z0:z0-4,z1:z1+4}},
+   suelo:{vias,tramo:{x0,x1,z0,z1},...suelo},
+   mobiliario:{...apliques.length&&{propias:muebles},tapas:true,senales:true,bolardos:true},
+   ...direccion&&{locales:{escaparate:true,direccion,vueltas,esquinas}},
+   ...apliques.length&&{luces}
+ }
+}

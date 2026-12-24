@@ -16,7 +16,9 @@ export const propias={
  acento:{caixabank:'#1d7fb8','banco-santander':'#c4242b',cajamar:'#1f7f8c','banco-sabadell':'#2277b0',bbva:'#1b3f77'},
  kits:{'el-sol-sant-tomas-60':'sombreros','carniceria-26':'carne','mone-co':'horno',
    // Bayer y Els Dolors.
-   llanos:'carne','calzados-herjovi':'zapatos',susana:'costura','mare-nostrum':'tatuaje',dulcemelo:'dulces','la-dispensa':'bar','la-maranya':'arte',...castello.kits},
+   llanos:'carne','calzados-herjovi':'zapatos',susana:'costura','mare-nostrum':'tatuaje',dulcemelo:'dulces','la-dispensa':'bar','la-maranya':'arte',
+   // Bocacalles de Castelló: un taller, con herramienta y recambio.
+   'motorcasim-albeniz':'ferreteria',...castello.kits},
  // Géneros nuevos: reciben las herramientas de interior.js y devuelven más `kits`.
  generos:[castello.generos]
 }

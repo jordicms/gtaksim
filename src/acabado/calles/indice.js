@@ -17,5 +17,21 @@ import santAntoni from './sant-antoni/calle.js'
 import esglesia from './esglesia/calle.js'
 import ajuntament from './ajuntament/calle.js'
 import creus from './creus/calle.js'
+import sequiota from './sequiota/calle.js'
+import mestreSegarra from './mestre-segarra/calle.js'
+import colon from './colon/calle.js'
+import tarrega from './tarrega/calle.js'
+import albeniz from './albeniz/calle.js'
+import sanguesa from './sanguesa/calle.js'
+import cubells from './cubells/calle.js'
+import desert from './desert/calle.js'
+import ilustracio from './ilustracio/calle.js'
+import pere from './pere/calle.js'
+import gual from './gual/calle.js'
+import ferrandis94 from './ferrandis-94/calle.js'
+import ferrandis110 from './ferrandis-110/calle.js'
+import ferrandis170 from './ferrandis-170/calle.js'
+import ferrandis186 from './ferrandis-186/calle.js'
 
-export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus]
+export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
+ sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual]

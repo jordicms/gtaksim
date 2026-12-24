@@ -9,7 +9,9 @@ const {muebles,luces}=faroles([[-954.58,-230.23,-1.312],[-932.26,-223.32,-1.37],
 export default {
  id:'creus',nombre:'Carrer de les Creus',
  marco:{x0:-958,x1:-848,z0:-236,z1:-205},
- fachadas:{caras,marco:{x0:-972,x1:-838,z0:-262,z1:-192},mirar:{nombre:'Carrer de les Creus',z0:-245,z1:-205}},
+ fachadas:{caras,marco:{x0:-972,x1:-838,z0:-262,z1:-192},mirar:{nombre:'Carrer de les Creus',z0:-245,z1:-205,
+   // Pisos altos que asoman de lejos y el guion no alcanza a ver.
+   tambien:{'-882.3,-240.1/-881.9,-236.0/5':67,'-889.8,-238.2/-893.1,-238.1/5':77}}},
  suelo:{vias:[23946341,170564756,105892226],tramo:{x0:-968,x1:-846,z0:-240,z1:-206},acera:1.55,losa:'grande',tono:'#dcd3c4',
    ejes:[
      {id:23946341,w:2.75,p:[[-973.2,-240.8],[-958,-236.8],[-932.2,-230.7],[-905.2,-223.7]]},

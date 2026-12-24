@@ -19,7 +19,7 @@ const {claveDe}=await import('../../src/acabado/fachada/tramo.js')
 for(const id of ids)await mirar(id)
 async function mirar(id){
 const dir='src/acabado/calles/'+id+'/',file=dir+'caras.js'
-const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,z0=-1e9,z1=1e9,x0=-1e9,x1=1e9}=calle.fachadas.mirar
+const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,tambien={},z0=-1e9,z1=1e9,x0=-1e9,x1=1e9}=calle.fachadas.mirar
 // Con `trozos` una vía larga que empieza fuera del tramo entra solo en lo que cae dentro.
 const partir=([a,b])=>{const n=trozos?Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7):1,q=t=>[0,1].map(i=>a[i]+(b[i]-a[i])*t/n);return n<2?[[a,b]]:Array.from({length:n},(_,i)=>[q(i),q(i+1)])}
 const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).flatMap((q,i)=>partir([r.p[i],q]))).filter(([a])=>a[1]<z1&&a[1]>z0&&a[0]<x1&&a[0]>x0)
@@ -29,14 +29,21 @@ function eje(x,z){
  for(const [[a,c],[d,e]] of segs){const L=(d-a)**2+(e-c)**2,t=Math.max(0,Math.min(1,((x-a)*(d-a)+(z-c)*(e-c))/L));b=Math.min(b,Math.hypot(x-a-(d-a)*t,z-c-(e-c)*t))}
  return b
 }
+const juntas=buildings.filter(b=>b?.p?.some(([x,z])=>eje(x,z)<60))
+const dentro=(x,z)=>juntas.some(({p})=>{let si=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if(p[i][1]>z!==p[j][1]>z&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])si=!si;return si})
 const ojos=[]
 for(const [a,b] of segs){
  const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/7),nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L
- for(let j=0;j<n;j++)for(const o of [-4,4]){const x=a[0]+(b[0]-a[0])*j/n+nx*o,z=a[1]+(b[1]-a[1])*j/n+nz*o;ojos.push([x,map.street.height(x,z)+1.8,z])}
+ for(let j=0;j<n;j++)for(const k of [-1,1])for(const o of [4,2.6,1.2]){
+   // En una calle estrecha, 4 m al lado del eje ya es dentro de una casa.
+   const x=a[0]+(b[0]-a[0])*j/n+nx*o*k,z=a[1]+(b[1]-a[1])*j/n+nz*o*k
+   if(o>2&&dentro(x,z))continue
+   ojos.push([x,map.street.height(x,z)+1.8,z]);break
+ }
 }
-const cerca=buildings.filter(b=>b?.p?.some(([x,z])=>eje(x,z)<60)),grupo=recipe(cerca,0,0,height,()=>40,fronts).group,muros=[],caras=[]
+const grupo=recipe(juntas,0,0,height,()=>40,fronts).group,muros=[],caras=[]
 for(const b of grupo)for(let i=0;i<b.p.length;i++){
- const p=b.p[i],q=b.p[(i+1)%b.p.length],m={ax:p[0],az:p[1],bx:q[0],bz:q[1],top:b.base+b.h}
+ const p=b.p[i],q=b.p[(i+1)%b.p.length],m={ax:p[0],az:p[1],bx:q[0],bz:q[1],top:b.base+b.h,base:b.base}
  muros.push(m)
  const a=axes(b,i),[x,,z]=a.point(0,0,0)
  if(a.length>=1&&eje(x,z)<42)caras.push({b,i,a,m,x,z})
@@ -51,23 +58,31 @@ for(const {b,i,a,m,x,z} of caras){
    if(d>60||cos<.08)return
    for(const f of [-.42,0,.42]){
      const p=a.point(f*a.length,0,.03),dx=p[0]-e[0],dz=p[2]-e[2]
-     let y=-1e9
+     const tapan=[]
      for(const w of vecinos[k]){
        if(w===m)continue
        const ex=w.bx-w.ax,ez=w.bz-w.az,den=dx*ez-dz*ex
        if(Math.abs(den)<1e-9)continue
        const gx=w.ax-e[0],gz=w.az-e[2],t=(gx*ez-gz*ex)/den,s=(gx*dz-gz*dx)/den
        if(t<=0||t>=.9992||s<0||s>1)continue
-       y=Math.max(y,e[1]+(w.top-e[1])/t)
-       if(y>a.bottom+a.height)break
+       // Un cuerpo volado no tapa lo que tiene debajo.
+       const alza=h=>e[1]+(h-e[1])/t-a.bottom
+       tapan.push([w.base>a.bottom+1.5?alza(w.base):-1e9,alza(w.top)])
      }
-     const r=Math.max(0,y-a.bottom)
-     if(r<a.height-.1){min=Math.min(min,r);peso+=(a.height-r)*a.length*cos/d**2}
+     let r=0,libre=0,y=0
+     for(const [de,a_] of tapan.sort((u,v)=>u[0]-v[0])){
+       if(de<=r+.05)r=Math.max(r,a_)
+       if(de>y)libre+=Math.min(de,a.height)-y
+       y=Math.max(y,Math.min(a_,a.height));if(y>=a.height)break
+     }
+     libre+=a.height-y
+     if(libre>.1&&r<a.height-.1){min=Math.min(min,r);peso+=libre*a.length*cos/d**2}
    }
  })
  if(peso<(b.elevations?.[i]?.08:.2))continue
  visibles[claveDe(b,i)]=Math.round(min*10);n++
 }
+for(const k in tambien)if(visibles[k]===undefined){visibles[k]=tambien[k];n++}
 // Los trozos cortos de una esquina redonda van con la cara a la que siguen.
 for(const b of grupo)for(let vuelta=0;vuelta<8;vuelta++)for(let i=0,k=b.p.length;i<k;i++){
  const L=axes(b,i).length,clave=claveDe(b,i)

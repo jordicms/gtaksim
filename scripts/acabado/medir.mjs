@@ -1,12 +1,15 @@
 // Coste del acabado con la bici avanzando 60 m. Necesita npm run build antes.
-//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|vida|coches|farolas|todo] [movil]
+//   node scripts/acabado/medir.mjs [fachadas|locales|suelo|gente|vida|coches|farolas|todo] [movil|pc] [sitio]
 // Compara el juego con y sin la parte indicada: ms por cuadro, triángulos y
-// llamadas. «farolas» se mide de noche. Tres pares alternos; con el ordenador cargado solo sirve comparar.
+// llamadas. Sitios: tomas (el de siempre) y los de RUTAS. «farolas» se mide de noche. Tres pares alternos; con el ordenador cargado solo sirve comparar.
 import {abrir} from './navegador.mjs'
 
-const [,,que='todo',movil]=process.argv
+const [,,que='todo',tipo,sitio='tomas']=process.argv,movil=tipo==='movil'
+// Recorridos rectos: de [x,z] a [x,z].
+const RUTAS={tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220]}
+const ruta=RUTAS[sitio];if(!ruta)throw Error('Sitios: '+Object.keys(RUTAS).join(', '))
 const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900})
-const r=await p.evaluate(async que=>{
+const r=await p.evaluate(async ([que,[x0,z0,x1,z1]])=>{
  const {s}=ensayo,{renderer}=__ctx,out=[],pausa=ms=>new Promise(f=>setTimeout(f,ms)),cuadro=()=>new Promise(requestAnimationFrame)
  const luz=acabadoPiloto.farolas?.farolasLuz.value,por=luz?.multiplyScalar
  const poner=v=>{if(que==='farolas')luz.multiplyScalar=function(k){return por.call(this,v?k:0)};else if(que==='todo')acabadoPiloto.poner(v);else (que==='fachadas'?acabadoPiloto.casas:acabadoPiloto.partes[que]).activar(v)}
@@ -16,7 +19,7 @@ const r=await p.evaluate(async que=>{
    while(performance.now()-i<ms){
      await cuadro()
      const b=performance.now();t.push(b-a);a=b
-     s.car[1]=-190-(b-i)/ms*60;s.car[0]=-977.3+(b-i)/ms*4;s.angle=.073;s.speed=0
+     const f=(b-i)/ms;s.car[0]=x0+(x1-x0)*f;s.car[1]=z0+(z1-z0)*f;s.angle=Math.atan2(x1-x0,z0-z1);s.speed=0
    }
    t.sort((x,y)=>x-y)
    return [+(t.reduce((x,y)=>x+y)/t.length).toFixed(2),+t[Math.floor(t.length*.95)].toFixed(1)]
@@ -35,9 +38,9 @@ const r=await p.evaluate(async que=>{
  const cuenta=[]
  for(const v of [false,true]){poner(v);await pausa(500);cuenta.push([v?'con':'sin',...await contar()])}
  return {out,cuenta}
-},que)
+},[que,ruta])
 const media=k=>(r.out.filter(o=>o[0]===k).reduce((t,o)=>t+o[1],0)/3).toFixed(2)
-console.log(`${que}${movil?' · móvil':''} · ms por cuadro: sin ${media('sin')}, con ${media('con')}`)
+console.log(`${que}${movil?' · móvil':''} · ${sitio} · ms por cuadro: sin ${media('sin')}, con ${media('con')}`)
 console.log('tandas [ms, peor 5 %]:',r.out.map(o=>o.join(' ')).join(' | '))
 console.log('triángulos y llamadas:',r.cuenta.map(o=>o.join(' ')).join(' | '))
 if(avisos().length)console.log('AVISOS\n'+avisos().join('\n').slice(0,3000))
