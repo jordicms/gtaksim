@@ -21,4 +21,5 @@
 ## Hecho a mano antes, y conservado
 
 - Les Salines, el camping de Ribalta, el Eurosol, el hotel y los soportales siguen con su propio modelo.
+- También 46 volúmenes de Tele y Salva (4246), Azulmar (4309), Lúcuma (4355), Montemar (4506), Agemar (3918), La Cabaña (4136) y los campings Florida (4290), Gran Avenida (4224) y Mas dels Andreus (4019). `aMano`, en `taller.js`, los deja fuera.
 - La valla de la avenida de Ferrandis Salvador es la de `terrers.js`: no se repite.

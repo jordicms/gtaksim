@@ -50,7 +50,6 @@ bloque(4246,F,{tone:'#8a5647',trim:'#efe6d2',obra:'ladrillo',azotea:AZOTEA,hierr
 // Apartamentos Canarias.
 bloque(4267,F,{tone:'#80503f',trim:'#e6d3b4',azotea:'#b98a6a',baranda:'mate',hierro:'#e6d3b4',dentro:'#6a3f33',cara:r=>r.length>9?{b:'~N2.8',a:entre(r,'T3','V1.2#6b2f2a L.9#d9a08a',3.8),hondo:1.3}:r.length>4?{b:'N2.2',a:'T2.8 v.6'}:corto(r),terraza:{letra:'Q',slab:'#e6d3b4'}})
 bloque(4308,F,{tone:'#9c5240',trim:'#f4f1ea',obra:'ladrillo',franja:'#f4f1ea',azotea:AZOTEA,hierro:'blanco',dentro:'#f4f1ea',cara:r=>r.length>7?{b:'~N2.8',a:vanos('T',r,4,.35),hondo:1.4}:r.length>4?{b:'R1.1',a:'V1.2 V1.2'}:corto(r),terraza:{slab:'#f4f1ea'}})
-bloque(4309,F,{tone:'#dedac0',trim:'#ebe8d2',azotea:'#c98a70',hierro:'#c9cbc4',dentro:'#b8977a',cara:mar('T3','V1.2#6b4430 V.8x1#6b4430'),terraza:{letra:'Q',slab:'#ebe8d2'}})
 bloque(4310,F,{tone:'#f2f0ea',trim:'#f2f0ea',azotea:'#cfcac0',franja:'#b9894f',hierro:'blanco',cara:r=>r.length>6?{b:'~H2',a:'~V1.8 Q2.6'}:r.length>4?{b:'R1.1',a:'V1.6'}:corto(r)})
 // Cuatro plantas crema sobre pilares, con terrazas de rombos.
 bloque(4311,F,{tone:'#ecdfae',trim:'#d9c48c',azotea:'#c9b391',hierro:'#a9b0ae',cara:r=>r.length>5?{b:vanos('N',r,3,.3),a:'~V1.3 Q2.6'}:r.length>3?{b:'N2.4',a:'V1.2'}:corto(r),terraza:{slab:'#d9c48c'}})

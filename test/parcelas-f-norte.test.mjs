@@ -10,6 +10,8 @@ import {tile} from '../src/parcelasA/piezas.js'
 import {alzadosFNorte} from '../src/parcelasF/norte/alzados.js'
 import {limitesFNorte,cortesFNorte} from '../src/parcelasF/norte/cierres.js'
 import {enF1} from '../src/viario/f1/secciones.js'
+import {ribaltaFinish} from '../src/ribaltaFinish.js'
+import {centreFinish} from '../src/centreFinish.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 
 const map={...data,street:survey(data)},s=simulation(map)
@@ -46,6 +48,9 @@ test('F norte · las piezas de rejas, hojas y barandas existen en la lámina',()
  for(const [,,,,spec]of alzadosFNorte)JSON.stringify(spec,(k,v)=>{if(['rail','kind'].includes(k))names.add(Array.isArray(v)?v[0]:v);if(k==='rails')for(const r of v)names.add(r[3]);return v})
  const propias=['calada','lisa','puntas']
  for(const name of names)if(typeof name==='string'&&!propias.includes(name)&&/^[a-zA-Z]+$/.test(name)&&!known.has(name))assert.doesNotThrow(()=>tile(surface,name,[0,0,0],[1,0,0],[1,1,0],[0,1,0]),name)
+})
+test('F norte · los edificios con modelo propio no se vuelven a vestir',()=>{
+ for(const [bu]of alzadosFNorte)assert.ok(!ribaltaFinish(data.buildings[bu])&&!centreFinish(data.buildings[bu]),'Tapado '+bu)
 })
 test('F norte · los cierres no atraviesan las casas ni repiten valla genérica',()=>{
  assert.equal(rows.length,limitesFNorte.length)

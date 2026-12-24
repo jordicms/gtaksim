@@ -113,5 +113,3 @@ hilera([3929,3930,3931,3932],F,AVINGUDA,{3932:{tone:'#e9d690',hierro:'#7fa88c'},
 // Las hileras de Méchain: hastiales crema y arcos con balaustre.
 villa(3941,F,{tone:'#e6c49c',trim:'#f1e6d2',teja:'ridge',barro:TEJA,baranda:'balaustre',puerta:'n',w:'H1.6',alta:'A2 V1',lados:lados(r=>r.length>7?{b:'~P1 H1.8 V1',a:'~A2 V1'}:r.length>3?{b:'P1',a:'A2'}:{b:'',a:''}),tejas:[11459,11460,11461,11462,11463,11464,11465,11466,11467,11468,11469,11470,11471],planas:[11458,11457],
  vol:{11472:{tone:'#ecc97c',azotea:'#cfcac0',lados:lados(r=>r.length>7?{b:'~N2.4',a:'~V1.2 B2.4'}:{b:'',a:r.length>3?'V1.1':''})}}})
-// La Cabaña: tablas de madera a dos aguas.
-villa(4136,F,{tone:'#6b4632',trim:'#4a3226',obra:'liston',teja:'ridge',barro:'#6d5a4e',v:PARDO,puerta:'n',d:'D1.2',w:'V1.4',alta:'V1'})

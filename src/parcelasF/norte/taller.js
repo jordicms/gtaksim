@@ -8,6 +8,12 @@ import {lienzos} from '../../parcelasC/casco/fachada.js'
 export {vanos,casa,tinta} from '../../parcelasD/exentos.js'
 const zona=exentos(plano)
 export const {lotes,filas,finca,marquesina,casita,pilares}=zona
+// Edificios con modelo propio en ribaltaFinish.js y centreFinish.js: Tele y Salva,
+// Azulmar, Lúcuma, Montemar, los campings Florida, Gran Avenida y Tauro, La Cabaña
+// y Agemar. El plano no los toca.
+const aMano=new Set([13513,13514,13516,13708,13709,13964,13965,13966,13967,13968,13969,13970,13971,14290,14291,14292,14297,14298,14299,14300,14301,14302,14303,14304,14305,14306,14307,14308,
+ 15091,15092,15093,15094,15095,15096,15097,11245,11246,11942,11943,11946,12750,12751,12752,13284,13285,13286])
+for(const l of lotes.values())for(const v of l)if(aMano.has(v.bu))v.hecho=true
 export const F='Catastro, foto de fachada, y ortofoto PNOA'
 export const E='Ortofoto PNOA y casas iguales de la calle. Fachada estimada'
 export const cada=(l,s)=>Object.fromEntries(l.map(b=>[b,s]))
@@ -29,11 +35,12 @@ const cochera=(v,s)=>{
 // terrazas (cuerpos estrechos y altos), casetón (más alto que el cuerpo) y bajos.
 // Los bajos alargados son marquesinas de aparcamiento salvo los de `locales`.
 export function bloque(cp,fuente,{cara,terraza={},anejo={},locales=[],cocheras=[],losa='#d9dad5',vol={},salta=[],...s}){
- const vs=lotes.get(cp).filter(v=>!v.hecho),alto=Math.max(...vs.filter(v=>v.area>=100).map(v=>v.levels)),out={},techos=[]
+ // Cuerpo: de 100 m² o más; si la finca no llega, los mayores que tenga.
+ const vs=lotes.get(cp).filter(v=>!v.hecho),cuerpo=Math.min(100,Math.max(...vs.map(v=>v.area))*.55),alto=Math.max(...vs.filter(v=>v.area>=cuerpo).map(v=>v.levels)),out={},techos=[]
  for(const v of vs){
    if(vol[v.bu]||salta.includes(v.bu))continue
    if(v.levels>alto)out[v.bu]={...LIMPIO,lados:lados(r=>({b:'',a:r.length>3.4?'v.6':''}))}
-   else if(v.levels>=4&&v.area<90)out[v.bu]={remate:undefined,bajo:undefined,franja:undefined,...terraza,lados:lados(r=>r.length>1.3?{b:r.length>2.4?'N1.8':'',a:vanos(terraza.letra??'Q',r,terraza.paso??3.2,.1),bw:2.2,extra:{slab:terraza.slab??s.trim}}:{b:'',a:''})}
+   else if(v.levels>=4&&v.area<cuerpo*.9)out[v.bu]={remate:undefined,bajo:undefined,franja:undefined,...terraza,lados:lados(r=>r.length>1.3?{b:r.length>2.4?'N1.8':'',a:vanos(terraza.letra??'Q',r,terraza.paso??3.2,.1),bw:2.2,extra:{slab:terraza.slab??s.trim}}:{b:'',a:''})}
    else if(v.levels<=2){
      if(v.area<8)out[v.bu]={...LIMPIO,lados:ciego}
      else if(!locales.includes(v.bu)&&!cocheras.includes(v.bu)&&v.levels===1&&v.area>38&&largo(v)**2/v.area>2.1&&lienzos(v).every(r=>r.c!=='S'))techos.push(v)

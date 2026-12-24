@@ -71,7 +71,7 @@ export const isletas=[[[-1036.3,2669.6],[-1036.6,2672.5],[-1040.2,2677.6],[-1045
 // Asfalto entre los dos ramales de la entrada sur, por debajo de la isleta.
 export const cunas=[[[-1034.5,2667],[-1035.5,2674],[-1041,2681],[-1050,2684],[-1047.5,2674],[-1045,2667]]]
 salientes.push([moncofa,1,1999,2050,1.5],[jaumeD,1,2286,2306,5.7],[jaumeD,1,2309,2316,5.4],[jaumeF,1,2508,2541,5.6],[jaumeG,1,2561,2593,6.15],[salines,-1,-917,-847,6.1],
- [andreus,-1,-749,-744,2.65],[senia,1,-534,-514,4.72],[bailen,-1,-827,-817,3.32],[palmeral,1,2076,2081,4.05],[floridaNorte,1,2382,2386,3.05],[columbretes,-1,-262,-256,1.4],[sigaleroCigaler,1,-937,-932,4.42])
+ [andreus,-1,-749,-744,2.65],[senia,1,-534,-514,4.72],[bailen,-1,-827,-817,3.32],[palmeral,1,2076,2081,4.05],[palmeral,-1,2366,2375,3.88],[palmeral,-1,2436,2443,4.08],[bailen,-1,-838,-830,3.7],[sigaleroMar,-1,-104,-99,4.2],[floridaNorte,1,2382,2386,3.05],[columbretes,-1,-262,-256,1.4],[sigaleroCigaler,1,-937,-932,4.42])
 // En el límite, la misma sección que los lotes vecinos, E4 y F2: Z, X, bordillo y
 // trasdós de la izquierda y de la derecha.
 fijos.push([alcoraSur,2700,-402,2.2,3.152,2.2,2.651],[columbretes,1980,-452.4,1.8,2.8,4.7,5.4],[ferro,1980,-864.5,3.6,0,2.7,0],[xivert,1980,-698.4,2.4,3.5,3,3.8],[vicent,1980,-787.6,2.4,3.3,3.1,4.2],
