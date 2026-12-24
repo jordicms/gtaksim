@@ -1,4 +1,4 @@
-import {clamp,dist,move,segment,yaw} from '../geo.js'
+import {clamp,dist,move,yaw} from '../geo.js'
 
 // Lote A. Work in metres along the original way. Left/right always refer to
 // its stored direction (Torre points INLAND). Distances from the centreline
@@ -130,15 +130,22 @@ function alignment(p){
    return stations[i-1]+t*(stations[i]-stations[i-1])
  }
  function project(x,z){
-   let best={d:Infinity}
+   // La misma cuenta que segment, pero solo entera para el tramo más próximo.
+   let d=Infinity,n=0,t=0,px=0,pz=0
    for(let i=1;i<p.length;i++){
-     const hit=segment(x,z,p[i-1],p[i])
-     if(hit.d>=best.d)continue
-     const s=stations[i-1]+hit.t*(stations[i]-stations[i-1])
-     const offset=(x-hit.x)*normals[i-1][0]+(z-hit.z)*normals[i-1][1]
-     best={...hit,s,offset}
+     const a=p[i-1],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1]
+     const f=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1)
+     const u=a[0]+dx*f,v=a[1]+dz*f
+     if(Math.abs(x-u)>=d||Math.abs(z-v)>=d)continue
+     const l=Math.hypot(x-u,z-v)
+     if(l>=d)continue
+     d=l;n=i;t=f;px=u;pz=v
    }
-   return best
+   if(!n)return {d}
+   const a=p[n-1],b=p[n]
+   return {x:px,z:pz,t,d,yaw:Math.atan2(b[0]-a[0],-(b[1]-a[1])),
+     s:stations[n-1]+t*(stations[n]-stations[n-1]),
+     offset:(x-px)*normals[n-1][0]+(z-pz)*normals[n-1][1]}
  }
  const angle=s=>yaw(at(s-.32),at(s+.32))
  return {p,length,axis,at,angle,chain,stations,project}

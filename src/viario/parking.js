@@ -1,4 +1,4 @@
-import {buildingIndex,dist,move,rect,segment} from '../geo.js'
+import {buildingIndex,dist,move,rect,roza} from '../geo.js'
 import {trips} from '../trips.js'
 import {venues} from '../venues.js'
 import {approachTomas,tomasDoors} from '../santTomas.js'
@@ -27,8 +27,8 @@ export function reservations(map,obstacles,plan,fronts,inside=inA){
  const driveways=plan.gates.map(g=>[g.door,plan.runs.get(g.id).at(g.s),g.width/2])
  return (p,r)=>{
    if(!inA(...p)||solid(...p,r))return true
-   if(walks.some(([a,b])=>segment(...p,a,b).d<r+1.66))return true
-   return driveways.some(([a,b,w])=>segment(...p,a,b).d<r+w+.16)
+   if(walks.some(([a,b])=>roza(...p,a,b,r+1.66)))return true
+   return driveways.some(([a,b,w])=>roza(...p,a,b,r+w+.16))
  }
 }
 
@@ -64,10 +64,11 @@ export function park(plan,map,parked,obstacles,reserved){
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
-     if(map.crossings.some(q=>dist(p,q)<4.5))continue
+     if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))continue
      const along=oblique?1.52:2.17
      if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))continue
-     if(parked.some(v=>dist(p,v.p)<(oblique?2.89:across?2.3:5.31)))continue
+     const hueco=oblique?2.89:across?2.3:5.31
+     if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))continue
      if(r.cuts.some(c=>c.k===k&&Math.abs(c.s-s)<c.width/2+2.55))continue
      // A space must be usable even if it is empty in this session.
      record({id:r.id,p,a,s,k,axis,angle,width,step:(end-start)/n,...(type==='pmr'?{blue:true}:{})},oblique||across||width<1.98,type==='libre')

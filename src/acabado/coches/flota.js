@@ -1,10 +1,10 @@
 import * as T from 'three'
-import {cabecera,datos,mapa} from './modelos.js'
+import {cabecera} from './modelos.js'
+import {pieza} from '../pieza.js'
 import {materialCoches} from './pintura.js'
 
-const bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0))
 export async function geometria(){
- const crudo=await new Response(new Blob([bytes(datos)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()
+ const crudo=await pieza('coches')
  const {vertices:n,indices:m,ancho}=cabecera;let o=0
  // Columnas con diferencias: se suman y se intercalan.
  function columnas(Tipo,total,cols){
@@ -22,7 +22,7 @@ export async function geometria(){
  return g
 }
 async function lamina(textura,small){
- const b=await createImageBitmap(new Blob([bytes(mapa)],{type:'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none',...(small?{resizeWidth:1024,resizeHeight:512,resizeQuality:'high'}:{})})
+ const b=await createImageBitmap(new Blob([await pieza('lamina-coches')],{type:'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none',...(small?{resizeWidth:1024,resizeHeight:512,resizeQuality:'high'}:{})})
  textura.image=b;textura.needsUpdate=true
 }
 const tabla=(a,w,h,f,t,i)=>{const x=new T.DataTexture(a,w,h,f,t);if(i)x.internalFormat=i;x.generateMipmaps=false;x.minFilter=x.magFilter=T.NearestFilter;x.needsUpdate=true;return x}
@@ -52,7 +52,7 @@ export class Flota{
    this.chapa=new Tanda(this,chapa,fondo);this.lunas=new Tanda(this,luna)
    this.chapa.name='Coches';this.lunas.name='Lunas de coche';this.chapa.castShadow=this.chapa.receiveShadow=this.lunas.receiveShadow=true;this.lunas.renderOrder=2
    scene.add(this.chapa,this.lunas);this.usadas=0;this.listo=false
-   if(typeof createImageBitmap!=='undefined')Promise.all([geometria(),lamina(lam,small)]).then(([g])=>{this.chapa.geometry=this.lunas.geometry=g;this.ancho=g.index.array.BYTES_PER_ELEMENT;this.listo=true;this.alListo?.()})
+   if(typeof createImageBitmap!=='undefined')Promise.all([geometria(),lamina(lam,small)]).then(([g])=>{this.chapa.geometry=this.lunas.geometry=g;this.ancho=g.index.array.BYTES_PER_ELEMENT;this.listo=true;this.alListo?.()}).catch(()=>{})
  }
  set capa(n){this.chapa.layers.enable(n);this.lunas.layers.enable(n)}
  empieza(){this.usadas=0;for(const t of [this.chapa,this.lunas])for(const l of t.listas)l.n=0}

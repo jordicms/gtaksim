@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4,Scene} from 'three'
@@ -8,6 +9,7 @@ import {fleet,streetColor} from '../src/vehicles.js'
 
 const de={cala:['compacto','utilitario'],serra:['berlina','familiar'],pinar:['furgoneta','monovolumen']}
 test('cada coche ocupa lo mismo que el que choca y pisa el suelo',async()=>{
+ globalThis.modelosPack={coches:readFileSync(new URL('../assets/acabado/coches.gz',import.meta.url)).toString('base64')}
  const g=await geometria(),p=g.attributes.position,I=g.index.array
  for(const [id,lista] of Object.entries(de)){
    const [l,w]=fleet.find(v=>v.id===id).size
