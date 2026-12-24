@@ -28,6 +28,7 @@ import {cortesGTermalisme} from '../parcelasG/termalisme/cierres.js'
 import {cortesHRefugi} from '../parcelasH/refugi/cierres.js'
 import {cortesHBartola} from '../parcelasH/bartola/cierres.js'
 import {cortesHMontornes} from '../parcelasH/montornes/cierres.js'
+import {cortesHCentro} from '../parcelasH/centro/cierres.js'
 import {cortesHEste} from '../parcelasH/este/cierres.js'
 import {cortesCosturas} from '../costuras/cierres.js'
 import {cortesB3} from '../parcelasB3/cierres.js'
@@ -44,6 +45,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 const seams=[
  ...cortesB3,...cortesB4,...cortesB5,...cortesB2,
  ...cortesB1,...cortesCCasco,...cortesCVillas,...cortesCVoramar,...cortesDNorte,...cortesDCentro,...cortesDAmetlers,...cortesDSur,...cortesENorte,...cortesECentro,...cortesESur,...cortesFCentro,...cortesFNorte,...cortesFSur,...cortesGMontemolino,...cortesGTermalisme,...cortesHRefugi,...cortesHBartola,...cortesHMontornes,...cortesHEste,...cortesCosturas,
+ ...cortesHCentro,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
