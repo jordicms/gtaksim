@@ -19,7 +19,7 @@ function hojarasca(c,w,h){
    }
  }
 }
-let material,cesped,hoja
+let material,cesped,cespedLiso,hoja
 const laHoja=()=>{
  if(!hoja){hoja=lamina(hojarasca,LADO);hoja.wrapS=hoja.wrapT=T.RepeatWrapping}
  return hoja
@@ -51,9 +51,12 @@ function materialDeSeto(){
  return material
 }
 // Césped sobre una losa lisa: brizna de cerca y rodales más secos de lejos.
-function materialDeCesped(){
- if(cesped)return cesped
- cesped=new T.MeshLambertMaterial();cesped.name='Césped';cesped.userData.sharedBlock=true
+function materialDeCesped(){return cesped??=nuevoCesped()}
+// Para las mallas de suelo, que llevan el color en cada vértice. Esos verdes se
+// eligieron para verse sobre baldosa crema; el tinte pone lo que ella quitaba.
+export function cespedDeSuelo(){return cespedLiso??=nuevoCesped({vertexColors:true,side:T.DoubleSide,color:new T.Color(.66,.62,.33)})}
+function nuevoCesped(opciones){
+ const cesped=new T.MeshLambertMaterial(opciones);cesped.name='Césped';cesped.userData.sharedBlock=true
  cesped.customProgramCacheKey=()=>'flora-cesped'
  cesped.onBeforeCompile=s=>{
    s.uniforms.hojaS={value:laHoja()}
@@ -73,6 +76,13 @@ function materialDeCesped(){
      diffuseColor.rgb*=mix(vec3(.9,.95,.92),vec3(1.17,1.04,.96),rodal)*(.93+.14*texture2D(hojaS,enC*.31).g);`)
  }
  return cesped
+}
+// Lo que se pinta de verde en el suelo es césped. Se quedan fuera los verdes
+// grisáceos, que son baldosa o pista deportiva.
+const vistos=new Map()
+export function esCesped(color){
+ if(!vistos.has(color))vistos.set(color,esVerde(color)&&hsl.s>.2)
+ return vistos.get(color)
 }
 export const losaVerde=(w,h,d,color)=>h<.4&&w>2.4&&d>2.4&&esVerde(color)
 export function pradera(forma){
