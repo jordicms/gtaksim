@@ -5,6 +5,7 @@ import './g4.js'
 import './g5.js'
 import './g6.js'
 import './g7.js'
+import './g8.js'
 import {filas} from './taller.js'
 export {pilares as pilaresFSur} from './taller.js'
 

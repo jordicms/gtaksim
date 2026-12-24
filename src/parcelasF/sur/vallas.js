@@ -321,4 +321,8 @@ pon(2768,'F','Serradal',barras(cal,'#3f6b57'))
 pon(2917,'F','Portugal',{...barras(piedra,negro),jamba:[.613,1.913,roca,tapa]})
 pon(2923,'F','Portugal',celosia('#dba597',cal),'p p p G')
 
+// ── GRUPO 8 · masías sueltas. Casi ninguna tiene tapia: huertos abiertos.
+pon(3002,'F','Pem',tapia(crema,1.113,[negro,'barras',1.413]),'p C',{abierto:[[4,.5,1]]})
+pon(3963,'F','Mohino|Xert',celosia(),'p p G')
+
 export const fincas=[...vallas.keys()]
