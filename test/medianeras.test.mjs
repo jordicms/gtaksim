@@ -159,7 +159,7 @@ test('Los muros respetan los vasos de piscina, las viviendas, el mobiliario y lo
  const {runs,obstacles}=partyWalls(map),wall=buildingIndex(obstacles)
  const gardens=privatePools(map)
  const fixture=buildingIndex([...inlandPlan(map).obstacles,...gardens.obstacles])
- const water=buildingIndex(map.pools.map(p=>({p:gardens.edges.get(p)?.outer??poolOutline(p)?.rim??p})))
+ const water=buildingIndex(gardens.aros.map(p=>({p:gardens.edges.get(p)?.outer??poolOutline(p)?.rim??p})))
  const solid=buildingIndex(map.buildings)
  for(const {point,length}of runs)for(let i=0;i<length+.29;i+=.29){
    const p=point(Math.min(length,i))
@@ -219,7 +219,7 @@ test('Queda libre el trayecto entre cada portón y su porche, también en las es
 test('Sant Roc conserva el margen de la calle y hay paso hasta los cinco porches junto a las piscinas',()=>{
  const {frames,obstacles}=partyWalls(map),deck=privatePools(map)
  const walls=buildingIndex(obstacles)
- const water=buildingIndex(map.pools.map(p=>({p:deck.edges.get(p)?.outer??p})))
+ const water=buildingIndex(deck.aros.map(p=>({p:deck.edges.get(p)?.outer??p})))
  const roads=map.roads.filter(t=>t.id===24884197)
  assert.equal(frames.length,5)
  const s=simulation({...map,street:survey(map)})

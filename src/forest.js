@@ -7,7 +7,7 @@ import {random} from './geo.js'
 // Una lámina con las cuatro siluetas. Los planos cruzados se ven desde cualquier lado.
 export const treeAtlas=siluetas
 export function silhouettes(kind){
- const s=new Surface(),shrub=kind==='scrub',orchard=kind==='orchard',spire=kind==='cypress'
+ const s=new Surface(),shrub=kind==='scrub'||kind==='naranjo',orchard=kind==='orchard',spire=kind==='cypress'
  const radius=shrub?.81:orchard?.756:spire?.25:.565
  for(let j=0;j<3;j++){
   const a=j*Math.PI/3
@@ -27,7 +27,9 @@ export const species={
  pine:{model:'Pino',scale:1/1.125,radius:.66,range:.47},
  orchard:{model:'Olivo',scale:1/3.73,radius:.82,range:.33},
  cypress:{model:'Cipres',scale:1/6.04,radius:.246,range:.43},
- scrub:{model:'Seto',scale:.94,radius:1.13,range:.265}
+ scrub:{model:'Seto',scale:.94,radius:1.13,range:.265},
+ // Frutal de copa redonda y baja, casi hasta el suelo.
+ naranjo:{model:'Seto',scale:.94,radius:1.13,range:.3}
 }
 
 export function woodland(onCompile,props){
@@ -60,9 +62,9 @@ export function woodland(onCompile,props){
  const shapes=Object.fromEntries(Object.keys(species).map(name=>[name,silhouettes(name)]))
  return root=>{
   const lists=new Map()
-  function add(x,y,z,h,kind,width=1){
+  function add(x,y,z,h,kind,width=1,cerca=1){
    if(!lists.has(kind))lists.set(kind,[])
-   lists.get(kind).push({x,y,z,h,width})
+   lists.get(kind).push({x,y,z,h,width,cerca})
   }
   function flush(){
    const groups=[]
@@ -83,7 +85,7 @@ export function woodland(onCompile,props){
     trees.forEach((tree,i)=>{
      const {x,y,z,h,width}=tree
      const r=random((Math.round(x*19)*257+Math.round(z*43))>>>0)
-     tree.detail=type.range*(.91+r()*.18)
+     tree.detail=type.range*tree.cerca*(.91+r()*.18)
      tmp.position.set(x,y,z);tmp.rotation.y=r()*Math.PI*2
      const shade=.77+r()*.31
      const tint=new T.Color(shade*(.91+r()*.20),shade,.92*shade)
@@ -92,7 +94,7 @@ export function woodland(onCompile,props){
      tmp.scale.set(h*width,h,h*width);tmp.updateMatrix()
      low.setMatrixAt(n-1-i,tmp.matrix)
      low.setColorAt(n-1-i,tint)
-     if(kind==='scrub')tmp.position.y+=h*.47
+     if(type.model==='Seto')tmp.position.y+=h*.47
      tmp.scale.multiplyScalar(type.scale);tmp.updateMatrix()
      model.setMatrixAt(i,tmp.matrix);model.setColorAt(i,tint)
     })

@@ -19,6 +19,10 @@ import {patioView} from './patioView.js'
 import {gardenView} from './gardenView.js'
 import {storefrontView} from './shopPaths.js'
 import {woodland,species} from './forest.js'
+import {piscinas} from './laderas/piscinas.js'
+import {laderas} from './laderas/plan.js'
+import {bancal,senda} from './laderas/vista.js'
+import {arbolado} from './flora/arbolado.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
@@ -52,7 +56,7 @@ function terrainFog(shader){
    gl_FragColor.rgb=mix(gl_FragColor.rgb,hillTint,haze);
  `)
 }
-export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene){
+export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map),crowns=[],scene,small=false){
  const trees=woodland(terrainFog,props)
  const {town,castello,eurosol,pinar,rail,gardens,patios,setbacks,viario}=map.street||map.inland||{}
  const manual=protectedLand(map)
@@ -66,7 +70,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -127,7 +131,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const q of gardens?.plots||[])at(q.x,q.z).plots.push(q)
  for(const q of crowns)at(...q).crowns.push(q)
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
- for(const p of map.pools||[])if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
+ for(const t of laderas(map).muros)at(...t.medio).bancales.push(t)
+ for(const t of laderas(map).sendas)at(...t.medio).sendas.push(t)
+ for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
   const ground=new Surface(),forest=trees(root),taludes=[]
@@ -135,7 +141,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
-  const canopy=[]
+  const canopy=[],medidos=arbolado(cx,cz,small)
   function kindAt(x,z){
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
@@ -152,6 +158,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     return p
   }
   function tree(x,z,h,k){
+   if(medidos)return
    if(gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
@@ -303,6 +310,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(detailed(x,z)||canopy.some(([u,v])=>(x-u)**2+(z-v)**2<15))continue
     tree(x,z,h,'garden')
   }
+  // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
+  for(const {x,z,h,r,kind,width} of medidos||[]){
+    if(reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
+    canopy.push([x,z,r*2.3,kind])
+    // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72:1)
+  }
   // Con su propio azar, para no mover el resto de lo plantado.
   const matas=random((cx*389+cz*911+17)>>>0)
   for(const [x,z] of taludes)matorral(x,z,height,matas,(u,y,v,h,w)=>{
@@ -310,12 +324,18 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   })
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
   for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)
+  const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length?new Surface():null
+  // Hasta aquí llega la rejilla del terreno; los bancales no se alisan con ella.
+  ground.rejilla=ground.p.length/3
+  for(const t of cell.bancales)bancal(piedra,t,cama,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.8),(...q)=>ground.quad(...q,green[kindAt(...t.medio)]||'#b8ac88'))
+  for(const t of cell.sendas)senda(piedra,t,cama)
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
-      ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage))
+      ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage),piedra)
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
+  limestone(piedra,root)
   const trim=cell.plots.length||cell.entrances.length||cell.lots.length?fenceDetails(root):null
   if(cell.lots.length)exteriors(cell.lots,b,trim,height,root,besideWalls(forest,solid),foliage,props)
   const masonry=cell.entrances.length||cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
@@ -347,13 +367,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   foliage.flush();b.flush()
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
-   if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE)
+   if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE,ground.rejilla)
    for(const [i,...n] of ground.luces)n.forEach((v,k)=>m.geometry.attributes.normal.setXYZ(i+k,...v))
    ground.luces.length=0
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length)return
+   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length&&!canopy.length)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -399,6 +419,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      ctx.beginPath()
      for(const {point,length}of cell.footings){ctx.moveTo(...point(0));ctx.lineTo(...point(length))}
      ctx.lineWidth=.85;ctx.strokeStyle='#4b472d9c';ctx.stroke()
+   }
+   // Pinocha: bajo el pinar el suelo es pardo, no césped.
+   for(const [x,z,h,kind] of canopy)if(kind==='pine'){
+     const suelo=ctx.createRadialGradient(x,z,h*.2,x,z,h*.8)
+     suelo.addColorStop(0,'#8a7651b0');suelo.addColorStop(1,'#8a765100')
+     ctx.fillStyle=suelo;ctx.fillRect(x-h*.8,z-h*.8,h*1.6,h*1.6)
    }
    for(const [x,z,h] of canopy){
      const shade=ctx.createRadialGradient(x,z,.12,x,z,h*.47)

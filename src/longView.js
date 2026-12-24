@@ -1,3 +1,4 @@
+import {piscinas} from './laderas/piscinas.js'
 import * as T from 'three'
 import {roofPalette} from './roofPlan.js'
 import {landColour} from './region.js'
@@ -46,7 +47,7 @@ function* sheet(map,small){
    fill(p,roofPalette[roofRecord&31]??roof[count%5])
    if(++count%360===0)yield
  }
- for(const p of map.pools)fill(p,'#4caaba')
+ for(const p of piscinas(map).aros)fill(p,'#4caaba')
  for(const records of [marjal.homes,marjal.pools])for(const [x,z,a,w,d] of records){
    c.save();c.translate(x,z);c.rotate(a)
    c.fillStyle=records===marjal.pools?'#49a7b3':roof[count%5]

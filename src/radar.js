@@ -1,3 +1,4 @@
+import {piscinas} from './laderas/piscinas.js'
 import {circuit,kartPoint} from './kartTrack.js'
 import {entrance,fromDoor} from './ferrocarril.js'
 import {airport,planeStand,standAngle,stripStart,stripEnd,gateWalk,runwayPoint} from './airfield.js'
@@ -33,7 +34,7 @@ export function radar(map,s,mobile=false){
  const kart=(map.street||map.inland)?.town?.kart
  if(kart?.yard)fill(g,kart.yard,'#769957')
  for(const {p} of map.buildings)fill(g,p,'#23343e')
- for(const p of map.pools)fill(g,p,'#488fa3')
+ for(const p of piscinas(map).aros)fill(g,p,'#488fa3')
  for(const {walk,p,w,kind} of map.roads)if(!kart||kind!=='raceway')stroke(g,p,walk?'#928e7d':'#e6e3d3',walk?2:Math.max(5,w))
  if(kart)stroke(g,circuit.pts.map(({x,z})=>kartPoint(x,z).slice(0,2)),'#374650',circuit.width)
  if(map.street){
