@@ -81,7 +81,7 @@ Son para **todo lo que se tiene cerca a la vez**, no por calle.
 
 ## Recorte de lo que no se ve
 
-Con la calle terminada, `node scripts/acabado/oculto.mjs <calle>` apunta qué piezas no asoman desde cada casilla de 8 m y lo guarda en `vista.js`. Se enlaza en `calle.js` con `vista`. La llevan todas menos el sur de Castelló.
+Con la calle terminada, `node scripts/acabado/oculto.mjs <calle>` apunta qué piezas no asoman desde cada casilla de 8 m y lo guarda en `vista.js`. Se enlaza en `calle.js` con `vista`. La llevan todas.
 
 - Una pieza nueva o cambiada se dibuja siempre. Si se quita o se abre una casa, hay que repetir la lista de las calles desde las que se veía: lo que tapaba seguiría sin verse.
 - Vale desde la bici, a pie y en coche. Con la cámara a más de 5,5 m del suelo se dibuja todo.

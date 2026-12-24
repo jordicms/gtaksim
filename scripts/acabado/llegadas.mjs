@@ -5,7 +5,7 @@ import {writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {abrir,salida} from './navegador.mjs'
 const movil=process.argv[2]==='movil',solo=process.argv[3]?.split(',')
-const {p,avisos,cerrar}=await abrir({movil,libre:true})
+const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1376,alto:860})
 for(const [sitio,x,z] of [['heliopolis',-196,2600],['casco',-966,-420],['voramar',-560,-1500],['montornes',-2500,1500],['castello',-1010,300]]){
  if(solo&&!solo.includes(sitio))continue
  const r=await p.evaluate(async([x,z])=>{
