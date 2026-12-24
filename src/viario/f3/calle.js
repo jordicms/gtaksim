@@ -7,11 +7,12 @@ const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.
  ...[v.turina,v.sarasate,v.falla,v.granados,v.maza,v.murillo,v.cati,v.montanejos,v.tamarits,v.peman,v.blasco,v.azorinE,v.miro,v.miroE,v.benaventeE].map(id=>[id,1]),
  ...[v.torroba,v.servicio,v.soler,v.zuloaga,v.calig,v.orpesa,v.costur,v.tamaritsS,v.pemanO,v.neruda,v.azorin,v.benavente,v.balaguerO,v.balaguerT,v.villamalur].map(id=>[id,.5]),
  [v.tenerife,-.1,.1],[v.sorita,-.3,.3],[v.zucaina,-.1,.1],[v.alcudia,0],[v.torralba,-.5,.5],[v.arrossarsN,0],[v.arrossarsE,.2],
- [v.blaumarN,.1],[v.calderonE,0],[v.tamaritsN,-.2],[v.camaron,.5],[v.riberaN,-.2]]
+ [v.blaumarN,.1],[v.calderonE,0],[v.tamaritsN,-.2],[v.camaron,.5],[v.riberaN,-.2],
+ [v.ratllaN,.8],[v.ratllaS,-.4],[v.flemingR,.6],[v.ratllaGira,.8]]
 export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,v.fortea,v.espla,v.jardiA,v.jardiB,v.jardiC,v.porcar,v.porcarMar,v.sorolla,v.castellfort,v.castellnovo,v.ribera,v.riberaMar,v.vega,v.vegaMar,v.calderon,v.calderonMar,v.blaumar,
  v.turina,v.sarasate,v.falla,v.granados,v.maza,v.torroba,v.tenerife,v.servicio,v.murillo,v.soler,v.zuloaga,v.cati,v.calig,v.orpesa,v.montanejos,v.costur,v.sorita,
  v.tamarits,v.tamaritsS,v.peman,v.pemanO,v.blasco,v.neruda,v.azorin,v.azorinE,v.miro,v.miroE,v.benavente,v.benaventeE,v.balaguerO,v.balaguerT,v.villamalur,v.zucaina,v.alcudia,v.torralba,v.arrossarsN]
-export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD,v.moroB,v.moroC,v.moroD,v.serradalS,v.palmeral]
+export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD,v.moroB,v.moroC,v.moroD,v.serradalS,v.palmeral,v.camiRE,v.camiR]
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){

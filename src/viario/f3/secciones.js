@@ -22,7 +22,10 @@ export const apostol=24037703,flemingN=24872963,flemingC=468909341,flemingB1=468
  blaumarN=586081212,calderonE=1185849410,tamaritsN=24748734,tamarits=1553629394,tamaritsS=24757468,camaron=24757565,riberaN=24884458,moroD=586081213,
  peman=24758051,pemanO=1553629392,blasco=24758052,neruda=24758053,azorin=24758221,azorinE=1553629391,miro=24758222,miroE=1553629390,
  benavente=24758223,benaventeE=1553629389,balaguerO=1553629393,balaguerT=55378197,villamalur=223151943,zucaina=223151944,alcudia=223151940,torralba=586081210,
- arrossarsN=24748937,arrossarsE=24748936
+ arrossarsN=24748937,arrossarsE=24748936,
+ // La Ratlla: dos calzadas, el nudo con Fleming y el camino hacia el Serradal.
+ ratllaN=24037900,ratllaS=24037902,flemingR=24037901,ratllaGira=443245394,ratllaCruza=359384364,ratllaSale=468909334,ratllaEntra=468909335,ratllaLlega=468909336,
+ camiRE=529022352,camiR=586081124
 
 export const limites=[[-760,900,3240,4580]]
 export const enteras=new Set()
@@ -72,6 +75,10 @@ export const calles=new Map([
  [benavente,[3.6,0,0,'b1-hormigon',[1.8,2.5]]],[benaventeE,[5.2,0,.6,'b1',[2.6,2.6]]],[balaguerO,[4,0,0,'b1',[2,3]]],[balaguerT,[3.6,0,0,'b1',[2.2,2.4]]],
  [villamalur,[3.4,0,0,'b1',[1.7,1.7]]],[zucaina,[3,0,0,'b1',[1.7,1.5]]],[alcudia,[2,0,0,'b1',[1,1]]],[torralba,[2,0,0,'b1-hormigon',[2,1]]],
  [arrossarsN,[4,0,0,'b1',[3,2]]],[arrossarsE,[2.4,0,0,'b1',[1.2,2]]],
+ // Las dos calzadas de la Ratlla van juntas, con coches a los dos lados de cada una.
+ [ratllaN,[8,0,6.2,'b1',[4,5.2]]],[ratllaS,[8,0,3,'b1',[5,4]]],
+ [flemingR,[3.4,0,2.4,'b1',[1.7,6.6]]],[ratllaGira,[4,0,3.4,'b1',[2,5]]],[ratllaCruza,[4,0,0,'b1',[2,2.4]]],[ratllaSale,[5,0,2.4,'b1',[2.5,4]]],[ratllaEntra,[4.4,0,0,'b1',[2.2,2.6]]],[ratllaLlega,[4.4,0,2.4,'b1',[2.2,2.8]]],
+ [camiRE,[6,2.4,2,'b1-eje',[3,3.4]]],[camiR,[6,2.4,2,'b1-eje',[3,3.4]]],
  // La avenida de Mohíno sigue igual que en Heliòpolis centro.
  [mohinoC,avenida],[mohinoD,avenida]
 ])
@@ -79,7 +86,8 @@ export const ramales=[subeFleming,bajaFleming,entraMohino,cruzaFleming,rodea,moh
 // Bahías que apartan el bordillo de la línea: los coches en ángulo.
 const bahias=[[apostol,1,3261,3292,5.2],[mohinoB,-1,190,243,7.3],[serradalS,1,3515,4571,5.2],
  // Donde la calle da al campo no hay linde que medir.
- [zuloaga,-1,79,174,2.7],[camaron,1,-138,-4,3.2],[azorin,-1,-409,-272,2.4],[cati,-1,51,185,2.4],[granados,1,197,406,2.6],[balaguerO,1,-420,-282,3]]
+ [zuloaga,-1,79,174,2.7],[camaron,1,-138,-4,3.2],[azorin,-1,-409,-272,2.4],[cati,-1,51,185,2.4],[granados,1,197,406,2.6],[balaguerO,1,-420,-282,3],
+ [ratllaN,1,758,886,5.2],[ratllaS,-1,754,890,5],[flemingR,1,4340,4369,6.4],[ratllaGira,1,739,758,4.6]]
 // En el límite, la misma sección que Heliòpolis centro: Z, X, bordillo y trasdós
 // de la izquierda y de la derecha.
 fijos.push([mohinoC,3240,-38.9,5.41,7.46,5.45,7.47],[apostol,3240,247.7,3,3.9,2.75,3.2],[moro,3240,-215.8,4.43,7.62,3.4,7.31],
@@ -89,19 +97,27 @@ export const {perfiles,ensanches,aceras,bordillo,paso,fondo}=m
 export const guiadas=new Set(perfiles.keys())
 export const acceso=new Set()
 export const sustituidas=new Set()
-export const glorietas=[]
+// La isleta central y la plaza del Pirulí ya están en ratlla.js: aquí, solo el firme.
+export const glorietas=[{c:[897,4309.5],isla:0,gorjal:0,fuera:13.2}]
 // Isleta de Rafael Balaguer, con su árbol, y las dos de la avenida de Mohíno.
 export const isletas=[
  {p:[[509.4,3783.4],[513.5,3783],[519.4,3786],[524,3791],[524.8,3795.4],[522.6,3797.4],[517.2,3797.6]],relleno:'#c9c3b6'},
  {p:[[522.6,3807.9],[525.6,3807.7],[525,3811]],relleno:'#c9c3b6'},
+ // La del nudo de Fleming va pintada en verde, con su borde blanco.
+ {p:[[742.6,4348],[753.6,4355.2],[748,4358.6],[744.9,4363]],alto:0,relleno:'#8fa894'},
+ {p:[[749.6,4364.4],[753.6,4359.4],[759,4357.4],[765.6,4357],[766.4,4360]],alto:0,relleno:'#8fa894'},
  {p:[[181.2,3297.8],[184.6,3295.8],[186.2,3298.4],[184.2,3300]],relleno:'#c9c3b6'}
 ]
 export const cunas=[
  [[497,3778],[514,3777],[529,3790],[534,3803],[527,3825],[514,3804]],
+ // El firme que falta entre las dos calzadas de la Ratlla, en el nudo de Fleming y en la rotonda.
+ ...Array.from({length:12},(_,i)=>{const p=x=>4319.4+(869.3-x)*.3815,[a,b]=[766+i*9,775+i*9];return [[a,p(a)-1],[b,p(b)-1],[b,p(b)+1],[a,p(a)+1]]}),
+ [[870,4317],[886.5,4309.5],[889.5,4317],[874,4321]],[[741,4344],[758,4357],[768,4357],[768,4362],[755,4367.5],[743,4367]],[[743,4366],[757,4366.5],[750,4373.5],[738,4376.5]],
+ [[897,4321],[906,4319.5],[905,4336],[903,4338]],
  [[154,3297],[168,3297.5],[183,3291],[195,3311],[213,3343],[180,3309]]
 ]
 export const pasos=[[flemingC,3658.5],[flemingC,3500.5],[flemingS,3898],[tasio,566.5],[tasio,449.8],[balaguer,537],[bassot,497.2],[bassot,326],
- [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826],[mohinoC,5.7],[mohinoD,133],[moro,3341.3],[machado,-368.5],[nino,3317.5],[serradalS,4120]]
+ [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826],[mohinoC,5.7],[mohinoD,133],[ratllaN,869.5],[ratllaN,764.9],[ratllaS,768.4],[ratllaS,872],[flemingS,4327.2],[moro,3341.3],[machado,-368.5],[nino,3317.5],[serradalS,4120]]
 const F=(id,k,...l)=>l.map(([a,b])=>fila(id,k,a,b))
 export const aparcamiento=[
  ...F(flemingC,-1,[3711,3705.5],[3684,3678.5],[3631.5,3626],[3573.5,3568],[3542,3536.5],[3517,3511.5],[3496,3490.5],[3467.5,3445.5],[3438,3432.5],[3400,3394.5],[3383,3377.5],[3362,3356.5],[3353,3347.5]),
@@ -149,6 +165,8 @@ export const aparcamiento=[
  // Este coche deja la calzada y se mete en el margen.
  fila(orpesa,1,126,129,{borde:2.9}),
  ...F(azorinE,-1,[-233.5,-228.5],[-222,-218.5]),...F(benaventeE,-1,[-246,-242.5],[-237,-233.5],[-213.5,-210],[-209,-205]),
+ // La Ratlla: filas enteras junto a cada bordillo y otra a cada lado de la raya central.
+ fila(ratllaN,1,860,779,{borde:5.2}),fila(ratllaS,1,782,862,{borde:4}),fila(ratllaN,-1,862,826,{borde:4}),fila(ratllaS,-1,782,820,{borde:5}),
  ...F(fortea,1,[471.5,482],[494.5,511],[529.5,535],[546.5,571])
 ]
 // Dentro de un cruce, o donde la tapia del chaflán llega al bordillo, no hay acera: [vía, lado (0, los dos), desde, hasta].
