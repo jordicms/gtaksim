@@ -29,25 +29,36 @@ for(const f of casas){
 console.log(`${casas.length} fachadas (${casas.filter(f=>f.spec.estimado).length} estimadas) · triángulos en total: lejana ${tri[0]}, ligera ${tri[1]}, completa ${tri[2]} · ms: ligera ${ms[0].toFixed(0)}, completa ${ms[1].toFixed(0)}`)
 const lejosDe=(f,x,z)=>{const a=(x-f.o[0])*f.u[0]+(z-f.o[2])*f.u[2],b=(x-f.o[0])*f.u[2]-(z-f.o[2])*f.u[0];return Math.hypot(Math.max(0,Math.abs(a)-f.mitad),b)}
 const espalda=(f,x,z)=>(x-f.o[0])*f.v[0]+(z-f.o[2])*f.v[2]<-1.5
+// Las casas por casillas de 60 m, para no mirar la ciudad entera desde cada punto.
+const caja=new Map(),kk=(x,z)=>Math.floor(x/60)+','+Math.floor(z/60)
+for(const f of casas){const k=kk(f.o[0],f.o[2]);caja.has(k)?caja.get(k).push(f):caja.set(k,[f])}
+const deCaja=(x,z,r)=>{const l=[];for(let i=Math.floor((x-r)/60);i<=Math.floor((x+r)/60);i++)for(let j=Math.floor((z-r)/60);j<=Math.floor((z+r)/60);j++)l.push(...caja.get(i+','+j)??[]);return l}
 for(const donde of ['ordenador','movil']){
- const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]]
- let piezas=0
- for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=6)for(let z=c.marco.z0;z<=c.marco.z1;z+=6){
+ const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]],r=RESERVA[donde],sitio={},faltan={}
+ let piezas=0,puntos=0
+ const visto=new Set()
+ for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=12)for(let z=c.marco.z0;z<=c.marco.z1;z+=12){
    // Solo desde donde se puede estar: con casas de la lista a menos de 9 m.
-   if(!casas.some(f=>lejosDe(f,x,z)<9))continue
-   const aqui=presentes(casas.filter(f=>lejosDe(f,x,z)<AQUI))
+   const cual=Math.round(x/12)+','+Math.round(z/12);if(visto.has(cual))continue
+   const junto=deCaja(x,z,70)
+   if(!junto.some(f=>lejosDe(f,x,z)<9))continue
+   visto.add(cual);puntos++
+   const aqui=presentes(junto.filter(f=>lejosDe(f,x,z)<AQUI))
    const q={},w=[0,0];let n=0
-   for(const f of casas){
+   for(const f of deCaja(x,z,lejos+H[1]+60)){
      const m=lejosDe(f,x,z),d=relegada(f.calles,aqui,espalda(f,x,z))?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
-     van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0];p[0]+=l[0];p[1]+=l[1]}n=Math.max(n,0)+1;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
+     van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0];p[0]+=l[0];p[1]+=l[1]}n++;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
    }
    piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))
-   for(const m in q){const p=pico[m]??=[0,0];p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1])}
+   let falta=false
+   for(const m in q){const p=pico[m]??=[0,0];if(q[m][0]>p[0])sitio[m]=c.id+' '+Math.round(x)+','+Math.round(z);p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1]);if(q[m][0]>(r[m]?.[0]??0))falta=true}
+   if(falta)faltan[c.id]=(faltan[c.id]??0)+1
  }
- const r=RESERVA[donde],k=v=>(v/1000).toFixed(1)
+ const k=v=>(v/1000).toFixed(1)
  let bytes=0
  console.log(`\n${donde}: ${piezas} casas y versiones a la vez (reserva ${r.piezas})`)
- for(const [m,[v,i]] of Object.entries(pico)){const s=r[m]??[0,0];bytes+=s[0]*20+s[1]*4;console.log(`  ${m.padEnd(9)} vértices ${k(v)}k de ${k(s[0])}k · índices ${k(i)}k de ${k(s[1])}k${v>s[0]||i>s[1]?'  ← no cabe todo':''}`)}
- const tiras=hojas.map(l=>Math.ceil(Math.max(...l)/1024));bytes+=1024*4*(r.huellas[0]*72+r.huellas[1]*36)
- console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')}\n  en total  ${k(Object.values(pico).reduce((t,p)=>t+p[0],0))}k vértices de ${k(Object.values(r).reduce((t,p)=>t+(p.length&&p!==r.huellas?p[0]:0),0))}k\n  memoria reservada: ${(bytes/1e6).toFixed(1)} MB`)
+ for(const [m,[v,i]] of Object.entries(pico)){const s=r[m]??[0,0];bytes+=s[0]*20+s[1]*4;console.log(`  ${m.padEnd(9)} vértices ${k(v)}k de ${k(s[0])}k · índices ${k(i)}k de ${k(s[1])}k · en ${sitio[m]}${v>s[0]||i>s[1]?'  ← no cabe todo':''}`)}
+ const tiras=hojas.map(l=>Math.ceil(l.reduce((a,b)=>Math.max(a,b),0)/1024));bytes+=1024*4*(r.huellas[0]*72+r.huellas[1]*36)
+ console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')}\n  memoria reservada: ${(bytes/1e6).toFixed(1)} MB`)
+ console.log(`  no cabe todo en ${Object.values(faltan).reduce((a,b)=>a+b,0)} de ${puntos} puntos: ${Object.entries(faltan).sort((a,b)=>b[1]-a[1]).map(q=>q.join(' ')).join(' · ')}`)
 }

@@ -5,10 +5,9 @@
 // Con el ordenador ocupado los tiempos suben: compara siempre antes y después.
 import {readFile} from 'node:fs/promises'
 import {abrir} from './navegador.mjs'
+import {sitios} from './sitios.mjs'
 const [,,freno='4',cuales='todos',segundos='6']=process.argv,funciones=process.argv.includes('funciones')
-// x, z, rumbo y metros por segundo.
-const sitios={tomas:[-966,-420,.043+Math.PI,6],castello:[-994,30,.05+Math.PI,6],ferrandis:[-166,1350,-.1+Math.PI,9],playa:[-196,1870,Math.PI-.1,6],villas:[-300,500,.4,6]}
-const lista=(cuales==='todos'?Object.keys(sitios):cuales.split(',')).filter(k=>sitios[k])
+const lista=(cuales==='todos'?['tomas','castello','ferrandis','playa','villas']:cuales.split(',')).filter(k=>sitios[k])
 const {p,ctx,avisos,cerrar}=await abrir({movil:true,legible:funciones,mas:'&diagnostico=1'+(process.env.BRISA_MAS||''),extra:"window.medidor=()=>diagnostic.crono\n"})
 const cdp=await ctx.newCDPSession(p)
 if(funciones){await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:500})}
