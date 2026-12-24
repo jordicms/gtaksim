@@ -2,6 +2,7 @@ import * as T from 'three'
 import {Surface,grain} from './art.js'
 import {tideSections} from './strand.js'
 import {materialDelMar} from './costa/mar.js'
+import {materialDeArena,pasadas} from './costa/arena.js'
 export {wavePixels} from './costa/olas.js'
 
 // Add the original bends to the regular stations. This keeps the wet edge
@@ -66,24 +67,9 @@ export function coastline(scene,edge,shore,sky,extendBeach,sencillo=false){
  const {sea,beach}=shoreGeometry(edge,shore)
  extendBeach?.(beach)
  const sand=beach.flush(scene,grain('#efd6a4',43))
- sand.material.onBeforeCompile=shader=>{
-   shader.uniforms.seaTime=sky.time;shader.uniforms.sandNoise=sky.vapour
-   shader.vertexShader='varying vec3 beachM;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-     #include <begin_vertex>
-     beachM=vec3(position.x,position.z,position.y<-.122?23.:23.-uv.x);
-   `)
-   shader.fragmentShader='varying vec3 beachM; uniform sampler2D sandNoise; uniform float seaTime;\n'+shader.fragmentShader
-     .replace('#include <map_fragment>',`
-       vec2 p=beachM.xy;
-       vec3 sampledDiffuseColor=texture2D(map,p*.62).rgb;
-       sampledDiffuseColor*=.83+.34*texture2D(sandNoise,p*.46).b;
-       vec3 dunes=texture2D(sandNoise,p*.068).rgb;
-       float ripple=sin(p.x*19.+p.y*6.+dunes.r*12.)*(1.-smoothstep(.06,.3,fwidth(p.x)));
-       float wash=1.-smoothstep(2.2,5.6,beachM.z+.24*sin(.14*p.y+seaTime*.21)+1.2*dunes.g);
-       diffuseColor.rgb*=sampledDiffuseColor*(.78+.30*dunes.g+.18*dunes.b+.042*ripple);
-       diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.51,.55,.63),wash);
-     `)
- }
+ sand.name='Arena'
+ pasadas(sand.geometry,shore)
+ materialDeArena(sand.material,sky,sencillo)
  const ocean=new T.Mesh(sea.geometry(),materialDelMar(sky,shore,sencillo))
  ocean.renderOrder=-1
  ocean.name='Mediterrani'

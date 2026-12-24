@@ -18,6 +18,7 @@ import {mountainPass} from './pass.js'
 import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
 import {coastline,sailboat} from './water.js'
+import {bloques} from './costa/roca.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
 import {catalog} from './shops.js'
@@ -177,7 +178,7 @@ export function buildWorld(scene,map,height,props,options={}){
     boat(edge(z)+118+67*Math.sin(i*3.47),z,1.32*i,.93+.14*Math.cos(i))
   }
   fleet.flush()
-  riprap(scene,edge,weatheredStone(soil,0))
+  riprap(scene,edge,bloques(soil))
   // Road widths, shoulder, centre lines and crossings.
   const elevated=new Sectors(),gravel=new Sectors(),asphalt=new Sectors(),paving=new Sectors(),paint=new Sectors()
   function strip(s,a,b,w,offset,y,color,extend=0){
