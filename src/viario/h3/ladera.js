@@ -1,5 +1,5 @@
 import {rampas as refugi} from './rampas.js'
-import {rampas as bartola} from '../h4/rampas.js'
+import {rampas as bartola,explanadas} from '../h4/rampas.js'
 
 // Las calles de El Refugi y de La Bartola van a media ladera. El relieve sale de
 // una malla de 50 m que no conoce el corte de cada calle: sin él, la calzada
@@ -50,16 +50,38 @@ function rasante(p,fijos,tope){
  alisa(9);limita();alisa(4);limita();alisa(2);limita()
 }
 
+// Llanos de los edificios grandes, antes de asentar las calles. Ceden ante la carretera.
+function explana(base,llanos,carretera){
+ if(!llanos.length)return base
+ return Object.assign((x,z)=>{
+   let h=base(x,z)
+   if(x> -4130)return h
+   for(const {c,u,lu,lv,talud,y,g}of llanos){
+     const n=Math.hypot(...u),dx=x-c[0],dz=z-c[1],a=(dx*u[0]+dz*u[1])/n,b=(dz*u[0]-dx*u[1])/n
+     const fuera=Math.hypot(Math.max(0,a-lu[1],-a-lu[0]),Math.max(0,b-lv[1],-b-lv[0]))
+     if(fuera>=talud)continue
+     let w=1-suave(fuera/talud)
+     for(const p of carretera)w*=suave((p.distance(x,z)-p.half-2)/9)
+     h+=(y+a*g[0]+b*g[1]-h)*w
+   }
+   return h
+ },base)
+}
+
 export function ladera(roads,base){
  const vias=new Map(roads.map(r=>[r.id,r])),filas=[...refugi,...bartola].filter(r=>r.ids.every(id=>vias.has(id)))
  if(!filas.length)return base
  const carretera=(base.corridor?.profiles??[]).filter(p=>['desert','refugi','bartolo'].includes(p.kind))
  const indice=new Map(),perfiles=[]
+ base=explana(base,explanadas.filter(e=>vias.has(e.via)),carretera)
  const cerca=(x,z,hasta)=>{
    const vistos=[]
    for(const q of indice.get(clave(x,z))??[]){
      const u=x-q.a.x,v=z-q.a.z,t=Math.max(0,Math.min(1,(u*q.dx+v*q.dz)*q.inv)),d=Math.hypot(u-q.dx*t,v-q.dz*t)
      if(d>=(hasta??q.r.radio))continue
+     // Pasado el cabo de una rampa fija, el terreno sigue como estaba.
+     const c=q.r.cabo
+     if(c&&Math.hypot(x-c.x,z-c.z)<20&&(x-c.x)*c.dx+(z-c.z)*c.dz>0)continue
      const o=vistos.find(o=>o.r===q.r)
      if(!o)vistos.push({r:q.r,d,y:q.a.y+(q.b.y-q.a.y)*t})
      else if(d<o.d){o.d=d;o.y=q.a.y+(q.b.y-q.a.y)*t}
@@ -91,6 +113,7 @@ export function ladera(roads,base){
    })
    if(fija)fijos.add(p.length-1)
    rasante(p,fijos,tope)
+   if(fija){const [a,b]=p.slice(-2);r.cabo={x:b.x,z:b.z,dx:b.x-a.x,dz:b.z-a.z}}
    for(let i=1;i<p.length;i++){
      const [a,b]=[p[i-1],p[i]],dx=b.x-a.x,dz=b.z-a.z,q={r,a,b,dx,dz,inv:1/(dx*dx+dz*dz||1)}
      for(let u=Math.floor((Math.min(a.x,b.x)-alcance)/celda);u<=Math.floor((Math.max(a.x,b.x)+alcance)/celda);u++)
