@@ -141,7 +141,7 @@ export function buildWorld(scene,map,height,props,options={}){
     villasBeach(sand,map,height)
     corteBeach(sand,map,height)
     schoolBeach(sand,map,height)
-  })
+  },options.small)
   const {villas,corte,school,summer}=map.street||map.inland||{}
   const beachLink=(x,z)=>summer?.reserved(x,z)||z< -70&&villas?.nearPath(x,z,1.66)||z>170&&z<410&&corte?.nearPath([x,z],1.66)||z>=405&&z<=903&&school?.near([x,z],2.08)
   for(let z=-1800;z<4250;z+=22){

@@ -52,8 +52,29 @@ export function shelfGrid(shore){
  }
  return {data:a,width:W,height:H}
 }
+// La rejilla cuenta por pasos y deja curvas de nivel en el agua. Se alisa y se
+// guarda en raíz: mismo peso y mucho más fino junto a la orilla.
+function alisada({data,width:w,height:h}){
+ const out=new Uint8Array(data.length),fila=new Float32Array(w*2)
+ const suma=new Float32Array(w*2),R=2,n=2*R+1
+ for(let z=-R;z<R;z++)for(let i=0;i<w*2;i++)suma[i]+=data[Math.min(h-1,Math.max(0,z))*w*2+i]
+ for(let z=0;z<h;z++){
+   const entra=Math.min(h-1,z+R)*w*2,sale=Math.max(0,z-R)*w*2
+   for(let i=0;i<w*2;i++){suma[i]+=data[entra+i];fila[i]=suma[i];suma[i]-=data[sale+i]}
+   for(let c=0;c<2;c++){
+     let s=0
+     for(let x=-R;x<R;x++)s+=fila[Math.min(w-1,Math.max(0,x))*2+c]
+     for(let x=0;x<w;x++){
+       s+=fila[Math.min(w-1,x+R)*2+c]
+       out[(z*w+x)*2+c]=Math.round(Math.sqrt(s/(n*n*255))*255)
+       s-=fila[Math.max(0,x-R)*2+c]
+     }
+   }
+ }
+ return {data:out,width:w,height:h}
+}
 export function shelfTexture(shore){
- const {data,width,height}=shelfGrid(shore)
+ const {data,width,height}=alisada(shelfGrid(shore))
  const tex=new T.DataTexture(data,width,height,T.RGFormat)
  tex.magFilter=tex.minFilter=T.LinearFilter
  tex.needsUpdate=true

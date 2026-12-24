@@ -1,9 +1,8 @@
 import * as T from 'three'
 import {Surface,grain} from './art.js'
 import {tideSections} from './strand.js'
-import {airGLSL} from './sky.js'
-import {shelfTexture,shelf} from './groynes.js'
-import {random} from './geo.js'
+import {materialDelMar} from './costa/mar.js'
+export {wavePixels} from './costa/olas.js'
 
 // Add the original bends to the regular stations. This keeps the wet edge
 // aligned with the coast used by walking, even at the tip of a breakwater.
@@ -63,41 +62,7 @@ export function shoreGeometry(edge,shore=[]){
  return {sea,beach}
 }
 
-// Periodic sums of directional waves, encoded once. Red and green hold the
-// two surface derivatives, blue is the signed crest height. The two moving
-// layers use different directions and scales to avoid repeating wave trains.
-export function wavePixels(){
- const n=256
- const rng=random(6756),buf=new Float32Array(3*n*n)
- const out=new Uint8Array(4*n*n)
- let power=0
- for(let k=0;k<31;k++){
-   const angle=(rng()-.5)*2.12,phase=2*Math.PI*rng(),size=3+Math.pow(rng(),1.72)*49
-   const u=Math.round(Math.cos(angle)*size),v=Math.round(Math.sin(angle)*size)
-   const f=.53+Math.pow(rng(),2),a=f*Math.cos(angle),b=f*Math.sin(angle)
-   const wave=Float32Array.from({length:n},(_,i)=>Math.sin(2*Math.PI*i/n+phase))
-   power+=f*f
-   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-     const j=(x*u+y*v+n*n*2)%n,i=3*(y*n+x),s=wave[j]
-     buf[i]+=a*s;buf[i+1]+=b*s;buf[i+2]+=f*wave[(j+n/4)%n]
-   }
- }
- const gain=91/Math.sqrt(power)
- for(let i=0;i<n*n;i++){
-   for(let j=0;j<3;j++)out[i*4+j]=T.MathUtils.clamp(128+buf[i*3+j]*gain,0,255)
-   out[i*4+3]=255
- }
- return out
-}
-function waveTexture(){
- const tex=new T.DataTexture(wavePixels(),256,256)
- tex.wrapS=tex.wrapT=T.RepeatWrapping
- tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter
- tex.anisotropy=4;tex.needsUpdate=true
- return tex
-}
-
-export function coastline(scene,edge,shore,sky,extendBeach){
+export function coastline(scene,edge,shore,sky,extendBeach,sencillo=false){
  const {sea,beach}=shoreGeometry(edge,shore)
  extendBeach?.(beach)
  const sand=beach.flush(scene,grain('#efd6a4',43))
@@ -119,77 +84,8 @@ export function coastline(scene,edge,shore,sky,extendBeach){
        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.51,.55,.63),wash);
      `)
  }
- const ocean=new T.Mesh(sea.geometry(),new T.ShaderMaterial({
-   uniforms:{...sky,waves:{value:waveTexture()},bottomMap:{value:shelfTexture(shore)},extent:{value:new T.Vector4(...shelf)}},side:T.DoubleSide,
-   vertexShader:`varying vec3 p;varying float u;
-     void main(){
-       p=position;u=uv.x-3.;
-       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-     }`,
-   fragmentShader:airGLSL+`
-    varying vec3 p; varying float u;
-    uniform sampler2D waves,bottomMap;
-    uniform vec4 extent;
-    void main(){
-      vec3 toEye=cameraPosition-p;
-      float distanceM=length(toEye);
-      vec3 eye=toEye/distanceM;
-      float detail=1.-smoothstep(90.,650.,distanceM);
-      float nearM=1.-smoothstep(27.,170.,distanceM);
-      float t=time;
-      vec2 xy=p.xz;
-      vec3 swell=texture2D(vapour,xy*.018+vec2(.0043,.0018)*t).rgb;
-      vec2 flow=texture2D(vapour,xy*vec2(.083,.039)+vec2(.021,-.007)*t).rg;
-      vec2 chop=texture2D(vapour,xy*vec2(.28,.11)-vec2(.025,.01)*t+swell.r*.031).rg;
-      vec2 parallax=eye.xz*(swell.r-.5)*.51/max(.19,eye.y);
-      vec2 w=xy+parallax;
-      vec3 wave=texture2D(waves,w*.055+vec2(.043,.008)*t).rgb-.5;
-      vec3 ripple=texture2D(waves,mat2(.174,.089,-.089,.174)*w+vec2(.068,-.024)*t).rgb-.5;
-      vec2 uvShelf=(xy-extent.xy)/extent.zw;
-      vec2 limit=min(uvShelf,1.-uvShelf)*extent.zw;
-      float inside=smoothstep(0.,14.,min(limit.x,limit.y));
-      vec2 nearShore=texture2D(bottomMap,uvShelf).rg*170.;
-      float rock=mix(180.,nearShore.y,inside);
-      float beach=mix(u,min(u,nearShore.x),inside*smoothstep(2.,11.,u));
-      float phase=beach*.98+.46*sin(xy.y*.39)+swell.r*3.2+t*1.04+wave.z*.66;
-      float crest=sin(phase);
-      float runUp=1.02+.54*sin(t*.83+xy.y*.21)+.53*swell.r+.48*(flow.x-.5)
-        +.108*sin(xy.y*1.3+t*.52)+wave.z*.19+ripple.z*.066;
-      float tide=beach+runUp;
-      if(tide<0.)discard;
-      // The shortest waves disappear first as the projected footprint grows.
-      vec2 slope=(swell.rg-.5)*.22+(flow-.5)*.31*detail+(chop-.5)*.25*nearM;
-      slope+=vec2(.30,.18)*wave.xy*detail+vec2(.17,.115)*ripple.xy*nearM;
-      slope.x+=.085*cos(phase)*exp(-.108*max(0.,u));
-      vec3 normal=normalize(vec3(slope.x,1.,slope.y));
-      vec3 reflected=reflect(-eye,normal);
-      float fresnel=.026+.69*pow(1.-clamp(dot(normal,eye),0.,1.),4.6);
-      float depth=smoothstep(-6.,128.,min(beach,rock*1.64+28.)+18.*(swell.r-.5));
-      vec3 bottom=mix(vec3(.028,.35,.358),vec3(.008,.105,.204),depth);
-      bottom*=.64+.36*smoothstep(2.,6.,rock+chop.r*.77);
-      bottom*=.79+.27*swell.g+.15*flow.y+.22*wave.z+.08*ripple.z;
-      bottom*=mix(vec3(.061,.084,.144),vec3(.77,.94,1.),day)*mix(vec3(1.),sunTint,gold*.62);
-      vec3 col=mix(bottom,air(vec3(reflected.x,abs(reflected.y),reflected.z)),fresnel);
-      vec3 key=day>.38?sunDir:moonDir;
-      float spec=clamp(dot(normal,normalize(eye+key)),0.,1.);
-      float trail=pow(spec,427.-148.*detail);
-      vec3 shine=mix(vec3(.22,.31,.52),sunTint*2.85,day);
-      col+=shine*trail*(.17+.77*detail)*smoothstep(.015,.083,key.y);
-      // Broken bands of foam arrive at the same moving waterline as the wet sand.
-      float lace=smoothstep(.79,1.22,crest+.98*(chop.g-.5)+.57*(flow.r-.5)+.41*ripple.z+.38*wave.z);
-      float foam=max((1.-smoothstep(.03,.38+.39*chop.r,tide)),lace*exp(-.123*tide));
-      float surge=.48+.43*sin(rock*1.74-time*1.69+swell.r*5.+flow.y*1.7);
-      float wash=1.-smoothstep(2.17,4.91+2.35*surge,rock+chop.g-.65);
-      foam=max(foam,wash*(.32+.67*surge));
-      vec3 bubbles=mix(vec3(.043,.068,.11),vec3(.84,.927,.94),day);
-      col=mix(col,bubbles,foam*clamp(.53+.81*chop.g+.67*ripple.z,0.,1.));
-      vec3 line=air(normalize(vec3(-eye.x,.001,-eye.z)));
-      col=mix(col,line,smoothstep(510.,10700.,distanceM));
-      gl_FragColor=vec4(col,1.);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`
- }))
+ const ocean=new T.Mesh(sea.geometry(),materialDelMar(sky,shore,sencillo))
+ ocean.renderOrder=-1
  ocean.name='Mediterrani'
  ocean.layers.enable(1)
  scene.add(ocean)
