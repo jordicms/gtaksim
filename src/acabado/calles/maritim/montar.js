@@ -4,6 +4,7 @@ import {lawn} from '../../../villas.js'
 import {Obra,OBRA as O,materialObra,encendido} from '../ferrandis/obra.js'
 import {firme,materialFirme} from './firme.js'
 import {rotulos} from './rotulos.js'
+import {villas} from './villas.js'
 import {murete,farol,cabeza,banco,fuente,papelera,cubo,bordillo} from './piezas.js'
 
 // Lo común a todo el paseo: pavimento, murete, bordillos del césped, farolas,
@@ -55,6 +56,7 @@ export function paseo({z0,z1,cada=0,cubos=[],papeleras=[],propio}){
    }
    for(const [z,d] of cubos)if(en(z))cubo(obra(z),[...plan.at(z,d),.05])
    for(const z of papeleras)if(en(z)){const l=plan.props.filter(p=>p.kind==='lamp').sort((a,b)=>Math.abs(a.p[1]-z)-Math.abs(b.p[1]-z))[0];papelera(obra(l.p[1]),l.p,-.3,.06)}
+   yield* villas({obra,small,z0,z1})
    if(propio)yield* propio({obra,quita,plan,height,small,survey})
    const nuevas=[],piso=new T.Mesh(suelo,materialFirme(mat.uniforms,small))
    // Delante de lo viejo, para que la tarjeta no pinte dos suelos.

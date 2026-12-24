@@ -1,5 +1,7 @@
 # Avinguda de Ferrandis Salvador y su paseo
 
+Esta ficha cuenta la parte central. Los dos extremos están en [ferrandis-extremos.md](ferrandis-extremos.md), y las torres y traseras, en [ferrandis-torres.md](ferrandis-torres.md).
+
 Hecho de Z 1045 a Z 2845, unos 1.800 m seguidos, con el paseo y la playa que tienen delante. Son siete tramos, cada uno con su ficha, y solo se carga lo cercano.
 
 | Tramo | Carpeta | Acabado |
@@ -60,7 +62,6 @@ Vistas `fer-*` de `scripts/acabado/vistas-calles-3.mjs`. El «antes» es la vers
 
 ## Pendiente
 
-- **Resto de la avenida:** al norte de Z 1045 y al sur de Z 2845 el juego no la tiene medida. En esos dos cortes se nota el cambio de color del carril bici.
 - **124 y 152:** escaleras, barandillas y toldos siguen siendo los del juego. También los muros de piedra de las villas.
 - **Paradas de bus, pinos y grúa:** siguen siendo los de siempre.
 - **Escalera del patio del 140:** en el móvil parpadean los peldaños. Ya pasaba antes.
