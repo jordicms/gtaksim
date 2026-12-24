@@ -86,8 +86,10 @@ const comun=small=>`
 `
 const normalSuelo=`
  if(pc>.001){
+   // Solo gira hacia quien mira lo que está de pie, como la cara del bordillo. En
+   // una cuesta el suelo de arriba queda sobre el ojo y sigue mirando al cielo.
+   if(dot((viewMatrix*vec4(caraSuelo.x,0.,caraSuelo.z,0.)).xyz,vViewPosition)<0.)caraSuelo.xz=-caraSuelo.xz;
    vec3 llana=normalize((viewMatrix*vec4(caraSuelo,0.)).xyz);
-   if(dot(llana,vViewPosition)<0.)llana=-llana;
    normal=normalize(mix(normal,normalize(llana+(viewMatrix*vec4(relieve.x,0.,relieve.y,0.)).xyz),pc));
  }
 `

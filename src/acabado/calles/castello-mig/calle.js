@@ -1,6 +1,7 @@
 import {caras} from './caras.js'
 import {bocas} from '../castello-nord/cruces.js'
 import vista from './vista.js'
+import {barbero} from './barbero.js'
 
 // Avinguda de Castelló, de Colón al cruce de Il·lustració.
 export default {
@@ -13,5 +14,6 @@ export default {
    // Laterales de los locales de esquina.
    vueltas:['shopping-side','colchon-side','hung-side','sedano-puerta','sedano-lateral'],esquinas:['neutral','clinica-dental']},
  terrazas:{locales:{x0:-1024,x1:-982,z0:152,z1:286}},
- vida:{palomas:[[-1008,172,4],[-1003,265,4]],calzadas:{x0:-1024,x1:-982,z0:152,z1:286},vencejos:-1004}
+ vida:{palomas:[[-1008,172,4],[-1003,265,4]],calzadas:{x0:-1024,x1:-982,z0:152,z1:286},vencejos:-1004},
+ montar:barbero
 }
