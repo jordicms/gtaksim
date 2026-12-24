@@ -63,6 +63,46 @@ export class MallaViva extends T.BatchedMesh{
  }
 }
 
+// El sitio de un material, en hojas que se piden cuando hacen falta y se devuelven
+// al quedarse vacías. Casi toda la ciudad gasta menos que con una reserva fija, y
+// donde se juntan muchas casas hay para todas. Con menos de 65.536 vértices por
+// hoja, además, cada índice ocupa dos bytes en vez de cuatro.
+// `cuenta` la comparten todos los materiales: {tope, usado}, en bytes.
+const VACIA=600
+export class Hojas{
+ constructor(piezas,[vertices,indices],cuenta,nueva){
+   Object.assign(this,{piezas,vertices,indices,cuenta,nueva,hojas:[]})
+   this.peso=vertices*20+indices*(vertices>65535?4:2)
+   // La primera está siempre: así su sombreador se prepara al arrancar.
+   this.abrir()
+ }
+ abrir(){
+   const m=this.nueva(this.piezas,this.vertices,this.indices)
+   m.lote=this;m.vacia=0;this.cuenta.usado+=this.peso;this.hojas.push(m);return m
+ }
+ cabe(){return this.cuenta.usado+this.peso<=this.cuenta.tope}
+ // Devuelve [hoja, pieza], o null si no hay sitio ni se puede abrir otra.
+ poner(g,matriz){
+   for(const m of this.hojas){const id=m.poner(g,matriz);if(id>=0){m.vacia=0;return [m,id]}}
+   if(!this.cabe()||g.attributes.position.count>this.vertices||g.index.count>this.indices)return null
+   const m=this.abrir(),id=m.poner(g,matriz)
+   return id<0?null:[m,id]
+ }
+ // Se cierran las que llevan un rato vacías; con `ya`, todas las vacías.
+ repasar(cuadro,ya=false){
+   let algo=false
+   for(let i=this.hojas.length-1;i>0;i--){
+     const m=this.hojas[i]
+     if(m.fichas.size){m.vacia=0;continue}
+     m.vacia||=cuadro
+     if(!ya&&cuadro-m.vacia<VACIA)continue
+     this.hojas.splice(i,1);this.cuenta.usado-=this.peso;m.removeFromParent();m.dispose();algo=true
+   }
+   return algo
+ }
+ get bytes(){return this.hojas.reduce((t,m)=>t+m.bytes,0)}
+}
+
 // Cómo se guarda cada coordenada de dibujo en 16 bits: metros en milímetros;
 // en «vario», la clase de trama y sus vueltas; en los muros, la lámina.
 export const trama={vario:[1,100],muro:[32767,32767],metros:[1000,1000]}
