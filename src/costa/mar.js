@@ -7,7 +7,7 @@ import {waveTexture,alcanceGLSL} from './olas.js'
 // último palmo deja ver la arena, y así la orilla no es un corte.
 export function materialDelMar(sky,shore,sencillo=false){
  const mat=new T.ShaderMaterial({
-   uniforms:{...sky,waves:{value:waveTexture()},bottomMap:{value:shelfTexture(shore)},extent:{value:new T.Vector4(...shelf)}},
+   uniforms:{...sky,waves:{value:waveTexture(sencillo)},bottomMap:{value:shelfTexture(shore)},extent:{value:new T.Vector4(...shelf)}},
    defines:sencillo?{SENCILLO:''}:{},
    side:T.DoubleSide,transparent:true,
    vertexShader:`varying vec3 p;varying float u;

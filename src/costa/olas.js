@@ -47,11 +47,11 @@ export function wavePixels(){
  encaje(out)
  return out
 }
-export function waveTexture(){
+export function waveTexture(sencillo=false){
  const tex=new T.DataTexture(wavePixels(),LADO,LADO)
  tex.wrapS=tex.wrapT=T.RepeatWrapping
  tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter
- tex.anisotropy=8;tex.needsUpdate=true
+ tex.anisotropy=sencillo?2:8;tex.userData.sencillo=sencillo;tex.needsUpdate=true
  return tex
 }
 // Hasta dónde sube el agua por la arena, en metros. La usan el mar y la arena,
