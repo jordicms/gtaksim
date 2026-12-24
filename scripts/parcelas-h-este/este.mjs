@@ -37,5 +37,6 @@ export const reparto={
 export const celdas=new Map(Object.entries(reparto).flatMap(([c,l])=>l.map(cp=>[cp,c])))
 const fincas=[...celdas.keys()]
 // Casillas terminadas: en ellas no puede quedar ningún edificio sin su fachada.
-export const hechas=new Set(['-15,16','-15,17','-15,18','-14,17','-14,18','-14,19','-13,17','-13,18','-13,19'])
+export const hechas=new Set(['-15,16','-15,17','-15,18','-14,17','-14,18','-14,19','-13,17','-13,18','-13,19',
+ '-15,15','-14,15','-14,16','-13,15','-13,16'])
 export default {nombre:'la Parreta este',carpeta:'parcelasH/este',sufijo:'HEste',caja:[-2780,-1540,2260,3680],vistas:fincas,fincas,vacios:[5751]}

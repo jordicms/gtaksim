@@ -10,7 +10,7 @@ Casillas −15,16 a −15,18, −14,17 a −14,19 y −13,17 a −13,19.
 
 **Hecho**
 
-- **Fachadas** de 27 fincas: el hotel Oasis en almagre, la casa de los Misioneros de África, El Refugi, la casa roja y la blanca moderna de la Parreta, las de la calle que baja al pinar y las casas de campo entre naranjos.
+- **Fachadas** de 31 fincas: el hotel Oasis en almagre, la casa de los Misioneros de África, El Refugi, la casa roja y la blanca moderna de la Parreta, las de la calle que baja al pinar y las casas de campo entre naranjos.
 - **Cierres** de 21 fincas, con su muro, reja, celosía, malla o seto y sus puertas.
 - **La piscina** de la finca 2357 venía en el mapa como un edificio. Ya no se levanta.
 - **Se conserva** el frente de El Refugi, con su muro, su terraza y su aparcamiento, que ya estaban hechos.
@@ -24,6 +24,26 @@ Casillas −15,16 a −15,18, −14,17 a −14,19 y −13,17 a −13,19.
 
 - El letrero del hotel Oasis y el logotipo de los Misioneros.
 - Las fincas 25, 36, 89, 99, 100, 103, 114 y 2475 quedan sin cierre: son campos abiertos o dan a un camino privado.
+
+## Grupo 2 · Les Palmes y la Pobla
+
+Casillas −15,15, −14,15, −14,16, −13,15 y −13,16.
+
+**Hecho**
+
+- **Fachadas** de 81 fincas: las villas blancas de la loma, las tres rojas iguales, los cubos de la calle particular dels Olivos, la casa verde, el convento de tejados rojos y el quiosco de los jardines.
+- **Cierres** de 78 fincas, con sus puertas.
+- **Tejados** a dos y cuatro aguas donde los enseña la ortofoto. Antes casi todas las casas acababan en terraza.
+
+**Estimado**
+
+- 29 cierres que no salen en la foto.
+- Las caras traseras y el sitio exacto de cada puerta.
+
+**Pendiente**
+
+- La esquina de la finca 2664 queda abierta: la calle particular del mapa la pisa.
+- Las fincas 263 y 269 son campo con un camino y no llevan cierre.
 
 ## Cómo se repite
 
