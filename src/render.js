@@ -197,7 +197,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    sunlight(atmosphere,sun,fill,p[0]+Math.sin(shadowHeading)*shift,
      flying?T.MathUtils.lerp(flying.h,ground+19,spread):ground,p[1]-Math.cos(shadowHeading)*shift)
    aircraft?.update(s,dt,mode)
-   const mountains=T.MathUtils.smoothstep(ground,38,132)
+   // En pasos que no se ven (menos de medio tono): si no, la niebla cambia una
+   // pizca en cada cuadro y hay que mandarla otra vez a cada sombreador.
+   const mountains=Math.round(T.MathUtils.smoothstep(ground,38,132)*512)/512
    const air=flying?T.MathUtils.smoothstep(flying.h,1,44):arrival?.air||0
    world.horizon(flying,range>300)
    world.farView(flying,(graphics?.air??(range>300?airborne.high:airborne.eco)).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
