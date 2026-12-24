@@ -21,8 +21,9 @@ import {loteF2} from './f2/plan.js'
 import {loteF3} from './f3/plan.js'
 import {loteG1} from './g1/plan.js'
 import {loteG2} from './g2/plan.js'
+import {loteH3} from './h3/plan.js'
 import {loteN340} from './n340/plan.js'
 
 // Mismo orden que el levantamiento. Los lotes anteriores reservan
 // aparcamiento y mobiliario antes de comprobar los siguientes.
-export const siguientes={c5:loteC5,c6:loteC6,c7:loteC7,c8:loteC8,c9:loteC9,d1:loteD1,d2:loteD2,d3:loteD3,d4:loteD4,d5:loteD5,d6:loteD6,d7:loteD7,d8:loteD8,e1:loteE1,e2:loteE2,e3:loteE3,e4:loteE4,e5:loteE5,f1:loteF1,f2:loteF2,f3:loteF3,g1:loteG1,g2:loteG2,n340:loteN340}
+export const siguientes={c5:loteC5,c6:loteC6,c7:loteC7,c8:loteC8,c9:loteC9,d1:loteD1,d2:loteD2,d3:loteD3,d4:loteD4,d5:loteD5,d6:loteD6,d7:loteD7,d8:loteD8,e1:loteE1,e2:loteE2,e3:loteE3,e4:loteE4,e5:loteE5,f1:loteF1,f2:loteF2,f3:loteF3,g1:loteG1,g2:loteG2,h3:loteH3,n340:loteN340}

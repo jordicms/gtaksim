@@ -7,6 +7,7 @@ import {sinEspigon} from './viario/d2/rasante.js'
 import {sinEntrante} from './viario/d5/rasante.js'
 import {terraplen} from './viario/c8/terraplen.js'
 import {innLevel,montornesLevel} from './bancales.js'
+import {ladera} from './viario/h3/ladera.js'
 import {desertProfile} from './desert.js'
 import {suspended,openCourt,groundFoot,serraWings} from './civic.js'
 // Local metric frame. +X seaward, -Z along the coast towards Voramar.
@@ -291,11 +292,11 @@ export function elevation(map){
    const t=Math.max(0,1-gap/28)
    return value+(6.51-value)*t*t*(3-2*t)
  })
- const suelo=innLevel(map.roads||[],mountain)
+ const suelo=ladera(map.roads||[],innLevel(map.roads||[],mountain))
  if(!map.roads?.some(r=>r.id===101972181))return suelo
  // `lecho` es el terreno al pie de los muros. Lo usa la malla del suelo.
  return Object.assign((x,z)=>{
    const h=suelo(x,z)
    return cercaGimeno(x,z,0)?subida(x,z,h):cercaObra(x,z)?nivelParreta(x,z,h):h
- },suelo,{lecho:(x,z)=>cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):suelo(x,z),natural:suelo})
+ },suelo,{lecho:(x,z)=>cercaObra(x,z)?nivelParreta(x,z,suelo(x,z)):(suelo.lecho??suelo)(x,z),natural:suelo})
 }

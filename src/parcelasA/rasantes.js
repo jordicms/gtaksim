@@ -5,6 +5,8 @@
 export function fitGround(block,height){
  // The first row of a suspended bay is a window above an arcade.
  if(block.overhang)return
+ // En la ladera (parcelasH/apoyo.js) los muros bajan hasta el punto más hondo.
+ if(Object.values(block.elevations).some(e=>e?.cimiento))block.foot=Math.min(block.foot??block.base-3,...block.p.map(q=>height(...q)-.6))
  // A suspended BU may have neither posts nor a commercial frontage.
  // Its first apertures sit one storey above the adjoining footway.
  const first=block.elevations[0]

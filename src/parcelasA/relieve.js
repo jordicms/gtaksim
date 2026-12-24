@@ -258,8 +258,8 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.terraces)terraceRun(paint,a,tiles,f.terraces)
  if(f.warehouse)warehouse(paint,a,f,far)
  if(f.dado&&!f.recesses){
-   const [c,y,name]=f.dado
-   repeat(c,0,-.59,.029,length,y+.59,name,2.7)
+   const [c,y,name]=f.dado,pie=f.cimiento?Math.min(-.59,low):-.59
+   repeat(c,0,pie,.029,length,y-pie,name,2.7)
    if(!far)panel(trim,0,y,.031,length,.052)
  }
  for(const [t,w,c,name,lo=1,hi=levels] of f.strips||[]){

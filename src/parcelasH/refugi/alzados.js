@@ -1,0 +1,11 @@
+import './cami.js'
+import './entrada.js'
+import './cirerer.js'
+import './barranc.js'
+import './puro.js'
+import './desert.js'
+import {filas} from './taller.js'
+import {teja} from '../../parcelasG/taller.js'
+import {cotas} from './cotas.js'
+import {apoya} from '../apoyo.js'
+export const alzadosHRefugi=filas().map(teja).map(apoya(cotas))

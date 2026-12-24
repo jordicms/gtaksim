@@ -53,7 +53,7 @@ try{
  await page.goto(pathToFileURL(pagina).href+'?vista=plaza',{waitUntil:'domcontentloaded'})
  await page.waitForSelector('#load',{state:'hidden',timeout:180000})
  await page.evaluate(()=>{window.quieto=true})
- await page.addStyleTag({content:'#hud,#perf{display:none!important}'})
+ await page.addStyleTag({content:'#hud,#perf,#velo{display:none!important}'})
  for(const v of vistas){
    const n=await page.evaluate(t=>window.foto(t),v)
    check()
