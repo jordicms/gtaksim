@@ -19,13 +19,16 @@ async function traer(nombre){
    await new Promise(sigue=>setTimeout(sigue,2000*2**n))
  }
 }
+const pedir=nombre=>traer(nombre).then(b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+export function adelantar(nombre){
+ const p=pedir(nombre)
+ pedidas.set(nombre,p);p.catch(()=>{})
+}
+// Se entrega una vez y no se guarda copia: son varios megas.
 export function pieza(nombre){
- let p=pedidas.get(nombre)
- if(!p){
-   p=traer(nombre).then(b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-   pedidas.set(nombre,p)
- }
+ const p=pedidas.get(nombre)??pedir(nombre)
+ pedidas.delete(nombre)
  return p
 }
 // En la web se piden nada más leer el guion, mientras se levanta la ciudad.
-if(globalThis.zones?.coches)for(const n of ['coches','lamina-coches','gente'])pieza(n).catch(()=>{})
+if(globalThis.zones?.coches)for(const n of ['coches','lamina-coches','gente'])adelantar(n)
