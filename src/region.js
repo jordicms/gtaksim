@@ -1,5 +1,6 @@
 import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPaso} from './viario/d8/rasante.js'
+import {cercaMontornes} from './viario/h2/rasante.js'
 import {sueloN340,matorral} from './viario/n340/terreno.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
@@ -184,13 +185,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(sueloN340(ground,x,z,color,height)){
       // Terreno ajustado a los taludes y muros del enlace de Heliòpolis.
       taludes.push([x,z])
-    }else if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)||cercaPaso(u,v,6.3)){
+    }else if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)||cercaPaso(u,v,6.3)||cercaMontornes(u,v)){
       const center=pt(u,v)
       const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
       for(let j=0;j<4;j++){
         const a=corners[j],c=corners[(j+1)%4]
         const mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2
-        if(corridor&&corridor.distance(mx,mz)<11||cercaTalud(mx,mz,3.3)||cercaPretil(mx,mz,3.3)||cercaDesnivel(mx,mz,3.3)||cercaPaso(mx,mz,3.3)){
+        if(corridor&&corridor.distance(mx,mz)<11||cercaTalud(mx,mz,3.3)||cercaPretil(mx,mz,3.3)||cercaDesnivel(mx,mz,3.3)||cercaPaso(mx,mz,3.3)||cercaMontornes(mx,mz)){
           const mid=pt(mx,mz)
           ground.tri(center,pt(...a),mid,color)
           ground.tri(center,mid,pt(...c),color)
