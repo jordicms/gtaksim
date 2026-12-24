@@ -14,13 +14,16 @@ const vistas=JSON.parse(await readFile(lista,'utf8')).filter(v=>!ids.length||ids
 const src=resolve(process.env.BRISA_SRC??'src'),html=await readFile(process.env.BRISA_HTML??'Brisa.html','utf8')
 const opt={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const texto=async o=>(await build({...opt,...o})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+// BRISA_ECO=1 enseña la calidad Eco, para mirarla: no se archiva.
+const eco=!!process.env.BRISA_ECO
 const original=await texto({entryPoints:[join(src,'main.js')]})
 if(html.split(original).length!==2)throw Error('Brisa.html no coincide con '+src+'. Ejecuta npm run build.')
 const main=await readFile(join(src,'main.js'),'utf8')+`
+const ECO=${eco}
 window.foto=async t=>{
  const [x,,z]=t.camara,[u,,w]=t.mira
  jump(s,{point:[x,z],walk:[x,z],look:Math.atan2(u-x,z-w),lift:0,time:t.hora??655,mode:3});resetCamera();keys={};cam=3;lift=0;orbit=0
- if(!high){high=true;resize()}
+ if(high===ECO){high=!ECO;resize()}
  window.aire=t
  s.t=0;s.tick(.01);hud();if(paused)resume()
  for(let n=0,k=0;n<2500;n++){
