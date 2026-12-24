@@ -20,6 +20,10 @@ Casillas X −20 a −17, Z 16 a 19: 216 fincas y 1.037 cuerpos en catorce casil
 
 74 fincas. Andròmeda, con las casas de madera y la de piedra en la cuesta; Ferradura, la vuelta de la Costa de les Perdius y Xúquer. [Parejas m-11 a m-17](comparar.html#m-11).
 
+## El sur: −17,18 · −17,19 · −19,18 · −19,19
+
+53 fincas. Mimosas, Melodia, las once casas de la Quinta (finca 1823), Teuladins y el final del Timonet. [Parejas m-21 a m-28](comparar.html#m-21).
+
 ## Estimado
 
 - La fachada de las fincas 1951, 2034, 2073, 2180, 2183 y 2308, sin foto útil, y la de la 1823, cuya foto solo enseña el muro.

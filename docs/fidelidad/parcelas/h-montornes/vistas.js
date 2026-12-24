@@ -20,5 +20,13 @@ const vistas=[
 {"id":"m-14","cell":"−17,16","title":"Xúquer y el borde de la Parreta","solo":false},
 {"id":"m-15","cell":"−20,16","title":"La casa de piedra, asentada en la cuesta","solo":false},
 {"id":"m-16","cell":"−18,17","title":"Ocre y ladrillo en Ferradura","solo":false},
-{"id":"m-17","cell":"−17,16","title":"La casa rosa del porche","solo":false}
+{"id":"m-17","cell":"−17,16","title":"La casa rosa del porche","solo":false},
+{"id":"m-21","cell":"−17,18","title":"Mimosas y Melodia","solo":false},
+{"id":"m-22","cell":"−17,19","title":"Las once casas de la Quinta","solo":false},
+{"id":"m-23","cell":"−19,19","title":"El Timonet, junto al monte","solo":false},
+{"id":"m-24","cell":"−17,18","title":"Galerías acristaladas sobre piedra","solo":false},
+{"id":"m-25","cell":"−19,19","title":"La casa de tres plantas","solo":false},
+{"id":"m-26","cell":"−19,18","title":"Teuladins, detrás de su muro","solo":false},
+{"id":"m-27","cell":"−19,18","title":"La casa escalonada","solo":false},
+{"id":"m-28","cell":"−19,19","title":"Balcón corrido en la esquina","solo":false}
 ]
