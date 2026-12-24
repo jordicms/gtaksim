@@ -35,4 +35,4 @@ Las vistas están en `scripts/acabado/vistas-paseo.mjs` (`artola-*`).
 
 ## Coste
 
-Alternando con y sin acabado, con otros agentes trabajando en el mismo ordenador: 1,0 ms más por cuadro en ordenador (medida ruidosa) y 0,2 ms en perfil móvil. Se dibuja menos que antes: 360 llamadas en vez de 464 en ordenador y 141 en vez de 156 en móvil.
+Alternando con y sin acabado, siempre con otros agentes trabajando en el mismo ordenador. En ordenador, las dos últimas medidas salen algo por debajo de lo de antes (−1,5 y −0,2 ms por cuadro); una anterior, con mucha carga, dio 4,2 ms más. En perfil móvil van de 0,5 ms menos a 1,7 ms más: no sirven para confirmar el tope de 0,3 ms. Se dibuja menos que antes: 357 llamadas en vez de 463 en ordenador y 140 en vez de 156 en móvil.

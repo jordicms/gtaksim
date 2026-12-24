@@ -37,4 +37,4 @@ Las vistas largas están en `scripts/acabado/vistas-paseo.mjs` (`coloma-*`).
 
 ## Coste
 
-Alternando con y sin acabado, con otros agentes trabajando en el mismo ordenador: 0,6 ms más por cuadro en ordenador. En perfil móvil salen de 0,3 a 0,6 ms según la tanda: queda en el límite de lo pedido o algo por encima, y conviene repetirlo con el ordenador libre. Se dibujan 209 llamadas en vez de 310 en ordenador y 107 en vez de 127 en móvil.
+Alternando con y sin acabado, siempre con otros agentes trabajando en el mismo ordenador. En ordenador, de 0,1 ms menos a 0,6 ms más por cuadro. **En perfil móvil, de 0,3 a 0,6 ms más: pasa del tope de 0,3 ms.** Se dibujan 213 llamadas en vez de 310 en ordenador y 109 en vez de 128 en móvil.
