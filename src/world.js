@@ -19,6 +19,7 @@ import {highlands} from './summit.js'
 import {nearStone,riprap} from './groynes.js'
 import {coastline,sailboat} from './water.js'
 import {bloques} from './costa/roca.js'
+import {puesto} from './costa/playa.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
 import {catalog} from './shops.js'
@@ -151,9 +152,7 @@ export function buildWorld(scene,map,height,props,options={}){
       const x=edge(z)-7-rng()*8,a=z+j*5
       const fabric=pick(['#ef8259','#f4bd43','#eee6d0','#58bfc2'])
       if(nearStone(x,a,5)||beachLink(x,a)||beachLink(x+2,a))continue
-      add(tube,'#9b7955',x,.92,a,.044,2.27,.044)
-      add(cone,fabric,x,2.13,a,1.46,.75,1.46)
-      block(white,x+2,.16,a,.78,.18,1.78)
+      puesto(add,fabric,x,a,Math.abs(Math.round(z/22)*3+j))
     }
   }
   const hull=sailboat(dome.material.uniforms.time),wake=contactPatch()

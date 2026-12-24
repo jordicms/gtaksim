@@ -128,7 +128,7 @@ export function materialDeArena(material,sky,sencillo){
        float peine=texture2D(pisada,vec2(ruta,p.y)*.25).a;
        float borde=smoothstep(1.55,1.95,abs(mod(ruta,4.)-2.));
        vec3 sampledDiffuseColor=texture2D(map,p*.62).rgb;
-       float claro=(pisa.b-.5)*mix(.95,.4,mojada)*(1.-.45*zona);
+       float claro=(pisa.b-.5)*mix(.72,.32,mojada)*(1.-.45*zona);
        float rastro=zona*((peine-.5)*.62*(.35+.65*cercaA)-.09*borde*cercaA+.05*step(4.,mod(ruta,8.)));
        diffuseColor.rgb*=sampledDiffuseColor*vec3(.985,.965,.94)*(.86+.2*dunas.g+.1*dunas.b+claro+rastro);
        // Hilera de algas secas y conchas donde se quedó la última marea alta.
@@ -137,7 +137,7 @@ export function materialDeArena(material,sky,sencillo){
        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.47,.45,.455),mojada);
      `)
      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-       vec2 pendA=(pisa.rg-.5)*mix(1.25,.5,zona)*(1.-.93*mojada)*cercaA;
+       vec2 pendA=(pisa.rg-.5)*mix(.9,.45,zona)*(1.-.93*mojada)*cercaA;
        normal=normalize(normal-(viewMatrix*vec4(pendA.x,0.,pendA.y,0.)).xyz);
      `)
      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>

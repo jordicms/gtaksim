@@ -2,6 +2,7 @@ import {box,tube,texture,Surface} from './art.js'
 import {dist,random,lineX} from './geo.js'
 import {beachStrip,localPoint} from './ratlla.js'
 import {lineOfAvenue,eurosolTower} from './terrers.js'
+import {tarima} from './costa/playa.js'
 import {watchtower} from './senillar.js'
 
 // Sand fills the space between the beach walk and the wet part of the
@@ -118,5 +119,5 @@ export function boardwalks(view){
      }
    }
  }
- for(const section of planks.values())section.flush(scene,texture)
+ for(const section of planks.values())tarima(section.flush(scene,texture))
 }
