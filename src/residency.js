@@ -94,14 +94,15 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      extra=[];hasDetail=false
      if(state.lod===0)state.lod=1
    }
-   function update(d,r){
+   // `calma`: todavía no se dibuja, así que nada corre prisa.
+   function update(d,r,calma=false){
      const far=d>r.draw*.65+(level==='shell'?32:0)
      const next=far?'skyline':'shell'
-     if(spec.group.length&&(level!==next||(state.lod<0&&d<105))){
+     if(spec.group.length&&(level!==next||(!calma&&state.lod<0&&d<105))){
        shellJob?.abort()
        shellJob=new AbortController()
        level=next
-       pool.run(next,spec,shellJob.signal,p=>install(p,far),d<105)
+       pool.run(next,spec,shellJob.signal,p=>install(p,far),!calma&&d<105)
      }
      if(spec.group.length&&d<r.detail+42&&!detailJob)more()
      else if(d>r.detail+94&&detailJob)clearDetail()
@@ -111,7 +112,9 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
      detailJob?.abort()
      states.delete(state)
    }
-   return {update,retire,installed:()=>parts.length>0}
+   return {update,retire,installed:()=>parts.length>0,
+     // Las paredes puestas y, de cerca, también verjas y balcones.
+     ready:near=>!spec.group.length||parts.length>0&&(!near||hasDetail)}
  }
  function stats(){
    const lod=[0,0,0]

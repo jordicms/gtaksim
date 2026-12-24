@@ -136,8 +136,9 @@ function coastalYield(crossings,v,pedestrians){
  let gap=Infinity
  // In the two-way section a vehicle can approach from either side.
  // Test the same normal and tangent as the stripes, including on bends.
- for(const {p,a,z,dual,enter=-4.45,leave=4.8,viario,approach} of crossings){
-   if(Math.abs(v.p[1]-z)>33)continue
+ for(const cross of crossings){
+   if(Math.abs(v.p[1]-cross.z)>33)continue
+   const {p,a,z,dual,enter=-4.45,leave=4.8,viario,approach}=cross
    if(approach){gap=Math.min(gap,approach(v,pedestrians));continue}
    const direction=Math.cos(v.a-a)
    if((dual?Math.abs(direction):direction)<.85)continue

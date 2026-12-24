@@ -1,12 +1,13 @@
 import {caras} from './caras.js'
 import {muebles,luces} from './aplique.js'
+import vista from './vista.js'
 
 // Carrer de Sant Antoni, de Santa Àgueda al cruce de Sant Tomàs: asfalto y
 // aceras estrechas de losa. Sus vías comparten clase con las de media zona, así
 // que se le reconoce por el número.
 export default {
  id:'sant-antoni',nombre:'Carrer de Sant Antoni',
- marco:{x0:-1056,x1:-884,z0:-628,z1:-508},
+ marco:{x0:-1056,x1:-884,z0:-628,z1:-508},vista,
  fachadas:{caras,marco:{x0:-1068,x1:-872,z0:-645,z1:-500},mirar:{nombre:'Carrer de Sant Antoni',z0:-621,z1:-509}},
  suelo:{vias:[23912427,468723581],tramo:{x0:-1052,x1:-893,z0:-624,z1:-512},acera:1.6,losa:'grande',tono:'#d9d2c4',
    // Remate de la acera en el cruce con Sant Tomàs, donde los datos dejan un hueco.

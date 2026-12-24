@@ -12,7 +12,8 @@ import {pavements,laneHalf} from '../../castello.js'
 // Medidas de las calles para dibujar el suelo: qué hay en cada punto, a cuánto
 // queda el bordillo y hacia dónde corre la acera. Todo sale de los mismos ejes
 // que usa el juego; aquí no se mueve nada.
-export const enTramo=(calle,[x,z],m=0)=>!!calle.suelo&&falta(x,z,calle.suelo.tramo)<m
+export const enPunto=(calle,x,z,m=0)=>!!calle.suelo&&falta(x,z,calle.suelo.tramo)<m
+export const enTramo=(calle,p,m=0)=>enPunto(calle,p[0],p[1],m)
 const alcance=c=>c.suelo?.alcance??{x0:c.marco.x0-margen,x1:c.marco.x1+margen,z0:c.marco.z0-margen,z1:c.marco.z1+margen}
 // Un sector fuera de todas las calles no necesita saber nada de ellas.
 export function toca(geometry){
@@ -319,4 +320,4 @@ export function lamina(map,ejes,small){
    datos.set(u)
  }})
 }
-export const edificios=(map,calle)=>buildingIndex(map.buildings.filter(b=>b.p.some(p=>enTramo(calle,p,30))))
+export const edificios=(map,calle)=>buildingIndex(map.buildings.filter(b=>b.p.some(p=>enPunto(calle,p[0],p[1],30))))

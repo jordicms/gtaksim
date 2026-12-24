@@ -736,6 +736,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(group.some(v=>dist(p,v.p)<(foot?2:e.r.coastal?31:8)))return
   group.push({p,a,from,to,e,offset,seed:intended??rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
+ // Aparte: hay miles, y dentro de una función tan larga cada vuelta crea un objeto.
+ function averiados(lista){for(let i=0;i<parking.length;i++){const v=parking[i];if(v.damage>0||v.left)lista.push(v)}}
  function population(dt){
   const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
@@ -786,12 +788,12 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
   let slid=false
-  for(const v of parking)if(v.slide){glide(v,dt,drivingSpace);slid=true}
+  for(let i=0;i<parking.length;i++)if(parking[i].slide){glide(parking[i],dt,drivingSpace);slid=true}
   if(slid)quiet.sync(parking)
   const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
-  for(const v of parking)if(v.damage>0||v.left)obstacles.push(v)
+  averiados(obstacles)
   if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.signals,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
   for(const group of [s.traffic,s.people])for(const v of group){

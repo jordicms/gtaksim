@@ -99,16 +99,32 @@ export class Batch {
     this.list.clear()
   }
 }
+// Las caras repiten unos cientos de colores: cada uno se lee una sola vez.
+const tonos=new Map()
+function tono(c){
+  if(typeof c!=='string')return new T.Color(c)
+  let t=tonos.get(c)
+  if(!t){
+    if(tonos.size>4000)tonos.clear()
+    tonos.set(c,t=new T.Color(c))
+  }
+  return t
+}
 export class Surface{
   p=[];uv=[];colors=[]
-  tri(a,b,c,shade,uv=[[0,0],[1,0],[1,1]]){
-    this.p.push(...a,...b,...c)
-    const col=new T.Color(shade)
-    for(let i=0;i<3;i++){this.colors.push(col.r,col.g,col.b);this.uv.push(...uv[i])}
+  tri(a,b,c,shade,uv){
+    if(uv)this.cara(a,b,c,tono(shade),uv[0][0],uv[0][1],uv[1][0],uv[1][1],uv[2][0],uv[2][1])
+    else this.cara(a,b,c,tono(shade),0,0,1,0,1,1)
   }
   quad(a,b,c,d,shade,w=1,h=1,v=0){
-    this.tri(a,b,c,shade,[[0,v],[w,v],[w,v+h]])
-    this.tri(a,c,d,shade,[[0,v],[w,v+h],[0,v+h]])
+    const t=tono(shade)
+    this.cara(a,b,c,t,0,v,w,v,w,v+h)
+    this.cara(a,c,d,t,0,v,w,v+h,0,v+h)
+  }
+  cara(a,b,c,{r,g,b:z},u0,v0,u1,v1,u2,v2){
+    this.p.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2])
+    this.colors.push(r,g,z,r,g,z,r,g,z)
+    this.uv.push(u0,v0,u1,v1,u2,v2)
   }
   geometry(){
     const g=new T.BufferGeometry()

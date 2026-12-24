@@ -3,7 +3,7 @@ import {elevation} from '../../geo.js'
 import {peso,lejania,enAlguna,vivero} from './zona.js'
 import {calles} from '../calles/indice.js'
 import {terreno} from './terreno.js'
-import {obras} from './obra.js'
+import {obras,ritmo} from './obra.js'
 import {tarjeta} from './recorte.js'
 import {prepararSombras,sombrasLejanas} from './luz.js'
 import {prepararFarolas,horas,farolas} from './horas.js'
@@ -45,7 +45,7 @@ export function piloto(map,maps){
  function residencia({x,z}){
    for(const c of calles){
      const d=lejania(x,z,c.marco)
-     if(d<ENTRA&&!dentro.has(c)){dentro.add(c);for(const p of partes)if(p.entrar)obra.poner(p.entrar(c))}
+     if(d<ENTRA&&!dentro.has(c)){dentro.add(c);for(const p of partes)if(p.entrar)obra.poner(p.entrar(c),d)}
      else if(d>SALE&&dentro.delete(c))for(const p of partes)p.salir?.(c)
    }
  }
@@ -101,10 +101,10 @@ export function piloto(map,maps){
      copas.actualizar(s.t,camera)
      if(q){
        const {x,z}=camera.position
-       terreno.ventana.seguir(x,z,.6)
-       if(turno++%20===0)residencia(camera.position)
+       terreno.ventana.seguir(x,z,ritmo.prisa||.6)
+       if(turno++%20===0||ritmo.prisa)residencia(camera.position)
        // De camino, a ratos; si se llega de golpe, deprisa.
-       if(obra.pendientes)obra.trabajar(performance.now()+(enAlguna(x,z,60)?8:ligero?.8:1.2))
+       if(obra.pendientes)obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?8:ligero?.8:1.2)))
      }
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)
@@ -126,6 +126,7 @@ export function piloto(map,maps){
      mat.uniforms.acabado.value=1
      pantalla.dentro=peso(...p)>.5
    },
-   cuadro(s){pantalla.cuadro(s)}
+   cuadro(s){pantalla.cuadro(s)},
+   get pendientes(){return on?obra.cerca+casas.pendientes+partes[0].pendientes:0}
  }
 }

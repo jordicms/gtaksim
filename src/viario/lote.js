@@ -18,11 +18,21 @@ import {tapias} from './tapias.js'
 export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
  const tramos=[...runs.values()].filter(r=>perfiles.has(r.id))
  const mitad=(via,s,k)=>via?borde(via,s,k):0
- for(const r of tramos)for(const q of map.roads){
-   if(q.id===r.id||q.walk)continue
+ // Los vértices del lote, una vez para todos sus tramos.
+ const nudos=map.roads.flatMap(q=>{
+   if(q.walk)return []
+   const suyos=q.p.flatMap((v,i)=>dentro(...v)?[i]:[])
+   return suyos.length?[[q,suyos]]:[]
+ })
+ for(const r of tramos){
+  const xs=r.p.map(v=>v[0]),zs=r.p.map(v=>v[1]),x0=Math.min(...xs)-.31,x1=Math.max(...xs)+.31,z0=Math.min(...zs)-.31,z1=Math.max(...zs)+.31
+  for(const [q,suyos] of nudos){
+   if(q.id===r.id)continue
    const via=runs.get(q.id)
-   q.p.forEach((v,i)=>{
-     if(!dentro(...v))return
+   suyos.forEach(i=>{
+     const v=q.p[i]
+     // A más de 0,3 m del tramo no hay encuentro.
+     if(v[0]<x0||v[0]>x1||v[1]<z0||v[1]>z1)return
      const hit=r.project(...v)
      if(hit.d>.3)return
      const {s}=hit,final=s<.5||s>r.length-.5
@@ -55,6 +65,7 @@ export const abreBocas=(perfiles,dentro)=>function(runs,map,borde,fondo){
        if(!k)break
      }
    })
+  }
  }
 }
 

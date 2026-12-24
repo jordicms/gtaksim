@@ -2,33 +2,34 @@
 // largo de cada calle que lo lleva: en bici, a pie, desde la cabina con su
 // retrovisor, de noche y por encima de los tejados. Avisa si aparece
 // alguna mancha distinta, descontando lo que cambia solo, y guarda esa pareja.
-//   npm run build && node scripts/acabado/faltas.mjs [pc|movil] [calle,calle] [cada]
-import {readFileSync} from 'node:fs'
+//   npm run build && node scripts/acabado/faltas.mjs [pc|movil] [calle,calle] [cada] [parejas]
+// Con `parejas` guarda todas las fotos, no solo las que fallan, a 1376 de ancho.
 import {writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {abrir,salida} from './navegador.mjs'
+import {vias} from './vias.mjs'
 import {calles} from '../../src/acabado/calles/indice.js'
-const movil=process.argv[2]==='movil',solo=process.argv[3]&&process.argv[3].split(','),CADA=+(process.argv[4]||60)
-const roads=JSON.parse(readFileSync('data/benicassim.json')).roads,sitios=[]
+const movil=process.argv[2]==='movil',solo=process.argv[3]&&process.argv[3].split(','),CADA=+(process.argv[4]||60),parejas=process.argv.includes('parejas')
+const sitios=[]
 for(const c of calles){
  if(!c.vista||solo&&!solo.includes(c.id))continue
- const {nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=c.fachadas.mirar
+ const {tramos,dentro}=vias(c)
  let falta=CADA/3,n=0
- for(const r of roads)if(!r.walk&&(r.name||'').includes(nombre))for(let i=1;i<r.p.length;i++){
-   const [a,b]=[r.p[i-1],r.p[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1])
+ for(const [a,b] of tramos){
+   const L=Math.hypot(b[0]-a[0],b[1]-a[1])
    for(;falta<L;falta+=CADA){
      const t=falta/L,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t
-     if(x<x0||x>x1||z<z0||z>z1)continue
+     if(!dentro(x,z))continue
      const modo=['bici','pie','noche','cabina','aire'][n%5],rumbo=Math.atan2(b[0]-a[0],a[1]-b[1])+[0,Math.PI,.9,-.9,2.2][n++%5]
      sitios.push({calle:c.id,x,z,a:rumbo,modo})
    }
    falta-=L
  }
 }
-const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750})
+const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:parejas?1376:1200,alto:parejas?860:750})
 let peor=0
 for(const q of sitios){
- const mira=()=>p.evaluate(async({x,z,a,modo})=>{
+ const mira=()=>p.evaluate(async({x,z,a,modo,parejas})=>{
    const {s,view}=ensayo,{renderer}=__ctx,lona=renderer.domElement,P=acabadoPiloto,R=P.recorte,cam=modo==='cabina'?3:0
    const y=view.camera.position.y,fija=()=>{s.time=modo==='noche'?1330:708;s.car[0]=x;s.car[1]=z;s.angle=s.parkAngle=a;s.speed=0;s.foot=modo==='pie'?[x+1.6,z]:null}
    window.__vista=null
@@ -48,15 +49,15 @@ for(const q of sitios){
      let manchas=0;for(const [c,v] of m)if(v>L*L*.3&&!quita?.has(c))manchas++
      return {n:400*n/u.length,m,manchas}}
    const solo=dif(A,A2),d=dif(A2,B,solo.m)
-   return {tapadas,manchas:d.manchas,cambia:+d.n.toFixed(3),sola:+solo.n.toFixed(3),fotos:d.manchas?[A2,B].map(c=>c.toDataURL('image/jpeg',.9)):null}
- },q)
+   return {tapadas,manchas:d.manchas,cambia:+d.n.toFixed(3),sola:+solo.n.toFixed(3),guarda:d.manchas||parejas?[A2,B].map(c=>c.toDataURL('image/jpeg',.9)):null}
+ },{...q,parejas})
  // Una sombra o un reflejo que se rehacen entre foto y foto no se repiten; una
  // pieza que falta, sí.
  let r=await mira()
- for(let i=0;i<2&&r.fotos;i++)r=await mira()
- const mal=!!r.fotos;peor+=mal
+ for(let i=0;i<2&&r.manchas;i++)r=await mira()
+ const mal=!!r.manchas;peor+=mal
  console.log(`${mal?'✖':'✔'} ${q.calle.padEnd(18)}${q.modo.padEnd(7)}${q.x.toFixed(0)},${q.z.toFixed(0)} · ${r.tapadas} tapadas · ${r.manchas} manchas · cambia ${r.cambia} %, sola ${r.sola} %`)
- if(mal)for(const [i,k] of ['sin','con'].entries())await writeFile(join(salida,`falta-${q.calle}-${q.x.toFixed(0)}_${q.z.toFixed(0)}-${q.modo}-${k}.jpg`),Buffer.from(r.fotos[i].split(',')[1],'base64'))
+ if(r.guarda)for(const [i,k] of ['sin','con'].entries())await writeFile(join(salida,`falta-${q.calle}-${q.x.toFixed(0)}_${q.z.toFixed(0)}-${q.modo}-${k}.jpg`),Buffer.from(r.guarda[i].split(',')[1],'base64'))
 }
 console.log(`${sitios.length} sitios · ${peor} con alguna falta · ${salida}`)
 if(avisos().length)console.log(avisos().join('\n').slice(0,600))

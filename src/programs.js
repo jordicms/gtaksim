@@ -1,4 +1,5 @@
 import {Sphere} from 'three'
+import {ritmo} from './acabado/piloto/obra.js'
 
 // Three tira cada sombreador al soltar su último material y lo prepara otra vez
 // al volver, con un tirón. Son pocos y se repiten: se guardan ya preparados.
@@ -73,7 +74,7 @@ export function warmPrograms(renderer,scene,camera){
    if(renderer.info.programs!==programas){programas=renderer.info.programs;fichas=new WeakMap();estrenadas=new WeakMap();lista=[];piden=[];cuadros=0}
    if(cuadros++<ARRANQUE)return
    if(piden.length){
-     const fin=performance.now()+TIEMPO
+     const fin=performance.now()+(ritmo.prisa||TIEMPO)
      do{const f=piden.shift();pide(f)}while(piden.length&&performance.now()<fin)
    }else if(lista.length){
      for(let n=TROZO;n&&lista.length;n--){

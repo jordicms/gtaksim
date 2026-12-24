@@ -8,6 +8,7 @@ import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {keepPrograms,warmPrograms} from './programs.js'
 import {quieto} from './quieto.js'
+import {ritmo} from './acabado/piloto/obra.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
 import {inBay} from './ferrocarril.js'
@@ -319,6 +320,36 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    }else post.render(scene,antelar.paso)
    holdPrograms()
  }
+ // Un viaje a un sitio lejano se monta antes de enseñarlo. El juego espera quieto
+ // detrás de un velo: primero los sectores, de uno en uno y sin dibujar, y luego
+ // unos cuadros para acabar las calles y subir lo nuevo a la tarjeta.
+ //   nada      se juega
+ //   'monta'   todavía no se dibuja: en pantalla sigue la imagen de antes
+ //   'pinta'   hay que dibujar con el juego parado
+ const SALTO=120,VELO=130,LEJOS=mobile?420:560,TOPE=2500,PASO=mobile?12:16,PRISA=mobile?20:26
+ let estaba=null,viaje=null
+ function travel(){
+   if(s.room)return null
+   const p=s.player(),salta=!!estaba&&dist(p,estaba)>SALTO
+   estaba=[p[0],p[1]]
+   if(s.flight||s.photos.lens){viaje=null;ritmo.prisa=0;return null}
+   const now=performance.now()
+   if(salta)viaje={desde:now,pinta:0,libres:0}
+   if(!viaje)return null
+   const lleva=now-viaje.desde
+   if(!viaje.pinta){
+     const listo=world.stream.approach(...p,range>300,graphics?.ground,now+PASO,lleva<LEJOS)
+     if(lleva<VELO||!listo&&lleva<2*TOPE)return 'monta'
+     ritmo.prisa=PRISA
+   }
+   // Lo que espera a su sombreador tampoco está a la vista todavía.
+   const {esperas}=antelar.estado
+   viaje.libres=graphics?.pending?.()||esperas!==viaje.esperas?0:viaje.libres+1
+   viaje.esperas=esperas
+   if(viaje.pinta++<2||viaje.libres<2&&lleva<TOPE)return 'pinta'
+   viaje=null;ritmo.prisa=0
+   return null
+ }
  const point=new T.Vector3()
  function project(p,h){
    const y=s.room?0:playerHeight()(...p)+(footSurface?.(p)||0)
@@ -327,7 +358,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,
+ const api={draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true

@@ -1,5 +1,5 @@
 """Junta los coches en src/acabado/coches/modelos.js. Uso: python3 empaquetar.py carpeta mapa.webp"""
-import sys,os,json,zlib,base64
+import sys,os,json,gzip
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from lista import COCHES
@@ -31,7 +31,7 @@ crudo=b''
 for k in('pos','uv','tri','nor'):
     x=B[k];y=x.astype(np.int64);y[1:]-=x[:-1].astype(np.int64);u={1:'u1',2:'<u2',4:'<u4'}[x.dtype.itemsize]
     crudo+=(y&(256**x.dtype.itemsize-1)).astype(u).T.tobytes()
-b64=lambda b:base64.b64encode(b).decode()
 c=dict(vertices=v,indices=t*3,ancho=ancho,coches=cab)
-open(sal,'w').write('// Generado por scripts/acabado/coches. No se edita a mano. Autores y licencias en CREDITOS.md.\nexport const cabecera='+json.dumps(c,separators=(',',':'))+"\nexport const mapa='"+b64(open(mapa,'rb').read())+"'\nexport const datos='"+b64(zlib.compress(crudo,9)[2:-4])+"'\n")
+open(sal,'w').write('// Generado por scripts/acabado/coches. No se edita a mano. Autores y licencias en CREDITOS.md.\n// Las mallas y la lámina van aparte, en assets/acabado.\nexport const cabecera='+json.dumps(c,separators=(',',':'))+"\n")
+for nombre,x in(('coches',crudo),('lamina-coches',open(mapa,'rb').read())):open(os.path.join(os.path.dirname(sal),'../../../assets/acabado',nombre+'.gz'),'wb').write(gzip.compress(x,9,mtime=0))
 print(v,'vértices',t,'triángulos ·',os.path.getsize(sal)//1024,'KB en el archivo')

@@ -168,15 +168,17 @@ const N=20,rayos=Array.from({length:N},(_,i)=>{
  return [r*Math.cos(a),y,r*Math.sin(a)]
 })
 export function luzAmbiente(huecos,vuelos){
- const visto=new Map()
+ const visto=new Map(),cerca=[]
  return (px,py,pz,nx,ny,nz)=>{
    const clave=(Math.round(px*9)+400)*1e9+(Math.round(py*9)+100)*1e5+(Math.round(pz*20)+60)*300+Math.round(nx*1.4+2)*36+Math.round(ny*1.4+2)*6+Math.round(nz*1.4+2)
    const antes=visto.get(clave)
    if(antes!==undefined)return antes
    let suma=0,ve=0
-   const cerca=vuelos.filter(([l,r,b,t])=>px>l-2.6&&px<r+2.6&&py>b-2.6&&py<t+2.6)
-   for(const [dx,dy,dz] of rayos){
-     const peso=dx*nx+dy*ny+dz*nz
+   // Sin listas de paso: se pregunta por cada punto de cada fachada.
+   cerca.length=0
+   for(let i=0;i<vuelos.length;i++){const q=vuelos[i];if(px>q[0]-2.6&&px<q[1]+2.6&&py>q[2]-2.6&&py<q[3]+2.6)cerca.push(q)}
+   for(let i=0;i<N;i++){
+     const dx=rayos[i][0],dy=rayos[i][1],dz=rayos[i][2],peso=dx*nx+dy*ny+dz*nz
      if(peso<=.02)continue
      suma+=peso
      let libre=dz>-.05||pz>.01
@@ -187,7 +189,8 @@ export function luzAmbiente(huecos,vuelos){
          libre=huecos.some(h=>u>h.l&&u<h.r&&y>h.b&&y<h.t)
        }
      }
-     if(libre)for(const [l,r,b,t,v] of cerca){
+     if(libre)for(let j=0;j<cerca.length;j++){
+       const q=cerca[j],l=q[0],r=q[1],b=q[2],t=q[3],v=q[4]
        // Caja pegada al muro, de v=0 a v. La propia no se tapa a sí misma.
        if(px>l-.03&&px<r+.03&&py>b-.03&&py<t+.03&&pz>-.01&&pz<v+.03)continue
        let lo=.012,hi=2.6

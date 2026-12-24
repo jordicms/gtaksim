@@ -1,6 +1,7 @@
 import {levantar} from './montar.js'
 import {templo} from './temple.js'
 import {plaza,lucesPlaza,alMundo} from './plaza.js'
+import vista from './vista.js'
 
 // La iglesia, su atrio, el paso de Les Creus y la pérgola de detrás. El modelo
 // antiguo se esconde mientras está puesto el acabado, reloj incluido: en las
@@ -22,7 +23,7 @@ const quita=(o,x,y,z,e,k)=>{
  return /Box/.test(forma)&&y<19.6&&Math.abs(Math.hypot(e[k+4],e[k+5],e[k+6])-.22)<.004&&Math.abs(Math.hypot(e[k],e[k+1],e[k+2])-1.1)<.02
 }
 export default {
- id:'esglesia',nombre:'Plaza de la iglesia',marco,
+ id:'esglesia',nombre:'Plaza de la iglesia',marco,vista,
  suelo:{vias:[23946341],tramo:{x0:-960,x1:-912,z0:-272,z1:-226},acera:2.4,losa:'grande',tono:'#dcd3c4',
    // Lo que los datos dejan en tierra a los dos lados del templo.
    explanadas:[

@@ -1,5 +1,5 @@
 """Junta las piezas en src/acabado/gente/modelos.js. Uso: python3 empaquetar.py carpeta"""
-import sys,os,json,zlib,base64,glob
+import sys,os,json,gzip,glob
 import numpy as np
 d=sys.argv[1];sal=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../src/acabado/gente/modelos.js')
 A={k:[] for k in ('pos','nor','ex','ii','ww','tri')};piezas={};v=t=0
@@ -55,8 +55,8 @@ for k in ('pos','tri'):
     x=B[k].reshape(-1,4 if k=='pos' else 1);y=(dif(x)&(0xffff if x.dtype.itemsize==2 else 0xffffffff)).astype('<u2' if x.dtype.itemsize==2 else '<u4');crudo+=y.T.tobytes()
 for k in ('nor','ex','ii','ww'):crudo+=(dif(B[k])&255).astype('u1').T.tobytes()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-z=zlib.compress(crudo,9)[2:-4]
 juntas=json.load(open(os.path.join(d,'juntas.json')))
 cab=dict(vertices=v,indices=t*3,ancho=ancho,piezas=piezas,juntas=juntas)
-open(sal,'w').write('// Generado por scripts/acabado/personas. No se edita a mano.\nexport const cabecera='+json.dumps(cab,separators=(',',':'))+'\nexport const datos=\''+base64.b64encode(z).decode()+'\'\n')
+open(sal,'w').write('// Generado por scripts/acabado/personas. No se edita a mano. Las mallas van aparte, en assets/acabado.\nexport const cabecera='+json.dumps(cab,separators=(',',':'))+'\n')
+open(os.path.join(os.path.dirname(sal),'../../../assets/acabado/gente.gz'),'wb').write(gzip.compress(crudo,9,mtime=0))
 print(v,'vértices',t,'triángulos',len(crudo)//1024,'KB crudos',os.path.getsize(sal)//1024,'KB en el archivo')

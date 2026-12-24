@@ -8,6 +8,8 @@ export const ranges={
  eco:{draw:260,load:335,keep:415,detail:95}
 }
 export const airborne={high:{draw:628,load:727,keep:790,detail:56},eco:{draw:425,load:519,keep:568,detail:37}}
+// Lo que tiene que estar siempre en el primer cuadro, en metros.
+const CERCA=175
 const key=(x,z)=>x+','+z
 export function indexBlocks(buildings){
  const cells=new Map(),bounds=new Map()
@@ -70,12 +72,43 @@ export function blockStream(scene,buildings,build,zones,south=false){
        c.d=distance(x,z,c)
        if(c.d<=r.load){
          // Never let speculative work overtake the spawn foreground.
-         c.priority=c.d<=175?c.d:176+distance(nextX,nextZ,c)+c.d*.25
+         c.priority=c.d<=CERCA?c.d:CERCA+1+distance(nextX,nextZ,c)+c.d*.25
          queue.push(c)
        }
      }
    }
    queue.sort((a,b)=>a.priority-b.priority)
+ }
+ function mount(c){
+   c.root=new Group()
+   c.root.name='Sector '+c.id
+   build(c.root,c.group,c.x,c.z,SIZE)
+   c.root.traverse(m=>{
+     if(!m.isMesh)return
+     if(m.isInstancedMesh)m.computeBoundingSphere()
+     else m.geometry.computeBoundingSphere()
+   })
+   if(zones&&c.group.length)c.work=zones.sector(c.root,c.group,c.x,c.z,c.id)
+   if(c.work||c.root.children.length)scene.add(c.root)
+   live.set(c.id,c);created++
+ }
+ // En un viaje de golpe el sitio se monta antes de dibujarlo, de sector en
+ // sector y con las paredes en el trabajador. Devuelve si está lo de cerca y,
+ // con `todo`, también lo demás.
+ function approach(x,z,high,profile,until,todo){
+   const r=profile??(high?ranges.high:ranges.eco)
+   if(r!==quality||Math.hypot(x-lastX,z-lastZ)>24){
+     schedule(x,z,r,0,0)
+     lastX=x;lastZ=z;quality=r
+   }
+   while(queue.length&&(todo||queue[0].d<=CERCA)){mount(queue.shift());if(performance.now()>=until)break}
+   let ready=!queue.length||!todo&&queue[0].d>CERCA
+   for(const c of live.values()){
+     const d=distance(x,z,c)
+     c.work?.update(d,r,true)
+     if(d<=CERCA&&c.work&&!c.work.ready(d<r.detail))ready=false
+   }
+   return ready
  }
  function update(x,z,high,time=0,inFlight=false,profile,speed=0,angle=0){
    const config=inFlight?airborne:ranges
@@ -89,19 +122,8 @@ export function blockStream(scene,buildings,build,zones,south=false){
    let count=0
    while(queue.length){
      const c=queue[0]
-     if(distance(x,z,c)>175&&count&&(count>=3||performance.now()>=deadline))break
-     queue.shift()
-     c.root=new Group()
-     c.root.name='Sector '+c.id
-     build(c.root,c.group,c.x,c.z,SIZE)
-     c.root.traverse(m=>{
-       if(!m.isMesh)return
-       if(m.isInstancedMesh)m.computeBoundingSphere()
-       else m.geometry.computeBoundingSphere()
-     })
-     if(zones&&c.group.length)c.work=zones.sector(c.root,c.group,c.x,c.z,c.id)
-     if(c.work||c.root.children.length)scene.add(c.root)
-     live.set(c.id,c);created++;count++
+     if(distance(x,z,c)>CERCA&&count&&(count>=3||performance.now()>=deadline))break
+     queue.shift();mount(c);count++
    }
    for(const c of live.values()){
      const d=distance(x,z,c)
@@ -143,5 +165,5 @@ export function blockStream(scene,buildings,build,zones,south=false){
    const cell=live.get(id)
    return !!cell?.root.visible&&!!cell.work?.installed()
  }
- return {update,stats,reflections,dispose,shown}
+ return {update,approach,stats,reflections,dispose,shown}
 }

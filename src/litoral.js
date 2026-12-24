@@ -257,7 +257,11 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    contacts.count=carsOnRoad.count=0
    for(const m of groups)m.count=0
    const p=s.player()
-   for(const v of s.parked||[])if(dist(p,v.p)<(high?155:89))vehicle(v,s,p,high?38:25)
+   const parked=s.parked,reach=high?155:89
+   if(parked)for(let i=0;i<parked.length;i++){
+     const v=parked[i],q=v.p
+     if(Math.abs(p[0]-q[0])<reach&&Math.abs(p[1]-q[1])<reach&&dist(p,q)<reach)vehicle(v,s,p,high?38:25)
+   }
    for(const v of s.traffic)vehicle(v,s,p,high?55:33)
    if(s.guests&&p[0]<-770&&p[0]>-1155&&p[1]>-255&&p[1]<-52){
      for(const w of s.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)

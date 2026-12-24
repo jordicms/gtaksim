@@ -31,14 +31,24 @@ export function lineX(points,z){
   }
   if(i===points.length)return points.at(-1)[0]
   if(!i)return points[0][0]
-  const [x0,z0]=points[i-1],[x1,z1]=points[i]
-  return x0+(x1-x0)*(z-z0)/(z1-z0)
+  const a=points[i-1],b=points[i],x0=a[0],z0=a[1]
+  return x0+(b[0]-x0)*(z-z0)/(b[1]-z0)
 }
-export function segment(x,z,[ax,az],[bx,bz]){
-  const dx=bx-ax,dz=bz-az
+export function segment(x,z,a,b){
+  const ax=a[0],az=a[1],dx=b[0]-ax,dz=b[1]-az
   const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
   const px=ax+dx*t,pz=az+dz*t
   return {x:px,z:pz,t,d:Math.hypot(x-px,z-pz),yaw:Math.atan2(dx,-dz)}
+}
+// Lo mismo que segment(...).d<r, sin hacer la cuenta entera cuando está lejos.
+export function roza(x,z,a,b,r){
+  const ax=a[0],az=a[1],bx=b[0],bz=b[1],m=r+1e-6
+  if(ax<bx?x<ax-m||x>bx+m:x<bx-m||x>ax+m)return false
+  if(az<bz?z<az-m||z>bz+m:z<bz-m||z>az+m)return false
+  const dx=bx-ax,dz=bz-az
+  const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1)
+  const u=x-(ax+dx*t),v=z-(az+dz*t)
+  return Math.abs(u)<r&&Math.abs(v)<r&&Math.hypot(u,v)<r
 }
 export function nearRoad(roads,x,z,filter=()=>true){
   let best={d:Infinity}
@@ -53,7 +63,7 @@ export function collides(p,x,z,r){
   for(let i=0,j=p.length-1;i<p.length;j=i++){
     const a=p[i],b=p[j]
     if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside
-    if(r>0&&segment(x,z,a,b).d<r)return true
+    if(r>0&&roza(x,z,a,b,r))return true
   }
   return inside
 }

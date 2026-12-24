@@ -131,7 +131,9 @@ export function bocas(runs,map,borde,trasdos){
  const cajas=new Map(vias.map(r=>[r,caja(r)]))
  for(const r of vias)for(const q of vias){
    if(q===r)continue
-   const [a,b,c,d]=cajas.get(q)
+   const [a,b,c,d]=cajas.get(q),[e,f,g,h]=cajas.get(r)
+   // Las cajas llevan 12 m de más: si ni así se tocan, no hay nada que mirar.
+   if(e>b||f<a||g>d||h<c)continue
    for(const k of [-1,1]){
      let tramo
      for(let s=.25;s<r.length;s+=.5){

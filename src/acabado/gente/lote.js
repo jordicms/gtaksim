@@ -1,11 +1,11 @@
 import * as T from 'three'
-import {cabecera,datos} from './modelos.js'
+import {cabecera} from './modelos.js'
+import {pieza} from '../pieza.js'
 import {materialGente} from './pintura.js'
 
 // Todas las piezas de todas las personas en una sola llamada de dibujo.
 async function abrir(){
- const s=atob(datos),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i)
- const crudo=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()
+ const crudo=await pieza('gente')
  const {vertices:n,indices:m,ancho}=cabecera;let o=0
  // Columnas con diferencias: se suman y se intercalan.
  function columnas(Tipo,total,cols){
@@ -39,7 +39,7 @@ export class Lote extends T.Mesh{
    this._matricesTexture=textura(this.fichas,lado,alto,T.RGBAFormat,T.FloatType)
    this.listas=[0,1].map(()=>{const id=new Uint32Array(32*Math.ceil(piezas/32));return {id,textura:textura(id,32,id.length/32,T.RedIntegerFormat,T.UnsignedIntType,'R32UI'),starts:new Int32Array(piezas),counts:new Int32Array(piezas),n:0}})
    this.usa(0)
-   abrir().then(g=>{this.geometry=g;this.bytes=g.index.array.BYTES_PER_ELEMENT;this.listo=true})
+   abrir().then(g=>{this.geometry=g;this.bytes=g.index.array.BYTES_PER_ELEMENT;this.listo=true}).catch(()=>{})
  }
  usa(i){const l=this.listas[i];this._indirectTexture=l.textura;this._multiDrawStarts=l.starts;this._multiDrawCounts=l.counts;this._multiDrawCount=l.n}
  empieza(){this.filas=this.usadas=0;for(const l of this.listas)l.n=0}

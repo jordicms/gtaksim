@@ -5,7 +5,7 @@ import {generateKTX} from './ktx.mjs'
 import {bake} from './zones.mjs'
 import {arrivalPack} from './llegada.mjs'
 import {build} from 'esbuild'
-import {readFile,writeFile,copyFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 const read=p=>readFile(p,'utf8')
 const result=await build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
@@ -42,6 +42,15 @@ const [surfaces,roofs,fields]=await Promise.all(['relieve','cubiertas','huerta']
 await writeFile('web/cubiertas.webp',roofs)
 await writeFile('web/huerta.webp',fields)
 await writeFile('web/relieve.webp',surfaces)
+// Coches y gente del acabado: dentro del archivo suelto y aparte en la web.
+const sueltos={}
+await mkdir('web/zones',{recursive:true})
+for(const name of ['coches','lamina-coches','gente']){
+ const bytes=await readFile('assets/acabado/'+name+'.gz'),hash=createHash('sha256').update(bytes).digest('hex')
+ await writeFile('web/zones/'+hash+'.gz',bytes)
+ manifest[name]=hash
+ sueltos[name]=bytes.toString('base64')
+}
 const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
@@ -52,10 +61,10 @@ const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono
 for(const name of app)await copyFile((name.endsWith('.png')?'assets/':'src/')+name,'web/'+name)
 const install='<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0c1a23"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisa"><link rel="apple-touch-icon" href="./icono-180.png"><link rel="icon" type="image/png" href="./icono-192.png">'
 const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}window.graphicsPack=${graphics};${optional};${script}`)+license
-await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.modelosPack='+JSON.stringify(sueltos)+';window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('Brisa-Diagnostico.html',(await read('Brisa.html')).replace('<body>','<body data-diagnostic>'))
 await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';',install))
-console.log(Object.keys(manifest).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
+console.log(Object.keys(manifest).length-Object.keys(sueltos).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const viewer=(await read('src/estudio.html')).replace('/*LOADING_CSS*/',()=>splash.css)
  .replace('<!--LOADING-->',()=>splash.collection).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)
