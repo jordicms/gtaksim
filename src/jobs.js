@@ -1,4 +1,5 @@
 import {shell,details,skyline} from './blocks.js'
+import {reloj} from './reloj.js'
 
 // Queue on this side of the channel so travel can cancel stale work before cloning any data.
 export function jobs(source,makeWorker=url=>new Worker(url)){
@@ -16,7 +17,7 @@ export function jobs(source,makeWorker=url=>new Worker(url)){
    current=null
    if(j.signal.aborted)counters.cancelled++
    else if(msg.error)sync(j)
-   else {counters.generated++;j.ready(msg.value)}
+   else {counters.generated++;const era=reloj.pon?.('montaje');j.ready(msg.value);reloj.pon?.(era)}
    pump()
  }
  function fail(){

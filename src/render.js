@@ -8,6 +8,7 @@ import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
 import {keepPrograms,warmPrograms} from './programs.js'
 import {quieto} from './quieto.js'
+import {reloj} from './reloj.js'
 import {ritmo} from './acabado/piloto/obra.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
@@ -210,7 +211,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    car.place(s.car,s.foot?s.parkAngle:a,carHeight,pose)
    shadow.visible=!s.vehicle.bike&&(!pose||(pose.up>.96&&pose.y-ground<.18))
    showRamp(s.lab?.engine&&s.lab.ramp)
+   const era=reloj.pon?.('figuras')
    actors(s,dt,range>300,first||!!flying);impacts(s,inside)
+   reloj.pon?.(era)
    parcel.visible=s.job===0&&s.step===1
    rack.visible=s.job===0&&s.step===2
    rack.position.y=s.vehicle.roof+.02

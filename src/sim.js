@@ -27,6 +27,7 @@ import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,parkedGrid,dent,overlap} from './contact.js'
 import {bike,cycling,cycleways,roadSurface} from './bici.js'
 import {paseo,stopDistance} from './paseo.js'
+import {reloj} from './reloj.js'
 import {neighbours} from './neighbours.js'
 import {boarding} from './flight.js'
 import {airPin,gate,coastAngle,beachPoint,coastalCoordinates} from './airfield.js'
@@ -739,6 +740,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  // Aparte: hay miles, y dentro de una función tan larga cada vuelta crea un objeto.
  function averiados(lista){for(let i=0;i<parking.length;i++){const v=parking[i];if(v.damage>0||v.left)lista.push(v)}}
  function population(dt){
+  const era=reloj.pon?.('trafico')
   const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
@@ -764,6 +766,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!s.goldRun&&s.traffic.length<trafficLimit)spawn(list)
    if(s.people.length<walkerLimit)spawn(list,true)
   }
+  reloj.pon?.('gente')
   if(s.crossers.length){
     for(const w of s.crossers){
       // Si el radio de actividad corta una cebra, terminar el cruce
@@ -787,6 +790,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
+  reloj.pon?.('trafico')
   let slid=false
   for(let i=0;i<parking.length;i++)if(parking[i].slide){glide(parking[i],dt,drivingSpace);slid=true}
   if(slid)quiet.sync(parking)
@@ -796,7 +800,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   averiados(obstacles)
   if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.signals,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
-  for(const group of [s.traffic,s.people])for(const v of group){
+  for(const group of [s.traffic,s.people]){
+  reloj.pon?.(group===s.people?'gente':'trafico')
+  for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(!walk&&v.backing&&(v.slide||v.damage>=1||v.reroute))v.backing=null
@@ -894,6 +900,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    else if(v.e.r.one&&!walk)v.p=[9999,9999]
    else {const temp=v.to;v.to=v.from;v.from=temp}
   }
+  }
+  reloj.pon?.(era)
  }
  let refresh=0
  function tick(dt,keys={}){
@@ -938,7 +946,7 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   if(!s.lab?.engine)contacts(s,drivingSpace,s.physics.after(dt,drivingSpace))
   if(riding())bici.settle()
   s.furniture.tick(s,dt,clear);finish(dt)
-  if(update)s.neighbours()
+  if(update){const era=reloj.pon?.('gente');s.neighbours();reloj.pon?.(era)}
   s.tour?.after()
  }
  // Used only immediately before starting the traffic comparison.
