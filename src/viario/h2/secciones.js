@@ -24,8 +24,10 @@ export const enH2=dentro
 export const enteras=new Set([guadiana,ferraduraN,piGros,quinta])
 export const privadas=[pista,interior,entrada,forestal]
 
-// La esquina de la casa de la 1946 asoma a la acera de Andròmeda en el metro 50.
-const estrecha=l=>new Map(l).set(andromeda,l.get(andromeda).map((t,k)=>k?t:t.map(([s,d])=>[s,s>48&&s<53?Math.min(d,3.85):d])))
+// La esquina de la casa de la 1946 asoma a la acera de Andròmeda en el metro 50
+// y la tapia de la 1970, a la de Ferradura en el 110.
+const recorta=(l,id,a,b,tope)=>l.set(id,l.get(id).map((t,k)=>k?t:t.map(([s,d])=>[s,s>a&&s<b?Math.min(d,tope):d])))
+const estrecha=l=>recorta(recorta(new Map(l),andromeda,48,53,3.85),ferradura,109,111,4)
 const acera=1.15,calle=[5.4,acera,acera,'b1',[3.9,3.9]]
 // Al salir del ámbito la calle toma poco a poco la sección del mapa: 2,2 m a cada
 // lado del eje y 1,55 m de acera.
@@ -44,8 +46,18 @@ export const calles=new Map([
  [pista,[3,0,0,'b1-hormigon']],[interior,[5,0,0,'b1',[3,3]]],[entrada,[4.4,0,0,'b1-hormigon',[2.4,2.4]]],[forestal,[3.4,0,0,'b1-hormigon',[1.7,1.7]]]
 ])
 export const centradas=new Set([...calles.keys()].filter(id=>!privadas.includes(id)&&id!==perdius)),arranque=9,media=5
-export const traza=id=>centrados.get(id)
-export const ejes=new Map()
+// Las que acaban en fondo de saco van en `ejes`, con el final ya recortado.
+export const traza=id=>ejes.has(id)?undefined:centrados.get(id)
+// Cinco fondos de saco: el eje acaba antes de la tapia del final, para que el coche
+// dé la vuelta sin tocarla. El asfalto sigue hasta ella (suelo.js).
+export const RESTO=1.8
+const fin=(id,alPrincipio)=>{
+ const p=centrados.get(id),q=alPrincipio?p.toReversed():p,[a,b]=[q.at(-2),q.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])
+ const r=[...q.slice(0,-1),a.map((v,k)=>+(b[k]-(b[k]-v)*RESTO/l).toFixed(2))]
+ return [id,alPrincipio?r.reverse():r]
+}
+export const finales=[xuquer,menut,segura,amunt,moltaN]
+export const ejes=new Map([fin(xuquer,true),fin(menut,true),fin(segura,true),fin(amunt,true),fin(moltaN)])
 export const publicas=new Set()
 
 // En el límite con el lote vecino la acera es la del mapa, sin mirar la tapia.

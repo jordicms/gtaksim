@@ -24,6 +24,7 @@ H2 va de X −3600 a −2880 y de Z 2880 a 3600: 33 vías.
 - Anchos, con ±0,3 m, y farolas cada 30 m.
 - El corte de la ladera. El relieve del juego no trae los muros de contención.
 - Los accesos particulares, de 3 a 5 m.
+- Cinco calles acaban en una tapia. El coche da la vuelta 1,8 m antes.
 
 ## Pendiente
 
