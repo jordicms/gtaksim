@@ -199,4 +199,39 @@ pon(3540,'F','Jard|Moró|Castellnovo',barras('#8d9193','#8d9193'),'p p G')
 pon(3626,'E','Jard',seta(cal))
 pon(3627,'F','Jard|Moró',lamas(cal,'#3f4a55'),'p p G')
 
+// ── GRUPO 5 · casilla 1,22: Manuel de Falla, Pablo Sarasate y Joaquim Turina.
+// Manuel de Falla, lado norte: celosía blanca con remate de teja y cancela de lamas.
+const falla=(c,hoja)=>({...celosia(c,cal,[hoja,hoja===cal?'lamasBlancas':'lamas',1.713]),muro:[.913,.213,c]})
+const rojo='#8f3b34',madera='#a9784f',cana='#8a5f48'
+pon(3210,'F','Falla',{...balaustre('#dfb482'),hoja:[negro,'barras',1.613]},'p p G')
+for(const [cp,c,h]of [[3211,cal,rojo],[3212,cal,rojo],[3213,cal,cal],[3214,cal,negro],[3215,cal,cal],[3216,crema,pardo],[3217,crema,pardo],[3218,cal,cal],[3219,crema,gris],[3220,cal,pardo],
+ [3222,cal,rojo],[3223,cal,pardo],[3224,cal,rojo],[3225,cal,rojo]])pon(cp,'F','Falla',falla(c,h),cp>3214&&cp<3219?'p C':'C')
+pon(3221,'F','Falla',{...falla('#cf8f7c',pardo),muro:[.913,.213,roca,'mamposteria']},'C')
+// Lado sur, sin foto: como la 3243, lamas blancas y portón gris.
+pon([3229,3230,3231,3232,3233,3234,3235,3236,3237],'E','Falla',celosia(cal,cal,[pardo,'barras',1.613]),'p')
+pon([3238,3239,3240,3241,3242,3244,3245,3246],'E','Falla',{...lamas(crema,cal),hoja:[gris,'lamas',1.713]})
+pon(3243,'F','Falla',{...lamas(),hoja:[gris,'lamas',1.713]})
+// La hilera blanca de Turina: zócalo distinto en cada casa y celosía encima.
+// La de Sarasate, 3323 a 3338, ya tiene su tapia en patioRows.js.
+const obra=(muro,hoja,tipo=celosia)=>({...tipo(cal,cal,hoja),muro})
+const bl=[cal,'lamasBlancas',1.713],rubia=[.813,.213,roca,'mamposteria'],gres=[.813,.213,'#c9c0b2','mamposteria'],rasilla=[.813,.213,'#c98a6a','ladrillo'],bloque=[.813,.213,'#b9bcbc']
+pon(3306,'F','Turina',con(obra(rasilla,bl)),'p C')
+pon([3307,3308,3309],'F','Turina',obra(gres,bl,(c,r,h)=>balaustre(c,h)))
+pon(3310,'F','Turina',obra(bloque,[rojo,'lamas',1.713]))
+pon(3311,'F','Turina',celosia(cal,cal,['#9a958a','lamas',1.713]))
+pon(3312,'F','Turina',celosia(cal,cal,[cana,'lamas',1.713]))
+pon([3313,3314],'F','Turina',obra([.813,.213,crema],bl))
+pon(3315,'F','Turina',obra(bloque,bl))
+pon([3316,3317],'F','Turina',obra(rubia,bl))
+pon(3318,'F','Turina',obra([.813,.213,'#b39a80','mamposteria'],bl))
+pon([3319,3320],'F','Turina',obra(rasilla,bl))
+pon(3321,'F','Turina',celosia(cal,cal,bl))
+pon(3347,'F','Turina',{...barras(cal,gris),muro:[.513,.213,'#b9bcbc']},'p G')
+pon(3349,'F','Turina',obra(rubia,[negro,'lamas',1.713]))
+pon(3350,'F','Turina',obra([.813,.213,'#b39a80','mamposteria'],bl))
+pon([3351,3352,3353],'F','Turina',obra(rubia,bl))
+pon(3354,'F','Turina',celosia(cal,cal,bl))
+pon(3355,'F','Turina',obra(rubia,[madera,'lamas',1.713]))
+pon(3356,'F','Turina',obra(rubia,bl),'p C')
+
 export const fincas=[...vallas.keys()]
