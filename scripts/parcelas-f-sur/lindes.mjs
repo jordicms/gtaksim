@@ -307,6 +307,7 @@ for(const [cp,lines]of rows){
      return place(f,w,span[span.length>>1]??f.L/2)
    })))console.log('sin sitio',cp,kind,frames.map(f=>f.name+' '+f.L.toFixed(1)).join(' | '))
  }
+ for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
  // En una hilera con jardines iguales, cada jardín se abre por su propio frente:
  // la casa de la esquina pasa ahí una de las puertas de la otra calle.
  for(const [j,index]of Object.entries(patio(cp)).map(([j,i])=>[+j,i]))if(hileras.has(index)&&!gates.some(g=>g[0]===j)){
@@ -314,7 +315,6 @@ for(const [cp,lines]of rows){
    if(otra>=0&&gates.length>1)gates.splice(otra,1)
    if(!place(frames[j],wide.p,frames[j].L/2)&&!place(frames[j],.94,frames[j].L/2))console.log('jardín sin puerta',cp,j)
  }
- for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
  if(v.mar&&!v.ciega){const f=fit.filter(f=>/Passeig/.test(f.name)).sort((p,q)=>q.L-p.L)[0];if(!f||!place(f,wide.p,f.L/2))console.log('sin puerta al mar',cp,frames.map(f=>f.heading.toFixed(0)+' '+f.name+' '+f.L.toFixed(1)).join(' | '))}
  if(!street.length)console.log('sin calle',cp,v.calle,frames.map(f=>f.name+' '+f.way.toFixed(1)+' '+f.L.toFixed(1)).join(' | '))
  result.push([cp,[lines,gates,patio(cp),...(v.mar?[frames.flatMap((f,j)=>/Passeig/.test(f.name)?[j]:[]),party.get(cp)]:[])]])
