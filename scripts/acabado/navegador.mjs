@@ -20,7 +20,7 @@ const guion=async o=>(await build({...base,...o})).outputFiles[0].text.replace(/
 const retoque=cambios=>({name:'retoque',setup(b){for(const [filter,f] of cambios)b.onLoad({filter},async a=>({loader:'js',contents:f(await readFile(a.path,'utf8'))}))}})
 const gancho={name:'camara',setup(b){b.onLoad({filter:/piloto\/salida\.js$/},async a=>({loader:'js',contents:(await readFile(a.path,'utf8'))
  .replace('luz(rhythm,s){','luz(rhythm,s){window.__ctx=ctx;if(window.__vista){const v=__vista,c=ctx.camera;c.position.set(v[0],v[1],v[2]);c.lookAt(v[3],v[4],v[5]);if(v[7]){c.fov=v[7];c.updateProjectionMatrix()}c.updateMatrixWorld()}')}))}}
-export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='',legible=false,cambios=[],mas=''}={}){
+export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='',legible=false,cambios=[],mas='',antes=null}={}){
  const html=await readFile('Brisa.html','utf8'),actual=await guion({entryPoints:['src/main.js']})
  if(!html.includes(actual))throw Error('Pasa antes npm run build: Brisa.html no corresponde al código')
  const fuente=await readFile('src/main.js','utf8')+"\nObject.defineProperty(window,'ensayo',{get:()=>({s,view,ready})})\n"+extra
@@ -34,6 +34,8 @@ export async function abrir({movil=false,libre=false,ancho=1200,alto=750,extra='
  let listo=false
  p.on('pageerror',e=>{avisos.add(e.message);if(!listo){console.error('ERROR',e.message);process.exit(1)}})
  p.on('console',m=>/error|warn/.test(m.type())&&!/willReadFrequently/.test(m.text())&&avisos.add(m.text().slice(0,1500)))
+ // Para medir la propia carga: se llama antes de abrir la página.
+ await antes?.(p,ctx)
  await p.goto('file://'+file+'?acabado'+mas,{waitUntil:'commit'})
  await p.waitForFunction(()=>window.ensayo?.ready&&document.querySelector('#load')?.hidden,null,{timeout:150000,polling:200})
  listo=true

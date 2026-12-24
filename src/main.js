@@ -737,6 +737,13 @@ function savePhoto(blob){
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
+// Mientras se monta el sitio de un viaje, el juego no avanza y un velo lo tapa.
+function traveling(){
+ const step=flat?null:view?.travel()
+ $('velo').classList.toggle('puesto',!!step)
+ if(step==='pinta')view.draw(0,cam,orbit,lift)
+ return !!step
+}
 function loop(ms){
  const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
@@ -749,6 +756,8 @@ function loop(ms){
    if(!pictures.paint())view.draw(dt,0,0,0)
    // Capture the rendered frame synchronously, before WebGL clears it.
    pictures.finish()
+ }else if(!paused&&traveling()){
+   frameTime=0
  }else if(!paused){
    let input=testInput??touch.input(keys,s.foot&&!s.flight)
    const cycling=s.riding()&&!s.foot&&!s.flight&&!s.room

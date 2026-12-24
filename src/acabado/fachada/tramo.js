@@ -6,6 +6,7 @@ import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
 import {MallaViva,Lamina,compactar} from './malla.js'
 import {calles} from '../calles/indice.js'
+import {ritmo} from '../piloto/obra.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
 // que se ven desde ellas. Qué caras son lo dice el caras.js de cada calle, que
@@ -245,7 +246,7 @@ export function tramo({scene,renderer,world},maps,small){
  }
  let descansa=0
  function trabajar(hasta){
-   if(!obra&&cuadro<descansa)return
+   if(!obra&&cuadro<descansa&&!ritmo.prisa)return
    while(performance.now()<hasta){
      if(!obra){
        let mejor=null,nota=1e9
@@ -410,7 +411,7 @@ export function tramo({scene,renderer,world},maps,small){
      // Lejos de las calles no hay nada que hacer.
      const lista=alrededor()
      if(!lista.length&&!cola.length)return
-     if(!(cuadro++%20))repasar()
+     if(!(cuadro++%20)||ritmo.prisa)repasar()
      let faltan=false
      if(cuadro%4===1||activa!==activas){
        activas=activa
@@ -433,13 +434,13 @@ export function tramo({scene,renderer,world},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(this.faltan||cola.length>8?9:small?.8:1.2)
+       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length>8?9:small?.8:1.2))
        while((busca||cola.length)&&performance.now()<fin){
          busca??=buscar(cola.shift(),vistos)
          if(busca.next().done)busca=null
        }
        trabajar(fin)
-       if(listas.length&&cuadro%(this.faltan?4:SUBE)===0)meter()
+       if(listas.length&&cuadro%(ritmo.prisa?1:this.faltan?4:SUBE)===0)meter()
      }
      if(!activa||!lista.some(c=>c.nivel>=0))return
      reflejo(rhythm.light,camera)

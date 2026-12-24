@@ -1,5 +1,6 @@
 import {ejesDe,toca,orientando,rellenando,lamina,edificios} from './plano.js'
 import {mobiliario} from './mobiliario.js'
+import {ritmo} from '../piloto/obra.js'
 import * as T from 'three'
 
 // Suelo, bordillos, mobiliario y solares. Se quita con ?acabado=no.
@@ -34,7 +35,7 @@ export function montar(ctx){
    const {x,z}=camera.position
    for(const q of sectores){
      const {min,max}=q.caja,d=Math.hypot(Math.max(0,min.x-x,x-max.x),Math.max(0,min.z-z,z-max.z))
-     if(!q.medido&&d<MIDE){q.medido=true;obra.poner(medir(q))}
+     if(!q.medido&&d<MIDE){q.medido=true;obra.poner(medir(q),d)}
      else if(q.medido&&d>SUELTA){q.medido=false;if(q.g.attributes.calle)soltar(q)}
    }
  }
@@ -59,8 +60,8 @@ export function montar(ctx){
    activar(si){on=si;uniforms.acabadoSuelo.value=si?1:0;for(const c of puestas.values()){if(c.acera)c.acera.visible=si;c.muebles?.activar(si)}},
    actualizar(rhythm,dentro){
      if(!dentro)return
-     if(!(cuadro++%30))sectoresCerca()
-     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:1)
+     if(!(cuadro++%30)||ritmo.prisa)sectoresCerca()
+     usos.seguir(camera.position.x,camera.position.z,cuadro===1?1e3:ritmo.prisa||1)
      for(const c of puestas.values())c.muebles?.actualizar(rhythm,camera)
    }
  }

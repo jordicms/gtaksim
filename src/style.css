@@ -649,3 +649,6 @@ body{position:fixed;inset:0}
 #hud{transition:opacity .35s ease}
 #hud.llegando{opacity:0}
 #hud.llegando>*{pointer-events:none}
+/* Tapa un viaje de golpe mientras se monta el sitio. */
+#velo{position:fixed;inset:0;pointer-events:none;opacity:0;visibility:hidden;background:linear-gradient(180deg,#a9cfe0,#e9e2cf 58%,#d8c9a8);transition:opacity .26s ease-out,visibility 0s .26s}
+#velo.puesto{opacity:1;visibility:visible;transition:opacity .12s ease-in}

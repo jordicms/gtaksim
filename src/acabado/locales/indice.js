@@ -9,6 +9,7 @@ import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
 import {MallaViva} from '../fachada/malla.js'
 import {falta} from '../piloto/zona.js'
+import {ritmo} from '../piloto/obra.js'
 import {RANURAS} from './ranuras.js'
 export {RANURAS}
 
@@ -284,13 +285,13 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const si=on&&viendo
      if(leidos<bloques.length){const n=locales.length;leer();if(n!==locales.length)cuadricula()}
      if(!locales.length)return
-     if(si&&cuadro%8===0)residencia()
-     if(si&&cola.length)construir(cuadro<4?60:asentado?1.5:6)
+     if(si&&(cuadro%8===0||ritmo.prisa))residencia()
+     if(si&&cola.length)construir(ritmo.prisa||(cuadro<4?60:asentado?1.5:6))
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.
      if(si&&!cola.length){if(!asentado){for(let i=0;i<6&&afinar(true);i++);asentado=true}else afinar(false)}
      letra.subir()
-     if(cuadro%20===0){
+     if(cuadro%20===0||ritmo.prisa){
        for(const l of locales)for(const o of l.tapados.keys())if(!o.parent)l.tapados.delete(o)
        for(const o of scene.children)if(o.name.startsWith('Sector ')&&o.children.length)buscar(o)
        reflejo()

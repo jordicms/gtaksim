@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {anchorShadow} from '../../sky.js'
+import {ritmo} from '../piloto/obra.js'
 
 // La sombra de lo que no se mueve se guarda y se copia en cada cuadro; encima se
 // dibuja solo la de coches, gente y bici. Se rehace al avanzar PASO metros, al
@@ -41,7 +42,7 @@ export function sombrasFijas(scene,renderer,sun){
    antes=new Set(fijas.keys());for(const o of mueven)antes.add(o)
    cola=[];entran=[];salen=[]
    scene.traverse(o=>{if(o.castShadow&&(o.isMesh||o.isLine||o.isPoints))cola.push(o)})
-   trozo=reparte&&turno>1?Math.ceil(cola.length/(CADA-4)):cola.length
+   trozo=reparte&&turno>1&&!ritmo.prisa?Math.ceil(cola.length/(CADA-4)):cola.length
  }
  function busca(){
    for(let n=trozo;n&&cola.length;n--){
@@ -88,7 +89,7 @@ export function sombrasFijas(scene,renderer,sun){
    if(!activo||!mapa.enabled||!mapa.autoUpdate&&!mapa.needsUpdate||!t||escena!==scene||!luces.includes(sun))return original.call(mapa,luces,escena,camera)
    const pedido=mapa.needsUpdate
    if(luces.length>1){original.call(mapa,luces.filter(l=>l!==sun),escena,camera);mapa.needsUpdate=pedido}
-   if(turno++%CADA===0)empieza()
+   if(turno++%CADA===0||ritmo.prisa&&!cola)empieza()
    if(cola)busca()
    for(const [o,m] of fijas)if(marca(o)!==m){fijas.delete(o);vistas.delete(o);mueven.add(o);vale=false}
    hueco(t)
