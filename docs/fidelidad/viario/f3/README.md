@@ -18,7 +18,15 @@ F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: y
 | Antonio Machado, Niño Perdido, Miguel Delibes | Un sentido, con coches a los lados |
 | Villahermosa, Bellido Mor, Ribera, Castellfort, Castellnovo | Sin acera, de tapia a tapia |
 | Lope de Vega, Calderón, Blaumar, Camí del Palmeral hasta Z 3600 | Dos sentidos entre campos y tapias |
-| Isla del Hierro, el Serradal | Calzada estrecha y acera solo donde la hay |
+| El Serradal al sur de Z 3472 | Dos carriles estrechos y arcén a la derecha, con paso a la altura de Montanejos |
+| Turina, Sarasate, Falla, Granados, Sainz de la Maza, Moreno Torroba, Tenerife | De tapia a tapia, coches a un lado |
+| Murillo, Soler, Zuloaga, Catí, Càlig, Orpesa, Montanejos, Costur, Sorita | Fondos de saco sin acera |
+| Tamarits, Camarón, Pemán, Blasco Ibáñez, Neruda, Azorín, Miró, Benavente, Balaguer hacia el campo | Sin acera; de tierra donde lo es |
+| Villamalur, Zucaina, Alcudia, Torralba, los Arrossars, Camí del Palmeral entero | Caminos entre campos |
+| La Ratlla | Dos calzadas con coches a los dos lados, paseo arbolado y carril rojo al norte |
+| Nudo de Fleming y rotonda del Pirulí | Isletas verdes pintadas, franjas blancas y gotas en las entradas |
+| Camí de la Ratlla | Dos sentidos, carril rojo al norte |
+| Isla del Hierro, el Serradal hasta Z 3472 | Calzada estrecha y acera solo donde la hay |
 
 **Bordillo.** Sale de la distancia medida entre fincas menos la acera, cada 3 m. `node scripts/viario-f3/linderos.mjs` rehace esa medida en `src/viario/f3/linderos.js`.
 
