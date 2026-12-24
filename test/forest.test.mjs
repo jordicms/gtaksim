@@ -8,7 +8,7 @@ import {blockStream,SIZE} from '../src/stream.js'
 import {region} from '../src/region.js'
 
 test('Las cuatro siluetas de seis triángulos conservan cada especie en su zona del atlas',()=>{
- const cells={pine:[0,1],cypress:[1,1],orchard:[0,0],scrub:[1,0]}
+ const cells={pine:[0,1],cypress:[1,1],orchard:[0,0],scrub:[1,0],naranjo:[1,0]}
  for(const kind of Object.keys(species)){
   const g=silhouettes(kind)
   assert.equal(g.attributes.position.count,18)
