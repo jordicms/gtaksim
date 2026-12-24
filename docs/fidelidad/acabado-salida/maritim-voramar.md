@@ -39,7 +39,7 @@ En las siete primeras el «antes» es la versión anterior con el acabado puesto
 
 ## Coste
 
-Alternando con y sin hotel, en perfil móvil y con otros agentes trabajando: tarjeta de 0,26 a 0,29 ms más por cuadro; procesador, igual. Son 40.000 triángulos en cinco mallas.
+Alternando con y sin hotel, en perfil móvil y con otros agentes trabajando: tarjeta de 0,26 a 0,29 ms más por cuadro; procesador, igual. En ordenador, 0,35 ± 0,27 ms más de tarjeta y 0,25 ± 0,21 de procesador. Son 40.000 triángulos en móvil y 110.000 en ordenador.
 
 ## Fuentes
 

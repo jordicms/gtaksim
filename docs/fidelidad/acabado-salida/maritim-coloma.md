@@ -60,5 +60,6 @@ En perfil móvil, con la nitidez fija a 780 × 1688 (antes cambiaba sola a mitad
 | Esta rama | −0,06 ± 0,05 ms | +0,4 a +0,6 ms |
 | Con el arreglo de llamadas de `movil` | +0,33 a +0,36 ms | de −0,06 a −0,25 ms |
 
+- **Entradas de las villas:** frente a la CP 1664, en ordenador, todas las piezas propias de la calle suman 0,16 ± 0,23 ms de tarjeta. En móvil no se han medido aparte.
 - **Causa del procesador:** lotes vacíos que se preparaban igual, luces apagadas que se mandaban a cada material, y gente y coches colocados dos veces. Los tres los quita la rama de `movil`.
 - **Tarjeta:** queda un poco por encima del tope de 0,3 ms. Medidos uno a uno, ni el suelo, ni la obra, ni los locales, ni la gente llegan solos a 0,15 ms. Una curva de tono más barata y un material sencillo para el suelo y la obra no ahorraban nada (−0,01 ± 0,04 ms) y se han retirado.

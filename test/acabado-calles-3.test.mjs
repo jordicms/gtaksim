@@ -15,7 +15,7 @@ test('Les Creus, las bocacalles y los tramos nuevos de Ferrandis están dados de
 })
 test('Ferrandis va seguido, sin huecos ni solapes entre tramos',()=>{
  const l=calles.filter(c=>c.id.startsWith('ferrandis')).map(c=>c.marco).sort((a,b)=>a.z0-b.z0)
- assert.equal(l[0].z0,1045);assert.equal(l.at(-1).z1,2845)
+ assert.equal(l.length,14);assert.equal(l[0].z0,396.6);assert.equal(l.at(-1).z1,4279)
  for(let i=1;i<l.length;i++)assert.equal(l[i].z0,l[i-1].z1)
 })
 // Un portal o una vivienda en «vueltas» sale con el interior del comercio de al lado.

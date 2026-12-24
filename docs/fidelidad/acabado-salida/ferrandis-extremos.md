@@ -49,7 +49,7 @@ Alternando con y sin acabado, 30 s por sitio y versión, con otros agentes traba
 
 - **Se pasa del tope en La Ratlla:** unos 0,5 ms más en móvil (tope, 0,3) y 1,5 ms en ordenador (tope, 1). En Bora Bora, 0,4 ms más en móvil. En el norte se cumple.
 - **De qué es, en La Ratlla:** la obra y las fachadas de estos tramos son 0,29 ± 0,11 ms en móvil y nada medible en ordenador. El asfalto común del acabado, que antes no llegaba allí, son otros 0,33 ± 0,14 ms en móvil. En ordenador no se ha encontrado una sola parte que lo explique.
-- **Procesador:** entre −0,4 y +0,6 ms en móvil respecto a la partida, dentro del ruido.
+- **Procesador:** entre −0,7 y +0,5 ms en móvil respecto a la partida, dentro del ruido.
 
 ## Fuentes
 
