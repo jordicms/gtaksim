@@ -1,6 +1,6 @@
 # Carrer Bayer y el casco que la rodea
 
-Al nivel de Sant Tomàs, con `?acabado` (tecla U): **Carrer Bayer entera**, **Carrer dels Dolors con su placeta** y **Carrer Metge Segarra**, de la plaça de la Font al Ajuntament. Sant Antoni y la zona de la iglesia no están hechas.
+Al nivel de Sant Tomàs, con `?acabado` (tecla U): **Carrer Bayer entera**, **Carrer dels Dolors con su placeta** y **Carrer Metge Segarra**, de la plaça de la Font al Ajuntament. Sant Antoni, la iglesia y el Ajuntament tienen ficha propia: [sant-antoni.md](sant-antoni.md) y [esglesia-ajuntament.md](esglesia-ajuntament.md).
 
 | Antes | Después |
 |---|---|
@@ -21,6 +21,7 @@ Las vistas están en `scripts/acabado/vistas-casco.mjs`, también las de atardec
 - **Casa acristalada de Bayer:** muro cortina con su entrada, según el registro medido.
 - **Els Dolors:** adoquín gris, cinta clara y losa rojiza con bandas. En la placeta, árboles con alcorque, esferas negras, bancos de piedra, farolas de columna y terrazas con gente.
 - **Metge Segarra:** asfalto, acera de losa gris y explanada de las palmeras. Recupera el mirador de madera de El Canario y los remates de azulejo de la casa de piedra.
+- **Paño amarillo de la acera del Ajuntament:** era tierra que asomaba entre la acera y la explanada. Cerrado.
 - **Fachadas:** huecos, colores, balcones y remates del registro medido de cada casa.
 - **Locales:** 43 revisados uno a uno de día. Zapatería, costura, tatuaje, dulces, carnicería, arte y bar enseñan su género.
 
@@ -35,11 +36,8 @@ Las vistas están en `scripts/acabado/vistas-casco.mjs`, también las de atardec
 
 ## Pendiente
 
-- **Iglesia y Les Creus:** el templo, el suelo de alrededor, la pérgola y las casas de enfrente necesitan modelo propio.
-- **Sant Antoni:** sin empezar.
-- **Ajuntament:** conserva la fachada de siempre.
+- **Les Creus:** las casas de enfrente de la iglesia son las de siempre.
 - **Palmeras:** son las del juego, con tronco anguloso y una bola naranja en la copa. Las de Sant Tomàs son iguales.
-- **Paño amarillo** en la acera del Ajuntament: viene de los datos y no se ha podido contrastar.
 - **Arbolado de Bayer:** si hay árboles reales que faltan en los datos, no están.
 
 ## Memoria y tiempo
