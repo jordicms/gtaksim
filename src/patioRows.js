@@ -209,7 +209,8 @@ function verge({site,frame},obstacles,parked,fields,reserved){
    [[-73.2,.926],[-55.5,.58],[-43.7,.484],[-12.56,.218],[6.36,.63],[22.87,.331]]
  for(const [j,[x,seed]] of cars.entries()){
    const p=offset(frame,x,z+[.132,-.023,.098,-.144][j%4])
-   const a=(one||j%2===0?1:-1)*Math.PI/2-p[2]
+   // El último de Delibes mira al otro lado: tiene delante la tapia de la 3395.
+   const a=((one?j<3:j%2===0)?1:-1)*Math.PI/2-p[2]
    parked.push({p:p.slice(0,2),a,seed,parked:true,v:0,patio:site})
    obstacles.push({p:footprint(p,4.49,1.91),parked:true,patio:'car'})
  }

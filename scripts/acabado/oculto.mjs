@@ -4,6 +4,8 @@
 //   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (menos de 1 min)
 // Hay que repetirlo al cambiar casas o piezas de la calle: lo cambiado se dibuja
 // siempre, pero lo que antes tapaba una casa quitada seguiría sin verse.
+// Para hacer varias a la vez, BRISA_LISTAS=<carpeta> las deja aparte: escribirlas
+// en su sitio cambia el código y las que arrancan después piden compilar.
 import {writeFileSync,existsSync} from 'node:fs'
 import {abrir} from './navegador.mjs'
 import {vias as tramosDe} from './vias.mjs'
@@ -87,6 +89,6 @@ for(const [i,j] of casillas){
 const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
 const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
 const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return ` '${k}':'${escribe(b)}'`})
-writeFileSync(dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${[...orden.keys()].join(' ')}',casillas:{\n${filas.join(',\n')}\n}}\n`)
+writeFileSync(process.env.BRISA_LISTAS?process.env.BRISA_LISTAS+'/'+id+'.js':dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${[...orden.keys()].join(' ')}',casillas:{\n${filas.join(',\n')}\n}}\n`)
 const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
 console.log(`${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`)
