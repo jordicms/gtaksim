@@ -1,0 +1,35 @@
+import {trazado,perfil} from '../carretera/trazado.js'
+import {explanacion} from '../carretera/explanacion.js'
+import {tramo} from '../d1/rasante.js'
+
+// El Carrer de Santa Àgueda pasa bajo la N-340 junto al hospital. La planta es la
+// del mapa. Las cotas son estimadas: el relieve general no distingue los dos
+// niveles, así que la nacional sube medio metro y la calle baja en trinchera.
+export const puenteHospital=263078638,rampasHospital=[214434101,263078641],bajoHospital=586081326,
+ calleHospital=[586081327,586081326,23977521]
+export const ejeNacional=trazado([[-1107.9,-866],[-1107.4,-849.1],[-1106.7,-819.9],[-1105.7,-793.9],[-1104.1,-757.1],[-1102.6,-735]])
+export const cotaNacional=perfil([[-866,29.1],[-850,29.85],[-835,30.8],[-820,31.85],[-808,32.7],[-794,33.6],[-775,34.55],[-757,35.6],[-735,37.9]])
+export const calle=trazado([[-1075.1,-792.7],[-1096.5,-802.6],[-1115.4,-813.2],[-1122.7,-819.5],[-1131.5,-832.9],[-1139.5,-862.7],[-1140.5,-893.2]])
+export const cotaCalle=perfil([[0,29.55],[10,29.05],[22,28.25],[34,27.7],[43,27.8],[55,28.6],[71,29.72],[86,30.75],[102,31.85],[132,31.66]])
+const suave=(a,b)=>t=>{const f=Math.max(0,Math.min(1,(t-a)/(b-a)));return f*f*(3-2*f)}
+
+// Vano perpendicular a la calle: 9,4 m entre estribos, en esviaje con la nacional.
+const [a,b]=[[-1096.5,-802.6],[-1115.4,-813.2]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/l,v=(b[1]-a[1])/l
+export const portal=(x,z)=>(z-a[1])*-u+(x-a[0])*v
+export const semi=6.75,vano=4.7
+export const paso=(()=>{
+ const p=tramo(-1106.7,-819.9,-1105.7,-793.9,semi,-vano,vano,portal)
+ return {...p,ancho:semi+.2}
+})()
+export const cotaPuente=s=>cotaNacional(paso.at(s,0)[1])
+export const enVano=(x,z)=>Math.abs(portal(x,z))<vano&&Math.abs(paso.d(x,z))<semi+3
+
+const norte=suave(-852,-836),sur=suave(-742,-760),sale=suave(-6,5),llega=suave(130,104)
+export const obra=explanacion([
+ {nombre:'N-340 hospital',eje:ejeNacional,semi:[semi,semi],talud:.5,manda:true,
+   cota:s=>cotaNacional(ejeNacional.at(s)[1]),fuerza:s=>{const z=ejeNacional.at(s)[1];return norte(z)*sur(z)},
+   vale:(x,z)=>!enVano(x,z),
+   muro:(x,z)=>Math.max(0,Math.min(5.5,(vano+11-Math.abs(portal(x,z)))*.55))},
+ {nombre:'Santa Àgueda',eje:calle,semi:[4.35,4.35],talud:.62,cota:cotaCalle,fuerza:s=>sale(s)*llega(s)}
+])
+export const cercaHospital=(x,z,r=0)=>x> -1185-r&&x< -1055+r&&z> -915-r&&z< -705+r

@@ -52,7 +52,10 @@ export function landscape(shader,soil,backdrop=false){
     vec3 clumps=texture2D(soilDetail,field*.0261).rgb;
     vec2 stratum=field+locationM.y*vec2(.21,-.19);
     vec3 chips=texture2D(soilDetail,stratum*.133).rgb;
-    vec3 fissure=texture2D(soilDetail,vec2(field.x*.76+field.y*.69,locationM.y)*.129).rgb;
+    // Una sola lectura: grietas en la ladera y briznas en el llano, donde la
+    // grieta no pesa nada.
+    vec3 fissure=texture2D(soilDetail,incline>.2?vec2(field.x*.76+field.y*.69,locationM.y)*.129:vec2(field.x*2.7+field.y*.7,field.y*3.1-field.x*.4)).rgb;
+    vec3 hebra=fissure;
     chips=mix(chips,fissure,.67*smoothstep(.22,.62,incline));
     float patchTone=grove.r*.54+grove.g*.20+clumps.r*.26;
     float rock=smoothstep(.31,.67,incline+.54*(patchTone-.46)+.34*(clumps.g-.5)+.24*(chips.r-.5));
@@ -70,6 +73,35 @@ export function landscape(shader,soil,backdrop=false){
     float forest=canopy*remote*(1.-rock*.79);
     ridge=mix(ridge,vec3(.034,.083,.045)*(1.+.83*(stand.b-.5)),forest);
     float shade=1.-.28*forest;
+    // Taludes y laderas bajas: tierra con regueros y manchas de hierba seca y mata.
+    float ladera=smoothstep(.17,.36,incline+.1*(clumps.g-.5))*(1.-upland);
+    float reguero=texture2D(soilDetail,vec2(field.x*.53+field.y*.47,locationM.y*.16)*.31).g;
+    vec3 tierra=mix(vec3(.265,.178,.104),vec3(.47,.36,.235),chips.r*.55+clumps.r*.45)*(.72+.56*reguero);
+    vec3 mata=mix(vec3(.088,.118,.04),vec3(.285,.262,.115),smoothstep(.3,.7,clumps.g*.6+chips.b*.4));
+    float cubre=smoothstep(.43,.57,clumps.r*.5+chips.g*.36+grove.g*.14+.07-.12*smoothstep(.4,.7,incline));
+    // Llano: ni la hierba ni la tierra son de un solo color. La hierba amarillea a
+    // rodales y clarea; en la tierra hay piedra menuda, pisadas y hierba seca.
+    vec3 fino=texture2D(soilDetail,field*.79).rgb;
+    float junto=1.-smoothstep(18.,75.,vFogDepth);
+    vec3 base=diffuseColor.rgb;
+    float hierba=smoothstep(.02,.17,(base.g-base.r)/max(base.g,.01));
+    float seco=smoothstep(.43,.6,clumps.g*.5+grove.b*.22+chips.r*.28);
+    float ralo=smoothstep(.53,.66,clumps.r*.5+chips.g*.3+grove.g*.2);
+    vec3 prado=mix(vec3(dot(base,vec3(.32,.56,.12))),base,.72)*vec3(.95,.9,.92);
+    prado=mix(prado,prado*vec3(1.38,1.05,.95),seco*.8);
+    prado=mix(prado,vec3(.29,.225,.14),ralo*.38);
+    float brizna=smoothstep(.3,.7,fino.g*.55+hebra.g*.45);
+    prado*=mix(1.,.62+.76*brizna,.25+.75*junto);
+    vec3 suelto=mix(vec3(dot(base,vec3(.3,.5,.2))),base,.8);
+    suelto*=vec3(1.)+vec3(.34,.3,.25)*(clumps.r-.5)*2.+(grove.r-.5)*.5;
+    suelto=mix(suelto,mix(vec3(.2,.185,.082),vec3(.35,.3,.165),chips.b),seco*(.34+.3*smoothstep(.4,.62,fino.g)));
+    // De cerca, matas ralas y guijarros con su sombra.
+    float brote=smoothstep(.5,.6,fino.r*.42+clumps.g*.33+chips.g*.25)*smoothstep(.36,.6,hebra.g);
+    float canto=smoothstep(.62,.72,fino.g*.7+hebra.r*.3),hoyo=1.-smoothstep(.28,.42,fino.g);
+    suelto=mix(suelto,vec3(.19,.19,.075)*(.6+.9*hebra.g),brote*.72*(.3+.7*junto));
+    suelto*=1.+junto*(.3*canto-.3*hoyo)+(.25+.75*junto)*.5*(fino.b-.5);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(suelto,prado,hierba),1.-upland);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(tierra,mata,cubre)*(.8+.42*chips.g),ladera*.86);
     diffuseColor.rgb=mix(diffuseColor.rgb,ridge*detail*shade,upland*${backdrop?'1.':'.79'});
     if(flightExtent.y>.001){
       float distanceXZ=distance(field,cameraPosition.xz);

@@ -1,6 +1,6 @@
 import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPaso} from './viario/d8/rasante.js'
-import {sueloN340} from './viario/n340/terreno.js'
+import {sueloN340,matorral} from './viario/n340/terreno.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
@@ -8,6 +8,7 @@ import {lotColours} from './parcelasA/suelo.js'
 import {exteriors} from './parcelasA/exterior.js'
 import {besideWalls} from './costuras/copas.js'
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
+import {labra} from './suelo.js'
 import {numberTiles} from './enamel.js'
 import {limestone} from './limestone.js'
 import {brickwork} from './brickwork.js'
@@ -128,7 +129,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const p of map.pools||[])if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
-  const ground=new Surface(),forest=trees(root)
+  const ground=new Surface(),forest=trees(root),taludes=[]
+  ground.luces=[]
   const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
@@ -181,6 +183,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     const corridor=height.corridor
     if(sueloN340(ground,x,z,color,height)){
       // Terreno ajustado a los taludes y muros del enlace de Heliòpolis.
+      taludes.push([x,z])
     }else if(corridor&&corridor.distance(u,v)<14||cercaTalud(u,v,6.3)||cercaPretil(u,v,6.3)||cercaDesnivel(u,v,6.3)||cercaPaso(u,v,6.3)){
       const center=pt(u,v)
       const corners=[[x,z],[x,z+6],[x+6,z+6],[x+6,z]]
@@ -299,6 +302,11 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(detailed(x,z)||canopy.some(([u,v])=>(x-u)**2+(z-v)**2<15))continue
     tree(x,z,h,'garden')
   }
+  // Con su propio azar, para no mover el resto de lo plantado.
+  const matas=random((cx*389+cz*911+17)>>>0)
+  for(const [x,z] of taludes)matorral(x,z,height,matas,(u,y,v,h,w)=>{
+    if(!solid(u,v,h)&&!roadAt(u,v,h+.3))forest.add(u,y,v,h,'scrub',w)
+  })
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
   for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)
   if(cell.pools.length){
@@ -339,6 +347,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
    if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE)
+   for(const [i,...n] of ground.luces)n.forEach((v,k)=>m.geometry.attributes.normal.setXYZ(i+k,...v))
+   ground.luces.length=0
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
@@ -357,7 +367,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     ctx.closePath()
     const plan=floor.get(p)
     if(plan)paintCourt(ctx,plan)
-    else ctx.fill()
+    else{ctx.fill();labra(ctx,k,p,[cx-2,cz-2,cx+SIZE+2,cz+SIZE+2])}
    }
    lotColours(ctx,cell.beds)
    // Carry hedge lines and canopy contact to the low-poly view even

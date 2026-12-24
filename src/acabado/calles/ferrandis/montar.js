@@ -5,14 +5,13 @@ import {offset,localPoint} from '../../../ratlla.js'
 import {inland} from '../../../terrers.js'
 import {Obra,OBRA as O,materialObra,encendido} from './obra.js'
 import {firme,losa,rect} from './firme.js'
-import {palmeras} from './palmeras.js'
 import {arena,materialArena} from './arena.js'
 import {matas} from './matas.js'
 import {cierre,murete,tubos} from './muros.js'
 import {Letreros} from './letreros.js'
 
 // Lo común a todos los tramos de Ferrandis Salvador: suelo de la avenida,
-// palmeras, farolas, cierres, patios hundidos y la arena que se mete en el paseo.
+// farolas, cierres, patios hundidos y la arena que se mete en el paseo.
 // Cada tramo añade lo suyo con `propio`. Los planos son los del juego: no se
 // mueve ni un cierre ni una huella.
 let obraMat,arenaMat
@@ -21,12 +20,11 @@ const piezas=new Set([box,tube,cone,ball])
 let censo
 function sueltas(scene){
  if(censo)return censo
- censo={copas:[],lisas:[],setos:[]}
+ censo={setos:[]}
  scene.traverse(q=>{
    if(!q.isInstancedMesh)return
-   if(q.geometry.name==='Palmera.Tronco'&&!/^Gráficos/.test(q.parent?.name))censo.copas.push(q)
    if(q.userData.detail===undefined)return
-   if(q.geometry===tube)censo.lisas.push(q);else if(q.geometry.name==='Seto.Copa')censo.setos.push(q)
+   if(q.geometry.name==='Seto.Copa')censo.setos.push(q)
  })
  return censo
 }
@@ -42,7 +40,7 @@ function calentar({scene,renderer,camera},mallas){
  }))
  renderer.compileAsync(g,camera,scene).catch(()=>{})
 }
-export function avenida({z0,z1,arena:playa,especie,propio}){
+export function avenida({z0,z1,arena:playa,propio}){
  return function* montar(ctx){
    const {scene,map,mat,small,camera,s,almacen}=ctx,survey=map.street||map.inland,{height,terrers:plan,eurosol}=survey,r=random(Math.round(z0*7))
    obraMat??=materialObra(mat.uniforms,small);arenaMat??=materialArena(mat.uniforms,small)
@@ -109,23 +107,9 @@ export function avenida({z0,z1,arena:playa,especie,propio}){
    if(propio)yield* propio({o,rotulos,plantas,quita,height,plan,survey,r,s,small,offset,duros})
    yield
    for(const b of map.buildings){const [x,z]=b.p[0];if(x<-400||z<z0-60||z>z1+60)continue;const [t,d]=tz(x,z);if(t>z0-40&&t<z1+40&&d>4&&d<70)edificios.push(b.p)}
-   // Palmeras: donde están las del juego, con su altura.
-   const palmas=[],{copas,lisas,setos}=sueltas(scene)
+   const {setos}=sueltas(scene)
    yield
-   const m=new T.Matrix4(),p=new T.Vector3(),e=new T.Vector3(),g=new T.Quaternion(),vistas=new Set()
-   for(const q of copas)for(let i=0;i<q.count;i++){
-     q.getMatrixAt(i,m);m.decompose(p,g,e);if(p.z<z0-30||p.z>z1+30||e.y<2)continue
-     const pie=new T.Vector3(0,-.5,0).applyMatrix4(m),[t,d]=tz(pie.x,pie.z);if(!en(t)||d<-60||d>70)continue
-     const k=pie.x.toFixed(1)+pie.z.toFixed(1);if(vistas.has(k))continue;vistas.add(k)
-     palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],especie:especie?.(t,d,e.y,r)??(e.y>8.6||d>25?'datilera':'canaria')})
-   }
-   yield
-   // Las de la playa son de otra hechura: tronco liso de 20 cm.
-   for(const q of lisas)for(let i=0,a=q.instanceMatrix.array;i<q.count;i++){
-     const z=a[i*16+14],x=a[i*16+12];if(z<z0-20||z>z1+20||x<plan.at(z,0)[0]||x>plan.at(z,130)[0])continue
-     q.getMatrixAt(i,m);m.decompose(p,g,e);if(Math.abs(e.x-.2)>.002||Math.abs(e.z-.2)>.002||e.y<3.8)continue
-     const pie=new T.Vector3(0,-.5,0).applyMatrix4(m),[t]=tz(pie.x,pie.z);if(en(t))palmas.push({x:pie.x,y:pie.y,z:pie.z,h:e.y,fin:[p.x*2-pie.x,p.z*2-pie.z],lisa:true,especie:'datilera'})
-   }
+   const m=new T.Matrix4(),p=new T.Vector3(),e=new T.Vector3(),g=new T.Quaternion()
    // Matas de bola del juego: ramas de verdad en el mismo sitio y talla.
    const seto=q=>q.geometry.name==='Seto.Copa',maceta=new Set()
    for(const q of setos)for(let i=0;i<q.count;i++){
@@ -133,8 +117,6 @@ export function avenida({z0,z1,arena:playa,especie,propio}){
      maceta.add(p.x.toFixed(2)+p.z.toFixed(2));const giro=new T.Euler().setFromQuaternion(g,'YXZ').y,l=Math.max(1,Math.round(e.z/1.1))
      for(let j=0;j<l;j++){const v=((j+.5)/l-.5)*e.z*1.2,x=p.x+Math.sin(giro)*v,z=p.z+Math.cos(giro)*v;plantas.lista.push({x,z,y:p.y-e.y*.45,ancho:Math.max(.3,e.x*.58),alto:Math.max(.3,e.y*.95),tono:d>12?'#b9c08f':undefined})}
    }
-   yield
-   const bosque=yield* palmeras(ctx,palmas,'Ferrandis '+z0)
    yield
    const verde=matas(ctx,plantas.lista,'Ferrandis '+z0)
    yield
@@ -150,19 +132,17 @@ export function avenida({z0,z1,arena:playa,especie,propio}){
    const guardado=almacen(),casillas=new Map()
    for(const q of fuera)for(let i=Math.floor((q.x-q.R)/8);i<=(q.x+q.R)/8;i++)for(let j=Math.floor((q.z-q.R)/8);j<=(q.z+q.R)/8;j++){const k=i*4096+j;casillas.has(k)?casillas.get(k).push(q):casillas.set(k,[q])}
    const tapa=(x,y,z,rotulo)=>casillas.get(Math.floor(x/8)*4096+Math.floor(z/8))?.some(q=>{const u=x-q.x,v=z-q.z,h=y-height(q.x,q.z);return h>q.y0&&h<q.y1&&(!rotulo||q.rotulo)&&Math.abs(u*q.c-v*q.s)<q.w&&Math.abs(u*q.s+v*q.c)<q.l})
-   const cajaZ=[z0-40,z1+40],hoja=q=>/^Palmera\./.test(q.geometry.name)
+   const cajaZ=[z0-40,z1+40]
    yield* guardado.apartar(scene,(x,z)=>z>cajaZ[0]&&z<cajaZ[1]&&x>-420&&x<1100,(q,x,y,z)=>{
      if(q.userData.detail===undefined)return false
      if(seto(q))return maceta.has(x.toFixed(2)+z.toFixed(2))
-     if(palmas.some(a=>a.lisa&&(Math.hypot(a.fin[0]-x,a.fin[1]-z)<.12&&Math.abs(y-a.y-a.h)<.5||q.geometry===tube&&Math.hypot((a.x+a.fin[0])/2-x,(a.z+a.fin[1])/2-z)<.03)))return true
-     if(hoja(q)||q.geometry===ball)if(palmas.some(a=>Math.hypot(a.fin[0]-x,a.fin[1]-z)<.32&&(q.geometry!==ball||y-a.y>a.h*.8)||hoja(q)&&Math.hypot(a.x-x,a.z-z)<.45))return true
      return piezas.has(q.geometry)&&!!tapa(x,y,z)
    })
    const planos=scene.children.filter(q=>q.isMesh&&!q.isInstancedMesh&&q.geometry.type==='PlaneGeometry'&&q.material.isMeshBasicMaterial&&tapa(q.position.x,q.position.y,q.position.z,true))
-   return {malla,manto,bosque,verde,letras,guardado,palmas,
-     activar(si){for(const q of nuevas)q.visible=si;if(verde)verde.visible=si;bosque?.ver(si);guardado.poner(!si);for(const q of planos)q.visible=!si},
-     actualizar(rhythm){encendido.value=1-rhythm.light;bosque?.actualizar(s.t,camera);if(letras)letras.material.emissiveIntensity=.42*(1-rhythm.light)},
-     soltar(){this.activar(false);for(const q of nuevas){scene.remove(q);q.geometry.dispose()}if(letras){letras.material.map.dispose();letras.material.dispose()}if(verde){scene.remove(verde);verde.dispose()}bosque?.soltar()}}
+   return {malla,manto,verde,letras,guardado,
+     activar(si){for(const q of nuevas)q.visible=si;if(verde)verde.visible=si;guardado.poner(!si);for(const q of planos)q.visible=!si},
+     actualizar(rhythm){encendido.value=1-rhythm.light;if(letras)letras.material.emissiveIntensity=.42*(1-rhythm.light)},
+     soltar(){this.activar(false);for(const q of nuevas){scene.remove(q);q.geometry.dispose()}if(letras){letras.material.map.dispose();letras.material.dispose()}if(verde){scene.remove(verde);verde.dispose()}}}
  }
 }
 export {collides,murete}

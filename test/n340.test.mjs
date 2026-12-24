@@ -10,7 +10,7 @@ import {encadena,calzadas,libres} from '../src/viario/carretera/tronco.js'
 import {bionda,barrera,barandilla,solidoLineal} from '../src/viario/carretera/barreras.js'
 import {vista as alta} from '../src/viario/carretera/vista.js'
 import {paso,cotaPuente,cercaParreta,obra,enVano,muretes} from '../src/viario/n340/nivel.js'
-import {sueloN340} from '../src/viario/n340/terreno.js'
+import {sueloN340,matorral} from '../src/viario/n340/terreno.js'
 import {puente,bajoPuente,norteTronco,surTronco,ramales} from '../src/viario/n340/trazas.js'
 import {ramalesH,ramalesMenores,anilloH,anilloP,brazosH,brazosP} from '../src/viario/n340/secciones.js'
 
@@ -145,4 +145,20 @@ test('N-340 · el terreno ajustado queda dentro del enlace y se une al natural s
  }
  for(const {eje,z} of ramales)assert.ok(Math.abs(height(...eje.at(eje.length/2))-z(eje.at(eje.length/2)[1]))<.6)
  assert.ok(cotaPuente(0)>25)
+})
+
+test('N-340 · los taludes comparten la luz entre celdas y las matas dejan libre la calzada',()=>{
+ const capa={p:[],luces:[],tri(...q){for(const v of q.slice(0,3))this.p.push(...v)},quad(){}},vistas=new Map()
+ for(let x=-1344;x<-1308;x+=6)for(let z=3060;z<3120;z+=6)sueloN340(capa,x,z,'#fff',height)
+ for(const [i,...n] of capa.luces)n.forEach((v,k)=>{
+   assert.ok(Math.abs(Math.hypot(...v)-1)<1e-6&&v[1]>.4)
+   const c=capa.p.slice(3*(i+k),3*(i+k)+3).map(q=>q.toFixed(3)).join()
+   if(vistas.has(c))assert.deepEqual(v,vistas.get(c),'Costura en '+c);else vistas.set(c,v)
+ })
+ assert.ok(vistas.size>300)
+ let n=0,semilla=1;const azar=()=>(semilla=semilla*16807%2147483647)/2147483647
+ for(let x=-1410;x<-1290;x+=6)for(let z=3000;z<3180;z+=6)matorral(x,z,height,azar,(u,y,v,h)=>{
+   n++;assert.ok(!obra.dentro(u,v)&&Math.abs(y+.3-height(u,v))<.01&&h<1.4)
+ })
+ assert.ok(n>20)
 })

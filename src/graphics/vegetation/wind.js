@@ -1,3 +1,4 @@
+import {luzDeHoja} from '../../flora/lamina.js'
 import {extend,inject} from '../materials/shader.js'
 
 // Drive colour and shadow in world metres. Keep the stem, the rachis origin
@@ -25,7 +26,7 @@ export function wind(){
        #endif
      `)
    }
-   extend(material,'viento-'+kind,deform)
+   extend(material,'viento-'+kind,shader=>{deform(shader);if(kind==='spray')luzDeHoja(shader,384,.3)})
    extend(depth,'viento-'+kind,deform)
  }
  return {decorate,update(time,enabled){clock.value=time;gain.value=enabled?1:0}}

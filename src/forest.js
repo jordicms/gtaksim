@@ -1,57 +1,11 @@
 import * as T from 'three'
-import {Surface,texture} from './art.js'
+import {Surface} from './art.js'
+import {siluetas} from './flora/follaje.js'
 import {pairInstances} from './instances.js'
 import {random} from './geo.js'
 
-// One shared atlas. Each cell is drawn at startup from seeded branch clusters.
-// Crossed planes preserve a silhouette from any direction, including reflections.
-export function treeAtlas(){
- const map=texture(ctx=>{
-  const r=random(18231)
-  for(let cell=0;cell<4;cell++){
-   ctx.save()
-   ctx.translate(512*(cell%2),512*Math.floor(cell/2))
-   const shrub=cell===3,fruit=cell===2,spire=cell===1
-   const wood=(x,y,X,Y,w)=>{
-    ctx.strokeStyle='#594637'
-    ctx.lineWidth=w
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()
-    ctx.strokeStyle='#856849';ctx.lineWidth=w*.26
-    ctx.beginPath();ctx.moveTo(x-2,y);ctx.lineTo(X-2,Y);ctx.stroke()
-   }
-   const fork=shrub?464:spire?452:fruit?366:300
-   const clusters=[]
-   for(let j=0;j<(shrub?17:spire?25:13);j++){
-    const u=j/6-1
-    const x=shrub?72+368*r():spire?256+(r()-.5)*(199-j*7):256+u*164
-    const y=shrub?122+r()*245:spire?376-13*j:fruit?110+r()*153+u*u*45:91+r()*75+u*u*46
-    const joint=256+(x-256)*.52+r()*24-12
-    wood(258,fork,joint,(fork+y)*.54,shrub?5:9)
-    wood(joint,(fork+y)*.54,x,y,5)
-    clusters.push([x,y])
-    if(shrub)clusters.push([x,y+55])
-   }
-   if(!shrub){wood(256,512,250,404,17);wood(250,406,258,fork,14)}
-   clusters.sort((a,b)=>b[1]-a[1])
-   for(const [x,y] of clusters){
-    const hue=fruit?89:shrub?69:spire?104:91
-    for(let j=0;j<68;j++){
-     const a=r()*Math.PI*2,d=Math.sqrt(r()),u=x+Math.sin(a)*d*(spire?28+y*.19:58),v=y+Math.cos(a)*d*(fruit?69:52)
-     const lum=19+(y-v)*.135+r()*14
-     ctx.fillStyle='hsl('+hue+' 29% '+lum+'%)'
-     ctx.beginPath();ctx.ellipse(u,v,13+r()*10,8+r()*9,r()-.5,0,Math.PI*2);ctx.fill()
-     for(let k=0;k<8;k++){
-      ctx.fillStyle='hsl('+(hue+r()*15-12)+' 35% '+(lum+6+r()*17)+'%)'
-      ctx.beginPath();ctx.ellipse(u+r()*40-20,v-r()*19,2+r()*4,1+r()*3,r()*3,0,Math.PI*2);ctx.fill()
-     }
-    }
-   }
-   ctx.restore()
-  }
- },1024)
- map.wrapS=map.wrapT=T.ClampToEdgeWrapping
- return map
-}
+// Una lámina con las cuatro siluetas. Los planos cruzados se ven desde cualquier lado.
+export const treeAtlas=siluetas
 export function silhouettes(kind){
  const s=new Surface(),shrub=kind==='scrub',orchard=kind==='orchard',spire=kind==='cypress'
  const radius=shrub?.81:orchard?.756:spire?.25:.565
@@ -77,7 +31,7 @@ export const species={
 }
 
 export function woodland(onCompile,props){
- const mat=new T.MeshLambertMaterial({map:treeAtlas(),alphaTest:.32,side:T.DoubleSide})
+ const mat=new T.MeshLambertMaterial({map:treeAtlas(),color:0xbfbfbf,alphaTest:.32,side:T.DoubleSide})
  const distanceLimit={value:450}
  mat.userData.sharedBlock=true
  mat.onBeforeCompile=shader=>{
@@ -94,6 +48,12 @@ export function woodland(onCompile,props){
    #include <beginnormal_vertex>
    objectNormal=normalize(vec3(position.x*.35,1.,position.z*.35));
   `)
+  // Lo transparente de un lienzo es negro: se quita de los bordes al alejarse.
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   diffuseColor.rgb/=max(.25,diffuseColor.a);
+   vec2 pasoS=vMapUv*1024.;
+   diffuseColor.a*=1.+.22*max(0.,.5*log2(max(dot(dFdx(pasoS),dFdx(pasoS)),dot(dFdy(pasoS),dFdy(pasoS)))));
+  `).replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
  }
  const bark=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
  bark.userData.sharedBlock=true
@@ -127,6 +87,8 @@ export function woodland(onCompile,props){
      tmp.position.set(x,y,z);tmp.rotation.y=r()*Math.PI*2
      const shade=.77+r()*.31
      const tint=new T.Color(shade*(.91+r()*.20),shade,.92*shade)
+     // El matorral es más seco que un jardín.
+     if(kind==='scrub'){tint.r*=.86;tint.g*=.74;tint.b*=.78}
      tmp.scale.set(h*width,h,h*width);tmp.updateMatrix()
      low.setMatrixAt(n-1-i,tmp.matrix)
      low.setColorAt(n-1-i,tint)

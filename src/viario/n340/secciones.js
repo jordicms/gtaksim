@@ -1,5 +1,6 @@
 import {abreBocas} from '../lote.js'
 import * as t from './trazas.js'
+import {calleHospital} from './hospital.js'
 
 // N-340 fuera de los lotes D y E: el tronco al norte de Z 271 y al sur de Z 1682,
 // sus ramales, el enlace de Heliòpolis, la carretera de Castelló y las rotondas
@@ -41,7 +42,7 @@ export const caminos=[1536899595,262195562]
 export const perfiles=new Map([
  ...troncoNorte.map(id=>[id,rural(10.6)]),...empalmeD1.map(id=>[id,rural(10.3)]),
  ...[...troncoSur,...enlaceTronco,...troncoFinal].map(id=>[id,rural(12)]),
- ...parreta.map(id=>[id,rural(8.2)]),
+ ...parreta.map(id=>[id,rural(8.2)]),...calleHospital.map(id=>[id,rural(6.4)]),
  ...ramalesH.map(id=>[id,rural(5.4)]),...ramalesMenores.map(id=>[id,rural(5)]),[servicio,rural(4)],
  ...anilloH.map(id=>[id,rural(8.6)]),...anilloP.map(id=>[id,rural(8.6)]),
  ...brazosH.map(id=>[id,rural(4.6)]),[saleSur,rural(5.4)],[llegaSur,rural(7.6)],

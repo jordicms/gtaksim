@@ -168,7 +168,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    const copa=(g,c,x,z,y,...args)=>arbolado.add(g,c,...pt(x,z,y),...args)
    const scale=treeScale(kind)
    const h=2.58+.47*rng()
-   copa(tube,'#765c47',x,z,h*.5,.108,h+.14,.108)
+   copa(tube,'#74685c',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
    if(kind==='segarra'){
      add(tube,'#7c7772',x,z,.026,.577,.046,.577)
@@ -176,7 +176,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    }else block('#7f6d54',x,z,-.022,.88,.084,.88)
    for(let i=0;i<5;i++){
      const a=i*2.39+z,dx=Math.sin(a)*scale,dz=Math.cos(a)*scale
-     copa(tube,'#755842',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)
+     copa(tube,'#736558',x+dx*.32,z+dz*.32,h-.24,.055,1.47,.055,a,.54)
      copa(plants.Seto,i%2?'#cfcd9f':'#a2b896',x+dx*.82,z+dz*.82,h+.95+rng()*.46,1.8*scale,1.63*scale,1.89*scale,a)
    }
  }

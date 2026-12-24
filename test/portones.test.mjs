@@ -141,7 +141,7 @@ test('Los muros comparten la textura de piedra y el relieve, las dos celosías s
    assert.equal(pixels.diffuse[i+3],255)
  }
  assert.ok(shades.size>64&&directions.size>64)
- const props={Seto:new BoxGeometry()},instances={add(){}}
+ const props={Seto:new BoxGeometry(),palmeral:{suelta(){}}},instances={add(){}}
  const finishes={surface:new Surface(),stonework:new Surface(),tiles:new Surface()}
  for(const t of gardens)setbackView(t,instances,instances,props,height,pool,walls,{add(){}},null,finishes)
  for(const skin of Object.values(finishes)){

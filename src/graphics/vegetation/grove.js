@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {random} from '../../geo.js'
+import {luzDeCopa} from '../../flora/follaje.js'
 import {sprig} from './sprig.js'
 
 const {cos,sin,PI}=Math
@@ -17,15 +18,20 @@ class Geometry {
    for(const x of [c.r,c.g,c.b])this.tint.push(Math.round(255*Math.min(1,x*value)))
    return this.points.length/3-1
  }
- mesh(name,map){
+ mesh(name,map,luz){
    const g=new T.BufferGeometry()
    g.setAttribute('position',new T.Float32BufferAttribute(this.points,3))
    g.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
    g.setAttribute('color',new T.Uint8BufferAttribute(this.tint,3,true))
    g.setIndex(this.index)
-   g.computeVertexNormals()
-   const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:map ? .77 : .86,
-     map:map??null,alphaTest:map ? .32 : 0})
+   if(luz){
+     // La hoja recibe la luz de la copa entera, no la de su lámina.
+     const n=[]
+     for(let i=0;i<this.points.length;i+=3)n.push(...luz(at(...this.points.slice(i,i+3))).toArray())
+     g.setAttribute('normal',new T.Float32BufferAttribute(n,3))
+   }else g.computeVertexNormals()
+   const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:map ? .9 : .92,
+     map:map??null,alphaTest:map ? .4 : 0})
    m.name=name
    const mesh=new T.Mesh(g,m)
    mesh.castShadow=mesh.receiveShadow=true
@@ -96,7 +102,7 @@ function pine(wood,leaves,r){
    radii.push((.32-.12*t+.093*(1-t)**9)*scale)
  }
  trunk[0].y=-.048
- limb(wood,trunk,radii,'#79503a',10,.046)
+ limb(wood,trunk,radii,'#8a7767',10,.046)
  const fork=trunk.at(-1)
  for(let i=0;i<3;i++){
    const a=-i*2.1-.4
@@ -106,12 +112,12 @@ function pine(wood,leaves,r){
      branch.push(radial(a,2.2*t*scale,2*sin(t*1.4)*scale).add(fork))
      radii.push((.18-.09*t)*scale)
    }
-   limb(wood,branch,radii,'#875a43',6)
+   limb(wood,branch,radii,'#8f7462',6)
    for(let j=0;j<8;j++){
      const b=a+(j-3.5)*.51
      const start=branch[3+j%3]
      const end=radial(b,.08+r()*.15,.065+.067*r()).add(start)
-     limb(wood,[start,end],[.009,.003],'#755442',3)
+     limb(wood,[start,end],[.009,.003],'#7b6656',3)
      cluster(leaves,end,.125+r()*.046,19,.49,r,.93+Math.min(.18,(end.y-.84)*1.5))
    }
  }
@@ -130,16 +136,16 @@ function olive(wood,leaves,r){
      radii.push(.16-.06*t+.055*(1-t)**6)
    }
    path[0].y=-.065
-   limb(wood,path,radii,'#83745d',9,.109)
+   limb(wood,path,radii,'#857a6a',9,.109)
    for(let j=0;j<5;j++){
      const start=path[6+j%4]
      const angle=a+(j-2)*.5
      const head=radial(angle,.7+r()*.96,2.33+r()*.59)
      const elbow=start.clone().lerp(head,.57).add(radial(angle+.82,.155,-.15))
-     limb(wood,[start,elbow,head],[.092,.071,.032],'#70624a',6)
+     limb(wood,[start,elbow,head],[.092,.071,.032],'#7d7263',6)
      for(let k=0;k<3;k++){
        const end=radial(angle+(k-1)*1.78,.185+r()*.42,.026+r()*.34).add(head)
-       limb(wood,[head,end],[.04,.012],'#796c54',4)
+       limb(wood,[head,end],[.04,.012],'#766c5d',4)
        cluster(leaves,end,.39+r()*.115,12,.98,r,1.09)
      }
    }
@@ -148,12 +154,12 @@ function olive(wood,leaves,r){
 
 function cypress(wood,leaves,r){
  limb(wood,[at(0,-.045,0),at(.033,2,0),at(-.048,4,.03),at(.02,5.84,0)],
-   [.14,.103,.059,.011],'#6b503b',9)
+   [.14,.103,.059,.011],'#7b6a5a',9)
  for(let i=0;i<46;i++){
    const a=i*2.4,t=i/46,h=.55+5.23*t
    const rad=(.38+.13*sin(t*PI))*(1-.88*t**2.25)*(.87+.25*r())
    const end=radial(a,rad,h+.27)
-   limb(wood,[at(0,h,0),end],[.028*(1-.81*t),.006],'#715640',4)
+   limb(wood,[at(0,h,0),end],[.028*(1-.81*t),.006],'#6f5f50',4)
    for(let j=0;j<9;j++){
      const th=a+(j-4)*.69
      const pos=radial(th,.2*rad,h+.045).add(radial(a,rad*.81,0))
@@ -202,6 +208,10 @@ export function blades(low=false,edge=false){
  return mesh
 }
 
+const luces={
+ pine:luzDeCopa(at(.06,.8,0),at(.55,.32,.5)),olive:luzDeCopa(at(0,2.35,0),at(2.4,1.2,2.4)),
+ cypress:luzDeCopa(at(0,2.6,0),at(.8,5.5,.8)),shrub:luzDeCopa(at(0,-.3,0),at(1,.8,1)),hedge:luzDeCopa(at(0,-.3,0),at(1,.8,1))
+}
 export function plant(kind,paint=sprig){
  const scene=new T.Group()
  if(kind==='grass')scene.add(blades())
@@ -214,7 +224,7 @@ export function plant(kind,paint=sprig){
    else throw Error('Especie desconocida '+kind)
    const crown=new T.Group(),stem=wood.mesh('wood')
    stem.name='Fuste';crown.name='Copa'
-   crown.add(leaves.mesh('spray',paint(kind)))
+   crown.add(leaves.mesh('spray',paint(kind),luces[kind]))
    if(kind==='shrub'||kind==='hedge')crown.add(stem)
    else scene.add(stem)
    if(kind==='shrub')crown.add(blades(false,true))

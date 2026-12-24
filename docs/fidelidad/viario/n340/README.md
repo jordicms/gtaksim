@@ -11,6 +11,7 @@ El lote lleva la N-340 fuera de los lotes D y E: de Z −2714 a 271 y de Z 1682 
 | Carretera de Castelló | Dos calzadas de dos carriles, mediana de tierra con matas y farolas dobles. |
 | Rotonda de la Paella | Orla roja, plazoleta con la paella, isletas rojas y carril bici alrededor. |
 | Tronco | Eje, bordes, arcenes, berma de zahorra e hitos. Las líneas se abren en cada cruce. |
+| Paso de Santa Àgueda (−1107, −808) | La calle pasa por debajo de la N-340, junto al hospital. [Fotos y ficha](../../verde/README.md). |
 | Hospital (Z −994…−847) | Carril de salida, cebreados y dos isletas de césped con palmeras. |
 | Gasolinera (Z −649…−610), Costera (Z 4170) y polígono (Z 4708…4892) | Cuñas de asfalto, carril de salida, triángulo pintado y arriate. |
 | Extremo norte (Z −2650…−2440 y −2200…−2120) | La calzada tenía escalones de hasta 6 m. Ahora sube y baja seguida, en desmonte. |
@@ -24,7 +25,6 @@ El lote lleva la N-340 fuera de los lotes D y E: de Z −2714 a 271 y de Z 1682 
 
 ## Pendiente
 
-- Un camino local pasa por debajo de la N-340 en (−1107, −808). En el juego sigue cruzando a nivel.
 - El ramal de la gasolinera baja un 20 % porque sigue el relieve general.
 - Los árboles sueltos del enlace se ven, pero no frenan al coche.
 
@@ -50,4 +50,4 @@ Todas están en `src/viario/carretera/` y se dibujan en lotes. Reciben una vista
 
 ## Comprobado
 
-[Pruebas del lote](../../../../test/n340.test.mjs): los dos niveles, el apoyo de las ruedas al entrar y salir del puente, todos los ramales y rotondas en sus sentidos, las rutas del GPS y el cierre de la malla del terreno.
+[Pruebas del lote](../../../../test/n340.test.mjs) y [del paso del hospital](../../../../test/n340-hospital.test.mjs): los dos niveles, el apoyo de las ruedas al entrar y salir del puente, todos los ramales y rotondas en sus sentidos, las rutas del GPS y el cierre de la malla del terreno.

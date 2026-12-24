@@ -7,6 +7,8 @@ import {trazado} from '../carretera/trazado.js'
 import {cartel} from '../carretera/senales.js'
 import {dibujaIsletas,cuerpos} from '../glorieta.js'
 import * as s from './secciones.js'
+import {calleHospital} from './hospital.js'
+import {alturaTramos,dibujaHospital,solidosHospital} from './hospitalView.js'
 
 // Tronco entre enlaces y ramales menores: hospital (Z −994…−847), gasolineras
 // (−649…−450), camino de la Costera (4170…4195) y polígono (4708…4892).
@@ -32,13 +34,13 @@ const biondas=run=>{
  const e=cadena(s.troncoSur,run)
  return defensas.map(([a,b,k])=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*6.35,-k]})
 }
-export const solidosTramos=plan=>[...cuerpos(isletas),
+export const solidosTramos=plan=>[...cuerpos(isletas),...solidosHospital(),
  ...biondas(id=>plan.runs.get(id)).flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
- const v=vista(base),run=id=>v.viario.runs.get(id)
+ const v=vista(base,alturaTramos(base.height)),run=id=>v.viario.runs.get(id)
  // Cualquier calzada que no sea el propio tronco abre su borde.
- const propias=new Set(s.tronco),otras=[]
+ const propias=new Set([...s.tronco,...calleHospital]),otras=[]
  for(const r of v.map.roads)if(!propias.has(r.id))otras.push({p:run(r.id)?.p||r.p,w:(run(r.id)?.w||r.w)+(r.kind==='track'?.6:0)})
  const pisa=calzadas(otras)
  const norte=cadena([...s.troncoNorte,...s.empalmeD1],run),sur=cadena(s.troncoSur,run),fin=cadena(s.troncoFinal,run)
@@ -67,6 +69,8 @@ export function dibujaTramos(base){
  cebreado(v,[[-1823.6,4759.4],[-1829.6,4772]],[[-1824.6,4759.4],[-1824.6,4770]],{paso:1.6,ancho:.45,avance:.5,espiga:false})
  cuna(v,v.asphalt,[[-1867,4868],[-1851,4834],[-1846,4835],[-1844.6,4846],[-1860,4858]])
  cebreado(v,[[-1851.6,4834],[-1864,4861]],[[-1848.4,4836],[-1854.6,4850.6],[-1863.2,4861]],{paso:3,ancho:.6,avance:1.4})
+
+ dibujaHospital(base,v)
 
  for(const p of arboles)v.planta(...p)
  dibujaIsletas(isletas,v)

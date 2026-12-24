@@ -91,10 +91,10 @@ function avenueTree({local,aparte,height,plants,rng},frame,{size,grass}){
    p(box,ash,0,0,.005,1.39,.075,1.39)
    p(box,'#795738',0,0,.029,1.13,.061,1.13)
  }
- p(tube,'#917356',0,0,h*.5,.165,h+.31,.165)
+ p(tube,'#84776a',0,0,h*.5,.165,h+.31,.165)
  for(let j=0;j<4;j++){
    const a=j*2.39,x=Math.cos(a),z=Math.sin(a)
-   p(tube,'#86694f',x*.34,z*.34,h-.36,.069,1.34,.069,-a,0,-.55)
+   p(tube,'#7b6d60',x*.34,z*.34,h-.36,.069,1.34,.069,-a,0,-.55)
  }
  // The inner volume only shows between the leaves: keep it in their shade.
  const shade=['#34471f','#3b481d','#314a22','#3d4c22'][Math.floor(rng()*4)]

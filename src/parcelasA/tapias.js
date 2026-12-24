@@ -19,7 +19,7 @@ import {segmental,pierLamp,hardware,louvres} from './portones.js'
 import {ringPost} from '../parcelasB3/miradorSalmon.js'
 import {tapered} from '../parcelasB3/perimetros.js'
 import {doubleLoops} from '../parcelasB3/terramarSetos.js'
-import {gardenTree} from '../parcelasB3/copa.js'
+import {gardenTree,palmeraDeFinca} from '../parcelasB3/copa.js'
 import {vine,cornerBoard} from '../parcelasB3/parra.js'
 import {planting} from './plantas.js'
 import {ironwork,tiledHead} from './hierro.js'
@@ -72,7 +72,8 @@ export function boundary(row,kit){
    if(!buried)face(c,null,k,m,b,a)
  }
  const painter={at,grade,face,block,solid,plane}
- if(row.parasols||row.fans)woodland(row,painter)
+ if(row.parasols)woodland(row,painter)
+ for(const [u,d,h,w=1] of row.fans||[]){const [x,z]=point(u,d);palmeraDeFinca(b,x,height(x,z)-.25,z,h+.25,w,u*7+d)}
  if(row.shoots)creepers(row,painter)
  if(row.sheetBack)corrugatedRoof(row,painter)
  if(row.blueVilla)azotea(row,painter)

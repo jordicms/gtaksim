@@ -5,6 +5,7 @@ import {paso,cotaPaso,cercaPaso} from '../d8/rasante.js'
 import {pilares} from '../d8/puente.js'
 import {paso as gimeno,calzada} from '../e2/rasante.js'
 import {paso as parreta,cotaPuente,cercaObra} from '../n340/nivel.js'
+import * as hospital from '../n340/hospital.js'
 import {puente,bajoPuente,norteTronco,surTronco} from '../n340/trazas.js'
 
 // Los tres cortes se resuelven sin obstáculos 2D entre pisos. El resto
@@ -29,7 +30,11 @@ const d={...gimeno,id:101972181,suelo:calzada,pretil:.41,
 const e={...parreta,id:puente,cota:cotaPuente,pretil:.55,
  rampas:new Set([norteTronco,surTronco]),inferiores:new Set([bajoPuente]),nombre:'Enllaç d’Heliòpolis',
  caja:[-1360,-1340,3076,3122]}
-const pasos=[a,b,c,d,e]
+// Junto al hospital: la nacional sobre el Carrer de Santa Àgueda.
+const f={...hospital.paso,id:hospital.puenteHospital,cota:hospital.cotaPuente,pretil:.55,
+ rampas:new Set(hospital.rampasHospital),inferiores:new Set([hospital.bajoHospital]),nombre:'Pas inferior de Santa Àgueda',
+ caja:[-1117,-1095,-820,-793.9]}
+const pasos=[a,b,c,d,e,f]
 
 const zona=p=>p&&pasos.find(({caja:[x,u,z,v]})=>p[0]>x&&p[0]<u&&p[1]>=z&&p[1]<=v)
 const superior=(p,r)=>r?.id===p.id

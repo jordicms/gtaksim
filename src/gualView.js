@@ -11,7 +11,7 @@ import {alley,gate,bays,house} from './gual.js'
 
 const white='#fbfaf3',sand='#e9d8bd',rose='#cb8473',cream='#f3e7d2',stone='#b8afa0',
  coal='#272627',iron='#394045',steel='#727673',silver='#a7aba8',reed='#c48f4f',
- teja='#b95b38',ochre='#d27943',timber='#895133',bark='#725138',red='#c92c24',yellow='#eead2d',
+ teja='#b95b38',ochre='#d27943',timber='#895133',bark='#6f6357',red='#c92c24',yellow='#eead2d',
  amber='#ffdc8c',both=[-1,1],half=PI/2
 
 function tiles(view){
@@ -110,7 +110,7 @@ function tree(view,{p,type,j}){
  const {o,t,b,seto}=kit(view,p),olive=type==='olive'
  const rand=random(233+Math.round(p[0]*73+p[1]*41))
  const h=olive?2.45:2.32+.275*rand()
- const base=olive?'#675746':bark
+ const base=olive?'#7a6f61':bark
  for(const s of both){
    b(iron,0,s*.556,.069,1.153,.047,.046)
    b(iron,s*.556,0,.069,.046,.047,1.153)
@@ -118,7 +118,7 @@ function tree(view,{p,type,j}){
  }
  b('#836750',0,0,.045,1.066,.028,1.072)
  t(base,0,0,h*.41,olive?.172:.103,h*.93,olive?.207:.108,0,.064,.019)
- if(olive)o('#77634b',0,.073,1.453,.271,.412,.245)
+ if(olive)o('#7a6f61',0,.073,1.453,.271,.412,.245)
  for(let i=0;i<(olive?6:4);i++){
    const a=i*2.393+rand()*.221,r=olive?1.26:.823,x=Math.sin(a)*r,z=Math.cos(a)*r
    const high=h+.503+rand()*(olive?1.24:.58)

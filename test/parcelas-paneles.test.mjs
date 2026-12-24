@@ -8,6 +8,7 @@ import {exteriors} from '../src/parcelasA/exterior.js'
 import {boundary} from '../src/parcelasA/tapias.js'
 import {indexPanels} from '../src/parcelasA/paneles.js'
 import {gardenTree} from '../src/parcelasB3/copa.js'
+import {forma} from '../src/flora/palmera.js'
 
 function verify(surface,Index){
  const g=surface.geometry(),old={...g.attributes}
@@ -164,27 +165,19 @@ test('Fincas · todas las macetas reutilizan un perfil sin textura y sin hueco s
  assert.ok(Math.max(...heights)>.55&&Math.max(...heights)<.59)
 })
 
-test('Jardines · las palmeras comparten una copa sin textura y las ramas cortas reutilizan los bloques',()=>{
+test('Jardines · las palmeras son las del resto de la ciudad y las ramas cortas reutilizan los bloques',()=>{
  const crowns=[],stems=[],branches=[],garden=new Surface()
- const b={add(g){(g.name==='Fincas · palmera baja'?crowns:stems).push(g)},block(...p){branches.push(p)}}
+ const b={add(g){(g===forma('canaria',1)[1]?crowns:stems).push(g)},block(...p){branches.push(p)}}
  const kit={b,height:()=>2,garden}
  for(const x of [3,20])gardenTree(kit,x,5,4,1,true)
  assert.equal(crowns.length,2)
- assert.equal(crowns[0],crowns[1])
- assert.equal(crowns[0].attributes.uv,undefined)
- const {position,normal}=crowns[0].attributes
- assert.equal(position.count/3,19*14*2)
- assert.ok(position.array.every(Number.isFinite))
- const xyz=i=>position.array.slice(i*3,i*3+3)
- for(let i=0;i<position.count;i+=6){
-   assert.deepEqual(xyz(i),xyz(i+3))
-   assert.deepEqual(xyz(i+1),xyz(i+4))
-   if(i%(14*6))assert.deepEqual(xyz(i),xyz(i-5))
-   for(const j of [i,i+3])assert.ok(Math.hypot(normal.getX(j),normal.getY(j),normal.getZ(j))>.999)
- }
+ assert.equal(stems.length,2)
+ assert.ok(stems.every(g=>g===forma('canaria',1)[0]))
+ // La de parcela no puede pesar más que la que había: 532 caras de copa y unas 130 de tronco.
+ assert.ok((crowns[0].attributes.position.count+stems[0].attributes.position.count)/3<=662)
  assert.equal(garden.p.length,0)
  gardenTree(kit,2,7,3,1,false)
- assert.equal(stems.length,5)
+ assert.equal(stems.length,3)
  assert.equal(branches.length,8)
  assert.ok(garden.p.length&&garden.p.every(Number.isFinite))
 })

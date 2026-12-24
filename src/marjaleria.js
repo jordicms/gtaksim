@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {Batch,Surface} from './art.js'
+import {Batch,Surface,box,seto} from './art.js'
 import {random,collides,buildingIndex} from './geo.js'
 import {maresHome} from './ratlla.js'
 import {marjal} from './airfield.js'
@@ -68,7 +68,7 @@ export function marjaleria({scene,height,map}){
    }
    if(k==='garden'||k==='allotments'){
      const cx=x+.5*u,cz=z+.5*v
-     b.block(k==='garden'?'#6c8349':'#978462',cx,height(cx,cz)+.22,cz,length,1.08,.67,-Math.atan2(v,u))
+     b.add(k==='garden'?seto:box,k==='garden'?'#6c8349':'#978462',cx,height(cx,cz)+.22,cz,length,1.08,.67,-Math.atan2(v,u))
    }
  }
  b.flush()
