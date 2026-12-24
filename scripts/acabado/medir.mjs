@@ -8,7 +8,9 @@ const [,,que='todo',tipo,sitio='tomas']=process.argv,movil=tipo==='movil'
 // Recorridos rectos: de [x,z] a [x,z].
 const RUTAS={maritim:[-41.7,-300,-44.6,-360],coloma:[-30.5,-1100,-23.4,-1160],tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220]}
 const ruta=RUTAS[sitio];if(!ruta)throw Error('Sitios: '+Object.keys(RUTAS).join(', '))
-const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900})
+const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900,
+ // Nitidez fija: si no, en móvil cambia a mitad de medida y manda más que el acabado.
+ antes:p=>p.addInitScript(()=>{try{localStorage.setItem('brisa-nitidez-1','sharp')}catch{}})})
 const r=await p.evaluate(async ([que,[x0,z0,x1,z1]])=>{
  const {s}=ensayo,{renderer}=__ctx,out=[],pausa=ms=>new Promise(f=>setTimeout(f,ms)),cuadro=()=>new Promise(requestAnimationFrame)
  const luz=acabadoPiloto.farolas?.farolasLuz.value,por=luz?.multiplyScalar

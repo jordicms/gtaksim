@@ -37,4 +37,14 @@ Las vistas largas están en `scripts/acabado/vistas-paseo.mjs` (`coloma-*`).
 
 ## Coste
 
-Alternando con y sin acabado, siempre con otros agentes trabajando en el mismo ordenador. En ordenador, de 0,1 ms menos a 0,6 ms más por cuadro. **En perfil móvil, de 0,3 a 0,6 ms más: pasa del tope de 0,3 ms.** Se dibujan 213 llamadas en vez de 310 en ordenador y 109 en vez de 128 en móvil.
+Alternando con y sin acabado, siempre con otros agentes trabajando en el mismo ordenador. En ordenador, de 0,1 ms menos a 0,6 ms más por cuadro. Se dibujan 213 llamadas en vez de 310 en ordenador y 109 en vez de 128 en móvil.
+
+En perfil móvil, con la nitidez fija a 780 × 1688 (antes cambiaba sola a mitad de medida):
+
+| | Tarjeta | Procesador |
+|---|---:|---:|
+| Esta rama | −0,06 ± 0,05 ms | +0,4 a +0,6 ms |
+| Con el arreglo de llamadas de `movil` | +0,33 a +0,36 ms | de −0,06 a −0,25 ms |
+
+- **Causa del procesador:** lotes vacíos que se preparaban igual, luces apagadas que se mandaban a cada material, y gente y coches colocados dos veces. Los tres los quita la rama de `movil`.
+- **Tarjeta:** queda un poco por encima del tope de 0,3 ms. Medidos uno a uno, ni el suelo, ni la obra, ni los locales, ni la gente llegan solos a 0,15 ms. Una curva de tono más barata y un material sencillo para el suelo y la obra no ahorraban nada (−0,01 ± 0,04 ms) y se han retirado.
