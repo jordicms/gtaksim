@@ -3,6 +3,7 @@ import {trinchera,enTrinchera} from './viario/d8/rasante.js'
 import {desnivel} from './viario/c9/rasante.js'
 import {subida,cercaGimeno} from './viario/e2/rasante.js'
 import {nivelParreta,cercaObra} from './viario/n340/nivel.js'
+import {conSierra} from './viario/ap7/relieve.js'
 import {rasante as nivelMontornes,cercaMontornes} from './viario/h2/rasante.js'
 import {sinEspigon} from './viario/d2/rasante.js'
 import {sinEntrante} from './viario/d5/rasante.js'
@@ -293,8 +294,9 @@ export function elevation(map){
    const t=Math.max(0,1-gap/28)
    return value+(6.51-value)*t*t*(3-2*t)
  })
- const suelo=ladera(map.roads||[],innLevel(map.roads||[],mountain))
- if(!map.roads?.some(r=>r.id===101972181))return suelo
+ const llanura=ladera(map.roads||[],innLevel(map.roads||[],mountain))
+ if(!map.roads?.some(r=>r.id===101972181))return llanura
+ const suelo=conSierra(llanura,surface)
  const montornes=map.roads.some(r=>r.id===24271364)&&nivelMontornes(suelo,mountain.corridor)
  // `lecho` es el terreno al pie de los muros. Lo usa la malla del suelo.
  return Object.assign((x,z)=>{

@@ -1,3 +1,4 @@
+import {bajoSierra,enPasoAP} from './viario/ap7/nivel.js'
 import {localBulbs} from './localLights.js'
 import {signCache} from './signCache.js'
 import {sceneSigns} from './art.js'
@@ -419,7 +420,7 @@ export function buildWorld(scene,map,height,props,options={}){
     const landform=new Surface()
     function point(x,z){
       const h=height(x,z)
-      return [x,h-(map.airfield&&z>4610&&x>480&&h<4?1.17:7),z]
+      return [x,bajoSierra(x,z,h)-(map.airfield&&z>4610&&x>480&&h<4?1.17:7),z]
     }
     for(let x=-9000;x<(map.airfield?3100:2000);x+=50)for(let z=-7000;z<(map.airfield?8200:6400);z+=50){
       if(x>edge(z)-24)continue
@@ -475,7 +476,7 @@ export function buildWorld(scene,map,height,props,options={}){
       if(map.street&&isSection(r,a,b))continue
       for(const [x,z] of lampSites(r,a,b,l)){
         if(inPromenade(x,z)||inTerrers(x,z)||inCorte(x,z)||mapIndex(x,z,.15))continue
-        const replaced=viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
+        const replaced=enPasoAP(x,z)||viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
         // Los caminos rurales no llevan farolas, tampoco al cruzar la franja de la N-340.
         if(!replaced&&!viario?.lots?.some(l=>l.runs.get(r.id)?.sinFarolas)){
           add(tube,'#374857',x,2.62,z,.072,5.24,.072)

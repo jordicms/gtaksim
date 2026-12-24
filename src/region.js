@@ -2,6 +2,7 @@ import {cercaDesnivel} from './viario/d1/rasante.js'
 import {cercaPaso} from './viario/d8/rasante.js'
 import {cercaMontornes} from './viario/h2/rasante.js'
 import {sueloN340,matorral} from './viario/n340/terreno.js'
+import {enPlataforma} from './viario/ap7/nivel.js'
 import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
@@ -152,7 +153,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     return p
   }
   function tree(x,z,h,k){
-   if(gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
+   if(enPlataforma(x,z,3)||gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
    const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
@@ -306,7 +307,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   // Con su propio azar, para no mover el resto de lo plantado.
   const matas=random((cx*389+cz*911+17)>>>0)
   for(const [x,z] of taludes)matorral(x,z,height,matas,(u,y,v,h,w)=>{
-    if(!solid(u,v,h)&&!roadAt(u,v,h+.3))forest.add(u,y,v,h,'scrub',w)
+    if(!solid(u,v,h)&&!roadAt(u,v,h+.3)&&!enPlataforma(u,v,.6))forest.add(u,y,v,h,'scrub',w)
   })
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
   for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)

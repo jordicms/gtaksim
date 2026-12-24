@@ -8,17 +8,19 @@ const chapa='#aeb3b2',poste='#8b9190'
 
 // Bionda de doble onda con postes cada 4 m. `terminal`: 'abatido' clava la
 // punta en el suelo; 'corto' la deja a su altura. `mira` es el lado de los coches.
-export function bionda(v,eje,{desde=0,hasta=eje.length,d=0,mira=-1,terminal='abatido',doble=false}={}){
+// `paso`, metros entre cortes: en una curva muy abierta bastan 8. `postes`, su separación.
+export function bionda(v,eje,{desde=0,hasta=eje.length,d=0,mira=-1,terminal='abatido',doble=false,paso=2,postes=4}={}){
  const g=f(d),largo=hasta-desde,baja=terminal==='abatido'?Math.min(5,largo/3):0
  const alza=s=>baja?Math.min(1,Math.min(s-desde,hasta-s)/baja):1
  // Perfil de la doble onda: [alto, saliente hacia los coches].
  const onda=[[.46,0],[.52,.08],[.6,.08],[.645,.01],[.69,.08],[.77,.08],[.83,0]]
- const e=cortes(desde,hasta,2)
+ // Las puntas llevan su propio corte: si no, un paso largo las alargaría.
+ const e=paso>5&&baja?[desde,...cortes(desde+baja,hasta-baja,paso),hasta]:cortes(desde,hasta,paso)
  for(let i=1;i<e.length;i++)for(const k of doble?[mira,-mira]:[mira]){
    const q=(s,[y,o])=>v.en(eje.at(s,g(s)+k*(o+.07)),y*alza(s)-.05)
    for(let j=1;j<onda.length;j++)v.obra.quad(q(e[i-1],onda[j-1]),q(e[i],onda[j-1]),q(e[i],onda[j]),q(e[i-1],onda[j]),j%2?'#b9bdbb':chapa)
  }
- for(const s of cortes(desde,hasta,4)){
+ for(const s of cortes(desde,hasta,postes)){
    const h=.8*alza(s)
    if(h<.2)continue
    const [x,y,z]=v.en(eje.at(s,g(s)))
@@ -57,10 +59,10 @@ export function barandilla(v,eje,{desde=0,hasta=eje.length,d=0,color='#2f66a5',a
 }
 
 // Contornos sólidos de una defensa o de un muro. Tramos cortos para que sigan
-// las curvas. `falta(x, z)` deja fuera los que pisan un vano: allí los dos
+// las curvas (`paso`, su largo). `falta(x, z)` deja fuera los que pisan un vano: allí los dos
 // niveles comparten la planta y manda `d1/niveles.js`.
-export function solidoLineal(eje,{desde=0,hasta=eje.length,d=0,ancho=.3,falta=()=>false}={}){
- const g=f(d),e=cortes(desde,hasta,4),r=[]
+export function solidoLineal(eje,{desde=0,hasta=eje.length,d=0,ancho=.3,falta=()=>false,paso=4}={}){
+ const g=f(d),e=cortes(desde,hasta,paso),r=[]
  for(let i=1;i<e.length;i++){
    const [a,b]=[e[i-1],e[i]],p=[eje.at(a,g(a)-ancho/2),eje.at(b,g(b)-ancho/2),eje.at(b,g(b)+ancho/2),eje.at(a,g(a)+ancho/2)]
    if(!p.some(q=>falta(...q)))r.push(p)

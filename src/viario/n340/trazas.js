@@ -55,7 +55,8 @@ export const servicio=trazado([[-1331.7,3002.8],[-1317.1,3003.8],[-1306.8,3009.5
 // N-340 en su extremo norte, con la rasante suavizada.
 export const ejeNorte=trazado([[-493.2,-2713.9],[-512,-2682.6],[-535.8,-2654.5],[-567.7,-2623.2],[-602.1,-2600.4],[-646.1,-2580.2],[-721.5,-2559.9],[-762.9,-2544.4],[-798.6,-2525.1],[-828.1,-2501.8],[-856.2,-2471.5],[-877.7,-2440.8],[-899.2,-2390.7]])
 export const ejeNorte2=trazado([[-899.2,-2390.7],[-908.9,-2345.4],[-909.2,-2310.7],[-900.3,-2243.9],[-882.9,-2151.8],[-880,-2106.7]])
-export const cotaNorte2=perfil([[150,52.65],[190,52.1],[216,51.65],[240,50.95],[276,48.95],[290,48.2]])
+// Pasa por debajo de la autopista (Z −2190) con seis metros y medio de desnivel.
+export const cotaNorte2=perfil([[84,57.6],[100,56],[115,54.3],[130,52.9],[150,51.7],[185,50.4],[222,50],[250,49.4],[276,48.8],[290,48.2]])
 export const cotaNorte=perfil([[0,50],[66,51.8],[108,53],[150,55.4],[200,59],[250,62.4],[290,63.8],[330,63.4],[372,61.2],[420,58.6],[480,56],[545,55.9]])
 export const ejeTronco=trazado(tronco),ejeParreta=trazado(parreta)
 export const cotaParreta=(x)=>cotaP(-x)
