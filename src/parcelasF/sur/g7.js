@@ -24,10 +24,10 @@ villa(3479,F,{...plana,tone:'#d5e0e6',puerta:'s',alta:'V1.4 V1'})
 
 // ── Las hileras abandonadas de Torralba y Alcudia: tres plantas blancas, con
 // los huecos tapiados, los balcones sin puertas y el alero de teja parda.
-const ruina={tone:'#e4e0d6',trim:'#cfcac0',teja:'ridge',caida:.2,alero:.3,barro:'#8a6f60',v:'#a9acad',p:'#a9acad',hoja:'lacado',hierro:NEGRO,puerta:undefined,
- lados:lados(r=>r.length>4?{b:'D1#a9acad V1.1',a:'V1.1 V1.1'}:r.length>2.4?{b:'D1.2#a9acad',a:'B1.6'}:{b:'',a:''})}
+const ruina={tone:'#e4e0d6',trim:'#cfcac0',teja:'ridge',caida:.2,alero:.3,barro:'#8a6f60',v:'#a9acad',p:'#a9acad',hoja:'cerrada',hierro:NEGRO,
+ lados:lados(r=>r.length>4?{b:'V1.1 V1.1',a:'V1.1 V1.1'}:r.length>2.4?{b:'V1.2',a:'B1.6'}:{b:'',a:''})}
 for(const cp of [2981,2982,2983,2984,2985,2986,2987,2988,2990,2991,2992,2993,2994,2995,2996,2997])
- villa(cp,F,{...ruina,tejas:por(cp,v=>v.area>25),vol:cada(por(cp,v=>v.levels===3&&v.area<12),{teja:undefined,azotea:'#8a6f60',puerta:'lacado',lados:lados(r=>r.length>3?{b:'D1.6#a9acad',a:'B2'}:{b:'',a:''})})})
+ villa(cp,F,{...ruina,tejas:por(cp,v=>v.area>25),vol:cada(por(cp,v=>v.levels===3&&v.area<12),{teja:undefined,azotea:'#8a6f60',lados:lados(r=>r.length>3?{b:'V1.6',a:'B2'}:{b:'',a:''})})})
 // ── Villamalur
 villa(3009,F,{...base,tone:'#dcb06c',puerta:'n',vol:{7356:{azotea:'#cbb09a',lados:lados(r=>r.length>2.4?{b:'~E2.2'}:{b:''})}}})
 villa(3010,F,{...base,puerta:'n',tejas:[7358],w:'R1.3 G2.4#7a4a34'})

@@ -19,7 +19,7 @@ villa(2867,F,{...base,puerta:'o',zocalo:[GRIS,.8],tejas:[7144]})
 villa(3963,F,{...base,puerta:'s',zocalo:[GRIS,.8]})
 // La torre de mampostería, con su ala larga y el porche.
 villa(2280,F,{tone:'#cdb896',trim:'#dcc8a2',obra:'mamposteria',teja:'ridge',caida:.2,barro:TEJA2,v:PARDO,hoja:'mallorquina',hierro:NEGRO,tejas:[5579,5580,5581,5584],
- lados:lados(r=>r.length>6?{b:'~P1.1 R1.1',a:'~V1'}:r.length>2.4?{b:'R1',a:'V.9'}:{b:'',a:''}),vol:{5583:{azotea:'#c98a6a',lados:lados(r=>r.length>3?{b:'',a:'V.8'}:{b:'',a:''})}}})
+ lados:lados(r=>r.length>10?{b:'~R1.1',a:'~V1'}:r.length>4.5?{b:'P1.1 R1.1',a:'~V1'}:r.length>2.4?{b:'R1',a:'V.9'}:{b:'',a:''}),vol:{...cada([5579,5580,5581,5582,5584,5585],{}),5583:{azotea:'#c98a6a',lados:lados(r=>r.length>3?{b:'',a:'V.8'}:{b:'',a:''})}}})
 // Nave blanca y plana con la cancela de malla.
 villa(2603,F,{...caseta(BLANCO),lados:lados(r=>r.length>7?{b:'~G2.6 v.6'}:r.length>3.5?{b:'P1'}:{b:''})})
 villa(2590,F,{...caseta(BLANCO),lados:lados(r=>r.length>6?{b:'P1 R1.1'}:r.length>3?{b:'R1.1'}:{b:''})})
