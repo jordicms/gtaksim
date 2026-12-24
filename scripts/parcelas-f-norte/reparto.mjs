@@ -35,5 +35,5 @@ export const grupos={
   '-7,13':[3583,3589,4574]
  }
 }
-export const hechos=['g1','g2']
+export const hechos=['g1','g2','g3']
 export const celdas=new Map(hechos.flatMap(g=>Object.entries(grupos[g]).flatMap(([c,l])=>l.map(cp=>[cp,c]))))

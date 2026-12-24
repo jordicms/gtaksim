@@ -15,5 +15,13 @@ const vistas=[
 {"id":"n2-almenara","cell":"Grupo 2","title":"Almenara","solo":false},
 {"id":"n2-albors","cell":"Grupo 2","title":"L'Albors","solo":false},
 {"id":"n2-vinaros","cell":"Grupo 2","title":"Vinaròs y Florida","solo":false},
-{"id":"n2-alcora","cell":"Grupo 2","title":"L'Alcora y el Sigalero","solo":false}
+{"id":"n2-alcora","cell":"Grupo 2","title":"L'Alcora y el Sigalero","solo":false},
+{"id":"n3-serra","cell":"Grupo 3","title":"Serra d'Espadà","solo":false},
+{"id":"n3-albors","cell":"Grupo 3","title":"L'Albors y la Sénia","solo":false},
+{"id":"n3-borriol","cell":"Grupo 3","title":"Borriol","solo":false},
+{"id":"n3-sigalero","cell":"Grupo 3","title":"El Sigalero y Cabanes","solo":false},
+{"id":"n3-agustina","cell":"Grupo 3","title":"Agustina d'Aragó","solo":false},
+{"id":"n3-jaume","cell":"Grupo 3","title":"La Gran Avinguda","solo":false},
+{"id":"n3-valor","cell":"Grupo 3","title":"Enric Valor","solo":false},
+{"id":"n3-mechain","cell":"Grupo 3","title":"Las hileras de Méchain","solo":false}
 ]
