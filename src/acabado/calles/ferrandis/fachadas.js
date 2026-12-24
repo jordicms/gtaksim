@@ -62,6 +62,8 @@ const zonas=[
  // Muros ciegos de la galería del 124.
  [[-227,-211,1624,1644],0,()=>({tone:'#efe9da',trim:'#f7f2e6',source:'estimado',plain:true,ground:[],upper:[],eave:.08})],
  [[-186,-168,2150,2170],4,ladrilloRojo],[[-186,-168,2172,2192],4,claro],[[-160,-124,2284,2324],4,claro],
+ // Comedor del Trinimar: el juego ya lo pintaba acristalado.
+ [[14,34,2752,2776],0,({L,desde})=>({tone:'#ead6ab',trim:'#f4ead2',source:'estimado',plain:true,eave:.12,dado:['#cfb07f',.6],upper:[],ground:desde>.9||L<2.6?[]:reparte(L-.4,4.2).map(t=>[t,2.9,'vitrinas',.72,2.6])})],
  // Al norte y al sur se ven de lejos: bloques de vacaciones claros y de ladrillo.
  [[-246,-216,1623,1640],4,claro],[[-242,-222,1660,1722],4,ladrillo],[[-246,-222,1735,1752],4,claro],[[-225,-205,1565,1606],4,claro]
 ]

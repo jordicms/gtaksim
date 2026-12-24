@@ -34,4 +34,5 @@ import ferrandis170 from './ferrandis-170/calle.js'
 import ferrandis186 from './ferrandis-186/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
- sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual]
+ sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
+ ferrandis94,ferrandis110,ferrandis170,ferrandis186]

@@ -1,12 +1,16 @@
 # Avinguda de Ferrandis Salvador y su paseo
 
-Hecho de Z 1600 a Z 2300, unos 700 m seguidos: del 124 a la galería del 152, con la playa que tienen delante. Son tres tramos, cada uno con su ficha, y solo se carga lo cercano.
+Hecho de Z 1045 a Z 2845, unos 1.800 m seguidos, con el paseo y la playa que tienen delante. Son siete tramos, cada uno con su ficha, y solo se carga lo cercano.
 
 | Tramo | Carpeta | Acabado |
 |---|---|---|
+| Norte, hasta el 94 | `ferrandis-94` | Con las piezas comunes |
+| Del 94 al 124 | `ferrandis-110` | Con las piezas comunes |
 | Eurosol, 134 a 141 | `ferrandis-eurosol` | Completo, mirado de cerca |
 | Galería del 124 | `ferrandis-124` | Con las piezas comunes. Falta detalle propio |
 | Palmeral y galería del 152 | `ferrandis-152` | Con las piezas comunes. Falta detalle propio |
+| Del 158 al 174 | `ferrandis-170` | Con las piezas comunes |
+| Del 176 al 190 | `ferrandis-186` | Con las piezas comunes |
 
 Vistas: `node scripts/acabado/foto.mjs scripts/acabado/vistas-ferrandis.json 01`.
 
@@ -20,6 +24,24 @@ Vistas: `node scripts/acabado/foto.mjs scripts/acabado/vistas-ferrandis.json 01`
 | ![Galería del 124](ferrandis-galeria-124-antes.jpg) | ![Galería del 124](ferrandis-galeria-124-despues.jpg) |
 | ![El Palmeral](ferrandis-palmeral-antes.jpg) | ![El Palmeral](ferrandis-palmeral-despues.jpg) |
 | ![Belumar, al atardecer](ferrandis-belumar-tarde-antes.jpg) | ![Belumar, al atardecer](ferrandis-belumar-tarde-despues.jpg) |
+
+## Tramos del norte y del sur
+
+Vistas `fer-*` de `scripts/acabado/vistas-calles-3.mjs`. El «antes» es la versión anterior con el acabado puesto (`0ff9a3b3`).
+
+| Antes | Después |
+|---|---|
+| ![Tapias del norte](fer-94-2-antes.jpg) | ![Tapias del norte](fer-94-2-despues.jpg) |
+| ![Setos del norte](fer-94-3-antes.jpg) | ![Setos del norte](fer-94-3-despues.jpg) |
+| ![Del 94 al 124](fer-110-antes.jpg) | ![Del 94 al 124](fer-110-despues.jpg) |
+| ![Llegada al 124](fer-110-2-antes.jpg) | ![Llegada al 124](fer-110-2-despues.jpg) |
+| ![El 158](fer-158-antes.jpg) | ![El 158](fer-158-despues.jpg) |
+| ![El 170](fer-170-antes.jpg) | ![El 170](fer-170-despues.jpg) |
+| ![Trinimar](fer-186-antes.jpg) | ![Trinimar](fer-186-despues.jpg) |
+| ![El 170, de noche](fer-noche-170-antes.jpg) | ![El 170, de noche](fer-noche-170-despues.jpg) |
+
+- **Hecho:** aceras, carril bici, bordillos, farolas, tapias y setos, arena sobre el paseo, y unas 1.000 caras en volumen. Tienen interior los locales de los datos: la farmacia del 94, los del 158 al 174 y los del 184 al 188.
+- **Estimado:** huecos y colores de las casas sin registro medido, y el comedor acristalado del Trinimar.
 
 ## Hecho
 
@@ -38,7 +60,7 @@ Vistas: `node scripts/acabado/foto.mjs scripts/acabado/vistas-ferrandis.json 01`
 
 ## Pendiente
 
-- **Resto de la avenida:** al norte de Z 1600 y al sur de Z 2300. En esos dos cortes se nota el cambio de color del carril bici.
+- **Resto de la avenida:** al norte de Z 1045 y al sur de Z 2845 el juego no la tiene medida. En esos dos cortes se nota el cambio de color del carril bici.
 - **124 y 152:** escaleras, barandillas y toldos siguen siendo los del juego. También los muros de piedra de las villas.
 - **Paradas de bus, pinos y grúa:** siguen siendo los de siempre.
 - **Escalera del patio del 140:** en el móvil parpadean los peldaños. Ya pasaba antes.
