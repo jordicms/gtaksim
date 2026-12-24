@@ -1,6 +1,6 @@
 # Móvil: qué frenaba el juego y cuánto se ha ganado
 
-Lo que frena un teléfono es el procesador, no la gráfica: bajar puntos casi no ayudaba. Se ha quitado trabajo que no se veía, y las fotos de antes y después salen iguales.
+En el móvil imitado, lo que frena es el procesador: bajar puntos casi no ayudaba. En el iPhone real está por confirmar; lo dirá el medidor. Se ha quitado trabajo que no se veía, y las fotos de antes y después salen iguales.
 
 ## Antes y después
 
