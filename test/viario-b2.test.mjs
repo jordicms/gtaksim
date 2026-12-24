@@ -47,7 +47,8 @@ test('B2 ocupa sus seis casillas y no pisa los lotes A ni B1',()=>{
  assert.ok(a.d1)
  assert.equal(lotAt(a,-1300,500),a.d1)
  assert.equal(lotAt(a,-1620,500),a.d1)
- assert.equal(lotAt(a,-1620.01,500),undefined)
+ // Al otro lado de la raya empieza Montemolino.
+ assert.equal(lotAt(a,-1620.01,500),a.g1);assert.ok(a.g1)
 })
 
 test('Cada eje compartido conserva su perfil al cruzar un límite',()=>{
