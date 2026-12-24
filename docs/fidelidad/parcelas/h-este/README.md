@@ -66,6 +66,26 @@ Casillas −15,13, −15,14, −14,13, −14,14, −13,13 y −13,14.
 - El fondo de la calle de les Cerves (2910) queda sin muro: la calle del mapa lo pisa.
 - Las fincas 2717, 2718, 2744, 2748, 2749 y 2750 dan a la plaza y no llevan cierre. La 256, la 2900 y la 254 tampoco.
 
+## Grupo 4 · Casas del campo
+
+Casillas X −12 a −10, a los dos lados de la autopista.
+
+**Hecho**
+
+- **Fachadas** de 25 fincas: el palacete neogótico entre sus dos almacenes, la finca del portalón de ladrillo, el chalé de piedra clara, los naranjales y las casetas de labor.
+- **Cierres** de 6 fincas, las que dan a un camino del mapa.
+- El depósito de agua (31) mide 2,8 m. El Catastro le daba tres plantas.
+
+**Estimado**
+
+- La altura del depósito, por las fotos de la calle.
+- El cierre de las fincas 35 y 949, y las caras que no dan al camino.
+
+**Pendiente**
+
+- Los muros de las fincas 31, 32, 33, 34, 860, 861, 862, 1034 y 1035. Se entra por pistas que no están en el mapa, así que no se sabe dónde abrir la puerta.
+- Las ventanas apuntadas del palacete salen de medio punto.
+
 ## Cómo se repite
 
 - `node scripts/parcelas-c/plano.mjs scripts/parcelas-h-este/este.mjs` rehace el plano y `node scripts/parcelas-h-este/lindes.mjs este`, los cierres.

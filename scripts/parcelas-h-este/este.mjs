@@ -40,5 +40,6 @@ const fincas=[...celdas.keys()]
 // Casillas terminadas: en ellas no puede quedar ningún edificio sin su fachada.
 export const hechas=new Set(['-15,16','-15,17','-15,18','-14,17','-14,18','-14,19','-13,17','-13,18','-13,19',
  '-15,15','-14,15','-14,16','-13,15','-13,16',
- '-15,13','-15,14','-14,13','-14,14','-13,13','-13,14'])
+ '-15,13','-15,14','-14,13','-14,14','-13,13','-13,14',
+ '-12,16','-12,17','-12,18','-12,19','-11,16','-11,17','-11,18','-10,14','-10,16','-10,17','-10,19'])
 export default {nombre:'la Parreta este',carpeta:'parcelasH/este',sufijo:'HEste',caja:[-2780,-1540,2260,3680],vistas:fincas,fincas,vacios:[5751]}

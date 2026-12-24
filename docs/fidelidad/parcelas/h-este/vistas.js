@@ -23,5 +23,13 @@ const vistas=[
 {"id":"h-25","cell":"3 · Barranquet, Romeral y Cerves","title":"La villa rosa de los arcos","solo":false},
 {"id":"h-26","cell":"3 · Barranquet, Romeral y Cerves","title":"El conjunto blanco de la plaza","solo":false},
 {"id":"h-27","cell":"3 · Barranquet, Romeral y Cerves","title":"La casa del monte","solo":false},
-{"id":"h-28","cell":"3 · Barranquet, Romeral y Cerves","title":"La ladera desde lo alto","solo":false}
+{"id":"h-28","cell":"3 · Barranquet, Romeral y Cerves","title":"La ladera desde lo alto","solo":false},
+{"id":"h-31","cell":"4 · Casas del campo","title":"El palacete y sus almacenes","solo":false},
+{"id":"h-32","cell":"4 · Casas del campo","title":"La casa vieja del camino","solo":false},
+{"id":"h-33","cell":"4 · Casas del campo","title":"El chalé de piedra clara","solo":false},
+{"id":"h-34","cell":"4 · Casas del campo","title":"La casa ocre entre naranjos","solo":false},
+{"id":"h-35","cell":"4 · Casas del campo","title":"La casa blanca de la tapia","solo":false},
+{"id":"h-36","cell":"4 · Casas del campo","title":"La finca grande","solo":false},
+{"id":"h-37","cell":"4 · Casas del campo","title":"El depósito de agua, a su altura real","solo":false},
+{"id":"h-38","cell":"4 · Casas del campo","title":"La autopista y el puente, camino de la Parreta","solo":false}
 ]

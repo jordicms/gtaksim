@@ -177,4 +177,14 @@ barrio('E',[
 ])
 // Zona deportiva: malla alta con seto.
 pon(2666,'E',T,con(malla(bloque,.513),1.613),'G p')
+
+// ── Casas del campo (grupo 4). Solo las que dan a un camino del mapa: a las demás
+// (860, 861, 862, 31, 32, 33, 34, 1034 y 1035) se entra por pistas que no están en él.
+barrio('F',[
+ [948,opaca(cal,1.313,[cal,'barras',1.713]),'C'],
+ [950,{muro:[1.413,.313,careada,'mamposteria'],pilar:pilar(careada,1.913),hoja:[negro,'lisa',1.913]},'C'],
+ [695,{...malla(bloque,.387,gris),jamba:[.513,2.013,'#d9cdb8',tapa],hoja:[negro,'barras',1.913]},'G'],
+ [702,opaca(cal,1.413,[negro,'barras',1.713]),'C']
+])
+barrio('E',[[949,opaca(cal,1.213,[cal,'barras',1.713]),'C'],[35,opaca(cal,1.213,[negro,'barras',1.713]),'C']])
 export const fincas=[...vallas.keys()]

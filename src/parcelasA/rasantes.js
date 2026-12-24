@@ -50,6 +50,8 @@ export function fitGround(block,height){
    const a=block.p[i],b=block.p[(Number(i)+1)%block.p.length]
    if(spec.shelter||spec.joint||spec.stack||spec.enclosed)block.shelter=true
    if(spec.roofTone)block.roofTone=spec.roofTone
+  // Cubierta plana sin color en la ortofoto: la finca dice el suyo.
+  if(spec.losa)block.losa=spec.losa
    // A surveyed roof keeps the photographed cover but not the inferred
    // pitch: neither the family profile nor the four-sided hip bit.
    if(spec.ownRoof){delete block.profile;if(block.roofRecord)block.roofRecord&=~134217728}

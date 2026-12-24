@@ -77,7 +77,7 @@ villa(2690,F,{tone:'#efe6d0',teja:'ridge',barro:PARDA,w:'V1.2',alta:'V1.1',v:PAR
 villa(2691,F,{tone:'#e4d6b6',teja:'hip',barro:PARDA,w:'V1.6',alta:'V1.1',zocalo:[nieve,1],hierro:NEGRO,tejas:[6825]})
 villa(2692,F,{tone:'#efe4c8',trim:nieve,teja:'hip',barro:PARDA,w:'V1.3',alta:'V1.1',v:'#6e4038',hoja:MAL,p:PARDO,tejas:[6829,6830]})
 villa(2693,F,{tone:'#ecdfc0',teja:'ridge',barro:PARDA,w:'V1.2',v:PARDO,hoja:MAL})
-villa(2694,F,{tone:'#6a9c68',trim:nieve,teja:'hip',barro:ROJA,w:'R1.2',alta:'R1.3',reja:'blanco',hoja:MAL,p:BLANCO,cocheras:[6833],tejas:[6833,6835],gira:'n'})
+villa(2694,F,{tone:'#86a884',trim:nieve,teja:'hip',barro:ROJA,w:'R1.2',alta:'R1.3',reja:'blanco',hoja:MAL,p:BLANCO,cocheras:[6833],tejas:[6833,6835],gira:'n'})
 // Convento: paños de cemento, tejados rojos y naves de uralita al fondo.
 villa(2695,F,{tone:'#c4beb0',trim:'#d4cec0',teja:'hip',barro:ROJA,w:'V1.6',alta:'V1.5',puerta:'n',p:NEGRO,vol:{6844:{teja:'ridge',barro:ROJA,lados:lados({b:'~A2'})},6840:{teja:'shed',barro:ROJA,...porche},
  6838:{azotea:'#c6cac9',lados:lados({b:'~v.8'})},6841:{azotea:'#d0d4d5',lados:lados({b:'~v.8'})},6846:{azotea:'#cbd0d0',lados:lados({b:'v.8'})}},tejas:[6844,6840]})
