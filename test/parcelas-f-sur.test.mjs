@@ -56,6 +56,10 @@ test('F sur · no se tapan los edificios ni las tapias con diseño propio',()=>{
  // Los patios de Sarasate, Delibes y los pintores ya traen su tapia.
  const tapias=[...map.street.obstacles.filter(o=>o.patio==='front'),...painterGates(map).obstacles].map(o=>o.p)
  assert.ok(tapias.length>40)
+ // Las hileras de porches (Turina y Machado) tienen jardín, tapia y portón.
+ const jardines=map.street.setbacks.plots.filter(t=>t.home&&enF3(...t.fence[0]))
+ assert.ok(jardines.length>=28)
+ for(const r of rows)for(let u=.15;u<r.length;u+=.3)for(const v of [0,.1,.2])for(const t of jardines)assert.ok(!inside(t.fence,...r.point(u,v)),'Tapia doble '+r.id)
  for(const r of rows)for(let u=.3;u<r.length;u+=.6)for(const p of tapias)assert.ok(!inside(p,...r.point(u,.1)),'Tapia doble '+r.id)
 })
 test('F sur · los cierres no atraviesan las casas ni repiten valla genérica',()=>{

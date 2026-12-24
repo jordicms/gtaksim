@@ -210,21 +210,10 @@ pon(3221,'F','Falla',{...falla('#cf8f7c',pardo),muro:[.913,.213,roca,'mamposteri
 pon([3229,3230,3231,3232,3233,3234,3235,3236,3237],'E','Falla',celosia(cal,cal,[pardo,'barras',1.613]),'p')
 pon([3238,3239,3240,3241,3242,3244,3245,3246],'E','Falla',{...lamas(crema,cal),hoja:[gris,'lamas',1.713]})
 pon(3243,'F','Falla',{...lamas(),hoja:[gris,'lamas',1.713]})
-// La hilera blanca de Turina: zócalo distinto en cada casa y celosía encima.
-// La de Sarasate, 3323 a 3338, ya tiene su tapia en patioRows.js.
+// Turina, 3306 a 3321, y Sarasate, 3323 a 3338, ya tienen su tapia y su portón
+// en rowGardens.js y patioRows.js.
 const verdoso='#3f5f4c',obra=(muro,hoja,tipo=celosia)=>({...tipo(cal,cal,hoja),muro})
-const bl=[cal,'lamasBlancas',1.713],rubia=[.813,.213,roca,'mamposteria'],gres=[.813,.213,'#c9c0b2','mamposteria'],rasilla=[.813,.213,'#c98a6a','ladrillo'],bloque=[.813,.213,'#b9bcbc']
-pon(3306,'F','Turina',con(obra(rasilla,bl)),'p C')
-pon([3307,3308,3309],'F','Turina',obra(gres,bl,(c,r,h)=>balaustre(c,h)))
-pon(3310,'F','Turina',obra(bloque,[rojo,'lamas',1.713]))
-pon(3311,'F','Turina',celosia(cal,cal,['#9a958a','lamas',1.713]))
-pon(3312,'F','Turina',celosia(cal,cal,[cana,'lamas',1.713]))
-pon([3313,3314],'F','Turina',obra([.813,.213,crema],bl))
-pon(3315,'F','Turina',obra(bloque,bl))
-pon([3316,3317],'F','Turina',obra(rubia,bl))
-pon(3318,'F','Turina',obra([.813,.213,'#b39a80','mamposteria'],bl))
-pon([3319,3320],'F','Turina',obra(rasilla,bl))
-pon(3321,'F','Turina',celosia(cal,cal,bl))
+const bl=[cal,'lamasBlancas',1.713],rubia=[.813,.213,roca,'mamposteria']
 pon(3347,'F','Turina',{...barras(cal,gris),muro:[.513,.213,'#b9bcbc']},'p G')
 pon(3349,'F','Turina',obra(rubia,[negro,'lamas',1.713]))
 pon(3350,'F','Turina',obra([.813,.213,'#b39a80','mamposteria'],bl))
