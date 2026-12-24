@@ -15,5 +15,13 @@ const vistas=[
 {"id":"g2-05","cell":"Grupo 2","title":"Mestre Chapí y José Serrano desde el aire","solo":false},
 {"id":"g2-06","cell":"Grupo 2","title":"Mestre Chapí","solo":false},
 {"id":"g2-07","cell":"Grupo 2","title":"Vicent Asensio","solo":false},
-{"id":"g2-08","cell":"Grupo 2","title":"De la Curva a la Ratlla","solo":false}
+{"id":"g2-08","cell":"Grupo 2","title":"De la Curva a la Ratlla","solo":false},
+{"id":"g3-01","cell":"Grupo 3","title":"De Mohíno a Pintor Porcar, desde el aire","solo":false},
+{"id":"g3-02","cell":"Grupo 3","title":"Marjal Blanca","solo":false},
+{"id":"g3-03","cell":"Grupo 3","title":"Marjal Blanca y el Jardí, desde el aire","solo":false},
+{"id":"g3-04","cell":"Grupo 3","title":"Carrer del Jardí","solo":false},
+{"id":"g3-05","cell":"Grupo 3","title":"Avenida de Mohíno","solo":false},
+{"id":"g3-06","cell":"Grupo 3","title":"Riu Millars","solo":false},
+{"id":"g3-07","cell":"Grupo 3","title":"Pintor Porcar, desde el aire","solo":false},
+{"id":"g3-08","cell":"Grupo 3","title":"El Jardí, hacia Sant Joan de Moró","solo":false}
 ]

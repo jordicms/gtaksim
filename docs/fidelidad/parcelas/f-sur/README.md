@@ -8,6 +8,7 @@
 |---|---|---|
 | 1. De Mohíno a Rafael Balaguer | 1,18 · 2,18 · 1,19 · 2,19 · 2,20 · 3,20 · 3,21 · 4,21 | [Hecho](g1.md) |
 | 2. De Rafael Balaguer a la Ratlla | 2,22 · 3,22 · 4,22 · 2,23 · 3,23 · 4,23 | [Hecho](g2.md) |
+| 3. De Mohíno a Pintor Porcar, hacia dentro | −1,18 · 0,18 · 0,19 | [Hecho](g3.md) |
 
 ## Cómo se ha hecho
 

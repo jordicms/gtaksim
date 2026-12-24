@@ -2,9 +2,9 @@ import {dist} from '../../geo.js'
 import * as v from './secciones.js'
 
 // Carril por el que se circula, desde el eje y a la derecha de la marcha.
-const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.curva,.05],[v.senillar,-.35],[v.chapi,1.1],[v.asensio,1],[v.rodrigo,1],[v.serrano,1.1],[v.iturbi,1.3],[v.fortea,1.2],[v.espla,1.3],...v.ramales.map(id=>[id,0])]
-export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,v.fortea,v.espla]
-export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP]
+const carriles=[[v.apostol,-.8],[v.flemingN,0],[v.mohinoMar,.3],[v.hierro,0],[v.curva,.05],[v.senillar,-.35],[v.chapi,1.1],[v.asensio,1],[v.rodrigo,1],[v.serrano,1.1],[v.iturbi,1.3],[v.fortea,1.2],[v.espla,1.3],[v.marjal,1],[v.jardi,-.8],[v.millars,-.8],[v.jardiA,0],[v.jardiB,0],[v.jardiC,0],[v.porcar,-1],[v.porcarMar,1.1],[v.sorolla,1.1],[v.jardiMar,.6],[v.arrossars,-.4],[v.toll,.5],...v.ramales.map(id=>[id,0])]
+export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,v.fortea,v.espla,v.jardiA,v.jardiB,v.jardiC,v.porcar,v.porcarMar,v.sorolla]
+export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD]
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){

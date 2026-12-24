@@ -11,6 +11,9 @@ F3 empieza en Z 3240, donde acaba F2. El paseo de Ferrandis Salvador no entra: y
 | El Bassot, Pintor Tasio, Rafael Balaguer | Dos sentidos, coches a los dos lados, pasos en las bocas |
 | La Curva, el Senillar | Un sentido, coches a uno o dos lados, paso en la boca del paseo |
 | Esplá, Fortea, Iturbi, Serrano, Chapí, Asensio, Rodrigo | Dos sentidos sin acera, de tapia a tapia |
+| Marjal Blanca, el Jardí, Riu Millars | Un sentido sin acera, coches a un lado |
+| Pintor Porcar, Pintor Sorolla | Dos sentidos, acera estrecha solo junto a las casas de Porcar |
+| Avenida de Mohíno, de X −20 a 145 | Dos sentidos, igual que en F2 |
 | Isla del Hierro, el Serradal | Calzada estrecha y acera solo donde la hay |
 
 **Bordillo.** Sale de la distancia medida entre fincas menos la acera, cada 3 m. `node scripts/viario-f3/linderos.mjs` rehace esa medida en `src/viario/f3/linderos.js`.

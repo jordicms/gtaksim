@@ -10,14 +10,17 @@ export const apostol=24037703,flemingN=24872963,flemingC=468909341,flemingB1=468
  mohinoMar=23970962,mohinoB=23970961,mohinoO=24872964,mohinoE=586081239,
  bassot=24038020,tasio=24038002,balaguer=24038001,giraBalaguer=214433960,hierro=297971728,
  serradalN=586081207,serradal=586081222,serradalP=586081208,serradalV=297971731,
- curva=24037978,senillar=24870443,chapi=24037977,asensio=24870461,rodrigo=24870462,serrano=24870442,iturbi=586081197,fortea=24870440,espla=24870439
+ curva=24037978,senillar=24870443,chapi=24037977,asensio=24870461,rodrigo=24870462,serrano=24870442,iturbi=586081197,fortea=24870440,espla=24870439,
+ marjal=24748433,jardi=134576167,jardiMar=24748881,arrossars=24748882,jardiA=24884405,jardiB=24749003,jardiC=24884404,
+ millars=24757063,porcar=134576169,porcarMar=24884467,sorolla=24757467,toll=24748424,mohinoC=23936283,mohinoD=467797840
 
-export const limites=[[140,900,3240,3530],[330,900,3530,3960],[396,900,3960,4330]]
+export const limites=[[140,900,3240,3530],[-205,140,3240,3600],[330,900,3530,3960],[396,900,3960,4330]]
 export const enteras=new Set()
 export const enF3=(x,z)=>limites.some(([a,b,c,d])=>x>=a&&x<b&&z>=c&&z<d)
 export const ejes=new Map()
 
 const fleming=[10,[[3500,2.7],[3960,2.3]],1.6,'b1-eje',[5.1,5.5]]
+const avenida=[10.6,2.05,2.05,'b1-eje',[5.5,5.5]]
 export const calles=new Map([
  [apostol,[4,1.3,.7,'b1',[2.2,2.7]]],
  [flemingN,[6.4,.6,.9,'b1',[4,4.2]]],[flemingC,fleming],[flemingB1,fleming],[flemingB2,fleming],[flemingB3,fleming],[flemingB4,fleming],[flemingS,fleming],
@@ -31,7 +34,14 @@ export const calles=new Map([
  [curva,[7.2,2.4,1.2,'b1',[3.6,3.8]]],[senillar,[3.4,1.2,1.7,'b1',[1.7,3.6]]],
  // Sin acera: la calzada llega a la tapia.
  [chapi,[5,0,0,'b1',[2.6,2.5]]],[asensio,[2.6,0,1.6,'b1',[2.8,1.3]]],[rodrigo,[3.6,1.1,0,'b1',[1.8,2.7]]],
- [serrano,[6.8,.4,.5,'b1',[3.4,4.1]]],[iturbi,[5.6,0,0,'b1',[2.9,2.9]]],[fortea,[5.8,0,0,'b1',[2.9,3.2]]],[espla,[5.4,0,0,'b1',[2.9,2.8]]]
+ [serrano,[6.8,.4,.5,'b1',[3.4,4.1]]],[iturbi,[5.6,0,0,'b1',[2.9,2.9]]],[fortea,[5.8,0,0,'b1',[2.9,3.2]]],[espla,[5.4,0,0,'b1',[2.9,2.8]]],
+ // Hacia dentro: de tapia a tapia, con el agua por el centro y sin acera.
+ [marjal,[5,0,0,'b1',[2.9,3.3]]],[jardi,[5.4,0,0,'b1',[3.1,3.4]]],[millars,[5.6,0,0,'b1',[3.2,3.4]]],
+ [jardiA,[2.6,0,0,'b1',[1.5,1.5]]],[jardiB,[3.4,0,0,'b1',[2,1.9]]],[jardiC,[3.2,0,0,'b1',[1.8,1.7]]],
+ [porcar,[5.2,.9,0,'b1',[3.3,2.1]]],[porcarMar,[5,0,0,'b1',[3.2,2.4]]],[sorolla,[5,0,0,'b1',[3,2.4]]],
+ [jardiMar,[5,1.7,0,'b1',[2.7,2.6]]],[arrossars,[5,2.1,0,'b1',[2.5,2.7]]],[toll,[4.4,.15,.75,'b1']],
+ // La avenida de Mohíno sigue igual que en Heliòpolis centro.
+ [mohinoC,avenida],[mohinoD,avenida]
 ])
 export const ramales=[subeFleming,bajaFleming,entraMohino,cruzaFleming,rodea,mohinoO,mohinoE,giraBalaguer,serradalV]
 // Bahías que apartan el bordillo de la línea: los coches en ángulo.
@@ -53,7 +63,7 @@ export const cunas=[
  [[154,3297],[168,3297.5],[183,3291],[195,3311],[213,3343],[180,3309]]
 ]
 export const pasos=[[flemingC,3658.5],[flemingC,3500.5],[flemingS,3898],[tasio,566.5],[tasio,449.8],[balaguer,537],[bassot,497.2],[bassot,326],
- [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826]]
+ [flemingS,3994],[flemingS,4088],[flemingS,4182],[curva,826],[mohinoC,5.7],[mohinoD,133]]
 const F=(id,k,...l)=>l.map(([a,b])=>fila(id,k,a,b))
 export const aparcamiento=[
  ...F(flemingC,-1,[3711,3705.5],[3684,3678.5],[3631.5,3626],[3573.5,3568],[3542,3536.5],[3517,3511.5],[3496,3490.5],[3467.5,3445.5],[3438,3432.5],[3400,3394.5],[3383,3377.5],[3362,3356.5],[3353,3347.5]),
@@ -81,6 +91,12 @@ export const aparcamiento=[
  ...F(asensio,-1,[602.5,608],[621.5,627],[659.5,665]),
  ...F(serrano,-1,[507.5,527],[538.5,544],[550,555.5]),
  ...F(serrano,1,[431.5,437],[440.5,446],[451.5,457],[459.5,465],[470.5,476],[484.5,490],[516.5,528],[535.5,553],[573.5,586],[594,599.5],[624.5,630],[633,638]),
+ ...F(marjal,-1,[-81.5,-86.5],[-92,-97.5],[-133.5,-144],[-152,-157],[-174.5,-180],[-196,-201.5]),...F(marjal,1,[-38,-43.5]),
+ ...F(jardi,1,[37.5,32],[17.5,12],[4.5,-1],[-9,-14.5],[-70.5,-81],[-176,-181]),
+ ...F(millars,1,[10.5,5],[4.5,-1],[-37.5,-47.5],[-55.5,-64],[-69,-74.5],[-82,-90],[-90.5,-100],[-110,-120.5],[-129.5,-135],[-140.5,-146],[-149,-154]),
+ ...F(porcar,1,[-27.5,-17.5],[-7,2.5],[12,17.5]),...F(porcar,-1,[30.5,36.5]),
+ ...F(jardiMar,-1,[54.5,63.5]),...F(arrossars,1,[3291,3296]),
+ ...F(mohinoC,-1,[71,65.5],[58.5,53]),...F(mohinoC,1,[70.5,65],[54.5,49]),
  ...F(fortea,1,[471.5,482],[494.5,511],[529.5,535],[546.5,571])
 ]
 // Dentro de un cruce, o donde la tapia del chaflán llega al bordillo, no hay acera: [vía, lado (0, los dos), desde, hasta].
