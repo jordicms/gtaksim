@@ -6,7 +6,8 @@ import {effects,skidMarks} from './impactView.js'
 import {rearView} from './mirrors.js'
 import {raceView} from './hillView.js'
 import {insideView} from './venues3d.js'
-import {keepPrograms} from './programs.js'
+import {keepPrograms,warmPrograms} from './programs.js'
+import {quieto} from './quieto.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
 import {inBay} from './ferrocarril.js'
@@ -81,6 +82,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
+ const rounds=new Float64Array(culled.length*4),sways=new Set()
+ culled.forEach((m,i)=>{
+   const {center,radius}=m.boundingSphere||m.geometry.boundingSphere
+   rounds.set([center.x,center.z,radius,m.userData.detail?1:0],i*4)
+   if(m.material.userData.breeze)sways.add(m.material.userData.breeze)
+ })
  // Static batches above store world-space bounds. The articulated doors
  // have local bounds, which Three transforms with their parent at draw time.
  const shutter=s.bayDoor&&shutters(scene,upper)
@@ -91,6 +98,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  const mirrors=rearView(renderer,scene,fleet.root,world.dome)
  const post=optics(renderer,camera,graphics?.post),walker=new T.Vector3()
  graphics?.attach?.({scene,camera,renderer,sun,fill,world})
+ const sitios=quieto(scene),antelar=warmPrograms(renderer,scene,camera)
  let resolution
  function buffer(high){
    const lens=s.photos.lens
@@ -285,13 +293,13 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const {x,z}=camera.position
    dome.position.copy(camera.position)
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
-   for(const m of culled){
-     if(m.isInstancedMesh&&!m.boundingSphere)m.computeBoundingSphere()
-     const q=m.boundingSphere||m.geometry.boundingSphere
-     const radius=q.radius+(m.userData.detail?(range>300?149:88):range+air*(range>300?639:472))
-     m.visible=(q.center.x-x)**2+(q.center.z-z)**2<radius*radius
-     if(m.visible&&m.material.userData.breeze)m.material.userData.breeze.value=s.t
+   // Los centros van en una tabla seguida: son miles, y mirar pieza por pieza
+   // costaba más que la cuenta.
+   for(let i=0,j=0;i<culled.length;i++,j+=4){
+     const radius=rounds[j+2]+(rounds[j+3]?(range>300?149:88):range+air*(range>300?639:472))
+     culled[i].visible=(rounds[j]-x)**2+(rounds[j+1]-z)**2<radius*radius
    }
+   for(const sway of sways)sway.value=s.t
    for(const time of world.breezes)time.value=s.t
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
@@ -306,8 +314,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if(rear&&range>300&&dt>0&&dt<.04&&Math.abs(s.speed)*dt<.55&&sun.shadow.map){
      const old=renderer.shadowMap.autoUpdate
      renderer.shadowMap.autoUpdate=false
-     try{post.render(scene)}finally{renderer.shadowMap.autoUpdate=old}
-   }else post.render(scene)
+     try{post.render(scene,antelar.paso)}finally{renderer.shadowMap.autoUpdate=old}
+   }else post.render(scene,antelar.paso)
    holdPrograms()
  }
  const point=new T.Vector3()
@@ -318,7 +326,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,
+ const api={draw,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true

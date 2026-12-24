@@ -1,11 +1,12 @@
 import {caras} from './caras.js'
 import {firme,muebles} from '../casco/bayer.js'
 import {terraza} from '../casco/terrazas.js'
+import vista from './vista.js'
 
 // Carrer Bayer, de la Pau a Correus, con la plaza de la iglesia y el teatro.
 export default {
  id:'bayer-nord',nombre:'Carrer Bayer, de la Pau a Correus',
- marco:{x0:-922,x1:-893,z0:-359,z1:-124},
+ marco:{x0:-922,x1:-893,z0:-359,z1:-124},vista,
  fachadas:{caras,marco:{x0:-935,x1:-882,z0:-370,z1:-112},mirar:{nombre:'Carrer Bayer',z0:-345,z1:-124}},
  suelo:{...firme,tramo:{x0:-930,x1:-890,z0:-359.5,z1:-124}},
  mobiliario:{propias:muebles,tapas:true,senales:true},

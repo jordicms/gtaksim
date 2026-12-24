@@ -3,13 +3,14 @@ import {mar} from './caras-mar.js'
 import {medir} from '../ferrandis/fachadas.js'
 import {avenida} from '../ferrandis/montar.js'
 import {propio,luces} from './playa.js'
+import vista from './vista.js'
 
 // Ferrandis Salvador del 134 al 141: el tramo con más locales y el paseo que
 // tiene delante, hasta la primera curva del Palmeral.
 const tabla={villalmar:'#efe0cb',belumar:'#efe0cb',pinguins:'#c89f7a'}
 export default {
  id:'ferrandis-eurosol',nombre:'Avinguda de Ferrandis Salvador, Eurosol',
- marco:{x0:-262,x1:-140,z0:1822,z1:2076},
+ marco:{x0:-262,x1:-140,z0:1822,z1:2076},vista,
  fachadas:{caras:{...caras,...mar},medir,marco:{x0:-285,x1:-120,z0:1800,z1:2098},mirar:{nombre:'Ferrandis Salvador',z0:1826,z1:2076}},
  locales:{direccion:/Ferrandis Salvador, 1(3\d|4[01])\b/},
  terrazas:{gente:'eurosolGuests',plan:({eurosol:e})=>({shades:[],dining:[

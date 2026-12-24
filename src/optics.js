@@ -94,10 +94,11 @@ export function optics(renderer,camera,controls){
    uniforms.colour.value=target.texture;uniforms.depthBuffer.value=target.depthTexture
    uniforms.pixel.value.set(1/x,1/y)
  }
- function render(scene){
-   if(!target){renderer.render(scene,camera);return}
+ // `luego` se llama con el destino de la escena todavía puesto.
+ function render(scene,luego){
+   if(!target){renderer.render(scene,camera);luego?.();return}
    renderer.info.autoReset=false;renderer.info.reset()
-   renderer.setRenderTarget(target);renderer.render(scene,camera)
+   renderer.setRenderTarget(target);renderer.render(scene,camera);luego?.()
    if(controls?.bloom!==false){
      plane.material=prefilter
      renderer.setRenderTarget(highlights);renderer.render(quad,eye)

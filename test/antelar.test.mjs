@@ -1,0 +1,36 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import * as T from 'three'
+import {warmPrograms} from '../src/programs.js'
+
+// Un dibujante de mentira: apunta qué se pide y qué se dibuja.
+function taller(){
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(),de=new Map(),dibujadas=[],pedidas=[]
+ const renderer={info:{programs:[]},properties:{get:m=>de.get(m)??{}},
+   renderBufferDirect:(c,s,g,m,o)=>dibujadas.push(o),
+   compile(q){q.traverse(o=>{pedidas.push(o);de.set(o.material,{currentProgram:{listo:false,isReady(){return this.listo}}})})}}
+ const a=warmPrograms(renderer,scene,camera)
+ const pinta=o=>{const n=dibujadas.length;renderer.renderBufferDirect(camera,scene,o.geometry,o.material,o,null);return dibujadas.length>n}
+ const pasa=n=>{for(let i=0;i<n;i++)a.paso()}
+ const pieza=z=>{const o=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial());o.geometry.computeBoundingSphere();o.position.z=z;o.updateMatrixWorld();scene.add(o);return o}
+ return {pinta,pasa,pieza,pedidas,listo:o=>{de.get(o.material).currentProgram.listo=true}}
+}
+test('lo lejano espera a su sombreador y lo cercano se dibuja siempre',()=>{
+ const {pinta,pasa,pieza,pedidas,listo}=taller(),primera=pieza(-200)
+ pasa(1);assert.ok(pinta(primera),'al arrancar no se espera a nada')
+ pasa(95)
+ const lejos=pieza(-120),cerca=pieza(-10)
+ assert.ok(pinta(cerca));assert.ok(!pinta(lejos))
+ pasa(1);assert.deepEqual(pedidas,[lejos]);assert.ok(!pinta(lejos))
+ listo(lejos);assert.ok(pinta(lejos));assert.ok(pinta(lejos))
+})
+test('nada se queda sin dibujar aunque su sombreador no llegue',()=>{
+ const {pinta,pasa,pieza}=taller()
+ pasa(95);const o=pieza(-120);assert.ok(!pinta(o))
+ pasa(45);assert.ok(pinta(o))
+})
+test('lo que está en la escena sin verse se va pidiendo solo',()=>{
+ const {pasa,pieza,pedidas}=taller(),o=pieza(-300)
+ o.visible=false;pasa(140)
+ assert.deepEqual(pedidas,[o])
+})

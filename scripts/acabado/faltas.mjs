@@ -1,0 +1,63 @@
+// ¿Falta algo con el recorte puesto? Fotos del mismo instante con y sin él a lo
+// largo de cada calle que lo lleva: en bici, a pie, desde la cabina con su
+// retrovisor, de noche y por encima de los tejados. Avisa si aparece
+// alguna mancha distinta, descontando lo que cambia solo, y guarda esa pareja.
+//   npm run build && node scripts/acabado/faltas.mjs [pc|movil] [calle,calle] [cada]
+import {readFileSync} from 'node:fs'
+import {writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {abrir,salida} from './navegador.mjs'
+import {calles} from '../../src/acabado/calles/indice.js'
+const movil=process.argv[2]==='movil',solo=process.argv[3]&&process.argv[3].split(','),CADA=+(process.argv[4]||60)
+const roads=JSON.parse(readFileSync('data/benicassim.json')).roads,sitios=[]
+for(const c of calles){
+ if(!c.vista||solo&&!solo.includes(c.id))continue
+ const {nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=c.fachadas.mirar
+ let falta=CADA/3,n=0
+ for(const r of roads)if(!r.walk&&(r.name||'').includes(nombre))for(let i=1;i<r.p.length;i++){
+   const [a,b]=[r.p[i-1],r.p[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1])
+   for(;falta<L;falta+=CADA){
+     const t=falta/L,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t
+     if(x<x0||x>x1||z<z0||z>z1)continue
+     const modo=['bici','pie','noche','cabina','aire'][n%5],rumbo=Math.atan2(b[0]-a[0],a[1]-b[1])+[0,Math.PI,.9,-.9,2.2][n++%5]
+     sitios.push({calle:c.id,x,z,a:rumbo,modo})
+   }
+   falta-=L
+ }
+}
+const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750})
+let peor=0
+for(const q of sitios){
+ const mira=()=>p.evaluate(async({x,z,a,modo})=>{
+   const {s,view}=ensayo,{renderer}=__ctx,lona=renderer.domElement,P=acabadoPiloto,R=P.recorte,cam=modo==='cabina'?3:0
+   const y=view.camera.position.y,fija=()=>{s.time=modo==='noche'?1330:708;s.car[0]=x;s.car[1]=z;s.angle=s.parkAngle=a;s.speed=0;s.foot=modo==='pie'?[x+1.6,z]:null}
+   window.__vista=null
+   const pinta=n=>{for(let i=0;i<n;i++){fija();view.draw(0,cam,0,0)}}
+   for(let i=0;i<25;i++){fija();await new Promise(requestAnimationFrame)}
+   for(let i=0;i<120&&P.pendientes;i++){fija();await new Promise(requestAnimationFrame)}
+   if(modo==='aire'){const c=view.camera.position;window.__vista=[c.x,c.y+16,c.z,x+Math.sin(a)*30,c.y-2,z-Math.cos(a)*30,0]}
+   const foto=()=>{const c=document.createElement('canvas');c.width=lona.width;c.height=lona.height;c.getContext('2d',{willReadFrequently:true}).drawImage(lona,0,0);return c}
+   R.repartir(false)
+   // La sombra fija se queda como está: solo se compara lo que se deja de dibujar.
+   R.tapar(false);pinta(3);const A=foto();pinta(1);const A2=foto()
+   R.tapar(true);pinta(3);const B=foto(),tapadas=R.estado.tapadas
+   R.repartir(true);window.__vista=null
+   const datos=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data
+   // Una pieza que falta deja una mancha: se mira por cuadros de 16 puntos.
+   const dif=(p,q,quita)=>{const u=datos(p),w=datos(q),W=p.width,L=16,m=new Map();let n=0;for(let i=0,k=0;i<u.length;i+=4,k++)if(Math.abs(u[i]-w[i])+Math.abs(u[i+1]-w[i+1])+Math.abs(u[i+2]-w[i+2])>48){n++;const c=(k%W/L|0)+4096*(k/W/L|0);m.set(c,(m.get(c)??0)+1)}
+     let manchas=0;for(const [c,v] of m)if(v>L*L*.3&&!quita?.has(c))manchas++
+     return {n:400*n/u.length,m,manchas}}
+   const solo=dif(A,A2),d=dif(A2,B,solo.m)
+   return {tapadas,manchas:d.manchas,cambia:+d.n.toFixed(3),sola:+solo.n.toFixed(3),fotos:d.manchas?[A2,B].map(c=>c.toDataURL('image/jpeg',.9)):null}
+ },q)
+ // Una sombra o un reflejo que se rehacen entre foto y foto no se repiten; una
+ // pieza que falta, sí.
+ let r=await mira()
+ for(let i=0;i<2&&r.fotos;i++)r=await mira()
+ const mal=!!r.fotos;peor+=mal
+ console.log(`${mal?'✖':'✔'} ${q.calle.padEnd(18)}${q.modo.padEnd(7)}${q.x.toFixed(0)},${q.z.toFixed(0)} · ${r.tapadas} tapadas · ${r.manchas} manchas · cambia ${r.cambia} %, sola ${r.sola} %`)
+ if(mal)for(const [i,k] of ['sin','con'].entries())await writeFile(join(salida,`falta-${q.calle}-${q.x.toFixed(0)}_${q.z.toFixed(0)}-${q.modo}-${k}.jpg`),Buffer.from(r.fotos[i].split(',')[1],'base64'))
+}
+console.log(`${sitios.length} sitios · ${peor} con alguna falta · ${salida}`)
+if(avisos().length)console.log(avisos().join('\n').slice(0,600))
+await cerrar()

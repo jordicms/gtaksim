@@ -1,11 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import * as T from 'three'
 import {firma,vale} from '../src/acabado/vista/firma.js'
 import {abre,escribe} from '../src/acabado/vista/lista.js'
 import {recorte,TAPADA} from '../src/acabado/vista/oculto.js'
 import {marca} from '../src/acabado/vista/sombras.js'
 import tomas from '../src/acabado/calles/sant-tomas/calle.js'
+import {calles} from '../src/acabado/calles/indice.js'
 
 const caja=(x,z=0)=>{const m=new T.Mesh(new T.BoxGeometry(2,2,2));m.position.set(x,0,z);m.updateMatrixWorld();return m}
 
@@ -23,11 +25,17 @@ test('la lista responde por casilla y calla donde no se ha mirado',()=>{
  assert.equal(l.en(9,3),null)
 })
 
-test('la lista de Sant Tomàs cubre la calle y está entera',()=>{
- const l=abre(tomas.vista),n=tomas.vista.nombres.split(' ')
- assert.equal(new Set(n).size,n.length)
- for(const z of [-60,-190,-250,-320,-400,-470])assert.ok([-985,-977,-969,-961,-953,-945,-937,-929,-921].some(x=>l.en(x,z)),'z '+z)
- for(const c of Object.values(tomas.vista.casillas))assert.equal(atob(c).length,Math.ceil(n.length/8))
+test('cada calle con recorte lleva su lista entera y cubre su calzada',()=>{
+ const roads=JSON.parse(readFileSync('data/benicassim.json')).roads,con=calles.filter(c=>c.vista)
+ assert.ok(con.length>=11)
+ for(const {id,vista,fachadas:{mirar:{nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}}} of con){
+   const l=abre(vista),n=vista.nombres.split(' ')
+   assert.equal(new Set(n).size,n.length,id)
+   for(const c of Object.values(vista.casillas))assert.equal(atob(c).length,Math.ceil(n.length/8),id)
+   let mirados=0
+   for(const r of roads)if(!r.walk&&(r.name||'').includes(nombre))for(const [x,z] of r.p)if(x>x0&&x<x1&&z>z0&&z<z1){mirados++;assert.ok(l.en(x,z),`${id}: falta la casilla de ${x},${z}`)}
+   assert.ok(mirados,id)
+ }
 })
 
 test('lo tapado deja de verse pero sigue dando sombra, y vuelve al salir',()=>{
