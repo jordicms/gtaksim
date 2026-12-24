@@ -27,6 +27,7 @@ const walls=buildingIndex(data.buildings),pool=poolIndex(data)
 const fixed=buildingIndex(obstacles.filter(t=>!t.setback&&!t.party))
 const hit=buildingIndex(obstacles)
 const name=t=>roads.get(t.road).name
+const calleDe=new Map(plans.yards.flatMap(([,l])=>l.map(r=>[r[0],r[3]])))
 const byIndex=new Map(plots.map(t=>[t.index,t]))
 
 test('Los cierres encajan en la parcela y las viviendas contiguas comparten su modelo',()=>{
@@ -40,7 +41,9 @@ test('Los cierres encajan en la parcela y las viviendas contiguas comparten su m
  const {streetSide}=street.setbacks
  assert.deepEqual(streetSide.plots.filter(t=>!t.kerbOnly),plots)
  assert.equal(streetSide.measured,street.setbacks.measured)
- assert.ok(new Set([...streetSide.plots,...streetSide.measured].map(name)).size>=185)
+ // Las calles cuyos jardines ya tienen todos su cierre propio siguen contando.
+ const propias=lotPlan(data).rows.filter(t=>t.yard!=null).map(t=>roads.get(calleDe.get(t.yard))?.name)
+ assert.ok(new Set([...[...streetSide.plots,...streetSide.measured].map(name),...propias]).size>=185)
  assert.equal(new Set(plots.map(t=>t.site)).size,8)
  assert.ok(groups.length>=128&&groups.flatMap(t=>t[1]).length>=380)
  assert.ok(groups.some(([,g])=>g.length===15&&name(byIndex.get(g[0][0])).includes('Turina')))
@@ -156,7 +159,8 @@ test('Los jardines reutilizan las tres celosías y cada árbol cabe entre el por
    }}
    setbackView(t,instances,instances,props,street.height,pool,walls,forest)
  }
- assert.ok(trees>540&&palmeras>0)
+ // Por jardín, no en total: cada cierre propio quita uno de esta lista.
+ assert.ok(trees>plots.length*.7&&palmeras>0,trees+' en '+plots.length)
  for(const site of ['sarasate','cremaller','delibes'])assert.ok(screens.has(gardenScreen(site)))
 })
 
