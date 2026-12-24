@@ -127,7 +127,12 @@ export function materialDeArena(material,sky,sencillo){
        zona*=smoothstep(.36,.5,dunas.g*.6+dunas.r*.4)*step(5.,tierra);
        float peine=texture2D(pisada,vec2(ruta,p.y)*.25).a;
        float borde=smoothstep(1.55,1.95,abs(mod(ruta,4.)-2.));
-       vec3 sampledDiffuseColor=texture2D(map,p*.62).rgb;
+       #ifdef SENCILLO
+         // El grano ya lo pone la pisada: una lectura menos en el móvil.
+         vec3 sampledDiffuseColor=vec3(.84,.65,.36);
+       #else
+         vec3 sampledDiffuseColor=texture2D(map,p*.62).rgb;
+       #endif
        float claro=(pisa.b-.5)*mix(.72,.32,mojada)*(1.-.45*zona);
        float rastro=zona*((peine-.5)*.62*(.35+.65*cercaA)-.09*borde*cercaA+.05*step(4.,mod(ruta,8.)));
        diffuseColor.rgb*=sampledDiffuseColor*vec3(.985,.965,.94)*(.86+.2*dunas.g+.1*dunas.b+claro+rastro);
@@ -142,6 +147,7 @@ export function materialDeArena(material,sky,sencillo){
      `)
      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
        // La arena empapada hace de espejo turbio del cielo.
+       if(mojada>.01){
        vec3 ojoA=normalize((vec4(vViewPosition,0.)*viewMatrix).xyz);
        float rasante=pow(1.-clamp(ojoA.y,0.,1.),4.);
        float espejo=mojada*(.05+.62*rasante)*(.3+.7*lamida);
@@ -149,6 +155,7 @@ export function materialDeArena(material,sky,sencillo){
        vec3 cieloA=mix(cieloBajo,cieloAlto,pow(clamp(rebote.y,0.,1.),.53));
        diffuseColor.rgb*=1.-espejo*.8;
        totalEmissiveRadiance+=cieloA*espejo+tinteSol*diaArena*mojada*(.2+.8*lamida)*.5*pow(max(0.,dot(rebote,solArena)),60.);
+       }
      `)
  }
  return material
