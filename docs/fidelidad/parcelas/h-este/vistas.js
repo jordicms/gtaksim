@@ -15,5 +15,13 @@ const vistas=[
 {"id":"h-15","cell":"2 · Les Palmes y la Pobla","title":"Los cubos blancos de la calle particular","solo":false},
 {"id":"h-16","cell":"2 · Les Palmes y la Pobla","title":"La casa verde del cruce","solo":false},
 {"id":"h-17","cell":"2 · Les Palmes y la Pobla","title":"El muro granate de la Pobla","solo":false},
-{"id":"h-18","cell":"2 · Les Palmes y la Pobla","title":"El barrio y los olivos desde lo alto","solo":false}
+{"id":"h-18","cell":"2 · Les Palmes y la Pobla","title":"El barrio y los olivos desde lo alto","solo":false},
+{"id":"h-21","cell":"3 · Barranquet, Romeral y Cerves","title":"La casa blanca de la valla granate","solo":false},
+{"id":"h-22","cell":"3 · Barranquet, Romeral y Cerves","title":"La casa roja del mirador","solo":false},
+{"id":"h-23","cell":"3 · Barranquet, Romeral y Cerves","title":"La casa amarilla del cuerpo redondo","solo":false},
+{"id":"h-24","cell":"3 · Barranquet, Romeral y Cerves","title":"Muro de piedra calle abajo","solo":false},
+{"id":"h-25","cell":"3 · Barranquet, Romeral y Cerves","title":"La villa rosa de los arcos","solo":false},
+{"id":"h-26","cell":"3 · Barranquet, Romeral y Cerves","title":"El conjunto blanco de la plaza","solo":false},
+{"id":"h-27","cell":"3 · Barranquet, Romeral y Cerves","title":"La casa del monte","solo":false},
+{"id":"h-28","cell":"3 · Barranquet, Romeral y Cerves","title":"La ladera desde lo alto","solo":false}
 ]

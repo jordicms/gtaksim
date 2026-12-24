@@ -45,6 +45,27 @@ Casillas −15,15, −14,15, −14,16, −13,15 y −13,16.
 - La esquina de la finca 2664 queda abierta: la calle particular del mapa la pisa.
 - Las fincas 263 y 269 son campo con un camino y no llevan cierre.
 
+## Grupo 3 · Barranquet, Romeral y Cerves
+
+Casillas −15,13, −15,14, −14,13, −14,14, −13,13 y −13,14.
+
+**Hecho**
+
+- **Fachadas** de 69 fincas: las villas de la ladera, el conjunto blanco de la plaza con su paso cubierto y las casas del monte.
+- **Cierres** de 59 fincas. Muchos son de piedra y bajan con la calle.
+- El paso cubierto de la finca 2748 ya no llega al suelo: se cruza por debajo.
+
+**Estimado**
+
+- 12 cierres que no se ven en la foto.
+- La casa del monte (254) se ve solo de lejos: de cerca, lo medido es la cubierta.
+
+**Pendiente**
+
+- La casa de la finca 2733 cae en la casilla −16,13. Aquí solo está su caseta de la piscina.
+- El fondo de la calle de les Cerves (2910) queda sin muro: la calle del mapa lo pisa.
+- Las fincas 2717, 2718, 2744, 2748, 2749 y 2750 dan a la plaza y no llevan cierre. La 256, la 2900 y la 254 tampoco.
+
 ## Cómo se repite
 
 - `node scripts/parcelas-c/plano.mjs scripts/parcelas-h-este/este.mjs` rehace el plano y `node scripts/parcelas-h-este/lindes.mjs este`, los cierres.

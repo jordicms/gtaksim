@@ -93,7 +93,8 @@ barrio('F',[
  [2695,{muro:[1.113,.313,'#cbc6ba'],seto:[1.813,.613,verde],jamba:[.513,1.713,'#cbc6ba',tapa],hoja:['#4f6b57','barras',1.713]},'p C'],
  [2545,malla('#d8b18a',.713,gris),'C'],
  [2546,con(tapia('#e6dab6',.913,[negro,'barras',1.713])),'C'],
- [2547,opaca('#e2c986',1.013,[negro,'barras',1.713]),'C'],
+ // La esquina del Catastro asoma 20 cm sobre la acera.
+ [2547,opaca('#e2c986',1.013,[negro,'barras',1.713]),'C',{mete:{'':.45}}],
  [2548,opaca(cal,1.413,[cal,'barras',1.713]),'p C'],
  [2549,opaca(cal,1.513,[negro,'lamas',1.813]),'C'],
  [2633,con(malla(cal,.613)),'p C'],
@@ -115,4 +116,65 @@ barrio('E',[
  [2636,muroSeto('#d6c7aa',.913),'p C'],[2684,opaca('#e6cdb0',1.213,[gris,'barras',1.713]),'C'],[2685,opaca('#e8dcba',1.213,[negro,'barras',1.713]),'C p'],
  [2686,opaca(cal,1.113,[negro,'barras',1.713]),'p C'],[2687,opaca(cal,1.113,[negro,'barras',1.713]),'C']
 ])
+
+// ── El Barranquet, el Romeral y les Cerves (grupo 3). Los bloques de la plaza (2717,
+// 2718, 2744, 2748, 2749 y 2750) y la finca del monte (254) son abiertos.
+const mureta=(c=careada,h=1.413,r=negro)=>({muro:[h,.313,c,'mamposteria'],reja:[.713,'barras',r,h+.713],hoja:[r,'barras',1.713]})
+barrio('F',[
+ [2722,barras(careada,negro),'C'],
+ [2723,{...piedra(careada,1.713,[cal,'barras',1.713])},'C'],
+ [2724,{muro:[1.613,.313,dorada,'mamposteria'],reja:[.613,'lamas',negro,2.213],hoja:[pardo,'lisa',1.913]},'p'],
+ [2726,{muro:[.913,.213,cal],reja:[.813,'lamas','#5b3a34',1.713],hoja:['#5b3a34','lamas',1.713]},'p C'],
+ [2727,tapia('#d6b89e',.913,[negro,'barras',1.413]),'C'],
+ [2734,{muro:[1.613,.213,cal],reja:[.613,'barras',cal,2.213],hoja:[gris,'lisa',1.813]},'p'],
+ [2746,opaca('#dab45e',1.613,[cal,'lisa',1.813]),'p'],
+ [2745,piedra(rojiza,1.813,[gris,'lisa',1.813]),'p'],
+ [2892,{...mureta(careada,1.413,gris),reja:[.713,'alambre',gris,2.113]},'p'],
+ [2903,{...malla(careada,.813,gris),muro:[.813,.313,careada,'mamposteria']},'C'],
+ [2904,piedra(careada,1.813,[gris,'lisa',1.913]),'C p'],
+ [2905,opaca(cal,1.313,[cal,'lamasBlancas',1.813]),'C'],
+ [2906,{muro:[1.213,.213,'#c98a68'],reja:[.713,'lamasBlancas',cal,1.913],pilar:pilar('#c98a68',2.013),hoja:[cal,'lamasBlancas',1.813]},'p C'],
+ [2907,opaca('#e5cf9a',1.213,['#d8d2c0','lamas',1.713]),'C'],
+ [2909,piedra(rojiza,1.413,[gris,'lamas',1.813]),'C'],
+ [2911,tapia(cal,1.213,[negro,'barras',1.713]),'C'],
+ [2913,opaca('#e6d3bb',1.113,[cal,'barras',1.713]),'C'],
+ [2914,piedra(careada,1.413,[cal,'lamasBlancas',1.813]),'p C'],
+ [2915,piedra(careada,1.613,[cal,'lisa',1.813]),'C p'],
+ [2483,{muro:[1.013,.313,dorada,'mamposteria'],reja:[.887,'lamasBlancas',cal,1.913],jamba:[.387,1.913,cal,tapa],hoja:[cal,'lamasBlancas',1.813]},'C p'],
+ [2484,{muro:[.913,.313,dorada,'mamposteria'],reja:[.887,'alambre','#3f4a44',1.813],hoja:[cal,'barras',1.713]},'C p'],
+ [2673,{muro:[1.113,.213,'#98625e'],reja:[.713,'lamasBlancas',cal,1.813],pilar:pilar('#98625e',1.913),hoja:[cal,'lamasBlancas',1.813]},'p C'],
+ [2705,opaca('#e2ddd2',1.513,['#9aa4a8','lisa',1.813]),'C p'],
+ [2707,muroSeto(cal,.813),'C'],
+ [2716,con(tapia('#e4ded0',1.013,[negro,'lamas',1.813])),'p C'],
+ [2719,mureta(careada,1.113),'C'],
+ [2720,{...piedra(dorada,1.813,[cal,'lisa',1.813]),seto:[2.213,.613,verde]},'p C'],
+ [2696,opaca(cal,1.713,['#6b4a3a','lamas',1.813]),'C p'],
+ [2701,{muro:[.713,.213,'#d3a47c'],seto:[1.813,.613,verde],jamba:[.413,1.313,'#d3a47c',tapa],hoja:[negro,'barras',1.713]},'C'],
+ [2702,{muro:[.513,.213,cal],reja:[1.187,'lamasBlancas',cal,1.713],hoja:[cal,'lamasBlancas',1.813]},'p C'],
+ [2708,opaca(cal,1.213,[cal,'barras',1.713]),'C'],
+ [2893,tapia(cal,1.113,[negro,'barras',1.713]),'p C'],
+ [2894,piedra(dorada,1.713,[negro,'barras',1.813]),'C p'],
+ [2895,{...piedra(careada,1.213,[negro,'lamas',1.813])},'C'],
+ [2896,muroSeto(cal,1.013,[negro,'barras',1.613]),'C'],
+ [2897,barras(cal,negro,[gris,'lisa',1.713]),'C p'],
+ [2898,{muro:[1.213,.313,dorada,'mamposteria'],reja:[.687,'balaustre',cal,1.913],pilar:pilar(dorada,1.913),hoja:[negro,'barras',1.713]},'C'],
+ [2889,opaca('#e6dbb8',.913,[cal,'barras',1.613]),'C'],
+ [2890,opaca(cal,1.113,[cal,'barras',1.713]),'p C'],
+ [2891,opaca('#e2c9a4',1.013,[cal,'barras',1.713]),'C'],
+ [2901,opaca(cal,1.413,[negro,'barras',1.713]),'p C'],
+ [2645,opaca('#5a5d62',1.213,[gris,'lamas',1.713]),'C'],
+ [2646,opaca(cal,1.213,[pardo,'barras',1.713]),'C'],
+ [2648,{...balaustre('#efe6d2'),muro:[.913,.213,'#efe6d2']},'C'],
+ [2649,opaca('#dfa88c',1.013,[negro,'barras',1.713]),'C'],
+ [2650,opaca(cal,1.113,[cal,'barras',1.713]),'C'],
+ [2653,{muro:[1.113,.213,'#d3ac7c'],reja:[.713,'barras',cal,1.813],pilar:pilar('#d3ac7c',1.913),hoja:[cal,'barras',1.813]},'C p'],
+ [2710,con(malla(careada,.613)),'C']
+])
+barrio('E',[
+ [2704,con(malla(careada,.713)),'C'],[2706,con(malla(careada,.713)),'C'],[2709,con(malla(careada,.713)),'C'],[2885,opaca('#e2cc92',1.213,[negro,'barras',1.713]),'C p'],
+ [2886,muroSeto(cal,.913),'p C'],[2887,muroSeto(cal,.813),'C'],[2888,muroSeto(cal,.813),'C'],[2899,opaca(careada,1.213,[negro,'barras',1.713]),'C'],
+[2910,muroSeto(cal,.813),'C'],[2644,muroSeto(cal,1.013),'p C'],[2647,opaca('#dccdae',1.213,[gris,'lamas',1.713]),'C']
+])
+// Zona deportiva: malla alta con seto.
+pon(2666,'E',T,con(malla(bloque,.513),1.613),'G p')
 export const fincas=[...vallas.keys()]

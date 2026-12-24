@@ -2,7 +2,8 @@
 //   node scripts/parcelas-c/plano.mjs scripts/parcelas-h-este/este.mjs
 // Fincas del Catastro por casilla (índices de data/plots.json).
 export const reparto={
- '-15,13':[2717,2722,2723,2724,2726,2727,2734,2746,2750],
+ // 2733 cae en X −16: aquí solo se hace su caseta de la piscina.
+ '-15,13':[2733,2717,2722,2723,2724,2726,2727,2734,2746,2750],
  '-15,14':[2483,2484,2666,2673,2704,2705,2706,2707,2716,2718,2719,2720],
  '-15,15':[269,2466,2467,2468,2469,2470,2471,2472,2474,2478,2486,2654,2655,2658,2714,2715],
  '-15,16':[83,270,271,2357,2465,2475,2476],
@@ -38,5 +39,6 @@ export const celdas=new Map(Object.entries(reparto).flatMap(([c,l])=>l.map(cp=>[
 const fincas=[...celdas.keys()]
 // Casillas terminadas: en ellas no puede quedar ningún edificio sin su fachada.
 export const hechas=new Set(['-15,16','-15,17','-15,18','-14,17','-14,18','-14,19','-13,17','-13,18','-13,19',
- '-15,15','-14,15','-14,16','-13,15','-13,16'])
+ '-15,15','-14,15','-14,16','-13,15','-13,16',
+ '-15,13','-15,14','-14,13','-14,14','-13,13','-13,14'])
 export default {nombre:'la Parreta este',carpeta:'parcelasH/este',sufijo:'HEste',caja:[-2780,-1540,2260,3680],vistas:fincas,fincas,vacios:[5751]}

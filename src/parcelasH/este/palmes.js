@@ -73,7 +73,7 @@ villa(2643,F,{tone:'#d6d3a6',trim:'#ece8cc',teja:'hip',barro:PARDA,w:'V1.2',v:PA
 villa(2651,F,{tone:nieve,teja:'hip',barro:PARDA,w:'V1.3',alta:'V1.2',v:PARDO,tejas:[6615,6612,6614]})
 villa(2652,F,{tone:'#b3936f',trim:nieve,teja:'hip',barro:PARDA,obra:'ladrillo',w:'V1.5',alta:'V1.5'})
 villa(2689,F,{tone:'#bd8468',teja:'hip',barro:TEJA,w:'V1.1',alta:'V1.1',v:PARDO,hoja:MAL,tejas:[6818]})
-villa(2690,F,{tone:'#efe6d0',teja:'ridge',barro:PARDA,w:'V1.2',alta:'V1.1',v:PARDO,hoja:MAL,vol:{6821:{teja:'shed',barro:TEJA,...porche}},tejas:[6821]})
+villa(2690,F,{tone:'#efe6d0',teja:'ridge',barro:PARDA,w:'V1.2',alta:'V1.1',v:PARDO,hoja:MAL,cocheras:[6820],vol:{6821:{teja:'shed',barro:TEJA,...porche}},tejas:[6821]})
 villa(2691,F,{tone:'#e4d6b6',teja:'hip',barro:PARDA,w:'V1.6',alta:'V1.1',zocalo:[nieve,1],hierro:NEGRO,tejas:[6825]})
 villa(2692,F,{tone:'#efe4c8',trim:nieve,teja:'hip',barro:PARDA,w:'V1.3',alta:'V1.1',v:'#6e4038',hoja:MAL,p:PARDO,tejas:[6829,6830]})
 villa(2693,F,{tone:'#ecdfc0',teja:'ridge',barro:PARDA,w:'V1.2',v:PARDO,hoja:MAL})

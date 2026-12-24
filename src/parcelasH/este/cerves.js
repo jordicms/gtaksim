@@ -93,3 +93,5 @@ villa(2653,F,{tone:'#cfa674',trim:'#e0c08c',azotea:'#bcb2a8',liso:true,w:'V1.2',
 // Finca del monte: la casa tiene tejado y del chalé de lo alto queda la estructura
 // de hormigón, abierta y con el ladrillo a la vista.
 villa(254,F,{tone:'#e9e2d2',teja:'hip',barro:TEJA,w:'V1.2',alta:'V1.1',v:PARDO,puerta:'o',planas:[3496,3499],vol:Object.fromEntries([3495,3496,3497,3498,3499,3500].map(b=>[b,{tone:'#dcd6c8',azotea:'#bdb4a4',teja:undefined,lados:lados(r=>({b:r.length>2.6?'~W3':'',a:r.length>2.6?'~T3':''}))}]))})
+// La casa de 2733 cae en la casilla de al lado: aquí, solo la caseta de la piscina.
+villa(2733,F,{tone:nieve,teja:undefined,azotea:'#cdbdb0',liso:true,w:'v.6',puerta:'s',salta:[7048,7049,7050,7051,7053,7054]})
