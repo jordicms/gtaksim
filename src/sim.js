@@ -1,3 +1,4 @@
+import {alivio} from './alivio.js'
 import {axis,walking} from './motion.js'
 import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
@@ -767,8 +768,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   const list=net.nearby(p,3)
   // Narrow roads near the summit cannot absorb a town's rush-hour traffic.
   const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
-  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
-  const walkerLimit=climb?3:party?40:r.beach||school?25:10
+  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:Math.round((r.light<.4?7:17)*alivio.trafico)
+  const walkerLimit=climb?3:Math.round((party?40:r.beach||school?25:10)*alivio.trafico)
   s.incidents.update(s,p,school)
   s.diversions.refresh()
   if(!s.lab&&school&&s.traffic.length<38){

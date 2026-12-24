@@ -72,9 +72,11 @@ export function fichas(){
 
 export function llamadas(renderer,scene){
  if(quitado())return
- const directo=renderer.renderBufferDirect,render=renderer.render,suya=fichas()
+ const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas()
  let mirar=true
  renderer.renderBufferDirect=function(camera,de,g,m,o,grupo){
+   // Un lote sin nada a la vista no dibuja, pero se preparaba igual.
+   if(activo&&(o.isInstancedMesh?o.count===0:o.isBatchedMesh&&o._multiDrawCount===0))return
    if(o.isInstancedMesh)g=activo?suya(o,g):g.madre??g
    const r=directo.call(renderer,camera,de,g,m,o,grupo),p=renderer.properties.get(m)
    m.turno=p.currentProgram?.id
@@ -89,12 +91,20 @@ export function llamadas(renderer,scene){
  renderer.render=function(sc,camera){
    mirar=true
    if(!activo||sc!==scene||scene.children===vistas)return render.call(renderer,sc,camera)
+   conLoVisto(()=>render.call(renderer,sc,camera))
+ }
+ // Preparar un sombreador recorre la escena en busca de las luces.
+ renderer.compile=function(que,camera,de=null){
+   if(!activo||de!==scene||scene.children===vistas)return compile.call(renderer,que,camera,de)
+   return conLoVisto(()=>compile.call(renderer,que,camera,de))
+ }
+ function conLoVisto(haz){
    const todas=scene.children
    vistas.length=0
    for(let i=0;i<todas.length;i++)if(todas[i].visible)vistas.push(todas[i])
    const n=vistas.length
    scene.children=vistas
-   try{render.call(renderer,sc,camera)}finally{
+   try{return haz()}finally{
      scene.children=todas
      // Lo que se haya añadido a media faena.
      for(let i=n;i<vistas.length;i++)todas.push(vistas[i])

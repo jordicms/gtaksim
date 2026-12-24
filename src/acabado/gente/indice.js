@@ -10,6 +10,7 @@ import {calles} from '../calles/indice.js'
 import {enAlguna} from '../piloto/zona.js'
 import {terrazas,PISO,ASIENTO,TABLERO} from './terrazas.js'
 import {relevo,sube} from '../../relevo.js'
+import {alivio} from '../../alivio.js'
 
 // Peatones, terrazas y ciclista. Se quita con ?acabado=no.
 // montar recibe {scene,renderer,camera,sun,fill,world,map,maps,mat,s,small} una
@@ -62,7 +63,7 @@ export function montar({scene,renderer,camera,map,s,small}){
      // Al salir de la zona, este cuadro todavía es nuestro: el juego no los ha puesto.
      const p=s.player(),era=relevo.gente;relevo.gente=enZona(p,dentroZona?25:0);dentroZona=relevo.gente||era
      mesas?.actualizar(camera,dentroZona,rhythm.h)
-     const alcance=small?62:112,sillas=small?42:70
+     const alcance=(small?62:112)*alivio.gente,sillas=(small?42:70)*alivio.gente
      const seVe=aPie(p)
      if(s.foot&&!s.flight&&!s.photos?.lens){
        // A pie: la misma persona que va en la bici. En primera persona, su sombra.

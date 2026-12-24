@@ -1,5 +1,6 @@
 import {displayProfile,adaptiveScale} from './resolution.js'
-import {airborne} from './stream.js'
+import {alivio} from './alivio.js'
+import {airborne,ranges} from './stream.js'
 import {aircraftView} from './aircraft.js'
 import {opticsAngles} from './photos.js'
 import {effects,skidMarks} from './impactView.js'
@@ -128,6 +129,18 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens))return
    buffer(range>300)
  }
+ function menosPuntos(){
+   if(!mobile||s.photos.lens||!resolution?.baja())return false
+   buffer(range>300);return true
+ }
+ // Hasta dónde se dibuja, con lo que pida el alivio del teléfono.
+ const cortos=new WeakMap()
+ function corto(r){
+   if(alivio.dibujo===1&&alivio.detalle===1)return cortos.has(r)?Object.assign(cortos.get(r),r):r
+   if(!cortos.has(r))cortos.set(r,{...r})
+   const q=cortos.get(r);q.draw=r.draw*alivio.dibujo;q.detail=r.detail*alivio.detalle;return q
+ }
+ let sombraVieja=0,vistoX=1e9,vistoZ=1e9,tanda=0
  let lines
  function drawColliders(lab){
    if(lines)lines.visible=false
@@ -166,10 +179,11 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    if((s.underpass||s.bridge?.under(s.foot||s))&&!s.flight)mode=3
    const height=playerHeight(),carHeight=s.bridge?.heightFor(s)||height
    const flying=s.flight,highFlight=!!flying&&flying.h>26
-   world.updateBulbs?.(p[0],p[1],highFlight?1250:range)
-   world.signs?.update(...p,highFlight?0:range)
+   const alcance=range*alivio.dibujo
+   world.updateBulbs?.(p[0],p[1],highFlight?1250:alcance)
+   world.signs?.update(...p,highFlight?0:alcance)
    if(!highFlight)world.localShops.update(...p)
-   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:graphics?.ground,flying?.v??s.speed,flying?.a??a)
+   world.stream.update(...p,range>300,s.time,highFlight,highFlight?graphics?.air:corto(graphics?.ground??(range>300?ranges.high:ranges.eco)),flying?.v??s.speed,flying?.a??a)
    // A stepped shopping court and the road above it have different
    // walking heights. Keep the camera and the route dots with the feet.
    const pavement=s.foot&&!flying&&!s.photos.lens?footSurface:null
@@ -188,7 +202,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    world.horizon(flying,range>300)
    world.farView(flying,(graphics?.air??(range>300?airborne.high:airborne.eco)).draw,T.MathUtils.smoothstep(flying?.h||0,14,54))
    const coastHaze=map.airfield?T.MathUtils.smoothstep(p[1],5200,5950):0
-   const density=(range<300?.0056:.00345)*(1.-.56*mountains)*(1.-coastHaze*.34)
+   const density=(range<300?.0056:.00345)/alivio.dibujo*(1.-.56*mountains)*(1.-coastHaze*.34)
    scene.fog.density=T.MathUtils.lerp(density,range>300?.00125:.00194,air)
    scene.fog.color.copy(atmosphere.skyEdge.value).multiplyScalar((.58+.42*light)*(1.-.19*mountains))
    const car=fleet.select(s,carHeight)
@@ -302,13 +316,16 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    for(const m of dome.userData.ridges||[]){m.position.set(p[0],0,p[1]);m.material.color.setScalar(.12+light*.88)}
    // Los centros van en una tabla seguida: son miles, y mirar pieza por pieza
    // costaba más que la cuenta.
-   for(let i=0,j=0;i<culled.length;i++,j+=4){
-     const radius=rounds[j+2]+(rounds[j+3]?(range>300?149:88):range+air*(range>300?639:472))
+   // En el móvil, un cuarto en cada cuadro; de golpe si se ha saltado de sitio.
+   const salto=Math.hypot(x-vistoX,z-vistoZ)>9||!mobile||air!==0?1:4
+   vistoX=x;vistoZ=z;tanda=(tanda+1)%4
+   for(let i=salto===1?0:tanda,j=i*4;i<culled.length;i+=salto,j+=salto*4){
+     const radius=rounds[j+2]+(rounds[j+3]?(range>300?149:88)*alivio.detalle:alcance+air*(range>300?639:472))
      culled[i].visible=(rounds[j]-x)**2+(rounds[j+1]-z)**2<radius*radius
    }
    for(const sway of sways)sway.value=s.t
    for(const time of world.breezes)time.value=s.t
-   world.palms.actualizar(x,z,range)
+   world.palms.actualizar(x,z,alcance)
    world.glow.update(x,z,1-light)
    nightLights(camera,1-light,graphics?.lighting??range>300)
    graphics?.light?.(s.rhythm)
@@ -319,7 +336,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    graphics?.present?.()
    // Stagger the extra rear pass and the 2048² sun map. Reuse a single
    // recent shadow for one frame only, never on a camera cut or fast jump.
-   if(rear&&range>300&&dt>0&&dt<.04&&Math.abs(s.speed)*dt<.55&&sun.shadow.map){
+   const quieta=range>300&&dt>0&&dt<.1&&Math.abs(s.speed)*dt<.55&&!!sun.shadow.map
+   sombraVieja=quieta&&(rear&&dt<.04||sombraVieja+1<alivio.sombras)?sombraVieja+1:0
+   if(sombraVieja){
      const old=renderer.shadowMap.autoUpdate
      renderer.shadowMap.autoUpdate=false
      try{post.render(scene,antelar.paso)}finally{renderer.shadowMap.autoUpdate=old}
@@ -364,7 +383,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,
+ const api={menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true

@@ -5,6 +5,7 @@ import {streetColor,streetModel} from '../../vehicles.js'
 import {cabecera} from './modelos.js'
 import {Flota,TEXELES} from './flota.js'
 import {relevo,sube} from '../../relevo.js'
+import {alivio} from '../../alivio.js'
 
 // Coches aparcados, tráfico y el que conduce el jugador, con modelos realistas.
 // Se quita con ?acabado=no. El choque, las rutas y el tamaño son los de siempre.
@@ -64,7 +65,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  }
  function calle(v,p,noche){
    if(v.model?.solo)return
-   if(v.parked){const x=p[0]-v.p[0],z=p[1]-v.p[1],r=small?89:155;if(x*x+z*z>r*r)return}
+   if(v.parked){const x=p[0]-v.p[0],z=p[1]-v.p[1],r=(small?89:155)*alivio.coches;if(x*x+z*z>r*r)return}
    const d=Math.hypot(camera.position.x-v.p[0],camera.position.z-v.p[1])
    let r=memoria.get(v)
    const id=streetModel(v).id

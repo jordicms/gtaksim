@@ -3,10 +3,11 @@
 //   npm run build && node scripts/acabado/alterna.mjs <arreglo> [freno] [sitio,sitio]
 import {abrir} from './navegador.mjs'
 const arreglos={ // Expresión que lo pone (v=true) o lo quita.
- llamadas:'ensayo.view.envio.poner(v)',quieto:'ensayo.view.sitios.poner(v)',recorte:'acabadoPiloto.recorte.tapar(v)'}
+ llamadas:'ensayo.view.envio.poner(v)',quieto:'ensayo.view.sitios.poner(v)',recorte:'acabadoPiloto.recorte.tapar(v)',
+ alivio:'ali.alivio.paso=v?3:0;ali.acercar(99)'}
 const [,,cual='llamadas',freno='4',cuales='tomas,castello,ferrandis,playa,villas']=process.argv
 const sitios={tomas:[-966,-420,3.18],castello:[-994,30,3.19],ferrandis:[-166,1350,3.04],playa:[-196,1870,3.04],villas:[-300,500,.4]}
-const {p,ctx,avisos,cerrar}=await abrir({movil:true,mas:process.env.BRISA_MAS||''}),cdp=await ctx.newCDPSession(p)
+const {p,ctx,avisos,cerrar}=await abrir({movil:true,mas:(process.env.BRISA_MAS||'')+'&alivio=no',extra:"import * as ali from './alivio.js';window.ali=ali\n"}),cdp=await ctx.newCDPSession(p)
 for(const k of cuales.split(',')){
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:1})
  await p.evaluate(async([x,z,a])=>{

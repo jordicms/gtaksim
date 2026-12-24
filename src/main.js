@@ -5,6 +5,7 @@ import {touchControls,pickAction} from './touch.js'
 import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
 import {resolutionKey,preferredResolution} from './resolution.js'
+import {alivio,vigia} from './alivio.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
@@ -60,6 +61,8 @@ const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
  (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 const controller=qualityController(coarse)
+const pedido=diagnosticParams.get('alivio')
+const ayuda=coarse&&!compare&&pedido!=='no'?vigia({menosPuntos:()=>!!view?.menosPuntos(),fijo:pedido?+pedido||0:null}):null
 let policy='manual'
 const stage=()=>policy==='auto'?controller.stage:policy==='stable'?5:high?0:4
 const profileName=()=>flat?'Cenital':policy==='manual'?high?'Alta':'Eco':(policy==='auto'?'Auto · ':'')+stages[stage()]
@@ -747,7 +750,9 @@ function traveling(){
 }
 function loop(ms){
  reloj.cuadro?.(true)
+ const desde=ayuda&&performance.now()
  pasa(ms)
+ ayuda?.cuadro(ms,performance.now()-desde,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
  reloj.cuadro?.(false)
 }
 function pasa(ms){
@@ -799,7 +804,7 @@ function pasa(ms){
      view.draw(frameTime?dt:0,cam,orbit,lift)
      if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
    }
-   if(!frameTime||ms-frameTime>100){const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
+   if(!frameTime||ms-frameTime>alivio.panel){const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
    audio()
  }
  // The first RAF timestamp can predate world construction. Measure when

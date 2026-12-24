@@ -1,3 +1,4 @@
+import {alivio} from './alivio.js'
 import {distribution,geometryBytes} from './graphics/diagnostics/metrics.js'
 
 // Reparte todo el tiempo entre tareas. Cada instante cuenta para una sola: al
@@ -82,7 +83,7 @@ export function informe(m,{view,s,perfil,gpu,sesion,anterior,mallas}){
  const {renderer}=view,canvas=renderer.domElement,{total,tramos,parones}=m,c=m.cadencia
  const l=['BRISA · diagnóstico · '+new Date().toLocaleString('es-ES')+' · página del '+new Date(document.lastModified).toLocaleString('es-ES').slice(0,-3)]
  l.push(aparato()+' · pantalla '+innerWidth+' × '+innerHeight+' a '+n1(devicePixelRatio)+'x')
- l.push('Dibuja '+canvas.width+' × '+canvas.height+' ('+n1(100*canvas.width/(innerWidth*devicePixelRatio))+' % del ancho) · '+perfil)
+ l.push('Dibuja '+canvas.width+' × '+canvas.height+' ('+n1(100*canvas.width/(innerWidth*devicePixelRatio))+' % del ancho) · '+perfil+' · alivio '+alivio.paso)
  if(!c||!total.n)return l.concat('Aún no hay cuadros medidos: juega un poco y vuelve a abrirlo.').join('\n')
  const fila=(nombre,q)=>nombre+': '+n1(1000*q.n/q.ms)+' imágenes/s · '+n1((q.ms-q.cuenta.espera)/q.n)+' ms de juego y '+n1(q.cuenta.espera/q.n)+' de espera'
  l.push('',fila('Toda la partida ('+n0(total.ms/1000)+' s)',total),'Por cuadro, en ms: '+reparto(total.cuenta,total.n))
