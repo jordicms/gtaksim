@@ -16,7 +16,10 @@ test('G1 · la avenida es una sola calle aunque dé la vuelta',()=>{
  for(let s=2;s<r.length;s+=7)assert.ok(Math.abs(r.chain(s)-s)<1e-9)
 })
 test('G1 · empalmes con D1',()=>comun.empalmes(c,c.viario.d1,[v.avenida,v.subida,v.desert]))
-test('G1 · la banda de la avenida se cruza entera',()=>comun.cebras(c,v.pasos.length))
+test('G1 · los resaltos no son pasos de peatones y dejan pasar al coche',()=>{
+ comun.cebras(c,0)
+ for(const [id,s]of v.resaltos)for(const d of [-1.2,0,1.2])assert.ok(game.safe(run(id).at(s,d),.9),id+' '+d)
+})
 test('G1 · la loseta no invade la calzada',()=>comun.losetas(c))
 test('G1 · la rotonda y la mediana son sólidas, y el anillo queda libre',()=>{
  const [{c:o,isla}]=v.glorietas

@@ -12,7 +12,7 @@ import plots from '../../data/plots.json' with {type:'json'}
 import {cityBlocks} from '../../src/cityBlocks.js'
 import {surveyedFaces} from '../../src/parcelasA/alzados.js'
 
-const {nombre,carpeta,sufijo,caja,fincas,vistas=[]}=process.argv[2]?(await import(pathToFileURL(resolve(process.argv[2])))).default:
+const {nombre,carpeta,sufijo,caja,fincas,vistas=[],vacios=[]}=process.argv[2]?(await import(pathToFileURL(resolve(process.argv[2])))).default:
  {nombre:'C · casco',carpeta:'parcelasC/casco',sufijo:'CCasco',caja:[-1180,60,-800,-280]}
 const {['alzados'+sufijo]:propias}=await import(`../../src/${carpeta}/alzados.js`)
 const casillas=[-6,-5,-4,-3,-2,-1].flatMap(x=>[-3,-4].map(z=>x+','+z))
@@ -51,9 +51,10 @@ function finder(rings){
  })
  return (x,z)=>(grid.get(Math.floor(x/20)+','+Math.floor(z/20))||[]).filter(i=>inside(rings[i],x,z))
 }
-const volumesAt=finder(buildings.map(b=>b.p)),plotsAt=finder(plots)
+// `vacios`: volúmenes que son suelo abierto (openCourt en civic.js). No tapan a nadie.
+const volumesAt=finder(buildings.map((b,i)=>vacios.includes(i)?[[0,0],[0,.1],[.1,0]]:b.p)),plotsAt=finder(plots)
 const home=new Map()
-const wide=data.buildings.map((b,i)=>i).filter(i=>{const [l,r,t,b]=box(buildings[i].p);return l>caja[0]+60&&r<caja[1]-40&&t>caja[2]+40&&b<caja[3]-40})
+const wide=data.buildings.map((b,i)=>i).filter(i=>{if(vacios.includes(i))return false;const [l,r,t,b]=box(buildings[i].p);return l>caja[0]+60&&r<caja[1]-40&&t>caja[2]+40&&b<caja[3]-40})
 for(const i of wide){
  const votes=new Map(),[l,r,t,b]=box(buildings[i].p)
  for(let u=.5;u<10;u++)for(let v=.5;v<10;v++){

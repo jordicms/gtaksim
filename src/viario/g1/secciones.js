@@ -59,8 +59,9 @@ export const isletas=[[[-1669.6,682.8],[-1670.4,683],[-1676,690],[-1674.6,690.2]
 export const explanadas=[[[-1927,176.2],[-1957,177.4],[-1957,185.8],[-1927,187.6]],
  [[-1650.8,661.5],[-1637,646],[-1631.5,651.5],[-1646,667]],[[-1657.5,662],[-1650,660.5],[-1647.5,667],[-1656,667.5]],[[-1672,676.5],[-1690,697],[-1681.5,699.5],[-1660,686.8]]]
 
-// Banda blanca de tapia a tapia delante de la casa moderna, junto a la curva alta.
-export const pasos=[[avenida,253.3]]
+// Resalto delante de la casa moderna, junto a la curva alta: dos rayas blancas de
+// tapia a tapia. No es un paso de peatones: no hay acera a la que llegar.
+export const pasos=[],resaltos=[[avenida,253.3]]
 const coche=(id,k,s,n=1)=>fila(id,k,s-2.2*n,s+2.2*n)
 export const aparcamiento=[
  ...[[208.8,1],[347.7,-1],[379.5,1],[392.3,1],[400.9,1],[413.1,1],[425.5,1],[450.4,1],[485.7,-1],[499.6,-1],[508.4,-1,2],[516.6,-1],[530,-1,2.1],[616.1,-1],[670.4,1],[855.9,1],[884.1,-1],[892.2,1]].map(([s,k,n])=>coche(avenida,k,s,n)),
