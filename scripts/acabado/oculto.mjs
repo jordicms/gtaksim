@@ -1,23 +1,23 @@
 // Qué piezas fijas no se ven desde cada trozo de una calle. Coloca la cámara a
 // lo largo de la calle, mira en todas direcciones y pregunta a la tarjeta gráfica
 // si de cada pieza asoma algún punto. Escribe src/acabado/calles/<calle>/vista.js.
-//   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (unos 3 min)
+//   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (menos de 1 min)
 // Hay que repetirlo al cambiar casas o piezas de la calle: lo cambiado se dibuja
 // siempre, pero lo que antes tapaba una casa quitada seguiría sin verse.
-import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {writeFileSync,existsSync} from 'node:fs'
 import {abrir} from './navegador.mjs'
+import {vias as tramosDe} from './vias.mjs'
 import {firma} from '../../src/acabado/vista/firma.js'
 import {escribe} from '../../src/acabado/vista/lista.js'
 
 const id=process.argv[2],dir='src/acabado/calles/'+id+'/'
 if(!id||!existsSync(dir+'calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
-const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=calle.fachadas.mirar
+const {default:calle}=await import('../../'+dir+'calle.js'),{tramos:vias,dentro,entera}=tramosDe(calle)
 // Se mira algo más allá de lo que se apunta, para que el borde también tenga vecinas.
 const LADO=8,ANCHO=11,MARGEN=5,ALTO=5.5
-const vias=JSON.parse(readFileSync('data/benicassim.json')).roads.filter(r=>!r.walk&&(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q])).filter(([a,b])=>Math.min(a[0],b[0])<x1&&Math.max(a[0],b[0])>x0&&Math.min(a[1],b[1])<z1&&Math.max(a[1],b[1])>z0)
 const lejos=(x,z)=>Math.min(...vias.map(([a,b])=>{const L=(b[0]-a[0])**2+(b[1]-a[1])**2||1,t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/L));return Math.hypot(x-a[0]-t*(b[0]-a[0]),z-a[1]-t*(b[1]-a[1]))}))
 const P=vias.flat(),casillas=[]
-for(let i=Math.floor((Math.min(...P.map(p=>p[0]))-ANCHO-MARGEN)/LADO);i*LADO<Math.max(...P.map(p=>p[0]))+ANCHO+MARGEN;i++)for(let j=Math.floor((Math.min(...P.map(p=>p[1]))-ANCHO-MARGEN)/LADO);j*LADO<Math.max(...P.map(p=>p[1]))+ANCHO+MARGEN;j++)if(lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO+MARGEN)casillas.push([i,j])
+for(let i=Math.floor((Math.min(...P.map(p=>p[0]))-ANCHO-MARGEN)/LADO);i*LADO<Math.max(...P.map(p=>p[0]))+ANCHO+MARGEN;i++)for(let j=Math.floor((Math.min(...P.map(p=>p[1]))-ANCHO-MARGEN)/LADO);j*LADO<Math.max(...P.map(p=>p[1]))+ANCHO+MARGEN;j++)if(lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO+MARGEN&&(!entera||dentro((i+.5)*LADO,(j+.5)*LADO,LADO*1.5)))casillas.push([i,j])
 casillas.sort((a,b)=>a[1]-b[1]||a[0]-b[0])
 console.log(casillas.length+' casillas de '+LADO+' m')
 const {p,avisos,cerrar}=await abrir({libre:true,ancho:1200,alto:750,extra:"import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nObject.assign(window,{T3,F3,terreno})\n"})
@@ -73,7 +73,7 @@ await cerrar()
 // Lo que solo sale en una casilla es de paso, y no compensa apuntarlo.
 const tapa=new Map(),usadas=new Set()
 for(const [i,j] of casillas){
- if(lejos((i+.5)*LADO,(j+.5)*LADO)>=ANCHO)continue
+ if(lejos((i+.5)*LADO,(j+.5)*LADO)>=ANCHO||entera&&!dentro((i+.5)*LADO,(j+.5)*LADO,LADO/2))continue
  const l=[]
  for(const n of datos.get(i+','+j).hay){
    if(veces.get(n)<2)continue

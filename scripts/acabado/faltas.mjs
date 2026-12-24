@@ -3,22 +3,22 @@
 // retrovisor, de noche y por encima de los tejados. Avisa si aparece
 // alguna mancha distinta, descontando lo que cambia solo, y guarda esa pareja.
 //   npm run build && node scripts/acabado/faltas.mjs [pc|movil] [calle,calle] [cada]
-import {readFileSync} from 'node:fs'
 import {writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {abrir,salida} from './navegador.mjs'
+import {vias} from './vias.mjs'
 import {calles} from '../../src/acabado/calles/indice.js'
 const movil=process.argv[2]==='movil',solo=process.argv[3]&&process.argv[3].split(','),CADA=+(process.argv[4]||60)
-const roads=JSON.parse(readFileSync('data/benicassim.json')).roads,sitios=[]
+const sitios=[]
 for(const c of calles){
  if(!c.vista||solo&&!solo.includes(c.id))continue
- const {nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}=c.fachadas.mirar
+ const {tramos,dentro}=vias(c)
  let falta=CADA/3,n=0
- for(const r of roads)if(!r.walk&&(r.name||'').includes(nombre))for(let i=1;i<r.p.length;i++){
-   const [a,b]=[r.p[i-1],r.p[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1])
+ for(const [a,b] of tramos){
+   const L=Math.hypot(b[0]-a[0],b[1]-a[1])
    for(;falta<L;falta+=CADA){
      const t=falta/L,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t
-     if(x<x0||x>x1||z<z0||z>z1)continue
+     if(!dentro(x,z))continue
      const modo=['bici','pie','noche','cabina','aire'][n%5],rumbo=Math.atan2(b[0]-a[0],a[1]-b[1])+[0,Math.PI,.9,-.9,2.2][n++%5]
      sitios.push({calle:c.id,x,z,a:rumbo,modo})
    }

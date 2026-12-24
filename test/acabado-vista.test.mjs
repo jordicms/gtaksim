@@ -1,6 +1,6 @@
+import {vias} from '../scripts/acabado/vias.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
 import * as T from 'three'
 import {firma,vale} from '../src/acabado/vista/firma.js'
 import {abre,escribe} from '../src/acabado/vista/lista.js'
@@ -26,14 +26,15 @@ test('la lista responde por casilla y calla donde no se ha mirado',()=>{
 })
 
 test('cada calle con recorte lleva su lista entera y cubre su calzada',()=>{
- const roads=JSON.parse(readFileSync('data/benicassim.json')).roads,con=calles.filter(c=>c.vista)
- assert.ok(con.length>=11)
- for(const {id,vista,fachadas:{mirar:{nombre,x0=-1e9,x1=1e9,z0=-1e9,z1=1e9}}} of con){
+ const con=calles.filter(c=>c.vista)
+ assert.ok(con.length>=15)
+ for(const c of con){
+   const {id,vista}=c,{tramos,dentro}=vias(c)
    const l=abre(vista),n=vista.nombres.split(' ')
    assert.equal(new Set(n).size,n.length,id)
    for(const c of Object.values(vista.casillas))assert.equal(atob(c).length,Math.ceil(n.length/8),id)
    let mirados=0
-   for(const r of roads)if(!r.walk&&(r.name||'').includes(nombre))for(const [x,z] of r.p)if(x>x0&&x<x1&&z>z0&&z<z1){mirados++;assert.ok(l.en(x,z),`${id}: falta la casilla de ${x},${z}`)}
+   for(const [x,z] of tramos.flat())if(dentro(x,z)){mirados++;assert.ok(l.en(x,z),`${id}: falta la casilla de ${x},${z}`)}
    assert.ok(mirados,id)
  }
 })
