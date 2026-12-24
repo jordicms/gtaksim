@@ -242,6 +242,9 @@ export function sections(map,lot=loteA){
      const measured=lot.refine?.(id,p)
      run={id,w,left,right,kind,...alignment(measured??p),cuts:[],openings:[],bays:[],marks:[]}
      if(measured)run.adjusted=true
+     // Una calle que vuelve sobre sí misma repite la X y la Z. Con `metros`, las
+     // tablas del lote van en metros desde el comienzo de cada vía.
+     if(lot.metros){run.metros=true;run.chain=n=>clamp(n,0,run.length)}
      if(kind==='head')run.apron={centre:p[0],angle:run.angle(0),inner:6.14,outer:7.23,first:2,last:44}
      runs.set(id,run)
    }

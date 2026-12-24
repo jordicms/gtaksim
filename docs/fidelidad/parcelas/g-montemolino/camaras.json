@@ -1,0 +1,10 @@
+[
+{"id":"m-01","titulo":"La rotonda de la carretera del Desert","casilla":"−10,3","camara":[-1690,34,712],"mira":[-1652,0,662]},
+{"id":"m-02","titulo":"Los depósitos de agua, sin el edificio falso","casilla":"−10,3","camara":[-1606,9,612],"mira":[-1650,2,596]},
+{"id":"m-03","titulo":"La avenida, al empezar la cuesta","casilla":"−10,2","camara":[-1690,1.8,514],"mira":[-1750,1,500]},
+{"id":"m-04","titulo":"La curva alta y sus villas","casilla":"−11,2","camara":[-1870,16,400],"mira":[-1822,2,375]},
+{"id":"m-05","titulo":"Alfons XIII desde el cruce","casilla":"−10,2","camara":[-1700,16,425],"mira":[-1735,2,455]},
+{"id":"m-06","titulo":"La bajada, entre tapias y coches aparcados","casilla":"−10,1","camara":[-1825,18,300],"mira":[-1790,2,262]},
+{"id":"m-07","titulo":"La vuelta del oeste y las cinco casas iguales","casilla":"−11,1","camara":[-1900,16,180],"mira":[-1935,1,205]},
+{"id":"m-08","titulo":"El carrer del Molinàs","casilla":"−10,0","camara":[-1640,1.8,181],"mira":[-1720,1,171]}
+]

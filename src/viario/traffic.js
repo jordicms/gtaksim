@@ -212,7 +212,7 @@ export function laneGuide(runs,path,channels=[]){
    let onLane=false
    for(const r of channels){
      const n=p[r.axis],a=r.p[0][r.axis],b=r.p.at(-1)[r.axis]
-     if(n<Math.min(a,b)-.01||n>Math.max(a,b)+.01)continue
+     if(!r.metros&&(n<Math.min(a,b)-.01||n>Math.max(a,b)+.01))continue
      const h=r.project(...p)
      if(h.d>.01)continue
      const prevIn=dist(p,prev)>.04&&r.project(...prev).d<.03

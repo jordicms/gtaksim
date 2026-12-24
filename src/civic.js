@@ -118,8 +118,11 @@ const schoolCourts=new Set(['-1451.5,-221/4','-1429.6,-204.8/6'])
 // Ferrandis Salvador 52: the house of 2017 is gone. PNOA 2024 shows bare
 // earth inside the old fence, so its five volumes stay out of the city.
 const solares=new Set(['-210.7,727.8/4','-184.2,725.3/11','-172,720.3/4','-197.4,717.9/4','-184.2,725.3/5'])
+// Montemolino: la era de la masía del Molinàs y el jardín de los depósitos de agua
+// vienen en el mapa como edificios de cinco plantas. La ortofoto enseña el suelo.
+const terrenos=new Set(['-1685,58.3/7','-1643.8,602.9/8'])
 export function openCourt(b){
- if(railGarage(b)||pasaje(b)||b.levels===1&&solares.has(b.p[0]+'/'+b.p.length))return true
+ if(railGarage(b)||pasaje(b)||b.levels===5&&terrenos.has(b.p[0]+'/'+b.p.length)||b.levels===1&&solares.has(b.p[0]+'/'+b.p.length))return true
  // These three 90 cm projections now travel with the upper storeys of
  // the Gual shopfronts. Their measured footprints start above the doors.
  if(b.levels===3&&b.p[0][1]>400&&b.p[0][1]<403&&(
