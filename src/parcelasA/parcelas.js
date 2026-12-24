@@ -22,6 +22,7 @@ import {cortesECentro} from '../parcelasE/centro/cierres.js'
 import {cortesESur} from '../parcelasE/sur/cierres.js'
 import {cortesFCentro} from '../parcelasF/centro/cierres.js'
 import {cortesFNorte} from '../parcelasF/norte/cierres.js'
+import {cortesFSur} from '../parcelasF/sur/cierres.js'
 import {cortesCosturas} from '../costuras/cierres.js'
 import {cortesB3} from '../parcelasB3/cierres.js'
 import {observedFronts} from './frentes.js'
@@ -36,7 +37,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 // interval along it. A neighbouring section of the same way stays intact.
 const seams=[
  ...cortesB3,...cortesB4,...cortesB5,...cortesB2,
- ...cortesB1,...cortesCCasco,...cortesCVillas,...cortesCVoramar,...cortesDNorte,...cortesDCentro,...cortesDAmetlers,...cortesDSur,...cortesENorte,...cortesECentro,...cortesESur,...cortesFCentro,...cortesFNorte,...cortesCosturas,
+ ...cortesB1,...cortesCCasco,...cortesCVillas,...cortesCVoramar,...cortesDNorte,...cortesDCentro,...cortesDAmetlers,...cortesDSur,...cortesENorte,...cortesECentro,...cortesESur,...cortesFCentro,...cortesFNorte,...cortesFSur,...cortesCosturas,
  ['w',159,0,'-90.7,205.6/-89.9,204.2',0,1,'8cf'],
  ['w',159,1,'-89.9,204.2/-78.9,185.4',0,1,'8cf'],
  ['w',159,2,'-78.9,185.4/-73,175.3',0,1,'8cf'],
