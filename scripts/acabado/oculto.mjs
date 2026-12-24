@@ -17,7 +17,8 @@ import {escribe} from '../../src/acabado/vista/lista.js'
 
 const id=process.argv[2],dir='src/acabado/calles/'+id+'/'
 if(!id||!existsSync(dir+'calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
-const {default:calle}=await import('../../'+dir+'calle.js'),{tramos:vias,dentro,entera}=tramosDe(calle)
+// Desde el índice: algunas fichas no se pueden cargar sueltas, se citan en círculo.
+const calle=(await import('../../src/acabado/calles/indice.js')).calles.find(c=>c.id===id),{tramos:vias,dentro,entera}=tramosDe(calle)
 // Se mira algo más allá de lo que se apunta, para que el borde también tenga vecinas.
 const LADO=8,ANCHO=11,MARGEN=5,ALTO=5.5
 const lejos=(x,z)=>Math.min(...vias.map(([a,b])=>{const L=(b[0]-a[0])**2+(b[1]-a[1])**2||1,t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/L));return Math.hypot(x-a[0]-t*(b[0]-a[0]),z-a[1]-t*(b[1]-a[1]))}))
