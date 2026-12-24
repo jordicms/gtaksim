@@ -36,7 +36,6 @@ Las vistas están en `scripts/acabado/vistas-casco.mjs`, también las de atardec
 
 ## Pendiente
 
-- **Les Creus:** las casas de enfrente de la iglesia son las de siempre.
 - **Palmeras:** son las del juego, con tronco anguloso y una bola naranja en la copa. Las de Sant Tomàs son iguales.
 - **Arbolado de Bayer:** si hay árboles reales que faltan en los datos, no están.
 

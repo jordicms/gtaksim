@@ -34,7 +34,7 @@ De paso, tres arreglos que valen para todas las calles:
 
 ## Pendiente
 
-- La parcela sin edificar de la acera par, arriba, sigue en tierra.
+Nada propio de la calle. La parcela en tierra de la acera par está resuelta en [el repaso](repaso-costados.md).
 
 ## Memoria
 
