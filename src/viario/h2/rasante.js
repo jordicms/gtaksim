@@ -1,18 +1,23 @@
 import {centrados} from './ejes.js'
+import {centrados as centro} from '../h5/ejes.js'
 
 // Las calles de Montornés cortan la ladera al bies: sobre el relieve del juego la de
 // Andròmeda se inclinaba un 30 % de lado a lado. Aquí cada calle va llana a lo ancho,
 // con la cota del terreno en su eje, y el corte vuelve a la ladera detrás de los muros.
+// Las de la franja central (lote H5) van en la misma red, para que los cruces casen.
 // `terreno` es el relieve sin este corte. No importa nada de geo.js: geo.js lo usa.
 const LLANO=5.2,FUERA=12.5,PASO=2,LADO=24
-const caja=[-3520,-2860,2860,3630]
+const caja=[-3520,-2700,2400,3630]
 export const cercaMontornes=(x,z,m=0)=>x>caja[0]-m&&x<caja[1]+m&&z>caja[2]-m&&z<caja[3]+m&&cercania(x,z,m)<FUERA+m
 const suave=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
 const celda=(x,z)=>Math.floor(x/LADO)*10000+Math.floor(z/LADO)
 
-// Los dos accesos particulares en cuesta siguen el trazado del mapa.
-const accesos=[[[-3284.8,2921.1],[-3265.3,2922.8]],[[-3224.8,3527.9],[-3237.5,3537],[-3249.3,3545.5]]]
-const vias=[...centrados.values(),...accesos].map(p=>{
+// Los accesos particulares en cuesta siguen el trazado del mapa.
+const accesos=[[[-3284.8,2921.1],[-3265.3,2922.8]],[[-3224.8,3527.9],[-3237.5,3537],[-3249.3,3545.5]],[[-3098.7,2515.5],[-3085.8,2530.1]]]
+// Las Mimosas y la Melodia siguen de un lote al otro: un solo eje.
+const largas=[...centrados].map(([id,p])=>centro.has(id)?[...p,...centro.get(id).slice(1)]:p)
+const resto=[...centro].filter(([id])=>!centrados.has(id)).map(([,p])=>p)
+const vias=[...largas,...accesos,...resto].map(p=>{
  // Muestras cada dos metros, sin mover los vértices de los extremos.
  const q=[]
  for(let i=1;i<p.length;i++){
@@ -67,27 +72,40 @@ function cotas(terreno){
      for(let k=0;k<8&&q[i+d*k];k++)y[v][i+d*k]+=salto*(1-k/8)
    }
  })
+ // En la franja central, cada calle sale con la cota que resulta en el cruce y la
+ // pierde en 16 m: sin esto el primer metro quedaba más empinado que el resto.
+ vias.forEach((q,v)=>{
+   if(v>=vias.length-resto.length)for(const [i,d]of [[0,1],[q.length-1,-1]]){
+     const salto=nivel(...q[i],y).cota-y[v][i]
+     for(let k=0;k<8&&q[i+d*k];k++)y[v][i+d*k]+=salto*(1-k/8)
+   }
+ })
  return y
 }
-export function rasante(terreno,corredor){
- const y=cotas(terreno)
- return (x,z)=>{
-   const h=terreno(x,z),lista=malla.get(celda(x,z))
-   if(!lista)return h
-   // La distancia menor a cada calle; en un cruce mandan las dos según lo cerca que estén.
+// Cota de la red en un punto y distancia a la calle más próxima. En un cruce mandan
+// las dos calles según lo cerca que estén.
+function nivel(x,z,y){
    const cerca=new Map()
-   for(const t of lista){
+   for(const t of malla.get(celda(x,z))??[]){
      const u=x-t.x,w=z-t.z,f=Math.max(0,Math.min(1,(u*t.dx+w*t.dz)*t.inv)),d=(u-t.dx*f)**2+(w-t.dz*f)**2
      if(d<FUERA*FUERA&&!(cerca.get(t.v)?.d<=d))cerca.set(t.v,{d,c:y[t.v][t.i-1]+(y[t.v][t.i]-y[t.v][t.i-1])*f})
    }
-   if(!cerca.size)return h
    let suma=0,peso=0,menor=1e9
    for(const {d,c}of cerca.values()){
      const r=Math.sqrt(d),p=((FUERA-r)/(r+.4))**2
      suma+=p*c;peso+=p;menor=Math.min(menor,r)
    }
+   return {cota:suma/peso,menor}
+}
+export function rasante(terreno,corredor){
+ const y=cotas(terreno)
+ return (x,z)=>{
+   const h=terreno(x,z),{cota,menor}=nivel(x,z,y)
+   if(menor>=FUERA)return h
    // Junto a Ample y las demás calles con rasante propia manda la suya.
    const libre=corredor?suave((corredor.distance(x,z)-3.5)/7):1
-   return h+(suma/peso-h)*(1-suave((menor-LLANO)/(FUERA-LLANO)))*libre
+   // Al este de X −2700 el terreno es el del lote H1: el corte se apaga antes de llegar.
+   const este=suave((-2700-x)/14)
+   return h+(cota-h)*(1-suave((menor-LLANO)/(FUERA-LLANO)))*libre*este
  }
 }

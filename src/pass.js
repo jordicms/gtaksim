@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,Surface,masonry} from './art.js'
 import {sidePoint} from './desert.js'
+import {lotsOf} from './viario/lots.js'
 
 // World-space asphalt with road markings from signed distance and chainage.
 // The village streets have no central paint. The two tracks of the Bartolo
@@ -61,7 +62,8 @@ function passMaterial(source,profile){
 
 // Use the normal two triangles for the carriageway, exactly as in cut().
 // Only the short links meeting an earlier road need a finer draped mesh.
-export function passGeometry(profile,height,start,end){
+// `omite(i)`: tramos que ya dibuja un lote con su ancho medido.
+export function passGeometry(profile,height,start,end,omite){
  const {points,half,kind,span}=profile
  const p=[],uv=[],data=[],indices=[]
  function station(a,b,t,d,fine){
@@ -92,6 +94,7 @@ export function passGeometry(profile,height,start,end){
  }
  let base=-1
  for(let i=start;i<end;i++){
+   if(omite?.(i)){base=-1;continue}
    const a=points[i],b=points[i+1]
    const fine=profile.seam(a.x,a.z)||profile.seam(b.x,b.z)||
      profile.offsets.some(d=>profile.seam(a.x+d*a.nx,a.z+d*a.nz)||profile.seam(b.x+d*b.nx,b.z+d*b.nz))
@@ -184,16 +187,27 @@ function roadside(profile,batch,walls){
  }
 }
 
-export function mountainPass(scene,buildings,height,prepare){
+// Las avenidas de Montornés y Les Palmes que un lote de calles ya dibuja no se repiten
+// aquí: la franja queda solo donde ningún lote llega.
+export function pasoCubierto(profile,viario){
+ if(profile.rural)return
+ const trazos=[...profile.route].flatMap(r=>lotsOf(viario).map(l=>l.runs?.get(r.id)).filter(Boolean))
+ if(!trazos.length)return
+ const dentro=profile.points.map(p=>trazos.some(r=>{const q=r.project(p.x,p.z);return q.d<1.6&&q.s>-.01&&q.s<r.length+.01}))
+ return i=>dentro[i]&&dentro[i+1]
+}
+export function mountainPass(scene,buildings,height,prepare,viario){
  const batch=new Batch(scene,148),stone=masonry()
  for(const profile of height.corridor.profiles){
    const {points}=profile
    const walls=new Map()
    roadside(profile,batch,walls)
+   const omite=pasoCubierto(profile,viario)
    let mat
    for(let start=0;start<points.length-1;start+=80){
      const end=Math.min(start+80,points.length-1)
-     const g=passGeometry(profile,height,start,end)
+     const g=passGeometry(profile,height,start,end,omite)
+     if(!g.index.count)continue
      const m=new T.Mesh(g,null)
      prepare(m)
      mat??=passMaterial(m.material,profile)

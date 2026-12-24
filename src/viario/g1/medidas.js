@@ -14,13 +14,14 @@ const lado=k=>k<0?0:1
 // calles: vía → [calzada mínima, acera izquierda, acera derecha, tipo, tope].
 // linderos: vía → distancia medida del eje a la finca, por lados.
 // fijos: [vía, desde, hasta, bordillo y trasdós izquierdos, y derechos].
-export function medidas(calles,linderos,fijos=[]){
+// minimos: vía → bordillo mínimo, si aquí es mayor que el del ancho que comparte con otro lote.
+export function medidas(calles,linderos,fijos=[],minimos=new Map()){
  const fijo=(id,k,s)=>{const f=fijos.find(f=>f[0]===id&&s>=f[1]&&s<=f[2]);return f&&f.slice(k<0?3:5,k<0?5:7)}
  const tapia=(id,k,s)=>{const l=linderos.get(id)?.[lado(k)];return l?.length?lee(l,s):undefined}
  const bordillo=(id,k,s)=>{
    const [w,izq,der,,tope]=calles.get(id),t=tapia(id,k,s),f=fijo(id,k,s)
    if(f)return f[0]
-   return Math.max(w/2,Math.min(t===undefined?0:t-lee(k<0?izq:der,s),lee(tope?.[lado(k)]??9,s)))
+   return Math.max(minimos.get(id)??w/2,Math.min(t===undefined?0:t-lee(k<0?izq:der,s),lee(tope?.[lado(k)]??9,s)))
  }
  const fondo=(r,s,k)=>{
    const f=fijo(r.id,k,s)
@@ -37,7 +38,9 @@ export function medidas(calles,linderos,fijos=[]){
      if(a!==0)aceras.push([id,k,(r,s)=>fondo(r,s,k)])
      if(!l?.length)continue
      // Escalones de tres metros: el bordillo acompaña a la tapia sin quiebros.
-     const n1=l.at(-1)[0]+9,n=Math.ceil(n1/3)
+     // Con mínimo propio, los dos lados llegan hasta donde se midió el más largo.
+     const fin=minimos.has(id)?Math.max(...linderos.get(id).map(q=>q?.at(-1)?.[0]??0)):l.at(-1)[0]
+     const n1=fin+9,n=Math.ceil(n1/3)
      let previo
      for(let i=0;i<n;i++){
        const u=i*n1/n,v=(i+1)*n1/n,e=+(bordillo(id,k,(u+v)/2)-w/2).toFixed(2)
