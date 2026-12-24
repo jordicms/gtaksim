@@ -61,9 +61,9 @@ const live=cityBlocks(survey.source).fronts
 
 test('Al calcular la vista de cada ventana se cuenta la altura de los tejados sin modificar la cartografía',()=>{
  // Eran 798 cubiertas deducidas. Las que ya tienen la suya medida salen de aquí.
- // Quedan 291 al medir también la Parreta este (25), Montornés oeste (35), El Refugi (16) y
- // el centro de Montornés (30).
- assert.ok(before.roofFamilies.size>=291)
+ // Quedan 290 al medir también la Parreta este (25), Montornés oeste (35), El Refugi (16),
+ // el centro de Montornés (30) y una casa suelta (1).
+ assert.ok(before.roofFamilies.size>=290)
  assert.ok(before.joints.size>=6)
  assert.ok(buildings.some(b=>b.roofRecord))
  assert.ok(!map.buildings.some(b=>b.roofRecord))

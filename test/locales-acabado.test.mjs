@@ -18,7 +18,8 @@ const locales=[]
 }
 
 // Su entrada no sale en el dibujo del juego ni se distingue en las vistas.
-const sinEntrada=['neutral','silvia-guirado']
+// Columbretes es un bar de playa abierto: se atiende en el mostrador.
+const sinEntrada=['neutral','silvia-guirado','columbretes']
 test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=>{
  assert.ok(locales.length>85,'hay '+locales.length)
  const texto=id=>disponer(id).textos.map(t=>t.s).join(' ')

@@ -159,6 +159,15 @@ export function disponer(id){
    const vs=rayas.filter(o=>o.w<3&&o.h>dy*.4&&Math.abs(o.y-y)<dy*.4).map(o=>o.x).sort((a,b)=>a-b),dx=vs.length>2?(vs.at(-1)-vs[0])/(vs.length-1):dy>17?dy*1.4:0
    m.trama={dy,dx,c:rayas.find(o=>o.w>300)?.c}
  }
+ // Lo mismo con un muro pintado ladrillo a ladrillo: aparejo, no cien plaquitas.
+ // Solo si es barro cocido; una pizarra a tiras se queda con sus piezas.
+ const barro=c=>parseInt(c.slice(1,3),16)>1.4*parseInt(c.slice(3,5),16)
+ const iguales=new Map()
+ for(const q of m.planos)if(q.h<9&&q.w<40&&q.w>2*q.h&&barro(q.c)){const k=q.w+'|'+q.h;iguales.set(k,[...iguales.get(k)??[],q])}
+ for(const l of iguales.values())if(l.length>150){
+   const suyos=new Set(l),paso=k=>{const v=[...new Set(l.filter(q=>k==='y'||q.y===l[0].y).map(q=>q[k]))].sort((a,b)=>a-b);return v[1]-v[0]}
+   m.planos=m.planos.filter(q=>!suyos.has(q));m.trama={dy:paso('y'),dx:paso('x'),c:m.muro[0]?.c}
+ }
  // Lamas de persianas pintadas sobre un plano.
  for(const q of m.planos){
    const n=[...rayas,...finos].filter(o=>o.h<3&&o.w>.8*q.w&&o.w<q.w+4&&dentro(q,o.x+o.w/2,o.y,1)).length
