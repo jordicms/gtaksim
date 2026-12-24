@@ -9,7 +9,7 @@
 | 1. El frente de mar y Mas dels Andreus | −1,11 · −1,12 · −1,13 · −1,14 · −2,13 · −2,14 | [Hecho](g1.md) |
 | 2. Columbretes, la Sénia y Florida | −2,11 · −2,12 · −3, Z de 11 a 14 | [Hecho](g2.md) |
 | 3. L'Albors, Borriol y Culla | −4, Z de 11 a 14 · −5,13 · −5,14 | [Hecho](g3.md) |
-| 4. La Gran Avinguda, Pou dels Andreus y Ferrocarril | −5,11 · −5,12 · −6, Z de 12 a 14 · −7,12 · −7,13 | Pendiente |
+| 4. La Gran Avinguda, Pou dels Andreus y Ferrocarril | −5,11 · −5,12 · −6, Z de 12 a 14 · −7,12 · −7,13 | [Hecho](g4.md) |
 
 ## Cómo se ha hecho
 

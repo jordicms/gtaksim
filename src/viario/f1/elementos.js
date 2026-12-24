@@ -6,13 +6,13 @@ export function elementos({run,row,sign}){
  const farolas=(id,k,a,b,paso=26,d='tapia')=>row(run(id),k,d,'lamp',cada(a,b,paso))
  // La sombra de cada farola se ve en la ortofoto. Donde la tapan los árboles
  // se sigue la separación de la calle.
- farolas(v.ferro,1,2374,1984,19.4);farolas(v.ferroAncho,-1,2530,2576,46,.6)
+ farolas(v.ferro,1,2374,1979,19.4);farolas(v.ferroAncho,-1,2530,2576,46,.6)
  farolas(v.senia,-1,-586,-232,24);farolas(v.senia,-1,-180,-152,28);farolas(v.seniaOeste,-1,-627,-868,24)
  farolas(v.sigaleroMar,1,-60,-206,27);farolas(v.sigalero,-1,-266,-436,28);farolas(v.sigaleroAlto,1,-458,-698,24,.5);farolas(v.sigaleroOeste,-1,-742,-912,25)
  farolas(v.fondo,-1,-620,-222,25);farolas(v.fondo,1,-181,-104,27)
  farolas(v.palmeral,-1,2098,2196,28);farolas(v.palmeral,-1,2242,2366,28);farolas(v.palmeral,-1,2402,2536,27);farolas(v.palmeral,-1,2582,2694,28)
  farolas(v.florida,-1,2684,2508,20);farolas(v.floridaNorte,-1,2486,2194,29);farolas(v.enric,-1,-752,-540,26.5)
- farolas(v.andreus,-1,-740,-300,25);farolas(v.viver,-1,-652,-728,25);farolas(v.alcora,-1,2618,2540,26);farolas(v.vilanova,-1,2686,2686)
+ farolas(v.andreus,-1,-740,-300,25);farolas(v.viver,-1,-652,-728,25);farolas(v.alcora,-1,2618,2540,26);farolas(v.vilanova,-1,2690,2690)
  farolas(v.culla,-1,2588,2488,20);farolas(v.cabanes,1,2483,2547,21);farolas(v.borriol,1,2456,2314,22);farolas(v.vinaros,1,-546,-486,24);farolas(v.vinarosMar,1,-458,-378,24)
  farolas(v.agustina,1,2494,2418,27);farolas(v.bailen,-1,-811,-820,30);farolas(v.bailen,-1,-846,-940,24)
  farolas(v.xivert,-1,2060,1990,24);farolas(v.vicent,-1,2036,1990,23);farolas(v.vicentSur,-1,2066,2384,29);farolas(v.pou,-1,2096,2390,26)

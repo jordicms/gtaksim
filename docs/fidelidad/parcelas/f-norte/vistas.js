@@ -23,5 +23,13 @@ const vistas=[
 {"id":"n3-agustina","cell":"Grupo 3","title":"Agustina d'Aragó","solo":false},
 {"id":"n3-jaume","cell":"Grupo 3","title":"La Gran Avinguda","solo":false},
 {"id":"n3-valor","cell":"Grupo 3","title":"Enric Valor","solo":false},
-{"id":"n3-mechain","cell":"Grupo 3","title":"Las hileras de Méchain","solo":false}
+{"id":"n3-mechain","cell":"Grupo 3","title":"Las hileras de Méchain","solo":false},
+{"id":"n4-ferrocarril","cell":"Grupo 4","title":"El Ferrocarril y la Sénia","solo":false},
+{"id":"n4-quevedo","cell":"Grupo 4","title":"Francisco de Quevedo","solo":false},
+{"id":"n4-fuentes","cell":"Grupo 4","title":"Vicent Fuentes","solo":false},
+{"id":"n4-dansa","cell":"Grupo 4","title":"Las pareadas del Ferrocarril","solo":false},
+{"id":"n4-pou","cell":"Grupo 4","title":"Pou dels Andreus","solo":false},
+{"id":"n4-jaume","cell":"Grupo 4","title":"La Gran Avinguda","solo":false},
+{"id":"n4-bailen","cell":"Grupo 4","title":"Bailén","solo":false},
+{"id":"n4-salines","cell":"Grupo 4","title":"Salines de Santa Pola","solo":false}
 ]

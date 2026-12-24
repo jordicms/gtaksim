@@ -251,6 +251,7 @@ for(const [,series]of families.yards??[])for(const [index,,parcel,,x1,z1,x2,z2]o
  else own[j]=index
 }
 }
+const enSerie=new Set((families.yards??[]).filter(t=>t[1].length>1).flatMap(t=>t[1].map(r=>r[0])))
 const patio=cp=>yards.get(cp)??{}
 save(rows.map(([cp,lines])=>[cp,[lines,lines.map(([a,b],j)=>[j,dist(a,b)/2,dist(a,b),1]),patio(cp)]]))
 if(!estado){
@@ -300,6 +301,8 @@ for(const [cp,lines]of rows){
    })))console.log('sin sitio',cp,kind,frames.map(f=>f.name+' '+f.L.toFixed(1)).join(' | '))
  }
  for(const j of halves.get(cp)??[])if(!gates.some(g=>g[0]===j)&&!place(frames[j],wide.p,frames[j].L/2))console.log('mitad sin puerta',cp,j)
+ // Un jardín que comparte valla con el de al lado abre a su calle.
+ for(const [j,bi]of Object.entries(patio(cp)))if(enSerie.has(bi)&&!gates.some(g=>g[0]===+j)&&!place(frames[j],wide.p,frames[j].L/2)&&!place(frames[j],.94,frames[j].L/2))console.log('jardín sin puerta',cp,j)
  if(v.mar&&!v.ciega){const f=fit.filter(f=>/Passeig/.test(f.name)).sort((p,q)=>q.L-p.L)[0];if(!f||!place(f,wide.p,f.L/2))console.log('sin puerta al mar',cp,frames.map(f=>f.heading.toFixed(0)+' '+f.name+' '+f.L.toFixed(1)).join(' | '))}
  if(!street.length)console.log('sin calle',cp,v.calle,frames.map(f=>f.name+' '+f.way.toFixed(1)+' '+f.L.toFixed(1)).join(' | '))
  result.push([cp,[lines,gates,patio(cp),...(v.mar?[frames.flatMap((f,j)=>/Passeig/.test(f.name)?[j]:[]),party.get(cp)]:[])]])

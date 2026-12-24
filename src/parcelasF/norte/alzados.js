@@ -1,6 +1,7 @@
 import './g1.js'
 import './g2.js'
 import './g3.js'
+import './g4.js'
 import {filas} from './taller.js'
 export {pilares as pilaresFNorte} from './taller.js'
 

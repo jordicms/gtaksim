@@ -8,8 +8,9 @@ import {lindes,cortesLindes,calles} from './lindes.js'
 const delPaseo=(cp,j)=>calles.get(cp)?.[j]==='(avenida)'
 // Frentes por los que se entra a un local o que ya cierra otra pieza.
 // La línea catastral de la 4305 cruza la calzada de la avenida. Las demás tapan
-// la boca de un callejón.
-const abiertos=new Set(['4305/0','4188/0','4501/0','4513/0','4496/2','4211/0','4141/0'])
+// la boca de un callejón. El de la 4474 al Ferrocarril va en serie con el jardín
+// de la 4447, que es de la zona E, y conserva la valla de los dos.
+const abiertos=new Set(['4305/0','4188/0','4501/0','4513/0','4496/2','4211/0','4141/0','3583/12','4474/5'])
 // Pasos y calles interiores que cruzan el linde: [finca, x, z, medio ancho].
 const pasos=[
  // Tele y Salva: se entra desde Ribalta.
@@ -26,6 +27,9 @@ const pasos=[
  [4321,-411.6,2168.8,2.6],[4269,-348.7,2344.4,2.6],
  // Callejón del Palleter, entre la Gran Avinguda y el Sigalero.
  [4140,-686.6,2444.9,2.6],[4222,-701.7,2391,2.6],[4223,-700.8,2388.6,2.6],[4470,-744.2,2380.9,2],
+ // Calle interior de la urbanización de la Gran Avinguda, y los finales de
+ // Bailén y del callejón de Alcalà de Xivert.
+ [4465,-697.8,2333.1,2.8],[3906,-955.7,2487.4,2.6],[4472,-776.3,2057.8,2.6],
 ]
 // Un frente con un paso se parte en los trozos que quedan a cada lado.
 function trozos(cp,[a,b],gates){
