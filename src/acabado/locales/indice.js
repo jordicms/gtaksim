@@ -3,7 +3,7 @@ import * as T from 'three'
 import catalogo from '../../../data/locales.json' with {type:'json'}
 import {axes} from '../../parcelasA/relieve.js'
 import {profileTrim} from '../../profileTrim.js'
-import {levantar,horario,abierto,azarDe} from './bajo.js'
+import {levantar,levantando,horario,abierto,azarDe} from './bajo.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
@@ -106,6 +106,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  function despedir(l){
    if(l.nivel>=0)mostrar(l,-1)
    if(obra?.l===l)obra=null
+   if(medio?.l===l)medio=null
    if(l.ranura){for(const n in l.ranura.ids)mallas[n].setVisibleAt(l.ranura.ids[n],false);l.ranura.l=null;l.ranura=null;l.ids[1]={}}
    for(const [n,id] of Object.entries(l.ids[0]))mallas[n].quitar(id)
    if(l.cierre!==undefined){mallas.obra.quitar(l.cierre);l.cierre=undefined}
@@ -116,6 +117,8 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(id>=0)f.setColorAt(id,l.ficha)
    return id
  }
+ // El que está a medio levantar sigue en la cola hasta que se pone.
+ let medio=null
  function construir(limite){
    if(!cola.length)return
    if(!mallas)preparar()
@@ -123,7 +126,11 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position,t=performance.now()
    cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
    do{
-     const l=locales[cola.shift()],r=levantar(l,letra,false,{lejos:!small});let lleno=false
+     medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],letra,false,{lejos:!small})}
+     const {l,pasos}=medio,paso=pasos.next()
+     if(!paso.done)continue
+     medio=null;cola=cola.filter(k=>k!==l.k)
+     const r=paso.value;let lleno=false
      for(const [n,g] of Object.entries(r.geometrias)){const id=meter(n,g,l);if(id<0){lleno=true;break}l.ids[0][n]=id}
      if(r.cierre&&!lleno){const id=meter('obra',r.cierre,l);if(id<0)lleno=true;else l.cierre=id}
      // Si no cabe, se queda como antes y se vuelve a probar más adelante.

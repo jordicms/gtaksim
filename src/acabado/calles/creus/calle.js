@@ -1,5 +1,6 @@
 import {caras} from './caras.js'
 import {faroles} from '../sant-antoni/aplique.js'
+import vista from './vista.js'
 
 // Carrer de les Creus, de la iglesia a la plaça de l'Estació. El juego pinta sus
 // tres vías de corrido, sin medir: los ejes de aquí son los de los datos.
@@ -8,7 +9,7 @@ import {faroles} from '../sant-antoni/aplique.js'
 const {muebles,luces}=faroles([[-954.58,-230.23,-1.312],[-932.26,-223.32,-1.37],[-887.61,-225.27,1.531,2],[-871.01,-226.09,1.516],[-854.52,-227.07,1.515]])
 export default {
  id:'creus',nombre:'Carrer de les Creus',
- marco:{x0:-958,x1:-848,z0:-236,z1:-205},
+ marco:{x0:-958,x1:-848,z0:-236,z1:-205},vista,
  fachadas:{caras,marco:{x0:-972,x1:-838,z0:-262,z1:-192},mirar:{nombre:'Carrer de les Creus',z0:-245,z1:-205,
    // Pisos altos que asoman de lejos y el guion no alcanza a ver.
    tambien:{'-882.3,-240.1/-881.9,-236.0/5':67,'-889.8,-238.2/-893.1,-238.1/5':77}}},

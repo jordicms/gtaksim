@@ -27,14 +27,18 @@ test('la lista responde por casilla y calla donde no se ha mirado',()=>{
 
 test('cada calle con recorte lleva su lista entera y cubre su calzada',()=>{
  const con=calles.filter(c=>c.vista)
- assert.ok(con.length>=15)
+ assert.ok(con.length>=31)
  for(const c of con){
    const {id,vista}=c,{tramos,dentro}=vias(c)
    const l=abre(vista),n=vista.nombres.split(' ')
    assert.equal(new Set(n).size,n.length,id)
    for(const c of Object.values(vista.casillas))assert.equal(atob(c).length,Math.ceil(n.length/8),id)
    let mirados=0
-   for(const [x,z] of tramos.flat())if(dentro(x,z)){mirados++;assert.ok(l.en(x,z),`${id}: falta la casilla de ${x},${z}`)}
+   // Cada dos metros: en una calle recta y corta no cae dentro ninguna esquina.
+   for(const [a,b] of tramos)for(let d=0,L=Math.hypot(b[0]-a[0],b[1]-a[1]);d<=L;d+=2){
+     const x=a[0]+(b[0]-a[0])*d/(L||1),z=a[1]+(b[1]-a[1])*d/(L||1)
+     if(dentro(x,z)){mirados++;assert.ok(l.en(x,z),`${id}: falta la casilla de ${x},${z}`)}
+   }
    assert.ok(mirados,id)
  }
 })

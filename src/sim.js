@@ -1,3 +1,4 @@
+import {alivio} from './alivio.js'
 import {axis,walking} from './motion.js'
 import {joinApproaches,signalDistance,canCross,runningLane,laneGuide,committedExit,laneAvailable,walker,followWalk} from './viario/traffic.js'
 import {lotAt,lotPath,lotRoad,lotMarks} from './viario/lots.js'
@@ -27,6 +28,7 @@ import {fleet,byId,preferences,paints,faults,steeringGain} from './vehicles.js'
 import {contacts,glide,parkedAt,parkedGrid,dent,overlap} from './contact.js'
 import {bike,cycling,cycleways,roadSurface} from './bici.js'
 import {paseo,stopDistance} from './paseo.js'
+import {reloj} from './reloj.js'
 import {neighbours} from './neighbours.js'
 import {boarding} from './flight.js'
 import {airPin,gate,coastAngle,beachPoint,coastalCoordinates} from './airfield.js'
@@ -161,7 +163,29 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const solid=(x,z,r=1.2)=>buildings(x,z,r)||!!bayDoor&&!bayDoor.clear(x,z,r)
  const parked=()=>inland?.parked.map(v=>({...v}))||[]
  let parking=parked()
- const blocked=(x,z,r=1.2)=>solid(x,z,r)||parking.some(v=>parkedAt(v,x,z,r))
+ // Solo mientras nadie mueve un aparcado: al preparar los carriles, dentro de
+ // population y al colocar a los vecinos. Fuera de ahí se recorre la lista viva.
+ const quiet=parkedGrid()
+ let still=false
+ // De los dos mil aparcados y cuatrocientos pasos de la ciudad, los de alrededor
+ // del jugador. Nada de lo que ocurre lejos los toca. Se rehace al avanzar.
+ const ALCANCE=400,ANDA=40
+ let cerca=[],pasos=[],cx=NaN,cz=NaN,deLista,cuantos,ultimo,dePasos,cuantosPasos
+ const vigente=()=>deLista===parking&&cuantos===parking.length&&ultimo===parking[cuantos-1]
+ function alrededor(nuevo){
+   const p=player(),cruzan=s.crossers??[]
+   if(!nuevo&&vigente()&&dePasos===cruzan&&cuantosPasos===cruzan.length&&Math.abs(p[0]-cx)<ANDA&&Math.abs(p[1]-cz)<ANDA)return cerca
+   ;[cx,cz]=p;deLista=parking;cuantos=parking.length;ultimo=parking[cuantos-1];dePasos=cruzan;cuantosPasos=cruzan.length
+   const aqui=v=>Math.abs(v.p[0]-cx)<ALCANCE&&Math.abs(v.p[1]-cz)<ALCANCE
+   cerca=parking.filter(aqui);pasos=cruzan.filter(aqui)
+   return cerca
+ }
+ const aparcados=(x,z,r)=>still&&r<=2?quiet.near(x,z):Math.abs(x-cx)<ALCANCE-60&&Math.abs(z-cz)<ALCANCE-60&&vigente()?cerca:parking
+ function blocked(x,z,r=1.2){
+   if(solid(x,z,r))return true
+   for(const v of aparcados(x,z,r))if(parkedAt(v,x,z,r))return true
+   return false
+ }
  let bridge
  const net=network(map,blocked,p=>bridge?.linkFor(p))
  const climbs=inland?.height?.corridor?.profiles.filter(p=>p.rural)||[]
@@ -212,13 +236,11 @@ export function simulation(map,notify=()=>{},records={},garage={}){
  const edge=z=>lineX(map.shore,z)
  const tide=tideSections(map.shore)
  function clear(p,r=1.2){return (map.airfield?map.airfield.open(p,r):inside(p,1))&&(p[0]<edge(p[1])-1||tide.land(p[0],p[1],Math.max(1,r)))&&!solid(...p,r)}
- // Solo mientras nadie mueve un aparcado: al preparar los carriles y dentro
- // de population. Fuera de ahí se recorre la lista viva.
- const quiet=parkedGrid()
- let still=false
+ // Quien pone otra lista de aparcados, como algunas pruebas, la quiere entera.
+ Object.defineProperty(s,'cerca',{get:()=>s.parked===parking?alrededor():s.parked})
  function safe(p,r=1.2,actor){
    if(!clear(p,r))return false
-   const [x,z]=p,list=still&&r<=2?quiet.near(x,z):parking
+   const [x,z]=p,list=aparcados(x,z,r)
    for(const v of list)if(parkedAt(v,x,z,r)&&(!actor||!bridge?.different(actor,v)))return false
    return true
  }
@@ -737,16 +759,17 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   group.push({p,a,from,to,e,offset,seed:intended??rng(),v:0,pace:foot?1+rng()*.7:7+rng()*6})
  }
  // Aparte: hay miles, y dentro de una función tan larga cada vuelta crea un objeto.
- function averiados(lista){for(let i=0;i<parking.length;i++){const v=parking[i];if(v.damage>0||v.left)lista.push(v)}}
+ function averiados(lista){for(let i=0;i<cerca.length;i++){const v=cerca[i];if(v.damage>0||v.left)lista.push(v)}}
  function population(dt){
+  const era=reloj.pon?.('trafico')
   const p=player(),r=s.rhythm,school=r.school&&schools.some(stop=>dist(stop.p,p)<170)
   const party=r.party&&[3,12].some(i=>dist(stops[i].p,p)<180)
   s.event=school?'Hora punta · Doble fila':party?(dist(stops[12].p,p)<dist(stops[3].p,p)?'Verbena · Els Dolors':'Verbena · Sant Tomàs'):r.beach&&edge(p[1])-p[0]<115?'Día de playa':''
   const list=net.nearby(p,3)
   // Narrow roads near the summit cannot absorb a town's rush-hour traffic.
   const climb=p[0]< -2380&&climbs.find(q=>q.distance(...p)<21)
-  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:r.light<.4?7:17
-  const walkerLimit=climb?3:party?40:r.beach||school?25:10
+  const trafficLimit=s.near.e.r.coastal?5:climb?(climb.kind==='bartolo'?2:5):school?38:Math.round((r.light<.4?7:17)*alivio.trafico)
+  const walkerLimit=climb?3:Math.round((party?40:r.beach||school?25:10)*alivio.trafico)
   s.incidents.update(s,p,school)
   s.diversions.refresh()
   if(!s.lab&&school&&s.traffic.length<38){
@@ -764,8 +787,9 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    if(!s.goldRun&&s.traffic.length<trafficLimit)spawn(list)
    if(s.people.length<walkerLimit)spawn(list,true)
   }
-  if(s.crossers.length){
-    for(const w of s.crossers){
+  reloj.pon?.('gente')
+  if(pasos.length){
+    for(const w of pasos){
       // Si el radio de actividad corta una cebra, terminar el cruce
       // en marcha. Congelarlo dentro del carril deja retenida la cola
       // incluso al otro lado de la calle. No iniciar otro desde lejos.
@@ -787,16 +811,19 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     }
   }
   for(const w of s.extras)if(!w.mark)react(w,s,dt,safe)
+  reloj.pon?.('trafico')
   let slid=false
-  for(let i=0;i<parking.length;i++)if(parking[i].slide){glide(parking[i],dt,drivingSpace);slid=true}
-  if(slid)quiet.sync(parking)
-  const walkers=street||inland?.terrers?[...s.people,...s.crossers].map(w=>w.p):[]
+  for(let i=0;i<cerca.length;i++)if(cerca[i].slide){glide(cerca[i],dt,drivingSpace);slid=true}
+  if(slid)quiet.sync(parking,cerca)
+  const walkers=street||inland?.terrers?[...s.people,...pasos].map(w=>w.p):[]
   if(s.foot&&!s.underpass)walkers.push(s.foot)
   const obstacles=s.traffic.filter(v=>v.waiting||v.damage>=1)
   averiados(obstacles)
   if(viario&&!s.lab)for(const v of s.traffic)v.lightStop=signalDistance(viario.signals,v,s.t)
   if(!s.lab)priorities(s.traffic,s.t,s)
-  for(const group of [s.traffic,s.people])for(const v of group){
+  for(const group of [s.traffic,s.people]){
+  reloj.pon?.(group===s.people?'gente':'trafico')
+  for(const v of group){
    if(v.trial&&s.lab?.engine)continue
    const walk=group===s.people
    if(!walk&&v.backing&&(v.slide||v.damage>=1||v.reroute))v.backing=null
@@ -894,6 +921,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
    else if(v.e.r.one&&!walk)v.p=[9999,9999]
    else {const temp=v.to;v.to=v.from;v.from=temp}
   }
+  }
+  reloj.pon?.(era)
  }
  let refresh=0
  function tick(dt,keys={}){
@@ -925,20 +954,25 @@ export function simulation(map,notify=()=>{},records={},garage={}){
   bridge?.update()
   const update=(refresh-=dt)<=0
   if(update){
-    s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18
+    s.near=net.snap(player());s.route=s.guide?s.guide(player()):[];refresh=.18;alrededor(true)
   }
   s.physics.before()
   drive(dt,keys)
   bridge?.update()
   if(s.race)return s.race.tick(dt,keys)
   if(!s.tour){
-    quiet.sync(parking);still=true
+    quiet.sync(parking,alrededor());still=true
     try{population(dt)}finally{still=false}
   }
   if(!s.lab?.engine)contacts(s,drivingSpace,s.physics.after(dt,drivingSpace))
   if(riding())bici.settle()
   s.furniture.tick(s,dt,clear);finish(dt)
-  if(update)s.neighbours()
+  if(update){
+    const era=reloj.pon?.('gente')
+    quiet.sync(parking,alrededor());still=true
+    try{s.neighbours()}finally{still=false}
+    reloj.pon?.(era)
+  }
   s.tour?.after()
  }
  // Used only immediately before starting the traffic comparison.

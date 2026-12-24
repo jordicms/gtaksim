@@ -66,7 +66,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
        const id=key(i,j)
        if(live.has(id))continue
        const group=cells.get(id)||[]
-       const c={id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
+       const c=medio?.id===id?medio:{id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
        if(!group.length&&(c.right<=-6210||c.left>(south?3060:1710)||c.bottom<=-4230||c.top>=(south?8100:5670)))continue
        if(group.length)Object.assign(c,bounds.get(id))
        c.d=distance(x,z,c)
@@ -78,11 +78,20 @@ export function blockStream(scene,buildings,build,zones,south=false){
      }
    }
    queue.sort((a,b)=>a.priority-b.priority)
+   // Se empezó y ya no hace falta.
+   if(medio&&!queue.includes(medio)){const c=medio;medio=null;retire(c);released--}
  }
- function mount(c){
+ // Un sector se levanta en dos veces, para no gastar un cuadro entero en él.
+ let medio=null
+ function empieza(c){
    c.root=new Group()
    c.root.name='Sector '+c.id
    build(c.root,c.group,c.x,c.z,SIZE)
+   medio=c
+ }
+ function mount(c){
+   if(!c.root)empieza(c)
+   medio=null
    c.root.traverse(m=>{
      if(!m.isMesh)return
      if(m.isInstancedMesh)m.computeBoundingSphere()
@@ -122,8 +131,11 @@ export function blockStream(scene,buildings,build,zones,south=false){
    let count=0
    while(queue.length){
      const c=queue[0]
-     if(distance(x,z,c)>CERCA&&count&&(count>=3||performance.now()>=deadline))break
-     queue.shift();mount(c);count++
+     const lejos=distance(x,z,c)>CERCA
+     if(lejos&&count&&(count>=6||performance.now()>=deadline))break
+     count++
+     if(lejos&&!c.root){empieza(c);continue}
+     queue.shift();mount(c)
    }
    for(const c of live.values()){
      const d=distance(x,z,c)
@@ -160,7 +172,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
    for(const c of live.values())resident+=c.group.length
    return {resident,blocks:live.size,queued:queue.length,created,released,...zones?.stats()}
  }
- function dispose(){for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
+ function dispose(){if(medio)retire(medio);medio=null;for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
  const shown=id=>{
    const cell=live.get(id)
    return !!cell?.root.visible&&!!cell.work?.installed()

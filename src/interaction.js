@@ -152,7 +152,7 @@ export function furniture(){
      s.crash=Math.max(s.crash,Math.min(.55,Math.abs(s.speed)*.03))
      slow(s,.93)
    }
-   for(const group of [s.traffic,s.parked])for(const v of group){
+   for(const group of [s.traffic,s.cerca??s.parked])for(const v of group){
      if(v.slide)test(v.p,Math.atan2(v.slide[0],-v.slide[1]),Math.hypot(...v.slide))
      else if(v.v)test(v.p,v.a,v.v)
    }

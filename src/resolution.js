@@ -72,5 +72,11 @@ export function adaptiveScale(profile){
    index=next;warm=610
    return true
  }
- return {get value(){return steps[index]},frame,suspend}
+ // Un paso menos cuando lo pide el vigía (alivio.js); no vuelve a subir en un minuto.
+ function baja(){
+   if(!index)return false
+   index--;good=0;hold=60000;warm=610;clear()
+   return true
+ }
+ return {get value(){return steps[index]},frame,suspend,baja}
 }

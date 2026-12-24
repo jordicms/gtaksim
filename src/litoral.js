@@ -1,3 +1,4 @@
+import {relevo,sube} from './relevo.js'
 import {streetColor} from './vehicles.js'
 import {contactPatch} from './art.js'
 import {suspension} from './suspension.js'
@@ -79,11 +80,12 @@ function surface(){
  return mat
 }
 
-export function crowd(scene,height,models,footHeight=()=>0,interior=false){
+export function crowd(scene,height,models,footHeight=()=>0,interior=false,releva=false){
  const patch=contactPatch(),contacts=new T.InstancedMesh(patch,patch.userData.finishMaterial,320)
  contacts.frustumCulled=false;contacts.name='Contacto';scene.add(contacts)
  const carsOnRoad=new T.InstancedMesh(patch,patch.userData.finishMaterial,224)
  carsOnRoad.frustumCulled=false;carsOnRoad.name='Contacto del tráfico';scene.add(carsOnRoad)
+ if(releva)relevo.contacto=carsOnRoad
  contacts.layers.enable(2);carsOnRoad.layers.enable(2)
  const footprint=new T.Matrix4()
  const groups=[],material=surface(),tint=new T.Color()
@@ -257,12 +259,14 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
    contacts.count=carsOnRoad.count=0
    for(const m of groups)m.count=0
    const p=s.player()
-   const parked=s.parked,reach=high?155:89
-   if(parked)for(let i=0;i<parked.length;i++){
+   const parked=s.cerca??s.parked,reach=high?155:89
+   const fuera=releva&&!s.flight&&!s.room,sinCoches=fuera&&relevo.coches,sinGente=fuera&&relevo.gente
+   if(parked&&!sinCoches)for(let i=0;i<parked.length;i++){
      const v=parked[i],q=v.p
      if(Math.abs(p[0]-q[0])<reach&&Math.abs(p[1]-q[1])<reach&&dist(p,q)<reach)vehicle(v,s,p,high?38:25)
    }
-   for(const v of s.traffic)vehicle(v,s,p,high?55:33)
+   if(!sinCoches)for(const v of s.traffic)vehicle(v,s,p,high?55:33)
+   if(!sinGente){
    if(s.guests&&p[0]<-770&&p[0]>-1155&&p[1]>-255&&p[1]<-52){
      for(const w of s.guests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
@@ -318,17 +322,19 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false){
      for(const w of s.summerGuests)if(seatedAt(w,s.rhythm.h)&&dist(p,w.p)<(high?73:49))walker(w,s)
    }
    for(const list of [s.people,s.extras])for(const w of list)if(dist(p,w.p)<(high?115:72))walker(w,s)
+   }
    if(s.foot&&!s.photos?.lens&&!first){
      avatar.p=p;avatar.a=s.facing??s.angle;avatar.v=s.speed
      const pitch=T.MathUtils.lerp(.64,.328,T.MathUtils.smoothstep(Math.abs(s.speed),4,9))
      avatar.travelled+=dt*s.speed*pitch
      walker(avatar,s,true)
    }
-   contacts.instanceMatrix.needsUpdate=carsOnRoad.instanceMatrix.needsUpdate=true
+   sube(contacts.instanceMatrix,contacts.count);sube(carsOnRoad.instanceMatrix,carsOnRoad.count)
    for(const m of groups){
      m.visible=m.count>0
      if(!m.visible)continue
-     m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=m.geometry.attributes.lamps.needsUpdate=m.geometry.attributes.dent.needsUpdate=m.geometry.attributes.centre.needsUpdate=true
+     const {lamps,dent,centre}=m.geometry.attributes
+     for(const a of [m.instanceMatrix,m.instanceColor,lamps,dent,centre])sube(a,m.count)
    }
  }
 }

@@ -35,7 +35,9 @@ for(const q of sitios){
    window.__vista=null
    const pinta=n=>{for(let i=0;i<n;i++){fija();view.draw(0,cam,0,0)}}
    for(let i=0;i<25;i++){fija();await new Promise(requestAnimationFrame)}
-   for(let i=0;i<120&&P.pendientes;i++){fija();await new Promise(requestAnimationFrame)}
+   // Con el ordenador cargado tarda: si no, una foto sale a medio montar.
+   const falta=()=>{const q=__ctx.world.stream.stats();return P.pendientes+q.queued+q.pending+q.waiting}
+   for(let i=0,bien=0;i<900&&bien<12;i++){bien=falta()?0:bien+1;fija();await new Promise(requestAnimationFrame)}
    if(modo==='aire'){const c=view.camera.position;window.__vista=[c.x,c.y+16,c.z,x+Math.sin(a)*30,c.y-2,z-Math.cos(a)*30,0]}
    const foto=()=>{const c=document.createElement('canvas');c.width=lona.width;c.height=lona.height;c.getContext('2d',{willReadFrequently:true}).drawImage(lona,0,0);return c}
    R.repartir(false)

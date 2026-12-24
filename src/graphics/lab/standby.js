@@ -6,8 +6,9 @@ export function releaseAtlases(scene,renderer){
  const properties=renderer?.properties
  function consider(map){
    if(!map?.isCanvasTexture||map.isRenderTargetTexture||map.version===0)return
-   const image=map.image
-   if(image&&image.width*image.height>=1024**2)maps.add(map)
+   // Mirar la imagen de una lámina ya suelta la volvería a pintar.
+   const image=map.userData.puntos===undefined&&map.image
+   if((map.userData.puntos??(image?image.width*image.height:0))>=1024**2)maps.add(map)
  }
  function remember(material){
    if(!material||seen.has(material))return

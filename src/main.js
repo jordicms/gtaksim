@@ -5,6 +5,7 @@ import {touchControls,pickAction} from './touch.js'
 import {sprintSpeed} from './motion.js'
 import {shopPin} from './shopRoutes.js'
 import {resolutionKey,preferredResolution} from './resolution.js'
+import {alivio,vigia} from './alivio.js'
 import {deviceTest,openTrafficTest} from './deviceTest.js'
 import {photoControls} from './photoUI.js'
 import {scenicAngle} from './coastTour.js'
@@ -21,6 +22,7 @@ import {fleet,byId,faults,profileKey} from './vehicles.js'
 import {garageUI} from './garageUI.js'
 import {labControls,loadPhysics} from './labUI.js'
 import {frameCounter,meterLabel} from './meter.js'
+import {reloj} from './reloj.js'
 import {trips,jump,tripIndex,mapLink,tripGroups,matchingTrips,nextTripIndex,walkingPlace} from './trips.js'
 import {survey,inlandPlan} from './survey.js'
 import {prepareSurfaces} from './surfaceMaps.js'
@@ -59,6 +61,8 @@ const coarse=testing||compare||matchMedia('(pointer:coarse)').matches||
  (navigator.maxTouchPoints>1&&matchMedia('(any-pointer:coarse)').matches)
 const savePoint=coarse&&!compare&&!diagnosticParams.has('ensayo')?checkpoint():null
 const controller=qualityController(coarse)
+const pedido=diagnosticParams.get('alivio')
+const ayuda=coarse&&!compare&&pedido!=='no'?vigia({menosPuntos:()=>!!view?.menosPuntos(),fijo:pedido?+pedido||0:null}):null
 let policy='manual'
 const stage=()=>policy==='auto'?controller.stage:policy==='stable'?5:high?0:4
 const profileName=()=>flat?'Cenital':policy==='manual'?high?'Alta':'Eco':(policy==='auto'?'Auto · ':'')+stages[stage()]
@@ -745,6 +749,13 @@ function traveling(){
  return !!step
 }
 function loop(ms){
+ reloj.cuadro?.(true)
+ const desde=ayuda&&performance.now()
+ pasa(ms)
+ ayuda?.cuadro(ms,performance.now()-desde,!paused&&!flat&&!lost&&!document.hidden&&!s.photos.lens&&!view?.arrival&&!$('velo').classList.contains('puesto'))
+ reloj.cuadro?.(false)
+}
+function pasa(ms){
  const testInput=run?.tick(ms,!paused&&!flat&&!document.hidden)
  const dt=Math.max(0,Math.min(.1,(ms-previous)/1000));previous=ms
  if(lost&&!flat)return
@@ -775,7 +786,10 @@ function loop(ms){
    }
    // With one thumb the view comes round towards the side you walk to.
    if(input.stick&&!touch.looking&&!s.room&&!s.tour&&!s.dialog)s.angle+=touch.turn*1.45*dt
-   for(let left=dt;left>0;left-=1/60)s.tick(Math.min(left,1/60),input)
+   // Pasos iguales de un sesentavo, más o menos. Un cuadro de 16,7 ms daba dos:
+   // el segundo, de una fracción de milisegundo, costaba lo mismo que el primero.
+   const pasos=dt?Math.max(1,Math.ceil(dt*60-.3)):0
+   for(let i=0;i<pasos;i++)s.tick(dt/pasos,input)
    if(!touch.looking&&Math.abs(s.speed)>.3){
      const glance=s.tour?.galleries?galleryGlance:s.tour?.evening?streetGlance:null
      const scenic=s.tour?.walk&&!s.tour.airport&&!s.tour.streets&&!reduceMotion.matches&&(cam===0||glance&&cam===3)
@@ -790,7 +804,7 @@ function loop(ms){
      view.draw(frameTime?dt:0,cam,orbit,lift)
      if(photoPending){photoPending=false;$('view').toBlob(savePhoto)}
    }
-   if(!frameTime||ms-frameTime>100){hud();frameTime=ms}
+   if(!frameTime||ms-frameTime>alivio.panel){const era=reloj.pon?.('panel');hud();frameTime=ms;reloj.pon?.(era)}
    audio()
  }
  // The first RAF timestamp can predate world construction. Measure when
@@ -992,6 +1006,7 @@ async function boot(){
    run=window.brisaTools.endurance({minutes:Number(soak)||0,s,view,diag:diagnostic,profile:profileName,
      quality:mode=>{high=false;setPolicy(mode)},travel:id=>quick(trips.findIndex(t=>t.id===id)),finish:()=>menu('settings')})
  }
+ if(view)diagnostic?.medir?.(reloj,view,s)
  ready=true
  descent(!lost&&view,brisaLoading.flight(),$('hud'))
  if((!lost||flat)&&!document.hidden){

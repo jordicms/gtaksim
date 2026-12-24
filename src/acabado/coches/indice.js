@@ -4,6 +4,8 @@ import {suspension} from '../../suspension.js'
 import {streetColor,streetModel} from '../../vehicles.js'
 import {cabecera} from './modelos.js'
 import {Flota,TEXELES} from './flota.js'
+import {relevo,sube} from '../../relevo.js'
+import {alivio} from '../../alivio.js'
 
 // Coches aparcados, tráfico y el que conduce el jugador, con modelos realistas.
 // Se quita con ?acabado=no. El choque, las rutas y el tamaño son los de siempre.
@@ -33,7 +35,8 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  for(const [n,c] of Object.entries(cabecera.coches)){const ejes=c.ejes.map(e=>new T.Vector3(...e));apoyo[n]={ejes,radio:ejes[0].y,pisa:suspension(origen,ejes),piezas:c.piezas}}
  const CERCA=small?9:20,MEDIO=small?26:55,memoria=new WeakMap(),nivel=new WeakMap()
  const cono=new T.Frustum(),vp=new T.Matrix4(),bola=new T.Sphere(new T.Vector3(),2.9),m=new T.Matrix4(),q=new T.Matrix4(),giro=new T.Euler(),luces={},cero=[0,0,0,0]
- let viejas,propios,on=true
+ const mancha=new T.Matrix4()
+ let viejas,propios,on=true,manchas=0
  function pinta(i,{color,placa},l,paneles){
    const f=flota.fichas,o=(i*TEXELES+3)*4
    f[o]=color.r;f[o+1]=color.g;f[o+2]=color.b;f[o+3]=0;f[o+4]=l.front;f[o+5]=l.rear;f[o+6]=l.flash;f[o+7]=placa
@@ -62,7 +65,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  }
  function calle(v,p,noche){
    if(v.model?.solo)return
-   if(v.parked){const x=p[0]-v.p[0],z=p[1]-v.p[1],r=small?89:155;if(x*x+z*z>r*r)return}
+   if(v.parked){const x=p[0]-v.p[0],z=p[1]-v.p[1],r=(small?89:155)*alivio.coches;if(x*x+z*z>r*r)return}
    const d=Math.hypot(camera.position.x-v.p[0],camera.position.z-v.p[1])
    let r=memoria.get(v)
    const id=streetModel(v).id
@@ -70,6 +73,11 @@ export function montar({scene,camera,renderer,map,world,s,small}){
    if(v.pose||r.x!==v.p[0]||r.z!==v.p[1]||r.g!==v.a){
      const alza=apoyo[r.a.modelo].pisa(v.p,v.a,s.bridge?.heightFor(v)||alto,v.pose)
      origen.updateMatrix();r.m.copy(origen.matrix);for(let k=0;k<4;k++)r.alza[k]=alza[k];r.x=v.pose?NaN:v.p[0];r.z=v.p[1];r.g=v.a
+   }
+   // La mancha del suelo, hasta donde la ponía el juego.
+   const {contacto}=relevo,cerca=Math.hypot(p[0]-v.p[0],p[1]-v.p[1])
+   if(contacto&&manchas<contacto.instanceMatrix.count&&cerca<(small?v.parked?37:45:v.parked?50:67)&&(!v.pose||v.pose.up>.94&&v.pose.y-(s.bridge?.heightFor(v)||alto)(...v.p)<.15)){
+     mancha.makeScale(3.21,1,6.1).setPosition(0,.044,0).premultiply(r.m);contacto.setMatrixAt(manchas++,mancha)
    }
    luces.front=v.parked||v.damage>=1?0:.35+noche*2.5
    luces.rear=v.parked?0:v.v<1||v.braking?3:.27
@@ -101,17 +109,20 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  return {
    flota,
    get triangulos(){return flota.triangulos},
-   activar(v){on=v;if(!v){flota.visible=false;if(propios)for(const c of propios)for(const b of c.bujes)b.visible=true}},
+   activar(v){on=v;relevo.coches=false;if(!v){flota.visible=false;if(propios)for(const c of propios)for(const b of c.bujes)b.visible=true}},
    actualizar(rhythm,dentro){
-     if(!on||!dentro||!flota.listo||s.room){flota.visible=false;return}
+     if(!on||!dentro||!flota.listo||s.room){relevo.coches=flota.visible=false;return}
      viejas??=scene.children.filter(o=>o.isInstancedMesh&&/^(Cala|Serra|Pinar)(Chasis|Lejos|[ID][FT])$/.test(o.name))
      for(const o of viejas)o.visible=false
      camera.updateMatrixWorld();cono.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
      const p=s.player(),noche=1-rhythm.light
-     flota.empieza();propio(p,noche)
+     flota.empieza();manchas=0;propio(p,noche)
      // Los de cerca primero, por si no caben todos.
-     if(s.parked)for(let i=0;i<s.parked.length;i++)calle(s.parked[i],p,noche)
+     const quietos=s.cerca??s.parked
+     if(quietos)for(let i=0;i<quietos.length;i++)calle(quietos[i],p,noche)
      for(const v of s.traffic)calle(v,p,noche)
      flota.acaba()
+     relevo.coches=true
+     if(relevo.contacto){relevo.contacto.count=manchas;sube(relevo.contacto.instanceMatrix,manchas)}
    }}
 }

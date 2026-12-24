@@ -268,7 +268,8 @@ export function* rellenando(ejes,calle,tapado,height){
 // A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en los cruces).
 // Por encima de 138 las bandas y bordillos que la cruzan no se dibujan.
 export function lamina(map,ejes,small){
- const q=small?1.3:1.6,lado=40,w=lado*q,cosas=new Map()
+ // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
+ const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
  for(const calle of calles)if(calle.suelo){
    const dentro=(p,m)=>enTramo(calle,p,m),{fixtures}=(map.street||map.inland)?.town||{fixtures:[]},medio=p=>[0,1].map(i=>p.reduce((s,v)=>s+v[i],0)/p.length)
    const caja=p=>[Math.min(...p.map(v=>v[0])),Math.max(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[1]))]
@@ -279,7 +280,7 @@ export function lamina(map,ejes,small){
  }
  const lienzo=()=>{const c=document.createElement('canvas');c.width=c.height=w;return c.getContext('2d',{willReadFrequently:true})}
  const a=lienzo(),b=lienzo(),trazo=(g,p,cierra)=>{g.beginPath();for(const [x,z] of p)g.lineTo(x,z);if(cierra)g.closePath()}
- return new Ventana({paso:1/q,puntos:w,losas:small?9:11,nombre:'Suelo · usos',llenar(datos,x,z){
+ return new Ventana({paso:1/q,puntos:w,losas:small?17:11,nombre:'Suelo · usos',llenar(datos,x,z){
    const suyas=rozan(x,z,lado,0,c=>c.suelo?.tramo)
    if(!suyas.length)return false
    const roza=([x0,x1,z0,z1],m)=>x0<x+lado+m&&x1>x-m&&z0<z+lado+m&&z1>z-m

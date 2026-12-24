@@ -1,5 +1,6 @@
 import {countPasses,distribution,geometryBytes} from './graphics/diagnostics/metrics.js'
 import {observeStorage} from './graphics/diagnostics/gpu.js'
+import {medidor,enchufa,informe,copia,reparto} from './medidor.js'
 
 const key='brisa-diagnostico-1'
 export function cadence(ms){
@@ -55,11 +56,11 @@ export function diagnostics(canvas){
  const session={start:Date.now(),nav,reason:classify(previous,nav,document.wasDiscarded),events:[],samples:[],
    standalone:matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||!!navigator.standalone,
    userAgent:navigator.userAgent,losses:0,restores:0}
- let written=0,last=0,stamp=0,frames=[],cursor=0,passes,storageBytes,info
+ let written=0,last=0,anotado=0,stamp=0,frames=[],cursor=0,passes,storageBytes,info,crono,visto,perfil
  const badge=document.createElement('button'),panel=document.createElement('dialog')
  badge.id='mobileMeter';badge.textContent='Diagnóstico'
  panel.id='mobileReport'
- panel.innerHTML='<button autofocus>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><details><summary>Registro completo</summary><pre></pre></details>'
+ panel.innerHTML='<button autofocus>Copiar</button> <button>Cerrar</button> <button>Descargar JSON</button> <button>Compartir</button><pre></pre><details><summary>Pruebas automáticas · reinician el paseo</summary><p>Incluyen una pérdida de contexto simulada. Mantén la pestaña en primer plano.</p></details><details><summary>Registro completo</summary><pre></pre></details>'
  for(const [label,ensayo] of [['Breve','breve'],['33 min','30'],['63 min','60']]){
    const button=document.createElement('button')
    button.textContent=label
@@ -72,7 +73,18 @@ export function diagnostics(canvas){
  }
  document.body.append(badge,panel)
  const report=()=>({session,previous,storage})
- const [close,save,share]=panel.querySelectorAll('button')
+ const [copiar,close,save,share]=panel.querySelectorAll('button')
+ const texto=mallas=>crono&&visto?informe(crono,{view:visto,s:crono.s,perfil,gpu:storageBytes?.(),sesion:session,anterior:previous,mallas}):null
+ // Se copia lo que se está leyendo, no lo que haya cambiado mientras.
+ copiar.onclick=async()=>{
+   copiar.textContent=await copia(panel.querySelector('pre').textContent,panel)?'Copiado ✓':'Mantén pulsado el texto para copiarlo'
+   setTimeout(()=>copiar.textContent='Copiar',2500)
+ }
+ // Las marcas del juego llegan vacías; aquí empiezan a contar.
+ function medir(reloj,view,s){
+   crono=medidor();crono.s=s;visto=view;enchufa(crono,view,s)
+   reloj.pon=crono.pon;reloj.cuadro=crono.cuadro
+ }
  close.onclick=()=>panel.close()
  save.onclick=()=>downloadReport(report(),'Brisa-'+session.start)
  share.hidden=!navigator.share
@@ -85,7 +97,7 @@ export function diagnostics(canvas){
  }
  badge.onclick=()=>{
    const [summary,raw]=panel.querySelectorAll('pre')
-   summary.textContent='SESIÓN ACTUAL\n'+overview(session)+'\n\nSESIÓN ANTERIOR\n'+overview(previous)
+   summary.textContent=texto()??'SESIÓN ACTUAL\n'+overview(session)+'\n\nSESIÓN ANTERIOR\n'+overview(previous)
    raw.textContent=JSON.stringify(report(),null,2)
    panel.scrollTop=0
    panel.showModal()
@@ -103,7 +115,7 @@ export function diagnostics(canvas){
    alerts?.event(type,source??detail)
    persist(force)
  }
- function reset(){stamp=0;frames=[];cursor=0}
+ function reset(){stamp=0;frames=[];cursor=0;crono?.reset()}
  for(const type of ['pagehide','pageshow','orientationchange','error','unhandledrejection'])addEventListener(type,e=>{
    if(type.startsWith('page')){session.closed=type==='pagehide'&&!e.persisted;reset()}
    event(type,e.message?.slice(0,160)??e.reason?.name??e.persisted,type==='pagehide'||(!!alerts&&type==='pageshow'),e)
@@ -128,7 +140,10 @@ export function diagnostics(canvas){
      position:[...s.player()],profile,dpr:devicePixelRatio,viewport:[innerWidth,innerHeight],size:[canvas.width,canvas.height]}
  }
  function frame(now,active,view,s,profile){
+   perfil=profile
    if(!view||!active){stamp=0;return}
+   // La bajada del principio no es juego.
+   if(view.arrival)crono?.reset()
    if(info!==view.renderer.info){
      passes?.dispose();info=view.renderer.info;passes=countPasses(info)
    }
@@ -140,10 +155,13 @@ export function diagnostics(canvas){
    const row=sample(view,s,profile)
    session.samples.push(row)
    if(session.samples.length>18)session.samples.shift()
-   badge.textContent=(row.fps??'…')+' FPS · '+row.sectors.blocks+' sectores'+(storage?'':' · sin guardar')
+   const t=crono?.tramos.at(-1)
+   if(t)badge.title=reparto(t.cuenta,t.n)
+   badge.textContent=(row.fps??'…')+' FPS · '+(t?((t.ms-t.cuenta.espera)/t.n).toFixed(1)+' ms de juego':row.sectors.blocks+' sectores')+(storage?'':' · sin guardar')
+   if(crono&&now-anotado>15000){anotado=now;session.texto=texto(NaN)}
    persist()
  }
- return {observe,request,frame,sample,reset,event,report,open:badge.onclick}
+ return {observe,medir,get crono(){return crono},request,frame,sample,reset,event,report,open:badge.onclick}
 }
 
 // Fixed Eco comparison. Keep captures out of localStorage and out of timed frames.

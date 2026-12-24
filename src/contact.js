@@ -41,24 +41,28 @@ export function parkedAt(v,x,z,r,size){
 // la ciudad por cada paso de cada peatón se llevaba media simulación.
 // sync() recoloca los que se han movido. Entre un sync y el siguiente nadie
 // puede moverlos. near() devuelve los que podrían tocar un círculo de hasta 2 m.
+// Con `solo` se repasan únicamente esos: los demás no los ha podido tocar nadie.
 export function parkedGrid(){
  const size=16,reach=5+1e-6,none=[]
- let grid=new Map(),known=[],xs=[],zs=[]
+ let grid=new Map(),known=[],xs=[],zs=[],donde=new Map(),de,ultimo
  const cells=(x,z,use)=>{
    for(let i=Math.floor((x-reach)/size);i<=Math.floor((x+reach)/size);i++)
      for(let j=Math.floor((z-reach)/size);j<=Math.floor((z+reach)/size);j++)use(i+100000*j)
  }
  function insert(v,x,z){cells(x,z,k=>{const l=grid.get(k);if(l)l.push(v);else grid.set(k,[v])})}
  function remove(v,x,z){cells(x,z,k=>{const l=grid.get(k);l.splice(l.indexOf(v),1)})}
- function sync(list){
+ function coloca(v,i){
+   const [x,z]=v.p
+   if(x===xs[i]&&z===zs[i])return
+   remove(v,xs[i],zs[i]);xs[i]=x;zs[i]=z;insert(v,x,z)
+ }
+ function sync(list,solo){
+   if(solo&&de===list&&list.length===known.length&&list.at(-1)===ultimo){for(const v of solo)coloca(v,donde.get(v));return}
+   de=list;ultimo=list.at(-1)
    let same=list.length===known.length
    for(let i=0;same&&i<list.length;i++)same=list[i]===known[i]
-   if(!same){grid=new Map();known=list.slice();xs=[];zs=[];for(const v of known){const [x,z]=v.p;xs.push(x);zs.push(z);insert(v,x,z)}return}
-   for(let i=0;i<known.length;i++){
-     const v=known[i],p=v.p
-     if(p[0]===xs[i]&&p[1]===zs[i])continue
-     remove(v,xs[i],zs[i]);xs[i]=p[0];zs[i]=p[1];insert(v,p[0],p[1])
-   }
+   if(!same){grid=new Map();known=list.slice();xs=[];zs=[];donde=new Map();for(const v of known){const [x,z]=v.p;donde.set(v,xs.length);xs.push(x);zs.push(z);insert(v,x,z)}return}
+   for(let i=0;i<known.length;i++)coloca(known[i],i)
  }
  return {sync,near:(x,z)=>grid.get(Math.floor(x/size)+100000*Math.floor(z/size))??none}
 }
@@ -175,7 +179,7 @@ function resolve(s,lead,v,safe){
 }
 
 export function contacts(s,safe,handled){
- const all=s.traffic.concat(s.parked)
+ const all=s.traffic.concat(s.cerca??s.parked)
  for(const v of all)if(!handled?.(null,v))resolve(s,null,v,safe)
  // Only displaced vehicles initiate secondary collisions.
  for(let i=0;i<all.length;i++)if(all[i].slide){

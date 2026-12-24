@@ -434,7 +434,7 @@ export function tramo({scene,renderer,world},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length>8?9:small?.8:1.2))
+       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length>8?small?4:9:small?.8:1.2))
        while((busca||cola.length)&&performance.now()<fin){
          busca??=buscar(cola.shift(),vistos)
          if(busca.next().done)busca=null
