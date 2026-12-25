@@ -185,7 +185,7 @@ export function distantShutters(surface,face,a,b,foot,top){
    return [a[0]+dx*t-dz*side*v/length,y,a[1]+dz*t+dx*side*v/length]
  }
  const quad=(u,v,y,h,d,c)=>surface.quad(point(u,y,d),point(v,y,d),point(v,h,d),point(u,h,d),c,0,0)
- quad(0,1,foot,top,0,face.tint)
+ quad(0,1,foot,top,0,face.own??face.tint)
  const level=(top-bottom)/levels
  for(let k=0;k<levels;k++){
    const y=bottom+level*k

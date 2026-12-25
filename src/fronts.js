@@ -152,7 +152,7 @@ function plateMount(front,length){
 }
 export function cladding(surface,front,a,b,bottom,top,plinth,retail){
  const length=dist(a,b),{side,style,seed}=front
- const {levels,bays,entrance,upper,tint}=layout(front,length,top-bottom)
+ const {levels,bays,entrance,upper,tint:plain}=layout(front,length,top-bottom),tint=front.own??plain
  const old=front.kind==='bayer'||front.kind==='cross'||front.kind==='tomas'
  const shade=front.house
  const variant=shade==='mint'?28:shade==='ruby'||shade==='brick'||shade==='terra'?12:shade==='classic'?18:shade==='convent'?20:shade==='slate'?22:
