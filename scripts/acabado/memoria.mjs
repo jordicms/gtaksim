@@ -1,13 +1,13 @@
 // Qué ocupa memoria con el juego ya en marcha: lo que sigue vivo, por la función
 // que lo creó, y lo que hay en la tarjeta: materiales, texturas y mallas.
-//   npm run build && node scripts/acabado/memoria.mjs [pc|movil] [arbol]
+//   npm run build && node scripts/acabado/memoria.mjs [pc|movil] [arbol] [reposo]
 import {abrir} from './navegador.mjs'
 const movil=process.argv[2]==='movil'
 let cdp
-const {p,avisos,cerrar}=await abrir({movil,legible:true,async antes(p,ctx){
+const {p,avisos,cerrar}=await abrir({movil,legible:true,mas:process.env.BRISA_MAS||'',async antes(p,ctx){
  // Cuenta lo que se reserva de verdad en la tarjeta, y por dónde se pidió.
  await p.addInitScript(()=>{
-   const G=WebGL2RenderingContext.prototype,V=window.__vram=new Map(),puesto={},B={0x8058:4,0x8C43:4,0x881A:8,0x8814:16,0x8229:1,0x822B:2,0x81A6:4,0x81A5:2,0x8CAC:4,0x88F0:4,0x822F:4,0x822D:2,0x8D62:2,0x8C3A:4,0x8051:3,0x8C41:3,0x822E:4,0x8236:4,0x1908:4}
+   const G=WebGL2RenderingContext.prototype,V=window.__vram=new Map(),puesto={},B={0x93b0:1,0x93d0:1,0x8058:4,0x8C43:4,0x881A:8,0x8814:16,0x8229:1,0x822B:2,0x81A6:4,0x81A5:2,0x8CAC:4,0x88F0:4,0x822F:4,0x822D:2,0x8D62:2,0x8C3A:4,0x8051:3,0x8C41:3,0x822E:4,0x8236:4,0x1908:4}
    const por=()=>(new Error().stack.split('\n').slice(3).map(l=>l.match(/at (?:\w+\.)?([\w$]+)/)?.[1]).filter(n=>n&&!/^(WebGL|set|upload|render|on|traverse|project)/i.test(n)).slice(0,3).join('<'))
    const antes=(n,f)=>{const d=G[n];G[n]=function(...a){f(this,...a);return d.apply(this,a)}}
    antes('bindTexture',(g,t,x)=>{puesto[t]=x});antes('bindRenderbuffer',(g,t,x)=>{puesto.r=x})
@@ -24,7 +24,16 @@ const {p,avisos,cerrar}=await abrir({movil,legible:true,async antes(p,ctx){
  cdp=await ctx.newCDPSession(p);await cdp.send('HeapProfiler.enable');await cdp.send('HeapProfiler.startSampling',{samplingInterval:262144})
 }})
 await p.waitForTimeout(3000)
-await cdp.send('HeapProfiler.collectGarbage')
+// Con `reposo`, cuando ya se ha guardado lo lejano y se han apretado las láminas.
+if(process.argv.includes('reposo')){
+ const t0=Date.now()
+ while(Date.now()-t0<150000){
+   await p.waitForTimeout(2000)
+   if(Date.now()-t0>75000&&await p.evaluate(()=>{const e=ensayo.view.aprieta?.estado;return !e||!e.obra&&!e.faltan||!e.hechas&&!e.obra}))break
+ }
+ console.log('reposo',Math.round((Date.now()-t0)/1000)+' s',JSON.stringify(await p.evaluate(()=>[ensayo.view.guarda?.estado,ensayo.view.aprieta?.estado])))
+}
+for(let i=0;i<3;i++)await cdp.send('HeapProfiler.collectGarbage')
 const {usedSize,embedderHeapUsedSize,backingStorageSize}=await cdp.send('Runtime.getHeapUsage')
 const {profile}=await cdp.send('HeapProfiler.stopSampling'),MB=n=>(n/1048576).toFixed(1)
 const propio=new Map(),total=new Map(),nom=c=>(c.functionName||'·')+':'+(c.lineNumber+1)

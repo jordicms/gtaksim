@@ -321,20 +321,28 @@ export function tramo({scene,renderer,world},maps,small){
      else v.forEach((x,h)=>x.fromBufferAttribute(pos,ind?ind.array[j+h]:j+h))
      for(const c of cerca){
        if(!(o.isInstancedMesh?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03,Math.max(v[0].y,v[1].y,v[2].y)>c.o.y+c.marco.level+.6))))continue
-       if(!nuevos.has(c))nuevos.set(c,o.isInstancedMesh?[]:Object.assign([],{pos,ind}))
-       nuevos.get(c).push(o.isInstancedMesh?[i,m.clone()]:ind?[j,[0,1,2].map(h=>ind.array[j+h])]:[j,v.map(x=>x.toArray())])
+       if(!nuevos.has(c))nuevos.set(c,{filas:[],datos:[],...!o.isInstancedMesh&&{pos,ind}})
+       const l=nuevos.get(c)
+       l.filas.push(o.isInstancedMesh?i:j)
+       if(o.isInstancedMesh)l.datos.push(...m.elements)
+       else if(ind)l.datos.push(ind.array[j],ind.array[j+1],ind.array[j+2])
+       else for(const x of v)l.datos.push(x.x,x.y,x.z)
        break
      }
    }
    yield
    if(!o.parent)return
-   for(const [c,t] of nuevos){c.tapados.set(o,t);if(c.nivel>=0)tapar(o,t,true)}
+   // Una lista por pieza eran millones de números sueltos: van en dos tablas seguidas.
+   for(const [c,t] of nuevos){
+     t.filas=Uint32Array.from(t.filas);t.datos=(t.ind?Uint32Array:Float32Array).from(t.datos)
+     c.tapados.set(o,t);if(c.nivel>=0)tapar(o,t,true)
+   }
  }
- const cero=new T.Matrix4().makeScale(0,0,0)
+ const cero=new T.Matrix4().makeScale(0,0,0),suelta=new T.Matrix4()
  // Los rangos seguidos se suben juntos: cientos de subidas pequeñas cuestan más.
  function rangos(attr,lista,ancho){
    let lo=-1,hi=-1
-   for(const [i] of lista){
+   for(const i of lista.filas){
      if(lo>=0&&i-hi<900)hi=i+3
      else{if(lo>=0)attr.addUpdateRange(lo*ancho,(hi-lo)*ancho);lo=i;hi=i+3}
    }
@@ -342,14 +350,15 @@ export function tramo({scene,renderer,world},maps,small){
    attr.needsUpdate=true
  }
  function tapar(o,lista,si){
-   if(lista.ind){
-     for(const [i,x] of lista)for(let j=0;j<3;j++)lista.ind.array[i+j]=si?x[0]:x[j]
-     rangos(lista.ind,lista,1)
-   }else if(lista.pos){
-     for(const [i,x] of lista)x.forEach((v,j)=>lista.pos.setXYZ(i+j,...si?x[0]:v))
-     rangos(lista.pos,lista,3)
+   const {filas,datos,ind,pos}=lista
+   if(ind){
+     filas.forEach((i,k)=>{for(let j=0;j<3;j++)ind.array[i+j]=datos[k*3+(si?0:j)]})
+     rangos(ind,lista,1)
+   }else if(pos){
+     filas.forEach((i,k)=>{for(let j=0;j<3;j++){const d=k*9+(si?0:j*3);pos.setXYZ(i+j,datos[d],datos[d+1],datos[d+2])}})
+     rangos(pos,lista,3)
    }else{
-     for(const [i,m] of lista)o.setMatrixAt(i,si?cero:m)
+     filas.forEach((i,k)=>o.setMatrixAt(i,si?cero:suelta.fromArray(datos,k*16)))
      o.instanceMatrix.needsUpdate=true
    }
  }

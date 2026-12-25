@@ -17,7 +17,7 @@ export function texture(draw,w=512,h=w,suelta=true){
     draw(c.getContext('2d'),w,h);return c
   }
   const t=new T.CanvasTexture(paint());t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
-  if(suelta&&w*h>=lentPixels){t.userData.puntos=w*h;lend(t,paint)}
+  if(suelta&&w*h>=lentPixels){Object.assign(t.userData,{puntos:w*h,medidas:[w,h]});laminas.push(t);lend(t,paint)}
   return t
 }
 // Una lámina grande ocupa lo mismo en su lienzo que en la gráfica. Tras subirla
@@ -25,6 +25,8 @@ export function texture(draw,w=512,h=w,suelta=true){
 // otra vez: draw debe dar siempre el mismo dibujo, con su azar dentro.
 // Quien siga pintando en su lienzo (el cuadro del avión) pide que no se suelte.
 export const lentPixels=384*256
+// Las que se sueltan, para apretarlas luego en la gráfica (prensa.js).
+export const laminas=[]
 function lend(t,paint){
   let sheet=t.source.data
   Object.defineProperty(t.source,'data',{configurable:true,enumerable:true,
