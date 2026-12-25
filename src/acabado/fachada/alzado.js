@@ -149,6 +149,12 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    for(const q of agujeros)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
    const {m:mat,...de}=name in aparejos?aplica(name):{m:PIEDRA}
    for(const [l,d] of trozos){
+     // Chapa ondulada: los nervios los pone el sombreador, como en las persianas.
+     if(name==='chapaVertical'){
+       const paso=Math.max(.24,2*mitad/300),n=x=>(x+mitad)/paso
+       k.cara(VARIO,[[l,y,.045],[d,y,.045],[d,y+h,.045],[l,y+h,.045]],{c,de:'lacado',uv:[[LAMAS,n(l)],[LAMAS,n(d)],[LAMAS,n(d)],[LAMAS,n(l)]]})
+       continue
+     }
      k.caja(mat,{u:(l+d)/2,y,w:d-l,h,v1:.04,b:mat===PIEDRA?.01:0,o:{c:name==='calado'?mezcla(c,.72):c,...de}})
      if(name==='calado')pano(k,[l,y+.02,.07],[d,y+.02,.07],h-.04,'calado',c)
    }

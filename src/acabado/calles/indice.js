@@ -49,10 +49,19 @@ import ferrandisZ3250 from './ferrandis-z3250/calle.js'
 import ferrandisZ3530 from './ferrandis-z3530/calle.js'
 import ferrandisZ3820 from './ferrandis-z3820/calle.js'
 import ferrandisZ4130 from './ferrandis-z4130/calle.js'
+import escola from './escola/calle.js'
+import poligon from './poligon/calle.js'
+import pavello from './pavello/calle.js'
+import lidl from './lidl/calle.js'
+import argentina from './argentina/calle.js'
+import fabrica from './fabrica/calle.js'
+import cementeri from './cementeri/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
  ferrandis94,ferrandis110,ferrandis170,ferrandis186,
  maritimArtolaSud,maritimArtolaNord,maritimColoma955,maritimColoma1195,maritimColoma1430,maritimColoma1670,maritimVoramar,
  maritimJimena,maritimBaladres,maritim1495,
- ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130]
+ ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130,
+ // Edificios públicos, ocio y alojamiento.
+ escola,poligon,pavello,lidl,argentina,fabrica,cementeri]
