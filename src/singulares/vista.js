@@ -3,6 +3,7 @@
 import {box} from '../art.js'
 import {streetFrame} from '../coastProps.js'
 import {inside} from './dentro.js'
+import {tablas} from './escuela.js'
 import {recinto,patioDeTierra,cipreses,tumbas,conLapidas} from './cementerio.js'
 
 // Rellena un contorno con franjas de dos metros que siguen el terreno.
@@ -101,4 +102,7 @@ export function singulares(view){
  const v=streetFrame(view)
  fabrica(v)
  cementerio(v)
+ tablas(v)
+ // La torrecilla del transformador de la Ratlla (finca 2799).
+ for(const [w,y,h]of [[2.3,4.6,3.2],[2.7,6.3,.2]])v.batch.add(box,'#b3b0a8',50.9,v.height(50.9,4620.2)+y,4620.2,w,h,w,.41)
 }

@@ -92,9 +92,10 @@ function clip(a,b,bounds,merge){
 
 // A line may pass directly from one rectangle into the next. Split only
 // at real outer boundaries to avoid a step in the middle of a sector.
-function portion(a,b,{bounds,inside,merge}){
+// `prestado`: tramo medido que cruza la reserva de otro lote sin calle propia allí.
+function portion(a,b,{bounds,inside,merge,prestado}){
  if(inside(...a)&&inside(...b))return [0,1]
- const span=clip(a,b,bounds,merge)
+ const span=clip(a,b,prestado?[...bounds,...prestado]:bounds,merge)
  if(span&&inside(...a))span[0]=0
  if(span&&inside(...b))span[1]=1
  return span

@@ -23,16 +23,15 @@ export const metros=true
 export const calles=new Map([
  [senda,[4,0,0,'b1']],[cruce,[3.8,0,0,'b1']],[este,[3.6,0,0,'b1']],[bajoTren,[3.6,0,0,'b1']],
  [vuelta,[3.8,0,0,'b1']],[norte,[3.6,0,0,'b1']],[pinar,[3.2,0,0,'b1']],[autopista,[3.4,0,0,'b1']],
- [privado,[3.2,0,0,'b1']],[vilaroig,[4,0,0,'b1']],[vilaroigSur,[3.8,0,0,'b1']]
+ [privado,[3.2,0,0,'b1']],[vilaroig,[4,0,0,'b1']],[vilaroigSur,[4,0,0,'b1']]
 ])
 // Entran enteros los que nadie más perfila: no cambian de ancho en la raya. Los
 // primeros metros de Vila-roig los llevan C6 y C7.
 export const enteras=new Set([...calles.keys()].filter(id=>id!==vilaroigSur))
-const m=medidas(calles,new Map()),raya=3.5
+const m=medidas(calles,new Map())
 export const {perfiles,aceras,paso}=m
-// Al sur de la raya Vila-roig sigue con los 7 m del mapa: se abre en los seis
-// primeros metros para que el borde no dé un salto.
-export const ensanches=[-1,1].flatMap(k=>[0,1,2,3,4,5].map(i=>[vilaroigSur,k,i,i+1,+((raya-calles.get(vilaroigSur)[0]/2)*(1-i/6)).toFixed(2)]))
+// Al sur de la raya sigue el lote de las puntas (../puntas), con el mismo ancho.
+export const ensanches=[]
 export const guiadas=new Set(perfiles.keys())
 export const acceso=new Set([privado])
 export const sustituidas=new Set()

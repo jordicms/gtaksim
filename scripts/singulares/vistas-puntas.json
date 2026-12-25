@@ -1,0 +1,16 @@
+[
+{"id":"vila-roig-cruce","camara":[-712,5,-1279],"mira":[-745,0.5,-1305],"campo":60},
+{"id":"vila-roig-curva","camara":[-762,4,-1312],"mira":[-782,0.5,-1346],"campo":60},
+{"id":"vila-roig-pinar","camara":[-804,4,-1470],"mira":[-818,0.5,-1522],"campo":56},
+{"id":"montemolino-muro","camara":[-1605,4,218],"mira":[-1610,0.5,262],"campo":60},
+{"id":"montemolino-curva","camara":[-1612,5,262],"mira":[-1611,0.5,300],"campo":60},
+{"id":"rotonda-ferrandis","camara":[905,8,4366],"mira":[900,0.5,4326],"campo":62},
+{"id":"columbretes-dentro","camara":[172,1.7,2914],"mira":[176,3,2914],"campo":80},
+{"id":"escuela-infantil","camara":[-1012,2.4,2596],"mira":[-1008,0.8,2574],"campo":66},
+{"id":"casetas-ratlla","camara":[56,4,4640],"mira":[45,1.5,4616],"campo":60},
+{"id":"ferrandis-2300","camara":[-108,3.5,2290],"mira":[-119,1,2310],"campo":64},
+{"id":"ferrandis-2170","camara":[-141,3.5,2160],"mira":[-151,1,2182],"campo":64},
+{"id":"ferrandis-2580","camara":[-31,3.5,2560],"mira":[-42,1,2582],"campo":64},
+{"id":"columbretes-tierra","camara":[179,1.7,2912.5],"mira":[174,3,2914],"campo":80},
+{"id":"columbretes-fuera","camara":[186,1.9,2911],"mira":[177,3,2914],"campo":70}
+]
