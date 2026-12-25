@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {calles} from '../src/acabado/calles/indice.js'
 import {ligeras} from '../src/acabado/ligero/indice.js'
 import {lugares} from '../src/acabado/ligero/lugares.js'
-import {lee,escribe} from '../src/acabado/ligero/lista.js'
+import {lee,escribe,buscador} from '../src/acabado/ligero/lista.js'
 import {apta} from '../src/acabado/fachada/alzado.js'
 import {orillas} from '../src/acabado/suelo/plano.js'
 import {acorta} from '../src/acabado/fachada/tramo.js'
@@ -11,6 +11,10 @@ import {acorta} from '../src/acabado/fachada/tramo.js'
 test('la lista de caras vuelve igual después de comprimirla',()=>{
  const caras={'-300.4,2850.1/-298.9,2861.0/2':0,'12.0,-7.5/0.3,18.2/11':35,'0.3,18.2/12.0,18.2/1':4}
  assert.deepEqual(lee(escribe(caras)),caras);assert.deepEqual(lee(''),{})
+ // Las de otro cuadro ni se leen.
+ const {desde,todas}=buscador({0:escribe(caras),get 1(){throw Error('leído')}},k=>k==='x'?1:0)
+ assert.equal(desde('12.0,-7.5/0.3,18.2/11'),35);assert.equal(desde('9.0,9.0/8.0,8.0/1'),undefined)
+ assert.throws(()=>todas(),/leído/)
 })
 test('cada urbanización lleva una sola lista de fachadas y el suelo por cuadros',()=>{
  for(const l of lugares){

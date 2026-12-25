@@ -6,7 +6,7 @@
 // Con un rectángulo solo entran los cuadros que lo tocan, para probar un trozo.
 import {readFileSync,writeFileSync} from 'node:fs'
 globalThis.miradaLigera=true
-const {ver}=await import('../acabado/fachadas.mjs'),{lugares}=await import('../../src/acabado/ligero/lugares.js'),{cuadros,ALTO}=await import('../../src/acabado/ligero/ficha.js'),{escribe,lee}=await import('../../src/acabado/ligero/lista.js'),{calles}=await import('../../src/acabado/calles/indice.js')
+const {ver}=await import('../acabado/fachadas.mjs'),{lugares}=await import('../../src/acabado/ligero/lugares.js'),{cuadros,cuadroDe,ALTO}=await import('../../src/acabado/ligero/ficha.js'),{escribe,lee}=await import('../../src/acabado/ligero/lista.js'),{calles}=await import('../../src/acabado/calles/indice.js')
 const [,,id,...caja]=process.argv,lugar=lugares.find(l=>l.id===id)
 if(!lugar)throw Error('Di cuál: '+lugares.map(l=>l.id).join(', '))
 const [a=-1e9,b=1e9,c=-1e9,d=1e9]=caja.map(Number),t0=Date.now()
@@ -23,10 +23,14 @@ for(const [n,q] of cuadros(lugar.limites).entries()){
  console.log(`${n}: ${Object.keys(caras).length-antes} caras, ${vias[n].length} vías · ${Math.round((Date.now()-t0)/1e3)} s`)
 }
 // Por orden de sitio, las diferencias salen cortas.
-const orden=Object.fromEntries(Object.entries(caras).map(e=>[e,...e[0].split(/[/,]/).map(Number)]).sort((p,q)=>Math.floor(p[1]/40)-Math.floor(q[1]/40)||p[2]-q[2]).map(q=>q[0])),texto=escribe(orden)
+const orden=Object.entries(caras).map(e=>[e,...e[0].split(/[/,]/).map(Number)]).sort((p,q)=>Math.floor(p[1]/40)-Math.floor(q[1]/40)||p[2]-q[2]).map(q=>q[0]),grupos={}
+for(const e of orden)(grupos[cuadroDe(lugar.limites,e[0])]??=[]).push(e)
+const textos=Object.entries(grupos).map(([n,l])=>[n,escribe(Object.fromEntries(l))])
 writeFileSync('src/acabado/ligero/datos/'+id+'.js',`// Generado por scripts/ligero/caras.mjs. No se edita a mano. Cómo se lee: ../lista.js
 export default {vias:${JSON.stringify(vias)},
-caras:'${texto}'}
+caras:{
+${textos.map(([n,t])=>n+":'"+t+"'").join(',\n')}
+}}
 `)
-const leidas=Object.keys(lee(texto)).length
-console.log(`${id}: ${leidas} caras de ${Object.keys(caras).length}, ${Object.keys(vias).length} cuadros, ${Math.round(texto.length/1e3)} KB`)
+const leidas=textos.reduce((s,[,t])=>s+Object.keys(lee(t)).length,0)
+console.log(`${id}: ${leidas} caras de ${orden.length}, ${Object.keys(vias).length} cuadros, ${Math.round(textos.reduce((s,[,t])=>s+t.length,0)/1e3)} KB`)

@@ -17,7 +17,11 @@ const suyas=calles.filter(c=>c.fachadas),caras={},propias=Object.assign({},...su
 // Alzados que el registro no tiene y la ficha de la calle apunta a mano.
 const alzados=Object.assign({},...suyas.map(c=>c.fachadas.alzados))
 const calleDe=new Map()
-for(const c of suyas)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+// Las urbanizaciones ligeras tienen miles: `desde` lee solo las del cuadro pedido.
+const ligeras=suyas.filter(c=>c.fachadas.desde)
+for(const c of suyas)if(!c.fachadas.desde)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+const desdeDe=k=>{if(caras[k]!==undefined)return caras[k];for(const c of ligeras){const v=c.fachadas.desde(k);if(v!==undefined)return v}}
+const callesDe=k=>calleDe.get(k)??ligeras.filter(c=>c.fachadas.desde(k)!==undefined)
 // Dos calles paralelas a un paso no caben enteras a la vez, ni hace falta: la
 // cara que da la espalda, y la de una calle en la que no se está, piden sitio
 // como si quedase a más del doble. Se está en la calle a la que pertenecen casi
@@ -86,7 +90,7 @@ export function fachadasDe(grupo){
    if(!enMarco(x,z))continue
    const suyas=[]
    for(let i=0;i<block.p.length;i++){
-     const desde=caras[claveDe(block,i)]
+     const desde=desdeDe(claveDe(block,i))
      if(desde===undefined)continue
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
@@ -99,7 +103,7 @@ export function fachadasDe(grupo){
    for(const f of suyas){
      const losa=block.elevations?.[(f.i+1)%n]?.cornerSlab
      if(losa&&vecinas.has((f.i+1)%n)&&!f.spec.cornerSlab)f.spec={...f.spec,losaVecina:losa}
-     out.push(Object.assign(f,{vecinas,calles:calleDe.get(claveDe(block,f.i))}))
+     out.push(Object.assign(f,{vecinas,calles:callesDe(claveDe(block,f.i))}))
    }
  }
  return out

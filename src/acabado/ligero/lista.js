@@ -1,7 +1,9 @@
 // La lista de caras de una urbanización son decenas de miles: va en decímetros,
 // cada número como diferencia con el anterior y en base 36, separados por comas.
 // Cinco por cara y sus plantas: x, z, x, z, plantas, altura desde la que se ve.
-const clave=(x,z,u,w,n)=>[x,z,u,w].map(v=>(v/10).toFixed(1)).reduce((s,v,i)=>s+(i===2?'/':i?',':'')+v,'')+'/'+n
+// Con toFixed tardaba diez veces más.
+const f=v=>{const a=v<0?-v:v;return (v<0?'-':'')+(a/10|0)+'.'+a%10}
+const clave=(x,z,u,w,n)=>f(x)+','+f(z)+'/'+f(u)+','+f(w)+'/'+n
 export function lee(texto){
  const caras={}
  if(!texto)return caras
@@ -23,4 +25,9 @@ export function escribe(caras){
    out.push(...[a-x,b-z,c-a,d-b].map(v=>v.toString(36)),p,desde.toString(36));x=c;z=d
  }
  return out.join()
+}
+// Cada cuadro se lee la primera vez que se pregunta por una de sus caras.
+export function buscador(listas,cuadro){
+ const leidos=new Map(),de=n=>{if(!leidos.has(n))leidos.set(n,lee(listas[n]));return leidos.get(n)}
+ return {desde:k=>de(cuadro(k))[k],todas:()=>Object.assign({},...Object.keys(listas).map(de))}
 }

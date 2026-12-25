@@ -4,7 +4,7 @@ import {streetFrame} from './coastProps.js'
 import {random} from './geo.js'
 import {laneHalf,pavements,plaza,playPads} from './castello.js'
 import {plazaFountain,playground} from './corts.js'
-import {vivero,peso} from './acabado/piloto/zona.js'
+import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 
 const iron='#394344',aluminium='#a6aeab',stone='#cbbba3',milk='#f7f3e5',brick='#ac7260'
 const walk='#e3d6c3',ash='#a39888',wood='#925634',teal='#146a72',glass='#35505c'
@@ -84,7 +84,7 @@ function streets({plan,paving,asphalt,paint,height,strip}){
 function avenueTree({local,aparte,height,plants,rng},frame,{size,grass}){
  const h=size*.56,rad=size*.31
  // Con el acabado puesto, estos árboles se apartan para poder cambiarlos por los nuevos.
- const cambia=aparte&&peso(frame[0],frame[1])>.5,copa=cambia?aparte:local
+ const cambia=aparte&&pesoPropio(frame[0],frame[1])>.5,copa=cambia?aparte:local
  const p=(shape,c,...args)=>(shape===box?local:copa)(frame,shape,c,...args)
  if(cambia)vivero.huerto.puestos.push({p:[frame[0],height(frame[0],frame[1]),frame[1]],kind:'castello',ancho:1,alto:size*.2,claro:1.5})
  if(!grass){
