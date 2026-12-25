@@ -6,7 +6,7 @@ import {abrir} from './navegador.mjs'
 
 const [,,que='todo',tipo,sitio='tomas']=process.argv,movil=tipo==='movil'
 // Recorridos rectos: de [x,z] a [x,z].
-const RUTAS={maritim:[-41.7,-300,-44.6,-360],coloma:[-30.5,-1100,-23.4,-1160],tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220]}
+const RUTAS={maritim:[-41.7,-300,-44.6,-360],coloma:[-30.5,-1100,-23.4,-1160],tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220],estacio:[-856,-190,-853.5,-130],'perez-bayer':[-859.5,-330,-867.5,-390],ferrocarril:[-773,400,-765.5,460],'jaume-nord':[-459.5,-400,-455,-340],'jaume-mig':[-425,1560,-436,1620],'jaume-sud':[-754.5,2540,-772,2600],querol:[-863.5,60,-869.5,120],boniche:[-434,454.6,-375,447.9],violant:[-565,-433.7,-505,-429.6]}
 const ruta=RUTAS[sitio];if(!ruta)throw Error('Sitios: '+Object.keys(RUTAS).join(', '))
 const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900,
  // Nitidez fija: si no, en móvil cambia a mitad de medida y manda más que el acabado.

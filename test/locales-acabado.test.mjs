@@ -19,7 +19,8 @@ const locales=[]
 
 // Su entrada no sale en el dibujo del juego ni se distingue en las vistas.
 // Columbretes es un bar de playa abierto: se atiende en el mostrador.
-const sinEntrada=['neutral','silvia-guirado','columbretes']
+// Pescalamarsala vende cebo las 24 h en una máquina, con la persiana bajada.
+const sinEntrada=['neutral','silvia-guirado','columbretes','pescalamarsala']
 test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=>{
  assert.ok(locales.length>85,'hay '+locales.length)
  const texto=id=>disponer(id).textos.map(t=>t.s).join(' ')
@@ -27,7 +28,8 @@ test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=
  assert.match(texto('optica-ana-marti'),/ÓPTICO/)
  assert.match(texto('florencia'),/F L O R E N C I A/)
  // Los tres comercios que se ven cerrados no tienen vidrio; el resto sí.
- const sin=locales.filter(l=>!disponer(l.panel).huecos.length).map(l=>l.panel)
+ // Portales, garajes y paredes laterales no son un comercio: van en acabado-estacio.
+ const sin=locales.filter(l=>!l.portal&&!disponer(l.panel).huecos.length).map(l=>l.panel)
  assert.deepEqual(sin.sort(),['muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)
