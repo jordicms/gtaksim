@@ -51,7 +51,7 @@ export function medidas(calles,linderos,fijos=[],minimos=new Map()){
  }
  const filas=[]
  // Fila junto al bordillo, entre dos puntos: usa el bordillo más estrecho.
- const fila=(id,k,a,b,{ancho=1.9,tipo='unpainted'}={})=>{
+ const fila=(id,k,a,b,{ancho=1.9,tipo='visto'}={})=>{
    let d=9
    for(let i=0;i<=12;i++)d=Math.min(d,bordillo(id,k,a+(b-a)*i/12))
    filas.push([id,k,a-1.2,b+1.2,d-ancho])
