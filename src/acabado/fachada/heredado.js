@@ -7,6 +7,9 @@ import {lozenges} from '../../parcelasA/rombos.js'
 import {perforations} from '../../parcelasA/bloquesCalados.js'
 import {terraceRun} from '../../parcelasA/balconadas.js'
 import {warehouse} from '../../parcelasA/lunas.js'
+import {sunScreens} from '../../parcelasB3/celosias.js'
+import {shades} from '../../parcelasA/torreta.js'
+import {crown} from '../../parcelasB4/remates.js'
 import {VARIO,HIERRO} from './carpinteria.js'
 import {pano,LIBRETE} from './piezas.js'
 
@@ -24,6 +27,10 @@ const GRUPOS=[
  [['pierced'],(p,a,f,t)=>perforations(p,a,f.pierced,!t)],
  [['terraces'],(p,a,f,t)=>terraceRun(p,a,t,f.terraces)],
  [['warehouse'],(p,a,f,t)=>warehouse(p,a,f,!t)],
+ [['sunScreens'],(p,a,f,t)=>sunScreens(p,a,f.sunScreens,!t)],
+ [['sails'],(p,a,f)=>shades(p,a,f)],
+ [['rosettes','diamante'],(p,a,f,t)=>crown(p,a,f,t)],
+ [['overlays'],(p,a,f,t)=>{if(t)for(const [q,w,b,h,c,name,d=.094] of f.overlays)p.panel(c,a.at(q),b,d,w,h,name)}],
  [['friezes'],(p,a,f,t)=>{if(t)for(const [q,w,y,h,name] of f.friezes)p.repeat('#ffffff',a.at(q),y,.098,w,h,name,h<w?h:w,Math.max(1,Math.round(h/w)))}]
 ]
 const HECHAS=['hoods','paves','panels','terraceRoom','blade']
