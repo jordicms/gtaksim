@@ -1,10 +1,13 @@
 import {shell,details,skyline} from './blocks.js'
+import {guarda,saca} from './guardado.js'
 import {compacta} from './packSurface.js'
 import {ramo} from './flora/follaje.js'
 import {pintaLamina} from './flora/lamina.js'
 const lamina=({tipo,lado})=>pintaLamina((c,w,h)=>ramo(c,w,h,tipo),lado,lado,new OffscreenCanvas(lado,lado))
-self.onmessage=({data:{id,op,recipe,junta}})=>{
+self.onmessage=async({data:{id,op,recipe,junta}})=>{
  try{
+   if(op==='guarda'){const value=await guarda(recipe);return self.postMessage({id,value},[value.buffer])}
+   if(op==='saca'){const value=await saca(recipe);return self.postMessage({id,value},value.map(a=>a.buffer))}
    const value=({shell,details,skyline,lamina})[op](recipe)
    const suelto=op==='details'||op==='lamina',mallas=suelto?[]:Object.entries(value).filter(([,v])=>v)
    // En el móvil las paredes se empaquetan aquí, y no en el hilo del juego.

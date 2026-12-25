@@ -25,6 +25,8 @@ import {walkingAim} from './trips.js'
 import {crowd} from './litoral.js'
 import * as T from 'three'
 import {buildWorld} from './world.js'
+import {guardado} from './guardado.js'
+import {trabajador} from './trabajador.js'
 import {contactShadow} from './actors.js'
 import {diff,move,sin,PI} from './sim.js'
 import {clamp,dist,elevation} from './geo.js'
@@ -92,6 +94,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    rounds.set([center.x,center.z,radius,m.userData.detail?1:0],i*4)
    if(m.material.userData.breeze)sways.add(m.material.userData.breeze)
  })
+ // En el móvil, lo que queda lejos se guarda comprimido.
+ const guarda=mobile?guardado(culled,trabajador.pide):null
  // Static batches above store world-space bounds. The articulated doors
  // have local bounds, which Three transforms with their parent at draw time.
  const shutter=s.bayDoor&&shutters(scene,upper)
@@ -319,11 +323,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    // Los centros van en una tabla seguida: son miles, y mirar pieza por pieza
    // costaba más que la cuenta.
    // En el móvil, un cuarto en cada cuadro; de golpe si se ha saltado de sitio.
+   guarda?.paso(x,z,alcance+(flying||arrival?1100:0))
    const salto=Math.hypot(x-vistoX,z-vistoZ)>9||!mobile||air!==0?1:4
    vistoX=x;vistoZ=z;tanda=(tanda+1)%4
    for(let i=salto===1?0:tanda,j=i*4;i<culled.length;i+=salto,j+=salto*4){
      const radius=rounds[j+2]+(rounds[j+3]?(range>300?149:88)*alivio.detalle:alcance+air*(range>300?639:472))
-     culled[i].visible=(rounds[j]-x)**2+(rounds[j+1]-z)**2<radius*radius
+     culled[i].visible=(rounds[j]-x)**2+(rounds[j+1]-z)**2<radius*radius&&!guarda?.falta[i]
    }
    for(const sway of sways)sway.value=s.t
    for(const time of world.breezes)time.value=s.t
@@ -366,7 +371,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    const lleva=now-viaje.desde
    if(!viaje.pinta){
      const listo=world.stream.approach(...p,range>300,graphics?.ground,now+PASO,lleva<LEJOS)
-     if(lleva<VELO||!listo&&lleva<2*TOPE)return 'monta'
+     const puestas=guarda?.cerca(p[0],p[1],range*alivio.dibujo+15)??true
+     if(lleva<VELO||!(listo&&puestas)&&lleva<2*TOPE)return 'monta'
      ritmo.prisa=PRISA
    }
    // Lo que espera a su sombreador tampoco está a la vista todavía.
@@ -385,7 +391,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,
+ const api={menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,
    restored(){
      post.resize(false)
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true

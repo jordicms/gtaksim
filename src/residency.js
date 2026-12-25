@@ -6,7 +6,7 @@ import {detailMaterials,sectorDetails} from './sectorDetails.js'
 import {recipe} from './blocks.js'
 import {distantFronts} from './horizon.js'
 import {jobs} from './jobs.js'
-import {pintor} from './flora/lamina.js'
+import {trabajador} from './trabajador.js'
 import {localFiles} from './files.js'
 
 function attributes(data,small){
@@ -31,7 +31,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
  const aparte=new URLSearchParams(globalThis.location?.search).get('pasos')!=='no',pool=jobs(source,undefined,small&&aparte)
  if(pool.counters.worker&&aparte){
    const nadie=new AbortController().signal
-   pintor.pide=(receta,listo)=>pool.run('lamina',receta,nadie,listo)
+   trabajador.pide=(op,receta,listo,prisa=false)=>pool.run(op,receta,nadie,listo,prisa)
  }
  const plain=detailMaterials()
  const wallMaterials=new Map()
@@ -129,7 +129,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
    return {...pool.counters,...files?.counters,io:files?.stats(),waiting,pending:pool.pending(),lod,revision}
  }
  return {sector,stats,dispose(){
-   pool.dispose();pintor.pide=null;tiles?.dispose()
+   pool.dispose();trabajador.pide=null;tiles?.dispose()
    for(const mat of [...plain,...wallMaterials.values()])mat.dispose()
    wallMaterials.clear()
  }}

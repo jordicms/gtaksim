@@ -1,10 +1,10 @@
 import * as T from 'three'
+import {trabajador} from '../trabajador.js'
 
 // Láminas recortadas de hojas. Un lienzo pierde el color de lo transparente y
 // de lejos los bordes salen negros; aquí lo vacío lleva el tono medio de la hoja.
 // `draw` debe dar siempre el mismo dibujo: si se pierde la gráfica se repite.
 // Con `receta` se puede pintar antes en el trabajador: allí no para el juego.
-export const pintor={pide:null}
 export function pintaLamina(draw,w,h,c=document.createElement('canvas')){
    c.width=w;c.height=h
    const x=c.getContext('2d',{willReadFrequently:true});draw(x,w,h)
@@ -30,8 +30,8 @@ export function lamina(draw,w=512,h=w,receta=null){
  t.onUpdate=()=>{datos=null;pedida=subida=true}
  // Si el dibujo se necesita antes de que vuelva, se pinta aquí como siempre.
  t.userData.adelanta=()=>{
-   if(pedida||!pintor.pide)return
-   pedida=true;pintor.pide(receta,d=>{if(d&&!subida)datos??=d})
+   if(pedida||!trabajador.pide)return
+   pedida=true;trabajador.pide('lamina',receta,d=>{if(d&&!subida)datos??=d})
  }
  t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=true;t.anisotropy=4
  t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter
