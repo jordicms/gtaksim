@@ -17,7 +17,7 @@ export const extras={
  sillar:['lavanda','portada','feston'],
  barras:['madera','escocia','galon']
 }
-const inserts={
+export const inserts={
  vitrinas:['vitrinas',6,6,115,244],luna:['vitrinas',134,6,116,244],
  baranda:['baranda',6,6,244,116],policia:['baranda',6,130,244,54],anden:['baranda',6,193,244,57],
  remate:['remate',6,6,121,119],trama:['remate',133,6,117,119],

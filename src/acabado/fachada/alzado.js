@@ -3,6 +3,7 @@ import {random} from '../../geo.js'
 import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
 import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {heredado} from './heredado.js'
 import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
@@ -10,8 +11,12 @@ import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 // huecos, zócalo, impostas, balcones, miradores, bajantes y alero. Lo que no
 // está en el registro (molduras finas, cables, aparatos) es estimado.
 const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=>n>=a&&n<=b
-// Elementos del registro que este constructor no sabe hacer.
-const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
+// Elementos del registro que este constructor no sabe hacer. `shelter` y
+// `porticoSide` son porches abiertos: ahí no hay muro. Los de la última línea
+// son paredes enteras con su propio perfil: cuerpos que avanzan, porche en
+// esquina, dos hastiales, tapia con celosía.
+const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack','shelter','porticoSide',
+ 'bays','cornerPorch','twinGable','screenWall','raconet']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
 const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}
@@ -89,6 +94,9 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  return {a,mitad,bajo,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
+// La pizarra se apunta con el color de su lámina antigua, que era casi negra:
+// sin la lámina hay que oscurecerla aquí.
+const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):c
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -106,7 +114,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
  if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
- const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c,...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
+ const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){
    const [c,v,w=.671,second=.248,lo=1,hi=levels]=spec.courses
@@ -190,6 +198,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  sueltas(k,spec,m,r)
  anadidos(k,spec,m,r)
  yield
+ heredado(k,spec,m)
+ yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
  const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso}
@@ -212,7 +222,7 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
 function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
- const [c,,name]=spec.dado,recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+ const [claro,,name]=spec.dado,c=teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]

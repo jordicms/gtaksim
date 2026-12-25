@@ -12,7 +12,7 @@ const familias={
 export const familia=t=>familias[t]??'tienda'
 const paredes={ropa:'#e9e2d6',joyas:'#d9d2c6',optica:'#9db9b8',farmacia:'#f0f3ef',banco:'#dfe3e4',oficina:'#e8e4da',clinica:'#e6eeee',peluqueria:'#e4dcd5',
  bar:'#b98f5e',comedor:'#cdb08a',pub:'#4a3a35',cafe:'#d8c3a4',horno:'#e2c9a0',helados:'#f0e6d8',fruta:'#e5dcc0',plantas:'#dfe2d0',hotel:'#d9cdb9',
- arte:'#eeebe4',foto:'#d5d3cf',movil:'#e8ebec',hogar:'#dfd3c2',tienda:'#e8e0d0',belleza:'#f0e6e4',deporte:'#e6e4dc'}
+ arte:'#eeebe4',foto:'#d5d3cf',movil:'#e8ebec',hogar:'#dfd3c2',tienda:'#e8e0d0',belleza:'#f0e6e4',deporte:'#e6e4dc',portal:'#e3dccf'}
 const suelos={bar:['#8d6a4c',1],comedor:['#9a7450',1],pub:['#4f3b30',1],cafe:['#a57f58',1],ropa:['#b39470',1],hogar:['#a5855f',1],hotel:['#c6b69c',0],arte:['#a89a86',1],peluqueria:['#8e8780',0],deporte:['#c2a57c',1],oficina:['#a9a39a',0]}
 
 export function interior(t,sala){
@@ -210,6 +210,8 @@ export function interior(t,sala){
  }
  const paja=()=>de('#d9b77c','#c99c5a','#ece0c6','#8a5a35','#b8553c','#3c3a3a','#6f7f86')
  const kits={
+   // Zaguán de vecinos: la puerta del fondo y nada más.
+   portal(){caja(l+W/2,0,B+.04,Math.min(.9,W*.4),2.05,.05,'#8a6f55')},
    sombreros(){
      for(let i=0;i<5;i++){const y=.55+i*.38;caja(l+W/2,y,B+.18,W-.4,.03,.32,'#a87a4c','madera');if(!fino){fila(l+W/2,y+.03,B+.2,W-.5,.16,.2,90);continue}const n=Math.floor((W-.5)/.4);for(let j=0;j<n;j++)sombrero(l+.3+(W-.6)*(j+.5)/n,y+.03,B+.2,paja())}
      mostrador(libre,B+1.2,1.3);for(const k of [-1,1])lateral(k,F-1,B+.6,{n:4,c:'#b98c5c',dato:60});if(W>4)perchero(l+W*.5,-D*.5,1.2)

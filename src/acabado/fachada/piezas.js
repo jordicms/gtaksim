@@ -155,7 +155,7 @@ export const aro=(u,y,v,a,b,n=10)=>Array.from({length:n},(_,j)=>[u+Math.cos(j/n*
 // Paño de hierro o de calado: un solo plano donde el sombreador recorta cada
 // barrote con su grueso real, mire por donde se mire.
 const patrones=['barras','forja','tijera','reja','anillas','baranda','madera','cancela','calado','celosia','remate','balaustre','rombos']
-const parecidos={trama:'tijera',liston:'madera',escocia:'forja'}
+const parecidos={trama:'calado',liston:'madera',escocia:'forja'}
 export function pano(k,A,B,h,kind,c,a){
  const L=Math.hypot(B[0]-A[0],B[2]-A[2]),i=Math.max(0,patrones.indexOf(parecidos[kind]??kind)),paso=[.115,.115,.16,.125,.42,.95,.9,.14,.66,.4,.5,.2,.34][i]
  const n=Math.max(1,Math.round(L/paso))*paso

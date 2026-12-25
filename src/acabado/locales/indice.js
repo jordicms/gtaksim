@@ -27,6 +27,9 @@ export const CABEN=90
 // caras que dan la vuelta a la esquina solo entran si la ficha las nombra.
 const suyas=calles.filter(c=>c.locales),duenos=new Map(catalogo.map(r=>[r.id,suyas.filter(c=>c.locales.direccion.test(r.address||''))]).filter(([,l])=>l.length))
 const vueltas=new Set(suyas.flatMap(c=>c.locales.vueltas??[])),esquinas=new Set(suyas.flatMap(c=>c.locales.esquinas??[]))
+// Portales, garajes y viviendas que comparten paño con un local: la ficha los
+// nombra en `portales` y se levantan sin el interior de una tienda.
+const portales=new Set(suyas.flatMap(c=>c.locales.portales??[]))
 const enMarco=(id,[x,,z])=>duenos.get(id).some(c=>falta(x,z,c.marco)<20)
 
 // Donde el pie de la fachada no es el de la planta (calles en cuesta), el dibujo
@@ -42,7 +45,7 @@ function escaparate(bloque,i,store,bottom,headroom){
 export function localesDe(bloque){
  const out=[]
  for(const [i,front] of Object.entries(bloque.fronts??{}))for(const store of front.stores??[]){
-   if(!duenos.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id))continue
+   if(!duenos.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&!portales.has(store.panel)&&!esquinas.has(store.id))continue
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
    const W=store.right-store.left,planta=top-bottom-headroom,alto=escaparate(bloque,i,store,bottom,headroom)??planta,H=Math.max(planta,alto),x=(store.left+store.right)/2-a.length/2
@@ -51,7 +54,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal:portales.has(store.panel),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
