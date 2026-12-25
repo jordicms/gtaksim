@@ -3,12 +3,13 @@ import {access as bocaSur,crossSection,crossings,mohinoFrontage} from '../../hel
 import {bay,startBassot,endBassot,fences as cierresBassot} from '../../bassot.js'
 import {blocks,fences as cierresRatlla,curbAt,cycleAt,inlandCurb,plazaStart} from '../../ratlla.js'
 import {betweenRocas} from '../../estates.js'
+import {turn,join,crossBike,curb,inlandCurb as bordeCorte,cycle as carrilCorte,entrance,zebra} from '../../corte.js'
 
 // Sección de Ferrandis Salvador fuera del tramo central: de Z 396,6 a 1045 y de
 // Z 2805,5 a la rotonda. Los anchos son los que ya se pisan en el juego. Se han
 // comprobado con la ortofoto enderezada del PNOA cada 60 m: se van 0,3 m como mucho.
 // Distancias desde el eje, en metros: negativas hacia el pueblo.
-export const norte=[396.6,1045],sur=[2805.5,4279.4]
+export const corte=[152,join],norte=[396.6,1045],sur=[2805.5,4279.4]
 const cerca=(l,z,r)=>l.some(v=>Math.abs(v-z)<r)
 
 // Bandas del suelo a la altura z, de dentro afuera. Cada una: tipo, bordes y cota.
@@ -22,6 +23,21 @@ function seccionNorte(z){
  }
  return L
 }
+// De la rotonda del Torreón a Z 397: los bordes son los de src/corte.js, con el
+// aparcamiento a los dos lados y el carril bici solo desde el cruce de la Corte.
+function seccionCorte(a,b){
+ const z=(a+b)/2,L=[],en=f=>[f(a),f(b)],paso=zebra(z)
+ const acera=(f,k,bajo)=>{
+   const h=bajo?.046:.128,d=n=>en(t=>f(t)+k*n)
+   L.push(['canto',d(0),-.06,h],['bordillo',d(0),d(.18),h])
+   if(bajo)L.push(['botones',d(.18),d(1.1),h],['acera',d(1.1),d(1.72),h]);else L.push(['acera',d(.18),d(1.72),h])
+ }
+ if(z<336&&!entrance(z)||z>387)acera(bordeCorte,-1,paso)
+ acera(curb,1,paso||Math.abs(z-370)<2)
+ if(z>crossBike)L.push(['rojo',en(t=>carrilCorte(t)-1.15),en(curb),.019])
+ return L
+}
+const estiloCorte={rail:'reja-corte',green:'hedge',slats:'lamas-corte',white:'blanco-corte',stone:'piedra-corte'}
 // Junto a cada paso el carril va en rojo; el resto es hormigón gris.
 const carril=(pasos,z)=>cerca(pasos,z,5)?'rojo':'gris'
 function seccionMedia(a,b,pasos){
@@ -60,6 +76,12 @@ function seccionSur({a,b,near,side},z,pasos){
 // Plano de un trozo de avenida: marco, bandas entre cada dos filas, muro del
 // paseo y cierres de parcela [desde, hasta, distancia, lado, estilo].
 export function perfil(map,survey,[z0,z1]){
+ if(z1<=corte[1]){
+   const plan=survey.corte,filas=[...new Set(plan.cuts)].filter(z=>z>=turn&&z<=join).sort((a,b)=>a-b).filter((z,i,l)=>!i||z-l[i-1]>.01)
+   return {at:plan.at,pasos:[279.8],muro:[],
+     tramos:filas.slice(1).map((b,i)=>({a:filas[i],b,L:seccionCorte(filas[i],b)})),
+     cierres:plan.fences.map(({z,side,style})=>[z-1.175,Math.min(join,z+1.175),side>0?curb(z)+1.86:bordeCorte(z)-1.81,side,estiloCorte[style]])}
+ }
  if(z1<=norte[1]){
    const at=(z,d=0)=>[survey.x(z)+d,z,-survey.angle(z)],cortes=[z0,z1]
    for(let z=lo;z<=hi;z+=1)cortes.push(z)

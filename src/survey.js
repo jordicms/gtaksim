@@ -1,4 +1,5 @@
 import {laderas} from './laderas/plan.js'
+import {solidos as escalones} from './calleviva/escaleras.js'
 import {promenadeGround,inPromenade,coastCrossings} from './heliopolis.js'
 import {lineX,elevation,rect} from './geo.js'
 import {cross,towers} from './visits.js'
@@ -202,6 +203,6 @@ export function inlandPlan(map,obstacles=[],parked=[],families){
    return Infinity
  }
  // Bancales: solo con la ciudad terminada, nunca en los planos previos de cierres.
- if(!families)obstacles.push(...laderas(map).solidos)
+ if(!families)obstacles.push(...laderas(map).solidos,...escalones(map))
  return {obstacles,parked,town,height,pass,terrers,torreon,corte,school,villas,castello,evening,summer,eurosol,ribalta,plaza,nord,pinar,tomas,bayer,rail,gardens,patios,setbacks,hotels,sports,viario,northPavement,yieldDistance}
 }

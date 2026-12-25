@@ -12,7 +12,7 @@ import {setbacks} from './retranqueos.mjs'
 import {gardenPlans} from './laterales.mjs'
 import {retailBlocks} from '../src/shops.js'
 import {roofFrame,worldPoint,planSignature} from '../src/roofPlan.js'
-import {poolIndex} from '../src/pools.js'
+import {poolIndex,poolsSinValla} from '../src/pools.js'
 import {laneWidth} from '../src/streets.js'
 import {special,summitBlock} from '../src/visits.js'
 import {civicBlock,suspended,openCourt,railBlock,serraWings} from '../src/civic.js'
@@ -323,7 +323,7 @@ export function collections(map,survey){
  }
  const pool=poolIndex(map),plans={rows:series.map(group=>encode(group,buildings,pool)),pairs:twins(other,street)}
  const courtyards=[...choices.filter(q=>!q.centre),...other].map(q=>q.bi)
- const index={buildings,refs,street:streets(map.roads,true),solid,height,pool,closest,upper:buildingIndex(buildings.filter(b=>b.levels>=2))}
+ const index={buildings,refs,street:streets(map.roads,true),solid,height,pool:poolsSinValla(map),closest,upper:buildingIndex(buildings.filter(b=>b.levels>=2))}
  plans.sides=gardenPlans(courtyards,plans,index)
  plans.wings=annexes(unmarked,plans,index)
  plans.yards=setbacks(map,plans,{...index,floors:other.map(q=>q.bi)},fronts)

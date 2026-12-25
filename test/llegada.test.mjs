@@ -28,7 +28,9 @@ test('La página no espera al vuelo si ya ha arrancado',async()=>{
    HTMLCanvasElement:class{transferControlToOffscreen(){}},Worker:class{constructor(){worker=this}postMessage(){}},
    matchMedia:()=>({matches:false}),location:{search:'?llegada=1',hash:''},innerWidth:800,innerHeight:600,devicePixelRatio:1,
    document:{baseURI:'http://localhost/',createElement:()=>({setAttribute:noop,remove:noop,transferControlToOffscreen:()=>({})})},
-   addEventListener:noop,removeEventListener:noop,requestAnimationFrame:f=>setTimeout(f)
+   addEventListener:noop,removeEventListener:noop,requestAnimationFrame:f=>setImmediate(f),
+   // Sin reloj: se cuentan turnos, no milisegundos, y la espera de reserva no salta.
+   setTimeout:noop
  }
  let worker
  for(const k in fakes){before[k]=Object.getOwnPropertyDescriptor(globalThis,k);Object.defineProperty(globalThis,k,{value:fakes[k],configurable:true,writable:true})}
@@ -37,9 +39,11 @@ test('La página no espera al vuelo si ya ha arrancado',async()=>{
    const open=()=>overture(root,{code:'',url:'./llegada.gz'},noop)
    const early=open();worker.onmessage({data:{vivo:true}})
    assert.equal(early.begun(),undefined)
-   const late=open(),wait=late.begun(),from=performance.now()
-   assert.ok(wait instanceof Promise);worker.onmessage({data:{vivo:true}});await wait
-   assert.ok(performance.now()-from<200,'Sigue en cuanto arranca')
+   const late=open(),wait=late.begun()
+   assert.ok(wait instanceof Promise);worker.onmessage({data:{vivo:true}})
+   let ready=false;wait.then(()=>ready=true)
+   for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r))
+   assert.ok(ready,'Sigue en cuanto arranca')
    const gone=open();gone.end();assert.equal(gone.begun(),undefined)
  }finally{for(const k in fakes)before[k]?Object.defineProperty(globalThis,k,before[k]):delete globalThis[k]}
 })
