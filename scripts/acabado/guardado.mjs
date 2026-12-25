@@ -13,7 +13,7 @@ const memoria=async cuando=>{
 }
 await memoria('al arrancar')
 let antes=-1
-for(let i=0;i<20&&que!=='no';i++){await p.waitForTimeout(2000);const {guardadas:g}=await estado();if(g&&g===antes)break;antes=g}
+for(let i=0;i<70&&que!=='no';i++){await p.waitForTimeout(2000);const {guardadas:g}=await estado();if(g&&g===antes)break;antes=g}
 await memoria('al rato')
 await cdp.send('Emulation.setCPUThrottlingRate',{rate:+freno})
 const anda=(x,z,a,v,seg)=>p.evaluate(async([x,z,a,v,seg])=>{

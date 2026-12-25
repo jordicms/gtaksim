@@ -1,9 +1,10 @@
 // Las calles y aceras de toda la ciudad están siempre en la página, y desde un
 // sitio solo se ve un trozo. En el móvil, lo que queda lejos se guarda comprimido,
 // sin perder nada, y se saca mucho antes de que se pueda ver. Comprimir y sacar
-// lo hace el trabajador: el juego no espera.
+// lo hace el trabajador: el juego no espera. Guardar no corre prisa, y copiar
+// cada malla para el trabajador cuesta algo: va una cada pocos cuadros.
 // `guardado=no` en la dirección lo deja todo puesto, para comparar.
-const ANTES=340,MARGEN=300,EMPIEZA=900,VUELTA=16,A_LA_VEZ=8,MINIMO=16384
+const ANTES=340,MARGEN=300,EMPIEZA=900,VUELTA=16,A_LA_VEZ=8,RESPIRO=8,MINIMO=16384
 const quitado=()=>new URLSearchParams(globalThis.location?.search).get('guardado')==='no'
 const pasa=async(b,como)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(como)).arrayBuffer())
 
@@ -23,9 +24,9 @@ const tablas=g=>[...Object.values(g.attributes),...g.index?[g.index]:[]]
 const sirve=o=>o.isMesh&&!o.isInstancedMesh&&!o.isBatchedMesh&&!o.isSkinnedMesh&&!o.children.length&&!o.geometry.morphAttributes.position&&!!o.geometry.boundingSphere
  &&tablas(o.geometry).every(a=>!a.isInterleavedBufferAttribute&&!a.isInstancedBufferAttribute&&a.usage===35044)
 // `mallas` van en el orden de `falta`: 1 si esa no se puede dibujar todavía.
-export function guardado(mallas,pide,{empieza=EMPIEZA,activo=!quitado()}={}){
+export function guardado(mallas,pide,{empieza=EMPIEZA,respiro=RESPIRO,activo=!quitado()}={}){
  const falta=new Uint8Array(mallas.length),fichas=[]
- let cuadro=0,turno=0,guardando=0,sacando=0,ahorro=0,tarde=0
+ let cuadro=0,turno=0,guardando=0,sacando=0,ahorro=0,tarde=0,ultima=0
  if(activo&&pide){
    const veces=new Map()
    for(const o of mallas)if(o.geometry)for(const a of tablas(o.geometry))veces.set(a,(veces.get(a)||0)+1)
@@ -67,7 +68,7 @@ export function guardado(mallas,pide,{empieza=EMPIEZA,activo=!quitado()}={}){
    if(f.d<ANTES){
      if(f.estado==='guardando')f.estado='puesta'
      else if(f.estado==='guardada'&&(f.d<120||sacando<A_LA_VEZ))sacar(f,f.d<120)
-   }else if(f.estado==='puesta'&&f.d>ANTES+MARGEN&&!guardando&&!sacando&&cuadro>empieza)guardar(f)
+   }else if(f.estado==='puesta'&&f.d>ANTES+MARGEN&&!guardando&&!sacando&&cuadro>empieza&&cuadro-ultima>=respiro){ultima=cuadro;guardar(f)}
  }
  return {
    falta,
