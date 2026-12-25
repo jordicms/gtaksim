@@ -4,9 +4,10 @@ import {axes} from '../../parcelasA/relieve.js'
 import {oficios} from './oficios.js'
 import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
-import {MallaViva,Lamina,compactar} from './malla.js'
+import {MallaViva,Hojas,Lamina,compactar} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo} from '../piloto/obra.js'
+import {preparar} from '../../programs.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
 // que se ven desde ellas. Qué caras son lo dice el caras.js de cada calle, que
@@ -47,13 +48,19 @@ const TOPE=72000
 const SUBE=16
 // En el móvil, menos materiales: menos llamadas.
 export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
-// Vértices e índices por material, y tiras de la lámina de huellas. No crece
-// con las calles: es lo que cabe alrededor del jugador en la más cargada.
+// Vértices e índices de cada hoja por material, y tiras de la lámina de huellas.
+// Las hojas se abren según hacen falta hasta `tope` bytes, con la lámina incluida.
+// No crece con las calles: es lo que cabe alrededor del jugador en la más cargada.
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{piezas:1250,revoco:[7e4,105e3],piedra:[131e3,197e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[1225e2,2185e2],mate:[3200,4800],ladrillo:[11e3,165e2],huellas:[10,10]},
- movil:{piezas:430,revoco:[247e2,371e2],vario:[763e2,1144e2],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
+ ordenador:{tope:15e6,piezas:500,revoco:[32e3,496e2],piedra:[32e3,496e2],madera:[9e3,14e3],vidrio:[6e3,93e2],hierro:[3e3,47e2],vario:[48e3,8e4],mate:[1600,2500],ladrillo:[5e3,78e2],huellas:[10,12]},
+ movil:{tope:57e5,piezas:250,revoco:[9e3,14e3],vario:[2e4,31e3],vidrio:[3e3,47e2],hierro:[1300,2050],ladrillo:[2400,3750],huellas:[7,3]}
+}
+// Lo de antes, una sola hoja fija por material: `hojas=no` en la dirección.
+const FIJA={
+ ordenador:{tope:0,piezas:1250,revoco:[7e4,105e3],piedra:[131e3,197e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[1225e2,2185e2],mate:[3200,4800],ladrillo:[11e3,165e2],huellas:[10,10]},
+ movil:{tope:0,piezas:430,revoco:[247e2,371e2],vario:[763e2,1144e2],vidrio:[6e3,9e3],hierro:[34e2,51e2],ladrillo:[6e3,9e3],huellas:[8,2]}
 }
 
 export function claveDe(block,i){
@@ -98,24 +105,27 @@ export function fachadasDe(grupo){
 export function tramo({scene,renderer,world},maps,small){
  const raiz=new T.Group(),casas=[],mat=oficios(maps),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
- const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=RESERVA[small?'movil':'ordenador']
+ const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(new URLSearchParams(globalThis.location?.search).get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
- let activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
+ let previo=null,previoEn,activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
  const lamina=new Lamina(reserva.huellas)
  mat.rastro.value=lamina.textura
- // Una sola llamada de dibujo por material para todas las casas. El sitio se
- // reserva al arrancar, así que poner una casa solo copia sus vértices.
+ const cuenta={tope:reserva.tope,usado:lamina.bytes}
+ // Una llamada de dibujo por hoja, y casi siempre basta con una o dos por
+ // material. Poner una casa solo copia sus vértices.
  for(const nombre of Object.keys(mat.lote)){
    if(small&&funde[nombre])continue
    const n=reserva[nombre]
    if(!n)continue
-   const malla=lotes[nombre]=new MallaViva(reserva.piezas,n[0],n[1],mat.lote[nombre])
-   malla.name='Fachadas · '+nombre;malla.sortObjects=false;malla.perObjectFrustumCulled=false;malla.frustumCulled=false
-   malla.castShadow=!['vidrio','mate'].includes(nombre);malla.receiveShadow=true;malla.visible=false
-   // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
-   malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
-   if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
-   raiz.add(malla)
+   lotes[nombre]=new Hojas(reserva.piezas,n,cuenta,(...sitio)=>{
+     const malla=new MallaViva(...sitio,mat.lote[nombre])
+     malla.name='Fachadas · '+nombre;malla.sortObjects=false;malla.perObjectFrustumCulled=false;malla.frustumCulled=false
+     malla.castShadow=!['vidrio','mate'].includes(nombre);malla.receiveShadow=true;malla.visible=false
+     // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
+     malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
+     if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
+     raiz.add(malla);return malla
+   })
  }
  // Casillas de 6 m para encontrar deprisa de quién es cada triángulo antiguo.
  const rejilla=new Map(),puestas=new Set(),casilla=(x,z)=>Math.floor(x/6)*4096+Math.floor(z/6)
@@ -190,9 +200,9 @@ export function tramo({scene,renderer,world},maps,small){
  const espere=(c,n,cuadros)=>{c.falla[n]=cuadro+cuadros;c.donde[n]=[ojo.x,ojo.z]}
  const vetada=(c,n)=>c.falla[n]>cuadro||!!c.donde[n]&&Math.hypot(ojo.x-c.donde[n][0],ojo.z-c.donde[n][1])<ANDADO
  const turno=(c,n)=>c.q+(n===2?28:0)
- function echar(malla,c,n){
+ function echar(lote,c,n){
    let mejor=null,nota=turno(c,n)+12
-   for(const x of proximas)for(const k of niveles)if(x!==c&&turno(x,k)>nota&&x.ids[k].some(([m])=>m===malla)&&!(k===1&&(x.hecho[2]||x.lista[2]))){nota=turno(x,k);mejor=[x,k]}
+   for(const x of proximas)for(const k of niveles)if(x!==c&&turno(x,k)>nota&&x.ids[k].some(([m])=>m.lote===lote)&&!(k===1&&(x.hecho[2]||x.lista[2]))){nota=turno(x,k);mejor=[x,k]}
    if(!mejor)return false
    const [x,k]=mejor
    if(x.nivel===k)mostrar(x,-1)
@@ -221,6 +231,7 @@ export function tramo({scene,renderer,world},maps,small){
    if(small||nivel===2)c.m=undefined
    c.lista[nivel]=1;listas.push({c,n:nivel,piezas,hoja,huella})
  }
+ function limpiar(ya){let algo=false;for(const n in lotes)if(lotes[n].repasar(cuadro,ya))algo=true;return algo}
  // Las casas hechas entran juntas unas pocas veces por segundo: tocar un búfer
  // que se está dibujando obliga a la tarjeta a copiarlo entero, sea una casa o diez.
  function meter(){
@@ -228,11 +239,13 @@ export function tramo({scene,renderer,world},maps,small){
    for(const {c,n,piezas,hoja,huella} of van){
      c.lista[n]=0
      let cabe=true
-     for(const [malla,g] of piezas){
-       let id=malla?malla.poner(g.geometria,g.matriz):-1
-       for(let i=0;id<0&&malla&&i<16&&echar(malla,c,n);i++)id=malla.poner(g.geometria,g.matriz)
-       if(id<0){cabe=false;break}
-       malla.visible=true;c.ids[n].push([malla,id])
+     for(const [lote,g] of piezas){
+       let en=lote?.poner(g.geometria,g.matriz)
+       // Antes de quitar casas, se cierran las hojas vacías de otros materiales.
+       if(!en&&lote&&!lote.cabe()&&limpiar(true))en=lote.poner(g.geometria,g.matriz)
+       for(let i=0;!en&&lote&&i<16&&echar(lote,c,n);i++)en=lote.poner(g.geometria,g.matriz)
+       if(!en){cabe=false;break}
+       en[0].visible=true;c.ids[n].push(en)
      }
      // Sin sitio, mejor la versión que ya haya que una casa a medias.
      if(!cabe){
@@ -355,6 +368,12 @@ export function tramo({scene,renderer,world},maps,small){
    }
    if(espera++<40||Math.abs(dia-luzEntorno)<.2)return
    if(scene.children.some(l=>l.isDirectionalLight&&l.castShadow&&!l.shadow.map))return
+   // Sin esto, el juego se paraba al poco de empezar, preparando sombreadores.
+   raiz.visible=false
+   previo??=preparar(renderer,scene,camera,previoEn??=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}))
+   raiz.visible=true
+   if(!previo())return
+   previo=null
    pmrem??=new T.PMREMGenerator(renderer)
    const {autoUpdate,needsUpdate}=renderer.shadowMap,antes=entorno
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false
@@ -403,7 +422,7 @@ export function tramo({scene,renderer,world},maps,small){
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
    get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length},
-   get bytes(){return Object.values(lotes).reduce((t,l)=>t+l.bytes,lamina.bytes)},
+   get bytes(){return cuenta.usado},
    actualizar(camera,activa,rhythm){
      if(!casas.length)return
      activa=activa&&!this.apagada
@@ -429,7 +448,7 @@ export function tramo({scene,renderer,world},maps,small){
          if(c.oculta){c.oculta=false;for(const [malla,id] of c.ids[c.nivel]??[])malla.setVisibleAt(id,true)}
          if(n!==c.nivel)mostrar(c,n)
        }
-       aligerar()
+       aligerar();limpiar(false)
        this.faltan=faltan
      }
      if(activa){

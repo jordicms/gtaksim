@@ -149,7 +149,13 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  plan.inside=lote.inside
  plan.draw=lote.draw
  lote.configure?.(plan,map)
- const reserved=reservations(map,obstacles,plan,lote.fronts??[],lote.inside)
+ // Mirar si cada volumen de la ciudad toca el lote es caro: se apunta.
+ const toca=new Map(),cerca=o=>{
+   let v=toca.get(o)
+   if(v===undefined)toca.set(o,v=o.p.some(q=>plan.inside(...q)))
+   return v
+ }
+ const reserved=reservations(map,obstacles,plan,lote.fronts??[],lote.inside,lote.inside&&cerca)
  const coches=parked.length,solidos=obstacles.length
  park(plan,map,parked,obstacles,reserved)
  // Las pruebas de A cuentan sus propios coches por la marca `viario`.
@@ -168,10 +174,11 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
  for(const p of islas)obstacles.push({p,lote:nombre})
  if(lote.pedestrians){
    // La fila de aparcamiento y los alcorques se conocen tras park().
-   const cerca=o=>o.p.some(q=>plan.inside(...q))
    const fincas=plan.volumes?.(map.buildings)??map.buildings
    const solid=buildingIndex([...fincas.filter(cerca),...obstacles.filter(cerca)])
    plan.walks=pedestrianLines(plan.runs,null,solid)
  }
+ // Las funciones del plan siguen vivas, y con ellas lo apuntado.
+ toca.clear()
  return plan
 }

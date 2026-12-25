@@ -10,7 +10,10 @@ async function traer(nombre){
  const hash=globalThis.zones?.[nombre]
  if(!hash)throw Error('Falta '+nombre)
  for(let n=0;;n++)try{
-   const r=await fetch(new URL('zones/'+hash+'.gz',document.baseURI))
+   // Lo que la cabecera de la página ya había pedido, una sola vez.
+   const ya=globalThis.adelanto?.[nombre]
+   if(ya)delete globalThis.adelanto[nombre]
+   const r=await(ya??fetch(new URL('zones/'+hash+'.gz',document.baseURI)))
    if(!r.ok)throw Error(nombre+' '+r.status)
    return await r.arrayBuffer()
  }catch(e){

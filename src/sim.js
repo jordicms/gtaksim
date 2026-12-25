@@ -741,6 +741,8 @@ export function simulation(map,notify=()=>{},records={},garage={}){
     return
   }
   const e=near[Math.floor(rng()*near.length)]
+  // Por la autopista no anda nadie.
+  if(foot&&e?.r.kind.startsWith('motorway'))return
   if(!e||!foot&&e.r.coastal&&dist(e.to.p,gate)<68||!foot&&(e.turnout||e.r.local||onCircle(e.r.id)))return
   // A single public turning head serves the entire new road. When a GPS
   // route is active, populate its returning lane and keep the last spaces

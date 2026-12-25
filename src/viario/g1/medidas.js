@@ -80,13 +80,16 @@ export function abreOblicuas(runs,perfiles,borde,trasdos){
  const vias=[...runs.values()].filter(r=>perfiles.has(r.id)),nuevas=[]
  const caja=r=>[0,1].flatMap(j=>[Math.min(...r.p.map(q=>q[j]))-12,Math.max(...r.p.map(q=>q[j]))+12])
  const cajas=new Map(vias.map(r=>[r,caja(r)]))
- for(const r of vias)for(const q of vias){
+ for(const r of vias){
+  // Los puntos del eje, una vez para todas las vías con las que se compara.
+  const eje=[];for(let s=.25;s<r.length;s+=.5)eje.push([s,...r.at(s)])
+  for(const q of vias){
    if(q===r)continue
    const [a,b,c,d]=cajas.get(q)
+   if(!eje.some(([,x,z])=>x>=a&&x<=b&&z>=c&&z<=d))continue
    for(const k of [-1,1]){
      let tramo
-     for(let s=.25;s<r.length;s+=.5){
-       const [x,z]=r.at(s)
+     for(const [s,x,z] of eje){
        if(x<a||x>b||z<c||z>d)continue
        const lo=borde(r,s,k),hi=trasdos(r,s,k)
        const pisa=hi>lo&&[0,.25,.5,.75,1].map(t=>lo+(hi-lo)*t).some(e=>{
@@ -98,6 +101,7 @@ export function abreOblicuas(runs,perfiles,borde,trasdos){
        else nuevas.push([r,tramo={k,lo:s-.5,hi:s+.5}])
      }
    }
+  }
  }
  for(const [r,o]of nuevas)r.openings.push(o)
 }

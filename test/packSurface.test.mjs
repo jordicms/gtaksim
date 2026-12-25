@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,Float32BufferAttribute} from 'three'
 import {Surface} from '../src/art.js'
-import {packSurface} from '../src/packSurface.js'
+import {compacta,descompacta,packSurface} from '../src/packSurface.js'
 
 function sample(n=1){
  const s=new Surface()
@@ -78,4 +78,11 @@ test('Se conservan los colores fuera del intervalo y los atributos ya normalizad
  assert.ok(g.attributes.color.array instanceof Float32Array)
  assert.equal(g.attributes.flags.normalized,true)
  check(original,g)
+})
+
+test('Lo que empaqueta el trabajador llega igual que empaquetado aquí',()=>{
+ const g=sample(30),suelta=Object.fromEntries(Object.entries(g.attributes).map(([k,a])=>[k,a.array.slice()])),otra=descompacta(structuredClone(compacta(suelta)))
+ packSurface(g);g.computeBoundingSphere()
+ assert.deepEqual([...otra.index.array],[...g.index.array]);assert.deepEqual(otra.boundingSphere,g.boundingSphere)
+ for(const [k,a] of Object.entries(g.attributes)){assert.deepEqual(otra.attributes[k].array,a.array);assert.equal(otra.attributes[k].normalized,a.normalized)}
 })

@@ -6,7 +6,7 @@ import {Ventana} from '../src/acabado/piloto/ventana.js'
 import {obras} from '../src/acabado/piloto/obra.js'
 import {peso} from '../src/acabado/piloto/zona.js'
 import {terreno,prepararTerreno} from '../src/acabado/piloto/terreno.js'
-import {Tramos,MallaViva,Lamina,compactar} from '../src/acabado/fachada/malla.js'
+import {Tramos,MallaViva,Hojas,Lamina,compactar} from '../src/acabado/fachada/malla.js'
 
 test('cada calle registrada tiene su ficha completa y manda en su marco',()=>{
  assert.equal(new Set(calles.map(c=>c.id)).size,calles.length)
@@ -41,6 +41,19 @@ test('lo que se suelta deja sitio y no mueve a lo que se queda',()=>{
  m.quitar(p);const s=m.poner(caja(1),I);assert.ok(s>=0)
  assert.deepEqual([...m.geometry.attributes.position.array.slice(v*3,(v+nv)*3)],antes)
  for(let i=0;i<200;i++){m.quitar(m.fichas.keys().next().value);assert.ok(m.poner(caja(1+i%2),I)>=0,'vuelta '+i)}
+})
+test('las hojas de un material se abren al llenarse y se cierran al vaciarse',()=>{
+ const cuenta={tope:3*130*20+3*260*2+10,usado:0},mat=new T.MeshBasicMaterial(),raiz=new T.Group(),I=new T.Matrix4(),caja=n=>new T.BoxGeometry(1,1,1,n)
+ const h=new Hojas(4,[130,260],cuenta,(...a)=>{const m=new MallaViva(...a,mat);raiz.add(m);return m}),ids=[]
+ let en;while(en=h.poner(caja(1),I))ids.push(en)
+ // Cuatro piezas por hoja, y tres hojas en el tope.
+ assert.equal(ids.length,12);assert.equal(h.hojas.length,3);assert.equal(cuenta.usado,3*h.peso)
+ assert.ok(ids[0][0].geometry.index.array instanceof Uint16Array&&ids.every(([m])=>m.lote===h))
+ for(const [m,id] of ids.slice(4))m.quitar(id)
+ assert.equal(h.repasar(10),false);assert.equal(h.repasar(300),false);assert.equal(h.repasar(700),true)
+ assert.equal(h.hojas.length,1);assert.equal(raiz.children.length,1);assert.equal(cuenta.usado,h.peso)
+ assert.equal(h.poner(caja(60),I),null,'lo que no cabe en una hoja no abre otra')
+ assert.equal(h.hojas.length,1);assert.equal(h.hojas[0].fichas.size,4)
 })
 test('una pieza guardada en 20 bytes vuelve a su sitio con menos de un milímetro de error',()=>{
  const g=new T.BufferGeometry(),n=8,p=[-977.31,22.4,-200.2,-965.2,22.4,-199.1,-965.2,31.7,-199.1,-977.31,31.7,-200.2,-970,24,-200,-969.95,24,-200,-969.95,24.05,-200,-970,24.05,-200]

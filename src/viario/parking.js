@@ -8,9 +8,9 @@ import {inA,lotPoint,lotAngle} from './sections.js'
 
 // Protect the prescribed arrivals, entrances and the full pedestrian sweep,
 // including the long crossing across the two carriageways of Peris.
-export function reservations(map,obstacles,plan,fronts,inside=inA){
+// `local`: si un volumen toca el lote, cuando quien llama ya lo tiene apuntado.
+export function reservations(map,obstacles,plan,fronts,inside=inA,local=o=>o.p.some(q=>inside(...q))){
  const inA=inside
- const local=o=>o.p.some(q=>inA(...q))
  // Street and shop arrival pins are *derived* from the obstacle index.
  // Feeding those pins back into the index changes the next bake.
  const arrivals=trips.filter(t=>!t.street&&!t.shop&&t.walk&&inA(...t.walk)).map(t=>({p:rect(...t.walk,1.02,1.02)}))
@@ -25,10 +25,12 @@ export function reservations(map,obstacles,plan,fronts,inside=inA){
  const solid=buildingIndex([...map.buildings.filter(local),...obstacles.filter(local),...fronts,...arrivals])
  const walks=plan.marks.map(m=>[move(m.p,m.a,0,-m.from),move(m.p,m.a,0,m.far)])
  const driveways=plan.gates.map(g=>[g.door,plan.runs.get(g.id).at(g.s),g.width/2])
+ const pasos=[...walks.map(([a,b])=>({a,b,w:1.66,extra:0})),...driveways.map(([a,b,w])=>({a,b,w,extra:.16}))]
  return (p,r)=>{
    if(!inA(...p)||solid(...p,r))return true
-   if(walks.some(([a,b])=>roza(...p,a,b,r+1.66)))return true
-   return driveways.some(([a,b,w])=>roza(...p,a,b,r+w+.16))
+   const x=p[0],z=p[1]
+   for(let i=0;i<pasos.length;i++){const o=pasos[i];if(roza(x,z,o.a,o.b,r+o.w+o.extra))return true}
+   return false
  }
 }
 

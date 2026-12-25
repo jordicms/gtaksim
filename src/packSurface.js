@@ -1,4 +1,4 @@
-import {BufferAttribute} from 'three'
+import {BufferAttribute,BufferGeometry,Sphere,Vector3} from 'three'
 
 // Static terrain only. Leave metre coordinates, texture coordinates,
 // and road data at full precision. WebGL expands the normalised short
@@ -53,4 +53,21 @@ export function packSurface(geometry){
    geometry.setAttribute(name,new BufferAttribute(next,w,normalized))
  }
  geometry.setIndex(new BufferAttribute(index,1))
+}
+
+// Lo mismo para el trabajador: entran los números sueltos de una malla y salen
+// ya juntos, con su índice y su esfera, listos para pasarlos sin copiarlos.
+export function compacta(data){
+ const g=new BufferGeometry()
+ for(const [name,array] of Object.entries(data))g.setAttribute(name,new BufferAttribute(array,name==='uv'?2:3))
+ packSurface(g);g.computeBoundingSphere()
+ const {center:c,radius}=g.boundingSphere
+ return {piezas:Object.entries(g.attributes).map(([name,a])=>[name,a.array,a.itemSize,a.normalized]),indice:g.index?.array,esfera:[c.x,c.y,c.z,radius]}
+}
+export function descompacta({piezas,indice,esfera}){
+ const g=new BufferGeometry()
+ for(const [name,array,n,normalized] of piezas)g.setAttribute(name,new BufferAttribute(array,n,normalized))
+ if(indice)g.setIndex(new BufferAttribute(indice,1))
+ g.boundingSphere=new Sphere(new Vector3(...esfera),esfera[3])
+ return g
 }

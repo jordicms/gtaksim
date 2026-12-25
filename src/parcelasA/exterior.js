@@ -65,13 +65,16 @@ function screen(row,b,trim,height){
  panel(white,0,w,5.75,6.51)
  panel('#dedbd0',0,w,6.51,6.586,0,.224)
 }
-export function exteriors(rows,b,trim,height,root,forest,foliage,props){
+export function exteriors(...a){for(const _ of cierres(...a));}
+// Lo mismo, fila a fila, para repartirlo en varios cuadros.
+export function* cierres(rows,b,trim,height,root,forest,foliage,props){
  const tiles=new Surface(),stone=new Surface(),garden=new Surface()
  const palms=rows.some(t=>t.palms)?avenue(null,height,props,null,b):null
  for(const row of rows){
    for(const [u,d,h,size] of row.palms||[])palms.palm(...row.point(u,d),h,size)
    if(row.screen)screen(row,b,trim,height)
    else boundary(row,{b,trim,height,forest,foliage,props,tiles,stone,garden})
+   yield
  }
  if(stone.p.length)finish(stone,root).name='Fincas · fábrica'
  if(garden.p.length)finish(garden,root,gardenSheet(),.321).name='Fincas · jardín'

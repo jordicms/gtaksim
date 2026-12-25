@@ -80,7 +80,11 @@ export const tiled=r=>r.kind==='shared'||r.kind==='dolors'||r.kind==='b1-adoquin
 // La Corte al norte de la boca de Torre: bordillo oeste a unos 3,1 m del
 // eje y tapias a 4,5 m (PNOA 2024-07, ±0,5 m). Ver docs/fidelidad/cierre-b.
 const widesA=[[169409381,-1,-180,-61,1.5,4.5]]
-const wide=(r,s,k)=>r.wides?.find(w=>w.k===k&&s>=w.lo&&s<=w.hi)
+// Se pregunta cientos de miles de veces al arrancar: sin función por medio.
+function wide(r,s,k){
+ const l=r.wides
+ if(l)for(let i=0;i<l.length;i++){const w=l[i];if(w.k===k&&s>=w.lo&&s<=w.hi)return w}
+}
 export const extra=(r,s,k)=>wide(r,s,k)?.extra??0
 
 // Distance to the back of the footway. In Joaquín Ibáñez the parcel

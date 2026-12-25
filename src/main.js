@@ -86,6 +86,7 @@ document.addEventListener('dblclick',e=>e.preventDefault())
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})
 document.addEventListener('contextmenu',e=>{if(coarse&&!e.target.closest?.('input,a'))e.preventDefault()})
 import {visits} from './visits.js'
+import {pieza} from './acabado/pieza.js'
 let s,view,map,atlas,records={},keys={},paused=false,high=!coarse,flat=false,cam=0,orbit=0,lift=0,touch,selected=0,timeout,sound,frameTime,previous=0
 try{
  const saved=JSON.parse(localStorage.getItem(recordsKey))
@@ -864,7 +865,9 @@ function lifecycle(canvas){
    queueMicrotask(wakeGame)
  })
 }
-function unpack(key){
+// En la web cada paquete viene aparte, y en el archivo suelto va dentro.
+async function unpack(key){
+ if(!window[key]&&window.zones?.[key])return new Response(await pieza(key))
  // Uint8Array.from(string, fn) can materialise millions of JS elements.
  const bytes=decodeBase64(window[key])
  window[key]=null
@@ -872,7 +875,10 @@ function unpack(key){
 }
 async function boot(){
  await brisaLoading.begun()
- map=await unpack('pack').json()
+ // Se pide ya, mientras se traza la ciudad.
+ const detalle=window.zones&&fetch('./detalle.ktx2')
+ detalle?.catch(()=>{})
+ map=await (await unpack('pack')).json()
  linkAirport(map)
  const classic=location.hash==='#terrazas'
  if(classic)map.inland=inlandPlan(map)
@@ -918,16 +924,16 @@ async function boot(){
    const surfaces=prepareSurfaces($('view'),coarse,window.reliefPack||'./relieve.webp')
    window.reliefPack=null
    const [car,models,source,grain]=await Promise.all([
-     unpack('levante').arrayBuffer().then(levante),
-     Promise.all(['litoral','paseo'].map(k=>unpack(k).arrayBuffer())).then(args=>litoral(...args)),
-     unpack('workerCode').text(),
+     unpack('levante').then(r=>r.arrayBuffer()).then(levante),
+     Promise.all(['litoral','paseo'].map(k=>unpack(k).then(r=>r.arrayBuffer()))).then(args=>litoral(...args)),
+     unpack('workerCode').then(r=>r.text()),
      surfaceMap(gl,async()=>{
        if(window.zones){
-         const data=await fetch('./detalle.ktx2')
+         const data=await detalle
          if(!data.ok)throw Error('KTX2')
          return new Uint8Array(await data.arrayBuffer())
        }
-       return new Uint8Array(await unpack('ktx').arrayBuffer())
+       return new Uint8Array(await (await unpack('ktx')).arrayBuffer())
      })
    ])
    window.ktx=null
@@ -1026,7 +1032,7 @@ function keepOnDevice(){
    const registration=await sw.ready
    if(registration.scope!==registered.scope)return
    button.hidden=false
-   registration.active?.postMessage({prune:sectors})
+   registration.active?.postMessage({prune:sectors,keep:['pack','levante','paseo','litoral','workerCode'].map(k=>window.zones[k]).filter(Boolean)})
    button.onclick=()=>{
      button.disabled=true;button.textContent='Preparando sectores…'
      registration.active?.postMessage({sectors})

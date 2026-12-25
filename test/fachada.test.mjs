@@ -30,10 +30,14 @@ test('La lista de caras está al día y cubre toda la calle, en las dos aceras',
    for(const lado of [-1,1])assert.ok(trozo.some(f=>{const [x,q]=f.block.p[f.i];return (x+991+q*.08)*lado>0}),'Z '+z)
  }
  assert.ok(todas.filter(f=>f.block.p[f.i][1]<-390&&!f.spec.estimado).length>60)
- assert.ok(RESERVA.ordenador.revoco[0]>50000&&RESERVA.movil.vario[0]>50000)
  // Lo que se tiene a la vez cabe en unos 15 MB, haya las calles que haya.
- const mb=r=>Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?4096*(v[0]*72+v[1]*36):Array.isArray(v)?v[0]*20+v[1]*4:0),0)/1e6
- assert.ok(mb(RESERVA.ordenador)<15&&mb(RESERVA.movil)<6)
+ assert.ok(RESERVA.ordenador.tope<=15e6&&RESERVA.movil.tope<6e6)
+ // Con una hoja por material ya cabe la casa más cargada, y queda para abrir más.
+ for(const r of Object.values(RESERVA)){
+   const una=Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?4096*(v[0]*72+v[1]*36):Array.isArray(v)?v[0]*20+v[1]*2:0),0)
+   assert.ok(una<r.tope*.65,una+' de '+r.tope)
+   for(const v of Object.values(r))if(Array.isArray(v))assert.ok(v[0]<65536)
+ }
 })
 test('Cada casa conserva lo medido y lo que no lo está se marca como estimado',()=>{
  assert.ok(casas.length>60,'casas: '+casas.length)

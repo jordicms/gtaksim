@@ -264,6 +264,20 @@ test('SW entrega el HTML antes de terminar de guardarlo y soporta una cuota agot
  assert.equal(finished,true)
 })
 
+test('SW aprovecha lo que la página ya se ha bajado, sin otra descarga',async()=>{
+ const handlers={},scope='https://example.test/brisa/',pedidos=[],guardado=new Map(),bytes=new TextEncoder().encode('mapa')
+ const hash=createHash('sha256').update(bytes).digest('hex'),pieza=scope+'zones/'+hash+'.gz'
+ const self={registration:{scope},skipWaiting(){},addEventListener:(k,fn)=>handlers[k]=fn,clients:{matchAll:async()=>[{url:scope+'?coche=gt#x'}]}}
+ const cache={match:async k=>guardado.get(k),put:async(k,v)=>guardado.set(k,v),add:async()=>{},keys:async()=>[],delete:async()=>{}}
+ runInNewContext(read('src/sw.js','utf8'),{self,crypto,caches:{open:async()=>cache},URL,Response,setTimeout,clearTimeout,
+   fetch:async(url,{cache}={})=>{pedidos.push([url,cache]);return new Response(url===pieza?bytes:'juego')}})
+ let pasa;const waitUntil=p=>pasa=p
+ handlers.install({waitUntil});await pasa
+ assert.deepEqual(pedidos,[[scope+'?coche=gt','force-cache']]);assert.equal(await guardado.get(scope+'index.html').text(),'juego')
+ handlers.message({data:{prune:[hash],keep:[hash]},waitUntil});await pasa
+ assert.deepEqual(pedidos[1],[pieza,'force-cache']);assert.ok(guardado.has(pieza))
+})
+
 test('Un reinicio que no sale del punto inicial conserva el último paseo útil',()=>{
  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
  const saved={at:Date.now(),cam:0,car:[123,4],angle:0,parkAngle:0,time:340}

@@ -1,5 +1,6 @@
 import {desalojo} from './desalojo.js'
-import {BufferGeometry,ShaderChunk,Vector3} from 'three'
+import {losas} from './losas.js'
+import {BatchedMesh,BufferGeometry,ShaderChunk,Vector3} from 'three'
 
 // Three manda en cada cuadro mucho que no cambia nada en pantalla, y en un
 // teléfono eso pesa más que dibujar. Aquí se quita, sin que cambie un punto:
@@ -8,6 +9,8 @@ import {BufferGeometry,ShaderChunk,Vector3} from 'three'
 //  · Lotes que comparten la misma forma: en cada uno había que volver a enlazar
 //    todos sus datos. Cada lote lleva su ficha, con los datos de siempre.
 //  · Lo escondido no entra en el recorrido de la escena.
+//  · Un lote de piezas mandaba en cada cuadro la lista de las que se ven. Ahora,
+//    solo si es otra.
 //  · Con el mismo orden de capas, lo que usa el mismo sombreador va seguido.
 // `llamadas=no` en la dirección lo quita, para comparar.
 let activo=true
@@ -71,22 +74,47 @@ export function fichas(){
  }
 }
 
+// La lista de lo que se ve en un lote viaja en una textura. Si es la misma que la
+// última vez, se deja como estaba y Three no la vuelve a mandar.
+export function listasQuietas(){
+ const prepara=BatchedMesh.prototype.onBeforeRender,ultima=new WeakMap()
+ BatchedMesh.prototype.onBeforeRender=function(...a){
+   const t=this._indirectTexture,v=t.version,f=t.source.version
+   prepara.apply(this,a)
+   if(t.version===v)return
+   const l=t.image.data,n=this._multiDrawCount;let u=ultima.get(t)
+   if(!u)ultima.set(t,u={n:-1,l:new l.constructor(l.length)})
+   let i=0
+   // Lo que sobra de una lista más larga no se dibuja.
+   if(activo&&n<=u.n)while(i<n&&l[i]===u.l[i])i++
+   if(i===n&&n<=u.n){t.version=v;t.source.version=f;return}
+   u.n=n;for(i=0;i<n;i++)u.l[i]=l[i]
+ }
+ return ()=>{BatchedMesh.prototype.onBeforeRender=prepara}
+}
+
 export function llamadas(renderer,scene,{movil=false}={}){
  if(quitado())return
- const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo()
+ const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo(),enVista=losas(scene)
  let mirar=true
+ listasQuietas()
  renderer.renderBufferDirect=function(camera,de,g,m,o,grupo){
    // Un lote sin nada a la vista no dibuja, pero se preparaba igual.
    if(activo&&(o.isInstancedMesh?o.count===0:o.isBatchedMesh&&o._multiDrawCount===0))return
    if(o.isInstancedMesh)g=activo?suya(o,g):g.madre??g
    if(sale)sale.visto(o,g)
-   const r=directo.call(renderer,camera,de,g,m,o,grupo),p=renderer.properties.get(m)
+   const trozos=activo&&!grupo?enVista(o,camera):null
+   if(trozos){
+     const r=g.drawRange
+     for(const [desde,n] of trozos){r.start=desde;r.count=n;directo.call(renderer,camera,de,g,m,o,grupo)}
+     r.start=0;r.count=Infinity
+   }else directo.call(renderer,camera,de,g,m,o,grupo)
+   const p=renderer.properties.get(m)
    m.turno=p.currentProgram?.id
    if(mirar&&p.uniforms?.pointLights&&m.lights!==false){
      mirar=false
      for(const n of ['pointLights','spotLights','directionalLights'])p.uniforms[n]?.value.forEach?.(sujeta)
    }
-   return r
  }
  renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||activo&&(a.material.turno??0)-(b.material.turno??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id)
  const vistas=[]
