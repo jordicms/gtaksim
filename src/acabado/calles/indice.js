@@ -56,6 +56,10 @@ import lidl from './lidl/calle.js'
 import argentina from './argentina/calle.js'
 import fabrica from './fabrica/calle.js'
 import cementeri from './cementeri/calle.js'
+import aquarama from './aquarama/calle.js'
+import fraresEdifici from './frares-edifici/calle.js'
+import escolaSud from './escola-sud/calle.js'
+import oasis from './oasis/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -64,4 +68,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  maritimJimena,maritimBaladres,maritim1495,
  ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130,
  // Edificios públicos, ocio y alojamiento.
- escola,poligon,pavello,lidl,argentina,fabrica,cementeri]
+ escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
+ aquarama,fraresEdifici,escolaSud,oasis]
