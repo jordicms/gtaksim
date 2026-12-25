@@ -23,6 +23,7 @@ import {bloques} from './costa/roca.js'
 import {puesto} from './costa/playa.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
+import {anochece} from './calleviva/noche.js'
 import {catalog} from './shops.js'
 import {cityBlocks} from './cityBlocks.js'
 import {solares} from './acabado/solar.js'
@@ -511,7 +512,7 @@ export function buildWorld(scene,map,height,props,options={}){
   flat.flush(scene)
   promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
-  const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
+  const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
   return {palms,updateBulbs,signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }
