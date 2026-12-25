@@ -1,8 +1,9 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import {boca} from '../bocas/boca.js'
 
 // Del Pont de Ferro a Alacant, con la ermita de Santa Rita.
 export default boca({
- id:'clot-nord',nombre:'Carrer del Clot, del Pont de Ferro a Alacant',via:'Clot',caras,
+ id:'clot-nord',nombre:'Carrer del Clot, del Pont de Ferro a Alacant',via:'Clot',caras:{...caras,...torres},
  vias:[71810138,689505088,690922446],zona:[-850,-815,-534,-350],suelo:{soloAceras:true,hondo:3}
 })

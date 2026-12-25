@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import {boca} from '../bocas/boca.js'
 
 // De la rotonda de Albéniz a Carles Salvador.
 export default boca({
- id:'peris-sud',nombre:'Carrer de Miquel Peris i Segarra, de la rotonda a Carles Salvador',via:'Miquel Peris',caras,
+ id:'peris-sud',nombre:'Carrer de Miquel Peris i Segarra, de la rotonda a Carles Salvador',via:'Miquel Peris',caras:{...caras,...torres},
  // El portal va entre cuerpos que avanzan y conservan su perfil medido.
  sin:['-821.4,341.1/-821.0,345.5/4'],
  vias:[23945682,223025592,586081314],zona:[-840,-800,300,358],suelo:{soloAceras:true,hondo:3,ejes:[
