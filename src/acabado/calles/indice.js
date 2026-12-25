@@ -89,6 +89,21 @@ import masSirera from './mas-sirera/calle.js'
 import bauNord from './bau-nord/calle.js'
 import bauSud from './bau-sud/calle.js'
 import valencia from './valencia/calle.js'
+import sanchisGuarner from './sanchis-guarner/calle.js'
+import vilaRoig from './vila-roig/calle.js'
+import estelles from './estelles/calle.js'
+import radioCastello from './radio-castello/calle.js'
+import holanda from './holanda/calle.js'
+import dinamarca from './dinamarca/calle.js'
+import suecia from './suecia/calle.js'
+import alger from './alger/calle.js'
+import vistabella from './vistabella/calle.js'
+import albufera from './albufera/calle.js'
+import pedrera from './pedrera/calle.js'
+import pontazgo from './pontazgo/calle.js'
+import juanCarlosDalt from './juan-carlos-dalt/calle.js'
+import juanCarlosMig from './juan-carlos-mig/calle.js'
+import colombia from './colombia/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -102,4 +117,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  romeretsDalt,romeretsBaix,
  castellMontornes,masVell,oviedo,espadilla,
  barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix,
- cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia]
+ cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia,
+ sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia]
