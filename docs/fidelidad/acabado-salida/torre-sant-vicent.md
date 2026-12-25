@@ -25,7 +25,7 @@ Las vistas están en `scripts/acabado/vistas-torre.mjs`.
 
 ## Estimado
 
-- Las caras sin registro: laterales, traseras y medianeras, 63 en total.
+- Las caras sin registro: laterales, traseras y medianeras, 64 en total.
 
 ## Se queda con el dibujo del juego
 

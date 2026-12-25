@@ -25,14 +25,14 @@ Las vistas están en `scripts/acabado/vistas-peris.mjs`.
 
 ## Estimado
 
-- Las caras sin registro de Miquel Peris: 65 (17 hasta Sequiota y 48 hasta Albéniz), casi todas laterales y traseras de los bloques altos. En Ferrandis no hay ninguna.
+- Las caras sin registro de Miquel Peris: 81 (17 hasta Sequiota, 50 hasta Albéniz y 14 hasta Carles Salvador), casi todas laterales y traseras de los bloques altos. En Ferrandis no hay ninguna.
 - El color de la pizarra: se oscurece el que estaba apuntado para que coincida con la lámina antigua.
 
 ## Se queda con el dibujo del juego
 
 - Las fachadas con cuerpos que avanzan (Miquel Peris 60, el bloque de Evian y Mesón el Raconet, entre otras): su perfil medido no lo sabe hacer el acabado y ponerles un muro liso borraba los balcones.
 - La persiana de garaje junto al portal del 60.
-- La torre de la plaza con las terrazas de colores.
+- Las torres de la plaza modeladas aparte: la de las terrazas de colores y la trasera de la de al lado.
 
 ## Pendiente
 

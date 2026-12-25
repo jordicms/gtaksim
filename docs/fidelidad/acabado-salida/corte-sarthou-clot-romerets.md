@@ -23,7 +23,7 @@ Las vistas están en `scripts/acabado/vistas-corte.mjs`.
 
 ## Estimado
 
-- Las caras sin registro: laterales, traseras y medianeras, 50 en total, casi todas en Sarthou (39).
+- Las caras sin registro: laterales, traseras y medianeras, 48 en total: 39 en Sarthou y 9 en la Corte.
 - El tono del carril rojo.
 
 ## Se queda con el dibujo del juego
