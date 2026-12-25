@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync as read} from 'node:fs'
+import {readFileSync as read,readdirSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
 import {welcome,overture} from '../src/llegada/portada.js'
 import {flight,advance,arrived,hover,descend,spot,stages} from '../src/llegada/ruta.js'
@@ -143,4 +143,10 @@ test('La ciudad ligera viaja aparte en la web y dentro en la copia autónoma',()
  assert.ok(local.indexOf('window.arrivalPack="')<local.indexOf('window.pack='))
  for(const name of ['Litoral.html','Paseo.html'])assert.ok(!file(name).includes('arrivalPack="'),name)
  for(const name of ['src/sw.js','scripts/serve.mjs','scripts/pages.mjs'])assert.ok(file(name).includes('llegada.gz'),name)
+})
+test('El mapa viaja comprimido aparte y no dentro del programa',()=>{
+ // Importarlo entero desde src son 6,6 MB más que bajar, leer y guardar en memoria.
+ const pesados=/from\s*['"][^'"]*data\/(benicassim|atlas|volumes|plots|relieve|region)\.json['"]/
+ const malos=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.js')&&pesados.test(read('src/'+f,'utf8')))
+ assert.deepEqual(malos,[],'Copia solo lo que haga falta, como src/singulares/naves.js')
 })

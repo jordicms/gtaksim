@@ -12,6 +12,7 @@ import {casasCampo} from '../src/singulares/campo/vistas.js'
 import {abiertos} from '../src/singulares/suelos.js'
 import {sierra} from '../src/singulares/sierra.js'
 import {openCourt} from '../src/civic.js'
+import {naves} from '../src/singulares/naves.js'
 import {segment} from '../src/geo.js'
 import {dosCaras} from '../src/art.js'
 import {celdas as grandes} from '../scripts/singulares/grandes.mjs'
@@ -25,6 +26,9 @@ const suelo=data.buildings.flatMap((b,i)=>openCourt(b)?[i]:[]),alzados=[...alzad
 const dentro=(x,z)=>fincas.some((p,i)=>x>caja[i][0][0]&&x<caja[i][0][1]&&z>caja[i][1][0]&&z<caja[i][1][1]&&dentroDe(p,x,z))
 const {s,buildings}=zona('Singulares',{alzados,limites:[...limitesGrandes,...limitesCampo],cortes:[...cortesGrandes,...cortesCampo],dentro,celdas,abiertos:suelo,
  ajenos:[...suelo,3720,3721,3722,3723]})
+test('Singulares · los contornos copiados de la fábrica son los del mapa',()=>{
+ for(const [i,{p,levels}] of Object.entries(naves))assert.deepEqual([p,levels],[data.buildings[i].p,data.buildings[i].levels],i)
+})
 test('Singulares · cada contorno que pasa a ser suelo existe y no se levanta',()=>{
  for(const k of abiertos){
    const l=data.buildings.filter(b=>b.p[0]+'/'+b.p.length===k)
