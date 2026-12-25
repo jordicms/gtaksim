@@ -73,6 +73,15 @@ import castellMontornes from './castell-montornes/calle.js'
 import masVell from './mas-vell/calle.js'
 import oviedo from './oviedo/calle.js'
 import espadilla from './espadilla/calle.js'
+import barcelonaDalt from './barcelona-dalt/calle.js'
+import barcelonaBonterra from './barcelona-bonterra/calle.js'
+import barcelonaJaume from './barcelona-jaume/calle.js'
+import barcelonaMig from './barcelona-mig/calle.js'
+import barcelonaBaix from './barcelona-baix/calle.js'
+import barcelonaPedrera from './barcelona-pedrera/calle.js'
+import barcelonaEst from './barcelona-est/calle.js'
+import bisbeSerraDalt from './bisbe-serra-dalt/calle.js'
+import bisbeSerraBaix from './bisbe-serra-baix/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -84,4 +93,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  ferrandisCorte,perisBaix,perisDalt,perisSud,
  corteNord,corteMig,corteBaix,corteSud,sarthouDalt,sarthouMig,sarthouBaix,clotNord,clotSud,
  romeretsDalt,romeretsBaix,
- castellMontornes,masVell,oviedo,espadilla]
+ castellMontornes,masVell,oviedo,espadilla,
+ barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix]
