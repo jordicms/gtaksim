@@ -64,7 +64,7 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      }
    }
    for(const b of r.bays){
-     if(b.type==='unpainted'||b.type==='angle'||b.type==='existing')continue
+     if(b.type==='unpainted'||b.type==='visto'||b.type==='angle'||b.type==='existing')continue
      const {k,lo,hi}=b,d=k*(w/2+.033),bus=b.type==='bus'
      if(bus){
        for(let s=lo;s<hi-1.55;s+=2.74){
