@@ -1,0 +1,13 @@
+[
+{"id":"alquerias","camara":[-150,6,-1978],"mira":[-140,2,-2010],"campo":60},
+{"id":"villas-alegria","camara":[318,9,-1868],"mira":[318,3,-1906],"campo":62},
+{"id":"apartamentos-1723","camara":[322,8,-2008],"mira":[298,4,-2000],"campo":64},
+{"id":"vila-roig-1456","camara":[-752,4,-1306],"mira":[-782,1.8,-1330],"campo":58},
+{"id":"orange-1460","camara":[-1004,8,-1166],"mira":[-1024,2,-1187],"campo":62},
+{"id":"caseta-roja-725","camara":[-1690,4,2010],"mira":[-1676,1.4,1996],"campo":58},
+{"id":"ecoparc-415","camara":[-1600,8,-2262],"mira":[-1630,1,-2245],"campo":62},
+{"id":"bomba-634","camara":[-690,4,-2104],"mira":[-703,3,-2114],"campo":56},
+{"id":"villa-1930","camara":[-3262,22,3128],"mira":[-3254,2,3084],"campo":62},
+{"id":"nave-19","camara":[-1535,8,-1920],"mira":[-1556,2,-1938],"campo":62},
+{"id":"masia-305","camara":[-2388,11,-2212],"mira":[-2412,2,-2242],"campo":62}
+]

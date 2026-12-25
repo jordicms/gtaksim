@@ -24,6 +24,7 @@ import {limitesHCentro} from '../parcelasH/centro/cierres.js'
 import {limitesHEste} from '../parcelasH/este/cierres.js'
 import {limitesHSueltas} from '../parcelasH/sueltas/cierres.js'
 import {limitesGrandes} from '../singulares/cierres.js'
+import {limitesCampo} from '../singulares/campo/cierres.js'
 import {limitesCosturas} from '../costuras/cierres.js'
 import {limitesB3} from '../parcelasB3/cierres.js'
 import {curva} from './curva.js'
@@ -74,6 +75,7 @@ export const frontsA=[
  ...limitesB1,...limitesCCasco,...limitesCVillas,...limitesCVoramar,...limitesDNorte,...limitesDCentro,...limitesDAmetlers,...limitesDSur,...limitesENorte,...limitesECentro,...limitesESur,...limitesFCentro,...limitesFNorte,...limitesFSur,...limitesGMontemolino,...limitesGTermalisme,...limitesHRefugi,...limitesHBartola,...limitesHMontornes,...limitesHEste,
  ...limitesHSueltas,...limitesCosturas,
  ...limitesGrandes,
+ ...limitesCampo,
  ...limitesHCentro,
  ...tapiasDolors,
  ...lindes15,
