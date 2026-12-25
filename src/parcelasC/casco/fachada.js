@@ -230,7 +230,7 @@ function tejado(v,kind,opt={}){
    if(!side)continue
    const {i,w,d,left,right}=side,rise=round(Math.min(2.6,Math.min(w,d)*(opt.caida??.17)*(kind==='ridge'||w>=d?1:.8)))
    taken.add(i)
-   roofs.push([i,kind==='ridge'&&(w>=d*.8||opt.rumbo!==undefined)?{ridge:[round(d),rise,round(d/2),eave,opt.barro??'#d7ad87',undefined,round(left),round(right)]}:
+   roofs.push([i,kind==='ridge'&&(w>=d*.8||opt.rumbo!==undefined)?{ridge:[round(d),rise,round(d/2),eave,opt.barro??'#d7ad87',undefined,round(left),round(right),...(opt.cubre?[opt.cubre]:[])]}:
      {hip:[round(d),rise,eave,round(left),round(right),undefined,round(Math.min(d/2,w/2)),opt.barro??'#d7ad87',...(opt.cubre?[opt.cubre]:[])]}])
  }
  return roofs
