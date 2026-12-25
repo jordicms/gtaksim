@@ -2,12 +2,15 @@
 // línea, la separa de los caminos, abre las puertas donde se pide y quita la valla genérica
 // que haya debajo. Traza también el camino de entrada de cada casa. Escribe lindes.js.
 //   node scripts/parcelas-h-este/sueltas-lindes.mjs
+// Con una carpeta de src/ que tenga vallas.js y entradas.js mide otra zona:
+//   node scripts/parcelas-h-este/sueltas-lindes.mjs singulares
 import {writeFileSync as write} from 'node:fs'
 import data from '../../data/benicassim.json' with {type:'json'}
 import plots from '../../data/plots.json' with {type:'json'}
 import {openCourt} from '../../src/civic.js'
-import {vallas} from '../../src/parcelasH/sueltas/vallas.js'
-import {entradas} from '../../src/parcelasH/sueltas/entradas.js'
+
+const carpeta=process.argv[2]??'parcelasH/sueltas'
+const {vallas}=await import(`../../src/${carpeta}/vallas.js`),{entradas}=await import(`../../src/${carpeta}/entradas.js`)
 
 const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),r2=q=>q.map(v=>+v.toFixed(2)),ANCHO={p:1.113,c:2.613,C:3.413,G:4.413}
 const pie=([x,z],[a,b],[c,d])=>{const l=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l));return [a+(c-a)*t,b+(d-b)*t]}
@@ -80,7 +83,7 @@ for(const [cp,puntos,w=2.6] of entradas){
  // Una casa pegada a la vía no necesita camino.
  if(l.length>1)sendas.push([cp,w,l.map(r2)])
 }
-write(new URL('../../src/parcelasH/sueltas/lindes.js',import.meta.url),`// Generado por scripts/parcelas-h-este/sueltas-lindes.mjs. No editar.
+write(new URL(`../../src/${carpeta}/lindes.js`,import.meta.url),`// Generado por scripts/parcelas-h-este/sueltas-lindes.mjs. No editar.
 // Por finca: tramos de cierre, de izquierda a derecha vistos desde fuera, y
 // puertas [tramo, centro, ancho].
 export const lindes=new Map([

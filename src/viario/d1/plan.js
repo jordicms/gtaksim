@@ -16,7 +16,8 @@ export const loteD1={
  guided:guiadas,mapped:true,pedestrians:true,
  // V40 y V81–84. Calzada asimétrica. La bici va al este en el
  // brazo norte y al oeste en el sur, siempre sobre asfalto.
- wides:[[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49],
+ // El camino mide 6,04 m; su ancho base es el del tramo estrecho de ../puntas y ../g1.
+ wides:[[24277288,-1,360,600,.82],[24277288,1,360,600,.82],[bodolz,-1,360,401.2,2.54],[34379223,1,453.8,432.5,.49],
    // La angosta calzada frente a la bodega abre hasta 4,11 m
    // en la vuelta a Antonio Puerto, sin variar el eje de la cebra.
    [carles,-1,-1167.46,-1171.7,.365],[carles,1,-1167.46,-1171.7,.365],

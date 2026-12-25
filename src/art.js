@@ -150,13 +150,21 @@ export function painting(scene,draw,[x,z,angle],y,w,h,pixels){
   scene.add(mesh)
 }
 export const sceneSigns=new WeakMap()
+// Un rótulo se lee derecho por las dos caras: el reverso repite los cuatro vértices con la
+// imagen girada. Con una sola cara doble, desde detrás se leía al revés.
+export function dosCaras(w,h){
+  const g=new T.PlaneGeometry(w,h),{position,normal,uv}=g.attributes,doble=(a,f)=>new T.Float32BufferAttribute([...a.array,...a.array.map(f)],a.itemSize)
+  g.setAttribute('position',doble(position,v=>v));g.setAttribute('normal',doble(normal,v=>-v));g.setAttribute('uv',doble(uv,(v,i)=>i%2?v:1-v))
+  g.setIndex([0,2,1,2,3,1,4,5,6,6,5,7])
+  return g
+}
 export function label(scene,value,x,y,z,angle,w,h,bg='#15474a',fg='#ffffff'){
   const paint=()=>texture((c,a,b)=>{
     c.fillStyle=bg;c.fillRect(0,0,a,b);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle'
     c.font='bold 78px Arial';c.fillText(value,a/2,b/2+4,a*.89)
   },512,128)
   const signs=sceneSigns.get(scene)
-  const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:signs?null:paint(),side:T.DoubleSide}))
+  const mesh=new T.Mesh(dosCaras(w,h),new T.MeshBasicMaterial({map:signs?null:paint()}))
   if(signs)signs.add(mesh,JSON.stringify([value,bg,fg]),paint)
   mesh.position.set(x,y,z);mesh.rotation.y=angle;scene.add(mesh)
 }

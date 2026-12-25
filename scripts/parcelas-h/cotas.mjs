@@ -2,6 +2,7 @@
 // terreno que tenga la cota de su planta baja: los cuerpos que se tocan comparten suelo
 // y, si la cuesta es mucha, bajan escalonados. Escribe src/parcelasH/<zona>/cotas.js.
 //   node scripts/parcelas-h/cotas.mjs refugi
+// Con ../singulares/campo mide las casas sueltas de src/singulares/campo.
 // En la Parreta (`este`) solo entran las casas del relieve corregido (viario/ap7/relieve.js).
 import {writeFileSync as write} from 'node:fs'
 import data from '../../data/benicassim.json' with {type:'json'}

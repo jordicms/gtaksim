@@ -24,7 +24,8 @@ export const perfiles=new Map([
  // Vila-roig alto. El paso central y los dos accesos laterales
  // convergen al acabar los pretiles. V35–V37.
  [1231576550,[3.02,0,2.64,'b1']],
- [443035435,[5.38,0,0,'b1']],
+ // 5,38 m aquí. El ancho base es el del tramo más estrecho, en ../puntas y ../g2.
+ [443035435,[4,0,0,'b1']],
  [1553629396,[3.15,0,2.71,'b1']],
  // Salidas de la corona de Barcelona (V15, V30).
  [24030500,c5.get(751103985)],
@@ -146,6 +147,7 @@ export const aceras=[
  [222650001,-1,()=>7.74]
 ]
 export const ensanches=[
+ [443035435,-1,-658,-681,.69],[443035435,1,-658,-681,.69],
  [24030582,-1,-1128.35,-1135.72,1.96],
  [24030582,-1,-1139.23,-1146.23,1.96],
  [71810126,-1,-1168,-1210,1.02],

@@ -105,6 +105,7 @@ export const aparcamiento=[
  [24030906,-1,-54.4,-88.32,2.16,'pmr']
 ]
 export const ensanches=[
+ [443035435,-1,-680,-720,.69],[443035435,1,-680,-720,.69],
  // Proyección de los dos rebajes sobre el ensanche de Baladres.
  [498387451,-1,-238.11,-242.23,.6],
  [498387451,1,-236.31,-241.17,2.17],

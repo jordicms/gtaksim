@@ -76,7 +76,8 @@ export function avenida({z0,z1,arena:playa,propio,perfil}){
    yield
    // Cierres de parcela a los dos lados.
    if(!propio?.cierres&&!perfil)for(const f of plan.fences){
-     if(!en(f.z))continue
+     // Las que se ven en foto las dibuja src/singulares/ferrandis.js.
+     if(f.vista||!en(f.z))continue
      const q=plan.at(f.z,f.d),l=Math.hypot(...[0,1].map(i=>plan.at(f.a,f.d)[i]-plan.at(f.b,f.d)[i]))+.02
      quita(q,.62,l+.5,.02,2.35);cierre(o,q,l,f.side,f.type,plantas)
    }
