@@ -1,11 +1,13 @@
 // Estado de cada edificio del mapa, para scripts/fidelidad/ciudad.py.
-// Desde la raíz: node scripts/fidelidad/estado.mjs <salida.json> [carpeta de otra rama ...]
+// Desde la raíz: node scripts/fidelidad/estado.mjs <salida.json> [--publicado=carpeta] [carpeta de otra rama ...]
+//   publicado: lo acabado que ya está en la carpeta con la versión publicada
 //   acabado: alguna cara suya está en las fichas de una calle con acabado
 //   ramas:   lo mismo, o fachada medida, pero solo en las otras ramas
 //   medido:  tiene fachada tomada de fotos
 import {readFileSync,readdirSync,existsSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-const [salida,...otras]=process.argv.slice(2),aqui=process.cwd()
+const [salida,...resto]=process.argv.slice(2),aqui=process.cwd()
+const otras=resto.filter(o=>!o.startsWith('--')),web=resto.find(o=>o.startsWith('--publicado='))?.slice(12)
 const casas=JSON.parse(readFileSync('data/benicassim.json','utf8')).buildings
 const d=v=>Math.round(v*10),lado=new Map()
 casas.forEach(({p},i)=>p.forEach((a,j)=>{
@@ -23,9 +25,10 @@ const caras=raiz=>{
 }
 const medidas=async raiz=>new Set((await import(`${raiz}/src/parcelasA/alzados.js`)).surveyedFaces.map(f=>f[0]).filter(i=>casas[i]))
 const acabado=caras(aqui),medido=await medidas(aqui),ramas=new Set()
+const publicado=web?[...caras(resolve(web))].filter(i=>acabado.has(i)):[...acabado]
 for(const o of otras.map(o=>resolve(o))){
  for(const i of caras(o))if(!acabado.has(i))ramas.add(i)
  if(existsSync(`${o}/src/singulares`))for(const i of await medidas(o))if(!acabado.has(i)&&!medido.has(i))ramas.add(i)
 }
-writeFileSync(salida,JSON.stringify({acabado:[...acabado],ramas:[...ramas],medido:[...medido]}))
-console.log({acabado:acabado.size,ramas:ramas.size,medido:medido.size,total:casas.length})
+writeFileSync(salida,JSON.stringify({publicado,acabado:[...acabado],ramas:[...ramas],medido:[...medido]}))
+console.log({publicado:publicado.length,acabado:acabado.size,ramas:ramas.size,medido:medido.size,total:casas.length})
