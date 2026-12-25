@@ -5,6 +5,7 @@ import * as T from 'three'
 import {firma,vale} from '../src/acabado/vista/firma.js'
 import {abre,escribe} from '../src/acabado/vista/lista.js'
 import {recorte,TAPADA} from '../src/acabado/vista/oculto.js'
+import {dosCaras} from '../src/art.js'
 import {marca} from '../src/acabado/vista/sombras.js'
 import tomas from '../src/acabado/calles/sant-tomas/calle.js'
 import {calles} from '../src/acabado/calles/indice.js'
@@ -19,6 +20,10 @@ test('el nombre de una pieza aguanta recargas y cambia si la pieza cambia',()=>{
  assert.notEqual(firma(lote(4)),firma(lote(5)))
 })
 
+test('un rótulo de dos caras conserva el nombre que tenía con una',()=>{
+ const a=new T.Mesh(new T.PlaneGeometry(2,.5)),b=new T.Mesh(dosCaras(2,.5));for(const m of [a,b]){m.position.set(5,3,2);m.updateMatrixWorld()}
+ assert.equal(firma(a),firma(b))
+})
 test('la lista responde por casilla y calla donde no se ha mirado',()=>{
  const l=abre({lado:8,alto:5,nombres:'a b c',casillas:{'0,0':escribe([0b101])}})
  assert.deepEqual(['a','b','c','d'].map(n=>l.en(3,3).tapa(n)),[true,false,true,false])

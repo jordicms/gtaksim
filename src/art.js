@@ -156,6 +156,8 @@ export function dosCaras(w,h){
   const g=new T.PlaneGeometry(w,h),{position,normal,uv}=g.attributes,doble=(a,f)=>new T.Float32BufferAttribute([...a.array,...a.array.map(f)],a.itemSize)
   g.setAttribute('position',doble(position,v=>v));g.setAttribute('normal',doble(normal,v=>-v));g.setAttribute('uv',doble(uv,(v,i)=>i%2?v:1-v))
   g.setIndex([0,2,1,2,3,1,4,5,6,6,5,7])
+  // Ocupa lo mismo que con una cara: así las listas de lo que tapa cada calle lo reconocen.
+  g.userData.puntos=6
   return g
 }
 export function label(scene,value,x,y,z,angle,w,h,bg='#15474a',fg='#ffffff'){

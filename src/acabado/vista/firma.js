@@ -10,7 +10,7 @@ export function firma(o){
  const g=o.geometry
  if(o.isInstancedMesh?!o.boundingSphere:!g.boundingSphere)o.isInstancedMesh?o.computeBoundingSphere():g.computeBoundingSphere()
  esfera.copy(o.isInstancedMesh?o.boundingSphere:g.boundingSphere).applyMatrix4(o.matrixWorld)
- const {center:c,radius:r}=esfera,n=g.index?g.index.count:g.attributes.position.count
+ const {center:c,radius:r}=esfera,n=g.userData.puntos??(g.index?g.index.count:g.attributes.position.count)
  // De un reparto por instancias cuentan también la primera y la última.
  const m=o.instanceMatrix?.array,u=o.count*16-4,puntas=m&&o.count?[m[12],m[13],m[14],m[u],m[u+1],m[u+2]].map(v=>Math.round(v*10)):[]
  let h=0x811c9dc5
