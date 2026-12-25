@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
 import {tramo} from '../terra/tramo.js'
+import vista from './vista.js'
 
 // Passeig de Pérez Bayer, de Les Creus a pasado Correus.
 export default tramo({
- id:'perez-bayer-nord',nombre:'Passeig de Pérez Bayer, tramo norte',via:'Pérez Bayer',caras,
+ id:'perez-bayer-nord',nombre:'Passeig de Pérez Bayer, tramo norte',via:'Pérez Bayer',caras,vista,
  // Donde los datos no traen farolas, faroles de pared: sitio y forma, estimados.
  apliques:[[-861.39,-293,-0.096],[-858.95,-270.7,-0.109],[-854.09,-235.77,-0.111]],
  zona:[-880,-836,-384,-226],vias:[316359130],

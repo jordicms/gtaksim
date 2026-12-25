@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
 import {tramo} from '../terra/tramo.js'
+import vista from './vista.js'
 
 // Passeig de Pérez Bayer, de pasado Correus a la rotonda del Pont de Ferro.
 export default tramo({
- id:'perez-bayer-sud',nombre:'Passeig de Pérez Bayer, tramo sur',via:'Pérez Bayer',caras,
+ id:'perez-bayer-sud',nombre:'Passeig de Pérez Bayer, tramo sur',via:'Pérez Bayer',caras,vista,
  zona:[-892,-846,-512,-384],vias:[316359130],
  suelo:{losa:'grande'},
  locales:{direccion:/P[eé]rez Bayer, (51|55|59|79)(?!\d)/},
