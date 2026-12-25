@@ -1,0 +1,26 @@
+// La lista de caras de una urbanización son decenas de miles: va en decímetros,
+// cada número como diferencia con el anterior y en base 36, separados por comas.
+// Cinco por cara y sus plantas: x, z, x, z, plantas, altura desde la que se ve.
+const clave=(x,z,u,w,n)=>[x,z,u,w].map(v=>(v/10).toFixed(1)).reduce((s,v,i)=>s+(i===2?'/':i?',':'')+v,'')+'/'+n
+export function lee(texto){
+ const caras={}
+ if(!texto)return caras
+ let x=0,z=0
+ const q=texto.split(',')
+ for(let i=0;i<q.length;i+=6){
+   const a=x+parseInt(q[i],36),b=z+parseInt(q[i+1],36)
+   x=a+parseInt(q[i+2],36);z=b+parseInt(q[i+3],36)
+   caras[clave(a,b,x,z,q[i+4])]=parseInt(q[i+5],36)
+ }
+ return caras
+}
+export function escribe(caras){
+ let x=0,z=0;const out=[],n=v=>Math.round(v*10)
+ for(const [k,desde] of Object.entries(caras)){
+   const [A,B,p]=k.split('/'),[a,b]=A.split(',').map(n),[c,d]=B.split(',').map(n)
+   // Una cara en la misma raya del cero no se puede guardar así: se queda como estaba.
+   if(clave(a,b,c,d,p)!==k)continue
+   out.push(...[a-x,b-z,c-a,d-b].map(v=>v.toString(36)),p,desde.toString(36));x=c;z=d
+ }
+ return out.join()
+}

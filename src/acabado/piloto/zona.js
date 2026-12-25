@@ -22,4 +22,5 @@ export const rozan=(x,z,l,m=0,de=c=>c.marco)=>calles.filter(c=>{const q=de(c);re
 // sin la prueba, `huerto` vale null y se montan con el resto como siempre.
 // `tierra` añade su sombreado al terreno por sectores.
 // `levantar` recibe los edificios de cada sector con sus medidas ya resueltas.
-export const vivero={huerto:null,levantar:null,tierra:null}
+// `tapia` pone enfoscado a los cierres de las fincas.
+export const vivero={huerto:null,levantar:null,tierra:null,tapia:null}

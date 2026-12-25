@@ -270,6 +270,18 @@ export function* rellenando(ejes,calle,tapado,height){
 // A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en los cruces).
 // Por encima de 138 las bandas y bordillos que la cruzan no se dibujan.
 // `tierra` de la ficha, [x0,x1,lado]: tramos de su eje que dan a un solar abierto.
+// Con `sinSolera`, junto a una calzada sin acera sigue la tierra de siempre: solo
+// se pavimenta el lado que la tiene.
+export function orillas(e,d){
+ const out=[],n=Math.max(1,Math.ceil(e.largo/6))
+ for(const k of [-1,1]){
+   let tira=[]
+   const cierra=()=>{if(tira.length>1)out.push([...tira.map(s=>e.en(s,0)),...tira.reverse().map(s=>e.en(s,k*(e.borde(s,k)+d)))]);tira=[]}
+   for(let i=0;i<=n;i++){const s=e.largo*i/n;if(e.fuera(s,k)>e.w/2+.5)tira.push(s);else cierra()}
+   cierra()
+ }
+ return out
+}
 export function lamina(map,ejes,small){
  // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
  const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
@@ -310,6 +322,7 @@ export function lamina(map,ejes,small){
        for(const d of ds){
          const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
          for(const e of proximos){
+           if(d>.2&&calle.suelo.sinSolera){for(const p of orillas(e,d)){trazo(b,p,true);b.fillStyle=b.strokeStyle;b.fill()}continue}
            const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
            if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
          }
