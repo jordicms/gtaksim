@@ -10,7 +10,7 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {compactar} from '../../src/acabado/fachada/malla.js'
-import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,RESERVA} from '../../src/acabado/fachada/tramo.js'
+import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2]==='todas'?undefined:process.argv[2],solo=process.argv[3],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -20,9 +20,9 @@ const dentro=buildings.filter(b=>b?.p?.some(p=>llega(p)&&suyas.some(({fachadas:{
 const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
  const m=medidas(f.block,f.i,f.spec,f);f.o=m.a.point(0,0,0);f.u=m.a.point(1,0,0).map((v,i)=>v-f.o[i]);f.v=m.a.point(0,0,1).map((v,i)=>v-f.o[i]);f.mitad=m.mitad;f.largo=2*m.mitad;f.alto=m.a.height-m.bajo
- const cuenta=(fino,vida,menudo)=>{
+ const eje={x:f.u[0],z:f.u[2]},cuenta=(fino,vida,menudo)=>{
    const t=performance.now(),c=alzado(f.block,f.i,f.spec,{...vida,hoja:{u:0,v:0,du:1,dv:1}},fino,m);ms[+fino]+=performance.now()-t
-   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
+   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo,eje);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
  }
  f.ordenador=solo==='movil'?[]:[cuenta(false,{},MENUDO),cuenta(false,{},0),cuenta(true,{},0)];f.movil=solo==='pc'?[]:[null,cuenta(false,{funde},0)]
  f.ordenador.forEach((n,k)=>{for(const q of Object.values(n))tri[k]+=q[1]/3})
@@ -37,7 +37,7 @@ const deCaja=(x,z,r)=>{const l=[];for(let i=Math.floor((x-r)/60);i<=Math.floor((
 for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(solo!=='pc'||donde!=='movil'){
  const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]],r=RESERVA[donde],sitio={},faltan={}
  let piezas=0,puntos=0
- const pesos=[],lamina=4096*(r.huellas[0]*72+r.huellas[1]*36)
+ const pesos=[],comun=donde==='movil',lamina=pesoLamina(r.huellas,comun)
  const visto=new Set()
  for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=12)for(let z=c.marco.z0;z<=c.marco.z1;z+=12){
    // Solo desde donde se puede estar: con casas de la lista a menos de 9 m.
@@ -54,7 +54,7 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
    piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))
    // Entre casa y casa siempre queda algún hueco: un 6 % de más.
    let peso=lamina
-   for(const m in r)if(Array.isArray(r[m])&&m!=='huellas'){const [v,i]=q[m]??[0,0];peso+=Math.max(1,Math.ceil(v*1.06/r[m][0]),Math.ceil(i*1.06/r[m][1]))*(r[m][0]*20+r[m][1]*2)}
+   for(const m in r)if(Array.isArray(r[m])&&m!=='huellas'){const [v,i]=q[m]??[0,0];peso+=Math.max(1,Math.ceil(v*1.06/r[m][0]),comun?0:Math.ceil(i*1.06/r[m][1]))*(r[m][0]*anchoDe(m)+(comun?0:r[m][1]*2))}
    for(const m in q){const p=pico[m]??=[0,0];if(q[m][0]>p[0])sitio[m]=c.id+' '+Math.round(x)+','+Math.round(z);p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1])}
    pesos.push(peso);if(peso>r.tope)faltan[c.id]=(faltan[c.id]??0)+1
  }

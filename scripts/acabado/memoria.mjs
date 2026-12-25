@@ -1,6 +1,6 @@
 // Qué ocupa memoria con el juego ya en marcha: lo que sigue vivo, por la función
 // que lo creó, y lo que hay en la tarjeta: materiales, texturas y mallas.
-//   npm run build && node scripts/acabado/memoria.mjs [pc|movil]
+//   npm run build && node scripts/acabado/memoria.mjs [pc|movil] [arbol]
 import {abrir} from './navegador.mjs'
 const movil=process.argv[2]==='movil'
 let cdp
@@ -33,6 +33,12 @@ const propio=new Map(),total=new Map(),nom=c=>(c.functionName||'·')+':'+(c.line
  if(v.selfSize){propio.set(k,(propio.get(k)||0)+v.selfSize);for(const q of camino)total.set(q,(total.get(q)||0)+v.selfSize)}
  for(const c of v.children)baja(c,camino)
 })(profile.head,[])
+if(process.argv.includes('arbol')){
+ // Lo que sigue vivo, por el camino de llamadas que lo creó.
+ const junta=v=>{let s=v.selfSize;const hijos=new Map();for(const c of v.children){const h=junta(c),k=nom(c.callFrame),q=hijos.get(k);s+=h.s;if(q){q.s+=h.s;for(const [n,w] of h.hijos){const z=q.hijos.get(n);z?z.s+=w.s:q.hijos.set(n,w)}}else hijos.set(k,h)}return {s,hijos}}
+ const pinta=(h,k,n)=>{if(h.s<2.5*1048576||n>14)return;console.log(' '.repeat(n)+k+' '+MB(h.s));for(const [q,w] of [...h.hijos].sort((a,b)=>b[1].s-a[1].s))pinta(w,q,n+1)}
+ pinta(junta(profile.head),'todo',0)
+}
 const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>k+' '+MB(v)).join(' · ')
 console.log(movil?'móvil':'pc',`montón ${MB(usedSize)} MB · datos sueltos ${MB(backingStorageSize||0)} MB`)
 console.log('propio:',top(propio,50));console.log('total:',top(total,60))

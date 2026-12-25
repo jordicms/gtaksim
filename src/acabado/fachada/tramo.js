@@ -4,7 +4,7 @@ import {axes} from '../../parcelasA/relieve.js'
 import {oficios} from './oficios.js'
 import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
-import {MallaViva,Hojas,Lamina,compactar} from './malla.js'
+import {MallaViva,Hojas,Lamina,compactar,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo} from '../piloto/obra.js'
 import {preparar} from '../../programs.js'
@@ -57,6 +57,11 @@ export const RESERVA={
  ordenador:{tope:15e6,piezas:500,revoco:[32e3,496e2],piedra:[32e3,496e2],madera:[9e3,14e3],vidrio:[6e3,93e2],hierro:[3e3,47e2],vario:[48e3,8e4],mate:[1600,2500],ladrillo:[5e3,78e2],huellas:[10,12]},
  movil:{tope:57e5,piezas:250,revoco:[9e3,14e3],vario:[2e4,31e3],vidrio:[3e3,47e2],hierro:[1300,2050],ladrillo:[2400,3750],huellas:[7,3]}
 }
+// Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
+// vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el
+// ordenador la lámina va siempre entera: en dos bytes se le notaba a los revocos.
+export const anchoDe=(nombre,compacta=true)=>compacta&&!conNormal(nombre)?16:20
+export const pesoLamina=([a,b],corta=true)=>1024*(a*72+b*36)*(corta?2:4)
 // Lo de antes, una sola hoja fija por material: `hojas=no` en la dirección.
 const FIJA={
  ordenador:{tope:0,piezas:1250,revoco:[7e4,105e3],piedra:[131e3,197e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[1225e2,2185e2],mate:[3200,4800],ladrillo:[11e3,165e2],huellas:[10,10]},
@@ -103,29 +108,34 @@ export function fachadasDe(grupo){
 }
 
 export function tramo({scene,renderer,world},maps,small){
- const raiz=new T.Group(),casas=[],mat=oficios(maps),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta
+ const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
- const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(new URLSearchParams(globalThis.location?.search).get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
+ const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
  let previo=null,previoEn,activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
- const lamina=new Lamina(reserva.huellas)
+ const lamina=new Lamina(reserva.huellas,corta)
  mat.rastro.value=lamina.textura
  const cuenta={tope:reserva.tope,usado:lamina.bytes}
+ const indices=small&&compacta?carasDe(Math.max(...Object.values(reserva).map(v=>Array.isArray(v)&&v[0]<65536?v[0]:0))):null
+ if(indices)cuenta.usado+=indices.array.byteLength
  // Una llamada de dibujo por hoja, y casi siempre basta con una o dos por
  // material. Poner una casa solo copia sus vértices.
  for(const nombre of Object.keys(mat.lote)){
    if(small&&funde[nombre])continue
    const n=reserva[nombre]
    if(!n)continue
+   // En el móvil todo son caras de cuatro puntos: los índices valen para todas.
+   const comun=small&&compacta&&n[0]<65536
    lotes[nombre]=new Hojas(reserva.piezas,n,cuenta,(...sitio)=>{
-     const malla=new MallaViva(...sitio,mat.lote[nombre])
+     const malla=new MallaViva(...sitio,mat.lote[nombre],comun?indices:undefined)
      malla.name='Fachadas · '+nombre;malla.sortObjects=false;malla.perObjectFrustumCulled=false;malla.frustumCulled=false
      malla.castShadow=!['vidrio','mate'].includes(nombre);malla.receiveShadow=true;malla.visible=false
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
      raiz.add(malla);return malla
-   })
+   },anchoDe(nombre,compacta),comun)
  }
  // Casillas de 6 m para encontrar deprisa de quién es cada triángulo antiguo.
  const rejilla=new Map(),puestas=new Set(),casilla=(x,z)=>Math.floor(x/6)*4096+Math.floor(z/6)
@@ -221,7 +231,7 @@ export function tramo({scene,renderer,world},maps,small){
    const piezas=[],hoja=nivel<2&&c.hojas[base]
    for(const [nombre,entera] of Object.entries(r.value.geometrias)){
      yield
-     const g=compactar(nombre,entera,nivel?0:MENUDO)
+     const g=compactar(nombre,entera,nivel?0:MENUDO,compacta?c.u:null)
      if(g)piezas.push([lotes[nombre],g])
    }
    yield
