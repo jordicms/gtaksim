@@ -40,13 +40,16 @@ export function guardado(mallas,pide,{empieza=EMPIEZA,respiro=RESPIRO,activo=!qu
  }
  function guardar(f){
    f.estado='guardando';guardando++
-   pide('guarda',tablas(f.g).map(a=>a.array),paquete=>{
+   // Cada tabla con lo suyo, y no por su puesto: el suelo con acabado les pone y
+   // les quita tablas a las calzadas, también mientras están guardadas.
+   const t=tablas(f.g),llenas=t.map(a=>a.array)
+   pide('guarda',llenas,paquete=>{
      guardando--
      // Mientras tanto se ha vuelto a acercar, o no se ha podido.
      if(f.estado!=='guardando')return
+     if(t.some((a,k)=>a.array!==llenas[k])){f.estado='puesta';return}
      if(!paquete||paquete.byteLength>f.bytes*.8){f.estado='fija';return}
-     const t=tablas(f.g)
-     f.largos=t.map(a=>a.array.byteLength);f.tipos=t.map(a=>a.array.constructor);f.paquete=paquete
+     f.tablas=t;f.largos=llenas.map(a=>a.byteLength);f.tipos=llenas.map(a=>a.constructor);f.paquete=paquete
      falta[f.i]=1;f.o.visible=false;f.g.dispose()
      t.forEach((a,k)=>{a.array=new f.tipos[k](0)})
      f.estado='guardada';ahorro+=f.bytes-paquete.byteLength
@@ -58,8 +61,8 @@ export function guardado(mallas,pide,{empieza=EMPIEZA,respiro=RESPIRO,activo=!qu
      // Si el trabajador falla, se saca aquí: es la única copia.
      if(!l)return saca(f).then(llega)
      sacando--
-     tablas(f.g).forEach((a,k)=>{a.array=new f.tipos[k](l[k].buffer,l[k].byteOffset,l[k].byteLength/f.tipos[k].BYTES_PER_ELEMENT)})
-     ahorro-=f.bytes-f.paquete.byteLength;f.paquete=null;falta[f.i]=0;f.estado='puesta'
+     f.tablas.forEach((a,k)=>{a.array=new f.tipos[k](l[k].buffer,l[k].byteOffset,l[k].byteLength/f.tipos[k].BYTES_PER_ELEMENT)})
+     ahorro-=f.bytes-f.paquete.byteLength;f.paquete=f.tablas=null;falta[f.i]=0;f.estado='puesta'
    }
    pide('saca',{paquete:f.paquete,largos:f.largos},llega,prisa)
  }
