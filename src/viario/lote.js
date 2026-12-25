@@ -178,5 +178,7 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
    const solid=buildingIndex([...fincas.filter(cerca),...obstacles.filter(cerca)])
    plan.walks=pedestrianLines(plan.runs,null,solid)
  }
+ // Las funciones del plan siguen vivas, y con ellas lo apuntado.
+ toca.clear()
  return plan
 }

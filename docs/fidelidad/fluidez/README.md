@@ -16,9 +16,9 @@ Nada de esto cambia lo que se ve, así que no hay fotos: `faltas.mjs` pasa por 1
 | Imágenes de más de 33 ms en ese tramo | 34 | 2 |
 | Pintar las hojas de un árbol la primera vez, freno 4 | 59–94 ms | 0–2 ms |
 | Parada a los 4 segundos de empezar | 2,4 s | 0,4 s |
-| Trazar las calles al arrancar | 7,0 s | 3,4–4,6 s |
-| Memoria de la página, al rato de jugar | 653 MB | 597 MB |
-| … tras cruzar el sur y Montornés | 798 MB | 706 MB |
+| Trazar las calles al arrancar, mediana de seis | 8,0 s | 5,3 s |
+| Memoria de la página, al rato de jugar | 653 MB | 598 MB |
+| … tras cruzar el sur y Montornés | 798 MB | 723 MB |
 | Fachadas del paseo sin sitio en la reserva (móvil) | 246 puntos | 60 puntos |
 | Volver a entrar en la web | 17,8 MB bajados | 0,2 MB |
 | Entrar tras publicar otra versión | 7,7 MB de página | 5 MB |
@@ -50,6 +50,9 @@ El trazado más rápido y las descargas aparte no llevan interruptor: el resulta
 
 - El freno del procesador imita a un teléfono, no lo es. Falta un informe del iPhone con esta versión.
 - La memoria es la que cuenta Chrome. Safari cuenta de otra forma.
+
+- En Bora Bora, la Ratlla y Ferrandis no se puede afirmar si el móvil gana o pierde frente a «antes»: las diferencias (hasta 1 ms) son como las de comparar el juego consigo mismo (hasta 1,9 ms), con el ordenador saturado.
+- Las paradas y el arranque salen de una o dos pasadas; la memoria, de una a tres.
 
 ## Pendiente
 
