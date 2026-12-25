@@ -24,6 +24,7 @@ import {woodland,species} from './forest.js'
 import {piscinas} from './laderas/piscinas.js'
 import {laderas} from './laderas/plan.js'
 import {bancal,senda} from './laderas/vista.js'
+import {escaleras,escalera} from './calleviva/escaleras.js'
 import {arbolado} from './flora/arbolado.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
@@ -72,7 +73,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -135,6 +136,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
  for(const t of laderas(map).muros)at(...t.medio).bancales.push(t)
  for(const t of laderas(map).sendas)at(...t.medio).sendas.push(t)
+ for(const t of escaleras(map))at(t.x,t.z).escaleras.push(t)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  return function build(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
@@ -326,11 +328,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   })
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
   for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)
-  const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length?new Surface():null
+  const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length||cell.escaleras.length?new Surface():null
   // Hasta aquí llega la rejilla del terreno; los bancales no se alisan con ella.
   ground.rejilla=ground.p.length/3
   for(const t of cell.bancales)bancal(piedra,t,cama,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.8),(...q)=>ground.quad(...q,green[kindAt(...t.medio)]||'#b8ac88'))
   for(const t of cell.sendas)senda(piedra,t,cama)
+  for(const t of cell.escaleras)escalera(piedra,t,cama,foliage)
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
       ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage),piedra)
