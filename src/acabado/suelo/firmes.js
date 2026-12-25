@@ -171,6 +171,11 @@ export function firmes(sumar,small){
            c=mix(c,r,rigola);rugoso=mix(rugoso,.88,rigola);relieve=mix(relieve,(h.rg*2.-1.)*.35,rigola);
            c*=1.-.45*(1.-smoothstep(.004,.012+px,abs(e+.302)))*min(1.,.02/px);
          }
+         // Carril bici pintado de rojo a cota de calzada: lo dice el color de la malla.
+         #ifdef USE_COLOR
+         float roja=smoothstep(.35,.55,1.-vColor.b/max(vColor.r,.01))*(1.-rigola);
+         c=mix(c,vec3(.235,.072,.05)*(.5+1.*grano.b)*(1.-.35*grano.a)*(1.+.3*(m.g-.5)+.25*(g.r-.5)),roja);
+         #endif
          vec4 u=usos(pisada);
          c=mix(c,c*vec3(.86,.8,.7),u.b*.55*smoothstep(.4,.6,m.g));
          relieve*=.35+.65*fino;

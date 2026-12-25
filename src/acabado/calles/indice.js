@@ -53,6 +53,17 @@ import ferrandisCorte from './ferrandis-corte/calle.js'
 import perisBaix from './peris-baix/calle.js'
 import perisDalt from './peris-dalt/calle.js'
 import perisSud from './peris-sud/calle.js'
+import corteNord from './corte-nord/calle.js'
+import corteMig from './corte-mig/calle.js'
+import corteBaix from './corte-baix/calle.js'
+import corteSud from './corte-sud/calle.js'
+import sarthouDalt from './sarthou-dalt/calle.js'
+import sarthouMig from './sarthou-mig/calle.js'
+import sarthouBaix from './sarthou-baix/calle.js'
+import clotNord from './clot-nord/calle.js'
+import clotSud from './clot-sud/calle.js'
+import romeretsDalt from './romerets-dalt/calle.js'
+import romeretsBaix from './romerets-baix/calle.js'
 import maritimTorre from './maritim-torre/calle.js'
 import torrePlaca from './torre-placa/calle.js'
 import torreAlameda from './torre-alameda/calle.js'
@@ -66,4 +77,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  maritimJimena,maritimBaladres,maritim1495,
  ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130,
  torreAlameda,torreBaix,torreDalt,maritimTorre,torrePlaca,
- ferrandisCorte,perisBaix,perisDalt,perisSud]
+ ferrandisCorte,perisBaix,perisDalt,perisSud,
+ corteNord,corteMig,corteBaix,corteSud,sarthouDalt,sarthouMig,sarthouBaix,clotNord,clotSud,
+ romeretsDalt,romeretsBaix]
