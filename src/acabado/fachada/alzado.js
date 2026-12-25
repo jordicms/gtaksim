@@ -10,8 +10,12 @@ import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 // huecos, zócalo, impostas, balcones, miradores, bajantes y alero. Lo que no
 // está en el registro (molduras finas, cables, aparatos) es estimado.
 const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=>n>=a&&n<=b
-// Elementos del registro que este constructor no sabe hacer.
-const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack']
+// Elementos del registro que este constructor no sabe hacer. `shelter` y
+// `porticoSide` son porches abiertos: ahí no hay muro. Los de la última línea
+// son paredes enteras con su propio perfil: cuerpos que avanzan, porche en
+// esquina, dos hastiales, tapia con celosía.
+const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack','shelter','porticoSide',
+ 'bays','cornerPorch','twinGable','screenWall','raconet']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
 const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}

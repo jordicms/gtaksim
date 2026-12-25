@@ -7,5 +7,13 @@ export const modelo={
  'villa-angelita':puerta(186,37),
  'meson-estafeta':puerta(149,64),
  'rebost-dels-roures':puerta(31,68),
- lom:puerta(299,97)
+ lom:puerta(299,97),
+ // Letras blancas sobre un cristal que era oscuro: con el interior detrás no se
+ // leían. Llevan la banda del mismo color que su carpintería.
+ 'maros-estilistas'(m){
+   m.planos.push({t:'rect',c:'#1c272c',a:1,x:9,y:53,w:494,h:47,clip:null,i:5,relieve:true})
+   const [nombre,pie]=m.huecos[0].vinilos
+   Object.assign(nombre,{s:'ESTILISTAS',y:70,z:26,max:200,fuente:'normal 26px Arial'})
+   Object.assign(pie,{s:'CENTRO ESTÉTICO',y:90,z:12,max:140,fuente:'normal 12px Arial'})
+ }
 }
