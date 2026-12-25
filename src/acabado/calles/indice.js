@@ -54,6 +54,21 @@ import perezBayerNord from './perez-bayer-nord/calle.js'
 import perezBayerSud from './perez-bayer-sud/calle.js'
 import ferrocarrilZ295 from './ferrocarril-z295/calle.js'
 import ferrocarrilZ490 from './ferrocarril-z490/calle.js'
+import jaume01 from './jaume-01/calle.js'
+import jaume02 from './jaume-02/calle.js'
+import jaume03 from './jaume-03/calle.js'
+import jaume04 from './jaume-04/calle.js'
+import jaume05 from './jaume-05/calle.js'
+import jaume06 from './jaume-06/calle.js'
+import jaume07 from './jaume-07/calle.js'
+import jaume08 from './jaume-08/calle.js'
+import jaume09 from './jaume-09/calle.js'
+import jaume10 from './jaume-10/calle.js'
+import jaume11 from './jaume-11/calle.js'
+import jaume12 from './jaume-12/calle.js'
+import jaume13 from './jaume-13/calle.js'
+import jaume14 from './jaume-14/calle.js'
+import jaume15 from './jaume-15/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -62,4 +77,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  maritimJimena,maritimBaladres,maritim1495,
  ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130,
  // Lado de tierra: la estación y las calles que salen de ella.
- estacio,perezBayerNord,perezBayerSud,ferrocarrilZ295,ferrocarrilZ490]
+ estacio,perezBayerNord,perezBayerSud,ferrocarrilZ295,ferrocarrilZ490,
+ jaume01,jaume02,jaume03,jaume04,jaume05,jaume06,jaume07,jaume08,jaume09,jaume10,jaume11,jaume12,jaume13,jaume14,jaume15]

@@ -1,0 +1,9 @@
+import {caras} from './caras.js'
+import {tramo} from '../terra/tramo.js'
+
+// Gran Avinguda Jaume I, tramo 7 de 15 contando desde el norte. Con jardines a los lados.
+export default tramo({
+ id:'jaume-07',nombre:'Gran Avinguda Jaume I, Z 550 a 830',via:'Gran Avinguda Jaume I',caras,
+ zona:[-442,-403,550,830],relleno:1.5,
+ vias:[32791124,845714684,1017312892,1017312893]
+})
