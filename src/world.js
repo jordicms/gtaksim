@@ -26,6 +26,7 @@ import {streetGlow} from './lighting.js'
 import {catalog} from './shops.js'
 import {cityBlocks} from './cityBlocks.js'
 import {solares} from './acabado/solar.js'
+import {singulares} from './singulares/vista.js'
 import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
 import {courtyards,footwayEdges} from './courtyards.js'
@@ -362,6 +363,7 @@ export function buildWorld(scene,map,height,props,options={}){
       lot.draw?.(lotView)
     }
     sueloCosturas(streetView,map.roads)
+    singulares(streetView)
   }
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})
