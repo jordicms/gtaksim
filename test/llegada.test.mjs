@@ -139,7 +139,7 @@ test('La ciudad ligera viaja aparte en la web y dentro en la copia autónoma',()
  assert.ok(web.includes('./llegada.gz')&&!web.includes('window.arrivalPack="'))
  assert.ok(local.includes('window.arrivalPack="'+bytes.toString('base64')+'"')&&!local.includes('./llegada.gz'))
  // Se pide antes de que llegue el grueso de la página.
- assert.ok(web.indexOf('./llegada.gz')<web.indexOf('window.pack='))
+ assert.ok(web.indexOf('./llegada.gz')<web.indexOf('window.zones='))
  assert.ok(local.indexOf('window.arrivalPack="')<local.indexOf('window.pack='))
  for(const name of ['Litoral.html','Paseo.html'])assert.ok(!file(name).includes('arrivalPack="'),name)
  for(const name of ['src/sw.js','scripts/serve.mjs','scripts/pages.mjs'])assert.ok(file(name).includes('llegada.gz'),name)

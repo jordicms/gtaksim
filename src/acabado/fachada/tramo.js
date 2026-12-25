@@ -7,6 +7,7 @@ import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo} from '../piloto/obra.js'
+import {preparar} from '../../programs.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
 // que se ven desde ellas. Qué caras son lo dice el caras.js de cada calle, que
@@ -106,7 +107,7 @@ export function tramo({scene,renderer,world},maps,small){
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(new URLSearchParams(globalThis.location?.search).get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
- let activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
+ let previo=null,previoEn,activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
  const lamina=new Lamina(reserva.huellas)
  mat.rastro.value=lamina.textura
  const cuenta={tope:reserva.tope,usado:lamina.bytes}
@@ -367,6 +368,12 @@ export function tramo({scene,renderer,world},maps,small){
    }
    if(espera++<40||Math.abs(dia-luzEntorno)<.2)return
    if(scene.children.some(l=>l.isDirectionalLight&&l.castShadow&&!l.shadow.map))return
+   // Sin esto, el juego se paraba al poco de empezar, preparando sombreadores.
+   raiz.visible=false
+   previo??=preparar(renderer,scene,camera,previoEn??=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}))
+   raiz.visible=true
+   if(!previo())return
+   previo=null
    pmrem??=new T.PMREMGenerator(renderer)
    const {autoUpdate,needsUpdate}=renderer.shadowMap,antes=entorno
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false
