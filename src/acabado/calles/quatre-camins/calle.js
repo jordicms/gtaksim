@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import {tramo} from '../terra/tramo.js'
 
 // Quatre Camins, de la avenida a les Oliveres.
 export default tramo({
- id:'quatre-camins',nombre:'Carrer Quatre Camins',via:"Quatre Camins",caras,
+ id:'quatre-camins',nombre:'Carrer Quatre Camins',via:"Quatre Camins",caras:{...caras,...torres},
  zona:[-1141,-996,-78,22],relleno:1.5,
  vias:[23970224],
  // El hotel del número 1 conserva el dibujo del juego: su porche, con barandas y

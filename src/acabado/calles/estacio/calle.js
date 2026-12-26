@@ -1,4 +1,5 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import {tramo} from '../terra/tramo.js'
 import vista from './vista.js'
 
@@ -6,7 +7,7 @@ import vista from './vista.js'
 // src/viario/station.js; los ramales que el juego pinta de corrido llevan aquí
 // el eje de los datos para que el asfalto sepa hacia dónde va.
 export default tramo({
- id:'estacio',nombre:'Plaça de l’Estació',via:'de l\'Estació',caras,vista,
+ id:'estacio',nombre:'Plaça de l’Estació',via:'de l\'Estació',caras:{...caras,...torres},vista,
  zona:[-882,-762,-204,-42],fondo:20,
  vias:[23920891,586081313,105892228,69908686,62295049,62295055,664892724,62295052,62295058,62295067,441532831,69908684,105892227],
  suelo:{losa:'grande',ejes:[
