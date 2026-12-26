@@ -90,8 +90,8 @@ const caras={
  '-1095.4,-119.6/-1092.0,-119.3/3':[3.27,'#e8cda5',[0,[13],[12]],{faja:1}],
  '-1092.0,-119.3/-1086.5,-118.8/3':[3.29,'#e8cda5',[0,[13,12],[12,13]],{faja:1}],
  '-1086.5,-118.8/-1083.1,-118.4/3':[3.31,'#e8cda5',[[5],[12],[13]],{faja:1}],
- '-1106.3,-119.9/-1099.1,-119.7/4':[3.19,'#efddd6',[0,[17,16],[16,17],[17,16]],{balcon:[2,2.71,0.8,'mate','#9fb4b6']}],
- '-1099.1,-119.7/-1095.4,-119.6/3':[3.25,'#efddd6',[0,[16],[17]],{balcon:[1,2.79,0.8,'mate','#9fb4b6']}],
+ '-1106.3,-119.9/-1099.1,-119.7/4':[3.19,'#efddd6',[0,[17,16],[16,17],[17,16]],{balcon:[2,2.71,0.8,'mate','#9fb4b6',.17]}],
+ '-1099.1,-119.7/-1095.4,-119.6/3':[3.25,'#efddd6',[0,[16],[17]],{balcon:[1,2.79,0.8,'mate','#9fb4b6',.17]}],
  '-773.6,9.2/-785.7,10.2/2':[3.25,'#fff4dd',4,'piel8',[3,'#a03a2a']],
  '-785.7,10.2/-785.9,8.1/2':[3.25,'#fff4dd',1,'piel8'],
  '-773.6,9.2/-773.8,7.1/4':[3.2,'#e4d7bf',1,'piel9'],
@@ -199,7 +199,8 @@ function ficha(k,[H,color,plantas,x={},puerta]){
  if(x.faja)s.belt='#eee4d0'
  // Nou Cafè: una losa ancha en cada forjado, sin baranda (dolorsShops.js).
  if(x.losa)s.ledges=rows.map((_,j)=>[.5,L,r3(H*(j+1)-.04),.17,.6,x.losa])
- if(b){const [q,w,d,tipo,c]=b;s.rails=Array.from({length:q},(_,j)=>[(j+.5)/q,w,d,tipo,c,1])}
+ // El último número sube la losa, para que no tape el rótulo de abajo (Dinamic).
+ if(b){const [q,w,d,tipo,c,alza]=b;s.rails=Array.from({length:q},(_,j)=>[(j+.5)/q,w,d,tipo,c,1,...alza?[undefined,undefined,alza]:[]])}
  // Adosados de Jorge Comín: balcón de madera sobre el portal, con sus dos
  // pilares, y un tejadillo sobre la ventana de al lado.
  if(x.comin!==undefined){

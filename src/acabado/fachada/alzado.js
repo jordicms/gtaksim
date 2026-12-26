@@ -71,7 +71,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
  const balcones=[],curvos=[],miradores=[],h=(spec.guard??.96)+.04,losa=spec.slab??spec.trim??blanco
  for(let n=tienda?1:0;n<levels;n++){
    const y=n*level
-   for(const [t,w,d,kind='barras',c=acero,lo,hi,plantas] of spec.rails||[])if(entre(n,lo,hi))balcones.push({x:at(t),w:Math.min(w,2*mitad+.3),d:d+.036,y,kind,c,n,h,losa,plantas})
+   for(const [t,w,d,kind='barras',c=acero,lo,hi,plantas,alza=0] of spec.rails||[])if(entre(n,lo,hi))balcones.push({x:at(t),w:Math.min(w,2*mitad+.3),d:d+.036,y:y+alza,kind,c,n,h,losa,plantas})
    for(const [t,w,d,curve,kind,lo,hi,c=acero] of spec.bows||[])if(entre(n,lo,hi))curvos.push({x:at(t),w,d,curve,kind,c,y,n,losa,level})
    for(const [t,w,d,c=spec.trim??blanco,lo,hi,kind,span,border] of spec.boxes||[])if(entre(n,lo,hi))miradores.push({x:at(t),w,d,c,y,n,level,kind,span,border,trim:spec.trim??blanco})
    // Losa corrida que dobla la esquina: un tramo en cada fachada.
