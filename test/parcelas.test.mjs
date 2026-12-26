@@ -9,6 +9,7 @@ import {survey,inlandPlan} from '../src/survey.js'
 import {lotPlan,measuredYard} from '../src/parcelasA/parcelas.js'
 import {frontGardens} from '../src/rowGardens.js'
 import {setbackView} from '../src/setbackView.js'
+import {paving} from '../src/porchGarden.js'
 import {gardenScreen} from '../src/patioView.js'
 import {species} from '../src/forest.js'
 import {storefrontView} from '../src/shopPaths.js'
@@ -24,8 +25,8 @@ const street=survey(data)
 const {setbacks:{plots,fields},obstacles}=street
 const roads=new Map(data.roads.map(r=>[r.id,r]))
 const walls=buildingIndex(data.buildings),pool=poolIndex(data)
-// Una piscina de la ortofoto puede estar dentro de un jardín deducido: las plantas la
-// esquivan. Lo que no puede es tocar la valla ni los laterales.
+// Una piscina de la ortofoto puede estar dentro de un jardín deducido: las plantas y
+// las losas la esquivan. Lo que no puede es tocar la valla ni los laterales.
 const dentro=poolsSinValla(data)
 const fixed=buildingIndex(obstacles.filter(t=>!t.setback&&!t.party))
 const hit=buildingIndex(obstacles)
@@ -99,6 +100,16 @@ const estrecha=(id,p,tope=.65)=>lotsOf(street.viario).some(l=>{
  return outer(r,s,k)-edge(r,s,k)<tope&&r.bays.some(b=>b.k===k&&s>b.lo-3&&s<b.hi+3)
 })
 const seguido=({w,point})=>[.48,.5,.55,.6].some(d=>{for(let u=-w/2;u<=w/2;u+=.2)if(hit(...point(u,d),.32))return false;return true})
+
+test('El paso de losas de un jardín no cruza la piscina que lleva dentro',()=>{
+ const con=plots.filter(t=>t.home&&Array.from({length:40},(_,i)=>t.point(0,-t.depth*i/40)).some(p=>pool(...p,.5)))
+ assert.ok(con.length)
+ for(const t of con){
+   let losas=0
+   paving({t,height:()=>0,pool,surface:{quad:(...q)=>{losas++;for(const [x,,z] of q.slice(0,4))assert.ok(!pool(x,z,.2),t.index)}}})
+   assert.ok(losas>10,t.index)
+ }
+})
 
 test('Un lindero se construye una vez y la acera, las placas y los comercios siguen libres',()=>{
  const ends=new Set(),clear=(p,i,r,agua=pool)=>{
