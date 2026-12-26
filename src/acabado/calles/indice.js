@@ -203,6 +203,18 @@ import fontBartola from './font-bartola/calle.js'
 import fontParreta from './font-parreta/calle.js'
 import fontAgueda from './font-agueda/calle.js'
 import colombiaEst from './colombia-est/calle.js'
+import josepGarcia from './josep-garcia/calle.js'
+import masCastell from './mas-castell/calle.js'
+import miravet from './miravet/calle.js'
+import cremaller from './cremaller/calle.js'
+import gladiol from './gladiol/calle.js'
+import magnolia from './magnolia/calle.js'
+import octubre from './octubre/calle.js'
+import riuAnna from './riu-anna/calle.js'
+import martos from './martos/calle.js'
+import albacete from './albacete/calle.js'
+import jucar from './jucar/calle.js'
+import santes from './santes/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -233,4 +245,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  lasVegas,europa,america,africa,oceania,ramonMarti,ibanezGarcia,asinOses,tirant,
  alacant,borriana,girona,lleida,terramar,hongria,cartaPobla,balma,domenec,albocasser,
  agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
+ josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
  ...ligeras]
