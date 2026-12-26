@@ -133,9 +133,10 @@ export function cancela(k,h,v,r){
  k.tubo(VARIO,[[x+w/2-.1,b+1.1,z+.025],[x+w/2-.1,b+1.1,z+.06],[x+w/2-.2,b+1.1,z+.06]],.009,{c:'#c0a05c',de:'laton'})
 }
 // Reja fija delante de una ventana de la planta baja.
-export function reja(k,h,c=forja,kind='reja',pared=0){
+// `suelta`: de lejos basta el paño, sin las tres pletinas.
+export function reja(k,h,c=forja,kind='reja',pared=0,suelta){
  const {x,w,b,t}=h,z=pared+.045,o={c,de:'hierro'}
- for(const y of [b+.04,(b+t)/2,t-.06])k.caja(VARIO,{u:x,y,w:w+.08,h:.03,v0:z-.006,v1:z+.006,o})
+ if(k.fino||!suelta)for(const y of [b+.04,(b+t)/2,t-.06])k.caja(VARIO,{u:x,y,w:w+.08,h:.03,v0:z-.006,v1:z+.006,o})
  pano(k,[x-w/2,b+.01,z],[x+w/2,b+.01,z],t-b-.02,kind,c)
  if(k.fino)for(const s of [-1,1])for(const y of [b+.055,t-.045])k.caja(VARIO,{u:x+s*(w/2+.03),y:y-.012,w:.024,h:.024,v0:pared,v1:z,o})
 }

@@ -328,6 +328,8 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    if(metal)reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja')
    if(tipos[name]?.estera)alicantina(k,h,balcon,r)
  }
+ // En las urbanizaciones casi toda reja medida está delante de una persiana echada.
+ if(vida.chalet&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
 }
 
 function bajante(k,u,height,bajo){
