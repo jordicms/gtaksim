@@ -6,7 +6,7 @@ import {Ventana} from '../src/acabado/piloto/ventana.js'
 import {obras} from '../src/acabado/piloto/obra.js'
 import {peso} from '../src/acabado/piloto/zona.js'
 import {terreno,prepararTerreno} from '../src/acabado/piloto/terreno.js'
-import {Tramos,MallaViva,Hojas,Lamina,compactar} from '../src/acabado/fachada/malla.js'
+import {Tramos,MallaViva,Hojas,Lamina,compactar,trocear,carasDe,plegar,desplegar,paletaDe,enCorto,MANCHA} from '../src/acabado/fachada/malla.js'
 
 test('cada calle registrada tiene su ficha completa y manda en su marco',()=>{
  assert.equal(new Set(calles.map(c=>c.id)).size,calles.length)
@@ -67,9 +67,58 @@ test('una pieza guardada en 20 bytes vuelve a su sitio con menos de un milímetr
  // De lejos se quita la pieza de cinco centímetros y se queda el muro.
  assert.equal(compactar('revoco',g,.18).geometria.index.count,6)
 })
+test('en 16 bytes caben la misma pieza, su normal y su acabado',()=>{
+ // Los ejes de la fachada y los biseles salen exactos y el resto, a menos de tres grados.
+ const m=Math.SQRT1_2,cerca=v=>Math.round(v*1e6)/1e6+0
+ for(const q of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[0,m,m],[0,-m,m],[m,0,m],[-m,0,-m]])assert.deepEqual(desplegar(plegar(...q)%64,plegar(...q)>>6).map(cerca),q.map(cerca))
+ for(let i=0;i<400;i++){
+   const y=1-2*(i+.5)/400,r=Math.sqrt(1-y*y),q=[r*Math.cos(i*2.4),y,r*Math.sin(i*2.4)],k=plegar(...q),p=desplegar(k%64,k>>6)
+   assert.ok(k<4096&&q[0]*p[0]+q[1]*p[1]+q[2]*p[2]>Math.cos(3*Math.PI/180),'dirección '+q)
+ }
+ const l=Math.hypot(3,4),eje={x:3/l,z:4/l},punto=(u,y,v)=>[-900+eje.x*u-eje.z*v,20+y,300+eje.z*u+eje.x*v]
+ const g=new T.BufferGeometry(),p=[punto(0,0,0),punto(8,0,0),punto(8,3,0),punto(0,3,0)].flat(),N=[-eje.z*127,0,eje.x*127,0]
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array([...N,...N,...N,...N]),4,true))
+ g.setAttribute('uv',new T.Float32BufferAttribute(Array(8).fill(.5),2));g.setAttribute('tono',new T.BufferAttribute(new Uint8Array(16),4,true))
+ g.setAttribute('oficio',new T.BufferAttribute(new Uint8Array([180,127,180,127,180,127,180,127]),2,true));g.setIndex([0,1,2,0,2,3])
+ const {geometria:q,matriz}=compactar('prueba',g,0,eje),v=new T.Vector3()
+ for(let i=0;i<4;i++){v.fromBufferAttribute(q.attributes.position,i).applyMatrix4(matriz);for(let e=0;e<3;e++)assert.ok(Math.abs(v.getComponent(e)-p[i*3+e])<.001)}
+ const w=q.attributes.position.getW(0)+32768,n=v.set(...desplegar(w>>4&63,w>>10)).transformDirection(matriz)
+ assert.ok(n.dot(new T.Vector3(-eje.z,0,eje.x))>.9999);assert.deepEqual([...paletaDe('prueba').slice((w&15)*2,(w&15)*2+2)].map(v=>Math.round(v*255)),[180,127])
+ assert.equal(Object.values(q.attributes).filter((a,i,l)=>l.indexOf(a)===i).reduce((t,a)=>t+a.array.byteLength,0),4*16)
+ // El hierro sigue con su normal suelta: su dibujo no cabe en la paleta.
+ assert.ok(compactar('hierro',g,0,eje).geometria.attributes.normal)
+ // Con los índices de todos, cada pieza cae en los suyos.
+ const comun=carasDe(16),malla=new MallaViva(4,16,0,new T.MeshBasicMaterial(),comun),a=malla.poner(q,matriz),b=malla.poner(q,matriz)
+ assert.ok(a>=0&&b>=0);const s=malla._geometryInfo[malla.fichas.get(b)[0]];assert.deepEqual([s.start,s.count,...comun.array.slice(6,12)],[6,6,4,5,6,4,6,7])
+ malla.cerrar();assert.equal(malla.geometry.index,null)
+})
+test('la lámina en dos bytes guarda la luz y las manchas sin escalones',()=>{
+ for(const [r,gv,b,a] of [[255,0,0,255],[140,90,0,255],[60,0,255,40]]){
+   const n=16,px=new Uint8Array(n*n*4);for(let i=0;i<n*n;i++)px.set([r,gv,b,a],i*4)
+   const q=enCorto(px,n,n),media=f=>q.reduce((t,v)=>t+f(v),0)/q.length,x=gv/255,y=b/255
+   assert.ok(Math.abs(media(v=>(v>>5&63)/63)-r/255)<.006);assert.ok(Math.abs(media(v=>(v&31)/31)-(1-a/255))<.01)
+   // Lo que oscurece, comparado con mancha y humedad por separado.
+   const junta=media(v=>(v>>11)/31)*MANCHA
+   for(const [m,h] of [[.34,.28],[.36,.3],[.39,.34]])assert.ok(Math.abs(1-junta*m-(1-x*m)*(1-y*.6*h))<.012,[junta,x,y,m]+'')
+ }
+})
 test('las huellas no se pisan y las obras se reparten',()=>{
  const l=new Lamina([2,2]),h=Array.from({length:300},(_,i)=>l.pedir(3+i%9,i%3?9:3,i%4===0)).filter(Boolean),celdas=new Set()
  for(const {x,w,tira} of h)for(let i=x;i<x+w;i+=4){const k=tira.y+'/'+i;assert.ok(!celdas.has(k));celdas.add(k)}
  for(const q of h)l.soltar(q);assert.ok(l.tiras.every(t=>!t.sitio.ocupado))
  const o=obras();let n=0;o.poner(function*(){while(n<5){n++;yield}}());o.trabajar(0);assert.equal(n,0);o.acabar();assert.equal(n,5);assert.equal(o.pendientes,0)
+})
+test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ninguna',()=>{
+ const caras=11,g=new T.BufferGeometry(),ind=[]
+ for(let c=0;c<caras;c++)ind.push(...[0,1,2,0,2,3].map(e=>c*4+e))
+ const pos=new T.BufferAttribute(Int16Array.from({length:caras*16},(_,i)=>i),4)
+ g.setAttribute('position',pos);g.setAttribute('sitio',pos)
+ g.setAttribute('tono',new T.BufferAttribute(Uint8Array.from({length:caras*16},(_,i)=>i),4,true));g.setIndex(new T.BufferAttribute(new Uint32Array(ind),1))
+ assert.deepEqual(trocear(g,44),[g])
+ // Se lee cada triángulo por sus índices, entero y a trozos.
+ const lee=t=>[...t.index.array].map(v=>[...t.attributes.position.array.slice(v*4,v*4+4),...t.attributes.tono.array.slice(v*4,v*4+4)].join())
+ const partes=trocear(g,18)
+ assert.deepEqual(partes.map(t=>t.attributes.position.count),[16,16,12])
+ assert.deepEqual(partes.flatMap(lee),lee(g))
+ for(const t of partes)assert.ok(t.attributes.sitio===t.attributes.position&&t.attributes.tono.normalized)
 })

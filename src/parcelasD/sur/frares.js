@@ -29,7 +29,8 @@ torre(5097,F,{tone:'#dfae80',trim:'#f1e3cd',b:'~N2.2#5f564c',a:'~V1.15x1.1#blanc
 // Dos bloques crema con frentes macizos en las terrazas, sobre el garaje común
 torre(5098,F,{tone:'#e8cf9e',trim:'#dcb987',b:'~N2.6#5d5547',a:'~V1.1x1.1#blanco B1.9#blanco V1.1x1.1#blanco',aire:1.1,hoja:['persiana','media'],baranda:'peto',vuelo:.6,hierro:'#7a6b48',hondo:1.5,peto:.55,dentro:'#ecd6aa',azotea:'#a86f56',
  terrazas:terr([17537,17538,17539,17540,17542,17543,17544,17545,17548,17549,17551,17552,17554],{baranda:'barras'}),cerradas:[4,6,8],
- marquesinas:{17535:{...marquesina('#dcd6c8','#6b675e'),azotea:'#b3aca0'},17553:marquesina('#dcd6c8'),17555:{b:'~V1.4#blanco P1#blanco',tone:'#efece4'}},
+ marquesinas:{// Aparcamiento abierto sobre pilares, como en la foto.
+  17535:{tone:'#dcd6c8',liso:true,b:'~W4.4',bb:'~W4.4',aire:.34,porche:3,diafano:true,dentro:'#8a8579',azotea:'#b3aca0'},17553:marquesina('#dcd6c8'),17555:{b:'~V1.4#blanco P1#blanco',tone:'#efece4'}},
  vol:{17546:{a:''},17547:{a:''}},
  cada:(v,r)=>[17536,17541,17550].includes(v.bu)&&r.length>7?{extra:{ownTerraces:true,strips:[tira(.2,1.1,'#cdbb92','celosia',1,9),tira(.72,1.1,'#cdbb92','celosia',1,9)]}}:undefined})
 // Torre blanca de barandas y toldos azules

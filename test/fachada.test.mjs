@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,RESERVA} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -34,7 +34,7 @@ test('La lista de caras está al día y cubre toda la calle, en las dos aceras',
  assert.ok(RESERVA.ordenador.tope<=15e6&&RESERVA.movil.tope<6e6)
  // Con una hoja por material ya cabe la casa más cargada, y queda para abrir más.
  for(const r of Object.values(RESERVA)){
-   const una=Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?4096*(v[0]*72+v[1]*36):Array.isArray(v)?v[0]*20+v[1]*2:0),0)
+   const una=Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?pesoLamina(v,r===RESERVA.movil):Array.isArray(v)?v[0]*anchoDe(k)+v[1]*2:0),0)
    assert.ok(una<r.tope*.65,una+' de '+r.tope)
    for(const v of Object.values(r))if(Array.isArray(v))assert.ok(v[0]<65536)
  }

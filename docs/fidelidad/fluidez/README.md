@@ -32,6 +32,64 @@ Nada de esto cambia lo que se ve, así que no hay fotos: `faltas.mjs` pasa por 1
 - **Arranque.** El trazado hace menos cuentas y da lo mismo, dato a dato. Los sombreadores se piden juntos y por adelantado. En la web, el mapa y los modelos van aparte y no se bajan dos veces.
 - **Peatones.** Nadie sale a andar por la autopista.
 
+## Segundo encargo: la unión, las fachadas y la memoria del móvil
+
+### 1. La unión
+
+Frente a `cf5a4a10`, las dos versiones alternadas y en los dos órdenes.
+
+| Órdenes a la gráfica en ordenador | Antes de unir | Unido | Arreglado |
+|---|---|---|---|
+| Sant Tomàs | 365 | 666 | 304 |
+| Castelló | 266 | 531 | 272 |
+| Ferrandis | 336 | 525 | 346 |
+
+Los rótulos de dos caras habían dejado de esconderse donde no se ven. Ahora se reconocen otra vez.
+
+Lo que cuesta de más cada imagen, en milisegundos. Es la media de los dos órdenes, porque la segunda página siempre sale peor. Entre paréntesis, solo el procesador; en móvil va sin el freno de 4.
+
+| | Móvil | Ordenador |
+|---|---|---|
+| Sant Tomàs | −0,5 (−1,5) | −0,1 (+1,7) |
+| Castelló | +0,2 (+0,2) | −0,3 (+0,6) |
+| Ferrandis | −0,3 (0,0) | 0,0 (−1,2) |
+| Montornés | −0,5 (0,0) | −1,6 (+0,3) |
+| El Refugi | +0,2 (+0,1) | −3,0 (−0,7) |
+| Trinimar | +0,2 (+0,2) | −1,3 (−0,6) |
+| La Ratlla | −0,2 (0,0) | +0,4 (0,0) |
+
+En móvil todo queda dentro de 0,3 ms. En ordenador, la imagen entera también queda dentro de 1 ms, pero en Sant Tomàs el procesador sale 1,6 y 1,7 ms peor en dos tandas. No se ha podido ver en qué se va. El ruido del ordenador cargado es de unos 2 ms.
+
+**Sin medir:** la Torre, la Corte, Miquel Peris y Carles Sarthou contra `631498aa`. El ordenador estaba con batería y se dormía a mitad de las medidas. Los cuatro sitios ya están en `sitios.mjs`.
+
+### 2. Reserva de fachadas
+
+| Móvil, tope 6 MB | Antes | Después |
+|---|---|---|
+| Peor punto (torres de Ferrandis) | 8,4 MB | 5,4 MB |
+| Punto corriente | 4,0 MB | 2,3 MB |
+| Punto cargado | 5,2 MB | 3,2 MB |
+| Puntos sin sitio, de 2.876 | 60 | 0 |
+
+En el ordenador las fachadas conservan la lámina entera: quedan 24 puntos de 2.876 sin sitio en Ferrandis, entre Z 3820 y 4130.
+
+Medido antes de unir `calles-vivas` y `acabado-torre`: la Torre, la Corte y els Romerets están por comprobar con el formato nuevo.
+
+### 3. Memoria del móvil
+
+A los 75 segundos de juego, con lo lejano ya guardado.
+
+| | Antes | Después |
+|---|---|---|
+| Texturas en la gráfica | 153,5 MB | 83,5 MB |
+| Mallas en la gráfica | 59,0 MB | 53,4 MB |
+| Objetos del juego | 328,6 MB | 316,7 MB |
+| Datos de las mallas en memoria | 296,5 MB | 288,6 MB |
+
+- Las diez láminas grandes (rótulos, fachadas, carpinterías) se aprietan en marcha a la cuarta parte. Se tarda algo más de un minuto, en el trabajador. Si se pierde el contexto, se rehace solo.
+- Cambia el 0,06 % de los puntos como mucho: una barandilla calada y un árbol, los dos lejos.
+- Los objetos del juego bajan poco. Son planos, alzados y mapa repartidos en millones de listas pequeñas, y ninguna pasa de 12 MB. Bajar más pide cambiar cómo se guardan los planos.
+
 ## Para comparar en el teléfono
 
 | En la dirección | Qué quita |
@@ -43,6 +101,9 @@ Nada de esto cambia lo que se ve, así que no hay fotos: `faltas.mjs` pasa por 1
 | `guardado=no` | Guardar comprimido lo lejano |
 | `antelar=no` | Pedir los sombreadores por adelantado |
 | `llamadas=no` | Las listas de dibujo que no se repiten |
+| `compacta=no` | Las fachadas con volumen en menos sitio |
+| `prensa=no` | Apretar las láminas grandes |
+| `aprieta=no` | Colores y normales en dos bytes |
 
 El trazado más rápido y las descargas aparte no llevan interruptor: el resultado es el mismo.
 
@@ -56,6 +117,31 @@ El trazado más rápido y las descargas aparte no llevan interruptor: el resulta
 
 ## Pendiente
 
-- **Torres de Ferrandis (Z 3820–4130).** En móvil siguen sin caber todas las fachadas: harían falta 8,4 MB y el tope es de 6.
-- **Memoria.** Quedan unos 320 MB de objetos del juego (planos, alzados y mapa) y 160 MB de texturas en la gráfica.
+- **Memoria.** Los objetos del juego: quedan unos 317 MB.
+- **iPhone.** Apretar las láminas depende de leerlas de la gráfica: hay que verlo en el teléfono.
 - **Arranque.** Lo que más tarda ya es levantar la ciudad y leer los alzados. El paso siguiente sería dejar hecho el trazado al compilar.
+
+## El color que no existía
+
+El aviso `THREE.Color: Unknown color madera` salía de una sola pieza: la puerta de la cochera del edificio 4786, en Les Palmes (Montornés). Su ficha pedía `madera`, que no está en la paleta, y la puerta se quedaba blanca.
+
+| | Antes | Ahora |
+|---|---|---|
+| Huecos con un color que no existe, de 64.498 en toda la ciudad | 1 | 0 |
+| Puerta de la cochera 4786 | blanca | `nogal`, marrón madera |
+
+El tono exacto es estimado: la ficha solo decía que era de madera. `test/parcelas-h-centro.test.mjs` comprueba los colores de esta zona. No lleva parámetro para apagarlo, porque es una corrección y no cambia la velocidad.
+
+## El trazado hecho al compilar: no compensa
+
+Se ha pesado lo que devuelve `survey` guardado como texto y comprimido, sin tocar el juego.
+
+| | Comprimido |
+|---|---|
+| El mapa que ya se descarga | 1,67 MB |
+| El trazado entero, además del mapa | unos 7,3 MB |
+| De eso, las vías (`viario`) | 5,1 MB |
+| De eso, los obstáculos | 1,6 MB |
+
+- Lleva más de 24.000 funciones dentro, sobre todo en las vías y los retranqueos. No se pueden guardar: habría que volver a crearlas al arrancar.
+- Mirar qué casas toca cada zona (`cerca`, en `src/viario/lote.js`) es un 15 % del trazado en Node. Esa lista sí sería pequeña. No está hecha: antes hay que medir en el navegador si se nota.

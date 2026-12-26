@@ -4,7 +4,7 @@ import {axes} from '../../parcelasA/relieve.js'
 import {oficios} from './oficios.js'
 import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
-import {MallaViva,Hojas,Lamina,compactar} from './malla.js'
+import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo} from '../piloto/obra.js'
 import {preparar} from '../../programs.js'
@@ -17,7 +17,11 @@ const suyas=calles.filter(c=>c.fachadas),caras={},propias=Object.assign({},...su
 // Alzados que el registro no tiene y la ficha de la calle apunta a mano.
 const alzados=Object.assign({},...suyas.map(c=>c.fachadas.alzados))
 const calleDe=new Map()
-for(const c of suyas)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+// Las urbanizaciones ligeras tienen miles: `desde` lee solo las del cuadro pedido.
+const ligeras=suyas.filter(c=>c.fachadas.desde)
+for(const c of suyas)if(!c.fachadas.desde)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+const desdeDe=k=>{if(caras[k]!==undefined)return caras[k];for(const c of ligeras){const v=c.fachadas.desde(k);if(v!==undefined)return v}}
+const callesDe=k=>calleDe.get(k)??ligeras.filter(c=>c.fachadas.desde(k)!==undefined)
 // Dos calles paralelas a un paso no caben enteras a la vez, ni hace falta: la
 // cara que da la espalda, y la de una calle en la que no se está, piden sitio
 // como si quedase a más del doble. Se está en la calle a la que pertenecen casi
@@ -29,6 +33,9 @@ export function presentes(cerca){
  return new Set([...n].filter(([,v])=>v>max*.6).map(([c])=>c))
 }
 export const relegada=(suyas,aqui,espalda)=>espalda||!suyas.some(c=>aqui.has(c))
+// `fachadas.acorta` [ordenador, móvil]: una urbanización ligera cuenta sus metros
+// como si fuesen más, y cada versión llega menos lejos. Si es de dos, manda la otra.
+export const acorta=(suyas,small)=>Math.min(...suyas.map(c=>c.fachadas.acorta?.[small?1:0]??1))
 // Caras que una calle describe por su cuenta, sin estar en el registro medido.
 const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
@@ -54,9 +61,14 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{tope:15e6,piezas:500,revoco:[32e3,496e2],piedra:[32e3,496e2],madera:[9e3,14e3],vidrio:[6e3,93e2],hierro:[3e3,47e2],vario:[48e3,8e4],mate:[1600,2500],ladrillo:[5e3,78e2],huellas:[10,12]},
- movil:{tope:57e5,piezas:250,revoco:[9e3,14e3],vario:[2e4,31e3],vidrio:[3e3,47e2],hierro:[1300,2050],ladrillo:[2400,3750],huellas:[7,3]}
+ ordenador:{tope:15e6,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
+ movil:{tope:57e5,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
+// Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
+// vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el
+// ordenador la lámina va siempre entera: en dos bytes se le notaba a los revocos.
+export const anchoDe=(nombre,compacta=true)=>compacta&&!conNormal(nombre)?16:20
+export const pesoLamina=([a,b],corta=true)=>1024*(a*72+b*36)*(corta?2:4)
 // Lo de antes, una sola hoja fija por material: `hojas=no` en la dirección.
 const FIJA={
  ordenador:{tope:0,piezas:1250,revoco:[7e4,105e3],piedra:[131e3,197e3],madera:[33e3,495e2],vidrio:[165e2,248e2],hierro:[8e3,12e3],vario:[1225e2,2185e2],mate:[3200,4800],ladrillo:[11e3,165e2],huellas:[10,10]},
@@ -83,7 +95,7 @@ export function fachadasDe(grupo){
    if(!enMarco(x,z))continue
    const suyas=[]
    for(let i=0;i<block.p.length;i++){
-     const desde=caras[claveDe(block,i)]
+     const desde=desdeDe(claveDe(block,i))
      if(desde===undefined)continue
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
@@ -96,40 +108,51 @@ export function fachadasDe(grupo){
    for(const f of suyas){
      const losa=block.elevations?.[(f.i+1)%n]?.cornerSlab
      if(losa&&vecinas.has((f.i+1)%n)&&!f.spec.cornerSlab)f.spec={...f.spec,losaVecina:losa}
-     out.push(Object.assign(f,{vecinas,calles:calleDe.get(claveDe(block,f.i))}))
+     out.push(Object.assign(f,{vecinas,calles:callesDe(claveDe(block,f.i))}))
    }
  }
  return out
 }
 
 export function tramo({scene,renderer,world},maps,small){
- const raiz=new T.Group(),casas=[],mat=oficios(maps),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta
+ const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
- const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(new URLSearchParams(globalThis.location?.search).get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
+ const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
  const niveles=small?[1]:[0,1,2],tope=[lejos,media,cerca]
  let previo=null,previoEn,activas=false,cuadro=0,pmrem,entorno,origen,luzEntorno=-9,ultimo=0,espera=0,obra=null,busca=null,listas=[]
- const lamina=new Lamina(reserva.huellas)
+ const lamina=new Lamina(reserva.huellas,corta)
  mat.rastro.value=lamina.textura
  const cuenta={tope:reserva.tope,usado:lamina.bytes}
+ const indices=small&&compacta?carasDe(Math.max(...Object.values(reserva).map(v=>Array.isArray(v)&&v[0]<65536?v[0]:0))):null
+ if(indices)cuenta.usado+=indices.array.byteLength
  // Una llamada de dibujo por hoja, y casi siempre basta con una o dos por
  // material. Poner una casa solo copia sus vértices.
  for(const nombre of Object.keys(mat.lote)){
    if(small&&funde[nombre])continue
    const n=reserva[nombre]
    if(!n)continue
+   // En el móvil todo son caras de cuatro puntos: los índices valen para todas.
+   const comun=small&&compacta&&n[0]<65536
    lotes[nombre]=new Hojas(reserva.piezas,n,cuenta,(...sitio)=>{
-     const malla=new MallaViva(...sitio,mat.lote[nombre])
+     const malla=new MallaViva(...sitio,mat.lote[nombre],comun?indices:undefined)
      malla.name='Fachadas · '+nombre;malla.sortObjects=false;malla.perObjectFrustumCulled=false;malla.frustumCulled=false
      malla.castShadow=!['vidrio','mate'].includes(nombre);malla.receiveShadow=true;malla.visible=false
      // Lo opaco va delante de todo: así no se pinta lo que luego tapa.
      malla.renderOrder={vario:-9,piedra:-8,madera:-7,revoco:-6,ladrillo:-5,vidrio:2,mate:3,hierro:4}[nombre]
      if(nombre==='hierro')malla.customDepthMaterial=mat.sombra
      raiz.add(malla);return malla
-   })
+   },anchoDe(nombre,compacta),comun)
  }
  // Casillas de 6 m para encontrar deprisa de quién es cada triángulo antiguo.
  const rejilla=new Map(),puestas=new Set(),casilla=(x,z)=>Math.floor(x/6)*4096+Math.floor(z/6)
- function levantar(grupo){
+ // Un sector lleno de casas tarda decenas de milisegundos en darse de alta: se
+ // apunta y se hace a ratos. Hasta acabar no se busca en mallas nuevas, porque
+ // cada una se mira una sola vez y tienen que estar todas sus casas.
+ const altas=[]
+ function* alta(grupo){for(let i=0;i<grupo.length;i+=3){apuntar(grupo.slice(i,i+3));yield}caduca=true}
+ const levantar=grupo=>{altas.push(alta(grupo))}
+ function apuntar(grupo){
    for(const f of fachadasDe(grupo)){
      // Un sector puede volver a cargarse: sus casas ya están apuntadas.
      const clave=claveDe(f.block,f.i)
@@ -141,14 +164,14 @@ export function tramo({scene,renderer,world},maps,small){
      const salvo=[...spec.signs??(spec.sign?[spec.sign]:[]),...spec.flag?[[spec.flag[0],spec.flag[1],.2,spec.flag[3]]]:[]].map(([t,y,w,h])=>[(t-.5)*2*mitad,y,w/2+.07,h])
      const f1=block.fronts?.[i]
      if(f1?.plate!=null)salvo.push([(platePosition(f1,2*mitad).t-.5)*2*mitad,level+.08,.69,.75])
-     const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined}
-     const c={f,block,i,spec,vida,m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
+     const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined,chalet:f.calles.every(c=>c.ligera)}
+     const c={f,block,i,spec,vida,corto:acorta(f.calles,small),m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
        // En una calle con mucha cuesta el muro viejo baja varios metros más que la casa.
        marco:{mitad,height,level,pie:Math.min(-4,(block.foot??block.base-3)-a.bottom-.5),tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso,
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
-     casas.push(c);proximas=null
+     casas.push(c)
      const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
      for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
        const s=j/pasos*(ancho+1),k=casilla(o.x+u.x*s+v.x*z,o.z+u.z*s+v.z*z),l=rejilla.get(k)
@@ -158,12 +181,12 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Las que pueden hacer falta desde aquí. Se repasa al avanzar unos metros, así
  // que el resto de la ciudad no cuesta nada en cada cuadro.
- let proximas=null
+ let proximas=null,caduca=false
  let aqui=new Set()
  const visto=new T.Vector3(1e9,0,0),RADIO=lejos+HOLGURA.suelta[small?1:0]+14
  function alrededor(){
-   if(proximas&&Math.hypot(ojo.x-visto.x,ojo.z-visto.z)<12)return proximas
-   visto.copy(ojo)
+   if(proximas&&!caduca&&Math.hypot(ojo.x-visto.x,ojo.z-visto.z)<12)return proximas
+   visto.copy(ojo);caduca=false
    const antes=proximas??[]
    proximas=casas.filter(c=>Math.hypot(ojo.x-c.o.x,ojo.z-c.o.z)-c.marco.mitad<RADIO)
    for(const c of proximas)lejania(c)
@@ -221,8 +244,8 @@ export function tramo({scene,renderer,world},maps,small){
    const piezas=[],hoja=nivel<2&&c.hojas[base]
    for(const [nombre,entera] of Object.entries(r.value.geometrias)){
      yield
-     const g=compactar(nombre,entera,nivel?0:MENUDO)
-     if(g)piezas.push([lotes[nombre],g])
+     const g=compactar(nombre,entera,nivel?0:MENUDO,compacta?c.u:null)
+     if(g)for(const geometria of trocear(g.geometria,lotes[nombre]?.trozo))piezas.push([lotes[nombre],{geometria,matriz:g.matriz}])
    }
    yield
    const huella=hoja&&r.value.huella(hoja.w,hoja.h)
@@ -311,20 +334,28 @@ export function tramo({scene,renderer,world},maps,small){
      else v.forEach((x,h)=>x.fromBufferAttribute(pos,ind?ind.array[j+h]:j+h))
      for(const c of cerca){
        if(!(o.isInstancedMesh?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03,Math.max(v[0].y,v[1].y,v[2].y)>c.o.y+c.marco.level+.6))))continue
-       if(!nuevos.has(c))nuevos.set(c,o.isInstancedMesh?[]:Object.assign([],{pos,ind}))
-       nuevos.get(c).push(o.isInstancedMesh?[i,m.clone()]:ind?[j,[0,1,2].map(h=>ind.array[j+h])]:[j,v.map(x=>x.toArray())])
+       if(!nuevos.has(c))nuevos.set(c,{filas:[],datos:[],...!o.isInstancedMesh&&{pos,ind}})
+       const l=nuevos.get(c)
+       l.filas.push(o.isInstancedMesh?i:j)
+       if(o.isInstancedMesh)l.datos.push(...m.elements)
+       else if(ind)l.datos.push(ind.array[j],ind.array[j+1],ind.array[j+2])
+       else for(const x of v)l.datos.push(x.x,x.y,x.z)
        break
      }
    }
    yield
    if(!o.parent)return
-   for(const [c,t] of nuevos){c.tapados.set(o,t);if(c.nivel>=0)tapar(o,t,true)}
+   // Una lista por pieza eran millones de números sueltos: van en dos tablas seguidas.
+   for(const [c,t] of nuevos){
+     t.filas=Uint32Array.from(t.filas);t.datos=(t.ind?Uint32Array:Float32Array).from(t.datos)
+     c.tapados.set(o,t);if(c.nivel>=0)tapar(o,t,true)
+   }
  }
- const cero=new T.Matrix4().makeScale(0,0,0)
+ const cero=new T.Matrix4().makeScale(0,0,0),suelta=new T.Matrix4()
  // Los rangos seguidos se suben juntos: cientos de subidas pequeñas cuestan más.
  function rangos(attr,lista,ancho){
    let lo=-1,hi=-1
-   for(const [i] of lista){
+   for(const i of lista.filas){
      if(lo>=0&&i-hi<900)hi=i+3
      else{if(lo>=0)attr.addUpdateRange(lo*ancho,(hi-lo)*ancho);lo=i;hi=i+3}
    }
@@ -332,14 +363,15 @@ export function tramo({scene,renderer,world},maps,small){
    attr.needsUpdate=true
  }
  function tapar(o,lista,si){
-   if(lista.ind){
-     for(const [i,x] of lista)for(let j=0;j<3;j++)lista.ind.array[i+j]=si?x[0]:x[j]
-     rangos(lista.ind,lista,1)
-   }else if(lista.pos){
-     for(const [i,x] of lista)x.forEach((v,j)=>lista.pos.setXYZ(i+j,...si?x[0]:v))
-     rangos(lista.pos,lista,3)
+   const {filas,datos,ind,pos}=lista
+   if(ind){
+     filas.forEach((i,k)=>{for(let j=0;j<3;j++)ind.array[i+j]=datos[k*3+(si?0:j)]})
+     rangos(ind,lista,1)
+   }else if(pos){
+     filas.forEach((i,k)=>{for(let j=0;j<3;j++){const d=k*9+(si?0:j*3);pos.setXYZ(i+j,datos[d],datos[d+1],datos[d+2])}})
+     rangos(pos,lista,3)
    }else{
-     for(const [i,m] of lista)o.setMatrixAt(i,si?cero:m)
+     filas.forEach((i,k)=>o.setMatrixAt(i,si?cero:suelta.fromArray(datos,k*16)))
      o.instanceMatrix.needsUpdate=true
    }
  }
@@ -389,7 +421,7 @@ export function tramo({scene,renderer,world},maps,small){
  function lejania(c){
    p.copy(ojo).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),du=Math.max(0,Math.abs(u)-c.marco.mitad)
-   c.d=Math.hypot(du,v)
+   c.d=Math.hypot(du,v)*c.corto
    c.q=relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
    c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
@@ -421,16 +453,16 @@ export function tramo({scene,renderer,world},maps,small){
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length},
+   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length+altas.length},
    get bytes(){return cuenta.usado},
    actualizar(camera,activa,rhythm){
-     if(!casas.length)return
+     if(!casas.length&&!altas.length)return
      activa=activa&&!this.apagada
      ojo.copy(camera.position);camera.getWorldDirection(frente)
      // Lejos de las calles no hay nada que hacer.
      const lista=alrededor()
-     if(!lista.length&&!cola.length)return
-     if(!(cuadro++%20)||ritmo.prisa)repasar()
+     if(!lista.length&&!cola.length&&!altas.length)return
+     if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()
      let faltan=false
      if(cuadro%4===1||activa!==activas){
        activas=activa
@@ -453,7 +485,8 @@ export function tramo({scene,renderer,world},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length>8?small?4:9:small?.8:1.2))
+       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
+       while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
        while((busca||cola.length)&&performance.now()<fin){
          busca??=buscar(cola.shift(),vistos)
          if(busca.next().done)busca=null

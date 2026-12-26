@@ -2,6 +2,7 @@ import * as T from 'three'
 import {random} from '../../geo.js'
 import {texture} from '../../art.js'
 import {relief} from '../../relief.js'
+import {MANCHA,conNormal,paletaDe} from './malla.js'
 
 // Veta, nudos y desgaste, con su relieve. Se dibuja al arrancar.
 function maderas(){
@@ -33,8 +34,16 @@ function maderas(){
 // la cuarta cifra: malla.js explica cómo se guarda.
 const cabeza='attribute vec4 tono,sitio;varying vec4 vTono;varying vec2 vOficio;varying vec3 vSitio;\n'
 const cabezaF='#define RELLENO .5\nvarying vec4 vTono;varying vec2 vOficio;varying vec3 vSitio;\n'
-function base(s){
- s.vertexShader=cabeza+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float junto=sitio.w+32768.;vOficio=vec2(mod(junto,256.),floor(junto/256.))/255.;vTono=tono;vSitio=(batchingMatrix*vec4(position,1.)).xyz;')
+const giro=`
+ float junto=sitio.w+32768.;vec2 dobla=vec2(mod(floor(junto/16.),64.),floor(junto/1024.))/30.-1.;
+ vec3 objectNormal=vec3(dobla,1.-abs(dobla.x)-abs(dobla.y));float vuelta=max(-objectNormal.z,0.);
+ objectNormal.xy+=vec2(dobla.x>=0.?-vuelta:vuelta,dobla.y>=0.?-vuelta:vuelta);objectNormal=normalize(objectNormal);`
+// En compacto la normal y el acabado van en la cuarta cifra: malla.js, `plegar`.
+function base(s,nombre,compacta){
+ if(compacta&&!conNormal(nombre)){
+   s.uniforms.paleta={value:paletaDe(nombre)}
+   s.vertexShader='uniform vec2 paleta[16];'+cabeza+s.vertexShader.replace('#include <beginnormal_vertex>',giro).replace('#include <begin_vertex>','#include <begin_vertex>\n vOficio=paleta[int(mod(junto,16.)+.5)];vTono=tono;vSitio=(batchingMatrix*vec4(position,1.)).xyz;')
+ }else s.vertexShader=cabeza+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float junto=sitio.w+32768.;vOficio=vec2(mod(junto,256.),floor(junto/256.))/255.;vTono=tono;vSitio=(batchingMatrix*vec4(position,1.)).xyz;')
  // La luz de relleno del juego es igual en todas direcciones. Aquí la mitad
  // la decide lo que cada cara tiene delante: cielo, acera o casas de enfrente.
  s.fragmentShader=cabezaF+s.fragmentShader
@@ -126,12 +135,12 @@ const dibujos=`
 `
 // Un juego de materiales para todas las casas. `huellas` es una pila de mapas,
 // uno por fachada; cada muro lleva escrito el número del suyo.
-export function oficios(maps){
+export function oficios(maps,compacta=false,corta=false){
  const noche={value:0},rastro={value:null},vetas=maderas()
  const nuevo=(nombre,opciones,parche)=>{
    const m=new T.MeshStandardMaterial({roughness:.9,...opciones})
    m.name='Fachada · '+nombre
-   m.onBeforeCompile=s=>{base(s);parche?.(s)}
+   m.onBeforeCompile=s=>{base(s,nombre,compacta);parche?.(s)}
    m.customProgramCacheKey=()=>'fachada-'+nombre
    return m
  }
@@ -197,7 +206,8 @@ export function oficios(maps){
      .replace('#include <color_fragment>',`
        #include <color_fragment>
        float pulido=-1.;
-       vec4 marca=vMuro.x<0.?vec4(1.,0.,0.,1.):texture2D(rastro,vMuro);
+       vec4 marca=vec4(1.,0.,0.,1.);
+       if(vMuro.x>=0.){marca=texture2D(rastro,vMuro);${corta?`marca=vec4(marca.g,marca.r*${MANCHA},0.,1.-marca.b);`:''}}
        ${dibujo}
        diffuseColor.rgb*=1.-marca.g*vec3(.34,.36,.39);
        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.7,.66),marca.b*.6);

@@ -1,6 +1,6 @@
 import {SphereGeometry,CylinderGeometry} from 'three'
 import {Batch,box,tube,ball,contactPatch} from './art.js'
-import {vivero,peso} from './acabado/piloto/zona.js'
+import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 import {dist,random} from './geo.js'
 import {offset} from './ratlla.js'
 import {streetFrame} from './coastProps.js'
@@ -149,7 +149,7 @@ function fixtures(view,{p,type,w,span,h,base,chairs,dark}){
    b('#807464',0,0,.038,.97,.072,.92)
    b('#554531',0,0,.079,.812,.025,.79)
    // Con el acabado, el árbol va aparte para poder cambiarlo.
-   const {huerto}=vivero,suyo=huerto&&peso(p[0],p[1])>.5
+   const {huerto}=vivero,suyo=huerto&&pesoPropio(p[0],p[1])>.5
    if(suyo)huerto.puestos.push({p:[p[0],height(p[0],p[1]),p[1]],kind:'evening',ancho:1.2,alto:h/5})
    const arbol=suyo?view.aparte:local
    arbol(p,tube,'#755f47',0,0,h*.32,.147,h*.64,.141)

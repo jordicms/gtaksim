@@ -11,14 +11,17 @@ out=sys.argv[3] if len(sys.argv)>3 else 'docs/fidelidad/ciudad.png'
 m=json.load(open('data/benicassim.json'));L=json.load(open('docs/fidelidad/ciudad.json'))
 # Edificios con dibujo propio que no pasa por las fichas de caras.
 for k,v in L['propios'].items():est[k]|=set(v)
-COLOR={'acabado':('#ffc233','Acabado completo, ya publicado'),'ramas':('#ff7a3d','Lo que traen los agentes, sin unir'),
- 'revisada':('#2fb8a6','Medido con fotos, sin el acabado'),'falta':('#8d8f98','Sin repasar')}
+COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
+ 'ramas':('#c77dff','Completo, en marcha'),
+ 'ligero':('#5b9dff','Ligero, en marcha'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
 for n,b in enumerate(m['buildings']):
     p=b['p'];x=sum(q[0] for q in p)/len(p);z=sum(q[1] for q in p)/len(p)
-    if n in est['acabado']:e='acabado'
+    if n in est['publicado']:e='publicado'
+    elif n in est['acabado']:e='acabado'
     elif n in est['ramas']:e='ramas'
+    elif n in est.get('ligero',()):e='ligero'
     elif n in est['medido'] or f'{math.floor(x/180)},{math.floor(z/180)}' in sect:e='revisada'
     else:e='falta'
     s=area(p);suma[e]+=s;num[e]+=1;B.append((p,e,x,z))
@@ -39,7 +42,7 @@ for r in m['roads']:
     if r.get('walk'):continue
     gorda=r['kind'] in('trunk','primary','motorway')
     d.line([P(*p) for p in r['p']],fill='#55565c' if gorda or r['kind']=='secondary' else '#393a3f',width=S*2 if gorda else S)
-for orden in('falta','revisada','ramas','acabado'):
+for orden in('falta','revisada','ligero','ramas','acabado','publicado'):
     for p,e,*_ in B:
         if e==orden:d.polygon([P(*q) for q in p],fill=COLOR[e][0])
 usados=[]

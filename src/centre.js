@@ -19,7 +19,7 @@ import {caminsDetails,oliveresMarks} from './caminsDetails.js'
 import {desertDetails} from './desertDetails.js'
 import {mestreDetails} from './mestreDetails.js'
 import {civicCentre} from './civicView.js'
-import {vivero,peso} from './acabado/piloto/zona.js'
+import {vivero,pesoPropio} from './acabado/piloto/zona.js'
 import {bayWidth,station,plaza,schoolGate,localPoint} from './town.js'
 
 // Pavements are measured from the running lane. Keep the centre of the
@@ -161,7 +161,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  const huerto=vivero.huerto,aparte=huerto&&new Batch(huerto.grupo(scene),112)
  function tree(x,z,kind){
-   if(huerto&&peso(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)});return plantar(aparte,x,z,kind)}
+   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)});return plantar(aparte,x,z,kind)}
    plantar(batch,x,z,kind)
  }
  function plantar(arbolado,x,z,kind){

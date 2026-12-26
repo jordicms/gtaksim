@@ -5,6 +5,7 @@ import {makeTiles} from './azulejos.js'
 import {gardenSheet} from './jardin.js'
 import {boundary} from './tapias.js'
 import {indexPanels} from './paneles.js'
+import {vivero} from '../acabado/piloto/zona.js'
 
 // Three finishes for all streamed parcels. Each of the two garden
 // atlases, and the untextured stone, always has the same alpha cut.
@@ -14,6 +15,7 @@ function finish(surface,root,map=null,alphaTest=0){
  if(!material){
    material=new MeshLambertMaterial({map,vertexColors:true,side:DoubleSide,alphaTest})
    material.userData.sharedBlock=true
+   if(alphaTest<.3)vivero.tapia?.(material)
    finishes.set(map,material)
  }
  const geometry=surface.geometry()

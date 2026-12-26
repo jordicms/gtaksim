@@ -21,7 +21,8 @@ const locales=[],conPlaca=[]
 
 // Su entrada no sale en el dibujo del juego ni se distingue en las vistas.
 // Columbretes es un bar de playa abierto: se atiende en el mostrador.
-const sinEntrada=['neutral','silvia-guirado','columbretes']
+// Pescalamarsala vende cebo las 24 h en una máquina, con la persiana bajada.
+const sinEntrada=['neutral','silvia-guirado','columbretes','pescalamarsala']
 test('la placa de la calle se reconoce sobre el local que la lleva',()=>{
  assert.ok(locales.some(l=>!l.placa)&&locales.some(l=>l.placa))
  const y=id=>conPlaca.find(l=>l.store.id===id).placa[1]
@@ -37,8 +38,9 @@ test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=
  assert.match(texto('optica-ana-marti'),/ÓPTICO/)
  assert.match(texto('florencia'),/F L O R E N C I A/)
  // Los que se ven cerrados no tienen vidrio; el resto sí. El quiosco de
- // Giuliani's sale en las fotos con la persiana metálica echada.
- const sin=locales.filter(l=>!disponer(l.panel).huecos.length).map(l=>l.panel)
+ // Giuliani's sale en las fotos con la persiana metálica echada. Portales,
+ // garajes y paredes laterales no son un comercio: van en acabado-estacio.
+ const sin=locales.filter(l=>!l.portal&&!disponer(l.panel).huecos.length).map(l=>l.panel)
  assert.deepEqual(sin.sort(),['giulianis-beach','muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)

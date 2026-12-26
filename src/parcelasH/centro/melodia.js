@@ -19,7 +19,7 @@ villa(2022,F,{tone:'#efdfb6',azotea:'#c3a48f',liso:true,w:'V1.6#5b3a34',porche:'
 villa(2027,F,{tone:BLANCO,teja:'ridge',barro:CLARA,w:'V1#a9753f',porche:'P1#a9753f V1#a9753f',alta:'V1#a9753f V1#a9753f',tejas:[4751,4754],cocheras:[4751]})
 villa(2028,F,{tone:'#ecdfb8',trim:'#d9a98a',teja:'ridge',barro:ROJA,w:'V1.6#6b4a36',porche:'N3 V1.8#6b4a36',alta:'T3#6b4a36 T3#6b4a36',hierro:PARDO,zocalo:roca(.6),tejas:[4765,4766]})
 villa(2029,F,{tone:'#ecebe6',teja:'ridge',barro:CLARA,w:'R1',porche:'P1 R1.6',hierro:BLANCO,zocalo:roca(.3)})
-villa(2035,F,{tone:'#fafaf8',azotea:'#dcdad4',liso:true,w:'L2#6b4a36',porche:'N3 V2#6b4a36',alta:'M4#6b4030 V1.2#6b4030',g:'madera',hierro:GRIS,cocheras:[4786]})
+villa(2035,F,{tone:'#fafaf8',azotea:'#dcdad4',liso:true,w:'L2#6b4a36',porche:'N3 V2#6b4a36',alta:'M4#6b4030 V1.2#6b4030',g:'nogal',hierro:GRIS,cocheras:[4786]})
 villa(2141,F,{tone:'#e6bd5c',trim:BLANCO,teja:'hip',barro:TEJA,w:'R1.6',porche:'W4 R2 R1.2',alta:'V1.6 T1.8 V1.2',hierro:BLANCO,tejas:[5042]})
 villa(2142,F,{tone:'#f7f6f2',teja:'ridge',barro:PARDA,w:'V1.4',porche:'W3 A2 V1.4',alta:'K3#f3f2ee V1.4',hoja:'lamas',hierro:BLANCO,baranda:'balaustre',tejas:[5050]})
 villa(2146,F,{tone:'#e6e4dc',trim:'#8d8b87',azotea:'#c4c2bb',liso:true,w:'V1.8#4a4c4e',porche:'N3 V2#4a4c4e',alta:'V1.4#5b4a40 V1.2',hierro:GRIS})

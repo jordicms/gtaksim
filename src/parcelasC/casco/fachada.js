@@ -148,7 +148,7 @@ function floor(face,run,text,n,s,last){
        inside:color(s.dentro??s.tone),lining:color(s.dentro??s.tone),blind:kind,bay:Math.max(1,Math.round(w/2.1)),
        ...(s.peto?{wall:s.peto}:{}),...(s.arco?{arc:[s.arco]}:{})});break
      case 'W':f.loggias.push({t,w,d:s.porche??1.6,from:0,to:0,walkIn:true,guard:0,wall:0,soffit:.26,lining:color(s.dentro??s.tone),inside:color(s.dentro??s.tone),
-       slots:w<2.6?[[.5,1.05,.08,2.3,'portal',color(q)]]:[[.27,Math.min(1.05,w*.3),.08,2.3,'portal',color(q)],[.7,Math.min(1.7,w*.34),.9,2.2,kind,color(v)]]});break
+       slots:s.diafano?[]:w<2.6?[[.5,1.05,.08,2.3,'portal',color(q)]]:[[.27,Math.min(1.05,w*.3),.08,2.3,'portal',color(q)],[.7,Math.min(1.7,w*.34),.9,2.2,kind,color(v)]]});break
      case 'P':put('portal',.06,2.4,q);break
      case 'D':put('lacado',.06,2.35,o.c??s.d??'#ffffff');break
      case 'A':put('arco',.06,2.7,o.c??'#ffffff');break
@@ -320,7 +320,7 @@ function componer(lotes,salida,cp,source,s){
        Object.assign(spec,cara.extra)
      }
      if(f.shop)delete spec.ground
-     else spec.ground=f.ground
+     else spec.ground=cara.extra?.ground??f.ground
      const high=Array.from({length:v.levels-1},(_,k)=>f.rows[k+1]??[])
      if(high.some(r=>r.length)){
        if(high.every(r=>JSON.stringify(r)===JSON.stringify(high[0])))spec.upper=high[0]

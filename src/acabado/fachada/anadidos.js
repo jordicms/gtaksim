@@ -99,7 +99,11 @@ export function anadidos(k,spec,m,r){
    k.cara(REVOCO,[[-w/2,height-.02,.02],[w/2,height-.02,.02],[0,height+sube,.02]].concat([[-w/2,height+.05,.02]]),{c})
    for(const s of [-1,1])k.tubo(VARIO,[[s*w/2,height+.05,.06],[0,height+sube,.06]],.05,{c:trim,de:'yeso',lados:4})
  }
- for(const [t,h,r,c] of spec.disks||[])k.torno(VARIO,at(t),h-r,.05,[[r,0],[r,r*2]],{c,de:'hierro'},10)
+ // Discos pintados o colgados en la pared: redondos vistos de frente.
+ for(const [t,h,r,c] of spec.disks||[]){
+   const x=at(t),n=k.fino?20:10,p=j=>[x+r*Math.cos(j*2*Math.PI/n),h+r*Math.sin(j*2*Math.PI/n),.03]
+   for(let j=0;j<n;j+=2)k.cara(VARIO,[[x,h,.03],p(j),p(j+1),p(j+2)],{c,de:'yeso'})
+ }
  // Rueda de carro colgada en la pared.
  if(spec.wheel&&k.fino){
    const [t,y,r]=spec.wheel,x=at(t),c='#743628',v=.1

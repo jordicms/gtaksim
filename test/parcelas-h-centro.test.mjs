@@ -54,3 +54,14 @@ test('Centro · ninguna casa queda al aire ni hundida en la ladera',()=>{
  }
  assert.deepEqual(mal,[])
 })
+
+test('los huecos de las casas llevan colores que existen',()=>{
+ // Un nombre que no está en la paleta se queda en blanco sin que nada falle.
+ let n=0;const malos=[],mira=v=>{
+   if(!v||typeof v!=='object')return
+   if(Array.isArray(v)&&typeof v[2]==='string'&&typeof v[0]==='number'&&typeof v[5]==='string'){n++;if(!/^#[0-9a-f]{6}$/i.test(v[5]))malos.push(v)}
+   for(const x of Object.values(v))mira(x)
+ }
+ mira(alzados)
+ assert.ok(n>100);assert.deepEqual(malos,[])
+})

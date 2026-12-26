@@ -307,7 +307,7 @@ export function bicycle(models){
  const rider=models&&cyclist(models,skin)
  if(rider)body.add(rider.root)
  let contact
- if(typeof document!=='undefined'){contact=contactShadow(root);contact.scale.set(.21,.25,1);contact.position.y=.02}
+ if(typeof document!=='undefined'){contact=contactShadow(root);contact.scale.set(.17,.25,1);contact.position.y=.02;contact.material.opacity=.45}
  const points=[v3(),v3()],spare=v3(),target=v3()
  let eye=0,view=0,settled=false,ghost=false,turn=0,wide=0
  // Por separado, la cuesta y lo que añade un bordillo: la cabeza sigue la

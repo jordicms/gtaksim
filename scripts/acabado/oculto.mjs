@@ -7,15 +7,18 @@
 // la segunda vuelta va sin ellas y cuenta lo que asoma a más de 55 m.
 // Hay que repetirlo al cambiar casas o piezas de la calle: lo cambiado se dibuja
 // siempre, pero lo que antes tapaba una casa quitada seguiría sin verse.
+// Con «movil» detrás corrige la lista que ya hay: en ese perfil las fachadas nuevas
+// solo llegan a 70 m, y una pieza muy grande puede empezar cerca, quedar fuera de
+// la segunda vuelta y asomar por detrás. Quita de la lista lo que ahí se ve.
 // Para hacer varias a la vez, BRISA_LISTAS=<carpeta> las deja aparte: escribirlas
 // en su sitio cambia el código y las que arrancan después piden compilar.
 import {writeFileSync,existsSync} from 'node:fs'
 import {abrir} from './navegador.mjs'
 import {vias as tramosDe} from './vias.mjs'
 import {firma} from '../../src/acabado/vista/firma.js'
-import {escribe} from '../../src/acabado/vista/lista.js'
+import {escribe,lee} from '../../src/acabado/vista/lista.js'
 
-const id=process.argv[2],dir='src/acabado/calles/'+id+'/'
+const id=process.argv[2],movil=process.argv[3]==='movil',dir='src/acabado/calles/'+id+'/'
 if(!id||!existsSync(dir+'calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
 // Desde el índice: algunas fichas no se pueden cargar sueltas, se citan en círculo.
 const calle=(await import('../../src/acabado/calles/indice.js')).calles.find(c=>c.id===id),{tramos:vias,dentro,entera}=tramosDe(calle)
@@ -26,7 +29,7 @@ const P=vias.flat(),casillas=[]
 for(let i=Math.floor((Math.min(...P.map(p=>p[0]))-ANCHO-MARGEN)/LADO);i*LADO<Math.max(...P.map(p=>p[0]))+ANCHO+MARGEN;i++)for(let j=Math.floor((Math.min(...P.map(p=>p[1]))-ANCHO-MARGEN)/LADO);j*LADO<Math.max(...P.map(p=>p[1]))+ANCHO+MARGEN;j++)if(lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO+MARGEN&&(!entera||dentro((i+.5)*LADO,(j+.5)*LADO,LADO*1.5)))casillas.push([i,j])
 casillas.sort((a,b)=>a[1]-b[1]||a[0]-b[0])
 console.log(casillas.length+' casillas de '+LADO+' m')
-const {p,avisos,cerrar}=await abrir({libre:true,ancho:1200,alto:750,extra:"import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nObject.assign(window,{T3,F3,terreno})\n"})
+const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750,extra:"import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nObject.assign(window,{T3,F3,terreno})\n"})
 await p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
  acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
@@ -59,7 +62,7 @@ await p.evaluate(()=>{
  }
 })
 const datos=new Map(),veces=new Map(),t0=Date.now()
-for(const sin of [false,true])for(const [n,[i,j]] of casillas.entries()){
+for(const sin of movil?[false]:[false,true])for(const [n,[i,j]] of casillas.entries()){
  if(sin&&!n)await p.evaluate(()=>acabadoPiloto.casas.activar(false))
  const r=await p.evaluate(async({i,j,LADO,primera,lejos})=>{
    const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),cuadro=()=>new Promise(requestAnimationFrame),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+(lejos?acabadoPiloto.obra:acabadoPiloto).pendientes}
@@ -80,6 +83,22 @@ for(const sin of [false,true])for(const [n,[i,j]] of casillas.entries()){
 }
 if(avisos().length)console.log(avisos().join('\n').slice(0,800))
 await cerrar()
+const guarda=v=>writeFileSync(process.env.BRISA_LISTAS?process.env.BRISA_LISTAS+'/'+id+'.js':dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${v.nombres}',casillas:{\n${v.filas.join(',\n')}\n}}\n`)
+if(movil){
+ const {nombres,casillas:C}=calle.vista,orden=new Map(nombres.split(' ').map((n,i)=>[n,i])),fuera=new Set()
+ let n=0
+ const filas=Object.entries(C).map(([k,texto])=>{
+   const bits=lee(texto),[i,j]=k.split(',').map(Number)
+   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const q of datos.get((i+a)+','+(j+b))?.ve??[]){
+     const u=orden.get(q)
+     if(u!==undefined&&bits[u>>3]&1<<(u&7)){bits[u>>3]&=~(1<<(u&7));n++;fuera.add(q)}
+   }
+   return ` '${k}':'${escribe(bits)}'`
+ })
+ guarda({nombres,filas})
+ console.log(`${fuera.size} piezas corregidas, ${(n/filas.length).toFixed(1)} de media por casilla`)
+ process.exit(0)
+}
 // Una pieza se da por tapada si no asoma desde la casilla ni desde sus vecinas.
 // Lo que solo sale en una casilla es de paso, y no compensa apuntarlo.
 const tapa=new Map(),usadas=new Set()
@@ -98,6 +117,6 @@ for(const [i,j] of casillas){
 const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
 const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
 const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return ` '${k}':'${escribe(b)}'`})
-writeFileSync(process.env.BRISA_LISTAS?process.env.BRISA_LISTAS+'/'+id+'.js':dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${[...orden.keys()].join(' ')}',casillas:{\n${filas.join(',\n')}\n}}\n`)
+guarda({nombres:[...orden.keys()].join(' '),filas})
 const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
 console.log(`${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`)
