@@ -66,6 +66,7 @@ export function enrollable(k,x,w,t,v,baja,color,r,m=VARIO,paso=.047){
 export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
  const c=paint&&paint!=='#ffffff'?mezcla(paint,tono):blanca?'#dedbd2':'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
  // Lo oscuro que asoma por las juntas; sin él se ve el muro claro de detrás.
+ // Con fondo, las lamas son mates: lacadas devolvían el sol y salían blancas.
  if(fondo)k.cara(VARIO,[[x-w/2,b,v-.045],[x+w/2,b,v-.045],[x+w/2,b+h,v-.045],[x-w/2,b+h,v-.045]],{c:mezcla(c,.4),de:'yeso'})
  for(let j=0;j<n;j++){
    const u=x+(j-.5)*a,o={c,veta:'y'}
@@ -73,7 +74,7 @@ export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
    for(const y of [b,b+h*.46,b+h-l])k.caja(m,{u,y,w:a-2*l,h:l,v0:v-.04,v1:v,o:{c},sin:'id'})
    for(const [y0,y1] of [[b+l,b+h*.46],[b+h*.46+l,b+h-l]]){
      const q=Math.max(1,Math.round((y1-y0)/.052))
-     k.cara(VARIO,[[u-a/2+l,y0,v-.018],[u+a/2-l,y0,v-.018],[u+a/2-l,y1,v-.018],[u-a/2+l,y1,v-.018]],{c,de:'lacado',uv:[[LIBRETE,0],[LIBRETE,0],[LIBRETE,q],[LIBRETE,q]]})
+     k.cara(VARIO,[[u-a/2+l,y0,v-.018],[u+a/2-l,y0,v-.018],[u+a/2-l,y1,v-.018],[u-a/2+l,y1,v-.018]],{c,de:fondo?'goma':'lacado',uv:[[LIBRETE,0],[LIBRETE,0],[LIBRETE,q],[LIBRETE,q]]})
    }
  }
 }

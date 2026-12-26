@@ -39,6 +39,11 @@ export const acorta=(suyas,small)=>Math.min(...suyas.map(c=>c.fachadas.acorta?.[
 // Caras que una calle describe por su cuenta, sin estar en el registro medido.
 const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
+// Lo que el marco antiguo de una ventana pegada a la esquina asoma por fuera del
+// muro. Era una placa 13,5 cm más ancha por cada lado: sin contarla se quedaba
+// puesta delante de la ventana nueva.
+const PLACA=.135
+export const cantosDe=({huecos,mitad})=>huecos.flatMap(h=>[-1,1].map(s=>[s,Math.min(.6,s*h.x+h.w/2+PLACA-mitad),h.b-.2,h.t+.2])).filter(q=>q[1]>0)
 // Versiones de una casa: 0 lejana, sin lo menudo; 1 ligera; 2 completa.
 // Hasta dónde llega cada una, en metros desde la cámara a la fachada.
 export const alcance=small=>small?{lejos:70,media:70,cerca:0}:{lejos:240,media:110,cerca:32}
@@ -171,6 +176,7 @@ export function tramo({scene,renderer,world},maps,small){
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
+     c.marco.cantos=cantosDe(m)
      casas.push(c)
      const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
      for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
@@ -312,9 +318,11 @@ export function tramo({scene,renderer,world},maps,small){
  // palmo por debajo de la imposta y se quedaban puestos delante de la nueva.
  function dentro(c,x,margen,alto){
    p.copy(x).sub(c.o)
-   const u=p.dot(c.u),v=p.dot(c.v),{mitad,height,level,tienda,fondo,arriba,atras,falso,nichos,pie}=c.marco
+   const u=p.dot(c.u),v=p.dot(c.v),{mitad,cantos,height,level,tienda,fondo,arriba,atras,falso,nichos,pie}=c.marco
    if(c.marco.fajas.some(([t,w,a,b])=>v>.02&&v<.06&&p.y>a&&p.y<b&&Math.abs(u-t)<w))return !(tienda&&p.y<level-.13)
-   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?1.1:.13):pie))return false
+   const asoma=Math.abs(u)-mitad-margen
+   if(asoma>0&&!(v>.02&&cantos.some(([s,e,a,b])=>u*s>0&&asoma<e&&p.y>a&&p.y<b)))return false
+   if(v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?1.1:.13):pie))return false
    if(v<(falso&&p.y>height-falso[0]*level-.1?-falso[1]-.12:p.y>height-.06?-atras:-.03)&&!nichos.some(([l,r,b,t,d])=>u>l&&u<r&&p.y>b&&p.y<t&&v>-d))return false
    return !(v>.06&&c.salvo.some(([a,y,w,h])=>Math.abs(u-a)<w&&p.y>y-.07&&p.y<y+h+.07))
  }

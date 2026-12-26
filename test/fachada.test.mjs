@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -80,4 +80,22 @@ test('La geometría es válida, cabe en su parcela y no se pasa de triángulos',
    }
  }
  assert.ok(total/casas.length<1000&&ligera<total*.42,`triángulos ${total} y ${ligera} en ${casas.length}`)
+})
+test('el marco antiguo de una ventana de esquina se esconde, y nada más',()=>{
+ const h=(x,w)=>({x,w,b:1,t:2.4})
+ assert.deepEqual(cantosDe({mitad:3,huecos:[h(0,1)]}),[])
+ const [[lado,asoma,b,t],...mas]=cantosDe({mitad:3,huecos:[h(2.4,1.16)]})
+ assert.equal(mas.length,0)
+ assert.equal(lado,1)
+ // La placa medía 0,27 m más que el hueco: 13,5 cm por cada lado.
+ assert.ok(Math.abs(asoma-.115)<1e-9)
+ assert.ok(b<1&&t>2.4)
+})
+test('las lamas medidas salen cerradas, sin cristal ni habitación detrás',()=>{
+ const f=casas.find(f=>f.spec.upper?.length&&!f.spec.estimado),con=name=>{
+   const spec={...f.spec,upper:f.spec.upper.map(q=>q.with(2,name))}
+   return alzado(f.block,f.i,spec,{hoja},true,medidas(f.block,f.i,spec,f)).geometrias
+ }
+ const lamas=con('lamas'),vidrio=con('vidrio'),n=g=>g?.attributes.position.count??0
+ assert.ok(n(vidrio.vidrio)>n(lamas.vidrio),Object.keys(vidrio).join())
 })

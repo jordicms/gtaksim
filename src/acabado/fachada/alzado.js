@@ -317,7 +317,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  if(!n&&puerta)k.caja(PIEDRA,{u:x,y:b-.13,w:w+.2,h:.13,v0:v,v1:.1,b:.014,o:{c:'#b9b2a4'}})
  else if(!puerta||!balcon)k.caja(PIEDRA,{u:x,y:b-.055,w:w+.17,h:.055,v0:v,v1:.1,b:.01,o:{c:borde||cal}})
  // La habitación: paredes en penumbra detrás del cristal.
- const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||vida.chalet&&(name==='lamas'||name==='arco'&&w>1.7)||tipos[name]?.baja>=.99
+ const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||name==='lamas'||vida.chalet&&name==='arco'&&w>1.7||tipos[name]?.baja>=.99
  if(!ciego&&k.fino){
    const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
    // Junto a una esquina el fondo se recoge: si no, asoma por la fachada de al lado.
@@ -336,7 +336,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'},sin:s<0?'ati':'atd'})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
- else if(name==='mallorquina'||vida.chalet&&name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet?.74:1.25,fondo:vida.chalet})
+ else if(name==='mallorquina'||name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet||name==='lamas'?.74:1.25,fondo:vida.chalet||name==='lamas'})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)
@@ -344,7 +344,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    if(tipos[name]?.estera)alicantina(k,h,balcon,r)
  }
  // En las urbanizaciones casi toda reja medida está delante de una persiana echada.
- if(vida.chalet&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
+ if((vida.chalet||name==='lamas')&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
 }
 
 function bajante(k,u,height,bajo){
