@@ -1,7 +1,7 @@
 // Tiempo por cuadro del acabado ligero en el hilo del juego. De cada tanda cuenta
 // la mitad más rápida de los cuadros: los otros son los que interrumpe el resto
 // del ordenador. Las tandas son cortas y se alternan, y se comparan por parejas.
-//   node scripts/ligero/cpu.mjs <movil|pc> [tandas] [sitios] [acortas]
+//   node scripts/ligero/cpu.mjs <movil|pc> [tandas] [sitios] [acortas] [vueltas]
 // `acortas`, por ejemplo 1.5,2: prueba otras distancias en vez de la de la ficha.
 // Compara: sin lo ligero, con él, con él pero sin sus fachadas, y otra vez sin él
 // (`control`: lo que se equivoca la medida). Necesita npm run build.
@@ -9,7 +9,7 @@ import {copyFileSync,unlinkSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {abrir} from '../acabado/navegador.mjs'
-const [,,tipo='pc',tandas='10',cuales='',acortas='']=process.argv,movil=tipo==='movil'
+const [,,tipo='pc',tandas='10',cuales='',acortas='',vueltas=3]=process.argv,movil=tipo==='movil'
 export const SITIOS={fleming:[-80,3007,-140,2991],ribalta:[-53,2900,-76,3010],torres:[794,4036,761,4056],oeste:[-613,2904,-672,2885],palmeral:[-209,2470,-202,2439],
  tajo:[-2810,3146,-2911,3284],ample:[-3166,2993,-3132,2922],cerves:[-2411,2466,-2409,2431]}
 const inicio=()=>{try{localStorage.setItem('brisa-nitidez-1','sharp')}catch{}
@@ -42,20 +42,27 @@ const corre=async(o,[x,z,u,w],n,{quieta=false,casas=true,corto}={})=>{
  if(quieta)return
  return pasa(n,false)
 }
-const sin=await abre('&ligero=no'),con=await abre(''),otra=await abre('&ligero=no')
-const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],n=v=>(v>0?'+':'')+v.toFixed(2),total={}
-for(const [k,v] of Object.entries(SITIOS)){
- if(cuales&&!cuales.split(',').includes(k))continue
- for(const o of [sin,con,otra])await corre(o,v,0,{quieta:true})
- const variantes=acortas?acortas.split(',').map(k=>['x'+k,con,{corto:+k}]):[['con',con],['suelo',con,{casas:false}]],R=Object.fromEntries(['sin','control',...variantes.map(v=>v[0])].map(k=>[k,[]]))
- for(let i=0;i<+tandas;i++){
-   const pasos=[['sin',sin],...variantes,['control',otra]]
-   for(const [q,o,mas] of i%2?pasos.reverse():pasos)R[q].push(await corre(o,v,60,mas))
+// Dos páginas iguales, abiertas por separado, ya se llevan unas décimas. Por eso
+// se abren varias de cada, en otro orden cada vez, y se da lo que bailan.
+const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],n=v=>(v>0?'+':'')+v.toFixed(2),media=a=>a.reduce((s,v)=>s+v,0)/a.length
+const sitios=Object.entries(SITIOS).filter(([k])=>!cuales||cuales.split(',').includes(k)),variantes=acortas?acortas.split(',').map(k=>['x'+k,{corto:+k}]):[['ligero',{}],['sin fachadas',{casas:false}]]
+const R=Object.fromEntries(sitios.map(([k])=>[k,{antes:[],control:[],...Object.fromEntries(variantes.map(v=>[v[0],[]]))}])),llamadas={}
+for(let vuelta=0;vuelta<+vueltas;vuelta++){
+ const paginas=[['antes','&ligero=no'],['nuevo',''],['control','&ligero=no']],o={}
+ for(let i=0;i<3;i++){const [q,mas]=paginas[(i+vuelta)%3];o[q]=await abre(mas)}
+ for(const [k,v] of sitios){
+   for(const q in o)await corre(o[q],v,0,{quieta:true})
+   const T={},pasos=[['antes',o.antes],...variantes.map(([q,mas])=>[q,o.nuevo,mas]),['control',o.control]]
+   for(let i=0;i<+tandas;i++)for(const [q,p,mas] of i%2?[...pasos].reverse():pasos){const r=await corre(p,v,60,mas);(T[q]??=[]).push(r[0]);llamadas[k+q]=r[1]}
+   for(const q in T)R[k][q].push(med(T[q]))
  }
- const d=q=>med(R[q].map((r,i)=>r[0]-R.sin[i][0]))
- const nombres={con:'ligero',suelo:'sin sus fachadas'},otros=[...variantes.map(v=>v[0]),'control']
- for(const q of otros)(total[q]??=[]).push(d(q))
- console.log(`${tipo} ${k}: ${med(R.sin.map(r=>r[0])).toFixed(2)} ms · llamadas ${R.sin.at(-1)[1]}`+otros.map(q=>` · ${nombres[q]??q} ${n(d(q))} (${R[q].at(-1)[1]} llamadas, ${R[q].at(-1)[2]} casas)`).join(''))
+ for(const q in o)await o[q].close()
 }
-console.log(tipo+' media: '+Object.entries(total).map(([k,v])=>k+' '+n(v.reduce((a,b)=>a+b,0)/v.length)).join(' · '))
+const total={}
+for(const [k] of sitios){
+ // Las dos páginas de antes juntas son la referencia; lo que se separan, el error.
+ const base=R[k].antes.map((v,i)=>(v+R[k].control[i])/2),baile=media(R[k].antes.map((v,i)=>Math.abs(v-R[k].control[i])))
+ console.log(`${tipo} ${k}: ${media(base).toFixed(2)} ms · ${llamadas[k+'antes']} llamadas · baile entre iguales ${baile.toFixed(2)}`+variantes.map(([q])=>{const d=R[k][q].map((v,i)=>v-base[i]);(total[q]??=[]).push(...d);return ` · ${q} ${n(media(d))} [${d.map(n).join(' ')}] ${llamadas[k+q]} llamadas`}).join(''))
+}
+console.log(tipo+' media: '+Object.entries(total).map(([k,v])=>`${k} ${n(media(v))} ± ${(Math.sqrt(media(v.map(x=>(x-media(v))**2)))/Math.sqrt(v.length)).toFixed(2)}`).join(' · '))
 await cerrar();unlinkSync(copia)
