@@ -109,6 +109,17 @@ import santaRita from './santa-rita/calle.js'
 import moscatell from './moscatell/calle.js'
 import alameda from './alameda/calle.js'
 import raim from './raim/calle.js'
+import alfonsXiii from './alfons-xiii/calle.js'
+import muntaner from './muntaner/calle.js'
+import tarregaGarcia from './tarrega-garcia/calle.js'
+import abril from './abril/calle.js'
+import fontArrufat from './font-arrufat/calle.js'
+import montemolinoDalt from './montemolino-dalt/calle.js'
+import montemolinoMig from './montemolino-mig/calle.js'
+import montemolinoBaix from './montemolino-baix/calle.js'
+import molinas from './molinas/calle.js'
+import vallejo from './vallejo/calle.js'
+import marinusRich from './marinus-rich/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -124,4 +135,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix,
  cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia,
  sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia,
- vinya,santaRita,moscatell,alameda,raim]
+ vinya,santaRita,moscatell,alameda,raim,
+ alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich]
