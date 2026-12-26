@@ -42,7 +42,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  // Un hueco de bajo que cae sobre un local sobra: ahí manda el dibujo del local.
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
- const cuesta=pies[ladoDe(block,i)],bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ const cuesta=pies[ladoDe(block,i)];let bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
  // En cuesta el muro sigue hasta el cimiento, como en el dibujo de siempre.
  const pie=tienda||block.overhang?bajo:Math.min(bajo,(block.foot??block.base-3)-a.bottom)
  const huecos=[],vuelos=[],logias=[]
@@ -51,6 +51,9 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
    if(o.w<.12||o.h<.12||o.name==='luneta')continue
    huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32})
  }
+ // En la ladera cada hueco del bajo sigue su terreno: el muro empieza por debajo del
+ // más hondo, para que el relleno del cimiento no lo tape.
+ if(!tienda&&!block.overhang)bajo=Math.max(pie,Math.min(bajo,...huecos.filter(h=>!h.n).map(h=>h.b-.1)))
  for(const g of spec.loggias||[])for(let n=g.from??1;n<=(g.to??levels-1);n++){
    if(tienda&&!n)continue
    const y=n*level,x=at(g.t),fin=n===levels-1?height:y+level,l=Math.max(-mitad+.03,x-g.w/2),r=Math.min(mitad-.03,x+g.w/2)
@@ -178,7 +181,11 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  yield
  if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo:pie,esq,teñido})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
+ // Si el terreno baja a lo largo de la casa no hay faja: saldría alta y partida.
+ else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72){
+   const c=mezcla(tono,.7),h=.2+r()*.22
+   if(!huecos.some(g=>!g.n&&g.b<(g.puerta?-.3:h)))rodapie(k,{mitad,huecos,logias,bajo:pie,c,h})
+ }
  // Aplacados y franjas del registro, partidos donde hay hueco.
  for(const [t,w,y,h,claro,name] of spec.patches||[]){
    const c=spec.reales?.[claro]??(name==='mamposteria'?teñido(name,claro):claro)

@@ -100,6 +100,15 @@ test('las lamas medidas salen cerradas, sin cristal ni habitación detrás',()=>
  const lamas=con('lamas'),vidrio=con('vidrio'),n=g=>g?.attributes.position.count??0
  assert.ok(n(vidrio.vidrio)>n(lamas.vidrio),Object.keys(vidrio).join())
 })
+test('en una ladera el muro no tapa las ventanas que bajan con el terreno',()=>{
+ const block={p:[[0,0],[12,0],[12,6],[0,6]],base:0,foot:-5,h:3.5,levels:1}
+ const spec={tone:'#f6f5f1',cimiento:true,ground:[[.25,.8,'media',1.3,2,'#f8f6ee'],[.75,.8,'media',1.3,2,'#f8f6ee']],floors:[-1.2,-2.6]}
+ const {huecos,bajo,pie}=medidas(block,0,spec)
+ assert.equal(pie,-5)
+ for(const h of huecos)assert.ok(h.b>bajo,'hueco a '+h.b+' y muro desde '+bajo)
+ // En llano todo sigue igual.
+ assert.equal(medidas({...block,foot:-3},0,{...spec,floors:undefined}).bajo,-.75)
+})
 test('de espaldas se suelta lejos, se pide antes de verse y en medio no cambia',()=>{
  assert.equal(deEspaldas(5,true),false)
  assert.equal(deEspaldas(-10,true),false)
