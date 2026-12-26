@@ -12,7 +12,7 @@ import plots from '../../data/plots.json' with {type:'json'}
 import {cityBlocks} from '../../src/cityBlocks.js'
 import {surveyedFaces} from '../../src/parcelasA/alzados.js'
 
-const {nombre,carpeta,sufijo,caja,fincas,vistas=[],vacios=[]}=process.argv[2]?(await import(pathToFileURL(resolve(process.argv[2])))).default:
+const {nombre,carpeta,sufijo,caja,fincas,vistas=[],vacios=[],hechos=[]}=process.argv[2]?(await import(pathToFileURL(resolve(process.argv[2])))).default:
  {nombre:'C · casco',carpeta:'parcelasC/casco',sufijo:'CCasco',caja:[-1180,60,-800,-280]}
 const {['alzados'+sufijo]:propias}=await import(`../../src/${carpeta}/alzados.js`)
 const casillas=[-6,-5,-4,-3,-2,-1].flatMap(x=>[-3,-4].map(z=>x+','+z))
@@ -20,7 +20,8 @@ const ajenas=[1271,1318,1400,1401,1402]
 // Shops keep their own front, and so do the volumes another sector measured.
 // The drawn city, where a few shopfronts already join their short edges.
 const {buildings,fronts}=cityBlocks(data),own=new Set(propias)
-const done=new Set(surveyedFaces.filter(r=>!own.has(r)).map(r=>r[0]))
+// `hechos`: volúmenes que otra parte del juego ya dibuja.
+const done=new Set([...surveyedFaces.filter(r=>!own.has(r)).map(r=>r[0]),...hechos])
 // The petrol station keeps the hand-cut footprint of its shop (civic.js).
 buildings.forEach((b,i)=>{if(b.p.some(q=>q.some(v=>Math.abs(v*10-Math.round(v*10))>1e-6)))done.add(i)})
 const shops=b=>new Set(Object.entries(fronts.get(b)||{}).filter(([,f])=>f.stores?.length).map(([i])=>+i))

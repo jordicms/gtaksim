@@ -7,19 +7,30 @@ import {localesDe,RANURAS} from '../src/acabado/locales/indice.js'
 import {levantar,modelo,abierto,horario} from '../src/acabado/locales/bajo.js'
 
 const letra={pide:()=>({ancho:3,alto:.8,margen:.2,centro:0}),uv:()=>[0,0,1,1]}
-const locales=[]
+const locales=[],conPlaca=[]
 {
  const {fronts}=retailBlocks(JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url))))
  for(const [b,f] of fronts){
    if(!Object.values(f).some(q=>q.stores?.length))continue
    const caras=Object.fromEntries(Object.entries(f).map(([i,q])=>[i,{...q,bottom:q.bottom??20,lintel:q.lintel??30}]))
    locales.push(...localesDe({...b,fronts:caras,levels:3,base:20,h:10}))
+   const con=Object.fromEntries(Object.entries(caras).map(([i,q])=>[i,{...q,plate:1}]))
+   conPlaca.push(...localesDe({...b,fronts:con,levels:3,base:20,h:10}))
  }
 }
 
 // Su entrada no sale en el dibujo del juego ni se distingue en las vistas.
 // Columbretes es un bar de playa abierto: se atiende en el mostrador.
-const sinEntrada=['neutral','silvia-guirado','columbretes']
+// Pescalamarsala vende cebo las 24 h en una máquina, con la persiana bajada.
+const sinEntrada=['neutral','silvia-guirado','columbretes','pescalamarsala']
+test('la placa de la calle se reconoce sobre el local que la lleva',()=>{
+ assert.ok(locales.some(l=>!l.placa)&&locales.some(l=>l.placa))
+ const y=id=>conPlaca.find(l=>l.store.id===id).placa[1]
+ // La de Silvia Guirado va dentro del bajo; la corriente, por encima.
+ assert.ok(y('silvia-guirado')<conPlaca.find(l=>l.store.id==='silvia-guirado').H)
+ assert.ok(conPlaca.every(l=>l.placa.every(Number.isFinite)&&l.placa[1]>1.8))
+})
+
 test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=>{
  assert.ok(locales.length>85,'hay '+locales.length)
  const texto=id=>disponer(id).textos.map(t=>t.s).join(' ')
@@ -27,8 +38,9 @@ test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=
  assert.match(texto('optica-ana-marti'),/ÓPTICO/)
  assert.match(texto('florencia'),/F L O R E N C I A/)
  // Los que se ven cerrados no tienen vidrio; el resto sí. El quiosco de
- // Giuliani's sale en las fotos con la persiana metálica echada.
- const sin=locales.filter(l=>!disponer(l.panel).huecos.length).map(l=>l.panel)
+ // Giuliani's sale en las fotos con la persiana metálica echada. Portales,
+ // garajes y paredes laterales no son un comercio: van en acabado-estacio.
+ const sin=locales.filter(l=>!l.portal&&!disponer(l.panel).huecos.length).map(l=>l.panel)
  assert.deepEqual(sin.sort(),['giulianis-beach','muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)

@@ -1,7 +1,7 @@
 import {displayTrim} from './shopDraw.js'
 
 const milk='#f7f6ed',pearl='#e5e4df',steel='#adb0af',tin='#757f84',iron='#464b50',
- coal='#272b31',blue='#17589c',royal='#164989',jade='#8fb849',frost='#92d4e4',
+ coal='#272b31',blue='#17589c',royal='#164989',frost='#92d4e4',
  ochre='#d7a262',wine='#813137',rust='#a75139',red='#bc3c31',salmon='#ed9b73',gold='#e4b83a'
 
 export const navesPanels={
@@ -10,7 +10,7 @@ export const navesPanels={
  reformamos:builder,fobesa:lobby,'fo-vidrio':lobby,'fo-corta':offices,
  'fo-larga':offices,'fo-alta':offices,'fo-logotipo':offices,
  'aluminios-soliva':soliva,'cierva-porton':soliva,'cierva-medianera':endWall,
- 'cierva-pares':pairs,'cierva-rampa':pairs,'galileo-lateral':endWall,
+ 'cierva-pares':pairs,'galileo-lateral':endWall,
  'benimat-gamma':supplies,'galileo-rojo':endWall,'cierva-verde':olive,
  'peral-pizarra':endWall,'hielos-la-polar':ice,'eventos-molimar':catering,
  'motorcasim-s-l':bodywork,'peral-salmon':bodywork,'peral-letras':bodywork
@@ -130,12 +130,14 @@ function builder(t){
  r('#66272e',322,168,34,88);r('#e4b976',350,204,3,5)
  notice(t,267,166,19)
 }
+// Rótulo de la foto del Catastro: letras azules y la insignia verde azulada.
 function fobesa({write,oval,line},x,y,w,h){
- write('Fobesa',x-w*.1,y,w*.74,h,royal,'Arial','bold')
- oval(jade,x+w*.355,y+h*.016,w*.09,h*.35)
- oval('#6f9938',x+w*.423,y-h*.28,w*.064,h*.35)
- line(milk,x+w*.28,y+h*.37,x+w*.448,y-h*.36,2)
+ write('FOBesa',x-w*.1,y,w*.74,h,'#24507a','Arial','bold')
+ oval('#2c9aa0',x+w*.385,y-h*.12,w*.075,h*.42)
+ line(milk,x+w*.345,y+h*.08,x+w*.385,y-h*.34,2)
+ line(milk,x+w*.385,y-h*.34,x+w*.425,y+h*.08,2)
 }
+const marino='#46607d'
 function service(t,id){
  const {wall,r,blind,pane}=t
  wall(pearl)
@@ -221,32 +223,27 @@ function endWall(t,id){
  const n=dark?5:id==='galileo-lateral'?8:4
  wall(colored?'#bcb8b0':id==='cierva-medianera'?'#ccb8a0':pearl)
  if(colored){
-   folded(t,dark?'#555861':red,0,0,512,dark?220:167,85)
+   folded(t,dark?'#5c8f8c':red,0,0,512,dark?220:167,85)
    r(red,0,5,512,7)
  }else if(id==='galileo-lateral'){
-   folded(t,pearl,0,0,512,66,115)
+   r(marino,0,0,512,256)
+   folded(t,milk,0,0,512,66,75)
    for(let j=0;j<4;j++)lights(t,27+j*128,90,66,62,4,steel,true)
+   r('#37506c',0,238,512,18)
+   return
  }else tile(0,0,512,256,512/n,51,'#54432d38',false)
  r('#898986',0,238,512,18)
 }
-function pairs(t,id){
- const {r,wall,blind}=t
- const door=id==='cierva-rampa'
+function pairs(t){
+ const {r,wall}=t
  wall('#eae7dc')
  folded(t,milk,0,0,512,72,93)
  r(steel,0,69,512,5)
  for(let j=0;j<4;j++){
-   if(door&&j===3)continue
    const x=30+j*128
    for(const a of [x,x+45])lights(t,a,89,29,76,1,steel,true)
  }
  r(steel,0,229,512,27)
- if(door){
-   blind(395,59,103,197,'#dad9d2',30)
-   r(milk,208,15,175,48)
-   fobesa(t,296,39,159,35)
-   notice(t,367,151,16)
- }
 }
 function olive(t){
  const {wall,r,blind}=t
@@ -466,17 +463,11 @@ export function navesTrim(id,b,depth){
    if(n===2){light([131,379],37);knob(408,220,iron)}
  }else if(type===pairs){
    header(steel,71)
-   const hasDoor=id==='cierva-rampa'
-   for(let j=0;j<(hasDoor?3:4);j++){
+   for(let j=0;j<4;j++){
      const a=30+j*128
      for(const x of [a,a+45])sill(x+14,31,166)
    }
-   ribs(8,496,0,hasDoor?13:66,19,pearl)
-   if(hasDoor){
-     rail(394,499,57)
-     shade(steel,54,.96,447,111,tin,.051)
-     light([222,358],10)
-   }
+   ribs(8,496,0,66,19,pearl)
  }else if(type===supplies){
    header(rust,71)
    rail(143,356,78,iron)
@@ -525,11 +516,10 @@ export function navesTrim(id,b,depth){
  }else if(type===endWall){
    const dark=id==='peral-pizarra',colored=dark||id==='galileo-rojo'
    if(colored){
-     header(red,7);ribs(3,506,8,dark?210:156,27,dark?iron:'#a43428')
+     header(red,7);ribs(3,506,8,dark?210:156,27,dark?'#4d7c79':'#a43428')
    }else{
      const n=id==='galileo-lateral'?8:4
-     posts('#cdcac4',Array.from({length:n-1},(_,i)=>(i+1)*512/n),n===8?66:2,255,4)
-     if(n===8)header(steel,66)
+     if(n===8)header(steel,66);else posts('#cdcac4',Array.from({length:n-1},(_,i)=>(i+1)*512/n),2,255,4)
    }
  }
  // The support arms all terminate under the same sheet.

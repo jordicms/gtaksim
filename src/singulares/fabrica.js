@@ -1,7 +1,7 @@
 // La fábrica de Lacus y Jobelsa, en la N-340 (finca 740). Cubierta en diente de sierra
 // leída en la ortofoto; frentes, rótulos y chapa, de la foto del Catastro. Los patios
 // de atrás no salen en ninguna foto: su muro blanco es estimado.
-import data from '../../data/benicassim.json' with {type:'json'}
+import {naves} from './naves.js'
 
 const F='Catastro, foto de fachada, y ortofoto PNOA',E='Ortofoto PNOA. Fachada estimada'
 const blanco='#f1f0ea',bloque='#e6e5de',chapa='#f6f6f2',azul='#7fb4d2',gris='#7f97a6',negro='#34383a'
@@ -15,7 +15,7 @@ const filas=[]
 const lado=(p,i)=>{const a=p[i],b=p[(i+1)%p.length];return {a,b,l:Math.hypot(b[0]-a[0],b[1]-a[1])}}
 // `caras`: por número de lado, lo que lleva. Las demás van con el muro liso.
 function edificio(bu,comun,caras,fuente=()=>E){
- const {p,levels}=data.buildings[bu],n=p.length,lejos=[0,Math.floor(n/3),Math.floor(2*n/3)]
+ const {p,levels}=naves[bu],n=p.length,lejos=[0,Math.floor(n/3),Math.floor(2*n/3)]
  const base={ground:[],plain:true,lightJoinery:true,trim:'#dcdbd4',tone:blanco,...comun}
  const orden=[...new Set([0,...Object.keys(caras).map(Number)])]
  orden.forEach((i,k)=>{

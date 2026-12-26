@@ -275,6 +275,7 @@ export function recipe(group,cx,cz,height,edge,survey){
        if(f.module&&(f.style!=='side'||!block.home)){
          // Continue the same finish around the sides at every distance.
          block.home=block.family??{tint:f.tint,band:homeBand(f)}
+         if(cover?.own)block.home={...block.home,tint:cover.body}
        }
        if(f.style==='school'||f.style==='side')continue
        // A first vertex at the downhill end of a long parcel can put the

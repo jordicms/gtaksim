@@ -6,14 +6,29 @@ import {fittings} from './contact.js'
 // Object3Ds (including matrices and event state) for every static prop.
 const position=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3()
 const axis=new T.Vector3(),tilt=new T.Quaternion(),pose=new T.Matrix4()
+// Lo que comparten las piezas de una malla: su postura de partida, en una sola tabla,
+// y el aviso de que se suelta. Una matriz y un aviso por pieza eran decenas de miles.
+const comunes=new WeakMap()
+function comun(mesh){
+ let c=comunes.get(mesh)
+ if(!c){
+   c={posturas:new Float32Array(mesh.instanceMatrix.array.length),sueltan:[]}
+   comunes.set(mesh,c)
+   mesh.addEventListener('dispose',()=>{for(const f of c.sueltan)f()})
+ }
+ return c
+}
+const partida=new T.Matrix4()
 export function bindProp(mesh,i,matrix,registry){
- const {12:x,14:z}=matrix.elements
+ const {12:x,14:z}=matrix.elements,{posturas,sueltan}=comun(mesh)
  const kind=mesh.geometry.name
- const release=registry.register(kind,x,z,Math.atan2(matrix.elements[8],matrix.elements[10]),o=>{
-   if(!o.hit)mesh.setMatrixAt(i,matrix)
+ posturas.set(matrix.elements,i*16)
+ sueltan.push(registry.register(kind,x,z,Math.atan2(matrix.elements[8],matrix.elements[10]),o=>{
+   partida.fromArray(posturas,i*16)
+   if(!o.hit)mesh.setMatrixAt(i,partida)
    else{
      const lift=kind==='Boreal'?.39:kind==='Banco'?.33:kind==='Bolardo'?.08:.235
-     matrix.decompose(position,rotation,scale)
+     partida.decompose(position,rotation,scale)
      position.set(o.p[0],o.broken?-500:position.y+lift*Math.sin(o.tilt),o.p[1])
      axis.set(-Math.cos(o.dir),0,-Math.sin(o.dir))
      tilt.setFromAxisAngle(axis,o.tilt).multiply(rotation)
@@ -21,8 +36,7 @@ export function bindProp(mesh,i,matrix,registry){
    }
    mesh.instanceMatrix.needsUpdate=true
    mesh.boundingSphere=null
- })
- mesh.addEventListener('dispose',release)
+ }))
 }
 
 export function effects(scene,height){

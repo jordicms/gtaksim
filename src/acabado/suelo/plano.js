@@ -62,8 +62,8 @@ export function ejesDe({viario,town,castello}){
      lista.push(ejeCastello(castello,fila,de('castello',null,medio),lista.length*37.3))
    }
    // Vías que el juego pinta de corrido y sin medir: su eje lo trae la ficha.
-   for(const {id,p,w,acera=0} of calle.suelo?.ejes??[])
-     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>false}))
+   for(const {id,p,w,acera=0,sinRigola=false} of calle.suelo?.ejes??[])
+     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>sinRigola}))
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
@@ -211,7 +211,8 @@ export function* orientando(geometry,ejes,calzada=false){
 export function rellenos(...a){const g=rellenando(...a);for(;;){const r=g.next();if(r.done)return r.value}}
 // Lo mismo por pasos cortos, para levantarlo en marcha.
 export function* rellenando(ejes,calle,tapado,height){
- const pos=[],color=[],{suelo={}}=calle,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
+ // `relleno`: hasta cuántos metros de la acera. Donde hay jardines, pocos o nada.
+ const pos=[],color=[],{suelo={}}=calle,hondo=suelo.hondo??suelo.relleno??13,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  const deOtra=(x,z)=>ejes.cerca(x,z).some(e=>{if(!e.dueno||e.dueno===calle)return false;const h=e.proyectar(x,z),k=h.offset<0?-1:1;return Math.abs(h.offset)>h.d-.05&&h.d<e.fuera(h.s,k)})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
@@ -221,7 +222,7 @@ export function* rellenando(ejes,calle,tapado,height){
      // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
      const s=e.largo*i/n,sin=suelo.vias&&!suelo.soloAceras&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
-     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+(suelo.hondo??13);d+=.3){
+     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+hondo;d+=.3){
        const [x,z]=en(d)
        if(invade(x,z))break
        if(tapado(x,z,0)){D=d+.2;break}

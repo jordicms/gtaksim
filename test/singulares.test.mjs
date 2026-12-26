@@ -9,9 +9,11 @@ import {limitesGrandes,cortesGrandes} from '../src/singulares/cierres.js'
 import {limitesCampo,cortesCampo} from '../src/singulares/campo/cierres.js'
 import {nichosVistos,tumbas,cipreses} from '../src/singulares/cementerio.js'
 import {casasCampo} from '../src/singulares/campo/vistas.js'
-import {abiertos} from '../src/singulares/suelos.js'
+import {alzadosAnexos} from '../src/singulares/anexos/alzados.js'
+import {abiertos,terrazas} from '../src/singulares/suelos.js'
 import {sierra} from '../src/singulares/sierra.js'
 import {openCourt} from '../src/civic.js'
+import {naves} from '../src/singulares/naves.js'
 import {segment} from '../src/geo.js'
 import {dosCaras} from '../src/art.js'
 import {celdas as grandes} from '../scripts/singulares/grandes.mjs'
@@ -25,6 +27,9 @@ const suelo=data.buildings.flatMap((b,i)=>openCourt(b)?[i]:[]),alzados=[...alzad
 const dentro=(x,z)=>fincas.some((p,i)=>x>caja[i][0][0]&&x<caja[i][0][1]&&z>caja[i][1][0]&&z<caja[i][1][1]&&dentroDe(p,x,z))
 const {s,buildings}=zona('Singulares',{alzados,limites:[...limitesGrandes,...limitesCampo],cortes:[...cortesGrandes,...cortesCampo],dentro,celdas,abiertos:suelo,
  ajenos:[...suelo,3720,3721,3722,3723]})
+test('Singulares · los contornos copiados de la fábrica son los del mapa',()=>{
+ for(const [i,{p,levels}] of Object.entries(naves))assert.deepEqual([p,levels],[data.buildings[i].p,data.buildings[i].levels],i)
+})
 test('Singulares · cada contorno que pasa a ser suelo existe y no se levanta',()=>{
  for(const k of abiertos){
    const l=data.buildings.filter(b=>b.p[0]+'/'+b.p.length===k)
@@ -68,4 +73,16 @@ test('Singulares · los rótulos se leen derechos por las dos caras',()=>{
    assert.equal(cara,t<6?1:-1)
    for(const k of [a,b,c])assert.equal(uv.getX(k),cara>0?(X(k)+2)/4:(2-X(k))/4)
  }
+})
+test('Singulares · los cuerpos traseros llevan su propia cubierta y los contornos a ras de suelo no se levantan',()=>{
+ const caras=new Map()
+ for(const [i,cara]of alzadosAnexos)caras.set(i,(caras.get(i)??new Set()).add(cara))
+ assert.ok(caras.size>200,caras.size)
+ for(const [i]of caras)assert.ok(!openCourt(data.buildings[i]),i)
+ for(const k of terrazas){
+   const b=data.buildings.find(b=>b.p[0]+'/'+b.p.length===k)
+   assert.ok(b&&openCourt(b),k)
+ }
+ // El hotel Trinimar (del 13384 al 13393) ya estaba hecho a mano: ninguna ficha general lo tapa.
+ for(let i=13384;i<13394;i++)assert.ok(!caras.has(i),i)
 })

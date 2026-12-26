@@ -26,6 +26,9 @@ import {crowd} from './litoral.js'
 import * as T from 'three'
 import {buildWorld} from './world.js'
 import {guardado} from './guardado.js'
+import {prensa} from './prensa.js'
+import {laminas} from './art.js'
+import {aprietaMallas} from './packSurface.js'
 import {trabajador} from './trabajador.js'
 import {contactShadow} from './actors.js'
 import {diff,move,sin,PI} from './sim.js'
@@ -88,6 +91,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  for(const m of scene.children)if(m.isInstancedMesh&&m.frustumCulled){
    m.computeBoundingSphere();if(m.boundingSphere.radius<540)culled.push(m)
  }
+ if(mobile)aprietaMallas(scene,world.mountains)
  const rounds=new Float64Array(culled.length*4),sways=new Set()
  culled.forEach((m,i)=>{
    const {center,radius}=m.boundingSphere||m.geometry.boundingSphere
@@ -96,6 +100,8 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  })
  // En el móvil, lo que queda lejos se guarda comprimido.
  const guarda=mobile?guardado(culled,trabajador.pide):null
+ // Y las láminas grandes pasan a ocupar la cuarta parte en la gráfica.
+ const aprieta=mobile?prensa(renderer,laminas,trabajador.pide):null
  // Static batches above store world-space bounds. The articulated doors
  // have local bounds, which Three transforms with their parent at draw time.
  const shutter=s.bayDoor&&shutters(scene,upper)
@@ -324,6 +330,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    // costaba más que la cuenta.
    // En el móvil, un cuarto en cada cuadro; de golpe si se ha saltado de sitio.
    guarda?.paso(x,z,alcance+(flying||arrival?1100:0))
+   aprieta?.paso()
    const salto=Math.hypot(x-vistoX,z-vistoZ)>9||!mobile||air!==0?1:4
    vistoX=x;vistoZ=z;tanda=(tanda+1)%4
    for(let i=salto===1?0:tanda,j=i*4;i<culled.length;i+=salto,j+=salto*4){
@@ -391,9 +398,9 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    return [(point.x+1)*innerWidth/2,(1-point.y)*innerHeight/2]
  }
  let preview
- const api={menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,
+ const api={menosPuntos,draw,travel,resize,adapt,project,scene,camera,renderer,stream:world.stream,signs:world.signs,sitios,antelar,envio,guarda,aprieta,
    restored(){
-     post.resize(false)
+     post.resize(false);aprieta?.restaura()
      sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.needsUpdate=true
      reflectionsAt.release()
      mirrors.reset()

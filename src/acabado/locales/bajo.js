@@ -208,8 +208,10 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
  const amueblar=()=>{
    const azar=azarDe(panel+'sala'),l=Math.max(-W/2+.06,Math.min(...grandes.map(o=>o.l))-.35),r=Math.min(W/2-.06,Math.max(...grandes.map(o=>o.r))+.35)
    ti.hueco(Math.min(...grandes.map(o=>o.l)),Math.max(...grandes.map(o=>o.r)),Math.min(...grandes.map(o=>o.b)),Math.max(...grandes.map(o=>o.t)))
-   interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,D:portal?1.9:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:portal?'portal':familia(store.trade),oficio:portal?'portal':store.trade,azar,fino,lejos,puerta:entrada,
-     tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62'),
+   // Tras un portal o la ventana de una casa no hay tienda: un zaguán en penumbra.
+   const sala=portal?{D:2.5,tipo:'zaguan',oficio:'zaguan',tonos:[],acento:'#cfc6b6'}:{D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:familia(store.trade),oficio:store.trade,
+     tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62')}
+   interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,...sala,azar,fino,lejos,puerta:entrada,
      ventanas:ventanas.filter(v=>v[1]>.45)})
    return ti.geometrias().fondo
  }
