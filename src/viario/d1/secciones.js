@@ -10,7 +10,7 @@ export const enD1=(x,z)=>x>=-1620&&x< -900&&z>=360&&z<720
 const rural=w=>[w,0,0,'b1']
 export const perfiles=new Map([
  // Ramal de la Comba, carretera del Desert y el camino de festivales.
- [1150499669,[5.76,0,3.98,'b1']],[33181252,[5.76,4.21,3.98,'b1']],[24277288,[6.04,0,0,'b1-arcen']],
+ [1150499669,[5.76,0,3.98,'b1']],[33181252,[5.76,4.21,3.98,'b1']],[24277288,[4.4,0,0,'b1-arcen']],
  [24277651,rural(9.38)],[via,rural(10.16)],[descenso,rural(9.17)],[desert,rural(6.51)],
  [586081318,rural(6.63)],[1553629398,b1.get(1553629398)],
  [133524490,rural(5.56)],[133524481,rural(5.34)],[23972585,rural(4.41)],

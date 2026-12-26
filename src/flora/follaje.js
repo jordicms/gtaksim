@@ -77,7 +77,7 @@ export function ramo(c,w,h,tipo){
    }
  }
 }
-export const mapaRamo=(tipo,lado=512)=>{const t=lamina((c,w,h)=>ramo(c,w,h,tipo),lado);t.name='Ramo · '+tipo;return t}
+export const mapaRamo=(tipo,lado=512)=>{const t=lamina((c,w,h)=>ramo(c,w,h,tipo),lado,lado,{tipo,lado});t.name='Ramo · '+tipo;return t}
 
 // Malla con normales propias. `tono` oscurece lo hondo de la copa.
 export class Malla{

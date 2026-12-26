@@ -2,6 +2,7 @@ import {buildingIndex,clamp,lineX,segment} from './geo.js'
 import {footprint,localPoint,offset} from './ratlla.js'
 import {medidoDSur} from './parcelasD/sur/ferrandis.js'
 import {avenidaECentro} from './parcelasE/centro/avenida.js'
+import {vallaVista} from './singulares/ferrandis.js'
 
 export const start=1045,end=2805.5
 export const eurosolTower=[1919,66]
@@ -96,7 +97,7 @@ export function terrersPlan(map,obstacles=[],parked=[]){
    if(buildings(x,t,.9)||nearest(other,x,t,1.77)||nearest(paths,x,t,1.81))continue
    const type=z<1175?'white':z<1350?'hedge':z<1524?'slats':z<1875?'stone':
     z>2550&&z<2650?'brick':j%63<18?'bars':j%63<42?'white':'slats'
-   fences.push({a,b,z,d,side,type})
+   fences.push({a,b,z,d,side,type,vista:vallaVista(side,z)})
    panel(a,b,d,.132,'enclosure')
  }
  for(let z=1052,i=0;z<end-7;i++,z+=z<2073?6.51:6.14){

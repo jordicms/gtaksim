@@ -14,7 +14,8 @@ export function marcasLote({viario,strip,paint}){
    }
    // Líneas de borde donde no hay bordillo ni acera.
    if(kind==='b1-arcen')for(const k of [-1,1])for(let s=0;s<l;s+=6){
-     linea(at(s,k*(w/2-.18)),at(Math.min(l,s+6),k*(w/2-.18)),.12)
+     const d=k*((r.arcen??w/2)-.18)
+     linea(at(s,d),at(Math.min(l,s+6),d),.12)
    }
    for(const b of r.bays){
      const {k,lo,hi}=b,d=k*(w/2+.033)

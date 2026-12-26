@@ -1,0 +1,14 @@
+[
+{"id":"lacus-nacional","camara":[-1254,3.2,2352],"mira":[-1318,4,2300],"campo":58},
+{"id":"lacus-jardin","camara":[-1272,2.6,2283],"mira":[-1330,4,2262],"campo":66},
+{"id":"fabrica-aire","camara":[-1210,70,2390],"mira":[-1370,2,2220],"campo":58},
+{"id":"fabrica-poniente","camara":[-1482,9,2150],"mira":[-1410,4,2240],"campo":62},
+{"id":"cementerio-aire","camara":[-1105,55,-930],"mira":[-1168,0,-1020],"campo":56},
+{"id":"cementerio-entrada","camara":[-1131,2.2,-1040],"mira":[-1150,2,-1045],"campo":64},
+{"id":"cementerio-patio","camara":[-1158,3.4,-1048],"mira":[-1185,1.5,-1036],"campo":66},
+{"id":"tanatorio","camara":[-1158,2,-916],"mira":[-1157,2,-935],"campo":66},
+{"id":"nave-verde","camara":[-1796,3,833],"mira":[-1822,3,808],"campo":62},
+{"id":"riego","camara":[-770,5,-2446],"mira":[-738,3,-2478],"campo":62},
+{"id":"modulos","camara":[-1280,4,1474],"mira":[-1304,2,1462],"campo":62},
+{"id":"pabellon-municipal","camara":[-690,18,-92],"mira":[-718,2,-52],"campo":60}
+]

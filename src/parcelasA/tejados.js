@@ -29,7 +29,7 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
  // Ridge parallel to the street, as at the villa opposite the 6.
  // The solar modules use the roof slope, also at the lowest LOD.
  if(f.ridge){
-   const [d,rise,apex=d*.5,eave=.455,tint='#f2d5b5',array,left=0,right=0]=f.ridge
+   const [d,rise,apex=d*.5,eave=.455,tint='#f2d5b5',array,left=0,right=0,cubre='tejas']=f.ridge
    const half=(a.length+left+right)/2,edge=half+eave*.476,centre=(right-left)/2
    const roof=(x,z,h=0)=>point(x+centre,height+.074+h+rise*(z<apex?(z+eave)/(apex+eave):(d+eave-z)/(d+eave-apex)),-z)
    const profile=(x,z)=>point(x+centre,height-.045,-z)
@@ -39,8 +39,8 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
      for(let j=0;j<n;j++)for(let k=0;k<m;k++){
        const p=(u,w)=>roof((u/n-.5)*edge*2,l+(r-l)*w/m,.075)
        const pts=[p(j,k),p(j+1,k),p(j+1,k+1),p(j,k+1)]
-       if(tiles)tile(tiles,'tejas',...pts,tint)
-       else quad(red,...pts)
+       if(tiles)tile(tiles,cubre,...pts,tint)
+       else quad(cubre==='tejas'?red:tint,...pts)
      }
      for(const side of [-1,1]){
        const u=side*edge,x=side*half,p=Math.max(l,0),q=Math.min(r,d)
@@ -52,7 +52,7 @@ export function roofline({slab,quad,repeat,panel},a,f,tiles){
    for(const z of [-eave,d+eave])quad(flashing,roof(-edge,z,-.022),roof(edge,z,-.022),roof(edge,z,.075),roof(-edge,z,.075))
    for(const z of [0,d])quad(tone,profile(-half,z),profile(half,z),roof(half,z),roof(-half,z))
    slab(trim,centre,height-.15,2*edge,.213,eave-.07,-.129)
-   if(tiles&&eave>.272){
+   if(tiles&&eave>.272&&cubre==='tejas'){
      const n=Math.max(2,Math.round(2*half/.169))
      for(let j=0;j<n;j++)slab('#b17049',centre+half*((j+.5)*2/n-1),height+.056,.098,.106,eave+.041,eave-.132)
    }

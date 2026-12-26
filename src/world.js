@@ -23,9 +23,11 @@ import {bloques} from './costa/roca.js'
 import {puesto} from './costa/playa.js'
 import {poolIndex} from './pools.js'
 import {streetGlow} from './lighting.js'
+import {anochece} from './calleviva/noche.js'
 import {catalog} from './shops.js'
 import {cityBlocks} from './cityBlocks.js'
 import {solares} from './acabado/solar.js'
+import {singulares} from './singulares/vista.js'
 import {stalls} from './shopStands.js'
 import {residentialAtlas} from './residentialAtlas.js'
 import {courtyards,footwayEdges} from './courtyards.js'
@@ -362,6 +364,7 @@ export function buildWorld(scene,map,height,props,options={}){
       lot.draw?.(lotView)
     }
     sueloCosturas(streetView,map.roads)
+    singulares(streetView)
   }
   if(town)castelloView({...shoreView,batch,breezes})
   if(town)eveningView({...shoreView,batch})
@@ -403,9 +406,11 @@ export function buildWorld(scene,map,height,props,options={}){
   const zones=residency({shopMap,props,height,edge,wallMap,materials,fronts,townMap:townMap(labels),...options})
   const poolAt=poolIndex(map)
   const area=region(map,height,mapIndex,edge,{...props,Seto:plants.Seto},soil,ocean.material.uniforms,poolAt,survey.trees,scene,options.small)
-  const stream=blockStream(scene,volumes,(root,group,cx,cz,size)=>{
+  const stream=blockStream(scene,volumes,function* (root,group,cx,cz,size){
     landmarks(root,cx,cz,size,height,materials)
-    const land=area(root,cx,cz)
+    yield
+    const land=yield* area.pasos(root,cx,cz)
+    yield
     if(land.p.length)land.paint(root,groundMap)
   },zones,!!map.airfield)
   for(let j=0;j<3;j++)pine(-8,-12-j*4,5+rng()*2)
@@ -511,7 +516,7 @@ export function buildWorld(scene,map,height,props,options={}){
   flat.flush(scene)
   promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
-  const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time)}
+  const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}
   const horizon=outerBlocks(scene,volumes,height,edge,stream,fronts)
   return {palms,updateBulbs,signs,horizon,farView,localShops,environment:materials.env,stream,signals,lights,windows,buildings,dome,ocean,obstacles,clubs,lampMat,mountains,glow,breezes}
 }

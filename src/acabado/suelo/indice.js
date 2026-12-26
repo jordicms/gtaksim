@@ -35,7 +35,8 @@ export function montar(ctx){
    const {x,z}=camera.position
    for(const q of sectores){
      const {min,max}=q.caja,d=Math.hypot(Math.max(0,min.x-x,x-max.x),Math.max(0,min.z-z,z-max.z))
-     if(!q.medido&&d<MIDE){q.medido=true;obra.poner(medir(q),d)}
+     // Vacía: en el móvil está guardada y aún no ha vuelto. Se mide a la próxima.
+     if(!q.medido&&d<MIDE){if(!q.g.attributes.position.array.length)continue;q.medido=true;obra.poner(medir(q),d)}
      else if(q.medido&&d>SUELTA){q.medido=false;if(q.g.attributes.calle)soltar(q)}
    }
  }

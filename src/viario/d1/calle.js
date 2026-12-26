@@ -21,6 +21,8 @@ export function configura(plan,map){
    if(r.p.length>2&&(r.left||r.right))r.walkProjection=proyeccionAcera(r)
    if(!r.left||!r.right)r.walkSide=r.left?-1:r.right?1:0
    r.tiles={color:'#c6c1b6'}
+   // Camino de Montemolino: sigue sin arcén en ../puntas y llega a ras.
+   if(r.id===24277288){r.arcen=3.02;r.cuts.push({s:r.length,width:.44,joined:true})}
  }
  // Las aceras anteriores de B1 y B2 llegan a ras del terreno. Lo
  // mismo ocurre en los tres empalmes al este y el lateral sur de

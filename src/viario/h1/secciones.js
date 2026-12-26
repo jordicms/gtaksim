@@ -92,8 +92,10 @@ const coche=(id,k,s,n=1)=>fila(id,k,s-2.95*n,s+2.95*n)
 export const aparcamiento=[
  ...[[43.5,1],[103,1],[342,-1]].map(([s,k])=>coche(barranquet,k,s)),...[[209,1],[226,1]].map(([s,k])=>coche(llimeres,k,s)),
  ...[[97,-1],[139,-1],[157,-1],[256,1],[273,1]].map(([s,k])=>coche(tarongers,k,s)),coche(mirador,1,132),
- ...[12,68,76,95,104,111,120].map(s=>coche(pobla,1,s)),coche(olivos,-1,112),coche(olivosO,1,38),coche(cerves,1,135),coche(cerves,-1,389,2),
- coche(piteres,-1,20),coche(piteres,1,60),coche(salzes,1,26),coche(tomillar,1,43,1.8),coche(arbocers,-1,41),
+ ...[12,68,76,95,104,111,120].map(s=>coche(pobla,1,s)),coche(olivos,-1,112),coche(olivosO,1,38),
+ // Hay otro coche en Cerves a 135 m, pero en esa curva la acera mide 70 cm y la taparía.
+ coche(cerves,-1,389,2),
+ coche(piteres,-1,20),coche(piteres,1,60),coche(salzes,1,26),coche(tomillar,1,43,1.8),coche(romeral,1,19.5),coche(arbocers,-1,41),
  // Baterías: la explanada de Cerves y el final de la avenida.
  bateria(cerves,1,12,31,4),bateria(pobla,1,224,241,4)
 ]

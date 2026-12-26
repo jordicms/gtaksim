@@ -51,6 +51,18 @@ for(const name of ['coches','lamina-coches','gente']){
  manifest[name]=hash
  sueltos[name]=bytes.toString('base64')
 }
+// El mapa, los modelos y el trabajador: dentro del archivo suelto y aparte en la
+// web. Llevan su huella en el nombre, así que al publicar otra versión solo se
+// baja lo que ha cambiado, y no se quedan en el texto de la página.
+const piezas={pack:data,levante:model,paseo,litoral:coast,workerCode:code}
+for(const [name,text] of Object.entries(piezas)){
+ const bytes=Buffer.from(text,'base64'),hash=createHash('sha256').update(bytes).digest('hex')
+ await writeFile('web/zones/'+hash+'.gz',bytes)
+ manifest[name]=hash
+}
+const dentro=Object.entries(piezas).map(([name,text])=>`window.${name}="${text}";`).join('')
+// Se piden en cuanto la portada está en pantalla, mientras llega el resto.
+const antes=`<script>{const e=document.getElementById('brisaCover'),vista=new Promise(r=>{if(e.complete)r();e.addEventListener('load',r);e.addEventListener('error',r);setTimeout(r,2500)});window.adelanto={};for(const [k,h] of ${JSON.stringify(Object.keys(piezas).map(k=>[k,manifest[k]]))})(adelanto[k]=vista.then(()=>fetch('./zones/'+h+'.gz',{priority:'low'}))).catch(()=>{})}</script>`
 const ktx=generateKTX()
 await writeFile('web/detalle.ktx2',ktx)
 await writeFile('web/rapier.gz',rapier)
@@ -60,11 +72,11 @@ const license='\n<!--\n'+await read('THREE-LICENSE.txt')+'\n'+await read('assets
 const app=['sw.js','manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png']
 for(const name of app)await copyFile((name.endsWith('.png')?'assets/':'src/')+name,'web/'+name)
 const install='<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0c1a23"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brisa"><link rel="apple-touch-icon" href="./icono-180.png"><link rel="icon" type="image/png" href="./icono-192.png">'
-const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";window.pack="${data}";window.levante="${model}";window.paseo="${paseo}";window.litoral="${coast}";window.workerCode="${code}";${extra}window.graphicsPack=${graphics};${optional};${script}`)+license
-await writeFile('Brisa.html',page(splash.offline,'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.modelosPack='+JSON.stringify(sueltos)+';window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
+const page=(screen,extra,head='')=>template.replace('<!--APP-->',()=>head).replace('<!--LOADING-->',()=>screen).replace('/*JS*/',()=>`window.physicsRevision="${createHash('sha256').update(rapier).digest('hex').slice(0,12)}";${extra}window.graphicsPack=${graphics};${optional};${script}`)+license
+await writeFile('Brisa.html',page(splash.offline,dentro+'window.roofPack="data:image/webp;base64,'+roofs.toString('base64')+'";window.fieldPack="data:image/webp;base64,'+fields.toString('base64')+'";window.reliefPack="data:image/webp;base64,'+surfaces.toString('base64')+'";window.rapierPack="'+rapier.toString('base64')+'";window.modelosPack='+JSON.stringify(sueltos)+';window.ktx="'+gzipSync(ktx).toString('base64')+'";'))
 await writeFile('Brisa-Diagnostico.html',(await read('Brisa.html')).replace('<body>','<body data-diagnostic>'))
-await writeFile('web/index.html',page(splash.online,'window.zones='+JSON.stringify(manifest)+';',install))
-console.log(Object.keys(manifest).length-Object.keys(sueltos).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
+await writeFile('web/index.html',page(splash.online+antes,'window.zones='+JSON.stringify(manifest)+';',install))
+console.log(Object.keys(manifest).length-Object.keys(sueltos).length-Object.keys(piezas).length+' sectores con detalles · '+ktx.length+' bytes KTX2')
 const studio=await build({entryPoints:['src/estudio.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const viewer=(await read('src/estudio.html')).replace('/*LOADING_CSS*/',()=>splash.css)
  .replace('<!--LOADING-->',()=>splash.collection).replace('/*ESTUDIO*/',()=>`window.litoral="${coast}";${studio.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}`)

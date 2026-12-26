@@ -43,6 +43,7 @@ import {woodwork} from './contraventanas.js'
 import {stationDetails} from './anden.js'
 import {lozenges} from './rombos.js'
 import {roofline} from './tejados.js'
+import {sierra} from '../singulares/sierra.js'
 import {hall} from './central.js'
 import {loggias} from './terrazas.js'
 import {dist} from '../geo.js'
@@ -455,6 +456,7 @@ export function elevationWall(walls,tiles,block,i,f,bay){
  if(f.lozenges)lozenges(paint,a,f,far)
  if(f.archMould)archMould(paint,a,f.archMould,far)
  if(f.frontons||f.ridge||f.pitch||f.hip||f.lean||f.flues||f.solar||f.tribune)roofline(paint,a,f,tiles)
+ if(f.sierra)sierra(paint,block,f.sierra,!!tiles)
  if(f.cartouche){
    const z=.159,y=height+.636,r=.392
    for(let j=0;j<20;j++){

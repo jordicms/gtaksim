@@ -3,6 +3,7 @@ import * as T from 'three'
 import catalogo from '../../../data/locales.json' with {type:'json'}
 import {axes} from '../../parcelasA/relieve.js'
 import {profileTrim} from '../../profileTrim.js'
+import {platePosition,plateMount} from '../../fronts.js'
 import {levantar,levantando,horario,abierto,azarDe} from './bajo.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
@@ -31,7 +32,9 @@ export const CABEN=90
 // `portales`, las demás caras de esos locales entran como portal o vivienda.
 const suyas=calles.filter(c=>c.locales),duenos=new Map(catalogo.map(r=>[r.id,suyas.filter(c=>c.locales.direccion.test(r.address||''))]).filter(([,l])=>l.length))
 const vueltas=new Set(suyas.flatMap(c=>c.locales.vueltas??[])),esquinas=new Set(suyas.flatMap(c=>c.locales.esquinas??[]))
-const portales=new Set(suyas.filter(c=>c.locales.portales))
+// Portales, garajes y viviendas que comparten paño con un local: se levantan sin
+// el interior de una tienda. La ficha los nombra, o los toma todos con `true`.
+const portales=new Set(suyas.flatMap(c=>Array.isArray(c.locales.portales)?c.locales.portales:[])),todos=new Set(suyas.filter(c=>c.locales.portales===true))
 const enMarco=(id,[x,,z])=>duenos.get(id).some(c=>falta(x,z,c.marco)<20)
 
 // Donde el pie de la fachada no es el de la planta (calles en cuesta), el dibujo
@@ -43,12 +46,19 @@ function escaparate(bloque,i,store,bottom,headroom){
  const h=cara.bottom+((cara.lintel??bloque.base+bloque.h)-cara.bottom)/(cara.levels??bloque.levels)-bottom-headroom
  return h>2?h:undefined
 }
+// La placa de la calle va atornillada sobre el local y sigue siendo la de antes.
+// Su centro y su canto de arriba, vistos desde el local: [u, y].
+function placaDe(bloque,front,largo,x,suelo){
+ if(front.plate==null)return
+ const pie=front.bottom??bloque.base,primera=pie+((front.lintel??bloque.base+bloque.h)-pie)/(front.levels??bloque.levels)
+ return [(platePosition(front,largo).t-.5)*largo-x,primera+plateMount(front,largo).top-suelo]
+}
 // Marco y medidas de cada local de la calle, tal como los pone el juego.
 export function localesDe(bloque){
  const out=[]
  for(const [i,front] of Object.entries(bloque.fronts??{}))for(const store of front.stores??[]){
-   const portal=!!store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id)
-   if(!duenos.has(store.id)||!(store.elevation>=0)||portal&&!duenos.get(store.id).some(c=>portales.has(c)))continue
+   const vuelta=!!store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id),portal=portales.has(store.panel)||vuelta
+   if(!duenos.has(store.id)||!(store.elevation>=0)||vuelta&&!portales.has(store.panel)&&!duenos.get(store.id).some(c=>todos.has(c)))continue
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
    const W=store.right-store.left,planta=top-bottom-headroom,alto=escaparate(bloque,i,store,bottom,headroom)??planta,H=Math.max(planta,alto),x=(store.left+store.right)/2-a.length/2
@@ -57,7 +67,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,portal,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -209,6 +219,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    p.copy(x).sub(l.O)
    const u=p.dot(l.U),v=p.dot(l.V),y=p.y
    if(Math.abs(u)>l.W/2+(suelta?-.01:.03)||y<-.35||y>l.H+(suelta?.02:.035)||v<PLANO_VIEJO*(suelta?-1:1))return false
+   if(l.placa&&!suelta&&v>.06&&Math.abs(u-l.placa[0])<.7&&y>l.placa[1]-.47&&y<l.placa[1]+.03)return false
    return v<.47||y>1.9&&v<1.75
  }
  function buscar(root){

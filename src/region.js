@@ -8,7 +8,7 @@ import {cercaPretil} from './viario/c9/rasante.js'
 import {cercaTalud} from './viario/c8/terraplen.js'
 import {lotPlan,keepLine} from './parcelasA/parcelas.js'
 import {lotColours} from './parcelasA/suelo.js'
-import {exteriors} from './parcelasA/exterior.js'
+import {cierres} from './parcelasA/exterior.js'
 import {besideWalls} from './costuras/copas.js'
 import {landscape,terrainBed,smoothSlope} from './terrain.js'
 import {labra} from './suelo.js'
@@ -24,6 +24,8 @@ import {woodland,species} from './forest.js'
 import {piscinas} from './laderas/piscinas.js'
 import {laderas} from './laderas/plan.js'
 import {bancal,senda} from './laderas/vista.js'
+import {escaleras,escalera} from './calleviva/escaleras.js'
+import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
@@ -72,7 +74,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -135,8 +137,14 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const [k,p]of map.features||[])at(...p).features.push([k,p])
  for(const t of laderas(map).muros)at(...t.medio).bancales.push(t)
  for(const t of laderas(map).sendas)at(...t.medio).sendas.push(t)
+ for(const t of escaleras(map))at(t.x,t.z).escaleras.push(t)
+ for(const t of luces(map))at(t.x,t.z).luces.push(t)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
- return function build(root,cx,cz){
+ // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
+ const build=(...a)=>{const p=pasos(...a);let r;do r=p.next();while(!r.done);return r.value}
+ build.pasos=pasos
+ return build
+ function* pasos(root,cx,cz){
   const cell=at(cx,cz),rng=random((cx*151+cz*12327)>>>0),b=new Batch(root,1e8)
   const ground=new Surface(),forest=trees(root),taludes=[]
   ground.luces=[]
@@ -184,6 +192,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width)
   }
   for(let z=cz;z<cz+SIZE;z+=6){
+   yield
    const right=Math.min(cx+SIZE,Math.max(edge(z),edge(z+6))-21)
    for(let x=cx;x<right;x+=6){
     const u=x+3,v=z+3,alt=height(u,v),k=kindAt(u,v)||(alt>127&&u<-1760?(Math.sin(u*.023)+Math.cos(v*.024)+Math.sin((u+v)*.039)>-.49?'forest':'scrub'):null)
@@ -243,7 +252,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(tx,tz,k==='orchard'?3.76:k==='scrub'?1.5+rng():4.5+rng()*4.6,k)
    }
   }
+  let vuelta=0
   for(const [k,a,d] of cell.lines){
+   if(++vuelta%25===0)yield
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
@@ -283,11 +294,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }
   }
   for(const [k,[x,z]]of cell.features){
+   if(++vuelta%25===0)yield
    if(viario&&(k==='traffic_signals'||k==='bus_stop')&&viario.sites.some(t=>
      (t.kind==='signal'||t.detail==='bus')&&Math.abs(t.p[0]-x)<10&&Math.abs(t.p[1]-z)<10))continue
    const y=height(x,z)
    if(manual(x,z)||setbacks?.reserved(x,z,.427)||solid(x,z,.12)||roadAt(x,z,-.57))continue
-   const rod=(c,h,w)=>b.add(tube,c,x,y+h*.5,z,w,h,w)
+   // El suelo dibujado queda algo por debajo de la cota: el tubo baja hasta él.
+   const hunde=Math.max(0,y-terrainBed(x,z,pt,height.corridor))+.03,rod=(c,h,w)=>b.add(tube,c,x,y+(h-hunde)*.5,z,w,h+hunde,w)
    if(k==='tree')tree(x,z,6+rng()*2)
    if(k==='bench')b.add(props.Banco,0xffffff,x,y,z,1,1,1)
    if(k==='bollard')b.add(props.Bolardo,'#444d52',x,y,z,.08,.83,.08)
@@ -309,11 +322,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){
+    if(++vuelta%25===0)yield
     if(detailed(x,z)||canopy.some(([u,v])=>(x-u)**2+(z-v)**2<15))continue
     tree(x,z,h,'garden')
   }
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
   for(const {x,z,h,r,kind,width} of medidos||[]){
+    if(++vuelta%25===0)yield
     if(enPlataforma(x,z,Math.max(1,r))||enSenda(x,z,.3)||reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
     canopy.push([x,z,r*2.3,kind])
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
@@ -321,30 +336,44 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   // Con su propio azar, para no mover el resto de lo plantado.
   const matas=random((cx*389+cz*911+17)>>>0)
-  for(const [x,z] of taludes)matorral(x,z,height,matas,(u,y,v,h,w)=>{
-    if(!solid(u,v,h)&&!roadAt(u,v,h+.3)&&!enPlataforma(u,v,.6)&&!enSenda(u,v,.3))forest.add(u,y,v,h,'scrub',w)
-  })
+  for(const [x,z] of taludes){
+    if(++vuelta%10===0)yield
+    matorral(x,z,height,matas,(u,y,v,h,w)=>{
+      if(!solid(u,v,h)&&!roadAt(u,v,h+.3)&&!enPlataforma(u,v,.6)&&!enSenda(u,v,.3))forest.add(u,y,v,h,'scrub',w)
+    })
+  }
   if(cell.oldFence)oldFence(cell.oldFence,b,foliage,props,height)
-  for(const [wall,i,n,step]of cell.walls)gardenDivider(wall,i,n,step,b,foliage,height,props)
-  const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length?new Surface():null
+  for(const [wall,i,n,step]of cell.walls){if(++vuelta%8===0)yield;gardenDivider(wall,i,n,step,b,foliage,height,props)}
+  yield
+  const cama=(x,z)=>terrainBed(x,z,pt,height.corridor),piedra=medidos||cell.bancales.length||cell.sendas.length||cell.escaleras.length?new Surface():null
   // Hasta aquí llega la rejilla del terreno; los bancales no se alisan con ella.
   ground.rejilla=ground.p.length/3
-  for(const t of cell.bancales)bancal(piedra,t,cama,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.8),(...q)=>ground.quad(...q,green[kindAt(...t.medio)]||'#b8ac88'))
+  for(const t of cell.bancales){yield;bancal(piedra,t,cama,(x,y,z,h)=>forest.add(x,y,z,h,'scrub',.8),(...q)=>ground.quad(...q,green[kindAt(...t.medio)]||'#b8ac88'))}
+  yield
   for(const t of cell.sendas)senda(piedra,t,cama)
+  yield
+  for(const t of cell.escaleras)escalera(piedra,t,cama,foliage)
+  if(cell.luces.length){
+   for(const t of cell.luces)aplique(t,foliage)
+   const m=mallaDeLuces(cell.luces,cama,small);if(m)root.add(m)
+  }
   if(cell.pools.length){
     const basins=poolGeometry(cell.pools,(x,z)=>terrainBed(x,z,pt,height.corridor),
       ring=>town?.parque?.poolFloor(ring,height)??town?.ocio?.poolFloor(ring,height)??pinar?.poolFloor(ring),town?.parque?.wavePool,edges,furnishWater(b,foliage),piedra)
     const mesh=basins.flush(root)
     if(mesh&&sea)mesh.material.onBeforeCompile=shader=>poolFinish(shader,sea)
   }
+  yield
   limestone(piedra,root)
+  yield
   const trim=cell.plots.length||cell.entrances.length||cell.lots.length?fenceDetails(root):null
-  if(cell.lots.length)exteriors(cell.lots,b,trim,height,root,besideWalls(forest,solid),foliage,props)
+  if(cell.lots.length)yield* cierres(cell.lots,b,trim,height,root,besideWalls(forest,solid),foliage,props)
   const masonry=cell.entrances.length||cell.plots.some(t=>t.home)?{stonework:new Surface(),surface:new Surface(),tiles:new Surface()}:null
   if(cell.entrances.length){
     const row=cell.entrances.find(t=>t.j===1)
     const brick=row&&brickwork({height,scene:scene||props},[...row.walk[0],row.parts[0].angle],'#dcc192')
     for(const frame of cell.entrances){
+      yield
       if(frame.painter)steppedGarden(frame,b,trim,height,masonry.stonework,forest,props)
       else rocFront(frame,b,trim,props,height,brick,masonry.stonework)
     }
@@ -352,21 +381,29 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   }
   let facing
   for(const plot of cell.plots){
+    yield
     if(plot.yard){
       facing??=brickwork({height,scene:scene||props},plot.p,'#bc7859')
       setbackView(plot,b,trim,props,height,poolAt,solid,forest,facing,masonry)
     }else if(!plot.courts)gardenView(plot,b,foliage,props,height,poolAt,forest)
   }
+  yield
   if(masonry){
     limestone(masonry.stonework,root)
     numberTiles(masonry.tiles,root)
     if(masonry.surface.p.length)masonry.surface.flush(root,null,true).name='Patios · rampas'
   }
   facing?.finish(root)
+  yield
   if(cell.plots.length)patioView(cell.plots.filter(t=>t.courts),root,scene||props,b,foliage,props,height,poolAt,solid,forest)
+  yield
   trim?.flush()
+  yield
   forest.flush()
-  foliage.flush();b.flush()
+  yield
+  foliage.flush()
+  yield
+  b.flush()
   ground.paint=(root,grain)=>{
    const m=ground.flush(root,grain)
    if(cx< -1800)smoothSlope(m.geometry,cx,cz,SIZE,ground.rejilla)

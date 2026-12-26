@@ -317,7 +317,6 @@ export function retailBlocks(map,solid,labels=[]){
      wing(16870,2,'fo-corta')
      wing(16870,14,'fo-larga')
      wing(16872,1,'cierva-pares')
-     wing(16876,0,'cierva-rampa',undefined,1.22)
      wing(16876,17,'galileo-lateral')
    }else if(row.id==='benimat-gamma'){
      wing(16878,2,'galileo-rojo')

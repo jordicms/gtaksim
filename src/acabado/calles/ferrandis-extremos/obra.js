@@ -85,6 +85,9 @@ function* farolas({o,quita,height,tz,luces,small},{at},[z0,z1]){
 // Cada estilo: base [alto, tipo, color], lo de encima y si lleva seto detrás.
 const hierro='#3a4043',cal='#efeadd',barro='#cfae92'
 const ESTILOS={
+ // Entre la rotonda del Torreón y Z 397: los altos de src/corteView.js.
+ 'reja-corte':{base:[.77,O.liso,'#f1e6d2'],barras:[.86,1.71,'#6c7d7e']},'lamas-corte':{base:[1.13,O.liso,'#ae624e'],listones:[4,1.29,.166,'#844836']},
+ 'blanco-corte':{base:[.77,O.liso,cal],seto:1.75},'piedra-corte':{base:[.87,O.mamposteria,'#b57e63'],seto:1.85},
  stone:{base:[1.3,O.mamposteria,'#b59b80']},white:{base:[1.32,O.liso,cal],seto:1.95},garden:{base:[1.32,O.liso,cal],seto:2.4},hedge:{base:[.49,O.liso,cal],seto:1.8},
  timber:{base:[.71,O.mamposteria,'#b59b80'],listones:[4,.95,.225,'#82573a'],seto:1.95},scallop:{base:[.71,O.mamposteria,'#b59b80'],barras:[.8,1.75,hierro],seto:1.95},
  clay:{base:[.71,O.liso,barro],barras:[.8,1.75,'#d9bfa4']},peach:{base:[.71,O.liso,barro],barras:[.8,1.85,hierro],seto:1.95},iron:{base:[.71,O.liso,cal],barras:[.8,1.85,hierro],seto:1.95},picket:{base:[.71,O.liso,cal],tablas:[.8,1.85,'#f3f0e6'],seto:1.95},

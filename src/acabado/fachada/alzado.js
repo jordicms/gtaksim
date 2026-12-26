@@ -3,6 +3,7 @@ import {random} from '../../geo.js'
 import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
 import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
+import {heredado} from './heredado.js'
 import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
@@ -13,9 +14,9 @@ const cable='#2b2a29',blanco='#fff7e7',acero='#282b2d',entre=(n,a=1,b=Infinity)=
 // Elementos del registro que este constructor no sabe hacer. `shelter` y
 // `porticoSide` son porches abiertos: ahí no hay muro. Los de la última línea
 // son paredes enteras con su propio perfil: cuerpos que avanzan, porche en
-// esquina, dos hastiales, tapia con celosía.
+// esquina, dos hastiales, tapia con celosía, marquesina sobre postes.
 const ajenos=['storefront','colonnade','recesses','magna','wrap','drum','hall','lunas','continuation','rake','twin','vegas','curvedTerrace','classroom','stack','shelter','porticoSide',
- 'bays','cornerPorch','twinGable','screenWall','raconet']
+ 'bays','cornerPorch','twinGable','screenWall','raconet','flatPatio']
 export const apta=(spec,a)=>a.length>.12&&!ajenos.some(k=>spec[k])
 // Aparejos que dibuja el sombreador, por el nombre que llevan en el registro.
 const aparejos={ladrillo:0,sillar:1,travertino:2,azulejo:3,cuadro:3,laja:6,piedra:4,mamposteria:4,alicatado:5,flor:5}
@@ -93,6 +94,9 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  return {a,mitad,bajo,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
+// La pizarra se apunta con el color de su lámina antigua, que era casi negra:
+// sin la lámina hay que oscurecerla aquí.
+const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):c
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -110,7 +114,9 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
  if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
- const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c,...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
+ // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
+ if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
+ const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){
    const [c,v,w=.671,second=.248,lo=1,hi=levels]=spec.courses
@@ -120,6 +126,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const marca=hoja?([u,y])=>[hoja.u+hoja.du*Math.min(1,Math.max(0,(u+mitad)/length)),hoja.v+hoja.dv*Math.min(1,Math.max(0,(y-bajo)/(height-bajo)))]:()=>[-1,-1]
  // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
  const agujeros=[...huecos,...logias],corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
+ // Un trozo que sigue igual en la fila de encima crece con ella en vez de repetirse.
+ const abiertos=new Map(),pon=q=>k.cara(q.m,q.p,{c:q.c,de:q.de,uv:q.p.map(marca),a:1})
  const ys=corta([bajo,zocalo,height,...[...agujeros,...bandas].flatMap(h=>[h.b,h.t])],bajo,height)
  for(let j=1;j<ys.length;j++){
    const y=(ys[j]+ys[j-1])/2,tocan=[...agujeros,...bandas].filter(h=>y>h.b&&y<h.t)
@@ -128,10 +136,14 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
      const x=(us[q]+us[q-1])/2
      if(agujeros.some(h=>x>h.l&&x<h.r&&y>h.b&&y<h.t))continue
      const p=[[us[q-1],ys[j-1],0],[us[q],ys[j-1],0],[us[q],ys[j],0],[us[q-1],ys[j],0]]
-     const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared
-     k.cara(s.m,p,{c:s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono),de:s.de,uv:p.map(marca),a:1})
+     const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared,c=s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono)
+     const clave=us[q-1]+'/'+us[q],antes=abiertos.get(clave)
+     if(antes&&antes.p[2][1]===ys[j-1]&&antes.m===s.m&&antes.c===c&&antes.de+''===s.de+''){antes.p[2][1]=antes.p[3][1]=ys[j];continue}
+     if(antes)pon(antes)
+     abiertos.set(clave,{m:s.m,p,c,de:s.de})
    }
  }
+ abiertos.forEach(pon)
  for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:(u,y)=>marca([u,y])},cal)
  for(const h of huecos){
    const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
@@ -143,7 +155,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  yield
  if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.volado&&spec.ground&&!spec.liso&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo,c:mezcla(tono,.7),h:.2+r()*.22})
+ else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
  for(const [t,w,y,h,c,name] of spec.patches||[]){
    if(m.tienda&&y+h<level)continue
@@ -153,6 +165,12 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    for(const q of agujeros)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
    const {m:mat,...de}=name in aparejos?aplica(name):{m:PIEDRA}
    for(const [l,d] of trozos){
+     // Chapa ondulada: los nervios los pone el sombreador, como en las persianas.
+     if(name==='chapaVertical'){
+       const paso=Math.max(.24,2*mitad/300),n=x=>(x+mitad)/paso
+       k.cara(VARIO,[[l,y,.045],[d,y,.045],[d,y+h,.045],[l,y+h,.045]],{c,de:'lacado',uv:[[LAMAS,n(l)],[LAMAS,n(d)],[LAMAS,n(d)],[LAMAS,n(l)]]})
+       continue
+     }
      k.caja(mat,{u:(l+d)/2,y,w:d-l,h,v1:.04,b:mat===PIEDRA?.01:0,o:{c:name==='calado'?mezcla(c,.72):c,...de}})
      if(name==='calado')pano(k,[l,y+.02,.07],[d,y+.02,.07],h-.04,'calado',c)
    }
@@ -194,6 +212,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  sueltas(k,spec,m,r)
  anadidos(k,spec,m,r)
  yield
+ heredado(k,spec,m)
+ yield
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
  const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso}
@@ -216,7 +236,7 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
 function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
- const [c,,name]=spec.dado,recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+ const [claro,,name]=spec.dado,c=teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
@@ -269,7 +289,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  if(!n&&puerta)k.caja(PIEDRA,{u:x,y:b-.13,w:w+.2,h:.13,v0:v,v1:.1,b:.014,o:{c:'#b9b2a4'}})
  else if(!puerta||!balcon)k.caja(PIEDRA,{u:x,y:b-.055,w:w+.17,h:.055,v0:v,v1:.1,b:.01,o:{c:borde||cal}})
  // La habitación: paredes en penumbra detrás del cristal.
- const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||tipos[name]?.baja>=.99
+ const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||vida.chalet&&(name==='lamas'||name==='arco'&&w>1.7)||tipos[name]?.baja>=.99
  if(!ciego&&k.fino){
    const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
    // Junto a una esquina el fondo se recoge: si no, asoma por la fachada de al lado.
@@ -279,14 +299,16 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    k.cara(VARIO,[[l,b+.01,v-.05],[d,b+.01,v-.05],[Math.min(d,e),b+.01,f],[Math.max(l,i),b+.01,f]],{...o,c:'#4a3b2e'})
  }else if(name==='barras')k.cara(VARIO,[[l,b,v-.12],[d,b,v-.12],[d,t,v-.12],[l,t,v-.12]],{c:encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.3})
  const q={x,w,b,h:alto,v,name,paint,puerta,r,encendida,...!n&&puerta?{cortina:false}:{}}
- if(name==='portal'||name==='arco'&&puerta)portal(k,q)
+ // En un chalé, el arco ancho es el portón del garaje: tablas, sin cristal.
+ if(vida.chalet&&name==='arco'&&w>1.7)hojaLisa(k,{...q,name:'liston',h:alto-.02})
+ else if(name==='portal'||name==='arco'&&puerta)portal(k,q)
  else if(name==='arco'){ventana(k,{...q,name:'nogal'});if(metal)reja(k,h,metal[0]==='#'?metal:undefined)}
  else if(name==='persiana'){
    enrollable(k,x,w-.05,t-.01,v+.05,alto-.03,paint==='#ffffff'?'#ddd8cb':paint,r,VARIO,n?.05:.075)
-   for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'}})
+   for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'},sin:s<0?'ati':'atd'})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
- else if(name==='mallorquina')mallorquina(k,{...q,v:v+.09})
+ else if(name==='mallorquina'||vida.chalet&&name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet?.74:1.25})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)
@@ -310,6 +332,8 @@ function detalles(k,m,vida,r,spec){
  const {a:{at,level,levels},mitad,huecos,vuelos,bajo,tienda}=m
  const libre=(u,w,y,h)=>Math.abs(u)+w/2<mitad-.12&&![...huecos,...m.logias].some(q=>u+w/2>q.l-.16&&u-w/2<q.r+.16&&y+h>q.b-.1&&y<q.t+.12)&&
    !vuelos.some(([l,d,b,t])=>u+w/2>l-.1&&u-w/2<d+.1&&y+h>b-.1&&y<t+1.05)
+ // `chalet`: casa de urbanización. Ni cables, ni aparatos, ni antenas supuestas.
+ if(vida.chalet)return
  const y=level+.16,sin=k.fino&&!spec.liso&&!spec.glassReturn
  // Los cables corren sobre la imposta y se cortan en cada vuelo.
  if(vida.cables!==false&&sin&&mitad>1.2&&m.desde<1&&!m.volado){

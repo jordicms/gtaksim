@@ -1,4 +1,4 @@
-import {BufferAttribute} from 'three'
+import {BufferAttribute,BufferGeometry,Material,Sphere,StaticDrawUsage,Vector3} from 'three'
 
 // Static terrain only. Leave metre coordinates, texture coordinates,
 // and road data at full precision. WebGL expands the normalised short
@@ -53,4 +53,44 @@ export function packSurface(geometry){
    geometry.setAttribute(name,new BufferAttribute(next,w,normalized))
  }
  geometry.setIndex(new BufferAttribute(index,1))
+}
+
+// Lo mismo para el trabajador: entran los números sueltos de una malla y salen
+// ya juntos, con su índice y su esfera, listos para pasarlos sin copiarlos.
+export function compacta(data){
+ const g=new BufferGeometry()
+ for(const [name,array] of Object.entries(data))g.setAttribute(name,new BufferAttribute(array,name==='uv'?2:3))
+ packSurface(g);g.computeBoundingSphere()
+ const {center:c,radius}=g.boundingSphere
+ return {piezas:Object.entries(g.attributes).map(([name,a])=>[name,a.array,a.itemSize,a.normalized]),indice:g.index?.array,esfera:[c.x,c.y,c.z,radius]}
+}
+export function descompacta({piezas,indice,esfera}){
+ const g=new BufferGeometry()
+ for(const [name,array,n,normalized] of piezas)g.setAttribute(name,new BufferAttribute(array,n,normalized))
+ if(indice)g.setIndex(new BufferAttribute(indice,1))
+ g.boundingSphere=new Sphere(new Vector3(...esfera),esfera[3])
+ return g
+}
+
+// Lo que no pasa por los sectores llega con cada número entero: colores y normales se
+// guardan aquí en dos bytes, como los suyos, y lo que solo lleva colores suelta sus
+// coordenadas de lámina. Los rótulos no: su lámina llega al acercarse. `lisas`: mallas
+// con sombreador propio que tampoco las usan.
+// `aprieta=no` en la dirección lo deja como estaba, para comparar.
+const base=Material.prototype.onBeforeCompile
+export function aprietaMallas(scene,...lisas){
+ if(new URLSearchParams(globalThis.location?.search).get('aprieta')==='no')return 0
+ const usos=new Map();let ahorro=0
+ scene.traverse(o=>{if(o.geometry)usos.set(o.geometry,(usos.get(o.geometry)||0)+1)})
+ const peso=g=>[...Object.values(g.attributes),...g.index?[g.index]:[]].reduce((t,a)=>t+a.array.byteLength,0)
+ scene.traverse(o=>{
+   const g=o.geometry,m=o.material
+   if(!o.isMesh||o.isInstancedMesh||o.isBatchedMesh||o.isSkinnedMesh||usos.get(g)>1||Array.isArray(m)||g.groups.length||g.drawRange.count!==Infinity||Object.keys(g.morphAttributes).length)return
+   if(!Object.values(g.attributes).every(a=>a.isBufferAttribute&&!a.isInstancedBufferAttribute&&a.usage===StaticDrawUsage))return
+   const antes=peso(g)
+   if(g.attributes.uv&&(lisas.includes(o)||m.isMeshLambertMaterial&&m.vertexColors&&m.onBeforeCompile===base&&!Object.keys(m).some(k=>/map$/i.test(k)&&m[k]?.isTexture)))g.deleteAttribute('uv')
+   if(o.name!=='Mediterrani')packSurface(g)
+   ahorro+=antes-peso(g)
+ })
+ return ahorro
 }

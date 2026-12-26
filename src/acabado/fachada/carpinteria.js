@@ -9,6 +9,7 @@ export const tipos={
  carbon:{marco:'#34373b',baja:.22,lama:'#efe8d8'},cerrada:{marco:'#4a4643',baja:1,lama:'#ece5d5'},
  galeria:{marco:'#e6e1d5',baja:.7,lama:'#efe8d8',hojas:4},nogal:{marco:'#6f4a34',baja:.28,lama:'#d08a5e',madera:true},
  lacado:{marco:'#4a3a31',baja:.8,lama:'#a06a48'},sol:{marco:'#5e554a',baja:.97,lama:'#d7c5aa'},
+ acristalada:{marco:'#e6e6e0',baja:0,hojas:4,lisa:true,vidrio:MATE},
  oscura:{marco:'#4a4038',baja:0},mallorquin:{marco:'#80593f',baja:0,madera:true,estera:true},vitrinas:{marco:'#3b403f',baja:0,lama:'#efe8d8',lisa:true}
 }
 // Ventana o balconera en un plano: marco, hojas, cristal, visillo y persiana.
@@ -28,7 +29,7 @@ export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.
      if(u1-u0<.05||y1-y0<.05)continue
      const q=z=>[[u0,y0,z],[u1,y0,z],[u1,y1,z],[u0,y1,z]]
      k.cara(VARIO,q(v-.012),{c:cortina?(encendida?'#b09a78':'#8f897d'):encendida?'#8a7a66':'#3f3d3a',de:encendida?'encendido':'yeso',a:.45})
-     k.cara(VIDRIO,q(v),{a:1})
+     k.cara(e.vidrio??VIDRIO,q(v),{a:1,...e.vidrio&&{c:'#a9c0ba'}})
    }
    if(baja>.02)enrollable(k,x,w-.03,t-.01,v+.03,(h-.02)*baja,lama,r)
    return
@@ -43,7 +44,7 @@ export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.
    k.caja(m,{u:c,y:b+g,w:ancho-2*l,h:l+panel,v0:z-.035,v1:z-(panel>.2?.012:0),b:panel>.2?.026:0,o,sin:'aid'})
    const u0=c-ancho/2+l,u1=c+ancho/2-l
    if(u1-u0>.05&&y1-y0>.05){
-     k.cara(VIDRIO,[[u0,y0,z-.018],[u1,y0,z-.018],[u1,y1,z-.018],[u0,y1,z-.018]],{a:1})
+     k.cara(e.vidrio??VIDRIO,[[u0,y0,z-.018],[u1,y0,z-.018],[u1,y1,z-.018],[u0,y1,z-.018]],{a:1,...e.vidrio&&{c:'#a9c0ba'}})
      if(cortina)visillo(k,...j%2?[u1-(u1-u0)*lado,u1+.02]:[u0-.02,u0+(u1-u0)*lado],y0-.03,y1,z-.1,r,encendida)
    }
  }
@@ -62,8 +63,8 @@ export function enrollable(k,x,w,t,v,baja,color,r,m=VARIO,paso=.047){
  k.caja(VARIO,{u:x,y:t-n*paso-.03,w,h:.034,v0:v-.02,v1:v+.007,o:{c:mezcla(color,.8),de},sin:'tid'})
 }
 // Postigos de lamas fijas, cerrados sobre el hueco.
-export function mallorquina(k,{x,w,b,h,v,paint}){
- const c=paint&&paint!=='#ffffff'?mezcla(paint,1.25):'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
+export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca}){
+ const c=paint&&paint!=='#ffffff'?mezcla(paint,tono):blanca?'#dedbd2':'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
  for(let j=0;j<n;j++){
    const u=x+(j-.5)*a,o={c,veta:'y'}
    for(const s of [-1,1])k.caja(m,{u:u+s*(a-l)/2,y:b,w:l-.006,h,v0:v-.04,v1:v,o,sin:'at'})

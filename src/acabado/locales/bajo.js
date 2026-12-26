@@ -4,7 +4,8 @@ import {interior,familia} from './interior.js'
 import {LIGERO,cabeEn} from './ranuras.js'
 import {propias} from './fichas.js'
 
-// Levanta un bajo comercial a partir de su dibujo y de sus medidas.
+// Levanta un bajo comercial a partir de su dibujo y de sus medidas. Con `portal`
+// es una entrada de vecinos, un garaje o una vivienda: zaguán y sin horario.
 const MURO=.07,VIDRIO=-.115
 export const azarDe=s=>{
  let h=2166136261
@@ -57,7 +58,7 @@ export function levantar(...todo){
  return r.value
 }
 // Lo mismo, a pasos cortos.
-export function* levantando({store,panel,portal,W,H,alto=H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
+export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,fino,{aparte,lejos}={}){
  const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[]
@@ -314,7 +315,7 @@ export function* levantando({store,panel,portal,W,H,alto=H,vuelos:piezas},letra,
    cierre.caja('obra',{u:(c.l+c.r)/2,y:c.b,w:c.r-c.l-.03,h:.07,v0:-.03,v1:-.004,b:fino?.005:0,o:{c:'#7d8385',de:'inox'}})
  }
  // Luz que sale a la acera.
- if(fino&&grandes.length&&!portal){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
+ if(fino&&!portal&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
  yield
  const geometrias=t.geometrias()
  if(!aparte){const f=yield* salas(geometrias.obra,t.triangulos);if(f)geometrias.fondo=f}

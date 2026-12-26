@@ -15,7 +15,13 @@ const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-
 self.addEventListener('install',event=>{
  self.skipWaiting()
  event.waitUntil(caches.open(SHELL).then(async cache=>{
-   for(const name of [home,...companions])await cache.add(new URL(name,scope).href).catch(()=>{})
+   // Quien instala esto acaba de bajarse la página: vale esa misma copia. Con
+   // otra dirección se bajaría entera otra vez justo al empezar a jugar.
+   const open=(await self.clients.matchAll({includeUncontrolled:true,type:'window'}).catch(()=>[])).map(c=>c.url.split('#')[0])
+     .find(url=>['','index.html'].includes(url.slice(scope.length).split('?')[0])&&url.startsWith(scope))
+   const page=await fetch(open||home,{cache:open?'force-cache':'default'}).catch(()=>null)
+   if(page?.ok)await cache.put(home,page).catch(()=>{})
+   for(const name of companions)await cache.add(new URL(name,scope).href).catch(()=>{})
  }))
 })
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
@@ -47,8 +53,8 @@ async function checked(bytes,hash){
  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')===hash
 }
 // Store a sector only when its bytes match its name.
-async function download(cache,url,signal){
- const response=await fetch(url,{cache:'no-store',signal})
+async function download(cache,url,signal,mode='no-store'){
+ const response=await fetch(url,{cache:mode,signal})
  if(!response.ok)return response
  const bytes=await response.arrayBuffer()
  if(!await checked(bytes,new URL(url).pathname.match(sector)[1]))return new Response(null,{status:502})
@@ -95,9 +101,18 @@ async function stock(hashes,full){
  }
  return {stored,total}
 }
+// Sin estas piezas no hay juego. En la primera visita se bajan antes de que esto
+// exista: se copian de lo que ya tiene el navegador, sin otra descarga.
+async function own(hashes){
+ const cache=await caches.open(ZONES)
+ for(const hash of hashes)if(/^[a-f0-9]{64}$/.test(hash)){
+   const url=new URL('zones/'+hash+'.gz',scope).href
+   if(!await cache.match(url))await download(cache,url,undefined,'force-cache').catch(()=>{})
+ }
+}
 self.addEventListener('message',event=>{
- const {sectors,prune}=event.data||{}
- if(Array.isArray(prune)&&!stocking)return event.waitUntil(stock(prune,false).catch(()=>{}))
+ const {sectors,prune,keep}=event.data||{}
+ if(Array.isArray(prune)&&!stocking)return event.waitUntil(stock(prune,false).then(()=>own(keep||[])).catch(()=>{}))
  if(!Array.isArray(sectors))return
  stocking??=stock(sectors,true).catch(()=>({stored:0,total:sectors.length})).finally(()=>stocking=null)
  event.waitUntil(stocking.then(result=>event.source?.postMessage({brisa:result})))

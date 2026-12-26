@@ -205,5 +205,7 @@ export function logia(k,g,r,encendida){
    if(metal)reja(k,{x:u,w:a,b:yy,t:yy+h},metal[0]==='#'?metal:undefined,'reja',v+.05)
  }
  for(const [f,p] of g.posts||[])k.caja(REVOCO,{u:l+w*f,y:b,w:p,h:t-b,v0:-p-.03,v1:-.03,o:{c:g.poste??trim,...liso},fondo:true})
+ // Terraza cerrada con cristales: cuatro hojas detrás de la barandilla.
+ if(g.glass?.includes(n))ventana(k,{x,w:w-.02,b,h:t-b,v:-.17,name:'acristalada',r,encendida,cortina:false})
  if(guard>wall)baranda(k,[[l+.01,-.06],[d-.01,-.06]],b+.02,y+guard-b-.02,kind,rail)
 }

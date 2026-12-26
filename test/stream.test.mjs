@@ -52,3 +52,18 @@ test('La descarga libera los recursos propios y conserva los reutilizables',()=>
  assert.equal(shared,0)
  assert.equal(scene.children.length,0)
 })
+
+test('Un sector lejano se levanta a ratos, lo de cerca sale entero y lo empezado no se pierde',()=>{
+ const scene=new Scene(),pasos=new Map(),casa=(x,z)=>({p:[[x,z],[x+9,z],[x,z+9]]})
+ // Cada paso gasta tres milisegundos: en un cuadro no cabe un sector.
+ const stream=blockStream(scene,[casa(20,20),casa(400,20)],function*(root,group,x,z){
+   for(let i=0;i<6;i++){pasos.set(x+','+z,i+1);if(group.length)for(const t=performance.now();performance.now()-t<3;);yield}
+   if(group.length)root.add(new Mesh(new BoxGeometry(),new MeshBasicMaterial()));root.name+=' hecho'
+ })
+ stream.update(20,20,true)
+ const puesto=n=>scene.children.find(o=>o.name.startsWith('Sector '+n+' '))
+ assert.ok(puesto('0,0').name.endsWith('hecho'))
+ let cuadros=1;while(!puesto('2,0')&&cuadros<60){stream.update(20,20,true);cuadros++}
+ assert.ok(cuadros>2,'cuadros: '+cuadros);assert.equal(pasos.get('360,0'),6);assert.ok(puesto('2,0').name.endsWith('hecho'))
+ stream.dispose();assert.equal(scene.children.length,0)
+})

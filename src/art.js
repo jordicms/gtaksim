@@ -17,7 +17,7 @@ export function texture(draw,w=512,h=w,suelta=true){
     draw(c.getContext('2d'),w,h);return c
   }
   const t=new T.CanvasTexture(paint());t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
-  if(suelta&&w*h>=lentPixels){t.userData.puntos=w*h;lend(t,paint)}
+  if(suelta&&w*h>=lentPixels){Object.assign(t.userData,{puntos:w*h,medidas:[w,h]});laminas.push(t);lend(t,paint)}
   return t
 }
 // Una lámina grande ocupa lo mismo en su lienzo que en la gráfica. Tras subirla
@@ -25,6 +25,8 @@ export function texture(draw,w=512,h=w,suelta=true){
 // otra vez: draw debe dar siempre el mismo dibujo, con su azar dentro.
 // Quien siga pintando en su lienzo (el cuadro del avión) pide que no se suelte.
 export const lentPixels=384*256
+// Las que se sueltan, para apretarlas luego en la gráfica (prensa.js).
+export const laminas=[]
 function lend(t,paint){
   let sheet=t.source.data
   Object.defineProperty(t.source,'data',{configurable:true,enumerable:true,
@@ -150,13 +152,23 @@ export function painting(scene,draw,[x,z,angle],y,w,h,pixels){
   scene.add(mesh)
 }
 export const sceneSigns=new WeakMap()
+// Un rótulo se lee derecho por las dos caras: el reverso repite los cuatro vértices con la
+// imagen girada. Con una sola cara doble, desde detrás se leía al revés.
+export function dosCaras(w,h){
+  const g=new T.PlaneGeometry(w,h),{position,normal,uv}=g.attributes,doble=(a,f)=>new T.Float32BufferAttribute([...a.array,...a.array.map(f)],a.itemSize)
+  g.setAttribute('position',doble(position,v=>v));g.setAttribute('normal',doble(normal,v=>-v));g.setAttribute('uv',doble(uv,(v,i)=>i%2?v:1-v))
+  g.setIndex([0,2,1,2,3,1,4,5,6,6,5,7])
+  // Ocupa lo mismo que con una cara: así las listas de lo que tapa cada calle lo reconocen.
+  g.userData.puntos=6
+  return g
+}
 export function label(scene,value,x,y,z,angle,w,h,bg='#15474a',fg='#ffffff'){
   const paint=()=>texture((c,a,b)=>{
     c.fillStyle=bg;c.fillRect(0,0,a,b);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle'
     c.font='bold 78px Arial';c.fillText(value,a/2,b/2+4,a*.89)
   },512,128)
   const signs=sceneSigns.get(scene)
-  const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:signs?null:paint(),side:T.DoubleSide}))
+  const mesh=new T.Mesh(dosCaras(w,h),new T.MeshBasicMaterial({map:signs?null:paint()}))
   if(signs)signs.add(mesh,JSON.stringify([value,bg,fg]),paint)
   mesh.position.set(x,y,z);mesh.rotation.y=angle;scene.add(mesh)
 }

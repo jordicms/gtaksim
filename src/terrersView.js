@@ -3,6 +3,7 @@ import {dist,random} from './geo.js'
 import {terrersPlan,start,end,junction,inland,approaches,atStop} from './terrers.js'
 import {offset} from './ratlla.js'
 import {railView} from './ferrocarrilView.js'
+import {dibujaValla} from './singulares/ferrandis.js'
 import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
 import {avenueGround} from './terrersRoad.js'
 import {boardwalks} from './boardwalks.js'
@@ -28,8 +29,10 @@ const white='#fbf6e5',metal='#61777a',ink='#29424a',blue='#266588',yellow='#ffd6
 function boundaries(view){
  const {at,plan,place,plants,pine,spot}=view
  const b=(...args)=>place(box,...args),randomise=random(156)
- for(const {a,b:end,z,d,side,type} of plan.fences){
+ for(const {a,b:end,z,d,side,type,vista} of plan.fences){
    const length=dist(at(a,d),at(end,d))+.015
+   if(vista)dibujaValla(b,plants,place,{a,b:end,d,side},vista,length)
+   else{
    const stone=type==='stone',brick=type==='brick',hedge=type==='hedge'
    const cap=stone?.97:hedge?.45:brick?.85:.72
    const base=stone?'#c19876':hedge?'#e1cdae':brick?'#a55637':type==='bars'?'#d8c9a7':'#f3e8d2'
@@ -49,7 +52,8 @@ function boundaries(view){
      for(let i=0;i<9;i++)b(stone?'#795038':'#889390',a+(i+.5)*(end-a)/9,d,(1.8+cap)/2,.049,1.8-cap,.052)
      if(stone)for(let j=0;j<4;j++)b(j%2?'#b18c68':'#d8bb99',a+(j+.5)*(end-a)/4,d,.4+randomise()*.4,.283,.273,.49)
    }
-   if(randomise()<.65&&!hedge)place(plants.Seto,'#9dac63',z,d+side*.99,1.06,1.27,1.6+randomise()*.74,length*.85)
+   }
+   if(randomise()<.65&&(vista||type!=='hedge'))place(plants.Seto,'#9dac63',z,d+side*.99,1.06,1.27,1.6+randomise()*.74,length*.85)
    const depth=d+side*(2.27+randomise()*1.34)
    const [x,t]=at(z,depth)
    if(randomise()<.142&&!plan.buildings(x,t,1.9)&&!plan.nearPath(x,t,1.25))spot(pine,z,depth,5.63+3.46*randomise())

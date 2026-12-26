@@ -5,6 +5,7 @@ import {makeTiles} from './azulejos.js'
 import {gardenSheet} from './jardin.js'
 import {boundary} from './tapias.js'
 import {indexPanels} from './paneles.js'
+import {vivero} from '../acabado/piloto/zona.js'
 
 // Three finishes for all streamed parcels. Each of the two garden
 // atlases, and the untextured stone, always has the same alpha cut.
@@ -14,6 +15,7 @@ function finish(surface,root,map=null,alphaTest=0){
  if(!material){
    material=new MeshLambertMaterial({map,vertexColors:true,side:DoubleSide,alphaTest})
    material.userData.sharedBlock=true
+   if(alphaTest<.3)vivero.tapia?.(material)
    finishes.set(map,material)
  }
  const geometry=surface.geometry()
@@ -65,13 +67,16 @@ function screen(row,b,trim,height){
  panel(white,0,w,5.75,6.51)
  panel('#dedbd0',0,w,6.51,6.586,0,.224)
 }
-export function exteriors(rows,b,trim,height,root,forest,foliage,props){
+export function exteriors(...a){for(const _ of cierres(...a));}
+// Lo mismo, fila a fila, para repartirlo en varios cuadros.
+export function* cierres(rows,b,trim,height,root,forest,foliage,props){
  const tiles=new Surface(),stone=new Surface(),garden=new Surface()
  const palms=rows.some(t=>t.palms)?avenue(null,height,props,null,b):null
  for(const row of rows){
    for(const [u,d,h,size] of row.palms||[])palms.palm(...row.point(u,d),h,size)
    if(row.screen)screen(row,b,trim,height)
    else boundary(row,{b,trim,height,forest,foliage,props,tiles,stone,garden})
+   yield
  }
  if(stone.p.length)finish(stone,root).name='Fincas · fábrica'
  if(garden.p.length)finish(garden,root,gardenSheet(),.321).name='Fincas · jardín'

@@ -17,11 +17,12 @@ function taller(){
 }
 test('lo lejano espera a su sombreador y lo cercano se dibuja siempre',()=>{
  const {pinta,pasa,pieza,pedidas,listo}=taller(),primera=pieza(-200)
- pasa(1);assert.ok(pinta(primera),'al arrancar no se espera a nada')
+ pasa(1);assert.deepEqual(pedidas,[primera],'lo del primer cuadro se pide junto, antes de dibujar')
+ assert.ok(pinta(primera),'al arrancar no se espera a nada')
  pasa(95)
  const lejos=pieza(-120),cerca=pieza(-10)
  assert.ok(pinta(cerca));assert.ok(!pinta(lejos))
- pasa(1);assert.deepEqual(pedidas,[lejos]);assert.ok(!pinta(lejos))
+ pasa(1);assert.deepEqual(pedidas,[primera,lejos]);assert.ok(!pinta(lejos))
  listo(lejos);assert.ok(pinta(lejos));assert.ok(pinta(lejos))
 })
 test('nada se queda sin dibujar aunque su sombreador no llegue',()=>{

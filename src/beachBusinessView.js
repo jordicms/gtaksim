@@ -124,6 +124,8 @@ function columbretes({plan:{stops:{columbretes:p}},local,letter}){
  }
  for(const x of [9.603,.788]){
    letter('Columbretes',offset(p,x,0),3.282,4.246,.618,x>5?half:-half,white,sky)
+   // La viga tapa la mitad del reverso: por dentro de la terraza lleva su propio rótulo.
+   letter('Columbretes',offset(p,x>5?9.415:.974,0),3.282,4.246,.618,x>5?-half:half,white,sky)
  }
 }
 
