@@ -4,10 +4,11 @@ import {readFile,writeFile,mkdtemp} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {build} from 'esbuild'
+import {sinListas} from './listas.mjs'
 import {chromium} from 'playwright-core'
 
 export async function rehearsal(){
- const options={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+ const options={plugins:[sinListas],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
  const bundle=async entry=>(await build({...options,...entry})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
  const html=await readFile('Brisa.html','utf8'),original=await bundle({entryPoints:['src/main.js']})
  if(!html.includes(original))throw Error('Ejecuta npm run build: Brisa.html no corresponde a estas fuentes')
