@@ -43,11 +43,18 @@
 
 ## Coste
 
-- **Móvil, tiempo de procesador:** +0,22 ms de media en cinco sitios. La misma medida entre dos páginas iguales da +0,27, así que no se distingue del error. Tope: 0,3 ms. Medido en un Mac muy cargado, no en un teléfono.
-- **Móvil, órdenes de dibujo:** entre 2 menos y 9 más, sobre 125 a 243.
-- **Móvil, memoria:** no pasa de los 5,7 MB reservados. En el 5 % de los puntos no cabe todo y lo más lejano sigue con el dibujo antiguo.
-- **Ordenador, tiempo por cuadro:** entre −0,7 y +1,1 ms en cuatro sitios, medido antes de quitar los árboles. Tope: 1 ms. Falta repetirlo.
-- **Tamaño del juego:** 0,4 MB más.
+Tiempo por cuadro en el hilo del juego, con y sin lo ligero. Medido en un Mac con carga, no en un teléfono, y sin contar la tarjeta gráfica.
+
+| | Medido | Tope |
+|---|---|---|
+| Móvil, Heliòpolis (dos sitios) y Montornés | +0,21 ms de media, con un error de ±0,08 | 0,3 ms |
+| Ordenador | PENDIENTE | 1 ms |
+| Móvil, memoria de fachadas en Montornés | cabe todo: 2,3 MB en el peor punto | 5,7 MB |
+| Ordenador, memoria de fachadas en Montornés | cabe todo: 10,4 MB en el peor punto | 15 MB |
+
+- El suelo nuevo no cuesta nada que se pueda medir: lo que cuesta son las fachadas.
+- En móvil, hasta 10 órdenes de dibujo más, sobre 127 a 354.
+- Se repite con `node scripts/ligero/cpu.mjs <movil|pc>` y `node scripts/acabado/reserva.mjs montornes-1`.
 
 ## Estimado
 
