@@ -1,7 +1,7 @@
 // Tres pasajes de Matilde Salvador que el catastro dibuja como construcción de
 // una planta. En la ortofoto son calzada abierta entre las villas: aquí se
-// quedan como suelo, sin muros ni cubierta. El cuarto contorno es un campo
-// con árboles de Gimeno Tomás donde el inventario ponía una nave.
+// quedan como suelo, sin muros ni cubierta. El cuarto contorno, en Gimeno Tomás,
+// es la solera de una nave que ya no está: hormigón gastado y algo de escombro.
 const claves=new Map([['-662.7,1293.1',8],['-620.1,1300.5',8],['-568.8,1308',8],['-910.1,1329',7]])
 export const pasaje=b=>b.levels===1&&claves.get(b.p[0]+'')===b.p.length
 
@@ -19,7 +19,24 @@ function franjas(p){
  }
  return out
 }
+// Montones de escombro [x, z, radio, alto], donde los enseña la ortofoto del PNOA.
+const escombro=[[-920.3,1312.8,1.5,.55],[-916.1,1313.8,.9,.35],[-919.2,1304.7,.7,.3],[-928.9,1309.2,1.6,.5],[-932.4,1310.2,1,.35],[-894.8,1315.7,.8,.25]]
+function solera(p,height,paving){
+ const c=p.reduce((s,q)=>[s[0]+q[0]/p.length,s[1]+q[1]/p.length],[0,0]),f=franjas(p.map(q=>q.map((v,k)=>c[k]+(v-c[k])*.86)))
+ const y=([x,z],h=.03)=>[x,height(x,z)+h,z],n=8,m=([a,b],t)=>y([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])
+ for(let i=1;i<f.length;i++)for(let k=0;k<n;k++){
+   // Paños de losa con distinto desgaste, siempre los mismos.
+   const g=((i>>1)*7+(k>>1)*5)%4
+   paving.quad(m(f[i-1],k/n),m(f[i-1],(k+1)/n),m(f[i],(k+1)/n),m(f[i],k/n),['#8d8579','#958d80','#877f73','#918779'][g])
+ }
+ for(const [x,z,r,h] of escombro)for(let k=0;k<5;k++){
+   const q=(j,e)=>y([x+Math.cos(j*1.2566)*r*e*(j%2?1:.75),z+Math.sin(j*1.2566)*r*e],e<1?h*(.8+.2*(j%3)):.02)
+   paving.quad(q(k,1),q((k+1)%5,1),q((k+1)%5,.35),q(k,.35),['#cfcac0','#a89c8c','#dedad2','#b7aa9a','#c4beb3'][k])
+   paving.quad(q(k,.35),q((k+1)%5,.35),y([x,z],h),y([x,z],h),'#d5d0c6')
+ }
+}
 export function pasajes({map,height,paving}){
+ for(const b of map.buildings)if(b.p.length===7&&pasaje(b))solera(b.p,height,paving)
  for(const b of map.buildings)if(b.p.length===8&&pasaje(b)){
    const f=franjas(b.p),y=([x,z])=>[x,height(x,z)+.03,z]
    for(let i=1;i<f.length;i++)for(let k=0;k<4;k++){
