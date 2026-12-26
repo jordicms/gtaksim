@@ -1,0 +1,9 @@
+import {caras} from './caras.js'
+import {boca} from '../bocas/boca.js'
+
+// Entre la rotonda del Pont de Ferro y Moscatell.
+export default boca({
+ id:'alameda',nombre:'Carrer de l\'Alameda',via:'l\'Alameda',caras,
+ vias:[23977352],zona:[-895,-862,-612,-544],suelo:{soloAceras:true,hondo:3},
+ direccion:/(Alameda|Albereda), [59](?!\d)/
+})

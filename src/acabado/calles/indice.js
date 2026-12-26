@@ -104,6 +104,11 @@ import pontazgo from './pontazgo/calle.js'
 import juanCarlosDalt from './juan-carlos-dalt/calle.js'
 import juanCarlosMig from './juan-carlos-mig/calle.js'
 import colombia from './colombia/calle.js'
+import vinya from './vinya/calle.js'
+import santaRita from './santa-rita/calle.js'
+import moscatell from './moscatell/calle.js'
+import alameda from './alameda/calle.js'
+import raim from './raim/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -118,4 +123,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  castellMontornes,masVell,oviedo,espadilla,
  barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix,
  cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia,
- sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia]
+ sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia,
+ vinya,santaRita,moscatell,alameda,raim]
