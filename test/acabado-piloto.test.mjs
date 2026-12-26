@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import * as T from 'three'
 import {calles} from '../src/acabado/calles/indice.js'
-import {peso,margen,vivero} from '../src/acabado/piloto/zona.js'
+import {falta,peso,margen,vivero} from '../src/acabado/piloto/zona.js'
 import {pedido} from '../src/acabado/piloto/salida.js'
 import {formas} from '../src/acabado/piloto/arbol.js'
 import {pixelesRuido} from '../src/acabado/piloto/materiales.js'
@@ -12,8 +12,10 @@ import {prepararSombras} from '../src/acabado/piloto/luz.js'
 test('la prueba cubre la salida y Sant Tomàs y se apaga fuera',()=>{
  assert.equal(peso(-977.3,-169.9),1)
  assert.equal(peso(-960,-330),1)
- // El extremo sur de Ferrandis: no tiene otra calle con acabado al lado.
- const {x0,x1,z1}=calles.find(c=>c.id==='ferrandis-z4130').marco,x=(x0+x1)/2
+ // El primer extremo sur sin otro acabado al lado: ni calle ni urbanización.
+ const sur=calles.map(c=>[(c.marco.x0+c.marco.x1)/2,c.marco.z1,c]),libre=([x,z,c])=>calles.every(q=>q===c||falta(x,z+margen/2,q.marco)>=margen)
+ assert.ok(sur.some(libre))
+ const [x,z1]=sur.find(libre)
  assert.equal(peso(x,z1+margen),0)
  const borde=peso(x,z1+margen/2)
  assert.ok(borde>.4&&borde<.6)

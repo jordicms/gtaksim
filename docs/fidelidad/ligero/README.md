@@ -1,6 +1,6 @@
 # Acabado ligero de las urbanizaciones
 
-[Comparador](comparar.html). Antes: `?ligero=no`. Después: esta entrega. Zona: Heliòpolis, X −1200 a 850 y Z 1700 a 4450.
+[Comparador](comparar.html). Antes: `?ligero=no`. Después: esta entrega. Zonas: Heliòpolis, Montornés y La Parreta, El Refugi, La Bartola, Montemolino y Termalisme. Sus límites están en `src/acabado/ligero/lugares.js`.
 
 ## Hecho
 
@@ -18,6 +18,24 @@
 - 26.753 caras a la vista, en 54 cuadros de 250 m.
 - Donde ya hay una calle de Ferrandis con ficha, manda ella.
 - Donde los datos no traen acera, no se inventa: la tierra llega hasta el asfalto.
+
+**4. Las demás urbanizaciones**
+
+| Zona | Caras a la vista |
+|---|---|
+| Montornés y La Parreta | 11.371 |
+| El Refugi | 1.698 |
+| Montemolino | 1.204 |
+| La Bartola | 248 |
+| Termalisme | 128 |
+
+- Donde una calle tiene ficha propia, como el Castell de Montornés, manda ella.
+- Las viviendas grandes 7072, 5621, 6645 y 4095 entran en Montornés. La 3381 está a 149 m de la calle y conserva el dibujo antiguo.
+
+**Corregido al ver las fotos, también en Heliòpolis**
+- Las rejas medidas delante de una persiana echada: unas 5.000 que no salían.
+- El color de los zócalos de piedra, que salían casi blancos.
+- Las rayas claras entre las hojas de las contraventanas.
 
 | Dibujo antiguo | Acabado ligero | Acabado completo (Ferrandis) |
 |---|---|---|
@@ -38,7 +56,6 @@
 
 ## Pendiente
 
-- Montornés, La Parreta, El Refugi, La Bartola, Montemolino y Termalisme.
 - Medir en un teléfono de verdad.
 
 Para añadir otra urbanización: su rectángulo en `src/acabado/ligero/lugares.js`, su línea en `datos/indice.js` y `node scripts/ligero/caras.mjs <id>`.

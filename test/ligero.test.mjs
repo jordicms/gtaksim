@@ -20,7 +20,7 @@ test('cada urbanización lleva una sola lista de fachadas y el suelo por cuadros
  for(const l of lugares){
    const suyas=ligeras.filter(c=>c.id.startsWith(l.id+'-')),con=suyas.filter(c=>c.fachadas)
    assert.ok(suyas.length,l.id);assert.equal(con.length,1,l.id)
-   assert.ok(Object.keys(con[0].fachadas.caras).length>1000,l.id)
+   assert.ok(Object.keys(con[0].fachadas.caras).length>100,l.id)
    for(const c of suyas){assert.ok(c.suelo.vias.length,c.id);assert.ok(c.suelo.soloAceras,c.id)}
  }
 })
