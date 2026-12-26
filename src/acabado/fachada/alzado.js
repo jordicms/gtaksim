@@ -100,7 +100,6 @@ export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+b
 // sin la lámina hay que oscurecerla aquí.
 // Con la mampostería pasa al revés: se apuntó clara porque su lámina ya era parda.
 const parda=c=>'#'+[[1,.8],[3,.7],[5,.58]].map(([i,k])=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')
-const gris=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return Math.min(...v)>205&&Math.max(...v)-Math.min(...v)<15}
 const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):name==='mamposteria'&&c[6]?parda(c):c
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
@@ -120,8 +119,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
- // Si se apuntó casi blanca es que la lámina ponía el pardo: se lleva a la misma piedra.
- if(spec.finish==='mamposteria')pared.c=spec.reales?.[spec.tone]?mezcla(tono,.95):gris(spec.tone)?parda(spec.tone):mezcla(tono,.72)
+ if(spec.finish==='mamposteria')pared.c=mezcla(tono,spec.reales?.[spec.tone]?.95:.72)
  // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
  if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
