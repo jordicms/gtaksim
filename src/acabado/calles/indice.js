@@ -175,6 +175,15 @@ import escoin from './escoin/calle.js'
 import teijeiro from './teijeiro/calle.js'
 import rafaelGil from './rafael-gil/calle.js'
 import bartolo from './bartolo/calle.js'
+import lasVegas from './las-vegas/calle.js'
+import europa from './europa/calle.js'
+import america from './america/calle.js'
+import africa from './africa/calle.js'
+import oceania from './oceania/calle.js'
+import ramonMarti from './ramon-marti/calle.js'
+import ibanezGarcia from './ibanez-garcia/calle.js'
+import asinOses from './asin-oses/calle.js'
+import tirant from './tirant/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -202,4 +211,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich,
  // De la Torre a Voramar, entre las calles ya hechas.
  tramuntana,gregal,remolins,pouet,escoin,teijeiro,rafaelGil,bartolo,
+ lasVegas,europa,america,africa,oceania,ramonMarti,ibanezGarcia,asinOses,tirant,
  ...ligeras]
