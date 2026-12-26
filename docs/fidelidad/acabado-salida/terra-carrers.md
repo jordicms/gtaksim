@@ -29,6 +29,7 @@ Trece tramos. El «antes» es la versión anterior con el acabado puesto (`cf5a4
 
 - **Violant de Casalduch y Farja están casi a oscuras de noche:** los datos no traen farolas y las casas quedan detrás de jardines.
 - Boniche este, en móvil, pide un 3 % más de revoco del reservado: lo más lejano se queda en versión sencilla.
+- **Fachadas medidas por paños** (unas 25 en Leopoldo Querol, Carles Salvador y sus esquinas, como Casa Celia): conservan el dibujo del juego, porque el acabado todavía no sabe levantarlas en volumen.
 - El Camp de Farja es otra calle y no entra aquí.
 - Placas de calle: ver [la ficha de la plaza](estacio.md).
 

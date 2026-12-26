@@ -27,6 +27,7 @@ Quince tramos de unos 280 m, de Z −1117 a 2990, seguidos y sin solapes. El «a
 
 - Glorietas y ramales sin sección medida: conservan el suelo de antes.
 - Del 40 % del tramo 12 (Z 1950 a 2230) no hay farola a menos de 25 m. Los datos no la traen y no hay pared a pie de acera donde poner un farol.
+- Los porches abiertos de los tramos 4 a 7, 10 y 11 conservan el dibujo del juego.
 - Placas de calle: ver [la ficha de la plaza](estacio.md).
 
 ## Coste
