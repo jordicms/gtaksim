@@ -13,7 +13,7 @@ m=json.load(open('data/benicassim.json'));L=json.load(open('docs/fidelidad/ciuda
 for k,v in L['propios'].items():est[k]|=set(v)
 COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
  'ramas':('#c77dff','Completo, en marcha'),
- 'ligero':('#5b9dff','Ligero, en marcha'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
+ 'ligero':('#5b9dff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
 for n,b in enumerate(m['buildings']):
