@@ -114,6 +114,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
  if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
+ // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
+ if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){

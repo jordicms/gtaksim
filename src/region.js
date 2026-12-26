@@ -299,7 +299,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      (t.kind==='signal'||t.detail==='bus')&&Math.abs(t.p[0]-x)<10&&Math.abs(t.p[1]-z)<10))continue
    const y=height(x,z)
    if(manual(x,z)||setbacks?.reserved(x,z,.427)||solid(x,z,.12)||roadAt(x,z,-.57))continue
-   const rod=(c,h,w)=>b.add(tube,c,x,y+h*.5,z,w,h,w)
+   // El suelo dibujado queda algo por debajo de la cota: el tubo baja hasta él.
+   const hunde=Math.max(0,y-terrainBed(x,z,pt,height.corridor))+.03,rod=(c,h,w)=>b.add(tube,c,x,y+(h-hunde)*.5,z,w,h+hunde,w)
    if(k==='tree')tree(x,z,6+rng()*2)
    if(k==='bench')b.add(props.Banco,0xffffff,x,y,z,1,1,1)
    if(k==='bollard')b.add(props.Bolardo,'#444d52',x,y,z,.08,.83,.08)

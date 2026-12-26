@@ -184,7 +184,7 @@ export function oficios(maps,compacta=false,corta=false){
    diffuseColor.rgb*=mix(1.,1.-vario*.5+vario*suerte,nitido);
    vec3 mortero=clase>2.5&&clase<3.5?diffuseColor.rgb*.55:clase<.5?mix(diffuseColor.rgb,vec3(.56,.5,.43),.62):diffuseColor.rgb*.62;
    diffuseColor.rgb=mix(diffuseColor.rgb,mortero,mix(.15,junta,nitido));
-   if(clase>2.5&&clase<3.5||clase>4.5&&clase<5.5)pulido=mix(.24+.1*suerte,.8,junta*nitido);
+   if(clase>2.5&&clase<3.5||clase>4.5&&clase<5.5)pulido=mix(.56,mix(.24+.1*suerte,.8,junta),nitido);
    if(clase>1.5&&clase<2.5)diffuseColor.rgb*=.95+.08*ruido(vec2(hilada.x*3.,hilada.y*22.));
  `
  // Enlucido caído: bordes rotos, el mortero de debajo y una línea de sombra.

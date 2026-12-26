@@ -62,8 +62,8 @@ export function ejesDe({viario,town,castello}){
      lista.push(ejeCastello(castello,fila,de('castello',null,medio),lista.length*37.3))
    }
    // Vías que el juego pinta de corrido y sin medir: su eje lo trae la ficha.
-   for(const {id,p,w,acera=0} of calle.suelo?.ejes??[])
-     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>false}))
+   for(const {id,p,w,acera=0,sinRigola=false} of calle.suelo?.ejes??[])
+     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>sinRigola}))
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))

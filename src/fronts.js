@@ -140,7 +140,7 @@ export function platePosition(front,length){
 }
 // A street plaque on a single-storey premises needs a visible mounting.
 // Above a projecting balcony it attaches to the railing, not behind it.
-function plateMount(front,length){
+export function plateMount(front,length){
  const id=front.stores?.[0]?.id
  if(id==='farmacia-estatut'||id==='akrasia')return {gap:id==='akrasia'?.64:.812,top:.865}
  if(endPlaque(front))return {gap:.154,top:-.54}

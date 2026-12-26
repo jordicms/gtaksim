@@ -70,6 +70,41 @@ import torreAlameda from './torre-alameda/calle.js'
 import torreBaix from './torre-baix/calle.js'
 import torreDalt from './torre-dalt/calle.js'
 import {ligeras} from '../ligero/indice.js'
+import castellMontornes from './castell-montornes/calle.js'
+import masVell from './mas-vell/calle.js'
+import oviedo from './oviedo/calle.js'
+import espadilla from './espadilla/calle.js'
+import barcelonaDalt from './barcelona-dalt/calle.js'
+import barcelonaBonterra from './barcelona-bonterra/calle.js'
+import barcelonaJaume from './barcelona-jaume/calle.js'
+import barcelonaMig from './barcelona-mig/calle.js'
+import barcelonaBaix from './barcelona-baix/calle.js'
+import barcelonaPedrera from './barcelona-pedrera/calle.js'
+import barcelonaEst from './barcelona-est/calle.js'
+import bisbeSerraDalt from './bisbe-serra-dalt/calle.js'
+import bisbeSerraBaix from './bisbe-serra-baix/calle.js'
+import cominDalt from './comin-dalt/calle.js'
+import cominMig from './comin-mig/calle.js'
+import cominBaix from './comin-baix/calle.js'
+import masSirera from './mas-sirera/calle.js'
+import bauNord from './bau-nord/calle.js'
+import bauSud from './bau-sud/calle.js'
+import valencia from './valencia/calle.js'
+import sanchisGuarner from './sanchis-guarner/calle.js'
+import vilaRoig from './vila-roig/calle.js'
+import estelles from './estelles/calle.js'
+import radioCastello from './radio-castello/calle.js'
+import holanda from './holanda/calle.js'
+import dinamarca from './dinamarca/calle.js'
+import suecia from './suecia/calle.js'
+import alger from './alger/calle.js'
+import vistabella from './vistabella/calle.js'
+import albufera from './albufera/calle.js'
+import pedrera from './pedrera/calle.js'
+import pontazgo from './pontazgo/calle.js'
+import juanCarlosDalt from './juan-carlos-dalt/calle.js'
+import juanCarlosMig from './juan-carlos-mig/calle.js'
+import colombia from './colombia/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -81,4 +116,8 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  ferrandisCorte,perisBaix,perisDalt,perisSud,
  corteNord,corteMig,corteBaix,corteSud,sarthouDalt,sarthouMig,sarthouBaix,clotNord,clotSud,
  romeretsDalt,romeretsBaix,
+ castellMontornes,masVell,oviedo,espadilla,
+ barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix,
+ cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia,
+ sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia,
  ...ligeras]

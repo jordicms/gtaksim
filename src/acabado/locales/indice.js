@@ -3,6 +3,7 @@ import * as T from 'three'
 import catalogo from '../../../data/locales.json' with {type:'json'}
 import {axes} from '../../parcelasA/relieve.js'
 import {profileTrim} from '../../profileTrim.js'
+import {platePosition,plateMount} from '../../fronts.js'
 import {levantar,levantando,horario,abierto,azarDe} from './bajo.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
@@ -41,6 +42,13 @@ function escaparate(bloque,i,store,bottom,headroom){
  const h=cara.bottom+((cara.lintel??bloque.base+bloque.h)-cara.bottom)/(cara.levels??bloque.levels)-bottom-headroom
  return h>2?h:undefined
 }
+// La placa de la calle va atornillada sobre el local y sigue siendo la de antes.
+// Su centro y su canto de arriba, vistos desde el local: [u, y].
+function placaDe(bloque,front,largo,x,suelo){
+ if(front.plate==null)return
+ const pie=front.bottom??bloque.base,primera=pie+((front.lintel??bloque.base+bloque.h)-pie)/(front.levels??bloque.levels)
+ return [(platePosition(front,largo).t-.5)*largo-x,primera+plateMount(front,largo).top-suelo]
+}
 // Marco y medidas de cada local de la calle, tal como los pone el juego.
 export function localesDe(bloque){
  const out=[]
@@ -54,7 +62,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal:portales.has(store.panel),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal:portales.has(store.panel),placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -206,6 +214,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    p.copy(x).sub(l.O)
    const u=p.dot(l.U),v=p.dot(l.V),y=p.y
    if(Math.abs(u)>l.W/2+(suelta?-.01:.03)||y<-.35||y>l.H+(suelta?.02:.035)||v<PLANO_VIEJO*(suelta?-1:1))return false
+   if(l.placa&&!suelta&&v>.06&&Math.abs(u-l.placa[0])<.7&&y>l.placa[1]-.47&&y<l.placa[1]+.03)return false
    return v<.47||y>1.9&&v<1.75
  }
  function buscar(root){
