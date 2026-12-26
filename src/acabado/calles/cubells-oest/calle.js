@@ -7,5 +7,5 @@ export default tramo({
  id:'cubells-oest',nombre:'Carrer del Mestre Cubells',via:"Mestre Cubells",caras:{...caras,...torres},
  zona:[-1186,-1070,128,163],relleno:1.5,
  vias:[23970101],
- locales:{direccion:/Cubells, (28|32|35|37)(?!\d)/}
+ locales:{direccion:/Cubells, (28|32|35|37)(?!\d)/,vueltas:['llauradors-side','llauradors-gallery']}
 })
