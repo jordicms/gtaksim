@@ -1,7 +1,7 @@
 import {axes,opening,rows} from '../../parcelasA/relieve.js'
 import {random} from '../../geo.js'
-import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS} from './piezas.js'
-import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
+import {Taller,luzAmbiente,mezcla,pano,aro,LAMAS,LIBRETE} from './piezas.js'
+import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cancela,reja,enrollable,hojaLisa,tipos} from './carpinteria.js'
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
 import {heredado} from './heredado.js'
 import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
@@ -51,7 +51,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
    if(o.w<.12||o.h<.12||o.name==='luneta')continue
-   huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32})
+   huecos.push({...o,n,l:Math.max(-mitad+.02,o.x-o.w/2),r:Math.min(mitad-.02,o.x+o.w/2),b:o.y,t:o.y+o.h,puerta:o.sill<.32,hojas:slot[7]})
  }
  // En la ladera cada hueco del bajo sigue su terreno: el muro empieza por debajo del
  // más hondo, para que el relleno del cimiento no lo tape.
@@ -120,6 +120,9 @@ const conPiedra=spec=>({...spec,
 const parda=c=>'#'+[[1,.8],[3,.7],[5,.58]].map(([i,k])=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')
 // En los chalets ya la ha devuelto `conPiedra` a su color: no se oscurece otra vez.
 const tinte=chalet=>(name,c)=>name==='pizarra'?mezcla(c,.3):!chalet&&name==='mamposteria'&&c[6]?parda(c):c
+// Huecos que no son una ventana: chapa, celosías, tablas o vidrio mateado. Salían
+// como ventana de cristal con su persiana detrás, porque nadie los nombraba.
+const chapas=['chapaVertical','chapa','galon'],calados=['celosia','calado','rombos','tijera','reja','forja','rejilla'],tablas={portada:'#7a5638',gozne:'#5f4632',crema:'#ece6d6'}
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -251,6 +254,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  yield
  heredado(k,spec,m)
  yield
+ // Pilares de obra que sostienen un balcón: [sitio, grueso, separación del muro, alto].
+ for(const [t,w,d,h] of spec.postes||[])k.caja(REVOCO,{u:at(t),y:pie,w,h:h-pie,v0:d-w/2,v1:d+w/2,o:{c:cal,...liso},fondo:true})
  for(const t of spec.pipes||[])bajante(k,at(t),height,bajo)
  detalles(k,m,vida,r,spec)
  const marco={punto:a.point,mitad,bajo,height,length,level,tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso}
@@ -326,7 +331,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  if(!n&&puerta)k.caja(PIEDRA,{u:x,y:b-.13,w:w+.2,h:.13,v0:v,v1:.1,b:.014,o:{c:'#b9b2a4'}})
  else if(!puerta||!balcon)k.caja(PIEDRA,{u:x,y:b-.055,w:w+.17,h:.055,v0:v,v1:.1,b:.01,o:{c:borde||cal}})
  // La habitación: paredes en penumbra detrás del cristal.
- const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||name==='lamas'||vida.chalet&&name==='arco'&&w>1.7||tipos[name]?.baja>=.99
+ const ciego=['persiana','mallorquina','seccional','liston'].includes(name)||name==='lamas'||vida.chalet&&name==='arco'&&w>1.7||tipos[name]?.baja>=.99||chapas.includes(name)||calados.includes(name)||name in tablas
  if(!ciego&&k.fino){
    const f=Math.max(v-(n?1.3:1.1),spec.screen?.06-spec.screen[1]:-9),o={c:encendida?'#8a7a66':'#4b4843',de:encendida?'encendido':'yeso',a:.2},q=ps=>k.cara(VARIO,ps,o)
    // Junto a una esquina el fondo se recoge: si no, asoma por la fachada de al lado.
@@ -345,6 +350,13 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'},sin:s<0?'ati':'atd'})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
+ else if(chapas.includes(name)){
+   const paso=Math.max(.24,w/40)
+   k.cara(VARIO,[[l,b,v+.05],[d,b,v+.05],[d,t,v+.05],[l,t,v+.05]],{c:paint==='#ffffff'?'#b9b6ae':paint,de:'lacado',uv:[[LAMAS,0],[LAMAS,w/paso],[LAMAS,w/paso],[LAMAS,0]]})
+ }else if(calados.includes(name)){
+   k.cara(VARIO,[[l,b,v-.06],[d,b,v-.06],[d,t,v-.06],[l,t,v-.06]],{c:'#3a3835',de:'yeso',a:.3})
+   pano(k,[l,b,v+.05],[d,b,v+.05],alto,name==='rejilla'?'celosia':name,metal?.[0]==='#'&&paint==='#ffffff'?metal:paint)
+ }else if(name in tablas)hojaLisa(k,{...q,name:'liston',paint:paint==='#ffffff'?tablas[name]:mezcla(paint,.9)})
  else if(name==='mallorquina'||name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet||name==='lamas'?.74:1.25,fondo:vida.chalet||name==='lamas'})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
@@ -354,8 +366,20 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  }
  // En las urbanizaciones casi toda reja medida está delante de una persiana echada.
  if((vida.chalet||name==='lamas')&&metal&&!puerta&&['persiana','mallorquina','lamas'].includes(name))reja(k,h,metal[0]==='#'?metal:undefined,metal==='tijera'?'tijera':'reja',0,true)
+ if(h.hojas)abiertas(k,h,mitad)
 }
 
+// Contraventanas abiertas contra el muro, una a cada lado: [color, ancho]. Si no
+// caben enteras hasta la esquina, se estrechan.
+function abiertas(k,{l,r,b,t,hojas:[c,ancho]},mitad){
+ for(const s of [-1,1]){
+   const canto=s<0?l:r,w=Math.min(ancho,mitad-s*canto-.04),u=canto+s*(w/2+.02),h=t-b
+   if(w<.12)continue
+   k.caja(MADERA,{u,y:b,w,h,v1:.045,b:.005,o:{c,veta:'y'}})
+   const q=Math.max(2,Math.round((h-.18)/.052)),n=w/2-.05
+   if(n>.03)k.cara(VARIO,[[u-n,b+.09,.048],[u+n,b+.09,.048],[u+n,t-.09,.048],[u-n,t-.09,.048]],{c:mezcla(c,.93),de:'goma',uv:[[LIBRETE,0],[LIBRETE,0],[LIBRETE,q],[LIBRETE,q]]})
+ }
+}
 function bajante(k,u,height,bajo){
  const v=.082,o={c:'#8d877c',de:'zinc',lados:8},fin=bajo>1?bajo+.06:.05
  k.tubo(VARIO,[[u,height-.1,.2],[u,height-.25,.19],[u,height-.42,v],[u,Math.max(fin,2.1),v]],.045,o)

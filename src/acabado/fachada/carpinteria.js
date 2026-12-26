@@ -10,7 +10,7 @@ export const tipos={
  galeria:{marco:'#e6e1d5',baja:.7,lama:'#efe8d8',hojas:4},nogal:{marco:'#6f4a34',baja:.28,lama:'#d08a5e',madera:true},
  lacado:{marco:'#4a3a31',baja:.8,lama:'#a06a48'},sol:{marco:'#5e554a',baja:.97,lama:'#d7c5aa'},
  acristalada:{marco:'#e6e6e0',baja:0,hojas:4,lisa:true,vidrio:MATE},
- oscura:{marco:'#4a4038',baja:0},mallorquin:{marco:'#80593f',baja:0,madera:true,estera:true},vitrinas:{marco:'#3b403f',baja:0,lama:'#efe8d8',lisa:true}
+ oscura:{marco:'#4a4038',baja:0},luna:{marco:'#6d7070',baja:0,lisa:true},mate:{marco:'#8f918d',baja:0,lisa:true,vidrio:MATE},mallorquin:{marco:'#80593f',baja:0,madera:true,estera:true},vitrinas:{marco:'#3b403f',baja:0,lama:'#efe8d8',lisa:true}
 }
 // Ventana o balconera en un plano: marco, hojas, cristal, visillo y persiana.
 export function ventana(k,{x,w,b,h,v,name,paint,puerta,r,encendida,cortina=r()<.62}){
