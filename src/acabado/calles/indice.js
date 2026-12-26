@@ -204,6 +204,14 @@ import lluisVives from './lluis-vives/calle.js'
 import sufera from './sufera/calle.js'
 import xarq from './xarq/calle.js'
 import vallet from './vallet/calle.js'
+import cid from './cid/calle.js'
+import astoria from './astoria/calle.js'
+import gimenoOest from './gimeno-oest/calle.js'
+import gimenoMig from './gimeno-mig/calle.js'
+import gimenoEst from './gimeno-est/calle.js'
+import eivissaOest from './eivissa-oest/calle.js'
+import eivissaEst from './eivissa-est/calle.js'
+import faro from './faro/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -237,4 +245,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  barraquesOest,barraquesEst,barraquesSud,azahar,felip,matildeOest,matildeEst,jordi,joseTarrega,
  // Els Terrers, Lluís Vives, Xarq Al-Andalus y José Vallet Chornet.
  terrers,terrersOest,albaceteSud,lluisVives,sufera,xarq,vallet,
+ // El Cid, Astoria, Gimeno Tomás, Eivissa y el Faro.
+ cid,astoria,gimenoOest,gimenoMig,gimenoEst,eivissaOest,eivissaEst,faro,
  ...ligeras]
