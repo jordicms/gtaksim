@@ -197,6 +197,13 @@ import matildeOest from './matilde-oest/calle.js'
 import matildeEst from './matilde-est/calle.js'
 import jordi from './jordi/calle.js'
 import joseTarrega from './jose-tarrega/calle.js'
+import terrers from './terrers/calle.js'
+import terrersOest from './terrers-oest/calle.js'
+import albaceteSud from './albacete-sud/calle.js'
+import lluisVives from './lluis-vives/calle.js'
+import sufera from './sufera/calle.js'
+import xarq from './xarq/calle.js'
+import vallet from './vallet/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -228,4 +235,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  cervantesOest,cervantesEst,ametlers,quatreVents,vilaReal,fraresOest,fraresMig,fraresEst,
  // Les Barraques, Felip II, Matilde Salvador y las que las unen.
  barraquesOest,barraquesEst,barraquesSud,azahar,felip,matildeOest,matildeEst,jordi,joseTarrega,
+ // Els Terrers, Lluís Vives, Xarq Al-Andalus y José Vallet Chornet.
+ terrers,terrersOest,albaceteSud,lluisVives,sufera,xarq,vallet,
  ...ligeras]
