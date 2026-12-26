@@ -184,6 +184,16 @@ import ramonMarti from './ramon-marti/calle.js'
 import ibanezGarcia from './ibanez-garcia/calle.js'
 import asinOses from './asin-oses/calle.js'
 import tirant from './tirant/calle.js'
+import alacant from './alacant/calle.js'
+import borriana from './borriana/calle.js'
+import girona from './girona/calle.js'
+import lleida from './lleida/calle.js'
+import terramar from './terramar/calle.js'
+import hongria from './hongria/calle.js'
+import cartaPobla from './carta-pobla/calle.js'
+import balma from './balma/calle.js'
+import domenec from './domenec/calle.js'
+import albocasser from './albocasser/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -212,4 +222,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // De la Torre a Voramar, entre las calles ya hechas.
  tramuntana,gregal,remolins,pouet,escoin,teijeiro,rafaelGil,bartolo,
  lasVegas,europa,america,africa,oceania,ramonMarti,ibanezGarcia,asinOses,tirant,
+ alacant,borriana,girona,lleida,terramar,hongria,cartaPobla,balma,domenec,albocasser,
  ...ligeras]
