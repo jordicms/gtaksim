@@ -180,6 +180,14 @@ import colonEst from './colon-est/calle.js'
 import albenizEst from './albeniz-est/calle.js'
 import evian from './evian/calle.js'
 import bodolz from './bodolz/calle.js'
+import cervantesOest from './cervantes-oest/calle.js'
+import cervantesEst from './cervantes-est/calle.js'
+import ametlers from './ametlers/calle.js'
+import quatreVents from './quatre-vents/calle.js'
+import vilaReal from './vila-real/calle.js'
+import fraresOest from './frares-oest/calle.js'
+import fraresMig from './frares-mig/calle.js'
+import fraresEst from './frares-est/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -207,4 +215,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  dolorsSud,santaRita,vinya,moscatell,trinquet,pau,barbera,chornet,
  quatreCamins,badSalz,sanguesaOest,cubellsOest,desertOest,ilustracioOest,pereOest,sequiotaEst,
  tarregaEst,colonEst,albenizEst,evian,bodolz,
+ // Entre Jaume I y Ferrandis: Cervantes, Ametlers, Quatre Vents, Vila-real y Frares.
+ cervantesOest,cervantesEst,ametlers,quatreVents,vilaReal,fraresOest,fraresMig,fraresEst,
  ...ligeras]
