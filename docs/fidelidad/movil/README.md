@@ -70,6 +70,8 @@ En móvil mira cada casilla también con los locales nuevos quitados. Un local q
 
 Al dar acabado a una calle cambian los árboles, las tapas y las aceras de alrededor, y las listas de sus vecinas dejan de reconocerlos: se dibujan aunque queden detrás de las casas. En Sant Tomàs eran 129 dibujos más por cuadro en móvil. `caducas.mjs` dice qué parte de lo montado no conoce cada lista: del 6 al 9 % recién hecha, y del 20 al 78 % en las 107 anteriores al 26 de diciembre por la tarde.
 
+Rehechas las 17 de más paso, Castelló dibuja en móvil 130 piezas, como la versión publicada (`cf5a4a10`), y Sant Tomàs baja de 307 a unas 200. En marcha y a 60, las dos versiones pierden los mismos cuadros desde el segundo 15 (`marcha.mjs`). Quedan por rehacer unas 100 listas; las calles que aún no tienen se hacen detrás.
+
 ### En un solo archivo
 
 La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta en un archivo aparte. El juego lo pide con el primer cuadro; hasta que llega, o si no llega, lo dibuja todo. Los `vista.js` siguen en cada calle y las fichas no cambian.
@@ -104,6 +106,8 @@ Hacía falta ahorrar 0,5 ms en móvil. Medido con `gasto.mjs` y el ordenador car
 
 ## Pendiente
 
+- Contra `cf5a4a10`, el procesador del móvil gasta de 0,6 a 1,25 ms más por cuadro a freno 4.
+- En los primeros 15 segundos se pierden de 3 a 7 cuadros más que en `cf5a4a10`, aunque el tirón más largo baja de unos 425 a entre 239 y 301 ms.
 - La memoria de la página casi no baja: unos 590 MB. Las mallas se guardan por si el teléfono pierde la gráfica.
 - La primera vez que salen los rótulos `kinesis` hay un parón de 46–82 ms a freno 4.
 - La lámina de escaparates lejanos pierde algo de detalle. A 30 y 60 m no se aprecia; en una calle con muchas tiendas juntas no se ha mirado.
@@ -114,4 +118,4 @@ Sin recorte (antes) y con él (después), en el mismo instante y en Alta: `creus
 
 ## Cómo se mide
 
-`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `gasto.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.
+`scripts/acabado/movil.mjs [freno]`, `alterna.mjs`, `relevo.mjs`, `gasto.mjs`, `marcha.mjs`, `memoria.mjs movil`, `oculto.mjs` y `faltas.mjs`.
