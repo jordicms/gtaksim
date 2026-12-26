@@ -98,7 +98,9 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
 // La pizarra se apunta con el color de su lámina antigua, que era casi negra:
 // sin la lámina hay que oscurecerla aquí.
-const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):c
+// Con la mampostería pasa al revés: se apuntó clara porque su lámina ya era parda.
+const parda=c=>'#'+[[1,.8],[3,.7],[5,.58]].map(([i,k])=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')
+const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):name==='mamposteria'&&c[6]?parda(c):c
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -163,7 +165,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
  for(const [t,w,y,h,claro,name] of spec.patches||[]){
-   const c=real(claro)
+   const c=spec.reales?.[claro]??(name==='mamposteria'?teñido(name,claro):claro)
    if(m.tienda&&y+h<level)continue
    // Un vuelo repite a veces la faja de los bajos de su casa, una planta más arriba.
    if(m.volado&&w>2*mitad+.4)continue
@@ -246,7 +248,7 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
 function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
- const [claro,,name]=spec.dado,c=teñido(name,spec.reales?.[claro]??claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+ const [claro,,name]=spec.dado,c=spec.reales?.[claro]??teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
