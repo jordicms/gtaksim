@@ -116,7 +116,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position
    for(const l of locales){
      const d=Math.hypot(l.O.x-c.x,l.O.z-c.z)
-     if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro)){l.pedido=true;cola.push(l.k)}
+     if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro&&d>l.desde-25)){l.pedido=true;cola.push(l.k)}
      else if(l.pedido&&d>(l.portal?DE_PORTAL.sale:SALE))despedir(l)
    }
  }
@@ -135,6 +135,29 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(id>=0)f.setColorAt(id,l.ficha)
    return id
  }
+ // Pone la versión ligera entera o no pone nada.
+ function entra(l,r){
+   const puestas=[]
+   for(const [n,g] of [...Object.entries(r.geometrias),...r.cierre?[['cierre',r.cierre]]:[]]){
+     const malla=n==='cierre'?'obra':n,id=meter(malla,g,l)
+     if(id<0){for(const [m,i] of puestas)mallas[m].quitar(i);l.ids[0]={};l.cierre=undefined;return false}
+     puestas.push([malla,id])
+     if(n==='cierre')l.cierre=id;else l.ids[0][n]=id
+   }
+   return true
+ }
+ // Se vuelve a probar en unos segundos, o antes si uno se acerca 25 m.
+ function aplazar(l){
+   despedir(l);l.espera=cuadro+600;l.desde=Math.hypot(l.O.x-camera.position.x,l.O.z-camera.position.z)
+ }
+ // Con 8 m de margen, para que dos locales no se turnen sin parar. El que está
+ // tan lejos que aún no se ve no le quita el sitio a nadie.
+ function lejano(l){
+   const c=camera.position;let peor=null,d=l.O.distanceTo(c)+8
+   if(d-8>(l.portal?DE_PORTAL.lejos:LEJOS))return null
+   for(const v of locales)if(v!==l&&v.ids[0].obra!==undefined){const x=v.O.distanceTo(c);if(x>d){d=x;peor=v}}
+   return peor
+ }
  // El que está a medio levantar sigue en la cola hasta que se pone.
  let medio=null
  function construir(limite){
@@ -148,11 +171,11 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      const {l,pasos}=medio,paso=pasos.next()
      if(!paso.done)continue
      medio=null;cola=cola.filter(k=>k!==l.k)
-     const r=paso.value;let lleno=false
-     for(const [n,g] of Object.entries(r.geometrias)){const id=meter(n,g,l);if(id<0){lleno=true;break}l.ids[0][n]=id}
-     if(r.cierre&&!lleno){const id=meter('obra',r.cierre,l);if(id<0)lleno=true;else l.cierre=id}
-     // Si no cabe, se queda como antes y se vuelve a probar más adelante.
-     if(lleno){despedir(l);l.espera=cuadro+240;continue}
+     const r=paso.value;let cabe=entra(l,r)
+     // Si no cabe, deja su sitio el más lejano: lo que se tiene delante va primero.
+     for(let v;!cabe&&(v=lejano(l));cabe=entra(l,r))aplazar(v)
+     // Si todos están más cerca, se queda como antes y se vuelve a probar más adelante.
+     if(!cabe){aplazar(l);continue}
      l.cierra=r.cierra;l.enciende=r.enciende;l.estado=null
      if(l.nivel>=0){const n=l.nivel;l.nivel=-2;mostrar(l,n)}
    }while(cola.length&&performance.now()-t<limite)

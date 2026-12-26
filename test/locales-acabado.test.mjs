@@ -1,20 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import * as T from 'three'
 import {retailBlocks} from '../src/shops.js'
 import {disponer} from '../src/acabado/locales/trazo.js'
-import {localesDe,RANURAS} from '../src/acabado/locales/indice.js'
+import {localesDe,montar,CABEN,RANURAS} from '../src/acabado/locales/indice.js'
 import {levantar,modelo,abierto,horario} from '../src/acabado/locales/bajo.js'
 import {abecedario} from '../src/acabado/locales/letras.js'
 
 const letra={pide:()=>({ancho:3,alto:.8,margen:.2,centro:0}),uv:()=>[0,0,1,1]}
-const locales=[],conPlaca=[]
+const locales=[],conPlaca=[],bloques=[]
 {
  const {fronts}=retailBlocks(JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url))))
  for(const [b,f] of fronts){
    if(!Object.values(f).some(q=>q.stores?.length))continue
    const caras=Object.fromEntries(Object.entries(f).map(([i,q])=>[i,{...q,bottom:q.bottom??20,lintel:q.lintel??30}]))
-   locales.push(...localesDe({...b,fronts:caras,levels:3,base:20,h:10}))
+   bloques.push({...b,fronts:caras,levels:3,base:20,h:10});locales.push(...localesDe(bloques.at(-1)))
    const con=Object.fromEntries(Object.entries(caras).map(([i,q])=>[i,{...q,plate:1}]))
    conPlaca.push(...localesDe({...b,fronts:con,levels:3,base:20,h:10}))
  }
@@ -100,6 +101,19 @@ test('al cruzar la ciudad, el mapa de letras devuelve el sitio de los locales qu
  assert.ok(vivos.every(f=>f.w>0),'un local a la vista se queda sin rótulo')
  for(const [i,a] of vivos.entries())for(const b of vivos.slice(i+1))assert.ok(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y,'dos rótulos se pisan')
  assert.ok(mapa.alto<=2048)
+})
+test('con todo lleno, el local que se tiene delante le quita el sitio al más lejano',()=>{
+ const lienzo={getContext:()=>({measureText:()=>({actualBoundingBoxAscent:17,actualBoundingBoxDescent:5,actualBoundingBoxLeft:0,actualBoundingBoxRight:60}),fillText(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4).fill(255)})})}
+ globalThis.document={createElement:()=>lienzo}
+ const sun=new T.DirectionalLight(),camera=new T.PerspectiveCamera(),fin=locales.find(l=>/zaldivar/.test(l.panel)).o
+ const m=montar({scene:new T.Scene(),camera,sun,maps:{},small:true,bloques:[bloques]}),anda=n=>{for(let i=0;i<n;i++)m.actualizar({h:12,light:1},true)}
+ // Se llega desde 120 m, con el sitio ya ocupado por lo de atrás.
+ camera.position.set(fin[0],fin[1]+1.6,fin[2]-120);anda(400)
+ camera.position.set(fin[0],fin[1]+1.6,fin[2]);anda(400)
+ delete globalThis.document
+ const d=l=>l.O.distanceTo(camera.position),puestos=m.locales.filter(l=>l.ids[0].obra!==undefined),fuera=m.locales.filter(l=>!puestos.includes(l)&&d(l)<(l.portal?84:150))
+ assert.ok(puestos.length<=CABEN&&fuera.length,'la prueba necesita que no quepan todos')
+ assert.deepEqual(fuera.filter(l=>d(l)<(l.portal?72:125)).map(l=>l.panel),[],'un local a la vista se queda sin acabado')
 })
 test('los rótulos en bandera se leen por las dos caras y no se repiten en la pared',()=>{
  const con=locales.filter(l=>l.volada)
