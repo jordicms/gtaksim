@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
 import {boca} from '../bocas/boca.js'
+import vista from './vista.js'
 
 // De la rotonda de Santa Àgueda a Jorge Comín.
 export default boca({
- id:'barcelona-dalt',nombre:'Avinguda de Barcelona, del 2 al 21',via:'Avinguda de Barcelona',caras,
+ id:'barcelona-dalt',vista,nombre:'Avinguda de Barcelona, del 2 al 21',via:'Avinguda de Barcelona',caras,
  // El supermercado tiene su propia ficha.
  sin:['-764.6,-774.7/-766.4,-742.0/1'],
  vias:[23958301,316359127,520371490,470381888,519123025],zona:[-866,-688,-795,-553],suelo:{soloAceras:true,hondo:3,ejes:[

@@ -32,7 +32,7 @@ test('la lista responde por casilla y calla donde no se ha mirado',()=>{
 
 test('cada calle con recorte lleva su lista entera y cubre su calzada',()=>{
  const con=calles.filter(c=>c.vista)
- assert.ok(con.length>=68)
+ assert.ok(con.length>=82)
  for(const c of con){
    const {id,vista}=c,{tramos,dentro}=vias(c)
    const l=abre(vista),n=vista.nombres.split(' ')
