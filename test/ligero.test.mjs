@@ -20,8 +20,10 @@ test('cada urbanización lleva una sola lista de fachadas y el suelo por cuadros
  for(const l of lugares){
    const suyas=ligeras.filter(c=>c.id.startsWith(l.id+'-')),con=suyas.filter(c=>c.fachadas)
    assert.ok(suyas.length,l.id);assert.equal(con.length,1,l.id)
-   // Pueden ser pocas: en Montemolino y Termalisme casi todas son ya de calles con ficha propia.
-   assert.ok(Object.keys(con[0].fachadas.caras).length>50,l.id)
+   // Cuentan también las que ya son de una calle con ficha propia: en La Bartola son casi todas.
+   const {x0,x1,z0,z1}=l.limites,propias=calles.filter(c=>c.fachadas&&!c.ligera).flatMap(c=>Object.keys(c.fachadas.caras)).filter(k=>{const [x,z]=k.split(/[,/]/).map(Number);return x>x0&&x<x1&&z>z0&&z<z1})
+   const pocas=Object.keys(con[0].fachadas.caras).length
+   assert.ok(pocas&&pocas+propias.length>80,l.id+' '+pocas+' '+propias.length)
    for(const c of suyas){assert.ok(c.suelo.vias.length,c.id);assert.ok(c.suelo.soloAceras,c.id)}
  }
 })
