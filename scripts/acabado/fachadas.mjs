@@ -19,14 +19,16 @@ const {claveDe}=await import('../../src/acabado/fachada/tramo.js')
 for(const id of ids)await mirar(id)
 async function mirar(id){
 const dir='src/acabado/calles/'+id+'/',file=dir+'caras.js'
-const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,tambien={},z0=-1e9,z1=1e9,x0=-1e9,x1=1e9,fondo=42}=calle.fachadas.mirar
+const {default:calle}=await import('../../'+dir+'calle.js'),{nombre,trozos,tambien={},z0=-1e9,z1=1e9,x0=-1e9,x1=1e9,fondo=42,propios,vecinas=15}=calle.fachadas.mirar
+// Con `propios` (números de edificio), de los demás solo entran las caras a menos de `vecinas` metros de las vías de la ficha.
+const suyos=propios&&new Set(propios.flatMap(n=>data.buildings[n].p.map(String))),mias=data.roads.filter(r=>calle.suelo.vias?.includes(r.id)).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q]))
 // Con `trozos` una vía larga que empieza fuera del tramo entra solo en lo que cae dentro.
 const partir=([a,b])=>{const n=trozos?Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7):1,q=t=>[0,1].map(i=>a[i]+(b[i]-a[i])*t/n);return n<2?[[a,b]]:Array.from({length:n},(_,i)=>[q(i),q(i+1)])}
 const segs=data.roads.filter(r=>(r.name||'').includes(nombre)).flatMap(r=>r.p.slice(1).flatMap((q,i)=>partir([r.p[i],q]))).filter(([a])=>a[1]<z1&&a[1]>z0&&a[0]<x1&&a[0]>x0)
 if(!segs.length)throw Error('Ninguna vía se llama «'+nombre+'» en ese tramo')
-function eje(x,z){
+function eje(x,z,lista=segs){
  let b=1e9
- for(const [[a,c],[d,e]] of segs){const L=(d-a)**2+(e-c)**2,t=Math.max(0,Math.min(1,((x-a)*(d-a)+(z-c)*(e-c))/L));b=Math.min(b,Math.hypot(x-a-(d-a)*t,z-c-(e-c)*t))}
+ for(const [[a,c],[d,e]] of lista){const L=(d-a)**2+(e-c)**2,t=Math.max(0,Math.min(1,((x-a)*(d-a)+(z-c)*(e-c))/L));b=Math.min(b,Math.hypot(x-a-(d-a)*t,z-c-(e-c)*t))}
  return b
 }
 const juntas=buildings.filter(b=>b?.p?.some(([x,z])=>eje(x,z)<fondo+18))
@@ -46,6 +48,7 @@ for(const b of grupo)for(let i=0;i<b.p.length;i++){
  const p=b.p[i],q=b.p[(i+1)%b.p.length],m={ax:p[0],az:p[1],bx:q[0],bz:q[1],top:b.base+b.h,base:b.base}
  muros.push(m)
  const a=axes(b,i),[x,,z]=a.point(0,0,0)
+ if(suyos&&!(suyos.has(String(p))&&suyos.has(String(q)))&&eje(x,z,mias)>vecinas)continue
  if(a.length>=1&&eje(x,z)<fondo)caras.push({b,i,a,m,x,z})
 }
 const vecinos=ojos.map(e=>muros.filter(m=>Math.min(Math.hypot(m.ax-e[0],m.az-e[2]),Math.hypot(m.bx-e[0],m.bz-e[2]),Math.hypot((m.ax+m.bx)/2-e[0],(m.az+m.bz)/2-e[2]))<fondo+20)),visibles={}

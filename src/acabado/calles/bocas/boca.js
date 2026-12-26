@@ -7,12 +7,14 @@ import {faroles} from '../sant-antoni/aplique.js'
 //   vista     lista de lo que no se ve, de oculto.mjs
 //   vueltas   costados del propio comercio; los portales, garajes y viviendas no
 //             van, porque saldrían con el interior del comercio de al lado
+//   propios   sus edificios, si es de torres; de los demás solo entra lo que da a
+//             la calle, a menos de `vecinas` metros (15). Evita que no quepa todo
 //   apliques  faroles de pared estimados, donde los datos no traen farolas
-export const boca=({id,nombre,via,caras,vista,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,apliques=[]})=>{
+export const boca=({id,nombre,via,caras,vista,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,apliques=[],propios,vecinas})=>{
  const {muebles,luces}=faroles(apliques),fondo=14
  return {
    id,nombre,marco:{x0,x1,z0,z1},vista,
-   fachadas:{caras,marco:{x0:x0-fondo,x1:x1+fondo,z0:z0-fondo,z1:z1+fondo},mirar:{nombre:via??nombre,trozos:true,x0:x0-2,x1:x1+2,z0:z0-4,z1:z1+4}},
+   fachadas:{caras,marco:{x0:x0-fondo,x1:x1+fondo,z0:z0-fondo,z1:z1+fondo},mirar:{nombre:via??nombre,trozos:true,x0:x0-2,x1:x1+2,z0:z0-4,z1:z1+4,...propios&&{propios,vecinas}}},
    suelo:{vias,tramo:{x0,x1,z0,z1},...suelo},
    mobiliario:{...apliques.length&&{propias:muebles},tapas:true,senales:true,bolardos:true},
    ...direccion&&{locales:{escaparate:true,direccion,vueltas,esquinas}},

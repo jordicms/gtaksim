@@ -116,6 +116,8 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
  const marca=hoja?([u,y])=>[hoja.u+hoja.du*Math.min(1,Math.max(0,(u+mitad)/length)),hoja.v+hoja.dv*Math.min(1,Math.max(0,(y-bajo)/(height-bajo)))]:()=>[-1,-1]
  // Muro: rejilla con los cantos de cada hueco, y las jambas hacia dentro.
  const agujeros=[...huecos,...logias],corta=(vs,lo,hi)=>[...new Set(vs.map(v=>+Math.max(lo,Math.min(hi,v)).toFixed(4)))].sort((x,y)=>x-y)
+ // Un trozo que sigue igual en la fila de encima crece con ella en vez de repetirse.
+ const abiertos=new Map(),pon=q=>k.cara(q.m,q.p,{c:q.c,de:q.de,uv:q.p.map(marca),a:1})
  const ys=corta([bajo,zocalo,height,...[...agujeros,...bandas].flatMap(h=>[h.b,h.t])],bajo,height)
  for(let j=1;j<ys.length;j++){
    const y=(ys[j]+ys[j-1])/2,tocan=[...agujeros,...bandas].filter(h=>y>h.b&&y<h.t)
@@ -124,10 +126,14 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
      const x=(us[q]+us[q-1])/2
      if(agujeros.some(h=>x>h.l&&x<h.r&&y>h.b&&y<h.t))continue
      const p=[[us[q-1],ys[j-1],0],[us[q],ys[j-1],0],[us[q],ys[j],0],[us[q-1],ys[j],0]]
-     const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared
-     k.cara(s.m,p,{c:s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono),de:s.de,uv:p.map(marca),a:1})
+     const s=bandas.find(s=>x>s.l&&x<s.r&&y>s.b&&y<s.t)??pared,c=s.c??(y<zocalo&&spec.dado?.[2]?'#8f897d':tono)
+     const clave=us[q-1]+'/'+us[q],antes=abiertos.get(clave)
+     if(antes&&antes.p[2][1]===ys[j-1]&&antes.m===s.m&&antes.c===c&&antes.de+''===s.de+''){antes.p[2][1]=antes.p[3][1]=ys[j];continue}
+     if(antes)pon(antes)
+     abiertos.set(clave,{m:s.m,p,c,de:s.de})
    }
  }
+ abiertos.forEach(pon)
  for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:(u,y)=>marca([u,y])},cal)
  for(const h of huecos){
    const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
@@ -285,7 +291,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  else if(name==='arco'){ventana(k,{...q,name:'nogal'});if(metal)reja(k,h,metal[0]==='#'?metal:undefined)}
  else if(name==='persiana'){
    enrollable(k,x,w-.05,t-.01,v+.05,alto-.03,paint==='#ffffff'?'#ddd8cb':paint,r,VARIO,n?.05:.075)
-   for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'}})
+   for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'},sin:s<0?'ati':'atd'})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
  else if(name==='mallorquina')mallorquina(k,{...q,v:v+.09})
