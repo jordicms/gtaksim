@@ -3,6 +3,7 @@ import {disponer} from './trazo.js'
 import {interior,familia} from './interior.js'
 import {LIGERO,cabeEn} from './ranuras.js'
 import {propias} from './fichas.js'
+import {bandera,banderaDe,repetido} from './bandera.js'
 
 // Levanta un bajo comercial a partir de su dibujo y de sus medidas. Con `portal`
 // es una entrada de vecinos, un garaje o una vivienda: zaguán y sin horario.
@@ -61,18 +62,18 @@ export function levantar(...todo){
 export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,fino,{aparte,lejos}={}){
  const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
- const vuelos=[],salientes=[]
+ const vuelos=[],salientes=[],volada=banderaDe(store,W),sobra=repetido(volada,m)
  const t=new Taller({fino,W,H,ambiente:null}),dibujo=[]
  const mira=(u,y)=>{let v=MURO;for(const [l,r,b,s,z] of salientes)if(u>l&&u<r&&y>b&&y<s&&z>v)v=z;return v}
 
  // Toldo y rótulos hacen sombra: se conocen antes de dar luz a cada vértice.
  const toldos=m.toldos===false?[]:leeToldos(piezas,W,alto)
  for(const q of toldos)vuelos.push([q.u-q.w/2,q.u+q.w/2,q.y0-.18,q.y1,.1,q.v])
- const planos=m.planos.map(q=>({q,l:Math.max(-W/2,X(q.x)),r:Math.min(W/2,X(q.x+q.w)),b:Math.max(0,Y(q.y+q.h)),t:Math.min(H,Y(q.y))})).filter(o=>o.r>o.l&&o.t>o.b)
+ const planos=m.planos.filter(q=>!sobra(q)).map(q=>({q,l:Math.max(-W/2,X(q.x)),r:Math.min(W/2,X(q.x+q.w)),b:Math.max(0,Y(q.y+q.h)),t:Math.min(H,Y(q.y))})).filter(o=>o.r>o.l&&o.t>o.b)
  // Un texto pintado sobre el cristal puede estar en un rótulo que lo cruza.
  // Y si la placa se dibujó después del cristal, lo tapa: el texto va en ella.
  const enRotulo=(x,h)=>m.planos.some(q=>(q.w>40&&q.h>14&&q.h<60||q.i>h.i&&q.i<x.i)&&x.x>q.x&&x.x<q.x+q.w&&x.y>q.y&&x.y<q.y+q.h)
- const textos=[...m.textos,...m.huecos.flatMap(h=>(h.vinilos??[]).filter(x=>enRotulo(x,h)))]
+ const textos=[...m.textos.filter(x=>!sobra(x)),...m.huecos.flatMap(h=>(h.vinilos??[]).filter(x=>enRotulo(x,h)))]
  for(const p of planos){
    const {q}=p,ancho=p.r-p.l,alto=p.t-p.b
    p.corta=huecos.filter(o=>o.h.i>q.i&&o.l<p.r-.02&&o.r>p.l+.02&&o.b<p.t-.02&&o.t>p.b+.02)
@@ -191,7 +192,7 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
      for(const x of k.textos)dibujo.push({...x,X:cu+(X(x.x)-(a+e)/2)*cw/(e-a),y:cy+(Y(x.y)-(lo+hi)/2)*ch/(hi-lo),v:VIDRIO-.02,ancho:cw*.88,plano:true})
    }
    // Vinilos: caben enteros bajo el marco, bajan juntos y esquivan el larguero de la puerta.
-   const vinilos=(h.vinilos??[]).filter(x=>!enRotulo(x,h)),medio=x=>x.z*py*.5,techo=s-g-.03
+   const vinilos=(h.vinilos??[]).filter(x=>!enRotulo(x,h)&&!sobra(x)),medio=x=>x.z*py*.5,techo=s-g-.03
    const baja=Math.max(0,...vinilos.map(x=>Y(x.y)+medio(x)*1.2-techo))
    for(const x of vinilos){
      const cruza=y=>hojas.length&&fijo&&Math.abs(y-altoP-.02)<medio(x)+.03
@@ -268,7 +269,7 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
  // Dibujos del rótulo: óvalos, trazos y siluetas en chapa fina.
  let trazos=0
  for(const f of m.figuras){
-   if(f.a<.5||++trazos>(m.trazos?.[fino?0:1]??(fino?90:14)))continue
+   if(f.a<.5||sobra(f)||++trazos>(m.trazos?.[fino?0:1]??(fino?90:14)))continue
    const c=mate(f.c,.9)
    // El lienzo recortaba lo que se salía; aquí se ciñe al ancho del local.
    if(f.p)f.p=f.p.map(q=>[Math.max(1,Math.min(511,q[0])),Math.max(1,Math.min(255,q[1]))])
@@ -309,6 +310,7 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
  yield
  for(const q of toldos)toldo(t,q,store,fino)
  piezasSueltas(t,piezas,toldos,fino,W,H)
+ if(volada)bandera(t,volada,letra,fino)
  const cierre=new Taller({fino,W,H,ambiente:()=>.75}),perfora=azar()<.5
  for(const c of cierres){
    cierre.hueco(c.l,c.r,c.b-.02,c.t)

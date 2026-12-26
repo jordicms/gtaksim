@@ -1,36 +1,61 @@
 // Qué piezas fijas no se ven desde cada trozo de una calle. Coloca la cámara a
 // lo largo de la calle, mira en todas direcciones y pregunta a la tarjeta gráfica
 // si de cada pieza asoma algún punto. Escribe src/acabado/calles/<calle>/vista.js.
-//   npm run build && node scripts/acabado/oculto.mjs sant-tomas   (de 1 a 6 min)
+//   npm run build && node scripts/acabado/oculto.mjs sant-tomas[,otra...]
+// Varias calles van en el mismo navegador, sin volver a cargar el juego. `faltan`
+// son las que aún no tienen lista y `todas`, las que pueden tenerla. Primero se
+// miran todas en ordenador y después, sin más, se corrigen en móvil. Cada una se
+// guarda aparte en cuanto está; a su sitio van todas juntas al final, porque eso
+// ya cambia el código.
 // Se recorre dos veces. Las fachadas nuevas de lejos van con cupo: al ponerse,
 // borran la antigua dentro de su misma pieza, y si no caben la devuelven. Por eso
 // la segunda vuelta va sin ellas y cuenta lo que asoma a más de 55 m.
 // Hay que repetirlo al cambiar casas o piezas de la calle: lo cambiado se dibuja
 // siempre, pero lo que antes tapaba una casa quitada seguiría sin verse.
-// Con «movil» detrás corrige la lista que ya hay: en ese perfil las fachadas nuevas
+// La vuelta en móvil corrige la lista; con «movil» detrás se hace solo esa, sobre
+// la que ya hay, y con «pc» solo la otra. En ese perfil las fachadas nuevas
 // solo llegan a 70 m, y una pieza muy grande puede empezar cerca, quedar fuera de
-// la segunda vuelta y asomar por detrás. Quita de la lista lo que ahí se ve.
-// Para hacer varias a la vez, BRISA_LISTAS=<carpeta> las deja aparte: escribirlas
-// en su sitio cambia el código y las que arrancan después piden compilar.
-import {writeFileSync,existsSync} from 'node:fs'
-import {abrir} from './navegador.mjs'
+// la segunda vuelta y asomar por detrás. Quita de la lista lo que ahí se ve,
+// con los locales nuevos y sin ellos.
+// Con BRISA_LISTAS=<carpeta> se quedan en ella y no se tocan las del juego.
+import {readFileSync,writeFileSync,existsSync,mkdirSync,copyFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {abrir,salida} from './navegador.mjs'
 import {vias as tramosDe} from './vias.mjs'
 import {firma} from '../../src/acabado/vista/firma.js'
 import {escribe,lee} from '../../src/acabado/vista/lista.js'
 
-const id=process.argv[2],movil=process.argv[3]==='movil',dir='src/acabado/calles/'+id+'/'
-if(!id||!existsSync(dir+'calle.js'))throw Error('Di qué calle: una carpeta de src/acabado/calles/')
+const [,,cuales,modo]=process.argv,LADO=8,ANCHO=11,MARGEN=5,ALTO=5.5
+if(!cuales||modo&&modo!=='movil'&&modo!=='pc')throw Error('Di qué calles, separadas por comas, «faltan» o «todas»; y detrás, si acaso, pc o movil')
 // Desde el índice: algunas fichas no se pueden cargar sueltas, se citan en círculo.
-const calle=(await import('../../src/acabado/calles/indice.js')).calles.find(c=>c.id===id),{tramos:vias,dentro,entera}=tramosDe(calle)
-// Se mira algo más allá de lo que se apunta, para que el borde también tenga vecinas.
-const LADO=8,ANCHO=11,MARGEN=5,ALTO=5.5
-const lejos=(x,z)=>Math.min(...vias.map(([a,b])=>{const L=(b[0]-a[0])**2+(b[1]-a[1])**2||1,t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/L));return Math.hypot(x-a[0]-t*(b[0]-a[0]),z-a[1]-t*(b[1]-a[1]))}))
-const P=vias.flat(),casillas=[]
-for(let i=Math.floor((Math.min(...P.map(p=>p[0]))-ANCHO-MARGEN)/LADO);i*LADO<Math.max(...P.map(p=>p[0]))+ANCHO+MARGEN;i++)for(let j=Math.floor((Math.min(...P.map(p=>p[1]))-ANCHO-MARGEN)/LADO);j*LADO<Math.max(...P.map(p=>p[1]))+ANCHO+MARGEN;j++)if(lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO+MARGEN&&(!entera||dentro((i+.5)*LADO,(j+.5)*LADO,LADO*1.5)))casillas.push([i,j])
-casillas.sort((a,b)=>a[1]-b[1]||a[0]-b[0])
-console.log(casillas.length+' casillas de '+LADO+' m')
-const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750,extra:"import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nObject.assign(window,{T3,F3,terreno})\n"})
-await p.evaluate(()=>{
+const {calles}=await import('../../src/acabado/calles/indice.js')
+const elegidas=cuales==='faltan'||cuales==='todas'?calles.filter(c=>(cuales==='todas'||!c.vista)&&!c.ligera&&existsSync(sitio(c.id))):cuales.split(',').map(id=>calles.find(c=>c.id===id)??(()=>{throw Error('No hay ninguna calle '+id)})())
+for(const c of elegidas)if(!existsSync(sitio(c.id)))throw Error(c.id+' no tiene carpeta en src/acabado/calles')
+if(modo==='movil')for(const c of elegidas)if(!c.vista)throw Error(c.id+' no tiene lista que corregir')
+const aparte=process.env.BRISA_LISTAS??join(salida,'listas-'+process.pid),listas=new Map(elegidas.map(c=>[c.id,c.vista])),t0=Date.now(),seg=()=>((Date.now()-t0)/1000).toFixed(0)+' s'
+mkdirSync(aparte,{recursive:true})
+function sitio(id){return 'src/acabado/calles/'+id}
+function guarda(id,v){
+ writeFileSync(join(aparte,id+'.js'),`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${v.nombres}',casillas:{\n${v.filas.map(([k,b])=>` '${k}':'${b}'`).join(',\n')}\n}}\n`)
+ listas.set(id,{nombres:v.nombres,casillas:Object.fromEntries(v.filas)})
+}
+// Las casillas de una calle. Se mira algo más allá de lo que se apunta, para que
+// el borde también tenga vecinas.
+function mapa(calle){
+ const {tramos:vias,dentro,entera}=tramosDe(calle)
+ const lejos=(x,z)=>Math.min(...vias.map(([a,b])=>{const L=(b[0]-a[0])**2+(b[1]-a[1])**2||1,t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/L));return Math.hypot(x-a[0]-t*(b[0]-a[0]),z-a[1]-t*(b[1]-a[1]))}))
+ const P=vias.flat(),casillas=[]
+ for(let i=Math.floor((Math.min(...P.map(p=>p[0]))-ANCHO-MARGEN)/LADO);i*LADO<Math.max(...P.map(p=>p[0]))+ANCHO+MARGEN;i++)for(let j=Math.floor((Math.min(...P.map(p=>p[1]))-ANCHO-MARGEN)/LADO);j*LADO<Math.max(...P.map(p=>p[1]))+ANCHO+MARGEN;j++)if(lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO+MARGEN&&(!entera||dentro((i+.5)*LADO,(j+.5)*LADO,LADO*1.5)))casillas.push([i,j])
+ casillas.sort((a,b)=>a[1]-b[1]||a[0]-b[0])
+ const apunta=([i,j])=>lejos((i+.5)*LADO,(j+.5)*LADO)<ANCHO&&(!entera||dentro((i+.5)*LADO,(j+.5)*LADO,LADO/2))
+ return {casillas,apunta}
+}
+// Donde se cruzan dos calles la casilla es la misma: se mira una vez y se guarda
+// mientras quede alguna calle que la use.
+const mapas=new Map(elegidas.map(c=>[c.id,mapa(c)])),usos=new Map()
+for(const c of elegidas)for(const k of mapas.get(c.id).casillas)usos.set(k.join(),(usos.get(k.join())??0)+1)
+const extra="import * as T3 from 'three'\nimport * as F3 from './acabado/vista/firma.js'\nimport {terreno} from './acabado/piloto/terreno.js'\nimport {ritmo} from './acabado/piloto/obra.js'\nObject.assign(window,{T3,F3,terreno,ritmo})\n"
+const preparar=p=>p.evaluate(()=>{
  const T=T3,{renderer,scene}=__ctx,gl=renderer.getContext(),L=512
  acabadoPiloto.recorte.poner(false);ensayo.view.antelar.poner(false);ensayo.s.time=708
  const rt=new T.WebGLRenderTarget(L,L,{samples:4}),cam=new T.PerspectiveCamera(90.5,1,.1,11500)
@@ -38,11 +63,12 @@ await p.evaluate(()=>{
  // Con su propio material, para que cuente lo que mueve o recorta su sombreado.
  const pon={colorWrite:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-40}
  const con=(m,f)=>{const a={};for(const k in pon){a[k]=m[k];m[k]=pon[k]}f();Object.assign(m,a)}
- window.__mira=(puntos,LADO,lejos=0)=>{
+ window.__mira=(puntos,LADO,lejos=0,solo=null)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
    scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
    const e=new T.Sphere()
    if(lejos)for(const o of lista){F3.firma(o);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-puntos[0][0],e.center.z-puntos[0][2])-e.radius<lejos)lista.delete(o)}
+   if(solo)for(const o of lista)if(!solo.has(o))lista.delete(o)
    // Solo lo que se pregunta: si no, lo cercano saldría como presente y sin ver.
    const nombres=new Map([...lista].map(o=>[o,F3.firma(o)]))
    shadowMap.autoUpdate=false
@@ -61,31 +87,92 @@ await p.evaluate(()=>{
    return {visto,nombres}
  }
 })
-const datos=new Map(),veces=new Map(),t0=Date.now()
-for(const sin of movil?[false]:[false,true])for(const [n,[i,j]] of casillas.entries()){
- if(sin&&!n)await p.evaluate(()=>acabadoPiloto.casas.activar(false))
- const r=await p.evaluate(async({i,j,LADO,primera,lejos})=>{
-   const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),cuadro=()=>new Promise(requestAnimationFrame),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+(lejos?acabadoPiloto.obra:acabadoPiloto).pendientes}
-   s.car[0]=x;s.car[1]=z;s.speed=0;s.time=708
-   for(let k=0;k<(primera?240:6);k++)await cuadro()
-   for(let k=0;k<160&&st();k++)await cuadro()
-   const y=terreno.altura(x,z),d=LADO*.3
+// Una casilla: cuatro puntos y seis caras. Qué piezas hay y cuáles asoman.
+const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales})=>{
+ const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+(lejos?acabadoPiloto.obra:acabadoPiloto).pendientes}
+ // Como al llegar de un viaje: lo que falta se monta deprisa, no a ratos.
+ const cuadro=()=>{ritmo.prisa=20;return new Promise(requestAnimationFrame)}
+ s.car[0]=x;s.car[1]=z;s.speed=0;s.time=708
+ for(let k=0;k<(primera?240:6);k++)await cuadro()
+ // Con el ordenador cargado cabe menos en cada cuadro: se espera a que acabe.
+ for(let k=0;k<900&&st();k++)await cuadro()
+ const medias=!!st()
+ const y=terreno.altura(x,z),d=LADO*.3
+ const mira=async solo=>{
    window.__Q=[]
-   const {visto,nombres}=__mira([[x-d,y+1.3,z-d],[x+d,y+1.6,z+d],[x+d,y+3.2,z-d],[x-d,y+5.2,z+d]],LADO,lejos)
+   const {visto,nombres}=__mira([[x-d,y+1.3,z-d],[x+d,y+1.6,z+d],[x+d,y+3.2,z-d],[x-d,y+5.2,z+d]],LADO,lejos,solo)
    for(let k=0;k<200;k++){await cuadro();const Q=__Q.at(-1)[0];if(!Q.length||gl.getQueryParameter(Q.at(-1)[0],gl.QUERY_RESULT_AVAILABLE))break}
    for(const [Q] of __Q)for(const [q,o] of Q){if(gl.getQueryParameter(q,gl.QUERY_RESULT))visto.add(o);gl.deleteQuery(q)}
    return {hay:[...nombres.values()],ve:[...visto].map(o=>nombres.get(o)).filter(Boolean)}
- },{i,j,LADO,primera:!n,lejos:sin?55:0})
- const c=datos.get(i+','+j)??{hay:new Set(),ve:new Set()};datos.set(i+','+j,c)
- for(const q of r.ve)c.ve.add(q)
- for(const q of new Set(r.hay))if(!c.hay.has(q)){c.hay.add(q);veces.set(q,(veces.get(q)||0)+1)}
- if(n%20===0)console.log(`${sin?'sin fachadas ':''}${n} · ${r.hay.length} piezas, ${r.ve.length} a la vista · ${((Date.now()-t0)/1000).toFixed(0)} s`)
+ }
+ const r=await mira()
+ // Un local nuevo borra su dibujo antiguo, que va en una malla con otros. Si no
+ // cabe o aún no está, el dibujo sigue: se mira también lo que se vería así.
+ if(locales){
+   const L=acabadoPiloto.partes.locales,solo=new Set(L.locales.flatMap(l=>[...l.tapados.keys()]))
+   L.activar(false)
+   for(let k=0;k<8;k++)await cuadro()
+   if(solo.size)r.ve.push(...(await mira(solo)).ve)
+   L.activar(true)
+   for(let k=0;k<8;k++)await cuadro()
+ }
+ return {medias,...r}
+},q)
+const nombres=new Map(),uno=n=>nombres.get(n)??(nombres.set(n,n),n)
+// Recorre una calle y apunta, por casilla, qué piezas hay y cuáles asoman.
+async function recorrer(p,ya,casillas,vueltas,locales=false){
+ const datos=new Map(),veces=new Map();let medias=0
+ for(const sin of vueltas){let primera=true;for(const [i,j] of casillas){
+   const k=i+','+j,clave=k+(sin?' sin':'')
+   let r=ya.get(clave)?.r
+   if(!r){
+     if(primera)await p.evaluate(v=>acabadoPiloto.casas.activar(v),!sin)
+     r=await mirar(p,{i,j,LADO,primera,lejos:sin?55:0,locales})
+     primera=false;r.hay=r.hay.map(uno);r.ve=r.ve.map(uno);ya.set(clave,{r,quedan:usos.get(k)})
+   }
+   if(!--ya.get(clave).quedan)ya.delete(clave)
+   const c=datos.get(k)??{hay:new Set(),ve:new Set()};datos.set(k,c)
+   if(r.medias)medias++
+   for(const q of r.ve)c.ve.add(q)
+   for(const q of new Set(r.hay))if(!c.hay.has(q)){c.hay.add(q);veces.set(q,(veces.get(q)||0)+1)}
+ }}
+ if(medias)console.log(`  ojo: ${medias} casillas miradas sin acabar de montar`)
+ return {datos,veces}
 }
-if(avisos().length)console.log(avisos().join('\n').slice(0,800))
-await cerrar()
-const guarda=v=>writeFileSync(process.env.BRISA_LISTAS?process.env.BRISA_LISTAS+'/'+id+'.js':dir+'vista.js',`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${v.nombres}',casillas:{\n${v.filas.join(',\n')}\n}}\n`)
-if(movil){
- const {nombres,casillas:C}=calle.vista,orden=new Map(nombres.split(' ').map((n,i)=>[n,i])),fuera=new Set()
+// Abre el juego una vez y pasa por todas. Si una falla, siguen las demás.
+async function vuelta(movil,cada){
+ const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750,extra,mas:'&alivio=no'}),malas=[],ya=new Map()
+ await preparar(p);console.log((movil?'móvil':'ordenador')+': juego listo · '+seg())
+ for(const c of elegidas){const t=Date.now();try{console.log(`${movil?'móvil':'ordenador'} ${c.id}: ${await cada(p,ya,c)} · ${((Date.now()-t)/1000).toFixed(0)} s`)}catch(e){malas.push(c.id);console.log(c.id+' HA FALLADO: '+String(e.message).slice(0,300));if(p.isClosed()||/crashed|closed/i.test(e.message)){malas.push(...elegidas.slice(elegidas.indexOf(c)+1).map(c=>c.id));break}}}
+ if(avisos().length)console.log(avisos().join('\n').slice(0,800))
+ await cerrar().catch(()=>{});return malas
+}
+async function enOrdenador(p,ya,calle){
+ const {id}=calle,{casillas,apunta}=mapas.get(id),{datos,veces}=await recorrer(p,ya,casillas,[false,true])
+ // Una pieza se da por tapada si no asoma desde la casilla ni desde sus vecinas.
+ // Lo que solo sale en una casilla es de paso, y no compensa apuntarlo.
+ const tapa=new Map(),usadas=new Set()
+ for(const [i,j] of casillas.filter(apunta)){
+  const l=[]
+  for(const n of datos.get(i+','+j).hay){
+    if(veces.get(n)<2)continue
+    let ve=false
+    for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(datos.get((i+a)+','+(j+b))?.ve.has(n))ve=true
+    if(!ve){l.push(n);usadas.add(n)}
+  }
+  tapa.set(i+','+j,l)
+ }
+ // Juntas las que se tapan en los mismos sitios: así la lista se comprime mejor.
+ const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
+ const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
+ const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return [k,escribe(b)]})
+ guarda(id,{nombres:[...orden.keys()].join(' '),filas})
+ const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
+ return `${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`
+}
+async function enMovil(p,ya,calle){
+ const {id}=calle,{datos}=await recorrer(p,ya,mapas.get(id).casillas,[false],true)
+ const {nombres,casillas:C}=listas.get(id),orden=new Map(nombres.split(' ').map((n,i)=>[n,i])),fuera=new Set()
  let n=0
  const filas=Object.entries(C).map(([k,texto])=>{
    const bits=lee(texto),[i,j]=k.split(',').map(Number)
@@ -93,30 +180,20 @@ if(movil){
      const u=orden.get(q)
      if(u!==undefined&&bits[u>>3]&1<<(u&7)){bits[u>>3]&=~(1<<(u&7));n++;fuera.add(q)}
    }
-   return ` '${k}':'${escribe(bits)}'`
+   return [k,escribe(bits)]
  })
- guarda({nombres,filas})
- console.log(`${fuera.size} piezas corregidas, ${(n/filas.length).toFixed(1)} de media por casilla`)
- process.exit(0)
+ guarda(id,{nombres,filas})
+ return `${fuera.size} piezas corregidas, ${(n/filas.length).toFixed(1)} de media por casilla`
 }
-// Una pieza se da por tapada si no asoma desde la casilla ni desde sus vecinas.
-// Lo que solo sale en una casilla es de paso, y no compensa apuntarlo.
-const tapa=new Map(),usadas=new Set()
-for(const [i,j] of casillas){
- if(lejos((i+.5)*LADO,(j+.5)*LADO)>=ANCHO||entera&&!dentro((i+.5)*LADO,(j+.5)*LADO,LADO/2))continue
- const l=[]
- for(const n of datos.get(i+','+j).hay){
-   if(veces.get(n)<2)continue
-   let ve=false
-   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(datos.get((i+a)+','+(j+b))?.ve.has(n))ve=true
-   if(!ve){l.push(n);usadas.add(n)}
- }
- tapa.set(i+','+j,l)
+const malas=new Set()
+if(modo!=='movil')for(const id of await vuelta(false,enOrdenador))malas.add(id)
+if(modo!=='pc'){
+ for(const id of malas)elegidas.splice(elegidas.findIndex(c=>c.id===id),1)
+ if(elegidas.length)for(const id of await vuelta(true,enMovil))malas.add(id)
 }
-// Juntas las que se tapan en los mismos sitios: así la lista se comprime mejor.
-const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
-const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
-const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return ` '${k}':'${escribe(b)}'`})
-guarda({nombres:[...orden.keys()].join(' '),filas})
-const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
-console.log(`${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`)
+// Una lista a medias escondería cosas en el teléfono: solo van a su sitio las enteras.
+if(!process.env.BRISA_LISTAS)for(const c of elegidas)if(!malas.has(c.id))copyFileSync(join(aparte,c.id+'.js'),sitio(c.id)+'/vista.js')
+console.log(`${elegidas.filter(c=>!malas.has(c.id)).length} calles hechas en ${seg()}${malas.size?' · fallan '+[...malas].join(', '):''} · copia en ${aparte}`)
+const sueltas=elegidas.filter(c=>!malas.has(c.id)&&!readFileSync(sitio(c.id)+'/calle.js','utf8').includes('./vista.js'))
+if(sueltas.length)console.log('Su ficha aún no carga la lista (import vista from \'./vista.js\'): '+sueltas.map(c=>c.id).join(', '))
+process.exit(malas.size?1:0)

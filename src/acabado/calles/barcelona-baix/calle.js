@@ -1,10 +1,10 @@
 import {caras} from './caras.js'
 import {torres} from './caras-torres.js'
-import {boca} from '../bocas/boca.js'
-import vista from './vista.js'
+import {boca,quitando} from '../bocas/boca.js'
+import {dibujadas} from '../terra/aparte.js'
 
 // Hasta donde empieza el paseo de Voramar.
 export default boca({
- id:'barcelona-baix',vista,nombre:'Avinguda de Barcelona, de Baladres a Voramar',via:'Avinguda de Barcelona',caras:{...caras,...torres},
+ id:'barcelona-baix',nombre:'Avinguda de Barcelona, de Baladres a Voramar',via:'Avinguda de Barcelona',caras:quitando({...caras,...torres},dibujadas),
  vias:[866472330],zona:[-290,-70,-1670,-1400],suelo:{soloAceras:true,hondo:3}
 })

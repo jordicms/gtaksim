@@ -39,6 +39,18 @@ export const acorta=(suyas,small)=>Math.min(...suyas.map(c=>c.fachadas.acorta?.[
 // Caras que una calle describe por su cuenta, sin estar en el registro medido.
 const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
+// En el móvil, una fachada que da la espalda no se levanta: se queda la de siempre.
+// `v` son los metros por delante de la fachada; negativos, por detrás. Se pide al
+// llegar a 14 m de su plano, antes de que pueda verse, y se suelta al pasar de 20:
+// en medio se queda como esté, para no ir y venir. `espalda=no` en la dirección
+// las levanta todas, como antes.
+const ESPALDA=[14,20]
+export const deEspaldas=(v,estaba)=>v<-ESPALDA[estaba?0:1]
+// Lo que el marco antiguo de una ventana pegada a la esquina asoma por fuera del
+// muro. Era una placa 13,5 cm más ancha por cada lado: sin contarla se quedaba
+// puesta delante de la ventana nueva.
+const PLACA=.135
+export const cantosDe=({huecos,mitad})=>huecos.flatMap(h=>[-1,1].map(s=>[s,Math.min(.6,s*h.x+h.w/2+PLACA-mitad),h.b-.2,h.t+.2])).filter(q=>q[1]>0)
 // Versiones de una casa: 0 lejana, sin lo menudo; 1 ligera; 2 completa.
 // Hasta dónde llega cada una, en metros desde la cámara a la fachada.
 export const alcance=small=>small?{lejos:70,media:70,cerca:0}:{lejos:240,media:110,cerca:32}
@@ -61,8 +73,8 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{tope:15e6,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
- movil:{tope:57e5,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
+ ordenador:{tope:205e5,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
+ movil:{tope:595e4,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
 // Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
 // vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el
@@ -115,7 +127,7 @@ export function fachadasDe(grupo){
 }
 
 export function tramo({scene,renderer,world},maps,small){
- const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -171,6 +183,7 @@ export function tramo({scene,renderer,world},maps,small){
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
+     c.marco.cantos=cantosDe(m)
      casas.push(c)
      const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
      for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
@@ -312,9 +325,11 @@ export function tramo({scene,renderer,world},maps,small){
  // palmo por debajo de la imposta y se quedaban puestos delante de la nueva.
  function dentro(c,x,margen,alto){
    p.copy(x).sub(c.o)
-   const u=p.dot(c.u),v=p.dot(c.v),{mitad,height,level,tienda,fondo,arriba,atras,falso,nichos,pie}=c.marco
+   const u=p.dot(c.u),v=p.dot(c.v),{mitad,cantos,height,level,tienda,fondo,arriba,atras,falso,nichos,pie}=c.marco
    if(c.marco.fajas.some(([t,w,a,b])=>v>.02&&v<.06&&p.y>a&&p.y<b&&Math.abs(u-t)<w))return !(tienda&&p.y<level-.13)
-   if(u>mitad+margen||u<-mitad-margen||v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?1.1:.13):pie))return false
+   const asoma=Math.abs(u)-mitad-margen
+   if(asoma>0&&!(v>.02&&cantos.some(([s,e,a,b])=>u*s>0&&asoma<e&&p.y>a&&p.y<b)))return false
+   if(v>fondo||p.y>height+arriba||p.y<(tienda?level-(alto?1.1:.13):pie))return false
    if(v<(falso&&p.y>height-falso[0]*level-.1?-falso[1]-.12:p.y>height-.06?-atras:-.03)&&!nichos.some(([l,r,b,t,d])=>u>l&&u<r&&p.y>b&&p.y<t&&v>-d))return false
    return !(v>.06&&c.salvo.some(([a,y,w,h])=>Math.abs(u-a)<w&&p.y>y-.07&&p.y<y+h+.07))
  }
@@ -422,7 +437,8 @@ export function tramo({scene,renderer,world},maps,small){
    p.copy(ojo).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),du=Math.max(0,Math.abs(u)-c.marco.mitad)
    c.d=Math.hypot(du,v)*c.corto
-   c.q=relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
+   c.espalda=espaldas&&deEspaldas(v,c.espalda)
+   c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
    c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
  }
@@ -445,7 +461,7 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Al soltar, o si falta la versión que toca, se enseña la que haya.
  function toca(c,extra,finas){
-   if(!activas||!c.tapados.size||c.d>lejos+extra)return -1
+   if(!activas||!c.tapados.size||c.espalda||c.d>lejos+extra)return -1
    if(finas?.has(c))return 2
    if(c.hecho[1]&&(!c.hecho[0]||c.d<media+(c.nivel===1?8:0)))return 1
    return c.hecho[0]?0:c.hecho[1]?1:-1

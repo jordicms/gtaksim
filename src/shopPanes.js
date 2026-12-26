@@ -80,7 +80,7 @@ function canvasFolds(surface,point,length,store,v,tile,size){
 // A projecting sign repeats a small part of the same painted panel.
 // Draw both sides in reading order, with a thin edge, so approaching
 // along the street works in Eco without adding a separate texture.
-const flags={
+export const flags={
  'lavamac-benicassim':[24,2.618,.543,.543,403,4,103,54],
  'asador-placa':[208,2.52,.68,.68,103,89,306,41],
  'siomara-carrer-de-sant-a':[479,2.35,.416,.416,422,92,75,43],

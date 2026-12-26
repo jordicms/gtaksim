@@ -29,8 +29,8 @@ finca(185,F,{tone:'#e6d3a4',trim:BLANCO,azotea:'#c08d74',remate:['balaustre',.8,
  lados:lados(r=>({b:r.mira>135&&r.mira<225?'':r.length>6?'V1.1 V1.1':r.length>3?'V1.1':'',a:r.length>6?'~H.9':r.length>2.5?'H.9':''})),
  vol:{
    3432:{lados:lados({b:''})},
-   3433:{lados:lados(r=>({b:r.length>2?'N'+Math.min(2.4,r.length-.6).toFixed(1):''}))},
-   3435:{lados:lados(r=>({b:r.length>4?'H1.6 H1.6':'V1.1'}))},
+   3433:{lados:lados(r=>({b:r.length>3.4?'N1.8 _2':r.length>2?'N'+Math.min(2.4,r.length-.6).toFixed(1):''}))},
+   3435:{lados:lados(r=>({b:r.length>4?r.length>6?'H1.6 H1.6':'H2':'V1.1'}))},
    3434:{lados:lados(r=>({b:'',a:r.length>2.4?['H.9','V1.3']:''}))}
  }})
 

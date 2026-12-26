@@ -39,6 +39,8 @@ const trampa=p=>p.addInitScript(()=>{
 })
 const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:parejas?1376:1200,alto:parejas?860:750,antes:trampa})
 await p.evaluate(()=>{const r=ensayo.view.renderer,f=r.renderBufferDirect;r.renderBufferDirect=function(...a){window.__dibujo=a;return f.apply(this,a)}})
+// Sin la lista no se tapa nada y saldrían cero faltas sin haber mirado.
+await p.waitForFunction(()=>acabadoPiloto.recorte.estado.lista,null,{timeout:60000,polling:200}).catch(()=>{throw Error('No ha llegado la lista de lo visible')})
 let peor=0
 for(const q of sitios){
  const mira=()=>p.evaluate(async({x,z,a,modo,parejas})=>{
