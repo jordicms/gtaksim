@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync as read} from 'node:fs'
+import {readFileSync as read,readdirSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
 import {welcome,overture} from '../src/llegada/portada.js'
 import {flight,advance,arrived,hover,descend,spot,stages} from '../src/llegada/ruta.js'
@@ -28,7 +28,9 @@ test('La página no espera al vuelo si ya ha arrancado',async()=>{
    HTMLCanvasElement:class{transferControlToOffscreen(){}},Worker:class{constructor(){worker=this}postMessage(){}},
    matchMedia:()=>({matches:false}),location:{search:'?llegada=1',hash:''},innerWidth:800,innerHeight:600,devicePixelRatio:1,
    document:{baseURI:'http://localhost/',createElement:()=>({setAttribute:noop,remove:noop,transferControlToOffscreen:()=>({})})},
-   addEventListener:noop,removeEventListener:noop,requestAnimationFrame:f=>setTimeout(f)
+   addEventListener:noop,removeEventListener:noop,requestAnimationFrame:f=>setImmediate(f),
+   // Sin reloj: se cuentan turnos, no milisegundos, y la espera de reserva no salta.
+   setTimeout:noop
  }
  let worker
  for(const k in fakes){before[k]=Object.getOwnPropertyDescriptor(globalThis,k);Object.defineProperty(globalThis,k,{value:fakes[k],configurable:true,writable:true})}
@@ -37,9 +39,11 @@ test('La página no espera al vuelo si ya ha arrancado',async()=>{
    const open=()=>overture(root,{code:'',url:'./llegada.gz'},noop)
    const early=open();worker.onmessage({data:{vivo:true}})
    assert.equal(early.begun(),undefined)
-   const late=open(),wait=late.begun(),from=performance.now()
-   assert.ok(wait instanceof Promise);worker.onmessage({data:{vivo:true}});await wait
-   assert.ok(performance.now()-from<200,'Sigue en cuanto arranca')
+   const late=open(),wait=late.begun()
+   assert.ok(wait instanceof Promise);worker.onmessage({data:{vivo:true}})
+   let ready=false;wait.then(()=>ready=true)
+   for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r))
+   assert.ok(ready,'Sigue en cuanto arranca')
    const gone=open();gone.end();assert.equal(gone.begun(),undefined)
  }finally{for(const k in fakes)before[k]?Object.defineProperty(globalThis,k,before[k]):delete globalThis[k]}
 })
@@ -139,8 +143,14 @@ test('La ciudad ligera viaja aparte en la web y dentro en la copia autónoma',()
  assert.ok(web.includes('./llegada.gz')&&!web.includes('window.arrivalPack="'))
  assert.ok(local.includes('window.arrivalPack="'+bytes.toString('base64')+'"')&&!local.includes('./llegada.gz'))
  // Se pide antes de que llegue el grueso de la página.
- assert.ok(web.indexOf('./llegada.gz')<web.indexOf('window.pack='))
+ assert.ok(web.indexOf('./llegada.gz')<web.indexOf('window.zones='))
  assert.ok(local.indexOf('window.arrivalPack="')<local.indexOf('window.pack='))
  for(const name of ['Litoral.html','Paseo.html'])assert.ok(!file(name).includes('arrivalPack="'),name)
  for(const name of ['src/sw.js','scripts/serve.mjs','scripts/pages.mjs'])assert.ok(file(name).includes('llegada.gz'),name)
+})
+test('El mapa viaja comprimido aparte y no dentro del programa',()=>{
+ // Importarlo entero desde src son 6,6 MB más que bajar, leer y guardar en memoria.
+ const pesados=/from\s*['"][^'"]*data\/(benicassim|atlas|volumes|plots|relieve|region)\.json['"]/
+ const malos=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.js')&&pesados.test(read('src/'+f,'utf8')))
+ assert.deepEqual(malos,[],'Copia solo lo que haga falta, como src/singulares/naves.js')
 })

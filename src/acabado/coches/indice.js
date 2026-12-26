@@ -33,7 +33,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
  flota.alListo=()=>renderer?.compileAsync(flota.lunas,camera,scene).catch(()=>{})
  const origen=new T.Object3D(),apoyo={}
  for(const [n,c] of Object.entries(cabecera.coches)){const ejes=c.ejes.map(e=>new T.Vector3(...e));apoyo[n]={ejes,radio:ejes[0].y,pisa:suspension(origen,ejes),piezas:c.piezas}}
- const CERCA=small?9:20,MEDIO=small?26:55,memoria=new WeakMap(),nivel=new WeakMap()
+ const CERCA=small?9:20,MEDIO=small?26:55,PARADO=small?15:38,memoria=new WeakMap(),nivel=new WeakMap()
  const cono=new T.Frustum(),vp=new T.Matrix4(),bola=new T.Sphere(new T.Vector3(),2.9),m=new T.Matrix4(),q=new T.Matrix4(),giro=new T.Euler(),luces={},cero=[0,0,0,0]
  const mancha=new T.Matrix4()
  let viejas,propios,on=true,manchas=0
@@ -43,24 +43,26 @@ export function montar({scene,camera,renderer,map,world,s,small}){
    for(let j=0;j<4;j++){f[o+8+j]=paneles?.[j]?.depth||0;f[o+12+j]=paneles?.[j]?.centre||0}
  }
  // base: matriz del coche. alza y vuelta: suspensión y giro de cada rueda.
- function dibuja(v,a,base,d,alza,vuelta,volante=cero){
+ // quieto: un aparcado da la sombra de una pieza y no de cinco. Hay cientos y cada pieza cuesta.
+ function dibuja(v,a,base,d,alza,vuelta,volante=cero,quieto=false){
    const p=apoyo[a.modelo];bola.center.setFromMatrixPosition(base);bola.center.y+=.8
    const ve=cono.intersectsSphere(bola),antes=nivel.get(v)??2
-   const n=d<CERCA+(antes<1?2:0)?0:d<MEDIO+(antes<2?4:0)?1:2;nivel.set(v,n)
+   const n=d<CERCA+(antes<1?2:0)?0:d<(quieto?PARADO:MEDIO)+(antes<2?4:0)?1:2;nivel.set(v,n)
    const sombra=d<(small?40:110);if(!ve&&!sombra)return
    const i=flota.ficha(base);if(i<0)return
    pinta(i,a,luces,v.panels)
    const {chapa,lunas}=flota
    if(n===2){if(ve)chapa.mete(0,i,p.piezas.entero2);if(sombra)chapa.mete(1,i,p.piezas.entero2);return}
    if(ve){chapa.mete(0,i,p.piezas['cuerpo'+n]);if(!n)lunas.mete(0,i,p.piezas.vidrio0)}
-   if(sombra)chapa.mete(1,i,p.piezas.cuerpo1)
+   if(sombra)chapa.mete(1,i,quieto?p.piezas.entero2:p.piezas.cuerpo1)
+   if(quieto&&!ve)return
    for(let k=0;k<4;k++){
      const e=p.ejes[k],derecha=k%2
      giro.set(derecha?vuelta:-vuelta,volante[k]+(derecha?Math.PI:0),0,'YXZ')
      m.makeRotationFromEuler(giro).setPosition(e.x,e.y+(alza[k]||0),e.z);q.multiplyMatrices(base,m)
      const j=flota.ficha(q);if(j<0)return
      flota.fichas.fill(0,(j*TEXELES+3)*4,(j+1)*TEXELES*4)
-     if(ve)chapa.mete(0,j,p.piezas['rueda'+n]);if(sombra)chapa.mete(1,j,p.piezas.rueda1)
+     if(ve)chapa.mete(0,j,p.piezas['rueda'+n]);if(sombra&&!quieto)chapa.mete(1,j,p.piezas.rueda1)
    }
  }
  function calle(v,p,noche){
@@ -82,7 +84,7 @@ export function montar({scene,camera,renderer,map,world,s,small}){
    luces.front=v.parked||v.damage>=1?0:.35+noche*2.5
    luces.rear=v.parked?0:v.v<1||v.braking?3:.27
    luces.flash=Math.sin(s.t*6)>0?(v.waiting||s.t<v.schoolUntil||v.damage>.6?4:(v.blink||0)*3.4):0
-   dibuja(v,r.a,r.m,d,r.alza,(v.travelled||0)/apoyo[r.a.modelo].radio)
+   dibuja(v,r.a,r.m,d,r.alza,(v.travelled||0)/apoyo[r.a.modelo].radio,cero,!!v.parked&&!v.pose&&!v.slide)
  }
  // El coche del jugador conserva su cabina y sus mandos; cambia lo de fuera.
  function propio(p,noche){

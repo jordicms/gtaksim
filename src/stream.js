@@ -10,6 +10,10 @@ export const ranges={
 export const airborne={high:{draw:628,load:727,keep:790,detail:56},eco:{draw:425,load:519,keep:568,detail:37}}
 // Lo que tiene que estar siempre en el primer cuadro, en metros.
 const CERCA=175
+// Milisegundos por cuadro para levantar sectores: con tiempo por delante, y si ya
+// deberían verse. `pasos=no` en la dirección los levanta de una vez, como antes.
+const CALMA=2.1,PRISA=5
+const enteros=()=>new URLSearchParams(globalThis.location?.search).get('pasos')==='no'
 const key=(x,z)=>x+','+z
 export function indexBlocks(buildings){
  const cells=new Map(),bounds=new Map()
@@ -66,7 +70,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
        const id=key(i,j)
        if(live.has(id))continue
        const group=cells.get(id)||[]
-       const c=medio?.id===id?medio:{id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
+       const c=medios.get(id)??{id,group,x:i*SIZE,z:j*SIZE,left:i*SIZE,right:(i+1)*SIZE,top:j*SIZE,bottom:(j+1)*SIZE}
        if(!group.length&&(c.right<=-6210||c.left>(south?3060:1710)||c.bottom<=-4230||c.top>=(south?8100:5670)))continue
        if(group.length)Object.assign(c,bounds.get(id))
        c.d=distance(x,z,c)
@@ -79,19 +83,28 @@ export function blockStream(scene,buildings,build,zones,south=false){
    }
    queue.sort((a,b)=>a.priority-b.priority)
    // Se empezó y ya no hace falta.
-   if(medio&&!queue.includes(medio)){const c=medio;medio=null;retire(c);released--}
+   for(const c of medios.values())if(!queue.includes(c)){medios.delete(c.id);retire(c);released--}
  }
- // Un sector se levanta en dos veces, para no gastar un cuadro entero en él.
- let medio=null
- function empieza(c){
-   c.root=new Group()
-   c.root.name='Sector '+c.id
-   build(c.root,c.group,c.x,c.z,SIZE)
-   medio=c
+ // Un sector se levanta a ratos, para no gastar un cuadro entero en él. `build`
+ // puede ser una función corriente o una que va cediendo el paso (function*).
+ const medios=new Map(),deUna=enteros()
+ function levanta(c,hasta){
+   if(!c.root){
+     c.root=new Group()
+     c.root.name='Sector '+c.id
+     medios.set(c.id,c)
+     const p=build(c.root,c.group,c.x,c.z,SIZE)
+     c.pasos=p?.next?p:null
+   }
+   while(c.pasos){
+     if(c.pasos.next().done)c.pasos=null
+     else if(!deUna&&performance.now()>=hasta)return false
+   }
+   return c.hecho=true
  }
  function mount(c){
-   if(!c.root)empieza(c)
-   medio=null
+   levanta(c,Infinity)
+   medios.delete(c.id)
    c.root.traverse(m=>{
      if(!m.isMesh)return
      if(m.isInstancedMesh)m.computeBoundingSphere()
@@ -127,14 +140,15 @@ export function blockStream(scene,buildings,build,zones,south=false){
      lastX=x;lastZ=z;quality=r
    }
    // Spawn and fast travel need a complete foreground on the first frame.
-   const deadline=performance.now()+2.1
+   const empieza=performance.now()
    let count=0
    while(queue.length){
      const c=queue[0]
      const lejos=distance(x,z,c)>CERCA
-     if(lejos&&count&&(count>=6||performance.now()>=deadline))break
+     const hasta=empieza+(c.d<=r.draw?PRISA:CALMA)
+     if(lejos&&count&&(count>=6||performance.now()>=hasta))break
      count++
-     if(lejos&&!c.root){empieza(c);continue}
+     if(lejos&&!c.hecho){if(levanta(c,hasta))continue;break}
      queue.shift();mount(c)
    }
    for(const c of live.values()){
@@ -172,7 +186,7 @@ export function blockStream(scene,buildings,build,zones,south=false){
    for(const c of live.values())resident+=c.group.length
    return {resident,blocks:live.size,queued:queue.length,created,released,...zones?.stats()}
  }
- function dispose(){if(medio)retire(medio);medio=null;for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
+ function dispose(){for(const c of medios.values())retire(c);medios.clear();for(const c of live.values())retire(c);queue=[];lastX=Infinity;zones?.dispose()}
  const shown=id=>{
    const cell=live.get(id)
    return !!cell?.root.visible&&!!cell.work?.installed()

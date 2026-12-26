@@ -2,7 +2,8 @@ import {shell,details,skyline} from './blocks.js'
 import {reloj} from './reloj.js'
 
 // Queue on this side of the channel so travel can cancel stale work before cloning any data.
-export function jobs(source,makeWorker=url=>new Worker(url)){
+// `junta`: el trabajador devuelve las mallas ya empaquetadas.
+export function jobs(source,makeWorker=url=>new Worker(url),junta=false){
  let worker,url,serial=0,current=null
  const queue=[]
  const counters={worker:0,generated:0,cancelled:0,fallback:0}
@@ -26,7 +27,8 @@ export function jobs(source,makeWorker=url=>new Worker(url)){
  }
  function sync(j){
    counters.fallback++
-   j.ready(({shell,details,skyline})[j.op](j.recipe))
+   // Lo que solo sabe hacer el trabajador vuelve vacío.
+   j.ready(({shell,details,skyline})[j.op]?.(j.recipe)??null)
  }
  function pump(){
    while(!current&&queue.length){
@@ -35,7 +37,7 @@ export function jobs(source,makeWorker=url=>new Worker(url)){
      if(j.signal.aborted){counters.cancelled++;continue}
      if(!worker){sync(j);continue}
      current=j
-     try{worker.postMessage({id:j.id,op:j.op,recipe:j.recipe})}catch{fail()}
+     try{worker.postMessage({id:j.id,op:j.op,recipe:j.recipe,junta})}catch{fail()}
    }
  }
  if(source)try{

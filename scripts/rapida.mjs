@@ -66,6 +66,8 @@ for(const f of files)if(why.get(f)!=='básica')console.log('  '+f.replace('.test
 if(left.length)console.log(`Otras ${left.length} relacionadas quedan para npm run check: `+left.slice(0,8).map(f=>f.replace('.test.mjs','')).join(', ')+(left.length>8?'…':''))
 if(has('--lista'))process.exit()
 
+// Con varios agentes en el mismo ordenador, más de cuatro a la vez llenan la memoria y todo va más lento.
+const hilos=+process.env.BRISA_HILOS||Math.max(2,Math.min(4,cpus().length-3))
 const begin=Date.now(),clock=()=>((Date.now()-begin)/1000).toFixed(0)+' s'
 const run=(name,command,list,summary)=>new Promise(done=>{
  let out=''
@@ -84,7 +86,7 @@ const last=o=>o.trim().split('\n').at(-1)
 let ok=existsSync('assets/Monumentos.glb')||await run('Monumentos',process.execPath,['scripts/monuments.mjs'],()=>'generados')
 if(ok)ok=await run('Compilación',process.execPath,['scripts/build.mjs'],last)
 if(ok){
- const jobs=[run('Pruebas',process.execPath,['--test','--test-reporter=spec','--test-concurrency='+Math.max(2,cpus().length-3),...files.map(f=>'test/'+f)],o=>(o.match(/ℹ pass (\d+)/)?.[1]??'?')+' correctas')]
+ const jobs=[run('Pruebas',process.execPath,['--test','--test-reporter=spec','--test-concurrency='+hilos,...files.map(f=>'test/'+f)],o=>(o.match(/ℹ pass (\d+)/)?.[1]??'?')+' correctas')]
  if(!has('--sin-navegador'))jobs.push(run('Navegador',process.execPath,['scripts/arranque.mjs'],last))
  ok=(await Promise.all(jobs)).every(Boolean)
 }

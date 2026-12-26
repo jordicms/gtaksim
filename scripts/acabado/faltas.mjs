@@ -2,6 +2,7 @@
 // largo de cada calle que lo lleva: en bici, a pie, desde la cabina con su
 // retrovisor, de noche y por encima de los tejados. Avisa si aparece
 // alguna mancha distinta, descontando lo que cambia solo, y guarda esa pareja.
+// Acaba con error si falta algo o si la gráfica se queja.
 //   npm run build && node scripts/acabado/faltas.mjs [pc|movil] [calle,calle] [cada] [parejas]
 // Con `parejas` guarda todas las fotos, no solo las que fallan, a 1376 de ancho.
 import {writeFile} from 'node:fs/promises'
@@ -26,7 +27,18 @@ for(const c of calles){
    falta-=L
  }
 }
-const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:parejas?1376:1200,alto:parejas?860:750})
+// Si algo manda a la gráfica un dibujo imposible, que diga qué malla es: el aviso
+// del navegador no lo cuenta.
+const trampa=p=>p.addInitScript(()=>{
+ const P=WebGL2RenderingContext.prototype,vistos=new Set(),mira=(n,modo,tipo)=>{
+   if(modo<7&&(tipo===5121||tipo===5123||tipo===5125))return
+   const [,,g,m,o]=window.__dibujo??[],k=n+tipo+o?.name+m?.name
+   if(!vistos.has(k)){vistos.add(k);console.error('Dibujo malo',n,JSON.stringify({modo,tipo,malla:o?.name,clase:o?.type,padre:o?.parent?.name,material:m?.name||m?.type,indice:g?.index&&[g.index.array.constructor.name,g.index.count],datos:g&&Object.entries(g.attributes).map(([q,b])=>q+' '+b.array?.constructor.name+' '+b.count+'x'+b.itemSize)}),Error().stack.slice(0,500))}
+ }
+ for(const [n,i] of [['drawElements',2],['drawElementsInstanced',2]]){const f=P[n];P[n]=function(...a){mira(n,a[0],a[i]);return f.apply(this,a)}}
+})
+const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:parejas?1376:1200,alto:parejas?860:750,antes:trampa})
+await p.evaluate(()=>{const r=ensayo.view.renderer,f=r.renderBufferDirect;r.renderBufferDirect=function(...a){window.__dibujo=a;return f.apply(this,a)}})
 let peor=0
 for(const q of sitios){
  const mira=()=>p.evaluate(async({x,z,a,modo,parejas})=>{
@@ -62,5 +74,7 @@ for(const q of sitios){
  if(r.guarda)for(const [i,k] of ['sin','con'].entries())await writeFile(join(salida,`falta-${q.calle}-${q.x.toFixed(0)}_${q.z.toFixed(0)}-${q.modo}-${k}.jpg`),Buffer.from(r.guarda[i].split(',')[1],'base64'))
 }
 console.log(`${sitios.length} sitios · ${peor} con alguna falta · ${salida}`)
-if(avisos().length)console.log(avisos().join('\n').slice(0,600))
+const malos=avisos().filter(a=>/WebGL|GL_|Dibujo malo/.test(a))
+if(avisos().length)console.log([...malos,...avisos().filter(a=>!malos.includes(a))].join('\n').slice(0,3000))
 await cerrar()
+process.exitCode=peor||malos.length?1:0

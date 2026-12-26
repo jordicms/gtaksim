@@ -1,14 +1,16 @@
 import {vivero} from './acabado/piloto/zona.js'
-import {packSurface} from './packSurface.js'
+import {descompacta,packSurface} from './packSurface.js'
 import * as T from 'three'
 import {makeTiles} from './parcelasA/azulejos.js'
 import {detailMaterials,sectorDetails} from './sectorDetails.js'
 import {recipe} from './blocks.js'
 import {distantFronts} from './horizon.js'
 import {jobs} from './jobs.js'
+import {trabajador} from './trabajador.js'
 import {localFiles} from './files.js'
 
 function attributes(data,small){
+ if(data.piezas)return descompacta(data)
  const g=new T.BufferGeometry()
  for(const [name,array] of Object.entries(data))g.setAttribute(name,new T.BufferAttribute(array,name==='uv'?2:3))
  if(small)packSurface(g)
@@ -25,7 +27,12 @@ function drop(mesh){
 export function residency({props,height,edge,wallMap,materials,source,manifest,base,fronts,townMap,shopMap,small=false}){
  // Atlas compartido de carpinterías caladas. Se libera con la residencia.
  let tiles
- const pool=jobs(source)
+ // `pasos=no` en la dirección hace todo el montaje en el hilo del juego, como antes.
+ const aparte=new URLSearchParams(globalThis.location?.search).get('pasos')!=='no',pool=jobs(source,undefined,small&&aparte)
+ if(pool.counters.worker&&aparte){
+   const nadie=new AbortController().signal
+   trabajador.pide=(op,receta,listo,prisa=false)=>pool.run(op,receta,nadie,listo,prisa)
+ }
  const plain=detailMaterials()
  const wallMaterials=new Map()
  function getMaterial(name,far){
@@ -122,7 +129,7 @@ export function residency({props,height,edge,wallMap,materials,source,manifest,b
    return {...pool.counters,...files?.counters,io:files?.stats(),waiting,pending:pool.pending(),lod,revision}
  }
  return {sector,stats,dispose(){
-   pool.dispose();tiles?.dispose()
+   pool.dispose();trabajador.pide=null;tiles?.dispose()
    for(const mat of [...plain,...wallMaterials.values()])mat.dispose()
    wallMaterials.clear()
  }}

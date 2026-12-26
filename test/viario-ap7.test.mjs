@@ -97,3 +97,14 @@ test('AP-7 · ninguna casa cambia de suelo ni toca una valla',()=>{
  }
  assert.deepEqual(mal,[])
 })
+test('AP-7 · nadie sale a andar por la autopista, y en la calle de al lado sí',()=>{
+ const pon=(x,z)=>{game.free();game.time=708;game.travel(game.net.snap([x,z],true,true));game.car=[x,z];game.near=game.net.snap(game.car);for(let i=0;i<120;i++)game.tick(1/30,{})}
+ const enAutopista=v=>v.e?.r.kind.startsWith('motorway')
+ for(const [x,z] of [[-2402.4,600],[-2301.8,1000],[-2046.2,-200]]){
+   pon(x,z);assert.ok(game.near.e.r.kind==='motorway','En '+[x,z])
+   assert.deepEqual(game.people.filter(enAutopista).map(v=>v.p.map(Math.round)),[])
+ }
+ // Sigue habiendo coches en ella, y gente donde hay aceras.
+ assert.ok(game.traffic.some(enAutopista))
+ pon(-966,-420);assert.ok(game.people.length>3,game.people.length)
+})

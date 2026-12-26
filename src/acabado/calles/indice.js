@@ -49,6 +49,95 @@ import ferrandisZ3250 from './ferrandis-z3250/calle.js'
 import ferrandisZ3530 from './ferrandis-z3530/calle.js'
 import ferrandisZ3820 from './ferrandis-z3820/calle.js'
 import ferrandisZ4130 from './ferrandis-z4130/calle.js'
+import ferrandisCorte from './ferrandis-corte/calle.js'
+import perisBaix from './peris-baix/calle.js'
+import perisDalt from './peris-dalt/calle.js'
+import perisSud from './peris-sud/calle.js'
+import corteNord from './corte-nord/calle.js'
+import corteMig from './corte-mig/calle.js'
+import corteBaix from './corte-baix/calle.js'
+import corteSud from './corte-sud/calle.js'
+import sarthouDalt from './sarthou-dalt/calle.js'
+import sarthouMig from './sarthou-mig/calle.js'
+import sarthouBaix from './sarthou-baix/calle.js'
+import clotNord from './clot-nord/calle.js'
+import clotSud from './clot-sud/calle.js'
+import romeretsDalt from './romerets-dalt/calle.js'
+import romeretsBaix from './romerets-baix/calle.js'
+import maritimTorre from './maritim-torre/calle.js'
+import torrePlaca from './torre-placa/calle.js'
+import torreAlameda from './torre-alameda/calle.js'
+import torreBaix from './torre-baix/calle.js'
+import torreDalt from './torre-dalt/calle.js'
+import {ligeras} from '../ligero/indice.js'
+import castellMontornes from './castell-montornes/calle.js'
+import masVell from './mas-vell/calle.js'
+import oviedo from './oviedo/calle.js'
+import espadilla from './espadilla/calle.js'
+import barcelonaDalt from './barcelona-dalt/calle.js'
+import barcelonaBonterra from './barcelona-bonterra/calle.js'
+import barcelonaJaume from './barcelona-jaume/calle.js'
+import barcelonaMig from './barcelona-mig/calle.js'
+import barcelonaBaix from './barcelona-baix/calle.js'
+import barcelonaPedrera from './barcelona-pedrera/calle.js'
+import barcelonaEst from './barcelona-est/calle.js'
+import bisbeSerraDalt from './bisbe-serra-dalt/calle.js'
+import bisbeSerraBaix from './bisbe-serra-baix/calle.js'
+import cominDalt from './comin-dalt/calle.js'
+import cominMig from './comin-mig/calle.js'
+import cominBaix from './comin-baix/calle.js'
+import masSirera from './mas-sirera/calle.js'
+import bauNord from './bau-nord/calle.js'
+import bauSud from './bau-sud/calle.js'
+import valencia from './valencia/calle.js'
+import sanchisGuarner from './sanchis-guarner/calle.js'
+import vilaRoig from './vila-roig/calle.js'
+import estelles from './estelles/calle.js'
+import radioCastello from './radio-castello/calle.js'
+import holanda from './holanda/calle.js'
+import dinamarca from './dinamarca/calle.js'
+import suecia from './suecia/calle.js'
+import alger from './alger/calle.js'
+import vistabella from './vistabella/calle.js'
+import albufera from './albufera/calle.js'
+import pedrera from './pedrera/calle.js'
+import pontazgo from './pontazgo/calle.js'
+import juanCarlosDalt from './juan-carlos-dalt/calle.js'
+import juanCarlosMig from './juan-carlos-mig/calle.js'
+import colombia from './colombia/calle.js'
+import estacio from './estacio/calle.js'
+import perezBayerNord from './perez-bayer-nord/calle.js'
+import perezBayerSud from './perez-bayer-sud/calle.js'
+import ferrocarrilZ295 from './ferrocarril-z295/calle.js'
+import ferrocarrilZ490 from './ferrocarril-z490/calle.js'
+import jaume01 from './jaume-01/calle.js'
+import jaume02 from './jaume-02/calle.js'
+import jaume03 from './jaume-03/calle.js'
+import jaume04 from './jaume-04/calle.js'
+import jaume05 from './jaume-05/calle.js'
+import jaume06 from './jaume-06/calle.js'
+import jaume07 from './jaume-07/calle.js'
+import jaume08 from './jaume-08/calle.js'
+import jaume09 from './jaume-09/calle.js'
+import jaume10 from './jaume-10/calle.js'
+import jaume11 from './jaume-11/calle.js'
+import jaume12 from './jaume-12/calle.js'
+import jaume13 from './jaume-13/calle.js'
+import jaume14 from './jaume-14/calle.js'
+import jaume15 from './jaume-15/calle.js'
+import violantOest from './violant-oest/calle.js'
+import violantMig from './violant-mig/calle.js'
+import violantEst from './violant-est/calle.js'
+import salvadorOest from './salvador-oest/calle.js'
+import bonicheOest from './boniche-oest/calle.js'
+import bonicheEst from './boniche-est/calle.js'
+import querolNord from './querol-nord/calle.js'
+import querolSud from './querol-sud/calle.js'
+import farjaOest from './farja-oest/calle.js'
+import farjaEst from './farja-est/calle.js'
+import joanotOest from './joanot-oest/calle.js'
+import joanotEst from './joanot-est/calle.js'
+import salvadorEst from './salvador-est/calle.js'
 import escola from './escola/calle.js'
 import poligon from './poligon/calle.js'
 import pavello from './pavello/calle.js'
@@ -82,8 +171,21 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  maritimArtolaSud,maritimArtolaNord,maritimColoma955,maritimColoma1195,maritimColoma1430,maritimColoma1670,maritimVoramar,
  maritimJimena,maritimBaladres,maritim1495,
  ferrandisZ560,ferrandisZ880,ferrandisZ2980,ferrandisZ3250,ferrandisZ3530,ferrandisZ3820,ferrandisZ4130,
+ torreAlameda,torreBaix,torreDalt,maritimTorre,torrePlaca,
+ ferrandisCorte,perisBaix,perisDalt,perisSud,
+ corteNord,corteMig,corteBaix,corteSud,sarthouDalt,sarthouMig,sarthouBaix,clotNord,clotSud,
+ romeretsDalt,romeretsBaix,
+ castellMontornes,masVell,oviedo,espadilla,
+ barcelonaDalt,barcelonaBonterra,barcelonaJaume,barcelonaMig,barcelonaBaix,barcelonaPedrera,barcelonaEst,bisbeSerraDalt,bisbeSerraBaix,
+ cominDalt,cominMig,cominBaix,masSirera,bauNord,bauSud,valencia,
+ sanchisGuarner,vilaRoig,estelles,radioCastello,holanda,dinamarca,suecia,alger,vistabella,albufera,pedrera,pontazgo,juanCarlosDalt,juanCarlosMig,colombia,
+ // Lado de tierra: la estación y las calles que salen de ella.
+ estacio,perezBayerNord,perezBayerSud,ferrocarrilZ295,ferrocarrilZ490,
+ jaume01,jaume02,jaume03,jaume04,jaume05,jaume06,jaume07,jaume08,jaume09,jaume10,jaume11,jaume12,jaume13,jaume14,jaume15,
+ violantOest,violantMig,violantEst,salvadorOest,salvadorEst,bonicheOest,bonicheEst,querolNord,querolSud,farjaOest,farjaEst,joanotOest,joanotEst,
  // Edificios públicos, ocio y alojamiento.
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
  // Edificios grandes sueltos.
- conventDesert,desertRestaurant,capella,sigalero,camiCementeri,montecasim,vinya,camp868,desertNau,gurugu,nauTorreta,diposit,barranquet]
+ conventDesert,desertRestaurant,capella,sigalero,camiCementeri,montecasim,vinya,camp868,desertNau,gurugu,nauTorreta,diposit,barranquet,
+ ...ligeras]

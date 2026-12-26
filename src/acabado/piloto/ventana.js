@@ -29,7 +29,9 @@ export class Ventana{
  }
  seguir(x,z,limite=1){
    const {lado:L,losas:n}=this,i=Math.floor(x/L),j=Math.floor(z/L)
-   this.sitio.set(x,z,this.sitio.z,this.radio)
+   // El centro solo decide dónde se apaga el borde, en 48 metros: de medio en medio
+   // metro no se nota, y no hay que mandarlo en cada cuadro a cada sombreador.
+   this.sitio.set(Math.round(x*2)/2,Math.round(z*2)/2,this.sitio.z,this.radio)
    if(i!==this.i||j!==this.j){
      this.i=i;this.j=j;this.cola=[]
      const r=(n-1)/2

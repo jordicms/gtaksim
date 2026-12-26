@@ -1,4 +1,4 @@
-import {relevo,sube} from './relevo.js'
+import {relevo,sube,subeSiCambia} from './relevo.js'
 import {streetColor} from './vehicles.js'
 import {contactPatch} from './art.js'
 import {suspension} from './suspension.js'
@@ -334,7 +334,8 @@ export function crowd(scene,height,models,footHeight=()=>0,interior=false,releva
      m.visible=m.count>0
      if(!m.visible)continue
      const {lamps,dent,centre}=m.geometry.attributes
-     for(const a of [m.instanceMatrix,m.instanceColor,lamps,dent,centre])sube(a,m.count)
+     sube(m.instanceMatrix,m.count)
+     for(const a of [m.instanceColor,lamps,dent,centre])subeSiCambia(a,m.count)
    }
  }
 }

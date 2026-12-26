@@ -6,6 +6,8 @@ import {piscinas} from './laderas/piscinas.js'
 import {aguaGLSL,contornoInterior,vaso} from './costa/piscina.js'
 
 export const poolIndex=map=>buildingIndex(piscinas(map).aros.map(p=>({p})))
+// Para deducir vallas: sin las que se han puesto detrás de una ya deducida.
+export const poolsSinValla=map=>{const {aros,nuevas}=piscinas(map),tras=new Set(nuevas.filter(q=>q[2]).map(q=>q[1]));return buildingIndex(aros.filter(p=>!tras.has(p)).map(p=>({p})))}
 
 // The wave machine sends its crests across a single basin. Interpolate
 // a smooth falloff at its rim so the moving water never washes over the

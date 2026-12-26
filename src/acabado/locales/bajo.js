@@ -4,7 +4,8 @@ import {interior,familia} from './interior.js'
 import {LIGERO,cabeEn} from './ranuras.js'
 import {propias} from './fichas.js'
 
-// Levanta un bajo comercial a partir de su dibujo y de sus medidas.
+// Levanta un bajo comercial a partir de su dibujo y de sus medidas. Con `portal`
+// es una entrada de vecinos, un garaje o una vivienda: zaguán y sin horario.
 const MURO=.07,VIDRIO=-.115
 export const azarDe=s=>{
  let h=2166136261
@@ -57,7 +58,7 @@ export function levantar(...todo){
  return r.value
 }
 // Lo mismo, a pasos cortos.
-export function* levantando({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{aparte,lejos}={}){
+export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,fino,{aparte,lejos}={}){
  const m=modelo(panel),azar=azarDe(panel),X=x=>(x/512-.5)*W,Y=y=>(1-y/256)*alto,px=W/512,py=alto/256
  const huecos=m.huecos.map(h=>({h,l:Math.max(-W/2+.03,X(h.x)),r:Math.min(W/2-.03,X(h.x+h.w)),b:h.y+h.h>=247?0:Y(h.y+h.h),t:Math.min(H-.05,Y(h.y))})).filter(o=>o.r-o.l>.18&&o.t-o.b>.18)
  const vuelos=[],salientes=[]
@@ -207,8 +208,10 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{a
  const amueblar=()=>{
    const azar=azarDe(panel+'sala'),l=Math.max(-W/2+.06,Math.min(...grandes.map(o=>o.l))-.35),r=Math.min(W/2-.06,Math.max(...grandes.map(o=>o.r))+.35)
    ti.hueco(Math.min(...grandes.map(o=>o.l)),Math.max(...grandes.map(o=>o.r)),Math.min(...grandes.map(o=>o.b)),Math.max(...grandes.map(o=>o.t)))
-   interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:familia(store.trade),oficio:store.trade,azar,fino,lejos,puerta:entrada,
-     tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62'),
+   // Tras un portal o la ventana de una casa no hay tienda: un zaguán en penumbra.
+   const sala=portal?{D:2.5,tipo:'zaguan',oficio:'zaguan',tonos:[],acento:'#cfc6b6'}:{D:Math.min(4.6,2.9+azar()*1.2+(W>6?.5:0)),tipo:familia(store.trade),oficio:store.trade,
+     tonos:[...new Set(m.huecos.flatMap(h=>h.tonos))],kit:propias.kits[panel]??propias.kits[store.id],acento:mate(propias.acento[store.id]??[m.muro.at(-1)?.c,store.palette[2],store.palette[0]].filter(Boolean).sort((a,b)=>viveza(b)-viveza(a))[0]??'#8c7a62')}
+   interior(ti,{l,r,H:Math.max(...grandes.map(o=>o.t))+.45,...sala,azar,fino,lejos,puerta:entrada,
      ventanas:ventanas.filter(v=>v[1]>.45)})
    return ti.geometrias().fondo
  }
@@ -312,11 +315,11 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas},letra,fino,{a
    cierre.caja('obra',{u:(c.l+c.r)/2,y:c.b,w:c.r-c.l-.03,h:.07,v0:-.03,v1:-.004,b:fino?.005:0,o:{c:'#7d8385',de:'inox'}})
  }
  // Luz que sale a la acera.
- if(fino&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
+ if(fino&&!portal&&grandes.length){const l=Math.min(...grandes.map(o=>o.l)),r=Math.max(...grandes.map(o=>o.r));t.cara('letras',[[l-.5,.035,2.4],[r+.5,.035,2.4],[r+.5,.035,.09],[l-.5,.035,.09]],{c:'#ffd7a0',de:[.9,0],dato:255,uv:[[0,65535],[65535,65535],[65535,0],[0,0]],a:1})}
  yield
  const geometrias=t.geometrias()
  if(!aparte){const f=yield* salas(geometrias.obra,t.triangulos);if(f)geometrias.fondo=f}
- return {geometrias,sala:aparte&&grandes.length?()=>sala(geometrias.obra):null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb')}
+ return {geometrias,sala:aparte&&grandes.length?()=>sala(geometrias.obra):null,triangulos:t.triangulos+ti.triangulos,cierre:cierres.length?cierre.geometrias().obra:null,entrada,cierra:!portal&&!['banco','farmacia','hotel','clinica','oficina','servicio'].includes(store.trade)&&azar()<.8,enciende:!portal&&(textos.some(o=>o.luce)||m.faroles.length>0||piezas.some(o=>o.c==='#fff4bb'))}
 }
 
 // Los colores del dibujo son de tinta: en obra pierden un poco de fuerza.

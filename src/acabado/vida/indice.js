@@ -1,7 +1,7 @@
 // Vida de la calle: vencejos, palomas que se apartan y sonido. Se quita con ?acabado=no.
 import {Vector3} from 'three'
 import {segment} from '../../geo.js'
-import {peso,enAlguna,lejania} from '../piloto/zona.js'
+import {pesoPropio,enAlguna,lejania} from '../piloto/zona.js'
 import {calles} from '../calles/indice.js'
 import {aves} from './aves.js'
 import {sonidoCalle} from './sonido.js'
@@ -22,7 +22,7 @@ export function montar({scene,camera,map,s,small}){
    activar(si){on=si;pajaros.activar(si)},
    sonar(ctx){sonido=sonidoCalle(ctx,mesas);return sonido},
    actualizar(rhythm){
-     const p=s.player(),dentro=peso(...p,90)
+     const p=s.player(),dentro=pesoPropio(...p,90)
      // Los vencejos van sobre el eje de la calle más próxima que los tenga.
      let eje,cerca=120
      for(const c of cielos){const d=lejania(...p,c.marco);if(d<cerca){cerca=d;eje=c.vida.vencejos}}
