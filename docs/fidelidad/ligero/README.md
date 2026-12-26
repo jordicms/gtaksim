@@ -1,6 +1,6 @@
 # Acabado ligero de las urbanizaciones
 
-[Comparador](comparar.html). Antes: `?ligero=no`. Después: esta entrega. Zonas: Heliòpolis, Montornés y La Parreta, El Refugi, La Bartola, Montemolino y Termalisme. Sus límites están en `src/acabado/ligero/lugares.js`.
+[Comparador](comparar.html). Antes: `?ligero=no`. Después: esta entrega. Zonas: Heliòpolis, Montornés y La Parreta, El Refugi, La Bartola, Montemolino, Termalisme y las casas de campo del oeste. Sus límites están en `src/acabado/ligero/lugares.js`.
 
 ## Hecho
 
@@ -15,7 +15,7 @@
 - Las casas de cada sector se preparan a ratos, para que no haya un tirón al llegar.
 
 **3. Toda Heliòpolis**
-- 26.753 caras a la vista, en 54 cuadros de 250 m.
+- 26.998 caras a la vista, en 54 cuadros de 250 m. Entran las torres y casas que asoman de lejos y las que solo se ven desde un camino.
 - Donde ya hay una calle de Ferrandis con ficha, manda ella.
 - Donde los datos no traen acera, no se inventa: la tierra llega hasta el asfalto.
 
@@ -31,6 +31,36 @@
 
 - Donde una calle tiene ficha propia, como el Castell de Montornés, manda ella.
 - Las viviendas grandes 7072, 5621, 6645 y 4095 entran en Montornés. La 3381 está a 149 m de la calle y conserva el dibujo antiguo.
+
+**5. Casas de campo** (X −4800 a −1200, Z −2500 a 4600, fuera de las urbanizaciones)
+- 2.896 caras de 399 casas y naves medidas que se ven a menos de 60 m desde una carretera, un camino o una senda.
+- Llevan fachada, y suelo nuevo en los 88 cuadros con más casas. Las casas sin medir se quedan como estaban.
+
+**6. Buganvillas**
+- 24, donde se distinguen por su color en la ortofoto. Sitio y ancho medidos; el alto es estimado.
+- Usan la planta de flor que ya había. Otras cinco se ven en la foto, pero en el juego estorbarían.
+
+| Heliòpolis | La Parreta |
+|---|---|
+| ![](vistas/b-heliopolis.jpg) | ![](vistas/b-parreta.jpg) |
+
+**Ventanas de esquina y lamas, en todas las calles con acabado completo**
+- Las ventanas que doblan la esquina ya no quedan tapadas por el canto de la fachada.
+- Las lamas de 491 huecos llevan un fondo oscuro mate: ya no se ve la pared entre ellas ni reflejan el sol en blanco.
+
+| | Antes | Después |
+|---|---|---|
+| Santa Àgueda, esquina | ![](vistas/f-agueda-0.jpg) | ![](vistas/f-agueda-1.jpg) |
+| Matilde | ![](vistas/f-matilde-0.jpg) | ![](vistas/f-matilde-1.jpg) |
+| Corte | ![](vistas/f-corte-0.jpg) | ![](vistas/f-corte-1.jpg) |
+| Ferrandis 94 | ![](vistas/f-ferrandis94-0.jpg) | ![](vistas/f-ferrandis94-1.jpg) |
+
+**Ventanas de ladera, en todas las zonas**
+- En 950 caras el muro nuevo tapaba ventanas del bajo que bajan con la cuesta. Ya se ven enteras.
+
+| Antes | Después |
+|---|---|
+| ![](vistas/l-3550-0.jpg) | ![](vistas/l-3550-1.jpg) |
 
 **Corregido al ver las fotos, también en Heliòpolis**
 - Las rejas medidas delante de una persiana echada: unas 5.000 que no salían.
