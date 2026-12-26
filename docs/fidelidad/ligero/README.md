@@ -33,7 +33,7 @@
 
 ## Estimado
 
-- Nada en las casas sin medir: se quedan enteras con el dibujo antiguo.
+- Las casas sin ninguna medida no cambian: siguen enteras con el dibujo antiguo, con sus ventanas supuestas de antes.
 - Las manchas y grietas del suelo y de las tapias.
 
 ## Pendiente
