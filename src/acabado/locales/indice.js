@@ -5,6 +5,7 @@ import {axes} from '../../parcelasA/relieve.js'
 import {profileTrim} from '../../profileTrim.js'
 import {platePosition,plateMount} from '../../fronts.js'
 import {levantar,levantando,horario,abierto,azarDe} from './bajo.js'
+import {banderaDe} from './bandera.js'
 import {oficios} from './oficios.js'
 import {abecedario} from './letras.js'
 import {calles} from '../calles/indice.js'
@@ -67,7 +68,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),volada:banderaDe(store,W),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -126,6 +127,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    if(l.ranura){for(const n in l.ranura.ids)mallas[n].setVisibleAt(l.ranura.ids[n],false);l.ranura.l=null;l.ranura=null;l.ids[1]={}}
    for(const [n,id] of Object.entries(l.ids[0]))mallas[n].quitar(id)
    if(l.cierre!==undefined){mallas.obra.quitar(l.cierre);l.cierre=undefined}
+   l.letra?.suelta()
    l.ids[0]={};l.pedido=false;cola=cola.filter(k=>k!==l.k)
  }
  function meter(nombre,g,l){
@@ -142,7 +144,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position,t=performance.now()
    cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
    do{
-     medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],letra,false,{lejos:!small})}
+     medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],locales[cola[0]].letra??=letra.cuaderno(),false,{lejos:!small})}
      const {l,pasos}=medio,paso=pasos.next()
      if(!paso.done)continue
      medio=null;cola=cola.filter(k=>k!==l.k)
@@ -183,7 +185,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
        if(d<cerca&&l.pedido&&!l.ranura&&!(l.talla&&!ranura(l))){cerca=d;mejor=l}
      }
      if(!mejor)return false
-     obra={l:mejor,r:levantar(mejor,letra,true,{aparte:true})}
+     obra={l:mejor,r:levantar(mejor,mejor.letra??=letra.cuaderno(),true,{aparte:true})}
      if(!seguido)return true
    }
    const {l,r}=obra
@@ -217,7 +219,9 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  // las macetas de la acera y lo que cuelga por encima se quedan.
  function dentro(l,x,suelta){
    p.copy(x).sub(l.O)
-   const u=p.dot(l.U),v=p.dot(l.V),y=p.y
+   const u=p.dot(l.U),v=p.dot(l.V),y=p.y,b=l.volada
+   // El rótulo en bandera de antes puede quedar más alto que el local.
+   if(b&&!suelta&&Math.abs(u-b.u)<.06&&Math.abs(y-b.y)<b.alto/2+.03&&v>.08&&v<b.v1+.03)return true
    if(Math.abs(u)>l.W/2+(suelta?-.01:.03)||y<-.35||y>l.H+(suelta?.02:.035)||v<PLANO_VIEJO*(suelta?-1:1))return false
    if(l.placa&&!suelta&&v>.06&&Math.abs(u-l.placa[0])<.7&&y>l.placa[1]-.47&&y<l.placa[1]+.03)return false
    return v<.47||y>1.9&&v<1.75

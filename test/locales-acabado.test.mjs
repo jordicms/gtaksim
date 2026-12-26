@@ -5,6 +5,7 @@ import {retailBlocks} from '../src/shops.js'
 import {disponer} from '../src/acabado/locales/trazo.js'
 import {localesDe,RANURAS} from '../src/acabado/locales/indice.js'
 import {levantar,modelo,abierto,horario} from '../src/acabado/locales/bajo.js'
+import {abecedario} from '../src/acabado/locales/letras.js'
 
 const letra={pide:()=>({ancho:3,alto:.8,margen:.2,centro:0}),uv:()=>[0,0,1,1]}
 const locales=[],conPlaca=[]
@@ -63,9 +64,11 @@ test('cada local cabe en su coste, sin invadir la acera ni a los vecinos',()=>{
    const {position:p}=r.geometrias.obra.attributes
    // Los pies de toldo que el juego ya tenía siguen en su sitio.
    const pies=l.vuelos.filter(o=>o.y-o.t/2<1.9&&o.z>.4)
+   // El HOTEL en vertical del Bulevard sube por la fachada: ya lo ponía ahí el juego.
+   const alto=Math.max(l.H,l.volada?l.volada.y+l.volada.alto/2:0)
    for(let i=0;i<p.count;i++){
      const u=p.getX(i)/1000,y=p.getY(i)/1000,v=p.getZ(i)/1000
-     assert.ok(Math.abs(u)<l.W/2+.55&&y>-.5&&y<l.H+.45,l.panel+' se sale: '+[u,y,v])
+     assert.ok(Math.abs(u)<l.W/2+.55&&y>-.5&&y<alto+.45,l.panel+' se sale: '+[u,y,v])
      // Por debajo de dos metros solo asoman tiradores, zócalos y macetas.
      if(y<1.95)assert.ok(v<.62||pies.some(o=>Math.abs(u-o.u)<o.w/2+.01&&Math.abs(v-o.z)<o.d/2+.01),l.panel+' estorba el paso a '+[u,y,v])
    }
@@ -81,4 +84,29 @@ test('el horario sigue al oficio y cruza la medianoche',()=>{
  assert.equal(abierto(horario('pub',azar),12),false)
  assert.equal(abierto(horario('moda',azar),12),true)
  assert.equal(abierto(horario('moda',azar),23),false)
+})
+
+test('al cruzar la ciudad, el mapa de letras devuelve el sitio de los locales que se van',()=>{
+ const lienzo={getContext:()=>({measureText:()=>({actualBoundingBoxAscent:17,actualBoundingBoxDescent:5,actualBoundingBoxLeft:0,actualBoundingBoxRight:260}),fillText(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4).fill(255)})})}
+ globalThis.document={createElement:()=>lienzo}
+ const mapa=abecedario(),cerca=[]
+ // Caben unos 350 de estos textos; se piden 540 y a la vez solo hay 60 locales.
+ for(let n=0;n<180;n++){
+   const c=mapa.cuaderno();cerca.push([c,[0,1,2].map(i=>c.pide('rótulo '+n+' '+i,'bold 20px Arial'))])
+   if(cerca.length>60)cerca.shift()[0].suelta()
+ }
+ delete globalThis.document
+ const vivos=cerca.flatMap(([,l])=>l)
+ assert.ok(vivos.every(f=>f.w>0),'un local a la vista se queda sin rótulo')
+ for(const [i,a] of vivos.entries())for(const b of vivos.slice(i+1))assert.ok(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y,'dos rótulos se pisan')
+ assert.ok(mapa.alto<=2048)
+})
+test('los rótulos en bandera se leen por las dos caras y no se repiten en la pared',()=>{
+ const con=locales.filter(l=>l.volada)
+ assert.ok(con.length>=17)
+ for(const l of con){
+   const t=levantar(l,letra,true).geometrias,p=t.obra.attributes.position,n=t.obra.attributes.normal,{u,v0,v1}=l.volada,lados=new Set()
+   for(let i=0;i<p.count;i++)if(p.getZ(i)>v0*1000+40&&p.getZ(i)<=v1*1000+1&&Math.abs(Math.abs(p.getX(i)/1000-u)-.041)<.002)lados.add(Math.sign(n.getX(i)))
+   assert.ok(lados.has(1)&&lados.has(-1),l.panel)
+ }
 })

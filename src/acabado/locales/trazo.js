@@ -39,14 +39,17 @@ export function trazar(id){
    strokeRect(x,y,w,h){const q=hex(c.strokeStyle);if(q)anota({t:'linea',...q,g:c.lineWidth,p:[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]].map(a=>punto(...a))})},
    beginPath(){p=[];inicio=null},closePath(){if(p.length)p.push(p[0])},
    moveTo(x,y){p.push(punto(x,y));inicio??=[x,y]},lineTo(x,y){p.push(punto(x,y))},
-   bezierCurveTo(a,b,d,f,g,h){const [x,y]=p.at(-1)||[a,b];p.curva=[[x,y],[a,b],[d,f],[g,h]];for(let i=1;i<=10;i++)p.push(bezier(p.curva,i/10))},
-   quadraticCurveTo(a,b,g,h){const [x,y]=p.at(-1)||[a,b];for(let i=1;i<=6;i++){const t=i/6,q=1-t;p.push([q*q*x+2*q*t*a+t*t*g,q*q*y+2*q*t*b+t*t*h])}},
+   bezierCurveTo(a,b,d,f,g,h){const A=punto(a,b);p.curva=[p.at(-1)??A,A,punto(d,f),punto(g,h)];for(let i=1;i<=10;i++)p.push(bezier(p.curva,i/10))},
+   quadraticCurveTo(a,b,g,h){const A=punto(a,b),[x,y]=p.at(-1)??A,B=punto(g,h);for(let i=1;i<=6;i++){const t=i/6,q=1-t;p.push([q*q*x+2*q*t*A[0]+t*t*B[0],q*q*y+2*q*t*A[1]+t*t*B[1]])}},
    rect(x,y,w,h){p.push(punto(x,y),punto(x+w,y),punto(x+w,y+h),punto(x,y+h))},
    arc(x,y,r,a=0,b=6.2832){const n=14;for(let i=0;i<=n;i++){const g=a+(b-a)*i/n;p.push(punto(x+r*Math.cos(g),y+r*Math.sin(g)))}if(Math.abs(b-a)>6.2)p.oval=[...punto(x,y),r,r,0]},
    ellipse(x,y,w,h,r=0,a=0,b=6.2832){const n=14;for(let i=0;i<=n;i++){const g=a+(b-a)*i/n;p.push(punto(x+w*Math.cos(g),y+h*Math.sin(g)))}if(Math.abs(b-a)>6.2)p.oval=[...punto(x,y),w,h,r]},
    clip(){const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);e={...e,recorte:{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y,curva:p.curva,oval:p.oval}}},
    fill(){const q=hex(c.fillStyle);if(!q||c.globalCompositeOperation==='destination-out')return
-     if(p.oval)anota({t:'oval',...q,x:p.oval[0],y:p.oval[1],rx:p.oval[2],ry:p.oval[3]});else if(p.length>2)anota({t:'poli',...q,p:p.slice()})},
+     // Un óvalo girado o estirado se queda con su contorno; los demás, con sus dos radios.
+     const m=e.m,recto=Math.abs(m[0]-1)+Math.abs(m[1])+Math.abs(m[2])+Math.abs(m[3]-1)<.02
+     if(p.oval&&!(recto&&(!p.oval[4]||p.oval[2]===p.oval[3])))anota({t:'poli',ovalo:true,...q,p:p.slice()})
+     else if(p.oval)anota({t:'oval',...q,x:p.oval[0],y:p.oval[1],rx:p.oval[2],ry:p.oval[3]});else if(p.length>2)anota({t:'poli',...q,p:p.slice()})},
    stroke(){const q=hex(c.strokeStyle);if(q&&p.length>1&&c.globalCompositeOperation!=='destination-out')anota({t:'linea',...q,g:c.lineWidth,p:p.slice()})},
    strokeText(){},
    fillText(s,x,y,max=9999){
@@ -113,7 +116,7 @@ export function disponer(id){
    if(huecos.some(h=>h.marcoI===o.i))continue
    // Maceta con hojas: siempre la misma firma.
    if(o.c==='#b26643'&&o.w===23){m.macetas.push({x:o.x+11,y:o.y+17,h:h&&o.y+17<h.y+h.h+3?h:null});continue}
-   if(['#4a6446','#38583b','#d3926f'].includes(o.c)&&(o.t==='oval'||o.w===25))continue
+   if(['#4a6446','#38583b','#d3926f'].includes(o.c)&&(o.t==='oval'||o.ovalo||o.w===25))continue
    if(o.c==='#fff0bc'&&o.w===6){m.faroles.push({x:o.x+3,y:o.y,h:!!h});continue}
    if(o.c==='#eec16a'&&o.rx===3)continue
    if(h){
@@ -131,7 +134,7 @@ export function disponer(id){
          const k=h.carteles.find(k=>k.i===u.i)
          if(k)k.textos.push(o);else h.carteles.push({x:u.x,y:u.y,w:u.w,h:u.h,c:u.c,i:u.i,textos:[o]})
        }else (h.vinilos??=[]).push(o)
-     }else if(o.t==='oval'){h.tonos.push(o.c);(h.discos??=[]).push(o)}
+     }else if(o.t==='oval'||o.ovalo){h.tonos.push(o.c);(h.discos??=[]).push(o)}
      continue
    }
    if(o.t==='texto'){m.textos.push(o);continue}
@@ -147,7 +150,7 @@ export function disponer(id){
  }
  // Un muro dibujado piedra a piedra se hace con el aparejo de laja, no con
  // cien siluetas sueltas.
- const lajas=m.figuras.filter(o=>o.t==='poli'&&o.a>.9&&o.p.length>5)
+ const lajas=m.figuras.filter(o=>o.t==='poli'&&!o.ovalo&&o.a>.9&&o.p.length>5)
  if(lajas.length>60){
    const suyas=new Set(lajas)
    m.figuras=m.figuras.filter(o=>!suyas.has(o)&&(o.t!=='linea'||o.a>.5));m.laja=true
