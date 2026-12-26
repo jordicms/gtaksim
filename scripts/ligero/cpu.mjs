@@ -10,7 +10,8 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {abrir} from '../acabado/navegador.mjs'
 const [,,tipo='pc',tandas='10',cuales='',acortas='']=process.argv,movil=tipo==='movil'
-export const SITIOS={fleming:[-80,3007,-140,2991],ribalta:[-53,2900,-76,3010],torres:[794,4036,761,4056],oeste:[-613,2904,-672,2885],palmeral:[-209,2470,-202,2439]}
+export const SITIOS={fleming:[-80,3007,-140,2991],ribalta:[-53,2900,-76,3010],torres:[794,4036,761,4056],oeste:[-613,2904,-672,2885],palmeral:[-209,2470,-202,2439],
+ tajo:[-2810,3146,-2911,3284],ample:[-3166,2993,-3132,2922],cerves:[-2411,2466,-2409,2431]}
 const inicio=()=>{try{localStorage.setItem('brisa-nitidez-1','sharp')}catch{}
  const real=requestAnimationFrame.bind(window);let cola=[],cuadro=-1;window.__para=false;window.__ms=[]
  // Lo que gastan juntas todas las funciones de un mismo cuadro.
