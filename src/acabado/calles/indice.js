@@ -160,9 +160,6 @@ import aguedaSud from './agueda-sud/calle.js'
 import aguedaNord from './agueda-nord/calle.js'
 import oliver from './oliver/calle.js'
 import dolorsSud from './dolors-sud/calle.js'
-import santaRita from './santa-rita/calle.js'
-import vinya from './vinya/calle.js'
-import moscatell from './moscatell/calle.js'
 import trinquet from './trinquet/calle.js'
 import pau from './pau/calle.js'
 import barbera from './barbera/calle.js'
@@ -236,7 +233,7 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
  // Lo que quedaba del casco.
  estatutNord,estatutMig,estatutSud,oliveresNord,oliveresSud,aguedaSud,aguedaNord,oliver,
- dolorsSud,santaRita,vinya,moscatell,trinquet,pau,barbera,chornet,
+ dolorsSud,trinquet,pau,barbera,chornet,
  quatreCamins,badSalz,sanguesaOest,cubellsOest,desertOest,ilustracioOest,pereOest,sequiotaEst,
  tarregaEst,colonEst,albenizEst,evian,bodolz,
  // Entre Jaume I y Ferrandis: Cervantes, Ametlers, Quatre Vents, Vila-real y Frares.
