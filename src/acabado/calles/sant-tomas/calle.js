@@ -1,4 +1,5 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import {quitando} from '../bocas/boca.js'
 import {dibujadas} from '../terra/aparte.js'
 
@@ -9,7 +10,7 @@ export default {
  marco:{x0:-1085,x1:-865,z0:-535,z1:22},
  // Qué piezas no se ven desde cada trozo: scripts/acabado/oculto.mjs.
  fachadas:{
-   caras:quitando(caras,dibujadas),marco:{x0:-1055,x1:-835,z0:-565,z1:50},
+   caras:quitando({...caras,...torres},dibujadas),marco:{x0:-1055,x1:-835,z0:-565,z1:50},
    // Desde dónde mira scripts/acabado/fachadas.mjs para hacer la lista.
    mirar:{nombre:'Sant Tomàs',z0:-525,z1:14},
    // Lo que se eligió a mano en la casa de muestra; en el resto sale por sorteo.

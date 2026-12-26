@@ -5,6 +5,7 @@ El acabado ponía una pared estimada en las caras sin registro de fachada y se l
 ## Hecho
 
 - **Plantas altas:** 106 caras vuelven a su dibujo de siempre en las 47 calles que las ven. Son locales y portales (La Maranya, O'Clock, la tintorería Les Torres, la Clínica Miriam Arbas, Dinamic, el Nou Café, el Nou Casino, Lavamac, Kilkenny…), las casas en hilera de Comín y de Ferrocarril, y cinco caras de torres con balcones medidos.
+- **Casas sin medir:** en un segundo repaso vuelven otras 47 caras de Creus, Sant Tomàs y Peris, con sus rejas, contraventanas y miradores, y el ventanal del falso piso de Dolors.
 - **Terrazas:** 39 caras más las recuperan con volumen. Son las torres de Ferrandis 170 y 186, el hotel de Jaume I con Gimeno Tomás, Vistabella y otras del casco.
 - **Rótulos en bandera:** los 17 de locales con acabado salen como caja o disco, con sus dos caras, canto y brazos. Ya no se repiten pegados a la pared.
 - **Nombres en blanco:** el mapa de letras se llenaba al cruzar la ciudad. Ahora se reutiliza el sitio de los locales que quedan lejos, y vuelven nombres como Butterfly o Vallejo.
@@ -19,7 +20,6 @@ El acabado ponía una pared estimada en las caras sin registro de fachada y se l
 
 - Las 106 caras se ven planas al lado de sus vecinas. Para darles volumen hay que medirlas.
 - Lavamac, Asador Plaça, el Hotel Eco Avenida y ACM Nails conservan su rótulo antiguo, porque su local no lleva acabado.
-- En Dolors, el falso piso rojo junto a Red Burger pierde su ventanal (`-993.9,-218.5/-996.3,-215.8/1`). Es otro fallo, de antes.
 - Costados genéricos sin balcones: conservan la pared estimada, con menos ventanas o sin su ladrillo.
 
 ## Parejas
