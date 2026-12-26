@@ -145,3 +145,34 @@ Se ha pesado lo que devuelve `survey` guardado como texto y comprimido, sin toca
 
 - Lleva más de 24.000 funciones dentro, sobre todo en las vías y los retranqueos. No se pueden guardar: habría que volver a crearlas al arrancar.
 - Mirar qué casas toca cada zona (`cerca`, en `src/viario/lote.js`) es un 15 % del trazado en Node. Esa lista sí sería pequeña. No está hecha: antes hay que medir en el navegador si se nota.
+
+## La reserva de fachadas con todas las ramas juntas
+
+Calculada en una copia con esta rama, `acabado-torre-tercero` (`93a63b19`), `calles-vivas` (`1da2c8ce`), `edificios-grandes` (`7ce24847`) y `acabado-estacio` (`18eff1e6`): 177 calles con fachadas, 57.388 caras y 19.683 puntos.
+
+| MB de fachadas | Móvil, antes | Móvil, ahora | Ordenador, antes | Ordenador, ahora |
+|---|---|---|---|---|
+| Punto corriente | 2,2 | 2,1 | 9,7 | 9,6 |
+| 95 % de los puntos | 3,0 | 2,9 | 12,7 | 12,8 |
+| Peor punto | 6,1 | 5,9 | 20,5 | 20,4 |
+| Tope | 5,7 | 5,95 | 15 | 20,5 |
+| Puntos donde no cabe todo | 5 | 0 | 205 | 0 |
+| Versión publicada (`cf5a4a10`), fija en todas partes | 5,6 | | 14,6 | |
+
+- Ya no hay un cupo por material: cada uno abre hojas cuando las necesita. Cambiar su tamaño ahorra poco, y en Ferrandis sur y Heliòpolis solo sirve subir el tope.
+- Las matrices de las piezas van aparte del tope: hasta 0,5 MB en móvil y 1,2 en ordenador.
+- **Piezas gigantes.** Dos fachadas de 81 × 52 m de Mas Vell pedían más que una hoja entera de algún material y no salían nunca, ni en móvil ni en ordenador. Ahora se parten.
+
+Comprobado en el juego, contando las fachadas al alcance que se quedan sin poner:
+
+| Sitio | Móvil | Ordenador |
+|---|---|---|
+| Mas Vell | 2 → 0 | 1 → 0 |
+| Ferrandis, Z 4130 | 5 → 0 | 237 → 0 |
+| Ferrandis, Z 4016 | 8 → 0 | 195 → 0 |
+| Ferrandis, Z 3820 | 0 → 0 | 38 → 2 |
+| Ferrandis, Z 3250 | 0 → 0 | 83 → 0 |
+| Heliòpolis, 736,4008 | 0 → 0 | 262 → 0 |
+| Apòstol | 0 → 0 | 91 → 0 |
+
+En marcha, las llamadas y los triángulos cambian menos de un 3 %. Los tiempos no valen: el ordenador estaba muy cargado. En Heliòpolis, en ordenador, la media de los dos órdenes sale 1,2 ms peor por cuadro y pasaría del límite de 1; hay que repetirlo.

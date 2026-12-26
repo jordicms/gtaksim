@@ -66,8 +66,8 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{tope:15e6,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
- movil:{tope:57e5,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
+ ordenador:{tope:205e5,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
+ movil:{tope:595e4,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
 // Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
 // vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el

@@ -30,8 +30,9 @@ test('La lista de caras está al día y cubre toda la calle, en las dos aceras',
    for(const lado of [-1,1])assert.ok(trozo.some(f=>{const [x,q]=f.block.p[f.i];return (x+991+q*.08)*lado>0}),'Z '+z)
  }
  assert.ok(todas.filter(f=>f.block.p[f.i][1]<-390&&!f.spec.estimado).length>60)
- // Lo que se tiene a la vez cabe en unos 15 MB, haya las calles que haya.
- assert.ok(RESERVA.ordenador.tope<=15e6&&RESERVA.movil.tope<6e6)
+ // Lo que se tiene a la vez tiene tope, haya las calles que haya. En el ordenador
+ // un sitio corriente gasta unos 10 MB; solo Ferrandis sur y Heliòpolis pasan de 15.
+ assert.ok(RESERVA.ordenador.tope<=205e5&&RESERVA.movil.tope<6e6)
  // Con una hoja por material ya cabe la casa más cargada, y queda para abrir más.
  for(const r of Object.values(RESERVA)){
    const una=Object.entries(r).reduce((t,[k,v])=>t+(k==='huellas'?pesoLamina(v,r===RESERVA.movil):Array.isArray(v)?v[0]*anchoDe(k)+v[1]*2:0),0)
