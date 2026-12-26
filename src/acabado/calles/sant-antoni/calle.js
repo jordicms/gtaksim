@@ -15,6 +15,6 @@ export default {
      // Paso pavimentado entre los dos bloques de arriba, en gris en la ortofoto del PNOA.
      {p:[[-1019.9,-605.9],[-1007.6,-623.4],[-1000.2,-623.5],[-1014.9,-602.7]],tono:'#8b8a86'}]},
  mobiliario:{propias:muebles,tapas:true,senales:true},
- locales:{direccion:/Sant Antoni, \d/,vueltas:['siomara-cristal','siomara-puertas','puente-rejas','puente-paves','puente-11']},
+ locales:{direccion:/Sant Antoni, \d/,vueltas:['siomara-cristal','siomara-puertas','puente-rejas','puente-paves','puente-11'],portales:['asador-placa','asador-menu','asador-portal','asador-pollos']},
  luces
 }

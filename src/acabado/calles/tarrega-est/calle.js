@@ -10,5 +10,5 @@ export default tramo({
  id:'tarrega-est',vista,nombre:'Carrer del Guitarrista Tárrega',via:"Guitarrista Tárrega",caras:quitando({...caras,...torres},dibujadas),
  zona:[-930,-805,202,231],relleno:1.5,
  vias:[24807449],
- locales:{direccion:/Tárrega, 20(?!\d)/}
+ locales:{direccion:/Tárrega, (20(?!\d)|2B)/}
 })
