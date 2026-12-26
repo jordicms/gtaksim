@@ -27,15 +27,34 @@ export class Tramos{
 // Un lote de Three de tamaño fijo del que se puede quitar lo que queda lejos y
 // volver a usar su sitio. BatchedMesh solo sabe crecer o rehacerse entero.
 export class MallaViva extends T.BatchedMesh{
- constructor(piezas,vertices,indices,material){
-   super(piezas,vertices,indices,material)
-   this.sitioV=new Tramos(vertices);this.sitioI=new Tramos(indices);this.fichas=new Map()
+ // `comun`: los índices de caras de cuatro puntos, siempre iguales, que comparten
+ // todas las hojas. Con ellos no hace falta guardar los de cada pieza.
+ constructor(piezas,vertices,indices,material,comun){
+   super(piezas,vertices,comun?vertices*1.5:indices,material)
+   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map()
  }
  _initializeGeometry(g){
    const nueva=!this._geometryInitialized
    super._initializeGeometry(g)
    // La cuarta cifra de la posición también se usa: el mismo búfer, con dos nombres.
    if(nueva&&g.attributes.sitio)this.geometry.setAttribute('sitio',this.geometry.attributes.position)
+   if(nueva&&this.comun)this.geometry.setIndex(this.comun)
+ }
+ // Como la de Three, pero copia de golpe en vez de número a número.
+ setGeometryAt(id,g){
+   const s=this._geometryInfo[id],n=g.attributes.position.count,ind=g.index.array,suyo=this.geometry.index
+   for(const [nombre,a] of Object.entries(this.geometry.attributes)){
+     if(nombre==='sitio')continue
+     a.array.set(g.attributes[nombre].array,s.vertexStart*a.itemSize)
+     a.needsUpdate=true;a.addUpdateRange(s.vertexStart*a.itemSize,n*a.itemSize)
+   }
+   if(!this.comun){
+     for(let i=0;i<ind.length;i++)suyo.array[s.indexStart+i]=s.vertexStart+ind[i]
+     suyo.needsUpdate=true;suyo.addUpdateRange(s.indexStart,ind.length)
+   }
+   s.vertexCount=n;s.start=s.indexStart;s.count=s.indexCount=ind.length
+   s.boundingBox=s.boundingSphere=null;this._visibilityChanged=true
+   return id
  }
  // Devuelve la pieza, o -1 si no cabe. nv y ni reservan de más, para cambiarla
  // luego por otra en el mismo sitio.
@@ -43,7 +62,7 @@ export class MallaViva extends T.BatchedMesh{
    if(this.fichas.size>=this.maxInstanceCount)return -1
    const v=this.sitioV.pedir(nv)
    if(v<0)return -1
-   const i=this.sitioI.pedir(ni)
+   const i=this.comun?v*1.5:this.sitioI.pedir(ni)
    if(i<0){this.sitioV.soltar(v,nv);return -1}
    this._nextVertexStart=v;this._nextIndexStart=i
    const forma=this.addGeometry(g,nv,ni),id=this.addInstance(forma)
@@ -54,10 +73,12 @@ export class MallaViva extends T.BatchedMesh{
  quitar(id){
    const [forma,v,nv,i,ni]=this.fichas.get(id)
    this.fichas.delete(id);this.deleteGeometry(forma)
-   this.sitioV.soltar(v,nv);this.sitioI.soltar(i,ni)
+   this.sitioV.soltar(v,nv);this.sitioI?.soltar(i,ni)
  }
+ // Los índices comunes son de todas: al cerrar una hoja no se tiran.
+ cerrar(){if(this.comun)this.geometry.index=null;this.removeFromParent();this.dispose()}
  get bytes(){
-   let t=this.geometry.index?.array.byteLength??0
+   let t=this.comun?0:this.geometry.index?.array.byteLength??0
    for(const a of new Set(Object.values(this.geometry.attributes)))t+=a.array.byteLength
    return t
  }
@@ -69,10 +90,35 @@ export class MallaViva extends T.BatchedMesh{
 // hoja, además, cada índice ocupa dos bytes en vez de cuatro.
 // `cuenta` la comparten todos los materiales: {tope, usado}, en bytes.
 const VACIA=600
+export const carasDe=vertices=>{
+ const a=new Uint16Array(vertices*1.5)
+ for(let v=0,i=0;v<vertices;v+=4)for(const e of [0,1,2,0,2,3])a[i++]=v+e
+ return new T.BufferAttribute(a,1)
+}
+// Una torre de 80 metros no cabe en ninguna hoja, y abrirlas todas a su medida
+// gastaría sitio en cada calle. Todo son caras de cuatro puntos con los índices en
+// el mismo orden: se parte entre dos caras y cada trozo va donde haya hueco.
+export function trocear(g,tope=Infinity){
+ const n=g.attributes.position.count
+ if(n<=tope)return [g]
+ const paso=Math.floor(tope/4)*4,out=[],ya=new Map()
+ for(let v=0;v<n;v+=paso){
+   const m=Math.min(paso,n-v),t=new T.BufferGeometry();ya.clear()
+   for(const [k,a] of Object.entries(g.attributes)){
+     if(!ya.has(a))ya.set(a,new T.BufferAttribute(a.array.subarray(v*a.itemSize,(v+m)*a.itemSize),a.itemSize,a.normalized))
+     t.setAttribute(k,ya.get(a))
+   }
+   t.setIndex(new T.BufferAttribute(g.index.array.subarray(0,m*1.5),1));out.push(t)
+ }
+ return out
+}
 export class Hojas{
- constructor(piezas,[vertices,indices],cuenta,nueva){
-   Object.assign(this,{piezas,vertices,indices,cuenta,nueva,hojas:[]})
-   this.peso=vertices*20+indices*(vertices>65535?4:2)
+ // `ancho`: bytes por vértice; `comun`: si los índices son los de todos.
+ constructor(piezas,[vertices,indices],cuenta,nueva,ancho=20,comun=false){
+   Object.assign(this,{piezas,vertices,indices:comun?vertices*1.5:indices,cuenta,nueva,hojas:[]})
+   this.peso=vertices*ancho+(comun?0:indices*(vertices>65535?4:2))
+   // Lo que pasa de media hoja se parte: así no deja medias hojas vacías.
+   this.trozo=vertices>>1
    // La primera está siempre: así su sombreador se prepara al arrancar.
    this.abrir()
  }
@@ -96,7 +142,7 @@ export class Hojas{
      if(m.fichas.size){m.vacia=0;continue}
      m.vacia||=cuadro
      if(!ya&&cuadro-m.vacia<VACIA)continue
-     this.hojas.splice(i,1);this.cuenta.usado-=this.peso;m.removeFromParent();m.dispose();algo=true
+     this.hojas.splice(i,1);this.cuenta.usado-=this.peso;m.cerrar();algo=true
    }
    return algo
  }
@@ -107,12 +153,48 @@ export class Hojas{
 // en «vario», la clase de trama y sus vueltas; en los muros, la lámina.
 export const trama={vario:[1,100],muro:[32767,32767],metros:[1000,1000]}
 const escalaDe=n=>n==='vario'?trama.vario:n==='revoco'||n==='ladrillo'?trama.muro:trama.metros
+// Rugosidad y metal que usa cada material: nunca más de dieciséis parejas.
+const paletas={}
+export const paletaDe=n=>paletas[n]??=Object.assign(new Float32Array(32),{cuantos:0})
+function acabado(paleta,r,m){
+ let mejor=0,d=1e9
+ for(let i=0;i<paleta.cuantos;i++){const e=Math.abs(paleta[i*2]*255-r)+Math.abs(paleta[i*2+1]*255-m);if(e<d){d=e;mejor=i}}
+ if(d>.5&&paleta.cuantos<16){mejor=paleta.cuantos++;paleta[mejor*2]=r/255;paleta[mejor*2+1]=m/255}
+ return mejor
+}
+// Una dirección en doce bits, plegando las ocho caras de la esfera en un cuadrado
+// de 61 por 61. Las que siguen los ejes de la fachada y las que van a 45 grados,
+// casi todas, salen exactas; el resto, a menos de tres grados.
+const signo=v=>v<0?-1:1
+export function desplegar(a,b){
+ let x=a/30-1,y=b/30-1;const z=1-Math.abs(x)-Math.abs(y),t=Math.max(0,-z)
+ x-=signo(x)*t;y-=signo(y)*t
+ const l=Math.hypot(x,y,z);return [x/l,y/l,z/l]
+}
+export function plegar(x,y,z){
+ const s=Math.abs(x)+Math.abs(y)+Math.abs(z)||1;let u=x/s,v=y/s,mejor=0,nota=-2
+ if(z<0)[u,v]=[(1-Math.abs(v))*signo(u),(1-Math.abs(u))*signo(v)]
+ for(const a of [Math.floor(u*30+30),Math.ceil(u*30+30)])for(const b of [Math.floor(v*30+30),Math.ceil(v*30+30)]){
+   const q=desplegar(a,b),n=q[0]*x+q[1]*y+q[2]*z
+   if(n>nota+1e-7){nota=n;mejor=a+b*64}
+ }
+ return mejor
+}
+// El hierro lleva en la rugosidad su dibujo y su alto: no cabe en una paleta.
+export const conNormal=nombre=>nombre==='hierro'
 // 20 bytes por vértice en vez de 30: posición en décimas de milímetro desde el
 // centro de la pieza, y con ella la rugosidad y el metal; normal, trama y tono.
 // `menudo` quita lo que de lejos no llega a un punto de la pantalla.
-export function compactar(nombre,g,menudo=0){
- const {position:p,normal,uv,tono,oficio}=g.attributes,n=p.count,min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9],a=p.array
- let ind=g.index.array,van
+// Con `eje`, hacia dónde corre la fachada en planta, son 16: la pieza se guarda
+// girada, y junto a la posición van la normal, en doce bits, y su acabado, en cuatro.
+export function compactar(nombre,g,menudo=0,eje){
+ if(conNormal(nombre))eje=null
+ const {position:p,normal,uv,tono,oficio}=g.attributes,n=p.count,min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9]
+ let ind=g.index.array,van,a=p.array
+ if(eje){
+   a=new Float64Array(a)
+   for(let i=0;i<a.length;i+=3){const x=a[i],z=a[i+2];a[i]=x*eje.x+z*eje.z;a[i+2]=z*eje.x-x*eje.z}
+ }
  if(menudo){
    const q=[],nuevo=new Int32Array(n).fill(-1);van=[]
    for(let i=0;i<ind.length;i+=6){
@@ -128,30 +210,51 @@ export function compactar(nombre,g,menudo=0){
  const m=van?van.length:n,de=van?i=>van[i]:i=>i
  for(let i=0;i<m;i++)for(let e=0;e<3;e++){const x=a[de(i)*3+e];if(x<min[e])min[e]=x;if(x>max[e])max[e]=x}
  const c=min.map((v,e)=>(v+max[e])/2),escala=Math.max(1e-4,Math.max(...min.map((v,e)=>max[e]-v))/65000),[su,sv]=escalaDe(nombre)
- const P=new Int16Array(m*4),N=new Int8Array(m*4),U=new Int16Array(m*2),C=new Uint8Array(m*4),corto=v=>Math.max(-32767,Math.min(32767,Math.round(v)))
+ const P=new Int16Array(m*4),N=eje?null:new Int8Array(m*4),paleta=eje&&paletaDe(nombre),U=new Int16Array(m*2),C=new Uint8Array(m*4),corto=v=>Math.max(-32767,Math.min(32767,Math.round(v)))
+ let x0,y0,z0,o0,junto=0
  for(let i=0;i<m;i++){
    const j=de(i)
-   for(let e=0;e<3;e++){P[i*4+e]=corto((a[j*3+e]-c[e])/escala);N[i*4+e]=normal.array[j*4+e]}
-   P[i*4+3]=oficio.array[j*2]+oficio.array[j*2+1]*256-32768
+   for(let e=0;e<3;e++)P[i*4+e]=corto((a[j*3+e]-c[e])/escala)
+   const o=oficio.array[j*2]+oficio.array[j*2+1]*256,x=normal.array[j*4],y=normal.array[j*4+1],z=normal.array[j*4+2]
+   if(!eje){N[i*4]=x;N[i*4+1]=y;N[i*4+2]=z;junto=o}
+   // Los cuatro puntos de una cara llevan lo mismo: se calcula una vez.
+   else if(x!==x0||y!==y0||z!==z0||o!==o0){junto=acabado(paleta,oficio.array[j*2],oficio.array[j*2+1])+16*plegar(x*eje.x+z*eje.z,y,z*eje.x-x*eje.z);x0=x;y0=y;z0=z;o0=o}
+   P[i*4+3]=junto-32768
    U[i*2]=corto(uv.array[j*2]*su);U[i*2+1]=corto(uv.array[j*2+1]*sv)
    for(let e=0;e<4;e++)C[i*4+e]=tono.array[j*4+e]
  }
  const out=new T.BufferGeometry(),pos=new T.BufferAttribute(P,4)
  out.setAttribute('position',pos);out.setAttribute('sitio',pos)
- out.setAttribute('normal',new T.BufferAttribute(N,4,true));out.setAttribute('uv',new T.BufferAttribute(U,2));out.setAttribute('tono',new T.BufferAttribute(C,4,true))
+ if(!eje)out.setAttribute('normal',new T.BufferAttribute(N,4,true))
+ out.setAttribute('uv',new T.BufferAttribute(U,2));out.setAttribute('tono',new T.BufferAttribute(C,4,true))
  out.setIndex(new T.BufferAttribute(ind instanceof Uint32Array?ind:new Uint32Array(ind),1))
- return {geometria:out,matriz:new T.Matrix4().makeScale(escala,escala,escala).setPosition(...c)}
+ const matriz=new T.Matrix4().makeScale(escala,escala,escala).setPosition(...c)
+ if(eje)matriz.premultiply(new T.Matrix4().set(eje.x,0,-eje.z,0,0,1,0,0,eje.z,0,eje.x,0,0,0,0,1))
+ return {geometria:out,matriz}
 }
 // Lámina con la huella de cada muro: luz, churretes, humedad y desconchones.
 // Cada una ocupa lo que pide su tamaño, a 5 puntos por metro; de lejos, menos.
-const ANCHO=1024,FILAS=[72,36]
+// En compacto, dos bytes por punto: la luz en seis bits y, en cinco, lo manchado
+// y lo caído. La humedad oscurece casi igual que media mancha, y va con ella.
+export const MANCHA=1.33
+const ANCHO=1024,FILAS=[72,36],SALTOS=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16)
+export function enCorto(px,w,h){
+ const out=new Uint16Array(w*h)
+ for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i++){
+   // Un poco de grano al redondear, para que no se vean escalones.
+   const s=SALTOS[(j&3)*4+(k&3)],g=px[i*4+1]/255,b=px[i*4+2]/255,q=(v,n)=>Math.min(n,Math.floor(v*n+s))
+   out[i]=q((g+b*.5-g*b*.18)/MANCHA,31)<<11|q(px[i*4]/255,63)<<5|q(1-px[i*4+3]/255,31)
+ }
+ return out
+}
 export class Lamina{
  // filas: cuántas tiras de 72 y de 36 puntos de alto.
- constructor(filas){
+ constructor(filas,corta=false){
    let y=0
    this.tiras=FILAS.flatMap((alto,k)=>Array.from({length:filas[k]},()=>{const t={y,alto,sitio:new Tramos(ANCHO)};y+=alto;return t}))
-   this.alto=y;this.datos=new Uint8Array(ANCHO*y*4)
-   const t=this.textura=new T.DataTexture(this.datos,ANCHO,y)
+   this.alto=y;this.corta=corta;this.datos=corta?new Uint16Array(ANCHO*y):new Uint8Array(ANCHO*y*4)
+   const t=this.textura=corta?new T.DataTexture(this.datos,ANCHO,y,T.RGBFormat,'UNSIGNED_SHORT_5_6_5'):new T.DataTexture(this.datos,ANCHO,y)
+   if(corta)t.internalFormat='RGB565'
    t.minFilter=t.magFilter=T.LinearFilter;t.name='Fachadas · huellas';t.needsUpdate=true
  }
  pedir(largo,alto,lejos){
@@ -166,10 +269,9 @@ export class Lamina{
    return null
  }
  pintar({x,w,h,tira},px){
-   for(let f=0;f<h;f++){
-     const i=((tira.y+f)*ANCHO+x)*4
-     this.datos.set(px.subarray(f*w*4,(f+1)*w*4),i)
-   }
+   const n=this.corta?1:4
+   if(this.corta)px=enCorto(px,w,h)
+   for(let f=0;f<h;f++)this.datos.set(px.subarray(f*w*n,(f+1)*w*n),((tira.y+f)*ANCHO+x)*n)
    recortar(this.textura,x,tira.y,w,h,px)
  }
  soltar({x,w,tira}){tira.sitio.soltar(x,w)}

@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {BufferAttribute,Float32BufferAttribute} from 'three'
+import {BufferAttribute,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,MeshLambertMaterial,PlaneGeometry,Texture} from 'three'
 import {Surface} from '../src/art.js'
-import {compacta,descompacta,packSurface} from '../src/packSurface.js'
+import {aprietaMallas,compacta,descompacta,packSurface} from '../src/packSurface.js'
 
 function sample(n=1){
  const s=new Surface()
@@ -85,4 +85,25 @@ test('Lo que empaqueta el trabajador llega igual que empaquetado aquí',()=>{
  packSurface(g);g.computeBoundingSphere()
  assert.deepEqual([...otra.index.array],[...g.index.array]);assert.deepEqual(otra.boundingSphere,g.boundingSphere)
  for(const [k,a] of Object.entries(g.attributes)){assert.deepEqual(otra.attributes[k].array,a.array);assert.equal(otra.attributes[k].normalized,a.normalized)}
+})
+
+test('Lo que no pasa por los sectores suelta solo lo que nadie lee',()=>{
+ const scene=new Group(),forma=()=>{const g=new PlaneGeometry(2,3).toNonIndexed();g.setAttribute('color',new Float32BufferAttribute(new Array(18).fill(.4),3));return g}
+ const lisa=new Mesh(forma(),new MeshLambertMaterial({vertexColors:true}))
+ const conLamina=new Mesh(forma(),new MeshLambertMaterial({vertexColors:true,map:new Texture()}))
+ const rotulo=new Mesh(forma(),new MeshBasicMaterial())
+ const propia=new Mesh(forma(),Object.assign(new MeshLambertMaterial({vertexColors:true}),{onBeforeCompile(){}}))
+ const compartida=forma(),a=new Mesh(compartida,lisa.material),b=new Mesh(compartida,lisa.material)
+ scene.add(lisa,conLamina,rotulo,propia,a,b)
+ const antes=lisa.geometry.attributes.position.array.slice()
+ assert.ok(aprietaMallas(scene)>0)
+ assert.equal(lisa.geometry.attributes.uv,undefined)
+ for(const m of [conLamina,rotulo,propia,a])assert.ok(m.geometry.attributes.uv)
+ assert.ok(a.geometry.attributes.color.array instanceof Float32Array)
+ const {position,color,normal}=lisa.geometry.attributes,i=lisa.geometry.index
+ for(let k=0;k<6;k++){
+   const v=i?i.getX(k):k
+   assert.deepEqual([position.getX(v),position.getY(v),position.getZ(v)],[...antes.slice(k*3,k*3+3)])
+   assert.ok(Math.abs(color.getX(v)-.4)<1e-5&&Math.abs(normal.getZ(v)-1)<1e-4)
+ }
 })

@@ -10,7 +10,7 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {compactar} from '../../src/acabado/fachada/malla.js'
-import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,RESERVA} from '../../src/acabado/fachada/tramo.js'
+import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2]==='todas'?undefined:process.argv[2],solo=process.argv[3],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -20,9 +20,9 @@ const dentro=buildings.filter(b=>b?.p?.some(p=>llega(p)&&suyas.some(({fachadas:{
 const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
  const m=medidas(f.block,f.i,f.spec,f);f.o=m.a.point(0,0,0);f.u=m.a.point(1,0,0).map((v,i)=>v-f.o[i]);f.v=m.a.point(0,0,1).map((v,i)=>v-f.o[i]);f.mitad=m.mitad;f.largo=2*m.mitad;f.alto=m.a.height-m.bajo
- const cuenta=(fino,vida,menudo)=>{
+ const eje={x:f.u[0],z:f.u[2]},cuenta=(fino,vida,menudo)=>{
    const t=performance.now(),c=alzado(f.block,f.i,f.spec,{...vida,hoja:{u:0,v:0,du:1,dv:1}},fino,m);ms[+fino]+=performance.now()-t
-   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
+   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo,eje);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
  }
  f.ordenador=solo==='movil'?[]:[cuenta(false,{},MENUDO),cuenta(false,{},0),cuenta(true,{},0)];f.movil=solo==='pc'?[]:[null,cuenta(false,{funde},0)]
  f.ordenador.forEach((n,k)=>{for(const q of Object.values(n))tri[k]+=q[1]/3})
@@ -36,8 +36,8 @@ for(const f of casas){const k=kk(f.o[0],f.o[2]);caja.has(k)?caja.get(k).push(f):
 const deCaja=(x,z,r)=>{const l=[];for(let i=Math.floor((x-r)/60);i<=Math.floor((x+r)/60);i++)for(let j=Math.floor((z-r)/60);j<=Math.floor((z+r)/60);j++)l.push(...caja.get(i+','+j)??[]);return l}
 for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(solo!=='pc'||donde!=='movil'){
  const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]],r=RESERVA[donde],sitio={},faltan={}
- let piezas=0,puntos=0
- const pesos=[],lamina=4096*(r.huellas[0]*72+r.huellas[1]*36)
+ let piezas=0,puntos=0,matrices=0,sinTira=0
+ const pesos=[],comun=donde==='movil',lamina=pesoLamina(r.huellas,comun)
  const visto=new Set()
  for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=12)for(let z=c.marco.z0;z<=c.marco.z1;z+=12){
    // Solo desde donde se puede estar: con casas de la lista a menos de 9 m.
@@ -49,12 +49,15 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
    const q={},w=[0,0];let n=0
    for(const f of deCaja(x,z,lejos+H[1]+60)){
      const m=lejosDe(f,x,z),d=relegada(f.calles,aqui,espalda(f,x,z))?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
-     van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0];p[0]+=l[0];p[1]+=l[1]}n++;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
+     van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0,0];p[0]+=l[0];p[1]+=l[1];p[2]++}n++;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
    }
    piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))
    // Entre casa y casa siempre queda algún hueco: un 6 % de más.
-   let peso=lamina
-   for(const m in r)if(Array.isArray(r[m])&&m!=='huellas'){const [v,i]=q[m]??[0,0];peso+=Math.max(1,Math.ceil(v*1.06/r[m][0]),Math.ceil(i*1.06/r[m][1]))*(r[m][0]*20+r[m][1]*2)}
+   let peso=lamina,abiertas=0
+   for(const m in r)if(Array.isArray(r[m])&&m!=='huellas'){const [v,i,c]=q[m]??[0,0,0],h=Math.max(1,Math.ceil(v*1.06/r[m][0]),comun?0:Math.ceil(i*1.06/r[m][1]),Math.ceil(c/r.piezas));abiertas+=h;peso+=h*(r[m][0]*anchoDe(m)+(comun?0:r[m][1]*2))}
+   matrices=Math.max(matrices,abiertas*Math.ceil(Math.sqrt(r.piezas*4)/4)**2*256)
+   // Lo bajo también cabe en una tira alta que sobre; lo alto, solo en las suyas.
+   const [altas,bajas]=w.map(v=>v/1024);if(altas>r.huellas[0]||bajas>r.huellas[1]+Math.max(0,r.huellas[0]-altas))sinTira++
    for(const m in q){const p=pico[m]??=[0,0];if(q[m][0]>p[0])sitio[m]=c.id+' '+Math.round(x)+','+Math.round(z);p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1])}
    pesos.push(peso);if(peso>r.tope)faltan[c.id]=(faltan[c.id]??0)+1
  }
@@ -63,6 +66,6 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
  for(const [m,[v,i]] of Object.entries(pico)){const s=r[m];console.log(`  ${m.padEnd(9)} vértices ${k(v)}k · índices ${k(i)}k · hojas de ${k(s[0])}k · en ${sitio[m]}`)}
  pesos.sort((a,b)=>a-b);const mb=f=>(pesos[Math.min(pesos.length-1,Math.floor(pesos.length*f))]/1e6).toFixed(1)
  const tiras=hojas.map(l=>Math.ceil(l.reduce((a,b)=>Math.max(a,b),0)/1024))
- console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')}\n  memoria: ${mb(.5)} MB en un sitio corriente, ${mb(.95)} en los cargados, ${mb(1)} harían falta en el peor · tope ${(r.tope/1e6).toFixed(1)}`)
+ console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')} · ${sinTira} puntos con alguna casa sin huella\n  memoria: ${mb(.5)} MB en un sitio corriente, ${mb(.95)} en los cargados, ${mb(1)} harían falta en el peor · tope ${(r.tope/1e6).toFixed(1)} · aparte, ${(matrices/1e6).toFixed(1)} de matrices en el peor`)
  console.log(`  no cabe todo en ${Object.values(faltan).reduce((a,b)=>a+b,0)} de ${puntos} puntos: ${Object.entries(faltan).sort((a,b)=>b[1]-a[1]).map(q=>q.join(' ')).join(' · ')}`)
 }

@@ -96,6 +96,15 @@ export function listasQuietas(){
 export function llamadas(renderer,scene,{movil=false}={}){
  if(quitado())return
  const directo=renderer.renderBufferDirect,render=renderer.render,compile=renderer.compile,suya=fichas(),sale=movil&&desalojo(),enVista=losas(scene)
+ // Las losas a la vista van en una sola orden, como las piezas de un lote: con una
+ // por losa, el ordenador repetía cientos de veces la preparación de cada malla.
+ const gl=renderer.getContext?.(),multi=gl?.getExtension?.('WEBGL_multi_draw'),suelta=gl?.drawArrays
+ let juntas=null
+ if(multi)gl.drawArrays=function(modo,desde,n){
+   if(!juntas)return suelta.call(gl,modo,desde,n)
+   const l=juntas;juntas=null
+   multi.multiDrawArraysWEBGL(modo,l.map(t=>t[0]),0,l.map(t=>t[1]),0,l.length)
+ }
  let mirar=true
  listasQuietas()
  renderer.renderBufferDirect=function(camera,de,g,m,o,grupo){
@@ -106,7 +115,10 @@ export function llamadas(renderer,scene,{movil=false}={}){
    const trozos=activo&&!grupo?enVista(o,camera):null
    if(trozos){
      const r=g.drawRange
-     for(const [desde,n] of trozos){r.start=desde;r.count=n;directo.call(renderer,camera,de,g,m,o,grupo)}
+     if(multi&&trozos.length>1){
+       r.start=0;r.count=trozos.reduce((t,q)=>t+q[1],0);juntas=trozos
+       directo.call(renderer,camera,de,g,m,o,grupo);juntas=null
+     }else for(const [desde,n] of trozos){r.start=desde;r.count=n;directo.call(renderer,camera,de,g,m,o,grupo)}
      r.start=0;r.count=Infinity
    }else directo.call(renderer,camera,de,g,m,o,grupo)
    const p=renderer.properties.get(m)
