@@ -1,5 +1,6 @@
-// Tiempo de procesador por cuadro del acabado ligero, contado por el propio hilo
-// de la página: no engaña aunque el ordenador esté ocupado con otras cosas.
+// Tiempo por cuadro del acabado ligero en el hilo del juego. De cada tanda cuenta
+// la mitad más rápida de los cuadros: los otros son los que interrumpe el resto
+// del ordenador. Las tandas son cortas y se alternan, y se comparan por parejas.
 //   node scripts/ligero/cpu.mjs <movil|pc> [tandas] [sitios] [acortas]
 // `acortas`, por ejemplo 1.5,2: prueba otras distancias en vez de la de la ficha.
 // Compara: sin lo ligero, con él, con él pero sin sus fachadas, y otra vez sin él
@@ -11,34 +12,34 @@ import {abrir} from '../acabado/navegador.mjs'
 const [,,tipo='pc',tandas='10',cuales='',acortas='']=process.argv,movil=tipo==='movil'
 export const SITIOS={fleming:[-80,3007,-140,2991],ribalta:[-53,2900,-76,3010],torres:[794,4036,761,4056],oeste:[-613,2904,-672,2885],palmeral:[-209,2470,-202,2439]}
 const inicio=()=>{try{localStorage.setItem('brisa-nitidez-1','sharp')}catch{}
- const real=requestAnimationFrame.bind(window);let cola=[];window.__para=false
- window.requestAnimationFrame=f=>window.__para?(cola.push(f),0):real(f)
- window.__sigue=v=>{window.__para=!v;if(v){const c=cola;cola=[];for(const f of c)real(f)}}}
+ const real=requestAnimationFrame.bind(window);let cola=[],cuadro=-1;window.__para=false;window.__ms=[]
+ // Lo que gastan juntas todas las funciones de un mismo cuadro.
+ const mide=f=>t=>{const a=performance.now();f(t);const d=performance.now()-a;if(t===cuadro)__ms[__ms.length-1]+=d;else{cuadro=t;__ms.push(d)}}
+ window.requestAnimationFrame=f=>window.__para?(cola.push(f),0):real(mide(f))
+ window.__sigue=v=>{window.__para=!v;if(v){const c=cola;cola=[];for(const f of c)real(mide(f))}}}
 const {p,ctx,cerrar}=await abrir({movil,libre:true,ancho:1440,alto:900,antes:p=>p.addInitScript(inicio)})
 const copia=join(process.env.BRISA_CAPTURAS||join(tmpdir(),'brisa-acabado'),'cpu-'+process.pid+'.html')
 copyFileSync(await p.evaluate(()=>location.pathname),copia);await p.close()
 const abre=async mas=>{
  const o=await ctx.newPage();await o.addInitScript(inicio)
- const c=await ctx.newCDPSession(o);await c.send('Performance.enable',{timeDomain:'threadTicks'})
  await o.goto('file://'+copia+'?acabado'+mas,{waitUntil:'commit'})
  await o.waitForFunction(()=>window.ensayo?.ready&&document.querySelector('#load')?.hidden,null,{timeout:400000,polling:200})
- await o.addStyleTag({content:'#hud,#acabadoKey{visibility:hidden!important}'});await o.waitForTimeout(3000);await o.evaluate(()=>__sigue(false));o.c=c;return o
+ await o.addStyleTag({content:'#hud,#acabadoKey{visibility:hidden!important}'});await o.waitForTimeout(3000);await o.evaluate(()=>__sigue(false));return o
 }
-const cuenta=async o=>{const {metrics:m}=await o.c.send('Performance.getMetrics');return m.find(q=>q.name==='TaskDuration').value*1e3}
 const corre=async(o,[x,z,u,w],n,{quieta=false,casas=true,corto}={})=>{
  const pasa=(n,quieta)=>o.evaluate(async([x,z,u,w,n,quieta,casas,corto])=>{
    const {s,view}=ensayo,cuadro=()=>new Promise(requestAnimationFrame),pon=()=>{s.traffic.length=0;s.people.length=0;s.time=655;s.car[0]=x;s.car[1]=z;s.angle=Math.atan2(u-x,z-w);s.speed=0}
    __sigue(true);acabadoPiloto.casas.activar(casas)
    if(corto)for(const c of acabadoPiloto.casas.casas)if(c.f.calles.every(c=>c.ligera))c.corto=corto
-   if(quieta){let q=0;for(let i=0;i<4000&&q<150;i++){pon();await cuadro();const {pending,queued,waiting}=view.stream.stats();q=pending||queued||waiting||acabadoPiloto.pendientes?0:q+1}}
-   for(let i=0;i<n;i++){pon();await cuadro()}
+   if(quieta){let q=0;for(let i=0;i<1500&&q<100;i++){pon();await cuadro();const {pending,queued,waiting}=view.stream.stats();q=pending||queued||waiting||acabadoPiloto.pendientes?0:q+1}}
+   __ms.length=0;for(let i=0;i<n;i++){pon();await cuadro()}
    __sigue(false)
-   return [__ctx.renderer.info.render.calls,acabadoPiloto.casas.casas.filter(c=>c.nivel>=0&&!c.oculta).length]
+   const t=__ms.slice(1,-1).sort((a,b)=>a-b),mitad=t.slice(0,t.length>>1)
+   return [mitad.reduce((a,b)=>a+b,0)/mitad.length,__ctx.renderer.info.render.calls,acabadoPiloto.casas.casas.filter(c=>c.nivel>=0&&!c.oculta).length]
  },[x,z,u,w,n,quieta,casas,corto])
  await pasa(quieta?150:corto?60:25,quieta||!!corto)
  if(quieta)return
- const a=await cuenta(o),r=await pasa(n,false),b=await cuenta(o);await o.evaluate(()=>__sigue(false))
- return [(b-a)/n,...r]
+ return pasa(n,false)
 }
 const sin=await abre('&ligero=no'),con=await abre(''),otra=await abre('&ligero=no')
 const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],n=v=>(v>0?'+':'')+v.toFixed(2),total={}

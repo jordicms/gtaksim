@@ -4,7 +4,7 @@ import {calles} from '../src/acabado/calles/indice.js'
 import {ligeras} from '../src/acabado/ligero/indice.js'
 import {lugares} from '../src/acabado/ligero/lugares.js'
 import {lee,escribe,buscador} from '../src/acabado/ligero/lista.js'
-import {apta} from '../src/acabado/fachada/alzado.js'
+import {apta,cruda} from '../src/acabado/fachada/alzado.js'
 import {orillas} from '../src/acabado/suelo/plano.js'
 import {acorta} from '../src/acabado/fachada/tramo.js'
 
@@ -46,4 +46,10 @@ test('sin acera no se pavimenta la orilla: solo el lado que la tiene',()=>{
  assert.equal(una.length,1);assert.ok(una[0].every(([,z])=>z>=0))
  // La acera que empieza a media calle no se adelanta.
  assert.ok(orillas(via(s=>s<6?2.5:4),2).every(p=>p.every(([x])=>x>=6)))
+})
+
+test('la piedra del zócalo vuelve al color de la foto',()=>{
+ assert.equal(cruda('mamposteria','#eae5dd'),'#b9a88e')
+ assert.equal(cruda('mamposteria','#b9a68e'),'#b9a68e')
+ assert.equal(cruda('ladrillo','#eae5dd'),'#eae5dd')
 })

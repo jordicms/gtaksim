@@ -62,8 +62,10 @@ export function enrollable(k,x,w,t,v,baja,color,r,m=VARIO,paso=.047){
  k.caja(VARIO,{u:x,y:t-n*paso-.03,w,h:.034,v0:v-.02,v1:v+.007,o:{c:mezcla(color,.8),de},sin:'tid'})
 }
 // Postigos de lamas fijas, cerrados sobre el hueco.
-export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca}){
+export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
  const c=paint&&paint!=='#ffffff'?mezcla(paint,tono):blanca?'#dedbd2':'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
+ // Lo oscuro que asoma por las juntas; sin él se ve el muro claro de detrás.
+ if(fondo)k.cara(VARIO,[[x-w/2,b,v-.045],[x+w/2,b,v-.045],[x+w/2,b+h,v-.045],[x-w/2,b+h,v-.045]],{c:mezcla(c,.4),de:'yeso'})
  for(let j=0;j<n;j++){
    const u=x+(j-.5)*a,o={c,veta:'y'}
    for(const s of [-1,1])k.caja(m,{u:u+s*(a-l)/2,y:b,w:l-.006,h,v0:v-.04,v1:v,o,sin:'at'})

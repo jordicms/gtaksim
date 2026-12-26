@@ -97,6 +97,18 @@ export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+b
 // La pizarra se apunta con el color de su lámina antigua, que era casi negra:
 // sin la lámina hay que oscurecerla aquí.
 const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):c
+// Las fincas nuevas guardan la mampostería aclarada (`luz`, en parcelasC/casco/fachada.js)
+// porque su lámina antigua era marrón. Aquí no hay lámina: se vuelve al color de la piedra.
+export const cruda=(name,c)=>{
+ if(name!=='mamposteria'||!/^#[0-9a-f]{6}$/i.test(c??''))return c
+ const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)-178.5)/.3)
+ return Math.min(...v)<0?c:'#'+v.map(x=>Math.round(Math.min(255,x)).toString(16).padStart(2,'0')).join('')
+}
+const conPiedra=spec=>({...spec,
+ ...spec.dado&&{dado:[cruda(spec.dado[2],spec.dado[0]),...spec.dado.slice(1)]},
+ ...spec.strips&&{strips:spec.strips.map(([t,w,c,name,...q])=>[t,w,cruda(name,c),name,...q])},
+ ...spec.patches&&{patches:spec.patches.map(([t,w,y,h,c,name,...q])=>[t,w,y,h,cruda(name,c),name,...q])},
+ ...spec.finish==='mamposteria'&&{piedra:cruda(spec.finish,spec.tone)}})
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -107,13 +119,14 @@ export function alzado(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
  return q.value
 }
 export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
+ if(vida.chalet)spec=conPiedra(spec)
  const {a,mitad,bajo,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
  const semilla=semillaDe(block,i),r=random(semilla),hoja=vida.hoja
  const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
- if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
+ if(spec.finish==='mamposteria')pared.c=spec.piedra&&spec.piedra!==tono?spec.piedra:mezcla(tono,.72)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
  // Fajas corridas a la altura de cada forjado.
  if(spec.courses){
@@ -294,7 +307,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
    for(const s of [-1,1])k.caja(VARIO,{u:x+s*(w/2-.02),y:b,w:.045,h:alto,v0:v,v1:v+.09,o:{c:'#77736b',de:'zinc'}})
  }else if(name==='seccional'||name==='liston')hojaLisa(k,q)
  else if(name==='barras')reja(k,h)
- else if(name==='mallorquina'||vida.chalet&&name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet?.74:1.25})
+ else if(name==='mallorquina'||vida.chalet&&name==='lamas')mallorquina(k,{...q,v:v+.09,blanca:name==='lamas',tono:vida.chalet?.74:1.25,fondo:vida.chalet})
  else if(metal&&puerta)cancela(k,h,v,r)
  else{
    ventana(k,q)
