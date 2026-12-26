@@ -95,11 +95,30 @@ export const carasDe=vertices=>{
  for(let v=0,i=0;v<vertices;v+=4)for(const e of [0,1,2,0,2,3])a[i++]=v+e
  return new T.BufferAttribute(a,1)
 }
+// Una torre de 80 metros no cabe en ninguna hoja, y abrirlas todas a su medida
+// gastaría sitio en cada calle. Todo son caras de cuatro puntos con los índices en
+// el mismo orden: se parte entre dos caras y cada trozo va donde haya hueco.
+export function trocear(g,tope=Infinity){
+ const n=g.attributes.position.count
+ if(n<=tope)return [g]
+ const paso=Math.floor(tope/4)*4,out=[],ya=new Map()
+ for(let v=0;v<n;v+=paso){
+   const m=Math.min(paso,n-v),t=new T.BufferGeometry();ya.clear()
+   for(const [k,a] of Object.entries(g.attributes)){
+     if(!ya.has(a))ya.set(a,new T.BufferAttribute(a.array.subarray(v*a.itemSize,(v+m)*a.itemSize),a.itemSize,a.normalized))
+     t.setAttribute(k,ya.get(a))
+   }
+   t.setIndex(new T.BufferAttribute(g.index.array.subarray(0,m*1.5),1));out.push(t)
+ }
+ return out
+}
 export class Hojas{
  // `ancho`: bytes por vértice; `comun`: si los índices son los de todos.
  constructor(piezas,[vertices,indices],cuenta,nueva,ancho=20,comun=false){
    Object.assign(this,{piezas,vertices,indices:comun?vertices*1.5:indices,cuenta,nueva,hojas:[]})
    this.peso=vertices*ancho+(comun?0:indices*(vertices>65535?4:2))
+   // Lo que pasa de media hoja se parte: así no deja medias hojas vacías.
+   this.trozo=vertices>>1
    // La primera está siempre: así su sombreador se prepara al arrancar.
    this.abrir()
  }

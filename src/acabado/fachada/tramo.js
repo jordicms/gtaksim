@@ -4,7 +4,7 @@ import {axes} from '../../parcelasA/relieve.js'
 import {oficios} from './oficios.js'
 import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
-import {MallaViva,Hojas,Lamina,compactar,carasDe,conNormal} from './malla.js'
+import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
 import {ritmo} from '../piloto/obra.js'
 import {preparar} from '../../programs.js'
@@ -54,8 +54,8 @@ export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Lo comprueba scripts/acabado/reserva.mjs; si algo no cabe, lo más lejano se
 // queda en la versión que tenga o en la fachada de siempre.
 export const RESERVA={
- ordenador:{tope:15e6,piezas:500,revoco:[32e3,496e2],piedra:[32e3,496e2],madera:[9e3,14e3],vidrio:[6e3,93e2],hierro:[3e3,47e2],vario:[48e3,8e4],mate:[1600,2500],ladrillo:[5e3,78e2],huellas:[10,12]},
- movil:{tope:57e5,piezas:250,revoco:[9e3,14e3],vario:[2e4,31e3],vidrio:[3e3,47e2],hierro:[1300,2050],ladrillo:[2400,3750],huellas:[7,3]}
+ ordenador:{tope:15e6,piezas:500,revoco:[28e3,434e2],piedra:[305e2,473e2],madera:[75e2,117e2],vidrio:[12e3,186e2],hierro:[35e2,55e2],vario:[365e2,566e2],mate:[25e2,39e2],ladrillo:[25e2,39e2],huellas:[10,14]},
+ movil:{tope:57e5,piezas:250,revoco:[95e2,148e2],vario:[158e2,2465e1],vidrio:[41e2,64e2],hierro:[800,1250],ladrillo:[1100,1700],huellas:[7,3]}
 }
 // Bytes por vértice, y los de la lámina de huellas. `compacta=no` en la dirección
 // vuelve a los vértices de 20 bytes, los índices sueltos y la lámina entera. En el
@@ -232,7 +232,7 @@ export function tramo({scene,renderer,world},maps,small){
    for(const [nombre,entera] of Object.entries(r.value.geometrias)){
      yield
      const g=compactar(nombre,entera,nivel?0:MENUDO,compacta?c.u:null)
-     if(g)piezas.push([lotes[nombre],g])
+     if(g)for(const geometria of trocear(g.geometria,lotes[nombre]?.trozo))piezas.push([lotes[nombre],{geometria,matriz:g.matriz}])
    }
    yield
    const huella=hoja&&r.value.huella(hoja.w,hoja.h)

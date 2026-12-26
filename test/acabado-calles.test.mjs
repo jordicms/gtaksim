@@ -6,7 +6,7 @@ import {Ventana} from '../src/acabado/piloto/ventana.js'
 import {obras} from '../src/acabado/piloto/obra.js'
 import {peso} from '../src/acabado/piloto/zona.js'
 import {terreno,prepararTerreno} from '../src/acabado/piloto/terreno.js'
-import {Tramos,MallaViva,Hojas,Lamina,compactar,carasDe,plegar,desplegar,paletaDe,enCorto,MANCHA} from '../src/acabado/fachada/malla.js'
+import {Tramos,MallaViva,Hojas,Lamina,compactar,trocear,carasDe,plegar,desplegar,paletaDe,enCorto,MANCHA} from '../src/acabado/fachada/malla.js'
 
 test('cada calle registrada tiene su ficha completa y manda en su marco',()=>{
  assert.equal(new Set(calles.map(c=>c.id)).size,calles.length)
@@ -107,4 +107,18 @@ test('las huellas no se pisan y las obras se reparten',()=>{
  for(const {x,w,tira} of h)for(let i=x;i<x+w;i+=4){const k=tira.y+'/'+i;assert.ok(!celdas.has(k));celdas.add(k)}
  for(const q of h)l.soltar(q);assert.ok(l.tiras.every(t=>!t.sitio.ocupado))
  const o=obras();let n=0;o.poner(function*(){while(n<5){n++;yield}}());o.trabajar(0);assert.equal(n,0);o.acabar();assert.equal(n,5);assert.equal(o.pendientes,0)
+})
+test('una pieza que no cabe en su hoja se parte entre dos caras sin perder ninguna',()=>{
+ const caras=11,g=new T.BufferGeometry(),ind=[]
+ for(let c=0;c<caras;c++)ind.push(...[0,1,2,0,2,3].map(e=>c*4+e))
+ const pos=new T.BufferAttribute(Int16Array.from({length:caras*16},(_,i)=>i),4)
+ g.setAttribute('position',pos);g.setAttribute('sitio',pos)
+ g.setAttribute('tono',new T.BufferAttribute(Uint8Array.from({length:caras*16},(_,i)=>i),4,true));g.setIndex(new T.BufferAttribute(new Uint32Array(ind),1))
+ assert.deepEqual(trocear(g,44),[g])
+ // Se lee cada triángulo por sus índices, entero y a trozos.
+ const lee=t=>[...t.index.array].map(v=>[...t.attributes.position.array.slice(v*4,v*4+4),...t.attributes.tono.array.slice(v*4,v*4+4)].join())
+ const partes=trocear(g,18)
+ assert.deepEqual(partes.map(t=>t.attributes.position.count),[16,16,12])
+ assert.deepEqual(partes.flatMap(lee),lee(g))
+ for(const t of partes)assert.ok(t.attributes.sitio===t.attributes.position&&t.attributes.tono.normalized)
 })
