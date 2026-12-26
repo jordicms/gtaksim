@@ -281,6 +281,15 @@ import sardana from './sardana/calle.js'
 import camiVilaRoig from './cami-vila-roig/calle.js'
 import baladres from './baladres/calle.js'
 import ferrocarrilZ650 from './ferrocarril-z650/calle.js'
+import segonaEstelles from './segona-estelles/calle.js'
+import segonaBau from './segona-bau/calle.js'
+import segonaBonterra from './segona-bonterra/calle.js'
+import termalismeEst from './termalisme-est/calle.js'
+import segonaPedrera from './segona-pedrera/calle.js'
+import segonaCartaPobla from './segona-carta-pobla/calle.js'
+import caminsOest from './camins-oest/calle.js'
+import caminsNord from './camins-nord/calle.js'
+import caminsMig from './camins-mig/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -327,4 +336,7 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
  fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres,
  ferrocarrilZ650,
+ // Segunda fila: viales interiores entre las calles ya hechas.
+ segonaEstelles,segonaBau,segonaBonterra,termalismeEst,segonaPedrera,segonaCartaPobla,
+ caminsOest,caminsNord,caminsMig,
  ...ligeras]

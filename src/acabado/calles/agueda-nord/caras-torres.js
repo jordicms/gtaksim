@@ -1,3 +1,7 @@
-// Torres y traseras que asoman por encima de lo de delante. Sale de costados.mjs.
+// Torres, traseras y segunda fila que asoman por encima de lo de delante.
 export const torres={"-1025.2,-577.5/-1028.5,-579.7/2":0,
-"-1031.4,-577.5/-1026.1,-584.9/2":37}
+"-1031.4,-577.5/-1026.1,-584.9/2":37,
+"-1031.4,-577.5/-1035.0,-580.0/1":0,
+"-1027.9,-563.8/-1026.6,-565.9/1":0,
+"-1034.3,-563.4/-1036.9,-565.4/5":0,
+"-1036.9,-565.4/-1033.4,-570.7/5":0}
