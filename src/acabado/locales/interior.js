@@ -334,18 +334,19 @@ export function interior(t,sala){
      const v=B+1.35;caja(u,0,v,w,1.06,.46,mezcla('#6d472d',acento,.2),'madera');caja(u,1.06,v+.04,w+.06,.06,.6,'#3d2a20','madera');t.tubo(m,[[u-w/2,y0+.2,v+.36],[u+w/2,y0+.2,v+.36]],.018,{c:'#b9975a'},5)
      caja(u-w*.3,1.12,v-.02,.5,.36,.36,'#b9bdbf');caja(u-w*.3,1.4,v+.17,.36,.05,.02,'#33383a')
      t.tubo(m,[[u+w*.2,y0+1.12,v],[u+w*.2,y0+1.42,v],[u+w*.2,y0+1.44,v+.1]],.025,{c:'#d3b06a'},6)
-     const n=Math.floor(w/(fino||W<10?.62:1.5));for(let i=0;i<n;i++)taburete(u-w/2+w*(i+.5)/n,v+.6)
-     const k=Math.max(1,Math.round(w/(fino||W<10?1:2.2)));for(let i=0;i<k;i++)colgante(u-w/2+w*(i+.5)/k,v+.1,2.02,azar.fijo>.5?'#8a5a34':'#2b2e30')
+     const n=Math.floor(w/(W>20?1.2:fino||W<10?.62:1.5));for(let i=0;i<n;i++)taburete(u-w/2+w*(i+.5)/n,v+.6)
+     const k=Math.max(1,Math.round(w/(W>20?2:fino||W<10?1:2.2)));for(let i=0;i<k;i++)colgante(u-w/2+w*(i+.5)/k,v+.1,2.02,azar.fijo>.5?'#8a5a34':'#2b2e30')
      return [u,w]
    },
    bar(){
      kits.barra();pizarra(lado>0?l+W*.17:r-W*.17,1.35,Math.min(.8,W*.26),.95)
      escaparate((u,w)=>{const n=Math.max(1,Math.round(w/1.35));for(let i=0;i<n;i++){const x=u-w/2+w*(i+.5)/n;mesa(x,-.85);silla(x-.55,-.85,-Math.PI/2);silla(x+.55,-.85,Math.PI/2)}})
    },
+   // En un salón de más de 20 m, menos mesas y sin lámparas: no cabría de cerca.
    comedor(){
      if(W>4.4)kits.barra(.45);else{caja(l+W/2,0,B+.25,W*.7,.95,.4,'#5a3d2a','madera');botellas(l+W/2,.95,B+.25,W*.6);for(let i=0;i<2;i++)cuadro(l+W*(.3+.4*i),1.55,.6,.45,de('#a5532f','#c6a15a','#6f8250'))}
-     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.min(fino?8:4,Math.floor(W/(fino||W<10?1.75:3.4)))),nv=W>4.4?1:2
-     for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=l+W*(i+.5)/nu,v=-.95-j*1.55;if(puerta!=null&&Math.abs(u-puerta)<.75&&!j)continue;mesa(u,v,{mantel:c});if(!fino&&W>10)continue;silla(u-.56,v,-Math.PI/2);silla(u+.56,v,Math.PI/2);colgante(u,v,1.85,mezcla(acento,'#3a332d',.5),.18)}
+     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.min(fino?W>20?4:8:4,Math.floor(W/(fino||W<10?1.75:3.4)))),nv=W>4.4?1:2
+     for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=l+W*(i+.5)/nu,v=-.95-j*1.55;if(puerta!=null&&Math.abs(u-puerta)<.75&&!j)continue;mesa(u,v,{mantel:c});if(!fino&&W>10)continue;silla(u-.56,v,-Math.PI/2);silla(u+.56,v,Math.PI/2);if(W<20)colgante(u,v,1.85,mezcla(acento,'#3a332d',.5),.18)}
    },
    pub(){
      kits.barra(.75);for(const [u,w] of vano){if(w<.8)continue;mesa(u,-.8,{h:1.05,a:.55});taburete(u-.45,-.8);taburete(u+.45,-.8)}

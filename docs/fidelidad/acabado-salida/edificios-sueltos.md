@@ -46,6 +46,7 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 - **En el campo no se inventa nada en el suelo.** Los caminos siguen de tierra, sin losas, aceras ni tapas. Lo pide `campo:true` en la ficha.
 - **El restaurante del Desert conserva su planta alta de siempre**, dibujada con sus ventanas y barandillas.
 - **La nave de la N-340 (21994) conserva su dibujo a mano.** En su calle cambian el suelo y las casas de alrededor.
+- **El almacén de la Vinya (21887)** entra en la ficha `vinya`, que ya abarca la calle entera.
 - **Locales:** solo los dos que ya estaban en los datos, el restaurante del Desert y la nave de la N-340.
 
 **Estimado:** la fachada de la 868, que no tiene foto, y el desgaste de los muros en todas.

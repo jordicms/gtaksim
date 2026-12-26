@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
-import vista from './vista.js'
 import {boca} from '../bocas/boca.js'
 
-// El almacén del portón verde (finca 6121).
+// De Bayer a Santa Àgueda.
 export default boca({
- id:'vinya',nombre:'Carrer de la Vinya',via:'',caras,vista,
- vias:[23977315],zona:[-1003,-970,-509,-474]
+ id:'vinya',nombre:'Carrer de la Vinya',via:'la Vinya',caras,
+ // El 21887 tiene su propio modelo aparte.
+ sin:['-981.3,-507.0/-972.9,-501.3/1'],
+ vias:[23977315],zona:[-1050,-918,-562,-464],suelo:{soloAceras:true,sinSolera:true,hondo:3}
 })

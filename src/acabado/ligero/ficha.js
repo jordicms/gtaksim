@@ -11,7 +11,7 @@ import {buscador} from './lista.js'
 //
 // Metros que cuentan como uno, en el ordenador y en el móvil: lo ligero llega
 // menos lejos para caber en la memoria reservada a las fachadas.
-const ACORTA=[1.5,1.2]
+const ACORTA=[2,1.2]
 // Lo que asoman las casas por fuera de los límites, y el lado de cada cuadro.
 const FONDO=20,LADO=250
 export const cuadros=({x0,x1,z0,z1})=>{

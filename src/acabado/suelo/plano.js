@@ -285,6 +285,12 @@ export function orillas(e,d){
  }
  return out
 }
+// La calzada con el ancho de cada lado: un aparcamiento en una acera no puede
+// comerse la tierra de la otra.
+export function franja(e,d){
+ const n=Math.max(1,Math.ceil(e.largo/2)),lado=k=>Array.from({length:n+1},(_,i)=>e.en(e.largo*i/n,k*(e.borde(e.largo*i/n,k)+d)))
+ return [...lado(-1),...lado(1).reverse()]
+}
 export function lamina(map,ejes,small){
  // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
  const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
@@ -326,6 +332,7 @@ export function lamina(map,ejes,small){
          const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
          for(const e of proximos){
            if(d>.2&&calle.suelo.sinSolera){for(const p of orillas(e,d)){trazo(b,p,true);b.fillStyle=b.strokeStyle;b.fill()}continue}
+           if(calle.suelo.sinSolera){trazo(b,franja(e,d),true);b.fillStyle=b.strokeStyle;b.fill();continue}
            const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
            if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
          }
