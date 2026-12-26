@@ -5,6 +5,7 @@ import {PIEDRA,REVOCO,LADRILLO,VARIO,ventana,mallorquina,alicantina,portal,cance
 import {balcon,curvo,mirador,alero,liso} from './vuelos.js'
 import {heredado} from './heredado.js'
 import {anadidos,fondoDe,sobreDe,solana} from './anadidos.js'
+import {pies,ladoDe} from './pies.js'
 import {remate,onda,arcada,ceja,hastial,sueltas,logia} from './remates.js'
 
 // Levanta en volumen el mismo registro medido que hoy se pinta como láminas:
@@ -41,7 +42,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  // Un hueco de bajo que cae sobre un local sobra: ahí manda el dibujo del local.
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
- const bajo=tienda?level:block.overhang?0:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ const cuesta=pies[ladoDe(block,i)],bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
  const huecos=[],vuelos=[],logias=[]
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
