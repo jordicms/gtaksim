@@ -1,0 +1,8 @@
+import {caras} from './caras.js'
+import {boca} from '../bocas/boca.js'
+
+// De Carles Sarthou a Jorge Comín.
+export default boca({
+ id:'font-parreta',nombre:'Carrer de la Font de la Parreta',via:'Font de la Parreta',caras,
+ vias:[23958845,37524042],zona:[-568,-546,-776,-602],suelo:{soloAceras:true,sinSolera:true,hondo:3}
+})
