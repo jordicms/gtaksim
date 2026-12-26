@@ -151,6 +151,35 @@ import escolaSud from './escola-sud/calle.js'
 import oasis from './oasis/calle.js'
 import apostol from './apostol/calle.js'
 import apostolNord from './apostol-nord/calle.js'
+import estatutNord from './estatut-nord/calle.js'
+import estatutMig from './estatut-mig/calle.js'
+import estatutSud from './estatut-sud/calle.js'
+import oliveresNord from './oliveres-nord/calle.js'
+import oliveresSud from './oliveres-sud/calle.js'
+import aguedaSud from './agueda-sud/calle.js'
+import aguedaNord from './agueda-nord/calle.js'
+import oliver from './oliver/calle.js'
+import dolorsSud from './dolors-sud/calle.js'
+import santaRita from './santa-rita/calle.js'
+import vinya from './vinya/calle.js'
+import moscatell from './moscatell/calle.js'
+import trinquet from './trinquet/calle.js'
+import pau from './pau/calle.js'
+import barbera from './barbera/calle.js'
+import chornet from './chornet/calle.js'
+import quatreCamins from './quatre-camins/calle.js'
+import badSalz from './bad-salz/calle.js'
+import sanguesaOest from './sanguesa-oest/calle.js'
+import cubellsOest from './cubells-oest/calle.js'
+import desertOest from './desert-oest/calle.js'
+import ilustracioOest from './ilustracio-oest/calle.js'
+import pereOest from './pere-oest/calle.js'
+import sequiotaEst from './sequiota-est/calle.js'
+import tarregaEst from './tarrega-est/calle.js'
+import colonEst from './colon-est/calle.js'
+import albenizEst from './albeniz-est/calle.js'
+import evian from './evian/calle.js'
+import bodolz from './bodolz/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -173,4 +202,9 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // Edificios públicos, ocio y alojamiento.
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
+ // Lo que quedaba del casco.
+ estatutNord,estatutMig,estatutSud,oliveresNord,oliveresSud,aguedaSud,aguedaNord,oliver,
+ dolorsSud,santaRita,vinya,moscatell,trinquet,pau,barbera,chornet,
+ quatreCamins,badSalz,sanguesaOest,cubellsOest,desertOest,ilustracioOest,pereOest,sequiotaEst,
+ tarregaEst,colonEst,albenizEst,evian,bodolz,
  ...ligeras]
