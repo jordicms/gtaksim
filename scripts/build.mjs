@@ -5,10 +5,13 @@ import {generateKTX} from './ktx.mjs'
 import {bake} from './zones.mjs'
 import {arrivalPack} from './llegada.mjs'
 import {build} from 'esbuild'
+import {sinListas,listas} from './listas.mjs'
 import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 const read=p=>readFile(p,'utf8')
-const result=await build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
+// Las listas de lo visible no van en el programa: `sinListas` vacía el import de
+// cada vista.js y abajo salen todas juntas, en su propio archivo.
+const result=await build({plugins:[sinListas],entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const diagnostic=await build({entryPoints:['src/mobileTools.js'],bundle:true,minify:true,write:false,target:'es2022',globalName:'brisaTools'})
 const optional=`if(document.body.hasAttribute('data-diagnostic')||['diagnostico','ensayo'].some(k=>new URLSearchParams(location.search).has(k))){${diagnostic.outputFiles[0].text}}`
 const physics=await build({entryPoints:['src/rapier.js'],bundle:true,minify:true,write:false,format:'esm',target:'es2022',
@@ -42,11 +45,11 @@ const [surfaces,roofs,fields]=await Promise.all(['relieve','cubiertas','huerta']
 await writeFile('web/cubiertas.webp',roofs)
 await writeFile('web/huerta.webp',fields)
 await writeFile('web/relieve.webp',surfaces)
-// Coches y gente del acabado: dentro del archivo suelto y aparte en la web.
+// Coches y gente del acabado, y las listas de lo visible: dentro del archivo suelto y aparte en la web.
 const sueltos={}
 await mkdir('web/zones',{recursive:true})
-for(const name of ['coches','lamina-coches','gente']){
- const bytes=await readFile('assets/acabado/'+name+'.gz'),hash=createHash('sha256').update(bytes).digest('hex')
+for(const name of ['coches','lamina-coches','gente','listas']){
+ const bytes=name==='listas'?await listas():await readFile('assets/acabado/'+name+'.gz'),hash=createHash('sha256').update(bytes).digest('hex')
  await writeFile('web/zones/'+hash+'.gz',bytes)
  manifest[name]=hash
  sueltos[name]=bytes.toString('base64')

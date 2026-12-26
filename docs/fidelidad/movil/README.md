@@ -66,6 +66,18 @@ Con el ordenador tranquilo, parado, se pintan 645×1162 puntos en vez de 859×15
 
 En móvil mira cada casilla también con los locales nuevos quitados. Un local que no cabe conserva su dibujo antiguo, y una lista hecha solo con los nuevos lo escondía: faltaban dos escaparates en Església. Sin faltas en Església, Sarthou baix, Ajuntament y Segarra.
 
+### En un solo archivo
+
+La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta en un archivo aparte. El juego lo pide con el primer cuadro; hasta que llega, o si no llega, lo dibuja todo. Los `vista.js` siguen en cada calle y las fichas no cambian.
+
+| Con 136 calles | Dentro del programa | Aparte |
+|---|---|---|
+| Listas, comprimidas | 1.490 KB | 540 KB |
+| Página web, comprimida | 7,0 MB | 5,4 MB |
+| Leerlas en móvil, a freno 4 | unos 200 ms, al arrancar | 20 ms, ya en marcha |
+
+Dicen lo mismo casilla por casilla (`test/listas.test.mjs`). Donde se pisan dos calles manda la primera, igual que antes. `faltas.mjs` se para con un error si la lista no ha llegado.
+
 ## Probado y descartado: agrupar los datos de los sombreadores
 
 Cámara, niebla y luces iban una sola vez por cuadro en un bloque común, y no se repetían las listas iguales. La imagen salía igual y bajaban las órdenes, pero no el gasto. Milisegundos de procesador por cuadro, sin freno, mediana de 12 parejas:
