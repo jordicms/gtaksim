@@ -7,7 +7,7 @@ import {survey} from '../src/survey.js'
 import {recipe} from '../src/blocks.js'
 import {inspection} from '../scripts/parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../src/acabado/fachada/alzado.js'
-import {fachadasDe,claveDe,cantosDe,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
+import {fachadasDe,claveDe,cantosDe,deEspaldas,RESERVA,anchoDe,pesoLamina} from '../src/acabado/fachada/tramo.js'
 import {caras} from '../src/acabado/calles/sant-tomas/caras.js'
 
 const map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -99,4 +99,11 @@ test('las lamas medidas salen cerradas, sin cristal ni habitación detrás',()=>
  }
  const lamas=con('lamas'),vidrio=con('vidrio'),n=g=>g?.attributes.position.count??0
  assert.ok(n(vidrio.vidrio)>n(lamas.vidrio),Object.keys(vidrio).join())
+})
+test('de espaldas se suelta lejos, se pide antes de verse y en medio no cambia',()=>{
+ assert.equal(deEspaldas(5,true),false)
+ assert.equal(deEspaldas(-10,true),false)
+ assert.equal(deEspaldas(-17,true),true)
+ assert.equal(deEspaldas(-17,false),false)
+ assert.equal(deEspaldas(-21,false),true)
 })

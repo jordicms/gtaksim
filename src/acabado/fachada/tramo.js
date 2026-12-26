@@ -39,6 +39,13 @@ export const acorta=(suyas,small)=>Math.min(...suyas.map(c=>c.fachadas.acorta?.[
 // Caras que una calle describe por su cuenta, sin estar en el registro medido.
 const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
+// En el móvil, una fachada que da la espalda no se levanta: se queda la de siempre.
+// `v` son los metros por delante de la fachada; negativos, por detrás. Se pide al
+// llegar a 14 m de su plano, antes de que pueda verse, y se suelta al pasar de 20:
+// en medio se queda como esté, para no ir y venir. `espalda=no` en la dirección
+// las levanta todas, como antes.
+const ESPALDA=[14,20]
+export const deEspaldas=(v,estaba)=>v<-ESPALDA[estaba?0:1]
 // Lo que el marco antiguo de una ventana pegada a la esquina asoma por fuera del
 // muro. Era una placa 13,5 cm más ancha por cada lado: sin contarla se quedaba
 // puesta delante de la ventana nueva.
@@ -120,7 +127,7 @@ export function fachadasDe(grupo){
 }
 
 export function tramo({scene,renderer,world},maps,small){
- const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -430,7 +437,8 @@ export function tramo({scene,renderer,world},maps,small){
    p.copy(ojo).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),du=Math.max(0,Math.abs(u)-c.marco.mitad)
    c.d=Math.hypot(du,v)*c.corto
-   c.q=relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
+   c.espalda=espaldas&&deEspaldas(v,c.espalda)
+   c.q=c.espalda?1e9:relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
    c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
  }
@@ -453,7 +461,7 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Al soltar, o si falta la versión que toca, se enseña la que haya.
  function toca(c,extra,finas){
-   if(!activas||!c.tapados.size||c.d>lejos+extra)return -1
+   if(!activas||!c.tapados.size||c.espalda||c.d>lejos+extra)return -1
    if(finas?.has(c))return 2
    if(c.hecho[1]&&(!c.hecho[0]||c.d<media+(c.nivel===1?8:0)))return 1
    return c.hecho[0]?0:c.hecho[1]?1:-1
