@@ -19,9 +19,9 @@ const args=process.argv.slice(2),minimo=+(args.find(a=>/^\d+$/.test(a))??60)
 export const area=p=>Math.abs(p.reduce((s,[a,b],i)=>{const [c,d]=p[(i+1)%p.length];return s+a*d-c*b},0)/2)
 export const centro=p=>[0,1].map(k=>(Math.min(...p.map(q=>q[k]))+Math.max(...p.map(q=>q[k])))/2)
 const dentro=(p,[x,z])=>{let h=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[c,d]=p[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)h=!h}return h}
-const {buildings,fronts,surveyed}=cityBlocks(data)
+export const {buildings,fronts,surveyed}=cityBlocks(data)
 const acabados={hotelFinish,ribaltaFinish,pinarFinish,nordFinish,plazaFinish,tomasFinish,centreFinish,bayerFinish}
-const motivo=(b,o)=>{
+export const motivo=(b,o)=>{
  if(openCourt(o))return 'suelo'
  if(special(b))return 'monumento'
  if(summitBlock(b))return 'cima'
@@ -35,6 +35,7 @@ const motivo=(b,o)=>{
  if(f&&Object.values(f).some(t=>t.stores?.length||t.style==='school'||t.upper!=null))return 'local'
  return ''
 }
+if(process.argv[1].endsWith('pendientes.mjs')){
 const cuenta={},lista=[]
 data.buildings.forEach((o,i)=>{
  const b=buildings[i],a=area(o.p);if(a<minimo)return
@@ -52,4 +53,5 @@ else{
  for(const l of lista.slice(0,60))console.log(l.i,'finca',l.cp,l.area+' m²',l.plantas+'p',l.c.join(),'casilla',l.casilla)
  const por={};for(const l of lista)(por[l.casilla]??=[]).push(l)
  console.log(lista.length,'pendientes',Object.entries(por).sort((a,b)=>b[1].length-a[1].length).slice(0,40).map(([k,v])=>k+':'+v.length).join(' · '))
+}
 }

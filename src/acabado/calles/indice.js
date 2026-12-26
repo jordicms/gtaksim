@@ -138,6 +138,19 @@ import farjaEst from './farja-est/calle.js'
 import joanotOest from './joanot-oest/calle.js'
 import joanotEst from './joanot-est/calle.js'
 import salvadorEst from './salvador-est/calle.js'
+import escola from './escola/calle.js'
+import poligon from './poligon/calle.js'
+import pavello from './pavello/calle.js'
+import lidl from './lidl/calle.js'
+import argentina from './argentina/calle.js'
+import fabrica from './fabrica/calle.js'
+import cementeri from './cementeri/calle.js'
+import aquarama from './aquarama/calle.js'
+import fraresEdifici from './frares-edifici/calle.js'
+import escolaSud from './escola-sud/calle.js'
+import oasis from './oasis/calle.js'
+import apostol from './apostol/calle.js'
+import apostolNord from './apostol-nord/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -157,4 +170,7 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  estacio,perezBayerNord,perezBayerSud,ferrocarrilZ295,ferrocarrilZ490,
  jaume01,jaume02,jaume03,jaume04,jaume05,jaume06,jaume07,jaume08,jaume09,jaume10,jaume11,jaume12,jaume13,jaume14,jaume15,
  violantOest,violantMig,violantEst,salvadorOest,salvadorEst,bonicheOest,bonicheEst,querolNord,querolSud,farjaOest,farjaEst,joanotOest,joanotEst,
+ // Edificios públicos, ocio y alojamiento.
+ escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
+ aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
  ...ligeras]
