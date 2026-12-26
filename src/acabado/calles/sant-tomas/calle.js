@@ -1,4 +1,5 @@
 import {caras} from './caras.js'
+import {torres} from './caras-torres.js'
 import vista from './vista.js'
 
 // Carrer Sant Tomàs entero, de la salida al cruce sur.
@@ -9,7 +10,7 @@ export default {
  // Qué piezas no se ven desde cada trozo: scripts/acabado/oculto.mjs.
  vista,
  fachadas:{
-   caras,marco:{x0:-1055,x1:-835,z0:-565,z1:50},
+   caras:{...caras,...torres},marco:{x0:-1055,x1:-835,z0:-565,z1:50},
    // Desde dónde mira scripts/acabado/fachadas.mjs para hacer la lista.
    mirar:{nombre:'Sant Tomàs',z0:-525,z1:14},
    // Lo que se eligió a mano en la casa de muestra; en el resto sale por sorteo.
