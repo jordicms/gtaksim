@@ -10,6 +10,16 @@ test('las torres llevan el acabado por los cuatro lados',()=>{
    assert.ok(caras(id).filter(k=>+k.split('/').at(-1)>=plantas).length>=minimo,id)
 })
 
+test('la avenida, Bisbe Serra y las calles hasta Voramar llevan su acabado',()=>{
+ const minimos={'barcelona-bonterra':150,'barcelona-mig':60,'bisbe-serra-dalt':20,'comin-baix':250,'bau-nord':250,valencia:150,'sanchis-guarner':40,'vila-roig':40}
+ for(const [id,n] of Object.entries(minimos))assert.ok(caras(id).length>=n,id+' '+caras(id).length)
+ // La manzana del supermercado de Jorge Comín tiene su propio modelo.
+ for(const id of ['comin-dalt','juan-carlos-mig','barcelona-dalt'])for(const k of caras(id)){
+   const [a,b]=k.split('/').map(p=>p.split(',').map(Number)),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2
+   assert.ok(!(x>-846&&x<-764.6&&z>-790&&z<-742),id+' '+k)
+ }
+})
+
 test('una terraza cerrada lleva su cristal y solo en las plantas que dice',()=>{
  const cristales=n=>{
    const m=[],k={fino:true,cara:(q,p)=>m.push([q,p]),caja(){},tubo(){}}

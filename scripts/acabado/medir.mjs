@@ -6,7 +6,7 @@ import {abrir} from './navegador.mjs'
 
 const [,,que='todo',tipo,sitio='tomas']=process.argv,movil=tipo==='movil'
 // Recorridos rectos: de [x,z] a [x,z].
-const RUTAS={maritim:[-41.7,-300,-44.6,-360],coloma:[-30.5,-1100,-23.4,-1160],tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220],torre:[-110,-54.6,-170,-58.6],corte:[-116,-576,-108,-638],peris:[-802,90,-805,30],sarthou:[-790,-609.5,-730,-604.4],clot:[-833,-443,-824,-384]}
+const RUTAS={maritim:[-41.7,-300,-44.6,-360],coloma:[-30.5,-1100,-23.4,-1160],tomas:[-977.3,-190,-973.3,-250],creus:[-944,-234,-905,-224],bocas:[-992,151,-934,157],ilustracio:[-1020,287,-1078,299],'ferrandis-sud':[-95,2355,-79,2415],'ferrandis-nord':[-166,1350,-172,1410],bayer:[-902.6,-160,-908,-220],torre:[-110,-54.6,-170,-58.6],corte:[-116,-576,-108,-638],peris:[-802,90,-805,30],sarthou:[-790,-609.5,-730,-604.4],clot:[-833,-443,-824,-384],barcelona:[-287,-1351.5,-251.7,-1400],bisbe:[-223.8,-1080.2,-164.7,-1070.3],vell:[-347.2,-1055.8,-360.3,-997.2],comin:[-297.8,-756.8,-357.7,-760.2],sanchis:[-412.1,-1511.2,-352.7,-1502.5]}
 const ruta=RUTAS[sitio];if(!ruta)throw Error('Sitios: '+Object.keys(RUTAS).join(', '))
 const {p,avisos,cerrar}=await abrir({movil:!!movil,libre:true,ancho:1440,alto:900,
  // Nitidez fija: si no, en móvil cambia a mitad de medida y manda más que el acabado.
