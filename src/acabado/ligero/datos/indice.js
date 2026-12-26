@@ -1,1 +1,6 @@
 export {default as heliopolis} from './heliopolis.js'
+export {default as montornes} from './montornes.js'
+export {default as refugi} from './refugi.js'
+export {default as bartola} from './bartola.js'
+export {default as montemolino} from './montemolino.js'
+export {default as termalisme} from './termalisme.js'

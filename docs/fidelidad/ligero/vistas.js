@@ -14,5 +14,13 @@ const vistas=[
 {"id": "h-montanejos", "cell": "Toda Heliòpolis", "title": "Montanejos, sin acera", "solo": false},
 {"id": "h-punta", "cell": "Toda Heliòpolis", "title": "La Punta, con un bloque sin medir", "solo": false},
 {"id": "h-union-fleming", "cell": "Toda Heliòpolis", "title": "Unión con Ferrandis por Doctor Fleming", "solo": false},
-{"id": "h-union-sigalero", "cell": "Toda Heliòpolis", "title": "Unión con Ferrandis por el Sigalero", "solo": false}
+{"id": "h-union-sigalero", "cell": "Toda Heliòpolis", "title": "Unión con Ferrandis por el Sigalero", "solo": false},
+{"id": "m-pobla", "cell": "Montornés y La Parreta", "title": "Avinguda de la Pobla", "solo": false},
+{"id": "m-cerves", "cell": "Montornés y La Parreta", "title": "Les Cerves", "solo": false},
+{"id": "m-olivos", "cell": "Montornés y La Parreta", "title": "Vivienda de Los Olivos", "solo": false},
+{"id": "r-puro", "cell": "El Refugi", "title": "Mas del Puro", "solo": false},
+{"id": "b-camino", "cell": "La Bartola", "title": "Camino de La Bartola", "solo": false},
+{"id": "o-alfons", "cell": "Montemolino", "title": "Alfons XIII", "solo": false},
+{"id": "o-avinguda", "cell": "Montemolino", "title": "Avinguda de Montemolino", "solo": false},
+{"id": "t-vilaroig", "cell": "Termalisme", "title": "Camí de Vila-roig", "solo": false}
 ]

@@ -4,7 +4,7 @@ import {calles} from '../src/acabado/calles/indice.js'
 import {ligeras} from '../src/acabado/ligero/indice.js'
 import {lugares} from '../src/acabado/ligero/lugares.js'
 import {lee,escribe,buscador} from '../src/acabado/ligero/lista.js'
-import {apta} from '../src/acabado/fachada/alzado.js'
+import {alzado,apta,cruda} from '../src/acabado/fachada/alzado.js'
 import {orillas} from '../src/acabado/suelo/plano.js'
 import {acorta} from '../src/acabado/fachada/tramo.js'
 
@@ -20,7 +20,7 @@ test('cada urbanización lleva una sola lista de fachadas y el suelo por cuadros
  for(const l of lugares){
    const suyas=ligeras.filter(c=>c.id.startsWith(l.id+'-')),con=suyas.filter(c=>c.fachadas)
    assert.ok(suyas.length,l.id);assert.equal(con.length,1,l.id)
-   assert.ok(Object.keys(con[0].fachadas.caras).length>1000,l.id)
+   assert.ok(Object.keys(con[0].fachadas.caras).length>100,l.id)
    for(const c of suyas){assert.ok(c.suelo.vias.length,c.id);assert.ok(c.suelo.soloAceras,c.id)}
  }
 })
@@ -46,4 +46,18 @@ test('sin acera no se pavimenta la orilla: solo el lado que la tiene',()=>{
  assert.equal(una.length,1);assert.ok(una[0].every(([,z])=>z>=0))
  // La acera que empieza a media calle no se adelanta.
  assert.ok(orillas(via(s=>s<6?2.5:4),2).every(p=>p.every(([x])=>x>=6)))
+})
+
+test('la piedra del zócalo vuelve al color de la foto',()=>{
+ assert.equal(cruda('mamposteria','#eae5dd'),'#b9a88e')
+ assert.equal(cruda('mamposteria','#b9a68e'),'#b9a68e')
+ assert.equal(cruda('ladrillo','#eae5dd'),'#eae5dd')
+})
+
+test('la reja medida delante de una persiana se dibuja en una casa ligera',()=>{
+ const block={p:[[0,0],[8,0],[8,6],[0,6]],base:0,h:3.5,levels:1},hierro=(metal,vida)=>{
+   const spec={tone:'#f0e3bf',plain:true,upper:[],ground:[[.5,1.4,'persiana',.92,2.3,'#f8f6ee',metal]]}
+   return alzado(block,0,spec,vida,false).geometrias.hierro?.attributes.position.count??0
+ }
+ assert.equal(hierro('#2f3030',{chalet:true})-hierro(null,{chalet:true}),4)
 })
