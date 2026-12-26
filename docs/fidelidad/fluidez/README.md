@@ -120,3 +120,14 @@ El trazado más rápido y las descargas aparte no llevan interruptor: el resulta
 - **Memoria.** Los objetos del juego: quedan unos 317 MB.
 - **iPhone.** Apretar las láminas depende de leerlas de la gráfica: hay que verlo en el teléfono.
 - **Arranque.** Lo que más tarda ya es levantar la ciudad y leer los alzados. El paso siguiente sería dejar hecho el trazado al compilar.
+
+## El color que no existía
+
+El aviso `THREE.Color: Unknown color madera` salía de una sola pieza: la puerta de la cochera del edificio 4786, en Les Palmes (Montornés). Su ficha pedía `madera`, que no está en la paleta, y la puerta se quedaba blanca.
+
+| | Antes | Ahora |
+|---|---|---|
+| Huecos con un color que no existe, de 64.498 en toda la ciudad | 1 | 0 |
+| Puerta de la cochera 4786 | blanca | `nogal`, marrón madera |
+
+El tono exacto es estimado: la ficha solo decía que era de madera. `test/parcelas-h-centro.test.mjs` comprueba los colores de esta zona. No lleva parámetro para apagarlo, porque es una corrección y no cambia la velocidad.
