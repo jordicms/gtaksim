@@ -222,6 +222,7 @@ import juanCarlosFinal from './juan-carlos-final/calle.js'
 import sardana from './sardana/calle.js'
 import camiVilaRoig from './cami-vila-roig/calle.js'
 import baladres from './baladres/calle.js'
+import ferrocarrilZ650 from './ferrocarril-z650/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -254,4 +255,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
  josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
  fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres,
+ ferrocarrilZ650,
  ...ligeras]
