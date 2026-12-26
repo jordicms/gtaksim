@@ -343,7 +343,7 @@ function hueco(k,h,{cal,r,balcon,vida,spec,encendida,mitad}){
  const q={x,w,b,h:alto,v,name,paint,puerta,r,encendida,...!n&&puerta?{cortina:false}:{}}
  // En un chalé, el arco ancho es el portón del garaje: tablas, sin cristal.
  if(vida.chalet&&name==='arco'&&w>1.7)hojaLisa(k,{...q,name:'liston',h:alto-.02})
- else if(name==='portal'||name==='arco'&&puerta)portal(k,q)
+ else if(name==='portal'||name==='arco'&&puerta)portal(k,q,spec.puertas?paint:undefined)
  else if(name==='arco'){ventana(k,{...q,name:'nogal'});if(metal)reja(k,h,metal[0]==='#'?metal:undefined)}
  else if(name==='persiana'){
    enrollable(k,x,w-.05,t-.01,v+.05,alto-.03,paint==='#ffffff'?'#ddd8cb':paint,r,VARIO,n?.05:.075)

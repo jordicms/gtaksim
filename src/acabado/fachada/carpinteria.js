@@ -102,8 +102,8 @@ export function alicantina(k,h,balcon,r){
  k.caja(MADERA,{u:x,y:h.t+.015,w:w+.04,h:.055,v0:.02,v1:.075,b:.006,o:{c:'#8f6842'}})
 }
 // Puerta de casa de dos hojas: cuarterones abajo y cristal con reja arriba.
-export function portal(k,{x,w,b,h,v}){
- const c='#80563d',n=w<1.15?1:2,t=b+h,alto=Math.min(h,2.25),g=.07
+export function portal(k,{x,w,b,h,v},c='#80563d'){
+ const n=w<1.15?1:2,t=b+h,alto=Math.min(h,2.25),g=.07
  for(const s of [-1,1])k.caja(MADERA,{u:x+s*(w/2-g/2),y:b,w:g,h,v0:v-.05,v1:v+.03,b:.006,o:{c,veta:'y'}})
  k.caja(MADERA,{u:x,y:t-g,w:w-2*g,h:g,v0:v-.05,v1:v+.03,b:.006,o:{c}})
  if(h-alto>.2){
