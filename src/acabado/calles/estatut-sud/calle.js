@@ -7,5 +7,7 @@ export default tramo({
  id:'estatut-sud',nombre:'Carrer de l’Estatut, tramo sur',via:"Estatut",caras:{...caras,...torres},
  zona:[-951,-911,157,280],relleno:1.5,
  vias:[23946322],
+ // Sin eje medido en el registro: es el de los datos.
+ suelo:{ejes:[{id:23946322,w:4.4,sinRigola:true,p:[[-937.4,276.7],[-936.4,267],[-931.1,216.4],[-925.6,164.1],[-924.8,156.6]]}]},
  locales:{direccion:/Estatut, 45(?!\d)/}
 })
