@@ -1,5 +1,7 @@
 # Edificios grandes sueltos
 
+El «antes» es la versión `dd743d5a`. Las vistas están en `scripts/acabado/vistas-sueltos.json`.
+
 Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro y la ortofoto PNOA. El número es el de `data/benicassim.json`.
 
 ## Llevan acabado
@@ -36,3 +38,24 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 | 7072 | 2744 | Apartamentos blancos |
 | 5621, 6645 y 4095 | 2291, 2657 y 1812 | Chalés |
 | 3381 | 99 | Cobertizo dentro de una parcela privada |
+
+## Qué se ha hecho en los sueltos
+
+- Muros con grueso, huecos con fondo, aleros y tejas de verdad en las trece fichas. Lo que solo se ve de lejos se queda sencillo.
+- **En la ladera los muros llegan al suelo.** El acabado los cortaba a 75 cm y las casas en cuesta quedaban en el aire: pasaba en los anejos del convento, la capilla y los almacenes de la 708.
+- **En el campo no se inventa nada en el suelo.** Los caminos siguen de tierra, sin losas, aceras ni tapas. Lo pide `campo:true` en la ficha.
+- **El restaurante del Desert conserva su planta alta de siempre**, dibujada con sus ventanas y barandillas.
+- **La nave de la N-340 (21994) conserva su dibujo a mano.** En su calle cambian el suelo y las casas de alrededor.
+- **Locales:** solo los dos que ya estaban en los datos, el restaurante del Desert y la nave de la N-340.
+
+**Estimado:** la fachada de la 868, que no tiene foto, y el desgaste de los muros en todas.
+
+| Antes | Después |
+|---|---|
+| ![Convento del Desert](sueltos-convent-lluny-antes.jpg) | ![Convento del Desert](sueltos-convent-lluny-despues.jpg) |
+| ![Anejo del convento, en la ladera](sueltos-convent-anejos-2-antes.jpg) | ![Anejo del convento, en la ladera](sueltos-convent-anejos-2-despues.jpg) |
+| ![La capilla y su edificio largo](sueltos-capella-2-antes.jpg) | ![La capilla y su edificio largo](sueltos-capella-2-despues.jpg) |
+| ![Almacenes de la 708](sueltos-sigalero-2-antes.jpg) | ![Almacenes de la 708](sueltos-sigalero-2-despues.jpg) |
+| ![Restaurante del Desert, de noche](sueltos-restaurant-nit-antes.jpg) | ![Restaurante del Desert, de noche](sueltos-restaurant-nit-despues.jpg) |
+| ![Almacén del carrer de la Vinya](sueltos-vinya-antes.jpg) | ![Almacén del carrer de la Vinya](sueltos-vinya-despues.jpg) |
+| ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-antes.jpg) | ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-despues.jpg) |
