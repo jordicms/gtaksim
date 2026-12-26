@@ -4,7 +4,8 @@
 // scripts/acabado/dibujo.mjs. Todo es estimado: la medida es la del dibujo.
 // Cara: [alto de planta, color, láminas de abajo arriba, remates].
 //   0 en una planta: es un local y no se toca; -1 en un tramo: pared ciega.
-//   Con un número y 'pielN', toda la casa repite la misma ventana N.
+//   Con un número y 'pielN', toda la casa repite la misma ventana N; detrás,
+//   si la tiene, la puerta: [tramo, color].
 const caras={
  '-211.9,-127.8/-212.4,-119.7/2':[3.25,'#faf9ed',[[-1,-1],[34,35]]],
  '-81.9,-144.9/-62.2,-144.7/2':[3.25,'#fffaef',[[34,34,35,34,35,34,34],[43,42,42,43,42,43,42]],{balcon:[1,19.15,0.74,'peto','#f8efd9']}],
@@ -91,22 +92,22 @@ const caras={
  '-1086.5,-118.8/-1083.1,-118.4/3':[3.31,'#e8cda5',[[5],[12],[13]],{faja:1}],
  '-1106.3,-119.9/-1099.1,-119.7/4':[3.19,'#efddd6',[0,[17,16],[16,17],[17,16]],{balcon:[2,2.71,0.8,'mate','#9fb4b6']}],
  '-1099.1,-119.7/-1095.4,-119.6/3':[3.25,'#efddd6',[0,[16],[17]],{balcon:[1,2.79,0.8,'mate','#9fb4b6']}],
- '-773.6,9.2/-785.7,10.2/2':[3.25,'#fff4dd',4,'piel8'],
+ '-773.6,9.2/-785.7,10.2/2':[3.25,'#fff4dd',4,'piel8',[3,'#a03a2a']],
  '-785.7,10.2/-785.9,8.1/2':[3.25,'#fff4dd',1,'piel8'],
  '-773.6,9.2/-773.8,7.1/4':[3.2,'#e4d7bf',1,'piel9'],
  '-773.8,7.1/-785.9,8.1/4':[3.2,'#e4d7bf',4,'piel9'],
  '-769.9,11.1/-773.4,11.4/4':[3.2,'#e4d7bf',[[33],[32],[33],[32]]],
  '-986.2,-194.2/-986.4,-191.4/2':[3.67,'#fffcf0',[[25],[16]],{balcon:[1,2.39,0.77,'barras','#343338']}],
- '-1019.7,-180.9/-1016.0,-184.9/2':[3.27,'#e78e71',[[5,8],[12,13]],{balcon:[1,5.08,0.72,'barras','#3b3b37']}],
+ '-1019.7,-180.9/-1016.0,-184.9/2':[3.27,'#e78e71',[[5,8],[12,13]],{balcon:[1,5.08,0.72,'peto','#3f5449']}],
  '-1022.8,-177.3/-1020.5,-179.9/2':[3.26,'#e8f0eb',[[4],[22]],{faja:1}],
  '-995.9,-221.2/-999.4,-218.6/3':[3.23,'#e9b9a2',[[-1],[-1],[33]]],
  '-899.3,-184.3/-899.6,-188.5/3':[3.26,'#efdebe',[[6],[23],[22]]],
- '-945.6,-229.4/-945.4,-230.3/2':[3.25,'#f3ead8',1,'piel8'],
- '-945.4,-230.3/-943.0,-229.7/2':[3.25,'#f3ead8',1,'piel8'],
- '-943.0,-229.7/-943.2,-228.8/2':[3.25,'#f3ead8',1,'piel8'],
- '-940.6,-229.1/-938.2,-228.5/2':[3.25,'#f3ead8',1,'piel8'],
- '-938.2,-228.5/-938.4,-227.7/2':[3.25,'#f3ead8',1,'piel8'],
- '-940.8,-228.3/-940.6,-229.1/2':[3.25,'#f3ead8',1,'piel8'],
+ '-945.6,-229.4/-945.4,-230.3/2':[3.25,'#e8dec6',1,'piel8'],
+ '-945.4,-230.3/-943.0,-229.7/2':[3.25,'#e8dec6',1,'piel8'],
+ '-943.0,-229.7/-943.2,-228.8/2':[3.25,'#e8dec6',1,'piel8'],
+ '-940.6,-229.1/-938.2,-228.5/2':[3.25,'#e8dec6',1,'piel8'],
+ '-938.2,-228.5/-938.4,-227.7/2':[3.25,'#e8dec6',1,'piel8'],
+ '-940.8,-228.3/-940.6,-229.1/2':[3.25,'#e8dec6',1,'piel8'],
  '-945.6,-229.4/-935.0,-226.8/3':[3.23,'#f7f1e4',3,'piel5'],
  '-935.0,-226.8/-935.6,-224.0/3':[3.23,'#f7f1e4',1,'piel5'],
  '-961.4,-228.6/-961.7,-228.7/3':[3.23,'#f7f1e4',1,'piel5'],
@@ -120,7 +121,7 @@ const caras={
  '-997.8,-283.7/-997.5,-287.5/4':[3.22,'#e8f0eb',[[6],[3],[3],[3]],{faja:1}],
  '-879.4,-234.0/-883.2,-233.8/2':[3.32,'#ebb89e',[[25],[16]],{balcon:[1,3.39,0.77,'barras','#343338']}],
  '-885.3,-225.4/-886.9,-225.3/2':[3.25,'#e6ceb1',1,'piel9'],
- '-885.6,-231.1/-885.3,-225.4/2':[3.25,'#e6ceb1',2,'piel9'],
+ '-885.6,-231.1/-885.3,-225.4/2':[3.25,'#e6ceb1',2,'piel9',[1,'#c08a2c']],
  '-883.4,-233.2/-883.4,-231.2/2':[3.25,'#e6ceb1',1,'piel8'],
  '-883.4,-231.2/-885.6,-231.1/2':[3.25,'#e6ceb1',1,'piel8'],
  '-912.9,-355.2/-913.2,-359.4/2':[3.28,'#faf9ed',[0,[16]]],
@@ -180,12 +181,13 @@ function hueco([tipo,w,arriba,alto,reja,hoja,color],cuadro,t,W,H,baja){
  const bajo=(cuadro-arriba-alto)/cuadro*H,puerta=tipo==='portal'||baja&&alto>cuadro*.7
  return [r3(t),r3(w/cuadro*W),tipo,puerta?.06:r3(bajo),r3((cuadro-arriba)/cuadro*H),color,reja,...hoja?[[hoja[0],r3(hoja[1]/cuadro*W)]]:[]]
 }
-function ficha(k,[H,color,plantas,x={}]){
+function ficha(k,[H,color,plantas,x={},puerta]){
  const L=largo(k)
  if(typeof x==='string'){
    const n=plantas,p=pieles[x.slice(4)],W=L/n,suelto=L<=1.8,fila=suelto?[]:Array.from({length:n},(_,j)=>hueco(j%2&&p.otra||p.l,256,(j+.5)/n,W,H,!!p.balcon))
    const tone=p.tono?mezcla(color,p.tono):color
-   return {tone,trim:'#f3ecdf',plain:false,eave:.16,rows:undefined,upper:fila,ground:fila,...p.ladrillo&&{finish:'ladrillo'},
+   const bajo=puerta?fila.map((h,j)=>j===puerta[0]?[h[0],1.5,'portal',.06,2.3,puerta[1]]:h):fila
+   return {tone,trim:'#f3ecdf',plain:false,puertas:true,eave:.16,rows:undefined,upper:fila,ground:bajo,...puerta&&{ledges:[[fila[puerta[0]][0],2,2.42,.09,.5,'#d9d5ca']]},...p.ladrillo&&{finish:'ladrillo'},
      ...p.balcon&&!suelto&&{rails:[[.5,L-.1,.5,...p.balcon,1]]}}
  }
  const n=Math.max(...plantas.map(p=>p.length||0)),W=L/n,b=x.balcon
