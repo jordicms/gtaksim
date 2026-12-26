@@ -19,18 +19,22 @@ export {RANURAS}
 // una vez; activar(on) alterna con lo de antes; actualizar(rhythm) va en cada
 // cuadro y `dentro` dice si el acabado se está viendo.
 const CERCA=24,LEJOS=125,ENTRA=150,SALE=185,PLANO_VIEJO=.03,PREPARA=36
+// Portales, garajes y viviendas entre locales: son muchos y dicen poco de lejos.
+// Entran más tarde para no quitar sitio a los comercios.
+const DE_PORTAL={lejos:72,entra:84,sale:104}
 // Lejos y cerca van en mallas aparte. Las de cerca tienen ranuras fijas: cuántas
 // y de qué tamaño, [vértices, índices], sale de los locales que coinciden cerca.
 const NIVELES=[['obra','fondo','vidrio','letras'],['obraCerca','fondoCerca','vidrio','letras']],CLASES=['obra','fondo','vidrio','letras']
 // Locales ligeros a la vez, como mucho: los que hay en SALE metros a la redonda.
 export const CABEN=90
 // De quién es cada local lo dice la ficha de su calle, por la dirección. Las
-// caras que dan la vuelta a la esquina solo entran si la ficha las nombra.
+// caras que dan la vuelta a la esquina solo entran si la ficha las nombra. Con
+// `portales`, las demás caras de esos locales entran como portal o vivienda.
 const suyas=calles.filter(c=>c.locales),duenos=new Map(catalogo.map(r=>[r.id,suyas.filter(c=>c.locales.direccion.test(r.address||''))]).filter(([,l])=>l.length))
 const vueltas=new Set(suyas.flatMap(c=>c.locales.vueltas??[])),esquinas=new Set(suyas.flatMap(c=>c.locales.esquinas??[]))
-// Portales, garajes y viviendas que comparten paño con un local: la ficha los
-// nombra en `portales` y se levantan sin el interior de una tienda.
-const portales=new Set(suyas.flatMap(c=>c.locales.portales??[]))
+// Portales, garajes y viviendas que comparten paño con un local: se levantan sin
+// el interior de una tienda. La ficha los nombra, o los toma todos con `true`.
+const portales=new Set(suyas.flatMap(c=>Array.isArray(c.locales.portales)?c.locales.portales:[])),todos=new Set(suyas.filter(c=>c.locales.portales===true))
 const enMarco=(id,[x,,z])=>duenos.get(id).some(c=>falta(x,z,c.marco)<20)
 
 // Donde el pie de la fachada no es el de la planta (calles en cuesta), el dibujo
@@ -53,7 +57,8 @@ function placaDe(bloque,front,largo,x,suelo){
 export function localesDe(bloque){
  const out=[]
  for(const [i,front] of Object.entries(bloque.fronts??{}))for(const store of front.stores??[]){
-   if(!duenos.has(store.id)||!(store.elevation>=0)||store.corner&&!vueltas.has(store.panel)&&!portales.has(store.panel)&&!esquinas.has(store.id))continue
+   const vuelta=!!store.corner&&!vueltas.has(store.panel)&&!esquinas.has(store.id),portal=portales.has(store.panel)||vuelta
+   if(!duenos.has(store.id)||!(store.elevation>=0)||vuelta&&!portales.has(store.panel)&&!duenos.get(store.id).some(c=>todos.has(c)))continue
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
    const W=store.right-store.left,planta=top-bottom-headroom,alto=escaparate(bloque,i,store,bottom,headroom)??planta,H=Math.max(planta,alto),x=(store.left+store.right)/2-a.length/2
@@ -62,7 +67,7 @@ export function localesDe(bloque){
    if(!enMarco(store.id,o))continue
    const vuelos=[]
    profileTrim(store,(c,u,y,z,w,t,d,a=0,roll=0,turn=0)=>vuelos.push({c,u,y,z,w,t,d,a,roll,turn}),W,alto,false)
-   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal:portales.has(store.panel),placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
+   out.push({clave:[store.id,store.panel??'',i,...o.map(n=>n.toFixed(1))].join('|'),store,panel:store.panel||store.corner&&artwork[store.elevation]||store.id,portal,placa:placaDe(bloque,front,a.length,x,bottom),W,H,alto,o,u:e.map((n,k)=>n-o[k]),v:v.map((n,k)=>n-o[k]),vuelos})
  }
  return out
 }
@@ -80,7 +85,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(claves.has(l.clave))continue
      claves.add(l.clave)
      const azar=azarDe(l.panel+'h'),k=locales.length
-     Object.assign(l,{k,O:new T.Vector3(...l.o),U:new T.Vector3(...l.u),V:new T.Vector3(...l.v),horas:horario(l.store.trade,azar),ids:[{},{}],nivel:-1,tapados:new Map(),estado:null,ficha:new T.Vector4(l.W/2,l.H,1,1)})
+     Object.assign(l,{k,O:new T.Vector3(...l.o),U:new T.Vector3(...l.u),V:new T.Vector3(...l.v),horas:l.portal?[]:horario(l.store.trade,azar),ids:[{},{}],nivel:-1,tapados:new Map(),estado:null,ficha:new T.Vector4(l.W/2,l.H,1,1)})
      l.matriz=new T.Matrix4().makeBasis(l.U,new T.Vector3(0,1,0),l.V).scale(new T.Vector3(.001,.001,.001)).setPosition(l.O)
      locales.push(l)
    }
@@ -110,8 +115,8 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
    const c=camera.position
    for(const l of locales){
      const d=Math.hypot(l.O.x-c.x,l.O.z-c.z)
-     if(!l.pedido&&d<ENTRA&&!(l.espera>cuadro)){l.pedido=true;cola.push(l.k)}
-     else if(l.pedido&&d>SALE)despedir(l)
+     if(!l.pedido&&d<(l.portal?DE_PORTAL.entra:ENTRA)&&!(l.espera>cuadro)){l.pedido=true;cola.push(l.k)}
+     else if(l.pedido&&d>(l.portal?DE_PORTAL.sale:SALE))despedir(l)
    }
  }
  function despedir(l){
@@ -319,7 +324,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
        activo=si
        for(const l of locales){
          const d=camera.position.distanceTo(l.O),extra=l.nivel>=0?5:0
-         const n=!si||!l.tapados.size||d>LEJOS+extra?-1:!small&&d<CERCA+(l.nivel===1?4:0)?1:0
+         const n=!si||!l.tapados.size||d>(l.portal?DE_PORTAL.lejos:LEJOS)+extra?-1:!small&&d<CERCA+(l.nivel===1?4:0)?1:0
          if(n!==l.nivel)mostrar(l,n)
        }
        if(si)hora(rhythm)
