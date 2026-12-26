@@ -65,6 +65,8 @@ export const ANDADO=9
 const TOPE=72000
 // Cada cuántos cuadros se sube a la tarjeta lo que se ha ido haciendo.
 const SUBE=16
+// Y cada cuántos se mira si sobra una hoja.
+const JUNTA=60
 // En el móvil, menos materiales: menos llamadas.
 export const funde={piedra:'vario',madera:'vario',mate:'vidrio'}
 // Vértices e índices de cada hoja por material, y tiras de la lámina de huellas.
@@ -127,7 +129,7 @@ export function fachadasDe(grupo){
 }
 
 export function tramo({scene,renderer,world},maps,small){
- const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no'
+ const pide=new URLSearchParams(globalThis.location?.search),compacta=pide.get('compacta')!=='no',corta=small&&compacta,espaldas=small&&pide.get('espalda')!=='no',junta=pide.get('junta')!=='no'
  const raiz=new T.Group(),casas=[],mat=oficios(maps,compacta,corta),{cube}=world.environment,{lejos,media,cerca}=alcance(small)
  raiz.name='Fachadas en volumen';scene.add(raiz)
  const lotes={},p=new T.Vector3(),q=new T.Vector3(),reserva=(pide.get('hojas')==='no'?FIJA:RESERVA)[small?'movil':'ordenador']
@@ -267,6 +269,16 @@ export function tramo({scene,renderer,world},maps,small){
    if(small||nivel===2)c.m=undefined
    c.lista[nivel]=1;listas.push({c,n:nivel,piezas,hoja,huella})
  }
+ // De una en una y con calma: pasar piezas obliga a subir la hoja que las recibe.
+ let juntado=0
+ function juntar(){
+   if(cuadro-juntado<JUNTA||ritmo.prisa||listas.length)return
+   juntado=cuadro
+   for(const n in lotes)if(lotes[n].juntar())return
+ }
+ // Una hoja sin nada a la vista también costaba su dibujo y el de su sombra. La
+ // primera vez se dibuja igual, para que su sombreador quede preparado.
+ function esconder(){for(const n in lotes)for(const m of lotes[n].hojas){const si=m.aLaVista>0;if(si||m.estrenada)m.visible=si;else if(m.visible)m.estrenada=true}}
  function limpiar(ya){let algo=false;for(const n in lotes)if(lotes[n].repasar(cuadro,ya))algo=true;return algo}
  // Las casas hechas entran juntas unas pocas veces por segundo: tocar un búfer
  // que se está dibujando obliga a la tarjeta a copiarlo entero, sea una casa o diez.
@@ -497,6 +509,7 @@ export function tramo({scene,renderer,world},maps,small){
          if(n!==c.nivel)mostrar(c,n)
        }
        aligerar();limpiar(false)
+       if(junta){juntar();esconder()}
        this.faltan=faltan
      }
      if(activa){

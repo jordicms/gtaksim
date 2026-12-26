@@ -55,6 +55,32 @@ test('las hojas de un material se abren al llenarse y se cierran al vaciarse',()
  assert.equal(h.poner(caja(60),I),null,'lo que no cabe en una hoja no abre otra')
  assert.equal(h.hojas.length,1);assert.equal(h.hojas[0].fichas.size,4)
 })
+test('la hoja más vacía pasa sus piezas a las demás y se cierra, sin perder ninguna',()=>{
+ const raiz=new T.Group(),mat=new T.MeshBasicMaterial(),cuenta={tope:1e6,usado:0},caja=(n,y)=>{
+   // Caras sueltas de cuatro puntos, como las de verdad: sus índices van en el orden común.
+   const g=new T.BufferGeometry(),c=n*12;g.setAttribute('position',new T.Float32BufferAttribute(Array.from({length:c*3},(_,i)=>i+y),3));g.setIndex(carasDe(c));return g
+ }
+ for(const comun of [false,true]){
+   const h=new Hojas(8,[80,120],cuenta,(...a)=>{const m=new MallaViva(...a,mat,comun?carasDe(80):undefined);raiz.add(m);return m},20,comun),I=new T.Matrix4()
+   const pares=[...Array(9)].map((_,k)=>h.poner(caja(1+k%3,k),I.makeTranslation(k,0,0)))
+   assert.ok(h.hojas.length>1)
+   pares.forEach(([m,id],k)=>m.setVisibleAt(id,k%2===0))
+   assert.equal(h.juntar(),false,'no cabe en una menos')
+   for(const k of [0,1,3,4,6])pares[k][0].quitar(pares[k][1])
+   const antes=h.hojas.length,peso=cuenta.usado
+   while(h.juntar());
+   assert.ok(h.hojas.length<antes&&cuenta.usado<peso)
+   for(const k of [2,5,7,8]){
+     const [m,id]=pares[k],M=new T.Matrix4(),caja0=caja(1+k%3,k)
+     assert.ok(h.hojas.includes(m));assert.equal(m.getVisibleAt(id),k%2===0)
+     m.getMatrixAt(id,M);assert.equal(M.elements[12],k)
+     const [,v,nv,i,ni]=m.fichas.get(id);assert.equal(nv,caja0.attributes.position.count)
+     assert.deepEqual([...m.geometry.attributes.position.array.slice(v*3,(v+nv)*3)],[...caja0.attributes.position.array])
+     if(!comun)assert.deepEqual([...m.geometry.index.array.slice(i,i+ni)].map(x=>x-v),[...caja0.index.array])
+   }
+   assert.equal(h.hojas.reduce((t,m)=>t+m.aLaVista,0),2)
+ }
+})
 test('una pieza guardada en 20 bytes vuelve a su sitio con menos de un milímetro de error',()=>{
  const g=new T.BufferGeometry(),n=8,p=[-977.31,22.4,-200.2,-965.2,22.4,-199.1,-965.2,31.7,-199.1,-977.31,31.7,-200.2,-970,24,-200,-969.95,24,-200,-969.95,24.05,-200,-970,24.05,-200]
  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(n*4).fill(9),4,true))
