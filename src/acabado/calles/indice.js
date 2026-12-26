@@ -167,6 +167,14 @@ import montemolinoBaix from './montemolino-baix/calle.js'
 import molinas from './molinas/calle.js'
 import vallejo from './vallejo/calle.js'
 import marinusRich from './marinus-rich/calle.js'
+import tramuntana from './tramuntana/calle.js'
+import gregal from './gregal/calle.js'
+import remolins from './remolins/calle.js'
+import pouet from './pouet/calle.js'
+import escoin from './escoin/calle.js'
+import teijeiro from './teijeiro/calle.js'
+import rafaelGil from './rafael-gil/calle.js'
+import bartolo from './bartolo/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -192,4 +200,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // Norte y oeste del casco, y Montemolino.
  vinya,santaRita,moscatell,alameda,raim,
  alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich,
+ // De la Torre a Voramar, entre las calles ya hechas.
+ tramuntana,gregal,remolins,pouet,escoin,teijeiro,rafaelGil,bartolo,
  ...ligeras]
