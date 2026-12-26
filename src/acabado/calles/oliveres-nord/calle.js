@@ -10,7 +10,8 @@ const terrazas=n=>{
    upper:Array.from({length:n},(_,j)=>[t(j),ancho(j)?2.5:1.45,'vidrio',.12,2.4]),
    rails:Array.from({length:n},(_,j)=>[t(j),ancho(j)?2.95:1.85,.42,'balaustre','#ece5d8',1,4])}
 }
-const bloque={'-1132.6,-66.8/-1119.6,-119.2/5':terrazas(16),'-1121.4,-60.0/-1131.0,-63.6/5':terrazas(3),'-1116.6,-121.1/-1106.3,-119.9/5':terrazas(3)}
+const bloque={'-1132.6,-66.8/-1119.6,-119.2/5':terrazas(16),'-1121.4,-60.0/-1131.0,-63.6/5':terrazas(3),'-1116.6,-121.1/-1106.3,-119.9/5':terrazas(3),
+ '-1131.0,-63.6/-1132.6,-66.8/5':terrazas(1),'-1119.6,-119.2/-1116.6,-121.1/5':terrazas(1),'-1119.4,-68.0/-1121.4,-60.0/5':{rows:undefined,...terrazas(2)}}
 
 // Les Oliveres, de Metge Segarra hacia el sur.
 export default tramo({

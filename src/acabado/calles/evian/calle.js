@@ -1,10 +1,12 @@
 import {caras} from './caras.js'
 import {torres} from './caras-torres.js'
 import {tramo} from '../terra/tramo.js'
+import {masia} from '../terra/aparte.js'
+import {quitando} from '../bocas/boca.js'
 
 // Évian-les-Bains, de la plaza de les Corts a Miquel Peris.
 export default tramo({
- id:'evian',nombre:'Carrer d’Évian-les-Bains',via:"d'Evian-les-Bains",caras:{...caras,...torres},
+ id:'evian',nombre:'Carrer d’Évian-les-Bains',via:"d'Evian-les-Bains",caras:quitando({...caras,...torres},masia),
  zona:[-980,-816,309,357],relleno:1.5,
  vias:[374568960],
  // El juego la dibuja aparte y no trae eje medido: es el de los datos.
