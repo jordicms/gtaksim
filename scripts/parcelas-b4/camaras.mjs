@@ -7,6 +7,7 @@ import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {pathToFileURL} from 'node:url'
 import {build} from 'esbuild'
+import {sinListas} from '../listas.mjs'
 import {chromium} from 'playwright-core'
 import {watch} from '../graphics/browser.mjs'
 
@@ -30,7 +31,7 @@ if(!all)for(const id of names)assert.ok(selected.some(v=>v.id===id),'Vista desco
 // Like scripts/fidelidad/perspectivas.mjs, replace the bundled script
 // only in a temporary page. Keep the actual camera, terrain and stream.
 const html=await readFile('Brisa.html','utf8')
-const options={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+const options={plugins:[sinListas],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const bundle=async entry=>(await build({...options,...entry})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 const original=await bundle({entryPoints:['src/main.js']})
 assert.ok(html.includes(original)&&html.indexOf(original)===html.lastIndexOf(original),

@@ -6,6 +6,7 @@
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'
 import {build} from 'esbuild'
+import {sinListas} from '../listas.mjs'
 import {createHash} from 'node:crypto'
 import {pathToFileURL} from 'node:url'
 import {launch,watch} from '../graphics/browser.mjs'
@@ -33,11 +34,11 @@ function replace(s,match,value){
  if(s.split(match).length!==2)throw Error('Punto de medición ausente o ambiguo: '+match.slice(0,90))
  return s.replace(match,()=>value)
 }
-const options={entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+const options={plugins:[sinListas],entryPoints:['src/main.js'],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const script=async opt=>(await build(opt)).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 
 const original=await script(options)
-const instrumented=await script({...options,plugins:[{name:'d1',setup(b){
+const instrumented=await script({...options,plugins:[sinListas,{name:'d1',setup(b){
  b.onLoad({filter:/\/src\/(render|main)\.js$/},async({path})=>{
    let contents=await readFile(path,'utf8')
    if(path.endsWith('/render.js')){
