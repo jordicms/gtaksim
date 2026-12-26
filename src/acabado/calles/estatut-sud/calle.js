@@ -3,10 +3,11 @@ import {torres} from './caras-torres.js'
 import {tramo} from '../terra/tramo.js'
 import {frente} from '../terra/aparte.js'
 import {quitando} from '../bocas/boca.js'
+import vista from './vista.js'
 
 // L'Estatut, de Cristóbal Colón a Albéniz.
 export default tramo({
- id:'estatut-sud',nombre:'Carrer de l’Estatut, tramo sur',via:"Estatut",caras:quitando({...caras,...torres},frente),
+ id:'estatut-sud',vista,nombre:'Carrer de l’Estatut, tramo sur',via:"Estatut",caras:quitando({...caras,...torres},frente),
  zona:[-951,-911,157,280],relleno:1.5,
  vias:[23946322],
  // Sin eje medido en el registro: es el de los datos.
