@@ -36,6 +36,10 @@ El acabado (`?acabado`) se activa calle a calle. Cada una tiene su carpeta en `s
 | `fachadas.mirar.fondo` | Hasta qué distancia del eje se buscan casas; 42 m si no se dice. El paseo usa 75 por los jardines |
 | `fachadas.mirar.tambien` | `{clave:altura}`: caras que entran siempre, aunque el guion no las vea. Sirve para pisos altos lejanos |
 | `luces` | Luces propias, `[x,y,z,'terrace']`, que se suman al mapa de farolas |
+| `fachadas.acorta` | `[ordenador, móvil]`: cuántos metros cuenta cada uno. Más de 1, las fachadas llegan menos lejos |
+| `suelo.sinSolera` | Junto a una calzada sin acera sigue la tierra, sin firme |
+
+Las urbanizaciones no llevan ficha: usan el [acabado ligero](../ligero/README.md).
 
 Lo que no se pone no se cambia: queda como en el juego de siempre.
 
