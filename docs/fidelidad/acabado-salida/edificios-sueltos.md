@@ -59,3 +59,25 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 | ![Restaurante del Desert, de noche](sueltos-restaurant-nit-antes.jpg) | ![Restaurante del Desert, de noche](sueltos-restaurant-nit-despues.jpg) |
 | ![Almacén del carrer de la Vinya](sueltos-vinya-antes.jpg) | ![Almacén del carrer de la Vinya](sueltos-vinya-despues.jpg) |
 | ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-antes.jpg) | ![Avinguda del Barranquet, por la tarde](sueltos-barranquet-tarda-despues.jpg) |
+
+## El Refugi, La Bartola y Termalisme
+
+| Edificio | Finca | Qué es | Ficha |
+|---|---|---|---|
+| 3449 a 3455 | — | Restaurante Bruno, en la carretera del Desert | `bruno` |
+| 3423 a 3428 | 181 | Casa de ejercicios, de color teja, con pilares de piedra en la entrada | `casa-exercicis` |
+| 3431 a 3436 | 185 | La Bartola: cubos crema, arcos de rodeno y balaustres blancos | `la-bartola` |
+
+- El monasterio (215), el restaurante del Desert (216) y la capilla (211) ya están en la primera tabla.
+- **Termalisme** solo tiene casas. **La 188** parece una masía particular y las demás fincas de El Refugi son villas: quedan para `calles-vivas`.
+
+En La Bartola se conservan el zócalo de rodeno y el arco del porche. **Estimado:** el desgaste de los muros, las traseras que no se ven en la foto del Catastro y la ventana ancha del cuerpo bajo, que eran dos y no cabían en su pared.
+
+| Antes | Después |
+|---|---|
+| ![La Bartola, arcos](sueltos-bartola-arcs-antes.jpg) | ![La Bartola, arcos](sueltos-bartola-arcs-despues.jpg) |
+| ![La Bartola, por detrás](sueltos-bartola-antes.jpg) | ![La Bartola, por detrás](sueltos-bartola-despues.jpg) |
+| ![La Bartola, de noche](sueltos-bartola-nit-antes.jpg) | ![La Bartola, de noche](sueltos-bartola-nit-despues.jpg) |
+| ![Restaurante Bruno](sueltos-bruno-2-antes.jpg) | ![Restaurante Bruno](sueltos-bruno-2-despues.jpg) |
+| ![Bruno, por detrás](sueltos-bruno-darrere-2-antes.jpg) | ![Bruno, por detrás](sueltos-bruno-darrere-2-despues.jpg) |
+| ![Casa de ejercicios](sueltos-exercicis-antes.jpg) | ![Casa de ejercicios](sueltos-exercicis-despues.jpg) |

@@ -164,6 +164,9 @@ import gurugu from './gurugu/calle.js'
 import nauTorreta from './nau-torreta/calle.js'
 import diposit from './diposit/calle.js'
 import barranquet from './barranquet/calle.js'
+import bruno from './bruno/calle.js'
+import casaExercicis from './casa-exercicis/calle.js'
+import laBartola from './la-bartola/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -188,4 +191,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
  // Edificios grandes sueltos.
  conventDesert,desertRestaurant,capella,sigalero,camiCementeri,montecasim,vinya,camp868,desertNau,gurugu,nauTorreta,diposit,barranquet,
+ // La Bartola y El Refugi, lo que no son viviendas.
+ bruno,casaExercicis,laBartola,
  ...ligeras]
