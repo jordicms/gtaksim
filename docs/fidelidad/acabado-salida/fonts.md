@@ -19,6 +19,7 @@ Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 - **Fachadas** en volumen, con lo medido en el registro del juego.
 - **Suelo, árboles y farolas** con los anchos y sitios que ya tenía el juego. Donde los datos no traen acera sigue la tierra, sin bordillo ni solera.
+- **Local** con interior: el hotel Albades, en Bonet Tàrrega 1. Su valla tapaba la entrada; ahora deja un paso abierto frente al vestíbulo.
 
 ## Estimado
 
@@ -26,5 +27,4 @@ Las vistas están en `scripts/acabado/vistas-entremig.mjs`.
 
 ## Pendiente
 
-- El hotel Albades, en Bonet Tàrrega 1, está en los datos pero no tiene local propio.
 - Falta la lista de lo visible (`vista.js`) de estas calles: sin ella se ven igual, pero dibujan más piezas de las necesarias.
