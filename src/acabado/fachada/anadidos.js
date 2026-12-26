@@ -63,6 +63,14 @@ export function anadidos(k,spec,m,r){
    for(let j=0;j<n;j++)k.caja(REVOCO,{u:x+(j/(n-1)-.5)*w,y:y+.14,w:.094,h:.1,v1:d+.06,b:0,o:{c:trim}})
    for(const s of [-1,1])k.caja(REVOCO,{u:x+s*(w/2-.114),y:y-level,w:.09,h:level,v0:d-.12,v1:d-.03,b:0,o:{c:trim},fondo:true})
  }
+ // El frente de Colom que baja con la calle lleva el zócalo en rampa, gris y arena.
+ // Las cotas son las de parcelasB4/frenteColon.js.
+ if(spec.colon==='colon'){
+   const L=2*mitad,z=u=>.764-2.188*u/L,junta=28.036,pie=m.pie??m.bajo
+   let q=[[0,junta,'#908d8e'],[junta,L,'#c6aa91']]
+   for(const h of m.huecos)if(h.b<z(h.x+mitad))q=q.flatMap(([l,r,c])=>r<=h.l+mitad||l>=h.r+mitad?[[l,r,c]]:[[l,h.l+mitad,c],[h.r+mitad,r,c]]).filter(([l,r])=>r-l>.04)
+   for(const [l,r,c] of q)k.cara(PIEDRA,[[l-mitad,pie,.018],[r-mitad,pie,.018],[r-mitad,z(r),.018],[l-mitad,z(l),.018]],{c})
+ }
  // Pavés: piezas de vidrio en su retícula de mortero.
  for(const [t,w,y,h] of spec.paves||[]){
    const x=at(t),nx=Math.max(2,Math.round(w/.241)),ny=Math.round(h*nx/w)

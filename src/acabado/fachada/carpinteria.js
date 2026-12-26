@@ -63,8 +63,10 @@ export function enrollable(k,x,w,t,v,baja,color,r,m=VARIO,paso=.047){
  k.caja(VARIO,{u:x,y:t-n*paso-.03,w,h:.034,v0:v-.02,v1:v+.007,o:{c:mezcla(color,.8),de},sin:'tid'})
 }
 // Postigos de lamas fijas, cerrados sobre el hueco.
-export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca}){
+export function mallorquina(k,{x,w,b,h,v,paint,tono=1.25,blanca,fondo}){
  const c=paint&&paint!=='#ffffff'?mezcla(paint,tono):blanca?'#dedbd2':'#6b4a38',m=MADERA,n=2,a=w/n,l=.07
+ // Lo oscuro que asoma por las juntas; sin él se ve el muro claro de detrás.
+ if(fondo)k.cara(VARIO,[[x-w/2,b,v-.045],[x+w/2,b,v-.045],[x+w/2,b+h,v-.045],[x-w/2,b+h,v-.045]],{c:mezcla(c,.4),de:'yeso'})
  for(let j=0;j<n;j++){
    const u=x+(j-.5)*a,o={c,veta:'y'}
    for(const s of [-1,1])k.caja(m,{u:u+s*(a-l)/2,y:b,w:l-.006,h,v0:v-.04,v1:v,o,sin:'at'})
@@ -131,9 +133,10 @@ export function cancela(k,h,v,r){
  k.tubo(VARIO,[[x+w/2-.1,b+1.1,z+.025],[x+w/2-.1,b+1.1,z+.06],[x+w/2-.2,b+1.1,z+.06]],.009,{c:'#c0a05c',de:'laton'})
 }
 // Reja fija delante de una ventana de la planta baja.
-export function reja(k,h,c=forja,kind='reja',pared=0){
+// `suelta`: de lejos basta el paño, sin las tres pletinas.
+export function reja(k,h,c=forja,kind='reja',pared=0,suelta){
  const {x,w,b,t}=h,z=pared+.045,o={c,de:'hierro'}
- for(const y of [b+.04,(b+t)/2,t-.06])k.caja(VARIO,{u:x,y,w:w+.08,h:.03,v0:z-.006,v1:z+.006,o})
+ if(k.fino||!suelta)for(const y of [b+.04,(b+t)/2,t-.06])k.caja(VARIO,{u:x,y,w:w+.08,h:.03,v0:z-.006,v1:z+.006,o})
  pano(k,[x-w/2,b+.01,z],[x+w/2,b+.01,z],t-b-.02,kind,c)
  if(k.fino)for(const s of [-1,1])for(const y of [b+.055,t-.045])k.caja(VARIO,{u:x+s*(w/2+.03),y:y-.012,w:.024,h:.024,v0:pared,v1:z,o})
 }
