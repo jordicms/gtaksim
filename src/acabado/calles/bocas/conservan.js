@@ -3,8 +3,14 @@
 // estimada (fachada/estimado.js) las borraba. Se quitan de todas las calles a la
 // vez, porque basta con que una las lleve para que se levante la pared nueva.
 export const conservan=[
- // La torre de la plaza: sus terrazas están medidas aparte (highBalconies.js).
+ // Torres con las terrazas medidas aparte (highBalconies.js) o con galerías propias.
  '-49.2,55.8/-90.5,63.6/10',
+ '-65.4,-183.5/-60.6,-183.8/12',
+ '-96.9,-182.0/-96.5,-172.6/11',
+ '-69.2,-173.9/-77.5,-173.3/11',
+ '-66.2,-174.9/-69.2,-174.7/11',
+ '-67.5,-183.3/-65.4,-183.5/12',
+ '-77.3,-182.6/-71.8,-183.0/11',
  // Las casas en fila de Comín, con sus contraventanas de madera.
  '-653.0,-789.4/-659.5,-790.8/2',
  '-551.2,-784.2/-557.1,-785.6/2',
