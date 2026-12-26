@@ -33,12 +33,6 @@ test('una calle con ficha propia manda: sus caras no están en lo ligero y va de
  assert.ok(acorta([ligera],true)>1&&acorta([ligera],false)>1)
  assert.equal(acorta([propias[0]],true),1);assert.equal(acorta([ligera,propias[0]],true),1)
 })
-test('una cara sin medir se queda lisa, sin huecos supuestos',()=>{
- const {caras,medir}=ligeras.find(c=>c.fachadas).fachadas,k=Object.keys(caras)[0],[a,b,n]=k.split('/'),p=[a,b].map(q=>q.split(',').map(Number))
- const s=medir({p,levels:+n},0)
- assert.deepEqual([s.ground,s.upper,s.estimado],[[],[],true])
- assert.equal(medir({p:[[9e3,9e3],[9e3,9010]],levels:1},0),undefined)
-})
 test('una marquesina sobre postes no se tapia, y con ?ligero=no no queda nada',async()=>{
  assert.equal(apta({tone:'#fff',flatPatio:{}},{length:5}),false)
  const antes=globalThis.location

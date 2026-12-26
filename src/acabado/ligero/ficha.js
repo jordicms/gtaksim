@@ -6,16 +6,9 @@ import {buscador} from './lista.js'
 // Las fachadas van en una sola ficha, para que no se note ningún borde por
 // dentro. El suelo va por cuadros, que entran y salen según se anda.
 
-// Una cara sin medir se queda lisa, con el color de su casa: ni huecos ni
-// puertas supuestas. Un bloque alto quedaría como un muro ciego: sus caras sin
-// medir no se tocan y siguen con el dibujo de siempre (`ALTO`, en plantas).
-export const ALTO=3
-const sobria=desde=>(block,i)=>{
- const p=block.p,f=([x,z])=>x.toFixed(1)+','+z.toFixed(1)
- if(desde(f(p[i])+'/'+f(p[(i+1)%p.length])+'/'+block.levels)===undefined)return
- const v=Object.values(block.elevations??{}).find(e=>e.tone)
- return {estimado:true,source:'estimado',plain:true,liso:true,tone:v?.tone??block.home?.tint??block.family?.tint??'#e9dcc3',trim:v?.trim??'#f0e7d6',upper:[],...block.fronts?.[i]?{}:{ground:[]}}
-}
+// Solo entran las caras medidas. Una casa sin medir se queda entera con el dibujo
+// de siempre: ni se le quitan las ventanas que ya tenía ni se le suponen otras.
+//
 // Metros que cuentan como uno, en el ordenador y en el móvil: lo ligero llega
 // menos lejos para caber en la memoria reservada a las fachadas.
 const ACORTA=[1.5,1.2]
@@ -37,6 +30,6 @@ export function urbanizacion({id,nombre,limites,datos}){
  const trozos=cuadros(limites).flatMap((marco,n)=>datos.vias[n]?[{id:id+'-'+n,nombre,ligera:true,marco,
    // Donde los datos no traen acera, no se inventa; y los jardines no se pavimentan.
    suelo:{vias:datos.vias[n],tramo:marco,soloAceras:true,sinSolera:true,acera:0,hondo:1.2}}]:[])
- if(trozos.length)trozos[0].fachadas={desde,get caras(){return todas()},medir:sobria(desde),acorta:ACORTA,marco:{x0:x0-FONDO,x1:x1+FONDO,z0:z0-FONDO,z1:z1+FONDO}}
+ if(trozos.length)trozos[0].fachadas={desde,get caras(){return todas()},acorta:ACORTA,marco:{x0:x0-FONDO,x1:x1+FONDO,z0:z0-FONDO,z1:z1+FONDO}}
  return trozos
 }

@@ -15,7 +15,7 @@
 - Las casas de cada sector se preparan a ratos, para que no haya un tirón al llegar.
 
 **3. Toda Heliòpolis**
-- 27.864 caras a la vista, en 54 cuadros de 250 m.
+- 26.753 caras a la vista, en 54 cuadros de 250 m.
 - Donde ya hay una calle de Ferrandis con ficha, manda ella.
 - Donde los datos no traen acera, no se inventa: la tierra llega hasta el asfalto.
 
@@ -33,8 +33,7 @@
 
 ## Estimado
 
-- Una casa baja con una cara sin medir la lleva lisa, con el color de la casa y sin ventanas.
-- Un bloque de tres plantas o más con caras sin medir las conserva con el dibujo antiguo. Lisas parecían un muro ciego.
+- Nada en las casas sin medir: se quedan enteras con el dibujo antiguo.
 - Las manchas y grietas del suelo y de las tapias.
 
 ## Pendiente

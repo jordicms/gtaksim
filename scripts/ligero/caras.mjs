@@ -6,13 +6,13 @@
 // Con un rectángulo solo entran los cuadros que lo tocan, para probar un trozo.
 import {readFileSync,writeFileSync} from 'node:fs'
 globalThis.miradaLigera=true
-const {ver}=await import('../acabado/fachadas.mjs'),{lugares}=await import('../../src/acabado/ligero/lugares.js'),{cuadros,cuadroDe,ALTO}=await import('../../src/acabado/ligero/ficha.js'),{escribe,lee}=await import('../../src/acabado/ligero/lista.js'),{calles}=await import('../../src/acabado/calles/indice.js')
+const {ver}=await import('../acabado/fachadas.mjs'),{lugares}=await import('../../src/acabado/ligero/lugares.js'),{cuadros,cuadroDe}=await import('../../src/acabado/ligero/ficha.js'),{escribe,lee}=await import('../../src/acabado/ligero/lista.js'),{calles}=await import('../../src/acabado/calles/indice.js')
 const [,,id,...caja]=process.argv,lugar=lugares.find(l=>l.id===id)
 if(!lugar)throw Error('Di cuál: '+lugares.map(l=>l.id).join(', '))
 const [a=-1e9,b=1e9,c=-1e9,d=1e9]=caja.map(Number),t0=Date.now()
 const clases=['residential','living_street','tertiary','secondary','primary','unclassified','service','pedestrian'],roads=JSON.parse(readFileSync('data/benicassim.json')).roads
 const ajenas=new Set(calles.filter(c=>c.fachadas&&!c.ligera).flatMap(c=>Object.keys(c.fachadas.caras)))
-const vale=(b,i)=>!!b.elevations?.[i]||b.levels<ALTO,caras={},vias={}
+const vale=(b,i)=>!!b.elevations?.[i],caras={},vias={}
 for(const [n,q] of cuadros(lugar.limites).entries()){
  if(q.x1<=a||q.x0>=b||q.z1<=c||q.z0>=d)continue
  const suyas=ver({nombre:'',trozos:true,clases,vale,...q}),antes=Object.keys(caras).length
