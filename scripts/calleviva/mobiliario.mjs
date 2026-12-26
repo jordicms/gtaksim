@@ -61,6 +61,8 @@ for(const {l,r}of todas){
    if(!hueco(l,r,s,k,4.2))continue
    const d=Math.min(...[-3.2,0,3.2].map(t=>edge(r,s+t,k)))-.66,a=r.angle(s)
    const ps=[-2.58,-.86,.86,2.58].map(t=>r.at(s+t,k*d))
+   // Junto a una esquina, la calzada de esta calle puede ser ya la acera de la otra.
+   if([-2.58,-.86,.86,2.58].some(t=>[-.7,.7].some(e=>[-.56,.56].some(f=>map.street.pavement(r.at(s+t+e,k*(d+f)))>0))))continue
    if(ps.some(p=>fijo(...p,.75)||aLlegada(...p)<4||aCoche(...p)<3.4)||Math.min(...ps.map(p=>alPaso(p)))<2||ps.some(p=>!cabe(l,p,.71)))continue
    baterias.push({l,r,s,a,ps,c:r.at(s,k*d),coste:Math.min(s,r.length-s)+(avenida(r)?0:12)})
  }
