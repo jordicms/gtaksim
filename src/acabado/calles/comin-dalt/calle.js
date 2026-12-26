@@ -1,9 +1,10 @@
 import {caras} from './caras.js'
-import {boca} from '../bocas/boca.js'
+import {boca,quitando} from '../bocas/boca.js'
+import {dibujadas} from '../terra/aparte.js'
 
 // Del supermercado a la avenida de Barcelona.
 export default boca({
- id:'comin-dalt',nombre:'Carrer del Doctor Jorge Comín, de Juan Carlos I a Barcelona',via:'Jorge Com',caras,
+ id:'comin-dalt',nombre:'Carrer del Doctor Jorge Comín, de Juan Carlos I a Barcelona',via:'Jorge Com',caras:quitando(caras,dibujadas),
  // El supermercado tiene su propia ficha.
  sin:['-781.4,-775.6/-764.6,-774.7/1','-764.6,-774.7/-766.4,-742.0/1'],
  vias:[71810116,71810115,71810133,515062903],zona:[-745,-692,-800,-768],suelo:{soloAceras:true,hondo:3,ejes:[

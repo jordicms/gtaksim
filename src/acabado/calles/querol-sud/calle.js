@@ -1,12 +1,12 @@
 import {caras} from './caras.js'
 import {torres} from './caras-torres.js'
 import {tramo} from '../terra/tramo.js'
-import {masia} from '../terra/aparte.js'
+import {masia,dibujadas} from '../terra/aparte.js'
 import {quitando} from '../bocas/boca.js'
 
 // Leopoldo Querol, de Cristóbal Colón a Carles Salvador.
 export default tramo({
- id:'querol-sud',nombre:'Carrer de Leopoldo Querol, tramo sur',via:'Leopoldo Querol',caras:quitando({...caras,...torres},masia),
+ id:'querol-sud',nombre:'Carrer de Leopoldo Querol, tramo sur',via:'Leopoldo Querol',caras:quitando({...caras,...torres},[...masia,...dibujadas]),
  // Donde los datos no traen farolas, faroles de pared: sitio y forma, estimados.
  apliques:[[-884.65,204.02,0.124],[-891.27,230.2,0.067],[-894.57,262.44,0.112],[-894.38,290.89,-0.707],[-884.75,347.1,-3.048],[-886.76,368.24,-3.046]],
  zona:[-912,-862,180,417],relleno:1.5,
