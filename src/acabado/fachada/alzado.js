@@ -421,6 +421,8 @@ function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,
  const estado=r(),pocos=estado<.5?0:estado<.86?1+Math.floor(r()*2):4+Math.floor(r()*4)
  if(bajo<1&&!volado&&!spec.liso)for(let j=0;j<pocos;j++)desconcha(-mitad+r()*L,.15+r()*r()*1.3,.25+r()*.55,.7+r()*.3)
  if(estado>.8)for(const [l,d,b] of vuelos.slice(0,-1))if(r()<.3)desconcha(r()<.5?l:d,b-.1,.2+r()*.3,.75)
+ // El enlucido «pelado» del registro lo está por todo el muro.
+ if(spec.finish==='pelado')for(let j=0;j<Math.min(60,L*alto*.6);j++)desconcha(-mitad+r()*L,bajo+r()*alto,.18+r()*r()*.5,.6+r()*.35)
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
    const y=bajo+(j+.5)/H*alto,q=(j*W+i)*4,a=(i+.5)/W*(w-1),b=(j+.5)/H*(h-1),i0=Math.min(w-2,a|0),j0=Math.min(h-2,b|0),f=a-i0,g=b-j0
    const e=(grueso[j0*w+i0]*(1-f)+grueso[j0*w+i0+1]*f)*(1-g)+(grueso[(j0+1)*w+i0]*(1-f)+grueso[(j0+1)*w+i0+1]*f)*g
