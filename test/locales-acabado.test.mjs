@@ -22,8 +22,9 @@ const locales=[],conPlaca=[]
 // Su entrada no sale en el dibujo del juego ni se distingue en las vistas.
 // Columbretes es un bar de playa abierto: se atiende en el mostrador.
 // Pescalamarsala vende cebo las 24 h en una máquina, con la persiana bajada.
+// El Rincón Creativo y Karlos Torres comparten el número 20 de Tárrega: el dibujo solo trae sus escaparates.
 // Molimar y La Polar son naves: se entra por el portón, que está bajado.
-const sinEntrada=['neutral','silvia-guirado','columbretes','pescalamarsala','eventos-molimar','hielos-la-polar']
+const sinEntrada=['neutral','silvia-guirado','columbretes','pescalamarsala','el-rincon-creativo','karlos-torres','eventos-molimar','hielos-la-polar']
 test('la placa de la calle se reconoce sobre el local que la lleva',()=>{
  assert.ok(locales.some(l=>!l.placa)&&locales.some(l=>l.placa))
  const y=id=>conPlaca.find(l=>l.store.id===id).placa[1]
@@ -42,7 +43,7 @@ test('los locales con acabado conservan su nombre, sus huecos y una entrada',()=
  // Giuliani's sale en las fotos con la persiana metálica echada. Portales,
  // garajes y paredes laterales no son un comercio: van en acabado-estacio.
  const sin=locales.filter(l=>!l.portal&&!disponer(l.panel).huecos.length).map(l=>l.panel)
- assert.deepEqual(sin.sort(),['giulianis-beach','india-bisbe','muebles-bellido','nacher','pinturas-benicassim'])
+ assert.deepEqual(sin.sort(),['ariber','giulianis-beach','india-bisbe','lucio','muebles-bellido','nacher','pinturas-benicassim'])
  for(const l of locales){
    const m=modelo(l.panel)
    // La aseguradora entra por la esquina: basta con una puerta por comercio.

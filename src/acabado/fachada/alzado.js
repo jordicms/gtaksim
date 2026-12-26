@@ -42,6 +42,8 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
  const bajo=tienda?level:block.overhang?0:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ // En cuesta el muro sigue hasta el cimiento, como en el dibujo de siempre.
+ const pie=tienda||block.overhang?bajo:Math.min(bajo,(block.foot??block.base-3)-a.bottom)
  const huecos=[],vuelos=[],logias=[]
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
@@ -91,12 +93,11 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const q of spec.crosses||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.2)
  for(const q of spec.ledges||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.4)
  vuelos.push([-mitad-.3,mitad+.3,height-.17,height+.2,(spec.plain?.1:(spec.eave??.23)+.08)])
- return {a,mitad,bajo,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
+ return {a,mitad,bajo,pie,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
 // La pizarra se apunta con el color de su lámina antigua, que era casi negra:
 // sin la lámina hay que oscurecerla aquí.
-const teñido=(name,c)=>name==='pizarra'?mezcla(c,.3):c
 // Las fincas nuevas guardan la mampostería aclarada (`luz`, en parcelasC/casco/fachada.js)
 // porque su lámina antigua era marrón. Aquí no hay lámina: se vuelve al color de la piedra.
 export const cruda=(name,c)=>{
@@ -109,6 +110,10 @@ const conPiedra=spec=>({...spec,
  ...spec.strips&&{strips:spec.strips.map(([t,w,c,name,...q])=>[t,w,cruda(name,c),name,...q])},
  ...spec.patches&&{patches:spec.patches.map(([t,w,y,h,c,name,...q])=>[t,w,y,h,cruda(name,c),name,...q])},
  ...spec.finish==='mamposteria'&&{piedra:cruda(spec.finish,spec.tone)}})
+// Con la mampostería pasa al revés: se apuntó clara porque su lámina ya era parda.
+const parda=c=>'#'+[[1,.8],[3,.7],[5,.58]].map(([i,k])=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')
+// En los chalets ya la ha devuelto `conPiedra` a su color: no se oscurece otra vez.
+const tinte=chalet=>(name,c)=>name==='pizarra'?mezcla(c,.3):!chalet&&name==='mamposteria'&&c[6]?parda(c):c
 const aplica=name=>({m:LADRILLO,de:[0,aparejos[name]/10],...liso})
 
 // Todo de una vez. En el juego se usa por pasos, para repartirlo entre cuadros.
@@ -120,13 +125,16 @@ export function alzado(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
 }
 export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
  if(vida.chalet)spec=conPiedra(spec)
- const {a,mitad,bajo,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
+ const teñido=tinte(vida.chalet)
+ const {a,mitad,bajo,pie,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
  const semilla=semillaDe(block,i),r=random(semilla),hoja=vida.hoja
- const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
+ // Algunos registros aclaran la piedra y el ladrillo para su lámina: aquí va el color de verdad.
+ const real=c=>spec.reales?.[c]??c
+ const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=real(spec.tone??'#e8dcc4')
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
- if(spec.finish==='mamposteria')pared.c=spec.piedra&&spec.piedra!==tono?spec.piedra:mezcla(tono,.72)
+ if(spec.finish==='mamposteria')pared.c=spec.piedra&&spec.piedra!==spec.tone?spec.piedra:mezcla(tono,spec.reales?.[spec.tone]?.95:.72)
  // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
  if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
@@ -157,6 +165,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    }
  }
  abiertos.forEach(pon)
+ if(pie<bajo-.05)pon({...pared,c:zocalo&&spec.dado?.[2]?'#8f897d':pared.c??tono,p:[[-mitad,pie,0],[mitad,pie,0],[mitad,bajo,0],[-mitad,bajo,0]]})
  for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:(u,y)=>marca([u,y])},cal)
  for(const h of huecos){
    const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
@@ -166,18 +175,23 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    if(fino)w([[h.l,h.b,0],[h.r,h.b,0],[h.r,h.b,d],[h.l,h.b,d]])
  }
  yield
- if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq})
+ if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo:pie,esq,teñido})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo,c:mezcla(tono,.7),h:.2+r()*.22})
+ else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
- for(const [t,w,y,h,c,name] of spec.patches||[]){
+ for(const [t,w,y,h,claro,name] of spec.patches||[]){
+   const c=spec.reales?.[claro]??(name==='mamposteria'?teñido(name,claro):claro)
    if(m.tienda&&y+h<level)continue
    // Un vuelo repite a veces la faja de los bajos de su casa, una planta más arriba.
    if(m.volado&&w>2*mitad+.4)continue
-   let trozos=[[Math.max(-mitad,at(t)-w/2),Math.min(mitad,at(t)+w/2)]]
-   for(const q of agujeros)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
+   let trozos=[[Math.max(-mitad,at(t)-w/2),Math.min(mitad,at(t)+w/2),y,y+h]]
+   for(const q of agujeros)trozos=trozos.flatMap(z=>{
+     const [l,d,b,e]=z;if(d<=q.l||l>=q.r||e<=q.b||b>=q.t)return [z]
+     const i=Math.max(l,q.l),j=Math.min(d,q.r);return [[l,q.l,b,e],[q.r,d,b,e],[i,j,b,q.b],[i,j,q.t,e]]
+   }).filter(([l,d,b,e])=>d-l>.04&&e-b>.04)
    const {m:mat,...de}=name in aparejos?aplica(name):{m:PIEDRA}
-   for(const [l,d] of trozos){
+   for(const [l,d,y,e] of trozos){
+     const h=e-y
      // Chapa ondulada: los nervios los pone el sombreador, como en las persianas.
      if(name==='chapaVertical'){
        const paso=Math.max(.24,2*mitad/300),n=x=>(x+mitad)/paso
@@ -248,8 +262,8 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 }
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
-function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
- const [claro,,name]=spec.dado,c=teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq,teñido}){
+ const [claro,,name]=spec.dado,c=spec.reales?.[claro]??teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
@@ -424,6 +438,8 @@ function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,
  const estado=r(),pocos=estado<.5?0:estado<.86?1+Math.floor(r()*2):4+Math.floor(r()*4)
  if(bajo<1&&!volado&&!spec.liso)for(let j=0;j<pocos;j++)desconcha(-mitad+r()*L,.15+r()*r()*1.3,.25+r()*.55,.7+r()*.3)
  if(estado>.8)for(const [l,d,b] of vuelos.slice(0,-1))if(r()<.3)desconcha(r()<.5?l:d,b-.1,.2+r()*.3,.75)
+ // El enlucido «pelado» del registro lo está por todo el muro.
+ if(spec.finish==='pelado')for(let j=0;j<Math.min(60,L*alto*.6);j++)desconcha(-mitad+r()*L,bajo+r()*alto,.18+r()*r()*.5,.6+r()*.35)
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
    const y=bajo+(j+.5)/H*alto,q=(j*W+i)*4,a=(i+.5)/W*(w-1),b=(j+.5)/H*(h-1),i0=Math.min(w-2,a|0),j0=Math.min(h-2,b|0),f=a-i0,g=b-j0
    const e=(grueso[j0*w+i0]*(1-f)+grueso[j0*w+i0+1]*f)*(1-g)+(grueso[(j0+1)*w+i0]*(1-f)+grueso[(j0+1)*w+i0+1]*f)*g

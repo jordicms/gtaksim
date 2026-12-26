@@ -8,7 +8,7 @@ import vista from './vista.js'
 // adoquín gris, cinta clara y aceras de losa rojiza con bandas. Los muebles son
 // los de los datos medidos de la calle; farolas de columna oscuras como las de
 // Sant Tomàs y bolardos negros lisos.
-const muebles={
+export const muebles={
  formas,vidrios,
  sitios({viario,evening,bayer},dentro){
    const out=macetas(bayer,dentro)

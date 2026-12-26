@@ -70,8 +70,9 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
  for(const q of toldos)vuelos.push([q.u-q.w/2,q.u+q.w/2,q.y0-.18,q.y1,.1,q.v])
  const planos=m.planos.map(q=>({q,l:Math.max(-W/2,X(q.x)),r:Math.min(W/2,X(q.x+q.w)),b:Math.max(0,Y(q.y+q.h)),t:Math.min(H,Y(q.y))})).filter(o=>o.r>o.l&&o.t>o.b)
  // Un texto pintado sobre el cristal puede estar en un rótulo que lo cruza.
- const enRotulo=x=>m.planos.some(q=>q.w>40&&q.h>14&&q.h<60&&x.x>q.x&&x.x<q.x+q.w&&x.y>q.y&&x.y<q.y+q.h)
- const textos=[...m.textos,...m.huecos.flatMap(h=>(h.vinilos??[]).filter(enRotulo))]
+ // Y si la placa se dibujó después del cristal, lo tapa: el texto va en ella.
+ const enRotulo=(x,h)=>m.planos.some(q=>(q.w>40&&q.h>14&&q.h<60||q.i>h.i&&q.i<x.i)&&x.x>q.x&&x.x<q.x+q.w&&x.y>q.y&&x.y<q.y+q.h)
+ const textos=[...m.textos,...m.huecos.flatMap(h=>(h.vinilos??[]).filter(x=>enRotulo(x,h)))]
  for(const p of planos){
    const {q}=p,ancho=p.r-p.l,alto=p.t-p.b
    p.corta=huecos.filter(o=>o.h.i>q.i&&o.l<p.r-.02&&o.r>p.l+.02&&o.b<p.t-.02&&o.t>p.b+.02)
@@ -190,7 +191,7 @@ export function* levantando({store,panel,W,H,alto=H,vuelos:piezas,portal},letra,
      for(const x of k.textos)dibujo.push({...x,X:cu+(X(x.x)-(a+e)/2)*cw/(e-a),y:cy+(Y(x.y)-(lo+hi)/2)*ch/(hi-lo),v:VIDRIO-.02,ancho:cw*.88,plano:true})
    }
    // Vinilos: caben enteros bajo el marco, bajan juntos y esquivan el larguero de la puerta.
-   const vinilos=(h.vinilos??[]).filter(x=>!enRotulo(x)),medio=x=>x.z*py*.5,techo=s-g-.03
+   const vinilos=(h.vinilos??[]).filter(x=>!enRotulo(x,h)),medio=x=>x.z*py*.5,techo=s-g-.03
    const baja=Math.max(0,...vinilos.map(x=>Y(x.y)+medio(x)*1.2-techo))
    for(const x of vinilos){
      const cruza=y=>hojas.length&&fijo&&Math.abs(y-altoP-.02)<medio(x)+.03

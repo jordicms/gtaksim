@@ -151,6 +151,64 @@ import escolaSud from './escola-sud/calle.js'
 import oasis from './oasis/calle.js'
 import apostol from './apostol/calle.js'
 import apostolNord from './apostol-nord/calle.js'
+import estatutNord from './estatut-nord/calle.js'
+import estatutMig from './estatut-mig/calle.js'
+import estatutSud from './estatut-sud/calle.js'
+import oliveresNord from './oliveres-nord/calle.js'
+import oliveresSud from './oliveres-sud/calle.js'
+import aguedaSud from './agueda-sud/calle.js'
+import aguedaNord from './agueda-nord/calle.js'
+import oliver from './oliver/calle.js'
+import dolorsSud from './dolors-sud/calle.js'
+import trinquet from './trinquet/calle.js'
+import pau from './pau/calle.js'
+import barbera from './barbera/calle.js'
+import chornet from './chornet/calle.js'
+import quatreCamins from './quatre-camins/calle.js'
+import badSalz from './bad-salz/calle.js'
+import sanguesaOest from './sanguesa-oest/calle.js'
+import cubellsOest from './cubells-oest/calle.js'
+import desertOest from './desert-oest/calle.js'
+import ilustracioOest from './ilustracio-oest/calle.js'
+import pereOest from './pere-oest/calle.js'
+import sequiotaEst from './sequiota-est/calle.js'
+import tarregaEst from './tarrega-est/calle.js'
+import colonEst from './colon-est/calle.js'
+import albenizEst from './albeniz-est/calle.js'
+import evian from './evian/calle.js'
+import bodolz from './bodolz/calle.js'
+import cervantesOest from './cervantes-oest/calle.js'
+import cervantesEst from './cervantes-est/calle.js'
+import ametlers from './ametlers/calle.js'
+import quatreVents from './quatre-vents/calle.js'
+import vilaReal from './vila-real/calle.js'
+import fraresOest from './frares-oest/calle.js'
+import fraresMig from './frares-mig/calle.js'
+import fraresEst from './frares-est/calle.js'
+import barraquesOest from './barraques-oest/calle.js'
+import barraquesEst from './barraques-est/calle.js'
+import barraquesSud from './barraques-sud/calle.js'
+import azahar from './azahar/calle.js'
+import felip from './felip/calle.js'
+import matildeOest from './matilde-oest/calle.js'
+import matildeEst from './matilde-est/calle.js'
+import jordi from './jordi/calle.js'
+import joseTarrega from './jose-tarrega/calle.js'
+import terrers from './terrers/calle.js'
+import terrersOest from './terrers-oest/calle.js'
+import albaceteSud from './albacete-sud/calle.js'
+import lluisVives from './lluis-vives/calle.js'
+import sufera from './sufera/calle.js'
+import xarq from './xarq/calle.js'
+import vallet from './vallet/calle.js'
+import cid from './cid/calle.js'
+import astoria from './astoria/calle.js'
+import gimenoOest from './gimeno-oest/calle.js'
+import gimenoMig from './gimeno-mig/calle.js'
+import gimenoEst from './gimeno-est/calle.js'
+import eivissaOest from './eivissa-oest/calle.js'
+import eivissaEst from './eivissa-est/calle.js'
+import faro from './faro/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -173,4 +231,17 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // Edificios públicos, ocio y alojamiento.
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
+ // Lo que quedaba del casco.
+ estatutNord,estatutMig,estatutSud,oliveresNord,oliveresSud,aguedaSud,aguedaNord,oliver,
+ dolorsSud,trinquet,pau,barbera,chornet,
+ quatreCamins,badSalz,sanguesaOest,cubellsOest,desertOest,ilustracioOest,pereOest,sequiotaEst,
+ tarregaEst,colonEst,albenizEst,evian,bodolz,
+ // Entre Jaume I y Ferrandis: Cervantes, Ametlers, Quatre Vents, Vila-real y Frares.
+ cervantesOest,cervantesEst,ametlers,quatreVents,vilaReal,fraresOest,fraresMig,fraresEst,
+ // Les Barraques, Felip II, Matilde Salvador y las que las unen.
+ barraquesOest,barraquesEst,barraquesSud,azahar,felip,matildeOest,matildeEst,jordi,joseTarrega,
+ // Els Terrers, Lluís Vives, Xarq Al-Andalus y José Vallet Chornet.
+ terrers,terrersOest,albaceteSud,lluisVives,sufera,xarq,vallet,
+ // El Cid, Astoria, Gimeno Tomás, Eivissa y el Faro.
+ cid,astoria,gimenoOest,gimenoMig,gimenoEst,eivissaOest,eivissaEst,faro,
  ...ligeras]
