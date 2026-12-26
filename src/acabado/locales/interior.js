@@ -12,8 +12,8 @@ const familias={
 export const familia=t=>familias[t]??'tienda'
 const paredes={ropa:'#e9e2d6',joyas:'#d9d2c6',optica:'#9db9b8',farmacia:'#f0f3ef',banco:'#dfe3e4',oficina:'#e8e4da',clinica:'#e6eeee',peluqueria:'#e4dcd5',
  bar:'#b98f5e',comedor:'#cdb08a',pub:'#4a3a35',cafe:'#d8c3a4',horno:'#e2c9a0',helados:'#f0e6d8',fruta:'#e5dcc0',plantas:'#dfe2d0',hotel:'#d9cdb9',
- arte:'#eeebe4',foto:'#d5d3cf',movil:'#e8ebec',hogar:'#dfd3c2',tienda:'#e8e0d0',belleza:'#f0e6e4',deporte:'#e6e4dc',portal:'#e3dccf'}
-const suelos={bar:['#8d6a4c',1],comedor:['#9a7450',1],pub:['#4f3b30',1],cafe:['#a57f58',1],ropa:['#b39470',1],hogar:['#a5855f',1],hotel:['#c6b69c',0],arte:['#a89a86',1],peluqueria:['#8e8780',0],deporte:['#c2a57c',1],oficina:['#a9a39a',0]}
+ arte:'#eeebe4',foto:'#d5d3cf',movil:'#e8ebec',hogar:'#dfd3c2',tienda:'#e8e0d0',belleza:'#f0e6e4',deporte:'#e6e4dc',zaguan:'#d9d2c4'}
+const suelos={bar:['#8d6a4c',1],comedor:['#9a7450',1],pub:['#4f3b30',1],cafe:['#a57f58',1],ropa:['#b39470',1],hogar:['#a5855f',1],hotel:['#c6b69c',0],arte:['#a89a86',1],peluqueria:['#8e8780',0],deporte:['#c2a57c',1],oficina:['#a9a39a',0],zaguan:['#a39a8c',0]}
 
 export function interior(t,sala){
  const {l,r,H,D,tipo,oficio,azar,tonos,acento,puerta,bajo=0,fino,lejos}=sala
@@ -210,8 +210,6 @@ export function interior(t,sala){
  }
  const paja=()=>de('#d9b77c','#c99c5a','#ece0c6','#8a5a35','#b8553c','#3c3a3a','#6f7f86')
  const kits={
-   // Zaguán de vecinos: la puerta del fondo y nada más.
-   portal(){caja(l+W/2,0,B+.04,Math.min(.9,W*.4),2.05,.05,'#8a6f55')},
    sombreros(){
      for(let i=0;i<5;i++){const y=.55+i*.38;caja(l+W/2,y,B+.18,W-.4,.03,.32,'#a87a4c','madera');if(!fino){fila(l+W/2,y+.03,B+.2,W-.5,.16,.2,90);continue}const n=Math.floor((W-.5)/.4);for(let j=0;j<n;j++)sombrero(l+.3+(W-.6)*(j+.5)/n,y+.03,B+.2,paja())}
      mostrador(libre,B+1.2,1.3);for(const k of [-1,1])lateral(k,F-1,B+.6,{n:4,c:'#b98c5c',dato:60});if(W>4)perchero(l+W*.5,-D*.5,1.2)
@@ -336,18 +334,19 @@ export function interior(t,sala){
      const v=B+1.35;caja(u,0,v,w,1.06,.46,mezcla('#6d472d',acento,.2),'madera');caja(u,1.06,v+.04,w+.06,.06,.6,'#3d2a20','madera');t.tubo(m,[[u-w/2,y0+.2,v+.36],[u+w/2,y0+.2,v+.36]],.018,{c:'#b9975a'},5)
      caja(u-w*.3,1.12,v-.02,.5,.36,.36,'#b9bdbf');caja(u-w*.3,1.4,v+.17,.36,.05,.02,'#33383a')
      t.tubo(m,[[u+w*.2,y0+1.12,v],[u+w*.2,y0+1.42,v],[u+w*.2,y0+1.44,v+.1]],.025,{c:'#d3b06a'},6)
-     const n=Math.floor(w/(fino||W<10?.62:1.5));for(let i=0;i<n;i++)taburete(u-w/2+w*(i+.5)/n,v+.6)
-     const k=Math.max(1,Math.round(w/(fino||W<10?1:2.2)));for(let i=0;i<k;i++)colgante(u-w/2+w*(i+.5)/k,v+.1,2.02,azar.fijo>.5?'#8a5a34':'#2b2e30')
+     const n=Math.floor(w/(W>20?1.2:fino||W<10?.62:1.5));for(let i=0;i<n;i++)taburete(u-w/2+w*(i+.5)/n,v+.6)
+     const k=Math.max(1,Math.round(w/(W>20?2:fino||W<10?1:2.2)));for(let i=0;i<k;i++)colgante(u-w/2+w*(i+.5)/k,v+.1,2.02,azar.fijo>.5?'#8a5a34':'#2b2e30')
      return [u,w]
    },
    bar(){
      kits.barra();pizarra(lado>0?l+W*.17:r-W*.17,1.35,Math.min(.8,W*.26),.95)
      escaparate((u,w)=>{const n=Math.max(1,Math.round(w/1.35));for(let i=0;i<n;i++){const x=u-w/2+w*(i+.5)/n;mesa(x,-.85);silla(x-.55,-.85,-Math.PI/2);silla(x+.55,-.85,Math.PI/2)}})
    },
+   // En un salón de más de 20 m, menos mesas y sin lámparas: no cabría de cerca.
    comedor(){
      if(W>4.4)kits.barra(.45);else{caja(l+W/2,0,B+.25,W*.7,.95,.4,'#5a3d2a','madera');botellas(l+W/2,.95,B+.25,W*.6);for(let i=0;i<2;i++)cuadro(l+W*(.3+.4*i),1.55,.6,.45,de('#a5532f','#c6a15a','#6f8250'))}
-     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.min(fino?8:4,Math.floor(W/(fino||W<10?1.75:3.4)))),nv=W>4.4?1:2
-     for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=l+W*(i+.5)/nu,v=-.95-j*1.55;if(puerta!=null&&Math.abs(u-puerta)<.75&&!j)continue;mesa(u,v,{mantel:c});if(!fino&&W>10)continue;silla(u-.56,v,-Math.PI/2);silla(u+.56,v,Math.PI/2);colgante(u,v,1.85,mezcla(acento,'#3a332d',.5),.18)}
+     const c=azar.fijo>.45?mezcla('#f1ece1',acento,.12):null,nu=Math.max(1,Math.min(fino?W>20?4:8:4,Math.floor(W/(fino||W<10?1.75:3.4)))),nv=W>4.4?1:2
+     for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=l+W*(i+.5)/nu,v=-.95-j*1.55;if(puerta!=null&&Math.abs(u-puerta)<.75&&!j)continue;mesa(u,v,{mantel:c});if(!fino&&W>10)continue;silla(u-.56,v,-Math.PI/2);silla(u+.56,v,Math.PI/2);if(W<20)colgante(u,v,1.85,mezcla(acento,'#3a332d',.5),.18)}
    },
    pub(){
      kits.barra(.75);for(const [u,w] of vano){if(w<.8)continue;mesa(u,-.8,{h:1.05,a:.55});taburete(u-.45,-.8);taburete(u+.45,-.8)}
@@ -471,6 +470,15 @@ export function interior(t,sala){
      estante(l+W/2,W-.3,{h:2.25,n:6,c:'#f1edea',dato:26});mostrador(libre,B+1.15,Math.min(1.4,W*.45),{c:'#c8387c',clase:'liso',tapa:'#ffffff'})
      for(const k of [-1,1])for(let i=0;i<4;i++){const u=k<0?l+.2:r-.2,y=.5+i*.36;caja(u,y,-D*.5,.3,.025,D*.45,'#f1edea');for(let j=0,n=fino?Math.floor(D*.45/.2):3;j<n;j++)bote(u,y+.025,-D*.725+D*.45*(j+.5)/n)}
      escaparate((u,w,b)=>{const h=Math.max(.35,b+.06);caja(u,0,-.48,w,h,.42,'#f1edea');for(let k=0;k<2;k++)for(let i=0,n=Math.max(2,Math.floor(w/.2));i<n;i++)bote(u-w/2+w*(i+.5)/n,h,-.38-k*.18)})
+   },
+   // Portal o vivienda: buzones, puerta de la escalera y visillos. Estimado.
+   zaguan(){
+     if(puerta!=null){
+       const u=Math.min(r-.55,Math.max(l+.55,puerta)),k=u>l+W/2?-1:1
+       caja(u,0,B+.03,.86,2.06,.05,'#6f5138','madera');caja(puerta,0,-.62,.85,.014,.46,'#4b443b')
+       if(W>2.1)for(let i=0;i<(fino?3:1);i++)for(let j=0;j<(fino?4:1);j++)fino?caja(u+k*(.72+j*.27),1.05+i*.17,B+.06,.25,.15,.13,'#8f9290'):caja(u+k*1.1,1.05,B+.06,1.06,.49,.13,'#8f9290')
+     }
+     escaparate((u,w,b)=>plano([[u-w/2,y0+b,-.27],[u+w/2,y0+b,-.27],[u+w/2,yc-.1,-.27],[u-w/2,yc-.1,-.27]],'#e4dccb','ropa'))
    },
    deporte(){
      caja(l+W/2,1,B+.06,W-.5,1.3,.02,'#aeb9bb');for(let i=0,n=Math.floor(W/.75);i<n;i++)caja(l+W*(i+.5)/n,0,-D*.55,.58,.012,1.5,de('#7d6b91','#6f9a95','#a5746b'))

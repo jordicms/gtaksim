@@ -9,13 +9,15 @@ import {faroles} from '../sant-antoni/aplique.js'
 //             modelada aparte y el muro nuevo la taparía
 //   vueltas   costados del propio comercio
 //   portales  paños de portal, garaje o vivienda: se levantan con un zaguán vacío
+//   propios   sus edificios, si es de torres; de los demás solo entra lo que da a
+//             la calle, a menos de `vecinas` metros (15). Evita que no quepa todo
 //   apliques  faroles de pared estimados, donde los datos no traen farolas
 export const quitando=(caras,sin)=>Object.fromEntries(Object.entries(caras).filter(([k])=>!sin.includes(k)))
-export const boca=({id,nombre,via,caras:vistas,sin=[],vista,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,portales,apliques=[]})=>{
+export const boca=({id,nombre,via,caras:vistas,sin=[],vista,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,portales,apliques=[],propios,vecinas})=>{
  const {muebles,luces}=faroles(apliques),fondo=14,caras=quitando(vistas,sin)
  return {
    id,nombre,marco:{x0,x1,z0,z1},vista,
-   fachadas:{caras,marco:{x0:x0-fondo,x1:x1+fondo,z0:z0-fondo,z1:z1+fondo},mirar:{nombre:via??nombre,trozos:true,x0:x0-2,x1:x1+2,z0:z0-4,z1:z1+4}},
+   fachadas:{caras,marco:{x0:x0-fondo,x1:x1+fondo,z0:z0-fondo,z1:z1+fondo},mirar:{nombre:via??nombre,trozos:true,x0:x0-2,x1:x1+2,z0:z0-4,z1:z1+4,...propios&&{propios,vecinas}}},
    suelo:{vias,tramo:{x0,x1,z0,z1},...suelo},
    mobiliario:{...apliques.length&&{propias:muebles},tapas:true,senales:true,bolardos:true},
    ...direccion&&{locales:{escaparate:true,direccion,vueltas,esquinas,portales}},

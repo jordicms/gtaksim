@@ -29,6 +29,25 @@ const jardin=[[-1300.6,2261],[-1331.4,2258],[-1334.6,2285.4],[-1303,2289]]
 const zigzag=[[-1331,2272.4],[-1327.4,2270.6],[-1323.8,2274],[-1319.6,2270.4],[-1315.4,2274.2],[-1311.2,2271],[-1307,2275],[-1300.4,2271.6]]
 // Filas de plazas a los lados de cada calle del aparcamiento, con sus árboles.
 const filas=[[-1273.6,2166.2,-1307,2162.8],[-1276.2,2184.8,-1311,2181],[-1279,2202.4,-1314,2198.2],[-1281.6,2219.6,-1313.6,2214.6]]
+const rotulador=v=>(texto,[x,z,a],y,w,h,bg,fg)=>v.letter(texto,[x,z,a],y,w,h,0,bg,fg)
+// Punto a `t` del paño y `d` metros por delante, con su giro.
+const cara=([a,b],t,d)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;return [a[0]+dx*l*t+dz*d,a[1]+dz*l*t-dx*d,Math.atan2(dz,-dx)]}
+// El cartel del hotel de la Parreta (finca 261), como en la foto del Catastro: tres
+// franjas en la esquina del cuerpo que da a la calle.
+function hotel(v){
+ if(typeof document==='undefined')return
+ const rotulo=rotulador(v),pano=[[-2365.6,3208.8],[-2374.1,3207]],sitio=cara(pano,.74,.1)
+ rotulo('HOTEL',sitio,5.72,3.4,.98,'#c8683c','#2b2a29')
+ rotulo('Residencia',sitio,4.79,3.4,.88,'#f3f1ec','#b03a40')
+ rotulo('Oasis',sitio,3.86,3.4,.98,'#3d9a56','#23302a')
+}
+// Rótulo de la nave de Fobesa en Ricardo de la Cierva (finca 4943), sobre la chapa.
+function fobesa(v){
+ if(typeof document==='undefined')return
+ const rotulo=rotulador(v),sitio=cara([[-1235.1,342.6],[-1232.9,373.1]],.43,.1)
+ rotulo('FOBesa',sitio,5.42,5.4,1.05,'#e4e4df','#24507a')
+ rotulo('gestión medioambiental',sitio,4.62,4.2,.4,'#e4e4df','#24507a')
+}
 function fabrica(v){
  const {gravel,asphalt,height,strip,paint,batch,props,plants}=v
  for(const p of patios)relleno(gravel,height,p,hormigon,.012)
@@ -48,9 +67,8 @@ function fabrica(v){
  for(const [x,z,s]of [[-1271.6,2262,2.2],[-1270.4,2256,2],[-1268.4,2243,2.4],[-1267,2226,1.8],[-1266.4,2207,2]])batch.add(plants.Seto,'#6f8a5a',x,height(x,z)+.7,z,s,1.5,s,z)
  if(typeof document==='undefined')return
  // Rótulos de la foto. La chapa va en la fachada; aquí, solo las letras.
- const rotulo=(texto,[x,z,a],y,w,h,bg,fg)=>v.letter(texto,[x,z,a],y,w,h,0,bg,fg)
+ const rotulo=rotulador(v)
  const este=[[-1302.4,2290.3],[-1306.3,2322]],norte=[[-1298.7,2249.6],[-1299.9,2260.2]]
- const cara=([a,b],t,d)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;return [a[0]+dx*l*t+dz*d,a[1]+dz*l*t-dx*d,Math.atan2(dz,-dx)]}
  rotulo('L A C U S',cara(este,.72,.09),6.55,13.6,1.5,'#a8d3d6','#33506e')
  rotulo('hidromasaje',cara(este,.24,.09),6.45,10.4,1.3,'#f6f6f2','#33506e')
  rotulo('L A C U S',cara(este,.34,.09),2.95,4.4,.62,'#f1f0ea','#4a7fae')
@@ -101,6 +119,8 @@ function cementerio(v){
 export function singulares(view){
  const v=streetFrame(view)
  fabrica(v)
+ hotel(v)
+ fobesa(v)
  cementerio(v)
  tablas(v)
  // La torrecilla del transformador de la Ratlla (finca 2799).

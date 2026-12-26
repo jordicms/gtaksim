@@ -4,7 +4,7 @@ import {MADERA,PIEDRA,REVOCO,LADRILLO,VARIO,VIDRIO,MATE,ventana,tipos,enrollable
 // Barandilla a lo largo de un camino [u,v], del muro al muro.
 export function baranda(k,camino,y,h,kind,c){
  const o={c,de:'hierro'},linea=(yy,r)=>k.tubo(VARIO,camino.map(([u,v])=>[u,yy,v]),r,{...o,lados:camino.length>6?4:5})
- if(kind==='mate'){
+ if(kind==='mate'||kind==='vidrio'){
    for(let i=1;i<camino.length;i++){
      const [a,b]=[camino[i-1],camino[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/1.38))
      for(let j=0;j<n;j++){

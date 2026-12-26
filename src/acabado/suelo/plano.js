@@ -62,8 +62,8 @@ export function ejesDe({viario,town,castello}){
      lista.push(ejeCastello(castello,fila,de('castello',null,medio),lista.length*37.3))
    }
    // Vías que el juego pinta de corrido y sin medir: su eje lo trae la ficha.
-   for(const {id,p,w,acera=0} of calle.suelo?.ejes??[])
-     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>false}))
+   for(const {id,p,w,acera=0,sinRigola=false} of calle.suelo?.ejes??[])
+     lista.push(ejeSeguido(p,{id,dueno:calle,w,suma:lista.length*37.3,borde:()=>w/2,fuera:()=>w/2+acera,abierto:()=>sinRigola}))
  }
  // Casillas de 10 m con los ejes que pasan cerca.
  const casillas=new Map(),caja=lista.map(e=>[0,1].map(i=>[Math.min(...e.p.map(p=>p[i])),Math.max(...e.p.map(p=>p[i]))]))
@@ -211,7 +211,8 @@ export function* orientando(geometry,ejes,calzada=false){
 export function rellenos(...a){const g=rellenando(...a);for(;;){const r=g.next();if(r.done)return r.value}}
 // Lo mismo por pasos cortos, para levantarlo en marcha.
 export function* rellenando(ejes,calle,tapado,height){
- const pos=[],color=[],{suelo={}}=calle,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
+ // `relleno`: hasta cuántos metros de la acera. Donde hay jardines, pocos o nada.
+ const pos=[],color=[],{suelo={}}=calle,hondo=suelo.hondo??suelo.relleno??13,tonos=new Map(),tinta=q=>{if(!tonos.has(q))tonos.set(q,new T.Color(q));return tonos.get(q)}
  const invade=(x,z)=>ejes.cerca(x,z).some(e=>{if(e.dueno===calle)return false;const h=e.proyectar(x,z);return h.d<e.borde(h.s,h.offset<0?-1:1)+.1})
  const deOtra=(x,z)=>ejes.cerca(x,z).some(e=>{if(!e.dueno||e.dueno===calle)return false;const h=e.proyectar(x,z),k=h.offset<0?-1:1;return Math.abs(h.offset)>h.d-.05&&h.d<e.fuera(h.s,k)})
  for(const e of ejes)if(e.dueno===calle)for(const k of [-1,1]){
@@ -221,7 +222,7 @@ export function* rellenando(ejes,calle,tapado,height){
      // Donde los datos no traen acera, y la ficha dice su ancho, se pone entera.
      const s=e.largo*i/n,sin=suelo.vias&&!suelo.soloAceras&&e.fuera(s,k)<=e.w/2+.5,f=sin?e.w/2+.05:e.fuera(s,k),en=d=>e.en(s,k*d)
      let D=0
-     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+(suelo.hondo??13);d+=.3){
+     if(sin||!e.abierto(s,k)&&f>e.w/2+.5)for(let d=f-.3;d<f+hondo;d+=.3){
        const [x,z]=en(d)
        if(invade(x,z))break
        if(tapado(x,z,0)){D=d+.2;break}
@@ -270,6 +271,18 @@ export function* rellenando(ejes,calle,tapado,height){
 // A, calzada (128 en el bordillo, 0 a cuatro metros de él, 255 en los cruces).
 // Por encima de 138 las bandas y bordillos que la cruzan no se dibujan.
 // `tierra` de la ficha, [x0,x1,lado]: tramos de su eje que dan a un solar abierto.
+// Con `sinSolera`, junto a una calzada sin acera sigue la tierra de siempre: solo
+// se pavimenta el lado que la tiene.
+export function orillas(e,d){
+ const out=[],n=Math.max(1,Math.ceil(e.largo/6))
+ for(const k of [-1,1]){
+   let tira=[]
+   const cierra=()=>{if(tira.length>1)out.push([...tira.map(s=>e.en(s,0)),...tira.reverse().map(s=>e.en(s,k*(e.borde(s,k)+d)))]);tira=[]}
+   for(let i=0;i<=n;i++){const s=e.largo*i/n;if(e.fuera(s,k)>e.w/2+.5)tira.push(s);else cierra()}
+   cierra()
+ }
+ return out
+}
 export function lamina(map,ejes,small){
  // En el móvil, losas de la mitad: cada una que entra cuesta la cuarta parte.
  const q=small?1.3:1.6,lado=small?20:40,w=lado*q,cosas=new Map()
@@ -310,6 +323,7 @@ export function lamina(map,ejes,small){
        for(const d of ds){
          const v=Math.round(255*(.5-d/8));b.strokeStyle=`rgb(${v},0,0)`
          for(const e of proximos){
+           if(d>.2&&calle.suelo.sinSolera){for(const p of orillas(e,d)){trazo(b,p,true);b.fillStyle=b.strokeStyle;b.fill()}continue}
            const ancho=2*(Math.max(e.borde(e.largo/2,1),e.borde(e.largo/2,-1))+d)
            if(ancho>.2){b.lineWidth=ancho;b.lineCap='butt';trazo(b,e.p);b.stroke()}
          }

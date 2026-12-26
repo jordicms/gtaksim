@@ -307,7 +307,6 @@ export const centreSides={
  'fo-corta':'fobesa',
  'fo-larga':'fobesa',
  'cierva-pares':'fobesa',
- 'cierva-rampa':'fobesa',
  'galileo-lateral':'fobesa',
  'galileo-rojo':'benimat-gamma',
  'cierva-verde':'benimat-gamma',

@@ -10,12 +10,12 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {compactar} from '../../src/acabado/fachada/malla.js'
-import {fachadasDe,funde,alcance,relego,relegada,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
+import {fachadasDe,funde,alcance,relego,relegada,acorta,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2]==='todas'?undefined:process.argv[2],solo=process.argv[3],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
 // Más allá de lo que alcanza la versión lejana, una casa no pide sitio.
-const mia=suyas.find(c=>c.id===id)?.marco,LEJOS=300,llega=([x,z])=>!mia||x>mia.x0-LEJOS&&x<mia.x1+LEJOS&&z>mia.z0-LEJOS&&z<mia.z1+LEJOS
+const de=c=>c.ligera?c.fachadas.marco:c.marco,suya=suyas.find(c=>c.id===id),mia=suya&&de(suya),LEJOS=300,llega=([x,z])=>!mia||x>mia.x0-LEJOS&&x<mia.x1+LEJOS&&z>mia.z0-LEJOS&&z<mia.z1+LEJOS
 const dentro=buildings.filter(b=>b?.p?.some(p=>llega(p)&&suyas.some(({fachadas:{marco:q}})=>p[0]>q.x0&&p[0]<q.x1&&p[1]>q.z0&&p[1]<q.z1)))
 const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
@@ -39,7 +39,7 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
  let piezas=0,puntos=0,matrices=0,sinTira=0
  const pesos=[],comun=donde==='movil',lamina=pesoLamina(r.huellas,comun)
  const visto=new Set()
- for(const c of suyas)if(!id||c.id===id)for(let x=c.marco.x0;x<=c.marco.x1;x+=12)for(let z=c.marco.z0;z<=c.marco.z1;z+=12){
+ for(const c of suyas)if(!id||c.id===id)for(let {x0:x,x1}=de(c);x<=x1;x+=12)for(let {z0:z,z1}=de(c);z<=z1;z+=12){
    // Solo desde donde se puede estar: con casas de la lista a menos de 9 m.
    const cual=Math.round(x/12)+','+Math.round(z/12);if(visto.has(cual))continue
    const junto=deCaja(x,z,70)
@@ -48,7 +48,7 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
    const aqui=presentes(junto.filter(f=>lejosDe(f,x,z)<AQUI))
    const q={},w=[0,0];let n=0
    for(const f of deCaja(x,z,lejos+H[1]+60)){
-     const m=lejosDe(f,x,z),d=relegada(f.calles,aqui,espalda(f,x,z))?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
+     const m=lejosDe(f,x,z)*acorta(f.calles,donde==='movil'),d=relegada(f.calles,aqui,espalda(f,x,z))?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
      van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0,0];p[0]+=l[0];p[1]+=l[1];p[2]++}n++;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
    }
    piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))

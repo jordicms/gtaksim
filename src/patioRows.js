@@ -4,6 +4,7 @@ import {edgeMark} from './rowHomes.js'
 
 // Streets run along local x. Negative z goes into the plot.
 // Footprint, checksum, left boundary, centre and span of the gate.
+// A sixth value is the wall colour of a house painted apart from its row.
 // Gates are offset to keep the corresponding pool or return clear.
 export const patioRows=[
  {site:'cremaller',road:24035207,frame:[-704.06,431.48,1.6228326],end:40.96,homes:[
@@ -44,7 +45,7 @@ export const patioRows=[
    [8622,3049576813,-65.55,-60.46,3.24],
    [8619,3522120625,-52.77,-45.14,2.91],
    [8616,1215918813,-42.21,-39.09,3.09],
-   [8614,2470294959,-31.64,-23.9,2.98],
+   [8614,2470294959,-31.64,-23.9,2.98,'#7d3437'],
    [8611,740754895,-21.45,-18.52,3.13],
    [8606,1947752832,-10.76,-3.23,3.09],
    [8602,4088763078,0.53,2.63,2.9],
@@ -99,8 +100,8 @@ export function patioFinishes(map,buildings,fronts,plans){
  const treated=new Map()
  for(const row of patioRows){
    if(!rowFits(row,map))continue
-   const {site,frame,homes}=row,[tint,roof]=tones[site]
-   for(const [order,[owner]] of homes.entries()){
+   const {site,frame,homes}=row,[plain,roof]=tones[site]
+   for(const [order,[owner,,,,,tint=plain]] of homes.entries()){
      const series=new Set([owner])
      for(const i of series)for(const child of attached.get(i)||[])series.add(child)
      for(const i of series){
@@ -108,10 +109,10 @@ export function patioFinishes(map,buildings,fronts,plans){
        if(!faces||Object.values(faces).some(f=>!f.module||f.stores||f.plate!=null))continue
        const p=b.p.map(q=>position(frame,q)),main=i===owner
        const seriesFinish=fronts.finishes.get(b)
-       if(seriesFinish)treated.set(seriesFinish,tint)
+       if(seriesFinish)treated.set(seriesFinish,plain)
        const ridge=main&&pitched(p,site,order)
-       covers.set(b,{body:tint,roof,quiet:order%3===1,ridges:ridge?[ridge]:undefined})
-       for(const f of Object.values(faces))f.tint=tint
+       covers.set(b,{body:tint,own:tint!==plain,roof,quiet:order%3===1,ridges:ridge?[ridge]:undefined})
+       for(const f of Object.values(faces))f.tint=plain
        for(let j=0;j<p.length;j++){
          const a=p[(j+1)%p.length],d=p[j],w=d[0]-a[0]
          if(w<1.73||w<Math.abs(d[1]-a[1])*1.9)continue
@@ -122,7 +123,7 @@ export function patioFinishes(map,buildings,fronts,plans){
          if(!faces[j]&&b.levels===2&&site!=='cremaller'&&w<=4.54){
            const module={bays:1,entry:-1,gate:-1,trim:seriesFinish?.seed%4||0,timber:site==='sarasate',
              balcony:false,blocked:1}
-           faces[j]={kind:'dwelling',style:'side',seed:edgeMark(b,j),side:-1,house:'white',reach:.17,tint,module}
+           faces[j]={kind:'dwelling',style:'side',seed:edgeMark(b,j),side:-1,house:'white',reach:.17,tint:plain,module}
          }
          const face=faces[j]
          if(!face||face.style!=='side')continue
@@ -151,6 +152,8 @@ export function patioFinishes(map,buildings,fronts,plans){
    const tint=fronts.finishes.get(parent)?.tint||covers.get(parent).body
    for(const face of Object.values(fronts.get(b)||{}))face.tint=tint
  }
+ // The shared finish stays as it is: only the walls of that house change.
+ for(const [b,{own,body}] of covers)if(own)for(const face of Object.values(fronts.get(b)||{}))face.own=body
 }
 
 export function terracedPlots(map,obstacles=[],parked=[]){
