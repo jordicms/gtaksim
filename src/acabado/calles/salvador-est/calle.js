@@ -2,11 +2,10 @@ import {caras} from './caras.js'
 import {tramo} from '../terra/tramo.js'
 import {masia} from '../terra/aparte.js'
 import {quitando} from '../bocas/boca.js'
-import vista from './vista.js'
 
 // Carles Salvador, de Leopoldo Querol a Évian. El juego pinta esta vía de corrido, sin medir: el eje es el de los datos.
 export default tramo({
- id:'salvador-est',nombre:'Carrer de Carles Salvador, tramo este',via:'Carles Salvador',caras:quitando(caras,masia),vista,
+ id:'salvador-est',nombre:'Carrer de Carles Salvador, tramo este',via:'Carles Salvador',caras:quitando(caras,masia),
  zona:[-897,-814,342,415],relleno:1.5,
  vias:[23946286],
  locales:{direccion:/Salvador, (7|11)(?!\d)/},
