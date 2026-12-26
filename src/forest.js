@@ -7,7 +7,7 @@ import {random} from './geo.js'
 // Una lámina con las cuatro siluetas. Los planos cruzados se ven desde cualquier lado.
 export const treeAtlas=siluetas
 export function silhouettes(kind){
- const s=new Surface(),shrub=kind==='scrub'||kind==='naranjo',orchard=kind==='orchard',spire=kind==='cypress'
+ const s=new Surface(),shrub=kind==='scrub'||kind==='naranjo'||kind==='buganvilla',orchard=kind==='orchard',spire=kind==='cypress'
  const radius=shrub?.81:orchard?.756:spire?.25:.565
  for(let j=0;j<3;j++){
   const a=j*Math.PI/3
@@ -29,7 +29,8 @@ export const species={
  cypress:{model:'Cipres',scale:1/6.04,radius:.246,range:.43},
  scrub:{model:'Seto',scale:.94,radius:1.13,range:.265},
  // Frutal de copa redonda y baja, casi hasta el suelo.
- naranjo:{model:'Seto',scale:.94,radius:1.13,range:.3}
+ naranjo:{model:'Seto',scale:.94,radius:1.13,range:.3},
+ buganvilla:{model:'Flor',scale:.94,radius:1.13,range:.4}
 }
 
 export function woodland(onCompile,props){
@@ -93,8 +94,9 @@ export function woodland(onCompile,props){
      if(kind==='scrub'){tint.r*=.86;tint.g*=.74;tint.b*=.78}
      tmp.scale.set(h*width,h,h*width);tmp.updateMatrix()
      low.setMatrixAt(n-1-i,tmp.matrix)
-     low.setColorAt(n-1-i,tint)
-     if(type.model==='Seto')tmp.position.y+=h*.47
+     // De lejos usa la silueta de la mata, teñida del color de la flor.
+     low.setColorAt(n-1-i,kind==='buganvilla'?new T.Color(2.1*shade,.5*shade,1.7*shade):tint)
+     if(type.model==='Seto'||type.model==='Flor')tmp.position.y+=h*.47
      tmp.scale.multiplyScalar(type.scale);tmp.updateMatrix()
      model.setMatrixAt(i,tmp.matrix);model.setColorAt(i,tint)
     })

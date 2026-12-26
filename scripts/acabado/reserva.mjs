@@ -3,6 +3,7 @@
 // en cuántos sitios las hojas que harían falta pasan del tope de RESERVA
 // (src/acabado/fachada/tramo.js).
 //   node scripts/acabado/reserva.mjs [id de la calle|todas] [pc|movil]
+// Con TODAS=1 cuenta también, en el móvil, las fachadas que dan la espalda.
 import {readFileSync} from 'node:fs'
 import {simulation} from '../../src/sim.js'
 import {survey} from '../../src/survey.js'
@@ -10,7 +11,7 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {compactar} from '../../src/acabado/fachada/malla.js'
-import {fachadasDe,funde,alcance,relego,relegada,acorta,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
+import {fachadasDe,funde,alcance,relego,relegada,deEspaldas,acorta,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2]==='todas'?undefined:process.argv[2],solo=process.argv[3],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -29,14 +30,14 @@ for(const f of casas){
 }
 console.log(`${casas.length} fachadas (${casas.filter(f=>f.spec.estimado).length} estimadas) · triángulos en total: lejana ${tri[0]}, ligera ${tri[1]}, completa ${tri[2]} · ms: ligera ${ms[0].toFixed(0)}, completa ${ms[1].toFixed(0)}`)
 const lejosDe=(f,x,z)=>{const a=(x-f.o[0])*f.u[0]+(z-f.o[2])*f.u[2],b=(x-f.o[0])*f.u[2]-(z-f.o[2])*f.u[0];return Math.hypot(Math.max(0,Math.abs(a)-f.mitad),b)}
-const espalda=(f,x,z)=>(x-f.o[0])*f.v[0]+(z-f.o[2])*f.v[2]<-1.5
+const delante=(f,x,z)=>(x-f.o[0])*f.v[0]+(z-f.o[2])*f.v[2]
 // Las casas por casillas de 60 m, para no mirar la ciudad entera desde cada punto.
 const caja=new Map(),kk=(x,z)=>Math.floor(x/60)+','+Math.floor(z/60)
 for(const f of casas){const k=kk(f.o[0],f.o[2]);caja.has(k)?caja.get(k).push(f):caja.set(k,[f])}
 const deCaja=(x,z,r)=>{const l=[];for(let i=Math.floor((x-r)/60);i<=Math.floor((x+r)/60);i++)for(let j=Math.floor((z-r)/60);j<=Math.floor((z+r)/60);j++)l.push(...caja.get(i+','+j)??[]);return l}
 for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(solo!=='pc'||donde!=='movil'){
  const {lejos,media,cerca}=alcance(donde==='movil'),{levanta:H}=HOLGURA,pico={},hojas=[[],[]],r=RESERVA[donde],sitio={},faltan={}
- let piezas=0,puntos=0,matrices=0,sinTira=0
+ let maximo=[0],piezas=0,puntos=0,matrices=0,sinTira=0
  const pesos=[],comun=donde==='movil',lamina=pesoLamina(r.huellas,comun)
  const visto=new Set()
  for(const c of suyas)if(!id||c.id===id)for(let {x0:x,x1}=de(c);x<=x1;x+=12)for(let {z0:z,z1}=de(c);z<=z1;z+=12){
@@ -48,7 +49,9 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
    const aqui=presentes(junto.filter(f=>lejosDe(f,x,z)<AQUI))
    const q={},w=[0,0];let n=0
    for(const f of deCaja(x,z,lejos+H[1]+60)){
-     const m=lejosDe(f,x,z)*acorta(f.calles,donde==='movil'),d=relegada(f.calles,aqui,espalda(f,x,z))?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
+     // Cuenta también las que aguantan entre los dos márgenes.
+     const v=delante(f,x,z);if(donde==='movil'&&!process.env.TODAS&&deEspaldas(v))continue
+     const m=lejosDe(f,x,z)*acorta(f.calles,donde==='movil'),d=relegada(f.calles,aqui,v<-1.5)?relego(m):m,van=donde==='movil'?[0,d<lejos+H[1],0]:[d<lejos+H[0]&&d>media-14,d<media+H[1],d<cerca+H[2]]
      van.forEach((si,k)=>{if(si){for(const [m,l] of Object.entries(f[donde][k])){const p=q[m]??=[0,0,0];p[0]+=l[0];p[1]+=l[1];p[2]++}n++;if(k<2)w[!k||f.alto<6?1:0]+=Math.max(8,Math.min(48,Math.ceil(f.largo*(k?5:3)/4)*4))}})
    }
    piezas=Math.max(piezas,n);w.forEach((v,k)=>hojas[k].push(v))
@@ -59,6 +62,7 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
    // Lo bajo también cabe en una tira alta que sobre; lo alto, solo en las suyas.
    const [altas,bajas]=w.map(v=>v/1024);if(altas>r.huellas[0]||bajas>r.huellas[1]+Math.max(0,r.huellas[0]-altas))sinTira++
    for(const m in q){const p=pico[m]??=[0,0];if(q[m][0]>p[0])sitio[m]=c.id+' '+Math.round(x)+','+Math.round(z);p[0]=Math.max(p[0],q[m][0]);p[1]=Math.max(p[1],q[m][1])}
+   if(!(peso<=maximo[0]))maximo=[peso,Math.round(x)+','+Math.round(z)]
    pesos.push(peso);if(peso>r.tope)faltan[c.id]=(faltan[c.id]??0)+1
  }
  const k=v=>(v/1000).toFixed(1)
@@ -66,6 +70,6 @@ for(const donde of ['ordenador','movil'])if(solo!=='movil'||donde==='movil')if(s
  for(const [m,[v,i]] of Object.entries(pico)){const s=r[m];console.log(`  ${m.padEnd(9)} vértices ${k(v)}k · índices ${k(i)}k · hojas de ${k(s[0])}k · en ${sitio[m]}`)}
  pesos.sort((a,b)=>a-b);const mb=f=>(pesos[Math.min(pesos.length-1,Math.floor(pesos.length*f))]/1e6).toFixed(1)
  const tiras=hojas.map(l=>Math.ceil(l.reduce((a,b)=>Math.max(a,b),0)/1024))
- console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')} · ${sinTira} puntos con alguna casa sin huella\n  memoria: ${mb(.5)} MB en un sitio corriente, ${mb(.95)} en los cargados, ${mb(1)} harían falta en el peor · tope ${(r.tope/1e6).toFixed(1)} · aparte, ${(matrices/1e6).toFixed(1)} de matrices en el peor`)
+ console.log(`  huellas   ${tiras.join(' + ')} tiras de ${r.huellas.join(' + ')} · ${sinTira} puntos con alguna casa sin huella\n  memoria: ${mb(.5)} MB en un sitio corriente, ${mb(.95)} en los cargados, ${mb(1)} harían falta en el peor, ${maximo[1]} · tope ${(r.tope/1e6).toFixed(1)} · aparte, ${(matrices/1e6).toFixed(1)} de matrices en el peor`)
  console.log(`  no cabe todo en ${Object.values(faltan).reduce((a,b)=>a+b,0)} de ${puntos} puntos: ${Object.entries(faltan).sort((a,b)=>b[1]-a[1]).map(q=>q.join(' ')).join(' · ')}`)
 }
