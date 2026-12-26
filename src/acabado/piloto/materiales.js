@@ -2,6 +2,7 @@ import * as T from 'three'
 import {random} from '../../geo.js'
 import {extend,inject} from '../../graphics/materials/shader.js'
 import {vivero} from './zona.js'
+import {tapia} from '../ligero/tapia.js'
 import {terreno,terrenoGLSL,pesoGLSL} from './terreno.js'
 import {firmes,uniformesSuelo} from '../suelo/firmes.js'
 
@@ -106,6 +107,7 @@ export function materiales(altura){
      `)
    })
  }
+ vivero.tapia=m=>tapia(m,sumar)
  // Lo que ya está en la escena. Las paredes por sectores llegan después y
  // pasan por `pared`, que se engancha donde se compilan.
  const vistos=new WeakSet()

@@ -69,6 +69,7 @@ import torrePlaca from './torre-placa/calle.js'
 import torreAlameda from './torre-alameda/calle.js'
 import torreBaix from './torre-baix/calle.js'
 import torreDalt from './torre-dalt/calle.js'
+import {ligeras} from '../ligero/indice.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -79,4 +80,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  torreAlameda,torreBaix,torreDalt,maritimTorre,torrePlaca,
  ferrandisCorte,perisBaix,perisDalt,perisSud,
  corteNord,corteMig,corteBaix,corteSud,sarthouDalt,sarthouMig,sarthouBaix,clotNord,clotSud,
- romeretsDalt,romeretsBaix]
+ romeretsDalt,romeretsBaix,
+ ...ligeras]

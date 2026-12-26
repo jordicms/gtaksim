@@ -10,11 +10,14 @@ export function pesoEn(x,z,marco,m=margen){
  const t=Math.min(1,Math.max(0,1-falta(x,z,marco)/m))
  return t*t*(3-2*t)
 }
-export function peso(x,z,m=margen){
+export function peso(x,z,m=margen,propias=false){
  let p=0
- for(const c of calles)p=Math.max(p,pesoEn(x,z,c.marco,m))
+ for(const c of calles)if(!propias||!c.ligera)p=Math.max(p,pesoEn(x,z,c.marco,m))
  return p
 }
+// Solo las calles con ficha propia. En una urbanización ligera, los árboles y las
+// aves se quedan como estaban: sueltos costaban más que las fachadas.
+export const pesoPropio=(x,z,m=margen)=>peso(x,z,m,true)
 export const enAlguna=(x,z,m=0)=>calles.some(c=>falta(x,z,c.marco)<m)
 // Marcos que tocan un cuadrado de lado l.
 export const rozan=(x,z,l,m=0,de=c=>c.marco)=>calles.filter(c=>{const q=de(c);return q&&x<q.x1+m&&x+l>q.x0-m&&z<q.z1+m&&z+l>q.z0-m})
@@ -22,4 +25,5 @@ export const rozan=(x,z,l,m=0,de=c=>c.marco)=>calles.filter(c=>{const q=de(c);re
 // sin la prueba, `huerto` vale null y se montan con el resto como siempre.
 // `tierra` añade su sombreado al terreno por sectores.
 // `levantar` recibe los edificios de cada sector con sus medidas ya resueltas.
-export const vivero={huerto:null,levantar:null,tierra:null}
+// `tapia` pone enfoscado a los cierres de las fincas.
+export const vivero={huerto:null,levantar:null,tierra:null,tapia:null}

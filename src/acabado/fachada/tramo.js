@@ -17,7 +17,11 @@ const suyas=calles.filter(c=>c.fachadas),caras={},propias=Object.assign({},...su
 // Alzados que el registro no tiene y la ficha de la calle apunta a mano.
 const alzados=Object.assign({},...suyas.map(c=>c.fachadas.alzados))
 const calleDe=new Map()
-for(const c of suyas)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+// Las urbanizaciones ligeras tienen miles: `desde` lee solo las del cuadro pedido.
+const ligeras=suyas.filter(c=>c.fachadas.desde)
+for(const c of suyas)if(!c.fachadas.desde)for(const [k,v] of Object.entries(c.fachadas.caras)){caras[k]=Math.min(v,caras[k]??1e9);calleDe.has(k)?calleDe.get(k).push(c):calleDe.set(k,[c])}
+const desdeDe=k=>{if(caras[k]!==undefined)return caras[k];for(const c of ligeras){const v=c.fachadas.desde(k);if(v!==undefined)return v}}
+const callesDe=k=>calleDe.get(k)??ligeras.filter(c=>c.fachadas.desde(k)!==undefined)
 // Dos calles paralelas a un paso no caben enteras a la vez, ni hace falta: la
 // cara que da la espalda, y la de una calle en la que no se está, piden sitio
 // como si quedase a más del doble. Se está en la calle a la que pertenecen casi
@@ -29,6 +33,9 @@ export function presentes(cerca){
  return new Set([...n].filter(([,v])=>v>max*.6).map(([c])=>c))
 }
 export const relegada=(suyas,aqui,espalda)=>espalda||!suyas.some(c=>aqui.has(c))
+// `fachadas.acorta` [ordenador, móvil]: una urbanización ligera cuenta sus metros
+// como si fuesen más, y cada versión llega menos lejos. Si es de dos, manda la otra.
+export const acorta=(suyas,small)=>Math.min(...suyas.map(c=>c.fachadas.acorta?.[small?1:0]??1))
 // Caras que una calle describe por su cuenta, sin estar en el registro medido.
 const descrita=(block,i,desde,[x,z]=block.p[i])=>{for(const {fachadas:{medir,marco:q}} of suyas)if(medir&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const s=medir(block,i,desde);if(s)return s}}
 const enMarco=(x,z,m=0)=>suyas.some(({fachadas:{marco:q}})=>x>=q.x0-m&&x<=q.x1+m&&z>=q.z0-m&&z<=q.z1+m)
@@ -88,7 +95,7 @@ export function fachadasDe(grupo){
    if(!enMarco(x,z))continue
    const suyas=[]
    for(let i=0;i<block.p.length;i++){
-     const desde=caras[claveDe(block,i)]
+     const desde=desdeDe(claveDe(block,i))
      if(desde===undefined)continue
      const a=axes(block,i),medido=block.elevations?.[i]
      // Un registro con piezas que aún no sabemos hacer se deja como estaba.
@@ -101,7 +108,7 @@ export function fachadasDe(grupo){
    for(const f of suyas){
      const losa=block.elevations?.[(f.i+1)%n]?.cornerSlab
      if(losa&&vecinas.has((f.i+1)%n)&&!f.spec.cornerSlab)f.spec={...f.spec,losaVecina:losa}
-     out.push(Object.assign(f,{vecinas,calles:calleDe.get(claveDe(block,f.i))}))
+     out.push(Object.assign(f,{vecinas,calles:callesDe(claveDe(block,f.i))}))
    }
  }
  return out
@@ -139,7 +146,13 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Casillas de 6 m para encontrar deprisa de quién es cada triángulo antiguo.
  const rejilla=new Map(),puestas=new Set(),casilla=(x,z)=>Math.floor(x/6)*4096+Math.floor(z/6)
- function levantar(grupo){
+ // Un sector lleno de casas tarda decenas de milisegundos en darse de alta: se
+ // apunta y se hace a ratos. Hasta acabar no se busca en mallas nuevas, porque
+ // cada una se mira una sola vez y tienen que estar todas sus casas.
+ const altas=[]
+ function* alta(grupo){for(let i=0;i<grupo.length;i+=3){apuntar(grupo.slice(i,i+3));yield}caduca=true}
+ const levantar=grupo=>{altas.push(alta(grupo))}
+ function apuntar(grupo){
    for(const f of fachadasDe(grupo)){
      // Un sector puede volver a cargarse: sus casas ya están apuntadas.
      const clave=claveDe(f.block,f.i)
@@ -151,14 +164,14 @@ export function tramo({scene,renderer,world},maps,small){
      const salvo=[...spec.signs??(spec.sign?[spec.sign]:[]),...spec.flag?[[spec.flag[0],spec.flag[1],.2,spec.flag[3]]]:[]].map(([t,y,w,h])=>[(t-.5)*2*mitad,y,w/2+.07,h])
      const f1=block.fronts?.[i]
      if(f1?.plate!=null)salvo.push([(platePosition(f1,2*mitad).t-.5)*2*mitad,level+.08,.69,.75])
-     const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined}
-     const c={f,block,i,spec,vida,m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
+     const vida={...propias[block.p[i].map(x=>x.toFixed(1)).join()],funde:small?funde:undefined,chalet:f.calles.every(c=>c.ligera)}
+     const c={f,block,i,spec,vida,corto:acorta(f.calles,small),m:undefined,o,u,v,salvo,alto:height,largo:2*mitad,muro:height-m.bajo,hecho:[0,0,0],falla:[0,0,0],donde:[null,null,null],triangulos:[0,0,0],lista:[0,0,0],hojas:[null,null],nivel:-1,ids:[[],[],[]],tapados:new Map(),d:1e9,q:1e9,
        // En una calle con mucha cuesta el muro viejo baja varios metros más que la casa.
        marco:{mitad,height,level,pie:Math.min(-4,(block.foot??block.base-3)-a.bottom-.5),tienda:m.tienda,fondo:m.fondo,arriba:m.arriba,atras:m.atras,falso:m.falso,
          nichos:m.logias.map(g=>[g.l-.12,g.r+.12,g.walkIn&&!g.n?-99:g.y-.2,g.t+.25,g.d+.15])}}
      // Fajas del registro más anchas que su muro: sobresalían por los lados.
      c.marco.fajas=(spec.patches||[]).filter(q=>q[1]>2*mitad+.1).map(([t,w,y,h])=>[(t-.5)*2*mitad,w/2+.03,y-.02,y+h+.02])
-     casas.push(c);proximas=null
+     casas.push(c)
      const ancho=Math.max(mitad,...c.marco.fajas.map(q=>Math.abs(q[0])+q[1])),pasos=Math.ceil(ancho)+1
      for(const z of [-2,1.5])for(let j=-pasos;j<=pasos;j++){
        const s=j/pasos*(ancho+1),k=casilla(o.x+u.x*s+v.x*z,o.z+u.z*s+v.z*z),l=rejilla.get(k)
@@ -168,12 +181,12 @@ export function tramo({scene,renderer,world},maps,small){
  }
  // Las que pueden hacer falta desde aquí. Se repasa al avanzar unos metros, así
  // que el resto de la ciudad no cuesta nada en cada cuadro.
- let proximas=null
+ let proximas=null,caduca=false
  let aqui=new Set()
  const visto=new T.Vector3(1e9,0,0),RADIO=lejos+HOLGURA.suelta[small?1:0]+14
  function alrededor(){
-   if(proximas&&Math.hypot(ojo.x-visto.x,ojo.z-visto.z)<12)return proximas
-   visto.copy(ojo)
+   if(proximas&&!caduca&&Math.hypot(ojo.x-visto.x,ojo.z-visto.z)<12)return proximas
+   visto.copy(ojo);caduca=false
    const antes=proximas??[]
    proximas=casas.filter(c=>Math.hypot(ojo.x-c.o.x,ojo.z-c.o.z)-c.marco.mitad<RADIO)
    for(const c of proximas)lejania(c)
@@ -408,7 +421,7 @@ export function tramo({scene,renderer,world},maps,small){
  function lejania(c){
    p.copy(ojo).sub(c.o)
    const u=p.dot(c.u),v=p.dot(c.v),du=Math.max(0,Math.abs(u)-c.marco.mitad)
-   c.d=Math.hypot(du,v)
+   c.d=Math.hypot(du,v)*c.corto
    c.q=relegada(c.f.calles,aqui,v<-1.5)?relego(c.d):c.d
    // De espaldas no se ve la cara; detrás de la cámara, tampoco nada.
    c.fuera=v<-1.5||c.d>40&&p.dot(frente)>c.marco.mitad+6
@@ -440,16 +453,16 @@ export function tramo({scene,renderer,world},maps,small){
  return {levantar,raiz,casas,lotes,lamina,
    // Para medir el coste de esta parte sola.
    activar(v){this.apagada=!v},
-   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length},
+   get pendientes(){return alrededor().filter(c=>c.q<lejos&&!c.hecho[0]&&!c.hecho[1]&&!vetada(c,0)).length+cola.length+listas.length+altas.length},
    get bytes(){return cuenta.usado},
    actualizar(camera,activa,rhythm){
-     if(!casas.length)return
+     if(!casas.length&&!altas.length)return
      activa=activa&&!this.apagada
      ojo.copy(camera.position);camera.getWorldDirection(frente)
      // Lejos de las calles no hay nada que hacer.
      const lista=alrededor()
-     if(!lista.length&&!cola.length)return
-     if(!(cuadro++%20)||ritmo.prisa)repasar()
+     if(!lista.length&&!cola.length&&!altas.length)return
+     if((!(cuadro++%20)||ritmo.prisa)&&!altas.length)repasar()
      let faltan=false
      if(cuadro%4===1||activa!==activas){
        activas=activa
@@ -472,7 +485,8 @@ export function tramo({scene,renderer,world},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length>8?small?4:9:small?.8:1.2))
+       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
+       while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
        while((busca||cola.length)&&performance.now()<fin){
          busca??=buscar(cola.shift(),vistos)
          if(busca.next().done)busca=null
