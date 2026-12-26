@@ -77,7 +77,7 @@ import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
 import * as T from 'three'
 import {Batch,Surface,ball,box,seto,tube,cone,grain,masonry,label,sky,texture,tau,PI,sin,cos,contactPatch} from './art.js'
-import {lineX,random,rect,nearRoad,dist,buildingIndex} from './geo.js'
+import {lineX,random,rect,nearRoad,dist,segment,buildingIndex} from './geo.js'
 
 export function buildWorld(scene,map,height,props,options={}){
   const signs=options.small?signCache():null
@@ -203,6 +203,9 @@ export function buildWorld(scene,map,height,props,options={}){
   }
   const main=map.roads.filter(r=>/Ferrandis|Avinguda de Barcelona/.test(r.name))
   const corridor=height.corridor
+  // Un seto de la avenida no cierra la calle que desemboca en ella.
+  const bocas=map.roads.filter(r=>!r.walk&&!main.includes(r)&&r.p.some(p=>main.some(m=>m.p.some(q=>dist(p,q)<9)))).flatMap(r=>r.p.slice(1).map((q,i)=>[r.p[i],q,r.w/2+.55]))
+  const tapaBoca=(x,z,u,v)=>[-4.5,-3,-1.5,0,1.5,3,4.5].some(t=>bocas.some(([a,b,m])=>segment(x+u*t,z+v*t,a,b).d<m))
   for(const road of map.roads){
     if(road.coastal||corridor?.route.has(road)||town?.kart&&road.kind==='raceway')continue
     const {w,p,walk}=road
@@ -308,6 +311,7 @@ export function buildWorld(scene,map,height,props,options={}){
           for(const k of [-1,1]){
            const ux=x-k*dz/l*(side+1.3),uz=z+k*dx/l*(side+1.3)
            const rot=-Math.atan2(dz,dx)
+           if(tapaBoca(ux,uz,dx/l,dz/l))continue
            block('#e8dfbf',ux,.23,uz,9,.72,.44,rot)
            add(seto,'#61803b',ux,.77,uz,8.9,.61,.66,rot)
            if(k===1&&d%26===5){
