@@ -37,7 +37,7 @@ function ingletes(block,i,vecinas){
  const enA=punta(A,p[(q+n-1)%n],q-1),enB=punta(B,p[(q+2)%n],q+1)
  return side<0?[enB,enA]:[enA,enB]
 }
-function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
+function medidas(block,i,spec,{vecinas=new Set(),desde=0,calles}={}){
  const a=axes(block,i),{length,level,levels,height,at}=a,shop=block.fronts?.[i],mitad=length/2
  // Un hueco de bajo que cae sobre un local sobra: ahí manda el dibujo del local.
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
@@ -45,6 +45,8 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  const cuesta=pies[ladoDe(block,i)],bajo=tienda?level:block.overhang?0:cuesta?-cuesta/10:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
  // En cuesta el muro sigue hasta el cimiento, como en el dibujo de siempre.
  const pie=tienda||block.overhang?bajo:Math.min(bajo,(block.foot??block.base-3)-a.bottom)
+ // En el campo, un muro que baja por la ladera va sin faja ni salpicadura: lo cubrirían entero.
+ const limpio=bajo<-.75&&!!calles?.some(c=>c.suelo?.campo)
  const huecos=[],vuelos=[],logias=[]
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
@@ -94,7 +96,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const q of spec.crosses||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.2)
  for(const q of spec.ledges||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.4)
  vuelos.push([-mitad-.3,mitad+.3,height-.17,height+.2,(spec.plain?.1:(spec.eave??.23)+.08)])
- return {a,mitad,bajo,pie,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
+ return {a,mitad,bajo,pie,limpio,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
 // La pizarra se apunta con el color de su lámina antigua, que era casi negra:
@@ -176,9 +178,9 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    if(fino)w([[h.l,h.b,0],[h.r,h.b,0],[h.r,h.b,d],[h.l,h.b,d]])
  }
  yield
- if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo:pie,esq,teñido})
+ if(zocalo)basamento(k,{spec,piedra:vida.piedra,zocalo,mitad,huecos,r,cal,bajo:pie,esq,teñido})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
+ else if(bajo<.3&&!m.limpio&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
  for(const [t,w,y,h,claro,name] of spec.patches||[]){
    const c=spec.reales?.[claro]??(name==='mamposteria'?teñido(name,claro):claro)
@@ -263,8 +265,8 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 }
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
-function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq,teñido}){
- const [claro,,name]=spec.dado,c=spec.reales?.[claro]??teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+function basamento(k,{spec,piedra,zocalo,mitad,huecos,r,cal,bajo,esq,teñido}){
+ const [claro,,name]=spec.dado,c=piedra??spec.reales?.[claro]??teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
@@ -418,7 +420,7 @@ function clima(k,u,y){
 // del arranque (B) y dónde está sano el enlucido (A). Los churretes salen de
 // dónde están los vuelos; los desconchones, de la humedad y de cada casa.
 const BASTO=[16,26]
-function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,spec,W=48,H=72){
+function huella({a:{level},volado,limpio,mitad,bajo,huecos,logias,vuelos,luz},r,height,spec,W=48,H=72){
  const [w,h]=BASTO,px=new Uint8Array(W*H*4),alto=height-bajo,L=2*mitad,suma=new Float32Array(W*H),roto=new Float32Array(W*H)
  const grueso=new Float32Array(w*h)
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)grueso[j*w+i]=luz(-mitad+i/(w-1)*L,bajo+j/(h-1)*alto,.002,0,0,1)
@@ -444,7 +446,7 @@ function huella({a:{level},volado,mitad,bajo,huecos,logias,vuelos,luz},r,height,
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
    const y=bajo+(j+.5)/H*alto,q=(j*W+i)*4,a=(i+.5)/W*(w-1),b=(j+.5)/H*(h-1),i0=Math.min(w-2,a|0),j0=Math.min(h-2,b|0),f=a-i0,g=b-j0
    const e=(grueso[j0*w+i0]*(1-f)+grueso[j0*w+i0+1]*f)*(1-g)+(grueso[(j0+1)*w+i0]*(1-f)+grueso[(j0+1)*w+i0+1]*f)*g
-   const pie=bajo<1&&!volado?Math.max(0,y):9
+   const pie=bajo<1&&!limpio&&!volado?Math.max(0,y):9
    px[q]=255*e*(1-.42*Math.exp(-pie/.28));px[q+1]=255*Math.min(1,suma[j*W+i]);px[q+2]=255*Math.max(0,1-pie/.7);px[q+3]=255*(1-Math.min(1,roto[j*W+i]))
  }
  return px

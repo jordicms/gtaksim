@@ -151,6 +151,21 @@ import escolaSud from './escola-sud/calle.js'
 import oasis from './oasis/calle.js'
 import apostol from './apostol/calle.js'
 import apostolNord from './apostol-nord/calle.js'
+import conventDesert from './convent-desert/calle.js'
+import desertRestaurant from './desert-restaurant/calle.js'
+import capella from './capella/calle.js'
+import sigalero from './sigalero/calle.js'
+import camiCementeri from './cami-cementeri/calle.js'
+import montecasim from './montecasim/calle.js'
+import camp868 from './camp-868/calle.js'
+import desertNau from './desert-nau/calle.js'
+import gurugu from './gurugu/calle.js'
+import nauTorreta from './nau-torreta/calle.js'
+import diposit from './diposit/calle.js'
+import barranquet from './barranquet/calle.js'
+import bruno from './bruno/calle.js'
+import casaExercicis from './casa-exercicis/calle.js'
+import laBartola from './la-bartola/calle.js'
 import estatutNord from './estatut-nord/calle.js'
 import estatutMig from './estatut-mig/calle.js'
 import estatutSud from './estatut-sud/calle.js'
@@ -302,6 +317,10 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  // Edificios públicos, ocio y alojamiento.
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
+ // Edificios grandes sueltos.
+ conventDesert,desertRestaurant,capella,sigalero,camiCementeri,montecasim,camp868,desertNau,gurugu,nauTorreta,diposit,barranquet,
+ // La Bartola y El Refugi, lo que no son viviendas.
+ bruno,casaExercicis,laBartola,
  // Lo que quedaba del casco.
  estatutNord,estatutMig,estatutSud,oliveresNord,oliveresSud,aguedaSud,aguedaNord,oliver,
  dolorsSud,trinquet,pau,barbera,chornet,

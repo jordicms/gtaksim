@@ -129,16 +129,18 @@ export function orientar(...a){const g=orientando(...a);while(!g.next().done);}
 // Por pasos, para hacerlo al acercarse sin que se note.
 export function* orientando(geometry,ejes,calzada=false){
  if(!geometry.boundingBox)geometry.computeBoundingBox()
- const {min,max}=geometry.boundingBox,marcos=calles.map(c=>c.marco).filter(m=>max.x>m.x0-margen&&min.x<m.x1+margen&&max.z>m.z0-margen&&min.z<m.z1+margen)
+ const {min,max}=geometry.boundingBox,juntas=calles.filter(({marco:m})=>max.x>m.x0-margen&&min.x<m.x1+margen&&max.z>m.z0-margen&&min.z<m.z1+margen),marcos=juntas.map(c=>c.marco),campo=!calzada&&juntas.some(c=>c.suelo?.campo)
  const {position:p,color,index}={...geometry.attributes,index:geometry.index},n=index?index.count:p.count
  const calle=new Float32Array(p.count*4),borde=new Float32Array(p.count*2)
  const v=i=>index?index.getX(i):i
+ // En el campo (`suelo.campo`) lo que no es calzada se queda como estaba: un camino de tierra no lleva losas.
+ const deCampo=(x,z)=>juntas.every(c=>c.suelo?.campo||falta(x,z,c.marco)>=margen)
  for(let i=0,vuelta=1;i<n;i+=3){
    if(!(vuelta++%250))yield
    const q=[v(i),v(i+1),v(i+2)]
    let cx=0,cz=0
    for(const j of q){cx+=p.getX(j)/3;cz+=p.getZ(j)/3}
-   if(!marcos.some(m=>falta(cx,cz,m)<margen))continue
+   if(!marcos.some(m=>falta(cx,cz,m)<margen)||campo&&deCampo(cx,cz))continue
    const c=[color.getX(q[0]),color.getY(q[0]),color.getZ(q[0])]
    // El adoquín también es calzada, aunque vaya con las aceras: si no, en un
    // cruce se lo quedaba la acera de la calle de al lado.
