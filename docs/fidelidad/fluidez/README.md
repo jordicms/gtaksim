@@ -131,3 +131,17 @@ El aviso `THREE.Color: Unknown color madera` salía de una sola pieza: la puerta
 | Puerta de la cochera 4786 | blanca | `nogal`, marrón madera |
 
 El tono exacto es estimado: la ficha solo decía que era de madera. `test/parcelas-h-centro.test.mjs` comprueba los colores de esta zona. No lleva parámetro para apagarlo, porque es una corrección y no cambia la velocidad.
+
+## El trazado hecho al compilar: no compensa
+
+Se ha pesado lo que devuelve `survey` guardado como texto y comprimido, sin tocar el juego.
+
+| | Comprimido |
+|---|---|
+| El mapa que ya se descarga | 1,67 MB |
+| El trazado entero, además del mapa | unos 7,3 MB |
+| De eso, las vías (`viario`) | 5,1 MB |
+| De eso, los obstáculos | 1,6 MB |
+
+- Lleva más de 24.000 funciones dentro, sobre todo en las vías y los retranqueos. No se pueden guardar: habría que volver a crearlas al arrancar.
+- Mirar qué casas toca cada zona (`cerca`, en `src/viario/lote.js`) es un 15 % del trazado en Node. Esa lista sí sería pequeña. No está hecha: antes hay que medir en el navegador si se nota.
