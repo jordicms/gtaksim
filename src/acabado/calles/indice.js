@@ -215,6 +215,13 @@ import martos from './martos/calle.js'
 import albacete from './albacete/calle.js'
 import jucar from './jucar/calle.js'
 import santes from './santes/calle.js'
+import fuster from './fuster/calle.js'
+import tirado from './tirado/calle.js'
+import juanCarlosNord from './juan-carlos-nord/calle.js'
+import juanCarlosFinal from './juan-carlos-final/calle.js'
+import sardana from './sardana/calle.js'
+import camiVilaRoig from './cami-vila-roig/calle.js'
+import baladres from './baladres/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -246,4 +253,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  alacant,borriana,girona,lleida,terramar,hongria,cartaPobla,balma,domenec,albocasser,
  agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
  josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
+ fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres,
  ...ligeras]
