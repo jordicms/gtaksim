@@ -190,6 +190,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  escola,poligon,pavello,lidl,argentina,fabrica,cementeri,
  aquarama,fraresEdifici,escolaSud,oasis,apostol,apostolNord,
  // Norte y oeste del casco, y Montemolino.
-  vinya,santaRita,moscatell,alameda,raim,
-  alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich,
-  ...ligeras]
+ vinya,santaRita,moscatell,alameda,raim,
+ alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich,
+ ...ligeras]
