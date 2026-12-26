@@ -241,6 +241,8 @@ function componer(lotes,salida,cp,source,s){
  const volumes=lotes.get(cp)
  if(!volumes)throw Error('Parcela fuera del plano '+cp)
  const tone=aclara(color(s.tone),luz[s.obra]??0),trim=color(s.trim??tinta.hueso),wall=color(s.pared??tone)
+ // Lo aclarado para la lámina, con su color de verdad: lo usa el acabado en volumen.
+ const reales={};for(const [c,obra] of [[s.tone,s.obra],[s.zocalo?.[0],s.zocalo?.[2]],[s.bajo?.[0],s.bajo?.[2]]])if(c&&luz[obra])reales[aclara(color(c),luz[obra])]=color(c)
  s={...s,tone,mirador:s.mirador&&color(s.mirador)}
  const scenes=volumes.map(v=>({v,runs:lienzos(v)}))
  const street=scenes.flatMap(({v,runs})=>runs.filter(r=>'sStf'.includes(r.c)).map(r=>({v,r})))
@@ -291,7 +293,7 @@ function componer(lotes,salida,cp,source,s){
    let first=true
    for(const i of keys){
      const f=faces[i]??{tone:look,ground:[],rows:[],rails:[],boxes:[],loggias:[]},{cara={}}=f
-     const spec={...blank(f.tone),trim}
+     const spec={...blank(f.tone),trim,...Object.keys(reales).length&&{reales}}
      if(f.facade){
        const l=span(v.ring[i],v.ring[(i+1)%n]),rims=l>1.1
        if(!own.liso&&rims)delete spec.plain

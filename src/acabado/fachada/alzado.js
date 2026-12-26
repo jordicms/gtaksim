@@ -42,6 +42,8 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  const suelo=(spec.ground||[]).filter(([t,w])=>!shop?.stores?.some(s=>t*length+w/2>s.left+.1&&t*length-w/2<s.right-.1))
  const tienda=!spec.ground&&!!shop
  const bajo=tienda?level:block.overhang?0:Math.max(-.75,(block.foot??block.base-3)-a.bottom)
+ // En cuesta el muro sigue hasta el cimiento, como en el dibujo de siempre.
+ const pie=tienda||block.overhang?bajo:Math.min(bajo,(block.foot??block.base-3)-a.bottom)
  const huecos=[],vuelos=[],logias=[]
  for(let n=0;n<levels;n++)for(const slot of n?rows(spec,n):suelo){
    const o=opening(slot,a,n,spec)
@@ -91,7 +93,7 @@ function medidas(block,i,spec,{vecinas=new Set(),desde=0}={}){
  for(const q of spec.crosses||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.2)
  for(const q of spec.ledges||[])if(q[2]+q[3]>height)sube(q[2]+q[3]-height+.1,.4)
  vuelos.push([-mitad-.3,mitad+.3,height-.17,height+.2,(spec.plain?.1:(spec.eave??.23)+.08)])
- return {a,mitad,bajo,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
+ return {a,mitad,bajo,pie,volado:!!block.overhang,huecos,logias,balcones,curvos,miradores,vuelos,tienda,desde,fondo,arriba,atras,falso:spec.screen,esq}
 }
 export function semillaDe(block,i){return Math.round(Math.abs(block.p[i][0]*71+block.p[i][1]*13))}
 // La pizarra se apunta con el color de su lámina antigua, que era casi negra:
@@ -107,13 +109,15 @@ export function alzado(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
  return q.value
 }
 export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)){
- const {a,mitad,bajo,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
+ const {a,mitad,bajo,pie,huecos,logias,balcones,curvos,miradores,vuelos,esq}=m,{length,level,levels,height,at}=a
  const semilla=semillaDe(block,i),r=random(semilla),hoja=vida.hoja
- const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=spec.tone??'#e8dcc4'
+ // Algunos registros aclaran la piedra y el ladrillo para su lámina: aquí va el color de verdad.
+ const real=c=>spec.reales?.[c]??c
+ const zocalo=spec.dado?.[1]??0,cal=spec.trim??blanco,tono=real(spec.tone??'#e8dcc4')
  const luz=m.luz??=luzAmbiente([...huecos,...logias],vuelos),k=new Taller(a.point,luz,fino,vida.funde)
  const pared=spec.finish in aparejos?aplica(spec.finish):{m:REVOCO,de:[0,0]}
  // La mampostería vista es más oscura que el color que se apuntó para el muro.
- if(spec.finish==='mamposteria')pared.c=mezcla(tono,.72)
+ if(spec.finish==='mamposteria')pared.c=mezcla(tono,spec.reales?.[spec.tone]?.95:.72)
  // Lo mismo con el alicatado de cuadros: su lámina oscurecía el tono.
  if(spec.finish==='cuadro')pared.c=mezcla(tono,.7)
  const bandas=(spec.strips||[]).map(([t,w,c,name,lo=1,hi=levels])=>({l:at(t)-w/2,r:at(t)+w/2,b:level*lo,t:Math.min(height,level*hi),c:teñido(name,c),...name in aparejos?aplica(name):{m:REVOCO,de:[0,0]}}))
@@ -144,6 +148,7 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    }
  }
  abiertos.forEach(pon)
+ if(pie<bajo-.05)pon({...pared,c:zocalo&&spec.dado?.[2]?'#8f897d':pared.c??tono,p:[[-mitad,pie,0],[mitad,pie,0],[mitad,bajo,0],[-mitad,bajo,0]]})
  for(const h of huecos)if(h.name==='arco')enjutas(k,h,{...pared,c:h.b<zocalo&&h.t<=zocalo?spec.dado?.[2]?'#8f897d':tono:tono,uv:(u,y)=>marca([u,y])},cal)
  for(const h of huecos){
    const d=-hondo(h)-.05,o={c:h.n||!vida.recerco?spec.frame&&h.n?spec.frame:pared.m===REVOCO?tono:cal:cal,de:[0,0],...liso}
@@ -153,18 +158,23 @@ export function* porPasos(block,i,spec,vida={},fino=true,m=medidas(block,i,spec)
    if(fino)w([[h.l,h.b,0],[h.r,h.b,0],[h.r,h.b,d],[h.l,h.b,d]])
  }
  yield
- if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq})
+ if(zocalo)basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo:pie,esq})
  // Sin zócalo medido, casi todas llevan una faja de mortero en el arranque.
- else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo,c:mezcla(tono,.7),h:.2+r()*.22})
+ else if(bajo<.3&&!m.volado&&spec.ground&&pared.m===REVOCO&&r()<.72)rodapie(k,{mitad,huecos,logias,bajo:pie,c:mezcla(tono,.7),h:.2+r()*.22})
  // Aplacados y franjas del registro, partidos donde hay hueco.
- for(const [t,w,y,h,c,name] of spec.patches||[]){
+ for(const [t,w,y,h,claro,name] of spec.patches||[]){
+   const c=real(claro)
    if(m.tienda&&y+h<level)continue
    // Un vuelo repite a veces la faja de los bajos de su casa, una planta más arriba.
    if(m.volado&&w>2*mitad+.4)continue
-   let trozos=[[Math.max(-mitad,at(t)-w/2),Math.min(mitad,at(t)+w/2)]]
-   for(const q of agujeros)if(q.b<y+h&&q.t>y)trozos=trozos.flatMap(([l,d])=>d<=q.l||l>=q.r?[[l,d]]:[[l,q.l],[q.r,d]]).filter(([l,d])=>d-l>.04)
+   let trozos=[[Math.max(-mitad,at(t)-w/2),Math.min(mitad,at(t)+w/2),y,y+h]]
+   for(const q of agujeros)trozos=trozos.flatMap(z=>{
+     const [l,d,b,e]=z;if(d<=q.l||l>=q.r||e<=q.b||b>=q.t)return [z]
+     const i=Math.max(l,q.l),j=Math.min(d,q.r);return [[l,q.l,b,e],[q.r,d,b,e],[i,j,b,q.b],[i,j,q.t,e]]
+   }).filter(([l,d,b,e])=>d-l>.04&&e-b>.04)
    const {m:mat,...de}=name in aparejos?aplica(name):{m:PIEDRA}
-   for(const [l,d] of trozos){
+   for(const [l,d,y,e] of trozos){
+     const h=e-y
      // Chapa ondulada: los nervios los pone el sombreador, como en las persianas.
      if(name==='chapaVertical'){
        const paso=Math.max(.24,2*mitad/300),n=x=>(x+mitad)/paso
@@ -236,7 +246,7 @@ function rodapie(k,{mitad,huecos,logias,bajo,c,h}){
 
 // Zócalo de sillares: cada pieza con su canto, su tono y su pequeño resalto.
 function basamento(k,{spec,zocalo,mitad,huecos,r,cal,bajo,esq}){
- const [claro,,name]=spec.dado,c=teñido(name,claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
+ const [claro,,name]=spec.dado,c=teñido(name,spec.reales?.[claro]??claro),recercos=huecos.filter(h=>h.b<zocalo).map(h=>({l:h.l-.16,r:h.r+.16,b:h.b-.1,t:h.t+.16}))
  const libres=(q,min)=>{for(const h of recercos)q=q.flatMap(([l,t,b,y])=>{
    if(t<=h.l||l>=h.r||y<=h.b||b>=h.t)return [[l,t,b,y]]
    return [[l,Math.min(t,h.l),b,y],[Math.max(l,h.r),t,b,y],[Math.max(l,h.l),Math.min(t,h.r),h.t,y],[Math.max(l,h.l),Math.min(t,h.r),b,h.b]]
