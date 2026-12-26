@@ -324,5 +324,5 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  alacant,borriana,girona,lleida,terramar,hongria,cartaPobla,balma,domenec,albocasser,
  agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
  josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
- fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres]
+ fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres,
  ...ligeras]
