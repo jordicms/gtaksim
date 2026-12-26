@@ -188,6 +188,15 @@ import vilaReal from './vila-real/calle.js'
 import fraresOest from './frares-oest/calle.js'
 import fraresMig from './frares-mig/calle.js'
 import fraresEst from './frares-est/calle.js'
+import barraquesOest from './barraques-oest/calle.js'
+import barraquesEst from './barraques-est/calle.js'
+import barraquesSud from './barraques-sud/calle.js'
+import azahar from './azahar/calle.js'
+import felip from './felip/calle.js'
+import matildeOest from './matilde-oest/calle.js'
+import matildeEst from './matilde-est/calle.js'
+import jordi from './jordi/calle.js'
+import joseTarrega from './jose-tarrega/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -217,4 +226,6 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  tarregaEst,colonEst,albenizEst,evian,bodolz,
  // Entre Jaume I y Ferrandis: Cervantes, Ametlers, Quatre Vents, Vila-real y Frares.
  cervantesOest,cervantesEst,ametlers,quatreVents,vilaReal,fraresOest,fraresMig,fraresEst,
+ // Les Barraques, Felip II, Matilde Salvador y las que las unen.
+ barraquesOest,barraquesEst,barraquesSud,azahar,felip,matildeOest,matildeEst,jordi,joseTarrega,
  ...ligeras]
