@@ -13,6 +13,8 @@ export const propias={
    'casa-sergio'(m){for(const t of m.textos){t.z=56;t.max=330;t.fuente='italic bold 56px Georgia'}},
    'frutas-paradis'(m){const t=m.textos.find(t=>t.s==='PARADÍS');if(t){t.z=52;t.max=230;t.fuente='bold 52px Arial'}},
    'los-jijonencos-ferrandis-salvador'(m){const t=m.textos.find(t=>t.s==='JIJONENCOS');if(t){t.z=42;t.max=262;t.fuente='bold 42px Georgia'}},
+   // Cornisas rectas que se leían como toldos de lona; en cuatro tapaban el nombre.
+   ...Object.fromEntries(['bierzo-galicia','pizzeria-pinarlandia','bonterra-resort','hotel-vista-alegre','selma-junior','burger-king'].map(id=>[id,m=>{m.toldos=false}])),
    ...castello.modelo,
    ...terra.modelo,
    ...casco.modelo

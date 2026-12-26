@@ -209,6 +209,77 @@ import gimenoEst from './gimeno-est/calle.js'
 import eivissaOest from './eivissa-oest/calle.js'
 import eivissaEst from './eivissa-est/calle.js'
 import faro from './faro/calle.js'
+import vinya from './vinya/calle.js'
+import santaRita from './santa-rita/calle.js'
+import moscatell from './moscatell/calle.js'
+import alameda from './alameda/calle.js'
+import raim from './raim/calle.js'
+import alfonsXiii from './alfons-xiii/calle.js'
+import muntaner from './muntaner/calle.js'
+import tarregaGarcia from './tarrega-garcia/calle.js'
+import abril from './abril/calle.js'
+import fontArrufat from './font-arrufat/calle.js'
+import montemolinoDalt from './montemolino-dalt/calle.js'
+import montemolinoMig from './montemolino-mig/calle.js'
+import montemolinoBaix from './montemolino-baix/calle.js'
+import molinas from './molinas/calle.js'
+import vallejo from './vallejo/calle.js'
+import marinusRich from './marinus-rich/calle.js'
+import tramuntana from './tramuntana/calle.js'
+import gregal from './gregal/calle.js'
+import remolins from './remolins/calle.js'
+import pouet from './pouet/calle.js'
+import escoin from './escoin/calle.js'
+import teijeiro from './teijeiro/calle.js'
+import rafaelGil from './rafael-gil/calle.js'
+import bartolo from './bartolo/calle.js'
+import lasVegas from './las-vegas/calle.js'
+import europa from './europa/calle.js'
+import america from './america/calle.js'
+import africa from './africa/calle.js'
+import oceania from './oceania/calle.js'
+import ramonMarti from './ramon-marti/calle.js'
+import ibanezGarcia from './ibanez-garcia/calle.js'
+import asinOses from './asin-oses/calle.js'
+import tirant from './tirant/calle.js'
+import alacant from './alacant/calle.js'
+import borriana from './borriana/calle.js'
+import girona from './girona/calle.js'
+import lleida from './lleida/calle.js'
+import terramar from './terramar/calle.js'
+import hongria from './hongria/calle.js'
+import cartaPobla from './carta-pobla/calle.js'
+import balma from './balma/calle.js'
+import domenec from './domenec/calle.js'
+import albocasser from './albocasser/calle.js'
+import agulles from './agulles/calle.js'
+import pollosa from './pollosa/calle.js'
+import ullat from './ullat/calle.js'
+import bonetTarrega from './bonet-tarrega/calle.js'
+import almadrava from './almadrava/calle.js'
+import fontBartola from './font-bartola/calle.js'
+import fontParreta from './font-parreta/calle.js'
+import fontAgueda from './font-agueda/calle.js'
+import colombiaEst from './colombia-est/calle.js'
+import josepGarcia from './josep-garcia/calle.js'
+import masCastell from './mas-castell/calle.js'
+import miravet from './miravet/calle.js'
+import cremaller from './cremaller/calle.js'
+import gladiol from './gladiol/calle.js'
+import magnolia from './magnolia/calle.js'
+import octubre from './octubre/calle.js'
+import riuAnna from './riu-anna/calle.js'
+import martos from './martos/calle.js'
+import albacete from './albacete/calle.js'
+import jucar from './jucar/calle.js'
+import santes from './santes/calle.js'
+import fuster from './fuster/calle.js'
+import tirado from './tirado/calle.js'
+import juanCarlosNord from './juan-carlos-nord/calle.js'
+import juanCarlosFinal from './juan-carlos-final/calle.js'
+import sardana from './sardana/calle.js'
+import camiVilaRoig from './cami-vila-roig/calle.js'
+import baladres from './baladres/calle.js'
 
 export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,castelloMig,castelloCorts,castelloSud,ferrandisEurosol,ferrandis124,ferrandis152,santAntoni,esglesia,ajuntament,creus,
  sequiota,mestreSegarra,colon,tarrega,albeniz,sanguesa,cubells,desert,ilustracio,pere,gual,
@@ -244,4 +315,14 @@ export const calles=[santTomas,bayerSur,bayerNord,dolors,segarra,castelloNord,ca
  terrers,terrersOest,albaceteSud,lluisVives,sufera,xarq,vallet,
  // El Cid, Astoria, Gimeno Tomás, Eivissa y el Faro.
  cid,astoria,gimenoOest,gimenoMig,gimenoEst,eivissaOest,eivissaEst,faro,
+ // Norte y oeste del casco, y Montemolino.
+ vinya,santaRita,moscatell,alameda,raim,
+ alfonsXiii,muntaner,tarregaGarcia,abril,fontArrufat,montemolinoDalt,montemolinoMig,montemolinoBaix,molinas,vallejo,marinusRich,
+ // De la Torre a Voramar, entre las calles ya hechas.
+ tramuntana,gregal,remolins,pouet,escoin,teijeiro,rafaelGil,bartolo,
+ lasVegas,europa,america,africa,oceania,ramonMarti,ibanezGarcia,asinOses,tirant,
+ alacant,borriana,girona,lleida,terramar,hongria,cartaPobla,balma,domenec,albocasser,
+ agulles,pollosa,ullat,bonetTarrega,almadrava,fontBartola,fontParreta,fontAgueda,colombiaEst,
+ josepGarcia,masCastell,miravet,cremaller,gladiol,magnolia,octubre,riuAnna,martos,albacete,jucar,santes,
+ fuster,tirado,juanCarlosNord,juanCarlosFinal,sardana,camiVilaRoig,baladres]
  ...ligeras]

@@ -208,8 +208,8 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
    const g=s=>rumbo(e,Math.min(e.largo-.31,max(.31,s)))
    for(let s=paso(31,9);s<e.largo-.6;s+=31){const p=e.en(s,(round((D+s)/31)%2?1:-1)*min(1.62,e.w/2-1.2)+.12);if(!ajeno(e,p,.8))anadir(celda.redonda,p,r()*6,.72,.72,.015,{tono:.85+.2*r()})}
    for(const k of [-1,1]){
-     const de=(s,d)=>e.en(s,k*(e.borde(s,k)+d)),ok=(s,p)=>s>.5&&s<e.largo-.5&&!e.abierto(s,k)&&!ajeno(e,p,.6)&&libreCebra(p)
-     // Con rejilla corrida no hay sumideros sueltos.
+     const de=(s,d)=>e.en(s,k*(e.borde(s,k)+d)),ok=(s,p)=>s>.5&&s<e.largo-.5&&!e.abierto(s,k)&&(!suelo.sinSolera||e.fuera(s,k)>e.w/2+.5)&&!ajeno(e,p,.6)&&libreCebra(p)
+     // Con rejilla corrida no hay sumideros sueltos. Con `sinSolera`, donde no hay acera no hay tapas.
      if(!suelo.franjas)for(let s=paso(33,k>0?6:19);s<e.largo;s+=33){const p=de(s,-.17);if(ok(s,p))anadir(celda.sumidero,p,g(s),.66,.31,.014)}
      for(let s=paso(9.7,k>0?2.1:5.3);s<e.largo;s+=9.7){const p=de(s,1.02+.9*r());if(ok(s,p)&&!alcorques(p,.9))anadir(celda.agua,p,g(s),.24,.24,.022,{tono:.8+.3*r()})}
      for(let s=paso(41,k>0?14:30);s<e.largo;s+=41){const p=de(s,2.05);if(ok(s,p)&&!alcorques(p,1.1))anadir(celda.arqueta,p,g(s),.7,.7,.022,{tono:.85+.2*r()})}
