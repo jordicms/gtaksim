@@ -7,7 +7,8 @@ import {localesDe} from '../src/acabado/locales/indice.js'
 import {levantar} from '../src/acabado/locales/bajo.js'
 
 const calle=id=>calles.find(c=>c.id===id)
-const mias=calles.slice(calles.findIndex(c=>c.id==='estacio'))
+// Van seguidas en el índice; detrás pueden venir las de otra zona.
+const mias=calles.slice(calles.findIndex(c=>c.id==='estacio'),calles.findIndex(c=>c.id==='joanot-est')+1)
 const letra={pide:()=>({ancho:3,alto:.8,margen:.2,centro:0}),uv:()=>[0,0,1,1]}
 const locales=[]
 for(const [b,f] of retailBlocks(JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url)))).fronts){
