@@ -17,7 +17,7 @@ El «antes» es `394caf3f` con el acabado puesto.
 
 ## Hecho
 
-- **Cruce de la Vinya con Santa Àgueda:** el modelo del terreno del IGN (MDT05) da una rampa, sin escalera ni muro. La pendiente baja del 47 al 11 % a lo largo y del 54 al 17 % de través.
+- **Cruce de la Vinya con Santa Àgueda:** el modelo del terreno del IGN (MDT05) da una rampa, y la ortofoto del PNOA enseña asfalto continuo con paso de peatones: ni escalera ni muro. La pendiente baja del 47 al 11 % a lo largo y del 54 al 17 % de través.
 - **Piezas antiguas junto a las nuevas:** el acabado había dejado de reconocer parte de las farolas, bancos y bolardos que sustituye. Arreglado para todas las calles.
 - **Farolas, árboles y matas en la calzada:** pasan a su acera. Eran 33 farolas de 998 y 54 plantas de 62.232.
 - **N-340 al sur del hospital:** la tierra ya no asoma por encima del asfalto.
@@ -28,7 +28,7 @@ El «antes» es `394caf3f` con el acabado puesto.
 
 ## Estimado
 
-- El perfil del cruce sale del MDT05, de 5 m de malla. No se ha comparado con fotos a pie de calle.
+- El perfil del cruce sale del MDT05, de 5 m de malla. La pendiente exacta no se aprecia desde el aire.
 - La cota de la N-340 en los 45 m prolongados sigue el relieve del juego.
 - El ancho de copa de las dos araucarias.
 
