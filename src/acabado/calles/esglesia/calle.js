@@ -29,7 +29,7 @@ export default {
    // Lo que los datos dejan en tierra a los dos lados del templo.
    explanadas:[
      {p:[[7.9,18.9],[7.9,-13],[12.2,-13],[12.2,18.9]].map(q=>alMundo(...q))},
-     {p:[[12.2,-12.6],[12.2,-26],[-13,-26],[-13,-12.6]].map(q=>alMundo(...q)),tono:'#cfcac0'},
+     {p:[[12.2,-12.6],[12.2,-26],[-13,-26],[-13,-12.6]].map(q=>alMundo(...q)),tono:'#a3a19e'},
      {p:[[-7.9,18.9],[-13,18.9],[-13,-13],[-7.9,-13]].map(q=>alMundo(...q))}
    ]},
  montar:levantar({obra,nombres:['Sant Tomàs de Villanueva','Rellotge de Sant Tomàs'],marco,quita}),

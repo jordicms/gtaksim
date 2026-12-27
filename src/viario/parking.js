@@ -126,13 +126,26 @@ export function parkingLines({viario,strip,paint,asphalt,paving}){
      mark(q(-.08,.38),q(-.53,.61))
    }
    if(!angle)continue
+   // Las tres primeras plazas de la estación son de la policía local.
+   const policia=id===586081313&&row===undefined&&s<31.5
+   if(policia)reserva(strip,paint,p)
    const dx=Math.abs(width/2/Math.tan(angle)),sign=Math.sign(angle)
    for(const k of [-1,1]){
      const shift=k*step/2
      if(k>0&&viario.slots.some(v=>v.id===id&&v.row===row&&Math.abs(v.s-s-step)<.02))continue
      const a=move(p,axis,shift-dx,-sign*(width/2-.06))
      const b=move(p,axis,shift+dx,sign*(width/2-.06))
-     strip(paint,a,b,.101,0,.033,'#fffbed')
+     strip(paint,a,b,.101,0,.033,policia?'#dcb03f':'#fffbed')
    }
  }
+}
+
+// POLICIA en amarillo, a la boca de la plaza y de cara a la calzada.
+const trazos={P:[[0,0],[0,1],[1,1],[1,.5],[0,.5]],O:[[0,0],[0,1],[1,1],[1,0],[0,0]],L:[[0,1],[0,0],[1,0]],
+ I:[[.5,0],[.5,1]],C:[[1,1],[0,1],[0,0],[1,0]],A:[[0,0],[.5,1],[1,0],[.8,.4],[.2,.4]]}
+function reserva(strip,paint,[x,z]){
+ [...'POLICIA'].forEach((l,i)=>{
+   const q=([u,v])=>[x-1.72+v*.8,z-1.98+i*.31+u*.21],g=trazos[l]
+   for(let j=1;j<g.length;j++)strip(paint,q(g[j-1]),q(g[j]),.08,0,.045,'#dcb03f')
+ })
 }

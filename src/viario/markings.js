@@ -1,3 +1,4 @@
+import {isletaJaume} from './isletas.js'
 import {dist,move,yaw} from '../geo.js'
 import {lotAngle,lotPoint} from './sections.js'
 import {edge,opening} from './curbs.js'
@@ -177,6 +178,7 @@ export function markings({viario,strip,paint,paving,asphalt,height}){
      for(const k of [-1,1])dashes(move(a,turn,0,k*1.1),move(b,turn,0,k*1.1),.47,.51,.245,ivory,y+.018)
    }
  }
+ if(viario.runs.has(468909405))isletaJaume(line)
  for(const {p,a,enter,leave,id} of viario.marks){
    const span=leave-enter,n=Math.max(3,Math.round(span/.944))
    for(let i=0;i<n;i++){

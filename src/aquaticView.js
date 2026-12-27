@@ -70,7 +70,13 @@ function pavilion(view,walls){
  for(let i=-38;i<25;i+=2.61)b('#c8c9c4',i,1.37,v-.237,.127,.146,3.55)
  wall(-23.832,-.036,6.682,31.29,8.17,.23)
  wall(15.993,-.038,6.889,15.872,6.46,.21)
- glazing(k,0,.052,7.37,20.72,7.425,13,5)
+ glazing(k,0,.052,6.05,20.72,4.8,9,3)
+ // Faldón gris oscuro que vuela en curva sobre la cristalera.
+ for(let i=0;i<7;i++){
+   const a=i/7,c=(i+1)/7,z=q=>.12+2.5*(1-Math.cos(q*half*.86)),y=q=>8.5+2.62*Math.sin(q*half)
+   const dz=z(c)-z(a),dy=y(c)-y(a)
+   b(i%2?'#4b4f52':'#46494c',-1.5,(z(a)+z(c))/2,(y(a)+y(c))/2,46,Math.hypot(dz,dy)+.03,.09,0,Math.atan2(dz,dy))
+ }
  b(ochre,0,.085,3.669,15.998,.137,.263)
  for(const x of [-21.62,16.734]){
    const w=x<0?22.39:12.624
@@ -190,11 +196,16 @@ function pavements(view){
  // The path diverges gradually from the brick buildings. Using the
  // street centre line here would cause a gap behind the last tree.
  const lane=(x1,x2,z1,z2,w,color,y=.032)=>strip(paving,[x1,z1],[x2,z2],w,0,y,color,.03)
- lane(-747.1,-684.13,-80.213,-79.138,9.82,'#d29272')
+ lane(-747.1,-684.13,-80.213,-79.138,9.82,'#8f7468')
  lane(-684.23,-595.1,-80.31,-76.54,5.144,'#cf906d')
  const sports=kit(view,sportsDoor)
- sports.floor('#c98766',-7.94,4.36,63.541,9.45,.04,'#cc8d6a')
- for(const x of [-11.42,11.42])sports.floor('#e7c2a5',x,4.392,.127,8.82,.046)
+ sports.floor('#896e62',-7.94,4.36,63.541,9.45,.04,'#8f7468')
+ // Hiedra a ras bajo los plátanos, a la izquierda de la entrada, con su seto y
+ // el murete gris. Se puede atravesar.
+ sports.floor('#5f7440',-22.6,7.2,20.6,4.7,.052,'#6b7f49')
+ for(let j=0;j<44;j++)sports.seto(['#6d8148','#5d7340','#7c8a50'][j%3],-32.4+j%22*.92,5.4+(j<22?0:2.1)+.7*Math.sin(j*2.4),.13,1.15,.26,1.2,j)
+ for(let j=0;j<20;j++)sports.seto('#4f6638',-32.2+j*.96,4.72,.45,1.06,.95,.62,0)
+ sports.b('#8d9190',-28.4,9.72,.2,8.6,.42,.34)
  const patio=kit(view,[-652.93,-74.26,.092])
  patio.floor('#cd8062',.193,-.217,15.26,12.42,.046,'#d28766')
  for(let j=0;j<20;j++)patio.floor('#ddad91',.194,j*.58-5.975,14.881,.024,.054)
@@ -367,9 +378,14 @@ function prop(view,item,sign,wall){
 export function aquaticView(view,items){
  const forms=streetFrame(view)
  const walls=brickwork(view,poolDoor,'#edd3ac')
+ // El pabellón es de bloque blanco, con las hiladas marcadas cada metro y medio.
+ const bloque={at:({b})=>(x,z,y,w,h,d)=>{
+   b('#f1efe8',x,z,y,w,h,d)
+   for(let v=y-h/2+1.5;v<y+h/2-.3;v+=1.5)b('#d3d0c6',x,z,v,w+.012,.022,d+.012)
+ }}
  const signsSheet=signs(view)
  pavements(forms)
- pavilion(forms,walls)
+ pavilion(forms,bloque)
  pool(forms,walls,signsSheet.panel)
  collectors(forms,walls)
  for(const item of items)prop(forms,item,signsSheet.panel,walls)

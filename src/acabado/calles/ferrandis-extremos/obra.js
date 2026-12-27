@@ -31,10 +31,20 @@ function* suelo({o,height},{at,tramos}){
      const [C,D]=par(d1),w=abs((C+D-A-B)/2);if(w<.02)continue
      // Los paños de loseta se cuentan desde el bordillo, también en curva.
      const g=tipo==='acera'&&w<1.2?[O.granito,'#cdc8bb']:TIPOS[tipo],uv=[[S,0],[S+l,0],[S+l,abs(D-B)],[S,abs(C-A)]]
+     if(tipo==='acera'&&a>4021&&b<4091&&C<0&&w>1.2){rosada(o,punto,a,b,[A,B],[C,D],y);continue}
      if(tipo==='paseo'){losas(o,punto,a,b,S,l,[A,B],[C,D],y);continue}
      o.cara([punto(a,A,y),punto(b,B,y),punto(b,D,y),punto(a,C,y)],g[0],g[1],uv,undefined,tipo==='bordillo'||tipo==='botones'?0:w)
    }
  }
+}
+// Acera rosa con marcos y barras crema entre La Curva y Senillar, contados en la
+// vista aérea: un marco y una barra cada 4,75 m de avenida.
+function rosada(o,punto,a,b,[A,B],[C,D],y){
+ const en=(t,v,h)=>{const f=(t-a)/(b-a),d0=A+(B-A)*f,d1=C+(D-C)*f;return punto(t,d0+(d1-d0)*v,h)}
+ const pon=(t0,t1,v0,v1,c,h=y)=>{const p=max(a,t0),q=Math.min(b,t1);if(q-p>.01)o.cara([en(p,v0,h),en(q,v0,h),en(q,v1,h),en(p,v1,h)],O.granito,c,[[p,v0*1.9],[q,v0*1.9],[q,v1*1.9],[p,v1*1.9]])}
+ pon(a,b,0,1,'#b98f86')
+ for(let z=4021.1+4.75*Math.floor((a-4021.1)/4.75);z<b;z+=4.75)
+   for(const [t0,t1,v0,v1] of [[0,3.3,.14,.32],[0,3.3,.7,.88],[0,.42,.32,.7],[2.88,3.3,.32,.7],[3.85,4.25,.14,.88]])pon(z+t0,z+t1,v0,v1,'#e2d6c1',y+.004)
 }
 // Paseo del sur: franja clara de los árboles, cinta y losa grande gris azulada,
 // con una llaga clara a lo ancho cada ocho metros, como en la ortofoto.
