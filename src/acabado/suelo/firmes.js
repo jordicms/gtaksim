@@ -83,6 +83,28 @@ const comun=small=>`
    }
    return c;
  }
+ // Losetas de un palmo con pastillas en relieve. \`tipo\`: 13, gris con un paño
+ // rojizo de lado a lado; 14, paños rosas largos entre cintas claras; 15, crema
+ // recuadrada en granate; 16, crema con una cinta roja a lo largo.
+ vec3 losetas(vec2 q,float ancho,float tipo,float px,float fino,out vec2 id,out vec2 n,out float jn){
+   vec2 dentro,bis;
+   jn=junta(q,vec2(.2),.002,px,id,dentro,bis);
+   vec2 e=(id+.5)*.2;vec3 c;
+   if(tipo<13.5){
+     c=mod(e.x,6.)<1.8?vec3(.33,.135,.115):vec3(.39,.37,.33);
+   }else if(tipo<14.5){
+     c=mod(e.x,4.8)<.6||e.y<.2||e.y>ancho-.5?vec3(.55,.51,.44):vec3(.46,.27,.22);
+   }else if(tipo<15.5){
+     float s=mod(e.x,5.8);
+     bool cinta=e.y>0.&&e.y<.4||ancho>1.7&&abs(e.y-ancho+.7)<.2||s<.4||s>1.4&&s<1.8;
+     c=cinta?vec3(.235,.125,.105):vec3(.52,.48,.385);
+   }else if(tipo>16.5)c=vec3(.46,.3,.25);
+   else c=abs(e.y-ancho*.5)<.2?vec3(.36,.15,.125):vec3(.53,.49,.42);
+   vec2 h=abs(fract(q/.0667)-.5);
+   float cerca=clamp(1.-px*45.,0.,1.),ran=smoothstep(.38,.47,max(h.x,h.y))*cerca;
+   n=bis*.24*fino;jn=max(jn*.8,ran*.3);
+   return c*(.9+.2*azar(id));
+ }
  // Calzada de adoquín enrasada: e es la distancia a su orilla y \`franjas\`,
  // cada cuántos metros la cruza una cinta clara. Deja el relieve en n.
  vec3 adoquinado(vec2 q,float e,float franjas,float px,float fino,vec4 m,vec4 g,out vec2 n,out float rug){
@@ -314,6 +336,11 @@ export function firmes(sumar,small){
            jn=junta(pisada,vec2(.4),.002,px,id,dentro,bis)*.6;n=bis*.2*fino;
            c=mix(vec3(.5,.325,.262),vec3(.27,.125,.098),h)*(.9+.2*azar(id));
            grano=capa(pisada+azar(id)*1.7,1.);
+           c*=.6+.8*grano.b;n+=(grano.rg*2.-1.)*.3;
+         }else if(bordeV.x>12.5&&q.y<bordeV.y+3.){
+           q.y-=.157;
+           c=losetas(q,bordeV.y-.157,bordeV.x,px,fino,id,n,jn);
+           grano=capa(q+azar(id)*1.7,1.);
            c*=.6+.8*grano.b;n+=(grano.rg*2.-1.)*.3;
          }else if(bordeV.x>11.5&&q.y<bordeV.y+3.){
            q.y-=.157;

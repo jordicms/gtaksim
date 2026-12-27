@@ -3,7 +3,7 @@ import {bend,screen} from './perimetros.js'
 
 // Weakly sloping plinth, dark iron and spherical lamps on the rendered
 // pillars. The entrances in the two curved corners face different streets.
-const ivory='#f8eed3',sand='#f0cca5',rose='#e8a880',cream='#f3dbbb',grey='#8f8e89',iron='#383d40',white='#fbf7f2'
+const ivory='#f8eed3',sand='#f0cca5',rose='#efe7da',cream='#f3dbbb',grey='#8f8e89',iron='#383d40',white='#fbf7f2'
 const pink={wall:[.436,.214,rose],top:[1.166,'puntas',iron,1.257],noRim:true}
 const ironwork={...pink,wall:[.292,.201,sand],top:[1.268,'puntas',iron,1.265]}
 const pier=(u,lit=false,c=sand,h=1.723,w=.412)=>[u,w,h,c,white,lit?'bola':null]

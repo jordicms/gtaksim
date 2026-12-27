@@ -162,6 +162,12 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  const huerto=vivero.huerto,aparte=huerto&&new Batch(huerto.grupo(scene),112)
  // `copa`: el radio medido en la ortofoto; 2,3 m es el del árbol de siempre.
  function tree(x,z,kind,copa){
+   // La Pau lleva olivos jóvenes en alcorque, no árboles de copa redonda.
+   if(kind==='shared'&&x>-945&&x<-870&&z>-133&&z<-125){
+     const h=2.3+.35*rng();for(let i=0;i<5;i++)rng()
+     block('#7f6d54',x,z,-.022,.88,.084,.88)
+     return void batch.add(props.Olivo,0xffffff,...pt(x,z,-.04),h*.34,h*.42,h*.34,x*3)
+   }
    const talla=copa?Math.max(.62,Math.min(1.75,copa/2.3/treeScale(kind))):1
    if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,copa,ancho:treeScale(kind)*talla,...copa&&{alto:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
    plantar(batch,x,z,kind,talla)

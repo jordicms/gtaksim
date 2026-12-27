@@ -116,7 +116,7 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
      }
      const stone=['stone','timber','scallop'].includes(style)
      const low=['iron','peach','clay','timber','scallop','picket'].includes(style)
-     const c=stone?'#b59981':style==='clay'||style==='peach'?sand:white
+     const c=stone?'#b59981':style==='clay'||style==='peach'?sand:k<0&&end<477&&style==='iron'?'#c48a78':white
      const top=low?.71:style==='hedge'?.49:1.32
      panel(c,top/2-.045,top+.29)
      panel(stone?'#ded2ba':c,top+.14,.074,.266)

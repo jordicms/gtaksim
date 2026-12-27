@@ -323,6 +323,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
       const t=(j+.5+(f%2?.22:-.22))/m,s=(j*7+f*5+Math.floor(Math.abs(a[1])))%6
       b.add(box,['#a89c86','#978b77','#b5aa95','#8b8272','#a3937a','#9f9788'][s],a[0]+(d[0]-a[0])*t,height(...a)+(height(...d)-height(...a))*t+.17+f*.31,a[1]+(d[1]-a[1])*t,w/m-.05-.012*s,.265-.01*(s%3),.36+.012*s,angle,0,grade)
      }
+     // Detrás, más alto, el muro de ladrillo del solar. Queda dentro del talud.
+     {
+      const u=x-1.15,v=z
+      b.add(box,'#8a6f62',u,y+1.55,v,len+.03,3.5,.2,angle,0,grade);b.add(box,'#a08f82',u,y+3.33,v,len+.03,.07,.27,angle,0,grade)
+      for(let f=0;f<9;f++)b.add(box,'#75594c',u,y+1.75+f*.17,v,len+.03,.022,.212,angle,0,grade)
+     }
      // El poste de madera asoma por detrás.
      if(Math.min(a[1],d[1])<=-516.1&&Math.max(a[1],d[1])>-516.1)b.add(tube,'#6a5644',-1045.75,height(-1045.75,-516.1)+3.3,-516.1,.075,7.4,.075)
     }
