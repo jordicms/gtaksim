@@ -81,7 +81,7 @@ export function park(plan,map,parked,obstacles,reserved){
      if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))continue
      const along=oblique?1.52:2.17
      if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))continue
-     if(visto&&(quedaLibre(r.id,k,s)||cierraElPaso(fila)))continue
+     if(quedaLibre(r.id,k,s)||visto&&cierraElPaso(fila))continue
      if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))continue
      const hueco=oblique?2.89:across?2.3:5.31
      if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))continue

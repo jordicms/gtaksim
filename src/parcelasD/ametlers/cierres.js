@@ -1,4 +1,5 @@
 import {fila} from '../../parcelasC/casco/cierres.js'
+import {corre} from '../../calleviva/portones.js'
 import {vallas} from './vallas.js'
 import {lindes,cortesLindes} from './lindes.js'
 import {pilares} from './taller.js'
@@ -29,5 +30,5 @@ const enPaseo=p=>{const [a,b]=p.split('/').map(q=>q.split(',').map(Number));retu
 // Pilares de los porches en esquina: tramos cortos y altos, con su choque.
 const pies=pilares.map(([cp,x,z,w,h,c],i)=>({id:`ametlers-${cp}-pilar${i}`,plot:cp,source:'F'+cp,a:[+(x-w/2).toFixed(3),+(z-w/2).toFixed(3)],b:[+(x+w/2).toFixed(3),+(z-w/2).toFixed(3)],wall:[h,w,c],b4:true}))
 
-export const limitesDAmetlers=[...lindes,manzana].map(recta).filter(([,[lines]])=>lines.length).flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>alPaseo(line)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j],'ametlers')])).concat(pies)
+export const limitesDAmetlers=corre('ametlers',[...lindes,manzana]).map(recta).filter(([,[lines]])=>lines.length).flatMap(([cp,[lines,gates,yards]])=>lines.flatMap((line,j)=>alPaseo(line)?[]:[fila(cp,vallas.get(cp),line,j,gates,yards[j],'ametlers')])).concat(pies)
 export const cortesDAmetlers=[...cortesLindes.filter(c=>!enPaseo(c[3])),...cortesManzana]
