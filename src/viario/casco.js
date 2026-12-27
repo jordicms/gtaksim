@@ -1,5 +1,7 @@
 import {trazos,blanco,amarillo} from './trazos.js'
-import {edge,outer} from './curbs.js'
+import {edge} from './curbs.js'
+import {dibujaIsletas} from './glorieta.js'
+import {carrilClot,ensancheClot} from './c1/secciones.js'
 
 // Pintura de las calles del casco, vista en las fotos de 2023 y 2024. Cada vía se
 // pinta en el lote que la dibuja. La coordenada es la larga de la vía.
@@ -23,15 +25,25 @@ function pintaClot({run,linea},{strip,asphalt,paint}){
    strip(paint,p(s,-.75),p(t,-.75),.9,0,.062,'#aaa78c',.01)
    for(const e of [-.2,-1.3])linea(p(s,e),p(s+(t-s)*.97,e),.2,i%2?'#f1efe4':'#3b3d3c',.07)
  }
- // Frente al parque la acera lleva un carril bici de asfalto, de doble sentido. El
- // arranque y el final son estimados: en la foto sigue por los dos extremos.
+ // Frente al parque la calzada se ensancha (./c1/secciones.js) y lleva un carril bici
+ // de doble sentido: verde hasta Violant, dos filas de cuadros en el cruce y asfalto.
+ const carril=(s,t)=>{const m=(s+t)/2,z=r.at(m,0)[1];return z<=carrilClot[0]&&z>=carrilClot[1]&&edge(r,m,1)>r.w/2+2.4}
  for(let i=0;i<n;i++){
-   const s=i*r.length/n,t=(i+1)*r.length/n,m=(s+t)/2,z=r.at(m,0)[1],e=r.w/2+.25
-   if(z>-402||z<-468||outer(r,m,1)<e+3.2||r.marks.some(q=>Math.abs(q.s-m)<3.4)||r.openings.some(o=>o.k>=0&&m>o.lo-.4&&m<o.hi+.4))continue
-   strip(asphalt,r.at(s,e+1.3),r.at(t,e+1.3),2.6,0,.128,'#ffffff',.02)
-   for(const d of [.12,2.48])linea(r.at(s,e+d),r.at(t,e+d),.1,blanco,.146)
-   if(i%2)linea(r.at(s,e+1.3),r.at(t,e+1.3),.1,blanco,.146)
+   const s=i*r.length/n,t=(i+1)*r.length/n,m=(s+t)/2,e=r.w/2+.15,f=r.w/2+ensancheClot-.15
+   if(!carril(s,t)||r.marks.some(q=>Math.abs(q.s-m)<2.6))continue
+   if(r.openings.some(o=>o.k>=0&&m>o.lo-.4&&m<o.hi+.4)){for(const d of [e,f])linea(r.at(s+.25,d),r.at(s+.75,d),.5,blanco,.05);continue}
+   if(r.at(m,0)[1]>-448)strip(paint,r.at(s,(e+f)/2),r.at(t,(e+f)/2),f-e,0,.036,'#93b58f',.01)
+   linea(r.at(s,f),r.at(t,f),.1,blanco,.05)
+   if(i%2)linea(r.at(s,(e+f)/2),r.at(t,(e+f)/2),.1,blanco,.05)
  }
+}
+// Isletas de la fila de coches al sur del Raïm: una con un arbusto y otra pelada. Van
+// contra el bordillo; en la calle, más ancha, quedan un metro más hacia el eje.
+export function isletasAntoni({runs}){
+ const r=runs.get(antoni)
+ if(!r||r.length<72)return []
+ const planta=(s,d)=>{const [x,z]=r.at(s,d);return ['seto',x,z,.9,s]}
+ return [-1,1].map(k=>({p:[[67.1,1.6],[69,1.6],[69.5,2.46],[66.6,2.46]].map(([s,d])=>r.at(s,k*d)),alto:.13,relleno:k<0?'#8a7658':'#c3bcae',...k<0&&{plantas:[planta(67.6,-2),planta(68.5,-2.05)]}}))
 }
 // Cristóbal Colón va por su plano antiguo: la raya amarilla del vado de los impares.
 export function rayaColon({strip,paint},[a,b],ancho){
@@ -47,7 +59,8 @@ export function marcasCasco(view){
  // carriles con sus flechas.
  if(tiene(antoni)){
    t.zigzag(antoni,-1019,-1004,1,2.2)
-   orilla(antoni,1,-1021,-1003);orilla(antoni,1,-994,-976)
+   orilla(antoni,1,-1021,-1003);orilla(antoni,1,-992.2,-976)
+   if(view.batch&&view.viario.runs.get(antoni))dibujaIsletas(isletasAntoni(v),view)
  }
  if(tiene(baix)){
    t.marca(baix,0,{a:-931,b:-899.6})

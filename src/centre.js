@@ -1,3 +1,4 @@
+import {piezasCasco} from './cascoPiezas.js'
 import * as T from 'three'
 import {Batch,Surface,ball,box,tube,cone,texture,PI,contactPatch} from './art.js'
 import {dist,random} from './geo.js'
@@ -257,6 +258,7 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  }
  for(const [x,z] of plaza.lamps)lamp(x,z,'tomas')
  terrazaVacachopo(block)
+ piezasCasco({add,plants})
  // Stone basin and curved tile back at the western fountain.
  const [fx,fz]=plaza.fountain
  for(let i=-7;i<=7;i++){
