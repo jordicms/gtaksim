@@ -147,7 +147,7 @@ export const trips=[
  {id:'fuente-montreal',name:'La fuente del Montreal',detail:'Dos platos de piedra junto al vestíbulo',point:[-310.9,1565.2],walk:[-299.85,1574.22],look:2.29357,first:true,time:674,lift:-0.877},
  {id:'balcones-montreal',name:'Les Barraques, 5',detail:'Del enrejado de adelfas a las terrazas del hotel',point:[-330.7,1560.1],walk:[-315.9,1558.72],look:3.02345,first:true,time:648,lift:0.796},
  {id:'parking-consum',name:'Marquesinas de Consum',detail:'El aparcamiento desde Gimeno Tomás',point:[-446.95,1704.65],walk:[-441,1717.29],look:2.96669,first:true,time:653,lift:-0.117},
- {id:'hotel-orange',name:'Gimeno Tomás, 9',detail:'El comedor y el ángulo de los dos edificios',point:[-566.7,1665.7],walk:[-556.96,1676.8],look:3.13726,first:true,time:704,lift:0.682},
+ {id:'hotel-orange',name:'Gimeno Tomás, 9',detail:'El comedor y el ángulo de los dos edificios',point:[-566.7,1665.7],walk:[-556.44,1675.77],look:3.13726,first:true,time:704,lift:0.682},
  {id:'jardin-bonaire',name:'El paseo del Bonaire',detail:'Entre macetas y pinos hasta la recepción',point:[-356.03,1748.98],walk:[-363.01,1760.02],look:-2.87515,first:true,time:673,lift:-0.146},
  {id:'hotel-bonaire',name:'Gimeno Tomás, 3',detail:'El letrero del hotel junto al jardín',point:[-345.02,1751.68],walk:[-358.65,1746.65],look:-2.36082,first:true,time:679,lift:0.005},
  {id:'palmeral-montemar',name:'El jardín de Montemar',detail:'Palmeras y faroles del supermercado',point:[-198.9,2135.1],walk:[-204.25,2123.56],look:-1.46784,first:true,time:617,lift:1.52},

@@ -1,4 +1,4 @@
-import {box,tube,ball} from './art.js'
+import {box,tube,ball,gable} from './art.js'
 import {offset} from './ratlla.js'
 import {sites} from './lodgings.js'
 import {terraceTable} from './beachBusinessView.js'
@@ -40,6 +40,15 @@ function planted(view,item){
  const {t,o,b,seto}=kit(view,p)
  if(kind==='palm'||kind==='pine'){
    view[kind](p[0],p[1],h)
+   return
+ }
+ if(kind==='datilera'){
+   view.props?.palmeral?.planta({x:p[0],y:view.height(p[0],p[1]),z:p[1],h,especie:'datilera',talla:1,giro:h*3,vence:.03})
+   return
+ }
+ if(kind==='lloron'){
+   const copa=view.props?.Eucalipto
+   if(copa)view.local(p,copa,0xffffff,0,0,-.05,h*1.05,h,h*1.05,.8)
    return
  }
  if(kind==='lamp'){
@@ -93,8 +102,37 @@ function planted(view,item){
  }
 }
 
+// Letras de palo, pintadas en negro: trazos [x0,y0,x1,y1] en una celda de 1 × 1.
+const L=[.1,0,.1,1],alto=y=>[0,y,1,y]
+const letras={R:[L,[0,.93,.9,.93],[0,.47,.9,.47],[.88,.93,.88,.47],[.42,.45,.92,.02]],E:[L,alto(.93),[0,.5,.85,.5],alto(.07)],S:[alto(.93),alto(.5),alto(.07),[.1,.93,.1,.5],[.9,.5,.9,.07]],
+ T:[alto(.93),[.5,0,.5,.9]],A:[[.05,0,.5,1],[.95,0,.5,1],[.25,.33,.75,.33]],U:[L,[.9,0,.9,1],alto(.07)],N:[L,[.9,0,.9,1],[.1,.97,.9,.03]],L:[L,alto(.07)],
+ B:[L,[0,.93,.88,.93],[0,.5,.88,.5],[0,.07,.88,.07],[.88,.93,.88,.07]],Q:[L,[.9,0,.9,1],alto(.93),alto(.07),[.6,.3,1,-.05]]}
+// El murete blanco de Les Barraques, con el nombre a todo lo largo, picos entre
+// palabras y la reja roja de arcos encima.
+function murete(view,{q:p,x,w,top:h}){
+ const {b,o,instance}=kit(view,p),negro='#22242a',rojo='#a8352c',m=.62
+ // El seto del vecino monta sobre los dos primeros metros.
+ const seto=x<5?2:0
+ b(ivory,0,0,m/2-.14,w,m+.28,.22);b(white,0,0,m,w+.02,.04,.24)
+ for(const k of [-1,1]){const u=k*w/2+(k<0?seto:0);b(ivory,u-k*.17,0,.56,.34,1.4,.26);b(ivory,u-k*.72,0,.66,1.05,.34,.215,0,0,k*.5)}
+ const texto=x<5?'RESTAURANT':'LES BARRAQUES',pico=x<5?-.02:-.2
+ instance(gable,ivory,pico*w,-.11,m-.02,1.5,.62,4.2)
+ const n=Math.ceil(w/.21)
+ for(let j=0;j<=n;j++){
+   const u=(j/n-.5)*(w-.7)
+   b(rojo,u,0,(m+h)/2,.024,h-m,.024)
+   if(j%2)o(rojo,u-(w-.7)/n/2,0,h,(w-.7)/n/2+.02,.035,.02)
+ }
+ b(rojo,0,0,m+.12,w-.6,.03,.03);b(rojo,0,0,h-.14,w-.6,.03,.03)
+ const paso=(w-.9-seto)/texto.length,ancho=paso*.74,f=.42
+ for(const [i,c] of [...texto].entries())for(const [x0,y0,x1,y1] of letras[c]??[]){
+   const u=seto/2+(i+.1-texto.length/2)*paso,dx=(x1-x0)*ancho,dy=(y1-y0)*f,recto=Math.abs(dy)<.01
+   b(negro,u+(x0+x1)/2*ancho,.113,.09+(y0+y1)/2*f,recto?dx:Math.hypot(dx,dy),recto?.1:Math.abs(dx)<.01?.2:.13,.012,0,0,recto?0:Math.atan2(dy,dx))
+ }
+}
 function enclosure(view,item){
  const {q:p,kind,top:h,w}=item
+ if(kind==='barraques')return murete(view,item)
  const {b,t,o,seto}=kit(view,p)
  const whitewall=kind==='white'||kind==='oleander'||kind==='russet'
  const metal=kind==='green'||kind==='red'||kind==='whitePicket'
@@ -149,7 +187,7 @@ export function hotelGardens(view){
  for(const item of props){
    const {kind}=item
    if(['table','parking','post'].includes(kind))continue
-   if(['red','white','green','grey','stone','whitePicket','russet','oleander'].includes(kind))enclosure(view,item)
+   if(['barraques','red','white','green','grey','stone','whitePicket','russet','oleander'].includes(kind))enclosure(view,item)
    else planted(view,item)
  }
  for(const {q:[x,z,a],y,name,palette} of tables){
