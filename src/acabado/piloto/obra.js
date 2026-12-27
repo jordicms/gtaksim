@@ -6,25 +6,52 @@ export const ritmo={prisa:0}
 // Varias partes montan cosas en marcha: calles, fachadas, tiendas y los mapas del
 // suelo. Cada una con su tiempo, juntas pasaban del cuadro. En cada cuadro trabaja
 // una: de las que lo pidieron en el anterior, la que lleva más sin hacerlo.
-let cuadro=0,suyo=null,espera=0
+let cuadro=0,suyo=null,aprieta=0,ultimo=-1e9
 const piden=new Map(),ultima=new Map()
+// Milisegundos de procesador por cuadro a los que se aspira, montaje incluido. Lo
+// que gasta el juego sin montar nada (`base`) se mira en los cuadros anteriores.
+// Con un mínimo, para que en un teléfono lento no se quede a medias para siempre; y
+// más alto mientras falte algo de cerca, que se está viendo.
+const META=14.5
+// Por encima de esto el cuadro ya no llega a tiempo a la pantalla: hasta unos 20 ms
+// lo compensa el anterior.
+const PERDIDO=20
+let base=0,gasto=0,deuda=0,minimo=2
+const libre=()=>Math.max(minimo,META-base)
 export const turnos={
- // Llevan un rato esperando varias: probar entonces con más puntos sale mal, y el
- // fallo se paga un minuto entero sin volver a probar. En marcha coinciden dos de
- // vez en cuando, y eso no cuenta.
- get montando(){return espera>.4},
+ // Lo que se monta está haciendo perder uno de cada diez cuadros: probar entonces
+ // con más puntos sale mal, y el fallo se paga un minuto entero sin volver a probar.
+ // Si cabe en lo que sobra, no estorba.
+ get montando(){return aprieta>.1},
+ // Se ha montado algo en el último segundo.
+ get pendiente(){return cuadro-ultimo<60},
  cuadro(){
-   cuadro++;suyo=null
-   espera+=((piden.size>1?1:0)-espera)*.02
+   cuadro++;suyo=null;minimo=[...piden.values()].includes(true)?4:2
+   deuda=ritmo.prisa?0:Math.max(0,deuda-libre())
    // Lo que más se ve va un cuadro sí y otro no; los demás se reparten el resto.
    const edad=k=>{const u=ultima.get(k)??-1;return piden.get(k)&&u<cuadro-1?-2:u}
    for(const k of piden.keys())if(suyo===null||edad(k)<edad(suyo))suyo=k
    piden.clear()
  },
+ // Lo que ha tardado el juego en el cuadro entero; lo dice main.js.
+ mide(ms){
+   if(ritmo.prisa){gasto=0;return}
+   aprieta+=((gasto>1&&ms>PERDIDO?1:0)-aprieta)*.02;base+=(Math.min(40,Math.max(0,ms-gasto))-base)*.08;gasto=0
+ },
+ // Hace `f(ms)` si le toca, con lo que sobra del cuadro y `limite` como mucho. Un
+ // paso no se puede cortar: si se pasa, los cuadros siguientes lo compensan.
+ trabaja(k,limite,f,urge=false,antes=false){
+   if(!this.toca(k,urge,antes))return false
+   const t=performance.now()
+   f(ritmo.prisa||Math.min(limite,libre()))
+   const ms=performance.now()-t
+   gasto+=ms;deuda=Math.min(24,deuda+ms);if(ms>1)ultimo=cuadro
+   return true
+ },
  // `urge`: lo que ya hace falta no espera. `antes`: un turno de cada dos.
  toca(k,urge=false,antes=false){
    piden.set(k,antes)
-   if(!urge&&!ritmo.prisa&&(suyo??=k)!==k)return false
+   if(!urge&&!ritmo.prisa&&(deuda>libre()||(suyo??=k)!==k))return false
    ultima.set(k,cuadro);return true
  }
 }

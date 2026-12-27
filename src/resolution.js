@@ -57,7 +57,9 @@ export function adaptiveScale(profile){
    stamp=good=0;warm=1100
    clear()
  }
- function frame(now,active=true,sobra=true){
+ // `monta`: hay cosas a medio montar. Si entonces sale mal, no es por los puntos: se
+ // vuelve a probar enseguida, sin castigo.
+ function frame(now,active=true,sobra=true,monta=false){
    if(steps.length===1)return false
    if(!active){suspend();return false}
    const previous=stamp,dt=now-previous
@@ -84,7 +86,9 @@ export function adaptiveScale(profile){
      next=Math.max(0,index-(typical>48?2:1))
      good=prueba=0;hold=18000
    }else if(prueba&&typical>PEOR){
-     next=index-1;good=prueba=0;hold=castigo;castigo=Math.min(480000,castigo*2)
+     next=index-1;good=prueba=0
+     if(monta)hold=2000
+     else{hold=castigo;castigo=Math.min(480000,castigo*2)}
    }else if(!hold&&sobra&&typical<FLUIDO&&share<.04){
      if(prueba)prueba--
      if(++good>=2){next=Math.min(steps.length-1,index+1);good=0;if(next>index)prueba=3}

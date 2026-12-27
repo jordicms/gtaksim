@@ -168,3 +168,11 @@ test('el margen evita redibujar el último escaparate a cada paso entre dos loca
  assert.deepEqual(nearby(centres,ids,7,0),[1])
  assert.deepEqual(nearby(centres,[1],5,0),[1])
 })
+test('si subir sale mal mientras se monta algo, se vuelve a probar sin esperar un minuto',()=>{
+ const tarda=monta=>{
+   const r=adaptiveScale({steps:[.85,1],start:0});let t=1,n=0
+   const corre=(hasta,dt)=>{while(r.value!==hasta&&n<20000){r.frame(t+=dt,true,true,monta);n++}}
+   corre(1,16.7);corre(.85,20);const cae=t;corre(1,16.7);return (t-cae)/1000
+ }
+ assert.ok(tarda(true)<10);assert.ok(tarda(false)>58)
+})

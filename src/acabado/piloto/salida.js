@@ -106,7 +106,7 @@ export function piloto(map,maps){
        terreno.ventana.seguir(x,z,ritmo.prisa||.6,'cota')
        if(turno++%20===0||ritmo.prisa)residencia(camera.position)
        // De camino, a ratos; si se llega de golpe, deprisa.
-       if(obra.pendientes&&turnos.toca('calles'))obra.trabajar(performance.now()+(ritmo.prisa||(enAlguna(x,z,60)?ligero?4:8:ligero?.8:1.2)))
+       if(obra.pendientes)turnos.trabaja('calles',enAlguna(x,z,60)?ligero?6:8:ligero?.8:1.2,ms=>obra.trabajar(performance.now()+ms))
      }
      fijas?.activar(!!q&&recorta);fijas?.sujeta()
      sombras.actualizar(camera,!!q,s.speed>1)

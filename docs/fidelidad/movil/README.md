@@ -91,15 +91,23 @@ Con 48 calles registradas no se notaba; con 491, sí. Al arrancar o al llegar de
 - Búsquedas que miraban la ciudad entera por cada losa, cada calle o cada punto: ahora van por casillas y por cajas, con el mismo resultado.
 - Cada parte (calles, fachadas, tiendas y mapas del suelo) gastaba su tiempo en el mismo cuadro. Ahora trabaja una por cuadro (`turnos`, en `piloto/obra.js`). Las fachadas próximas van un cuadro sí y otro no mientras falten.
 
-Mientras varias partes esperan turno no se prueba a subir la resolución: fallaba, y el fallo se paga un minuto entero.
+- Las fachadas de todos los sectores cargados se apuntaban y se buscaban al llegar, a cientos de metros. Ahora esperan a que uno se acerque: 180 m en móvil y 358 en ordenador. A 80 km/h por Ferrandis cada una aparece a los mismos metros.
+- El tiempo de esos turnos sale de lo que sobra del cuadro, con un mínimo de 2 ms, o de 4 si falta algo cerca. Un paso que se pasa lo compensan los cuadros siguientes.
 
-| Castelló, móvil frenado ×4 | Publicado (48 calles) | 491 calles, antes | 491 calles, ahora |
-|---|---|---|---|
-| Cuadros perdidos, primeros 15 s | 77 y 81 | 211 y 218 | 47 y 46 |
-| Perdidos del 15 al 75, de 3.600 | 3 y 6 | 23 y 28 | 8 y 7 |
-| Llega a la resolución más alta (682 de ancho) | segundo 22 | segundo 59, o no llega | segundo 33 |
+La resolución no sube mientras lo que se monta haga perder uno de cada diez cuadros. Si aun así falla con cosas a medio montar, se vuelve a probar a los dos segundos, y no al minuto.
 
-Las tiendas lejanas tardan más en estar; las fachadas a menos de 60 m, lo mismo o hasta un par de segundos más. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
+Móvil frenado ×4, lo publicado (48 calles) y ahora (491), dos pasadas de cada uno:
+
+| | Castelló | Sant Tomàs |
+|---|---|---|
+| Perdidos en 75 s | 84 y 78 → 66 y 67 | 107 y 96 → 91 y 91 |
+| Primeros 15 s | 79 y 76 → 46 y 49 | 88 y 81 → 57 y 58 |
+| Del 15 al 75, de 3.600 | 5 y 2 → 20 y 18 | 19 y 15 → 34 y 33 |
+| Llega a 682 de ancho (segundo) | 22 y 22 → 22 y 22 | 23 y 21 → 25 y 25 |
+
+El montaje dura más, así que pasado el segundo 15 se pierden más cuadros, aunque en total sean menos. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
+
+Se probó a pintar una sola vez en el mapa del suelo la calzada que comparten varias calles: 3,21 → 3,11 ms por losa y miles de valores distintos. No compensa.
 
 ## Árboles lejanos en ordenador
 
