@@ -22,7 +22,8 @@ function renglon(c,t,x,y,r,ancho,color){
  const pon=q=>{c.font=(chico?'600 ':'bold ')+q+'px Arial'}
  const trozos=texto.match(/\[[^\]]+\]|\([^)]*\)|[^[(]+/g)||[]
  const mide=()=>trozos.reduce((s,k)=>{pon(k[0]==='('?cuerpo*.72:cuerpo);return s+c.measureText(k.replace(/[[\]]/g,'')).width+(k[0]==='['?r*.5:0)},0)
- const l=mide();if(l>ancho)cuerpo*=ancho/l
+ // Al encoger, el margen de las píldoras no encoge.
+ const l=mide(),fijo=r*.5*trozos.filter(k=>k[0]==='[').length;if(l>ancho)cuerpo*=(ancho-fijo)/(l-fijo)
  if(verdes){pon(cuerpo*.92);pildora(c,texto,x,y,r,verde);return}
  for(const k of trozos){
    pon(k[0]==='('?cuerpo*.72:cuerpo)
@@ -70,9 +71,9 @@ function croquis({salidas},c,W,H){
  const x=W*.47,y=H*.58,r=H*.12;c.strokeStyle=c.fillStyle=tinta;c.lineWidth=H*.045
  c.beginPath();c.arc(x,y,r,-Math.PI*.42,Math.PI*1.42);c.stroke()
  c.fillRect(x-H*.0225,y+r,H*.045,H*.25)
- for(const [giro,lineas,u,v] of salidas){
+ for(const [giro,lineas,u,v,ancho=.95-u] of salidas){
    const a=giro-Math.PI/2;flecha(c,x+Math.cos(a)*r*1.95,y+Math.sin(a)*r*1.95,H*.2,giro)
-   lineas.forEach((t,i)=>renglon(c,t,W*u,H*(v+.1*i),H*.1,W*(.97-u),tinta))
+   lineas.forEach((t,i)=>renglon(c,t,W*u,H*(v+.1*i),H*.1,W*ancho,tinta))
  }
 }
 const clave=o=>JSON.stringify(o)
@@ -123,7 +124,7 @@ export function flechas(v,{p,a,libre=1.3,ancho=2,lado='der',fondo=papel,placas})
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/ancho+.5,position.getY(i)/alto+.5)
    coloca(v,imagen(v,forma,ancho,alto,(c,W,H)=>{
      c.fillStyle=fondo;c.fillRect(0,0,W,H)
-     lineas.forEach((l,i)=>renglon(c,l,W*(k>0?.04:.2),H*(i+.5)/lineas.length,H/lineas.length,W*.76,tinta))
+     lineas.forEach((l,i)=>renglon(c,l,W*(k>0?.04:.2),H*(i+.5)/lineas.length,H/lineas.length,W*.72,tinta))
      c.strokeStyle=tinta;c.lineWidth=H*.04;c.beginPath();for(const [x,q] of pts)c.lineTo((x/ancho*.985+.5)*W,(.5-q/alto*.94)*H);c.closePath();c.stroke()
    },clave(['flecha',ancho,alto,lado,fondo,lineas])),p,y+h,a)
    const e=([x,q])=>{const [u,z]=move(p,a,-.03,x);return [u,y+h+q,z]}
@@ -135,4 +136,27 @@ export function flechas(v,{p,a,libre=1.3,ancho=2,lado='der',fondo=papel,placas})
    v.batch.add(box,acero,x,(b+y)/2-.1,z,.09,y-b+.1,.1,-a)
  }
  return y-base
+}
+// Triángulo de peligro: `glorieta` (tres flechas) o `bici`.
+export function avisoPeligro(v,{p,a,tipo='glorieta',libre=1.7,lado=1.05}){
+ const h=lado*.866,y=v.en(p)[1]+libre,pts=[[-lado/2,-h/2],[lado/2,-h/2],[0,h/2]]
+ const cara=()=>{const g=new T.ShapeGeometry(new T.Shape(pts.map(q=>new T.Vector2(...q)))),{position,uv}=g.attributes;for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/lado+.5,position.getY(i)/h+.5);return g}
+ coloca(v,imagen(v,cara(),lado,h,(c,W,H)=>{
+   c.fillStyle='#c0202a';c.fillRect(0,0,W,H);c.fillStyle='#fdfdf8';c.beginPath()
+   for(const [x,z] of [[.5,.2],[.845,.89],[.155,.89]])c.lineTo(W*x,H*z)
+   c.closePath();c.fill();c.strokeStyle=c.fillStyle='#16191b';c.lineWidth=H*.06
+   if(tipo==='bici'){
+     const q=(x,z)=>[W*x,H*z],trazo=l=>{c.beginPath();l.forEach(t=>c.lineTo(...q(...t)));c.stroke()}
+     c.lineWidth=H*.03
+     for(const x of [.385,.615]){c.beginPath();c.arc(...q(x,.75),H*.1,0,7);c.stroke()}
+     trazo([[.385,.75],[.45,.6],[.57,.6],[.5,.75],[.385,.75]]);trazo([[.5,.75],[.44,.56],[.41,.56],[.47,.56]]);trazo([[.615,.75],[.56,.54],[.61,.54]])
+   }else for(let i=0;i<3;i++){
+     const r=H*.15,x=W*.5,z=H*.66,b=i*Math.PI*2/3,f=b+.25
+     c.beginPath();c.arc(x,z,r,b+.55,b+1.95);c.stroke()
+     c.beginPath();c.moveTo(x+Math.cos(f)*r,z+Math.sin(f)*r);c.lineTo(x+Math.cos(f+.55)*r*1.5,z+Math.sin(f+.55)*r*1.5);c.lineTo(x+Math.cos(f+.55)*r*.5,z+Math.sin(f+.55)*r*.5);c.fill()
+   }
+ },'aviso '+tipo),p,y+h/2,a)
+ const e=([x,q])=>{const [u,z]=move(p,a,-.03,x);return [u,y+h/2+q,z]}
+ v.obra.tri(e(pts[0]),e(pts[2]),e(pts[1]),dorso)
+ const [x,z]=move(p,a,.05),b=v.en([x,z])[1];v.batch.add(box,acero,x,(b+y+h*.7)/2,z,.07,y+h*.7-b,.07,-a)
 }

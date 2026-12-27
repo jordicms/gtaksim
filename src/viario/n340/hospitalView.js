@@ -9,7 +9,7 @@ import {ejeNacional,cotaNacional,calle,paso,portal,cotaPuente,semi,vano} from '.
 
 // Paso inferior de Santa Àgueda bajo la N-340.
 const enZ=z=>ejeNacional.project(-1106,z).s
-const defensas=[[enZ(-852),enZ(-765),semi-.5,-1],[enZ(-843),enZ(-765),-semi+.5,1],[enZ(-700),enZ(-642),-semi+.5,1]]
+const defensas=[[enZ(-852),enZ(-765),semi-.5,-1],[enZ(-843),enZ(-765),-semi+.5,1],[enZ(-658),enZ(-642),-semi+.5,1]]
 const junto=(x,z)=>Math.abs(portal(x,z))<vano+1.2&&Math.abs(paso.d(x,z))<semi+1
 export const solidosHospital=()=>defensas.flatMap(([desde,hasta,d])=>solidoLineal(ejeNacional,{desde,hasta,d,ancho:.26,falta:junto}))
 // Lo que se pinta sobre el vano va a la cota del tablero.

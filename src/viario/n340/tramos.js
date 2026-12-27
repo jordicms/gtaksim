@@ -1,5 +1,5 @@
 import {vista,cierraObra} from '../carretera/vista.js'
-import {cuna} from '../carretera/calzada.js'
+import {cuna,franja} from '../carretera/calzada.js'
 import {linea,paralela,cebreado,flecha,ceda} from '../carretera/marcas.js'
 import {bionda,barrera,barandilla,solidoLineal} from '../carretera/barreras.js'
 import {encadena,calzadas,troncoCorriente} from '../carretera/tronco.js'
@@ -8,6 +8,9 @@ import {dibujaIsletas,cuerpos} from '../glorieta.js'
 import * as s from './secciones.js'
 import {calleHospital} from './hospital.js'
 import {ejeNorte} from './trazas.js'
+import {ejeRoca} from '../../campo/roca.js'
+import {dibujaAquarama} from './aquarama.js'
+import {baliza} from '../carretera/senales.js'
 import {dibujaSenales} from './senales.js'
 import {fustes} from './carteles.js'
 import {alturaTramos,dibujaHospital,solidosHospital} from './hospitalView.js'
@@ -32,21 +35,23 @@ const arboles=[
 // empieza y acaba cada una es estimado, siempre fuera de los cruces y de las entradas a fincas.
 const defensas={
  troncoNorte:[[-2290,-2204,1],[-1676,-1500,-1],[-1300,-1012,-1],[-1300,-1040,1]],
- troncoSur:[[2126,2236,-1],[2126,2236,1],[1689,1744,-1],[1760,1880,-1],[1689,1810,1],[1828,1945,1]],
- troncoFinal:[[3500,3700,-1],[3700,3862,-1],[3500,3880,1],[3945,4075,-1],[3945,4075,1],[4080,4200,-1],[4208,4390,1],[4215,4270,-1],[4298,4400,-1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
+ troncoSur:[[2126,2236,-1],[2126,2236,1],[1689,1744,-1],[1760,1880,-1],[1689,1810,1],[1828,1945,1],[1960,2118,-1],[1962,2118,1],[2244,2322,-1],[2340,2392,-1],[2522,2800,-1],[2522,2597,1],[2612,2800,1]],
+ troncoFinal:[[3404,3766,-1],[3404,3766,1],[3794,3880,1],[3945,4075,-1],[3945,4075,1],[4080,4200,-1],[4208,4390,1],[4215,4270,-1],[4298,4400,-1],[4576,4684,1],[4580,4710,-1],[4825,4900,1]]
 }
 // Barrera de hormigón, vista en las fotos: la curva del corte de roca, el paso bajo la autopista
 // y la entrada al enlace del centro. Los extremos son estimados.
 const hormigon={
  troncoNorte:[[-2690,-2536,-1],[-2520,-2368,-1],[-2520,-2380,1],[-1958,-1878,-1],[-1864,-1792,-1],[-1958,-1882,1],[-1868,-1792,1],[-1480,-1322,-1]],
- medio:[[240,395,-1],[245,498,1]]
+ entrada:[[60,205,-1],[60,205,1]],medio:[[240,395,-1],[245,498,1]],karts:[[803,903,-1]]
 }
 // La nacional entre los dos troncos es de otro lote: aquí va su eje, para las barreras.
 const ejeMedio=trazado([[-1213.3,239.9],[-1214.7,271],[-1207.2,386.8],[-1199.2,438.5],[-1194.2,463.2],[-1183.5,513.8]])
 // Murete de bloque con barandilla al pie del corte de roca (src/campo/roca.js), en metros del eje norte.
 const murete=[136,282,7.45]
+// Lo mismo en el corte del hospital (Z −742…−648).
+const tapias=[[6,88,7.45,1.25,'#f6f3ec'],[10,88,-7.45,1.05,'#a08a6c']]
 // Pretiles del puente sobre el barranco (Z 3915): bloques de hormigón y pasamanos azul.
-const pretiles=[[3892,3940,-1],[3892,3940,1]]
+const pretiles=[[3768,3856,-1],[3768,3792,1],[3892,3940,-1],[3892,3940,1]]
 const cadena=(ids,run)=>encadena(ids.map(run).filter(Boolean))
 const enZ=(e,z)=>{let a=0,b=e.length;const sube=e.at(b)[1]>e.at(0)[1];for(let i=0;i<30;i++){const m=(a+b)/2;(e.at(m)[1]<z)===sube?a=m:b=m}return a}
 const biondas=run=>{
@@ -54,9 +59,14 @@ const biondas=run=>{
 }
 const tramo=(e,[a,b,k],q)=>{const [d,h]=[enZ(e,a),enZ(e,b)].sort((x,y)=>x-y);return [e,d,h,k*q,-k]}
 const enPuente=run=>{const e=cadena(s.troncoFinal,run);return pretiles.map(t=>tramo(e,t,6.5))}
-const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{const e=n==='medio'?ejeMedio:cadena(s[n],run);return l.map(t=>tramo(e,t,n==='medio'?5.75:5.95))})
+const barreras=run=>Object.entries(hormigon).flatMap(([n,l])=>{
+ const e=n==='medio'?ejeMedio:cadena(n==='entrada'?[...s.troncoNorte,...s.empalmeD1]:n==='karts'?[24004567]:s[n],run)
+ return e.length?l.map(t=>tramo(e,t,n==='medio'?5.75:5.95)):[]
+})
+// Muro bajo de piedra suelta, a poniente de los carriles laterales de Heliòpolis.
+const piedra=[[-1372.6,3297],[-1370.4,3262],[-1368.2,3228]]
 export const solidosTramos=plan=>[...fustes(),...cuerpos(isletas),...solidosHospital(),
- ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id)),...barreras(id=>plan.runs.get(id)),[ejeNorte,...murete]].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
+ ...[...biondas(id=>plan.runs.get(id)),...enPuente(id=>plan.runs.get(id)),...barreras(id=>plan.runs.get(id)),[ejeNorte,...murete],...tapias.map(t=>[ejeRoca,...t])].flatMap(([e,desde,hasta,d])=>solidoLineal(e,{desde,hasta,d,ancho:.26}))]
 
 export function dibujaTramos(base){
  const v=vista(base,alturaTramos(base.height)),run=id=>v.viario.runs.get(id)
@@ -77,6 +87,17 @@ export function dibujaTramos(base){
    barrera(v,ejeNorte,{desde,hasta,d,alto:.85,recto:true,paso:3,modulo:4,color:'#a59d8d'})
    barandilla(v,ejeNorte,{desde,hasta,d,color:'#d9d6cb',alto:.85,tubos:[.4,.8],base:.85,paso:2.6})
  }
+ // Corte de roca junto al hospital: tapia blanca a poniente y de mampostería a levante, con barandilla.
+ for(const [desde,hasta,d,alto,color] of tapias){
+   barrera(v,ejeRoca,{desde,hasta,d,alto,recto:true,paso:4,modulo:4,color})
+   barandilla(v,ejeRoca,{desde,hasta,d,color:'#d9d6cb',alto:.8,tubos:[.4,.75],base:alto,paso:2.6})
+ }
+ dibujaAquarama(v,pisa)
+ barrera(v,trazado(piedra),{alto:.55,recto:true,paso:4,modulo:2.4,color:'#a59a88'})
+ // Cuneta de hormigón de la finca de naranjos y balizas en la nariz de la gasolinera del polígono.
+ franja(v,v.paving,sur,{desde:enZ(sur,2522),hasta:enZ(sur,2597),de:6.9,a:8.5,y:.02,color:'#c9c1b2',paso:6})
+ franja(v,v.paving,sur,{desde:enZ(sur,2612),hasta:enZ(sur,2800),de:6.9,a:8.5,y:.02,color:'#c9c1b2',paso:6})
+ for(const p of [[-1851.2,4840.4],[-1849.6,4836.8],[-1847.9,4833]])baliza(v,p)
  dibujaSenales(v)
  for(const [e,desde,hasta,d] of enPuente(run)){
    barrera(v,e,{desde,hasta,d,alto:.62,recto:true,color:'#bdb9ae'})

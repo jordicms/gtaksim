@@ -94,6 +94,8 @@ function castello(v,run){
    linea(v,paralela(r,0,a,b,8),{ancho:.12,trazo:2,hueco:3.5})
    for(const j of [-1,1])franja(v,v.gravel,r,{desde:a,hasta:b,de:j*(r.w/2)-.05,a:j*(r.w/2+.9),y:-.03,color:'#bfae92'})
    for(let t=30;t<b-14;t+=120)for(const j of [-1,1])flecha(v,r.at(t,j*r.w/4),r.angle(t),0,1.2)
+   // Y otras dos delante de la rotonda, donde acaba la que llega (Z 3513).
+   if(id===s.haciaPaella)for(const j of [-1,1])flecha(v,r.at(r.length-6,j*r.w/4),r.angle(r.length-6),0,1.2)
    // Matas en hilera junto a la calzada, como en la ortofoto.
    for(let t=a+8;t<b-10;t+=6.5){
      const q=Math.sin(t*1.7+id%7),[x,z]=r.at(t,-(r.w/2+2+.3*q))
