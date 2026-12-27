@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import {cityCatalog} from '../src/graphics/assets/city.js'
 import {loading} from './loading.mjs'
 import {generateKTX} from './ktx.mjs'
+import {imagenes} from './imagenes.mjs'
 import {bake} from './zones.mjs'
 import {arrivalPack} from './llegada.mjs'
 import {build} from 'esbuild'
@@ -42,9 +43,7 @@ const worker=await build({entryPoints:['src/worker.js'],bundle:true,minify:true,
 const code=gzipSync(worker.outputFiles[0].contents).toString('base64')
 const manifest=await bake(JSON.parse(await read('data/benicassim.json')))
 const [surfaces,roofs,fields]=await Promise.all(['relieve','cubiertas','huerta'].map(name=>readFile('assets/'+name+'.webp')))
-await writeFile('web/cubiertas.webp',roofs)
-await writeFile('web/huerta.webp',fields)
-await writeFile('web/relieve.webp',surfaces)
+for(const name of imagenes)await copyFile('assets/'+name,'web/'+name)
 // Coches y gente del acabado, y las listas de lo visible: dentro del archivo suelto y aparte en la web.
 const sueltos={}
 await mkdir('web/zones',{recursive:true})

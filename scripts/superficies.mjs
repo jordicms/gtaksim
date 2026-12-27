@@ -39,8 +39,8 @@ async function run(mode){
    assert.equal(await status(),mode==='dañado'?'fallback':touch?'256':'512')
    if(file)assert.deepEqual(traffic,[])
    else{
-     assert.equal(traffic.filter(v=>v.endsWith('/relieve.webp')).length,1)
-     assert.equal(traffic.filter(v=>/\/(cubiertas|huerta)\.webp$/.test(v)).length,0)
+     assert.equal(traffic.filter(v=>v.endsWith(touch?'/relieve-movil.webp':'/relieve.webp')).length,1)
+     assert.equal(traffic.filter(v=>/\/(cubiertas|huerta)(-movil)?\.webp$/.test(v)).length,0)
    }
    if(shots)await page.screenshot({path:shots+'/'+mode+'.png'})
    assert.deepEqual(faults,[])

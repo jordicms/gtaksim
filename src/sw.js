@@ -9,7 +9,10 @@ const home=new URL('index.html',scope).href
 const sector=/\/zones\/([a-f0-9]{64})\.gz$/
 // Cache the selected poster on demand, without fetching the other orientation.
 // Both small previews are inline even on the first disconnected launch.
-const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png','relieve.webp','cubiertas.webp','huerta.webp','detalle.ktx2','llegada.gz',
+// El móvil guarda estas tres a su tamaño. La página lo dice en la dirección.
+const movil=self.location?.search==='?movil'
+const fotos=chicas=>['relieve','cubiertas','huerta'].map(n=>n+(chicas?'-movil.webp':'.webp'))
+const companions=['manifest.webmanifest','icono-192.png','icono-512.png','icono-180.png',...fotos(movil),'detalle.ktx2','llegada.gz',
  'carga-vuelo.webp','carga-torreon.webp','carga-villa.webp','carga-galeria.webp','carga-trinimar.webp','carga-centro.webp']
 
 self.addEventListener('install',event=>{
@@ -24,7 +27,9 @@ self.addEventListener('install',event=>{
    for(const name of companions)await cache.add(new URL(name,scope).href).catch(()=>{})
  }))
 })
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),
+ // Las del otro tamaño ya no se piden: dejan su sitio.
+ caches.open(SHELL).then(cache=>Promise.all(fotos(!movil).map(n=>cache.delete(new URL(n,scope).href)))).catch(()=>{})])))
 
 // Answer with the network. After a wait, or without a connection, use the stored copy.
 function fresh(event,key){

@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {chicas as tamanos} from '../scripts/imagenes.mjs'
 import assert from 'node:assert/strict'
 import {frameLoop,validCheckpoint,checkpoint} from '../src/mobileSession.js'
 import {qualityController,settings} from '../src/mobileQuality.js'
@@ -276,6 +277,24 @@ test('SW aprovecha lo que la página ya se ha bajado, sin otra descarga',async()
  assert.deepEqual(pedidos,[[scope+'?coche=gt','force-cache']]);assert.equal(await guardado.get(scope+'index.html').text(),'juego')
  handlers.message({data:{prune:[hash],keep:[hash]},waitUntil});await pasa
  assert.deepEqual(pedidos[1],[pieza,'force-cache']);assert.ok(guardado.has(pieza))
+})
+
+test('El móvil guarda las fotos a su tamaño y suelta las grandes',async()=>{
+ const scope='https://example.test/brisa/',grandes=['relieve.webp','cubiertas.webp','huerta.webp'],chicas=Object.keys(tamanos).map(n=>n+'-movil.webp')
+ for(const [search,si,no] of [['?movil',chicas,grandes],['',grandes,chicas]]){
+   const handlers={},guardado=new Set(no.map(n=>scope+n))
+   const self={registration:{scope},location:{search},skipWaiting(){},addEventListener:(k,fn)=>handlers[k]=fn,clients:{claim:async()=>{},matchAll:async()=>[]}}
+   const cache={put:async()=>{},add:async url=>guardado.add(url),delete:async url=>guardado.delete(url)}
+   runInNewContext(read('src/sw.js','utf8'),{self,caches:{open:async()=>cache},URL,Response,fetch:async()=>new Response('juego')})
+   for(const paso of ['install','activate']){let pasa;handlers[paso]({waitUntil:p=>pasa=p});await pasa}
+   for(const n of si)assert.ok(guardado.has(scope+n),n)
+   for(const n of no)assert.ok(!guardado.has(scope+n),n)
+ }
+ // Lo que pide la página, lo que se publica y el tamaño de cada una.
+ for(const [n,[ancho,alto]] of Object.entries(tamanos)){
+   const b=read('assets/'+n+'-movil.webp'),x=b.toString('latin1',12,16)==='VP8X'
+   assert.deepEqual(x?[b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1]:[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383],[ancho,alto],n)
+ }
 })
 
 test('Un reinicio que no sale del punto inicial conserva el último paseo útil',()=>{
