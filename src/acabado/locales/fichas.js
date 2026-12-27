@@ -24,7 +24,7 @@ export const propias={
    // Bayer y Els Dolors.
    llanos:'carne','calzados-herjovi':'zapatos',susana:'costura','mare-nostrum':'tatuaje',dulcemelo:'dulces','la-dispensa':'bar','la-maranya':'arte',
    // Bocacalles de Castelló: un taller, con herramienta y recambio.
-   'motorcasim-albeniz':'ferreteria',...castello.kits},
+   'motorcasim-albeniz':'ferreteria',...castello.kits,...terra.kits},
  // Géneros nuevos: reciben las herramientas de interior.js y devuelven más `kits`.
- generos:[castello.generos]
+ generos:[castello.generos,terra.generos]
 }

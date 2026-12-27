@@ -37,7 +37,6 @@ Qué es cada edificio del tercer encargo, según la foto de fachada del Catastro
 |---|---|---|
 | 7072 | 2744 | Apartamentos blancos |
 | 5621, 6645 y 4095 | 2291, 2657 y 1812 | Chalés |
-| 3381 | 99 | Cobertizo dentro de una parcela privada |
 
 ## Qué se ha hecho en los sueltos
 
@@ -82,3 +81,22 @@ En La Bartola se conservan el zócalo de rodeno y el arco del porche. **Estimado
 | ![Restaurante Bruno](sueltos-bruno-2-antes.jpg) | ![Restaurante Bruno](sueltos-bruno-2-despues.jpg) |
 | ![Bruno, por detrás](sueltos-bruno-darrere-2-antes.jpg) | ![Bruno, por detrás](sueltos-bruno-darrere-2-despues.jpg) |
 | ![Casa de ejercicios](sueltos-exercicis-antes.jpg) | ![Casa de ejercicios](sueltos-exercicis-despues.jpg) |
+
+## Cuarto encargo: lo grande sin repasar
+
+| Edificio | Finca | Qué es | Cómo queda |
+|---|---|---|---|
+| 19364, 19365 y 19369 | — | Pistas y patio del colegio | Suelo. Su ficha es `escola` |
+| 13368 | 42 | Contorno de una parcela | Suelo. Dentro está el chalé 13372 |
+| 9 | — | Contorno de una parcela | Suelo. La casa es el 13879, en `montemolino-dalt` |
+| 16850 | 4923 | Cuerpo trasero del Kristal | Ya estaba hecho a mano, como el resto del local |
+| 3513 | 261 | Nave larga del hotel Oasis | Con acabado, en la ficha `oasis` |
+| 3381 | 99 | Cobertizo en el campo | Con acabado, en la ficha `cobert-parreta` |
+
+**Estimado:** en el cobertizo, la puerta y los dos ventanucos. La foto del Catastro solo enseña una punta; el juego le ponía nueve ventanas iguales.
+
+| Antes | Después |
+|---|---|
+| ![Hotel Oasis, la nave larga](sueltos-oasis-nau-antes.jpg) | ![Hotel Oasis, la nave larga](sueltos-oasis-nau-despues.jpg) |
+| ![Hotel Oasis, desde el jardín](sueltos-oasis-pati-antes.jpg) | ![Hotel Oasis, desde el jardín](sueltos-oasis-pati-despues.jpg) |
+| ![Cobertizo de la finca 99](sueltos-cobert-antes.jpg) | ![Cobertizo de la finca 99](sueltos-cobert-despues.jpg) |

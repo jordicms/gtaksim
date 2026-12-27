@@ -3,6 +3,26 @@
 // Milisegundos por cuadro mientras se llega de un viaje, detrás del velo. Con
 // cero, cada parte lleva su propio paso.
 export const ritmo={prisa:0}
+// Varias partes montan cosas en marcha: calles, fachadas, tiendas y los mapas del
+// suelo. Cada una con su tiempo, juntas pasaban del cuadro. En cada cuadro trabaja
+// una: de las que lo pidieron en el anterior, la que lleva más sin hacerlo.
+let cuadro=0,suyo=null
+const piden=new Map(),ultima=new Map()
+export const turnos={
+ cuadro(){
+   cuadro++;suyo=null
+   // Lo que más se ve va un cuadro sí y otro no; los demás se reparten el resto.
+   const edad=k=>{const u=ultima.get(k)??-1;return piden.get(k)&&u<cuadro-1?-2:u}
+   for(const k of piden.keys())if(suyo===null||edad(k)<edad(suyo))suyo=k
+   piden.clear()
+ },
+ // `urge`: lo que ya hace falta no espera. `antes`: un turno de cada dos.
+ toca(k,urge=false,antes=false){
+   piden.set(k,antes)
+   if(!urge&&!ritmo.prisa&&(suyo??=k)!==k)return false
+   ultima.set(k,cuadro);return true
+ }
+}
 // Hasta dónde se espera a que esté hecho antes de levantar el velo.
 const AQUI=70
 export function obras(){

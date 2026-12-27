@@ -1,3 +1,4 @@
+import {Color} from 'three'
 import {box,tube,texture} from '../art.js'
 import {random} from '../geo.js'
 import {ramo} from '../flora/follaje.js'
@@ -360,7 +361,21 @@ function breezeblocks(ctx,line,ink){
    }
  }
 }
+// La textura de ciprés ya es verde y el color del seto la multiplica: con uno
+// oscuro, en la sombra se queda en negro. Se aclara sin cambiarle el tono.
+const LUZ_SETO=.3,claros=new Map()
+export function tinteDeSeto(color){
+ let t=claros.get(color)
+ if(!t){
+   const c=new Color(color),luz=.2126*c.r+.7152*c.g+.0722*c.b
+   if(luz<LUZ_SETO)c.multiplyScalar(LUZ_SETO/Math.max(luz,.01))
+   c.r=Math.min(1,c.r);c.g=Math.min(1,c.g);c.b=Math.min(1,c.b)
+   claros.set(color,t=luz<LUZ_SETO?'#'+c.getHexString():color)
+ }
+ return t
+}
 export function gardenTile(sheet,name,a,b,c,d,shade='#ffffff',crop){
+ if(name==='cipres')shade=tinteDeSeto(shade)
  const rings=name==='anillasB4'
  if(rings)name='aros'
  const slots=name==='aparejo'

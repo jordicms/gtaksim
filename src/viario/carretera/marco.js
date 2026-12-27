@@ -36,7 +36,7 @@ export const pisoDe=(p,suelo)=>(x,z)=>{const g=p.portal(x,z),w=p.hasta-.4;return
 // `suelo(x, z)` es el piso del cajón; `alto`, su gálibo; `bajo`, trazado del camino
 // con `pie(s, lado)`, lo que retienen las tierras a cada lado; `aleta`, lo mismo con
 // el alto de muro que se dibuja.
-export function marco(v,p,{suelo,alto,bajo,pie,aleta=pie,semi,cemento='#b5b1a5',claro='#cbc7ba',tierra='#b9a678'}){
+export function marco(v,p,{suelo,alto,bajo,pie,aleta=pie,semi,cemento='#b5b1a5',claro='#cbc7ba',tierra='#a3967f'}){
  const o=v.obra,w=p.hasta,D=p.semi,en=(g,d,y)=>{const [x,z]=enPaso(p,g,d);return [x,typeof y==='function'?y(x,z):y,z]}
  const piso=pisoDe(p,suelo),techo=(x,z)=>piso(x,z)+alto,tapa=(x,z)=>p.tapa(x,z)
  const e=cortes(-D,D,5)

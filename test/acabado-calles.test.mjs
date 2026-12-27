@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {calles} from '../src/acabado/calles/indice.js'
 import {Ventana} from '../src/acabado/piloto/ventana.js'
-import {obras} from '../src/acabado/piloto/obra.js'
-import {peso} from '../src/acabado/piloto/zona.js'
+import {obras,turnos} from '../src/acabado/piloto/obra.js'
+import {peso,pesoEn,enAlguna,falta} from '../src/acabado/piloto/zona.js'
 import {terreno,prepararTerreno} from '../src/acabado/piloto/terreno.js'
 import {Tramos,MallaViva,Hojas,Lamina,compactar,trocear,carasDe,plegar,desplegar,paletaDe,enCorto,MANCHA} from '../src/acabado/fachada/malla.js'
 
@@ -15,6 +15,24 @@ test('cada calle registrada tiene su ficha completa y manda en su marco',()=>{
    assert.ok(x0<x1&&z0<z1,c.id);assert.equal(peso((x0+x1)/2,(z0+z1)/2),1,c.id)
    if(c.fachadas)assert.ok(Object.keys(c.fachadas.caras).length,c.id+': pasa scripts/acabado/fachadas.mjs '+c.id)
  }
+})
+test('buscar la calle por casillas da lo mismo que mirarlas todas',()=>{
+ calles.forEach(({marco:{x0,x1,z0,z1}},i)=>{for(const [x,z] of [[x0-20,z0-7],[x1+44,(z0+z1)/2],[x0-88,z1+89],[(x0+x1)/2,z1+129]]){
+   const m=[24,45,90,130][i%4]
+   assert.equal(peso(x,z,m),calles.reduce((p,c)=>Math.max(p,pesoEn(x,z,c.marco,m)),0))
+   assert.equal(enAlguna(x,z,m),calles.some(c=>falta(x,z,c.marco)<m))
+ }})
+})
+test('en cada cuadro monta cosas una sola parte, y ninguna se queda sin turno',()=>{
+ const veces={calles:0,fachadas:0,tiendas:0,suelo:0};let hubo=0
+ turnos.cuadro()
+ for(let i=0;i<60;i++){
+   turnos.cuadro();let n=0
+   for(const k in veces)if(turnos.toca(k,false,k==='fachadas')){veces[k]++;n++}
+   assert.ok(n<=1);hubo+=n
+ }
+ assert.ok(hubo>=59&&veces.fachadas>=29&&veces.calles>=9&&veces.tiendas>=9&&veces.suelo>=9,JSON.stringify(veces))
+ turnos.cuadro();turnos.toca('calles');assert.ok(turnos.toca('suelo',true),'lo urgente no espera')
 })
 test('la ventana solo rehace lo que entra y conserva lo demás',()=>{
  const hechas=[],v=new Ventana({paso:1,puntos:4,losas:5,llenar(d,x,z){hechas.push([x,z]);for(let j=0;j<4;j++)for(let i=0;i<4;i++)d[(j*4+i)*4]=(x+i+7*(z+j)+4e3)%251}})

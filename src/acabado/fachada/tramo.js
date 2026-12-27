@@ -6,7 +6,7 @@ import {platePosition} from '../../fronts.js'
 import {estimado} from './estimado.js'
 import {MallaViva,Hojas,Lamina,compactar,trocear,carasDe,conNormal} from './malla.js'
 import {calles} from '../calles/indice.js'
-import {ritmo} from '../piloto/obra.js'
+import {ritmo,turnos} from '../piloto/obra.js'
 import {preparar} from '../../programs.js'
 
 // Fachadas en volumen de las calles registradas, con las esquinas y medianeras
@@ -550,13 +550,15 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      }
      if(activa){
        // Al llegar de golpe a la calle se construye deprisa; de camino, a ratos.
-       const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
-       while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
-       while((busca||cola.length)&&performance.now()<fin){
-         busca??=buscar(cola.shift(),vistos)
-         if(busca.next().done)busca=null
+       if((altas.length||busca||cola.length||obra||cuadro>=descansa)&&turnos.toca('fachadas',false,this.faltan)){
+         const fin=performance.now()+(ritmo.prisa||(this.faltan||cola.length+altas.length>8?small?4:9:small?.8:1.2))
+         while(altas.length&&performance.now()<fin)if(altas[0].next().done)altas.shift()
+         while((busca||cola.length)&&performance.now()<fin){
+           busca??=buscar(cola.shift(),vistos)
+           if(busca.next().done)busca=null
+         }
+         trabajar(fin)
        }
-       trabajar(fin)
        if(listas.length&&cuadro%(ritmo.prisa?1:this.faltan?4:SUBE)===0)meter()
      }
      if(!activa||!lista.some(c=>c.nivel>=0))return

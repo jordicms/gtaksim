@@ -6,13 +6,14 @@ import {readFile,writeFile,unlink,mkdir} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {build} from 'esbuild'
+import {sinListas} from '../listas.mjs'
 import {chromium} from 'playwright-core'
 import {watch} from '../graphics/browser.mjs'
 
 const [salida,lista='docs/fidelidad/parcelas/g-montemolino/camaras.json',...ids]=process.argv.slice(2)
 const vistas=JSON.parse(await readFile(lista,'utf8')).filter(v=>!ids.length||ids.includes(v.id))
 const src=resolve(process.env.BRISA_SRC??'src'),html=await readFile(process.env.BRISA_HTML??'Brisa.html','utf8')
-const opt={bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
+const opt={plugins:[sinListas],bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'}
 const texto=async o=>(await build({...opt,...o})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 // BRISA_ECO=1 enseña la calidad Eco, para mirarla: no se archiva.
 const eco=!!process.env.BRISA_ECO
@@ -40,7 +41,7 @@ const camara={name:'aire',setup(b){b.onLoad({filter:/\/src\/render\.js$/},async(
  if(!n)throw Error('Punto de dibujo ausente')
  return {loader:'js',contents:c.replaceAll('post.render(scene','(window.aire&&(()=>{const {camara:[x,y,z],mira:[u,v,w],campo=62}=window.aire;camera.fov=campo;camera.near=.12;camera.position.set(x,height(x,z)+y,z);camera.lookAt(u,height(u,w)+v,w);camera.updateProjectionMatrix();camera.updateMatrixWorld()})(),post).render(scene')}
 })}}
-const guion=await texto({stdin:{contents:main,resolveDir:src,loader:'js'},plugins:[camara]})
+const guion=await texto({stdin:{contents:main,resolveDir:src,loader:'js'},plugins:[sinListas,camara]})
 await mkdir(salida,{recursive:true})
 const pagina=resolve(salida,'copia.html')
 await writeFile(pagina,html.replace(original,()=>guion))
