@@ -74,4 +74,6 @@ villa(3724,F,{tone:'#f5f3ec',trim:'#7f9a88',teja:'ridge',barro:TEJA,zocalo:['#ef
 villa(3726,F,{tone:'#f7f2ea',trim:'#e0c48c',teja:'ridge',barro:TEJA,zocalo:PIEDRA,puerta:'n',w:'G2.4#4a4038',alta:'V.9',v:'blanco'})
 villa(3727,F,{tone:'#f3ead6',teja:'ridge',barro:TEJA,puerta:'n',v:'blanco',cocheras:[9843]})
 villa(3728,F,{tone:'#ead3a8',trim:'#d2b08c',teja:'hip',barro:TEJA2,puerta:'n',porche:'W3',v:'#a9784f'})
-villa(3730,F,{tone:'#f7f5ef',trim:'#5f8574',franja:'#5f8574',azotea:'#b58c80',puerta:'n',porche:'N3',v:'blanco',hierro:NEGRO,extra:{strips:[[.4,.6,'#b98672']]}})
+villa(3730,F,{tone:'#f7f5ef',trim:'#5f8574',franja:'#5f8574',azotea:'#b58c80',puerta:'n',porche:'N3',v:'blanco',hierro:NEGRO,extra:{strips:[[.4,.6,'#b98672']]},
+ // El porche suelto del jardín se abre solo hacia la casa: a la calle da de espaldas.
+ vol:{9852:{lados:lados(r=>({b:r.edges[0]===1?'~W3':''}))}}})
