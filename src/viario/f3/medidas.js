@@ -53,6 +53,8 @@ export function medidas(calles,extra=[]){
        if(previo&&Math.abs(previo[4]-e)<(fijo(id,k,(u+v)/2)?.006:.035))previo[3]=v
        else ensanches.push(previo=[id,k,u,v,e])
      }
+     // La tapia puede estar medida solo en un trozo: fuera de él, la bahía sigue.
+     for(const [,,u,v,b]of propias)for(const [p,q]of [[u,Math.min(v,n0)],[Math.max(u,n1),v]])if(q-p>1)ensanches.push([id,k,p,q,+(b-w/2).toFixed(2)])
    }
  }
  const filas=[]
