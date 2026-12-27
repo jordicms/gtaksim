@@ -13,11 +13,12 @@ function marcasB2(view){
 // El tráfico conserva la anchura cartográfica y las reglas generales.
 // Els Dolors al sur de Quatre Camins: bolardos negros a los dos lados y faroles al
 // este. El ritmo sale de las fotos; el sitio exacto de cada uno es estimado.
-// En la acera oeste se interrumpen ante Pipes i Carasses, Jinete Pálido y Paola Sánchez.
+// En la acera oeste se interrumpen ante García Sangüesa, para que un coche pueda
+// girar, y ante Pipes i Carasses, Jinete Pálido y Paola Sánchez.
 function mueblesDolors({row,run}){
  const r=run(23976870)
  row(r,-1,.59,'lantern',[24,55.5,92,122,160.5,182.5,204])
- for(const k of [-1,1])row(r,k,.23,'bollard',Array.from({length:44},(_,i)=>6+i*4.7+(k>0?1.6:0)).filter(z=>z<206&&!(k>0&&(z>80&&z<97||z>184))))
+ for(const k of [-1,1])row(r,k,.23,'bollard',Array.from({length:44},(_,i)=>6+i*4.7+(k>0?1.6:0)).filter(z=>z<206&&!(k>0&&(z>70&&z<97||z>184))))
 }
 
 export const loteB2={profiles:perfiles,access:acceso,replaced:sustituidas,bounds:limites,inside:enB2,
