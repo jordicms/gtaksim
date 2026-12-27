@@ -8,7 +8,7 @@ export function configura(plan,map){
  const {runs,repainted,marks}=plan,campo=new Set([...v.caminos,v.puente])
  for(const t of runs.values()){
    t.lit=true
-   t.tiles={color:'#cfcac0'}
+   t.tiles={color:'#c3c6c7'} // cemento gris, visto en la calle
    if(campo.has(t.id))t.sinFarolas=true
    if(t.kind==='b1-hormigon')t.ground=t.id===v.granja?'#c3bfb5':'#bfa788'
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0

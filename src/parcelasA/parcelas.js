@@ -31,6 +31,8 @@ import {cortesHMontornes} from '../parcelasH/montornes/cierres.js'
 import {cortesHCentro} from '../parcelasH/centro/cierres.js'
 import {cortesHEste} from '../parcelasH/este/cierres.js'
 import {cortesHSueltas} from '../parcelasH/sueltas/cierres.js'
+import {afinaCierre} from '../calleviva/tipos.js'
+import {cortesPortones} from '../calleviva/portones.js'
 import {cortesGrandes} from '../singulares/cierres.js'
 import {cortesCampo} from '../singulares/campo/cierres.js'
 import {cortesCosturas} from '../costuras/cierres.js'
@@ -48,7 +50,7 @@ export const measuredYard=(id,plot)=>surveyedYards.has(id)&&surveyedYards.get(id
 const seams=[
  ...cortesB3,...cortesB4,...cortesB5,...cortesB2,
  ...cortesB1,...cortesCCasco,...cortesCVillas,...cortesCVoramar,...cortesDNorte,...cortesDCentro,...cortesDAmetlers,...cortesDSur,...cortesENorte,...cortesECentro,...cortesESur,...cortesFCentro,...cortesFNorte,...cortesFSur,...cortesGMontemolino,...cortesGTermalisme,...cortesHRefugi,...cortesHBartola,...cortesHMontornes,...cortesHEste,
- ...cortesHSueltas,...cortesCosturas,
+ ...cortesHSueltas,...cortesCosturas,...cortesPortones,
  ...cortesGrandes,
  ...cortesCampo,
  ...cortesHCentro,
@@ -524,7 +526,7 @@ export function lotPlan(map){
  // Never install the real town on a small training/test map.
  if(map.buildings?.[20861]?.p[0].join()==='-1007.7,-242'){
    for(const spec of frontsA){
-     const row=lineFrame(spec)
+     const row=afinaCierre(lineFrame(spec))
      if(row.deck52&&!joined)row.deck52=false
      if(row.deck52)for(const p of kerbs52())obstacles.push({p,lot:row.id,part:'guard'})
      rows.push(row)

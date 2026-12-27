@@ -9,7 +9,7 @@ import {lotsOf} from './viario/lots.js'
 function passMaterial(source,profile){
  const mat=source.clone()
  const {kind,half,rural}=profile
- const highway=kind==='desert',edge=highway||kind==='refugi',town=!rural
+ const highway=kind==='desert',edge=highway,viejo=kind==='refugi',town=!rural
  mat.customProgramCacheKey=()=> 'hill-'+kind
  mat.onBeforeCompile=shader=>{
    source.onBeforeCompile(shader)
@@ -26,6 +26,11 @@ function passMaterial(source,profile){
      float grit=smoothstep(${(half-.16).toFixed(2)},${(half+.29).toFixed(2)},edgeM+(stone-.1)*1.3+(chips-.1)*.84);
      vec3 gravel=mix(vec3(.146,.109,.066),vec3(.61,.51,.346),clamp(dust*2.7+stone*1.85+chips-.21,0.,1.));
      diffuseColor.rgb=mix(diffuseColor.rgb,gravel*(.64+2.6*chips),grit);
+     ${viejo?`
+       // Creuetes: asfalto claro y gastado, con gravilla suelta y sin rayas.
+       vec3 gastado=mix(vec3(.37,.345,.3),gravel,.35)*(.78+.6*dust+.5*chips);
+       diffuseColor.rgb=mix(diffuseColor.rgb,gastado,(.62+.3*smoothstep(.1,.5,dust))*(1.-grit));
+     `:''}
      ${kind==='bartolo'?`
        float joint=1.-smoothstep(.011,.022+widthM,abs(fract(roadM.x*.29)-.5));
        float wash=.82+.73*stone+chips*.84-.15*joint;

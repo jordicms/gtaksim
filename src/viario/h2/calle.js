@@ -6,7 +6,7 @@ export function configura(plan,map){
  const {runs}=plan
  for(const t of runs.values()){
    t.lit=true
-   t.tiles={color:'#cdc8bc'}
+   t.tiles={color:'#c3c6c7'} // cemento gris, visto en la calle
    if(t.kind==='b1-hormigon')t.ground=t.id===v.forestal?'#c3ab86':'#bdb5a4'
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
    // Donde el eje sale del ámbito el bordillo baja hasta la calle vecina.
