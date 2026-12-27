@@ -11,7 +11,7 @@ import {keepPrograms,warmPrograms} from './programs.js'
 import {quieto} from './quieto.js'
 import {llamadas,lucesApagadas} from './llamadas.js'
 import {reloj} from './reloj.js'
-import {ritmo} from './acabado/piloto/obra.js'
+import {ritmo,turnos} from './acabado/piloto/obra.js'
 import {showroom} from './showroom.js'
 import {shutters} from './ferrocarrilView.js'
 import {inBay} from './ferrocarril.js'
@@ -136,7 +136,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
    renderer.shadowMap.enabled=graphics?.shadows??high;renderer.shadowMap.type=T.PCFShadowMap
  }
  function adapt(ms,active){
-   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso))return
+   if(!mobile&&!graphics?.stable||!resolution?.frame(ms,active&&!s.photos.lens,!alivio.paso&&!turnos.montando))return
    buffer(range>300)
  }
  function menosPuntos(){
