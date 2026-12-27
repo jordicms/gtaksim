@@ -33,21 +33,23 @@ export class MallaViva extends T.BatchedMesh{
  // todas las hojas. Con ellos no hace falta guardar los de cada pieza.
  constructor(piezas,vertices,indices,material,comun){
    super(piezas,vertices,comun?vertices*1.5:indices,material)
-   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map();this.aLaVista=0;this.apartadas=new Set()
+   this.comun=comun;this.sitioV=new Tramos(vertices);this.sitioI=comun?null:new Tramos(indices);this.fichas=new Map();this.aLaVista=0;this.apartadas=new Map()
  }
  setVisibleAt(id,si){if(this.getVisibleAt(id)!==si)this.aLaVista+=si?1:-1;return super.setVisibleAt(id,si)}
- // Lo apartado no se manda en la vista de la cámara `principal`, pero sigue dando
- // sombra y saliendo en el espejo, que se dibujan con otra cámara.
- apartar(id,si){
-   if(this.apartadas.has(id)===si)return
-   si?this.apartadas.add(id):this.apartadas.delete(id);this._visibilityChanged=true
+ // Lo apartado no se manda en la vista de la cámara `principal`. Con 1 sigue dando
+ // sombra y saliendo en el espejo, que se dibujan con otra cámara; con 2, solo sale
+ // en el espejo. Con 0 vuelve a estar en todo.
+ apartar(id,modo){
+   if((this.apartadas.get(id)??0)===modo)return
+   modo?this.apartadas.set(id,modo):this.apartadas.delete(id);this._visibilityChanged=true
  }
  onBeforeRender(renderer,scene,camera,...q){
-   const corta=camera===this.principal&&this.apartadas.size>0
-   if(corta!==!!this.corta){this.corta=corta;this._visibilityChanged=true}
+   // A la sombra se llega sin escena.
+   const corta=!this.apartadas.size?0:camera===this.principal?1:scene?0:2
+   if(corta!==(this.corta??0)){this.corta=corta;this._visibilityChanged=true}
    if(!corta||!this._visibilityChanged)return super.onBeforeRender(renderer,scene,camera,...q)
    const quitadas=[]
-   for(const id of this.apartadas){const s=this._instanceInfo[id];if(s.visible){s.visible=false;quitadas.push(s)}}
+   for(const [id,modo] of this.apartadas)if(modo>=corta){const s=this._instanceInfo[id];if(s.visible){s.visible=false;quitadas.push(s)}}
    super.onBeforeRender(renderer,scene,camera,...q)
    for(const s of quitadas)s.visible=true
  }
@@ -189,7 +191,7 @@ export class Hojas{
    for(const [id,m,par] of van){
      de.getMatrixAt(id,matriz)
      const n=m.poner(de.sacar(id),matriz)
-     m.setVisibleAt(n,de.getVisibleAt(id));m.apartar(n,de.apartadas.has(id));m.vacia=0
+     m.setVisibleAt(n,de.getVisibleAt(id));m.apartar(n,de.apartadas.get(id)??0);m.vacia=0
      par[0]=m;par[1]=n;m.fichas.get(n)[5]=par
      m.visible||=de.visible
    }
@@ -249,7 +251,9 @@ export const conNormal=nombre=>nombre==='hierro'
 // `menudo` quita lo que de lejos no llega a un punto de la pantalla.
 // Con `eje`, hacia dónde corre la fachada en planta, son 16: la pieza se guarda
 // girada, y junto a la posición van la normal, en doce bits, y su acabado, en cuatro.
-export function compactar(nombre,g,menudo=0,eje){
+// `cota`: de esa altura para arriba, sin las caras estrechas que miran al cielo ni los
+// cantos laterales de menos de 3 cm. Desde la calle no se ven, y en una torre son muchas.
+export function compactar(nombre,g,menudo=0,eje,cota=Infinity){
  if(conNormal(nombre))eje=null
  const {position:p,normal,uv,tono,oficio}=g.attributes,n=p.count,min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9]
  let ind=g.index.array,van,a=p.array
@@ -257,13 +261,14 @@ export function compactar(nombre,g,menudo=0,eje){
    a=new Float64Array(a)
    for(let i=0;i<a.length;i+=3){const x=a[i],z=a[i+2];a[i]=x*eje.x+z*eje.z;a[i+2]=z*eje.x-x*eje.z}
  }
- if(menudo){
+ if(menudo||cota<1e9){
    const q=[],nuevo=new Int32Array(n).fill(-1);van=[]
    for(let i=0;i<ind.length;i+=6){
      const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9]
      for(let j=0;j<6;j++)for(let e=0;e<3;e++){const x=a[ind[i+j]*3+e];if(x<lo[e])lo[e]=x;if(x>hi[e])hi[e]=x}
      const llano=Math.hypot(hi[0]-lo[0],hi[2]-lo[2]),alto=hi[1]-lo[1],otro=alto<.01?Math.min(hi[0]-lo[0],hi[2]-lo[2]):alto
      if(Math.max(llano,alto)<menudo||Math.min(llano,Math.max(alto,otro))<menudo*.4)continue
+     if(lo[1]>cota&&(alto<.01?otro<.12&&normal.array[ind[i]*4+1]>100:eje&&llano<.03&&Math.abs(normal.array[ind[i]*4]*eje.x+normal.array[ind[i]*4+2]*eje.z)>90))continue
      for(let j=0;j<6;j++){const v=ind[i+j];if(nuevo[v]<0){nuevo[v]=van.length;van.push(v)}q.push(nuevo[v])}
    }
    if(!van.length)return null

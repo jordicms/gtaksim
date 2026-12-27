@@ -3,8 +3,9 @@
 //   node scripts/laderas/plantar.mjs <carpeta con med-<zona>.json> [zona…]
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {zonas,casilla} from './zonas.mjs'
-import {aCasa,aAgua,aCierre,aPuerta,aCoche,aLlegada,aCalle,enAcera,enPlaya,ajeno,reservado,reja} from './ciudad.mjs'
-import {segment} from '../../src/geo.js'
+import {map,aCasa,aAgua,aCierre,aPuerta,aCoche,aLlegada,aCalle,enAcera,enPlaya,ajeno,reservado,reja} from './ciudad.mjs'
+import {encaje} from './encaje.mjs'
+const encaja=encaje(map,aCierre)
 const [carpeta,...pedidas]=process.argv.slice(2)
 const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const especies=['pino','olivo','mata','naranjo','joven','cipres']
@@ -39,6 +40,9 @@ for(const [nombre,z] of Object.entries(zonas)){
    const a=azar(x,w)
    // Lo estrecho y alto junto a una casa suele ser un ciprés.
    if(tipo==='pino'&&r<1.35&&casa<7&&a<.45)tipo='cipres'
+   const cabe=encaja(x,w,tipo,r)
+   if(!cabe){no('acera o bordillo');continue}
+   tipo=cabe.especie;r=cabe.r
    const h=tipo==='pino'?clamp(3.2+2*medido,5,11.5)*(.9+.2*a):tipo==='cipres'?4.6+3*a:tipo==='olivo'?clamp(1.9+medido*.95,2.7,4.8)*(.92+.16*a):
      tipo==='naranjo'?2.3+.6*a:tipo==='joven'?1.3+.35*a:clamp(.7+r*.55,.9,1.9)*(.85+.3*a)
    const [i,j]=c.split(',').map(Number),cod=v=>{const n=clamp(Math.round(v/180*4096),0,4095);return B[n>>6]+B[n&63]}

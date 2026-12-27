@@ -11,6 +11,11 @@ import {bancal,senda} from '../src/laderas/vista.js'
 import {piscinas} from '../src/laderas/piscinas.js'
 import {arbolado,casillasMedidas} from '../src/flora/arbolado.js'
 import {suspended,openCourt} from '../src/civic.js'
+import heliopolis from '../src/flora/plantado/heliopolis.js'
+import parreta from '../src/flora/plantado/parreta.js'
+import montornes from '../src/flora/plantado/montornes.js'
+import montemolino from '../src/flora/plantado/montemolino.js'
+import {encaje} from '../scripts/laderas/encaje.mjs'
 
 const map=JSON.parse(readFileSync(new URL('../data/benicassim.json',import.meta.url)))
 map.street=survey(map)
@@ -33,6 +38,7 @@ const coches=rejilla(map.street.parked.map(c=>c.p),p=>[p],4)
 const puertas=rejilla(lotPlan(map).rows.flatMap(r=>(r.entries??[]).map(e=>({p:r.point(e.u),w:(e.w??1.1)/2}))),q=>[q.p],3)
 const {muros,sendas}=laderas(map)
 const arboles=casillasMedidas().flatMap(k=>{const [i,j]=k.split(',').map(Number);return arbolado(i*180,j*180)})
+const urbanizaciones=new Set([heliopolis,parreta,montornes,montemolino].flatMap(Object.keys)),deUrbanizacion=(x,z)=>urbanizaciones.has(Math.floor(x/180)+','+Math.floor(z/180))
 const cerca=(l,x,z,d)=>l(x,z).some(p=>Math.hypot(p[0]-x,p[1]-z)<d)
 
 test('ningún bancal pisa una calle, una acera, una casa, una puerta o una llegada',()=>{
@@ -56,6 +62,15 @@ test('las sendas van de la calle a la casa sin pisar la calzada ni cruzar un ban
 })
 test('ningún árbol medido crece en el agua',()=>{
  for(const {x,z,kind} of arboles)assert.ok(x<lineX(map.shore,z)-2,`${kind} en el mar, ${x.toFixed(1)}, ${z.toFixed(1)}`)
+})
+test('las matas y los cipreses no cruzan un cierre ni salen a la acera',()=>{
+ const cierres=rejilla(lotPlan(map).rows,r=>[r.a,r.b],3),encaja=encaje(map,(x,z)=>Math.min(3,...cierres(x,z).map(r=>segment(x,z,r.a,r.b).d)))
+ for(const {x,z,r,kind} of arboles){
+   const especie={scrub:'mata',cypress:'cipres'}[kind]
+   if(!especie||!deUrbanizacion(x,z))continue
+   const c=encaja(x,z,especie,r)
+   assert.ok(c?.especie===especie&&c.r>r-.11,`${kind} en ${x.toFixed(1)}, ${z.toFixed(1)}`)
+ }
 })
 test('los árboles medidos dejan libres calles, casas, llegadas y puertas',()=>{
  assert.ok(arboles.length>30000)
