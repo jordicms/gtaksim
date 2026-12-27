@@ -186,6 +186,8 @@ function frontageRow(r,a,k){
    {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
    {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
 }
+// El seto de una terraza de Sant Tomàs: ahí no cabe una farola.
+const seto=[-962.87,-297.02]
 // Entradas de Marvic, Futur Cas, Macetas Pons y Asoko: un banco corrido las taparía.
 const sinBanco=[[-962,-304],[-962.6,-300.5],[-990.4,-101.9],[-990,-106.9]]
 export function townPlan(map,obstacles,parked,height){
@@ -269,9 +271,17 @@ export function townPlan(map,obstacles,parked,height){
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
      function add(type,t,margin,gap,copa){
+       // Una farola entre árboles medidos busca el hueco: la copa le tapaba la luz.
+       if(type==='lamp'&&suyos){
+         const sitio=pos(t,k*(edge+margin))
+         if(!clear(sitio,gap)||fixtures.some(o=>o.copa===undefined&&dist(o.p,sitio)<Math.max(.94,gap+o.gap)))return
+         const libre=d=>Math.min(.1,...fixtures.filter(o=>o.copa!==undefined).map(o=>dist(o.p,pos(t+d,k*(edge+margin)))-(o.copa||2.3)))
+         for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5].filter(d=>dist(seto,pos(t+d,k*(edge+margin)))>1.8).map(d=>[d,libre(d)]).sort((a,b)=>b[1]-a[1]))if(poner(type,t+d[0],margin,gap))return
+         return
+       }
        if(type==='tree'&&(suyos&&copa===undefined||pelado&&pos(t,0)[1]>pelado[0]&&pos(t,0)[1]<pelado[1]))return
-       // Una farola o un banco se corre un poco si ahí hay un árbol medido.
-       const choca=suyos&&(type==='lamp'||type==='bench')&&fixtures.some(o=>o.copa!==undefined&&dist(o.p,pos(t,k*(edge+margin)))<gap+o.gap+.1)
+       // Un banco se corre un poco si ahí hay un árbol medido.
+       const choca=suyos&&type==='bench'&&fixtures.some(o=>o.copa!==undefined&&dist(o.p,pos(t,k*(edge+margin)))<gap+o.gap+.1)
        if(choca||copa!==undefined){for(const d of [0,1.3,-1.3,2,-2,2.8,-2.8])if(!(type==='bench'&&sinBanco.some(p=>dist(p,pos(t+d,k*(edge+margin)))<1.6))&&poner(type,t+d,margin,gap,copa))return}
        else poner(type,t,margin,gap,copa)
      }
