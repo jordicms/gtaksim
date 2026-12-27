@@ -84,6 +84,15 @@ La compilación (`scripts/listas.mjs`) saca las listas del programa y las junta 
 
 Dicen lo mismo casilla por casilla (`test/listas.test.mjs`). Donde se pisan dos calles manda la primera, igual que antes. `faltas.mjs` se para con un error si la lista no ha llegado.
 
+## Montar las calles sin pasarse del cuadro
+
+Con 48 calles registradas no se notaba; con 491, sí. Al arrancar o al llegar de un viaje, con el procesador frenado cuatro veces, el juego iba a unos 20 cuadros por segundo durante diez segundos, y para aguantar bajaba la resolución a la mitad. Eran dos cosas:
+
+- Búsquedas que miraban la ciudad entera por cada losa, cada calle o cada punto: ahora van por casillas y por cajas, con el mismo resultado.
+- Cada parte (calles, fachadas, tiendas y mapas del suelo) gastaba su tiempo en el mismo cuadro. Ahora trabaja una por cuadro (`turnos`, en `piloto/obra.js`). Las fachadas próximas van un cuadro sí y otro no mientras falten.
+
+Las tiendas lejanas tardan más en estar; las fachadas a menos de 60 m, lo mismo o hasta un par de segundos más. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
+
 ## Árboles lejanos en ordenador
 
 Cada calle terminada pasa sus árboles al modelo bueno: de 278 a 918, y en Castelló 166 de los que entran en el cuadro están a más de 250 m. A más de 120 m llevan ahora 494 triángulos en vez de 1.324: sin ramitas y con menos hojas, más grandes. En 15 vistas del mismo instante cambia como mucho el 0,06 % de los puntos.
