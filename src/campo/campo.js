@@ -94,9 +94,9 @@ export function orla(cx,cz,caminos,small=false){
      const d=lado*(medio+2.4+f*2.3+1.3*(w-.5)),o=p+(azar(w,q,f)-.5)*1.4,x=a[0]+u*o-v*d,z=a[1]+v*o+u*d
      if(x<cx||x>=cx+LADO||z<cz||z>=cz+LADO)continue
      // La malla entera, solo en la primera fila y de cerca: las de detrás quedan tapadas.
-     plantas.push({...planta(x,z,'scrub',.85+.35*f+.4*azar(x,z),1+.35*f+.6*azar(z,x)),cerca:f?.08:.19})
+     plantas.push({...planta(x,z,'scrub',.85+.35*f+.4*azar(x,z),1+.35*f+.6*azar(z,x)),cerca:f?.06:.13})
    }
  }
- const tope=small?200:430,cada=plantas.length/tope
+ const tope=small?200:300,cada=plantas.length/tope
  return cada<=1?plantas:plantas.filter((_,n)=>Math.floor(n/cada)!==Math.floor((n-1)/cada))
 }
