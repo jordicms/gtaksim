@@ -45,9 +45,8 @@ export class Ventana{
      this.cola.sort((a,b)=>b[2]-a[2])
    }
    if(!this.cola.length)return true
-   if(turno&&!turnos.toca(turno,this.cola.at(-1)[2]<(n-1)/2-1))return false
-   const fin=performance.now()+limite
-   do this.poner(...this.cola.pop());while(this.cola.length&&performance.now()<fin)
+   const llena=ms=>{const fin=performance.now()+ms;do this.poner(...this.cola.pop());while(this.cola.length&&performance.now()<fin)}
+   if(turno)turnos.trabaja(turno,limite,llena,this.cola.at(-1)[2]<(n-1)/2-1);else llena(limite)
    return !this.cola.length
  }
  poner(a,b){
