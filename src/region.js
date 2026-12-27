@@ -28,10 +28,11 @@ import {laderas} from './laderas/plan.js'
 import {bancal,senda} from './laderas/vista.js'
 import {escaleras,escalera} from './calleviva/escaleras.js'
 import {juegos} from './juegos.js'
-import {dibujaJuego} from './juegosView.js'
-import {arboles,farolas,bancos,enParque} from './parques.js'
+import {dibujaJuego,pergola,goma} from './juegosView.js'
+import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques.js'
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
+import {puentesVia} from './campo/puenteVia.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
@@ -79,7 +80,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],arboles:[],bancos:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -152,6 +153,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of arboles)at(t.x,t.z).arboles.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
+ const enPuente=puentesVia(map,height)
+ for(const t of gomas)at(...t[1][0]).gomas.push(t)
+ for(const p of pergolas)at(...p).pergolas.push(p)
+ for(const p of palmeras)at(...p).palmeras.push(p)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
  const build=(...a)=>{const p=pasos(...a);let r;do r=p.next();while(!r.done);return r.value}
@@ -275,10 +280,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
-   const y=height(x,z),grade=Math.atan2(height(...d)-height(...a),w),len=w/Math.cos(grade)
+   const alto=k==='rail'&&enPuente(x,z),cota=alto!==false&&alto!==undefined?enPuente:height
+   const y=cota(x,z),grade=Math.atan2(cota(...d)-cota(...a),w),len=w/Math.cos(grade)
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
+    if(cota!==height){bar('#aaa598',-.62,.98,4.9);for(const s of [-1,1])bar('#c0bbae',.2,.7,.22,s*2.35)}
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
@@ -336,6 +343,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const apoyo=(x,z)=>Math.min(height(x,z),terrainBed(x,z,pt,height.corridor)+.02)
   for(const t of cell.juegos){yield;dibujaJuego(b,t,apoyo)}
   for(const [x,z,a] of cell.bancos)b.add(props.Banco,0xffffff,x,apoyo(x,z),z,1,1,1,a)
+  if(props.palmeral)for(const [x,z,h] of cell.palmeras)props.palmeral.suelta(b,{x,y:apoyo(x,z),z,h})
+  for(const p of cell.pergolas)pergola(b,p,apoyo)
+  for(const p of cell.gomas)goma(b,p,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){

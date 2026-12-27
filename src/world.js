@@ -1,3 +1,4 @@
+import {hunde} from './campo/sierra.js'
 import {bajoSierra,enPasoAP} from './viario/ap7/nivel.js'
 import {localBulbs} from './localLights.js'
 import {signCache} from './signCache.js'
@@ -430,7 +431,7 @@ export function buildWorld(scene,map,height,props,options={}){
     const landform=new Surface()
     function point(x,z){
       const h=height(x,z)
-      return [x,bajoSierra(x,z,h)-(map.airfield&&z>4610&&x>480&&h<4?1.17:7),z]
+      return [x,bajoSierra(x,z,h)-hunde(x,z)-(map.airfield&&z>4610&&x>480&&h<4?1.17:7),z]
     }
     for(let x=-9000;x<(map.airfield?3100:2000);x+=50)for(let z=-7000;z<(map.airfield?8200:6400);z+=50){
       if(x>edge(z)-24)continue
