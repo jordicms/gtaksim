@@ -6,6 +6,7 @@ import {edge,opening,outer} from './curbs.js'
 import {storefrontView} from '../shopPaths.js'
 import {shoreSites} from './shore.js'
 import {medida} from '../calleviva/muebles.js'
+import {alumbra} from './postes.js'
 
 // Only fixed street furniture enters the solid index. An occupied bay
 // remains a car, so it can still be hit and moved in the usual game.
@@ -203,6 +204,7 @@ export function fittings(plan,parked,obstacles,reserved,torreon,cortePlan){
      place(walk,k===1?-159.2:-49.7,k*2.78,'litter')
    }
  }
+ alumbra({add,run},'a')
  plan.sites=sites
  shoreSites(plan,torreon,cortePlan,add)
  plan.stops=stops

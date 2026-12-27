@@ -5,6 +5,8 @@ import vista from './vista.js'
 
 // Músic Albéniz, hasta Leopoldo Querol.
 export default tramo({
+ // Faroles de pared estimados, donde la calle quedaba a oscuras.
+ apliques:[[-912.8,271.92,1.608]],
  id:'albeniz-est',vista,nombre:'Carrer del Músic Albéniz',via:"Músic Albéniz",caras:{...caras,...torres},
  zona:[-937,-816,263,308],relleno:1.5,
  vias:[215621392],

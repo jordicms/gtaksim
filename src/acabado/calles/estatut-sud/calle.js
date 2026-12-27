@@ -7,6 +7,8 @@ import vista from './vista.js'
 
 // L'Estatut, de Cristóbal Colón a Albéniz.
 export default tramo({
+ // Faroles de pared estimados, donde la calle quedaba a oscuras.
+ apliques:[[-931.06,267.68,-3.033],[-938.34,239.41,0.096],[-933.18,185.44,0.105]],
  id:'estatut-sud',vista,nombre:'Carrer de l’Estatut, tramo sur',via:"Estatut",caras:quitando({...caras,...torres},[...frente,...dibujadas]),
  zona:[-951,-911,157,280],relleno:1.5,
  vias:[23946322],

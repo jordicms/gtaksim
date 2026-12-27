@@ -5,6 +5,8 @@ import vista from './vista.js'
 
 // De Sequiota a Músic Albéniz y la rotonda.
 export default boca({
+ // Faroles de pared estimados, donde la calle quedaba a oscuras.
+ apliques:[[-817.47,154.91,-0.069],[-815.71,208.7,-0.012],[-807.94,275.3,-0.08],[-809.36,254.71,-0.062]],
  id:'peris-dalt',vista,nombre:'Carrer de Miquel Peris i Segarra, de Sequiota a Albéniz',via:'Miquel Peris',caras:{...caras,...torres},
  // El portal de Les Torres, igual que en peris-sud.
  sin:['-821.4,341.1/-821.0,345.5/4'],

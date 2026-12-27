@@ -4,6 +4,8 @@ import vista from './vista.js'
 
 // La Sequiota, de l’Estatut a Leopoldo Querol.
 export default tramo({
+ // Faroles de pared estimados, donde la calle quedaba a oscuras.
+ apliques:[[-837.9,85.63,1.635]],
  id:'sequiota-est',vista,nombre:'Carrer de la Sequiota',via:"la Sequiota",caras,
  zona:[-916,-815,44,123],relleno:1.5,
  vias:[23957522,23957692],

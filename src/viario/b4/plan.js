@@ -1,3 +1,4 @@
+import {alumbra} from '../postes.js'
 import {planLote,despeja} from '../lote.js'
 import {marcasLote} from '../marcas.js'
 import {dibujaGlorietas} from '../glorieta.js'
@@ -85,7 +86,7 @@ export const loteB4={profiles:perfiles,access:acceso,replaced:sustituidas,bounds
    verja(vista)
    plaza(vista)
    puente(vista)
- },islands:[cierre,...juegosPlaza,...barandas],configure:pisaPuente,fittings:mobiliarioPlaza,mapped:true}
+ },islands:[cierre,...juegosPlaza,...barandas],configure:pisaPuente,fittings:f=>{mobiliarioPlaza(f);alumbra(f,'b4')},mapped:true}
 
 export const planB4=(map,setbacks,obstacles,parked)=>{
  despeja(despejadas,obstacles,parked)
