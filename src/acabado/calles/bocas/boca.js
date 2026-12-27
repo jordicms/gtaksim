@@ -1,4 +1,5 @@
 import {faroles} from '../sant-antoni/aplique.js'
+import {conservan} from './conservan.js'
 
 // Una bocacalle de la Avinguda de Castelló: la manzana que se ve desde la
 // avenida, con el firme, las fachadas y los locales de siempre. Todas comparten
@@ -17,7 +18,7 @@ import {faroles} from '../sant-antoni/aplique.js'
 //   apliques  faroles de pared estimados, donde los datos no traen farolas
 export const quitando=(caras,sin)=>Object.fromEntries(Object.entries(caras).filter(([k])=>!sin.includes(k)))
 export const boca=({id,nombre,via,caras:vistas,sin=[],vista,vias,zona:[x0,x1,z0,z1],suelo,direccion,vueltas,esquinas,portales,apliques=[],propios,vecinas,campo,piedra})=>{
- const {muebles,luces}=faroles(apliques),fondo=14,caras=quitando(vistas,sin)
+ const {muebles,luces}=faroles(apliques),fondo=14,caras=quitando(vistas,[...sin,...conservan])
  const propias=piedra&&{propias:Object.fromEntries(Object.keys(caras).map(k=>[k.split('/')[0],{piedra}]))}
  return {
    id,nombre,marco:{x0,x1,z0,z1},vista,

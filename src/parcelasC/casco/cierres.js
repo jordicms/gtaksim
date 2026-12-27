@@ -44,6 +44,10 @@ const resueltos=new Set(['1389/0'])
 // El frente de Santa Rita, con verja, portillo, mamparas y seto, ya lo dibuja
 // clot.js entre X -838,38 / Z -530,21 y X -833,63 / Z -481,41.
 const dibujados={'1236/4':[2.6,51.7]}
+// Hotel Albades: el paso al vestíbulo, abierto, y la valla de listones de la esquina.
+const pasos=new Map([[1347,[[4,4.17,2.6,true]]]])
+const listones={'1347/4':{reja:[1.013,'liston','#5f3f33',1.813]}}
+const valla=(cp,j)=>{const v=vallas.get(cp),x=listones[cp+'/'+j];return x?{...v,st:{...v.st,...x}}:v}
 const lineas=(cp,line,j,gates)=>{
  const hueco=dibujados[cp+'/'+j]
  if(!hueco)return [fila(cp,vallas.get(cp),line,j,gates)]
@@ -52,5 +56,5 @@ const lineas=(cp,line,j,gates)=>{
   ...fila(cp,vallas.get(cp),[at(l),at(r)],j,gates.filter(g=>g[0]===j&&g[1]>l&&g[1]<r).map(([k,u,...g])=>[k,u-l,...g])),
   id:`casco-${cp}-${j}${n?'b':''}`}))
 }
-export const limitesCCasco=[...lindes].flatMap(([cp,[lines,gates,yards,,sides=[]]])=>[...lines.flatMap((line,j)=>resueltos.has(cp+'/'+j)?[]:dibujados[cp+'/'+j]?lineas(cp,line,j,gates):[fila(cp,vallas.get(cp),line,j,gates,yards[j])]),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
+export const limitesCCasco=[...lindes].flatMap(([cp,[lines,rejas,yards,,sides=[]]],_,__,gates=[...rejas,...pasos.get(cp)??[]])=>[...lines.flatMap((line,j)=>resueltos.has(cp+'/'+j)?[]:dibujados[cp+'/'+j]?lineas(cp,line,j,gates):[fila(cp,valla(cp,j),line,j,gates,yards[j])]),...sides.map((line,j)=>fila(cp,medianera,line,'m'+j,[]))])
 export const cortesCCasco=cortesLindes
