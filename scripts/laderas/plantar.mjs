@@ -21,8 +21,9 @@ for(const [nombre,z] of Object.entries(zonas)){
  for(const [x,w,medido,clase] of JSON.parse(readFileSync(`${carpeta}/med-${nombre}.json`))){
    const no=k=>{fuera[k]=(fuera[k]||0)+1},c=casilla(x,w);let r=medido,tipo=clase
    if(!suyas.has(c)){no('otra casilla');continue}
-   // En la arena, lo pequeño son sombras de palmera.
-   if(enPlaya(x,w)&&(tipo!=='pino'||r<2.3)){no('sombra en la arena');continue}
+   // Lo que se mide en la arena y en el agua son sombras y reflejos, y los árboles del
+   // paseo ya los pone el propio paseo.
+   if(enPlaya(x,w)){no('paseo, arena o mar');continue}
    const bajo=tipo==='mata'||tipo==='naranjo'||tipo==='joven',margen=bajo?.15:-.35
    const casa=aCasa(x,w),calle=aCalle(x,w),agua=aAgua(x,w),puerta=aPuerta(x,w),coche=aCoche(x,w),llega=aLlegada(x,w)
    if(casa<.8){no('casa');continue}

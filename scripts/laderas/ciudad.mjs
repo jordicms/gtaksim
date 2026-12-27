@@ -57,12 +57,12 @@ const anchos=[...new Set(vias.map(r=>Math.ceil((r.w+(r.walk?0:/motorway|trunk/.t
 const porAncho=anchos.map(w=>[w,reja(vias.filter(r=>Math.ceil((r.w+(r.walk?0:/motorway|trunk/.test(r.kind)?9:0))*2)/2===w).map(r=>r.p),24,true)])
 // Metros hasta el borde de la calzada, camino o arcén más cercano.
 export const aCalle=(x,z)=>Math.min(...porAncho.map(([w,d])=>d(x,z)-w/2))
-// Al otro lado de Ferrandis Salvador ya es paseo y arena.
+// Al otro lado de Ferrandis Salvador ya es paseo, arena y mar.
 const avenida=[55378185,664892697].flatMap(id=>{const p=data.roads.find(r=>r.id===id).p;return p.slice(1).map((b,i)=>[p[i],b])})
 export const enPlaya=(x,z)=>{
  let mejor=1e9,mar=false
  for(const [a,b] of avenida){const d=segment(x,z,a,b).d;if(d<mejor){mejor=d;const s=b[1]>=a[1]?1:-1;mar=s*((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))>0}}
- return mar&&mejor<150
+ return mar&&mejor<900
 }
 export const enAcera=(x,z,m)=>[[0,0],[m,0],[-m,0],[0,m],[0,-m]].some(([a,b])=>map.street.pavement([x+a,z+b])>0)
 const reserva=protectedLand(map)

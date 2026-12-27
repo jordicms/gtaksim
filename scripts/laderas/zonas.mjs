@@ -6,7 +6,7 @@ export const zonas={
  refugi:{casillas:casillas(-27,-24,9,14),muros:true},
  bartola:{casillas:casillas(-26,-25,3,6)},
  montemolino:{casillas:casillas(-11,-10,0,3),muros:true},
- // Jardines comunes y, en el frente de mar, solo las copas grandes de la arena.
+ // Jardines comunes hasta Ferrandis Salvador. El paseo y la arena no: los pone el paseo.
  heliopolis:{casillas:[...casillas(-3,-1,11,16),...casillas(0,2,15,16),...casillas(-2,0,17,20),...casillas(1,3,18,23),...casillas(1,1,17,17),...casillas(4,4,20,23)]},
  termalisme:{casillas:casillas(-7,-5,-11,-10),muros:true}
 }
