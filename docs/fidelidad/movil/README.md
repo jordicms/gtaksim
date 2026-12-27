@@ -107,6 +107,20 @@ Móvil frenado ×4, lo publicado (48 calles) y ahora (491), dos pasadas de cada 
 
 El montaje dura más, así que pasado el segundo 15 se pierden más cuadros, aunque en total sean menos. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
 
+Esos cuadros eran de trabajos que no se podían cortar. Ahora van por pasos: las losas del mapa del suelo (de 25 a 6 ms el paso más largo), leer el dibujo de una tienda (en Castelló había dos de 25 y 50 ms), buscar lo que tapa cada tienda, y las aceras y el mobiliario al entrar en una calle. Dos cosas más se hacían para nada:
+
+- En una calle llena se levantaban tiendas enteras para ver que no cabían. Ahora se mira antes: en la prueba, de 54 intentos a ninguno.
+- Al volver por la misma calle se repetían las losas del suelo. Se recuerdan las 400 últimas en móvil (1 MB) y las 160 últimas en ordenador (2,6 MB).
+
+Móvil ×4, cuadros perdidos del segundo 15 al 75, tres pasadas alternadas:
+
+| | Antes | Ahora |
+|---|---|---|
+| Sant Tomàs | 38, 37 y 44 | 10, 18 y 12 |
+| Castelló | 115, 22 y 28 | 57, 26 y 14 |
+
+La primera pasada de Castelló salió con el ordenador cargado en las dos versiones. El recorrido va y viene por los mismos 60 m, así que lo de las losas ayuda aquí más que en un paseo de ida.
+
 Se probó a pintar una sola vez en el mapa del suelo la calzada que comparten varias calles: 3,21 → 3,11 ms por losa y miles de valores distintos. No compensa.
 
 ## Árboles lejanos en ordenador

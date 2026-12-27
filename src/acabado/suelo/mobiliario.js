@@ -15,8 +15,16 @@ const {PI,cos,sin,hypot,abs,round,max,min}=Math
 const junto=(lista,x,z,d,ancho)=>lista.some(t=>{const q=ancho&&t.quita||d;return abs(t.p[0]-x)<q&&abs(t.p[1]-z)<q})
 // Dónde va cada pieza de una calle. Qué clases cambia lo dice su ficha; las
 // demás siguen siendo las del juego.
-export function sitios(survey,ejes,calle){
+export function sitios(...a){const g=repartiendo(...a);for(;;){const r=g.next();if(r.done)return r.value}}
+// Lo mismo por pasos. Lo que pide cada calle se guarda: también lo miran sus vecinas.
+const pedidos=new WeakMap()
+function* repartiendo(survey,ejes,calle){
+ let suyos=pedidos.get(ejes);if(!suyos)pedidos.set(ejes,suyos=new Map())
  const de=calle=>{
+   if(!suyos.has(calle))suyos.set(calle,mirar(calle))
+   return suyos.get(calle)
+ }
+ const mirar=calle=>{
    const quiere=calle.mobiliario??{},suyos=ejes.filter(e=>e.dueno===calle),dentro=p=>enTramo(calle,p),cerca=([x,z],d)=>suyos.some(e=>e.p.some((p,i)=>i&&segment(x,z,e.p[i-1],p).d<d))
    // El marco del alcorque sigue la línea del bordillo.
    const giro=p=>{const {e,h}=suyos.map(e=>({e,h:e.proyectar(...p)})).sort((a,b)=>a.h.d-b.h.d)[0],a=e.en(h.s-.2,0),b=e.en(h.s+.2,0);return Math.atan2(b[1]-a[1],b[0]-a[0])}
@@ -35,10 +43,11 @@ export function sitios(survey,ejes,calle){
      arboles:quiere.alcorques?fixtures.filter(f=>f.type==='tree'&&dentro(f.p)&&cerca(f.p,22)).map(({p})=>({p,a:giro(p)})).concat(alcorques.map(t=>({...t,lado:1.39}))):[]}
  }
  // En un cruce, cada pieza es de la primera calle registrada que la pide.
- const suyo=de(calle)
+ const suyo={...de(calle)}
  for(const otra of calles.slice(0,calles.indexOf(calle))){
    const {tramo:a}=otra.suelo??{},{tramo:b}=calle.suelo
    if(!a||a.x1<b.x0||a.x0>b.x1||a.z1<b.z0||a.z0>b.z1)continue
+   yield
    const antes=de(otra)
    for(const n in suyo)suyo[n]=suyo[n].filter(t=>!junto(antes[n],...t.p,.02))
  }
@@ -152,7 +161,7 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const dentro=(x,z)=>enPunto(calle,x,z),suyos=ejes.filter(e=>e.dueno===calle)
  preparar(mat,quiere.propias)
  yield
- const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=sitios(survey,ejes,calle)
+ const cota=(x,z)=>height(x,z)+(survey.pavement?.([x,z])||0),S=yield* repartiendo(survey,ejes,calle)
  // En el móvil lo menudo deja de dibujarse antes.
  const lejano=small?{alcorque:42,alcorqueRas:42,papelera:50,maceta:50,macetaNegra:50,macetaPalma:50,esfera:60,bancoPiedra:64,bolardoNegro:60,bolardoPiedra:60,banco:64,bolardo:60,hito:60,disco:80,discoG:80,cuadro:80}:{}
  const filas=[]

@@ -283,9 +283,11 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
        (painted(x,z,1.88)||gardens?.reserved(x,z,2.44)||setbacks?.reserved(x,z,2.44)||storefrontView(x,z,.22)||storefrontView(...a,.25)||storefrontView(...d,.25)))continue
+    // En cuesta, el suelo dibujado puede quedar por debajo de la cota: el pie del muro baja hasta él.
+    const hueco=Math.max(...[a,[x,z],d].map(p=>height(...p)-terrainBed(...p,pt,height.corridor)))-.17,hunde=hueco>0?Math.min(hueco+.04,1.2):0
     if(k==='patioEdge'&&x>-1050.5&&x<-1041&&z>-542&&z<-500){
      // Santa Àgueda, frente al 24: tapia de mampostería que sujeta el solar.
-     bar('#9c917e',.62,1.9,.3);bar('#a79d8a',1.6,.09,.36)
+     bar('#9c917e',.62-hunde/2,1.9+hunde,.3);bar('#a79d8a',1.6,.09,.36)
      const m=Math.max(1,Math.round(w/.52))
      for(let f=0;f<5;f++)for(let j=0;j<m;j++){
       const t=(j+.5+(f%2?.22:-.22))/m,s=(j*7+f*5+Math.floor(Math.abs(a[1])))%6
@@ -296,7 +298,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     }
     else if(k==='gardenEdge'||k==='patioEdge'){
      const garden=k==='gardenEdge'
-     bar(garden?'#f3e6ce':'#c6a188',.23,.84,.21)
+     bar(garden?'#f3e6ce':'#c6a188',.23-hunde/2,.84+hunde,.21)
      bar('#e9d8bd',.69,.105,.27)
      if(garden){
       if(!resto)bar('#61803b',1.03,.86,.54,0,seto)
@@ -309,7 +311,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     else if(k==='guard_rail'){bar('#abb0ae',.71,.26,.12);b.block('#7d8282',x,y+.32,z,.11,.73,.11)}
     else{
      const fence=k==='fence',h=fence?.46:1.28
-     bar('#d5bda0',h*.5-.11,h+.22,.235);bar('#f0e2cd',h,.096,.31)
+     bar('#d5bda0',h*.5-.11-hunde/2,h+.22+hunde,.235);bar('#f0e2cd',h,.096,.31)
      if(fence){
       for(const v of [.67,1.41])bar('#465359',v,.063,.071)
       for(let j=0;j<w;j+=.52)b.block('#364549',a[0]+(d[0]-a[0])*j/w,height(...a)+.95+j*Math.tan(grade),a[1]+(d[1]-a[1])*j/w,.04,.94,.04)

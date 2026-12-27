@@ -23,6 +23,7 @@ export class Tramos{
    if(l[i+1]&&en+n===l[i+1][0]){l[i][1]+=l[i+1][1];l.splice(i+1,1)}
    if(i&&l[i-1][0]+l[i-1][1]===l[i][0]){l[i-1][1]+=l[i][1];l.splice(i,1)}
  }
+ hay(n){return this.libres.some(h=>h[1]>=n)}
  get ocupado(){return this.total-this.libres.reduce((t,h)=>t+h[1],0)}
 }
 
@@ -91,6 +92,8 @@ export class MallaViva extends T.BatchedMesh{
    this.fichas.set(id,[forma,v,nv,i,ni])
    return id
  }
+ // Si cabría, sin ponerla.
+ cabria(nv,ni){return this.fichas.size<this.maxInstanceCount&&this.sitioV.hay(nv)&&(!!this.comun||this.sitioI.hay(ni))}
  quitar(id){
    const [forma,v,nv,i,ni]=this.fichas.get(id)
    if(this.getVisibleAt(id))this.aLaVista--

@@ -8,6 +8,7 @@ import {shoreSites} from './shore.js'
 import {medida} from '../calleviva/muebles.js'
 import {alumbra} from './postes.js'
 import {reparteBasuras} from './basuras.js'
+import {anteUna} from './farolas.js'
 
 // Only fixed street furniture enters the solid index. An occupied bay
 // remains a car, so it can still be hit and moved in the usual game.
@@ -33,21 +34,32 @@ export function fixtures(plan,parked,obstacles,reserved,lote){
    obstacles.push({p:footprint([...p,-a],w,l),...lote?{lote,fitting:kind}:{viario:kind}})
    return item
  }
- function place(r,n,d,kind,detail,reverse=false){
+ function place(r,n,d,kind,detail,reverse=false,s=r?.chain(n)){
    if(!r)return
-   const s=r.chain(n),a=r.angle(s)+(reverse?Math.PI:0)
+   const a=r.angle(s)+(reverse?Math.PI:0)
    if(lote&&kind==='lamp')detail=reverse?Math.sign(d):-Math.sign(d)
    if(kind==='bench')detail=Math.sign(d)
    return add(kind,r.at(s,d),a,detail)
  }
  function row(r,k,extra,kind,coords,detail,reverse=false){
    if(!r)return
+   // En una acera estrecha la farola va pegada a la tapia, no al bordillo.
+   const fuera=s=>{const fondo=outer(r,s,k),libre=fondo-edge(r,s,k);return k*(extra==='tapia'?fondo+Math.max(-.1,.78-libre):edge(r,s,k)+extra)}
+   const cortada=s=>opening(r,s,k)||lote&&r.cuts.some(c=>(!c.k||c.k===k)&&Math.abs(s-c.s)<c.width/2+.64)
    for(const n of coords){
-     const s=r.chain(n)
-     if(opening(r,s,k)||lote&&r.cuts.some(c=>(!c.k||c.k===k)&&Math.abs(s-c.s)<c.width/2+.64))continue
-     // En una acera estrecha la farola va pegada a la tapia, no al bordillo.
-     const fondo=outer(r,s,k),libre=fondo-edge(r,s,k)
-     place(r,n,k*(extra==='tapia'?fondo+Math.max(-.1,.78-libre):edge(r,s,k)+extra),kind,detail,reverse)
+     let s=r.chain(n)
+     if(cortada(s))continue
+     if(kind==='lamp'&&plan.cierres){
+       // Delante de una puerta, la farola se corre lo justo a lo largo de su acera.
+       // En el sitio nuevo tiene que caber una persona a un lado de la farola.
+       const tapa=s=>anteUna(plan.cierres,...r.at(s,fuera(s)))
+       const paso=s=>{const d=Math.abs(fuera(s));return Math.max(outer(r,s,k)-d,d-edge(r,s,k))>=.76}
+       if(tapa(s))for(let t=.4;t<6;t+=.4){
+         const q=[s+t,s-t].find(q=>q>0&&q<r.length&&!cortada(q)&&!tapa(q)&&paso(q))
+         if(q){s=q;break}
+       }
+     }
+     place(r,n,fuera(s),kind,detail,reverse,s)
    }
  }
  const sign=(r,n,d,detail,reverse=false)=>place(r,n,d,'sign',detail,reverse)

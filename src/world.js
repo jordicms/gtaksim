@@ -10,7 +10,9 @@ import {parkingLines} from './viario/parking.js'
 import {streetFurniture} from './viario/streetView.js'
 import {shoreSurface} from './viario/shore.js'
 import {inA} from './viario/sections.js'
-import {aLaAcera} from './viario/arrimo.js'
+import {aLaAcera,enCalzada} from './viario/arrimo.js'
+import {lejosDePuertas} from './viario/farolas.js'
+import {lotPlan} from './parcelasA/parcelas.js'
 import {lotAt,lotRemainder,lotRepainted} from './viario/lots.js'
 import {summerView} from './summerView.js'
 import {castelloRoads} from './castello.js'
@@ -491,7 +493,8 @@ export function buildWorld(scene,map,height,props,options={}){
         const replaced=enPasoAP(x,z)||viario?.runs.has(r.id)&&inA(x,z)||lotAt(viario,x,z)?.runs.get(r.id)?.lit||lotAt(viario,x,z)?.sinPostes?.(x,z)
         // Los caminos rurales no llevan farolas, tampoco al cruzar la franja de la N-340.
         if(!replaced&&!viario?.lots?.some(l=>l.runs.get(r.id)?.sinFarolas)){
-          const [fx,fz]=aLaAcera(viario,x,z)
+          // Delante de una puerta estorba: se corre hasta su pilar.
+          const [fx,fz]=lejosDePuertas(lotPlan(map).rows,...aLaAcera(viario,x,z),(u,v)=>!mapIndex(u,v,.15)&&!enCalzada(viario,u,v))
           add(tube,'#374857',fx,2.62,fz,.072,5.24,.072)
           add(tube,'#29363c',fx,.46,fz,.132,1.08,.132)
           add(tube,'#434947',fx,5.18,fz,.27,.11,.27)
