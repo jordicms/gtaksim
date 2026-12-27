@@ -1,12 +1,14 @@
 import * as T from 'three'
 import {Surface} from './art.js'
 import {siluetas} from './flora/follaje.js'
+import {cana,mapaCana} from './flora/cana.js'
 import {pairInstances} from './instances.js'
 import {random} from './geo.js'
 
 // Una lámina con las cuatro siluetas. Los planos cruzados se ven desde cualquier lado.
 export const treeAtlas=siluetas
 export function silhouettes(kind){
+ if(kind==='cana')return siluetaCana()
  const s=new Surface(),shrub=kind==='scrub'||kind==='naranjo'||kind==='buganvilla',orchard=kind==='orchard',spire=kind==='cypress'
  const radius=shrub?.81:orchard?.756:spire?.25:.565
  for(let j=0;j<3;j++){
@@ -21,6 +23,16 @@ export function silhouettes(kind){
  return s.geometry()
 }
 
+// La caña trae su propio dibujo, entero en cada plano.
+function siluetaCana(){
+ const s=new Surface(),R=.37
+ for(let j=0;j<2;j++){
+  const a=j*Math.PI/2+.3,p=(u,y)=>[Math.cos(a)*u*R,y,Math.sin(a)*u*R]
+  s.tri(p(-1,-.03),p(1,-.03),p(1,.97),0xffffff,[[0,0],[1,0],[1,1]])
+  s.tri(p(-1,-.03),p(1,.97),p(-1,.97),0xffffff,[[0,0],[1,1],[0,1]])
+ }
+ return s.geometry()
+}
 // All dimensions are relative to the intended height in metres. The low
 // mesh and its replacement use the same yaw, crown width and root position.
 export const species={
@@ -30,14 +42,20 @@ export const species={
  scrub:{model:'Seto',scale:.94,radius:1.13,range:.265},
  // Frutal de copa redonda y baja, casi hasta el suelo.
  naranjo:{model:'Seto',scale:.94,radius:1.13,range:.3},
- buganvilla:{model:'Flor',scale:.94,radius:1.13,range:.4}
+ buganvilla:{model:'Flor',scale:.94,radius:1.13,range:.4},
+ cana:{forma:cana,scale:1,radius:.33,range:.14}
 }
 
 export function woodland(onCompile,props){
- const mat=new T.MeshLambertMaterial({map:treeAtlas(),color:0xbfbfbf,alphaTest:.32,side:T.DoubleSide})
  const distanceLimit={value:450}
- mat.userData.sharedBlock=true
- mat.onBeforeCompile=shader=>{
+ const lejana=map=>{
+  const mat=new T.MeshLambertMaterial({map,color:0xbfbfbf,alphaTest:.32,side:T.DoubleSide})
+  mat.userData.sharedBlock=true;mat.onBeforeCompile=alejate
+  return mat
+ }
+ const mat=lejana(treeAtlas())
+ let matCana
+ function alejate(shader){
   onCompile(shader)
   shader.uniforms.treeDistance=distanceLimit
   shader.vertexShader='uniform float treeDistance;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
@@ -70,7 +88,7 @@ export function woodland(onCompile,props){
   function flush(){
    const groups=[]
    for(const [kind,trees] of lists){
-    const type=species[kind],shape=props[type.model],n=trees.length
+    const type=species[kind],shape=type.forma?type.forma():props[type.model],n=trees.length
     const tmp=new T.Object3D()
     function create(g,m,shadow){
       const mesh=new T.InstancedMesh(g,m,n)
@@ -81,7 +99,7 @@ export function woodland(onCompile,props){
       return mesh
     }
     const model=create(shape,shape.userData.finishMaterial||bark,true)
-    const low=create(shapes[kind],mat,false)
+    const low=create(shapes[kind],kind==='cana'?matCana??=lejana(mapaCana()):mat,false)
     const near=[model]
     trees.forEach((tree,i)=>{
      const {x,y,z,h,width}=tree
@@ -92,6 +110,7 @@ export function woodland(onCompile,props){
      const tint=new T.Color(shade*(.91+r()*.20),shade,.92*shade)
      // El matorral es más seco que un jardín.
      if(kind==='scrub'){tint.r*=.86;tint.g*=.74;tint.b*=.78}
+     if(kind==='cana'){tint.r*=.84;tint.g*=.86}
      tmp.scale.set(h*width,h,h*width);tmp.updateMatrix()
      low.setMatrixAt(n-1-i,tmp.matrix)
      // De lejos usa la silueta de la mata, teñida del color de la flor.
