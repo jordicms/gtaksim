@@ -1,4 +1,5 @@
 import {marcasLote} from '../marcas.js'
+import {plazaAzul} from '../isletas.js'
 import {trazos,firmeSinAcera,plataforma,adoquin} from '../trazos.js'
 import {dibujaGlorietas} from '../glorieta.js'
 import {gris} from '../e1/suelo.js'
@@ -61,7 +62,14 @@ export function dibuja(view){
  marca(gimenoHotel,0,{a:-600,b:-515,trazo:2,paso:5.5});for(const d of [-.13,.13])marca(gimenoHotel,d,{w:.1,a:-513,b:-488})
  for(const x of [-503,-491])for(const k of [-1,1])rumbo(gimenoHotel,x,k*1.9,0,k<0)
  barra(gimenoHotel,-487,.3,3.7,.36)
- cebreado(gimenoHotel,-560,-557.4,()=>2.2,()=>3.9,{paso:1})
+ // Ante el hotel, tras la cebra: plaza azul, cuña rayada, otra azul y dos en cordón.
+ {
+   const h=run(gimenoHotel),c=x=>h.chain(x),orilla=1.88
+   for(const x of [-555.9,-562.4])plazaAzul(linea,h.at,c(x),2.88,1.9)
+   for(const x of [-553.6,-558.2,-560.1,-564.7,-570.2])linea(h.at(c(x),orilla),h.at(c(x),3.85),.12,'#f4f1e4')
+   marca(gimenoHotel,orilla,{a:-570.2,b:-553.6,trazo:1.1,paso:1.9})
+   for(const [a,b] of [[-558.4,-559.2],[-559.1,-559.9]])linea(h.at(c(a),orilla+.15),h.at(c(b),3.8),.5,'#f4f1e4')
+ }
  marca(llegaEste,-1.75,{a:-444,b:-407,trazo:1.6,paso:2.8})
  for(const x of [-300,-350])for(const d of [-1,1.9])rumbo(gimenoMar,x,d)
  marca(gimenoMar,.5,{a:-240,b:-377,trazo:2,paso:5.5})
