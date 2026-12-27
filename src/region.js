@@ -25,6 +25,9 @@ import {piscinas} from './laderas/piscinas.js'
 import {laderas} from './laderas/plan.js'
 import {bancal,senda} from './laderas/vista.js'
 import {escaleras,escalera} from './calleviva/escaleras.js'
+import {juegos} from './juegos.js'
+import {dibujaJuego} from './juegosView.js'
+import {arboles,farolas,bancos,enParque} from './parques.js'
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
@@ -74,7 +77,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],arboles:[],bancos:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -139,6 +142,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of laderas(map).sendas)at(...t.medio).sendas.push(t)
  for(const t of escaleras(map))at(t.x,t.z).escaleras.push(t)
  for(const t of luces(map))at(t.x,t.z).luces.push(t)
+ for(const t of juegos)at(t.x,t.z).juegos.push(t)
+ for(const t of arboles)at(t.x,t.z).arboles.push(t)
+ for(const p of farolas)at(...p).features.push(['street_lamp',p])
+ for(const p of bancos)at(...p).bancos.push(p)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
  const build=(...a)=>{const p=pasos(...a);let r;do r=p.next();while(!r.done);return r.value}
@@ -175,6 +182,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
    const type=species[kind]
    let width=.83+rng()*.18
+   // En los parques medidos solo van los árboles de la ortofoto.
+   if(cell.arboles.length&&enParque(x,z))return
    // Keep the entire crown outside a facade. Low foliage also needs to
    // clear the running surface. Narrow the canopy in a confined garden.
    const clear=()=>{
@@ -319,6 +328,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     }
    }
   }
+  // Se apoyan en el suelo dibujado, que queda algo por debajo de la cota.
+  const apoyo=(x,z)=>Math.min(height(x,z),terrainBed(x,z,pt,height.corridor)+.02)
+  for(const t of cell.juegos){yield;dibujaJuego(b,t,apoyo)}
+  for(const [x,z,a] of cell.bancos)b.add(props.Banco,0xffffff,x,apoyo(x,z),z,1,1,1,a)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){
@@ -327,7 +340,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     tree(x,z,h,'garden')
   }
   // Árboles medidos en la ortofoto. Los cierres y las casas ya se miraron al medirlos.
-  for(const {x,z,h,r,kind,width} of medidos||[]){
+  for(const {x,z,h,r,kind,width} of [...medidos||[],...cell.arboles]){
     if(++vuelta%25===0)yield
     if(enPlataforma(x,z,Math.max(1,r))||enSenda(x,z,.3)||reserve(x,z,.36)||solid(x,z,.45)&&!cell.bancales.some(t=>t.encima(x,z))||deckAt(x,z,.3)||wallAt(x,z,.4))continue
     canopy.push([x,z,r*2.3,kind])
