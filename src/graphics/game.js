@@ -63,6 +63,7 @@ export function createView(canvas,map,s,mobile,car,models,options){
    attach(value){context=value;acabado?.conectar(value,s,mobile)},
    // Lo que falta por hacer alrededor del jugador al llegar de un viaje.
    pending:()=>acabado?.pendientes||0,
+   beside:()=>acabado?.alLado||0,
    light(rhythm){if(enabled)daylight(context,rhythm,light);acabado?.luz(rhythm,s)},
    present(){
      acabado?.cuadro(s)

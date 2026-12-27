@@ -164,12 +164,19 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  const cabra=l=>!l.ocupa||l.ocupa.every(([n,v,i])=>mallas[n].cabria(v,i))||!!lejano(l)
  // El que está a medio levantar sigue en la cola hasta que se pone.
  let medio=null
+ // Está al lado o por delante de la cámara.
+ const frente=new T.Vector3(),hacia=new T.Vector3()
+ function delante(){
+   camera.getWorldDirection(frente)
+   return k=>{hacia.copy(locales[k].O).sub(camera.position);return hacia.lengthSq()<3600||hacia.dot(frente)>0}
+ }
  function construir(limite){
    if(!cola.length)return
    if(!mallas)preparar()
-   // Primero lo que se tiene delante.
+   // Primero lo más próximo; al llegar de un viaje, antes lo que se verá.
    const c=camera.position,t=performance.now()
-   cola.sort((a,b)=>locales[a].O.distanceToSquared(c)-locales[b].O.distanceToSquared(c))
+   const seVe=ritmo.prisa&&delante(),lugar=k=>locales[k].O.distanceToSquared(c)+(seVe&&!seVe(k)?1e6:0)
+   cola.sort((a,b)=>lugar(a)-lugar(b))
    do{
      if(!medio&&!cabra(locales[cola[0]])){aplazar(locales[cola[0]]);continue}
      medio??={l:locales[cola[0]],pasos:levantando(locales[cola[0]],locales[cola[0]].letra??=letra.cuaderno(),false,{lejos:!small})}
@@ -341,7 +348,11 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
  leer();cuadricula()
  let activo
  return {
-   locales,raiz,mat,letra,get mallas(){return mallas},get pendientes(){return cola.length+porMirar.length+(mirando?1:0)},ranuras,
+   locales,raiz,mat,letra,get mallas(){return mallas},get pendientes(){return cola.length+porMirar.length+(mirando?1:0)},
+   // Lo que hace falta para levantar el velo de un viaje.
+   get aLaVista(){return cola.filter(delante()).length+porMirar.length+(mirando?1:0)},
+   // Y lo que se vería al girarse nada más llegar: 60 m, y lo que se mueve la cámara.
+   get alLado(){return cola.filter(k=>locales[k].O.distanceToSquared(camera.position)<76*76).length},ranuras,
    activar(v){on=v},
    actualizar(rhythm,viendo){
      const si=on&&viendo
@@ -350,7 +361,7 @@ export function montar({scene,renderer,camera,sun,maps,world,small,s,bloques=[]}
      if(si&&(cuadro%8===0||ritmo.prisa))residencia()
      if(si&&(cola.length||porMirar.length||mirando)){
        if(cuadro<4){mirar(Infinity);construir(ritmo.prisa||60)}
-       else turnos.trabaja('tiendas',asentado?1.5:6,ms=>{const t=performance.now();mirar(ms);const queda=ms-performance.now()+t;if(queda>0)construir(queda)})
+       else turnos.trabaja('tiendas',asentado?1.5:6,ms=>{if(ritmo.prisa)ms*=3;const t=performance.now();mirar(ms);const queda=ms-performance.now()+t;if(queda>0)construir(queda)})
      }
      if(!mallas){cuadro++;return}
      // Al llegar se levanta de golpe lo que se tiene al lado.

@@ -365,7 +365,7 @@ export function createView(canvas,map,s,mobile,gt,models,options){
  //   nada      se juega
  //   'monta'   todavía no se dibuja: en pantalla sigue la imagen de antes
  //   'pinta'   hay que dibujar con el juego parado
- const SALTO=120,VELO=130,LEJOS=mobile?420:560,TOPE=2500,PASO=mobile?12:16,PRISA=mobile?20:26
+ const SALTO=120,VELO=130,LEJOS=mobile?420:560,TOPE=2500,PASO=mobile?12:16,PRISA=mobile?20:30
  let estaba=null,viaje=null
  function travel(){
    if(s.room)return null
@@ -382,11 +382,12 @@ export function createView(canvas,map,s,mobile,gt,models,options){
      if(lleva<VELO||!(listo&&puestas)&&lleva<2*TOPE)return 'monta'
      ritmo.prisa=PRISA
    }
+   // Lo que está al lado se vería a medio hacer al girarse: eso se espera algo más.
    // Lo que espera a su sombreador tampoco está a la vista todavía.
    const {esperas}=antelar.estado
    viaje.libres=graphics?.pending?.()||esperas!==viaje.esperas?0:viaje.libres+1
    viaje.esperas=esperas
-   if(viaje.pinta++<2||viaje.libres<2&&lleva<TOPE)return 'pinta'
+   if(viaje.pinta++<2||viaje.libres<2&&lleva<(graphics?.beside?.()?TOPE+1500:TOPE))return 'pinta'
    viaje=null;ritmo.prisa=0
    return null
  }

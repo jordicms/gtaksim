@@ -131,6 +131,7 @@ export function piloto(map,maps){
      pantalla.dentro=peso(...p)>.5
    },
    cuadro(s){pantalla.cuadro(s)},
-   get pendientes(){return on?obra.cerca+casas.pendientes+partes[0].pendientes:0}
+   get pendientes(){return on?obra.cerca+casas.aLaVista+partes[0].aLaVista:0},
+   get alLado(){return on?casas.alLado+partes[0].alLado:0}
  }
 }
