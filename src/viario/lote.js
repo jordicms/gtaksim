@@ -1,3 +1,4 @@
+import {lotPlan} from '../parcelasA/parcelas.js'
 import {corners} from './junctions.js'
 import {sections} from './sections.js'
 import {curbs,footHeight} from './curbs.js'
@@ -165,6 +166,8 @@ export function planLote(lote,nombre,map,setbacks,obstacles,parked){
    o.lote=nombre
  }
  if(lote.fittings){
+   // En las urbanizaciones las puertas y el paso entre farolas son estimados: ceden las farolas.
+   if('fgh'.includes(nombre[0]))plan.cierres=lotPlan(map).rows
    const f=fixtures(plan,parked,obstacles,reserved,nombre)
    lote.fittings(f)
    amuebla(f.add,nombre)

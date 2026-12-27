@@ -448,7 +448,10 @@ function edits(map){
    const path=(kind==='b'?map.borders:map.walls)?.[id]?.[1]
    if(!path?.[j+1]||[path[j],path[j+1]].join('/')!==signature)continue
    if(!cut.has(path))cut.set(path,new Map())
-   cut.get(path).set(j,{start,end,view})
+   // Dos fincas vecinas cortan cada una su parte del mismo tramo: valen las dos. Si una
+   // contiene a la otra, manda la última, como en Ferrandis.
+   const q=cut.get(path).get(j),junta=q&&start<=q.end+.001&&q.start<=end+.001&&(start-q.start)*(end-q.end)>0
+   cut.get(path).set(j,junta?{start:Math.min(start,q.start),end:Math.max(end,q.end),view}:{start,end,view})
  }
  return cut
 }
