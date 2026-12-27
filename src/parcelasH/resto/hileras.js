@@ -33,7 +33,7 @@ for(const [cp,cuales]of [[3523,{8485:[1,2,3],8486:[1]}],[3524,{8487:[2]}],[3525,
  resto(cp,E,cuales,{...BLANCO,lados:trasera(),vol:cp===3523?{8485:{azotea:'#b9b2a2',lados:trastero}}:{}})
 
 // José Serrano: detrás, como las casas iguales de Óscar Esplá y Fortea (parcelasF/sur/g2.js).
-const serrano={8722:[1,2],8723:[2],8724:[0,3],8725:[0,3],8726:[2,3],8728:[2,3],8729:[0,1,3],8730:[1,2],8731:[2],8732:[4],8733:[3],8735:[3],8736:[3],8737:[0,1]}
+const serrano={8722:[1,2],8723:[2],8724:[3],8725:[0,3],8726:[2,3],8728:[2,3],8729:[0,1,3],8730:[1,2],8731:[2],8732:[4],8733:[3],8735:[3],8736:[3],8737:[0,1]}
 resto(3592,E,serrano,{tone:'#f3ecd9',trim:'#f3ecd9',v:PARDO,hierro:'#4a4038',lados:trasera('P1#6b4430 R1.4','V1.4 V.9')})
 
 // Les Salines: ladrillo detrás, como sus vecinas (parcelasF/norte/g4.js).

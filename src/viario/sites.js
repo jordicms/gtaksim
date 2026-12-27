@@ -51,9 +51,11 @@ export function fixtures(plan,parked,obstacles,reserved,lote){
      if(cortada(s))continue
      if(kind==='lamp'&&plan.cierres){
        // Delante de una puerta, la farola se corre lo justo a lo largo de su acera.
+       // En el sitio nuevo tiene que caber una persona a un lado de la farola.
        const tapa=s=>anteUna(plan.cierres,...r.at(s,fuera(s)))
+       const paso=s=>{const d=Math.abs(fuera(s));return Math.max(outer(r,s,k)-d,d-edge(r,s,k))>=.76}
        if(tapa(s))for(let t=.4;t<6;t+=.4){
-         const q=[s+t,s-t].find(q=>q>0&&q<r.length&&!cortada(q)&&!tapa(q))
+         const q=[s+t,s-t].find(q=>q>0&&q<r.length&&!cortada(q)&&!tapa(q)&&paso(q))
          if(q){s=q;break}
        }
      }
