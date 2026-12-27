@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {voramar} from './voramar.js'
 import {davalos} from './davalos.js'
 import {elisa} from './parcelasC/voramar/elisa.js'
+import {torre} from './torre.js'
 import {visits} from './visits.js'
 import {random} from './geo.js'
 const PI=Math.PI, cream='#f7e9ca',milk='#fff8e9',ochre='#d89961',tile='#b55335',iron='#293f43',glass='#244352',sky='#74969b',wood='#714334',stone='#c8ad87'
@@ -11,11 +12,14 @@ export function model(id,liveClock=false){
  const parts=[],rng=random(67+id),finishes=[]
  function put(g,c,x,y,z,ry=0,rx=0,rz=0){
   if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
-  finishes.push([g.attributes.position.count,c===sky||c===glass?1:c===tile?2:c===wood?3:c==='#cf9065'?4:c===iron?6:id===0||c===stone?5:0])
+  finishes.push([g.attributes.position.count,g.userData.acabado??(c===sky||c===glass?1:c===tile?2:c===wood?3:c==='#cf9065'?4:c===iron?6:c===stone?5:0)])
   g.deleteAttribute('uv')
-  const a=new Float32Array(g.attributes.position.count*3),color=new T.Color(c)
-  for(let i=0;i<a.length;i+=3)color.toArray(a,i)
-  g.setAttribute('color',new T.BufferAttribute(a,3))
+  // Una pieza puede traer ya el color de cada punto.
+  if(!g.attributes.color){
+   const a=new Float32Array(g.attributes.position.count*3),color=new T.Color(c)
+   for(let i=0;i<a.length;i+=3)color.toArray(a,i)
+   g.setAttribute('color',new T.BufferAttribute(a,3))
+  }
   g.rotateZ(rz);g.rotateX(rx);g.rotateY(ry);g.translate(x,y,z);parts.push(g)
  }
  const b=(c,x,y,z,w,h,d,...rot)=>put(new T.BoxGeometry(w,h,d),c,x,y,z,...rot)
@@ -61,31 +65,7 @@ export function model(id,liveClock=false){
   for(const s of [-1,1])for(const a of [.32,.72])b('#81573d',x+s*w*.25,a*h,z+.29,w*.42,h*.32,.08)
  }
  if(id===0){
-  b('#968065',0,5.9,0,10.7,12.05,10.7)
-  for(let k=0;k<4;k++){
-   let a=k*PI/2
-   for(let j=0;j<29;j++)for(let u=-5.4;u<5.37;){
-    const w=Math.min(5.4-u,.37+rng()*.91),m=u+w/2
-    b(['#b59872','#c4a683','#af9471','#a68a67','#d2b798'][Math.floor(rng()*5)],m*Math.cos(a)+5.36*Math.sin(a),.2+j*.398,5.36*Math.cos(a)-m*Math.sin(a),Math.max(.01,w-.018),.374,.05+rng()*.086,a)
-    u+=w
-   }
-   for(let j=0;j<21;j++)b(j%2?'#dbc29b':'#cdb08a',5.09*(Math.cos(a)+Math.sin(a)),.28+j*.55,5.09*(Math.cos(a)-Math.sin(a)),.76,.53,.76,a)
-  }
-  for(let i=0;i<4;i++)b(i%2?stone:'#a88c68',0,11.4+i*.18,0,10.95+i*.21,.19,10.95+i*.21)
-  b(stone,0,12.42,0,11.1,.98,11.1)
-  for(const s of [-1,1]){
-   cyl(stone,5.1,10.96,s*5.1,.38,1.86,1.22)
-   cyl('#d5b58c',5.1,12.83,s*5.1,1.24,2.1)
-   cyl('#a8805c',5.1,14.22,s*5.1,1.31,.84,.18)
-   for(const k of [-1,1])b('#392f27',5.1,12.95,s*5.1+k*1.23,.17,.62,.045)
-   b(iron,s*2.4,8.35,5.47,.27,1.15,.1);b(iron,-5.47,6.6,s*2.4,.11,.93,.29)
-  }
-  gate(0,5.47,1.82,2.94);arch(0,2.9,5.54,1.09,stone)
-  b(wood,-5.47,1.81,0,.1,3.62,2.22)
-  for(let i=0;i<11;i++)b('#452c23',-5.533,1.8,i*.21-1.05,.05,3.62,.023)
-  for(const h of [.65,2.96])b(iron,-5.56,h,0,.056,.127,2.29)
-  for(const s of [-1,1])for(let i=0;i<8;i++)b(cream,-5.51,.225+i*.46,s*1.29,.34,.437,.34)
-  for(let i=0;i<6;i++)b(stone,-5.53,3.87,(i-2.5)*.51,.49,.5,.5)
+  torre({b,put,T,rng})
  }else if(id===1){
   for(let i=0;i<2;i++){
    const y=i*3.35,r=i?4.7:6.25
