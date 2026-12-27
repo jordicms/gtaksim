@@ -264,7 +264,11 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    lineas.push([p,q,w,y])
  }})
  assert.ok(lineas.length>b.marks.length*3)
- // Eje discontinuo solo en la Gran Avinguda.
- const eje=lineas.filter(([p,q,w])=>w===.112)
- assert.ok(eje.length>=15&&eje.every(([p])=>run(467794289).project(...p).d<.01))
+ // El eje de la Gran Avinguda es una doble línea continua, como en la calle real;
+ // no queda ninguna discontinua en el lote.
+ const jaume=run(467794289),eje=lineas.filter(([p,q,w])=>w===.1&&jaume.project(...p).d<.5)
+ assert.ok(!lineas.some(([p,q,w])=>w===.112))
+ assert.ok(eje.length>=30&&eje.every(([p,q])=>[p,q].every(v=>Math.abs(jaume.project(...v).d-.13)<.01)))
+ const lados=eje.map(([p])=>Math.sign(jaume.project(...p).offset))
+ assert.equal(lados.filter(k=>k>0).length,lados.filter(k=>k<0).length)
 })

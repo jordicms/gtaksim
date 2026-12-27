@@ -6,6 +6,8 @@ import {zonas,casilla} from './zonas.mjs'
 import {map,aCasa,aAgua,aCierre,aPuerta,aCoche,aLlegada,aCalle,enAcera,enPlaya,ajeno,reservado,reja} from './ciudad.mjs'
 import {encaje} from './encaje.mjs'
 const encaja=encaje(map,aCierre)
+// Lo que da aCalle cuando no hay ninguna calle cerca.
+const LEJOS=aCalle(9e5,9e5)-.01
 const [carpeta,...pedidas]=process.argv.slice(2)
 const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const especies=['pino','olivo','mata','naranjo','joven','cipres']
@@ -34,6 +36,7 @@ for(const [nombre,z] of Object.entries(zonas)){
    if(aCierre(x,w)<(bajo?.8:.6)){no('cierre');continue}
    if(reservado(x,w)<.4||ajeno(x,w)){no('ajeno');continue}
    if(enAcera(x,w,.6)){no('acera');continue}
+   if(z.clarea&&calle>=LEJOS&&casa>7&&azar(w,x)<.5){no('pinar lejano');continue}
    r=Math.min(r,casa-margen,calle-.15,agua+.2,puerta-.2+(bajo?0:.6),coche-.7,llega-.6)
    if(bajo)r=Math.min(r,aSenda(x,w)-.6)
    if(r<(bajo?.45:.8)){no('sin sitio');continue}

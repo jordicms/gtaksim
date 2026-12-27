@@ -147,6 +147,9 @@ export function villasPlan(map,obstacles=[]){
  for(const z of [-186,-207])for(const d of [23,32])place('post',z,d,.128,.128,1,0)
  for(const z of [-1442,-1448,-1454])place('sail',z,17.4,2.14,5.1,1,-1.34)
  for(const [z,d] of [[-1664,-4.55],[-1664,-3.08],[-1664,3.46]])place('pot',z,d,.99)
+ // Cuatro banderas de la playa junto a los puestos, con su aparcabicis (agosto de 2024).
+ for(let i=0;i<4;i++)place('bandera',-905.6+i*2.3,shoreWall(-905.6+i*2.3)+.62,.16,.16,i)
+ place('rack',-902.4,shoreWall(-902.4)-.86,.81,2.92)
  place('panel',-1659.4,3.64,.18,2.87)
  place('rack',-1661.4,2.95,.81,2.92)
  plazas(place,wall,at)

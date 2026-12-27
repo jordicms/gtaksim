@@ -2,11 +2,12 @@
 // Mismas filas que limitesB4 y cortesB4. vallas.js dice cómo es cada cierre y
 // lindes.js, por dónde pasa, a qué calle da y dónde abre.
 import {fila} from '../../parcelasC/casco/cierres.js'
+import {corre} from '../../calleviva/portones.js'
 import {vallas} from './vallas.js'
 import {lindes,calles,cortesLindes} from './lindes.js'
 
 const lado=(v,calle='')=>Object.entries(v.lados??{}).find(([k])=>calle.toLowerCase().includes(k.toLowerCase()))?.[1]??v.st
-export const limitesDCentro=[...lindes].flatMap(([cp,[lines,gates,yards]])=>{
+export const limitesDCentro=corre('centro',lindes).flatMap(([cp,[lines,gates,yards]])=>{
  const v=vallas.get(cp)
  return lines.map((line,j)=>fila(cp,{...v,st:{hoja:[],...lado(v,calles.get(cp)?.[j])}},line,j,gates,yards[j],'centro'))
 })

@@ -97,7 +97,7 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
      const z=a+(i+.5)*length
      const panel=(c,y,h,w=.208,off=0)=>block(c,z,d+k*off,y,w,h,length+.012)
      if(style==='park'){
-       quad(earth,z-length/2,z+length/2,-7.48,-18,-.045,rng()>.57?'#aca269':'#a3a464')
+       quad(earth,z-length/2,z+length/2,-7.48,-18,-.045,rng()>.57?'#7c8259':'#80865d')
        continue
      }
      if(style==='shops'){
@@ -116,7 +116,7 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
      }
      const stone=['stone','timber','scallop'].includes(style)
      const low=['iron','peach','clay','timber','scallop','picket'].includes(style)
-     const c=stone?'#b59981':style==='clay'||style==='peach'?sand:white
+     const c=stone?'#b59981':style==='clay'||style==='peach'?sand:k<0&&end<477&&style==='iron'?'#c48a78':white
      const top=low?.71:style==='hedge'?.49:1.32
      panel(c,top/2-.045,top+.29)
      panel(stone?'#ded2ba':c,top+.14,.074,.266)
@@ -151,20 +151,22 @@ export function residential({scene,street,built,height,props,plants,pave,lights,
  }
  flush(shops,pave)
  flush(earth,streetFinish(grain('#deedd0',81),'lawn',2.24))
- // The inland public garden has compacted soil around the trunks and a paved entrance.
+ // Jardín público del 75: césped con calvas sueltas y arbolitos con tutor (noviembre de 2024).
  const treeBed=new T.CircleGeometry(1,26).rotateX(-PI/2)
  treeBed.userData.finishMaterial=new T.MeshStandardMaterial({map:grain('#eee1ce',83),roughness:.96})
  for(let i=0;i<137;i++){
    const z=872+rng()*48,d=-7.55-rng()*9.7
-   place(treeBed,rng()>.57?'#bd966b':'#ada86d',z,d,-.038+rng()*.003,.22+rng()*.96,1,.29+rng()*1.04,rng()*PI)
+   const q=[rng()>.57?'#8b8860':'#86895e',z,d,-.038+rng()*.003,.22+rng()*.96,1,.29+rng()*1.04,rng()*PI]
+   if(i%4===0)place(treeBed,...q)
  }
  for(const z of [881.9,889,900.6,909.3,916.7]){
    for(let j=0;j<14;j++)place(plants.Seto,'#819d57',z+j*.23,-7.95,-.01,.32,.28,.38,rng()*PI)
  }
  for(const z of [876.7,886,896.8,908.7,917]){
    const d=-10-rng()*3.4
-   place(treeBed,'#c7a375',z,d,-.026,1.73,1,1.42)
-   place(props.Olivo,0xffffff,z,d,-.042,1.17,1.43,1.17,z)
+   place(treeBed,'#a58a63',z,d,-.026,.62,1,.62)
+   place(props.Olivo,0xffffff,z,d,-.042,.42,.76,.42,z)
+   for(const k of [-1,1])place(tube,'#a8865c',z+.34*k,d,.72,.035,1.52,.035)
  }
  for(const z of [883,913])place(props.Banco,0xffffff,z,-8.61,-.04,1,1,1,-PI/2)
  // Whitewashed side returns at the ends of the properties.

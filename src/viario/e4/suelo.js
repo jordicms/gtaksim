@@ -10,7 +10,7 @@ export function dibuja(view){
  firmeSinAcera(view)
  const {marca,barra,rumbo,zigzag}=trazos(view)
  // Gran Avinguda: eje, línea de los aparcamientos y vados amarillos.
- marca(jaume,0,{a:1978,b:1932,trazo:2,paso:5});marca(jaume,0,{a:1920,b:1835,trazo:2,paso:5})
+ for(const d of [-.13,.13]){marca(jaume,d,{w:.1,a:1978,b:1932});marca(jaume,d,{w:.1,a:1920,b:1835})}
  marca(jaume,-3.4,{a:1978,b:1946,trazo:1,paso:2});marca(jaume,3.4,{a:1978,b:1955,trazo:1,paso:2})
  zigzag(jaume,1945,1938,-3.7,-5);zigzag(jaume,1923,1916,-3.7,-5);zigzag(jaume,1952,1940,3.7,5)
  // Detenciones y sentidos de las calles de una dirección.

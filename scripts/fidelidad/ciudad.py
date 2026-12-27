@@ -14,6 +14,8 @@ for k,v in L['propios'].items():est[k]|=set(v)
 COLOR={'publicado':('#ffc233','Completo, publicado'),'acabado':('#ff7a3d','Completo, unido'),
  'ramas':('#c77dff','Completo, en marcha'),
  'ligeroPublicado':('#5b9dff','Ligero, publicado'),'ligero':('#a9cbff','Ligero, unido'),'revisada':('#2fb8a6','Medido, dibujo antiguo'),'falta':('#8d8f98','Sin repasar')}
+# Rótulos de lo que se está mejorando, aunque sus edificios ya estén publicados.
+MEJORA={'unido':('#ff7a3d','Mejoras unidas, sin publicar'),'marcha':('#c77dff','Mejoras en marcha')}
 area=lambda p:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1])))/2
 B=[];suma=Counter();num=Counter()
 # Contornos del catastro que son suelo: pistas, patios y solares. No cuentan.
@@ -61,7 +63,7 @@ def rot(t,sub,x,z,dx,dy,col):
     d.ellipse([px-4*S,py-4*S,px+4*S,py+4*S],fill='#fff')
     d.rounded_rectangle((bx,by,bx+w,by+hh),6*S,fill='#111112',outline=col,width=S*3//2)
     d.text((bx+10*S,by+5*S),t,font=f,fill='#fff');d.text((bx+10*S,by+24*S),sub,font=h,fill='#c4c5ca')
-for t,sub,x,z,dx,dy,q in L['rotulos']:rot(t,sub,x,z,dx,dy,COLOR[q][0])
+for t,sub,x,z,dx,dy,q in L['rotulos']:rot(t,sub,x,z,dx,dy,{**COLOR,**MEJORA}[q][0])
 sx,sy=M[0]+30*S,M[3]-24*S
 d.line([sx,sy-6*S,sx,sy,sx+k*1000,sy,sx+k*1000,sy-6*S],fill='#fff',width=S*2)
 d.text((sx+k*500,sy-10*S),'1 km',font=F(14),anchor='mb',fill='#fff')
@@ -75,6 +77,10 @@ for e in COLOR:
     d.text((x+32*S,80*S),t,font=F(20,True),fill='#fff');w=d.textlength(t,font=F(20,True))
     d.text((x+32*S,106*S),COLOR[e][1],font=F(15),fill='#c4c5ca')
     x+=32*S+max(w,d.textlength(COLOR[e][1],font=F(15)))+44*S
+for q,(color,texto) in MEJORA.items():
+    if not any(r[6]==q for r in L['rotulos']):continue
+    d.rounded_rectangle((x,82*S,x+34*S,104*S),5*S,fill='#111112',outline=color,width=S*2)
+    d.text((x+44*S,84*S),texto,font=F(15),fill='#c4c5ca');x+=44*S+d.textlength(texto,font=F(15))+30*S
 d.text((30*S,H-94*S),L['fecha']+' · Porcentajes sobre la superficie construida del municipio. Todas las zonas se pueden recorrer ya en el juego.',font=F(15),fill='#b9b9be')
 d.text((30*S,H-68*S),L['nota'],font=F(15),fill='#b9b9be')
 im.resize((W*3//4,H*3//4),Image.LANCZOS).save(out,optimize=True)

@@ -282,6 +282,8 @@ test('Las marcas del lote se pintan sin errores, con cordón y cebras',()=>{
    assert.ok(g.isla<g.fuera&&caras.some(v=>v.every(q=>q.every(Number.isFinite))))
    assert.ok(!game.safe(g.c,.3)&&game.safe([g.c[0]+(g.isla+g.fuera)/2,g.c[1]],.3))
  }
- const eje=lineas.filter(([p,q,w])=>w===.112)
- assert.ok(eje.length>=5&&eje.every(([p])=>conEje.some(r=>r.project(...p).d<.01)))
+ // En la Gran Avinguda el eje es una doble línea continua, como en la calle real.
+ const eje=lineas.filter(([p,q,w])=>w===.1&&conEje.some(r=>r.project(...p).d<.5))
+ assert.ok(!lineas.some(([p,q,w])=>w===.112))
+ assert.ok(eje.length>=10&&eje.every(([p,q])=>[p,q].every(v=>conEje.some(r=>Math.abs(r.project(...v).d-.13)<.01))))
 })

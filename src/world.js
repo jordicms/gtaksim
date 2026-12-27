@@ -77,6 +77,7 @@ import {marjaleria} from './marjaleria.js'
 import {pinar} from './pinar.js'
 import {blockStream} from './stream.js'
 import {palmeral} from './flora/palmeral.js'
+import {hileras,sueltos,medidas,orilla,muroMar,enElies} from './viario/hileras.js'
 import {plazas} from './plazas.js'
 import {avenue} from './avenue.js'
 import {tarmac,slabs,planar,weatheredStone} from './materials.js'
@@ -101,6 +102,7 @@ export function buildWorld(scene,map,height,props,options={}){
   props.Olivo=troncoOlivo();props.Cipres=troncoCipres()
   for(const name of ['Olivo','Cipres'])props[name].userData.crown=plants[name]
   const rng=random(44),pick=a=>a[Math.floor(rng()*a.length)]
+  const pasa=n=>{while(n--)rng()}
   const batch=new Batch(scene),promenade=avenue(scene,height,{...props,Seto:plants.Seto,Flor:plants.Flor})
   const add=(shape,c,x,y,z,...rest)=>batch.add(shape,c,x,y+height(x,z),z,...rest)
   const block=(...args)=>add(box,...args)
@@ -271,7 +273,7 @@ export function buildWorld(scene,map,height,props,options={}){
         const trail=/path|steps|track/.test(road.kind)
         const cycle=road.kind==='cycleway'
         if(!cycle||!map.street||!road.name.includes('Ferrandis')||a[1]>1045||a[1]<396)
-          strip(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?'#b46c56':trail?'#c3a475':'#dfd0b6',.4)
+          strip(paving,a,b,w,0,cycle?.008:trail?-.06:-.085,cycle?road.id===67497960?'#8fae8c':'#b46c56':trail?'#c3a475':'#dfd0b6',.4)
       }else if(road.sidewalk!=='no'&&!/motorway|trunk/.test(road.kind))
         strip(paving,a,b,w+3.1,0,-.085,'#dbd2bd',.65)
       if(walk)continue
@@ -308,11 +310,14 @@ export function buildWorld(scene,map,height,props,options={}){
       const at=t=>[a[0]+dx*t/l,a[1]+dz*t/l]
       for(let d=1;d<l-1;d+=8)strip(paint,at(d),at(Math.min(l,d+3.75)),.145,0,.022,white)
       if(main.includes(road)&&road.id!==55378185&&!detailed&&!(road.name.includes('Ferrandis')&&a[1]<397)&&!(map.street&&isSection(road,a,b))){
+        if(orilla.has(road.id))muroMar({block,tapaBoca},a,b,w*.5+1.45)
         for(let d=5;d<l;d+=13){
           const [x,z]=at(d)
           if(l-d<5)continue
           const side=w*.5+1.25
           const px=x-dz/l*side,pz=z+dx/l*side
+          // Lo que iba a salir por sorteo se gasta igual: el resto de la ciudad no se mueve.
+          if(medidas.has(road.id)||orilla.has(road.id)){pasa((z> -495||z< -1670?29:3)+(d%26===5?29:0));continue}
           if(z> -495||z< -1670)palm(px,pz,6.6+rng()*4)
           else pine(px,pz,5+rng()*3)
           if(d%26===5)palm(x+dz/l*side,z-dx/l*side,7+rng()*3)
@@ -361,7 +366,6 @@ export function buildWorld(scene,map,height,props,options={}){
   if(pass)buildPass(scene,pass,height,{asphalt,paint},props,plants,buildings,materials.passage)
   if(town)centre({scene,plan:town,outcrop,breezes,props,plants,height,lights,palm:promenade.palm,materials,buildings,paving,strip,paint,asphalt})
   // Azar que gastaban los árboles quitados: el resto de la ciudad no cambia.
-  const pasa=n=>{while(n--)rng()}
   const shoreView={pasa,scene,map,height,lights,palm:promenade.palm,pine,plants,props,paving,asphalt,strip,paint,elevated}
   let localSignals
   if(viario){
@@ -372,6 +376,7 @@ export function buildWorld(scene,map,height,props,options={}){
     parkingLines(streetView)
     shoreSurface(streetView)
     localSignals=streetFurniture(streetView)
+    hileras(streetView);sueltos(streetView)
     for(const lot of viario.lots){
       const lotView={...streetView,viario:lot}
       publicSurfaces(lotView)
@@ -509,7 +514,7 @@ export function buildWorld(scene,map,height,props,options={}){
             // this lamp and tree. Keep the rest of the city stable.
             if(tx< -595&&tx> -1440&&tz> -720&&tz<260){
               const yaw=rng()*6
-              if(!replaced){const [ox,oz]=aLaAcera(viario,tx,tz);add(props.Olivo,0xffffff,ox,-.16,oz,1.18,1.42,1.18,yaw)}
+              if(!replaced&&!enElies(tx,tz)){const [ox,oz]=aLaAcera(viario,tx,tz);add(props.Olivo,0xffffff,ox,-.16,oz,1.18,1.42,1.18,yaw)}
             }else if(replaced){rng();rng();rng()}
             else pine(...aLaAcera(viario,tx,tz),5+rng()*3)
           }

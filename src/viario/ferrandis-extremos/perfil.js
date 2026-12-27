@@ -13,13 +13,14 @@ export const corte=[152,join],norte=[396.6,1045],sur=[2805.5,4279.4]
 const cerca=(l,z,r)=>l.some(v=>Math.abs(v-z)<r)
 
 // Bandas del suelo a la altura z, de dentro afuera. Cada una: tipo, bordes y cota.
-//   acera, botones (paso), rojo y gris (carril), paseo, bordillo; canto: cara vertical
+//   acera, mar (acera de la playa), botones (paso), rojo y gris (carril), paseo,
+//   bordillo, teja (el del carril); canto: cara vertical
 function seccionNorte(z){
  const paso=dropped(z),L=[['rojo',3.27,5.5,.019]]
  for(const k of [-1,1]){
    if(k<0&&bocaNorte(z,-1))continue
-   if(paso)L.push(['canto',k*5.5,0,.043],['botones',k*5.5,k*6.56,.043],['canto',k*6.56,.043,.121],['acera',k*6.56,k*7.54,.121])
-   else L.push(['canto',k*5.5,0,.124],['bordillo',k*5.5,k*5.67,.124],['acera',k*5.67,k*7.54,.121])
+   if(paso)L.push(['canto',k*5.5,0,.043],['botones',k*5.5,k*6.56,.043],['canto',k*6.56,.043,.121],[k>0?'mar':'acera',k*6.56,k*7.54,.121])
+   else L.push(['canto',k*5.5,0,.124],['bordillo',k*5.5,k*5.67,.124],[k>0?'mar':'acera',k*5.67,k*7.54,.121])
  }
  return L
 }
@@ -48,7 +49,7 @@ function seccionMedia(a,b,pasos){
  }
  // Los dos bordes siguen la isleta de la parada, como el suelo del juego.
  const orilla=d=>k.map(q=>2.28+1.86*q+d),dentro=d=>k.map(q=>2.28+3.99*q+d),paseo=d=>k.map(q=>4.8+3.99*q+d)
- L.push(['canto',orilla(-.1),0,.141],['bordillo',orilla(-.1),orilla(.1),.141])
+ L.push(['canto',orilla(-.1),0,.141],['teja',orilla(-.1),orilla(.1),.141])
  const franja=Math.min(...k)>.06
  if(franja)L.push(['acera',orilla(.1),dentro(0),.112])
  L.push([carril(pasos,z),franja?dentro(0):orilla(.1),paseo(-.1),.112],['bordillo',paseo(-.1),paseo(.1),.141])
@@ -63,7 +64,7 @@ function seccionSur({a,b,near,side},z,pasos){
    L.push(...near?[['botones',lado(-.18),-5.23,.042],['canto',-5.23,.042,.118],['acera',-5.23,-6.32,.118]]:[['acera',lado(-.18),-6.32,.118]])
  }
  const i=t=>cycleAt(t)-1.2,d=t=>cycleAt(t)+1.2
- L.push(['canto',en(t=>curbAt(t)-.1),0,.127],['bordillo',en(t=>curbAt(t)-.1),en(t=>curbAt(t)+.1),.127])
+ L.push(['canto',en(t=>curbAt(t)-.1),0,.127],['teja',en(t=>curbAt(t)-.1),en(t=>curbAt(t)+.1),.127])
  // Donde el carril se pega al bordillo no queda franja de acera entre los dos.
  const franja=Math.min(i(a)-curbAt(a),i(b)-curbAt(b))>.12
  if(franja)L.push(['acera',en(t=>curbAt(t)+.1),en(i),.112])
@@ -90,7 +91,7 @@ export function perfil(map,survey,[z0,z1]){
    const filas=[...new Set(cortes)].filter(z=>z>=z0&&z<=z1).sort((a,b)=>a-b)
    return {at,tz:(x,z)=>[z,x-survey.x(z)],pasos:cruces.map(c=>c[1]),muro:[],
      tramos:filas.slice(1).map((b,i)=>({a:filas[i],b,L:seccionNorte((filas[i]+b)/2)})),
-     cierres:survey.runs.filter(r=>r.b>z0&&r.a<z1&&(r.a+r.b)/2>=z0&&(r.a+r.b)/2<z1).map(({a,b,k,style})=>[a,b,7.42*k,k,style])}
+     cierres:survey.runs.filter(r=>r.b>z0&&r.a<z1&&(r.a+r.b)/2>=z0&&(r.a+r.b)/2<z1).map(({a,b,k,style})=>[a,b,7.42*k,k,k<0&&b<477&&style==='iron'?'zocalo-rosado':style])}
  }
  const at=crossSection(map),pasos=crossings(map),tramos=[],muro=[],dentro=(a,b)=>(a+b)/2>=z0&&(a+b)/2<z1
  for(let a=sur[0];a<endBassot;a+=1.5){

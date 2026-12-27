@@ -2,7 +2,7 @@
 
 El objetivo es poder reconocer Benicàssim conduciendo o caminando y mantener el juego fluido mientras se cargan los barrios. La etiqueta `v0.11.0` conserva la entrega de referencia. Los archivos HTML y la carpeta web se reconstruyen con `npm run build`.
 
-**Ahora mismo** la prioridad es completar las 167 casillas de Benicàssim con fidelidad a la ciudad real. Después viene la [primera versión jugable](docs/primera-version.md).
+**Ahora mismo** la prioridad es cerrar Benicàssim con fidelidad a la ciudad real. Lo que falta y lo que viene después está en [Pendiente](#pendiente-a-27-de-diciembre-de-2026).
 
 ## Prioridades de desarrollo
 
@@ -23,25 +23,46 @@ La lista conserva la numeración acordada tras la iteración 4. **Los puntos 6, 
 
 **Validación de cada entrega.** El área técnica 1, repositorio, se aplica a todas las prioridades. Consulta [cómo repetir las pruebas y publicar](#repetir-y-publicar), los [criterios técnicos](#objetivos-por-área) y los [límites de la recreación](#cobertura-pendiente).
 
-### Orden actual de trabajo
+### Pendiente, a 27 de diciembre de 2026
 
-1. **Fachadas y comercios.** La revisión cubre Els Terrers, Sant Tomàs, Bayer, La Pau, Els Dolors, la plaça de l’Estació, Castelló, les Corts, Barberà, las terrazas del centro, Heliòpolis, las galerías de Eurosol, Frares, los hoteles de la Gran Avinguda y Gimeno Tomás y los tramos del Palmeral a Ribalta, la Torre de Sant Vicent, el Senillar, las villas, la Pedrera, Palasiet, Bisbe Serra, Vilamar y la avenida de Barcelona. Los dos lados de Sant Tomàs, Bayer, el paseo de Pérez Bayer, La Pau y Els Dolors tienen frentes a medida para los locales del catálogo. La avenida de Castelló, Leopoldo Querol, Estatut, Josep Barberà i Ceprià, Il·lustració, Pere el Ceremoniós, La Sequiota, Secretari Chornet, Mestre Albéniz, Cristóbal Colón, Mestre Segarra, Desert, Guitarrista Tárrega, Mestre Cubells, Les Oliveres, Quatre Camins, García Sangüesa, Les Creus, Mossèn Oliver, Trinquet, Metge Segarra, Gran Avinguda, Salines de Santa Pola, Sant Antoni, Moscatell y l’Alameda también tienen todos los frentes del catálogo a medida. Se ha revisado el acceso a la ermita del Clot y a las tres estaciones de la N-340. El paso por los dos accesos del polideportivo, la terraza de la piscina y Mossén Elíes está abierto. Los comercios de Gual, Bodolz, Évian y Les Torres tienen frentes a medida. El polígono del Desert suma el recorrido entre los patios, las naves de Ricardo de la Cierva e Isaac Peral. En Frares se puede recorrer a pie el recinto de Kristal y El Barko y comparar los cuatro chalés del número 9. En Benikarts, la escalera lleva del aparcamiento a la terraza sobre boxes. En Buddha se puede atravesar el patio, subir a la pérgola y hablar con quienes bailan por la noche. En Aquarama, seis pasos entre las taquillas dan acceso a los caminos de las piscinas. En la montaña se han revisado los accesos al Desierto de las Palmas, Bruno y El Refugio. En Montornés se puede ir desde el porche del club hasta las pistas y recorrer los cinco impares de Riu Ebre.
-2. **De la Ratlla al aeródromo del Pinar.** Disponible desde la iteración 17. El [acceso por la costa y el vuelo](README.md#de-la-ratlla-al-aeródromo-del-grau) permiten recorrer el litoral también desde el aire.
-3. **Texturas y relieve a distancia.** La iteración 27 combina alzados propios y materiales fotográficos. La iteración 28 añade resolución adaptativa en móvil y mejora los rótulos cercanos en ambas calidades.
-4. **Comprobación de los recorridos.** Probar las fachadas desde la acera y la calzada, el cambio de sectores, los accesos, los controles de vuelo y el rendimiento en Alta y Eco.
+El 95 % de lo construido tiene acabado y está publicado ([mapa](docs/fidelidad/ciudad.png)). Lo que queda se ordena en cuatro fases. **La 1 está en marcha. Las fases 2 a 4 son una propuesta y no han empezado.**
 
-Esta secuencia reúne las prioridades 5, 6, 8, 9 y 10 de la tabla. El resto de los objetivos se mantiene.
+#### Fase 1 · Cerrar la ciudad
 
-### Siguientes calles
+| | Trabajo | Estado |
+|---|---|---|
+| 1 | Publicar la ronda de comparación con la ciudad real: Pont de Ferro, túnel del tren, N-340, Torre, Jaume I, Barcelona, paseo y urbanizaciones | Unida, en pruebas |
+| 2 | Paneles de dirección, taludes y accesos de las carreteras | En marcha |
+| 3 | Segunda comparación de urbanizaciones: Heliòpolis, La Bartola, Termalisme y el alto de La Parreta | En marcha |
+| 4 | Segunda comparación del casco, las villas y el paseo, con vistas que no se hayan usado | Por empezar |
+| 5 | Listas de lo que no se ve: rehacer las que cambien y probar 17 calles de paso nuevas | Al cerrar cada ronda |
+| 6 | Fluidez al llegar a un sitio y en el paseo largo | En marcha |
+| 7 | **Probarla en un teléfono real** | Falta la prueba en el iPhone |
 
-El [avance por calle](COMERCIOS.md#avance-por-calle) agrupa las distintas grafías y cuenta cada puerta principal una sola vez. Los 550 destinos incluidos tienen un diseño propio, repartido entre 548 fachadas y dos terrazas sin pared. El directorio mantiene las fechas de las referencias y las ubicaciones aproximadas.
+**Se da por cerrada cuando** cada zona ha pasado dos comparaciones con la ciudad real y no le quedan diferencias seguras, pasan `npm run check` y los ocho recorridos, y se juegan 20 minutos seguidos en un iPhone y en un Android sin reinicio.
 
-El siguiente bloque de desarrollo partirá de la versión de `main` que reúna la ciudad y las mejoras gráficas. Tras la integración conviene volver a comprobar el paseo, los patios y las hileras de las iteraciones 66 y 67 en Alta y Eco.
+#### Fase 2 · Convertir la ciudad en una base
 
-1. **Paseo libre.** Probar una contrarreloj desde los boxes de Benikarts con los controles de conducción actuales.
-2. **Jardines.** Revisar las piscinas próximas a la calle, empezando por el Faro. Ajustar los cierres al ancho de acera y las copas de los árboles al espacio entre fachadas.
+Hoy todo está en un solo programa. La mayor parte de la ciudad ya no sabe nada de las misiones: de 2.698 archivos, 14 leen su estado. Lo que hay que separar está sobre todo en `src/sim.js` y `src/main.js`.
 
-En cada tramo, primero se contrastan dirección, puerta, actividad y rótulo. Luego se ajustan el escaparate, los pisos, las esquinas y el mobiliario. Antes de cerrar la revisión se prueban el GPS, el espacio para caminar y la lectura de la calle a pie y en movimiento, en Alta y Eco. La medición del móvil físico sigue pendiente.
+| | Trabajo | Hecho cuando |
+|---|---|---|
+| 1 | Separar tres partes: **ciudad** (mapa, edificios, suelo, luz, hora), **movimiento** (a pie, bici, coche, tráfico, choques, cámara y mandos) y **juego** (misiones, dinero, textos y menús) | Una prueba falla si la ciudad o el movimiento usan algo del juego |
+| 2 | Una entrada única para los juegos: arrancar, colocar al jugador, poner objetos y personajes, saber dónde está y qué toca, y pintar una ruta | Un paseo libre funciona usando solo esa entrada |
+| 3 | Sitios con nombre fijo («estacio», «voramar», «torre») y no por coordenadas | Mover una puerta o una acera no rompe ningún juego |
+| 4 | Versiones numeradas, lista de cambios y una prueba que cada juego pasa contra la versión nueva | Se publica la base 1.0 |
+| 5 | Sacar las fotos de comprobación del código: ocupan 1,5 GB, y la ciudad en sí unos 80 MB | Un juego nuevo se descarga solo lo que usa |
+| 6 | Revisar licencias y créditos: OpenStreetMap, Catastro, modelos de coches y nombres de comercios reales | Cada juego muestra los créditos que le tocan |
+
+La base conserva un **paseo libre** sencillo. Sirve para enseñarla y para probar cada cambio.
+
+#### Fase 3 · Primer juego sobre la base
+
+Las diez misiones de ahora pasan a un proyecto aparte, que importa la base. Es la [primera versión jugable](docs/primera-version.md), con la misma lista de tareas. Sirve también para comprobar que la entrada de la fase 2 es suficiente.
+
+#### Fase 4 · Segundo juego y plantilla
+
+Un juego pequeño y muy distinto, por ejemplo un reparto en bici o una búsqueda por fotos. Si se hace sin tocar la base, la separación está bien. De ahí sale la plantilla para empezar los siguientes.
 
 ## Iteración 67 · Rellanos y patios · 17 de diciembre de 2026
 

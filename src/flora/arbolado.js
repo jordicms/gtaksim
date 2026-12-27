@@ -1,5 +1,6 @@
 import montornes from './plantado/montornes.js'
 import parreta from './plantado/parreta.js'
+import palmes from './plantado/palmes.js'
 import refugi from './plantado/refugi.js'
 import bartola from './plantado/bartola.js'
 import montemolino from './plantado/montemolino.js'
@@ -13,7 +14,7 @@ const B='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',valor
 const especie=['pine','orchard','scrub','naranjo','naranjo','cypress']
 // Radio de la copa del modelo cuando mide un metro de alto y uno de ancho.
 const copa={pine:.52,orchard:.72,scrub:.9,naranjo:.9,cypress:.2,buganvilla:.9}
-const medido=Object.assign({},montornes,parreta,refugi,bartola,montemolino,termalisme,heliopolis)
+const medido=Object.assign({},montornes,parreta,palmes,refugi,bartola,montemolino,termalisme,heliopolis)
 const casilla=(x,z)=>Math.floor(x/180+1e-6)+','+Math.floor(z/180+1e-6),ancho=(kind,r,h)=>Math.max(.45,Math.min(1.7,r/(copa[kind]*h)))
 export function arbolado(cx,cz,small){
  const t=medido[casilla(cx,cz)]

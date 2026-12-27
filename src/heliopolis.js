@@ -4,7 +4,7 @@ import {bassot,solids,startBassot,endBassot,bay,junction,stopZ,beachZ} from './b
 import {lineX,random} from './geo.js'
 import {endRatlla,inRatlla,cycleAt,ratllaSolids,square,pavement} from './ratlla.js'
 import {ratlla} from './ratllaView.js'
-import {crossingSign} from './coastProps.js'
+import {crossingSign,acero,chapa} from './coastProps.js'
 
 // Árboles del paseo y de la arena, sacados de la vista aérea: [Z, separación].
 // Eucaliptos en grupos, datileras en la franja que parte acera y carril bici, y
@@ -172,8 +172,8 @@ export function heliopolis({scene,map,height,lights,palm,pine,plants,props,pavin
   pasa(z<2988&&z>2895||z>3142&&Math.round(z/13.35)%3===0||rng()<.28?2:28);rng()
   if(z>2880&&z<3100){rng();rng()} // Keep the remaining tree sequence stable.
   if(rng()<.54){
-    place(props.Banco,0xffffff,z+2,10.48,.13,1,1,1,Math.PI/2)
-    place(props.Papelera,0xffffff,z+3.45,10.64,.13,1,1,1)
+    place(props.Banco,acero,z+2,10.48,.13,1,1,1,Math.PI/2)
+    place(props.Papelera,chapa,z+3.45,10.64,.13,1,1,1)
   }
  }
  arboles({at,height,place,batch,props,pine,palm,spot,shadow})
