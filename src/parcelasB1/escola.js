@@ -16,7 +16,8 @@ const testero={tone:ocre,trim:'#f7f3e8',ground:[],upper:[],cap:antepecho('#f7f3e
 export const escola=[
  ...f(5442,crema,{
    19367:{20:testero,24:testero,1:aulas(8,33.2),27:testero,0:{ground:[],upper:[]},2:testero,3:aulas(1,5.5),5:aulas(1,3.5),7:aulas(3,10.5),11:aulas(1,5.2),13:aulas(1,3.5),15:aulas(1,5.4),17:aulas(3,9.6),18:aulas(2,6.1),19:aulas(9,35.4,[4]),25:aulas(9,35.7,[3])},
-   19371:{9:{tone:'#dfdcd2',trim:'#c9c8c2',upper:fila(5,2,(t,w)=>pane(t,w,'galeria',1.3,2.4,'#8e989c')),ground:[],cap:['ático',0,.5,'#a9b3b6']},0:{tone:'#dfdcd2',ground:[],upper:fila(6,2,(t,w)=>pane(t,w,'galeria',1.3,2.4,'#8e989c'))}},
+   // El lateral de la Comba, en la foto: ladrillo naranja sin ventanas, zócalo blanco y una cristalera al final.
+   19371:{9:{tone:'#d39a68',belt:'#c98f5e',finish:'ladrillo',dado:['#f1eee6',.5],trim:'#dcd9cf',ground:[pane(.07,2.1,'galeria',.3,2.6,'#8e989c')],upper:[],cap:['ático',0,.22,'#d9d7cf']},0:{tone:'#d39a68',belt:'#c98f5e',finish:'ladrillo',dado:['#f1eee6',.5],ground:[],upper:[]}},
    19370:{11:{tone:'#f0eee8',ground:[hueco(.3,1.2),hueco(.72,1.2)],cap:antepecho('#f0eee8',.5)}},
    19372:{3:{tone:crema,ground:[],cap:antepecho('#f7f3e8',.4)},4:{tone:crema,ground:[puerta(.85,1.2,humo)]}},19366:{},19363:{},19368:{}
  },{paso:3.3,alto:{19371:2},patio:'#e9e4d8',sin:[19364,19365,19369]})]

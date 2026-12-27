@@ -125,6 +125,20 @@ function guirnaldas({o,offset}){
    for(let i=0,k=(m-1)*3;i<=k;i++)o.poste(q,O.bombilla,'#ffd9a0',x,a+(b-a)*i/k,y-.08,y+.03,.035,6,.02)
  }
 }
+// La esquina con la Punta: explanada de gres rojizo del bordillo a la escalera de
+// los locales, con una hilera de bolardos. Los datos la dejaban en hierba. La
+// rampa y la barandilla de la foto no caben: el terreno del juego es llano.
+const orilla=[[-219.6,1946.1],[-216.2,1946],[-211.9,1946.35],[-208.6,1946.8]],fondo=[[-222.6,1956.9],[-219.95,1956.45],[-214.5,1954.95],[-210.1,1953.8]]
+function explanada({o,height,small}){
+ const m=4,en=(i,j)=>{const [a,b]=[orilla[i],fondo[i]],t=j/m,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;return [x,height(x,z)+.05,z]}
+ for(let i=1;i<orilla.length;i++)for(let j=0;j<m;j++){
+   const q=[en(i-1,j+1),en(i,j+1),en(i,j),en(i-1,j)]
+   o.cara(q,O.gres,'#98644e',q.map(([x,,z])=>[x*.93+z*.37,z*.93-x*.37]),undefined,.3)
+ }
+ for(const [x,z] of [[-217.6,1947.5],[-215.4,1947.3],[-213.2,1947.5],[-211,1947.8]]){
+   o.poste([x,z,0],O.metal,'#2c2f33',0,0,0,.76,.062,small?6:10);o.poste([x,z,0],O.metal,'#2c2f33',0,0,.76,.92,.088,small?6:10,.05)
+ }
+}
 export function* propio(v){
  const {survey,duros,o,height}=v
  for(const f of survey.eurosol.floors){
@@ -135,5 +149,6 @@ export function* propio(v){
  // Isleta del Palmeral: loseta gris con su borde granate, como las aceras.
  const nariz=[[2050,-3.18],[2054,-7.12],[2058,-10.67],[2062,-6.58],[2065,-3.51]],P=(t,d)=>{const [x,z]=v.plan.at(t,d);return [x,height(x,z)+.14,z]}
  for(let i=1;i<nariz.length;i++){const [a,b]=nariz[i-1],[c,d]=nariz[i];o.cara([P(a,-2.6),P(c,-2.6),P(c,d),P(a,b)],O.acera,'#ffffff',[[a,0],[c,0],[c,-2.6-d],[a,-2.6-b]],undefined,6)}
+ explanada(v)
  for(const f of [villalmar,belumar,obra,pinguins,bocaPez,guirnaldas]){yield;f(v)}
 }
