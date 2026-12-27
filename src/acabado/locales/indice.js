@@ -63,7 +63,8 @@ export function localesDe(bloque){
    if(front.elevation?.loggias?.some(r=>r.shop===store.id))continue
    const a=axes(bloque,i),bottom=store.ground??a.bottom,top=a.bottom+a.level,headroom=Math.max(store.headroom||0,top-bottom-(store.ceiling??Infinity))
    const W=store.right-store.left,planta=top-bottom-headroom,alto=escaparate(bloque,i,store,bottom,headroom)??planta,H=Math.max(planta,alto),x=(store.left+store.right)/2-a.length/2
-   if(W<1||H<2)continue
+   // Un canto con su rótulo en bandera entra aunque sea estrecho.
+   if(W<(banderaDe(store,W)?.85:.99)||H<2)continue
    const y=bottom-a.bottom,o=a.point(x,y,0),e=a.point(x+1,y,0),v=a.point(x,y,1)
    if(!enMarco(store.id,o))continue
    const vuelos=[]
