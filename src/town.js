@@ -1,3 +1,4 @@
+import {arbolado} from './arboladoCasco.js'
 import {bulevard} from './parcelasB4/accesoBulevard.js'
 import {montornesPlan} from './montornes.js'
 import {miradorPlan} from './miradores.js'
@@ -185,6 +186,8 @@ function frontageRow(r,a,k){
    {trees:[10,23.5,38.3,44.9,57.5],lamps:[16,34.2],cars:[7,29.12,57.5]}:
    {trees:[10,17,26.67,41.7,57],lamps:[14,47],cars:[12.3,42.4,59.9]}
 }
+// Entradas de Marvic, Futur Cas, Macetas Pons y Asoko: un banco corrido las taparía.
+const sinBanco=[[-962,-304],[-962.6,-300.5],[-990.4,-101.9],[-990,-106.9]]
 export function townPlan(map,obstacles,parked,height){
  const fixtures=[],streets=[],crossroads=[]
  if(!map.roads.some(r=>r.id===24883037))return {fixtures,streets}
@@ -231,7 +234,15 @@ export function townPlan(map,obstacles,parked,height){
  // order and deterministic paint seeds across map revisions.
  const order=({kind})=>kind==='camins'||kind==='sanguesa'||kind==='oliveres'?5:kind==='desert'||kind==='tarrega'||kind==='cubells'?4:kind==='segarra'||kind==='colon'||kind==='albeniz'?3:kind==='sequiota'?2:kind==='bodolz'?1:0
  streets.sort((a,b)=>order(a)-order(b))
- for(const {r,a,b,l,kind} of streets){
+ // Cada árbol medido va al tramo de su calle que tiene más cerca.
+ const medidos=new Map(streets.filter(t=>arbolado.some(q=>!q.z&&q.vias.includes(t.r.id))).map(t=>[t,[]]))
+ for(const {vias,p} of arbolado)for(const [x,z,copa] of p){
+   let mejor,menor=9
+   for(const t of medidos.keys())if(vias.includes(t.r.id)){const h=segment(x,z,t.a,t.b);if(h.d<menor&&h.t>0&&h.t<1){menor=h.d;mejor={t,s:h.t*t.l,k:Math.sign((z-h.z)*(t.b[0]-t.a[0])-(x-h.x)*(t.b[1]-t.a[1]))||1}}}
+   if(mejor)medidos.get(mejor.t).push({s:mejor.s,k:mejor.k,copa})
+ }
+ for(const tramo of streets){
+   const {r,a,b,l,kind}=tramo,suyos=medidos.get(tramo),pelado=arbolado.find(q=>q.z&&q.vias.includes(r.id))?.z
    const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l
    const pos=localPoint({a,b,l})
    if(r.id===23970425&&l>100)obstacles.push({p:[pos(7,-8.1),pos(107,-8.1),pos(107,-7.8),pos(7,-7.8)]})
@@ -257,11 +268,20 @@ export function townPlan(map,obstacles,parked,height){
        parked.push({p,a,v:0,parked:true,seed:((parked.length*41+31)%97)/97})
        obstacles.push({parked:true,p:[pos(t-u,d-v),pos(t+u,d-v),pos(t+u,d+v),pos(t-u,d+v)]})
      }
-     function add(type,t,margin,gap){
+     function add(type,t,margin,gap,copa){
+       if(type==='tree'&&(suyos&&copa===undefined||pelado&&pos(t,0)[1]>pelado[0]&&pos(t,0)[1]<pelado[1]))return
+       // Una farola o un banco se corre un poco si ahí hay un árbol medido.
+       const choca=suyos&&(type==='lamp'||type==='bench')&&fixtures.some(o=>o.copa!==undefined&&dist(o.p,pos(t,k*(edge+margin)))<gap+o.gap+.1)
+       if(choca||copa!==undefined){for(const d of [0,1.3,-1.3,2,-2,2.8,-2.8])if(!(type==='bench'&&sinBanco.some(p=>dist(p,pos(t+d,k*(edge+margin)))<1.6))&&poner(type,t+d,margin,gap,copa))return}
+       else poner(type,t,margin,gap,copa)
+     }
+     function poner(type,t,margin,gap,copa){
        const bayNorth=r.id===97410879&&k<0&&pos(t,0)[1]<-291.4?2.06:0
        // Keep the Femavi arrival clear of the relocated tree pit.
        if(bayNorth&&type==='tree'&&Math.abs(pos(t,0)[1]+305.82)<.5)t-=1.46
        if(bayNorth&&type==='lamp'&&Math.abs(pos(t,0)[1]+344.97)<.65)t+=2.09
+       // El hito de la esquina del Trinquet ya ocupa ese sitio.
+       if(r.id===97410879&&type==='lamp'&&dist(pos(t,k*(edge+margin)),[-961.8,-317.2])<.6)t+=.75
        const p=pos(t,k*(edge+margin+bayNorth))
        // The next two corners already have the trees of Castelló.
        // At the southern end of Bodolz the illustrated row finishes
@@ -274,10 +294,12 @@ export function townPlan(map,obstacles,parked,height){
        if(kind==='estacio'&&p[0]<pos(t,0)[0]&&(p[1]> -121&&p[1]< -45||p[1]>11&&p[1]<86))return
        // The alternating stone bench is part of the Melchor Zapata forecourt.
        if(kind==='tomas'&&type==='bench'&&dist(p,[-996.33,-20.57])<1.04)return
-       fixtures.push({type,p,kind,k,yaw,gap})
+       fixtures.push({type,p,kind,k,yaw,gap,...copa&&{copa}})
        const size=type==='stone'?.32:type==='tree'?.24:type==='bench'?(kind==='segarra'?1.06:.53):type==='lamp'?.18:.12
        obstacles.push({p:rect(...p,size,size)})
+       return true
      }
+     for(const q of suyos??[])if(q.k===k)add('tree',q.s,kind==='bayer'?.6:kind==='shared'?.87:.94,kind==='bayer'?.5:.9,q.copa)
      if(row){
        for(const t of row.posts||[])add('post',t,.18,.16)
        for(const t of row.trees)add('tree',t,.83,1.04)

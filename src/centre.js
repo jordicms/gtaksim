@@ -160,13 +160,15 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    lights.push([...pt(x,z,old||round?h:h-.04),kind])
  }
  const huerto=vivero.huerto,aparte=huerto&&new Batch(huerto.grupo(scene),112)
- function tree(x,z,kind){
-   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)});return plantar(aparte,x,z,kind)}
-   plantar(batch,x,z,kind)
+ // `copa`: el radio medido en la ortofoto; 2,3 m es el del árbol de siempre.
+ function tree(x,z,kind,copa){
+   const talla=copa?Math.max(.62,Math.min(1.75,copa/2.3/treeScale(kind))):1
+   if(huerto&&pesoPropio(x,z)>.5){huerto.puestos.push({p:pt(x,z,0),kind,ancho:treeScale(kind)*talla,...copa&&{alto:.62+.38*talla}});return plantar(aparte,x,z,kind,talla)}
+   plantar(batch,x,z,kind,talla)
  }
- function plantar(arbolado,x,z,kind){
+ function plantar(arbolado,x,z,kind,talla=1){
    const copa=(g,c,x,z,y,...args)=>arbolado.add(g,c,...pt(x,z,y),...args)
-   const scale=treeScale(kind)
+   const scale=treeScale(kind)*talla
    const h=2.58+.47*rng()
    copa(tube,'#74685c',x,z,h*.5,.108,h+.14,.108)
    add(stamp,0xffffff,x,z,.033,2.9,1,2.9)
@@ -180,8 +182,8 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
      copa(plants.Seto,i%2?'#cfcd9f':'#a2b896',x+dx*.82,z+dz*.82,h+.95+rng()*.46,1.8*scale,1.63*scale,1.89*scale,a)
    }
  }
- for(const {type,p:[x,z],kind,yaw,k} of plan.fixtures){
-   if(type==='tree')tree(x,z,kind)
+ for(const {type,p:[x,z],kind,yaw,k,copa} of plan.fixtures){
+   if(type==='tree')tree(x,z,kind,copa)
    if(type==='lamp')lamp(x,z,kind)
    if(type==='bench'&&kind==='segarra'){
      add(box,'#bab5a7',x,z,.21,1.08,.41,1.08,-yaw)
