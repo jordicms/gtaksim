@@ -382,10 +382,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
     forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72:1)
   }
-  if(medidos)for(const {x,z,r,h,kind,width} of orla(cx,cz,cell.orla,small)){
+  if(medidos)for(const {x,z,r,h,kind,width,cerca} of orla(cx,cz,cell.orla,small)){
     if(++vuelta%25===0)yield
     if(solid(x,z,r)||roadAt(x,z,Math.max(1.3,r*.8))||enAsfalto(x,z)||enPlataforma(x,z,1)||enSenda(x,z,.3)||enSolera(x,z)||gardens?.reserved(x,z,.5))continue
-    forest.add(x,terrainBed(x,z,pt,height.corridor)-.12,z,h,kind,width)
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.12,z,h,kind,width,cerca)
   }
   // El campo junto a las carreteras, por tipos de suelo. En un talud de obra, donde no es muro.
   if(tierra){
