@@ -414,10 +414,6 @@ export function buildWorld(scene,map,height,props,options={}){
     if(land.p.length)land.paint(root,groundMap)
   },zones,!!map.airfield)
   for(let j=0;j<3;j++)pine(-8,-12-j*4,5+rng()*2)
-  const flat=new Surface()
-  for(const p of map.parks)for(const tri of T.ShapeUtils.triangulateShape(p.map(a=>new T.Vector2(...a)),[])){
-    flat.tri(...tri.map(i=>atGround(...p[i],-.18)),'#92b05c')
-  }
 
   // Measured relief beyond the playable coastal plain.
   let mountains
@@ -513,7 +509,6 @@ export function buildWorld(scene,map,height,props,options={}){
   })
   scene.add(bulbs)
   const updateBulbs=options.small?localBulbs(bulbs,lights):null
-  flat.flush(scene)
   promenade.flush();batch.flush();palms.montar()
   const legacySignals=map.street?undefined:plazas(scene,map,height,props,materials)
   const signals=(time,light)=>{legacySignals?.(time,light);localSignals?.(time);anochece(1-light)}
