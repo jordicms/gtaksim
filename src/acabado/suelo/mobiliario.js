@@ -206,6 +206,8 @@ export function* mobiliario(ctx,survey,ejes,tapado,calle){
  const c=new T.Color()
  for(const f of filas){f.ver=lejano[f.tipo]??f.ver;f.nivel=ids[f.tipo].length-1;f.id=lote.addInstance(ids[f.tipo][f.nivel]);lote.setMatrixAt(f.id,f.m);lote.setColorAt(f.id,c.setScalar(f.tono))}
  lote.name='Mobiliario · '+calle.id;lote.castShadow=lote.receiveShadow=true
+ // Son pocas y pequeñas: ordenarlas en cada pasada costaba más que lo que tapan.
+ lote.sortObjects=false
  // Una calle puede no traer muebles nuevos: un lote vacío no tiene ni color y no compila.
  if(filas.length)scene.add(lote)
  // Vidrio de los faroles: de noche se enciende con la calle.
