@@ -308,6 +308,13 @@ export function firmes(sumar,small){
              caraSuelo=vec3(largo.y,.25+canto*.7,-largo.x);
            }
            rugoso=.8;
+         }else if(bordeV.x>11.5&&bordeV.y<0.){
+           // Plaza: el mismo panal rosa, sin franjas y a escuadra con el mapa.
+           float h=panal(pisada,.082,px,id);
+           jn=junta(pisada,vec2(.4),.002,px,id,dentro,bis)*.6;n=bis*.2*fino;
+           c=mix(vec3(.5,.325,.262),vec3(.27,.125,.098),h)*(.9+.2*azar(id));
+           grano=capa(pisada+azar(id)*1.7,1.);
+           c*=.6+.8*grano.b;n+=(grano.rg*2.-1.)*.3;
          }else if(bordeV.x>11.5&&q.y<bordeV.y+3.){
            q.y-=.157;
            c=aceraRosa(q,bordeV.y-.157,px,fino,id,n,jn);

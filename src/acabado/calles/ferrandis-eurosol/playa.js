@@ -128,7 +128,7 @@ function guirnaldas({o,offset}){
 // La esquina con la Punta: explanada de gres rojizo del bordillo a la escalera de
 // los locales, con una hilera de bolardos. Los datos la dejaban en hierba. La
 // rampa y la barandilla de la foto no caben: el terreno del juego es llano.
-const orilla=[[-219.6,1946.1],[-216.2,1946],[-211.9,1946.35],[-208.6,1946.8]],fondo=[[-222.6,1956.9],[-219.95,1956.45],[-214.5,1954.95],[-210.1,1953.8]]
+const orilla=[[-219.5,1945.45],[-216.3,1946.45],[-212,1946.85],[-209.3,1947.4]],fondo=[[-222.6,1956.9],[-219.95,1956.45],[-214.5,1954.95],[-210.1,1953.8]]
 function explanada({o,height,small}){
  const m=4,en=(i,j)=>{const [a,b]=[orilla[i],fondo[i]],t=j/m,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;return [x,height(x,z)+.05,z]}
  for(let i=1;i<orilla.length;i++)for(let j=0;j<m;j++){
