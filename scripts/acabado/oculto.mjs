@@ -17,6 +17,10 @@
 // solo llegan a 70 m, y una pieza muy grande puede empezar cerca, quedar fuera de
 // la segunda vuelta y asomar por detrás. Quita de la lista lo que ahí se ve,
 // con los locales nuevos y sin ellos.
+// «cambios» solo vuelve a mirar lo que ha cambiado: pasa deprisa por la calle, compara
+// la huella de cada casilla con la que guardó la lista (huellas.mjs) y rehace esas y
+// sus vecinas. Sin huellas la hace entera. Lo nuevo a más de 40 m de una casilla que
+// no se rehace se dibuja aunque no se vea: si caducas.mjs pasa del 20 %, hazla entera.
 // Con BRISA_LISTAS=<carpeta> se quedan en ella y no se tocan las del juego.
 import {readFileSync,writeFileSync,existsSync,mkdirSync,copyFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -24,9 +28,10 @@ import {abrir,salida} from './navegador.mjs'
 import {vias as tramosDe} from './vias.mjs'
 import {firma} from '../../src/acabado/vista/firma.js'
 import {escribe,lee} from '../../src/acabado/vista/lista.js'
+import {CERCA,plan,crece,parte} from './huellas.mjs'
 
 const [,,cuales,modo]=process.argv,LADO=8,ANCHO=11,MARGEN=5,ALTO=5.5
-if(!cuales||modo&&modo!=='movil'&&modo!=='pc')throw Error('Di qué calles, separadas por comas, «faltan» o «todas»; y detrás, si acaso, pc o movil')
+if(!cuales||modo&&!['movil','pc','cambios'].includes(modo))throw Error('Di qué calles, separadas por comas, «faltan» o «todas»; y detrás, si acaso, pc, movil o cambios')
 // Desde el índice: algunas fichas no se pueden cargar sueltas, se citan en círculo.
 const {calles}=await import('../../src/acabado/calles/indice.js')
 const elegidas=cuales==='faltan'||cuales==='todas'?calles.filter(c=>(cuales==='todas'||!c.vista)&&!c.ligera&&existsSync(sitio(c.id))):cuales.split(',').map(id=>calles.find(c=>c.id===id)??(()=>{throw Error('No hay ninguna calle '+id)})())
@@ -36,8 +41,8 @@ const aparte=process.env.BRISA_LISTAS??join(salida,'listas-'+process.pid),listas
 mkdirSync(aparte,{recursive:true})
 function sitio(id){return 'src/acabado/calles/'+id}
 function guarda(id,v){
- writeFileSync(join(aparte,id+'.js'),`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${v.nombres}',casillas:{\n${v.filas.map(([k,b])=>` '${k}':'${b}'`).join(',\n')}\n}}\n`)
- listas.set(id,{nombres:v.nombres,casillas:Object.fromEntries(v.filas)})
+ writeFileSync(join(aparte,id+'.js'),`// Lo escribe scripts/acabado/oculto.mjs. No se toca a mano.\nexport default {lado:${LADO},alto:${ALTO},nombres:'${v.nombres}',casillas:{\n${v.filas.map(([k,b])=>` '${k}':'${b}'`).join(',\n')}\n}${v.huellas?`,huellas:{\n${Object.entries(v.huellas).map(([k,h])=>` '${k}':'${h}'`).join(',\n')}\n}`:''}}\n`)
+ listas.set(id,{nombres:v.nombres,casillas:Object.fromEntries(v.filas),huellas:v.huellas})
 }
 // Las casillas de una calle. Se mira algo más allá de lo que se apunta, para que
 // el borde también tenga vecinas.
@@ -63,15 +68,28 @@ const preparar=p=>p.evaluate(()=>{
  // Con su propio material, para que cuente lo que mueve o recorta su sombreado.
  const pon={colorWrite:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-40}
  const con=(m,f)=>{const a={};for(const k in pon){a[k]=m[k];m[k]=pon[k]}f();Object.assign(m,a)}
+ // Los cuadros del juego no los mira nadie: solo se pinta lo que se pregunta.
+ const pinta=renderer.render;let mirando=false
+ // Si el lienzo no cambia, el navegador baja a 60 cuadros por segundo: se borra.
+ renderer.render=function(...a){if(mirando)return pinta.apply(this,a);if(!this.getRenderTarget())this.clear()}
+ // Las piezas fijas que hay, y la huella de las que están a menos de `cerca` metros.
+ // De un reparto por instancias no cuenta el nombre: lleva la primera y la última, que
+ // se quitan y se ponen según qué calles estén encendidas al llegar.
+ window.__huella=(x,z,cerca)=>{
+   const e=new T.Sphere(),hay=[],l=new Set();scene.updateMatrixWorld()
+   scene.traverseVisible(o=>{if(!F3.vale(o)||!o.layers.isEnabled(0))return;const n=F3.firma(o);hay.push(n);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-x,e.center.z-z)-e.radius<cerca)l.add(o.isInstancedMesh?[e.center.x,e.center.y,e.center.z,e.radius].map(v=>v.toFixed(1))+' '+o.count+' '+(o.geometry.index?.count??o.geometry.attributes.position.count):n)})
+   let h=0x811c9dc5;for(const n of [...l].sort())for(let i=0;i<=n.length;i++){h^=n.charCodeAt(i)|0;h=Math.imul(h,0x01000193)}
+   return {hay,huella:(h>>>0).toString(36)}
+ }
  window.__mira=(puntos,LADO,lejos=0,solo=null)=>{
    const visto=new Set(),lista=new Set(),pedir=renderer.renderBufferDirect,{autoClear,shadowMap}=renderer,auto=shadowMap.autoUpdate,antes=renderer.getRenderTarget(),fr=new T.Frustum(),mm=new T.Matrix4()
-   scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
+   scene.updateMatrixWorld();scene.traverseVisible(o=>{if(F3.vale(o)&&o.layers.isEnabled(0))lista.add(o)})
    const e=new T.Sphere()
    if(lejos)for(const o of lista){F3.firma(o);e.copy(o.isInstancedMesh?o.boundingSphere:o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(e.center.x-puntos[0][0],e.center.z-puntos[0][2])-e.radius<lejos)lista.delete(o)}
    if(solo)for(const o of lista)if(!solo.has(o))lista.delete(o)
    // Solo lo que se pregunta: si no, lo cercano saldría como presente y sin ver.
    const nombres=new Map([...lista].map(o=>[o,F3.firma(o)]))
-   shadowMap.autoUpdate=false
+   shadowMap.autoUpdate=false;mirando=true
    // Lo que pasa por delante un momento no tapa nada.
    const paso=[];scene.traverse(o=>{if(/^(Coches|Gente|Lunas de coche)$/.test(o.name)&&o.visible){o.visible=false;paso.push(o)}})
    try{for(const [x,y,z] of puntos)for(const [a,b,c] of caras){
@@ -83,12 +101,12 @@ const preparar=p=>p.evaluate(()=>{
        const q=gl.createQuery();gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,q);con(m,()=>pedir.call(renderer,c,e,g,m,o,gr));gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE);Q.push([q,o])}
      const fondo=scene.background;renderer.render(scene,cam);renderer.renderBufferDirect=pedir;scene.background=fondo
      gl.finish();window.__Q=(window.__Q||[]).concat([[Q,visto]])
-   }}finally{renderer.renderBufferDirect=pedir;renderer.autoClear=autoClear;shadowMap.autoUpdate=auto;for(const o of paso)o.visible=true;renderer.setRenderTarget(antes)}
+   }}finally{mirando=false;renderer.renderBufferDirect=pedir;renderer.autoClear=autoClear;shadowMap.autoUpdate=auto;for(const o of paso)o.visible=true;renderer.setRenderTarget(antes)}
    return {visto,nombres}
  }
 })
 // Una casilla: cuatro puntos y seis caras. Qué piezas hay y cuáles asoman.
-const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales})=>{
+const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales,cerca,sonda})=>{
  const {s}=ensayo,{renderer}=__ctx,gl=renderer.getContext(),x=(i+.5)*LADO,z=(j+.5)*LADO,st=()=>{const q=__ctx.world.stream.stats();return q.queued+q.pending+q.waiting+(lejos?acabadoPiloto.obra:acabadoPiloto).pendientes}
  // Como al llegar de un viaje: lo que falta se monta deprisa, no a ratos.
  const cuadro=()=>{ritmo.prisa=20;return new Promise(requestAnimationFrame)}
@@ -97,11 +115,15 @@ const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales})=>{
  // Con el ordenador cargado cabe menos en cada cuadro: se espera a que acabe.
  for(let k=0;k<900&&st();k++)await cuadro()
  const medias=!!st()
+ const h=cerca?__huella(x,z,cerca):{};if(sonda)return {medias,...h}
  const y=terreno.altura(x,z),d=LADO*.3
  const mira=async solo=>{
    window.__Q=[]
    const {visto,nombres}=__mira([[x-d,y+1.3,z-d],[x+d,y+1.6,z+d],[x+d,y+3.2,z-d],[x-d,y+5.2,z+d]],LADO,lejos,solo)
-   for(let k=0;k<200;k++){await cuadro();const Q=__Q.at(-1)[0];if(!Q.length||gl.getQueryParameter(Q.at(-1)[0],gl.QUERY_RESULT_AVAILABLE))break}
+   // Una respuesta que aún no ha llegado se leería como «no se ve»: se esperan todas.
+   const faltan=()=>__Q.some(([Q])=>Q.some(([q])=>!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE))),t0=performance.now()
+   do await new Promise(f=>{const m=new MessageChannel();m.port1.onmessage=f;m.port2.postMessage(0)});while(faltan()&&performance.now()-t0<2e4)
+   if(faltan())throw Error('La tarjeta gráfica no contesta')
    for(const [Q] of __Q)for(const [q,o] of Q){if(gl.getQueryParameter(q,gl.QUERY_RESULT))visto.add(o);gl.deleteQuery(q)}
    return {hay:[...nombres.values()],ve:[...visto].map(o=>nombres.get(o)).filter(Boolean)}
  }
@@ -116,29 +138,43 @@ const mirar=(p,q)=>p.evaluate(async({i,j,LADO,primera,lejos,locales})=>{
    L.activar(true)
    for(let k=0;k<8;k++)await cuadro()
  }
- return {medias,...r}
+ return {medias,huella:h.huella,...r}
 },q)
 const nombres=new Map(),uno=n=>nombres.get(n)??(nombres.set(n,n),n)
 // Recorre una calle y apunta, por casilla, qué piezas hay y cuáles asoman.
 async function recorrer(p,ya,casillas,vueltas,locales=false){
- const datos=new Map(),veces=new Map();let medias=0
+ const datos=new Map(),veces=new Map(),huellas=new Map();let medias=0
  for(const sin of vueltas){let primera=true;for(const [i,j] of casillas){
    const k=i+','+j,clave=k+(sin?' sin':'')
    let r=ya.get(clave)?.r
    if(!r){
      if(primera)await p.evaluate(v=>acabadoPiloto.casas.activar(v),!sin)
-     r=await mirar(p,{i,j,LADO,primera,lejos:sin?55:0,locales})
+     r=await mirar(p,{i,j,LADO,primera,lejos:sin?55:0,locales,cerca:sin?0:CERCA})
      primera=false;r.hay=r.hay.map(uno);r.ve=r.ve.map(uno);ya.set(clave,{r,quedan:usos.get(k)})
    }
    if(!--ya.get(clave).quedan)ya.delete(clave)
    const c=datos.get(k)??{hay:new Set(),ve:new Set()};datos.set(k,c)
    if(r.medias)medias++
+   if(!sin)huellas.set(k,r.huella)
    for(const q of r.ve)c.ve.add(q)
    for(const q of new Set(r.hay))if(!c.hay.has(q)){c.hay.add(q);veces.set(q,(veces.get(q)||0)+1)}
  }}
  if(medias)console.log(`  ojo: ${medias} casillas miradas sin acabar de montar`)
- return {datos,veces}
+ return {datos,veces,huellas}
 }
+// Pasa deprisa por la calle, sin preguntar qué se ve.
+const sondas=new Map()
+async function sondear(p,casillas,perfil){
+ const huellas=new Map(),veces=new Map();let primera=true
+ await p.evaluate(()=>acabadoPiloto.casas.activar(true))
+ for(const [i,j] of casillas){
+   const k=i+','+j,clave=k+perfil;let r=sondas.get(clave)
+   if(!r){r=await mirar(p,{i,j,LADO,primera,lejos:0,cerca:CERCA,sonda:true});r.hay=[...new Set(r.hay)].map(uno);primera=false;sondas.set(clave,r)}
+   huellas.set(k,r.huella);for(const n of r.hay)veces.set(n,(veces.get(n)??0)+1)
+ }
+ return {huellas,veces}
+}
+const rehechas=new Map(),iguales=new Set()
 // Abre el juego una vez y pasa por todas. Si una falla, siguen las demás.
 async function vuelta(movil,cada){
  const {p,avisos,cerrar}=await abrir({movil,libre:true,ancho:1200,alto:750,extra,mas:'&alivio=no'}),malas=[],ya=new Map()
@@ -148,12 +184,26 @@ async function vuelta(movil,cada){
  await cerrar().catch(()=>{});return malas
 }
 async function enOrdenador(p,ya,calle){
- const {id}=calle,{casillas,apunta}=mapas.get(id),{datos,veces}=await recorrer(p,ya,casillas,[false,true])
+ const {id,vista}=calle,{casillas,apunta}=mapas.get(id)
+ // De cada casilla que no cambia se conserva lo que ya tapaba.
+ let toca=casillas,rehacer=null,vieja=null,sonda=null
+ if(modo==='cambios'&&vista?.huellas){
+   sonda=await sondear(p,casillas,'pc')
+   const q=plan(parte(vista.huellas,0),sonda.huellas);rehacer=q.rehacer;rehechas.set(id,rehacer)
+   if(!rehacer.size){iguales.add(id);return `igual que estaba · ${casillas.length} casillas repasadas`}
+   toca=casillas.filter(k=>q.mirar.has(k.join()));vieja=vista.nombres.split(' ')
+ }
+ const {datos,veces,huellas}=await recorrer(p,ya,toca,[false,true])
+ for(const [n,v] of sonda?.veces??[])veces.set(n,Math.max(v,veces.get(n)??0))
  // Una pieza se da por tapada si no asoma desde la casilla ni desde sus vecinas.
  // Lo que solo sale en una casilla es de paso, y no compensa apuntarlo.
  const tapa=new Map(),usadas=new Set()
  for(const [i,j] of casillas.filter(apunta)){
   const l=[]
+  if(rehacer&&!rehacer.has(i+','+j)&&vista.casillas[i+','+j]){
+    const b=lee(vista.casillas[i+','+j]);vieja.forEach((n,u)=>{if(b[u>>3]&1<<(u&7)){l.push(n);usadas.add(n)}})
+    tapa.set(i+','+j,l);continue
+  }
   for(const n of datos.get(i+','+j).hay){
     if(veces.get(n)<2)continue
     let ve=false
@@ -166,15 +216,24 @@ async function enOrdenador(p,ya,calle){
  const donde=new Map([...usadas].map(n=>[n,'']));for(const l of tapa.values()){const s=new Set(l);for(const n of usadas)donde.set(n,donde.get(n)+(s.has(n)?1:0))}
  const orden=new Map([...usadas].sort((a,b)=>donde.get(a)<donde.get(b)?-1:donde.get(a)>donde.get(b)?1:a<b?-1:1).map((n,i)=>[n,i])),bytes=Math.ceil(orden.size/8)
  const filas=[...tapa].map(([k,l])=>{const b=new Uint8Array(bytes);for(const n of l){const i=orden.get(n);b[i>>3]|=1<<(i&7)}return [k,escribe(b)]})
- guarda(id,{nombres:[...orden.keys()].join(' '),filas})
+ const H=sonda?.huellas??huellas,moviles=vista?.huellas?parte(vista.huellas,1):new Map()
+ guarda(id,{nombres:[...orden.keys()].join(' '),filas,huellas:Object.fromEntries([...H].map(([k,h])=>[k,h+'.'+(moviles.get(k)??'')]))})
  const media=[...tapa.values()].reduce((t,l)=>t+l.length,0)/tapa.size,hay=[...datos.values()].reduce((t,d)=>t+d.hay.size,0)/datos.size
- return `${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`
+ return `${rehacer?`${rehacer.size} de ${casillas.length} casillas rehechas · `:''}${orden.size} piezas en la lista · de media se tapan ${media.toFixed(0)} de ${hay.toFixed(0)} por casilla`
 }
 async function enMovil(p,ya,calle){
- const {id}=calle,{datos}=await recorrer(p,ya,mapas.get(id).casillas,[false],true)
- const {nombres,casillas:C}=listas.get(id),orden=new Map(nombres.split(' ').map((n,i)=>[n,i])),fuera=new Set()
+ const {id,vista}=calle,{casillas}=mapas.get(id);let toca=casillas,rehacer=null,sonda=null
+ if(rehechas.has(id)){
+   sonda=await sondear(p,casillas,'movil')
+   const todas=new Set(sonda.huellas.keys());rehacer=new Set([...rehechas.get(id),...plan(parte(vista.huellas,1),sonda.huellas).rehacer])
+   if(!rehacer.size)return 'igual que estaba'
+   iguales.delete(id);const mirar=crece(rehacer,todas,1);toca=casillas.filter(k=>mirar.has(k.join()))
+ }
+ const {datos,huellas}=await recorrer(p,ya,toca,[false],true)
+ const {nombres,casillas:C,huellas:H}=listas.get(id),orden=new Map(nombres.split(' ').map((n,i)=>[n,i])),fuera=new Set()
  let n=0
  const filas=Object.entries(C).map(([k,texto])=>{
+   if(rehacer&&!rehacer.has(k))return [k,texto]
    const bits=lee(texto),[i,j]=k.split(',').map(Number)
    for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const q of datos.get((i+a)+','+(j+b))?.ve??[]){
      const u=orden.get(q)
@@ -182,7 +241,8 @@ async function enMovil(p,ya,calle){
    }
    return [k,escribe(bits)]
  })
- guarda(id,{nombres,filas})
+ const M=sonda?.huellas??huellas
+ guarda(id,{nombres,filas,huellas:H&&Object.fromEntries(Object.entries(H).map(([k,h])=>[k,h.split('.')[0]+'.'+M.get(k)]))})
  return `${fuera.size} piezas corregidas, ${(n/filas.length).toFixed(1)} de media por casilla`
 }
 const malas=new Set()
@@ -192,7 +252,7 @@ if(modo!=='pc'){
  if(elegidas.length)for(const id of await vuelta(true,enMovil))malas.add(id)
 }
 // Una lista a medias escondería cosas en el teléfono: solo van a su sitio las enteras.
-if(!process.env.BRISA_LISTAS)for(const c of elegidas)if(!malas.has(c.id))copyFileSync(join(aparte,c.id+'.js'),sitio(c.id)+'/vista.js')
+if(!process.env.BRISA_LISTAS)for(const c of elegidas)if(!malas.has(c.id)&&!iguales.has(c.id))copyFileSync(join(aparte,c.id+'.js'),sitio(c.id)+'/vista.js')
 console.log(`${elegidas.filter(c=>!malas.has(c.id)).length} calles hechas en ${seg()}${malas.size?' · fallan '+[...malas].join(', '):''} · copia en ${aparte}`)
 const sueltas=elegidas.filter(c=>!malas.has(c.id)&&!readFileSync(sitio(c.id)+'/calle.js','utf8').includes('./vista.js'))
 if(sueltas.length)console.log('Su ficha aún no carga la lista (import vista from \'./vista.js\'): '+sueltas.map(c=>c.id).join(', '))
