@@ -138,3 +138,16 @@ test('la pared de un retranqueo es de su cara, y lo que sobresale, del paño que
  assert.equal(duena([fondo,costado],c=>c===fondo,pared),fondo)
  assert.equal(duena([fondo],()=>false,pared),null)
 })
+test('lo que ya se pidió para un reflejo no se vuelve a pedir, y se espera a que esté',async()=>{
+ const {preparar}=await import('../src/programs.js'),{Scene,Mesh,BoxGeometry,MeshBasicMaterial,PerspectiveCamera}=await import('three')
+ const escena=new Scene(),camara=new PerspectiveCamera(),pone=()=>{const o=new Mesh(new BoxGeometry(),new MeshBasicMaterial());o.layers.enable(1);escena.add(o)}
+ camara.layers.set(1)
+ let pedidos=0,listo=false,destino=null
+ const programa={isReady:()=>listo},renderer={getRenderTarget:()=>destino,setRenderTarget:d=>{destino=d},compile(){assert.equal(destino,'cubo');pedidos++},properties:{get:()=>({currentProgram:programa})}}
+ const vistos=new WeakMap(),pide=()=>preparar(renderer,escena,camara,'cubo',vistos)
+ pone();pone();escena.add(new Mesh(new BoxGeometry(),new MeshBasicMaterial()))
+ const uno=pide();assert.equal(uno(),false);assert.equal(uno(),false);assert.equal(pedidos,2);assert.equal(destino,null)
+ listo=true;assert.equal(uno(),true)
+ assert.equal(pide()(),true);assert.equal(pedidos,2)
+ pone();const otro=pide();assert.equal(otro(),false);assert.equal(otro(),true);assert.equal(pedidos,3)
+})
