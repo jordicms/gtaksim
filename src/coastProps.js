@@ -1,7 +1,10 @@
-import {MeshPhongMaterial} from 'three'
+import {MeshPhongMaterial,Color} from 'three'
 import {box,tube,ball,label,painting} from './art.js'
 import {offset} from './ratlla.js'
 
+// En el paseo del sur los bancos son de tubo gris y las papeleras, negras (noviembre
+// de 2024). Es el mismo mueble: el tinte apaga la madera sin cambiarle la forma.
+export const acero=new Color(.54,1.07,2.15),chapa=new Color(.1,.13,.2)
 const white='#fbf5e5',iron='#2c3f41',blue='#18558e',yellow='#ffd24e'
 export function streetFrame(view){
  const {at,height,batch,scene}=view

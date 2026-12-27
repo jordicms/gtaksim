@@ -4,7 +4,7 @@ import {terrersPlan,start,end,junction,inland,approaches,atStop} from './terrers
 import {offset} from './ratlla.js'
 import {railView} from './ferrocarrilView.js'
 import {dibujaValla} from './singulares/ferrandis.js'
-import {streetFrame,curvedLight,waterTap,archedShelter,busPaint} from './coastProps.js'
+import {streetFrame,curvedLight,waterTap,archedShelter,busPaint,acero,chapa} from './coastProps.js'
 import {avenueGround} from './terrersRoad.js'
 import {boardwalks} from './boardwalks.js'
 import {mirador} from './mirador.js'
@@ -135,8 +135,8 @@ function avenueTrees(view){
    if(z>2565&&z<2632||i%12===6)spot(pine,z,d,6.63+rng()*1.68)
    else spot(palm,z,d,7.36+rng()*2.2)
    if(z>2138&&z<2660&&i%2===0&&clear(z+2.18,2.1)){
-     place(props.Banco,0xffffff,z+2.18,d,.136,1,1,1,Math.PI/2)
-     place(props.Papelera,0xffffff,z+3.98,d,.132,1,1,1)
+     place(props.Banco,acero,z+2.18,d,.136,1,1,1,Math.PI/2)
+     place(props.Papelera,chapa,z+3.98,d,.132,1,1,1)
    }
  }
 }
