@@ -27,6 +27,18 @@ const callesDe=k=>calleDe.get(k)??ligeras.filter(c=>c.fachadas.desde(k)!==undefi
 // cara que da la espalda, y la de una calle en la que no se está, piden sitio
 // como si quedase a más del doble. Se está en la calle a la que pertenecen casi
 // todas las caras a menos de AQUI metros; en una esquina, en las dos.
+export const relego=d=>10+2.2*d,AQUI=12
+// De quién es una pieza antigua: de la primera cara que la encierra, salvo que otra
+// la tenga en su plano. En un retranqueo de menos de un metro el paño del fondo
+// encierra también la pared del costado; si se la quedaba, esa cara no salía nunca.
+export function duena(caras,encierra,puntos){
+ let mia=null
+ for(const c of caras)if(encierra(c)){
+   if(puntos.every(({x,z})=>Math.abs((x-c.o.x)*c.v.x+(z-c.o.z)*c.v.z)<.06))return c
+   mia??=c
+ }
+ return mia
+}
 // Lo que puede quedar cerca y de cara al girarse en el sitio. Se mide desde quien
 // va DELANTE de la cámara, porque al girar la cámara lo rodea.
 export const AL_LADO=60,DELANTE=8
@@ -34,7 +46,6 @@ export function alLado({o,u,v,marco,corto=1},ojo,frente){
  const l=DELANTE/(Math.hypot(frente.x,frente.z)||1),x=ojo.x+frente.x*l-o.x,z=ojo.z+frente.z*l-o.z,fuera=x*v.x+z*v.z
  return fuera>-1.5-DELANTE&&Math.hypot(Math.max(0,Math.abs(x*u.x+z*u.z)-marco.mitad),fuera)*corto<AL_LADO+DELANTE
 }
-export const relego=d=>10+2.2*d,AQUI=12
 export function presentes(cerca){
  const n=new Map();let max=0
  for(const f of cerca)for(const c of f.calles){n.set(c,(n.get(c)??0)+1);max=Math.max(max,n.get(c))}
@@ -405,16 +416,15 @@ export function tramo({scene,renderer,world,camera:camara},maps,small){
      if(!cerca)continue
      if(o.isInstancedMesh){o.getMatrixAt(i,m);q.setFromMatrixPosition(m)}
      else v.forEach((x,h)=>x.fromBufferAttribute(pos,ind?ind.array[j+h]:j+h))
-     for(const c of cerca){
-       if(!(o.isInstancedMesh?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03,Math.max(v[0].y,v[1].y,v[2].y)>c.o.y+c.marco.level+.6))))continue
-       if(!nuevos.has(c))nuevos.set(c,{filas:[],datos:[],...!o.isInstancedMesh&&{pos,ind}})
-       const l=nuevos.get(c)
-       l.filas.push(o.isInstancedMesh?i:j)
-       if(o.isInstancedMesh)l.datos.push(...m.elements)
-       else if(ind)l.datos.push(ind.array[j],ind.array[j+1],ind.array[j+2])
-       else for(const x of v)l.datos.push(x.x,x.y,x.z)
-       break
-     }
+     const instancia=o.isInstancedMesh,alto=!instancia&&Math.max(v[0].y,v[1].y,v[2].y)
+     const c=duena(cerca,c=>instancia?dentro(c,q,-.02):v.every(x=>dentro(c,x,.03,alto>c.o.y+c.marco.level+.6)),instancia?[q]:v)
+     if(!c)continue
+     if(!nuevos.has(c))nuevos.set(c,{filas:[],datos:[],...!instancia&&{pos,ind}})
+     const l=nuevos.get(c)
+     l.filas.push(instancia?i:j)
+     if(instancia)l.datos.push(...m.elements)
+     else if(ind)l.datos.push(ind.array[j],ind.array[j+1],ind.array[j+2])
+     else for(const x of v)l.datos.push(x.x,x.y,x.z)
    }
    yield
    if(!o.parent)return

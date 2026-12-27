@@ -44,7 +44,9 @@ export function prepareSurfaces(canvas,small,source){
  image.decoding='async'
  image.src=source
  image.decode().then(()=>{
-   if(image.naturalWidth!==resolution*4||image.naturalHeight!==materials.length*resolution)throw Error('Dimensiones inesperadas')
+   // El móvil baja la de la mitad de lado; el archivo suelto lleva siempre la grande.
+   const lado=image.naturalWidth/4
+   if(lado!==resolution&&!(small&&lado===resolution/2)||image.naturalHeight!==materials.length*lado)throw Error('Dimensiones inesperadas')
    const c=document.createElement('canvas'),size=small?resolution/2:resolution
    c.width=size*4;c.height=size*materials.length
    const ctx=c.getContext('2d',{alpha:false,willReadFrequently:true})
