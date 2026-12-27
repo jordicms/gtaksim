@@ -94,6 +94,15 @@ test('lo apartado no sale en la cámara principal, pero sí en la sombra y el es
  m.apartar(ids[0],2);m.onBeforeShadow(null,null,camara,otra,m.geometry,m.material);assert.deepEqual([m._multiDrawCount,salen(otra),salen(camara)],[2,3,2]);m.apartar(ids[0],0)
  m.apartar(ids[2],1);m.quitar(ids[2]);assert.deepEqual([salen(camara),m.apartadas.size],[2,0])
 })
+test('en lo alto sobran las caras estrechas que miran al cielo, y abajo no',()=>{
+ // Un alféizar de un metro, 10 cm de fondo y 5 de canto, a 3 y a 20 m.
+ const caja=y=>{const g=new T.BoxGeometry(1,.05,.1).toNonIndexed().translate(0,y,0),p=[],n=[]
+   for(let c=0;c<6;c++)for(const k of [0,1,4,5]){const j=c*6+k;p.push(...g.attributes.position.array.slice(j*3,j*3+3));n.push(...[...g.attributes.normal.array.slice(j*3,j*3+3)].map(v=>v*127),0)}
+   const q=new T.BufferGeometry(),v=24;q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('normal',new T.BufferAttribute(new Int8Array(n),4,true));q.setAttribute('uv',new T.BufferAttribute(new Float32Array(v*2),2))
+   q.setAttribute('tono',new T.BufferAttribute(new Uint8Array(v*4),4,true));q.setAttribute('oficio',new T.BufferAttribute(new Uint8Array(v*2),2));q.setIndex(carasDe(v));return q}
+ const quedan=(y,cota)=>compactar('prueba',caja(y),0,new T.Vector3(1,0,0),cota).geometria.index.count/6
+ assert.deepEqual([quedan(3,12),quedan(20,12),quedan(20)],[6,5,6])
+})
 test('una pieza guardada en 20 bytes vuelve a su sitio con menos de un milímetro de error',()=>{
  const g=new T.BufferGeometry(),n=8,p=[-977.31,22.4,-200.2,-965.2,22.4,-199.1,-965.2,31.7,-199.1,-977.31,31.7,-200.2,-970,24,-200,-969.95,24,-200,-969.95,24.05,-200,-970,24.05,-200]
  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(n*4).fill(9),4,true))

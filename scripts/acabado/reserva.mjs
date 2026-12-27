@@ -11,7 +11,7 @@ import {recipe} from '../../src/blocks.js'
 import {inspection} from '../parcelas-a/fincas.mjs'
 import {alzado,medidas} from '../../src/acabado/fachada/alzado.js'
 import {compactar} from '../../src/acabado/fachada/malla.js'
-import {fachadasDe,funde,alcance,relego,relegada,deEspaldas,acorta,presentes,AQUI,HOLGURA,MENUDO,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
+import {fachadasDe,funde,alcance,relego,relegada,deEspaldas,acorta,presentes,AQUI,HOLGURA,MENUDO,COTA,RESERVA,anchoDe,pesoLamina} from '../../src/acabado/fachada/tramo.js'
 import {calles} from '../../src/acabado/calles/indice.js'
 
 const id=process.argv[2]==='todas'?undefined:process.argv[2],solo=process.argv[3],suyas=calles.filter(c=>c.fachadas),data=JSON.parse(readFileSync('data/benicassim.json')),map={...data,street:survey(data)},{height,buildings,fronts}=inspection(simulation(map),map)
@@ -21,11 +21,11 @@ const dentro=buildings.filter(b=>b?.p?.some(p=>llega(p)&&suyas.some(({fachadas:{
 const casas=fachadasDe(recipe(dentro,0,0,height,()=>40,fronts).group),tri=[0,0,0],ms=[0,0]
 for(const f of casas){
  const m=medidas(f.block,f.i,f.spec,f);f.o=m.a.point(0,0,0);f.u=m.a.point(1,0,0).map((v,i)=>v-f.o[i]);f.v=m.a.point(0,0,1).map((v,i)=>v-f.o[i]);f.mitad=m.mitad;f.largo=2*m.mitad;f.alto=m.a.height-m.bajo
- const eje={x:f.u[0],z:f.u[2]},cuenta=(fino,vida,menudo)=>{
+ const eje={x:f.u[0],z:f.u[2]},cuenta=(fino,vida,menudo,cota)=>{
    const t=performance.now(),c=alzado(f.block,f.i,f.spec,{...vida,hoja:{u:0,v:0,du:1,dv:1}},fino,m);ms[+fino]+=performance.now()-t
-   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo,eje);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
+   return Object.fromEntries(Object.entries(c.geometrias).flatMap(([k,g])=>{const q=compactar(k,g,menudo,eje,cota);return q?[[k,[q.geometria.attributes.position.count,q.geometria.index.count]]]:[]}))
  }
- f.ordenador=solo==='movil'?[]:[cuenta(false,{},MENUDO),cuenta(false,{},0),cuenta(true,{},0)];f.movil=solo==='pc'?[]:[null,cuenta(false,{funde},0)]
+ f.ordenador=solo==='movil'?[]:[cuenta(false,{},MENUDO),cuenta(false,{},0),cuenta(true,{},0)];f.movil=solo==='pc'?[]:[null,cuenta(false,{funde},0,f.o[1]+COTA)]
  f.ordenador.forEach((n,k)=>{for(const q of Object.values(n))tri[k]+=q[1]/3})
 }
 console.log(`${casas.length} fachadas (${casas.filter(f=>f.spec.estimado).length} estimadas) · triángulos en total: lejana ${tri[0]}, ligera ${tri[1]}, completa ${tri[2]} · ms: ligera ${ms[0].toFixed(0)}, completa ${ms[1].toFixed(0)}`)

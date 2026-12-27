@@ -251,7 +251,9 @@ export const conNormal=nombre=>nombre==='hierro'
 // `menudo` quita lo que de lejos no llega a un punto de la pantalla.
 // Con `eje`, hacia dónde corre la fachada en planta, son 16: la pieza se guarda
 // girada, y junto a la posición van la normal, en doce bits, y su acabado, en cuatro.
-export function compactar(nombre,g,menudo=0,eje){
+// `cota`: de esa altura para arriba, sin las caras estrechas que miran al cielo ni los
+// cantos laterales de menos de 3 cm. Desde la calle no se ven, y en una torre son muchas.
+export function compactar(nombre,g,menudo=0,eje,cota=Infinity){
  if(conNormal(nombre))eje=null
  const {position:p,normal,uv,tono,oficio}=g.attributes,n=p.count,min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9]
  let ind=g.index.array,van,a=p.array
@@ -259,13 +261,14 @@ export function compactar(nombre,g,menudo=0,eje){
    a=new Float64Array(a)
    for(let i=0;i<a.length;i+=3){const x=a[i],z=a[i+2];a[i]=x*eje.x+z*eje.z;a[i+2]=z*eje.x-x*eje.z}
  }
- if(menudo){
+ if(menudo||cota<1e9){
    const q=[],nuevo=new Int32Array(n).fill(-1);van=[]
    for(let i=0;i<ind.length;i+=6){
      const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9]
      for(let j=0;j<6;j++)for(let e=0;e<3;e++){const x=a[ind[i+j]*3+e];if(x<lo[e])lo[e]=x;if(x>hi[e])hi[e]=x}
      const llano=Math.hypot(hi[0]-lo[0],hi[2]-lo[2]),alto=hi[1]-lo[1],otro=alto<.01?Math.min(hi[0]-lo[0],hi[2]-lo[2]):alto
      if(Math.max(llano,alto)<menudo||Math.min(llano,Math.max(alto,otro))<menudo*.4)continue
+     if(lo[1]>cota&&(alto<.01?otro<.12&&normal.array[ind[i]*4+1]>100:eje&&llano<.03&&Math.abs(normal.array[ind[i]*4]*eje.x+normal.array[ind[i]*4+2]*eje.z)>90))continue
      for(let j=0;j<6;j++){const v=ind[i+j];if(nuevo[v]<0){nuevo[v]=van.length;van.push(v)}q.push(nuevo[v])}
    }
    if(!van.length)return null
