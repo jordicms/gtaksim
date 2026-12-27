@@ -33,9 +33,10 @@ test('en cada cuadro monta cosas una sola parte, y ninguna se queda sin turno',(
  }
  assert.ok(hubo>=59&&veces.fachadas>=29&&veces.calles>=9&&veces.tiendas>=9&&veces.suelo>=9,JSON.stringify(veces))
  turnos.cuadro();turnos.toca('calles');assert.ok(turnos.toca('suelo',true),'lo urgente no espera')
- turnos.cuadro();assert.ok(turnos.montando)
- for(let i=0;i<100;i++){turnos.cuadro();turnos.toca('suelo')}
- assert.ok(!turnos.montando,'con una sola ya no se está montando')
+ assert.ok(turnos.montando)
+ // Ya en marcha: una pide a menudo y otra se asoma cada ocho cuadros.
+ for(let i=0;i<200;i++){turnos.cuadro();turnos.toca('suelo');if(i%8===0)turnos.toca('fachadas')}
+ assert.ok(!turnos.montando,'coincidir a ratos no es montar')
 })
 test('la ventana solo rehace lo que entra y conserva lo demás',()=>{
  const hechas=[],v=new Ventana({paso:1,puntos:4,losas:5,llenar(d,x,z){hechas.push([x,z]);for(let j=0;j<4;j++)for(let i=0;i<4;i++)d[(j*4+i)*4]=(x+i+7*(z+j)+4e3)%251}})

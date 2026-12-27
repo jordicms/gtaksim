@@ -91,6 +91,14 @@ Con 48 calles registradas no se notaba; con 491, sí. Al arrancar o al llegar de
 - Búsquedas que miraban la ciudad entera por cada losa, cada calle o cada punto: ahora van por casillas y por cajas, con el mismo resultado.
 - Cada parte (calles, fachadas, tiendas y mapas del suelo) gastaba su tiempo en el mismo cuadro. Ahora trabaja una por cuadro (`turnos`, en `piloto/obra.js`). Las fachadas próximas van un cuadro sí y otro no mientras falten.
 
+Mientras varias partes esperan turno no se prueba a subir la resolución: fallaba, y el fallo se paga un minuto entero.
+
+| Castelló, móvil frenado ×4 | Publicado (48 calles) | 491 calles, antes | 491 calles, ahora |
+|---|---|---|---|
+| Cuadros perdidos, primeros 15 s | 77 y 81 | 211 y 218 | 47 y 46 |
+| Perdidos del 15 al 75, de 3.600 | 3 y 6 | 23 y 28 | 8 y 7 |
+| Llega a la resolución más alta (682 de ancho) | segundo 22 | segundo 59, o no llega | segundo 33 |
+
 Las tiendas lejanas tardan más en estar; las fachadas a menos de 60 m, lo mismo o hasta un par de segundos más. `scripts/acabado/pareja.mjs` no enseña nada de esto: mide con todo ya montado, sin alivio y con la nitidez fija.
 
 ## Árboles lejanos en ordenador
