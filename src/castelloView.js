@@ -11,6 +11,19 @@ const walk='#e3d6c3',ash='#a39888',wood='#925634',teal='#146a72',glass='#35505c'
 
 // All corners sample the ground independently. Even at Carrer Estadi the
 // four-metre fall across the square leaves no floating deck or steps.
+// Parada junto a la plaza de les Corts: bordillo y raya amarillos y BUS, que lee
+// quien baja hacia la plaza. Medida a ojo en la foto de la calle.
+function paradaCorts({at,paint,strip,slab}){
+ const amarillo='#d8ad45',lado=(x,z)=>at(z,-x),punto=(d,z)=>at(z,-d).slice(0,2)
+ slab(lado,3.42,362,.13,25,.02,amarillo,paint)
+ slab(lado,6.05,356,.2,35,.03,amarillo,paint)
+ const letras=[[[0,0],[0,1],[.8,1],[1,.85],[1,.63],[.8,.5],[0,.5],[.8,.5],[1,.38],[1,.14],[.82,0],[0,0]],
+   [[0,1],[0,.1],[.16,0],[.84,0],[1,.1],[1,1]],[[1,.97],[.12,.97],[0,.83],[0,.59],[.13,.5],[.87,.5],[1,.41],[1,.12],[.87,0],[0,0]]]
+ letras.forEach((g,i)=>{
+   const p=([x,y])=>punto(3.98+i*.6+x*.4,376.4-y*1.7)
+   for(let j=1;j<g.length;j++)strip(paint,p(g[j-1]),p(g[j]),.1,0,.045,amarillo)
+ })
+}
 function streets({plan,paving,asphalt,paint,height,strip}){
  const {at}=plan
  function slab(where,u,v,w,l,dy,c,mesh=paving){
@@ -48,6 +61,7 @@ function streets({plan,paving,asphalt,paint,height,strip}){
      for(let z=a+1.28;z<b-.45;z+=4.24)slab(where,curb+.21,z,gap-.21,.36,.006,brick)
    }
  }
+ paradaCorts({at,height,paint,strip,slab})
  // Continue the pavement around the corners, below the marked zebra.
  function apron(a,b,width,side){
    strip(paving,a,b,width,side,-.027,walk,.2)

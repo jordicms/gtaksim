@@ -62,7 +62,7 @@ Los triángulos y las llamadas de dibujo quedan parecidos o por debajo. En orden
 
 ## Base para más calles (23 de diciembre de 2026)
 
-El acabado se activa calle a calle con una ficha: [cómo añadir una](anadir-una-calle.md). Ya están [Carrer Bayer, Els Dolors y Metge Segarra](casco.md); la primera prueba fue [el sur de Bayer](bayer.md). También lo llevan los [edificios públicos](edificios-publicos.md), los de [ocio y alojamiento](ocio-alojamiento.md), las [torres del frente sur](torres-sur.md), los [edificios grandes sueltos](edificios-sueltos.md), los [parques](parques.md) (con [sus piezas](parques-piezas.md)) y los [puentes](puentes.md). Sant Tomàs se ve igual.
+El acabado se activa calle a calle con una ficha: [cómo añadir una](anadir-una-calle.md). Ya están [Carrer Bayer, Els Dolors y Metge Segarra](casco.md); la primera prueba fue [el sur de Bayer](bayer.md). También lo llevan los [edificios públicos](edificios-publicos.md), los de [ocio y alojamiento](ocio-alojamiento.md), las [torres del frente sur](torres-sur.md), los [edificios grandes sueltos](edificios-sueltos.md), los [parques](parques.md) (con [sus piezas](parques-piezas.md) y [sus remates](parques-remates.md)), los [márgenes de las carreteras](margenes.md), [cinco edificios según la vista pública](torres-vista.md) y los [puentes](puentes.md). Sant Tomàs se ve igual.
 
 Coste del acabado sobre el juego sin él, alternando las dos versiones tres veces con otras tareas en marcha:
 

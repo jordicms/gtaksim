@@ -4,7 +4,9 @@ import {venues} from '../venues.js'
 import {approachTomas,tomasDoors} from '../santTomas.js'
 import {footprint} from '../ratlla.js'
 import {quedaLibre} from '../calleviva/libres.js'
+import {arrimado,cierraElPaso} from '../calleviva/estrechos.js'
 import {trafficModel} from '../vehicles.js'
+import {edge} from './curbs.js'
 import {inA,lotPoint,lotAngle} from './sections.js'
 
 // Protect the prescribed arrivals, entrances and the full pedestrian sweep,
@@ -68,14 +70,18 @@ export function park(plan,map,parked,obstacles,reserved){
      if(r.id===24011190&&Math.abs(s-r.chain(-41.3))<3.49)continue
      if(r.id===169409381&&s>89&&s<96)continue // recycling, north of the bus stop
      if(r.id===467794289&&k<0&&s>52)continue
-     const d=k*(r.w/2+inset+width/2),p=r.at(s,d),axis=r.angle(s)
+     const linea=r.w/2+inset+width,fila=r.at(s,k*(linea-width/2))
+     // La fila va recta por el punto más estrecho. Donde así no cabe otro coche, este se
+     // arrima a su bordillo.
+     const orilla=visto&&arrimado(fila)?Math.min(linea+.6,Math.max(linea,Math.min(...[-2.4,-1.2,0,1.2,2.4].map(t=>edge(r,Math.min(r.length,Math.max(0,s+t)),k))))):linea
+     const d=k*(orilla-width/2),p=r.at(s,d),axis=r.angle(s)
      const reverse=!map.roads.find(o=>o.id===r.id).one&&k<0
      const angle=oblique?(reverse?1:k)*.977:across?(reverse?-k:k)*Math.PI/2:0
      const a=axis+(reverse?Math.PI:0)+angle
      if(map.crossings.some(q=>Math.abs(p[0]-q[0])<4.5&&dist(p,q)<4.5))continue
      const along=oblique?1.52:2.17
      if([p,move(p,a,along),move(p,a,-along)].some(q=>reserved(q,.98)))continue
-     if(visto&&quedaLibre(r.id,k,s))continue
+     if(visto&&(quedaLibre(r.id,k,s)||cierraElPaso(fila)))continue
      if(visto&&llegadas.some(q=>dist(p,q)<5&&roza(...q,move(p,a,2.1),move(p,a,-2.1),2.35)))continue
      const hueco=oblique?2.89:across?2.3:5.31
      if(parked.some(v=>Math.abs(p[0]-v.p[0])<hueco&&dist(p,v.p)<hueco))continue
@@ -126,13 +132,26 @@ export function parkingLines({viario,strip,paint,asphalt,paving}){
      mark(q(-.08,.38),q(-.53,.61))
    }
    if(!angle)continue
+   // Las tres primeras plazas de la estación son de la policía local.
+   const policia=id===586081313&&row===undefined&&s<31.5
+   if(policia)reserva(strip,paint,p)
    const dx=Math.abs(width/2/Math.tan(angle)),sign=Math.sign(angle)
    for(const k of [-1,1]){
      const shift=k*step/2
      if(k>0&&viario.slots.some(v=>v.id===id&&v.row===row&&Math.abs(v.s-s-step)<.02))continue
      const a=move(p,axis,shift-dx,-sign*(width/2-.06))
      const b=move(p,axis,shift+dx,sign*(width/2-.06))
-     strip(paint,a,b,.101,0,.033,'#fffbed')
+     strip(paint,a,b,.101,0,.033,policia?'#dcb03f':'#fffbed')
    }
  }
+}
+
+// POLICIA en amarillo, a la boca de la plaza y de cara a la calzada.
+const trazos={P:[[0,0],[0,1],[1,1],[1,.5],[0,.5]],O:[[0,0],[0,1],[1,1],[1,0],[0,0]],L:[[0,1],[0,0],[1,0]],
+ I:[[.5,0],[.5,1]],C:[[1,1],[0,1],[0,0],[1,0]],A:[[0,0],[.5,1],[1,0],[.8,.4],[.2,.4]]}
+function reserva(strip,paint,[x,z]){
+ [...'POLICIA'].forEach((l,i)=>{
+   const q=([u,v])=>[x-1.72+v*.8,z-1.98+i*.31+u*.21],g=trazos[l]
+   for(let j=1;j<g.length;j++)strip(paint,q(g[j-1]),q(g[j]),.08,0,.045,'#dcb03f')
+ })
 }

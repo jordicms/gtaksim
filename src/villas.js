@@ -24,8 +24,11 @@ const news=z=>z> -899.4&&z< -865.5
 const terrace=z=>Math.abs(z+528)<13
 const court=z=>z< -701&&z> -840
 const portico=z=>Math.abs(z+364)<10.3||Math.abs(z+827.9)<10.3||Math.abs(z+1601.3)<16.2
-export const lawn=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
+// Pasos enlosados entre los arriates de Villa Isabel, medidos en la vista aérea.
+const enlosado=z=>z< -1105.9&&z> -1120.9||z< -1130.5&&z> -1144.7
+const arriate=z=>z< -156&&z> -1647&&!court(z)&&!terrace(z)&&!portico(z)&&!davalos(z)&&!news(z)&&
   gates.every(t=>Math.abs(t-z)>5.23)
+export const lawn=z=>arriate(z)&&!enlosado(z)
 export const exit=(z,margin=0)=>openings.some(t=>Math.abs(t-z)<2.33+margin)
 export const shoreWall=z=>murete(z)??4.64+Math.max(0,1.98*(Math.cos(Math.PI*Math.min(1,Math.abs(z+1173.3)/26))+1),
   2.92*(Math.cos(Math.PI*Math.min(1,Math.abs(z+766)/67))+1))
@@ -129,10 +132,10 @@ export function villasPlan(map,obstacles=[]){
    place('lamp',t,Math.min(3.51,shoreWall(t)-.57),.224)
  }
  for(let z=-1650;z< -126;z+=11.47){
-   if(!lawn(z)||mapped.some(([,p])=>Math.abs(z-p[1])<3.41))continue
+   if(!arriate(z)||mapped.some(([,p])=>Math.abs(z-p[1])<3.41))continue
    const h=5.14+rng()*3.32
    place('palm',z,-3.94,.52,.52,h)
-   if(rng()<.63&&lawn(z+3.42)&&mapped.every(([,p])=>Math.abs(z+3.42-p[1])>2.66))
+   if(rng()<.63&&arriate(z+3.42)&&mapped.every(([,p])=>Math.abs(z+3.42-p[1])>2.66))
      place('seat',z+3.42,-3.13,.72,2.06)
  }
  // Flanquean la explanada de los puestos y la terraza de Dávalos.

@@ -13,9 +13,12 @@ bloque(3682,F,{tone:'#d6c6a8',trim:'#d6c6a8',azotea:'#a99a80',baranda:'chapa',hi
 bloque(3802,F,{tone:'#d9cbaa',trim:'#e6dcc2',franja:'#e6dcc2',azotea:'#bdbab1',hierro:'#3b3a38',dentro:'#4a4038',tapia:HUESO,
  cara:torre('K3','V1.2 V.7x.9',{desde:4.6}),terraza:{letra:'K',mirador:'#3b3a38',slab:'#e6dcc2'},
  vol:{10494:{tone:HUESO,lados:lados(r=>({b:r.length>6?'~N2.6':'',a:''}))}}})
-// Apartamentos de rasilla salmón y crema, con galerías grises.
-bloque(4032,F,{tone:'#e0bfa9',trim:CREMA,azotea:'#b0705a',baranda:'vidrio',hierro:'#59636c',v:'#59636c',dentro:CREMA,tapia:CREMA,
- cara:torre('T3','V1.2 V.7x.9',{desde:4.6,extra:{strips:[[.5,1.1,CREMA]]}}),cocheras:[11970,11972]})
+// Ladrillo gris claro con un paño salmón, forjados ocres y, en los frentes curvos,
+// terrazas de lado a lado con baranda gris (vista pública de 2024).
+bloque(4032,F,{tone:'#c9bba4',trim:'#e0bd8c',franja:'#e0bd8c',azotea:'#b0705a',baranda:'vidrio',hierro:'#59636c',v:'#59636c',dentro:CREMA,tapia:CREMA,
+ cara:r=>r.edges.length>2?{b:'~Q.95',a:'~Q.95',aire:.02,bw:1.3,hoja:'vidrio',franja:'#e0bd8c'}
+  :r.length>4.5&&r.length<8?{b:'V1.2 V1.2',a:'V1.2x1.2 V1.2x1.2',extra:{strips:[[.5,2.4,'#dba887']]}}
+  :torre('T3.6','V1.5x1.4 V1.5x1.4',{desde:4.6,extra:{strips:[[.5,3.2,'#dba887']]}})(r),terraza:{slab:'#e0bd8c'},cocheras:[11970,11972]})
 const AZUL='#2f5b9c'
 bloque(3441,F,{tone:'#ecd795',trim:AZUL,franja:AZUL,azotea:'#b98a6a',hierro:AZUL,dentro:'#ecd795',losa:'#5b93c4',tapia:'#cfccc4',
  cara:r=>r.length>11.5&&mar(r)?{b:'~P.9#2f5b9c V1#2f5b9c',a:vanos('T',r,4.2,.3),hondo:1.7}:r.length>9?{b:'~P.9#2f5b9c V1#2f5b9c',a:'~V1.2 V.7x.9'}:corto(r)})

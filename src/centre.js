@@ -233,7 +233,13 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  for(const [x,z,a] of plaza.benches){
    add(props.Banco,0xffffff,x,z,.029,1,1,1,a)
  }
+ for(const [x,z,a] of plaza.ladrillo){block('#b57a5c',x,z,.16,2.1,.4,.54,a);block('#cbc1b0',x,z,.41,2.26,.1,.68,a)}
+ for(const [x,z,h] of plaza.datileras){
+   props.palmeral?.planta({x,y:height(x,z),z,h,especie:'datilera',talla:1,giro:h*3,vence:.03})
+   block('#7fa04e',x,z,.03,2.6,.09,2.6,-.09)
+ }
  for(const [x,z] of plaza.lamps)lamp(x,z,'tomas')
+ terrazaVacachopo(block)
  // Stone basin and curved tile back at the western fountain.
  const [fx,fz]=plaza.fountain
  for(let i=-7;i<=7;i++){
@@ -316,10 +322,13 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
  slab('#fcf2db',6.1,.42,.15,10.36,.108,.12)
  glass.quad(point(13.71,.12,.1),point(21.3,.12,.1),point(21.3,3.39,.1),point(13.71,3.39,.1),'#293f46')
  for(let j=0;j<6;j++)slab('#edece5',13.7+1.52*j,1.72,.17,.091,3.41,.108)
- slab('#e3e1da',12.92,3.8,.89,19.5,.55,1.96)
- slab('#8e8982',12.92,3.47,.88,19.5,.11,1.92)
+ slab('#e3e1da',12.92,3.8,.46,19.5,.55,1.1)
+ slab('#8e8982',12.92,3.47,.45,19.5,.11,1.06)
  letters('B E N I C À S S I M',...point(7.6,5.13,.21),yaw,11.38,1.26,null,'#fffdf0')
- letters('ESTACIÓ',...point(17.42,3.81,1.91),yaw,4.29,.49,'#133f55',white)
+ // Marca de Adif: triángulo verde y letra oscura.
+ for(let i=0;i<24;i++)slab(i%9>6?'#e9ede6':'#1f6a3d',14.35,4.74+i*.035,.17,1.16*(1-i/24),.036,.1)
+ letters('adif',...point(16.25,5.05,.21),yaw,2.3,.9,null,'#23262a')
+ letters('ESTACIÓ',...point(17.42,3.81,1.04),yaw,4.29,.49,'#133f55',white)
  for(let t=-17;t<=20;t+=3.8){
    if(t>12)continue
    const [x,,z]=point(t,0,1.48)
@@ -329,11 +338,25 @@ export function centre({scene,plan,outcrop,breezes,props,plants,height,lights,pa
    const [x,,z]=point(t,0,.22)
    add(props.Banco,0xffffff,x,z,.02,1,1,1,yaw)
  }
- for(const t of [5,11,17])lights.push(point(t,3.34,1.46))
+ for(const t of [5,11,17])lights.push(point(t,3.34,.8))
  square([-1559.5,8],[-1554.63,-39.2],4.15,'#e5dbca')
  civicCentre({batch,glass,letters,height,lights,palm,square,plants,roof})
  const masonry=brickwork.flush(scene,brick(),true),windows=glass.flush(scene,null,true)
  windows.material.onBeforeCompile=materials.shop
  for(const mesh of [masonry,windows,roof.flush(scene,null,true)]){mesh.geometry.computeBoundingSphere();buildings.push(mesh)}
  batch.flush();aparte?.flush()
+}
+
+// Terraza del Vacachopo pegada al bordillo: toldo crema con faldón rojo sobre
+// postes blancos. Largo y fondo, estimados en la foto. Se pasa por debajo.
+function terrazaVacachopo(block){
+ const giro=-(Math.PI/2+.0766),en=(u,v)=>[-970.15-.0765*u+v,-222.9+.997*u+.0765*v]
+ const b=(c,u,v,y,l,h,d)=>{const [x,z]=en(u,v);block(c,x,z,y,l,h,d,giro)}
+ for(const u of [-2.6,0,2.6])for(const v of [-.95,.8])b('#efece4',u,v,1.3,.12,2.6,.12)
+ for(const v of [-.95,.8])b('#efece4',0,v,2.62,5.4,.12,.12)
+ for(let i=0;i<4;i++)b('#efe0bd',0,-.95+.25+i*.45,2.74+.05*(1.5-Math.abs(i-1.5)),5.6,.06,.47)
+ b('#c23a36',0,-1.02,2.5,5.6,.36,.04)
+ for(const u of [-2.82,2.82])b('#c23a36',u,-.07,2.5,.04,.36,1.84)
+ // Zócalo y barandilla de la terraza, solo del lado de la calzada.
+ b('#efece4',0,-.95,.12,5.3,.18,.08);b('#efece4',0,-.95,.95,5.3,.07,.08)
 }

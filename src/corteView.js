@@ -6,6 +6,9 @@ import {streetFrame,curvedLight} from './coastProps.js'
 import {ribbon} from './ribbon.js'
 import {lotPlan} from './parcelasA/parcelas.js'
 
+// Isleta verde entre los dos sentidos de Ferrandis, de la vista aérea. La punta
+// norte se queda corta para no pisar el ramal de La Corte.
+export const verde=[[-196.8,364.2],[-196.9,361.2],[-195.8,356.7],[-193.2,351.8],[-192.3,350.6],[-191.5,351.5],[-192.4,354.6],[-194.2,359.2],[-195.7,363.7]]
 const ivory='#f9f4e3',metal='#475452',blue='#21639b',yellow='#f8c74a'
 
 export function corteBeach(surface,map,height){
@@ -86,6 +89,18 @@ function avenue({plan,height,asphalt,paving,paint,strip,local}){
  for(let u=.33;u<1;u+=.16){
    const step=p=>p.map((x,j)=>x*u+splitNose[j]*(1-u))
    line(step(left),step(right),.32)
+ }
+ {
+   // Firme entre los dos sentidos: por ahí asomaba el terreno.
+   const hueco=[[-184.2,340],[-187.6,349],[-190.3,357],[-195.4,371],[-198.5,381],[-199.6,372],[-198.4,362],[-196.2,354],[-191.5,346.6]],m=[-192.6,360]
+   hueco.forEach((a,i)=>{const b=hueco[(i+1)%hueco.length];asphalt.quad(point(a,-.004),point(b,-.004),point(m,-.004),point(m,-.004),'#fdfcf9',1,1);asphalt.quad(point(b,-.004),point(a,-.004),point(m,-.004),point(m,-.004),'#fdfcf9',1,1)})
+   const c=verde.reduce(([x,z],[u,v])=>[x+u/verde.length,z+v/verde.length],[0,0]),dentro=verde.map(([x,z])=>{const l=Math.hypot(c[0]-x,c[1]-z);return [x+(c[0]-x)*.2/l,z+(c[1]-z)*.2/l]})
+   verde.forEach((a,i)=>{
+     const j=(i+1)%verde.length,b=verde[j]
+     paving.quad(point(a,-.05),point(b,-.05),point(b,.13),point(a,.13),'#cfc6b2');paving.quad(point(b,-.05),point(a,-.05),point(a,.13),point(b,.13),'#cfc6b2')
+     paving.quad(point(a,.13),point(b,.13),point(dentro[j],.13),point(dentro[i],.13),'#ddd5c2');paving.quad(point(dentro[i],.13),point(dentro[j],.13),point(b,.13),point(a,.13),'#ddd5c2')
+     paint.tri(point(dentro[i],.12),point(dentro[j],.12),point(c,.15),'#79975a');paint.tri(point(dentro[j],.12),point(dentro[i],.12),point(c,.15),'#79975a')
+   })
  }
  for(const [z,d,turn] of [[391,1.51,0],[364,0,0],[326,1.51,0],[303,-1.51,Math.PI],[191,1.51,0]]){
    const origin=at(z,d)

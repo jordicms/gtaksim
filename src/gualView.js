@@ -106,10 +106,10 @@ function board(view){
  return streetPlates(view,map,j=>[[0,0,336,512],[343,0,510,510]][j])
 }
 
-function tree(view,{p,type,j}){
- const {o,t,b,seto}=kit(view,p),olive=type==='olive'
+function tree(view,{p,type,j,redondo}){
+ const {o,t,b,seto}=kit(view,p),olive=type==='olive'&&!redondo
  const rand=random(233+Math.round(p[0]*73+p[1]*41))
- const h=olive?2.45:2.32+.275*rand()
+ const h=redondo?2.9:olive?2.45:2.32+.275*rand()
  const base=olive?'#7a6f61':bark
  for(const s of both){
    b(iron,0,s*.556,.069,1.153,.047,.046)
@@ -126,7 +126,7 @@ function tree(view,{p,type,j}){
    t(base,x*.5,z*.5,high-d/2,.067,Math.hypot(r,d),.081,a,Math.atan2(r,d))
    seto(olive?['#a6b8a5','#b4c39f','#c4cba3'][i%3]:['#93ad69','#aac45b','#97b875'][(j+i)%3],
      x,z,high,olive?2.296:1.885,olive?1.32:1.86,olive?2.21:1.79,a)
-   if(!olive)for(let k=0;k<5;k++){
+   if(!olive&&!redondo)for(let k=0;k<5;k++){
      const turn=a+rand()*2.451-1.225
      o(k%2?'#f68e29':'#ea6925',x+.87*Math.sin(turn),z+.87*Math.cos(turn),high-.73+rand()*.801,.082,.084,.085)
    }
@@ -277,7 +277,7 @@ function villa(view){
 }
 export function gualView(view,items){
  const forms=streetFrame(view)
- const walls=brickwork(view,gate,'#bf734e')
+ const walls=brickwork(view,gate,'#8a4a38')
  const signs=board(view)
  tiles(forms)
  villa(forms)

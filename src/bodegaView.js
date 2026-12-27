@@ -3,7 +3,7 @@ import {kit} from './hotelGardens.js'
 import {offset} from './ratlla.js'
 import {bodega,alley} from './gual.js'
 
-const white='#fbfaf3',cream='#ede0c7',slab='#b8aa96',brick='#ab6346',grass='#7f924e',
+const white='#fbfaf3',cream='#ede0c7',slab='#b8aa96',brick='#93503a',grass='#7f924e',
  stone='#a9846b',iron='#2b2c2d',charcoal='#323634',wood='#655342',silver='#a7aba8',
  pairs=[-1,1],half=PI/2
 
@@ -127,14 +127,14 @@ export function bodegaProp(view,{p,type,w,lamp},masonry){
    for(let j=0;j<14;j++)t(iron,0,j*.138-.906,1.629,.021,1.771,.021)
    for(const y of [.873,2.286])b(iron,0,0,y,.076,.057,1.896)
  }else if(type==='araucaria'){
-   const height=p[1]>418?14.719:13.223
+   const height=p[1]>418?23.4:21.6,vuelo=1.42,pisos=13
    t(wood,0,0,height*.407,.354,height*.839,.347)
    t(wood,0,0,height*.824,.144,height*.357,.147)
-   for(let j=0;j<9;j++)for(let i=0;i<6;i++){
-     const a=i*PI/3+j*1.278,r=3.186-j*.285+.291*Math.sin(i+j*3)
-     const x=r*Math.sin(a),z=r*Math.cos(a),y=3.349+(height-3.46)*j/8
+   for(let j=0;j<pisos;j++)for(let i=0;i<6;i++){
+     const a=i*PI/3+j*1.278,r=(3.186-j*.195+.291*Math.sin(i+j*3))*vuelo
+     const x=r*Math.sin(a),z=r*Math.cos(a),y=4.6+(height-4.8)*j/(pisos-1)
      t('#584938',x*.5,z*.5,y,.059,r,.059,a,half)
-     seto((j+i)%2?'#7b907b':'#9eaf85',x*.768,z*.768,y+.168,1.293-j*.071,.546,r*1.037,a,-.197)
+     seto((j+i)%2?'#7b907b':'#9eaf85',x*.768,z*.768,y+.168,(1.293-j*.05)*vuelo,.62,r*1.037,a,-.197)
    }
  }else if(type==='yucca'){
    t(wood,0,0,1.234,.15,2.54,.15)

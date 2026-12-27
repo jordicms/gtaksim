@@ -28,10 +28,12 @@ import {laderas} from './laderas/plan.js'
 import {bancal,senda} from './laderas/vista.js'
 import {escaleras,escalera} from './calleviva/escaleras.js'
 import {juegos} from './juegos.js'
-import {dibujaJuego} from './juegosView.js'
-import {arboles,farolas,bancos,enParque} from './parques.js'
+import {dibujaJuego,pergola,goma} from './juegosView.js'
+import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques.js'
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
+import {campo,orla,conMatorral} from './campo/campo.js'
+import {puentesVia} from './campo/puenteVia.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
 import * as T from 'three'
@@ -79,7 +81,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  const cells=new Map()
  function get(i,j){
   const k=i*10000+j
-  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],arboles:[],bancos:[]})
+  if(!cells.has(k))cells.set(k,{zones:[],lines:[],features:[],roads:[],rivers:[],pools:[],crowns:[],plots:[],walls:[],footings:[],entrances:[],paths:[],drives:[],lots:[],beds:[],bancales:[],sendas:[],escaleras:[],luces:[],juegos:[],gomas:[],pergolas:[],palmeras:[],arboles:[],bancos:[],orla:[]})
   return cells.get(k)
  }
  const at=(x,z)=>get(Math.floor(x/SIZE),Math.floor(z/SIZE))
@@ -93,7 +95,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const cell of cells.values())cell.zones.sort((a,b)=>a.area-b.area)
  for(const r of map.roads)for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],w=r.w/2
-  cover([a,b],w+9,cell=>cell.roads.push([a,b,w]))
+  cover([a,b],w+9,cell=>{cell.roads.push([a,b,w]);if(conMatorral.has(r.id))cell.orla.push([a,b,w])})
  }
  for(const [k,p]of [...(map.walls||[]),...(map.tracks||[]),...(map.borders||[])])for(let i=1;i<p.length;i++){
   if(k==='river'){
@@ -152,6 +154,10 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
  for(const t of arboles)at(t.x,t.z).arboles.push(t)
  for(const p of farolas)at(...p).features.push(['street_lamp',p])
  for(const p of bancos)at(...p).bancos.push(p)
+ const enPuente=puentesVia(map,height)
+ for(const t of gomas)at(...t[1][0]).gomas.push(t)
+ for(const p of pergolas)at(...p).pergolas.push(p)
+ for(const p of palmeras)at(...p).palmeras.push(p)
  for(const p of piscinas(map).aros)if(p!==town?.parque?.lanes)at(...p[0]).pools.push(p)
  // De una vez, o con build.pasos() por trozos de menos de un par de milisegundos.
  const build=(...a)=>{const p=pasos(...a);let r;do r=p.next();while(!r.done);return r.value}
@@ -164,13 +170,17 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const shrubs=random((cx*707+cz*1147+71)>>>0)
   const foliage=new Batch(root,90)
   let ornaments=0
-  const canopy=[],medidos=arbolado(cx,cz,small)
+  const canopy=[],medidos=arbolado(cx,cz,small),tierra=medidos?null:campo(cx,cz,small)
   function kindAt(x,z){
    return cell.zones.find(q=>q.x1<=x&&q.x2>=x&&q.z1<=z&&q.z2>=z&&collides(q.p,x,z,0))?.k
   }
   const roadAt=(x,z,margin)=>cell.roads.some(([a,b,w])=>segment(x,z,a,b).d<w+margin)
   // El ancho nominal no cuenta el aparcamiento: junto a una vía se mira la medida.
   const enAsfalto=(x,z)=>!!viario&&roadAt(x,z,6)&&enCalzada(viario,x,z)
+  // Lo que crece junto a la vía no entra en el balasto.
+  const vias=tierra?cell.lines.filter(l=>l[0]==='rail'):[]
+  const enVia=(x,z,r)=>vias.some(([,a,b])=>segment(x,z,a,b).d<3.4+r)
+  const esCampo=(x,z)=>{const k=kindAt(x,z);return !k||/^(forest|wood|scrub|orchard|farmland|grass|grassland|construction|allotments|bare_rock|scree|verge)$/.test(k)}
   const grid=new Map()
   const pt=(x,z)=>{
     const key=x*100000+z
@@ -182,21 +192,21 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     }
     return p
   }
-  function tree(x,z,h,k){
-   if(medidos)return
+  function tree(x,z,h,k,dada){
+   if(medidos||tierra&&!dada&&tierra.tipo(x,z)!=='.')return
    if(enPlataforma(x,z,3)||enSenda(x,z)||enSolera(x,z)||gardens?.reserved(x,z,.531)||setbacks?.reserved(x,z,.531)||manual(x,z)||storefrontView(x,z,1.22)||desertSigns(x,z)||parking&&x< -4632&&x> -4672&&collides(parking,x,z,1.3))return
    const rural=k==='forest'||k==='wood'
-   const kind=k==='scrub'?'scrub':k==='orchard'?'orchard':
+   const kind=dada?dada.kind:k==='scrub'?'scrub':k==='orchard'?'orchard':
     rng()<(rural?.81:.47)?'pine':rng()<.49?'orchard':'cypress'
    const type=species[kind]
-   let width=.83+rng()*.18
+   let width=dada?dada.width:.83+rng()*.18
    // En los parques medidos solo van los árboles de la ortofoto.
    if(cell.arboles.length&&enParque(x,z))return
    // Keep the entire crown outside a facade. Low foliage also needs to
    // clear the running surface. Narrow the canopy in a confined garden.
    const clear=()=>{
      const r=type.radius*width*h
-     return !solid(x,z,r+.12)&&!roadAt(x,z,Math.max(.34,r))&&
+     return !solid(x,z,r+.12)&&!roadAt(x,z,Math.max(.34,r))&&!(dada&&enVia(x,z,r))&&
        !cell.rivers.some(([a,b])=>segment(x,z,a,b).d<1.6)&&
       (!height.corridor||height.corridor.distance(x,z)>r+2.55)
    }
@@ -207,6 +217,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    }
    if(cell.crowns.length&&h>2.8)canopy.push([x,z,h])
    forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width)
+   return true
   }
   for(let z=cz;z<cz+SIZE;z+=6){
    yield
@@ -275,10 +286,12 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    const w=dist(a,d)
    if(w<.1)continue
    const x=(a[0]+d[0])*.5,z=(a[1]+d[1])*.5,angle=-Math.atan2(d[1]-a[1],d[0]-a[0])
-   const y=height(x,z),grade=Math.atan2(height(...d)-height(...a),w),len=w/Math.cos(grade)
+   const alto=k==='rail'&&enPuente(x,z),cota=alto!==false&&alto!==undefined?enPuente:height
+   const y=cota(x,z),grade=Math.atan2(cota(...d)-cota(...a),w),len=w/Math.cos(grade)
    const bar=(c,h,v,t,offset=0,forma=box)=>b.add(forma,c,x+Math.sin(angle)*offset,y+h,z+Math.cos(angle)*offset,len+.026,v,t,angle,0,grade)
    if(k==='rail'){
     bar('#756e6b',-.05,.17,3.8)
+    if(cota!==height){bar('#aaa598',-.62,.98,4.9);for(const s of [-1,1])bar('#c0bbae',.2,.7,.22,s*2.35)}
     for(const s of [-1,1])bar('#b5b4ac',.07,.15,.12,s*.73)
    }else if(!manual(x,z)&&!roadAt(x,z,-.75)){
     if((k==='gardenEdge'||k==='patioEdge'||k==='hedge')&&
@@ -349,6 +362,9 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
   const apoyo=(x,z)=>Math.min(height(x,z),terrainBed(x,z,pt,height.corridor)+.02)
   for(const t of cell.juegos){yield;dibujaJuego(b,t,apoyo)}
   for(const [x,z,a] of cell.bancos)b.add(props.Banco,0xffffff,x,apoyo(x,z),z,1,1,1,a)
+  if(props.palmeral)for(const [x,z,h] of cell.palmeras)props.palmeral.suelta(b,{x,y:apoyo(x,z),z,h})
+  for(const p of cell.pergolas)pergola(b,p,apoyo)
+  for(const p of cell.gomas)goma(b,p,apoyo)
   // Survey additions go last, preserving the deterministic sequence of
   // existing sites and species. Respect reservations and planted trees.
   for(const [x,z,h] of cell.crowns){
@@ -365,6 +381,26 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     canopy.push([x,z,r*2.3,kind])
     // En un pinar cerrado y en Eco, el árbol completo solo se dibuja a unos 30 m.
     forest.add(x,terrainBed(x,z,pt,height.corridor)-.047,z,h,kind,width,small?.72:1)
+  }
+  if(medidos)for(const {x,z,r,h,kind,width} of orla(cx,cz,cell.orla,small)){
+    if(++vuelta%25===0)yield
+    if(solid(x,z,r)||roadAt(x,z,Math.max(1.3,r*.8))||enAsfalto(x,z)||enPlataforma(x,z,1)||enSenda(x,z,.3)||enSolera(x,z)||gardens?.reserved(x,z,.5))continue
+    forest.add(x,terrainBed(x,z,pt,height.corridor)-.12,z,h,kind,width)
+  }
+  // El campo junto a las carreteras, por tipos de suelo. En un talud de obra, donde no es muro.
+  if(tierra){
+    const obra=new Set(taludes.map(([x,z])=>x+','+z)),celda=(v,c)=>c+Math.floor((v-c)/6)*6
+    for(const q of tierra.plantas){
+      if(++vuelta%25===0)yield
+      if(q.x>edge(q.z)-27||!esCampo(q.x,q.z)||enPlataforma(q.x,q.z,Math.max(1,q.r)))continue
+      if(obra.has(celda(q.x,cx)+','+celda(q.z,cz))){
+        const {x,z,r,h,kind,width}=q,cae=Math.hypot(height(x+.7,z)-height(x-.7,z),height(x,z+.7)-height(x,z-.7))/1.4
+        if(cae>.8||height(x,z)<.5||solid(x,z,r)||roadAt(x,z,Math.max(1.6,r))||enVia(x,z,r)||enAsfalto(x,z)||enSenda(x,z,.3))continue
+        forest.add(x,height(x,z)-.3,z,h,kind,width)
+        continue
+      }
+      tree(q.x,q.z,q.h,q.kind,q)&&q.kind!=='scrub'&&canopy.push([q.x,q.z,q.r*2,q.kind])
+    }
   }
   // Con su propio azar, para no mover el resto de lo plantado.
   const matas=random((cx*389+cz*911+17)>>>0)
@@ -444,7 +480,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    m.material.onBeforeCompile=shader=>landscape(shader,soil)
    const {position,uv,color}=m.geometry.attributes
    for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/4,position.getZ(i)/4)
-   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length&&!canopy.length)return
+   if(!cell.zones.length&&!cell.rivers.length&&!cell.drives.length&&!cell.beds.length&&!canopy.length&&!tierra)return
    // Two metres of shared bleed around each sector preserve the edges of
    // polygons across sector borders. Draw large areas first and gardens last.
    const canvas=document.createElement('canvas')
@@ -461,6 +497,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
     if(plan)paintCourt(ctx,plan)
     else{ctx.fill();labra(ctx,k,p,[cx-2,cz-2,cx+SIZE+2,cz+SIZE+2])}
    }
+   tierra?.pinta(ctx,esCampo)
    lotColours(ctx,cell.beds)
    // Carry hedge lines and canopy contact to the low-poly view even
    // after the individual branches, fences and posts leave the scene.
