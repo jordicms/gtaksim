@@ -13,12 +13,15 @@ export const estrechas=[v.hierro,v.chapi,v.asensio,v.rodrigo,v.serrano,v.iturbi,
  v.turina,v.sarasate,v.falla,v.granados,v.maza,v.torroba,v.tenerife,v.servicio,v.murillo,v.soler,v.zuloaga,v.cati,v.calig,v.orpesa,v.montanejos,v.costur,v.sorita,
  v.tamarits,v.tamaritsS,v.peman,v.pemanO,v.blasco,v.neruda,v.azorin,v.azorinE,v.miro,v.miroE,v.benavente,v.benaventeE,v.balaguerO,v.balaguerT,v.villamalur,v.zucaina,v.alcudia,v.torralba,v.arrossarsN]
 export const dobles=[v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS,v.mohinoB,v.bassot,v.tasio,v.balaguer,v.serradalN,v.serradal,v.serradalP,v.mohinoC,v.mohinoD,v.moroB,v.moroC,v.moroD,v.serradalS,v.palmeral,v.camiRE,v.camiR]
+const fleming=new Set([v.flemingC,v.flemingB1,v.flemingB2,v.flemingB3,v.flemingB4,v.flemingS])
 export function configura(plan,map){
  const {runs,repainted,marks}=plan
  for(const t of runs.values()){
    t.lit=true
    t.tiles={color:'#cfc9bc'}
    if(t.kind==='b1-hormigon')t.ground='#c4b190'
+   // Fleming: losa clara con paños rojizos, vistos en la calle; su compás es estimado.
+   if(fleming.has(t.id))t.tiles={color:'#d9cfbc',ink:'#b4735f',step:4.6,tramo:1.5}
    if(!t.left||!t.right)t.walkSide=t.left?-1:t.right?1:0
    // Donde el eje sale del ámbito el bordillo baja hasta la calle general.
    for(const s of [0,t.length]){

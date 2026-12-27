@@ -19,7 +19,7 @@ export function elementos({run,row,sign}){
  for(const [id,k,a,b]of [[v.turina,1,365,205],[v.sarasate,-1,318,205],[v.falla,1,365,210],[v.granados,1,392,212],[v.maza,-1,335,200],[v.torroba,1,385,222],
   [v.murillo,-1,-75,150],[v.soler,-1,5,158],[v.zuloaga,-1,90,150],[v.cati,-1,62,172],[v.calig,-1,82,176],[v.montanejos,-1,68,184],
   [v.camaron,1,-125,-18],[v.peman,1,-262,-226],[v.blasco,1,3812,3865],[v.azorin,-1,-398,-284],[v.azorinE,1,-265,-222],[v.miroE,1,-254,-215],[v.benaventeE,1,-248,-208],
-  [v.blaumar,1,3592,3862],[v.tamarits,1,3592,3672],[v.balaguerO,1,-292,-410],[v.balaguerT,1,-85,-270],[v.villamalur,1,-205,-60]])farolas(id,k,a,b,36)
+  [v.blaumar,1,3592,3862],[v.tamarits,1,3592,3672],[v.balaguerO,1,-292,-410],[v.villamalur,1,-205,-60]])farolas(id,k,a,b,36)
  // La Ratlla: los árboles del paseo del norte y báculos en los dos lados.
  if(run(v.ratllaN))row(run(v.ratllaN),1,4.4,'tree',[777,787,797,810,818,826,835.5,841.5,852.5,861,867.5])
  farolas(v.ratllaN,1,855,775,27,.5);farolas(v.ratllaS,1,776,866,30,.5);farolas(v.camiRE,1,703,728,25,.5);farolas(v.camiR,1,690,240,36,.5)

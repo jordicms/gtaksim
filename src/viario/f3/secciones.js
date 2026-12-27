@@ -65,15 +65,15 @@ export const calles=new Map([
  // El Serradal hacia el sur: dos carriles con línea de borde y arcén de 2 m a la derecha.
  [serradalS,[5.2,0,0,'b1',[2.7,5.2]]],[turina,[4.8,0,0,'b1',[2.4,3.2]]],[sarasate,[4.2,0,.9,'b1',[2.1,2.7]]],[falla,[5,0,0,'b1',[2.5,3.2]]],
  [granados,[4.6,0,0,'b1',[2.3,2.6]]],[maza,[4.4,0,0,'b1',[2.2,2.5]]],[torroba,[3.2,0,0,'b1',[1.6,2]]],[tenerife,[2,0,0,'b1',[2.3,1]]],[servicio,[3,0,0,'b1',[1.5,1.5]]],
- [murillo,[4.4,0,0,'b1',[2.6,2.4]]],[soler,[3.4,0,0,'b1',[2.2,1.8]]],[zuloaga,[3.6,0,0,'b1',[2.8,2]]],[cati,[4.2,0,0,'b1',[2.4,2.1]]],[calig,[3.2,0,0,'b1',[2.3,1.6]]],
+ [murillo,[4.4,0,0,'b1-hormigon',[2.6,2.4]]],[soler,[3.4,0,0,'b1',[2.2,1.8]]],[zuloaga,[3.6,0,0,'b1',[2.8,2]]],[cati,[4.2,0,0,'b1',[2.4,2.1]]],[calig,[3.2,0,0,'b1',[2.3,1.6]]],
  [orpesa,[2.8,0,0,'b1',[1.4,1.9]]],[montanejos,[5,0,0,'b1',[2.6,2.5]]],[costur,[2.6,0,0,'b1',[2.3,1.3]]],[sorita,[2.4,0,0,'b1',[1.8,1.2]]],
  // Las de tierra llevan el firme de grava.
  [blaumarN,[4.6,0,1,'b1',[2.3,2.6]]],[calderonE,[4,0,0,'b1',[2,2]]],[tamaritsN,[3,0,0,'b1',[2,1.5]]],[tamarits,[4.2,0,0,'b1',[2.6,2.1]]],[tamaritsS,[3.6,0,0,'b1-hormigon',[2.1,1.8]]],
  [camaron,[5.2,0,0,'b1',[2.6,3.2]]],[riberaN,[5.2,0,0,'b1',[3.1,2.6]]],[moroD,[7,0,0,'b1',[4.5,4.5]]],
  [peman,[5.6,0,0,'b1',[2.8,2.8]]],[pemanO,[3,0,0,'b1-hormigon',[1.5,2.5]]],[blasco,[4.4,0,0,'b1',[2.2,2.5]]],[neruda,[3.4,0,0,'b1-hormigon',[1.7,2.2]]],
  [azorin,[3,0,0,'b1',[2.4,1.7]]],[azorinE,[4.8,0,0,'b1',[2.9,2.4]]],[miro,[4.4,0,0,'b1-hormigon',[2.2,2.8]]],[miroE,[4.8,0,0,'b1',[2.7,2.4]]],
- [benavente,[3.6,0,0,'b1-hormigon',[1.8,2.5]]],[benaventeE,[5.2,0,.6,'b1',[2.6,2.6]]],[balaguerO,[4,0,0,'b1',[2,3]]],[balaguerT,[3.6,0,0,'b1',[2.2,2.4]]],
- [villamalur,[3.4,0,0,'b1',[1.7,1.7]]],[zucaina,[3,0,0,'b1',[1.7,1.5]]],[alcudia,[2,0,0,'b1',[1,1]]],[torralba,[2,0,0,'b1-hormigon',[2,1]]],
+ [benavente,[3.6,0,0,'b1-hormigon',[1.8,2.5]]],[benaventeE,[5.2,0,.6,'b1',[2.6,2.6]]],[balaguerO,[4,0,0,'b1',[2,3]]],[balaguerT,[3.6,0,0,'b1-hormigon',[2.2,2.4]]],
+ [villamalur,[3.4,0,0,'b1',[1.7,1.7]]],[zucaina,[3,0,0,'b1-hormigon',[1.7,1.5]]],[alcudia,[2,0,0,'b1',[1,1]]],[torralba,[2,0,0,'b1-hormigon',[2,1]]],
  [arrossarsN,[4,0,0,'b1',[3,2]]],[arrossarsE,[2.4,0,0,'b1',[1.2,2]]],
  // Las dos calzadas de la Ratlla van juntas, con coches a los dos lados de cada una.
  [ratllaN,[8,0,6.2,'b1',[4,5.2]]],[ratllaS,[8,0,3,'b1',[5,4]]],

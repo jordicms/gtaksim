@@ -15,6 +15,8 @@ const especie=['pine','orchard','scrub','naranjo','naranjo','cypress']
 // Radio de la copa del modelo cuando mide un metro de alto y uno de ancho.
 const copa={pine:.52,orchard:.72,scrub:.9,naranjo:.9,cypress:.2,buganvilla:.9}
 const medido=Object.assign({},montornes,parreta,palmes,refugi,bartola,montemolino,termalisme,heliopolis)
+// La ortofoto da el sitio y la copa, no siempre la especie: [x, z, especie, alto] de lo que se ve en la calle.
+const vistos=[[-1687.8,166.8,'naranjo',4.8]] // ficus de Molinàs; el alto es estimado
 const casilla=(x,z)=>Math.floor(x/180+1e-6)+','+Math.floor(z/180+1e-6),ancho=(kind,r,h)=>Math.max(.45,Math.min(1.7,r/(copa[kind]*h)))
 export function arbolado(cx,cz,small){
  const t=medido[casilla(cx,cz)]
@@ -28,6 +30,8 @@ export function arbolado(cx,cz,small){
    const x=cx+(v(0)*64+v(1))*180/4096,z=cz+(v(2)*64+v(3))*180/4096
    // Donde se ve la flor no hay otra copa encima.
    if(flores.some(([u,w,a])=>Math.hypot(x-u,z-w)<Math.max(a,r*.8)))continue
+   const visto=vistos.find(([u,w])=>Math.hypot(x-u,z-w)<.5)
+   if(visto){lista.push({x,z,h:visto[3],r,kind:visto[2],width:ancho(visto[2],r,visto[3])});continue}
    lista.push({x,z,h,r,kind,width:ancho(kind,r,h)})
  }
  return lista
