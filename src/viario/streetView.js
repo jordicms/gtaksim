@@ -5,7 +5,7 @@ import {signFaces} from './signs.js'
 import {Batch} from '../art.js'
 import {vivero,pesoPropio} from '../acabado/piloto/zona.js'
 import {medida,mueble} from '../calleviva/muebles.js'
-
+import {urbanizacion} from '../calleviva/tipos.js'
 const iron='#28383b',steel='#858f91',ash='#a7adab',light='#ede5ca',slate='#3c494d'
 const wood=['#925a36','#a36b40','#af794d','#98613b']
 export function streetFurniture({scene,height,batch,props,plants,lights,viario,strip,paving}){
@@ -79,7 +79,7 @@ export function streetFurniture({scene,height,batch,props,plants,lights,viario,s
        const t=j*2.39,r=1.18*Math.sqrt(j+1)
        part(plants.Seto,j%3?'#aab97b':'#9cb16c',r*Math.sin(t),.27,r*Math.cos(t),2.3,.99,2.4,t)
      }
-     const color=mast?steel:slate
+     const color=mast?steel:urbanizacion(x,z)?ash:slate
      post(color,h,mast?.126:.073)
      post(color,.86,mast?.169:.108)
      ring(0,.085,mast?.22:.134,.15,color)

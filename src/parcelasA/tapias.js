@@ -382,7 +382,7 @@ export function boundary(row,kit){
      const a=vertex(j,0,lo),b=vertex(j+1,0,lo),c=vertex(j+1,0,h),e=vertex(j,0,h)
      const p=vertex(j,1,lo),q=vertex(j+1,1,lo),s=vertex(j+1,1,h),t=vertex(j,1,h)
      face(tint,'cipres',a,b,c,e);face(tint,'cipres',q,p,t,s)
-     face('#d0e9bc','cipres',e,c,s,t)
+     face(row.copaSeto??'#d0e9bc','cipres',e,c,s,t)
      if(j===0)face(tint,'cipres',p,a,e,t)
      if(j===n-1)face(tint,'cipres',b,q,s,c)
      const delta=(r-l)/n

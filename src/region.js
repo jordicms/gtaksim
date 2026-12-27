@@ -33,6 +33,7 @@ import {arboles,farolas,bancos,gomas,pergolas,palmeras,enParque} from './parques
 import {luces,aplique,mallaDeLuces} from './calleviva/noche.js'
 import {arbolado} from './flora/arbolado.js'
 import {campo,orla,conMatorral} from './campo/campo.js'
+import {urbanizacion} from './calleviva/tipos.js'
 import {puentesVia} from './campo/puenteVia.js'
 import {poolGeometry,poolFinish,poolIndex} from './pools.js'
 import {desertSigns} from './visits.js'
@@ -225,7 +226,8 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    for(let x=cx;x<right;x+=6){
     const u=x+3,v=z+3,alt=height(u,v),k=kindAt(u,v)||(alt>127&&u<-1760?(Math.sin(u*.023)+Math.cos(v*.024)+Math.sin((u+v)*.039)>-.49?'forest':'scrub'):null)
     let color=green[k]||(height(u,v)>105?'#869061':dry[Math.floor(rng()*4)])
-    if(cell.zones.length||alt>105)color=alt>105?'#788351':'#b8ac88'
+    if(cell.zones.length||alt>105)color=alt>105?medidos?'#94896a':'#788351':'#b8ac88'
+    else if(medidos&&!green[k]&&alt>19)color='#a99c7b'
     // Bisect shared edges by their midpoint, including at a sector boundary.
     const corridor=height.corridor
     if(sueloN340(ground,x,z,color,height)){
@@ -314,13 +316,13 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
      bar(garden?'#f3e6ce':'#c6a188',.23-hunde/2,.84+hunde,.21)
      bar('#e9d8bd',.69,.105,.27)
      if(garden){
-      if(!resto)bar('#61803b',1.03,.86,.54,0,seto)
+      if(!resto){if(urbanizacion(x,z))bar('#5b6547',1.36,1.52,.54,0,seto);else bar('#61803b',1.03,.86,.54,0,seto)}
      }else{
       for(const h of [.84,1.18])bar('#455656',h,.046,.069)
       b.block('#e5d6be',a[0],height(...a)+.55,a[1],.32,1.37,.32)
      }
     }
-    else if(k==='hedge')bar('#61803b',.68,1.68,.64,0,seto)
+    else if(k==='hedge'){if(urbanizacion(x,z))bar('#5b6547',.9,2.12,.64,0,seto);else bar('#61803b',.68,1.68,.64,0,seto)}
     else if(k==='guard_rail'){bar('#abb0ae',.71,.26,.12);b.block('#7d8282',x,y+.32,z,.11,.73,.11)}
     else{
      const fence=k==='fence',h=fence?.46:1.28
@@ -347,7 +349,7 @@ export function region(map,height,solid,edge,props,soil,sea,poolAt=poolIndex(map
    if(k==='drinking_water')rod('#637675',.94,.17)
    if(k==='bus_stop'||k==='traffic_signals'||k==='street_lamp'){
     const h=k==='street_lamp'?4.7:2.79
-    rod('#45505a',h,.061)
+    rod(k==='street_lamp'&&urbanizacion(x,z)?'#a7adab':'#45505a',h,.061)
     if(k==='street_lamp')b.add(ball,'#fff6dc',x,y+h,z,.27,.25,.27)
     else if(k==='bus_stop'){
      b.block('#25618b',x,y+h,z,.64,.65,.14)
