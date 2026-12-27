@@ -25,9 +25,11 @@ export function cuadroDe({x0,x1,z0,z1},clave){
  return n(parseFloat(clave.slice(c+1)),z0,z1)*Math.ceil((x1-x0)/LADO)+n(parseFloat(clave),x0,x1)
 }
 // `datos`: {caras: {número de cuadro: lista comprimida}, vias: {número de cuadro: ids de sus vías}}.
-export function urbanizacion({id,nombre,limites,datos}){
+// `suelto`: solo fachadas. Su marco queda fuera del mapa para que no toque ni el suelo ni las tapias.
+const FUERA={x0:1e5,x1:1e5+1,z0:1e5,z1:1e5+1}
+export function urbanizacion({id,nombre,limites,datos,suelto}){
  const {x0,x1,z0,z1}=limites,{desde,todas}=buscador(datos.caras,k=>cuadroDe(limites,k))
- const trozos=cuadros(limites).flatMap((marco,n)=>datos.vias[n]?[{id:id+'-'+n,nombre,ligera:true,marco,
+ const trozos=suelto?[{id:id+'-0',nombre,ligera:true,marco:FUERA}]:cuadros(limites).flatMap((marco,n)=>datos.vias[n]?[{id:id+'-'+n,nombre,ligera:true,marco,
    // Donde los datos no traen acera, no se inventa; y los jardines no se pavimentan.
    suelo:{vias:datos.vias[n],tramo:marco,soloAceras:true,sinSolera:true,acera:0,hondo:1.2}}]:[])
  if(trozos.length)trozos[0].fachadas={desde,get caras(){return todas()},acorta:ACORTA,marco:{x0:x0-FONDO,x1:x1+FONDO,z0:z0-FONDO,z1:z1+FONDO}}
